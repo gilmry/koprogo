@@ -1,3 +1,5 @@
+# Gel du 2026-12-16 (lettre de mission Dependabot) : aucune PR de version.
+# Reprise : remettre les limites d'avant (voir l'historique git) au dégel du projet.
 # Dependabot config — KoproGo
 # https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot-yml-file
 #
@@ -14,7 +16,7 @@ updates:
     target-branch: "feature/dev"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 0
     commit-message:
       prefix: "chore(deps)"
       include: "scope"
@@ -33,7 +35,7 @@ updates:
     target-branch: "feature/dev"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 0
     commit-message:
       prefix: "chore(deps)"
       include: "scope"
@@ -51,7 +53,7 @@ updates:
     target-branch: "feature/dev"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     commit-message:
       prefix: "chore(deps)"
       include: "scope"
