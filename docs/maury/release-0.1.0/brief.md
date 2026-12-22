@@ -1,7 +1,7 @@
 ---
 feature: release-0.1.0-perimetre-elargi
 phase: Product Brief (BMAD, étape 1 sur 5 — Analyste, Stratège, Chercheur UX, Veilleur, DPO)
-status: DRAFT, à signer par le PO
+status: SIGNÉ par @gilmry (PO) le 2026-12-22
 date: "2026-12-22"
 authors: [Claude (drafting)]
 related_adr: [0049, 0055, 0056, 0057, 0058, 0060, 0061]
@@ -13,7 +13,7 @@ remplace: brief de la 0.1.1 (abandonnée le 2026-12-22, périmètre absorbé ici
 
 Décision du PO, 2026-12-22 : élargir la 0.1.0, relancer toute la chaîne Foyer
 à jour, y intégrer toutes les issues et les constats des nouveaux personas.
-Ce qu'il n'a pas confirmé est marqué `[hypothèse à valider]`.
+Ce qui n'est pas encore vérifié est marqué `[hypothèse à valider]`.
 
 ## 1. Vision
 
@@ -128,8 +128,8 @@ d'accueillir une donnée réelle.
 
 ## 12. Post-MVP
 
-Vague 5, puis vague 6 (longue portée). Le PO les a mises dans la release ; la
-question ouverte est de savoir si elles **retiennent le tag** (A1).
+Vague 5, puis vague 6 (longue portée). Le PO les a mises dans la
+release ; la vague 6 ne **retient pas** le tag (A1).
 
 ## 13. Dimensionnement
 
@@ -170,7 +170,10 @@ doute déjà faites. Coût modèle non estimé, faute de télémétrie.
 
 ## Arbitrages du PO
 
-| # | Question | Recommandation |
+**Tranchés le 2026-12-22 : les onze recommandations sont retenues.** A10 et A11
+restent suspendus à un avis qualifié, que le PO demande.
+
+| # | Question | Décision |
 |---|---|---|
 | A1 | Les 16 issues de longue portée retiennent-elles le tag ? | Non : cadrées ici, livrées après |
 | A2 | Réactiver GitHub Actions, et exempter la sécurité du gel ? | Oui aux deux |

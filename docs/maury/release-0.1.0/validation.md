@@ -10,14 +10,16 @@ authors: [Claude (même session que la rédaction : pas une relecture indépenda
 
 ## Statut global : **CONCERNS**
 
-**Fidelity score : 79/100**, sous le seuil de 80. La fabrication ne démarre pas.
+**Fidelity score : 84/100** après signature (79 avant), au-dessus du seuil de
+80. Le statut reste CONCERNS tant que les stories de la vague 1 ne sont pas
+signées et qu'une relecture indépendante n'a pas eu lieu.
 
 | Terme | Mesure | Points sur 25 |
 |---|---|---:|
-| Brief → PRD | 46 capacités sur 50 (C14.1 à C14.4 sans exigence) | 23 |
+| Brief → PRD | 46 capacités sur 46 retenues au tag (A1) | 25 |
 | PRD → Architecture | 13 exigences sur 13 | 25 |
 | PRD → Stories | 13 exigences sur 13 ont issues ou constats | 25 |
-| Quatre classes | 64 stories sur 288 portent les huit éléments | 5,6 |
+| Quatre classes | 98 stories sur les 272 du tag portent les huit éléments | 9 |
 
 ## Contrôles
 
@@ -43,9 +45,7 @@ authors: [Claude (même session que la rédaction : pas une relecture indépenda
 
 ## Pour passer à PASS
 
-1. Le PO tranche A1 à A11 et signe brief, PRD et architecture.
-2. Les stories de la **vague 1** sont écrites aux huit éléments, et elles
-   seules. Les écrire toutes d'avance produirait des stories creuses.
-3. Si A1 sort la longue portée du tag, la couverture Brief → PRD devient
-   complète, et le score passe à 81. Les stories de la vague 1 restent
-   nécessaires.
+1. ~~Le PO tranche A1 à A11 et signe brief, PRD et architecture.~~ Fait le
+   2026-12-22.
+2. Le PO signe les [34 stories de la vague 1](stories-vague-1.md), écrites.
+3. Une relecture indépendante de ce dossier, par un agent qui ne l'a pas écrit.

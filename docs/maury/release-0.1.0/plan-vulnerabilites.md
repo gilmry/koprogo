@@ -1,7 +1,7 @@
 ---
 feature: release-0.1.0-perimetre-elargi
 phase: Plan de gestion des vulnérabilités (Architecte, Mainteneur sécurité)
-status: DRAFT, à signer par le PO
+status: SIGNÉ par @gilmry (PO) le 2026-12-22
 date: "2026-12-22"
 authors: [Claude (drafting)]
 ---

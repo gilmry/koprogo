@@ -350,6 +350,23 @@ with open(os.path.join(DEPOT, "docs", "maury", "release-0.1.0",
     CONSTATS = json.load(_f)["constats"]
 
 
+def stories_ecrites():
+    """Les stories préparées dans le dépôt, vague par vague.
+
+    Une issue est prête si son corps porte les huit éléments OU si sa story est
+    ici. Le fan-out, lui, ne lit que le corps : recopier avant de le lancer.
+    """
+    dossier = os.path.join(DEPOT, "docs", "maury", "release-0.1.0")
+    trouvees = {}
+    for nom in sorted(os.listdir(dossier)):
+        if not nom.startswith("stories-vague-"):
+            continue
+        with open(os.path.join(dossier, nom), encoding="utf-8") as f:
+            for bloc in f.read().split("\n### ")[1:]:
+                trouvees[bloc.split(" — ")[0].lstrip("#")] = bloc
+    return trouvees
+
+
 def _toutes():
     """Toutes les issues ouvertes, par REST et page à page.
 
@@ -467,6 +484,12 @@ def signature_existante():
 
 def livrable(vivantes, classees):
     corps = corps_des_issues()
+    ecrites = stories_ecrites()
+    for num in corps:
+        if _pret.manquants(corps[num]):
+            corps[num] = ecrites.get(str(num), corps[num])
+    prets_c = {c["id"] for c in CONSTATS
+               if c["id"] in ecrites and not _pret.manquants(ecrites[c["id"]])}
     par_epopee = {}
     for cid, eid, titre, moscow, issues in CAPACITES:
         par_epopee.setdefault(eid, []).append((cid, titre, moscow, issues))
@@ -523,10 +546,10 @@ def livrable(vivantes, classees):
     w("il interdit les dépendances croisées. Le backlog dit donc ce que le code")
     w("dit déjà.")
     w("")
-    w("**Must / Should / Could ordonne, et ne retire rien.** La décision du")
-    w("2026-12-22 met toutes les issues ouvertes au périmètre du tag ; seul le")
-    w("superviseur peut la défaire. Un `Could` ici veut dire « en dernier », pas")
-    w("« hors release ».")
+    w("**Must / Should / Could ordonne, et ne retire rien.** Un `Could` veut dire")
+    w("« en dernier », pas « hors release ». Seule exception, décidée par le PO le")
+    w("2026-12-22 (A1) : les issues de longue portée, C14.1 à C14.4, sont cadrées")
+    w("ici mais **ne retiennent pas le tag**.")
     w("")
     w("Les constats `SEC`, `TST`, `CNF`, `UX`, `EXP`, `MAR` viennent de la revue")
     w("des personas du 2026-12-22, et `RET` du rétrofit (ADR 0061). Un constat")
@@ -561,8 +584,9 @@ def livrable(vivantes, classees):
     w("| Couche(s) | où le code atterrit, donc quelles gardes s'appliquent |")
     w("| Taille + tours | le coût, sur les deux axes |")
     w("")
-    w(f"**{len(pretes)} issues sur {len(vivantes)}** portent les huit. Le relevé")
-    w("d'origine, avant ce travail, donnait **zéro**.")
+    w(f"**{len(pretes)} issues sur {len(vivantes)}** et **{len(prets_c)} constats "
+      f"sur {len(CONSTATS)}** portent les huit,")
+    w("dans le corps de l'issue ou dans `docs/maury/release-0.1.0/stories-vague-*.md`.")
     w("")
     w("Le chiffre n'est pas écrit à la main : `scripts/backlog-pret.py` le relève")
     w("à chaque exécution, et cette page est générée. Un taux de préparation")
@@ -585,20 +609,9 @@ def livrable(vivantes, classees):
     w("### La règle de préparation")
     w("")
     w("Une story est mise au gabarit **quand elle devient la prochaine étape**,")
-    w("pas trois semaines avant. Préparer les 84 d'un coup serait une correction")
-    w("de masse — ce que la méthode range parmi les gestes qui retirent à")
-    w("l'humain les moyens d'assumer — et produirait 84 stories creuses.")
-    w("")
-    w("### Sprint 0 : la story habilitante est fermée")
-    w("")
-    w("BMAD pose que pour un archétype *full-stack*, le Sprint 0 inclut")
-    w("**obligatoirement** le harnais de contrat API, et que sur un projet")
-    w("existant qui en manque, c'est une story de correction structurelle qui")
-    w("**bloque le reste du backlog**.")
-    w("")
-    w("Vérifié : #765 est fermée. Les dix-sept routes `/expenses` et `/invoices`")
-    w("hors contrat OpenAPI — celles qui avaient laissé `line_items` se perdre en")
-    w("silence — y sont. Le backlog n'est pas bloqué à ce titre.")
+    w("pas trois semaines avant. Tout préparer d'un coup serait une correction")
+    w("de masse et produirait des stories creuses. La préparation suit donc les")
+    w("rangs de la section « Ordre » : le rang 1 est écrit, les autres attendent.")
     w("")
 
     for eid, slug, titre, propos in EPOPEES:
@@ -620,8 +633,9 @@ def livrable(vivantes, classees):
             w("")
             pretes = sum(1 for n in issues
                          if not _pret.manquants(corps.get(n, "")))
+            pretes += sum(1 for c in cs if c["id"] in prets_c)
             w(f"**{moscow}** · `cap:{cid}` · {len(issues)} issues, {len(cs)} constats · "
-              f"{cj:.2f} j · {ct} tours · **{pretes}/{len(issues)} prêtes**")
+              f"{cj:.2f} j · {ct} tours · **{pretes}/{len(issues) + len(cs)} prêtes**")
             w("")
             w("| Issue | Titre | Taille | Prête |")
             w("|---|---|---|---|")
@@ -636,7 +650,8 @@ def livrable(vivantes, classees):
                 w(f"| [#{num}](https://github.com/gilmry/koprogo/issues/{num}) "
                   f"| {t} | {issues[num]} | {marque} |")
             for c in cs:
-                w(f"| {c['id']} | {c['titre']} | {c['taille']} | à écrire |")
+                w(f"| {c['id']} | {c['titre']} | {c['taille']} | "
+                  f"{'oui' if c['id'] in prets_c else 'à écrire'} |")
             w("")
 
     w("## Estimation")
@@ -678,8 +693,8 @@ def livrable(vivantes, classees):
       "comptes sont justes. |")
     w("| 5 | C5.2, C5.1, puis les autres `Should` et `Could` de E1 à T8 | "
       "Écrans, communauté, documents, parcours filmés. |")
-    w("| 6 | C14.1 à C14.4 | Longue portée. |")
-    w("| 7 | C9.5 | La revue humaine signée, puis le tag. |")
+    w("| 6 | C9.5 | La revue humaine signée, puis le tag. |")
+    w("| 7 | C14.1 à C14.4 | Longue portée, après le tag (A1). |")
     w("")
     w("C12.2 et C13.1 corrigent des textes publics faux : sans dépendance, elles "
       "peuvent partir dès la signature.")

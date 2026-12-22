@@ -1,7 +1,7 @@
 ---
 feature: release-0.1.0-perimetre-elargi
 phase: Architecture (BMAD, étape 3 sur 5 — Architecte, Architecte sécurité, DPO)
-status: DRAFT, à signer par le PO
+status: SIGNÉ par @gilmry (PO) le 2026-12-22
 date: "2026-12-22"
 authors: [Claude (drafting)]
 ---

@@ -22,7 +22,7 @@
   partout ; reste ouverte la base légale RGPD de l'identité partagée (ADR 0057))
 - **Kit d'origine** : aucun *(moule comparable : `kit-actix`)*
 - **Dernière mise à jour** : 2026-12-22 (par : Claude — **un 🔴 posé** : signer
-  le cadrage de la 0.1.0 élargie. `.foyer` à `826bfda`, diagnostic de rétrofit
+  les stories de la vague 1, cadrage signé. `.foyer` à `826bfda`, diagnostic de rétrofit
   et revue des personas faits)
 - **Dernière mise à jour** : 2026-10-31 (par : Claude — **six 🔴 posés, tous du
   ressort du PO** : la lettre de mission « l'ACP au centre » (#1046) fixe la
@@ -55,23 +55,21 @@ appelle une signature et non une validation.
 
 ## Position courante
 
-### 🔴 0.1.0 élargie : cadrage à signer (2026-12-22)
+### 🔴 0.1.0 élargie : stories de la vague 1 à signer (2026-12-22)
 
-- **Décision du PO** : la 0.1.0 prend toutes les issues ouvertes, le rétrofit
-  Foyer et les constats des nouveaux personas. La 0.1.1 disparaît.
-- **Étape** : phase A, BMAD 5 sur 5. [Brief](docs/maury/release-0.1.0/brief.md),
-  [PRD](docs/maury/release-0.1.0/prd.md),
-  [architecture](docs/maury/release-0.1.0/architecture.md),
-  [plan de vulnérabilités](docs/maury/release-0.1.0/plan-vulnerabilites.md),
-  [backlog](docs/BACKLOG_STRUCTURE_v0_1_0.md) : tous en DRAFT.
+- **Reprise** : [lettre de mission](docs/plans/2026-12-22-lettre-de-mission-0.1.0-elargie.md).
+  À lire en premier.
+- **Signé par le PO le 2026-12-22** (« valide ») : périmètre, brief, PRD,
+  architecture, plan de vulnérabilités, backlog, et les onze recommandations A1
+  à A11 du [brief](docs/maury/release-0.1.0/brief.md).
+- **Attend sa signature** : les [34 stories de la vague
+  1](docs/maury/release-0.1.0/stories-vague-1.md), 24,25 jours.
 - **Preuve jointe** : [validation](docs/maury/release-0.1.0/validation.md)
-  **CONCERNS**, 79/100. 202 issues et 86 constats en 50 capacités ; 191,25 jours
-  en borne haute, hors 16 issues à découper.
-- **Question** : arbitrages A1 à A11 du brief, puis signature.
-- **Bloquant** : GitHub Actions ne tourne plus depuis le 2026-12-16 (A2). Ni
-  gates lourds, ni déploiement.
-- **Règle provisoire** : aucune donnée réelle de copropriété avant la vague 2.
-- **Prochaine action** : stories de la vague 1 aux huit éléments, dès signature.
+  CONCERNS, 84/100. Relecture indépendante non faite.
+- **Bloquant** : aucun run des workflows du dépôt depuis le 2026-12-16. Le PO
+  réactive GitHub Actions (A2). Ni gates lourds, ni déploiement d'ici là.
+- **Règle** : aucune donnée réelle de copropriété avant la fin de la vague 2.
+- **Prochaine action** : signature, relecture indépendante, Gantt, puis bloc A.
 
 ### 🔴 L'ACP au centre : six décisions avant les lots 2 à 5 (#1046, 2026-10-31)
 
@@ -513,6 +511,8 @@ du défaut avec un témoin d'interruption (le minimum, déjà décrit dans #880)
   (ADR 0061) ; brief de la 0.1.1 en DRAFT.
 - 2026-12-22 — **0.1.0 élargie** : revue par les personas de Foyer (88 constats,
   82 après fusion), 95 issues rattachées, chaîne BMAD complète en DRAFT.
+- 2026-12-22 — **Cadrage signé par le PO**, A1 à A11 retenus. Stories de la
+  vague 1 écrites, à signer.
 - 2026-09-17 — **340 ✓ / 2 ✘.** Quatorze teardowns supprimaient le monde de
   scénario, un fixture PARTAGÉ par dix specs. Chacun détruisait la
   précondition des suivants, qui devaient le reconstruire (44 s) contre un

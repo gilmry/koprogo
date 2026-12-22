@@ -32,3 +32,8 @@ et relancer un cadrage BMAD pour la 0.1.1.
   832 tests Vitest, build, 70 tests du banc mobile : verts.
 - `e2e_auth`, `e2e_two_factor`, `e2e_mcp_sse` : 37 tests verts.
 - Non joués ici : les autres suites d'intégration, BDD et Playwright complet.
+
+## Après signature
+
+- Signature du PO enregistrée, 34 stories de la vague 1 écrites.
+- Lettre de mission : `docs/plans/2026-12-22-lettre-de-mission-0.1.0-elargie.md`.

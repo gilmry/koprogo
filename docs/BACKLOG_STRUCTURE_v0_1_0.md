@@ -4,14 +4,12 @@ projet: KoproGo
 jalon: v0.1.0
 genere_par: scripts/backlog-structure.py
 signature_humaine:
-  date: null
-  nom: null
-  role: null
+  date: "2026-12-22"
+  nom: "@gilmry"
+  role: Product Owner / superviseur
   etat: >-
-    NON SIGNÉ. Périmètre élargi le 2026-12-22 à la demande du PO : toutes les
-    issues ouvertes, le rétrofit et les constats des personas. La signature du
-    2026-10-20 (107 issues) ne couvre pas cet ajout ; elle reste lisible dans
-    l'historique git.
+    SIGNÉ. Périmètre élargi et onze recommandations validés (« valide »). Les
+    16 issues de longue portée ne retiennent pas le tag (A1).
 ---
 
 # Backlog structuré — v0.1.0
@@ -34,10 +32,10 @@ Les épopées de domaine ne sont pas inventées ici : ce sont les **quatre**
 il interdit les dépendances croisées. Le backlog dit donc ce que le code
 dit déjà.
 
-**Must / Should / Could ordonne, et ne retire rien.** La décision du
-2026-12-22 met toutes les issues ouvertes au périmètre du tag ; seul le
-superviseur peut la défaire. Un `Could` ici veut dire « en dernier », pas
-« hors release ».
+**Must / Should / Could ordonne, et ne retire rien.** Un `Could` veut dire
+« en dernier », pas « hors release ». Seule exception, décidée par le PO le
+2026-12-22 (A1) : les issues de longue portée, C14.1 à C14.4, sont cadrées
+ici mais **ne retiennent pas le tag**.
 
 Les constats `SEC`, `TST`, `CNF`, `UX`, `EXP`, `MAR` viennent de la revue
 des personas du 2026-12-22, et `RET` du rétrofit (ADR 0061). Un constat
@@ -69,8 +67,8 @@ fabrication ; le Scrum Master de conception l'écrit sans détour :
 | Couche(s) | où le code atterrit, donc quelles gardes s'appliquent |
 | Taille + tours | le coût, sur les deux axes |
 
-**64 issues sur 202** portent les huit. Le relevé
-d'origine, avant ce travail, donnait **zéro**.
+**79 issues sur 202** et **19 constats sur 86** portent les huit,
+dans le corps de l'issue ou dans `docs/maury/release-0.1.0/stories-vague-*.md`.
 
 Le chiffre n'est pas écrit à la main : `scripts/backlog-pret.py` le relève
 à chaque exécution, et cette page est générée. Un taux de préparation
@@ -93,20 +91,9 @@ défaut est remis, et le test doit échouer.**
 ### La règle de préparation
 
 Une story est mise au gabarit **quand elle devient la prochaine étape**,
-pas trois semaines avant. Préparer les 84 d'un coup serait une correction
-de masse — ce que la méthode range parmi les gestes qui retirent à
-l'humain les moyens d'assumer — et produirait 84 stories creuses.
-
-### Sprint 0 : la story habilitante est fermée
-
-BMAD pose que pour un archétype *full-stack*, le Sprint 0 inclut
-**obligatoirement** le harnais de contrat API, et que sur un projet
-existant qui en manque, c'est une story de correction structurelle qui
-**bloque le reste du backlog**.
-
-Vérifié : #765 est fermée. Les dix-sept routes `/expenses` et `/invoices`
-hors contrat OpenAPI — celles qui avaient laissé `line_items` se perdre en
-silence — y sont. Le backlog n'est pas bloqué à ce titre.
+pas trois semaines avant. Tout préparer d'un coup serait une correction
+de masse et produirait des stories creuses. La préparation suit donc les
+rangs de la section « Ordre » : le rang 1 est écrit, les autres attendent.
 
 ## E1 — Copropriété — le jumeau juridique
 
@@ -116,7 +103,7 @@ Le contexte borné qui ne dépend de rien : ce que la loi belge dit d'une assemb
 
 ### C1.1 — Une assemblée générale aboutit, de la convocation au PV
 
-**Must** · `cap:C1.1` · 8 issues, 5 constats · 10.00 j · 40 tours · **3/8 prêtes**
+**Must** · `cap:C1.1` · 8 issues, 5 constats · 10.00 j · 40 tours · **3/13 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -164,7 +151,7 @@ Le contexte borné qui ne dépend de rien : ce que la loi belge dit d'une assemb
 
 ### C1.5 — L'état daté a un destinataire identifié
 
-**Should** · `cap:C1.5` · 1 issues, 1 constats · 1.75 j · 7 tours · **1/1 prêtes**
+**Should** · `cap:C1.5` · 1 issues, 1 constats · 1.75 j · 7 tours · **1/2 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -173,7 +160,7 @@ Le contexte borné qui ne dépend de rien : ce que la loi belge dit d'une assemb
 
 ### C1.6 — Un incident se signale, se confie et se clôt avec son rapport
 
-**Should** · `cap:C1.6` · 2 issues, 1 constats · 2.00 j · 8 tours · **0/2 prêtes**
+**Should** · `cap:C1.6` · 2 issues, 1 constats · 2.00 j · 8 tours · **0/3 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -183,7 +170,7 @@ Le contexte borné qui ne dépend de rien : ce que la loi belge dit d'une assemb
 
 ### C1.7 — La copropriété survit au changement de syndic
 
-**Must** · `cap:C1.7` · 11 issues, 1 constats · 7.25 j · 29 tours · **0/11 prêtes**
+**Must** · `cap:C1.7` · 11 issues, 1 constats · 7.25 j · 29 tours · **0/12 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -237,7 +224,7 @@ Connaît `copropriete` : une charge se répartit sur des quotités, elle ne peut
 
 ### C2.5 — La comptabilité d'une ACP est juste et lisible
 
-**Must** · `cap:C2.5` · 8 issues, 2 constats · 8.00 j · 32 tours · **0/8 prêtes**
+**Must** · `cap:C2.5` · 8 issues, 2 constats · 8.00 j · 32 tours · **0/10 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -254,7 +241,7 @@ Connaît `copropriete` : une charge se répartit sur des quotités, elle ne peut
 
 ### C2.6 — Un copropriétaire peut régler ce qu'on lui demande
 
-**Must** · `cap:C2.6` · 0 issues, 1 constats · 1.00 j · 4 tours · **0/0 prêtes**
+**Must** · `cap:C2.6` · 0 issues, 1 constats · 1.00 j · 4 tours · **0/1 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -303,7 +290,7 @@ Ne dépend de rien. Qui est l'appelant, ce qu'il a le droit de voir, et ce qu'il
 
 ### C4.1 — Toute route décide de l'identité qu'elle reçoit
 
-**Must** · `cap:C4.1` · 13 issues, 10 constats · 14.50 j · 58 tours · **1/13 prêtes**
+**Must** · `cap:C4.1` · 13 issues, 10 constats · 14.50 j · 58 tours · **1/23 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -349,7 +336,7 @@ Ne dépend de rien. Qui est l'appelant, ce qu'il a le droit de voir, et ce qu'il
 
 ### C4.4 — Un prestataire reçoit un seul lien
 
-**Should** · `cap:C4.4` · 2 issues, 1 constats · 2.50 j · 10 tours · **1/2 prêtes**
+**Should** · `cap:C4.4` · 2 issues, 1 constats · 2.50 j · 10 tours · **1/3 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -392,7 +379,7 @@ Ne dépend de rien. Qui est l'appelant, ce qu'il a le droit de voir, et ce qu'il
 
 ### C4.8 — Le MCP applique les mêmes droits que l'API
 
-**Must** · `cap:C4.8` · 6 issues, 2 constats · 4.00 j · 16 tours · **0/6 prêtes**
+**Must** · `cap:C4.8` · 6 issues, 2 constats · 4.00 j · 16 tours · **0/8 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -407,7 +394,7 @@ Ne dépend de rien. Qui est l'appelant, ce qu'il a le droit de voir, et ce qu'il
 
 ### C4.9 — Compte, rôle et session sont sûrs de bout en bout
 
-**Must** · `cap:C4.9` · 9 issues, 8 constats · 10.00 j · 40 tours · **0/9 prêtes**
+**Must** · `cap:C4.9` · 9 issues, 8 constats · 10.00 j · 40 tours · **0/17 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -437,7 +424,7 @@ Ne livre aucune capacité métier : elle rend les autres atteignables. BMAD la r
 
 ### C5.1 — Le socle visuel : jetons, icônes, libellés traduits
 
-**Should** · `cap:C5.1` · 11 issues, 4 constats · 9.25 j · 37 tours · **2/11 prêtes**
+**Should** · `cap:C5.1` · 11 issues, 4 constats · 9.25 j · 37 tours · **2/15 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -504,16 +491,16 @@ Sprint 0 continué. Ce qui permet de BOUCLER : sans lui, aucune autre capacité 
 
 ### C7.1 — La recette peut se connecter et s'exécuter
 
-**Must** · `cap:C7.1` · 6 issues, 0 constats · 3.50 j · 14 tours · **1/6 prêtes**
+**Must** · `cap:C7.1` · 6 issues, 0 constats · 3.50 j · 14 tours · **4/6 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
 | [#880](https://github.com/gilmry/koprogo/issues/880) | Le gate e2e mesure contre un backend en hot reload : une recompilation en cou… | M | oui |
-| [#942](https://github.com/gilmry/koprogo/issues/942) | Campagne e2e : 2 échecs restants, tous deux des décisions | S | manque 6/8 |
+| [#942](https://github.com/gilmry/koprogo/issues/942) | Campagne e2e : 2 échecs restants, tous deux des décisions | S | oui |
 | [#954](https://github.com/gilmry/koprogo/issues/954) | La base de recette grossit de ~640 organisations par campagne : le gate se dé… | S | à fermer ? |
 | [#955](https://github.com/gilmry/koprogo/issues/955) | 630 lignes de monde de scénario que personne n'importe, et dont le message d'… | S | à fermer ? |
-| [#966](https://github.com/gilmry/koprogo/issues/966) | Characterization E2E Gate rouge depuis le 2026-09-14 | M | manque 8/8 |
-| [#983](https://github.com/gilmry/koprogo/issues/983) | check-no-local-helpers.sh est rouge depuis quatre mois et rien ne l'exécute | S | manque 8/8 |
+| [#966](https://github.com/gilmry/koprogo/issues/966) | Characterization E2E Gate rouge depuis le 2026-09-14 | M | oui |
+| [#983](https://github.com/gilmry/koprogo/issues/983) | check-no-local-helpers.sh est rouge depuis quatre mois et rien ne l'exécute | S | oui |
 
 ### C7.2 — La taxonomie des tests est la gate de release
 
@@ -527,45 +514,45 @@ Sprint 0 continué. Ce qui permet de BOUCLER : sans lui, aucune autre capacité 
 
 ### C7.3 — La boucle d'agents peut tourner
 
-**Must** · `cap:C7.3` · 1 issues, 0 constats · 1.00 j · 4 tours · **0/1 prêtes**
+**Must** · `cap:C7.3` · 1 issues, 0 constats · 1.00 j · 4 tours · **1/1 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
-| [#999](https://github.com/gilmry/koprogo/issues/999) | Rétrofit de KoproGo avec l'autopilote Foyer (porte rétrofit du jalon zéro) | L | manque 7/8 |
+| [#999](https://github.com/gilmry/koprogo/issues/999) | Rétrofit de KoproGo avec l'autopilote Foyer (porte rétrofit du jalon zéro) | L | oui |
 
 ### C7.4 — Un même jeu de gates en local, sur feature/dev et sur main
 
-**Must** · `cap:C7.4` · 14 issues, 13 constats · 19.00 j · 76 tours · **1/14 prêtes**
+**Must** · `cap:C7.4` · 14 issues, 13 constats · 19.00 j · 76 tours · **24/27 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
-| [#938](https://github.com/gilmry/koprogo/issues/938) | garde-chemins-api sous-compte : les gabarits à deux interpolations lui échappent | S | manque 8/8 |
-| [#940](https://github.com/gilmry/koprogo/issues/940) | La branche déployée n'exécute jamais la campagne e2e : 7 specs sur 113 | M | manque 8/8 |
+| [#938](https://github.com/gilmry/koprogo/issues/938) | garde-chemins-api sous-compte : les gabarits à deux interpolations lui échappent | S | oui |
+| [#940](https://github.com/gilmry/koprogo/issues/940) | La branche déployée n'exécute jamais la campagne e2e : 7 specs sur 113 | M | oui |
 | [#957](https://github.com/gilmry/koprogo/issues/957) | Le gate integration est inscrit vert et rouge en CI : sept tests de vote en A… | S | à fermer ? |
 | [#958](https://github.com/gilmry/koprogo/issues/958) | garde_paniques_en_production compte les commentaires : expliquer un correctif… | S | à fermer ? |
 | [#959](https://github.com/gilmry/koprogo/issues/959) | Aucune garde ne confronte les ancres des personas au code : journal-entry-for… | S | à fermer ? |
-| [#1039](https://github.com/gilmry/koprogo/issues/1039) | fix(hooks): le pre-push vérifie l'arbre des conteneurs de dev, pas le commit … | M | manque 8/8 |
-| [#1048](https://github.com/gilmry/koprogo/issues/1048) | ci(make): le Playwright de make ci n'est pas bloquant, 155 échecs passent en … | M | manque 8/8 |
-| [#1088](https://github.com/gilmry/koprogo/issues/1088) | test(e2e): 3 scénarios Documentation Vivante rouges dans une étape non bloquante | M | manque 8/8 |
+| [#1039](https://github.com/gilmry/koprogo/issues/1039) | fix(hooks): le pre-push vérifie l'arbre des conteneurs de dev, pas le commit … | M | oui |
+| [#1048](https://github.com/gilmry/koprogo/issues/1048) | ci(make): le Playwright de make ci n'est pas bloquant, 155 échecs passent en … | M | oui |
+| [#1088](https://github.com/gilmry/koprogo/issues/1088) | test(e2e): 3 scénarios Documentation Vivante rouges dans une étape non bloquante | M | oui |
 | [#1093](https://github.com/gilmry/koprogo/issues/1093) | fix(hooks): l'export OpenAPI vide openapi.json quand il échoue et cache l'erreur | S | oui |
-| [#1140](https://github.com/gilmry/koprogo/issues/1140) | ci(build): binaires périmés entre worktrees qui partagent un volume de build | M | manque 8/8 |
-| [#1141](https://github.com/gilmry/koprogo/issues/1141) | fix(hooks): le pre-commit indexe aussi les liens symboliques non suivis | S | manque 8/8 |
-| [#1142](https://github.com/gilmry/koprogo/issues/1142) | ci: un barrage rouge sur feature/dev ne prévient personne | S | manque 8/8 |
-| [#1144](https://github.com/gilmry/koprogo/issues/1144) | fix(hooks): un push coupé après un hook vert d'une heure et demie | M | manque 8/8 |
-| [#1149](https://github.com/gilmry/koprogo/issues/1149) | ci: les gates scriptés du barrage ne tournent ni au pre-push ni sur les PR | M | manque 8/8 |
-| SEC-04 | Rendre la garde automatique de cloisonnement plus précise | M | à écrire |
-| TST-03 | Faire échouer les scénarios BDD dont une étape n'est pas définie | M | à écrire |
-| TST-04 | Remplacer les étapes BDD qui n'affirment rien | L | à écrire |
-| TST-06 | Rendre décisifs les tests d'API sans assertion ou trop permissifs | L | à écrire |
-| TST-07 | Exécuter en CI les 4 harnais d'intégration que la garde ne voit pas | S | à écrire |
-| TST-12 | Réactiver ou retirer les tests Playwright désactivés | M | à écrire |
-| TST-14 | Faire tourner les suites MCP et grille, ou les retirer | S | à écrire |
-| TST-15 | Installer un catalogue de mutants déclarés | M | à écrire |
-| EXP-01 | Réactiver GitHub Actions : aucun commit n'est construit ni déployé depuis le gel du 16-12 | S | à écrire |
-| RET-01 | Entrée unique harness/ci.sh et AGENTS.md, sous les noms de gates Foyer | M | à écrire |
-| RET-02 | Plancher : secrets triés, SBOM, réversibilité exécutée des nouvelles migrations | L | à écrire |
-| RET-03 | Modèle de menaces SEC-xxx et gate trace-sec sur les frontières de confiance | L | à écrire |
-| RET-04 | SAST et fuzz du contrat, d'abord en rapport trié | L | à écrire |
+| [#1140](https://github.com/gilmry/koprogo/issues/1140) | ci(build): binaires périmés entre worktrees qui partagent un volume de build | M | oui |
+| [#1141](https://github.com/gilmry/koprogo/issues/1141) | fix(hooks): le pre-commit indexe aussi les liens symboliques non suivis | S | oui |
+| [#1142](https://github.com/gilmry/koprogo/issues/1142) | ci: un barrage rouge sur feature/dev ne prévient personne | S | oui |
+| [#1144](https://github.com/gilmry/koprogo/issues/1144) | fix(hooks): un push coupé après un hook vert d'une heure et demie | M | oui |
+| [#1149](https://github.com/gilmry/koprogo/issues/1149) | ci: les gates scriptés du barrage ne tournent ni au pre-push ni sur les PR | M | oui |
+| SEC-04 | Rendre la garde automatique de cloisonnement plus précise | M | oui |
+| TST-03 | Faire échouer les scénarios BDD dont une étape n'est pas définie | M | oui |
+| TST-04 | Remplacer les étapes BDD qui n'affirment rien | L | oui |
+| TST-06 | Rendre décisifs les tests d'API sans assertion ou trop permissifs | L | oui |
+| TST-07 | Exécuter en CI les 4 harnais d'intégration que la garde ne voit pas | S | oui |
+| TST-12 | Réactiver ou retirer les tests Playwright désactivés | M | oui |
+| TST-14 | Faire tourner les suites MCP et grille, ou les retirer | S | oui |
+| TST-15 | Installer un catalogue de mutants déclarés | M | oui |
+| EXP-01 | Réactiver GitHub Actions : aucun commit n'est construit ni déployé depuis le gel du 16-12 | S | oui |
+| RET-01 | Entrée unique harness/ci.sh et AGENTS.md, sous les noms de gates Foyer | M | oui |
+| RET-02 | Plancher : secrets triés, SBOM, réversibilité exécutée des nouvelles migrations | L | oui |
+| RET-03 | Modèle de menaces SEC-xxx et gate trace-sec sur les frontières de confiance | L | oui |
+| RET-04 | SAST et fuzz du contrat, d'abord en rapport trié | L | oui |
 
 ## T4 — Documentation vivante multi-persona
 
@@ -628,7 +615,7 @@ Le déploiement, l'IaC, les vulnérabilités, et les garde-fous des agents.
 
 ### C9.1 — Le déploiement tient la charge et le partage du réseau
 
-**Should** · `cap:C9.1` · 7 issues, 1 constats · 5.75 j · 23 tours · **3/7 prêtes**
+**Should** · `cap:C9.1` · 7 issues, 1 constats · 5.75 j · 23 tours · **3/8 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -653,18 +640,18 @@ Le déploiement, l'IaC, les vulnérabilités, et les garde-fous des agents.
 
 ### C9.3 — Les vulnérabilités connues sont fermées
 
-**Should** · `cap:C9.3` · 2 issues, 6 constats · 5.25 j · 21 tours · **1/2 prêtes**
+**Should** · `cap:C9.3` · 2 issues, 6 constats · 5.25 j · 21 tours · **8/8 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
 | [#432](https://github.com/gilmry/koprogo/issues/432) | Security — 14 dependabot vulnerabilities sur main (5 high / 3 moderate / 6 low) | M | oui |
-| [#1053](https://github.com/gilmry/koprogo/issues/1053) | ci(security): audits et lint IaC rouges, la promotion sur main est bloquée | M | manque 8/8 |
-| EXP-02 | Constat réservé (détail remis au PO hors dépôt) | S | à écrire |
-| EXP-03 | Constat réservé (détail remis au PO hors dépôt) | S | à écrire |
-| EXP-10 | Constat réservé (détail remis au PO hors dépôt) | S | à écrire |
-| EXP-11 | Écrire le plan de gestion des vulnérabilités et compléter la politique de divulgation | M | à écrire |
-| EXP-13 | Épingler images de base et actions par empreinte, et scanner l'image publiée | M | à écrire |
-| EXP-14 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire |
+| [#1053](https://github.com/gilmry/koprogo/issues/1053) | ci(security): audits et lint IaC rouges, la promotion sur main est bloquée | M | oui |
+| EXP-02 | Constat réservé (détail remis au PO hors dépôt) | S | oui |
+| EXP-03 | Constat réservé (détail remis au PO hors dépôt) | S | oui |
+| EXP-10 | Constat réservé (détail remis au PO hors dépôt) | S | oui |
+| EXP-11 | Écrire le plan de gestion des vulnérabilités et compléter la politique de divulgation | M | oui |
+| EXP-13 | Épingler images de base et actions par empreinte, et scanner l'image publiée | M | oui |
+| EXP-14 | Constat réservé (détail remis au PO hors dépôt) | M | oui |
 
 ### C9.4 — Les garde-fous des agents sont audités
 
@@ -685,7 +672,7 @@ Le déploiement, l'IaC, les vulnérabilités, et les garde-fous des agents.
 
 ### C9.6 — Une donnée réelle se sauvegarde et se restaure
 
-**Must** · `cap:C9.6` · 0 issues, 5 constats · 4.00 j · 16 tours · **0/0 prêtes**
+**Must** · `cap:C9.6` · 0 issues, 5 constats · 4.00 j · 16 tours · **0/5 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -717,7 +704,7 @@ Ce que la personne concernée peut exiger, et ce que les documents publiés affi
 
 ### C12.1 — Une personne exerce ses droits sur ses données
 
-**Must** · `cap:C12.1` · 0 issues, 7 constats · 5.00 j · 20 tours · **0/0 prêtes**
+**Must** · `cap:C12.1` · 0 issues, 7 constats · 5.00 j · 20 tours · **0/7 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -731,7 +718,7 @@ Ce que la personne concernée peut exiger, et ce que les documents publiés affi
 
 ### C12.2 — Les documents publiés disent ce que le produit fait
 
-**Must** · `cap:C12.2` · 0 issues, 6 constats · 4.00 j · 16 tours · **0/0 prêtes**
+**Must** · `cap:C12.2` · 0 issues, 6 constats · 4.00 j · 16 tours · **0/6 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -750,7 +737,7 @@ Un besoin non réfuté reste une hypothèse. Rien dans le dépôt ne prouve enco
 
 ### C13.1 — Les pages publiques disent vrai et ouvrent une entrée
 
-**Must** · `cap:C13.1` · 0 issues, 9 constats · 5.00 j · 20 tours · **0/0 prêtes**
+**Must** · `cap:C13.1` · 0 issues, 9 constats · 5.00 j · 20 tours · **0/9 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -766,7 +753,7 @@ Un besoin non réfuté reste une hypothèse. Rien dans le dépôt ne prouve enco
 
 ### C13.2 — Un premier client est nommé et suivi
 
-**Should** · `cap:C13.2` · 0 issues, 3 constats · 2.00 j · 8 tours · **0/0 prêtes**
+**Should** · `cap:C13.2` · 0 issues, 3 constats · 2.00 j · 8 tours · **0/3 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -862,8 +849,8 @@ départ falsifiable ; les publier comme un engagement serait une faute.
 | 3 | C1.7, C4.6, C4.7, C4.2 | L'ACP au centre : mandat, accès, rattachement, puis isolation en base. |
 | 4 | C1.1, C1.3, C1.8, C2.4, C2.5, C2.6 | L'assemblée aboutit et les comptes sont justes. |
 | 5 | C5.2, C5.1, puis les autres `Should` et `Could` de E1 à T8 | Écrans, communauté, documents, parcours filmés. |
-| 6 | C14.1 à C14.4 | Longue portée. |
-| 7 | C9.5 | La revue humaine signée, puis le tag. |
+| 6 | C9.5 | La revue humaine signée, puis le tag. |
+| 7 | C14.1 à C14.4 | Longue portée, après le tag (A1). |
 
 C12.2 et C13.1 corrigent des textes publics faux : sans dépendance, elles peuvent partir dès la signature.
 
