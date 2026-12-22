@@ -592,24 +592,30 @@ impl AuthUseCases {
     }
 
     /// Défi émis après le mot de passe d'un compte à second facteur :
-    /// `{échéance}.{id}.{hmac}`. Ce n'est pas un JWT : aucune route protégée
-    /// ne l'accepte comme jeton d'accès.
+    /// `{échéance}.{aléa}.{id}.{hmac}`. Ce n'est pas un JWT : aucune route
+    /// protégée ne l'accepte comme jeton d'accès.
+    ///
+    /// L'aléa rend chaque défi unique. Sans lui, deux connexions du même
+    /// compte dans la même seconde recevaient le même défi : une fois le
+    /// premier franchi, le second était refusé malgré un code juste.
     pub fn emettre_defi_second_facteur(&self, user_id: Uuid) -> Option<String> {
         let echeance = Utc::now().timestamp() + DUREE_DEFI_SECONDES;
-        let signe = self.signer_identifiant(&format!("defi-2fa:{echeance}"), user_id)?;
-        Some(format!("{echeance}.{signe}"))
+        let alea = Uuid::new_v4();
+        let signe = self.signer_identifiant(&format!("defi-2fa:{echeance}:{alea}"), user_id)?;
+        Some(format!("{echeance}.{alea}.{signe}"))
     }
 
     /// Le compte visé par un défi encore valable : signature bonne, échéance
     /// non passée, moins de `ESSAIS_PAR_DEFI` codes faux, jamais utilisé.
     pub fn compte_du_defi(&self, defi: &str) -> Result<Uuid, AppError> {
-        let (echeance, signe) = defi.split_once('.').ok_or(AppError::InvalidCredentials)?;
+        let (echeance, reste) = defi.split_once('.').ok_or(AppError::InvalidCredentials)?;
+        let (alea, signe) = reste.split_once('.').ok_or(AppError::InvalidCredentials)?;
         let echeance: i64 = echeance.parse().map_err(|_| AppError::InvalidCredentials)?;
         if Utc::now().timestamp() > echeance {
             return Err(AppError::InvalidCredentials);
         }
         let user_id = self
-            .verifier_identifiant(&format!("defi-2fa:{echeance}"), signe)
+            .verifier_identifiant(&format!("defi-2fa:{echeance}:{alea}"), signe)
             .ok_or(AppError::InvalidCredentials)?;
         let essais = self
             .essais_defi
@@ -782,14 +788,28 @@ mod tests {
         assert!(uc.compte_du_defi(&franchi).is_err(), "défi déjà franchi");
     }
 
+    /// Reconnexion immédiate : le premier défi franchi ne condamne pas le
+    /// second. Vingt émissions tiennent largement dans la même seconde.
+    #[test]
+    fn edge_deux_defis_de_la_meme_seconde_sont_independants() {
+        let uc = use_cases_seuls();
+        let id = Uuid::new_v4();
+        for _ in 0..20 {
+            let defi = uc.emettre_defi_second_facteur(id).unwrap();
+            assert_eq!(uc.compte_du_defi(&defi).unwrap(), id);
+            uc.clore_defi(&defi);
+        }
+    }
+
     #[test]
     fn security_un_defi_echu_ou_forge_est_refuse() {
         let uc = use_cases_seuls();
         let id = Uuid::new_v4();
         let passe = Utc::now().timestamp() - 1;
+        let alea = Uuid::new_v4();
         let echu = format!(
-            "{passe}.{}",
-            uc.signer_identifiant(&format!("defi-2fa:{passe}"), id)
+            "{passe}.{alea}.{}",
+            uc.signer_identifiant(&format!("defi-2fa:{passe}:{alea}"), id)
                 .unwrap()
         );
         assert!(uc.compte_du_defi(&echu).is_err(), "défi échu");
@@ -799,8 +819,13 @@ mod tests {
         let (_, signe) = defi.split_once('.').unwrap();
         let repousse = format!("{}.{signe}", Utc::now().timestamp() + 86_400);
         assert!(uc.compte_du_defi(&repousse).is_err(), "échéance repoussée");
+        // Aléa changé sans re-signer : un défi clos ne se rejoue pas ainsi.
+        let (echeance, reste) = defi.split_once('.').unwrap();
+        let (_, signature) = reste.split_once('.').unwrap();
+        let rejoue = format!("{echeance}.{}.{signature}", Uuid::new_v4());
+        assert!(uc.compte_du_defi(&rejoue).is_err(), "aléa changé");
         let autre = format!(
-            "{}.{}",
+            "{}.{alea}.{}",
             Utc::now().timestamp() + 60,
             uc.signer_identifiant("ouverture-convocation", id).unwrap()
         );

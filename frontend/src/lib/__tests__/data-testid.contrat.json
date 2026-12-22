@@ -1,6 +1,6 @@
 {
   "genere_le": "2026-09-06",
-  "commentaire": "Contrat gele AVANT la refonte UX. Voir garde-data-testid.test.ts. — 2026-09-08 : `document-list` retiré, il désignait DEUX écrans à la fois (la page /documents et les pièces jointes d'une assemblée). Un nom par écran : `documents-list`, `meeting-documents-list`, `expense-documents-list`. `buildings-list` est passée du contenu au conteneur, `buildings-rows` et `buildings-empty` la remplacent à l'intérieur. Cf. #832. — 2026-09-14 (#868) : trois ancrages désignaient chacun DEUX composants co-montables sur le même écran (strict-mode violation potentielle) : `building-selector-empty` (ancien `components/BuildingSelector.svelte` renommé `page-building-selector-empty`, la barre de contexte garde `building-selector-empty`), `delete-inspection-button` (le panneau `InspectionDetail` renommé `inspection-detail-delete-button`, la ligne de `InspectionList` garde `delete-inspection-button`), `cancel-button` (le formulaire d'upload de `ExpenseDocuments` renommé `expense-documents-cancel-button`, `ExpenseDetail` garde `cancel-button`). Voir `garde-testid-partages.test.ts` pour la classification complète des ancrages partagés.",
+  "commentaire": "Contrat gele AVANT la refonte UX. Voir garde-data-testid.test.ts. — 2026-09-08 : `document-list` retiré, il désignait DEUX écrans à la fois (la page /documents et les pièces jointes d'une assemblée). Un nom par écran : `documents-list`, `meeting-documents-list`, `expense-documents-list`. `buildings-list` est passée du contenu au conteneur, `buildings-rows` et `buildings-empty` la remplacent à l'intérieur. Cf. #832. — 2026-09-14 (#868) : trois ancrages désignaient chacun DEUX composants co-montables sur le même écran (strict-mode violation potentielle) : `building-selector-empty` (ancien `components/BuildingSelector.svelte` renommé `page-building-selector-empty`, la barre de contexte garde `building-selector-empty`), `delete-inspection-button` (le panneau `InspectionDetail` renommé `inspection-detail-delete-button`, la ligne de `InspectionList` garde `delete-inspection-button`), `cancel-button` (le formulaire d'upload de `ExpenseDocuments` renommé `expense-documents-cancel-button`, `ExpenseDetail` garde `cancel-button`). Voir `garde-testid-partages.test.ts` pour la classification complète des ancrages partagés. — 2026-12-22 (#1155) : `home-register-cta` et `home-register-link` retirés, l'inscription publique est fermée et l'accueil ne propose plus de créer un compte ; l'appel à l'action renvoie à la connexion (`home-login-cta`).",
   "litteraux": [
     "accept-quote-button",
     "accountant",
@@ -678,8 +678,6 @@
     "home-nav-features",
     "home-nav-ideas",
     "home-nav-youtube",
-    "home-register-cta",
-    "home-register-link",
     "home-youtube-cta",
     "input-first",
     "input-meeting-date",

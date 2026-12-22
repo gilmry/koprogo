@@ -959,6 +959,9 @@
           "400": {
             "description": "Bad Request"
           },
+          "403": {
+            "description": "Forbidden: public registration is closed"
+          },
           "404": {
             "description": "Not Found"
           },

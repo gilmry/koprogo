@@ -6275,6 +6275,13 @@ export interface operations {
         };
         content?: never;
       };
+      /** @description Forbidden: public registration is closed */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Not Found */
       404: {
         headers: {

@@ -8,6 +8,7 @@ import { test, expect } from "@playwright/test";
  */
 
 import { API_BASE } from "./helpers/adresses";
+import { adminLogin } from "./helpers/auth";
 
 test.describe("Login - Authentication Flow", () => {
   test("@happy should display login form with email and password fields", async ({
@@ -41,7 +42,9 @@ test.describe("Login - Authentication Flow", () => {
     const email = `login-test-${timestamp}@example.com`;
     const password = "test123456";
 
-    // Register via API
+    // Le compte est créé par le superadmin : l'inscription publique est
+    // fermée (#1155).
+    const adminToken = await adminLogin(page);
     const regResponse = await page.request.post(`${API_BASE}/auth/register`, {
       data: {
         email,
@@ -50,6 +53,7 @@ test.describe("Login - Authentication Flow", () => {
         last_name: `Test${timestamp}`,
         role: "owner",
       },
+      headers: { Authorization: `Bearer ${adminToken}` },
     });
     expect(regResponse.ok()).toBeTruthy();
 

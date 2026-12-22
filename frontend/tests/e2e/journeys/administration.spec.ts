@@ -46,6 +46,10 @@ test.describe(`Parcours de référence — ${parcours.titre}`, () => {
       // `permissions.ts:96` pose ADMIN_ROLES = {"superadmin", "admin"}.
       // `UserRole::from_str` n'accepte pas "admin". Ce test fige l'écart
       // plutôt que de le laisser se découvrir en filmant.
+      //
+      // La demande vient du superadmin : un anonyme serait refusé quel que
+      // soit le rôle (#1155), et le test ne prouverait plus rien.
+      const adminToken = await adminLogin(page);
       const inscription = await page.request.post(`${API_BASE}/auth/register`, {
         data: {
           email: `faux-admin-${horodatage}@example.com`,
@@ -54,8 +58,12 @@ test.describe(`Parcours de référence — ${parcours.titre}`, () => {
           last_name: "Admin",
           role: "admin",
         },
+        headers: { Authorization: `Bearer ${adminToken}` },
       });
 
+      expect(inscription.status(), "refus dû au rôle, pas à l'appelant").toBe(
+        400,
+      );
       expect(
         inscription.ok(),
         "si cette inscription RÉUSSIT, le rôle `admin` est devenu réel et " +
