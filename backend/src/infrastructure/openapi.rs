@@ -84,6 +84,13 @@ use utoipa_swagger_ui::SwaggerUi;
         crate::infrastructure::web::handlers::unit_owner_handlers::designate_voting_representative,
         // Auth
         crate::infrastructure::web::handlers::auth_handlers::login,
+        crate::infrastructure::web::handlers::auth_handlers::login_second_facteur,
+        crate::infrastructure::web::handlers::two_factor_handlers::setup_2fa,
+        crate::infrastructure::web::handlers::two_factor_handlers::enable_2fa,
+        crate::infrastructure::web::handlers::two_factor_handlers::verify_2fa,
+        crate::infrastructure::web::handlers::two_factor_handlers::disable_2fa,
+        crate::infrastructure::web::handlers::two_factor_handlers::regenerate_backup_codes,
+        crate::infrastructure::web::handlers::two_factor_handlers::get_2fa_status,
         crate::infrastructure::web::handlers::auth_handlers::register,
         crate::infrastructure::web::handlers::auth_handlers::refresh_token,
         crate::infrastructure::web::handlers::auth_handlers::switch_role,
@@ -223,6 +230,7 @@ use utoipa_swagger_ui::SwaggerUi;
         crate::infrastructure::web::handlers::mandate_handlers::revoke_mandate,
         // Users — org-scoped listing (syndic org-users-endpoint)
         crate::infrastructure::web::handlers::user_handlers::list_organization_users,
+        crate::infrastructure::web::handlers::user_handlers::reset_user_second_factor,
         // RoleAssignment — CRUD REST (Story B0bis — gap Story 3.1)
         crate::infrastructure::web::handlers::role_assignment_handlers::assign_role,
         crate::infrastructure::web::handlers::role_assignment_handlers::list_role_assignments_for_user,

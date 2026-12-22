@@ -4,7 +4,9 @@ use crate::application::dto::{
 };
 use crate::application::error::AppError;
 use crate::infrastructure::audit::{AuditEventType, AuditLogEntry};
-use crate::infrastructure::web::middleware::scope_guard::verify_building_org_access;
+use crate::infrastructure::web::middleware::scope_guard::{
+    verify_building_org_access, verify_convocation_org_access,
+};
 use crate::infrastructure::web::{AppState, AuthenticatedUser};
 use actix_web::ResponseError;
 use actix_web::{delete, get, post, put, web, HttpResponse, Responder};
@@ -23,6 +25,69 @@ fn require_syndic_or_superadmin(user: &AuthenticatedUser) -> Result<(), AppError
             "Seul le syndic peut envoyer une convocation".to_string(),
         )),
     }
+}
+
+/// Le pixel d'ouverture d'une convocation : un GIF transparent de 1 x 1.
+const PIXEL_GIF: &[u8] = &[
+    0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 0x01, 0x00, 0x01, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0xff, 0xff, 0xff, 0x21, 0xf9, 0x04, 0x01, 0x00, 0x00, 0x00, 0x00, 0x2c, 0x00, 0x00, 0x00, 0x00,
+    0x01, 0x00, 0x01, 0x00, 0x00, 0x02, 0x02, 0x44, 0x01, 0x00, 0x3b,
+];
+
+/// Finalité du jeton signé du pixel d'ouverture.
+const FINALITE_OUVERTURE: &str = "ouverture-convocation";
+
+/// Chemin du pixel d'ouverture à embarquer dans l'email de convocation d'un
+/// destinataire, sous `/api/v1`.
+pub fn url_pixel_ouverture(state: &AppState, recipient_id: Uuid) -> Option<String> {
+    let jeton = state
+        .auth_use_cases
+        .signer_identifiant(FINALITE_OUVERTURE, recipient_id)?;
+    Some(format!("/convocation-recipients/ouverture/{jeton}"))
+}
+
+/// Le jour de l'AG, le syndic contrôle les présences et les procurations
+/// jusqu'au quorum : lui seul (et le superadmin) les consigne, et sur une
+/// convocation de son organisation. Sans cette garde, n'importe quel compte
+/// se désignait mandataire d'autrui, puis votait en son nom.
+async fn verifier_controle_de_seance(
+    state: &web::Data<AppState>,
+    user: &AuthenticatedUser,
+    recipient_id: Uuid,
+) -> Result<(), Box<HttpResponse>> {
+    if !(user.is_superadmin() || user.role == "syndic") {
+        return Err(Box::new(HttpResponse::Forbidden().json(
+            serde_json::json!({
+                "error": "Le contrôle des présences et des procurations revient au syndic."
+            }),
+        )));
+    }
+    let convocation_id = match state
+        .convocation_use_cases
+        .convocation_du_destinataire(recipient_id)
+        .await
+    {
+        Ok(Some(id)) => id,
+        Ok(None) => {
+            return Err(Box::new(HttpResponse::NotFound().json(
+                serde_json::json!({"error": format!("Recipient not found: {recipient_id}")}),
+            )))
+        }
+        Err(e) => {
+            return Err(Box::new(
+                HttpResponse::InternalServerError().json(serde_json::json!({"error": e})),
+            ))
+        }
+    };
+    verify_convocation_org_access(
+        user,
+        convocation_id,
+        &state.convocation_use_cases,
+        &state.building_use_cases,
+        &state.acp_use_cases,
+    )
+    .await
+    .map_err(|err| Box::new(err.error_response()))
 }
 
 #[post("/convocations")]
@@ -428,19 +493,31 @@ pub async fn get_convocation_tracking_summary(
     }
 }
 
-#[put("/convocation-recipients/{id}/email-opened")]
-pub async fn mark_recipient_email_opened(
+/// Ouverture de l'email de convocation, constatée par le pixel qu'il embarque.
+/// Route publique : le jeton est signé par le serveur
+/// (`url_pixel_ouverture`), un identifiant brut ne marque rien. La réponse
+/// est la même dans tous les cas, pour ne rien apprendre à qui sonde.
+#[get("/convocation-recipients/ouverture/{jeton}")]
+pub async fn pixel_ouverture_convocation(
     state: web::Data<AppState>,
-    id: web::Path<Uuid>,
+    jeton: web::Path<String>,
 ) -> impl Responder {
-    match state
-        .convocation_use_cases
-        .mark_recipient_email_opened(*id)
-        .await
+    if let Some(recipient_id) = state
+        .auth_use_cases
+        .verifier_identifiant(FINALITE_OUVERTURE, &jeton)
     {
-        Ok(recipient) => HttpResponse::Ok().json(recipient),
-        Err(err) => HttpResponse::BadRequest().json(serde_json::json!({"error": err})),
+        if let Err(err) = state
+            .convocation_use_cases
+            .mark_recipient_email_opened(recipient_id)
+            .await
+        {
+            log::warn!("pixel d'ouverture {recipient_id} : {err}");
+        }
     }
+    HttpResponse::Ok()
+        .content_type("image/gif")
+        .insert_header(("Cache-Control", "no-store"))
+        .body(PIXEL_GIF)
 }
 
 #[put("/convocation-recipients/{id}/attendance")]
@@ -456,6 +533,10 @@ pub async fn update_recipient_attendance(
             return HttpResponse::Unauthorized().json(serde_json::json!({"error": e.to_string()}))
         }
     };
+
+    if let Err(refus) = verifier_controle_de_seance(&state, &user, *id).await {
+        return *refus;
+    }
 
     match state
         .convocation_use_cases
@@ -491,6 +572,10 @@ pub async fn set_recipient_proxy(
             return HttpResponse::Unauthorized().json(serde_json::json!({"error": e.to_string()}))
         }
     };
+
+    if let Err(refus) = verifier_controle_de_seance(&state, &user, *id).await {
+        return *refus;
+    }
 
     match state
         .convocation_use_cases

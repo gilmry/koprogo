@@ -10,6 +10,102 @@ use crate::infrastructure::web::{AppState, AuthenticatedUser};
 use actix_web::{delete, get, post, put, web, HttpResponse, Responder, ResponseError};
 use uuid::Uuid;
 
+/// Le copropriétaire derrière l'utilisateur authentifié (#850).
+///
+/// QUI vote, ou QUI modifie un vote, est résolu depuis le jeton, jamais repris
+/// du corps de la requête.
+async fn coproprietaire_appelant(
+    state: &web::Data<AppState>,
+    user: &AuthenticatedUser,
+) -> Result<Uuid, Box<HttpResponse>> {
+    match state
+        .owner_use_cases
+        .find_owner_by_user_id(user.user_id)
+        .await
+    {
+        Ok(Some(owner)) => match Uuid::parse_str(&owner.id) {
+            Ok(id) => Ok(id),
+            Err(e) => Err(Box::new(HttpResponse::InternalServerError().json(
+                serde_json::json!({
+                    "error": format!("Identifiant de copropriétaire illisible : {}", e)
+                }),
+            ))),
+        },
+        Ok(None) => {
+            // Un utilisateur sans fiche de copropriétaire ne peut voter pour
+            // personne — ni pour lui-même (il n'a pas de lot), ni comme
+            // mandataire (aucune identité à opposer à `caller_owner_id`).
+            //
+            // Ceci ferme, pour l'instant, la question que #850 pose sans la
+            // trancher : le syndic doit-il pouvoir saisir des votes en séance ?
+            // Cette route ne le permet plus. Si l'usage l'exige, il faut une
+            // route dédiée, réservée au syndic, journalisée comme saisie pour
+            // compte de tiers et soumise à la limite des procurations — pas
+            // rouvrir celle-ci.
+            Err(Box::new(HttpResponse::Forbidden().json(
+                serde_json::json!({
+                    "error": "Aucune fiche de copropriétaire n'est rattachée à ce compte : \
+                              voter à une assemblée est réservé aux copropriétaires.",
+                    "kind": "owner_not_linked"
+                }),
+            )))
+        }
+        Err(e) => Err(Box::new(HttpResponse::InternalServerError().json(
+            serde_json::json!({
+                "error": format!("Failed to resolve owner for user: {}", e)
+            }),
+        ))),
+    }
+}
+
+/// Un vote par procuration n'est reçu que si la procuration est enregistrée.
+///
+/// #850 refusait déjà de voter au nom d'autrui sans se déclarer mandataire ;
+/// mais se déclarer suffisait. Le mandat doit figurer au registre de
+/// l'assemblée (destinataires de la convocation, tenus par le syndic), du
+/// mandant vers l'appelant.
+async fn verifier_procuration(
+    state: &web::Data<AppState>,
+    resolution_id: Uuid,
+    mandant: Uuid,
+    mandataire: Uuid,
+) -> Result<(), Box<HttpResponse>> {
+    let resolution = match state
+        .resolution_use_cases
+        .get_resolution(resolution_id)
+        .await
+    {
+        Ok(Some(r)) => r,
+        Ok(None) => {
+            return Err(Box::new(
+                HttpResponse::NotFound().json(serde_json::json!({"error": "Resolution not found"})),
+            ))
+        }
+        Err(e) => {
+            return Err(Box::new(
+                HttpResponse::InternalServerError().json(serde_json::json!({"error": e})),
+            ))
+        }
+    };
+    match state
+        .convocation_use_cases
+        .procuration_enregistree(resolution.meeting_id, mandant, mandataire)
+        .await
+    {
+        Ok(true) => Ok(()),
+        Ok(false) => Err(Box::new(HttpResponse::Forbidden().json(
+            serde_json::json!({
+                "error": "Aucune procuration de ce copropriétaire vers vous n'est enregistrée \
+                          pour cette assemblée : le syndic la consigne sur la convocation.",
+                "kind": "proxy_not_registered"
+            }),
+        ))),
+        Err(e) => Err(Box::new(
+            HttpResponse::InternalServerError().json(serde_json::json!({"error": e})),
+        )),
+    }
+}
+
 // ==================== Resolution Endpoints ====================
 
 /// Clôturer un scrutin proclame une majorité opposable (Art. 3.87 §4 CC) :
@@ -80,6 +176,23 @@ async fn verifier_mandat_sur_ag(
         .map(|err| err.error_response())
 }
 
+/// Mettre une résolution aux voix, ou la retirer, est un acte du syndic sur
+/// une AG de son cabinet. N'importe quel compte, d'une autre organisation
+/// comprise, pouvait jusqu'ici ajouter une résolution avec la majorité de son
+/// choix, ou supprimer celle du syndic avant le premier vote.
+async fn verifier_pilotage_de_l_ag(
+    state: &web::Data<AppState>,
+    user: &AuthenticatedUser,
+    meeting_id: Uuid,
+) -> Option<HttpResponse> {
+    if !(user.is_superadmin() || user.role == "syndic") {
+        return Some(HttpResponse::Forbidden().json(serde_json::json!({
+            "error": "Seul le syndic met une résolution aux voix ou la retire."
+        })));
+    }
+    verifier_mandat_sur_ag(state, user, meeting_id).await
+}
+
 #[utoipa::path(
     post,
     path = "/meetings/{meeting_id}/resolutions",
@@ -111,6 +224,10 @@ pub async fn create_resolution(
     };
 
     let meeting_id = *meeting_id;
+
+    if let Some(refus) = verifier_pilotage_de_l_ag(&state, &user, meeting_id).await {
+        return refus;
+    }
 
     match state
         .resolution_use_cases
@@ -280,6 +397,19 @@ pub async fn delete_resolution(
         }
     };
 
+    let resolution = match state.resolution_use_cases.get_resolution(*id).await {
+        Ok(Some(r)) => r,
+        Ok(None) => {
+            return HttpResponse::NotFound().json(serde_json::json!({
+                "error": "Resolution not found"
+            }))
+        }
+        Err(e) => return HttpResponse::InternalServerError().json(serde_json::json!({"error": e})),
+    };
+    if let Some(refus) = verifier_pilotage_de_l_ag(&state, &user, resolution.meeting_id).await {
+        return refus;
+    }
+
     match state.resolution_use_cases.delete_resolution(*id).await {
         Ok(true) => {
             AuditLogEntry::new(
@@ -348,42 +478,18 @@ pub async fn cast_vote(
     // son identité de `request.owner_id`. Même geste que #849
     // (`poll_handlers.rs::cast_poll_vote`) : résoudre le copropriétaire, pas
     // l'utilisateur.
-    let caller_owner_id = match state
-        .owner_use_cases
-        .find_owner_by_user_id(user.user_id)
-        .await
-    {
-        Ok(Some(owner)) => match Uuid::parse_str(&owner.id) {
-            Ok(id) => id,
-            Err(e) => {
-                return HttpResponse::InternalServerError().json(serde_json::json!({
-                    "error": format!("Identifiant de copropriétaire illisible : {}", e)
-                }));
-            }
-        },
-        Ok(None) => {
-            // Un utilisateur sans fiche de copropriétaire ne peut voter pour
-            // personne — ni pour lui-même (il n'a pas de lot), ni comme
-            // mandataire (aucune identité à opposer à `caller_owner_id`).
-            //
-            // Ceci ferme, pour l'instant, la question que #850 pose sans la
-            // trancher : le syndic doit-il pouvoir saisir des votes en séance ?
-            // Cette route ne le permet plus. Si l'usage l'exige, il faut une
-            // route dédiée, réservée au syndic, journalisée comme saisie pour
-            // compte de tiers et soumise à la limite des procurations — pas
-            // rouvrir celle-ci.
-            return HttpResponse::Forbidden().json(serde_json::json!({
-                "error": "Aucune fiche de copropriétaire n'est rattachée à ce compte : \
-                          voter à une assemblée est réservé aux copropriétaires.",
-                "kind": "owner_not_linked"
-            }));
-        }
-        Err(e) => {
-            return HttpResponse::InternalServerError().json(serde_json::json!({
-                "error": format!("Failed to resolve owner for user: {}", e)
-            }));
-        }
+    let caller_owner_id = match coproprietaire_appelant(&state, &user).await {
+        Ok(id) => id,
+        Err(refus) => return *refus,
     };
+
+    if let Some(mandataire) = request.proxy_owner_id {
+        if let Err(refus) =
+            verifier_procuration(&state, *resolution_id, request.owner_id, mandataire).await
+        {
+            return *refus;
+        }
+    }
 
     match state
         .resolution_use_cases
@@ -560,9 +666,14 @@ pub async fn change_vote(
         }
     };
 
+    let caller_owner_id = match coproprietaire_appelant(&state, &user).await {
+        Ok(id) => id,
+        Err(refus) => return *refus,
+    };
+
     match state
         .resolution_use_cases
-        .change_vote(*vote_id, request.vote_choice.clone())
+        .change_vote(*vote_id, request.vote_choice.clone(), caller_owner_id)
         .await
     {
         Ok(vote) => {
@@ -587,6 +698,10 @@ pub async fn change_vote(
             )
             .with_error(err.clone())
             .log();
+
+            if est_interdit(&err) {
+                return HttpResponse::Forbidden().json(serde_json::json!({"error": err}));
+            }
 
             HttpResponse::BadRequest().json(serde_json::json!({"error": err}))
         }

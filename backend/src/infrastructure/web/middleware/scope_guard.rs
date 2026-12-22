@@ -55,6 +55,7 @@ use crate::application::use_cases::shared_object_use_cases::SharedObjectUseCases
 use crate::application::use_cases::skill_use_cases::SkillUseCases;
 use crate::application::use_cases::technical_spec_use_cases::TechnicalSpecUseCases;
 use crate::application::use_cases::ticket_use_cases::TicketUseCases;
+use crate::application::use_cases::unit_owner_use_cases::UnitOwnerUseCases;
 use crate::application::use_cases::unit_use_cases::UnitUseCases;
 use crate::infrastructure::web::app_state::AppState;
 use crate::infrastructure::web::AuthenticatedUser;
@@ -144,17 +145,14 @@ impl From<AppError> for ScopeGuardError {
 // ============================================================================
 
 /// Map a `UserRoleString + organization_id + user_id` triple to an
-/// `AcpCaller`. Same convention as `acp_handlers::caller_from_user` —
-/// duplicated here to keep the middleware free of handler imports.
+/// `AcpCaller`. Source unique du mapping : `acp_handlers::caller_from_user`
+/// délègue ici.
 pub fn caller_from_role(role: &str, organization_id: Option<Uuid>, user_id: Uuid) -> AcpCaller {
     match role.to_lowercase().as_str() {
         "superadmin" => AcpCaller::SuperAdmin,
-        "admin" => match organization_id {
-            Some(org) => AcpCaller::Admin {
-                organization_id: org,
-            },
-            None => AcpCaller::SuperAdmin,
-        },
+        // Pas de bras `admin` : le rôle n'existe pas dans `UserRole`, et le
+        // bras qui menait à un « admin de cabinet » était du code mort
+        // (lot 1, R1). Un jeton qui le porterait tombe sur `Owner`.
         "syndic" | "accountant" => match organization_id {
             Some(org) => AcpCaller::Syndic {
                 organization_id: org,
@@ -199,9 +197,9 @@ pub fn requires_repository_check(
         (AcpCaller::SuperAdmin, Some(id)) => Ok(Some(id)),
         (AcpCaller::SuperAdmin, None) => Ok(None),
 
-        // Admin / Syndic with their own org are allowed if requested
-        // matches their org-derived scope or is None.
-        (AcpCaller::Admin { .. }, req) | (AcpCaller::Syndic { .. }, req) => Ok(req),
+        // Syndic with their own org is allowed if requested matches their
+        // org-derived scope or is None.
+        (AcpCaller::Syndic { .. }, req) => Ok(req),
 
         // Owner: every request must be checked via the use-case (no
         // direct shortcut — story 1.3 conservatively refuses pinning
@@ -860,6 +858,125 @@ pub async fn verify_owner_org_access(
         .map_err(|_| AppError::Forbidden("Owner outside your organization".to_string()))
 }
 
+/// Rôle « copropriétaire » : **seulement sa propre fiche** (#1027).
+///
+/// `verify_owner_org_access` borne à l'organisation, ce qui suffit pour un
+/// syndic ou un comptable, qui gèrent tous les copropriétaires de leurs
+/// immeubles. Mais un copropriétaire est membre de la même organisation que
+/// ses voisins : la garde d'organisation le laissait lire, nominativement, la
+/// fiche, les lots, les paiements, les moyens de paiement, les répartitions et
+/// les dettes de chacun d'eux, emails compris.
+///
+/// Sémantique : d'abord la garde d'organisation, inchangée ; puis, pour le
+/// rôle `owner` seul, la fiche visée doit être liée au compte de l'appelant
+/// (`owners.user_id`). Une fiche non liée à aucun compte est refusée : on ne
+/// sait pas à qui elle appartient.
+///
+/// Ne s'applique PAS aux routes communautaires (SEL, compétences, objets
+/// partagés, petites annonces), où voir un voisin est l'objet même du service.
+pub async fn verify_owner_personal_access(
+    user: &AuthenticatedUser,
+    owner_id: Uuid,
+    owner_use_cases: &OwnerUseCases,
+) -> Result<(), AppError> {
+    verify_owner_org_access(user, owner_id, owner_use_cases).await?;
+    if user.role != "owner" {
+        return Ok(());
+    }
+    let owner = owner_use_cases
+        .get_owner(owner_id)
+        .await
+        .map_err(AppError::from)?
+        .ok_or(AppError::NotFound(format!("Owner not found: {owner_id}")))?;
+    let appelant = user.user_id.to_string();
+    if owner.user_id.as_deref() == Some(appelant.as_str()) {
+        Ok(())
+    } else {
+        Err(AppError::Forbidden(
+            "A co-owner can only access their own record".to_string(),
+        ))
+    }
+}
+
+/// Fiches de copropriétaire liées au compte de l'appelant, dans son
+/// organisation (une par organisation au plus).
+pub async fn own_owner_ids(
+    user: &AuthenticatedUser,
+    owner_use_cases: &OwnerUseCases,
+) -> Result<Vec<Uuid>, AppError> {
+    let fiche = match user.organization_id {
+        Some(org_id) => owner_use_cases
+            .find_owner_by_user_id_and_organization(user.user_id, org_id)
+            .await
+            .map_err(AppError::from)?,
+        None => owner_use_cases
+            .find_owner_by_user_id(user.user_id)
+            .await
+            .map_err(AppError::from)?,
+    };
+    Ok(fiche
+        .and_then(|f| Uuid::parse_str(&f.id).ok())
+        .into_iter()
+        .collect())
+}
+
+/// Lots **actuellement** détenus par l'appelant (rôle copropriétaire).
+pub async fn own_unit_ids(
+    user: &AuthenticatedUser,
+    owner_use_cases: &OwnerUseCases,
+    unit_owner_use_cases: &UnitOwnerUseCases,
+) -> Result<Vec<Uuid>, AppError> {
+    let mut lots = Vec::new();
+    for owner_id in own_owner_ids(user, owner_use_cases).await? {
+        for detention in unit_owner_use_cases
+            .get_owner_units(owner_id)
+            .await
+            .map_err(AppError::from)?
+        {
+            if detention.end_date.is_none() && !lots.contains(&detention.unit_id) {
+                lots.push(detention.unit_id);
+            }
+        }
+    }
+    Ok(lots)
+}
+
+/// Rôle « copropriétaire » : un lot n'est lisible, avec ses titulaires, que
+/// s'il le détient (#1027). Les autres rôles passent par la garde
+/// d'organisation, inchangée. Les co-indivisaires d'un même lot se voient :
+/// ils partagent ce lot.
+pub async fn verify_unit_holder_access(
+    user: &AuthenticatedUser,
+    unit_id: Uuid,
+    unit_use_cases: &UnitUseCases,
+    building_use_cases: &BuildingUseCases,
+    acp_use_cases: &AcpUseCases,
+    owner_use_cases: &OwnerUseCases,
+    unit_owner_use_cases: &UnitOwnerUseCases,
+) -> Result<(), AppError> {
+    verify_unit_org_access(
+        user,
+        unit_id,
+        unit_use_cases,
+        building_use_cases,
+        acp_use_cases,
+    )
+    .await?;
+    if user.role != "owner" {
+        return Ok(());
+    }
+    if own_unit_ids(user, owner_use_cases, unit_owner_use_cases)
+        .await?
+        .contains(&unit_id)
+    {
+        Ok(())
+    } else {
+        Err(AppError::Forbidden(
+            "A co-owner can only access their own units".to_string(),
+        ))
+    }
+}
+
 /// Vérifie le mandat de l'appelant sur l'ACP dont relève une **assemblée**.
 ///
 /// Remonte AG → immeuble → ACP → organisation. Cette chaîne était recopiée à
@@ -1107,10 +1224,11 @@ mod tests {
     // ----- @happy --------------------------------------------------------------
 
     #[test]
-    fn happy_caller_from_role_admin() {
+    fn security_caller_from_role_admin_with_org_has_no_cabinet_right() {
         let org = Uuid::new_v4();
-        let c = caller_from_role("admin", Some(org), Uuid::new_v4());
-        assert!(matches!(c, AcpCaller::Admin { organization_id } if organization_id == org));
+        let uid = Uuid::new_v4();
+        let c = caller_from_role("admin", Some(org), uid);
+        assert!(matches!(c, AcpCaller::Owner { user_id } if user_id == uid));
     }
 
     #[test]
@@ -1167,6 +1285,38 @@ mod tests {
         let uid = Uuid::new_v4();
         let c = caller_from_role("contractor", Some(Uuid::new_v4()), uid);
         assert!(matches!(c, AcpCaller::Owner { user_id } if user_id == uid));
+    }
+
+    // Lot 0, story S2 : un admin sans organisation n'est pas SuperAdmin.
+
+    #[test]
+    fn security_caller_from_role_admin_mixed_case_has_no_cabinet_right() {
+        let org = Uuid::new_v4();
+        let uid = Uuid::new_v4();
+        let c = caller_from_role("Admin", Some(org), uid);
+        assert!(matches!(c, AcpCaller::Owner { user_id } if user_id == uid));
+    }
+
+    #[test]
+    fn security_caller_from_role_admin_without_org_is_not_superadmin() {
+        let uid = Uuid::new_v4();
+        let c = caller_from_role("admin", None, uid);
+        assert!(matches!(c, AcpCaller::Owner { user_id } if user_id == uid));
+    }
+
+    #[test]
+    fn security_caller_from_role_mixed_case_admin_without_org_is_not_superadmin() {
+        let uid = Uuid::new_v4();
+        let c = caller_from_role("ADMIN", None, uid);
+        assert!(matches!(c, AcpCaller::Owner { user_id } if user_id == uid));
+    }
+
+    #[test]
+    fn security_admin_without_org_requested_acp_must_be_checked_via_repo() {
+        let target = Uuid::new_v4();
+        let caller = caller_from_role("admin", None, Uuid::new_v4());
+        let r = requires_repository_check(&caller, Some(target)).unwrap();
+        assert_eq!(r, Some(target));
     }
 
     // ----- @negative -----------------------------------------------------------

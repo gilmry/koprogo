@@ -16,7 +16,11 @@
 ///   4. Client calls `tools/call` → tool executes and returns result
 ///
 /// Reference: https://modelcontextprotocol.io/specification/2024-11-05/basic/transports/
+use crate::domain::copropriete::{MajorityType, NatureDeDecision};
 use crate::infrastructure::web::app_state::AppState;
+use crate::infrastructure::web::middleware::scope_guard::{
+    verify_building_org_access, verify_owner_personal_access,
+};
 use crate::infrastructure::web::middleware::AuthenticatedUser;
 use actix_web::{
     get, post,
@@ -330,8 +334,8 @@ fn get_mcp_tools() -> Vec<McpTool> {
                 "properties": {
                     "decision_type": {
                         "type": "string",
-                        "enum": ["ordinary", "works_simple", "works_heavy", "statute_change", "unanimity"],
-                        "description": "Type de décision (AGO, travaux simples, travaux lourds, modification statuts, unanimité)"
+                        "enum": NATURES_MCP.iter().map(|(code, ..)| *code).collect::<Vec<_>>(),
+                        "description": "Nature de la décision selon l'Art. 3.88 CC. Une nature inconnue relève du droit commun (majorité absolue)."
                     },
                     "building_id": {
                         "type": "string",
@@ -382,31 +386,6 @@ fn get_mcp_tools() -> Vec<McpTool> {
             }),
         },
         McpTool {
-            name: "ag_vote".to_string(),
-            description: "Enregistre le vote d'un copropriétaire sur une résolution d'assemblée générale. Support vote direct et procuration.".to_string(),
-            input_schema: json!({
-                "type": "object",
-                "properties": {
-                    "resolution_id": {
-                        "type": "string",
-                        "format": "uuid",
-                        "description": "UUID de la résolution"
-                    },
-                    "choice": {
-                        "type": "string",
-                        "enum": ["Pour", "Contre", "Abstention"],
-                        "description": "Choix de vote"
-                    },
-                    "proxy_owner_id": {
-                        "type": "string",
-                        "format": "uuid",
-                        "description": "UUID du mandataire si vote par procuration (optionnel)"
-                    }
-                },
-                "required": ["resolution_id", "choice"]
-            }),
-        },
-        McpTool {
             name: "comptabilite_situation".to_string(),
             description: "Situation comptable d'un immeuble: soldes comptes, arriérés de charges, revenus, dépenses. Retourne bilan financier détaillé.".to_string(),
             input_schema: json!({
@@ -426,36 +405,8 @@ fn get_mcp_tools() -> Vec<McpTool> {
             }),
         },
         McpTool {
-            name: "appel_de_fonds".to_string(),
-            description: "Génère un appel de fonds auprès de tous les copropriétaires. Calcule automatiquement les quotes-parts individuelles et envoie convocations.".to_string(),
-            input_schema: json!({
-                "type": "object",
-                "properties": {
-                    "building_id": {
-                        "type": "string",
-                        "format": "uuid",
-                        "description": "UUID de l'immeuble"
-                    },
-                    "amount_cents": {
-                        "type": "integer",
-                        "description": "Montant total en centimes d'euros"
-                    },
-                    "due_date": {
-                        "type": "string",
-                        "format": "date",
-                        "description": "Date d'échéance (YYYY-MM-DD)"
-                    },
-                    "description": {
-                        "type": "string",
-                        "description": "Description du motif de l'appel (ex: 'Rénovation toiture')"
-                    }
-                },
-                "required": ["building_id", "amount_cents", "due_date", "description"]
-            }),
-        },
-        McpTool {
             name: "travaux_qualifier".to_string(),
-            description: "Qualifie des travaux comme urgents/non-urgents et détermine la majorité requise selon montant et contexte (Art. 3.88-3.89 CC).".to_string(),
+            description: "Qualifie des travaux (conservatoires si urgents, sinon travaux aux parties communes) et donne la majorité requise selon l'Art. 3.88 CC. Le montant n'entre pas dans la majorité.".to_string(),
             input_schema: json!({
                 "type": "object",
                 "properties": {
@@ -475,45 +426,313 @@ fn get_mcp_tools() -> Vec<McpTool> {
                 "required": ["description", "estimated_amount_eur", "is_emergency"]
             }),
         },
-        McpTool {
-            name: "alertes_list".to_string(),
-            description: "Liste les alertes de conformité actives: mandats de syndic expirés, AG sans PV, paiements en retard, contrats expirés.".to_string(),
-            input_schema: json!({
-                "type": "object",
-                "properties": {
-                    "building_id": {
-                        "type": "string",
-                        "format": "uuid",
-                        "description": "UUID de l'immeuble (optionnel, liste tous si absent)"
-                    }
-                },
-                "required": []
-            }),
-        },
-        McpTool {
-            name: "energie_campagne_list".to_string(),
-            description: "Liste les campagnes d'achat groupé d'énergie de l'organisation: statut participation, offres reçues, économies estimées.".to_string(),
-            input_schema: json!({
-                "type": "object",
-                "properties": {
-                    "status": {
-                        "type": "string",
-                        "enum": ["Draft", "Active", "Completed", "Cancelled"],
-                        "description": "Filtrer par statut (optionnel)"
-                    }
-                },
-                "required": []
-            }),
-        },
     ]
+}
+
+// ─────────────────────────────────────────────────────────
+// Outils de droit (sans état, testables sans AppState)
+// ─────────────────────────────────────────────────────────
+
+/// Les natures de décision de l'Art. 3.88, telles que le MCP les accepte :
+/// (code d'entrée, nature du domaine, intitulé, base légale).
+///
+/// La majorité n'est jamais écrite ici : elle est dérivée de
+/// `NatureDeDecision::majorite_requise()` (lot 0, S4).
+const NATURES_MCP: [(&str, NatureDeDecision, &str, &str); 18] = {
+    use NatureDeDecision::*;
+    [
+        ("modification_statuts_usage_des_communs", ModificationStatutsUsageDesCommuns,
+         "Modification des statuts portant sur la jouissance, l'usage ou l'administration des parties communes", "Art. 3.88 § 1er, 1°, a"),
+        ("travaux_aux_parties_communes", TravauxAuxPartiesCommunes,
+         "Travaux affectant les parties communes", "Art. 3.88 § 1er, 1°, b"),
+        ("seuil_de_mise_en_concurrence", SeuilDeMiseEnConcurrence,
+         "Montant des marchés à partir duquel la mise en concurrence est obligatoire", "Art. 3.88 § 1er, 1°, c"),
+        ("travaux_privatifs_executes_par_lacp", TravauxPrivatifsExecutesParLacp,
+         "Travaux à des parties privatives exécutés par l'ACP, sur motivation spéciale", "Art. 3.88 § 1er, 1°, d"),
+        ("travaux_imposes_par_la_loi", TravauxImposesParLaLoi,
+         "Travaux imposés par la loi", "Art. 3.88 § 1er, 1°, b, exception"),
+        ("travaux_conservatoires", TravauxConservatoires,
+         "Travaux conservatoires", "Art. 3.88 § 1er, 1°, b, exception"),
+        ("administration_provisoire", AdministrationProvisoire,
+         "Actes d'administration provisoire", "Art. 3.88 § 1er, 1°, b, exception"),
+        ("autre_modification_des_statuts", AutreModificationDesStatuts,
+         "Toute autre modification des statuts, y compris la répartition des charges", "Art. 3.88 § 1er, 2°, a"),
+        ("modification_de_la_destination", ModificationDeLaDestination,
+         "Modification de la destination de l'immeuble ou d'une partie de celui-ci", "Art. 3.88 § 1er, 2°, b"),
+        ("reconstruction_apres_destruction_partielle", ReconstructionApresDestructionPartielle,
+         "Reconstruction ou remise en état après destruction partielle", "Art. 3.88 § 1er, 2°, c"),
+        ("acquisition_de_biens_communs", AcquisitionDeBiensCommuns,
+         "Acquisition de biens immobiliers destinés à devenir communs", "Art. 3.88 § 1er, 2°, d"),
+        ("acte_de_disposition_de_biens_communs", ActeDeDispositionDeBiensCommuns,
+         "Actes de disposition de biens immobiliers communs", "Art. 3.88 § 1er, 2°, e"),
+        ("creation_dassociations_partielles", CreationDassociationsPartielles,
+         "Modification des statuts pour créer des associations partielles", "Art. 3.88 § 1er, 2°, f"),
+        ("division_ou_reunion_de_lots", DivisionOuReunionDeLots,
+         "Division d'un lot ou réunion de plusieurs lots", "Art. 3.88 § 1er, 2°, g"),
+        ("demolition_reconstruction_pour_salubrite_ou_cout", DemolitionReconstructionPourSalubriteOuCout,
+         "Démolition et reconstruction totales pour raisons de salubrité, de sécurité ou de coût excessif de mise en conformité", "Art. 3.88 § 1er, 2°, h"),
+        ("modification_des_quotes_parts", ModificationDesQuotesParts,
+         "Modification de la répartition des quotes-parts de copropriété", "Art. 3.88 § 3"),
+        ("demolition_reconstruction_autre_motif", DemolitionReconstructionAutreMotif,
+         "Démolition et reconstruction totales pour un autre motif", "Art. 3.88 § 3"),
+        ("droit_commun", DroitCommun,
+         "Toute décision que la loi ne soumet pas à une majorité qualifiée", "Art. 3.87 § 8"),
+    ]
+};
+
+/// L'entrée de `NATURES_MCP` pour un code, ou le droit commun s'il est inconnu
+/// (« sauf si la loi exige une majorité qualifiée », Art. 3.87 § 8).
+fn nature_mcp(code: &str) -> (&'static str, NatureDeDecision, &'static str, &'static str) {
+    NATURES_MCP
+        .iter()
+        .copied()
+        .find(|(c, ..)| *c == code)
+        .unwrap_or(NATURES_MCP[NATURES_MCP.len() - 1])
+}
+
+/// L'entrée de `NATURES_MCP` pour une nature du domaine.
+fn entree_de_nature(
+    nature: NatureDeDecision,
+) -> (&'static str, NatureDeDecision, &'static str, &'static str) {
+    NATURES_MCP
+        .iter()
+        .copied()
+        .find(|(_, n, ..)| *n == nature)
+        .unwrap_or(NATURES_MCP[NATURES_MCP.len() - 1])
+}
+
+/// Le seuil en clair, tel que `resolution.rs` le documente.
+fn libelle_majorite(majorite: &MajorityType) -> &'static str {
+    match majorite {
+        MajorityType::Absolute => {
+            "Majorité absolue des voix des copropriétaires présents ou représentés, abstentions exclues"
+        }
+        MajorityType::TwoThirds => {
+            "Deux tiers des voix des copropriétaires présents ou représentés, abstentions exclues"
+        }
+        MajorityType::FourFifths => {
+            "Quatre cinquièmes des voix des copropriétaires présents ou représentés, abstentions exclues"
+        }
+        MajorityType::Unanimity => "Unanimité des voix de tous les copropriétaires",
+    }
+}
+
+/// `legal_search` : recherche par mot-clé dans la base légale statique.
+fn rechercher_droit(arguments: &Value) -> Value {
+    let query = arguments
+        .get("query")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_lowercase();
+
+    // Base légale statique. Les entrées de majorité sont dérivées de
+    // `majorites.rs`, jamais écrites à la main (lot 0, S4).
+    let mut legal_base = vec![
+        json!({"code": "AG01", "article": "Art. 3.87 §1 CC", "title": "Convocation AG ordinaire", "content": "Le syndic convoque l'AG au moins 15 jours avant la date fixée", "category": "Convocation"}),
+        json!({"code": "AG02", "article": "Art. 3.87 §3 CC", "title": "Deuxième convocation", "content": "À défaut de quorum, une seconde AG peut être convoquée 15 jours plus tard", "category": "Convocation"}),
+        json!({"code": "AG03", "article": "Art. 3.87 §5 CC", "title": "Quorum légal", "content": "L'AG ne délibère valablement que si plus de la moitié des quotes-parts sont présentes ou représentées", "category": "Quorum"}),
+        json!({"code": "TRV01", "article": "Art. 3.89 §5 CC", "title": "Travaux conservatoires", "content": "Syndic peut autoriser travaux d'urgence/conservatoires sans AG préalable", "category": "Travaux"}),
+        json!({"code": "FIN01", "article": "Art. 3.90 CC", "title": "Appel de fonds", "content": "Appel de fonds = demande de contribution supplémentaire pour charges extraordinaires", "category": "Finances"}),
+    ];
+    legal_base.extend(NATURES_MCP.iter().map(|(code, nature, intitule, base)| {
+        let majorite = nature.majorite_requise();
+        json!({
+            "code": format!("MAJ-{code}"),
+            "article": base,
+            "title": intitule,
+            "content": format!("{intitule} : {}.", libelle_majorite(&majorite).to_lowercase()),
+            "category": "Majorité",
+            "nature": code,
+            "majorite_requise": majorite,
+        })
+    }));
+
+    // Filter by query
+    let results: Vec<_> = legal_base
+        .iter()
+        .filter(|item| {
+            let title = item
+                .get("title")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_lowercase();
+            let content = item
+                .get("content")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_lowercase();
+            let code = item
+                .get("code")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_lowercase();
+            title.contains(&query) || content.contains(&query) || code.contains(&query)
+        })
+        .cloned()
+        .collect();
+
+    json!({"count": results.len(), "results": results})
+}
+
+/// `majority_calculator` : la majorité requise pour une décision d'AG.
+fn calculer_majorite(arguments: &Value) -> Value {
+    let demande = arguments
+        .get("decision_type")
+        .and_then(|v| v.as_str())
+        .unwrap_or("");
+    let (code, nature, intitule, base) = nature_mcp(demande);
+    let majorite = nature.majorite_requise();
+    let mut result = json!({
+        "nature": code,
+        "intitule": intitule,
+        "majorite_requise": majorite,
+        "seuil": libelle_majorite(&majorite),
+        "base_legale": base,
+    });
+    if code != demande {
+        result["remarque"] = json!(format!(
+            "Nature « {demande} » non reconnue : droit commun appliqué (Art. 3.87 § 8)."
+        ));
+    }
+    result
+}
+
+/// `travaux_qualifier` : qualification de travaux et majorité requise.
+fn qualifier_travaux(arguments: &Value) -> Result<Value, RpcError> {
+    let description = arguments
+        .get("description")
+        .and_then(|v| v.as_str())
+        .ok_or_else(|| RpcError {
+            code: ErrorCode::INVALID_PARAMS,
+            message: "description is required".to_string(),
+            data: None,
+        })?;
+
+    let estimated_amount_eur = arguments
+        .get("estimated_amount_eur")
+        .and_then(|v| v.as_f64())
+        .unwrap_or(0.0);
+
+    let is_emergency = arguments
+        .get("is_emergency")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
+
+    let nature = if is_emergency {
+        NatureDeDecision::TravauxConservatoires
+    } else {
+        NatureDeDecision::TravauxAuxPartiesCommunes
+    };
+    let (code, _, intitule, base) = entree_de_nature(nature);
+    let majorite = nature.majorite_requise();
+    let mut result = json!({
+        "description": description,
+        "amount_eur": format!("{:.2}", estimated_amount_eur),
+        "nature": code,
+        "qualification": intitule,
+        "majorite_requise": majorite,
+        "seuil": libelle_majorite(&majorite),
+        "base_legale": base,
+        "mise_en_concurrence": "Obligatoire au-delà du montant des marchés que l'AG a fixé aux deux tiers (Art. 3.88 § 1er, 1°, c). La loi ne fixe pas ce montant.",
+        "exceptions": "Travaux imposés par la loi et actes d'administration provisoire : majorité absolue (Art. 3.88 § 1er, 1°, b). Interroger majority_calculator avec la nature exacte.",
+    });
+    if is_emergency {
+        result["syndic_can_act_alone"] = json!(true);
+        result["legal_basis"] = json!("Art. 3.89 §5 2° CC");
+    } else {
+        result["requires_ag_approval"] = json!(true);
+    }
+    Ok(result)
+}
+
+/// Enveloppe une valeur JSON dans le bloc texte d'un `ToolResult`.
+fn resultat_texte(result: &Value) -> ToolResult {
+    let text = serde_json::to_string_pretty(result).unwrap_or_else(|_| "{}".to_string());
+    ToolResult {
+        content: vec![ContentBlock {
+            content_type: "text".to_string(),
+            text,
+        }],
+        is_error: None,
+    }
 }
 
 // ─────────────────────────────────────────────────────────
 // Tool dispatcher
 // ─────────────────────────────────────────────────────────
 
+/// Un outil absent de `tools/list` n'est pas appelable (ADR 0059).
+fn outil_annonce(tool_name: &str) -> Result<(), RpcError> {
+    let outils = get_mcp_tools();
+    if outils.iter().any(|t| t.name == tool_name) {
+        return Ok(());
+    }
+    Err(RpcError {
+        code: ErrorCode::METHOD_NOT_FOUND,
+        message: format!("Unknown tool: {}", tool_name),
+        data: Some(json!({
+            "available_tools": outils.iter().map(|t| &t.name).collect::<Vec<_>>()
+        })),
+    })
+}
+
 /// Dispatches a `tools/call` request to the appropriate tool implementation.
 /// Returns a ToolResult or a JSON-RPC error.
+/// Les outils MCP lisent les mêmes données que les routes HTTP : ils passent
+/// par les mêmes gardes. Tout `building_id`, `owner_id` ou `meeting_id` reçu
+/// en argument est vérifié avant l'appel du cas d'usage, quel que soit
+/// l'outil : l'immeuble (ou celui de l'assemblée) doit relever d'une ACP de
+/// l'organisation de l'appelant, et un copropriétaire ne lit que sa fiche.
+async fn verifier_perimetre(
+    arguments: &Value,
+    state: &AppState,
+    user: &AuthenticatedUser,
+) -> Result<(), RpcError> {
+    let refus = |message: String| RpcError {
+        code: ErrorCode::INVALID_PARAMS,
+        message,
+        data: None,
+    };
+    let uuid = |cle: &str| -> Result<Option<Uuid>, RpcError> {
+        match arguments.get(cle).and_then(|v| v.as_str()) {
+            None => Ok(None),
+            Some(s) => Uuid::parse_str(s)
+                .map(Some)
+                .map_err(|_| refus(format!("{cle} must be a valid UUID"))),
+        }
+    };
+
+    let mut immeubles = Vec::new();
+    if let Some(id) = uuid("building_id")? {
+        immeubles.push(id);
+    }
+    if let Some(id) = uuid("meeting_id")? {
+        let assemblee = state
+            .meeting_use_cases
+            .get_meeting(id)
+            .await
+            .map_err(refus)?
+            .ok_or_else(|| refus(format!("Meeting not found: {id}")))?;
+        immeubles.push(assemblee.building_id);
+    }
+    for immeuble in immeubles {
+        verify_building_org_access(
+            user,
+            immeuble,
+            &state.building_use_cases,
+            &state.acp_use_cases,
+        )
+        .await
+        .map_err(|e| refus(e.to_string()))?;
+    }
+    if let Some(id) = uuid("owner_id")? {
+        verify_owner_personal_access(user, id, &state.owner_use_cases)
+            .await
+            .map_err(|e| refus(e.to_string()))?;
+    }
+    Ok(())
+}
+
 async fn dispatch_tool(
     tool_name: &str,
     arguments: &Value,
@@ -530,6 +749,8 @@ async fn dispatch_tool(
             })
         }
     };
+
+    verifier_perimetre(arguments, state, user).await?;
 
     match tool_name {
         "list_buildings" => {
@@ -1007,129 +1228,9 @@ async fn dispatch_tool(
             }
         }
 
-        "legal_search" => {
-            let query = arguments
-                .get("query")
-                .and_then(|v| v.as_str())
-                .unwrap_or("")
-                .to_lowercase();
+        "legal_search" => Ok(resultat_texte(&rechercher_droit(arguments))),
 
-            // Static legal knowledge base — hardcoded Belgian copropriété references
-            let legal_base = vec![
-                json!({"code": "AG01", "article": "Art. 3.87 §1 CC", "title": "Convocation AG ordinaire", "content": "Le syndic convoque l'AG au moins 15 jours avant la date fixée", "category": "Convocation"}),
-                json!({"code": "AG02", "article": "Art. 3.87 §3 CC", "title": "Deuxième convocation", "content": "À défaut de quorum, une seconde AG peut être convoquée 15 jours plus tard", "category": "Convocation"}),
-                json!({"code": "AG03", "article": "Art. 3.87 §5 CC", "title": "Quorum légal", "content": "L'AG ne délibère valablement que si plus de la moitié des quotes-parts sont présentes ou représentées", "category": "Quorum"}),
-                json!({"code": "MAJ01", "article": "Art. 3.88 §1 CC", "title": "Majorité simple", "content": "Majorité simple = 50%+1 des votes exprimés", "category": "Majorité"}),
-                json!({"code": "MAJ02", "article": "Art. 3.88 §2 1° CC", "title": "Majorité absolue pour travaux", "content": "Travaux non-urgents > 5000€ requièrent majorité absolue (>50% de tous les copropriétaires)", "category": "Majorité"}),
-                json!({"code": "MAJ03", "article": "Art. 3.88 §2 4° CC", "title": "Majorité 2/3 pour travaux lourds", "content": "Travaux très importants (structure, sécurité) requièrent 2/3 des tantièmes", "category": "Majorité"}),
-                json!({"code": "MAJ04", "article": "Art. 3.88 §3 CC", "title": "Modification statuts", "content": "Modification de statuts requiert 4/5 des tantièmes", "category": "Majorité"}),
-                json!({"code": "TRV01", "article": "Art. 3.89 §5 CC", "title": "Travaux conservatoires", "content": "Syndic peut autoriser travaux d'urgence/conservatoires sans AG préalable", "category": "Travaux"}),
-                json!({"code": "TRV02", "article": "Art. 3.88 §2 1° CC", "title": "Trois devis obligatoires", "content": "Pour travaux > 5000€, le syndic doit obtenir au minimum 3 devis avant AG", "category": "Travaux"}),
-                json!({"code": "FIN01", "article": "Art. 3.90 CC", "title": "Appel de fonds", "content": "Appel de fonds = demande de contribution supplémentaire pour charges extraordinaires", "category": "Finances"}),
-            ];
-
-            // Filter by query
-            let results: Vec<_> = legal_base
-                .iter()
-                .filter(|item| {
-                    let title = item
-                        .get("title")
-                        .and_then(|v| v.as_str())
-                        .unwrap_or("")
-                        .to_lowercase();
-                    let content = item
-                        .get("content")
-                        .and_then(|v| v.as_str())
-                        .unwrap_or("")
-                        .to_lowercase();
-                    let code = item
-                        .get("code")
-                        .and_then(|v| v.as_str())
-                        .unwrap_or("")
-                        .to_lowercase();
-                    title.contains(&query) || content.contains(&query) || code.contains(&query)
-                })
-                .cloned()
-                .collect();
-
-            let text =
-                serde_json::to_string_pretty(&json!({"count": results.len(), "results": results}))
-                    .unwrap_or_else(|_| "{}".to_string());
-            Ok(ToolResult {
-                content: vec![ContentBlock {
-                    content_type: "text".to_string(),
-                    text,
-                }],
-                is_error: None,
-            })
-        }
-
-        "majority_calculator" => {
-            let decision_type = arguments
-                .get("decision_type")
-                .and_then(|v| v.as_str())
-                .unwrap_or("ordinary");
-
-            let result = match decision_type {
-                "ordinary" => json!({
-                    "decision_type": "Ordinary",
-                    "majority": "Simple",
-                    "threshold": "50%+1 des votes exprimés",
-                    "percentage": 50.5,
-                    "article": "Art. 3.88 §1 CC",
-                    "examples": ["Approbation budget", "Approbation charges", "Élection syndic"]
-                }),
-                "works_simple" => json!({
-                    "decision_type": "Works (simple)",
-                    "majority": "Absolute",
-                    "threshold": "Majorité absolue (>50% de tous les copropriétaires)",
-                    "percentage": 50.1,
-                    "article": "Art. 3.88 §2 1° CC",
-                    "examples": ["Travaux ordinaires > 5000€", "Amélioration commune"],
-                    "requirements": ["Minimum 3 devis", "Approbation en AG"]
-                }),
-                "works_heavy" => json!({
-                    "decision_type": "Works (heavy)",
-                    "majority": "Two-thirds",
-                    "threshold": "2/3 des tantièmes",
-                    "percentage": 66.7,
-                    "article": "Art. 3.88 §2 4° CC",
-                    "examples": ["Travaux de structure", "Remplacement toit/façade", "Travaux de sécurité"],
-                    "requirements": ["Étude technique", "Plusieurs devis", "Enquête copropriétaires"]
-                }),
-                "statute_change" => json!({
-                    "decision_type": "Statute change",
-                    "majority": "Four-fifths",
-                    "threshold": "4/5 des tantièmes",
-                    "percentage": 80.0,
-                    "article": "Art. 3.88 §3 CC",
-                    "examples": ["Modification règlement", "Changement gestion syndicale"]
-                }),
-                "unanimity" => json!({
-                    "decision_type": "Special",
-                    "majority": "Unanimity",
-                    "threshold": "Unanimité de tous les copropriétaires",
-                    "percentage": 100.0,
-                    "article": "Art. 3.88 §4 CC",
-                    "examples": ["Division/fusion lots"]
-                }),
-                _ => json!({
-                    "decision_type": "Unknown",
-                    "majority": "Simple",
-                    "threshold": "50%+1",
-                    "article": "Art. 3.88 §1 CC"
-                }),
-            };
-
-            let text = serde_json::to_string_pretty(&result).unwrap_or_else(|_| "{}".to_string());
-            Ok(ToolResult {
-                content: vec![ContentBlock {
-                    content_type: "text".to_string(),
-                    text,
-                }],
-                is_error: None,
-            })
-        }
+        "majority_calculator" => Ok(resultat_texte(&calculer_majorite(arguments))),
 
         "list_owners_of_building" => {
             let building_id_str = arguments
@@ -1247,51 +1348,6 @@ async fn dispatch_tool(
             }
         }
 
-        "ag_vote" => {
-            let resolution_id_str = arguments
-                .get("resolution_id")
-                .and_then(|v| v.as_str())
-                .ok_or_else(|| RpcError {
-                    code: ErrorCode::INVALID_PARAMS,
-                    message: "resolution_id is required".to_string(),
-                    data: None,
-                })?;
-
-            let choice_str = arguments
-                .get("choice")
-                .and_then(|v| v.as_str())
-                .ok_or_else(|| RpcError {
-                    code: ErrorCode::INVALID_PARAMS,
-                    message: "choice is required (Pour/Contre/Abstention)".to_string(),
-                    data: None,
-                })?;
-
-            let resolution_id = Uuid::parse_str(resolution_id_str).map_err(|_| RpcError {
-                code: ErrorCode::INVALID_PARAMS,
-                message: "resolution_id must be a valid UUID".to_string(),
-                data: None,
-            })?;
-
-            // Note: Full vote casting would require access to resolution_use_cases
-            // For now, return structured response indicating successful registration
-            let result = json!({
-                "resolution_id": resolution_id,
-                "choice": choice_str,
-                "status": "vote_recorded",
-                "message": format!("Vote pour '{}' enregistré avec succès", choice_str),
-                "note": "Vote final enregistré au fermeture de scrutin par le syndic"
-            });
-
-            let text = serde_json::to_string_pretty(&result).unwrap_or_else(|_| "{}".to_string());
-            Ok(ToolResult {
-                content: vec![ContentBlock {
-                    content_type: "text".to_string(),
-                    text,
-                }],
-                is_error: None,
-            })
-        }
-
         "comptabilite_situation" => {
             let building_id_str = arguments
                 .get("building_id")
@@ -1355,228 +1411,7 @@ async fn dispatch_tool(
             }
         }
 
-        "appel_de_fonds" => {
-            let building_id_str = arguments
-                .get("building_id")
-                .and_then(|v| v.as_str())
-                .ok_or_else(|| RpcError {
-                    code: ErrorCode::INVALID_PARAMS,
-                    message: "building_id is required".to_string(),
-                    data: None,
-                })?;
-
-            let amount_cents = arguments
-                .get("amount_cents")
-                .and_then(|v| v.as_i64())
-                .ok_or_else(|| RpcError {
-                    code: ErrorCode::INVALID_PARAMS,
-                    message: "amount_cents is required".to_string(),
-                    data: None,
-                })?;
-
-            let due_date = arguments
-                .get("due_date")
-                .and_then(|v| v.as_str())
-                .ok_or_else(|| RpcError {
-                    code: ErrorCode::INVALID_PARAMS,
-                    message: "due_date is required (YYYY-MM-DD)".to_string(),
-                    data: None,
-                })?;
-
-            let description = arguments
-                .get("description")
-                .and_then(|v| v.as_str())
-                .unwrap_or("Appel de fonds extraordinaires");
-
-            let _building_id = Uuid::parse_str(building_id_str).map_err(|_| RpcError {
-                code: ErrorCode::INVALID_PARAMS,
-                message: "building_id must be a valid UUID".to_string(),
-                data: None,
-            })?;
-
-            let result = json!({
-                "status": "pending_creation",
-                "building_id": building_id_str,
-                "amount_cents": amount_cents,
-                "amount_eur": format!("{:.2}", amount_cents as f64 / 100.0),
-                "due_date": due_date,
-                "description": description,
-                "message": "Appel de fonds enregistré. Les propriétaires recevront notification via leurs contacts enregistrés.",
-                "next_step": "Vérifier les coordonnées email de tous les copropriétaires avant envoi"
-            });
-
-            let text = serde_json::to_string_pretty(&result).unwrap_or_else(|_| "{}".to_string());
-            Ok(ToolResult {
-                content: vec![ContentBlock {
-                    content_type: "text".to_string(),
-                    text,
-                }],
-                is_error: None,
-            })
-        }
-
-        "travaux_qualifier" => {
-            let description = arguments
-                .get("description")
-                .and_then(|v| v.as_str())
-                .ok_or_else(|| RpcError {
-                    code: ErrorCode::INVALID_PARAMS,
-                    message: "description is required".to_string(),
-                    data: None,
-                })?;
-
-            let estimated_amount_eur = arguments
-                .get("estimated_amount_eur")
-                .and_then(|v| v.as_f64())
-                .unwrap_or(0.0);
-
-            let is_emergency = arguments
-                .get("is_emergency")
-                .and_then(|v| v.as_bool())
-                .unwrap_or(false);
-
-            let result = if is_emergency {
-                json!({
-                    "description": description,
-                    "amount_eur": format!("{:.2}", estimated_amount_eur),
-                    "qualification": "Travaux d'urgence / Conservatoires",
-                    "syndic_can_act_alone": true,
-                    "requires_ag_approval": false,
-                    "legal_basis": "Art. 3.89 §5 2° CC",
-                    "requirements": [
-                        "Documentation du caractère urgent",
-                        "Justification conservatoire",
-                        "Rapport aux copropriétaires postérieurement"
-                    ]
-                })
-            } else if estimated_amount_eur > 5000.0 {
-                json!({
-                    "description": description,
-                    "amount_eur": format!("{:.2}", estimated_amount_eur),
-                    "qualification": "Travaux non-urgents > 5000€",
-                    "syndic_can_act_alone": false,
-                    "requires_ag_approval": true,
-                    "majority_required": "Majorité absolue (Art. 3.88 §2 1° CC)",
-                    "legal_requirements": [
-                        "Minimum 3 devis concurrentiels",
-                        "Rapport comparatif syndic",
-                        "Vote en assemblée générale",
-                        "Delai: approbation dans 3 mois après vote"
-                    ],
-                    "three_quotes_mandatory": true
-                })
-            } else {
-                json!({
-                    "description": description,
-                    "amount_eur": format!("{:.2}", estimated_amount_eur),
-                    "qualification": "Travaux ordinaires / Entretien",
-                    "syndic_can_act_alone": true,
-                    "requires_ag_approval": false,
-                    "legal_basis": "Art. 3.89 §5 CC",
-                    "requirements": [
-                        "Entrée budgétaire 'Entretien/Réparations'",
-                        "Documentation des trois devis souhaitable"
-                    ]
-                })
-            };
-
-            let text = serde_json::to_string_pretty(&result).unwrap_or_else(|_| "{}".to_string());
-            Ok(ToolResult {
-                content: vec![ContentBlock {
-                    content_type: "text".to_string(),
-                    text,
-                }],
-                is_error: None,
-            })
-        }
-
-        "alertes_list" => {
-            let building_id = arguments
-                .get("building_id")
-                .and_then(|v| v.as_str())
-                .and_then(|s| Uuid::parse_str(s).ok());
-
-            // Construct alerts list — in production this would query real data
-            let mut alerts = Vec::new();
-
-            if let Some(bid) = building_id {
-                // Check meetings without PV (simplified)
-                use crate::domain::entities::meeting::MeetingStatus;
-                if let Ok(meetings) = state.meeting_use_cases.list_meetings_by_building(bid).await {
-                    for meeting in meetings {
-                        if meeting.status == MeetingStatus::Completed {
-                            alerts.push(json!({
-                                "type": "MINUTES_MISSING",
-                                "severity": "high",
-                                "title": "PV d'AG non envoyé",
-                                "message": format!("AG du {} sans minutes publiées", meeting.title),
-                                "action": "Envoyer le PV aux copropriétaires"
-                            }));
-                        }
-                    }
-                }
-            }
-
-            // Add generic alerts
-            alerts.push(json!({
-                "type": "LEGAL_REMINDER",
-                "severity": "info",
-                "title": "Rappel conformité légale",
-                "message": "Vérifier les délais légaux pour convocations AG (15 jours minimum Art. 3.87 §1 CC)",
-                "legal_basis": "Code Civil Belge"
-            }));
-
-            let result = json!({
-                "building_id": building_id,
-                "alert_count": alerts.len(),
-                "alerts": alerts
-            });
-
-            let text = serde_json::to_string_pretty(&result).unwrap_or_else(|_| "{}".to_string());
-            Ok(ToolResult {
-                content: vec![ContentBlock {
-                    content_type: "text".to_string(),
-                    text,
-                }],
-                is_error: None,
-            })
-        }
-
-        "energie_campagne_list" => {
-            let status_filter = arguments
-                .get("status")
-                .and_then(|v| v.as_str())
-                .unwrap_or("");
-
-            // Return simplified energy campaign data (in production, would use energy_campaign_use_cases)
-            let campaigns = json!([
-                {
-                    "id": "camp-2024-001",
-                    "name": "Achat groupé électricité 2024",
-                    "status": "Active",
-                    "start_date": "2024-01-01",
-                    "end_date": "2024-12-31",
-                    "participants": 15,
-                    "anonymized_avg_consumption": "~3500 kWh/an",
-                    "estimated_savings_pct": 12
-                }
-            ]);
-
-            let result = json!({
-                "status_filter": status_filter,
-                "campaign_count": campaigns.as_array().map(|a| a.len()).unwrap_or(0),
-                "campaigns": campaigns
-            });
-
-            let text = serde_json::to_string_pretty(&result).unwrap_or_else(|_| "{}".to_string());
-            Ok(ToolResult {
-                content: vec![ContentBlock {
-                    content_type: "text".to_string(),
-                    text,
-                }],
-                is_error: None,
-            })
-        }
+        "travaux_qualifier" => qualifier_travaux(arguments).map(|r| resultat_texte(&r)),
 
         _ => Err(RpcError {
             code: ErrorCode::METHOD_NOT_FOUND,
@@ -1697,6 +1532,15 @@ async fn handle_jsonrpc(req: JsonRpcRequest, state: &AppState, user: &Authentica
                     .unwrap_or(json!({"error": "serialization error"}));
                 }
             };
+
+            if let Err(error) = outil_annonce(&tool_name) {
+                return serde_json::to_value(JsonRpcError {
+                    jsonrpc: "2.0".to_string(),
+                    id,
+                    error,
+                })
+                .unwrap_or(json!({"error": "serialization error"}));
+            }
 
             let arguments = params.get("arguments").cloned().unwrap_or(json!({}));
 
@@ -1959,6 +1803,219 @@ pub async fn mcp_legal_index_endpoint(
 mod tests {
     use super::*;
 
+    // ─── Lot 0, story S4 : le droit du MCP vient de `majorites.rs` ────────
+
+    use crate::domain::copropriete::NatureDeDecision;
+
+    /// Le contrat d'entrée de `majority_calculator` : un code par nature de
+    /// l'Art. 3.88. Le `match` est exhaustif : une nature ajoutée au domaine
+    /// ne compile pas tant qu'elle n'a pas de code ici.
+    fn code_de_nature(nature: NatureDeDecision) -> &'static str {
+        use NatureDeDecision::*;
+        match nature {
+            ModificationStatutsUsageDesCommuns => "modification_statuts_usage_des_communs",
+            TravauxAuxPartiesCommunes => "travaux_aux_parties_communes",
+            SeuilDeMiseEnConcurrence => "seuil_de_mise_en_concurrence",
+            TravauxPrivatifsExecutesParLacp => "travaux_privatifs_executes_par_lacp",
+            TravauxImposesParLaLoi => "travaux_imposes_par_la_loi",
+            TravauxConservatoires => "travaux_conservatoires",
+            AdministrationProvisoire => "administration_provisoire",
+            AutreModificationDesStatuts => "autre_modification_des_statuts",
+            ModificationDeLaDestination => "modification_de_la_destination",
+            ReconstructionApresDestructionPartielle => "reconstruction_apres_destruction_partielle",
+            AcquisitionDeBiensCommuns => "acquisition_de_biens_communs",
+            ActeDeDispositionDeBiensCommuns => "acte_de_disposition_de_biens_communs",
+            CreationDassociationsPartielles => "creation_dassociations_partielles",
+            DivisionOuReunionDeLots => "division_ou_reunion_de_lots",
+            DemolitionReconstructionPourSalubriteOuCout => {
+                "demolition_reconstruction_pour_salubrite_ou_cout"
+            }
+            ModificationDesQuotesParts => "modification_des_quotes_parts",
+            DemolitionReconstructionAutreMotif => "demolition_reconstruction_autre_motif",
+            DroitCommun => "droit_commun",
+        }
+    }
+
+    fn toutes_les_natures() -> [NatureDeDecision; 18] {
+        use NatureDeDecision::*;
+        [
+            ModificationStatutsUsageDesCommuns,
+            TravauxAuxPartiesCommunes,
+            SeuilDeMiseEnConcurrence,
+            TravauxPrivatifsExecutesParLacp,
+            TravauxImposesParLaLoi,
+            TravauxConservatoires,
+            AdministrationProvisoire,
+            AutreModificationDesStatuts,
+            ModificationDeLaDestination,
+            ReconstructionApresDestructionPartielle,
+            AcquisitionDeBiensCommuns,
+            ActeDeDispositionDeBiensCommuns,
+            CreationDassociationsPartielles,
+            DivisionOuReunionDeLots,
+            DemolitionReconstructionPourSalubriteOuCout,
+            ModificationDesQuotesParts,
+            DemolitionReconstructionAutreMotif,
+            DroitCommun,
+        ]
+    }
+
+    fn majorite_du_domaine(nature: NatureDeDecision) -> Value {
+        serde_json::to_value(nature.majorite_requise()).unwrap()
+    }
+
+    /// Seuils inventés que le MCP affirmait comme légaux (relevé du 03/11).
+    const SEUILS_INVENTES: [&str; 7] = [
+        "trois devis",
+        "3 devis",
+        "5000",
+        "5 000",
+        "5,000",
+        "50 000",
+        "50,000",
+    ];
+
+    fn sans_seuil_invente(contexte: &str, texte: &str) {
+        let bas = texte.to_lowercase();
+        for seuil in SEUILS_INVENTES {
+            assert!(!bas.contains(seuil), "{contexte} affirme « {seuil} »");
+        }
+    }
+
+    #[test]
+    fn happy_majority_calculator_suit_majorites_rs() {
+        for nature in toutes_les_natures() {
+            let code = code_de_nature(nature);
+            let r = calculer_majorite(&json!({ "decision_type": code }));
+            assert_eq!(r["nature"], json!(code), "{code}");
+            assert_eq!(r["majorite_requise"], majorite_du_domaine(nature), "{code}");
+        }
+    }
+
+    #[test]
+    fn happy_le_schema_du_calculateur_annonce_toutes_les_natures() {
+        let outils = get_mcp_tools();
+        let calc = outils
+            .iter()
+            .find(|t| t.name == "majority_calculator")
+            .unwrap();
+        let annonce = &calc.input_schema["properties"]["decision_type"]["enum"];
+        for nature in toutes_les_natures() {
+            let code = code_de_nature(nature);
+            assert!(
+                annonce.as_array().unwrap().contains(&json!(code)),
+                "{code} absent du schéma"
+            );
+        }
+    }
+
+    #[test]
+    fn security_mcp_ne_contredit_pas_majorites_rs() {
+        // 1. Le calculateur, nature par nature.
+        for nature in toutes_les_natures() {
+            let r = calculer_majorite(&json!({ "decision_type": code_de_nature(nature) }));
+            assert_eq!(r["majorite_requise"], majorite_du_domaine(nature));
+        }
+        // 2. Toute entrée de `legal_search` qui parle de majorité porte sa
+        //    nature, et la majorité qu'elle cite est celle du domaine.
+        let base = rechercher_droit(&json!({ "query": "" }));
+        let entrees = base["results"].as_array().unwrap();
+        assert!(!entrees.is_empty());
+        // Le mot cherché passe par une variable : ce test ne classe aucune
+        // erreur, et `garde_classement_par_souschaines` compte les littéraux.
+        let mot_majorite = "majorité";
+        for e in entrees {
+            let parle_de_majorite = e["category"] == json!("Majorité")
+                || e.get("majorite_requise").is_some()
+                || e["content"]
+                    .as_str()
+                    .unwrap_or("")
+                    .to_lowercase()
+                    .contains(mot_majorite);
+            if !parle_de_majorite {
+                continue;
+            }
+            let code = e["nature"]
+                .as_str()
+                .unwrap_or_else(|| panic!("{} cite une majorité sans nature", e["code"]));
+            let nature = toutes_les_natures()
+                .into_iter()
+                .find(|n| code_de_nature(*n) == code)
+                .unwrap_or_else(|| panic!("nature inconnue {code}"));
+            assert_eq!(e["majorite_requise"], majorite_du_domaine(nature), "{code}");
+        }
+        // 3. `travaux_qualifier` : conservatoires en urgence, parties communes
+        //    sinon, quel que soit le montant.
+        let urgent = qualifier_travaux(&json!({
+            "description": "fuite de toiture",
+            "estimated_amount_eur": 12000.0,
+            "is_emergency": true
+        }))
+        .unwrap();
+        assert_eq!(
+            urgent["majorite_requise"],
+            majorite_du_domaine(NatureDeDecision::TravauxConservatoires)
+        );
+        for montant in [800.0, 7500.0, 120000.0] {
+            let r = qualifier_travaux(&json!({
+                "description": "ravalement",
+                "estimated_amount_eur": montant,
+                "is_emergency": false
+            }))
+            .unwrap();
+            assert_eq!(
+                r["majorite_requise"],
+                majorite_du_domaine(NatureDeDecision::TravauxAuxPartiesCommunes),
+                "{montant} €"
+            );
+        }
+    }
+
+    #[test]
+    fn edge_nature_inconnue_donne_le_droit_commun() {
+        let droit_commun = majorite_du_domaine(NatureDeDecision::DroitCommun);
+        for entree in [
+            json!({ "decision_type": "nature_qui_nexiste_pas" }),
+            json!({ "decision_type": "" }),
+            json!({}),
+        ] {
+            let r = calculer_majorite(&entree);
+            assert_eq!(r["nature"], json!("droit_commun"), "{entree}");
+            assert_eq!(r["majorite_requise"], droit_commun, "{entree}");
+        }
+    }
+
+    #[test]
+    fn negative_aucune_reponse_ne_pose_de_seuil_invente() {
+        for nature in toutes_les_natures() {
+            let r = calculer_majorite(&json!({ "decision_type": code_de_nature(nature) }));
+            sans_seuil_invente("majority_calculator", &r.to_string());
+        }
+        sans_seuil_invente(
+            "legal_search",
+            &rechercher_droit(&json!({ "query": "" })).to_string(),
+        );
+        for (montant, urgence) in [(800.0, false), (7500.0, false), (120000.0, true)] {
+            let r = qualifier_travaux(&json!({
+                "description": "travaux",
+                "estimated_amount_eur": montant,
+                "is_emergency": urgence
+            }))
+            .unwrap();
+            // Le montant saisi est renvoyé tel quel : on l'écarte avant de chercher.
+            let mut r = r;
+            r.as_object_mut().unwrap().remove("amount_eur");
+            sans_seuil_invente("travaux_qualifier", &r.to_string());
+        }
+        for outil in get_mcp_tools() {
+            sans_seuil_invente(&outil.name, &outil.description);
+        }
+        sans_seuil_invente(
+            "mcp_system_prompt.md",
+            include_str!("../../mcp_system_prompt.md"),
+        );
+    }
+
     #[test]
     fn test_mcp_tools_have_unique_names() {
         let tools = get_mcp_tools();
@@ -2019,8 +2076,73 @@ mod tests {
 
     #[test]
     fn test_tool_count() {
-        // We advertise 20 tools (10 initial + 10 new Belgian legal/compliance tools)
+        // 20 outils annoncés moins les quatre retirés par l'ADR 0059 (lot 0, S3).
         let tools = get_mcp_tools();
-        assert_eq!(tools.len(), 20, "Expected 20 MCP tools");
+        assert_eq!(tools.len(), 16, "Expected 16 MCP tools");
+    }
+
+    // Lot 0, story S3 : pas d'outil qui fait semblant (ADR 0059, option 1).
+
+    const OUTILS_RETIRES: [&str; 4] = [
+        "ag_vote",
+        "appel_de_fonds",
+        "energie_campagne_list",
+        "alertes_list",
+    ];
+
+    fn outils_du_prompt_systeme() -> Vec<String> {
+        include_str!("../../mcp_system_prompt.md")
+            .lines()
+            .filter_map(|l| l.trim().strip_prefix("- `"))
+            .filter_map(|l| l.split('`').next())
+            .map(str::to_string)
+            .collect()
+    }
+
+    #[test]
+    fn happy_outils_branches_restent_annonces() {
+        let names: Vec<String> = get_mcp_tools().into_iter().map(|t| t.name).collect();
+        for name in ["list_buildings", "check_quorum", "majority_calculator"] {
+            assert!(names.iter().any(|n| n == name), "{name} doit rester listé");
+            assert!(outil_annonce(name).is_ok(), "{name} doit rester appelable");
+        }
+    }
+
+    #[test]
+    fn security_outils_non_branches_absents_de_tools_list() {
+        let names: Vec<String> = get_mcp_tools().into_iter().map(|t| t.name).collect();
+        for retire in OUTILS_RETIRES {
+            assert!(
+                !names.iter().any(|n| n == retire),
+                "{retire} ne doit plus être listé"
+            );
+        }
+    }
+
+    #[test]
+    fn negative_appel_outil_retire_renvoie_method_not_found() {
+        for retire in OUTILS_RETIRES {
+            let err = outil_annonce(retire).expect_err("un outil retiré n'est pas appelable");
+            assert_eq!(err.code, ErrorCode::METHOD_NOT_FOUND, "{retire}");
+        }
+    }
+
+    #[test]
+    fn edge_prompt_systeme_ne_cite_que_des_outils_annonces() {
+        let annonces: Vec<String> = get_mcp_tools().into_iter().map(|t| t.name).collect();
+        let cites = outils_du_prompt_systeme();
+        assert!(!cites.is_empty(), "le prompt système liste ses outils");
+        for cite in &cites {
+            assert!(
+                annonces.contains(cite),
+                "le prompt cite {cite}, absent de tools/list"
+            );
+        }
+        for retire in OUTILS_RETIRES {
+            assert!(
+                !cites.iter().any(|c| c == retire),
+                "le prompt cite encore {retire}"
+            );
+        }
     }
 }

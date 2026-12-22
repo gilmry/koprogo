@@ -89,16 +89,6 @@ use std::path::{Path, PathBuf};
 /// être affichées à l'entrée de l'immeuble. Les rendre lisibles en ligne est
 /// conforme, pas fuyant.
 ///
-/// **Une est appelée depuis un client de courriel.**
-///
-///     PUT /convocation-recipients/{id}/email-opened
-///
-/// Un pixel de suivi ne porte aucune session. Elle reste néanmoins une
-/// ÉCRITURE non authentifiée dont la seule clé est un UUID : qui devinerait un
-/// identifiant marquerait un courriel comme lu. La conséquence est mince — une
-/// statistique faussée, pas une donnée divulguée — mais elle mérite d'être
-/// dite plutôt que d'être comptée comme réglée.
-///
 /// **Quatre relèvent d'un choix produit non tranché.**
 ///
 ///     POST   /energy-campaigns/{id}/join-as-individual
@@ -151,6 +141,13 @@ const JETON_FAIT_IDENTITE: &[(&str, &str)] = &[
     (
         "contractor_report_handlers  POST /contractor-reports/magic/{token}/submit",
         "idem",
+    ),
+    (
+        "convocation_handlers  GET /convocation-recipients/ouverture/{jeton}",
+        "pixel d'ouverture lu par un client de courriel, sans session ; le \
+         jeton est signé par le serveur (HMAC, finalité dédiée), un \
+         identifiant brut ne marque rien. Remplace le PUT anonyme du \
+         2026-09-06 (décision PO du 2026-11-14)",
     ),
 ];
 
@@ -239,7 +236,7 @@ fn racine_handlers() -> PathBuf {
 /// `verifier_mandat_sur_ag` fait de même depuis une assemblée ;
 /// `require_organization` et `is_superadmin` sont des décisions plus grossières
 /// mais réelles. Un corps qui n'en contient aucun ne décide de rien.
-const MARQUEURS_DE_GARDE: [&str; 25] = [
+const MARQUEURS_DE_GARDE: [&str; 27] = [
     // La primitive de cloisonnement elle-même — celle que les huit
     // `verify_*_org_access` finissent tous par appeler après avoir remonté la
     // chaîne jusqu'à l'organisation.
@@ -295,6 +292,11 @@ const MARQUEURS_DE_GARDE: [&str; 25] = [
     "verify_poll_org_access",
     "verify_meeting_org_access",
     "verify_expense_org_access",
+    // Les gardes du copropriétaire (#1027) : chacune appelle d'abord sa
+    // `verify_*_org_access`, puis restreint le rôle `owner` à sa propre fiche
+    // ou à ses propres lots.
+    "verify_owner_personal_access",
+    "verify_unit_holder_access",
     "verifier_mandat",
     "require_organization",
     "is_superadmin",

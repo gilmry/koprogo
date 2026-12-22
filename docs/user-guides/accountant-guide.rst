@@ -67,7 +67,7 @@ Connexion et rôle multi-organisations
         "role_id": "role-2-uuid"
       }
 
-Le rôle actif détermine quelle copropriété vous gérez. Toutes les opérations comptables sont isolées par ``organization_id``.
+Le rôle actif détermine dans quel cabinet vous travaillez. L'ACP est titulaire de sa comptabilité ; le cabinet syndic y reçoit un mandat révocable. Aujourd'hui, l'accès est contrôlé par l'application en comparant votre organisation à celle de l'ACP (pas encore par mandat actif, ni par RLS en base).
 
 📊 Plan Comptable PCMN Belge
 ==============================
@@ -573,17 +573,6 @@ Export Noalyss
    GET /api/v1/exports/noalyss?organization_id={uuid}&start_date=2025-01-01&end_date=2025-12-31
 
 **Réponse** : Fichier CSV avec écritures comptables au format Noalyss.
-
-Export FEC (Fichier des Écritures Comptables)
-----------------------------------------------
-
-**Format standard pour administrations fiscales** :
-
-.. code-block:: bash
-
-   GET /api/v1/exports/fec?organization_id={uuid}&year=2025
-
-**Format** : Fichier texte tabulé conforme à la norme FEC.
 
 Export Excel
 ------------
