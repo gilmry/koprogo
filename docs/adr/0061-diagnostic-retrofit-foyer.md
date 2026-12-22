@@ -4,7 +4,7 @@
 - **Date**: 2026-12-22
 - **Track**: Software / Method
 - **Authors**: @gilmry (demande) + Claude (mesure et rédaction)
-- **Related**: #1161, #1155, #1046, ADR 0049, [brief de la 0.1.1](../maury/release-0.1.1/brief.md)
+- **Related**: #1161, #1155, #1046, ADR 0049, [brief de la 0.1.0 élargie](../maury/release-0.1.0/brief.md)
 
 ## Contexte
 
@@ -64,6 +64,6 @@ L'ordre des périmètres reste à trancher par le PO.
 ## Conséquences
 
 - La porte active reste `release` : le registre Foyer n'admet qu'une porte de
-  construction à la fois. Le rétrofit est le contenu de la 0.1.1, pas une
-  seconde porte.
+  construction à la fois. Le rétrofit entre dans la 0.1.0 élargie
+  (décision du PO, 2026-12-22), sans ouvrir une seconde porte.
 - Le diagnostic ne corrige rien. Les défauts relevés deviennent des stories.

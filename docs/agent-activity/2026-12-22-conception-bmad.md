@@ -9,7 +9,11 @@ et relancer un cadrage BMAD pour la 0.1.1.
 ## Actions Tier 2 effectuées
 
 - Diagnostic de rétrofit : `docs/adr/0061-diagnostic-retrofit-foyer.md`.
-- Product brief : `docs/maury/release-0.1.1/brief.md`.
+- Product brief d'une 0.1.1, abandonné le jour même : le PO élargit la 0.1.0.
+- Revue du code par six équipes de personas, en lecture seule : 88 constats.
+- Cadrage de la 0.1.0 élargie : `docs/maury/release-0.1.0/`.
+- `scripts/backlog-structure.py` : périmètre étendu à toutes les issues.
+- Deck de roadmap, privé au PO.
 
 ## Action autorisée par le PO en session
 
@@ -19,6 +23,7 @@ et relancer un cadrage BMAD pour la 0.1.1.
 ## Ce qui n'a PAS été exécuté
 
 - Promotion vers `main`, tag, fermeture d'issue ou de PR.
+- Création ou étiquetage d'issues, tests contre un hébergement.
 - PR Dependabot #1165 à #1172 (gel), #997 et #998 (en conflit avec `main`).
 
 ## Vérification

@@ -1,0 +1,942 @@
+{
+ "date": "2026-12-22",
+ "commit": "df101992",
+ "bruts": 88,
+ "fusionnes": {
+  "TST-11": "SEC-03",
+  "TST-01": "SEC-11",
+  "EXP-09": "#1053",
+  "CNF-14": "#1049",
+  "MAR-08": "#1049",
+  "TST-13": "#1011"
+ },
+ "constats": [
+  {
+   "id": "SEC-01",
+   "capacite": "C4.9",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "M",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-02",
+   "capacite": "C4.9",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "M",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-03",
+   "capacite": "C4.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "S",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-04",
+   "capacite": "C7.4",
+   "titre": "Rendre la garde automatique de cloisonnement plus précise",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    864
+   ]
+  },
+  {
+   "id": "SEC-05",
+   "capacite": "C4.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "L",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-06",
+   "capacite": "C4.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "M",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-07",
+   "capacite": "C4.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "S",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-08",
+   "capacite": "C4.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "M",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-09",
+   "capacite": "C4.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "S",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-10",
+   "capacite": "C4.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "L",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-11",
+   "capacite": "C4.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "M",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-12",
+   "capacite": "C4.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "M",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-13",
+   "capacite": "C4.8",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "M",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-14",
+   "capacite": "C4.9",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "M",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "SEC-15",
+   "capacite": "C4.9",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "M",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "TST-02",
+   "capacite": "C2.5",
+   "titre": "Refuser le second envoi d'un appel de fonds et l'envoi d'un appel annulé",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1009
+   ]
+  },
+  {
+   "id": "TST-03",
+   "capacite": "C7.4",
+   "titre": "Faire échouer les scénarios BDD dont une étape n'est pas définie",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    427
+   ]
+  },
+  {
+   "id": "TST-04",
+   "capacite": "C7.4",
+   "titre": "Remplacer les étapes BDD qui n'affirment rien",
+   "taille": "L",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    427
+   ]
+  },
+  {
+   "id": "TST-05",
+   "capacite": "C1.5",
+   "titre": "Contrôler la complétude de l'état daté avant de le marquer généré",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": []
+  },
+  {
+   "id": "TST-06",
+   "capacite": "C7.4",
+   "titre": "Rendre décisifs les tests d'API sans assertion ou trop permissifs",
+   "taille": "L",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    427,
+    957
+   ]
+  },
+  {
+   "id": "TST-07",
+   "capacite": "C7.4",
+   "titre": "Exécuter en CI les 4 harnais d'intégration que la garde ne voit pas",
+   "taille": "S",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    579,
+    1068,
+    1149
+   ]
+  },
+  {
+   "id": "TST-08",
+   "capacite": "C2.5",
+   "titre": "Vérifier que la somme des quotes-parts générées égale l'appel de fonds",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1009
+   ]
+  },
+  {
+   "id": "TST-09",
+   "capacite": "C1.1",
+   "titre": "Aligner les contrôles de procuration faits au vote et à la clôture",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1120
+   ]
+  },
+  {
+   "id": "TST-10",
+   "capacite": "C1.1",
+   "titre": "Trancher le quorum à 50 % pile, traité différemment à l'ouverture et à la clôture",
+   "taille": "S",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    576
+   ]
+  },
+  {
+   "id": "TST-12",
+   "capacite": "C7.4",
+   "titre": "Réactiver ou retirer les tests Playwright désactivés",
+   "taille": "M",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    427,
+    802
+   ]
+  },
+  {
+   "id": "TST-14",
+   "capacite": "C7.4",
+   "titre": "Faire tourner les suites MCP et grille, ou les retirer",
+   "taille": "S",
+   "severite": "basse",
+   "reserve": false,
+   "lie_a": [
+    940,
+    973,
+    1149
+   ]
+  },
+  {
+   "id": "TST-15",
+   "capacite": "C7.4",
+   "titre": "Installer un catalogue de mutants déclarés",
+   "taille": "M",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    427,
+    1068
+   ]
+  },
+  {
+   "id": "CNF-01",
+   "capacite": "C12.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "S",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "CNF-02",
+   "capacite": "C12.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "S",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "CNF-03",
+   "capacite": "C12.1",
+   "titre": "Étendre l'effacement à toutes les données personnelles, de façon atomique",
+   "taille": "L",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1046,
+    1076,
+    1079
+   ]
+  },
+  {
+   "id": "CNF-04",
+   "capacite": "C12.1",
+   "titre": "Limiter les motifs de refus d'effacement à la situation propre de la personne",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1009
+   ]
+  },
+  {
+   "id": "CNF-05",
+   "capacite": "C12.1",
+   "titre": "Compléter l'export des données personnelles",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1049,
+    1076
+   ]
+  },
+  {
+   "id": "CNF-06",
+   "capacite": "C12.1",
+   "titre": "Définir et appliquer les durées de conservation",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    846
+   ]
+  },
+  {
+   "id": "CNF-07",
+   "capacite": "C12.1",
+   "titre": "Donner un effet réel aux droits de limitation et d'opposition",
+   "taille": "M",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": []
+  },
+  {
+   "id": "CNF-08",
+   "capacite": "C12.2",
+   "titre": "Établir un registre des traitements et des sous-traitants fidèle aux flux réels",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1049
+   ]
+  },
+  {
+   "id": "CNF-09",
+   "capacite": "C12.2",
+   "titre": "Corriger la politique de confidentialité publiée",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1049
+   ]
+  },
+  {
+   "id": "CNF-10",
+   "capacite": "C12.2",
+   "titre": "Publier les conditions d'utilisation et tracer leur acceptation",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1108,
+    1155
+   ]
+  },
+  {
+   "id": "CNF-11",
+   "capacite": "C12.2",
+   "titre": "Mettre à jour la procédure de violation de données",
+   "taille": "M",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    429
+   ]
+  },
+  {
+   "id": "CNF-12",
+   "capacite": "C4.8",
+   "titre": "Encadrer l'accès des assistants IA aux données personnelles et mener une analyse d'impact",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    973,
+    1055,
+    1124,
+    1151
+   ]
+  },
+  {
+   "id": "CNF-13",
+   "capacite": "C12.2",
+   "titre": "Contrôler les licences des dépendances et clarifier la licence du projet",
+   "taille": "S",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    432,
+    1053
+   ]
+  },
+  {
+   "id": "CNF-15",
+   "capacite": "C1.7",
+   "titre": "Livrer un export complet et réutilisable par copropriété",
+   "taille": "L",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1046,
+    1068
+   ]
+  },
+  {
+   "id": "UX-01",
+   "capacite": "C4.9",
+   "titre": "Ouvrir sans session « Mot de passe oublié » et la politique de confidentialité",
+   "taille": "S",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    835,
+    972
+   ]
+  },
+  {
+   "id": "UX-02",
+   "capacite": "C4.9",
+   "titre": "Définir le premier accès après création du compte : invitation, mot de passe, réinitialisation",
+   "taille": "L",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1001,
+    1135,
+    1155
+   ]
+  },
+  {
+   "id": "UX-03",
+   "capacite": "C4.9",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "S",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "UX-04",
+   "capacite": "C4.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "S",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "UX-05",
+   "capacite": "C2.6",
+   "titre": "Donner au copropriétaire un vrai moyen de régler ce que « Payer » annonce",
+   "taille": "L",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    846,
+    1009,
+    1012
+   ]
+  },
+  {
+   "id": "UX-06",
+   "capacite": "C4.4",
+   "titre": "Accepter la date de validité saisie à l'encodage d'un devis",
+   "taille": "S",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    974,
+    1002
+   ]
+  },
+  {
+   "id": "UX-07",
+   "capacite": "C1.1",
+   "titre": "Conserver l'heure quand le syndic reporte une assemblée",
+   "taille": "S",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    810,
+    1006
+   ]
+  },
+  {
+   "id": "UX-08",
+   "capacite": "C1.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "M",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "UX-09",
+   "capacite": "C5.1",
+   "titre": "Dégager l'onglet « Plus » du bouton d'aide qui le recouvre sur mobile",
+   "taille": "S",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1025
+   ]
+  },
+  {
+   "id": "UX-10",
+   "capacite": "C1.1",
+   "titre": "Permettre aux copropriétaires de demander une assemblée extraordinaire (1/5 des quotités)",
+   "taille": "L",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    846
+   ]
+  },
+  {
+   "id": "UX-11",
+   "capacite": "C5.1",
+   "titre": "Montrer au copropriétaire les coordonnées de son syndic",
+   "taille": "S",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    1001
+   ]
+  },
+  {
+   "id": "UX-12",
+   "capacite": "C1.6",
+   "titre": "Rendre atteignable le dépôt de plainte (témoins, preuves) depuis les tickets",
+   "taille": "M",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    817,
+    834,
+    1027
+   ]
+  },
+  {
+   "id": "UX-13",
+   "capacite": "C5.1",
+   "titre": "Réparer les liens vers le détail d'un paiement et vers la fiche d'un copropriétaire relancé",
+   "taille": "S",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    1022
+   ]
+  },
+  {
+   "id": "UX-14",
+   "capacite": "C4.9",
+   "titre": "Revenir à l'élément demandé après la connexion",
+   "taille": "S",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    969
+   ]
+  },
+  {
+   "id": "UX-15",
+   "capacite": "C5.1",
+   "titre": "Rebrancher trois boutons sans effet : ticket supprimé, offre SEL annulée, décision démarrée",
+   "taille": "S",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    974,
+    977
+   ]
+  },
+  {
+   "id": "EXP-01",
+   "capacite": "C7.4",
+   "titre": "Réactiver GitHub Actions : aucun commit n'est construit ni déployé depuis le gel du 16-12",
+   "taille": "S",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1142,
+    1151,
+    1155,
+    1164
+   ]
+  },
+  {
+   "id": "EXP-02",
+   "capacite": "C9.3",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "S",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "EXP-03",
+   "capacite": "C9.3",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "S",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "EXP-04",
+   "capacite": "C9.6",
+   "titre": "Installer une sauvegarde automatique hors machine avant d'accueillir une donnée réelle",
+   "taille": "M",
+   "severite": "critique",
+   "reserve": false,
+   "lie_a": [
+    429,
+    1046
+   ]
+  },
+  {
+   "id": "EXP-05",
+   "capacite": "C9.6",
+   "titre": "Corriger le rôle de sauvegarde : chemin absent, documents non copiés, alerte aveugle",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    354,
+    967
+   ]
+  },
+  {
+   "id": "EXP-06",
+   "capacite": "C9.6",
+   "titre": "Rendre le retour arrière possible après migration, et trancher la migration au démarrage",
+   "taille": "L",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1046,
+    1143
+   ]
+  },
+  {
+   "id": "EXP-07",
+   "capacite": "C9.6",
+   "titre": "Versionner le script et le compose réellement déployés, et corriger le runbook",
+   "taille": "M",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    429,
+    1143
+   ]
+  },
+  {
+   "id": "EXP-08",
+   "capacite": "C9.1",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "S",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "EXP-10",
+   "capacite": "C9.3",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "S",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "EXP-11",
+   "capacite": "C9.3",
+   "titre": "Écrire le plan de gestion des vulnérabilités et compléter la politique de divulgation",
+   "taille": "M",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    425,
+    432
+   ]
+  },
+  {
+   "id": "EXP-12",
+   "capacite": "C9.6",
+   "titre": "Mesurer les SLO et recevoir une alerte : aujourd'hui aucune source ne les alimente",
+   "taille": "M",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    429,
+    1142,
+    1143
+   ]
+  },
+  {
+   "id": "EXP-13",
+   "capacite": "C9.3",
+   "titre": "Épingler images de base et actions par empreinte, et scanner l'image publiée",
+   "taille": "M",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    425
+   ]
+  },
+  {
+   "id": "EXP-14",
+   "capacite": "C9.3",
+   "titre": "Constat réservé (détail remis au PO hors dépôt)",
+   "taille": "M",
+   "severite": null,
+   "reserve": true,
+   "lie_a": []
+  },
+  {
+   "id": "MAR-01",
+   "capacite": "C13.1",
+   "titre": "Retirer les témoignages et cas d'usage d'utilisateurs qui n'existent pas",
+   "taille": "S",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1049
+   ]
+  },
+  {
+   "id": "MAR-02",
+   "capacite": "C13.1",
+   "titre": "Ouvrir une entrée aux prospects : aucune page commerciale ne permet de demander un accès",
+   "taille": "S",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    961,
+    1155
+   ]
+  },
+  {
+   "id": "MAR-03",
+   "capacite": "C13.1",
+   "titre": "Remplacer « 200 000 copropriétés belges » : les ACP inscrites sont environ 113 500",
+   "taille": "S",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1049,
+    1087
+   ]
+  },
+  {
+   "id": "MAR-04",
+   "capacite": "C13.1",
+   "titre": "Retirer l'économie promise de 200 à 500 €/mois : aucun relevé de prix ne la soutient",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1049
+   ]
+  },
+  {
+   "id": "MAR-05",
+   "capacite": "C13.1",
+   "titre": "Déclarer un seul prix et une seule entité : gratuit, 1 €, 5 €, « non commercial », SCRL, ASBL",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    1049
+   ]
+  },
+  {
+   "id": "MAR-06",
+   "capacite": "C13.2",
+   "titre": "Nommer un premier client : rien dans le dépôt ne prouve un pilote, un entretien ou un paiement",
+   "taille": "M",
+   "severite": "haute",
+   "reserve": false,
+   "lie_a": [
+    427,
+    812,
+    1000
+   ]
+  },
+  {
+   "id": "MAR-07",
+   "capacite": "C13.1",
+   "titre": "Corriger les projections de revenus : multipliées par dix, puis par quatre",
+   "taille": "S",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    1049,
+    1087
+   ]
+  },
+  {
+   "id": "MAR-09",
+   "capacite": "C13.2",
+   "titre": "Déclarer le mode de diffusion : communauté ou commerce",
+   "taille": "S",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    344,
+    779
+   ]
+  },
+  {
+   "id": "MAR-10",
+   "capacite": "C13.2",
+   "titre": "Mesurer l'entonnoir : seules des pages vues existent, aucun événement ni seuil",
+   "taille": "M",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    344
+   ]
+  },
+  {
+   "id": "MAR-11",
+   "capacite": "C12.2",
+   "titre": "Aligner ce que les pages disent de la mesure d'audience et des hébergeurs",
+   "taille": "S",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    1049
+   ]
+  },
+  {
+   "id": "MAR-12",
+   "capacite": "C13.1",
+   "titre": "Retirer de l'accueil « P99 < 5 ms » : la mesure publiée est de 752 ms",
+   "taille": "S",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    429,
+    1049
+   ]
+  },
+  {
+   "id": "MAR-13",
+   "capacite": "C13.1",
+   "titre": "Rendre la page publique lisible en néerlandais, ou limiter la cible au marché francophone",
+   "taille": "S",
+   "severite": "moyenne",
+   "reserve": false,
+   "lie_a": [
+    834
+   ]
+  },
+  {
+   "id": "MAR-14",
+   "capacite": "C13.1",
+   "titre": "Relier les plans d'abonnement à une facturation, ou les retirer de l'écran d'administration",
+   "taille": "S",
+   "severite": "basse",
+   "reserve": false,
+   "lie_a": []
+  },
+  {
+   "id": "RET-01",
+   "capacite": "C7.4",
+   "titre": "Entrée unique harness/ci.sh et AGENTS.md, sous les noms de gates Foyer",
+   "taille": "M",
+   "severite": null,
+   "reserve": false,
+   "lie_a": []
+  },
+  {
+   "id": "RET-02",
+   "capacite": "C7.4",
+   "titre": "Plancher : secrets triés, SBOM, réversibilité exécutée des nouvelles migrations",
+   "taille": "L",
+   "severite": null,
+   "reserve": false,
+   "lie_a": []
+  },
+  {
+   "id": "RET-03",
+   "capacite": "C7.4",
+   "titre": "Modèle de menaces SEC-xxx et gate trace-sec sur les frontières de confiance",
+   "taille": "L",
+   "severite": null,
+   "reserve": false,
+   "lie_a": []
+  },
+  {
+   "id": "RET-04",
+   "capacite": "C7.4",
+   "titre": "SAST et fuzz du contrat, d'abord en rapport trié",
+   "taille": "L",
+   "severite": null,
+   "reserve": false,
+   "lie_a": []
+  }
+ ]
+}

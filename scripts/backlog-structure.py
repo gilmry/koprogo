@@ -100,6 +100,17 @@ EPOPEES = [
      "Des questions ouvertes, pas des défauts. La Méthode Foyer les veut en "
      "RFC, discutées avant d'être tranchées — jamais tranchées en silence "
      "dans le code."),
+    # Ajoutées le 2026-12-22 : le PO élargit la 0.1.0 à toutes les issues
+    # ouvertes et aux constats des nouveaux personas de Foyer.
+    ("T7", "conformite", "Conformité — données personnelles et engagements",
+     "Ce que la personne concernée peut exiger, et ce que les documents "
+     "publiés affirment. Un avis qualifié valide les points de droit."),
+    ("T8", "marche", "Marché — dire vrai et trouver un premier client",
+     "Un besoin non réfuté reste une hypothèse. Rien dans le dépôt ne "
+     "prouve encore un pilote."),
+    ("T9", "longue-portee", "Longue portée — au périmètre, en dernier",
+     "Issues prévues en 0.5 à 0.7, ramenées dans la 0.1.0 par la décision du "
+     "2026-12-22. Trop grosses pour S, M ou L : à découper avant chiffrage."),
 ]
 
 # ── Les capacités ─────────────────────────────────────────────────────────
@@ -115,7 +126,9 @@ CAPACITES = [
      {576: "L", 577: "L", 581: "M",
       # Recette du 2026-10-20 : le vote, la convocation, l'ordre du jour, la
       # checklist de clôture. #780, #848 et #850 retirées, fermées.
-      1004: "L", 1005: "M", 1006: "M", 1015: "S"}),
+      1004: "L", 1005: "M", 1006: "M", 1015: "S",
+      # Rattachées le 2026-12-22.
+      1084: "M"}),
     ("C1.2", "E1", "Le procès-verbal fait foi", "Should",
      {578: "L", 579: "L"}),
     # #881 ajoutée le 2026-09-13, relevée en instruisant #864 : cinq
@@ -162,7 +175,10 @@ CAPACITES = [
     # argument — ce qui en fait une fuite de donnée personnelle financière et
     # non un simple défaut de cloisonnement.
     ("C4.1", "E4", "Toute route décide de l'identité qu'elle reçoit", "Must",
-     {864: "L", 976: "M", 972: "S"}),
+     {864: "L", 976: "M", 972: "S",
+      # Rattachées le 2026-12-22.
+      1042: "M", 1113: "S", 1118: "S", 1120: "S", 1126: "S", 1129: "S",
+      1131: "S", 1134: "S", 1136: "S", 962: "S"}),
     ("C4.2", "E4", "Le périmètre est l'ACP, et il survit à la navigation", "Must",
      {694: "L", 798: "L", 841: "M", 868: "S",
       # Recette du 2026-10-20 : la fiche reliée au compte est la racine.
@@ -215,7 +231,9 @@ CAPACITES = [
     # n'étant pas poussés. Un critère écrit ne se déclare pas rempli parce
     # qu'on en a rempli un voisin.
     ("C7.1", "T3", "La recette peut se connecter et s'exécuter", "Must",
-     {880: "M", 966: "M", 983: "S"}),
+     {880: "M", 966: "M", 983: "S",
+      # Rattachées le 2026-12-22.
+      942: "S", 954: "S", 955: "S"}),
     # #913 ajoutée le 2026-09-15, sur décision du PO : relire une promotion
     # à l'ENVERS de la pyramide — la vitrine d'abord, les unitaires en
     # dernier. Elle est de C7.2 parce qu'elle dit comment la taxonomie se
@@ -223,7 +241,9 @@ CAPACITES = [
     # profondeur atteinte remplace le compteur binaire « a-t-il ouvert le
     # diff ».
     ("C7.2", "T3", "La taxonomie des tests est la gate de release", "Should",
-     {427: "L", 913: "S"}),
+     {427: "L", 913: "S",
+      # Rattachées le 2026-12-22.
+      875: "M"}),
     # Story habilitante (Sprint 0). La Méthode Foyer : « sans elle, aucune
     # autre story ne peut boucler » — et sur un projet existant, « c'est une
     # story de correction structurelle dédiée qui BLOQUE le reste du backlog
@@ -244,14 +264,20 @@ CAPACITES = [
      {854: "M", 595: "S", 963: "S",
       # #1030 ajoutée le 2026-10-20 : le tableau d'ordonnancement de ce
       # livrable est écrit en dur et a ignoré le reclassement du même jour.
-      1030: "S"}),
+      1030: "S",
+      # Rattachées le 2026-12-22.
+      970: "S", 1049: "M", 1061: "P", 1083: "M", 1087: "M"}),
 
     ("C9.1", "T5", "Le déploiement tient la charge et le partage du réseau", "Should",
-     {731: "M", 515: "L", 453: "M", 973: "M"}),
+     {731: "M", 515: "L", 453: "M", 973: "M",
+      # Rattachées le 2026-12-22.
+      943: "S", 953: "S", 1143: "L"}),
     ("C9.2", "T5", "L'IaC est testée et relue", "Could",
      {355: "L", 354: "L", 967: "S"}),
     ("C9.3", "T5", "Les vulnérabilités connues sont fermées", "Should",
-     {432: "M"}),
+     {432: "M",
+      # Rattachées le 2026-12-22.
+      1053: "M"}),
     ("C9.4", "T5", "Les garde-fous des agents sont audités", "Could",
      {425: "L", 429: "L"}),
 
@@ -260,22 +286,96 @@ CAPACITES = [
     ("C9.5", "T5", "La 0.1.0 est taguée et déployée par Sluis", "Must",
      {1000: "M"}),
 
+    # ── Élargissement du 2026-12-22 ────────────────────────────────────────
+    ("C1.7", "E1", "La copropriété survit au changement de syndic", "Must",
+     {1046: "P", 1056: "P", 1057: "P", 1058: "P", 1068: "M", 1069: "L",
+      1070: "L", 1071: "M", 1072: "L", 1073: "L", 1074: "M"}),
+    ("C1.8", "E1", "Le produit dit le droit belge tel qu'il est", "Must",
+     {1062: "P", 1054: "M", 1067: "S", 1085: "S", 1086: "M"}),
+    ("C2.6", "E2", "Un copropriétaire peut régler ce qu'on lui demande", "Must",
+     {}),
+    ("C4.6", "E4", "Chaque donnée métier est rattachée à son ACP", "Must",
+     {1059: "P", 1075: "L", 1076: "L", 1077: "L", 1078: "L", 1079: "L"}),
+    ("C4.7", "E4", "L'isolation entre ACP est tenue par la base", "Must",
+     {1060: "P", 1080: "L", 1081: "M", 1082: "L"}),
+    ("C4.8", "E4", "Le MCP applique les mêmes droits que l'API", "Must",
+     {1055: "P", 1063: "S", 1065: "S", 1066: "S", 1124: "S", 1151: "S"}),
+    ("C4.9", "E4", "Compte, rôle et session sont sûrs de bout en bout", "Must",
+     {960: "S", 961: "S", 1064: "S", 1108: "S", 1122: "S", 1135: "S",
+      1145: "S", 1146: "S", 1155: "S"}),
+    # Le rétrofit Foyer (ADR 0061) vit ici : une seule entrée, un seul jeu.
+    ("C7.4", "T3", "Un même jeu de gates en local, sur feature/dev et sur main",
+     "Must",
+     {938: "S", 940: "M", 957: "S", 958: "S", 959: "S", 1039: "M", 1048: "M",
+      1088: "M", 1093: "S", 1140: "M", 1141: "S", 1142: "S", 1144: "M",
+      1149: "M"}),
+    ("C9.6", "T5", "Une donnée réelle se sauvegarde et se restaure", "Must", {}),
+    ("C12.1", "T7", "Une personne exerce ses droits sur ses données", "Must", {}),
+    ("C12.2", "T7", "Les documents publiés disent ce que le produit fait",
+     "Must", {}),
+    ("C13.1", "T8", "Les pages publiques disent vrai et ouvrent une entrée",
+     "Must", {}),
+    ("C13.2", "T8", "Un premier client est nommé et suivi", "Should", {}),
+    ("C14.1", "T9", "Exploiter sur un cluster K3s", "Could",
+     {266: "X", 267: "X", 268: "X"}),
+    ("C14.2", "T9", "Fonctionner hors ligne et en application installée",
+     "Could", {98: "X", 295: "X", 296: "X", 297: "X", 298: "X", 299: "X"}),
+    ("C14.3", "T9", "Objets connectés, IA et API publique", "Could",
+     {94: "X", 109: "X", 111: "X"}),
+    ("C14.4", "T9", "Explorations et gouvernance", "Could",
+     {48: "X", 344: "X", 353: "X", 428: "X"}),
+
     ("C10.1", "T6", "Le groupe « Communauté » du comptable est tranché", "Must",
      {856: "S"}),
 ]
 
-JOURS = {"S": 0.5, "M": 0.75, "L": 1.0}
+# "P" : issue chapeau, dont le coût est celui de ses filles. "X" : trop grosse
+# pour être chiffrée avant découpage. Les deux comptent zéro, et le livrable le
+# DIT : une issue non chiffrée n'est pas une issue gratuite.
+JOURS = {"S": 0.5, "M": 0.75, "L": 1.0, "P": 0.0, "X": 0.0}
 # Un tour = un aller-retour rouge/vert/bleu. Première passe, resserrée par le
 # CSI story après story — la méthode le prévoit explicitement.
-TOURS = {"S": 2, "M": 3, "L": 4}
+TOURS = {"S": 2, "M": 3, "L": 4, "P": 0, "X": 0}
+
+# Un commit de la branche cite l'issue comme correctif. À fermer sur preuve,
+# par le PO : ce script ne ferme rien.
+A_VERIFIER = {943, 953, 954, 955, 957, 958, 959, 960, 961, 1064, 1065, 1066,
+              1067, 1108, 1113, 1118, 1120, 1122, 1124, 1126, 1129, 1131, 1134,
+              1135, 1136, 1145, 1146, 1151, 1155}
+
+# Les constats des personas n'ont pas encore d'issue. Les réservés n'y portent
+# qu'un numéro : le dépôt est public et la faille n'est pas corrigée.
+with open(os.path.join(DEPOT, "docs", "maury", "release-0.1.0",
+                       "constats-personas.json"), encoding="utf-8") as _f:
+    CONSTATS = json.load(_f)["constats"]
+
+
+def _toutes():
+    """Toutes les issues ouvertes, par REST et page à page.
+
+    Depuis le 2026-12-22 le périmètre n'est plus une étiquette : c'est tout ce
+    qui est ouvert. `gh issue list` passe par GraphQL, que certains
+    environnements refusent ; `gh api` marche partout.
+    """
+    if not _toutes.cache:
+        page = 1
+        while True:
+            lot = json.loads(subprocess.run(
+                ["gh", "api", "repos/{owner}/{repo}/issues?state=open"
+                 f"&per_page=100&page={page}"],
+                capture_output=True, text=True, cwd=DEPOT, check=True).stdout)
+            _toutes.cache += [i for i in lot if "pull_request" not in i]
+            if len(lot) < 100:
+                break
+            page += 1
+    return _toutes.cache
+
+
+_toutes.cache = []
 
 
 def issues_ouvertes():
-    brut = subprocess.run(
-        ["gh", "issue", "list", "--state", "open", "--limit", "300",
-         "--label", JALON, "--json", "number,title,labels"],
-        capture_output=True, text=True, cwd=DEPOT, check=True).stdout
-    return {i["number"]: i for i in json.loads(brut)}
+    return {i["number"]: i for i in _toutes()}
 
 
 def verifier(vivantes):
@@ -288,10 +388,14 @@ def verifier(vivantes):
                 doublons.append((n, classees[n], cid))
             classees[n] = cid
 
+    connues = {c[0] for c in CAPACITES}
+    egares = [c["id"] for c in CONSTATS if c["capacite"] not in connues]
     manquantes = sorted(set(vivantes) - set(classees))
     fantomes = sorted(set(classees) - set(vivantes))
 
     erreurs = []
+    if egares:
+        erreurs.append("Constats sans capacité : " + ", ".join(egares))
     if doublons:
         erreurs.append("Issues classées deux fois :\n" + "\n".join(
             f"  #{n} : {a} et {b}" for n, a, b in doublons))
@@ -313,11 +417,7 @@ def verifier(vivantes):
 def corps_des_issues():
     """Le CORPS, pas les commentaires : c'est lui qu'un agent lit en reprenant
     un ticket, et un commentaire se fait enterrer par les quarante suivants."""
-    brut = subprocess.run(
-        ["gh", "issue", "list", "--state", "open", "--limit", "300",
-         "--label", JALON, "--json", "number,body"],
-        capture_output=True, text=True, cwd=DEPOT, check=True).stdout
-    return {i["number"]: i["body"] or "" for i in json.loads(brut)}
+    return {i["number"]: i["body"] or "" for i in _toutes()}
 
 
 SORTIE = os.path.join(DEPOT, "docs", "BACKLOG_STRUCTURE_v0_1_0.md")
@@ -374,8 +474,14 @@ def livrable(vivantes, classees):
     out = []
     w = out.append
 
-    total_j = sum(JOURS[t] for _, _, _, _, iss in CAPACITES for t in iss.values())
-    total_t = sum(TOURS[t] for _, _, _, _, iss in CAPACITES for t in iss.values())
+    constats_de = {}
+    for c in CONSTATS:
+        constats_de.setdefault(c["capacite"], []).append(c)
+    tailles = lambda cid, iss: (list(iss.values())
+                                + [c["taille"] for c in constats_de.get(cid, [])])
+    toutes = [t for cid, _, _, _, iss in CAPACITES for t in tailles(cid, iss)]
+    total_j = sum(JOURS[t] for t in toutes)
+    total_t = sum(TOURS[t] for t in toutes)
 
     # BMAD : « Chaque livrable doit inclure un frontmatter de signature
     # humaine — trace obligatoire pour le répondre-de. » Il reste VIDE tant
@@ -399,7 +505,8 @@ def livrable(vivantes, classees):
     w("*Épopées et capacités. Généré par `scripts/backlog-structure.py` : ne pas")
     w("éditer à la main, la prochaine génération écraserait la correction.*")
     w("")
-    w(f"**{len(vivantes)} issues ouvertes**, "
+    w(f"**{len(vivantes)} issues ouvertes et {len(CONSTATS)} constats sans "
+      "issue**, "
       f"{len(EPOPEES)} épopées, {len(CAPACITES)} capacités. "
       f"Classement exhaustif et exclusif : chaque issue appartient à exactement")
     w("une capacité, et une issue non classée fait échouer la génération.")
@@ -417,9 +524,17 @@ def livrable(vivantes, classees):
     w("dit déjà.")
     w("")
     w("**Must / Should / Could ordonne, et ne retire rien.** La décision du")
-    w("2026-09-06 a mis les 84 issues au périmètre du tag ; seul le superviseur")
-    w("peut la défaire. Un `Could` ici veut dire « en dernier », pas « hors")
-    w("release ».")
+    w("2026-12-22 met toutes les issues ouvertes au périmètre du tag ; seul le")
+    w("superviseur peut la défaire. Un `Could` ici veut dire « en dernier », pas")
+    w("« hors release ».")
+    w("")
+    w("Les constats `SEC`, `TST`, `CNF`, `UX`, `EXP`, `MAR` viennent de la revue")
+    w("des personas du 2026-12-22, et `RET` du rétrofit (ADR 0061). Un constat")
+    w("**réservé** décrit une faille non corrigée : son détail n'est pas ici.")
+    w("")
+    w("Taille `P` : issue chapeau, comptée dans ses filles. Taille `X` : à")
+    w("découper, **non chiffrée**. « à fermer ? » : un commit la cite comme")
+    w("corrigée ; le PO ferme, sur preuve.")
     w("")
     w("Une capacité est **tenue** quand ses issues sont fermées *et* qu'un test")
     w("la traverse de bout en bout. Une fonctionnalité codée n'est pas une")
@@ -488,8 +603,8 @@ def livrable(vivantes, classees):
 
     for eid, slug, titre, propos in EPOPEES:
         caps = par_epopee.get(eid, [])
-        jours = sum(JOURS[t] for _, _, _, iss in caps for t in iss.values())
-        tours = sum(TOURS[t] for _, _, _, iss in caps for t in iss.values())
+        ts = [t for c, _, _, iss in caps for t in tailles(c, iss)]
+        jours, tours = sum(JOURS[t] for t in ts), sum(TOURS[t] for t in ts)
         n = sum(len(iss) for _, _, _, iss in caps)
         w(f"## {eid} — {titre}")
         w("")
@@ -498,13 +613,14 @@ def livrable(vivantes, classees):
         w(propos)
         w("")
         for cid, ctitre, moscow, issues in caps:
-            cj = sum(JOURS[t] for t in issues.values())
-            ct = sum(TOURS[t] for t in issues.values())
+            cs = constats_de.get(cid, [])
+            cj = sum(JOURS[t] for t in tailles(cid, issues))
+            ct = sum(TOURS[t] for t in tailles(cid, issues))
             w(f"### {cid} — {ctitre}")
             w("")
             pretes = sum(1 for n in issues
                          if not _pret.manquants(corps.get(n, "")))
-            w(f"**{moscow}** · `cap:{cid}` · {len(issues)} issues · "
+            w(f"**{moscow}** · `cap:{cid}` · {len(issues)} issues, {len(cs)} constats · "
               f"{cj:.2f} j · {ct} tours · **{pretes}/{len(issues)} prêtes**")
             w("")
             w("| Issue | Titre | Taille | Prête |")
@@ -515,21 +631,29 @@ def livrable(vivantes, classees):
                     t = t[:77] + "…"
                 trous = _pret.manquants(corps.get(num, ""))
                 marque = "oui" if not trous else f"manque {len(trous)}/8"
+                if num in A_VERIFIER:
+                    marque = "à fermer ?"
                 w(f"| [#{num}](https://github.com/gilmry/koprogo/issues/{num}) "
                   f"| {t} | {issues[num]} | {marque} |")
+            for c in cs:
+                w(f"| {c['id']} | {c['titre']} | {c['taille']} | à écrire |")
             w("")
 
     w("## Estimation")
     w("")
-    w("| Épopée | Issues | Jours | Tours |")
-    w("|---|---:|---:|---:|")
+    w("| Épopée | Issues | Constats | Jours | Tours |")
+    w("|---|---:|---:|---:|---:|")
     for eid, slug, titre, _ in EPOPEES:
         caps = par_epopee.get(eid, [])
         n = sum(len(iss) for _, _, _, iss in caps)
-        j = sum(JOURS[t] for _, _, _, iss in caps for t in iss.values())
-        t = sum(TOURS[t] for _, _, _, iss in caps for t in iss.values())
-        w(f"| {eid} — {titre.split('—')[0].strip()} | {n} | {j:.2f} | {t} |")
-    w(f"| **Total** | **{len(vivantes)}** | **{total_j:.2f}** | **{total_t}** |")
+        ts = [t for c, _, _, iss in caps for t in tailles(c, iss)]
+        k = sum(len(constats_de.get(c, [])) for c, _, _, _ in caps)
+        j, t = sum(JOURS[x] for x in ts), sum(TOURS[x] for x in ts)
+        w(f"| {eid} — {titre.split('—')[0].strip()} | {n} | {k} | {j:.2f} | {t} |")
+    w(f"| **Total** | **{len(vivantes)}** | **{len(CONSTATS)}** "
+      f"| **{total_j:.2f}** | **{total_t}** |")
+    w("")
+    w(f"Le total **ne compte pas** les {toutes.count('X')} issues de taille `X`.")
     w("")
     w("`S` = 0,5 j · `M` = 0,75 j · `L` = 1 j — wall-clock du superviseur, pas")
     w("temps machine. Les tours mesurent l'autre axe, le coût en tokens.")
@@ -544,28 +668,21 @@ def livrable(vivantes, classees):
     w("")
     w("| Rang | Capacités | Pourquoi ce rang |")
     w("|---|---|---|")
-    w("| **0** | **C7.3** | **Story habilitante.** Elle livre « la capacité de "
-      "boucler » : la vitrine devient un artefact de branche, et le fan-out "
-      "est prouvé sur une story réelle. Sans elle, le mécanisme de "
-      "*répondre-de* retenu — la revue de promotion instruite par les gates "
-      "et la vitrine — n'a pas de support. Elle **bloque le reste du "
-      "backlog**. |")
-    w("| 1 | C7.1 | Sans harnais de recette qui s'exécute, aucune autre capacité "
-      "ne peut être déclarée tenue. |")
-    w("| 2 | C4.1, C4.2, C4.3 | Ce qui expose des données ou empêche d'exercer "
-      "un droit. |")
-    w("| 3 | C10.1 | Un arbitrage qui borne C5.2 : le trancher tôt coûte une "
-      "conversation, le trancher tard coûte un revirement. |")
-    w("| 4 | C5.2, C5.1 | Le contrat de tests AVANT de déplacer un écran, puis "
-      "le socle visuel. |")
-    w("| 5 | C1.1, C1.3 | Le noyau légal : une AG qui aboutit, un registre qui "
-      "atteste. |")
-    w("| 6 | C1.5, C2.1, C2.2, C3.1, C4.4, C4.5, C6.1, C6.2, C9.1, C9.3 | Les "
-      "`Should`, largement parallélisables. |")
-    w("| 7 | les `Could` | C5.3 après C5.1 ; tout T4 après que les parcours "
-      "fonctionnent. |")
-    w("| 8 | G1 puis G2 | Revue humaine signée, puis le tag. Hors périmètre "
-      "agent. |")
+    w("| 1 | C7.4, C7.3, C7.1, C9.3 | Le filet : une commande rejoue tous les "
+      "gates, et la CI tourne. Sans lui, aucun vert ne prouve rien. |")
+    w("| 2 | C4.1, C4.8, C4.9, C12.1, C9.6 | Ce qui expose ou perd la donnée "
+      "d'autrui. Préalable à toute copropriété réelle. |")
+    w("| 3 | C1.7, C4.6, C4.7, C4.2 | L'ACP au centre : mandat, accès, "
+      "rattachement, puis isolation en base. |")
+    w("| 4 | C1.1, C1.3, C1.8, C2.4, C2.5, C2.6 | L'assemblée aboutit et les "
+      "comptes sont justes. |")
+    w("| 5 | C5.2, C5.1, puis les autres `Should` et `Could` de E1 à T8 | "
+      "Écrans, communauté, documents, parcours filmés. |")
+    w("| 6 | C14.1 à C14.4 | Longue portée. |")
+    w("| 7 | C9.5 | La revue humaine signée, puis le tag. |")
+    w("")
+    w("C12.2 et C13.1 corrigent des textes publics faux : sans dépendance, elles "
+      "peuvent partir dès la signature.")
     w("")
     w("---")
     w("")
