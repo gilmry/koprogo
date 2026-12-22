@@ -20,6 +20,10 @@
 - **Dernière mise à jour** : 2026-11-04 (par : Claude — **les six 🔴 de l'ACP au
   centre tranchés par le PO** : ADR 0055 à 0060 en Accepted, option recommandée
   partout ; reste ouverte la base légale RGPD de l'identité partagée (ADR 0057))
+- **Kit d'origine** : aucun *(moule comparable : `kit-actix`)*
+- **Dernière mise à jour** : 2026-12-22 (par : Claude — **un 🔴 posé** : le
+  découpage de la 0.1.1. `.foyer` passe à `826bfda`, le diagnostic de rétrofit
+  est fait, le brief attend le PO)
 - **Dernière mise à jour** : 2026-10-31 (par : Claude — **six 🔴 posés, tous du
   ressort du PO** : la lettre de mission « l'ACP au centre » (#1046) fixe la
   v0.1.0 sur trois critères prouvés en CI, et six décisions de modèle la
@@ -50,6 +54,19 @@ Se l'épargner reviendrait à valider ce qu'on vient de produire, ce que la mét
 appelle une signature et non une validation.
 
 ## Position courante
+
+### 🔴 Release 0.1.1 : quel découpage ? (2026-12-22)
+
+- **Étape** : phase A, BMAD 1 sur 5. Le [brief](docs/maury/release-0.1.1/brief.md)
+  est en DRAFT, appuyé sur le [diagnostic](docs/adr/0061-diagnostic-retrofit-foyer.md).
+- **Preuve jointe** : sur sept dimensions, 2 🟢, 5 🟡, 0 🔴 ; `ci-complet.sh` 🔴
+  faute de `harness/ci.sh` et d'`AGENTS.md`.
+- **Question** : que contient la 0.1.1, alors que la 0.1.0 n'a pas de tag ?
+  **A** (recommandée) : 0.1.0 = l'état promu, 0.1.1 = le rétrofit seul, lots
+  ACP en 0.2.0. **B** : 0.1.1 = rétrofit et lots ACP 2 à 4. **C** : 0.1.0
+  intégrale d'abord. A et B révisent l'ADR 0049 et la condition de #1046.
+- **Prochaine action** : PRD, dès la décision. La promotion de `feature/dev`
+  vers `main`, gates lourds compris, n'en dépend pas.
 
 ### 🔴 L'ACP au centre : six décisions avant les lots 2 à 5 (#1046, 2026-10-31)
 
@@ -484,6 +501,11 @@ du défaut avec un témoin d'interruption (le minimum, déjà décrit dans #880)
 
 ## Journal (chronologie courte)
 
+- 2026-12-22 — **intégration sur `feature/dev`** (`ebe1a962`) : #1152 et #1162
+  fusionnées. Le défi du second facteur était identique pour deux connexions
+  de la même seconde ; corrigé. `svelte-check` épinglé.
+- 2026-12-22 — `.foyer` de `f6fe69c` à `826bfda` ; diagnostic de rétrofit
+  (ADR 0061) ; brief de la 0.1.1 en DRAFT.
 - 2026-09-17 — **340 ✓ / 2 ✘.** Quatorze teardowns supprimaient le monde de
   scénario, un fixture PARTAGÉ par dix specs. Chacun détruisait la
   précondition des suivants, qui devaient le reconstruire (44 s) contre un
