@@ -136,7 +136,7 @@ mod tests {
     async fn poster(corps: Vec<u8>, encodage: Option<&'static str>) -> StatusCode {
         let app = test::init_service(App::new().app_data(configuration_json()).route(
             "/",
-            web::post().to(|_c: web::Json<serde_json::Value>| async { HttpResponse::Ok() }),
+            web::post().to(|_c: web::Json<serde_json::Value>| async { "reçu" }),
         ))
         .await;
         let mut requete = test::TestRequest::post()
