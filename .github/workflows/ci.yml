@@ -206,6 +206,7 @@ jobs:
             --test garde_memoire_bornee \
             --test garde_mises_a_jour_verifiees \
             --test garde_scripts_de_controle \
+            --test garde_pr_verifiees \
             --test garde_skips_justifies
 
   test-bdd:
