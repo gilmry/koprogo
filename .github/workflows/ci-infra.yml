@@ -28,6 +28,7 @@ on:
       - "infra/**"
     paths:
       - "infrastructure/**"
+      - "scripts/lint-ansible.sh"
       - ".github/workflows/ci-infra.yml"
   pull_request:
     branches:
@@ -39,6 +40,7 @@ on:
       - production
     paths:
       - "infrastructure/**"
+      - "scripts/lint-ansible.sh"
       - ".github/workflows/ci-infra.yml"
   workflow_dispatch:
 
@@ -468,16 +470,9 @@ jobs:
 
       # --- ansible-lint: prod playbook + shared roles (scoped .ansible-lint, profile=min) ---
       - name: ansible-lint (prod playbook + 14 shared roles)
-        # Molecule scenarios reference roles by bare name (`role: backup`);
-        # without this path ansible-lint cannot resolve them (red since
-        # aecc4ed, 2026-09-19).
-        env:
-          ANSIBLE_ROLES_PATH: ${{ github.workspace }}/infrastructure/_shared/ansible/roles
         run: |
           set -euo pipefail
-          ansible-lint -c .ansible-lint \
-            infrastructure/monosite/vps/production/ansible/playbook.yml \
-            infrastructure/_shared/ansible/roles
+          bash scripts/lint-ansible.sh
           echo "::notice::ansible-lint OK (prod playbook + shared roles)"
 
       # --- shellcheck: HARD GATE on the prod deployment script ---

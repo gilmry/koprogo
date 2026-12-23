@@ -18,6 +18,9 @@ on:
   schedule:
     - cron: "0 0 * * 0" # Weekly on Sunday at midnight UTC
 
+  # Pour prouver un audit sur une branche de travail sans ouvrir de PR (#1053).
+  workflow_dispatch:
+
 permissions:
   contents: read
 

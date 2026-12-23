@@ -719,11 +719,12 @@ secret-scan-history: ## 🔐 Scan secrets sur tout l'historique git (lent)
 
 iac-lint: ## 🏗️  Lint IaC (terraform fmt, ansible-lint, helm lint, tfsec, kube-linter)
 	@echo "$(GREEN)🏗️  terraform fmt check...$(NC)"
-	@command -v terraform >/dev/null 2>&1 && find infrastructure -name "*.tf" -exec dirname {} \; | sort -u | while read d; do terraform -chdir="$$d" fmt -check -recursive 2>/dev/null || true; done || echo "$(YELLOW)terraform missing$(NC)"
+	@# Outil absent : signalé et sauté. Outil présent et rouge : la cible échoue.
+	@if command -v terraform >/dev/null 2>&1; then for d in infrastructure/_shared/terraform/modules/ovh-vps infrastructure/monosite/vps/production/terraform; do terraform fmt -check -recursive "$$d" || exit 1; done; else echo "$(YELLOW)terraform missing$(NC)"; fi
 	@echo "$(GREEN)🏗️  ansible-lint...$(NC)"
-	@command -v ansible-lint >/dev/null 2>&1 && ansible-lint infrastructure/_shared/ansible/ || echo "$(YELLOW)ansible-lint missing$(NC)"
+	@if command -v ansible-lint >/dev/null 2>&1; then ./scripts/lint-ansible.sh; else echo "$(YELLOW)ansible-lint missing$(NC)"; fi
 	@echo "$(GREEN)🏗️  helm lint...$(NC)"
-	@command -v helm >/dev/null 2>&1 && for c in infrastructure/_shared/helm/*/; do helm lint "$$c" 2>/dev/null || true; done || echo "$(YELLOW)helm missing$(NC)"
+	@if command -v helm >/dev/null 2>&1; then for c in infrastructure/_shared/helm/*/Chart.yaml; do helm lint "$$(dirname "$$c")" || exit 1; done; else echo "$(YELLOW)helm missing$(NC)"; fi
 	@echo "$(GREEN)🏗️  tfsec (security scan terraform)...$(NC)"
 	@command -v tfsec >/dev/null 2>&1 && tfsec infrastructure/ --no-color --format=lovely || echo "$(YELLOW)tfsec missing — recommended: brew/curl install tfsec$(NC)"
 	@echo "$(GREEN)🏗️  kube-linter (security scan k8s manifests)...$(NC)"
