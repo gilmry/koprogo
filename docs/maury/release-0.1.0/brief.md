@@ -1,7 +1,7 @@
 ---
 feature: release-0.1.0-perimetre-elargi
 phase: Product Brief (BMAD, étape 1 sur 5 — Analyste, Stratège, Chercheur UX, Veilleur, DPO)
-status: SIGNÉ par @gilmry (PO) le 2026-12-22 ; amendé le 2026-12-23 (A12, A13)
+status: SIGNÉ par @gilmry (PO) le 2026-12-22 ; amendé le 2026-12-23 (A11, A12, A13)
 date: "2026-12-22"
 authors: [Claude (drafting)]
 related_adr: [0049, 0055, 0056, 0057, 0058, 0060, 0061]
@@ -170,8 +170,8 @@ doute déjà faites. Coût modèle non estimé, faute de télémétrie.
 
 ## Arbitrages du PO
 
-**Tranchés le 2026-12-22 : les onze recommandations sont retenues.** A10 et A11
-restent suspendus à un avis qualifié, que le PO demande.
+**Tranchés le 2026-12-22 : les onze recommandations sont retenues.** A10
+reste suspendu à un avis qualifié, que le PO demande.
 
 | # | Question | Décision |
 |---|---|---|
@@ -185,9 +185,30 @@ restent suspendus à un avis qualifié, que le PO demande.
 | A8 | Que fait « Payer » ? | Virement guidé vers l'IBAN de l'ACP ; pas de Stripe |
 | A9 | Migrations au démarrage, sauvegarde avant le tag ? | Commande séparée ; restauration prouvée exigée |
 | A10 | Entité signataire et base légale (ADR 0057) ? | Avis qualifié d'abord ; pas de donnée réelle d'ici là |
-| A11 | Quorum à 50 % pile, centimes restants ? | Avis juridique ; plus fort reste |
+| A11 | Quorum à 50 % pile, centimes restants ? | **Quorum tranché le 2026-12-23**, voir ci-dessous ; plus fort reste |
 | A12 | Quand accepter une donnée réelle ? | Fin de la vague 4 : les invariants 3 à 5 ne sont prouvés qu'en vagues 3 et 4 (2026-12-23) |
 | A13 | Quand chercher le pilote (C13.2) ? | Dès maintenant, en parallèle des vagues (2026-12-23) |
 
 A7 rouvre en partie la décision de #1155 (comptes créés par l'administrateur
 seul).
+
+### A11 : le quorum, d'après l'article 3.87, § 5 du Code civil
+
+Première assemblée, constaté au **début** de la séance. Il faut les deux :
+
+| Condition | Règle | À 50 % pile |
+|---|---|---|
+| Copropriétaires présents ou représentés | plus de la moitié | non atteint |
+| Quotités qu'ils possèdent | au moins la moitié | atteint |
+
+Exception : plus de trois quarts des quotités suffisent seuls. À défaut, une
+deuxième assemblée, quinze jours plus tard au moins, délibère sans quorum.
+
+Source : [Justel, livre 3](https://www.ejustice.just.fgov.be/eli/loi/2020/02/04/2020020347/justel),
+version mise à jour le 2020-12-24. Une modification
+ultérieure du § 5 n'est pas exclue : à revérifier quand TST-10 sera fabriquée.
+
+TST-10 en tire trois corrections : la borne des quotités à l'ouverture, le
+compte des personnes à l'ouverture, la dispense de quorum de la deuxième
+assemblée à la clôture. Le test qui affirme que 50 % pile des quotités est
+refusé contredit la loi : il change avec le code, et cette décision est sa raison.

@@ -64,8 +64,9 @@ appelle une signature et non une validation.
   qui touchaient les stories de la vague 1 sont faites : elles sont **prêtes à
   signer**. EXP-02 et EXP-03 n'ont pas pu être relues, leur détail est réservé.
 - **Tranché le 2026-12-23** : pas de donnée réelle avant la fin de la vague 4
-  (A12) ; pilote cherché dès maintenant (A13).
-- **Attendu du PO** : signer, réactiver Actions, demander les avis juridiques.
+  (A12) ; pilote cherché dès maintenant (A13) ; quorum selon l'article 3.87,
+  § 5 (A11).
+- **Attendu du PO** : signer, réactiver Actions, demander l'avis sur la base légale (A10).
   Le Gantt reste à refaire (REL-13).
 
 ### 🔴 0.1.0 élargie : stories de la vague 1 à signer (2026-12-22)

@@ -275,8 +275,10 @@ def rendu(vivantes, ajouts):
     w("| D5 | Fusionner foyer#123 : pentester à chaque story, chasse avant livraison | "
       "Après deux corrections : le rôle qui livre ignore la phase R, et le test par story "
       "n'est pas borné | lots 2 et 7 |")
-    w("| D6 | Avis qualifiés : quorum à 50 %, base légale (A10, A11) | **Accepté**, demande "
-      "du PO à envoyer | lot 4 |")
+    w("| D6 | Quorum à 50 % (A11) | **Tranché le 2026-12-23** : plus de la moitié des personnes "
+      "et au moins la moitié des quotités | — |")
+    w("| D7 | Base légale de l'identité partagée (A10) | Avis qualifié, demande du PO à "
+      "envoyer | donnée réelle |")
     w("")
     w("## 3. Où chaque promesse est prouvée")
     w("")

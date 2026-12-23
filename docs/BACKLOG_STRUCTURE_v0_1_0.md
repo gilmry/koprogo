@@ -97,13 +97,13 @@ rangs de la section « Ordre » : le rang 1 est écrit, les autres attendent.
 
 ## E1 — Copropriété — le jumeau juridique
 
-`epic:copropriete` · 34 issues · 29.25 j · 117 tours
+`epic:copropriete` · 34 issues · 29.50 j · 118 tours
 
 Le contexte borné qui ne dépend de rien : ce que la loi belge dit d'une assemblée, d'un lot, d'une voix. Une erreur ici n'est pas un défaut d'affichage, c'est une décision annulable.
 
 ### C1.1 — Une assemblée générale aboutit, de la convocation au PV
 
-**Must** · `cap:C1.1` · 8 issues, 5 constats · 10.00 j · 40 tours · **3/13 prêtes**
+**Must** · `cap:C1.1` · 8 issues, 5 constats · 10.25 j · 41 tours · **3/13 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -116,7 +116,7 @@ Le contexte borné qui ne dépend de rien : ce que la loi belge dit d'une assemb
 | [#1015](https://github.com/gilmry/koprogo/issues/1015) | La checklist de clôture d'AG affiche des clés brutes et n'est pas rafraîchie | S | manque 8/8 |
 | [#1084](https://github.com/gilmry/koprogo/issues/1084) | Les emails de convocation ne partent pas : mark_email_sent() sans envoi | M | manque 6/8 |
 | TST-09 | Aligner les contrôles de procuration faits au vote et à la clôture | M | à écrire |
-| TST-10 | Trancher le quorum à 50 % pile, traité différemment à l'ouverture et à la clôture | S | à écrire |
+| TST-10 | Appliquer le quorum légal (A11) à l'ouverture des votes, et sa dispense à la clôture d'une deuxième assemblée | M | à écrire |
 | UX-07 | Conserver l'heure quand le syndic reporte une assemblée | S | à écrire |
 | UX-08 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire |
 | UX-10 | Permettre aux copropriétaires de demander une assemblée extraordinaire (1/5 des quotités) | L | à écrire |
@@ -815,7 +815,7 @@ Issues prévues en 0.5 à 0.7, ramenées dans la 0.1.0 par la décision du 2026-
 
 | Épopée | Issues | Constats | Jours | Tours |
 |---|---:|---:|---:|---:|
-| E1 — Copropriété | 34 | 8 | 29.25 | 117 |
+| E1 — Copropriété | 34 | 8 | 29.50 | 118 |
 | E2 — Comptabilité | 11 | 3 | 11.50 | 46 |
 | E3 — Économie circulaire | 8 | 0 | 6.50 | 26 |
 | E4 — Plateforme | 51 | 21 | 48.00 | 192 |
@@ -828,7 +828,7 @@ Issues prévues en 0.5 à 0.7, ramenées dans la 0.1.0 par la décision du 2026-
 | T7 — Conformité | 0 | 13 | 9.00 | 36 |
 | T8 — Marché | 0 | 12 | 7.00 | 28 |
 | T9 — Longue portée | 16 | 0 | 0.00 | 0 |
-| **Total** | **202** | **86** | **191.50** | **766** |
+| **Total** | **202** | **86** | **191.75** | **767** |
 
 Le total **ne compte pas** les 16 issues de taille `X`.
 

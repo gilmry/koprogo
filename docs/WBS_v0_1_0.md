@@ -46,14 +46,14 @@ classée.
 | **1** | Le filet | 42 | 37 | 29.00 | 116 | `harness/ci.sh` est vert sur le commit, et Actions tourne. |
 | **2** | Protéger la donnée d'autrui | 62 | 1 | 39.25 | 157 | Les invariants 1 et 2 ont un test qui rougit ; une restauration a réussi. |
 | **3** | L'ACP au centre | 31 | 4 | 22.25 | 89 | Une ACP change de syndic sans perte, et l'ancien ne voit plus rien. |
-| **4** | L'assemblée et les comptes | 34 | 4 | 25.75 | 103 | Une AG va de la convocation au PV ; les quotes-parts tombent au centime. |
+| **4** | L'assemblée et les comptes | 34 | 4 | 26.00 | 104 | Une AG va de la convocation au PV ; les quotes-parts tombent au centime. |
 | **5** | Écrans, communauté, parcours filmés | 89 | 52 | 68.00 | 272 | Les six parcours du PRD sont filmés, sans scénario rouge. |
 | **6** | Dire vrai et trouver un pilote | 18 | 0 | 11.00 | 44 | Aucune affirmation publique sans source ; une ACP pilote nommée. |
 | **7** | Recevoir et taguer | 6 | 0 | 4.50 | 18 | Aucun no-go ouvert, revue humaine signée, tag posé par le PO. |
 | **8** | Longue portée, après le tag | 16 | 0 | non chiffré | — | Chaque issue a son brief. Ce lot ne retient pas le tag (A1). |
-| | **Total** | **312** | **98** | **202.25** | **809** | |
+| | **Total** | **312** | **98** | **202.50** | **810** | |
 
-- **Déjà au backlog signé** : 191.50 jours. **Ajoutés ici, non signés** : 10.75 jours.
+- **Déjà au backlog signé** : 191.75 jours. **Ajoutés ici, non signés** : 10.75 jours.
 - **À retrancher sans doute** : 29 issues marquées « à fermer ? », soit 14.50 jours. Le PO ferme, sur preuve.
 - Les jours mesurent le temps du superviseur (S 0,5 · M 0,75 · L 1), les tours le coût des agents. Première passe, jamais resserrée sur du réel. Le temps des gardiens et du pentester **n'est pas compté** : il n'a jamais été mesuré.
 
@@ -68,7 +68,8 @@ classée.
 | D3 | Signer les 34 stories du lot 1 | Oui : corrigées le 2026-12-23. EXP-02 et EXP-03 n'ont pas pu être relues | lot 1 |
 | D4 | Avancer la recherche du pilote | **Tranché le 2026-12-23** : dès maintenant (A13) | — |
 | D5 | Fusionner foyer#123 : pentester à chaque story, chasse avant livraison | Après deux corrections : le rôle qui livre ignore la phase R, et le test par story n'est pas borné | lots 2 et 7 |
-| D6 | Avis qualifiés : quorum à 50 %, base légale (A10, A11) | **Accepté**, demande du PO à envoyer | lot 4 |
+| D6 | Quorum à 50 % (A11) | **Tranché le 2026-12-23** : plus de la moitié des personnes et au moins la moitié des quotités | — |
+| D7 | Base légale de l'identité partagée (A10) | Avis qualifié, demande du PO à envoyer | donnée réelle |
 
 ## 3. Où chaque promesse est prouvée
 
@@ -380,7 +381,7 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 
 ### Lot 4 — L'assemblée et les comptes
 
-*34 paquets, 25.75 jours. Sortie : Une AG va de la convocation au PV ; les quotes-parts tombent au centime.*
+*34 paquets, 26.00 jours. Sortie : Une AG va de la convocation au PV ; les quotes-parts tombent au centime.*
 
 | Paquet | À faire | Pourquoi | Tient | Taille | État | Dépend de | Bloque |
 |---|---|---|---|---|---|---|---|
@@ -389,7 +390,7 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 
 #### 4.C1.1 — Une assemblée générale aboutit, de la convocation au PV
 
-**Must** · exigence : ses issues · 10.00 j · tient : lead-developer · relisent : veilleur-reglementaire, testing-engineer, appsec · exposée
+**Must** · exigence : ses issues · 10.25 j · tient : lead-developer · relisent : veilleur-reglementaire, testing-engineer, appsec · exposée
 
 | Paquet | Intitulé | Taille | État |
 |---|---|---|---|
@@ -402,7 +403,7 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 | #1015 | La checklist de clôture d'AG affiche des clés brutes et n'est pas rafraîchie | S | à écrire |
 | #1084 | Les emails de convocation ne partent pas : mark_email_sent() sans envoi | M | à écrire |
 | TST-09 | Aligner les contrôles de procuration faits au vote et à la clôture | M | à écrire |
-| TST-10 | Trancher le quorum à 50 % pile, traité différemment à l'ouverture et à la clôture | S | à écrire |
+| TST-10 | Appliquer le quorum légal (A11) à l'ouverture des votes, et sa dispense à la clôture d'une deu… | M | à écrire |
 | UX-07 | Conserver l'heure quand le syndic reporte une assemblée | S | à écrire |
 | UX-08 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire, réservé |
 | UX-10 | Permettre aux copropriétaires de demander une assemblée extraordinaire (1/5 des quotités) | L | à écrire |

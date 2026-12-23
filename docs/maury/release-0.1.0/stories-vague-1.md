@@ -222,7 +222,7 @@ ferme la vague.
 
 - **En tant que** mainteneur **je veux** savoir quel test garde quelle règle **afin de** voir une preuve disparaître.
 - Étant donné un mutant déclaré tué, quand aucun test ne rougit, alors le gate le nomme et échoue.
-- `@happy` dix mutants tués · `@negative` mutant survivant : rouge · `@edge` bornes de majorité exactes ; le quorum à 50 % pile attend l'avis A11 et entre avec TST-10 · `@security` un mutant retire une garde de rôle.
+- `@happy` dix mutants tués · `@negative` mutant survivant : rouge · `@edge` bornes exactes des majorités et du quorum double (A11) ; le contrôle à l'ouverture des votes entre avec TST-10, qui le corrige · `@security` un mutant retire une garde de rôle.
 - **Couche(s)** : Domain
 - **Taille** : M · **Tours** : 3 · **Dépend de** : TST-03, TST-06
 

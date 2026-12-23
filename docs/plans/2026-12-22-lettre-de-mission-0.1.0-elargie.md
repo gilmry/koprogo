@@ -73,8 +73,8 @@ documents et `scripts/backlog-structure.py` ont changé.
 - Signer les stories.
 - Réactiver GitHub Actions, puis relancer `vps-feature-dev.yml` sur la tête de
   `feature/dev` : les anciens push ne sont pas rejoués.
-- Demander les avis qualifiés : base légale et entité signataire (A10), quorum à
-  50 % pile (A11).
+- Demander les avis qualifiés : base légale et entité signataire (A10). Le quorum
+  (A11) est tranché depuis le 2026-12-23.
 - Nommer une ACP pilote (A3).
 
 ## À lui soumettre, sans agir avant son accord
