@@ -22,7 +22,7 @@ import { ADMIN_PASSWORD } from "../../helpers/identifiants";
 // Connexion admin mutualisee : `/auth/login` est plafonne a 5/min par
 // Traefik en production. Chaque copie locale de ce helper relogue sans
 // cache et epuise le seau (constate : « adminLogin failed: 429 »).
-import { adminLogin } from "../../helpers/auth";
+import { adminLogin, uiLoginWithRetry } from "../../helpers/auth";
 
 import { API_BASE } from "../../helpers/adresses";
 const ADMIN_EMAIL = "admin@koprogo.com";
@@ -81,29 +81,6 @@ async function seedOrgWithUser(
   };
 }
 
-async function humanLogin(
-  page: import("@playwright/test").Page,
-  email: string,
-  password: string,
-): Promise<void> {
-  await page.goto("/login", { waitUntil: "networkidle" });
-  await page.getByLabel(/email|courriel/i).fill(email);
-  await page.getByLabel(/mot de passe|password/i).fill(password);
-  await page
-    .getByRole("button", { name: /connecter|sign\s*in|se\s*connecter/i })
-    .click();
-  // `LoginForm.svelte` fait `authStore.login()` puis `window.location.href`
-  // (navigation complète, pas un goto SPA) — on attend explicitement d'avoir
-  // quitté /login avant de continuer, sinon un `page.goto()` immédiat après
-  // ce helper peut racer la navigation et retomber sur /login (cookie de
-  // refresh pas encore posé) — cf. échecs intermittents `@happy`/`@edge`/
-  // `@negative` post-migration WP-FE1.
-  await page.waitForURL((url) => !url.pathname.startsWith("/login"), {
-    timeout: 15_000,
-  });
-  await page.waitForLoadState("networkidle").catch(() => undefined);
-}
-
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
@@ -115,7 +92,7 @@ test.describe("Story B1 — Role assignment admin UI", () => {
   }) => {
     const target = await seedOrgWithUser(request, { role: "owner" });
 
-    await humanLogin(page, ADMIN_EMAIL, ADMIN_PASSWORD);
+    await uiLoginWithRetry(page, ADMIN_EMAIL, ADMIN_PASSWORD);
     await page.goto("/admin/role-assignments");
 
     // CTA "Nouvelle assignation" visible.
@@ -181,7 +158,7 @@ test.describe("Story B1 — Role assignment admin UI", () => {
     expect(assignResp.ok()).toBeTruthy();
     const created = await assignResp.json();
 
-    await humanLogin(page, ADMIN_EMAIL, ADMIN_PASSWORD);
+    await uiLoginWithRetry(page, ADMIN_EMAIL, ADMIN_PASSWORD);
     await page.goto("/admin/role-assignments");
 
     const badge = page.getByTestId(
@@ -200,7 +177,7 @@ test.describe("Story B1 — Role assignment admin UI", () => {
     const ownerB = await seedOrgWithUser(request, { role: "owner" });
 
     // Login multi-rôle : pas le superadmin, c'est le syndic d'org A.
-    await humanLogin(page, syndic.userEmail, syndic.userPassword);
+    await uiLoginWithRetry(page, syndic.userEmail, syndic.userPassword);
     await page.goto("/admin/role-assignments");
 
     const newBtn = page.getByTestId("role-assignment-new-button");
@@ -268,7 +245,7 @@ test.describe("Story B1 — Role assignment admin UI", () => {
   }) => {
     const target = await seedOrgWithUser(request, { role: "owner" });
 
-    await humanLogin(page, ADMIN_EMAIL, ADMIN_PASSWORD);
+    await uiLoginWithRetry(page, ADMIN_EMAIL, ADMIN_PASSWORD);
     await page.goto("/admin/role-assignments");
 
     await page.getByTestId("role-assignment-new-button").click();

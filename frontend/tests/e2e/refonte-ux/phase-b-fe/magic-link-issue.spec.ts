@@ -32,7 +32,7 @@ import { devices } from "@playwright/test";
 // Connexion admin mutualisee : `/auth/login` est plafonne a 5/min par
 // Traefik en production. Chaque copie locale de ce helper relogue sans
 // cache et epuise le seau (constate : « adminLogin failed: 429 »).
-import { adminLogin } from "../../helpers/auth";
+import { adminLogin, uiLoginWithRetry } from "../../helpers/auth";
 
 import { API_BASE } from "../../helpers/adresses";
 const TEST_PASSWORD = process.env.PLAYWRIGHT_TEST_PASSWORD || "test123456";
@@ -172,12 +172,7 @@ async function uiLoginSyndic(
   page: import("@playwright/test").Page,
   syndicEmail: string,
 ): Promise<void> {
-  await page.goto("/login", { waitUntil: "networkidle" });
-  await page.getByTestId("login-email").fill(syndicEmail);
-  await page.getByTestId("login-password").fill(TEST_PASSWORD);
-  await page.getByTestId("login-submit").click();
-  await page.waitForURL(/\/syndic/, { timeout: 15_000 });
-  await page.waitForLoadState("networkidle");
+  await uiLoginWithRetry(page, syndicEmail, TEST_PASSWORD, /\/syndic/);
 }
 
 // ---------------------------------------------------------------------------

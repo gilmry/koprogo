@@ -7,6 +7,7 @@ bash harness/ci.test.sh
 bash scripts/check-no-f64-money.sh
 bash scripts/check-no-f64-money.sh "$RACINE/backend/tests"
 bash scripts/check-openapi-coverage.sh
+bash scripts/check-no-local-helpers.sh
 bash scripts/check-docs-root-orphans.test.sh
 bash scripts/check-docs-root-orphans.sh
 bash scripts/recette-base-neuve.test.sh
@@ -14,3 +15,4 @@ bash scripts/test-guardrail-hooks.sh
 bash scripts/test-hooks-garde-fous.sh
 bash scripts/e2e-backend-watch.test.sh
 bash scripts/e2e-guarded.test.sh
+bash infrastructure/_shared/scripts/check-cert-expiry.test.sh
