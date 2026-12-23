@@ -185,6 +185,7 @@ jobs:
             --test garde_taxonomie_bdd \
             --test garde_taxonomie_des_tests \
             --test garde_risques_acceptes \
+            --test garde_memoire_bornee \
             --test garde_skips_justifies
 
   test-bdd:
