@@ -16,7 +16,7 @@
 #       ou n'imprime rien et sort 1 si le backend n'est pas joignable ou
 #       si le processus n'est pas trouvé.
 #
-#   watch --out FILE [--interval N] [--max-samples N]
+#   watch --out FILE [--interval N] [--max-samples N] [--pret FILE]
 #       Échantillonne l'empreinte toutes les N secondes (défaut 3) et
 #       ajoute une ligne JSON à FILE pour chaque transition observée :
 #         - {"event":"monitoring_unavailable","at":...}
@@ -29,6 +29,8 @@
 #           ne s'est pas relevé avant la fin de la surveillance).
 #       Sans --max-samples, boucle jusqu'à réception de SIGTERM/SIGINT.
 #       N'écrit RIEN quand rien ne bouge (@happy : aucun bruit ajouté).
+#       --pret : fichier créé dès que la ligne de base est prise, ou déclarée
+#       impossible. L'appelant sait alors que la surveillance a commencé.
 #
 # Variables :
 #   KOPROGO_E2E_BACKEND_EXEC   commande utilisée pour interroger le backend
@@ -94,11 +96,15 @@ cmd_fingerprint() {
 }
 
 cmd_watch() {
-  local out="" interval=3 max_samples=0
+  local out="" interval=3 max_samples=0 pret=""
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --out)
         out="$2"
+        shift 2
+        ;;
+      --pret)
+        pret="$2"
         shift 2
         ;;
       --interval)
@@ -138,8 +144,10 @@ cmd_watch() {
 
   if [[ -z "${baseline}" ]]; then
     printf '{"event":"monitoring_unavailable","at":"%s"}\n' "$(now_iso)" >> "${out}"
+    [[ -n "${pret}" ]] && : > "${pret}"
     return 0
   fi
+  [[ -n "${pret}" ]] && : > "${pret}"
 
   local last_fp="${baseline}" down_since="" sample sample_count=0
   while [[ ${stop} -eq 0 ]]; do
@@ -190,7 +198,7 @@ main() {
       cmd_watch "$@"
       ;;
     *)
-      echo "usage: $0 {fingerprint|watch --out FILE [--interval N] [--max-samples N]}" >&2
+      echo "usage: $0 {fingerprint|watch --out FILE [--interval N] [--max-samples N] [--pret FILE]}" >&2
       return 2
       ;;
   esac

@@ -61,16 +61,34 @@ mkdir -p "${ARTIFACT_DIR}"
 EVENTS_FILE="${ARTIFACT_DIR}/backend-restarts.jsonl"
 VERDICT_FILE="${ARTIFACT_DIR}/campaign-verdict.json"
 
-bash "${WATCH_SCRIPT}" watch --out "${EVENTS_FILE}" --interval "${INTERVAL}" &
+PRET_FILE="${ARTIFACT_DIR}/.surveillance-prete"
+rm -f "${PRET_FILE}"
+
+bash "${WATCH_SCRIPT}" watch --out "${EVENTS_FILE}" --interval "${INTERVAL}" --pret "${PRET_FILE}" &
 WATCH_PID=$!
+
+# La campagne ne part qu'une fois la surveillance commencée. Sans cette
+# attente, une commande courte tuait le témoin avant sa première sonde : le
+# journal restait vide, et le verdict annonçait « mesuré, aucun redémarrage »
+# sans avoir rien observé.
+while [[ ! -e "${PRET_FILE}" ]] && kill -0 "${WATCH_PID}" 2>/dev/null; do
+  sleep 0.05
+done
 
 "$@"
 CMD_RC=$?
 
 kill -TERM "${WATCH_PID}" 2>/dev/null || true
-wait "${WATCH_PID}" 2>/dev/null || true
+wait "${WATCH_PID}" 2>/dev/null
+WATCH_RC=$?
 
+# Le témoin sort toujours 0 quand il a fait son travail. Tout autre code, ou
+# l'absence de son signal de départ, veut dire qu'il n'a pas surveillé.
 monitoring="ok"
+if [[ ${WATCH_RC} -ne 0 || ! -e "${PRET_FILE}" ]]; then
+  monitoring="unavailable"
+fi
+rm -f "${PRET_FILE}"
 if grep -qF '"event":"monitoring_unavailable"' "${EVENTS_FILE}" 2>/dev/null; then
   monitoring="unavailable"
 fi

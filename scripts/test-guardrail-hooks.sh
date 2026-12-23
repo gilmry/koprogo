@@ -38,7 +38,7 @@ total=0
 # Les fixtures sont des littéraux contrôlés par ce script (pas d'entrée
 # externe) : un échappement simple suffit, pas besoin de jq -Rs.
 json_escape() {
-  printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'
+  printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g; s/\t/\\t/g'
 }
 
 # assert_bash_command <class> <description> <command> <expected_exit>
@@ -130,6 +130,10 @@ assert_bash_command "@edge" "préfixe de variable d'env avant terraform apply re
   "TF_VAR_env=prod terraform apply -auto-approve" 2
 assert_bash_command "@edge" "espaces multiples n'échappent pas le pattern kubectl apply" \
   "kubectl   apply   -f deployment.yaml" 2
+assert_bash_command "@edge" "une tabulation n'échappe pas le pattern kubectl apply" \
+  $'kubectl\tapply -f deployment.yaml' 2
+assert_bash_command "@edge" "git push -f en fin de commande reste bloqué" \
+  "git push -f" 2
 assert_bash_command "@edge" "commande chaînée après && reste détectée" \
   "echo start && kubectl delete pod backend-0" 2
 assert_bash_command "@edge" "git push -f (forme courte) reste bloqué comme --force" \
