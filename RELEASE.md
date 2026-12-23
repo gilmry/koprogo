@@ -63,7 +63,7 @@ appelle une signature et non une validation.
   l'était depuis le 2026-12-22.
 - **À lire en premier** : [lettre de
   mission](docs/plans/2026-12-22-lettre-de-mission-0.1.0-elargie.md), puis le
-  [WBS r6](docs/WBS_v0_1_0.md), 312 paquets, qui attend encore sa signature.
+  [WBS r6](docs/WBS_v0_1_0.md), 313 paquets, qui attend encore sa signature.
 - **Décisions du 2026-12-23** : quorum selon l'article 3.87, § 5 (A11) ; aucune
   donnée réelle avant la fin de la vague 4 (A12) ; pilote cherché dès maintenant
   (A13).
