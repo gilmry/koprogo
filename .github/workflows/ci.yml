@@ -25,6 +25,8 @@ on:
       - staging
       - production
   workflow_dispatch:
+  # Appelé par dependances.yml pour les PR qui touchent un verrou (#432).
+  workflow_call:
 
 env:
   CARGO_TERM_COLOR: always
@@ -186,6 +188,7 @@ jobs:
             --test garde_taxonomie_des_tests \
             --test garde_risques_acceptes \
             --test garde_memoire_bornee \
+            --test garde_mises_a_jour_verifiees \
             --test garde_skips_justifies
 
   test-bdd:

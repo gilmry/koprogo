@@ -65,6 +65,48 @@ has no written reason, or reaches its review date.
 
 ---
 
+### Dependabot alerts — decisions of 2026-12-23 (#432)
+
+Every alert open on `main` on 2026-12-23, with its decision. "Fixed" means the
+patched version is in the lockfile of the 0.1.0 branch. GitHub closes these
+alerts only once that branch reaches `main`.
+
+| Package | Advisory | Decision | Reachable in KoproGo? |
+| --- | --- | --- | --- |
+| `vite` (critical) | CVE-2026-140097 | Fixed, 8.4.5 | Development server only, when exposed to the network. The published site is static |
+| `cross-spawn` (high, 2 alerts) | CVE-2026-137197, 137198 | Fixed, no longer in the lockfile | No: Windows only, build tooling |
+| `domutils` | CVE-2026-145168 | Fixed, 4.1.2 | Build tooling |
+| `css-what` (3 alerts) | CVE-2026-141399, 141400, 141401 | Fixed, 8.1.0 | Build tooling |
+| `minimatch` | CVE-2026-140006 | Fixed, 11.0.22 | Build tooling. The other copy, 5.1.9, is outside the affected range (7.4.0 to 11.0.7) |
+| `terser` | CVE-2026-140012 | Fixed, 5.51.4 | Build tooling |
+| `serialize-javascript` | CVE-2026-115897 | Fixed, 7.1.6 | Build tooling |
+| `@vitest/mocker` (2 alerts) | CVE-2026-112949, 112950 | Fixed, 5.1.2 | Test tooling |
+| `astro` (2 alerts) | CVE-2026-126361, 126364 | Fixed, 7.5.3 | No: `output: "static"`, no Astro server runs |
+| `@astrojs/node` | CVE-2026-126364 | Fixed, 11.2.2. The alert names no patched version, but its range stops at 11.1.11 | No: same reason |
+| `@astrojs/svelte` | CVE-2026-126362 | Fixed, 9.1.7 | Static site |
+| `rsa` | CVE-2023-49092 | Accepted until 2027-03-23, see RUSTSEC-2023-0071 above | No: never compiled |
+| `cookie` | CVE-2026-140014 | Accepted until 2027-03-23, see RUSTSEC-2026-0594 above | No: no private cookie, no `fork()` |
+
+### Dependency updates — the rule
+
+1. Every Dependabot pull request runs the full CI and both audits
+   (`.github/workflows/dependances.yml`). Before 2026-12-23 it ran nothing.
+2. **Patch and minor**: merged as soon as that run is green. No green run, no merge.
+3. **Major**: never merged on a green run alone. A person reads the changelog,
+   and during a release freeze the update waits for the next version unless it
+   closes a reachable advisory.
+4. An alert without a fix gets a written decision with its real exploitability
+   here and a review date, at most six months ahead.
+5. `npm audit` reads the committed lockfile and includes development
+   dependencies, so it reports what Dependabot reports.
+
+Merging is done by a person for now. Automatic merging of patch and minor
+updates needs two repository settings first: this run made a required check,
+and a dedicated token, because a merge made with the default workflow token
+starts no workflow on `feature/dev`.
+
+---
+
 ### RESOLVED — accepted risks closed by the 2026-12-23 review
 
 These entries were still listed as accepted although the affected version had left the lockfile.

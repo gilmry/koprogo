@@ -21,6 +21,9 @@ on:
   # Pour prouver un audit sur une branche de travail sans ouvrir de PR (#1053).
   workflow_dispatch:
 
+  # Appelé par dependances.yml pour les PR qui touchent un verrou (#432).
+  workflow_call:
+
 permissions:
   contents: read
 
@@ -56,19 +59,14 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install dependencies
-        run: |
-          cd frontend
-          npm install
-
       - name: Run npm audit
         run: |
           cd frontend
-          # --omit=dev: vulns dans devDependencies (build-time tooling comme
-          # @vite-pwa/astro → workbox-build → @babel/preset-env) ne sont pas
-          # dans le bundle production et n'impactent pas les utilisateurs.
-          # Le bundle prod (--omit=dev) est à zéro vuln.
-          npm audit --omit=dev --audit-level=moderate
+          # Lit le verrou commité, sans `npm install`, qui pourrait le
+          # réécrire avant l'audit. Dépendances de développement comprises :
+          # Dependabot les signale aussi, et aucune alerte ne reste sans
+          # décision (#432).
+          npm audit --audit-level=moderate
 
   dependency-review:
     name: Dependency Review
@@ -81,6 +79,4 @@ jobs:
       - name: Dependency Review
         uses: actions/dependency-review-action@v5
         with:
-          # TEMP (2026-05-05): relaxed from `moderate` to `high` for the same
-          # reason as `npm audit` above. To revert after dep drain.
-          fail-on-severity: high
+          fail-on-severity: moderate

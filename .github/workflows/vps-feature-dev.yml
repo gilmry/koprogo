@@ -213,6 +213,7 @@ jobs:
             --test garde_identite_sans_decision \
             --test garde_risques_acceptes \
             --test garde_memoire_bornee \
+            --test garde_mises_a_jour_verifiees \
             --test garde_skips_justifies \
             --test garde_audit_des_transitions \
             --test garde_documentation_personas \
