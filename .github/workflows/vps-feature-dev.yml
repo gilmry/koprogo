@@ -211,6 +211,7 @@ jobs:
             --test garde_versions_de_migration \
             --test garde_colonnes_declarees \
             --test garde_identite_sans_decision \
+            --test garde_risques_acceptes \
             --test garde_skips_justifies \
             --test garde_audit_des_transitions \
             --test garde_documentation_personas \

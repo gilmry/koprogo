@@ -38,7 +38,7 @@ jobs:
       - name: Run cargo audit
         run: |
           cd backend
-          # Ignores configured in backend/audit.toml
+          # Ignores configured in backend/.cargo/audit.toml
           cargo audit
 
   npm-audit:
