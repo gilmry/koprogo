@@ -9,7 +9,7 @@ Ce dossier contient la configuration et les guides pour utiliser Claude Code eff
 ├── README.md                      # Ce fichier
 ├── settings.json                  # Permissions Claude Code
 ├── AGENT_GUARDRAILS.md            # Garde-fous applicables aux agents
-├── agents/                        # 16 définitions d'agents spécialisés
+├── agents/                        # 8 agents KoproGo (et leur mémoire), 12 agents Foyer
 ├── guides/                        # Guides de développement
 │   ├── feature-workflow.md       # Workflow pour nouvelles features
 │   ├── bugfix-workflow.md        # Workflow pour corrections de bugs
@@ -59,8 +59,18 @@ Consultez [guides/architecture-guide.md](guides/architecture-guide.md) pour :
 
 ## Agents spécialisés
 
-`agents/` contient seize définitions d'agents, chacune décrivant un rôle et ses
-limites. C'est là qu'il faut regarder avant d'en écrire un nouveau.
+`agents/` contient huit agents propres à KoproGo, chacun avec sa mémoire, et
+douze agents `foyer-*`. C'est là qu'il faut regarder avant d'en écrire un nouveau.
+
+**Les agents Foyer** sont copiés du sous-module par `scripts/agents-foyer.py` :
+ne pas les éditer ici. Après une montée de `.foyer`, relancer le script ;
+`--verifier` dit si une copie a dérivé.
+
+- Relire des tests : `foyer-gardien-de-tags`, une classe par appel (`@security`,
+  ou `@negative` et `@edge`), par un agent qui ne les a pas écrits.
+- Jouer une autre persona : `foyer-persona`, en nommant la persona, le skill et
+  la phase. Qui tient et qui relit chaque capacité est au
+  [WBS](../docs/WBS_v0_1_0.md), section 4.
 
 Cette section décrivait auparavant des « templates » à réutiliser pour créer
 une entité, un cas d'usage ou un dépôt. Ces fichiers n'existent pas, et

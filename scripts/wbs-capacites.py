@@ -254,7 +254,8 @@ def rendu(vivantes, ajouts):
     w(f"- **À retrancher sans doute** : {len(a_fermer)} issues marquées « à fermer ? », "
       f"soit {j(a_fermer)[0]:.2f} jours. Le PO ferme, sur preuve.")
     w("- Les jours mesurent le temps du superviseur (S 0,5 · M 0,75 · L 1), les tours le "
-      "coût des agents. Première passe, jamais resserrée sur du réel. Le temps des "
+      "coût des agents. Première passe. Un premier coût réel, mesuré en septembre, est au "
+      "[Gantt](GANTT_PASSES_v0_1_0.md). Le temps des "
       "gardiens et du pentester **n'est pas compté** : il n'a jamais été mesuré.")
     w("")
     w("**Enchaînement.** 0 → 1 → 2 → 3 → 4 → 5 → 7 → 8. Le lot 6 avance en parallèle dès la "
@@ -289,8 +290,8 @@ def rendu(vivantes, ajouts):
     w("")
     w("## 4. Qui tient, qui relit")
     w("")
-    w("Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo** "
-      "(REL-14). Celui qui tient n'est jamais celui qui relit. Le product owner relit "
+    w("Personas de `.foyer`, appelables par les agents `foyer-*` de `.claude/agents/`. "
+      "Celui qui tient n'est jamais celui qui relit. Le product owner relit "
       "`@happy` partout et décide seul des points irréversibles.")
     w("")
     w("| Persona | Tient | Relit |")

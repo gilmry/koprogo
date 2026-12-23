@@ -67,7 +67,8 @@ appelle une signature et non une validation.
   (A12) ; pilote cherché dès maintenant (A13) ; quorum selon l'article 3.87,
   § 5 (A11).
 - **Attendu du PO** : signer, réactiver Actions, demander l'avis sur la base légale (A10).
-  Le Gantt reste à refaire (REL-13).
+  Signer aussi le Gantt, refait sur ce périmètre : sa signature du 2026-09-12 ne vaut plus.
+- **Agents Foyer** : douze, installés dans `.claude/agents/` (REL-14).
 
 ### 🔴 0.1.0 élargie : stories de la vague 1 à signer (2026-12-22)
 
@@ -83,7 +84,7 @@ appelle une signature et non une validation.
 - **Bloquant** : aucun run des workflows du dépôt depuis le 2026-12-16. Le PO
   réactive GitHub Actions (A2). Ni gates lourds, ni déploiement d'ici là.
 - **Règle** : aucune donnée réelle de copropriété avant la fin de la vague 4 (A12, 2026-12-23).
-- **Prochaine action** : signature, Gantt, puis bloc A.
+- **Prochaine action** : signature, puis bloc A.
 
 ### 🔴 L'ACP au centre : six décisions avant les lots 2 à 5 (#1046, 2026-10-31)
 

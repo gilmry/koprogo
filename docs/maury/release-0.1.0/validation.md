@@ -37,7 +37,7 @@ signées et qu'une relecture indépendante n'a pas eu lieu.
 
 ## Incohérences détectées
 
-1. Le [Gantt](../../GANTT_PASSES_v0_1_0.md), le WBS et le RICE portent sur
+1. *(Levée le 2026-12-23.)* Le [Gantt](../../GANTT_PASSES_v0_1_0.md), le WBS et le RICE portaient sur
    l'ancien périmètre. Ils se refont après signature (phase A bis).
 2. #1155 réserve la création de comptes au superadmin ; le PRD propose que le
    syndic invite (A7).

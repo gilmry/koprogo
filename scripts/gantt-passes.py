@@ -1,213 +1,305 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Diagramme de Gantt de la v0.1.0, en **passes d'agent**.
+"""Gantt de la v0.1.0, en tours d'agent supervisés.
 
-── Pourquoi ce script existe ──────────────────────────────────────────────
+Persona chef de projet de Foyer : « axe relatif = passes d'agent ». L'axe n'est
+pas un calendrier. Le script ORDONNE, il ne prédit pas de date.
 
-La persona chef de projet de la Méthode Foyer tient « un diagramme de Gantt —
-axe relatif = **passes d'agent** ; il révèle parallélismes, points de concours
-et de divergence ». L'axe n'est pas un calendrier : un agent ne travaille pas
-en jours ouvrés, et dater un plan qu'on ne tiendra pas produit un document que
-plus personne ne lit au troisième glissement.
+Les paquets, leurs lots et leurs tailles viennent de `wbs-capacites.py` et de
+`backlog-structure.py`. Ce fichier n'ajoute que ce qui ordonne : les
+dépendances, chacune avec sa raison, et les domaines d'écriture. Une dépendance
+oubliée est un parallélisme optimiste : le graphe est une hypothèse falsifiable.
 
-Une **passe** est un tour de boucle supervisé : l'agent produit, le superviseur
-relit, le tour est clos. Ce qui peut être mené de front dans une même passe est
-borné par le `ratio_supervision` — le plafond du *répondre-de*, pas une variable
-budgétaire.
-
-── Ce qu'il ne prétend pas faire ─────────────────────────────────────────
-
-Il ne prédit pas une date. Il ordonne. Les dépendances sont **déclarées ici** à
-partir de ce que les stories disent d'elles-mêmes ; elles ne sont pas déduites
-du code. Une dépendance manquante ici est un parallélisme optimiste dans le
-résultat — le graphe est donc une **hypothèse falsifiable**, à corriger dès
-qu'une passe réelle la contredit.
+Un CRÉNEAU regroupe des paquets menés de front : dépendances closes, un seul par
+domaine, `LARGEUR` au plus. Il dure autant que son paquet le plus long.
 
 Usage :
     python3 scripts/gantt-passes.py            # le livrable sur stdout
-    python3 scripts/gantt-passes.py --ecrire   # ... ou dans docs/
-        # NE PAS faire `... > docs/GANTT...md` : le shell tronque le fichier
-        # AVANT que le script le lise, donc la signature serait perdue.
+    python3 scripts/gantt-passes.py --ecrire   # ... ou dans docs/ (garde la signature)
     python3 scripts/gantt-passes.py --verifier # cohérence du graphe seulement
-    python3 scripts/gantt-passes.py --creneaux-json [vague] [creneau]
-        # le plan en JSON, pour que la CI lise CETTE source de vérité
-        # plutôt que d'en tenir une seconde qui dérivera.
+    python3 scripts/gantt-passes.py --creneaux-json [lot] [creneau]
+        # le plan lu par `fanout-stories.yml` : les ISSUES seulement, un constat
+        # sans issue n'a rien qu'un agent de fan-out puisse lire.
 """
 import importlib.util
 import json
 import os
+import re
+import statistics
 import sys
 
 DEPOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = os.path.join(DEPOT, "docs", "GANTT_PASSES_v0_1_0.md")
+STORIES = os.path.join(DEPOT, "docs", "maury", "release-0.1.0", "stories-vague-1.md")
+TELEMETRIE = os.path.join(DEPOT, "docs", "telemetrie", "passes.jsonl")
 
-# Plafond du *répondre-de* : combien de chantiers un binôme tient de front sans
-# cesser de pouvoir répondre de ce qui est produit. `[caler]` — prior à
-# remplacer par du mesuré dès qu'on a tourné quelques passes réelles.
-RATIO_SUPERVISION = 3
+# Chantiers menés de front. L'amendement du 2026-09-12 levait ce plafond ; la
+# reprise des agents, fin octobre, l'a ramené à trois ou quatre. À trancher par
+# le PO à la signature.
+LARGEUR = 3
 
-# ── Le graphe de dépendances ──────────────────────────────────────────────
-#
-# Chaque entrée vient de ce que la story de l'issue DIT, pas d'une intuition.
-# La colonne de droite cite la raison ; sans raison écrite, pas de dépendance.
+# ── Le graphe ─────────────────────────────────────────────────────────────
+# paquet : (ce qu'il attend, pourquoi). Sans raison écrite, pas de dépendance.
+# Les dépendances des stories de la vague 1 et des paquets de la relecture ne
+# sont pas recopiées ici : elles sont lues à leur source.
 DEPS = {
-    # Rang 0 — LA STORY HABILITANTE (Sprint 0). Elle livre « la capacité de
-    # boucler ». La Méthode Foyer : « sans elle, aucune autre story ne peut
-    # boucler » ; sur un projet existant, elle « bloque le reste du backlog
-    # tant qu'elle n'est pas fermée ». D'où la BARRIÈRE ci-dessous.
-    873: ([], "la vitrine devient un artefact de branche"),
-    876: ([873], "un artefact ne suffit pas : sans narration ni chapitres, "
-                 "la preuve n'est pas lisible"),
-    874: ([876], "prouver le fan-out suppose une preuve ARBITRABLE, "
-                 "pas seulement téléchargeable"),
-
-    # Rang 1 — le harnais. Rien ne se DÉCLARE tenu avant lui.
-    872: ([], "pile de recette jetable — ADR 0050"),
-    870: ([], "mot de passe de recette découplé"),
-    # ── Dépendance CORRIGÉE le 2026-09-13, contredite par une passe réelle ──
-    #
-    # Le document dit que ce graphe est une hypothèse falsifiable, « à
-    # corriger dès qu'une passe réelle la contredit ». En voici une.
-    #
-    # #832 demande de départager, pour chaque spec rouge, « cascade d'un 502 »
-    # et « défaut réel ». Mesuré le 2026-09-13, même code, même jour :
-    #
-    #     CI, runner dédié            308 ✓ / 0 ✘
-    #     pile de recette, cet hôte    12 ✘, puis 83 de plus après coupure
-    #
-    # Et les quatre échecs instruits passent tous en isolation (20 ✓). La
-    # question de #832 n'a donc pas de réponse STABLE tant que le banc
-    # produit ses propres 502 — c'est #880. « Pile rejouable » (#872) était
-    # nécessaire et ne suffit pas : une pile peut se rejouer et ne pas être
-    # reproductible.
-    #
-    # Cette arête ne vient pas de ce que la story dit d'elle-même, ce qui est
-    # la règle du fichier. Elle vient d'une mesure, et c'est le seul motif
-    # admis pour passer outre : le graphe cède au réel, jamais l'inverse.
-    832: ([872, 880], "départager 502 et défaut réel exige un banc "
-                      "reproductible, pas seulement rejouable — mesuré"),
-    880: ([872], "le banc doit exister avant qu'on puisse le rendre honnête"),
-    696: ([872], "idem — instabilité smoke"),
-
-    # Rang 2 — identité et périmètre.
-    855: ([], "identité notaire — ADR 0051"),
-    845: ([855], "la dernière route nue est celle du notaire"),
-    864: ([], "le cliquet AVANT la correction"),
-    694: ([], "accès ACP — ADR 0053, refus par défaut"),
-    798: ([], "#772 fermée : la précondition est levée"),
-    841: ([], "réhydratation du périmètre"),
-    868: ([], "un ancrage, un composant"),
-    842: ([], "effacement RGPD"),
-
-    # Rang 3 — arbitrage tranché.
-    856: ([], "ADR 0052 — la maquette cède au test"),
-
-    # Rang 4 — contrat de tests et socle visuel.
-    803: ([], "ancrages : condition pratique de tout le frontend"),
-    802: ([], "adapter les tests sans supprimer leurs règles"),
-    797: ([], "jetons de design et jeu d'icônes"),
-    834: ([], "cliquet i18n"),
-
-    # Rang 5 — le noyau légal.
-    780: ([872], "le cycle AG ne se vérifie que sur une pile rejouable"),
-    848: ([], "levée de la suspension Art. 3.87 §1er"),
-    850: ([], "le vote accepte l'identité depuis la requête"),
-    576: ([], "quorum agrégé Decimal"),
-    577: ([850], "attester fortement une identité déclarée ne protège rien"),
-    581: ([576], "dépend de Story 4.1"),
-    847: ([], "le registre atteste ce que ses tests ne vérifient pas"),
+    # Lot 3 — l'ordre de la lettre du 2026-10-31 (#1046) : filet, mandat,
+    # accès, rattachement, puis isolation en base.
+    1069: ([1068], "le filet de caractérisation du transfert vient d'abord"),
+    1070: ([1069], "l'historique du transfert s'écrit dans le mandat"),
+    1071: ([1069], "supprimer un syndic se juge sur ses mandats"),
+    1072: ([1069, 1070], "l'accès se lit sur le mandat actif"),
+    1073: ([1072], "l'accès des copropriétaires suit la même décision"),
+    1074: ([1072], "une ACP sans mandat est un cas de la même règle"),
+    1075: ([1072], "acp_id après l'accès par mandat"),
+    1076: ([1072], "idem, et la personne globale de l'ADR 0057"),
+    1077: ([1072], "idem"),
+    1078: ([1072], "idem"),
+    1079: ([1072], "idem"),
+    1082: ([1072], "la transaction portée reprend la décision d'accès"),
+    1081: ([1082], "changer de rôle sans portée couperait l'application"),
+    1080: ([1075, 1076, 1077, 1078, 1079, 1081, 1082],
+           "le RLS sans acp_id complet couperait des accès légitimes"),
+    # Lot 2.
+    864: (["REL-15"], "les gardes deviennent les appelants d'une décision unique"),
+    # Lot 4.
+    581: ([576], "dépend de la Story 4.1"),
     846: ([694], "le sort de user_building_access se coordonne avec #694"),
-
-    # Rang 6 — les Should.
-    852: ([], "contrat : unit_id optionnel et refusé"),
-    867: ([], "charges ventilées par ACP"),
-    781: ([], "message de refus des modules communautaires"),
+    "TST-10": ([576], "le quorum légal s'appuie sur le calcul agrégé"),
+    # Lot 7.
+    1000: (["REC-02", "REC-03", "REC-04", "REC-05"], "on tague ce que la recette a jugé"),
+    # Lot 5.
     779: ([798], "le porteur de périmètre est ce que #798 déplace"),
-    835: ([], "un seul système de lien magique"),
-    762: ([], "erreurs typées plutôt que sous-chaînes"),
     555: ([762], "l'épopée suit sa moitié bornée"),
-    865: ([803], "auditer un écran authentifié suppose de l'atteindre"),
-    592: ([803, 865], "le gate automatise ce que #865 définit"),
-    869: ([], "un projet Playwright à largeur de téléphone"),
-    866: ([869], "son @negative ne peut pas s'exécuter sans #869"),
-    871: ([], "quatre défauts d'affichage"),
-    731: ([], "collision d'alias DNS"),
-    718: ([872], "ne pas conclure avant d'avoir rejoué au propre"),
-    515: ([], "déploiement GitOps sur cluster vierge"),
-    453: ([], "TLS non-prod par DNS-01"),
-    466: ([515], "vraisemblablement l'un des cinq écarts de #515"),
-    432: ([], "14 vulnérabilités Dependabot"),
-    578: ([579, 780], "le PV suppose l'adaptateur ET une AG qui aboutit"),
-    579: ([], "port de signature électronique"),
-    427: ([872], "mesurer la taxonomie sur le code exige de pouvoir l'exécuter"),
-
-    # Rang 7 — les Could.
-    582: ([780], "l'élection du conseil suppose une AG qui aboutit"),
+    578: ([579], "le PV signé suppose l'adaptateur de signature"),
     583: ([579], "dépend de l'adaptateur de signature"),
-    635: ([], "fonds affectés — ADR à écrire d'abord"),
-    585: ([], "registre de modules + middleware"),
     586: ([585], "la garde d'interface suit la garde serveur"),
     587: ([585], "RBAC Communauté sur le registre de modules"),
-    588: ([587], "l'exception syndic suit la règle"),
+    588: ([587], "l'exception du syndic suit la règle"),
     589: ([587], "idem"),
-    590: ([585], "audit et archivage du cycle"),
+    590: ([585], "audit et archivage du cycle de vie des modules"),
     591: ([585, 586], "l'assistant suppose registre et garde"),
-    556: ([], "suivi d'épopée"),
-    854: ([], "ranger docs/ selon le RFC 0003"),
-    595: ([], "journal d'activité Tier 2"),
-    354: ([], "tests IaC"),
     355: ([354], "restructurer sans filet, c'est déplacer à l'aveugle"),
-    425: ([], "méta — garde-fous"),
-    429: ([], "méta — ops runtime"),
-    805: ([], "le cadre des parcours"),
-    813: ([806, 807, 808, 809, 815, 816, 810, 811, 812, 817],
-          "ranger selon une structure qui n'existe pas encore serait vain"),
+    817: ([835], "le ticket va jusqu'au prestataire, par un seul lien"),
+    813: ([806, 808, 809, 810, 811, 812, 817],
+          "on ne range pas selon une structure qui n'existe pas encore"),
 }
-# Les neuf maquettes : même dépendance, écrite une fois.
 for _m in (818, 820, 821, 822, 823, 824, 825, 826, 827):
-    DEPS[_m] = ([797, 802, 803],
-                "refondre un écran sans jetons, ancrages ni tests adaptés")
-# Les six parcours par persona et les quatre workflows.
-for _p in (807, 808, 809, 816, 811, 812):
-    DEPS[_p] = ([805], "suit le cadre commun")
-DEPS[806] = ([805, 780], "le parcours du syndic passe par le cycle AG")
-DEPS[810] = ([805, 780], "le workflow AG ne va pas à son terme aujourd'hui")
-DEPS[815] = ([805, 835], "le prestataire reçoit deux liens pour un chantier")
-DEPS[817] = ([805, 835], "idem — le ticket va jusqu'au prestataire")
+    DEPS[_m] = ([797, 802], "refondre un écran suppose jetons et tests adaptés")
+for _p in (806, 808, 809, 810, 811, 812, 817):
+    DEPS[_p] = (DEPS.get(_p, ([], ""))[0] + [805], "suit le cadre commun des parcours")
 
-RANGS = {
-    0: ["C7.3"],
-    1: ["C7.1"], 2: ["C4.1", "C4.2", "C4.3"], 3: ["C10.1"],
-    4: ["C5.2", "C5.1"], 5: ["C1.1", "C1.3"],
-    6: ["C1.2", "C1.5", "C2.1", "C2.2", "C3.1", "C4.4", "C4.5",
-        "C6.1", "C6.2", "C7.2", "C9.1", "C9.3"],
-    7: ["C1.4", "C2.3", "C3.2", "C3.3", "C5.3", "C8.1", "C8.2",
-        "C8.3", "C8.4", "C9.2", "C9.4"],
+# Le lot 1 suit l'ordre écrit de ses stories : A, puis RET-01, puis B, C et D de
+# front, puis E. Les trois issues déjà prêtes n'ont pas de bloc : le voici.
+BLOC_SANS_STORY = {"1093": "C", "880": "D", "432": "A"}
+# Un geste du PO, sans attente : il passe avec le bloc A.
+AVANT_TOUT = {"EXP-01"}
+
+# ── Domaines d'écriture ───────────────────────────────────────────────────
+# Deux agents qui écrivent au même endroit entrent en conflit de fusion.
+DOMAINES_EPOPEE = {
+    "E1": "back/copropriete", "E2": "back/comptabilite",
+    "E3": "back/communaute", "E4": "back/plateforme",
+    "T1": "front/composants", "T2": "front/mobile-a11y",
+    "T3": "harnais", "T4": "docs-vivante", "T5": "iac", "T6": "front/composants",
+    "T7": "conformite", "T8": "site-public", "T9": "longue-portee",
 }
+DOMAINES_BLOC = {"A": "dependances", "B": "ci", "C": "hooks", "D": "tests",
+                 "E": "plancher"}
+DOMAINES_PAQUET = {
+    "841": "front/composants", "868": "front/composants", "798": "front/composants",
+    "427": "harnais", "425": "meta", "429": "meta", "595": "docs-vivante",
+    "854": "docs-vivante", "556": "meta",
+}
+
+
+def _charger(nom, fichier):
+    spec = importlib.util.spec_from_file_location(
+        nom, os.path.join(DEPOT, "scripts", fichier))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+W = _charger("wbs", "wbs-capacites.py")
+
+
+def charger_backlog():
+    return W.B
+
+
+def _blocs():
+    """Paquet du lot 1 → lettre de son bloc, lue dans le fichier des stories."""
+    blocs, courant = dict(BLOC_SANS_STORY), None
+    for ligne in W.lire(STORIES).split("\n"):
+        m = re.match(r"## ([A-E])\. ", ligne)
+        if m:
+            courant = m.group(1)
+        m = re.match(r"### (\S+) — ", ligne)
+        if m:
+            blocs[m.group(1).lstrip("#")] = courant
+    return blocs
+
+
+def _cle(x):
+    x = str(x).strip().lstrip("#")
+    return int(x) if x.isdigit() else x
+
+
+def calculer(mod):
+    """Rend (creneau_par_paquet, meta, alertes). Clés : int, ou identifiant."""
+    ajouts = W.paquets_ajoutes()
+    lot_de = {c: l[0] for l in W.LOTS for c in l[2]}
+    meta, alertes, exclus = {}, [], {}
+
+    def poser(cle, cap, epopee, moscow, taille, lot):
+        if taille in "PX" or cle in mod.A_VERIFIER:
+            exclus[cle] = ("à fermer ?" if cle in mod.A_VERIFIER else
+                           "chapeau" if taille == "P" else "longue portée")
+            return
+        meta[cle] = dict(cap=cap, epopee=epopee, moscow=moscow, taille=taille,
+                         jours=mod.JOURS[taille], tours=mod.TOURS[taille], lot=lot)
+
+    caps = {c[0]: c for c in mod.CAPACITES}
+    for cid, eid, _, moscow, issues in mod.CAPACITES:
+        for num, taille in issues.items():
+            poser(num, cid, eid, moscow, taille, lot_de[cid])
+    for c in mod.CONSTATS:
+        cap = caps[c["capacite"]]
+        poser(c["id"], cap[0], cap[1], cap[3], c["taille"], lot_de[cap[0]])
+    for a in ajouts:
+        if a.get("etat") not in W.CLOS:
+            poser(a["id"], "relecture", None, "Must", a["taille"], a["lot"])
+
+    connus = set(meta) | set(exclus) | {a["id"] for a in ajouts}
+    deps = {n: set() for n in meta}
+
+    def ajouter(n, amont):
+        for d in amont:
+            if d not in connus:
+                alertes.append(f"{n} attend {d}, qui n'est nulle part")
+            elif d in meta and n in meta and d != n:
+                deps[n].add(d)
+
+    for n, (amont, _) in DEPS.items():
+        if n not in connus:
+            alertes.append(f"{n} : au graphe, mais fermée ou inconnue")
+        ajouter(n, amont)
+    ecrites = mod.stories_ecrites()
+    for cle, texte in ecrites.items():
+        m = re.search(r"\*\*Dépend de\*\* : (.+)", texte)
+        if m and m.group(1).strip() not in ("aucune", "geste du PO"):
+            ajouter(_cle(cle), [_cle(x) for x in m.group(1).split(",")])
+    for a in ajouts:
+        for x in a.get("depend", "").split(","):
+            x = x.strip()
+            # « C9.6 » ou « foyer#123 » : tenu par l'ordre des lots, ou hors dépôt.
+            if x and not re.match(r"C\d+\.|foyer#", x):
+                ajouter(a["id"], [_cle(x)])
+
+    blocs = _blocs()
+    for n in meta:
+        if meta[n]["lot"] != "1":
+            continue
+        b = blocs.get(str(n))
+        if b is None:
+            alertes.append(f"{n} : au lot 1, sans bloc A à E")
+            continue
+        meta[n]["bloc"] = b
+        if n in AVANT_TOUT or b == "A":
+            continue
+        for d in meta:
+            bd = blocs.get(str(d))
+            if meta[d]["lot"] != "1" or d == n:
+                continue
+            avant = bd == "A" or d in AVANT_TOUT
+            if n != "RET-01":
+                avant = avant or d == "RET-01" or (b == "E" and bd != "E")
+            if avant:
+                deps[n].add(d)
+
+    for n, amont in deps.items():
+        for d in amont:
+            if int(meta[d]["lot"]) > int(meta[n]["lot"]):
+                alertes.append(f"CONTRADICTION : {n} (lot {meta[n]['lot']}) attend "
+                               f"{d} (lot {meta[d]['lot']})")
+
+    calculer.deps, calculer.exclus = deps, exclus
+    creneaux = {}
+    for lot, *_ in W.LOTS:
+        restant = {n for n in meta if meta[n]["lot"] == lot}
+        faits, k = {n for n in meta if int(meta[n]["lot"]) < int(lot)}, 0
+        lev = levier(meta)
+        ordre = {c: i for i, c in enumerate(
+            ["relecture"] + [c for l in W.LOTS for c in l[2]])}
+        while restant:
+            k += 1
+            prets = sorted((n for n in restant if deps[n] <= faits),
+                           key=lambda n: (-lev[n], ordre[meta[n]["cap"]],
+                                          -meta[n]["tours"], str(n)))
+            if not prets:
+                alertes.append(f"CYCLE au lot {lot} : "
+                               + ", ".join(sorted(map(str, restant))))
+                break
+            pris, vus = [], set()
+            # Le lot 6 avance à côté des autres : un seul de front.
+            for n in prets:
+                d = domaine(n, meta)
+                if d not in vus and len(pris) < (1 if lot == "6" else LARGEUR):
+                    vus.add(d)
+                    pris.append(n)
+            for n in pris:
+                creneaux[n] = (int(lot), k)
+            restant -= set(pris)
+            faits |= set(pris)
+    return creneaux, meta, alertes
+
+
+calculer.deps, calculer.exclus = {}, {}
+
+
+def domaine(n, meta):
+    cle, m = str(n), meta[n]
+    if m.get("bloc"):
+        return DOMAINES_BLOC[m["bloc"]]
+    if cle in DOMAINES_PAQUET:
+        return DOMAINES_PAQUET[cle]
+    if cle.startswith("UX-"):
+        return "front/composants"
+    if cle.startswith(("REL-", "REC-")):
+        return "pilotage" if m["lot"] in "07" else "decision"
+    return DOMAINES_EPOPEE[m["epopee"]]
+
+
+def levier(meta):
+    """Combien de paquets chacun débloque, transitivement."""
+    aval = {}
+    for n, amont in calculer.deps.items():
+        for d in amont:
+            aval.setdefault(d, set()).add(n)
+    res = {}
+    for n in meta:
+        vus, pile = set(), list(aval.get(n, ()))
+        while pile:
+            x = pile.pop()
+            if x not in vus:
+                vus.add(x)
+                pile += aval.get(x, ())
+        res[n] = len(vus - {n})
+    return res
 
 
 NON_SIGNE = [
-    "signature_humaine:",
-    "  date: null",
-    "  nom: null",
-    "  role: null",
+    "signature_humaine:", "  date: null", "  nom: null", "  role: null",
     "  etat: NON SIGNÉ — en attente de validation du superviseur",
 ]
 
 
 def signature_existante():
-    """Relit le bloc `signature_humaine` du livrable déjà écrit.
-
-    Même raison que pour `backlog-structure.py` : la signature est le seul
-    élément que le script n'a pas produit. L'écraser à chaque génération
-    obligerait le superviseur à re-valider un plan qu'il a déjà validé.
-    """
+    """Le bloc de signature du livrable déjà écrit : le script ne signe jamais."""
     try:
-        with open(SORTIE, encoding="utf-8") as f:
-            lignes = f.read().split("\n")
+        lignes = W.lire(SORTIE).split("\n")
     except OSError:
-        return NON_SIGNE
-    if not lignes or lignes[0].strip() != "---":
         return NON_SIGNE
     bloc, dedans = [], False
     for ligne in lignes[1:]:
@@ -220,248 +312,55 @@ def signature_existante():
             bloc.append(ligne)
         elif dedans:
             break
-    return bloc if bloc else NON_SIGNE
+    return bloc or NON_SIGNE
 
 
-# ── Domaines d'écriture — la vraie contrainte du parallélisme ─────────────
-#
-# Deux agents qui écrivent dans le même domaine entrent en conflit de fusion.
-# Le parallélisme utile n'est donc pas « combien d'agents » mais « combien de
-# domaines disjoints ». Dérivé de l'épopée, avec les exceptions qui comptent.
-DOMAINES_EPOPEE = {
-    "E1": "back/copropriete", "E2": "back/comptabilite",
-    "E3": "back/communaute", "E4": "back/plateforme",
-    "T1": "front/composants", "T2": "front/mobile-a11y",
-    "T3": "harnais", "T4": "docs-vivante", "T5": "iac", "T6": "front/composants",
-}
-# Exceptions : ce que l'épopée ne dit pas bien.
-DOMAINES_ISSUE = {
-    841: "front/composants", 868: "front/composants", 842: "front/composants",
-    798: "front/composants", 867: "front/composants", 871: "front/mobile-a11y",
-    781: "back/communaute", 427: "harnais", 432: "iac",
-    873: "harnais", 874: "harnais", 876: "harnais",
-    854: "docs-vivante", 595: "docs-vivante", 425: "meta", 429: "meta",
-    556: "meta",
-}
-
-# ── L'hôte, mesuré le 2026-09-12 sur `ecosolva` ──────────────────────────
-#
-# `[mesuré]`, pas supposé. À refaire sur toute machine qui orchestrerait.
-HOTE = {
-    "nom": "ecosolva",
-    "cpu": 4,
-    "charge_1min": 1.97,          # /proc/loadavg — déjà consommée
-    "ram_go": 14,
-    "ram_dispo_go": 10,
-    "disque_libre_go": 16,
-    "cout_worktree_mo": 600,      # mesuré sur le worktree kg-661
-    "conteneurs": 31,
-    "projets_heberges": 10,
-    "target_rust": "volume docker PARTAGÉ (rustbuild-target-koprogo)",
-}
-
-# Claude Code plafonne les agents concurrents à min(16, CPU - 2).
-CONCURRENCE_HOTE = min(16, HOTE["cpu"] - 2)
+def mesures():
+    """Coût et durée médians d'un passage d'agent, par taille estimée."""
+    par = {}
+    with open(TELEMETRIE, encoding="utf-8") as f:
+        for ligne in filter(str.strip, f):
+            d = json.loads(ligne)
+            if isinstance(d.get("cout_usd"), (int, float)):
+                par.setdefault(d["taille_estimee"], []).append(
+                    (d["cout_usd"], d["duree_agent_ms"] / 60000))
+    return {t: (len(v), statistics.median(c for c, _ in v),
+                statistics.median(m for _, m in v)) for t, v in par.items()}
 
 
-def domaine(num, meta):
-    return DOMAINES_ISSUE.get(num, DOMAINES_EPOPEE.get(meta[num]["epopee"],
-                                                       "divers"))
-
-
-def levier(meta):
-    """Combien de chantiers chaque issue débloque, transitivement.
-
-    En régime séquentiel, l'ordre suit le rang : c'est la priorité métier.
-    En régime parallèle, ce qui minimise le temps total est de sortir d'abord
-    ce qui **tient une file** — sinon dix agents attendent qu'un seul finisse.
-    Le levier ordonne donc À L'INTÉRIEUR d'un rang, jamais contre lui.
-    """
-    aval = {}
-    for n, (ds, _) in DEPS.items():
-        for d in ds:
-            aval.setdefault(d, set()).add(n)
-
-    memo = {}
-
-    def compte(n, vus):
-        if n in memo:
-            return memo[n]
-        if n in vus:
-            return set()
-        vus = vus | {n}
-        acc = set()
-        for x in aval.get(n, ()):
-            acc.add(x)
-            acc |= compte(x, vus)
-        memo[n] = acc
-        return acc
-
-    return {n: len(compte(n, set())) for n in meta}
-
-
-def orchestrer_multiagent(passe_logique, meta):
-    """Le plan d'orchestration multiagent.
-
-    Le *répondre-de* ne se joue plus sur le nombre d'agents tenus de front,
-    mais sur la **revue de promotion de branche**, instruite par les gates et
-    la vitrine. Le plafond de supervision cesse donc de brider l'éventail.
-
-    Ce qui le bride encore, et qui est physique :
-
-    1. **Les dépendances** — une vague ne s'ouvre qu'une fois l'amont fusionné.
-    2. **Les conflits d'écriture** — deux agents dans le même domaine se
-       marchent dessus. Un agent par domaine et par créneau.
-    3. **La concurrence de l'hôte** — `min(16, CPU-2)`, mesurée.
-
-    Rend une liste de vagues ; chaque vague est une liste de créneaux ; chaque
-    créneau est une liste d'issues sans conflit entre elles.
-    """
-    vagues = {}
-    for num, p in passe_logique.items():
-        vagues.setdefault(p, []).append(num)
-
-    rang_de = {c: r for r, cs in RANGS.items() for c in cs}
-    poids_mos = {"Must": 0, "Should": 1, "Could": 2}
-    lev = levier(meta)
-    plan = []
-    for v in sorted(vagues):
-        restant = sorted(vagues[v],
-                         key=lambda n: (rang_de.get(meta[n]["cap"], 9),
-                                        -lev[n],
-                                        poids_mos.get(meta[n]["moscow"], 3),
-                                        -meta[n]["jours"], n))
-        creneaux = []
-        while restant:
-            pris, vus = [], set()
-            for n in list(restant):
-                d = domaine(n, meta)
-                if d in vus:
-                    continue
-                vus.add(d)
-                pris.append(n)
-                restant.remove(n)
-            creneaux.append(pris)
-        plan.append((v, creneaux))
-    return plan
-
-
-def charger_backlog():
-    spec = importlib.util.spec_from_file_location(
-        "bs", os.path.join(DEPOT, "scripts", "backlog-structure.py"))
-    mod = importlib.util.module_from_spec(spec)
-    argv = sys.argv
-    sys.argv = ["backlog-structure", "--noop"]
-    try:
-        spec.loader.exec_module(mod)
-    except SystemExit:
-        pass
-    finally:
-        sys.argv = argv
-    return mod
-
-
-def calculer(mod):
-    """Rend (passe_par_issue, meta_par_issue, alertes)."""
-    meta, alertes = {}, []
-    for cid, eid, titre, moscow, issues in mod.CAPACITES:
-        for num, taille in issues.items():
-            meta[num] = dict(cap=cid, epopee=eid, moscow=moscow,
-                             taille=taille, jours=mod.JOURS[taille],
-                             tours=mod.TOURS[taille])
-
-    inconnues = sorted(set(DEPS) - set(meta))
-    if inconnues:
-        alertes.append("Issues déclarées au graphe et absentes du backlog : "
-                       + ", ".join(f"#{n}" for n in inconnues))
-    sans_deps = sorted(set(meta) - set(DEPS))
-    if sans_deps:
-        alertes.append("Issues du backlog absentes du graphe (traitées sans "
-                       "dépendance) : " + ", ".join(f"#{n}" for n in sans_deps))
-
-    # Couches topologiques : la passe au plus tôt.
-    #
-    # AVEC UNE BARRIÈRE. Les issues de C7.3 sont la story habilitante : elles
-    # ne sont pas « une dépendance de plus », elles précèdent TOUT. L'encoder
-    # par 84 arêtes vers #874 serait exact et illisible ; on le pose comme une
-    # barrière explicite, qui est ce que la méthode décrit.
-    habilitantes = {n for n in meta if meta[n]["cap"] in RANGS.get(0, [])}
-
-    def couches(sous_ensemble, depart):
-        res, restant = {}, {n: list(DEPS.get(n, ([], ""))[0])
-                            for n in sous_ensemble}
-        p = depart - 1
-        while restant:
-            p += 1
-            pret = [n for n, d in restant.items()
-                    if all(x in res or x not in restant for x in d)]
-            if not pret:
-                alertes.append("CYCLE dans le graphe : " +
-                               ", ".join(f"#{n}" for n in sorted(restant)))
-                break
-            for n in pret:
-                res[n] = p
-                del restant[n]
-        return res
-
-    passe = couches(habilitantes, 1)
-    barriere = max(passe.values(), default=0)
-    passe.update(couches(set(meta) - habilitantes, barriere + 1))
-    return passe, meta, alertes
-
-
-def ordonnancer(passe_logique, meta):
-    """Le plan RÉEL : dépendances **et** plafond de supervision.
-
-    La couche topologique dit ce qui est *possible* ; elle place 39 chantiers
-    en passe 1, ce qu'aucun binôme ne tient. Cette fonction dit ce qui est
-    *supervisable* : à chaque passe on prend au plus `RATIO_SUPERVISION`
-    chantiers dont les dépendances sont closes, par ordre de rang puis de
-    MoSCoW. C'est ce plan-là qui se pilote.
-    """
-    rang_de = {c: r for r, cs in RANGS.items() for c in cs}
-    poids_mos = {"Must": 0, "Should": 1, "Could": 2}
-    restant = set(meta)
-    faites, plan, p = set(), [], 0
-    while restant:
-        p += 1
-        pret = sorted(
-            (n for n in restant
-             if all(d in faites or d not in meta
-                    for d in DEPS.get(n, ([], ""))[0])),
-            key=lambda n: (rang_de.get(meta[n]["cap"], 9),
-                           poids_mos.get(meta[n]["moscow"], 3),
-                           -meta[n]["jours"], n))
-        if not pret:
-            break
-        lot = pret[:RATIO_SUPERVISION]
-        plan.append((p, lot))
-        faites.update(lot)
-        restant.difference_update(lot)
-    return plan
-
-
-def barre(debut, fin, largeur):
-    return "".join("█" if debut <= i <= fin else "·"
-                   for i in range(1, largeur + 1))
+def nom(n):
+    return f"#{n}" if isinstance(n, int) else n
 
 
 def livrable(mod):
-    passe, meta, alertes = calculer(mod)
-    largeur = max(passe.values())
-
-    par_cap = {}
-    for num, p in passe.items():
-        par_cap.setdefault(meta[num]["cap"], []).append((p, num))
-
-    rang_de = {c: r for r, cs in RANGS.items() for c in cs}
-    caps = {c[0]: (c[2], c[3]) for c in mod.CAPACITES}
-
+    cren, meta, alertes = calculer(mod)
+    exclus, deps = calculer.exclus, calculer.deps
     o = []
     w = o.append
 
+    par_lot = {}
+    for n, (lot, k) in cren.items():
+        par_lot.setdefault(lot, {}).setdefault(k, []).append(n)
+    duree = {l: sum(max(meta[n]["tours"] for n in ns) for ns in ks.values())
+             for l, ks in par_lot.items()}
+    debut, t = {}, 0
+    for l in sorted(par_lot):
+        if l == 6:
+            continue
+        debut[l] = t
+        t += duree[l]
+    debut[6] = debut[1]
+    total = t
+    pos = {}
+    for l, ks in par_lot.items():
+        x = debut[l]
+        for k in sorted(ks):
+            for n in ks[k]:
+                pos[n] = (x, x + meta[n]["tours"])
+            x += max(meta[n]["tours"] for n in ks[k])
+
     w("---")
-    w("livrable: Gantt en passes d'agent (pilotage — persona chef de projet)")
+    w("livrable: Gantt en tours d'agent (pilotage — persona chef de projet)")
     w("projet: KoproGo")
     w("jalon: v0.1.0")
     w("genere_par: scripts/gantt-passes.py")
@@ -469,421 +368,179 @@ def livrable(mod):
         w(ligne)
     w("---")
     w("")
-    w("# Gantt de la v0.1.0 — en passes d'agent")
+    w("# Gantt de la v0.1.0 — en tours d'agent")
     w("")
-    w("*Généré par `scripts/gantt-passes.py` : ne pas éditer à la main, la")
-    w("prochaine génération écraserait la correction.*")
+    w("*Généré par `scripts/gantt-passes.py --ecrire` : ne pas éditer à la main.*")
     w("")
-    w("> **L'axe n'est pas un calendrier.** Une *passe d'agent* est un tour de")
-    w("> boucle supervisé : l'agent produit, le superviseur relit, le tour est")
-    w("> clos. Dater un plan qu'on ne tiendra pas produit un document que plus")
-    w("> personne ne lit au troisième glissement ; ordonner sans dater reste")
-    w("> vrai plus longtemps.")
+    tours = sum(m["tours"] for m in meta.values())
+    w(f"**{len(meta)} paquets à planifier, {tours} tours de travail, {total} tours de bout "
+      f"en bout** à {LARGEUR} chantiers de front.")
     w("")
-
-    # ── Méthode ──
-    w("## Ce que le diagramme dit, et ce qu'il ne dit pas")
+    w("Un *tour* est une boucle supervisée : l'agent produit, l'humain relit. Ce n'est "
+      "**pas un calendrier**, et aucune date n'en découle. Le contenu des lots est au "
+      "[WBS](WBS_v0_1_0.md).")
     w("")
-    w("Il **ordonne**, il ne **prédit** pas. Les dépendances sont déclarées")
-    w("dans `scripts/gantt-passes.py`, chacune avec sa raison écrite, à partir")
-    w("de ce que la story de l'issue dit d'elle-même — jamais déduites du")
-    w("code. Une dépendance oubliée ici devient un parallélisme optimiste dans")
-    w("le résultat : le graphe est une **hypothèse falsifiable**, à corriger")
-    w("dès qu'une passe réelle la contredit.")
+    w("## Le diagramme")
     w("")
-    w(f"Le plafond de parallélisme retenu est **{RATIO_SUPERVISION} chantiers")
-    w("de front** par binôme — le `ratio_supervision` de l'abaque. Ce n'est pas")
-    w("une variable budgétaire mais le plafond du *répondre-de* : au-delà, on")
-    w("ne peut plus répondre de ce qui est produit. C'est un **prior**")
-    w("`[caler]`, à remplacer par du mesuré dès qu'on aura tourné quelques")
-    w("passes réelles.")
-    w("")
-
-    # ── Le Gantt logique ──
-    w("## Le diagramme — ce qui est *possible*")
-    w("")
-    w(f"Colonnes : couches 1 à {largeur}. `█` = la capacité est ouvrable,")
-    w("`·` = elle attend.")
+    pas = max(1, -(-total // 72))
+    larg = -(-total // pas)
+    w(f"Une colonne vaut {pas} tours. `█` : des paquets de cette ligne sont en cours.")
     w("")
     w("```text")
-    entete = "".join(str(i % 10) for i in range(1, largeur + 1))
-    w(f"{'capacité':9} {'rang':>4} {'moscow':7} {entete}")
-    w(f"{'-'*9} {'-'*4} {'-'*7} {'-'*largeur}")
-    for cid in sorted(par_cap, key=lambda c: (rang_de.get(c, 9),
-                                              min(p for p, _ in par_cap[c]),
-                                              c)):
-        ps = [p for p, _ in par_cap[cid]]
-        w(f"{cid:9} {rang_de.get(cid,'—'):>4} "
-          f"{caps[cid][1]:7} {barre(min(ps), max(ps), largeur)}")
+
+    def barre(ns):
+        cases = ["·"] * larg
+        for n in ns:
+            a, b = pos[n]
+            for i in range(a // pas, max(a // pas + 1, -(-b // pas))):
+                if i < larg:
+                    cases[i] = "█"
+        return "".join(cases)
+
+    titres = {int(l[0]): l[1] for l in W.LOTS}
+    for l in sorted(par_lot):
+        ns = [n for ks in par_lot[l].values() for n in ks]
+        w(f"LOT {l}  {titres[l]}")
+        for c in ["relecture"] + W.LOTS[l][2]:
+            siens = [n for n in ns if meta[n]["cap"] == c]
+            if siens:
+                w(f"  {c:<10}{len(siens):>3}  {barre(siens)}")
     w("```")
     w("")
-
-    # ── Points de concours et de divergence ──
-    w("## Points de concours et de divergence")
+    w("## Lot par lot")
     w("")
-    bloquants = {}
-    for n, (ds, _) in DEPS.items():
-        for d in ds:
-            bloquants.setdefault(d, []).append(n)
-    majeurs = sorted(bloquants.items(), key=lambda kv: -len(kv[1]))[:6]
-    w("**Divergence** — ce qui débloque le plus de chantiers en aval. Ce sont")
-    w("les issues à ne pas laisser traîner : chacune tient une file.")
+    w("| Lot | Paquets | Tours de travail | Durée en tours | Créneaux | Domaine le plus chargé |")
+    w("|---|---:|---:|---:|---:|---|")
+    for l in sorted(par_lot):
+        ns = [n for ks in par_lot[l].values() for n in ks]
+        dom = {}
+        for n in ns:
+            dom[domaine(n, meta)] = dom.get(domaine(n, meta), 0) + meta[n]["tours"]
+        d = max(dom, key=lambda x: (dom[x], x))
+        w(f"| **{l}** {titres[l]} | {len(ns)} | {sum(meta[n]['tours'] for n in ns)} "
+          f"| {duree[l]}{' *(en parallèle)*' if l == 6 else ''} | {len(par_lot[l])} "
+          f"| `{d}`, {dom[d]} tours |")
     w("")
-    w("| Issue | Capacité | Couche | Chantiers débloqués |")
-    w("|---|---|---:|---:|")
-    for num, avals in majeurs:
-        if num not in meta:
-            continue
-        w(f"| `#{num}` | {meta[num]['cap']} | {passe.get(num,'?')} "
-          f"| **{len(avals)}** |")
-    w("")
-    concours = {n: ds for n, (ds, _) in DEPS.items() if len(ds) > 1}
-    w("**Concours** — ce qui attend plusieurs chemins. Ce sont les points où")
-    w("un retard sur *n'importe laquelle* des amont décale l'aval.")
-    w("")
-    w("| Issue | Attend |")
-    w("|---|---|")
-    for n, ds in sorted(concours.items(), key=lambda kv: -len(kv[1]))[:6]:
-        w(f"| `#{n}` | " + ", ".join(f"`#{d}`" for d in ds) + " |")
-    w("")
-
-    # ── Ce que la largeur révèle ──
-    larges = [(p, len([n for n, q in passe.items() if q == p]))
-              for p in range(1, largeur + 1)]
-    saturees = [(p, l) for p, l in larges if l > RATIO_SUPERVISION]
-    w("## Ce que la largeur révèle")
-    w("")
-    if saturees:
-        w(f"**{len(saturees)} des {largeur} couches dépassent le plafond de "
-          f"{RATIO_SUPERVISION}** : "
-          + ", ".join(f"L{p} ({l} chantiers)" for p, l in saturees) + ".")
+    goulots = [l for l in sorted(par_lot) if l not in (0, 6, 7) and duree[l] * 0.6 < max(
+        sum(meta[n]["tours"] for ks in par_lot[l].values() for n in ks
+            if domaine(n, meta) == d)
+        for d in {domaine(n, meta) for ks in par_lot[l].values() for n in ks})]
+    if goulots:
+        w(f"**Ce qui fixe la durée.** Aux lots {', '.join(map(str, goulots))}, un seul "
+          "domaine d'écriture occupe l'essentiel du temps : ajouter des agents n'y "
+          "raccourcit rien, sauf à découper ce domaine.")
         w("")
-        w("C'est le résultat le plus utile du diagramme, et il est")
-        w("contre-intuitif : **les dépendances ne sont pas le goulot.** Les")
-        w(f"chaînes sont courtes — {largeur} couches seulement — et l'essentiel")
-        w("du travail est parallélisable. Ce qui borne la release n'est donc")
-        w("pas l'ordre des choses, c'est la capacité à *répondre de* ce qui est")
-        w("produit.")
-        w("")
-        w("Deux issues, et une seule est bonne :")
-        w("")
-        w("- **Étaler** — le plan sous contrainte ci-dessous. C'est le défaut,")
-        w("  et il est honnête.")
-        w("- **Ajouter un pair** — coût en marche d'escalier, pas en pente.")
-        w("  C'est ce que l'abaque appelle un investissement wall-clock dans la")
-        w("  transmissibilité, pas un surcoût à raboter.")
-        w("")
-        w("Ce qu'il ne faut **pas** faire est réduire le binôme à une personne")
-        w("seule pour tenir la largeur : on gagne du wall-clock et on rachète")
-        w("du *bus factor* 1.")
-    else:
-        w(f"Aucune couche ne dépasse le plafond de {RATIO_SUPERVISION}.")
+    lev = levier(meta)
+    w("## Ce qui tient une file")
     w("")
-
-    # ── Le plan multiagent ──
-    plan_seq = ordonnancer(passe, meta)
-    orch = orchestrer_multiagent(passe, meta)
-    n_creneaux = sum(len(cs) for _, cs in orch)
-    pic_dom = max((len(c) for _, cs in orch for c in cs), default=0)
-
-    w("## Le plan d'orchestration — multiagent, parallélisme maximal")
+    w("Les paquets qui en débloquent le plus dans leur graphe, barrières du lot 1 comprises.")
     w("")
-    w("**Amendement du 2026-09-12.** Le `ratio_supervision` ne bride plus")
-    w("l'éventail : le *répondre-de* est porté par la **revue de promotion de")
-    w("branche**, instruite par les gates et la vitrine. On ne supervise plus")
-    w("des agents en direct, on relit une preuve attachée à une branche.")
-    w("")
-    w("Ce qui bride encore, et qui est **physique** :")
-    w("")
-    w("0. **La story habilitante** — `C7.3` est une **barrière**, pas une")
-    w("   dépendance parmi d'autres. Tant qu'elle n'est pas close, le fan-out")
-    w("   n'a ni preuve à produire ni mécanisme prouvé. La Méthode Foyer :")
-    w("   « elle bloque le reste du backlog tant qu'elle n'est pas fermée ».")
-    w("1. **Les dépendances** — une vague ne s'ouvre qu'une fois l'amont")
-    w("   fusionné.")
-    w("2. **Les conflits d'écriture** — deux agents dans le même domaine se")
-    w("   marchent dessus. Un agent par domaine et par créneau, chacun dans")
-    w("   son *worktree*.")
-    w(f"3. **La concurrence de l'hôte** — `min(16, CPU-2)` = "
-      f"**{CONCURRENCE_HOTE}** sur cette machine. Mesurée, pas supposée.")
-    w("")
-    w(f"Résultat : **{len(orch)} vagues**, **{n_creneaux} créneaux**, largeur")
-    w(f"maximale **{pic_dom} agents simultanés** — contre {len(plan_seq)}")
-    w("passes en séquentiel supervisé.")
-    w("")
-    w("> ⚠️ **Le goulot n'est plus le plan, c'est l'hôte.** La largeur")
-    w(f"> demandée est {pic_dom} ; la machine en tient {CONCURRENCE_HOTE}. Un")
-    w("> créneau large s'exécutera donc en plusieurs vagues réelles, ou")
-    w("> ailleurs — agents distants, ou hôte plus gros. C'est le premier")
-    w("> chiffre à caler avant de lancer l'expérimentation.")
-    w("")
-    hab_caps = RANGS.get(0, [])
-    for v, creneaux in orch:
-        dedans = [n for c in creneaux for n in c]
-        est_hab = all(meta[n]["cap"] in hab_caps for n in dedans)
-        titre = (f"### Vague {v} — **habilitation**" if est_hab
-                 else f"### Vague {v}")
-        w(titre)
-        w("")
-        if est_hab:
-            w("> **Exécutée en session, pas par le fan-out.** Les habilitantes")
-            w("> sont toutes dans le domaine `harnais` : le fan-out les")
-            w("> sérialiserait sans gain. Et c'est un œuf et une poule — la")
-            w("> valeur du fan-out est que les gates et la vitrine instruisent")
-            w("> la revue, et ce sont précisément eux qu'on construit ici.")
-            w("")
-        w("| Créneau | Agents | Domaines |")
-        w("|---|---|---|")
-        for k, lot in enumerate(creneaux, 1):
-            doms = ", ".join(f"`{domaine(n, meta)}`" for n in lot)
-            ags = ", ".join(f"#{n}" for n in lot)
-            w(f"| V{v}.{k} | {len(lot)} — {ags} | {doms} |")
-        w("")
-
-    # ── Parallélisme maximal par rapport à l'hôte ──
-    coeurs_libres = HOTE["cpu"] - HOTE["charge_1min"]
-    par_disque = int(HOTE["disque_libre_go"] * 1024 / HOTE["cout_worktree_mo"])
-    cpu_pour_pic = pic_dom + 2
-    creneaux_reels = -(-len(meta) // max(CONCURRENCE_HOTE, 1))
-
-    w("## Parallélisme maximal — par rapport à l'hôte")
-    w("")
-    w(f"Mesuré le 2026-09-12 sur `{HOTE['nom']}`. Ce ne sont pas des ordres de")
-    w("grandeur : ce sont les chiffres de la machine qui orchestrerait.")
-    w("")
-    w("| Ressource | Mesure | Agents qu'elle permet |")
+    w("| Paquet | Lot | Débloque |")
     w("|---|---|---:|")
-    w(f"| CPU | {HOTE['cpu']} cœurs, charge {HOTE['charge_1min']} "
-      f"(~{coeurs_libres:.1f} libres) | **{CONCURRENCE_HOTE}** |")
-    w(f"| RAM | {HOTE['ram_dispo_go']} Go disponibles sur "
-      f"{HOTE['ram_go']} | confortable |")
-    w(f"| Disque | {HOTE['disque_libre_go']} Go libres, "
-      f"{HOTE['cout_worktree_mo']} Mo par worktree | ~{par_disque} |")
-    w(f"| Build Rust | {HOTE['target_rust']} | **1 à la fois** |")
+    for n in sorted(meta, key=lambda n: (-lev[n], str(n)))[:10]:
+        w(f"| {nom(n)} | {meta[n]['lot']} | {lev[n]} |")
     w("")
-    w("**Le plafond est le CPU, et il vaut "
-      f"{CONCURRENCE_HOTE}** : Claude Code borne les agents concurrents à")
-    w(f"`min(16, CPU − 2)`, soit `min(16, {HOTE['cpu']} − 2)`. Le disque en")
-    w(f"permettrait ~{par_disque}, la RAM aussi — ils ne servent à rien.")
+    w("## Les barrières")
     w("")
-    w("Deux aggravations que la formule ne voit pas :")
+    w("1. **Entre les lots** : un lot s'ouvre quand le précédent a sa sortie. Le lot 6 fait "
+      "exception, il avance à côté dès la fin du lot 0.")
+    w("2. **Dans le lot 1** : EXP-01 et le bloc A, puis **RET-01**, puis B, C et D de front, "
+      "puis E. RET-01 livre la commande unique : sans elle, aucun vert ne prouve rien.")
+    w("3. **Dans le lot 3** : filet, mandat, accès, `acp_id`, puis RLS.")
+    w("4. **Par domaine** : deux paquets du même domaine ne sont jamais de front.")
     w("")
-    w(f"- **L'hôte n'est pas dédié.** Il porte {HOTE['conteneurs']} conteneurs")
-    w(f"  pour {HOTE['projets_heberges']} projets, dont la démo KoproGo. La")
-    w(f"  charge est déjà à {HOTE['charge_1min']} sur {HOTE['cpu']} cœurs :")
-    w("  la moitié de la machine est prise avant qu'un seul agent démarre.")
-    w("- **Le `target` Rust est un volume Docker partagé.** Deux agents qui")
-    w("  compilent en même temps se bloquent sur le verrou de `cargo`, quel")
-    w("  que soit le nombre de worktrees. Le parallélisme backend est donc")
-    w("  **de 1** tant que chaque agent n'a pas son propre `target`.")
+    w("## Les créneaux")
     w("")
-    w("### Le verdict, et il est inconfortable")
-    w("")
-    w(f"Le plan demande une largeur de **{pic_dom}**. L'hôte en tient")
-    w(f"**{CONCURRENCE_HOTE}**. L'expérimentation s'exécuterait donc à **un")
-    w(f"cinquième** de la largeur pour laquelle elle est conçue :")
-    w(f"~{creneaux_reels} créneaux réels au lieu de {n_creneaux}.")
-    w("")
-    w(f"À {CONCURRENCE_HOTE} de front, le parallélisme n'apporte presque rien :")
-    w(f"le gain vient alors de la **suppression de l'attente humaine entre")
-    w("passes**, pas du parallélisme lui-même. C'est un vrai gain — mais ce")
-    w("n'est pas l'expérience qu'on voulait mener.")
-    w("")
-    w("**Pour tenir la largeur demandée**, trois voies, par coût croissant :")
-    w("")
-    w("| Voie | Ce qu'il faut | Ce que ça coûte |")
-    w("|---|---|---|")
-    w(f"| Hôte plus gros | ≥ {cpu_pour_pic} cœurs (`min(16, n−2) ≥ "
-      f"{pic_dom}`) | une machine |")
-    w("| Agents distants | orchestration en nuage | facturation à l'usage |")
-    w("| Fan-out en CI | un job par story | temps de CI, pas de worktree |")
-    w("")
-    w("La troisième est **retenue et implémentée** :")
-    w("`.github/workflows/fanout-stories.yml`. Elle ne demande pas de machine,")
-    w("isole naturellement les `target` Rust, et produit déjà les artefacts —")
-    w("gates et vitrine — que la revue de promotion attend. Le parallélisme y")
-    w("est borné par les *runners*, pas par cet hôte.")
-    w("")
-    w("### Ce que le fan-out coûte, et c'est un choix")
-    w("")
-    w("Deux voies d'authentification, et **aucune ne donne du parallélisme")
-    w("gratuit** :")
-    w("")
-    w("| Voie | Facturation | Ce qui borne |")
-    w("|---|---|---|")
-    w("| `CLAUDE_CODE_OAUTH_TOKEN` *(défaut)* | l'abonnement | les limites de débit, **partagées avec les sessions interactives** |")
-    w("| `ANTHROPIC_API_KEY` | à l'usage | le budget |")
-    w("")
-    w("Ordre de grandeur pour les 84 stories, reprises comprises — hypothèses")
-    w("visibles : ~5 M tokens d'entrée par story dont ~90 % en lecture de")
-    w("cache, ~80 k en sortie. **À caler sur la première vague réelle.**")
-    w("")
-    w("| Modèle | par story | 84 stories | avec reprises (×1,5) |")
-    w("|---|---:|---:|---:|")
-    w("| Haiku 4.5 | ~1,4 $ | ~115 $ | **~170 $** |")
-    w("| Sonnet 5 | ~2,7 $ | ~227 $ | **~340 $** |")
-    w("| Opus 5 | ~6,8 $ | ~567 $ | **~850 $** |")
-    w("")
-    w("Le jeton d'abonnement évite la facture mais pas la contrainte : un")
-    w("fan-out large consomme les limites de débit et **ralentit le travail")
-    w("humain en cours**. Le défaut de `max_parallel` est donc **2**, à monter")
-    w("une fois la première vague mesurée — pas avant.")
-    w("")
-
-    # ── Le protocole de promotion ──
-    w("## Le protocole — une branche, une preuve, une revue")
-    w("")
-    w("Chaque agent travaille dans un **worktree isolé** et livre une branche")
-    w("`story/<issue>`. La promotion vers `feature/dev` est le gate, et elle")
-    w("exige **trois preuves attachées à la branche** :")
-    w("")
-    w("| Preuve | Gate | Bloquant |")
-    w("|---|---|---|")
-    w("| Correctness | `e2e` sur la pile de recette | oui |")
-    w("| Les quatre classes | `unit` + `integration` + `bdd` | oui |")
-    w("| Valeur | **vitrine** — parcours filmé | non bloquant, **non facultatif** |")
-    w("")
-    w("Le parcours Foyer est explicite : la doc vivante est « une preuve, pas")
-    w("un verrou » — mais une story full-stack sans sa preuve de valeur **n'est")
-    w("pas terminée**. C'est elle qui rend la revue de promotion possible sans")
-    w("relire le diff ligne à ligne : le relecteur regarde le film et les")
-    w("gates, pas le code.")
-    w("")
-
-    # ── La précondition ──
-    w("## ⚠️ La précondition — le filet avant le saut")
-    w("")
-    w("**Le mécanisme choisi pour porter le répondre-de n'est pas")
-    w("opérationnel.** Au 2026-09-12 :")
-    w("")
-    w("| Gate | État | Cause |")
-    w("|---|---|---|")
-    w("| `e2e` | 🔴 | vise la démo via Traefik — #872 |")
-    w("| `doc-vivante` (vitrine) | 🔴 | `make docs-with-videos` — #872 |")
-    w("")
-    w("Lancer 84 chantiers en parallèle avant que la preuve existe reviendrait")
-    w("à produire 84 branches que **rien ne permet de relire**. Le parallélisme")
-    w("n'est pas risqué en soi : il l'est quand son filet n'est pas tendu.")
-    w("")
-    w("**V1 n'est donc pas une formalité, c'est ce qui rend le reste**")
-    w("**légitime.** L'ADR 0050 — décaler les ports, pile de recette jetable —")
-    w("est la condition d'existence de l'expérimentation, pas sa première")
-    w("étape parmi d'autres.")
-    w("")
-
-    # ── Coût ──
-    tot_j = sum(meta[n]["jours"] for n in meta)
-    tot_t = sum(meta[n]["tours"] for n in meta)
-    w("## Coût")
-    w("")
-    w("| Axe | Valeur | Ce que ça mesure |")
-    w("|---|---:|---|")
-    w(f"| Issues | {len(meta)} | le périmètre, intégral (ADR 0049) |")
-    w(f"| Passes séquentielles | {len(plan_seq)} | régime supervisé, 3 de front |")
-    w(f"| Créneaux multiagent | {n_creneaux} | régime parallèle, revue à la promotion |")
-    w(f"| Jours | {tot_j:.2f} | wall-clock **superviseur** |")
-    w(f"| Tours | {tot_t} | coût **tokens** |")
-    w("")
-    w("L'abaque est formelle sur la lecture de ces deux dernières lignes : le")
-    w("**poste dominant est le superviseur, pas le modèle**. Optimiser les")
-    w("tokens ne déplace presque rien. Ce sont donc les jours qu'il faut")
-    w("regarder, et le seul levier qui les réduise sans rien racheter est de")
-    w("retirer du périmètre — ce que l'ADR 0049 a explicitement refusé de")
-    w("faire.")
-    w("")
-    w("**Ces chiffres sont des bornes hautes de première passe.** Le CSI doit")
-    w("les resserrer story après story sur le réel observé. Les publier non")
-    w("resserrés est le seul moyen d'avoir un point de départ falsifiable ;")
-    w("les publier comme un engagement serait une faute.")
-    w("")
-
-    # ── Cadre de delivery ──
-    pic = max(l for _, l in larges)
-    w("## Cadre de delivery")
-    w("")
-    w(f"Largeur maximale *possible* : **{pic} chantiers simultanés**. Largeur")
-    w(f"*retenue* : **{RATIO_SUPERVISION}**.")
-    w("")
-    if RATIO_SUPERVISION <= 9:
-        w("Cela tient dans **une seule équipe** : Scrum suffit, et Nexus serait")
-        w("une cérémonie sans objet. Le passage à Nexus se justifierait à")
-        w("partir de trois équipes sur le produit.")
+    for l in sorted(par_lot):
+        w(f"### Lot {l} — {titres[l]}")
         w("")
-        w("Le rescaling du barreau (Scrum → Nexus → SAFe) est un **point")
-        w("irréversible** que la persona chef de projet porte en ADR, validé")
-        w("par l'humain. Rien ne l'appelle aujourd'hui : ce qui manque n'est")
-        w("pas de la coordination inter-équipes, c'est de la capacité de")
-        w("supervision dans une seule.")
-    else:
-        w("La largeur retenue appelle un examen du barreau (Scrum → Nexus).")
-        w("C'est un point irréversible : ADR, validation humaine.")
+        w("| Créneau | Paquets | Domaines | Tours |")
+        w("|---|---|---|---:|")
+        for k in sorted(par_lot[l]):
+            ns = par_lot[l][k]
+            w(f"| {l}.{k} | {', '.join(map(nom, ns))} | "
+              f"{', '.join(domaine(n, meta) for n in ns)} | "
+              f"{max(meta[n]['tours'] for n in ns)} |")
+        w("")
+    w("## Ce que coûte un passage d'agent")
     w("")
-
-    # ── Ce qui n'est pas dans le Gantt ──
-    w("## Ce que le Gantt ne couvre pas")
+    m = mesures()
+    w(f"Médianes sur {sum(v[0] for v in m.values())} passages réels du fan-out "
+      "(`docs/telemetrie/passes.jsonl`, septembre 2026) :")
     w("")
-    w("- **La qualité des stories.** 84/84 « Agent IA Ready » est un contrôle")
-    w("  de forme. Le plan ordonne ce qui est écrit, pas ce qui est bon.")
-    w("- **Les deux gates humains** du rang 8 — revue signée puis tag — qui")
-    w("  sont hors périmètre agent par construction.")
-    w("- **Le réordonnancement.** Le Gantt se réévalue à chaque jalon, à mesure")
-    w("  que le parallélisme réel se découvre. Celui-ci est la première passe")
-    w("  du plan, pas le plan définitif.")
+    w("| Taille | Passages | Coût | Durée |")
+    w("|---|---:|---:|---:|")
+    for t in "SML":
+        if t in m:
+            w(f"| {t} | {m[t][0]} | {m[t][1]:.2f} $ | {m[t][2]:.0f} min |")
     w("")
-
+    if all(t in m for t in "SML"):
+        c = sum(m[x["taille"]][1] for x in meta.values())
+        w(f"À **un seul passage par paquet**, le plan coûterait environ **{c:.0f} $** de "
+          "modèle. C'est un plancher : ni reprise, ni gardien, ni pentester n'y sont, et "
+          "les modèles et leurs prix ont pu changer. Les passages ratés sont comptés.")
+        w("")
+    w("## Où l'exécuter")
+    w("")
+    w("La machine actuelle a 2 cœurs et 3,7 Go de mémoire (relevé du 2026-12-23) : pas "
+      f"assez pour compiler et tester {LARGEUR} chantiers de front. Le plan suppose "
+      "donc **GitHub Actions réactivé** (EXP-01) ou des agents distants.")
+    w("")
+    w("Le fan-out (`fanout-stories.yml`) lit ce plan, mais **seulement les issues**. "
+      f"{sum(isinstance(n, str) for n in meta)} paquets n'ont pas d'issue et "
+      "se mènent en session. Il ne vérifie pas non plus qu'ils sont faits avant de lancer "
+      "la suite : lancer un créneau à la fois, dans l'ordre.")
+    w("")
+    w("## Ce qui n'est pas planifié")
+    w("")
+    for raison in ("à fermer ?", "chapeau", "longue portée"):
+        ns = sorted(n for n, r in exclus.items() if r == raison)
+        suite = {"à fermer ?": "le PO ferme sur preuve, sinon elles reviennent au plan",
+                 "chapeau": "comptées dans leurs filles",
+                 "longue portée": "après le tag (A1)"}[raison]
+        w(f"- **{raison}** ({len(ns)}) : {suite}. {', '.join(map(nom, ns))}.")
+    w("")
+    w("## Cadre de travail")
+    w("")
+    w(f"À {LARGEUR} de front, **une seule équipe suffit** : Scrum, pas Nexus. La largeur "
+      "est à confirmer par le PO : son amendement du 2026-09-12 ne la plafonnait plus, les "
+      "règles d'agents de fin octobre la ramènent à trois ou quatre.")
+    w("")
     if alertes:
         w("## Alertes du générateur")
         w("")
         for a in alertes:
             w(f"- {a}")
         w("")
-
     w("---")
     w("")
-    w("*Dérivé du Manifeste Maury (CC BY-SA 4.0). Persona `chef-de-projet` de")
-    w("la Méthode Foyer. Chiffrage : `skills/abaque-cout-capacite.md`.*")
-    w("")
-    return "\n".join(o)
+    w("*Dérivé du Manifeste Maury (CC BY-SA 4.0). Persona `chef-de-projet` de Foyer.*")
+    return "\n".join(o) + "\n"
 
 
 def main():
     mod = charger_backlog()
     if "--creneaux-json" in sys.argv:
-        passe, meta, _ = calculer(mod)
-        orch = orchestrer_multiagent(passe, meta)
-        reste = [a for a in sys.argv[sys.argv.index("--creneaux-json") + 1:]
+        cren, meta, _ = calculer(mod)
+        reste = [int(a) for a in sys.argv[sys.argv.index("--creneaux-json") + 1:]
                  if not a.startswith("-")]
-        f_vague = int(reste[0]) if len(reste) > 0 else None
-        f_cren = int(reste[1]) if len(reste) > 1 else None
-        sortie = []
-        for v, creneaux in orch:
-            if f_vague is not None and v != f_vague:
-                continue
-            for k, lot in enumerate(creneaux, 1):
-                if f_cren is not None and k != f_cren:
-                    continue
-                for num in lot:
-                    sortie.append({
-                        "issue": num,
-                        "vague": v,
-                        "creneau": k,
-                        "cle": f"V{v}.{k}",
-                        "capacite": meta[num]["cap"],
-                        "domaine": domaine(num, meta),
-                        "taille": meta[num]["taille"],
-                        "branche": f"story/{num}",
-                    })
-        print(json.dumps(sortie, ensure_ascii=False))
+        print(json.dumps([
+            {"issue": n, "vague": l, "creneau": k, "cle": f"V{l}.{k}",
+             "capacite": meta[n]["cap"], "domaine": domaine(n, meta),
+             "taille": meta[n]["taille"], "branche": f"story/{n}"}
+            for n, (l, k) in sorted(cren.items(), key=lambda x: (x[1], str(x[0])))
+            if isinstance(n, int) and [l, k][:len(reste)] == reste[:2]],
+            ensure_ascii=False))
         return 0
     if "--verifier" in sys.argv:
-        passe, meta, alertes = calculer(mod)
+        cren, meta, alertes = calculer(mod)
         for a in alertes:
             print(a, file=sys.stderr)
-        print(f"Graphe cohérent : {len(passe)} issues, "
-              f"{max(passe.values())} passes.")
-        return 1 if any("CYCLE" in a for a in alertes) else 0
-    texte = livrable(mod)          # lit SORTIE (donc la signature) AVANT
-    if "--ecrire" in sys.argv:     # d'écrire quoi que ce soit
+        print(f"{len(cren)} paquets planifiés sur {len(meta)}, "
+              f"{len(set(cren.values()))} créneaux.")
+        return 1 if alertes or len(cren) != len(meta) else 0
+    texte = livrable(mod)
+    if "--ecrire" in sys.argv:
         with open(SORTIE, "w", encoding="utf-8") as f:
             f.write(texte)
         print(f"écrit : {SORTIE}", file=sys.stderr)

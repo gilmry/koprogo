@@ -166,7 +166,8 @@ Hexagonale, DDD, TDD et BDD en quatre classes, documentation vivante.
 
 **191,25 jours de supervision** en borne haute de première passe, hors les 16
 issues de longue portée, non chiffrables avant découpage. 29 issues sont sans
-doute déjà faites. Coût modèle non estimé, faute de télémétrie.
+doute déjà faites. Coût modèle : voir le
+[Gantt](../../GANTT_PASSES_v0_1_0.md), d'après 75 passages mesurés en septembre.
 
 ## Arbitrages du PO
 

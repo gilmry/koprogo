@@ -20,8 +20,8 @@ provenance et ignorait 95 des 202 issues ouvertes.
 **D'où il vient.** Le [backlog signé](BACKLOG_STRUCTURE_v0_1_0.md) donne les
 capacités et les tailles ; la revue des personas du 2026-12-22, ses constats ;
 la [relecture du 2026-12-23](maury/release-0.1.0/paquets-relecture.json), les
-paquets `REL` et `REC`. Le [Gantt](GANTT_PASSES_v0_1_0.md) porte encore sur
-l'ancien périmètre (REL-13).
+paquets `REL` et `REC`. Le [Gantt](GANTT_PASSES_v0_1_0.md) donne
+l'ordre et les créneaux.
 
 **La méthode.** Gabarits BMAD et personas de Foyer `826bfda`. Le projet BMAD
 d'origine a publié sa v7.3.0 le 2026-12-23. Il n'est pas installé : Foyer tient
@@ -42,7 +42,7 @@ classée.
 
 | Lot | Contenu | Paquets | Prêts | Jours | Tours | Sortie |
 |---|---|---:|---:|---:|---:|---|
-| **0** | Reprendre le cadrage | 14 | 0 | 2.50 | 10 | Les corrections sont faites et le PO signe les stories du lot 1. |
+| **0** | Reprendre le cadrage | 14 | 0 | 1.25 | 5 | Les corrections sont faites et le PO signe les stories du lot 1. |
 | **1** | Le filet | 42 | 37 | 29.00 | 116 | `harness/ci.sh` est vert sur le commit, et Actions tourne. |
 | **2** | Protéger la donnée d'autrui | 62 | 1 | 39.25 | 157 | Les invariants 1 et 2 ont un test qui rougit ; une restauration a réussi. |
 | **3** | L'ACP au centre | 31 | 4 | 22.25 | 89 | Une ACP change de syndic sans perte, et l'ancien ne voit plus rien. |
@@ -51,11 +51,11 @@ classée.
 | **6** | Dire vrai et trouver un pilote | 18 | 0 | 11.00 | 44 | Aucune affirmation publique sans source ; une ACP pilote nommée. |
 | **7** | Recevoir et taguer | 6 | 0 | 4.50 | 18 | Aucun no-go ouvert, revue humaine signée, tag posé par le PO. |
 | **8** | Longue portée, après le tag | 16 | 0 | non chiffré | — | Chaque issue a son brief. Ce lot ne retient pas le tag (A1). |
-| | **Total** | **312** | **98** | **202.50** | **810** | |
+| | **Total** | **312** | **98** | **201.25** | **805** | |
 
-- **Déjà au backlog signé** : 191.75 jours. **Ajoutés ici, non signés** : 10.75 jours.
+- **Déjà au backlog signé** : 191.75 jours. **Ajoutés ici, non signés** : 9.50 jours.
 - **À retrancher sans doute** : 29 issues marquées « à fermer ? », soit 14.50 jours. Le PO ferme, sur preuve.
-- Les jours mesurent le temps du superviseur (S 0,5 · M 0,75 · L 1), les tours le coût des agents. Première passe, jamais resserrée sur du réel. Le temps des gardiens et du pentester **n'est pas compté** : il n'a jamais été mesuré.
+- Les jours mesurent le temps du superviseur (S 0,5 · M 0,75 · L 1), les tours le coût des agents. Première passe. Un premier coût réel, mesuré en septembre, est au [Gantt](GANTT_PASSES_v0_1_0.md). Le temps des gardiens et du pentester **n'est pas compté** : il n'a jamais été mesuré.
 
 **Enchaînement.** 0 → 1 → 2 → 3 → 4 → 5 → 7 → 8. Le lot 6 avance en parallèle dès la fin du lot 0. Dans le lot 1 : EXP-14, puis le reste du bloc A, puis RET-01. C9.6 passe avant le lot 3, dont les migrations ne se défont pas.
 
@@ -83,7 +83,7 @@ classée.
 
 ## 4. Qui tient, qui relit
 
-Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo** (REL-14). Celui qui tient n'est jamais celui qui relit. Le product owner relit `@happy` partout et décide seul des points irréversibles.
+Personas de `.foyer`, appelables par les agents `foyer-*` de `.claude/agents/`. Celui qui tient n'est jamais celui qui relit. Le product owner relit `@happy` partout et décide seul des points irréversibles.
 
 | Persona | Tient | Relit |
 |---|---|---|
@@ -119,7 +119,7 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 
 ### Lot 0 — Reprendre le cadrage
 
-*14 paquets, 2.50 jours. Sortie : Les corrections sont faites et le PO signe les stories du lot 1.*
+*14 paquets, 1.25 jours. Sortie : Les corrections sont faites et le PO signe les stories du lot 1.*
 
 | Paquet | À faire | Pourquoi | Tient | Taille | État | Dépend de | Bloque |
 |---|---|---|---|---|---|---|---|
@@ -135,8 +135,8 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 | REL-10 | Donner un rang à C10.1 et avancer C13.2 | C10.1 est un Must sans rang. C13.2 est au rang 5 alors que A3 exige un pilote pour le GO. | chef-de-projet | S | fait | — | signature |
 | REL-11 | Refaire la validation sur le contenu | 84/100 : trois termes sur quatre comptent une présence ; 98 stories sur 272 portent les huit éléments. | validateur | S | fait | — | signature |
 | REL-12 | Séparer les identifiants SEC-01 et SEC-001 | Fausse alerte de la relecture : trace-sec ne lit que les identifiants à trois chiffres. | architecte-securite | S | sans objet | — | RET-03 |
-| REL-13 | Refaire le Gantt et le RICE sur ce périmètre | Rangs, dépendances et domaines datent de l'ancien périmètre ; l'hôte décrit (4 cœurs, 14 Go) n'est plus celui du projet. | chef-de-projet | M | à signer | — | lot 1 |
-| REL-14 | Rendre les personas Foyer appelables dans KoproGo | .claude/agents ne contient aucun agent Foyer : les gardiens de tags ne sont appelés par rien. | platform-engineer | S | à signer | — | lot 1 |
+| REL-13 | Refaire le Gantt et le RICE sur ce périmètre | Rangs, dépendances et domaines datent de l'ancien périmètre ; l'hôte décrit (4 cœurs, 14 Go) n'est plus celui du projet. | chef-de-projet | M | fait | — | lot 1 |
+| REL-14 | Rendre les personas Foyer appelables dans KoproGo | .claude/agents ne contient aucun agent Foyer : les gardiens de tags ne sont appelés par rien. | platform-engineer | S | fait | — | lot 1 |
 
 ### Lot 1 — Le filet
 
