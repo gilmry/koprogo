@@ -4,9 +4,9 @@ use crate::application::dto::contractor_report_dto::{
 };
 use crate::application::error::AppError;
 use crate::infrastructure::web::classification_erreurs;
+use crate::infrastructure::web::handlers::rapport_par_lien::MagicLinkSubmitDto;
 use crate::infrastructure::web::{AppState, AuthenticatedUser};
 use actix_web::{delete, get, post, put, web, HttpRequest, HttpResponse, Responder};
-use serde::Deserialize;
 use uuid::Uuid;
 
 // ---------------------------------------------------------------------------
@@ -367,16 +367,6 @@ pub async fn get_report_by_magic_token(
 /// POST /contractor-reports/magic/:token/submit — PWA contractor: submit report via magic link (no auth)
 /// Issue #275: Contractor PWA Backoffice Refinements
 /// Accepts updated report data in body
-#[derive(Deserialize)]
-pub struct MagicLinkSubmitDto {
-    pub work_date: Option<String>,
-    pub contractor_name: Option<String>,
-    pub compte_rendu: Option<String>,
-    pub parts_replaced: Option<Vec<serde_json::Value>>,
-    pub photos_before: Option<Vec<String>>,
-    pub photos_after: Option<Vec<String>>,
-}
-
 #[post("/contractor-reports/magic/{token}/submit")]
 pub async fn submit_report_by_magic_token(
     state: web::Data<AppState>,

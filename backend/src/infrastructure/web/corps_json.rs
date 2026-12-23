@@ -195,4 +195,36 @@ mod tests {
         let statut = poster(brotli(&json_de(100), true), Some("x-inconnu")).await;
         assert_eq!(statut, StatusCode::BAD_REQUEST);
     }
+
+    async fn poster_texte(corps: String) -> StatusCode {
+        poster(corps.into_bytes(), None).await
+    }
+
+    #[actix_web::test]
+    async fn edge_la_profondeur_limite_est_de_127_niveaux() {
+        let imbrique = |n: usize| format!("{}{}", "[".repeat(n), "]".repeat(n));
+        assert_eq!(poster_texte(imbrique(127)).await, StatusCode::OK);
+        assert_eq!(poster_texte(imbrique(128)).await, StatusCode::BAD_REQUEST);
+    }
+
+    /// RUSTSEC-2026-0650 : une clé interne de serde_json remettait à zéro le
+    /// compteur de profondeur et épuisait la pile, ce qui tue le PROCESSUS.
+    /// L'assertion est donc d'abord d'arriver à la seconde requête ; le statut
+    /// de la première dépend de l'option `raw_value`, posée ou non par une
+    /// dépendance.
+    #[actix_web::test]
+    async fn security_une_cle_interne_de_serde_json_n_epuise_pas_la_pile() {
+        let mut charge = "1".to_string();
+        for _ in 0..400 {
+            let texte = format!("{}{charge}{}", "[".repeat(120), "]".repeat(120))
+                .replace('\\', "\\u005c")
+                .replace('"', "\\u0022");
+            charge = format!(r#"{{"$serde_json::private::RawValue":"{texte}"}}"#);
+            if charge.len() > LIMITE / 2 {
+                break;
+            }
+        }
+        let _ = poster_texte(charge).await;
+        assert_eq!(poster_texte("{}".into()).await, StatusCode::OK);
+    }
 }

@@ -17,6 +17,7 @@ pub mod conformity_response;
 pub mod consent_handlers;
 pub mod contractor_evaluation_handlers;
 pub mod contractor_report_handlers;
+pub mod rapport_par_lien;
 pub mod convocation_handlers;
 pub mod dashboard_handlers;
 pub mod document_handlers;
