@@ -15,7 +15,7 @@ signature_humaine:
 
 Le découpage du travail jusqu'au tag, par capacité. Il remplace la
 [révision r5](archive/WBS_v0_1_0_r5.md) du 2026-10-20, qui classait par
-provenance et ignorait 95 des 202 issues ouvertes.
+provenance et ignorait 95 des 202 issues ouvertes ce jour-là.
 
 **D'où il vient.** Le [backlog signé](BACKLOG_STRUCTURE_v0_1_0.md) donne les
 capacités et les tailles ; la revue des personas du 2026-12-22, ses constats ;
@@ -38,12 +38,12 @@ classée.
 
 ## 1. Vue d'ensemble
 
-**312 paquets de travail** : 202 issues ouvertes, 86 constats de la revue des personas et du rétrofit, 24 paquets ajoutés par la relecture du 2026-12-23.
+**313 paquets de travail** : 203 issues ouvertes, 86 constats de la revue des personas et du rétrofit, 24 paquets ajoutés par la relecture du 2026-12-23.
 
 | Lot | Contenu | Paquets | Prêts | Jours | Tours | Sortie |
 |---|---|---:|---:|---:|---:|---|
 | **0** | Reprendre le cadrage | 14 | 0 | 1.25 | 5 | Les corrections sont faites et le PO signe les stories du lot 1. |
-| **1** | Le filet | 42 | 37 | 29.00 | 116 | `harness/ci.sh` est vert sur le commit, et Actions tourne. |
+| **1** | Le filet | 43 | 37 | 29.00 | 116 | `harness/ci.sh` est vert sur le commit, et Actions tourne. |
 | **2** | Protéger la donnée d'autrui | 62 | 1 | 39.25 | 157 | Les invariants 1 et 2 ont un test qui rougit ; une restauration a réussi. |
 | **3** | L'ACP au centre | 31 | 4 | 22.25 | 89 | Une ACP change de syndic sans perte, et l'ancien ne voit plus rien. |
 | **4** | L'assemblée et les comptes | 34 | 4 | 26.00 | 104 | Une AG va de la convocation au PV ; les quotes-parts tombent au centime. |
@@ -51,7 +51,7 @@ classée.
 | **6** | Dire vrai et trouver un pilote | 18 | 0 | 11.00 | 44 | Aucune affirmation publique sans source ; une ACP pilote nommée. |
 | **7** | Recevoir et taguer | 6 | 0 | 4.50 | 18 | Aucun no-go ouvert, revue humaine signée, tag posé par le PO. |
 | **8** | Longue portée, après le tag | 16 | 0 | non chiffré | — | Chaque issue a son brief. Ce lot ne retient pas le tag (A1). |
-| | **Total** | **312** | **98** | **201.25** | **805** | |
+| | **Total** | **313** | **98** | **201.25** | **805** | |
 
 - **Déjà au backlog signé** : 191.75 jours. **Ajoutés ici, non signés** : 9.50 jours.
 - **À retrancher sans doute** : 29 issues marquées « à fermer ? », soit 14.50 jours. Le PO ferme, sur preuve.
@@ -64,12 +64,13 @@ classée.
 | # | Question | Proposition | Bloque |
 |---|---|---|---|
 | D1 | Quand accepter une donnée réelle ? | **Tranché le 2026-12-23** : fin du lot 4 (A12) | — |
-| D2 | Réactiver GitHub Actions (EXP-01, A2) | **Accepté**, geste du PO à faire | lot 1 |
-| D3 | Signer les 34 stories du lot 1 | Oui : corrigées le 2026-12-23. EXP-02 et EXP-03 n'ont pas pu être relues | lot 1 |
+| D2 | Réactiver GitHub Actions (EXP-01, A2) | **Fait le 2026-12-23**, contrôles seulement | — |
+| D3 | Signer les 34 stories du lot 1 | **Signées le 2026-12-23**, toutes | — |
 | D4 | Avancer la recherche du pilote | **Tranché le 2026-12-23** : dès maintenant (A13) | — |
 | D5 | Fusionner foyer#123 : pentester à chaque story, chasse avant livraison | Après deux corrections : le rôle qui livre ignore la phase R, et le test par story n'est pas borné | lots 2 et 7 |
 | D6 | Quorum à 50 % (A11) | **Tranché le 2026-12-23** : plus de la moitié des personnes et au moins la moitié des quotités | — |
 | D7 | Base légale de l'identité partagée (A10) | Avis qualifié, demande du PO à envoyer | donnée réelle |
+| D8 | Quand redéployer la démo ? | **Suspendu le 2026-12-23** : après EXP-02, EXP-03, les failles d'accès de #1173 et le changement du mot de passe superadmin | démo |
 
 ## 3. Où chaque promesse est prouvée
 
@@ -115,7 +116,7 @@ Personas de `.foyer`, appelables par les agents `foyer-*` de `.claude/agents/`. 
 
 ## 5. Les paquets, lot par lot
 
-État : **prête** (les huit éléments BMAD sont présents, contrôle de forme), **à écrire**, **à signer** (ajouté par la relecture), **fait**, **chapeau** (compté dans ses filles), **à fermer ?**. *Réservé* : faille non corrigée, détail hors dépôt.
+État : **prête** (les huit éléments BMAD sont présents, contrôle de forme), **à écrire**, **à signer** (ajouté par la relecture), **fait**, **chapeau** (compté dans ses filles), **à fermer ?**. *Réservé* : le détail est dans #1173.
 
 ### Lot 0 — Reprendre le cadrage
 
@@ -140,7 +141,7 @@ Personas de `.foyer`, appelables par les agents `foyer-*` de `.claude/agents/`. 
 
 ### Lot 1 — Le filet
 
-*42 paquets, 29.00 jours. Sortie : `harness/ci.sh` est vert sur le commit, et Actions tourne.*
+*43 paquets, 29.00 jours. Sortie : `harness/ci.sh` est vert sur le commit, et Actions tourne.*
 
 #### 1.C7.4 — Un même jeu de gates en local, sur feature/dev et sur main
 
@@ -162,6 +163,7 @@ Personas de `.foyer`, appelables par les agents `foyer-*` de `.claude/agents/`. 
 | #1142 | ci: un barrage rouge sur feature/dev ne prévient personne | S | prête | EXP-01 |
 | #1144 | fix(hooks): un push coupé après un hook vert d'une heure et demie | M | prête | #1039 |
 | #1149 | ci: les gates scriptés du barrage ne tournent ni au pre-push ni sur les PR | M | prête | RET-01, EXP-01 |
+| #1173 | [Chapeau] 88 constats de la revue des personas — release 0.1.0 | P | chapeau | — |
 | SEC-04 | Rendre la garde automatique de cloisonnement plus précise | M | prête | — |
 | TST-03 | Faire échouer les scénarios BDD dont une étape n'est pas définie | M | prête | RET-01 |
 | TST-04 | Remplacer les étapes BDD qui n'affirment rien | L | prête | TST-03 |
@@ -836,7 +838,7 @@ Personas de `.foyer`, appelables par les agents `foyer-*` de `.claude/agents/`. 
 
 ## Inventaire complet du périmètre 0.1.0
 
-**202 issues ouvertes** portent le périmètre de la 0.1.0. Elles sont
+**203 issues ouvertes** portent le périmètre de la 0.1.0. Elles sont
 toutes ci-dessous, classées par **provenance** : comment on les a trouvées.
 L'ordre, le coût et les personas sont dans les sections précédentes.
 
@@ -851,7 +853,7 @@ cinq jours.
 | high | 40 |
 | medium | 27 |
 | low | 15 |
-| — | 115 |
+| — | 116 |
 
 ### Track R — Défauts de recette navigateur (11)
 
@@ -1231,7 +1233,7 @@ le mauvais arbre, campagnes non bloquantes.
 | #1144 | — | fix(hooks): un push coupé après un hook vert d'une heure et demie |
 | #1149 | — | ci: les gates scriptés du barrage ne tournent ni au pre-push ni sur les PR |
 
-### Track P — Droits, comptes et exploitation, relevés de septembre à novembre (24)
+### Track P — Droits, comptes et exploitation, relevés de septembre à novembre (25)
 
 Droits par rôle, second facteur, cloisonnement des écritures, listes non
 paginées et textes publiés. Plusieurs semblent corrigées : le PO ferme sur
@@ -1263,6 +1265,7 @@ preuve.
 | #1146 | — | Rôles : ne plus reconnaître « admin », qui n'existe pas |
 | #1151 | — | MCP : list_owners rend les copropriétaires de l'immeuble demandé |
 | #1155 | — | Fermer l'inscription publique : comptes créés par l'administrateur uniquement |
+| #1173 | — | [Chapeau] 88 constats de la revue des personas — release 0.1.0 |
 
 ### Track L — Longue portée (16)
 

@@ -55,36 +55,26 @@ appelle une signature et non une validation.
 
 ## Position courante
 
-### 🔴 WBS r6 : à signer (2026-12-23)
+### 🟢 Vague 1 signée, bloc A à fabriquer (2026-12-23)
 
-- **Livrable** : [WBS par capacité](docs/WBS_v0_1_0.md), 312 paquets en neuf
-  lots, avec les personas qui tiennent et relisent. L'ancien ignorait 95 issues
-  ouvertes sur 202.
-- **Relecture indépendante du cadrage** : faite. Les corrections
-  qui touchaient les stories de la vague 1 sont faites : elles sont **prêtes à
-  signer**. EXP-02 et EXP-03 n'ont pas pu être relues, leur détail est réservé.
-- **Tranché le 2026-12-23** : pas de donnée réelle avant la fin de la vague 4
-  (A12) ; pilote cherché dès maintenant (A13) ; quorum selon l'article 3.87,
-  § 5 (A11).
-- **Attendu du PO** : signer, réactiver Actions, demander l'avis sur la base légale (A10).
-  Signer aussi le Gantt, refait sur ce périmètre : sa signature du 2026-09-12 ne vaut plus.
-- **Agents Foyer** : douze, installés dans `.claude/agents/` (REL-14).
-
-### 🔴 0.1.0 élargie : stories de la vague 1 à signer (2026-12-22)
-
-- **Reprise** : [lettre de mission](docs/plans/2026-12-22-lettre-de-mission-0.1.0-elargie.md).
-  À lire en premier.
-- **Signé par le PO le 2026-12-22** (« valide ») : périmètre, brief, PRD,
-  architecture, plan de vulnérabilités, backlog, et les onze recommandations A1
-  à A11 du [brief](docs/maury/release-0.1.0/brief.md).
-- **Attend sa signature** : les [34 stories de la vague
-  1](docs/maury/release-0.1.0/stories-vague-1.md), 24,5 jours.
-- **Preuve jointe** : [validation](docs/maury/release-0.1.0/validation.md)
-  CONCERNS. Relecture indépendante faite le 2026-12-23, score non repris.
-- **Bloquant** : aucun run des workflows du dépôt depuis le 2026-12-16. Le PO
-  réactive GitHub Actions (A2). Ni gates lourds, ni déploiement d'ici là.
-- **Règle** : aucune donnée réelle de copropriété avant la fin de la vague 4 (A12, 2026-12-23).
-- **Prochaine action** : signature, puis bloc A.
+- **Signé par le PO le 2026-12-23** : les 34 [stories de la vague
+  1](docs/maury/release-0.1.0/stories-vague-1.md), 24,5 jours, et le
+  [Gantt](docs/GANTT_PASSES_v0_1_0.md) à trois chantiers de front. Le cadrage
+  l'était depuis le 2026-12-22.
+- **À lire en premier** : [lettre de
+  mission](docs/plans/2026-12-22-lettre-de-mission-0.1.0-elargie.md), puis le
+  [WBS r6](docs/WBS_v0_1_0.md), 312 paquets, qui attend encore sa signature.
+- **Décisions du 2026-12-23** : quorum selon l'article 3.87, § 5 (A11) ; aucune
+  donnée réelle avant la fin de la vague 4 (A12) ; pilote cherché dès maintenant
+  (A13).
+- **Constats** : #1173, chapeau des 88 constats, détail publié par décision du
+  PO.
+- **GitHub Actions** : réactivé, pour les contrôles.
+- **⚠️ Déploiement suspendu.** L'API de la démo est arrêtée depuis le 2026-12-06
+  et ne se relance pas avant EXP-02, EXP-03, la correction des failles d'accès
+  de #1173 et le changement du mot de passe superadmin.
+- **Reste au PO** : l'avis sur la base légale (A10).
+- **Prochaine action** : bloc A, en commençant par EXP-14.
 
 ### 🔴 L'ACP au centre : six décisions avant les lots 2 à 5 (#1046, 2026-10-31)
 

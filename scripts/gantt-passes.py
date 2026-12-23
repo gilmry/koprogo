@@ -33,9 +33,8 @@ SORTIE = os.path.join(DEPOT, "docs", "GANTT_PASSES_v0_1_0.md")
 STORIES = os.path.join(DEPOT, "docs", "maury", "release-0.1.0", "stories-vague-1.md")
 TELEMETRIE = os.path.join(DEPOT, "docs", "telemetrie", "passes.jsonl")
 
-# Chantiers menés de front. L'amendement du 2026-09-12 levait ce plafond ; la
-# reprise des agents, fin octobre, l'a ramené à trois ou quatre. À trancher par
-# le PO à la signature.
+# Chantiers menés de front. L'amendement du 2026-09-12 levait ce plafond ; le PO
+# l'a fixé à trois en signant le plan, le 2026-12-23.
 LARGEUR = 3
 
 # ── Le graphe ─────────────────────────────────────────────────────────────
@@ -484,7 +483,7 @@ def livrable(mod):
     w("")
     w("La machine actuelle a 2 cœurs et 3,7 Go de mémoire (relevé du 2026-12-23) : pas "
       f"assez pour compiler et tester {LARGEUR} chantiers de front. Le plan suppose "
-      "donc **GitHub Actions réactivé** (EXP-01) ou des agents distants.")
+      "donc GitHub Actions, réactivé le 2026-12-23, ou des agents distants.")
     w("")
     w("Le fan-out (`fanout-stories.yml`) lit ce plan, mais **seulement les issues**. "
       f"{sum(isinstance(n, str) for n in meta)} paquets n'ont pas d'issue et "
@@ -503,8 +502,7 @@ def livrable(mod):
     w("## Cadre de travail")
     w("")
     w(f"À {LARGEUR} de front, **une seule équipe suffit** : Scrum, pas Nexus. La largeur "
-      "est à confirmer par le PO : son amendement du 2026-09-12 ne la plafonnait plus, les "
-      "règles d'agents de fin octobre la ramènent à trois ou quatre.")
+      "est fixée par le PO le 2026-12-23 ; elle remplace son amendement du 2026-09-12.")
     w("")
     if alertes:
         w("## Alertes du générateur")

@@ -4,10 +4,10 @@ projet: KoproGo
 jalon: v0.1.0
 genere_par: scripts/gantt-passes.py
 signature_humaine:
-  date: null
-  nom: null
-  role: null
-  etat: NON SIGNÉ — périmètre refait le 2026-12-23, en attente du PO
+  date: "2026-12-23"
+  nom: "@gilmry"
+  role: Product Owner / superviseur
+  etat: SIGNÉ, trois chantiers de front au plus
 ---
 
 # Gantt de la v0.1.0 — en tours d'agent
@@ -307,19 +307,19 @@ Médianes sur 75 passages réels du fan-out (`docs/telemetrie/passes.jsonl`, sep
 
 ## Où l'exécuter
 
-La machine actuelle a 2 cœurs et 3,7 Go de mémoire (relevé du 2026-12-23) : pas assez pour compiler et tester 3 chantiers de front. Le plan suppose donc **GitHub Actions réactivé** (EXP-01) ou des agents distants.
+La machine actuelle a 2 cœurs et 3,7 Go de mémoire (relevé du 2026-12-23) : pas assez pour compiler et tester 3 chantiers de front. Le plan suppose donc GitHub Actions, réactivé le 2026-12-23, ou des agents distants.
 
 Le fan-out (`fanout-stories.yml`) lit ce plan, mais **seulement les issues**. 98 paquets n'ont pas d'issue et se mènent en session. Il ne vérifie pas non plus qu'ils sont faits avant de lancer la suite : lancer un créneau à la fois, dans l'ordre.
 
 ## Ce qui n'est pas planifié
 
 - **à fermer ?** (29) : le PO ferme sur preuve, sinon elles reviennent au plan. #943, #953, #954, #955, #957, #958, #959, #960, #961, #1064, #1065, #1066, #1067, #1108, #1113, #1118, #1120, #1122, #1124, #1126, #1129, #1131, #1134, #1135, #1136, #1145, #1146, #1151, #1155.
-- **chapeau** (9) : comptées dans leurs filles. #1046, #1055, #1056, #1057, #1058, #1059, #1060, #1061, #1062.
+- **chapeau** (10) : comptées dans leurs filles. #1046, #1055, #1056, #1057, #1058, #1059, #1060, #1061, #1062, #1173.
 - **longue portée** (16) : après le tag (A1). #48, #94, #98, #109, #111, #266, #267, #268, #295, #296, #297, #298, #299, #344, #353, #428.
 
 ## Cadre de travail
 
-À 3 de front, **une seule équipe suffit** : Scrum, pas Nexus. La largeur est à confirmer par le PO : son amendement du 2026-09-12 ne la plafonnait plus, les règles d'agents de fin octobre la ramènent à trois ou quatre.
+À 3 de front, **une seule équipe suffit** : Scrum, pas Nexus. La largeur est fixée par le PO le 2026-12-23 ; elle remplace son amendement du 2026-09-12.
 
 ---
 

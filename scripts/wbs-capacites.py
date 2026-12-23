@@ -268,9 +268,8 @@ def rendu(vivantes, ajouts):
     w("|---|---|---|---|")
     w("| D1 | Quand accepter une donnée réelle ? | **Tranché le 2026-12-23** : fin du lot 4 "
       "(A12) | — |")
-    w("| D2 | Réactiver GitHub Actions (EXP-01, A2) | **Accepté**, geste du PO à faire | lot 1 |")
-    w("| D3 | Signer les 34 stories du lot 1 | Oui : corrigées le 2026-12-23. EXP-02 et EXP-03 "
-      "n'ont pas pu être relues | lot 1 |")
+    w("| D2 | Réactiver GitHub Actions (EXP-01, A2) | **Fait le 2026-12-23**, contrôles seulement | — |")
+    w("| D3 | Signer les 34 stories du lot 1 | **Signées le 2026-12-23**, toutes | — |")
     w("| D4 | Avancer la recherche du pilote | **Tranché le 2026-12-23** : dès maintenant "
       "(A13) | — |")
     w("| D5 | Fusionner foyer#123 : pentester à chaque story, chasse avant livraison | "
@@ -280,6 +279,8 @@ def rendu(vivantes, ajouts):
       "et au moins la moitié des quotités | — |")
     w("| D7 | Base légale de l'identité partagée (A10) | Avis qualifié, demande du PO à "
       "envoyer | donnée réelle |")
+    w("| D8 | Quand redéployer la démo ? | **Suspendu le 2026-12-23** : après EXP-02, EXP-03, "
+      "les failles d'accès de #1173 et le changement du mot de passe superadmin | démo |")
     w("")
     w("## 3. Où chaque promesse est prouvée")
     w("")
@@ -313,7 +314,7 @@ def rendu(vivantes, ajouts):
     w("")
     w("État : **prête** (les huit éléments BMAD sont présents, contrôle de forme), **à "
       "écrire**, **à signer** (ajouté par la relecture), **fait**, **chapeau** (compté dans ses "
-      "filles), **à fermer ?**. *Réservé* : faille non corrigée, détail hors dépôt.")
+      "filles), **à fermer ?**. *Réservé* : le détail est dans #1173.")
     w("")
     for lot, titre, liste, sortie in LOTS:
         ps = [p for p in P if p[0] == lot]

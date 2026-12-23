@@ -21,7 +21,7 @@ C14.1 à C14.4. Il n'y a plus de 0.1.1.
 | Diagnostic du rétrofit ([ADR 0061](../adr/0061-diagnostic-retrofit-foyer.md)) | fait, ADR encore « Proposed » |
 | Revue par six équipes de personas | faite, 88 constats |
 | Cadrage BMAD, onze arbitrages | **signé** le 2026-12-22 |
-| [34 stories de la vague 1](../maury/release-0.1.0/stories-vague-1.md) | écrites, **non signées** |
+| [34 stories de la vague 1](../maury/release-0.1.0/stories-vague-1.md) | **signées** le 2026-12-23 |
 | Relecture indépendante du cadrage | à faire |
 | Gantt sur le nouveau périmètre | à faire |
 | Code de la 0.1.0 élargie | rien n'est commencé |
@@ -71,8 +71,8 @@ documents et `scripts/backlog-structure.py` ont changé.
 ## Ce que le PO doit faire lui-même
 
 - Signer les stories.
-- Réactiver GitHub Actions, puis relancer `vps-feature-dev.yml` sur la tête de
-  `feature/dev` : les anciens push ne sont pas rejoués.
+- ~~Réactiver GitHub Actions.~~ Fait le 2026-12-23. **Ne pas relancer le
+  déploiement** : il est suspendu, voir le registre.
 - Demander les avis qualifiés : base légale et entité signataire (A10). Le quorum
   (A11) est tranché depuis le 2026-12-23.
 - Nommer une ACP pilote (A3).
@@ -82,7 +82,6 @@ documents et `scripts/backlog-structure.py` ont changé.
 - Fermer les 29 issues marquées « à fermer ? » : lui présenter la liste avec le
   commit et le test qui prouvent chacune.
 - Supprimer des branches : liste d'abord. Rien n'a été supprimé.
-- Porter les constats réservés en avis de sécurité privés GitHub.
 - Recopier les stories dans les issues avant tout fan-out, qui ne lit que leur
   corps.
 - Ouvrir la PR de promotion vers `main`.
@@ -90,9 +89,8 @@ documents et `scripts/backlog-structure.py` ont changé.
 
 ## Règles qui ont compté
 
-- **Le dépôt est public.** Un constat réservé n'y porte qu'un numéro. Le rapport
-  complet, `koprogo-0.1.0-constats-reserves.md`, a été remis au PO et n'est
-  nulle part ailleurs : **le lui demander** avant la vague 2.
+- **Les 88 constats, preuves comprises, sont dans #1173.** Le PO les a publiés le
+  2026-12-23. Une faille trouvée ensuite lui est d'abord signalée en privé.
 - Pas de story codée sans signature, pas de code sans test rouge.
 - Jamais de push forcé, de `--no-verify`, ni de push sur `main`. L'intégration
   se fait sur `feature/dev`.

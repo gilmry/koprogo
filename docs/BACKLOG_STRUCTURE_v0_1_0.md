@@ -17,7 +17,7 @@ signature_humaine:
 *Épopées et capacités. Généré par `scripts/backlog-structure.py` : ne pas
 éditer à la main, la prochaine génération écraserait la correction.*
 
-**202 issues ouvertes et 86 constats sans issue**, 13 épopées, 50 capacités. Classement exhaustif et exclusif : chaque issue appartient à exactement
+**203 issues ouvertes et 86 constats sans issue**, 13 épopées, 50 capacités. Classement exhaustif et exclusif : chaque issue appartient à exactement
 une capacité, et une issue non classée fait échouer la génération.
 
 ## Comment lire ce document
@@ -38,8 +38,8 @@ dit déjà.
 ici mais **ne retiennent pas le tag**.
 
 Les constats `SEC`, `TST`, `CNF`, `UX`, `EXP`, `MAR` viennent de la revue
-des personas du 2026-12-22, et `RET` du rétrofit (ADR 0061). Un constat
-**réservé** décrit une faille non corrigée : son détail n'est pas ici.
+des personas du 2026-12-22, et `RET` du rétrofit (ADR 0061). Le détail de
+chacun, « réservés » compris, est dans #1173.
 
 Taille `P` : issue chapeau, comptée dans ses filles. Taille `X` : à
 découper, **non chiffrée**. « à fermer ? » : un commit la cite comme
@@ -67,7 +67,7 @@ fabrication ; le Scrum Master de conception l'écrit sans détour :
 | Couche(s) | où le code atterrit, donc quelles gardes s'appliquent |
 | Taille + tours | le coût, sur les deux axes |
 
-**79 issues sur 202** et **19 constats sur 86** portent les huit,
+**79 issues sur 203** et **19 constats sur 86** portent les huit,
 dans le corps de l'issue ou dans `docs/maury/release-0.1.0/stories-vague-*.md`.
 
 Le chiffre n'est pas écrit à la main : `scripts/backlog-pret.py` le relève
@@ -485,7 +485,7 @@ La cible est mobile-first et l'application est écrite desktop-first. L'écart n
 
 ## T3 — Harnais de recette
 
-`epic:recette` · 24 issues · 25.75 j · 103 tours
+`epic:recette` · 25 issues · 25.75 j · 103 tours
 
 Sprint 0 continué. Ce qui permet de BOUCLER : sans lui, aucune autre capacité ne peut être déclarée tenue.
 
@@ -522,7 +522,7 @@ Sprint 0 continué. Ce qui permet de BOUCLER : sans lui, aucune autre capacité 
 
 ### C7.4 — Un même jeu de gates en local, sur feature/dev et sur main
 
-**Must** · `cap:C7.4` · 14 issues, 13 constats · 19.00 j · 76 tours · **24/27 prêtes**
+**Must** · `cap:C7.4` · 15 issues, 13 constats · 19.00 j · 76 tours · **24/28 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -540,6 +540,7 @@ Sprint 0 continué. Ce qui permet de BOUCLER : sans lui, aucune autre capacité 
 | [#1142](https://github.com/gilmry/koprogo/issues/1142) | ci: un barrage rouge sur feature/dev ne prévient personne | S | oui |
 | [#1144](https://github.com/gilmry/koprogo/issues/1144) | fix(hooks): un push coupé après un hook vert d'une heure et demie | M | oui |
 | [#1149](https://github.com/gilmry/koprogo/issues/1149) | ci: les gates scriptés du barrage ne tournent ni au pre-push ni sur les PR | M | oui |
+| [#1173](https://github.com/gilmry/koprogo/issues/1173) | [Chapeau] 88 constats de la revue des personas — release 0.1.0 | P | manque 8/8 |
 | SEC-04 | Rendre la garde automatique de cloisonnement plus précise | M | oui |
 | TST-03 | Faire échouer les scénarios BDD dont une étape n'est pas définie | M | oui |
 | TST-04 | Remplacer les étapes BDD qui n'affirment rien | L | oui |
@@ -821,14 +822,14 @@ Issues prévues en 0.5 à 0.7, ramenées dans la 0.1.0 par la décision du 2026-
 | E4 — Plateforme | 51 | 21 | 48.00 | 192 |
 | T1 — Refonte UX | 22 | 4 | 19.50 | 78 |
 | T2 — Accessibilité et mobile | 1 | 0 | 0.75 | 3 |
-| T3 — Harnais de recette | 24 | 13 | 25.75 | 103 |
+| T3 — Harnais de recette | 25 | 13 | 25.75 | 103 |
 | T4 — Documentation vivante multi-persona | 19 | 0 | 13.25 | 53 |
 | T5 — Ops et infrastructure | 15 | 12 | 20.50 | 82 |
 | T6 — Arbitrages produit en attente | 1 | 0 | 0.50 | 2 |
 | T7 — Conformité | 0 | 13 | 9.00 | 36 |
 | T8 — Marché | 0 | 12 | 7.00 | 28 |
 | T9 — Longue portée | 16 | 0 | 0.00 | 0 |
-| **Total** | **202** | **86** | **191.75** | **767** |
+| **Total** | **203** | **86** | **191.75** | **767** |
 
 Le total **ne compte pas** les 16 issues de taille `X`.
 

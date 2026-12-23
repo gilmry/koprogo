@@ -197,7 +197,7 @@ le mauvais arbre, campagnes non bloquantes.""",
 paginées et textes publiés. Plusieurs semblent corrigées : le PO ferme sur
 preuve.""",
   [943,953,960,961,962,1049,1054,1108,1113,1118,1120,1122,1124,1126,1129,1131,
-   1134,1135,1136,1143,1145,1146,1151,1155]),
+   1134,1135,1136,1143,1145,1146,1151,1155,1173]),
 
  ("L", "Longue portée", """Issues prévues en 0.5 à 0.7, ramenées au périmètre le 2026-12-22. Elles ne
 retiennent pas le tag (A1).""",

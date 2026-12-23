@@ -1,7 +1,7 @@
 ---
 feature: release-0.1.0-perimetre-elargi
 phase: Epics & Stories (BMAD, étape 4 sur 5 — Scrum Master), vague 1
-status: DRAFT, à signer par le PO ; corrigé après relecture le 2026-12-23
+status: SIGNÉ par @gilmry (PO) le 2026-12-23, les 34 stories
 date: "2026-12-22"
 authors: [Claude (drafting)]
 ---
@@ -31,23 +31,19 @@ ferme la vague.
 - **Couche(s)** : IaC / CI (dépendances)
 - **Taille** : L · **Tours** : 4 · **Dépend de** : aucune
 
-### EXP-02 — Constat réservé
+### EXP-02 — Borner la mémoire prise par un corps compressé
 
-- **En tant que** exploitant **je veux** ce constat corrigé **afin de** ne pas
-  accueillir de donnée réelle avec lui.
-- Étant donné le critère du rapport remis au PO, quand le correctif est livré,
-  alors son témoin passe et échoue si on retire le correctif.
-- `@happy`, `@negative`, `@edge`, `@security` : cas détaillés dans le rapport.
+- **En tant que** exploitant **je veux** un serveur qui borne la mémoire d'un corps compressé **afin de** ne pas perdre le service sur une seule requête.
+- Étant donné un corps brotli à grande fenêtre sur une route publique, quand il est reçu, alors la réponse est 4xx et la mémoire du processus reste bornée.
+- `@happy` requête ordinaire, compressée ou non, inchangée · `@negative` corps à grande fenêtre refusé · `@edge` plusieurs requêtes à la fois ; taille limite exacte · `@security` limite mémoire posée sur le conteneur ; joué contre une pile jetable, jamais la démo.
 - **Couche(s)** : Infra
 - **Taille** : S · **Tours** : 2 · **Dépend de** : EXP-14
 
-### EXP-03 — Constat réservé
+### EXP-03 — Refuser un JSON trop imbriqué
 
-- **En tant que** exploitant **je veux** ce constat corrigé **afin de** ne pas
-  accueillir de donnée réelle avec lui.
-- Étant donné le critère du rapport remis au PO, quand le correctif est livré,
-  alors son témoin passe et échoue si on retire le correctif.
-- `@happy`, `@negative`, `@edge`, `@security` : cas détaillés dans le rapport.
+- **En tant que** exploitant **je veux** un serveur qui refuse un JSON piégé **afin de** ne pas perdre le service sur une seule requête.
+- Étant donné un JSON imbriqué au-delà de la limite, quand il est posté sur la route du lien prestataire, alors la réponse est 400 et le processus n'a pas redémarré.
+- `@happy` rapport valide accepté · `@negative` imbrication excessive : 400 · `@edge` profondeur limite exacte ; champ absent · `@security` la route sans compte lit un DTO typé, sans valeur JSON libre.
 - **Couche(s)** : Infra
 - **Taille** : S · **Tours** : 2 · **Dépend de** : EXP-14
 
@@ -137,7 +133,7 @@ ferme la vague.
 
 - **En tant que** PO **je veux** une CI qui tourne **afin de** prouver un commit et le déployer.
 - Étant donné Actions réactivé, quand un commit arrive sur `feature/dev`, alors le barrage tourne sur lui.
-- `@happy` push suivi d'un run · `@negative` worker indisponible : commit marqué non vérifié · `@edge` pushs passés : relance à la main de la tête · `@security` déploiement soumis au même barrage qu'avant.
+- `@happy` push suivi d'un run · `@negative` worker indisponible : commit marqué non vérifié · `@edge` pushs passés : relance à la main de la tête · `@security` aucun déploiement : il est suspendu tant que les failles d'accès de #1173 sont ouvertes.
 - **Couche(s)** : IaC / CI
 - **Taille** : S · **Tours** : 2 · **Dépend de** : geste du PO
 

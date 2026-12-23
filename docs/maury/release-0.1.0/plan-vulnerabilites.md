@@ -47,5 +47,6 @@ après correction, ou à 90 jours d'un commun accord. Recours : le CCB.
 
 ## 7. Suivi
 
-24 constats réservés sont ouverts. Leur détail a été remis au PO ; il est
-recommandé de les porter en avis de sécurité privés GitHub.
+Les constats de la revue du 2026-12-22 sont dans #1173, détail compris. Le PO
+a décidé cette publication le 2026-12-23, faute de système en production.
+L'exception vaut pour cette revue ; la règle du §5 reste pour la suite.
