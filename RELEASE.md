@@ -55,6 +55,16 @@ appelle une signature et non une validation.
 
 ## Position courante
 
+### 🔴 WBS r6 : à signer (2026-12-23)
+
+- **Livrable** : [WBS par capacité](docs/WBS_v0_1_0.md), 309 paquets en neuf
+  lots, avec les personas qui tiennent et relisent. L'ancien ignorait 95 issues
+  ouvertes sur 202.
+- **Relecture indépendante du cadrage** : faite. Quatorze corrections au
+  [lot 0](docs/WBS_v0_1_0.md), à faire **avant** de signer les stories de la
+  vague 1.
+- **Décisions attendues** : D1 à D6 du WBS. Le Gantt reste à refaire (REL-13).
+
 ### 🔴 0.1.0 élargie : stories de la vague 1 à signer (2026-12-22)
 
 - **Reprise** : [lettre de mission](docs/plans/2026-12-22-lettre-de-mission-0.1.0-elargie.md).

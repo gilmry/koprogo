@@ -6,10 +6,19 @@ import subprocess, json, collections, os
 # a corrigé le 2026-09-13).
 _DEPOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-brut = subprocess.run(
-    ["gh","issue","list","--state","open","--limit","300","--label","release:0.1.0",
-     "--json","number,title,labels"], capture_output=True, text=True, cwd=_DEPOT).stdout
-issues = {i["number"]: i for i in json.loads(brut)}
+# Depuis le 2026-12-22, le périmètre est tout ce qui est ouvert, plus une
+# étiquette : filtrer sur `release:0.1.0` laissait 61 issues hors du WBS sans
+# le dire. REST, page à page : `gh issue list` est refusé par endroits.
+issues, page = {}, 1
+while True:
+    lot = json.loads(subprocess.run(
+        ["gh", "api", "repos/{owner}/{repo}/issues?state=open"
+         f"&per_page=100&page={page}"],
+        capture_output=True, text=True, cwd=_DEPOT, check=True).stdout)
+    issues.update({i["number"]: i for i in lot if "pull_request" not in i})
+    if len(lot) < 100:
+        break
+    page += 1
 
 # Affectation explicite. Toute issue non citée ici tombe dans « non classé »,
 # ce qui fait échouer la génération : le classement doit être exhaustif.
@@ -175,6 +184,25 @@ périmètre selon l'arbitrage du PO du 2026-09-20.""",
   [1001,1002,1003,1004,1005,1006,1007,1008,1009,1010,1011,1012,1013,1014,
    1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027]),
 
+ ("A", "L'ACP au centre (lettre du 2026-10-31, #1046)", """Le syndic n'est qu'un délégataire, par mandat daté et révocable. Sept lots,
+issus de l'audit du 2026-11-03.""",
+  [1042,1046]+list(range(1055,1088))),
+
+ ("H", "Harnais, hooks et CI, relevés de septembre à novembre", """Ce qui fait mentir un vert : gates absents d'une branche, hooks qui vérifient
+le mauvais arbre, campagnes non bloquantes.""",
+  [875,938,940,942,954,955,957,958,959,970,1039,1048,1053,1088,1093,1140,1141,
+   1142,1144,1149]),
+
+ ("P", "Droits, comptes et exploitation, relevés de septembre à novembre", """Droits par rôle, second facteur, cloisonnement des écritures, listes non
+paginées et textes publiés. Plusieurs semblent corrigées : le PO ferme sur
+preuve.""",
+  [943,953,960,961,962,1049,1054,1108,1113,1118,1120,1122,1124,1126,1129,1131,
+   1134,1135,1136,1143,1145,1146,1151,1155]),
+
+ ("L", "Longue portée", """Issues prévues en 0.5 à 0.7, ramenées au périmètre le 2026-12-22. Elles ne
+retiennent pas le tag (A1).""",
+  [48,94,98,109,111,266,267,268,295,296,297,298,299,344,353,428]),
+
 ]
 
 classees = set()
@@ -199,9 +227,9 @@ RANG = {"critical":0,"high":1,"medium":2,"low":3,"—":4}
 lignes = []
 lignes.append("## Inventaire complet du périmètre 0.1.0")
 lignes.append("")
-lignes.append(f"**{len(issues)} issues ouvertes** portent l'étiquette `release:0.1.0`. Elles sont")
-lignes.append("toutes ci-dessous, sans exception : une issue du périmètre absente du WBS est")
-lignes.append("une issue que personne ne planifie.")
+lignes.append(f"**{len(issues)} issues ouvertes** portent le périmètre de la 0.1.0. Elles sont")
+lignes.append("toutes ci-dessous, classées par **provenance** : comment on les a trouvées.")
+lignes.append("L'ordre, le coût et les personas sont dans les sections précédentes.")
 lignes.append("")
 lignes.append("Le tableau est engendré depuis GitHub par `scripts/inventaire-wbs.py`, et un")
 lignes.append("test refuse qu'une issue du périmètre n'y figure pas. Il ne peut donc pas")

@@ -1,614 +1,834 @@
+---
+livrable: WBS (Foyer, rôle pilotage)
+projet: KoproGo
+jalon: v0.1.0
+revision: r6
+date: "2026-12-23"
+base: feature/dev à 9576ef44
+signature_humaine:
+  date: null
+  nom: null
+  etat: NON SIGNÉ, en attente du PO
+---
+
 # WBS v0.1.0 — seule vérité courante
 
-`WBS-v0.1.0-r5` · établi le 2026-09-02, révisé le **2026-10-20** · base `feature/dev` à `600e4169`
+Le découpage du travail jusqu'au tag, par capacité. Il remplace la
+[révision r5](archive/WBS_v0_1_0_r5.md) du 2026-10-20, qui classait par
+provenance et ignorait 95 des 202 issues ouvertes.
 
-> **Ce document remplace** `WBS_GO_LIVE_v0.1.0.md` et les trois WBS de 2026-04-01,
-> déplacés dans [`docs/archive/`](archive/README.md) avec leur journal de vérification.
-> **Suivi vivant** : l'issue [#736](https://github.com/gilmry/koprogo/issues/736)
-> qui portait ce rôle est **fermée**. Le suivi passe par l'étiquette
-> `release:0.1.0` et l'inventaire régénéré ci-dessous, que
-> `garde_perimetre_wbs` maintient synchronisé dans les deux sens.
-> **Instantané du plan** : `docs/plans/2026-09-02-remise-a-plat-0.1.0-jumeau-juridique.md`.
+**D'où il vient.** Le [backlog signé](BACKLOG_STRUCTURE_v0_1_0.md) donne les
+capacités et les tailles ; la revue des personas du 2026-12-22, ses constats ;
+la [relecture du 2026-12-23](maury/release-0.1.0/paquets-relecture.json), les
+paquets `REL` et `REC`. Le [Gantt](GANTT_PASSES_v0_1_0.md) porte encore sur
+l'ancien périmètre (REL-13).
 
-## Ce qui a changé, et pourquoi le périmètre bouge
+**La méthode.** Gabarits BMAD et personas de Foyer `826bfda`. Le projet BMAD
+d'origine a publié sa v7.3.0 le 2026-12-23. Il n'est pas installé : Foyer tient
+déjà ces rôles, et deux méthodes feraient deux registres. Trois idées en sont
+reprises : relier chaque capacité à son exigence et à son lot (v7.2), garder le
+même identifiant du besoin à la preuve (v7.2), écrire « non vérifié » quand un
+contrôle n'a pas tourné (v7.3).
 
-Le WBS précédent avait 20 critères sur 26 satisfaits et le tag était à portée. Une
-simulation de passation de mandat entre deux cabinets sur une même ACP a montré que
-le modèle de données était faux au sens de la loi : le syndic entrant voit zéro
-écriture, zéro budget, zéro copropriétaire, alors que l'Art. 3.89 § 5, 7° impose la
-transmission de l'ensemble du dossier sous trente jours ; le sortant continue de tout
-voir, arriérés compris.
+**Le tenir à jour.** `python3 scripts/wbs-capacites.py && python3
+scripts/inventaire-wbs.py`. Les deux échouent si une issue ouverte n'est pas
+classée.
 
-Cause racine : `organization` (notion de plateforme) servait de clé d'accès aux
-pièces comptables (notion légale). Le fait le plus volatil — une ACP est gérée par ce
-syndic, révisable à chaque AG et au plus tous les trois ans — était gravé dans les
-enregistrements les plus durables.
+<!-- WBS:DEBUT — engendré par scripts/wbs-capacites.py, ne pas éditer à la main -->
 
-**Arbitrage @gilmry du 2026-09-02** : le recentrage ACP *et* le jumeau juridique
-complet entrent dans la 0.1.0. Motif : l'autorisation de faire table rase du schéma
-ne vaut que tant qu'aucune vraie copropriété n'a encodé quoi que ce soit. Elle tombe
-à la première bêta.
+## 1. Vue d'ensemble
 
-**Conséquence assumée** : la mise en ligne recule. C'est un choix de périmètre, pas
-un dérapage.
+**309 paquets de travail** : 202 issues ouvertes, 86 constats de la revue des personas et du rétrofit, 21 paquets ajoutés par la relecture du 2026-12-23.
 
-## Règle d'entrée en 0.1.0
+| Lot | Contenu | Paquets | Prêts | Jours | Tours | Sortie |
+|---|---|---:|---:|---:|---:|---|
+| **0** | Reprendre le cadrage | 14 | 0 | 7.50 | 30 | Les corrections sont faites et le PO signe les stories du lot 1. |
+| **1** | Le filet | 42 | 37 | 28.75 | 115 | `harness/ci.sh` est vert sur le commit, et Actions tourne. |
+| **2** | Protéger la donnée d'autrui | 62 | 1 | 39.25 | 157 | Les invariants 1 et 2 ont un test qui rougit ; une restauration a réussi. |
+| **3** | L'ACP au centre | 31 | 4 | 22.25 | 89 | Une ACP change de syndic sans perte, et l'ancien ne voit plus rien. |
+| **4** | L'assemblée et les comptes | 32 | 4 | 23.75 | 95 | Une AG va de la convocation au PV ; les quotes-parts tombent au centime. |
+| **5** | Écrans, communauté, parcours filmés | 88 | 52 | 67.25 | 269 | Les six parcours du PRD sont filmés, sans scénario rouge. |
+| **6** | Dire vrai et trouver un pilote | 18 | 0 | 11.00 | 44 | Aucune affirmation publique sans source ; une ACP pilote nommée. |
+| **7** | Recevoir et taguer | 6 | 0 | 4.50 | 18 | Aucun no-go ouvert, revue humaine signée, tag posé par le PO. |
+| **8** | Longue portée, après le tag | 16 | 0 | non chiffré | — | Chaque issue a son brief. Ce lot ne retient pas le tag (A1). |
+| | **Total** | **309** | **98** | **204.25** | **817** | |
 
-> Entre en 0.1.0 ce qui **porte un invariant du registre RFC-0002** ou **rend le
-> modèle irréversible**. Reste en 0.2.0 ce qui est un **mécanisme de mise en œuvre**.
+- **Déjà au backlog signé** : 191.25 jours. **Ajoutés ici, non signés** : 13.00 jours.
+- **À retrancher sans doute** : 29 issues marquées « à fermer ? », soit 14.50 jours. Le PO ferme, sur preuve.
+- Les jours mesurent le temps du superviseur (S 0,5 · M 0,75 · L 1), les tours le coût des agents. Première passe, jamais resserrée sur du réel. Le temps des gardiens et du pentester **n'est pas compté** : il n'a jamais été mesuré.
 
-Elle a tranché les stories slice-4 : #576, #581, #582, #583 et la part « signatures
-du PV » de #578 passent en 0.1.0 ; #577 (itsme/eID), #579 (adaptateurs eIDAS) et
-slice-5 restent en 0.2.0.
+**Enchaînement.** 0 → 1 → 2 → 3 → 4 → 5 → 7 → 8. Le lot 6 avance en parallèle dès la fin du lot 0. Dans le lot 1 : EXP-14, puis le reste du bloc A, puis RET-01. C9.6 passe avant le lot 3, dont les migrations ne se défont pas.
 
-## Tracks
+## 2. Ce que le PO doit trancher
 
-### Track J — Jumeau juridique (nouveau, chemin critique)
-
-| Lot | Contenu | État |
-|---|---|---|
-| J0 | Contextes bornés + `tests/architecture.rs` | **fait** `a17ea6b1` |
-| J1 | `PieceDeGestion`, `perimetre_du_mandataire`, `SyndicMandate` | **fait** `2529104c` |
-| J2 | `acp_id` sur `budget`, `call_for_funds`, `journal_entry`, `etat_date`, `meeting`, `convocation` | **fait** `380fa2f3` `b517298d` `1126d3cd` `a7b785d3` `fa8f206d` |
-| J3 | Puis `owner_contributions`, `payment_reminders` | **fait** `1126d3cd` `5a098e37` |
-| J4 | `account_balances` recalculée par ACP | **fait** `2c38da55` |
-| J5 | Garde d'écriture sur les routes non protégées — #694, #663 | **fait** `1ea85683` (dette bornée à 69, 5 gardes posées) |
-| J6 | Les 11 invariants absents — #737 à #747 | **fait, 11 sur 11** |
-| J7 | Les 9 partiels — #748 à #756 | **fait, 9 sur 9** |
-| J8 | `registre_legal.rs` exécutable + rapport de conformité pour juriste | **fait** `df2259f6` |
-
-**Couverture côté loi** : **29 sur 29**. Le registre est exécutable : deux tests
-d'intégrité vérifient que chaque invariant désigne un module et un test qui
-existent encore, si bien qu'il ne peut plus se désynchroniser en silence.
-
-Il ne prouve pas qu'un invariant est *correctement* implémenté — c'est le travail
-des tests eux-mêmes — mais qu'il est *encore là*. La distinction est écrite dans le
-module, pour qu'on ne lise pas la couverture comme une garantie de justesse.
-
-**Le Track J est terminé.**
-
-Livrés depuis, chacun par la boucle rouge-vert avec son article cité dans le nom
-du test :
-
-| Article | Invariant | Issue |
-|---|---|---|
-| 3.86 § 3 al. 7 | part du fonds de réserve annoncée à l'appel de fonds | #737 |
-| 3.86 § 3 al. 8 | solidarité des titulaires en cas d'usufruit | #739 |
-| 3.87 § 7 | plafonds de procuration, vérifiés à la clôture du vote | #742 |
-| 3.87 § 9 | le prestataire ne vote pas sur sa propre mission | #743 |
-| 3.89 § 5, 15° | régime comptable dérivé du décompte légal des lots | #746 |
-| 3.85 § 3, 3° | fenêtre statutaire de l'AG ordinaire, et le préavis des propositions | #747 |
-| 3.86 § 1er | personnalité juridique aux deux conditions, avec l'asymétrie du § 2 | #740 |
-| 3.86 § 3 al. 4 | fonds de réserve exigible à cinq ans, plancher de 5 % | #738 |
-| 3.87 § 2 | AG sur requête d'un cinquième des parts, et la sanction du silence | #741 |
-| 3.87 § 12 | PV consigné au registre et transmis sous trente jours | #744 |
-| 3.89 § 5, 13° | contrat lié au syndic : autorisation **préalable** | #745 |
-
-**Aucun invariant du registre n'est plus absent.** Les neuf partiels restent, et
-ce sont eux qui portent le solde vers la cible de 29.
-
-Ce que ces onze itérations ont appris, et qui n'était pas dans le registre :
-
-- **la règle du poids de l'Art. 3.87 § 7 interdit à un majoritaire d'emporter
-  un vote seul.** Un copropriétaire à 550/1000 la viole dès qu'il vote ;
-- **le décompte de l'Art. 3.89 § 5, 15° n'est pas celui de l'acte de base** :
-  quinze appartements, quinze caves et vingt parkings font cinquante lots à
-  l'acte et quinze au sens de l'article ;
-- **l'asymétrie de l'Art. 3.86 § 2** : une ACP non transcrite ne peut pas
-  opposer sa personnalité à un tiers, mais ce tiers peut la lui opposer ;
-- **l'antériorité de l'Art. 3.89 § 5, 13°** : une autorisation votée après
-  signature ne régularise rien.
-
-Chacune de ces quatre lectures aurait pu passer inaperçue dans une
-implémentation qui se contente du sens apparent du texte.
-
-**Le dossier de gestion couvre neuf familles de pièces** : charge, budget, appel de
-fonds, quote-part, écriture, assemblée, convocation, état daté, relance. Chacune
-porte son ACP, et le scénario de passation
-(`le_dossier_de_gestion_suit_lacp_lors_dune_passation`) les fait toutes changer de
-mandataire sans qu'aucune ne bouge.
-
-**Deux limites connues, écrites sur place plutôt que découvertes plus tard** :
-`accounts` (le plan comptable) reste rattaché à l'organisation alors que l'AR du
-12/07/2012 le fixe au niveau de l'ACP ; et le filtre de `meeting_repository_impl`
-interpole l'identifiant au lieu de le lier.
-
-### Track K — Dette bloquante reprise du WBS précédent
-
-| Lot | Contenu | Issue |
-|---|---|---|
-| K1 | Plancher Playwright smoke, borné par l'instabilité CI | #696, #548, #723 |
-| K2 | Cascade `Result<_, String>` → `AppError` | #555 (**différé 0.2.0**, non bloquant) |
-| K3 | Reliquat `f64` monétaire | **fait** `da711473` — le gate est vert, #433 fermée |
-| K4 | Vulnérabilités | **partiel** `d85f80c9` — npm à **zéro**, #674 fermée. #432 : deux alertes restantes, corrigées localement, se fermeront quand le correctif atteindra `main` |
-| K5 | Contrat OpenAPI | **fait** `c3f736b6` `09ddca66` — #734 et #732 fermées, cliquet 440 → 425 |
-| K6 | Bugs fonctionnels ouverts | **fait pour ce qui est corrigeable ici** — #552, #553, #554, #662, #721, #722 fermées. Restent #718 (comportement sous charge) et #731 (DNS du VPS), qui demandent l'environnement réel |
-| K8 | Observabilité et code mort | **fait** `8aa6b59d` — #719 et #720 fermées |
-| K7 | Auto-merge Dependabot sans gate CI | **fait** `7c90d191` — #659 fermée |
-
-### Track R — Recette navigateur et revue de design, 2026-09-04 au 06
-
-Cinq sessions de recette humaine par Cowork sur la production, plus une revue de design
-frontend reçue le 06. **Trente et une issues ouvertes le 2026-09-06**, toutes au périmètre
-de la 0.1.0 par décision du 06.
-
-Les rapports ont trouvé de vraies choses et **quatre faux diagnostics**, redressés par la
-mesure : le « crash API » était un bannissement CrowdSec, la « régression CORS » le même
-bannissement, `onclick: null` est le comportement normal de Svelte 5, et « 7 modules
-communautaires sans backend » venait de sondages sur des chemins que personne n'appelle.
-Le testeur a lui-même trouvé et corrigé un biais de son outil — une échelle de 1,125 sur
-ses coordonnées de clic — qui lui faisait manquer toutes les petites cibles.
-
-#### R1 à R13 — recettes 1 à 4
-
-| Lot | Contenu | Issue | État |
+| # | Question | Proposition | Bloque |
 |---|---|---|---|
-| R1 | **Fuite inter-organisations sur les routes imbriquées.** Un syndic lisait les bulletins nominatifs d'une autre copropriété. 2 routes fermées, **73 restent sans identité** sur 310 | #772 | **partiel** |
-| R2 | Plafonnement Art. 3.87 § 7 appliqué à la lecture, plus seulement à la clôture | #767 | **fait** |
-| R3 | L'écran de résultat de vote comptait des têtes quand l'API compte des voix | #773 | **fait** |
-| R4 | Modules communautaires : le frontend appelle des chemins par ACP, le serveur sert par immeuble. 111 points d'entrée dorment | #779, #768 | ouvert |
-| R5 | `register` reposait la session sur l'appelant authentifié | #769 | **fait** |
-| R6 | Page RGPD en anglais, intitulés, boutons et paragraphes | #774 | **fait** |
-| R7 | « Clôturer le vote » sans effet : le champ `total_voting_power` était obligatoire et le frontend envoyait `{}` | #776 | **fait** |
-| R8 | Annonces : création invisible, filtre en chargement infini, énumérations brutes | #775 | **fait** |
-| R9 | Inscription orpheline, « mot de passe oublié » sans backend | #771 | **fait** |
-| R10 | Boutons de création d'immeuble et de lot cachés au syndic | #778 | **fait** |
-| R11 | CrowdSec bannit les testeurs à cause de nos propres 404 | #766 | **palliatif** — liste blanche posée, la cause tient à R4 |
-| R12 | Test intermittent : un UUID aléatoire contenant « 400 » bloquait le déploiement | #777 | **fait** |
-| R13 | Contrat OpenAPI absent pour `/expenses` et `/invoices` | #765 | ouvert |
+| D1 | Quand accepter une donnée réelle ? (REL-01) | Fin du lot 4 : les invariants 3 à 5 ne sont prouvés qu'aux lots 3 et 4 | lot 0 |
+| D2 | Réactiver GitHub Actions (EXP-01, A2) | Oui, avant le bloc A | lot 1 |
+| D3 | Signer les 34 stories du lot 1 | Après les corrections du lot 0 | lot 1 |
+| D4 | Avancer la recherche du pilote (REL-10) | Oui : lot 6, en parallèle | GO |
+| D5 | Fusionner foyer#123 : pentester à chaque story, chasse avant livraison | Après deux corrections : le rôle qui livre ignore la phase R, et le test par story n'est pas borné | lots 2 et 7 |
+| D6 | Avis qualifiés : quorum à 50 %, base légale (A10, A11) | À demander tout de suite, délai externe | lots 1, 4 |
 
-#### R14 à R18 — recette 5
+## 3. Où chaque promesse est prouvée
 
-| Lot | Contenu | Issue | État |
+| Invariant du brief | Capacités | Lot |
+|---|---|---|
+| 1. Un identifiant reçu ne donne jamais accès hors périmètre | C4.1, C4.7 | 2, puis 3 |
+| 2. Le rôle décide du geste | C4.1, REL-15 | 2 |
+| 3. Montants, quotités et quorum calculés par le serveur | C1.1, C2.5 | 4 |
+| 4. Un transfert d'ACP ne perd rien | C1.7 | 3 |
+| 5. La somme des quotes-parts égale l'appel | C2.5 (TST-08) | 4 |
+
+## 4. Qui tient, qui relit
+
+Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo** (REL-14). Celui qui tient n'est jamais celui qui relit. Le product owner relit `@happy` partout et décide seul des points irréversibles.
+
+| Persona | Tient | Relit |
+|---|---|---|
+| analyste | C14.3, C14.4 | — |
+| appsec | — | C9.3, C4.1, C4.8, C4.9, C12.1, C1.7, C4.7, C4.2, C1.1, C2.6, C1.2, C1.5, C1.6, C3.1, C4.4 |
+| architecte | C14.2, REL-16 | — |
+| architecte-securite | REL-03, REL-12, REL-15 | C4.1, C4.8, C4.9, C9.6, C1.7, C4.6, C4.7, C10.1, C3.2, C3.3, C9.1, C9.4, C14.3 |
+| chasseur-de-failles *(foyer#123)* | REC-02 | — |
+| chef-de-projet | C7.3, C9.5, REL-10, REL-13 | — |
+| chercheur-ux | C2.6, C5.1, C1.6, C5.3, C6.1, REC-04 | C4.9, C4.2, C4.4, C8.1, C8.2, C13.2, C14.2 |
+| csi-engineer | C9.4 | C7.3, C7.2, C8.4 |
+| dpo | C12.1, C12.2 | C4.8, C4.6, C14.3 |
+| estimateur-capacite-cout | REL-09 | C14.1 |
+| growth-engineer | — | C13.2 |
+| juriste-contrats | — | C12.2, C13.1 |
+| lead-developer | C4.1, C4.8, C4.9, C1.7, C4.6, C4.7, C4.2, C1.1, C1.3, C2.4, C2.5, C1.2, C1.4, C1.5, C2.3, C3.1, C3.2, C3.3, C4.4, C4.5 | — |
+| mainteneur-securite | C9.3, REL-02 | — |
+| platform-engineer | C7.4, C7.1, C9.6, C9.1, C9.2, C14.1, REL-14, REC-01, REC-03 | C9.5 |
+| product-manager | C10.1, REL-01, REL-05 | — |
+| scrum-master | REL-07 | — |
+| stratege-produit-marche | C13.1, C13.2 | C14.4 |
+| support-engineer | C8.4 | — |
+| testeur-exploratoire | C8.1, C8.2, C8.3 | C5.2, C5.1, C1.6, C3.1, C5.3 |
+| testing-engineer | C5.2, C7.2, REL-04, REL-06, REL-08, REC-05 | C7.4, C7.1, C12.1, C1.1, C1.3, C1.8, C2.4, C2.5, C2.6, C1.2, C1.4, C1.5, C2.3, C3.2, C3.3, C4.5, C6.1, C8.3, C9.2 |
+| validateur | REL-11 | — |
+| veilleur-mutants | — | C7.4, C2.5 |
+| veilleur-reglementaire | C1.8 | C1.7, C1.1, C1.3, C2.4, C2.5, C1.2, C1.4, C1.5, C2.3, C12.2 |
+| pentester *(foyer#123)* | — | 115 paquets des 23 capacités exposées, au sixième temps de la story |
+
+## 5. Les paquets, lot par lot
+
+État : **prête** (les huit éléments BMAD sont présents, contrôle de forme), **à écrire**, **à signer** (ajouté par la relecture), **chapeau** (compté dans ses filles), **à fermer ?**. *Réservé* : faille non corrigée, détail hors dépôt.
+
+### Lot 0 — Reprendre le cadrage
+
+*14 paquets, 7.50 jours. Sortie : Les corrections sont faites et le PO signe les stories du lot 1.*
+
+| Paquet | À faire | Pourquoi | Tient | Taille | Dépend de | Bloque |
+|---|---|---|---|---|---|---|
+| REL-01 | Fixer une seule date d'entrée des données réelles | Trois versions : brief §14 « avant la vague 2 », RELEASE.md « fin de la vague 2 », brief §11 « vagues 1 à 4 ». | product-manager | S | — | signature |
+| REL-02 | Étendre EXP-14 aux dépendances npm | La lettre ne nomme que deux PR cargo ; #1053 exige aussi un audit npm vert. | mainteneur-securite | S | — | EXP-14 |
+| REL-03 | Rendre RET-03 et SEC-04 tenables et discrets | Vingt exigences vertes en vague 1 alors que leurs correctifs sont en vague 2 ; la sortie d'une CI publique ne doit pas lister les manques. | architecte-securite | S | — | RET-03, SEC-04 |
+| REL-04 | Sortir le quorum à 50 % de TST-15 jusqu'à l'avis juridique | TST-15 exige des bornes exactes en vague 1 ; A11 attend un avis et TST-10 est en vague 4. | testing-engineer | S | — | TST-15 |
+| REL-05 | Compléter la matrice rôle × geste | Absents : superadmin, encodeur et émetteur, transfert d'ACP, invitation, procurations. L'appel de fonds est validé par le syndic au brief §10bis, émis par le comptable seul au PRD. | product-manager | M | — | lot 2 |
+| REL-06 | Dire ce que « vert » couvre au tag | Un gate long peut sortir de ci.sh, et ci-complet.sh ne contrôle que les déclarations. Exiger intégration, BDD et Playwright sur le commit du tag. | testing-engineer | S | — | REC-05 |
+| REL-07 | Déclarer la dépendance à GitHub Actions | #940, #1149 et TST-07 ont besoin d'Actions ; seule #1142 le déclare. | scrum-master | S | — | signature |
+| REL-08 | Revoir TST-12 | Réactive les tests des clés API, désactivées par A4 ; et une issue fermée ferait rougir un commit inchangé. | testing-engineer | S | — | TST-12 |
+| REL-09 | Rechiffrer et découper TST-04 | 102 étapes Then sur 862 sans assertion visible (recherche textuelle, à confirmer), pour une journée prévue. | estimateur-capacite-cout | S | — | TST-04 |
+| REL-10 | Donner un rang à C10.1 et avancer C13.2 | C10.1 est un Must sans rang. C13.2 est au rang 5 alors que A3 exige un pilote pour le GO. | chef-de-projet | S | — | signature |
+| REL-11 | Refaire la validation sur le contenu | 84/100 : trois termes sur quatre comptent une présence ; 98 stories sur 272 portent les huit éléments. | validateur | S | — | signature |
+| REL-12 | Séparer les identifiants SEC-01 et SEC-001 | Les constats SEC-01 à SEC-15 et les exigences SEC-001 à SEC-020 se confondent, ce que trace-sec devra lire. | architecte-securite | S | — | RET-03 |
+| REL-13 | Refaire le Gantt et le RICE sur ce périmètre | Rangs, dépendances et domaines datent de l'ancien périmètre ; l'hôte décrit (4 cœurs, 14 Go) n'est plus celui du projet. | chef-de-projet | M | — | lot 1 |
+| REL-14 | Rendre les personas Foyer appelables dans KoproGo | .claude/agents ne contient aucun agent Foyer : les gardiens de tags ne sont appelés par rien. | platform-engineer | S | — | lot 1 |
+
+### Lot 1 — Le filet
+
+*42 paquets, 28.75 jours. Sortie : `harness/ci.sh` est vert sur le commit, et Actions tourne.*
+
+#### 1.C7.4 — Un même jeu de gates en local, sur feature/dev et sur main
+
+**Must** · exigence : FR-009 · 19.00 j · tient : platform-engineer · relisent : testing-engineer, veilleur-mutants
+
+| Paquet | Intitulé | Taille | État | Dépend de |
+|---|---|---|---|---|
+| #938 | garde-chemins-api sous-compte : les gabarits à deux interpolations lui échappent | S | prête | — |
+| #940 | La branche déployée n'exécute jamais la campagne e2e : 7 specs sur 113 | M | prête | RET-01, EXP-01 (ajoutée) |
+| #957 | Le gate integration est inscrit vert et rouge en CI : sept tests de vote en AG refusés en 403 | S | à fermer ? | — |
+| #958 | garde_paniques_en_production compte les commentaires : expliquer un correctif fait monter le c… | S | à fermer ? | — |
+| #959 | Aucune garde ne confronte les ancres des personas au code : journal-entry-form a survécu à son… | S | à fermer ? | — |
+| #1039 | fix(hooks): le pre-push vérifie l'arbre des conteneurs de dev, pas le commit poussé | M | prête | RET-01 |
+| #1048 | ci(make): le Playwright de make ci n'est pas bloquant, 155 échecs passent en vert | M | prête | RET-01 |
+| #1088 | test(e2e): 3 scénarios Documentation Vivante rouges dans une étape non bloquante | M | prête | #1048 |
+| #1093 | fix(hooks): l'export OpenAPI vide openapi.json quand il échoue et cache l'erreur | S | prête | — |
+| #1140 | ci(build): binaires périmés entre worktrees qui partagent un volume de build | M | prête | #1039 |
+| #1141 | fix(hooks): le pre-commit indexe aussi les liens symboliques non suivis | S | prête | — |
+| #1142 | ci: un barrage rouge sur feature/dev ne prévient personne | S | prête | EXP-01 |
+| #1144 | fix(hooks): un push coupé après un hook vert d'une heure et demie | M | prête | #1039 |
+| #1149 | ci: les gates scriptés du barrage ne tournent ni au pre-push ni sur les PR | M | prête | RET-01, EXP-01 (ajoutée) |
+| SEC-04 | Rendre la garde automatique de cloisonnement plus précise | M | prête | — |
+| TST-03 | Faire échouer les scénarios BDD dont une étape n'est pas définie | M | prête | RET-01 |
+| TST-04 | Remplacer les étapes BDD qui n'affirment rien | L | prête | TST-03 |
+| TST-06 | Rendre décisifs les tests d'API sans assertion ou trop permissifs | L | prête | RET-01 |
+| TST-07 | Exécuter en CI les 4 harnais d'intégration que la garde ne voit pas | S | prête | RET-01, EXP-01 (ajoutée) |
+| TST-12 | Réactiver ou retirer les tests Playwright désactivés | M | prête | RET-01 |
+| TST-14 | Faire tourner les suites MCP et grille, ou les retirer | S | prête | RET-01 |
+| TST-15 | Installer un catalogue de mutants déclarés | M | prête | TST-03, TST-06, REL-04 (ajoutée) |
+| EXP-01 | Réactiver GitHub Actions : aucun commit n'est construit ni déployé depuis le gel du 16-12 | S | prête | geste du PO |
+| RET-01 | Entrée unique harness/ci.sh et AGENTS.md, sous les noms de gates Foyer | M | prête | — |
+| RET-02 | Plancher : secrets triés, SBOM, réversibilité exécutée des nouvelles migrations | L | prête | RET-01 |
+| RET-03 | Modèle de menaces SEC-xxx et gate trace-sec sur les frontières de confiance | L | prête | SEC-04, REL-12 (ajoutée) |
+| RET-04 | SAST et fuzz du contrat, d'abord en rapport trié | L | prête | RET-01 |
+
+#### 1.C7.3 — La boucle d'agents peut tourner
+
+**Must** · exigence : ses issues · 1.00 j · tient : chef-de-projet · relisent : csi-engineer
+
+| Paquet | Intitulé | Taille | État | Dépend de |
+|---|---|---|---|---|
+| #999 | Rétrofit de KoproGo avec l'autopilote Foyer (porte rétrofit du jalon zéro) | L | prête | RET-01 |
+
+#### 1.C7.1 — La recette peut se connecter et s'exécuter
+
+**Must** · exigence : ses issues · 3.50 j · tient : platform-engineer · relisent : testing-engineer
+
+| Paquet | Intitulé | Taille | État | Dépend de |
+|---|---|---|---|---|
+| #880 | Le gate e2e mesure contre un backend en hot reload : une recompilation en cours de campagne pr… | M | prête | — |
+| #942 | Campagne e2e : 2 échecs restants, tous deux des décisions | S | prête | #1048 |
+| #954 | La base de recette grossit de ~640 organisations par campagne : le gate se dégrade tout seul | S | à fermer ? | — |
+| #955 | 630 lignes de monde de scénario que personne n'importe, et dont le message d'erreur envoie dan… | S | à fermer ? | — |
+| #966 | Characterization E2E Gate rouge depuis le 2026-09-14 | M | prête | #1048 |
+| #983 | check-no-local-helpers.sh est rouge depuis quatre mois et rien ne l'exécute | S | prête | RET-01 |
+
+#### 1.C9.3 — Les vulnérabilités connues sont fermées
+
+**Should** · exigence : ses issues · 5.25 j · tient : mainteneur-securite · relisent : appsec
+
+| Paquet | Intitulé | Taille | État | Dépend de |
+|---|---|---|---|---|
+| #432 | Security — 14 dependabot vulnerabilities sur main (5 high / 3 moderate / 6 low) | M | prête | — |
+| #1053 | ci(security): audits et lint IaC rouges, la promotion sur main est bloquée | M | prête | EXP-14, EXP-10 |
+| EXP-02 | Constat réservé (détail remis au PO hors dépôt) | S | prête, réservé | EXP-14 |
+| EXP-03 | Constat réservé (détail remis au PO hors dépôt) | S | prête, réservé | EXP-14 |
+| EXP-10 | Constat réservé (détail remis au PO hors dépôt) | S | prête, réservé | EXP-14 |
+| EXP-11 | Écrire le plan de gestion des vulnérabilités et compléter la politique de divulgation | M | prête | — |
+| EXP-13 | Épingler images de base et actions par empreinte, et scanner l'image publiée | M | prête | RET-01 |
+| EXP-14 | Constat réservé (détail remis au PO hors dépôt) | M | prête, réservé | REL-02 (ajoutée) |
+
+### Lot 2 — Protéger la donnée d'autrui
+
+*62 paquets, 39.25 jours. Sortie : Les invariants 1 et 2 ont un test qui rougit ; une restauration a réussi.*
+
+| Paquet | À faire | Pourquoi | Tient | Taille | Dépend de | Bloque |
+|---|---|---|---|---|---|---|
+| REL-15 | Écrire la décision d'accès unique (ADR, puis port) | Première décision structurante de l'architecture, sans issue ni story. Le lot 3 en change la source : du cabinet au mandat. | architecte-securite | L | REL-05 | C4.1 |
+| REL-16 | Écrire les ADR restants : modules désactivés, migrations, sauvegarde, conservation | Listés dans l'architecture, sans paquet. Celui des migrations et celui des sauvegardes précèdent le lot 3. | architecte | M | — | lot 3 |
+
+#### 2.C4.1 — Toute route décide de l'identité qu'elle reçoit
+
+**Must** · exigence : FR-004 · 14.50 j · tient : lead-developer · relisent : architecte-securite, appsec · exposée
+
+| Paquet | Intitulé | Taille | État |
 |---|---|---|---|
-| R14 | **Les erreurs 400 nomment le champ fautif et l'interface le jette.** Trois coupures dans `api.ts` et `error.utils.ts`. Deux extracteurs de `details` existent déjà et **ne peuvent jamais fonctionner** | #782 | ouvert |
-| R15 | `acp_id` absent du formulaire d'immeuble pour un syndic. **Régression introduite par R10** : le bouton a été ouvert, pas le champ | #783 | ouvert |
-| R16 | L'envoi de convocation exige `recipient_owner_ids` que l'interface ne peut pas constituer | #784 | ouvert |
-| R17 | « Reporter » : **faux positif**, le bouton fonctionne. Un `prompt()` rejeté par l'outil de test expliquait tout. Reste à remplacer les dialogues natifs et à corriger le journal d'audit du report | #785 | **partiel** |
-| R18 | Le type `Vote` du frontend ne correspond pas au DTO servi ; clé `notices.draft` affichée en clair | #786 | **fait** |
-| R22 | **La PWA n'a jamais fonctionné** : le service worker échoue à l'installation depuis novembre 2025, deux icônes du manifeste répondent 404 | #804 | ouvert |
-
-#### R28 — la preuve était écrite et ne s'exécutait pas (#540, #828)
-
-Deux mesures faites le 2026-09-06, et elles se ressemblent.
-
-**32 scénarios BDD sur 688 étaient SAUTÉS** — vingt-deux étapes sans
-implémentation, dont douze dans `convocations.feature` et sept dans
-`age_requests.feature`, les deux fichiers les plus chargés juridiquement. Un
-scénario sauté ne compte ni comme succès ni comme échec : il est écrit, lu en
-revue, cité comme couverture, et n'exécute aucune assertion.
-
-Le parcours « Résidence du Parc Royal » est désormais implémenté : dix
-copropriétaires nommés avec leurs tantièmes, un syndic non copropriétaire, un
-locataire, et le cycle création → programmation → envoi. Il rend vérifiables
-l'Art. 3.87 § 3 (tous les copropriétaires, y compris Jeanne Devos qui n'a pas
-de courriel), le § 5, 6° (le locataire informé sans droit de vote) et le § 7
-(procurations).
-
-**25 specs Playwright sur 299 échouaient sans que rien ne le dise.** Le job
-était `skipped` — pas `failure` — parce qu'il dépend de jobs qui échouaient.
-Les rendre verts l'a rallumé. Les 25 échecs sont concentrés sur les parcours
-du comptable et rendent `401` : une absence d'identité, pas un refus de
-droits. Ils **précèdent** la correction de #769 (vérifié sur `45308a3`).
-
-C'est le motif dominant du produit appliqué à sa propre vérification : la
-preuve était écrite, elle ne s'exécutait pas, et son silence passait pour un
-succès.
-
-#### R26 — les 17 routes de dépenses entrent au contrat (#765)
-
-`docs/api/openapi.json` ignorait toutes les routes `/expenses` et `/invoices` :
-zéro sur dix-sept. C'est la racine de la dérive de types qui a occupé toute la
-journée du 2026-09-06 — sans contrat, le frontend écrit ses types à la main, et
-`line_items` a pu diverger sans que rien ne le signale.
-
-Sept DTO reçoivent `utoipa::ToSchema`, les dix-sept gestionnaires leur
-annotation, et le registre les déclare. Le contrat passe de **143 à 158
-routes** et de **142 à 150 schémas**.
-
-#### R27 — 46 appels du frontend ne correspondent à aucune route (#779)
-
-Mesuré en comparant `frontend/src/lib/api/*.ts` aux attributs de route du
-backend. Deux abstractions dominent, et ce ne sont pas des renommages :
-
-| Le frontend suppose | Le serveur sert | Écart réel |
-|---|---|---|
-| `/bookable-resources` (17 appels) | `/resource-bookings` | une ressource décrite hors de ses réservations, ou pas |
-| `/loans` (15 appels) | `/shared-objects/{id}/borrow` et `/return` | un prêt-entité porte historique, échéance et deux notations |
-
-Un appel vers une route absente rend 404 ; le composant affiche « aucune
-donnée », et **aucun test ne distingue une liste vide d'une route
-inexistante**. Ces 404 en rafale sont aussi ce qui faisait bannir les testeurs
-par CrowdSec (#766).
-
-`garde-chemins-api.test.ts` borne l'écart à 46. Il ne tranche pas lequel des
-deux côtés a raison — c'est un arbitrage produit — mais il refuse que l'écart
-grandisse.
-
-#### R25 — le cycle de vie d'une AG : deux verrous levés sur trois (#780)
-
-| Verrou | État |
-|---|---|
-| La convocation exigeait des destinataires que l'interface ne pouvait pas constituer | **levé** (#784) — le serveur les déduit des copropriétaires actifs |
-| « Clôturer le vote » sans effet | **levé** — `total_voting_power` optionnel, dénominateur lu sur l'immeuble |
-| Une AG créée trop près de sa date ne peut être ni convoquée ni reportée | **levé le 2026-09-06** |
-
-Le troisième n'était pas une règle fausse mais une règle **annoncée trop
-tard** : l'Art. 3.87 § 3 impose quinze jours de préavis, et l'application ne le
-disait qu'au clic sur « Créer une convocation », quand il ne restait plus qu'à
-supprimer l'assemblée.
-
-`domain/copropriete/delai_de_convocation.rs` répond désormais « peut-on encore
-convoquer régulièrement pour cette date ? », l'API sert le verdict sur chaque
-assemblée, et la modale de création **avertit à la saisie**, avec la date
-limite d'envoi et le nombre de jours manquants.
-
-**Il n'interdit rien**, et c'est délibéré : le texte prévoit lui-même
-l'urgence, une assemblée peut être encodée après coup pour tenir le registre,
-et une seconde convocation subit la date de l'échec précédent. Un avertissement
-qui bloquerait rendrait ces trois cas impossibles.
-
-La règle est écrite deux fois — domaine et navigateur — parce qu'au moment de
-la saisie l'assemblée n'existe pas encore. `delai-convocation.test.ts` lit donc
-`minimum_notice_days` **dans la source Rust** et refuse que les deux nombres
-s'écartent : c'est une règle écrite deux fois qui a produit #773.
-
-**Reste pour clore #780** : le parcours complet mené au navigateur, de la
-création de l'AG à sa clôture, sans requête forgée.
-
-#### R1 — état au 2026-09-06 : 73 routes gardées sur 81 (#772)
-
-Le relevé initial comptait 73 routes imbriquées sans aucune identité. Il en
-reste **8**, et aucune ne se règle en ajoutant un garde : chacune demande une
-décision.
-
-Quatre gardes nouvelles sont venues compléter les quatre existantes —
-`verify_owner_org_access`, `verify_document_org_access`,
-`verify_unit_org_access`, `verify_convocation_org_access`. Les quatorze routes
-portées par un copropriétaire méritent d'être signalées à part : elles
-servaient **nominativement** ce qu'une personne doit et ce qu'elle a payé.
-
-**Et le cliquet lui-même était faux.** Il comptait la présence du paramètre
-`AuthenticatedUser` — nécessaire, pas suffisant. Un script d'insertion a posé
-ce paramètre sans la garde qui l'emploie ; le cliquet l'aurait comptée
-protégée, et seul l'avertissement `unused variable` du compilateur l'a trahie.
-Un second cliquet mesure désormais l'effet : **109 routes prennent l'identité
-sans jamais l'employer**, majorant à trier.
-
-**Le seul arbitrage restant** porte sur les quatre routes de campagne d'énergie :
-un achat groupé s'adresse peut-être à des personnes qui ne sont copropriétaires
-de rien, mais `consent` et `consumption` touchent à un consentement RGPD.
-
-#### R23 — cinq rôles sur quatorze n'ont aucune navigation (#814)
-
-Trouvé en cadrant les personas prestataire et conseil de copropriété.
-`canSee()` reconnaît six noms de rôle ; le serveur en sérialise quatorze.
-`board_member`, `contractor`, `accountant.encodeur` et `accountant.emetteur`
-tombent en fail-closed — et `community.moderator` aussi, parce que l'interface
-compare à `community-moderator`, avec un trait d'union là où le serveur écrit
-un point.
-
-Les huit blocs de menu de `Navigation.svelte` rendent alors `false`, et le
-message de secours ne se déclenche pas : il teste l'**absence** de rôle, or ces
-comptes en ont un. Ils reçoivent une barre avec un logo et un bouton de
-déconnexion.
-
-Ces rôles ne sont pas décoratifs : neuf routes `/board-decisions`, dix
-`/board-members`, vingt-et-une `/tickets`, quinze `/contractor-reports`, et les
-écrans qui vont avec. **Sixième occurrence du motif dominant** — écrit, testé,
-inatteignable.
-
-**Bloque D1e, D1f et D2d** : deux de leurs étapes ne peuvent pas être jouées au
-navigateur tant que la barre est vide.
-
-#### R19 à R21 — revue de design frontend, « Part 0 »
-
-Dix défauts de code, **vérifiés un par un**, une issue chacun. La refonte UX elle-même
-reste **hors 0.1.0** : son étape principale, le passage du périmètre à l'ACP dans le modèle
-de données et `permissions.ts`, touche la même zone que R1, où 73 routes n'ont toujours
-aucune identité.
-
-| Lot | Contenu | Issue |
-|---|---|---|
-| R19 | **Le jeton JWT et le `localStorage` écrits dans la console du navigateur** | #787 |
-| R20 | Classes Tailwind interpolées : les styles ne sont jamais générés (tableau comptable, grille du conseil) | #788, #789 |
-| R21 | Dette de forme : configuration Tailwind morte, `theme-color` périmé, activité inventée à Paris et Lyon, énumérations brutes, accent manquant, piège de focus absent, desktop-first | #790, #796, #791, #792, #793, #794, #795 |
-
-#### Ce que ce track apprend, et qui dépasse ses lots
-
-**La majorité des défauts trouvés sont des capacités écrites, testées et inatteignables.**
-Les modules communautaires, la page d'inscription, les boutons de création, le plafonnement
-des voix, la clôture du vote, les deux extracteurs de `details`, la règle de l'Art. 3.87 § 3
-al. 3 sur l'accord préalable au courriel : dans chaque cas le code existe, ses tests passent,
-et rien n'y mène.
-
-**Nos tests prouvent que le code marche tout en masquant qu'on ne peut pas y arriver.** Ce
-motif n'est visible que par un humain devant un navigateur, et cinq recettes l'ont confirmé.
-
-**Une seconde cause commune est apparue en recette 5** : le frontend et le serveur ne
-s'accordent pas sur les noms de champs, et rien ne le détecte — `acp_id`,
-`recipient_owner_ids`, `total_voting_power`, `vote_choice`, `voted_at`, `content`. C'est
-R13 : sans contrat OpenAPI, le frontend écrit ses types à la main et ils dérivent.
-
-#### R24 — deux énumérations, un seul nom de schéma (#819)
-
-Trouvé en réparant la CI. `payment_method.rs` et `payment.rs` déclarent chacun
-un `PaymentMethodType`, l'un à deux variantes, l'autre à quatre. utoipa ne
-publie qu'un schéma par nom : le contrat annonçait `["card", "sepa_debit"]`
-partout, **y compris pour le corps de `CreatePaymentRequest`**. Sur le papier,
-aucun client engendré depuis le contrat ne pouvait enregistrer un paiement en
-espèces ni par virement manuel.
-
-Une fois le contrat rendu honnête, `svelte-check` a sorti cinq erreurs qu'il ne
-pouvait pas voir : la modale d'ajout offrait « Virement » et « Espèces », deux
-options que le serveur rejette en 400 depuis toujours, avec leurs textes d'aide
-traduits en quatre langues. **Septième occurrence du motif dominant.**
-
-**R1, R4, R14, R15 et R19 sont les plus bloquants.** R1 et R19 exposent des données. R14
-rend visible tout le reste. R15 empêche de créer un immeuble. R4 fait bannir les testeurs.
-
-### Track U — Refonte UX/UI (revue Claude Design du 2026-09-06)
-
-#### La remise de design est lisible depuis le dépôt
-
-Le projet **« Koprogo frontend review »** (`af8430c2-7cd9-494e-9b90-8b74c6e99217`,
-propriété de Farah) est accessible par le connecteur `claude_design`. Son
-`README.md` de remise fait autorité sur ce qui est demandé, et il corrige deux
-choses que le WBS supposait.
-
-**Les six maquettes sans issue ne sont pas du travail.** Le tableau « Files in
-this bundle » les classe comme des **recréations fidèles de l'existant** :
-`Syndic Dashboard (feature-dev)`, `Mobile (feature-dev)` et `KoproSidebarDev`
-reproduisent `feature/dev` ; `Landing`, `Login`, `Modules Lists`,
-`KoproSidebar` et les quatre `… Dashboard.dc.html` reproduisent `main`. Ce sont
-des références de comparaison — l'avant.
-
-**La page d'accueil et l'écran de connexion sont hors périmètre**, et la remise
-le dit : leurs défauts sont documentés dans la revue (G1–G4 pour l'accueil,
-dont l'absence des « 3 façons d'utiliser KoproGo » et du prix de 5 €/mois ;
-F1–F2 pour la connexion, dont une case « Se souvenir de moi » non
-fonctionnelle) mais **pas encore dessinés**.
-
-#### La Partie 0 de la remise est presque close
-
-La remise ouvre sur dix correctifs prérequis, « à faire d'abord, plusieurs
-éléments de la refonte en dépendent ». Neuf ont été traités le 2026-09-06 et
-le 2026-09-07, sans qu'on sache alors qu'ils formaient un bloc :
-
-| | Correctif | État |
-|---|---|---|
-| 0.1 | supprimer `tailwind.config.mjs` | fait (#790) |
-| 0.2 | aligner `theme-color` | fait (#796) |
-| 0.3 | classes Tailwind interpolées, tableau comptable | fait (#788) |
-| 0.4 | `md:grid-cols` interpolé, tableau copropriétaire | fait (#789) |
-| 0.5 | `console.log` du jeton et du `localStorage` | fait (#787) |
-| 0.6 | activité inventée à Paris et Lyon | fait (#791) |
-| 0.7 | énumérations brutes à l'écran | fait (#792) |
-| 0.8 | « Precedent » sans accent | fait (#793) |
-| 0.9 | piège de focus **+ `inert`** | **partiel** — piège fait (#794), `inert` ouvert (#831) |
-| 0.10 | inverser les points de rupture | ouvert — c'est #825 |
-
-#### Un arbitrage que la remise nomme elle-même
-
-Sa partie 6.3 signale qu'une proposition de design **contredit un test
-`@security` existant** : la barre latérale du comptable inclurait un groupe
-« Communauté », quand `Navigation.test.ts` affirme que « accountant n'a JAMAIS
-communaute ».
-
-La remise tranche par défaut : **« The test wins unless the product owner says
-otherwise. »** Et elle ajoute que si la règle doit changer, c'est une décision
-produit — mettre à jour `permissions.ts`, mettre à jour le test **avec un
-commentaire disant la nouvelle règle et son issue**, et le noter au changelog.
-Jamais supprimer l'assertion.
-
-Le même avertissement vaut pour le test qui compte **exactement cinq** menus
-métier chez le syndic : les deux entrées épinglées « Aujourd'hui » et « Mes
-ACP » ne doivent pas recevoir de `data-testid` en `navigation-menu-*`, sous
-peine de casser ce décompte.
-
-
-#### Le banc mobile, sans quoi rien du Track U n'était vérifié
-
-**Ajouté le 2026-09-11.** Les quatre projets de `playwright.config.ts` fixent
-tous `1280×720`, et les projets mobiles étaient en commentaire depuis toujours.
-Tout ce track est pourtant mobile : barre d'onglets, écran « Plus », tableaux
-défilants, zones sûres, feuille du bas. Ces composants n'étaient éprouvés que
-par Vitest, c'est-à-dire dans jsdom — **sans mise en page, sans défilement,
-sans encoche**. jsdom ne peut ni voir une cible de 14 px, ni une barre qui
-recouvre une liste : tout `getBoundingClientRect()` y rend zéro.
-
-C'est le motif dominant du dépôt vu d'un cran plus haut. Non pas une capacité
-inatteignable, mais **une capacité vérifiée dans une forme qui n'est pas la
-sienne**. Un composant mobile validé dans un DOM sans mise en page est un
-composant non validé, quelle que soit la qualité de ses tests.
-
-`playwright.mobile.config.ts` ouvre un navigateur à 393 px. Il sert `dist/` et
-simule `/api/v1/` : ni compte, ni base, ni réseau, ni démo. Cette indépendance
-n'est pas un raffinement — c'est ce qui le rend exécutable en CI, et il tourne
-au barrage depuis `2561b4dc`. La suite existante, elle, vise `koprogo.com` à
-travers une limite de débit et un bouncer, et elle est hors service depuis que
-le repli `admin123` ne vaut plus rien sur la démo (#870).
-
-Il éprouve **le build**, pas le serveur de développement. Les classes Tailwind
-interpolées, les jetons `@theme` et les valeurs arbitraires n'existent qu'après
-passage du scanner, et plusieurs défauts de ce track étaient exactement de
-cette nature.
-
-**Ce qu'il a trouvé dès sa naissance**, et qu'aucun test unitaire ne pouvait
-voir :
-
-| Mesuré | Conséquence |
-|---|---|
-| barre d'onglets `h-[74px]` avec `pb-[env(...)]` DEDANS | `box-sizing: border-box` : la zone sûre était prise SUR les 74 px, pas ajoutée. Cibles à ~40 px sur iPhone sans bouton, contre les « 56 px utilisables » promis par le commentaire |
-| `<main>` réservait `pb-[74px]` en dur | second 74 écrit ailleurs, désaccordé dès que l'encoche entre en jeu |
-| étoile « favori » du sélecteur : **14 × 20 px** | dans une ligne de 52 px qui fait autre chose, et qui arrête la propagation du clic : viser à côté AJOUTAIT UN FAVORI au lieu d'ouvrir la copropriété |
-| champ de recherche du sélecteur : 38 px | sous le minimum de 44, sur le contrôle touché en premier à chaque écran |
-
-Et une correction de ma propre lecture : j'avais déduit des classes que les
-lignes de résultat faisaient 36 px. Le navigateur a répondu 52. Lire des
-classes est une hypothèse, pas une mesure.
-
-**Ce qu'il a permis de NE PAS faire.** La liste du sélecteur devait, pensais-je,
-passer dans une feuille du bas pour sortir de sous le clavier. Mesurée, elle
-s'ouvre à 106 px et descend à 264 dans une fenêtre de 727 : elle tient
-largement au-dessus. `FeuilleDuBas` reste donc sans emploi, ce qui est dit
-plutôt que corrigé par un usage inventé.
-
-Entrée au périmètre 0.1.0 sur décision du 06. Dix-huit lots, dont l'ordre est
-contraint : U2 dépend de R1, et tout le reste dépend de U1.
-
-**Neuf maquettes Claude Design fournissent la référence visuelle.** Les lots
-U1 à U6 décrivent ce qu'il faut changer ; les lots U0 apportent à quoi cela
-doit ressembler. Chacun se lance depuis une session où `/design-login` est
-possible — le connecteur `claude_design` demande une authentification
-interactive, qu'une exécution automatisée ne peut pas mener.
-
-**L'ordre entre elles n'est pas libre.** U0a pose la coquille et les jetons ;
-U0g pose le socle mobile ; U0b, U0c, U0d et U0f en déclinent les rôles ; U0e
-touche la barre latérale, donc le contrôle d'accès, et attend U2 — elle-même
-bloquée par R1 (#772). C'est la chaîne de dépendances la plus longue du
-périmètre, et la remonter à l'envers reviendrait à redessiner un périmètre
-applicatif qu'on n'a pas fini de cloisonner.
-
-| Lot | Contenu | Issue | Dépend de |
+| #864 | 87 routes prennent une identité sans s'en servir pour décider : supprimer le budget d'une autr… | L | prête |
+| #962 | Le modérateur communauté ne peut modérer aucun module : permissions.ts et guards.ts se contred… | S | à écrire |
+| #972 | /legal-rules exige une session alors que sa source est publique : un article cité que nul ne p… | S | à écrire |
+| #976 | Deux routes lisent les devis et évaluations de n'importe quel prestataire, toutes organisation… | M | à écrire |
+| #1042 | Un copropriétaire peut déclarer payée la quote-part de n'importe quel copropriétaire | M | à écrire |
+| #1113 | Vote en AG : seul l'auteur d'une voix la modifie | S | à fermer ? |
+| #1118 | Paiements : l'encaissement revient au syndic et au comptable mandatés par l'ACP | S | à fermer ? |
+| #1120 | Vote par procuration : la procuration doit être enregistrée pour l'assemblée | S | à fermer ? |
+| #1126 | Titularité des lots : réservée au syndic du cabinet et au superadmin | S | à fermer ? |
+| #1129 | Cloisonnement des écritures : résolutions, documents, dépenses, sondages | S | à fermer ? |
+| #1131 | Émission des liens magiques : périmètre du cabinet | S | à fermer ? |
+| #1134 | Paiements : saisie par l'encodeur comptable | S | à fermer ? |
+| #1136 | Convocations : suivi d'ouverture par jeton signé | S | à fermer ? |
+| SEC-03 | Constat réservé (détail remis au PO hors dépôt) | S | à écrire, réservé |
+| SEC-05 | Constat réservé (détail remis au PO hors dépôt) | L | à écrire, réservé |
+| SEC-06 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire, réservé |
+| SEC-07 | Constat réservé (détail remis au PO hors dépôt) | S | à écrire, réservé |
+| SEC-08 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire, réservé |
+| SEC-09 | Constat réservé (détail remis au PO hors dépôt) | S | à écrire, réservé |
+| SEC-10 | Constat réservé (détail remis au PO hors dépôt) | L | à écrire, réservé |
+| SEC-11 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire, réservé |
+| SEC-12 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire, réservé |
+| UX-04 | Constat réservé (détail remis au PO hors dépôt) | S | à écrire, réservé |
+
+#### 2.C4.8 — Le MCP applique les mêmes droits que l'API
+
+**Must** · exigence : FR-007 · 4.00 j · tient : lead-developer · relisent : architecte-securite, appsec, dpo · exposée
+
+| Paquet | Intitulé | Taille | État |
 |---|---|---|---|
-| U0a | **Maquette « Koprogo Review »** — la refonte d'ensemble | #818 | #803 |
-| U0b | **Maquette « Roles Mobile First »** — ce que voient le prestataire et le conseil (#815, #816), et le passage au mobile-first (#795) | #820 | #803, U0a |
-| U0c | **Maquette « Admin Dashboard (modernisé) »** — l'écran où la revue a trouvé le plus à reprendre : jeton en console (#787), activité inventée à Paris et Lyon (#791) | #821 | #803, U0a |
-| U0d | **Maquette « Accountant Dashboard (modernisé) »** — l'écran dont les transactions s'affichent sans couleur depuis toujours, classes Tailwind assemblées à l'exécution (#788) | #822 | #803, U0a |
-| U0e | **Maquette « KoproSidebarV2 »** — la barre latérale, c'est-à-dire l'endroit exact où se décide qui voit quoi (#814, #797, #794) | #823 | #803, U0a, **U2** |
-| U0f | **Maquette « Owner Mobile First »** — le rôle le plus nombreux, et le seul que six recettes n'ont jamais éprouvé (#807, #789) | #824 | #803, U0a, U0g |
-| U0g | **Maquette « Mobile First (modernisé) »** — le socle mobile commun : points de rupture, piège de focus, dialogues natifs, PWA (#795, #794, #785, #804) | #825 | #803, U0a |
-| U0h | **Maquette « Syndic Dashboard (modernisé) »** — le rôle central, et le seul endroit où le produit s'arrête net : le cycle de vie d'une AG (#780, #806) | #826 | #803, U0a |
-| U0i | **Maquette « Lists (modernisé) »** — l'écran le plus répété du produit, et six défauts d'affichage y logent (#786, #792, #793, #775). **Recouvre U4 (#800)** | #827 | #803, U0a |
-| U1 | **Jetons de design et jeu d'icônes SVG.** Les émojis collisionnent — 📋 📊 📅 📄 💰 servent chacun deux entrées de menu | #797 | — |
-| U2 | **Le périmètre devient l'ACP** dans le modèle de données et `permissions.ts`. Le plus gros lot, et celui dont tout dépend | #798 | **R1 (#772)** |
-| U3 | Coquille : barre latérale, barre de contexte unique, navigation mobile, inversion des points de rupture | #799 | U1, U2 |
-| U4 | Motif de liste unifié et composant d'encadré légal, alimenté par le registre de règles | #800 | U1 |
-| U5 | Tableaux de bord : une file de tâches, pas une navigation dupliquée. Mobile-first par rôle | #801 | U3, U4 |
-| U6 | Contrat de tests : ce qui doit survivre, ce qui s'adapte, ce que ce travail doit en plus | #802 | — |
+| #1055 | Lot 0 — Sécurité et exactitude du MCP | P | chapeau |
+| #1063 | Le MCP ne vérifie pas le périmètre de l'appelant | S | à écrire |
+| #1065 | Des outils MCP répondent « enregistré » sans rien écrire (ag_vote, appel_de_fonds) | S | à fermer ? |
+| #1066 | Des outils MCP renvoient des données codées en dur (energie_campagne_list, alertes_list) | S | à fermer ? |
+| #1124 | Outils MCP : mêmes gardes de périmètre que les routes HTTP | S | à fermer ? |
+| #1151 | MCP : list_owners rend les copropriétaires de l'immeuble demandé | S | à fermer ? |
+| SEC-13 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire, réservé |
+| CNF-12 | Encadrer l'accès des assistants IA aux données personnelles et mener une analyse d'impact | M | à écrire |
 
-**U2 ne commence pas avant que R1 soit fermée.** Le passage à l'ACP touche
-`permissions.ts`, le store de périmètre et les gardes de portée — exactement la
-zone où **73 routes imbriquées n'ont aucune identité**. Remanier un
-cloisonnement pendant qu'il est percé serait l'ordre inverse du bon.
+#### 2.C4.9 — Compte, rôle et session sont sûrs de bout en bout
 
-**Le contrat `data-testid` est figé depuis le 2026-09-06** : 882 identifiants
-littéraux et 22 préfixes construits, versionnés dans
-`frontend/src/lib/__tests__/data-testid.contrat.json` et gardés par un cliquet.
-Il ne peut que grandir. Le code en offre 882 quand les tests n'en interrogent
-que ~530 : plus de trois cents existent sans filet et auraient disparu sans un
-bruit pendant la refonte.
+**Must** · exigence : FR-008 · 10.00 j · tient : lead-developer · relisent : architecte-securite, appsec, chercheur-ux · exposée
 
-**Ce que la revue apporte au-delà des écrans.** Elle signale elle-même sa
-contradiction avec un test `@security` — sa barre latérale du comptable inclut
-un groupe Communauté, que `Navigation.test.ts` interdit — et tranche en faveur
-du test. Elle dit aussi que ses références légales et ses codes PCMN sont des
-valeurs de maquette, à lire depuis le registre de règles du projet. Sur un
-sujet où trois références périmées et une affirmation juridique sans base ont
-déjà été trouvées, c'est la bonne règle.
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #960 | Le rôle « admin » existe côté frontend et n'existe pas côté backend : aucun compte ne peut le … | S | à fermer ? |
+| #961 | Le message « aucun écran pour ce rôle » est inatteignable : sept rôles atterrissent sur la pag… | S | à fermer ? |
+| #1064 | Un admin sans organisation est traité comme SuperAdmin | S | à fermer ? |
+| #1108 | Inscription publique : créer uniquement un compte copropriétaire | S | à fermer ? |
+| #1122 | Rôles : un syndic n'attribue que les rôles de sa copropriété | S | à fermer ? |
+| #1135 | Connexion : second facteur en deux étapes, réinitialisation par le superadmin | S | à fermer ? |
+| #1145 | Réglages : activer et désactiver son second facteur | S | à fermer ? |
+| #1146 | Rôles : ne plus reconnaître « admin », qui n'existe pas | S | à fermer ? |
+| #1155 | Fermer l'inscription publique : comptes créés par l'administrateur uniquement | S | à fermer ? |
+| SEC-01 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire, réservé |
+| SEC-02 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire, réservé |
+| SEC-14 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire, réservé |
+| SEC-15 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire, réservé |
+| UX-01 | Ouvrir sans session « Mot de passe oublié » et la politique de confidentialité | S | à écrire |
+| UX-02 | Définir le premier accès après création du compte : invitation, mot de passe, réinitialisation | L | à écrire |
+| UX-03 | Constat réservé (détail remis au PO hors dépôt) | S | à écrire, réservé |
+| UX-14 | Revenir à l'élément demandé après la connexion | S | à écrire |
 
-### Track D — Documentation vivante multi-persona (nouveau, 2026-09-06)
+#### 2.C12.1 — Une personne exerce ses droits sur ses données
 
-Sur le modèle de `gilmry/klaar` : livrables portant leur persona d'auteur en
-en-tête, parcours numérotés par persona, organisation par contexte borné.
+**Must** · exigence : FR-011 · 5.00 j · tient : dpo · relisent : appsec, testing-engineer · exposée
 
-| Lot | Contenu | Issue |
-|---|---|---|
-| D0 | Cadre d'ensemble : en-têtes de persona, registre de règles, cliquet de couverture | #805 |
-| D1a | **Syndic** — 15 étapes, du premier écran à la clôture d'une assemblée | #806 |
-| D1b | **Copropriétaire** — 10 étapes. Le rôle le plus nombreux en base, et le seul que cinq recettes n'ont jamais éprouvé | #807 |
-| D1c | **Comptable** — 10 étapes, dont le cas dégradé de l'immeuble non conforme | #808 |
-| D1d | **Administrateur** — 7 étapes, et surtout ce qu'il ne doit pas pouvoir faire | #809 |
-| D1e | **Prestataire** — 12 étapes, du ticket reçu au rapport validé qui déclenche le paiement. Le seul persona extérieur à la copropriété | #815 |
-| D1f | **Conseil de copropriété** — 11 étapes. Organe de surveillance (Art. 3.90 § 1er) : lecture large, presque aucune écriture | #816 |
-| D2a | **Cycle de vie d'une AG** — 12 étapes, 3 rôles, 6 articles du Code civil. Le parcours qui porte le risque juridique | #810 |
-| D2b | **Circuit d'une facture** — 11 étapes, du fournisseur au copropriétaire qui paie | #811 |
-| D2c | **Naissance d'une copropriété** — 10 étapes, de l'organisation à la première connexion d'un copropriétaire | #812 |
-| D2d | **Le ticket jusqu'au paiement** — 14 étapes, 4 rôles. Le seul parcours qui boucle : celui qui signale est celui qui paie | #817 |
-| D3 | **Restructurer les 100 specs e2e par persona** pour que les vidéos racontent le produit | #813 |
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| CNF-01 | Constat réservé (détail remis au PO hors dépôt) | S | à écrire, réservé |
+| CNF-02 | Constat réservé (détail remis au PO hors dépôt) | S | à écrire, réservé |
+| CNF-03 | Étendre l'effacement à toutes les données personnelles, de façon atomique | L | à écrire |
+| CNF-04 | Limiter les motifs de refus d'effacement à la situation propre de la personne | M | à écrire |
+| CNF-05 | Compléter l'export des données personnelles | M | à écrire |
+| CNF-06 | Définir et appliquer les durées de conservation | M | à écrire |
+| CNF-07 | Donner un effet réel aux droits de limitation et d'opposition | M | à écrire |
 
-**Ce que KoproGo a déjà, et ce qui manque.** Le dépôt compte 86 documents dans
-`docs/`, et ils sont bons — PCMN belge, RGPD, convocations, workflow de
-facture, gouvernance. Mais ils sont classés **par sujet technique ou
-réglementaire, jamais par personne**. Aucun ne répond à la question qu'un
-syndic se pose en arrivant : que puis-je faire, dans quel ordre, et pourquoi.
+#### 2.C9.6 — Une donnée réelle se sauvegarde et se restaure
 
-**Pourquoi c'est en 0.1.0.** Même raison que le reste : un financeur ne lit pas
-du code. Le produit doit être compréhensible avant la fondation de l'ASBL.
+**Must** · exigence : FR-010 · 4.00 j · tient : platform-engineer · relisent : architecte-securite
 
-**Ce que « vivante » veut dire ici.** Une documentation qui se met à jour parce
-qu'un test la garde, pas parce qu'on y pense. Le dépôt a déjà les deux
-mécanismes : le cliquet, employé six fois, et le contrat `data-testid` figé
-(#802, #803) — un parcours documenté dont une étape n'a pas d'ancrage est un
-parcours qu'on ne peut pas prouver.
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| EXP-04 | Installer une sauvegarde automatique hors machine avant d'accueillir une donnée réelle | M | à écrire |
+| EXP-05 | Corriger le rôle de sauvegarde : chemin absent, documents non copiés, alerte aveugle | M | à écrire |
+| EXP-06 | Rendre le retour arrière possible après migration, et trancher la migration au démarrage | L | à écrire |
+| EXP-07 | Versionner le script et le compose réellement déployés, et corriger le runbook | M | à écrire |
+| EXP-12 | Mesurer les SLO et recevoir une alerte : aujourd'hui aucune source ne les alimente | M | à écrire |
 
-**Les vidéos existent déjà, mal rangées.** `playwright.config.ts` enregistre
-toutes les exécutions en 1280×720, sous le commentaire « DOCUMENTATION
-VIVANTE ! », `generate-video-rst.py` construit une galerie et `docs.yml` la
-publie. Mais les **cent specs sont organisées par module**, donc par sujet
-technique : une vidéo de `Convocations.spec.ts` montre qu'une convocation se
-crée, jamais pourquoi ni qui la reçoit. Quinze vidéos numérotées suivant un
-syndic du premier écran à la clôture racontent le produit ; cent vidéos par
-module ne racontent rien.
+### Lot 3 — L'ACP au centre
 
-**D3 vient après U et après #803**, et l'ordre n'est pas négociable : filmer
-des écrans qui vont être refaits produit une documentation périmée le jour de
-sa livraison, et restructurer des tests avant que les ancrages existent oblige
-à cibler par texte ou par position — ce qui a fait manquer des cibles à la
-recette pendant deux sessions.
+*31 paquets, 22.25 jours. Sortie : Une ACP change de syndic sans perte, et l'ancien ne voit plus rien.*
 
-**Un document qui décrit une capacité inatteignable ment.** C'est le motif
-dominant des défauts de ce produit, et c'est pourquoi D1 exige que chaque
-document nomme ce qui ne fonctionne pas encore.
+#### 3.C1.7 — La copropriété survit au changement de syndic
 
-### Track F — Ops (repris tel quel)
+**Must** · exigence : FR-001 · 7.25 j · tient : lead-developer · relisent : architecte-securite, appsec, veilleur-reglementaire · exposée
 
-F1 et F2 sont satisfaits de fait : `koprogo.com` et `api.koprogo.com` répondent 200
-avec un certificat valide, déployés en continu par `/etc/cron.d/ecosolva-auto-deploy`.
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #1046 | v0.1.0 : l'ACP au centre, portabilité et isolation | P | chapeau |
+| #1056 | Lot 1 — Filet de caractérisation du transfert d'ACP (tests rouges d'abord) | P | chapeau |
+| #1057 | Lot 2 — Mandat persistant du syndic | P | chapeau |
+| #1058 | Lot 3 — Accès par mandat actif | P | chapeau |
+| #1068 | Aucun test ne prouve le transfert d'une ACP entre syndics | M | à écrire |
+| #1069 | Le mandat du syndic n'existe pas en base | L | à écrire |
+| #1070 | Le transfert écrase l'organisation de l'ACP sans historique ni date d'effet | L | à écrire |
+| #1071 | Supprimer un syndic efface la comptabilité de ses ACP (ON DELETE CASCADE) | M | à écrire |
+| #1072 | L'accès à une ACP ignore le mandat : seule l'organisation est comparée | L | à écrire |
+| #1073 | Les copropriétaires perdent l'accès après un transfert : leur accès passe par l'organisation, … | L | à écrire |
+| #1074 | Une ACP auto-gérée n'est accessible qu'au SuperAdmin | M | à écrire |
+| CNF-15 | Livrer un export complet et réutilisable par copropriété | L | à écrire |
 
-**F3 est joué le 2026-09-04** — rapport : [`docs/ops/2026-09-04-drill-f3-restauration.md`](ops/2026-09-04-drill-f3-restauration.md).
-Son résultat est **négatif sur deux volets sur trois**, et le noter « fait » sans le
-dire serait un mensonge :
+#### 3.C4.6 — Chaque donnée métier est rattachée à son ACP
 
-| Volet | Résultat |
-|---|---|
-| Rollback de déploiement | **échoue** dès qu'une version a migré — constaté en réel le 2026-09-03, la démo est restée morte |
-| Sauvegardes GPG+S3 du runbook | **n'existent pas** sur ecosolva : ni cron, ni clé GPG, ni `s3cmd` |
-| Restauration d'un dump | **fonctionne** : 13 s, zéro erreur, 1247 ACP et 11 371 lots retrouvés |
+**Must** · exigence : FR-005 · 5.00 j · tient : lead-developer · relisent : architecte-securite, dpo · exposée
 
-Le drill a aussi **nommé la cause** de l'incident du 2026-09-03, jusque-là attribuée
-vaguement à « un conflit avec les données existantes » : deux migrations refusent de
-s'appliquer parce que 13 quotes-parts n'ont aucun lot et 9 écritures aucun
-rattachement. Elles ont raison de refuser.
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #1059 | Lot 4 — acp_id sur toutes les tables métier | P | chapeau |
+| #1075 | Comptabilité rattachée à l'organisation : accounts, journal_entry_lines, payments, payment_met… | L | à écrire |
+| #1076 | Copropriétaires rattachés à l'organisation : owners sans acp_id | L | à écrire |
+| #1077 | Exploitation rattachée à l'organisation : tickets, work_reports, technical_inspections, servic… | L | à écrire |
+| #1078 | Communautaire rattaché à l'organisation : energy_campaigns, challenges, achievements sans acp_… | L | à écrire |
+| #1079 | Traçabilité rattachée à l'organisation : audit_logs, notifications sans acp_id | L | à écrire |
 
-`scripts/quarantaine-pieces-sans-acp.sql` lève le blocage **sans rien détruire**, en
-déplaçant ces pièces vers une table de quarantaine. Chemin complet vérifié sur la
-sauvegarde du 2026-08-31 : restauration → quarantaine → 17 migrations, zéro échec,
-données intactes.
+#### 3.C4.7 — L'isolation entre ACP est tenue par la base
 
-**Ce qui reste ouvert au titre de F3** : aucune sauvegarde automatisée n'existe sur
-la machine, et le runbook décrit une procédure absente. C'est plus dangereux qu'un
-runbook vide, parce qu'on se croit couvert.
+**Must** · exigence : FR-006 · 2.75 j · tient : lead-developer · relisent : architecte-securite, appsec · exposée
 
-### Track G — Gate humain (Tier 1)
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #1060 | Lot 5 — RLS par ACP (après la gate review du 3/12) | P | chapeau |
+| #1080 | Le RLS est désactivé depuis la migration 20250103000002 | L | à écrire |
+| #1081 | L'application se connecte avec le rôle propriétaire du schéma, ce qui contournerait le RLS | M | à écrire |
+| #1082 | Cadrage : les ports reçoivent un &PgPool au lieu d'une transaction de portée | L | à écrire |
 
-- **G1** — revue humaine fraîche, GO signé. Le rapport du 2026-04-01 est archivé et
-  ne sert plus. Cette revue doit porter sur le modèle recentré, pas sur l'ancien.
-  **Dossier préparé** : [`docs/governance/G1-dossier-de-revue-0.1.0.md`](governance/G1-dossier-de-revue-0.1.0.md)
-  — les points à trancher, ce qui reste cassé, et les deux lectures de l'Art. 3.87
-  § 7 qui ne sont pas dictées par le texte.
-- **G2** — tag `v0.1.0`, posé par un humain après G1.
+#### 3.C4.2 — Le périmètre est l'ACP, et il survit à la navigation
 
-Ces deux actes ne sont pas délégables : cf. `docs/governance/RESPONSABILITE.md`.
+**Must** · exigence : ses issues · 7.25 j · tient : lead-developer · relisent : appsec, chercheur-ux · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #694 | Scoping user↔ACP absent : un syndic/comptable voit toute l'organisation, pas seulement ses ACPs | L | prête |
+| #798 | Refonte UX — le périmètre devient l'ACP dans le modèle de données et permissions.ts | L | prête |
+| #841 | Le périmètre d'immeuble ne survit à aucune navigation : douze écrans le lisent, il est toujour… | M | prête |
+| #868 | Deux sélecteurs d'immeuble coexistent, et partagent un ancrage de recette | S | prête |
+| #969 | Tout 401 déconnecte globalement : ouvrir /booking-detail suffit à perdre sa session | M | à écrire |
+| #1001 | La fiche copropriétaire n'est reliée à aucun compte utilisateur : tout l'espace copropriétaire… | L | à écrire |
+| #1021 | Le bandeau de contexte boucle à environ 95 requêtes par seconde dès qu'un immeuble est sélecti… | M | à écrire |
+| #1024 | L'espace copropriétaire /owner charge indéfiniment | S | à écrire |
+| #1027 | Un copropriétaire voit les lots et les fiches (emails compris) de tous les copropriétaires | L | à écrire |
+
+### Lot 4 — L'assemblée et les comptes
+
+*32 paquets, 23.75 jours. Sortie : Une AG va de la convocation au PV ; les quotes-parts tombent au centime.*
+
+#### 4.C1.1 — Une assemblée générale aboutit, de la convocation au PV
+
+**Must** · exigence : ses issues · 10.00 j · tient : lead-developer · relisent : veilleur-reglementaire, testing-engineer, appsec · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #576 | [Story 4.1] [cluster-coord] Meeting.mode hybrid + quorum agrégé Decimal | L | prête |
+| #577 | [Story 4.2] Vote distant auth_method strong (itsme/eID) — closes #48 | L | prête |
+| #581 | [Story 4.6] Résolution EvaluationContractors AGO auto non retirable | M | prête |
+| #1004 | Aucun vote n'est possible en AG, ni par le copropriétaire ni encodé par le syndic | L | à écrire |
+| #1005 | Une convocation envoyée disparaît au rechargement (404) | M | à écrire |
+| #1006 | Impossible de saisir l'ordre du jour avant la validation du quorum : la convocation part sans … | M | à écrire |
+| #1015 | La checklist de clôture d'AG affiche des clés brutes et n'est pas rafraîchie | S | à écrire |
+| #1084 | Les emails de convocation ne partent pas : mark_email_sent() sans envoi | M | à écrire |
+| TST-09 | Aligner les contrôles de procuration faits au vote et à la clôture | M | à écrire |
+| TST-10 | Trancher le quorum à 50 % pile, traité différemment à l'ouverture et à la clôture | S | à écrire |
+| UX-07 | Conserver l'heure quand le syndic reporte une assemblée | S | à écrire |
+| UX-08 | Constat réservé (détail remis au PO hors dépôt) | M | à écrire, réservé |
+| UX-10 | Permettre aux copropriétaires de demander une assemblée extraordinaire (1/5 des quotités) | L | à écrire |
+
+#### 4.C1.3 — Le registre légal atteste ce qu'il déclare
+
+**Must** · exigence : ses issues · 0.75 j · tient : lead-developer · relisent : veilleur-reglementaire, testing-engineer
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #846 | Onze tables et une vue existent en base et ne sont lues par aucun code, dont celle qui devait … | M | prête |
+
+#### 4.C1.8 — Le produit dit le droit belge tel qu'il est
+
+**Must** · exigence : FR-002 · 2.50 j · tient : veilleur-reglementaire · relisent : testing-engineer
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #1054 | docs(droit): renvois 577-x à renuméroter en Livre 3, table de correspondance à valider | M | à écrire |
+| #1062 | Lot 7 — Exactitude fonctionnelle et juridique | P | chapeau |
+| #1067 | Le MCP affirme des règles de droit fausses (majorité absolue au-delà de 5 000 €, trois devis o… | S | à fermer ? |
+| #1085 | Le taux de pénalité diverge : 8 % dans la doc, 4,5 % dans le code | S | à écrire |
+| #1086 | Quatre scénarios de legal_compliance.feature sont erronés, et la matrice publiée (67 %) ne cor… | M | à écrire |
+
+#### 4.C2.4 — Le budget appliqué est celui qu'une AG a adopté, fonds de réserve compris
+
+**Must** · exigence : ses issues · 1.50 j · tient : lead-developer · relisent : veilleur-reglementaire, testing-engineer · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #1007 | Un budget peut être « approuvé » en citant une AG future dont la résolution n'est pas votée | M | à écrire |
+| #1011 | Le budget n'a pas de fonds de réserve | M | à écrire |
+
+#### 4.C2.5 — La comptabilité d'une ACP est juste et lisible
+
+**Must** · exigence : FR-003 · 8.00 j · tient : lead-developer · relisent : veilleur-reglementaire, testing-engineer, veilleur-mutants · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #1003 | Les montants décimaux renvoyés en chaîne s'affichent comme un tiret | M | à écrire |
+| #1008 | La TVA des factures d'une ACP est comptée « récupérable » (411) au lieu d'être une charge | L | à écrire |
+| #1009 | L'émission d'un appel de fonds ne génère aucune écriture comptable | L | à écrire |
+| #1010 | Le bilan suit un modèle de société, pas le PCMN des copropriétés ; pas de balance ni de compte… | L | à écrire |
+| #1012 | Un paiement de copropriétaire ne peut pas être partiel | M | à écrire |
+| #1013 | « Marquer payée » est proposé sur une facture non approuvée, et le refus est en anglais | S | à écrire |
+| #1016 | Le tableau de bord du syndic affiche un taux d'encaissement de 100 % au lieu de 16,67 % | M | à écrire |
+| #1018 | Le taux de TVA d'une réparation reste à 21 % par défaut, sans tenir compte de l'âge de l'immeu… | M | à écrire |
+| TST-02 | Refuser le second envoi d'un appel de fonds et l'envoi d'un appel annulé | M | à écrire |
+| TST-08 | Vérifier que la somme des quotes-parts générées égale l'appel de fonds | M | à écrire |
+
+#### 4.C2.6 — Un copropriétaire peut régler ce qu'on lui demande
+
+**Must** · exigence : FR-003 · 1.00 j · tient : chercheur-ux · relisent : testing-engineer, appsec · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| UX-05 | Donner au copropriétaire un vrai moyen de régler ce que « Payer » annonce | L | à écrire |
+
+### Lot 5 — Écrans, communauté, parcours filmés
+
+*88 paquets, 67.25 jours. Sortie : Les six parcours du PRD sont filmés, sans scénario rouge.*
+
+#### 5.C5.2 — Le contrat de tests tient la refonte
+
+**Must** · exigence : ses issues · 1.00 j · tient : testing-engineer · relisent : testeur-exploratoire
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #802 | Refonte UX — adapter les tests sans en supprimer les règles produit qu'ils encodent | L | prête |
+
+#### 5.C5.1 — Le socle visuel : jetons, icônes, libellés traduits
+
+**Should** · exigence : ses issues · 9.25 j · tient : chercheur-ux · relisent : testeur-exploratoire
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #797 | Refonte UX — jetons de design et jeu d'icônes SVG : remplacer les émojis qui collisionnent | L | prête |
+| #834 | 362 libellés de gabarit écrits en dur : les quatre langues s'arrêtent aux toasts | L | prête |
+| #968 | Balayage du syndic : /legal-rules jette each_key_duplicate, /contractor et /contractor-report … | M | à écrire |
+| #971 | Le lien « Voir la règle → » ne s'affiche jamais : aucun appelant de CadreLegal ne passe ruleRef | S | à écrire |
+| #975 | 24 contradictions entre menus et routes, pas seulement pour le modérateur | M | à écrire |
+| #1014 | La bannière de conformité d'un immeuble n'est pas rafraîchie après l'ajout d'un lot | S | à écrire |
+| #1020 | Des UUID s'affichent à la place des noms (organisation, immeuble) | S | à écrire |
+| #1022 | Menus superadmin et syndic incohérents selon le contexte (404 et redirections) | M | à écrire |
+| #1023 | Le formulaire copropriétaire affiche adresse, code postal et ville comme optionnels, mais le s… | S | à écrire |
+| #1025 | L'invite d'installation PWA revient à chaque page et masque les boutons des dialogues | S | à écrire |
+| #1026 | Le panneau des notifications du copropriétaire est coupé à gauche de l'écran | S | à écrire |
+| UX-09 | Dégager l'onglet « Plus » du bouton d'aide qui le recouvre sur mobile | S | à écrire |
+| UX-11 | Montrer au copropriétaire les coordonnées de son syndic | S | à écrire |
+| UX-13 | Réparer les liens vers le détail d'un paiement et vers la fiche d'un copropriétaire relancé | S | à écrire |
+| UX-15 | Rebrancher trois boutons sans effet : ticket supprimé, offre SEL annulée, décision démarrée | S | à écrire |
+
+#### 5.C10.1 — Le groupe « Communauté » du comptable est tranché
+
+**Must** · exigence : ses issues · 0.50 j · tient : product-manager · relisent : architecte-securite
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #856 | Décision produit : le comptable doit-il voir un groupe « Communauté » réduit ? La remise de de… | S | prête |
+
+#### 5.C1.2 — Le procès-verbal fait foi
+
+**Should** · exigence : ses issues · 2.00 j · tient : lead-developer · relisent : veilleur-reglementaire, testing-engineer, appsec · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #578 | [Story 4.3] Minutes (PV) + 2 signatures eIDAS qualifiées | L | prête |
+| #579 | [Story 4.4] Adapter ElectronicSignatureProvider (port + 3 adapters eID/itsme/Universign) | L | prête |
+
+#### 5.C1.4 — Les organes de contrôle existent
+
+**Could** · exigence : ses issues · 3.00 j · tient : lead-developer · relisent : veilleur-reglementaire, testing-engineer · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #582 | [Story 4.7] CdC membre élu + action create_alert | M | prête |
+| #583 | [Story 4.8] [cluster-coord] CommissaireAuxComptes + VerificationCertificate | L | prête |
+| #980 | Élection du conseil : la règle d'un an n'est annoncée nulle part, son refus s'efface, et l'élu… | M | à écrire |
+| #1019 | L'élection d'un conseil de copropriété est refusée sous 20 lots, alors que l'AG peut en instit… | S | à écrire |
+
+#### 5.C1.5 — L'état daté a un destinataire identifié
+
+**Should** · exigence : ses issues · 1.75 j · tient : lead-developer · relisent : veilleur-reglementaire, testing-engineer, appsec · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #855 | Le notaire n'a pas d'identité : l'état daté est servi à qui connaît la référence, et le suivi … | L | prête |
+| TST-05 | Contrôler la complétude de l'état daté avant de le marquer généré | M | à écrire |
+
+#### 5.C1.6 — Un incident se signale, se confie et se clôt avec son rapport
+
+**Should** · exigence : ses issues · 2.00 j · tient : chercheur-ux · relisent : testeur-exploratoire, appsec · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #977 | Trois des cinq transitions d'un incident sont mortes : resolve, cancel et reopen envoient un c… | M | à écrire |
+| #1017 | Le rapport saisi à la résolution d'un ticket n'apparaît pas sur sa fiche | S | à écrire |
+| UX-12 | Rendre atteignable le dépôt de plainte (témoins, preuves) depuis les tickets | M | à écrire |
+
+#### 5.C2.3 — Les fonds affectés sont une entité, pas une convention
+
+**Could** · exigence : ses issues · 1.00 j · tient : lead-developer · relisent : veilleur-reglementaire, testing-engineer · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #635 | Fonds affectés / thésaurisation : entité Fund dédiée aux travaux d'ampleur (v0.2.0) | L | prête |
+
+#### 5.C3.1 — Les modules communautaires sont atteignables
+
+**Should** · exigence : ses issues · 1.00 j · tient : lead-developer · relisent : testeur-exploratoire, appsec · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #779 | Rebrancher les six modules communautaires : 111 points d'entrée servis que le frontend n'appel… | L | prête |
+
+#### 5.C3.2 — Le syndic a un rôle dans la communauté
+
+**Could** · exigence : ses issues · 2.00 j · tient : lead-developer · relisent : architecte-securite, testing-engineer · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #587 | [Story 5.3] Syndic = community.moderator (RBAC Community SEL/Poll/Notice/SharedObject) | M | prête |
+| #588 | [Story 5.4] Reservation.on_behalf_of_acp (exception syndic) | M | prête |
+| #589 | [Story 5.5] Comptable (encodeur ET émetteur) 403 sur /community/* | S | prête |
+
+#### 5.C3.3 — Une ACP active les modules qu'elle veut
+
+**Could** · exigence : ses issues · 3.50 j · tient : lead-developer · relisent : architecte-securite, testing-engineer · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #585 | [Story 5.1] Table acp_enabled_modules + ModuleGuard middleware + ModuleDisabledError | L | prête |
+| #586 | [Story 5.2] UI ModuleGate.svelte + store enabled_modules | M | prête |
+| #590 | [Story 5.6] Activation/désactivation modules audité + archivage data (jamais delete) | M | prête |
+| #591 | [Story 5.7] Onboarding modulaire wizard ≤ 5 min | L | prête |
+
+#### 5.C4.4 — Un prestataire reçoit un seul lien
+
+**Should** · exigence : ses issues · 2.50 j · tient : lead-developer · relisent : appsec, chercheur-ux · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #835 | Deux systèmes de liens magiques parallèles : le prestataire reçoit deux liens, sur deux PWA, p… | L | prête |
+| #1002 | Pas de rôle ni d'annuaire de prestataires : devis et assignation d'un ticket impossibles | L | à écrire |
+| UX-06 | Accepter la date de validité saisie à l'encodage d'un devis | S | à écrire |
+
+#### 5.C4.5 — Les erreurs sont typées, pas classées par sous-chaînes
+
+**Should** · exigence : ses issues · 2.00 j · tient : lead-developer · relisent : testing-engineer · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #555 | EPIC: migrer Result<_, String> → Result<_, AppError> (1263 violations, CRITICAL.md rule 4) | L | prête |
+| #762 | Typer les erreurs applicatives au lieu de les classer par sous-chaînes | L | prête |
+
+#### 5.C5.3 — Les huit maquettes sont implémentées
+
+**Could** · exigence : ses issues · 9.25 j · tient : chercheur-ux · relisent : testeur-exploratoire
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #556 | [EPIC] Refonte UX multi-rôle + modèle ACP — pipeline Maury (39 stories, 7 slices) | L | prête |
+| #818 | Refonte UX — importer et implémenter la maquette Claude Design « Koprogo Review » | L | prête |
+| #820 | Refonte UX — importer et implémenter la maquette Claude Design « Roles Mobile First » | L | prête |
+| #821 | Refonte UX — importer et implémenter la maquette Claude Design « Admin Dashboard (modernisé) » | M | prête |
+| #822 | Refonte UX — importer et implémenter la maquette Claude Design « Accountant Dashboard (moderni… | M | prête |
+| #823 | Refonte UX — importer et implémenter la maquette Claude Design « KoproSidebarV2 » | L | prête |
+| #824 | Refonte UX — importer et implémenter la maquette Claude Design « Owner Mobile First » | L | prête |
+| #825 | Refonte UX — importer et implémenter la maquette Claude Design « Mobile First (modernisé) » | L | prête |
+| #826 | Refonte UX — importer et implémenter la maquette Claude Design « Syndic Dashboard (modernisé) » | L | prête |
+| #827 | Refonte UX — importer et implémenter la maquette Claude Design « Lists (modernisé) » | M | prête |
+
+#### 5.C6.1 — L'audit d'accessibilité voit les écrans authentifiés
+
+**Should** · exigence : ses issues · 0.75 j · tient : chercheur-ux · relisent : testing-engineer
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #592 | [Story 5.8] Gate CI a11y axe-core + data-testid + Lighthouse | M | prête |
+
+#### 5.C7.2 — La taxonomie des tests est la gate de release
+
+**Should** · exigence : ses issues · 2.25 j · tient : testing-engineer · relisent : csi-engineer
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #427 | Validation — taxonomie tests 4 catégories + revue humaine+Cowork comme gate release | L | prête |
+| #875 | Mesurer le coût d'un arbitrage de promotion : sans ce chiffre, l'arbitre unique est une intuit… | M | à écrire |
+| #913 | Relire une promotion à l'envers de la pyramide : la vitrine d'abord, les tests unitaires en de… | S | prête |
+
+#### 5.C8.1 — Les six parcours par persona sont filmés
+
+**Could** · exigence : ses issues · 4.00 j · tient : testeur-exploratoire · relisent : chercheur-ux
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #805 | Documentation vivante multi-persona : expliquer le logiciel par rôle, sur le modèle de klaar | M | prête |
+| #806 | Documentation vivante — parcours du SYNDIC, de la première connexion à la clôture d'une assemb… | L | prête |
+| #808 | Documentation vivante — parcours du COMPTABLE, le rôle le mieux cadré du produit | M | prête |
+| #809 | Documentation vivante — parcours de l'ADMINISTRATEUR : ce qu'il crée, et ce qu'il ne doit pas … | M | prête |
+| #974 | Cinq parcours filmés sur sept ne cliquent jamais : ils regardent des écrans | M | à écrire |
+
+#### 5.C8.2 — Les quatre workflows transverses sont filmés
+
+**Could** · exigence : ses issues · 3.25 j · tient : testeur-exploratoire · relisent : chercheur-ux
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #810 | Workflow multi-persona — le cycle de vie d'une assemblée générale, du syndic au copropriétaire | L | prête |
+| #811 | Workflow multi-persona — le circuit d'une facture, du fournisseur au copropriétaire qui la paie | M | prête |
+| #812 | Workflow multi-persona — la naissance d'une copropriété, de l'administrateur au premier coprop… | M | prête |
+| #817 | Workflow multi-persona — le ticket, du copropriétaire qui signale au prestataire qui est payé | M | prête |
+
+#### 5.C8.3 — Les cent specs e2e racontent le produit par persona
+
+**Could** · exigence : ses issues · 1.00 j · tient : testeur-exploratoire · relisent : testing-engineer
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #813 | Documentation vivante — restructurer les 100 tests e2e par persona pour que les vidéos raconte… | L | prête |
+
+#### 5.C8.4 — La documentation est rangée et publiée
+
+**Could** · exigence : ses issues · 5.00 j · tient : support-engineer · relisent : csi-engineer
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #595 | [Story Tx.3] Documentation docs/agent-activity/ (Tier 2 log) | S | prête |
+| #854 | Ranger la documentation avant la release : 29 markdown à la racine de docs/, aucun publié par … | M | prête |
+| #963 | La vitrine expire au bout de 7 jours alors que la doc est permanente | S | à écrire |
+| #970 | Tri du Gantt v0.1.0 : l'état des issues ne reflète pas l'état du code | S | à écrire |
+| #1030 | Le tableau d'ordonnancement du backlog structuré est écrit en dur et ignore le reclassement du… | S | à écrire |
+| #1049 | docs: doc.koprogo.com décrit comme acquis ce qui ne l'est pas encore | M | à écrire |
+| #1061 | Lot 6 — Documentation alignée sur le modèle ACP | P | chapeau |
+| #1083 | La documentation décrit l'ancien modèle par organisation ou un RLS actif | M | à écrire |
+| #1087 | Les chiffres d'endpoints et de scénarios varient d'une page à l'autre : aucun script ne les pr… | M | à écrire |
+
+#### 5.C9.1 — Le déploiement tient la charge et le partage du réseau
+
+**Should** · exigence : ses issues · 5.75 j · tient : platform-engineer · relisent : architecte-securite · exposée
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #453 | Pipeline TLS dispatch dev/integration/staging via OVH DNS-01 | M | prête |
+| #515 | infra: ArgoCD GitOps fresh-cluster deployment fails on 5 gaps (dry-run Docker Desktop 2026-05-… | L | prête |
+| #731 | Collision d'alias DNS sur le réseau partagé ecosolva-web : 4 projets exposent tous `backend` e… | M | prête |
+| #943 | /organizations ignore per_page et rend toute la table : 8,2 s sur /admin/acps | S | à fermer ? |
+| #953 | GET /users rend la table entière : 2,4 Mo et 667 ms pour un écran d'administration | S | à fermer ? |
+| #973 | /mcp-chat appelle quatre points d'entrée qui n'existent pas, et Traefik ne route pas /mcp | M | à écrire |
+| #1143 | deploy: chaque déploiement coupe le backend | L | à écrire |
+| EXP-08 | Constat réservé (détail remis au PO hors dépôt) | S | à écrire, réservé |
+
+#### 5.C9.2 — L'IaC est testée et relue
+
+**Could** · exigence : ses issues · 2.50 j · tient : platform-engineer · relisent : testing-engineer
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #354 | refactor(infra): Tests IaC manquants — terraform validate, ansible-lint, molecule, conftest IS… | L | prête |
+| #355 | refactor(infra): Restructuration IaC — repo séparé, tests, policy-as-code | L | prête |
+| #967 | IaC lint : les rôles backup, hardening et security sont introuvables depuis molecule | S | à écrire |
+
+#### 5.C9.4 — Les garde-fous des agents sont audités
+
+**Could** · exigence : ses issues · 2.00 j · tient : csi-engineer · relisent : architecte-securite
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #425 | Méta — Garde-fous IA: audit qualité+sécurité IaC, cause racine, plan de remédiation | L | prête |
+| #429 | Méta — Operations runtime: deploy IaC en prod + agents DevOps/SRE/Support/CSI (Tier 1 humain /… | L | prête |
+
+### Lot 6 — Dire vrai et trouver un pilote
+
+*18 paquets, 11.00 jours. Sortie : Aucune affirmation publique sans source ; une ACP pilote nommée.*
+
+#### 6.C12.2 — Les documents publiés disent ce que le produit fait
+
+**Must** · exigence : FR-012 · 4.00 j · tient : dpo · relisent : juriste-contrats, veilleur-reglementaire
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| CNF-08 | Établir un registre des traitements et des sous-traitants fidèle aux flux réels | M | à écrire |
+| CNF-09 | Corriger la politique de confidentialité publiée | M | à écrire |
+| CNF-10 | Publier les conditions d'utilisation et tracer leur acceptation | M | à écrire |
+| CNF-11 | Mettre à jour la procédure de violation de données | M | à écrire |
+| CNF-13 | Contrôler les licences des dépendances et clarifier la licence du projet | S | à écrire |
+| MAR-11 | Aligner ce que les pages disent de la mesure d'audience et des hébergeurs | S | à écrire |
+
+#### 6.C13.1 — Les pages publiques disent vrai et ouvrent une entrée
+
+**Must** · exigence : FR-012 · 5.00 j · tient : stratege-produit-marche · relisent : juriste-contrats
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| MAR-01 | Retirer les témoignages et cas d'usage d'utilisateurs qui n'existent pas | S | à écrire |
+| MAR-02 | Ouvrir une entrée aux prospects : aucune page commerciale ne permet de demander un accès | S | à écrire |
+| MAR-03 | Remplacer « 200 000 copropriétés belges » : les ACP inscrites sont environ 113 500 | S | à écrire |
+| MAR-04 | Retirer l'économie promise de 200 à 500 €/mois : aucun relevé de prix ne la soutient | M | à écrire |
+| MAR-05 | Déclarer un seul prix et une seule entité : gratuit, 1 €, 5 €, « non commercial », SCRL, ASBL | M | à écrire |
+| MAR-07 | Corriger les projections de revenus : multipliées par dix, puis par quatre | S | à écrire |
+| MAR-12 | Retirer de l'accueil « P99 < 5 ms » : la mesure publiée est de 752 ms | S | à écrire |
+| MAR-13 | Rendre la page publique lisible en néerlandais, ou limiter la cible au marché francophone | S | à écrire |
+| MAR-14 | Relier les plans d'abonnement à une facturation, ou les retirer de l'écran d'administration | S | à écrire |
+
+#### 6.C13.2 — Un premier client est nommé et suivi
+
+**Should** · exigence : FR-013 · 2.00 j · tient : stratege-produit-marche · relisent : growth-engineer, chercheur-ux
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| MAR-06 | Nommer un premier client : rien dans le dépôt ne prouve un pilote, un entretien ou un paiement | M | à écrire |
+| MAR-09 | Déclarer le mode de diffusion : communauté ou commerce | S | à écrire |
+| MAR-10 | Mesurer l'entonnoir : seules des pages vues existent, aucun événement ni seuil | M | à écrire |
+
+### Lot 7 — Recevoir et taguer
+
+*6 paquets, 4.50 jours. Sortie : Aucun no-go ouvert, revue humaine signée, tag posé par le PO.*
+
+| Paquet | À faire | Pourquoi | Tient | Taille | Dépend de | Bloque |
+|---|---|---|---|---|---|---|
+| REC-01 | Monter une fausse production éphémère | Toutes les briques, vrai script de déploiement, données fictives, aucune sortie. Aucun outil ne la garde en vie aujourd'hui. | platform-engineer | L | — | REC-02 |
+| REC-02 | Chasser les failles sur l'ensemble, puis trier | Phase R de Foyer. L'AppSec rejoue et trie, l'humain décide. Suppose foyer#123 fusionnée. | chasseur-de-failles | L | REC-01, foyer#123 | #1000 |
+| REC-03 | Chronométrer une restauration complète | Métrique de succès du brief (§17), sans paquet. | platform-engineer | S | C9.6 | #1000 |
+| REC-04 | Observer une personne invitée : connexion, vote, règlement | Métrique du brief (§17), sans paquet. Dire ce que « régler » prouve quand le virement se fait hors de l'application. | chercheur-ux | M | C4.9, C1.1, C2.6 | #1000 |
+| REC-05 | Jouer la suite entière sur le commit du tag | Chaque gate long y est joué ou marqué NON VÉRIFIÉ, jamais omis. | testing-engineer | S | REL-06 | #1000 |
+
+#### 7.C9.5 — La 0.1.0 est taguée et déployée par Sluis
+
+**Must** · exigence : ses issues · 0.75 j · tient : chef-de-projet · relisent : platform-engineer
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #1000 | Taguer v0.1.0 et la déployer via Sluis, RELEASE.md à jour | M | à écrire |
+
+### Lot 8 — Longue portée, après le tag
+
+*16 paquets, 0.00 jours. Sortie : Chaque issue a son brief. Ce lot ne retient pas le tag (A1).*
+
+#### 8.C14.1 — Exploiter sur un cluster K3s
+
+**Could** · exigence : ses issues · 0.00 j · tient : platform-engineer · relisent : estimateur-capacite-cout
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #266 | feat(infra): Provisionning cluster K3s sur OVH avec Terraform + OpenStack | X | à découper |
+| #267 | feat(infra): Provisionning K3s avec Ansible (installation + hardening) | X | à découper |
+| #268 | feat(infra): GitOps pipeline avec ArgoCD sur K3s | X | à découper |
+
+#### 8.C14.2 — Fonctionner hors ligne et en application installée
+
+**Could** · exigence : ses issues · 0.00 j · tient : architecte · relisent : chercheur-ux
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #98 | feat: Native Mobile App (iOS/Android) with Biometric Auth | X | à découper |
+| #295 | Tauri Shell: Application desktop (Windows/macOS/Linux) | X | à découper |
+| #296 | Tauri Mobile: Application iOS & Android | X | à découper |
+| #297 | Adapters SQLite: Implémentation Repository traits pour mode local | X | à découper |
+| #298 | Sync bidirectionnelle SQLite ↔ PostgreSQL (mode offline/online) | X | à découper |
+| #299 | Workspace Cargo: Extraire crate partagé koprogo-core (Domain + Application) | X | à découper |
+
+#### 8.C14.3 — Objets connectés, IA et API publique
+
+**Could** · exigence : ses issues · 0.00 j · tient : analyste · relisent : dpo, architecte-securite
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #94 | feat: AI Features (OCR, Predictions, Anomaly Detection, Chatbot) | X | à découper |
+| #109 | feat: IoT Integration Platform (MQTT Broker + TimescaleDB) | X | à découper |
+| #111 | feat: Public API v2 + SDK Multi-langages + Marketplace | X | à découper |
+
+#### 8.C14.4 — Explorations et gouvernance
+
+**Could** · exigence : ses issues · 0.00 j · tient : analyste · relisent : stratege-produit-marche
+
+| Paquet | Intitulé | Taille | État |
+|---|---|---|---|
+| #48 | feat: Implement strong authentication for voting (itsme, eID) | X | à découper |
+| #344 | RFC: Test-Driven Emergence + RACE Adoption (Privacy-First, Graph Social) | X | à découper |
+| #353 | R&D: Crowdlending ACP — financement participatif pour travaux de copropriété | X | à découper |
+| #428 | Méta — Simulation organisation produit complète multi-cadres (TOGAF + Essential SAFe + Nexus +… | X | à découper |
+
+<!-- WBS:FIN -->
 
 <!-- INVENTAIRE:DEBUT — engendré par scripts/inventaire-wbs.py, ne pas éditer à la main -->
 
 ## Inventaire complet du périmètre 0.1.0
 
-**107 issues ouvertes** portent l'étiquette `release:0.1.0`. Elles sont
-toutes ci-dessous, sans exception : une issue du périmètre absente du WBS est
-une issue que personne ne planifie.
+**202 issues ouvertes** portent le périmètre de la 0.1.0. Elles sont
+toutes ci-dessous, classées par **provenance** : comment on les a trouvées.
+L'ordre, le coût et les personas sont dans les sections précédentes.
 
 Le tableau est engendré depuis GitHub par `scripts/inventaire-wbs.py`, et un
 test refuse qu'une issue du périmètre n'y figure pas. Il ne peut donc pas
@@ -617,11 +837,11 @@ cinq jours.
 
 | Priorité | Nombre |
 |---|---|
-| critical | 4 |
-| high | 38 |
-| medium | 26 |
-| low | 8 |
-| — | 31 |
+| critical | 5 |
+| high | 40 |
+| medium | 27 |
+| low | 15 |
+| — | 115 |
 
 ### Track R — Défauts de recette navigateur (11)
 
@@ -930,334 +1150,132 @@ périmètre selon l'arbitrage du PO du 2026-09-20.
 | #1025 | low | L'invite d'installation PWA revient à chaque page et masque les boutons des dialogues |
 | #1026 | low | Le panneau des notifications du copropriétaire est coupé à gauche de l'écran |
 
-<!-- INVENTAIRE:FIN -->
+### Track A — L'ACP au centre (lettre du 2026-10-31, #1046) (35)
 
-## Recouvrements et issues caduques (revue du 2026-09-06)
+Le syndic n'est qu'un délégataire, par mandat daté et révocable. Sept lots,
+issus de l'audit du 2026-11-03.
 
-Le périmètre a doublé en une journée, et neuf lots de maquette sont venus
-s'ajouter à des lots qui décrivaient déjà le même travail. Une revue des 106
-issues a cherché les doublons. **Rien n'est fermé ici** : fermer une issue est
-un acte visible sur un dépôt public, et onze d'un coup — dont deux qui
-corrigent mes propres erreurs de diagnostic — appelle un accord humain.
-
-### Recouvrements introduits par les maquettes
-
-| Lot d'intention | Recouvert par | Nature |
+| Issue | Prio | Intitulé |
 |---|---|---|
-| #799 — coquille : barre latérale, barre de contexte, navigation mobile | #823 (sidebar), #825 (mobile) | quasi-total |
-| #801 — les tableaux de bord présentent des tâches | #821, #822, #824, #826 | total, réparti par rôle |
-| #795 — desktop-first | #825, #820, #824 | total |
-| #800 — motif de liste unifié et encadré légal | #827 | total |
-
-Ce ne sont pas des doublons au sens strict : les premiers décrivent
-l'intention, les maquettes la forme. Mais deux issues ouvertes pour le même
-travail, c'est deux fois le risque qu'on croie l'autre faite.
-
-**Voie proposée** : garder les maquettes comme lots d'exécution, et fermer les
-lots d'intention en y renvoyant — chacun est déjà cité comme critère
-d'acceptation dans la maquette correspondante, donc aucune règle ne se perd.
-
-### Issues rendues caduques par le travail, vérifiées
-
-| Issue | Pourquoi elle tombe |
-|---|---|
-| #768 — « 8 modules communautaires sans backend » | **Diagnostic faux**, posé puis corrigé par moi. Ils ont tous un backend : 111 points d'entrée servis. C'est un désaccord de chemin, et **#779** le dit correctement. |
-| #723 — spec `02-ag-full-cycle` rouge | Corrigé : la ligne 70 envoie `acp_id`, et le gate Characterization est vert sur quatre exécutions. |
-| #763 — identifiants superadmin déductibles | Résolu : la rotation s'est appliquée au déploiement de `sha-6e6ac56`. |
-| #766 — « crash API » et « régression CORS » | Résolu le 2026-09-02 par l'exception CrowdSec. |
-| #785 — bouton « Reporter », bundle périmé | **Suspicion infirmée** : la PWA n'a jamais fonctionné, donc aucun cache, donc aucun bundle périmé possible. Le bouton marche — un `prompt()` réclame `accept(value)`. Le reste est dans #825. |
-
-### Doublons anciens
-
-| Grappe | Verdict |
-|---|---|
-| #331 (48 specs, mars) contre #813 (restructurer les 100 specs par persona) | #331 décrit un état de mars qui n'existe plus. |
-| #343 (« 158 composants sur 178 sans data-testid », mars) contre #803 | Même sujet, chiffres périmés. #803 le mesure et le garde par cliquet. |
-| #663 (BuildingSelector → ACP) contre #798 (le périmètre devient l'ACP) | #663 est un sous-ensemble strict. À rattacher. |
-| #587, #588 (stories 5.3 et 5.4) contre #781 | Même problème : #781 est le symptôme observé, #587/#588 la solution déjà conçue et signée. Un des trois arbitrages ouverts. |
-
-### Ce qui n'est pas un doublon malgré les apparences
-
-**#780 contient #776** : relation parent-enfant. #776 est fixée et déployée ;
-#780 reste ouverte pour son critère de fin — un cycle d'AG complet mené au
-navigateur, jamais réussi à ce jour.
-
-**#694 et #772** : le premier dit qu'un syndic voit *toutes* les ACP de son
-cabinet, le second qu'il voit celles des *autres* cabinets. Granularité contre
-cloisonnement.
-
-**#443, #540, #548, #696** : quatre issues de dette de tests, de mars à août.
-Probablement caduques en partie — mais **aucune n'a été mesurée**, et je ne les
-déclarerai pas mortes sans mesure.
-
-### Le compte
-
-**106 issues au relevé ; 78 après les fermetures du 2026-09-06 — et deux issues neuves, #828 et #829, trouvées en éprouvant la preuve elle-même.**
-
-### Révision r4 — 2026-09-20
-
-**70 issues ouvertes au périmètre**, contre 83 à la révision précédente.
-
-Dix-huit ont été closes le 2026-09-20 au terme d'un tri (#970) qui a comparé
-chaque issue au CODE, et non à la prose de ses commits. Elles étaient
-livrées et n'attendaient qu'une vérification : #803, #845, #852, #869, #872,
-#718, #881, #850, #866, #867, #848, #807, #815, #816, #847, #696, #781,
-#466.
-
-Pourquoi ce tri a été nécessaire, et ce qu'il enseigne : trois issues
-portaient un commit affirmant leur achèvement sans qu'il soit vrai.
-
-- **#834** — commit « ramène le cliquet à **0** » ; mesure du jour : **591**
-  libellés en dur pour un plafond de 613.
-- **#555** — epic annoncée à 1263 violations `Result<_, String>` ;
-  **3362** aujourd'hui. Elle a grossi.
-- **#432** — issue de **sécurité** close sur « devalue 5.8.1, 5 alertes
-  résolues », alors que `devalue < 5.9.1` restait vulnérable
-  (GHSA-9rgm-9g3h-6x36). Révélé par l'audit npm de la promotion sur `main`.
-
-**Règle qui en découle** : sur ce dépôt, statuer sur une issue se fait en
-vérifiant l'artefact dans le code. Le dépôt travaille par cliquets
-(`const DETTE_AU_<date> = N`) — un cliquet à `0` vaut livraison, un cliquet
-non nul mesure le reliquat. Attention : c'est un **plafond**, pas la valeur
-courante.
-
-Cinq issues neuves entrent au périmètre, toutes trouvées par la **vitrine**
-ou le **balayage** des 95 écrans, conformément à l'arbitrage du PO du
-2026-09-20 : #963, #966, #967, #968, #969.
-
-Douze recouvrements ou caducités, validés par le porteur du projet, et six
-défauts critiques désormais corrigés, déployés et **gardés par un test
-vérifié par témoin** — #767, #769, #773, #782, #783, #787.
-
-Deux de ces six n'avaient aucun filet avant leur fermeture : le cookie de
-session reposé par `register` (#769) et les majorités comptées par tête
-(#773). Ils en ont un maintenant, et fermer sans filet aurait seulement
-déplacé la date de leur retour.
-
-## Ce qui reste, et ce qui le bloque
-
-> **Les sept arbitrages ont été tranchés le 2026-09-10.** Leurs réponses sont
-> en ADR : [0046](adr/0046-lacp-porte-le-perimetre-communautaire.md) pour le
-> porteur du périmètre communautaire,
-> [0047](adr/0047-migration-initiale-unique-jusqua-la-premiere-release.md) pour
-> le régime des migrations d'ici la release, et
-> [0048](adr/0048-identite-notaire-et-routes-publiques.md) pour l'identité
-> notaire et les routes publiques.
->
-> Le fichier `ARBITRAGES_EN_ATTENTE.md` qui les portait a été supprimé : une
-> question posée dans un markdown inventé pour l'occasion n'a ni numéro, ni
-> statut, ni cycle de vie. Les questions vont désormais au registre RFC
-> (`docs/governance/rfc/`) ou en issue. C'est l'objet du
-> [RFC 0003](governance/rfc/0003-ranger-la-documentation-eparpillee.rst), qui
-> relève au passage vingt-neuf markdown à la racine de `docs/` dont le site
-> Sphinx ne référence aucun.
-
-### ⚠️ Le périmètre a doublé le 2026-09-06, et c'est une décision assumée
-
-**Tout ce qui restait en 0.2.0 entre en 0.1.0, avec la refonte UX/UI.** Le compte est
-passé de **34 à 72 issues ouvertes** en `release:0.1.0` le 2026-09-06 : les 31 ouvertes
-alors, les 24 qui étaient en 0.2.0, les 6 lots de la refonte, la documentation vivante et
-les défauts trouvés en vérifiant. Il ne reste plus rien en 0.2.0.
-
-**Au 2026-09-08 le compte est de 70**, et ce chiffre stable masque un mouvement : cinq
-issues fermées dans la journée, six ouvertes, une rouverte. Le solde ne baisse pas parce
-que **vérifier trouve plus vite qu'on ne corrige** — et c'est le comportement attendu
-d'un périmètre qu'on mesure au lieu de l'estimer.
-
-**Au 2026-09-11 il est de 83.** La hausse n'est pas un dérapage : elle vient d'avoir
-ouvert un moyen de vérification qui n'existait pas. Le banc mobile (#869) ouvre un
-navigateur à 393 px pour la première fois du projet, et chaque défaut qu'il mesure
-était déjà là, invisible. Un périmètre qui grossit quand on installe un instrument est
-un périmètre qui devient honnête, pas un périmètre qui se dégrade.
-
-C'est aussi la limite de l'exercice qu'il faut dire : tant qu'un instrument manque, le
-compte d'issues **sous-estime** ce qui reste. Il n'y a pas de raison de croire que le
-mobile était le dernier angle mort.
-
-**La raison est stratégique et elle est écrite ici pour qu'on s'en souvienne.** Le produit
-doit être bon **avant** la fondation de l'ASBL, parce que c'est sur lui que reposera la
-levée de fonds. Une v0.1.0 qui se contenterait de « fonctionner assez pour être montré »
-serait suffisante pour une démonstration et insuffisante pour convaincre un financeur.
-
-Ce que « v0.1.0 » signifie change donc deux fois. Ce n'est plus « ce qui fonctionne assez
-pour être montré », ni même « ce qu'un syndic peut mener à son terme » : c'est **ce qu'on
-peut présenter à quelqu'un qui décide d'y mettre de l'argent**.
-
-Quatre conséquences à assumer :
-
-- **La date recule nettement.** Soixante-dix issues ouvertes, dont plusieurs de fond : la
-  migration `Result<_, String>` (#555, 1263 occurrences), le périmètre ACP (#694, #798), et
-  six lots de refonte.
-- **Les dépendances dures sont levées.** #782 (les erreurs 400 lisibles), #772 (les routes
-  imbriquées sans identité) et #787 (le JWT en console) sont **fermées**. U2 n'est plus
-  bloquée. Ce qui les remplace est d'un autre ordre : #845 relève **trente routes qui ne
-  vérifient AUCUNE identité** — ni `AuthenticatedUser`, ni jeton lu à la main — un angle
-  mort que les deux cliquets de #772 ne pouvaient pas voir, puisqu'ils ne comptent que les
-  routes prenant une identité sans s'en servir. Six corrigées, vingt-quatre bornées.
-- **Trois arbitrages produit bloquent, et ce ne sont plus les mêmes.** #770 est fermée.
-  Restent #779 (le porteur du périmètre communautaire : ACP, immeuble ou organisation ?),
-  #781 (le syndic agissant pour l'ACP), et désormais #841 (le périmètre d'immeuble ne
-  survit à aucune navigation : faut-il un lien profond, un défaut serveur, ou les deux ?).
-  Aucun ne se tranche en écrivant du code.
-- **Deux issues contredisent leur propre étiquette** et pèsent pourtant sur le décompte :
-  #635 porte « (v0.2.0) » dans son titre, #694 écrit « Non bloquant pour v0.1.0 » dans son
-  corps. Elles sont rassemblées dans le track « ? » : il faut trancher, pas laisser le
-  doute dans le périmètre.
-- **G1 devient le vrai jalon.** La revue humaine portera sur un produit complet, ce qui est
-  la seule façon d'en tirer un avis qui vaille pour un financeur.
-
-### Les catégories antérieures, au 2026-09-03
-
-**Faisable ici** : #426 (nettoyage de docs), #427 (taxonomie et gate de release),
-et les volets restants des stories #576, #581, #582, #583, #663 — dont la part
-domaine est livrée. Nouvelles depuis la session du 2026-09-04 : #761, #762, #763.
-
-**Plus bloqué par un push** : la série a été poussée sur `feature/dev` les 3 et 4
-septembre, sur autorisation. #660 est **fermée**, preuves d'exécution à l'appui.
-#443 a sa part compilation résorbée ; ce qu'elle recouvrait d'autre est mesuré et
-commenté sur l'issue.
-
-**Bloqué par l'environnement ou par un humain** : #696, #548 et #723
-(l'instabilité Playwright ne s'observe qu'en CI), #718 (comportement sous
-rafale), #731 (collision DNS sur le réseau partagé), et **G1 la revue humaine et
-G2 le tag**, qui sont Tier 1 par `docs/governance/RESPONSABILITE.md`.
-
-S'y ajoutent les onze harnais BDD, qui exigent le socket Docker et ne
-s'exécutent **nulle part** aujourd'hui : ni en local, ni en CI puisque `ci.yml`
-exclut `feature/dev`. Mesuré le 2026-09-04, suivi en #540.
-
-### Ce que la branche vérifie désormais avant de déployer
-
-`ci.yml` exclut nommément `feature/dev` **sur l'événement `push`** — sa pipeline
-prend ~95 minutes et le déploiement ne l'attend pas. Elle s'exécute malgré tout
-sur cette branche via la PR ouverte, où elle bloque la fusion sans retarder la
-démo : c'est le seul endroit où la suite complète est observée. Le coût de ce choix a été chiffré : **45 régressions
-ont vécu sur la branche qui alimente la démo publique** sans qu'aucun signal
-n'apparaisse, parce que `cargo test --lib` ne compile pas `tests/`.
-
-Depuis `e337c603`, `vps-feature-dev.yml` porte un **barrage rapide** qui
-conditionne la construction des images : gardes ADR-0008 et OpenAPI, `fmt`,
-`clippy --all-targets` (la seule étape qui compile les harnais), tests unitaires,
-garde d'architecture, cliquet de garde d'écriture, `astro sync`, `svelte-check`,
-vitest. Ni e2e, ni BDD, ni Playwright.
-
-Un commit rouge ne produit donc pas d'image et la démo reste sur sa dernière
-version saine. Coût mesuré : **11 minutes** à cache froid, contre 1 minute pour
-les images. Pour relâcher sans supprimer : retirer le `needs: barrage`.
-
-## Ordre d'exécution
-
-**Le Track R passe devant**, parce qu'il contient ce qui expose des données et ce qui
-empêche d'utiliser le produit, et parce que R14 rend observable tout ce qui suit.
-
-1. **R14** (#782) — rendre les erreurs lisibles. Une seule correction d'affichage révèle une
-   classe entière de défauts, et réveille deux extracteurs morts. À faire en premier, sans
-   discussion : tout le reste se vérifie mieux ensuite.
-2. **R19** (#787) et **R1** (#772) — ce qui expose des données : le jeton en console, puis
-   les 73 routes imbriquées sans identité.
-3. **R15** (#783) et **R16** (#784) — les champs manquants, qui débloquent la création
-   d'immeuble et l'envoi de convocation, donc #770 et le cycle de vie d'une AG.
-4. **R17** (#785) — trancher l'hypothèse du bundle périmé **avant** d'écrire du code. Si elle
-   se confirme, elle remet en cause chaque vérification navigateur faite jusqu'ici.
-5. **R4** (#779) — rebrancher les modules communautaires, ce qui referme aussi R11.
-6. R18, R20, R21 — le reste du Track R, parallélisable.
-7. **U1** (#797) — jetons et icônes : tout le Track U s'appuie dessus.
-8. **U6** (#802) — relever le contrat de tests avant d'y toucher. Le contrat
-   `data-testid` est déjà figé et gardé par un cliquet.
-9. J2 → J3 → J4 (propriété ACP complète)
-10. J5 (garde d'écriture)
-11. J6 → J7 (invariants)
-12. J8 (registre exécutable)
-13. **U2** (#798) — le périmètre ACP, **une fois R1 fermée**, et pas avant.
-14. **U3 → U4 → U5** — coquille, motif de liste, tableaux de bord.
-15. K1, K4, K5, K6, K7 (dette bloquante, parallélisable)
-16. **D1 → D2 → D3** — la documentation vivante, **après** que les parcours
-    fonctionnent : documenter un parcours qui casse produit un document qui ment.
-17. F3 (drills)
-18. G1 puis G2
-
-## Méthode
-
-Chaque lot part d'un **test rouge**, et pour Track J d'un test qui **cite son
-article**. L'ordre — test, domaine, système, documentation — pré-engage le critère
-avant la génération. Voir `docs/governance/RESPONSABILITE.md` pour ce qui compte
-comme trace et ce qui n'en est pas.
-
-## Vérification
-
-```bash
-cd backend                               # kcargo ne trouve pas Cargo.toml depuis la racine
-~/bin/kcargo build --tests               # d'ABORD : `--lib` ne compile pas les harnais
-KCARGO_JOBS=1 KCARGO_MEM=6g ~/bin/kcargo test --lib
-~/bin/kcargo test --test architecture    # la règle de dépendance entre contextes
-cargo sqlx prepare                       # SUR L'HÔTE, contre koprogo-prepare-db:5440
-```
-
-**`--lib` ne suffit pas, et son vert est trompeur.** Il compile la
-bibliothèque et rien d'autre : les harnais `tests/*.rs` — e2e, BDD, gardes —
-ne sont pas même compilés. Après tout changement de signature, `--lib` passe
-au vert pendant que dix harnais ne compilent plus. `build --tests` d'abord,
-toujours.
-
-`KCARGO_JOBS=1 KCARGO_MEM=6g` n'est pas un détail de confort : à deux jobs,
-la machine part en swap et `rustc` tombe à 10 % de CPU — huit fois plus lent
-que sur un seul.
-
-**Le scénario qui compte** : créer une ACP, l'affecter au cabinet A, saisir un
-dossier complet, clore le mandat, ouvrir celui du cabinet B. B voit tout, A ne voit
-plus rien. C'est la traduction technique de l'Art. 3.89 § 5, 7°.
-
-### ⚠️ E2E : ne jamais viser le port 80 de l'hôte (la démo)
-
-L'instruction précédente de ce document disait
-`PLAYWRIGHT_BASE_URL=http://localhost`. **Elle est fausse depuis l'ADR 0050**,
-et dangereusement : le port 80 est le Traefik de la **DÉMO**. Une campagne
-lancée ainsi écrit dans la base de démonstration en production.
-
-La recette a ses propres ports depuis le 2026-09-12 :
-
-```bash
-PLAYWRIGHT_BASE_URL=http://localhost:8090 \
-PLAYWRIGHT_API_BASE=http://localhost:8090/api/v1 \
-  npx playwright test
-```
-
-Les **deux** variables ensemble, jamais l'une sans l'autre : `PLAYWRIGHT_BASE_URL`
-seul laisse les appels d'API partir vers la démo, et la campagne mélange
-alors deux bases sans le dire.
-
-Viser la production reste proscrit pour une seconde raison : cela rejoue le
-bannissement CrowdSec malgré l'exception.
-
-### Révision r5 — 2026-10-20
-
-**106 issues ouvertes au périmètre**, contre 70 à la révision précédente.
-
-**Vingt-sept viennent d'une seule recette** : le cycle de vie complet d'une
-copropriété, joué par l'interface avec tous les rôles, sur `feature/dev` au
-commit `600e4169` (#1001 à #1027, nouveau Track C). Trois bloquent le cycle
-(#1001, #1002, #1004), cinq faussent la comptabilité (#1008, #1009, #1010,
-#1011, #1016). Elles entrent au périmètre selon l'arbitrage du PO du
-2026-09-20.
-
-**Onze issues ouvertes depuis la r4 n'étaient pas inventoriées**, et
-`scripts/inventaire-wbs.py` refusait donc de régénérer le WBS. Elles sont
-rattachées : #971 à #977 et #980 (passes de la vitrine du 2026-09-20) au
-Track R, #983 au Track T, #999 et #1000 (rétrofit Foyer et tag via Sluis) au
-Track G.
-
-**Deux issues fermées sont retirées** du Track R : #780 et #842, closes le
-2026-09-20.
-
-**Correctif de l'outil** : `inventaire-wbs.py` écrivait dans un chemin codé
-en dur (`/home/ubuntu/koprogo`). Le dépôt est désormais dérivé du chemin du
-script, comme `backlog-structure.py` depuis le 2026-09-13.
-
-**Reste désynchronisé** : `docs/BACKLOG_STRUCTURE_v0_1_0.md`, que
-`scripts/backlog-structure.py --verifier` refuse (43 issues non classées en
-capacités, 27 issues classées mais fermées). Son classement en capacités et
-son chiffrage relèvent de la signature du PO et ne sont pas touchés ici.
-
-**Complément du même jour** : le reclassement a été proposé puis signé par le
-PO (#1028, #1029). #1030 (tableau d'ordonnancement du backlog écrit en dur)
-entre au Track G : **107 issues**.
+| #1042 | high | Un copropriétaire peut déclarer payée la quote-part de n'importe quel copropriétaire |
+| #1046 | high | v0.1.0 : l'ACP au centre, portabilité et isolation |
+| #1055 | — | Lot 0 — Sécurité et exactitude du MCP |
+| #1056 | — | Lot 1 — Filet de caractérisation du transfert d'ACP (tests rouges d'abord) |
+| #1057 | — | Lot 2 — Mandat persistant du syndic |
+| #1058 | — | Lot 3 — Accès par mandat actif |
+| #1059 | — | Lot 4 — acp_id sur toutes les tables métier |
+| #1060 | — | Lot 5 — RLS par ACP (après la gate review du 3/12) |
+| #1061 | — | Lot 6 — Documentation alignée sur le modèle ACP |
+| #1062 | — | Lot 7 — Exactitude fonctionnelle et juridique |
+| #1063 | — | Le MCP ne vérifie pas le périmètre de l'appelant |
+| #1064 | — | Un admin sans organisation est traité comme SuperAdmin |
+| #1065 | — | Des outils MCP répondent « enregistré » sans rien écrire (ag_vote, appel_de_fonds) |
+| #1066 | — | Des outils MCP renvoient des données codées en dur (energie_campagne_list, alertes_list) |
+| #1067 | — | Le MCP affirme des règles de droit fausses (majorité absolue au-delà de 5 000 €, trois devis obliga… |
+| #1068 | — | Aucun test ne prouve le transfert d'une ACP entre syndics |
+| #1069 | — | Le mandat du syndic n'existe pas en base |
+| #1070 | — | Le transfert écrase l'organisation de l'ACP sans historique ni date d'effet |
+| #1071 | — | Supprimer un syndic efface la comptabilité de ses ACP (ON DELETE CASCADE) |
+| #1072 | — | L'accès à une ACP ignore le mandat : seule l'organisation est comparée |
+| #1073 | — | Les copropriétaires perdent l'accès après un transfert : leur accès passe par l'organisation, pas p… |
+| #1074 | — | Une ACP auto-gérée n'est accessible qu'au SuperAdmin |
+| #1075 | — | Comptabilité rattachée à l'organisation : accounts, journal_entry_lines, payments, payment_methods … |
+| #1076 | — | Copropriétaires rattachés à l'organisation : owners sans acp_id |
+| #1077 | — | Exploitation rattachée à l'organisation : tickets, work_reports, technical_inspections, service_pro… |
+| #1078 | — | Communautaire rattaché à l'organisation : energy_campaigns, challenges, achievements sans acp_id |
+| #1079 | — | Traçabilité rattachée à l'organisation : audit_logs, notifications sans acp_id |
+| #1080 | — | Le RLS est désactivé depuis la migration 20250103000002 |
+| #1081 | — | L'application se connecte avec le rôle propriétaire du schéma, ce qui contournerait le RLS |
+| #1082 | — | Cadrage : les ports reçoivent un &PgPool au lieu d'une transaction de portée |
+| #1083 | — | La documentation décrit l'ancien modèle par organisation ou un RLS actif |
+| #1084 | — | Les emails de convocation ne partent pas : mark_email_sent() sans envoi |
+| #1085 | — | Le taux de pénalité diverge : 8 % dans la doc, 4,5 % dans le code |
+| #1086 | — | Quatre scénarios de legal_compliance.feature sont erronés, et la matrice publiée (67 %) ne correspo… |
+| #1087 | — | Les chiffres d'endpoints et de scénarios varient d'une page à l'autre : aucun script ne les produit |
+
+### Track H — Harnais, hooks et CI, relevés de septembre à novembre (20)
+
+Ce qui fait mentir un vert : gates absents d'une branche, hooks qui vérifient
+le mauvais arbre, campagnes non bloquantes.
+
+| Issue | Prio | Intitulé |
+|---|---|---|
+| #875 | — | Mesurer le coût d'un arbitrage de promotion : sans ce chiffre, l'arbitre unique est une intuition |
+| #938 | — | garde-chemins-api sous-compte : les gabarits à deux interpolations lui échappent |
+| #940 | — | La branche déployée n'exécute jamais la campagne e2e : 7 specs sur 113 |
+| #942 | — | Campagne e2e : 2 échecs restants, tous deux des décisions |
+| #954 | — | La base de recette grossit de ~640 organisations par campagne : le gate se dégrade tout seul |
+| #955 | — | 630 lignes de monde de scénario que personne n'importe, et dont le message d'erreur envoie dans le … |
+| #957 | — | Le gate integration est inscrit vert et rouge en CI : sept tests de vote en AG refusés en 403 |
+| #958 | — | garde_paniques_en_production compte les commentaires : expliquer un correctif fait monter le clique… |
+| #959 | — | Aucune garde ne confronte les ancres des personas au code : journal-entry-form a survécu à son prop… |
+| #970 | — | Tri du Gantt v0.1.0 : l'état des issues ne reflète pas l'état du code |
+| #1039 | — | fix(hooks): le pre-push vérifie l'arbre des conteneurs de dev, pas le commit poussé |
+| #1048 | — | ci(make): le Playwright de make ci n'est pas bloquant, 155 échecs passent en vert |
+| #1053 | — | ci(security): audits et lint IaC rouges, la promotion sur main est bloquée |
+| #1088 | — | test(e2e): 3 scénarios Documentation Vivante rouges dans une étape non bloquante |
+| #1093 | — | fix(hooks): l'export OpenAPI vide openapi.json quand il échoue et cache l'erreur |
+| #1140 | — | ci(build): binaires périmés entre worktrees qui partagent un volume de build |
+| #1141 | — | fix(hooks): le pre-commit indexe aussi les liens symboliques non suivis |
+| #1142 | — | ci: un barrage rouge sur feature/dev ne prévient personne |
+| #1144 | — | fix(hooks): un push coupé après un hook vert d'une heure et demie |
+| #1149 | — | ci: les gates scriptés du barrage ne tournent ni au pre-push ni sur les PR |
+
+### Track P — Droits, comptes et exploitation, relevés de septembre à novembre (24)
+
+Droits par rôle, second facteur, cloisonnement des écritures, listes non
+paginées et textes publiés. Plusieurs semblent corrigées : le PO ferme sur
+preuve.
+
+| Issue | Prio | Intitulé |
+|---|---|---|
+| #943 | — | /organizations ignore per_page et rend toute la table : 8,2 s sur /admin/acps |
+| #953 | — | GET /users rend la table entière : 2,4 Mo et 667 ms pour un écran d'administration |
+| #960 | — | Le rôle « admin » existe côté frontend et n'existe pas côté backend : aucun compte ne peut le porter |
+| #961 | — | Le message « aucun écran pour ce rôle » est inatteignable : sept rôles atterrissent sur la page com… |
+| #962 | — | Le modérateur communauté ne peut modérer aucun module : permissions.ts et guards.ts se contredisent |
+| #1049 | — | docs: doc.koprogo.com décrit comme acquis ce qui ne l'est pas encore |
+| #1054 | — | docs(droit): renvois 577-x à renuméroter en Livre 3, table de correspondance à valider |
+| #1108 | — | Inscription publique : créer uniquement un compte copropriétaire |
+| #1113 | — | Vote en AG : seul l'auteur d'une voix la modifie |
+| #1118 | — | Paiements : l'encaissement revient au syndic et au comptable mandatés par l'ACP |
+| #1120 | — | Vote par procuration : la procuration doit être enregistrée pour l'assemblée |
+| #1122 | — | Rôles : un syndic n'attribue que les rôles de sa copropriété |
+| #1124 | — | Outils MCP : mêmes gardes de périmètre que les routes HTTP |
+| #1126 | — | Titularité des lots : réservée au syndic du cabinet et au superadmin |
+| #1129 | — | Cloisonnement des écritures : résolutions, documents, dépenses, sondages |
+| #1131 | — | Émission des liens magiques : périmètre du cabinet |
+| #1134 | — | Paiements : saisie par l'encodeur comptable |
+| #1135 | — | Connexion : second facteur en deux étapes, réinitialisation par le superadmin |
+| #1136 | — | Convocations : suivi d'ouverture par jeton signé |
+| #1143 | — | deploy: chaque déploiement coupe le backend |
+| #1145 | — | Réglages : activer et désactiver son second facteur |
+| #1146 | — | Rôles : ne plus reconnaître « admin », qui n'existe pas |
+| #1151 | — | MCP : list_owners rend les copropriétaires de l'immeuble demandé |
+| #1155 | — | Fermer l'inscription publique : comptes créés par l'administrateur uniquement |
+
+### Track L — Longue portée (16)
+
+Issues prévues en 0.5 à 0.7, ramenées au périmètre le 2026-12-22. Elles ne
+retiennent pas le tag (A1).
+
+| Issue | Prio | Intitulé |
+|---|---|---|
+| #428 | critical | Méta — Simulation organisation produit complète multi-cadres (TOGAF + Essential SAFe + Nexus + Scru… |
+| #109 | medium | feat: IoT Integration Platform (MQTT Broker + TimescaleDB) |
+| #48 | low | feat: Implement strong authentication for voting (itsme, eID) |
+| #94 | low | feat: AI Features (OCR, Predictions, Anomaly Detection, Chatbot) |
+| #98 | low | feat: Native Mobile App (iOS/Android) with Biometric Auth |
+| #111 | low | feat: Public API v2 + SDK Multi-langages + Marketplace |
+| #266 | low | feat(infra): Provisionning cluster K3s sur OVH avec Terraform + OpenStack |
+| #267 | low | feat(infra): Provisionning K3s avec Ansible (installation + hardening) |
+| #268 | low | feat(infra): GitOps pipeline avec ArgoCD sur K3s |
+| #295 | — | Tauri Shell: Application desktop (Windows/macOS/Linux) |
+| #296 | — | Tauri Mobile: Application iOS & Android |
+| #297 | — | Adapters SQLite: Implémentation Repository traits pour mode local |
+| #298 | — | Sync bidirectionnelle SQLite ↔ PostgreSQL (mode offline/online) |
+| #299 | — | Workspace Cargo: Extraire crate partagé koprogo-core (Domain + Application) |
+| #344 | — | RFC: Test-Driven Emergence + RACE Adoption (Privacy-First, Graph Social) |
+| #353 | — | R&D: Crowdlending ACP — financement participatif pour travaux de copropriété |
+
+<!-- INVENTAIRE:FIN -->
