@@ -691,13 +691,13 @@ def livrable(vivantes, classees):
       "rattachement, puis isolation en base. |")
     w("| 4 | C1.1, C1.3, C1.8, C2.4, C2.5, C2.6 | L'assemblée aboutit et les "
       "comptes sont justes. |")
-    w("| 5 | C5.2, C5.1, puis les autres `Should` et `Could` de E1 à T8 | "
+    w("| 5 | C5.2, C5.1, C10.1, puis les autres `Should` et `Could` de E1 à T8 | "
       "Écrans, communauté, documents, parcours filmés. |")
     w("| 6 | C9.5 | La revue humaine signée, puis le tag. |")
     w("| 7 | C14.1 à C14.4 | Longue portée, après le tag (A1). |")
     w("")
     w("C12.2 et C13.1 corrigent des textes publics faux : sans dépendance, elles "
-      "peuvent partir dès la signature.")
+      "peuvent partir dès la signature. C13.2, le pilote, part en même temps (A13).")
     w("")
     w("---")
     w("")

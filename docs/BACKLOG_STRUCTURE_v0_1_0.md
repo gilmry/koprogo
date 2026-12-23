@@ -609,7 +609,7 @@ Vient après que les parcours fonctionnent : filmer un écran qui casse produit 
 
 ## T5 — Ops et infrastructure
 
-`epic:ops` · 15 issues · 20.25 j · 81 tours
+`epic:ops` · 15 issues · 20.50 j · 82 tours
 
 Le déploiement, l'IaC, les vulnérabilités, et les garde-fous des agents.
 
@@ -640,7 +640,7 @@ Le déploiement, l'IaC, les vulnérabilités, et les garde-fous des agents.
 
 ### C9.3 — Les vulnérabilités connues sont fermées
 
-**Should** · `cap:C9.3` · 2 issues, 6 constats · 5.25 j · 21 tours · **8/8 prêtes**
+**Should** · `cap:C9.3` · 2 issues, 6 constats · 5.50 j · 22 tours · **8/8 prêtes**
 
 | Issue | Titre | Taille | Prête |
 |---|---|---|---|
@@ -651,7 +651,7 @@ Le déploiement, l'IaC, les vulnérabilités, et les garde-fous des agents.
 | EXP-10 | Constat réservé (détail remis au PO hors dépôt) | S | oui |
 | EXP-11 | Écrire le plan de gestion des vulnérabilités et compléter la politique de divulgation | M | oui |
 | EXP-13 | Épingler images de base et actions par empreinte, et scanner l'image publiée | M | oui |
-| EXP-14 | Constat réservé (détail remis au PO hors dépôt) | M | oui |
+| EXP-14 | Constat réservé (détail remis au PO hors dépôt) | L | oui |
 
 ### C9.4 — Les garde-fous des agents sont audités
 
@@ -823,12 +823,12 @@ Issues prévues en 0.5 à 0.7, ramenées dans la 0.1.0 par la décision du 2026-
 | T2 — Accessibilité et mobile | 1 | 0 | 0.75 | 3 |
 | T3 — Harnais de recette | 24 | 13 | 25.75 | 103 |
 | T4 — Documentation vivante multi-persona | 19 | 0 | 13.25 | 53 |
-| T5 — Ops et infrastructure | 15 | 12 | 20.25 | 81 |
+| T5 — Ops et infrastructure | 15 | 12 | 20.50 | 82 |
 | T6 — Arbitrages produit en attente | 1 | 0 | 0.50 | 2 |
 | T7 — Conformité | 0 | 13 | 9.00 | 36 |
 | T8 — Marché | 0 | 12 | 7.00 | 28 |
 | T9 — Longue portée | 16 | 0 | 0.00 | 0 |
-| **Total** | **202** | **86** | **191.25** | **765** |
+| **Total** | **202** | **86** | **191.50** | **766** |
 
 Le total **ne compte pas** les 16 issues de taille `X`.
 
@@ -848,11 +848,11 @@ départ falsifiable ; les publier comme un engagement serait une faute.
 | 2 | C4.1, C4.8, C4.9, C12.1, C9.6 | Ce qui expose ou perd la donnée d'autrui. Préalable à toute copropriété réelle. |
 | 3 | C1.7, C4.6, C4.7, C4.2 | L'ACP au centre : mandat, accès, rattachement, puis isolation en base. |
 | 4 | C1.1, C1.3, C1.8, C2.4, C2.5, C2.6 | L'assemblée aboutit et les comptes sont justes. |
-| 5 | C5.2, C5.1, puis les autres `Should` et `Could` de E1 à T8 | Écrans, communauté, documents, parcours filmés. |
+| 5 | C5.2, C5.1, C10.1, puis les autres `Should` et `Could` de E1 à T8 | Écrans, communauté, documents, parcours filmés. |
 | 6 | C9.5 | La revue humaine signée, puis le tag. |
 | 7 | C14.1 à C14.4 | Longue portée, après le tag (A1). |
 
-C12.2 et C13.1 corrigent des textes publics faux : sans dépendance, elles peuvent partir dès la signature.
+C12.2 et C13.1 corrigent des textes publics faux : sans dépendance, elles peuvent partir dès la signature. C13.2, le pilote, part en même temps (A13).
 
 ---
 

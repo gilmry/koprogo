@@ -1,7 +1,7 @@
 ---
 feature: release-0.1.0-perimetre-elargi
 phase: PRD (BMAD, étape 2 sur 5 — Product Manager)
-status: SIGNÉ par @gilmry (PO) le 2026-12-22
+status: SIGNÉ par @gilmry (PO) le 2026-12-22 ; amendé le 2026-12-23 (A12)
 date: "2026-12-22"
 authors: [Claude (drafting)]
 ---
@@ -184,7 +184,8 @@ volet légal demande un avis qualifié.
 - Étant donné un pilote d'accord, quand il termine un parcours, alors ses
   blocages entrent au backlog.
 - `@happy` cinq parcours observés · `@negative` abandon noté avec sa raison ·
-  `@edge` ACP de deux lots · `@security` pas de donnée réelle avant la vague 2.
+  `@edge` ACP de deux lots · `@security` pas de donnée réelle avant la
+  fin de la vague 4.
 
 ### Longue portée · C14.1 à C14.4
 

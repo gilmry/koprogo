@@ -117,9 +117,7 @@ PERSONAS = {
 # Écrite dans foyer#123, pas encore dans le sous-module épinglé.
 PAS_ENCORE_FUSIONNEES = {"chasseur-de-failles"}
 
-# Dépendances que la relecture ajoute à celles des stories (REL-04, REL-07).
-DEP_AJOUTEES = {"940": "EXP-01", "1149": "EXP-01", "TST-07": "EXP-01",
-                "TST-15": "REL-04", "EXP-14": "REL-02", "RET-03": "REL-12"}
+CLOS = {"fait", "sans objet"}
 
 INVARIANTS = [
     ("1. Un identifiant reçu ne donne jamais accès hors périmètre", "C4.1, C4.7", "2, puis 3"),
@@ -210,15 +208,13 @@ def rendu(vivantes, ajouts):
     def depend(cle):
         m = re.search(r"\*\*Dépend de\*\* : (.+)", ecrites.get(cle, ""))
         d = [] if not m or m.group(1).strip() == "aucune" else [m.group(1).strip()]
-        if cle in DEP_AJOUTEES:
-            d.append(DEP_AJOUTEES[cle] + " (ajoutée)")
         return ", ".join(d) or "—"
 
     # (lot, capacité, clé, titre, taille, état, dépendance)
     P = []
     for lot, _, liste, _ in LOTS:
         for a in (x for x in ajouts if x["lot"] == lot):
-            P.append((lot, None, a["id"], a["titre"], a["taille"], "à signer",
+            P.append((lot, None, a["id"], a["titre"], a["taille"], a.get("etat", "à signer"),
                       a.get("depend", "—")))
         for cid in liste:
             for n, t in sorted(caps[cid][4].items()):
@@ -231,7 +227,8 @@ def rendu(vivantes, ajouts):
     signes = [p for p in P if p[1]]
     neufs = [p for p in P if not p[1]]
     a_fermer = [p for p in P if p[5] == "à fermer ?"]
-    j = lambda ps: cout([p[4] for p in ps])
+    # Le coût est un RESTE à faire : un paquet clos ne compte plus.
+    j = lambda ps: cout([p[4] for p in ps if p[5] not in CLOS])
     out = []
     w = out.append
 
@@ -264,20 +261,22 @@ def rendu(vivantes, ajouts):
       "fin du lot 0. Dans le lot 1 : EXP-14, puis le reste du bloc A, puis RET-01. C9.6 "
       "passe avant le lot 3, dont les migrations ne se défont pas.")
     w("")
-    w("## 2. Ce que le PO doit trancher")
+    w("## 2. Décisions du PO")
     w("")
     w("| # | Question | Proposition | Bloque |")
     w("|---|---|---|---|")
-    w("| D1 | Quand accepter une donnée réelle ? (REL-01) | Fin du lot 4 : les invariants 3 "
-      "à 5 ne sont prouvés qu'aux lots 3 et 4 | lot 0 |")
-    w("| D2 | Réactiver GitHub Actions (EXP-01, A2) | Oui, avant le bloc A | lot 1 |")
-    w("| D3 | Signer les 34 stories du lot 1 | Après les corrections du lot 0 | lot 1 |")
-    w("| D4 | Avancer la recherche du pilote (REL-10) | Oui : lot 6, en parallèle | GO |")
+    w("| D1 | Quand accepter une donnée réelle ? | **Tranché le 2026-12-23** : fin du lot 4 "
+      "(A12) | — |")
+    w("| D2 | Réactiver GitHub Actions (EXP-01, A2) | **Accepté**, geste du PO à faire | lot 1 |")
+    w("| D3 | Signer les 34 stories du lot 1 | Oui : corrigées le 2026-12-23. EXP-02 et EXP-03 "
+      "n'ont pas pu être relues | lot 1 |")
+    w("| D4 | Avancer la recherche du pilote | **Tranché le 2026-12-23** : dès maintenant "
+      "(A13) | — |")
     w("| D5 | Fusionner foyer#123 : pentester à chaque story, chasse avant livraison | "
       "Après deux corrections : le rôle qui livre ignore la phase R, et le test par story "
       "n'est pas borné | lots 2 et 7 |")
-    w("| D6 | Avis qualifiés : quorum à 50 %, base légale (A10, A11) | À demander tout de "
-      "suite, délai externe | lots 1, 4 |")
+    w("| D6 | Avis qualifiés : quorum à 50 %, base légale (A10, A11) | **Accepté**, demande "
+      "du PO à envoyer | lot 4 |")
     w("")
     w("## 3. Où chaque promesse est prouvée")
     w("")
@@ -310,7 +309,7 @@ def rendu(vivantes, ajouts):
     w("## 5. Les paquets, lot par lot")
     w("")
     w("État : **prête** (les huit éléments BMAD sont présents, contrôle de forme), **à "
-      "écrire**, **à signer** (ajouté par la relecture), **chapeau** (compté dans ses "
+      "écrire**, **à signer** (ajouté par la relecture), **fait**, **chapeau** (compté dans ses "
       "filles), **à fermer ?**. *Réservé* : faille non corrigée, détail hors dépôt.")
     w("")
     for lot, titre, liste, sortie in LOTS:
@@ -321,11 +320,11 @@ def rendu(vivantes, ajouts):
         w("")
         siens = [a for a in ajouts if a["lot"] == lot]
         if siens:
-            w("| Paquet | À faire | Pourquoi | Tient | Taille | Dépend de | Bloque |")
-            w("|---|---|---|---|---|---|---|")
+            w("| Paquet | À faire | Pourquoi | Tient | Taille | État | Dépend de | Bloque |")
+            w("|---|---|---|---|---|---|---|---|")
             for a in siens:
                 w(f"| {a['id']} | {a['titre']} | {a['constat']} | {a['tient']} | {a['taille']} "
-                  f"| {a.get('depend', '—')} | {a['bloque']} |")
+                  f"| {a.get('etat', 'à signer')} | {a.get('depend', '—')} | {a['bloque']} |")
             w("")
         for cid in liste:
             cp = [p for p in ps if p[1] == cid]

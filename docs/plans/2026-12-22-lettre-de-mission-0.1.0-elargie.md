@@ -98,7 +98,7 @@ documents et `scripts/backlog-structure.py` ont changé.
   se fait sur `feature/dev`.
 - Pas de PR, de fermeture ni de commentaire GitHub sans demande du PO.
 - Un vert ne se déclare que mesuré, avec son commit.
-- Aucune donnée réelle de copropriété avant la fin de la vague 2.
+- Aucune donnée réelle de copropriété avant la fin de la vague 4 (A12).
 
 ## Pièges rencontrés
 

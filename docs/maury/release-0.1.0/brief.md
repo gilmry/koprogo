@@ -1,7 +1,7 @@
 ---
 feature: release-0.1.0-perimetre-elargi
 phase: Product Brief (BMAD, étape 1 sur 5 — Analyste, Stratège, Chercheur UX, Veilleur, DPO)
-status: SIGNÉ par @gilmry (PO) le 2026-12-22
+status: SIGNÉ par @gilmry (PO) le 2026-12-22 ; amendé le 2026-12-23 (A12, A13)
 date: "2026-12-22"
 authors: [Claude (drafting)]
 related_adr: [0049, 0055, 0056, 0057, 0058, 0060, 0061]
@@ -139,14 +139,14 @@ cette échelle.
 ## 14. Contraintes
 
 Données personnelles et financières ; Code civil, Livre 3 ; RGPD. Migrations
-de données : geste du PO (ADR 0060). Aucune donnée réelle avant la vague 2.
+de données : geste du PO (ADR 0060). Aucune donnée réelle avant la fin de la vague 4 (A12).
 
 ## 15. Risques
 
 | Risque | Probabilité | Impact | Mitigation |
 |---|---|---|---|
 | Le périmètre repousse la livraison sans fin | haute | fort | A1 ; vagues livrables séparément |
-| Une donnée réelle entre avant la vague 2 | moyenne | fort | règle écrite ici, base de démo seulement |
+| Une donnée réelle entre avant la fin de la vague 4 | moyenne | fort | règle écrite ici, base de démo seulement |
 | Migrations des lots 2 à 5 irréversibles | moyenne | fort | C9.6 d'abord : restauration prouvée |
 | Le besoin n'existe pas tel qu'imaginé | moyenne | fort | C13.2 dès maintenant, en parallèle |
 | CI coupée | avérée | fort | A2 |
@@ -186,6 +186,8 @@ restent suspendus à un avis qualifié, que le PO demande.
 | A9 | Migrations au démarrage, sauvegarde avant le tag ? | Commande séparée ; restauration prouvée exigée |
 | A10 | Entité signataire et base légale (ADR 0057) ? | Avis qualifié d'abord ; pas de donnée réelle d'ici là |
 | A11 | Quorum à 50 % pile, centimes restants ? | Avis juridique ; plus fort reste |
+| A12 | Quand accepter une donnée réelle ? | Fin de la vague 4 : les invariants 3 à 5 ne sont prouvés qu'en vagues 3 et 4 (2026-12-23) |
+| A13 | Quand chercher le pilote (C13.2) ? | Dès maintenant, en parallèle des vagues (2026-12-23) |
 
 A7 rouvre en partie la décision de #1155 (comptes créés par l'administrateur
 seul).

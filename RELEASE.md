@@ -57,13 +57,16 @@ appelle une signature et non une validation.
 
 ### 🔴 WBS r6 : à signer (2026-12-23)
 
-- **Livrable** : [WBS par capacité](docs/WBS_v0_1_0.md), 309 paquets en neuf
+- **Livrable** : [WBS par capacité](docs/WBS_v0_1_0.md), 312 paquets en neuf
   lots, avec les personas qui tiennent et relisent. L'ancien ignorait 95 issues
   ouvertes sur 202.
-- **Relecture indépendante du cadrage** : faite. Quatorze corrections au
-  [lot 0](docs/WBS_v0_1_0.md), à faire **avant** de signer les stories de la
-  vague 1.
-- **Décisions attendues** : D1 à D6 du WBS. Le Gantt reste à refaire (REL-13).
+- **Relecture indépendante du cadrage** : faite. Les corrections
+  qui touchaient les stories de la vague 1 sont faites : elles sont **prêtes à
+  signer**. EXP-02 et EXP-03 n'ont pas pu être relues, leur détail est réservé.
+- **Tranché le 2026-12-23** : pas de donnée réelle avant la fin de la vague 4
+  (A12) ; pilote cherché dès maintenant (A13).
+- **Attendu du PO** : signer, réactiver Actions, demander les avis juridiques.
+  Le Gantt reste à refaire (REL-13).
 
 ### 🔴 0.1.0 élargie : stories de la vague 1 à signer (2026-12-22)
 
@@ -73,12 +76,12 @@ appelle une signature et non une validation.
   architecture, plan de vulnérabilités, backlog, et les onze recommandations A1
   à A11 du [brief](docs/maury/release-0.1.0/brief.md).
 - **Attend sa signature** : les [34 stories de la vague
-  1](docs/maury/release-0.1.0/stories-vague-1.md), 24,25 jours.
+  1](docs/maury/release-0.1.0/stories-vague-1.md), 24,5 jours.
 - **Preuve jointe** : [validation](docs/maury/release-0.1.0/validation.md)
   CONCERNS, 84/100. Relecture indépendante non faite.
 - **Bloquant** : aucun run des workflows du dépôt depuis le 2026-12-16. Le PO
   réactive GitHub Actions (A2). Ni gates lourds, ni déploiement d'ici là.
-- **Règle** : aucune donnée réelle de copropriété avant la fin de la vague 2.
+- **Règle** : aucune donnée réelle de copropriété avant la fin de la vague 4 (A12, 2026-12-23).
 - **Prochaine action** : signature, relecture indépendante, Gantt, puis bloc A.
 
 ### 🔴 L'ACP au centre : six décisions avant les lots 2 à 5 (#1046, 2026-10-31)

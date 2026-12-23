@@ -38,37 +38,37 @@ classée.
 
 ## 1. Vue d'ensemble
 
-**309 paquets de travail** : 202 issues ouvertes, 86 constats de la revue des personas et du rétrofit, 21 paquets ajoutés par la relecture du 2026-12-23.
+**312 paquets de travail** : 202 issues ouvertes, 86 constats de la revue des personas et du rétrofit, 24 paquets ajoutés par la relecture du 2026-12-23.
 
 | Lot | Contenu | Paquets | Prêts | Jours | Tours | Sortie |
 |---|---|---:|---:|---:|---:|---|
-| **0** | Reprendre le cadrage | 14 | 0 | 7.50 | 30 | Les corrections sont faites et le PO signe les stories du lot 1. |
-| **1** | Le filet | 42 | 37 | 28.75 | 115 | `harness/ci.sh` est vert sur le commit, et Actions tourne. |
+| **0** | Reprendre le cadrage | 14 | 0 | 2.50 | 10 | Les corrections sont faites et le PO signe les stories du lot 1. |
+| **1** | Le filet | 42 | 37 | 29.00 | 116 | `harness/ci.sh` est vert sur le commit, et Actions tourne. |
 | **2** | Protéger la donnée d'autrui | 62 | 1 | 39.25 | 157 | Les invariants 1 et 2 ont un test qui rougit ; une restauration a réussi. |
 | **3** | L'ACP au centre | 31 | 4 | 22.25 | 89 | Une ACP change de syndic sans perte, et l'ancien ne voit plus rien. |
-| **4** | L'assemblée et les comptes | 32 | 4 | 23.75 | 95 | Une AG va de la convocation au PV ; les quotes-parts tombent au centime. |
-| **5** | Écrans, communauté, parcours filmés | 88 | 52 | 67.25 | 269 | Les six parcours du PRD sont filmés, sans scénario rouge. |
+| **4** | L'assemblée et les comptes | 34 | 4 | 25.75 | 103 | Une AG va de la convocation au PV ; les quotes-parts tombent au centime. |
+| **5** | Écrans, communauté, parcours filmés | 89 | 52 | 68.00 | 272 | Les six parcours du PRD sont filmés, sans scénario rouge. |
 | **6** | Dire vrai et trouver un pilote | 18 | 0 | 11.00 | 44 | Aucune affirmation publique sans source ; une ACP pilote nommée. |
 | **7** | Recevoir et taguer | 6 | 0 | 4.50 | 18 | Aucun no-go ouvert, revue humaine signée, tag posé par le PO. |
 | **8** | Longue portée, après le tag | 16 | 0 | non chiffré | — | Chaque issue a son brief. Ce lot ne retient pas le tag (A1). |
-| | **Total** | **309** | **98** | **204.25** | **817** | |
+| | **Total** | **312** | **98** | **202.25** | **809** | |
 
-- **Déjà au backlog signé** : 191.25 jours. **Ajoutés ici, non signés** : 13.00 jours.
+- **Déjà au backlog signé** : 191.50 jours. **Ajoutés ici, non signés** : 10.75 jours.
 - **À retrancher sans doute** : 29 issues marquées « à fermer ? », soit 14.50 jours. Le PO ferme, sur preuve.
 - Les jours mesurent le temps du superviseur (S 0,5 · M 0,75 · L 1), les tours le coût des agents. Première passe, jamais resserrée sur du réel. Le temps des gardiens et du pentester **n'est pas compté** : il n'a jamais été mesuré.
 
 **Enchaînement.** 0 → 1 → 2 → 3 → 4 → 5 → 7 → 8. Le lot 6 avance en parallèle dès la fin du lot 0. Dans le lot 1 : EXP-14, puis le reste du bloc A, puis RET-01. C9.6 passe avant le lot 3, dont les migrations ne se défont pas.
 
-## 2. Ce que le PO doit trancher
+## 2. Décisions du PO
 
 | # | Question | Proposition | Bloque |
 |---|---|---|---|
-| D1 | Quand accepter une donnée réelle ? (REL-01) | Fin du lot 4 : les invariants 3 à 5 ne sont prouvés qu'aux lots 3 et 4 | lot 0 |
-| D2 | Réactiver GitHub Actions (EXP-01, A2) | Oui, avant le bloc A | lot 1 |
-| D3 | Signer les 34 stories du lot 1 | Après les corrections du lot 0 | lot 1 |
-| D4 | Avancer la recherche du pilote (REL-10) | Oui : lot 6, en parallèle | GO |
+| D1 | Quand accepter une donnée réelle ? | **Tranché le 2026-12-23** : fin du lot 4 (A12) | — |
+| D2 | Réactiver GitHub Actions (EXP-01, A2) | **Accepté**, geste du PO à faire | lot 1 |
+| D3 | Signer les 34 stories du lot 1 | Oui : corrigées le 2026-12-23. EXP-02 et EXP-03 n'ont pas pu être relues | lot 1 |
+| D4 | Avancer la recherche du pilote | **Tranché le 2026-12-23** : dès maintenant (A13) | — |
 | D5 | Fusionner foyer#123 : pentester à chaque story, chasse avant livraison | Après deux corrections : le rôle qui livre ignore la phase R, et le test par story n'est pas borné | lots 2 et 7 |
-| D6 | Avis qualifiés : quorum à 50 %, base légale (A10, A11) | À demander tout de suite, délai externe | lots 1, 4 |
+| D6 | Avis qualifiés : quorum à 50 %, base légale (A10, A11) | **Accepté**, demande du PO à envoyer | lot 4 |
 
 ## 3. Où chaque promesse est prouvée
 
@@ -106,7 +106,7 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 | stratege-produit-marche | C13.1, C13.2 | C14.4 |
 | support-engineer | C8.4 | — |
 | testeur-exploratoire | C8.1, C8.2, C8.3 | C5.2, C5.1, C1.6, C3.1, C5.3 |
-| testing-engineer | C5.2, C7.2, REL-04, REL-06, REL-08, REC-05 | C7.4, C7.1, C12.1, C1.1, C1.3, C1.8, C2.4, C2.5, C2.6, C1.2, C1.4, C1.5, C2.3, C3.2, C3.3, C4.5, C6.1, C8.3, C9.2 |
+| testing-engineer | C5.2, C7.2, REL-04, REL-06, REL-08, REL-17, REL-18, REL-19, REC-05 | C7.4, C7.1, C12.1, C1.1, C1.3, C1.8, C2.4, C2.5, C2.6, C1.2, C1.4, C1.5, C2.3, C3.2, C3.3, C4.5, C6.1, C8.3, C9.2 |
 | validateur | REL-11 | — |
 | veilleur-mutants | — | C7.4, C2.5 |
 | veilleur-reglementaire | C1.8 | C1.7, C1.1, C1.3, C2.4, C2.5, C1.2, C1.4, C1.5, C2.3, C12.2 |
@@ -114,32 +114,32 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 
 ## 5. Les paquets, lot par lot
 
-État : **prête** (les huit éléments BMAD sont présents, contrôle de forme), **à écrire**, **à signer** (ajouté par la relecture), **chapeau** (compté dans ses filles), **à fermer ?**. *Réservé* : faille non corrigée, détail hors dépôt.
+État : **prête** (les huit éléments BMAD sont présents, contrôle de forme), **à écrire**, **à signer** (ajouté par la relecture), **fait**, **chapeau** (compté dans ses filles), **à fermer ?**. *Réservé* : faille non corrigée, détail hors dépôt.
 
 ### Lot 0 — Reprendre le cadrage
 
-*14 paquets, 7.50 jours. Sortie : Les corrections sont faites et le PO signe les stories du lot 1.*
+*14 paquets, 2.50 jours. Sortie : Les corrections sont faites et le PO signe les stories du lot 1.*
 
-| Paquet | À faire | Pourquoi | Tient | Taille | Dépend de | Bloque |
-|---|---|---|---|---|---|---|
-| REL-01 | Fixer une seule date d'entrée des données réelles | Trois versions : brief §14 « avant la vague 2 », RELEASE.md « fin de la vague 2 », brief §11 « vagues 1 à 4 ». | product-manager | S | — | signature |
-| REL-02 | Étendre EXP-14 aux dépendances npm | La lettre ne nomme que deux PR cargo ; #1053 exige aussi un audit npm vert. | mainteneur-securite | S | — | EXP-14 |
-| REL-03 | Rendre RET-03 et SEC-04 tenables et discrets | Vingt exigences vertes en vague 1 alors que leurs correctifs sont en vague 2 ; la sortie d'une CI publique ne doit pas lister les manques. | architecte-securite | S | — | RET-03, SEC-04 |
-| REL-04 | Sortir le quorum à 50 % de TST-15 jusqu'à l'avis juridique | TST-15 exige des bornes exactes en vague 1 ; A11 attend un avis et TST-10 est en vague 4. | testing-engineer | S | — | TST-15 |
-| REL-05 | Compléter la matrice rôle × geste | Absents : superadmin, encodeur et émetteur, transfert d'ACP, invitation, procurations. L'appel de fonds est validé par le syndic au brief §10bis, émis par le comptable seul au PRD. | product-manager | M | — | lot 2 |
-| REL-06 | Dire ce que « vert » couvre au tag | Un gate long peut sortir de ci.sh, et ci-complet.sh ne contrôle que les déclarations. Exiger intégration, BDD et Playwright sur le commit du tag. | testing-engineer | S | — | REC-05 |
-| REL-07 | Déclarer la dépendance à GitHub Actions | #940, #1149 et TST-07 ont besoin d'Actions ; seule #1142 le déclare. | scrum-master | S | — | signature |
-| REL-08 | Revoir TST-12 | Réactive les tests des clés API, désactivées par A4 ; et une issue fermée ferait rougir un commit inchangé. | testing-engineer | S | — | TST-12 |
-| REL-09 | Rechiffrer et découper TST-04 | 102 étapes Then sur 862 sans assertion visible (recherche textuelle, à confirmer), pour une journée prévue. | estimateur-capacite-cout | S | — | TST-04 |
-| REL-10 | Donner un rang à C10.1 et avancer C13.2 | C10.1 est un Must sans rang. C13.2 est au rang 5 alors que A3 exige un pilote pour le GO. | chef-de-projet | S | — | signature |
-| REL-11 | Refaire la validation sur le contenu | 84/100 : trois termes sur quatre comptent une présence ; 98 stories sur 272 portent les huit éléments. | validateur | S | — | signature |
-| REL-12 | Séparer les identifiants SEC-01 et SEC-001 | Les constats SEC-01 à SEC-15 et les exigences SEC-001 à SEC-020 se confondent, ce que trace-sec devra lire. | architecte-securite | S | — | RET-03 |
-| REL-13 | Refaire le Gantt et le RICE sur ce périmètre | Rangs, dépendances et domaines datent de l'ancien périmètre ; l'hôte décrit (4 cœurs, 14 Go) n'est plus celui du projet. | chef-de-projet | M | — | lot 1 |
-| REL-14 | Rendre les personas Foyer appelables dans KoproGo | .claude/agents ne contient aucun agent Foyer : les gardiens de tags ne sont appelés par rien. | platform-engineer | S | — | lot 1 |
+| Paquet | À faire | Pourquoi | Tient | Taille | État | Dépend de | Bloque |
+|---|---|---|---|---|---|---|---|
+| REL-01 | Fixer une seule date d'entrée des données réelles | Trois versions : brief §14 « avant la vague 2 », RELEASE.md « fin de la vague 2 », brief §11 « vagues 1 à 4 ». | product-manager | S | fait | — | signature |
+| REL-02 | Étendre EXP-14 aux dépendances npm | La lettre ne nomme que deux PR cargo ; #1053 exige aussi un audit npm vert. | mainteneur-securite | S | fait | — | EXP-14 |
+| REL-03 | Rendre RET-03 et SEC-04 tenables et discrets | Vingt exigences vertes en vague 1 alors que leurs correctifs sont en vague 2 ; la sortie d'une CI publique ne doit pas lister les manques. | architecte-securite | S | fait | — | RET-03, SEC-04 |
+| REL-04 | Sortir le quorum à 50 % de TST-15 jusqu'à l'avis juridique | TST-15 exige des bornes exactes en vague 1 ; A11 attend un avis et TST-10 est en vague 4. | testing-engineer | S | fait | — | TST-15 |
+| REL-05 | Compléter la matrice rôle × geste | Absents : superadmin, encodeur et émetteur, transfert d'ACP, invitation, procurations. L'appel de fonds est validé par le syndic au brief §10bis, émis par le comptable seul au PRD. | product-manager | M | à signer | — | lot 2 |
+| REL-06 | Dire ce que « vert » couvre au tag | Un gate long peut sortir de ci.sh, et ci-complet.sh ne contrôle que les déclarations. Exiger intégration, BDD et Playwright sur le commit du tag. | testing-engineer | S | à signer | — | REC-05 |
+| REL-07 | Déclarer la dépendance à GitHub Actions | #940, #1149 et TST-07 ont besoin d'Actions ; seule #1142 le déclare. | scrum-master | S | fait | — | signature |
+| REL-08 | Revoir TST-12 | Réactive les tests des clés API, désactivées par A4 ; et une issue fermée ferait rougir un commit inchangé. | testing-engineer | S | fait | — | TST-12 |
+| REL-09 | Rechiffrer et découper TST-04 | 123 étapes Then sur 862 sans assertion, dont 117 au corps vide, pour une journée prévue. Découpé : TST-04, REL-17 à REL-19. | estimateur-capacite-cout | S | fait | — | TST-04 |
+| REL-10 | Donner un rang à C10.1 et avancer C13.2 | C10.1 est un Must sans rang. C13.2 est au rang 5 alors que A3 exige un pilote pour le GO. | chef-de-projet | S | fait | — | signature |
+| REL-11 | Refaire la validation sur le contenu | 84/100 : trois termes sur quatre comptent une présence ; 98 stories sur 272 portent les huit éléments. | validateur | S | fait | — | signature |
+| REL-12 | Séparer les identifiants SEC-01 et SEC-001 | Fausse alerte de la relecture : trace-sec ne lit que les identifiants à trois chiffres. | architecte-securite | S | sans objet | — | RET-03 |
+| REL-13 | Refaire le Gantt et le RICE sur ce périmètre | Rangs, dépendances et domaines datent de l'ancien périmètre ; l'hôte décrit (4 cœurs, 14 Go) n'est plus celui du projet. | chef-de-projet | M | à signer | — | lot 1 |
+| REL-14 | Rendre les personas Foyer appelables dans KoproGo | .claude/agents ne contient aucun agent Foyer : les gardiens de tags ne sont appelés par rien. | platform-engineer | S | à signer | — | lot 1 |
 
 ### Lot 1 — Le filet
 
-*42 paquets, 28.75 jours. Sortie : `harness/ci.sh` est vert sur le commit, et Actions tourne.*
+*42 paquets, 29.00 jours. Sortie : `harness/ci.sh` est vert sur le commit, et Actions tourne.*
 
 #### 1.C7.4 — Un même jeu de gates en local, sur feature/dev et sur main
 
@@ -148,7 +148,7 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 | Paquet | Intitulé | Taille | État | Dépend de |
 |---|---|---|---|---|
 | #938 | garde-chemins-api sous-compte : les gabarits à deux interpolations lui échappent | S | prête | — |
-| #940 | La branche déployée n'exécute jamais la campagne e2e : 7 specs sur 113 | M | prête | RET-01, EXP-01 (ajoutée) |
+| #940 | La branche déployée n'exécute jamais la campagne e2e : 7 specs sur 113 | M | prête | RET-01, EXP-01 |
 | #957 | Le gate integration est inscrit vert et rouge en CI : sept tests de vote en AG refusés en 403 | S | à fermer ? | — |
 | #958 | garde_paniques_en_production compte les commentaires : expliquer un correctif fait monter le c… | S | à fermer ? | — |
 | #959 | Aucune garde ne confronte les ancres des personas au code : journal-entry-form a survécu à son… | S | à fermer ? | — |
@@ -160,19 +160,19 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 | #1141 | fix(hooks): le pre-commit indexe aussi les liens symboliques non suivis | S | prête | — |
 | #1142 | ci: un barrage rouge sur feature/dev ne prévient personne | S | prête | EXP-01 |
 | #1144 | fix(hooks): un push coupé après un hook vert d'une heure et demie | M | prête | #1039 |
-| #1149 | ci: les gates scriptés du barrage ne tournent ni au pre-push ni sur les PR | M | prête | RET-01, EXP-01 (ajoutée) |
+| #1149 | ci: les gates scriptés du barrage ne tournent ni au pre-push ni sur les PR | M | prête | RET-01, EXP-01 |
 | SEC-04 | Rendre la garde automatique de cloisonnement plus précise | M | prête | — |
 | TST-03 | Faire échouer les scénarios BDD dont une étape n'est pas définie | M | prête | RET-01 |
 | TST-04 | Remplacer les étapes BDD qui n'affirment rien | L | prête | TST-03 |
 | TST-06 | Rendre décisifs les tests d'API sans assertion ou trop permissifs | L | prête | RET-01 |
-| TST-07 | Exécuter en CI les 4 harnais d'intégration que la garde ne voit pas | S | prête | RET-01, EXP-01 (ajoutée) |
+| TST-07 | Exécuter en CI les 4 harnais d'intégration que la garde ne voit pas | S | prête | RET-01, EXP-01 |
 | TST-12 | Réactiver ou retirer les tests Playwright désactivés | M | prête | RET-01 |
 | TST-14 | Faire tourner les suites MCP et grille, ou les retirer | S | prête | RET-01 |
-| TST-15 | Installer un catalogue de mutants déclarés | M | prête | TST-03, TST-06, REL-04 (ajoutée) |
+| TST-15 | Installer un catalogue de mutants déclarés | M | prête | TST-03, TST-06 |
 | EXP-01 | Réactiver GitHub Actions : aucun commit n'est construit ni déployé depuis le gel du 16-12 | S | prête | geste du PO |
 | RET-01 | Entrée unique harness/ci.sh et AGENTS.md, sous les noms de gates Foyer | M | prête | — |
 | RET-02 | Plancher : secrets triés, SBOM, réversibilité exécutée des nouvelles migrations | L | prête | RET-01 |
-| RET-03 | Modèle de menaces SEC-xxx et gate trace-sec sur les frontières de confiance | L | prête | SEC-04, REL-12 (ajoutée) |
+| RET-03 | Modèle de menaces SEC-xxx et gate trace-sec sur les frontières de confiance | L | prête | SEC-04 |
 | RET-04 | SAST et fuzz du contrat, d'abord en rapport trié | L | prête | RET-01 |
 
 #### 1.C7.3 — La boucle d'agents peut tourner
@@ -198,7 +198,7 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 
 #### 1.C9.3 — Les vulnérabilités connues sont fermées
 
-**Should** · exigence : ses issues · 5.25 j · tient : mainteneur-securite · relisent : appsec
+**Should** · exigence : ses issues · 5.50 j · tient : mainteneur-securite · relisent : appsec
 
 | Paquet | Intitulé | Taille | État | Dépend de |
 |---|---|---|---|---|
@@ -209,16 +209,16 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 | EXP-10 | Constat réservé (détail remis au PO hors dépôt) | S | prête, réservé | EXP-14 |
 | EXP-11 | Écrire le plan de gestion des vulnérabilités et compléter la politique de divulgation | M | prête | — |
 | EXP-13 | Épingler images de base et actions par empreinte, et scanner l'image publiée | M | prête | RET-01 |
-| EXP-14 | Constat réservé (détail remis au PO hors dépôt) | M | prête, réservé | REL-02 (ajoutée) |
+| EXP-14 | Constat réservé (détail remis au PO hors dépôt) | L | prête, réservé | — |
 
 ### Lot 2 — Protéger la donnée d'autrui
 
 *62 paquets, 39.25 jours. Sortie : Les invariants 1 et 2 ont un test qui rougit ; une restauration a réussi.*
 
-| Paquet | À faire | Pourquoi | Tient | Taille | Dépend de | Bloque |
-|---|---|---|---|---|---|---|
-| REL-15 | Écrire la décision d'accès unique (ADR, puis port) | Première décision structurante de l'architecture, sans issue ni story. Le lot 3 en change la source : du cabinet au mandat. | architecte-securite | L | REL-05 | C4.1 |
-| REL-16 | Écrire les ADR restants : modules désactivés, migrations, sauvegarde, conservation | Listés dans l'architecture, sans paquet. Celui des migrations et celui des sauvegardes précèdent le lot 3. | architecte | M | — | lot 3 |
+| Paquet | À faire | Pourquoi | Tient | Taille | État | Dépend de | Bloque |
+|---|---|---|---|---|---|---|---|
+| REL-15 | Écrire la décision d'accès unique (ADR, puis port) | Première décision structurante de l'architecture, sans issue ni story. Le lot 3 en change la source : du cabinet au mandat. | architecte-securite | L | à signer | REL-05 | C4.1 |
+| REL-16 | Écrire les ADR restants : modules désactivés, migrations, sauvegarde, conservation | Listés dans l'architecture, sans paquet. Celui des migrations et celui des sauvegardes précèdent le lot 3. | architecte | M | à signer | — | lot 3 |
 
 #### 2.C4.1 — Toute route décide de l'identité qu'elle reçoit
 
@@ -380,7 +380,12 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 
 ### Lot 4 — L'assemblée et les comptes
 
-*32 paquets, 23.75 jours. Sortie : Une AG va de la convocation au PV ; les quotes-parts tombent au centime.*
+*34 paquets, 25.75 jours. Sortie : Une AG va de la convocation au PV ; les quotes-parts tombent au centime.*
+
+| Paquet | À faire | Pourquoi | Tient | Taille | État | Dépend de | Bloque |
+|---|---|---|---|---|---|---|---|
+| REL-17 | Donner une assertion aux étapes BDD de l'argent | 35 étapes de bdd_financial.rs n'affirment rien : total, quote-part, pénalité, budget. | testing-engineer | L | à signer | TST-04 | sortie du lot 4 |
+| REL-18 | Donner une assertion aux étapes BDD d'assemblée et d'état daté | 31 étapes de bdd_governance.rs n'affirment rien : votes, sondages, état daté. | testing-engineer | L | à signer | TST-04 | sortie du lot 4 |
 
 #### 4.C1.1 — Une assemblée générale aboutit, de la convocation au PV
 
@@ -458,7 +463,11 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 
 ### Lot 5 — Écrans, communauté, parcours filmés
 
-*88 paquets, 67.25 jours. Sortie : Les six parcours du PRD sont filmés, sans scénario rouge.*
+*89 paquets, 68.00 jours. Sortie : Les six parcours du PRD sont filmés, sans scénario rouge.*
+
+| Paquet | À faire | Pourquoi | Tient | Taille | État | Dépend de | Bloque |
+|---|---|---|---|---|---|---|---|
+| REL-19 | Donner une assertion aux étapes BDD communautaires, ou retirer les scénarios | 28 étapes de bdd_community.rs et bdd_iot.rs ; l'IoT est désactivé (A4). | testing-engineer | M | à signer | TST-04 | sortie du lot 5 |
 
 #### 5.C5.2 — Le contrat de tests tient la refonte
 
@@ -756,13 +765,13 @@ Personas de `.foyer`. **Aucune n'est encore appelable comme agent dans KoproGo**
 
 *6 paquets, 4.50 jours. Sortie : Aucun no-go ouvert, revue humaine signée, tag posé par le PO.*
 
-| Paquet | À faire | Pourquoi | Tient | Taille | Dépend de | Bloque |
-|---|---|---|---|---|---|---|
-| REC-01 | Monter une fausse production éphémère | Toutes les briques, vrai script de déploiement, données fictives, aucune sortie. Aucun outil ne la garde en vie aujourd'hui. | platform-engineer | L | — | REC-02 |
-| REC-02 | Chasser les failles sur l'ensemble, puis trier | Phase R de Foyer. L'AppSec rejoue et trie, l'humain décide. Suppose foyer#123 fusionnée. | chasseur-de-failles | L | REC-01, foyer#123 | #1000 |
-| REC-03 | Chronométrer une restauration complète | Métrique de succès du brief (§17), sans paquet. | platform-engineer | S | C9.6 | #1000 |
-| REC-04 | Observer une personne invitée : connexion, vote, règlement | Métrique du brief (§17), sans paquet. Dire ce que « régler » prouve quand le virement se fait hors de l'application. | chercheur-ux | M | C4.9, C1.1, C2.6 | #1000 |
-| REC-05 | Jouer la suite entière sur le commit du tag | Chaque gate long y est joué ou marqué NON VÉRIFIÉ, jamais omis. | testing-engineer | S | REL-06 | #1000 |
+| Paquet | À faire | Pourquoi | Tient | Taille | État | Dépend de | Bloque |
+|---|---|---|---|---|---|---|---|
+| REC-01 | Monter une fausse production éphémère | Toutes les briques, vrai script de déploiement, données fictives, aucune sortie. Aucun outil ne la garde en vie aujourd'hui. | platform-engineer | L | à signer | — | REC-02 |
+| REC-02 | Chasser les failles sur l'ensemble, puis trier | Phase R de Foyer. L'AppSec rejoue et trie, l'humain décide. Suppose foyer#123 fusionnée. | chasseur-de-failles | L | à signer | REC-01, foyer#123 | #1000 |
+| REC-03 | Chronométrer une restauration complète | Métrique de succès du brief (§17), sans paquet. | platform-engineer | S | à signer | C9.6 | #1000 |
+| REC-04 | Observer une personne invitée : connexion, vote, règlement | Métrique du brief (§17), sans paquet. Dire ce que « régler » prouve quand le virement se fait hors de l'application. | chercheur-ux | M | à signer | C4.9, C1.1, C2.6 | #1000 |
+| REC-05 | Jouer la suite entière sur le commit du tag | Chaque gate long y est joué ou marqué NON VÉRIFIÉ, jamais omis. | testing-engineer | S | à signer | REL-06 | #1000 |
 
 #### 7.C9.5 — La 0.1.0 est taguée et déployée par Sluis
 
