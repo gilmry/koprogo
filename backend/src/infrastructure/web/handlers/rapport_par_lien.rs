@@ -29,13 +29,13 @@ pub struct MagicLinkSubmitDto {
 mod tests {
     use super::*;
     use crate::infrastructure::web::configuration_json;
-    use actix_web::{http::header, http::StatusCode, test, web, App, HttpResponse};
+    use actix_web::{http::header, http::StatusCode, test, web, App};
 
     /// Poste chaque corps au même serveur, dans l'ordre.
     async fn poster(corps: Vec<String>) -> Vec<StatusCode> {
         let app = test::init_service(App::new().app_data(configuration_json()).route(
             "/",
-            web::post().to(|_c: web::Json<MagicLinkSubmitDto>| async { HttpResponse::Ok() }),
+            web::post().to(|_c: web::Json<MagicLinkSubmitDto>| async { "reçu" }),
         ))
         .await;
         let mut statuts = Vec::new();
