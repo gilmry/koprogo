@@ -82,7 +82,6 @@ documents et `scripts/backlog-structure.py` ont changé.
 - Fermer les 29 issues marquées « à fermer ? » : lui présenter la liste avec le
   commit et le test qui prouvent chacune.
 - Supprimer des branches : liste d'abord. Rien n'a été supprimé.
-- Porter les constats réservés en avis de sécurité privés GitHub.
 - Recopier les stories dans les issues avant tout fan-out, qui ne lit que leur
   corps.
 - Ouvrir la PR de promotion vers `main`.
@@ -90,9 +89,8 @@ documents et `scripts/backlog-structure.py` ont changé.
 
 ## Règles qui ont compté
 
-- **Le dépôt est public.** Un constat réservé n'y porte qu'un numéro. Le rapport
-  complet, `koprogo-0.1.0-constats-reserves.md`, a été remis au PO et n'est
-  nulle part ailleurs : **le lui demander** avant la vague 2.
+- **Les 88 constats, preuves comprises, sont dans #1173.** Le PO les a publiés le
+  2026-12-23. Une faille trouvée ensuite lui est d'abord signalée en privé.
 - Pas de story codée sans signature, pas de code sans test rouge.
 - Jamais de push forcé, de `--no-verify`, ni de push sur `main`. L'intégration
   se fait sur `feature/dev`.

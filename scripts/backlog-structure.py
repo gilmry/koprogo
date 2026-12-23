@@ -308,7 +308,9 @@ CAPACITES = [
      "Must",
      {938: "S", 940: "M", 957: "S", 958: "S", 959: "S", 1039: "M", 1048: "M",
       1088: "M", 1093: "S", 1140: "M", 1141: "S", 1142: "S", 1144: "M",
-      1149: "M"}),
+      1149: "M",
+      # Chapeau des 88 constats, comptés un à un par CONSTATS.
+      1173: "P"}),
     ("C9.6", "T5", "Une donnée réelle se sauvegarde et se restaure", "Must", {}),
     ("C12.1", "T7", "Une personne exerce ses droits sur ses données", "Must", {}),
     ("C12.2", "T7", "Les documents publiés disent ce que le produit fait",
@@ -343,8 +345,8 @@ A_VERIFIER = {943, 953, 954, 955, 957, 958, 959, 960, 961, 1064, 1065, 1066,
               1067, 1108, 1113, 1118, 1120, 1122, 1124, 1126, 1129, 1131, 1134,
               1135, 1136, 1145, 1146, 1151, 1155}
 
-# Les constats des personas n'ont pas encore d'issue. Les réservés n'y portent
-# qu'un numéro : le dépôt est public et la faille n'est pas corrigée.
+# Les constats des personas n'ont pas d'issue propre : leur chapeau est #1173,
+# où le PO a décidé de publier le détail le 2026-12-23.
 with open(os.path.join(DEPOT, "docs", "maury", "release-0.1.0",
                        "constats-personas.json"), encoding="utf-8") as _f:
     CONSTATS = json.load(_f)["constats"]
@@ -552,8 +554,8 @@ def livrable(vivantes, classees):
     w("ici mais **ne retiennent pas le tag**.")
     w("")
     w("Les constats `SEC`, `TST`, `CNF`, `UX`, `EXP`, `MAR` viennent de la revue")
-    w("des personas du 2026-12-22, et `RET` du rétrofit (ADR 0061). Un constat")
-    w("**réservé** décrit une faille non corrigée : son détail n'est pas ici.")
+    w("des personas du 2026-12-22, et `RET` du rétrofit (ADR 0061). Le détail de")
+    w("chacun, « réservés » compris, est dans #1173.")
     w("")
     w("Taille `P` : issue chapeau, comptée dans ses filles. Taille `X` : à")
     w("découper, **non chiffrée**. « à fermer ? » : un commit la cite comme")

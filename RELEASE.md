@@ -64,6 +64,8 @@ appelle une signature et non une validation.
   à A11 du [brief](docs/maury/release-0.1.0/brief.md).
 - **Attend sa signature** : les [34 stories de la vague
   1](docs/maury/release-0.1.0/stories-vague-1.md), 24,25 jours.
+- **Constats** : #1173, chapeau des 88 constats, détail publié par décision du
+  PO le 2026-12-23.
 - **Preuve jointe** : [validation](docs/maury/release-0.1.0/validation.md)
   CONCERNS, 84/100. Relecture indépendante non faite.
 - **Bloquant** : aucun run des workflows du dépôt depuis le 2026-12-16. Le PO
