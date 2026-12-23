@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Gate `statique` : contrôles de texte et témoins des scripts, sans compiler.
+source "$(dirname "${BASH_SOURCE[0]}")/commun.sh"
+cd "$RACINE"
+
+bash harness/ci.test.sh
+bash scripts/check-no-f64-money.sh
+bash scripts/check-no-f64-money.sh "$RACINE/backend/tests"
+bash scripts/check-openapi-coverage.sh
+bash scripts/check-docs-root-orphans.test.sh
+bash scripts/check-docs-root-orphans.sh
+bash scripts/recette-base-neuve.test.sh
+bash scripts/test-guardrail-hooks.sh
+bash scripts/test-hooks-garde-fous.sh
+bash scripts/e2e-backend-watch.test.sh
+bash scripts/e2e-guarded.test.sh

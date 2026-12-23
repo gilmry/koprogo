@@ -44,6 +44,23 @@ regexes = [
   '''placeholder''',
 ]
 
+# Valeurs exactes, jamais un dossier : un vrai secret posé au même endroit
+# doit toujours sortir.
+[[allowlists]]
+description = "Clé TOTP de CI et de développement, exemples tronqués de la documentation"
+regexes = [
+  '''^(0123456789abcdef){4}$''',
+  '''^0123456789abcdef\.\.\.$''',
+  '''^eyJhbGciOiJ[A-Za-z0-9]{1,30}\.\.\.$''',
+  '''^660f9411-f39c-52e5-b827-557766551111$''',
+]
+
+[[allowlists]]
+description = "Secret de test montré dans la documentation de config.rs"
+condition = "AND"
+paths = ['''docs/backend/src/config\.rst''']
+regexes = ['''test-secret-key''']
+
 [[allowlists]]
 description = "Drafts and Claude internal directories (audit reports, issue bodies, agent recipes)"
 paths = [

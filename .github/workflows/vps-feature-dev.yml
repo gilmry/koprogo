@@ -130,6 +130,11 @@ jobs:
       - name: Gate recette — le garde-fou de cible refuse la démo (#954)
         run: bash ./scripts/recette-base-neuve.test.sh
 
+      # Contrôles de texte et témoins des scripts, dont celui de la commande
+      # unique et ceux des garde-fous d'agents, que rien ne jouait (RET-01).
+      - name: Gate statique — témoins des scripts et des garde-fous
+        run: bash harness/statique.sh
+
       - name: cargo fmt
         working-directory: backend
         run: cargo fmt --all -- --check
