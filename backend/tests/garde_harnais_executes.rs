@@ -47,19 +47,73 @@ fn racine_du_depot() -> PathBuf {
         .to_path_buf()
 }
 
-/// Les cibles déclarées par `backend/tests/*.rs`.
+/// Les cibles : un fichier `backend/tests/*.rs`, ou un `[[test]]` du manifeste.
+///
+/// ── Les deux sources sont nécessaires (TST-07) ────────────────────────────
+///
+/// Un `[[test]]` peut désigner son fichier par `path`, ailleurs que
+/// directement sous `tests/`. Au 2026-12-23, quatre harnais le faisaient, et
+/// cette garde ne les voyait pas : 29 tests jamais joués, dont celui de
+/// l'isolation entre cabinets.
 fn cibles() -> BTreeSet<String> {
-    let dossier = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests");
-    fs::read_dir(&dossier)
-        .expect("backend/tests doit être lisible")
-        .filter_map(|e| e.ok())
-        .filter(|e| e.path().extension().is_some_and(|x| x == "rs"))
-        .filter_map(|e| {
-            e.path()
-                .file_stem()
-                .and_then(|s| s.to_str())
-                .map(str::to_string)
+    let racine = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let manifeste = fs::read_to_string(racine.join("Cargo.toml"))
+        .expect("backend/Cargo.toml doit être lisible");
+    let mut toutes = cibles_declarees(&manifeste);
+    toutes.extend(
+        fs::read_dir(racine.join("tests"))
+            .expect("backend/tests doit être lisible")
+            .filter_map(|e| e.ok())
+            .filter(|e| e.path().extension().is_some_and(|x| x == "rs"))
+            .filter_map(|e| {
+                e.path()
+                    .file_stem()
+                    .and_then(|s| s.to_str())
+                    .map(str::to_string)
+            }),
+    );
+    toutes
+}
+
+/// Le `name` de chaque table `[[test]]` d'un manifeste Cargo.
+fn cibles_declarees(manifeste: &str) -> BTreeSet<String> {
+    let mut dans_test = false;
+    let mut noms = BTreeSet::new();
+    for ligne in manifeste.lines().map(str::trim) {
+        if ligne.starts_with('[') {
+            dans_test = ligne.starts_with("[[test]]");
+            continue;
+        }
+        let Some((cle, valeur)) = ligne.split_once('=') else {
+            continue;
+        };
+        if dans_test && cle.trim() == "name" {
+            if let Some(nom) = valeur.split(['"', '\'']).nth(1) {
+                noms.insert(nom.to_string());
+            }
+        }
+    }
+    noms
+}
+
+/// Les cibles citées par un `--test <nom>` dans un texte de workflow.
+///
+/// Un nom cité en commentaire ne lance rien : il ne compte pas.
+fn citees_dans(texte: &str) -> BTreeSet<String> {
+    let code: String = texte
+        .lines()
+        .filter(|l| !l.trim_start().starts_with('#'))
+        .map(|l| l.split(" #").next().unwrap_or(l))
+        .collect::<Vec<_>>()
+        .join("\n");
+    code.split("--test ")
+        .skip(1)
+        .filter_map(|morceau| morceau.split_whitespace().next())
+        .filter(|nom| {
+            nom.chars()
+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
         })
+        .map(str::to_string)
         .collect()
 }
 
@@ -72,20 +126,16 @@ fn citees() -> BTreeSet<String> {
         if chemin.extension().is_none_or(|x| x != "yml") {
             continue;
         }
-        let texte = fs::read_to_string(&chemin).expect("workflow lisible");
-        for morceau in texte.split("--test") {
-            if let Some(nom) = morceau.split_whitespace().next() {
-                if nom
-                    .chars()
-                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
-                    && !nom.is_empty()
-                {
-                    vues.insert(nom.to_string());
-                }
-            }
-        }
+        vues.extend(citees_dans(
+            &fs::read_to_string(&chemin).expect("workflow lisible"),
+        ));
     }
     vues
+}
+
+/// Les cibles qu'aucune commande ne lance.
+fn jamais_lancees(cibles: &BTreeSet<String>, citees: &BTreeSet<String>) -> Vec<String> {
+    cibles.difference(citees).cloned().collect()
 }
 
 #[test]
@@ -111,7 +161,7 @@ fn le_cliquet_lit_bien_des_cibles_et_des_citations() {
 
 #[test]
 fn chaque_harnais_est_execute_quelque_part() {
-    let jamais: Vec<String> = cibles().difference(&citees()).cloned().collect();
+    let jamais = jamais_lancees(&cibles(), &citees());
 
     assert!(
         jamais.is_empty(),
@@ -157,19 +207,7 @@ fn citees_par(fichier: &str) -> BTreeSet<String> {
     let chemin = racine_du_depot().join(".github/workflows").join(fichier);
     let texte =
         fs::read_to_string(&chemin).unwrap_or_else(|e| panic!("{fichier} doit être lisible : {e}"));
-    let mut vues = BTreeSet::new();
-    for morceau in texte.split("--test") {
-        if let Some(nom) = morceau.split_whitespace().next() {
-            if !nom.is_empty()
-                && nom
-                    .chars()
-                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
-            {
-                vues.insert(nom.to_string());
-            }
-        }
-    }
-    vues
+    citees_dans(&texte)
 }
 
 const PORTAIL_DEPLOIEMENT: &str = "vps-feature-dev.yml";
@@ -207,4 +245,61 @@ fn le_cliquet_du_portail_lit_bien_quelque_chose() {
          être renommé, ou le motif `--test <nom>` ne correspond plus.",
         citees.len()
     );
+}
+
+const MANIFESTE: &str = r#"
+[package]
+name = "koprogo-api"
+
+[[bench]]
+name = "mesure"
+
+[[test]]
+name = "a_la_racine"
+harness = false
+
+[[test]]
+name = "range_ailleurs"
+path = "tests/integration/range_ailleurs.rs"
+
+[profile.release]
+name = "pas_une_cible"
+"#;
+
+/// @negative — une cible du manifeste qu'aucun workflow ne lance est nommée.
+#[test]
+fn negative_une_cible_declaree_mais_absente_est_nommee() {
+    let citees = citees_dans("run: cargo test --test a_la_racine");
+    assert_eq!(
+        jamais_lancees(&cibles_declarees(MANIFESTE), &citees),
+        ["range_ailleurs"]
+    );
+}
+
+/// @edge — une cible à chemin est lue, un banc de mesure ou un profil non ; un
+/// nom en commentaire ne vaut pas une exécution.
+#[test]
+fn edge_les_cibles_a_chemin_et_les_commentaires_sont_distingues() {
+    assert_eq!(
+        cibles_declarees(MANIFESTE).into_iter().collect::<Vec<_>>(),
+        ["a_la_racine", "range_ailleurs"]
+    );
+    for muet in [
+        "# cargo test --test range_ailleurs",
+        "run: echo rien # --test range_ailleurs",
+        "run: cargo test --tests",
+    ] {
+        assert!(citees_dans(muet).is_empty(), "{muet}");
+    }
+    let replie = "cargo test \\\n  --test a_la_racine --test range_ailleurs";
+    assert_eq!(citees_dans(replie).len(), 2);
+}
+
+/// @security — l'isolation entre cabinets se joue avec la suite d'intégration.
+#[test]
+fn security_l_isolation_entre_cabinets_est_jouee() {
+    let citees = citees_par("ci.yml");
+    for harnais in ["acp_integration", "e2e_cloisonnement_inter_organisations"] {
+        assert!(citees.contains(harnais), "{harnais} n'est pas joué en CI");
+    }
 }

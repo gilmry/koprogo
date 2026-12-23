@@ -520,13 +520,28 @@ jobs:
           key: ${{ runner.os }}-cargo-build-target-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Setup test database
+        id: base
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/koprogo_test
         run: |
           cd backend
           sqlx migrate run
 
+      # Quatre harnais rangés sous `tests/integration/` et déclarés par `path`
+      # dans Cargo.toml. Aucun workflow ne les citait (TST-07) ; la garde
+      # `garde_harnais_executes` lit désormais aussi le manifeste.
+      - name: Run integration tests (composants)
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/koprogo_test
+        run: |
+          cd backend
+          cargo test --no-fail-fast \
+            --test acp_integration --test migration_acp_backfill_test \
+            --test buildings_runtime_test --test signature_providers_test
+
+      # `!cancelled()` : un rouge ci-dessus ne doit pas taire la suite.
       - name: Run integration tests (API)
+        if: ${{ !cancelled() && steps.base.outcome == 'success' }}
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/koprogo_test
         run: |

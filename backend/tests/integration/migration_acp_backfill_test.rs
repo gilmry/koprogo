@@ -2,7 +2,7 @@
 //!
 //! Pipeline 3 étapes (NULLABLE → backfill → NOT NULL) + rollback complet.
 //!
-//! - Setup : Postgres testcontainer, applique TOUTES les migrations sauf
+//! - Setup : Postgres testcontainer, applique les migrations antérieures à
 //!   la séquence 1.2 (1.1 inclus → table `acps` existe, `buildings.organization_id`
 //!   encore présent).
 //! - Seed via SQL direct (les use-cases ne peuvent pas tourner sans schema final).
@@ -37,9 +37,17 @@ async fn run_sql_file(pool: &PgPool, file: &str) -> Result<(), sqlx::Error> {
     pool.execute(sql.as_str()).await.map(|_| ())
 }
 
-/// Setup : container postgres + applique TOUTES les migrations existantes
-/// SAUF la séquence cible Story 1.2 (020000/030000/040000). On garde la
-/// migration `010000_create_acps` (Story 1.1, déjà mergée).
+/// La première migration de la séquence éprouvée.
+const DEBUT_DE_LA_SEQUENCE: &str = "20260601020000";
+
+/// Setup : container postgres + applique les migrations ANTÉRIEURES à la
+/// séquence cible Story 1.2 (020000/030000/040000), `010000_create_acps`
+/// comprise.
+///
+/// Les suivantes ne s'appliquent pas : depuis `20260616010000`, elles lisent
+/// `buildings.acp_id`, que la séquence n'a pas encore créée. Ce harnais les
+/// appliquait et échouait donc à sa mise en place, sans que rien ne le dise,
+/// puisque aucun workflow ne le jouait (TST-07).
 async fn setup_db_pre_story_12() -> (PgPool, ContainerAsync<Postgres>) {
     let container = Postgres::default()
         .start()
@@ -56,19 +64,15 @@ async fn setup_db_pre_story_12() -> (PgPool, ContainerAsync<Postgres>) {
         .await
         .expect("pool");
 
-    // sqlx::migrate! applique TOUS les fichiers du dossier en ordre lexico ;
-    // pour exclure les .DOWN.sql + nos UP 020000/030000/040000, on filtre à
-    // la main : on lit le dossier, on filtre les .down.sql et les 3 séquences
-    // cibles, on applique le reste manuellement comme sqlx::migrate! le ferait.
+    // sqlx::migrate! applique TOUS les fichiers du dossier : on lit donc le
+    // dossier à la main, et on s'arrête juste avant la séquence cible.
     let mut up_files: Vec<String> = fs::read_dir(migrations_dir())
         .expect("read migrations dir")
         .filter_map(|e| e.ok().map(|d| d.file_name().to_string_lossy().to_string()))
         .filter(|n| n.ends_with(".sql"))
         .filter(|n| !n.ends_with(".down.sql"))
         .filter(|n| !n.ends_with("_DOWN.sql"))
-        .filter(|n| !n.contains("20260601020000"))
-        .filter(|n| !n.contains("20260601030000"))
-        .filter(|n| !n.contains("20260601040000"))
+        .filter(|n| n.as_str() < DEBUT_DE_LA_SEQUENCE)
         .collect();
     up_files.sort();
 
