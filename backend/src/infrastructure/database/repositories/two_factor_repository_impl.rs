@@ -242,6 +242,10 @@ mod tests {
         user_id
     }
 
+    fn dix_codes() -> Vec<String> {
+        (0..10).map(|i| format!("code{i}")).collect()
+    }
+
     #[tokio::test]
     #[ignore = "exige Docker : joué par `cargo test --lib -- --ignored` en CI"]
     async fn test_create_two_factor_secret() {
@@ -252,18 +256,14 @@ mod tests {
 
         let secret = TwoFactorSecret::new(user_id, "encrypted_secret".to_string())
             .unwrap()
-            .with_backup_codes(vec![
-                "code1".to_string(),
-                "code2".to_string(),
-                "code3".to_string(),
-            ])
+            .with_backup_codes(dix_codes())
             .unwrap();
 
         let created = repo.create(&secret).await.unwrap();
 
         assert_eq!(created.user_id, user_id);
         assert_eq!(created.secret_encrypted, "encrypted_secret");
-        assert_eq!(created.backup_codes_encrypted.len(), 3);
+        assert_eq!(created.backup_codes_encrypted, dix_codes());
         assert!(!created.is_enabled);
     }
 
@@ -358,10 +358,23 @@ mod tests {
 
         let mut secret = TwoFactorSecret::new(user_id, "encrypted_secret".to_string())
             .unwrap()
-            .with_backup_codes(vec!["code1".to_string(), "code2".to_string()])
+            .with_backup_codes(dix_codes())
             .unwrap();
-
         secret.enable().unwrap();
+
+        // Trois codes restants ne sont pas encore « peu » : la borne est stricte.
+        for _ in 0..7 {
+            secret.remove_backup_code(0).unwrap();
+        }
+        assert!(!secret.backup_codes_low());
+        let trois = creer_utilisateur(&pool).await;
+        let mut a_la_borne = secret.clone();
+        a_la_borne.id = Uuid::new_v4();
+        a_la_borne.user_id = trois;
+        repo.create(&a_la_borne).await.unwrap();
+
+        secret.remove_backup_code(0).unwrap();
+        assert!(secret.backup_codes_low());
         repo.create(&secret).await.unwrap();
 
         let low_codes = repo.find_with_low_backup_codes().await.unwrap();
