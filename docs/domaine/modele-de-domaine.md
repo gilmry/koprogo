@@ -194,9 +194,12 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   (Loi, 3.89 § 8 ; 3.92) Le syndic ou l'administrateur l'inscrit : un syndic ne bloque pas
   le jugement qui l'écarte. (PO)
 - **A8.** Une décision prise avant l'inscription de l'ACP se prouve par son PV, déposé comme
-  pièce. Elle peut fonder un budget et un contrat, et se montre partout comme antérieure.
-  Elle ne fonde ni une délégation, ni un pouvoir de valider, de payer ou d'appeler : il faut
-  alors une décision prise dans KoproGo. (Décidé par délégation du PO)
+  pièce. Elle peut fonder un budget, un contrat, le montant de mise en concurrence (C12) ou un
+  acte modificatif (B2), et se montre partout comme antérieure. Elle ne fonde ni une
+  délégation, ni un pouvoir de valider, de payer ou d'appeler : il faut alors une décision
+  prise dans KoproGo. Chaque inscription d'une telle décision est annoncée à tous les
+  copropriétaires, avec ce qu'elle fonde et son PV : chacun peut réagir si elle est fausse.
+  (Décidé par délégation du PO)
 
 ## 6. L'acte de base et les lots
 
@@ -244,7 +247,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   recommandé. Il convoque sous trente jours, sinon un cosignataire convoque. (Loi, 3.87
   § 2) Un copropriétaire signataire dépose lui-même la requête signée. S'il convoque
   ensuite, c'est sur les points de la requête, et sur eux seuls. (PO)
-- **G4.** On ne vote que sur un point de l'ordre du jour. (Loi, 3.87 § 2)
+- **G4.** On ne vote que sur un point de l'ordre du jour. (Loi, 3.87 § 2) Un point
+  d'information, comme l'évaluation des contrats ou un rapport (G22), ne se vote pas : il n'a
+  ni majorité, ni résultat. (Décidé par délégation du PO)
 - **G5.** Quorum : plus de la moitié des copropriétaires **et** au moins la moitié
   des quotités, ou bien plus des trois quarts des quotités. Il se constate au début
   de la séance. Un seul calcul sert partout. (Loi, 3.87 § 5)
@@ -262,7 +267,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
 - **G11.** Un prestataire de l'ACP ne vote pas sur sa propre mission.
   (Loi, 3.87 § 9)
 - **G12.** Le PV dit les majorités et nomme ceux qui ont voté contre ou se sont
-  abstenus. (Loi, 3.87 § 10)
+  abstenus. (Loi, 3.87 § 10) Pour corriger une erreur (G17), la personne qui tient la séance
+  relit les votes qu'elle a notés, jusqu'au PV transmis. Ensuite, le produit ne montre plus que
+  ce que dit le PV. (Décidé par délégation du PO)
 - **G13.** Le PV est signé en fin de séance par le président, le secrétaire et les
   copropriétaires encore présents, puis transmis à tous sous trente jours.
   (Loi, 3.87 §§ 10 et 12)
@@ -309,15 +316,21 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
 | Quatre cinquièmes | Autres statuts, dont la répartition des charges. Destination. Reconstruction partielle. Achat ou disposition d'immeubles communs. Division ou réunion de lots. Démolition motivée. Renoncer à la réserve |
 | Unanimité de tous | Quotités. Démolition sans motif légal. Dissolution |
 | Absolue | Toute autre décision |
+| Aucune | Point d'information : il ne se vote pas (G4) |
 
 ## 8. Les charges et les comptes
 
 - **C1.** Fonds de roulement et fonds de réserve ont chacun leur compte, au nom de
-  l'ACP. (Loi, 3.86 § 3)
+  l'ACP. (Loi, 3.86 § 3) Le syndic inscrit ces deux comptes, avec un document de la banque au
+  nom de l'ACP. Tout changement de compte est annoncé à tous les copropriétaires. (Décidé par
+  délégation du PO)
 - **C2.** La réserve est due cinq ans après la réception provisoire, pour au moins
   5 % des charges ordinaires de l'année précédente. L'assemblée peut y renoncer aux
   quatre cinquièmes. (Loi, 3.86 § 3)
-- **C3.** Chaque appel de fonds dit la part qui va à la réserve. (Loi, 3.86 § 3)
+- **C3.** Chaque appel de fonds dit la part qui va à la réserve. (Loi, 3.86 § 3) Il dit aussi
+  son calcul, le compte de l'ACP à créditer et la communication à recopier. Il couvre des mois
+  entiers de l'exercice : trois mois valent trois douzièmes du budget et de la réserve. Un mois
+  ne s'appelle qu'une fois par budget. (Décidé par délégation du PO)
 - **C4.** Une charge est répartie selon les quotités ou la clé de l'acte de base.
   La somme des parts égale la charge, au centime. (Proposé)
 - **C5.** On réclame à chacun sa part, jamais le total. (Proposé)
