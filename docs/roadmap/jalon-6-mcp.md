@@ -300,11 +300,6 @@ make mcp-down            # Arrêter
 make node-run            # Lancer Raspberry Pi simulator
 make node-build          # Build optimisé ARM64
 
-# CLI
-make mcp-cli-chat MSG="Hello"   # Chat via CLI
-make mcp-cli-models             # Liste modèles
-make mcp-cli-health             # Health check
-
 # Tests
 make test-mcp            # Tests MCP (unit + integration)
 
@@ -329,11 +324,8 @@ Unit (domain logic - 100% coverage)
 
 **Commandes** :
 ```bash
-# Unit tests (domain entities + services)
-cd backend/koprogo-mcp && cargo test --lib
-
-# Integration tests (PostgreSQL via testcontainers)
-cd backend/koprogo-mcp && cargo test --test integration
+# Refus du serveur MCP (PostgreSQL via testcontainers)
+cd backend && cargo test --test e2e_mcp_sse
 
 # E2E (Playwright)
 cd frontend && npm run test:e2e -- mcp-chat.spec.ts
@@ -421,7 +413,6 @@ Pour 100 copros : **15kg CO₂/mois** = **180kg CO₂/an**
 ## 📚 Documentation
 
 **Fichiers** :
-- `backend/koprogo-mcp/README.md` : Usage crate MCP
 - `backend/koprogo-node/README.md` : Guide Raspberry Pi
 - `docs/roadmap/jalon-6-mcp.md` : Ce document
 - API : Swagger/OpenAPI (TODO)
