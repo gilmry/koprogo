@@ -96,3 +96,20 @@
 - **Contrôles** : gate `conception` rouge comme avant, 14 écarts, tous dans `stories`. Les exemples
   chiffrés sont recalculés par un script jetable.
 - **Pas fait** : aucun comptable n'a relu. Aucun code.
+
+## Quatrième passe : six défauts du contrat
+
+- **Autorisé par** : la mission du coordinateur. Décidé par délégation du PO. Les points comptables sont
+  à confirmer par un comptable.
+- **Fait** : règles A5, C8 et C19 complétées, aucune règle nouvelle. Exigences FR-003, 034, 035, 040,
+  043 et 045. Changer de courriel demande une connexion récente, et le confirmer ne demande pas de mot
+  de passe. « Ma part » montre le roulement appelé à l'acheteur. L'écart de clôture entre dans le solde,
+  celui du vendeur aussi. Fichiers de 20 Mo au plus. Toujours 80 points d'API, 152 schémas.
+- **Déjà en place** : le conseil lit le remboursement d'un avoir dans les comptes. Rien d'ajouté.
+- **Lien du notaire** : la route garde sa forme. L'adresse de la page mettait le jeton dans le chemin, il
+  est maintenant après « # ». Seuls le serveur et l'entrée voient encore le jeton, et tous deux doivent
+  le masquer (SEC-013, ADR 0071). À prouver en recette.
+- **Contrôles** : gate `conception` rouge comme avant, 14 écarts, tous dans `stories`. Exemples
+  recalculés par un script jetable.
+- **Pas fait** : aucun comptable n'a relu. Aucun code. Le gate `exemples` ne connaît pas encore le
+  roulement appelé à l'entrée, ni l'écart de clôture.
