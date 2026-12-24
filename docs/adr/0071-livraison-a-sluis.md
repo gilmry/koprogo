@@ -1,6 +1,6 @@
 # ADR 0071 : KoproGo livre une image, Sluis l'exploite
 
-- **Status**: Proposed, à signer par @gilmry
+- **Status**: Accepted, signé par @gilmry le 2026-12-24
 - **Date**: 2026-12-24
 - **Irréversible** : le lien entre branches et environnements, une fois un environnement réel ouvert
 - **Track**: Infrastructure

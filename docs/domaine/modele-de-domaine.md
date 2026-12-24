@@ -1,13 +1,13 @@
 # KoproGo, modèle de domaine
 
-- **Statut** : à relire et à signer par @gilmry. Rien ne se code avant.
+- **Statut** : signé par @gilmry le 2026-12-24. La relecture par un juriste reste à faire.
 - **Date** : 2026-12-24
 - **Objet** : le jumeau numérique d'une association de copropriétaires belge.
 
 Chaque règle porte sa source :
 
 - **PO** : décidée par @gilmry le 2026-12-24.
-- **Proposé** : ajoutée à la rédaction, à accepter ou à refuser.
+- **Proposé** : ajoutée à la rédaction, acceptée avec la signature.
 - **Loi** : lue dans le Code civil, Livre 3, version du 16 février 2026. Le détail
   et les sources sont dans [normes.md](normes.md). À confirmer par un juriste ou un
   syndic en exercice avant d'être codée.

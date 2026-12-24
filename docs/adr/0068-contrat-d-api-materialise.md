@@ -1,6 +1,6 @@
 # ADR 0068 : le contrat d'API est écrit d'abord, le code le rejoint
 
-- **Status**: Proposed, à signer par @gilmry
+- **Status**: Accepted, signé par @gilmry le 2026-12-24
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software

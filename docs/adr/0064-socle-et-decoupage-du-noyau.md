@@ -1,6 +1,6 @@
 # ADR 0064 : un seul programme, sur le kit Rust de Foyer
 
-- **Status**: Proposed, à signer par @gilmry
+- **Status**: Accepted, signé par @gilmry le 2026-12-24
 - **Date**: 2026-12-24
 - **Track**: Software
 - **Related**: #1046, [architecture](../conception/architecture.md), [PRD](../conception/prd.md) § 5, § 7 et § 10

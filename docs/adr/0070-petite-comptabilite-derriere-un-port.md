@@ -1,6 +1,6 @@
 # ADR 0070 : une petite comptabilité en centimes, remplaçable
 
-- **Status**: Proposed, à signer par @gilmry
+- **Status**: Accepted, signé par @gilmry le 2026-12-24
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
 - **Related**: #1046, #1008, FR-030 à FR-036, règles C1 à C17

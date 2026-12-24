@@ -1,6 +1,6 @@
 # ADR 0063 : ce qu'on reprend de l'ancien KoproGo, et comment
 
-- **Status**: Proposed (décidé dans son principe par @gilmry le 2026-12-24, texte à relire et à signer)
+- **Status**: Accepted, signé par @gilmry le 2026-12-24
 - **Date**: 2026-12-24
 - **Track**: Software / Process
 - **Authors**: @gilmry (décision) + Claude (rédaction)

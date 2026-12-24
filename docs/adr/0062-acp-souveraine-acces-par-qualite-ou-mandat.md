@@ -1,6 +1,6 @@
 # ADR 0062 : l'ACP est souveraine, on y accède par qualité ou par mandat
 
-- **Status**: Proposed (direction donnée par @gilmry le 2026-12-24 ; texte à relire et à signer). Le détail et les décisions du même jour sont dans le [modèle de domaine](../domaine/modele-de-domaine.md), qui prime en cas d'écart
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. Le [modèle de domaine](../domaine/modele-de-domaine.md) prime en cas d'écart
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance / Security
 - **Authors**: @gilmry (décision) + Claude (rédaction)

@@ -1,6 +1,6 @@
 # Architecture : KoproGo 0.1.0
 
-- **Statut** : proposée, à relire et à signer par @gilmry
+- **Statut** : acceptée par @gilmry le 2026-12-24
 - **Date** : 2026-12-24
 - **Vient de** : [PRD](prd.md), [modèle de domaine](../domaine/modele-de-domaine.md),
   [contrat d'API](../../openapi/koprogo.openapi.json)
