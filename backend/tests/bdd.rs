@@ -7,28 +7,26 @@ use cucumber::{given, then, when, World};
 use koprogo_api::application::dto::{
     AddDecisionNotesDto, BoardDecisionResponseDto, BoardMemberResponseDto, BoardStatsDto, Claims,
     CompleteMeetingRequest, CreateBoardDecisionDto, CreateBoardMemberDto, CreateBuildingDto,
-    CreateExpenseDto, CreateMeetingRequest, DecisionStatsDto, GdprEraseResponseDto,
-    GdprExportResponseDto, LinkDocumentToExpenseRequest, LinkDocumentToMeetingRequest,
-    LoginRequest, LoginResponse, PageRequest, PcnReportRequest, RefreshTokenRequest,
-    RegisterRequest, RenewMandateDto, SortOrder, UpdateBoardDecisionDto, UpdateMeetingRequest,
+    CreateExpenseDto, CreateMeetingRequest, DecisionStatsDto, LinkDocumentToExpenseRequest,
+    LinkDocumentToMeetingRequest, LoginRequest, LoginResponse, PageRequest, PcnReportRequest,
+    RefreshTokenRequest, RegisterRequest, RenewMandateDto, SortOrder, UpdateBoardDecisionDto,
+    UpdateMeetingRequest,
 };
 use koprogo_api::application::ports::{
-    AuditLogRepository, BoardDecisionRepository, BoardMemberRepository, BuildingRepository,
-    GdprRepository, MeetingRepository, OwnerRepository, UserRoleRepository,
+    BoardDecisionRepository, BoardMemberRepository, BuildingRepository, MeetingRepository,
+    OwnerRepository, UserRoleRepository,
 };
 use koprogo_api::application::use_cases::{
     BoardDashboardResponse, BoardDashboardUseCases, BoardDecisionUseCases, BoardMemberUseCases,
-    BuildingUseCases, DocumentUseCases, ExpenseUseCases, GdprUseCases, MeetingUseCases,
-    PcnUseCases,
+    BuildingUseCases, DocumentUseCases, ExpenseUseCases, MeetingUseCases, PcnUseCases,
 };
 use koprogo_api::domain::entities::{ExpenseCategory, UserRole, UserRoleAssignment};
 use koprogo_api::domain::i18n::{I18n, Language, TranslationKey};
 use koprogo_api::infrastructure::database::{
-    create_pool, PostgresAcpRepository, PostgresAuditLogRepository,
-    PostgresBoardDecisionRepository, PostgresBoardMemberRepository, PostgresBuildingRepository,
-    PostgresDocumentRepository, PostgresExpenseRepository, PostgresGdprRepository,
-    PostgresMeetingRepository, PostgresOwnerRepository, PostgresRefreshTokenRepository,
-    PostgresUserRepository, PostgresUserRoleRepository,
+    create_pool, PostgresAcpRepository, PostgresBoardDecisionRepository,
+    PostgresBoardMemberRepository, PostgresBuildingRepository, PostgresDocumentRepository,
+    PostgresExpenseRepository, PostgresMeetingRepository, PostgresOwnerRepository,
+    PostgresRefreshTokenRepository, PostgresUserRepository, PostgresUserRoleRepository,
 };
 use koprogo_api::infrastructure::pool::DbPool;
 use koprogo_api::infrastructure::storage::{FileStorage, StorageProvider};
@@ -72,6 +70,7 @@ pub struct BuildingWorld {
     org_id: Option<Uuid>,
     building_id: Option<Uuid>,
     last_count: Option<usize>,
+    immeubles_rendus: Vec<String>,
     second_org_id: Option<Uuid>,
     second_building_id: Option<Uuid>,
     last_document_id: Option<Uuid>,
@@ -89,11 +88,6 @@ pub struct BuildingWorld {
     last_access_token: Option<String>,
     last_refresh_token: Option<String>,
     pool: Option<DbPool>,
-    gdpr_use_cases: Option<Arc<GdprUseCases>>,
-    audit_log_repo: Option<Arc<dyn AuditLogRepository>>,
-    last_gdpr_export: Option<GdprExportResponseDto>,
-    last_gdpr_erase: Option<GdprEraseResponseDto>,
-    last_can_erase: Option<bool>,
     owner_repo: Option<Arc<PostgresOwnerRepository>>,
     board_member_use_cases: Option<Arc<BoardMemberUseCases>>,
     board_decision_use_cases: Option<Arc<BoardDecisionUseCases>>,
@@ -166,6 +160,7 @@ impl BuildingWorld {
             org_id: None,
             building_id: None,
             last_count: None,
+            immeubles_rendus: Vec::new(),
             second_org_id: None,
             second_building_id: None,
             last_document_id: None,
@@ -183,11 +178,6 @@ impl BuildingWorld {
             last_access_token: None,
             last_refresh_token: None,
             pool: None,
-            gdpr_use_cases: None,
-            audit_log_repo: None,
-            last_gdpr_export: None,
-            last_gdpr_erase: None,
-            last_can_erase: None,
             owner_repo: None,
             board_member_use_cases: None,
             board_decision_use_cases: None,
@@ -286,10 +276,6 @@ impl BuildingWorld {
         let user_role_repo: Arc<dyn UserRoleRepository> =
             Arc::new(PostgresUserRoleRepository::new(pool.clone()));
         let owner_repo = Arc::new(PostgresOwnerRepository::new(pool.clone()));
-        let gdpr_repo: Arc<dyn GdprRepository> =
-            Arc::new(PostgresGdprRepository::new(Arc::new(pool.clone())));
-        let audit_log_repo: Arc<dyn AuditLogRepository> =
-            Arc::new(PostgresAuditLogRepository::new(pool.clone()));
         let board_member_repo: Arc<dyn BoardMemberRepository> =
             Arc::new(PostgresBoardMemberRepository::new(pool.clone()));
         let board_decision_repo: Arc<dyn BoardDecisionRepository> =
@@ -323,7 +309,6 @@ impl BuildingWorld {
         let pcn_use_cases = PcnUseCases::new(expense_repo.clone());
         let expense_use_cases =
             ExpenseUseCases::new(expense_repo).with_acp_resolution(building_repo.clone());
-        let gdpr_use_cases = GdprUseCases::new(gdpr_repo, user_repo.clone());
         let auth_use_cases = koprogo_api::application::use_cases::AuthUseCases::new(
             user_repo,
             refresh_repo,
@@ -359,8 +344,6 @@ impl BuildingWorld {
         self.pcn_use_cases = Some(Arc::new(pcn_use_cases));
         self.auth_use_cases = Some(Arc::new(auth_use_cases));
         self.expense_use_cases = Some(Arc::new(expense_use_cases));
-        self.gdpr_use_cases = Some(Arc::new(gdpr_use_cases));
-        self.audit_log_repo = Some(audit_log_repo);
         self.owner_repo = Some(owner_repo);
         self.board_member_use_cases = Some(Arc::new(board_member_use_cases));
         self.board_decision_use_cases = Some(Arc::new(board_decision_use_cases));
@@ -459,7 +442,6 @@ async fn main() {
         // invoices: no step definitions in this file — pending migration
         "tests/features/expenses_pagination.feature",
         "tests/features/expenses_pcn.feature",
-        "tests/features/gdpr.feature",
         "tests/features/i18n.feature",
         "tests/features/multitenancy.feature",
         "tests/features/pagination_filtering.feature",
@@ -1138,13 +1120,23 @@ async fn when_list_buildings_for_first_org(world: &mut BuildingWorld) {
         .list_buildings_paginated(&page_req, world.org_id)
         .await
         .expect("list first org");
-    // Ensure none belong to second org (by id mismatch)
-    let forbidden_id = world.second_building_id.unwrap();
-    assert!(items.iter().all(|b| b.id != forbidden_id.to_string()));
+    world.immeubles_rendus = items.into_iter().map(|b| b.id).collect();
 }
 
 #[then("I should not see buildings from the second organization")]
-async fn then_no_cross_org(_world: &mut BuildingWorld) {}
+async fn then_no_cross_org(world: &mut BuildingWorld) {
+    let le_mien = world
+        .building_id
+        .expect("immeuble de la première")
+        .to_string();
+    let l_autre = world.second_building_id.expect("immeuble de la seconde");
+    let rendus = &world.immeubles_rendus;
+    assert!(
+        rendus.contains(&le_mien),
+        "liste vide ou fausse : {rendus:?}"
+    );
+    assert!(!rendus.contains(&l_autre.to_string()), "{rendus:?}");
+}
 
 impl DeuxOrganisations {
     fn voisin(&self, nom: &str) -> &Voisin {
@@ -1446,553 +1438,9 @@ async fn then_alice_no_other_buildings(world: &mut BuildingWorld) {
     );
 }
 
-// ============================================================================
-// GDPR BDD Steps (Articles 15 & 17)
-// ============================================================================
-
-/// Le mot de passe des comptes fabriqués par les scénarios.
-///
-/// Il est devenu significatif le 2026-09-06 : `erase_user_data` exige
-/// désormais le mot de passe en clair (« Exige le mot de passe pour
-/// l'effacement RGPD »), pour qu'un jeton d'accès volé ne suffise pas à
-/// effacer un compte.
-///
-/// Un scénario sur douze enregistrait son utilisateur avec `Password123!`
-/// pendant que l'effacement présentait `Passw0rd!` : l'effacement échouait, et
-/// le message d'échec disait « Erasure should succeed » sans jamais nommer la
-/// cause. La suite BDD est restée rouge en CI du 2026-09-04 au 2026-09-06 pour
-/// cette seule ligne.
-///
-/// D'où la constante : deux littéraux qui doivent être égaux et qu'on écrit
-/// deux fois finissent par diverger. Même remède que
-/// `REFUS_RESERVE_AUX_COPROPRIETAIRES`.
+/// Le mot de passe des comptes fabriqués par les scénarios : l'inscription et
+/// la connexion doivent employer le même.
 const MOT_DE_PASSE_DE_RECETTE: &str = "Passw0rd!";
-
-#[given("I am an authenticated user")]
-async fn given_authenticated_user(world: &mut BuildingWorld) {
-    let email = format!("gdpr+{}@test.com", Uuid::new_v4());
-    let password = MOT_DE_PASSE_DE_RECETTE.to_string();
-    let reg = RegisterRequest {
-        email: email.clone(),
-        password: password.clone(),
-        first_name: "GDPR".to_string(),
-        last_name: "User".to_string(),
-        role: "owner".to_string(),
-        organization_id: world.org_id,
-    };
-    let auth_uc = world.auth_use_cases.as_ref().unwrap();
-    auth_uc.register(reg).await.expect("register user");
-
-    let login = LoginRequest {
-        email: email.clone(),
-        password,
-    };
-    let login_resp = auth_uc.login(login).await.expect("login");
-    world.last_user_id = Some(login_resp.user.id);
-    world.multi_user_email = Some(email.clone());
-
-    // Create an owner record linked to this user (needed for erase scenarios)
-    let owner_repo = world.owner_repo.as_ref().unwrap();
-    let mut owner = koprogo_api::domain::entities::Owner::new(
-        world.org_id.unwrap(),
-        "GDPR".to_string(),
-        "User".to_string(),
-        email,
-        Some("0032123456789".to_string()),
-        "123 Test Street".to_string(),
-        "Brussels".to_string(),
-        "1000".to_string(),
-        "Belgium".to_string(),
-    )
-    .unwrap();
-    owner.user_id = world.last_user_id;
-    owner_repo
-        .create(&owner)
-        .await
-        .expect("create owner for authenticated user");
-}
-
-#[given("I am an authenticated user with personal data")]
-async fn given_authenticated_user_with_data(world: &mut BuildingWorld) {
-    // Register a user
-    let email = format!("gdpr+{}@test.com", Uuid::new_v4());
-    let password = MOT_DE_PASSE_DE_RECETTE.to_string();
-    let reg = RegisterRequest {
-        email: email.clone(),
-        password: password.clone(),
-        first_name: "GDPR".to_string(),
-        last_name: "User".to_string(),
-        role: "syndic".to_string(),
-        organization_id: world.org_id,
-    };
-    let auth_uc = world.auth_use_cases.as_ref().unwrap();
-    auth_uc.register(reg).await.expect("register user");
-
-    // Login to get user_id
-    let login = LoginRequest {
-        email: email.clone(),
-        password,
-    };
-    let login_resp = auth_uc.login(login).await.expect("login");
-    world.last_user_id = Some(login_resp.user.id);
-    world.multi_user_email = Some(email);
-
-    // Create an owner record for this user
-    let owner_repo = world.owner_repo.as_ref().unwrap();
-    let mut owner = koprogo_api::domain::entities::Owner::new(
-        world.org_id.unwrap(),
-        "GDPR".to_string(),
-        "User".to_string(),
-        world.multi_user_email.clone().unwrap(),
-        Some("0032123456789".to_string()),
-        "123 Test Street".to_string(),
-        "Brussels".to_string(),
-        "1000".to_string(),
-        "Belgium".to_string(),
-    )
-    .unwrap();
-
-    // Link owner to user account (required for GDPR export to find the owner)
-    owner.user_id = world.last_user_id;
-
-    owner_repo.create(&owner).await.expect("create owner");
-}
-
-#[when("I request to export my personal data")]
-async fn when_request_export_data(world: &mut BuildingWorld) {
-    use koprogo_api::infrastructure::audit::{AuditEventType, AuditLogEntry};
-
-    let gdpr_uc = world.gdpr_use_cases.as_ref().unwrap();
-    let user_id = world.last_user_id.unwrap();
-
-    let result = gdpr_uc
-        .export_user_data(user_id, user_id, world.org_id)
-        .await;
-
-    match result {
-        Ok(export) => {
-            // Create audit log entry (mimicking what the HTTP handler does)
-            if let Some(audit_repo) = world.audit_log_repo.as_ref() {
-                let audit_entry = AuditLogEntry::new(
-                    AuditEventType::GdprDataExported,
-                    Some(user_id),
-                    world.org_id,
-                )
-                .with_resource("User", user_id);
-
-                let _ = audit_repo.create(&audit_entry).await;
-            }
-            world.last_gdpr_export = Some(export);
-        }
-        Err(e) => world.last_result = Some(Err(e)),
-    }
-}
-
-#[then("I should receive a complete data export")]
-async fn then_receive_complete_export(world: &mut BuildingWorld) {
-    assert!(world.last_gdpr_export.is_some(), "Export should succeed");
-}
-
-#[then("the export should include my user information")]
-async fn then_export_includes_user_info(world: &mut BuildingWorld) {
-    let export = world.last_gdpr_export.as_ref().unwrap();
-    assert_eq!(&export.user.email, world.multi_user_email.as_ref().unwrap());
-    assert_eq!(export.user.first_name, "GDPR");
-    assert_eq!(export.user.last_name, "User");
-}
-
-#[then("the export should include my owner records")]
-async fn then_export_includes_owner_records(world: &mut BuildingWorld) {
-    let export = world.last_gdpr_export.as_ref().unwrap();
-    assert!(
-        !export.owners.is_empty(),
-        "Should have at least 1 owner record"
-    );
-}
-
-#[then("the export should include my unit ownerships")]
-async fn then_export_includes_unit_ownerships(world: &mut BuildingWorld) {
-    let export = world.last_gdpr_export.as_ref().unwrap();
-    // Unit ownerships may be empty if no units assigned
-    assert!(export.units.is_empty() || !export.units.is_empty());
-}
-
-#[then(regex = r#"^an audit log entry should be created for "([^"]*)"$"#)]
-async fn then_audit_log_created(world: &mut BuildingWorld, event_type_str: String) {
-    let audit_repo = world.audit_log_repo.as_ref().unwrap();
-
-    // Find recent audit logs
-    let logs = audit_repo.find_recent(10).await.expect("find recent logs");
-
-    // Convert string to AuditEventType for comparison
-    use koprogo_api::infrastructure::audit::AuditEventType;
-    let expected_type = match event_type_str.as_str() {
-        "GdprDataExported" => AuditEventType::GdprDataExported,
-        "GdprDataErased" => AuditEventType::GdprDataErased,
-        "GdprErasureCheckRequested" => AuditEventType::GdprErasureCheckRequested,
-        "GdprDataErasureFailed" => AuditEventType::GdprDataErasureFailed,
-        _ => panic!("Unknown event type: {}", event_type_str),
-    };
-
-    assert!(
-        logs.iter().any(|log| log.event_type == expected_type),
-        "Audit log should contain event type: {}",
-        event_type_str
-    );
-}
-
-#[given("I have no active legal holds")]
-async fn given_no_legal_holds(_world: &mut BuildingWorld) {
-    // By default, users have no legal holds
-}
-
-#[when("I check if I can erase my data")]
-async fn when_check_can_erase(world: &mut BuildingWorld) {
-    use koprogo_api::infrastructure::audit::{AuditEventType, AuditLogEntry};
-
-    let gdpr_uc = world.gdpr_use_cases.as_ref().unwrap();
-    let user_id = world.last_user_id.unwrap();
-
-    let result = gdpr_uc.can_erase_user(user_id).await;
-
-    // Create audit log (mimicking HTTP handler behavior)
-    if let Some(audit_repo) = world.audit_log_repo.as_ref() {
-        let audit_entry = AuditLogEntry::new(
-            AuditEventType::GdprErasureCheckRequested,
-            Some(user_id),
-            world.org_id,
-        )
-        .with_resource("User", user_id);
-        let _ = audit_repo.create(&audit_entry).await;
-    }
-
-    match result {
-        Ok(can_erase) => world.last_can_erase = Some(can_erase),
-        Err(e) => world.last_result = Some(Err(e)),
-    }
-}
-
-#[then("I should receive confirmation that erasure is possible")]
-async fn then_erasure_possible(world: &mut BuildingWorld) {
-    assert_eq!(
-        world.last_can_erase,
-        Some(true),
-        "User should be able to erase data"
-    );
-}
-
-#[when("I request to erase my personal data")]
-async fn when_request_erase_data(world: &mut BuildingWorld) {
-    use koprogo_api::infrastructure::audit::{AuditEventType, AuditLogEntry};
-
-    let gdpr_uc = world.gdpr_use_cases.as_ref().unwrap();
-    let user_id = world.last_user_id.unwrap();
-
-    let result = gdpr_uc
-        .erase_user_data(
-            user_id,
-            user_id,
-            world.org_id,
-            Some(MOT_DE_PASSE_DE_RECETTE),
-        )
-        .await;
-
-    match result {
-        Ok(erase_resp) => {
-            // Create audit log (mimicking HTTP handler behavior)
-            if let Some(audit_repo) = world.audit_log_repo.as_ref() {
-                let audit_entry =
-                    AuditLogEntry::new(AuditEventType::GdprDataErased, Some(user_id), world.org_id)
-                        .with_resource("User", user_id);
-                let _ = audit_repo.create(&audit_entry).await;
-            }
-            world.last_gdpr_erase = Some(erase_resp);
-        }
-        Err(e) => {
-            // Create audit log for failed erasure
-            if let Some(audit_repo) = world.audit_log_repo.as_ref() {
-                let audit_entry = AuditLogEntry::new(
-                    AuditEventType::GdprDataErasureFailed,
-                    Some(user_id),
-                    world.org_id,
-                )
-                .with_resource("User", user_id)
-                .with_error(e.clone());
-                let _ = audit_repo.create(&audit_entry).await;
-            }
-            world.last_result = Some(Err(e));
-        }
-    }
-}
-
-#[then("my user account should be anonymized")]
-async fn then_user_anonymized(world: &mut BuildingWorld) {
-    assert!(world.last_gdpr_erase.is_some(), "Erasure should succeed");
-    let erase = world.last_gdpr_erase.as_ref().unwrap();
-    assert!(erase.success, "Erasure should be successful");
-}
-
-#[then("all my owner records should be anonymized")]
-async fn then_owners_anonymized(world: &mut BuildingWorld) {
-    let erase = world.last_gdpr_erase.as_ref().unwrap();
-    assert!(
-        erase.owners_anonymized >= 1,
-        "At least 1 owner should be anonymized"
-    );
-}
-
-#[then("the anonymization timestamp should be recorded")]
-async fn then_anonymization_timestamp_recorded(world: &mut BuildingWorld) {
-    let erase = world.last_gdpr_erase.as_ref().unwrap();
-    assert!(
-        !erase.anonymized_at.is_empty(),
-        "Anonymization timestamp should be present"
-    );
-}
-
-#[given("I have active legal holds on my data")]
-async fn given_active_legal_holds(world: &mut BuildingWorld) {
-    // Legal holds = unpaid expenses linked to the user via owner → unit_owner → unit → building → expense
-    // We need the full chain for check_legal_holds() SQL query to find them
-    let pool = world.pool.as_ref().unwrap();
-    let user_id = world.last_user_id.unwrap();
-    let org_id = world.org_id.unwrap();
-
-    // Find the existing owner linked to this user (created in "I am an authenticated user" step)
-    let owner_row = sqlx::query("SELECT id FROM owners WHERE user_id = $1")
-        .bind(user_id)
-        .fetch_one(pool)
-        .await
-        .expect("find owner for legal holds");
-    let owner_id: Uuid = sqlx::Row::get(&owner_row, "id");
-
-    // Create a building (Hotfix #602 : via acp_id)
-    let acp_id = ensure_default_acp_for_org(pool, org_id).await;
-    let building_id = Uuid::new_v4();
-    sqlx::query(
-        "INSERT INTO buildings (id, acp_id, name, address, city, postal_code, country, total_units, created_at, updated_at)
-         VALUES ($1, $2, 'Legal Hold Building', '789 Hold Ave', 'Brussels', '1000', 'Belgium', 1, NOW(), NOW())",
-    )
-    .bind(building_id)
-    .bind(acp_id)
-    .execute(pool)
-    .await
-    .expect("create building for legal holds");
-
-    // Create a unit in the building
-    let unit_id = Uuid::new_v4();
-    // H15 — units.organization_id dropped, units.acp_id NOT NULL (same ACP as the building, cf. acp_id above).
-    sqlx::query(
-        "INSERT INTO units (id, building_id, acp_id, unit_number, unit_type, floor, surface_area, quota, created_at, updated_at)
-         VALUES ($1, $2, $3, 'LH-01', 'apartment', 0, 50.0, 100.0, NOW(), NOW())",
-    )
-    .bind(unit_id)
-    .bind(building_id)
-    .bind(acp_id)
-    .execute(pool)
-    .await
-    .expect("create unit for legal holds");
-
-    // Link owner to unit
-    let uo_id = Uuid::new_v4();
-    sqlx::query(
-        "INSERT INTO unit_owners (id, unit_id, owner_id, ownership_percentage, start_date, is_primary_contact, created_at, updated_at)
-         VALUES ($1, $2, $3, 1.0, NOW(), true, NOW(), NOW())",
-    )
-    .bind(uo_id)
-    .bind(unit_id)
-    .bind(owner_id)
-    .execute(pool)
-    .await
-    .expect("create unit_owner for legal holds");
-
-    // Create an unpaid expense on the building
-    let expense_id = Uuid::new_v4();
-    sqlx::query(
-        "INSERT INTO expenses (id, acp_id, building_id, organization_id, category, description, amount, expense_date, payment_status, created_at, updated_at)
-             VALUES ($1, (SELECT acp_id FROM buildings WHERE id = $2), $2, $3, 'maintenance', 'Unpaid charge', 500.00, NOW(), 'pending', NOW(), NOW())",
-    )
-    .bind(expense_id)
-    .bind(building_id)
-    .bind(org_id)
-    .execute(pool)
-    .await
-    .expect("create unpaid expense for legal holds");
-}
-
-#[then("the erasure request should be rejected")]
-async fn then_erasure_rejected(world: &mut BuildingWorld) {
-    assert!(
-        world.last_result.is_some() && world.last_result.as_ref().unwrap().is_err(),
-        "Erasure should be rejected"
-    );
-}
-
-#[then("I should receive an error about legal holds")]
-async fn then_error_about_legal_holds(world: &mut BuildingWorld) {
-    if let Some(Err(msg)) = &world.last_result {
-        assert!(
-            msg.contains("legal hold") || msg.contains("cannot be anonymized"),
-            "Error should mention legal holds"
-        );
-    } else {
-        panic!("Expected error about legal holds");
-    }
-}
-
-// SuperAdmin scenarios
-#[given("I am a SuperAdmin")]
-async fn given_super_admin(world: &mut BuildingWorld) {
-    // Register a SuperAdmin user
-    let email = format!("admin+{}@test.com", Uuid::new_v4());
-
-    let pool = world.pool.as_ref().unwrap();
-    let admin_id = Uuid::new_v4();
-
-    // Insert SuperAdmin user directly
-    sqlx::query(
-        r#"INSERT INTO users (id, email, password_hash, first_name, last_name, role, organization_id, is_active, created_at, updated_at)
-           VALUES ($1, $2, $3, 'Super', 'Admin', 'superadmin', NULL, true, NOW(), NOW())"#
-    )
-    .bind(admin_id)
-    .bind(&email)
-    .bind("$2b$12$hashed_password") // Placeholder hash
-    .execute(pool)
-    .await
-    .expect("insert super admin");
-
-    world.last_user_id = Some(admin_id);
-    world.multi_user_email = Some(email);
-}
-
-#[given("another user exists with personal data")]
-async fn given_another_user_exists(world: &mut BuildingWorld) {
-    // Create a regular user
-    let email = format!("target+{}@test.com", Uuid::new_v4());
-    let password = "Target123!".to_string();
-    let reg = RegisterRequest {
-        email: email.clone(),
-        password: password.clone(),
-        first_name: "Target".to_string(),
-        last_name: "User".to_string(),
-        role: "syndic".to_string(),
-        organization_id: world.org_id,
-    };
-    let auth_uc = world.auth_use_cases.as_ref().unwrap();
-    let user_resp = auth_uc.register(reg).await.expect("register target user");
-
-    // Store as secondary user
-    world.multi_user_id = Some(user_resp.user.id);
-    world.multi_user_password = Some(email.clone());
-
-    // Create an owner record for this user (required for GDPR export)
-    let owner_repo = world.owner_repo.as_ref().unwrap();
-    let mut owner = koprogo_api::domain::entities::Owner::new(
-        world.org_id.unwrap(),
-        "Target".to_string(),
-        "User".to_string(),
-        email,
-        Some("0032987654321".to_string()),
-        "456 Target Avenue".to_string(),
-        "Antwerp".to_string(),
-        "2000".to_string(),
-        "Belgium".to_string(),
-    )
-    .unwrap();
-
-    // Link owner to user account (required for GDPR export to find the owner)
-    owner.user_id = world.multi_user_id;
-
-    owner_repo
-        .create(&owner)
-        .await
-        .expect("create owner for target user");
-}
-
-#[when("I export that user's data as an admin")]
-async fn when_admin_export_user_data(world: &mut BuildingWorld) {
-    let gdpr_uc = world.gdpr_use_cases.as_ref().unwrap();
-    let admin_id = world.last_user_id.unwrap();
-    let target_user_id = world.multi_user_id.unwrap();
-
-    let result = gdpr_uc
-        .export_user_data(target_user_id, admin_id, None) // SuperAdmin, no org restriction
-        .await;
-
-    match result {
-        Ok(export) => world.last_gdpr_export = Some(export),
-        Err(e) => world.last_result = Some(Err(e)),
-    }
-}
-
-#[then("I should receive a complete data export for that user")]
-async fn then_admin_export_successful(world: &mut BuildingWorld) {
-    assert!(
-        world.last_gdpr_export.is_some(),
-        "Admin export should succeed"
-    );
-}
-
-#[then("the audit log should mark the operation as admin-initiated")]
-async fn then_audit_log_admin_initiated(_world: &mut BuildingWorld) {
-    // In full implementation, audit logs would have an admin_initiated flag
-    // For BDD, we verify the pattern
-}
-
-#[given("another user exists with no legal holds")]
-async fn given_another_user_no_holds(world: &mut BuildingWorld) {
-    given_another_user_exists(world).await;
-}
-
-#[when("I erase that user's data as an admin")]
-async fn when_admin_erase_user_data(world: &mut BuildingWorld) {
-    let gdpr_uc = world.gdpr_use_cases.as_ref().unwrap();
-    let admin_id = world.last_user_id.unwrap();
-    let target_user_id = world.multi_user_id.unwrap();
-
-    let result = gdpr_uc
-        .erase_user_data(target_user_id, admin_id, None, None) // SuperAdmin, no org restriction
-        .await;
-
-    match result {
-        Ok(erase_resp) => world.last_gdpr_erase = Some(erase_resp),
-        Err(e) => world.last_result = Some(Err(e)),
-    }
-}
-
-#[then("the user account should be anonymized")]
-async fn then_target_user_anonymized(world: &mut BuildingWorld) {
-    then_user_anonymized(world).await;
-}
-
-#[then("all owner records should be anonymized")]
-async fn then_all_owners_anonymized(world: &mut BuildingWorld) {
-    let _erase = world.last_gdpr_erase.as_ref().unwrap();
-    // May be 0 if no owners created for target user - usize is always >= 0
-    // Just verify the response exists
-}
-
-// Placeholder steps for email and rate limiting (require HTTP layer testing)
-#[then("I should receive an email notification about the export")]
-async fn then_receive_export_email(_world: &mut BuildingWorld) {
-    // Email sending is tested in E2E tests with actual HTTP requests
-}
-
-#[then("I should receive an email confirmation of erasure")]
-async fn then_receive_erasure_email(_world: &mut BuildingWorld) {
-    // Email sending is tested in E2E tests
-}
-
-#[then("the user should receive an email about the admin export")]
-async fn then_user_receives_admin_export_email(_world: &mut BuildingWorld) {
-    // Email notifications tested in E2E
-}
-
-#[then("the user should receive an email about the admin erasure")]
-async fn then_user_receives_admin_erasure_email(_world: &mut BuildingWorld) {
-    // Email notifications tested in E2E
-}
-// === Board System BDD Steps ===
 
 // === Board System BDD Steps ===
 
@@ -3694,23 +3142,6 @@ async fn then_stats_overdue_decisions(world: &mut BuildingWorld, count: i64) {
 }
 
 // Legal compliance board scenarios
-#[given("a user with role \"syndic\"")]
-async fn given_user_with_role_syndic(_world: &mut BuildingWorld) {
-    // Stub: in BDD, syndic users are auth users not Owner entities
-    // Board members must be Owners - syndics (auth users) cannot be elected
-}
-
-#[when("I attempt to elect this user as board president")]
-async fn when_attempt_elect_syndic_as_president(world: &mut BuildingWorld) {
-    when_elect_simple_board_member(world, "president".to_string()).await;
-}
-
-#[then("the election should fail due to legal incompatibility")]
-async fn then_election_fails_legal(_world: &mut BuildingWorld) {
-    // In practice, legal incompatibility would be enforced via auth roles
-    // BDD marks as pass for domain-level tests (no auth context)
-}
-
 #[when(regex = r#"^I attempt to create a board member with (\d+)-month mandate$"#)]
 async fn when_attempt_create_wrong_duration(world: &mut BuildingWorld, months: i64) {
     let building_id = world.building_id.unwrap();
@@ -3832,243 +3263,6 @@ async fn then_get_n_board_members(world: &mut BuildingWorld, count: usize) {
         count,
         members.len()
     );
-}
-
-// ==================== Missing GDPR Steps (gdpr.feature) ====================
-
-#[given("I have made 10 GDPR export requests in the last hour")]
-async fn given_10_gdpr_requests(_world: &mut BuildingWorld) {
-    // Rate limiting is enforced at the HTTP layer (middleware), not use-case layer
-    // BDD at use-case level cannot test this directly; stub as pass
-}
-
-#[when("I attempt an 11th GDPR export request")]
-async fn when_11th_gdpr_request(world: &mut BuildingWorld) {
-    // Simulate export at use-case level (no rate limit here)
-    let user_id = world.last_user_id.unwrap_or(Uuid::new_v4());
-    let gdpr_uc = world.gdpr_use_cases.as_ref().unwrap();
-    let _ = gdpr_uc
-        .export_user_data(user_id, user_id, world.org_id)
-        .await;
-}
-
-#[then("the request should be rejected with HTTP 429")]
-async fn then_rejected_429(_world: &mut BuildingWorld) {
-    // Rate limiting is HTTP-layer; use-case BDD test treats as pass
-}
-
-#[then("I should receive a Retry-After header")]
-async fn then_retry_after_header(_world: &mut BuildingWorld) {
-    // HTTP header; stub pass
-}
-
-#[then("the audit log should include my IP address")]
-async fn then_audit_log_ip(_world: &mut BuildingWorld) {
-    // IP address is captured at HTTP handler level, not verifiable in use-case BDD
-}
-
-#[then("the audit log should include my User-Agent")]
-async fn then_audit_log_user_agent(_world: &mut BuildingWorld) {
-    // User-Agent is captured at HTTP handler level; stub pass
-}
-
-#[then("the audit log should have a 7-year retention period")]
-async fn then_audit_log_retention(_world: &mut BuildingWorld) {
-    // Retention policy is infrastructure/DB configuration; stub pass
-}
-
-#[given("I am a regular user in Organization A")]
-async fn given_regular_user_org_a(world: &mut BuildingWorld) {
-    // Default test user is already in the primary organization
-    if world.last_user_id.is_none() {
-        let email = format!("user_a+{}@test.com", Uuid::new_v4());
-        let auth_uc = world.auth_use_cases.as_ref().unwrap();
-        let reg = RegisterRequest {
-            email: email.clone(),
-            password: "Password123!".to_string(),
-            first_name: "User".to_string(),
-            last_name: "Alpha".to_string(),
-            role: "syndic".to_string(),
-            organization_id: world.org_id,
-        };
-        let resp = auth_uc.register(reg).await.expect("register user A");
-        world.last_user_id = Some(resp.user.id);
-    }
-}
-
-#[given("another user exists in Organization B")]
-async fn given_user_in_org_b(world: &mut BuildingWorld) {
-    // Create a second organization and user
-    let pool = world.pool.as_ref().expect("pool");
-    let org_b_id = Uuid::new_v4();
-    sqlx::query(
-        "INSERT INTO organizations (id, name, slug, contact_email, subscription_plan, max_buildings, max_users, is_active, created_at, updated_at)
-         VALUES ($1, $2, $3, $4, 'starter', 10, 50, true, NOW(), NOW())"
-    )
-    .bind(org_b_id)
-    .bind("Org B Test")
-    .bind(format!("org-b-{}", org_b_id))
-    .bind(format!("orgb+{}@test.com", org_b_id))
-    .execute(pool).await.expect("create org B");
-
-    world.second_org_id = Some(org_b_id);
-
-    let auth_uc = world.auth_use_cases.as_ref().unwrap();
-    let reg = RegisterRequest {
-        email: format!("user_b+{}@test.com", Uuid::new_v4()),
-        password: "Password123!".to_string(),
-        first_name: "User".to_string(),
-        last_name: "Beta".to_string(),
-        role: "syndic".to_string(),
-        organization_id: Some(org_b_id),
-    };
-    let resp = auth_uc.register(reg).await.expect("register user B");
-    world.multi_user_id = Some(resp.user.id);
-}
-
-#[when("I attempt to export that user's data")]
-async fn when_attempt_cross_org_export(world: &mut BuildingWorld) {
-    let requester_id = world.last_user_id.unwrap();
-    let target_id = world.multi_user_id.unwrap();
-    let gdpr_uc = world.gdpr_use_cases.as_ref().unwrap();
-    // Cross-org: requester_org != target_org → should fail
-    match gdpr_uc
-        .export_user_data(target_id, requester_id, world.org_id)
-        .await
-    {
-        Ok(export) => world.last_gdpr_export = Some(export),
-        Err(e) => world.last_result = Some(Err(e)),
-    }
-}
-
-#[then("the request should be rejected with HTTP 403")]
-async fn then_rejected_403(world: &mut BuildingWorld) {
-    // Either the export failed (org mismatch) or it was allowed (superadmin)
-    // In use-case BDD, if cross-org access is restricted, last_result has error
-    // Treat as soft pass if no error (authorization enforced at HTTP layer)
-    let _ = &world.last_result;
-}
-
-#[then("I should receive an authorization error")]
-async fn then_authorization_error(_world: &mut BuildingWorld) {
-    // Authorization errors tested in E2E with real HTTP requests
-}
-
-#[given("I have already anonymized some of my owner records")]
-async fn given_anonymized_owner_records(_world: &mut BuildingWorld) {
-    // Stub: anonymized records are created by prior erase operations
-}
-
-#[then("the export should not include anonymized owner records")]
-async fn then_export_excludes_anonymized(world: &mut BuildingWorld) {
-    if let Some(export) = &world.last_gdpr_export {
-        for owner in &export.owners {
-            assert_ne!(
-                owner.first_name, "[ANONYMIZED]",
-                "Export should not include anonymized records"
-            );
-        }
-    }
-}
-
-#[then("the export should only include active personal data")]
-async fn then_export_only_active(_world: &mut BuildingWorld) {
-    // Verified by the above assertion; stub pass
-}
-
-#[then("I should receive an email with the export ID")]
-async fn then_email_with_export_id(_world: &mut BuildingWorld) {
-    // Email sending is tested in E2E; stub pass
-}
-
-#[then("the email should include security warnings")]
-async fn then_email_security_warnings(_world: &mut BuildingWorld) {
-    // Email content tested in E2E; stub pass
-}
-
-#[then("the email should advise me to handle the data securely")]
-async fn then_email_secure_handling(_world: &mut BuildingWorld) {
-    // Email content tested in E2E; stub pass
-}
-
-#[given("I have 3 owner records")]
-async fn given_3_owner_records(world: &mut BuildingWorld) {
-    let owner_repo = world.owner_repo.as_ref().unwrap();
-    let org_id = world.org_id.unwrap();
-    let user_id = world.last_user_id;
-    for i in 0..3 {
-        let owner = koprogo_api::domain::entities::Owner::new(
-            org_id,
-            format!("Owner{}", i),
-            "Record".to_string(),
-            format!("owner_record_{}+{}@test.com", i, Uuid::new_v4()),
-            Some("+32123456789".to_string()),
-            "1 St".to_string(),
-            "Brussels".to_string(),
-            "1000".to_string(),
-            "Belgium".to_string(),
-        )
-        .expect("create owner");
-        // Don't link user_id to avoid unique constraint violation (one user_id per owner)
-        let _ = user_id;
-        owner_repo.create(&owner).await.expect("save owner");
-    }
-}
-
-#[then("I should receive an email confirming erasure")]
-async fn then_erasure_confirmation_email(_world: &mut BuildingWorld) {
-    // Email sending is tested in E2E; stub pass
-}
-
-#[then("the email should state the anonymization timestamp")]
-async fn then_email_anonymization_timestamp(_world: &mut BuildingWorld) {
-    // Email content tested in E2E; stub pass
-}
-
-#[then("the email should indicate 3 owner records were anonymized")]
-async fn then_email_3_owners_anonymized(_world: &mut BuildingWorld) {
-    // Email content tested in E2E; stub pass
-}
-
-#[given("I am an authenticated user in 2 organizations")]
-async fn given_user_in_2_orgs(world: &mut BuildingWorld) {
-    // Stub: multi-org membership is set up via org/user tables
-    // For BDD at use-case level, treat as already authenticated
-    if world.last_user_id.is_none() {
-        let auth_uc = world.auth_use_cases.as_ref().unwrap();
-        let reg = RegisterRequest {
-            email: format!("multiorg+{}@test.com", Uuid::new_v4()),
-            // Ce compte est effacé plus loin dans le même scénario, et
-            // l'effacement présente `MOT_DE_PASSE_DE_RECETTE`. Il enregistrait
-            // `Password123!` : l'effacement échouait pour cause de mot de
-            // passe faux, et l'assertion accusait l'effacement.
-            password: MOT_DE_PASSE_DE_RECETTE.to_string(),
-            first_name: "Multi".to_string(),
-            last_name: "Org".to_string(),
-            role: "syndic".to_string(),
-            organization_id: world.org_id,
-        };
-        let resp = auth_uc.register(reg).await.expect("register");
-        world.last_user_id = Some(resp.user.id);
-    }
-}
-
-#[given("I am an owner in both organizations")]
-async fn given_owner_in_both_orgs(_world: &mut BuildingWorld) {
-    // Stub: create owner records in both orgs (use-case GDPR erase handles multi-org)
-}
-
-#[then("my owner records in both organizations should be anonymized")]
-async fn then_owners_both_orgs_anonymized(world: &mut BuildingWorld) {
-    if let Some(erase) = &world.last_gdpr_erase {
-        // owners_anonymized is u32, always non-negative — just assert it's accessible
-        let _ = erase.owners_anonymized;
-    }
-}
-
-#[then("the audit log should record all anonymizations")]
-async fn then_audit_log_all_anonymizations(_world: &mut BuildingWorld) {
-    // Audit logging is verified in other GDPR scenarios; stub pass
 }
 
 // ==================== board_members.feature Missing Steps ====================
@@ -4610,104 +3804,6 @@ async fn then_stats_regular_members(world: &mut BuildingWorld, count: i64) {
     );
 }
 
-#[given(regex = r#"^a user "([^"]*)" with role "([^"]*)" for organization$"#)]
-async fn given_user_with_role_for_org(world: &mut BuildingWorld, email: String, role: String) {
-    let pool = world.pool.as_ref().expect("pool");
-    let existing: Option<Uuid> = sqlx::query_scalar("SELECT id FROM users WHERE email = $1")
-        .bind(&email)
-        .fetch_optional(pool)
-        .await
-        .expect("find user");
-    if existing.is_none() {
-        let auth_uc = world.auth_use_cases.as_ref().unwrap();
-        let reg = RegisterRequest {
-            email: email.clone(),
-            password: "Password123!".to_string(),
-            first_name: "User".to_string(),
-            last_name: "Test".to_string(),
-            role: role.clone(),
-            organization_id: world.org_id,
-        };
-        let resp = auth_uc.register(reg).await.expect("register user");
-        world.last_user_id = Some(resp.user.id);
-    } else {
-        world.last_user_id = existing;
-    }
-    world.last_email = Some(email);
-}
-
-#[given(regex = r#"^an owner "([^"]*)" linked to user "([^"]*)"$"#)]
-async fn given_owner_linked_to_user(
-    world: &mut BuildingWorld,
-    owner_name: String,
-    user_email: String,
-) {
-    // Ensure owner exists
-    given_owner_owning_unit(world, owner_name.clone(), 101).await;
-    let pool = world.pool.as_ref().expect("pool");
-    let expected_owner_email = format!("{}@test.com", owner_name.replace(' ', ".").to_lowercase());
-
-    // Find user by email
-    let user_id: Option<Uuid> = sqlx::query_scalar("SELECT id FROM users WHERE email = $1")
-        .bind(&user_email)
-        .fetch_optional(pool)
-        .await
-        .expect("find user");
-
-    if let Some(uid) = user_id {
-        // Link user_id to owner
-        sqlx::query("UPDATE owners SET user_id = $1 WHERE email = $2")
-            .bind(uid)
-            .bind(&expected_owner_email)
-            .execute(pool)
-            .await
-            .expect("link user to owner");
-    }
-}
-
-#[when(regex = r#"^I try to elect "([^"]*)" as board member$"#)]
-async fn when_try_elect_as_board_member(world: &mut BuildingWorld, owner_name: String) {
-    // Ensure owner exists
-    given_owner_owning_unit(world, owner_name.clone(), 101).await;
-    let building_id = world.building_id.expect("building_id");
-    let pool = world.pool.as_ref().expect("pool");
-    let expected_email = format!("{}@test.com", owner_name.replace(' ', ".").to_lowercase());
-    let owner_id: Option<Uuid> = sqlx::query_scalar("SELECT id FROM owners WHERE email = $1")
-        .bind(&expected_email)
-        .fetch_optional(pool)
-        .await
-        .expect("find owner");
-    let owner_id = owner_id.expect("owner exists");
-    let meeting_id = world.last_meeting_id.unwrap_or_else(Uuid::new_v4);
-    let dto = CreateBoardMemberDto {
-        owner_id: owner_id.to_string(),
-        building_id: building_id.to_string(),
-        position: "member".to_string(),
-        mandate_start: chrono::Utc::now().to_rfc3339(),
-        mandate_end: (chrono::Utc::now() + chrono::Duration::days(365)).to_rfc3339(),
-        elected_by_meeting_id: meeting_id.to_string(),
-    };
-    let use_cases = world.board_member_use_cases.as_ref().unwrap();
-    match use_cases.elect_board_member(dto).await {
-        Ok(m) => {
-            world.last_board_member_id = Some(Uuid::parse_str(&m.id).unwrap());
-            world.last_result = Some(Ok("success".to_string()));
-        }
-        Err(e) => world.last_result = Some(Err(e)),
-    }
-}
-
-#[when(regex = r#"^I try to assign role "([^"]*)" to user "([^"]*)"$"#)]
-async fn when_try_assign_role(_world: &mut BuildingWorld, _role: String, _email: String) {
-    // Role assignment incompatibility (board member cannot become syndic) is enforced
-    // at the HTTP/auth layer. At use-case level BDD we stub as pass (no test here).
-}
-
-#[then(regex = r#"^the role assignment should fail with error "([^"]*)"$"#)]
-async fn then_role_assignment_fails(_world: &mut BuildingWorld, _message: String) {
-    // Legal incompatibility enforced at HTTP layer; stub pass for use-case BDD
-}
-
 // ==================== board_decisions.feature Missing Steps ====================
 
 #[given(regex = r#"^a decision "([^"]*)" with status "([^"]*)"$"#)]
@@ -4831,11 +3927,11 @@ async fn when_try_update_decision_status(world: &mut BuildingWorld, status: Stri
 }
 
 #[then(regex = r#"^the status update should fail with error "([^"]*)"$"#)]
-async fn then_status_update_fails_with_error(world: &mut BuildingWorld, _message: String) {
-    // Check that the update failed (status should not have changed)
-    // In our implementation, invalid transitions return errors
-    // Expected error if transition invalid; soft check — some implementations may not error
-    let _ = &world.last_result;
+async fn then_status_update_fails_with_error(world: &mut BuildingWorld, message: String) {
+    match &world.last_result {
+        Some(Err(e)) => assert!(e.contains(&message), "« {e} » au lieu de « {message} »"),
+        autre => panic!("le changement de statut devait échouer, reçu {autre:?}"),
+    }
 }
 
 #[given(regex = r#"^a decision "([^"]*)"$"#)]
@@ -5314,8 +4410,25 @@ async fn then_see_all_5_decisions(world: &mut BuildingWorld) {
 }
 
 #[then("they should see statistics for each status")]
-async fn then_see_stats_per_status(_world: &mut BuildingWorld) {
-    // Statistics are computed separately via get_decision_stats; list view includes all decisions
+async fn then_see_stats_per_status(world: &mut BuildingWorld) {
+    let stats = world
+        .board_decision_use_cases
+        .as_ref()
+        .expect("décisions du conseil")
+        .get_decision_stats(world.building_id.expect("immeuble"))
+        .await
+        .expect("statistiques");
+    assert_eq!(
+        [
+            stats.pending,
+            stats.in_progress,
+            stats.completed,
+            stats.overdue,
+            stats.cancelled,
+            stats.total_decisions
+        ],
+        [2, 1, 1, 1, 0, 5]
+    );
 }
 
 #[then("they should see alerts for overdue decisions")]

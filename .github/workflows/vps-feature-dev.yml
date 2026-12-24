@@ -222,6 +222,7 @@ jobs:
             --test garde_scripts_de_controle \
             --test garde_suites_annexes \
             --test garde_etapes_bdd \
+            --test garde_etapes_then \
             --test garde_perimetre \
             --test garde_pr_verifiees \
             --test garde_skips_justifies \

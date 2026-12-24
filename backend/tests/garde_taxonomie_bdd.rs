@@ -41,7 +41,7 @@ use std::fs;
 use std::path::PathBuf;
 
 /// Scénarios chargés sans étiquette de catégorie. **Ne doit que BAISSER.**
-const SANS_ETIQUETTE_AU_2026_09_08: usize = 593;
+const SANS_ETIQUETTE_AU_2026_09_08: usize = 574;
 
 /// Total des scénarios chargés. **Ne doit pas BAISSER.**
 const TOTAL_CHARGES_AU_2026_09_08: usize = 690;

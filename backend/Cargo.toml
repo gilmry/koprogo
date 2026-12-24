@@ -165,6 +165,11 @@ path = "tests/integration/acp_test.rs"
 name = "bdd_acp"
 harness = false
 
+# TST-04 - RGPD : accès et effacement par les vraies routes (Cucumber)
+[[test]]
+name = "bdd_rgpd"
+harness = false
+
 # Story 1.2 - Migration buildings.organization_id → acp_id (testcontainers)
 [[test]]
 name = "migration_acp_backfill_test"

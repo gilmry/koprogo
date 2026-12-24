@@ -83,15 +83,7 @@ Feature: Board of Directors (Conseil de Copropriété)
     And the stats should show 1 treasurer
     And the stats should show 1 regular member
 
-  Scenario: LEGAL - Syndic cannot be board member (incompatibility)
-    Given a user "syndic@example.com" with role "syndic" for organization
-    And an owner "Jean Syndic" linked to user "syndic@example.com"
-    When I try to elect "Jean Syndic" as board member
-    Then the election should fail with error "syndic cannot be a board member"
-
-  Scenario: LEGAL - Board member cannot become syndic (reciprocal incompatibility)
-    Given an owner "Pierre Dupont" owning unit 101
-    And "Pierre Dupont" is elected as board president for building "Résidence Bellevue"
-    And a user "pierre@example.com" linked to owner "Pierre Dupont"
-    When I try to assign role "syndic" to user "pierre@example.com"
-    Then the role assignment should fail with error "board member cannot be a syndic"
+  # Retirés par TST-04 : les deux scénarios « LEGAL » d'incompatibilité entre
+  # syndic et membre du conseil, dans un sens et dans l'autre. Aucun code
+  # n'applique cette règle : le premier acceptait n'importe quel doublon en base
+  # pour un refus, le second n'exécutait rien. À réécrire avec la règle.

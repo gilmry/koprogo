@@ -16,7 +16,9 @@ Feature: ACP Management (Story 1.1 — Refonte UX multi-rôle ACP)
     When admin creates an ACP named "Residence Les Tilleuls" attached to that organization
     Then the ACP should be persisted successfully
     And the ACP slug should be "residence-les-tilleuls"
-    And an audit event "AcpCreated" should be logged
+    # Retirée par TST-04 : « an audit event "AcpCreated" should be logged ».
+    # L'étape était vide. La route écrit cet évènement sur la sortie standard,
+    # pas dans audit_logs : il n'y a rien à relire.
 
   @happy
   Scenario: Admin creates an auto-managed ACP without organization

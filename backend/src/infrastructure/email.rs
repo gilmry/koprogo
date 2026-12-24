@@ -2,7 +2,16 @@ use lettre::message::{header::ContentType, Mailbox};
 use lettre::transport::smtp::authentication::Credentials;
 use lettre::{Message, SmtpTransport, Transport};
 use std::env;
+use std::sync::{Arc, Mutex};
 use uuid::Uuid;
+
+/// Un courriel retenu en mémoire au lieu d'être remis à un serveur SMTP.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Courriel {
+    pub destinataire: String,
+    pub objet: String,
+    pub corps: String,
+}
 
 /// Email service for sending GDPR-related notifications
 #[derive(Clone)]
@@ -14,9 +23,37 @@ pub struct EmailService {
     from_email: String,
     from_name: String,
     enabled: bool,
+    /// Posée par `en_memoire` seulement : jamais lue dans l'environnement.
+    boite: Option<Arc<Mutex<Vec<Courriel>>>>,
 }
 
 impl EmailService {
+    /// Un service qui retient les courriels au lieu de les remettre.
+    ///
+    /// Sans lui, aucun test ne pouvait dire si un courriel était parti : le
+    /// service était désactivé, et l'envoi rendait `Ok` sans rien faire.
+    pub fn en_memoire() -> Self {
+        Self {
+            smtp_host: String::new(),
+            smtp_port: 0,
+            smtp_username: String::new(),
+            smtp_password: String::new(),
+            from_email: "ne-pas-repondre@example.invalid".to_string(),
+            from_name: "KoproGo".to_string(),
+            enabled: true,
+            boite: Some(Arc::default()),
+        }
+    }
+
+    /// Les courriels retenus, dans l'ordre d'envoi. Vide si le service remet
+    /// réellement son courrier.
+    pub fn courriels(&self) -> Vec<Courriel> {
+        self.boite
+            .as_ref()
+            .and_then(|boite| boite.lock().ok().map(|courriels| courriels.clone()))
+            .unwrap_or_default()
+    }
+
     /// Create a new email service from environment variables
     pub fn from_env() -> Result<Self, String> {
         let enabled = env::var("SMTP_ENABLED")
@@ -35,6 +72,7 @@ impl EmailService {
                 from_email: String::new(),
                 from_name: String::new(),
                 enabled: false,
+                boite: None,
             });
         }
 
@@ -61,6 +99,7 @@ impl EmailService {
             from_email,
             from_name,
             enabled: true,
+            boite: None,
         })
     }
 
@@ -236,6 +275,18 @@ For questions, contact: dpo@koprogo.com
             .body(body.to_string())
             .map_err(|e| format!("Failed to build email: {}", e))?;
 
+        if let Some(boite) = &self.boite {
+            boite
+                .lock()
+                .map_err(|_| "Boîte en mémoire indisponible".to_string())?
+                .push(Courriel {
+                    destinataire: to.to_string(),
+                    objet: subject.to_string(),
+                    corps: body.to_string(),
+                });
+            return Ok(());
+        }
+
         let creds = Credentials::new(self.smtp_username.clone(), self.smtp_password.clone());
 
         let mailer = SmtpTransport::relay(&self.smtp_host)
@@ -285,5 +336,29 @@ mod tests {
             .send_gdpr_erasure_notification("test@example.com", "Test User", 2)
             .await;
         assert!(result.is_ok());
+    }
+
+    #[tokio::test]
+    async fn test_en_memoire_retient_le_courriel() {
+        let service = EmailService::en_memoire();
+        service
+            .send_gdpr_erasure_notification("test@example.com", "Test User", 2)
+            .await
+            .expect("retenu");
+        let courriels = service.courriels();
+        assert_eq!(courriels.len(), 1);
+        assert_eq!(courriels[0].destinataire, "test@example.com");
+        assert!(courriels[0].corps.contains("Owner profiles: 2 anonymized"));
+    }
+
+    /// Une adresse que SMTP refuserait n'est pas retenue comme envoyée.
+    #[tokio::test]
+    async fn test_en_memoire_refuse_une_adresse_invalide() {
+        let service = EmailService::en_memoire();
+        let envoi = service
+            .send_gdpr_erasure_notification("pas une adresse", "Test User", 0)
+            .await;
+        assert!(envoi.is_err());
+        assert!(service.courriels().is_empty());
     }
 }

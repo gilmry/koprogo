@@ -120,10 +120,9 @@ Feature: Board of Directors Management (Conseil de Copropriété)
     And the statistics should show 1 overdue decision
 
   # Legal Compliance Scenarios
-  Scenario: Syndic cannot be elected as board member (legal incompatibility)
-    Given a user with role "syndic"
-    When I attempt to elect this user as board president
-    Then the election should fail due to legal incompatibility
+  # Retiré par TST-04 : « Syndic cannot be elected as board member (legal
+  # incompatibility) ». Aucun code n'applique cette incompatibilité ; l'étape
+  # finale était vide et le scénario passait. À réécrire avec la règle.
 
   Scenario: Board member mandate must be approximately 1 year
     When I attempt to create a board member with 6-month mandate

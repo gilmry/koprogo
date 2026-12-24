@@ -608,7 +608,7 @@ pub async fn setup_test_db() -> (
             std::sync::Arc::new(koprogo_api::infrastructure::database::repositories::PostgresAuditLogRepository::new(pool.clone())),
         ),
         audit_logger,
-        EmailService::from_env().expect("email service"),
+        EmailService::en_memoire(),
         pool.clone(),
         mqtt_energy_adapter,
         boinc_use_cases,

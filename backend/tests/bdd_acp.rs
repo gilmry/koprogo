@@ -413,14 +413,6 @@ async fn then_slug(world: &mut AcpWorld, expected: String) {
     assert_eq!(r.slug, expected, "slug mismatch");
 }
 
-#[then(regex = r#"^an audit event "([^"]+)" should be logged$"#)]
-async fn then_audit_logged(_world: &mut AcpWorld, _event: String) {
-    // Story 1.1 : audit consigné via AuditLogEntry::log() côté handler (pas
-    // du use-case). La vérification du persistement réel des audit_events
-    // est couverte par integration_acp::happy_create_and_get_acp_with_org.
-    // Ici on accepte le scénario tant que la création a réussi.
-}
-
 #[then("the ACP organization_id should be null")]
 async fn then_org_id_null(world: &mut AcpWorld) {
     let r = world.last_acp_response.as_ref().unwrap();
@@ -445,9 +437,17 @@ async fn then_archive_ok(world: &mut AcpWorld) {
 }
 
 #[then("the ACP should have 0 buildings linked")]
-async fn then_zero_buildings(_world: &mut AcpWorld) {
-    // Story 1.1 : la colonne buildings.acp_id n'existe pas (Story 1.2).
-    // `count_buildings` renvoie 0 par construction.
+async fn then_zero_buildings(world: &mut AcpWorld) {
+    let id = world.last_acp_id.expect("ACP créée").to_string();
+    let acps = world
+        .use_cases
+        .as_ref()
+        .expect("cas d'usage")
+        .list_acps_with_metrics(&AcpCaller::SuperAdmin)
+        .await
+        .expect("ACP et métriques");
+    let acp = acps.iter().find(|a| a.acp.id == id).expect("ACP listée");
+    assert_eq!(acp.buildings_count, 0);
 }
 
 #[then(regex = r#"^the list should not contain ACP "([^"]+)"$"#)]
