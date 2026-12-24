@@ -1,16 +1,15 @@
-// Déroule la maquette comme une personne : clics, champs, refus, détours, visite libre.
-// NODE_PATH=<dossier qui contient playwright> node derouler.js [dossier des captures]
-// Échoue sur : erreur de console, appel réseau, débordement, contraste sous AA, champ sans nom, étape qui n'avance pas.
-const { chromium } = require("playwright");
-const fs = require("fs"), path = require("path");
-const page0 = "file://" + path.join(__dirname, "index.html"), sortie = process.argv[2];
+// Déroule la maquette servie par HTTP, sous un sous-chemin, à 360 et 1280 px.
+// NODE_PATH=<dossier qui contient playwright> CHROME=<navigateur> node derouler.js [dossier des captures] [parcours, ex. 8]
+// Échoue sur : erreur de console, appel hors du dossier, débordement, contraste sous AA, champ sans nom, étape qui n'avance pas.
+// Écrit le journal des appels faits (journal.json), d'où couverture.py tire la couverture du contrat.
+const fs = require("fs"), path = require("path"), { servir, joueur, lancer } = require("./joueur.js");
+const VITRINE = path.join(__dirname, "../../../site-vitrine/vitrine/v1-apres-prd"), sortie = process.argv[2], seul = Number(process.argv[3]) || 0;
 const INTERDITS = /[Oo]rganisation|\b[Cc]lient|\b[Tt]enant|[Aa]bonnement|[Ss]uperadmin|undefined|\[object|NaN|—/;
 
 (async () => {
-  const nav = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--lang=fr-BE"], env: { ...process.env, LANGUAGE: "fr", LANG: "fr_BE.UTF-8" } });
-  const defauts = [], bilan = {};
+  const site = await servir(VITRINE), nav = await lancer(), defauts = [], bilan = {}, journal = [];
   let captures = 0;
-  for (const largeur of [360, 1280]) {
+  for (const largeur of process.env.LARGEUR ? [Number(process.env.LARGEUR)] : [360, 1280]) {
     const ctx = await nav.newContext({ viewport: { width: largeur, height: largeur === 360 ? 740 : 860 }, deviceScaleFactor: 2, reducedMotion: "reduce", locale: "fr-BE" });
     const p = await ctx.newPage();
     p.setDefaultTimeout(4000);
@@ -18,7 +17,7 @@ const INTERDITS = /[Oo]rganisation|\b[Cc]lient|\b[Tt]enant|[Aa]bonnement|[Ss]upe
     const note = (t) => defauts.push(`${largeur} ${ou} : ${t}`);
     p.on("console", (m) => m.type() === "error" && note("console " + m.text()));
     p.on("pageerror", (e) => note("erreur " + e.message));
-    p.on("request", (r) => /^(file|data):/.test(r.url()) || note("réseau " + r.url()));
+    p.on("request", (r) => r.url().startsWith(site.base + "/maquette/") || r.url() === site.base + "/koprogo.openapi.json" || r.url().startsWith("data:") || note("appel hors du dossier " + r.url()));
     const controle = async (nom) => {
       const r = await p.evaluate(() => {
         const vu = (e) => { const b = e.getBoundingClientRect(); return b.width && b.height && getComputedStyle(e).visibility !== "hidden"; };
@@ -36,9 +35,10 @@ const INTERDITS = /[Oo]rganisation|\b[Cc]lient|\b[Tt]enant|[Aa]bonnement|[Ss]upe
         const L = document.documentElement.clientWidth;
         return { pales, texte: document.body.innerText, h1: document.querySelectorAll("h1").length,
           large: document.documentElement.scrollWidth > L ? document.documentElement.scrollWidth : 0,
-          sort: [...document.querySelectorAll("#app *")].filter((e) => vu(e) && !e.closest("svg,.lu,.facade") && e.getBoundingClientRect().right > L + 1).map((e) => e.tagName + "." + e.className).slice(0, 4),
+          // Un tableau large défile dans son cadre, atteignable au clavier : seul le cadre doit tenir dans l'écran.
+          sort: [...document.querySelectorAll("#app *")].filter((e) => vu(e) && !e.closest("svg,.lu,.facade") && !e.parentElement.closest(".defile[tabindex=\"0\"]") && e.getBoundingClientRect().right > L + 1).map((e) => e.tagName + "." + e.className).slice(0, 4),
           coupe: [...document.querySelectorAll("button,label,nav a,.marque,.acp,td,th,summary")].filter((e) => vu(e) && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== "inline").map((e) => e.textContent.trim().slice(0, 40)),
-          sans: [...document.querySelectorAll("input,select,textarea")].filter((e) => !e.labels?.length && !e.getAttribute("aria-label")).map((e) => e.name),
+          sans: [...document.querySelectorAll("input:not([type=hidden]),select,textarea")].filter((e) => !e.labels?.length && !e.getAttribute("aria-label")).map((e) => e.name),
           petits: [...document.querySelectorAll("button,nav a,summary,select,.lien")].filter((e) => vu(e) && e.getBoundingClientRect().height < 24).map((e) => e.textContent.trim().slice(0, 30)) };
       });
       if (r.large) note("déborde " + r.large);
@@ -51,91 +51,50 @@ const INTERDITS = /[Oo]rganisation|\b[Cc]lient|\b[Tt]enant|[Aa]bonnement|[Ss]upe
       const m = r.texte.match(INTERDITS); if (m) note("mot " + r.texte.slice(Math.max(0, m.index - 20), m.index + 30));
       if (sortie) { fs.mkdirSync(sortie, { recursive: true }); await p.screenshot({ path: path.join(sortie, `${largeur}-${nom}.png`), fullPage: true }); captures++; }
     };
-    const page = () => p.evaluate(() => etat.page);
-    const nomEtape = () => p.evaluate(() => `${etat.flux + 1}-${String(etat.etape + 1).padStart(2, "0")}`);
-    const remplir = async (action, v) => {
-      for (const [k, x] of Object.entries(v)) {
-        if (!(await p.locator(`form[data-agir="${action}"]`).count())) return;
-        const c = p.locator(`form[data-agir="${action}"] [name="${k}"]`);
-        if (!(await c.count())) { if (k !== "jour") note(`champ ${k} absent de ${action}`); continue; }
-        const t = await c.first().evaluate((e) => (e.tagName === "SELECT" ? "select" : e.type));
-        if (t === "radio") await p.locator(`form[data-agir="${action}"] [name="${k}"][value="${x}"]`).check();
-        else if (t === "checkbox") await c.setChecked(x === "oui");
-        else if (t === "select") await c.selectOption(x);
-        else await c.fill(x);
-      }
-    };
-    // Par le menu, comme une personne : direct, sinon par « Plus ».
-    const allerA = async (cible) => {
-      if ((await page()) === cible) return;
-      const l = p.locator(`nav [data-page="${cible}"]:visible, main [data-page="${cible}"]:visible`).first();
-      if (await l.count()) await l.click();
-      else { await p.locator('nav [data-page="plus"]:visible').click(); await p.locator(`main [data-page="${cible}"]`).click(); }
-      if ((await page()) !== cible) note("page non atteinte " + cible);
-    };
-    const envoyer = (action) => p.locator(`form[data-agir="${action}"] [type=submit], button[data-agir="${action}"]`).first().click();
+    const j = joueur(p, { note, moment: async (quoi, id, n = "") => { if (quoi === "champ") return; ou = id; await controle(`${id}-${quoi}${n}`); } });
+    // Chaque appel fait par l'écran, avec la réponse du simulateur. Un refus « corps » non provoqué est un défaut.
+    const releve = async (nom) => { for (const a of await p.evaluate(() => JOURNAL.splice(0))) { journal.push({ largeur, nom, ...a }); if (!a.route) note("route absente du contrat " + a.chemin); } };
 
-    await p.goto(page0);
+    await p.goto(site.base + "/maquette/"); await p.locator(".menu").waitFor(); await j.calme();
     await controle("0-menu");
-    const flux = await p.evaluate(() => FLUX.map((f) => f.etapes.map((e) => ({ page: e.page, cible: e.cible, prevu: e.prevu, bon: e.question?.bon, detours: (e.detours ?? []).length,
-      agir: Object.entries(e.agir ?? {}).map(([a, l]) => [a, l.map((b) => ({ si: b.si, refus: !!b.refus, attendu: !!b.attendu, montrer: !!b.montrer }))]) }))));
-    for (let i = 0; i < flux.length; i++) {
-      const b = (bilan[`${largeur} parcours ${i + 1}`] = { etapes: 0, actions: 0, refus: 0, questions: 0 });
-      await p.locator(`[data-faire="flux"][data-flux="${i}"]`).click();
-      for (const e of flux[i]) {
-        const id = await nomEtape(); ou = id;
-        if ((await page()) === "entree") { await controle(id + "-a"); await p.locator('[data-faire="commencer"]').click(); }
-        await controle(id + "-b");
-        for (let d = 0; d < e.detours; d++) {
-          await p.locator(`[data-faire="detour"][data-n="${d}"]`).click();
-          if (!(await p.locator(".refus, .resultat .rejete").count())) note("détour sans refus");
-          b.refus++; await controle(`${id}-d${d}`);
-          if ((await nomEtape()) !== id) note("le détour a changé d'étape");
-        }
-        if (e.cible) { await allerA(e.cible); await controle(id + "-c"); }
-        let fini = false;
-        for (const [action, branches] of e.agir) {
-          for (const br of branches.filter((x) => x.refus && !x.attendu && !x.si?.jour)) {
-            if (br.si) await remplir(action, br.si);
-            await envoyer(action);
-            if (!(await p.locator(".refus").count())) note("refus attendu, rien : " + action);
-            b.refus++; await controle(id + "-r");
-          }
-          if (fini || branches.every((x) => x.refus && !x.attendu)) continue;
-          if (e.prevu?.[action]) await remplir(action, e.prevu[action]);
-          else if (branches.at(-1).si) note("pas de choix prévu");
-          if (["voter", "ouvrir"].includes(action)) await controle(id + "-s");
-          await envoyer(action); b.actions++;
-          if (branches[0].attendu) { b.refus++; await controle(id + "-r"); } else fini = true;
-        }
-        if (id === "4-09") {
-          await p.locator("details.ligne > summary").first().click(); await p.locator(".dedans [data-piece]").first().click();
-          if (!(await p.locator("dialog[open]").count())) note("pièce non ouverte");
-          await controle(id + "-piece"); await p.locator('dialog [data-faire="fermer"]').click();
-        }
-        if (!fini && e.bon != null) {
-          const faux = e.bon ? 0 : 1;
-          await p.locator("#rq" + faux).check(); await p.locator("#rq" + e.bon).check(); b.questions++;
-        }
-        if (!fini) await p.locator(".avance").click();
-        b.etapes++;
-        if ((await page()) !== "fin" && (await nomEtape()) === id) { note("étape bloquée"); await p.evaluate(() => FAIRE.suivant()); }
-      }
-      if ((await page()) !== "fin") note("le parcours ne finit pas");
-      await controle(`${i + 1}-fin`);
-      await p.locator('.bande [data-faire="menu"]').click();
+    const nb = await p.evaluate(() => FLUX.length);
+    for (let i = 0; i < nb; i++) {
+      if (seul && seul !== i + 1) continue;
+      await j.clic(p.locator(`[data-faire="flux"][data-flux="${i}"]`));
+      try { bilan[`${largeur} parcours ${i + 1}`] = await j.parcours(i); } catch (e) { note(`arrêt ${await j.ou()} : ${e.message.split("\n").slice(0, 3).join(" ")}`); }
+      await releve("parcours " + (i + 1));
+      await j.clic(p.locator('.bande [data-faire="menu"]'));
     }
-    const visites = await p.evaluate(() => Object.entries(VISITE).flatMap(([k, v]) => v.qui.map((q) => `${k}-${q}`)));
+    const visites = seul ? [] : await p.evaluate(() => Object.entries(VISITE).flatMap(([k, v]) => v.qui.map((q) => `${k}-${q}`)));
     for (const v of visites) {
       ou = "visite " + v;
-      await p.locator(`[data-qui="${v}"]`).click();
-      const pages = await p.evaluate(() => [...menuDe(), "moi", "plus", ...(menuDe().includes("assemblees") && elements("assemblees")[0].points.length ? ["assemblee"] : [])]);
-      for (const x of pages) { ou = `visite ${v} ${x}`; await p.evaluate((y) => aller(y), x); await controle(`v-${v}-${x}`); }
-      await p.locator('.bande [data-faire="menu"]').click();
+      await j.clic(p.locator(`[data-qui="${v}"]`));
+      const pages = await p.evaluate(async () => { const l = () => [...menuDe(), "moi", "plus", ...(menuDe().includes("assemblees") && elements("assemblees")[0]?.points.length ? ["assemblee"] : []), ...(lit("vente") && donnee("vente") ? ["vente"] : [])]; for (;;) try { return l(); } catch (e) { if (!(e instanceof Manque)) throw e; await e.promesse; } });
+      for (const x of pages) {
+        ou = `visite ${v} ${x}`;
+        const va = () => p.evaluate((y) => { aller(y); return calme(); }, x);
+        await va(); await controle(`v-${v}-${x}`);
+        // Chaque geste offert se fait une fois : toute réponse est bonne, sauf une erreur ou un silence.
+        const gestes = await p.evaluate(() => [...new Set([...document.querySelectorAll("main [data-agir]")].map((e) => e.dataset.agir))].filter((a) => a !== "deconnecter"));
+        for (const g of gestes) {
+          ou = `visite ${v} ${x} ${g}`;
+          await va();
+          const d = p.locator(`details.geste:has(form[data-agir="${g}"]) > summary`).first();
+          if (await d.count() && !(await d.evaluate((e) => e.parentElement.open))) {
+            for (const parent of await p.locator(`details:has(form[data-agir="${g}"]) > summary`).all()) if (!(await parent.evaluate((e) => e.parentElement.open)) && await parent.isVisible()) await parent.click();
+            await controle(`v-${v}-${x}-${g}`);
+          } else for (const parent of await p.locator(`details:has(button[data-agir="${g}"]) > summary`).all()) if (!(await parent.evaluate((e) => e.parentElement.open)) && await parent.isVisible()) await parent.click();
+          try { await j.envoyer(g); } catch (e) { note("geste impossible " + e.message.split("\n")[0]); continue; }
+          if (!(await p.locator(".refus:visible, .fait:visible, .imprevu:visible, .resultat:visible").count())) note("geste sans réponse");
+        }
+      }
+      await releve("visite " + v);
+      await j.clic(p.locator('.bande [data-faire="menu"]'));
     }
     await ctx.close();
   }
-  await nav.close();
+  await nav.close(); site.fermer();
+  if (sortie) fs.writeFileSync(path.join(sortie, "journal.json"), JSON.stringify(journal));
   console.table(bilan);
   console.log(captures + " captures,", defauts.length + " défauts");
   for (const d of [...new Set(defauts)]) console.log(" - " + d);

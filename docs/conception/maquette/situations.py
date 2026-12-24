@@ -99,6 +99,11 @@ manque["lots"][-1]["quotites"] = 29
 dit("acte_999", "PUT /acps/{acp}/actes-de-base/{acte}", manque)
 
 page("acte_999_liste", A, [manque])
+bureau = copy.deepcopy(base) | {"identifiant": I(225), "etat": "brouillon", "effet": "2027-10-01", "piece": I(226), "somme": 1000, "ecart": 0,
+                                "remplace": base["identifiant"]}
+bureau.pop("valide_le", None)
+bureau["lots"][3]["nature"] = "bureau"
+page("acte_bureau", A, [bureau, base])
 
 # --- L'ACP -------------------------------------------------------------------------------
 G = "GET /acps/{acp}"
@@ -146,6 +151,7 @@ anne_clos = anne | {"etat": "clos", "fin": "2027-03-31"}
 anne_neuve = titre(45, "anne", "delegue", "a_confirmer", "2027-04-05", "2028-03-31", pouvoirs=["encoder"], piece=I(221),
                    a_inscrire=[{"nature": "humain", "nom": NOM["anne"], "adresse": "Rue Haute 4, 1000 Bruxelles",
                                 "courriel": "anne@exemple.invalid"}])
+lin26 = titre(224, "lin", "commissaire_aux_comptes", debut="2026-03-10")
 claire_prete = ex("GET /acps/{acp}/titres")["elements"][1]
 claire = titre(39, "claire", "syndic", debut="2027-04-01", fin="2030-03-31", remuneration="forfait", decision=I(64), piece=I(25),
                manque=("assurance", "bce", "agreation"))
@@ -155,7 +161,8 @@ claire28 = claire | {"identifiant": I(239), "debut": "2028-06-01", "fin": "2031-
 
 T = "GET /acps/{acp}/titres"
 autres = [paul27, lin, karim]
-page("titres_jan", T, [bruno, paul, karim, anne])
+page("titres_jan", T, [bruno, paul, lin26, karim, anne])
+page("titres_sans_anne", T, [bruno, paul, lin26, karim])
 page("titres_mars", T, [bruno, *autres, anne])
 page("titres_a_confirmer", T, [claire_prete, bruno])
 page("titres_a_clore", T, [claire | {"etat": "a_venir"}, bruno])
@@ -187,10 +194,11 @@ moi("moi_karim", "karim", [karim])
 moi("moi_claire", "claire", [claire])
 moi("moi_claire_ok", "claire", [claire_ok])
 moi("moi_ida", "ida", [COPRO["ida"]])
+moi("moi_lin", "lin", [lin26, COPRO["lin"]])
 
 D = "GET /moi/donnees"
 for qui, n in (("bruno", [COPRO["bruno"]]), ("paul", [COPRO["paul"]]), ("ida", [COPRO["ida"]]), ("sofia", []), ("anne", []),
-               ("karim", [karim]), ("claire", [claire])):
+               ("karim", [karim]), ("claire", [claire]), ("lin", [lin26, COPRO["lin"]])):
     dit(f"donnees_{qui}", D, {"personne": P[qui], "nom": NOM[qui], "titres": n, "consultations": [], "coordonnees": {
         "adresse": "Rue Exemple 1, 1000 Bruxelles", "courriel": f"{qui}@exemple.invalid"}})
 
@@ -579,6 +587,14 @@ dossier = ex("GET /liens/{jeton}")
 dit("dossier_notaire", "GET /liens/{jeton}", dossier | {"participants": [
     {k: v for k, v in p.items() if k != "personne"} for p in SITUATIONS["participants"][2]["elements"]]})
 
+# --- Le registre des personnes, les dépannages ---------------------------------------------
+page("personnes", "GET /personnes", [{"identifiant": P[q], "nature": "humain", "nom": NOM[q], "activee": q not in ("omar", "claire")}
+                                     for q in ("bruno", "nadia", "paul", "omar", "claire", "lin", "eve", "marc")])
+page("depannages_vides", "GET /acps/{acp}/depannages", [])
+ouvert = ex("GET /acps/{acp}/depannages")["elements"][0]
+page("depannage_ouvert", "GET /acps/{acp}/depannages", [ouvert | {"lectures": []}])
+page("depannage_fini", "GET /acps/{acp}/depannages", [ouvert | {"fin": "2027-03-12T19:25:00+01:00"}])
+
 # --- Des refus que les exemples ne montrent pas ------------------------------------------
 refus("refus_validation_anne", "POST /acps/{acp}/charges/{charge}/validation", "titre_insuffisant",
       "Vous pouvez préparer cette facture, pas la valider.", "Demandez au syndic de la valider, ou à l'assemblée de vous donner ce pouvoir.",
@@ -593,3 +609,39 @@ refus("refus_acte_manquant", "POST /acps/{acp}/ventes/{vente}/transfert", "regle
       "L'acte de vente manque.", "Joignez l'avis du notaire, ou l'acte avec le prix masqué.", "C8", "3.94 § 5")
 refus("refus_piece_titulaire", "POST /acps/{acp}/lots/{lot}/detentions", "regle_non_respectee",
       "Rien ne prouve encore que Nadia Exemple détient ce lot.", "Joignez l'acte d'achat.", "S4")
+refus("refus_code", "POST /session", "second_facteur_requis",
+      "Il manque le code de votre téléphone.", "Écrivez les six chiffres affichés par l'application, ou un code de secours.", statut="401")
+refus("refus_mot_de_passe", "POST /activation", "champ_invalide",
+      "Ce mot de passe est trop court.", "Prenez douze signes ou plus. Une phrase convient très bien.")
+
+# --- Le PV écrit, pas encore signé ---------------------------------------------------------
+pv_projet = ex("POST /acps/{acp}/assemblees/{assemblee}/proces-verbal", "201")
+dit("ag_pv", AG, copie("ag_tout_vote") | {"proces_verbal": pv_projet})
+dit("ag3_pv", AG, copie("ag3_votee") | {"proces_verbal": copie("pv_2028")})
+liste("ags_ag3_pv", copie("ag3_pv"), propositions=[], requetes=[])
+
+# --- Parcours 8 à 12 -----------------------------------------------------------------------
+zero = [s | {"centimes": 0} for s in depart]
+dit("exo_vierge", X, {k: v for k, v in copie("exo_jan").items() if k != "reprise"} | {"budgets": [], "compte_roulement_centimes": 0,
+    "compte_reserve_centimes": 0, "tresorerie_centimes": 0, "roulement_centimes": 0, "reserve_centimes": 0, "soldes": zero})
+dit("exo_sans_budget", X, copie("exo_jan") | {"budgets": []})
+double = charge | {"identifiant": I(255), "etat": "valide", "par_moi": False, "piece": I(256), "date": "2027-02-12"}
+double["parts"] = [p | {"charge": I(255), "piece": I(256)} for p in double["parts"]]
+page("charges_double", C, [double, payee])
+page("charges_double_annulee", C, [double | {"etat": "annulee"}, payee])
+deux_fois = copie("exo_avril")
+deux_fois["mouvements"].append(mv["42"] | {"identifiant": I(272), "doublon_de": I(42)})
+for k in ("recettes_centimes", "compte_roulement_centimes", "tresorerie_centimes"):
+    deux_fois[k] += 50400
+deux_fois["soldes"][1]["centimes"] += 50400
+dit("exo_deux_fois", X, deux_fois)
+page("decisions_annulee", DE, [d | {"etat": "annulee"} if d["identifiant"] == I(8) else d for d in decs])
+dit("requete_revoquer", "POST /acps/{acp}/requetes", ex("POST /acps/{acp}/requetes", "201"), "201")
+
+refus("refus_code_forme", "POST /moi/second-facteur", "champ_invalide", "Ce code n'est pas complet.", "Recopiez les six chiffres affichés par l'application.")
+refus("refus_accord", "PUT /acps/{acp}/accord-courriel", "champ_invalide", "Votre accord écrit manque.", "Joignez-le, signé de votre main.")
+refus("refus_citation", "POST /acps/{acp}/litiges", "champ_invalide", "La citation manque.", "Joignez l'acte qui ouvre le procès.")
+refus("refus_fichier", "POST /acps/{acp}/pieces", "champ_invalide", "Aucun fichier n'est joint.", "Choisissez le fichier, puis déposez-le.")
+refus("refus_rapport", "POST /acps/{acp}/exercices/{exercice}/rapports", "champ_invalide", "Le rapport manque.", "Joignez-le, puis déposez.")
+refus("refus_jugement", "POST /acps/{acp}/jugements", "champ_invalide", "Le jugement manque.", "Joignez le texte du jugement.")
+refus("refus_personne", "POST /personnes", "champ_invalide", "Il manque le nom ou l'adresse.", "Complétez, puis inscrivez.")

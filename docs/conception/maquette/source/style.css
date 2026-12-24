@@ -59,7 +59,7 @@ h1:focus, .refus:focus, .imprevu:focus, .resultat:focus, form:focus { outline: n
 .mandat.echu::before { background: linear-gradient(var(--nuit2) 50%, var(--lampe) 50%); box-shadow: 0 0 0 1.5px var(--lampe); }
 .mandat.absent::before { background: none; box-shadow: 0 0 0 1.5px #ffb3a1; } .mandat.absent { color: #ffd0c4; }
 .tete .titre { grid-column: 1 / -1; background: none; border: 0; color: #dbe6e0; font-size: .9375rem; padding: 3px 0; text-align: left; min-height: 28px; justify-self: start; }
-button.titre b { color: #fff; } button.titre b::after { content: " ▾"; }
+button.titre b { color: #fff; } button.titre b::after { content: "\00a0▾"; }
 .tete :focus-visible, .menu header :focus-visible { outline-color: var(--lampe); }
 nav.menu-bas { position: fixed; bottom: 0; left: 0; right: 0; z-index: 5; background: #fff; border-top: 1px solid var(--trait); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding-bottom: env(safe-area-inset-bottom); }
 nav.menu-bas a { color: var(--encre); text-decoration: none; font-size: .8125rem; font-weight: 550; text-align: center; padding: 9px 1px 11px; display: grid; justify-items: center; gap: 5px; letter-spacing: -.01em; }
@@ -132,6 +132,10 @@ details.ligne > summary .marque { justify-self: end; }
 .calcul { font-size: 1.1875rem; font-weight: 650; line-height: 1.4; }
 .partage { display: flex; gap: 2px; height: 40px; } .partage i { background: #b9c8c0; flex: 1 1 0; display: grid; place-items: center; font: 650 .75rem var(--lettres); min-width: 0; font-style: normal; } .partage i.moi { background: var(--lampe); box-shadow: inset 0 0 0 2px var(--encre); }
 table { width: 100%; border-collapse: collapse; background: #fff; font-size: 1rem; } th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--trait); vertical-align: baseline; } th { font-weight: 600; font-size: .9375rem; } td.d, th.d { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.addition > div.suite { border-top: 0; margin: 0; font-weight: 400; }
+.codes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .codes li, .cle-secrete { background: #fff; border: 1px solid var(--trait); border-radius: 8px; padding: 10px 12px; font-weight: 650; letter-spacing: .04em; }
+.defile { overflow-x: auto; } .tableur { width: auto; font-size: .8125rem; } .tableur td, .tableur th { padding: 6px 14px 6px 0; white-space: nowrap; }
+details.geste > summary b { color: var(--marque); } details.geste .saisie { border: 0; padding: 6px 0 0; background: none; }
 .caisse { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .caisse b { display: block; font-size: 1.375rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 dialog { border: 0; border-radius: 14px; padding: 20px; max-width: min(460px, calc(100vw - 28px)); width: 100%; color: var(--encre); } dialog::backdrop { background: rgb(10 28 22 / .62); }
 dialog form, dialog > div { display: grid; gap: 14px; } .feuille { border: 1px solid var(--trait); padding: 22px 18px; min-height: 180px; display: grid; gap: 9px; align-content: start; background: #fdfdfc; } .feuille i { height: 7px; background: #e2e7e4; } .feuille i:nth-child(3n) { width: 72%; }
