@@ -340,7 +340,11 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   son calcul, le nom de l'ACP, le compte à créditer, la date où ce compte a été inscrit et la
   communication à recopier. Il garde le compte qu'il portait à l'envoi. Il couvre des mois
   entiers de l'exercice : trois mois valent trois douzièmes du budget et de la réserve. Un mois
-  ne s'appelle qu'une fois par budget. (Décidé par délégation du PO)
+  ne s'appelle qu'une fois par budget. (Décidé par délégation du PO) Si le compte d'un appel a
+  été remplacé, le syndic peut annuler cet appel et le renvoyer, une fois le nouveau compte
+  utilisable. L'appel d'origine ne change pas. Le nouvel appel ne demande que ce qui reste dû et
+  garde le rang de l'ancien. L'annonce dit pourquoi. (Décidé par délégation du PO, à confirmer
+  par un comptable)
 - **C4.** Une charge est répartie selon les quotités ou la clé de l'acte de base.
   La somme des parts égale la charge, au centime. (Proposé)
 - **C5.** On réclame à chacun sa part, jamais le total. (Proposé)
@@ -356,7 +360,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   (Décidé par délégation du PO, à confirmer par un comptable) Le syndic constate l'acte de
   vente avec sa pièce, et l'administrateur confirme le nouveau titulaire du lot. (PO) Le
   vendeur qui n'a plus de lot lit encore son seul décompte, arrêté au jour de l'acte. Le reste
-  de l'ACP lui est fermé. (Décidé par délégation du PO)
+  de l'ACP lui est fermé. (Décidé par délégation du PO) Ses charges s'arrêtent à la vente, mais
+  ses propres paiements et remboursements s'y ajoutent encore. Son solde reste le sien, à part de
+  celui du nouveau titulaire. (Décidé par délégation du PO, à confirmer par un comptable)
 - **C9.** Sous vingt lots, la comptabilité simplifiée suffit. À partir de vingt, le
   plan comptable normalisé est obligatoire. (Loi, 3.89 § 5, 15°)
 - **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
@@ -385,7 +391,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   de chacun. (Loi, 3.89 § 5, 15°) L'argent reçu d'un autre que d'un copropriétaire s'encaisse
   sans lot, avec son payeur et sa nature : intérêt, loyer, indemnité, subside. Chaque
   mouvement garde son origine, et l'export la donne : lot, charge, appel, nature, fondement.
-  (Décidé par délégation du PO)
+  (Décidé par délégation du PO) Un copropriétaire qui paie autre chose que sa part, un loyer par
+  exemple, est un payeur comme un autre : sans lot, avec sa nature. (Décidé par délégation du PO,
+  à confirmer par un comptable)
 - **C17.** Une ACP change de régime comptable au début d'un exercice, jamais au milieu.
   (Proposé)
 - **C18.** Tout copropriétaire peut lire les contrats de l'ACP. (PO ; Loi, 3.89 § 5, 9°)
@@ -396,8 +404,11 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   dette la plus ancienne du lot et, dans un même appel, le roulement avant la réserve. Un solde
   de départ dû est la plus ancienne, et compte comme du roulement. Un avoir s'impute de même
   sur l'appel suivant. L'argent reçu sans lot ne touche aucun solde : il augmente le fonds dont
-  le compte le reçoit, ou éteint une autre créance de la reprise. (Décidé par délégation du
-  PO, à confirmer par un comptable)
+  le compte le reçoit, ou éteint une autre créance de la reprise. La reprise garde une ligne
+  par créancier, avec sa pièce. Payer cette dette l'éteint, sans créer de charge ni toucher un
+  fonds : le paiement la cite à la place d'une charge. Le syndic peut rembourser l'avoir d'un
+  lot, sur pièce, avec le pouvoir de payer, sur le compte de la personne, et jamais plus que cet
+  avoir. (Décidé par délégation du PO, à confirmer par un comptable)
 - **C20.** Un exercice dure douze mois. Le ROI fixe son début, sinon c'est le 1er janvier.
   Le suivant s'ouvre seul quand le précédent finit, sauf si l'ACP a atteint vingt lots
   (C17). Seule la clôture demande un acte. (Décidé par délégation du PO, à confirmer par un

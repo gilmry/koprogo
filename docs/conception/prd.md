@@ -7,6 +7,7 @@
   sont décidés par délégation du PO (FR-006, 020, 030, 032, 036, 043). Le même jour, neuf
   autres choix sont décidés par délégation du PO : FR-006, 008, 014, 024, 034, 035, 043 et 046.
   Cinq ouvrent un droit de lecture, que le PO doit relire : FR-006, 008, 024, 043 et 046.
+  Cinq précisions comptables le sont aussi : FR-016, 032, 033, 034 et 043.
 - **Date** : 2026-12-24
 - **Vient de** : [product-brief.md](product-brief.md), version 2
 - **S'appuie sur** : [modele-de-domaine.md](../domaine/modele-de-domaine.md) (règles
@@ -456,16 +457,21 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     roulement et 12 000,00 € de réserve. L'ACP ne doit rien.
   - Le mandat de Bruno est échu : il peut quand même faire la reprise. Sans syndic, l'ACP en
     nomme d'abord un, qui la fait. Sofia ne voit jamais les comptes.
+  - Ce que l'ACP doit s'inscrit créancier par créancier, avec sa facture. La somme des lignes
+    fait le total des dettes. (Décidé par délégation du PO, à confirmer par un comptable)
   - Ce qui manque est listé comme manquant. Rien d'antérieur n'est reconstitué.
   - Chaque copropriétaire voit son solde de départ et la pièce qui le fonde. S'il est faux,
     une nouvelle reprise remplace la première, et les deux restent lisibles.
 - **Tests** :
-  - `@happy` : reprise des Tilleuls au 1er janvier ; puis un solde corrigé.
+  - `@happy` : reprise des Tilleuls au 1er janvier ; puis un solde corrigé ; puis une reprise
+    avec deux créanciers.
   - `@negative` : trésorerie et sommes dues à l'ACP différentes des deux fonds et des
-    dettes, l'écart est montré et bloque la validation.
-  - `@edge` : mandat du syndic déjà échu à la reprise, mode restreint aussitôt.
+    dettes, l'écart est montré et bloque la validation ; dettes sans ligne, ou dont la somme est
+    fausse.
+  - `@edge` : mandat du syndic déjà échu à la reprise, mode restreint aussitôt ; la reprise qui
+    corrige garde les dettes déjà payées.
   - `@security` : une reprise validée ne se refait pas, elle se corrige par un acte qui la
-    remplace.
+    remplace ; Nadia n'y lit pas l'IBAN d'un créancier.
 
 ### Module : Assemblée
 
@@ -695,16 +701,30 @@ lots.
     seule le brouillon qu'elle a encodé. Bruno, lui, peut annuler tout brouillon.
   - Au paiement, le produit montre l'IBAN validé. S'il a changé, il refuse : on annule la
     charge et on en encode une nouvelle.
+  - Une dette inscrite à la reprise se paie sans charge : le paiement la cite, et elle s'éteint.
+    (Décidé par délégation du PO, à confirmer par un comptable) Si Les Tilleuls devaient 300,00 €
+    au chauffagiste au départ, avec 300,00 € de plus en banque :
+
+    | En € | Trésorerie | Dû par les lots | Roulement | Réserve | Dettes | Égalité |
+    |---|---|---|---|---|---|---|
+    | Reprise | 15 275,00 | 25,00 | 3 000,00 | 12 000,00 | 300,00 | 15 300,00 |
+    | Bruno paie le chauffagiste | 14 975,00 | 25,00 | 3 000,00 | 12 000,00 | 0,00 | 15 000,00 |
+
+    Personne ne reçoit de part de ces 300,00 €.
   - Avant la validation, un IBAN que l'ACP n'a jamais payé est signalé. Un fournisseur au nom
     presque pareil n'y échappe donc pas. (Décidé par délégation du PO)
 - **Tests** :
-  - `@happy` : validation, virement préparé, paiement constaté.
-  - `@negative` : dépense de réserve payée par le roulement ; charge sans fondement.
-  - `@edge` : validation le dernier jour du mandat ; deux validations simultanées.
+  - `@happy` : validation, virement préparé, paiement constaté ; dette de reprise payée, aucune
+    charge créée.
+  - `@negative` : dépense de réserve payée par le roulement ; charge sans fondement ; dette de
+    reprise déjà payée ; facture déjà inscrite comme dette de reprise, encodée comme charge.
+  - `@edge` : validation le dernier jour du mandat ; deux validations simultanées ; deux
+    paiements simultanés de la même dette de reprise, un seul passe.
   - `@security` : Anne, sans décision d'assemblée, ne valide pas, n'annule ni une
     charge validée, ni le brouillon d'une autre personne ; sans syndic, rien ne
     se paie ; un IBAN de fournisseur changé demande une nouvelle validation ; « Ascenseurs
-    Dupond » au lieu de « Ascenseurs Dupont » est signalé comme jamais payé.
+    Dupond » au lieu de « Ascenseurs Dupont » est signalé comme jamais payé ; une dette de
+    reprise ne se paie pas sur un autre IBAN que celui de sa ligne, ni sans le pouvoir de payer.
 
 #### FR-033 : Appeler les fonds
 - **En tant que** syndic, **je veux** envoyer à chacun sa part, **afin de** financer le
@@ -718,14 +738,29 @@ lots.
     été inscrit, et une communication qui ne sert qu'à cet appel et à son lot.
   - Il dit ce qui reste dû, dont la part de réserve.
   - Un appel envoyé garde le compte qu'il portait, même si l'ACP en change.
+  - L'ACP a changé de compte : une fois le nouveau utilisable, Bruno annule les appels non soldés
+    et les renvoie. Chacun est prévenu, avec la raison. (Décidé par délégation du PO, à confirmer
+    par un comptable) Rien ne change dans les comptes, car on ne redemande que le reste :
+
+    | En € | Ancien appel | Payé | Nouvel appel | Dont réserve |
+    |---|---|---|---|---|
+    | Omar n'a rien payé | 472,50 | 0,00 | 472,50 | 22,50 |
+    | Nadia a payé une partie (FR-034) | 504,00 | 479,00 | 25,00 | 24,00 |
+
+    Avant et après ces renvois : 15 378,99 € de trésorerie et 2 671,00 € dus font 5 899,99 € de
+    roulement et 12 150,00 € de réserve, soit 18 049,99 €.
   - Personne ne reçoit le total comme somme due.
 - **Tests** :
-  - `@happy` : appel trimestriel.
-  - `@negative` : appel sans budget voté ; sans compte inscrit pour l'ACP ; mois déjà appelé.
+  - `@happy` : appel trimestriel ; appel d'Omar renvoyé sur le nouveau compte.
+  - `@negative` : appel sans budget voté ; sans compte inscrit pour l'ACP ; mois déjà appelé ;
+    renvoi d'un appel soldé, d'un appel déjà renvoyé, ou dont le compte sert encore.
   - `@edge` : lot vendu entre deux appels ; usufruit, chaque titulaire est averti ; appel envoyé
-    pendant les sept jours d'un nouveau compte, il porte l'ancien.
+    pendant les sept jours d'un nouveau compte, il porte l'ancien ; renvoi refusé au sixième
+    jour, accepté au septième ; appel de Nadia renvoyé pour 25,00 €, qui garde son rang ; elle
+    paie avec l'ancienne communication, son lot est reconnu.
   - `@security` : Nadia ne voit pas l'appel d'Omar ; elle lit le compte de l'ACP, jamais
-    l'IBAN d'un fournisseur.
+    l'IBAN d'un fournisseur ; un renvoi sans le pouvoir d'appeler est refusé, et aucun ne part
+    sans annonce.
 
 #### FR-034 : Constater les paiements reçus
 - **En tant que** comptable, **je veux** inscrire un paiement reçu, **afin que** les
@@ -754,16 +789,31 @@ lots.
     de réserve. Rien n'est à virer à la réserve tant que ces 24,00 € ne sont pas payés.
   - Une somme due à l'ACP avant KoproGo par un tiers, par exemple 200,00 €, s'encaisse de même :
     la trésorerie monte de 200,00 €, la créance baisse d'autant, les fonds ne bougent pas.
+  - Lin loue le jardin de l'ACP : ce loyer s'encaisse sans lot, Lin comme payeur. Il n'éteint pas
+    ses appels. (Décidé par délégation du PO, à confirmer par un comptable)
+  - Paul paie 600,00 € pour un appel de 504,00 € : son avoir est de 96,00 €. Bruno peut le
+    rembourser, sur pièce, sur le compte de Paul, jamais au-delà. Sinon, l'appel suivant de
+    504,00 € ne laisse que 408,00 € à payer. (Décidé par délégation du PO, à confirmer par un
+    comptable)
+
+    | En €, après le paiement de Nadia | Trésorerie | Dû par les lots, avoirs déduits | Roulement | Réserve | Égalité |
+    |---|---|---|---|---|---|
+    | Avant | 15 378,99 | 2 671,00 | 5 899,99 | 12 150,00 | 18 049,99 |
+    | Paul paie 600,00 | 15 978,99 | 2 071,00 | 5 899,99 | 12 150,00 | 18 049,99 |
+    | Bruno rembourse 96,00 | 15 882,99 | 2 167,00 | 5 899,99 | 12 150,00 | 18 049,99 |
 - **Tests** :
   - `@happy` : paiement exact, avec la communication de l'appel ; paiement partiel de Nadia ;
-    indemnité d'assurance sans lot.
+    indemnité d'assurance sans lot ; loyer payé par Lin ; avoir de Paul remboursé.
   - `@negative` : montant nul, date future ; argent sans lot, sans payeur ou sans nature ; lot et
-    payeur ensemble.
+    payeur ensemble ; remboursement sans pièce, sans IBAN pour un virement, ou d'un centime de
+    plus que l'avoir.
   - `@edge` : même paiement encodé deux fois, signalé ; paiement mal attribué, corrigé
     par contre-passation, qui refait l'ordre des dettes éteintes ; un avoir s'impute sur
-    l'appel suivant.
+    l'appel suivant ; l'avoir exact est remboursé ; un appel envoyé entre-temps réduit l'avoir,
+    le remboursement est refusé.
   - `@security` : le solde d'un autre reste caché, sauf aux titres qui tiennent ou
-    contrôlent les comptes.
+    contrôlent les comptes ; Anne, qui encode, ne rembourse pas ; sans syndic, aucun
+    remboursement ; l'IBAN de Paul ne sort ni à l'écran d'un autre, ni dans l'export.
 
 #### FR-035 : Rendre les comptes
 - **En tant que** commissaire aux comptes, **je veux** un état simplifié complet,
@@ -878,17 +928,20 @@ lots.
     remboursée à Nadia et appelée chez l'acheteur. La réserve ne bouge pas.
   - Nadia n'a plus de lot, mais relit son seul décompte, arrêté au jour de l'acte. (Décidé par
     délégation du PO)
+  - Ses charges s'arrêtent là. Ce que Nadia paie ou reçoit ensuite s'y ajoute, comme ses
+    480,00 € de roulement. (Décidé par délégation du PO, à confirmer par un comptable)
 - **Tests** :
   - `@happy` : vente du lot A2 par Nadia, de la demande du notaire à la confirmation, sur
-    l'avis du notaire.
-  - `@negative` : transfert sans date d'acte, ou sans l'acte.
+    l'avis du notaire ; Nadia retrouve ensuite son remboursement de 480,00 €.
+  - `@negative` : transfert sans date d'acte, ou sans l'acte ; paiement après l'acte au nom d'une
+    personne qui n'a jamais détenu ce lot.
   - `@edge` : appel voté entre le compromis et l'acte, avec puis sans procuration de
     l'acheteur ; décès au lieu d'une vente ; lien demandé pour trente jours, puis trente et un,
-    refusé.
+    refusé ; Nadia paie une dette après l'acte, son solde baisse, celui d'Ida ne bouge pas.
   - `@security` : le lien donne ce dossier seul, expire, se révoque, et chaque ouverture est
     inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre pièce, et plus rien
     une fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces, ni les comptes,
-    ni ce que doit l'acheteur.
+    ni ce que doit ou paie l'acheteur, et Ida ne lit pas les paiements de Nadia.
 
 #### FR-044 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,
@@ -1109,6 +1162,9 @@ met à jour ni ne se supprime en SQL.
 - L'ordre des dettes qu'un paiement éteint : la plus ancienne, puis le roulement avant la
   réserve (C19).
 - L'argent reçu sans lot reste dans le fonds à la clôture, il n'est pas rendu aux lots (C19).
+- La dette de reprise payée sans charge, l'avoir remboursé, le solde du vendeur tenu à part et
+  l'appel renvoyé pour son reste (C3, C8, C16, C19).
+- L'avoir d'un lot se rembourse-t-il quand la même personne doit pour un autre lot ? (C19)
 - La base du roulement remboursé à la vente : celui du début de l'exercice (C8).
 - L'exercice : douze mois, début fixé par le ROI, ouverture sans acte (C20).
 - La TVA sur les factures : la 0.1.0 encode des montants TVA comprise.
