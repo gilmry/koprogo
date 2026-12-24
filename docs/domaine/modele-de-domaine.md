@@ -14,7 +14,8 @@ Chaque règle porte sa source :
   le PO a délégué ces choix. Celles qui touchent au droit ou aux comptes restent à confirmer.
 - **Proposé** : ajoutée à la rédaction, acceptée avec la signature.
 - **Proposé après la signature** : ajoutée ensuite, pour qu'une règle décidée puisse se
-  calculer. Le PO ne l'a pas encore acceptée.
+  calculer. Acceptée par délégation du PO le 2026-12-24. Chacune dit qui doit encore la confirmer,
+  un comptable ou un juriste.
 - **Loi** : lue dans le Code civil, Livre 3, version du 16 février 2026. Le détail
   et les sources sont dans [normes.md](normes.md). À confirmer par un juriste ou un
   syndic en exercice avant d'être codée.
@@ -59,7 +60,11 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
 - **T2.** Un titre ne vaut que pour son ACP. (PO)
 - **T3.** Une personne peut cumuler des titres. Elle agit sous un seul à la fois,
   et l'acte dit lequel. (Proposé) Perdre un titre ne touche pas les autres : un syndic
-  sortant qui a un lot reste copropriétaire. (Proposé)
+  sortant qui a un lot reste copropriétaire. (Proposé) Le **second facteur** est exigé de
+  l'administrateur, du syndic, et de tout titre qui valide, paie ou appelle, comme un comptable
+  externe ou un délégué. Sans lui, on n'agit pas sous ce titre. Les autres peuvent s'en passer. Les
+  gestes sensibles suivent A5. Un second facteur perdu se retire selon S5. (Décidé par délégation
+  du PO)
 - **T4.** Le comptable du cabinet agit par délégation du syndic. Le comptable
   externe a un mandat direct, qui survit au changement de syndic. (PO) La décision qui
   le nomme dit ses pouvoirs. (Proposé)
@@ -186,7 +191,7 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   votes, les PV, les mandats et les comptes. (PO)
 - **A2.** On corrige par un second acte qui annule ou remplace. Les deux restent
   visibles. (PO) Un brouillon s'annule aussi, par la personne qui l'a encodé ou par le
-  syndic. (Décidé par délégation du PO)
+  syndic. (Décidé par délégation du PO) Une charge payée se corrige par une note de crédit (C19).
 - **A3.** Un acte porte son auteur, son titre, sa date d'effet et sa date de
   validation. (Proposé)
 - **A4.** On peut lire l'ACP telle qu'elle était connue à une date passée. Une
@@ -226,7 +231,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   de quels lots viennent les lots nouveaux. (Décidé par délégation du PO)
 - **B3.** Un lot en indivision ou démembré (usufruit, emphytéose, superficie, usage,
   habitation) désigne un seul mandataire. Sinon sa participation est suspendue.
-  (Loi, 3.87 § 1er) L'administrateur l'inscrit, sur l'écrit des titulaires. (PO)
+  (Loi, 3.87 § 1er) L'administrateur l'inscrit, sur l'écrit des titulaires. (PO) S'il change
+  après la convocation, le nouveau vote et la convocation reste valable. (Décidé par délégation
+  du PO, à confirmer par un juriste)
 - **B4.** En cas d'usufruit, les titulaires répondent ensemble des charges.
   (Loi, 3.86 § 3)
 - **B5.** Chaque lot dit s'il est une cave, un garage ou un parking : la loi ne les
@@ -348,16 +355,18 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   renoncer aux quatre cinquièmes. (Loi, 3.86 § 3)
   - **Base.** Les charges ordinaires (C13) validées de l'exercice qui précède celui du budget,
     qu'elles soient payées ou non. (Loi pour l'exercice précédent ; C19 pour « validées ») Le
-    minimum s'arrondit au centime du dessus. (Proposé après la signature)
+    minimum s'arrondit au centime du dessus. (Proposé après la signature, accepté par délégation du PO,
+    à confirmer par un comptable)
   - **Reprise.** Elle demande les charges ordinaires de l'exercice précédent, avec leur pièce.
     (Décidé par délégation du PO, à confirmer par un comptable) Faite en cours d'exercice, elle
     demande aussi celles de l'exercice entamé, d'avant la reprise : le budget suivant en a besoin.
-    (Proposé après la signature)
+    (Proposé après la signature, accepté par délégation du PO, à confirmer par un comptable)
   - **Repli.** Si ce montant n'existe pas, ou manque, le produit prend 5 % des charges ordinaires du
     budget proposé. L'écran dit que c'est un repère et non le minimum légal. (Décidé par
     délégation du PO, à confirmer par un comptable)
   - Si l'exercice précédent n'est pas fini le jour où le budget est proposé, le produit prend le
-    dernier exercice fini, et dit lequel. (Proposé après la signature)
+    dernier exercice fini, et dit lequel. (Proposé après la signature, accepté par délégation du PO,
+    à confirmer par un comptable)
   - Une ACP neuve n'a pas encore cette obligation : la loi lui laisse cinq ans. Le produit montre le
     repère, sans signaler de manquement. (Loi, 3.86 § 3)
 - **C3.** Chaque appel de fonds dit la part qui va à la réserve. (Loi, 3.86 § 3) Il dit aussi
@@ -371,7 +380,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   par un comptable)
 - **C4.** Une charge est répartie selon les quotités ou la clé de l'acte de base.
   La somme des parts égale la charge, au centime. (Proposé)
-- **C5.** On réclame à chacun sa part, jamais le total. (Proposé)
+- **C5.** On réclame à chacun sa part, jamais le total. (Proposé) Pour un lot en indivision,
+  l'appel est au nom du mandataire (B3), à défaut du premier titulaire inscrit. Cela dit à qui
+  l'appel s'adresse, pas qui doit la somme : B4 ne change pas. (Décidé par délégation du PO, à
+  confirmer par un juriste)
 - **C6.** Tout contrat entre l'ACP et le syndic ou ses proches exige l'accord
   préalable de l'assemblée. (Loi, 3.89 § 5, 13°)
 - **C7.** Avant la vente d'un lot, six informations sont données sous quinze jours, sur
@@ -386,7 +398,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     clos. (Décidé par délégation du PO, à confirmer par un comptable) Elle ne contient pas non
     plus une avance pour des travaux, ni l'argent reçu sans lot depuis la dernière clôture. Une
     somme appelée pour augmenter le roulement permanent est décidée comme telle par l'assemblée,
-    et n'entre dans aucun écart. (Proposé après la signature)
+    et n'entre dans aucun écart. (Proposé après la signature, accepté par délégation du PO,
+    à confirmer par un comptable)
   - **Entre deux exercices.** Si le lot se vend après la fin d'un exercice et avant sa clôture, la
     base est la même. L'écart de l'exercice fini revient au vendeur à la clôture, une seule fois.
     (Décidé par délégation du PO, à confirmer par un comptable)
@@ -394,10 +407,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     roulement permanent, lu dans les derniers comptes approuvés. (Décidé par délégation du PO, à
     confirmer par un comptable) Leur différence est l'écart d'avant la reprise. À la première
     clôture, il est rendu ou réclamé selon les quotités, à qui avait le lot le jour de la
-    reprise. (Proposé après la signature)
+    reprise. (Proposé après la signature, accepté par délégation du PO, à confirmer par un comptable)
   - **Deux jours.** Le roulement et le changement de solde se jouent au jour de l'acte. Les charges
     ordinaires se partagent au jour de la jouissance (C13). Le décompte montre les deux dates.
-    (Proposé après la signature)
+    (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste)
   - Le syndic constate l'acte de vente avec sa pièce, et l'administrateur confirme le nouveau
     titulaire du lot. (PO)
   - **Le vendeur** qui n'a plus de lot lit encore son seul décompte. Le reste de l'ACP lui est
@@ -427,10 +440,12 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Laquelle ?** Une charge est ordinaire si elle se fonde sur le budget ordinaire ou sur un
     contrat régulier. Toute autre est extraordinaire : budget extraordinaire, décision, acte
     conservatoire, jugement. Cela se lit dans son fondement (C11), personne ne le choisit.
-    (Proposé après la signature, sur 3.89 § 5, 16°)
+    (Proposé après la signature, sur 3.89 § 5, 16°, accepté par délégation du PO, à confirmer par
+    un comptable)
   - **Ordinaire.** L'acheteur la porte dès le jour de la jouissance, ce jour compris. (Loi, 3.94
     § 2) Une charge qui couvre une période se partage au jour près sur cette période. Une charge
-    sans période va à celui qui jouissait du lot à sa date. (Proposé après la signature)
+    sans période va à celui qui jouissait du lot à sa date. (Proposé après la signature,
+    accepté par délégation du PO, à confirmer par un comptable)
   - **Extraordinaire, décidée avant la vente.** Appelée avant l'acte, elle reste au vendeur.
     Appelée après, elle est à l'acheteur. (Loi, 3.94 § 2, 1° à 4° ; le premier cas s'en déduit)
   - **Extraordinaire, décidée par une assemblée tenue entre le compromis et l'acte.** Elle est à
@@ -439,12 +454,14 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     juriste) Cela vaut quelle que soit la date de l'appel. Avec procuration, un appel déjà envoyé au vendeur
     passe au solde de l'acheteur le jour de l'acte, pour le même montant. Si le vendeur l'avait
     payé, cela devient son avoir. Sans procuration, un appel envoyé après l'acte va au vendeur.
-    (Proposé après la signature, à confirmer par un juriste)
+    (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste) Une
+    assemblée tenue le jour même du compromis ou de l'acte compte comme tenue entre les deux. (Décidé par
+    délégation du PO, à confirmer par un juriste)
   - **Extraordinaire, décidée après l'acte.** Elle est à l'acheteur.
   - **Le dossier de vente** porte la date du compromis et dit, pour chaque assemblée tenue entre
     le compromis et l'acte, si l'acheteur avait procuration. (Décidé par délégation du PO, à
     confirmer par un juriste) Un décès n'a pas de compromis : seule la date du transfert compte.
-    (Proposé après la signature)
+    (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste)
   - **Accord contraire.** Vendeur et acheteur peuvent convenir d'autre chose sur ces dettes. (Loi,
     3.94 § 2, « contribution à la dette ») Le dossier le note, mais les comptes de l'ACP ne
     changent pas : ils le règlent entre eux. (Décidé par délégation du PO, à confirmer par un
@@ -471,12 +488,14 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   l'ACP doit. (PO, à confirmer par un comptable)
   - **Une charge compte dès sa validation**, pas à son paiement. Elle diminue son fonds et devient,
     au même instant, une dette de l'ACP. La payer diminue la dette et la trésorerie, sans créer de
-    charge ni toucher un fonds. L'annuler défait les deux. (Décidé par délégation du PO, à confirmer
-    par un comptable) Ce que l'ACP doit est donc la somme des dettes de la reprise et des charges
-    validées, pas encore payées.
+    charge ni toucher un fonds. L'annuler avant de la payer défait les deux. (Décidé par délégation
+    du PO, à confirmer par un comptable) Une charge payée ne s'annule pas : une note de crédit la
+    corrige, avec sa pièce. (Décidé par délégation du PO, à confirmer par un comptable) Ce que l'ACP
+    doit est donc la somme des dettes de la reprise et des charges validées, pas encore payées.
   - **À quel exercice ?** Un appel va à l'exercice de son budget, une charge à celui de sa date, un
     paiement à celui du jour où il est fait. Un exercice clos ne reçoit plus rien : ce qui arrive
-    après va sur l'exercice ouvert. (Proposé après la signature)
+    après va sur l'exercice ouvert. (Proposé après la signature, accepté par délégation du PO,
+    à confirmer par un comptable)
   - **Le solde d'un lot** est son solde de départ, plus ce qu'il a payé, moins ce qu'on lui a
     appelé. Il se tient par lot et par titulaire. (Décidé par délégation du PO, à confirmer par un
     comptable) Quand un lot a changé de mains, chacun de ses paiements et remboursements dit
@@ -493,8 +512,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     extraordinaire ou par décision. Il se fait à la clôture où le syndic les dit terminés. D'ici là,
     ce qui est appelé et pas dépensé reste dans le roulement, comme une avance. S'il en reste, le
     surplus d'un lot va à ceux qui ont été appelés, en proportion. S'il en manque, le reste est
-    demandé à celui qui porterait un appel ce jour-là (C13). (Proposé après la signature, à
-    confirmer par un comptable)
+    demandé à celui qui porterait un appel ce jour-là (C13). (Proposé après la signature,
+    accepté par délégation du PO, à confirmer par un comptable) Une charge fondée sur un acte conservatoire ou un jugement a son
+    propre écart. Il se fait à la clôture de l'exercice de cette charge, sans que le syndic la dise
+    terminée. (Décidé par délégation du PO, à confirmer par un comptable)
   - **À la vente**, la part de roulement rendue ou appelée entre aussi dans les soldes (C8). Vendeur
     et acheteur ont ensuite chacun leur écart : ses propres appels, moins sa propre part des
     charges (C13). (Décidé par délégation du PO, à confirmer par un comptable)
@@ -597,7 +618,16 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   (Proposé) L'annonce faite à une personne sans courriel se poste : le syndic et le conseil
   voient à qui, sans son adresse. (Décidé par délégation du PO)
 - **S5.** Celui qui administre le serveur peut techniquement lire la base. On le
-  dit aux ACP. (Proposé)
+  dit aux ACP. (Proposé) Quand une personne a perdu son second facteur et ses codes de secours,
+  lui seul le retire, par une commande lancée sur le serveur, avec un motif obligatoire.
+  - Un administrateur vérifie d'abord l'identité de la personne, hors du produit. Si l'unique
+    administrateur a perdu le sien, celui qui exploite le serveur la vérifie et le dit dans le motif.
+  - Le mot de passe ne change pas, et les sessions ouvertes se ferment. La personne n'agit de
+    nouveau sous un titre qui exige le second facteur qu'après en avoir préparé un autre (T3).
+  - Il en reste une trace. Chaque ACP où elle a un tel titre est prévenue, et toutes les ACP s'il
+    s'agit d'un administrateur. L'annonce dit qui et quand, jamais le motif.
+  - Le produit conseille d'avoir deux administrateurs, sans l'imposer. (Ces points : décidé par
+    délégation du PO)
 - **S6.** Il agit sans titre, puisqu'il n'en a pas. Cela ne vaut que pour ce qu'il
   inscrit, ou pendant un dépannage. Sans titre, toute autre personne est refusée. (PO)
 
@@ -704,6 +734,12 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
     été voté entre le compromis et l'acte ? (C13)
 27. La loi rend au vendeur la part de roulement de la période où il ne jouit plus du lot. Rendre
     toute sa part permanente à l'acte, puis partager les charges à la clôture, y répond-il ? (C8)
+28. Une assemblée tenue le jour du compromis ou de l'acte compte-t-elle comme tenue entre les deux,
+    même si l'acte a été signé avant elle ce jour-là ? (C13)
+29. Le mandataire d'un lot change après la convocation. Le nouveau vote-t-il sans être convoqué
+    lui-même ? (B3)
+30. Un appel au nom du seul mandataire, ou du premier titulaire inscrit, engage-t-il les autres
+    indivisaires ? (C5, B4)
 
 ## 14. Pour le comptable
 
@@ -721,3 +757,5 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
    l'exercice précédent n'est pas fini ? (C2)
 8. Les autres règles marquées « à confirmer par un comptable » sont-elles exactes ? (C3, C16, C19,
    C20)
+9. L'écart d'une charge née d'un acte conservatoire ou d'un jugement se fait-il à la clôture de son
+   exercice ? Une charge payée se corrige-t-elle par une note de crédit, à la date de celle-ci ? (C19)
