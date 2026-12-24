@@ -12,6 +12,7 @@ bash scripts/check-no-local-helpers.sh
 bash scripts/check-docs-root-orphans.test.sh
 bash scripts/check-docs-root-orphans.sh
 bash scripts/recette-base-neuve.test.sh
+bash scripts/campagne-nocturne.test.sh
 bash scripts/test-guardrail-hooks.sh
 bash scripts/test-hooks-garde-fous.sh
 bash scripts/e2e-backend-watch.test.sh

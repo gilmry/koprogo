@@ -1,0 +1,33 @@
+name: Campagne nocturne (feature/dev)
+
+# `ci.yml` ne tourne pas à chaque commit de `feature/dev` : la campagne e2e
+# complète dure plus d'une heure. Elle est donc jouée une fois par nuit, sur la
+# tête de la branche (#940).
+#
+# GitHub ne lit `schedule` que sur la branche par défaut : ce rendez-vous ne
+# prend effet qu'une fois ce fichier sur `main`.
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # pour lancer ci.yml
+
+concurrency:
+  group: campagne-nocturne
+
+jobs:
+  lancer:
+    name: Lancer la campagne sur la tête
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: feature/dev
+      - run: bash scripts/campagne-nocturne.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
