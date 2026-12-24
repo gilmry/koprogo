@@ -458,6 +458,7 @@ fn happy_le_nombre_de_routes_non_cloisonnees_est_exact() {
 
 /// @negative — un rôle, une organisation présente, un nom en `verify_` ou une
 /// garde citée en commentaire ne bornent rien.
+/// Exigence SEC-019.
 #[test]
 fn negative_le_role_seul_est_compte() {
     for seul in [

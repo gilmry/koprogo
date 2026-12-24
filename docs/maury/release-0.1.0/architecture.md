@@ -75,28 +75,34 @@ Frontières : navigateur → API, assistant → MCP, lien public → API, API �
 PostgreSQL et stockage, CI → serveur. L'état de chaque exigence n'est pas
 publié tant que des constats réservés restent ouverts.
 
-| Exigence | Énoncé | Menace (STRIDE) |
-|---|---|---|
-| SEC-001 | Toute ressource demandée est dans le périmètre de l'appelant | fuite, altération |
-| SEC-002 | Un identifiant du corps ou d'un filtre subit le même contrôle | fuite, altération |
-| SEC-003 | Chaque écriture exige un rôle habilité par la matrice | élévation |
-| SEC-004 | Un rôle échu n'est ni listé, ni activable, ni porté par un jeton | élévation |
-| SEC-005 | Révoquer un rôle ou un compte coupe ses sessions | élévation |
-| SEC-006 | Un jeton de session longue sert une fois, et est haché en base | usurpation |
-| SEC-007 | Second facteur exigé des rôles désignés | usurpation |
-| SEC-008 | Un code à usage unique ne sert qu'une fois | usurpation |
-| SEC-009 | Un outil MCP applique les filtres de sa route équivalente | fuite |
-| SEC-010 | Un export applique les contrôles de son écran et est journalisé | fuite |
-| SEC-011 | Montants, quotités et quorum viennent du serveur | altération |
-| SEC-012 | Un lien public est haché, borné à une ressource et à une durée | usurpation |
-| SEC-013 | L'adresse d'un lien envoyé vient de la configuration | usurpation |
-| SEC-014 | Aucun prestataire de paiement sans notification signée | altération |
-| SEC-015 | Un consentement ne vient que de la personne concernée | répudiation |
-| SEC-016 | Une route publique sur une donnée personnelle exige un jeton signé | fuite |
-| SEC-017 | Un document n'est lié qu'à une cible de son périmètre | altération |
-| SEC-018 | Ressource absente et hors périmètre : même réponse | fuite |
-| SEC-019 | La CI distingue contrôle de rôle et contrôle de périmètre | élévation |
-| SEC-020 | Refus et gestes sensibles sont journalisés | répudiation |
+| Exigence | Énoncé | Menace (STRIDE) | Preuve due |
+|---|---|---|---|
+| SEC-001 | Toute ressource demandée est dans le périmètre de l'appelant | fuite, altération | lot 2 |
+| SEC-002 | Un identifiant du corps ou d'un filtre subit le même contrôle | fuite, altération | lot 2 |
+| SEC-003 | Chaque écriture exige un rôle habilité par la matrice | élévation | lot 2 |
+| SEC-004 | Un rôle échu n'est ni listé, ni activable, ni porté par un jeton | élévation | lot 2 |
+| SEC-005 | Révoquer un rôle ou un compte coupe ses sessions | élévation | lot 2 |
+| SEC-006 | Un jeton de session longue sert une fois, et est haché en base | usurpation | lot 2 |
+| SEC-007 | Second facteur exigé des rôles désignés | usurpation | lot 2 |
+| SEC-008 | Un code à usage unique ne sert qu'une fois | usurpation | lot 2 |
+| SEC-009 | Un outil MCP applique les filtres de sa route équivalente | fuite | lot 2 |
+| SEC-010 | Un export applique les contrôles de son écran et est journalisé | fuite | lot 2 |
+| SEC-011 | Montants, quotités et quorum viennent du serveur | altération | lot 2 |
+| SEC-012 | Un lien public est haché, borné à une ressource et à une durée | usurpation | lot 2 |
+| SEC-013 | L'adresse d'un lien envoyé vient de la configuration | usurpation | lot 2 |
+| SEC-014 | Aucun prestataire de paiement sans notification signée | altération | lot 4 |
+| SEC-015 | Un consentement ne vient que de la personne concernée | répudiation | lot 2 |
+| SEC-016 | Une route publique sur une donnée personnelle exige un jeton signé | fuite | lot 2 |
+| SEC-017 | Un document n'est lié qu'à une cible de son périmètre | altération | lot 2 |
+| SEC-018 | Ressource absente et hors périmètre : même réponse | fuite | lot 2 |
+| SEC-019 | La CI distingue contrôle de rôle et contrôle de périmètre | élévation | lot 1 |
+| SEC-020 | Refus et gestes sensibles sont journalisés | répudiation | lot 2 |
+
+`scripts/trace-sec.sh` (gate `statique`) le vérifie : un test joué cite
+l'exigence, ou son lot n'est pas encore dans la ligne « Lots clos » de
+[`RELEASE.md`](../../../RELEASE.md). Le lot dit quand la preuve est due, pas si
+l'exigence est tenue. Un test se met à citer une exigence quand il la prouve en
+entier. En CI, seul un nombre sort.
 
 ## Stratégie de tests
 

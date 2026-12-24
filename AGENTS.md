@@ -20,7 +20,7 @@ Sortie 0 : vert. Tout autre code : rouge, et la suite n'est pas jouée.
 | Gate | Commande | Ce qu'il prouve |
 |---|---|---|
 | `secrets` | `bash harness/secrets.sh` | aucun secret dans les fichiers ; un secret planté est vu, même là où des valeurs de démonstration sont tolérées |
-| `statique` | `bash harness/statique.sh` | pas d'argent en `f64`, routes au contrat, garde-fous et scripts éprouvés |
+| `statique` | `bash harness/statique.sh` | pas d'argent en `f64`, routes au contrat, exigences de sécurité suivies, garde-fous et scripts éprouvés |
 | `format` | `bash harness/format.sh` | rustfmt et prettier |
 | `sbom` | `bash harness/sbom.sh [fichier]` | la nomenclature CycloneDX cite chaque paquet des deux verrous |
 | `gardes` | `bash harness/gardes.sh` | architecture hexagonale et tous les cliquets `garde_*.rs` |

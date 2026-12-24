@@ -11,6 +11,8 @@ bash scripts/check-no-f64-money.sh
 bash scripts/check-no-f64-money.sh "$RACINE/backend/tests"
 bash scripts/check-registre.test.sh
 bash scripts/check-registre.sh
+bash scripts/trace-sec.test.sh
+bash scripts/trace-sec.sh
 bash scripts/check-openapi-coverage.test.sh
 bash scripts/check-openapi-coverage.sh
 bash scripts/check-no-local-helpers.sh

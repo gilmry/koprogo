@@ -44,6 +44,7 @@ refuse qu'il y en ait deux, ou qu'elle se conclue sans gate vert.
 - **Phase** : C, vague 1, bloc D des [stories](docs/maury/release-0.1.0/stories-vague-1.md)
 - **Finie quand** : les quatre classes de la story sont jouées, et `bash harness/ci.sh` est vert sur le commit
 - **Point irréversible** : non
+- **Lots clos** : aucun
 - **Dernière étape conclue** : #432, tous les gates 🟢 sur `38aeac55` (run `51457624192`)
 
 Les stories suivantes sont écrites et poussées, leurs gates longs tournent
