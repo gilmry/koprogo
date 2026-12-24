@@ -4,22 +4,29 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 
 ### 3.1 : Déposer et lire une pièce
 - **En tant que** copropriétaire, **je veux** lire les pièces de l'ACP, **afin de** vérifier par moi-même.
-- **Exigences** : FR-040, SEC-012
+- **Exigences** : FR-040, SEC-012, SEC-014
 - **Points d'API** : `POST /acps/{acp}/pieces`, `GET /acps/{acp}/pieces`, `GET /acps/{acp}/pieces/{piece}`
 - **Après** : 1.5, 0.6
-- **Couches** : toutes · **Taille** : M
-- **Critère** : Étant donné une pièce privée, alors elle dit qui peut la lire, et les autres ne la voient pas.
+- **Couches** : toutes · **Taille** : L
+- **Critère** : Étant donné une pièce privée, quand une personne la cherche, alors elle la voit seulement si la pièce
+  la désigne.
 - **Tests** :
-  - `@happy` : dépôt et lecture d'un devis ; traduction à côté de l'original.
-  - `@negative` : type refusé ; plus de 20 Mo.
-  - `@edge` : même fichier déposé deux fois ; stockage injoignable.
-  - `@security` : fichier déguisé refusé ; lien direct vers une pièce privée refusé ; Karim lit une facture,
-    pas un litige.
-- **Note** : les lectures selon le titre se rejouent en 1.8, dès que les titres existent.
+  - `@happy` : dépôt et lecture d'un devis ; traduction à côté de l'original ; le conseil lit une pièce de gestion et le
+    syndic en est avisé.
+  - `@negative` : type refusé ; 20 000 001 octets ; correspondance d'avocat sans son litige ; nature `convocation`, que
+    seul KoproGo produit.
+  - `@edge` : 20 000 000 octets acceptés ; même fichier déposé deux fois ; stockage injoignable, aucune pièce inscrite.
+  - `@security` : une page HTML nommée `.pdf` et un nom avec `../` sont refusés ou neutralisés ; lien direct vers une
+    pièce privée refusé ; Karim lit une facture, pas un litige ; chaque rôle ne dépose que les natures de la matrice.
+    Défauts à remettre : croire l'extension ; accepter une facture déposée par Nadia.
+- **Note** : ce que chaque titre dépose, selon la matrice. Copropriétaire : accord au courriel, requête signée. Conseil
+  et commissaire : leur rapport. Comptable externe : une facture. Administratrice : ce qui fonde un titre, un acte de
+  base ou une détention, un jugement, les preuves du syndic. Qui tient une séance : procurations et PV de cette séance.
+  Les titres n'existent pas encore : la règle s'écrit ici avec des accès d'essai, et se rejoue en 1.8.
 
 ### 3.2 : Vérifier que rien n'a été retouché
 - **En tant que** copropriétaire, **je veux** vérifier la chaîne moi-même, **afin de** faire confiance aux actes.
-- **Exigences** : FR-041, SEC-008
+- **Exigences** : FR-041, SEC-007, SEC-008
 - **Points d'API** : `GET /acps/{acp}/preuve`
 - **Après** : 1.8, 2.2
 - **Couches** : toutes · **Taille** : M
@@ -28,47 +35,69 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Tests** :
   - `@happy` : chaîne intacte, dernière empreinte affichée et imprimée.
   - `@negative` : une entrée changée, une entrée retirée au milieu.
-  - `@edge` : ACP sans aucun acte ; mille entrées.
-  - `@security` : dernières entrées supprimées, l'empreinte imprimée ne se retrouve plus.
+  - `@edge` : ACP qui n'a que son inscription ; mille entrées.
+  - `@security` : dernières entrées supprimées, l'empreinte imprimée et celle gardée dans les journaux ne se retrouvent
+    plus. Défaut à remettre : ne vérifier que la suite des entrées, sans comparer la fin.
 
 ### 3.3 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu quand change qui peut agir, **afin de** réagir.
-- **Exigences** : FR-046
+- **Exigences** : FR-046, FR-004, SEC-015, SEC-022, SEC-027
 - **Points d'API** : `GET /acps/{acp}/annonces`
 - **Après** : 1.6, 2.4
-- **Couches** : toutes · **Taille** : M
-- **Critère** : Quand un titre est inscrit ou clos, alors une annonce est visible et part par courriel.
+- **Couches** : toutes · **Taille** : L
+- **Critère** : Quand un titre est inscrit ou clos, alors une annonce est visible de tous les copropriétaires et part
+  par courriel, sauf à Omar, que le syndic et le conseil voient à prévenir sur papier.
 - **Tests** :
-  - `@happy` : mandat inscrit ; mandat échu.
-  - `@negative` : courriel en échec, l'annonce reste visible.
-  - `@edge` : dix annonces le même jour, un seul courriel.
-  - `@security` : ni montant, ni donnée d'un autre dans le courriel.
+  - `@happy` : mandat inscrit, puis échu ; titre qui attend sa confirmation depuis deux jours ; preuve du syndic
+    manquante ; Paul, du conseil, voit qu'il faut poster à Omar.
+  - `@negative` : courriel en échec, l'annonce reste visible ; second courriel pour une convocation, un PV ou un appel,
+    aucun ne part.
+  - `@edge` : dix annonces le même jour, un seul courriel ; titre qui attend depuis un jour, aucune annonce ; un même PV
+    cité par deux actes donne deux annonces.
+  - `@security` : dans un courriel groupé de dix annonces, le changement de compte se lit d'abord, nommé ; ni montant, ni
+    IBAN, ni texte libre, ni donnée d'un autre ; un nom d'ACP avec un retour à la ligne n'ajoute aucun en-tête ; `objet`
+    n'apparaît que si la personne peut le lire ; Nadia ne voit pas à qui poster, et personne n'y lit d'adresse ; le
+    titre du destinataire est relu à l'envoi. Défauts à remettre : ranger les annonces par heure seulement ; rendre
+    `a_poster` à tous.
+- **Note** : cette story porte l'annonce de tous les titres de 1.6. Les actes qui préviennent (2.3, 2.6, 5.1 et la
+  suite) viennent après elle et n'ajoutent que leur nature d'annonce. Le changement de compte vient ici de données
+  d'essai. Que le conseil voie à qui poster est décidé par délégation du PO, **à relire par le PO**.
 
 ### 3.4 : Gérer ses données personnelles
 - **En tant que** personne, **je veux** lire, corriger et faire effacer mes données, **afin d'**exercer mes droits.
-- **Exigences** : FR-045, SEC-015
+- **Exigences** : FR-045, SEC-006, SEC-015, SEC-018, SEC-020, SEC-024
 - **Points d'API** : `GET /moi/donnees`, `PUT /moi/coordonnees`, `POST /moi/effacement`
-- **Après** : 1.6
-- **Couches** : toutes · **Taille** : M
-- **Critère** : Étant donné une personne sans titre en cours, quand sa fiche est effacée, alors les actes restent
-  valables et gardent son identifiant.
+- **Après** : 1.4, 1.9, 2.7
+- **Couches** : toutes · **Taille** : L
+- **Critère** : Étant donné Nadia qui change son courriel, quand elle ouvre le lien reçu à la nouvelle adresse, alors ce
+  courriel sert, sans mot de passe à poser. Avant cela, l'ancien reste en usage et il est prévenu.
 - **Tests** :
-  - `@happy` : lecture, correction, effacement.
-  - `@negative` : effacement par un copropriétaire en titre.
-  - `@edge` : nom présent dans un PV, la réponse dit que la question est chez le juriste.
-  - `@security` : personne n'agit sur la fiche d'un autre ; après effacement, une sauvegarde reste illisible.
+  - `@happy` : lecture, avec qui a demandé la liste, par son nom, et quand ; adresse corrigée ; courriel changé puis
+    confirmé ; fiche effacée une fois sans titre, les actes restent valables et gardent l'identifiant.
+  - `@negative` : effacement par un copropriétaire en titre ; lien de confirmation expiré ou déjà utilisé.
+  - `@edge` : session de quatorze minutes acceptée pour changer de courriel, de seize refusée ; adresse et téléphone
+    corrigés avec une session d'une heure ; coordonnées jamais confirmées effacées après quatre-vingt-dix jours, le titre
+    reste à confirmer ; nom présent dans un PV, la réponse dit que la question est chez le juriste.
+  - `@security` : personne n'agit sur la fiche d'un autre ; changer de courriel avec une session d'une heure est refusé
+    (`code_recent_requis`) ; le lien de confirmation ne pose aucun mot de passe et n'ouvre aucune session ; un courriel
+    déjà pris donne la même réponse ; après l'effacement, une sauvegarde restaurée ne rend ni la fiche, ni les sessions,
+    ni les liens. Défauts à remettre : écrire le nouveau courriel avant sa confirmation ; restaurer sans rejouer les
+    effacements.
+- **Note** : le code récent pour changer de courriel est décidé par délégation du PO.
 
 ### 3.5 : Montrer que l'ACP existe
 - **En tant que** PO, **je veux** voir le flux 1 en entier, **afin de** juger l'incrément 1.
-- **Exigences** : FR-001, FR-002, FR-003, FR-004, FR-005, FR-010, FR-011, FR-013
+- **Exigences** : FR-001, FR-002, FR-003, FR-004, FR-005, FR-010, FR-011, FR-013, SEC-001
 - **Points d'API** : aucun
-- **Après** : 1.9, 1.10, 1.11, 2.3, 2.5, 2.7, 2.8, 3.2, 3.4, 0.7
+- **Après** : 1.7, 1.9, 1.10, 1.11, 2.3, 2.5, 2.7, 2.9, 3.2, 3.4
 - **Couches** : écran, tests · **Taille** : M
 - **Critère** : Étant donné un produit vide, quand Sofia crée Les Tilleuls, alors Nadia y entre, et une personne
   sans titre ne voit rien.
 - **Tests** :
-  - `@happy` : flux 1 filmé, avec un compte par rôle.
-  - `@negative` : chaque refus montré dit la règle, l'article et quoi faire.
+  - `@happy` : le parcours 1 de [parcours.json](../parcours.json) en entier, le 8 sans l'accord au courriel, puis la
+    reprise, les règles, la délégation et la liste du 9, avec un compte par rôle ; le flux 1 est filmé.
+  - `@negative` : chaque refus montré dit la règle, l'article quand la loi en a un, et quoi faire.
   - `@edge` : tout au clavier ; écran de 360 px.
-  - `@security` : une personne sans titre, puis avec un titre du Parc, essaie chaque page.
+  - `@security` : une personne sans titre, puis avec un titre du Parc, essaie chaque page et chaque route. Défaut à
+    remettre : retirer la politique de lignes d'une table.
 - **Note** : mesures sur 100 ACP : lectures sous 300 ms, moins de 128 Mo au repos, pages sous 300 Ko.
