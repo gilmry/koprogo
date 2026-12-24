@@ -17,7 +17,7 @@ name: koprogo-mcp
 services:
   # PostgreSQL (shared with main stack)
   postgres:
-    image: postgres:15-alpine
+    image: postgres:15-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     container_name: koprogo_postgres_mcp
     environment:
       POSTGRES_DB: koprogo_db

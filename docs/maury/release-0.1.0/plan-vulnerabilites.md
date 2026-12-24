@@ -20,8 +20,9 @@ porteur. Suppléant à nommer `[à compléter par le PO]`.
 | Dépendances | `cargo audit`, `npm audit`, Dependabot | alertes actives, workflows arrêtés |
 | Code | CodeQL ; SAST à venir (RET-04) | arrêté avec la CI |
 | Secrets | gitleaks, un leurre par dossier toléré (`harness/secrets.sh`) | bloquant dans `ci.sh` (RET-02) |
-| Composants livrés | nomenclature CycloneDX (`harness/sbom.sh`), publiée par la CI | bloquant dans `ci.sh` (RET-02) ; image Docker à venir (EXP-13) |
-| Image | scan à ajouter | absent |
+| Composants livrés | nomenclature CycloneDX (`harness/sbom.sh`), publiée par la CI | bloquant dans `ci.sh` (RET-02) ; celle de l'image Docker est un artefact de la publication (EXP-13) |
+| Image | `harness/scan-image.sh` : failles hautes et critiques déjà corrigées | bloque l'envoi au registre (EXP-13) ; rien ne relit encore une image déjà publiée |
+| Actions et images tierces | empreinte exigée (`scripts/check-epingles.sh`) | bloquant dans `ci.sh` (EXP-13) |
 | Signalement externe | [signalement privé GitHub](https://github.com/gilmry/koprogo/security/advisories/new), à défaut abuse@koprogo.com | actif, vérifié le 2026-12-24 |
 
 ## 3. Trier

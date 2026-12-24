@@ -60,3 +60,39 @@ updates:
         update-types:
           - "patch"
           - "minor"
+
+  # Empreintes des images (EXP-13). Une empreinte figée que personne n'avance
+  # garde aussi ses failles.
+  - package-ecosystem: "docker"
+    directories:
+      - "/backend"
+      - "/frontend"
+      - "/harness"
+    target-branch: "feature/dev"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    groups:
+      images:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "docker-compose"
+    directories:
+      - "/"
+      - "/infrastructure/_shared/docker-compose"
+      - "/infrastructure/_shared/monitoring"
+    target-branch: "feature/dev"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    groups:
+      piles:
+        patterns:
+          - "*"

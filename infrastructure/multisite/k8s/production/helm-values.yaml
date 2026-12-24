@@ -1,7 +1,7 @@
 # Production environment Helm values
 backend:
   image:
-    tag: production-latest
+    tag: "" # production-<sha7>@sha256:<empreinte>, à écrire à chaque livraison (EXP-13)
   replicas: 2
   env:
     RUST_LOG: warn
@@ -9,7 +9,7 @@ backend:
 
 frontend:
   image:
-    tag: production-latest
+    tag: "" # production-<sha7>@sha256:<empreinte>, à écrire à chaque livraison (EXP-13)
   replicas: 2
 
 postgres:

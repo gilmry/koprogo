@@ -4,7 +4,7 @@
 backend:
   image:
     repository: ghcr.io/gilmry/koprogo-backend
-    tag: latest
+    tag: "" # obligatoire : le rendu échoue sans elle (EXP-13)
     pullPolicy: IfNotPresent
   replicas: 1
   port: 8080
@@ -37,7 +37,7 @@ backend:
 frontend:
   image:
     repository: ghcr.io/gilmry/koprogo-frontend
-    tag: latest
+    tag: "" # obligatoire : le rendu échoue sans elle (EXP-13)
     pullPolicy: IfNotPresent
   replicas: 1
   port: 80
@@ -59,7 +59,7 @@ frontend:
 postgres:
   enabled: true
   usePGO: false
-  image: postgres:15-alpine
+  image: postgres:15-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
   port: 5432
   database: koprogo_db
   user: koprogo

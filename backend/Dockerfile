@@ -2,7 +2,7 @@
 
 # Stage 1: Build
 # Use nightly with Debian Bookworm base to match runtime GLIBC version
-FROM rustlang/rust:nightly-bookworm-slim as builder
+FROM rustlang/rust:nightly-bookworm-slim@sha256:9445549631bb1364546b083f36ed99e578c340706a56e6d42023099e09808c54 as builder
 
 WORKDIR /app
 
@@ -31,7 +31,7 @@ ENV SQLX_OFFLINE=true
 RUN cargo build --release
 
 # Stage 2: Runtime
-FROM debian:bookworm-slim
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 WORKDIR /app
 

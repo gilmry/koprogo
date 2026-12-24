@@ -1,7 +1,7 @@
 # Staging environment Helm values
 backend:
   image:
-    tag: staging-latest
+    tag: "" # staging-<sha7>@sha256:<empreinte>, à écrire à chaque livraison (EXP-13)
   replicas: 2
   env:
     RUST_LOG: info
@@ -9,7 +9,7 @@ backend:
 
 frontend:
   image:
-    tag: staging-latest
+    tag: "" # staging-<sha7>@sha256:<empreinte>, à écrire à chaque livraison (EXP-13)
   replicas: 2
 
 postgres:

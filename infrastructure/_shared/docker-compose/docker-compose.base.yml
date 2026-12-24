@@ -5,7 +5,7 @@
 
 services:
   traefik:
-    image: traefik:latest
+    image: traefik:v3.7@sha256:b6dce0b5902ca369f049d44a97f4932856472682764e2572f760694a9e61c968
     container_name: koprogo-traefik
     restart: unless-stopped
     command:
@@ -30,7 +30,7 @@ services:
           cpus: '0.25'
 
   postgres:
-    image: postgres:15-alpine
+    image: postgres:15-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     container_name: koprogo-postgres
     restart: unless-stopped
     environment:
@@ -85,7 +85,7 @@ services:
       - koprogo-network
 
   backend:
-    image: ghcr.io/${GITHUB_REPOSITORY:-gilmry/koprogo}/backend:${IMAGE_TAG:-latest}
+    image: ghcr.io/${GITHUB_REPOSITORY:-gilmry/koprogo}/backend:${IMAGE_TAG:-IMAGE_TAG-non-renseignee}
     container_name: koprogo-backend
     restart: unless-stopped
     environment:
@@ -155,7 +155,7 @@ services:
       - koprogo-network
 
   frontend:
-    image: ghcr.io/${GITHUB_REPOSITORY:-gilmry/koprogo}/frontend:${IMAGE_TAG:-latest}
+    image: ghcr.io/${GITHUB_REPOSITORY:-gilmry/koprogo}/frontend:${IMAGE_TAG:-IMAGE_TAG-non-renseignee}
     container_name: koprogo-frontend
     restart: unless-stopped
     environment:

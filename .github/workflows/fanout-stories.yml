@@ -114,7 +114,7 @@ jobs:
       matrice: ${{ steps.calcul.outputs.matrice }}
       nombre: ${{ steps.calcul.outputs.nombre }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Vérifier que le secret attendu existe
         if: ${{ inputs.dry_run == false }}
@@ -271,7 +271,7 @@ jobs:
       #
       # Le poser ici le rend valable pour TOUTES les opérations git du job,
       # poussée comprise, et rend le `set-url` inutile.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ secrets.FANOUT_GITHUB_TOKEN || github.token }}
           ref: feature/dev
@@ -448,7 +448,7 @@ jobs:
 
       - name: Joindre le rapport de l'agent
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: rapport-${{ matrix.entree.issue }}
           path: |
@@ -532,7 +532,7 @@ jobs:
 
       - name: Déposer la télémétrie
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: telemetrie-${{ matrix.entree.issue }}
           path: /tmp/telemetrie/
@@ -613,7 +613,7 @@ jobs:
 
       - name: Déposer la télémétrie
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: telemetrie-${{ matrix.entree.issue }}
           path: /tmp/telemetrie/
@@ -800,13 +800,13 @@ jobs:
       # Le fichier est en JSONL : une ligne par passe, jamais réécrite. Un
       # tableau qu'on régénère perd l'historique, et c'est justement
       # l'historique qui resserre les fourchettes.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: feature/dev
           token: ${{ secrets.FANOUT_GITHUB_TOKEN || github.token }}
 
       - name: Récupérer les relevés
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           pattern: telemetrie-*
           path: /tmp/releves

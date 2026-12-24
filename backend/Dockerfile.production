@@ -5,7 +5,7 @@
 
 # Stage 1a: base de construction, partagée par les deux stages suivants.
 # Use nightly with Debian Bookworm base to match runtime GLIBC version
-FROM rustlang/rust:nightly-bookworm-slim AS chef
+FROM rustlang/rust:nightly-bookworm-slim@sha256:9445549631bb1364546b083f36ed99e578c340706a56e6d42023099e09808c54 AS chef
 
 WORKDIR /build
 
@@ -20,7 +20,7 @@ RUN apt-get update && \
 
 # cargo-chef sépare la compilation des dépendances de celle du code. Couche
 # figée tant que l'image de base ne bouge pas.
-RUN cargo install cargo-chef --locked
+RUN cargo install cargo-chef --version 0.1.79 --locked
 
 # Stage 1b: relevé des dépendances.
 #
@@ -80,12 +80,18 @@ RUN cargo build --release && \
     strip target/release/koprogo-api
 
 # Stage 2: Runtime
-FROM debian:bookworm-slim
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 WORKDIR /app
 
+# Correctifs de sécurité de Debian parus depuis l'image de base. Avancer cette
+# date les reprend : sans elle, la couche resterait en cache (EXP-13).
+ARG CORRECTIFS_DU=2026-12-24
+
 # Install runtime dependencies only
-RUN apt-get update && \
+RUN echo "correctifs du $CORRECTIFS_DU" && \
+    apt-get update && \
+    apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
         ca-certificates \
         libpq5 \

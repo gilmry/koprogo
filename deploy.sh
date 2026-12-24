@@ -55,6 +55,9 @@ run_deploy() {
     exit 1
   fi
 
+  # L'image de ce commit, pas une autre. Pas encore publiée : l'essai échoue et
+  # le tick suivant recommence (EXP-13).
+  export IMAGE_TAG="sha-${remote_rev:0:7}"
   if docker compose -f "$COMPOSE_FILE" up -d --build >> "$LOG_FILE" 2>&1; then
     log "déploiement réussi ($remote_rev)"
     echo "$remote_rev" > "$DEPLOYED_REV_FILE"

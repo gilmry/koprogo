@@ -211,7 +211,7 @@ L'agent ne lance **jamais** ces commandes — il livre les fichiers, l'humain bo
 
 | Symptôme | Cause probable | Fix |
 |---|---|---|
-| Cron poller : `manifest unknown` | Tag `{branch}-{sha7}` pas encore publié (CI en cours) | poller retry 10× automatique, fallback `{branch}-latest` |
+| Cron poller : `manifest unknown` | Tag `{branch}-{sha7}` pas encore publié (CI en cours) | poller retry 10× automatique, puis abandon : la version en place continue, aucun repli sur `latest` (EXP-13) |
 | Cron poller : ports collision avec `make dev` | Volumes/containers/ports non isolés | env-dev override utilise 8082/5433/9002, container names suffixés `-envdev` |
 | ArgoCD : Application stuck `Progressing` | Image pull failed (private registry, auth) | `imagePullSecrets` dans helm-values + secret `regcred` dans namespace |
 | ArgoCD : `OutOfSync` constant sur Helm release | `ignoreDifferences` mal configuré | voir AppSet template `ignoreDifferences` (déjà : Deployment.spec.replicas) |

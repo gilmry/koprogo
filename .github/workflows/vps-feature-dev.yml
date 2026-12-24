@@ -85,15 +85,15 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref || github.sha }}
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           components: clippy, rustfmt
 
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: backend
 
@@ -233,7 +233,7 @@ jobs:
             --test garde_identite_jetee \
             --test garde_ordre_des_routes
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
           cache: npm
@@ -280,7 +280,7 @@ jobs:
         run: npm run build
 
       - name: Navigateur du banc mobile
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         id: cache-navigateur
         with:
           path: ~/.cache/ms-playwright
@@ -330,7 +330,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # En rattrapage manuel, on construit le commit demandé, pas la tête
           # de la branche : un commit resté en rade a justement d'autres
@@ -338,10 +338,10 @@ jobs:
           ref: ${{ inputs.ref || github.sha }}
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -356,8 +356,29 @@ jobs:
         # qui a réellement été construit.
         run: echo "short_sha=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
 
+      # Construire, analyser, puis seulement envoyer : une image défaillante
+      # n'atteint pas le registre, et la démo garde la précédente (EXP-13).
+      - name: Construire ${{ matrix.service }} sans l'envoyer
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          load: true
+          tags: koprogo-${{ matrix.service }}:a-analyser
+          cache-from: type=gha,scope=${{ matrix.service }}
+          build-args: ${{ matrix.build_args }}
+
+      - name: Analyser l'image ${{ matrix.service }}
+        run: bash harness/scan-image.sh koprogo-${{ matrix.service }}:a-analyser nomenclature-${{ matrix.service }}.cdx.json
+
+      - name: Garder la nomenclature de l'image ${{ matrix.service }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nomenclature-${{ matrix.service }}
+          path: nomenclature-${{ matrix.service }}.cdx.json
+
       - name: Build and push ${{ matrix.service }}
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.dockerfile }}

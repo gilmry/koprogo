@@ -15,6 +15,8 @@ bash scripts/trace-sec.test.sh
 bash scripts/trace-sec.sh
 bash scripts/check-divulgation.test.sh
 bash scripts/check-divulgation.sh
+bash scripts/check-epingles.test.sh
+bash scripts/check-epingles.sh
 bash scripts/check-openapi-coverage.test.sh
 bash scripts/check-openapi-coverage.sh
 bash scripts/check-no-local-helpers.sh

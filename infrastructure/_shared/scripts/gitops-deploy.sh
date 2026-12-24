@@ -93,10 +93,10 @@ function deploy() {
                 log_warning "Image not ready (attempt $retry_count/$max_retries). Waiting ${retry_delay}s..."
                 sleep "$retry_delay"
             else
-                log_warning "Falling back to '${BRANCH}-latest'"
-                export IMAGE_TAG="${BRANCH}-latest"
-                "${COMPOSE_ARGS[@]}" pull 2>&1 | tee -a "$LOG_FILE"
-                break
+                # Pas de repli sur une étiquette mobile : elle servirait un
+                # autre commit que celui qu'on annonce (EXP-13).
+                log_error "Image ${IMAGE_TAG} introuvable : déploiement abandonné, la version en place continue."
+                return 1
             fi
         else
             log "Images pulled successfully"

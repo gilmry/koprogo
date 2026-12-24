@@ -123,6 +123,7 @@ infrastructure/monosite/vps/*/.env
 # Audit reports / temporary scan outputs
 gitleaks-report.json
 trivy-report.json
+.scan-image-*/
 tfsec-report.json
 *.sarif
 

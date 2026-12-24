@@ -15,7 +15,8 @@ IMAGE_NODE="node:22.24.0-bookworm@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca0
 IMAGE_NAVIGATEUR="mcr.microsoft.com/playwright:v1.64.1-noble@sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f"
 IMAGE_SECRETS="ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
 IMAGE_SBOM="ghcr.io/anchore/syft:v1.58.0@sha256:1be4f32a53fdf0e20751603b88a26853044648089a017cc5cad7f5778a9fda03"
-IMAGE_POSTGRES="postgres:15-alpine@sha256:23799e521dee9265a8b388ecf3bc0f1eaa34b95be67f5a76af4f8f6adb44c720"
+IMAGE_FAILLES="ghcr.io/anchore/grype:v0.124.0@sha256:4a04a5aa499cf7b31034a7a64adc098d642ab35b76535db878503dfacf8e9a77"
+IMAGE_POSTGRES="postgres:15-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1"
 
 # Un volume par arbre de travail. cargo juge la fraîcheur à la date des
 # fichiers : deux arbres dans un même volume se servent leurs binaires (#1140).

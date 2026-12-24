@@ -1,6 +1,6 @@
 # Development Dockerfile with hot reload (cargo-watch)
 # Use nightly to match production build
-FROM rustlang/rust:nightly-bookworm-slim
+FROM rustlang/rust:nightly-bookworm-slim@sha256:9445549631bb1364546b083f36ed99e578c340706a56e6d42023099e09808c54
 
 WORKDIR /app
 

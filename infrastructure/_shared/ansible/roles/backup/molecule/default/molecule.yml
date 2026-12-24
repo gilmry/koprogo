@@ -8,7 +8,7 @@ driver:
   name: docker
 platforms:
   - name: koprogo-backup-instance
-    image: "docker.io/geerlingguy/docker-ubuntu2204-ansible:0.17.1"
+    image: "docker.io/geerlingguy/docker-ubuntu2204-ansible@sha256:7e1366f83879daaf2880f0bdf71c88c5202113d7e62676a64431b303c8a2a5cc"
     privileged: true
     pre_build_image: true
     cgroupns_mode: host
