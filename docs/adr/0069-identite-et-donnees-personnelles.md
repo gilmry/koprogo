@@ -111,3 +111,31 @@ Après la revue de sécurité. Tout est décidé **par délégation du PO**.
 - **Ce que cela ne fait pas** : effacer un seul nom dans un PV numérisé. C'est toute la pièce, ou rien.
 - **Aucun geste ne le permet en 0.1.0.** L'ouvrir créerait un droit nouveau, et une pièce peut devoir être gardée. C'est au
   PO, après l'avis du juriste.
+
+## Troisième amendement du 2026-12-24
+
+Décidé **par délégation du PO**. Il précise le point 5 du texte signé et la première conséquence : la commande du serveur
+([FR-050](../conception/prd.md), [architecture](../conception/architecture.md#9-bis-la-commande-du-serveur)).
+
+1. **Deux gestes, et pas d'autre** : créer la première administratrice, retirer un second facteur perdu. Ni titre, ni mot
+   de passe, ni lecture d'une ACP.
+2. **La commande est dans l'image unique** (ADR 0071). Elle passe par les mêmes cas d'usage que le serveur.
+3. **Seule la personne qui exploite le serveur la lance.** Un motif est obligatoire pour un retrait. L'administratrice
+   vérifie d'abord l'identité, hors du produit. Si l'unique administratrice perd le sien, l'exploitant vérifie lui-même et
+   le dit dans le motif.
+4. **Une seule première administratrice**, même si la commande est lancée deux fois en même temps. C'est la base qui le
+   garantit, pas une lecture faite avant d'écrire.
+5. **Tout tient dans une transaction** : retrait, codes de secours annulés, sessions fermées, trace et annonces.
+6. **Qui est prévenu** : la personne, par courriel, et chaque ACP où son titre exige un second facteur. Pour une
+   administratrice, toutes les ACP inscrites. L'annonce dit qui et quand, jamais le motif.
+7. **La trace** va dans une table à part, en ajout seul : geste, identifiant de la personne, moment, motif. Le journal du
+   serveur reçoit la même ligne sans le motif, qui est un texte libre.
+
+| Où garder la trace | Pour | Contre |
+|---|---|---|
+| Le journal du serveur seul | rien à ajouter | il part après coup : le geste peut exister sans sa trace |
+| La chaîne signée d'une ACP | déjà signée | le geste ne concerne aucune ACP en particulier |
+| **Une table à part, dans la même transaction (retenue)** | jamais de geste sans trace | elle n'est pas signée |
+
+**Limite** : celui qui administre le serveur peut modifier cette table (S5). La copie du journal, gardée hors de la
+machine par Sluis, montre qu'une ligne manque. Elle ne dit pas le motif.

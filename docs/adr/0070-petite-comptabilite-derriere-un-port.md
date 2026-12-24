@@ -96,3 +96,37 @@ Décidé **par délégation du PO**, à confirmer par un comptable avant l'incr�
 
 **Ouvert** : la même personne a un avoir sur un lot et une dette sur un autre. Aucune compensation automatique. La question
 est au comptable.
+
+## Troisième amendement du 2026-12-24
+
+Après la validation croisée. Décidé **par délégation du PO**, à confirmer par un comptable avant l'incrément 3, et par un
+juriste pour les points 5 à 7.
+
+1. **Une dette naît à la validation d'une charge**, pas à son paiement (C19). Valider écrit deux effets en une transaction :
+   le fonds baisse, ce que l'ACP doit monte. Payer éteint la dette et baisse la trésorerie. On peut donc clore avec un
+   impayé.
+2. **Le roulement permanent est un second montant**, contenu dans le roulement (C8). La reprise le donne, chaque clôture le
+   recalcule. Lui seul sert de base au remboursement du vendeur. Un écart non clos n'est jamais rendu deux fois.
+3. **La réserve minimum** est 5 % des charges ordinaires validées de l'exercice précédent, au centime du dessus (C2). La
+   reprise donne ce que KoproGo ne connaît pas. À défaut, un repère est pris sur le budget proposé, et dit comme tel.
+4. **Les frais extraordinaires ont leur propre écart** (C19), par budget ou par décision, à la clôture où le syndic les dit
+   terminés. Avant, le reste est une avance, gardée dans le roulement. Une charge sur acte conservatoire ou jugement est
+   réglée à la clôture de son exercice.
+5. **Après une vente, une seule fonction dit qui porte des frais extraordinaires** (C13). La vente et la clôture appellent
+   la même. Ses tests sont les treize cas de FR-043.
+6. **Des appels changent de mains à la confirmation**, dans la même transaction qu'elle. L'appel du vendeur devient
+   « passé » et compte pour zéro. Un appel neuf, du même montant, naît chez l'acheteur et cite l'ancien. Les paiements ne
+   bougent pas.
+7. **Un appel s'adresse à une personne** : le mandataire du lot, à défaut le premier titulaire inscrit (C5). Un seul appel
+   par lot. Paiements et remboursements suivent la même règle.
+
+### Pourquoi remplacer l'appel, et pas changer son nom
+
+| Option | Pour | Contre |
+|---|---|---|
+| Changer le nom sur l'appel | une ligne | un appel envoyé est un acte : il ne se modifie pas. Le vendeur ne comprendrait plus son paiement |
+| Un mouvement entre les deux soldes | peu de lignes | l'acheteur n'a ni échéance, ni communication à recopier |
+| **Un appel passé, un appel neuf (retenue)** | chacun lit le sien, rien n'est dû deux fois | deux appels à lire ensemble dans les comptes |
+
+**Limites de la 0.1.0** : aucun geste n'augmente le roulement permanent. Des travaux appelés avant la reprise et pas encore
+facturés ne se suivent pas à part. L'écran de la reprise dit les deux.

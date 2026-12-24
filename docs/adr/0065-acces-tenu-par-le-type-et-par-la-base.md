@@ -136,3 +136,16 @@ Après la revue de sécurité. Tout est décidé **par délégation du PO**. Les
    externe compris.
 8. **Geste sensible** : le service d'accès refuse si le dernier code a plus de quinze minutes. L'accès délivré le dit
    dans son type : un cas d'usage sensible ne compile pas avec un accès ordinaire.
+
+## Troisième amendement du 2026-12-24
+
+Décidé **par délégation du PO**. Le point 1 ouvre une lecture : elle est à
+[relire par le PO](../conception/matrice-des-roles.md#cinq-lectures-à-relire-par-le-po).
+
+1. **La portée d'un copropriétaire est son lot, pas son nom.** Il lit les appels, les paiements et l'écart de ses lots
+   actuels, même au nom d'un autre titulaire (C5, C19). La requête part des détentions de la personne connectée. Les
+   autres lots, les coordonnées et le compte bancaire de l'autre titulaire n'y sont pas.
+2. **Une vente coupe cette portée.** Une ligne au nom du vendeur n'est pas dans la portée de l'acheteur, ni l'inverse,
+   même pour un appel passé de l'un à l'autre (C8).
+3. **Un seul cas d'usage écrit dans plusieurs ACP** : la commande du serveur, pour ses annonces. Elle ouvre les ACP une à
+   une, dans une seule transaction, et n'y lit rien.

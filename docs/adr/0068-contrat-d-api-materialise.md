@@ -92,3 +92,30 @@ Décidé **par délégation du PO**. Toujours 80 points d'API, et `Titre-Id` fac
 
 **Limite** : aucun exemple du contrat ne montre encore un appel renvoyé, ni le décompte d'un ancien titulaire. Ces calculs
 sont prouvés par les seuls tests du gate.
+
+## Troisième amendement du 2026-12-24
+
+Après la validation croisée. Décidé **par délégation du PO**. Toujours 80 points d'API.
+
+1. **Limite précédente, en partie levée** : le contrat montre maintenant le décompte de l'ancien titulaire, un appel passé
+   à l'acheteur, une vente entre deux exercices, des travaux et un exercice clos avec un impayé. Il ne montre toujours
+   aucun appel **renvoyé** : ce calcul-là reste prouvé par les seuls tests du gate.
+2. **Le gate calcule depuis la règle du modèle**, jamais depuis la valeur écrite dans l'exemple. Un montant de départ que
+   le contrat n'explique pas doit figurer dans les exemples chiffrés du modèle. Sinon, il est refusé.
+3. **Une exigence sans route se déclare**, une à une, avec sa décision. Il n'y en a qu'une : FR-050, la commande du serveur
+   ([ADR 0069](0069-identite-et-donnees-personnelles.md#troisième-amendement-du-2026-12-24)). Elle garde ses critères,
+   ses quatre classes de tests et sa story. Si une route la servait, le gate le refuserait.
+4. **Six contrôles de plus** :
+
+   | Contrôle | Ce qu'il voit |
+   |---|---|
+   | bornes | un texte, une liste ou un nombre envoyé sans limite |
+   | champs de calcul | jour de l'acte ou de la jouissance, roulement permanent, nature d'un appel rendus facultatifs |
+   | coordonnées | une adresse ou un courriel rendu à une autre personne que l'administratrice |
+   | lectures et écritures | un copropriétaire qui lit la part des autres, un commissaire ou un dépannage qui écrit |
+   | montants | une table du PRD ou du modèle qui ne se recalcule plus, un montant de story venu de nulle part |
+   | stories | une story placée avant celle qu'elle attend, un `@security` sans défaut à remettre |
+
+**Limites** : une règle écrite en phrase ne se contrôle pas ainsi, et un montant isolé dans une phrase non plus. Remplacer
+« à la clôture » par « à la fin de l'exercice » passe. Un contrôle sur les mots casserait à chaque reformulation : c'est le
+travail d'une relecture. Un montant de story remplacé par un autre montant du PRD passe aussi.

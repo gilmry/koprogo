@@ -1,8 +1,8 @@
 # Architecture : KoproGo 0.1.0
 
 - **Statut** : acceptée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
-  trois droits validés par le PO et les choix faits par délégation, sécurité comprise. Les ADR 0064 à 0066 et
-  0068 à 0071 portent chacune leurs amendements datés
+  trois droits validés par le PO et les choix faits par délégation, sécurité comprise, puis après la validation
+  croisée. Les ADR 0064 à 0066 et 0068 à 0071 portent chacune leurs amendements datés
 - **Date** : 2026-12-24
 - **Vient de** : [PRD](prd.md), [modèle de domaine](../domaine/modele-de-domaine.md),
   [contrat d'API](../../openapi/koprogo.openapi.json)
@@ -60,14 +60,34 @@ Le sens des dépendances ([ADR 0064](../adr/0064-socle-et-decoupage-du-noyau.md)
 - **Le litige est dans `assemblee`.** Un jugement y produit les effets d'une décision (A7). `comptes` y lit
   l'issue du procès et les personnes dispensées des frais (C14) ; `dossier` y lit la partie adverse, à qui il
   cache la correspondance (C15).
-- **Une vente se joue dans `dossier`**, qui demande deux actes : à `comptes` le décompte (C8, C13), à
-  `statuts` le nouveau titulaire, une fois l'acte confirmé. Chaque module écrit ses propres actes. Aucun
+- **Une vente se joue dans `dossier`**, qui demande deux actes : à `comptes` le décompte (C8, C13) et les appels qui
+  changent de mains, à `statuts` le nouveau titulaire, une fois l'acte confirmé. Chaque module écrit ses propres actes. Aucun
   ne connaît la vente.
 - **Une décision antérieure** (A8) se reconnaît à une seule chose : la date de son assemblée, comparée à celle
   de l'inscription de l'ACP. Le type qui fonde un pouvoir ou une délégation ne peut pas en contenir une.
 
-Trois calculs n'existent qu'à un seul endroit : le **quorum**, la **majorité** et la **répartition
-au centime**.
+Quatre calculs n'existent qu'à un seul endroit : le **quorum**, la **majorité**, la **répartition
+au centime** et **qui porte des frais extraordinaires** (C13).
+
+### Quand l'argent compte
+
+- **Une charge compte à sa validation** (C19). Au même instant, son fonds baisse et une dette naît. Le paiement éteint la
+  dette et baisse la trésorerie. Il ne touche aucun fonds. Une charge payée ne s'annule pas : une note de crédit la corrige.
+- **Le roulement permanent** est une part du roulement (C8). Il vaut ce que la reprise a inscrit, puis ce que laisse la
+  dernière clôture. Lui seul sert de base à une vente. Un écart non clos, une avance de travaux ou un loyer reçu n'y
+  entrent jamais. Aucun geste ne l'augmente en 0.1.0.
+- **Ordinaire ou extraordinaire** se lit dans le fondement de la charge (C11, C13). Personne ne le choisit.
+- **Deux jours dans une vente** : le roulement et le solde changent au jour de l'acte, les charges ordinaires se partagent
+  au jour de la jouissance.
+- **Qui porte des frais extraordinaires** : une seule fonction du domaine, avec cinq entrées. Le jour et le genre de la
+  décision, le jour de l'appel, le compromis s'il existe, le jour de l'acte, la procuration. Les treize cas de FR-043
+  sont ses tests. La vente et la clôture appellent la même.
+- **Acte conservatoire ou jugement** : pas d'appel en 0.1.0. La clôture demande la part à qui porterait un appel ce
+  jour-là.
+- **Les écarts de clôture se tiennent à part** : un pour l'exercice ordinaire, un par budget extraordinaire, décision ou
+  charge isolée. Un appel passé à l'acheteur ne compte que dans l'écart de l'acheteur.
+- **À qui s'adresse un appel** : au mandataire du lot, à défaut au premier titulaire inscrit (C5). Un paiement et un
+  remboursement suivent la même règle. Cela ne dit pas qui doit la somme.
 
 ### Qui peut quoi
 
@@ -119,7 +139,7 @@ d'API par point d'API.
 
 Le PO a décidé ce que lit un comptable externe (T9), qui signe une requête (G23), qui dépose un rapport de
 contrôle (M22). Est décidé **par délégation du PO** : que le conseil propose un point en son nom (G23), que chacun
-annule son propre brouillon (A2), et cinq lectures que le PO doit
+annule son propre brouillon (A2), et sept lectures que le PO doit
 [relire](matrice-des-roles.md#cinq-lectures-à-relire-par-le-po). La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
 l'origine de chaque changement.
 
@@ -148,7 +168,7 @@ titre se calcule à chaque lecture. Deux serveurs peuvent tourner sans envoyer d
 
 **Annonce** : l'acte, sa preuve et son annonce sont dans la même transaction. Le courriel part après. Un
 courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans KoproGo, et la liste des personnes
-à prévenir sur papier est donnée au syndic.
+à prévenir sur papier est donnée au syndic et au conseil, sans adresse (S4).
 
 ## 4. Infrastructure du serveur
 
@@ -158,7 +178,16 @@ courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans Ko
 - **Datés, jamais modifiés** : `comptes_acp`, `preuves_du_syndic`, `mouvements_de_seance`. Une correction est une
   ligne de plus.
 - **Calculé, jamais saisi ni stocké** : le jour où un compte de l'ACP devient utilisable, tiré de `inscrits_le` ; la
-  dette qu'un paiement éteint ; un solde, par lot et par titulaire, l'ancien à part du nouveau.
+  dette qu'un paiement éteint ; un solde, par lot et par titulaire, l'ancien à part du nouveau ; le roulement
+  permanent, tiré de la reprise et des clôtures ; ce qu'un budget extraordinaire a appelé, dépensé et laissé ; la
+  réserve minimum et sa base.
+- **Gardé avec la clôture** : les travaux que le syndic dit terminés. Leur écart se fait ce jour-là, une seule fois.
+- **`assemblees_avant_acte`** : une ligne par vente et par assemblée tenue du compromis à l'acte, avec la réponse
+  « l'acheteur avait procuration ». Écrites avec l'acte constaté, jamais modifiées. Une assemblée connue et oubliée est
+  refusée avec sa date. Sans compromis, toute ligne est refusée (C13).
+- **`coordonnees_en_attente`** : adresse et courriel d'une personne à inscrire, chiffrés par la clé de l'ACP, hors de
+  l'acte. L'administratrice seule les lit. La confirmation les efface dans sa transaction. Sans elle, le travail de fond
+  les efface après quatre-vingt-dix jours (S1, SEC-020).
 - **Une ligne par dette de reprise**, avec son créancier, sa pièce et son identifiant. La payer l'éteint, sans créer
   de charge.
 - **Renvoyer un appel** : l'ancien passe à « renvoyé », le nouveau naît et l'annonce part, en une transaction. Le
@@ -178,7 +207,7 @@ courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans Ko
   téléchargement et jamais affichés par le serveur. **Une clé par pièce**, enveloppée par la clé de l'ACP
   ([ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#second-amendement-du-2026-12-24)).
 
-### Deux chemins particuliers
+### Trois chemins particuliers
 
 **Un geste sensible** (la liste est dans [sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir)) :
 
@@ -195,6 +224,25 @@ le refait. Qui n'a pas de second facteur redonne son mot de passe.
 adresse reste en service et reçoit un avertissement. `POST /activation`, avec le jeton du lien et son usage, fait le
 changement. Aucun mot de passe n'est demandé, aucune session n'est ouverte. Un jeton ne sert qu'à son usage. Sans
 confirmation, rien ne change. La réponse ne dit jamais que l'adresse est déjà celle d'une autre personne.
+
+**Confirmer le nouveau titulaire** : un seul geste, une seule transaction. Tout passe, ou rien.
+
+```
+ verrou sur la vente
+   1. nouvelle détention, fin de l'ancienne au jour de l'acte
+   2. roulement permanent : part rendue au vendeur, appelée à l'acheteur
+   3. appels qui changent de mains : « passé » chez le vendeur, neuf chez l'acheteur, même montant
+   4. coordonnées en attente effacées, fiche créée
+   5. preuve, puis annonce
+```
+
+- **Quels appels changent de mains** : un appel ordinaire parti au nom du vendeur le jour de l'acte ou après (C8), et un
+  appel extraordinaire que C13 donne à l'acheteur. Payé par le vendeur, il devient son avoir : son paiement reste à lui.
+- **Un appel envoyé au même moment** prend le même verrou. Il part donc au bon nom, ou change de mains, jamais ni l'un ni
+  l'autre.
+- **Confirmer deux fois** : la seconde demande reçoit un 409. Aucun appel ne passe deux fois.
+
+**La commande du serveur** : elle est au § 9 bis.
 
 ## 5. Écran
 
@@ -230,7 +278,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | Gate | Prouve | Quand |
 |---|---|---|
 | `secrets` | aucun secret dans le dépôt | déjà |
-| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; douze parcours joués sur le contrat et la matrice ; calculs des exemples refaits, appel renvoyé et vendeur sorti compris | déjà |
+| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; bornes de tout ce qui s'envoie ; douze parcours joués sur le contrat et la matrice ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
 | `contrat`, `conformite` | code, écran et serveur suivent le contrat | squelette |
@@ -272,6 +320,7 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Noms cités sans compte : fournisseur, mandataire d'un jour, partie adverse | interne à l'ACP | oui | base | oui, clé de l'ACP |
 | Bulletins notés en séance | confidentiel | oui, par identifiant | base | non ; montrés à qui tient la séance jusqu'au PV transmis, puis à chacun le sien |
 | Annonces | interne à l'ACP | identifiants | base | non |
+| Trace de la commande du serveur (`gestes_du_serveur`) | interne à l'exploitation | un identifiant ; motif libre | base | non ; lue par l'exploitant seul |
 | Pièces | confidentiel | oui | stockage | oui, une clé par pièce, enveloppée par celle de l'ACP |
 | Preuve | interne à l'ACP | identifiants | base | non, signée |
 | Clés enveloppées | secret | non | base de clés | oui : clé maîtresse, ou clé de l'ACP pour une pièce |
@@ -343,6 +392,26 @@ est dans [sécurité](securite.md) (SEC-019). Ce que l'architecture en dit :
 C'est l'inverse de SEC-011, qui parle du compte d'un **fournisseur** : là, `iban_change` dit que le compte n'est plus le
 même, `iban_nouveau` que l'ACP ne l'a jamais payé. Un paiement vers un autre compte que celui de la charge validée, ou de
 la dette de reprise, est refusé.
+
+## 9 bis. La commande du serveur
+
+Deux gestes n'ont pas de route : créer la première administratrice, et retirer un second facteur perdu (FR-050,
+[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#troisième-amendement-du-2026-12-24)).
+
+- **Où** : dans l'image du produit, à côté de `migrate`. Elle utilise les mêmes cas d'usage, le même domaine et le même
+  compte de base que le serveur, sans privilège de plus.
+- **Qui** : la personne qui exploite le serveur, et elle seule. KoproGo ne peut pas vérifier qui elle est : c'est l'accès
+  à la machine qui le dit (S5).
+- **Une transaction par geste** : fiche ou retrait, sessions fermées, codes de secours annulés, trace, annonces et
+  courriels en file. Si une étape échoue, rien n'a changé.
+- **Deux lancements en même temps** : la base n'accepte qu'une seule « première administratrice ». Le second est refusé et
+  ne laisse aucune fiche. Pour un retrait, le second trouve un second facteur déjà retiré : refusé, rien n'est annoncé.
+- **Annonces dans plusieurs ACP** : la transaction ouvre l'accès à une ACP, écrit son annonce, puis passe à la suivante.
+  C'est le seul cas d'usage qui écrit dans plusieurs ACP. Il n'y lit rien et n'y écrit rien d'autre.
+- **Trace** : une ligne dans `gestes_du_serveur`, en ajout seul. Le geste, l'identifiant de la personne, le moment, le
+  motif. Ni nom, ni courriel, ni secret, ni lien. La commande demande de ne nommer personne dans le motif.
+- **Journal** : le geste, l'identifiant et le moment. Jamais le motif, qui est un texte libre.
+- **À l'écran de la commande** : l'issue et l'identifiant. Le lien d'activation part par courriel seulement.
 
 ## 10. Menaces
 
@@ -419,6 +488,9 @@ Le code parle la langue du [modèle](../domaine/modele-de-domaine.md), en franç
 | Assemblée, point, décision | `Assemblee`, `Point`, `Decision` | `assemblees`, `points`, `decisions` |
 | Jugement, litige | `Jugement`, `Litige` | `decisions`, `litiges` |
 | Compte de l'ACP | `CompteAcp` | `comptes_acp` |
+| Roulement permanent, frais extraordinaires | `RoulementPermanent`, `FraisExtraordinaires` | calculés |
+| Assemblée avant l'acte | `AssembleeAvantActe` | `assemblees_avant_acte` |
+| Coordonnées en attente | `CoordonneesEnAttente` | `coordonnees_en_attente` |
 | Charge, part | `Charge`, `Part` | `charges`, `parts` |
 | Pièce | `Piece` | `pieces` |
 | Preuve | `Preuve` | `audit_entrees`, nom donné par Kongruenz |
@@ -463,8 +535,9 @@ module, ni table, ni champ. Deux manques à traiter avec la première brique, pa
 |---|---|---|
 | Format de preuve, schéma et registre des clés chez Kongruenz | PO | la première donnée réelle |
 | TVA comprise dans la charge | un comptable | l'incrément 3 |
-| Ordre des dettes éteintes, avoir, dette de reprise, vendeur après l'acte, appel renvoyé | un comptable | l'incrément 3 |
-| Cinq lectures décidées par délégation | PO | la validation des stories |
+| Ordre des dettes éteintes, avoir, dette de reprise, vendeur après l'acte, appel renvoyé, dette née à la validation, roulement permanent, écart des frais extraordinaires | un comptable | l'incrément 3 |
+| Qui porte des frais extraordinaires après une vente ; à qui s'adresse l'appel d'un lot à plusieurs titulaires | un juriste | l'incrément 3 |
+| Sept lectures décidées par délégation | PO | la validation des stories |
 | Effacer une seule pièce : qui, quand, à quelle demande | juriste, puis PO | la première donnée réelle |
 | Questions de droit du modèle, § 13 | un juriste | la fin de l'incrément 2 |
 | Mémoire, latence, trente ACP pour un syndic | mesure | la fin de l'incrément 1 |
