@@ -367,11 +367,15 @@ class Conception(unittest.TestCase):
 
     # --- exemples : un nombre faux dans une copie du contrat
 
-    def exemple(self, route, code="201"):
+    def exemple(self, route, code="201", nom=None):
         verbe, chemin = route.split()
         op = self.api["paths"]["/api/v1" + chemin][verbe.lower()]
         ou = op["requestBody"] if code == "demande" else op["responses"][code]
-        return next(iter(ou["content"].values()))["example"]
+        contenu = next(iter(ou["content"].values()))
+        if "example" in contenu:
+            return contenu["example"]
+        # Sans nom : le premier exemple, comme le gate et la maquette.
+        return contenu["examples"][nom or next(iter(contenu["examples"]))]["value"]
 
     def exemples(self):
         return v.verifier_exemples(self.api, self.modele)
@@ -531,6 +535,120 @@ class Conception(unittest.TestCase):
         soldes = self.exemple("GET /acps/{acp}/exercices/{exercice}", "200")["soldes"]
         del soldes[-1]["ancien_titulaire"]
         self.vu(self.exemples(), "ma part : solde du lot")
+
+    # --- après la vente et la clôture : Nadia a vendu A2, Ida l'a acheté (FR-043)
+
+    def vendeur(self):
+        return self.exemple("GET /acps/{acp}/ma-part", "200", "vendeur_apres_cloture")
+
+    def acheteur(self):
+        return self.exemple("GET /acps/{acp}/ma-part", "200", "acheteur_apres_cloture")
+
+    def test_exemples_vente_et_cloture_du_prd(self):
+        v_, a = self.vendeur(), self.acheteur()
+        self.assertEqual((v_["solde_centimes"], a["solde_centimes"]), (16438, -438))
+        ecarts = v_["regularisation_centimes"] + a["regularisation_centimes"]
+        self.assertEqual(ecarts, 192000 - 176000)
+
+    def refuse(self, x, champs, vu):
+        """Un défaut remis dans un exemple : le gate le dit, puis se tait une fois réparé."""
+        avant = copy.deepcopy(x)
+        x.update(champs)
+        self.vu(self.exemples(), vu)
+        x.clear()
+        x.update(avant)
+        self.assertEqual(self.exemples(), [])
+
+    def test_exemples_vendeur_ecart_de_cloture(self):
+        x = self.vendeur()
+        solde, ecart = x["solde_centimes"], x["regularisation_centimes"]
+        with self.subTest("terme oublié"):
+            self.refuse(x, {"solde_centimes": solde - ecart}, "ma part : solde")
+        with self.subTest("signe inversé dans le solde"):
+            self.refuse(x, {"solde_centimes": solde - 2 * ecart}, "ma part : solde")
+        with self.subTest("signe inversé partout"):
+            champs = {"solde_centimes": solde - 2 * ecart, "regularisation_centimes": -ecart}
+            self.refuse(x, champs, "ma part : écart de clôture")
+
+    def test_exemples_vendeur_roulement_rendu(self):
+        x = self.vendeur()
+        rendu, solde = x["roulement_rendu_centimes"], x["solde_centimes"]
+        self.refuse(x, {"solde_centimes": solde - rendu}, "ma part : solde")
+        champs = {"solde_centimes": solde + 100, "roulement_rendu_centimes": rendu + 100}
+        self.refuse(x, champs, "ma part : roulement rendu")
+
+    def test_exemples_acheteur_roulement_appele(self):
+        x = self.acheteur()
+        solde, entree = x["solde_centimes"], x["entrees"][0]
+        appele = entree["centimes"]
+        with self.subTest("terme oublié"):
+            self.refuse(x, {"solde_centimes": solde + appele}, "ma part : solde")
+        with self.subTest("signe inversé"):
+            self.refuse(x, {"solde_centimes": solde + 2 * appele}, "ma part : solde")
+        with self.subTest("montant faux"):
+            faux = [{**entree, "centimes": appele + 100, "reste_centimes": 100}]
+            champs = {"solde_centimes": solde - 100, "entrees": faux}
+            self.refuse(x, champs, "ma part : roulement appelé")
+        with self.subTest("reste faux"):
+            self.refuse(x, {"entrees": [{**entree, "reste_centimes": 1}]}, "reste du roulement")
+
+    def test_exemples_acheteur_ecart_de_cloture(self):
+        x = self.acheteur()
+        solde, ecart = x["solde_centimes"], x["regularisation_centimes"]
+        self.refuse(x, {"solde_centimes": solde - ecart}, "ma part : solde")
+        self.refuse(x, {"solde_centimes": solde - 2 * ecart}, "ma part : solde")
+        champs = {"solde_centimes": solde - 2 * ecart, "regularisation_centimes": -ecart}
+        self.refuse(x, champs, "ma part : écart de clôture")
+
+    def test_exemples_acheteur_depart_non_nul(self):
+        x = self.acheteur()
+        # Le départ de Nadia, repris par Ida : la somme reste juste, la règle ne l'est pas.
+        champs = {"depart_centimes": -2500, "solde_centimes": x["solde_centimes"] - 2500}
+        self.refuse(x, champs, "ma part : départ")
+        self.refuse(x, {"depart_le": "2027-01-01"}, "ma part : jour du départ")
+        pieces = self.vendeur()["depart_pieces"]
+        self.refuse(x, {"depart_pieces": pieces}, "ma part : pièces du départ")
+
+    def test_exemples_acheteur_qui_avait_deja_un_lot(self):
+        """A1 était à lui avant la reprise : son départ reste celui de A1 (C8)."""
+        x, vendeur = self.acheteur(), self.vendeur()
+        lots = self.exemple("GET /acps/{acp}/lots", "200")["elements"]
+        a1 = "0193f0a1-7c00-7000-8000-000000000040"
+        lots.append({**lots[0], "numero": "A1", "identifiant": a1})
+        x.update(lots=["A1", "A2"], depart_le=vendeur["depart_le"])
+        x["depart_pieces"] = vendeur["depart_pieces"]
+        self.assertEqual(self.exemples(), [])
+        x["depart_centimes"] -= 2500
+        x["solde_centimes"] -= 2500
+        self.vu(self.exemples(), "ma part : départ")
+
+    def test_exemples_charges_partagees_au_jour_pres(self):
+        # Un jour de trop pour Nadia, écarts et soldes refaits : seul le partage est faux.
+        for x, sens in ((self.vendeur(), 1), (self.acheteur(), -1)):
+            x["parts"][0]["centimes"] += sens * 482
+            x["regularisation_centimes"] -= sens * 482
+            x["solde_centimes"] -= sens * 482
+        self.vu(self.exemples(), "charge : partage")
+
+    def test_exemples_part_d_une_charge_inconnue(self):
+        self.exemple("GET /acps/{acp}/ma-part", "200")["parts"][0]["charge"] = "autre"
+        self.vu(self.exemples(), "charge : autre")
+
+    def test_exemples_affectations_incompletes(self):
+        self.acheteur()["paiements"][0]["affectations"][0]["centimes"] -= 1
+        self.vu(self.exemples(), "ma part : affectations")
+
+    def test_contrat_exemples_nommes(self):
+        contenu = self.api["paths"]["/api/v1/acps/{acp}/ma-part"]["get"]["responses"]["200"]
+        contenu = contenu["content"]["application/json"]
+        self.acheteur()["entrees"][0]["inconnu"] = 1
+        self.vu(v.verifier_contrat(self.api), "exemple non conforme")
+        del self.acheteur()["entrees"][0]["inconnu"]
+        contenu["example"] = self.acheteur()
+        self.vu(v.verifier_contrat(self.api), "« example » et « examples »")
+        del contenu["example"]
+        contenu["examples"] = {}
+        self.vu(v.verifier_contrat(self.api), "pas d'exemple")
 
     def test_exemples_iban(self):
         self.exemple("POST /acps/{acp}/charges")["iban"] = "BE68539007547035"

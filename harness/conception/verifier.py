@@ -37,6 +37,13 @@ def court(route):
     return route.replace(" /api/v1/", " /")
 
 
+def valeurs(contenu):
+    """Les exemples d'un contenu, « example » ou « examples ». Le premier sert aux autres calculs."""
+    if "example" in contenu:
+        return [contenu["example"]]
+    return [e.get("value") for e in contenu.get("examples", {}).values()]
+
+
 def references(noeud):
     if isinstance(noeud, dict):
         if isinstance(noeud.get("$ref"), str):
@@ -86,12 +93,15 @@ def verifier_contrat(api):
             json_ = contenu.get("application/json")
             if json_ is None:
                 continue
-            if "example" not in json_:
+            if not valeurs(json_):
                 ecarts.append(f"{ou} [{code}] : pas d'exemple")
                 continue
+            if "example" in json_ and "examples" in json_:
+                ecarts.append(f"{ou} [{code}] : « example » et « examples » s'excluent")
             schema = {**json_["schema"], "components": api["components"]}
-            for e in Draft202012Validator(schema).iter_errors(json_["example"]):
-                ecarts.append(f"{ou} [{code}] : exemple non conforme, {e.message[:120]}")
+            for x in valeurs(json_):
+                for e in Draft202012Validator(schema).iter_errors(x):
+                    ecarts.append(f"{ou} [{code}] : exemple non conforme, {e.message[:120]}")
 
     if re.search(r"organi[sz]ation", json.dumps(api, ensure_ascii=False), re.I):
         ecarts.append("le mot « organisation » est banni du contrat (ADR 0062)")
@@ -440,7 +450,7 @@ def objets_des_exemples(api):
         contenus = [("demande", op.get("requestBody", {})), *op["responses"].items()]
         for code, noeud in contenus:
             for contenu in noeud.get("content", {}).values():
-                yield from parcourt(f"{court(ou)} [{code}]", contenu.get("example"))
+                yield from parcourt(f"{court(ou)} [{code}]", valeurs(contenu))
 
 
 def verifier_exemples(api, modele):
@@ -451,7 +461,7 @@ def verifier_exemples(api, modele):
     def exemple(route, code):
         op = ops[route.replace(" /", " /acps/{acp}/", 1).rstrip("/")]
         noeud = op["requestBody"] if code == "demande" else op["responses"][code]
-        return next(iter(noeud["content"].values()))["example"]
+        return valeurs(next(iter(noeud["content"].values())))[0]
 
     def egal(quoi, lu, attendu, ou=""):
         if lu != attendu:
@@ -488,10 +498,28 @@ def verifier_exemples(api, modele):
         egal("charge : lots", sorted(parts), sorted(lots))
         for n, attendu in attendues.items():
             egal(f"charge : part de {n}", parts.get(n), attendu)
+        partagees = {}
         for ou, montre in partout("parts"):
             egal("charge : lots", {p["lot"] for p in montre["parts"]} - set(lots), set(), ou)
             for p in montre["parts"]:
-                egal(f"charge : part de {p['lot']}", p["centimes"], attendues.get(p["lot"]), ou)
+                if p["charge"] == x["identifiant"]:
+                    attendu = attendues.get(p["lot"])
+                    egal(f"charge : part de {p['lot']}", p["centimes"], attendu, ou)
+                else:
+                    partagees.setdefault((p["charge"], p["lot"]), []).append((montre, p))
+        # C8 : une charge de l'année d'une vente se partage au jour près. Toute autre charge
+        # inconnue du contrat est refusée : rien ne permettrait d'en refaire le calcul.
+        for (c, lot), montres in partagees.items():
+            sortant = [(m, p) for m, p in montres if "arrete_le" in m]
+            entrant = [(m, p) for m, p in montres if "entrees" in m]
+            if len(montres) != 2 or len(sortant) != 1 or len(entrant) != 1:
+                ecarts.append(f"charge : {c}, part de {lot} sans calcul possible")
+                continue
+            acte = date.fromisoformat(sortant[0][0]["arrete_le"])
+            debut, fin = date(acte.year, 1, 1), date(acte.year + 1, 1, 1)
+            part = sum(p["centimes"] for _, p in montres)
+            du_sortant = round(part * (acte - debut).days / (fin - debut).days)
+            egal(f"charge : partage de {lot}", sortant[0][1]["centimes"], du_sortant)
 
     def budget():
         for ou, x in partout("reserve_minimum_centimes"):
@@ -567,32 +595,70 @@ def verifier_exemples(api, modele):
         numeros_des_lots = {
             z["numero"]: z["identifiant"] for z in exemple("GET /lots", "200")["elements"]
         }
+        reprise, lots = exemple("POST /reprise", "demande"), quotites()
+        departs = {s["lot"]: s["centimes"] for s in reprise["soldes"]}
         for ou, x in partout("depart_centimes"):
+            entrees = x.get("entrees", [])
             # C3 : un appel renvoyé ne compte plus que pour ce qui en est déjà payé.
             du = {z["identifiant"]: z["centimes"] - z.get("annule_centimes", 0) for z in x["appels"]}
             paye = sum(z["centimes"] for z in x["paiements"])
-            # C8 : la part du roulement rendue au vendeur s'ajoute à son solde.
             attendu = x["depart_centimes"] - sum(du.values()) + paye
+            # C8 : la part du roulement est appelée à l'acheteur, et rendue au vendeur.
+            attendu -= sum(z["centimes"] for z in entrees)
             attendu += x.get("roulement_rendu_centimes", 0)
+            # C19 : à la clôture, l'écart est rendu s'il est positif, réclamé s'il est négatif.
+            attendu += x.get("regularisation_centimes", 0)
             egal("ma part : solde", x["solde_centimes"], attendu, ou)
-            eteint = [a for z in x["paiements"] for a in z.get("affectations", ())]
+
+            for z in x["paiements"]:
+                if "affectations" in z:
+                    somme = sum(a["centimes"] for a in z["affectations"])
+                    egal("ma part : affectations", somme, z["centimes"], ou)
+            eteint = [(z.get("lot"), a) for z in x["paiements"] for a in z.get("affectations", ())]
             for z in x["appels"]:
                 i = z["identifiant"]
-                reste = du[i] - sum(a["centimes"] for a in eteint if a.get("appel") == i)
+                reste = du[i] - sum(a["centimes"] for _, a in eteint if a.get("appel") == i)
                 egal(f"ma part : reste de l'appel {i}", z["reste_centimes"], reste, ou)
-            lot = numeros_des_lots[x["lots"][0]]
-            depart = exemple("POST /reprise", "demande")["soldes"]
-            egal(
-                "ma part : départ",
-                [x["depart_centimes"]],
-                [s["centimes"] for s in depart if s["lot"] == lot],
-                ou,
-            )
+
+            def part_du_roulement(des_lots):
+                total = sum(lots.values())
+                return sum(reprise["roulement_centimes"] * lots[n] // total for n in des_lots)
+
+            for z in entrees:
+                n = z["lot"]
+                egal("ma part : roulement appelé", z["centimes"], part_du_roulement([n]), ou)
+                regle = [a for lot, a in eteint if lot == n and a["dette"] == "roulement_d_entree"]
+                reste = z["centimes"] - sum(a["centimes"] for a in regle)
+                egal("ma part : reste du roulement", z["reste_centimes"], reste, ou)
+            if "roulement_rendu_centimes" in x:
+                rendu = part_du_roulement(x["lots"])
+                egal("ma part : roulement rendu", x["roulement_rendu_centimes"], rendu, ou)
+
+            # C8 : un lot acheté ensuite part de zéro, le jour de l'acte. Les autres, de la reprise.
+            achetes = {z["lot"] for z in entrees}
+            anciens = [numeros_des_lots[n] for n in x["lots"] if n not in achetes]
+            depart = sum(departs[i] for i in anciens)
+            jour = reprise["date"] if anciens else min(z["le"] for z in entrees)
+            pieces = reprise["pieces"] if anciens else []
+            egal("ma part : départ", x["depart_centimes"], depart, ou)
+            egal("ma part : jour du départ", x["depart_le"], jour, ou)
+            egal("ma part : pièces du départ", x["depart_pieces"], pieces, ou)
+
+            if "regularisation_centimes" in x:
+                # C19 : mes appels hors réserve, moins ma part des charges payées par le roulement.
+                # La réserve d'un appel renvoyé est déjà dans celle de l'appel d'origine.
+                reserve = sum(z["dont_reserve_centimes"] for z in x["appels"] if "remplace" not in z)
+                charges = sum(p["centimes"] for p in x["parts"] if p["fonds"] == "roulement")
+                ecart = sum(du.values()) - reserve - charges
+                egal("ma part : écart de clôture", x["regularisation_centimes"], ecart, ou)
+                # L'exemple des comptes montre l'exercice ouvert : ce solde n'y est pas encore.
+                continue
             # C8 : le solde du vendeur est tenu à part de celui du nouveau titulaire.
             soldes = [
                 s["centimes"]
                 for s in exemple("GET /exercices/{exercice}", "200")["soldes"]
-                if s["lot"] == lot and ("ancien_titulaire" in s) == ("arrete_le" in x)
+                if s["lot"] == numeros_des_lots[x["lots"][0]]
+                and ("ancien_titulaire" in s) == ("arrete_le" in x)
             ]
             egal("ma part : solde du lot", [x["solde_centimes"]], soldes, ou)
 
@@ -613,17 +679,18 @@ def verifier_exemples(api, modele):
         regles = regles_du_modele(modele)
         for route, op in ops.items():
             for code, reponse in op["responses"].items():
-                x = reponse.get("content", {}).get("application/json", {}).get("example")
-                if not isinstance(x, dict):
-                    continue
-                # Le second facteur protège un compte : aucune règle du modèle n'en parle.
-                if code == "403" and op["operationId"] != "post_moi_second_facteur":
-                    if x.get("regle") not in regles:
-                        ecarts.append(f"{route} [403] : règle {x.get('regle')} inconnue")
-                if x.get("code") == "champ_invalide":
-                    corps = next(iter(op["requestBody"]["content"].values()))["schema"]
-                    if not a_le_champ(api, corps, x["champ"].split(".")):
-                        ecarts.append(f"{route} [{code}] : champ {x['champ']} absent de la demande")
+                for x in valeurs(reponse.get("content", {}).get("application/json", {})):
+                    if not isinstance(x, dict):
+                        continue
+                    # Le second facteur protège un compte : aucune règle du modèle n'en parle.
+                    if code == "403" and op["operationId"] != "post_moi_second_facteur":
+                        if x.get("regle") not in regles:
+                            ecarts.append(f"{route} [403] : règle {x.get('regle')} inconnue")
+                    if x.get("code") == "champ_invalide":
+                        corps = next(iter(op["requestBody"]["content"].values()))["schema"]
+                        champ = x["champ"]
+                        if not a_le_champ(api, corps, champ.split(".")):
+                            ecarts.append(f"{route} [{code}] : champ {champ} absent de la demande")
 
     def numeros():
         texte = json.dumps(api, ensure_ascii=False)

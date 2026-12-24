@@ -9319,73 +9319,389 @@
                 "schema": {
                   "$ref": "#/components/schemas/MaPart"
                 },
-                "example": {
-                  "lots": [
-                    "A2"
-                  ],
-                  "depart_centimes": -2500,
-                  "depart_le": "2027-01-01",
-                  "depart_pieces": [
-                    "0193f0a1-7c00-7000-8000-000000000083"
-                  ],
-                  "solde_centimes": -2500,
-                  "appels": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000019",
-                      "periode_debut": "2027-04-01",
-                      "periode_fin": "2027-06-30",
-                      "lot": "A2",
-                      "centimes": 50400,
-                      "dont_reserve_centimes": 2400,
-                      "echeance": "2027-04-15",
-                      "etat": "partiel",
-                      "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
-                      "iban": "BE71096123456769",
-                      "communication": "+++000/0000/01919+++",
-                      "reste_centimes": 2500,
-                      "reste_reserve_centimes": 2400,
-                      "compte_inscrit_le": "2027-01-05",
-                      "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
-                    }
-                  ],
-                  "paiements": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000042",
-                      "date": "2027-04-12",
-                      "fonds": "roulement",
-                      "moyen": "virement",
-                      "centimes": 50400,
-                      "libelle": "Appel d'avril à juin 2027, lot A2",
-                      "nature": "paiement_d_un_lot",
-                      "lot": "A2",
-                      "appel": "0193f0a1-7c00-7000-8000-000000000019",
-                      "affectations": [
+                "examples": {
+                  "deuxieme_trimestre": {
+                    "summary": "Nadia, le 12 avril 2027",
+                    "value": {
+                      "lots": [
+                        "A2"
+                      ],
+                      "depart_centimes": -2500,
+                      "depart_le": "2027-01-01",
+                      "depart_pieces": [
+                        "0193f0a1-7c00-7000-8000-000000000083"
+                      ],
+                      "solde_centimes": -2500,
+                      "appels": [
                         {
-                          "dette": "solde_de_depart",
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000019",
+                          "periode_debut": "2027-04-01",
+                          "periode_fin": "2027-06-30",
+                          "lot": "A2",
+                          "centimes": 50400,
+                          "dont_reserve_centimes": 2400,
+                          "echeance": "2027-04-15",
+                          "etat": "partiel",
+                          "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0000/01919+++",
+                          "reste_centimes": 2500,
+                          "reste_reserve_centimes": 2400,
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
+                        }
+                      ],
+                      "paiements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000042",
+                          "date": "2027-04-12",
                           "fonds": "roulement",
-                          "centimes": 2500
-                        },
-                        {
-                          "dette": "appel",
+                          "moyen": "virement",
+                          "centimes": 50400,
+                          "libelle": "Appel d'avril à juin 2027, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
                           "appel": "0193f0a1-7c00-7000-8000-000000000019",
-                          "fonds": "roulement",
-                          "centimes": 47900
+                          "affectations": [
+                            {
+                              "dette": "solde_de_depart",
+                              "fonds": "roulement",
+                              "centimes": 2500
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000000019",
+                              "fonds": "roulement",
+                              "centimes": 47900
+                            }
+                          ]
+                        }
+                      ],
+                      "parts": [
+                        {
+                          "lot": "A2",
+                          "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                          "libelle": "Facture de nettoyage",
+                          "cle": "quotites",
+                          "centimes": 1600,
+                          "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
+                          "piece": "0193f0a1-7c00-7000-8000-000000000058",
+                          "fonds": "roulement"
                         }
                       ]
                     }
-                  ],
-                  "parts": [
-                    {
-                      "lot": "A2",
-                      "charge": "0193f0a1-7c00-7000-8000-000000000018",
-                      "libelle": "Facture de nettoyage",
-                      "cle": "quotites",
-                      "centimes": 1600,
-                      "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
-                      "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                      "fonds": "roulement"
+                  },
+                  "vendeur_apres_cloture": {
+                    "summary": "Nadia a vendu A2 : son décompte après la clôture",
+                    "description": "Solde : -25,00 - 1 008,00 + 553,00 + 480,00 + 164,38 = 164,38 €. Exemple à part, avec l'année entière : 11 000,00 € de charges (FR-035, FR-043).",
+                    "value": {
+                      "lots": [
+                        "A2"
+                      ],
+                      "depart_centimes": -2500,
+                      "depart_le": "2027-01-01",
+                      "depart_pieces": [
+                        "0193f0a1-7c00-7000-8000-000000000083"
+                      ],
+                      "solde_centimes": 16438,
+                      "regularisation_centimes": 16438,
+                      "arrete_le": "2027-06-15",
+                      "roulement_rendu_centimes": 48000,
+                      "appels": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000b1",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-03-31",
+                          "lot": "A2",
+                          "centimes": 50400,
+                          "dont_reserve_centimes": 2400,
+                          "echeance": "2027-01-15",
+                          "etat": "solde",
+                          "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0000/03131+++",
+                          "reste_centimes": 0,
+                          "reste_reserve_centimes": 0,
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000b2",
+                          "periode_debut": "2027-04-01",
+                          "periode_fin": "2027-06-30",
+                          "lot": "A2",
+                          "centimes": 50400,
+                          "dont_reserve_centimes": 2400,
+                          "echeance": "2027-04-15",
+                          "etat": "solde",
+                          "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0000/03232+++",
+                          "reste_centimes": 0,
+                          "reste_reserve_centimes": 0,
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
+                        }
+                      ],
+                      "paiements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000b7",
+                          "date": "2027-01-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 50400,
+                          "libelle": "Appel de janvier à mars 2027, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-0000000000b1",
+                          "affectations": [
+                            {
+                              "dette": "solde_de_depart",
+                              "fonds": "roulement",
+                              "centimes": 2500
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000b1",
+                              "fonds": "roulement",
+                              "centimes": 47900
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000b8",
+                          "date": "2027-04-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 50400,
+                          "libelle": "Appel d'avril à juin 2027, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-0000000000b2",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000b1",
+                              "fonds": "roulement",
+                              "centimes": 100
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000b1",
+                              "fonds": "reserve",
+                              "centimes": 2400
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000b2",
+                              "fonds": "roulement",
+                              "centimes": 47900
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000b9",
+                          "date": "2027-05-10",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 2500,
+                          "libelle": "Solde de l'appel d'avril à juin 2027, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-0000000000b2",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000b2",
+                              "fonds": "roulement",
+                              "centimes": 100
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000b2",
+                              "fonds": "reserve",
+                              "centimes": 2400
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000ba",
+                          "date": "2027-06-30",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": -48000,
+                          "libelle": "Remboursement du roulement, lot A2",
+                          "nature": "remboursement_d_un_avoir",
+                          "lot": "A2",
+                          "piece": "0193f0a1-7c00-7000-8000-0000000000be",
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002",
+                          "affectations": [
+                            {
+                              "dette": "avance",
+                              "fonds": "roulement",
+                              "centimes": -48000
+                            }
+                          ]
+                        }
+                      ],
+                      "parts": [
+                        {
+                          "lot": "A2",
+                          "charge": "0193f0a1-7c00-7000-8000-0000000000b5",
+                          "libelle": "Charges de l'année 2027, réunies pour l'exemple",
+                          "cle": "quotites",
+                          "centimes": 79562,
+                          "calcul": "11 000,00 € × 160 / 1 000 = 1 760,00 €. 165 jours sur 365, soit 795,62 €",
+                          "piece": "0193f0a1-7c00-7000-8000-0000000000b6",
+                          "fonds": "roulement"
+                        }
+                      ]
                     }
-                  ]
+                  },
+                  "acheteur_apres_cloture": {
+                    "summary": "Ida a acheté A2 : son décompte après la clôture",
+                    "description": "Solde : 0,00 - 1 008,00 + 1 488,00 - 480,00 - 4,38 = -4,38 €. Exemple à part, avec l'année entière : 11 000,00 € de charges (FR-035, FR-043).",
+                    "value": {
+                      "lots": [
+                        "A2"
+                      ],
+                      "depart_centimes": 0,
+                      "depart_le": "2027-06-15",
+                      "depart_pieces": [],
+                      "solde_centimes": -438,
+                      "regularisation_centimes": -438,
+                      "appels": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000b3",
+                          "periode_debut": "2027-07-01",
+                          "periode_fin": "2027-09-30",
+                          "lot": "A2",
+                          "centimes": 50400,
+                          "dont_reserve_centimes": 2400,
+                          "echeance": "2027-07-15",
+                          "etat": "solde",
+                          "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0000/03333+++",
+                          "reste_centimes": 0,
+                          "reste_reserve_centimes": 0,
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000b4",
+                          "periode_debut": "2027-10-01",
+                          "periode_fin": "2027-12-31",
+                          "lot": "A2",
+                          "centimes": 50400,
+                          "dont_reserve_centimes": 2400,
+                          "echeance": "2027-10-15",
+                          "etat": "solde",
+                          "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0000/03434+++",
+                          "reste_centimes": 0,
+                          "reste_reserve_centimes": 0,
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
+                        }
+                      ],
+                      "paiements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000bb",
+                          "date": "2027-06-25",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 48000,
+                          "libelle": "Roulement à l'entrée, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "affectations": [
+                            {
+                              "dette": "roulement_d_entree",
+                              "fonds": "roulement",
+                              "centimes": 48000
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000bc",
+                          "date": "2027-07-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 50400,
+                          "libelle": "Appel de juillet à septembre 2027, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-0000000000b3",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000b3",
+                              "fonds": "roulement",
+                              "centimes": 48000
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000b3",
+                              "fonds": "reserve",
+                              "centimes": 2400
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000bd",
+                          "date": "2027-10-11",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 50400,
+                          "libelle": "Appel d'octobre à décembre 2027, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-0000000000b4",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000b4",
+                              "fonds": "roulement",
+                              "centimes": 48000
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000b4",
+                              "fonds": "reserve",
+                              "centimes": 2400
+                            }
+                          ]
+                        }
+                      ],
+                      "parts": [
+                        {
+                          "lot": "A2",
+                          "charge": "0193f0a1-7c00-7000-8000-0000000000b5",
+                          "libelle": "Charges de l'année 2027, réunies pour l'exemple",
+                          "cle": "quotites",
+                          "centimes": 96438,
+                          "calcul": "11 000,00 € × 160 / 1 000 = 1 760,00 €. 200 jours sur 365, soit 964,38 €",
+                          "piece": "0193f0a1-7c00-7000-8000-0000000000b6",
+                          "fonds": "roulement"
+                        }
+                      ],
+                      "entrees": [
+                        {
+                          "lot": "A2",
+                          "le": "2027-06-15",
+                          "centimes": 48000,
+                          "reste_centimes": 0,
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0000/02929+++",
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
