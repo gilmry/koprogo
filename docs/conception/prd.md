@@ -1169,6 +1169,24 @@ lots.
     de roulement, son solde est de 1 280,00 €, et celui d'Ida de -1 280,00 €.
   - Vendeur et acheteur peuvent convenir d'autre chose. Le dossier le note, les comptes de l'ACP ne
     changent pas : ils le règlent entre eux. (Décidé par délégation du PO, à confirmer par un juriste)
+  - Vendeur et acheteur peuvent refaire leur calcul. Dans sa part, chacun lit les dates retenues,
+    compromis, acte et jouissance, et, pour chaque assemblée tenue entre le compromis et l'acte, son
+    jour et la procuration retenue. Les deux lisent la même chose. Aucun ne lit ce que l'autre doit ou
+    a payé. (Décidé par délégation du PO, à relire par le PO)
+  - Au constat, KoproGo compare la procuration déclarée par Bruno à celles inscrites pour cette
+    assemblée, avec une procuration notariée encore valable. Un écart, dans un sens ou dans l'autre,
+    est signalé et ne bloque rien : le constat est inscrit et le calcul suit la déclaration.
+  - Bruno voit l'assemblée en cause. Sofia voit seulement, avec la vente à confirmer, qu'une
+    procuration est à vérifier : ni l'assemblée, ni la procuration, ni le dossier. Elle demande à
+    Bruno, et peut confirmer. Personne d'autre ne voit ce signalement. (Décidé par délégation du PO, à
+    relire par le PO)
+
+    | Assemblée du 20 mai : Bruno déclare | Inscrit à la séance | Signalement | Les 800,00 € de travaux |
+    |---|---|---|---|
+    | Ida avait procuration | procuration de Nadia à Ida | aucun | à Ida |
+    | Ida avait procuration | aucune | oui | à Ida |
+    | Ida n'avait pas procuration | procuration de Nadia à Ida | oui | à Nadia |
+    | Ida n'avait pas procuration | aucune | aucun | à Nadia |
   - Bruno constate l'acte avec sa pièce. Sofia lit cet acte, et lui seul, puis confirme le
     nouveau titulaire. Elle ne voit ni les six informations, ni les relevés.
   - La pièce peut être l'avis du notaire, ou l'acte avec le prix masqué. L'écran le conseille à
@@ -1243,14 +1261,20 @@ lots.
     le jour même, ils sont à l'héritier ; accord contraire noté, aucun montant ne change ; lien
     demandé pour trente jours, accepté, puis trente et un, refusé ; Nadia paie une dette après
     l'acte, son solde bouge, celui d'Ida non ; clôture après la vente, Nadia a 164,38 € et Ida doit
-    4,38 € ; Ida avait déjà un lot, son départ reste celui de ce lot à la reprise.
+    4,38 € ; Ida avait déjà un lot, son départ reste celui de ce lot à la reprise ; les quatre
+    lignes du tableau des procurations, chacune avec son signalement ; procuration inscrite à « Ida
+    Exemples », le nom diffère, l'écart est signalé et l'acte est constaté ; donation sans
+    compromis, ni date de compromis ni procuration dans le décompte ; acte confirmé malgré un écart,
+    les montants suivent la déclaration.
   - `@security` : le lien donne ce dossier seul, expire, se révoque, et chaque ouverture est
-    inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre pièce, et plus rien
-    une fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces, ni les comptes,
-    ni ce que doit ou paie l'acheteur, même pour un appel passé de l'une à l'autre, et Ida ne lit ni
-    les paiements, ni l'écart de Nadia ; le jeton du lien ne se retrouve dans aucun journal ;
-    l'adresse et le courriel d'Ida, envoyés par Bruno, ne reviennent que chez Sofia, jusqu'à sa
-    confirmation, et jamais dans le dossier de vente.
+    inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre pièce, et plus rien une
+    fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces, ni les comptes, ni ce que
+    doit ou paie l'acheteur, même pour un appel passé de l'une à l'autre, et Ida ne lit ni les
+    paiements, ni l'écart de Nadia ; le jeton du lien ne se retrouve dans aucun journal ; l'adresse
+    et le courriel d'Ida, envoyés par Bruno, ne reviennent que chez Sofia, jusqu'à sa confirmation,
+    et jamais dans le dossier de vente ; Nadia et Ida lisent les mêmes dates et la même procuration,
+    sans aucun montant de l'autre ; le signalement ne se lit que chez Bruno et Sofia, pas chez
+    Nadia, Paul ni le commissaire, et il n'ouvre à Sofia ni la séance, ni le dossier.
 
 #### FR-044 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,

@@ -3139,7 +3139,8 @@
                                 "courriel": "ida@exemple.invalid"
                               }
                             ],
-                            "piece": "0193f0a1-7c00-7000-8000-000000000056"
+                            "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                            "procuration_a_verifier": false
                           }
                         },
                         {
@@ -3202,7 +3203,8 @@
                                 "denominateur": 1
                               }
                             ],
-                            "piece": "0193f0a1-7c00-7000-8000-000000000056"
+                            "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                            "procuration_a_verifier": false
                           }
                         },
                         {
@@ -3315,7 +3317,7 @@
             "$ref": "#/components/parameters/Limite"
           }
         ],
-        "description": "Une vente en cours montre le nom et le droit de chaque acquéreur. Son adresse et son courriel, dans « a_inscrire », ne vont qu'à l'administratrice, jusqu'à sa confirmation (S1)."
+        "description": "Une vente en cours montre le nom et le droit de chaque acquéreur. Son adresse et son courriel, dans « a_inscrire », ne vont qu'à l'administratrice, jusqu'à sa confirmation (S1). « procuration_a_verifier » ne va qu'au syndic et à l'administratrice."
       }
     },
     "/api/v1/acps/{acp}/lots/{lot}/detentions": {
@@ -9702,7 +9704,7 @@
           "Comptes"
         ],
         "summary": "Comprendre ce que je dois",
-        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte pour les charges, avec ses propres paiements et remboursements reçus ensuite. Les pièces citées ne s'ouvrent plus (C8). L'acheteur y voit le roulement appelé à l'entrée.",
+        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte pour les charges, avec ses propres paiements et remboursements reçus ensuite. Les pièces citées ne s'ouvrent plus (C8). L'acheteur y voit le roulement appelé à l'entrée. Après une vente, vendeur et acheteur lisent chacun les dates et les procurations retenues pour leur calcul, jamais ce que l'autre doit ou a payé (C8, C13).",
         "x-exigences": [
           "FR-016",
           "FR-031",
@@ -9822,6 +9824,7 @@
                           "lot": "A2",
                           "le": "2027-06-15",
                           "jouissance_le": "2027-06-15",
+                          "compromis_le": "2027-04-10",
                           "centimes": 48000,
                           "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
                         }
@@ -10136,6 +10139,7 @@
                           "lot": "A2",
                           "le": "2027-06-15",
                           "jouissance_le": "2027-06-15",
+                          "compromis_le": "2027-04-10",
                           "centimes": 48000,
                           "reste_centimes": 0,
                           "iban": "BE71096123456769",
@@ -10177,6 +10181,7 @@
                           "lot": "A2",
                           "le": "2028-02-15",
                           "jouissance_le": "2028-02-15",
+                          "compromis_le": "2027-12-10",
                           "centimes": 48000,
                           "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
                         }
@@ -10269,6 +10274,7 @@
                           "lot": "A2",
                           "le": "2028-02-15",
                           "jouissance_le": "2028-02-15",
+                          "compromis_le": "2027-12-10",
                           "centimes": 48000,
                           "reste_centimes": 48000,
                           "iban": "BE71096123456769",
@@ -10311,6 +10317,7 @@
                           "lot": "A2",
                           "le": "2027-06-15",
                           "jouissance_le": "2027-06-15",
+                          "compromis_le": "2027-04-10",
                           "centimes": 48000,
                           "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
                         }
@@ -10398,6 +10405,13 @@
                           "lot": "A2",
                           "le": "2027-06-15",
                           "jouissance_le": "2027-06-15",
+                          "compromis_le": "2027-04-10",
+                          "procurations": [
+                            {
+                              "tenue_le": "2027-05-20",
+                              "acheteur_avait_procuration": true
+                            }
+                          ],
                           "centimes": 48000,
                           "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
                         }
@@ -10494,6 +10508,13 @@
                           "lot": "A2",
                           "le": "2027-06-15",
                           "jouissance_le": "2027-06-15",
+                          "compromis_le": "2027-04-10",
+                          "procurations": [
+                            {
+                              "tenue_le": "2027-05-20",
+                              "acheteur_avait_procuration": true
+                            }
+                          ],
                           "centimes": 48000,
                           "reste_centimes": 48000,
                           "iban": "BE71096123456769",
@@ -13695,6 +13716,29 @@
                       "reserve_inchangee": true,
                       "calcul": "Roulement : 3 000,00 € × 160 / 1 000 = 480,00 €. Nettoyage de janvier : 16,00 € au sortant. Assurance 2027, 1 200,00 € × 160 / 1 000 = 192,00 € : 165 jours sur 365 au sortant, soit 86,79 €, et 105,21 € à l'entrant. Appel de juillet à septembre envoyé à Nadia le 20 juin, après l'acte : 504,00 € passent à Ida."
                     }
+                  },
+                  "procuration_a_verifier": {
+                    "summary": "Autre cas : Bruno dit qu'Ida n'avait pas procuration, une procuration est inscrite",
+                    "description": "Le constat est inscrit et suit la déclaration de Bruno. Il vérifie la procuration avec la séance.",
+                    "value": {
+                      "acte_le": "2027-06-15",
+                      "jouissance_le": "2027-06-15",
+                      "appels_passes_centimes": 0,
+                      "etat": "acte_constate",
+                      "roulement_rembourse_centimes": 48000,
+                      "roulement_appele_centimes": 48000,
+                      "charges_sortant_centimes": 10279,
+                      "charges_entrant_centimes": 10521,
+                      "reserve_inchangee": true,
+                      "calcul": "Roulement : 3 000,00 € × 160 / 1 000 = 480,00 €. Nettoyage de janvier : 16,00 € au sortant. Assurance 2027, 1 200,00 € × 160 / 1 000 = 192,00 € : 165 jours sur 365 au sortant, soit 86,79 €, et 105,21 € à l'entrant. Assemblée du 20 mai, déclarée sans procuration : ses travaux restent à Nadia.",
+                      "procurations_a_verifier": [
+                        {
+                          "assemblee": "0193f0a1-7c00-7000-8000-0000000000c6",
+                          "tenue_le": "2027-05-20",
+                          "acheteur_avait_procuration": false
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -13901,12 +13945,40 @@
                     ],
                     "piece": "0193f0a1-7c00-7000-8000-000000000056"
                   }
+                },
+                "procuration_a_verifier": {
+                  "summary": "Autre cas : Bruno dit qu'Ida n'avait pas procuration, une procuration est inscrite",
+                  "value": {
+                    "acte_le": "2027-06-15",
+                    "compromis_le": "2027-04-10",
+                    "jouissance_le": "2027-06-15",
+                    "acquereurs": [
+                      {
+                        "identite": {
+                          "nature": "humain",
+                          "nom": "Ida Exemple",
+                          "adresse": "Rue Neuve 3, 1000 Bruxelles",
+                          "courriel": "ida@exemple.invalid"
+                        },
+                        "droit": "propriete",
+                        "numerateur": 1,
+                        "denominateur": 1
+                      }
+                    ],
+                    "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                    "assemblees_avant_acte": [
+                      {
+                        "assemblee": "0193f0a1-7c00-7000-8000-0000000000c6",
+                        "acheteur_avait_procuration": false
+                      }
+                    ]
+                  }
                 }
               }
             }
           }
         },
-        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis, s'il y en a un, et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). Vendre entre la fin d'un exercice et sa clôture est permis (C20)."
+        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis, s'il y en a un, et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). La procuration déclarée est comparée à celles inscrites pour cette assemblée : un écart est signalé, sans rien bloquer. Vendre entre la fin d'un exercice et sa clôture est permis (C20)."
       }
     },
     "/api/v1/liens/{jeton}": {
@@ -19977,6 +20049,13 @@
             "example": "acte_constate",
             "description": "Le titulaire et les montants changent quand l'administratrice confirme (C8)."
           },
+          "procurations_a_verifier": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProcurationAVerifier"
+            },
+            "description": "Les assemblées où la procuration déclarée ne correspond pas à celles inscrites, procuration notariée encore valable comprise. Un nom écrit autrement peut suffire. C'est un signalement : le constat est inscrit, et aucun montant ne change. Absent s'il n'y a pas d'écart (C13)."
+          },
           "calcul": {
             "type": "string",
             "example": "Voir l'exemple.",
@@ -20964,6 +21043,11 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000056",
             "description": "L'acte de vente. De cette vente, l'administratrice ne lit que lui, jusqu'à sa confirmation (S1)."
+          },
+          "procuration_a_verifier": {
+            "type": "boolean",
+            "example": false,
+            "description": "Vrai si, au constat, une procuration déclarée ne correspond pas à celles inscrites. Montré au syndic et à l'administratrice seuls, une fois l'acte constaté, et absent pour tout autre lecteur. Il ne bloque pas la confirmation. L'administratrice ne lit ni l'assemblée, ni la procuration : elle demande au syndic (S1, C13)."
           }
         }
       },
@@ -21945,7 +22029,7 @@
       "Entree": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Le roulement appelé à l'acheteur d'un lot (C8). C'est sa dette la plus ancienne pour ce lot.",
+        "description": "Le roulement appelé à l'acheteur d'un lot (C8). C'est sa dette la plus ancienne pour ce lot. Lu par le seul acheteur.",
         "required": [
           "lot",
           "le",
@@ -21974,6 +22058,19 @@
             "format": "date",
             "example": "2027-06-15",
             "description": "Le premier jour où je jouis des parties communes : ma part des charges ordinaires commence ce jour-là (C13)."
+          },
+          "compromis_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-04-10",
+            "description": "Le jour du compromis, retenu pour ce calcul. Absent s'il n'y en a pas (C13)."
+          },
+          "procurations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProcurationRetenue"
+            },
+            "description": "Une ligne par assemblée tenue entre le compromis et l'acte, avec la procuration retenue pour ce calcul. Vendeur et acheteur lisent la même chose. Absent s'il n'y en a pas, ou sans compromis (C13)."
           },
           "centimes": {
             "type": "integer",
@@ -22043,6 +22140,19 @@
             "example": "2027-06-15",
             "description": "Le premier jour où l'acheteur jouit des parties communes. Ma part des charges ordinaires s'arrête la veille (C13)."
           },
+          "compromis_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-04-10",
+            "description": "Le jour du compromis, retenu pour ce calcul. Absent s'il n'y en a pas (C13)."
+          },
+          "procurations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProcurationRetenue"
+            },
+            "description": "Une ligne par assemblée tenue entre le compromis et l'acte, avec la procuration retenue pour ce calcul. Vendeur et acheteur lisent la même chose. Absent s'il n'y en a pas, ou sans compromis (C13)."
+          },
           "centimes": {
             "type": "integer",
             "format": "int64",
@@ -22106,6 +22216,56 @@
             "type": "string",
             "example": "1 920,00 € appelés - 1 760,00 € de charges = 160,00 €",
             "description": "Comment ce montant est obtenu."
+          }
+        }
+      },
+      "ProcurationRetenue": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Ce que le calcul d'une vente retient d'une assemblée tenue entre le compromis et l'acte. Lu par le vendeur et par l'acheteur, chacun dans son décompte. Aucun montant.",
+        "required": [
+          "tenue_le",
+          "acheteur_avait_procuration"
+        ],
+        "properties": {
+          "tenue_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-05-20",
+            "description": "Le jour de l'assemblée."
+          },
+          "acheteur_avait_procuration": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si l'acheteur avait procuration du vendeur. Les frais extraordinaires décidés ce jour-là sont alors à l'acheteur, sinon au vendeur (C13)."
+          }
+        }
+      },
+      "ProcurationAVerifier": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Un écart entre le constat et les procurations inscrites pour cette assemblée (C13). Lu par le seul syndic.",
+        "required": [
+          "assemblee",
+          "tenue_le",
+          "acheteur_avait_procuration"
+        ],
+        "properties": {
+          "assemblee": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000c6"
+          },
+          "tenue_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-05-20",
+            "description": "Le jour de l'assemblée."
+          },
+          "acheteur_avait_procuration": {
+            "type": "boolean",
+            "example": false,
+            "description": "Ce que le constat déclare. Les procurations inscrites pour cette assemblée disent le contraire."
           }
         }
       }
