@@ -265,7 +265,7 @@ async fn happy_la_creation_en_masse_relance_ce_qui_ne_l_a_pas_ete() {
     let (etat, _container, org_id) = common::setup_test_db().await;
     let dossier = dossier(&etat, org_id, 35).await;
     let retard = format!("/expenses/{}/mark-overdue", dossier.depense);
-    let (statut, corps) = dossier.appeler(&etat, Method::PUT, &retard, None).await;
+    let (statut, corps) = dossier.appeler(&etat, Method::POST, &retard, None).await;
     assert_eq!(statut, 200, "{corps}");
 
     let oubliees = "/payment-reminders/overdue-without-reminders";
