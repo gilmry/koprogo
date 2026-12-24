@@ -3,245 +3,272 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * Cliquet : le frontend n'invente pas de routes que le serveur ne sert pas.
+ * Cliquet : le frontend n'invente pas de routes que le serveur ne sert pas
+ * (#779, #938).
  *
- * ── Ce qui a été trouvé ────────────────────────────────────────────────────
+ * Un appel vers une route absente rend 404. Le composant affiche « aucune
+ * donnée » ou reste en chargement, et aucun test ne distingue une liste vide
+ * d'une route inexistante. Ces 404 en rafale ont aussi fait bannir des testeurs
+ * par CrowdSec (#766).
  *
- * Recette du 2026-09-04, finding R4-3 : « sept modules communautaires sur huit
- * n'ont pas de backend ». J'ai d'abord confirmé ce diagnostic, et **il était
- * faux** : les six modules sont complets côté serveur, avec 111 points d'entrée
- * tous enregistrés. J'avais sondé des chemins portés par l'ACP quand le serveur
- * les sert par l'immeuble (#768, fermée avec la correction du diagnostic).
+ * ── Ce qui est comparé ─────────────────────────────────────────────────────
  *
- * Le vrai défaut est un **désaccord de chemin**, et il subsiste : au relevé du
- * 2026-09-06, trente-quatre appels du frontend ne correspondent à aucune route
- * servie. Deux abstractions inventées par le frontend en font l'essentiel :
+ * Chaque `api.get|post|put|patch|delete|download(…)` et chaque `apiEndpoint(…)` de
+ * `src/`, composants et pages compris, contre les attributs de route du
+ * serveur : le chemin, puis le verbe. Une URL rangée dans une variable est
+ * suivie jusqu'à ses affectations dans le même fichier.
  *
- *     /bookable-resources/…     le serveur sert /resource-bookings
- *     /loans/…                  le serveur sert /shared-objects/{id}/borrow
+ * ── Ce qui ne l'est pas ────────────────────────────────────────────────────
  *
- * ── Pourquoi rien ne le voyait ─────────────────────────────────────────────
+ * Une URL reçue en paramètre ou calculée ailleurs. Ces appels sont comptés à
+ * part (`ILLISIBLES`) : le relevé reste une borne inférieure, d'au plus ce
+ * nombre. Les `fetch` sans `apiEndpoint` ne sont pas lus.
  *
- * Un appel vers une route absente rend `404`. Le composant affiche « aucune
- * donnée » ou reste en chargement, et **aucun test ne distingue une liste vide
- * d'une route inexistante**. C'est le motif dominant du produit sous une forme
- * de plus : une capacité écrite des deux côtés, et qui ne se rencontre jamais.
- *
- * Ces 404 en rafale sont aussi ce qui a fait bannir les testeurs par CrowdSec
- * (#766) : le défaut ne coûtait pas seulement une fonctionnalité, il rendait la
- * recette impossible.
- *
- * ── Ce que ce test fait ────────────────────────────────────────────────────
- *
- * Il compare les chemins appelés par `lib/api/*.ts` aux chemins déclarés par
- * les attributs de route du backend, et **borne l'écart**. Le nombre ne peut
- * que baisser.
- *
- * Il ne peut pas dire lequel des deux côtés a raison — c'est un arbitrage
- * produit, suivi en #779. Il peut refuser que l'écart grandisse.
- *
- * ── Ce que ce nombre N'EST PAS (#938) ──────────────────────────────────────
- *
- * **C'est une borne INFÉRIEURE, pas une mesure.** Deux angles morts connus,
- * tous deux mesurés le 2026-09-18 :
- *
- * 1. **Les composants appellent l'API en direct.** Ce test ne lit que
- *    `src/lib/api/*.ts`. Or **79 appels `api.get/post/put/patch/delete`
- *    vivent dans 39 fichiers `.svelte` / `.astro`**, et aucun n'est examiné.
- *    C'est là qu'était `OnboardingWizard.svelte:465`, qui appelle une route
- *    `/acps/{id}/modules/{m}/enable` que le serveur ne sert pas.
- *
- * 2. **Les gabarits à deux interpolations échappent au détecteur.** Il ne
- *    relève que `/acps/{x}/modules`, à une interpolation.
- *
- * Un chiffre qui sous-compte se lit comme un accord sur ce qu'il n'a pas vu.
- * D'où le second cliquet ci-dessous : il ne répare pas l'angle mort, il
- * **refuse qu'il grandisse**. Le réparer vraiment demande que les routes
- * manquantes existent d'abord — #585, puis #938.
+ * La garde ne dit pas lequel des deux côtés a tort. Elle n'a pas de liste
+ * d'exceptions, et n'en aura pas : on corrige l'appel ou la route.
  */
 
 /**
- * Appels du frontend sans route correspondante. **Ne doit que BAISSER.**
+ * Plafonds exacts : une correction les abaisse, dans le même commit.
  *
- * 46 au relevé du 2026-09-06, tous modules confondus. Réparation suivie en #779.
+ * L'ancien détecteur en voyait 44, sous un plafond de 46. Il ne lisait que
+ * `src/lib/api/`, s'arrêtait à la première accolade fermante, et ignorait le
+ * verbe.
  */
-const ORPHELINS_AU_2026_09_06 = 46;
+const CHEMINS_SANS_ROUTE = 50;
+const VERBES_SANS_ROUTE = 3;
+const ILLISIBLES = 1;
 
-const API_FRONT = join(process.cwd(), "src/lib/api");
+const SOURCES = join(process.cwd(), "src");
 const HANDLERS = join(
   process.cwd(),
   "../backend/src/infrastructure/web/handlers",
 );
 
-/** Les paramètres sont neutralisés : seule la forme du chemin compte. */
-const neutraliser = (chemin: string) =>
-  chemin
-    .replace(/\$\{[^}]+\}/g, "{x}")
-    .replace(/\{[^}]+\}/g, "{x}")
-    .split("?")[0];
+interface Appel {
+  /** `null` quand l'URL est connue mais pas le verbe. */
+  verbe: string | null;
+  /** `null` quand l'URL n'est pas lisible dans le fichier. */
+  chemin: string | null;
+  ligne: number;
+}
 
-function cheminsAppeles(): Set<string> {
-  const appels = new Set<string>();
-  for (const fichier of readdirSync(API_FRONT)) {
-    if (!fichier.endsWith(".ts") || fichier.includes(".test.")) continue;
-    const source = readFileSync(join(API_FRONT, fichier), "utf8");
-    for (const m of source.matchAll(/api\.\w+(?:<[^>]*>)?\(\s*`([^`]+)`/g)) {
-      appels.add(neutraliser(m[1]));
+/** Passe les blancs et les commentaires. */
+function sauter(source: string, i: number): number {
+  const blanc = /(?:\s|\/\/[^\n]*|\/\*[\s\S]*?\*\/)*/y;
+  blanc.lastIndex = i;
+  return i + (blanc.exec(source)?.[0].length ?? 0);
+}
+
+/** Lit la chaîne ouverte en `i`. Chaque `${…}`, imbriqué ou non, devient `{x}`. */
+function lireChaine(source: string, i: number): { texte: string; fin: number } {
+  const guillemet = source[i];
+  let texte = "";
+  let j = i + 1;
+  while (j < source.length && source[j] !== guillemet) {
+    if (guillemet === "`" && source.startsWith("${", j)) {
+      j = finDuBloc(source, j + 1, "{", "}");
+      texte += "{x}";
+    } else {
+      if (source[j] === "\\") j++;
+      texte += source[j++];
     }
-    for (const m of source.matchAll(/api\.\w+(?:<[^>]*>)?\(\s*"(\/[^"]+)"/g)) {
-      appels.add(neutraliser(m[1]));
+  }
+  return { texte, fin: j + 1 };
+}
+
+/** L'indice qui suit la fermeture du bloc ouvert en `i`. */
+function finDuBloc(
+  source: string,
+  i: number,
+  ouvre: string,
+  ferme: string,
+): number {
+  let profondeur = 0;
+  while (i < source.length) {
+    if ("`\"'".includes(source[i])) {
+      i = lireChaine(source, i).fin;
+      continue;
     }
+    if (source[i] === ouvre) profondeur++;
+    // `=>` dans un type ne ferme pas un `<`.
+    if (source[i] === ferme && source[i - 1] !== "=") profondeur--;
+    i++;
+    if (profondeur === 0) break;
+  }
+  return i;
+}
+
+/** La forme du chemin : sans requête, ni suffixe `${qs}` collé à un segment. */
+const forme = (chemin: string) =>
+  chemin
+    .replace(/\{[^}]*\}/g, "{x}")
+    .split("?")[0]
+    .replace(/([^/])\{x\}$/, "$1");
+
+/** Les chemins affectés à `nom` dans ce fichier. */
+function affectations(source: string, nom: string): string[] {
+  const chemins: string[] = [];
+  const motif = new RegExp(`\\b${nom}\\s*(?::\\s*string\\s*)?=(?![=>])`, "g");
+  for (const m of source.matchAll(motif)) {
+    let i = m.index + m[0].length;
+    while (i < source.length && source[i] !== ";") {
+      if (!"`\"'".includes(source[i])) {
+        i++;
+        continue;
+      }
+      const { texte, fin } = lireChaine(source, i);
+      if (texte.startsWith("/")) chemins.push(forme(texte));
+      i = fin;
+    }
+  }
+  return chemins;
+}
+
+function relever(source: string): Appel[] {
+  const appels: Appel[] = [];
+  const motif =
+    /\bapi\s*\.\s*(get|post|put|patch|delete|download)\b|\bapiEndpoint\b/g;
+  for (const m of source.matchAll(motif)) {
+    const debutDeLigne = source.lastIndexOf("\n", m.index) + 1;
+    if (/^\s*(?:\*|\/\/|\/\*)/.test(source.slice(debutDeLigne, m.index))) {
+      continue;
+    }
+    let i = sauter(source, m.index + m[0].length);
+    if (source[i] === "<") i = sauter(source, finDuBloc(source, i, "<", ">"));
+    if (source[i] !== "(") continue;
+    i = sauter(source, i + 1);
+
+    const verbe = m[1] === "download" ? "get" : (m[1] ?? null);
+    const ligne = source.slice(0, m.index).split("\n").length;
+    if ("`\"'".includes(source[i])) {
+      const { texte } = lireChaine(source, i);
+      const chemin = texte.startsWith("/") ? forme(texte) : null;
+      appels.push({ verbe, chemin, ligne });
+      continue;
+    }
+    // Le verbe d'une variable partagée entre deux fonctions est incertain.
+    const nom = /^\w+(?=\s*[,)])/.exec(source.slice(i))?.[0];
+    const chemins = nom ? affectations(source, nom) : [];
+    if (chemins.length === 0) appels.push({ verbe, chemin: null, ligne });
+    for (const chemin of chemins) appels.push({ verbe: null, chemin, ligne });
   }
   return appels;
 }
 
-function cheminsServis(): Set<string> {
-  const servis = new Set<string>();
-  for (const fichier of readdirSync(HANDLERS)) {
-    if (!fichier.endsWith(".rs")) continue;
-    const source = readFileSync(join(HANDLERS, fichier), "utf8");
-    for (const m of source.matchAll(
-      /#\[(?:get|post|put|patch|delete)\("([^"]+)"\)\]/g,
-    )) {
-      servis.add(neutraliser(m[1]));
+type Servies = Map<string, Set<string>>;
+
+function routesServies(source: string, servies: Servies = new Map()): Servies {
+  const motif = /#\[(get|post|put|patch|delete)\(\s*"([^"]+)"/g;
+  for (const [, verbe, chemin] of source.matchAll(motif)) {
+    const cle = forme(chemin);
+    servies.set(cle, (servies.get(cle) ?? new Set()).add(verbe));
+  }
+  return servies;
+}
+
+/** Les écarts, regroupés : un chemin appelé de trois endroits compte une fois. */
+function ecarts(appels: (Appel & { fichier: string })[], servies: Servies) {
+  const chemins = new Set<string>();
+  const verbes = new Set<string>();
+  const illisibles: string[] = [];
+  for (const { verbe, chemin, ligne, fichier } of appels) {
+    if (chemin === null) illisibles.push(`${fichier}:${ligne}`);
+    else if (!servies.has(chemin)) chemins.add(chemin);
+    else if (verbe && !servies.get(chemin)?.has(verbe)) {
+      verbes.add(`${verbe.toUpperCase()} ${chemin}`);
     }
   }
-  return servis;
-}
-
-describe("le frontend n'invente pas de routes (#779)", () => {
-  it("ne laisse pas grandir le nombre d'appels sans route servie", () => {
-    const appeles = cheminsAppeles();
-    const servis = cheminsServis();
-    const orphelins = [...appeles].filter((c) => !servis.has(c)).sort();
-
-    expect(
-      orphelins.length,
-      `${orphelins.length} appels du frontend ne correspondent à aucune route ` +
-        `servie, contre ${ORPHELINS_AU_2026_09_06} au 2026-09-06.\n\n` +
-        `Un appel vers une route absente rend 404. Le composant affiche ` +
-        `« aucune donnée » ou reste en chargement, et aucun test ne distingue ` +
-        `une liste vide d'une route inexistante. Ces 404 en rafale sont aussi ` +
-        `ce qui a fait bannir les testeurs par CrowdSec (#766).\n\n` +
-        `Soit le chemin du frontend est faux, soit la route manque au serveur. ` +
-        `Ce test ne peut pas trancher — c'est #779 — mais il refuse que ` +
-        `l'écart grandisse.\n\n` +
-        `⚠️ Ce nombre est une BORNE INFÉRIEURE : seuls les appels de ` +
-        `src/lib/api/*.ts sont examinés. Les appels directs depuis les ` +
-        `composants ne le sont pas (#938).\n\n` +
-        orphelins.join("\n"),
-    ).toBeLessThanOrEqual(ORPHELINS_AU_2026_09_06);
-  });
-
-  /// Sans ce contrôle, un recensement qui ne trouve plus rien rendrait le
-  /// cliquet silencieusement vert — le piège déjà posé dans les cinq autres.
-  it("reconnaît encore les deux côtés", () => {
-    expect(cheminsAppeles().size, "plus aucun appel reconnu").toBeGreaterThan(
-      200,
-    );
-    expect(cheminsServis().size, "plus aucune route reconnue").toBeGreaterThan(
-      400,
-    );
-  });
-});
-
-/**
- * Le second cliquet : l'angle mort ne grandit pas.
- *
- * Il ne répare rien — un appel depuis un composant reste invisible au
- * recensement ci-dessus. Mais il transforme un angle mort **inconnu** en
- * angle mort **mesuré**, et refuse qu'on en ajoute.
- *
- * Pourquoi c'est la bonne borne à poser aujourd'hui : relever le détecteur
- * pour qu'il lise les composants ferait bondir le premier cliquet sans
- * qu'une seule route manquante ait été écrite. #938 le dit — « relever le
- * détecteur sans traiter les routes manquantes ne ferait qu'agrandir le même
- * rouge ». Ce qu'on peut faire sans rien agrandir, c'est empêcher la dette
- * de croître pendant qu'on attend #585.
- *
- * La bonne façon d'appeler l'API depuis un composant est de passer par un
- * module de `src/lib/api/` : le chemin y devient visible à la garde, et
- * l'appel devient testable sans monter le composant.
- *
- * ── Ce cliquet a lui-même sous-compté, le jour de sa naissance ────────────
- *
- * Posé à **79** le matin du 2026-09-18, remesuré à **166** le soir : son
- * motif exigeait une parenthèse immédiatement après `api.get`, et ratait
- * donc tout appel typé — `api.get<{ data: User[] }>(…)`, c'est-à-dire la
- * moitié d'entre eux.
- *
- * Écart : **87 appels invisibles**, dans une garde écrite quelques heures
- * plus tôt pour dénoncer exactement ce défaut (#938). Un détecteur textuel
- * se trompe par défaut, jamais par excès, et un chiffre qui sous-compte se
- * lit comme un accord sur ce qu'il n'a pas vu.
- *
- * La leçon n'est pas « mieux écrire les motifs » : c'est qu'un cliquet doit
- * être **confronté à un comptage indépendant** avant d'être posé. Ici, le
- * comptage indépendant a tenu en trois lignes de Python et a divisé le
- * chiffre par deux.
- */
-const APPELS_DEPUIS_LES_COMPOSANTS_AU_2026_09_18 = 166;
-
-function appelsDirectsDepuisLesComposants(): string[] {
-  const racines = [
-    join(process.cwd(), "src/components"),
-    join(process.cwd(), "src/pages"),
-  ];
-  const trouves: string[] = [];
-
-  const parcourir = (dossier: string): void => {
-    for (const entree of readdirSync(dossier, { withFileTypes: true })) {
-      const chemin = join(dossier, entree.name);
-      if (entree.isDirectory()) {
-        parcourir(chemin);
-      } else if (/\.(svelte|astro)$/.test(entree.name)) {
-        const contenu = readFileSync(chemin, "utf8");
-        // Le paramètre de type est facultatif et peut contenir n'importe
-        // quoi SAUF des parenthèses : `api.get<{ data: Owner[]; pagination:
-        // any }>(...)` en est un cas réel.
-        //
-        // La première version exigeait une parenthèse immédiatement après
-        // `api.get`. Elle comptait 79 appels là où il y en a 166 — elle
-        // ratait tous les appels typés, c'est-à-dire la moitié. Voir plus
-        // bas ce que cet écart enseigne.
-        for (const m of contenu.matchAll(
-          /\bapi\.(get|post|put|patch|delete)\s*(?:<[^()]*?>)?\s*\(/g,
-        )) {
-          trouves.push(
-            `${chemin.replace(process.cwd() + "/", "")} — api.${m[1]}`,
-          );
-        }
-      }
-    }
+  return {
+    chemins: [...chemins].sort(),
+    verbes: [...verbes].sort(),
+    illisibles,
   };
-
-  for (const racine of racines) parcourir(racine);
-  return trouves;
 }
 
-describe("l'angle mort de la garde ne grandit pas (#938)", () => {
-  it("@edge le nombre d'appels API directs depuis les composants ne monte pas", () => {
-    const directs = appelsDirectsDepuisLesComposants();
+function duDepot() {
+  const appels = readdirSync(SOURCES, { recursive: true, encoding: "utf8" })
+    .filter((f) => /\.(ts|svelte|astro)$/.test(f))
+    .filter((f) => !/\.test\.|\.d\.ts$|__tests__/.test(f))
+    .flatMap((fichier) =>
+      relever(readFileSync(join(SOURCES, fichier), "utf8")).map((a) => ({
+        ...a,
+        fichier,
+      })),
+    );
+  const servies: Servies = new Map();
+  for (const f of readdirSync(HANDLERS).filter((f) => f.endsWith(".rs"))) {
+    routesServies(readFileSync(join(HANDLERS, f), "utf8"), servies);
+  }
+  return { appels, servies, ...ecarts(appels, servies) };
+}
 
+/** Juge un extrait contre deux routes. */
+const SERVEUR = `#[get("/acps/{id}")] #[put("/acps/{id}/modules/{module}/enable")]`;
+const juger = (source: string) =>
+  ecarts(
+    relever(source).map((a) => ({ ...a, fichier: "extrait" })),
+    routesServies(SERVEUR),
+  );
+
+describe("le frontend n'invente pas de routes (#779, #938)", () => {
+  const depot = duDepot();
+  const consigne =
+    "Corrigez l'appel ou écrivez la route. Si le nombre a baissé, abaissez " +
+    "le plafond dans le même commit.\n\n";
+
+  it("@happy le relevé du dépôt est égal à ses plafonds", () => {
+    expect(depot.chemins.length, consigne + depot.chemins.join("\n")).toBe(
+      CHEMINS_SANS_ROUTE,
+    );
+    expect(depot.verbes.length, consigne + depot.verbes.join("\n")).toBe(
+      VERBES_SANS_ROUTE,
+    );
     expect(
-      directs.length,
-      `${directs.length} appels à l'API vivent directement dans des ` +
-        `composants, contre ${APPELS_DEPUIS_LES_COMPOSANTS_AU_2026_09_18} ` +
-        `au 2026-09-18.\n\n` +
-        `Ces appels sont INVISIBLES au recensement de routes orphelines ` +
-        `ci-dessus, qui ne lit que src/lib/api/*.ts. En ajouter un revient ` +
-        `à ajouter une route potentiellement absente sans qu'aucune garde ` +
-        `ne puisse le voir — c'est ainsi que ` +
-        `OnboardingWizard.svelte:465 a pu appeler pendant des mois une ` +
-        `route que le serveur ne sert pas.\n\n` +
-        `Passez par un module de src/lib/api/ : le chemin y redevient ` +
-        `visible, et l'appel testable sans monter le composant.\n\n` +
-        directs.slice(0, 20).join("\n"),
-    ).toBeLessThanOrEqual(APPELS_DEPUIS_LES_COMPOSANTS_AU_2026_09_18);
+      depot.illisibles.length,
+      consigne + depot.illisibles.join("\n"),
+    ).toBe(ILLISIBLES);
   });
 
-  it("@edge le recensement lit encore des composants", () => {
-    // Un chemin qui change rendrait ce cliquet vert par vacuité.
-    expect(appelsDirectsDepuisLesComposants().length).toBeGreaterThan(50);
+  it("@happy les deux côtés sont encore lus", () => {
+    expect(depot.appels.length).toBeGreaterThan(500);
+    expect(depot.servies.size).toBeGreaterThan(400);
+  });
+
+  it("@negative une route absente à deux interpolations est relevée", () => {
+    const appel =
+      "api.put(`/acps/${encodeURIComponent(id)}/modules/${m}/disable`, {})";
+    expect(juger(appel).chemins).toEqual(["/acps/{x}/modules/{x}/disable"]);
+    expect(juger(appel.replace("disable", "enable")).chemins).toEqual([]);
+  });
+
+  it.each([
+    ["zéro", 'api.get("/a")', "/a"],
+    ["une", "api.get(`/a/${id}`)", "/a/{x}"],
+    ["trois", "api.get(`/a/${b}/${c}/d/${e}`)", "/a/{x}/{x}/d/{x}"],
+    ["une accolade dedans", "api.get(`/a/${f({ id })}/b`)", "/a/{x}/b"],
+    ["un gabarit dedans", "api.get(`/a/${v ? `x/${v}` : ''}/b`)", "/a/{x}/b"],
+    ["un suffixe de requête", "api.get(`/a${qs}`)", "/a"],
+    ["un type", "api\n .get<{ d: A[]; f: () => B }>(\n `/a/${id}`)", "/a/{x}"],
+    ["un commentaire", "api.get(\n // d'abord\n `/a/${id}`)", "/a/{x}"],
+    ["une variable", "const u = `/a/${id}`; api.get(u)", "/a/{x}"],
+    ["apiEndpoint", "fetch(apiEndpoint(`/a/${id}`))", "/a/{x}"],
+  ])("@edge l'écriture avec %s est lue", (_, source, attendu) => {
+    expect(relever(source).map((a) => a.chemin)).toEqual([attendu]);
+  });
+
+  it("@edge un appel cité en commentaire ne compte pas", () => {
+    expect(relever(" * api.get(`/a`)\n// api.get(`/b`)")).toEqual([]);
+  });
+
+  it("@security bon chemin, mauvais verbe : relevé", () => {
+    expect(juger("api.delete(`/acps/${id}`)").verbes).toEqual([
+      "DELETE /acps/{x}",
+    ]);
+  });
+
+  it("@security une URL illisible est comptée, jamais tue", () => {
+    expect(juger("api.get(props.url)").illisibles).toEqual(["extrait:1"]);
+    expect(juger("api.get(`${BASE}/a`)").illisibles).toEqual(["extrait:1"]);
   });
 });
