@@ -17,6 +17,7 @@ bash scripts/check-docs-root-orphans.sh
 bash scripts/recette-base-neuve.test.sh
 bash harness/hooks/hooks.test.sh
 bash scripts/campagne-nocturne.test.sh
+bash scripts/sauts-a-reveiller.test.sh
 bash scripts/alerte-ci.test.sh
 bash scripts/test-guardrail-hooks.sh
 bash scripts/test-hooks-garde-fous.sh

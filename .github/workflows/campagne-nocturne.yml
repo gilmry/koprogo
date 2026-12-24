@@ -31,3 +31,18 @@ jobs:
       - run: bash scripts/campagne-nocturne.sh
         env:
           GH_TOKEN: ${{ github.token }}
+
+  sauts:
+    name: Tests sautés à réveiller
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: feature/dev
+      - run: bash scripts/sauts-a-reveiller.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
