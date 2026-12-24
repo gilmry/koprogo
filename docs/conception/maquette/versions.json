@@ -1,0 +1,14 @@
+[
+ {
+  "dossier": "v1-apres-prd", "numero": 1, "date": "24 décembre 2026", "moment": "après le PRD, avant l'architecture",
+  "contrat": "9d5f08f3", "avant": "e2d86c16",
+  "dit": "Les règles et les écrans sont écrits. Rien n'est programmé.",
+  "peut_changer": [
+   "Les droits de chacun : l'architecture et la sécurité peuvent séparer des accès.",
+   "Les mots et l'ordre des écrans : cinq personnes vont les essayer.",
+   "Les règles : ni juriste ni comptable ne les ont encore relues.",
+   "Le contrat : la maquette a montré des champs qui manquent."
+  ],
+  "affiches": {"1": 51, "2": 104, "3": 14, "4": 73, "5": 44, "6": 13, "7": 60, "8": 40, "9": 106, "10": 79, "11": 21, "12": 60}
+ }
+]
