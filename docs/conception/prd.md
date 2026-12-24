@@ -1058,11 +1058,15 @@ lots.
   - Le conseil lit toutes les pièces de gestion ; le syndic en est avisé.
   - La traduction d'un document, demandée par un copropriétaire, se dépose à côté de
     l'original. (3.96)
+  - Une ACP garde 5 Go de pièces au plus, soit 5 000 000 000 octets. Au-delà, le dépôt est refusé, rien
+    n'en est gardé, et les pièces déjà là se lisent toujours. (Décidé par délégation du PO)
+    `[hypothèse à valider]`
 - **Tests** :
   - `@happy` : dépôt et lecture d'un devis.
   - `@negative` : type de fichier refusé ; 20 000 001 octets, refusé.
-  - `@edge` : même fichier déposé deux fois, deux pièces de même empreinte ;
-    20 Mo juste, soit 20 000 000 octets, accepté.
+  - `@edge` : même fichier déposé deux fois, deux pièces de même empreinte ; 20 Mo juste, soit
+    20 000 000 octets, accepté ; dépôt qui amène l'ACP à 5 000 000 000 octets juste, accepté, un octet
+    de plus, refusé ; deux dépôts en même temps, dont un seul tient, un accepté et l'autre refusé.
   - `@security` : fichier déguisé refusé ; lien direct vers une pièce privée refusé ;
     Karim, comptable externe, ouvre une facture et lit les soldes, mais pas un litige.
 
@@ -1470,7 +1474,8 @@ Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. 
   [matrice des rôles](matrice-des-roles.md) : absent, elle seule passe.
 - **Refus** : 401 non connecté, 403 titre insuffisant, 404 pour un objet absent **ou
   d'une autre ACP**, 409 pour un état qui a changé, 422 pour une règle non respectée,
-  avec son numéro et son article. Un 403 cite aussi sa règle. Un 404 ne dit jamais pourquoi.
+  avec son numéro et son article, 429 pour trop de demandes. Un 403 cite aussi sa règle. Un 404 ne
+  dit jamais pourquoi.
 - **Champ refusé** : `champ` donne son chemin dans l'envoi, jamais sa valeur.
 - **Droits** : `droits`, dans l'ACP, liste les opérations que le titre permet. Il aide à
   l'affichage et ne donne aucun accès : le serveur vérifie chaque appel.

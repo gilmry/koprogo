@@ -3,7 +3,7 @@
   "info": {
     "title": "KoproGo",
     "version": "0.1.0",
-    "description": "Contrat de la 0.1.0 : ACP de moins de vingt lots. Toutes les données sont fictives. Un objet absent et un objet d'une autre ACP donnent la même réponse 404. Tout champ inconnu est refusé. Tout ce qui s'envoie a une borne : textes, listes, nombres. Les réponses composées par le serveur n'en ont pas, sauf les pages, de cent éléments au plus.",
+    "description": "Contrat de la 0.1.0 : ACP de moins de vingt lots. Toutes les données sont fictives. Un objet absent et un objet d'une autre ACP donnent la même réponse 404. Tout champ inconnu est refusé. Tout ce qui s'envoie a une borne : textes, listes, nombres. Les réponses composées par le serveur n'en ont pas, sauf les pages, de cent éléments au plus ; leur taille est mesurée, 1 000 000 octets au plus avant compression, hors fichiers.",
     "license": {
       "name": "AGPL-3.0",
       "identifier": "AGPL-3.0-only"
@@ -270,6 +270,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         }
       }
@@ -368,17 +371,41 @@
             }
           },
           "429": {
-            "description": "Trop d'essais.",
+            "description": "Trop d'essais de code, ou trop de demandes en une minute.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "trop_d_essais",
-                  "message": "Trop d'essais.",
-                  "action": "Attendez quelques minutes."
+                "examples": {
+                  "essais": {
+                    "summary": "Trop de codes faux",
+                    "value": {
+                      "code": "trop_d_essais",
+                      "message": "Trop d'essais.",
+                      "action": "Attendez quelques minutes."
+                    }
+                  },
+                  "demandes": {
+                    "summary": "La personne a dépassé sa limite",
+                    "value": {
+                      "code": "trop_de_demandes",
+                      "message": "Vous avez envoyé trop de demandes en une minute.",
+                      "action": "Attendez une minute, puis recommencez."
+                    }
+                  }
                 }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Le nombre de secondes à attendre.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 60
+                },
+                "example": 30
               }
             }
           }
@@ -451,6 +478,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         }
       }
@@ -506,6 +536,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -582,6 +615,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         }
       }
@@ -659,6 +695,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "requestBody": {
@@ -734,6 +773,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "requestBody": {
@@ -851,6 +893,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "requestBody": {
@@ -955,6 +1000,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -1086,6 +1134,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -1203,6 +1254,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "requestBody": {
@@ -1283,6 +1337,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -1411,6 +1468,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -1563,6 +1623,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -1703,6 +1766,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -1863,6 +1929,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -2012,6 +2081,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -2152,6 +2224,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "requestBody": {
@@ -2247,6 +2322,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -2344,6 +2422,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -2472,6 +2553,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -2676,6 +2760,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -2851,6 +2938,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -3047,6 +3137,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -3284,6 +3377,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -3424,6 +3520,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -3580,6 +3679,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -3732,6 +3834,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -3945,6 +4050,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -4074,6 +4182,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -4323,6 +4434,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -4591,6 +4705,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -4914,6 +5031,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -5185,6 +5305,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -5325,6 +5448,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -5482,6 +5608,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -5641,6 +5770,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -5794,6 +5926,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -6027,6 +6162,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -6181,6 +6319,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -6361,6 +6502,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -6540,6 +6684,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -6702,6 +6849,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -6848,6 +6998,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -6991,6 +7144,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -7119,6 +7275,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -7261,6 +7420,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -7388,6 +7550,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -7623,6 +7788,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -7811,6 +7979,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -7952,6 +8123,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -8079,6 +8253,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -8341,6 +8518,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -8581,6 +8761,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -8711,6 +8894,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -8862,6 +9048,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -9023,6 +9212,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -9177,6 +9369,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -9321,6 +9516,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -9490,6 +9688,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -9652,6 +9853,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -10575,6 +10779,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -11620,6 +11827,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -11752,6 +11962,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -11903,6 +12116,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -12058,20 +12274,36 @@
             }
           },
           "422": {
-            "description": "Un champ est absent ou incorrect.",
+            "description": "Un champ est absent ou incorrect, ou l'ACP a atteint son quota de pièces.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "champ_invalide",
-                  "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué.",
-                  "champ": "fichier"
+                "examples": {
+                  "champ": {
+                    "summary": "Fichier refusé",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Un champ est absent ou incorrect.",
+                      "action": "Corrigez le champ indiqué.",
+                      "champ": "fichier"
+                    }
+                  },
+                  "quota": {
+                    "summary": "L'ACP garderait plus de 5 Go de pièces",
+                    "value": {
+                      "code": "quota_atteint",
+                      "message": "Avec ce fichier, les pièces de cette ACP dépasseraient 5 Go.",
+                      "action": "Rien n'est gardé de ce dépôt. Les autres pièces se lisent toujours. Déposez un fichier plus petit, ou prévenez l'administratrice."
+                    }
+                  }
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -12107,7 +12339,7 @@
             }
           }
         },
-        "description": "Un copropriétaire dépose son accord au courriel et sa requête signée. La personne qui tient une séance dépose les procurations et le PV de cette séance."
+        "description": "Un copropriétaire dépose son accord au courriel et sa requête signée. La personne qui tient une séance dépose les procurations et le PV de cette séance. Une ACP garde 5 000 000 000 octets de pièces au plus. Au-delà, le dépôt est refusé, et deux dépôts en même temps ne dépassent pas ce total ensemble."
       },
       "get": {
         "operationId": "get_acps_acp_pieces",
@@ -12188,6 +12420,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -12283,6 +12518,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -12392,6 +12630,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -12512,6 +12753,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -12692,6 +12936,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -12909,6 +13156,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -13100,6 +13350,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -13318,6 +13571,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -13450,6 +13706,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -13604,6 +13863,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -13836,6 +14098,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/TropDeDemandes"
           }
         },
         "parameters": [
@@ -14233,7 +14498,7 @@
           "code": {
             "type": "string",
             "example": "titre_insuffisant",
-            "description": "« second_facteur_requis » : ce titre valide, paie ou appelle, ou la personne est syndic ou administratrice. « code_recent_requis » : geste sensible, et la connexion a plus de quinze minutes. On se reconnecte, avec son code, ou son mot de passe si on n'a pas de second facteur, puis on recommence."
+            "description": "« second_facteur_requis » : ce titre valide, paie ou appelle, ou la personne est syndic ou administratrice. « code_recent_requis » : geste sensible, et la connexion a plus de quinze minutes. On se reconnecte, avec son code, ou son mot de passe si on n'a pas de second facteur, puis on recommence. « trop_d_essais » : trop de mots de passe, de codes ou de liens essayés. « trop_de_demandes » : trop de demandes en une minute, pour la personne ou pour l'ACP. « quota_atteint » : les pièces de l'ACP dépasseraient leur total permis."
           },
           "message": {
             "type": "string",
@@ -22266,6 +22531,47 @@
             "type": "boolean",
             "example": false,
             "description": "Ce que le constat déclare. Les procurations inscrites pour cette assemblée disent le contraire."
+          }
+        }
+      }
+    },
+    "responses": {
+      "TropDeDemandes": {
+        "description": "Trop de demandes en une minute : 300 au plus par personne, 1 200 au plus pour une même ACP, toutes personnes ensemble. Rien n'est fait. Une personne sans accès à l'ACP reçoit toujours la réponse 404, jamais celle-ci à cause de cette ACP.",
+        "headers": {
+          "Retry-After": {
+            "description": "Le nombre de secondes à attendre.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "example": 30
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Refus"
+            },
+            "examples": {
+              "personne": {
+                "summary": "La personne a dépassé sa limite",
+                "value": {
+                  "code": "trop_de_demandes",
+                  "message": "Vous avez envoyé trop de demandes en une minute.",
+                  "action": "Attendez une minute, puis recommencez."
+                }
+              },
+              "acp": {
+                "summary": "L'ACP a dépassé la sienne",
+                "value": {
+                  "code": "trop_de_demandes",
+                  "message": "Cette ACP reçoit trop de demandes en ce moment.",
+                  "action": "Attendez une minute, puis recommencez."
+                }
+              }
+            }
           }
         }
       }
