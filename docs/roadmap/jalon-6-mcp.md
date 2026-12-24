@@ -1,5 +1,13 @@
 # Jalon 6 : SYMBIOSE - Intégration Model Context Protocol (MCP)
 
+> **Crate `koprogo-mcp` retirée le 2026-12-24 (TST-14).** Elle ne
+> compile pas : elle exige `llm = "0.2"`, une version jamais publiée, puis
+> `actix_web` et `bigdecimal` sans les déclarer. Aucun code ne l'utilisait. Le
+> serveur MCP servi est dans le backend
+> (`backend/src/infrastructure/web/handlers/mcp_sse_handlers.rs`) et ses refus
+> sont éprouvés par `backend/tests/e2e_mcp_sse.rs`. Ce qui suit décrit le projet
+> d'origine ; le code reste dans l'historique git.
+
 > **Vision, pas un état du produit.** Ce document décrit une cible. Au
 > 03/11/2026, le serveur MCP de KoproGo expose des outils de lecture sur
 > l'API ; le grid computing, l'exécution locale et la multiplicité de LLM

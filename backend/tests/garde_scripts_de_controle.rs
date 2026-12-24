@@ -5,7 +5,7 @@
 //! étaient dans le même cas au 2026-12-23, dont celui des garde-fous d'agents.
 //!
 //! Ce cliquet exige que chaque `check-*.sh` de `scripts/`, chaque
-//! `scripts/test-*.sh` et chaque `*.test.sh` du dépôt soit lancé par un gate
+//! `test-*.sh` et chaque `*.test.sh` du dépôt soit lancé par un gate
 //! de `harness/` ou par un workflow. Une citation en commentaire ne compte pas.
 //!
 //! Il lit les fichiers, il ne sait pas si l'étape qui lance le script est
@@ -39,10 +39,10 @@ fn parcourir(dossier: &Path, dans: &mut Vec<PathBuf>) {
 
 fn est_un_controle(relatif: &str) -> bool {
     let nom = relatif.rsplit('/').next().unwrap_or(relatif);
-    nom.ends_with(".test.sh")
-        || (relatif.starts_with("scripts/")
-            && nom.ends_with(".sh")
-            && (nom.starts_with("check-") || nom.starts_with("test-")))
+    nom.ends_with(".sh")
+        && (nom.ends_with(".test.sh")
+            || nom.starts_with("test-")
+            || (relatif.starts_with("scripts/") && nom.starts_with("check-")))
 }
 
 /// Les contrôles du dépôt, en chemins relatifs à la racine.

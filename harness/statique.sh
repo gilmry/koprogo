@@ -17,3 +17,4 @@ bash scripts/test-hooks-garde-fous.sh
 bash scripts/e2e-backend-watch.test.sh
 bash scripts/e2e-guarded.test.sh
 bash infrastructure/_shared/scripts/check-cert-expiry.test.sh
+bash infrastructure/_shared/scripts/tests/test-backup-restore.sh

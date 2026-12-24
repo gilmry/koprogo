@@ -178,8 +178,8 @@ async fn run_worker(
         interval.tick().await;
 
         // Get CPU usage
-        sys.refresh_cpu();
-        let cpu_usage = sys.global_cpu_info().cpu_usage() as f64;
+        sys.refresh_cpu_all();
+        let cpu_usage = sys.global_cpu_usage() as f64;
 
         // Send heartbeat
         match send_heartbeat(&client, server, node_uuid, cpu_usage, solar_watts).await {

@@ -204,9 +204,13 @@ impl TryFrom<TwoFactorSecretRow> for TwoFactorSecret {
 mod tests {
     use super::*;
     use crate::domain::entities::TwoFactorSecret;
-    use testcontainers_modules::{postgres::Postgres, testcontainers::runners::AsyncRunner};
+    use testcontainers_modules::{
+        postgres::Postgres,
+        testcontainers::{runners::AsyncRunner, ContainerAsync},
+    };
 
-    async fn setup_test_db() -> PgPool {
+    /// Le conteneur est rendu avec le pool : le lâcher arrête la base.
+    async fn setup_test_db() -> (PgPool, ContainerAsync<Postgres>) {
         let container = Postgres::default().start().await.unwrap();
         let host_port = container.get_host_port_ipv4(5432).await.unwrap();
         let connection_string = format!(
@@ -219,28 +223,32 @@ mod tests {
         // Run migrations
         sqlx::migrate!("./migrations").run(&pool).await.unwrap();
 
-        pool
+        (pool, container)
     }
 
-    #[tokio::test]
-    #[ignore] // Integration test - requires database
-    async fn test_create_two_factor_secret() {
-        let pool = setup_test_db().await;
-        let repo = PostgresTwoFactorRepository::new(pool.clone());
-
-        // Create test user first
+    async fn creer_utilisateur(pool: &PgPool) -> Uuid {
         let user_id = Uuid::new_v4();
         sqlx::query(
             r#"
-            INSERT INTO users (id, email, first_name, last_name, password_hash, is_active, created_at, updated_at)
-            VALUES ($1, $2, 'Test', 'User', 'hash', true, NOW(), NOW())
-            "#
+            INSERT INTO users (id, email, first_name, last_name, password_hash, role, is_active, created_at, updated_at)
+            VALUES ($1, $2, 'Test', 'User', 'hash', 'owner', true, NOW(), NOW())
+            "#,
         )
         .bind(user_id)
         .bind(format!("test-{}@example.com", user_id))
-        .execute(&pool)
+        .execute(pool)
         .await
         .unwrap();
+        user_id
+    }
+
+    #[tokio::test]
+    #[ignore = "exige Docker : joué par `cargo test --lib -- --ignored` en CI"]
+    async fn test_create_two_factor_secret() {
+        let (pool, _conteneur) = setup_test_db().await;
+        let repo = PostgresTwoFactorRepository::new(pool.clone());
+
+        let user_id = creer_utilisateur(&pool).await;
 
         let secret = TwoFactorSecret::new(user_id, "encrypted_secret".to_string())
             .unwrap()
@@ -260,24 +268,12 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore] // Integration test - requires database
+    #[ignore = "exige Docker : joué par `cargo test --lib -- --ignored` en CI"]
     async fn test_find_by_user_id() {
-        let pool = setup_test_db().await;
+        let (pool, _conteneur) = setup_test_db().await;
         let repo = PostgresTwoFactorRepository::new(pool.clone());
 
-        // Create test user
-        let user_id = Uuid::new_v4();
-        sqlx::query(
-            r#"
-            INSERT INTO users (id, email, first_name, last_name, password_hash, is_active, created_at, updated_at)
-            VALUES ($1, $2, 'Test', 'User', 'hash', true, NOW(), NOW())
-            "#
-        )
-        .bind(user_id)
-        .bind(format!("test-{}@example.com", user_id))
-        .execute(&pool)
-        .await
-        .unwrap();
+        let user_id = creer_utilisateur(&pool).await;
 
         let secret = TwoFactorSecret::new(user_id, "encrypted_secret".to_string()).unwrap();
 
@@ -289,24 +285,12 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore] // Integration test - requires database
+    #[ignore = "exige Docker : joué par `cargo test --lib -- --ignored` en CI"]
     async fn test_update_two_factor_secret() {
-        let pool = setup_test_db().await;
+        let (pool, _conteneur) = setup_test_db().await;
         let repo = PostgresTwoFactorRepository::new(pool.clone());
 
-        // Create test user
-        let user_id = Uuid::new_v4();
-        sqlx::query(
-            r#"
-            INSERT INTO users (id, email, first_name, last_name, password_hash, is_active, created_at, updated_at)
-            VALUES ($1, $2, 'Test', 'User', 'hash', true, NOW(), NOW())
-            "#
-        )
-        .bind(user_id)
-        .bind(format!("test-{}@example.com", user_id))
-        .execute(&pool)
-        .await
-        .unwrap();
+        let user_id = creer_utilisateur(&pool).await;
 
         let mut secret = TwoFactorSecret::new(user_id, "encrypted_secret".to_string()).unwrap();
 
@@ -321,24 +305,12 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore] // Integration test - requires database
+    #[ignore = "exige Docker : joué par `cargo test --lib -- --ignored` en CI"]
     async fn test_delete_two_factor_secret() {
-        let pool = setup_test_db().await;
+        let (pool, _conteneur) = setup_test_db().await;
         let repo = PostgresTwoFactorRepository::new(pool.clone());
 
-        // Create test user
-        let user_id = Uuid::new_v4();
-        sqlx::query(
-            r#"
-            INSERT INTO users (id, email, first_name, last_name, password_hash, is_active, created_at, updated_at)
-            VALUES ($1, $2, 'Test', 'User', 'hash', true, NOW(), NOW())
-            "#
-        )
-        .bind(user_id)
-        .bind(format!("test-{}@example.com", user_id))
-        .execute(&pool)
-        .await
-        .unwrap();
+        let user_id = creer_utilisateur(&pool).await;
 
         let secret = TwoFactorSecret::new(user_id, "encrypted_secret".to_string()).unwrap();
 
@@ -350,24 +322,12 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore] // Integration test - requires database
+    #[ignore = "exige Docker : joué par `cargo test --lib -- --ignored` en CI"]
     async fn test_find_needing_reverification() {
-        let pool = setup_test_db().await;
+        let (pool, _conteneur) = setup_test_db().await;
         let repo = PostgresTwoFactorRepository::new(pool.clone());
 
-        // Create test user
-        let user_id = Uuid::new_v4();
-        sqlx::query(
-            r#"
-            INSERT INTO users (id, email, first_name, last_name, password_hash, is_active, created_at, updated_at)
-            VALUES ($1, $2, 'Test', 'User', 'hash', true, NOW(), NOW())
-            "#
-        )
-        .bind(user_id)
-        .bind(format!("test-{}@example.com", user_id))
-        .execute(&pool)
-        .await
-        .unwrap();
+        let user_id = creer_utilisateur(&pool).await;
 
         let mut secret = TwoFactorSecret::new(user_id, "encrypted_secret".to_string()).unwrap();
 
@@ -389,24 +349,12 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore] // Integration test - requires database
+    #[ignore = "exige Docker : joué par `cargo test --lib -- --ignored` en CI"]
     async fn test_find_with_low_backup_codes() {
-        let pool = setup_test_db().await;
+        let (pool, _conteneur) = setup_test_db().await;
         let repo = PostgresTwoFactorRepository::new(pool.clone());
 
-        // Create test user
-        let user_id = Uuid::new_v4();
-        sqlx::query(
-            r#"
-            INSERT INTO users (id, email, first_name, last_name, password_hash, is_active, created_at, updated_at)
-            VALUES ($1, $2, 'Test', 'User', 'hash', true, NOW(), NOW())
-            "#
-        )
-        .bind(user_id)
-        .bind(format!("test-{}@example.com", user_id))
-        .execute(&pool)
-        .await
-        .unwrap();
+        let user_id = creer_utilisateur(&pool).await;
 
         let mut secret = TwoFactorSecret::new(user_id, "encrypted_secret".to_string())
             .unwrap()

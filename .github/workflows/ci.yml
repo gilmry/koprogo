@@ -206,6 +206,7 @@ jobs:
             --test garde_memoire_bornee \
             --test garde_mises_a_jour_verifiees \
             --test garde_scripts_de_controle \
+            --test garde_suites_annexes \
             --test garde_pr_verifiees \
             --test garde_skips_justifies
 
@@ -539,6 +540,15 @@ jobs:
             --test acp_integration --test migration_acp_backfill_test \
             --test buildings_runtime_test --test signature_providers_test
 
+      # Les tests `#[ignore]` de src/ exigent une base. Rien ne les jouait.
+      - name: Run ignored unit tests (base réelle)
+        if: ${{ !cancelled() && steps.base.outcome == 'success' }}
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/koprogo_test
+        run: |
+          cd backend
+          cargo test --lib -- --ignored
+
       # `!cancelled()` : un rouge ci-dessus ne doit pas taire la suite.
       - name: Run integration tests (API)
         if: ${{ !cancelled() && steps.base.outcome == 'success' }}
@@ -620,6 +630,37 @@ jobs:
             --test e2e_resolution_agenda --test e2e_resource_bookings \
             --test e2e_second_convocation --test e2e_shared_objects \
             --test e2e_users --test e2e_work_orders
+
+  # Crate à part, hors du manifeste de backend/ : aucun autre job ne la voit
+  # (TST-14). Ses requêtes sqlx se vérifient à la compilation, contre sa base.
+  grille:
+    name: Grille (koprogo-grid)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: koprogo_grid
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/koprogo_grid
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Monter le schéma
+        run: |
+          for f in koprogo-grid/migrations/*.sql; do
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"
+          done
+      - run: cargo test --manifest-path koprogo-grid/Cargo.toml
 
   api-breaking-changes:
     name: API Breaking Change Detection (oasdiff)

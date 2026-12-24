@@ -98,9 +98,12 @@ test-e2e-backend: ## 🔗 Tests E2E backend (e2e_http.rs only - e2e.rs and e2e_a
 	@echo "$(GREEN)🔗 Tests E2E backend...$(NC)"
 	cd backend && SQLX_OFFLINE=true cargo test --test e2e_http
 
+# Lue dans le dossier : une liste recopiée en oubliait douze sur dix-sept.
+BDD := $(sort $(basename $(notdir $(wildcard backend/tests/bdd*.rs))))
+
 test-bdd: ## 🥒 Tests BDD/Cucumber (backend)
 	@echo "$(GREEN)🥒 Tests BDD...$(NC)"
-	cd backend && SQLX_OFFLINE=true cargo test --test bdd --test bdd_governance --test bdd_financial --test bdd_operations --test bdd_community
+	cd backend && SQLX_OFFLINE=true cargo test $(addprefix --test ,$(BDD))
 
 test-e2e: base-neuve ## 🌐 Tests E2E Playwright, sur une base NEUVE (#954)
 	@echo "$(GREEN)🌐 Tests E2E...$(NC)"
@@ -556,7 +559,7 @@ ci: ## ✅ Vérifications CI locales via containers Docker (tout dans Docker, pa
 	@echo "$(GREEN)🔧 Compilation tests E2E backend...$(NC)"
 	docker compose exec -T backend sh -c "SQLX_OFFLINE=true cargo test --test e2e --no-run"
 	@echo "$(GREEN)🔧 Compilation tests BDD backend...$(NC)"
-	docker compose exec -T backend sh -c "SQLX_OFFLINE=true cargo test --test bdd --test bdd_governance --test bdd_financial --test bdd_operations --test bdd_community --no-run"
+	docker compose exec -T backend sh -c "SQLX_OFFLINE=true cargo test $(addprefix --test ,$(BDD)) --no-run"
 	@echo "$(GREEN)🎭 Playwright smoke tests (chromium)...$(NC)"
 	@# `koprogo-backend` est le conteneur de la DÉMO. Depuis le réseau de la
 	@# pile de recette il n'est même pas résolvable, mais l'écrire ici laissait
@@ -627,23 +630,8 @@ node-build: ## 🔨 Build edge node (optimisé ARM64)
 	@echo "$(GREEN)🔨 Build edge node...$(NC)"
 	cd backend/koprogo-node && cargo build --release
 
-mcp-cli-chat: ## 💬 CLI MCP chat (usage: make mcp-cli-chat MSG="Hello")
-	@echo "$(GREEN)💬 MCP CLI Chat...$(NC)"
-	cd backend/koprogo-mcp && cargo run --bin mcp-cli chat --model llama3:8b "$(MSG)"
-
-mcp-cli-models: ## 📚 Liste des modèles disponibles via CLI
-	@echo "$(GREEN)📚 Modèles MCP...$(NC)"
-	cd backend/koprogo-mcp && cargo run --bin mcp-cli models
-
-mcp-cli-health: ## 🏥 Health check via CLI
-	@echo "$(GREEN)🏥 MCP Health...$(NC)"
-	cd backend/koprogo-mcp && cargo run --bin mcp-cli health
-
-test-mcp: ## 🧪 Tests MCP (unit + integration)
-	@echo "$(GREEN)🧪 Tests MCP core...$(NC)"
-	cd backend/koprogo-mcp && cargo test --lib
-	@echo "$(GREEN)🧪 Tests MCP integration...$(NC)"
-	cd backend/koprogo-mcp && cargo test --test integration
+test-mcp: ## 🧪 Tests du serveur MCP (backend)
+	cd backend && SQLX_OFFLINE=true cargo test --test e2e_mcp_sse
 
 mcp-stats: ## 📊 Statistiques MCP (via API)
 	@echo "$(GREEN)📊 MCP Statistics...$(NC)"
