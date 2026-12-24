@@ -422,8 +422,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Ève et Marc n'ont désigné personne : la participation du lot C2 est suspendue.
   - Ils désignent Ève par écrit : elle est convoquée et vote pour C2.
   - L'appel de C2 est au nom de la personne désignée. Sans désignation, il est au nom d'Ève, première
-    titulaire inscrite. Cela dit à qui l'appel s'adresse, pas qui doit la somme. (Décidé par
-    délégation du PO, à confirmer par un juriste)
+    titulaire inscrite. Il en va de même pour tout lot à plusieurs titulaires, usufruit compris. Cela
+    dit à qui l'appel s'adresse, pas qui doit la somme. (Décidé par délégation du PO, à confirmer par
+    un juriste)
   - Un lot en usufruit : ses titulaires sont tous tenus de la charge entière.
   - Le lot A2 est vendu : Bruno constate l'acte. Sofia lit cet acte, et lui seul, puis
     confirme le nouveau titulaire.
@@ -436,7 +437,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@edge` : mandataire changé après la convocation, le nouveau vote et la convocation reste
     valable ; un même titulaire pour deux lots compte pour une tête, avec les quotités des deux ;
     Ève et Marc sans mandataire, l'appel de C2 est au nom d'Ève ; Marc désigné, le suivant est au
-    nom de Marc.
+    nom de Marc ; lot en usufruit sans mandataire, l'appel est au nom du premier titulaire inscrit,
+    et tous restent tenus de la charge entière.
   - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce ; Sofia
     ne lit aucune autre pièce de la vente ; Sofia ne s'inscrit titulaire d'aucun lot ; avant la
     confirmation, Sofia lit l'adresse et le courriel d'Ida, Bruno et Paul ne lisent que son nom
@@ -791,8 +793,8 @@ lots.
     | Validée | 17 200,00 | 0,00 | 4 000,00 | 12 600,00 | 600,00 | 17 200,00 |
     | Payée | 16 600,00 | 0,00 | 4 000,00 | 12 600,00 | 0,00 | 16 600,00 |
     | Ou annulée, au lieu d'être payée | 17 200,00 | 0,00 | 4 600,00 | 12 600,00 | 0,00 | 17 200,00 |
-  - Une charge payée ne s'annule pas. Si le fournisseur rend l'argent, Bruno encode sa note de crédit.
-    (Décidé par délégation du PO, à confirmer par un comptable)
+  - Une charge payée ne s'annule pas. Si le fournisseur rend l'argent, Bruno encode sa note de crédit,
+    avec sa pièce. (Décidé par délégation du PO, à confirmer par un comptable)
   - Une charge est ordinaire ou extraordinaire selon son fondement. Personne ne le choisit. Des
     travaux payés par un budget extraordinaire citent ce budget, pas la décision. (Décidé par
     délégation du PO, à confirmer par un comptable)
@@ -856,24 +858,27 @@ lots.
     exception : le budget a été voté par une assemblée tenue entre le compromis et l'acte, sans
     procuration de l'acheteur. L'appel est alors au nom du vendeur. Le tableau complet est dans
     FR-043. (Décidé par délégation du PO, à confirmer par un juriste)
-  - Un lot en indivision reçoit un seul appel, au nom de son mandataire, à défaut de son premier
-    titulaire inscrit. C2 est à Ève et Marc, qui ont désigné Ève : 472,50 € au nom d'Ève. Cela dit à
-    qui l'appel s'adresse, pas qui doit la somme. Marc lit aussi cet appel, car c'est son lot. (Décidé
-    par délégation du PO, à confirmer par un juriste)
+  - Un lot à plusieurs titulaires, en indivision ou en usufruit par exemple, reçoit un seul appel, au
+    nom de son mandataire, à défaut de son premier titulaire inscrit. C2 est à Ève et Marc, qui ont
+    désigné Ève : 472,50 € au nom d'Ève. Cela dit à qui l'appel s'adresse, pas qui doit la somme.
+    Chaque titulaire du lot le lit, Marc aussi. (Décidé par délégation du PO, à confirmer par un
+    juriste)
+  - Un appel ordinaire envoyé au nom du vendeur le jour de l'acte ou après, avant la confirmation, passe
+    à l'acheteur à la confirmation (FR-043).
   - Dès qu'un lot a changé de mains, ou a plusieurs titulaires, chacun de ses appels dit à qui il est
-    adressé. Cette personne le lit, ainsi que les titres qui tiennent ou contrôlent les comptes. Après
-    une vente, l'autre partie ne le lit pas.
+    adressé. Les titulaires du lot de ce côté de la vente le lisent, ainsi que les titres qui tiennent
+    ou contrôlent les comptes. Après une vente, l'autre partie ne le lit pas.
   - Personne ne reçoit le total comme somme due.
 - **Tests** :
   - `@happy` : appel trimestriel ; appel d'Omar renvoyé sur le nouveau compte.
   - `@negative` : appel sans budget voté ; sans compte inscrit pour l'ACP ; mois déjà appelé ;
     renvoi d'un appel soldé, d'un appel déjà renvoyé, ou dont le compte sert encore.
   - `@edge` : lot vendu entre deux appels, le premier reste à Nadia et le second est à Ida ;
-    usufruit, chaque titulaire est averti ; C2 en indivision sans mandataire, un seul appel de
-    472,50 €, au nom d'Ève, et non deux de 236,25 € ; appel envoyé pendant les sept jours d'un
-    nouveau compte, il porte l'ancien ; renvoi refusé au sixième jour, accepté au septième ; appel
-    de Nadia renvoyé pour 25,00 €, qui garde son rang ; elle paie avec l'ancienne communication, son
-    lot est reconnu.
+    usufruit, un seul appel, au nom du mandataire ou du premier inscrit, et chaque titulaire est
+    averti et le lit ; C2 en indivision sans mandataire, un seul appel de 472,50 €, au nom d'Ève, et
+    non deux de 236,25 € ; appel envoyé pendant les sept jours d'un nouveau compte, il porte
+    l'ancien ; renvoi refusé au sixième jour, accepté au septième ; appel de Nadia renvoyé pour
+    25,00 €, qui garde son rang ; elle paie avec l'ancienne communication, son lot est reconnu.
   - `@security` : Nadia ne voit pas l'appel d'Omar ; elle lit le compte de l'ACP, jamais
     l'IBAN d'un fournisseur ; un renvoi sans le pouvoir d'appeler est refusé, et aucun ne part
     sans annonce.
@@ -912,9 +917,9 @@ lots.
     ses appels. (Décidé par délégation du PO, à confirmer par un comptable) Dès que l'argent n'est
     pas la part d'un lot, le payeur est nommé : un tiers par son nom, Lin par son identifiant.
   - Dès qu'un lot a changé de mains, chacun de ses paiements et remboursements dit à qui il
-    appartient, même ceux d'avant l'acte. L'acte n'en déplace aucun. Pour un lot en indivision, ils
-    suivent la même règle que l'appel (FR-033). (Décidé par délégation du PO, à confirmer par un
-    juriste)
+    appartient, même ceux d'avant l'acte. L'acte n'en déplace aucun. Pour un lot à plusieurs
+    titulaires, usufruit compris, ils suivent la même règle que l'appel (FR-033) : elle dit au nom de
+    qui, pas qui doit la somme. (Décidé par délégation du PO, à confirmer par un juriste)
   - Paul paie 600,00 € pour un appel de 504,00 € : son avoir est de 96,00 €. Bruno peut le
     rembourser, sur pièce, sur le compte de Paul, jamais au-delà. Sinon, l'appel suivant de
     504,00 € ne laisse que 408,00 € à payer. (Décidé par délégation du PO, à confirmer par un
@@ -1129,6 +1134,17 @@ lots.
     délégation du PO, à confirmer par un juriste et par un comptable)
   - Un appel parti au nom de Nadia le jour de l'acte ou après, avant que Sofia confirme, passe à Ida à
     la confirmation, s'il est à Ida selon ce tableau.
+  - Il en va de même d'un appel ordinaire parti au nom de Nadia le jour de l'acte ou après : il passe à
+    Ida à la confirmation. Si Nadia l'avait payé, cela devient son avoir. (Décidé par délégation du PO,
+    à confirmer par un comptable) Exemple : acte le 15 juin, appel de 504,00 € pour juillet à septembre
+    envoyé le 20, vente confirmée le 25. Nadia ne devait plus rien avant cet appel.
+
+    | En € | Nadia, avant la confirmation | Nadia, après | Ida, après |
+    |---|---|---|---|
+    | Nadia n'a pas payé cet appel | -504,00 | 480,00 | -984,00 |
+    | Nadia l'a payé le 22 juin | 0,00 | 984,00 | -984,00 |
+
+    Après : les 480,00 € de roulement vont à Nadia et sont dus par Ida, qui doit aussi les 504,00 €.
   - Un cas de test par case. Sauf mention contraire, compromis le 10 avril 2027 et acte le 15 juin.
     L'assemblée vote 5 000,00 €, soit 800,00 € pour A2. L'acte conservatoire et le jugement coûtent
     500,00 € chacun, soit 80,00 €. Pour la donation, Nadia donne A2 à Ida le 15 juin, sans compromis.
@@ -1215,17 +1231,19 @@ lots.
   - `@edge` : les treize cas du tableau, chacun avec son résultat ; assemblée le jour même du
     compromis ou de l'acte, elle compte comme tenue entre les deux et le dossier la demande ; appel
     du 20 juin pour des travaux du 12 mars, acte confirmé le 25, les 800,00 € partis au nom de Nadia
-    passent à Ida ; acte le 15 juin et jouissance le 1er juillet, 11 000,00 € de charges sur l'année :
-    181 jours sur 365, 872,77 € pour Nadia et 887,23 € pour Ida, le roulement restant dû au 15 juin ;
-    facture sans période datée du 30 juin, elle est à Nadia, datée du 1er juillet, à Ida ; vente le
-    15 février 2028, Nadia a 480,00 € puis 640,00 € après la clôture, Ida reste à -480,00 € ;
-    travaux à 9 500,00 €, Nadia reçoit 80,00 €, à 10 500,00 €, Ida doit 80,00 € ; décès au lieu
-    d'une vente, aucun compromis demandé, travaux votés avant ce jour : appelés la veille, ils
-    restent à la succession, appelés le jour même, ils sont à l'héritier ; accord contraire noté,
-    aucun montant ne change ; lien demandé pour trente jours, accepté, puis trente et un, refusé ;
-    Nadia paie une dette après l'acte, son solde bouge, celui d'Ida non ; clôture après la vente,
-    Nadia a 164,38 € et Ida doit 4,38 € ; Ida avait déjà un lot, son départ reste celui de ce lot à
-    la reprise.
+    passent à Ida ; appel ordinaire de 504,00 € du 20 juin, acte confirmé le 25 : impayé, Nadia a
+    480,00 € et Ida doit 984,00 €, payé par Nadia, elle a 984,00 € et Ida doit 984,00 € ; le même
+    appel envoyé le 14 juin reste à Nadia, envoyé le 15 juin, il passe à Ida ; acte le 15 juin et
+    jouissance le 1er juillet, 11 000,00 € de charges sur l'année : 181 jours sur 365, 872,77 € pour
+    Nadia et 887,23 € pour Ida, le roulement restant dû au 15 juin ; facture sans période datée du
+    30 juin, elle est à Nadia, datée du 1er juillet, à Ida ; vente le 15 février 2028, Nadia a
+    480,00 € puis 640,00 € après la clôture, Ida reste à -480,00 € ; travaux à 9 500,00 €, Nadia
+    reçoit 80,00 €, à 10 500,00 €, Ida doit 80,00 € ; décès au lieu d'une vente, aucun compromis
+    demandé, travaux votés avant ce jour : appelés la veille, ils restent à la succession, appelés
+    le jour même, ils sont à l'héritier ; accord contraire noté, aucun montant ne change ; lien
+    demandé pour trente jours, accepté, puis trente et un, refusé ; Nadia paie une dette après
+    l'acte, son solde bouge, celui d'Ida non ; clôture après la vente, Nadia a 164,38 € et Ida doit
+    4,38 € ; Ida avait déjà un lot, son départ reste celui de ce lot à la reprise.
   - `@security` : le lien donne ce dossier seul, expire, se révoque, et chaque ouverture est
     inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre pièce, et plus rien
     une fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces, ni les comptes,
@@ -1509,8 +1527,9 @@ met à jour ni ne se supprime en SQL.
   compromis » (FR-043, C13).
 - Le roulement et le solde changent au jour de l'acte, les charges ordinaires au jour de la jouissance
   (FR-043, C8).
-- L'appel d'un lot en indivision est au nom du mandataire, à défaut du premier titulaire inscrit. Les
-  paiements suivent la même règle (FR-013, 033 et 034, C5, C19).
+- L'appel d'un lot à plusieurs titulaires, en indivision comme en usufruit, est au nom du mandataire,
+  à défaut du premier titulaire inscrit. Il ne dit pas qui doit la somme. Les paiements suivent la
+  même règle (FR-013, 033 et 034, C5, C19).
 - Un accord contraire entre vendeur et acheteur ne change pas les comptes de l'ACP (FR-043, C13).
 - Le cinquième anniversaire de la réception provisoire : le premier exercice où la réserve est due
   est celui qui contient ce jour (FR-030, C2).
@@ -1536,6 +1555,8 @@ met à jour ni ne se supprime en SQL.
 - Que faire de travaux appelés avant la reprise et pas encore facturés ? (section 3)
 - La réserve minimum : sa base, son arrondi au centime du dessus, et le repère quand cette base
   manque (C2).
+- Un appel ordinaire envoyé au vendeur le jour de l'acte ou après passe à l'acheteur, et ce que le
+  vendeur avait payé devient son avoir (FR-043, C8).
 - La nature d'une charge, ordinaire ou extraordinaire, lue dans son fondement (FR-032, C13).
 - L'exercice d'un appel, d'une charge ou d'un paiement : après une clôture, le plus ancien encore
   ouvert (FR-034, C19).

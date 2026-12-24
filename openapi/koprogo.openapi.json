@@ -3325,7 +3325,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente",
-        "description": "Avec « vente » : confirme l'acte constaté par le syndic. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Tous ces effets sont datés de l'acte.",
+        "description": "Avec « vente » : confirme l'acte constaté par le syndic. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte.",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -13680,6 +13680,21 @@
                       "reserve_inchangee": true,
                       "calcul": "Roulement permanent : 3 000,00 € × 160 / 1 000 = 480,00 €. Aucune charge de 2028 n'est encore validée. L'écart de 2027 ira à Nadia à la clôture, en plus."
                     }
+                  },
+                  "appel_ordinaire_tardif": {
+                    "summary": "Autre cas : un appel ordinaire est parti le 20 juin, avant ce constat",
+                    "value": {
+                      "acte_le": "2027-06-15",
+                      "jouissance_le": "2027-06-15",
+                      "appels_passes_centimes": 50400,
+                      "etat": "acte_constate",
+                      "roulement_rembourse_centimes": 48000,
+                      "roulement_appele_centimes": 48000,
+                      "charges_sortant_centimes": 10279,
+                      "charges_entrant_centimes": 10521,
+                      "reserve_inchangee": true,
+                      "calcul": "Roulement : 3 000,00 € × 160 / 1 000 = 480,00 €. Nettoyage de janvier : 16,00 € au sortant. Assurance 2027, 1 200,00 € × 160 / 1 000 = 192,00 € : 165 jours sur 365 au sortant, soit 86,79 €, et 105,21 € à l'entrant. Appel de juillet à septembre envoyé à Nadia le 20 juin, après l'acte : 504,00 € passent à Ida."
+                    }
                   }
                 }
               }
@@ -18435,7 +18450,7 @@
             "description": "Des appels à annuler et à renvoyer pour ce qui reste dû, dans la même transaction. « budget » et la période sont les leurs. Refusé si l'appel est soldé, déjà renvoyé, ou si son compte sert encore : le nouveau compte doit être utilisable (C3)."
           }
         },
-        "description": "Le serveur choisit la personne appelée. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit (C5). Budget ordinaire : le titulaire du lot. Budget extraordinaire, quand le lot change de mains (C13) : voté avant le compromis, ou sans compromis au plus tard le jour du transfert, l'appel est au vendeur s'il part avant le jour de l'acte, à l'acheteur s'il part ce jour-là ou après. Voté par une assemblée tenue du compromis à l'acte, ces deux jours compris : à l'acheteur s'il avait procuration, sinon au vendeur, quelle que soit la date de l'appel. Voté après le jour de l'acte : à l'acheteur. Un acte conservatoire ou un jugement n'a pas de budget, donc pas d'appel : la clôture demande sa part, selon la même règle (C19). À confirmer par un juriste."
+        "description": "Le serveur choisit la personne appelée. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit (C5). Budget ordinaire : le titulaire du lot. Parti au nom du vendeur le jour de l'acte ou après, avant la confirmation de la vente, l'appel passe à l'acheteur à cette confirmation (C8). Budget extraordinaire, quand le lot change de mains (C13) : voté avant le compromis, ou sans compromis au plus tard le jour du transfert, l'appel est au vendeur s'il part avant le jour de l'acte, à l'acheteur s'il part ce jour-là ou après. Voté par une assemblée tenue du compromis à l'acte, ces deux jours compris : à l'acheteur s'il avait procuration, sinon au vendeur, quelle que soit la date de l'appel. Voté après le jour de l'acte : à l'acheteur. Un acte conservatoire ou un jugement n'a pas de budget, donc pas d'appel : la clôture demande sa part, selon la même règle (C19). À confirmer par un juriste."
       },
       "Appel": {
         "type": "object",
@@ -18484,7 +18499,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000002",
-            "description": "La personne à qui cet appel est adressé. Présent dès que le lot a changé de mains, même pour un appel d'avant l'acte, ou dès qu'il a plusieurs titulaires, même sans vente. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit. Cela ne dit pas qui doit la somme (B4, C5, à confirmer par un juriste). Lu par cette personne, par les autres titulaires de la même indivision, et par qui tient ou contrôle les comptes ; jamais par l'autre partie d'une vente (C8, C19)."
+            "description": "La personne à qui cet appel est adressé. Présent dès que le lot a changé de mains, même pour un appel d'avant l'acte, ou dès qu'il a plusieurs titulaires, même sans vente. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit. Cela ne dit pas qui doit la somme (B4, C5, à confirmer par un juriste). Lu par cette personne, par les autres titulaires actuels du lot, en indivision comme en usufruit, et par qui tient ou contrôle les comptes ; jamais par l'autre partie d'une vente (C8, C19)."
           },
           "centimes": {
             "type": "integer",
@@ -18513,7 +18528,7 @@
               "passe"
             ],
             "example": "envoye",
-            "description": "« solde » : plus rien à payer. « partiel » : il reste « reste_centimes ». « renvoye » : remplacé par un autre appel, plus rien à payer ici. « passe » : le jour de l'acte, cet appel est passé en entier du vendeur à l'acheteur, plus rien à payer ici (C13)."
+            "description": "« solde » : plus rien à payer. « partiel » : il reste « reste_centimes ». « renvoye » : remplacé par un autre appel, plus rien à payer ici. « passe » : le jour de l'acte, cet appel est passé en entier du vendeur à l'acheteur, plus rien à payer ici (C8 pour un appel ordinaire, C13 pour des frais extraordinaires)."
           },
           "passe_le": {
             "type": "string",
@@ -18563,7 +18578,7 @@
             "type": "integer",
             "format": "int64",
             "example": 2500,
-            "description": "Avec « renvoye » ou « passe » : la part de « centimes » reprise par le nouvel appel. Dans un solde, cet appel ne compte plus que pour le reste, déjà payé (C3). Avec « passe », c'est tout le montant : ce que le vendeur avait payé devient son avoir (C13)."
+            "description": "Avec « renvoye » ou « passe » : la part de « centimes » reprise par le nouvel appel. Dans un solde, cet appel ne compte plus que pour le reste, déjà payé (C3). Avec « passe », c'est tout le montant : ce que le vendeur avait payé devient son avoir (C8, C13)."
           },
           "remplace_par": {
             "type": "string",
@@ -18829,7 +18844,7 @@
             "description": "La personne à qui ce paiement ou ce remboursement appartient. Présent dès que le lot a changé de mains, même pour un mouvement d'avant l'acte : l'acte n'en déplace aucun (C19). Présent aussi dès que le lot a plusieurs titulaires, même sans vente. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit, comme pour un appel (C5)."
           }
         },
-        "description": "Un mouvement d'un compte ou de la caisse, avec son origine (C16). Pour un mouvement qui n'est pas le sien, un copropriétaire ne voit ni « lot », ni « appel », ni « payeur », ni « titulaire », ni « affectations », et le libellé ne nomme ni lot, ni personne. Le nouveau titulaire d'un lot ne voit pas les mouvements de l'ancien, ni l'inverse."
+        "description": "Un mouvement d'un compte ou de la caisse, avec son origine (C16). Pour un mouvement qui n'est ni le sien, ni celui d'un lot dont il est un des titulaires, un copropriétaire ne voit ni « lot », ni « appel », ni « payeur », ni « titulaire », ni « affectations », et le libellé ne nomme ni lot, ni personne. Le nouveau titulaire d'un lot ne voit pas les mouvements de l'ancien, ni l'inverse."
       },
       "EtatComptes": {
         "type": "object",
@@ -19093,7 +19108,7 @@
             "items": {
               "$ref": "#/components/schemas/Appel"
             },
-            "description": "Mes appels, et eux seuls. Dans une indivision, ceux du lot, même au nom d'un autre titulaire (C5). Un appel « passe » reste lisible chez le vendeur, pour zéro, et l'acheteur a le sien (C13)."
+            "description": "Mes appels, et eux seuls. Pour un lot à plusieurs titulaires, en indivision ou en usufruit par exemple, ceux du lot, même au nom d'un autre titulaire (C5). Un appel « passe » reste lisible chez le vendeur, pour zéro, et l'acheteur a le sien (C8, C13)."
           },
           "parts": {
             "type": "array",
@@ -19140,7 +19155,7 @@
             "items": {
               "$ref": "#/components/schemas/Mouvement"
             },
-            "description": "Ce que j'ai payé, et, en négatif, ce qui m'a été remboursé."
+            "description": "Ce que j'ai payé, et, en négatif, ce qui m'a été remboursé. Pour un lot à plusieurs titulaires, ceux du lot, même au nom d'un autre titulaire, car le solde les compte (C5, C19). Jamais ceux de l'autre partie d'une vente."
           },
           "arrete_le": {
             "type": "string",
@@ -19924,7 +19939,7 @@
             "format": "int64",
             "example": 0,
             "minimum": 0,
-            "description": "Les appels de frais extraordinaires envoyés au vendeur et qui passent à l'acheteur le jour de l'acte, pour le même montant, en centimes (C13). Deux cas : décidés par une assemblée où l'acheteur avait procuration ; ou envoyés au vendeur le jour de l'acte ou après, avant la confirmation, alors qu'ils sont à l'acheteur. Un appel parti entre ce constat et la confirmation passe aussi."
+            "description": "Les appels envoyés au vendeur et qui passent à l'acheteur le jour de l'acte, pour le même montant, en centimes (C8, C13). Trois cas : des frais extraordinaires décidés par une assemblée où l'acheteur avait procuration ; d'autres frais extraordinaires à l'acheteur, appelés le jour de l'acte ou après, avant la confirmation ; un appel ordinaire envoyé le jour de l'acte ou après, avant la confirmation. Ce que le vendeur avait payé devient son avoir. Un appel parti entre ce constat et la confirmation passe aussi."
           },
           "roulement_rembourse_centimes": {
             "type": "integer",
@@ -22044,7 +22059,7 @@
       "Ecart": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Un écart de clôture d'un lot, avec son calcul (C19). Lu par la seule personne qu'il concerne.",
+        "description": "Un écart de clôture d'un lot, avec son calcul (C19). Lu par la personne qu'il concerne et, pour un lot à plusieurs titulaires, par chacun d'eux ; jamais par l'autre partie d'une vente.",
         "required": [
           "exercice",
           "lot",
@@ -22073,7 +22088,7 @@
               "avant_reprise"
             ],
             "example": "ordinaire",
-            "description": "« ordinaire » : mes appels ordinaires hors réserve, moins ma part des charges ordinaires validées prises sur le roulement. « extraordinaire » : les mêmes, pour un budget extraordinaire ou une décision terminés, ou pour une charge fondée sur un acte conservatoire ou un jugement. « avant_reprise » : ma part de l'écart qui existait déjà le jour de la reprise (C8)."
+            "description": "« ordinaire » : mes appels ordinaires hors réserve, moins ma part des charges ordinaires validées prises sur le roulement. Un appel passé compte chez l'acheteur seul. « extraordinaire » : les mêmes, pour un budget extraordinaire ou une décision terminés, ou pour une charge fondée sur un acte conservatoire ou un jugement. « avant_reprise » : ma part de l'écart qui existait déjà le jour de la reprise (C8)."
           },
           "reference": {
             "type": "string",

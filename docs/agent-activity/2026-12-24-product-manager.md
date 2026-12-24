@@ -151,3 +151,18 @@
 - **Limite** : un acte conservatoire ou un jugement n'a pas d'appel à lui dans la 0.1.0, car un appel
   demande un budget voté. Sa part se demande à la clôture.
 - **Pas fait** : aucun juriste, aucun comptable n'a relu. Aucun code.
+
+## Dernière passe avant l'Architecte : C5 et C8
+
+- **Autorisé par** : la mission du coordinateur. Décidé par délégation du PO, à confirmer par un juriste
+  (C5) et par un comptable (C8).
+- **Fait** :
+  - FR-033, 043 : un appel ordinaire envoyé au vendeur le jour de l'acte ou après passe à l'acheteur à la
+    confirmation. Cas chiffré, payé et impayé. Un exemple de 504,00 € est ajouté au contrat.
+  - FR-013, 033, 034 : la règle du titulaire vaut pour tout lot à plusieurs titulaires, usufruit compris.
+  - Relecture de C5, C8, C13 et C19 : la note de crédit porte sa pièce ; un appel passé compte dans l'écart
+    de l'acheteur seul ; « Ma part » montre à chaque titulaire les paiements et l'écart de son lot.
+- **À relire par le PO** : cette lecture des paiements et de l'écart, entre titulaires d'un même lot. Sans
+  elle, leur solde ne se recalcule pas.
+- **Contrôles** : toujours 80 points d'API. 171 égalités recalculées par un script jetable, aucun écart.
+- **Pas fait** : aucun juriste, aucun comptable n'a relu. Aucun code.
