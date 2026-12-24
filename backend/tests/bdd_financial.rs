@@ -7947,7 +7947,7 @@ async fn main() {
     ];
     let mut had_failures = false;
     for f in features {
-        let writer = FinancialWorld::cucumber().run(f).await;
+        let writer = FinancialWorld::cucumber().fail_on_skipped().run(f).await;
         if writer.execution_has_failed() {
             had_failures = true;
         }

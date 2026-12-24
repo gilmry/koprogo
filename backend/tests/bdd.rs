@@ -1,6 +1,7 @@
 #[path = "common/acp_test_helper.rs"]
 mod acp_test_helper;
 use acp_test_helper::ensure_default_acp_for_org;
+mod common;
 
 use cucumber::{given, then, when, World};
 use koprogo_api::application::dto::{
@@ -38,9 +39,27 @@ use testcontainers_modules::testcontainers::{runners::AsyncRunner, ContainerAsyn
 use tokio::time::sleep;
 use uuid::Uuid;
 
+/// L'API servie à deux organisations, et sa dernière réponse.
+struct DeuxOrganisations {
+    etat: actix_web::web::Data<koprogo_api::infrastructure::web::AppState>,
+    _conteneur: Option<ContainerAsync<Postgres>>,
+    a: Voisin,
+    b: Voisin,
+    statut: u16,
+    corps: serde_json::Value,
+}
+
+/// Une organisation : son immeuble, le lot qu'il contient, un syndic connecté.
+struct Voisin {
+    immeuble: Uuid,
+    lot: Uuid,
+    jeton: String,
+}
+
 #[derive(World)]
 #[world(init = Self::new)]
 pub struct BuildingWorld {
+    deux_organisations: Option<DeuxOrganisations>,
     use_cases: Option<Arc<BuildingUseCases>>,
     meeting_use_cases: Option<Arc<MeetingUseCases>>,
     document_use_cases: Option<Arc<DocumentUseCases>>,
@@ -134,6 +153,7 @@ impl std::fmt::Debug for BuildingWorld {
 impl BuildingWorld {
     async fn new() -> Self {
         Self {
+            deux_organisations: None,
             use_cases: None,
             meeting_use_cases: None,
             document_use_cases: None,
@@ -452,7 +472,7 @@ async fn main() {
     ];
     let mut had_failures = false;
     for f in features {
-        let writer = BuildingWorld::cucumber().run(f).await;
+        let writer = BuildingWorld::cucumber().fail_on_skipped().run(f).await;
         if writer.execution_has_failed() {
             had_failures = true;
         }
@@ -1125,6 +1145,147 @@ async fn when_list_buildings_for_first_org(world: &mut BuildingWorld) {
 
 #[then("I should not see buildings from the second organization")]
 async fn then_no_cross_org(_world: &mut BuildingWorld) {}
+
+impl DeuxOrganisations {
+    fn voisin(&self, nom: &str) -> &Voisin {
+        match nom {
+            "A" => &self.a,
+            _ => &self.b,
+        }
+    }
+
+    async fn lire(&mut self, chemin: &str, jeton: &str) {
+        use actix_web::{http::header, test, App};
+        let api = test::init_service(
+            App::new()
+                .app_data(self.etat.clone())
+                .configure(koprogo_api::infrastructure::web::configure_routes),
+        )
+        .await;
+        let requete = test::TestRequest::get()
+            .uri(&format!("/api/v1{chemin}"))
+            .insert_header((header::AUTHORIZATION, format!("Bearer {jeton}")))
+            .to_request();
+        let reponse = test::call_service(&api, requete).await;
+        self.statut = reponse.status().as_u16();
+        self.corps = serde_json::from_slice(&test::read_body(reponse).await).unwrap_or_default();
+    }
+
+    /// Les identifiants de lots rendus, que la réponse soit paginée ou non.
+    fn lots_rendus(&self) -> Vec<String> {
+        assert_eq!(self.statut, 200, "réponse : {}", self.corps);
+        let lots = self.corps.get("data").unwrap_or(&self.corps);
+        lots.as_array()
+            .unwrap_or_else(|| panic!("une liste de lots, reçu {}", self.corps))
+            .iter()
+            .map(|lot| lot["id"].as_str().unwrap_or_default().to_string())
+            .collect()
+    }
+}
+
+#[given("the API serves two organizations, each with a unit in its building")]
+async fn given_api_deux_organisations(world: &mut BuildingWorld) {
+    async fn installer(
+        etat: &actix_web::web::Data<koprogo_api::infrastructure::web::AppState>,
+        organisation: Uuid,
+    ) -> Voisin {
+        let immeuble = common::create_test_building(etat, organisation).await;
+        Voisin {
+            immeuble,
+            lot: common::create_test_unit(etat, immeuble).await,
+            jeton: common::register_and_login_with_role(etat, organisation, "syndic").await,
+        }
+    }
+    let (etat, _conteneur, org_a) = common::setup_test_db().await;
+    let org_b = common::create_test_organization(&etat).await;
+    world.deux_organisations = Some(DeuxOrganisations {
+        a: installer(&etat, org_a).await,
+        b: installer(&etat, org_b).await,
+        etat,
+        _conteneur,
+        statut: 0,
+        corps: serde_json::Value::Null,
+    });
+}
+
+#[when(regex = r"^a user from organization ([AB]) requests the unit of organization ([AB]) by ID$")]
+async fn when_lit_un_lot(world: &mut BuildingWorld, lecteur: String, cible: String) {
+    let api = world.deux_organisations.as_mut().expect("API servie");
+    let chemin = format!("/units/{}", api.voisin(&cible).lot);
+    let jeton = api.voisin(&lecteur).jeton.clone();
+    api.lire(&chemin, &jeton).await;
+}
+
+#[when(
+    regex = r"^a user from organization ([AB]) lists the units of organization ([AB])'s building$"
+)]
+async fn when_liste_les_lots_d_un_immeuble(
+    world: &mut BuildingWorld,
+    lecteur: String,
+    cible: String,
+) {
+    let api = world.deux_organisations.as_mut().expect("API servie");
+    let chemin = format!("/buildings/{}/units", api.voisin(&cible).immeuble);
+    let jeton = api.voisin(&lecteur).jeton.clone();
+    api.lire(&chemin, &jeton).await;
+}
+
+#[when(regex = r"^a user from organization ([AB]) lists all units$")]
+async fn when_liste_tous_les_lots(world: &mut BuildingWorld, lecteur: String) {
+    let api = world.deux_organisations.as_mut().expect("API servie");
+    let jeton = api.voisin(&lecteur).jeton.clone();
+    api.lire("/units?page=1&per_page=100", &jeton).await;
+}
+
+#[when("a superadmin lists all units")]
+async fn when_superadmin_liste_tous_les_lots(world: &mut BuildingWorld) {
+    let api = world.deux_organisations.as_mut().expect("API servie");
+    // Un superadmin n'appartient à aucune organisation.
+    let identifiants = LoginRequest {
+        email: format!("superadmin+{}@example.invalid", Uuid::new_v4()),
+        password: "Passw0rd!".to_string(),
+    };
+    let compte = RegisterRequest {
+        email: identifiants.email.clone(),
+        password: identifiants.password.clone(),
+        first_name: "Super".to_string(),
+        last_name: "Admin".to_string(),
+        role: "superadmin".to_string(),
+        organization_id: None,
+    };
+    let auth = api.etat.auth_use_cases.clone();
+    auth.register(compte).await.expect("créer le superadmin");
+    let jeton = auth.login(identifiants).await.expect("se connecter").token;
+    api.lire("/units?page=1&per_page=100", &jeton).await;
+}
+
+#[then(regex = r"^the response should be (\d+) (?:OK|Forbidden)$")]
+async fn then_statut(world: &mut BuildingWorld, attendu: u16) {
+    let api = world.deux_organisations.as_ref().expect("API servie");
+    assert_eq!(api.statut, attendu, "réponse : {}", api.corps);
+    let lot = api.a.lot.to_string();
+    assert_eq!(
+        api.corps.to_string().contains(&lot),
+        attendu == 200,
+        "un refus ne montre pas le lot, une lecture le rend : {}",
+        api.corps
+    );
+}
+
+#[then("only units from organization A are returned")]
+async fn then_lots_de_a_seuls(world: &mut BuildingWorld) {
+    let api = world.deux_organisations.as_ref().expect("API servie");
+    assert_eq!(api.lots_rendus(), [api.a.lot.to_string()]);
+}
+
+#[then("units from both organizations are returned")]
+async fn then_lots_des_deux(world: &mut BuildingWorld) {
+    let api = world.deux_organisations.as_ref().expect("API servie");
+    let rendus = api.lots_rendus();
+    for voisin in [&api.a, &api.b] {
+        assert!(rendus.contains(&voisin.lot.to_string()), "{rendus:?}");
+    }
+}
 
 // ============================================================================
 // BUG-WF14-2 — owner-level building isolation (Human Review v0.1.0).

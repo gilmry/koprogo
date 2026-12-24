@@ -489,6 +489,7 @@ async fn when_grant_consent(world: &mut IotWorld, ip: String) {
 }
 
 #[then(expr = "the consent is stored with granted = {word}")]
+#[then(expr = "the consent is updated with granted = {word}")]
 async fn then_consent_granted_flag(world: &mut IotWorld, expected: String) {
     let consent = world.last_consent.as_ref().expect("no consent stored");
     let expected_bool = expected == "true";
@@ -1087,6 +1088,7 @@ async fn then_not_consented(world: &mut IotWorld) {
 #[tokio::main]
 async fn main() {
     IotWorld::cucumber()
+        .fail_on_skipped()
         .run_and_exit("tests/features/iot_mqtt_boinc.feature")
         .await;
 }

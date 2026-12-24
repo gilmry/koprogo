@@ -498,7 +498,10 @@ async fn then_not_found(world: &mut AcpWorld) {
 #[tokio::main]
 async fn main() {
     use cucumber::writer::Stats as _;
-    let writer = AcpWorld::cucumber().run("tests/features/acp.feature").await;
+    let writer = AcpWorld::cucumber()
+        .fail_on_skipped()
+        .run("tests/features/acp.feature")
+        .await;
     if writer.execution_has_failed() {
         std::process::exit(1);
     }

@@ -156,6 +156,7 @@ Feature: Automatic AG Convocations
     # 9 coproprietaires recoivent un email
     # Jeanne Devos recoit un courrier recommande (pas d'email)
 
+  @allow.skipped @REL-18
   Scenario: Jeanne Devos recoit un courrier recommande (pas d'email — 82 ans)
     # Art. 3.87 §3: la convocation doit etre envoyee a TOUS les coproprietaires
     Given a sent convocation for the Residence du Parc Royal
@@ -181,11 +182,13 @@ Feature: Automatic AG Convocations
     When Emmanuel tries to delegate his proxy to himself
     Then an error "Cannot delegate to self" is returned
 
+  @allow.skipped @REL-18
   Scenario: Francois (syndic) ne peut pas etre mandataire — Art. 3.89 §9
     Given a sent convocation for the Residence du Parc Royal
     When Emmanuel tries to delegate his proxy to Francois (syndic)
     Then an error "Syndic cannot be proxy" is returned
 
+  @allow.skipped @REL-18
   Scenario: Ahmed (locataire) notifie mais sans droit de vote — Art. 3.87 §5 6°
     Given a sent convocation for the Residence du Parc Royal
     And Ahmed Mansouri is a tenant in the building
@@ -195,6 +198,7 @@ Feature: Automatic AG Convocations
     But Ahmed has no voting rights
     # Art. 3.87 §5 6°: le locataire doit etre informe de l'AG
 
+  @allow.skipped @REL-18
   Scenario: Alice ouvre l'email en premiere et confirme sa presence
     Given a sent convocation with 10 recipients
     When Alice opens the convocation email
@@ -205,6 +209,7 @@ Feature: Automatic AG Convocations
     Then will_attend_count should be incremented
     # Alice (presidente CdC) prepare l'AG depuis des semaines
 
+  @allow.skipped @REL-18
   Scenario: Rappel J-3 envoye a Emmanuel (email non ouvert)
     Given a sent convocation with meeting in 2 days
     And Emmanuel has not opened the email
@@ -214,6 +219,7 @@ Feature: Automatic AG Convocations
     And no reminder should be sent to Alice (already opened)
     And reminder_sent_at should be set for Emmanuel
 
+  @allow.skipped @REL-18
   Scenario: 2e convocation apres quorum non atteint en 1ere AG
     # Sans Philippe (1800) et Emmanuel (1280) presents:
     # 6640 - 3080 = 3560 tantiemes presents = 35.6% < 50% quorum
@@ -224,11 +230,13 @@ Feature: Automatic AG Convocations
     And first_meeting_id should be set
     # Art. 3.87 §5: aucun quorum requis pour la 2e convocation
 
+  @allow.skipped @REL-18
   Scenario: 2e convocation trop tot echoue (< 15 jours)
     Given a first meeting on a specific date
     When Francois tries to create a 2nd convocation only 10 days after
     Then an error containing "15 days after" is returned
 
+  @allow.skipped @REL-18
   Scenario: Meeting dans 5 jours echoue (< 15 jours legaux)
     When Francois tries to create a convocation for an AG in 5 days
     Then an error "Meeting date too soon" is returned

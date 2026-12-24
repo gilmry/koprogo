@@ -2007,6 +2007,7 @@ async fn when_get_tracking_summary(world: &mut GovernanceWorld) {
 }
 
 #[when("I cancel the convocation")]
+#[when("Francois cancels the convocation")]
 async fn when_cancel_convocation(world: &mut GovernanceWorld) {
     let uc = world.convocation_use_cases.as_ref().unwrap().clone();
     let id = world.last_convocation_id.unwrap();
@@ -8716,7 +8717,7 @@ async fn main() {
     ];
     let mut had_failures = false;
     for f in features {
-        let writer = GovernanceWorld::cucumber().run(f).await;
+        let writer = GovernanceWorld::cucumber().fail_on_skipped().run(f).await;
         if writer.execution_has_failed() {
             had_failures = true;
         }

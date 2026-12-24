@@ -4945,7 +4945,7 @@ async fn main() {
     ];
     let mut had_failures = false;
     for f in features {
-        let writer = OperationsWorld::cucumber().run(f).await;
+        let writer = OperationsWorld::cucumber().fail_on_skipped().run(f).await;
         if writer.execution_has_failed() {
             had_failures = true;
         }

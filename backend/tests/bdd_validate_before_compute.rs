@@ -836,6 +836,7 @@ async fn then_building_conformant(world: &mut VbcWorld, name: String) {
 async fn main() {
     use cucumber::writer::Stats as _;
     let writer = VbcWorld::cucumber()
+        .fail_on_skipped()
         .run("tests/features/validate_before_compute.feature")
         .await;
     if writer.execution_has_failed() {

@@ -8,31 +8,34 @@ Feature: Multi-tenancy isolation
     When I list buildings for the first organization
     Then I should not see buildings from the second organization
 
-  # Bug #B2 — Tests E2E 22/03/2026
+  # Bug #B2 — Tests E2E 22/03/2026. Ces quatre scénarios passent par les vraies
+  # routes : un cloisonnement prouvé sous la route ne prouve pas la route.
 
+  @security
   Scenario: Get unit by ID must verify organization ownership
-    Given a coproperty management system with two organizations
-    And organization A has a building with a unit
-    When a user from organization B requests that unit by ID
+    Given the API serves two organizations, each with a unit in its building
+    When a user from organization B requests the unit of organization A by ID
     Then the response should be 403 Forbidden
+    When a user from organization A requests the unit of organization A by ID
+    Then the response should be 200 OK
 
+  @security
   Scenario: List units by building must verify organization ownership
-    Given a coproperty management system with two organizations
-    And organization A has a building with units
-    When a user from organization B lists units for that building
+    Given the API serves two organizations, each with a unit in its building
+    When a user from organization B lists the units of organization A's building
     Then the response should be 403 Forbidden
+    When a user from organization A lists the units of organization A's building
+    Then only units from organization A are returned
 
+  @security
   Scenario: List paginated units must filter by organization
-    Given a coproperty management system with two organizations
-    And each organization has units in their buildings
+    Given the API serves two organizations, each with a unit in its building
     When a user from organization A lists all units
     Then only units from organization A are returned
-    And no units from organization B are visible
 
   Scenario: SuperAdmin can see all units across organizations
-    Given a coproperty management system with two organizations
-    And each organization has units in their buildings
-    When a superadmin lists all units without organization filter
+    Given the API serves two organizations, each with a unit in its building
+    When a superadmin lists all units
     Then units from both organizations are returned
 
   # BUG-WF14-2 (Human Review v0.1.0, 2026-04-01) — owner-level building isolation.

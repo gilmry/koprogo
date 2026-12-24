@@ -637,6 +637,7 @@ impl BuildingRepository for SqlxBuildingExistenceRepo {
 async fn main() {
     use cucumber::writer::Stats as _;
     let writer = PortfolioWorld::cucumber()
+        .fail_on_skipped()
         .run("tests/features/portfolio.feature")
         .await;
     if writer.execution_has_failed() {

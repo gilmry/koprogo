@@ -202,6 +202,7 @@ Feature: AGE Requests
     And syndic_notes should contain "pas urgents"
     # Diane (avocate) pourra contester — 5 coproprietaires representant 25.7% ont signe
 
+  @allow.skipped @REL-18
   Scenario: Auto-convocation apres expiration du delai de Francois (15 jours)
     Given a submitted AGE request by Marcel submitted 16 days ago
     When the system checks for expired requests
@@ -239,6 +240,7 @@ Feature: AGE Requests
     When Marcel withdraws the request
     Then the AGE request status should be "Withdrawn"
 
+  @allow.skipped @REL-18
   Scenario: Progression vers le seuil — pourcentages affiches
     Given an open AGE request by Marcel without cosignatories
     Then calculate_progress_percentage should return 0.0

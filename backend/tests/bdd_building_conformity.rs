@@ -395,6 +395,7 @@ async fn then_entity_is_conformant_true(world: &mut ConformityWorld) {
 async fn main() {
     use cucumber::writer::Stats as _;
     let writer = ConformityWorld::cucumber()
+        .fail_on_skipped()
         .run("tests/features/building_conformity.feature")
         .await;
     if writer.execution_has_failed() {

@@ -109,6 +109,7 @@ fn then_not_applicable(world: &mut CommunityGuardWorld) {
 async fn main() {
     use cucumber::writer::Stats as _;
     let writer = CommunityGuardWorld::cucumber()
+        .fail_on_skipped()
         .run("tests/features/community_accountant_forbidden.feature")
         .await;
     if writer.execution_has_failed() {

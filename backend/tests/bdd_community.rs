@@ -550,6 +550,7 @@ async fn given_user_exists_in_org(world: &mut CommunityWorld, email: String) {
 // NOTICE STEPS
 // ============================================================
 
+#[given("I create a notice:")]
 #[when("I create a notice:")]
 async fn when_create_notice(world: &mut CommunityWorld, step: &Step) {
     let (_, user_id) = world.get_first_owner_ids();
@@ -919,6 +920,7 @@ async fn given_a_notice_exists(world: &mut CommunityWorld) {
     world.last_notice_response = Some(resp);
 }
 
+#[given("I publish the notice")]
 #[when("I publish the notice")]
 async fn when_publish_notice(world: &mut CommunityWorld) {
     let (_, user_id) = world.get_first_owner_ids();
@@ -1680,6 +1682,7 @@ async fn then_skill_deleted(world: &mut CommunityWorld) {
 // SHARED OBJECT STEPS
 // ============================================================
 
+#[given(regex = r#"^"([^"]*)" shares an object:$"#)]
 #[when(regex = r#"^"([^"]*)" shares an object:$"#)]
 async fn when_share_object(world: &mut CommunityWorld, name: String, step: &Step) {
     let (_, user_id) = world.get_owner_ids(&name);
@@ -4179,6 +4182,7 @@ async fn given_sel_auth(world: &mut CommunityWorld, name: String) {
 
 // --- Create exchange offers ---
 
+#[given("I create a service exchange offer:")]
 #[when("I create a service exchange offer:")]
 async fn when_create_service_exchange(world: &mut CommunityWorld, step: &Step) {
     let uc = world.local_exchange_use_cases.as_ref().unwrap().clone();
@@ -5548,7 +5552,7 @@ async fn main() {
     ];
     let mut had_failures = false;
     for f in features {
-        let writer = CommunityWorld::cucumber().run(f).await;
+        let writer = CommunityWorld::cucumber().fail_on_skipped().run(f).await;
         if writer.execution_has_failed() {
             had_failures = true;
         }

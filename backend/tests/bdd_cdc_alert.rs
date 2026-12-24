@@ -486,6 +486,7 @@ async fn then_alert_visible_at(world: &mut CdcAlertWorld, meeting_name: String) 
 async fn main() {
     use cucumber::writer::Stats as _;
     let writer = CdcAlertWorld::cucumber()
+        .fail_on_skipped()
         .run("tests/features/cdc_alert.feature")
         .await;
     if writer.execution_has_failed() {

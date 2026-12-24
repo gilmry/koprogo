@@ -58,8 +58,8 @@ Feature: Validate-before-compute on use-cases (Track H Story H2 FR-H2)
     Given a non-conformant building "Drift Manor" with 1 unit summing to 997.5
     When admin adds the missing unit on "Drift Manor" with quota 2.5
     Then the building "Drift Manor" is conformant
-    And syndic submits a new expense on building "Drift Manor"
-    And the use-case succeeds
+    When syndic submits a new expense on building "Drift Manor"
+    Then the use-case succeeds
 
   # ============================================================================
   # @negative — building inexistant → erreur cohérente (pas de panic)

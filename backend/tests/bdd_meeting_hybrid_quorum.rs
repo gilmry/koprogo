@@ -204,6 +204,7 @@ fn then_mode_succeeds(world: &mut MeetingHybridQuorumWorld) {
 #[tokio::main]
 async fn main() {
     MeetingHybridQuorumWorld::cucumber()
+        .fail_on_skipped()
         .run_and_exit("tests/features/meeting_hybrid_quorum.feature")
         .await;
 }

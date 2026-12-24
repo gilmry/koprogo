@@ -368,6 +368,7 @@ async fn then_guard_refuse_validation(world: &mut ListWorld) {
 async fn main() {
     use cucumber::writer::Stats as _;
     let writer = ListWorld::cucumber()
+        .fail_on_skipped()
         .run("tests/features/list_buildings_role_based.feature")
         .await;
     if writer.execution_has_failed() {

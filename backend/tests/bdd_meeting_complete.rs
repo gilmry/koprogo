@@ -239,6 +239,7 @@ fn then_contains_type(world: &mut MeetingCompleteWorld, type_name: String) {
 #[tokio::main]
 async fn main() {
     MeetingCompleteWorld::cucumber()
+        .fail_on_skipped()
         .run_and_exit("tests/features/meeting_complete.feature")
         .await;
 }

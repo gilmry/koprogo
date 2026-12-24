@@ -127,6 +127,7 @@ Feature: Expenses and Invoice Workflow
   # Art. 3.86 §3 (charges communes), Art. 3.89 §5 (obligations syndic)
   # =================================================================
 
+  @allow.skipped @REL-17
   Scenario: Workflow complet — Facture toiture 45.000 EUR HTVA avec impact financier
     # Gisele (comptable) saisit la facture de Toitures Bruxelles (Hassan)
     Given the building "Residence du Parc Royal" with 182 lots and 10000 tantiemes
@@ -180,6 +181,7 @@ Feature: Expenses and Invoice Workflow
     Then the expense status should be "Paid"
     And the paid_at date should be set
 
+  @allow.skipped @REL-17
   Scenario: Impact financier asymetrique — personas vulnerables
     # Art. 3.86 §3: charges communes proportionnelles aux quotes-parts
     Given an approved expense of 54450.00 EUR TTC for the Residence du Parc Royal
@@ -191,6 +193,7 @@ Feature: Expenses and Invoice Workflow
     # Pour Marguerite: 2069 EUR = 1.7 mois de pension de survie (1200 EUR/mois)
     # Un echelonnement sur 6 mois est vital pour elles
 
+  @allow.skipped @REL-17
   Scenario: Rejet par Diane — non-conformite juridique (2 devis au lieu de 3)
     Given a Works expense in status "PendingApproval"
     And only 2 quotes have been presented (Belgian law requires 3 for > 5000 EUR)
@@ -202,16 +205,19 @@ Feature: Expenses and Invoice Workflow
     When Gisele resubmits the expense for approval
     Then the expense status should be "PendingApproval"
 
+  @allow.skipped @REL-17
   Scenario: Rejet sans motif interdit
     Given an expense in status "PendingApproval"
     When Francois tries to reject without a reason
     Then an error "Rejection reason cannot be empty" is returned
 
+  @allow.skipped @REL-17
   Scenario: Paiement impossible sans approbation prealable
     Given an expense in status "Draft"
     When Francois tries to mark the expense as paid
     Then an error "invoice must be approved first" is returned
 
+  @allow.skipped @REL-17
   Scenario: TVA belge a 6% — renovation immeuble > 10 ans (Residence 1965)
     When Gisele creates an expense with TVA:
       | description      | Ravalement facade nord                |
@@ -221,6 +227,7 @@ Feature: Expenses and Invoice Workflow
     And the amount_incl_vat should be 5300.00
     # Le taux de 6% s'applique car l'immeuble date de 1965 (> 10 ans)
 
+  @allow.skipped @REL-17
   Scenario: Facture travaux sans rapport prestataire bloquee
     Given a Works expense in status "PendingApproval"
     And no contractor_report_id is linked
