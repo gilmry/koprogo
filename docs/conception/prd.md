@@ -68,6 +68,18 @@ Il le dit au syndic, qui le fait lui-même : mettre à jour la fiche BCE de l'AC
 recommandés, afficher les documents à l'entrée, tenir le registre au siège, et suivre
 les actes notariés.
 
+### Deux limites de la comptabilité
+
+Décidé par délégation du PO. L'écran de la reprise les dit au syndic.
+
+- **Le roulement permanent ne s'augmente pas.** Aucun geste ne l'appelle en 0.1.0. Il vaut ce que
+  la reprise a inscrit, ou ce que laisse la dernière clôture. Une ACP neuve part du montant donné à
+  la reprise, zéro au besoin : une vente n'y rend alors aucun roulement.
+- **Des travaux appelés avant la reprise et pas encore facturés ne se suivent pas à part.** Leur
+  argent entre dans la différence entre le roulement du jour et le permanent. La première clôture
+  le rendrait aux lots. L'écran conseille de faire la reprise une fois ces travaux facturés. (À
+  confirmer par un comptable)
+
 ## 4. Mots
 
 Le glossaire du brief (section 8) est figé. S'y ajoutent :
@@ -455,12 +467,26 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-016 : Reprendre une ACP déjà en vie
 - **En tant que** syndic, **je veux** inscrire la situation de départ, **afin de** ne pas
   attendre un dossier parfait.
-- **Règles** : A3, A4, C19, M2. **Loi** : 3.89 § 5, 7°. **Brief** : capacités 1 et 6.
+- **Règles** : A3, A4, C2, C8, C19, M2. **Loi** : 3.86 § 3, 3.89 § 5, 7°. **Brief** : capacités 1 et 6.
 - **Critères** :
   - Soldes, deux fonds, derniers PV et mandat en cours s'inscrivent à une date de
     reprise, avec leurs pièces.
   - Aux Tilleuls : 14 975,00 € en banque et 25,00 € dus par Nadia font 3 000,00 € de
     roulement et 12 000,00 € de réserve. L'ACP ne doit rien.
+  - La reprise dit deux montants : le roulement du jour et, dedans, le roulement permanent, lu dans
+    les derniers comptes approuvés. Ils sont égaux si elle suit une clôture. (Décidé par délégation
+    du PO, à confirmer par un comptable)
+  - Autre cas, reprise le 1er juillet 2027 : 3 400,00 € de roulement, dont 3 000,00 € permanents. De
+    juillet à décembre, 6 000,00 € sont appelés hors réserve et 5 500,00 € validés. Si Nadia vend A2
+    en décembre, on lui rend 480,00 €, pas 544,00 €. La première clôture rend 144,00 € à A2 : 64,00 €
+    d'avant la reprise, à qui avait le lot le 1er juillet, donc Nadia, et 80,00 € d'après, selon les
+    appels et les charges de chacune (FR-043). Le roulement revient à 3 000,00 €. (Décidé par
+    délégation du PO, à confirmer par un comptable)
+  - La reprise demande les charges ordinaires de l'exercice précédent, avec leur pièce : 12 000,00 €
+    pour 2026. En cours d'exercice, elle demande aussi celles de l'exercice entamé, d'avant la
+    reprise. Elles fixent la réserve minimum des budgets suivants (FR-030). Si elles manquent, elles
+    sont listées comme manquantes et la reprise passe. (Décidé par délégation du PO, à confirmer par
+    un comptable)
   - Le mandat de Bruno est échu : il peut quand même faire la reprise. Sans syndic, l'ACP en
     nomme d'abord un, qui la fait. Sofia ne voit jamais les comptes.
   - Ce que l'ACP doit s'inscrit créancier par créancier, avec sa facture. La somme des lignes
@@ -473,9 +499,14 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     avec deux créanciers.
   - `@negative` : trésorerie et sommes dues à l'ACP différentes des deux fonds et des
     dettes, l'écart est montré et bloque la validation ; dettes sans ligne, ou dont la somme est
-    fausse.
+    fausse ; roulement permanent absent ou négatif ; charges ordinaires sans pièce, ou deux lignes
+    pour le même exercice.
   - `@edge` : mandat du syndic déjà échu à la reprise, mode restreint aussitôt ; la reprise qui
-    corrige garde les dettes déjà payées.
+    corrige garde les dettes déjà payées ; reprise au 1er juillet, les 400,00 € d'écart d'avant sont
+    rendus une seule fois, à la première clôture ; roulement du jour de 2 800,00 € pour 3 000,00 €
+    permanents, la première clôture réclame 200,00 €, dont 32,00 € pour A2 ; ACP neuve, roulement
+    permanent à zéro, la vente ne rend et n'appelle rien ; charges de 2026 absentes, la reprise est
+    validée et le budget suivant montre un repère.
   - `@security` : une reprise validée ne se refait pas, elle se corrige par un acte qui la
     remplace ; Nadia n'y lit pas l'IBAN d'un créancier.
 
@@ -665,16 +696,34 @@ lots.
   capacité 5.
 - **Critères** :
   - Budgets ordinaire et extraordinaire sont joints à l'ordre du jour.
-  - Charges ordinaires de l'an passé : 12 000 €. Une réserve sous 600 € est signalée,
-    sauf renonciation votée aux quatre cinquièmes.
+  - Réserve minimum : 5 % des charges ordinaires validées de l'exercice précédent, payées ou non,
+    arrondis au centime du dessus. Une réserve plus basse est signalée, sauf renonciation votée aux
+    quatre cinquièmes. Elle ne bloque pas la proposition. (Décidé par délégation du PO)
+
+    | Budget proposé | Base | Minimum | L'écran dit |
+    |---|---|---|---|
+    | 2027, 12 000,00 € | 12 000,00 € de charges en 2026, lus à la reprise | 600,00 € | minimum légal |
+    | 2028, 12 000,00 € | 11 000,00 € validés en 2027, dont 600,00 € impayés | 550,00 € | minimum légal |
+    | 2028, proposé en novembre 2027 | 12 000,00 € de charges en 2026 | 600,00 € | minimum calculé sur 2026, dernier exercice fini |
+    | 2027, charges de 2026 inconnues | 12 000,00 € du budget proposé | 600,00 € | repère, pas le minimum légal |
+
+  - La base est toujours montrée, avec son origine. Le repère est décidé par délégation du PO, à
+    confirmer par un comptable.
+  - Une ACP a cinq ans après sa réception provisoire pour avoir une réserve. Un exercice qui finit
+    avant ce cinquième anniversaire montre le minimum ou le repère, sans signaler de manquement.
+    (Décidé par délégation du PO, à confirmer par un juriste)
+  - Un budget extraordinaire n'a pas de réserve minimum.
   - À la reprise, le budget 2027 a été voté avant l'inscription de l'ACP : Bruno l'inscrit avec
     le PV. Il est voté dès son inscription, affiché « décision antérieure », et permet
     d'appeler. Tous les copropriétaires en sont prévenus.
 - **Tests** :
   - `@happy` : deux budgets votés ; un budget antérieur, avec son PV, annoncé à tous.
   - `@negative` : un seul budget à l'ordre du jour ; budget antérieur sans PV.
-  - `@edge` : réception provisoire il y a cinq ans jour pour jour ; première année sans
-    exercice précédent.
+  - `@edge` : 10 000,10 € de charges, le minimum est de 500,01 € ; réception provisoire le 31 décembre
+    2022, un budget 2027 à 0,00 € de réserve est signalé ; réception le 1er janvier 2023, le même
+    budget ne l'est pas ; première année sans exercice précédent, l'écran montre 600,00 € comme
+    repère et ne signale aucun manquement ; réserve de 550,00 € pour un minimum de 550,00 €, rien
+    n'est signalé, à 549,99 € elle l'est ; renonciation votée, rien n'est signalé.
   - `@security` : un budget non voté ne permet aucun appel ; une décision datée d'après
     l'inscription n'est pas acceptée comme antérieure ; le PV est lisible de tous ;
     un budget antérieur n'est jamais inscrit sans son annonce.
@@ -1216,7 +1265,12 @@ met à jour ni ne se supprime en SQL.
 - L'écart de clôture entre dans le solde à la clôture. Vendeur et acheteur ont chacun le leur, et
   l'acheteur part de zéro, moins le roulement appelé (C8, C19).
 - L'avoir d'un lot se rembourse-t-il quand la même personne doit pour un autre lot ? (C19)
-- La base du roulement remboursé à la vente : celui du début de l'exercice (C8).
+- La base du roulement rendu à la vente : le roulement permanent, sans l'écart d'un exercice pas
+  encore clos, ni avance de travaux, ni argent reçu sans lot (C8).
+- La reprise en cours d'exercice : deux montants de roulement, et leur différence rendue à la
+  première clôture à qui avait le lot le jour de la reprise (C8).
+- Que faire de travaux appelés avant la reprise et pas encore facturés ? (section 3)
+- La réserve minimum : sa base et le repère quand cette base manque (C2).
 - L'exercice : douze mois, début fixé par le ROI, ouverture sans acte (C20).
 - La TVA sur les factures : la 0.1.0 encode des montants TVA comprise.
 

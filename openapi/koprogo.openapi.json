@@ -4099,56 +4099,135 @@
                 "schema": {
                   "$ref": "#/components/schemas/Reprise"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000043",
-                  "date": "2027-01-01",
-                  "compte_roulement_centimes": 297500,
-                  "compte_reserve_centimes": 1200000,
-                  "especes_centimes": 0,
-                  "roulement_centimes": 300000,
-                  "reserve_centimes": 1200000,
-                  "dettes_centimes": 0,
-                  "soldes": [
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000040",
-                      "centimes": 0
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000006",
-                      "centimes": -2500
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000050",
-                      "centimes": 0
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000051",
-                      "centimes": 0
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000052",
-                      "centimes": 0
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000053",
-                      "centimes": 0
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000054",
-                      "centimes": 0
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000055",
-                      "centimes": 0
+                "examples": {
+                  "debut_exercice": {
+                    "summary": "Reprise au 1er janvier, après une clôture",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000043",
+                      "date": "2027-01-01",
+                      "compte_roulement_centimes": 297500,
+                      "compte_reserve_centimes": 1200000,
+                      "especes_centimes": 0,
+                      "roulement_centimes": 300000,
+                      "roulement_permanent_centimes": 300000,
+                      "reserve_centimes": 1200000,
+                      "dettes_centimes": 0,
+                      "soldes": [
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                          "centimes": -2500
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000054",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000055",
+                          "centimes": 0
+                        }
+                      ],
+                      "pieces": [
+                        "0193f0a1-7c00-7000-8000-000000000083"
+                      ],
+                      "manquants": [
+                        "PV de 2023"
+                      ],
+                      "charges_ordinaires": [
+                        {
+                          "exercice": 2026,
+                          "centimes": 1200000,
+                          "piece": "0193f0a1-7c00-7000-8000-000000000084"
+                        }
+                      ],
+                      "dettes": []
                     }
-                  ],
-                  "pieces": [
-                    "0193f0a1-7c00-7000-8000-000000000083"
-                  ],
-                  "manquants": [
-                    "PV de 2023"
-                  ],
-                  "dettes": []
+                  },
+                  "en_cours_exercice": {
+                    "summary": "Autre cas : reprise le 1er juillet, en cours d'exercice",
+                    "description": "Roulement de 3 400,00 €, dont 3 000,00 € permanents. Les 400,00 € d'écart viennent de janvier à juin : 6 000,00 € appelés hors réserve, moins 5 600,00 € de charges. La première clôture les rend à qui avait les lots le 1er juillet. Une vente avant elle rend 480,00 € pour A2, pas 544,00 €.",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-0000000000c0",
+                      "date": "2027-07-01",
+                      "compte_roulement_centimes": 340000,
+                      "compte_reserve_centimes": 1230000,
+                      "especes_centimes": 0,
+                      "roulement_centimes": 340000,
+                      "roulement_permanent_centimes": 300000,
+                      "reserve_centimes": 1230000,
+                      "dettes_centimes": 0,
+                      "soldes": [
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000054",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000055",
+                          "centimes": 0
+                        }
+                      ],
+                      "pieces": [
+                        "0193f0a1-7c00-7000-8000-0000000000c1"
+                      ],
+                      "manquants": [],
+                      "charges_ordinaires": [
+                        {
+                          "exercice": 2026,
+                          "centimes": 1200000,
+                          "piece": "0193f0a1-7c00-7000-8000-000000000084"
+                        },
+                        {
+                          "exercice": 2027,
+                          "centimes": 560000,
+                          "piece": "0193f0a1-7c00-7000-8000-0000000000c1"
+                        }
+                      ],
+                      "dettes": []
+                    }
+                  }
                 }
               }
             }
@@ -4256,60 +4335,138 @@
               "schema": {
                 "$ref": "#/components/schemas/RepriseDemande"
               },
-              "example": {
-                "date": "2027-01-01",
-                "compte_roulement_centimes": 297500,
-                "compte_reserve_centimes": 1200000,
-                "especes_centimes": 0,
-                "roulement_centimes": 300000,
-                "reserve_centimes": 1200000,
-                "dettes_centimes": 0,
-                "soldes": [
-                  {
-                    "lot": "0193f0a1-7c00-7000-8000-000000000040",
-                    "centimes": 0
-                  },
-                  {
-                    "lot": "0193f0a1-7c00-7000-8000-000000000006",
-                    "centimes": -2500
-                  },
-                  {
-                    "lot": "0193f0a1-7c00-7000-8000-000000000050",
-                    "centimes": 0
-                  },
-                  {
-                    "lot": "0193f0a1-7c00-7000-8000-000000000051",
-                    "centimes": 0
-                  },
-                  {
-                    "lot": "0193f0a1-7c00-7000-8000-000000000052",
-                    "centimes": 0
-                  },
-                  {
-                    "lot": "0193f0a1-7c00-7000-8000-000000000053",
-                    "centimes": 0
-                  },
-                  {
-                    "lot": "0193f0a1-7c00-7000-8000-000000000054",
-                    "centimes": 0
-                  },
-                  {
-                    "lot": "0193f0a1-7c00-7000-8000-000000000055",
-                    "centimes": 0
+              "examples": {
+                "debut_exercice": {
+                  "summary": "Reprise au 1er janvier, après une clôture",
+                  "value": {
+                    "date": "2027-01-01",
+                    "compte_roulement_centimes": 297500,
+                    "compte_reserve_centimes": 1200000,
+                    "especes_centimes": 0,
+                    "roulement_centimes": 300000,
+                    "roulement_permanent_centimes": 300000,
+                    "reserve_centimes": 1200000,
+                    "dettes_centimes": 0,
+                    "soldes": [
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                        "centimes": -2500
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000054",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000055",
+                        "centimes": 0
+                      }
+                    ],
+                    "pieces": [
+                      "0193f0a1-7c00-7000-8000-000000000083"
+                    ],
+                    "manquants": [
+                      "PV de 2023"
+                    ],
+                    "charges_ordinaires": [
+                      {
+                        "exercice": 2026,
+                        "centimes": 1200000,
+                        "piece": "0193f0a1-7c00-7000-8000-000000000084"
+                      }
+                    ],
+                    "dettes": []
                   }
-                ],
-                "pieces": [
-                  "0193f0a1-7c00-7000-8000-000000000083"
-                ],
-                "manquants": [
-                  "PV de 2023"
-                ],
-                "dettes": []
+                },
+                "en_cours_exercice": {
+                  "summary": "Autre cas : reprise le 1er juillet, en cours d'exercice",
+                  "description": "Roulement de 3 400,00 €, dont 3 000,00 € permanents. Les 400,00 € d'écart viennent de janvier à juin : 6 000,00 € appelés hors réserve, moins 5 600,00 € de charges. La première clôture les rend à qui avait les lots le 1er juillet. Une vente avant elle rend 480,00 € pour A2, pas 544,00 €.",
+                  "value": {
+                    "date": "2027-07-01",
+                    "compte_roulement_centimes": 340000,
+                    "compte_reserve_centimes": 1230000,
+                    "especes_centimes": 0,
+                    "roulement_centimes": 340000,
+                    "roulement_permanent_centimes": 300000,
+                    "reserve_centimes": 1230000,
+                    "dettes_centimes": 0,
+                    "soldes": [
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000054",
+                        "centimes": 0
+                      },
+                      {
+                        "lot": "0193f0a1-7c00-7000-8000-000000000055",
+                        "centimes": 0
+                      }
+                    ],
+                    "pieces": [
+                      "0193f0a1-7c00-7000-8000-0000000000c1"
+                    ],
+                    "manquants": [],
+                    "charges_ordinaires": [
+                      {
+                        "exercice": 2026,
+                        "centimes": 1200000,
+                        "piece": "0193f0a1-7c00-7000-8000-000000000084"
+                      },
+                      {
+                        "exercice": 2027,
+                        "centimes": 560000,
+                        "piece": "0193f0a1-7c00-7000-8000-0000000000c1"
+                      }
+                    ],
+                    "dettes": []
+                  }
+                }
               }
             }
           }
         },
-        "description": "Le syndic, même échu. Une reprise validée ne se modifie pas : une nouvelle la remplace."
+        "description": "Le syndic, même échu. Une reprise validée ne se modifie pas : une nouvelle la remplace. Elle dit deux montants pour le roulement : celui du jour et, dedans, le permanent (C8). Les charges ordinaires d'avant servent à la réserve minimum (C2). Des travaux appelés avant la reprise et pas encore facturés ne se distinguent pas : la 0.1.0 ne sait pas les suivre à part."
       }
     },
     "/api/v1/acps/{acp}/assemblees": {
@@ -7260,42 +7417,116 @@
                 "schema": {
                   "$ref": "#/components/schemas/Budget"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000016",
-                  "exercice": 2027,
-                  "nature": "ordinaire",
-                  "etat": "propose",
-                  "total_centimes": 1200000,
-                  "reserve_centimes": 60000,
-                  "reserve_minimum_centimes": 60000,
-                  "point": "0193f0a1-7c00-7000-8000-000000000067",
-                  "lignes": [
-                    {
-                      "libelle": "Assurance incendie",
-                      "centimes": 120000,
-                      "cle": "quotites"
-                    },
-                    {
-                      "libelle": "Nettoyage",
-                      "centimes": 480000,
-                      "cle": "quotites"
-                    },
-                    {
-                      "libelle": "Eau et électricité communes",
-                      "centimes": 390000,
-                      "cle": "quotites"
-                    },
-                    {
-                      "libelle": "Entretien technique",
-                      "centimes": 90000,
-                      "cle": "quotites"
-                    },
-                    {
-                      "libelle": "Frais du syndic, sur pièces",
-                      "centimes": 120000,
-                      "cle": "quotites"
+                "examples": {
+                  "ordinaire_2027": {
+                    "summary": "Budget ordinaire 2027",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000016",
+                      "exercice": 2027,
+                      "nature": "ordinaire",
+                      "etat": "propose",
+                      "total_centimes": 1200000,
+                      "reserve_centimes": 60000,
+                      "reserve_minimum_centimes": 60000,
+                      "reserve_minimum_base_centimes": 1200000,
+                      "reserve_minimum_origine": "exercice_precedent",
+                      "reserve_minimum_exercice": 2026,
+                      "reserve_insuffisante": false,
+                      "point": "0193f0a1-7c00-7000-8000-000000000067",
+                      "lignes": [
+                        {
+                          "libelle": "Assurance incendie",
+                          "centimes": 120000,
+                          "cle": "quotites"
+                        },
+                        {
+                          "libelle": "Nettoyage",
+                          "centimes": 480000,
+                          "cle": "quotites"
+                        },
+                        {
+                          "libelle": "Eau et électricité communes",
+                          "centimes": 390000,
+                          "cle": "quotites"
+                        },
+                        {
+                          "libelle": "Entretien technique",
+                          "centimes": 90000,
+                          "cle": "quotites"
+                        },
+                        {
+                          "libelle": "Frais du syndic, sur pièces",
+                          "centimes": 120000,
+                          "cle": "quotites"
+                        }
+                      ]
                     }
-                  ]
+                  },
+                  "ordinaire_2028": {
+                    "summary": "L'année d'après",
+                    "description": "11 000,00 € de charges ordinaires validées en 2027, dont 600,00 € impayés : 5 % font 550,00 €, quel que soit le budget proposé (C2).",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-0000000000c3",
+                      "exercice": 2028,
+                      "nature": "ordinaire",
+                      "etat": "propose",
+                      "total_centimes": 1200000,
+                      "reserve_centimes": 60000,
+                      "reserve_minimum_centimes": 55000,
+                      "reserve_minimum_base_centimes": 1100000,
+                      "reserve_minimum_origine": "exercice_precedent",
+                      "reserve_minimum_exercice": 2027,
+                      "reserve_insuffisante": false,
+                      "point": "0193f0a1-7c00-7000-8000-0000000000c2",
+                      "lignes": [
+                        {
+                          "libelle": "Assurance incendie",
+                          "centimes": 120000,
+                          "cle": "quotites"
+                        },
+                        {
+                          "libelle": "Nettoyage",
+                          "centimes": 480000,
+                          "cle": "quotites"
+                        },
+                        {
+                          "libelle": "Eau et électricité communes",
+                          "centimes": 390000,
+                          "cle": "quotites"
+                        },
+                        {
+                          "libelle": "Entretien technique",
+                          "centimes": 90000,
+                          "cle": "quotites"
+                        },
+                        {
+                          "libelle": "Frais du syndic, sur pièces",
+                          "centimes": 120000,
+                          "cle": "quotites"
+                        }
+                      ]
+                    }
+                  },
+                  "extraordinaire": {
+                    "summary": "Budget extraordinaire de travaux",
+                    "description": "La réserve minimum ne le concerne pas : ses champs sont absents.",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-0000000000c4",
+                      "exercice": 2027,
+                      "nature": "extraordinaire",
+                      "etat": "propose",
+                      "total_centimes": 1000000,
+                      "reserve_centimes": 0,
+                      "point": "0193f0a1-7c00-7000-8000-000000000068",
+                      "lignes": [
+                        {
+                          "libelle": "Toiture",
+                          "centimes": 1000000,
+                          "cle": "quotites"
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -7440,7 +7671,7 @@
             }
           }
         },
-        "description": "Avec « point » : mis au vote. Avec « decision_anterieure » : déjà voté avant l'inscription de l'ACP, PV à l'appui (A8). L'un ou l'autre, jamais les deux. Avec « decision_anterieure », tous les copropriétaires sont prévenus dans la même transaction (A8). Le budget répond « propose » avec un point, « vote » dès l'inscription avec une décision antérieure."
+        "description": "Avec « point » : mis au vote. Avec « decision_anterieure » : déjà voté avant l'inscription de l'ACP, PV à l'appui (A8). L'un ou l'autre, jamais les deux. Avec « decision_anterieure », tous les copropriétaires sont prévenus dans la même transaction (A8). Le budget répond « propose » avec un point, « vote » dès l'inscription avec une décision antérieure. La réserve minimum d'un budget ordinaire se calcule sur les charges ordinaires validées de l'exercice précédent, pas sur le budget proposé (C2)."
       }
     },
     "/api/v1/acps/{acp}/contrats": {
@@ -9876,6 +10107,10 @@
                       "total_centimes": 1200000,
                       "reserve_centimes": 60000,
                       "reserve_minimum_centimes": 60000,
+                      "reserve_minimum_base_centimes": 1200000,
+                      "reserve_minimum_origine": "exercice_precedent",
+                      "reserve_minimum_exercice": 2026,
+                      "reserve_insuffisante": false,
                       "point": "0193f0a1-7c00-7000-8000-000000000067",
                       "lignes": [
                         {
@@ -9915,6 +10150,7 @@
                   "especes_centimes": 0,
                   "tresorerie_centimes": 1537899,
                   "roulement_centimes": 589999,
+                  "roulement_permanent_centimes": 300000,
                   "reserve_centimes": 1215000,
                   "autres_creances_centimes": 0,
                   "dettes_centimes": 0,
@@ -10000,6 +10236,7 @@
                     "compte_reserve_centimes": 1200000,
                     "especes_centimes": 0,
                     "roulement_centimes": 300000,
+                    "roulement_permanent_centimes": 300000,
                     "reserve_centimes": 1200000,
                     "dettes_centimes": 0,
                     "soldes": [
@@ -10041,6 +10278,13 @@
                     ],
                     "manquants": [
                       "PV de 2023"
+                    ],
+                    "charges_ordinaires": [
+                      {
+                        "exercice": 2026,
+                        "centimes": 1200000,
+                        "piece": "0193f0a1-7c00-7000-8000-000000000084"
+                      }
                     ],
                     "dettes": []
                   },
@@ -14180,6 +14424,7 @@
           "compte_reserve_centimes",
           "especes_centimes",
           "roulement_centimes",
+          "roulement_permanent_centimes",
           "reserve_centimes",
           "dettes_centimes",
           "soldes",
@@ -14221,9 +14466,17 @@
             "type": "integer",
             "format": "int64",
             "example": 300000,
-            "description": "Montant en centimes",
+            "description": "Tout le roulement le jour de la reprise, en centimes, écart de l'exercice entamé compris.",
             "minimum": -10000000000,
             "maximum": 10000000000
+          },
+          "roulement_permanent_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 300000,
+            "minimum": 0,
+            "maximum": 10000000000,
+            "description": "Dans « roulement_centimes », le roulement permanent, en centimes : celui des derniers comptes approuvés. Zéro si l'ACP n'en a pas. Il est égal à « roulement_centimes » si la reprise suit une clôture. Il sert de base à chaque vente (C8). Leur différence est l'écart d'avant la reprise : la première clôture le rend ou le réclame à qui avait le lot le jour de la reprise. La 0.1.0 n'a aucun geste pour l'augmenter ensuite."
           },
           "reserve_centimes": {
             "type": "integer",
@@ -14274,6 +14527,14 @@
               "maxLength": 200
             },
             "maxItems": 50
+          },
+          "charges_ordinaires": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChargesOrdinaires"
+            },
+            "maxItems": 2,
+            "description": "Les charges ordinaires de l'exercice précédent et, si la reprise se fait en cours d'exercice, celles de l'exercice entamé (C2). Un exercice sans ligne est ajouté à « manquants » par le serveur, et la réserve minimum n'est alors qu'un repère."
           },
           "remplace": {
             "type": "string",
@@ -15957,7 +16218,6 @@
           "etat",
           "total_centimes",
           "reserve_centimes",
-          "reserve_minimum_centimes",
           "lignes"
         ],
         "properties": {
@@ -16000,13 +16260,44 @@
             "type": "integer",
             "format": "int64",
             "example": 60000,
-            "description": "Montant en centimes"
+            "description": "Ce que le budget appelle pour la réserve, en centimes. Zéro si le budget n'appelle rien pour elle."
           },
           "reserve_minimum_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 60000,
-            "description": "Montant en centimes"
+            "description": "5 % de « reserve_minimum_base_centimes », arrondi au centime du dessus, en centimes (C2). Absent d'un budget extraordinaire.",
+            "minimum": 0
+          },
+          "reserve_minimum_base_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1200000,
+            "minimum": 0,
+            "description": "Les charges ordinaires dont on prend 5 %, en centimes. Absent d'un budget extraordinaire."
+          },
+          "reserve_minimum_origine": {
+            "type": "string",
+            "enum": [
+              "exercice_precedent",
+              "dernier_exercice_fini",
+              "budget_propose"
+            ],
+            "example": "exercice_precedent",
+            "description": "D'où vient la base. « exercice_precedent » : les charges ordinaires validées de l'exercice qui précède celui du budget. « dernier_exercice_fini » : cet exercice n'était pas fini le jour de la proposition. « budget_propose » : aucun montant connu ; ce n'est qu'un repère, pas le minimum légal, et l'écran le dit (C2). Absent d'un budget extraordinaire."
+          },
+          "reserve_minimum_exercice": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2026,
+            "minimum": 2000,
+            "maximum": 2100,
+            "description": "L'exercice dont vient la base. Absent avec « budget_propose » et d'un budget extraordinaire."
+          },
+          "reserve_insuffisante": {
+            "type": "boolean",
+            "example": false,
+            "description": "Vrai si « reserve_centimes » est sous le minimum légal. Jamais vrai avec « budget_propose », ni pour un exercice fini avant le cinquième anniversaire de la réception provisoire, ni après une renonciation votée aux quatre cinquièmes (C2). C'est un signalement : il n'empêche pas de proposer. Absent d'un budget extraordinaire."
           },
           "point": {
             "type": "string",
@@ -17047,6 +17338,7 @@
           "recettes_centimes",
           "depenses_centimes",
           "roulement_centimes",
+          "roulement_permanent_centimes",
           "reserve_centimes",
           "especes_centimes",
           "mouvements",
@@ -17097,7 +17389,13 @@
             "type": "integer",
             "format": "int64",
             "example": 300000,
-            "description": "Montant en centimes"
+            "description": "Tout le fonds de roulement, en centimes : le permanent, l'écart de l'exercice pas encore clos, les avances de travaux et l'argent reçu sans lot."
+          },
+          "roulement_permanent_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 300000,
+            "description": "Dans « roulement_centimes », la part permanente, en centimes : le roulement qui reste après la dernière clôture, moins les avances de travaux, ou à défaut celui de la reprise. Base du roulement rendu et appelé à une vente (C8). Lue par qui lit les totaux, copropriétaire compris."
           },
           "reserve_centimes": {
             "type": "integer",
@@ -17276,7 +17574,7 @@
             "type": "integer",
             "format": "int64",
             "example": 48000,
-            "description": "Après une vente : ma part du roulement, rendue par l'ACP, en centimes. Elle s'ajoute à mon solde (C8)."
+            "description": "Après une vente : ma part du roulement permanent, rendue par l'ACP, en centimes. Somme des « sorties ». Elle s'ajoute à mon solde (C8)."
           },
           "entrees": {
             "type": "array",
@@ -17331,6 +17629,40 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000008"
+          }
+        }
+      },
+      "ChargesOrdinaires": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Les charges ordinaires d'avant la reprise. Elles servent à calculer la réserve minimum des budgets suivants (C2). Lues par qui lit la reprise.",
+        "required": [
+          "exercice",
+          "centimes",
+          "piece"
+        ],
+        "properties": {
+          "exercice": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2026,
+            "minimum": 2000,
+            "maximum": 2100,
+            "description": "L'exercice qui précède celui de la reprise, ou l'exercice entamé. Une seule ligne par exercice."
+          },
+          "centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1200000,
+            "minimum": 0,
+            "maximum": 10000000000,
+            "description": "Les charges ordinaires validées de cet exercice, payées ou non, en centimes. Pour l'exercice entamé : celles d'avant la reprise seulement."
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000084",
+            "description": "Le document qui fonde ce montant : derniers comptes approuvés ou relevé du syndic."
           }
         }
       },
@@ -17938,13 +18270,13 @@
             "type": "integer",
             "format": "int64",
             "example": 48000,
-            "description": "Montant en centimes"
+            "description": "La part du lot dans le roulement permanent, rendue au vendeur, en centimes (C8)."
           },
           "roulement_appele_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 48000,
-            "description": "Montant en centimes"
+            "description": "La même part, appelée à l'acheteur, en centimes (C8)."
           },
           "charges_sortant_centimes": {
             "type": "integer",
@@ -18012,13 +18344,13 @@
             "type": "integer",
             "format": "int64",
             "example": 300000,
-            "description": "Au début de l'exercice, en centimes"
+            "description": "Le roulement permanent de l'ACP, en centimes : celui dont la part du lot est rendue et appelée (C8)."
           },
           "reserve_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 1200000,
-            "description": "Au début de l'exercice, en centimes"
+            "description": "La réserve de l'ACP le jour où le lien est ouvert, en centimes."
           },
           "arrieres_centimes": {
             "type": "integer",
@@ -18979,6 +19311,7 @@
           "compte_reserve_centimes",
           "especes_centimes",
           "roulement_centimes",
+          "roulement_permanent_centimes",
           "reserve_centimes",
           "dettes_centimes",
           "soldes",
@@ -19019,7 +19352,14 @@
             "type": "integer",
             "format": "int64",
             "example": 300000,
-            "description": "Montant en centimes"
+            "description": "Tout le roulement le jour de la reprise, en centimes, écart de l'exercice entamé compris."
+          },
+          "roulement_permanent_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 300000,
+            "minimum": 0,
+            "description": "Dans « roulement_centimes », le roulement permanent, en centimes : celui des derniers comptes approuvés. Zéro si l'ACP n'en a pas. Il est égal à « roulement_centimes » si la reprise suit une clôture. Il sert de base à chaque vente (C8). Leur différence est l'écart d'avant la reprise : la première clôture le rend ou le réclame à qui avait le lot le jour de la reprise. La 0.1.0 n'a aucun geste pour l'augmenter ensuite."
           },
           "reserve_centimes": {
             "type": "integer",
@@ -19061,6 +19401,13 @@
               "type": "string",
               "example": "PV de 2023"
             }
+          },
+          "charges_ordinaires": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChargesOrdinaires"
+            },
+            "description": "Les charges ordinaires de l'exercice précédent et, si la reprise se fait en cours d'exercice, celles de l'exercice entamé (C2). Un exercice sans ligne est dans « manquants »."
           },
           "remplace": {
             "type": "string",
@@ -19926,7 +20273,7 @@
             "type": "integer",
             "format": "int64",
             "example": 48000,
-            "description": "La part du roulement appelée à l'entrée, en centimes. Elle se déduit du solde."
+            "description": "La part du lot dans le roulement permanent, appelée à l'entrée, en centimes. Elle se déduit du solde."
           },
           "reste_centimes": {
             "type": "integer",
@@ -19958,7 +20305,7 @@
           "calcul": {
             "type": "string",
             "example": "3 000,00 € × 160 / 1 000 = 480,00 €",
-            "description": "Le roulement constitué au début de l'exercice, selon les quotités du lot (C8)."
+            "description": "Le roulement permanent, selon les quotités du lot (C8)."
           }
         }
       }
