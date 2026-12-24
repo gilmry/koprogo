@@ -420,9 +420,16 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     remplace le précédent. L'ancien reste dans la trace (A2). L'administrateur ne confirme que le
     dernier : confirmer un constat remplacé est refusé. Vendeur et acheteur sont prévenus à la
     confirmation. (Décidé par délégation du PO) Après elle, l'acte est validé et ne se modifie pas
-    (A1). La 0.1.0 n'a pas de second acte pour le corriger : c'est une limite. Une erreur sur le
-    compromis, la jouissance ou la procuration se règle alors hors du produit, entre les parties.
-    (Décidé par délégation du PO, à confirmer par un juriste et par un comptable)
+    (A1).
+  - **Mauvais acheteur ou mauvais droits, après la confirmation.** Le syndic constate un nouveau
+    transfert sans compromis, avec l'acte rectificatif comme pièce, et l'administrateur le confirme.
+    Il part des titulaires inscrits et prend effet au jour de cet acte rectificatif, comme tout
+    transfert. Ce qui a été voté ou appelé avant ce jour ne se refait pas. (Décidé par délégation du
+    PO, à confirmer par un juriste)
+  - **Limite de la 0.1.0.** Après la confirmation, une erreur sur la date de l'acte, le compromis, la
+    jouissance ou la procuration ne se corrige pas dans le produit. Elle se règle entre les parties,
+    et les comptes de l'ACP ne changent pas. (Décidé par délégation du PO, à confirmer par un juriste
+    et par un comptable)
   - **Le vendeur** qui n'a plus de lot lit encore son seul décompte. Le reste de l'ACP lui est
     fermé. (Décidé par délégation du PO) Son solde reste le sien, à part de celui du nouveau
     titulaire. S'y ajoutent encore ses paiements, ses remboursements et, à la clôture, son écart
@@ -786,6 +793,8 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
     acheteur seulement, ou l'ACP doit-elle corriger son décompte ? (C8)
 34. Vendeur et acheteur peuvent-ils lire tous deux les dates et les procurations retenues ? Quand la
     procuration déclarée diffère de celles inscrites, laquelle fait foi ? (C13)
+35. Quand l'acheteur inscrit ou ses droits étaient faux, le transfert peut-il ne valoir qu'au jour de
+    l'acte rectificatif ? Les votes et les appels d'avant restent-ils valables, et qui les doit ? (C8)
 
 ## 14. Pour le comptable
 
