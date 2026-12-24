@@ -72,6 +72,35 @@ class Conception(unittest.TestCase):
         self.api["info"]["description"] += " Organisation."
         self.vu(v.verifier_contrat(self.api), "banni")
 
+    def test_limite_de_demandes_absente(self):
+        # SEC-017 : une route connectée ajoutée sans limite passerait inaperçue. Chacune à son tour.
+        connectees = [(ou, op) for ou, op in v.operations(self.api) if op.get("security") != []]
+        self.assertGreater(len(connectees), 60)
+        for ou, op in connectees:
+            retiree = op["responses"].pop("429")
+            self.vu(v.verifier_contrat(self.api), f"{ou} : pas de réponse 429")
+            op["responses"]["429"] = retiree
+        self.assertEqual(v.verifier_contrat(self.api), [])
+
+    def test_limite_de_demandes_d_une_route_publique(self):
+        del self.api["paths"]["/api/v1/session"]["post"]["responses"]["429"]
+        self.vu(v.verifier_contrat(self.api), "POST /api/v1/session : pas de réponse 429")
+
+    def test_limite_de_demandes_d_un_autre_genre(self):
+        # Trop d'essais de code n'est pas trop de demandes : la route connectée garde les deux.
+        reponse = self.api["paths"]["/api/v1/moi/second-facteur"]["post"]["responses"]["429"]
+        reponse["content"]["application/json"]["examples"].pop("demandes")
+        self.vu(v.verifier_contrat(self.api), "second-facteur : 429 sans « trop_de_demandes »")
+
+    def test_limite_de_demandes_sans_attente(self):
+        del self.api["components"]["responses"]["TropDeDemandes"]["headers"]
+        self.vu(v.verifier_contrat(self.api), "429 sans « Retry-After »")
+
+    def test_reponse_partagee_non_conforme(self):
+        partagee = self.api["components"]["responses"]["TropDeDemandes"]
+        partagee["content"]["application/json"]["examples"]["acp"]["value"]["champ_inconnu"] = 1
+        self.vu(v.verifier_contrat(self.api), "réponse TropDeDemandes : exemple non conforme")
+
     def trace(self, modele=None, prd=None):
         return v.verifier_tracabilite(modele or self.modele, prd or self.prd, self.api)
 
@@ -831,6 +860,61 @@ class Conception(unittest.TestCase):
     def transfert(self, nom, code="201"):
         return self.exemple("POST /acps/{acp}/ventes/{vente}/transfert", code, nom)
 
+    def test_exemples_vente_lue_des_deux_cotes(self):
+        # C13 : vendeur et acheteur lisent la même vente. Chaque champ, chez l'un puis chez l'autre.
+        faux = {
+            "procurations": [{"tenue_le": "2027-05-20", "acheteur_avait_procuration": False}],
+            "le": "2027-06-16",
+            "jouissance_le": "2027-06-16",
+            "compromis_le": "2027-04-11",
+        }
+        for nom, sens in (("vendeur_appel_passe", "sorties"), ("acheteur_appel_passe", "entrees")):
+            for champ, valeur in faux.items():
+                for change in (lambda z: z.update({champ: valeur}), lambda z: z.pop(champ)):
+                    self.setUp()
+                    change(self.exemple("GET /acps/{acp}/ma-part", "200", nom)[sens][0])
+                    if champ in ("le", "jouissance_le"):
+                        self.assertNotEqual(self.exemples(), [], (nom, champ))
+                    else:
+                        self.vu(self.exemples(), f"vente des deux côtés : {champ}")
+
+    def test_exemples_procurations_sans_l_autre_cote(self):
+        op = self.api["paths"]["/api/v1/acps/{acp}/ma-part"]["get"]
+        exemples = op["responses"]["200"]["content"]["application/json"]["examples"]
+        exemples["acheteur_seul"] = exemples.pop("acheteur_appel_passe")
+        self.vu(self.exemples(), "vente des deux côtés : appel_passe n'a qu'un côté")
+
+    def test_exemples_procurations_plus_montrees(self):
+        for nom, sens in (("vendeur_appel_passe", "sorties"), ("acheteur_appel_passe", "entrees")):
+            del self.exemple("GET /acps/{acp}/ma-part", "200", nom)[sens][0]["procurations"]
+        self.vu(self.exemples(), "vente des deux côtés : aucune procuration montrée")
+
+    def signalement(self):
+        return self.transfert("procuration_a_verifier")["procurations_a_verifier"]
+
+    def test_exemples_signalement_autre_que_declare(self):
+        # C13 : le signalement rend ce que le constat déclare, pas ce qui est inscrit.
+        self.signalement()[0]["acheteur_avait_procuration"] = True
+        self.vu(self.exemples(), "vente : procuration à vérifier")
+
+    def test_exemples_signalement_d_une_autre_assemblee(self):
+        self.signalement()[0]["assemblee"] = "0193f0a1-7c00-7000-8000-0000000000c7"
+        self.vu(self.exemples(), "vente : procuration à vérifier")
+
+    def test_exemples_signalement_hors_de_la_periode(self):
+        for jour_ in ("2027-04-09", "2027-06-16"):
+            self.signalement()[0]["tenue_le"] = jour_
+            self.vu(self.exemples(), "vente : assemblée à vérifier hors de la période")
+
+    def test_exemples_signalement_sans_sa_demande(self):
+        op = self.api["paths"]["/api/v1/acps/{acp}/ventes/{vente}/transfert"]["post"]
+        del op["requestBody"]["content"]["application/json"]["examples"]["procuration_a_verifier"]
+        self.vu(self.exemples(), "vente : signalement sans la demande")
+
+    def test_exemples_signalement_plus_montre(self):
+        del self.transfert("procuration_a_verifier")["procurations_a_verifier"]
+        self.vu(self.exemples(), "vente : aucun signalement montré")
+
     def test_reserve_minimum(self):
         cas = {1200000: 60000, 1100000: 55000, 1000010: 50001, 0: 0}
         self.assertEqual({b: v.reserve_minimum(b) for b in cas}, cas)
@@ -864,6 +948,8 @@ class Conception(unittest.TestCase):
                 self.refuse(x, {sens: neuf}, "charge : partage")
         x = self.vendeur()
         x["sorties"][0]["le"] = x["arrete_le"] = "2027-06-01"
+        y = self.acheteur()  # la même vente se lit des deux côtés
+        y["entrees"][0]["le"] = y["depart_le"] = "2027-06-01"
         self.assertEqual(self.exemples(), [])
 
     def test_charge_entiere_au_vendeur(self):

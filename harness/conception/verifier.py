@@ -165,6 +165,24 @@ def coordonnees_montrees(api):
                 yield from parcourt(contenu["schema"], court(ou), False, frozenset())
 
 
+def limites_de_demandes(api):
+    """SEC-017 : toute route a sa limite. Connectée, elle compte aussi les demandes d'une personne."""
+    for ou, op in operations(api):
+        reponse = op["responses"].get("429")
+        if reponse is None:
+            yield f"{ou} : pas de réponse 429"
+            continue
+        if "$ref" in reponse:
+            reponse = api["components"]["responses"][reponse["$ref"].split("/")[-1]]
+        if op.get("security") == []:
+            continue  # sans compte : la limite porte sur les essais
+        codes = {x.get("code") for c in reponse.get("content", {}).values() for x in valeurs(c)}
+        if "trop_de_demandes" not in codes:
+            yield f"{ou} : 429 sans « trop_de_demandes »"
+        if "Retry-After" not in reponse.get("headers", {}):
+            yield f"{ou} : 429 sans « Retry-After »"
+
+
 def verifier_contrat(api):
     """Ce que KoproGo exige en plus d'un document OpenAPI valide."""
     ecarts = []
@@ -183,22 +201,28 @@ def verifier_contrat(api):
         requis = set(deplie(api, api["components"]["schemas"].get(nom, {})).get("required", []))
         ecarts += [f"schéma {nom} : {c} doit être obligatoire" for c in sorted(champs - requis)]
 
+    ecarts += list(limites_de_demandes(api))
+
+    contenus = [
+        (f"réponse {nom}", r.get("content", {}))
+        for nom, r in api["components"].get("responses", {}).items()
+    ]
     for ou, op in ops:
-        contenus = [("demande", op.get("requestBody", {}).get("content", {}))]
-        contenus += [(code, r.get("content", {})) for code, r in op["responses"].items()]
-        for code, contenu in contenus:
-            json_ = contenu.get("application/json")
-            if json_ is None:
-                continue
-            if not valeurs(json_):
-                ecarts.append(f"{ou} [{code}] : pas d'exemple")
-                continue
-            if "example" in json_ and "examples" in json_:
-                ecarts.append(f"{ou} [{code}] : « example » et « examples » s'excluent")
-            schema = {**json_["schema"], "components": api["components"]}
-            for x in valeurs(json_):
-                for e in Draft202012Validator(schema).iter_errors(x):
-                    ecarts.append(f"{ou} [{code}] : exemple non conforme, {e.message[:120]}")
+        contenus.append((f"{ou} [demande]", op.get("requestBody", {}).get("content", {})))
+        contenus += [(f"{ou} [{c}]", r.get("content", {})) for c, r in op["responses"].items()]
+    for ou, contenu in contenus:
+        json_ = contenu.get("application/json")
+        if json_ is None:
+            continue
+        if not valeurs(json_):
+            ecarts.append(f"{ou} : pas d'exemple")
+            continue
+        if "example" in json_ and "examples" in json_:
+            ecarts.append(f"{ou} : « example » et « examples » s'excluent")
+        schema = {**json_["schema"], "components": api["components"]}
+        for x in valeurs(json_):
+            for e in Draft202012Validator(schema).iter_errors(x):
+                ecarts.append(f"{ou} : exemple non conforme, {e.message[:120]}")
 
     if re.search(r"organi[sz]ation", json.dumps(api, ensure_ascii=False), re.I):
         ecarts.append("le mot « organisation » est banni du contrat (ADR 0062)")
@@ -910,6 +934,49 @@ def verifier_exemples(api, modele):
                 if avec and None in votes or avec != bool(votes):
                     ecarts.append(f"vente : travaux sans montant connu dans {ou}")
             egal("vente : appels passés", x["appels_passes_centimes"], passe, ou)
+            signale(x, demande, ou)
+        if not any("procurations_a_verifier" in x for x in nommes(route, "201").values()):
+            ecarts.append("vente : aucun signalement montré")
+
+    def signale(x, demande, ou):
+        # C13 : le signalement rend la déclaration du constat, assemblée par assemblée.
+        lignes = x.get("procurations_a_verifier", ())
+        if lignes and not demande:
+            ecarts.append(f"vente : signalement sans la demande dans {ou}")
+            return
+        for z in lignes:
+            declare = {
+                a["assemblee"]: a["acheteur_avait_procuration"]
+                for a in demande.get("assemblees_avant_acte", ())
+            }.get(z["assemblee"], "aucune déclaration")
+            egal("vente : procuration à vérifier", z["acheteur_avait_procuration"], declare, ou)
+            if not demande["compromis_le"] <= z["tenue_le"] <= demande["acte_le"]:
+                ecarts.append(f"vente : assemblée à vérifier hors de la période dans {ou}")
+
+    def deux_cotes():
+        # C13 : vendeur et acheteur lisent la même vente. Les exemples vont par paire, « vendeur_x »
+        # et « acheteur_x ». Seul un exemple avec procuration ne peut pas rester sans l'autre côté.
+        cotes = {}
+        for nom, x in nommes("GET /ma-part", "200").items():
+            for cote, sens in (("vendeur", "sorties"), ("acheteur", "entrees")):
+                if nom.startswith(f"{cote}_"):
+                    cotes.setdefault(nom.removeprefix(f"{cote}_"), {})[cote] = x.get(sens, [])
+        montrees = False
+        for cas, lus in cotes.items():
+            avec = any("procurations" in z for lignes in lus.values() for z in lignes)
+            montrees = montrees or avec
+            if len(lus) < 2:
+                if avec:
+                    ecarts.append(f"vente des deux côtés : {cas} n'a qu'un côté")
+                continue
+            vendus, achetes = ({z["lot"]: z for z in lus[c]} for c in ("vendeur", "acheteur"))
+            egal("vente des deux côtés : lots", sorted(achetes), sorted(vendus), cas)
+            for lot in set(vendus) & set(achetes):
+                for champ in ("le", "jouissance_le", "compromis_le", "procurations"):
+                    lu, attendu = achetes[lot].get(champ), vendus[lot].get(champ)
+                    egal(f"vente des deux côtés : {champ}", lu, attendu, cas)
+        if not montrees:
+            ecarts.append("vente des deux côtés : aucune procuration montrée")
 
     def ma_part():
         lots = identites()
@@ -1057,6 +1124,7 @@ def verifier_exemples(api, modele):
         ("vote", vote),
         ("vente", vente),
         ("ma part", ma_part),
+        ("vente des deux côtés", deux_cotes),
         ("convocation", convocation),
         ("droits", droits),
         ("refus", refus),
