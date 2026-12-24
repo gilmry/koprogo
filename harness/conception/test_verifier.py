@@ -2,6 +2,7 @@
 
 import copy
 import os
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -436,12 +437,12 @@ class Conception(unittest.TestCase):
         self.exemple("POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote")["pour"] += 1
         self.vu(self.exemples(), "vote : voix")
 
-    def partout(self, cle, change):
+    def partout(self, cle, change, choix=lambda _: True):
         """Fausse, l'un après l'autre, chaque exemple qui porte ce champ."""
         saine = self.api
 
         def lus():
-            return [(ou, x) for ou, x in v.objets_des_exemples(self.api) if cle in x]
+            return [(ou, x) for ou, x in v.objets_des_exemples(self.api) if cle in x and choix(x)]
 
         self.assertTrue(lus(), cle)
         for rang in range(len(lus())):
@@ -464,7 +465,8 @@ class Conception(unittest.TestCase):
         self.partout("compte_roulement_centimes", lambda x: x.update(dettes_centimes=7))
 
     def test_exemples_parts_fausses_partout(self):
-        self.partout("parts", lambda x: x["parts"][0].update(centimes=7))
+        # Un décompte peut n'avoir aucune part : Ida, avant la clôture.
+        self.partout("parts", lambda x: x["parts"][0].update(centimes=7), lambda x: x["parts"])
 
     def test_exemples_transfert(self):
         x = self.exemple("POST /acps/{acp}/ventes/{vente}/transfert")
@@ -500,6 +502,7 @@ class Conception(unittest.TestCase):
         soldes = self.exemple("GET /acps/{acp}/exercices/{exercice}", "200")["soldes"]
         du_lot = next(s for s in soldes if s["centimes"] == x["solde_centimes"])
         x.update(arrete_le="2027-05-10", roulement_rendu_centimes=48000)
+        x["sorties"] = [{"lot": "A2", "le": "2027-05-10", "centimes": 48000}]
         x["solde_centimes"] += 48000
         soldes.append({**du_lot, "centimes": x["solde_centimes"], "ancien_titulaire": "nadia"})
         du_lot["centimes"] = -48000
@@ -568,6 +571,7 @@ class Conception(unittest.TestCase):
             self.refuse(x, {"solde_centimes": solde - 2 * ecart}, "ma part : solde")
         with self.subTest("signe inversé partout"):
             champs = {"solde_centimes": solde - 2 * ecart, "regularisation_centimes": -ecart}
+            champs["ecarts"] = [{**x["ecarts"][0], "centimes": -ecart}]
             self.refuse(x, champs, "ma part : écart de clôture")
 
     def test_exemples_vendeur_roulement_rendu(self):
@@ -575,6 +579,7 @@ class Conception(unittest.TestCase):
         rendu, solde = x["roulement_rendu_centimes"], x["solde_centimes"]
         self.refuse(x, {"solde_centimes": solde - rendu}, "ma part : solde")
         champs = {"solde_centimes": solde + 100, "roulement_rendu_centimes": rendu + 100}
+        champs["sorties"] = [{**x["sorties"][0], "centimes": rendu + 100}]
         self.refuse(x, champs, "ma part : roulement rendu")
 
     def test_exemples_acheteur_roulement_appele(self):
@@ -598,6 +603,7 @@ class Conception(unittest.TestCase):
         self.refuse(x, {"solde_centimes": solde - ecart}, "ma part : solde")
         self.refuse(x, {"solde_centimes": solde - 2 * ecart}, "ma part : solde")
         champs = {"solde_centimes": solde - 2 * ecart, "regularisation_centimes": -ecart}
+        champs["ecarts"] = [{**x["ecarts"][0], "centimes": -ecart}]
         self.refuse(x, champs, "ma part : écart de clôture")
 
     def test_exemples_acheteur_depart_non_nul(self):
@@ -627,6 +633,7 @@ class Conception(unittest.TestCase):
         for x, sens in ((self.vendeur(), 1), (self.acheteur(), -1)):
             x["parts"][0]["centimes"] += sens * 482
             x["regularisation_centimes"] -= sens * 482
+            x["ecarts"][0]["centimes"] -= sens * 482
             x["solde_centimes"] -= sens * 482
         self.vu(self.exemples(), "charge : partage")
 
@@ -637,6 +644,194 @@ class Conception(unittest.TestCase):
     def test_exemples_affectations_incompletes(self):
         self.acheteur()["paiements"][0]["affectations"][0]["centimes"] -= 1
         self.vu(self.exemples(), "ma part : affectations")
+
+    # --- le modèle corrigé après la validation : C2, C8, C13, C19
+
+    def part_de(self, nom):
+        return self.exemple("GET /acps/{acp}/ma-part", "200", nom)
+
+    def exercice(self, nom):
+        return self.exemple("GET /acps/{acp}/exercices/{exercice}", "200", nom)
+
+    def budget(self, nom):
+        return self.exemple("POST /acps/{acp}/budgets", "201", nom)
+
+    def transfert(self, nom, code="201"):
+        return self.exemple("POST /acps/{acp}/ventes/{vente}/transfert", code, nom)
+
+    def test_reserve_minimum(self):
+        cas = {1200000: 60000, 1100000: 55000, 1000010: 50001, 0: 0}
+        self.assertEqual({b: v.reserve_minimum(b) for b in cas}, cas)
+        x = self.budget("ordinaire_2028")
+        self.refuse(x, {"reserve_minimum_centimes": 60000}, "budget : réserve minimum")
+        # Les charges payées seulement, 10 400,00 €, au lieu des charges validées.
+        champs = {"reserve_minimum_base_centimes": 1040000, "reserve_minimum_centimes": 52000}
+        self.refuse(x, champs, "budget : base de la réserve")
+        self.refuse(x, {"reserve_minimum_exercice": 2026}, "budget : origine")
+        self.refuse(x, {"reserve_centimes": 54999}, "budget : réserve insuffisante")
+        self.refuse(x, {"reserve_insuffisante": True}, "budget : réserve insuffisante")
+
+    def test_reserve_minimum_repere(self):
+        x = self.budget("ordinaire_2028")
+        x.update(reserve_minimum_origine="budget_propose", reserve_minimum_centimes=60000)
+        x.update(reserve_minimum_base_centimes=1200000, reserve_centimes=100)
+        del x["reserve_minimum_exercice"]
+        # `reserve_centimes` change aussi le budget appelé en 2028, qu'aucun appel ne montre.
+        self.assertEqual(self.exemples(), [])
+        self.refuse(x, {"reserve_insuffisante": True}, "budget : réserve insuffisante")
+
+    def test_budget_extraordinaire_sans_reserve_minimum(self):
+        champs = {"reserve_minimum_centimes": 50000}
+        self.refuse(self.budget("extraordinaire"), champs, "budget extraordinaire")
+
+    def test_part_au_jour_de_la_jouissance(self):
+        """L'acte et la jouissance diffèrent : c'est la jouissance qui partage (C13)."""
+        for x, sens in ((self.vendeur(), "sorties"), (self.acheteur(), "entrees")):
+            with self.subTest(sens):
+                neuf = [{**x[sens][0], "jouissance_le": "2027-07-01"}]
+                self.refuse(x, {sens: neuf}, "charge : partage")
+        x = self.vendeur()
+        x["sorties"][0]["le"] = x["arrete_le"] = "2027-06-01"
+        self.assertEqual(self.exemples(), [])
+
+    def test_charge_entiere_au_vendeur(self):
+        x = self.part_de("vendeur_vente_avant_cloture")
+        x["parts"][0]["centimes"] = 79562
+        self.vu(self.exemples(), "charge : partage de A2 : 79562 écrit, 176000")
+
+    def test_charge_extraordinaire_jamais_partagee(self):
+        x = self.part_de("vendeur_travaux")
+        x["parts"][0]["centimes"] = 68712
+        self.vu(self.exemples(), "charge : part extraordinaire de A2 : 68712 écrit, 152000")
+
+    def test_charge_d_un_montant_inconnu(self):
+        x = self.part_de("vendeur_travaux")["parts"][0]
+        x.update(calcul="9 400,00 € × 160 / 1 000 = 1 504,00 €", centimes=150400)
+        self.vu(self.exemples(), "sans calcul possible")
+
+    def test_appel_extraordinaire(self):
+        x = self.part_de("vendeur_travaux")["appels"][0]
+        self.refuse(x, {"centimes": 160001}, "appel : montant")
+        self.refuse(x, {"dont_reserve_centimes": 8000}, "appel : réserve")
+        self.refuse(x, {"calcul": "9 999,00 € × 12 / 12 × 160 / 1 000"}, "sans budget connu")
+
+    def test_appel_passe(self):
+        x = self.part_de("vendeur_appel_passe")
+        with self.subTest("il compte encore chez le vendeur"):
+            self.refuse(x, {"solde_centimes": 48000}, "ma part : solde")
+        with self.subTest("il ne passe qu'en partie"):
+            appel = {**x["appels"][0], "annule_centimes": 40000}
+            self.refuse(x, {"appels": [appel]}, "appel passé : montant")
+        with self.subTest("l'acheteur reçoit un autre montant"):
+            y = self.part_de("acheteur_appel_passe")
+            appel = {**y["appels"][0], "centimes": 79999}
+            self.refuse(y, {"appels": [appel]}, "appel renvoyé : montant")
+
+    def test_roulement_permanent_et_non_tout_le_roulement(self):
+        """Reprise en cours d'exercice : 3 400,00 € de roulement, dont 3 000,00 € permanents (C8)."""
+        for code, nom in (("demande", None), ("201", None)):
+            x = self.exemple("POST /acps/{acp}/reprise", code, nom)
+            x["roulement_centimes"] += 40000
+            x["compte_roulement_centimes"] += 40000
+        ecarts = [e for e in self.exemples() if "ma part" in e or e.startswith("vente")]
+        self.assertEqual(ecarts, [])
+
+    def test_vente_avant_la_cloture(self):
+        # Le fonds est de 4 000,00 € ce jour-là : 640,00 € serait compter l'écart deux fois.
+        champs = {"roulement_rembourse_centimes": 64000}
+        self.refuse(self.transfert("avant_la_cloture"), champs, "vente : roulement remboursé")
+
+    def test_appels_passes_a_l_acte(self):
+        vu = "vente : appels passés"
+        self.refuse(self.transfert("avec_procuration"), {"appels_passes_centimes": 0}, vu)
+        self.refuse(self.transfert("sans_assemblee"), {"appels_passes_centimes": 80000}, vu)
+        self.refuse(self.transfert("appel_ordinaire_tardif"), {"appels_passes_centimes": 0}, vu)
+        assemblee = self.transfert("avec_procuration", "demande")["assemblees_avant_acte"][0]
+        self.refuse(assemblee, {"acheteur_avait_procuration": False}, vu)
+
+    def test_charge_impayee_a_la_cloture(self):
+        x = self.exercice("clos_avec_impaye")
+        with self.subTest("la charge ne baisse le roulement qu'au paiement"):
+            champs = {"roulement_centimes": 360000, "dettes_centimes": 0}
+            self.refuse(x, champs, "comptes : roulement")
+        with self.subTest("la clôture rend aussi l'impayé"):
+            rendus = [{**z, "centimes": z["centimes"] * 8 // 5} for z in x["regularisations"]]
+            self.refuse(x, {"regularisations": rendus}, "comptes : écarts")
+            self.refuse(x, {"soldes": rendus}, "comptes : solde de A1")
+
+    def test_avance_de_travaux(self):
+        x = self.exercice("travaux_en_cours")
+        self.refuse(x, {"roulement_permanent_centimes": 1300000}, "comptes : roulement permanent")
+        frais = [{**x["frais_extraordinaires"][0], "reste_centimes": 0}]
+        self.refuse(x, {"frais_extraordinaires": frais}, "comptes : frais extraordinaires")
+        soldes = copy.deepcopy(x["soldes"])
+        next(s for s in soldes if "ancien_titulaire" in s)["centimes"] = 208000
+        self.refuse(x, {"soldes": soldes}, "comptes : solde de A2")
+
+    def test_calcul_ecrit_faux(self):
+        x = self.vendeur()["ecarts"][0]
+        self.refuse(x, {"calcul": x["calcul"].replace("164,38", "174,38")}, "calcul faux")
+
+    # --- montants des documents
+
+    def montants(self, avant=None, apres=None, ou="prd"):
+        textes = {"prd": self.prd, "modele": self.modele, "stories": self.stories}
+        if avant:
+            self.assertRegex(textes[ou], avant)
+            textes[ou] = re.sub(avant, apres, textes[ou], count=1)
+        return v.verifier_montants(**textes)
+
+    def test_montants_sans_defaut(self):
+        self.assertEqual(self.montants(), [])
+
+    def test_montants_chaque_cellule(self):
+        """Une cellule fausse d'une table recalculée se voit, où qu'elle soit."""
+        essais = 0
+        for texte in (self.prd, self.modele):
+            for _, entetes, lignes in v.tables(texte):
+                if not {"Égalité", "Solde", "Minimum", "Nouvel appel", "Résultat"} & set(entetes):
+                    continue
+                self.assertEqual(list(v.verifier_table(entetes, lignes)), [])
+                for ligne in lignes:
+                    for i, case in enumerate(ligne):
+                        if i and v.MONTANT.search(case) and entetes[i] != "Budget proposé":
+                            faux = v.MONTANT.sub("777 777,77", case, count=1)
+                            ligne[i] = faux
+                            vus = list(v.verifier_table(entetes, lignes))
+                            ligne[i] = case
+                            self.assertTrue(vus, f"{entetes[i]} de « {ligne[0]} »")
+                            essais += 1
+        self.assertGreater(essais, 200)
+
+    def test_montants_tables_lues(self):
+        for prd, vu in ((self.prd.replace("| Égalité |", "| Somme |"), "format a changé"),):
+            modele = self.modele.replace("| Égalité |", "| Somme |")
+            self.vu(v.verifier_montants(prd, modele, self.stories), vu)
+
+    def test_montants_decales_ensemble(self):
+        """L'écart et le solde bougent ensemble : l'addition reste juste, la règle non."""
+        ecarts = self.montants(r"164,38 \| 164,38 \|", "174,38 | 174,38 |")
+        self.vu(ecarts, "écart de clôture faux")
+
+    def test_montants_geste_d_une_table(self):
+        ecarts = self.montants(r"\| Nadia paie 504,00", "| Nadia paie 505,00")
+        self.vu(ecarts, "la trésorerie bouge d'un autre montant")
+
+    def test_montants_dont_reserve(self):
+        self.vu(self.montants(r"504,00 €, dont", "505,00 €, dont"), "rapport faux")
+
+    def test_montants_calcul_du_prd(self):
+        self.vu(self.montants(r"/ 1 000 = 504,00", "/ 1 000 = 505,00"), "prd : calcul faux")
+
+    def test_montants_frais_mal_attribues(self):
+        ecarts = self.montants(
+            r"(\| 6 \|.*?)Nadia doit", r"\g<1>Ida doit"
+        )
+        self.vu(ecarts, "« cas 6 » : frais extraordinaires mal attribués")
+
+    def test_montants_d_une_story(self):
+        self.stories += "\nAlors Nadia doit 1 234 567,89 €.\n"
+        self.vu(self.montants(), "stories : montant 1234567.89 absent du PRD")
 
     def test_contrat_exemples_nommes(self):
         contenu = self.api["paths"]["/api/v1/acps/{acp}/ma-part"]["get"]["responses"]["200"]

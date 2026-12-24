@@ -1,5 +1,5 @@
 """Contrôles des documents de conception : contrat d'API, traçabilité, stories, matrice,
-parcours, calculs des exemples, liens.
+parcours, calculs des exemples, montants des documents, liens.
 
 Chaque fonction rend la liste des écarts. Liste vide : rien à signaler.
 `test_verifier.py` plante un défaut par contrôle et exige qu'il soit vu.
@@ -10,6 +10,7 @@ import re
 import sys
 import unicodedata
 from datetime import date
+from fractions import Fraction
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -474,9 +475,30 @@ def verifier_exemples(api, modele):
             raise KeyError(champ)
         return trouves
 
+    def nommes(route, code):
+        op = ops[route.replace(" /", " /acps/{acp}/", 1)]
+        noeud = op["requestBody"] if code == "demande" else op["responses"][code]
+        contenu = next(iter(noeud["content"].values()))
+        return {n: e["value"] for n, e in contenu.get("examples", {}).items()}
+
     def quotites():
         lots = exemple("POST /actes-de-base", "demande")["lots"]
         return {x["numero"]: x["quotites"] for x in lots}
+
+    # Un exemple à part (« autre cas ») part d'un montant que le modèle donne, jamais d'un inconnu.
+    donnes = set(montants(modele[modele.find("### Exemples chiffrés") :]))
+
+    def base(calcul):
+        """Le montant dont part un calcul. Il doit être donné ailleurs que dans l'exemple."""
+        lu = montants(calcul)[0]
+        return lu if lu in donnes else None
+
+    def part(montant, lot):
+        lots = quotites()
+        return Fraction(montant) * lots[lot] / sum(lots.values())
+
+    def permanent():
+        return exemple("POST /reprise", "demande")["roulement_permanent_centimes"]
 
     def equilibre(quoi, x, ou):
         # C19 : ce que l'ACP a et ce qu'on lui doit = ses deux fonds et ce qu'elle doit.
@@ -498,7 +520,6 @@ def verifier_exemples(api, modele):
         egal("charge : lots", sorted(parts), sorted(lots))
         for n, attendu in attendues.items():
             egal(f"charge : part de {n}", parts.get(n), attendu)
-        partagees = {}
         for ou, montre in partout("parts"):
             egal("charge : lots", {p["lot"] for p in montre["parts"]} - set(lots), set(), ou)
             for p in montre["parts"]:
@@ -506,62 +527,187 @@ def verifier_exemples(api, modele):
                     attendu = attendues.get(p["lot"])
                     egal(f"charge : part de {p['lot']}", p["centimes"], attendu, ou)
                 else:
-                    partagees.setdefault((p["charge"], p["lot"]), []).append((montre, p))
-        # C8 : une charge de l'année d'une vente se partage au jour près. Toute autre charge
-        # inconnue du contrat est refusée : rien ne permettrait d'en refaire le calcul.
-        for (c, lot), montres in partagees.items():
-            sortant = [(m, p) for m, p in montres if "arrete_le" in m]
-            entrant = [(m, p) for m, p in montres if "entrees" in m]
-            if len(montres) != 2 or len(sortant) != 1 or len(entrant) != 1:
-                ecarts.append(f"charge : {c}, part de {lot} sans calcul possible")
-                continue
-            acte = date.fromisoformat(sortant[0][0]["arrete_le"])
-            debut, fin = date(acte.year, 1, 1), date(acte.year + 1, 1, 1)
-            part = sum(p["centimes"] for _, p in montres)
-            du_sortant = round(part * (acte - debut).days / (fin - debut).days)
-            egal(f"charge : partage de {lot}", sortant[0][1]["centimes"], du_sortant)
+                    a_part(montre, p, ou)
+
+    def a_part(montre, p, ou):
+        """La part d'une charge que le contrat ne montre pas : elle se refait, ou se refuse."""
+        lot, total = p["lot"], base(p["calcul"])
+        sans = f"charge : {p['charge']}, part de {lot} sans calcul possible"
+        if total is None or part(total, lot).denominator != 1:
+            ecarts.append(sans)
+            return
+        entiere = int(part(total, lot))
+        if p["nature"] == "extraordinaire":
+            # C13 : jamais au jour près. Elle est à qui porte l'appel, et tout entière.
+            appels = [z for z in montre["appels"] if z["lot"] == lot and z["nature"] == p["nature"]]
+            if not any(z["etat"] != "passe" for z in appels):
+                ecarts.append(sans)
+                return
+            egal(f"charge : part extraordinaire de {lot}", p["centimes"], entiere, ou)
+            return
+        annees = [e["exercice"] for e in montre.get("ecarts", ()) if e["nature"] == "ordinaire"]
+        if len(annees) != 1:
+            ecarts.append(sans)
+            return
+        # C13 : au jour de la jouissance, pas à celui de l'acte.
+        debut, fin = date(annees[0], 1, 1), date(annees[0], 12, 31)
+        attendu = entiere
+        for sens in ("sorties", "entrees"):
+            for z in montre.get(sens, ()):
+                if z["lot"] == lot:
+                    jouissance = date.fromisoformat(z["jouissance_le"])
+                    vendeur = part_du_vendeur(entiere, debut, fin, jouissance)
+                    attendu = vendeur if sens == "sorties" else entiere - vendeur
+        egal(f"charge : partage de {lot}", p["centimes"], attendu, ou)
+
+    def charges_validees(x):
+        """C19 : une charge compte à sa validation. Payées, plus celles que l'ACP doit encore."""
+        payees = -sum(m["centimes"] for m in x["mouvements"] if "charge" in m)
+        return payees + x["dettes_centimes"] - x["reprise"]["dettes_centimes"]
+
+    def charges_ordinaires_connues():
+        reprise = exemple("POST /reprise", "demande")
+        connues = {z["exercice"]: z["centimes"] for z in reprise["charges_ordinaires"]}
+        for x in nommes("GET /exercices/{exercice}", "200").values():
+            if x["etat"] == "clos":
+                connues[x["exercice"]] = charges_validees(x)
+        return connues
 
     def budget():
-        for ou, x in partout("reserve_minimum_centimes"):
+        connues = charges_ordinaires_connues()
+        fiche = next(iter(ops["POST /acps"]["requestBody"]["content"].values()))
+        reception = date.fromisoformat(valeurs(fiche)[0]["reception_provisoire_le"])
+        for ou, x in partout("total_centimes"):
             total = sum(z["centimes"] for z in x["lignes"])
             egal("budget : total", x["total_centimes"], total, ou)
-            egal("budget : réserve minimum", x["reserve_minimum_centimes"], total * 5 // 100, ou)
+            champs = sorted(c for c in x if c.startswith(("reserve_minimum", "reserve_insuf")))
+            if x["nature"] == "extraordinaire":
+                egal("budget extraordinaire : réserve minimum", champs, [], ou)
+                continue
+            origine, de = x["reserve_minimum_origine"], x.get("reserve_minimum_exercice")
+            if origine == "budget_propose":
+                egal("budget : exercice de la base", de, None, ou)
+                attendue = total
+            else:
+                egal("budget : origine", de == x["exercice"] - 1, origine == "exercice_precedent", ou)
+                attendue = connues.get(de)
+            egal("budget : base de la réserve", x["reserve_minimum_base_centimes"], attendue, ou)
+            if attendue is None:
+                continue
+            minimum = reserve_minimum(attendue)
+            egal("budget : réserve minimum", x["reserve_minimum_centimes"], minimum, ou)
+            # C2 : l'exercice qui contient le cinquième anniversaire est le premier signalé.
+            due = x["exercice"] >= reception.year + 5 and origine != "budget_propose"
+            manque = due and x["reserve_centimes"] < minimum
+            egal("budget : réserve insuffisante", x["reserve_insuffisante"], manque, ou)
 
     def mois(appel):
         debut, fin = (date.fromisoformat(appel[f"periode_{b}"]) for b in ("debut", "fin"))
         return (fin.year - debut.year) * 12 + fin.month - debut.month + 1
 
+    def budgets():
+        """Nature et exercice -> total et réserve de chaque budget montré."""
+        connus = {}
+        for _, x in partout("total_centimes"):
+            montre = (x["total_centimes"], x["reserve_centimes"])
+            connus.setdefault((x["nature"], x["exercice"]), set()).add(montre)
+        return connus
+
     def appel():
-        b, lots = exemple("POST /budgets", "201"), quotites()
-        annee = 12 * sum(lots.values())
-        total, reserve = b["total_centimes"] + b["reserve_centimes"], b["reserve_centimes"]
+        connus = budgets()
         montres = partout("dont_reserve_centimes")
-        annules = {
-            x["identifiant"]: x["annule_centimes"] for _, x in montres if "annule_centimes" in x
-        }
+        annules = {}
+        for ou, x in montres:
+            if "annule_centimes" in x:
+                annules[x["identifiant"]] = x["annule_centimes"]
+            if x["etat"] == "passe":
+                # C8, C13 : il passe en entier, même déjà payé.
+                egal("appel passé : montant", x["annule_centimes"], x["centimes"], ou)
         for ou, x in montres:
             if "remplace" in x:
                 # C3 : un appel renvoyé ne redemande que ce qui restait dû.
                 egal("appel renvoyé : montant", x["centimes"], annules.get(x["remplace"]), ou)
                 continue
-            part = mois(x) * lots[x["lot"]]
-            egal("appel : montant", x["centimes"], total * part // annee, ou)
-            egal("appel : réserve", x["dont_reserve_centimes"], reserve * part // annee, ou)
+            annee = date.fromisoformat(x["periode_debut"]).year
+            choix = connus.get((x["nature"], annee), set())
+            if x["nature"] == "extraordinaire":
+                # Plusieurs budgets la même année : le calcul dit lequel, il doit être connu.
+                lu = montants(x["calcul"])[0]
+                choix = {b for b in choix if b[0] == lu} or {(b, 0) for b in [base(x["calcul"])] if b}
+            if len(choix) != 1:
+                ecarts.append(f"appel : {x['identifiant']} sans budget connu dans {ou}")
+                continue
+            total, reserve = next(iter(choix))
+            n = Fraction(mois(x), 12)
+            egal("appel : montant", x["centimes"], part((total + reserve) * n, x["lot"]), ou)
+            egal("appel : réserve", x["dont_reserve_centimes"], part(reserve * n, x["lot"]), ou)
 
     def fonds():
         for ou, x in partout("compte_roulement_centimes"):
             equilibre("comptes" if "tresorerie_centimes" in x else "reprise", x, ou)
 
     def comptes():
-        x, depart = exemple("GET /exercices/{exercice}", "200"), exemple("POST /reprise", "demande")
-        b, c = exemple("POST /budgets", "201"), exemple("POST /charges", "201")
-        n = mois(exemple("GET /appels", "200")["elements"][0])
-        caisses = ("compte_roulement_centimes", "compte_reserve_centimes", "especes_centimes")
-        egal("comptes : trésorerie", x["tresorerie_centimes"], sum(x[k] for k in caisses))
-        roulement = depart["roulement_centimes"] + b["total_centimes"] * n // 12 - c["centimes"]
-        egal("comptes : roulement", x["roulement_centimes"], roulement)
-        reserve = depart["reserve_centimes"] + b["reserve_centimes"] * n // 12
-        egal("comptes : réserve", x["reserve_centimes"], reserve)
+        exercices = nommes("GET /exercices/{exercice}", "200")
+        trimestre = mois(exemple("GET /appels", "200")["elements"][0])
+        connues = donnes | {exemple("POST /charges", "201")["centimes"], 0}
+        lots = {z["identifiant"]: n for n, z in identites().items()}
+        for nom, x in exercices.items():
+            ou, depart = f"GET /exercices, {nom}", x["reprise"]
+            clos = x["etat"] == "clos"
+            # Un exercice clos a tout appelé, un exercice ouvert un trimestre.
+            n = Fraction(12 if clos else trimestre, 12)
+            hors_reserve = reserve = 0
+            for b in x["budgets"]:
+                n_ = n if b["nature"] == "ordinaire" else 1
+                hors_reserve += b["total_centimes"] * n_
+                reserve += b["reserve_centimes"] * n_
+            externes = [m for m in x["mouvements"] if m["nature"] != "virement_interne"]
+            egal("comptes : recettes", x["recettes_centimes"], somme(externes, 1), ou)
+            egal("comptes : dépenses", x["depenses_centimes"], -somme(externes, -1), ou)
+            caisses = ("compte_roulement_centimes", "compte_reserve_centimes", "especes_centimes")
+            tresorerie = sum(x[k] for k in caisses)
+            egal("comptes : trésorerie", x["tresorerie_centimes"], tresorerie, ou)
+            attendue = sum(depart[k] for k in caisses) + sum(m["centimes"] for m in externes)
+            egal("comptes : trésorerie, mouvements", tresorerie, attendue, ou)
+
+            # C19 : la charge baisse son fonds à la validation, le paiement éteint la dette.
+            valide = charges_validees(x)
+            if valide not in connues:
+                ecarts.append(f"comptes : roulement, charges validées de {valide} inconnues dans {ou}")
+            frais = x["frais_extraordinaires"]
+            for f in frais:
+                reste = f["appele_centimes"] - f["valide_centimes"]
+                egal("comptes : frais extraordinaires", f["reste_centimes"], reste, ou)
+            avances = sum(f["reste_centimes"] for f in frais if not f["termine"])
+            ecart = hors_reserve - valide - avances if clos else 0
+            roulement = depart["roulement_centimes"] + hors_reserve - valide - ecart
+            egal("comptes : roulement", x["roulement_centimes"], roulement, ou)
+            egal("comptes : réserve", x["reserve_centimes"], depart["reserve_centimes"] + reserve, ou)
+            fixe = roulement - avances if clos else depart["roulement_permanent_centimes"]
+            egal("comptes : roulement permanent", x["roulement_permanent_centimes"], fixe, ou)
+
+            rendus = {z["lot"]: z["centimes"] for z in x.get("regularisations", ())}
+            if clos:
+                egal("comptes : écarts", rendus, {i: part(ecart, m) for i, m in lots.items()}, ou)
+            for z in depart["soldes"]:
+                lot, lignes = lots[z["lot"]], [s for s in x["soldes"] if s["lot"] == z["lot"]]
+                payes = sum(m["centimes"] for m in x["mouvements"] if m.get("lot") == lot)
+                solde = z["centimes"] - part(hors_reserve + reserve, lot) + payes
+                solde += part(ecart, lot) if clos else 0
+                # C8 : le vendeur a sa ligne, avec son roulement rendu ; l'acheteur doit le sien.
+                attendus, rendu = [(False, solde)], part(permanent(), lot)
+                if any("ancien_titulaire" in s for s in lignes):
+                    attendus = [(False, -rendu), (True, solde + rendu)]
+                lus = sorted(("ancien_titulaire" in s, s["centimes"]) for s in lignes)
+                egal(f"comptes : solde de {lot}", lus, attendus, ou)
+
+    def somme(mouvements, signe):
+        return sum(m["centimes"] for m in mouvements if m["centimes"] * signe > 0)
+
+    def identites():
+        """Le numéro d'un lot et son identifiant, dans l'ordre de l'acte et de la reprise."""
+        soldes = exemple("POST /reprise", "demande")["soldes"]
+        return {n: {"identifiant": s["lot"]} for n, s in zip(quotites(), soldes, strict=True)}
 
     def vote():
         for ou, x in partout("base_calcul"):
@@ -573,94 +719,130 @@ def verifier_exemples(api, modele):
             egal("vote : résultat", x["resultat"], issue, ou)
 
     def vente():
-        x = exemple("POST /ventes/{vente}/transfert", "201")
-        depart, lots = exemple("POST /reprise", "demande"), quotites()
-        jouissance = date.fromisoformat(
-            exemple("POST /ventes/{vente}/transfert", "demande")["jouissance_le"]
-        )
-        nettoyage = next(
-            p["centimes"] for p in exemple("POST /charges", "201")["parts"] if p["lot"] == "A2"
-        )
-        assurance = exemple("POST /budgets", "201")["lignes"][0]["centimes"]
-        part = assurance * lots["A2"] // sum(lots.values())
-        jours = (jouissance - date(jouissance.year, 1, 1)).days
-        sortant = nettoyage + round(part * jours / 365)
-        egal("vente : part du sortant", x["charges_sortant_centimes"], sortant)
-        egal("vente : part de l'entrant", x["charges_entrant_centimes"], nettoyage + part - sortant)
-        roulement = depart["roulement_centimes"] * lots["A2"] // sum(lots.values())
-        egal("vente : roulement remboursé", x["roulement_rembourse_centimes"], roulement)
-        egal("vente : roulement appelé", x["roulement_appele_centimes"], roulement)
+        route = "POST /ventes/{vente}/transfert"
+        demandes = nommes(route, "demande")
+        charge = exemple("POST /charges", "201")
+        nettoyage = next(p["centimes"] for p in charge["parts"] if p["lot"] == "A2")
+        ordinaire = exemple("POST /budgets", "201")
+        assurance = int(part(ordinaire["lignes"][0]["centimes"], "A2"))
+        trimestre = Fraction(ordinaire["total_centimes"] + ordinaire["reserve_centimes"], 4)
+        rendu = part(permanent(), "A2")
+        for nom, x in nommes(route, "201").items():
+            demande, ou = demandes.get(nom), f"{route}, {nom}"
+            if demande:
+                for champ in ("acte_le", "jouissance_le"):
+                    egal(f"vente : {champ}", x[champ], demande[champ], ou)
+            jouissance = date.fromisoformat(x["jouissance_le"])
+            sortant = entrant = 0
+            if jouissance.year == charge["exercice"]:
+                periodes = (
+                    (nettoyage, charge["periode_debut"], charge["periode_fin"]),
+                    (assurance, f"{jouissance.year}-01-01", f"{jouissance.year}-12-31"),
+                )
+                for montant, debut, fin in periodes:
+                    bornes = (date.fromisoformat(debut), date.fromisoformat(fin))
+                    sien = part_du_vendeur(montant, *bornes, jouissance)
+                    sortant, entrant = sortant + sien, entrant + montant - sien
+            egal("vente : part du sortant", x["charges_sortant_centimes"], sortant, ou)
+            egal("vente : part de l'entrant", x["charges_entrant_centimes"], entrant, ou)
+            egal("vente : roulement remboursé", x["roulement_rembourse_centimes"], rendu, ou)
+            egal("vente : roulement appelé", x["roulement_appele_centimes"], rendu, ou)
+            # C13 : avec procuration, les travaux déjà appelés passent. C8 : sans demande montrée,
+            # c'est l'appel ordinaire parti après l'acte.
+            passe = part(trimestre, "A2")
+            if demande:
+                assemblees = demande.get("assemblees_avant_acte", ())
+                votes = [base(m[0]) for m in TRAVAUX.finditer(x["calcul"])]
+                avec = any(a["acheteur_avait_procuration"] for a in assemblees)
+                passe = sum(part(v or 0, "A2") for v in votes) if avec else 0
+                if avec and None in votes or avec != bool(votes):
+                    ecarts.append(f"vente : travaux sans montant connu dans {ou}")
+            egal("vente : appels passés", x["appels_passes_centimes"], passe, ou)
 
     def ma_part():
-        numeros_des_lots = {
-            z["numero"]: z["identifiant"] for z in exemple("GET /lots", "200")["elements"]
-        }
-        reprise, lots = exemple("POST /reprise", "demande"), quotites()
+        lots = identites()
+        reprise = exemple("POST /reprise", "demande")
         departs = {s["lot"]: s["centimes"] for s in reprise["soldes"]}
+        avant = reprise["roulement_centimes"] - permanent()
         for ou, x in partout("depart_centimes"):
-            entrees = x.get("entrees", [])
-            # C3 : un appel renvoyé ne compte plus que pour ce qui en est déjà payé.
-            du = {z["identifiant"]: z["centimes"] - z.get("annule_centimes", 0) for z in x["appels"]}
+            entrees, sorties = x.get("entrees", []), x.get("sorties", [])
+            appels, ecarts_lus = x["appels"], x.get("ecarts", [])
+            # C3, C8 : un appel renvoyé compte pour ce qui en est payé, un appel passé pour zéro.
+            du = {z["identifiant"]: z["centimes"] - z.get("annule_centimes", 0) for z in appels}
             paye = sum(z["centimes"] for z in x["paiements"])
             attendu = x["depart_centimes"] - sum(du.values()) + paye
             # C8 : la part du roulement est appelée à l'acheteur, et rendue au vendeur.
-            attendu -= sum(z["centimes"] for z in entrees)
-            attendu += x.get("roulement_rendu_centimes", 0)
+            attendu += sum(z["centimes"] for z in sorties) - sum(z["centimes"] for z in entrees)
             # C19 : à la clôture, l'écart est rendu s'il est positif, réclamé s'il est négatif.
-            attendu += x.get("regularisation_centimes", 0)
+            attendu += sum(z["centimes"] for z in ecarts_lus)
             egal("ma part : solde", x["solde_centimes"], attendu, ou)
+            for champ, lignes in (
+                ("roulement_rendu_centimes", sorties),
+                ("regularisation_centimes", ecarts_lus),
+            ):
+                total = sum(z["centimes"] for z in lignes) if lignes else None
+                egal(f"ma part : {champ}", x.get(champ), total, ou)
+            jour_de_sortie = max((z["le"] for z in sorties), default=None)
+            egal("ma part : jour de l'acte", x.get("arrete_le"), jour_de_sortie, ou)
 
             for z in x["paiements"]:
                 if "affectations" in z:
-                    somme = sum(a["centimes"] for a in z["affectations"])
-                    egal("ma part : affectations", somme, z["centimes"], ou)
+                    somme_ = sum(a["centimes"] for a in z["affectations"])
+                    egal("ma part : affectations", somme_, z["centimes"], ou)
             eteint = [(z.get("lot"), a) for z in x["paiements"] for a in z.get("affectations", ())]
-            for z in x["appels"]:
+            for z in appels:
                 i = z["identifiant"]
                 reste = du[i] - sum(a["centimes"] for _, a in eteint if a.get("appel") == i)
                 egal(f"ma part : reste de l'appel {i}", z["reste_centimes"], reste, ou)
 
-            def part_du_roulement(des_lots):
-                total = sum(lots.values())
-                return sum(reprise["roulement_centimes"] * lots[n] // total for n in des_lots)
-
+            for z in sorties:
+                egal("ma part : roulement rendu", z["centimes"], part(permanent(), z["lot"]), ou)
             for z in entrees:
                 n = z["lot"]
-                egal("ma part : roulement appelé", z["centimes"], part_du_roulement([n]), ou)
+                egal("ma part : roulement appelé", z["centimes"], part(permanent(), n), ou)
                 regle = [a for lot, a in eteint if lot == n and a["dette"] == "roulement_d_entree"]
                 reste = z["centimes"] - sum(a["centimes"] for a in regle)
                 egal("ma part : reste du roulement", z["reste_centimes"], reste, ou)
-            if "roulement_rendu_centimes" in x:
-                rendu = part_du_roulement(x["lots"])
-                egal("ma part : roulement rendu", x["roulement_rendu_centimes"], rendu, ou)
 
             # C8 : un lot acheté ensuite part de zéro, le jour de l'acte. Les autres, de la reprise.
             achetes = {z["lot"] for z in entrees}
-            anciens = [numeros_des_lots[n] for n in x["lots"] if n not in achetes]
+            anciens = [lots[n]["identifiant"] for n in x["lots"] if n not in achetes]
             depart = sum(departs[i] for i in anciens)
-            jour = reprise["date"] if anciens else min(z["le"] for z in entrees)
+            jour_ = reprise["date"] if anciens else min(z["le"] for z in entrees)
             pieces = reprise["pieces"] if anciens else []
             egal("ma part : départ", x["depart_centimes"], depart, ou)
-            egal("ma part : jour du départ", x["depart_le"], jour, ou)
+            egal("ma part : jour du départ", x["depart_le"], jour_, ou)
             egal("ma part : pièces du départ", x["depart_pieces"], pieces, ou)
 
-            if "regularisation_centimes" in x:
-                # C19 : mes appels hors réserve, moins ma part des charges payées par le roulement.
+            for e in ecarts_lus:
+                # C19 : mes appels hors réserve de cet exercice, moins ma part des charges validées
+                # prises sur le roulement, payées ou non. Une nature à la fois.
+                def du_lot(z, e=e):
+                    return z["lot"] == e["lot"] and z["nature"] == e["nature"]
+
+                if e["nature"] == "avant_reprise":
+                    egal("ma part : écart d'avant la reprise", e["centimes"], part(avant, e["lot"]), ou)
+                    continue
                 # La réserve d'un appel renvoyé est déjà dans celle de l'appel d'origine.
-                reserve = sum(z["dont_reserve_centimes"] for z in x["appels"] if "remplace" not in z)
-                charges = sum(p["centimes"] for p in x["parts"] if p["fonds"] == "roulement")
-                ecart = sum(du.values()) - reserve - charges
-                egal("ma part : écart de clôture", x["regularisation_centimes"], ecart, ou)
-                # L'exemple des comptes montre l'exercice ouvert : ce solde n'y est pas encore.
-                continue
-            # C8 : le solde du vendeur est tenu à part de celui du nouveau titulaire.
-            soldes = [
-                s["centimes"]
-                for s in exemple("GET /exercices/{exercice}", "200")["soldes"]
-                if s["lot"] == numeros_des_lots[x["lots"][0]]
-                and ("ancien_titulaire" in s) == ("arrete_le" in x)
-            ]
-            egal("ma part : solde du lot", [x["solde_centimes"]], soldes, ou)
+                hors_reserve = 0
+                for z in appels:
+                    if du_lot(z) and z["periode_debut"][:4] == str(e["exercice"]):
+                        hors_reserve += du[z["identifiant"]]
+                        if z["etat"] != "passe" and z.get("remplace") not in du:
+                            hors_reserve -= z["dont_reserve_centimes"]
+                charges = [p for p in x["parts"] if du_lot(p) and p["fonds"] == "roulement"]
+                ecart = hors_reserve - sum(p["centimes"] for p in charges)
+                egal("ma part : écart de clôture", e["centimes"], ecart, ou)
+
+        # Le premier exemple se lit au même moment que les comptes de l'exercice en cours.
+        x = exemple("GET /ma-part", "200")
+        soldes = [
+            s["centimes"]
+            for s in exemple("GET /exercices/{exercice}", "200")["soldes"]
+            if s["lot"] == lots[x["lots"][0]]["identifiant"]
+            and ("ancien_titulaire" in s) == ("arrete_le" in x)
+        ]
+        egal("ma part : solde du lot", [x["solde_centimes"]], soldes)
 
     def convocation():
         x = exemple("POST /assemblees/{assemblee}/convocation", "201")
@@ -682,8 +864,8 @@ def verifier_exemples(api, modele):
                 for x in valeurs(reponse.get("content", {}).get("application/json", {})):
                     if not isinstance(x, dict):
                         continue
-                    # Le second facteur protège un compte : aucune règle du modèle n'en parle.
-                    if code == "403" and op["operationId"] != "post_moi_second_facteur":
+                    # Le second facteur protège un compte : ce refus-là ne cite pas de règle.
+                    if code == "403" and x.get("code") != "second_facteur_requis":
                         if x.get("regle") not in regles:
                             ecarts.append(f"{route} [403] : règle {x.get('regle')} inconnue")
                     if x.get("code") == "champ_invalide":
@@ -691,6 +873,18 @@ def verifier_exemples(api, modele):
                         champ = x["champ"]
                         if not a_le_champ(api, corps, champ.split(".")):
                             ecarts.append(f"{route} [{code}] : champ {champ} absent de la demande")
+
+    def calculs():
+        for ou, x in objets_des_exemples(api):
+            for champ in ("calcul", "explication", "message"):
+                for faux in egalites_fausses(x.get(champ) or ""):
+                    ecarts.append(f"calcul faux, {faux} dans {ou}")
+        for ou, op in ops.items():
+            for noeud in (op.get("requestBody", {}), *op["responses"].values()):
+                for contenu in noeud.get("content", {}).values():
+                    for nom, e in contenu.get("examples", {}).items():
+                        for faux in egalites_fausses(e.get("description", "")):
+                            ecarts.append(f"calcul faux, {faux} dans {ou}, {nom}")
 
     def numeros():
         texte = json.dumps(api, ensure_ascii=False)
@@ -714,12 +908,216 @@ def verifier_exemples(api, modele):
         ("convocation", convocation),
         ("droits", droits),
         ("refus", refus),
+        ("calculs", calculs),
         ("numéros", numeros),
     ):
         try:
             calcul()
         except (KeyError, IndexError, TypeError, ValueError, StopIteration) as e:
             ecarts.append(f"{nom} : illisible, {type(e).__name__} {e}")
+    return ecarts
+
+
+MONTANT = re.compile(r"(?<![\d,])-?\d{1,3}(?: \d{3})*,\d\d(?!\d)")
+NOMBRE = r"\d{1,3}(?: \d{3})*(?:,\d+)?"
+TERME = rf"\(?-?{NOMBRE}\)?(?: €\)?)?(?: (?!et |ou )[a-zàéèêç']+)*"
+SOMME = rf"{TERME}(?: [×/+-] {TERME})*"
+TRAVAUX = re.compile(rf"Travaux votés [^:]*: {NOMBRE} €")
+# Les Tilleuls, lot A2 : la donnée d'essai du PRD, en centimes. Le reste s'en déduit.
+A2, TOTAL = 160, 1000
+PERMANENT, BUDGET, RESERVE, CHARGES = 300000, 1200000, 60000, 1100000
+MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+
+
+def centimes(texte):
+    return int(re.sub(r"[ ,]", "", texte))
+
+
+def montants(texte):
+    return [centimes(x) for x in MONTANT.findall(texte)]
+
+
+def arrondi(fraction):
+    """Au centime le plus proche (C13)."""
+    return int(fraction + Fraction(1, 2))
+
+
+def part_du_vendeur(part, debut, fin, jouissance):
+    """C13 : une charge ordinaire se partage au jour près, le jour de jouissance à l'acheteur."""
+    jours = (fin - debut).days + 1
+    siens = min(max((jouissance - debut).days, 0), jours)
+    return arrondi(Fraction(part * siens, jours))
+
+
+def reserve_minimum(base):
+    """C2 : 5 % de la base, au centime du dessus."""
+    return -(-base * 5 // 100)
+
+
+def egalites_fausses(texte):
+    """« 3 000,00 € × 160 / 1 000 = 480,00 € » : les deux côtés se recalculent."""
+
+    def valeur(cote):
+        net = re.sub(r"[a-zàéèêç'€ ]+", "", cote).replace(",", ".").replace("×", "*")
+        if net.count("(") != net.count(")"):
+            raise SyntaxError(cote)
+        # Que des nombres, + - * / et des parenthèses : le motif n'en laisse pas passer d'autres.
+        return eval(re.sub(r"[\d.]+", r"F('\g<0>')", net), {"F": Fraction, "__builtins__": {}})
+
+    texte = re.sub(r"\s+", " ", texte)
+    for signe in re.finditer(r" = ", texte):
+        gauche = re.search(rf"({SOMME})$", texte[max(0, signe.start() - 160) : signe.start()])
+        droite = re.match(SOMME, texte[signe.end() : signe.end() + 160])
+        if gauche and droite and MONTANT.search(gauche[1] + " " + droite[0]):
+            try:
+                juste = valeur(gauche[1]) == valeur(droite[0])
+            except (SyntaxError, ZeroDivisionError):
+                continue
+            if not juste:
+                yield f"{gauche[1]} = {droite[0]}"
+
+
+def tables(texte):
+    """Chaque table : numéro de sa première ligne, en-têtes, lignes."""
+    for bloc in re.finditer(r"(?:^ *\|.*\n)+", texte + "\n", re.M):
+        lignes = [[c.strip() for c in x.strip().strip("|").split("|")] for x in bloc[0].splitlines()]
+        if len(lignes) > 2:
+            yield texte[: bloc.start()].count("\n") + 1, lignes[0], lignes[2:]
+
+
+def jour(texte, annee=2027):
+    trouve = re.search(rf"(\d+)(?:er)? ({'|'.join(MOIS)})(?: (\d{{4}}))?", texte)
+    return date(int(trouve[3] or annee), MOIS.index(trouve[2]) + 1, int(trouve[1]))
+
+
+def a_l_acheteur(genre, decide, appele, acte, compromis, procuration):
+    """C13 : qui porte des frais extraordinaires quand le lot change de mains."""
+    if decide > acte:
+        return True
+    if genre == "assemblée" and compromis and compromis <= decide:
+        return procuration
+    return appele >= acte
+
+
+def verifier_table(entetes, lignes):
+    """Recalcule une table de montants, reconnue à ses en-têtes. Les autres sont laissées."""
+
+    def colonne(debut):
+        return next((i for i, e in enumerate(entetes) if e.startswith(debut)), None)
+
+    def lu(ligne, i):
+        return centimes(ligne[i])
+
+    lots = colonne("Dû par les lots") if colonne("Lots") is None else colonne("Lots")
+    if None not in (colonne("Trésorerie"), lots, colonne("Égalité")):
+        t, rlt, res = colonne("Trésorerie"), colonne("Roulement"), colonne("Réserve")
+        dettes, nadia, ida = colonne("Dettes"), colonne("Nadia"), colonne("Ida")
+        avant, quotite = None, None
+        for x in lignes:
+            du = lu(x, dettes) if dettes is not None else 0
+            cotes = {lu(x, t) + lu(x, lots), lu(x, rlt) + lu(x, res) + du, lu(x, colonne("Égalité"))}
+            if len(cotes) > 1:
+                yield f"« {x[0]} » : l'égalité C19 ne tient pas"
+            geste = re.search(rf"\b(?:paie|verse|rembourse)\b.*?({MONTANT.pattern})", x[0])
+            if avant and geste and abs(lu(x, t) - lu(avant, t)) != centimes(geste[1]):
+                yield f"« {x[0]} » : la trésorerie bouge d'un autre montant"
+            if avant and nadia is not None:
+                n, i = lu(x, nadia) - lu(avant, nadia), lu(x, ida) - lu(avant, ida)
+                vente = re.search(rf"({NOMBRE}) × ({NOMBRE}) / ({NOMBRE})", x[0])
+                if vente:
+                    quotite = Fraction(centimes(vente[2]), centimes(vente[3]))
+                    attendu = (quotite * centimes(vente[1]),) * 2
+                    juste = (n, -i) == attendu
+                else:
+                    rendu = lu(avant, lots) - lu(x, lots)
+                    juste = quotite is not None and (n, i) == (rendu * quotite, 0)
+                if not juste:
+                    yield f"« {x[0]} » : soldes de la vente faux (C8)"
+            avant = x
+    elif None not in (colonne("Départ"), colonne("Appelé"), colonne("Solde")):
+        appele = BUDGET * 6 // 12 * A2 // TOTAL
+        charges = CHARGES * A2 // TOTAL
+        nadia = part_du_vendeur(charges, date(2027, 1, 1), date(2027, 12, 31), date(2027, 6, 15))
+        ecarts = {"Nadia": appele - nadia, "Ida": appele - (charges - nadia)}
+        for x in lignes:
+            depart, appels, paye, rlt, ecart, solde = map(centimes, x[1:7])
+            if solde != depart - appels + paye + rlt + ecart:
+                yield f"« {x[0]} » : solde faux (C19)"
+            if abs(rlt) != PERMANENT * A2 // TOTAL:
+                yield f"« {x[0]} » : part du roulement permanent fausse (C8)"
+            if ecart and ecart != ecarts[x[0].split(",")[0]]:
+                yield f"« {x[0]} » : écart de clôture faux (C13, C19)"
+    elif None not in (colonne("Base"), colonne("Minimum")):
+        for x in lignes:
+            if montants(x[colonne("Minimum")]) != [reserve_minimum(montants(x[colonne("Base")])[0])]:
+                yield f"« {x[0]} » : réserve minimum fausse (C2)"
+    elif None not in (colonne("Ancien appel"), colonne("Nouvel appel")):
+        for x in lignes:
+            ancien, paye, neuf, reserve = map(centimes, x[1:5])
+            # Le roulement s'éteint avant la réserve : ce qui reste est d'abord de la réserve.
+            if neuf != ancien - paye or reserve != min(neuf, ancien * RESERVE // (BUDGET + RESERVE)):
+                yield f"« {x[0]} » : renvoi faux (C3)"
+    elif colonne("Nadia, avant la confirmation") is not None:
+        appel = (BUDGET + RESERVE) * 3 // 12 * A2 // TOTAL
+        rendu = PERMANENT * A2 // TOTAL
+        for x in lignes:
+            avant, apres, ida = map(centimes, x[1:4])
+            impaye = "n'a pas payé" in x[0]
+            if (avant, apres, ida) != (-appel * impaye, avant + appel + rendu, -appel - rendu):
+                yield f"« {x[0]} » : appel passé faux (C8)"
+    elif colonne("Les travaux coûtent") is not None:
+        appele = 1000000 * A2 // TOTAL
+        for x in lignes:
+            part = montants(x[0])[0] * A2 // TOTAL
+            attendu = [abs(appele - part)] if part != appele else []
+            sens = "reçoit" if part < appele else "doit" if part > appele else "rien"
+            if montants(x[1]) != [part] or montants(x[2]) != attendu or sens not in x[2]:
+                yield f"« {x[0]} » : écart des travaux faux (C19)"
+    elif entetes == ["Cas", "Décidé", "Appelé", "Résultat"]:
+        for x in lignes:
+            decide = re.split(r", compromis|, acte", x[1])[0]
+            compromis = re.search(r"compromis le ([^,]+)", x[1])
+            acte = re.search(r"acte le ([^,]+)", x[1])
+            compromis = jour(compromis[1]) if compromis else date(2027, 4, 10)
+            genre = "assemblée" if "assemblée" in decide else "autre"
+            a_ida = a_l_acheteur(
+                genre,
+                jour(decide),
+                jour(x[2]),
+                jour(acte[1]) if acte else date(2027, 6, 15),
+                None if "donation" in decide else compromis,
+                "avec procuration" in decide,
+            )
+            montant = (500000 if genre == "assemblée" else 50000) * A2 // TOTAL
+            porte = re.search(r"passent à (\w+)", x[3]) or re.match(r"(\w+) doit", x[3])
+            if montants(x[3]) != [montant] or not porte or (porte[1] == "Ida") != a_ida:
+                yield f"« cas {x[0]} » : frais extraordinaires mal attribués (C13)"
+
+
+def verifier_montants(prd, modele, stories):
+    """Les montants écrits dans les documents se recalculent, ou viennent du PRD."""
+    ecarts, vues = [], 0
+    for nom, texte in (("prd", prd), ("modele", modele), ("stories", stories)):
+        ecarts += [f"{nom} : calcul faux, {x}" for x in egalites_fausses(texte)]
+        for ligne, entetes, lignes in tables(texte):
+            try:
+                ecarts += [f"{nom}, table ligne {ligne} : {x}" for x in verifier_table(entetes, lignes)]
+            except (ValueError, IndexError, TypeError, KeyError) as e:
+                ecarts.append(f"{nom}, table ligne {ligne} : illisible, {type(e).__name__} {e}")
+            vues += "Égalité" in entetes
+        # Le budget et sa réserve se partagent par la même clé : le rapport ne change pas.
+        for total, reserve in re.findall(
+            rf"({NOMBRE}) €,? dont ({NOMBRE}) €? ?(?:de|pour la) réserve", re.sub(r"\s+", " ", texte)
+        ):
+            if centimes(total) * RESERVE != centimes(reserve) * (BUDGET + RESERVE):
+                ecarts.append(f"{nom} : {total} € dont {reserve} € de réserve, rapport faux")
+    if not vues:
+        ecarts.append("aucune table de comptes lue : le format a changé")
+    # Une story ne crée pas de montant. Un cas limite s'écarte d'un centime de celui du PRD.
+    connus = {abs(m) for m in montants(prd) + montants(modele)}
+    for m in sorted({abs(m) for m in montants(stories)}):
+        if not {m - 1, m, m + 1} & connus:
+            ecarts.append(f"stories : montant {m / 100:.2f} absent du PRD et du modèle")
     return ecarts
 
 
@@ -785,6 +1183,7 @@ def main(racine):
         ("matrice", [] if openapi else verifier_matrice(matrice, api)),
         ("parcours", [] if openapi else verifier_parcours(parcours, api, matrice, modele, prd)),
         ("exemples", [] if openapi else verifier_exemples(api, modele)),
+        ("montants", verifier_montants(prd, modele, stories)),
         ("liens", verifier_liens(racine, md)),
     ):
         print(f"{nom} : {'ROUGE' if ecarts else 'vert'}")
