@@ -3215,6 +3215,7 @@
                           "vente": {
                             "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
                             "etat": "acte_constate",
+                            "constat": "0193f0a1-7c00-7000-8000-0000000000e2",
                             "acte_le": "2027-06-15",
                             "acquereurs": [
                               {
@@ -3287,6 +3288,7 @@
                           "vente": {
                             "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
                             "etat": "acte_constate",
+                            "constat": "0193f0a1-7c00-7000-8000-0000000000e2",
                             "acte_le": "2027-06-15",
                             "acquereurs": [
                               {
@@ -3413,7 +3415,7 @@
             "$ref": "#/components/parameters/Limite"
           }
         ],
-        "description": "Une vente en cours montre le nom et le droit de chaque acquéreur. Son adresse et son courriel, dans « a_inscrire », ne vont qu'à l'administratrice, jusqu'à sa confirmation (S1). « procuration_a_verifier » ne va qu'au syndic et à l'administratrice."
+        "description": "Une vente en cours montre le nom et le droit de chaque acquéreur. Son adresse et son courriel, dans « a_inscrire », ne vont qu'à l'administratrice, jusqu'à sa confirmation (S1). « constat » et « procuration_a_verifier » ne vont qu'au syndic et à l'administratrice."
       }
     },
     "/api/v1/acps/{acp}/lots/{lot}/detentions": {
@@ -3423,7 +3425,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente",
-        "description": "Avec « vente » : confirme l'acte constaté par le syndic. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte.",
+        "description": "Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte.",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -3496,27 +3498,56 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "etat_change",
-                  "message": "Cet élément a changé depuis votre lecture.",
-                  "action": "Relisez-le, puis recommencez."
+                "examples": {
+                  "etat_change": {
+                    "summary": "Le lot a changé",
+                    "value": {
+                      "code": "etat_change",
+                      "message": "Cet élément a changé depuis votre lecture.",
+                      "action": "Relisez-le, puis recommencez."
+                    }
+                  },
+                  "constat_remplace": {
+                    "summary": "Le syndic a remplacé le constat lu",
+                    "value": {
+                      "code": "etat_change",
+                      "message": "Le syndic a remplacé ce constat. Rien n'est confirmé.",
+                      "action": "Relisez la vente et sa pièce, puis confirmez le dernier constat.",
+                      "regle": "C8"
+                    }
+                  }
                 }
               }
             }
           },
           "422": {
-            "description": "Les parts ne font pas un entier.",
+            "description": "Les parts ne font pas un entier, ou le constat à confirmer manque.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "Les parts ne font pas un entier.",
-                  "action": "Corrigez les parts.",
-                  "regle": "B3",
-                  "article": "3.87 § 1er"
+                "examples": {
+                  "parts": {
+                    "summary": "Des parts qui ne font pas un entier",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Les parts ne font pas un entier.",
+                      "action": "Corrigez les parts.",
+                      "regle": "B3",
+                      "article": "3.87 § 1er"
+                    }
+                  },
+                  "constat_absent": {
+                    "summary": "« vente » sans « constat »",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Dites quel constat vous confirmez.",
+                      "action": "Relisez la vente, puis renvoyez son constat.",
+                      "champ": "constat",
+                      "regle": "C8"
+                    }
+                  }
                 }
               }
             }
@@ -3571,7 +3602,8 @@
                     "denominateur": 1
                   }
                 ],
-                "vente": "0193f0a1-7c00-7000-8000-000000000029"
+                "vente": "0193f0a1-7c00-7000-8000-000000000029",
+                "constat": "0193f0a1-7c00-7000-8000-0000000000e2"
               }
             }
           }
@@ -13529,6 +13561,97 @@
                       "accord_contraire": false,
                       "piece": "0193f0a1-7c00-7000-8000-000000000056"
                     }
+                  },
+                  "constat_remplace": {
+                    "summary": "Autre cas : Bruno, syndic, a corrigé la procuration du 20 mai",
+                    "description": "Lu par le syndic. Tout autre lecteur du dossier voit le dernier constat seul.",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
+                      "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                      "numero": "A2",
+                      "motif": "vente",
+                      "etat": "acte_constate",
+                      "informations_avant_le": "2027-04-16",
+                      "elements": [
+                        {
+                          "element": "fonds_roulement_et_reserve",
+                          "pieces": [],
+                          "centimes": 1500000
+                        },
+                        {
+                          "element": "arrieres_et_frais",
+                          "centimes": 2500,
+                          "pieces": []
+                        },
+                        {
+                          "element": "appels_pour_la_reserve",
+                          "centimes": 9600,
+                          "pieces": []
+                        },
+                        {
+                          "element": "procedures_en_cours",
+                          "pieces": [],
+                          "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
+                        },
+                        {
+                          "element": "pv_et_decomptes",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000025"
+                          ]
+                        },
+                        {
+                          "element": "dernier_bilan",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000084"
+                          ]
+                        }
+                      ],
+                      "compromis_le": "2027-04-10",
+                      "acte_le": "2027-06-15",
+                      "jouissance_le": "2027-06-15",
+                      "acquereurs": [
+                        {
+                          "nom": "Ida Exemple",
+                          "droit": "propriete",
+                          "numerateur": 1,
+                          "denominateur": 1
+                        }
+                      ],
+                      "assemblees_avant_acte": [
+                        {
+                          "assemblee": "0193f0a1-7c00-7000-8000-0000000000c6",
+                          "acheteur_avait_procuration": true
+                        }
+                      ],
+                      "accord_contraire": false,
+                      "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                      "constats_remplaces": [
+                        {
+                          "constat": "0193f0a1-7c00-7000-8000-0000000000e2",
+                          "constate_le": "2027-06-16T09:00:00+02:00",
+                          "remplace_le": "2027-06-17T09:00:00+02:00",
+                          "acte_le": "2027-06-15",
+                          "compromis_le": "2027-04-10",
+                          "jouissance_le": "2027-06-15",
+                          "acquereurs": [
+                            {
+                              "nom": "Ida Exemple",
+                              "droit": "propriete",
+                              "numerateur": 1,
+                              "denominateur": 1
+                            }
+                          ],
+                          "assemblees_avant_acte": [
+                            {
+                              "assemblee": "0193f0a1-7c00-7000-8000-0000000000c6",
+                              "acheteur_avait_procuration": false
+                            }
+                          ],
+                          "accord_contraire": false,
+                          "piece": "0193f0a1-7c00-7000-8000-000000000056"
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -13930,6 +14053,7 @@
                     "summary": "Acte du 15 juin 2027, aucune assemblée depuis le compromis",
                     "value": {
                       "acte_le": "2027-06-15",
+                      "constat": "0193f0a1-7c00-7000-8000-0000000000e2",
                       "jouissance_le": "2027-06-15",
                       "appels_passes_centimes": 0,
                       "etat": "acte_constate",
@@ -13946,6 +14070,7 @@
                     "description": "Sans procuration, « appels_passes_centimes » vaudrait zéro et l'appel resterait à Nadia (C13).",
                     "value": {
                       "acte_le": "2027-06-15",
+                      "constat": "0193f0a1-7c00-7000-8000-0000000000e3",
                       "jouissance_le": "2027-06-15",
                       "appels_passes_centimes": 80000,
                       "etat": "acte_constate",
@@ -13962,6 +14087,7 @@
                     "description": "Le fonds de roulement est de 4 000,00 € ce jour-là, mais la base est le permanent : 480,00 €, jamais 640,00 €. Les 160,00 € restants viennent une seule fois, à la clôture (C8).",
                     "value": {
                       "acte_le": "2028-02-15",
+                      "constat": "0193f0a1-7c00-7000-8000-0000000000e2",
                       "jouissance_le": "2028-02-15",
                       "appels_passes_centimes": 0,
                       "etat": "acte_constate",
@@ -13977,6 +14103,7 @@
                     "summary": "Autre cas : un appel ordinaire est parti le 20 juin, avant ce constat",
                     "value": {
                       "acte_le": "2027-06-15",
+                      "constat": "0193f0a1-7c00-7000-8000-0000000000e2",
                       "jouissance_le": "2027-06-15",
                       "appels_passes_centimes": 50400,
                       "etat": "acte_constate",
@@ -13993,6 +14120,7 @@
                     "description": "Le constat est inscrit et suit la déclaration de Bruno. Il vérifie la procuration avec la séance.",
                     "value": {
                       "acte_le": "2027-06-15",
+                      "constat": "0193f0a1-7c00-7000-8000-0000000000e2",
                       "jouissance_le": "2027-06-15",
                       "appels_passes_centimes": 0,
                       "etat": "acte_constate",
@@ -14069,10 +14197,24 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "etat_change",
-                  "message": "Cet élément a changé depuis votre lecture.",
-                  "action": "Relisez-le, puis recommencez."
+                "examples": {
+                  "etat_change": {
+                    "summary": "La vente a changé",
+                    "value": {
+                      "code": "etat_change",
+                      "message": "Cet élément a changé depuis votre lecture.",
+                      "action": "Relisez-le, puis recommencez."
+                    }
+                  },
+                  "deja_confirmee": {
+                    "summary": "L'administratrice a déjà confirmé cette vente",
+                    "value": {
+                      "code": "etat_change",
+                      "message": "Cette vente est confirmée : son constat ne se remplace plus.",
+                      "action": "Relisez la vente.",
+                      "regle": "C8"
+                    }
+                  }
                 }
               }
             }
@@ -14252,7 +14394,7 @@
             }
           }
         },
-        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis, s'il y en a un, et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). La procuration déclarée est comparée à celles inscrites pour cette assemblée : un écart est signalé, sans rien bloquer. Vendre entre la fin d'un exercice et sa clôture est permis (C20)."
+        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis, s'il y en a un, et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). La procuration déclarée est comparée à celles inscrites pour cette assemblée : un écart est signalé, sans rien bloquer. Vendre entre la fin d'un exercice et sa clôture est permis (C20). Tant que la vente n'est pas confirmée, un nouvel envoi remplace le constat précédent, qui reste dans la trace. Une fois confirmée, tout nouvel envoi est refusé (A1, C8)."
       }
     },
     "/api/v1/liens/{jeton}": {
@@ -15903,7 +16045,13 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000029",
-            "description": "La vente constatée par le syndic que cette inscription confirme. Le lot, la date et les droits doivent être les siens (C8)."
+            "description": "La vente constatée par le syndic que cette inscription confirme. Le lot, la date et les droits doivent être ceux de « constat » (C8)."
+          },
+          "constat": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000e2",
+            "description": "Exigé avec « vente », refusé sans elle : le constat que l'administratrice a lu. S'il a été remplacé, rien n'est confirmé (C8)."
           }
         }
       },
@@ -20124,6 +20272,13 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000056"
+          },
+          "constats_remplaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConstatRemplace"
+            },
+            "description": "Les constats remplacés, du plus ancien au plus récent. Montré au syndic seul. Absent s'il n'y en a pas."
           }
         },
         "description": "Le dossier d'une vente. L'administratrice ne le lit pas : elle ne voit que « VenteDuLot ». « jouissance_le », « compromis_le », « assemblees_avant_acte » et « accord_contraire » sont présents une fois l'acte constaté, s'ils existent."
@@ -20257,6 +20412,7 @@
         "additionalProperties": false,
         "required": [
           "acte_le",
+          "constat",
           "jouissance_le",
           "appels_passes_centimes",
           "roulement_rembourse_centimes",
@@ -20273,6 +20429,12 @@
             "format": "date",
             "example": "2027-06-15",
             "description": "Le jour de l'acte : roulement et solde."
+          },
+          "constat": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000e2",
+            "description": "Le constat que cet envoi inscrit. Un nouvel envoi sur la même vente en crée un autre, et celui-ci ne se confirme plus (C8)."
           },
           "jouissance_le": {
             "type": "string",
@@ -21294,6 +21456,12 @@
             ],
             "example": "acte_constate"
           },
+          "constat": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000e2",
+            "description": "Le dernier constat, celui qui se confirme. À renvoyer dans « /lots/{lot}/detentions ». Montré au syndic et à l'administratrice seuls, une fois l'acte constaté (C8)."
+          },
           "acte_le": {
             "type": "string",
             "example": "2027-06-15",
@@ -21310,13 +21478,13 @@
             "items": {
               "$ref": "#/components/schemas/PersonneDemande"
             },
-            "description": "Les acquéreurs à inscrire, avec leur adresse et leur courriel, dans l'ordre de « acquereurs ». Montré à la seule administratrice, effacé à la confirmation, ou après quatre-vingt-dix jours sans elle (S1, ADR 0069). Le syndic qui les a envoyés ne les relit pas."
+            "description": "Les acquéreurs à inscrire, avec leur adresse et leur courriel, dans l'ordre de « acquereurs ». Montré à la seule administratrice, effacé à la confirmation, dès que le syndic remplace ce constat, ou après quatre-vingt-dix jours sans elle (S1, ADR 0069). Le syndic qui les a envoyés ne les relit pas."
           },
           "piece": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000056",
-            "description": "L'acte de vente. De cette vente, l'administratrice ne lit que lui, jusqu'à sa confirmation (S1)."
+            "description": "L'acte de vente du dernier constat. La pièce d'un constat remplacé lui est fermée. De cette vente, l'administratrice ne lit que lui, jusqu'à sa confirmation (S1)."
           },
           "procuration_a_verifier": {
             "type": "boolean",
@@ -22540,6 +22708,77 @@
             "type": "boolean",
             "example": false,
             "description": "Ce que le constat déclare. Les procurations inscrites pour cette assemblée disent le contraire."
+          }
+        }
+      },
+      "ConstatRemplace": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Un constat que le syndic a remplacé avant la confirmation (A2, C8). Il ne se confirme plus et n'entre dans aucun calcul. Le nom et le droit des acquéreurs, jamais leur adresse ni leur courriel : ces coordonnées sont effacées au remplacement (S1).",
+        "required": [
+          "constat",
+          "constate_le",
+          "remplace_le",
+          "acte_le",
+          "jouissance_le",
+          "acquereurs",
+          "piece"
+        ],
+        "properties": {
+          "constat": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000e2"
+          },
+          "constate_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-06-16T09:00:00+02:00"
+          },
+          "remplace_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-06-17T09:00:00+02:00"
+          },
+          "acte_le": {
+            "type": "string",
+            "example": "2027-06-15",
+            "format": "date"
+          },
+          "compromis_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-04-10",
+            "description": "Le jour du compromis. Absent d'un décès, et d'un autre transfert qui n'en a pas (C13)."
+          },
+          "jouissance_le": {
+            "type": "string",
+            "example": "2027-06-15",
+            "format": "date",
+            "description": "Le premier jour où l'acheteur peut jouir des parties communes. Les charges ordinaires se partagent ce jour-là, qui est à l'acheteur (C13)."
+          },
+          "acquereurs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Acquereur"
+            }
+          },
+          "assemblees_avant_acte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssembleeAvantActe"
+            },
+            "description": "Les assemblées tenues entre le compromis et l'acte. Absent s'il n'y en a pas. Absent aussi sans compromis."
+          },
+          "accord_contraire": {
+            "type": "boolean",
+            "example": false,
+            "description": "Vrai si vendeur et acheteur ont convenu d'autre chose entre eux. C'est une note : les comptes de l'ACP ne changent pas (C13)."
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000056"
           }
         }
       }
