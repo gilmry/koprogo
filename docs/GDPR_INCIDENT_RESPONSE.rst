@@ -309,7 +309,7 @@ Contact Information
 
 **KoproGo Security Team**
   - On-Call: [CONTACT INFO]
-  - Email: security@koprogo.com
+  - Email: abuse@koprogo.com
   - Escalation: Contact SuperAdmin immediately
 
 **Legal Counsel**

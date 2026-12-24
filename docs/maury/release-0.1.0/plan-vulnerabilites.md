@@ -22,13 +22,28 @@ porteur. Suppléant à nommer `[à compléter par le PO]`.
 | Secrets | gitleaks, un leurre par dossier toléré (`harness/secrets.sh`) | bloquant dans `ci.sh` (RET-02) |
 | Composants livrés | nomenclature CycloneDX (`harness/sbom.sh`), publiée par la CI | bloquant dans `ci.sh` (RET-02) ; image Docker à venir (EXP-13) |
 | Image | scan à ajouter | absent |
-| Signalement externe | signalement privé GitHub | à activer par le PO |
+| Signalement externe | [signalement privé GitHub](https://github.com/gilmry/koprogo/security/advisories/new), à défaut abuse@koprogo.com | actif, vérifié le 2026-12-24 |
 
 ## 3. Trier
 
 Atteignable, exposé, exploité : ces trois questions fixent la sévérité retenue.
 Un constat qui touche les données d'un tiers monte d'un cran. Décision écrite :
 issue pour corriger, ADR daté pour accepter.
+
+Chaque avis reçu a sa fiche, dans l'avis privé GitHub, jamais dans une issue :
+
+| Champ | Contenu |
+|---|---|
+| Reçu le, accusé le | deux dates ; l'écart ne dépasse pas 5 jours ouvrés |
+| Sévérité | critique, haute, moyenne ou basse, avec les trois réponses ci-dessus |
+| Échéance | date calculée depuis le §4, à compter de la confirmation |
+| Responsable | une personne nommée |
+| Suppléant | qui reprend si le responsable est absent `[à nommer par le PO]` |
+| Décision | corrigé dans quel commit, ou accepté par quel ADR |
+| Publié le | après la correction |
+
+Sans responsable joignable, le suppléant prend la fiche. Sans suppléant, la
+personne qui signale s'adresse au CCB, comme `SECURITY.md` le lui dit.
 
 ## 4. Délais `[à valider]`
 

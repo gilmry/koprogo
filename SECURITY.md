@@ -2,11 +2,9 @@
 
 ## Supported Versions
 
-We release patches for security vulnerabilities for the following versions:
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 0.1.x   | :white_check_mark: |
+No version has been released yet: there is no tag and no production system. Only
+the head of `feature/dev` receives security fixes. This section will list the
+first release, with a link to it, on the day it is tagged.
 
 ## Known Security Advisories
 
@@ -167,44 +165,51 @@ cat backend/.cargo/audit.toml
 
 ## Reporting a Vulnerability
 
-The KoproGo team takes security bugs seriously. We appreciate your efforts to responsibly disclose your findings, and will make every effort to acknowledge your contributions.
+**Please do not open a public GitHub issue, pull request or discussion.**
 
-### How to Report a Security Vulnerability?
+1. **Preferred**: [report it privately on GitHub](https://github.com/gilmry/koprogo/security/advisories/new).
+   Only the maintainer can read it, and the fix can be prepared there with you.
+2. **Without a GitHub account**: write to **abuse@koprogo.com**. Send no personal
+   data and no exploit in the first message; we will agree on a safe way.
 
-**Please do NOT report security vulnerabilities through public GitHub issues.**
+Tell us what you can: the affected route, file or commit, the steps to reproduce,
+and what an attacker would gain. An incomplete report is better than none.
 
-Instead, please report security vulnerabilities by email to:
+### What you can expect
 
-**abuse@koprogo.com**
+| Step | Delay |
+| --- | --- |
+| We acknowledge your report | 5 working days |
+| Critical, or already exploited: fixed | 7 days |
+| High: fixed | 30 days |
+| Medium: fixed | 90 days |
+| Low | decided at the next project review |
 
-You should receive a response within 48 hours. If for some reason you do not, please follow up via email to ensure we received your original message.
+Fixing delays start when the report is confirmed. If we will miss one, we tell
+you why and give a new date. Each confirmed report gets a severity, a due date
+and a person in charge, in writing, and you are told all three.
 
-### What to Include in Your Report
+One person maintains KoproGo. If nobody answers within 5 working days, write to
+the other channel above, then to the
+[Centre for Cybersecurity Belgium](https://ccb.belgium.be/cert/vulnerability-reporting-ccb),
+the national coordinator. You do not have to wait for us to contact it: Belgian
+law sets conditions for researchers, described on that page, and reporting to the
+CCB is part of them.
 
-Please include the following information in your report:
+### Disclosure
 
-- Type of issue (e.g. buffer overflow, SQL injection, cross-site scripting, etc.)
-- Full paths of source file(s) related to the manifestation of the issue
-- The location of the affected source code (tag/branch/commit or direct URL)
-- Any special configuration required to reproduce the issue
-- Step-by-step instructions to reproduce the issue
-- Proof-of-concept or exploit code (if possible)
-- Impact of the issue, including how an attacker might exploit the issue
+- Nothing is published before the fix: no detail in an issue, a commit message or
+  a CI log. Until then the public repository carries at most a reference number.
+- The details are published with the release notes after the fix, or 90 days after
+  your report if we both agree. You are credited if you want to be.
+- If personal data was exposed, the people concerned and the data protection
+  authority are informed first, as the GDPR requires.
 
-This information will help us triage your report more quickly.
+### Testing
 
-### Disclosure Policy
-
-When the security team receives a security bug report, they will:
-
-1. Confirm the problem and determine the affected versions
-2. Audit code to find any potential similar problems
-3. Prepare fixes for all releases still under maintenance
-4. Release new security fix versions as soon as possible
-
-### Comments on this Policy
-
-If you have suggestions on how this process could be improved, please submit a pull request or email abuse@koprogo.com.
+Test on your own copy: `make dev` starts one with demonstration data. Do not
+test the public demonstration site, do not read or keep the data of others, and
+do not degrade a service.
 
 ## Security Best Practices for Contributors
 
@@ -407,12 +412,6 @@ Use this checklist for security-sensitive features:
 - [ ] Security tests written and passing
 - [ ] Code reviewed by maintainer
 
-## Security Contacts
-
-- **Security Email**: abuse@koprogo.com
-- **Project Maintainer**: gilles maury
-- **Response Time**: Within 48 hours
-
 ## Hall of Fame
 
 We would like to thank the following researchers for responsibly disclosing security vulnerabilities:
@@ -421,6 +420,4 @@ We would like to thank the following researchers for responsibly disclosing secu
 
 ---
 
-**Last updated**: 2026-09-13 (#432 triage — full residual list synced with `backend/.cargo/audit.toml`, per-entry `Last-Reviewed` dates added, npm `devalue`/`svelte`/babel closures recorded)
-
-For questions about this policy, contact abuse@koprogo.com.
+**Last updated**: 2026-12-24 (EXP-11: disclosure channel, delays and supported versions)
