@@ -23,14 +23,18 @@
 //!
 //! ── La convention ──────────────────────────────────────────────────────
 //!
-//! Le tag `@skip`/`@wip` doit être précédé, sur la ligne juste au-dessus,
-//! d'un commentaire `# raison: ...` ou `# reason: ...` :
+//! La ligne juste au-dessus du tag cite l'issue qui débloquera le scénario, ou
+//! le module désactivé en 0.1.0 (A4). Sans numéro, personne ne sait quand le
+//! réveiller :
 //!
 //! ```gherkin
-//!   # raison: bloqué par #999, endpoint pas encore câblé
+//!   # raison: #999 : endpoint pas encore câblé
 //!   @wip
 //!   Scenario: Un truc pas fini
 //! ```
+//!
+//! `scripts/sauts-a-reveiller.sh` lit la même forme et signale chaque nuit les
+//! issues fermées depuis.
 //!
 //! Suivi en #427.
 
@@ -39,8 +43,22 @@ use std::path::PathBuf;
 
 const MARQUEURS: [&str; 2] = ["@skip", "@wip"];
 
+/// `# raison: #999 : motif` ou `# raison: A4 : motif`.
+fn cite_une_cause(ligne: &str) -> bool {
+    let Some(reste) = ligne.strip_prefix("# raison: ") else {
+        return false;
+    };
+    let Some((cause, motif)) = reste.split_once(" : ") else {
+        return false;
+    };
+    let issue = cause
+        .strip_prefix('#')
+        .is_some_and(|n| !n.is_empty() && n.bytes().all(|c| c.is_ascii_digit()));
+    (issue || cause == "A4") && motif.trim().len() >= 10
+}
+
 /// Les tags `@skip`/`@wip` de `source` qui ne sont pas précédés d'un
-/// commentaire `# raison: ...` / `# reason: ...`. Chaque violation nomme le
+/// commentaire `# raison: #999 : ...`. Chaque violation nomme le
 /// scénario qui suit le tag.
 fn tags_sans_raison(source: &str, fichier: &str) -> Vec<String> {
     let lignes: Vec<&str> = source.lines().collect();
@@ -54,10 +72,7 @@ fn tags_sans_raison(source: &str, fichier: &str) -> Vec<String> {
         }
 
         let precedente = i.checked_sub(1).map(|j| lignes[j].trim()).unwrap_or("");
-        let justifie = precedente.starts_with('#') && {
-            let bas = precedente.to_lowercase();
-            bas.contains("raison") || bas.contains("reason")
-        };
+        let justifie = cite_une_cause(precedente);
         if justifie {
             continue;
         }
@@ -83,14 +98,14 @@ fn wip_sans_raison_est_detecte() {
 }
 
 #[test]
-fn wip_avec_raison_en_francais_nest_pas_detecte() {
-    let source = "Feature: Exemple\n\n  # raison: bloqué par #999, endpoint pas encore câblé\n  @wip\n  Scenario: Un truc pas fini\n    Given ceci\n";
+fn wip_avec_issue_et_raison_nest_pas_detecte() {
+    let source = "Feature: Exemple\n\n  # raison: #999 : endpoint pas encore câblé\n  @wip\n  Scenario: Un truc pas fini\n    Given ceci\n";
     assert!(tags_sans_raison(source, "exemple.feature").is_empty());
 }
 
 #[test]
-fn skip_avec_reason_en_anglais_nest_pas_detecte() {
-    let source = "Feature: Exemple\n\n  # reason: flaky, tracked in #1000\n  @skip\n  Scenario: Un truc instable\n    Given ceci\n";
+fn skip_d_un_module_desactive_nest_pas_detecte() {
+    let source = "Feature: Exemple\n\n  # raison: A4 : module désactivé en 0.1.0\n  @skip\n  Scenario: Un truc instable\n    Given ceci\n";
     assert!(tags_sans_raison(source, "exemple.feature").is_empty());
 }
 
@@ -108,11 +123,24 @@ fn commentaire_sans_mot_cle_ne_justifie_pas() {
 }
 
 #[test]
+fn raison_sans_issue_ou_issue_sans_raison_ne_justifie_pas() {
+    for raison in [
+        "endpoint pas encore câblé",
+        "#999",
+        "#999 : bof",
+        "# : absent en 0.1.0",
+    ] {
+        let source = format!("Feature: Exemple\n\n  # raison: {raison}\n  @wip\n  Scenario: S\n");
+        assert_eq!(tags_sans_raison(&source, "x").len(), 1, "{raison}");
+    }
+}
+
+#[test]
 fn deux_scenarios_un_seul_non_justifie() {
     let source = "\
 Feature: Exemple
 
-  # raison: bloqué par #999
+  # raison: #999 : endpoint absent
   @wip
   Scenario: Justifié
     Given ceci
@@ -158,8 +186,7 @@ fn aucun_skip_ou_wip_sans_raison_dans_les_features_chargees() {
         violations.is_empty(),
         "{} scénario(s) @skip/@wip sans raison déclarée.\n\n\
          Un skip sans motif est un test perdu, pas un test reporté (#427 C7.2).\n\
-         Ajoutez un commentaire `# raison: ...` ou `# reason: ...` juste \
-         au-dessus du tag.\n\n{}",
+         Ajoutez `# raison: #999 : ...` juste au-dessus du tag.\n\n{}",
         violations.len(),
         violations.join("\n")
     );
