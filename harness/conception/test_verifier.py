@@ -470,6 +470,23 @@ class Conception(unittest.TestCase):
     def test_parcours_identifiant_obligatoire_oublie(self):
         self.vu(self.abime(2, "/accord-courriel", envoie=None), "piece obligatoire non fourni")
 
+    def test_parcours_champ_exige_avec_un_autre(self):
+        # Le contrat laisse « constat » facultatif : un décès n'en a pas. Avec « vente », il l'exige.
+        envoie = {"piece": "avis_du_notaire", "titulaires.personne": "ida", "vente": "vente"}
+        self.vu(self.abime(7, "/detentions", envoie=envoie), "constat exigé avec vente, non fourni")
+
+    def test_parcours_champ_refuse_sans_un_autre(self):
+        envoie = {"piece": "avis_du_notaire", "titulaires.personne": "ida", "constat": "constat"}
+        self.vu(self.abime(7, "/detentions", envoie=envoie), "constat refusé sans vente")
+
+    def test_parcours_constat_jamais_lu(self):
+        recoit = {
+            "elements.identifiant": "lot_a2",
+            "elements.vente.identifiant": "vente",
+            "elements.vente.piece": "avis_du_notaire",
+        }
+        self.vu(self.abime(7, "/lots", "sofia", recoit=recoit), "sofia ne connaît pas constat (constat)")
+
     def test_parcours_champ_absent_de_la_reponse(self):
         self.vu(
             self.abime(2, "/propositions", recoit={"numero": "proposition"}),

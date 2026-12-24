@@ -435,6 +435,20 @@ def a_le_champ(api, schema, chemin):
     return suite is not None and a_le_champ(api, suite, chemin[1:])
 
 
+def identifiants_lies(api, schema, avant=()):
+    """Un identifiant que le contrat exige avec un autre champ : le schéma, lui, le dit facultatif."""
+    schema = deplie(api, schema)
+    if "items" in schema:
+        yield from identifiants_lies(api, schema["items"], avant)
+    for nom, champ in schema.get("properties", {}).items():
+        dit = champ.get("description", "")
+        lien = re.search(r"Exigée? avec « (\w+) »(, refusée? sans)?", dit)
+        if lien and champ.get("format") == "uuid":
+            autre = ".".join((*avant, lien[1]))
+            yield ".".join((*avant, nom)), autre, bool(lien[2])
+        yield from identifiants_lies(api, champ, (*avant, nom))
+
+
 def identifiants_exiges(api, schema, avant=()):
     schema = deplie(api, schema)
     if schema.get("type") == "array":
@@ -573,6 +587,12 @@ def verifier_parcours(doc, api, matrice, modele, prd):
             if demande is not None:
                 manquants = set(identifiants_exiges(api, demande)) - set(envoie)
                 ecarts.extend(f"{ou} : {c} obligatoire non fourni" for c in sorted(manquants))
+                for champ, autre, seul_refuse in identifiants_lies(api, demande):
+                    avec = any(c == autre or c.startswith(f"{autre}.") for c in envoie)
+                    if avec and champ not in envoie:
+                        ecarts.append(f"{ou} : {champ} exigé avec {autre}, non fourni")
+                    if seul_refuse and champ in envoie and not avec:
+                        ecarts.append(f"{ou} : {champ} refusé sans {autre}")
             ecarts.extend(
                 f"{ou} : {qui} ne connaît pas {x} ({champ})" for x, champ in utilises if x not in connus
             )
