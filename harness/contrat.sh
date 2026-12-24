@@ -3,12 +3,12 @@
 # Compare sans rien réécrire dans l'arbre.
 source "$(dirname "${BASH_SOURCE[0]}")/commun.sh"
 
-rust '
-  cargo run --quiet --locked --bin export_openapi >/tmp/openapi.json
-  if ! diff -u ../docs/api/openapi.json /tmp/openapi.json; then
-    echo "docs/api/openapi.json ne suit plus la source Rust : make openapi-export-conteneur" >&2
-    exit 1
-  fi'
+NEUF="$(mktemp)"
+trap 'rm -f "$NEUF"' EXIT
+rust 'cargo run --quiet --locked --bin export_openapi' >"$NEUF" ||
+  rouge "export en échec, voir l'erreur ci-dessus ; openapi.json n'a pas été comparé"
+diff -u "$RACINE/docs/api/openapi.json" "$NEUF" ||
+  rouge "docs/api/openapi.json ne suit plus la source Rust : make openapi-export"
 
 node '
   npx openapi-typescript ../docs/api/openapi.json -o /tmp/api.d.ts

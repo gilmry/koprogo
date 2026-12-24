@@ -6,6 +6,7 @@ cd "$RACINE"
 bash harness/ci.test.sh
 bash harness/commun.test.sh
 bash harness/playwright.test.sh
+bash harness/exporter-openapi.test.sh
 bash scripts/check-no-f64-money.sh
 bash scripts/check-no-f64-money.sh "$RACINE/backend/tests"
 bash scripts/check-registre.test.sh
