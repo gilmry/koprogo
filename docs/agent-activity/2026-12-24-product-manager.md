@@ -113,3 +113,22 @@
   recalculés par un script jetable.
 - **Pas fait** : aucun comptable n'a relu. Aucun code. Le gate `exemples` ne connaît pas encore le
   roulement appelé à l'entrée, ni l'écart de clôture.
+
+## Cinquième passe : réfutations et remarques du Validateur
+
+- **Autorisé par** : la mission du coordinateur. Décidé par délégation du PO. Les points comptables sont
+  à confirmer par un comptable, la vente et la procuration par un juriste.
+- **Fait** :
+  - Coordonnées d'une personne à inscrire : rendues à la seule administratrice.
+  - Reprise : roulement permanent et charges ordinaires connues. Réserve minimum sur l'exercice précédent.
+  - Charge comptée dès sa validation, clôture avec un impayé, écart des travaux à part.
+  - Vente : compromis, procuration, jour de jouissance, appel qui passe à l'acheteur.
+  - FR-050, la commande du serveur, sans route HTTP. Chaque cas limite dit son résultat.
+  - Toujours 80 points d'API. Deux limites de la 0.1.0 écrites en section 3.
+- **Contrôles** : 168 égalités des exemples et des tableaux du PRD recalculées par un script jetable, aucun
+  écart. `harness/ci.sh` est rouge. Trois causes, toutes dans le gate `conception` : `exemples` applique
+  les anciens calculs et n'admet pas un refus de second facteur sans règle ; `tracabilite` n'admet pas
+  une exigence sans route ; `stories` attend la story de FR-050. Aucun exemple n'a été adapté.
+- **À relire par le PO** : tout copropriétaire lit le roulement permanent et les frais extraordinaires, comme
+  les autres totaux des comptes.
+- **Pas fait** : aucun juriste, aucun comptable n'a relu. Aucun code. Le gate revient à l'Architecte.
