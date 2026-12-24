@@ -29,7 +29,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Tests** :
   - `@happy` : 1 000 sur 1 000, l'acte se verrouille et la preuve est inscrite.
   - `@negative` : 999, puis 1 001 : l'écart est de -1, puis de 1.
-  - `@edge` : total de 10 000 ; deux validations en même temps, une seule réussit.
+  - `@edge` : total de 10 000 accepté si les lots font 10 000, refusé s'ils font 9 999 ; deux validations en même
+    temps, une seule passe, l'autre dit que l'acte a changé.
   - `@security` : une écriture directe en base sur un acte validé échoue ; signature en panne, rien n'est figé.
     Défaut à remettre : retirer le déclencheur de la table des lots.
 
@@ -54,7 +55,7 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 
 ### 2.4 : Inscrire les titulaires d'un lot
 - **En tant qu'**administratrice, **je veux** inscrire qui détient un lot, **afin de** savoir qui vote et qui paie.
-- **Exigences** : FR-013, SEC-002, SEC-014
+- **Exigences** : FR-013, SEC-002, SEC-014, SEC-020
 - **Points d'API** : `GET /acps/{acp}/lots`, `POST /acps/{acp}/lots/{lot}/detentions`
 - **Après** : 2.2, 1.6
 - **Couches** : toutes · **Taille** : M
@@ -63,11 +64,15 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Tests** :
   - `@happy` : propriétaire unique ; Bruno pour A1 et G1, un seul titre de copropriétaire.
   - `@negative` : parts d'indivision qui ne font pas un entier ; détention sans pièce.
-  - `@edge` : usufruit et nue-propriété, tous tenus de la charge entière ; détention à venir.
+  - `@edge` : usufruit et nue-propriété, tous tenus de la charge entière ; détention à venir, elle s'inscrit et
+    n'ouvre rien avant sa date.
   - `@security` : le titre naît de la détention, jamais d'une demande directe ; Sofia ne s'inscrit titulaire d'aucun
-    lot, une autre administratrice le fait ; Nadia ne voit pas les titulaires des lots des autres. Défaut à
-    remettre : laisser Sofia s'inscrire titulaire d'un lot.
-- **Note** : la confirmation après une vente passe par la même route. Elle est dans 6.10.
+    lot, une autre administratrice le fait ; Nadia ne voit pas les titulaires des lots des autres ; pour une
+    personne encore à inscrire, Bruno, Paul, le commissaire et Nadia lisent au plus le nom et le droit, jamais
+    l'adresse ni le courriel, que Sofia seule lit. Défauts à remettre : laisser Sofia s'inscrire titulaire d'un
+    lot ; rendre `a_inscrire` à tout lecteur des lots.
+- **Note** : la confirmation après une vente passe par la même route, avec le constat que Sofia a lu. Elle est dans
+  6.12.
 
 ### 2.5 : Désigner le mandataire d'un lot partagé
 - **En tant qu'**indivisaire, **je veux** que l'un de nous soit désigné, **afin que** notre lot participe.
@@ -80,9 +85,11 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Tests** :
   - `@happy` : désignation d'Ève, inscrite par l'administratrice sur l'écrit des titulaires.
   - `@negative` : désignation sans pièce.
-  - `@edge` : mandataire changé, l'ancien vaut jusqu'à la date d'effet ; un même titulaire pour deux lots.
+  - `@edge` : mandataire changé après la convocation, le nouveau vote et la convocation reste valable ; un même
+    titulaire pour deux lots compte pour une tête, avec les quotités des deux.
   - `@security` : Ève ne se désigne pas elle-même : la route est fermée aux copropriétaires, avec ou sans pièce.
     Défaut à remettre : ouvrir la route aux titulaires du lot.
+- **Note** : le vote et la tête se rejouent en séance en 4.5 et en 4.7. Le nom porté par l'appel se prouve en 5.6.
 
 ### 2.6 : Inscrire les règles et les comptes de l'ACP
 - **En tant que** syndic, **je veux** inscrire le ROI, les clés de répartition et les deux comptes de l'ACP, **afin
@@ -132,18 +139,27 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Exigences** : FR-016, SEC-003
 - **Points d'API** : `POST /acps/{acp}/reprise`
 - **Après** : 2.4, 1.6
-- **Couches** : toutes · **Taille** : M
-- **Critère** : Étant donné 14 975,00 € en banque et 25,00 € dus par Nadia, quand Bruno valide 3 000,00 € de roulement et
-  12 000,00 € de réserve, alors la reprise est figée, car les deux côtés font 15 000,00 €.
+- **Couches** : toutes · **Taille** : L
+- **Critère** : Étant donné 14 975,00 € en banque et 25,00 € dus par Nadia, quand Bruno valide 3 000,00 € de
+  roulement, tous permanents, et 12 000,00 € de réserve, alors la reprise est figée, car les deux côtés font
+  15 000,00 €.
 - **Tests** :
-  - `@happy` : reprise des Tilleuls au 1er janvier, avec ses pièces, sans aucune dette.
-  - `@negative` : date à venir ; réserve de 11 999,99 € : l'écart d'un centime est montré et bloque.
-  - `@edge` : mandat de Bruno déjà échu, la reprise passe et le reste lui est refusé ; PV de 2023 introuvable, listé
-    comme manquant ; aucun manquant ; une autre somme de 200,00 € due par un tiers entre dans l'égalité.
+  - `@happy` : reprise des Tilleuls au 1er janvier 2027, avec ses pièces, sans aucune dette, et les 12 000,00 € de
+    charges ordinaires de 2026 ; autre cas, reprise au 1er juillet 2027, 3 400,00 € de roulement, dont 3 000,00 €
+    permanents, et les charges ordinaires de 2027 d'avant la reprise en plus de celles de 2026.
+  - `@negative` : date à venir ; réserve de 11 999,99 € : l'écart d'un centime est montré et bloque ; roulement
+    permanent absent ou négatif ; charges ordinaires sans pièce, ou deux lignes pour le même exercice.
+  - `@edge` : mandat de Bruno déjà échu, la reprise passe et le reste lui est refusé ; PV de 2023 introuvable, ou
+    charges de 2026 absentes : listés comme manquants, et la reprise passe ; roulement du jour de 2 800,00 € pour
+    3 000,00 € permanents, accepté ; ACP neuve, roulement permanent à zéro, accepté ; une autre somme de 200,00 €
+    due par un tiers entre dans l'égalité.
   - `@security` : Sofia ne fait pas la reprise et n'en voit rien ; sans syndic, personne ne la fait ; ni Karim, ni un
     délégué. Défaut à remettre : traiter le mandat échu comme un mandat en cours pour toutes les routes.
-- **Note** : l'égalité est à confirmer par un comptable. Les comptes s'ouvrent sur ces montants en 5.1, et chacun
-  voit son solde de départ en 5.10.
+- **Note** : l'écran dit deux limites avant la validation : le roulement permanent ne s'augmente pas en 0.1.0, et
+  mieux vaut faire la reprise une fois facturés les travaux déjà appelés. Les deux montants du roulement, les
+  charges d'avant et ces limites sont décidés par délégation du PO. Ils sont à confirmer par un comptable, comme
+  l'égalité. Les comptes s'ouvrent sur ces montants en 5.1, où les charges fixent aussi la réserve minimum. Ce que
+  la première clôture rend ou réclame se prouve en 5.9 et en 5.15. Chacun voit son solde de départ en 5.10.
 
 ### 2.9 : Reprendre les dettes et corriger la reprise
 - **En tant que** syndic, **je veux** inscrire ce que l'ACP doit, créancier par créancier, et corriger une erreur,
