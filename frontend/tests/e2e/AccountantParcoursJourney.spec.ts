@@ -177,6 +177,24 @@ async function immeubleNonConforme(
   return building.id as string;
 }
 
+/** Le comptable saisit une dépense par l'API, sans passer par l'écran. */
+async function saisirDepense(
+  page: Page,
+  ctx: ComptableContext,
+  buildingId: string,
+) {
+  return page.request.post(`${API_BASE}/expenses`, {
+    data: {
+      building_id: buildingId,
+      category: "Maintenance",
+      description: `Dépense ${Date.now()}`,
+      amount: 100,
+      expense_date: new Date().toISOString(),
+    },
+    headers: { Authorization: `Bearer ${ctx.token}` },
+  });
+}
+
 test.describe("Comptable — parcours documenté (docs/personas/accountant.md, #808)", () => {
   test.beforeEach(async ({ page }) => failOnPageErrors(page));
 
@@ -266,31 +284,110 @@ test.describe("Comptable — parcours documenté (docs/personas/accountant.md, #
     expect(resp.status()).toBe(422);
     const body = await resp.json();
 
-    // DEUX codes valent ici, et ce n'est pas un relâchement.
-    //
-    // Story H1 pose le constat au niveau IMMEUBLE, Story H5 au niveau
-    // COPROPRIÉTÉ. Les deux sont légitimes et portent le même récit ; le
-    // serveur choisit selon le niveau où la non-conformité se constate. Ce
-    // test exigeait le code immeuble et échouait donc dès que le constat
-    // remontait d'un cran — sans que rien ne soit cassé.
-    //
-    // Ce qui compte pour l'utilisateur n'est pas LEQUEL des deux revient,
-    // c'est que le refus soit NARRATIF : `isConformityError` reconnaît
-    // désormais les deux et déclenche le toast. Avant le 2026-09-17 il n'en
-    // connaissait qu'un, et un refus au niveau ACP s'affichait en 422 nu
-    // (#942). C'est ce contrat-là qu'on vérifie.
-    const texte = JSON.stringify(body);
-    expect(
-      texte.includes("BUILDING_NOT_CONFORMANT") ||
-        texte.includes("ACP_NOT_CONFORMANT"),
-    ).toBe(true);
-    // Le payload narratif doit porter de quoi écrire le message, quel que
-    // soit le niveau : sans ces champs, le toast ne peut rien dire.
+    // Le constat se pose sur la COPROPRIÉTÉ, jamais sur un immeuble : l'acte
+    // de base est celui de l'ACP, et un bloc n'en porte qu'un sous-total
+    // (ADR-0010). Ce test acceptait les deux codes ; il n'y en a qu'un (#942).
+    expect(body.kind).toBe("acp_not_conformant");
+    expect(body.details.code).toBe("ACP_NOT_CONFORMANT");
+    expect(body.details.acp_id).toBe(ctx.acpId);
+    // Le payload narratif doit porter de quoi écrire le message : sans ces champs, le toast ne peut rien dire.
     expect(body.details).toMatchObject({
       units_delta: expect.any(Number),
       quota_basis: expect.any(Number),
     });
     expect(typeof body.details.quota_delta).toBe("string");
+  });
+
+  test("3. @edge une seule quotité manquante suffit à bloquer, et la rendre débloque", async ({
+    page,
+  }) => {
+    const ctx = await loginAsAccountant(page, "parcours-3-limite");
+    // Trois lots à 249,75 et un au complément : 999 sur 1000.
+    const { buildingId, unitIds } = await seedBuildingWithUnitsViaPage(
+      page,
+      ctx.adminToken,
+      ctx.orgId,
+      4,
+      999,
+    );
+
+    const refus = await saisirDepense(page, ctx, buildingId);
+    expect(refus.status()).toBe(422);
+    const corps = await refus.json();
+    expect(corps.details.code).toBe("ACP_NOT_CONFORMANT");
+    expect(Number(corps.details.quota_delta)).toBe(1);
+    // Les lots sont tous là : seules les quotités bloquent (#770).
+    expect(corps.details.units_delta).toBe(0);
+
+    const lot = await amorce(
+      await page.request.get(`${API_BASE}/units/${unitIds[3]}`, {
+        headers: { Authorization: `Bearer ${ctx.adminToken}` },
+      }),
+      "relecture du dernier lot",
+    );
+    await amorce(
+      await page.request.put(`${API_BASE}/units/${unitIds[3]}`, {
+        data: {
+          unit_number: lot.unit_number,
+          unit_type: lot.unit_type,
+          floor: lot.floor,
+          surface_area: lot.surface_area,
+          quota: Number(lot.quota) + 1,
+        },
+        headers: { Authorization: `Bearer ${ctx.adminToken}` },
+      }),
+      "correction de la quotité",
+    );
+    expect((await saisirDepense(page, ctx, buildingId)).status()).toBe(201);
+  });
+
+  test("3. @security le comptable ne contourne pas le blocage en touchant l'acte de base", async ({
+    page,
+  }) => {
+    const ctx = await loginAsAccountant(page, "parcours-3-contournement");
+    const { buildingId, unitIds } = await seedBuildingWithUnitsViaPage(
+      page,
+      ctx.adminToken,
+      ctx.orgId,
+      4,
+      999,
+    );
+    const comptable = { Authorization: `Bearer ${ctx.token}` };
+
+    // Les trois gestes qui feraient disparaître l'écart : abaisser le total
+    // de l'acte, gonfler un lot, en inventer un de la quotité manquante.
+    const total = await page.request.put(`${API_BASE}/acps/${ctx.acpId}`, {
+      data: { total_tantiemes: 999 },
+      headers: comptable,
+    });
+    expect(total.status(), "total de l'acte de base").toBe(403);
+
+    const quotite = await page.request.put(`${API_BASE}/units/${unitIds[3]}`, {
+      data: {
+        unit_number: "4A",
+        unit_type: "Apartment",
+        floor: 1,
+        surface_area: 75,
+        quota: 250.75,
+      },
+      headers: comptable,
+    });
+    expect(quotite.status(), "quotité d'un lot").toBe(403);
+
+    const lot = await page.request.post(`${API_BASE}/units`, {
+      data: {
+        building_id: buildingId,
+        unit_number: "5A",
+        unit_type: "Cellar",
+        floor: 0,
+        surface_area: 5,
+        quota: 1,
+      },
+      headers: comptable,
+    });
+    expect(lot.status(), "lot ajouté").toBe(403);
+
+    expect((await saisirDepense(page, ctx, buildingId)).status()).toBe(422);
   });
 
   test("4. @happy suivre le workflow d'une facture, brouillon → soumission → approbation → paiement", async ({
@@ -611,7 +708,7 @@ test.describe("Comptable — parcours documenté (docs/personas/accountant.md, #
     ]);
     expect(resp.status()).toBe(422);
     // Le toast narratif documenté (docs/personas/accountant.md, § Cas
-    // dégradé) : « Calcul bloqué — Immeuble non conforme ».
+    // dégradé) : « Calcul bloqué — Copropriété non conforme à son acte de base ».
     //
     // L'ancre était `building-conformity-badge`, mais ce badge est un AUTRE
     // composant : il vit dans `BuildingDetail` et `ContextBanner`, pas sur

@@ -1016,6 +1016,7 @@
     "quota_off": "Sum of shares short by {delta} / {basis} (base deed)",
     "toast_message": "{units_delta} unit(s) missing, Σ shares = {sum} / {basis}",
     "toast_title": "Computation blocked — Building not conformant",
+    "toast_title_acp": "Computation blocked — Co-ownership not conformant to its base deed",
     "units_extra": "{n} unit(s) in surplus",
     "units_missing": "{n} unit(s) missing"
   },

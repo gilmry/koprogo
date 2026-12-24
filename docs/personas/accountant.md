@@ -131,10 +131,10 @@ Les étapes 🔒 (3, 7, 8, 9) partagent un même verrou serveur : avant de
 créer une dépense, une répartition, un appel de fonds ou un état daté, le
 serveur recalcule Σ(quotités des lots) et la compare au total déclaré par
 l'acte de base de l'ACP (`total_tantiemes`). Si les deux divergent, la
-requête est refusée en HTTP 422 (`BUILDING_NOT_CONFORMANT`, ADR-0010) et un
+requête est refusée en HTTP 422 (`ACP_NOT_CONFORMANT`, ADR-0010) et un
 toast narratif s'affiche :
 
-> **Calcul bloqué — Immeuble non conforme**
+> **Calcul bloqué — Copropriété non conforme à son acte de base**
 > `{n}` lot(s) manquant(s), Σ quotas = `{somme}` / `{base}`
 
 **Correction du 2026-09-16** : contrairement à ce qu'un premier passage en

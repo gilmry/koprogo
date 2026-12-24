@@ -1016,6 +1016,7 @@
     "quota_off": "Som van de quota onder {delta} / {basis} (basisakte)",
     "toast_message": "{units_delta} kavel(s) ontbreken, Σ quota = {sum} / {basis}",
     "toast_title": "Berekening geblokkeerd — Gebouw niet conform",
+    "toast_title_acp": "Berekening geblokkeerd — Mede-eigendom niet conform de basisakte",
     "units_extra": "{n} kavel(s) te veel",
     "units_missing": "{n} kavel(s) ontbreken"
   },

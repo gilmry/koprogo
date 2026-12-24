@@ -1016,6 +1016,7 @@
     "quota_off": "Summe der Anteile unter {delta} / {basis} (Teilungserklärung)",
     "toast_message": "{units_delta} Einheit(en) fehlen, Σ Anteile = {sum} / {basis}",
     "toast_title": "Berechnung gesperrt — Gebäude nicht konform",
+    "toast_title_acp": "Berechnung gesperrt — Miteigentum nicht konform zur Teilungserklärung",
     "units_extra": "{n} Einheit(en) überzählig",
     "units_missing": "{n} Einheit(en) fehlen"
   },

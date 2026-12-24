@@ -19,6 +19,7 @@ import {
   showConformityToast,
 } from "./conformity";
 import { toast } from "../../stores/toast";
+import en from "../../locales/en.json";
 
 const VALID_BODY = {
   error: "L'immeuble n'est pas conforme à son acte de base",
@@ -65,6 +66,18 @@ describe("conformity utils — 4-cat (Track H Story H1)", () => {
     expect(payload?.code).toBe("ACP_NOT_CONFORMANT");
     expect(payload?.units_delta).toBe(4);
     expect(payload?.quota_basis).toBe(1000);
+  });
+
+  it("@happy le toast nomme la copropriété quand c'est elle qui est en cause", () => {
+    // L'écart se juge sur l'ACP (ADR-0010) : accuser « l'immeuble » enverrait
+    // corriger le mauvais bloc d'une copropriété qui en compte plusieurs.
+    const erreur = vi.spyOn(toast, "error").mockReturnValue(1);
+    showConformityToast(CORPS_ACP);
+    showConformityToast(VALID_BODY);
+    const [acp, immeuble] = erreur.mock.calls.map(([texte]) => String(texte));
+    expect(acp).toContain(en.conformity.toast_title_acp);
+    expect(immeuble).toContain(en.conformity.toast_title);
+    erreur.mockRestore();
   });
 
   it("@negative un kind ACP avec un code IMMEUBLE n'est pas reconnu", () => {

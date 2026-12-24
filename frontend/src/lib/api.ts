@@ -234,7 +234,7 @@ export async function apiFetch<T = any>(
       } else if (response.status >= 400) {
         // Un refus pour NON-CONFORMITÉ a son récit, et il passe avant le
         // message générique (Track H, `docs/personas/accountant.md` §
-        // Cas dégradé : « Calcul bloqué — Immeuble non conforme »).
+        // Cas dégradé : « Calcul bloqué — Copropriété non conforme à son acte de base »).
         //
         // Ici plutôt que chez l'appelant, pour une raison précise : ce bloc
         // a DÉJÀ émis un toast et posé `__toastEmis`. Un appelant qui

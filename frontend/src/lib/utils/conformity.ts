@@ -104,7 +104,11 @@ export function showConformityToast(err: unknown): boolean {
   const payload = extractConformityPayload(err);
   if (!payload) return false;
   const tt = get(_);
-  const title = tt("conformity.toast_title");
+  const title = tt(
+    payload.code === "ACP_NOT_CONFORMANT"
+      ? "conformity.toast_title_acp"
+      : "conformity.toast_title",
+  );
   const message = tt("conformity.toast_message", {
     values: {
       units_delta: payload.units_delta,

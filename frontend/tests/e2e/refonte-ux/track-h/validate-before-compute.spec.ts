@@ -4,8 +4,8 @@
  * Couvre :
  *  - @happy : syndic crée une dépense sur building conformant → 200 + redirect.
  *  - @security : syndic force POST /expenses sur building non-conformant via
- *    `page.request.post` → 422 BUILDING_NOT_CONFORMANT avec payload narratif
- *    (kind=building_not_conformant, details.code=BUILDING_NOT_CONFORMANT,
+ *    `page.request.post` → 422 ACP_NOT_CONFORMANT avec payload narratif
+ *    (kind=acp_not_conformant, details.code=ACP_NOT_CONFORMANT,
  *    units_delta, quota_delta, quota_basis).
  *
  * Project chromium (PAS testIgnore — cf. mémoire `phase-c-reactivate-e2e-specs`).
@@ -19,7 +19,7 @@ import { loginAsAdmin, ensureAcp } from "../../helpers/auth";
 import { API_BASE } from "../../helpers/adresses";
 
 test.describe("Track H Story H2 — validate-before-compute", () => {
-  test("@security syndic POST /expenses on non-conformant building → 422 BUILDING_NOT_CONFORMANT", async ({
+  test("@security syndic POST /expenses on non-conformant building → 422 ACP_NOT_CONFORMANT", async ({
     page,
   }) => {
     const { adminToken } = await loginAsAdmin(page);
