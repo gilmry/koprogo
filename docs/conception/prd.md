@@ -1,0 +1,916 @@
+# PRD : KoproGo 0.1.0
+
+- **Statut** : à valider par @gilmry. L'architecture ne commence pas avant.
+- **Date** : 2026-12-24
+- **Vient de** : [product-brief.md](product-brief.md), version 2
+- **S'appuie sur** : [modele-de-domaine.md](../domaine/modele-de-domaine.md) (règles
+  T, M, A, B, G, C, S) et [normes.md](../domaine/normes.md) (articles)
+- **Contrat d'API** : [koprogo.openapi.json](../../openapi/koprogo.openapi.json)
+
+## 1. Résumé
+
+La 0.1.0 tient la vie complète d'une ACP de **moins de vingt lots** : elle existe, elle
+décide, elle compte, et elle dure quand son syndic change. Elle couvre le minimum légal,
+rien de plus. Elle est entièrement neuve. L'infrastructure est chez Sluis.
+
+Le périmètre est petit, le domaine ne l'est pas : le modèle porte aussi les règles que
+la 0.1.0 ne montre pas encore. Les releases suivantes l'étendent sans le refaire.
+
+## 2. Objectifs
+
+| Objectif | Mesure |
+|---|---|
+| Une ACP est un jumeau exact de ses statuts | Quotités égales au total de l'acte, à l'unité |
+| Aucune action sans titre | 0 cas d'usage d'ACP sans `AccesAcp`, 0 lecture croisée entre ACP |
+| Une assemblée valable de bout en bout | De la convocation au registre, sans calcul fait à la main |
+| Des comptes justes | Somme des parts égale à la charge, au centime, dans tous les cas |
+| Aucun acte perdu ou retouché | Chaîne de preuve vérifiée, 0 donnée changée au départ du syndic |
+| Chaque règle prouvée par le produit | 100 % des règles de la section 6 ont un parcours réel |
+
+## 3. Périmètre
+
+### Dans la 0.1.0
+
+- Une ACP de moins de vingt lots, sans compter caves, garages et parkings.
+- Ses statuts, ses lots, ses titulaires, ses mandats.
+- Ses assemblées, avec présence sur place ou à distance, notée au bureau de séance.
+- Une petite comptabilité autonome et simplifiée (C16).
+- Ses contrats, devis, litiges, ventes de lots et changements de syndic.
+- L'envoi par courriel, ou un document prêt pour le recommandé.
+- Le PV imprimé, signé sur papier, puis déposé.
+
+### Plus tard
+
+| Quand | Quoi |
+|---|---|
+| **0.2.0** | Module comptable des grandes ACP : plan comptable normalisé, vingt lots et plus |
+| **0.2.0** | Conseil obligatoire et associations partielles, qui viennent avec ces ACP |
+| Ensuite, à ordonner | Décision écrite unanime (G20), signature électronique, vote en ligne, relances, lecture des extraits bancaires, néerlandais, dissolution (B10) |
+| Après le noyau | Briques : travaux, voisinage, énergie, objets connectés |
+
+### Quand une ACP atteint vingt lots
+
+- À l'inscription : le produit refuse de figer l'acte et dit pourquoi.
+- Par division de lots, plus tard : l'acte modificatif s'inscrit, car c'est la réalité.
+  L'exercice en cours se termine et s'exporte. Aucun nouvel exercice simplifié ne
+  s'ouvre.
+
+### Ce que la loi demande et que le produit ne fait pas
+
+Il le dit au syndic, qui le fait lui-même : mettre à jour la fiche BCE de l'ACP, poster les
+recommandés, afficher les documents à l'entrée, tenir le registre au siège, et suivre
+les actes notariés.
+
+## 4. Mots
+
+Le glossaire du brief (section 8) est figé. S'y ajoutent :
+
+| Mot | Sens |
+|---|---|
+| **Détention** | Le droit d'une personne sur un lot : propriété, indivision, usufruit, nue-propriété |
+| **Mandataire de lot** | La personne désignée par les titulaires d'un lot partagé |
+| **Représentant** | La personne physique par qui agit une société mandataire |
+| **Clé de répartition** | La règle des statuts qui partage une charge |
+| **Présence** | Le fait d'être présent ou représenté, noté au début de la séance |
+| **Passation** | La remise du dossier d'un syndic sortant |
+| **Mode restreint** | Ce que garde un mandat échu sans successeur |
+| **Annonce** | L'avis d'un fait envoyé aux copropriétaires |
+
+## 5. Modules
+
+| Module | Exigences | Incrément |
+|---|---|---|
+| Titres et accès | FR-001 à FR-009 | 1, sauf FR-008 au 4 |
+| Statuts et lots | FR-010 à FR-016 | 1, sauf les soldes de FR-016 au 3 |
+| Assemblée | FR-020 à FR-027 | 2 |
+| Comptes | FR-030 à FR-036 | 3 |
+| Dossier | FR-040, FR-041, FR-045, FR-046 | 1 |
+| Dossier | FR-042, FR-043, FR-044 | 4 |
+
+## 6. Exigences fonctionnelles
+
+### Les données d'essai
+
+Toutes fictives. Les scénarios les réutilisent.
+
+**Les Tilleuls**, 1 000 quotités, 8 lots, dont 6 comptent pour les seuils légaux.
+
+| Lot | Quotités | Titulaire |
+|---|---|---|
+| A1 | 160 | Bruno, aussi syndic |
+| A2 | 160 | Nadia |
+| B1 | 160 | Paul, membre du conseil |
+| B2 | 160 | Lin |
+| C1 | 150 | Omar |
+| C2 | 150 | Ève et Marc, en indivision |
+| G1, garage | 30 | Bruno |
+| G2, garage | 30 | Lin |
+
+**Le Parc**, 1 000 quotités, 11 copropriétaires : un promoteur en a 800, dix autres
+en ont 20 chacun, un lot par personne, soit onze lots. Elle sert au quorum par trois
+quarts et au plafonnement des voix.
+
+### Module : Titres et accès
+
+#### FR-001 : Inscrire une ACP
+- **En tant qu'**administratrice, **je veux** inscrire une ACP sur pièce, **afin
+  qu'**elle existe avant toute autre donnée.
+- **Règles** : B7, S1, S4. **Loi** : 3.86 § 1. **Brief** : capacité 1.
+- **Critères** :
+  - Étant donné les statuts transcrits, quand Sofia inscrit « Les Tilleuls » avec son
+    numéro d'entreprise, alors l'ACP existe, sans syndic.
+  - Quand un document sort du produit, alors il porte le nom légal et ce numéro.
+  - Sans preuve de transcription des statuts, l'inscription est refusée.
+- **Tests** :
+  - `@happy` : inscription complète avec sa pièce.
+  - `@negative` : pièce absente, ou numéro d'entreprise invalide.
+  - `@edge` : même numéro inscrit deux fois en même temps, une seule ACP créée.
+  - `@security` : une personne non administratrice est refusée.
+
+#### FR-002 : Inscrire une personne
+- **En tant qu'**administratrice, **je veux** inscrire une personne une seule fois,
+  **afin qu'**elle retrouve toutes ses ACP avec un seul compte.
+- **Règles** : A5, S1. **Brief** : capacité 2.
+- **Critères** :
+  - Quand Sofia inscrit Claire, alors Claire reçoit un lien d'activation à usage unique.
+  - Étant donné Claire déjà inscrite, quand on l'inscrit de nouveau, alors le produit
+    propose la fiche existante.
+- **Tests** :
+  - `@happy` : un humain, puis une société.
+  - `@negative` : courriel mal formé.
+  - `@edge` : lien d'activation expiré, ou déjà utilisé.
+  - `@security` : l'activation ne révèle pas si un courriel est connu.
+
+#### FR-003 : Se connecter et choisir son titre
+- **En tant que** personne inscrite, **je veux** choisir l'ACP et le titre sous lequel
+  j'agis, **afin que** chaque acte dise à quel titre il est fait.
+- **Règles** : T3, T6. **Brief** : capacité 2.
+- **Critères** :
+  - Étant donné Bruno, copropriétaire et syndic, quand il convoque, alors l'acte porte
+    son titre de syndic.
+  - Étant donné une administratrice ou un syndic, alors le second facteur est exigé.
+- **Tests** :
+  - `@happy` : connexion, puis choix d'un titre parmi deux.
+  - `@negative` : mauvais mot de passe, mauvais code.
+  - `@edge` : aucun titre en cours, la personne ne voit que ses propres données.
+  - `@security` : essais répétés ralentis, session révoquée inutilisable.
+
+#### FR-004 : Inscrire et clore un titre
+- **En tant qu'**administratrice, **je veux** inscrire un titre sur pièce, **afin que**
+  la personne agisse pour cette ACP, et pour elle seule.
+- **Règles** : M1, M4, M8, M10, M11, M14, M15, M16, M17, M18, M19, M20, T7, T8, S3, S4.
+  **Loi** : 3.89 §§ 1, 2, 3, 7, 8 et 9, 3.90 § 3, 3.91, 3.92 § 2. **Brief** : capacité 2.
+- **Critères** :
+  - Étant donné un PV validé qui nomme Claire, quand le mandat est préparé, alors Sofia
+    le confirme et les copropriétaires en sont avertis.
+  - Étant donné un mandat de quatre ans, alors il est refusé, avec l'article.
+  - Étant donné une société syndic, alors son mandat nomme son représentant.
+  - Le mandat de Bruno est gratuit, celui de Claire est rémunéré : tous deux demandent
+    preuve d'assurance et déclaration à la BCE. Claire joint son agréation.
+  - Claire remplace Bruno, mais la fiche BCE des Tilleuls nomme encore Bruno : l'écart
+    est affiché à tous jusqu'à la preuve de la mise à jour.
+  - Une preuve manquante n'empêche pas le syndic d'agir, mais elle est signalée à tous
+    jusqu'à son dépôt.
+  - L'extrait à afficher sous huit jours est prêt, avec son échéance.
+  - Les membres du conseil et le commissaire aux comptes perdent leur titre à la
+    prochaine assemblée ordinaire, sauf nouvelle élection.
+- **Tests** :
+  - `@happy` : mandat issu d'un PV, puis syndic provisoire sur jugement.
+  - `@negative` : pièce absente, durée de plus de trois ans.
+  - `@edge` : deux syndics titulaires à la même date ; trois ans jour pour jour ; un
+    mandat judiciaire révoqué par l'assemblée est refusé ; un syndic nommé par le ROI
+    cesse à la première assemblée ; ACP sans syndic alors que la BCE en nomme un.
+  - `@security` : l'administratrice ne s'inscrit aucun titre ; un syndic ne peut pas
+    être inscrit au conseil ni comme commissaire de la même ACP.
+
+#### FR-005 : Accéder à une ACP
+- **En tant que** titulaire d'un titre, **je veux** agir dans mon ACP, **afin de**
+  remplir mon rôle, sans rien voir des autres ACP.
+- **Règles** : T1, T2. **Brief** : capacité 2.
+- **Critères** :
+  - Étant donné Claire, syndic des Tilleuls seulement, quand elle demande Le Parc,
+    alors la réponse est la même que pour une ACP qui n'existe pas.
+- **Tests** :
+  - `@happy` : lecture de l'ACP avec un titre en cours.
+  - `@negative` : titre à venir, titre clos.
+  - `@edge` : titre qui se termine pendant la session.
+  - `@security` : pour chaque route, objet d'une autre ACP passé dans le chemin, dans
+    le corps ou en pièce jointe.
+
+#### FR-006 : Déléguer
+- **En tant que** syndic, **je veux** confier une part de mon travail à mon comptable,
+  **afin qu'**il encode sans partager mon compte.
+- **Règles** : T4, T4 bis, T5, T6. **Loi** : 3.89 § 6. **Brief** : capacité 2.
+- **Critères** :
+  - Sans décision d'assemblée, Anne encode une facture mais ne la valide pas.
+  - Avec une décision qui l'autorise pour un an, Anne valide jusqu'à cette date.
+  - Karim, mandaté par l'ACP, garde son accès au départ de Bruno. Anne perd le sien.
+- **Tests** :
+  - `@happy` : délégation d'encodage, puis de validation avec la décision citée.
+  - `@negative` : délégation de validation sans décision.
+  - `@edge` : le mandat du syndic finit avant la délégation, qui s'éteint avec lui.
+  - `@security` : redéléguer est refusé ; appartenir au cabinet n'ouvre rien.
+
+#### FR-007 : Dépanner une ACP
+- **En tant qu'**administratrice, **je veux** un accès court et motivé, **afin d'**aider
+  sans détenir un accès permanent.
+- **Règles** : S1, S2, S5. **Brief** : capacité 2.
+- **Critères** :
+  - Quand Sofia ouvre un dépannage d'une heure avec son motif, alors l'ACP est prévenue
+    et chaque lecture est inscrite.
+- **Tests** :
+  - `@happy` : ouverture, lecture, fin.
+  - `@negative` : motif vide, durée de plus de quatre heures.
+  - `@edge` : expiration pendant une lecture.
+  - `@security` : toute écriture est refusée ; hors dépannage, elle ne voit ni compte,
+    ni vote, ni pièce.
+
+#### FR-008 : Vivre avec un mandat échu, ou sans syndic
+- **En tant que** copropriétaire, **je veux** que l'ACP continue sans syndic valable,
+  **afin de** pouvoir en nommer un.
+- **Règles** : M2, M3, M7, M9. **Loi** : 3.87 § 2, 3.90 § 4. **Brief** : capacité 6.
+- **Critères** :
+  - Le lendemain de l'échéance, Bruno convoque, paie l'urgent avec un motif et transmet.
+    Tout le reste lui est refusé. Les copropriétaires sont prévenus.
+  - Sans syndic, aucun paiement ne part.
+  - Sans syndic, Paul convoque au nom du conseil, avec un seul objet : nommer un syndic.
+- **Tests** :
+  - `@happy` : passage en mode restreint, puis nomination.
+  - `@negative` : paiement non urgent en mode restreint.
+  - `@edge` : ni conseil, ni président connu : des copropriétaires ayant 200 quotités
+    ou plus convoquent ; à 199, refus.
+  - `@security` : le conseil ne reçoit aucun pouvoir du syndic par défaut.
+
+#### FR-009 : Savoir ce qui m'attend
+- **En tant que** syndic, **je veux** voir mes prochaines échéances légales, **afin de**
+  ne rien oublier, que j'aie une ACP ou trente.
+- **Règles** : M16. **Loi** : 3.87 § 2, 3.89 §§ 1, 2 et 5. **Brief** : capacités 4 et 6.
+- **Critères** :
+  - Bruno voit la prochaine étape, pourquoi, avant quand, et un modèle prêt.
+  - Claire voit les échéances de toutes ses ACP, la plus proche d'abord.
+- **Tests** :
+  - `@happy` : Bruno, puis Claire avec trois ACP.
+  - `@negative` : une échéance tenue disparaît de la liste.
+  - `@edge` : mandat qui finit avant la prochaine assemblée ordinaire.
+  - `@security` : une ACP perdue par Claire disparaît aussitôt de sa liste.
+
+### Module : Statuts et lots
+
+#### FR-010 : Préparer l'acte de base
+- **En tant qu'**administratrice, **je veux** saisir les lots et leurs quotités,
+  **afin de** reproduire l'acte authentique.
+- **Règles** : B5, B11. **Loi** : 3.84, 3.85 § 1, 3.89 § 5, 15°. **Brief** : capacité 1.
+- **Critères** :
+  - Chaque lot porte un numéro, une nature et des quotités entières.
+  - Le produit montre à tout moment l'écart avec le total de l'acte.
+- **Tests** :
+  - `@happy` : les huit lots des Tilleuls.
+  - `@negative` : quotité nulle, négative ou décimale ; numéro en double.
+  - `@edge` : 19 appartements et 10 garages comptent pour 19 lots, donc acceptés ;
+    20 appartements, refusés avec la raison ; 15 appartements et 10 garages acceptés,
+    sauf si l'acte crée des associations partielles.
+  - `@security` : un syndic ne saisit pas l'acte de base.
+
+#### FR-011 : Figer l'acte de base
+- **En tant qu'**administratrice, **je veux** valider l'acte, **afin que** plus personne
+  ne le change en silence.
+- **Règles** : B1, A1, A3. **Loi** : 3.85 § 1. **Brief** : capacités 1 et 3.
+- **Critères** :
+  - Avec un total de 999 sur 1 000, la validation est refusée et dit qu'il manque 1.
+  - Une fois validé, l'acte est en lecture seule, et la preuve est inscrite.
+- **Tests** :
+  - `@happy` : 1 000 sur 1 000.
+  - `@negative` : 999, puis 1 001.
+  - `@edge` : total de 10 000 ; deux validations en même temps.
+  - `@security` : une écriture directe en base sur un acte validé échoue.
+
+#### FR-012 : Remplacer l'acte de base
+- **En tant qu'**administratrice, **je veux** inscrire un acte modificatif, **afin de**
+  suivre une division de lot ou une correction.
+- **Règles** : B2, A2, A6, A7. **Loi** : 3.85 §§ 1 et 2, 3.88 § 3, 3.92 § 7.
+  **Brief** : capacités 1 et 3.
+- **Critères** :
+  - Quand le lot A1 est divisé, alors un nouvel acte remplace l'ancien à sa date
+    d'effet. Les deux restent lisibles.
+  - L'acte modificatif cite la décision ou le jugement qui le fonde.
+- **Tests** :
+  - `@happy` : division d'un lot avec sa pièce.
+  - `@negative` : pas de pièce, ou total faux.
+  - `@edge` : effet pendant une assemblée convoquée : elle garde les quotités du jour
+    de la séance.
+  - `@security` : l'ancien acte ne peut être ni supprimé ni redaté.
+
+#### FR-013 : Suivre qui détient un lot
+- **En tant qu'**administratrice, **je veux** inscrire les titulaires d'un lot, **afin
+  de** savoir qui vote et qui paie.
+- **Règles** : B3, B4. **Loi** : 3.86 § 3, 3.87 § 1. **Brief** : capacités 1 et 2.
+- **Critères** :
+  - Ève et Marc n'ont désigné personne : la participation du lot C2 est suspendue.
+  - Ils désignent Ève par écrit : elle est convoquée et vote pour C2.
+  - Un lot en usufruit : ses titulaires sont tous tenus de la charge entière.
+- **Tests** :
+  - `@happy` : propriétaire unique, puis indivision avec mandataire.
+  - `@negative` : parts d'indivision qui ne font pas un entier.
+  - `@edge` : mandataire changé après la convocation ; un même titulaire pour deux lots.
+  - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce.
+
+#### FR-014 : Inscrire les règles propres à l'ACP
+- **En tant que** syndic, **je veux** inscrire le ROI et les clés de répartition, **afin
+  que** le produit les applique.
+- **Règles** : B6, B8, A2. **Loi** : 3.85, 3.93 § 3, 3.100. **Brief** : capacité 1.
+- **Critères** :
+  - La clé « ascenseur » exclut les garages : seuls les lots concernés paient.
+  - Une clause qui fixe la seconde assemblée à 25 % de présence n'est pas appliquée, et
+    l'article 3.87 § 5 est affiché.
+- **Tests** :
+  - `@happy` : période annuelle et deux clés.
+  - `@negative` : clé sans aucun lot, ou lot inconnu.
+  - `@edge` : règle remplacée en cours d'année, chaque charge suit celle de sa date.
+  - `@security` : un comptable ne change pas une clé.
+
+#### FR-015 : Donner la liste des participants
+- **En tant que** copropriétaire, **je veux** la liste des autres copropriétaires,
+  **afin de** pouvoir les joindre, par exemple pour demander une assemblée.
+- **Règles** : B9. **Loi** : 3.89 § 5, 14°. **Brief** : capacités 1 et 2.
+- **Critères** :
+  - Nadia demande la liste : elle reçoit noms, adresses, quotités et lots. Sa demande
+    est inscrite.
+  - Le courriel et le téléphone n'y sont pas : la loi ne les cite pas.
+- **Tests** :
+  - `@happy` : demande de Nadia, puis du notaire dans un dossier de vente.
+  - `@negative` : demande d'un ancien copropriétaire.
+  - `@edge` : ACP sans syndic, la liste reste disponible.
+  - `@security` : un comptable ne l'obtient pas ; la liste n'est jamais montrée sans
+    demande.
+
+#### FR-016 : Reprendre une ACP déjà en vie
+- **En tant que** syndic, **je veux** inscrire la situation de départ, **afin de** ne pas
+  attendre un dossier parfait.
+- **Règles** : A3, A4. **Loi** : 3.89 § 5, 7°. **Brief** : capacités 1 et 6.
+- **Critères** :
+  - Soldes, deux fonds, derniers PV et mandat en cours s'inscrivent à une date de
+    reprise, avec leurs pièces.
+  - Ce qui manque est listé comme manquant. Rien d'antérieur n'est reconstitué.
+  - Les copropriétaires voient leur solde de départ et peuvent le contester.
+- **Tests** :
+  - `@happy` : reprise des Tilleuls au 1er janvier.
+  - `@negative` : somme des soldes différente des fonds et de la trésorerie, l'écart est
+    montré et bloque la validation.
+  - `@edge` : mandat du syndic déjà échu à la reprise, mode restreint aussitôt.
+  - `@security` : une reprise validée ne se refait pas, elle se corrige par un acte.
+
+### Module : Assemblée
+
+#### FR-020 : Préparer l'ordre du jour
+- **En tant que** syndic, **je veux** composer l'ordre du jour, **afin que** chaque
+  point porte la bonne majorité.
+- **Règles** : G0, G4, G9, G22. **Loi** : 3.87 §§ 2 à 4, 3.88, 3.89 § 5, 12°.
+  **Brief** : capacité 4.
+- **Critères** :
+  - Une assemblée ordinaire propose d'office les points que la loi demande chaque année :
+    comptes, deux budgets, commissaire aux comptes, évaluation des contrats.
+  - Si la période du ROI approche sans assemblée, le produit prévient le syndic.
+  - « Refaire la toiture » est de nature « travaux aux parties communes » : le produit
+    affiche deux tiers, et personne ne peut le changer.
+  - Une proposition de Nadia reçue trois semaines avant la période y figure. Reçue trop
+    tard, elle passe à l'assemblée suivante, et Nadia le sait.
+- **Tests** :
+  - `@happy` : comptes, budgets, toiture, nomination du syndic.
+  - `@negative` : point sans nature.
+  - `@edge` : proposition reçue exactement trois semaines avant ; deux budgets annexés.
+  - `@security` : une majorité envoyée par l'écran est refusée.
+
+#### FR-021 : Convoquer
+- **En tant que** syndic, **je veux** convoquer dans les formes, **afin que**
+  l'assemblée soit valable.
+- **Règles** : G1, G2, G21. **Loi** : 3.87 §§ 1 et 3, 3.89 § 5, 6°. **Brief** :
+  capacité 4.
+- **Critères** :
+  - Nadia a accepté le courriel par écrit : elle le reçoit. Omar ne l'a pas fait : son
+    document est prêt pour le recommandé.
+  - L'affiche pour les occupants est prête, avec la date.
+  - La convocation dit si l'on peut participer à distance.
+- **Tests** :
+  - `@happy` : envoi vingt jours avant.
+  - `@negative` : quatorze jours avant, sans urgence.
+  - `@edge` : exactement quinze jours ; urgence motivée ; courriel refusé par le serveur,
+    le document papier est proposé.
+  - `@security` : un comptable ne convoque pas ; aucune adresse d'un autre n'est visible.
+
+#### FR-022 : Constater les présences et le quorum
+- **En tant que** secrétaire de séance, **je veux** noter présents et procurations,
+  **afin de** savoir si l'assemblée peut délibérer.
+- **Règles** : G5, G6, G8, G17, G18, G19. **Loi** : 3.87 §§ 1, 5, 7 et 10. **Brief** :
+  capacité 4.
+- **Critères** :
+  - La séance s'ouvre avec un président copropriétaire et un secrétaire désigné.
+  - Aux Tilleuls, Bruno, Nadia, Paul et Omar sont là : 4 sur 6 et 660 quotités. Le
+    quorum est atteint.
+  - Bruno, Lin et Nadia sont seuls : 540 quotités mais 3 sur 6. Il est manqué.
+  - Au Parc, le promoteur est seul avec 800 quotités : il est atteint par trois quarts.
+  - Quorum manqué : la seconde séance est possible quinze jours après au moins.
+- **Tests** :
+  - `@happy` : les trois cas ci-dessus.
+  - `@negative` : quatrième procuration au-delà de 10 % des voix ; le syndic reçoit une
+    procuration.
+  - `@edge` : exactement la moitié des têtes ; exactement 750 quotités ; une procuration
+    vaut aussi pour la seconde séance ; procuration notariée durable ; départ après
+    l'ouverture, le quorum reste acquis.
+  - `@security` : une présence ne change plus après l'ouverture sans acte correctif.
+
+#### FR-023 : Voter
+- **En tant que** copropriétaire, **je veux** que mon vote compte pour ma quote-part,
+  **afin que** la décision soit juste.
+- **Règles** : G7, G7 bis, G9, G10, G11, G14, G16, G17. **Loi** : 3.87 §§ 6 à 9, 3.88.
+  **Brief** : capacité 4.
+- **Critères** :
+  - Toiture : 440 pour, 220 contre. Deux tiers des 660 voix font 440 : adopté.
+  - Une abstention n'entre pas dans le calcul.
+  - Au Parc, le promoteur a 800 voix et les autres présents 120 : il vote pour 120.
+  - L'ascenseur ne concerne pas les garages : seuls les lots concernés votent.
+  - Changer les quotités demande les 1 000 voix des Tilleuls, pas seulement celles des
+    présents.
+- **Tests** :
+  - `@happy` : une décision par majorité, absolue, deux tiers, quatre cinquièmes,
+    unanimité.
+  - `@negative` : point absent de l'ordre du jour ; vote d'un lot suspendu.
+  - `@edge` : égalité, refusée ; 439 contre 221 ; aucune voix émise ; unanimité manquée
+    par absence, avec seconde séance après trente jours ; départ d'Omar entre deux
+    votes, le second se calcule sans lui ; promoteur seul présent, zéro voix.
+  - `@security` : Bruno ne vote pas sur son contrat de syndic ; un même lot ne vote pas
+    deux fois.
+
+#### FR-024 : Rédiger et transmettre le PV
+- **En tant que** syndic, **je veux** un PV tiré des votes, **afin qu'**il soit exact.
+- **Règles** : G12, G13, A1, A3. **Loi** : 3.87 §§ 10 et 12. **Brief** : capacités 3 et 4.
+- **Critères** :
+  - Le PV reprend présences, quorum, majorités et noms des opposants et des abstenus.
+  - Il est imprimé, signé, puis déposé signé. Les décisions entrent au registre et
+    partent à tous sous trente jours.
+- **Tests** :
+  - `@happy` : PV complet, signé et transmis.
+  - `@negative` : validation sans la pièce signée.
+  - `@edge` : trentième jour, puis trente et unième avec alerte ; copropriétaire parti
+    avant la fin.
+  - `@security` : un PV validé ne se modifie pas, même par le syndic.
+
+#### FR-025 : Demander une assemblée
+- **En tant que** copropriétaire, **je veux** demander une assemblée avec d'autres,
+  **afin de** ne pas dépendre du syndic.
+- **Règles** : G3. **Loi** : 3.87 § 2. **Brief** : capacité 4.
+- **Critères** :
+  - Nadia et Paul ont 320 quotités : la requête est recevable.
+  - Trente jours passent sans convocation : Nadia peut convoquer.
+- **Tests** :
+  - `@happy` : requête, puis convocation par le syndic.
+  - `@negative` : 160 quotités seulement.
+  - `@edge` : exactement 200 ; trentième jour.
+  - `@security` : un non-signataire ne convoque pas à la place du syndic.
+
+#### FR-026 : Suivre une décision contestée
+- **En tant que** copropriétaire, **je veux** connaître le délai de recours, **afin
+  d'**agir à temps.
+- **Règles** : G15, A2, A7. **Loi** : 3.92 §§ 3 et 8. **Brief** : capacités 3 et 4.
+- **Critères** :
+  - Chaque décision affiche la fin du délai de quatre mois.
+  - Un jugement qui annule s'inscrit avec sa pièce. La décision reste lisible, marquée
+    annulée.
+- **Tests** :
+  - `@happy` : jugement inscrit.
+  - `@negative` : jugement sans pièce.
+  - `@edge` : assemblée du 31 octobre, délai au 28 ou 29 février.
+  - `@security` : une décision annulée ne permet plus aucun paiement nouveau.
+
+#### FR-027 : Suivre un litige
+- **En tant que** copropriétaire, **je veux** savoir si l'ACP est en procès, **afin de**
+  connaître le risque.
+- **Règles** : C14, C15. **Loi** : 3.92 §§ 1 et 9, 3.94 § 1, 4°. **Brief** : capacités 3
+  et 6.
+- **Critères** :
+  - Quand Bruno inscrit une action, les copropriétaires sont prévenus.
+  - Nadia gagne entièrement contre l'ACP : elle ne porte aucune part des frais.
+- **Tests** :
+  - `@happy` : action inscrite, puis jugement.
+  - `@negative` : action sans pièce.
+  - `@edge` : Nadia gagne en partie, elle participe.
+  - `@security` : la correspondance avec l'avocat reste cachée à la partie adverse, même
+    copropriétaire.
+
+### Module : Comptes
+
+Une petite comptabilité, autonome et simplifiée. Elle est un module à part, derrière un
+port : celui des grandes ACP viendra à côté en 0.2.0, sans toucher aux assemblées ni aux
+lots.
+
+#### FR-030 : Préparer les budgets
+- **En tant que** syndic, **je veux** proposer deux budgets, **afin que** l'assemblée
+  les vote.
+- **Règles** : C2, C9, C10. **Loi** : 3.86 § 3, 3.89 § 5, 15° et 16°. **Brief** :
+  capacité 5.
+- **Critères** :
+  - Budgets ordinaire et extraordinaire sont joints à l'ordre du jour.
+  - Charges ordinaires de l'an passé : 12 000 €. Une réserve sous 600 € est signalée,
+    sauf renonciation votée aux quatre cinquièmes.
+- **Tests** :
+  - `@happy` : deux budgets votés.
+  - `@negative` : un seul budget à l'ordre du jour.
+  - `@edge` : réception provisoire il y a cinq ans jour pour jour ; première année sans
+    exercice précédent.
+  - `@security` : un budget non voté ne permet aucun appel.
+
+#### FR-031 : Encoder et répartir une charge
+- **En tant que** comptable, **je veux** encoder une facture, **afin que** chacun
+  connaisse sa part.
+- **Règles** : C4, C5, T4 bis. **Loi** : 3.85 § 1, 2°. **Brief** : capacité 5.
+- **Critères** :
+  - 100,01 € répartis sur 1 000 quotités : A1 doit 16,01 €, A2, B1 et B2 16,00 € chacun,
+    C1 et C2 15,00 €, G1 et G2 3,00 €. Le total fait 100,01 €.
+  - Chaque part montre son calcul.
+- **Tests** :
+  - `@happy` : charge générale, puis clé « ascenseur ».
+  - `@negative` : facture sans pièce, montant nul.
+  - `@edge` : 0,01 € ; égalité des restes, départagée par l'ordre des lots de l'acte ;
+    note de crédit ; vente du lot en cours de période.
+  - `@security` : la part se calcule sur le serveur, jamais reçue de l'écran.
+
+#### FR-032 : Valider et payer
+- **En tant que** syndic, **je veux** valider puis faire payer, **afin qu'**aucune
+  dépense ne parte sans titre.
+- **Règles** : C1, C11, M3, M7, M17, T4 bis, A1, A2, A6. **Loi** : 3.86 § 3, 3.89 § 5, 1° à
+  3°. **Brief** : capacité 5.
+- **Critères** :
+  - Bruno valide la facture. Le produit prépare le virement depuis le bon compte.
+  - La charge cite son fondement : budget, décision ou acte conservatoire.
+  - Bruno se fait rembourser des timbres : la dépense a sa pièce, et le conseil ou le
+    commissaire la voit marquée « syndic ».
+  - Une erreur se corrige par une annulation, puis une nouvelle charge.
+- **Tests** :
+  - `@happy` : validation, virement préparé, paiement constaté.
+  - `@negative` : dépense de réserve payée par le roulement ; charge sans fondement.
+  - `@edge` : validation le dernier jour du mandat ; deux validations simultanées.
+  - `@security` : Anne, sans décision d'assemblée, ne valide pas ; sans syndic, rien ne
+    se paie ; un IBAN de fournisseur changé demande une nouvelle validation.
+
+#### FR-033 : Appeler les fonds
+- **En tant que** syndic, **je veux** envoyer à chacun sa part, **afin de** financer le
+  budget voté.
+- **Règles** : C2, C3, C5. **Loi** : 3.86 § 3. **Brief** : capacité 5.
+- **Critères** :
+  - L'appel de Nadia dit sa part, dont le montant pour la réserve.
+  - Personne ne reçoit le total comme somme due.
+- **Tests** :
+  - `@happy` : appel trimestriel.
+  - `@negative` : appel sans budget voté.
+  - `@edge` : lot vendu entre deux appels ; usufruit, chaque titulaire est averti.
+  - `@security` : Nadia ne voit pas l'appel d'Omar.
+
+#### FR-034 : Constater les paiements reçus
+- **En tant que** comptable, **je veux** inscrire un paiement reçu, **afin que** les
+  soldes soient à jour.
+- **Règles** : C1, A2. **Loi** : 3.89 § 5, 15°. **Brief** : capacité 5.
+- **Critères** :
+  - Un paiement partiel laisse un solde exact. Un trop-perçu devient un avoir.
+- **Tests** :
+  - `@happy` : paiement exact.
+  - `@negative` : montant nul, date future.
+  - `@edge` : même paiement encodé deux fois, signalé ; paiement mal attribué, corrigé
+    par contre-passation.
+  - `@security` : le solde d'un autre reste caché, sauf aux titres qui tiennent ou
+    contrôlent les comptes.
+
+#### FR-035 : Rendre les comptes
+- **En tant que** commissaire aux comptes, **je veux** un état simplifié complet,
+  **afin de** contrôler avant l'assemblée.
+- **Règles** : C1, C9, C16, C17, A1, A3, M9. **Loi** : 3.89 § 5, 15°, 3.90 § 4, 3.91.
+  **Brief** : capacité 5.
+- **Critères** :
+  - L'état montre recettes et dépenses, trésorerie, mouvements en espèces et en compte,
+    les deux fonds, créances et dettes de chacun.
+  - Il s'exporte en entier, dans un format ouvert, pour changer d'outil.
+  - Le commissaire dépose son rapport, l'assemblée approuve, l'exercice se ferme.
+- **Tests** :
+  - `@happy` : exercice complet approuvé.
+  - `@negative` : clôture avec une charge encore en brouillon.
+  - `@edge` : facture arrivée après la clôture, portée sur l'exercice ouvert ; l'ACP
+    atteint vingt lots en cours d'exercice, il se termine en régime simplifié.
+  - `@security` : le conseil et le commissaire lisent toutes les pièces, sans écrire.
+
+#### FR-036 : Inscrire un contrat
+- **En tant que** syndic, **je veux** inscrire les contrats de l'ACP, **afin de**
+  rattacher les factures et de montrer les liens d'intérêt.
+- **Règles** : C6, C12, G22, M3, M12, M13. **Loi** : 3.89 § 1 et § 5, 8° et 11° à 13°.
+  **Brief** : capacité 5.
+- **Critères** :
+  - Au-dessus du seuil voté, le contrat cite plusieurs devis et leur cahier des charges.
+  - Le contrat du syndic liste forfait et suppléments, avec la preuve de son assurance.
+  - Chaque contrat régulier reçoit une évaluation, jointe à l'assemblée ordinaire.
+  - Un contrat avec un proche du syndic cite la décision qui l'autorise.
+  - Un contrat plus long que le mandat demande une décision expresse.
+- **Tests** :
+  - `@happy` : contrat d'entretien d'un an.
+  - `@negative` : contrat lié au syndic sans décision ; un seul devis au-dessus du seuil.
+  - `@edge` : fin du contrat le jour de la fin du mandat.
+  - `@security` : la décision citée doit être de la même ACP, et non annulée.
+
+### Module : Dossier
+
+#### FR-040 : Garder les pièces
+- **En tant que** copropriétaire, **je veux** lire les pièces de l'ACP, **afin de**
+  vérifier par moi-même.
+- **Règles** : A1, A3. **Loi** : 3.89 § 5, 9°, 3.90 § 4. **Brief** : capacité 3.
+- **Critères** :
+  - Une pièce est soit commune, soit privée. Une pièce privée dit qui peut la lire.
+  - Le conseil lit toutes les pièces de gestion ; le syndic en est avisé.
+  - La traduction d'un document, demandée par un copropriétaire, se dépose à côté de
+    l'original. (3.96)
+- **Tests** :
+  - `@happy` : dépôt et lecture d'un devis.
+  - `@negative` : type de fichier refusé, plus de 20 Mo.
+  - `@edge` : même fichier déposé deux fois.
+  - `@security` : fichier déguisé refusé ; lien direct vers une pièce privée refusé.
+
+#### FR-041 : Prouver l'histoire
+- **En tant que** copropriétaire, **je veux** vérifier que rien n'a été retouché,
+  **afin de** faire confiance aux actes.
+- **Règles** : A1, A2, A3. **Loi** : 3.93 § 4. **Brief** : capacité 3.
+- **Critères** :
+  - Chaque acte validé ajoute une entrée signée à la chaîne (Kongruenz).
+  - Le registre des décisions s'imprime pour être consulté au siège.
+- **Tests** :
+  - `@happy` : chaîne vérifiée après un exercice complet.
+  - `@negative` : signature indisponible : l'acte n'est pas validé.
+  - `@edge` : deux actes validés à la même seconde.
+  - `@security` : une ligne changée en base est détectée, à la bonne entrée ; aucun nom
+    ni texte libre dans la chaîne.
+
+#### FR-042 : Changer de syndic
+- **En tant qu'**ACP, **je veux** que le nouveau syndic trouve tout, **afin que** rien
+  ne se perde.
+- **Règles** : M5, M6, T4. **Loi** : 3.89 § 5, 7°. **Brief** : capacité 6.
+- **Critères** :
+  - Le scénario « Les Tilleuls changent de syndic sans perdre une donnée » passe en
+    entier.
+  - Ce qui manque au dossier est listé. L'échéance de trente jours est affichée.
+- **Tests** :
+  - `@happy` : de Bruno à Claire.
+  - `@negative` : remise déclarée complète avec une pièce obligatoire absente.
+  - `@edge` : pas de successeur, le président de la dernière assemblée reçoit ;
+    trente et unième jour.
+  - `@security` : Bruno, sortant, ne lit rien de ce qui suit son départ.
+
+#### FR-043 : Vendre un lot
+- **En tant que** syndic, **je veux** répondre au notaire dans les délais, **afin que**
+  la vente se passe bien.
+- **Règles** : C7, C8, C13. **Loi** : 3.94, 3.95. **Brief** : capacité 6.
+- **Critères** :
+  - Avant la vente : les six informations, sous quinze jours.
+  - À l'acte : les quatre relevés, sous trente jours, par lien signé.
+  - L'acheteur porte les charges ordinaires dès qu'il jouit des parties communes. Une
+    charge à cheval sur cette date est partagée au jour près.
+  - Après l'acte : le roulement est remboursé à l'un et appelé chez l'autre. La réserve
+    ne bouge pas.
+- **Tests** :
+  - `@happy` : vente du lot A2 par Nadia.
+  - `@negative` : transfert sans date d'acte.
+  - `@edge` : appel voté entre le compromis et l'acte ; décès au lieu d'une vente.
+  - `@security` : le lien donne ce dossier seul, expire, se révoque, et chaque
+    ouverture est inscrite.
+
+#### FR-044 : Lire l'ACP à une date passée
+- **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,
+  **afin de** comprendre une décision ancienne.
+- **Règles** : A4. **Brief** : capacité 3.
+- **Critères** :
+  - À la date de l'assemblée, je vois les lots, les titulaires et les titres de ce jour.
+  - Une correction faite depuis est signalée.
+- **Tests** :
+  - `@happy` : état du 12 mars.
+  - `@negative` : date future.
+  - `@edge` : date avant l'inscription ; jour d'un changement de syndic.
+  - `@security` : la lecture passée suit les droits d'aujourd'hui.
+
+#### FR-045 : Gérer ses données personnelles
+- **En tant que** personne, **je veux** lire, corriger et faire effacer mes données,
+  **afin d'**exercer mes droits.
+- **Règles** : A5. **Loi** : RGPD, à relire à la source. **Brief** : capacité 3.
+- **Critères** :
+  - Corriger mon adresse ne change aucun acte.
+  - Un effacement est refusé tant qu'un titre est en cours. Ensuite, la fiche est
+    effacée et les actes gardent l'identifiant.
+- **Tests** :
+  - `@happy` : lecture, correction.
+  - `@negative` : effacement par un copropriétaire en titre.
+  - `@edge` : nom présent dans un PV, réponse suspendue à l'avis du juriste.
+  - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit.
+
+#### FR-046 : Prévenir les copropriétaires
+- **En tant que** copropriétaire, **je veux** être prévenu de ce qui change qui peut
+  agir, **afin de** réagir.
+- **Règles** : M2, S2, S4. **Brief** : capacités 2 et 3.
+- **Critères** :
+  - Titre inscrit ou clos, mandat échu, dépannage : une annonce est visible dans le
+    produit et part par courriel.
+- **Tests** :
+  - `@happy` : mandat échu.
+  - `@negative` : courriel en échec, l'annonce reste visible.
+  - `@edge` : dix annonces le même jour, un seul courriel.
+  - `@security` : le courriel ne contient ni montant, ni donnée d'un autre.
+
+## 7. Exigences non fonctionnelles
+
+| Domaine | Exigence | Preuve |
+|---|---|---|
+| Performance | 95 % des lectures sous 300 ms, pour 100 ACP de 19 lots et cinq ans d'histoire `[hypothèse à valider]` | Mesure sur base remplie |
+| Sobriété | Application sous 128 Mo de mémoire au repos. Page sous 300 Ko, hors pièces `[hypothèse à valider]` | Mesure en CI |
+| Séparation | Refus dans l'application **et** dans la base | Tests de sécurité sur chaque route |
+| Authentification | Second facteur pour administratrice et syndic. Session révocable | Tests du squelette, puis scénarios |
+| Confidentialité | Données d'une personne chiffrées par sa clé. Journaux sans donnée personnelle | Contrôle des journaux et de la base |
+| Intégrité | Acte validé non modifiable, chaîne signée | FR-041 |
+| Accessibilité | WCAG 2.1 AA. Tout au clavier, et à 360 px de large | Contrôle automatique et relecture |
+| Conformité | CyFun Essential. Chaque règle légale cite son article | Revue de release |
+| Exploitation par Sluis | Image unique, migrations séparées, point de santé, configuration par variables | Contrat de Sluis vérifié |
+| Transmission | Un développeur neuf lance tout avec une commande | Essai par une autre personne |
+
+## 8. Écrans
+
+### Parcours
+
+| Persona | Parcours |
+|---|---|
+| Sofia | Inscrire l'ACP → saisir les lots → figer l'acte → inscrire personnes et titres |
+| Bruno | Ordre du jour → convoquer → tenir la séance → PV → appel de fonds |
+| Nadia | Lire la convocation → voir la décision → comprendre sa part |
+| Paul | Lire les pièces → vérifier un paiement → signaler dans son rapport |
+| Anne, Karim | Encoder → répartir → soumettre au syndic |
+| Claire | Reprendre l'ACP → voir ce qui manque → continuer |
+
+### Pages
+
+```
+/connexion
+/moi                     mes ACP, mes titres, mes données
+/acp/:id                 ce qui m'attend, annonces, état du mandat
+  /titres                qui peut agir, depuis quand
+  /lots                  acte de base, titulaires
+  /assemblees/:id        ordre du jour, séance, votes, PV
+  /registre              décisions, délais de recours, preuve
+  /comptes               budgets, charges, appels, soldes, exercice
+  /ma-part               mon décompte expliqué
+  /dossier               pièces, passation, ventes
+/administration          ACP, personnes, titres, dépannage
+/lien/:jeton             dossier de vente pour le notaire
+```
+
+L'ACP et le titre en cours restent visibles en haut de chaque page. Un refus dit la
+règle, son article et ce qu'on peut faire.
+
+**Langue** : français. Les textes vivent dans des fichiers à part, prêts pour le
+néerlandais.
+
+## 9. Documentation vivante
+
+Chaque flux est à la fois un scénario, un test de bout en bout et une vidéo.
+
+| Flux | Exigences | Incrément |
+|---|---|---|
+| 1. Une ACP naît | FR-001 à 005, 010, 011, 013 | 1 |
+| 2. Une assemblée décide | FR-020 à 024 | 2 |
+| 3. Un quorum manqué | FR-022, puis seconde séance | 2 |
+| 4. Une charge devient ma part | FR-030 à 034 | 3 |
+| 5. Les Tilleuls changent de syndic | FR-004, 006, 042 | 4 |
+| 6. L'ACP n'a plus de syndic | FR-008, 021, 004 | 4 |
+| 7. Un lot est vendu | FR-043 | 4 |
+
+## 9 bis. Contrat d'API
+
+Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. Il est
+écrit avant le code et contient toutes les routes, avec un exemple par réponse.
+
+- **Annotation** : `utoipa`, sur chaque route et chaque type, dans le code Rust.
+- **Client de l'écran** : généré par le script du squelette. Aucun appel écrit à la main.
+- **Lecture stricte** : un champ inconnu est refusé (`deny_unknown_fields`).
+- **Contrôle** : la CI compare le contrat produit par le code à ce fichier.
+- **Version** : préfixe `/api/v1`. Une rupture demande une décision écrite.
+- **Titre** : l'en-tête `Titre-Id` dit sous quel titre on agit. Il est vérifié à
+  chaque appel.
+- **Refus** : 401 non connecté, 403 titre insuffisant, 404 pour un objet absent **ou
+  d'une autre ACP**, 409 pour un état qui a changé, 422 pour une règle non respectée,
+  avec son numéro et son article.
+
+## 10. Données
+
+| Entité | Table | Remarque |
+|---|---|---|
+| Personne, Fiche | `personnes`, `fiches` | La fiche est chiffrée et effaçable |
+| ACP | `acps` | Aucune colonne d'organisation |
+| Déclaration BCE | `declarations_bce` | Syndic déclaré, date, preuve |
+| Titre, Délégation | `titres`, `delegations` | Dates, nature, pièce, représentant |
+| Dépannage | `depannages` | |
+| Acte de base, Lot | `actes_de_base`, `lots` | Un acte validé est immuable |
+| Détention, Mandataire de lot | `detentions`, `mandataires_de_lot` | Datées |
+| Règle propre, Clé | `regles_acp`, `cles_repartition` | Datées |
+| Assemblée, Point | `assemblees`, `points` | |
+| Requête, Proposition | `requetes`, `propositions` | |
+| Convocation | `convocations` | Une ligne par destinataire |
+| Présence, Procuration, Vote | `presences`, `procurations`, `votes` | |
+| PV, Décision | `proces_verbaux`, `decisions` | |
+| Contrat, Évaluation | `contrats`, `evaluations` | |
+| Litige | `litiges` | |
+| Consultation de la liste | `consultations` | Qui, quand |
+| Budget, Exercice | `budgets`, `exercices` | |
+| Charge, Part | `charges`, `parts` | Centimes entiers |
+| Appel, Encaissement, Mouvement | `appels`, `encaissements`, `mouvements` | Deux comptes |
+| Pièce | `pieces` | Le fichier passe par un port |
+| Passation, Vente, Lien | `passations`, `ventes`, `liens` | |
+| Annonce, Échéance | `annonces`, calculée | |
+| Reprise | `reprises` | Situation de départ, datée |
+| Entrée de preuve | `audit_entrees` | Forme donnée par Kongruenz |
+
+Toute table d'ACP porte `acp_id`, et la base filtre dessus. Aucun acte validé ne se
+met à jour ni ne se supprime en SQL.
+
+## 11. Ce qui vient d'ailleurs
+
+| Besoin | Fourni par | Dans KoproGo |
+|---|---|---|
+| Chaîne de preuve signée | Kongruenz | Un port et une version de test |
+| Clés de chiffrement | Coffre géré par Sluis | Un port |
+| Fichiers | Stockage géré par Sluis | Un port |
+| Courriel | Relais géré par Sluis | Un port |
+| Mise en ligne | Sluis, avec accord humain par Kongruenz | Rien |
+| Banque, recommandé, BCE | Personne dans cette release | Fait à la main, constaté dans le produit |
+
+## 12. Contraintes et hypothèses
+
+### Trois choix de cette release
+
+| Choix | Pourquoi | Ce qu'on y perd |
+|---|---|---|
+| Les votes sont notés par le bureau de séance | Un vote en ligne sûr est un produit à lui seul | À distance, on vote de vive voix |
+| Le PV se signe sur papier, puis se dépose | La loi veut une signature en fin de séance, et le papier suffit | Un scan à faire |
+| L'administratrice confirme un titre né d'un PV | C'est elle qui affecte les personnes aux ACP | Un délai. S'il dépasse deux jours, l'ACP est prévenue |
+
+### À confirmer par un juriste
+
+- Les questions du [modèle de domaine](../domaine/modele-de-domaine.md), section 13.
+- En attendant : deux tiers exactement suffisent, et un lot suspendu compte dans le total
+  du quorum.
+- Les délais se comptent en jours calendrier, à l'heure de Bruxelles.
+
+### Encore ouvert
+
+- Aucun juriste, aucune ACP pilote, aucun des trois entretiens prévus.
+- L'avis d'un juriste est exigé avant de fermer l'incrément 2. L'ACP pilote, avant
+  d'ouvrir l'incrément 3.
+
+## 13. Critères de succès
+
+- Les sept flux passent, de bout en bout, sur données fictives.
+- Chaque règle du tableau ci-dessous est prouvée par un parcours du produit.
+- Un syndic bénévole tient l'assemblée des Tilleuls sans aide.
+- Un professionnel relit un PV et un décompte, et n'y trouve aucune erreur de droit.
+
+### Traçabilité
+
+| Règles | Exigences |
+|---|---|
+| T1, T2 | FR-005 |
+| T3 | FR-003 |
+| T4, T4 bis, T5, T6 | FR-006 |
+| T7, T8 | FR-004 |
+| M1, M4, M8, M10, M11, M14, M15 | FR-004 |
+| M2, M3, M7, M9 | FR-008 |
+| M5, M6 | FR-042 |
+| M12, M13 | FR-036 |
+| M16, M17, M18, M19, M20 | FR-004 |
+| A1, A2, A3 | FR-041 |
+| A4 | FR-044 |
+| A5 | FR-045 |
+| A6 | FR-032 |
+| A7 | FR-026 |
+| B1 | FR-011 |
+| B2 | FR-012 |
+| B3, B4 | FR-013 |
+| B5, B11 | FR-010 |
+| B6, B8 | FR-014 |
+| B7 | FR-001 |
+| B9 | FR-015 |
+| G0, G4, G9, G22 | FR-020 |
+| G1, G2, G21 | FR-021 |
+| G3 | FR-025 |
+| G5, G6, G8, G17, G18, G19 | FR-022 |
+| G7, G7 bis, G10, G11, G14, G16 | FR-023 |
+| G12, G13 | FR-024 |
+| G15 | FR-026 |
+| C1, C11 | FR-032 |
+| C2, C10 | FR-030 |
+| C3 | FR-033 |
+| C4, C5 | FR-031 |
+| C6, C12 | FR-036 |
+| C7, C8, C13 | FR-043 |
+| C9, C16, C17 | FR-035 |
+| C14, C15 | FR-027 |
+| S1, S2, S5 | FR-007 |
+| S3, S4 | FR-004 |
+
+Hors de la 0.1.0 : B10 (liquidation), G20 (décision écrite), K1 à K4 (briques).

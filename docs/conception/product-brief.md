@@ -1,6 +1,9 @@
 # Product Brief : KoproGo
 
-- **Statut** : à valider par @gilmry. Le PRD ne commence pas avant.
+- **Statut** : version 1 validée par @gilmry le 2026-12-24. **Version 2 à valider.**
+- **Version 2** : deux publics successifs, moins de vingt lots en 0.1.0, vingt et plus en
+  0.2.0. Syndics bénévoles et professionnels. Changent les
+  sections 1, 5bis, 6, 10, 11, 12, 13, 15, 17, 18 et 19.
 - **Date** : 2026-12-24
 - **Porte Foyer** : `nouveau`
 - **Accompagné de** : [normes.md](../domaine/normes.md) (la loi, article par
@@ -15,6 +18,12 @@ porte la marque `[hypothèse à valider]`.
 Donner à chaque association de copropriétaires belge son **jumeau numérique exact** :
 ses lots, ses assemblées, ses comptes et ses mandats, tenus selon le Code civil, qui
 lui appartiennent et qui restent quand le syndic change.
+
+On commence par les ACP de **moins de vingt lots**. Celles de **vingt lots et plus**
+viennent juste après, sur le même noyau.
+
+Le produit sert les syndics **bénévoles et professionnels**. La loi leur demande la même
+chose. Ils n'ont ni le même temps, ni le même métier.
 
 ## 2. Parties prenantes
 
@@ -80,8 +89,10 @@ dans les règles, que sa part est juste ou que le mandat du syndic court encore.
 
 ## 5bis. Marché et besoin
 
-- **Premier utilisateur visé** : une petite ACP, de moins de vingt lots, à syndic
-  bénévole. **Aucune n'est encore trouvée.**
+- **D'abord** : une ACP de moins de vingt lots, souvent à syndic bénévole. **Aucune
+  n'est encore trouvée.**
+- **Ensuite** : une ACP de vingt lots ou plus, le plus souvent à syndic professionnel.
+  Elle demande un comptable et un conseil. `[hypothèse à valider]`
 - **Test de vérité** : une vraie ACP tient une assemblée de bout en bout, et un
   juriste ou un syndic en exercice relit le PV. Non passé, donc tout le besoin est
   `[hypothèse à valider]`.
@@ -89,7 +100,7 @@ dans les règles, que sa part est juste ou que le mandat du syndic court encore.
   pas repris.
 - **Diffusion** : par la communauté, sous licence AGPL-3.0.
 
-À mener avant la fin du PRD : trois entretiens, avec un syndic bénévole, un syndic
+À mener avant l'incrément 2 : trois entretiens, avec un syndic bénévole, un syndic
 professionnel et un copropriétaire.
 
 ## 6. Personas
@@ -104,8 +115,39 @@ professionnel et un copropriétaire.
 | **Karim**, comptable mandaté par l'ACP | Garder son accès quand le syndic change | Son accès dépend du syndic |
 | **Sofia**, administratrice | Inscrire les ACP, les personnes, les titres | Elle verrait trop de choses |
 
+**Bruno** est au centre de la 0.1.0. **Claire** y reprend une petite ACP ; ses grandes
+ACP arrivent en 0.2.0, avec le vrai métier d'**Anne** et de **Karim**. **Paul** existe
+dans les deux : son conseil est facultatif, puis obligatoire.
+
 Les prénoms sont fictifs. Commissaire aux comptes et notaire agissent aussi, dans un
 périmètre plus étroit.
+
+### Le terrain : deux syndics, une seule loi
+
+| | Bénévole | Professionnel |
+|---|---|---|
+| Qui | Un copropriétaire, pour son immeuble | Un cabinet, pour beaucoup d'immeubles |
+| Argent | Pas de salaire : il est défrayé, sur pièces | Forfait et suppléments, selon son contrat |
+| Assurance responsabilité | Obligatoire, payée par l'ACP | Obligatoire, à sa charge |
+| Banque-Carrefour des Entreprises | Déclaré sur la fiche de l'ACP | Déclaré sur la fiche de l'ACP |
+| Agréation professionnelle | Non, à confirmer à la source | Oui |
+| Missions, délais, responsabilité | Identiques | Identiques |
+| Aide attendue `[hypothèse à valider]` | Savoir quoi faire, quand et comment | Aller vite, reprendre un dossier, passer d'une ACP à l'autre |
+
+Conséquences pour le produit :
+
+- **Une seule règle, deux aides.** Le bénévole est guidé étape par étape, avec un
+  calendrier et des modèles. Le professionnel voit d'abord ce qui presse dans toutes ses
+  ACP. Aucune règle ne change selon le profil.
+- **Pas de jargon.** Bruno ouvre l'outil quelques fois par an, le soir. Chaque écran dit
+  ce que la loi attend et la prochaine chose à faire.
+- **Le papier existe.** Recommandés, signatures à la main, voisins sans courriel : le
+  produit imprime, et on lui dit ce qui a été fait.
+- **La BCE doit suivre.** L'ACP y est inscrite, avec le nom de son syndic. Après un
+  changement, le produit rappelle la mise à jour et montre l'écart tant qu'il dure.
+- **Rien n'est parfait au départ.** Une ACP arrive avec un mandat échu, des PV manquants
+  ou des soldes à reprendre. On les inscrit tels quels, datés et signalés, sans inventer
+  le passé.
 
 ## 7. Capacités
 
@@ -174,6 +216,8 @@ constructeurs :
 13. Le syndic n'est ni au conseil, ni commissaire aux comptes de la même ACP.
 14. L'administrateur ne voit que ce qu'il inscrit.
 15. Les règles légales sont datées : un acte se juge selon la loi de son jour.
+16. Le régime d'une ACP vient de ses lots, comptés depuis l'acte de base. Personne ne le
+    choisit.
 
 ## 10bis. Ce qui se fait à plusieurs
 
@@ -189,7 +233,7 @@ constructeurs :
 | Changer de syndic | Assemblée | Vote | Nouveau syndic | Clôture du mandat, dossier sous 30 jours, l'ancien ne fait plus que transmettre |
 | Dépanner | Administratrice | Motif écrit | ACP prévenue | Accès en lecture, court et visible |
 
-## 11. La première release
+## 11. La 0.1.0 : moins de vingt lots
 
 Elle est **entièrement neuve**. On n'ouvre pas l'ancien code pour la concevoir.
 
@@ -203,26 +247,61 @@ Tilleuls ».
 | **3. L'ACP compte** | Budgets, charges, appels, paiements, deux fonds, décompte | Chaque part se recalcule à la main et tombe juste au centime |
 | **4. L'ACP dure** | Mandat échu, ACP sans syndic, passation, vente d'un lot | « Les Tilleuls changent de syndic sans perdre une donnée » |
 
-### Trois limites proposées
+### Limites de la 0.1.0
 
-- **Comptabilité simplifiée seulement**, donc moins de vingt lots hors caves, garages
-  et parkings. Au-delà, le produit dit qu'il ne tient pas encore les comptes, et le
-  reste fonctionne. Le plan comptable normalisé vient à la release suivante.
-- **Pas de paiement en ligne.** Le produit prépare le virement et enregistre le
-  paiement constaté.
-- **Pas d'associations partielles.** Elles demandent vingt lots ou plus.
+- **Moins de vingt lots.** Au-delà, l'ACP ne s'inscrit pas encore, et le produit dit
+  pourquoi.
+- **Le minimum légal, rien de plus.** Pas de paiement en ligne, de relance automatique
+  ni de vote en ligne : le produit prépare, un humain fait et constate.
+- **Une petite comptabilité autonome et simplifiée**, telle que la loi la permet.
+
+Le périmètre est réduit, pas le domaine. Le modèle porte dès maintenant les règles des
+grandes ACP, pour que la suite s'ajoute sans rien refaire.
 
 ## 12. Ensuite
 
-Les releases suivantes ajoutent d'abord ce qui manque au noyau, puis des briques.
+| Release | Public | Contenu |
+|---|---|---|
+| **0.1.0** | Moins de vingt lots | Le jumeau légal complet, comptabilité simplifiée |
+| **0.2.0** | Vingt lots et plus | Module comptable normalisé, conseil obligatoire, associations partielles |
+| Suivantes | Les deux | Confort du noyau, puis briques, une à la fois |
 
-| Ordre | Contenu |
+### Ce qui change à vingt lots
+
+| Sujet | Moins de vingt | Vingt et plus | Article |
+|---|---|---|---|
+| Comptes | Simplifiés, permis | Plan comptable normalisé, obligatoire | 3.89 § 5, 15° |
+| Conseil de copropriété | Facultatif | Obligatoire | 3.90 |
+| Associations partielles | Impossibles | Possibles | 3.84 |
+| Assemblée, majorités, syndic, vente | Identiques | Identiques | 3.87 à 3.95 |
+
+**Deux seuils, pas un.** Pour les comptes et le conseil, caves, garages et parkings ne
+comptent pas. Pour les associations partielles, ils comptent. Quinze appartements et dix
+garages font une petite ACP pour ses comptes, mais elle peut avoir des associations
+partielles. Si elle en a, elle attend la 0.2.0.
+
+### Ce que la 0.1.0 prépare pour la 0.2.0
+
+- Le module comptable est derrière un port. Un second module se pose à côté du premier.
+- Chaque mouvement garde sa date, son fonds, sa pièce, sa nature et son fondement. On
+  peut donc ouvrir un plan comptable normalisé à partir de comptes simplifiés.
+- Une ACP change de régime au début d'un exercice, jamais au milieu.
+- Le nombre de lots est calculé depuis l'acte de base, jamais saisi.
+
+### Quand commencer la 0.2.0
+
+- Une vraie petite ACP a tenu une assemblée et clos un exercice avec la 0.1.0.
+- L'arrêté royal du plan comptable est lu à la source, avec un comptable.
+- Une ACP pilote de vingt lots ou plus est trouvée.
+
+### Les briques, après
+
+| Brique | Contenu |
 |---|---|
-| Noyau, suite | Plan comptable normalisé, associations partielles, traduction, dissolution |
-| Brique travaux | Devis, chantiers, prestataires, tickets |
-| Brique économie circulaire | Échanges, prêt d'objets, compétences, annonces |
-| Brique énergie | Achats groupés, relevés |
-| Brique objets connectés | Capteurs, compteurs |
+| Travaux | Chantiers, prestataires, tickets |
+| Économie circulaire | Échanges, prêt d'objets, compétences, annonces |
+| Énergie | Achats groupés, relevés |
+| Objets connectés | Capteurs, compteurs |
 
 Une brique dépend du noyau, jamais l'inverse. Chaque ACP l'active ou non. La retirer
 ne change rien au noyau, et un test le prouve.
@@ -243,13 +322,13 @@ Rien ne se copie sans repasser par le modèle et ses règles.
 | Dimension | Estimation |
 |---|---|
 | Contextes | 5 |
-| Entités | environ 22 |
-| Points d'API | environ 55 |
-| Stories | environ 60 |
-| Catégorie | Petit |
+| Entités | environ 41 |
+| Points d'API | 80, comptés dans le contrat (55 estimés en version 1) |
+| Stories | environ 75, soit deux par exigence du PRD (60 estimées en version 1) |
+| Catégorie | Petit par ses 5 contextes, chargé par son contenu |
 
-Repère : au-delà de 80 points d'API pour la première release, on s'arrête et on
-revoit le périmètre.
+Repère : au-delà de 80 points d'API pour la 0.1.0, on s'arrête et on revoit le
+périmètre. **On y est** : tout ajout à la 0.1.0 demande désormais un retrait.
 
 ## 14. Contraintes
 
@@ -296,11 +375,12 @@ vit dans la base de KoproGo, qui fonctionne sans service Kongruenz joignable.
 |---|---|---|---|
 | Refaire la même erreur : coder avant d'avoir signé | Moyenne | Fort | Pas de code avant la validation du modèle, du brief et des stories |
 | Une règle de droit mal lue | Moyenne | Fort | Source officielle citée, juriste nommé avant toute ACP réelle |
-| Aucune ACP pilote | Forte | Fort | Trois entretiens pendant le PRD. Pas d'incrément 3 sans pilote identifié |
+| Aucune ACP pilote | Forte | Fort | Trois entretiens avant l'incrément 2. Pas d'incrément 3 sans pilote identifié |
 | La loi change (assemblées hybrides, travaux énergétiques) | Moyenne | Moyen | Règles datées, veille à chaque release |
 | Sluis n'a encore déployé aucune application en production | Forte | Moyen | Tout se démontre en local. L'ouverture réelle attend Sluis |
 | Kongruenz n'est prouvé que sur un poste, avec des données fictives | Moyenne | Moyen | Dépendance épinglée, derrière un port, avec une version de test |
 | Le squelette cloisonne par propriétaire, pas par ACP | Certaine | Moyen | Première story : le remplacer par l'accès à l'ACP, en application et en base |
+| Un noyau pensé trop petit pour vingt lots et plus | Moyenne | Fort | Le modèle porte déjà ces règles. Comptes derrière un port, régime calculé |
 | Le périmètre regonfle | Forte | Fort | Repère de la section 13. Une brique à la fois |
 | Une seule personne connaît tout | Forte | Fort | Modèle lisible sans code, seconde relecture à trouver |
 
@@ -319,7 +399,7 @@ vit dans la base de KoproGo, qui fonctionne sans service Kongruenz joignable.
 
 ## 17. Comment on saura que ça marche
 
-| Mesure | Cible de la première release |
+| Mesure | Cible de la 0.1.0 |
 |---|---|
 | Règles du modèle dans le périmètre, prouvées par un parcours réel | 100 % |
 | Règles légales reliées à leur article officiel | 100 % |
@@ -327,6 +407,7 @@ vit dans la base de KoproGo, qui fonctionne sans service Kongruenz joignable.
 | Accès d'une ACP à une autre, dans les tests de sécurité | 0 |
 | Une assemblée de 8 lots, de la convocation au PV | Par un syndic bénévole, sans aide |
 | Changement de syndic | Aucune donnée modifiée |
+| Ajout du module des grandes ACP, en 0.2.0 | Aucun changement dans Assemblée ni dans Statuts et lots |
 | Relecture d'un PV et d'un décompte par un professionnel | Aucune erreur de droit |
 
 ## 18. Budget préliminaire
@@ -337,9 +418,9 @@ cinq premières stories.
 | Poste | Estimation |
 |---|---|
 | Échelle | Scrum, une seule branche de travail à la fois |
-| Superviseur | 30 à 60 jours, soit une demi-journée à une journée par story `[hypothèse à valider]` |
-| Modèle | Environ 90 € : 90 M de jetons lus et 4,8 M écrits, à 0,85 et 2,55 € le million `[hypothèse à valider]` |
-| Seuil d'alerte | 60 jours de supervision, ou 200 € de modèle |
+| Superviseur | 38 à 75 jours, soit une demi-journée à une journée par story `[hypothèse à valider]` |
+| Modèle | Environ 111 € : 113 M de jetons lus et 6 M écrits, à 0,85 et 2,55 € le million `[hypothèse à valider]` |
+| Seuil d'alerte | 60 jours de supervision, inchangé, ou 200 € de modèle. Au seuil, on revoit le périmètre |
 
 Le coût réel est celui du temps humain. L'hébergement est compté chez Sluis.
 
@@ -347,7 +428,8 @@ Le coût réel est celui du temps humain. L'hébergement est compté chez Sluis.
 
 | Question | Recommandation | Pourquoi |
 |---|---|---|
-| Commencer par la comptabilité simplifiée ? | Oui | C'est le premier utilisateur visé, et la loi la permet sous vingt lots |
-| Que peut faire le comptable du cabinet ? | Encoder librement. Valider ou payer seulement si l'assemblée l'a accepté | L'article 3.89, § 6 interdit au syndic de déléguer ses pouvoirs sans cet accord |
+| Commencer par la comptabilité simplifiée ? | **Validé** : oui | C'est le premier utilisateur visé, et la loi la permet sous vingt lots |
+| Et les ACP de vingt lots et plus ? | **Décidé** : en 0.2.0, avec un module comptable à elles | Le même noyau sert aux deux |
+| Que peut faire le comptable du cabinet ? | **Validé** : encoder librement. Valider ou payer seulement si l'assemblée l'a accepté | L'article 3.89, § 6 interdit au syndic de déléguer ses pouvoirs sans cet accord |
 | Qui valide le droit ? | Un juriste ou un syndic en exercice, nommé avant l'incrément 2 | Les règles de vote sont les plus exposées |
 | Qui est l'ACP pilote ? | Une ACP de moins de vingt lots, à syndic bénévole | Sans elle, le besoin reste une hypothèse |

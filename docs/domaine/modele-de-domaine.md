@@ -37,6 +37,8 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
 | **Acte** | Tout ce qui est fait dans l'ACP : vote, facture, PV, nomination | enregistrement |
 | **Pièce** | Le document qui fonde un acte ou une inscription | |
 | **Administrateur** | Celui qui inscrit les ACP, les personnes et les titres | superadmin |
+| **Administrateur provisoire** | Celui que le juge met à la place des organes de l'ACP. Rien à voir avec le précédent | administrateur |
+| **ROI** | Le règlement d'ordre intérieur, sous signature privée | |
 
 ## 3. Qui peut agir
 
@@ -54,12 +56,15 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
   externe a un mandat direct, qui survit au changement de syndic. (PO)
 - **T4 bis.** Le syndic ne délègue un **pouvoir** qu'avec l'accord de l'assemblée,
   pour une durée ou des fins déterminées. (Loi, 3.89 § 6) Sans cet accord, son
-  comptable **prépare** : il encode, et le syndic valide. (Proposé)
+  comptable **prépare** : il encode, et le syndic valide. (PO)
 - **T5.** On ne délègue pas plus que ce qu'on a. Une délégation ne se redélègue
   pas. (Proposé)
 - **T6.** Appartenir à un cabinet n'ouvre aucun droit. (Proposé)
 - **T7.** Le syndic n'est ni membre du conseil, ni commissaire aux comptes de la
   même ACP. (Loi, 3.89 § 9)
+- **T8.** Une société mandataire agit par une personne nommée dans le mandat, son
+  représentant. Les autres personnes du cabinet n'agissent que par délégation.
+  (Proposé)
 
 Deux accès existent hors titre, tous deux bornés : le **lien signé**, qui donne
 une seule pièce à un notaire ou à un prestataire, et la **personne** qui consulte
@@ -86,6 +91,42 @@ ses propres données. (Proposé)
   donnée ne bouge. Le nouveau voit toute l'histoire. (PO)
 - **M6.** Le dossier complet est transmis sous trente jours au successeur ou, sans
   successeur, au président de la dernière assemblée. (Loi, 3.89 § 5, 7°)
+
+- **M10.** Un syndic est nommé par le ROI, par l'assemblée ou par le juge. Nommé par
+  le ROI, son mandat finit à la première assemblée. (Loi, 3.89 § 1er)
+- **M11.** L'extrait de sa nomination est affiché sous huit jours à l'entrée de
+  l'immeuble. (Loi, 3.89 § 2)
+- **M12.** Son contrat est écrit. Il liste ce que couvre le forfait et ce qui se paie
+  en plus. Une prestation absente ne se paie pas, sauf décision de l'assemblée. (Loi,
+  3.89 § 1er) La preuve de son assurance est au dossier. (Loi, 3.89 § 5, 8°)
+- **M13.** Il n'engage pas l'ACP au-delà de son mandat, sauf décision expresse.
+  (Loi, 3.89 § 1er)
+- **M14.** Les membres du conseil sont élus un par un, jusqu'à la prochaine assemblée
+  ordinaire. Un commissaire aux comptes est désigné chaque année, même dans une
+  petite ACP. (Loi, 3.90 § 3 ; 3.91)
+- **M15.** Un administrateur provisoire nommé par le juge remplace les organes de
+  l'ACP, pour les seules missions du jugement. (Loi, 3.92 § 2)
+
+### Bénévole ou professionnel
+
+- **M16.** La loi ne connaît qu'un syndic. Bénévole ou professionnel, il a les mêmes
+  missions, les mêmes limites et la même responsabilité. (Loi, 3.89) Le produit ne
+  retire donc aucune règle au bénévole : il l'aide davantage. (PO)
+- **M17.** Le mandat dit s'il est gratuit ou rémunéré. Gratuit, le syndic est seulement
+  défrayé, sur pièces, et l'ACP paie son assurance. Rémunéré, il suit le forfait de son
+  contrat. (PO ; Loi, 3.89 § 1er et § 5, 8°)
+- **M18.** L'ACP est inscrite à la Banque-Carrefour des Entreprises (BCE), et sa fiche
+  dit qui est son syndic, bénévole compris. (PO ; Loi, 3.86 § 1er et 3.89 § 3, arrêté
+  royal à lire à la source)
+- **M20.** KoproGo garde le syndic déclaré à la BCE à côté du syndic en titre, avec la
+  date et la preuve. S'ils diffèrent, l'écart est visible de toute l'ACP jusqu'à sa
+  correction. Le titre vient de la décision ou du jugement, pas de la BCE. (PO pour le
+  suivi, Proposé pour l'effet)
+- **M19.** Un professionnel prouve en plus son agréation et suit sa déontologie. (À lire
+  à la source)
+
+Un défraiement est une dépense comme une autre : il a une pièce et un fondement, et le
+syndic ne vote pas sur ce qui le concerne (G11, C11).
 
 ### L'ACP sans syndic
 
@@ -115,11 +156,20 @@ ses propres données. (Proposé)
 - **A5.** Un acte désigne une personne par un identifiant. Nom et adresse vivent
   dans sa fiche, qu'on peut corriger ou effacer. (Proposé)
 
+- **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
+  authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
+  (Proposé)
+- **A7.** Un jugement peut nommer, révoquer, annuler, réformer ou décider à la place de
+  l'assemblée. Il s'inscrit avec sa pièce et produit les effets d'une décision.
+  (Loi, 3.89 § 8 ; 3.92)
+
 ## 6. L'acte de base et les lots
 
 - **B1.** L'acte de base se valide si la somme des quotités des lots égale son
   total, quel qu'il soit : 1 000, 10 000 ou autre. (Loi, 3.85 § 1er)
-- **B2.** Il ne change que par un acte modificatif, qui cite sa pièce. (PO)
+- **B2.** Il ne change que par un acte modificatif, qui cite sa pièce. (PO) Cet acte
+  est authentique. Il suit une décision de l'assemblée, un jugement ou, avant la
+  réception provisoire, le droit des premiers signataires. (Loi, 3.85 §§ 1er et 2)
 - **B3.** Un lot en indivision ou démembré (usufruit, emphytéose, superficie, usage,
   habitation) désigne un seul mandataire. Sinon sa participation est suspendue.
   (Loi, 3.87 § 1er)
@@ -127,11 +177,29 @@ ses propres données. (Proposé)
   (Loi, 3.86 § 3)
 - **B5.** Chaque lot dit s'il est une cave, un garage ou un parking : la loi ne les
   compte pas dans les seuils de vingt lots. (Loi, 3.89 § 5, 15° ; 3.90)
+- **B11.** Il y a deux seuils de vingt lots. Pour les comptes et le conseil, on exclut
+  caves, garages et parkings. Pour les associations partielles, on compte tout. Les
+  nombres viennent de l'acte de base, jamais d'une saisie. (Loi, 3.84 ; 3.89 § 5, 15° ;
+  3.90 § 1er)
 - **B6.** Une clause des statuts contraire à la loi ne s'applique pas. Le produit
   applique la loi et le signale. (Loi, 3.100)
 
+- **B7.** L'ACP naît quand un lot est cédé et que les statuts sont transcrits. Son nom
+  est « association des copropriétaires », suivi de la situation de l'immeuble. Son
+  siège est dans l'immeuble. (Loi, 3.86 § 1er)
+- **B8.** Le ROI fixe au moins la convocation et le fonctionnement de l'assemblée, la
+  nomination du syndic, et la période annuelle de quinze jours. Le syndic le tient à
+  jour, et tout intéressé peut le lire. (Loi, 3.85 § 3 ; 3.93 § 3)
+- **B9.** Le syndic tient la liste des participants. Il donne aux copropriétaires qui
+  la demandent les noms, adresses, quotités et lots des autres. (Loi, 3.89 § 5, 14°)
+  Chaque demande laisse une trace. (Proposé)
+- **B10.** Une ACP vit, puis est en liquidation, puis close. La destruction de
+  l'immeuble ne suffit pas à la dissoudre. (Loi, 3.97 ; 3.98)
+
 ## 7. L'assemblée générale
 
+- **G0.** Une assemblée ordinaire se tient chaque année, dans la période du ROI. Une
+  autre se tient en cas d'urgence. (Loi, 3.87 § 2)
 - **G1.** Convocation quinze jours avant au moins, sauf urgence. (Loi, 3.87 § 3)
 - **G2.** Par recommandé, sauf accord individuel, explicite et écrit. (Loi, 3.87 § 3)
 - **G3.** Un cinquième des quotités peut exiger une assemblée. Le syndic convoque
@@ -164,6 +232,35 @@ ses propres données. (Proposé)
   affiche ce délai. (Loi, 3.92 § 3) Un jugement qui annule s'inscrit comme un acte,
   avec sa pièce. (Proposé)
 
+- **G16.** L'unanimité se compte sur les voix de **tous** les copropriétaires, absents
+  compris. Les autres majorités se comptent sur les voix émises. (Loi, 3.87 § 8 ;
+  3.88 § 3)
+- **G17.** Le quorum se constate une fois, à l'ouverture. La majorité se calcule avec
+  ceux qui sont là **au moment du vote**. Un départ change donc la seconde, jamais le
+  premier. (Loi, 3.87 §§ 5 et 8)
+- **G18.** L'assemblée est présidée par un copropriétaire. Le secrétaire est désigné à
+  l'ouverture. (Loi, 3.87 §§ 5 et 10)
+- **G19.** Une procuration nomme son mandataire et vaut pour une assemblée, et pour la
+  seconde si le quorum manque. Une procuration notariée peut durer. (Loi, 3.87 § 7)
+- **G20.** Les membres peuvent tout décider par écrit, à l'unanimité, sauf ce qui
+  demande un acte authentique. Le syndic en dresse le PV. (Loi, 3.87 § 11)
+- **G21.** Le syndic fait connaître par affichage la date de l'assemblée aux occupants
+  sans droit de vote. Leurs observations sont lues à l'assemblée. (Loi, 3.89 § 5, 6°)
+- **G22.** À l'assemblée ordinaire, le syndic remet une évaluation des contrats
+  réguliers, et le conseil, s'il existe, son rapport. (Loi, 3.89 § 5, 12° ; 3.90 § 4)
+
+### La nature décide de la majorité
+
+Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
+
+| Majorité | Natures |
+|---|---|
+| Absolue | Comptes, budgets, syndic, conseil, commissaire. Travaux imposés par la loi, conservatoires ou d'administration provisoire |
+| Deux tiers | Statuts sur la jouissance, l'usage ou l'administration des parties communes. Autres travaux aux parties communes. Seuil de mise en concurrence. Travaux à des parties privatives. Mission confiée au conseil |
+| Quatre cinquièmes | Autres statuts, dont la répartition des charges. Destination. Reconstruction partielle. Achat ou disposition d'immeubles communs. Division ou réunion de lots. Démolition motivée. Renoncer à la réserve |
+| Unanimité de tous | Quotités. Démolition sans motif légal. Dissolution |
+| Absolue | Toute autre décision |
+
 ## 8. Les charges et les comptes
 
 - **C1.** Fonds de roulement et fonds de réserve ont chacun leur compte, au nom de
@@ -183,8 +280,25 @@ ses propres données. (Proposé)
   l'acheteur. La réserve reste à l'ACP. (Loi, 3.94 § 5)
 - **C9.** Sous vingt lots, la comptabilité simplifiée suffit. À partir de vingt, le
   plan comptable normalisé est obligatoire. (Loi, 3.89 § 5, 15°)
+- **C17.** Une ACP change de régime comptable au début d'un exercice, jamais au milieu.
+  (Proposé)
 - **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
   (Loi, 3.89 § 5, 16°)
+
+- **C11.** Toute dépense dit ce qui la fonde : un budget voté, une décision, ou un acte
+  conservatoire que le syndic peut faire seul. (Loi, 3.89 § 5, 1° à 3°)
+- **C12.** Au-dessus du montant fixé par l'assemblée, plusieurs devis sont présentés,
+  sur un même cahier des charges. (Loi, 3.88 § 1er, 1° c ; 3.89 § 5, 11°)
+- **C13.** Lors d'une vente, l'acheteur porte les charges ordinaires dès qu'il jouit
+  des parties communes. Il porte aussi ce qui a été décidé avant la vente et appelé
+  après, sauf accord contraire des parties. (Loi, 3.94 § 2)
+- **C14.** Un copropriétaire qui gagne entièrement son procès contre l'ACP ne paie
+  aucune part des honoraires et dépens. Les autres la portent. (Loi, 3.92 § 9)
+- **C15.** Le syndic informe sans délai les copropriétaires des actions en justice, par
+  ou contre l'ACP. (Loi, 3.92 § 1er)
+- **C16.** La comptabilité simplifiée montre au moins : recettes et dépenses,
+  trésorerie, mouvements en espèces et en compte, les deux fonds, créances et dettes
+  de chacun. (Loi, 3.89 § 5, 15°)
 
 ## 9. L'administrateur
 
@@ -259,4 +373,8 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
 5. Un lot dont la participation est suspendue compte-t-il dans le total du quorum ?
    Des indivisaires comptent-ils pour une tête ? (B3, G5)
 6. Le plafonnement des voix joue-t-il quand l'unanimité est requise ? (G7)
-7. Les règles marquées « Loi » sont-elles exactes et complètes ?
+7. Un copropriétaire seul présent, avec plus de trois quarts des quotités, atteint le
+   quorum. Mais nul autre n'est là : le plafonnement lui laisse zéro voix. Peut-on
+   décider quelque chose ? (G5, G7)
+8. « Majorité des deux tiers » : deux tiers exactement suffisent-ils ? (G9)
+9. Les règles marquées « Loi » sont-elles exactes et complètes ?

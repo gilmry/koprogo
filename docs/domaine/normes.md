@@ -36,9 +36,11 @@ de base dit autre chose, et le signale.
 | L'acte de base fixe la quote-part de chaque partie privative, sur rapport motivé | 3.85 § 1 |
 | Le règlement de copropriété fixe les critères et le calcul de la répartition des charges | 3.85 § 1, 2° |
 | Le ROI fixe la période annuelle de quinze jours de l'assemblée ordinaire | 3.85 § 3, 3° |
+| Avant la réception provisoire, les premiers signataires peuvent modifier les statuts, sous conditions et avec un préavis de deux mois | 3.85 § 2 |
+| Nom de l'ACP et siège dans l'immeuble | 3.86 § 1 |
 | L'ACP naît quand un lot est cédé et que les statuts sont transcrits | 3.86 § 1 |
 | Tout document de l'ACP porte son numéro d'entreprise | 3.86 § 1 |
-| Associations partielles possibles à partir de vingt lots | 3.84 |
+| Associations partielles possibles à partir de vingt lots, tous lots comptés | 3.84 |
 
 ### Assemblée générale
 
@@ -54,6 +56,7 @@ de base dit autre chose, et le signale.
 | Convocation quinze jours avant au moins, sauf urgence | 3.87 § 3 |
 | Par recommandé, sauf accord individuel, explicite et écrit pour un autre moyen | 3.87 § 3 |
 | Présidée par un copropriétaire | 3.87 § 5 |
+| Une procuration notariée peut valoir pour plusieurs assemblées | 3.87 § 7 |
 | Quorum au début de séance : plus de la moitié des copropriétaires **et** au moins la moitié des quotes-parts, **ou** plus des trois quarts des quotes-parts | 3.87 § 5 |
 | Quorum manqué : deuxième assemblée après quinze jours **au moins**, sans quorum | 3.87 § 5 |
 | Voix égales à la quote-part. Vote réservé aux copropriétaires concernés si les charges leur sont propres | 3.87 § 6 |
@@ -70,7 +73,8 @@ de base dit autre chose, et le signale.
 
 ### Majorités
 
-Calculées sur les voix émises des présents et représentés au moment du vote.
+Les trois premières se calculent sur les voix émises des présents et représentés au
+moment du vote. L'unanimité se calcule sur les voix de tous, absents compris.
 
 | Majorité | Décisions | Article |
 |---|---|---|
@@ -96,7 +100,7 @@ Calculées sur les voix émises des présents et représentés au moment du vote
 | Seize missions, dont : exécuter les décisions, actes conservatoires, administrer les fonds, représenter l'ACP | 3.89 § 5, 1° à 4° |
 | Annoncer l'assemblée aux occupants par affichage | 3.89 § 5, 6° |
 | Transmettre tout le dossier sous trente jours au successeur ou, sans successeur, au président de la dernière assemblée | 3.89 § 5, 7° |
-| Assurance responsabilité, et sa preuve | 3.89 § 5, 8° |
+| Assurance responsabilité, et sa preuve. Mandat gratuit : aux frais de l'ACP | 3.89 § 5, 8° |
 | Donner accès aux documents non privés | 3.89 § 5, 9° |
 | Pluralité de devis au-dessus du seuil fixé. Évaluation annuelle des contrats réguliers | 3.89 § 5, 11° et 12° |
 | Autorisation préalable pour tout contrat avec lui, ses préposés ou ses proches jusqu'au troisième degré | 3.89 § 5, 13° |
@@ -130,6 +134,8 @@ Calculées sur les voix émises des présents et représentés au moment du vote
 | À la vente ou au décès : quatre relevés au notaire sous trente jours | 3.94 § 2 |
 | Le roulement est remboursé au sortant et appelé auprès de l'entrant. La réserve reste à l'ACP | 3.94 § 5 |
 | Le notaire retient les arriérés | 3.95 |
+| L'acheteur porte les charges ordinaires dès qu'il jouit des parties communes, et les dettes décidées avant mais appelées après, sauf accord contraire | 3.94 § 2 |
+| Qui gagne entièrement son procès contre l'ACP ne paie aucune part des frais et honoraires | 3.92 § 9 |
 
 ### Recours, publicité, fin
 
@@ -138,6 +144,8 @@ Calculées sur les voix émises des présents et représentés au moment du vote
 | Un copropriétaire attaque une décision sous quatre mois après l'assemblée | 3.92 § 3 |
 | Un occupant sans droit de vote : deux mois après communication, quatre mois au plus après l'assemblée | 3.93 § 5 |
 | Le juge peut nommer un syndic ou un administrateur provisoire, corriger quotes-parts et répartition | 3.89 § 8 ; 3.92 §§ 2 et 7 |
+| Le juge peut ordonner une assemblée, autoriser des travaux, ou décider à la place de l'assemblée bloquée | 3.92 §§ 4, 5 et 8 |
+| Le syndic informe sans délai des actions en justice | 3.92 § 1 |
 | ROI et registre des décisions au siège, consultables sur place, sans frais, par tout intéressé | 3.93 §§ 3 et 4 |
 | Traduction d'un document à la demande, dans une langue de la région, aux frais de l'ACP | 3.96 |
 | Après dissolution, livres conservés cinq ans au moins | 3.98 § 4 |
@@ -149,7 +157,8 @@ Aucune ne se code comme obligation avant lecture du texte officiel.
 | Norme | Ce qu'on en attend | État |
 |---|---|---|
 | AR du 12 juillet 2012, modifié le 18 avril 2013 | Plan comptable des ACP | Connu par la Commission des normes comptables, avis 2012/14 |
-| AR du 15 mars 2017 | Inscription du syndic à la Banque-Carrefour | Connu par des sources secondaires |
+| AR du 15 mars 2017 | Inscription du syndic, bénévole compris, sur la fiche de l'ACP à la Banque-Carrefour | Sources secondaires concordantes ([Homegrade](https://homegrade.brussels/fiches-infos/copropriete-enregistrement-association-souscription-assurances), [Partena](https://www.partena-professional.be/fr/node/22376)). Dérogations et sanctions à vérifier |
+| Agréation du syndic professionnel, et dispense du copropriétaire bénévole | Qui doit être agréé, à quelles conditions | Sources secondaires seulement ([ARAG](https://www.arag.be/medien/pdf/votre_brochure_copropriété_arag.pdf)) |
 | AR du 29 juin 2018 | Déontologie de l'agent immobilier : conservation, transmission, comptes | À lire |
 | Règlement (UE) 2016/679 (RGPD) | Droits des personnes, registre, sous-traitance, violation | À relire article par article avec la conception |
 | Loi du 18 septembre 2017 | Anti-blanchiment, pour les syndics professionnels | À lire, sans doute hors noyau |
