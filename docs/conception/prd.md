@@ -8,7 +8,8 @@
   autres choix sont décidés par délégation du PO : FR-006, 008, 014, 024, 034, 035, 043 et 046.
   Cinq ouvrent un droit de lecture, que le PO doit relire : FR-006, 008, 024, 043 et 046.
   Cinq précisions comptables le sont aussi : FR-016, 032, 033, 034 et 043. Après la validation
-  croisée, d'autres le sont encore : FR-003, 008, 013, 016, 025, 030 à 035, 043, 046 et 050.
+  croisée, d'autres le sont encore : FR-003, 008, 013, 016, 025, 030 à 035, 040, 043, 046 et 050.
+  Le PO doit aussi relire ce que FR-043 montre des procurations d'une vente.
 - **Date** : 2026-12-24
 - **Vient de** : [product-brief.md](product-brief.md), version 2
 - **S'appuie sur** : [modele-de-domaine.md](../domaine/modele-de-domaine.md) (règles
@@ -1404,6 +1405,9 @@ lots.
 |---|---|---|
 | Performance | 95 % des lectures sous 300 ms, pour 100 ACP de 19 lots et cinq ans d'histoire `[hypothèse à valider]` | Mesure sur base remplie |
 | Sobriété | Application sous 128 Mo de mémoire au repos. Page sous 300 Ko, hors pièces `[hypothèse à valider]` | Mesure en CI |
+| Taille des réponses | 1 000 000 octets au plus par réponse, avant compression, fichiers des pièces exclus. Au-delà, la liste passe en pages : on ne relève pas le chiffre pour verdir `[hypothèse à valider]` | Gate `mesure`, construit en 3.5, rejoué quand la base s'enrichit |
+| Débit | 300 demandes par minute et par personne, 1 200 par ACP. Au-delà, refus 429, sans effet sur les autres `[hypothèse à valider]` | Tests de sécurité |
+| Quota | 5 000 000 000 octets de pièces par ACP (FR-040) `[hypothèse à valider]` | Tests de sécurité |
 | Séparation | Refus dans l'application **et** dans la base | Tests de sécurité sur chaque route |
 | Authentification | Second facteur pour administratrice, syndic et tout titre qui valide, paie ou appelle. Mot de passe de quinze caractères au moins. Session révocable | Tests du squelette, puis scénarios |
 | Confidentialité | Données d'une personne chiffrées par sa clé. Journaux sans donnée personnelle | Contrôle des journaux et de la base |
@@ -1412,6 +1416,9 @@ lots.
 | Conformité | CyFun Essential. Chaque règle légale cite son article | Revue de release |
 | Exploitation par Sluis | Image unique, migrations séparées, point de santé, configuration par variables | Contrat de Sluis vérifié |
 | Transmission | Un développeur neuf lance tout avec une commande | Essai par une autre personne |
+
+Les chiffres de taille, de débit et de quota sont des chiffres de départ, décidés par délégation du PO. Ils
+se revoient à la première mesure.
 
 ## 8. Écrans
 
@@ -1520,6 +1527,7 @@ Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. 
 | Coordonnées en attente | `coordonnees_en_attente` | Hors de l'acte, effacées à la confirmation |
 | Annonce, Échéance | `annonces`, calculée | |
 | Reprise | `reprises` | Situation de départ, datée, avec les charges ordinaires connues |
+| Geste du serveur | `gestes_du_serveur` | Hors de toute ACP. Ajout seul, non signé : geste, identifiant de la personne, moment, motif (FR-050) |
 | Entrée de preuve | `audit_entrees` | Forme donnée par Kongruenz |
 
 Toute table d'ACP porte `acp_id`, et la base filtre dessus. Aucun acte validé ne se
