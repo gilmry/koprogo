@@ -33,3 +33,30 @@
 
 - Le gate `conception` reste rouge : matrice, stories et `parcours.json` ne suivent pas encore.
 - Aucun juriste, aucun comptable n'a relu. Aucun code. `legacy` n'a pas été ouverte.
+
+## Suite du même jour : les 23 demandes de la maquette v1
+
+- **Autorisé par** : la mission reçue du coordinateur. Les choix de conception sont décidés par
+  délégation du PO. Aucun droit nouveau n'est écrit comme acquis.
+
+### Fait
+
+- Garde-fou de la règle A8 : chaque décision antérieure à KoproGo inscrite est annoncée à tous les
+  copropriétaires, dans la même transaction. Budget, contrat, seuil et acte modificatif.
+- Modèle complété, sans règle nouvelle : A8, G4, G12, C1, C3, table des majorités.
+- PRD, puis contrat. Toujours 80 points d'API, 145 schémas. Des champs, aucune route.
+- Appel de fonds : calcul, compte de l'ACP et communication. L'ACP inscrit ses deux comptes.
+- `droits` aide à l'affichage. Le contrat dit que le serveur vérifie toujours l'accès.
+- Chaque refus 403 lié à un titre cite sa règle. Chaque champ refusé est désigné.
+
+### Laissé au PO
+
+- Les noms à convoquer pour qui convoque sans syndic. Le décompte lu après une vente. Ce que
+  le pouvoir d'encoder permet de lire.
+- Les trois choix de l'Analyste sur les comptes : pas écrits, réponse pas encore reçue.
+
+### Contrôles
+
+- Sept flux déroulés, sans défaut. Calculs des exemples revérifiés, avec les IBAN, les
+  communications, les règles citées et les champs refusés. Scripts jetables, hors du dépôt.
+- Le gate `conception` est rouge comme avant : stories 4, matrice 5, liens 1. Aucun écart nouveau.
