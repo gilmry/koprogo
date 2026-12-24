@@ -158,8 +158,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Note** : l'écran dit deux limites avant la validation : le roulement permanent ne s'augmente pas en 0.1.0, et
   mieux vaut faire la reprise une fois facturés les travaux déjà appelés. Les deux montants du roulement, les
   charges d'avant et ces limites sont décidés par délégation du PO. Ils sont à confirmer par un comptable, comme
-  l'égalité. Les comptes s'ouvrent sur ces montants en 5.1, où les charges fixent aussi la réserve minimum. Ce que
-  la première clôture rend ou réclame se prouve en 5.9 et en 5.15. Chacun voit son solde de départ en 5.10.
+  l'égalité. Les comptes s'ouvrent sur ces montants en 5.1. Les charges d'avant fixent la réserve minimum en 5.16.
+  Ce que la première clôture rend ou réclame se prouve en 5.17. Chacun voit son solde de départ en 5.10.
 
 ### 2.9 : Reprendre les dettes et corriger la reprise
 - **En tant que** syndic, **je veux** inscrire ce que l'ACP doit, créancier par créancier, et corriger une erreur,
