@@ -82,6 +82,16 @@ Décidé par délégation du PO. L'écran de la reprise les dit au syndic.
   le rendrait aux lots. L'écran conseille de faire la reprise une fois ces travaux facturés. (À
   confirmer par un comptable)
 
+### Une vente confirmée ne se corrige pas
+
+Décidé par délégation du PO, à confirmer par un juriste et par un comptable. L'écran le dit à Bruno au
+constat et à Sofia avant sa confirmation.
+
+- La date de l'acte, le compromis, la jouissance et la procuration restent tels que confirmés. Une
+  erreur se règle entre les parties, et les comptes de l'ACP ne changent pas.
+- Un nouveau transfert remet le bon acheteur ou les bons droits, sans effet sur le passé (FR-043). Il ne
+  corrige pas une date : il part des titulaires inscrits et vaut au jour de son propre acte.
+
 ## 4. Mots
 
 Le glossaire du brief (section 8) est figé. S'y ajoutent :
@@ -1194,6 +1204,17 @@ lots.
     | Ida n'avait pas procuration | aucune | aucun | à Nadia |
   - Bruno constate l'acte avec sa pièce. Sofia lit cet acte, et lui seul, puis confirme le
     nouveau titulaire. Elle ne voit ni les six informations, ni les relevés.
+  - **Corriger avant la confirmation.** Bruno envoie un nouveau constat, qui remplace le précédent. Lui
+    seul relit les anciens, sans adresse ni courriel : ces coordonnées s'effacent au remplacement.
+    Sofia confirme le constat qu'elle a lu. S'il a été remplacé, c'est refusé et rien ne change. Nadia et
+    Ida sont prévenues à la confirmation, pas à chaque constat. (Décidé par délégation du PO)
+  - **Après la confirmation**, le constat ne se modifie plus. Une erreur sur la date de l'acte, le
+    compromis, la jouissance ou la procuration se règle hors du produit, entre les parties. (Décidé par
+    délégation du PO, à confirmer par un juriste et par un comptable)
+  - **Mauvais acheteur, ou mauvais droits**, vus après la confirmation : Bruno constate un nouveau
+    transfert sans compromis, avec l'acte rectificatif comme pièce, et Sofia le confirme. Il part des
+    titulaires inscrits et vaut au jour de l'acte rectificatif, une fois confirmé. Ce qui a été voté, ou
+    appelé avant ce jour, ne se refait pas. (Décidé par délégation du PO, à confirmer par un juriste)
   - La pièce peut être l'avis du notaire, ou l'acte avec le prix masqué. L'écran le conseille à
     Bruno avant le dépôt.
   - Après l'acte : la part du lot A2 dans le roulement permanent de 3 000,00 €, soit 480,00 €, est
@@ -1247,10 +1268,12 @@ lots.
     l'avis du notaire ; Nadia retrouve ensuite son remboursement de 480,00 € ; Ida voit les
     480,00 € appelés.
   - `@negative` : transfert sans date d'acte, ou sans l'acte ; vente sans date de compromis, ou
-    compromis daté d'après l'acte ; décès avec un compromis ; donation sans
-    compromis, avec une assemblée « entre les deux » ; assemblée du 20 mai oubliée, le refus
-    la nomme ; assemblée d'une autre ACP ; paiement après l'acte au nom d'une
-    personne qui n'a jamais détenu ce lot.
+    compromis daté d'après l'acte ; décès avec un compromis ; donation sans compromis, avec une
+    assemblée « entre les deux » ; assemblée du 20 mai oubliée, le refus la nomme ; assemblée d'une
+    autre ACP ; paiement après l'acte au nom d'une personne qui n'a jamais détenu ce lot ;
+    confirmation d'un constat remplacé, refusée, Nadia reste titulaire ; confirmation d'une vente
+    sans dire quel constat, refusée ; nouveau constat après la confirmation, refusé, et les montants
+    ne changent pas.
   - `@edge` : les treize cas du tableau, chacun avec son résultat ; assemblée le jour même du
     compromis ou de l'acte, elle compte comme tenue entre les deux et le dossier la demande ; appel
     du 20 juin pour des travaux du 12 mars, acte confirmé le 25, les 800,00 € partis au nom de Nadia
@@ -1270,7 +1293,13 @@ lots.
     lignes du tableau des procurations, chacune avec son signalement ; procuration inscrite à « Ida
     Exemples », le nom diffère, l'écart est signalé et l'acte est constaté ; donation sans
     compromis, ni date de compromis ni procuration dans le décompte ; acte confirmé malgré un écart,
-    les montants suivent la déclaration.
+    les montants suivent la déclaration ; constat sans procuration le 16 juin, corrigé le 17 avec
+    procuration, puis confirmé : les 800,00 € appelés le 1er juin passent à Ida, et Nadia n'en doit
+    rien ; remplacement et confirmation envoyés en même temps, un seul passe et l'autre est refusé ;
+    le bon acheteur était Lin, acte rectificatif du 1er septembre : Ida reçoit 480,00 € de roulement
+    et Lin en doit 480,00 €, l'appel de 504,00 € envoyé le 20 juin reste à Ida ; Ida n'avait que
+    l'usufruit et Lin la nue-propriété : Ida reçoit 480,00 €, et 480,00 € sont appelés pour le lot,
+    au nom du mandataire ou du premier inscrit.
   - `@security` : le lien donne ce dossier seul, expire, se révoque, et chaque ouverture est
     inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre pièce, et plus rien une
     fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces, ni les comptes, ni ce que
@@ -1279,7 +1308,9 @@ lots.
     et le courriel d'Ida, envoyés par Bruno, ne reviennent que chez Sofia, jusqu'à sa confirmation,
     et jamais dans le dossier de vente ; Nadia et Ida lisent les mêmes dates et la même procuration,
     sans aucun montant de l'autre ; le signalement ne se lit que chez Bruno et Sofia, pas chez
-    Nadia, Paul ni le commissaire, et il n'ouvre à Sofia ni la séance, ni le dossier.
+    Nadia, Paul ni le commissaire, et il n'ouvre à Sofia ni la séance, ni le dossier ; après un
+    remplacement, Sofia ne lit plus ni la pièce, ni les coordonnées de l'ancien constat, et Nadia et
+    Paul ne voient pas qu'il a existé.
 
 #### FR-044 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,
@@ -1523,6 +1554,7 @@ Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. 
 | Appel, Encaissement, Mouvement | `appels`, `encaissements`, `mouvements` | Deux comptes |
 | Pièce | `pieces` | Le fichier passe par un port |
 | Passation, Vente, Lien | `passations`, `ventes`, `liens` | |
+| Constat de vente | `constats_de_vente` | Un par envoi. Seul le dernier se confirme, les autres restent |
 | Assemblée avant l'acte | `assemblees_avant_acte` | Pour une vente : l'acheteur avait-il procuration ? |
 | Coordonnées en attente | `coordonnees_en_attente` | Hors de l'acte, effacées à la confirmation |
 | Annonce, Échéance | `annonces`, calculée | |
@@ -1577,6 +1609,9 @@ met à jour ni ne se supprime en SQL.
 - L'appel d'un lot à plusieurs titulaires, en indivision comme en usufruit, est au nom du mandataire,
   à défaut du premier titulaire inscrit. Il ne dit pas qui doit la somme. Les paiements suivent la
   même règle (FR-013, 033 et 034, C5, C19).
+- Une vente confirmée avec une erreur de date ou de procuration se règle entre les parties. Un mauvais
+  acheteur ou de mauvais droits se corrigent par un nouveau transfert, sans effet sur le passé
+  (FR-043, C8).
 - Un accord contraire entre vendeur et acheteur ne change pas les comptes de l'ACP (FR-043, C13).
 - Le cinquième anniversaire de la réception provisoire : le premier exercice où la réserve est due
   est celui qui contient ce jour (FR-030, C2).
@@ -1604,6 +1639,7 @@ met à jour ni ne se supprime en SQL.
   manque (C2).
 - Un appel ordinaire envoyé au vendeur le jour de l'acte ou après passe à l'acheteur, et ce que le
   vendeur avait payé devient son avoir (FR-043, C8).
+- Une vente confirmée avec une erreur : les comptes de l'ACP restent tels quels (FR-043, C8).
 - La nature d'une charge, ordinaire ou extraordinaire, lue dans son fondement (FR-032, C13).
 - L'exercice d'un appel, d'une charge ou d'un paiement : après une clôture, le plus ancien encore
   ouvert (FR-034, C19).
