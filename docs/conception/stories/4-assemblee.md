@@ -16,9 +16,9 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@happy` : assemblée ordinaire avec ses points d'office : comptes, deux budgets, commissaire aux comptes,
     évaluation des contrats ; puis la toiture et la nomination du syndic.
   - `@negative` : point sans nature ; point sans texte.
-  - `@edge` : chaque nature de la liste fermée donne sa majorité ; l'évaluation des contrats est un point
-    d'information, sans majorité, et l'écran dit qu'il ne se vote pas ; période du ROI proche sans assemblée, le syndic
-    est prévenu.
+  - `@edge` : chaque nature de la liste fermée donne sa majorité ; deux budgets annexés, l'ordinaire et
+    l'extraordinaire, chacun a son point ; l'évaluation des contrats est un point d'information, sans majorité, et
+    l'écran dit qu'il ne se vote pas ; période du ROI proche sans assemblée, le syndic est prévenu.
   - `@security` : une majorité envoyée par l'écran est refusée ; Karim ne compose rien ; un point nommé `=1+1`, puis
     un point avec une balise, s'affichent tels quels. Défauts à remettre : ignorer le champ inconnu ; afficher
     l'intitulé sans l'échapper.
@@ -36,14 +36,15 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@happy` : proposition de Nadia inscrite à l'ordre du jour ; Paul, sous son titre du conseil, propose au nom du
     conseil, et l'ordre du jour le dit.
   - `@negative` : proposition sans texte.
-  - `@edge` : reçue exactement trois semaines avant la période, elle y figure ; un jour plus tard, non.
+  - `@edge` : reçue exactement trois semaines avant la période, elle est à l'ordre du jour ; reçue un jour plus
+    tard, elle passe à l'assemblée suivante.
   - `@security` : Nadia, qui n'est pas au conseil, ne propose pas en son nom ; ni le commissaire, ni un délégué ne
     proposent. Défaut à remettre : croire le « au nom du conseil » envoyé par l'écran, sans regarder le titre.
 
 ### 4.3 : Demander une assemblée
 - **En tant que** copropriétaire, **je veux** demander une assemblée avec d'autres, **afin de** ne pas dépendre
   du syndic.
-- **Exigences** : FR-025, SEC-002, SEC-003
+- **Exigences** : FR-025, SEC-002, SEC-003, SEC-020
 - **Points d'API** : `POST /acps/{acp}/requetes`
 - **Après** : 4.9, 2.7
 - **Couches** : toutes · **Taille** : M
@@ -53,17 +54,19 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@happy` : requête signée déposée par Nadia, avec la date où le syndic a reçu le recommandé, puis convocation par
     le syndic.
   - `@negative` : 160 quotités seulement ; requête sans sa pièce signée.
-  - `@edge` : aux Bornes, L1 et L2 à 200, recevable, puis L1 à 199, refusée ; trentième jour, Nadia ne convoque pas
-    encore, trente et unième, oui.
+  - `@edge` : aux Bornes, L1 et L2 à 200 juste, recevable, puis L1 à 199, refusée ; trentième jour, Nadia ne
+    convoque pas encore, trente et unième, Nadia convoque.
   - `@security` : une personne qui n'a pas signé ne dépose pas la requête et ne convoque pas ; un point ajouté à la
-    requête est refusé ; Nadia ne lit pas les noms à convoquer, mais demande la liste des participants ; le PV transmis,
-    ce droit s'éteint. Défaut à remettre : laisser convoquer tout copropriétaire dès le trente et unième jour.
+    requête est refusé ; la requête nomme Claire comme syndic, avec son adresse et son courriel : Paul et Bruno
+    relisent la requête et l'assemblée sans eux ; Nadia ne lit pas les noms à convoquer, mais demande la liste des
+    participants ; le PV transmis, ce droit s'éteint. Défauts à remettre : laisser convoquer tout copropriétaire dès
+    le trente et unième jour ; rendre le point tel qu'il a été envoyé.
 - **Note** : que la personne qui a signé dépose elle-même la requête est validé par le PO. La preuve du cinquième par
   la requête signée est à confirmer par un juriste.
 
 ### 4.4 : Convoquer
 - **En tant que** syndic, **je veux** convoquer dans les formes, **afin que** l'assemblée soit valable.
-- **Exigences** : FR-021, FR-046, SEC-015
+- **Exigences** : FR-021, FR-046, FR-050, SEC-015, SEC-018
 - **Points d'API** : `PUT /acps/{acp}/accord-courriel`, `POST /acps/{acp}/assemblees/{assemblee}/convocation`
 - **Après** : 4.1
 - **Couches** : toutes · **Taille** : L
@@ -73,11 +76,15 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : aperçu, puis envoi vingt jours avant ; affiche pour les occupants prête, avec la date ; la convocation
     dit si l'on participe à distance et reste lisible par chacun, avec sa date d'envoi.
-  - `@negative` : quatorze jours avant, sans urgence ; accord au courriel sans pièce ; point ajouté après l'envoi.
-  - `@edge` : exactement quinze jours ; urgence motivée ; courriel refusé par le serveur, le papier est proposé ; lot en
-    indivision, son mandataire est convoqué.
-  - `@security` : Karim ne convoque pas ; aucune adresse d'une autre personne n'est visible ; personne ne dépose
-    l'accord d'une autre. Défaut à remettre : rendre l'adresse dans la liste des destinataires de l'aperçu.
+  - `@negative` : quatorze jours avant, sans urgence : le refus dit qu'il en faut quinze ; accord au courriel sans
+    pièce ; point ajouté après l'envoi.
+  - `@edge` : exactement quinze jours, accepté ; urgence motivée, un délai plus court est accepté et le motif est
+    dans la convocation ; courriel refusé par le serveur, le document papier est proposé ; lot en indivision, son
+    mandataire est convoqué.
+  - `@security` : Karim ne convoque pas ; après un retrait de son second facteur, Bruno ne convoque pas avec son
+    seul mot de passe, puis convoque une fois le nouveau préparé ; aucune adresse d'une autre personne n'est
+    visible ; personne ne dépose l'accord d'une autre. Défauts à remettre : rendre l'adresse dans la liste des
+    destinataires de l'aperçu ; traiter « pas de second facteur » comme « second facteur passé ».
 - **Note** : les noms à convoquer, lus par qui convoque sans syndic, se prouvent en 6.2.
 
 ### 4.5 : Ouvrir la séance
@@ -94,9 +101,11 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     quotités, atteint par trois quarts ; président copropriétaire et secrétaire gardés.
   - `@negative` : président qui n'est pas copropriétaire ; quatrième procuration au-delà de 10 % des voix ; le syndic
     reçoit une procuration.
-  - `@edge` : exactement la moitié des têtes, avec 540 quotités, manqué ; aux Bornes, exactement 750 quotités et quatre
-    têtes sur onze, manqué ; quotités du jour de la séance après un acte modificatif ; procuration notariée durable ;
-    mandataire sans compte, son nom suffit ; lot suspendu, compté dans le quorum.
+  - `@edge` : exactement la moitié des têtes, avec 540 quotités, manqué ; aux Bornes, exactement 750 quotités et
+    quatre têtes sur onze, manqué, car il en faut plus des trois quarts ; après un acte modificatif, les quotités
+    sont celles du jour de la séance ; mandataire du lot C2 changé après la convocation, le nouveau est noté présent
+    et la convocation reste valable ; procuration notariée durable, elle vaut encore à l'assemblée suivante ;
+    mandataire d'un absent sans compte, son nom suffit ; lot suspendu, compté dans le quorum.
   - `@security` : une personne d'une autre ACP citée parmi les présents est refusée comme une personne inconnue ; un
     quorum envoyé par l'écran est refusé. Défaut à remettre : chercher la personne citée sans regarder l'ACP.
 - **Note** : le lot suspendu compté dans le quorum est à confirmer par un juriste.
@@ -113,8 +122,10 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : arrivée de Lin ; départ d'Omar entre deux votes, le second se calcule sans son vote.
   - `@negative` : correction sans motif ; arrivée d'une personne déjà là ; mouvement après le PV signé.
-  - `@edge` : départ du mandataire de trois absents ; arrivée avec une procuration ; correction de l'ouverture qui fait
-    perdre le quorum, les votes déjà notés tombent et sont nommés ; correction qui le garde, rien ne tombe.
+  - `@edge` : départ du mandataire de trois absents, le quorum reste acquis et les votes suivants se calculent sans
+    leurs voix ; arrivée avec une procuration, les voix de l'absent comptent dès le vote suivant ; correction de
+    l'ouverture qui fait perdre le quorum, les votes déjà notés tombent et sont nommés ; correction qui le garde,
+    rien ne tombe.
   - `@security` : une présence ne change jamais sans mouvement tracé, même en base ; la correction laisse lire ce qui
     était noté avant. Défaut à remettre : remplacer la ligne de présence au lieu d'ajouter un mouvement.
 - **Note** : l'effet d'une correction sur les votes est décidé par délégation du PO.
@@ -151,7 +162,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@happy` : plafonnement ; vote réservé aux lots qui paient l'ascenseur, les garages n'y votent pas ; unanimité des
     1 000 voix des Tilleuls.
   - `@negative` : unanimité des seuls présents pour changer les quotités.
-  - `@edge` : promoteur seul présent, zéro voix ; plafond recalculé après un départ.
+  - `@edge` : promoteur seul présent, zéro voix, rien n'est adopté ; après un départ, le plafond du vote suivant se
+    calcule avec ceux qui restent.
   - `@security` : le plafond s'applique aussi aux voix reçues par procuration. Défaut à remettre : plafonner avant
     d'ajouter les procurations.
 
@@ -167,8 +179,9 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@happy` : votes relus par Bruno, PV complet, imprimé avec l'empreinte de la chaîne, signé, transmis ; Nadia relit
     son vote « pour » ; Bruno et Paul voient qu'il faut remettre le PV à Omar sur papier, sans son adresse.
   - `@negative` : signature sans la pièce signée ; PV signé déposé avant d'avoir été rédigé.
-  - `@edge` : trentième jour, puis trente et unième avec alerte ; copropriétaire parti avant la fin ; Nadia relit le
-    vote donné par son mandataire ; une nomination votée prépare le titre, que Sofia confirme en lisant ce seul PV.
+  - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est signalé ; copropriétaire parti avant la
+    fin, le PV se dépose sans sa signature ; Nadia relit le vote donné par son mandataire ; une nomination votée
+    prépare le titre, que Sofia confirme en lisant ce seul PV.
   - `@security` : un PV validé ne se modifie pas, même par le syndic ; avant le PV transmis, Nadia ne lit aucun vote
     nommé ; ensuite, ni Bruno, ni Sofia en dépannage ne lisent qui d'autre a voté pour ; une balise dans un point ne
     change pas le document imprimé et n'appelle rien. Défauts à remettre : laisser les bulletins ouverts après le PV ;
@@ -187,8 +200,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@happy` : registre imprimé avec l'empreinte ; jugement inscrit par Bruno, puis un autre par Sofia, qui désigne la
     décision par la date de l'assemblée et son rang au PV ; décision qui fonde un acte de base modificatif.
   - `@negative` : jugement sans pièce ; décision visée inconnue.
-  - `@edge` : assemblée du 31 octobre, délai au 28 février, ou au 29 une année bissextile ; un même jugement qui vise
-    deux décisions.
+  - `@edge` : assemblée du 31 octobre, le délai finit le 28 février, ou le 29 une année bissextile ; un même
+    jugement qui vise deux décisions, les deux sont marquées annulées.
   - `@security` : une décision annulée ne fonde plus aucun acte nouveau ; Sofia inscrit le jugement sans que la réponse
     lui montre la décision. Défaut à remettre : rendre à Sofia le texte de la décision visée.
 - **Note** : l'effet d'une annulation sur un paiement se prouve en 5.5.
@@ -203,8 +216,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : action inscrite, puis jugement inscrit par Sofia avec le seul numéro de rôle.
   - `@negative` : action sans pièce ; jugement sur un numéro de rôle inconnu.
-  - `@edge` : deux litiges en cours, un seul avec Nadia ; litige terminé, toujours lisible ; issue « gagné en partie »
-    gardée.
+  - `@edge` : deux litiges en cours, un seul contre Nadia : elle lit la correspondance de l'autre, pas celle du
+    sien ; litige terminé, il reste lisible ; issue « gagné en partie », elle est gardée.
   - `@security` : Paul, partie adverse, ne lit pas la correspondance avec l'avocat, ni comme copropriétaire, ni comme
     membre du conseil ; Karim non plus ; en dépannage, elle reste fermée si la personne est partie. Défaut à remettre :
     ne regarder que le titre présenté, pas la personne.
@@ -212,7 +225,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 
 ### 4.12 : Montrer que l'ACP décide
 - **En tant que** PO, **je veux** voir les flux 2 et 3 en entier, **afin de** juger l'incrément 2.
-- **Exigences** : FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, SEC-001
+- **Exigences** : FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, SEC-001, SEC-017
 - **Points d'API** : aucun
 - **Après** : 4.2, 4.3, 4.11, 4.13
 - **Couches** : écran, tests · **Taille** : M
@@ -221,9 +234,10 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@happy` : les parcours 2, 3 et 11 de [parcours.json](../parcours.json), sans le budget, avec un compte par rôle ;
     les flux 2 et 3 sont filmés.
   - `@negative` : quorum manqué, puis seconde séance ; chaque refus dit la règle et quoi faire.
-  - `@edge` : séance tenue sur un écran de 360 px, connexion coupée puis reprise sans vote perdu ni compté deux fois.
-  - `@security` : Karim, comptable externe, n'atteint aucune page de séance. Défaut à remettre : cacher le lien de
-    l'écran sans refuser l'appel.
+  - `@edge` : séance tenue sur un écran de 360 px, connexion coupée puis reprise sans vote perdu ni compté deux
+    fois ; base de `mesure` complétée des assemblées et des votes, aucune réponse ne dépasse 1 000 000 octets.
+  - `@security` : Karim, comptable externe, n'atteint aucune page de séance. Défauts à remettre : cacher le lien de
+    l'écran sans refuser l'appel ; rendre toutes les assemblées avec leurs votes dans une seule réponse.
 - **Attention** : l'incrément se ferme avec l'avis écrit d'un juriste sur le quorum, les majorités et le PV.
 
 ### 4.13 : Tenir une seconde séance
@@ -239,7 +253,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@happy` : quorum manqué, puis seconde séance ; unanimité manquée par absence, puis seconde séance trente jours
     après, à l'unanimité des présents et représentés.
   - `@negative` : seconde séance sans dire laquelle est la première, ou sans sa raison.
-  - `@edge` : quatorze jours refusés, quinze acceptés après un quorum manqué ; vingt-neuf refusés, trente acceptés après
-    une unanimité manquée ; une procuration de la première séance vaut encore si le quorum manquait.
+  - `@edge` : quatorze jours refusés, quinze acceptés après un quorum manqué ; vingt-neuf refusés, trente acceptés
+    après une unanimité manquée par absence ; une procuration de la première séance vaut encore si le quorum
+    manquait.
   - `@security` : une unanimité manquée par un vote contre n'ouvre aucune seconde séance ; la raison envoyée par l'écran
     est vérifiée contre la première séance. Défaut à remettre : croire la raison envoyée.
