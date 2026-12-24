@@ -66,7 +66,8 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
   représentant. Les autres personnes du cabinet n'agissent que par délégation.
   (Proposé)
 - **T9.** Le comptable externe lit les pièces des comptes et les soldes de tous. Les
-  autres pièces de gestion lui sont fermées. (PO)
+  autres pièces de gestion lui sont fermées. Il lit les décisions, pas les assemblées.
+  (PO)
 
 Deux accès existent hors titre, tous deux bornés : le **lien signé**, qui donne
 une seule pièce à un notaire ou à un prestataire, et la **personne** qui consulte
@@ -123,7 +124,8 @@ ses propres données. (Proposé)
 - **M20.** KoproGo garde le syndic déclaré à la BCE à côté du syndic en titre, avec la
   date et la preuve. S'ils diffèrent, l'écart est visible de toute l'ACP jusqu'à sa
   correction. Le titre vient de la décision ou du jugement, pas de la BCE. (PO pour le
-  suivi, Proposé pour l'effet)
+  suivi, Proposé pour l'effet) Le syndic ou l'administrateur inscrit cette déclaration.
+  (PO)
 - **M19.** Un professionnel prouve en plus son agréation et suit sa déontologie. (À lire
   à la source)
 
@@ -181,7 +183,7 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   réception provisoire, le droit des premiers signataires. (Loi, 3.85 §§ 1er et 2)
 - **B3.** Un lot en indivision ou démembré (usufruit, emphytéose, superficie, usage,
   habitation) désigne un seul mandataire. Sinon sa participation est suspendue.
-  (Loi, 3.87 § 1er)
+  (Loi, 3.87 § 1er) L'administrateur l'inscrit, sur l'écrit des titulaires. (PO)
 - **B4.** En cas d'usufruit, les titulaires répondent ensemble des charges.
   (Loi, 3.86 § 3)
 - **B5.** Chaque lot dit s'il est une cave, un garage ou un parking : la loi ne les
@@ -300,6 +302,7 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
 
 - **C11.** Toute dépense dit ce qui la fonde : un budget voté, une décision, ou un acte
   conservatoire que le syndic peut faire seul. (Loi, 3.89 § 5, 1° à 3°)
+- **C18.** Tout copropriétaire peut lire les contrats de l'ACP. (PO ; Loi, 3.89 § 5, 9°)
 - **C12.** Au-dessus du montant fixé par l'assemblée, plusieurs devis sont présentés,
   sur un même cahier des charges. (Loi, 3.88 § 1er, 1° c ; 3.89 § 5, 11°)
 - **C13.** Lors d'une vente, l'acheteur porte les charges ordinaires dès qu'il jouit
@@ -323,6 +326,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   (Proposé)
 - **S5.** Celui qui administre le serveur peut techniquement lire la base. On le
   dit aux ACP. (Proposé)
+- **S6.** Il agit sans titre, puisqu'il n'en a pas. Cela ne vaut que pour ce qu'il
+  inscrit, ou pendant un dépannage. Sans titre, toute autre personne est refusée. (PO)
 
 ## 10. Dans le code
 

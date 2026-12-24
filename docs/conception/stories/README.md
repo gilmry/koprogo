@@ -37,7 +37,6 @@
 
 | Quand | Il faut |
 |---|---|
-| Stories 1.5 et 1.6 | la correction du contrat ([matrice](../matrice-des-roles.md#ce-que-la-matrice-a-fait-voir), points 1 et 2) |
 | Première donnée réelle | le format de preuve fixé chez Kongruenz |
 | Ouvrir l'incrément 2 | trois entretiens |
 | Fermer l'incrément 2 | l'avis écrit d'un juriste |

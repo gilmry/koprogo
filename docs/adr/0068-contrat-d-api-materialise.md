@@ -28,7 +28,7 @@ existe : 80 points d'API, le plafond fixé par le brief.
 4. **Aucun identifiant d'ACP, aucune majorité, aucune part dans un corps** de demande. Ils viennent
    du chemin, du titre ou du calcul.
 
-### Deux trous corrigés
+### Quatre trous corrigés
 
 Accord de @gilmry le 2026-12-24. Le contrat garde ses 80 points d'API.
 
@@ -36,8 +36,10 @@ Accord de @gilmry le 2026-12-24. Le contrat garde ses 80 points d'API.
 |---|---|
 | Rien ne donnait le secret du second facteur, ni les codes de secours | `POST /moi/second-facteur` sans code donne le secret, une seule fois. Avec le code, il active et donne huit codes de secours, une seule fois |
 | Aucun chemin pour un mot de passe oublié ou un lien expiré | `POST /activation` avec un courriel seul envoie un nouveau lien. La réponse est la même, que le courriel soit inscrit ou non |
+| L'administratrice n'a pas de titre, et le contrat en exigeait un partout dans une ACP | `Titre-Id` est facultatif sur les 29 routes que la [matrice des rôles](../conception/matrice-des-roles.md) lui ouvre. Un contrôle compare les deux fichiers |
+| Inscrire une ACP demandait une pièce, qui ne se dépose que dans une ACP | `POST /acps` reçoit le fichier. L'ACP et sa première pièce naissent ensemble |
 
-Deux protections vont avec :
+Deux protections vont avec les deux premiers :
 
 - un nouveau mot de passe ferme les sessions ouvertes et ne lève pas le second facteur ;
 - un second facteur actif ne se remplace que depuis une session qui l'a passé. Sinon, une

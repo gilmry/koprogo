@@ -67,7 +67,7 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Critère** : Étant donné Ève et Marc qui n'ont désigné personne, alors la participation de C2 est
   suspendue, et le produit dit comment la rétablir.
 - **Tests** :
-  - `@happy` : désignation d'Ève, avec l'écrit.
+  - `@happy` : désignation d'Ève, inscrite par l'administratrice sur l'écrit des titulaires.
   - `@negative` : désigner une personne qui ne détient rien, sans pièce qui le fonde.
   - `@edge` : mandataire changé, l'ancien vaut jusqu'à la date d'effet.
   - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce.

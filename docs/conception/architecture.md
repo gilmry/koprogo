@@ -54,7 +54,8 @@ au centime**.
 ### Qui peut quoi
 
 Table unique, écrite dans le domaine ([ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md)).
-Ce qui n'y est pas est refusé.
+Ce qui n'y est pas est refusé. La [matrice des rôles](matrice-des-roles.md) la détaille, point
+d'API par point d'API.
 
 | Capacité | Copro. | Conseil | Commiss. | Syndic | Comptable externe | Délégué |
 |---|---|---|---|---|---|---|
@@ -81,7 +82,8 @@ Ce qui n'y est pas est refusé.
   assemblée, puis des copropriétaires ayant un cinquième des quotités. La personne qui a convoqué tient
   la séance, pour cette assemblée seulement (M21). Aucun paiement.
 - **Syndic provisoire, administrateur provisoire** : les seules missions de la décision ou du jugement.
-- **Administratrice** : aucune ligne ici. Elle inscrit, et ne lit une ACP qu'en dépannage.
+- **Administratrice** : aucune ligne ici. Elle agit sans titre (S6), pour ce qu'elle inscrit. Elle ne
+  lit le reste d'une ACP qu'en dépannage.
 
 Trois lignes viennent d'une décision du PO du 2026-12-24 : ce que lit un comptable externe (T9), qui
 propose un point ou signe une requête (G23), qui dépose un rapport de contrôle (M22).
@@ -252,7 +254,7 @@ Une fausse pièce bien imitée peut tromper l'administratrice.
 - Quatre classes par story : `@happy`, `@negative`, `@edge`, `@security`.
 - Test rouge d'abord. Une fois corrigé, on remet le défaut : le test doit échouer.
 - Une règle est faite quand un cas d'usage appelé par le produit la prouve.
-- Pas d'objectif de couverture en pour cent. La mesure est : règles du modèle prouvées, sur 101, moins
+- Pas d'objectif de couverture en pour cent. La mesure est : règles du modèle prouvées, sur 103, moins
   celles qui sont hors de la 0.1.0.
 
 ## 12. Du mot au code

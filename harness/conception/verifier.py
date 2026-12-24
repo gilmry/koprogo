@@ -195,6 +195,16 @@ def verifier_matrice(texte, api):
         if len(cases) != 10:
             ecarts.append(f"{route[1]} : 8 cases attendues, {len(cases) - 2} lues")
         ecarts += [f"{route[1]} : case illisible « {c} »" for c in cases[2:] if c not in CASES]
+        # Sans titre, seule l'administratrice passe : au registre ou en dépannage.
+        op = api["paths"].get(f"/api/v1{route[1].split()[1]}", {}).get(route[1].split()[0].lower())
+        if op and len(cases) == 10:
+            facultatif = {"$ref": "#/components/parameters/TitreIdFacultatif"} in op["parameters"]
+            exige = {"$ref": "#/components/parameters/TitreId"} in op["parameters"]
+            sans_titre = cases[8:] != ["non", "non"]
+            if sans_titre and not (facultatif and not exige):
+                ecarts.append(f"{route[1]} : titre exigé, mais l'administratrice y a droit")
+            elif not sans_titre and not (exige and not facultatif):
+                ecarts.append(f"{route[1]} : titre facultatif, mais l'administratrice n'y a pas droit")
     routes = {court(ou) for ou, _ in operations(api)}
     ecarts += [f"{r} absente de la matrice" for r in sorted(routes - set(vues))]
     ecarts += [f"{r} absente du contrat" for r in sorted(set(vues) - routes)]

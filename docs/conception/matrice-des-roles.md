@@ -1,10 +1,11 @@
 # Matrice des rôles
 
-- **Statut** : proposée le 2026-12-24, à valider par le PO.
+- **Statut** : validée par @gilmry le 2026-12-24.
 - **Source** : [modèle de domaine](../domaine/modele-de-domaine.md) (règles T, M, G, S),
   [PRD](prd.md), et la table courte de l'[architecture](architecture.md#qui-peut-quoi), qu'elle
   détaille. En cas d'écart, le modèle signé prime.
-- **Contrôle** : le gate `conception` vérifie que chaque point d'API y figure une fois.
+- **Contrôle** : le gate `conception` vérifie que chaque point d'API y figure une fois, et que le contrat
+  n'accepte l'absence de titre que là où l'administratrice a un droit.
 
 Ce qui n'est pas écrit « oui » est refusé.
 
@@ -180,19 +181,13 @@ Partiel : un copropriétaire lit les charges et les totaux, jamais ce que doit u
 | **Syndic provisoire**, **administrateur provisoire** | les seules missions de la décision ou du jugement (M4, M15) |
 | **Mandat du syndic terminé** | ses délégués perdent leur accès le même jour. Le comptable externe garde le sien (T4) |
 
-## Ce que la matrice a fait voir
+## Ce que la matrice a fait corriger
 
-1. **L'administratrice n'a pas de titre, et le contrat en exige un.** L'en-tête `Titre-Id` est
-   obligatoire partout dans une ACP. Elle ne pourrait donc ni inscrire un titre, ni figer un acte de
-   base, ni lire pendant un dépannage.
-   **Proposé** : en-tête facultatif sur les seules routes où une des deux dernières colonnes n'est pas
-   « non ». Sans en-tête, seule l'administratrice passe, au registre ou en dépannage.
-2. **La première ACP ne peut pas naître.** `POST /acps` demande une pièce déjà déposée, et une pièce ne
-   se dépose que dans une ACP existante.
-   **Proposé** : joindre le fichier à l'inscription. Le nombre de points d'API ne change pas.
-3. **Quatre cases n'étaient écrites nulle part.** Elles sont proposées ainsi :
-   - déclaration à la BCE : le syndic ou l'administratrice ;
-   - mandataire d'un lot partagé : l'administratrice, sur l'écrit des titulaires ;
-   - contrats : lisibles par tous les copropriétaires, car la loi ouvre les documents non privés
-     (3.89 § 5, 9°) ;
-   - assemblées : fermées au comptable externe, qui lit seulement les décisions.
+Décidé par @gilmry le 2026-12-24.
+
+1. **L'administratrice n'a pas de titre, et le contrat en exigeait un.** L'en-tête `Titre-Id` est
+   facultatif là où une des deux dernières colonnes n'est pas « non ». Sans lui, elle seule passe (S6).
+2. **La première ACP ne pouvait pas naître** : il fallait une pièce, qui demande une ACP. Le fichier
+   est maintenant joint à l'inscription.
+3. **Quatre droits n'étaient écrits nulle part.** Ils sont dans le modèle : déclaration à la BCE (M20),
+   mandataire d'un lot (B3), lecture des contrats (C18), assemblées fermées au comptable externe (T9).

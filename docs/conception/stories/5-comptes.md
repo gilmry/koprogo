@@ -27,7 +27,7 @@ Incrément 3. Avant de l'ouvrir : une ACP pilote, et l'avis d'un comptable sur l
 - **Critère** : Étant donné un contrat avec un proche du syndic, quand il ne cite aucune décision, alors il est
   refusé.
 - **Tests** :
-  - `@happy` : entretien d'un an, puis son évaluation jointe à l'assemblée.
+  - `@happy` : entretien d'un an, lu par Nadia, puis son évaluation jointe à l'assemblée.
   - `@negative` : un seul devis au-dessus du seuil ; contrat lié sans décision.
   - `@edge` : fin du contrat le jour de la fin du mandat, puis le lendemain.
   - `@security` : la décision citée est de la même ACP, et non annulée.

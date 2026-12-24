@@ -68,17 +68,18 @@ Incrément 1. Qui êtes-vous, et au nom de quoi agissez-vous ?
 ### 1.5 : Inscrire une ACP
 - **En tant qu'**administratrice, **je veux** inscrire une ACP sur pièce, **afin qu'**elle existe avant toute
   autre donnée.
-- **Exigences** : FR-001
+- **Exigences** : FR-001, SEC-012
 - **Points d'API** : `POST /acps`, `GET /acps`
 - **Après** : 1.2, 0.5
 - **Couches** : toutes · **Taille** : M
 - **Critère** : Étant donné les statuts transcrits, quand Sofia inscrit « Les Tilleuls », alors l'ACP existe,
   sans syndic.
 - **Tests** :
-  - `@happy` : inscription complète avec sa pièce.
+  - `@happy` : inscription complète ; le fichier joint devient la première pièce de l'ACP.
   - `@negative` : pièce absente, numéro d'entreprise invalide, statuts non transcrits.
-  - `@edge` : même numéro inscrit deux fois en même temps, une seule ACP créée.
-  - `@security` : une personne non administratrice est refusée.
+  - `@edge` : même numéro inscrit deux fois en même temps, une seule ACP créée ; stockage injoignable,
+    ni ACP ni pièce.
+  - `@security` : une personne non administratrice est refusée ; fichier déguisé refusé.
 
 ### 1.6 : Inscrire et clore un titre
 - **En tant qu'**administratrice, **je veux** inscrire un titre sur pièce, **afin que** la personne agisse pour
@@ -94,7 +95,8 @@ Incrément 1. Qui êtes-vous, et au nom de quoi agissez-vous ?
   - `@negative` : pièce absente ; mandat de plus de trois ans.
   - `@edge` : trois ans jour pour jour ; deux syndics à la même date ; syndic nommé par le ROI, fin à la
     première assemblée ; mandat judiciaire que l'assemblée ne révoque pas.
-  - `@security` : l'administratrice ne s'inscrit aucun titre ; un syndic n'entre ni au conseil, ni comme
+  - `@security` : sans titre, seule l'administratrice passe, les autres reçoivent la réponse d'une ACP
+    inconnue ; l'administratrice ne s'inscrit aucun titre ; un syndic n'entre ni au conseil, ni comme
     commissaire.
 - **Note** : jusqu'à la story 6.1, un mandat échu ne permet plus rien. C'est plus strict que la cible.
 
@@ -108,7 +110,8 @@ Incrément 1. Qui êtes-vous, et au nom de quoi agissez-vous ?
 - **Critère** : Étant donné Claire syndic et la BCE qui nomme encore Bruno, alors l'écart est affiché à tous
   jusqu'à la preuve de la correction.
 - **Tests** :
-  - `@happy` : assurance, agréation et déclaration déposées, plus aucun manque.
+  - `@happy` : assurance et agréation déposées, déclaration inscrite par le syndic, puis par
+    l'administratrice ; plus aucun manque.
   - `@negative` : déclaration sans preuve.
   - `@edge` : ACP sans syndic alors que la BCE en nomme un ; mandat gratuit, mêmes preuves demandées, sauf
     l'agréation.

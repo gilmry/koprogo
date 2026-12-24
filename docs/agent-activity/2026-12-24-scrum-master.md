@@ -16,8 +16,10 @@
 - Le contrat demande une pièce pour inscrire la première ACP, alors qu'aucune ne peut encore exister.
 - Quatre droits n'étaient écrits nulle part. Ils sont proposés dans la matrice.
 
+## Corrigé, avec l'accord du PO
+
+- Modèle, PRD, contrat, ADR 0065 et 0068. Le gate compare maintenant le contrat et la matrice.
+
 ## Pas fait
 
-- Le contrat n'est pas corrigé : le PO décide.
-- Le rapport de validation croisée attend cette correction.
 - Aucun code. Aucune durée estimée. `legacy` n'a pas été ouverte.

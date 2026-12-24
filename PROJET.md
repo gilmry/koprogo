@@ -41,8 +41,7 @@ kit-origine: —
 ## Position courante
 
 - **Phase / étape** : A, conception. Étape 4, epics et stories.
-- **Prochaine action attendue** : le PO valide la matrice des rôles, puis les stories. Aucun code
-  avant.
+- **Prochaine action attendue** : le PO valide les stories. Aucun code avant.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -59,7 +58,7 @@ kit-origine: —
 | [Architecture](docs/conception/architecture.md) | acceptée le 2026-12-24 |
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | proposée, à valider |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24 |
 | [Epics et stories](docs/conception/stories/README.md) | 61 stories proposées, à valider |
 | Validation des stories | à faire |
 
@@ -76,8 +75,8 @@ stories, matrice des rôles, liens). Les gates du code arrivent avec le kit, en 
 
 ### 🔴 En attente
 
-- **Point** : matrice des rôles, et les deux corrections du contrat d'API qu'elle demande.
-  - **Question** : la valider telle que proposée ? Voir la fin de la matrice.
+- **Point** : les stories de la 0.1.0.
+  - **Question** : les valider, après lecture du rapport de validation croisée ?
 
 - **Point** : branches de l'ancien produit et publication du site.
   - **Question** : à montrer sur liste, accord séparé.
@@ -105,6 +104,7 @@ stories, matrice des rôles, liens). Les gates du code arrivent avec le kit, en 
 | Contrat d'API | Secret du second facteur montré une fois, nouveau lien par courriel (ADR 0068) | @gilmry | 2026-12-24 |
 | Trois droits précisés | Lecture du comptable externe (T9), point et requête aux copropriétaires (G23), rapport de contrôle jamais du syndic (M22) | @gilmry | 2026-12-24 |
 | Choix difficiles à défaire | ADR 0066 (actes immuables), 0067 (preuve signée) et 0069 (identité, une clé par personne) signés | @gilmry | 2026-12-24 |
+| Matrice des rôles | Validée, avec deux corrections du contrat et quatre droits (M20, B3, C18, T9, S6) | @gilmry | 2026-12-24 |
 | Modèle de domaine, architecture, ADR 0062 à 0071 | Signés. La TVA et les points de droit restent à confirmer par un comptable et un juriste | @gilmry | 2026-12-24 |
 
 ## Journal

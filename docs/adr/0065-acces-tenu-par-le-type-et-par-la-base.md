@@ -35,6 +35,10 @@ Il reçoit la personne, l'ACP du chemin et l'en-tête `Titre-Id`. Il lit le titr
 à la date de Bruxelles, et délivre l'accès. L'état « échu » se **calcule** : aucun travail de nuit
 n'a besoin de passer pour qu'un mandat s'arrête.
 
+Sans `Titre-Id`, il ne délivre qu'un `AccesRegistre` ou un `AccesDepannage`, à l'administratrice
+seule, sur les routes que la [matrice des rôles](../conception/matrice-des-roles.md) lui ouvre. Toute
+autre personne reçoit la réponse d'une ACP inconnue. (Règle S6, accord de @gilmry le 2026-12-24)
+
 Une délégation exige aussi que le mandat qui la porte soit en cours.
 
 ### 3. Une seule table dit qui peut quoi

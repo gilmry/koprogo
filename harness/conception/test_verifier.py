@@ -130,7 +130,7 @@ class Conception(unittest.TestCase):
 
     def test_route_sans_exigence_commune(self):
         self.vu(
-            self.decoupage("- **Exigences** : FR-001\n", "- **Exigences** : FR-044\n"),
+            self.decoupage("- **Exigences** : FR-001, SEC-012\n", "- **Exigences** : FR-044\n"),
             "POST /acps ne sert aucune exigence de la story",
         )
 
@@ -149,7 +149,7 @@ class Conception(unittest.TestCase):
             "1.1 attend 4.1, d'un incrément suivant",
         )
 
-    def matrice(self, avant, apres):
+    def matrice(self, avant="", apres=""):
         texte = (RACINE / "docs/conception/matrice-des-roles.md").read_text(encoding="utf-8")
         self.assertIn(avant, texte, "le défaut à planter n'existe plus")
         return v.verifier_matrice(texte.replace(avant, apres, 1), self.api)
@@ -162,6 +162,23 @@ class Conception(unittest.TestCase):
 
     def test_matrice_route_inventee(self):
         self.vu(self.matrice("`GET /moi`", "`GET /toi`"), "GET /toi absente du contrat")
+
+    def en_tetes(self, route):
+        return self.api["paths"]["/api/v1" + route.split()[1]][route.split()[0].lower()][
+            "parameters"
+        ]
+
+    def test_titre_exige_de_l_administratrice(self):
+        for p in self.en_tetes("POST /acps/{acp}/titres"):
+            if "TitreId" in p.get("$ref", ""):
+                p["$ref"] = "#/components/parameters/TitreId"
+        self.vu(self.matrice(), "POST /acps/{acp}/titres : titre exigé, mais")
+
+    def test_titre_non_exige_d_un_syndic(self):
+        for p in self.en_tetes("POST /acps/{acp}/budgets"):
+            if "TitreId" in p.get("$ref", ""):
+                p["$ref"] = "#/components/parameters/TitreIdFacultatif"
+        self.vu(self.matrice(), "POST /acps/{acp}/budgets : titre facultatif, mais")
 
     def test_matrice_case_vide(self):
         self.vu(self.matrice("| soi | non |", "| soi |  |"), "case illisible")

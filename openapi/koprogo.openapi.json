@@ -807,7 +807,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
                 "$ref": "#/components/schemas/AcpDemande"
               },
@@ -817,11 +817,12 @@
                 "numero_entreprise": "0123.456.749",
                 "transcription_le": "2015-06-01",
                 "reception_provisoire_le": "2015-05-01",
-                "piece": "0193f0a1-7c00-7000-8000-000000000020"
+                "fichier": "(contenu)"
               }
             }
           }
-        }
+        },
+        "description": "L'ACP et sa première pièce naissent ensemble, ou pas du tout. Le fichier suit les mêmes contrôles que toute pièce."
       },
       "get": {
         "operationId": "get_acps",
@@ -1008,7 +1009,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "name": "au",
@@ -1326,7 +1327,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/CleIdempotence"
@@ -1451,7 +1452,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "name": "au",
@@ -1600,7 +1601,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/CleIdempotence"
@@ -1737,7 +1738,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/CleIdempotence"
@@ -2181,7 +2182,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/Apres"
@@ -2308,7 +2309,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/CleIdempotence"
@@ -2441,7 +2442,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/Apres"
@@ -2587,7 +2588,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/CleIdempotence"
@@ -2747,7 +2748,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/CleIdempotence"
@@ -2856,7 +2857,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "name": "au",
@@ -3002,7 +3003,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/CleIdempotence"
@@ -3155,7 +3156,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/CleIdempotence"
@@ -3433,7 +3434,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/Apres"
@@ -3954,7 +3955,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/Apres"
@@ -4073,7 +4074,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ]
       }
@@ -5659,7 +5660,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/Apres"
@@ -6044,7 +6045,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/Apres"
@@ -6446,7 +6447,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/Apres"
@@ -6856,7 +6857,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/Apres"
@@ -7528,7 +7529,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/Apres"
@@ -8070,7 +8071,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ]
       }
@@ -8485,7 +8486,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/CleIdempotence"
@@ -8599,7 +8600,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/Apres"
@@ -8701,7 +8702,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ]
       }
@@ -8799,7 +8800,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ]
       }
@@ -8894,7 +8895,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
             "$ref": "#/components/parameters/Apres"
@@ -9007,7 +9008,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ]
       }
@@ -9418,7 +9419,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
           {
-            "$ref": "#/components/parameters/TitreId"
+            "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ]
       }
@@ -9951,6 +9952,17 @@
         },
         "example": "0193f0a1-7c00-7000-8000-000000000003"
       },
+      "TitreIdFacultatif": {
+        "name": "Titre-Id",
+        "in": "header",
+        "required": false,
+        "description": "Le titre sous lequel on agit dans cette ACP. Vérifié à chaque appel. Absent : seule l'administratrice passe, pour ce qu'elle inscrit ou pendant un dépannage ouvert. Toute autre personne reçoit la même réponse 404 que pour une ACP inconnue.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "example": "0193f0a1-7c00-7000-8000-000000000003"
+      },
       "CleIdempotence": {
         "name": "Idempotency-Key",
         "in": "header",
@@ -10399,7 +10411,7 @@
           "numero_entreprise",
           "transcription_le",
           "reception_provisoire_le",
-          "piece"
+          "fichier"
         ],
         "properties": {
           "situation": {
@@ -10425,10 +10437,10 @@
             "example": "2015-05-01",
             "format": "date"
           },
-          "piece": {
+          "fichier": {
             "type": "string",
-            "format": "uuid",
-            "example": "0193f0a1-7c00-7000-8000-000000000020"
+            "format": "binary",
+            "description": "La preuve de transcription des statuts. Elle devient la première pièce de l'ACP, commune, de nature « statuts »."
           }
         }
       },

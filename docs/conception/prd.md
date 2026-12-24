@@ -120,7 +120,8 @@ quarts et au plafonnement des voix.
   - Étant donné les statuts transcrits, quand Sofia inscrit « Les Tilleuls » avec son
     numéro d'entreprise, alors l'ACP existe, sans syndic.
   - Quand un document sort du produit, alors il porte le nom légal et ce numéro.
-  - Sans preuve de transcription des statuts, l'inscription est refusée.
+  - Sans preuve de transcription des statuts, l'inscription est refusée. Le fichier est joint
+    à l'inscription et devient la première pièce de l'ACP.
 - **Tests** :
   - `@happy` : inscription complète avec sa pièce.
   - `@negative` : pièce absente, ou numéro d'entreprise invalide.
@@ -167,7 +168,8 @@ quarts et au plafonnement des voix.
 #### FR-004 : Inscrire et clore un titre
 - **En tant qu'**administratrice, **je veux** inscrire un titre sur pièce, **afin que**
   la personne agisse pour cette ACP, et pour elle seule.
-- **Règles** : M1, M4, M8, M10, M11, M14, M15, M16, M17, M18, M19, M20, T7, T8, S3, S4.
+- **Règles** : M1, M4, M8, M10, M11, M14, M15, M16, M17, M18, M19, M20, T7, T8, S3, S4,
+  S6.
   **Loi** : 3.89 §§ 1, 2, 3, 7, 8 et 9, 3.90 § 3, 3.91, 3.92 § 2. **Brief** : capacité 2.
 - **Critères** :
   - Étant donné un PV validé qui nomme Claire, quand le mandat est préparé, alors Sofia
@@ -189,7 +191,8 @@ quarts et au plafonnement des voix.
   - `@edge` : deux syndics titulaires à la même date ; trois ans jour pour jour ; un
     mandat judiciaire révoqué par l'assemblée est refusé ; un syndic nommé par le ROI
     cesse à la première assemblée ; ACP sans syndic alors que la BCE en nomme un.
-  - `@security` : l'administratrice ne s'inscrit aucun titre ; un syndic ne peut pas
+  - `@security` : sans titre, une personne non administratrice reçoit la même réponse que
+    pour une ACP inconnue ; l'administratrice ne s'inscrit aucun titre ; un syndic ne peut pas
     être inscrit au conseil ni comme commissaire de la même ACP.
 
 #### FR-005 : Accéder à une ACP
@@ -615,7 +618,7 @@ lots.
 #### FR-036 : Inscrire un contrat
 - **En tant que** syndic, **je veux** inscrire les contrats de l'ACP, **afin de**
   rattacher les factures et de montrer les liens d'intérêt.
-- **Règles** : C6, C12, G22, M3, M12, M13. **Loi** : 3.89 § 1 et § 5, 8° et 11° à 13°.
+- **Règles** : C6, C12, C18, G22, M3, M12, M13. **Loi** : 3.89 § 1 et § 5, 8° et 11° à 13°.
   **Brief** : capacité 5.
 - **Critères** :
   - Au-dessus du seuil voté, le contrat cite plusieurs devis et leur cahier des charges.
@@ -623,6 +626,7 @@ lots.
   - Chaque contrat régulier reçoit une évaluation, jointe à l'assemblée ordinaire.
   - Un contrat avec un proche du syndic cite la décision qui l'autorise.
   - Un contrat plus long que le mandat demande une décision expresse.
+  - Tout copropriétaire lit les contrats.
 - **Tests** :
   - `@happy` : contrat d'entretien d'un an.
   - `@negative` : contrat lié au syndic sans décision ; un seul devis au-dessus du seuil.
@@ -810,7 +814,8 @@ Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. 
 - **Contrôle** : la CI compare le contrat produit par le code à ce fichier.
 - **Version** : préfixe `/api/v1`. Une rupture demande une décision écrite.
 - **Titre** : l'en-tête `Titre-Id` dit sous quel titre on agit. Il est vérifié à
-  chaque appel.
+  chaque appel. Il est facultatif sur les seules routes ouvertes à l'administratrice dans la
+  [matrice des rôles](matrice-des-roles.md) : absent, elle seule passe.
 - **Refus** : 401 non connecté, 403 titre insuffisant, 404 pour un objet absent **ou
   d'une autre ACP**, 409 pour un état qui a changé, 422 pour une règle non respectée,
   avec son numéro et son article.
@@ -926,11 +931,11 @@ met à jour ni ne se supprime en SQL.
 | C2, C10 | FR-030 |
 | C3 | FR-033 |
 | C4, C5 | FR-031 |
-| C6, C12 | FR-036 |
+| C6, C12, C18 | FR-036 |
 | C7, C8, C13 | FR-043 |
 | C9, C16, C17 | FR-035 |
 | C14, C15 | FR-027 |
 | S1, S2, S5 | FR-007 |
-| S3, S4 | FR-004 |
+| S3, S4, S6 | FR-004 |
 
 Hors de la 0.1.0 : B10 (liquidation), G20 (décision écrite), K1 à K4 (briques).
