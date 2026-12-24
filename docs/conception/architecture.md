@@ -262,10 +262,17 @@ absent de ces tables n'est pas autorisé.
 | lien de notaire → dossier de vente | un jeton | sa possession, jusqu'à sa fin ou son retrait |
 | serveur → base, coffre, fichiers | actes, clés enveloppées, fichiers chiffrés | celui qui administre le serveur (S5) |
 
+### Segmentation
+
+Le serveur n'appelle que ses cinq voisins : deux bases, coffre, stockage, relais. L'entrée HTTPS n'atteint que le
+serveur. `migrate` et la commande d'administration ne sont joignables par aucune route. Les données et les clés se
+sauvegardent à deux endroits. Le détail, et le partage entre KoproGo et Sluis, sont dans
+[sécurité, § 4](securite.md#4-segmentation-des-flux).
+
 ### Le compte de l'ACP : les faits
 
 Le compte où payer figure sur chaque appel. Le changer change où va l'argent de tous. L'analyse de cette menace
-revient à l'architecte sécurité. Ce que l'architecture en dit :
+est dans [sécurité](securite.md) (SEC-019). Ce que l'architecture en dit :
 
 - **Qui** : le syndic en cours, par `POST /acps/{acp}/regles`. Ni un délégué, ni le comptable externe, ni
   l'administratrice.
@@ -288,32 +295,44 @@ paiement vers un autre compte que celui de la charge validée est refusé.
 **Frontières** : le navigateur, chaque ACP envers les autres, le serveur envers la base, le produit
 envers ceux qui l'exploitent.
 
-Toutes ces menaces sont plausibles : aucune n'est avérée, puisqu'il n'y a pas de code. Chaque
-exigence est citée par au moins un test `@security`.
+Le modèle de menaces, le défaut que chaque test doit voir et les sources sont dans [sécurité](securite.md). Cette
+table fait foi pour la liste. Aucune menace n'est avérée, puisqu'il n'y a pas de code. Chaque exigence est citée par
+au moins un test `@security`, qui échoue quand la protection manque.
 
 | Exigence | Menace (STRIDE) | Réponse | Vérifiée par |
 |---|---|---|---|
-| **SEC-001** | Lire une autre ACP en changeant un identifiant (I) | accès typé, politique de lignes, 404 | FR-005, chaque route |
-| **SEC-002** | Citer l'objet d'une autre ACP dans un corps (T, I) | clé étrangère composée | FR-005, FR-036 |
-| **SEC-003** | Agir avec un titre clos, échu ou insuffisant (E) | état calculé à chaque appel, table unique | FR-004, FR-006, FR-008 |
-| **SEC-004** | Prendre un compte par essais ou vol de mot de passe (S) | ralentissement, second facteur, code à usage unique | FR-003 |
-| **SEC-005** | Garder une session volée (S) | révocation immédiate, cookie strict | FR-003 |
-| **SEC-006** | Savoir si un courriel est inscrit (I) | même réponse, même durée | FR-002, FR-003 |
+| **SEC-001** | Lire une autre ACP en changeant un identifiant, ou avec le titre d'un autre (I) | accès typé, titre lié à la personne, politique de lignes, 404 | FR-005, chaque route |
+| **SEC-002** | Citer l'objet ou la personne d'une autre ACP dans un corps (T, I) | clé étrangère composée ; une personne n'est citée que si elle a ou a eu un titre ici | FR-005, FR-036 |
+| **SEC-003** | Agir avec un titre clos, échu, à confirmer ou insuffisant (E) | état calculé à chaque appel, table unique | FR-004, FR-006, FR-008 |
+| **SEC-004** | Prendre un compte par essais ou vol de mot de passe (S) | ralentissement, mots de passe connus refusés, second facteur, code à usage unique | FR-003 |
+| **SEC-005** | Garder une session volée (S) | révocation immédiate, cookie strict, douze heures au plus | FR-003 |
+| **SEC-006** | Savoir si une personne a un compte (I) | même réponse, même durée, sur toutes les routes | FR-002, FR-003, FR-006 |
 | **SEC-007** | Retoucher ou supprimer un acte en base (T, R) | déclencheur, puis chaîne signée | FR-011, FR-041 |
-| **SEC-008** | Couper la fin de la chaîne (T, R) | dernière empreinte imprimée sur les documents remis | FR-041 |
+| **SEC-008** | Couper la fin de la chaîne (T, R) | dernière empreinte imprimée sur les documents remis, et gardée hors de la base | FR-041 |
 | **SEC-009** | Valider un acte sans preuve (R) | une seule transaction | FR-041 |
 | **SEC-010** | Envoyer une majorité, une part ou une ACP depuis l'écran (T) | champ inconnu refusé, calcul au serveur | FR-020, FR-031 |
-| **SEC-011** | Détourner un paiement en changeant l'IBAN (T) | nouvelle validation, montrée au conseil | FR-032 |
-| **SEC-012** | Déposer un fichier piégé (T, E) | contenu vérifié, téléchargement seul | FR-040 |
-| **SEC-013** | Deviner ou faire suivre un lien de notaire (S, I) | 256 bits de hasard, empreinte gardée, fin, retrait, trace | FR-043 |
-| **SEC-014** | Abuser du rôle d'administratrice (E, I) | aucun titre pour soi, dépannage motivé et annoncé | FR-004, FR-007 |
-| **SEC-015** | Trouver un nom dans un journal ou une erreur (I) | identifiants seulement, contrôle automatique | FR-041, FR-045 |
-| **SEC-016** | Faire agir une personne connectée à son insu (T) | cookie `SameSite=Strict`, origine vérifiée | FR-003 |
-| **SEC-017** | Épuiser le serveur (D) | tailles et pages bornées, délais, débit limité | contrat, `mesure` |
-| **SEC-018** | Contourner le second facteur par une boîte de courriel volée (S, E) | un nouveau lien ne le lève pas, le remplacer exige de l'avoir passé | FR-003 |
+| **SEC-011** | Détourner un paiement en changeant l'IBAN d'un fournisseur (T) | nouvelle validation, montrée au conseil ; tout IBAN jamais payé est signalé | FR-032 |
+| **SEC-012** | Déposer un fichier piégé (T, E) | types admis lus dans le contenu, nom neutralisé, téléchargement seul | FR-040 |
+| **SEC-013** | Deviner, retrouver ou faire suivre un lien de notaire (S, I) | 256 bits de hasard, empreinte gardée, trente jours au plus, retrait, trace, jeton absent des journaux | FR-043 |
+| **SEC-014** | Abuser du rôle d'administratrice (E, I) | aucun titre pour soi, par aucun chemin ; un dépannage à la fois, motivé et annoncé | FR-004, FR-007, FR-013 |
+| **SEC-015** | Trouver un nom, un IBAN ou un jeton dans un journal ou une erreur (I) | identifiants seulement, contrôle automatique | FR-041, FR-045 |
+| **SEC-016** | Faire agir une personne connectée à son insu (T) | cookie `SameSite=Strict`, origine vérifiée, un seul moyen de s'identifier | FR-003 |
+| **SEC-017** | Épuiser le serveur (D) | tailles, listes et nombres bornés, délais, débit et volume limités | contrat, `mesure` |
+| **SEC-018** | Contourner le second facteur, ou agir avec une session volée (S, E) | un nouveau lien ne le lève pas, le remplacer exige de l'avoir passé, un geste sensible exige un code récent | FR-003 |
+| **SEC-019** | Détourner les appels en changeant le compte de l'ACP (T) | pièce de la banque, second facteur récent, jamais dans le passé, annonce à tous, compte neuf signalé sur l'appel | FR-014, FR-033, FR-046 |
+| **SEC-020** | Prendre l'identité d'une personne par ses coordonnées (S) | courriel confirmé depuis la nouvelle adresse, ancienne prévenue, fiche existante jamais modifiée par un titre préparé | FR-002, FR-045 |
+| **SEC-021** | Rejouer la demande d'un autre pour lire sa réponse (I, T) | clé liée à la personne, au titre et au contenu ; accès vérifié avant | FR-005, contrat |
+| **SEC-022** | Faire exécuter un texte : base, écran, document, tableur, courriel (T, E) | paramètres liés, texte échappé, politique de contenu, cellules neutralisées | FR-020, FR-035, FR-046 |
+| **SEC-023** | Falsifier un vote, ou lire celui d'un voisin (T, I) | bulletins relus avant le PV, fermés ensuite à tous, correction tracée, empreinte sur le PV imprimé | FR-023, FR-024 |
+| **SEC-024** | Faire revenir par une sauvegarde ce qui était effacé ou révoqué (I, E) | effacements rejoués, sessions et liens annulés, clés gardées à part et moins longtemps | FR-045, A.8.13 |
+| **SEC-025** | Obtenir un secret ou une clé, ou signer à la place du produit (I, S) | un secret par usage, aucun par défaut, clés non exportables | FR-041, squelette |
+| **SEC-026** | Entrer par une dépendance ou une image modifiée (T, E) | versions figées, composants listés, empreinte, faille grave bloquante | `plancher` |
+| **SEC-027** | Taire ou noyer l'annonce d'un geste grave (R) | annonce écrite avec l'acte, geste sensible nommé en premier | FR-046 |
+| **SEC-028** | Ouvrir un flux non prévu, entrant ou sortant (I, E) | cinq voisins, aucune adresse suivie, mesures fermées à l'entrée | `integration`, Sluis |
 
 **Risques acceptés, à dire aux ACP** : celui qui administre le serveur peut lire ce qu'il affiche (S5).
-Une fausse pièce bien imitée peut tromper l'administratrice.
+Une fausse pièce bien imitée peut tromper la personne qui la lit. Un code à six chiffres peut être relayé par une fausse
+page. La liste complète est dans [sécurité, § 8](securite.md#8-risques-qui-restent-à-dire-aux-acp).
 
 ## 11. Tests
 
