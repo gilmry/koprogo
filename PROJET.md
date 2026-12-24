@@ -66,7 +66,7 @@ kit-origine: —
 | [Parcours](docs/conception/parcours.json) | douze, joués par le gate `conception` |
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Sept lectures à relire par le PO |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Neuf lectures à relire par le PO |
 | [Epics et stories](docs/conception/stories/README.md) | 70 stories, à reprendre après la validation. Une de plus attendue, pour FR-050 |
 | [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-24, après un premier FAIL. Corrections en cours |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
@@ -85,7 +85,7 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 
 ### 🔴 En attente
 
-- **Point** : sept lectures ouvertes par délégation du PO.
+- **Point** : neuf lectures ouvertes par délégation du PO.
   - **Question** : les garder ?
     La [liste](docs/conception/matrice-des-roles.md#lectures-à-relire-par-le-po) dit ce que
     change un non.

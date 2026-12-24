@@ -2,7 +2,7 @@
 
 - **Statut** : validée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
   trois droits validés par le PO et les choix faits par délégation. Chaque changement est tracé
-  [en fin de page](#mise-à-jour-du-2026-12-24). Sept lectures décidées par délégation du PO sont
+  [en fin de page](#mise-à-jour-du-2026-12-24). Neuf lectures décidées par délégation du PO sont
   [à relire par le PO](#lectures-à-relire-par-le-po).
 - **Source** : [modèle de domaine](../domaine/modele-de-domaine.md) (règles T, M, G, S),
   [PRD](prd.md), et la table courte de l'[architecture](architecture.md#qui-peut-quoi), qu'elle
@@ -89,7 +89,15 @@ Une personne peut avoir plusieurs titres. Elle agit sous un seul à la fois (T3)
 Lire les lots : un copropriétaire voit les lots et leurs quotités. Pour les noms des autres, il demande
 la liste des participants, et sa demande est inscrite (FR-015). L'administratrice y lit la vente à
 confirmer. Avec cette vente, elle confirme l'acte et le nouveau titulaire (C8). Elle seule y lit l'adresse et le
-courriel des acquéreurs à inscrire, jusqu'à sa confirmation, quatre-vingt-dix jours au plus (S1).
+courriel des acquéreurs à inscrire, jusqu'à sa confirmation ou au remplacement du constat, quatre-vingt-dix jours au
+plus (S1). Le syndic et elle, et personne d'autre, y lisent :
+
+- `constat`, l'identifiant du dernier constat. Elle le renvoie pour confirmer ;
+- `procuration_a_verifier` : la procuration déclarée ne correspond pas à celles inscrites. Elle ne voit ni l'assemblée, ni
+  la procuration. Elle demande au syndic, et peut confirmer (C13).
+
+Inscrire les titulaires d'un lot : après une vente, elle confirme le dernier constat, celui qu'elle a lu. Remplacé entre
+temps, rien n'est confirmé (C8).
 
 Inscrire les règles propres : le syndic y inscrit aussi les deux comptes de l'ACP. Un nouveau compte sert sept
 jours après son inscription, le premier tout de suite. Tous sont prévenus aussitôt (C1).
@@ -170,7 +178,8 @@ Inscrire la situation de départ : le syndic, même échu (M2).
   comme en usufruit, chacun lit les appels, les paiements et l'écart de clôture de ce lot, même au nom d'un autre
   (C5, C19). Rien d'autre de l'autre personne : ni ses autres lots, ni ses coordonnées, ni son compte bancaire.
 - **Après une vente**, vendeur et acheteur ne lisent rien l'un de l'autre, même pour un appel passé de l'un à l'autre
-  (C8). Chacun lit l'appel qui est à son nom.
+  (C8). Chacun lit l'appel qui est à son nom. Tous deux lisent les mêmes dates et les mêmes procurations, celles que le
+  calcul a retenues, chacun dans son décompte (C13). Aucun montant de l'autre.
 - **Annuler une charge** : le comptable externe et le délégué annulent le brouillon qu'ils ont eux-mêmes encodé
   (A2). Une charge validée demande en plus une décision de l'assemblée, comme pour valider (T4 bis).
 - **Constater un paiement** : vaut aussi pour une dette inscrite à la reprise, avec les mêmes droits. Aucune charge
@@ -206,8 +215,8 @@ Inscrire la situation de départ : le syndic, même échu (M2).
 
 - **Pièces en lecture** : le copropriétaire lit les pièces communes ; le comptable externe, celles des
   comptes (T9). L'administratrice lit celles qu'elle a déposées, et la seule pièce à confirmer : le PV signé
-  qui nomme la personne, ou l'acte de vente. Une fois la confirmation donnée, elle ne la lit plus. Elle ne lit
-  jamais le document d'une délégation (S1).
+  qui nomme la personne, ou l'acte de vente. Une fois la confirmation donnée, elle ne la lit plus. La pièce d'un
+  constat remplacé se ferme dès le remplacement. Elle ne lit jamais le document d'une délégation (S1).
 - **Pièces en dépôt** : un copropriétaire dépose son accord au courriel (G2) et sa requête signée (G3) ; le
   conseil et le commissaire, leur rapport ; le comptable externe, une facture ; l'administratrice, ce qui
   fonde un titre, un acte de base ou une détention, un jugement (A7), les preuves du syndic (M20). La personne
@@ -215,7 +224,10 @@ Inscrire la situation de départ : le syndic, même échu (M2).
 - **Annonces à poster** : le syndic et le conseil voient les noms des personnes sans courriel, sans adresse (S4).
   Pour les autres, cette liste n'est pas montrée.
 - **Lire une vente** : le nom des acquéreurs, jamais leur adresse ni leur courriel, pas même pour le syndic qui les a
-  envoyés (S1). Il en va de même des personnes citées dans les points d'une requête.
+  envoyés (S1). Il en va de même des personnes citées dans les points d'une requête. Les constats remplacés
+  (`constats_remplaces`) ne se lisent que par le syndic : tout autre lecteur du dossier ne voit que le dernier (C8).
+- **Constater le transfert** : le syndic. Avant la confirmation, un nouveau constat remplace le précédent. Après, il est
+  refusé (C8). La réponse lui dit, assemblée par assemblée, quelle procuration est à vérifier (C13).
 - **Passation** : le syndic sortant remet. Sans successeur, le président de la dernière assemblée
   reçoit et lit (M6).
 
@@ -302,11 +314,15 @@ Décidé par @gilmry le 2026-12-24.
 | Tout copropriétaire lit le roulement permanent et les frais extraordinaires | délégation du PO, C8, C19, **à relire** |
 | Chaque titulaire d'un lot lit les appels, les paiements et l'écart de ce lot | délégation du PO, C5, C19, **à relire** |
 | L'administratrice seule lit l'adresse et le courriel d'un acquéreur à inscrire | délégation du PO, S1 |
+| Vendeur et acheteur lisent les dates et les procurations retenues pour leur calcul | délégation du PO, C13, **à relire** |
+| Le syndic et l'administratrice lisent qu'une procuration est à vérifier | délégation du PO, C13, **à relire** |
+| Le syndic remplace un constat avant la confirmation, et relit seul les anciens | délégation du PO, C8 |
+| L'administratrice confirme un constat désigné, et ne lit plus la pièce d'un constat remplacé | délégation du PO, C8, S1 |
 | Déclaration à la BCE, assurance et agréation sur une seule route, renommée | conséquence de M12, M19, M20 |
 
 ### Lectures à relire par le PO
 
-Il y en a sept. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
+Il y en a neuf. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
 
 | Lecture | Pourquoi | Si le PO dit non |
 |---|---|---|
@@ -317,3 +333,5 @@ Il y en a sept. Elles sont décidées par délégation du PO. Le PO ne les a pas
 | Noms à prévenir sur papier, pour le conseil | un syndic peut oublier de poster | le syndic reste seul à le savoir |
 | Roulement permanent et frais extraordinaires de l'ACP, pour tout copropriétaire | des totaux, sans lot ni personne : ils expliquent le roulement rendu à la vente et l'écart de clôture | il lit ces montants sans leur origine ; le contrat les réserve au syndic, au contrôle et aux comptes |
 | Appels, paiements et écart d'un lot, pour chacun de ses titulaires | chacun peut devoir la somme ; sans eux, le solde du lot ne se recalcule pas. À confirmer par le juriste | seul le titulaire à qui l'appel s'adresse les lit ; les autres les demandent au syndic, et C5, C19 et le contrat changent |
+| Dates et procurations retenues à une vente, pour le vendeur et l'acheteur | elles fondent leur calcul ; sans elles, aucun des deux ne le refait. Aucun montant de l'autre | le décompte ne montre que le résultat ; chacun demande les dates au syndic ; C13, FR-043 et le contrat changent |
+| Procuration à vérifier, pour le syndic (l'assemblée) et l'administratrice (oui ou non) | une déclaration différente des procurations inscrites se voit avant la confirmation | l'administratrice confirme sans le savoir, et le syndic seul est averti ; ou personne, et la comparaison disparaît |
