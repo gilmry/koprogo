@@ -91,7 +91,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "mot_de_passe"
                 }
               }
             }
@@ -164,16 +165,16 @@
             }
           },
           "401": {
-            "description": "Connectez-vous pour continuer.",
+            "description": "Connexion refusée. Le message est le même, et la réponse prend le même temps, que le courriel soit inconnu, le mot de passe faux ou le code absent ou faux.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
                 "example": {
-                  "code": "non_connecte",
-                  "message": "Connectez-vous pour continuer.",
-                  "action": "Se connecter."
+                  "code": "connexion_refusee",
+                  "message": "La connexion n'a pas abouti.",
+                  "action": "Vérifiez le courriel, le mot de passe et, si vous en avez un, le code."
                 }
               }
             }
@@ -188,7 +189,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "courriel"
                 }
               }
             }
@@ -344,7 +346,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "code"
                 }
               }
             }
@@ -541,6 +544,7 @@
                   "consultations": [
                     {
                       "par": "0193f0a1-7c00-7000-8000-000000000032",
+                      "nom": "Paul Exemple",
                       "le": "2027-03-12T18:05:00+01:00",
                       "objet": "liste_des_participants"
                     }
@@ -618,7 +622,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "courriel"
                 }
               }
             }
@@ -755,7 +760,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -763,8 +768,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule l'administratrice peut faire cette inscription.",
+                  "action": "Demandez-lui de l'inscrire.",
+                  "regle": "S6"
                 }
               }
             }
@@ -828,6 +834,7 @@
           "Titres et accès"
         ],
         "summary": "Lister les ACP où j'ai un titre",
+        "description": "L'administratrice, sans titre, y lit les ACP du registre et ce qu'elle doit confirmer dans chacune.",
         "x-exigences": [
           "FR-001",
           "FR-005"
@@ -864,7 +871,8 @@
                       "corrections_posterieures": false,
                       "lu_au": "2027-03-12",
                       "nom_syndic": "Bruno Exemple",
-                      "exercice": 2027
+                      "exercice": 2027,
+                      "mandat_fin": "2028-03-31"
                     }
                   ],
                   "suivant": "curseur-opaque"
@@ -888,7 +896,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -896,8 +904,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Aucun de vos titres n'est en cours.",
+                  "action": "Demandez au syndic de votre ACP ce qu'il en est.",
+                  "regle": "T1"
                 }
               }
             }
@@ -955,7 +964,34 @@
                   "corrections_posterieures": false,
                   "lu_au": "2027-03-12",
                   "nom_syndic": "Bruno Exemple",
-                  "exercice": 2027
+                  "exercice": 2027,
+                  "mandat_fin": "2028-03-31",
+                  "droits": [
+                    "get_acps_acp",
+                    "get_acps_acp_titres",
+                    "get_acps_acp_depannages",
+                    "get_acps_acp_actes_de_base",
+                    "get_acps_acp_lots",
+                    "get_acps_acp_regles",
+                    "post_acps_acp_participants_demandes",
+                    "get_acps_acp_assemblees",
+                    "get_acps_acp_assemblees_assemblee",
+                    "post_acps_acp_propositions",
+                    "post_acps_acp_requetes",
+                    "put_acps_acp_accord_courriel",
+                    "get_acps_acp_decisions",
+                    "get_acps_acp_litiges",
+                    "get_acps_acp_contrats",
+                    "get_acps_acp_charges",
+                    "get_acps_acp_appels",
+                    "get_acps_acp_ma_part",
+                    "get_acps_acp_exercices_exercice",
+                    "post_acps_acp_pieces",
+                    "get_acps_acp_pieces",
+                    "get_acps_acp_pieces_piece",
+                    "get_acps_acp_preuve",
+                    "get_acps_acp_annonces"
+                  ]
                 }
               }
             }
@@ -976,7 +1012,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -984,8 +1020,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Aucun de vos titres dans cette ACP n'est en cours.",
+                  "action": "Demandez au syndic ce qu'il en est.",
+                  "regle": "T1"
                 }
               }
             }
@@ -1076,7 +1113,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1084,8 +1121,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule l'administratrice peut faire cette inscription.",
+                  "action": "Demandez-lui de l'inscrire.",
+                  "regle": "S6"
                 }
               }
             }
@@ -1115,7 +1153,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "nom"
                 }
               }
             }
@@ -1185,7 +1224,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1193,8 +1232,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule l'administratrice cherche une personne inscrite.",
+                  "action": "Citez la personne par son nom dans votre acte.",
+                  "regle": "S1"
                 }
               }
             }
@@ -1262,7 +1302,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1270,8 +1310,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule l'administratrice inscrit un titre.",
+                  "action": "Préparez la délégation ou le PV, elle le confirmera.",
+                  "regle": "T10"
                 }
               }
             }
@@ -1421,7 +1462,8 @@
                         "assurance",
                         "bce",
                         "agreation"
-                      ]
+                      ],
+                      "prepare_le": "2027-03-20T10:00:00+01:00"
                     }
                   ],
                   "suivant": "curseur-opaque"
@@ -1445,7 +1487,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1453,8 +1495,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Aucun de vos titres dans cette ACP n'est en cours.",
+                  "action": "Demandez au syndic ce qu'il en est.",
+                  "regle": "T1"
                 }
               }
             }
@@ -1552,7 +1595,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1560,8 +1603,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Le syndic ne retire que ses propres délégations.",
+                  "action": "Demandez à l'administratrice, avec la pièce.",
+                  "regle": "T5"
                 }
               }
             }
@@ -1712,7 +1756,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1720,8 +1764,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seuls le syndic et l'administratrice ajoutent une preuve du syndic.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "M20"
                 }
               }
             }
@@ -1766,7 +1811,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "assurance.jusqu_au"
                 }
               }
             }
@@ -1858,7 +1904,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1866,8 +1912,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Une délégation ne se redélègue pas.",
+                  "action": "Demandez au syndic de préparer la délégation.",
+                  "regle": "T5"
                 }
               }
             }
@@ -2011,7 +2058,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2019,8 +2066,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule l'administratrice ouvre un dépannage.",
+                  "action": "Demandez-lui, en disant le motif.",
+                  "regle": "S2"
                 }
               }
             }
@@ -2035,7 +2083,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "duree_minutes"
                 }
               }
             }
@@ -2105,7 +2154,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2113,8 +2162,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule l'administratrice ferme un dépannage.",
+                  "action": "Attendez la fin prévue, ou demandez-lui de le fermer.",
+                  "regle": "S2"
                 }
               }
             }
@@ -2201,7 +2251,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2209,8 +2259,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Aucun de vos titres dans cette ACP n'est en cours.",
+                  "action": "Demandez au syndic ce qu'il en est.",
+                  "regle": "T1"
                 }
               }
             }
@@ -2296,7 +2347,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2304,8 +2355,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule l'administratrice peut faire cette inscription.",
+                  "action": "Demandez-lui de l'inscrire.",
+                  "regle": "S6"
                 }
               }
             }
@@ -2531,7 +2583,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2539,8 +2591,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre délégation ne permet pas de lire les comptes.",
+                  "action": "Demandez au syndic d'élargir la délégation.",
+                  "regle": "T5"
                 }
               }
             }
@@ -2674,7 +2727,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2682,8 +2735,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule l'administratrice peut faire cette inscription.",
+                  "action": "Demandez-lui de l'inscrire.",
+                  "regle": "S6"
                 }
               }
             }
@@ -2728,7 +2782,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "total"
                 }
               }
             }
@@ -2829,9 +2884,11 @@
           "Statuts et lots"
         ],
         "summary": "Figer un acte de base",
+        "description": "Si l'acte modificatif cite une décision antérieure, tous les copropriétaires sont prévenus dans la même transaction (A8).",
         "x-exigences": [
           "FR-011",
-          "FR-012"
+          "FR-012",
+          "FR-046"
         ],
         "responses": {
           "200": {
@@ -2865,7 +2922,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2873,8 +2930,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule l'administratrice fige un acte de base.",
+                  "action": "Demandez-lui de le figer.",
+                  "regle": "S6"
                 }
               }
             }
@@ -3060,7 +3118,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3068,8 +3126,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre délégation ne permet pas de lire les comptes.",
+                  "action": "Demandez au syndic d'élargir la délégation.",
+                  "regle": "T5"
                 }
               }
             }
@@ -3165,7 +3224,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3173,8 +3232,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule l'administratrice peut faire cette inscription.",
+                  "action": "Demandez-lui de l'inscrire.",
+                  "regle": "S6"
                 }
               }
             }
@@ -3322,7 +3382,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3330,8 +3390,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule l'administratrice peut faire cette inscription.",
+                  "action": "Demandez-lui de l'inscrire.",
+                  "regle": "S6"
                 }
               }
             }
@@ -3376,7 +3437,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "effet"
                 }
               }
             }
@@ -3434,8 +3496,10 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire le ROI et les clés de répartition",
+        "description": "On y inscrit aussi les deux comptes bancaires de l'ACP. Si « seuil_piece » cite une décision antérieure, ou si un compte change, tous les copropriétaires sont prévenus dans la même transaction (A8, C1).",
         "x-exigences": [
-          "FR-014"
+          "FR-014",
+          "FR-046"
         ],
         "responses": {
           "201": {
@@ -3468,7 +3532,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3476,8 +3540,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul le syndic tient à jour les règles propres à l'ACP.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "B8",
+                  "article": "3.93 § 3"
                 }
               }
             }
@@ -3599,7 +3665,12 @@
                     "valeur": "25 %",
                     "texte": "La seconde assemblée exige 25 % de présence."
                   }
-                ]
+                ],
+                "comptes": {
+                  "roulement_iban": "BE71096123456769",
+                  "reserve_iban": "BE62510007547061",
+                  "piece": "0193f0a1-7c00-7000-8000-000000000097"
+                }
               }
             }
           }
@@ -3676,7 +3747,12 @@
                           "valeur": "25 %",
                           "texte": "La seconde assemblée exige 25 % de présence."
                         }
-                      ]
+                      ],
+                      "comptes": {
+                        "roulement_iban": "BE71096123456769",
+                        "reserve_iban": "BE62510007547061",
+                        "piece": "0193f0a1-7c00-7000-8000-000000000097"
+                      }
                     }
                   ],
                   "suivant": "curseur-opaque"
@@ -3700,7 +3776,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3708,8 +3784,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "L'administratrice ne lit que ce qu'elle inscrit.",
+                  "action": "Demandez ce document au syndic.",
+                  "regle": "S1"
                 }
               }
             }
@@ -3812,7 +3889,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3820,8 +3897,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Cette liste se donne aux copropriétaires, et au notaire pour une vente.",
+                  "action": "Demandez-la sous votre titre de copropriétaire, si vous en avez un.",
+                  "regle": "B9",
+                  "article": "3.89 § 5, 14°"
                 }
               }
             }
@@ -3964,7 +4043,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3972,8 +4051,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul le syndic inscrit la situation de départ.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "M2"
                 }
               }
             }
@@ -4150,7 +4230,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4158,8 +4238,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Il y a un syndic en titre : c'est lui qui convoque.",
+                  "action": "Proposez un point, ou déposez une requête signée.",
+                  "regle": "M7",
+                  "article": "3.87 § 2"
                 }
               }
             }
@@ -4321,9 +4403,7 @@
                           "identifiant": "0193f0a1-7c00-7000-8000-000000000070",
                           "rang": 5,
                           "intitule": "Évaluation des contrats réguliers",
-                          "nature": "autre",
-                          "majorite": "absolue",
-                          "article": "3.87 § 8"
+                          "nature": "information"
                         },
                         {
                           "identifiant": "0193f0a1-7c00-7000-8000-000000000011",
@@ -4347,7 +4427,14 @@
                             "exclus": [],
                             "resultat": "adopte",
                             "decision": "0193f0a1-7c00-7000-8000-000000000008",
-                            "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour."
+                            "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour.",
+                            "nommes": [
+                              {
+                                "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                                "nom": "Omar Exemple",
+                                "choix": "contre"
+                              }
+                            ]
                           }
                         },
                         {
@@ -4375,7 +4462,8 @@
                         "quotites_presentes": 660,
                         "quotites_total": 1000,
                         "atteint": true,
-                        "par": "double_moitie"
+                        "par": "double_moitie",
+                        "explication": "Quatre copropriétaires sur six sont là, avec 660 quotités sur 1 000. La moitié des deux est atteinte."
                       },
                       "presences": [
                         {
@@ -4426,6 +4514,19 @@
                         "a_poster": [
                           "0193f0a1-7c00-7000-8000-000000000033"
                         ]
+                      },
+                      "president": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                        "nom": "Nadia Exemple"
+                      },
+                      "secretaire": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      "convocation": {
+                        "envoyee_le": "2027-02-20T09:00:00+01:00",
+                        "piece": "0193f0a1-7c00-7000-8000-000000000022",
+                        "affiche": "0193f0a1-7c00-7000-8000-000000000023"
                       }
                     }
                   ],
@@ -4485,7 +4586,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4493,8 +4594,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Le comptable externe lit les décisions, pas les assemblées.",
+                  "action": "Lisez le registre des décisions.",
+                  "regle": "T9"
                 }
               }
             }
@@ -4611,9 +4713,7 @@
                       "identifiant": "0193f0a1-7c00-7000-8000-000000000070",
                       "rang": 5,
                       "intitule": "Évaluation des contrats réguliers",
-                      "nature": "autre",
-                      "majorite": "absolue",
-                      "article": "3.87 § 8"
+                      "nature": "information"
                     },
                     {
                       "identifiant": "0193f0a1-7c00-7000-8000-000000000011",
@@ -4637,7 +4737,14 @@
                         "exclus": [],
                         "resultat": "adopte",
                         "decision": "0193f0a1-7c00-7000-8000-000000000008",
-                        "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour."
+                        "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour.",
+                        "nommes": [
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                            "nom": "Omar Exemple",
+                            "choix": "contre"
+                          }
+                        ]
                       }
                     },
                     {
@@ -4665,7 +4772,8 @@
                     "quotites_presentes": 660,
                     "quotites_total": 1000,
                     "atteint": true,
-                    "par": "double_moitie"
+                    "par": "double_moitie",
+                    "explication": "Quatre copropriétaires sur six sont là, avec 660 quotités sur 1 000. La moitié des deux est atteinte."
                   },
                   "presences": [
                     {
@@ -4716,6 +4824,19 @@
                     "a_poster": [
                       "0193f0a1-7c00-7000-8000-000000000033"
                     ]
+                  },
+                  "president": {
+                    "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                    "nom": "Nadia Exemple"
+                  },
+                  "secretaire": {
+                    "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                    "nom": "Bruno Exemple"
+                  },
+                  "convocation": {
+                    "envoyee_le": "2027-02-20T09:00:00+01:00",
+                    "piece": "0193f0a1-7c00-7000-8000-000000000022",
+                    "affiche": "0193f0a1-7c00-7000-8000-000000000023"
                   }
                 }
               }
@@ -4737,7 +4858,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4745,8 +4866,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Le comptable externe lit les décisions, pas les assemblées.",
+                  "action": "Lisez le registre des décisions.",
+                  "regle": "T9"
                 }
               }
             }
@@ -4843,7 +4965,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4851,8 +4973,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Un copropriétaire n'ajoute pas un point lui-même quand il y a un syndic.",
+                  "action": "Proposez ce point : le syndic l'inscrira.",
+                  "regle": "G23",
+                  "article": "3.87 § 3"
                 }
               }
             }
@@ -4999,7 +5123,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5007,8 +5131,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seuls un copropriétaire ou le conseil proposent un point.",
+                  "action": "Agissez sous votre titre de copropriétaire, si vous en avez un.",
+                  "regle": "G23",
+                  "article": "3.87 § 3"
                 }
               }
             }
@@ -5053,7 +5179,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "intitule"
                 }
               }
             }
@@ -5154,7 +5281,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5162,8 +5289,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul un copropriétaire signataire dépose la requête.",
+                  "action": "Demandez à un signataire de la déposer.",
+                  "regle": "G3",
+                  "article": "3.87 § 2"
                 }
               }
             }
@@ -5306,7 +5435,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5314,8 +5443,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Chaque copropriétaire donne son propre accord.",
+                  "action": "Agissez sous votre titre de copropriétaire.",
+                  "regle": "G2",
+                  "article": "3.87 § 3"
                 }
               }
             }
@@ -5360,7 +5491,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "accepte"
                 }
               }
             }
@@ -5407,13 +5539,15 @@
           "Assemblée"
         ],
         "summary": "Convoquer",
+        "description": "Avec « apercu » : lire la convocation telle qu'elle partira, sans rien envoyer. Après l'envoi, l'assemblée garde sa convocation.",
         "x-exigences": [
           "FR-008",
-          "FR-021"
+          "FR-021",
+          "FR-046"
         ],
         "responses": {
-          "201": {
-            "description": "Réussi",
+          "200": {
+            "description": "Aperçu : rien n'est parti.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5427,7 +5561,80 @@
                   "documents": [
                     "0193f0a1-7c00-7000-8000-000000000022"
                   ],
-                  "affiche": "0193f0a1-7c00-7000-8000-000000000023"
+                  "affiche": "0193f0a1-7c00-7000-8000-000000000023",
+                  "destinataires": [
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                      "canal": "courriel"
+                    },
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                      "canal": "courriel"
+                    },
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                      "canal": "courriel"
+                    },
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                      "canal": "recommande"
+                    },
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                      "canal": "courriel"
+                    },
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000047",
+                      "canal": "courriel"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Convocation envoyée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Convocation"
+                },
+                "example": {
+                  "envoyees_par_courriel": 5,
+                  "a_recommander": [
+                    "0193f0a1-7c00-7000-8000-000000000033"
+                  ],
+                  "documents": [
+                    "0193f0a1-7c00-7000-8000-000000000022"
+                  ],
+                  "affiche": "0193f0a1-7c00-7000-8000-000000000023",
+                  "destinataires": [
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                      "canal": "courriel"
+                    },
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                      "canal": "courriel"
+                    },
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                      "canal": "courriel"
+                    },
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                      "canal": "recommande"
+                    },
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                      "canal": "courriel"
+                    },
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000047",
+                      "canal": "courriel"
+                    }
+                  ],
+                  "envoyee_le": "2027-02-20T09:00:00+01:00"
                 }
               }
             }
@@ -5448,7 +5655,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5456,8 +5663,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Il y a un syndic en titre : c'est lui qui convoque.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "M7",
+                  "article": "3.87 § 2"
                 }
               }
             }
@@ -5493,7 +5702,7 @@
             }
           },
           "422": {
-            "description": "La convocation part quatorze jours avant.",
+            "description": "La convocation partirait quatorze jours avant l'assemblée. Il en faut quinze.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5501,7 +5710,7 @@
                 },
                 "example": {
                   "code": "regle_non_respectee",
-                  "message": "La convocation part quatorze jours avant.",
+                  "message": "La convocation partirait quatorze jours avant l'assemblée. Il en faut quinze.",
                   "action": "Reportez l'assemblée, ou motivez l'urgence.",
                   "regle": "G1",
                   "article": "3.87 § 3"
@@ -5578,7 +5787,8 @@
                   "quotites_presentes": 660,
                   "quotites_total": 1000,
                   "atteint": true,
-                  "par": "double_moitie"
+                  "par": "double_moitie",
+                  "explication": "Quatre copropriétaires sur six sont là, avec 660 quotités sur 1 000. La moitié des deux est atteinte."
                 }
               }
             }
@@ -5599,7 +5809,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5607,8 +5817,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule la personne qui a convoqué tient cette séance.",
+                  "action": "Demandez-lui de le noter.",
+                  "regle": "M21",
+                  "article": "3.87 § 5"
                 }
               }
             }
@@ -5754,7 +5966,8 @@
                     "quotites_presentes": 850,
                     "quotites_total": 1000,
                     "atteint": true,
-                    "par": "double_moitie"
+                    "par": "double_moitie",
+                    "explication": "Cinq copropriétaires sur six sont là, avec 850 quotités sur 1 000. Le quorum constaté à l'ouverture ne change pas."
                   },
                   "votes_annules": []
                 }
@@ -5777,7 +5990,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5785,8 +5998,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule la personne qui a convoqué tient cette séance.",
+                  "action": "Demandez-lui de le noter.",
+                  "regle": "M21",
+                  "article": "3.87 § 5"
                 }
               }
             }
@@ -5831,7 +6046,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "motif"
                 }
               }
             }
@@ -5889,6 +6105,7 @@
           "Assemblée"
         ],
         "summary": "Inscrire les votes et lire le résultat",
+        "description": "Un point d'information ne se vote pas : le vote est refusé (G4).",
         "x-exigences": [
           "FR-008",
           "FR-023"
@@ -5912,7 +6129,25 @@
                   "exclus": [],
                   "resultat": "adopte",
                   "decision": "0193f0a1-7c00-7000-8000-000000000008",
-                  "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour."
+                  "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour.",
+                  "bulletins": [
+                    {
+                      "coproprietaire": "0193f0a1-7c00-7000-8000-000000000031",
+                      "choix": "pour"
+                    },
+                    {
+                      "coproprietaire": "0193f0a1-7c00-7000-8000-000000000002",
+                      "choix": "pour"
+                    },
+                    {
+                      "coproprietaire": "0193f0a1-7c00-7000-8000-000000000032",
+                      "choix": "pour"
+                    },
+                    {
+                      "coproprietaire": "0193f0a1-7c00-7000-8000-000000000033",
+                      "choix": "contre"
+                    }
+                  ]
                 }
               }
             }
@@ -5933,7 +6168,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5941,8 +6176,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule la personne qui a convoqué tient cette séance.",
+                  "action": "Demandez-lui de le noter.",
+                  "regle": "M21",
+                  "article": "3.87 § 5"
                 }
               }
             }
@@ -6110,7 +6347,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6118,8 +6355,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule la personne qui a convoqué tient cette séance.",
+                  "action": "Demandez-lui de le noter.",
+                  "regle": "M21",
+                  "article": "3.87 § 5"
                 }
               }
             }
@@ -6194,7 +6433,8 @@
         "summary": "Déposer le PV signé et le transmettre",
         "x-exigences": [
           "FR-008",
-          "FR-024"
+          "FR-024",
+          "FR-046"
         ],
         "responses": {
           "200": {
@@ -6236,7 +6476,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6244,8 +6484,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seule la personne qui a convoqué dépose le PV de cette séance.",
+                  "action": "Remettez-lui le PV signé.",
+                  "regle": "M21",
+                  "article": "3.87 § 10"
                 }
               }
             }
@@ -6410,7 +6652,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6418,8 +6660,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre délégation ne permet pas de lire les décisions.",
+                  "action": "Demandez au syndic d'élargir la délégation.",
+                  "regle": "T5"
                 }
               }
             }
@@ -6506,7 +6749,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6514,8 +6757,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seuls le syndic et l'administratrice inscrivent un jugement.",
+                  "action": "Remettez-leur le jugement.",
+                  "regle": "A7"
                 }
               }
             }
@@ -6560,7 +6804,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "le"
                 }
               }
             }
@@ -6645,7 +6890,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6653,8 +6898,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul le syndic inscrit une action en justice.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "C15",
+                  "article": "3.92 § 1er"
                 }
               }
             }
@@ -6699,7 +6946,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "montant_centimes"
                 }
               }
             }
@@ -6801,7 +7049,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6809,8 +7057,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Le comptable externe ne lit que les pièces des comptes.",
+                  "action": "Demandez au syndic ce qu'il vous faut.",
+                  "regle": "T9"
                 }
               }
             }
@@ -6862,7 +7111,8 @@
         ],
         "summary": "Proposer un budget",
         "x-exigences": [
-          "FR-030"
+          "FR-030",
+          "FR-046"
         ],
         "responses": {
           "201": {
@@ -6928,7 +7178,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6936,8 +7186,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul le syndic propose un budget.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "C10",
+                  "article": "3.89 § 5, 16°"
                 }
               }
             }
@@ -6973,7 +7225,7 @@
             }
           },
           "422": {
-            "description": "Un champ est absent ou incorrect.",
+            "description": "Cette assemblée est postérieure à l'inscription de l'ACP.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7050,7 +7302,7 @@
             }
           }
         },
-        "description": "Avec « point » : mis au vote. Avec « decision_anterieure » : déjà voté avant l'inscription de l'ACP, PV à l'appui (A8). L'un ou l'autre, jamais les deux."
+        "description": "Avec « point » : mis au vote. Avec « decision_anterieure » : déjà voté avant l'inscription de l'ACP, PV à l'appui (A8). L'un ou l'autre, jamais les deux. Avec « decision_anterieure », tous les copropriétaires sont prévenus dans la même transaction (A8). Le budget répond « propose » avec un point, « vote » dès l'inscription avec une décision antérieure."
       }
     },
     "/api/v1/acps/{acp}/contrats": {
@@ -7060,8 +7312,10 @@
           "Comptes"
         ],
         "summary": "Inscrire un contrat",
+        "description": "Avec « decision_anterieure », tous les copropriétaires sont prévenus dans la même transaction (A8).",
         "x-exigences": [
-          "FR-036"
+          "FR-036",
+          "FR-046"
         ],
         "responses": {
           "201": {
@@ -7112,7 +7366,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7120,8 +7374,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul le syndic inscrit un contrat.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "M9"
                 }
               }
             }
@@ -7284,7 +7539,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7292,8 +7547,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre délégation ne permet pas de lire les comptes.",
+                  "action": "Demandez au syndic d'élargir la délégation.",
+                  "regle": "T5"
                 }
               }
             }
@@ -7378,7 +7634,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7386,8 +7642,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul le syndic évalue un contrat régulier.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "G22",
+                  "article": "3.89 § 5, 12°"
                 }
               }
             }
@@ -7432,7 +7690,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "commentaire"
                 }
               }
             }
@@ -7627,7 +7886,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7635,8 +7894,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre titre ne permet pas d'encoder une charge.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "M9"
                 }
               }
             }
@@ -7886,7 +8146,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7894,8 +8154,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre délégation ne permet pas de lire les comptes.",
+                  "action": "Demandez au syndic d'élargir la délégation.",
+                  "regle": "T5"
                 }
               }
             }
@@ -7982,7 +8243,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7990,8 +8251,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre titre ne donne pas ce pouvoir sans une décision de l'assemblée.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "T4 bis",
+                  "article": "3.89 § 6"
                 }
               }
             }
@@ -8132,7 +8395,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8140,8 +8403,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Vous n'annulez que votre propre brouillon.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "A2"
                 }
               }
             }
@@ -8186,7 +8450,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "motif"
                 }
               }
             }
@@ -8283,7 +8548,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8291,8 +8556,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre titre ne donne pas ce pouvoir sans une décision de l'assemblée.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "T4 bis",
+                  "article": "3.89 § 6"
                 }
               }
             }
@@ -8328,7 +8595,7 @@
             }
           },
           "422": {
-            "description": "Le mandat est échu : seul l'urgent se paie.",
+            "description": "L'IBAN n'est pas celui de la charge validée.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8337,7 +8604,7 @@
                 "example": {
                   "code": "regle_non_respectee",
                   "message": "L'IBAN n'est pas celui de la charge validée.",
-                  "action": "Annulez la charge et réencodez-la.",
+                  "action": "Annulez la charge et encodez-en une nouvelle.",
                   "regle": "A1"
                 }
               }
@@ -8398,8 +8665,10 @@
           "Comptes"
         ],
         "summary": "Appeler les fonds d'une période",
+        "description": "Des mois entiers du même exercice, chacun appelé une seule fois par budget (C3). Refusé tant que les comptes de l'ACP ne sont pas inscrits. Une annonce prévient chaque personne concernée.",
         "x-exigences": [
-          "FR-033"
+          "FR-033",
+          "FR-046"
         ],
         "responses": {
           "201": {
@@ -8432,7 +8701,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8440,8 +8709,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre titre ne donne pas ce pouvoir sans une décision de l'assemblée.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "T4 bis",
+                  "article": "3.89 § 6"
                 }
               }
             }
@@ -8521,7 +8792,8 @@
               },
               "example": {
                 "budget": "0193f0a1-7c00-7000-8000-000000000016",
-                "periode": "2027-T2",
+                "periode_debut": "2027-04-01",
+                "periode_fin": "2027-06-30",
                 "echeance": "2027-04-15"
               }
             }
@@ -8549,12 +8821,16 @@
                   "elements": [
                     {
                       "identifiant": "0193f0a1-7c00-7000-8000-000000000019",
-                      "periode": "2027-T2",
+                      "periode_debut": "2027-04-01",
+                      "periode_fin": "2027-06-30",
                       "lot": "A2",
                       "centimes": 50400,
                       "dont_reserve_centimes": 2400,
                       "echeance": "2027-04-15",
-                      "etat": "envoye"
+                      "etat": "envoye",
+                      "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
+                      "iban": "BE71096123456769",
+                      "communication": "+++000/0000/01919+++"
                     }
                   ],
                   "suivant": "curseur-opaque"
@@ -8578,7 +8854,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8586,8 +8862,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre délégation ne permet pas de lire les comptes.",
+                  "action": "Demandez au syndic d'élargir la délégation.",
+                  "regle": "T5"
                 }
               }
             }
@@ -8655,7 +8932,7 @@
                   "fonds": "roulement",
                   "moyen": "virement",
                   "centimes": 50400,
-                  "libelle": "Appel 2027-T2, lot A2"
+                  "libelle": "Appel d'avril à juin 2027, lot A2"
                 }
               }
             }
@@ -8676,7 +8953,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8684,8 +8961,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre titre ne permet pas d'encoder un paiement reçu.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "M9"
                 }
               }
             }
@@ -8730,7 +9008,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "centimes"
                 }
               }
             }
@@ -8767,7 +9046,7 @@
                 "recu_le": "2027-04-12",
                 "moyen": "virement",
                 "fonds": "roulement",
-                "reference": "+++000/0000/00000+++"
+                "reference": "+++000/0000/01919+++"
               }
             }
           }
@@ -8816,7 +9095,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8824,8 +9103,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre titre ne permet pas de corriger un paiement reçu.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "M9"
                 }
               }
             }
@@ -8870,7 +9150,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "motif"
                 }
               }
             }
@@ -8953,12 +9234,16 @@
                   "appels": [
                     {
                       "identifiant": "0193f0a1-7c00-7000-8000-000000000019",
-                      "periode": "2027-T2",
+                      "periode_debut": "2027-04-01",
+                      "periode_fin": "2027-06-30",
                       "lot": "A2",
                       "centimes": 50400,
                       "dont_reserve_centimes": 2400,
                       "echeance": "2027-04-15",
-                      "etat": "solde"
+                      "etat": "solde",
+                      "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
+                      "iban": "BE71096123456769",
+                      "communication": "+++000/0000/01919+++"
                     }
                   ],
                   "paiements": [
@@ -8968,7 +9253,7 @@
                       "fonds": "roulement",
                       "moyen": "virement",
                       "centimes": 50400,
-                      "libelle": "Appel 2027-T2, lot A2"
+                      "libelle": "Appel d'avril à juin 2027, lot A2"
                     }
                   ],
                   "parts": [
@@ -9003,7 +9288,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9011,8 +9296,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Cette page montre la part d'un copropriétaire.",
+                  "action": "Agissez sous votre titre de copropriétaire, si vous en avez un.",
+                  "regle": "M7"
                 }
               }
             }
@@ -9142,7 +9428,7 @@
                       "fonds": "roulement",
                       "moyen": "virement",
                       "centimes": 50400,
-                      "libelle": "Appel 2027-T2, lot A2"
+                      "libelle": "Appel d'avril à juin 2027, lot A2"
                     },
                     {
                       "identifiant": "0193f0a1-7c00-7000-8000-000000000049",
@@ -9150,7 +9436,7 @@
                       "fonds": "reserve",
                       "moyen": "virement_interne",
                       "centimes": 2400,
-                      "libelle": "Part de réserve, appel 2027-T2"
+                      "libelle": "Part de réserve, appel d'avril à juin 2027"
                     }
                   ],
                   "soldes": [
@@ -9237,14 +9523,27 @@
                       "PV de 2023"
                     ]
                   },
-                  "etat": "ouvert"
+                  "etat": "ouvert",
+                  "rapports": [
+                    {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000094",
+                      "auteur": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                        "nom": "Lin Exemple"
+                      },
+                      "auteur_titre": "commissaire_aux_comptes",
+                      "depose_le": "2027-06-30T18:00:00+02:00",
+                      "avis": "sans_reserve",
+                      "piece": "0193f0a1-7c00-7000-8000-000000000027"
+                    }
+                  ]
                 }
               },
               "text/csv": {
                 "schema": {
                   "type": "string"
                 },
-                "example": "date;fonds;moyen;centimes;libelle\n2027-02-10;roulement;virement;-10001;Facture de nettoyage\n2027-04-12;roulement;virement;50400;Appel 2027-T2, lot A2\n2027-04-13;reserve;virement_interne;2400;Part de réserve, appel 2027-T2\n"
+                "example": "date;fonds;moyen;centimes;libelle\n2027-02-10;roulement;virement;-10001;Facture de nettoyage\n2027-04-12;roulement;virement;50400;Appel d'avril à juin 2027, lot A2\n2027-04-13;reserve;virement_interne;2400;Part de réserve, appel d'avril à juin 2027\n"
               }
             }
           },
@@ -9264,7 +9563,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9272,8 +9571,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre délégation ne permet pas de lire les comptes.",
+                  "action": "Demandez au syndic d'élargir la délégation.",
+                  "regle": "T5"
                 }
               }
             }
@@ -9362,7 +9662,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9370,8 +9670,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Le syndic ne dépose jamais le rapport de contrôle.",
+                  "action": "Demandez au conseil ou au commissaire aux comptes.",
+                  "regle": "M22"
                 }
               }
             }
@@ -9416,7 +9717,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "avis"
                 }
               }
             }
@@ -9509,7 +9811,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9517,8 +9819,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul le syndic clôt un exercice approuvé.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "M9"
                 }
               }
             }
@@ -9563,7 +9866,7 @@
                 "example": {
                   "code": "regle_non_respectee",
                   "message": "Une charge est encore en brouillon.",
-                  "action": "Validez-la ou supprimez-la.",
+                  "action": "Validez-la ou annulez-la.",
                   "regle": "A1"
                 }
               }
@@ -9662,7 +9965,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9670,8 +9973,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Un copropriétaire ne dépose que son accord au courriel et sa requête signée.",
+                  "action": "Remettez cette pièce au syndic.",
+                  "regle": "M7"
                 }
               }
             }
@@ -9716,7 +10020,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "fichier"
                 }
               }
             }
@@ -9807,7 +10112,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9815,8 +10120,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre délégation ne permet pas de lire les pièces.",
+                  "action": "Demandez au syndic d'élargir la délégation.",
+                  "regle": "T5"
                 }
               }
             }
@@ -9901,7 +10207,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9909,8 +10215,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre titre ne permet pas de lire les pièces de gestion.",
+                  "action": "Demandez au syndic ce qu'il vous faut.",
+                  "regle": "T9"
                 }
               }
             }
@@ -10009,7 +10316,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10017,8 +10324,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre délégation ne permet pas de lire les comptes.",
+                  "action": "Demandez au syndic d'élargir la délégation.",
+                  "regle": "T5"
                 }
               }
             }
@@ -10077,6 +10385,13 @@
                 "example": {
                   "elements": [
                     {
+                      "le": "2027-04-02T10:00:00+02:00",
+                      "nature": "decision_anterieure",
+                      "texte": "Le syndic a inscrit le budget ordinaire 2027, voté le 12 décembre 2026, avant KoproGo. Le PV est joint. S'il est faux, dites-le au syndic et au conseil.",
+                      "courriel": "envoye",
+                      "objet": "0193f0a1-7c00-7000-8000-000000000098"
+                    },
+                    {
                       "le": "2027-04-01T00:05:00+02:00",
                       "nature": "titre_clos",
                       "texte": "Le mandat du syndic a pris fin le 31 mars.",
@@ -10104,7 +10419,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10112,8 +10427,9 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Votre délégation ne permet pas de lire les annonces.",
+                  "action": "Demandez au syndic d'élargir la délégation.",
+                  "regle": "T5"
                 }
               }
             }
@@ -10282,7 +10598,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10290,8 +10606,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Cette passation ne concerne pas votre titre.",
+                  "action": "Demandez au syndic.",
+                  "regle": "M6",
+                  "article": "3.89 § 5, 7°"
                 }
               }
             }
@@ -10465,7 +10783,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10473,8 +10791,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul le syndic sortant remet son dossier.",
+                  "action": "Attendez sa remise.",
+                  "regle": "M6",
+                  "article": "3.89 § 5, 7°"
                 }
               }
             }
@@ -10620,7 +10940,7 @@
                     {
                       "element": "procedures_en_cours",
                       "pieces": [],
-                      "explication": "Une action en cours, voir « litiges »."
+                      "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
                     },
                     {
                       "element": "pv_et_decomptes",
@@ -10655,7 +10975,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10663,8 +10983,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul le syndic tient le dossier d'une vente.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "C7",
+                  "article": "3.94 § 1er"
                 }
               }
             }
@@ -10709,7 +11031,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "demande_le"
                 }
               }
             }
@@ -10759,6 +11082,7 @@
           "Dossier"
         ],
         "summary": "Lire un dossier de vente",
+        "description": "L'identifiant se lit dans « /acps/{acp}/lots » (« vente ») et dans « /moi/echeances » (« objet »).",
         "x-exigences": [
           "FR-043"
         ],
@@ -10796,7 +11120,7 @@
                     {
                       "element": "procedures_en_cours",
                       "pieces": [],
-                      "explication": "Une action en cours, voir « litiges »."
+                      "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
                     },
                     {
                       "element": "pv_et_decomptes",
@@ -10831,7 +11155,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10839,8 +11163,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Ce dossier de vente ne concerne pas votre titre.",
+                  "action": "Demandez au syndic.",
+                  "regle": "C7",
+                  "article": "3.94 § 1er"
                 }
               }
             }
@@ -10930,7 +11256,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10938,8 +11264,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul le syndic tient le dossier d'une vente.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "C7",
+                  "article": "3.94 § 1er"
                 }
               }
             }
@@ -10984,7 +11312,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "expire_le"
                 }
               }
             }
@@ -11047,7 +11376,7 @@
                   {
                     "element": "procedures_en_cours",
                     "pieces": [],
-                    "explication": "Une action en cours, voir « litiges »."
+                    "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
                   },
                   {
                     "element": "pv_et_decomptes",
@@ -11097,7 +11426,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11105,8 +11434,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul le syndic tient le dossier d'une vente.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "C7",
+                  "article": "3.94 § 1er"
                 }
               }
             }
@@ -11218,7 +11549,7 @@
             }
           },
           "403": {
-            "description": "Votre titre ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11226,8 +11557,10 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas cette action.",
-                  "action": "Demandez à une personne qui a ce titre."
+                  "message": "Seul le syndic constate l'acte de vente.",
+                  "action": "Demandez au syndic de le faire.",
+                  "regle": "C8",
+                  "article": "3.94 § 5"
                 }
               }
             }
@@ -11272,7 +11605,8 @@
                 "example": {
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "action": "Corrigez le champ indiqué.",
+                  "champ": "acte_le"
                 }
               }
             }
@@ -11383,7 +11717,7 @@
                     {
                       "element": "procedures_en_cours",
                       "pieces": [],
-                      "explication": "Une action en cours, voir « litiges »."
+                      "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
                     },
                     {
                       "element": "pv_et_decomptes",
@@ -11599,17 +11933,25 @@
           },
           "regle": {
             "type": "string",
-            "example": "T1"
+            "example": "T1",
+            "description": "La règle du modèle de domaine. Absente si le refus ne tient à aucune règle."
           },
           "article": {
             "type": "string",
-            "example": "3.87 § 3"
+            "example": "3.87 § 3",
+            "description": "L'article du Code civil, quand la règle vient de la loi."
           },
           "action": {
             "type": "string",
             "example": "Demandez au syndic de le faire."
+          },
+          "champ": {
+            "type": "string",
+            "example": "assurance.jusqu_au",
+            "description": "Avec « champ_invalide » : le chemin du champ dans l'envoi, jamais sa valeur."
           }
-        }
+        },
+        "description": "Tout refus dit pourquoi et quoi faire. Un refus 403 cite toujours sa règle. Un refus 404 ne dit jamais si l'objet existe."
       },
       "Cree": {
         "type": "object",
@@ -11900,6 +12242,12 @@
               ],
               "example": "assurance"
             }
+          },
+          "prepare_le": {
+            "type": "string",
+            "example": "2027-03-20T10:00:00+01:00",
+            "format": "date-time",
+            "description": "Le moment où un titre « à confirmer » a été préparé."
           }
         }
       },
@@ -11962,6 +12310,7 @@
         "additionalProperties": false,
         "required": [
           "par",
+          "nom",
           "le",
           "objet"
         ],
@@ -11970,6 +12319,11 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000003"
+          },
+          "nom": {
+            "type": "string",
+            "example": "Paul Exemple",
+            "description": "Le nom de qui a consulté."
           },
           "le": {
             "type": "string",
@@ -12245,6 +12599,27 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000028",
             "description": "La passation ouverte, montrée à qui peut la lire."
+          },
+          "droits": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "get_acps_acp_ma_part"
+            },
+            "description": "Les opérations (« operationId ») que le titre utilisé permet aujourd'hui, même en lecture à une date passée. C'est une aide à l'affichage, jamais une autorisation : le serveur vérifie l'accès à chaque appel, et un refus reste possible selon l'objet visé. Présent dans « GET /acps/{acp} » seulement."
+          },
+          "mandat_fin": {
+            "type": "string",
+            "example": "2028-03-31",
+            "format": "date",
+            "description": "Le dernier jour du mandat du syndic. Absent sans syndic."
+          },
+          "confirmations_en_attente": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "example": 1,
+            "description": "Titres et ventes à confirmer. Montré à la seule administratrice, dans « GET /acps »."
           }
         }
       },
@@ -12715,7 +13090,8 @@
           },
           "ecart": {
             "type": "integer",
-            "example": 0
+            "example": 0,
+            "description": "La somme des lots moins le total. Négatif : il manque des quotités. Zéro : l'acte peut être figé (B1)."
           },
           "effet": {
             "type": "string",
@@ -13011,6 +13387,14 @@
               "$ref": "#/components/schemas/ClauseRoi"
             },
             "description": "Les clauses que le produit compare à la loi (B6)."
+          },
+          "comptes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ComptesAcp"
+              }
+            ],
+            "description": "Absent : les comptes déjà inscrits restent. Tout changement est annoncé à tous les copropriétaires (C1)."
           }
         }
       },
@@ -13106,6 +13490,9 @@
             "items": {
               "$ref": "#/components/schemas/ClauseRoi"
             }
+          },
+          "comptes": {
+            "$ref": "#/components/schemas/ComptesAcp"
           }
         }
       },
@@ -13309,9 +13696,11 @@
               "quotites",
               "demolition_sans_motif_legal",
               "dissolution",
+              "information",
               "autre"
             ],
-            "example": "travaux_parties_communes"
+            "example": "travaux_parties_communes",
+            "description": "« information » : un point qui ne se vote pas (G4)."
           },
           "personne_concernee": {
             "allOf": [
@@ -13365,9 +13754,7 @@
           "identifiant",
           "rang",
           "intitule",
-          "nature",
-          "majorite",
-          "article"
+          "nature"
         ],
         "properties": {
           "identifiant": {
@@ -13417,9 +13804,11 @@
               "quotites",
               "demolition_sans_motif_legal",
               "dissolution",
+              "information",
               "autre"
             ],
-            "example": "travaux_parties_communes"
+            "example": "travaux_parties_communes",
+            "description": "« information » : un point qui ne se vote pas (G4)."
           },
           "personne_concernee": {
             "allOf": [
@@ -13464,11 +13853,13 @@
               "unanimite_de_tous",
               "unanimite_des_presents"
             ],
-            "example": "deux_tiers"
+            "example": "deux_tiers",
+            "description": "Fixée par la nature (G9). Absente d'un point d'information."
           },
           "article": {
             "type": "string",
-            "example": "3.88 § 1er, 1° b"
+            "example": "3.88 § 1er, 1° b",
+            "description": "Absent d'un point d'information."
           },
           "resultat": {
             "type": "string",
@@ -13632,6 +14023,30 @@
           },
           "proces_verbal": {
             "$ref": "#/components/schemas/ProcesVerbal"
+          },
+          "convocation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConvocationGardee"
+              }
+            ],
+            "description": "Une fois envoyée."
+          },
+          "president": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PersonneCitee"
+              }
+            ],
+            "description": "Le président désigné à l'ouverture (G18). Montré comme les présences."
+          },
+          "secretaire": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PersonneCitee"
+              }
+            ],
+            "description": "Le secrétaire désigné à l'ouverture (G18). Montré comme les présences."
           }
         }
       },
@@ -13683,10 +14098,11 @@
               "quotites",
               "demolition_sans_motif_legal",
               "dissolution",
+              "information",
               "autre"
             ],
             "example": "travaux_parties_communes",
-            "description": "Un avis. Le syndic fixe la nature du point."
+            "description": "Un avis. Le syndic fixe la nature du point. « information » : un point qui ne se vote pas (G4)."
           },
           "pieces": {
             "type": "array",
@@ -13755,9 +14171,11 @@
               "quotites",
               "demolition_sans_motif_legal",
               "dissolution",
+              "information",
               "autre"
             ],
-            "example": "travaux_parties_communes"
+            "example": "travaux_parties_communes",
+            "description": "« information » : un point qui ne se vote pas (G4)."
           },
           "pieces": {
             "type": "array",
@@ -13911,6 +14329,11 @@
           "consultation_documents": {
             "type": "string",
             "example": "En ligne, ou chez le syndic sur rendez-vous"
+          },
+          "apercu": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai : rien ne part et rien n'est inscrit. La réponse 200 montre la convocation et qui la recevrait. Absent ou faux : l'envoi, réponse 201."
           }
         }
       },
@@ -13921,7 +14344,8 @@
           "envoyees_par_courriel",
           "a_recommander",
           "documents",
-          "affiche"
+          "affiche",
+          "destinataires"
         ],
         "properties": {
           "envoyees_par_courriel": {
@@ -13944,12 +14368,25 @@
               "type": "string",
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000022"
-            }
+            },
+            "description": "La convocation et l'ordre du jour, à lire comme une pièce. Dans un aperçu : un brouillon, lisible de la seule personne qui convoque."
           },
           "affiche": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000023"
+          },
+          "destinataires": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DestinataireConvocation"
+            }
+          },
+          "envoyee_le": {
+            "type": "string",
+            "example": "2027-02-20T09:00:00+01:00",
+            "format": "date-time",
+            "description": "Absent d'un aperçu."
           }
         }
       },
@@ -14064,7 +14501,8 @@
           "quotites_presentes",
           "quotites_total",
           "atteint",
-          "par"
+          "par",
+          "explication"
         ],
         "properties": {
           "tetes_presentes": {
@@ -14104,6 +14542,17 @@
               "aucun"
             ],
             "example": "double_moitie"
+          },
+          "explication": {
+            "type": "string",
+            "example": "Quatre copropriétaires sur six sont là, avec 660 quotités sur 1 000. La moitié des deux est atteinte.",
+            "description": "Le résultat en une phrase, avec les nombres."
+          },
+          "seconde_seance_apres": {
+            "type": "string",
+            "example": "2027-03-27",
+            "format": "date",
+            "description": "Quorum manqué : la première date possible, quinze jours après au moins (G6)."
           }
         }
       },
@@ -14277,6 +14726,20 @@
             "example": "2027-04-11",
             "format": "date",
             "description": "Avec « seconde_seance » : la première date possible."
+          },
+          "bulletins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Bulletin"
+            },
+            "description": "Les votes notés, montrés à la seule personne qui tient la séance, jusqu'au PV transmis, pour corriger une erreur (G17). Absents ensuite, pour tous."
+          },
+          "nommes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VoixNommee"
+            },
+            "description": "Qui a voté contre ou s'est abstenu, tel que le PV le dit (G12). Montré à partir du PV transmis, à qui peut le lire. Jamais qui a voté pour."
           }
         }
       },
@@ -14738,7 +15201,8 @@
               "vote",
               "rejete"
             ],
-            "example": "propose"
+            "example": "propose",
+            "description": "« propose » jusqu'au vote. « vote » dès l'inscription s'il cite une décision antérieure (A8)."
           },
           "total_centimes": {
             "type": "integer",
@@ -15338,7 +15802,7 @@
           "iban": {
             "type": "string",
             "example": "BE68539007547034",
-            "description": "Exigé pour un virement. S'il n'est pas celui de la charge validée, le paiement est refusé : on annule et on réencode."
+            "description": "Exigé pour un virement. S'il n'est pas celui de la charge validée, le paiement est refusé : on annule la charge et on en encode une nouvelle."
           }
         }
       },
@@ -15347,7 +15811,8 @@
         "additionalProperties": false,
         "required": [
           "budget",
-          "periode",
+          "periode_debut",
+          "periode_fin",
           "echeance"
         ],
         "properties": {
@@ -15356,9 +15821,17 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000016"
           },
-          "periode": {
+          "periode_debut": {
             "type": "string",
-            "example": "2027-T2"
+            "example": "2027-04-01",
+            "format": "date",
+            "description": "Le premier jour d'un mois."
+          },
+          "periode_fin": {
+            "type": "string",
+            "example": "2027-06-30",
+            "format": "date",
+            "description": "Le dernier jour d'un mois. La période reste dans l'exercice du budget."
           },
           "echeance": {
             "type": "string",
@@ -15372,12 +15845,16 @@
         "additionalProperties": false,
         "required": [
           "identifiant",
-          "periode",
+          "periode_debut",
+          "periode_fin",
           "lot",
           "centimes",
           "dont_reserve_centimes",
           "echeance",
-          "etat"
+          "etat",
+          "calcul",
+          "iban",
+          "communication"
         ],
         "properties": {
           "identifiant": {
@@ -15385,9 +15862,17 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000019"
           },
-          "periode": {
+          "periode_debut": {
             "type": "string",
-            "example": "2027-T2"
+            "example": "2027-04-01",
+            "format": "date",
+            "description": "Le premier jour d'un mois."
+          },
+          "periode_fin": {
+            "type": "string",
+            "example": "2027-06-30",
+            "format": "date",
+            "description": "Le dernier jour d'un mois. La période reste dans l'exercice du budget."
           },
           "lot": {
             "type": "string",
@@ -15396,7 +15881,7 @@
           "centimes": {
             "type": "integer",
             "format": "int64",
-            "example": 49500,
+            "example": 50400,
             "description": "Montant en centimes"
           },
           "dont_reserve_centimes": {
@@ -15418,6 +15903,21 @@
               "partiel"
             ],
             "example": "envoye"
+          },
+          "calcul": {
+            "type": "string",
+            "example": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
+            "description": "Le budget et la réserve, la part de l'année, puis les quotités ou la clé (C3)."
+          },
+          "iban": {
+            "type": "string",
+            "example": "BE71096123456769",
+            "description": "Le compte de roulement de l'ACP, où payer. Jamais celui d'un fournisseur."
+          },
+          "communication": {
+            "type": "string",
+            "example": "+++000/0000/01919+++",
+            "description": "La communication structurée à recopier. Elle ne sert qu'à cet appel et à ce lot."
           }
         }
       },
@@ -15471,7 +15971,8 @@
           },
           "reference": {
             "type": "string",
-            "example": "+++000/0000/00000+++"
+            "example": "+++000/0000/01919+++",
+            "description": "La communication reçue. Celle d'un appel le désigne."
           }
         }
       },
@@ -15684,6 +16185,13 @@
           },
           "reprise": {
             "$ref": "#/components/schemas/Reprise"
+          },
+          "rapports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RapportDepose"
+            },
+            "description": "Les rapports de contrôle déposés (M22), montrés à qui peut lire leur pièce."
           }
         }
       },
@@ -15921,9 +16429,11 @@
               "acte_de_vente",
               "releve_bancaire",
               "traduction",
+              "convocation",
               "autre"
             ],
-            "example": "devis"
+            "example": "devis",
+            "description": "« convocation » : produite par KoproGo, jamais déposée."
           },
           "nom": {
             "type": "string",
@@ -16542,10 +17052,15 @@
               "depannage",
               "litige",
               "preuve_manquante",
-              "consultation_du_conseil"
+              "consultation_du_conseil",
+              "convocation",
+              "proces_verbal",
+              "appel",
+              "decision_anterieure",
+              "compte_de_l_acp"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, à chaque changement (C1). « convocation », « proces_verbal » et « appel » : sans second courriel."
           },
           "texte": {
             "type": "string",
@@ -16561,8 +17076,24 @@
             ],
             "example": "envoye",
             "description": "« papier » : la personne n'a pas de courriel."
+          },
+          "objet": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000098",
+            "description": "Ce que l'annonce concerne : une pièce, un appel ou une assemblée. Présent seulement si la personne peut le lire."
+          },
+          "a_poster": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-000000000033"
+            },
+            "description": "Les personnes sans courriel, à prévenir sur papier. Montré au syndic."
           }
-        }
+        },
+        "description": "Inscrite dans la même transaction que l'acte. Le courriel ne contient ni montant, ni IBAN, ni donnée d'une autre personne."
       },
       "PageEcheance": {
         "type": "object",
@@ -17246,7 +17777,7 @@
       "VenteDuLot": {
         "type": "object",
         "additionalProperties": false,
-        "description": "La vente en cours. Sans acte constaté, l'administratrice ne la voit pas.",
+        "description": "La vente en cours. Sans acte constaté, l'administratrice ne la voit pas. Pour tout autre titre, montrée à qui peut lire ce dossier.",
         "required": [
           "identifiant",
           "etat"
@@ -17613,7 +18144,7 @@
       "DecisionAnterieure": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Une décision prise avant l'inscription de l'ACP, prouvée par son PV. Elle fonde un budget ou un contrat, jamais une délégation ni un pouvoir (A8). L'écran la montre comme antérieure.",
+        "description": "Une décision prise avant l'inscription de l'ACP, prouvée par son PV. Elle fonde un budget ou un contrat ; le seuil et l'acte modificatif la citent autrement. Elle ne fonde jamais une délégation ni un pouvoir (A8). L'écran la montre comme antérieure, et tous les copropriétaires en sont prévenus.",
         "required": [
           "assemblee_le",
           "intitule",
@@ -17792,6 +18323,162 @@
             "type": "string",
             "example": "Aucun",
             "description": "Exigée sans montant ni pièce."
+          }
+        }
+      },
+      "ComptesAcp": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Les deux comptes bancaires de l'ACP (C1). Ce ne sont jamais ceux d'un fournisseur. Un IBAN mal formé est refusé.",
+        "required": [
+          "roulement_iban",
+          "reserve_iban",
+          "piece"
+        ],
+        "properties": {
+          "roulement_iban": {
+            "type": "string",
+            "example": "BE71096123456769",
+            "description": "Le compte du fonds de roulement, au nom de l'ACP."
+          },
+          "reserve_iban": {
+            "type": "string",
+            "example": "BE62510007547061",
+            "description": "Le compte du fonds de réserve, différent du premier."
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000097",
+            "description": "Le document de la banque, au nom de l'ACP."
+          }
+        }
+      },
+      "DestinataireConvocation": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Sans nom ni adresse.",
+        "required": [
+          "personne",
+          "canal"
+        ],
+        "properties": {
+          "personne": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000002"
+          },
+          "canal": {
+            "type": "string",
+            "enum": [
+              "courriel",
+              "recommande"
+            ],
+            "example": "courriel"
+          }
+        }
+      },
+      "ConvocationGardee": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "envoyee_le",
+          "piece"
+        ],
+        "properties": {
+          "envoyee_le": {
+            "type": "string",
+            "example": "2027-02-20T09:00:00+01:00",
+            "format": "date-time"
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000022",
+            "description": "La convocation, pièce commune."
+          },
+          "affiche": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000023",
+            "description": "L'affiche pour les occupants."
+          }
+        }
+      },
+      "VoixNommee": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "personne",
+          "nom",
+          "choix"
+        ],
+        "properties": {
+          "personne": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000033"
+          },
+          "nom": {
+            "type": "string",
+            "example": "Omar Exemple"
+          },
+          "choix": {
+            "type": "string",
+            "enum": [
+              "contre",
+              "abstention"
+            ],
+            "example": "contre"
+          }
+        }
+      },
+      "RapportDepose": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "identifiant",
+          "auteur",
+          "auteur_titre",
+          "depose_le",
+          "avis",
+          "piece"
+        ],
+        "properties": {
+          "identifiant": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000094"
+          },
+          "auteur": {
+            "$ref": "#/components/schemas/PersonneCitee"
+          },
+          "auteur_titre": {
+            "type": "string",
+            "enum": [
+              "commissaire_aux_comptes",
+              "membre_conseil"
+            ],
+            "example": "commissaire_aux_comptes"
+          },
+          "depose_le": {
+            "type": "string",
+            "example": "2027-06-30T18:00:00+02:00",
+            "format": "date-time"
+          },
+          "avis": {
+            "type": "string",
+            "enum": [
+              "sans_reserve",
+              "avec_reserves",
+              "defavorable"
+            ],
+            "example": "sans_reserve"
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000027"
           }
         }
       }
