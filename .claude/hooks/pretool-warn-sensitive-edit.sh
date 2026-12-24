@@ -16,6 +16,8 @@ fi
 [ -z "$file_path" ] && exit 0
 
 norm="$(printf '%s' "$file_path" | tr '\\' '/' | tr '[:upper:]' '[:lower:]')"
+# Les motifs commencent par `*/` : un chemin relatif à la racine doit y répondre.
+norm="/${norm#/}"
 
 warn() {
   printf 'GUARDRAIL CONTEXT: %s\n' "$1" >&2

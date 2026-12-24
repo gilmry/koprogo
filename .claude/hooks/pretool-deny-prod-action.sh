@@ -25,7 +25,9 @@ block() {
 }
 
 # Strip env var prefixes (FOO=bar BAZ=qux command...)
-stripped="$(printf '%s' "$command" | sed -E 's/^([A-Z_][A-Z0-9_]*=[^ ]+ +)+//')"
+# Les motifs comparent des mots séparés par une seule espace : espaces
+# multiples, tabulations et retours à la ligne sont ramenés à cette forme.
+stripped="$(printf '%s ' "$command" | tr -s '[:space:]' ' ' | sed -E 's/^([A-Z_][A-Z0-9_]*=[^ ]+ +)+//')"
 
 # Block patterns
 case "$stripped" in
@@ -39,7 +41,7 @@ case "$stripped" in
     block "ArgoCD mutation." ;;
   *"velero backup delete"*|*"velero restore"*)
     block "Velero backup/restore mutation." ;;
-  *"git push --force"*|*"git push -f "*|*"git push -f$"*|*"git push --force-with-lease"*)
+  *"git push --force"*|*"git push -f "*|*"git push --force-with-lease"*)
     block "Force push." ;;
   *"git reset --hard"*|*"git clean -fd"*|*"git clean -fdx"*)
     block "Destructive git operation." ;;

@@ -1,0 +1,49 @@
+# Feuille de route
+
+Pas de date promise. Une étape est finie quand sa preuve existe. Le détail est dans le
+[product brief](docs/conception/product-brief.md).
+
+## Maintenant : la conception
+
+| Étape | État |
+|---|---|
+| Règles de la loi relues à la source | fait, à relire par un juriste |
+| Brief et PRD de la 0.1.0 | validés le 24 décembre 2026 |
+| Architecture et décisions | à faire |
+| Stories validées | à faire |
+
+Aucun code avant la fin de cette étape.
+
+## 0.1.0 : les ACP de moins de vingt lots
+
+Le minimum légal, complet, avec une petite comptabilité simplifiée. Quatre incréments,
+chacun montré seul sur une ACP fictive.
+
+| Incrément | On pourra | La preuve |
+|---|---|---|
+| **1. L'ACP existe** | inscrire une ACP, figer son acte de base, rattacher copropriétaires et mandataires | une personne sans titre ne voit rien |
+| **2. L'ACP décide** | convoquer, compter le quorum, voter, tenir le registre | une assemblée entière, puis une seconde séance après un quorum manqué |
+| **3. L'ACP compte** | voter un budget, appeler les provisions, faire le décompte | chaque part se recalcule à la main et tombe juste au centime |
+| **4. L'ACP dure** | changer de syndic, vendre un lot, sortir d'une absence de syndic | l'ACP change de syndic sans perdre une donnée |
+
+Deux conditions extérieures : un juriste relit les règles avant la fin de l'incrément 2,
+et une vraie petite ACP pilote est trouvée avant l'incrément 3.
+
+## 0.2.0 : vingt lots et plus
+
+Un module comptable à elles (plan comptable normalisé), le conseil de copropriété
+obligatoire, les associations partielles. Elle commence quand une petite ACP a tenu une
+assemblée et clos un exercice avec la 0.1.0.
+
+C'est aussi à partir d'ici que l'ancien code peut être consulté, une issue à la fois
+([ADR 0063](docs/adr/0063-reprise-de-l-ancien-koprogo.md)).
+
+## Ensuite : les briques, une à la fois
+
+Travaux, voisinage et partage, énergie, objets connectés. Une brique dépend du noyau,
+jamais l'inverse. Chaque ACP l'active ou non.
+
+## Ce qui n'est pas prévu
+
+Un service payant, un paiement en ligne ou un vote en ligne dans la 0.1.0, et
+l'infrastructure, qui relève de Sluis.
