@@ -209,9 +209,9 @@ impl PaymentReminder {
         if days_overdue <= 0 {
             return Decimal::ZERO;
         }
-        let yearly_penalty = amount * Self::BELGIAN_PENALTY_RATE;
-        let daily_penalty = yearly_penalty / Self::DAYS_PER_YEAR;
-        (daily_penalty * Decimal::from(days_overdue))
+        // Diviser en dernier : une division inexacte suivie d'un produit fait
+        // passer un demi-centime exact sous la demie.
+        (amount * Self::BELGIAN_PENALTY_RATE * Decimal::from(days_overdue) / Self::DAYS_PER_YEAR)
             .round_dp_with_strategy(2, RoundingStrategy::MidpointAwayFromZero)
     }
 

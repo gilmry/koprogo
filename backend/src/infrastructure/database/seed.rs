@@ -1,4 +1,4 @@
-use crate::domain::entities::{Account, AccountType, User, UserRole};
+use crate::domain::entities::{Account, AccountType, PaymentReminder, User, UserRole};
 use bcrypt::{hash, DEFAULT_COST};
 use chrono::{NaiveDate, Utc};
 use fake::faker::address::en::*;
@@ -2995,15 +2995,8 @@ impl DatabaseSeeder {
             .due_date
             .expect("Due date required for payment reminder");
 
-        // Calculate penalty (8% annual rate)
-        let penalty_amount: Decimal = if days_overdue > 0 {
-            let yearly_penalty = amount_owed * Decimal::new(8, 2); // 0.08
-            let daily_penalty = yearly_penalty / Decimal::from(365);
-            (daily_penalty * Decimal::from(days_overdue)).round_dp(2)
-        } else {
-            Decimal::ZERO
-        };
-
+        // Le calcul du produit, pas une copie : la copie était restée à 8 %.
+        let penalty_amount = PaymentReminder::calculate_penalty(amount_owed, days_overdue);
         let total_amount = amount_owed + penalty_amount;
         let sent_date = now - chrono::Duration::days(5); // Sent 5 days ago
 
