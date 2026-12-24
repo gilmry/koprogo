@@ -3312,7 +3312,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente",
-        "description": "Avec « vente » : confirme l'acte constaté par le syndic. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3).",
+        "description": "Avec « vente » : confirme l'acte constaté par le syndic. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Les frais extraordinaires déjà appelés au vendeur, et décidés par une assemblée où l'acheteur avait procuration, passent à l'acheteur dans la même transaction (C13). Tous ces effets sont datés de l'acte.",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -9064,7 +9064,7 @@
           "Comptes"
         ],
         "summary": "Appeler les fonds d'une période",
-        "description": "Des mois entiers du même exercice, chacun appelé une seule fois par budget (C3). Refusé tant que les comptes de l'ACP ne sont pas inscrits. Une annonce prévient chaque personne concernée. Avec « renvoie » : l'ACP a changé de compte, les appels non soldés repartent avec le nouveau. L'annonce le dit.",
+        "description": "Des mois entiers du même exercice, chacun appelé une seule fois par budget (C3). Refusé tant que les comptes de l'ACP ne sont pas inscrits. Une annonce prévient chaque personne concernée. Avec « renvoie » : l'ACP a changé de compte, les appels non soldés repartent avec le nouveau. L'annonce le dit. Pour un budget extraordinaire, le serveur lit le dossier de vente pour savoir qui est appelé, du vendeur ou de l'acheteur (C13).",
         "x-exigences": [
           "FR-033",
           "FR-046"
@@ -9319,7 +9319,7 @@
           "Comptes"
         ],
         "summary": "Constater un paiement reçu, un avoir remboursé, ou un virement entre les deux comptes",
-        "description": "Avec « lot » : le paiement de sa part par un copropriétaire. Avec « lot » et « sens » à « rembourse » : son avoir lui est rendu, et le mouvement est négatif. Avec « payeur » et « nature » : l'argent reçu pour autre chose, qui ne change le solde d'aucun lot. Avec « virement_interne » : ni l'un, ni l'autre. Rembourser un avoir est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (C19).",
+        "description": "Avec « lot » : le paiement de sa part par un copropriétaire. Avec « lot » et « sens » à « rembourse » : son avoir lui est rendu, et le mouvement est négatif. Avec « payeur » et « nature » : l'argent reçu pour autre chose, qui ne change le solde d'aucun lot. Avec « virement_interne » : ni l'un, ni l'autre. Rembourser un avoir est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (C19). L'argent va à l'exercice du jour où il est reçu (C19). Un syndic échu n'encode rien ici : il n'a que l'urgent (M3).",
         "x-exigences": [
           "FR-034"
         ],
@@ -9331,29 +9331,51 @@
                 "schema": {
                   "$ref": "#/components/schemas/Mouvement"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000042",
-                  "date": "2027-04-12",
-                  "fonds": "roulement",
-                  "moyen": "virement",
-                  "centimes": 50400,
-                  "libelle": "Appel d'avril à juin 2027, lot A2",
-                  "nature": "paiement_d_un_lot",
-                  "lot": "A2",
-                  "appel": "0193f0a1-7c00-7000-8000-000000000019",
-                  "affectations": [
-                    {
-                      "dette": "solde_de_depart",
+                "examples": {
+                  "part_d_un_lot": {
+                    "summary": "Nadia paie son appel",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000042",
+                      "date": "2027-04-12",
                       "fonds": "roulement",
-                      "centimes": 2500
-                    },
-                    {
-                      "dette": "appel",
+                      "moyen": "virement",
+                      "centimes": 50400,
+                      "libelle": "Appel d'avril à juin 2027, lot A2",
+                      "nature": "paiement_d_un_lot",
+                      "lot": "A2",
                       "appel": "0193f0a1-7c00-7000-8000-000000000019",
-                      "fonds": "roulement",
-                      "centimes": 47900
+                      "affectations": [
+                        {
+                          "dette": "solde_de_depart",
+                          "fonds": "roulement",
+                          "centimes": 2500
+                        },
+                        {
+                          "dette": "appel",
+                          "appel": "0193f0a1-7c00-7000-8000-000000000019",
+                          "fonds": "roulement",
+                          "centimes": 47900
+                        }
+                      ]
                     }
-                  ]
+                  },
+                  "loyer": {
+                    "summary": "Lin, copropriétaire, paie le loyer du jardin",
+                    "description": "Pas de « lot » : ce loyer n'éteint aucun appel de Lin (C16).",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-0000000000c7",
+                      "date": "2027-04-20",
+                      "fonds": "roulement",
+                      "moyen": "virement",
+                      "centimes": 5000,
+                      "libelle": "Loyer du jardin, avril 2027",
+                      "nature": "loyer",
+                      "payeur": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                        "nom": "Lin Exemple"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -9461,13 +9483,33 @@
               "schema": {
                 "$ref": "#/components/schemas/EncaissementDemande"
               },
-              "example": {
-                "lot": "0193f0a1-7c00-7000-8000-000000000006",
-                "centimes": 50400,
-                "recu_le": "2027-04-12",
-                "moyen": "virement",
-                "fonds": "roulement",
-                "reference": "+++000/0000/01919+++"
+              "examples": {
+                "part_d_un_lot": {
+                  "summary": "Nadia paie son appel",
+                  "value": {
+                    "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                    "centimes": 50400,
+                    "recu_le": "2027-04-12",
+                    "moyen": "virement",
+                    "fonds": "roulement",
+                    "reference": "+++000/0000/01919+++"
+                  }
+                },
+                "loyer": {
+                  "summary": "Lin, copropriétaire, paie le loyer du jardin",
+                  "value": {
+                    "centimes": 5000,
+                    "recu_le": "2027-04-20",
+                    "moyen": "virement",
+                    "fonds": "roulement",
+                    "reference": "Loyer du jardin, avril 2027",
+                    "payeur": {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                      "nom": "Lin Exemple"
+                    },
+                    "nature": "loyer"
+                  }
+                }
               }
             }
           }
@@ -9743,12 +9785,22 @@
                       ],
                       "arrete_le": "2027-06-15",
                       "roulement_rendu_centimes": 48000,
+                      "sorties": [
+                        {
+                          "lot": "A2",
+                          "le": "2027-06-15",
+                          "jouissance_le": "2027-06-15",
+                          "centimes": 48000,
+                          "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
+                        }
+                      ],
                       "appels": [
                         {
                           "identifiant": "0193f0a1-7c00-7000-8000-0000000000b1",
                           "periode_debut": "2027-01-01",
                           "periode_fin": "2027-03-31",
                           "lot": "A2",
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002",
                           "centimes": 50400,
                           "dont_reserve_centimes": 2400,
                           "echeance": "2027-01-15",
@@ -9767,6 +9819,7 @@
                           "periode_debut": "2027-04-01",
                           "periode_fin": "2027-06-30",
                           "lot": "A2",
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002",
                           "centimes": 50400,
                           "dont_reserve_centimes": 2400,
                           "echeance": "2027-04-15",
@@ -9804,7 +9857,8 @@
                               "fonds": "roulement",
                               "centimes": 47900
                             }
-                          ]
+                          ],
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002"
                         },
                         {
                           "identifiant": "0193f0a1-7c00-7000-8000-0000000000b8",
@@ -9835,7 +9889,8 @@
                               "fonds": "roulement",
                               "centimes": 47900
                             }
-                          ]
+                          ],
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002"
                         },
                         {
                           "identifiant": "0193f0a1-7c00-7000-8000-0000000000b9",
@@ -9860,7 +9915,8 @@
                               "fonds": "reserve",
                               "centimes": 2400
                             }
-                          ]
+                          ],
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002"
                         },
                         {
                           "identifiant": "0193f0a1-7c00-7000-8000-0000000000ba",
@@ -9924,6 +9980,7 @@
                           "periode_debut": "2027-07-01",
                           "periode_fin": "2027-09-30",
                           "lot": "A2",
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000046",
                           "centimes": 50400,
                           "dont_reserve_centimes": 2400,
                           "echeance": "2027-07-15",
@@ -9942,6 +9999,7 @@
                           "periode_debut": "2027-10-01",
                           "periode_fin": "2027-12-31",
                           "lot": "A2",
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000046",
                           "centimes": 50400,
                           "dont_reserve_centimes": 2400,
                           "echeance": "2027-10-15",
@@ -9972,7 +10030,8 @@
                               "fonds": "roulement",
                               "centimes": 48000
                             }
-                          ]
+                          ],
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000046"
                         },
                         {
                           "identifiant": "0193f0a1-7c00-7000-8000-0000000000bc",
@@ -9997,7 +10056,8 @@
                               "fonds": "reserve",
                               "centimes": 2400
                             }
-                          ]
+                          ],
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000046"
                         },
                         {
                           "identifiant": "0193f0a1-7c00-7000-8000-0000000000bd",
@@ -10022,7 +10082,8 @@
                               "fonds": "reserve",
                               "centimes": 2400
                             }
-                          ]
+                          ],
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000046"
                         }
                       ],
                       "parts": [
@@ -10042,8 +10103,367 @@
                         {
                           "lot": "A2",
                           "le": "2027-06-15",
+                          "jouissance_le": "2027-06-15",
                           "centimes": 48000,
                           "reste_centimes": 0,
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0000/02929+++",
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
+                        }
+                      ]
+                    }
+                  },
+                  "vendeur_vente_avant_cloture": {
+                    "summary": "Autre cas : Nadia a vendu A2 le 15 février 2028, puis 2027 est clos le 15 mars",
+                    "description": "Solde : -25,00 - 2 016,00 + 2 041,00 + 480,00 + 160,00 = 640,00 €. Avant la clôture, il était de 480,00 €. L'écart de 160,00 € ne vient qu'une fois (C8).",
+                    "value": {
+                      "lots": [
+                        "A2"
+                      ],
+                      "depart_centimes": -2500,
+                      "depart_le": "2027-01-01",
+                      "depart_pieces": [
+                        "0193f0a1-7c00-7000-8000-000000000083"
+                      ],
+                      "solde_centimes": 64000,
+                      "regularisation_centimes": 16000,
+                      "ecarts": [
+                        {
+                          "exercice": 2027,
+                          "lot": "A2",
+                          "nature": "ordinaire",
+                          "centimes": 16000,
+                          "calcul": "1 920,00 € appelés hors réserve - 1 760,00 € de charges = 160,00 €"
+                        }
+                      ],
+                      "arrete_le": "2028-02-15",
+                      "roulement_rendu_centimes": 48000,
+                      "sorties": [
+                        {
+                          "lot": "A2",
+                          "le": "2028-02-15",
+                          "jouissance_le": "2028-02-15",
+                          "centimes": 48000,
+                          "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
+                        }
+                      ],
+                      "appels": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000d0",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-12-31",
+                          "lot": "A2",
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002",
+                          "centimes": 201600,
+                          "dont_reserve_centimes": 9600,
+                          "echeance": "2027-01-15",
+                          "etat": "solde",
+                          "calcul": "(12 000,00 € + 600,00 €) × 12 / 12 × 160 / 1 000 = 2 016,00 €",
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0020/80042+++",
+                          "reste_centimes": 0,
+                          "reste_reserve_centimes": 0,
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nature": "ordinaire"
+                        }
+                      ],
+                      "paiements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000d1",
+                          "date": "2027-01-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 204100,
+                          "libelle": "Appel de l'année 2027, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-0000000000d0",
+                          "affectations": [
+                            {
+                              "dette": "solde_de_depart",
+                              "fonds": "roulement",
+                              "centimes": 2500
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000d0",
+                              "fonds": "roulement",
+                              "centimes": 192000
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000d0",
+                              "fonds": "reserve",
+                              "centimes": 9600
+                            }
+                          ],
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002"
+                        }
+                      ],
+                      "parts": [
+                        {
+                          "lot": "A2",
+                          "charge": "0193f0a1-7c00-7000-8000-0000000000d2",
+                          "libelle": "Charges de l'année 2027, réunies pour l'exemple",
+                          "cle": "quotites",
+                          "centimes": 176000,
+                          "calcul": "11 000,00 € × 160 / 1 000 = 1 760,00 €. Toute l'année 2027 est à Nadia",
+                          "piece": "0193f0a1-7c00-7000-8000-0000000000b6",
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
+                        }
+                      ]
+                    }
+                  },
+                  "acheteur_vente_avant_cloture": {
+                    "summary": "Autre cas : Ida a acheté A2 le 15 février 2028",
+                    "description": "Solde : -480,00 €, avant et après la clôture de 2027 : rien de 2027 n'est à Ida (C8). Les appels de 2028 ne sont pas montrés.",
+                    "value": {
+                      "lots": [
+                        "A2"
+                      ],
+                      "depart_centimes": 0,
+                      "depart_le": "2028-02-15",
+                      "depart_pieces": [],
+                      "solde_centimes": -48000,
+                      "appels": [],
+                      "paiements": [],
+                      "parts": [],
+                      "entrees": [
+                        {
+                          "lot": "A2",
+                          "le": "2028-02-15",
+                          "jouissance_le": "2028-02-15",
+                          "centimes": 48000,
+                          "reste_centimes": 48000,
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0000/02929+++",
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
+                        }
+                      ]
+                    }
+                  },
+                  "vendeur_travaux": {
+                    "summary": "Autre cas : travaux appelés à Nadia en mars, facturés 9 500,00 € après la vente",
+                    "description": "Solde après la clôture : -25,00 - 1 600,00 + 1 625,00 + 480,00 + 80,00 = 560,00 €. Le surplus revient à qui a été appelé (C19). Seuls les travaux sont montrés.",
+                    "value": {
+                      "lots": [
+                        "A2"
+                      ],
+                      "depart_centimes": -2500,
+                      "depart_le": "2027-01-01",
+                      "depart_pieces": [
+                        "0193f0a1-7c00-7000-8000-000000000083"
+                      ],
+                      "solde_centimes": 56000,
+                      "regularisation_centimes": 8000,
+                      "ecarts": [
+                        {
+                          "exercice": 2027,
+                          "lot": "A2",
+                          "nature": "extraordinaire",
+                          "reference": "0193f0a1-7c00-7000-8000-0000000000c4",
+                          "centimes": 8000,
+                          "calcul": "1 600,00 € appelés - 1 520,00 € de charges = 80,00 €"
+                        }
+                      ],
+                      "arrete_le": "2027-06-15",
+                      "roulement_rendu_centimes": 48000,
+                      "sorties": [
+                        {
+                          "lot": "A2",
+                          "le": "2027-06-15",
+                          "jouissance_le": "2027-06-15",
+                          "centimes": 48000,
+                          "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
+                        }
+                      ],
+                      "appels": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000d3",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-12-31",
+                          "lot": "A2",
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002",
+                          "centimes": 160000,
+                          "dont_reserve_centimes": 0,
+                          "echeance": "2027-03-20",
+                          "etat": "solde",
+                          "calcul": "10 000,00 € × 12 / 12 × 160 / 1 000 = 1 600,00 €, budget extraordinaire",
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0021/10051+++",
+                          "reste_centimes": 0,
+                          "reste_reserve_centimes": 0,
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nature": "extraordinaire"
+                        }
+                      ],
+                      "paiements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000d4",
+                          "date": "2027-03-20",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 162500,
+                          "libelle": "Appel pour la toiture, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-0000000000d3",
+                          "affectations": [
+                            {
+                              "dette": "solde_de_depart",
+                              "fonds": "roulement",
+                              "centimes": 2500
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000d3",
+                              "fonds": "roulement",
+                              "centimes": 160000
+                            }
+                          ],
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002"
+                        }
+                      ],
+                      "parts": [
+                        {
+                          "lot": "A2",
+                          "charge": "0193f0a1-7c00-7000-8000-0000000000d5",
+                          "libelle": "Toiture",
+                          "cle": "quotites",
+                          "centimes": 152000,
+                          "calcul": "9 500,00 € × 160 / 1 000 = 1 520,00 €. Appelé avant l'acte : à Nadia",
+                          "piece": "0193f0a1-7c00-7000-8000-0000000000d6",
+                          "fonds": "roulement",
+                          "nature": "extraordinaire"
+                        }
+                      ]
+                    }
+                  },
+                  "vendeur_appel_passe": {
+                    "summary": "Autre cas : travaux votés le 20 mai, Ida avait procuration, Nadia avait déjà payé l'appel",
+                    "description": "Solde : -25,00 - 0,00 + 825,00 + 480,00 = 1 280,00 €. L'appel de 800,00 € passe à Ida le 15 juin : ce que Nadia avait payé devient son avoir (C13).",
+                    "value": {
+                      "lots": [
+                        "A2"
+                      ],
+                      "depart_centimes": -2500,
+                      "depart_le": "2027-01-01",
+                      "depart_pieces": [
+                        "0193f0a1-7c00-7000-8000-000000000083"
+                      ],
+                      "solde_centimes": 128000,
+                      "arrete_le": "2027-06-15",
+                      "roulement_rendu_centimes": 48000,
+                      "sorties": [
+                        {
+                          "lot": "A2",
+                          "le": "2027-06-15",
+                          "jouissance_le": "2027-06-15",
+                          "centimes": 48000,
+                          "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
+                        }
+                      ],
+                      "appels": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000d7",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-12-31",
+                          "lot": "A2",
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002",
+                          "centimes": 80000,
+                          "dont_reserve_centimes": 0,
+                          "echeance": "2027-06-30",
+                          "etat": "passe",
+                          "calcul": "5 000,00 € × 12 / 12 × 160 / 1 000 = 800,00 €, budget extraordinaire voté le 20 mai",
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0021/50063+++",
+                          "reste_centimes": 0,
+                          "reste_reserve_centimes": 0,
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nature": "extraordinaire",
+                          "passe_le": "2027-06-15",
+                          "annule_centimes": 80000
+                        }
+                      ],
+                      "paiements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000d8",
+                          "date": "2027-06-05",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 82500,
+                          "libelle": "Appel pour des travaux, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-0000000000d7",
+                          "affectations": [
+                            {
+                              "dette": "solde_de_depart",
+                              "fonds": "roulement",
+                              "centimes": 2500
+                            },
+                            {
+                              "dette": "avance",
+                              "fonds": "roulement",
+                              "centimes": 80000
+                            }
+                          ],
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002"
+                        }
+                      ],
+                      "parts": []
+                    }
+                  },
+                  "acheteur_appel_passe": {
+                    "summary": "Autre cas : le même appel, chez Ida",
+                    "description": "Solde : -480,00 - 800,00 = -1 280,00 € (C13).",
+                    "value": {
+                      "lots": [
+                        "A2"
+                      ],
+                      "depart_centimes": 0,
+                      "depart_le": "2027-06-15",
+                      "depart_pieces": [],
+                      "solde_centimes": -128000,
+                      "appels": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000d9",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-12-31",
+                          "lot": "A2",
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000046",
+                          "centimes": 80000,
+                          "dont_reserve_centimes": 0,
+                          "echeance": "2027-06-30",
+                          "etat": "envoye",
+                          "calcul": "5 000,00 € × 12 / 12 × 160 / 1 000 = 800,00 €, appel passé de Nadia à Ida le jour de l'acte",
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0021/70069+++",
+                          "reste_centimes": 80000,
+                          "reste_reserve_centimes": 0,
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nature": "extraordinaire",
+                          "remplace": "0193f0a1-7c00-7000-8000-0000000000d7"
+                        }
+                      ],
+                      "paiements": [],
+                      "parts": [],
+                      "entrees": [
+                        {
+                          "lot": "A2",
+                          "le": "2027-06-15",
+                          "jouissance_le": "2027-06-15",
+                          "centimes": 48000,
+                          "reste_centimes": 48000,
                           "iban": "BE71096123456769",
                           "communication": "+++000/0000/02929+++",
                           "compte_inscrit_le": "2027-01-05",
@@ -12685,47 +13105,116 @@
                 "schema": {
                   "$ref": "#/components/schemas/Vente"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
-                  "lot": "0193f0a1-7c00-7000-8000-000000000006",
-                  "numero": "A2",
-                  "motif": "vente",
-                  "etat": "informations_a_donner",
-                  "informations_avant_le": "2027-04-16",
-                  "elements": [
-                    {
-                      "element": "fonds_roulement_et_reserve",
-                      "pieces": [],
-                      "centimes": 1500000
-                    },
-                    {
-                      "element": "arrieres_et_frais",
-                      "centimes": 2500,
-                      "pieces": []
-                    },
-                    {
-                      "element": "appels_pour_la_reserve",
-                      "centimes": 9600,
-                      "pieces": []
-                    },
-                    {
-                      "element": "procedures_en_cours",
-                      "pieces": [],
-                      "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
-                    },
-                    {
-                      "element": "pv_et_decomptes",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000025"
-                      ]
-                    },
-                    {
-                      "element": "dernier_bilan",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000084"
+                "examples": {
+                  "informations": {
+                    "summary": "Le notaire demande les six informations",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
+                      "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                      "numero": "A2",
+                      "motif": "vente",
+                      "etat": "informations_a_donner",
+                      "informations_avant_le": "2027-04-16",
+                      "elements": [
+                        {
+                          "element": "fonds_roulement_et_reserve",
+                          "pieces": [],
+                          "centimes": 1500000
+                        },
+                        {
+                          "element": "arrieres_et_frais",
+                          "centimes": 2500,
+                          "pieces": []
+                        },
+                        {
+                          "element": "appels_pour_la_reserve",
+                          "centimes": 9600,
+                          "pieces": []
+                        },
+                        {
+                          "element": "procedures_en_cours",
+                          "pieces": [],
+                          "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
+                        },
+                        {
+                          "element": "pv_et_decomptes",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000025"
+                          ]
+                        },
+                        {
+                          "element": "dernier_bilan",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000084"
+                          ]
+                        }
                       ]
                     }
-                  ]
+                  },
+                  "acte_constate": {
+                    "summary": "Autre cas : l'acte est constaté, avec une assemblée tenue avant lui",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
+                      "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                      "numero": "A2",
+                      "motif": "vente",
+                      "etat": "acte_constate",
+                      "informations_avant_le": "2027-04-16",
+                      "elements": [
+                        {
+                          "element": "fonds_roulement_et_reserve",
+                          "pieces": [],
+                          "centimes": 1500000
+                        },
+                        {
+                          "element": "arrieres_et_frais",
+                          "centimes": 2500,
+                          "pieces": []
+                        },
+                        {
+                          "element": "appels_pour_la_reserve",
+                          "centimes": 9600,
+                          "pieces": []
+                        },
+                        {
+                          "element": "procedures_en_cours",
+                          "pieces": [],
+                          "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
+                        },
+                        {
+                          "element": "pv_et_decomptes",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000025"
+                          ]
+                        },
+                        {
+                          "element": "dernier_bilan",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000084"
+                          ]
+                        }
+                      ],
+                      "compromis_le": "2027-04-10",
+                      "acte_le": "2027-06-15",
+                      "jouissance_le": "2027-06-15",
+                      "acquereurs": [
+                        {
+                          "nom": "Ida Exemple",
+                          "droit": "propriete",
+                          "numerateur": 1,
+                          "denominateur": 1
+                        }
+                      ],
+                      "assemblees_avant_acte": [
+                        {
+                          "assemblee": "0193f0a1-7c00-7000-8000-0000000000c6",
+                          "acheteur_avait_procuration": true
+                        }
+                      ],
+                      "accord_contraire": false,
+                      "piece": "0193f0a1-7c00-7000-8000-000000000056"
+                    }
+                  }
                 }
               }
             }
@@ -13112,14 +13601,54 @@
                 "schema": {
                   "$ref": "#/components/schemas/Transfert"
                 },
-                "example": {
-                  "etat": "acte_constate",
-                  "roulement_rembourse_centimes": 48000,
-                  "roulement_appele_centimes": 48000,
-                  "charges_sortant_centimes": 10279,
-                  "charges_entrant_centimes": 10521,
-                  "reserve_inchangee": true,
-                  "calcul": "Roulement : 3 000,00 € × 160 / 1 000 = 480,00 €. Nettoyage de janvier : 16,00 € au sortant. Assurance 2027, 1 200,00 € × 160 / 1 000 = 192,00 € : 165 jours sur 365 au sortant, soit 86,79 €, et 105,21 € à l'entrant."
+                "examples": {
+                  "sans_assemblee": {
+                    "summary": "Acte du 15 juin 2027, aucune assemblée depuis le compromis",
+                    "value": {
+                      "acte_le": "2027-06-15",
+                      "jouissance_le": "2027-06-15",
+                      "appels_passes_centimes": 0,
+                      "etat": "acte_constate",
+                      "roulement_rembourse_centimes": 48000,
+                      "roulement_appele_centimes": 48000,
+                      "charges_sortant_centimes": 10279,
+                      "charges_entrant_centimes": 10521,
+                      "reserve_inchangee": true,
+                      "calcul": "Roulement : 3 000,00 € × 160 / 1 000 = 480,00 €. Nettoyage de janvier : 16,00 € au sortant. Assurance 2027, 1 200,00 € × 160 / 1 000 = 192,00 € : 165 jours sur 365 au sortant, soit 86,79 €, et 105,21 € à l'entrant."
+                    }
+                  },
+                  "avec_procuration": {
+                    "summary": "Autre cas : travaux votés le 20 mai, Ida avait procuration",
+                    "description": "Sans procuration, « appels_passes_centimes » vaudrait zéro et l'appel resterait à Nadia (C13).",
+                    "value": {
+                      "acte_le": "2027-06-15",
+                      "jouissance_le": "2027-06-15",
+                      "appels_passes_centimes": 80000,
+                      "etat": "acte_constate",
+                      "roulement_rembourse_centimes": 48000,
+                      "roulement_appele_centimes": 48000,
+                      "charges_sortant_centimes": 10279,
+                      "charges_entrant_centimes": 10521,
+                      "reserve_inchangee": true,
+                      "calcul": "Roulement : 3 000,00 € × 160 / 1 000 = 480,00 €. Nettoyage de janvier : 16,00 € au sortant. Assurance 2027, 1 200,00 € × 160 / 1 000 = 192,00 € : 165 jours sur 365 au sortant, soit 86,79 €, et 105,21 € à l'entrant. Travaux votés le 20 mai : 5 000,00 € × 160 / 1 000 = 800,00 €, déjà appelés à Nadia le 1er juin. Ida avait procuration : ils passent à Ida le 15 juin."
+                    }
+                  },
+                  "avant_la_cloture": {
+                    "summary": "Autre cas : acte du 15 février 2028, avant la clôture de 2027",
+                    "description": "Le fonds de roulement est de 4 000,00 € ce jour-là, mais la base est le permanent : 480,00 €, jamais 640,00 €. Les 160,00 € restants viennent une seule fois, à la clôture (C8).",
+                    "value": {
+                      "acte_le": "2028-02-15",
+                      "jouissance_le": "2028-02-15",
+                      "appels_passes_centimes": 0,
+                      "etat": "acte_constate",
+                      "roulement_rembourse_centimes": 48000,
+                      "roulement_appele_centimes": 48000,
+                      "charges_sortant_centimes": 0,
+                      "charges_entrant_centimes": 0,
+                      "reserve_inchangee": true,
+                      "calcul": "Roulement permanent : 3 000,00 € × 160 / 1 000 = 480,00 €. Aucune charge de 2028 n'est encore validée. L'écart de 2027 ira à Nadia à la clôture, en plus."
+                    }
+                  }
                 }
               }
             }
@@ -13193,11 +13722,26 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "champ_invalide",
-                  "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué.",
-                  "champ": "acte_le"
+                "examples": {
+                  "champ": {
+                    "summary": "Date d'acte absente",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Un champ est absent ou incorrect.",
+                      "action": "Corrigez le champ indiqué.",
+                      "champ": "acte_le"
+                    }
+                  },
+                  "assemblee_oubliee": {
+                    "summary": "Une assemblée tenue avant l'acte n'est pas citée",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "L'assemblée du 20 mai 2027 s'est tenue entre le compromis et l'acte.",
+                      "action": "Dites si l'acheteur y avait procuration.",
+                      "regle": "C13",
+                      "article": "3.94 § 2"
+                    }
+                  }
                 }
               }
             }
@@ -13238,29 +13782,84 @@
               "schema": {
                 "$ref": "#/components/schemas/TransfertDemande"
               },
-              "example": {
-                "acte_le": "2027-06-15",
-                "jouissance_le": "2027-06-15",
-                "acquereurs": [
-                  {
-                    "identite": {
-                      "nature": "humain",
-                      "nom": "Ida Exemple",
-                      "adresse": "Rue Neuve 3, 1000 Bruxelles",
-                      "courriel": "ida@exemple.invalid"
-                    },
-                    "droit": "propriete",
-                    "numerateur": 1,
-                    "denominateur": 1
+              "examples": {
+                "sans_assemblee": {
+                  "summary": "Acte du 15 juin 2027, aucune assemblée depuis le compromis",
+                  "value": {
+                    "acte_le": "2027-06-15",
+                    "compromis_le": "2027-04-10",
+                    "jouissance_le": "2027-06-15",
+                    "acquereurs": [
+                      {
+                        "identite": {
+                          "nature": "humain",
+                          "nom": "Ida Exemple",
+                          "adresse": "Rue Neuve 3, 1000 Bruxelles",
+                          "courriel": "ida@exemple.invalid"
+                        },
+                        "droit": "propriete",
+                        "numerateur": 1,
+                        "denominateur": 1
+                      }
+                    ],
+                    "piece": "0193f0a1-7c00-7000-8000-000000000056"
                   }
-                ],
-                "accord_contraire": false,
-                "piece": "0193f0a1-7c00-7000-8000-000000000056"
+                },
+                "avec_procuration": {
+                  "summary": "Autre cas : travaux votés le 20 mai, Ida avait procuration",
+                  "value": {
+                    "acte_le": "2027-06-15",
+                    "compromis_le": "2027-04-10",
+                    "jouissance_le": "2027-06-15",
+                    "acquereurs": [
+                      {
+                        "identite": {
+                          "nature": "humain",
+                          "nom": "Ida Exemple",
+                          "adresse": "Rue Neuve 3, 1000 Bruxelles",
+                          "courriel": "ida@exemple.invalid"
+                        },
+                        "droit": "propriete",
+                        "numerateur": 1,
+                        "denominateur": 1
+                      }
+                    ],
+                    "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                    "assemblees_avant_acte": [
+                      {
+                        "assemblee": "0193f0a1-7c00-7000-8000-0000000000c6",
+                        "acheteur_avait_procuration": true
+                      }
+                    ]
+                  }
+                },
+                "avant_la_cloture": {
+                  "summary": "Autre cas : acte du 15 février 2028, avant la clôture de 2027",
+                  "value": {
+                    "acte_le": "2028-02-15",
+                    "compromis_le": "2027-12-10",
+                    "jouissance_le": "2028-02-15",
+                    "acquereurs": [
+                      {
+                        "identite": {
+                          "nature": "humain",
+                          "nom": "Ida Exemple",
+                          "adresse": "Rue Neuve 3, 1000 Bruxelles",
+                          "courriel": "ida@exemple.invalid"
+                        },
+                        "droit": "propriete",
+                        "numerateur": 1,
+                        "denominateur": 1
+                      }
+                    ],
+                    "piece": "0193f0a1-7c00-7000-8000-000000000056"
+                  }
+                }
               }
             }
           }
         },
-        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions »."
+        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). Vendre entre la fin d'un exercice et sa clôture est permis (C20)."
       }
     },
     "/api/v1/liens/{jeton}": {
@@ -17803,7 +18402,8 @@
             "maxItems": 200,
             "description": "Des appels à annuler et à renvoyer pour ce qui reste dû, dans la même transaction. « budget » et la période sont les leurs. Refusé si l'appel est soldé, déjà renvoyé, ou si son compte sert encore : le nouveau compte doit être utilisable (C3)."
           }
-        }
+        },
+        "description": "Le serveur choisit la personne appelée. Budget ordinaire : le titulaire du lot. Budget extraordinaire, après une vente : l'acheteur, sauf si le budget est voté par une assemblée tenue entre le compromis et l'acte sans procuration de l'acheteur. Il va alors au vendeur (C13, à confirmer par un juriste)."
       },
       "Appel": {
         "type": "object",
@@ -17848,6 +18448,12 @@
             "type": "string",
             "example": "A2"
           },
+          "titulaire": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000002",
+            "description": "La personne à qui cet appel est adressé. Présent dès que le lot a changé de mains, même pour un appel d'avant l'acte. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit. Lu par la personne et par qui tient ou contrôle les comptes (C8, C19)."
+          },
           "centimes": {
             "type": "integer",
             "format": "int64",
@@ -17871,10 +18477,17 @@
               "envoye",
               "solde",
               "partiel",
-              "renvoye"
+              "renvoye",
+              "passe"
             ],
             "example": "envoye",
-            "description": "« solde » : plus rien à payer. « partiel » : il reste « reste_centimes ». « renvoye » : remplacé par un autre appel, plus rien à payer ici."
+            "description": "« solde » : plus rien à payer. « partiel » : il reste « reste_centimes ». « renvoye » : remplacé par un autre appel, plus rien à payer ici. « passe » : le jour de l'acte, cet appel est passé en entier du vendeur à l'acheteur, plus rien à payer ici (C13)."
+          },
+          "passe_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-06-15",
+            "description": "Avec « passe » : le jour de l'acte."
           },
           "calcul": {
             "type": "string",
@@ -17918,19 +18531,19 @@
             "type": "integer",
             "format": "int64",
             "example": 2500,
-            "description": "Avec « renvoye » : la part de « centimes » reprise par le nouvel appel. Dans un solde, cet appel ne compte plus que pour le reste, déjà payé (C3)."
+            "description": "Avec « renvoye » ou « passe » : la part de « centimes » reprise par le nouvel appel. Dans un solde, cet appel ne compte plus que pour le reste, déjà payé (C3). Avec « passe », c'est tout le montant : ce que le vendeur avait payé devient son avoir (C13)."
           },
           "remplace_par": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-00000000009c",
-            "description": "Avec « renvoye » : le nouvel appel."
+            "description": "Avec « renvoye » ou « passe » : le nouvel appel. Le vendeur ne le reçoit pas pour un appel passé, car il est à l'acheteur."
           },
           "remplace": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000019",
-            "description": "L'appel que celui-ci renvoie. Il garde le rang de cet appel dans l'ordre des dettes."
+            "description": "L'appel que celui-ci renvoie, ou qui est passé du vendeur à l'acheteur. Il garde le rang de cet appel dans l'ordre des dettes. Passé du vendeur, il garde aussi son échéance ou, si elle est dépassée, échoit le jour de la confirmation."
           },
           "nature": {
             "type": "string",
@@ -18041,7 +18654,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000002",
-            "description": "Avec « rembourse » : la personne remboursée. Avec un paiement : l'ancien titulaire, s'il paie après la vente (C8). Une personne qui n'a jamais détenu ce lot est refusée."
+            "description": "Avec « rembourse » : la personne remboursée, exigée. Avec un paiement : la personne qui paie, si le lot a changé de mains. Absent d'un paiement : qui détenait le lot le jour « recu_le ». Une personne qui n'a jamais détenu ce lot est refusée (C8, C19)."
           },
           "iban": {
             "type": "string",
@@ -18162,7 +18775,7 @@
                 "$ref": "#/components/schemas/PersonneCitee"
               }
             ],
-            "description": "Qui a payé, si ce n'est pas un copropriétaire."
+            "description": "Qui a payé, dès que l'argent n'est pas la part d'un lot : un tiers par son nom, un copropriétaire, pour un loyer par exemple, par son identifiant (C16)."
           },
           "affectations": {
             "type": "array",
@@ -18181,7 +18794,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000002",
-            "description": "L'ancien titulaire du lot, si ce mouvement est le sien et non celui du titulaire en cours (C8)."
+            "description": "La personne à qui ce paiement ou ce remboursement appartient. Présent dès que le lot a changé de mains, même pour un mouvement d'avant l'acte : l'acte n'en déplace aucun (C19). À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit."
           }
         },
         "description": "Un mouvement d'un compte ou de la caisse, avec son origine (C16). Pour un mouvement qui n'est pas le sien, un copropriétaire ne voit ni « lot », ni « appel », ni « payeur », ni « titulaire », ni « affectations », et le libellé ne nomme ni lot, ni personne. Le nouveau titulaire d'un lot ne voit pas les mouvements de l'ancien, ni l'inverse."
@@ -18447,7 +19060,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Appel"
-            }
+            },
+            "description": "Mes appels, et eux seuls. Un appel « passe » reste lisible chez le vendeur, pour zéro, et l'acheteur a le sien (C13)."
           },
           "parts": {
             "type": "array",
@@ -18500,13 +19114,20 @@
             "type": "string",
             "example": "2027-06-15",
             "format": "date",
-            "description": "Présent si je n'ai plus de lot : le jour de l'acte de vente. Aucun appel ne s'y ajoute ensuite, et ma part des charges s'arrête à la jouissance de l'acheteur. S'y ajoutent encore mes paiements, mes remboursements et, à la clôture, mon écart. Rien du nouveau titulaire (C8)."
+            "description": "Présent si je n'ai plus de lot : le jour de l'acte de la dernière vente. Ma part des charges ordinaires s'arrête la veille de la jouissance de l'acheteur, voir « sorties ». S'ajoutent encore : mes paiements, mes remboursements, mon écart à la clôture et, seule exception pour les appels, celui de frais extraordinaires décidés entre le compromis et l'acte sans procuration de l'acheteur (C13). Rien du nouveau titulaire (C8)."
           },
           "roulement_rendu_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 48000,
             "description": "Après une vente : ma part du roulement permanent, rendue par l'ACP, en centimes. Somme des « sorties ». Elle s'ajoute à mon solde (C8)."
+          },
+          "sorties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sortie"
+            },
+            "description": "Une ligne par lot vendu depuis que l'ACP est dans KoproGo, avec ses deux dates. Absent sinon."
           },
           "entrees": {
             "type": "array",
@@ -19071,10 +19692,22 @@
             "minimum": 0,
             "example": 0
           },
+          "compromis_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-04-10",
+            "description": "Le jour du compromis. Absent d'un décès (C13)."
+          },
           "acte_le": {
             "type": "string",
             "example": "2027-06-15",
             "format": "date"
+          },
+          "jouissance_le": {
+            "type": "string",
+            "example": "2027-06-15",
+            "format": "date",
+            "description": "Le premier jour où l'acheteur peut jouir des parties communes. Les charges ordinaires se partagent ce jour-là, qui est à l'acheteur (C13)."
           },
           "acquereurs": {
             "type": "array",
@@ -19082,12 +19715,25 @@
               "$ref": "#/components/schemas/Acquereur"
             }
           },
+          "assemblees_avant_acte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssembleeAvantActe"
+            },
+            "description": "Les assemblées tenues entre le compromis et l'acte. Absent s'il n'y en a pas."
+          },
+          "accord_contraire": {
+            "type": "boolean",
+            "example": false,
+            "description": "Vrai si vendeur et acheteur ont convenu d'autre chose entre eux. C'est une note : les comptes de l'ACP ne changent pas (C13)."
+          },
           "piece": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000056"
           }
-        }
+        },
+        "description": "Le dossier d'une vente. L'administratrice ne le lit pas : elle ne voit que « VenteDuLot ». « jouissance_le », « compromis_le », « assemblees_avant_acte » et « accord_contraire » sont présents une fois l'acte constaté."
       },
       "LienDemande": {
         "type": "object",
@@ -19162,19 +19808,26 @@
           "acte_le",
           "jouissance_le",
           "acquereurs",
-          "accord_contraire",
           "piece"
         ],
         "properties": {
           "acte_le": {
             "type": "string",
             "example": "2027-06-15",
-            "format": "date"
+            "format": "date",
+            "description": "Le jour de l'acte. Le roulement et le solde changent de main ce jour-là (C8)."
+          },
+          "compromis_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-04-10",
+            "description": "Le jour du compromis, au plus tard celui de l'acte. Exigé pour une vente, refusé pour un décès, facultatif pour un autre transfert (C13)."
           },
           "jouissance_le": {
             "type": "string",
             "example": "2027-06-15",
-            "format": "date"
+            "format": "date",
+            "description": "Le premier jour où l'acheteur peut jouir des parties communes. Les charges ordinaires se partagent ce jour-là, qui est à l'acheteur (C13)."
           },
           "acquereurs": {
             "type": "array",
@@ -19184,9 +19837,18 @@
             "minItems": 1,
             "maxItems": 200
           },
+          "assemblees_avant_acte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssembleeAvantActe"
+            },
+            "maxItems": 50,
+            "description": "Une ligne par assemblée tenue entre le compromis et l'acte. Une assemblée connue de KoproGo et oubliée est refusée, avec sa date. Absent s'il n'y en a pas."
+          },
           "accord_contraire": {
             "type": "boolean",
-            "example": false
+            "example": false,
+            "description": "Vrai si vendeur et acheteur ont convenu d'autre chose entre eux. C'est une note : les comptes de l'ACP ne changent pas (C13)."
           },
           "piece": {
             "type": "string",
@@ -19194,12 +19856,16 @@
             "example": "0193f0a1-7c00-7000-8000-000000000056",
             "description": "L'avis du notaire, ou l'acte avec le prix masqué de préférence : l'administratrice lit cette pièce (S1)."
           }
-        }
+        },
+        "description": "Pour une vente (« motif » à « vente »), « compromis_le » est exigé. Pour un décès, il est refusé : seule la date du transfert compte (C13)."
       },
       "Transfert": {
         "type": "object",
         "additionalProperties": false,
         "required": [
+          "acte_le",
+          "jouissance_le",
+          "appels_passes_centimes",
           "roulement_rembourse_centimes",
           "roulement_appele_centimes",
           "charges_sortant_centimes",
@@ -19209,6 +19875,25 @@
           "calcul"
         ],
         "properties": {
+          "acte_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-06-15",
+            "description": "Le jour de l'acte : roulement et solde."
+          },
+          "jouissance_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-06-15",
+            "description": "Le jour de la jouissance : charges ordinaires."
+          },
+          "appels_passes_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0,
+            "minimum": 0,
+            "description": "Les appels déjà envoyés au vendeur pour des frais extraordinaires décidés par une assemblée où l'acheteur avait procuration. Ils passent à l'acheteur le jour de l'acte, pour le même montant, en centimes (C13)."
+          },
           "roulement_rembourse_centimes": {
             "type": "integer",
             "format": "int64",
@@ -19225,13 +19910,13 @@
             "type": "integer",
             "format": "int64",
             "example": 10000,
-            "description": "Montant en centimes"
+            "description": "La part du vendeur dans les charges ordinaires déjà validées de l'exercice de la jouissance, en centimes (C13). Pour information : elle ne change aucun solde avant la clôture."
           },
           "charges_entrant_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 12000,
-            "description": "Montant en centimes"
+            "description": "La part de l'acheteur dans ces mêmes charges, en centimes : le reste, au centime."
           },
           "reserve_inchangee": {
             "type": "boolean",
@@ -19250,7 +19935,8 @@
             "example": "Voir l'exemple.",
             "description": "Comment chaque montant est obtenu."
           }
-        }
+        },
+        "description": "Ce que la confirmation de l'administratrice inscrira. Lu par le syndic qui constate l'acte."
       },
       "DossierVente": {
         "type": "object",
@@ -20158,6 +20844,28 @@
           }
         },
         "description": "Un acquéreur, tel que le syndic l'envoie. Son adresse et son courriel ne sont rendus qu'à l'administratrice, dans « a_inscrire » (S1)."
+      },
+      "AssembleeAvantActe": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Ce que le dossier de vente dit d'une assemblée tenue entre le compromis et l'acte (C13).",
+        "required": [
+          "assemblee",
+          "acheteur_avait_procuration"
+        ],
+        "properties": {
+          "assemblee": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000c6",
+            "description": "Une assemblée de cette ACP, tenue entre le compromis et l'acte, ces deux jours compris."
+          },
+          "acheteur_avait_procuration": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si l'acheteur avait procuration du vendeur pour y assister. Les frais extraordinaires qu'elle a décidés sont alors à l'acheteur, sinon au vendeur, quelle que soit la date de leur appel (C13)."
+          }
+        }
       },
       "VenteDuLot": {
         "type": "object",
@@ -21193,6 +21901,7 @@
         "required": [
           "lot",
           "le",
+          "jouissance_le",
           "centimes",
           "reste_centimes",
           "iban",
@@ -21211,6 +21920,12 @@
             "example": "2027-06-15",
             "format": "date",
             "description": "Le jour de l'acte. Pour ce lot, le solde part de zéro ce jour-là."
+          },
+          "jouissance_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-06-15",
+            "description": "Le premier jour où je jouis des parties communes : ma part des charges ordinaires commence ce jour-là (C13)."
           },
           "centimes": {
             "type": "integer",
@@ -21244,6 +21959,47 @@
             "type": "string",
             "example": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
             "description": "Le nom de l'ACP, titulaire du compte."
+          },
+          "calcul": {
+            "type": "string",
+            "example": "3 000,00 € × 160 / 1 000 = 480,00 €",
+            "description": "Le roulement permanent, selon les quotités du lot (C8)."
+          }
+        }
+      },
+      "Sortie": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Un lot vendu, avec le roulement rendu au vendeur (C8). Lu par le seul vendeur.",
+        "required": [
+          "lot",
+          "le",
+          "jouissance_le",
+          "centimes",
+          "calcul"
+        ],
+        "properties": {
+          "lot": {
+            "type": "string",
+            "example": "A2"
+          },
+          "le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-06-15",
+            "description": "Le jour de l'acte. Le roulement est rendu et le solde arrêté ce jour-là."
+          },
+          "jouissance_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-06-15",
+            "description": "Le premier jour où l'acheteur jouit des parties communes. Ma part des charges ordinaires s'arrête la veille (C13)."
+          },
+          "centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 48000,
+            "description": "La part du lot dans le roulement permanent, rendue par l'ACP, en centimes."
           },
           "calcul": {
             "type": "string",

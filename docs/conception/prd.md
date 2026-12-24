@@ -319,6 +319,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     Tout le reste lui est refusé. Les copropriétaires sont prévenus.
   - Une chaudière casse pendant ce temps : Bruno encode, valide et paie la réparation. Son
     motif est visible de tous.
+  - Pendant ce temps, Bruno n'encode aucun paiement reçu, n'appelle pas, ne rembourse pas et ne clôt
+    aucun exercice : cela n'a rien d'urgent. Nadia paie quand même son appel. Claire, une fois
+    syndic, ou Karim, le comptable, inscrit ce paiement à sa vraie date.
   - Sans syndic, aucun paiement ne part.
   - Sans syndic, Paul convoque au nom du conseil et écrit le seul point permis : nommer un
     syndic.
@@ -333,9 +336,11 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@happy` : passage en mode restreint, puis nomination ; sans syndic, Paul convoque,
     tient la séance et dépose le PV qui nomme Claire.
   - `@negative` : paiement non urgent en mode restreint ; un second point ajouté par Paul ;
-    Nadia, qui n'a pas convoqué, ne note pas la séance.
+    Nadia, qui n'a pas convoqué, ne note pas la séance ; Bruno, échu, encode le paiement reçu de
+    Nadia : refusé, règle M3.
   - `@edge` : aux Bornes, sans conseil ni président connu, L1 et L2 ont 200 quotités et
-    convoquent ; L1 seul, à 199, est refusé.
+    convoquent ; L1 seul, à 199, est refusé ; Claire inscrit en mai un paiement reçu en avril, le
+    mouvement est daté d'avril.
   - `@security` : le conseil ne reçoit aucun pouvoir du syndic par défaut ; Paul ne tient
     pas une autre assemblée, et plus rien une fois le PV transmis ; parmi les destinataires,
     Paul ne voit aucune adresse, puis plus aucun nom une fois le PV transmis.
@@ -739,8 +744,9 @@ lots.
 - **Tests** :
   - `@happy` : charge générale, puis clé « ascenseur ».
   - `@negative` : facture sans pièce, montant nul.
-  - `@edge` : 0,01 € ; égalité des restes, départagée par l'ordre des lots de l'acte ;
-    note de crédit ; vente du lot en cours de période.
+  - `@edge` : 0,01 €, tout va au lot A1, les autres à 0,00 € ; égalité des restes, départagée par
+    l'ordre des lots de l'acte ; note de crédit de -100,01 €, mêmes parts avec le signe inversé ;
+    vente du lot en cours de période, la part d'A2 se partage au jour de la jouissance (FR-043).
   - `@security` : la part se calcule sur le serveur, jamais reçue de l'écran.
 
 #### FR-032 : Valider et payer
@@ -804,7 +810,7 @@ lots.
 #### FR-033 : Appeler les fonds
 - **En tant que** syndic, **je veux** envoyer à chacun sa part, **afin de** financer le
   budget voté.
-- **Règles** : C1, C2, C3, C5. **Loi** : 3.86 § 3. **Brief** : capacité 5.
+- **Règles** : C1, C2, C3, C5, C13. **Loi** : 3.86 § 3. **Brief** : capacité 5.
 - **Critères** :
   - Budget de 12 000 €, et 600 € de réserve : l'appel du trimestre dit à Nadia 504,00 €, dont
     24,00 € pour la réserve.
@@ -824,12 +830,19 @@ lots.
 
     Avant et après ces renvois : 15 378,99 € de trésorerie et 2 671,00 € dus font 5 899,99 € de
     roulement et 12 150,00 € de réserve, soit 18 049,99 €.
+  - Après une vente, un appel de travaux est au nom de l'acheteur. Une seule exception : le budget a
+    été voté par une assemblée tenue entre le compromis et l'acte, sans procuration de l'acheteur.
+    L'appel est alors au nom du vendeur, même envoyé après l'acte (FR-043). (Décidé par délégation
+    du PO, à confirmer par un juriste)
+  - Dès qu'un lot a changé de mains, chacun de ses appels dit à qui il est adressé. Cette personne le
+    lit, ainsi que les titres qui tiennent ou contrôlent les comptes. L'autre ne le lit pas.
   - Personne ne reçoit le total comme somme due.
 - **Tests** :
   - `@happy` : appel trimestriel ; appel d'Omar renvoyé sur le nouveau compte.
   - `@negative` : appel sans budget voté ; sans compte inscrit pour l'ACP ; mois déjà appelé ;
     renvoi d'un appel soldé, d'un appel déjà renvoyé, ou dont le compte sert encore.
-  - `@edge` : lot vendu entre deux appels ; usufruit, chaque titulaire est averti ; appel envoyé
+  - `@edge` : lot vendu entre deux appels, le premier reste à Nadia et le second est à Ida ; usufruit,
+    chaque titulaire est averti ; appel envoyé
     pendant les sept jours d'un nouveau compte, il porte l'ancien ; renvoi refusé au sixième
     jour, accepté au septième ; appel de Nadia renvoyé pour 25,00 €, qui garde son rang ; elle
     paie avec l'ancienne communication, son lot est reconnu.
@@ -868,7 +881,10 @@ lots.
   - Une somme due à l'ACP avant KoproGo par un tiers, par exemple 200,00 €, s'encaisse de même :
     la trésorerie monte de 200,00 €, la créance baisse d'autant, les fonds ne bougent pas.
   - Lin loue le jardin de l'ACP : ce loyer s'encaisse sans lot, Lin comme payeur. Il n'éteint pas
-    ses appels. (Décidé par délégation du PO, à confirmer par un comptable)
+    ses appels. (Décidé par délégation du PO, à confirmer par un comptable) Dès que l'argent n'est
+    pas la part d'un lot, le payeur est nommé : un tiers par son nom, Lin par son identifiant.
+  - Dès qu'un lot a changé de mains, chacun de ses paiements et remboursements dit à qui il
+    appartient, même ceux d'avant l'acte. L'acte n'en déplace aucun.
   - Paul paie 600,00 € pour un appel de 504,00 € : son avoir est de 96,00 €. Bruno peut le
     rembourser, sur pièce, sur le compte de Paul, jamais au-delà. Sinon, l'appel suivant de
     504,00 € ne laisse que 408,00 € à payer. (Décidé par délégation du PO, à confirmer par un
@@ -890,8 +906,9 @@ lots.
     plus que l'avoir.
   - `@edge` : même paiement encodé deux fois, signalé ; paiement mal attribué, corrigé
     par contre-passation, qui refait l'ordre des dettes éteintes ; un avoir s'impute sur
-    l'appel suivant ; l'avoir exact est remboursé ; un appel envoyé entre-temps réduit l'avoir,
-    le remboursement est refusé.
+    l'appel suivant ; l'avoir exact est remboursé ; après la vente du 15 juin, le paiement de Nadia
+    du 12 avril porte son nom ; un paiement du 10 juin encodé le 20, sans titulaire, est à Nadia ; un
+    appel envoyé entre-temps réduit l'avoir, le remboursement est refusé.
   - `@security` : le solde d'un autre reste caché, sauf aux titres qui tiennent ou
     contrôlent les comptes ; Anne, qui encode, ne rembourse pas ; sans syndic, aucun
     remboursement ; avec un code de plus de quinze minutes, non plus ; l'IBAN de Paul ne sort ni
@@ -1045,23 +1062,49 @@ lots.
 #### FR-043 : Vendre un lot
 - **En tant que** syndic, **je veux** répondre au notaire dans les délais, **afin que**
   la vente se passe bien.
-- **Règles** : B9, C7, C8, C13, S1. **Loi** : 3.94, 3.95. **Brief** : capacité 6.
+- **Règles** : B9, C7, C8, C13, C19, C20, S1. **Loi** : 3.94, 3.95. **Brief** : capacité 6.
 - **Critères** :
   - Avant la vente : les six informations, sous quinze jours.
   - À l'acte : les quatre relevés, sous trente jours, par lien signé, qui vit trente jours au
     plus. Le notaire reçoit aussi la liste des participants s'il la demande.
-  - L'acheteur porte les charges ordinaires dès qu'il jouit des parties communes. Une
-    charge à cheval sur cette date est partagée au jour près.
+  - Deux jours comptent, et le décompte montre les deux. Au jour de l'acte : le roulement et le
+    changement de solde. Au jour de la jouissance : les charges ordinaires. (Décidé par délégation
+    du PO)
+  - L'acheteur porte les charges ordinaires dès le jour où il jouit des parties communes, ce jour
+    compris. Une charge avec une période est partagée au jour près sur cette période : la part du
+    vendeur s'arrondit au centime le plus proche, l'acheteur a le reste. Une charge sans période va
+    à qui jouissait du lot à sa date. (Décidé par délégation du PO, à confirmer par un comptable)
+  - Bruno note la date du compromis et, pour chaque assemblée tenue du compromis à l'acte, si Ida
+    avait procuration. Un décès n'a pas de compromis. (Décidé par délégation du PO, à confirmer par un
+    juriste)
+  - Les frais extraordinaires ne se partagent pas au jour près. Décidés avant le compromis : appelés
+    avant l'acte, ils sont à Nadia ; appelés après, à Ida. Décidés après l'acte, ils sont à Ida.
+    Entre les deux, tout dépend de la procuration. Exemple : compromis le 10 avril, assemblée le
+    20 mai, acte le 15 juin, 5 000,00 € votés, soit 800,00 € pour A2. (Décidé par délégation du PO,
+    à confirmer par un juriste)
+
+    | L'appel part | Ida avait procuration | Ida n'en avait pas |
+    |---|---|---|
+    | Le 1er juillet, après l'acte | Ida doit 800,00 € | Nadia doit 800,00 € |
+    | Le 1er juin, avant l'acte | Nadia est appelée, puis les 800,00 € passent à Ida le jour de l'acte | Nadia doit 800,00 € |
+
+    Si Nadia avait déjà payé, ces 800,00 € deviennent son avoir : avec ses 480,00 € de roulement, son
+    solde est de 1 280,00 €, et celui d'Ida de -1 280,00 €.
+  - Vendeur et acheteur peuvent convenir d'autre chose. Le dossier le note, les comptes de l'ACP ne
+    changent pas : ils le règlent entre eux. (Décidé par délégation du PO, à confirmer par un juriste)
   - Bruno constate l'acte avec sa pièce. Sofia lit cet acte, et lui seul, puis confirme le
     nouveau titulaire. Elle ne voit ni les six informations, ni les relevés.
   - La pièce peut être l'avis du notaire, ou l'acte avec le prix masqué. L'écran le conseille à
     Bruno avant le dépôt.
-  - Après l'acte : la part du lot A2 dans le roulement de 3 000,00 €, soit 480,00 €, est
-    remboursée à Nadia et appelée chez l'acheteur. La réserve ne bouge pas.
+  - Après l'acte : la part du lot A2 dans le roulement permanent de 3 000,00 €, soit 480,00 €, est
+    remboursée à Nadia et appelée chez l'acheteur. La réserve ne bouge pas. Ni l'écart d'un exercice
+    pas encore clos, ni une avance de travaux, ni un loyer reçu n'entrent dans cette base. (Décidé par
+    délégation du PO, à confirmer par un comptable)
   - Nadia n'a plus de lot, mais relit son seul décompte, arrêté au jour de l'acte. (Décidé par
     délégation du PO)
-  - Ses charges s'arrêtent là. Ce que Nadia paie ou reçoit ensuite s'y ajoute, comme ses
-    480,00 € de roulement. (Décidé par délégation du PO, à confirmer par un comptable)
+  - Ses charges ordinaires s'arrêtent à la jouissance. Ce que Nadia paie ou reçoit ensuite s'y
+    ajoute, comme ses 480,00 € de roulement. (Décidé par délégation du PO, à confirmer par un
+    comptable)
   - Ida achète A2. Son solde part de zéro au jour de l'acte. « Ma part » lui montre les 480,00 €
     appelés à l'entrée, le compte où les payer et ce qu'il en reste dû. C'est sa dette la plus
     ancienne. (Décidé par délégation du PO, à confirmer par un comptable)
@@ -1081,22 +1124,51 @@ lots.
 
     Solde : départ, moins appelé, plus payé, plus roulement, plus écart. Les deux écarts font les
     160,00 € du lot, soit 1 920,00 € appelés moins 1 760,00 € de charges.
+  - Autre cas : Nadia vend le 15 février 2028, avant la clôture de 2027. La base est la même, et
+    l'écart de 2027 revient à Nadia, une seule fois. (Décidé par délégation du PO, à confirmer par
+    un comptable)
+
+    | En € | Trésorerie | Dû par les lots | Roulement | Réserve | Égalité | Nadia | Ida |
+    |---|---|---|---|---|---|---|---|
+    | Avant la vente | 16 600,00 | 0,00 | 4 000,00 | 12 600,00 | 16 600,00 | 0,00 | 0,00 |
+    | Vente : 3 000,00 × 160 / 1 000 | 16 600,00 | 0,00 | 4 000,00 | 12 600,00 | 16 600,00 | 480,00 | -480,00 |
+    | Clôture de 2027 le 15 mars | 16 600,00 | -1 000,00 | 3 000,00 | 12 600,00 | 15 600,00 | 640,00 | -480,00 |
+  - Autre cas : 10 000,00 € de travaux appelés en mars, dont 1 600,00 € payés par Nadia, et facturés en
+    septembre, après la vente du 15 juin. Le roulement rendu reste de 480,00 €. (Décidé par délégation
+    du PO, à confirmer par un comptable)
+
+    | Les travaux coûtent | Part d'A2 | À la clôture |
+    |---|---|---|
+    | 10 000,00 € | 1 600,00 € | rien, ni pour Nadia, ni pour Ida |
+    | 9 500,00 € | 1 520,00 € | Nadia reçoit 80,00 € |
+    | 10 500,00 € | 1 680,00 € | Ida doit 80,00 € |
 - **Tests** :
   - `@happy` : vente du lot A2 par Nadia, de la demande du notaire à la confirmation, sur
     l'avis du notaire ; Nadia retrouve ensuite son remboursement de 480,00 € ; Ida voit les
     480,00 € appelés.
-  - `@negative` : transfert sans date d'acte, ou sans l'acte ; paiement après l'acte au nom d'une
+  - `@negative` : transfert sans date d'acte, ou sans l'acte ; vente sans date de compromis, ou
+    compromis daté d'après l'acte ; décès avec un compromis ; assemblée du 20 mai oubliée, le refus
+    la nomme ; assemblée d'une autre ACP ; paiement après l'acte au nom d'une
     personne qui n'a jamais détenu ce lot.
-  - `@edge` : appel voté entre le compromis et l'acte, avec puis sans procuration de
-    l'acheteur ; décès au lieu d'une vente ; lien demandé pour trente jours, puis trente et un,
-    refusé ; Nadia paie une dette après l'acte, son solde bouge, celui d'Ida non ; clôture après
-    la vente, chacune a son écart ; Ida avait déjà un lot, son départ ne change pas.
+  - `@edge` : les quatre cases du tableau des 800,00 €, une par une ; assemblée le jour même du
+    compromis ou de l'acte, elle compte comme tenue entre les deux et le dossier la demande ; acte le
+    15 juin et jouissance le 1er juillet, 11 000,00 € de charges sur l'année : 181 jours sur 365,
+    872,77 € pour Nadia et 887,23 € pour Ida, le roulement restant dû au 15 juin ; facture sans
+    période datée du 30 juin, elle est à Nadia, datée du 1er juillet, à Ida ; vente le 15 février
+    2028, Nadia a 480,00 € puis 640,00 € après la clôture, Ida reste à -480,00 € ; travaux à
+    9 500,00 €, Nadia reçoit 80,00 €, à 10 500,00 €, Ida doit 80,00 € ; décès au lieu d'une vente,
+    aucun compromis demandé, un appel de travaux envoyé après le transfert est à l'héritier ; accord
+    contraire noté, aucun montant ne change ; lien demandé pour trente jours, accepté, puis trente et
+    un, refusé ; Nadia paie une dette après l'acte, son solde bouge, celui d'Ida non ; clôture après
+    la vente, Nadia a 164,38 € et Ida doit 4,38 € ; Ida avait déjà un lot, son départ reste celui de
+    ce lot à la reprise.
   - `@security` : le lien donne ce dossier seul, expire, se révoque, et chaque ouverture est
     inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre pièce, et plus rien
     une fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces, ni les comptes,
-    ni ce que doit ou paie l'acheteur, et Ida ne lit ni les paiements, ni l'écart de Nadia ; le
-    jeton du lien ne se retrouve dans aucun journal ; l'adresse et le courriel d'Ida, envoyés par
-    Bruno, ne reviennent que chez Sofia, jusqu'à sa confirmation, et jamais dans le dossier de vente.
+    ni ce que doit ou paie l'acheteur, même pour un appel passé de l'une à l'autre, et Ida ne lit ni
+    les paiements, ni l'écart de Nadia ; le jeton du lien ne se retrouve dans aucun journal ;
+    l'adresse et le courriel d'Ida, envoyés par Bruno, ne reviennent que chez Sofia, jusqu'à sa
+    confirmation, et jamais dans le dossier de vente.
 
 #### FR-044 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,
@@ -1312,6 +1384,12 @@ met à jour ni ne se supprime en SQL.
   copropriétaire à son décompte (FR-043, C8).
 - Un copropriétaire peut-il choisir la dette que son paiement éteint ? En attendant, c'est la
   plus ancienne (FR-034, C19).
+- Des travaux votés entre le compromis et l'acte, sans procuration de l'acheteur, sont au vendeur.
+  Une assemblée tenue le jour même du compromis ou de l'acte compte comme tenue entre les deux. Un
+  appel déjà envoyé au vendeur passe à l'acheteur s'il avait procuration (FR-043, C13).
+- Un accord contraire entre vendeur et acheteur ne change pas les comptes de l'ACP (FR-043, C13).
+- Le cinquième anniversaire de la réception provisoire : le premier exercice où la réserve est due
+  est celui qui contient ce jour (FR-030, C2).
 - Les délais se comptent en jours calendrier, à l'heure de Bruxelles.
 
 ### À confirmer par un comptable
@@ -1327,6 +1405,8 @@ met à jour ni ne se supprime en SQL.
 - L'avoir d'un lot se rembourse-t-il quand la même personne doit pour un autre lot ? (C19)
 - La base du roulement rendu à la vente : le roulement permanent, sans l'écart d'un exercice pas
   encore clos, ni avance de travaux, ni argent reçu sans lot (C8).
+- Le partage d'une charge ordinaire au jour de la jouissance, au centime, et une charge sans période
+  à sa date (C13).
 - La reprise en cours d'exercice : deux montants de roulement, et leur différence rendue à la
   première clôture à qui avait le lot le jour de la reprise (C8).
 - Que faire de travaux appelés avant la reprise et pas encore facturés ? (section 3)
