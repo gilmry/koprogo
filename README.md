@@ -1,3 +1,12 @@
+> [!WARNING]
+> **Archive : ne pas déployer.** Cette branche garde l'ancien KoproGo tel qu'il
+> était le 24 décembre 2026. Elle ne reçoit plus ni correctif ni mise à jour de
+> sécurité, et ses défauts connus restent ouverts. Le nouveau KoproGo repart de
+> zéro sur la branche `main`.
+>
+> **Archive: do not deploy.** This branch is unmaintained and receives no
+> security fixes.
+
 # 🏢 KoproGo - Plateforme Communautaire pour l'Habitat Collectif
 
 > **Trois façons d'utiliser KoproGo** : Gestion complète de copropriété • Modules communautaires seuls (SEL, partage) • Soutien aux valeurs (écologie, opensource, solidarité)
