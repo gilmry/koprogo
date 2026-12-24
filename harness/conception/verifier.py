@@ -507,7 +507,15 @@ def verifier_exemples(api, modele):
         b, lots = exemple("POST /budgets", "201"), quotites()
         annee = 12 * sum(lots.values())
         total, reserve = b["total_centimes"] + b["reserve_centimes"], b["reserve_centimes"]
-        for ou, x in partout("dont_reserve_centimes"):
+        montres = partout("dont_reserve_centimes")
+        annules = {
+            x["identifiant"]: x["annule_centimes"] for _, x in montres if "annule_centimes" in x
+        }
+        for ou, x in montres:
+            if "remplace" in x:
+                # C3 : un appel renvoyé ne redemande que ce qui restait dû.
+                egal("appel renvoyé : montant", x["centimes"], annules.get(x["remplace"]), ou)
+                continue
             part = mois(x) * lots[x["lot"]]
             egal("appel : montant", x["centimes"], total * part // annee, ou)
             egal("appel : réserve", x["dont_reserve_centimes"], reserve * part // annee, ou)
@@ -556,17 +564,37 @@ def verifier_exemples(api, modele):
         egal("vente : roulement appelé", x["roulement_appele_centimes"], roulement)
 
     def ma_part():
-        x = exemple("GET /ma-part", "200")
-        appele, paye = (sum(z["centimes"] for z in x[k]) for k in ("appels", "paiements"))
-        egal("ma part : solde", x["solde_centimes"], x["depart_centimes"] - appele + paye)
-        lots = exemple("GET /lots", "200")["elements"]
-        lot = next(z["identifiant"] for z in lots if z["numero"] == x["lots"][0])
-        for quoi, route, code, champ in (
-            ("départ", "POST /reprise", "demande", "depart_centimes"),
-            ("solde du lot", "GET /exercices/{exercice}", "200", "solde_centimes"),
-        ):
-            soldes = {s["lot"]: s["centimes"] for s in exemple(route, code)["soldes"]}
-            egal(f"ma part : {quoi}", x[champ], soldes[lot])
+        numeros_des_lots = {
+            z["numero"]: z["identifiant"] for z in exemple("GET /lots", "200")["elements"]
+        }
+        for ou, x in partout("depart_centimes"):
+            # C3 : un appel renvoyé ne compte plus que pour ce qui en est déjà payé.
+            du = {z["identifiant"]: z["centimes"] - z.get("annule_centimes", 0) for z in x["appels"]}
+            paye = sum(z["centimes"] for z in x["paiements"])
+            # C8 : la part du roulement rendue au vendeur s'ajoute à son solde.
+            attendu = x["depart_centimes"] - sum(du.values()) + paye
+            attendu += x.get("roulement_rendu_centimes", 0)
+            egal("ma part : solde", x["solde_centimes"], attendu, ou)
+            eteint = [a for z in x["paiements"] for a in z.get("affectations", ())]
+            for z in x["appels"]:
+                i = z["identifiant"]
+                reste = du[i] - sum(a["centimes"] for a in eteint if a.get("appel") == i)
+                egal(f"ma part : reste de l'appel {i}", z["reste_centimes"], reste, ou)
+            lot = numeros_des_lots[x["lots"][0]]
+            depart = exemple("POST /reprise", "demande")["soldes"]
+            egal(
+                "ma part : départ",
+                [x["depart_centimes"]],
+                [s["centimes"] for s in depart if s["lot"] == lot],
+                ou,
+            )
+            # C8 : le solde du vendeur est tenu à part de celui du nouveau titulaire.
+            soldes = [
+                s["centimes"]
+                for s in exemple("GET /exercices/{exercice}", "200")["soldes"]
+                if s["lot"] == lot and ("ancien_titulaire" in s) == ("arrete_le" in x)
+            ]
+            egal("ma part : solde du lot", [x["solde_centimes"]], soldes, ou)
 
     def convocation():
         x = exemple("POST /assemblees/{assemblee}/convocation", "201")

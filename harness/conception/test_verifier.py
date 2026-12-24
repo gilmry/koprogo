@@ -476,6 +476,62 @@ class Conception(unittest.TestCase):
         self.exemple("GET /acps/{acp}/ma-part", "200")["solde_centimes"] += 1
         self.vu(self.exemples(), "ma part : solde")
 
+    # Deux cas que le contrat permet et qu'aucun exemple ne montre encore : on les fabrique.
+
+    def appel_renvoye(self):
+        """L'ACP a changé de compte : l'appel de A2 repart pour les 25,00 € qui restent."""
+        x = self.exemple("GET /acps/{acp}/ma-part", "200")
+        ancien = x["appels"][0]
+        neuf = copy.deepcopy(ancien)
+        ancien.update(etat="renvoye", annule_centimes=2500, reste_centimes=0)
+        ancien.update(reste_reserve_centimes=0, remplace_par="neuf")
+        neuf.update(identifiant="neuf", etat="envoye", remplace=ancien["identifiant"])
+        neuf.update(centimes=2500, dont_reserve_centimes=2400)
+        x["appels"].append(neuf)
+        return x
+
+    def vendeur_sorti(self):
+        """Nadia a vendu A2 : son décompte est à part, l'acheteur doit le roulement appelé."""
+        x = self.exemple("GET /acps/{acp}/ma-part", "200")
+        soldes = self.exemple("GET /acps/{acp}/exercices/{exercice}", "200")["soldes"]
+        du_lot = next(s for s in soldes if s["centimes"] == x["solde_centimes"])
+        x.update(arrete_le="2027-05-10", roulement_rendu_centimes=48000)
+        x["solde_centimes"] += 48000
+        soldes.append({**du_lot, "centimes": x["solde_centimes"], "ancien_titulaire": "nadia"})
+        du_lot["centimes"] = -48000
+        return x
+
+    def test_exemples_appel_renvoye(self):
+        self.appel_renvoye()
+        self.assertEqual(self.exemples(), [])
+
+    def test_exemples_appel_renvoye_compte_deux_fois(self):
+        x = self.appel_renvoye()
+        x["solde_centimes"] -= 2500
+        self.vu(self.exemples(), "ma part : solde")
+
+    def test_exemples_appel_renvoye_pour_trop(self):
+        self.appel_renvoye()["appels"][1]["centimes"] += 1
+        self.vu(self.exemples(), "appel renvoyé : montant")
+
+    def test_exemples_reste_d_un_appel(self):
+        self.exemple("GET /acps/{acp}/ma-part", "200")["appels"][0]["reste_centimes"] -= 1
+        self.vu(self.exemples(), "ma part : reste")
+
+    def test_exemples_vendeur_sorti(self):
+        self.vendeur_sorti()
+        self.assertEqual(self.exemples(), [])
+
+    def test_exemples_vendeur_sans_son_roulement(self):
+        self.vendeur_sorti()["solde_centimes"] -= 48000
+        self.vu(self.exemples(), "ma part : solde")
+
+    def test_exemples_vendeur_confondu_avec_l_acheteur(self):
+        self.vendeur_sorti()
+        soldes = self.exemple("GET /acps/{acp}/exercices/{exercice}", "200")["soldes"]
+        del soldes[-1]["ancien_titulaire"]
+        self.vu(self.exemples(), "ma part : solde du lot")
+
     def test_exemples_iban(self):
         self.exemple("POST /acps/{acp}/charges")["iban"] = "BE68539007547035"
         self.vu(self.exemples(), "IBAN BE68539007547035")
