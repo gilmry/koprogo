@@ -136,8 +136,11 @@ fn fabrique(f: &Fonction) -> bool {
         })
 }
 
+/// Une ligne du fichier et le nom de l'étape qui s'y trouve.
+type Relevees = Vec<(usize, String)>;
+
 /// Les étapes muettes et les résultats fabriqués d'un fichier, par ligne.
-fn releve(source: &str) -> (Vec<(usize, String)>, Vec<(usize, String)>) {
+fn releve(source: &str) -> (Relevees, Relevees) {
     let toutes = fonctions(source);
     let corps_par_nom: BTreeMap<&str, &str> = toutes
         .iter()
