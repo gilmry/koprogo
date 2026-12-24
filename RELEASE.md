@@ -17,26 +17,8 @@
 - **Archétype** : full-stack *(Rust hexagonal + Astro/Svelte 5 en îlots, PostgreSQL)*
 - **Substrat d'exécution** : conteneur — `~/bin/kcargo` pour Rust, jamais `cargo` sur l'hôte
 - **Démarré le** : 2026-09-12
-- **Dernière mise à jour** : 2026-11-04 (par : Claude — **les six 🔴 de l'ACP au
-  centre tranchés par le PO** : ADR 0055 à 0060 en Accepted, option recommandée
-  partout ; reste ouverte la base légale RGPD de l'identité partagée (ADR 0057))
+- **Dernière mise à jour** : 2026-12-24
 - **Kit d'origine** : aucun *(moule comparable : `kit-actix`)*
-- **Dernière mise à jour** : 2026-12-22 (par : Claude — **un 🔴 posé** : signer
-  les stories de la vague 1, cadrage signé. `.foyer` à `826bfda`, diagnostic de rétrofit
-  et revue des personas faits)
-- **Dernière mise à jour** : 2026-10-31 (par : Claude — **six 🔴 posés, tous du
-  ressort du PO** : la lettre de mission « l'ACP au centre » (#1046) fixe la
-  v0.1.0 sur trois critères prouvés en CI, et six décisions de modèle la
-  précèdent, chacune préparée en ADR 0055 à 0060)
-- **Dernière mise à jour** : 2026-09-18 (par : Claude — **la barrière du Gantt
-  est levée** : #873, #876 et #874 fermées sur preuve mesurée, donc les vagues
-  V4 à V7 sont formellement ouvertes. Et trois portails rouges retrouvés, dont
-  le barrage de déploiement, muet depuis huit passages)
-- **Dernière mise à jour** : 2026-09-15 (par : Claude — le Gantt DÉROULÉ,
-  cinq créneaux, 26 branches d'agent, socle vert et promu sur `main`)
-- **Dernière mise à jour** : 2026-09-13 (par : Claude — #864 relu : 40 → 32
-  non classées, 32 lacunes probables restent à corriger, session sans accès
-  cargo/docker)
 
 ## Répartition des rôles
 
@@ -53,9 +35,39 @@ tranché, même quand celui qui pose et celui qui tranche sont la même personne
 Se l'épargner reviendrait à valider ce qu'on vient de produire, ce que la méthode
 appelle une signature et non une validation.
 
+## Prochaine étape
+
+`/foyer-next` exécute cette étape, et elle seule. `scripts/check-registre.sh`
+refuse qu'il y en ait deux, ou qu'elle se conclue sans gate vert.
+
+- **Étape** : TST-03, faire échouer un scénario BDD sans étape
+- **Phase** : C, vague 1, bloc D des [stories](docs/maury/release-0.1.0/stories-vague-1.md)
+- **Finie quand** : les quatre classes de la story sont jouées, et `bash harness/ci.sh` est vert sur le commit
+- **Point irréversible** : non
+- **Dernière étape conclue** : #432, tous les gates 🟢 sur `38aeac55` (run `51457624192`)
+
+Les stories suivantes sont écrites et poussées, leurs gates longs tournent
+encore. Aucune n'est conclue tant que son run n'est pas vert :
+RET-01, #983, #1149, TST-07, TST-14, #940, #1142, #1141, #1039, #1140, #1144,
+#938, #999.
+
+## Décisions attendues du PO
+
+| N° | Question | Options | Recommandation |
+|---|---|---|---|
+| D1 | Comment fusionner la pile de branches de la vague 1 ? | une PR par story, dans l'ordre · une seule PR de la tête | une seule PR : un commit par story s'y relit, et la CI n'est payée qu'une fois |
+| D2 | Signer le [WBS r6](docs/WBS_v0_1_0.md) ? | signer · amender | signer |
+| D3 | Accepter les avis de sécurité sans correctif amont, avec leur échéance ? | accepter jusqu'à la date écrite · bloquer | accepter |
+| D4 | Que devient `koprogo-node`, qui exige la même dépendance jamais publiée que `koprogo-mcp` ? | retirer · réécrire | retirer |
+| D5 | Où arrive l'alerte de CI ? | une issue GitHub · une notification ntfy | l'issue : aucun secret à poser |
+| D6 | Quand promouvoir sur `main` ? La campagne de nuit et l'alerte ne partent que de là. | après D1 · en fin de vague 1 | après D1 |
+| D7 | Rendre les contrôles de PR obligatoires dans les réglages du dépôt ? | oui · non | oui |
+| D8 | Base légale de l'identité partagée (A10, ADR 0057) ? | contrat avec l'ACP · intérêt légitime | avis juridique d'abord |
+| D9 | Quand réparer les écrans qui appellent une route absente (#779), dont la liste des factures ? | en tête de vague 2 · dans la vague 1 | en tête de vague 2 |
+
 ## Position courante
 
-### 🟢 Vague 1 signée, bloc A à fabriquer (2026-12-23)
+### 🟢 Vague 1 signée, en fabrication (2026-12-23)
 
 - **Signé par le PO le 2026-12-23** : les 34 [stories de la vague
   1](docs/maury/release-0.1.0/stories-vague-1.md), 24,5 jours, et le
@@ -73,8 +85,6 @@ appelle une signature et non une validation.
 - **⚠️ Déploiement suspendu.** L'API de la démo est arrêtée depuis le 2026-12-06
   et ne se relance pas avant EXP-02, EXP-03, la correction des failles d'accès
   de #1173 et le changement du mot de passe superadmin.
-- **Reste au PO** : l'avis sur la base légale (A10).
-- **Prochaine action** : bloc A, en commençant par EXP-14.
 
 ### 🔴 L'ACP au centre : six décisions avant les lots 2 à 5 (#1046, 2026-10-31)
 
@@ -213,7 +223,7 @@ Aucune fusion par un agent : le PO relit et fusionne sur le « Fini quand ».
   dans le dépôt. La seule façon de le savoir est de le regarder. À ajouter à
   la routine d'après-poussée.
 
-- **Prochaine action attendue** : **relire les sept branches vertes et
+- **Attendu le 2026-09-13** : **relire les sept branches vertes et
   chronométrer** (#875). Tout le reste est débloqué.
 
   Les deux promotions sont **fusionnées** : `main` porte les correctifs et
@@ -509,6 +519,27 @@ du défaut avec un témoin d'interruption (le minimum, déjà décrit dans #880)
 
 ## Journal (chronologie courte)
 
+- 2026-12-24 — **Vague 1 en fabrication** : blocs A à C écrits, une branche par
+  story, empilées. Ce registre dit désormais une seule prochaine étape (#999).
+- 2026-12-22 — **un 🔴 posé** : signer
+  les stories de la vague 1, cadrage signé. `.foyer` à `826bfda`, diagnostic de rétrofit
+  et revue des personas faits.
+- 2026-11-04 — **les six 🔴 de l'ACP au
+  centre tranchés par le PO** : ADR 0055 à 0060 en Accepted, option recommandée
+  partout ; reste ouverte la base légale RGPD de l'identité partagée (ADR 0057).
+- 2026-10-31 — **six 🔴 posés, tous du
+  ressort du PO** : la lettre de mission « l'ACP au centre » (#1046) fixe la
+  v0.1.0 sur trois critères prouvés en CI, et six décisions de modèle la
+  précèdent, chacune préparée en ADR 0055 à 0060.
+- 2026-09-18 — **la barrière du Gantt
+  est levée** : #873, #876 et #874 fermées sur preuve mesurée, donc les vagues
+  V4 à V7 sont formellement ouvertes. Et trois portails rouges retrouvés, dont
+  le barrage de déploiement, muet depuis huit passages.
+- 2026-09-15 — le Gantt DÉROULÉ,
+  cinq créneaux, 26 branches d'agent, socle vert et promu sur `main`.
+- 2026-09-13 — #864 relu : 40 → 32
+  non classées, 32 lacunes probables restent à corriger, session sans accès
+  cargo/docker.
 - 2026-12-22 — **intégration sur `feature/dev`** (`ebe1a962`) : #1152 et #1162
   fusionnées. Le défi du second facteur était identique pour deux connexions
   de la même seconde ; corrigé. `svelte-check` épinglé.
