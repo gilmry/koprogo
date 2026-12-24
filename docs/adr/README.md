@@ -6,10 +6,10 @@
 | [0063 : reprise de l'ancien KoproGo](0063-reprise-de-l-ancien-koprogo.md) | proposée, à signer |
 | [0064 : un seul programme, sur le kit Rust de Foyer](0064-socle-et-decoupage-du-noyau.md) | proposée, à signer |
 | [0065 : l'accès tenu par le type, puis par la base](0065-acces-tenu-par-le-type-et-par-la-base.md) | proposée, à signer |
-| [0066 : actes immuables et deux dates](0066-actes-immuables-et-deux-dates.md) | proposée, à signer |
-| [0067 : preuve signée par Kongruenz](0067-preuve-signee-par-kongruenz.md) | proposée, à signer |
+| [0066 : actes immuables et deux dates](0066-actes-immuables-et-deux-dates.md) | acceptée le 2026-12-24 |
+| [0067 : preuve signée par Kongruenz](0067-preuve-signee-par-kongruenz.md) | acceptée le 2026-12-24 |
 | [0068 : contrat d'API matérialisé](0068-contrat-d-api-materialise.md) | proposée, à signer |
-| [0069 : identité et données personnelles](0069-identite-et-donnees-personnelles.md) | proposée, à signer |
+| [0069 : identité et données personnelles](0069-identite-et-donnees-personnelles.md) | acceptée le 2026-12-24 |
 | [0070 : petite comptabilité derrière un port](0070-petite-comptabilite-derriere-un-port.md) | proposée, à signer |
 | [0071 : livraison à Sluis](0071-livraison-a-sluis.md) | proposée, à signer |
 

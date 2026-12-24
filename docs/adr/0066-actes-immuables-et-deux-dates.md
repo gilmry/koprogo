@@ -1,6 +1,6 @@
 # ADR 0066 : un acte validé est immuable, et porte deux dates
 
-- **Status**: Proposed, à signer par @gilmry
+- **Status**: Accepted, signé par @gilmry le 2026-12-24
 - **Date**: 2026-12-24
 - **Irréversible** : oui, dès la première donnée réelle
 - **Track**: Software / Legal-compliance

@@ -1,6 +1,6 @@
 # ADR 0067 : la preuve est signée avec Kongruenz, dans la même transaction
 
-- **Status**: Proposed, à signer par @gilmry
+- **Status**: Accepted, signé par @gilmry le 2026-12-24
 - **Date**: 2026-12-24
 - **Irréversible** : oui, le format de la chaîne, dès la première donnée réelle
 - **Track**: Software / Security

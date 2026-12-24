@@ -57,7 +57,7 @@ kit-origine: —
 | [ADR 0062, ACP souveraine](docs/adr/0062-acp-souveraine-acces-par-qualite-ou-mandat.md) | rédigé, à signer |
 | [ADR 0063, reprise de l'ancien KoproGo](docs/adr/0063-reprise-de-l-ancien-koprogo.md) | rédigé, à signer |
 | [Architecture](docs/conception/architecture.md) | rédigée, à valider |
-| [ADR 0064 à 0071](docs/adr/README.md) | rédigés, à signer |
+| [ADR 0064 à 0071](docs/adr/README.md) | 0066, 0067 et 0069 signés, les autres à signer |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | Epics et stories | à faire |
 | Validation des stories | à faire |
@@ -75,10 +75,9 @@ liens). Les gates du code arrivent avec le kit, en phase B.
 
 ### 🔴 En attente
 
-- **Point** : choix difficiles à défaire après la première donnée réelle.
-  - **Preuve jointe** : ADR 0066 (actes immuables), 0067 (preuve signée), 0069 (données
-    personnelles).
-  - **Question** : signer ces trois choix ?
+- **Point** : ADR 0064, 0065, 0068, 0070 et 0071.
+  - **Preuve jointe** : PR #1176. Les points 0065 § 5 et 0068 sont déjà tranchés.
+  - **Question** : les signer ?
 - **Point** : branches de l'ancien produit et publication du site.
   - **Question** : à montrer sur liste, accord séparé.
 
@@ -104,6 +103,7 @@ liens). Les gates du code arrivent avec le kit, en phase B.
 | Séance sans syndic | La personne qui a convoqué la tient, pour cette seule assemblée (M21) | @gilmry | 2026-12-24 |
 | Contrat d'API | Secret du second facteur montré une fois, nouveau lien par courriel (ADR 0068) | @gilmry | 2026-12-24 |
 | Trois droits précisés | Lecture du comptable externe (T9), point et requête aux copropriétaires (G23), rapport de contrôle jamais du syndic (M22) | @gilmry | 2026-12-24 |
+| Choix difficiles à défaire | ADR 0066 (actes immuables), 0067 (preuve signée) et 0069 (identité, une clé par personne) signés | @gilmry | 2026-12-24 |
 
 ## Journal
 
