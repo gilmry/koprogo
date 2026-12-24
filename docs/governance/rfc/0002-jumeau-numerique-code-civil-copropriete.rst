@@ -350,3 +350,73 @@ Sources consultées le 2026-09-04 :
   Cc » — https://www.propertytoday.be/fr_BE/blog/articles-1/sens-et-non-sens-de-la-reduction-de-vote-de-l-art-3-87-ss7-cc-16
 - ARC, « La réduction des voix des copropriétaires majoritaires à l'assemblée
   générale » — https://arc-copro.fr/documentation/la-reduction-des-voix-des-coproprietaires-majoritaires-lassemblee-generale
+
+Règles écrites mais non appliquées (mesuré le 2026-12-24)
+---------------------------------------------------------
+
+Le registre prouve qu'une règle existe et qu'un test la nomme. Il ne dit pas si
+le produit l'applique. Sur ses 30 obligations, 19 sont portées par un module
+qu'aucun cas d'usage, aucune route et aucun dépôt n'appelle (commit
+``751b9fe8``, recherche des noms publics de chaque module dans ``application/``
+et ``infrastructure/``, relue à la main).
+
+.. list-table::
+   :header-rows: 1
+
+   * - Article
+     - Module non appelé
+   * - Art. 3.85 § 3, 3°
+     - ``fenetre_ag_ordinaire``
+   * - Art. 3.86 § 1er
+     - ``personnalite_juridique``
+   * - Art. 3.86 § 1er al. 4
+     - ``mention_numero_entreprise``
+   * - Art. 3.86 § 3
+     - ``comptes_de_lacp``
+   * - Art. 3.86 § 3 al. 4
+     - ``fonds_de_reserve``
+   * - Art. 3.86 § 3 al. 8
+     - ``solidarite``
+   * - Art. 3.87 § 2 (requête)
+     - ``requete_ag``
+   * - Art. 3.87 § 3
+     - ``envoi_convocation``
+   * - Art. 3.87 § 10
+     - ``signatures_pv``
+   * - Art. 3.89 § 1er
+     - ``syndic_mandate``
+   * - Art. 3.89 § 5, 5°
+     - ``releve_notaire``
+   * - Art. 3.89 § 5, 7°
+     - ``dossier_de_gestion``
+   * - Art. 3.89 § 5, 12°
+     - ``evaluation_des_contrats``
+   * - Art. 3.89 § 5, 13°
+     - ``contrat_lie``
+   * - Art. 3.89 § 5, 15°
+     - ``regime_comptable``
+   * - Art. 3.89 § 9
+     - ``commissaire_aux_comptes``
+   * - Art. 3.90
+     - ``conseil_de_copropriete``
+   * - Art. 3.91
+     - ``commissaire_aux_comptes``
+   * - Art. 3.95
+     - ``arrieres_mutation``
+
+Deux autres ne le sont qu'en partie : la majorité légale par nature de décision
+(Art. 3.88) ne sert qu'à l'assistant MCP, l'écran laisse l'appelant choisir ;
+le délai du procès-verbal (Art. 3.87 § 12) n'alimente qu'un rappel.
+
+Les neuf dernières sont appelées. Cela ne prouve pas qu'elles sont justes.
+
+Écarts entre deux écritures de la même règle :
+
+- **Requête d'un cinquième** : ``age_request.rs``, appliqué, donne 15 jours au
+  syndic ; ``requete_ag.rs``, non appliqué, en donne 30 et cite l'article.
+- **Quorum** : ``validate_quorum`` exige plus de la moitié des quotités et
+  ignore les têtes ; ``double_quorum_reached`` admet la moitié et compte les
+  têtes. Le premier ouvre le vote, le second autorise la clôture.
+- **Quorum au procès-verbal** : ``meeting_minutes_exporter.rs`` divise par
+  « nombre de lots × 1000 » au lieu du total de l'acte de base.
+- **Quotités** : ``expense_calculator.rs``, non appelé, divise toujours par 1000.
