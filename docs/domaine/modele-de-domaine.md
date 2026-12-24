@@ -368,7 +368,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     dernier exercice fini, et dit lequel. (Proposé après la signature, accepté par délégation du PO,
     à confirmer par un comptable)
   - Une ACP neuve n'a pas encore cette obligation : la loi lui laisse cinq ans. Le produit montre le
-    repère, sans signaler de manquement. (Loi, 3.86 § 3)
+    repère, sans signaler de manquement. (Loi, 3.86 § 3) L'exercice qui contient le cinquième
+    anniversaire de la réception provisoire est le premier où un manquement est signalé. (Décidé par
+    délégation du PO, à confirmer par un juriste)
 - **C3.** Chaque appel de fonds dit la part qui va à la réserve. (Loi, 3.86 § 3) Il dit aussi
   son calcul, le nom de l'ACP, le compte à créditer, la date où ce compte a été inscrit et la
   communication à recopier. Il garde le compte qu'il portait à l'envoi. Il couvre des mois
@@ -426,7 +428,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
 - **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
   (Loi, 3.89 § 5, 16°)
 - **C11.** Toute dépense dit ce qui la fonde : un budget voté, une décision, ou un acte
-  conservatoire que le syndic peut faire seul. (Loi, 3.89 § 5, 1° à 3°) Un compte que l'ACP
+  conservatoire que le syndic peut faire seul. (Loi, 3.89 § 5, 1° à 3°) Un contrat régulier et un
+  jugement la fondent aussi. Ces cinq fondements sont ceux de C13. (Décidé par délégation du PO) Un compte que l'ACP
   n'a jamais payé est signalé avant la validation, même pour un nouveau fournisseur. Un
   fournisseur se reconnaît à son numéro d'entreprise, à défaut à son nom. (Décidé par
   délégation du PO)
@@ -445,9 +448,13 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Ordinaire.** L'acheteur la porte dès le jour de la jouissance, ce jour compris. (Loi, 3.94
     § 2) Une charge qui couvre une période se partage au jour près sur cette période. Une charge
     sans période va à celui qui jouissait du lot à sa date. (Proposé après la signature,
-    accepté par délégation du PO, à confirmer par un comptable)
-  - **Extraordinaire, décidée avant la vente.** Appelée avant l'acte, elle reste au vendeur.
-    Appelée après, elle est à l'acheteur. (Loi, 3.94 § 2, 1° à 4° ; le premier cas s'en déduit)
+    accepté par délégation du PO, à confirmer par un comptable) La part du vendeur s'arrondit au
+    centime le plus proche, l'acheteur a le reste. (Décidé par délégation du PO, à confirmer par un
+    comptable)
+  - **Extraordinaire, décidée avant le compromis.** Appelée avant le jour de l'acte, elle reste au
+    vendeur. Appelée ce jour-là ou après, elle est à l'acheteur. (Loi, 3.94 § 2, 1° à 4° ; le premier
+    cas s'en déduit. « Avant le compromis » : décidé par délégation du PO. Le jour même :
+    complété le 2026-12-24, pas encore accepté, à confirmer par un juriste)
   - **Extraordinaire, décidée par une assemblée tenue entre le compromis et l'acte.** Elle est à
     l'acheteur s'il avait procuration pour y assister. (Loi, 3.94 § 2) Sinon, elle est au
     vendeur. (Lecture du même texte, qui ne le dit pas en toutes lettres, à confirmer par un
@@ -457,11 +464,19 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste) Une
     assemblée tenue le jour même du compromis ou de l'acte compte comme tenue entre les deux. (Décidé par
     délégation du PO, à confirmer par un juriste)
-  - **Extraordinaire, décidée après l'acte.** Elle est à l'acheteur.
+  - **Extraordinaire, décidée sans assemblée**, par un acte conservatoire ou un jugement, du
+    compromis à l'acte, ces deux jours compris. La procuration ne joue pas : elle suit la même règle
+    qu'avant le compromis. Sans appel, c'est la clôture qui la demande (C19). (Lu dans 3.94 § 2,
+    complété le 2026-12-24, pas encore accepté, à confirmer par un juriste)
+  - **Extraordinaire, décidée après le jour de l'acte.** Elle est à l'acheteur.
   - **Le dossier de vente** porte la date du compromis et dit, pour chaque assemblée tenue entre
     le compromis et l'acte, si l'acheteur avait procuration. (Décidé par délégation du PO, à
     confirmer par un juriste) Un décès n'a pas de compromis : seule la date du transfert compte.
-    (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste)
+    (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste) Pour tout
+    autre transfert qu'une vente, une donation par exemple, la date du compromis est facultative.
+    (Décidé par délégation du PO) Sans compromis, une décision prise au plus tard le jour du
+    transfert suit la règle « avant le compromis ». (Complété le 2026-12-24, pas encore accepté, à
+    confirmer par un juriste)
   - **Accord contraire.** Vendeur et acheteur peuvent convenir d'autre chose sur ces dettes. (Loi,
     3.94 § 2, « contribution à la dette ») Le dossier le note, mais les comptes de l'ACP ne
     changent pas : ils le règlent entre eux. (Décidé par délégation du PO, à confirmer par un
@@ -494,13 +509,14 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     doit est donc la somme des dettes de la reprise et des charges validées, pas encore payées.
   - **À quel exercice ?** Un appel va à l'exercice de son budget, une charge à celui de sa date, un
     paiement à celui du jour où il est fait. Un exercice clos ne reçoit plus rien : ce qui arrive
-    après va sur l'exercice ouvert. (Proposé après la signature, accepté par délégation du PO,
-    à confirmer par un comptable)
+    après va sur le plus ancien exercice encore ouvert. (Proposé après la signature, accepté par
+    délégation du PO, à confirmer par un comptable)
   - **Le solde d'un lot** est son solde de départ, plus ce qu'il a payé, moins ce qu'on lui a
     appelé. Il se tient par lot et par titulaire. (Décidé par délégation du PO, à confirmer par un
     comptable) Quand un lot a changé de mains, chacun de ses paiements et remboursements dit
     auquel des titulaires il appartient, même s'il date d'avant l'acte. L'acte n'en déplace
-    aucun. (Déduit de C8)
+    aucun. (Déduit de C8) Pour un lot en indivision, ils suivent la même règle de titulaire que
+    l'appel (C5). (Décidé par délégation du PO, à confirmer par un juriste)
   - **L'écart de clôture.** À la clôture, chacun se voit rendre ou réclamer l'écart entre ses appels
     ordinaires hors réserve et sa part des charges ordinaires **validées** de l'exercice, prises
     sur le roulement. Il entre dans son solde ce jour-là, pas avant, et le roulement bouge
@@ -535,7 +551,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   Le suivant s'ouvre seul quand le précédent finit, sauf si l'ACP a atteint vingt lots
   (C17). Seule la clôture demande un acte. (Décidé par délégation du PO, à confirmer par un
   comptable) Entre la fin d'un exercice et sa clôture, deux exercices sont donc ouverts, et
-  l'écran dit dans lequel on est. Vendre un lot pendant ce temps est permis (C8). (Déduit de C8 et
+  l'écran dit dans lequel on est. Les exercices se closent dans l'ordre. (Décidé par délégation du
+  PO, à confirmer par un comptable) Vendre un lot pendant ce temps est permis (C8). (Déduit de C8 et
   C19)
 
 ### Exemples chiffrés
@@ -740,6 +757,10 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
     lui-même ? (B3)
 30. Un appel au nom du seul mandataire, ou du premier titulaire inscrit, engage-t-il les autres
     indivisaires ? (C5, B4)
+31. Un appel envoyé le jour même de l'acte est-il à l'acheteur ? Un acte conservatoire du syndic ou un
+    jugement, entre le compromis et l'acte, suit-il la seule date de la demande de paiement ? (C13)
+32. L'exercice qui contient le cinquième anniversaire de la réception provisoire est-il bien le premier
+    où la réserve est due ? (C2)
 
 ## 14. Pour le comptable
 
