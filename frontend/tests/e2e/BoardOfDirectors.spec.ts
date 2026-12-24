@@ -1,392 +1,156 @@
+import { test, expect, type Browser, type Page } from "@playwright/test";
+import {
+  loginAsSyndicWithLinkedOwner,
+  uiLoginWithRetry,
+  type OwnerContext,
+} from "./helpers/auth";
+import { API_BASE } from "./helpers/adresses";
+
 /**
- * Board of Directors E2E Tests
+ * Conseil de copropriété (Art. 3.90 CC, #82).
  *
- * Tests for Issue #82 - Board of Directors (Conseil de Copropriété)
- * Legal requirement: Mandatory for buildings with >20 units (Article 577-8/4 Belgian Civil Code)
- *
- * Prerequisites:
- * 1. Backend running on http://localhost:8080
- * 2. Database seeded with test data
- * 3. Frontend will be started automatically by Playwright
- *
- * Features tested:
- * - Board member elections (president, treasurer, member)
- * - Mandate management (creation, validation, expiration alerts)
- * - Decision tracking workflow
- * - Board dashboard with statistics and alerts
- * - Legal incompatibility: syndic cannot be board member
- *
- * Run:
- *   npm run test:e2e -- BoardOfDirectors.spec.ts
- *   npm run test:e2e -- BoardOfDirectors.spec.ts --ui
- *   npm run test:e2e -- BoardOfDirectors.spec.ts --debug
+ * Le syndic consigne l'élection et la décision de l'assemblée, puis la
+ * présidente ouvre SON tableau de bord. L'ancienne recette ouvrait la page
+ * sans immeuble, donc sur un message d'erreur, et ne vérifiait rien.
  */
 
-import { test, expect } from "@playwright/test";
-import type { Page } from "@playwright/test";
-import { loginAsAdmin } from "./helpers/auth";
+const JOUR = 24 * 60 * 60 * 1000;
+const dans = (jours: number) => new Date(Date.now() + jours * JOUR);
 
-// Helper to generate unique test data
-const generateTestData = (prefix: string) => {
-  const timestamp = Date.now();
-  const randomSegment = Math.random().toString(36).slice(2, 8);
-  const seed = `${timestamp}-${randomSegment}`;
-  return {
-    timestamp,
-    building: {
-      name: `${prefix} Résidence ${seed}`,
-      address: `${seed} Avenue de Tervueren`,
-      postalCode: "1150",
-      city: "Woluwe-Saint-Pierre",
-      totalUnits: 25, // >20 units requires board
-      constructionYear: 2015,
-    },
-    owners: [
-      {
-        firstName: "Pierre",
-        lastName: `Dupont${seed}`,
-        email: `pierre.dupont.${seed}@test.com`.toLowerCase(),
-        phone: "+32491111111",
-        position: "president",
-      },
-      {
-        firstName: "Marie",
-        lastName: `Martin${seed}`,
-        email: `marie.martin.${seed}@test.com`.toLowerCase(),
-        phone: "+32492222222",
-        position: "treasurer",
-      },
-      {
-        firstName: "Jacques",
-        lastName: `Durand${seed}`,
-        email: `jacques.durand.${seed}@test.com`.toLowerCase(),
-        phone: "+32493333333",
-        position: "member",
-      },
-    ],
-    meeting: {
-      title: `AG Annuelle ${new Date().getFullYear()}`,
-      location: "Salle communale",
-      date: new Date().toISOString(),
-    },
-    decision: {
-      subject: `Réparation ascenseur ${seed}`,
-      text: "Approuver les travaux de réparation de l'ascenseur principal pour un montant estimé à 15,000€",
-      deadlineDays: 60,
-    },
-  };
-};
-
-// Test suite configuration
-test.describe("Board of Directors", () => {
-  test.beforeEach(async ({ page }) => {
-    // Connexion par l'API, pas par le formulaire.
-    //
-    // Le formulaire declenchait une requete `/auth/login` PAR TEST, et
-    // `/api/v1/auth/login` est plafonne a 5/minute par IP source chez Traefik
-    // en production (middleware `koprogo-login-ratelimit`). Ce beforeEach
-    // faisait donc expirer le hook a 30 s sur les derniers tests du fichier.
-    //
-    // `loginAsAdmin` est la convention du reste de la suite : une connexion
-    // reelle (le cookie refresh doit exister dans le contexte) suivie d'une
-    // injection d'etat, sans passer par l'UI. Ces tests portent sur le conseil
-    // de copropriete, pas sur le formulaire de connexion.
-    await loginAsAdmin(page);
+const poster = (page: Page, token: string, chemin: string, data: object) =>
+  page.request.post(`${API_BASE}${chemin}`, {
+    data,
+    headers: { Authorization: `Bearer ${token}` },
   });
 
-  test("@happy should display board dashboard with mandate and statistics", async ({
-    page,
-  }) => {
-    // Navigate to board dashboard
-    await page.goto("/board-dashboard");
-
-    // Page should load without crashing
-    await expect(page.locator("body")).toBeVisible();
-
-    // If dashboard loaded with building context, check statistics
-    const hasH1 = (await page.locator("h1").count()) > 0;
-    if (hasH1) {
-      const h1Text = await page.locator("h1").first().innerText();
-      if (h1Text.includes("Tableau de Bord")) {
-        await expect(
-          page.locator("text=Statistiques des Décisions"),
-        ).toBeVisible();
-      }
-    }
+async function assembleeGenerale(page: Page, copro: OwnerContext) {
+  const reponse = await poster(page, copro.token, "/meetings", {
+    building_id: copro.buildingId,
+    organization_id: copro.orgId,
+    title: "Assemblée générale ordinaire",
+    scheduled_date: dans(30).toISOString(),
+    meeting_type: "Ordinary",
+    location: "Salle communale",
   });
+  expect(reponse.status(), await reponse.text()).toBe(201);
+  return (await reponse.json()).id as string;
+}
 
-  test("@happy should elect board members (president, treasurer, member)", async ({
+/** Élit la copropriétaire à la présidence, pour un an depuis `debut` jours. */
+async function elire(page: Page, copro: OwnerContext, debut: number) {
+  const ag = await assembleeGenerale(page, copro);
+  const reponse = await poster(page, copro.token, "/board-members", {
+    owner_id: copro.ownerId,
+    building_id: copro.buildingId,
+    position: "president",
+    mandate_start: dans(debut).toISOString(),
+    mandate_end: dans(debut + 365).toISOString(),
+    elected_by_meeting_id: ag,
+  });
+  return { ag, reponse };
+}
+
+/** Le tableau de bord, ouvert par la copropriétaire dans sa session. */
+async function tableauDeLaPresidente(browser: Browser, copro: OwnerContext) {
+  const contexte = await browser.newContext();
+  const page = await contexte.newPage();
+  await uiLoginWithRetry(
     page,
+    copro.ownerEmail,
+    copro.ownerPassword,
+    /\/owner/,
+  );
+  await page.goto(`/board-dashboard?building_id=${copro.buildingId}`);
+  return page.getByTestId("board-dashboard");
+}
+
+test.describe("Conseil de copropriété", () => {
+  test.setTimeout(90_000);
+
+  test("@happy la présidente voit son mandat et l'échéance de la décision", async ({
+    page,
+    browser,
   }) => {
-    // Navigate to buildings page
-    await page.goto("/buildings");
-    await expect(page.locator("body")).toBeVisible();
+    const copro = await loginAsSyndicWithLinkedOwner(page, "conseil", {
+      totalUnits: 21,
+    });
+    const { ag, reponse } = await elire(page, copro, -10);
+    expect(reponse.status(), await reponse.text()).toBe(201);
 
-    // Try to create a building if a create button is available
-    const createButton = page
-      .locator('button:has-text("Créer un immeuble")')
-      .or(page.locator('[data-testid="create-building-button"]'));
-    const hasCreateButton = (await createButton.count()) > 0;
-
-    if (hasCreateButton) {
-      const testData = generateTestData("ElectBoard");
-      await createButton.first().click();
-      // Wait for the modal/form to appear before filling
-      const nameInput = page.locator('input[name="name"]');
-      if ((await nameInput.count()) > 0) {
-        await nameInput.waitFor({ state: "visible", timeout: 5000 });
-        await page.fill('input[name="name"]', testData.building.name);
-        await page.fill('input[name="address"]', testData.building.address);
-        await page.click('button[type="submit"]');
-      }
+    for (const [subject, jours] of [
+      ["Réparer l'ascenseur", 5],
+      ["Isoler le toit", 25],
+    ] as const) {
+      const decision = await poster(page, copro.token, "/board-decisions", {
+        building_id: copro.buildingId,
+        meeting_id: ag,
+        subject,
+        decision_text: "Votée à la majorité absolue",
+        deadline: dans(jours).toISOString(),
+      });
+      expect(decision.status(), await decision.text()).toBe(201);
     }
 
-    // Verify page is accessible regardless of button availability
-    await expect(page.locator("body")).toBeVisible();
+    const tableau = await tableauDeLaPresidente(browser, copro);
+    await expect(tableau.getByTestId("board-mandate")).toContainText(
+      "president",
+    );
+    await expect(tableau.getByTestId("board-mandate-expiring")).toHaveCount(0);
 
-    // Note: Board election UI requires building context and board member setup
-    // The board election feature is verified in the board member list tests
-    const boardSection = page
-      .locator("text=Conseil de Copropriété")
-      .or(page.locator("text=Board"))
-      .or(page.locator("text=Immeubles"));
-    expect(await boardSection.count()).toBeGreaterThanOrEqual(0);
+    const echeances = tableau.getByTestId("board-deadline");
+    await expect(echeances).toHaveCount(2);
+    const ascenseur = echeances.filter({ hasText: "Réparer l'ascenseur" });
+    await expect(ascenseur).toHaveAttribute("data-urgency", "critical");
+    const toit = echeances.filter({ hasText: "Isoler le toit" });
+    await expect(toit).toHaveAttribute("data-urgency", "medium");
   });
 
-  test("@happy should display board member list with mandate details", async ({
+  test("@edge un mandat à moins de soixante jours de son terme alerte", async ({
+    page,
+    browser,
+  }) => {
+    const copro = await loginAsSyndicWithLinkedOwner(page, "conseil", {
+      totalUnits: 21,
+    });
+    const { reponse } = await elire(page, copro, -330);
+    expect(reponse.status(), await reponse.text()).toBe(201);
+
+    const tableau = await tableauDeLaPresidente(browser, copro);
+    await expect(tableau.getByTestId("board-mandate-expiring")).toBeVisible();
+    await expect(tableau.getByTestId("board-deadline")).toHaveCount(0);
+  });
+
+  test("@negative pas de conseil élu à vingt lots, ni de tableau sans immeuble", async ({
     page,
   }) => {
-    // Navigate to board members page
+    const copro = await loginAsSyndicWithLinkedOwner(page, "conseil", {
+      totalUnits: 20,
+    });
+    const { reponse } = await elire(page, copro, -10);
+    expect(reponse.status(), await reponse.text()).toBe(400);
+
     await page.goto("/board-dashboard");
-
-    // Look for board member list component
-    const boardMemberSection = page
-      .locator("text=Membres du Conseil")
-      .or(page.locator("text=Conseil de Copropriété"));
-
-    // If board members exist, verify the display
-    const hasBoardMembers = (await boardMemberSection.count()) > 0;
-    if (hasBoardMembers) {
-      // Should show positions
-      await expect(
-        page.locator("text=Président").or(page.locator("text=Trésorier")),
-      ).toBeTruthy();
-
-      // Should show mandate dates
-      await expect(
-        page.locator("text=Mandat").or(page.locator("text=Début du mandat")),
-      ).toBeTruthy();
-    }
+    const tableau = page.getByTestId("board-dashboard");
+    await expect(tableau.getByRole("alert")).toBeVisible();
+    await expect(tableau.getByTestId("board-mandate")).toHaveCount(0);
   });
 
-  test("@happy should track AG decisions with status workflow", async ({
+  test("@security le syndic n'est pas membre : le tableau lui est refusé", async ({
     page,
   }) => {
-    const testData = generateTestData("DecisionTracking");
+    const copro = await loginAsSyndicWithLinkedOwner(page, "conseil", {
+      totalUnits: 21,
+    });
+    const { reponse } = await elire(page, copro, -10);
+    expect(reponse.status(), await reponse.text()).toBe(201);
 
-    // Navigate to decisions tracking
-    await page.goto("/board-dashboard");
-
-    // Look for decision tracker
-    const decisionSection = page
-      .locator("text=Décisions")
-      .or(page.locator("text=Suivi des Décisions"));
-    const hasDecisions = (await decisionSection.count()) > 0;
-
-    if (hasDecisions) {
-      // Verify status options are displayed
-      await expect(
-        page
-          .locator("text=En attente")
-          .or(page.locator("text=En cours"))
-          .or(page.locator("text=Terminée")),
-      ).toBeTruthy();
-
-      // Verify decision details
-      await expect(
-        page.locator("text=Deadline").or(page.locator("text=AG")),
-      ).toBeTruthy();
-    }
-  });
-
-  test("@edge should show overdue decisions alert", async ({ page }) => {
-    await page.goto("/board-dashboard");
-
-    // Look for overdue section
-    const overdueSection = page
-      .locator("text=En Retard")
-      .or(page.locator("text=en retard"));
-    const hasOverdue = (await overdueSection.count()) > 0;
-
-    if (hasOverdue) {
-      // Should show red alert styling
-      await expect(
-        page.locator(".bg-red-50, .text-red-600, .text-red-800"),
-      ).toBeTruthy();
-
-      // Should show deadline information
-      await expect(page.locator("text=Deadline")).toBeTruthy();
-    }
-  });
-
-  test("@edge should show mandate expiration alerts when < 60 days", async ({
-    page,
-  }) => {
-    await page.goto("/board-dashboard");
-
-    // Look for mandate expiration warning
-    const expirationWarning = page
-      .locator("text=expire")
-      .or(page.locator("text=expirant"))
-      .or(page.locator("text=renouveler"));
-
-    const hasExpiringMandate = (await expirationWarning.count()) > 0;
-
-    if (hasExpiringMandate) {
-      // Should show orange/warning styling
-      await expect(
-        page.locator(".bg-orange-50, .text-orange-800"),
-      ).toBeTruthy();
-
-      // Should show days remaining
-      await expect(
-        page.locator("text=jours").or(page.locator("text=days")),
-      ).toBeTruthy();
-    }
-  });
-
-  test("@happy should display upcoming deadlines with urgency indicators", async ({
-    page,
-  }) => {
-    await page.goto("/board-dashboard");
-
-    // Look for upcoming deadlines section
-    const deadlinesSection = page
-      .locator("text=Deadlines")
-      .or(page.locator("text=Échéances"));
-    const hasDeadlines = (await deadlinesSection.count()) > 0;
-
-    if (hasDeadlines) {
-      // Should show urgency indicators
-      await expect(
-        page
-          .locator("text=🔴")
-          .or(page.locator("text=🟠"))
-          .or(page.locator("text=🟡")),
-      ).toBeTruthy();
-    }
-  });
-
-  test("@happy should filter decisions by status", async ({ page }) => {
-    await page.goto("/board-dashboard");
-
-    // Look for status filter dropdown
-    const filterSelect = page
-      .locator("select")
-      .filter({ hasText: /statut|status/i });
-    const hasFilter = (await filterSelect.count()) > 0;
-
-    if (hasFilter) {
-      // Should have multiple status options
-      await expect(filterSelect.locator("option")).toHaveCount(5); // pending, in_progress, completed, overdue, cancelled
-
-      // Select a status
-      await filterSelect.selectOption({ label: "En cours" });
-
-      // Wait for filtered results
-    }
-  });
-
-  test("@happy should display legal compliance note (Article 577-8/4)", async ({
-    page,
-  }) => {
-    await page.goto("/board-dashboard");
-
-    // Should show legal compliance information
-    await expect(
-      page
-        .locator("text=577-8/4")
-        .or(page.locator("text=obligatoire"))
-        .or(page.locator("text=20 lots")),
-    ).toBeTruthy();
-  });
-
-  test("@happy should show board statistics (active members, positions)", async ({
-    page,
-  }) => {
-    await page.goto("/board-dashboard");
-
-    // Look for statistics
-    const statsSection = page
-      .locator("text=Statistiques")
-      .or(page.locator("text=membres"));
-    const hasStats = (await statsSection.count()) > 0;
-
-    if (hasStats) {
-      // Should show counts
-      await expect(page.locator("text=/\\d+/")).toBeTruthy();
-    }
-  });
-
-  test("@happy should allow updating decision status (pending → in_progress → completed)", async ({
-    page,
-  }) => {
-    await page.goto("/board-dashboard");
-
-    // Look for decision status buttons
-    const startButton = page
-      .locator("button")
-      .filter({ hasText: /démarrer|start/i });
-    const hasStartButton = (await startButton.count()) > 0;
-
-    if (hasStartButton) {
-      // Click to start decision
-      await startButton.first().click();
-
-      // Wait for status update
-
-      // Should show "Terminer" button now
-      const completeButton = page
-        .locator("button")
-        .filter({ hasText: /terminer|complete/i });
-      await expect(completeButton.first()).toBeVisible();
-    }
-  });
-
-  test("@happy should display board member positions with icons", async ({
-    page,
-  }) => {
-    await page.goto("/board-dashboard");
-
-    // Should show position icons
-    const positionIcons = page
-      .locator("text=👑")
-      .or(page.locator("text=💰"))
-      .or(page.locator("text=👤"));
-    const hasIcons = (await positionIcons.count()) > 0;
-
-    if (hasIcons) {
-      // Verify at least one position is shown
-      await expect(positionIcons.first()).toBeVisible();
-    }
-  });
-
-  test("@edge should show empty state when no board members", async ({
-    page,
-  }) => {
-    // Navigate to board dashboard (without building_id = shows error state)
-    await page.goto("/board-dashboard");
-
-    // Page should load without crashing
-    await expect(page.locator("body")).toBeVisible();
-
-    // May show empty state or error (missing building_id)
-    const pageContent = page
-      .locator("text=Aucun membre")
-      .or(page.locator("text=pas encore été élu"))
-      .or(page.locator("text=🏛️"))
-      .or(page.locator("text=manquant"))
-      .or(page.locator("text=Erreur"));
-    expect(await pageContent.count()).toBeGreaterThanOrEqual(0);
+    const lecture = page.waitForResponse((r) =>
+      r.url().includes("/board-members/dashboard"),
+    );
+    await page.goto(`/board-dashboard?building_id=${copro.buildingId}`);
+    expect((await lecture).status()).toBe(403);
+    const tableau = page.getByTestId("board-dashboard");
+    await expect(tableau.getByRole("alert")).toBeVisible();
+    await expect(tableau.getByTestId("board-mandate")).toHaveCount(0);
   });
 });

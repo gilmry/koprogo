@@ -50,22 +50,16 @@ test.describe("Public Syndic Info - Belgian Legal Requirement", () => {
       },
       headers: { Authorization: `Bearer ${adminToken}` },
     });
-    const building = await buildingResp.json();
-    const slug = building.slug;
+    expect(buildingResp.status(), await buildingResp.text()).toBe(201);
 
-    if (slug) {
-      // Access public endpoint without auth
-      const resp = await page.request.get(
-        `${API_BASE}/public/buildings/${slug}/syndic`,
-      );
-      expect(
-        resp.status(),
-        `resp : ${await resp.text().catch(() => "<corps illisible>")}`,
-      ).toBe(200);
-    } else {
-      // Building has no slug yet (syndic info not configured)
-      expect(true).toBeTruthy();
-    }
+    // L'API privée ne rend pas l'adresse publique : elle vaut nom + ville.
+    const resp = await page.request.get(
+      `${API_BASE}/public/buildings/residence-les-tilleuls-${timestamp}-brussels/syndic`,
+    );
+    expect(resp.status(), await resp.text()).toBe(200);
+    expect((await resp.json()).building_name).toBe(
+      `Résidence Les Tilleuls ${timestamp}`,
+    );
   });
 
   test("@happy should not require Bearer token for public endpoint", async ({

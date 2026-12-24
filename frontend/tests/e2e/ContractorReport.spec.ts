@@ -84,8 +84,8 @@ test.describe("Contractor Report - Magic Link PWA", () => {
     expect(url).not.toContain("/login");
   });
 
-  // Skip: /contractor/ page redirects to login in current implementation
-  test.skip("should access the contractor PWA page without authentication", async ({
+  // Skip #1173 : /contractor/ redirige vers la connexion (constat UX-01)
+  test.skip("@happy should access the contractor PWA page without authentication", async ({
     page,
   }) => {
     // The /contractor/ page is the PWA-style contractor report form

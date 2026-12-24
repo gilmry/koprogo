@@ -13,57 +13,49 @@ import { loginAsSyndicWithBuilding } from "./helpers/auth";
 import { API_BASE } from "./helpers/adresses";
 
 /**
- * Helper: create a unit + owner + assignment in the building so that
- * total_eligible_voters > 0 (required by Poll domain validation).
+ * Rattache un copropriétaire à un lot de l'immeuble : un sondage sans votant
+ * possible est refusé.
  */
 async function ensureBuildingHasOwner(
   page: import("@playwright/test").Page,
   token: string,
-  adminToken: string,
   orgId: string,
   buildingId: string,
 ) {
-  const ts = Date.now();
+  const headers = { Authorization: `Bearer ${token}` };
+  const lots = await page.request.get(
+    `${API_BASE}/buildings/${buildingId}/units`,
+    { headers },
+  );
+  expect(lots.status(), await lots.text()).toBe(200);
 
-  // Create a unit in the building
-  const unitResp = await page.request.post(`${API_BASE}/units`, {
-    data: {
-      building_id: buildingId,
-      unit_number: `P${ts}`,
-      floor: 1,
-      surface_area: 80.0,
-      unit_type: "Apartment",
-      quota: 100.0,
-    },
-    headers: { Authorization: `Bearer ${adminToken}` },
-  });
-  const unit = await unitResp.json();
-
-  // Create an owner
   const ownerResp = await page.request.post(`${API_BASE}/owners`, {
     data: {
       organization_id: orgId,
       first_name: "Poll",
-      last_name: `Owner${ts}`,
-      email: `poll-owner-${ts}@test.com`,
+      last_name: "Votant",
+      email: `poll-owner-${Date.now()}@test.com`,
       address: "1 Rue du Sondage",
       city: "Brussels",
       postal_code: "1000",
       country: "Belgium",
     },
-    headers: { Authorization: `Bearer ${token}` },
+    headers,
   });
-  const owner = await ownerResp.json();
+  expect(ownerResp.status(), await ownerResp.text()).toBe(201);
 
-  // Assign owner to unit (100% ownership)
-  await page.request.post(`${API_BASE}/units/${unit.id}/owners`, {
-    data: {
-      owner_id: owner.id,
-      ownership_percentage: 1.0,
-      is_primary_contact: true,
+  const titre = await page.request.post(
+    `${API_BASE}/units/${(await lots.json())[0].id}/owners`,
+    {
+      data: {
+        owner_id: (await ownerResp.json()).id,
+        ownership_percentage: 1.0,
+        is_primary_contact: true,
+      },
+      headers,
     },
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  );
+  expect(titre.status(), await titre.text()).toBe(201);
 }
 
 test.describe("Polls - Board Decision Polling", () => {
@@ -77,13 +69,14 @@ test.describe("Polls - Board Decision Polling", () => {
     ).toBeVisible({ timeout: 10000 });
   });
 
-  // Fixme: data-testid supprimés par la migration Svelte 5 runes (commit
-  // 087949c, 2026-04-12) — cf. 09e791b « mark 9 admin+polls tests as
-  // fixme ». Suivi : ré-ajouter les testid ou migrer vers getByRole/getByText.
-  test.fixme("should create a YesNo poll and retrieve it", async ({ page }) => {
-    const { token, buildingId, adminToken, orgId } =
-      await loginAsSyndicWithBuilding(page, "poll");
-    await ensureBuildingHasOwner(page, token, adminToken, orgId, buildingId);
+  test("@happy should create a YesNo poll and retrieve it", async ({
+    page,
+  }) => {
+    const { token, buildingId, orgId } = await loginAsSyndicWithBuilding(
+      page,
+      "poll",
+    );
+    await ensureBuildingHasOwner(page, token, orgId, buildingId);
     const timestamp = Date.now();
     const title = `Repeindre le hall ${timestamp}`;
     const endDate = new Date();
@@ -121,11 +114,12 @@ test.describe("Polls - Board Decision Polling", () => {
     expect(retrieved.id).toBe(poll.id);
   });
 
-  // Fixme: même cause que ci-dessus (data-testid perdus, migration runes).
-  test.fixme("should publish a poll (Draft → Active)", async ({ page }) => {
-    const { token, buildingId, adminToken, orgId } =
-      await loginAsSyndicWithBuilding(page, "poll");
-    await ensureBuildingHasOwner(page, token, adminToken, orgId, buildingId);
+  test("@happy should publish a poll (Draft → Active)", async ({ page }) => {
+    const { token, buildingId, orgId } = await loginAsSyndicWithBuilding(
+      page,
+      "poll",
+    );
+    await ensureBuildingHasOwner(page, token, orgId, buildingId);
     const timestamp = Date.now();
     const endDate = new Date();
     endDate.setDate(endDate.getDate() + 7);
@@ -184,11 +178,12 @@ test.describe("Polls - Board Decision Polling", () => {
     expect(Array.isArray(data.polls)).toBeTruthy();
   });
 
-  // Fixme: même cause que ci-dessus (data-testid perdus, migration runes).
-  test.fixme("should get poll results", async ({ page }) => {
-    const { token, buildingId, adminToken, orgId } =
-      await loginAsSyndicWithBuilding(page, "poll");
-    await ensureBuildingHasOwner(page, token, adminToken, orgId, buildingId);
+  test("@happy should get poll results", async ({ page }) => {
+    const { token, buildingId, orgId } = await loginAsSyndicWithBuilding(
+      page,
+      "poll",
+    );
+    await ensureBuildingHasOwner(page, token, orgId, buildingId);
     const timestamp = Date.now();
     const endDate = new Date();
     endDate.setDate(endDate.getDate() + 7);

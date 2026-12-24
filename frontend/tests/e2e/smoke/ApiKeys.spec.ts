@@ -1,168 +1,94 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { loginAsSyndic } from "../helpers/auth";
-
-/**
- * API Keys E2E Test Suite - API Key Management
- *
- * Tests API key creation, listing, revocation, and authorization.
- *
- * SKIPPED: Backend api_key_handlers.rs checks role in UPPERCASE ("SYNDIC", "SUPERADMIN")
- * but the JWT middleware returns lowercase roles ("syndic", "superadmin").
- * This causes a 403 Forbidden on every API key operation.
- * Fix the backend role comparison before enabling these tests.
- */
-
 import { API_BASE } from "../helpers/adresses";
 
-test.describe("API Keys - Management", () => {
-  // All tests skipped due to backend role case mismatch bug (see comment above)
-  test.skip("should create a new API key via API", async ({ page }) => {
-    const { token } = await loginAsSyndic(page, "apikey");
-    const timestamp = Date.now();
+/**
+ * Clés API d'un cabinet : création, lecture, rotation, révocation.
+ *
+ * La clé complète n'est rendue qu'une fois, à la création ou à la rotation.
+ */
 
-    const createResp = await page.request.post(`${API_BASE}/api-keys`, {
-      data: {
-        name: `Integration Key ${timestamp}`,
-        description: "Test API key for E2E",
-        permissions: ["read:buildings", "read:expenses"],
-        rate_limit: 100,
-      },
-      headers: { Authorization: `Bearer ${token}` },
-    });
-
-    expect(
-      createResp.status(),
-      `createResp : ${await createResp.text().catch(() => "<corps illisible>")}`,
-    ).toBe(201);
-    const apiKey = await createResp.json();
-    expect(apiKey.name).toBe(`Integration Key ${timestamp}`);
-    expect(apiKey.key).toBeTruthy(); // Full key shown only once
-    expect(apiKey.key_prefix).toBeTruthy();
+async function creerUneCle(page: Page, token: string, name: string) {
+  const reponse = await page.request.post(`${API_BASE}/api-keys`, {
+    data: { name, permissions: ["read:buildings"], rate_limit: 100 },
+    headers: { Authorization: `Bearer ${token}` },
   });
+  expect(reponse.status(), await reponse.text()).toBe(201);
+  return reponse.json();
+}
 
-  test.skip("should list existing API keys", async ({ page }) => {
-    const { token } = await loginAsSyndic(page, "apikey");
-    const timestamp = Date.now();
-
-    // Create a key first
-    await page.request.post(`${API_BASE}/api-keys`, {
-      data: {
-        name: `List Test Key ${timestamp}`,
-        permissions: ["read:buildings"],
-      },
-      headers: { Authorization: `Bearer ${token}` },
-    });
-
-    // List keys
-    const listResp = await page.request.get(`${API_BASE}/api-keys`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-
-    expect(listResp.ok()).toBeTruthy();
-    const keys = await listResp.json();
-    expect(Array.isArray(keys)).toBeTruthy();
+async function lireLaCle(page: Page, token: string, id: string) {
+  const reponse = await page.request.get(`${API_BASE}/api-keys/${id}`, {
+    headers: { Authorization: `Bearer ${token}` },
   });
+  expect(reponse.status(), await reponse.text()).toBe(200);
+  return reponse.json();
+}
 
-  test.skip("should get a single API key by ID", async ({ page }) => {
-    const { token } = await loginAsSyndic(page, "apikey");
-    const timestamp = Date.now();
-
-    // Create a key
-    const createResp = await page.request.post(`${API_BASE}/api-keys`, {
-      data: {
-        name: `Get Test Key ${timestamp}`,
-        permissions: ["read:buildings"],
-      },
-      headers: { Authorization: `Bearer ${token}` },
-    });
-
-    expect(
-      createResp.status(),
-      `createResp : ${await createResp.text().catch(() => "<corps illisible>")}`,
-    ).toBe(201);
-    const created = await createResp.json();
-
-    // Get key by ID
-    const getResp = await page.request.get(
-      `${API_BASE}/api-keys/${created.id}`,
-      { headers: { Authorization: `Bearer ${token}` } },
-    );
-
-    expect(getResp.ok()).toBeTruthy();
-    const key = await getResp.json();
-    expect(key.name).toBe(`Get Test Key ${timestamp}`);
-  });
-
-  test.skip("should revoke an API key", async ({ page }) => {
-    const { token } = await loginAsSyndic(page, "apikey");
-    const timestamp = Date.now();
-
-    // Create a key
-    const createResp = await page.request.post(`${API_BASE}/api-keys`, {
-      data: {
-        name: `Revoke Test Key ${timestamp}`,
-        permissions: ["read:buildings"],
-      },
-      headers: { Authorization: `Bearer ${token}` },
-    });
-
-    expect(
-      createResp.status(),
-      `createResp : ${await createResp.text().catch(() => "<corps illisible>")}`,
-    ).toBe(201);
-    const created = await createResp.json();
-
-    // Revoke key
-    const revokeResp = await page.request.delete(
-      `${API_BASE}/api-keys/${created.id}`,
-      { headers: { Authorization: `Bearer ${token}` } },
-    );
-
-    expect(
-      revokeResp.status(),
-      `revokeResp : ${await revokeResp.text().catch(() => "<corps illisible>")}`,
-    ).toBe(200);
-  });
-
-  test.skip("should reject unauthorized access to API keys endpoint", async ({
+test.describe("Clés API", () => {
+  test("@happy la clé créée est rendue une fois, puis listée sans son secret", async ({
     page,
   }) => {
-    // No auth header - should return 401
-    const resp = await page.request.get(`${API_BASE}/api-keys`);
-    expect(
-      resp.status(),
-      `resp : ${await resp.text().catch(() => "<corps illisible>")}`,
-    ).toBe(401);
-  });
-
-  test.skip("should rotate an API key", async ({ page }) => {
     const { token } = await loginAsSyndic(page, "apikey");
-    const timestamp = Date.now();
+    const creee = await creerUneCle(page, token, "Intégration");
+    expect(creee.key.startsWith(creee.key_prefix)).toBe(true);
+    expect(creee.key.length).toBeGreaterThan(creee.key_prefix.length);
 
-    // Create a key
-    const createResp = await page.request.post(`${API_BASE}/api-keys`, {
-      data: {
-        name: `Rotate Test Key ${timestamp}`,
-        permissions: ["read:buildings"],
-      },
+    const liste = await page.request.get(`${API_BASE}/api-keys`, {
       headers: { Authorization: `Bearer ${token}` },
     });
+    expect(liste.status()).toBe(200);
+    const { data, total } = await liste.json();
+    expect(total).toBe(1);
+    expect(data[0]).toMatchObject({ id: creee.id, name: "Intégration" });
+    expect(JSON.stringify(data)).not.toContain(creee.key);
 
-    expect(
-      createResp.status(),
-      `createResp : ${await createResp.text().catch(() => "<corps illisible>")}`,
-    ).toBe(201);
-    const created = await createResp.json();
+    const relue = await lireLaCle(page, token, creee.id);
+    expect(relue).toMatchObject({ name: "Intégration", is_active: true });
+  });
 
-    // Rotate key
-    const rotateResp = await page.request.post(
-      `${API_BASE}/api-keys/${created.id}/rotate`,
+  test("@happy une clé révoquée devient inactive", async ({ page }) => {
+    const { token } = await loginAsSyndic(page, "apikey");
+    const { id } = await creerUneCle(page, token, "À révoquer");
+
+    const revocation = await page.request.delete(`${API_BASE}/api-keys/${id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    expect(revocation.status(), await revocation.text()).toBe(200);
+    expect((await lireLaCle(page, token, id)).is_active).toBe(false);
+  });
+
+  test("@happy la rotation remplace la clé et éteint l'ancienne", async ({
+    page,
+  }) => {
+    const { token } = await loginAsSyndic(page, "apikey");
+    const ancienne = await creerUneCle(page, token, "À remplacer");
+
+    const rotation = await page.request.post(
+      `${API_BASE}/api-keys/${ancienne.id}/rotate`,
       { headers: { Authorization: `Bearer ${token}` } },
     );
+    expect(rotation.status(), await rotation.text()).toBe(200);
+    const nouvelle = await rotation.json();
+    expect(nouvelle.id).not.toBe(ancienne.id);
+    expect(nouvelle.key).not.toBe(ancienne.key);
+    expect((await lireLaCle(page, token, ancienne.id)).is_active).toBe(false);
+    expect((await lireLaCle(page, token, nouvelle.id)).is_active).toBe(true);
+  });
 
-    expect(
-      rotateResp.status(),
-      `rotateResp : ${await rotateResp.text().catch(() => "<corps illisible>")}`,
-    ).toBe(200);
+  test("@security sans jeton, aucune clé n'est listée", async ({ page }) => {
+    const reponse = await page.request.get(`${API_BASE}/api-keys`);
+    expect(reponse.status(), await reponse.text()).toBe(401);
+  });
+
+  test("@security un autre cabinet ne voit pas la clé", async ({ page }) => {
+    const { token } = await loginAsSyndic(page, "apikey");
+    const { id } = await creerUneCle(page, token, "Privée");
+    const voisin = await loginAsSyndic(page, "apikeyvoisin");
+
+    const lecture = await page.request.get(`${API_BASE}/api-keys/${id}`, {
+      headers: { Authorization: `Bearer ${voisin.token}` },
+    });
+    expect(lecture.status(), await lecture.text()).toBe(404);
   });
 });

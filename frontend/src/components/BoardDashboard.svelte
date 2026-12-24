@@ -112,7 +112,10 @@
 
     <!-- My Mandate Section -->
     {#if dashboard.my_mandate}
-      <div class="bg-white shadow rounded-lg p-6 mb-6">
+      <div
+        class="bg-white shadow rounded-lg p-6 mb-6"
+        data-testid="board-mandate"
+      >
         <h2 class="text-xl font-semibold text-gray-900 mb-4">
           {$_("board.myMandate")}
         </h2>
@@ -140,6 +143,7 @@
         {#if dashboard.my_mandate.expires_soon}
           <div
             class="mt-4 bg-orange-50 border border-orange-200 rounded-md p-4"
+            data-testid="board-mandate-expiring"
           >
             <div class="flex">
               <div class="flex-shrink-0">
@@ -269,7 +273,11 @@
         </h2>
         <div class="space-y-3">
           {#each dashboard.upcoming_deadlines as alert}
-            <div class="border {getUrgencyColor(alert.urgency)} rounded-md p-4">
+            <div
+              class="border {getUrgencyColor(alert.urgency)} rounded-md p-4"
+              data-testid="board-deadline"
+              data-urgency={alert.urgency}
+            >
               <div class="flex items-start">
                 <span class="text-2xl mr-3"
                   >{getUrgencyIcon(alert.urgency)}</span

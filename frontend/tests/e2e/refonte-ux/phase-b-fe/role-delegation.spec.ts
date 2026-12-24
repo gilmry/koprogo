@@ -218,15 +218,7 @@ test.describe("Story B4 — RoleDelegation non-transitivité INV-8", () => {
       },
       headers: { Authorization: `Bearer ${sophie.token}` },
     });
-    // Si le backend n'a pas encore ce endpoint câblé en RBAC, on skip le test
-    // proprement (l'invariant est testé en Vitest sur la List).
-    if (createResp.status() >= 400) {
-      test.skip(
-        true,
-        `Backend role-delegations not available (status=${createResp.status()}) — invariant tested in Vitest`,
-      );
-      return;
-    }
+    expect(createResp.status(), await createResp.text()).toBe(201);
     const createdDelegation = await createResp.json();
 
     // ─── Phase 2 : Pierre login UI → bascule vers son rôle hérité ─────────

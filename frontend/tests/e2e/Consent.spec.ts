@@ -7,16 +7,14 @@ import { adminLogin } from "./helpers/auth";
  * Tests the consent modal appearing on first visit, acceptance,
  * and persistence across page refreshes.
  *
- * SKIPPED: The ConsentModal.svelte component exists but is never imported or
- * rendered in any page layout. The modal will never appear in the DOM, so all
- * UI-based consent tests will timeout waiting for test IDs.
- * To enable: add <ConsentModal client:load /> to Layout.astro or login.astro.
+ * La modale n'est montée sur aucune page (#1173, constat CNF-10) : ses quatre
+ * recettes attendent. L'enregistrement du consentement par l'API, lui, est joué.
  */
 
 import { API_BASE } from "./helpers/adresses";
 
 test.describe("Consent - Privacy Policy Consent Modal", () => {
-  // All UI tests skipped: ConsentModal is not rendered in any page layout
+  // Skip #1173 : la modale de consentement n'est montée sur aucune page (CNF-10)
   test.skip("should display consent modal on first visit when no consent is stored", async ({
     page,
   }) => {

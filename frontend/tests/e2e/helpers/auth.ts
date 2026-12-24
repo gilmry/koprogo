@@ -197,7 +197,7 @@ interface SyndicWithOwnerContext extends SyndicContext {
   ownerId: string;
 }
 
-interface OwnerContext extends SyndicContext {
+export interface OwnerContext extends SyndicContext {
   ownerId: string;
   ownerToken: string; // JWT for the owner user account
   /**
@@ -680,8 +680,9 @@ export async function loginAsSyndicWithOwner(
 export async function loginAsSyndicWithLinkedOwner(
   page: Page,
   prefix: string = "test",
+  opts: { totalUnits?: number } = {},
 ): Promise<OwnerContext> {
-  const ctx = await loginAsSyndicWithBuilding(page, prefix);
+  const ctx = await loginAsSyndicWithBuilding(page, prefix, opts);
   const timestamp = Date.now();
   const ownerEmail = `owner-linked-${timestamp}@test.com`;
 
