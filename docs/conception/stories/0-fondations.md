@@ -5,7 +5,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 ### 0.1 : Lancer le squelette
 - **En tant que** développeur neuf, **je veux** tout lancer avec une commande, **afin de** contribuer
   sans rien installer d'autre que bash, git et Docker.
-- **Exigences** : ADR 0064
+- **Exigences** : ADR 0064, SEC-026
 - **Points d'API** : aucun
 - **Après** : rien
 - **Couches** : toutes · **Taille** : L
@@ -15,14 +15,15 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   - `@happy` : clone, lancement, page d'accueil, gates verts.
   - `@negative` : une variable absente empêche le démarrage et est nommée.
   - `@edge` : second lancement sur une base déjà migrée ; port déjà pris, message clair.
-  - `@security` : une version d'essai (clé locale, boîte de capture) est refusée hors développement.
+  - `@security` : une dépendance dont une faille grave est publiée bloque les gates ; une version non figée
+    aussi. Défaut à remettre : ajouter une telle dépendance.
 - **Note** : `kit-actix` à une révision fixe, domaine d'exemple retiré. Le gate `architecture` refuse un
   module qui dépend dans le mauvais sens et un cas d'usage sans accès.
 
 ### 0.2 : Tenir le contrat d'API
 - **En tant que** développeur de l'écran, **je veux** que serveur, écran et fichier disent la même chose,
   **afin de** ne jamais coder contre un contrat périmé.
-- **Exigences** : ADR 0068, SEC-010
+- **Exigences** : ADR 0068, SEC-010, SEC-017, SEC-022
 - **Points d'API** : aucun
 - **Après** : 0.1
 - **Couches** : http, écran, CI · **Taille** : M
@@ -32,26 +33,35 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   - `@happy` : serveur, client généré et fichier concordent.
   - `@negative` : champ en trop, en moins, ou d'un autre type.
   - `@edge` : route « à venir » absente du serveur, acceptée ; la même, déjà servie mais encore dans la
-    liste, refusée.
-  - `@security` : un champ inconnu dans une demande est refusé par le serveur.
+    liste, refusée ; un refus désigne le champ, jamais sa valeur.
+  - `@security` : le serveur refuse un champ inconnu, un texte de 10 Mo et une page de plus de cent
+    éléments ; un texte avec une balise s'affiche tel quel, sans s'exécuter. Défauts à remettre : ignorer
+    le champ inconnu ; retirer une borne ; afficher le texte sans l'échapper.
 
 ### 0.3 : Exiger un accès, dans le code et dans la base
 - **En tant qu'**ACP, **je veux** que nul n'entre sans titre, **afin d'**être la seule maîtresse de mes
   données.
-- **Exigences** : FR-005, ADR 0065, SEC-001, SEC-002, SEC-003
+- **Exigences** : FR-005, ADR 0065, SEC-001, SEC-002, SEC-003, SEC-021
 - **Points d'API** : aucun
 - **Après** : 0.1
 - **Couches** : domain, application, adapter · **Taille** : L
 - **Critère** : Étant donné deux ACP, quand une requête écrite sans filtre tourne avec l'accès des
   Tilleuls, alors elle ne rend que les lignes des Tilleuls.
 - **Tests** :
-  - `@happy` : lecture et écriture avec l'accès de la bonne ACP.
-  - `@negative` : aucun accès posé, aucune ligne visible.
+  - `@happy` : lecture et écriture avec l'accès de la bonne ACP ; pour chaque rôle, `droits` égale la
+    matrice.
+  - `@negative` : aucun accès posé, aucune ligne visible ; citer une personne qui n'a, et n'a eu, aucun titre
+    dans l'ACP donne la même réponse que pour une personne inconnue.
   - `@edge` : deux demandes de deux ACP sur la même connexion réutilisée ; titre qui finit aujourd'hui à
-    minuit, heure de Bruxelles.
-  - `@security` : fabriquer un accès hors de son service ne compile pas ; citer l'objet d'une autre ACP
-    échoue en base ; une table d'ACP sans politique fait rougir le gate.
-- **Note** : la table « Qui peut quoi » de l'architecture est écrite ici, en entier.
+    minuit, heure de Bruxelles ; titre clos par une vente, accès réduit à « ma part ».
+  - `@security` : fabriquer un accès hors de son service ne compile pas, ni appeler un geste sensible avec un
+    accès ordinaire ; citer l'objet d'une autre ACP échoue en base ; une demande rejouée avec la clé d'une
+    autre personne, ou avec la sienne une fois le titre clos, ne rend rien. Défauts à remettre : retirer la
+    politique de lignes d'une table d'ACP, puis celle de `personnes` ; garder l'état du titre en mémoire ;
+    rendre la réponse gardée avant de vérifier l'accès.
+- **Note** : la table « Qui peut quoi » de l'architecture est écrite ici, en entier. `personnes` et `fiches`
+  n'ont pas d'`acp_id` : elles ont leur propre politique. L'identifiant d'une personne est tiré au hasard
+  (v4).
 
 ### 0.4 : Rendre un acte immuable
 - **En tant que** copropriétaire, **je veux** qu'un acte validé ne bouge plus, **afin de** m'y fier.
@@ -61,14 +71,19 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Couches** : domain, adapter · **Taille** : M
 - **Critère** : Étant donné un acte validé, quand on tente de le modifier en SQL, alors la base refuse.
 - **Tests** :
-  - `@happy` : brouillon, validé, puis remplacé par un second acte.
-  - `@negative` : modifier ou supprimer un acte validé ou l'une de ses lignes.
+  - `@happy` : brouillon, validé, puis remplacé par un second acte ; l'acte et son annonce s'écrivent
+    ensemble.
+  - `@negative` : modifier ou supprimer un acte validé ou l'une de ses lignes ; annonce impossible à écrire,
+    l'acte ne s'écrit pas non plus.
   - `@edge` : deux validations en même temps, une seule réussit ; deux remplaçants, le second est refusé.
-  - `@security` : le compte de l'application ne peut ni vider la table, ni retirer le déclencheur.
+  - `@security` : le compte de l'application ne peut ni vider la table, ni retirer le déclencheur. Défaut à
+    remettre : lui rendre le droit de modifier la table.
+- **Note** : deux types communs naissent ici, avec le premier acte : `PieceId`, la pièce que cite un acte, et
+  `Avis`, l'annonce écrite dans la même transaction. La lecture et l'envoi des annonces viennent en 3.3.
 
 ### 0.5 : Signer la preuve avec l'acte
 - **En tant que** copropriétaire, **je veux** une preuve pour chaque acte, **afin de** voir toute retouche.
-- **Exigences** : FR-041, ADR 0067, SEC-009
+- **Exigences** : FR-041, ADR 0067, SEC-007, SEC-009, SEC-025
 - **Points d'API** : aucun
 - **Après** : 0.4
 - **Couches** : application, adapter · **Taille** : L
@@ -78,38 +93,53 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   - `@happy` : trois actes, trois entrées qui se suivent, chaîne vérifiée.
   - `@negative` : signature en panne, ou plus de deux secondes : rien n'est écrit.
   - `@edge` : deux actes à la même seconde ; deux ACP qui valident ensemble sans s'attendre.
-  - `@security` : une ligne changée en base est trouvée, à la bonne entrée ; aucun nom, montant ni texte
-    libre dans la chaîne.
+  - `@security` : une ligne changée avec le compte propriétaire de la base est trouvée, à la bonne entrée ;
+    aucun nom, montant ni texte libre dans la chaîne ; la clé de signature ne s'exporte pas, et la clé locale
+    est refusée hors développement. Défauts à remettre : valider l'acte avant la signature ; démarrer avec la
+    clé de l'essai.
 - **Attention** : le format doit être fixé chez Kongruenz avant toute donnée réelle.
 
 ### 0.6 : Protéger les fiches et les fichiers
 - **En tant que** personne, **je veux** que mes données soient chiffrées, **afin qu'**une base volée ne dise
   rien de moi.
-- **Exigences** : FR-040, FR-045, ADR 0069, SEC-015
+- **Exigences** : FR-040, FR-045, ADR 0069, SEC-015, SEC-024, SEC-025
 - **Points d'API** : aucun
 - **Après** : 0.3
 - **Couches** : application, adapter · **Taille** : L
 - **Critère** : Étant donné la clé d'une personne détruite, quand on lit sa fiche, y compris dans une
   sauvegarde, alors elle est illisible.
 - **Tests** :
-  - `@happy` : écrire puis lire une fiche et un fichier.
+  - `@happy` : écrire puis lire une fiche et un fichier ; chaque pièce a sa clé, enveloppée par celle de l'ACP.
   - `@negative` : coffre injoignable, les noms ne s'affichent plus, les dates et les montants oui.
-  - `@edge` : deux personnes au même nom ; clé détruite pendant une lecture.
-  - `@security` : aucun nom des données d'essai dans la base, les journaux ou les erreurs.
+  - `@edge` : deux personnes au même nom ; clé détruite pendant une lecture ; la commande qui rejoue les
+    effacements, lancée deux fois, donne le même résultat.
+  - `@security` : une contrainte qui échoue sur un courriel ne l'écrit ni dans les journaux, ni dans l'erreur ;
+    une sauvegarde d'avant l'effacement est restaurée, la commande est jouée, la fiche et l'empreinte du
+    courriel restent introuvables. Défauts à remettre : laisser passer l'erreur brute de la base ; ne pas
+    rejouer la liste des clés détruites.
+- **Note** : les clés vivent dans leur propre base, avec la liste des clés détruites. La garde de cette liste
+  hors du serveur dépend de Sluis (ADR 0071) : elle se prouve en recette, pas ici.
 
 ### 0.7 : Livrer une image
 - **En tant qu'**exploitant (Sluis), **je veux** une image unique et ses besoins écrits, **afin de** la
   mettre en service sans lire le code.
-- **Exigences** : ADR 0071, SEC-017
+- **Exigences** : ADR 0071, SEC-008, SEC-017, SEC-025, SEC-026, SEC-028
 - **Points d'API** : aucun
 - **Après** : 0.2, 0.5, 0.6
-- **Couches** : CI, livraison · **Taille** : M
+- **Couches** : CI, livraison · **Taille** : L
 - **Critère** : Étant donné l'image et une base vide, quand je joue les migrations puis lance le serveur,
   alors il se dit « prêt ».
 - **Tests** :
-  - `@happy` : migrations, démarrage, « vivant », puis « prêt ».
-  - `@negative` : schéma d'une autre version, le serveur ne se dit pas prêt.
+  - `@happy` : migrations, démarrage, « vivant », puis « prêt » ; la fin de chaque chaîne s'écrit chaque jour
+    dans les journaux.
+  - `@negative` : schéma d'une autre version, ou secret absent : le serveur ne se dit pas prêt et nomme ce qui
+    manque.
   - `@edge` : image précédente sur le nouveau schéma, elle marche ; deux serveurs, un seul courriel envoyé.
-  - `@security` : aucun outil superflu ni secret dans l'image ; une demande trop grosse ou trop lente est
-    coupée.
-- **Note** : le plan de gestion des vulnérabilités s'écrit ici. Aucune mise en ligne.
+  - `@security` : aucun outil superflu ni secret dans l'image, désignée par son empreinte, avec la liste de ses
+    composants ; une demande trop grosse, trop lente ou trop fréquente est coupée ; seuls les cinq voisins
+    prévus sont appelés, et les mesures ne répondent pas à l'entrée. Défauts à remettre : démarrer avec le
+    secret de l'essai ; mettre une adresse dans un document produit et attendre un appel ; croire l'en-tête
+    d'adresse d'une entrée non déclarée.
+- **Note** : la boucle qui envoie les courriels en file est écrite ici. Le plan de gestion des
+  vulnérabilités aussi. Ce que Sluis garantit est dans l'ADR 0071 et se prouve en recette, pas dans cette
+  story. Aucune mise en ligne.
