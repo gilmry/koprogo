@@ -414,10 +414,5 @@ async fn test_resource_bookings_overlap_fails() {
         }))
         .to_request();
     let overlap_resp = test::call_service(&app, overlap_req).await;
-    let status = overlap_resp.status().as_u16();
-    assert!(
-        status == 400 || status == 409,
-        "Should reject overlapping booking (got {})",
-        status
-    );
+    assert_eq!(overlap_resp.status(), 409, "la salle est déjà prise");
 }

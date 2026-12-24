@@ -4,7 +4,7 @@
 
 mod common;
 
-use actix_web::http::header;
+use actix_web::http::{header, Method};
 use actix_web::{test, App};
 use koprogo_api::infrastructure::web::configure_routes;
 use serde_json::json;
@@ -215,12 +215,7 @@ async fn test_accounts_create_duplicate_code_fails() {
         .to_request();
 
     let dup_resp = test::call_service(&app, dup_req).await;
-    let status = dup_resp.status().as_u16();
-    assert!(
-        status == 409 || status == 400,
-        "Duplicate code should return 409 or 400, got {}",
-        status
-    );
+    assert_eq!(dup_resp.status(), 400, "un code déjà pris est refusé");
 }
 
 #[actix_web::test]
@@ -314,12 +309,10 @@ async fn test_accounts_delete() {
         .to_request();
 
     let delete_resp = test::call_service(&app, delete_req).await;
-    let status = delete_resp.status().as_u16();
-    assert!(
-        status == 204 || status == 200,
-        "Should delete account with 204 or 200, got {}",
-        status
-    );
+    assert_eq!(delete_resp.status(), 204);
+    let chemin = format!("/accounts/{account_id}");
+    let (statut, _) = common::appeler(&app_state, Method::GET, &chemin, Some(&token), None).await;
+    assert_eq!(statut, 404, "le compte supprimé ne se lit plus");
 }
 
 #[actix_web::test]

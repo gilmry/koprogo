@@ -4,7 +4,7 @@
 
 mod common;
 
-use actix_web::http::header;
+use actix_web::http::{header, Method};
 use actix_web::{test, App};
 use koprogo_api::application::dto::*;
 use koprogo_api::domain::entities::{TicketCategory, TicketPriority};
@@ -289,11 +289,9 @@ async fn test_contractor_reports_submit() {
         .to_request();
 
     let resp = test::call_service(&app, req).await;
-    // Submit may succeed (200) or fail with 400 if domain validation requires more fields
-    assert!(
-        resp.status() == 200 || resp.status() == 400,
-        "Submit returns 200 on success or 400 on domain validation failure"
-    );
+    assert_eq!(resp.status(), 200);
+    let soumis: serde_json::Value = test::read_body_json(resp).await;
+    assert_eq!(soumis["status"], "submitted", "{soumis}");
 }
 
 #[actix_web::test]
@@ -567,10 +565,10 @@ async fn test_contractor_reports_delete() {
         .to_request();
 
     let resp = test::call_service(&app, req).await;
-    assert!(
-        resp.status() == 204 || resp.status() == 200,
-        "Should delete contractor report in Draft (204 or 200)"
-    );
+    assert_eq!(resp.status(), 204);
+    let chemin = format!("/contractor-reports/{report_id}");
+    let (statut, _) = common::appeler(&app_state, Method::GET, &chemin, Some(&token), None).await;
+    assert_eq!(statut, 404, "ce qui est supprimé ne se lit plus");
 }
 
 /// `@security` — Un lien magique ouvre une ressource à un tiers sans compte :

@@ -583,12 +583,7 @@ async fn test_skills_delete() {
         .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
         .to_request();
     let delete_resp = test::call_service(&app, delete_req).await;
-    let status = delete_resp.status().as_u16();
-    assert!(
-        status == 200 || status == 204,
-        "Should delete skill (got {})",
-        status
-    );
+    assert_eq!(delete_resp.status(), 204);
 
     // Verify skill is gone
     let get_req = test::TestRequest::get()

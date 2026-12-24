@@ -211,6 +211,7 @@ jobs:
             --test garde_etapes_then \
             --test garde_perimetre \
             --test garde_pr_verifiees \
+            --test garde_assertions_des_tests \
             --test garde_skips_justifies
 
   test-bdd:

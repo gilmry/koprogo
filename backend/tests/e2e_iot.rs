@@ -4,7 +4,7 @@
 
 mod common;
 
-use actix_web::http::header;
+use actix_web::http::{header, Method};
 use actix_web::{test, App};
 use chrono::Utc;
 use koprogo_api::application::dto::RegisterRequest;
@@ -240,41 +240,40 @@ async fn test_iot_building_stats() {
     );
 }
 
+/// Le fournisseur n'est pas joignable depuis les tests : aucun jeton n'est
+/// échangé, donc aucun compteur ne doit être enregistré.
 #[actix_web::test]
 #[serial]
-async fn test_iot_linky_configure() {
+async fn negative_sans_jeton_du_fournisseur_aucun_compteur_n_est_enregistre() {
     let (app_state, _container, org_id) = common::setup_test_db().await;
     let token = setup_iot_user_token(&app_state, org_id).await;
-    let app = test::init_service(
-        App::new()
-            .app_data(app_state.clone())
-            .configure(configure_routes),
+    let building_id = create_iot_test_building(&app_state, org_id).await;
+    let demande = json!({
+        "building_id": building_id,
+        "prm": "12345678901234",
+        "provider": "enedis",
+        "authorization_code": "code-de-demonstration"
+    });
+
+    let (statut, corps) = common::appeler(
+        &app_state,
+        Method::POST,
+        "/iot/linky/devices",
+        Some(&token),
+        Some(demande),
     )
     .await;
-
-    let building_id = create_iot_test_building(&app_state, org_id).await;
-
-    let req = test::TestRequest::post()
-        .uri("/api/v1/iot/linky/devices")
-        .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-        .set_json(json!({
-            "building_id": building_id.to_string(),
-            "prm": "12345678901234",
-            "provider": "enedis",
-            "authorization_code": "test-oauth-code-abc123"
-        }))
-        .to_request();
-
-    let resp = test::call_service(&app, req).await;
-    // May succeed (201/200) or fail (400) if provider validation is strict
+    assert_eq!(statut, 400, "{corps}");
+    let erreur = corps["error"].as_str().unwrap_or_default();
     assert!(
-        resp.status() == 201
-            || resp.status() == 200
-            || resp.status() == 400
-            || resp.status() == 409,
-        "Linky configure returns 201/200 on success, 400/409 on validation failure: got {}",
-        resp.status()
+        erreur.contains("exchange authorization code"),
+        "le refus vient de l'échange de jeton, pas d'une demande illisible : {corps}"
     );
+
+    let compteur = format!("/iot/linky/buildings/{building_id}/device");
+    let (statut, corps) =
+        common::appeler(&app_state, Method::GET, &compteur, Some(&token), None).await;
+    assert_eq!(statut, 404, "{corps}");
 }
 
 #[actix_web::test]

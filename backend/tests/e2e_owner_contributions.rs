@@ -556,8 +556,8 @@ async fn security_outstanding_contributions_refuse_un_owner_id_dune_autre_organi
     let resp = test::call_service(&app, req).await;
     let statut = resp.status().as_u16();
 
-    assert!(
-        statut == 403 || statut == 404,
+    assert_eq!(
+        statut, 403,
         "FUITE INTER-ORGANISATIONS : le cabinet A a lu les arriérés d'un \
          copropriétaire du cabinet B, statut {}",
         statut

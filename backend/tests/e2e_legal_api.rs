@@ -4,7 +4,7 @@
 
 mod common;
 
-use actix_web::{test, App};
+use actix_web::{http::Method, test, App};
 use koprogo_api::infrastructure::web::configure_routes;
 use serial_test::serial;
 
@@ -82,31 +82,26 @@ async fn test_legal_rules_filter_by_category() {
     );
 }
 
+/// Chaque règle servie par la liste se relit par son identifiant.
 #[actix_web::test]
 #[serial]
-async fn test_legal_rule_get_by_code() {
+async fn happy_une_regle_de_la_liste_se_relit_par_son_identifiant() {
     let (app_state, _container, _org_id) = common::setup_test_db().await;
+    let (statut, regles) =
+        common::appeler(&app_state, Method::GET, "/legal/rules", None, None).await;
+    assert_eq!(statut, 200);
+    let regles = regles.as_array().expect("une liste de règles");
+    assert!(!regles.is_empty());
 
-    let app = test::init_service(
-        App::new()
-            .app_data(app_state.clone())
-            .configure(configure_routes),
-    )
-    .await;
-
-    // Try to get a specific rule by code
-    let req = test::TestRequest::get()
-        .uri("/api/v1/legal/rules/AG01")
-        .to_request();
-
-    let resp = test::call_service(&app, req).await;
-    // 200 if rule found, 404 if not found (key AG01 may or may not exist in index)
-    let status = resp.status().as_u16();
-    assert!(
-        status == 200 || status == 404,
-        "Expected 200 or 404, got {}",
-        status
-    );
+    for regle in regles {
+        let id = regle["id"]
+            .as_str()
+            .expect("une règle porte un identifiant");
+        let chemin = format!("/legal/rules/{id}");
+        let (statut, relue) = common::appeler(&app_state, Method::GET, &chemin, None, None).await;
+        assert_eq!(statut, 200, "{chemin} : {relue}");
+        assert_eq!(&relue, regle);
+    }
 }
 
 #[actix_web::test]
@@ -265,13 +260,7 @@ async fn test_legal_majority_for_nonexistent_type() {
         .to_request();
 
     let resp = test::call_service(&app, req).await;
-    let status = resp.status().as_u16();
-    // 404 if majority_types exists but type not found, 500 if key missing
-    assert!(
-        status == 404 || status == 500,
-        "Expected 404 or 500 for nonexistent type, got {}",
-        status
-    );
+    assert_eq!(resp.status(), 404);
 }
 
 #[actix_web::test]

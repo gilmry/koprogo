@@ -4,7 +4,7 @@
 
 mod common;
 
-use actix_web::http::header;
+use actix_web::http::{header, Method};
 use actix_web::{test, App};
 use koprogo_api::application::dto::{CreateBuildingDto, CreateOwnerDto, CreateUnitDto};
 use koprogo_api::domain::entities::UnitType;
@@ -99,16 +99,16 @@ async fn create_call_for_funds_fixtures(
     let unit_id = Uuid::parse_str(&unit.id).expect("parse unit_id");
 
     // 5. Link owner to unit (required for send_call_for_funds to generate contributions)
-    let _ = app_state
+    app_state
         .unit_owner_use_cases
         .add_owner_to_unit(
             unit_id,
             owner_id,
-            rust_decimal_macros::dec!(0.25), // 25% ownership share
-            true,                            // is primary contact
+            rust_decimal_macros::dec!(1.0), // seul titulaire du lot
+            true,                           // is primary contact
         )
-        .await;
-    // Note: ownership validation may require total = 100%, so we accept any result here
+        .await
+        .expect("le lot a un titulaire");
 
     (token, building_id, owner_id, unit_id)
 }
@@ -280,7 +280,7 @@ async fn test_call_for_funds_list() {
 #[serial]
 async fn test_call_for_funds_send() {
     let (app_state, _container, org_id) = common::setup_test_db().await;
-    let (token, building_id, _owner_id, _unit_id) =
+    let (token, building_id, owner_id, _unit_id) =
         create_call_for_funds_fixtures(&app_state, org_id).await;
 
     let app = test::init_service(
@@ -326,12 +326,29 @@ async fn test_call_for_funds_send() {
 
     let resp = test::call_service(&app, req).await;
 
-    // May succeed or fail depending on whether unit owners have been set up
-    assert!(
-        resp.status().is_success() || resp.status().is_client_error(),
-        "Expected valid response for send call for funds, got: {}",
-        resp.status()
-    );
+    assert_eq!(resp.status(), 200);
+    let envoi: serde_json::Value = test::read_body_json(resp).await;
+    assert_eq!(envoi["contributions_generated"], 1, "{envoi}");
+
+    let (statut, relu) = common::appeler(
+        &app_state,
+        Method::GET,
+        &format!("/call-for-funds/{cff_id}"),
+        Some(&token),
+        None,
+    )
+    .await;
+    assert_eq!(statut, 200, "{relu}");
+    assert_eq!(relu["status"], "sent");
+
+    // Un seul copropriétaire, tous les tantièmes : il doit la totalité.
+    let montants: Vec<rust_decimal::Decimal> =
+        sqlx::query_scalar("SELECT amount FROM owner_contributions WHERE owner_id = $1")
+            .bind(owner_id)
+            .fetch_all(&app_state.pool)
+            .await
+            .expect("lire les quotes-parts");
+    assert_eq!(montants, [rust_decimal_macros::dec!(3600)]);
 }
 
 #[actix_web::test]

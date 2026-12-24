@@ -4,7 +4,7 @@
 
 mod common;
 
-use actix_web::http::header;
+use actix_web::http::{header, Method};
 use actix_web::{test, App};
 use koprogo_api::application::dto::RegisterRequest;
 use koprogo_api::infrastructure::web::configure_routes;
@@ -326,8 +326,8 @@ async fn test_technical_inspections_delete() {
         .to_request();
 
     let resp = test::call_service(&app, req).await;
-    assert!(
-        resp.status() == 204 || resp.status() == 200,
-        "Should delete technical inspection (204 or 200)"
-    );
+    assert_eq!(resp.status(), 204);
+    let chemin = format!("/technical-inspections/{inspection_id}");
+    let (statut, _) = common::appeler(&app_state, Method::GET, &chemin, Some(&token), None).await;
+    assert_eq!(statut, 404, "ce qui est supprimé ne se lit plus");
 }

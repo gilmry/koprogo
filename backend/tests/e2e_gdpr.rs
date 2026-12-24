@@ -1,8 +1,12 @@
 mod common;
 
-use actix_web::{http::header, test, App};
+use actix_web::{
+    http::{header, Method},
+    test, App,
+};
 use koprogo_api::application::dto::{
-    GdprActionResponse, GdprEraseResponseDto, GdprExportResponseDto, LoginRequest, RegisterRequest,
+    CreateOwnerDto, GdprActionResponse, GdprEraseResponseDto, GdprExportResponseDto, LoginRequest,
+    RegisterRequest,
 };
 use koprogo_api::infrastructure::web::configure_routes;
 use serde_json::json;
@@ -96,49 +100,44 @@ async fn test_export_user_data_without_auth() {
     );
 }
 
+/// L'export porte la fiche de copropriétaire liée au compte, et elle seule :
+/// celle d'un voisin de la même organisation n'y figure pas.
 #[actix_web::test]
 #[serial]
-async fn test_export_user_data_with_owner_profiles() {
+async fn security_l_export_porte_sa_fiche_et_pas_celle_du_voisin() {
     let (app_state, _container, org_id) = common::setup_test_db().await;
-    let (_user_id, token) = create_test_user(&app_state, org_id).await;
-
-    // Create 2 owner profiles via HTTP API
-    let app = test::init_service(
-        App::new()
-            .app_data(app_state.clone())
-            .configure(configure_routes),
-    )
-    .await;
-
-    for i in 1..=2 {
-        let owner_req = test::TestRequest::post()
-            .uri("/api/v1/owners")
-            .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-            .set_json(json!({
-                "organization_id": org_id.to_string(),
-                "first_name": format!("Owner{}", i),
-                "last_name": "Test",
-                "email": format!("owner{}_{}", i, Uuid::new_v4()),
-                "address": "1 Test St",
-                "city": "Brussels",
-                "postal_code": "1000",
-                "country": "Belgium"
-            }))
-            .to_request();
-
-        let _resp = test::call_service(&app, owner_req).await;
+    let (user_id, token) = create_test_user(&app_state, org_id).await;
+    let mut fiches = Vec::new();
+    for (prenom, compte) in [("Titulaire", Some(user_id)), ("Voisin", None)] {
+        let fiche = app_state
+            .owner_use_cases
+            .create_owner(CreateOwnerDto {
+                organization_id: org_id.to_string(),
+                first_name: prenom.to_string(),
+                last_name: "Démonstration".to_string(),
+                email: format!("fiche-{}@example.com", Uuid::new_v4()),
+                phone: None,
+                address: "1 rue de la Démonstration".to_string(),
+                city: "Bruxelles".to_string(),
+                postal_code: "1000".to_string(),
+                country: "Belgium".to_string(),
+                user_id: compte.map(|id| id.to_string()),
+            })
+            .await
+            .expect("fiche de copropriétaire");
+        fiches.push(fiche.id);
     }
 
-    let export_req = test::TestRequest::get()
-        .uri("/api/v1/gdpr/export")
-        .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-        .to_request();
-
-    let export_resp = test::call_service(&app, export_req).await;
-    let _export_data: GdprExportResponseDto = test::read_body_json(export_resp).await;
-
-    // Owner profiles created above belong to the org, not directly to the user
-    // The export should at minimum contain the user data
+    let (statut, export) =
+        common::appeler(&app_state, Method::GET, "/gdpr/export", Some(&token), None).await;
+    assert_eq!(statut, 200, "{export}");
+    let exportees: Vec<&str> = export["owners"]
+        .as_array()
+        .expect("les fiches exportées")
+        .iter()
+        .filter_map(|fiche| fiche["id"].as_str())
+        .collect();
+    assert_eq!(exportees, [fiches[0].as_str()]);
 }
 
 // ==================== Article 16: Right to Rectification Tests ====================
@@ -744,45 +743,67 @@ async fn test_belgian_gdpr_compliance() {
 
 // ==================== Audit Trail Tests ====================
 
+/// Chaque droit exercé laisse sa trace dans `audit_logs`. L'écriture est
+/// asynchrone : on l'attend, sans l'inventer.
 #[actix_web::test]
 #[serial]
-async fn test_gdpr_operations_create_audit_trail() {
+async fn happy_chaque_droit_exerce_laisse_sa_trace() {
     let (app_state, _container, org_id) = common::setup_test_db().await;
-    let (_user_id, token) = create_test_user(&app_state, org_id).await;
+    let (user_id, token) = create_test_user(&app_state, org_id).await;
 
-    let app = test::init_service(
-        App::new()
-            .app_data(app_state.clone())
-            .configure(configure_routes),
-    )
-    .await;
+    for (methode, chemin, corps, evenement) in [
+        (Method::GET, "/gdpr/export", None, "GdprDataExported"),
+        (
+            Method::PUT,
+            "/gdpr/rectify",
+            Some(json!({ "first_name": "Rectifié" })),
+            "GdprDataRectified",
+        ),
+        (
+            Method::PUT,
+            "/gdpr/restrict-processing",
+            Some(json!({})),
+            "GdprProcessingRestricted",
+        ),
+        (
+            Method::PUT,
+            "/gdpr/marketing-preference",
+            Some(json!({ "opt_out": true })),
+            "GdprMarketingOptOut",
+        ),
+    ] {
+        let (statut, reponse) =
+            common::appeler(&app_state, methode, chemin, Some(&token), corps).await;
+        assert_eq!(statut, 200, "{chemin} : {reponse}");
 
-    // Perform multiple GDPR operations to generate audit trail
-    let operations = vec![
-        ("GET", "/api/v1/gdpr/export"),
-        ("PUT", "/api/v1/gdpr/rectify"),
-        ("PUT", "/api/v1/gdpr/restrict-processing"),
-        ("PUT", "/api/v1/gdpr/marketing-preference"),
-    ];
-
-    for (method, uri) in operations {
-        let req = match method {
-            "GET" => test::TestRequest::get().uri(uri),
-            "PUT" => test::TestRequest::put().uri(uri).set_json(json!({})),
-            _ => continue,
+        let mut traces = 0i64;
+        for _ in 0..50 {
+            traces = sqlx::query_scalar(
+                "SELECT COUNT(*) FROM audit_logs WHERE event_type = $1 AND user_id = $2 AND success",
+            )
+            .bind(evenement)
+            .bind(user_id)
+            .fetch_one(&app_state.pool)
+            .await
+            .expect("lire audit_logs");
+            if traces > 0 {
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
         }
-        .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-        .to_request();
-
-        let resp = test::call_service(&app, req).await;
-        assert!(
-            resp.status().is_success() || resp.status().as_u16() == 400,
-            "GDPR operation should succeed or fail gracefully"
-        );
+        assert_eq!(traces, 1, "{evenement} absent de audit_logs");
     }
 
-    // All operations should have created audit log entries
-    // (Audit logs are created asynchronously but should be captured)
+    // Une limitation déjà en place ne se demande pas deux fois.
+    let (statut, reponse) = common::appeler(
+        &app_state,
+        Method::PUT,
+        "/gdpr/restrict-processing",
+        Some(&token),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(statut, 400, "{reponse}");
 }
 
 // ==================== Edge Cases ====================

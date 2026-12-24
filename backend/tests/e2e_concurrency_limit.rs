@@ -144,14 +144,11 @@ async fn edge_burst_from_two_workers_stays_deterministic() {
         .filter(|r| r.status() == StatusCode::TOO_MANY_REQUESTS)
         .collect();
 
-    for resp in &responses {
-        assert_ne!(resp.status().as_u16(), 502, "jamais de 502 sous rafale");
-        assert!(
-            resp.status() == StatusCode::OK || resp.status() == StatusCode::TOO_MANY_REQUESTS,
-            "réponse inattendue sous rafale : {}",
-            resp.status()
-        );
-    }
+    assert_eq!(
+        ok_count + rejected.len(),
+        BURST_SIZE,
+        "sous rafale, chaque réponse est un 200 ou un 429, jamais un 502"
+    );
 
     assert!(
         (1..=MAX_CONCURRENT).contains(&ok_count),

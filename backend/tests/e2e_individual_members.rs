@@ -356,12 +356,5 @@ async fn test_join_campaign_invalid_email() {
         .to_request();
 
     let resp = test::call_service(&app, req).await;
-    let status = resp.status().as_u16();
-    // Domain validation may reject invalid email with 400, or handler may accept it
-    // depending on how strict the domain entity validation is
-    assert!(
-        status == 400 || status == 201,
-        "Expected 400 (validation error) or 201, got {}",
-        status
-    );
+    assert_eq!(resp.status(), 400, "un courriel sans @ est refusé");
 }

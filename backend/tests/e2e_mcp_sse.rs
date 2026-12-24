@@ -1,10 +1,6 @@
 // E2E tests for MCP SSE Server HTTP endpoints (Issue #252)
 // Tests focus on HTTP layer: MCP protocol endpoints, JSON-RPC 2.0 over SSE transport
 // Covers MCP info (public), SSE connection, JSON-RPC messages (initialize, tools/list, tools/call)
-//
-// Note: MCP SSE/messages handlers use Data<Arc<AppState>> while the app registers Data<AppState>.
-// Tests that require state extraction may receive 500 due to this mismatch.
-// The mcp_info endpoint works without state.
 
 mod common;
 
@@ -232,24 +228,15 @@ async fn test_mcp_messages_with_auth() {
         .to_request();
 
     let resp = test::call_service(&app, req).await;
-    let status = resp.status().as_u16();
-    // With auth, handler should process the request.
-    // May return 200 (success) or 500 (if Data<Arc<AppState>> extraction fails).
-    assert!(
-        status == 200 || status == 500,
-        "Expected 200 or 500, got {}",
-        status
-    );
+    assert_eq!(resp.status(), 200);
 
-    if status == 200 {
-        let body: serde_json::Value = test::read_body_json(resp).await;
-        assert_eq!(body["jsonrpc"], "2.0");
-        assert_eq!(body["id"], 1);
-        assert!(
-            body["result"].is_object(),
-            "Should have result object on success"
-        );
-    }
+    let body: serde_json::Value = test::read_body_json(resp).await;
+    assert_eq!(body["jsonrpc"], "2.0");
+    assert_eq!(body["id"], 1);
+    assert!(
+        body["result"].is_object(),
+        "Should have result object on success"
+    );
 }
 
 /// Appelle un outil MCP et rend la réponse JSON-RPC.

@@ -4,7 +4,7 @@
 
 mod common;
 
-use actix_web::http::header;
+use actix_web::http::{header, Method};
 use actix_web::{test, App};
 use chrono::Utc;
 use koprogo_api::infrastructure::web::configure_routes;
@@ -278,12 +278,10 @@ async fn test_journal_entries_delete() {
         .to_request();
 
     let delete_resp = test::call_service(&app, delete_req).await;
-    let status = delete_resp.status().as_u16();
-    assert!(
-        status == 204 || status == 200,
-        "Should delete journal entry with 204 or 200, got {}",
-        status
-    );
+    assert_eq!(delete_resp.status(), 204);
+    let chemin = format!("/journal-entries/{entry_id}");
+    let (statut, _) = common::appeler(&app_state, Method::GET, &chemin, Some(&token), None).await;
+    assert_eq!(statut, 404, "l'écriture supprimée ne se lit plus");
 }
 
 #[actix_web::test]

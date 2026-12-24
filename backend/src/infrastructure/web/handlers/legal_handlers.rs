@@ -146,10 +146,12 @@ pub async fn get_legal_rule(code: web::Path<String>) -> impl Responder {
     match serde_json::from_str::<Value>(LEGAL_INDEX) {
         Ok(index) => {
             if let Some(rules) = index.get("legal_rules").and_then(|r| r.as_array()) {
+                // L'index nomme ses règles par `id` : les chercher par `code`,
+                // champ qu'il ne porte pas, répondait 404 à toute lecture.
                 if let Some(rule) = rules.iter().find(|r| {
-                    r.get("code")
-                        .and_then(|c| c.as_str())
-                        .map(|c| c == code)
+                    r.get("id")
+                        .and_then(|id| id.as_str())
+                        .map(|id| id == code)
                         .unwrap_or(false)
                 }) {
                     HttpResponse::Ok().json(rule)

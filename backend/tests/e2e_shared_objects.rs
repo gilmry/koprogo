@@ -347,12 +347,7 @@ async fn test_shared_objects_borrow() {
         .set_json(json!({}))
         .to_request();
     let borrow_resp = test::call_service(&app, borrow_req).await;
-    let status = borrow_resp.status().as_u16();
-    assert!(
-        status == 200 || status == 201,
-        "Should borrow object successfully (got {})",
-        status
-    );
+    assert_eq!(borrow_resp.status(), 200);
 
     let body: serde_json::Value = test::read_body_json(borrow_resp).await;
     assert_eq!(
@@ -415,10 +410,7 @@ async fn test_shared_objects_return() {
         .set_json(json!({}))
         .to_request();
     let borrow_resp = test::call_service(&app, borrow_req).await;
-    assert!(
-        borrow_resp.status().as_u16() == 200 || borrow_resp.status().as_u16() == 201,
-        "Borrow must succeed"
-    );
+    assert_eq!(borrow_resp.status(), 200, "Borrow must succeed");
 
     // Return the object (as borrower)
     let return_req = test::TestRequest::post()
@@ -486,12 +478,7 @@ async fn test_shared_objects_delete() {
         .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
         .to_request();
     let delete_resp = test::call_service(&app, delete_req).await;
-    let status = delete_resp.status().as_u16();
-    assert!(
-        status == 200 || status == 204,
-        "Should delete shared object (got {})",
-        status
-    );
+    assert_eq!(delete_resp.status(), 204);
 
     // Verify object is gone
     let get_req = test::TestRequest::get()
