@@ -416,11 +416,14 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-013 : Suivre qui détient un lot
 - **En tant qu'**administratrice, **je veux** inscrire les titulaires d'un lot, **afin
   de** savoir qui vote et qui paie.
-- **Règles** : B3, B4, C8, S1. **Loi** : 3.86 § 3, 3.87 § 1, 3.94 § 5. **Brief** :
+- **Règles** : B3, B4, C5, C8, S1. **Loi** : 3.86 § 3, 3.87 § 1, 3.94 § 5. **Brief** :
   capacités 1 et 2.
 - **Critères** :
   - Ève et Marc n'ont désigné personne : la participation du lot C2 est suspendue.
   - Ils désignent Ève par écrit : elle est convoquée et vote pour C2.
+  - L'appel de C2 est au nom de la personne désignée. Sans désignation, il est au nom d'Ève, première
+    titulaire inscrite. Cela dit à qui l'appel s'adresse, pas qui doit la somme. (Décidé par
+    délégation du PO, à confirmer par un juriste)
   - Un lot en usufruit : ses titulaires sont tous tenus de la charge entière.
   - Le lot A2 est vendu : Bruno constate l'acte. Sofia lit cet acte, et lui seul, puis
     confirme le nouveau titulaire.
@@ -431,7 +434,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@negative` : parts d'indivision qui ne font pas un entier ; vente dont l'acte n'est pas
     encore constaté.
   - `@edge` : mandataire changé après la convocation, le nouveau vote et la convocation reste
-    valable ; un même titulaire pour deux lots compte pour une tête, avec les quotités des deux.
+    valable ; un même titulaire pour deux lots compte pour une tête, avec les quotités des deux ;
+    Ève et Marc sans mandataire, l'appel de C2 est au nom d'Ève ; Marc désigné, le suivant est au
+    nom de Marc.
   - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce ; Sofia
     ne lit aucune autre pièce de la vente ; Sofia ne s'inscrit titulaire d'aucun lot ; avant la
     confirmation, Sofia lit l'adresse et le courriel d'Ida, Bruno et Paul ne lisent que son nom
@@ -827,7 +832,7 @@ lots.
 #### FR-033 : Appeler les fonds
 - **En tant que** syndic, **je veux** envoyer à chacun sa part, **afin de** financer le
   budget voté.
-- **Règles** : C1, C2, C3, C5, C13. **Loi** : 3.86 § 3. **Brief** : capacité 5.
+- **Règles** : B3, B4, C1, C2, C3, C5, C13. **Loi** : 3.86 § 3. **Brief** : capacité 5.
 - **Critères** :
   - Budget de 12 000 €, et 600 € de réserve : l'appel du trimestre dit à Nadia 504,00 €, dont
     24,00 € pour la réserve.
@@ -847,22 +852,28 @@ lots.
 
     Avant et après ces renvois : 15 378,99 € de trésorerie et 2 671,00 € dus font 5 899,99 € de
     roulement et 12 150,00 € de réserve, soit 18 049,99 €.
-  - Après une vente, un appel de travaux est au nom de l'acheteur. Une seule exception : le budget a
-    été voté par une assemblée tenue entre le compromis et l'acte, sans procuration de l'acheteur.
-    L'appel est alors au nom du vendeur, même envoyé après l'acte (FR-043). (Décidé par délégation
-    du PO, à confirmer par un juriste)
-  - Dès qu'un lot a changé de mains, chacun de ses appels dit à qui il est adressé. Cette personne le
-    lit, ainsi que les titres qui tiennent ou contrôlent les comptes. L'autre ne le lit pas.
+  - Un appel de travaux envoyé le jour de l'acte ou après est au nom de l'acheteur. Une seule
+    exception : le budget a été voté par une assemblée tenue entre le compromis et l'acte, sans
+    procuration de l'acheteur. L'appel est alors au nom du vendeur. Le tableau complet est dans
+    FR-043. (Décidé par délégation du PO, à confirmer par un juriste)
+  - Un lot en indivision reçoit un seul appel, au nom de son mandataire, à défaut de son premier
+    titulaire inscrit. C2 est à Ève et Marc, qui ont désigné Ève : 472,50 € au nom d'Ève. Cela dit à
+    qui l'appel s'adresse, pas qui doit la somme. Marc lit aussi cet appel, car c'est son lot. (Décidé
+    par délégation du PO, à confirmer par un juriste)
+  - Dès qu'un lot a changé de mains, ou a plusieurs titulaires, chacun de ses appels dit à qui il est
+    adressé. Cette personne le lit, ainsi que les titres qui tiennent ou contrôlent les comptes. Après
+    une vente, l'autre partie ne le lit pas.
   - Personne ne reçoit le total comme somme due.
 - **Tests** :
   - `@happy` : appel trimestriel ; appel d'Omar renvoyé sur le nouveau compte.
   - `@negative` : appel sans budget voté ; sans compte inscrit pour l'ACP ; mois déjà appelé ;
     renvoi d'un appel soldé, d'un appel déjà renvoyé, ou dont le compte sert encore.
-  - `@edge` : lot vendu entre deux appels, le premier reste à Nadia et le second est à Ida ; usufruit,
-    chaque titulaire est averti ; appel envoyé
-    pendant les sept jours d'un nouveau compte, il porte l'ancien ; renvoi refusé au sixième
-    jour, accepté au septième ; appel de Nadia renvoyé pour 25,00 €, qui garde son rang ; elle
-    paie avec l'ancienne communication, son lot est reconnu.
+  - `@edge` : lot vendu entre deux appels, le premier reste à Nadia et le second est à Ida ;
+    usufruit, chaque titulaire est averti ; C2 en indivision sans mandataire, un seul appel de
+    472,50 €, au nom d'Ève, et non deux de 236,25 € ; appel envoyé pendant les sept jours d'un
+    nouveau compte, il porte l'ancien ; renvoi refusé au sixième jour, accepté au septième ; appel
+    de Nadia renvoyé pour 25,00 €, qui garde son rang ; elle paie avec l'ancienne communication, son
+    lot est reconnu.
   - `@security` : Nadia ne voit pas l'appel d'Omar ; elle lit le compte de l'ACP, jamais
     l'IBAN d'un fournisseur ; un renvoi sans le pouvoir d'appeler est refusé, et aucun ne part
     sans annonce.

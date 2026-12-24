@@ -9248,6 +9248,25 @@
                       "compte_inscrit_le": "2027-01-05",
                       "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
                       "nature": "ordinaire"
+                    },
+                    {
+                      "identifiant": "0193f0a1-7c00-7000-8000-0000000000e1",
+                      "periode_debut": "2027-04-01",
+                      "periode_fin": "2027-06-30",
+                      "lot": "C2",
+                      "titulaire": "0193f0a1-7c00-7000-8000-000000000047",
+                      "centimes": 47250,
+                      "dont_reserve_centimes": 2250,
+                      "echeance": "2027-04-15",
+                      "etat": "envoye",
+                      "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 150 / 1 000 = 472,50 €",
+                      "iban": "BE71096123456769",
+                      "communication": "+++000/0002/17440+++",
+                      "reste_centimes": 47250,
+                      "reste_reserve_centimes": 2250,
+                      "compte_inscrit_le": "2027-01-05",
+                      "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                      "nature": "ordinaire"
                     }
                   ],
                   "suivant": "curseur-opaque"
@@ -18465,7 +18484,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000002",
-            "description": "La personne à qui cet appel est adressé. Présent dès que le lot a changé de mains, même pour un appel d'avant l'acte. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit. Lu par la personne et par qui tient ou contrôle les comptes (C8, C19)."
+            "description": "La personne à qui cet appel est adressé. Présent dès que le lot a changé de mains, même pour un appel d'avant l'acte, ou dès qu'il a plusieurs titulaires, même sans vente. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit. Cela ne dit pas qui doit la somme (B4, C5, à confirmer par un juriste). Lu par cette personne, par les autres titulaires de la même indivision, et par qui tient ou contrôle les comptes ; jamais par l'autre partie d'une vente (C8, C19)."
           },
           "centimes": {
             "type": "integer",
@@ -18667,7 +18686,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000002",
-            "description": "Avec « rembourse » : la personne remboursée, exigée. Avec un paiement : la personne qui paie, si le lot a changé de mains. Absent d'un paiement : qui détenait le lot le jour « recu_le ». Une personne qui n'a jamais détenu ce lot est refusée (C8, C19)."
+            "description": "Avec « rembourse » : la personne remboursée, exigée. Avec un paiement : la personne qui paie, si le lot a changé de mains. Absent d'un paiement : qui détenait le lot le jour « recu_le » et, à plusieurs, le mandataire, à défaut le premier inscrit (C5). Une personne qui n'a jamais détenu ce lot est refusée (C8, C19)."
           },
           "iban": {
             "type": "string",
@@ -18807,7 +18826,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000002",
-            "description": "La personne à qui ce paiement ou ce remboursement appartient. Présent dès que le lot a changé de mains, même pour un mouvement d'avant l'acte : l'acte n'en déplace aucun (C19). À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit."
+            "description": "La personne à qui ce paiement ou ce remboursement appartient. Présent dès que le lot a changé de mains, même pour un mouvement d'avant l'acte : l'acte n'en déplace aucun (C19). Présent aussi dès que le lot a plusieurs titulaires, même sans vente. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit, comme pour un appel (C5)."
           }
         },
         "description": "Un mouvement d'un compte ou de la caisse, avec son origine (C16). Pour un mouvement qui n'est pas le sien, un copropriétaire ne voit ni « lot », ni « appel », ni « payeur », ni « titulaire », ni « affectations », et le libellé ne nomme ni lot, ni personne. Le nouveau titulaire d'un lot ne voit pas les mouvements de l'ancien, ni l'inverse."
@@ -19074,7 +19093,7 @@
             "items": {
               "$ref": "#/components/schemas/Appel"
             },
-            "description": "Mes appels, et eux seuls. Un appel « passe » reste lisible chez le vendeur, pour zéro, et l'acheteur a le sien (C13)."
+            "description": "Mes appels, et eux seuls. Dans une indivision, ceux du lot, même au nom d'un autre titulaire (C5). Un appel « passe » reste lisible chez le vendeur, pour zéro, et l'acheteur a le sien (C13)."
           },
           "parts": {
             "type": "array",
