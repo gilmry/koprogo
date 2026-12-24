@@ -118,7 +118,7 @@ n'est pas la sienne.
 
    make format
    make lint
-   make ci            # les vérifications CI, en conteneurs
+   make ci            # bash harness/ci.sh, puis Playwright (exige make dev)
 
 Le barrage de déploiement lance en plus **les gardes du dépôt** et le gate
 OpenAPI, qui ne sont pas des cibles ``make`` :

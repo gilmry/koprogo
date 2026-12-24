@@ -31,7 +31,7 @@ Sortie 0 : vert. Tout autre code : rouge, et la suite n'est pas jouée.
 | `mutants` | `bash harness/mutants.sh` | une règle d'assemblée, d'argent ou de rôle cassée fait rougir un test ; hors `ci.sh` : une compilation du backend par mutant |
 | `integration` | job `test-e2e` de `ci.yml` | hors `ci.sh` : exige PostgreSQL et 59 binaires à lier, plus d'une demi-heure sur un runner |
 | `bdd` | job `test-bdd` de `ci.yml` | hors `ci.sh` : exige PostgreSQL et plus de vingt minutes sur un runner |
-| `playwright` | job `playwright` de `ci.yml` | hors `ci.sh` : exige la pile complète et des données semées |
+| `playwright` | `bash harness/playwright.sh`, job `playwright` de `ci.yml` | hors `ci.sh` : exige la pile complète et des données semées ; `make ci` joue les deux |
 | `iac` | `ci-infra.yml` | hors `ci.sh` : outils Terraform, Ansible et Helm, utile seulement si `infrastructure/` change |
 | **tous** | `bash harness/ci.sh` | les neuf premiers, dans cet ordre |
 

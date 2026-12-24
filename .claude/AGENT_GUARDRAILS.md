@@ -228,7 +228,7 @@ Cibles guardrails ajoutées :
 - `make iac-lint` — terraform fmt + ansible-lint + helm lint + tfsec + kube-linter.
 - `make claude-check` — valide settings.json, hooks executables, gitleaks present.
 - `make token-budget` — snapshot tokens par artefact.
-- `make ci` (étendu) — lint + check-frontend + test + secret-scan.
+- `make ci` — `bash harness/ci.sh`, puis Playwright contre la recette.
 
 ### CI bloquante (à câbler — issue #425 S3)
 

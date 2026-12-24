@@ -89,11 +89,6 @@ test-unit: ## 🎯 Tests unitaires (backend)
 	@echo "$(GREEN)🧪 Tests unitaires...$(NC)"
 	cd backend && SQLX_OFFLINE=true cargo test --lib
 
-# Les cliquets statiques : `architecture` et tout `backend/tests/garde_*.rs`.
-# Le barrage du VPS (`vps-feature-dev.yml`) et `ci.yml` en tiennent chacun
-# une liste écrite à la main ; ici, une nouvelle garde est prise d'office.
-GARDES := architecture $(sort $(basename $(notdir $(wildcard backend/tests/garde_*.rs))))
-
 test-e2e-backend: ## 🔗 Tests E2E backend (e2e_http.rs only - e2e.rs and e2e_auth.rs temporarily disabled)
 	@echo "$(GREEN)🔗 Tests E2E backend...$(NC)"
 	cd backend && SQLX_OFFLINE=true cargo test --test e2e_http
@@ -105,16 +100,14 @@ test-bdd: ## 🥒 Tests BDD/Cucumber (backend)
 	@echo "$(GREEN)🥒 Tests BDD...$(NC)"
 	cd backend && SQLX_OFFLINE=true cargo test $(addprefix --test ,$(BDD))
 
+# La pile de recette tourne sous cargo-watch : une recompilation en cours de
+# campagne coupe le backend ~90 s. e2e-guarded.sh surveille l'empreinte du
+# processus ; sa sortie 75 signifie « non mesuré », pas « rouge » (#880).
+CAMPAGNE = KOPROGO_E2E_ARTIFACT_DIR=frontend/test-results RECETTE=$(RECETTE) \
+	bash scripts/e2e-guarded.sh -- bash harness/playwright.sh
+
 test-e2e: base-neuve ## 🌐 Tests E2E Playwright, sur une base NEUVE (#954)
-	@echo "$(GREEN)🌐 Tests E2E...$(NC)"
-	@# La pile de recette tourne sous cargo-watch (backend/Dockerfile.dev:71) :
-	@# une recompilation en cours de campagne coupe le backend ~90s, et sans
-	@# témoin les échecs qu'elle cause sont indiscernables d'une régression
-	@# (issue #880 : 83 des 95 échecs du 2026-09-13). e2e-guarded.sh encadre
-	@# la commande réelle d'une surveillance d'empreinte du process backend ;
-	@# exit 75 (EX_TEMPFAIL) signifie « non mesuré », pas « rouge ».
-	KOPROGO_E2E_ARTIFACT_DIR=frontend/test-results \
-	bash scripts/e2e-guarded.sh -- bash -c 'cd frontend && PLAYWRIGHT_BASE_URL=$(RECETTE) PLAYWRIGHT_API_BASE=$(RECETTE)/api/v1 npm run test:e2e'
+	$(CAMPAGNE)
 
 base-neuve: ## 🧼 Rend à la recette une base VIERGE (précondition de test-e2e, #954)
 	@bash ./scripts/recette-base-neuve.sh
@@ -352,21 +345,6 @@ openapi-export-conteneur: ## 📤 Exporter openapi.json SANS la pile de démo
 		echo "$(YELLOW)❌ L'export n'a pas produit de JSON valide.$(NC)"; exit 1; }
 	@echo "$(GREEN)✅ docs/api/openapi.json écrit ($$(wc -c < docs/api/openapi.json) octets)$(NC)"
 
-gardes-conteneur: ## 🛡️ Gardes du dépôt (cliquets statiques), dans le conteneur de build
-	@# PAS dans le conteneur de dev : il ne monte que `backend/`, et les gardes
-	@# lisent aussi `.github/workflows` et `docs/personas`. Premier essai du
-	@# 2026-11-05 : trois gardes rouges pour « No such file or directory ».
-	@# Ici, tout le dépôt est monté, et c'est l'arbre courant qui est vérifié,
-	@# pas celui du dépôt principal (#1039). Liste trouvée par motif, pas
-	@# recopiée : les listes écrites à la main divergent (#956).
-	@echo "$(GREEN)🛡️  Gardes du dépôt ($(words $(GARDES)) harnais, aucune dette ne grossit)...$(NC)"
-	@sudo docker run --rm --user $$(id -u):$$(id -g) --memory 6g --memory-swap 6g \
-		-v $(PWD):$(PWD) -v rustbuild-target-koprogo:/target -v rustbuild-cargo-home:/cargo \
-		-e CARGO_TARGET_DIR=/target -e CARGO_HOME=/cargo -e HOME=/tmp \
-		-e CARGO_BUILD_JOBS=1 -e SQLX_OFFLINE=true \
-		-w $(PWD)/backend rust-buildenv:1.98 \
-		cargo test --no-fail-fast $(addprefix --test ,$(GARDES))
-
 openapi-check-conteneur: openapi-export-conteneur ## 🔍 Synchro openapi.json, sans la démo
 	@if ! git diff --quiet docs/api/openapi.json; then \
 		echo "$(YELLOW)❌ docs/api/openapi.json a dérivé de la source Rust.$(NC)"; \
@@ -513,9 +491,7 @@ docs-with-videos: ## 🎥 Générer docs Sphinx avec vidéos E2E (vitrine en cad
 	cd frontend && node tests/e2e/journeys/assembler-vitrine.mjs
 	@echo ""
 	@echo "2️⃣ Lancement des tests E2E (le gate, à la vitesse)..."
-	@{ \
-		cd frontend && PLAYWRIGHT_BASE_URL=$(RECETTE) PLAYWRIGHT_API_BASE=$(RECETTE)/api/v1 npm run test:e2e; \
-	} || echo "$(YELLOW)⚠️  Certains tests ont échoué$(NC)"
+	$(CAMPAGNE)
 	@echo ""
 	@echo "4️⃣ Synchronisation des vidéos..."
 	bash .claude/scripts/copy-videos.sh
@@ -539,56 +515,11 @@ docs-serve-videos: docs-with-videos ## 🌐 Servir docs avec vidéos sur http://
 ## 🚀 CI/CD & Déploiement
 ##
 
-ci: ## ✅ Vérifications CI locales via containers Docker (tout dans Docker, pas besoin de node/rust local)
-	@echo "$(GREEN)🔍 Linting backend (clippy --all-targets --all-features)...$(NC)"
-	docker compose exec -T backend sh -c "SQLX_OFFLINE=true cargo clippy --all-targets --all-features -- -D warnings"
-	@echo "$(GREEN)🔍 Formatting backend (cargo fmt --check)...$(NC)"
-	docker compose exec -T backend sh -c "cargo fmt --check"
-	@echo "$(GREEN)🔍 Formatting frontend (prettier --check)...$(NC)"
-	docker compose exec -T frontend sh -c "npx prettier --check ."
-	@echo "$(GREEN)🔍 Checking TypeScript frontend (astro check)...$(NC)"
-	docker compose exec -T frontend sh -c "npx astro check"
-	@echo "$(GREEN)🔍 Security audit frontend (npm audit)...$(NC)"
-	docker compose exec -T frontend sh -c "npm audit --audit-level=high"
-	@echo "$(GREEN)🧪 Tests unitaires backend (cargo test --lib)...$(NC)"
-	docker compose exec -T backend sh -c "SQLX_OFFLINE=true cargo test --lib"
-	@# Les gardes ne tournaient que dans le barrage du VPS : le 2026-11-05, un
-	@# test de S4 a fait grossir `garde_classement_par_souschaines` après la
-	@# fusion de #1096, et rien n'a été déployé.
-	@$(MAKE) --no-print-directory gardes-conteneur
-	@echo "$(GREEN)🔧 Compilation tests E2E backend...$(NC)"
-	docker compose exec -T backend sh -c "SQLX_OFFLINE=true cargo test --test e2e --no-run"
-	@echo "$(GREEN)🔧 Compilation tests BDD backend...$(NC)"
-	docker compose exec -T backend sh -c "SQLX_OFFLINE=true cargo test $(addprefix --test ,$(BDD)) --no-run"
-	@echo "$(GREEN)🎭 Playwright smoke tests (chromium)...$(NC)"
-	@# `koprogo-backend` est le conteneur de la DÉMO. Depuis le réseau de la
-	@# pile de recette il n'est même pas résolvable, mais l'écrire ici laissait
-	@# croire le contraire — et sur un hôte où les deux réseaux se rejoindraient,
-	@# la campagne aurait amorcé son monde dans la base vivante (ADR 0050, #872).
-	docker compose exec -T -e PLAYWRIGHT_BASE_URL=http://localhost:3000 -e PLAYWRIGHT_API_BASE=http://koprogo-dev-backend:8080/api/v1 frontend sh -c "npx playwright test --project=chromium" || echo "$(YELLOW)⚠️  Playwright: certains tests échouent en Docker local (networking). Vérifier en CI.$(NC)"
-	@echo "$(GREEN)🔁 Dérive des types générés (api.d.ts ← openapi.json)...$(NC)"
-	@# `Contract Types Check` porte DEUX barrières, et celle-ci était absente
-	@# d'ici. La spec commise descend jusqu'au type TypeScript, et la CI
-	@# compare au byte près : une description enrichie d'un handler suffit à
-	@# faire rougir la promotion (#880, mesuré le 2026-09-21).
-	@#
-	@# Elle coûte quelques secondes — elle ne relit que le JSON déjà commis.
-	cd frontend && npm run types:generate >/dev/null 2>&1
-	@if ! git diff --quiet frontend/src/types/api.d.ts; then \
-		echo "$(YELLOW)❌ frontend/src/types/api.d.ts a dérivé du spec commis.$(NC)"; \
-		echo "   Lancer : cd frontend && npm run types:generate, puis commit."; \
-		git diff --stat frontend/src/types/api.d.ts; \
-		exit 1; \
-	fi
-	@echo "$(GREEN)✅ api.d.ts suit le spec$(NC)"
-	@echo ""
-	@echo "$(GREEN)🎉 Tous les checks CI passés!$(NC)"
-	@echo "$(GREEN)✅ Prêt à push$(NC)"
-	@echo ""
-	@echo "$(YELLOW)⚠️  Une barrière de CI n'est PAS couverte ici : la synchro de$(NC)"
-	@echo "$(YELLOW)   docs/api/openapi.json avec la source Rust. Elle exige de$(NC)"
-	@echo "$(YELLOW)   recompiler export_openapi (~15 min) et n'a de sens que si$(NC)"
-	@echo "$(YELLOW)   backend/src a bougé. Dans ce cas : make openapi-check$(NC)"
+ci: ## ✅ La commande unique, puis Playwright contre la recette (exige `make dev`)
+	bash harness/ci.sh
+	$(CAMPAGNE)
+	@echo "$(GREEN)✅ Gates bloquants et Playwright verts$(NC)"
+	@echo "$(YELLOW)⚠️  Non joués ici : integration, bdd, mutants, iac (voir AGENTS.md)$(NC)"
 
 pre-commit: format lint ## 🎯 Pre-commit hook (format + lint)
 	@echo "$(GREEN)✅ Pre-commit OK$(NC)"
