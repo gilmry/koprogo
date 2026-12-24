@@ -167,6 +167,66 @@ pousser droite
 verifier "@negative branche sans harness/ci.sh : refus clair" \
   grep -q "n'a pas harness/ci.sh" "$BAC/sortie"
 
+# ── preuve par commit (#1144) ───────────────────────────────────────────────
+depot preuve
+git init -q --bare "$BAC/coupe.git"
+git remote add origin "$BAC/coupe.git"
+preuves="$D/.git/koprogo-verif/preuves"
+# Le distant refuse tout après le hook : la vérification passe, pas l'envoi.
+printf '#!/bin/sh\nexit 1\n' >"$BAC/coupe.git/hooks/pre-receive"
+chmod +x "$BAC/coupe.git/hooks/pre-receive"
+: >"$BAC/joues"
+pousser main
+verifier "@edge envoi coupé après la vérification : jouée, rien d'envoyé" \
+  test "$(joues) $(git -C "$BAC/coupe.git" branch | wc -l)" = "1 0"
+rm "$BAC/coupe.git/hooks/pre-receive"
+pousser main
+verifier "@happy second push après une coupure : envoyé sans rejouer" \
+  test "$(joues) $(git -C "$BAC/coupe.git" rev-parse main)" = "1 $(git rev-parse HEAD)"
+
+prouve="$(git rev-parse HEAD)"
+juger() { bash harness/verifier-commit.sh "${1:-HEAD}" >"$BAC/sortie" 2>&1; }
+rejoue() { # commit : jugé vert, et les gates ont tourné une fois
+  : >"$BAC/joues"
+  juger "$1" && [ "$(joues)" = 1 ]
+}
+neuf suite
+juger
+git commit -q --amend -m "suite retouchée"
+verifier "@negative commit retouché : tout est rejoué" rejoue HEAD
+
+arbre="$(git rev-parse 'HEAD^{tree}')"
+ailleurs="$(git commit-tree "$arbre" -p "$(git commit-tree "$arbre" -m base)" -m "suite retouchée")"
+verifier "@edge même contenu, autre base : tout est rejoué" rejoue "$ailleurs"
+
+neuf copiee
+cp "$preuves/$prouve" "$preuves/$(git rev-parse HEAD)"
+verifier "@security preuve copiée d'un autre commit : refusée" rejoue HEAD
+neuf forgee
+echo "$(date +%s) $(printf %064d 0)" >"$preuves/$(git rev-parse HEAD)"
+verifier "@security preuve écrite à la main : refusée" rejoue HEAD
+read -r _ signature <"$preuves/$prouve"
+echo "$(($(date +%s) + 9)) $signature" >"$preuves/$prouve"
+verifier "@security date d'une preuve retouchée : refusée" rejoue "$prouve"
+verifier "@security la clé n'est lisible que par son propriétaire" \
+  test "$(stat -c %a "$D/.git/koprogo-verif/cle")" = 600
+
+neuf ancienne
+juger
+: >"$BAC/joues"
+mkdir -p "$BAC/horloge"
+printf '#!/bin/sh\necho $(($(/usr/bin/date +%%s) + 86401))\n' >"$BAC/horloge/date"
+chmod +x "$BAC/horloge/date"
+(PATH="$BAC/horloge:$PATH" juger)
+verifier "@edge preuve de plus d'un jour : tout est rejoué" test "$(joues)" = 1
+
+neuf defaut
+: >"$BAC/joues"
+juger
+juger
+verifier "@negative un rouge ne laisse aucune preuve" \
+  test "$(joues) $(ls "$preuves" | grep -c "$(git rev-parse HEAD)")" = "2 0"
+
 if grep -rq -- '--no-verify' "$ICI"/pre-* "$SOURCES/scripts/install-hooks.sh"; then
   ko "@security un hook conseille de se faire contourner"
 else

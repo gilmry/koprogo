@@ -38,6 +38,8 @@ sous le dossier git. Les gates sont décrits dans ``AGENTS.md``.
 * Vos modifications en cours et les autres branches n'y entrent pas.
 * Un commit déjà présent sur le distant n'est pas rejoué, une suppression non
   plus.
+* Un commit vérifié depuis moins d'un jour n'est pas rejoué : après une coupure,
+  relancez simplement ``git push``. Un commit retouché ou rebasé l'est.
 * Deux push en même temps se suivent : une seule compilation à la fois.
 
 Vérifier avant de pousser :
