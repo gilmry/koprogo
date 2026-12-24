@@ -13,6 +13,8 @@ Chaque règle porte sa source :
 - **Décidé par délégation du PO** : tranchée le 2026-12-24 par la session principale, à qui
   le PO a délégué ces choix. Celles qui touchent au droit ou aux comptes restent à confirmer.
 - **Proposé** : ajoutée à la rédaction, acceptée avec la signature.
+- **Proposé après la signature** : ajoutée ensuite, pour qu'une règle décidée puisse se
+  calculer. Le PO ne l'a pas encore acceptée.
 - **Loi** : lue dans le Code civil, Livre 3, version du 16 février 2026. Le détail
   et les sources sont dans [normes.md](normes.md). À confirmer par un juriste ou un
   syndic en exercice avant d'être codée.
@@ -101,7 +103,11 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
   reprise des comptes. (PO)
 - **M3.** L'urgent : factures des contrats déjà en cours et réparations
   conservatoires. (Proposé) Une facture urgente nouvelle s'encode, se valide et se paie
-  pendant le mandat échu, avec un motif visible de tous les copropriétaires. (PO)
+  pendant le mandat échu, avec un motif visible de tous les copropriétaires. (PO) Rien
+  d'autre ne s'y ajoute : le syndic échu n'encode pas un paiement reçu, n'appelle pas de
+  fonds, ne rembourse pas un avoir et ne clôt pas un exercice. Un paiement reçu entre-temps
+  s'inscrit plus tard, à sa vraie date, par une personne qui en a le pouvoir. (Déduit de M2
+  et M3, aucun droit nouveau)
 - **M4.** Une ACP a au plus un syndic à la fois. (Proposé) L'assemblée peut lui
   adjoindre un syndic provisoire, pour une durée ou des fins déterminées. (Loi, 3.89
   § 7)
@@ -337,9 +343,23 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   tous les copropriétaires. Le premier compte d'un fonds sert tout de suite. Un nouveau compte
   sert sept jours après son inscription, jamais plus tôt, même avec une date d'effet passée.
   D'ici là, l'ancien reste en usage. (Décidé par délégation du PO)
-- **C2.** La réserve est due cinq ans après la réception provisoire, pour au moins
-  5 % des charges ordinaires de l'année précédente. L'assemblée peut y renoncer aux
-  quatre cinquièmes. (Loi, 3.86 § 3)
+- **C2.** La réserve est due au plus tard cinq ans après la réception provisoire. Chaque année,
+  elle reçoit au moins 5 % des charges ordinaires de l'exercice précédent. L'assemblée peut y
+  renoncer aux quatre cinquièmes. (Loi, 3.86 § 3)
+  - **Base.** Les charges ordinaires (C13) validées de l'exercice qui précède celui du budget,
+    qu'elles soient payées ou non. (Loi pour l'exercice précédent ; C19 pour « validées ») Le
+    minimum s'arrondit au centime du dessus. (Proposé après la signature)
+  - **Reprise.** Elle demande les charges ordinaires de l'exercice précédent, avec leur pièce.
+    (Décidé par délégation du PO, à confirmer par un comptable) Faite en cours d'exercice, elle
+    demande aussi celles de l'exercice entamé, d'avant la reprise : le budget suivant en a besoin.
+    (Proposé après la signature)
+  - **Repli.** Si ce montant n'existe pas, ou manque, le produit prend 5 % des charges ordinaires du
+    budget proposé. L'écran dit que c'est un repère et non le minimum légal. (Décidé par
+    délégation du PO, à confirmer par un comptable)
+  - Si l'exercice précédent n'est pas fini le jour où le budget est proposé, le produit prend le
+    dernier exercice fini, et dit lequel. (Proposé après la signature)
+  - Une ACP neuve n'a pas encore cette obligation : la loi lui laisse cinq ans. Le produit montre le
+    repère, sans signaler de manquement. (Loi, 3.86 § 3)
 - **C3.** Chaque appel de fonds dit la part qui va à la réserve. (Loi, 3.86 § 3) Il dit aussi
   son calcul, le nom de l'ACP, le compte à créditer, la date où ce compte a été inscrit et la
   communication à recopier. Il garde le compte qu'il portait à l'envoi. Il couvre des mois
@@ -358,20 +378,36 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   simple demande. À l'acte ou au décès, quatre relevés sont donnés au notaire sous trente
   jours. (Loi, 3.89 § 5, 5° ; 3.94 §§ 1er et 2) Le lien remis au notaire vit trente jours au
   plus. (Décidé par délégation du PO)
-- **C8.** La part du vendeur dans le roulement lui est remboursée et elle est appelée auprès
-  de l'acheteur. La réserve reste à l'ACP. (Loi, 3.94 § 5) Cette part se calcule sur le
-  roulement constitué au début de l'exercice, selon les quotités du lot.
-  (Décidé par délégation du PO, à confirmer par un comptable) Le syndic constate l'acte de
-  vente avec sa pièce, et l'administrateur confirme le nouveau titulaire du lot. (PO) Le
-  vendeur qui n'a plus de lot lit encore son seul décompte, arrêté au jour de l'acte. Le reste
-  de l'ACP lui est fermé. (Décidé par délégation du PO) Ses charges s'arrêtent à la vente, mais
-  ses propres paiements et remboursements s'y ajoutent encore. Son solde reste le sien, à part de
-  celui du nouveau titulaire. (Décidé par délégation du PO, à confirmer par un comptable) Le solde
-  de l'acheteur pour ce lot part de zéro au jour de l'acte. La part du roulement qu'on lui appelle
-  s'en déduit aussitôt : c'est sa dette la plus ancienne pour ce lot. À la clôture, vendeur et
-  acheteur ont chacun leur écart (C19) : ses propres appels hors réserve, moins sa propre part des
-  charges, partagées au jour de la jouissance. Celui du vendeur entre dans son solde, même après la
-  vente. (Décidé par délégation du PO, à confirmer par un comptable)
+- **C8.** À la vente, la part du lot dans le roulement est remboursée au vendeur et appelée
+  auprès de l'acheteur. La réserve reste à l'ACP. (Loi, 3.94 § 5)
+  - **Base.** Cette part se calcule sur le **roulement permanent**, selon les quotités du lot :
+    le roulement qui reste après la dernière clôture ou, à défaut, celui de la reprise, plus ce
+    qui a été appelé depuis pour l'augmenter. Elle ne contient jamais l'écart d'un exercice non
+    clos. (Décidé par délégation du PO, à confirmer par un comptable) Elle ne contient pas non
+    plus une avance pour des travaux, ni l'argent reçu sans lot depuis la dernière clôture. Une
+    somme appelée pour augmenter le roulement permanent est décidée comme telle par l'assemblée,
+    et n'entre dans aucun écart. (Proposé après la signature)
+  - **Entre deux exercices.** Si le lot se vend après la fin d'un exercice et avant sa clôture, la
+    base est la même. L'écart de l'exercice fini revient au vendeur à la clôture, une seule fois.
+    (Décidé par délégation du PO, à confirmer par un comptable)
+  - **Reprise en cours d'exercice.** Elle dit deux montants : le roulement du jour et, dedans, le
+    roulement permanent, lu dans les derniers comptes approuvés. (Décidé par délégation du PO, à
+    confirmer par un comptable) Leur différence est l'écart d'avant la reprise. À la première
+    clôture, il est rendu ou réclamé selon les quotités, à qui avait le lot le jour de la
+    reprise. (Proposé après la signature)
+  - **Deux jours.** Le roulement et le changement de solde se jouent au jour de l'acte. Les charges
+    ordinaires se partagent au jour de la jouissance (C13). Le décompte montre les deux dates.
+    (Proposé après la signature)
+  - Le syndic constate l'acte de vente avec sa pièce, et l'administrateur confirme le nouveau
+    titulaire du lot. (PO)
+  - **Le vendeur** qui n'a plus de lot lit encore son seul décompte. Le reste de l'ACP lui est
+    fermé. (Décidé par délégation du PO) Son solde reste le sien, à part de celui du nouveau
+    titulaire. S'y ajoutent encore ses paiements, ses remboursements et, à la clôture, son écart
+    (C19). (Décidé par délégation du PO, à confirmer par un comptable) S'y ajoute aussi un appel
+    pour des frais extraordinaires que la loi laisse à sa charge (C13).
+  - **L'acheteur** part de zéro pour ce lot, au jour de l'acte. La part du roulement qu'on lui
+    appelle s'en déduit aussitôt : c'est sa dette la plus ancienne pour ce lot. (Décidé par
+    délégation du PO, à confirmer par un comptable)
 - **C9.** Sous vingt lots, la comptabilité simplifiée suffit. À partir de vingt, le
   plan comptable normalisé est obligatoire. (Loi, 3.89 § 5, 15°)
 - **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
@@ -385,10 +421,33 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   sur un même cahier des charges. (Loi, 3.88 § 1er, 1° c ; 3.89 § 5, 11°) Le montant cite
   la décision qui le fixe. Un seul devis est accepté avec un motif obligatoire, visible de
   tous les copropriétaires. (PO)
-- **C13.** Lors d'une vente, l'acheteur porte les charges ordinaires dès qu'il jouit
-  des parties communes. Il porte aussi ce qui a été décidé avant la vente et appelé
-  après, sauf accord contraire des parties. Ce qui est décidé entre le compromis et l'acte
-  est pour lui s'il avait procuration pour voter à cette assemblée. (Loi, 3.94 § 2)
+- **C13.** Lors d'une vente, une charge **ordinaire** se partage au jour où l'acheteur peut jouir
+  des parties communes. Une charge **extraordinaire** ne se partage pas ainsi : elle suit la date
+  de sa décision et celle de son appel. (Loi, 3.94 § 2)
+  - **Laquelle ?** Une charge est ordinaire si elle se fonde sur le budget ordinaire ou sur un
+    contrat régulier. Toute autre est extraordinaire : budget extraordinaire, décision, acte
+    conservatoire, jugement. Cela se lit dans son fondement (C11), personne ne le choisit.
+    (Proposé après la signature, sur 3.89 § 5, 16°)
+  - **Ordinaire.** L'acheteur la porte dès le jour de la jouissance, ce jour compris. (Loi, 3.94
+    § 2) Une charge qui couvre une période se partage au jour près sur cette période. Une charge
+    sans période va à celui qui jouissait du lot à sa date. (Proposé après la signature)
+  - **Extraordinaire, décidée avant la vente.** Appelée avant l'acte, elle reste au vendeur.
+    Appelée après, elle est à l'acheteur. (Loi, 3.94 § 2, 1° à 4° ; le premier cas s'en déduit)
+  - **Extraordinaire, décidée par une assemblée tenue entre le compromis et l'acte.** Elle est à
+    l'acheteur s'il avait procuration pour y assister, sinon au vendeur. (Loi, 3.94 § 2) Cela
+    vaut quelle que soit la date de l'appel. Avec procuration, un appel déjà envoyé au vendeur
+    passe au solde de l'acheteur le jour de l'acte, pour le même montant. Si le vendeur l'avait
+    payé, cela devient son avoir. Sans procuration, un appel envoyé après l'acte va au vendeur.
+    (Proposé après la signature, à confirmer par un juriste)
+  - **Extraordinaire, décidée après l'acte.** Elle est à l'acheteur.
+  - **Le dossier de vente** porte la date du compromis et dit, pour chaque assemblée tenue entre
+    le compromis et l'acte, si l'acheteur avait procuration. (Décidé par délégation du PO, à
+    confirmer par un juriste) Un décès n'a pas de compromis : seule la date du transfert compte.
+    (Proposé après la signature)
+  - **Accord contraire.** Vendeur et acheteur peuvent convenir d'autre chose sur ces dettes. (Loi,
+    3.94 § 2, « contribution à la dette ») Le dossier le note, mais les comptes de l'ACP ne
+    changent pas : ils le règlent entre eux. (Décidé par délégation du PO, à confirmer par un
+    juriste)
 - **C14.** Un copropriétaire qui gagne entièrement son procès contre l'ACP ne paie
   aucune part des honoraires et dépens. Les autres la portent. (Loi, 3.92 § 9)
 - **C15.** Le syndic informe sans délai les copropriétaires des actions en justice, par
@@ -402,30 +461,123 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   mouvement garde son origine, et l'export la donne : lot, charge, appel, nature, fondement.
   (Décidé par délégation du PO) Un copropriétaire qui paie autre chose que sa part, un loyer par
   exemple, est un payeur comme un autre : sans lot, avec sa nature. (Décidé par délégation du PO,
-  à confirmer par un comptable)
+  à confirmer par un comptable) Le payeur est donc toujours nommé : une personne extérieure à
+  l'ACP par son nom, un copropriétaire par son identifiant (A5).
 - **C17.** Une ACP change de régime comptable au début d'un exercice, jamais au milieu.
   (Proposé)
 - **C18.** Tout copropriétaire peut lire les contrats de l'ACP. (PO ; Loi, 3.89 § 5, 9°)
 - **C19.** À tout moment : trésorerie + ce qu'on doit à l'ACP = roulement + réserve + ce que
-  l'ACP doit. (PO, à confirmer par un comptable) Le solde d'un lot est son solde de départ,
-  plus ce qu'il a payé, moins ce qu'on lui a appelé. À la clôture, l'écart entre les appels
-  hors réserve et sa part des charges payées par le roulement lui est rendu ou réclamé. Cet écart
-  entre dans son solde le jour de la clôture, pas avant, et le roulement bouge d'autant : l'égalité
-  tient. Lors d'une vente, la part de roulement rendue ou appelée y entre aussi (C8). Un paiement
-  éteint d'abord la dette la plus ancienne du lot et, dans un même appel, le roulement avant la
-  réserve. Un solde de départ dû est la plus ancienne, et compte comme du roulement. Un avoir
-  s'impute de même sur l'appel suivant. L'argent reçu sans lot ne touche aucun solde : il augmente
-  le fonds dont le compte le reçoit, ou éteint une autre créance de la reprise. La reprise
-  garde une ligne par créancier, avec sa pièce. Payer cette dette l'éteint, sans créer de charge ni toucher un
-  fonds : le paiement la cite à la place d'une charge. Le syndic peut rembourser l'avoir d'un
-  lot, sur pièce, avec le pouvoir de payer, sur le compte de la personne, et jamais plus que cet
-  avoir. C'est un geste sensible, comme en A5, et le conseil le voit dans les comptes. (Décidé par
-  délégation du PO, à confirmer par un comptable)
+  l'ACP doit. (PO, à confirmer par un comptable)
+  - **Une charge compte dès sa validation**, pas à son paiement. Elle diminue son fonds et devient,
+    au même instant, une dette de l'ACP. La payer diminue la dette et la trésorerie, sans créer de
+    charge ni toucher un fonds. L'annuler défait les deux. (Décidé par délégation du PO, à confirmer
+    par un comptable) Ce que l'ACP doit est donc la somme des dettes de la reprise et des charges
+    validées, pas encore payées.
+  - **À quel exercice ?** Un appel va à l'exercice de son budget, une charge à celui de sa date, un
+    paiement à celui du jour où il est fait. Un exercice clos ne reçoit plus rien : ce qui arrive
+    après va sur l'exercice ouvert. (Proposé après la signature)
+  - **Le solde d'un lot** est son solde de départ, plus ce qu'il a payé, moins ce qu'on lui a
+    appelé. Il se tient par lot et par titulaire. (Décidé par délégation du PO, à confirmer par un
+    comptable) Quand un lot a changé de mains, chacun de ses paiements et remboursements dit
+    auquel des titulaires il appartient, même s'il date d'avant l'acte. L'acte n'en déplace
+    aucun. (Déduit de C8)
+  - **L'écart de clôture.** À la clôture, chacun se voit rendre ou réclamer l'écart entre ses appels
+    ordinaires hors réserve et sa part des charges ordinaires **validées** de l'exercice, prises
+    sur le roulement. Il entre dans son solde ce jour-là, pas avant, et le roulement bouge
+    d'autant. (Décidé par délégation du PO, à confirmer par un comptable)
+  - **Clore avec un impayé.** Une charge validée et impayée n'empêche pas la clôture : elle reste
+    une dette de l'ACP. Son paiement, l'année suivante, éteint cette dette. Seul un brouillon
+    empêche de clore. (Décidé par délégation du PO, à confirmer par un comptable)
+  - **Les frais extraordinaires** pris sur le roulement ont leur propre écart, par budget
+    extraordinaire ou par décision. Il se fait à la clôture où le syndic les dit terminés. D'ici là,
+    ce qui est appelé et pas dépensé reste dans le roulement, comme une avance. S'il en reste, le
+    surplus d'un lot va à ceux qui ont été appelés, en proportion. S'il en manque, le reste est
+    demandé à celui qui porterait un appel ce jour-là (C13). (Proposé après la signature, à
+    confirmer par un comptable)
+  - **À la vente**, la part de roulement rendue ou appelée entre aussi dans les soldes (C8). Vendeur
+    et acheteur ont ensuite chacun leur écart : ses propres appels, moins sa propre part des
+    charges (C13). (Décidé par délégation du PO, à confirmer par un comptable)
+  - **L'ordre des dettes.** Un paiement éteint d'abord la dette la plus ancienne du lot et, dans un
+    même appel, le roulement avant la réserve. Un solde de départ dû est la plus ancienne, et
+    compte comme du roulement. Un avoir s'impute de même sur l'appel suivant.
+  - **L'argent reçu sans lot** ne touche aucun solde : il augmente le fonds dont le compte le
+    reçoit, ou éteint une autre créance de la reprise.
+  - **Les dettes de la reprise** gardent une ligne par créancier, avec sa pièce. En payer une
+    l'éteint, sans créer de charge ni toucher un fonds : le paiement la cite à la place d'une
+    charge.
+  - **Rembourser un avoir.** Le syndic peut le faire, sur pièce, avec le pouvoir de payer, sur le
+    compte de la personne, et jamais plus que cet avoir. C'est un geste sensible, comme en A5, et
+    le conseil le voit dans les comptes. (Ces quatre derniers points : décidé par délégation du
+    PO, à confirmer par un comptable)
 - **C20.** Un exercice dure douze mois. Le ROI fixe son début, sinon c'est le 1er janvier.
   Le suivant s'ouvre seul quand le précédent finit, sauf si l'ACP a atteint vingt lots
   (C17). Seule la clôture demande un acte. (Décidé par délégation du PO, à confirmer par un
-  comptable)
+  comptable) Entre la fin d'un exercice et sa clôture, deux exercices sont donc ouverts, et
+  l'écran dit dans lequel on est. Vendre un lot pendant ce temps est permis (C8). (Déduit de C8 et
+  C19)
 
+### Exemples chiffrés
+
+Les Tilleuls : le lot A2 a 160 quotités sur 1 000. Nadia le vend à Ida. Au départ, 15 000,00 € en
+banque, 3 000,00 € de roulement permanent et 12 000,00 € de réserve. Sauf mention contraire, chaque
+appel est payé. « Lots » est ce que les lots doivent, avoirs déduits. Dans chaque ligne, trésorerie +
+lots = roulement + réserve + dettes.
+
+**Une facture impayée à la clôture (C19).** En 2027, 12 000,00 € appelés hors réserve, 600,00 € pour
+la réserve, 11 000,00 € de charges validées, dont 600,00 € impayés au 31 décembre.
+
+| En € | Trésorerie | Lots | Roulement | Réserve | Dettes | Égalité |
+|---|---:|---:|---:|---:|---:|---:|
+| Avant la validation de la facture de 600,00 | 17 200,00 | 0,00 | 4 600,00 | 12 600,00 | 0,00 | 17 200,00 |
+| 31 décembre, validée, impayée | 17 200,00 | 0,00 | 4 000,00 | 12 600,00 | 600,00 | 17 200,00 |
+| Clôture le 15 mars 2028, toujours impayée | 17 200,00 | -1 000,00 | 3 000,00 | 12 600,00 | 600,00 | 16 200,00 |
+| Payée le 20 mars 2028 | 16 600,00 | -1 000,00 | 3 000,00 | 12 600,00 | 0,00 | 15 600,00 |
+
+La clôture rend 1 000,00 €, jamais 1 600,00 €. Payée le 10 janvier, avant la clôture, la facture mène
+au même dernier état. Les appels de 2028 ne sont pas montrés.
+
+**Une vente en février 2028, avant la clôture de 2027 (C8).** Même année, tout est payé.
+
+| En € | Trésorerie | Lots | Roulement | Réserve | Égalité | Nadia | Ida |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Avant la vente | 16 600,00 | 0,00 | 4 000,00 | 12 600,00 | 16 600,00 | 0,00 | 0,00 |
+| Vente : 3 000,00 × 160 / 1 000 = 480,00 | 16 600,00 | 0,00 | 4 000,00 | 12 600,00 | 16 600,00 | 480,00 | -480,00 |
+| Clôture de 2027 le 15 mars | 16 600,00 | -1 000,00 | 3 000,00 | 12 600,00 | 15 600,00 | 640,00 | -480,00 |
+
+Nadia reçoit 480,00 €, puis 160,00 € une seule fois : 1 920,00 € d'appels moins 1 760,00 € de charges.
+Ida paie 480,00 €, ce que vaut la part de A2 après la clôture.
+
+**Une reprise le 1er juillet 2027 (C8).** Le roulement est de 3 400,00 €, dont 3 000,00 € permanents.
+De juillet à décembre, 6 000,00 € sont appelés hors réserve et 5 500,00 € validés. Si Nadia vend en
+décembre, sa part est de 480,00 €, pas de 544,00 €. À la clôture, A2 reçoit 144,00 € : 80,00 €
+d'écart depuis la reprise, et 64,00 € d'avant. Le roulement revient à 3 000,00 €. Sur ces 144,00 €,
+les 64,00 € vont à Nadia. Les 80,00 € se partagent selon les appels et les charges de chacune (C13).
+
+**Des travaux appelés avant la vente, facturés après (C13).** En mars, 10 000,00 € sont appelés, dont
+1 600,00 € à Nadia. La vente est du 15 juin, la facture de septembre. Rien d'autre n'est montré.
+
+| En € | Trésorerie | Lots | Roulement | Réserve | Dettes | Égalité |
+|---|---:|---:|---:|---:|---:|---:|
+| Travaux appelés | 15 000,00 | 10 000,00 | 13 000,00 | 12 000,00 | 0,00 | 25 000,00 |
+| Appels payés, puis vente | 25 000,00 | 0,00 | 13 000,00 | 12 000,00 | 0,00 | 25 000,00 |
+| Facture validée | 25 000,00 | 0,00 | 3 000,00 | 12 000,00 | 10 000,00 | 25 000,00 |
+| Facture payée, puis clôture | 15 000,00 | 0,00 | 3 000,00 | 12 000,00 | 0,00 | 15 000,00 |
+
+Le roulement rendu à la vente reste de 480,00 €. À la clôture, l'écart de ces travaux est nul pour
+Nadia et pour Ida. S'ils coûtent 9 500,00 €, Nadia récupère 80,00 €. S'ils coûtent 10 500,00 €, Ida
+paie 80,00 €. Si la facture arrive l'année suivante, la clôture entre les deux ne rend rien.
+
+**Des travaux votés entre le compromis et l'acte (C13).** Compromis le 10 avril, assemblée le 20 mai,
+acte le 15 juin. L'assemblée vote 5 000,00 €, soit 800,00 € pour A2.
+
+| L'appel part | Ida avait procuration | Ida n'en avait pas |
+|---|---|---|
+| Le 1er juillet, après l'acte | Ida doit 800,00 € | Nadia doit 800,00 € |
+| Le 1er juin, avant l'acte | Nadia est appelée, puis les 800,00 € passent à Ida le jour de l'acte | Nadia doit 800,00 € |
+
+**La réserve minimum (C2).** Charges ordinaires de l'an passé : 12 000,00 €, donc 600,00 €. L'année
+d'après, avec 11 000,00 € de charges validées, dont 600,00 € impayés : 550,00 €. Sans année
+précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 €.
 ## 9. L'administrateur
 
 - **S1.** Il ne voit que ce qu'il inscrit : ACP, personnes, titres. (PO) Pour confirmer un
@@ -540,3 +692,31 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
     éteint ? Le modèle impose la plus ancienne. (C19)
 21. L'ancien copropriétaire garde-t-il l'accès à son décompte, et jusqu'à quand ? (C8)
 22. Les règles marquées « Loi » sont-elles exactes et complètes ?
+23. La « date certaine du transfert » est-elle celle du compromis ou celle de l'acte ? Le modèle
+    prend l'acte. (C13)
+24. Un appel pour des travaux votés entre le compromis et l'acte, sans procuration de l'acheteur,
+    peut-il partir au nom du vendeur après l'acte ? Avec procuration, peut-on faire passer à
+    l'acheteur un appel déjà envoyé au vendeur ? (C13)
+25. L'ACP peut-elle ignorer l'accord contraire entre vendeur et acheteur ? Que peut-elle réclamer,
+    et à qui, si l'un d'eux ne paie pas ? (C13)
+26. La part de réserve d'un appel ordinaire suit-elle celui qui a été appelé, même si le budget a
+    été voté entre le compromis et l'acte ? (C13)
+27. La loi rend au vendeur la part de roulement de la période où il ne jouit plus du lot. Rendre
+    toute sa part permanente à l'acte, puis partager les charges à la clôture, y répond-il ? (C8)
+
+## 14. Pour le comptable
+
+1. Une charge compte-t-elle dès sa validation, et peut-on clore avec une charge impayée ? (C19)
+2. Le roulement permanent est-il la bonne base à la vente ? Faut-il en exclure l'argent reçu sans
+   lot depuis la dernière clôture ? (C8)
+3. À la reprise, où lire le roulement permanent, et à qui rendre l'écart d'avant ? Que faire des
+   travaux déjà appelés et pas encore facturés ? (C8)
+4. L'écart des travaux peut-il attendre leur fin, sur plusieurs exercices ? Le surplus va-t-il à ceux
+   qui ont été appelés, et le manque au titulaire du jour ? (C19)
+5. Une charge va-t-elle à l'exercice de sa date, ou à celui de la période qu'elle couvre ? (C19)
+6. Où passe la limite entre charge ordinaire et extraordinaire, surtout pour une réparation
+   urgente ? (C13)
+7. Pour la réserve minimum, le repli sur le budget proposé convient-il, et que prendre quand
+   l'exercice précédent n'est pas fini ? (C2)
+8. Les autres règles marquées « à confirmer par un comptable » sont-elles exactes ? (C3, C16, C19,
+   C20)

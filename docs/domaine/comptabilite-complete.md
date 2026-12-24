@@ -112,7 +112,8 @@ Un **exercice** : `ouvert` → `à approuver` → `clos`. Le suivant s'ouvre ave
   [décisions](#9-décisions-à-prendre-par-le-po))
 - **CN-17.** Chaque ligne en 4100 ou 4101 cite un lot, chaque ligne en 440 un fournisseur. (Proposé ;
   la CNC conseille de subdiviser les créances et les dettes)
-- **CN-18.** Une facture est une dette dès sa validation, pas au paiement. (Proposé, sur AR art. 2)
+- **CN-18.** Une facture est une dette dès sa validation, pas au paiement. (Décidé par délégation du PO
+  pour le noyau, C19 ; sur AR art. 2)
 - **CN-19.** Le bilan ne compense pas une créance et une dette. Un lot en avance figure au passif,
   un lot en retard à l'actif. (CNC pour l'interdit)
 - **CN-20.** Deux comptes bancaires, un par fonds. Une dépense de réserve ne sort pas du compte
@@ -126,8 +127,10 @@ Un **exercice** : `ouvert` → `à approuver` → `clos`. Le suivant s'ouvre ave
 
 - **CN-23.** Une fois par an au moins, un inventaire complet : avoirs, droits, dettes, engagements.
   Il suit l'ordre du plan. (Loi, AR art. 7)
-- **CN-24.** À la clôture, l'écart entre appels de roulement et charges revient à chaque lot, ou lui
-  est réclamé (C19). L'écriture va de 701 à 4101. (Proposé, à confirmer par un comptable)
+- **CN-24.** À la clôture, l'écart entre appels de roulement et charges validées, payées ou non,
+  revient à chaque lot, ou lui est réclamé (C19). L'écriture va de 701 à 4101. Une avance pour des
+  travaux non terminés ne se rend pas : elle reste dans le roulement reporté. (Proposé, à confirmer
+  par un comptable)
 - **CN-25.** Puis 693 reporte les deux fonds en 489. Le compte de résultats tombe à zéro. (CNC)
 - **CN-26.** L'ouverture suivante rend 489 à 700 et 701, chaque fonds pour son montant. (CNC ; note
   de l'annexe sur 489)
@@ -141,6 +144,7 @@ C19 le rend à chacun. Les deux s'équilibrent, mais les copropriétaires ne lis
 
 - **CN-28.** La part du vendeur dans le roulement lui est due, et l'acheteur la doit. (Loi, 3.94
   § 5 ; C8) 701 à 4101 pour le vendeur, 4101 à 701 pour l'acheteur, du même montant. (Proposé)
+  La base est le roulement permanent, sans écart d'un exercice non clos ni avance de travaux (C8).
   La réserve ne bouge pas. (Loi, 3.94 § 5)
 
 ### Associations partielles

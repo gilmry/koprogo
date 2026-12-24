@@ -17,6 +17,8 @@
 16 février 2026,
 <https://www.ejustice.just.fgov.be/eli/loi/2020/02/04/2020A20347/justel>.
 
+Les articles 3.86, 3.94 et 3.95 y ont été relus mot à mot le 2026-12-24, après la validation croisée.
+
 Les articles 3.78 à 3.100 y sont identiques à ceux de la loi du 4 février 2020, à
 une exception : l'article 3.89, § 4 est abrogé depuis le 7 juin 2024 (loi du
 15 mai 2024, art. 136).
@@ -135,9 +137,11 @@ moment du vote. L'unanimité se calcule sur les voix de tous, absents compris.
 | À la vente ou au décès, sous trente jours, sur recommandé du notaire : dépenses décidées avant et demandées après ; appels approuvés avant et travaux urgents ; frais d'acquisition de parties communes ; dettes certaines nées de litiges antérieurs | 3.94 § 2 |
 | Le notaire informe le syndic de l'acte, du lot et des personnes sous trente jours | 3.94 § 3 |
 | Les frais de transmission sont à charge du vendeur | 3.94 § 4 |
-| Le roulement est remboursé au sortant et appelé auprès de l'entrant. La réserve reste à l'ACP | 3.94 § 5 |
+| Le sortant est créancier de sa part de roulement pour la période où il ne jouit plus des parties communes. La part du lot lui est remboursée et elle est appelée auprès de l'entrant. Le syndic fait le décompte. La réserve reste à l'ACP | 3.94 § 5 |
 | Le notaire retient les arriérés | 3.95 |
-| L'acheteur porte les charges ordinaires dès qu'il jouit des parties communes, et les dettes décidées avant mais appelées après, sauf accord contraire. S'il avait procuration pour l'assemblée, il porte aussi ce qu'elle a décidé entre le compromis et l'acte | 3.94 § 2 |
+| L'acheteur porte les charges ordinaires dès le jour où il peut jouir des parties communes | 3.94 § 2 |
+| Il porte aussi les dépenses, appels, frais et dettes de litige d'avant la date certaine du transfert, dont le paiement est demandé après. Les parties peuvent convenir d'une autre contribution entre elles | 3.94 § 2 |
+| Il paie les charges extraordinaires et les appels décidés par une assemblée tenue entre le contrat et l'acte, s'il avait procuration pour y assister | 3.94 § 2 |
 | Qui gagne entièrement son procès contre l'ACP ne paie aucune part des frais et honoraires | 3.92 § 9 |
 
 ### Recours, publicité, fin
