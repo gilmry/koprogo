@@ -8136,6 +8136,7 @@
                   "centimes": 10001,
                   "fonds": "roulement",
                   "date": "2027-02-01",
+                  "exercice": 2027,
                   "periode_debut": "2027-01-01",
                   "periode_fin": "2027-01-31",
                   "fournisseur": {
@@ -8148,6 +8149,7 @@
                     "nature": "budget",
                     "reference": "0193f0a1-7c00-7000-8000-000000000016"
                   },
+                  "nature": "ordinaire",
                   "contrat": "0193f0a1-7c00-7000-8000-000000000017",
                   "piece": "0193f0a1-7c00-7000-8000-000000000058",
                   "iban_change": false,
@@ -8161,7 +8163,8 @@
                       "centimes": 1601,
                       "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, plus un centime d'arrondi, soit 16,01 €",
                       "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                      "fonds": "roulement"
+                      "fonds": "roulement",
+                      "nature": "ordinaire"
                     },
                     {
                       "lot": "A2",
@@ -8171,7 +8174,8 @@
                       "centimes": 1600,
                       "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
                       "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                      "fonds": "roulement"
+                      "fonds": "roulement",
+                      "nature": "ordinaire"
                     },
                     {
                       "lot": "B1",
@@ -8181,7 +8185,8 @@
                       "centimes": 1600,
                       "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
                       "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                      "fonds": "roulement"
+                      "fonds": "roulement",
+                      "nature": "ordinaire"
                     },
                     {
                       "lot": "B2",
@@ -8191,7 +8196,8 @@
                       "centimes": 1600,
                       "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
                       "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                      "fonds": "roulement"
+                      "fonds": "roulement",
+                      "nature": "ordinaire"
                     },
                     {
                       "lot": "C1",
@@ -8201,7 +8207,8 @@
                       "centimes": 1500,
                       "calcul": "100,01 € × 150 / 1 000 = 15,0015 €, soit 15,00 €",
                       "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                      "fonds": "roulement"
+                      "fonds": "roulement",
+                      "nature": "ordinaire"
                     },
                     {
                       "lot": "C2",
@@ -8211,7 +8218,8 @@
                       "centimes": 1500,
                       "calcul": "100,01 € × 150 / 1 000 = 15,0015 €, soit 15,00 €",
                       "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                      "fonds": "roulement"
+                      "fonds": "roulement",
+                      "nature": "ordinaire"
                     },
                     {
                       "lot": "G1",
@@ -8221,7 +8229,8 @@
                       "centimes": 300,
                       "calcul": "100,01 € × 30 / 1 000 = 3,0003 €, soit 3,00 €",
                       "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                      "fonds": "roulement"
+                      "fonds": "roulement",
+                      "nature": "ordinaire"
                     },
                     {
                       "lot": "G2",
@@ -8231,7 +8240,8 @@
                       "centimes": 300,
                       "calcul": "100,01 € × 30 / 1 000 = 3,0003 €, soit 3,00 €",
                       "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                      "fonds": "roulement"
+                      "fonds": "roulement",
+                      "nature": "ordinaire"
                     }
                   ],
                   "par_moi": true,
@@ -8394,6 +8404,7 @@
                       "centimes": 10001,
                       "fonds": "roulement",
                       "date": "2027-02-01",
+                      "exercice": 2027,
                       "periode_debut": "2027-01-01",
                       "periode_fin": "2027-01-31",
                       "fournisseur": {
@@ -8406,6 +8417,7 @@
                         "nature": "budget",
                         "reference": "0193f0a1-7c00-7000-8000-000000000016"
                       },
+                      "nature": "ordinaire",
                       "contrat": "0193f0a1-7c00-7000-8000-000000000017",
                       "piece": "0193f0a1-7c00-7000-8000-000000000058",
                       "iban_change": false,
@@ -8419,7 +8431,8 @@
                           "centimes": 1601,
                           "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, plus un centime d'arrondi, soit 16,01 €",
                           "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement"
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
                         },
                         {
                           "lot": "A2",
@@ -8429,7 +8442,8 @@
                           "centimes": 1600,
                           "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
                           "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement"
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
                         },
                         {
                           "lot": "B1",
@@ -8439,7 +8453,8 @@
                           "centimes": 1600,
                           "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
                           "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement"
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
                         },
                         {
                           "lot": "B2",
@@ -8449,7 +8464,8 @@
                           "centimes": 1600,
                           "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
                           "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement"
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
                         },
                         {
                           "lot": "C1",
@@ -8459,7 +8475,8 @@
                           "centimes": 1500,
                           "calcul": "100,01 € × 150 / 1 000 = 15,0015 €, soit 15,00 €",
                           "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement"
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
                         },
                         {
                           "lot": "C2",
@@ -8469,7 +8486,8 @@
                           "centimes": 1500,
                           "calcul": "100,01 € × 150 / 1 000 = 15,0015 €, soit 15,00 €",
                           "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement"
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
                         },
                         {
                           "lot": "G1",
@@ -8479,7 +8497,8 @@
                           "centimes": 300,
                           "calcul": "100,01 € × 30 / 1 000 = 3,0003 €, soit 3,00 €",
                           "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement"
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
                         },
                         {
                           "lot": "G2",
@@ -8489,7 +8508,8 @@
                           "centimes": 300,
                           "calcul": "100,01 € × 30 / 1 000 = 3,0003 €, soit 3,00 €",
                           "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement"
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
                         }
                       ],
                       "par_moi": true,
@@ -8721,7 +8741,8 @@
               }
             }
           }
-        }
+        },
+        "description": "La charge compte dès cet instant : son fonds diminue et l'ACP doit cette somme, dans la même transaction (C19). L'exercice est celui de sa date ou, s'il est clos, le plus ancien exercice ouvert."
       }
     },
     "/api/v1/acps/{acp}/charges/{charge}/annulation": {
@@ -8869,7 +8890,7 @@
             }
           }
         },
-        "description": "Un brouillon s'annule aussi, par la personne qui l'a encodé ou par le syndic. Une charge validée demande le pouvoir de valider. La clôture refuse tout brouillon restant : on le valide ou on l'annule."
+        "description": "Un brouillon s'annule aussi, par la personne qui l'a encodé ou par le syndic. Une charge validée demande le pouvoir de valider. La clôture refuse tout brouillon restant : on le valide ou on l'annule. Annuler une charge validée défait les deux effets de la validation : le fonds remonte et la dette s'éteint (C19). Une charge payée ne s'annule pas : le refus « regle_non_respectee » le dit. L'argent rendu par le fournisseur s'inscrit par une note de crédit."
       }
     },
     "/api/v1/acps/{acp}/charges/{charge}/paiement": {
@@ -8879,7 +8900,7 @@
           "Comptes"
         ],
         "summary": "Constater le paiement d'une charge",
-        "description": "L'IBAN envoyé est comparé à celui de la charge validée. S'il diffère, le paiement est refusé. Avec l'identifiant d'une dette de la reprise : la payer l'éteint, sans créer de charge ni changer un fonds (C19). L'IBAN est comparé à celui de sa ligne.",
+        "description": "Payer éteint la dette née à la validation : la dette et la trésorerie baissent, aucun fonds ne bouge (C19). Permis après la clôture de l'exercice de la charge ; le paiement va à l'exercice du jour « execute_le ». Pour une note de crédit, c'est l'argent reçu du fournisseur : le mouvement est positif. L'IBAN envoyé est comparé à celui de la charge validée. S'il diffère, le paiement est refusé. Avec l'identifiant d'une dette de la reprise : la payer l'éteint, sans créer de charge ni changer un fonds (C19). L'IBAN est comparé à celui de sa ligne.",
         "x-exigences": [
           "FR-008",
           "FR-032"
@@ -9212,7 +9233,8 @@
                       "reste_centimes": 50400,
                       "reste_reserve_centimes": 2400,
                       "compte_inscrit_le": "2027-01-05",
-                      "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
+                      "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                      "nature": "ordinaire"
                     }
                   ],
                   "suivant": "curseur-opaque"
@@ -9651,7 +9673,8 @@
                           "reste_centimes": 2500,
                           "reste_reserve_centimes": 2400,
                           "compte_inscrit_le": "2027-01-05",
-                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nature": "ordinaire"
                         }
                       ],
                       "paiements": [
@@ -9689,7 +9712,8 @@
                           "centimes": 1600,
                           "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
                           "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement"
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
                         }
                       ]
                     }
@@ -9708,6 +9732,15 @@
                       ],
                       "solde_centimes": 16438,
                       "regularisation_centimes": 16438,
+                      "ecarts": [
+                        {
+                          "exercice": 2027,
+                          "lot": "A2",
+                          "nature": "ordinaire",
+                          "centimes": 16438,
+                          "calcul": "960,00 € appelés hors réserve - 795,62 € de charges = 164,38 €"
+                        }
+                      ],
                       "arrete_le": "2027-06-15",
                       "roulement_rendu_centimes": 48000,
                       "appels": [
@@ -9726,7 +9759,8 @@
                           "reste_centimes": 0,
                           "reste_reserve_centimes": 0,
                           "compte_inscrit_le": "2027-01-05",
-                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nature": "ordinaire"
                         },
                         {
                           "identifiant": "0193f0a1-7c00-7000-8000-0000000000b2",
@@ -9743,7 +9777,8 @@
                           "reste_centimes": 0,
                           "reste_reserve_centimes": 0,
                           "compte_inscrit_le": "2027-01-05",
-                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nature": "ordinaire"
                         }
                       ],
                       "paiements": [
@@ -9856,7 +9891,8 @@
                           "centimes": 79562,
                           "calcul": "11 000,00 € × 160 / 1 000 = 1 760,00 €. 165 jours sur 365, soit 795,62 €",
                           "piece": "0193f0a1-7c00-7000-8000-0000000000b6",
-                          "fonds": "roulement"
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
                         }
                       ]
                     }
@@ -9873,6 +9909,15 @@
                       "depart_pieces": [],
                       "solde_centimes": -438,
                       "regularisation_centimes": -438,
+                      "ecarts": [
+                        {
+                          "exercice": 2027,
+                          "lot": "A2",
+                          "nature": "ordinaire",
+                          "centimes": -438,
+                          "calcul": "960,00 € appelés hors réserve - 964,38 € de charges = -4,38 €"
+                        }
+                      ],
                       "appels": [
                         {
                           "identifiant": "0193f0a1-7c00-7000-8000-0000000000b3",
@@ -9889,7 +9934,8 @@
                           "reste_centimes": 0,
                           "reste_reserve_centimes": 0,
                           "compte_inscrit_le": "2027-01-05",
-                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nature": "ordinaire"
                         },
                         {
                           "identifiant": "0193f0a1-7c00-7000-8000-0000000000b4",
@@ -9906,7 +9952,8 @@
                           "reste_centimes": 0,
                           "reste_reserve_centimes": 0,
                           "compte_inscrit_le": "2027-01-05",
-                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nature": "ordinaire"
                         }
                       ],
                       "paiements": [
@@ -9987,7 +10034,8 @@
                           "centimes": 96438,
                           "calcul": "11 000,00 € × 160 / 1 000 = 1 760,00 €. 200 jours sur 365, soit 964,38 €",
                           "piece": "0193f0a1-7c00-7000-8000-0000000000b6",
-                          "fonds": "roulement"
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
                         }
                       ],
                       "entrees": [
@@ -10094,214 +10142,955 @@
                 "schema": {
                   "$ref": "#/components/schemas/EtatComptes"
                 },
-                "example": {
-                  "exercice": 2027,
-                  "debut": "2027-01-01",
-                  "fin": "2027-12-31",
-                  "budgets": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000016",
+                "examples": {
+                  "en_cours": {
+                    "summary": "L'exercice 2027 au printemps",
+                    "value": {
                       "exercice": 2027,
-                      "nature": "ordinaire",
-                      "etat": "vote",
-                      "total_centimes": 1200000,
-                      "reserve_centimes": 60000,
-                      "reserve_minimum_centimes": 60000,
-                      "reserve_minimum_base_centimes": 1200000,
-                      "reserve_minimum_origine": "exercice_precedent",
-                      "reserve_minimum_exercice": 2026,
-                      "reserve_insuffisante": false,
-                      "point": "0193f0a1-7c00-7000-8000-000000000067",
-                      "lignes": [
+                      "debut": "2027-01-01",
+                      "fin": "2027-12-31",
+                      "budgets": [
                         {
-                          "libelle": "Assurance incendie",
-                          "centimes": 120000,
-                          "cle": "quotites"
-                        },
-                        {
-                          "libelle": "Nettoyage",
-                          "centimes": 480000,
-                          "cle": "quotites"
-                        },
-                        {
-                          "libelle": "Eau et électricité communes",
-                          "centimes": 390000,
-                          "cle": "quotites"
-                        },
-                        {
-                          "libelle": "Entretien technique",
-                          "centimes": 90000,
-                          "cle": "quotites"
-                        },
-                        {
-                          "libelle": "Frais du syndic, sur pièces",
-                          "centimes": 120000,
-                          "cle": "quotites"
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000016",
+                          "exercice": 2027,
+                          "nature": "ordinaire",
+                          "etat": "vote",
+                          "total_centimes": 1200000,
+                          "reserve_centimes": 60000,
+                          "reserve_minimum_centimes": 60000,
+                          "reserve_minimum_base_centimes": 1200000,
+                          "reserve_minimum_origine": "exercice_precedent",
+                          "reserve_minimum_exercice": 2026,
+                          "reserve_insuffisante": false,
+                          "point": "0193f0a1-7c00-7000-8000-000000000067",
+                          "lignes": [
+                            {
+                              "libelle": "Assurance incendie",
+                              "centimes": 120000,
+                              "cle": "quotites"
+                            },
+                            {
+                              "libelle": "Nettoyage",
+                              "centimes": 480000,
+                              "cle": "quotites"
+                            },
+                            {
+                              "libelle": "Eau et électricité communes",
+                              "centimes": 390000,
+                              "cle": "quotites"
+                            },
+                            {
+                              "libelle": "Entretien technique",
+                              "centimes": 90000,
+                              "cle": "quotites"
+                            },
+                            {
+                              "libelle": "Frais du syndic, sur pièces",
+                              "centimes": 120000,
+                              "cle": "quotites"
+                            }
+                          ],
+                          "decision": "0193f0a1-7c00-7000-8000-000000000061"
                         }
                       ],
-                      "decision": "0193f0a1-7c00-7000-8000-000000000061"
-                    }
-                  ],
-                  "regime": "simplifie",
-                  "recettes_centimes": 50400,
-                  "depenses_centimes": 10001,
-                  "compte_roulement_centimes": 337899,
-                  "compte_reserve_centimes": 1200000,
-                  "especes_centimes": 0,
-                  "tresorerie_centimes": 1537899,
-                  "roulement_centimes": 589999,
-                  "roulement_permanent_centimes": 300000,
-                  "reserve_centimes": 1215000,
-                  "autres_creances_centimes": 0,
-                  "dettes_centimes": 0,
-                  "mouvements": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000041",
-                      "date": "2027-02-10",
-                      "fonds": "roulement",
-                      "moyen": "virement",
-                      "centimes": -10001,
-                      "libelle": "Facture de nettoyage",
-                      "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                      "nature": "paiement_d_une_charge",
-                      "charge": "0193f0a1-7c00-7000-8000-000000000018",
-                      "fondement": {
-                        "nature": "budget",
-                        "reference": "0193f0a1-7c00-7000-8000-000000000016"
-                      }
-                    },
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000042",
-                      "date": "2027-04-12",
-                      "fonds": "roulement",
-                      "moyen": "virement",
-                      "centimes": 50400,
-                      "libelle": "Appel d'avril à juin 2027, lot A2",
-                      "nature": "paiement_d_un_lot",
-                      "lot": "A2",
-                      "appel": "0193f0a1-7c00-7000-8000-000000000019",
-                      "affectations": [
+                      "regime": "simplifie",
+                      "recettes_centimes": 50400,
+                      "depenses_centimes": 10001,
+                      "compte_roulement_centimes": 337899,
+                      "compte_reserve_centimes": 1200000,
+                      "especes_centimes": 0,
+                      "tresorerie_centimes": 1537899,
+                      "roulement_centimes": 589999,
+                      "roulement_permanent_centimes": 300000,
+                      "reserve_centimes": 1215000,
+                      "autres_creances_centimes": 0,
+                      "dettes_centimes": 0,
+                      "mouvements": [
                         {
-                          "dette": "solde_de_depart",
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000041",
+                          "date": "2027-02-10",
                           "fonds": "roulement",
-                          "centimes": 2500
+                          "moyen": "virement",
+                          "centimes": -10001,
+                          "libelle": "Facture de nettoyage",
+                          "piece": "0193f0a1-7c00-7000-8000-000000000058",
+                          "nature": "paiement_d_une_charge",
+                          "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                          "fondement": {
+                            "nature": "budget",
+                            "reference": "0193f0a1-7c00-7000-8000-000000000016"
+                          }
                         },
                         {
-                          "dette": "appel",
-                          "appel": "0193f0a1-7c00-7000-8000-000000000019",
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000042",
+                          "date": "2027-04-12",
                           "fonds": "roulement",
-                          "centimes": 47900
+                          "moyen": "virement",
+                          "centimes": 50400,
+                          "libelle": "Appel d'avril à juin 2027, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-000000000019",
+                          "affectations": [
+                            {
+                              "dette": "solde_de_depart",
+                              "fonds": "roulement",
+                              "centimes": 2500
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000000019",
+                              "fonds": "roulement",
+                              "centimes": 47900
+                            }
+                          ]
+                        }
+                      ],
+                      "soldes": [
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                          "centimes": -50400
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                          "centimes": -2500
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                          "centimes": -50400
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                          "centimes": -50400
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                          "centimes": -47250
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                          "centimes": -47250
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000054",
+                          "centimes": -9450
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000055",
+                          "centimes": -9450
+                        }
+                      ],
+                      "reprise": {
+                        "identifiant": "0193f0a1-7c00-7000-8000-000000000043",
+                        "date": "2027-01-01",
+                        "compte_roulement_centimes": 297500,
+                        "compte_reserve_centimes": 1200000,
+                        "especes_centimes": 0,
+                        "roulement_centimes": 300000,
+                        "roulement_permanent_centimes": 300000,
+                        "reserve_centimes": 1200000,
+                        "dettes_centimes": 0,
+                        "soldes": [
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                            "centimes": -2500
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000054",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000055",
+                            "centimes": 0
+                          }
+                        ],
+                        "pieces": [
+                          "0193f0a1-7c00-7000-8000-000000000083"
+                        ],
+                        "manquants": [
+                          "PV de 2023"
+                        ],
+                        "charges_ordinaires": [
+                          {
+                            "exercice": 2026,
+                            "centimes": 1200000,
+                            "piece": "0193f0a1-7c00-7000-8000-000000000084"
+                          }
+                        ],
+                        "dettes": []
+                      },
+                      "etat": "ouvert",
+                      "rapports": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000094",
+                          "auteur": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                            "nom": "Lin Exemple"
+                          },
+                          "auteur_titre": "commissaire_aux_comptes",
+                          "depose_le": "2027-06-30T18:00:00+02:00",
+                          "avis": "sans_reserve",
+                          "piece": "0193f0a1-7c00-7000-8000-000000000027"
+                        }
+                      ],
+                      "frais_extraordinaires": []
+                    }
+                  },
+                  "clos_avec_impaye": {
+                    "summary": "Autre cas : 2027 clos le 15 mars 2028, une facture de 600,00 € encore impayée",
+                    "description": "11 000,00 € de charges validées, 10 400,00 € payés. La clôture rend 12 000,00 - 11 000,00 = 1 000,00 €, jamais 1 600,00 €. Trésorerie 17 200,00 - 1 000,00 dus aux lots = 3 000,00 + 12 600,00 + 600,00 de dettes, soit 16 200,00 € (C19).",
+                    "value": {
+                      "exercice": 2027,
+                      "debut": "2027-01-01",
+                      "fin": "2027-12-31",
+                      "budgets": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000016",
+                          "exercice": 2027,
+                          "nature": "ordinaire",
+                          "etat": "vote",
+                          "total_centimes": 1200000,
+                          "reserve_centimes": 60000,
+                          "reserve_minimum_centimes": 60000,
+                          "reserve_minimum_base_centimes": 1200000,
+                          "reserve_minimum_origine": "exercice_precedent",
+                          "reserve_minimum_exercice": 2026,
+                          "reserve_insuffisante": false,
+                          "point": "0193f0a1-7c00-7000-8000-000000000067",
+                          "lignes": [
+                            {
+                              "libelle": "Assurance incendie",
+                              "centimes": 120000,
+                              "cle": "quotites"
+                            },
+                            {
+                              "libelle": "Nettoyage",
+                              "centimes": 480000,
+                              "cle": "quotites"
+                            },
+                            {
+                              "libelle": "Eau et électricité communes",
+                              "centimes": 390000,
+                              "cle": "quotites"
+                            },
+                            {
+                              "libelle": "Entretien technique",
+                              "centimes": 90000,
+                              "cle": "quotites"
+                            },
+                            {
+                              "libelle": "Frais du syndic, sur pièces",
+                              "centimes": 120000,
+                              "cle": "quotites"
+                            }
+                          ],
+                          "decision": "0193f0a1-7c00-7000-8000-000000000061"
+                        }
+                      ],
+                      "regime": "simplifie",
+                      "recettes_centimes": 1262500,
+                      "depenses_centimes": 1040000,
+                      "compte_roulement_centimes": 460000,
+                      "compte_reserve_centimes": 1260000,
+                      "especes_centimes": 0,
+                      "tresorerie_centimes": 1720000,
+                      "roulement_centimes": 300000,
+                      "roulement_permanent_centimes": 300000,
+                      "reserve_centimes": 1260000,
+                      "autres_creances_centimes": 0,
+                      "dettes_centimes": 60000,
+                      "mouvements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000011001",
+                          "date": "2027-01-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 201600,
+                          "libelle": "Appel de l'année 2027, lot A1",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A1",
+                          "appel": "0193f0a1-7c00-7000-8000-000000011100",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011100",
+                              "fonds": "roulement",
+                              "centimes": 192000
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011100",
+                              "fonds": "reserve",
+                              "centimes": 9600
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000011002",
+                          "date": "2027-01-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 204100,
+                          "libelle": "Appel de l'année 2027, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-000000011101",
+                          "affectations": [
+                            {
+                              "dette": "solde_de_depart",
+                              "fonds": "roulement",
+                              "centimes": 2500
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011101",
+                              "fonds": "roulement",
+                              "centimes": 192000
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011101",
+                              "fonds": "reserve",
+                              "centimes": 9600
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000011003",
+                          "date": "2027-01-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 201600,
+                          "libelle": "Appel de l'année 2027, lot B1",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "B1",
+                          "appel": "0193f0a1-7c00-7000-8000-000000011102",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011102",
+                              "fonds": "roulement",
+                              "centimes": 192000
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011102",
+                              "fonds": "reserve",
+                              "centimes": 9600
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000011004",
+                          "date": "2027-01-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 201600,
+                          "libelle": "Appel de l'année 2027, lot B2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "B2",
+                          "appel": "0193f0a1-7c00-7000-8000-000000011103",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011103",
+                              "fonds": "roulement",
+                              "centimes": 192000
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011103",
+                              "fonds": "reserve",
+                              "centimes": 9600
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000011005",
+                          "date": "2027-01-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 189000,
+                          "libelle": "Appel de l'année 2027, lot C1",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "C1",
+                          "appel": "0193f0a1-7c00-7000-8000-000000011104",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011104",
+                              "fonds": "roulement",
+                              "centimes": 180000
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011104",
+                              "fonds": "reserve",
+                              "centimes": 9000
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000011006",
+                          "date": "2027-01-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 189000,
+                          "libelle": "Appel de l'année 2027, lot C2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "C2",
+                          "appel": "0193f0a1-7c00-7000-8000-000000011105",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011105",
+                              "fonds": "roulement",
+                              "centimes": 180000
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011105",
+                              "fonds": "reserve",
+                              "centimes": 9000
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000011007",
+                          "date": "2027-01-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 37800,
+                          "libelle": "Appel de l'année 2027, lot G1",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "G1",
+                          "appel": "0193f0a1-7c00-7000-8000-000000011106",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011106",
+                              "fonds": "roulement",
+                              "centimes": 36000
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011106",
+                              "fonds": "reserve",
+                              "centimes": 1800
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000011008",
+                          "date": "2027-01-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 37800,
+                          "libelle": "Appel de l'année 2027, lot G2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "G2",
+                          "appel": "0193f0a1-7c00-7000-8000-000000011107",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011107",
+                              "fonds": "roulement",
+                              "centimes": 36000
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000011107",
+                              "fonds": "reserve",
+                              "centimes": 1800
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000011020",
+                          "date": "2027-01-20",
+                          "fonds": "reserve",
+                          "moyen": "virement_interne",
+                          "centimes": 60000,
+                          "libelle": "Part de réserve de l'appel de 2027",
+                          "nature": "virement_interne"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000011021",
+                          "date": "2027-12-15",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": -1040000,
+                          "libelle": "Charges de 2027 déjà payées, réunies pour l'exemple",
+                          "nature": "paiement_d_une_charge",
+                          "piece": "0193f0a1-7c00-7000-8000-0000000000b6",
+                          "charge": "0193f0a1-7c00-7000-8000-0000000000c5",
+                          "fondement": {
+                            "nature": "budget",
+                            "reference": "0193f0a1-7c00-7000-8000-000000000016"
+                          }
+                        }
+                      ],
+                      "soldes": [
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                          "centimes": 16000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                          "centimes": 16000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                          "centimes": 16000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                          "centimes": 16000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                          "centimes": 15000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                          "centimes": 15000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000054",
+                          "centimes": 3000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000055",
+                          "centimes": 3000
+                        }
+                      ],
+                      "reprise": {
+                        "identifiant": "0193f0a1-7c00-7000-8000-000000000043",
+                        "date": "2027-01-01",
+                        "compte_roulement_centimes": 297500,
+                        "compte_reserve_centimes": 1200000,
+                        "especes_centimes": 0,
+                        "roulement_centimes": 300000,
+                        "roulement_permanent_centimes": 300000,
+                        "reserve_centimes": 1200000,
+                        "dettes_centimes": 0,
+                        "soldes": [
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                            "centimes": -2500
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000054",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000055",
+                            "centimes": 0
+                          }
+                        ],
+                        "pieces": [
+                          "0193f0a1-7c00-7000-8000-000000000083"
+                        ],
+                        "manquants": [
+                          "PV de 2023"
+                        ],
+                        "charges_ordinaires": [
+                          {
+                            "exercice": 2026,
+                            "centimes": 1200000,
+                            "piece": "0193f0a1-7c00-7000-8000-000000000084"
+                          }
+                        ],
+                        "dettes": []
+                      },
+                      "etat": "clos",
+                      "frais_extraordinaires": [],
+                      "regularisations": [
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                          "centimes": 16000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                          "centimes": 16000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                          "centimes": 16000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                          "centimes": 16000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                          "centimes": 15000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                          "centimes": 15000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000054",
+                          "centimes": 3000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000055",
+                          "centimes": 3000
                         }
                       ]
                     }
-                  ],
-                  "soldes": [
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000040",
-                      "centimes": -50400
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000006",
-                      "centimes": -2500
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000050",
-                      "centimes": -50400
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000051",
-                      "centimes": -50400
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000052",
-                      "centimes": -47250
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000053",
-                      "centimes": -47250
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000054",
-                      "centimes": -9450
-                    },
-                    {
-                      "lot": "0193f0a1-7c00-7000-8000-000000000055",
-                      "centimes": -9450
-                    }
-                  ],
-                  "reprise": {
-                    "identifiant": "0193f0a1-7c00-7000-8000-000000000043",
-                    "date": "2027-01-01",
-                    "compte_roulement_centimes": 297500,
-                    "compte_reserve_centimes": 1200000,
-                    "especes_centimes": 0,
-                    "roulement_centimes": 300000,
-                    "roulement_permanent_centimes": 300000,
-                    "reserve_centimes": 1200000,
-                    "dettes_centimes": 0,
-                    "soldes": [
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000040",
-                        "centimes": 0
-                      },
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000006",
-                        "centimes": -2500
-                      },
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000050",
-                        "centimes": 0
-                      },
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000051",
-                        "centimes": 0
-                      },
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000052",
-                        "centimes": 0
-                      },
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000053",
-                        "centimes": 0
-                      },
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000054",
-                        "centimes": 0
-                      },
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000055",
-                        "centimes": 0
-                      }
-                    ],
-                    "pieces": [
-                      "0193f0a1-7c00-7000-8000-000000000083"
-                    ],
-                    "manquants": [
-                      "PV de 2023"
-                    ],
-                    "charges_ordinaires": [
-                      {
-                        "exercice": 2026,
-                        "centimes": 1200000,
-                        "piece": "0193f0a1-7c00-7000-8000-000000000084"
-                      }
-                    ],
-                    "dettes": []
                   },
-                  "etat": "ouvert",
-                  "rapports": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000094",
-                      "auteur": {
-                        "personne": "0193f0a1-7c00-7000-8000-000000000035",
-                        "nom": "Lin Exemple"
+                  "travaux_en_cours": {
+                    "summary": "Autre cas : 10 000,00 € de travaux appelés et payés, A2 vendu le 15 juin, facture pas encore reçue",
+                    "description": "Seuls les travaux sont montrés, sans l'appel ordinaire. Le roulement de 13 000,00 € contient 10 000,00 € d'avance : la vente rend 3 000,00 × 160 / 1 000 = 480,00 €, pas plus (C8, C19).",
+                    "value": {
+                      "exercice": 2027,
+                      "debut": "2027-01-01",
+                      "fin": "2027-12-31",
+                      "budgets": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000c4",
+                          "exercice": 2027,
+                          "nature": "extraordinaire",
+                          "etat": "vote",
+                          "total_centimes": 1000000,
+                          "reserve_centimes": 0,
+                          "point": "0193f0a1-7c00-7000-8000-000000000068",
+                          "lignes": [
+                            {
+                              "libelle": "Toiture",
+                              "centimes": 1000000,
+                              "cle": "quotites"
+                            }
+                          ],
+                          "decision": "0193f0a1-7c00-7000-8000-0000000000c8"
+                        }
+                      ],
+                      "regime": "simplifie",
+                      "recettes_centimes": 1002500,
+                      "depenses_centimes": 0,
+                      "compte_roulement_centimes": 1300000,
+                      "compte_reserve_centimes": 1200000,
+                      "especes_centimes": 0,
+                      "tresorerie_centimes": 2500000,
+                      "roulement_centimes": 1300000,
+                      "roulement_permanent_centimes": 300000,
+                      "reserve_centimes": 1200000,
+                      "autres_creances_centimes": 0,
+                      "dettes_centimes": 0,
+                      "mouvements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000012001",
+                          "date": "2027-03-20",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 160000,
+                          "libelle": "Appel pour la toiture, lot A1",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A1",
+                          "appel": "0193f0a1-7c00-7000-8000-000000012100",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000012100",
+                              "fonds": "roulement",
+                              "centimes": 160000
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000012002",
+                          "date": "2027-03-20",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 162500,
+                          "libelle": "Appel pour la toiture, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-000000012101",
+                          "affectations": [
+                            {
+                              "dette": "solde_de_depart",
+                              "fonds": "roulement",
+                              "centimes": 2500
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000012101",
+                              "fonds": "roulement",
+                              "centimes": 160000
+                            }
+                          ],
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000012003",
+                          "date": "2027-03-20",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 160000,
+                          "libelle": "Appel pour la toiture, lot B1",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "B1",
+                          "appel": "0193f0a1-7c00-7000-8000-000000012102",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000012102",
+                              "fonds": "roulement",
+                              "centimes": 160000
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000012004",
+                          "date": "2027-03-20",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 160000,
+                          "libelle": "Appel pour la toiture, lot B2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "B2",
+                          "appel": "0193f0a1-7c00-7000-8000-000000012103",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000012103",
+                              "fonds": "roulement",
+                              "centimes": 160000
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000012005",
+                          "date": "2027-03-20",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 150000,
+                          "libelle": "Appel pour la toiture, lot C1",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "C1",
+                          "appel": "0193f0a1-7c00-7000-8000-000000012104",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000012104",
+                              "fonds": "roulement",
+                              "centimes": 150000
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000012006",
+                          "date": "2027-03-20",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 150000,
+                          "libelle": "Appel pour la toiture, lot C2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "C2",
+                          "appel": "0193f0a1-7c00-7000-8000-000000012105",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000012105",
+                              "fonds": "roulement",
+                              "centimes": 150000
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000012007",
+                          "date": "2027-03-20",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 30000,
+                          "libelle": "Appel pour la toiture, lot G1",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "G1",
+                          "appel": "0193f0a1-7c00-7000-8000-000000012106",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000012106",
+                              "fonds": "roulement",
+                              "centimes": 30000
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000012008",
+                          "date": "2027-03-20",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 30000,
+                          "libelle": "Appel pour la toiture, lot G2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "G2",
+                          "appel": "0193f0a1-7c00-7000-8000-000000012107",
+                          "affectations": [
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-000000012107",
+                              "fonds": "roulement",
+                              "centimes": 30000
+                            }
+                          ]
+                        }
+                      ],
+                      "soldes": [
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                          "centimes": 48000,
+                          "ancien_titulaire": "0193f0a1-7c00-7000-8000-000000000002"
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                          "centimes": -48000
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000054",
+                          "centimes": 0
+                        },
+                        {
+                          "lot": "0193f0a1-7c00-7000-8000-000000000055",
+                          "centimes": 0
+                        }
+                      ],
+                      "reprise": {
+                        "identifiant": "0193f0a1-7c00-7000-8000-000000000043",
+                        "date": "2027-01-01",
+                        "compte_roulement_centimes": 297500,
+                        "compte_reserve_centimes": 1200000,
+                        "especes_centimes": 0,
+                        "roulement_centimes": 300000,
+                        "roulement_permanent_centimes": 300000,
+                        "reserve_centimes": 1200000,
+                        "dettes_centimes": 0,
+                        "soldes": [
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                            "centimes": -2500
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000054",
+                            "centimes": 0
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000055",
+                            "centimes": 0
+                          }
+                        ],
+                        "pieces": [
+                          "0193f0a1-7c00-7000-8000-000000000083"
+                        ],
+                        "manquants": [
+                          "PV de 2023"
+                        ],
+                        "charges_ordinaires": [
+                          {
+                            "exercice": 2026,
+                            "centimes": 1200000,
+                            "piece": "0193f0a1-7c00-7000-8000-000000000084"
+                          }
+                        ],
+                        "dettes": []
                       },
-                      "auteur_titre": "commissaire_aux_comptes",
-                      "depose_le": "2027-06-30T18:00:00+02:00",
-                      "avis": "sans_reserve",
-                      "piece": "0193f0a1-7c00-7000-8000-000000000027"
+                      "etat": "ouvert",
+                      "frais_extraordinaires": [
+                        {
+                          "reference": "0193f0a1-7c00-7000-8000-0000000000c4",
+                          "origine": "budget",
+                          "libelle": "Toiture",
+                          "appele_centimes": 1000000,
+                          "valide_centimes": 0,
+                          "reste_centimes": 1000000,
+                          "termine": false
+                        }
+                      ]
                     }
-                  ]
+                  }
                 }
               },
               "text/csv": {
@@ -10385,7 +11174,8 @@
           {
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
-        ]
+        ],
+        "description": "Entre la fin d'un exercice et sa clôture, deux exercices sont ouverts : l'adresse dit lequel on lit (C20)."
       }
     },
     "/api/v1/acps/{acp}/exercices/{exercice}/rapports": {
@@ -10544,7 +11334,7 @@
           "Comptes"
         ],
         "summary": "Clore l'exercice approuvé",
-        "description": "L'écart de chaque titulaire entre dans son solde, et le roulement bouge d'autant. L'ancien titulaire d'un lot vendu a le sien (C8, C19).",
+        "description": "L'écart de chaque titulaire entre dans son solde, et le roulement bouge d'autant. L'ancien titulaire d'un lot vendu a le sien (C8, C19). L'écart porte sur les charges validées, payées ou non : clore avec un impayé est permis. Les exercices se closent dans l'ordre, du plus ancien au plus récent. Un exercice clos ne reçoit plus rien (C19).",
         "x-exigences": [
           "FR-035"
         ],
@@ -10678,8 +11468,22 @@
               "schema": {
                 "$ref": "#/components/schemas/ClotureExercice"
               },
-              "example": {
-                "decision": "0193f0a1-7c00-7000-8000-000000000063"
+              "examples": {
+                "simple": {
+                  "summary": "Sans travaux terminés : une avance éventuelle reste dans le roulement",
+                  "value": {
+                    "decision": "0193f0a1-7c00-7000-8000-000000000063"
+                  }
+                },
+                "avec_travaux": {
+                  "summary": "Avec la toiture terminée : son écart se fait à cette clôture",
+                  "value": {
+                    "decision": "0193f0a1-7c00-7000-8000-000000000063",
+                    "travaux_termines": [
+                      "0193f0a1-7c00-7000-8000-0000000000c4"
+                    ]
+                  }
+                }
               }
             }
           }
@@ -13410,7 +14214,18 @@
             "format": "int64",
             "minimum": 0,
             "example": 2027,
-            "description": "L'exercice ouvert (C20)."
+            "description": "L'exercice en cours à « lu_au » (C20). Il n'est pas forcément le seul ouvert."
+          },
+          "exercices_a_clore": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 2000,
+              "maximum": 2100,
+              "example": 2026
+            },
+            "description": "Les exercices finis et pas encore clos, du plus ancien au plus récent. Absent s'il n'y en a pas. L'écran dit toujours dans lequel on est (C20)."
           },
           "passation": {
             "type": "string",
@@ -16618,7 +17433,7 @@
             "type": "string",
             "example": "2027-01-01",
             "format": "date",
-            "description": "Avec « periode_fin » : ce que couvre la charge. Partagée au jour près si le lot est vendu entre-temps (C13)."
+            "description": "Avec « periode_fin » : ce que couvre la charge. Si le lot est vendu, une charge ordinaire se partage au jour près sur cette période, au jour de la jouissance. Sans période, elle va à qui jouissait du lot à « date ». Une charge extraordinaire ne se partage pas ainsi (C13)."
           },
           "periode_fin": {
             "type": "string",
@@ -16641,7 +17456,12 @@
             "maxLength": 200
           },
           "fondement": {
-            "$ref": "#/components/schemas/Fondement"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Fondement"
+              }
+            ],
+            "description": "Des travaux payés par un budget extraordinaire citent ce budget, pas la décision : l'appel et la facture vont ainsi au même écart (C19)."
           },
           "contrat": {
             "type": "string",
@@ -16721,6 +17541,15 @@
               "reserve"
             ],
             "example": "roulement"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "ordinaire",
+              "extraordinaire"
+            ],
+            "example": "ordinaire",
+            "description": "Celle de la charge (C13). Absente si la charge n'a pas encore de fondement."
           }
         }
       },
@@ -16735,6 +17564,7 @@
           "centimes",
           "fonds",
           "date",
+          "exercice",
           "fournisseur",
           "piece",
           "iban_change",
@@ -16756,7 +17586,8 @@
               "payee",
               "annulee"
             ],
-            "example": "brouillon"
+            "example": "brouillon",
+            "description": "« valide » : la charge a diminué son fonds et l'ACP la doit. « payee » : l'ACP ne la doit plus (C19)."
           },
           "libelle": {
             "type": "string",
@@ -16781,11 +17612,19 @@
             "example": "2027-02-01",
             "format": "date"
           },
+          "exercice": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2027,
+            "minimum": 2000,
+            "maximum": 2100,
+            "description": "L'exercice de cette charge : celui de sa date ou, s'il est clos, le plus ancien exercice ouvert (C19)."
+          },
           "periode_debut": {
             "type": "string",
             "example": "2027-01-01",
             "format": "date",
-            "description": "Avec « periode_fin » : ce que couvre la charge. Partagée au jour près si le lot est vendu entre-temps (C13)."
+            "description": "Avec « periode_fin » : ce que couvre la charge. Si le lot est vendu, une charge ordinaire se partage au jour près sur cette période, au jour de la jouissance. Sans période, elle va à qui jouissait du lot à « date ». Une charge extraordinaire ne se partage pas ainsi (C13)."
           },
           "periode_fin": {
             "type": "string",
@@ -16806,6 +17645,15 @@
           },
           "fondement": {
             "$ref": "#/components/schemas/Fondement"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "ordinaire",
+              "extraordinaire"
+            ],
+            "example": "ordinaire",
+            "description": "Déduite du fondement, jamais choisie (C13). « ordinaire » : budget ordinaire ou contrat régulier. Tout le reste est « extraordinaire ». Absente tant que la charge n'a pas de fondement."
           },
           "contrat": {
             "type": "string",
@@ -16975,7 +17823,8 @@
           "reste_centimes",
           "reste_reserve_centimes",
           "compte_inscrit_le",
-          "beneficiaire"
+          "beneficiaire",
+          "nature"
         ],
         "properties": {
           "identifiant": {
@@ -17082,6 +17931,15 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000019",
             "description": "L'appel que celui-ci renvoie. Il garde le rang de cet appel dans l'ordre des dettes."
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "ordinaire",
+              "extraordinaire"
+            ],
+            "example": "ordinaire",
+            "description": "Celle du budget appelé."
           }
         }
       },
@@ -17350,7 +18208,8 @@
           "compte_reserve_centimes",
           "tresorerie_centimes",
           "autres_creances_centimes",
-          "dettes_centimes"
+          "dettes_centimes",
+          "frais_extraordinaires"
         ],
         "properties": {
           "exercice": {
@@ -17383,7 +18242,7 @@
             "type": "integer",
             "format": "int64",
             "example": 800000,
-            "description": "Tout l'argent sorti pendant l'exercice, en centimes, dettes de la reprise et avoirs remboursés compris, sans les virements internes."
+            "description": "Tout l'argent sorti pendant l'exercice, en centimes, dettes de la reprise et avoirs remboursés compris, sans les virements internes. Une charge validée et impayée n'y est pas : elle est dans « dettes_centimes »."
           },
           "roulement_centimes": {
             "type": "integer",
@@ -17396,6 +18255,13 @@
             "format": "int64",
             "example": 300000,
             "description": "Dans « roulement_centimes », la part permanente, en centimes : le roulement qui reste après la dernière clôture, moins les avances de travaux, ou à défaut celui de la reprise. Base du roulement rendu et appelé à une vente (C8). Lue par qui lit les totaux, copropriétaire compris."
+          },
+          "frais_extraordinaires": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FraisExtraordinaires"
+            },
+            "description": "Les frais extraordinaires pris sur le roulement, une ligne par budget extraordinaire, décision ou charge, terminés dans cet exercice ou encore en cours. Vide s'il n'y en a pas."
           },
           "reserve_centimes": {
             "type": "integer",
@@ -17468,16 +18334,15 @@
           "dettes_centimes": {
             "type": "integer",
             "format": "int64",
-            "minimum": 0,
             "example": 0,
-            "description": "Ce que l'ACP doit encore à d'autres que les copropriétaires, en centimes. Payer une dette de la reprise la diminue."
+            "description": "Ce que l'ACP doit encore à d'autres que les copropriétaires, en centimes : les dettes de la reprise et les charges validées, pas encore payées. Valider une charge l'augmente, la payer ou l'annuler la diminue (C19). Négatif si des notes de crédit attendues dépassent le reste."
           },
           "regularisations": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/SoldeLot"
             },
-            "description": "À la clôture : l'écart rendu (positif) ou réclamé (négatif) à chaque lot. Déjà compris dans « soldes », et retiré du roulement. Pour un lot vendu dans l'exercice, une ligne pour l'ancien titulaire et une pour le nouveau (C8, C19). Un copropriétaire n'y voit que les siennes."
+            "description": "Exercice clos seulement : l'écart rendu (positif) ou réclamé (négatif) à chaque lot, entre ses appels hors réserve et sa part des charges validées, payées ou non. Frais extraordinaires terminés et écart d'avant la reprise compris. Déjà compris dans « soldes », et retiré du roulement. Pour un lot vendu dans l'exercice, une ligne pour l'ancien titulaire et une pour le nouveau (C8, C19). Un copropriétaire n'y voit que les siennes."
           },
           "reprise": {
             "$ref": "#/components/schemas/Reprise"
@@ -17488,6 +18353,66 @@
               "$ref": "#/components/schemas/RapportDepose"
             },
             "description": "Les rapports de contrôle déposés (M22), montrés à qui peut lire leur pièce."
+          }
+        },
+        "description": "L'état d'un exercice. Appels et charges sont ceux de l'exercice : un appel va à l'exercice de son budget, une charge à celui de sa date, un paiement à celui du jour où il est fait. Ce qui vise un exercice clos va sur l'exercice ouvert (C19). Fonds, comptes, dettes et soldes cumulent tout ce qui est rattaché aux exercices jusqu'à lui ; après sa clôture, l'écart y est compris."
+      },
+      "FraisExtraordinaires": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Des frais extraordinaires pris sur le roulement, avec leur propre écart (C19). Un total de l'ACP : aucun lot, aucune personne. Lu par qui lit les totaux, copropriétaire compris.",
+        "required": [
+          "reference",
+          "origine",
+          "libelle",
+          "appele_centimes",
+          "valide_centimes",
+          "reste_centimes",
+          "termine"
+        ],
+        "properties": {
+          "reference": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000c4",
+            "description": "Le budget extraordinaire, la décision ou la charge. À recopier dans « travaux_termines » pour un budget ou une décision."
+          },
+          "origine": {
+            "type": "string",
+            "enum": [
+              "budget",
+              "decision",
+              "charge"
+            ],
+            "example": "budget",
+            "description": "« budget » : un budget extraordinaire, avec tout ce qu'il a appelé et payé. « decision » : une décision sans budget. « charge » : une seule charge, fondée sur un acte conservatoire ou un jugement."
+          },
+          "libelle": {
+            "type": "string",
+            "example": "Toiture"
+          },
+          "appele_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1000000,
+            "description": "Ce qui a été appelé hors réserve depuis le début, en centimes. Zéro sans budget extraordinaire."
+          },
+          "valide_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0,
+            "description": "Les charges validées prises sur le roulement depuis le début, en centimes, payées ou non."
+          },
+          "reste_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1000000,
+            "description": "Appelé moins validé, en centimes. Positif : une avance, gardée dans le roulement. Négatif : le roulement a avancé cette somme."
+          },
+          "termine": {
+            "type": "boolean",
+            "example": false,
+            "description": "Vrai une fois son écart fait, à la clôture où le syndic l'a dit terminé. Pour une « charge » : à la clôture de son exercice, sans geste."
           }
         }
       },
@@ -17555,7 +18480,14 @@
             "type": "integer",
             "format": "int64",
             "example": 1200,
-            "description": "L'écart des exercices clos, en centimes : mes appels hors réserve, moins ma part des charges payées par le roulement. Positif : l'ACP le rend. Il entre dans le solde le jour de la clôture. Absent avant (C19)."
+            "description": "L'écart des exercices clos, en centimes : la somme des « ecarts ». Pour chaque exercice : mes appels hors réserve, moins ma part des charges validées prises sur le roulement, payées ou non. Positif : l'ACP le rend. Il entre dans le solde le jour de la clôture. Absent avant (C19)."
+          },
+          "ecarts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ecart"
+            },
+            "description": "Le détail de « regularisation_centimes », une ligne par exercice clos, lot et nature. Absent avant la première clôture."
           },
           "paiements": {
             "type": "array",
@@ -17629,8 +18561,19 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000008"
+          },
+          "travaux_termines": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-0000000000c4"
+            },
+            "maxItems": 50,
+            "description": "Les budgets extraordinaires et décisions que le syndic dit terminés, lus dans « frais_extraordinaires » (« reference »). Leur écart se fait à cette clôture. Absent ou incomplet : ce qui n'est pas cité reste dans le roulement, comme une avance (C19)."
           }
-        }
+        },
+        "description": "Une charge validée et impayée n'empêche pas de clore : elle reste une dette de l'ACP. Un brouillon l'empêche (C19)."
       },
       "ChargesOrdinaires": {
         "type": "object",
@@ -20306,6 +21249,59 @@
             "type": "string",
             "example": "3 000,00 € × 160 / 1 000 = 480,00 €",
             "description": "Le roulement permanent, selon les quotités du lot (C8)."
+          }
+        }
+      },
+      "Ecart": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Un écart de clôture d'un lot, avec son calcul (C19). Lu par la seule personne qu'il concerne.",
+        "required": [
+          "exercice",
+          "lot",
+          "nature",
+          "centimes",
+          "calcul"
+        ],
+        "properties": {
+          "exercice": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2027,
+            "minimum": 2000,
+            "maximum": 2100,
+            "description": "L'exercice dont la clôture a fait cet écart."
+          },
+          "lot": {
+            "type": "string",
+            "example": "A2"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "ordinaire",
+              "extraordinaire",
+              "avant_reprise"
+            ],
+            "example": "ordinaire",
+            "description": "« ordinaire » : mes appels ordinaires hors réserve, moins ma part des charges ordinaires validées prises sur le roulement. « extraordinaire » : les mêmes, pour un budget extraordinaire ou une décision terminés. « avant_reprise » : ma part de l'écart qui existait déjà le jour de la reprise (C8)."
+          },
+          "reference": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000c4",
+            "description": "Avec « extraordinaire » : le budget, la décision ou la charge."
+          },
+          "centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 16000,
+            "description": "Positif : l'ACP le rend. Négatif : l'ACP le réclame. En centimes."
+          },
+          "calcul": {
+            "type": "string",
+            "example": "1 920,00 € appelés - 1 760,00 € de charges = 160,00 €",
+            "description": "Comment ce montant est obtenu."
           }
         }
       }

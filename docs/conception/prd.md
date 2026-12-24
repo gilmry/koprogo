@@ -746,13 +746,28 @@ lots.
 #### FR-032 : Valider et payer
 - **En tant que** syndic, **je veux** valider puis faire payer, **afin qu'**aucune
   dépense ne parte sans titre.
-- **Règles** : A1, A2, A5, A6, C1, C11, M3, M7, M17, T4 bis. **Loi** : 3.86 § 3, 3.89 § 5,
+- **Règles** : A1, A2, A5, A6, C1, C11, C13, C19, M3, M7, M17, T4 bis. **Loi** : 3.86 § 3, 3.89 § 5,
   1° à 3°. **Brief** : capacité 5.
 - **Critères** :
   - Bruno valide la facture. Le produit prépare le virement depuis le bon compte.
   - La charge cite son fondement : budget, décision ou acte conservatoire.
   - Bruno se fait rembourser des timbres : la dépense a sa pièce, et le conseil ou le
     commissaire la voit marquée « syndic ».
+  - Une charge compte dès sa validation : le roulement ou la réserve baisse, et l'ACP doit cette
+    somme. La payer éteint la dette, sans toucher un fonds. L'annuler défait les deux. (Décidé par
+    délégation du PO, à confirmer par un comptable) Exemple à part, avec une facture de 600,00 € :
+
+    | En € | Trésorerie | Dû par les lots | Roulement | Réserve | Dettes | Égalité |
+    |---|---|---|---|---|---|---|
+    | Avant la validation | 17 200,00 | 0,00 | 4 600,00 | 12 600,00 | 0,00 | 17 200,00 |
+    | Validée | 17 200,00 | 0,00 | 4 000,00 | 12 600,00 | 600,00 | 17 200,00 |
+    | Payée | 16 600,00 | 0,00 | 4 000,00 | 12 600,00 | 0,00 | 16 600,00 |
+    | Ou annulée, au lieu d'être payée | 17 200,00 | 0,00 | 4 600,00 | 12 600,00 | 0,00 | 17 200,00 |
+  - Une charge payée ne s'annule pas. Si le fournisseur rend l'argent, Bruno encode sa note de crédit.
+    (Décidé par délégation du PO, à confirmer par un comptable)
+  - Une charge est ordinaire ou extraordinaire selon son fondement. Personne ne le choisit. Des
+    travaux payés par un budget extraordinaire citent ce budget, pas la décision. (Décidé par
+    délégation du PO)
   - Une erreur se corrige par une annulation, puis une nouvelle charge. Anne annule
     seule le brouillon qu'elle a encodé. Bruno, lui, peut annuler tout brouillon.
   - Au paiement, le produit montre l'IBAN validé. S'il a changé, il refuse : on annule la
@@ -773,9 +788,13 @@ lots.
   - `@happy` : validation, virement préparé, paiement constaté ; dette de reprise payée, aucune
     charge créée.
   - `@negative` : dépense de réserve payée par le roulement ; charge sans fondement ; dette de
-    reprise déjà payée ; facture déjà inscrite comme dette de reprise, encodée comme charge.
-  - `@edge` : validation le dernier jour du mandat ; deux validations simultanées ; deux
-    paiements simultanés de la même dette de reprise, un seul passe.
+    reprise déjà payée ; facture déjà inscrite comme dette de reprise, encodée comme charge ;
+    annulation d'une charge payée.
+  - `@edge` : validation le dernier jour du mandat, acceptée ; deux validations simultanées, une seule
+    passe et la dette ne naît qu'une fois ; deux paiements simultanés de la même dette de reprise,
+    un seul passe ; charge de 600,00 € validée puis annulée, le roulement revient à 4 600,00 € et
+    les dettes à 0,00 € ; note de crédit de 50,00 € validée, le roulement monte de 50,00 € et les
+    dettes baissent de 50,00 €.
   - `@security` : Anne, sans décision d'assemblée, ne valide pas, n'annule ni une
     charge validée, ni le brouillon d'une autre personne ; sans syndic, rien ne
     se paie ; un IBAN de fournisseur changé demande une nouvelle validation ; « Ascenseurs
@@ -826,6 +845,9 @@ lots.
   - Un paiement partiel laisse un solde exact. Un trop-perçu devient un avoir.
   - Deux paiements de même lot, même date et même montant : le second est accepté et signalé.
   - Le solde se recalcule à la main : départ, plus payé, moins appelé.
+  - Un appel va à l'exercice de son budget, une charge à celui de sa date, un paiement à celui du jour
+    où il est fait. Un exercice clos ne reçoit plus rien : ce qui arrive après va sur le plus ancien
+    exercice ouvert. (Décidé par délégation du PO)
   - Un paiement éteint d'abord la dette la plus ancienne du lot et, dans un même appel, le
     roulement avant la réserve. La communication désigne le lot, elle ne change pas cet ordre.
     (Décidé par délégation du PO, à confirmer par un comptable)
@@ -878,18 +900,23 @@ lots.
 #### FR-035 : Rendre les comptes
 - **En tant que** commissaire aux comptes, **je veux** un état simplifié complet,
   **afin de** contrôler avant l'assemblée.
-- **Règles** : A1, A3, C1, C9, C16, C17, C19, C20, M9, M22. **Loi** : 3.89 § 5, 15°, 3.90
+- **Règles** : A1, A3, C1, C9, C13, C16, C17, C19, C20, M9, M22. **Loi** : 3.89 § 5, 15°, 3.90
   § 4, 3.91. **Brief** : capacité 5.
 - **Critères** :
   - L'état montre recettes et dépenses, trésorerie, mouvements en espèces et en compte,
     les deux fonds, créances et dettes de chacun.
   - Il s'exporte en entier, dans un format ouvert, pour changer d'outil. Chaque mouvement y
     garde son origine : lot, charge, appel, nature, fondement. (Décidé par délégation du PO)
-  - Trésorerie et sommes dues à l'ACP égalent les deux fonds et les dettes, à toute date.
+  - Trésorerie et sommes dues à l'ACP égalent les deux fonds et les dettes, à toute date. Les dettes
+    sont celles de la reprise et les charges validées, pas encore payées.
+  - L'état montre à part le roulement permanent et les frais extraordinaires pas encore terminés.
+    Tout le monde les lit comme les autres totaux. (Décidé par délégation du PO)
+  - Entre la fin d'un exercice et sa clôture, deux exercices sont ouverts. L'écran dit dans lequel on
+    est, et rappelle celui qui reste à clore. Les exercices se closent dans l'ordre.
   - Le commissaire dépose son rapport, l'assemblée approuve, l'exercice se ferme. Chacun se
-    voit rendre ou réclamer l'écart entre ses appels hors réserve et ses charges. Cet écart entre
-    dans son solde le jour de la clôture, pas avant. (Décidé par délégation du PO, à confirmer par
-    un comptable)
+    voit rendre ou réclamer l'écart entre ses appels ordinaires hors réserve et sa part des charges
+    ordinaires validées, prises sur le roulement, payées ou non. Cet écart entre dans son solde le
+    jour de la clôture, pas avant. (Décidé par délégation du PO, à confirmer par un comptable)
   - Exemple à part, avec l'année entière : 12 000,00 € appelés hors réserve et 600,00 € pour la
     réserve, 11 000,00 € de charges, tout est payé. La clôture rend 1 000,00 € aux lots, et le
     roulement revient à ses 3 000,00 €.
@@ -899,14 +926,47 @@ lots.
     | Avant la clôture | 16 600,00 | 0,00 | 4 000,00 | 12 600,00 | 16 600,00 |
     | Après la clôture | 16 600,00 | -1 000,00 | 3 000,00 | 12 600,00 | 15 600,00 |
     | Bruno rembourse à Nadia ses 164,38 (FR-043) | 16 435,62 | -835,62 | 3 000,00 | 12 600,00 | 15 600,00 |
+  - Une facture validée et impayée n'empêche pas de clore. Seul un brouillon bloque. Même année, avec
+    600,00 € encore dus au 31 décembre. (Décidé par délégation du PO, à confirmer par un comptable)
+
+    | En € | Trésorerie | Dû par les lots, avoirs déduits | Roulement | Réserve | Dettes | Égalité |
+    |---|---|---|---|---|---|---|
+    | Avant la validation de la facture | 17 200,00 | 0,00 | 4 600,00 | 12 600,00 | 0,00 | 17 200,00 |
+    | 31 décembre, validée, impayée | 17 200,00 | 0,00 | 4 000,00 | 12 600,00 | 600,00 | 17 200,00 |
+    | Clôture le 15 mars 2028 | 17 200,00 | -1 000,00 | 3 000,00 | 12 600,00 | 600,00 | 16 200,00 |
+    | Payée le 20 mars 2028 | 16 600,00 | -1 000,00 | 3 000,00 | 12 600,00 | 0,00 | 15 600,00 |
+
+    La clôture rend 1 000,00 €, jamais 1 600,00 €. Le paiement de mars va à l'exercice 2028.
+  - Les frais extraordinaires pris sur le roulement ont leur propre écart, par budget extraordinaire
+    ou par décision. À la clôture, Bruno cite ceux qui sont terminés. Les autres restent dans le
+    roulement, comme une avance. Un surplus revient à ceux qui ont été appelés, en proportion. Un
+    manque est demandé à qui porterait un appel ce jour-là. (Décidé par délégation du PO, à confirmer
+    par un comptable) Exemple : 10 000,00 € de toiture appelés, rien d'autre n'est montré.
+
+    | En € | Trésorerie | Dû par les lots | Roulement | Réserve | Dettes | Égalité |
+    |---|---|---|---|---|---|---|
+    | Travaux appelés | 15 000,00 | 10 000,00 | 13 000,00 | 12 000,00 | 0,00 | 25 000,00 |
+    | Appels payés | 25 000,00 | 0,00 | 13 000,00 | 12 000,00 | 0,00 | 25 000,00 |
+    | Facture validée | 25 000,00 | 0,00 | 3 000,00 | 12 000,00 | 10 000,00 | 25 000,00 |
+    | Facture payée, puis clôture | 15 000,00 | 0,00 | 3 000,00 | 12 000,00 | 0,00 | 15 000,00 |
+  - Une charge fondée sur un acte conservatoire ou un jugement a sa propre ligne. Son écart se fait
+    seul, à la clôture de son exercice. (Décidé par délégation du PO, à confirmer par un comptable)
   - Les rapports déposés se lisent avec les comptes de l'exercice : qui, quand, quel avis.
 - **Tests** :
   - `@happy` : exercice complet approuvé, 1 000,00 € rendus aux lots ; export dont chaque ligne
-    dit son origine.
+    dit son origine ; toiture terminée à 10 000,00 €, son écart est nul.
   - `@negative` : clôture avec une charge encore en brouillon : le refus dit de la valider ou de
-    l'annuler.
-  - `@edge` : écart nul ; écart réclamé ; facture arrivée après la clôture, portée sur l'exercice ouvert ; l'ACP
-    atteint vingt lots en cours d'exercice, il se termine en régime simplifié.
+    l'annuler ; clôture de 2028 avant celle de 2027 ; travaux terminés qui citent un budget ordinaire,
+    un budget d'une autre ACP ou des travaux déjà terminés.
+  - `@edge` : 12 000,00 € appelés et 12 000,00 € de charges, l'écart est nul et le roulement ne bouge
+    pas ; 12 500,00 € de charges, A2 doit 80,00 € ; facture de 600,00 € impayée à la clôture, payée
+    ensuite : la clôture rend 1 000,00 €, puis le paiement ne change ni un fonds, ni un solde ; la même
+    payée le 10 janvier, avant la clôture : même dernier état ; facture datée de décembre 2027, encodée
+    après la clôture : elle est sur 2028 ; toiture appelée en 2027 et facturée en 2028 : la clôture de
+    2027 n'en rend rien, celle de 2028 fait son écart ; toiture à 9 500,00 €, A2 reçoit 80,00 € ; à
+    10 500,00 €, A2 doit 80,00 € ; chaudière réparée sur acte conservatoire pour 500,00 € sans aucun
+    appel, A2 doit 80,00 € à la clôture ; l'ACP atteint vingt lots en cours d'exercice, il se termine
+    en régime simplifié et aucun autre ne s'ouvre.
   - `@security` : le conseil et le commissaire lisent toutes les pièces et n'écrivent que
     leur rapport ; le syndic n'en dépose pas.
 
@@ -1271,6 +1331,10 @@ met à jour ni ne se supprime en SQL.
   première clôture à qui avait le lot le jour de la reprise (C8).
 - Que faire de travaux appelés avant la reprise et pas encore facturés ? (section 3)
 - La réserve minimum : sa base et le repère quand cette base manque (C2).
+- Une charge compte dès sa validation, et l'exercice se clôt avec un impayé (C19).
+- Les frais extraordinaires ont leur propre écart, à la clôture où le syndic les dit terminés. Ceux
+  d'un acte conservatoire ou d'un jugement, à la clôture de leur exercice (C19).
+- Une charge payée ne s'annule pas, elle se corrige par une note de crédit (FR-032).
 - L'exercice : douze mois, début fixé par le ROI, ouverture sans acte (C20).
 - La TVA sur les factures : la 0.1.0 encode des montants TVA comprise.
 
