@@ -432,6 +432,36 @@ class Conception(unittest.TestCase):
         self.exemple("POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote")["pour"] += 1
         self.vu(self.exemples(), "vote : voix")
 
+    def partout(self, cle, change):
+        """Fausse, l'un après l'autre, chaque exemple qui porte ce champ."""
+        saine = self.api
+
+        def lus():
+            return [(ou, x) for ou, x in v.objets_des_exemples(self.api) if cle in x]
+
+        self.assertTrue(lus(), cle)
+        for rang in range(len(lus())):
+            self.api = copy.deepcopy(saine)
+            ou, x = lus()[rang]
+            change(x)
+            self.assertNotEqual(self.exemples(), [], f"{cle} faussé et non vu dans {ou}")
+        self.api = saine
+
+    def test_exemples_vote_faux_partout(self):
+        self.partout("base_calcul", lambda x: x.update(requis=x["requis"] + 1))
+
+    def test_exemples_budget_faux_partout(self):
+        self.partout("reserve_minimum_centimes", lambda x: x.update(total_centimes=1))
+
+    def test_exemples_appel_faux_partout(self):
+        self.partout("dont_reserve_centimes", lambda x: x.update(centimes=x["centimes"] + 1))
+
+    def test_exemples_comptes_faux_partout(self):
+        self.partout("compte_roulement_centimes", lambda x: x.update(dettes_centimes=7))
+
+    def test_exemples_parts_fausses_partout(self):
+        self.partout("parts", lambda x: x["parts"][0].update(centimes=7))
+
     def test_exemples_transfert(self):
         x = self.exemple("POST /acps/{acp}/ventes/{vente}/transfert")
         x["charges_sortant_centimes"] += 1

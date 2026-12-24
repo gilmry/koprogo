@@ -427,6 +427,22 @@ def modulo_97(texte):
     return int("".join(str(int(c, 36)) for c in texte)) % 97
 
 
+def objets_des_exemples(api):
+    """Chaque objet de chaque exemple, demandes et réponses, avec la route qui le montre."""
+
+    def parcourt(ou, x):
+        if isinstance(x, dict):
+            yield ou, x
+        for valeur in x.values() if isinstance(x, dict) else x if isinstance(x, list) else ():
+            yield from parcourt(ou, valeur)
+
+    for ou, op in operations(api):
+        contenus = [("demande", op.get("requestBody", {})), *op["responses"].items()]
+        for code, noeud in contenus:
+            for contenu in noeud.get("content", {}).values():
+                yield from parcourt(f"{court(ou)} [{code}]", contenu.get("example"))
+
+
 def verifier_exemples(api, modele):
     """Refait chaque calcul montré par les exemples, d'un point d'API à l'autre."""
     ecarts = []
@@ -437,20 +453,27 @@ def verifier_exemples(api, modele):
         noeud = op["requestBody"] if code == "demande" else op["responses"][code]
         return next(iter(noeud["content"].values()))["example"]
 
-    def egal(quoi, lu, attendu):
+    def egal(quoi, lu, attendu, ou=""):
         if lu != attendu:
-            ecarts.append(f"{quoi} : {lu} écrit, {attendu} attendu")
+            ecarts.append(f"{quoi} : {lu} écrit, {attendu} attendu{ou and f' dans {ou}'}")
+
+    def partout(champ):
+        # Un même calcul se montre sur plusieurs routes : toutes doivent être justes.
+        trouves = [(ou, x) for ou, x in objets_des_exemples(api) if champ in x]
+        if not trouves:
+            raise KeyError(champ)
+        return trouves
 
     def quotites():
         lots = exemple("POST /actes-de-base", "demande")["lots"]
         return {x["numero"]: x["quotites"] for x in lots}
 
-    def equilibre(quoi, x):
+    def equilibre(quoi, x, ou):
         # C19 : ce que l'ACP a et ce qu'on lui doit = ses deux fonds et ce qu'elle doit.
         avoir = sum(x[f"{c}_centimes"] for c in ("compte_roulement", "compte_reserve", "especes"))
         avoir += x.get("autres_creances_centimes", 0) - sum(s["centimes"] for s in x["soldes"])
         fonds = x["roulement_centimes"] + x["reserve_centimes"] + x["dettes_centimes"]
-        egal(f"{quoi} : égalité C19", avoir, fonds)
+        egal(f"{quoi} : égalité C19", avoir, fonds, ou)
 
     def charge():
         x, lots = exemple("POST /charges", "201"), quotites()
@@ -465,32 +488,38 @@ def verifier_exemples(api, modele):
         egal("charge : lots", sorted(parts), sorted(lots))
         for n, attendu in attendues.items():
             egal(f"charge : part de {n}", parts.get(n), attendu)
+        for ou, montre in partout("parts"):
+            egal("charge : lots", {p["lot"] for p in montre["parts"]} - set(lots), set(), ou)
+            for p in montre["parts"]:
+                egal(f"charge : part de {p['lot']}", p["centimes"], attendues.get(p["lot"]), ou)
 
     def budget():
-        x = exemple("POST /budgets", "201")
-        egal("budget : total", x["total_centimes"], sum(z["centimes"] for z in x["lignes"]))
-        egal("budget : réserve minimum", x["reserve_minimum_centimes"], x["total_centimes"] * 5 // 100)
+        for ou, x in partout("reserve_minimum_centimes"):
+            total = sum(z["centimes"] for z in x["lignes"])
+            egal("budget : total", x["total_centimes"], total, ou)
+            egal("budget : réserve minimum", x["reserve_minimum_centimes"], total * 5 // 100, ou)
 
     def mois(appel):
         debut, fin = (date.fromisoformat(appel[f"periode_{b}"]) for b in ("debut", "fin"))
         return (fin.year - debut.year) * 12 + fin.month - debut.month + 1
 
     def appel():
-        x, b, lots = exemple("GET /appels", "200")["elements"][0], exemple("POST /budgets", "201"), quotites()
-        part = mois(x) * lots[x["lot"]]
+        b, lots = exemple("POST /budgets", "201"), quotites()
         annee = 12 * sum(lots.values())
-        total = b["total_centimes"] + b["reserve_centimes"]
-        egal("appel : montant", x["centimes"], total * part // annee)
-        egal("appel : réserve", x["dont_reserve_centimes"], b["reserve_centimes"] * part // annee)
+        total, reserve = b["total_centimes"] + b["reserve_centimes"], b["reserve_centimes"]
+        for ou, x in partout("dont_reserve_centimes"):
+            part = mois(x) * lots[x["lot"]]
+            egal("appel : montant", x["centimes"], total * part // annee, ou)
+            egal("appel : réserve", x["dont_reserve_centimes"], reserve * part // annee, ou)
 
-    def reprise():
-        equilibre("reprise", exemple("POST /reprise", "demande"))
+    def fonds():
+        for ou, x in partout("compte_roulement_centimes"):
+            equilibre("comptes" if "tresorerie_centimes" in x else "reprise", x, ou)
 
     def comptes():
         x, depart = exemple("GET /exercices/{exercice}", "200"), exemple("POST /reprise", "demande")
         b, c = exemple("POST /budgets", "201"), exemple("POST /charges", "201")
         n = mois(exemple("GET /appels", "200")["elements"][0])
-        equilibre("comptes", x)
         caisses = ("compte_roulement_centimes", "compte_reserve_centimes", "especes_centimes")
         egal("comptes : trésorerie", x["tresorerie_centimes"], sum(x[k] for k in caisses))
         roulement = depart["roulement_centimes"] + b["total_centimes"] * n // 12 - c["centimes"]
@@ -499,11 +528,13 @@ def verifier_exemples(api, modele):
         egal("comptes : réserve", x["reserve_centimes"], reserve)
 
     def vote():
-        x = exemple("POST /assemblees/{assemblee}/points/{point}/vote", "201")
-        egal("vote : voix", x["pour"] + x["contre"], x["base_calcul"])
-        egal("vote : nature", x["majorite"], "deux_tiers")
-        egal("vote : majorité", x["requis"], -(-2 * x["base_calcul"] // 3))
-        egal("vote : résultat", x["resultat"], "adopte" if x["pour"] >= x["requis"] else "rejete")
+        for ou, x in partout("base_calcul"):
+            egal("vote : voix", x["pour"] + x["contre"], x["base_calcul"], ou)
+            # Une autre majorité dans un exemple demande d'écrire ici son calcul.
+            egal("vote : nature", x["majorite"], "deux_tiers", ou)
+            egal("vote : majorité", x["requis"], -(-2 * x["base_calcul"] // 3), ou)
+            issue = "adopte" if x["pour"] >= x["requis"] else "rejete"
+            egal("vote : résultat", x["resultat"], issue, ou)
 
     def vente():
         x = exemple("POST /ventes/{vente}/transfert", "201")
@@ -580,7 +611,7 @@ def verifier_exemples(api, modele):
         ("charge", charge),
         ("budget", budget),
         ("appel", appel),
-        ("reprise", reprise),
+        ("fonds", fonds),
         ("comptes", comptes),
         ("vote", vote),
         ("vente", vente),
