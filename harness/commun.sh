@@ -15,8 +15,10 @@ IMAGE_NODE="node:22.24.0-bookworm@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca0
 IMAGE_NAVIGATEUR="mcr.microsoft.com/playwright:v1.64.1-noble@sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f"
 IMAGE_SECRETS="ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
 
-# Un volume par arbre de travail : deux branches ne partagent pas leur cache.
-VOLUME="koprogo-harness-$(basename "$RACINE" | tr -c 'a-zA-Z0-9\n' '-')"
+# Un volume par arbre de travail. cargo juge la fraîcheur à la date des
+# fichiers : deux arbres dans un même volume se servent leurs binaires (#1140).
+# L'empreinte du chemin distingue deux arbres de même nom.
+VOLUME="koprogo-harness-$(basename "$RACINE" | tr -c 'a-zA-Z0-9\n' '-')-$(printf %s "$RACINE" | sha256sum | cut -c1-8)"
 
 rouge() {
   echo "🔴 $*" >&2
@@ -32,9 +34,21 @@ conteneur() { # options docker, image, commande
     -v "$VOLUME:/cache" "${MONTAGES[@]}" "$@"
 }
 
-# Un volume neuf appartient à root : on le rend à l'utilisateur courant.
+# Crée le volume s'il manque, étiqueté du chemin de l'arbre, et le rend à
+# l'utilisateur courant : un volume neuf appartient à root.
 preparer_volume() { # image, volume
-  docker run --rm --user 0 -v "$2:/v" --entrypoint chown "$1" "$(id -u):$(id -g)" /v
+  local proprietaire
+  if proprietaire="$(docker volume inspect -f '{{index .Labels "koprogo.arbre"}}' "$2" 2>/dev/null)"; then
+    if [ "$proprietaire" != "$RACINE" ]; then
+      rouge "le volume $2 appartient à « $proprietaire », pas à $RACINE : docker volume rm $2"
+    fi
+    return
+  fi
+  docker volume create --label "koprogo.arbre=$RACINE" "$2" >/dev/null
+  if ! docker run --rm --user 0 -v "$2:/v" --entrypoint chown "$1" "$(id -u):$(id -g)" /v; then
+    docker volume rm "$2" >/dev/null
+    rouge "le volume $2 n'a pas pu être préparé"
+  fi
 }
 
 rust() { # commande jouée dans backend/, sources en lecture seule

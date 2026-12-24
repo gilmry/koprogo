@@ -4,6 +4,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/commun.sh"
 cd "$RACINE"
 
 bash harness/ci.test.sh
+bash harness/commun.test.sh
 bash scripts/check-no-f64-money.sh
 bash scripts/check-no-f64-money.sh "$RACINE/backend/tests"
 bash scripts/check-openapi-coverage.test.sh
