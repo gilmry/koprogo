@@ -29,7 +29,7 @@ bash harness/ci.sh
 | Gate | Ce qu'il prouve |
 |---|---|
 | `secrets` | aucun secret dans les fichiers ; un secret planté est vu |
-| `conception` | contrat valide, exemples conformes, champs inconnus refusés, 80 points d'API au plus ; chaque règle suivie jusqu'à une exigence, quatre classes de tests et un point d'API ; chaque exigence et chaque point d'API a sa story ; chaque point d'API a sa ligne dans la matrice des rôles ; aucun lien interne cassé |
+| `conception` | contrat valide, exemples conformes, champs inconnus refusés, 80 points d'API au plus ; chaque règle suivie jusqu'à une exigence, quatre classes de tests et un point d'API ; chaque exigence et chaque point d'API a sa story ; chaque point d'API a sa ligne dans la matrice des rôles ; douze parcours se déroulent sur le contrat et la matrice, chacun n'envoyant que ce qu'il a reçu ; les calculs des exemples sont refaits ; aucun lien interne cassé |
 
 ## Règles de l'agent
 

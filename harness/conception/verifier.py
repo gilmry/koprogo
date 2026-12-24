@@ -1,4 +1,5 @@
-"""Contrôles des documents de conception : contrat d'API, traçabilité, stories, matrice, liens.
+"""Contrôles des documents de conception : contrat d'API, traçabilité, stories, matrice,
+parcours, calculs des exemples, liens.
 
 Chaque fonction rend la liste des écarts. Liste vide : rien à signaler.
 `test_verifier.py` plante un défaut par contrôle et exige qu'il soit vu.
@@ -8,6 +9,7 @@ import json
 import re
 import sys
 import unicodedata
+from datetime import date
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -99,7 +101,7 @@ def verifier_contrat(api):
 def verifier_tracabilite(modele, prd, api):
     """Règle du modèle -> exigence du PRD -> tests et point d'API."""
     ecarts = []
-    regles = set(re.findall(r"^- \*\*([TMABGCSK]\d+(?: bis)?)\.\*\*", modele, re.M))
+    regles = regles_du_modele(modele)
     blocs = {b[:6]: b for b in re.split(r"^#### ", prd, flags=re.M)[1:]}
     if not regles or not blocs:
         return ["aucune règle ou aucune exigence lue : le format a changé"]
@@ -212,6 +214,389 @@ def verifier_matrice(texte, api):
     return ecarts
 
 
+COLONNES = (
+    "copro", "conseil", "commissaire", "syndic", "comptable", "delegue", "admin", "depannage",
+)  # fmt: skip
+
+
+def deplie(api, schema):
+    """Suit les références et fond les morceaux d'un `allOf`."""
+    while "$ref" in schema:
+        nom = schema["$ref"].split("/")[-1]
+        schema = api["components"]["schemas"][nom]
+    if "allOf" in schema:
+        fondu = {k: x for k, x in schema.items() if k != "allOf"}
+        for morceau in map(lambda m: deplie(api, m), schema["allOf"]):
+            proprietes = {**morceau.get("properties", {}), **fondu.get("properties", {})}
+            requis = [*fondu.get("required", []), *morceau.get("required", [])]
+            fondu = {**morceau, **fondu, "properties": proprietes, "required": requis}
+        return fondu
+    return schema
+
+
+def a_le_champ(api, schema, chemin):
+    """`elements.piece` : les listes se traversent sans se dire."""
+    schema = deplie(api, schema)
+    choix = schema.get("oneOf") or schema.get("anyOf")
+    if choix:
+        return any(a_le_champ(api, s, chemin) for s in choix)
+    if not chemin:
+        return True
+    if schema.get("type") == "array":
+        return a_le_champ(api, schema["items"], chemin)
+    suite = schema.get("properties", {}).get(chemin[0])
+    return suite is not None and a_le_champ(api, suite, chemin[1:])
+
+
+def identifiants_exiges(api, schema, avant=()):
+    schema = deplie(api, schema)
+    if schema.get("type") == "array":
+        if schema.get("minItems") or not avant:
+            yield from identifiants_exiges(api, schema["items"], avant)
+        return
+    if schema.get("format") == "uuid":
+        yield ".".join(avant)
+    for nom in schema.get("required", []):
+        if nom in schema.get("properties", {}):
+            yield from identifiants_exiges(api, schema["properties"][nom], (*avant, nom))
+
+
+def lignes_de_matrice(texte):
+    """Route -> cases des rôles dans une ACP, ou texte de la colonne « Qui » ailleurs."""
+    for ligne in texte.splitlines():
+        cases = [c.strip() for c in ligne.strip().strip("|").split("|")]
+        route = len(cases) > 2 and re.fullmatch(r"`([A-Z]+ /\S*)`", cases[1])
+        if route:
+            dans_acp = len(cases) == 10
+            yield route[1], dict(zip(COLONNES, cases[2:])) if dans_acp else cases[2]
+
+
+def liste(valeur):
+    return [valeur] if isinstance(valeur, str) else list(valeur)
+
+
+def regles_du_modele(modele):
+    return set(re.findall(r"^- \*\*([TMABGCSK]\d+(?: bis)?)\.\*\*", modele, re.M))
+
+
+def flux_du_prd(prd):
+    """Le tableau « Documentation vivante » : numéro -> nom et exigences."""
+    trouves = re.findall(r"^\| (\d+)\. ([^|]+?) \| (FR-[^|]+?) \| \d+ \|$", prd, re.M)
+    for numero, nom, texte in trouves:
+        exigences = set()
+        for debut, fin in re.findall(r"(\d{3})(?: à (\d{3}))?", texte):
+            exigences |= {f"FR-{n:03}" for n in range(int(debut), int(fin or debut) + 1)}
+        yield int(numero), nom, exigences
+
+
+def verifier_parcours(doc, api, matrice, modele, prd):
+    """Chaque appel est permis, et n'envoie que ce que cette personne a reçu."""
+    ecarts, joues = [], set()
+    ops = {court(ou): op for ou, op in operations(api)}
+    droits = dict(lignes_de_matrice(matrice))
+    regles = regles_du_modele(modele) | set(re.findall(r"^#### (FR-\d{3})", prd, re.M))
+    par_numero = {p["numero"]: p for p in doc["parcours"]}
+    servies = {n: set() for n in par_numero}
+    savoirs, en_cours = {}, set()
+
+    def permis(ou, qui, etape, route):
+        """La case de la matrice, pour le titre annoncé ou pour l'administratrice."""
+        case = droits.get(route)
+        if case is None:
+            return [f"{ou} : absente de la matrice"]
+        if qui in doc["sans_compte"]:
+            return [] if "lien" in str(case) else [f"{ou} : {qui} n'a pas de compte"]
+        if isinstance(case, str):
+            if case == "l'administratrice" and qui != doc["administratrice"]:
+                return [f"{ou} : réservé à l'administratrice"]
+            return []
+        if "titre" in etape:
+            titre = doc["titres"].get(etape["titre"], {})
+            if titre.get("personne") != qui:
+                return [f"{ou} : {etape['titre']} n'est pas à {qui}"]
+            role = titre["role"]
+        elif qui != doc["administratrice"]:
+            return [f"{ou} : {qui} agit sans titre"]
+        else:
+            role = "depannage" if "depannage" in etape else "admin"
+        mot = case.get(role, "non")
+        if mot == "non":
+            return [f"{ou} : la matrice refuse ({role})"]
+        selon = [r.strip() for r in etape.get("selon", "").split(",") if r.strip()]
+        inconnues = [f"{ou} : règle {r} inconnue" for r in selon if r not in regles]
+        if mot in ("partiel", "confié", "décision") and not selon:
+            return [f"{ou} : la matrice demande une règle ({mot})"]
+        if mot in ("oui", "soi") and selon:
+            return [f"{ou} : règle citée pour rien ({mot})"]
+        return inconnues
+
+    def jouer(numero):
+        if numero in savoirs:
+            return savoirs[numero]
+        if numero in en_cours:
+            ecarts.append(f"parcours {numero} en boucle")
+            return {}
+        en_cours.add(numero)
+        parcours, sait = par_numero[numero], {}
+        for avant in parcours["apres"]:
+            if avant not in par_numero:
+                ecarts.append(f"parcours {numero} : parcours {avant} inconnu")
+                continue
+            for qui, noms in jouer(avant).items():
+                sait.setdefault(qui, set()).update(noms)
+
+        for rang, etape in enumerate(parcours["etapes"], 1):
+            qui = etape["qui"]
+            connus = sait.setdefault(qui, set())
+            ou = f"parcours {numero}, étape {rang}"
+            if "transmet" in etape:
+                ignores = [x for x in etape["transmet"] if x not in connus]
+                ecarts.extend(f"{ou} : {qui} ne connaît pas {x} (transmis)" for x in ignores)
+                sait.setdefault(etape["a"], set()).update(etape["transmet"])
+                continue
+            route = etape["appel"]
+            ou += f", {route}"
+            op = ops.get(route)
+            if op is None:
+                ecarts.append(f"{ou} : absente du contrat")
+                continue
+            joues.add(route)
+            servies[numero] |= set(op["x-exigences"])
+            ecarts.extend(permis(ou, qui, etape, route))
+
+            chemin = {"acp": "acp", **etape.get("chemin", {})}
+            utilises = []
+            for nom in re.findall(r"\{(\w+)\}", route):
+                if nom in chemin:
+                    utilises.append((chemin[nom], f"chemin {nom}"))
+                else:
+                    ecarts.append(f"{ou} : chemin {nom} non fourni")
+            if doc["titres"].get(etape.get("titre"), {}).get("personne") == qui:
+                utilises.append((etape["titre"], "Titre-Id"))
+            if "depannage" in etape:
+                utilises.append((etape["depannage"], "dépannage ouvert"))
+
+            corps = op.get("requestBody", {}).get("content", {})
+            demande = next((c["schema"] for c in corps.values()), None)
+            envoie = etape.get("envoie", {})
+            for champ, valeur in envoie.items():
+                if demande is None or not a_le_champ(api, demande, champ.split(".")):
+                    ecarts.append(f"{ou} : champ {champ} absent de la demande")
+                utilises += [(x, champ) for x in liste(valeur)]
+            if demande is not None:
+                manquants = set(identifiants_exiges(api, demande)) - set(envoie)
+                ecarts.extend(f"{ou} : {c} obligatoire non fourni" for c in sorted(manquants))
+            ecarts.extend(
+                f"{ou} : {qui} ne connaît pas {x} ({champ})" for x, champ in utilises if x not in connus
+            )
+
+            rendus = [
+                contenu["schema"]
+                for code, reponse in op["responses"].items()
+                if code.startswith("2")
+                for contenu in reponse.get("content", {}).values()
+            ]
+            for champ, valeur in etape.get("recoit", {}).items():
+                if not any(a_le_champ(api, s, champ.split(".")) for s in rendus):
+                    ecarts.append(f"{ou} : champ {champ} absent de la réponse")
+                    continue
+                connus.update(liste(valeur))
+            if route == "POST /depannages/{depannage}/fin":
+                connus.discard(chemin.get("depannage"))
+        en_cours.discard(numero)
+        savoirs[numero] = sait
+        return sait
+
+    for numero in par_numero:
+        jouer(numero)
+
+    attendus = list(flux_du_prd(prd))
+    if not attendus:
+        ecarts.append("aucun flux lu dans le PRD : le format a changé")
+    for numero, nom, exigences in attendus:
+        if par_numero.get(numero, {}).get("nom") != nom:
+            ecarts.append(f"flux {numero} du PRD absent : {nom}")
+            continue
+        manquantes = sorted(exigences - servies[numero])
+        ecarts += [f"parcours {numero} : {fr} jamais servie" for fr in manquantes]
+    ecarts += [f"{r} : aucun parcours ne la joue" for r in sorted(set(ops) - joues)]
+    return ecarts
+
+
+def modulo_97(texte):
+    return int("".join(str(int(c, 36)) for c in texte)) % 97
+
+
+def verifier_exemples(api, modele):
+    """Refait chaque calcul montré par les exemples, d'un point d'API à l'autre."""
+    ecarts = []
+    ops = {court(ou): op for ou, op in operations(api)}
+
+    def exemple(route, code):
+        op = ops[route.replace(" /", " /acps/{acp}/", 1).rstrip("/")]
+        noeud = op["requestBody"] if code == "demande" else op["responses"][code]
+        return next(iter(noeud["content"].values()))["example"]
+
+    def egal(quoi, lu, attendu):
+        if lu != attendu:
+            ecarts.append(f"{quoi} : {lu} écrit, {attendu} attendu")
+
+    def quotites():
+        lots = exemple("POST /actes-de-base", "demande")["lots"]
+        return {x["numero"]: x["quotites"] for x in lots}
+
+    def equilibre(quoi, x):
+        # C19 : ce que l'ACP a et ce qu'on lui doit = ses deux fonds et ce qu'elle doit.
+        avoir = sum(x[f"{c}_centimes"] for c in ("compte_roulement", "compte_reserve", "especes"))
+        avoir += x.get("autres_creances_centimes", 0) - sum(s["centimes"] for s in x["soldes"])
+        fonds = x["roulement_centimes"] + x["reserve_centimes"] + x["dettes_centimes"]
+        egal(f"{quoi} : égalité C19", avoir, fonds)
+
+    def charge():
+        x, lots = exemple("POST /charges", "201"), quotites()
+        parts = {p["lot"]: p["centimes"] for p in x["parts"]}
+        egal("charge : somme des parts", sum(parts.values()), x["centimes"])
+        # C4 : au centime. Le plus grand reste d'abord, puis l'ordre des lots.
+        total = sum(lots.values())
+        attendues = {n: x["centimes"] * q // total for n, q in lots.items()}
+        ordre = sorted(lots, key=lambda n: -(x["centimes"] * lots[n] % total))
+        for n in ordre[: x["centimes"] - sum(attendues.values())]:
+            attendues[n] += 1
+        egal("charge : lots", sorted(parts), sorted(lots))
+        for n, attendu in attendues.items():
+            egal(f"charge : part de {n}", parts.get(n), attendu)
+
+    def budget():
+        x = exemple("POST /budgets", "201")
+        egal("budget : total", x["total_centimes"], sum(z["centimes"] for z in x["lignes"]))
+        egal("budget : réserve minimum", x["reserve_minimum_centimes"], x["total_centimes"] * 5 // 100)
+
+    def mois(appel):
+        debut, fin = (date.fromisoformat(appel[f"periode_{b}"]) for b in ("debut", "fin"))
+        return (fin.year - debut.year) * 12 + fin.month - debut.month + 1
+
+    def appel():
+        x, b, lots = exemple("GET /appels", "200")["elements"][0], exemple("POST /budgets", "201"), quotites()
+        part = mois(x) * lots[x["lot"]]
+        annee = 12 * sum(lots.values())
+        total = b["total_centimes"] + b["reserve_centimes"]
+        egal("appel : montant", x["centimes"], total * part // annee)
+        egal("appel : réserve", x["dont_reserve_centimes"], b["reserve_centimes"] * part // annee)
+
+    def reprise():
+        equilibre("reprise", exemple("POST /reprise", "demande"))
+
+    def comptes():
+        x, depart = exemple("GET /exercices/{exercice}", "200"), exemple("POST /reprise", "demande")
+        b, c = exemple("POST /budgets", "201"), exemple("POST /charges", "201")
+        n = mois(exemple("GET /appels", "200")["elements"][0])
+        equilibre("comptes", x)
+        caisses = ("compte_roulement_centimes", "compte_reserve_centimes", "especes_centimes")
+        egal("comptes : trésorerie", x["tresorerie_centimes"], sum(x[k] for k in caisses))
+        roulement = depart["roulement_centimes"] + b["total_centimes"] * n // 12 - c["centimes"]
+        egal("comptes : roulement", x["roulement_centimes"], roulement)
+        reserve = depart["reserve_centimes"] + b["reserve_centimes"] * n // 12
+        egal("comptes : réserve", x["reserve_centimes"], reserve)
+
+    def vote():
+        x = exemple("POST /assemblees/{assemblee}/points/{point}/vote", "201")
+        egal("vote : voix", x["pour"] + x["contre"], x["base_calcul"])
+        egal("vote : nature", x["majorite"], "deux_tiers")
+        egal("vote : majorité", x["requis"], -(-2 * x["base_calcul"] // 3))
+        egal("vote : résultat", x["resultat"], "adopte" if x["pour"] >= x["requis"] else "rejete")
+
+    def vente():
+        x = exemple("POST /ventes/{vente}/transfert", "201")
+        depart, lots = exemple("POST /reprise", "demande"), quotites()
+        jouissance = date.fromisoformat(
+            exemple("POST /ventes/{vente}/transfert", "demande")["jouissance_le"]
+        )
+        nettoyage = next(
+            p["centimes"] for p in exemple("POST /charges", "201")["parts"] if p["lot"] == "A2"
+        )
+        assurance = exemple("POST /budgets", "201")["lignes"][0]["centimes"]
+        part = assurance * lots["A2"] // sum(lots.values())
+        jours = (jouissance - date(jouissance.year, 1, 1)).days
+        sortant = nettoyage + round(part * jours / 365)
+        egal("vente : part du sortant", x["charges_sortant_centimes"], sortant)
+        egal("vente : part de l'entrant", x["charges_entrant_centimes"], nettoyage + part - sortant)
+        roulement = depart["roulement_centimes"] * lots["A2"] // sum(lots.values())
+        egal("vente : roulement remboursé", x["roulement_rembourse_centimes"], roulement)
+        egal("vente : roulement appelé", x["roulement_appele_centimes"], roulement)
+
+    def ma_part():
+        x = exemple("GET /ma-part", "200")
+        appele, paye = (sum(z["centimes"] for z in x[k]) for k in ("appels", "paiements"))
+        egal("ma part : solde", x["solde_centimes"], x["depart_centimes"] - appele + paye)
+        lots = exemple("GET /lots", "200")["elements"]
+        lot = next(z["identifiant"] for z in lots if z["numero"] == x["lots"][0])
+        for quoi, route, code, champ in (
+            ("départ", "POST /reprise", "demande", "depart_centimes"),
+            ("solde du lot", "GET /exercices/{exercice}", "200", "solde_centimes"),
+        ):
+            soldes = {s["lot"]: s["centimes"] for s in exemple(route, code)["soldes"]}
+            egal(f"ma part : {quoi}", x[champ], soldes[lot])
+
+    def convocation():
+        x = exemple("POST /assemblees/{assemblee}/convocation", "201")
+        par_canal = [(z["canal"] == "courriel", z["personne"]) for z in x["destinataires"]]
+        courriels = sum(c for c, _ in par_canal)
+        egal("convocation : courriels", x["envoyees_par_courriel"], courriels)
+        egal("convocation : papier", x["a_recommander"], [p for c, p in par_canal if not c])
+
+    def droits():
+        connus = {op["operationId"] for op in ops.values()}
+        for d in exemple("GET /", "200")["droits"]:
+            if d not in connus:
+                ecarts.append(f"acp : droit {d} absent du contrat")
+
+    def refus():
+        regles = regles_du_modele(modele)
+        for route, op in ops.items():
+            for code, reponse in op["responses"].items():
+                x = reponse.get("content", {}).get("application/json", {}).get("example")
+                if not isinstance(x, dict):
+                    continue
+                # Le second facteur protège un compte : aucune règle du modèle n'en parle.
+                if code == "403" and op["operationId"] != "post_moi_second_facteur":
+                    if x.get("regle") not in regles:
+                        ecarts.append(f"{route} [403] : règle {x.get('regle')} inconnue")
+                if x.get("code") == "champ_invalide":
+                    corps = next(iter(op["requestBody"]["content"].values()))["schema"]
+                    if not a_le_champ(api, corps, x["champ"].split(".")):
+                        ecarts.append(f"{route} [{code}] : champ {x['champ']} absent de la demande")
+
+    def numeros():
+        texte = json.dumps(api, ensure_ascii=False)
+        for i in sorted(set(re.findall(r"\bBE\d{14}\b", texte))):
+            if modulo_97(i[4:] + i[:4]) != 1:
+                ecarts.append(f"IBAN {i} : clé fausse")
+        for c in sorted(set(re.findall(r"\+\+\+\d{3}/\d{4}/\d{5}\+\+\+", texte))):
+            chiffres = re.sub(r"\D", "", c)
+            if (int(chiffres[:10]) % 97 or 97) != int(chiffres[10:]):
+                ecarts.append(f"communication {c} : clé fausse")
+
+    for nom, calcul in (
+        ("charge", charge),
+        ("budget", budget),
+        ("appel", appel),
+        ("reprise", reprise),
+        ("comptes", comptes),
+        ("vote", vote),
+        ("vente", vente),
+        ("ma part", ma_part),
+        ("convocation", convocation),
+        ("droits", droits),
+        ("refus", refus),
+        ("numéros", numeros),
+    ):
+        try:
+            calcul()
+        except (KeyError, IndexError, TypeError, ValueError, StopIteration) as e:
+            ecarts.append(f"{nom} : illisible, {type(e).__name__} {e}")
+    return ecarts
+
+
 def ancre(titre):
     titre = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", titre).replace("`", "").replace("*", "")
     titre = unicodedata.normalize("NFC", titre.strip().lower())
@@ -253,10 +638,16 @@ def lire_stories(racine):
     return archi, "\n".join(f.read_text(encoding="utf-8") for f in epics)
 
 
+def lire_parcours(racine):
+    dossier = racine / "docs/conception"
+    parcours = json.loads((dossier / "parcours.json").read_text(encoding="utf-8"))
+    return parcours, (dossier / "matrice-des-roles.md").read_text(encoding="utf-8")
+
+
 def main(racine):
     api, modele, prd, md = lire(racine)
     archi, stories = lire_stories(racine)
-    matrice = (racine / "docs/conception/matrice-des-roles.md").read_text(encoding="utf-8")
+    parcours, matrice = lire_parcours(racine)
     openapi = verifier_openapi(api)
     rouge = False
     for nom, ecarts in (
@@ -266,6 +657,8 @@ def main(racine):
         ("tracabilite", [] if openapi else verifier_tracabilite(modele, prd, api)),
         ("stories", [] if openapi else verifier_stories(stories, prd, archi, api)),
         ("matrice", [] if openapi else verifier_matrice(matrice, api)),
+        ("parcours", [] if openapi else verifier_parcours(parcours, api, matrice, modele, prd)),
+        ("exemples", [] if openapi else verifier_exemples(api, modele)),
         ("liens", verifier_liens(racine, md)),
     ):
         print(f"{nom} : {'ROUGE' if ecarts else 'vert'}")

@@ -16,6 +16,7 @@ class Conception(unittest.TestCase):
     def setUpClass(cls):
         cls.api_, cls.modele, cls.prd, _ = v.lire(RACINE)
         cls.archi, cls.stories = v.lire_stories(RACINE)
+        cls.parcours_, cls.matrice_ = v.lire_parcours(RACINE)
 
     def setUp(self):
         self.api = copy.deepcopy(self.api_)
@@ -196,6 +197,297 @@ class Conception(unittest.TestCase):
         self.vu(ecarts, "lien cassé, a.md : c.md")
         self.vu(ecarts, "ancre inconnue, a.md : b.md#rien")
         self.assertEqual(len(ecarts), 2)
+
+    # --- parcours : un défaut planté par test, dans une copie du fichier
+
+    def parcours(self, abime=None):
+        doc = copy.deepcopy(self.parcours_)
+        if abime:
+            abime({p["numero"]: p["etapes"] for p in doc["parcours"]}, doc)
+        return v.verifier_parcours(doc, self.api, self.matrice_, self.modele, self.prd)
+
+    def etape(self, etapes, appel, qui=None):
+        return next(
+            e for e in etapes if e.get("appel", "").endswith(appel) and qui in (None, e["qui"])
+        )
+
+    def abime(self, numero, fin, par=None, /, **champs):
+        """Change ou retire (None) des champs de la première étape trouvée."""
+
+        def faire(etapes, _):
+            e = self.etape(etapes[numero], fin, par)
+            for champ, valeur in champs.items():
+                e.pop(champ, None)
+                if valeur is not None:
+                    e[champ] = valeur
+
+        return self.parcours(faire)
+
+    def test_parcours_sans_defaut(self):
+        self.assertEqual(self.parcours(), [])
+
+    def test_parcours_route_inventee(self):
+        self.vu(self.abime(2, "/propositions", appel="POST /acps/{acp}/idees"), "absente du contrat")
+
+    def test_parcours_identifiant_de_chemin_inconnu(self):
+        self.vu(
+            self.abime(2, "/convocation", chemin={"assemblee": "ag_seconde"}),
+            "bruno ne connaît pas ag_seconde (chemin assemblee)",
+        )
+
+    def test_parcours_chemin_incomplet(self):
+        self.vu(self.abime(2, "/convocation", chemin=None), "chemin assemblee non fourni")
+
+    def test_parcours_identifiant_rendu_a_une_autre_personne(self):
+        # La procuration a été déposée par Bruno : Nadia n'en a pas reçu l'identifiant.
+        self.vu(
+            self.abime(2, "/accord-courriel", envoie={"piece": "procuration"}),
+            "nadia ne connaît pas procuration (piece)",
+        )
+
+    def test_parcours_identifiant_rendu_trop_tard(self):
+        def faire(etapes, _):
+            e = self.etape(etapes[2], "/accord-courriel")
+            etapes[2].remove(e)
+            etapes[2].insert(0, e)
+
+        self.vu(self.parcours(faire), "nadia ne connaît pas accord (piece)")
+
+    def test_parcours_savoir_d_un_autre_parcours(self):
+        def faire(_, doc):
+            next(p for p in doc["parcours"] if p["numero"] == 4)["apres"] = [2]
+
+        self.vu(self.parcours(faire), "ne connaît pas budget_2027")
+
+    def test_parcours_champ_de_demande_absent_du_contrat(self):
+        self.vu(
+            self.abime(2, "/accord-courriel", envoie={"piece": "accord", "papier": "accord"}),
+            "champ papier absent de la demande",
+        )
+
+    def test_parcours_identifiant_obligatoire_oublie(self):
+        self.vu(self.abime(2, "/accord-courriel", envoie=None), "piece obligatoire non fourni")
+
+    def test_parcours_champ_absent_de_la_reponse(self):
+        self.vu(
+            self.abime(2, "/propositions", recoit={"numero": "proposition"}),
+            "champ numero absent de la réponse",
+        )
+
+    def test_parcours_contrat_qui_ne_rend_plus(self):
+        del self.api["components"]["schemas"]["PageAssemblee"]["properties"]["propositions"]
+        self.vu(self.parcours(), "champ propositions.identifiant absent de la réponse")
+
+    def test_parcours_refuse_par_la_matrice(self):
+        self.vu(
+            self.abime(2, "/convocation", titre="t_bruno_copro"),
+            "la matrice demande une règle (partiel)",
+        )
+        self.vu(self.abime(2, "/budgets", titre="t_bruno_copro"), "la matrice refuse (copro)")
+
+    def test_parcours_matrice_durcie(self):
+        avant = self.matrice_
+        ligne = next(x for x in avant.splitlines() if "`POST /acps/{acp}/jugements`" in x)
+        cases = ligne.split("|")
+        cases[9] = " non "
+        self.matrice_ = avant.replace(ligne, "|".join(cases))
+        self.vu(self.parcours(), "la matrice refuse (admin)")
+
+    def test_parcours_raison_absente(self):
+        self.vu(self.abime(6, "/ouverture", selon=None), "la matrice demande une règle (partiel)")
+
+    def test_parcours_raison_inconnue(self):
+        self.vu(self.abime(6, "/ouverture", selon="M99"), "règle M99 inconnue")
+
+    def test_parcours_raison_inutile(self):
+        self.vu(self.abime(2, "/convocation", selon="M7"), "règle citée pour rien")
+
+    def test_parcours_titre_jamais_rendu(self):
+        def faire(etapes, _):
+            etapes[1].remove(self.etape(etapes[1], "GET /moi", "nadia"))
+
+        self.vu(self.parcours(faire), "nadia ne connaît pas t_nadia (Titre-Id)")
+
+    def test_parcours_titre_d_une_autre_personne(self):
+        self.vu(self.abime(2, "/propositions", titre="t_bruno"), "t_bruno n'est pas à nadia")
+
+    def test_parcours_sans_titre(self):
+        self.vu(self.abime(2, "/propositions", titre=None), "nadia agit sans titre")
+
+    def test_parcours_depannage_non_ouvert(self):
+        def faire(etapes, _):
+            etapes[12].remove(self.etape(etapes[12], "POST /depannages"))
+
+        self.vu(self.parcours(faire), "sofia ne connaît pas depannage")
+
+    def test_parcours_registre_reserve(self):
+        self.vu(self.abime(12, "GET /personnes", qui="nadia"), "réservé à l'administratrice")
+
+    def test_parcours_sans_compte(self):
+        self.vu(self.abime(8, "GET /moi/donnees", qui="notaire"), "notaire n'a pas de compte")
+
+    def test_parcours_transmettre_ce_qu_on_ignore(self):
+        def faire(etapes, _):
+            next(e for e in etapes[7] if "transmet" in e)["transmet"] = ["lettre"]
+
+        self.vu(self.parcours(faire), "claire ne connaît pas lettre")
+
+    def test_parcours_du_prd_absent(self):
+        def faire(_, doc):
+            doc["parcours"] = [p for p in doc["parcours"] if p["numero"] != 3]
+
+        self.vu(self.parcours(faire), "flux 3 du PRD absent")
+
+    def test_parcours_exigence_non_jouee(self):
+        def faire(etapes, _):
+            sert = {
+                v.court(ou): "FR-043" in op["x-exigences"] for ou, op in v.operations(self.api)
+            }
+            etapes[7][:] = [e for e in etapes[7] if not sert.get(e.get("appel"))]
+
+        self.vu(self.parcours(faire), "parcours 7 : FR-043 jamais servie")
+
+    def test_parcours_point_d_api_jamais_joue(self):
+        def faire(etapes, _):
+            etapes[2].remove(self.etape(etapes[2], "/preuve"))
+
+        self.vu(self.parcours(faire), "GET /acps/{acp}/preuve : aucun parcours")
+
+    def test_parcours_en_boucle(self):
+        def faire(_, doc):
+            next(p for p in doc["parcours"] if p["numero"] == 1)["apres"] = [2]
+
+        self.vu(self.parcours(faire), "en boucle")
+
+    def test_parcours_precedent_inconnu(self):
+        def faire(_, doc):
+            next(p for p in doc["parcours"] if p["numero"] == 2)["apres"] = [1, 99]
+
+        self.vu(self.parcours(faire), "parcours 99 inconnu")
+
+    # --- exemples : un nombre faux dans une copie du contrat
+
+    def exemple(self, route, code="201"):
+        verbe, chemin = route.split()
+        op = self.api["paths"]["/api/v1" + chemin][verbe.lower()]
+        ou = op["requestBody"] if code == "demande" else op["responses"][code]
+        return next(iter(ou["content"].values()))["example"]
+
+    def exemples(self):
+        return v.verifier_exemples(self.api, self.modele)
+
+    def test_exemples_sans_defaut(self):
+        self.assertEqual(self.exemples(), [])
+
+    def test_exemples_part_fausse(self):
+        self.exemple("POST /acps/{acp}/charges")["parts"][0]["centimes"] += 1
+        self.vu(self.exemples(), "charge : somme des parts")
+
+    def test_exemples_centime_au_mauvais_lot(self):
+        parts = self.exemple("POST /acps/{acp}/charges")["parts"]
+        parts[0]["centimes"] -= 1
+        parts[4]["centimes"] += 1  # la somme reste juste, l'attribution non
+        self.vu(self.exemples(), "charge : part de A1")
+
+    def test_exemples_budget_faux(self):
+        self.exemple("POST /acps/{acp}/budgets")["lignes"][0]["centimes"] += 100
+        self.vu(self.exemples(), "budget : total")
+
+    def test_exemples_reserve_minimum(self):
+        self.exemple("POST /acps/{acp}/budgets")["reserve_minimum_centimes"] -= 1
+        self.vu(self.exemples(), "budget : réserve minimum")
+
+    def test_exemples_appel_faux(self):
+        self.exemple("GET /acps/{acp}/appels", "200")["elements"][0]["centimes"] += 1
+        self.vu(self.exemples(), "appel : montant")
+
+    def test_exemples_part_de_reserve_fausse(self):
+        self.exemple("GET /acps/{acp}/appels", "200")["elements"][0]["dont_reserve_centimes"] += 1
+        self.vu(self.exemples(), "appel : réserve")
+
+    def test_exemples_reprise_desequilibree(self):
+        self.exemple("POST /acps/{acp}/reprise", "demande")["compte_reserve_centimes"] += 1
+        self.vu(self.exemples(), "reprise : égalité C19")
+
+    def test_exemples_comptes_desequilibres(self):
+        self.exemple("GET /acps/{acp}/exercices/{exercice}", "200")["dettes_centimes"] += 1
+        self.vu(self.exemples(), "comptes : égalité C19")
+
+    def test_exemples_tresorerie(self):
+        self.exemple("GET /acps/{acp}/exercices/{exercice}", "200")["tresorerie_centimes"] += 1
+        self.vu(self.exemples(), "comptes : trésorerie")
+
+    def test_exemples_fonds_decales_ensemble(self):
+        # Les deux côtés de l'égalité bougent : seul le calcul du fonds le voit.
+        x = self.exemple("GET /acps/{acp}/exercices/{exercice}", "200")
+        x["roulement_centimes"] += 5
+        x["dettes_centimes"] -= 5
+        self.vu(self.exemples(), "comptes : roulement")
+
+    def test_exemples_vote(self):
+        self.exemple("POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote")["requis"] -= 1
+        self.vu(self.exemples(), "vote : majorité")
+
+    def test_exemples_voix(self):
+        self.exemple("POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote")["pour"] += 1
+        self.vu(self.exemples(), "vote : voix")
+
+    def test_exemples_transfert(self):
+        x = self.exemple("POST /acps/{acp}/ventes/{vente}/transfert")
+        x["charges_sortant_centimes"] += 1
+        x["charges_entrant_centimes"] -= 1  # somme juste, jours faux
+        self.vu(self.exemples(), "vente : part du sortant")
+
+    def test_exemples_roulement_rembourse(self):
+        self.exemple("POST /acps/{acp}/ventes/{vente}/transfert")["roulement_rembourse_centimes"] += 1
+        self.vu(self.exemples(), "vente : roulement remboursé")
+
+    def test_exemples_solde(self):
+        self.exemple("GET /acps/{acp}/ma-part", "200")["solde_centimes"] += 1
+        self.vu(self.exemples(), "ma part : solde")
+
+    def test_exemples_iban(self):
+        self.exemple("POST /acps/{acp}/charges")["iban"] = "BE68539007547035"
+        self.vu(self.exemples(), "IBAN BE68539007547035")
+
+    def test_exemples_communication(self):
+        x = self.exemple("GET /acps/{acp}/appels", "200")["elements"][0]
+        x["communication"] = "+++000/0000/01918+++"
+        self.vu(self.exemples(), "communication +++000/0000/01918+++")
+
+    def test_exemples_refus_sans_regle(self):
+        self.exemple("POST /acps/{acp}/budgets", "403")["regle"] = "M99"
+        self.vu(self.exemples(), "règle M99 inconnue")
+
+    def test_exemples_champ_refuse_inconnu(self):
+        refus = next(
+            r["content"]["application/json"]["example"]
+            for _, op in v.operations(self.api)
+            for r in op["responses"].values()
+            if r.get("content", {}).get("application/json", {}).get("example", {}) != {}
+            and isinstance(r["content"]["application/json"]["example"], dict)
+            and r["content"]["application/json"]["example"].get("code") == "champ_invalide"
+        )
+        refus["champ"] = "nulle.part"
+        self.vu(self.exemples(), "champ nulle.part")
+
+    def test_exemples_droit_inconnu(self):
+        self.exemple("GET /acps/{acp}", "200")["droits"].append("tout_faire")
+        self.vu(self.exemples(), "droit tout_faire")
+
+    def test_exemples_convocation(self):
+        x = self.exemple("POST /acps/{acp}/assemblees/{assemblee}/convocation")
+        x["envoyees_par_courriel"] += 1
+        self.vu(self.exemples(), "convocation : courriels")
+
+    def test_exemples_convocation_papier(self):
+        self.exemple("POST /acps/{acp}/assemblees/{assemblee}/convocation")["a_recommander"] = []
+        self.vu(self.exemples(), "convocation : papier")
+
+    def test_exemples_disparu(self):
+        x = self.exemple("POST /acps/{acp}/budgets")
+        x.pop("lignes")
+        self.vu(self.exemples(), "budget : illisible")
 
 
 if __name__ == "__main__":
