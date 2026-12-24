@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Vérifie chaque commit poussé que le distant n'a pas déjà (#1039).
+#
+# git donne une ligne par référence : <réf locale> <sha> <réf distante> <sha>.
+# Une suppression, ou un commit déjà présent sur le distant, n'est pas rejoué.
+set -euo pipefail
+
+distant="$1"
+while read -r _ sha _ _; do
+  if [[ "$sha" =~ ^0+$ ]]; then
+    continue
+  fi
+  if [ -z "$(git rev-list --max-count=1 "$sha" --not "--remotes=$distant")" ]; then
+    echo "🟢 ${sha:0:9} est déjà sur $distant : rien à vérifier."
+    continue
+  fi
+  if ! bash "$(git rev-parse --show-toplevel)/harness/verifier-commit.sh" "$sha" </dev/null; then
+    echo "❌ ${sha:0:9} n'est pas poussé." >&2
+    exit 1
+  fi
+done

@@ -8,6 +8,7 @@ SOURCES="$(cd "$ICI/../.." && pwd)"
 unset "${!GIT_@}"
 BAC=$(mktemp -d)
 trap 'rm -rf "$BAC"' EXIT
+export BAC
 export GIT_CONFIG_GLOBAL="$BAC/gitconfig"
 git config --global user.name Temoin
 git config --global user.email temoin@example.invalid
@@ -31,6 +32,17 @@ depot() { # nom : un dépôt muni des hooks de cette branche
   mkdir -p "$D/harness/hooks" "$D/scripts" "$D/frontend" "$D/backend/src"
   cp "$ICI"/pre-* "$D/harness/hooks/"
   cp "$SOURCES/scripts/install-hooks.sh" "$D/scripts/"
+  cp "$SOURCES/harness/verifier-commit.sh" "$D/harness/"
+  # Rouge si l'arbre qui le porte contient `defaut` ; relève les chevauchements.
+  cat >"$D/harness/ci.sh" <<'FAUX'
+#!/usr/bin/env bash
+racine="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir "$BAC/en-cours" || { echo chevauchement >>"$BAC/joues"; exit 1; }
+echo "$(git -C "$racine" rev-parse HEAD)" >>"$BAC/joues"
+sleep "${DUREE:-0}"
+rmdir "$BAC/en-cours"
+[ ! -e "$racine/defaut" ]
+FAUX
   # Remplace les tabulations, refuse un fichier marqué « ILLISIBLE ».
   cat >"$D/harness/hooks/formater.sh" <<'FAUX'
 #!/usr/bin/env bash
@@ -96,5 +108,69 @@ rm backend/src/c.rs
 git rm -q backend/src/a.rs
 commiter suppression
 verifier "@edge une suppression seule passe" test "$(commis)" = 'backend/src/a.rs '
+
+# ── pre-push (#1039) ────────────────────────────────────────────────────────
+pousser() { git push -q origin "$@" >"$BAC/sortie" 2>&1; }
+distant() { git -C "$BAC/distant.git" rev-parse --verify --quiet "$1"; }
+joues() { grep -c . "$BAC/joues"; }
+neuf() { # nom : un commit de plus sur la branche courante
+  echo "$1" >"$1"
+  git add "$1"
+  git commit -qm "$1"
+}
+
+depot push
+git init -q --bare "$BAC/distant.git"
+git remote add origin "$BAC/distant.git"
+: >"$BAC/joues"
+pousser main
+verifier "@happy push depuis l'arbre principal : le commit poussé est joué" \
+  test "$(distant main) $(cat "$BAC/joues")" = "$(git rev-parse HEAD) $(git rev-parse HEAD)"
+pousser main:copie
+verifier "@edge commit déjà sur le distant : rien n'est rejoué" \
+  test "$(joues) $(distant copie)" = "1 $(git rev-parse HEAD)"
+
+git worktree add -q -b fautive "$BAC/voisin"
+(cd "$BAC/voisin" && neuf defaut)
+(cd "$BAC/voisin" && pousser fautive)
+verifier "@negative défaut dans le seul worktree : push refusé" \
+  test -z "$(distant fautive)"
+
+git switch -qc saine
+neuf sain
+touch defaut
+pousser saine
+verifier "@happy défaut non commité dans l'arbre : le commit sain passe" \
+  test "$(distant saine)" = "$(git rev-parse saine)"
+rm defaut
+
+(cd "$BAC/voisin" && git switch -qc gauche main && neuf gauche)
+git switch -qc droite main
+neuf droite
+: >"$BAC/joues"
+export DUREE=1
+(cd "$BAC/voisin" && git push -q origin gauche >"$BAC/sortie-gauche" 2>&1) &
+pousser droite
+wait
+unset DUREE
+verifier "@edge deux worktrees poussent ensemble : l'un après l'autre" \
+  test "$(distant gauche) $(distant droite)" = "$(git rev-parse gauche droite | tr '\n' ' ' | sed 's/ $//')"
+verifier "@edge deux worktrees : aucun chevauchement" \
+  test "$(joues) $(grep -c chevauchement "$BAC/joues")" = "2 0"
+
+pousser --delete copie
+verifier "@edge une suppression ne vérifie rien" test "$(joues) $(distant copie)" = "2 "
+
+git rm -q --cached harness/ci.sh
+git commit -qm ancienne
+pousser droite
+verifier "@negative branche sans harness/ci.sh : refus clair" \
+  grep -q "n'a pas harness/ci.sh" "$BAC/sortie"
+
+if grep -rq -- '--no-verify' "$ICI"/pre-* "$SOURCES/scripts/install-hooks.sh"; then
+  ko "@security un hook conseille de se faire contourner"
+else
+  ok "@security aucun hook ne conseille --no-verify"
+fi
 
 [ "$echecs" = 0 ]
