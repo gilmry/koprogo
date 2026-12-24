@@ -40,11 +40,11 @@ kit-origine: —
 
 ## Position courante
 
-- **Phase / étape** : A, conception. Étape 4, epics et stories, à reprendre après la
-  validation FAIL.
-- **Prochaine action attendue** : le Scrum Master aligne les stories (14 écarts vus par le gate),
-  puis le Validateur rejoue la validation croisée. Aucun code avant un PASS.
-- **Déjà repris** : modèle, PRD, contrat, matrice, architecture, ADR et sécurité.
+- **Phase / étape** : A, conception. Étape 4, epics et stories, reprises après la validation
+  FAIL.
+- **Prochaine action attendue** : le Validateur rejoue la validation croisée. Aucun code avant un
+  PASS et l'accord du PO.
+- **Déjà repris** : modèle, PRD, contrat, matrice, architecture, ADR, sécurité et stories.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -64,7 +64,7 @@ kit-origine: —
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Cinq lectures à relire par le PO |
-| [Epics et stories](docs/conception/stories/README.md) | 61 stories proposées, à reprendre par le Scrum Master, puis à valider |
+| [Epics et stories](docs/conception/stories/README.md) | 70 stories, reprises le 2026-12-24, à revalider |
 | [Validation croisée](docs/conception/validation.md) | FAIL le 2026-12-24. Les quatorze décisions sont prises, à rejouer |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne le 2026-12-24 (PR #1177) |
@@ -157,3 +157,5 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
   la suite.
 - 2026-12-24 : modèle, PRD, contrat, matrice, architecture, ADR et sécurité repris. Il reste les
   stories, puis la revalidation.
+- 2026-12-24 : stories reprises, 61 devenues 70 par découpe. Il reste la revalidation, puis
+  l'accord du PO.

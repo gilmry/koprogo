@@ -138,6 +138,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     vote pas deux fois ; seule la personne qui tient la séance relit les bulletins, ni Nadia, ni Sofia en dépannage.
     Défauts à remettre : citer dans un vote une personne d'une autre ACP et lire son nom en retour ; rendre les
     bulletins en dépannage.
+- **Note** : deux tiers exactement suffisent, à confirmer par un juriste.
 
 ### 4.8 : Compter les votes particuliers
 - **En tant que** petit copropriétaire, **je veux** que la loi me protège du plus gros, **afin que** ma voix compte.

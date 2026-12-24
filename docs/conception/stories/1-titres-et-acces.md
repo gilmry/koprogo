@@ -9,7 +9,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   sous lequel j'agis.
 - **Exigences** : FR-003, SEC-004, SEC-005, SEC-006, SEC-016
 - **Points d'API** : `POST /session`, `DELETE /session`, `GET /moi`
-- **Après** : 0.2, 0.6, 0.7
+- **Après** : 0.2, 0.6
 - **Couches** : toutes · **Taille** : M
 - **Critère** : Étant donné Sofia, créée par la commande du serveur, quand elle se connecte, alors elle voit
   qu'elle administre et qu'elle n'a aucun titre.
@@ -50,7 +50,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   toutes ses ACP avec un compte.
 - **Exigences** : FR-002, FR-003, SEC-006, SEC-014, SEC-018, SEC-020
 - **Points d'API** : `POST /personnes`, `GET /personnes`, `POST /activation`
-- **Après** : 1.2
+- **Après** : 1.2, 0.7
 - **Couches** : toutes · **Taille** : M
 - **Critère** : Quand Sofia inscrit Claire, alors Claire reçoit un lien à usage unique, valable sept jours, et
   choisit un mot de passe de quinze caractères au moins.
@@ -89,7 +89,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 ### 1.5 : Inscrire une ACP
 - **En tant qu'**administratrice, **je veux** inscrire une ACP sur pièce, **afin qu'**elle existe avant toute
   autre donnée.
-- **Exigences** : FR-001, SEC-012, SEC-018
+- **Exigences** : FR-001, SEC-012
 - **Points d'API** : `POST /acps`, `GET /acps`
 - **Après** : 1.2, 0.5
 - **Couches** : toutes · **Taille** : M
