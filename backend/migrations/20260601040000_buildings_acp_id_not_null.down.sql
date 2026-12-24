@@ -6,15 +6,14 @@
 --      inverse — on copie depuis acps.organization_id).
 --   2. Backfill : building.organization_id = (SELECT organization_id FROM
 --      acps WHERE id = building.acp_id).
---   3. Restore l'index composite idx_buildings_org_created.
---   4. Restore la RLS policy buildings_isolation.
---   5. ALTER acp_id DROP NOT NULL (acp_id redevient NULLABLE pour permettre
+--   3. Restore les trois index qui portaient organization_id : DROP COLUMN les
+--      avait tous emportés.
+--   4. ALTER acp_id DROP NOT NULL (acp_id redevient NULLABLE pour permettre
 --      l'enchaînement avec le DOWN 030000 qui nullify acp_id).
 --
--- Note RLS : la policy d'origine fait `USING (organization_id = current_setting(...)::UUID)`
--- mais la table buildings a ALTER TABLE ENABLE ROW LEVEL SECURITY puis
--- ENABLE/DISABLE selon 20250103000002_disable_rls_policies.sql. On restaure
--- la policy à l'identique de la migration 20250103000000.
+-- La policy buildings_isolation n'est PAS recréée : 20250103000002 l'avait
+-- retirée avec toutes les autres. La rendre donnait un schéma qui n'a jamais
+-- existé (vu par harness/migrations.sh).
 
 ALTER TABLE buildings ADD COLUMN organization_id UUID NULL REFERENCES organizations(id) ON DELETE CASCADE;
 
@@ -24,22 +23,12 @@ SET organization_id = (
 )
 WHERE b.acp_id IS NOT NULL;
 
--- Restore index composite (création conditionnelle pour idempotence).
+-- Restore les index (création conditionnelle pour idempotence).
+CREATE INDEX IF NOT EXISTS idx_buildings_organization_id
+    ON buildings(organization_id);
+CREATE INDEX IF NOT EXISTS idx_buildings_org_name
+    ON buildings(organization_id, name);
 CREATE INDEX IF NOT EXISTS idx_buildings_org_created
     ON buildings(organization_id, created_at DESC);
-
--- Restore RLS policy buildings_isolation (cf. 20250103000000).
--- Note : ENABLE ROW LEVEL SECURITY a déjà été appelé ; on ne re-DISABLE pas.
-DO $$
-BEGIN
-    IF NOT EXISTS (
-        SELECT 1 FROM pg_policies
-        WHERE schemaname = 'public' AND tablename = 'buildings'
-          AND policyname = 'buildings_isolation'
-    ) THEN
-        EXECUTE 'CREATE POLICY buildings_isolation ON buildings
-                 USING (organization_id = current_setting(''app.current_organization_id'', true)::UUID)';
-    END IF;
-END $$;
 
 ALTER TABLE buildings ALTER COLUMN acp_id DROP NOT NULL;

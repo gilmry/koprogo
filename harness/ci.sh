@@ -21,7 +21,9 @@ jouer() {
 jouer harness/secrets.sh
 jouer harness/statique.sh
 jouer harness/format.sh
+jouer harness/sbom.sh
 jouer harness/gardes.sh
+jouer harness/migrations.sh
 jouer harness/audit.sh
 jouer harness/lint.sh
 jouer harness/unit.sh

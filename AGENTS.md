@@ -19,10 +19,12 @@ Sortie 0 : vert. Tout autre code : rouge, et la suite n'est pas jouée.
 
 | Gate | Commande | Ce qu'il prouve |
 |---|---|---|
-| `secrets` | `bash harness/secrets.sh` | aucun secret dans les fichiers ; un secret planté est bien vu |
+| `secrets` | `bash harness/secrets.sh` | aucun secret dans les fichiers ; un secret planté est vu, même là où des valeurs de démonstration sont tolérées |
 | `statique` | `bash harness/statique.sh` | pas d'argent en `f64`, routes au contrat, garde-fous et scripts éprouvés |
 | `format` | `bash harness/format.sh` | rustfmt et prettier |
+| `sbom` | `bash harness/sbom.sh [fichier]` | la nomenclature CycloneDX cite chaque paquet des deux verrous |
 | `gardes` | `bash harness/gardes.sh` | architecture hexagonale et tous les cliquets `garde_*.rs` |
+| `migrations` | `bash harness/migrations.sh` | chaque migration dotée d'un retour monte, descend et remonte sur le même schéma (base vide) |
 | `audit` | `bash harness/audit.sh` | aucune vulnérabilité connue hors risques acceptés et datés |
 | `lint` | `bash harness/lint.sh` | clippy sur toutes les cibles, harnais compris |
 | `unit` | `bash harness/unit.sh` | tests unitaires backend et frontend |
@@ -33,7 +35,7 @@ Sortie 0 : vert. Tout autre code : rouge, et la suite n'est pas jouée.
 | `bdd` | job `test-bdd` de `ci.yml` | hors `ci.sh` : exige PostgreSQL et plus de vingt minutes sur un runner |
 | `playwright` | `bash harness/playwright.sh`, job `playwright` de `ci.yml` | hors `ci.sh` : exige la pile complète et des données semées ; `make ci` joue les deux |
 | `iac` | `ci-infra.yml` | hors `ci.sh` : outils Terraform, Ansible et Helm, utile seulement si `infrastructure/` change |
-| **tous** | `bash harness/ci.sh` | les neuf premiers, dans cet ordre |
+| **tous** | `bash harness/ci.sh` | les onze premiers, dans cet ordre |
 
 Un vert de `ci.sh` ne dit rien des cinq gates « hors `ci.sh` » : ils se lisent
 dans le run GitHub du commit.
@@ -42,6 +44,25 @@ dans le run GitHub du commit.
 
 Écrire `harness/<nom>.sh`, l'appeler dans `ci.sh`, l'ajouter au tableau.
 `harness/ci.test.sh` rougit si l'un des trois manque.
+
+## Un secret est trouvé
+
+1. **Révoquer d'abord**, chez celui qui l'a émis. Le retirer du fichier ne sert à
+   rien : l'historique est public, et déjà copié.
+2. Prévenir le PO en privé, jamais dans une issue.
+3. Le remplacer par une variable, puis retirer la valeur.
+4. S'il doit rester dans l'historique, son empreinte va dans `.gitleaksignore`,
+   sous une ligne `# révoqué le AAAA-MM-JJ : quoi, remplacé par quoi`. Sans cette
+   ligne, `secrets` reste rouge.
+
+Une valeur de démonstration se tolère par sa valeur exacte dans `.gitleaks.toml`,
+jamais par son dossier.
+
+## Ajouter une migration
+
+Elle vient avec son `.down.sql`, qui rend exactement le schéma d'avant. La liste
+des anciennes sans retour (`backend/tests/migrations_sans_retour.txt`) ne fait que
+raccourcir.
 
 ## Déclarer un mutant
 

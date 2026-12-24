@@ -130,8 +130,10 @@ global:
 resources:
   preset: medium
 
+# Aucune valeur par défaut : un déploiement qui oublie ses secrets doit échouer,
+# pas démarrer avec un mot de passe lisible dans un dépôt public.
 secrets:
-  postgresPassword: koprogo123
-  jwtSecret: changeme-to-32-chars-minimum
-  s3AccessKey: koprogo
-  s3SecretKey: koprogo123
+  postgresPassword: ""
+  jwtSecret: ""
+  s3AccessKey: ""
+  s3SecretKey: ""

@@ -125,6 +125,15 @@ jobs:
       - name: Tous les gates bloquants
         run: bash harness/ci.sh
 
+      - name: Nomenclature des composants (CycloneDX)
+        run: bash harness/sbom.sh sbom.cdx.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sbom
+          path: sbom.cdx.json
+          if-no-files-found: error
+
   # Hors ci.sh : une compilation du backend par mutant (AGENTS.md, TST-15).
   mutants:
     name: Mutants déclarés

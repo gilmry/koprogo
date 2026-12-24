@@ -14,7 +14,7 @@
 //! gates d'intégration n'avaient pas retourné depuis la fusion. Ce test est
 //! l'instrument qui manquait.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::PathBuf;
 
@@ -82,20 +82,33 @@ fn security_deux_migrations_ne_partagent_jamais_une_version() {
     );
 }
 
-/// Combien de migrations n'ont pas de `.down.sql`, au 2026-09-16.
+/// Les migrations sans `.down.sql`, une par une.
 ///
-/// Mesuré, pas souhaité : 93 sur 138. La convention « une descendante par
-/// montante » ne vaut que pour les migrations récentes, et prétendre
-/// l'inverse aurait fait de ce fichier un test rouge dès sa naissance —
-/// c'est-à-dire un test qu'on apprend à ignorer.
-///
-/// Ce nombre ne doit que DESCENDRE. Il descend en écrivant une `.down.sql`
-/// manquante, jamais en relâchant le seuil.
-const SANS_DESCENDANTE_AU_2026_09_16: usize = 93;
+/// Un simple nombre laissait passer un échange : écrire le retour d'une
+/// ancienne donnait le droit d'en ajouter une sans retour. Une base en service
+/// n'a rien à faire des anciennes ; c'est la nouvelle qu'il faut savoir défaire.
+/// `harness/migrations.sh` joue ensuite les retours qui existent.
+const SANS_RETOUR: &str = include_str!("migrations_sans_retour.txt");
 
-#[test]
-fn edge_le_nombre_de_montantes_sans_descendante_ne_grandit_pas() {
-    let mut manquantes: Vec<String> = migrations_montantes()
+/// Ce qui cloche entre la liste et le dossier, en deux sens.
+fn ecarts(sans_retour: &BTreeSet<String>, liste: &str) -> Vec<String> {
+    let admises: BTreeSet<String> = liste
+        .lines()
+        .map(str::trim)
+        .filter(|ligne| !ligne.is_empty() && !ligne.starts_with('#'))
+        .map(str::to_string)
+        .collect();
+    let nouvelles = sans_retour
+        .difference(&admises)
+        .map(|nom| format!("{nom} : écrivez son `.down.sql`, n'allongez pas la liste"));
+    let perimees = admises
+        .difference(sans_retour)
+        .map(|nom| format!("{nom} : a son retour ou n'existe plus, retirez la ligne"));
+    nouvelles.chain(perimees).collect()
+}
+
+fn sans_retour() -> BTreeSet<String> {
+    migrations_montantes()
         .into_iter()
         .map(|(_, nom)| nom)
         .filter(|nom| {
@@ -103,20 +116,33 @@ fn edge_le_nombre_de_montantes_sans_descendante_ne_grandit_pas() {
                 .join(nom.replace(".sql", ".down.sql"))
                 .exists()
         })
-        .collect();
-    manquantes.sort();
+        .collect()
+}
 
-    assert!(
-        manquantes.len() <= SANS_DESCENDANTE_AU_2026_09_16,
-        "{} migrations sans `.down.sql`, contre {} au 2026-09-16.\n\n\
-         Une montante sans descendante ne se voit qu'au moment où l'on veut \
-         revenir en arrière, c'est-à-dire au pire moment. Écrivez la \
-         descendante de la migration que vous ajoutez ; ne relevez pas ce \
-         seuil.\n\n{}",
-        manquantes.len(),
-        SANS_DESCENDANTE_AU_2026_09_16,
-        manquantes.join("\n  ")
-    );
+#[test]
+fn happy_les_migrations_sans_retour_sont_celles_de_la_liste() {
+    let ecarts = ecarts(&sans_retour(), SANS_RETOUR);
+    assert!(ecarts.is_empty(), "\n  {}", ecarts.join("\n  "));
+}
+
+#[test]
+fn negative_une_nouvelle_migration_sans_retour_est_refusee() {
+    let mut avec_une_de_plus = sans_retour();
+    avec_une_de_plus.insert("29990101000000_sans_retour.sql".to_string());
+    // Même en compensant par le retour d'une ancienne : le nombre ne bouge pas.
+    let ancienne = avec_une_de_plus.pop_first().expect("une ancienne");
+
+    let ecarts = ecarts(&avec_une_de_plus, SANS_RETOUR);
+    assert_eq!(ecarts.len(), 2, "{ecarts:?}");
+    assert!(ecarts[0].starts_with("29990101000000_sans_retour.sql"));
+    assert!(ecarts[1].starts_with(&ancienne));
+}
+
+/// La dette relevée le 2026-12-24. Allonger la liste se voit ici aussi.
+#[test]
+fn edge_la_liste_ne_fait_que_raccourcir() {
+    let lignes = SANS_RETOUR.lines().filter(|l| !l.starts_with('#')).count();
+    assert!(lignes <= 93, "{lignes} lignes, contre 93 au 2026-12-24");
 }
 
 #[test]

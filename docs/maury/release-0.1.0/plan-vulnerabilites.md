@@ -19,7 +19,8 @@ porteur. Suppléant à nommer `[à compléter par le PO]`.
 |---|---|---|
 | Dépendances | `cargo audit`, `npm audit`, Dependabot | alertes actives, workflows arrêtés |
 | Code | CodeQL ; SAST à venir (RET-04) | arrêté avec la CI |
-| Secrets | gitleaks | hook local |
+| Secrets | gitleaks, un leurre par dossier toléré (`harness/secrets.sh`) | bloquant dans `ci.sh` (RET-02) |
+| Composants livrés | nomenclature CycloneDX (`harness/sbom.sh`), publiée par la CI | bloquant dans `ci.sh` (RET-02) ; image Docker à venir (EXP-13) |
 | Image | scan à ajouter | absent |
 | Signalement externe | signalement privé GitHub | à activer par le PO |
 
