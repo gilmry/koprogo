@@ -382,9 +382,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   par un comptable)
 - **C4.** Une charge est répartie selon les quotités ou la clé de l'acte de base.
   La somme des parts égale la charge, au centime. (Proposé)
-- **C5.** On réclame à chacun sa part, jamais le total. (Proposé) Pour un lot en indivision,
-  l'appel est au nom du mandataire (B3), à défaut du premier titulaire inscrit. Cela dit à qui
-  l'appel s'adresse, pas qui doit la somme : B4 ne change pas. (Décidé par délégation du PO, à
+- **C5.** On réclame à chacun sa part, jamais le total. (Proposé) Pour tout lot à plusieurs
+  titulaires, en indivision ou en usufruit par exemple, l'appel est au nom du mandataire (B3), à
+  défaut du premier titulaire inscrit. Cela dit à qui l'appel s'adresse, pas qui doit la somme : B4
+  ne change pas. (Décidé par délégation du PO, à
   confirmer par un juriste)
 - **C6.** Tout contrat entre l'ACP et le syndic ou ses proches exige l'accord
   préalable de l'assemblée. (Loi, 3.89 § 5, 13°)
@@ -423,6 +424,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **L'acheteur** part de zéro pour ce lot, au jour de l'acte. La part du roulement qu'on lui
     appelle s'en déduit aussitôt : c'est sa dette la plus ancienne pour ce lot. (Décidé par
     délégation du PO, à confirmer par un comptable)
+  - **Un appel ordinaire parti trop tard au nom du vendeur.** Envoyé le jour de l'acte ou après,
+    parce que la vente n'était pas encore confirmée, il passe à l'acheteur à la confirmation. Si le
+    vendeur l'avait payé, cela devient son avoir. (Décidé par délégation du PO, à confirmer par un
+    comptable) Pour des frais extraordinaires, voir C13.
 - **C9.** Sous vingt lots, la comptabilité simplifiée suffit. À partir de vingt, le
   plan comptable normalisé est obligatoire. (Loi, 3.89 § 5, 15°)
 - **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
@@ -515,7 +520,7 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     appelé. Il se tient par lot et par titulaire. (Décidé par délégation du PO, à confirmer par un
     comptable) Quand un lot a changé de mains, chacun de ses paiements et remboursements dit
     auquel des titulaires il appartient, même s'il date d'avant l'acte. L'acte n'en déplace
-    aucun. (Déduit de C8) Pour un lot en indivision, ils suivent la même règle de titulaire que
+    aucun. (Déduit de C8) Pour un lot à plusieurs titulaires, ils suivent la même règle de titulaire que
     l'appel (C5). (Décidé par délégation du PO, à confirmer par un juriste)
   - **L'écart de clôture.** À la clôture, chacun se voit rendre ou réclamer l'écart entre ses appels
     ordinaires hors réserve et sa part des charges ordinaires **validées** de l'exercice, prises
@@ -756,7 +761,7 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
 29. Le mandataire d'un lot change après la convocation. Le nouveau vote-t-il sans être convoqué
     lui-même ? (B3)
 30. Un appel au nom du seul mandataire, ou du premier titulaire inscrit, engage-t-il les autres
-    indivisaires ? (C5, B4)
+    titulaires, en indivision comme en usufruit ? (C5, B4)
 31. Un appel envoyé le jour même de l'acte est-il à l'acheteur ? Un acte conservatoire du syndic ou un
     jugement, entre le compromis et l'acte, suit-il la seule date de la demande de paiement ? (C13)
 32. L'exercice qui contient le cinquième anniversaire de la réception provisoire est-il bien le premier
