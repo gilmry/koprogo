@@ -57,11 +57,11 @@ oblige à décider pour chaque nouveau titre.
 - Un gate échoue si une table d'ACP n'a pas sa politique, ou si le compte de l'application a
   un privilège de trop.
 
-### 5. Une séance sans syndic (proposé, règle à ajouter au modèle)
+### 5. Une séance sans syndic
 
-La loi dit qui convoque sans syndic (M7). Rien ne dit qui tient alors la séance dans le produit.
-Proposition : **celui qui a convoqué** note la séance et dépose le PV signé, pour cette
-assemblée seulement. Sans cela, l'ACP ne peut pas nommer de syndic.
+Décidé par @gilmry le 2026-12-24, règle M21 du modèle : la personne qui a convoqué tient la séance,
+pour cette assemblée seulement. Le service d'accès le lit sur la convocation validée. Ce n'est ni un
+nouveau titre, ni une délégation : rien n'est à inscrire, rien n'est à clore.
 
 ## Alternatives écartées
 
@@ -70,6 +70,8 @@ assemblée seulement. Sans cela, l'ACP ne peut pas nommer de syndic.
 - **Un schéma ou une base par ACP.** Cent migrations à chaque release, et une personne inscrite
   une seule fois n'y a plus de place.
 - **Mettre les titres dans le jeton de session.** Un titre clos resterait actif.
+- **Confier la séance sans syndic à l'administratrice.** Elle entrerait dans la vie de l'ACP, alors
+  qu'elle ne voit que ce qu'elle inscrit.
 
 ## Conséquences
 

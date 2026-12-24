@@ -228,18 +228,24 @@ quarts et au plafonnement des voix.
 #### FR-008 : Vivre avec un mandat échu, ou sans syndic
 - **En tant que** copropriétaire, **je veux** que l'ACP continue sans syndic valable,
   **afin de** pouvoir en nommer un.
-- **Règles** : M2, M3, M7, M9. **Loi** : 3.87 § 2, 3.90 § 4. **Brief** : capacité 6.
+- **Règles** : M2, M3, M7, M9, M21. **Loi** : 3.87 §§ 2, 5 et 10, 3.90 § 4. **Brief** :
+  capacité 6.
 - **Critères** :
   - Le lendemain de l'échéance, Bruno convoque, paie l'urgent avec un motif et transmet.
     Tout le reste lui est refusé. Les copropriétaires sont prévenus.
   - Sans syndic, aucun paiement ne part.
   - Sans syndic, Paul convoque au nom du conseil, avec un seul objet : nommer un syndic.
+  - Paul tient cette séance : il note présences et votes, puis dépose le PV signé. Le PV
+    transmis, ce droit s'éteint.
 - **Tests** :
-  - `@happy` : passage en mode restreint, puis nomination.
-  - `@negative` : paiement non urgent en mode restreint.
+  - `@happy` : passage en mode restreint, puis nomination ; sans syndic, Paul convoque,
+    tient la séance et dépose le PV qui nomme Claire.
+  - `@negative` : paiement non urgent en mode restreint ; Nadia, qui n'a pas convoqué, ne
+    note pas la séance.
   - `@edge` : ni conseil, ni président connu : des copropriétaires ayant 200 quotités
     ou plus convoquent ; à 199, refus.
-  - `@security` : le conseil ne reçoit aucun pouvoir du syndic par défaut.
+  - `@security` : le conseil ne reçoit aucun pouvoir du syndic par défaut ; Paul ne tient
+    pas une autre assemblée, et plus rien une fois le PV transmis.
 
 #### FR-009 : Savoir ce qui m'attend
 - **En tant que** syndic, **je veux** voir mes prochaines échéances légales, **afin de**
@@ -879,7 +885,7 @@ met à jour ni ne se supprime en SQL.
 | T4, T4 bis, T5, T6 | FR-006 |
 | T7, T8 | FR-004 |
 | M1, M4, M8, M10, M11, M14, M15 | FR-004 |
-| M2, M3, M7, M9 | FR-008 |
+| M2, M3, M7, M9, M21 | FR-008 |
 | M5, M6 | FR-042 |
 | M12, M13 | FR-036 |
 | M16, M17, M18, M19, M20 | FR-004 |

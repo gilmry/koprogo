@@ -4735,6 +4735,7 @@
         ],
         "summary": "Ouvrir la séance et constater le quorum",
         "x-exigences": [
+          "FR-008",
           "FR-022"
         ],
         "responses": {
@@ -4897,6 +4898,7 @@
         ],
         "summary": "Noter un départ en cours de séance",
         "x-exigences": [
+          "FR-008",
           "FR-022",
           "FR-023"
         ],
@@ -5044,6 +5046,7 @@
         ],
         "summary": "Inscrire les votes et lire le résultat",
         "x-exigences": [
+          "FR-008",
           "FR-023"
         ],
         "responses": {
@@ -5222,6 +5225,7 @@
         ],
         "summary": "Rédiger le PV depuis les votes",
         "x-exigences": [
+          "FR-008",
           "FR-024"
         ],
         "responses": {
@@ -5340,6 +5344,7 @@
         ],
         "summary": "Déposer le PV signé et le transmettre",
         "x-exigences": [
+          "FR-008",
           "FR-024"
         ],
         "responses": {

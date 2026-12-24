@@ -135,6 +135,11 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   ordre : le conseil, à défaut le président de la dernière assemblée, à défaut des
   copropriétaires ayant un cinquième des quotités. Le seul objet est de nommer un
   syndic. (Loi, 3.87 § 2)
+- **M21.** Sans syndic, la personne qui a convoqué (M7) tient la séance dans KoproGo :
+  elle note présences et votes, puis dépose le PV signé. Ce droit vaut pour cette seule
+  assemblée et s'éteint quand le PV est transmis. Il ne donne aucun autre pouvoir du
+  syndic. (PO) Le président et le secrétaire restent désignés par l'assemblée (G18), et
+  le PV signé fait foi. (Loi, 3.87 §§ 5 et 10)
 - **M8.** Un syndic provisoire désigné par un juge est inscrit sur présentation du
   jugement. (PO) Seul le juge le révoque. (Loi, 3.89 § 7)
 - **M9.** Le conseil de copropriété contrôle, il ne remplace pas le syndic. (PO)
@@ -377,4 +382,6 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
    quorum. Mais nul autre n'est là : le plafonnement lui laisse zéro voix. Peut-on
    décider quelque chose ? (G5, G7)
 8. « Majorité des deux tiers » : deux tiers exactement suffisent-ils ? (G9)
-9. Les règles marquées « Loi » sont-elles exactes et complètes ?
+9. Sans syndic, la personne qui a convoqué peut-elle noter la séance et transmettre le
+   PV, même si elle est candidate ? (M21)
+10. Les règles marquées « Loi » sont-elles exactes et complètes ?

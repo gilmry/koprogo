@@ -16,7 +16,8 @@
   dernières entrées. L'ADR 0067 répond aux deux.
 - Le contrat d'API ne donne jamais le secret du second facteur, et ne prévoit pas le mot de passe
   oublié. Il n'est pas modifié : l'ADR 0068 propose la correction.
-- La loi ne dit pas qui note une séance sans syndic.
+- Le modèle ne disait pas qui note une séance sans syndic. Le PO a tranché : la personne qui a
+  convoqué. Règle M21 ajoutée au modèle, au PRD (FR-008) et à l'ADR 0065.
 
 ## Pas fait
 

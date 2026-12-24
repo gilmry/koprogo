@@ -82,9 +82,6 @@ liens). Les gates du code arrivent avec le kit, en phase B.
 - **Point** : deux trous dans le contrat d'API, second facteur et mot de passe oublié.
   - **Preuve jointe** : ADR 0068. La correction tient dans les 80 points d'API.
   - **Question** : corriger le contrat ainsi ?
-- **Point** : tenir une séance quand il n'y a pas de syndic.
-  - **Preuve jointe** : ADR 0065, point 5. La loi dit qui convoque, pas qui note la séance.
-  - **Question** : celui qui a convoqué, pour cette seule assemblée ?
 - **Point** : droits déduits du modèle, sans y être écrits.
   - **Preuve jointe** : architecture, « Qui peut quoi ».
   - **Question** : confirmer la table ?
@@ -110,6 +107,7 @@ liens). Les gates du code arrivent avec le kit, en phase B.
 | Passage en `legacy` | Plan accepté. Branche et étiquette poussées | @gilmry | 2026-12-24 |
 | Bascule de `main` | PR #1174 fusionnée, `Gates` seul contrôle obligatoire | @gilmry | 2026-12-24 |
 | PR et issues de l'ancien produit | 12 PR fermées. 202 issues à étiqueter `legacy` et à fermer, en cours. #1046 et #1175 restent ouvertes | @gilmry | 2026-12-24 |
+| Séance sans syndic | La personne qui a convoqué la tient, pour cette seule assemblée (M21) | @gilmry | 2026-12-24 |
 
 ## Journal
 

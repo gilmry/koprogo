@@ -78,7 +78,8 @@ Ce qui n'y est pas est refusé.
 - **Syndic échu** : convoquer, payer l'urgent avec un motif, transmettre. **Syndic sortant** :
   transmettre, et ne rien lire de postérieur à son départ.
 - **Sans syndic** : le conseil convoque pour en nommer un. À défaut, le président de la dernière
-  assemblée, puis des copropriétaires ayant un cinquième des quotités. Aucun paiement.
+  assemblée, puis des copropriétaires ayant un cinquième des quotités. La personne qui a convoqué tient
+  la séance, pour cette assemblée seulement (M21). Aucun paiement.
 - **Syndic provisoire, administrateur provisoire** : les seules missions de la décision ou du jugement.
 - **Administratrice** : aucune ligne ici. Elle inscrit, et ne lit une ACP qu'en dépannage.
 
@@ -250,7 +251,7 @@ Une fausse pièce bien imitée peut tromper l'administratrice.
 - Quatre classes par story : `@happy`, `@negative`, `@edge`, `@security`.
 - Test rouge d'abord. Une fois corrigé, on remet le défaut : le test doit échouer.
 - Une règle est faite quand un cas d'usage appelé par le produit la prouve.
-- Pas d'objectif de couverture en pour cent. La mesure est : règles du modèle prouvées, sur 97, moins
+- Pas d'objectif de couverture en pour cent. La mesure est : règles du modèle prouvées, sur 98, moins
   celles qui sont hors de la 0.1.0.
 
 ## 12. Du mot au code
@@ -290,7 +291,6 @@ Un gate refuse les mots écartés par le modèle : organisation, client, unité,
 | Point | Qui | Avant |
 |---|---|---|
 | Les deux trous du contrat : second facteur, mot de passe oublié | PO | les stories |
-| Qui tient une séance sans syndic | PO, puis le modèle | les stories |
 | Les points déduits de la table des capacités | PO | les stories |
 | Format de preuve, schéma et registre des clés chez Kongruenz | PO | la première donnée réelle |
 | TVA comprise dans la charge | un comptable | l'incrément 3 |
