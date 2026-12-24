@@ -95,6 +95,26 @@ class Conception(unittest.TestCase):
     def test_format_change(self):
         self.vu(self.trace(modele="rien"), "format a changé")
 
+    def test_exigence_sans_critere(self):
+        bloc = next(b for b in re.split(r"(?=^#### )", self.prd, flags=re.M) if "FR-050" in b[:11])
+        vide = re.sub(r"(- \*\*Critères\*\* :).*?(?=^- \*\*Tests)", r"\1\n", bloc, flags=re.M | re.S)
+        self.assertNotEqual(vide, bloc)
+        self.vu(self.trace(prd=self.prd.replace(bloc, vide)), "FR-050 : aucun critère")
+
+    def test_exigence_declaree_sans_route(self):
+        self.assertEqual(set(v.SANS_ROUTE), {"FR-050"}, "une exception de plus demande un ADR")
+        with self.subTest("ses quatre classes restent exigées"):
+            debut = self.prd.index("#### FR-050")
+            prd = self.prd[:debut] + self.prd[debut:].replace("`@edge`", "edge", 1)
+            self.vu(self.trace(prd=prd), "FR-050 : @edge attendu une fois")
+        with self.subTest("absente du PRD"):
+            prd = self.prd.replace("#### FR-050", "#### FR-051")
+            self.vu(self.trace(prd=prd), "FR-050 déclarée sans route, absente du PRD")
+            self.vu(self.trace(prd=prd), "FR-051 sans point d'API")
+        with self.subTest("servie quand même"):
+            next(op for _, op in v.operations(self.api))["x-exigences"].append("FR-050")
+            self.vu(self.trace(), "FR-050 déclarée sans route, mais servie")
+
     def decoupage(self, avant="", apres="", stories=None):
         if avant:
             self.assertIn(avant, self.stories, "le défaut à planter n'existe plus")

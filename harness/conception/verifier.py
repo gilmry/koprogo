@@ -23,6 +23,8 @@ MAX_OPERATIONS = 80  # seuil du brief, § 13 : au-delà, on revoit le périmètr
 HORS_0_1_0 = {"B10", "G20", "K1", "K2", "K3", "K4"}
 CHAMPS = ("En tant que", "Exigences", "Points d'API", "Après", "Couches", "Critère", "Tests")
 CASES = {"oui", "non", "soi", "confié", "décision", "partiel"}
+# Une exigence sans route, déclarée une à une avec sa décision. Elle garde critères, tests et story.
+SANS_ROUTE = {"FR-050": "commande du serveur, ADR 0069"}
 INCREMENT = {"0": 0, "1": 1, "2": 1, "3": 1, "4": 2, "5": 3, "6": 4}  # par epic
 
 
@@ -134,9 +136,14 @@ def verifier_tracabilite(modele, prd, api):
             ecarts.append(f"règle {regle} absente de {fr}")
     for fr, bloc in blocs.items():
         ecarts += [f"{fr} : {c} attendu une fois" for c in CLASSES if bloc.count(f"`{c}`") != 1]
+        if not re.search(r"^- \*\*Critères\*\* :.*\n  - \S", bloc, re.M):
+            ecarts.append(f"{fr} : aucun critère")
 
     servies = {x for _, op in operations(api) for x in op["x-exigences"]}
-    ecarts += [f"{fr} sans point d'API" for fr in sorted(set(blocs) - servies)]
+    ecarts += [f"{fr} sans point d'API" for fr in sorted(set(blocs) - servies - set(SANS_ROUTE))]
+    ecarts += [f"{fr} déclarée sans route, mais servie" for fr in sorted(set(SANS_ROUTE) & servies)]
+    absentes = sorted(set(SANS_ROUTE) - set(blocs))
+    ecarts += [f"{fr} déclarée sans route, absente du PRD" for fr in absentes]
     ecarts += [f"{fr} servie mais absente du PRD" for fr in sorted(servies - set(blocs))]
     return ecarts
 
