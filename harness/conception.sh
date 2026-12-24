@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Gate `conception` : contrat d'API valide, exemples conformes, chaque règle du
-# modèle suivie jusqu'à une exigence, ses tests et un point d'API, liens vivants.
+# modèle suivie jusqu'à une exigence, ses tests et un point d'API, stories complètes et ordonnées, matrice des rôles
+# sans trou, liens vivants.
 # Les contrôles sont éprouvés d'abord : chacun doit voir le défaut qu'on lui plante.
 set -euo pipefail
 racine="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

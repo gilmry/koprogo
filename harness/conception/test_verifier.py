@@ -15,6 +15,7 @@ class Conception(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.api_, cls.modele, cls.prd, _ = v.lire(RACINE)
+        cls.archi, cls.stories = v.lire_stories(RACINE)
 
     def setUp(self):
         self.api = copy.deepcopy(self.api_)
@@ -91,6 +92,82 @@ class Conception(unittest.TestCase):
 
     def test_format_change(self):
         self.vu(self.trace(modele="rien"), "format a changé")
+
+    def decoupage(self, avant="", apres="", stories=None):
+        if avant:
+            self.assertIn(avant, self.stories, "le défaut à planter n'existe plus")
+        texte = stories if stories is not None else self.stories.replace(avant, apres, 1)
+        return v.verifier_stories(texte, self.prd, self.archi, self.api)
+
+    def test_stories_illisibles(self):
+        self.vu(self.decoupage(stories="rien"), "format a changé")
+
+    def test_story_sans_classe(self):
+        self.vu(self.decoupage("`@edge`", "edge"), "0.1 : @edge attendu une fois")
+
+    def test_story_sans_champ(self):
+        self.vu(self.decoupage("- **Critère** :", "- Critère :"), "0.1 : Critère absent")
+
+    def test_exigence_sans_story(self):
+        self.vu(self.decoupage(stories=self.stories.replace("FR-044", "")), "FR-044 sans story")
+
+    def test_exigence_inventee(self):
+        self.vu(self.decoupage("FR-044", "FR-099"), "FR-099 inconnue")
+
+    def test_risque_sans_story(self):
+        self.vu(self.decoupage(stories=self.stories.replace("SEC-013", "")), "SEC-013 sans story")
+
+    def test_route_sans_story(self):
+        self.vu(self.decoupage("`POST /session`, ", ""), "POST /session sans story")
+
+    def test_route_en_double(self):
+        self.vu(
+            self.decoupage("`POST /personnes`", "`POST /session`"), "POST /session créée deux fois"
+        )
+
+    def test_route_inventee(self):
+        self.vu(self.decoupage("`GET /moi`", "`GET /toi`"), "GET /toi absente du contrat")
+
+    def test_route_sans_exigence_commune(self):
+        self.vu(
+            self.decoupage("- **Exigences** : FR-001\n", "- **Exigences** : FR-044\n"),
+            "POST /acps ne sert aucune exigence de la story",
+        )
+
+    def test_numero_en_double(self):
+        self.vu(self.decoupage("### 0.2 :", "### 0.1 :"), "0.1 écrite deux fois")
+
+    def test_prerequis_inconnu(self):
+        self.vu(self.decoupage("- **Après** : 0.1\n", "- **Après** : 9.9\n"), "9.9 inconnu")
+
+    def test_prerequis_en_boucle(self):
+        self.vu(self.decoupage("- **Après** : rien\n", "- **Après** : 6.7\n"), "boucle")
+
+    def test_prerequis_d_un_increment_suivant(self):
+        self.vu(
+            self.decoupage("- **Après** : 0.2, 0.6\n", "- **Après** : 0.2, 4.1\n"),
+            "1.1 attend 4.1, d'un incrément suivant",
+        )
+
+    def matrice(self, avant, apres):
+        texte = (RACINE / "docs/conception/matrice-des-roles.md").read_text(encoding="utf-8")
+        self.assertIn(avant, texte, "le défaut à planter n'existe plus")
+        return v.verifier_matrice(texte.replace(avant, apres, 1), self.api)
+
+    def test_matrice_sans_route(self):
+        self.vu(self.matrice("`GET /acps/{acp}/lots`", "lots"), "GET /acps/{acp}/lots absente")
+
+    def test_matrice_route_en_double(self):
+        self.vu(self.matrice("`POST /personnes`", "`GET /personnes`"), "GET /personnes écrite 2")
+
+    def test_matrice_route_inventee(self):
+        self.vu(self.matrice("`GET /moi`", "`GET /toi`"), "GET /toi absente du contrat")
+
+    def test_matrice_case_vide(self):
+        self.vu(self.matrice("| soi | non |", "| soi |  |"), "case illisible")
+
+    def test_matrice_case_en_moins(self):
+        self.vu(self.matrice("| soi | non |", "| soi |"), "8 cases attendues")
 
     def test_liens(self):
         with tempfile.TemporaryDirectory() as d:

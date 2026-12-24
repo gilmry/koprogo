@@ -41,8 +41,8 @@ kit-origine: —
 ## Position courante
 
 - **Phase / étape** : A, conception. Étape 4, epics et stories.
-- **Prochaine action attendue** : l'agent découpe la 0.1.0 en epics et stories. Le PO les valide
-  avant tout code.
+- **Prochaine action attendue** : le PO valide la matrice des rôles, puis les stories. Aucun code
+  avant.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -59,13 +59,14 @@ kit-origine: —
 | [Architecture](docs/conception/architecture.md) | acceptée le 2026-12-24 |
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
-| Epics et stories | à faire |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | proposée, à valider |
+| [Epics et stories](docs/conception/stories/README.md) | 61 stories proposées, à valider |
 | Validation des stories | à faire |
 
 ## Gates
 
 Phase A : `bash harness/ci.sh` joue `secrets` et `conception` (contrat, traçabilité,
-liens). Les gates du code arrivent avec le kit, en phase B.
+stories, matrice des rôles, liens). Les gates du code arrivent avec le kit, en phase B.
 
 ## Cible de déploiement
 
@@ -74,6 +75,9 @@ liens). Les gates du code arrivent avec le kit, en phase B.
 ## Arbitrages
 
 ### 🔴 En attente
+
+- **Point** : matrice des rôles, et les deux corrections du contrat d'API qu'elle demande.
+  - **Question** : la valider telle que proposée ? Voir la fin de la matrice.
 
 - **Point** : branches de l'ancien produit et publication du site.
   - **Question** : à montrer sur liste, accord séparé.
@@ -113,3 +117,4 @@ liens). Les gates du code arrivent avec le kit, en phase B.
 - 2026-12-24 : `main` basculée, enseignement publié (#1175), fermeture des anciennes issues
   lancée. Architecture et ADR 0064 à 0071 rédigés.
 - 2026-12-24 : modèle, architecture et ADR 0062 à 0071 signés. Étape 4 ouverte.
+- 2026-12-24 : epics et stories rédigées. Matrice des rôles ajoutée à la demande du PO.

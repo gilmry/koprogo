@@ -9,8 +9,9 @@ Pas de date promise. Une étape est finie quand sa preuve existe. Le détail est
 |---|---|
 | Règles de la loi relues à la source | fait, à relire par un juriste |
 | Brief et PRD de la 0.1.0 | validés le 24 décembre 2026 |
-| Architecture et décisions | à faire |
-| Stories validées | à faire |
+| Architecture et décisions | signées le 24 décembre 2026 |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | proposée, à valider |
+| [Stories](docs/conception/stories/README.md) | 61 proposées, à valider |
 
 Aucun code avant la fin de cette étape.
 

@@ -1,4 +1,4 @@
-"""Contrôles des documents de conception : contrat d'API, traçabilité, liens.
+"""Contrôles des documents de conception : contrat d'API, traçabilité, stories, matrice, liens.
 
 Chaque fonction rend la liste des écarts. Liste vide : rien à signaler.
 `test_verifier.py` plante un défaut par contrôle et exige qu'il soit vu.
@@ -18,6 +18,9 @@ CLASSES = ("@happy", "@negative", "@edge", "@security")
 MAX_OPERATIONS = 80  # seuil du brief, § 13 : au-delà, on revoit le périmètre
 # Règles des vingt lots et plus : écrites dans le modèle, hors de la 0.1.0.
 HORS_0_1_0 = {"B10", "G20", "K1", "K2", "K3", "K4"}
+CHAMPS = ("En tant que", "Exigences", "Points d'API", "Après", "Couches", "Critère", "Tests")
+CASES = {"oui", "non", "soi", "confié", "décision", "partiel"}
+INCREMENT = {"0": 0, "1": 1, "2": 1, "3": 1, "4": 2, "5": 3, "6": 4}  # par epic
 
 
 def operations(api):
@@ -25,6 +28,11 @@ def operations(api):
         for verbe in VERBES:
             if verbe in noeud:
                 yield f"{verbe.upper()} {chemin}", noeud[verbe]
+
+
+def court(route):
+    """Les documents écrivent les routes sans leur préfixe de version."""
+    return route.replace(" /api/v1/", " /")
 
 
 def references(noeud):
@@ -120,6 +128,80 @@ def verifier_tracabilite(modele, prd, api):
     return ecarts
 
 
+def verifier_stories(texte, prd, archi, api):
+    """Chaque exigence, risque et point d'API a sa story ; l'ordre est tenable."""
+    ecarts = []
+    morceaux = re.split(r"^### (\d+\.\d+) : ", texte, flags=re.M)[1:]
+    if not morceaux:
+        return ["aucune story lue : le format a changé"]
+    numeros, corps = morceaux[::2], morceaux[1::2]
+    ecarts += [f"{n} écrite deux fois" for n in sorted({n for n in numeros if numeros.count(n) > 1})]
+
+    routes = {court(ou): set(op["x-exigences"]) for ou, op in operations(api)}
+    creees, citees, apres = [], set(), {}
+    for n, bloc in zip(numeros, corps):
+        champs = dict(re.findall(r"^- \*\*([^*]+)\*\* ?:? ?(.*(?:\n  (?!- ).*)*)", bloc, re.M))
+        champs = {c.replace("qu'", "que"): texte_ for c, texte_ in champs.items()}
+        ecarts += [f"{n} : {c} absent" for c in CHAMPS if c not in champs]
+        ecarts += [
+            f"{n} : {c} attendu une fois"
+            for c in CLASSES
+            if len(re.findall(rf"^  - `{c}` : \S", bloc, re.M)) != 1
+        ]
+        exigences = set(re.findall(r"(?:FR|SEC)-\d{3}", champs.get("Exigences", "")))
+        citees |= exigences
+        api_ = champs.get("Points d'API", "")
+        for route in [] if api_.startswith("aucun") else re.findall(r"`([^`]+)`", api_):
+            creees.append(route)
+            if route not in routes:
+                ecarts.append(f"{n} : {route} absente du contrat")
+            elif not routes[route] & exigences:
+                ecarts.append(f"{n} : {route} ne sert aucune exigence de la story")
+        apres[n] = re.findall(r"\d+\.\d+", champs.get("Après", ""))
+
+    voulues = set(re.findall(r"^#### (FR-\d{3})", prd, re.M))
+    voulues |= set(re.findall(r"^\| \*\*(SEC-\d{3})\*\*", archi, re.M))
+    ecarts += [f"{x} sans story" for x in sorted(voulues - citees)]
+    ecarts += [f"{x} inconnue" for x in sorted(citees - voulues)]
+    ecarts += [f"{r} sans story" for r in sorted(set(routes) - set(creees))]
+    ecarts += [f"{r} créée deux fois" for r in sorted({r for r in creees if creees.count(r) > 1})]
+
+    for n, avant in apres.items():
+        for a in avant:
+            if a not in apres:
+                ecarts.append(f"{n} : prérequis {a} inconnu")
+            elif INCREMENT[a[0]] > INCREMENT[n[0]]:
+                ecarts.append(f"{n} attend {a}, d'un incrément suivant")
+    faites, reste = set(), {n: set(a) & set(apres) for n, a in apres.items()}
+    while pretes := {n for n, a in reste.items() if a <= faites}:
+        faites |= pretes
+        reste = {n: a for n, a in reste.items() if n not in pretes}
+    if reste:
+        ecarts.append(f"prérequis en boucle : {', '.join(sorted(reste))}")
+    return ecarts
+
+
+def verifier_matrice(texte, api):
+    """Chaque point d'API a sa ligne ; dans une ACP, chaque rôle a sa case."""
+    ecarts, vues = [], []
+    for ligne in texte.splitlines():
+        cases = [c.strip() for c in ligne.strip().strip("|").split("|")]
+        route = len(cases) > 2 and re.fullmatch(r"`([A-Z]+ /\S*)`", cases[1])
+        if not route:
+            continue
+        vues.append(route[1])
+        if "/acps/{acp}" not in route[1]:
+            continue
+        if len(cases) != 10:
+            ecarts.append(f"{route[1]} : 8 cases attendues, {len(cases) - 2} lues")
+        ecarts += [f"{route[1]} : case illisible « {c} »" for c in cases[2:] if c not in CASES]
+    routes = {court(ou) for ou, _ in operations(api)}
+    ecarts += [f"{r} absente de la matrice" for r in sorted(routes - set(vues))]
+    ecarts += [f"{r} absente du contrat" for r in sorted(set(vues) - routes)]
+    ecarts += [f"{r} écrite {vues.count(r)} fois" for r in sorted(set(vues)) if vues.count(r) > 1]
+    return ecarts
+
+
 def ancre(titre):
     titre = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", titre).replace("`", "").replace("*", "")
     titre = unicodedata.normalize("NFC", titre.strip().lower())
@@ -155,8 +237,16 @@ def lire(racine):
     return api, modele, prd, md
 
 
+def lire_stories(racine):
+    archi = (racine / "docs/conception/architecture.md").read_text(encoding="utf-8")
+    epics = sorted((racine / "docs/conception/stories").glob("[0-9]-*.md"))
+    return archi, "\n".join(f.read_text(encoding="utf-8") for f in epics)
+
+
 def main(racine):
     api, modele, prd, md = lire(racine)
+    archi, stories = lire_stories(racine)
+    matrice = (racine / "docs/conception/matrice-des-roles.md").read_text(encoding="utf-8")
     openapi = verifier_openapi(api)
     rouge = False
     for nom, ecarts in (
@@ -164,6 +254,8 @@ def main(racine):
         # Un document invalide ne se lit pas plus loin.
         ("contrat", [] if openapi else verifier_contrat(api)),
         ("tracabilite", [] if openapi else verifier_tracabilite(modele, prd, api)),
+        ("stories", [] if openapi else verifier_stories(stories, prd, archi, api)),
+        ("matrice", [] if openapi else verifier_matrice(matrice, api)),
         ("liens", verifier_liens(racine, md)),
     ):
         print(f"{nom} : {'ROUGE' if ecarts else 'vert'}")
