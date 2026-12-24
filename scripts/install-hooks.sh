@@ -5,12 +5,12 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-HOOKS_DIR="$PROJECT_ROOT/.git/hooks"
 
 echo "📦 Installing Git hooks..."
 
 # Check if we're in a git repository
-if [ ! -d "$PROJECT_ROOT/.git" ]; then
+cd "$PROJECT_ROOT"
+if ! HOOKS_DIR="$(git rev-parse --path-format=absolute --git-path hooks)"; then
     echo "❌ Error: Not in a git repository"
     exit 1
 fi
@@ -18,31 +18,17 @@ fi
 # Create hooks directory if it doesn't exist
 mkdir -p "$HOOKS_DIR"
 
-# Install pre-commit hook
+# Le pre-commit vit dans harness/hooks/, avec le code : .git/hooks/ n'en porte
+# qu'un renvoi. Chaque arbre de travail joue donc celui de sa branche.
 echo "  → Installing pre-commit hook..."
 cat > "$HOOKS_DIR/pre-commit" << 'EOF'
-#!/bin/bash
-# Git pre-commit hook for KoproGo
-# Runs formatting and linting before each commit
-
-set -e
-
-echo "🎯 Running pre-commit checks..."
-
-# Change to project root
-cd "$(git rev-parse --show-toplevel)"
-
-# Run make pre-commit (format + lint)
-make pre-commit || {
-    echo "❌ Pre-commit checks failed. Please fix the issues and try again."
+#!/usr/bin/env bash
+hook="$(git rev-parse --show-toplevel)/harness/hooks/pre-commit"
+if [ ! -f "$hook" ]; then
+    echo "❌ $hook absent : cette branche est antérieure, fusionnez-y feature/dev." >&2
     exit 1
-}
-
-# Auto-stage formatted files
-echo "📝 Staging formatted files..."
-git add -u
-
-echo "✅ All pre-commit checks passed!"
+fi
+exec bash "$hook" "$@"
 EOF
 
 chmod +x "$HOOKS_DIR/pre-commit"
@@ -179,9 +165,5 @@ chmod +x "$HOOKS_DIR/pre-push"
 echo "✅ Git hooks installed successfully!"
 echo ""
 echo "Hooks installed:"
-echo "  • pre-commit: Format + Lint"
+echo "  • pre-commit: Format (fichiers indexés)"
 echo "  • pre-push: Full CI (Lint + TypeScript Check + Tests + Audit)"
-echo ""
-echo "To skip hooks temporarily:"
-echo "  git commit --no-verify"
-echo "  git push --no-verify"

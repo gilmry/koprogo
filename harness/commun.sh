@@ -23,10 +23,13 @@ rouge() {
   exit 1
 }
 
+# Montages de plus, posés par l'appelant.
+MONTAGES=()
+
 conteneur() { # options docker, image, commande
   docker run --rm --init --memory "$HARNESS_MEM" --memory-swap "$HARNESS_MEM" \
     --user "$(id -u):$(id -g)" -e HOME=/cache/home \
-    -v "$VOLUME:/cache" "$@"
+    -v "$VOLUME:/cache" "${MONTAGES[@]}" "$@"
 }
 
 # Un volume neuf appartient à root : on le rend à l'utilisateur courant.

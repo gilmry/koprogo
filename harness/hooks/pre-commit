@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Reformate ce que l'auteur a indexé, et rien d'autre (#1141).
+#
+# Le hook travaille sur l'index, pas sur l'arbre : un fichier non suivi, un lien
+# ou une modification non indexée n'entre jamais dans le commit. Le lint n'est
+# pas ici, il est dans `harness/ci.sh`, que joue le pre-push.
+set -euo pipefail
+
+racine="$(git rev-parse --show-toplevel)"
+cd "$racine"
+bac="$(mktemp -d "$(git rev-parse --absolute-git-dir)/pre-commit.XXXXXX")"
+trap 'rm -rf "$bac"' EXIT
+mkdir "$bac/avant" "$bac/apres"
+
+fichiers=()
+while IFS= read -r -d '' f; do
+  # Fichiers ordinaires seulement : ni lien symbolique, ni sous-module.
+  case "$(git ls-files -s -- ":(literal)$f")" in 100*) ;; *) continue ;; esac
+  mkdir -p "$bac/avant/$(dirname "$f")"
+  git cat-file blob ":$f" >"$bac/avant/$f"
+  fichiers+=("$f")
+done < <(git diff --cached --name-only --diff-filter=ACMR -z -- \
+  '*.rs' 'frontend/*.'{ts,tsx,js,mjs,cjs,astro,svelte,css,json,md,yml,yaml,html})
+
+if [ "${#fichiers[@]}" = 0 ]; then
+  exit 0
+fi
+
+if ! bash harness/hooks/formater.sh "$bac/avant" "$bac/apres"; then
+  echo "❌ Reformatage impossible : rien n'est commité." >&2
+  exit 1
+fi
+
+for f in "${fichiers[@]}"; do
+  if [ ! -f "$bac/apres/$f" ]; then
+    echo "❌ $f n'a pas été rendu par le formateur : rien n'est commité." >&2
+    exit 1
+  fi
+  if cmp -s "$bac/avant/$f" "$bac/apres/$f"; then
+    continue
+  fi
+  mode="$(git ls-files -s -- ":(literal)$f" | cut -d' ' -f1)"
+  if cmp -s "$bac/avant/$f" "$f"; then
+    cat "$bac/apres/$f" >"$f"
+    echo "✨ $f reformaté"
+  else
+    echo "✨ $f reformaté dans le commit ; votre version non indexée n'est pas touchée"
+  fi
+  git update-index --cacheinfo "$mode,$(git hash-object -w "$bac/apres/$f"),$f"
+done
