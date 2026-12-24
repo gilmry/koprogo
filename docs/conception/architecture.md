@@ -192,7 +192,8 @@ Le moment du dernier code est gardé avec la session. Le geste n'est ni gardé, 
 le refait. Qui n'a pas de second facteur redonne son mot de passe.
 
 **Changer son courriel** : `PUT /moi/coordonnees` garde la nouvelle adresse à part et y envoie un lien. L'ancienne
-adresse reste en service et reçoit un avertissement. `POST /activation`, avec le jeton du lien, fait le changement. Sans
+adresse reste en service et reçoit un avertissement. `POST /activation`, avec le jeton du lien et son usage, fait le
+changement. Aucun mot de passe n'est demandé, aucune session n'est ouverte. Un jeton ne sert qu'à son usage. Sans
 confirmation, rien ne change. La réponse ne dit jamais que l'adresse est déjà celle d'une autre personne.
 
 ## 5. Écran

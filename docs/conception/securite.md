@@ -141,8 +141,9 @@ Un test `@security` compte seulement si, la protection retirée, il **échoue**.
 | **SEC-028** | cinq voisins et aucun autre ; port des mesures fermé à l'entrée ; en-tête d'adresse cru seulement d'une entrée déclarée | mettre une adresse dans un document produit et attendre un appel |
 
 **Gestes sensibles** : changer le compte de l'ACP, confirmer un titre, une délégation ou une vente, ouvrir un
-dépannage, créer un lien de vente, changer son courriel, remplacer son second facteur. Un code trop ancien donne un
-refus qui le dit : on se reconnecte, puis on recommence. Celui qui n'a pas de second facteur redonne son mot de passe.
+dépannage, créer un lien de vente, rembourser un avoir, changer son courriel, remplacer son second facteur. Un code
+trop ancien donne un refus qui le dit : on se reconnecte, puis on recommence. Celui qui n'a pas de second facteur
+redonne son mot de passe. Corriger son adresse ou son téléphone n'est pas un geste sensible.
 
 **Durées, par délégation du PO** : session douze heures ; lien de premier accès sept jours ; lien de mot de passe
 oublié une heure ; lien de vente trente jours ; coordonnées jamais confirmées effacées après quatre-vingt-dix jours,
@@ -162,13 +163,13 @@ n'existe.
 | SEC-006, liste des titres | `Titre.personne` absente d'un titre à confirmer, sauf pour l'administratrice | fait : contrat |
 | SEC-008, fin de chaîne | flux : une copie quotidienne vers Sluis | exigence écrite : ADR 0071. À prouver par Sluis |
 | SEC-011, IBAN jamais payé | `iban_nouveau`, à côté de `iban_change` | fait : contrat |
-| SEC-013, lien | trente jours au plus ; jeton après `#` dans la page | fin bornée : fait. `GET /liens/{jeton}` porte encore le jeton : à masquer dans les journaux |
+| SEC-013, lien | trente jours au plus ; jeton après `#` dans la page | fin bornée, adresse `/lien#jeton`, réponse jamais gardée en cache : fait, contrat. `GET /liens/{jeton}` porte encore le jeton : le serveur et l'entrée doivent le masquer dans leurs journaux. L'entrée dépend de Sluis (ADR 0071). Rien n'est prouvé |
 | SEC-014, trois chemins | une autre administratrice inscrit celle qui détient un lot (S3) | fait : contrat, matrice |
 | SEC-016, un seul moyen | `porteur` retiré | fait : contrat |
 | SEC-017, bornes | tout ce qui s'envoie est borné, et les pages | fait : contrat. Réponses à mesurer |
-| SEC-018, gestes sensibles | `second_facteur_requis`, `code_recent_requis` ; comptable externe compris | fait : contrat, ADR 0069. Il manque le refus sur `PUT /moi/coordonnees` : PM |
+| SEC-018, gestes sensibles | `second_facteur_requis`, `code_recent_requis` ; comptable externe compris ; changer son courriel et rembourser un avoir aussi | fait : contrat (`PUT /moi/coordonnees`, `POST /encaissements`), ADR 0069 |
 | SEC-019 | annonce dès la première inscription, sept jours, mentions sur l'appel | fait : contrat, C1 et C3 |
-| SEC-020 | confirmation par l'ancienne route d'activation, et courriel à l'ancienne adresse | flux fait : architecture § 4. Le contrat ne dit pas quel mot de passe joindre à la confirmation : PM |
+| SEC-020 | confirmation par l'ancienne route d'activation, et courriel à l'ancienne adresse | fait : contrat, architecture § 4. Le lien seul confirme : ni mot de passe, ni session ouverte |
 | SEC-021, 022, 025, 026 | rien | sans objet |
 | SEC-023 | chacun relit son propre vote (`mon_vote`) | fait : contrat, matrice |
 | SEC-024 | flux : liste des clés détruites, gardée à part | exigence écrite : ADR 0069 et 0071. À prouver par Sluis |
