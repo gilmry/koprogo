@@ -109,3 +109,31 @@
 - Le partage suppose que l'acte et la jouissance sont du même jour : « ma part » ne montre pas la jouissance.
 - Le masquage du jeton dans les journaux dépend du code à venir et de Sluis. Rien n'est prouvé.
 - Le gate `stories` reste rouge pour les quatorze mêmes écarts.
+
+## Quatrième passe du même jour : après la validation croisée
+
+- **Autorisé par** : délégation du PO sur les choix techniques. Base : `473cedbb`
+
+### Fait
+
+- Gate `exemples` : la dette naît à la validation, la réserve minimum part de l'exercice précédent, le roulement permanent
+  sert de base à la vente, l'appel passé compte pour zéro, les treize cas de FR-043 sont rejoués. Tout est calculé depuis la
+  règle. Aucun exemple du contrat n'a été trouvé faux.
+- Gate `montants`, neuf : les tables du PRD et du modèle se recalculent.
+- FR-050 est la seule exigence admise sans route. Ses critères, ses quatre classes et sa story restent exigés.
+- Contrôles neufs : bornes de tout ce qui s'envoie, champs obligatoires, coordonnées montrées, droits de lecture, ordre des
+  stories, défaut à remettre, montants des stories.
+- Architecture, ADR 0065, 0068, 0069 et 0070 : dette, vente en deux jours, appels passés, commande du serveur et sa trace.
+- Matrice et parcours : lectures entre titulaires d'un lot. Sept lectures sont à relire par le PO.
+
+### Prouvé, et pas prouvé
+
+- Vingt-huit défauts remis un par un dans une copie. Vingt-sept refusés. Parmi les onze que le Validateur avait vus passer,
+  dix sont refusés.
+- Le onzième est laissé à la relecture : une phrase de C8 changée en « à la fin de l'exercice ». Un contrôle de mots casserait à chaque
+  reformulation.
+- Le gate ne voit pas un montant isolé dans une phrase, ni un montant connu mis à la place d'un autre dans une story.
+- Tests changés parce que le contrat a changé : un décompte peut n'avoir aucune part, et l'écart et le roulement rendu ont
+  leur détail. Les tests des stories ne dépendent plus d'une phrase.
+- Le gate `stories` reste rouge pour FR-050, sans story. Les autres reprises de stories ne se voient pas dans le gate.
+- Transactions, concurrence et trace de la commande sont écrites, pas éprouvées. Aucun code produit, aucune mesure.
