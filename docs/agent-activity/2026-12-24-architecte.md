@@ -85,3 +85,27 @@
 - Les parcours ne jouent pas les dates : ni les sept jours, ni les quinze minutes.
 - Le gate `stories` reste rouge pour quatorze écarts, qui reviennent au Scrum Master.
 - Ce que Sluis doit garantir est écrit, pas prouvé. Aucun code produit, aucune mesure.
+
+## Troisième passe du même jour : vendeur et acheteur dans le gate
+
+- **Autorisé par** : délégation du PO sur les choix techniques. Base : `530d3610`
+
+### Fait
+
+- Gate `exemples` : le solde de « ma part » retire le roulement appelé à l'entrée et ajoute l'écart de clôture. Il refait
+  aussi cet écart, le roulement rendu ou appelé, son reste, le départ (montant, jour, pièces) et les affectations.
+- Contrat : `GET /acps/{acp}/ma-part` montre trois exemples nommés au lieu d'un. Les deux neufs sont Nadia et Ida après la
+  clôture, avec les nombres de FR-043. Aucun schéma ne change.
+- Une charge partagée par une vente est recalculée au jour près. Une charge inconnue du contrat est refusée.
+- Le gate `contrat` contrôle chaque exemple nommé, et refuse `example` avec `examples`.
+- `securite.md` : rembourser un avoir est un geste sensible. Les manques de SEC-018 et de SEC-020 sont fermés par le contrat.
+- Matrice et parcours relus : rien de faux, rien de changé.
+
+### Prouvé, et pas prouvé
+
+- Onze tests neufs, rouges avant la correction pour ceux qui touchent aux calculs. Neuf défauts remis dans le contrat :
+  refusés. Sept défauts remis dans le gate : ses tests les voient.
+- Ces deux exemples sont comparés à leurs propres lignes, pas aux comptes de l'ACP : le contrat ne montre aucun exercice clos.
+- Le partage suppose que l'acte et la jouissance sont du même jour : « ma part » ne montre pas la jouissance.
+- Le masquage du jeton dans les journaux dépend du code à venir et de Sluis. Rien n'est prouvé.
+- Le gate `stories` reste rouge pour les quatorze mêmes écarts.
