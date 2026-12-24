@@ -883,3 +883,44 @@ pub async fn register_and_login_returning_user(
     let user_id = login.user.id;
     (login.token, user_id)
 }
+
+/// Un appel HTTP complet : méthode, chemin sous `/api/v1`, jeton, corps.
+/// Rend le statut EXACT et le corps lu (`Null` quand il n'est pas du JSON).
+///
+/// Le statut revient en nombre pour être comparé à UNE valeur : « 2xx ou
+/// 4xx » passe aussi bien quand la route marche que quand elle n'existe pas
+/// (TST-06).
+#[allow(dead_code)]
+pub async fn appeler(
+    app_state: &actix_web::web::Data<AppState>,
+    methode: actix_web::http::Method,
+    chemin: &str,
+    jeton: Option<&str>,
+    corps: Option<serde_json::Value>,
+) -> (u16, serde_json::Value) {
+    let app = actix_web::test::init_service(
+        actix_web::App::new()
+            .app_data(app_state.clone())
+            .configure(koprogo_api::infrastructure::web::configure_routes),
+    )
+    .await;
+    let mut requete = actix_web::test::TestRequest::default()
+        .method(methode)
+        .uri(&format!("/api/v1{chemin}"));
+    if let Some(jeton) = jeton {
+        requete = requete.insert_header((
+            actix_web::http::header::AUTHORIZATION,
+            format!("Bearer {jeton}"),
+        ));
+    }
+    if let Some(corps) = corps {
+        requete = requete.set_json(corps);
+    }
+    let reponse = actix_web::test::call_service(&app, requete.to_request()).await;
+    let statut = reponse.status().as_u16();
+    let lu = actix_web::test::read_body(reponse).await;
+    (
+        statut,
+        serde_json::from_slice(&lu).unwrap_or(serde_json::Value::Null),
+    )
+}

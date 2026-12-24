@@ -190,19 +190,11 @@ async fn test_charge_distribution_calculate() {
 
     let resp = test::call_service(&app, req).await;
     let status = resp.status().as_u16();
-    assert!(
-        status == 200 || status == 201,
-        "Should calculate charge distribution (200 or 201), got {}",
-        status
-    );
-
     let body: serde_json::Value = test::read_body_json(resp).await;
-    // Response should have message + count + distributions
-    assert!(
-        body.get("count").is_some() || body.get("distributions").is_some() || body.is_array(),
-        "Response should contain distribution data, got: {}",
-        body
-    );
+    assert_eq!(status, 200, "{body}");
+    // Un seul copropriétaire, titulaire de l'unique lot : une seule part.
+    assert_eq!(body["count"], 1, "{body}");
+    assert_eq!(body["distributions"].as_array().map(Vec::len), Some(1));
 }
 
 #[actix_web::test]
@@ -302,10 +294,34 @@ async fn test_charge_distribution_calculate_nonexistent_expense() {
         .to_request();
 
     let resp = test::call_service(&app, req).await;
-    let status = resp.status().as_u16();
-    assert!(
-        status == 400 || status == 404 || status == 403,
-        "Non-existent expense should return 400/404/403, got {}",
-        status
-    );
+    assert_eq!(resp.status().as_u16(), 404);
+}
+
+/// Répartir une charge écrit ce que chaque copropriétaire doit : seul le
+/// cabinet mandaté par l'ACP le fait.
+#[actix_web::test]
+#[serial]
+async fn security_un_cabinet_non_mandate_ne_repartit_pas_la_charge() {
+    let (etat, _container, org_id) = common::setup_test_db().await;
+    let (_, expense_id, _, _, _) = setup_charge_distribution_fixtures(&etat, org_id).await;
+    let autre_cabinet = common::create_test_organization(&etat).await;
+    let intrus = common::register_and_login_with_role(&etat, autre_cabinet, "syndic").await;
+
+    let (statut, corps) = common::appeler(
+        &etat,
+        actix_web::http::Method::POST,
+        &format!("/invoices/{expense_id}/calculate-distribution"),
+        Some(&intrus),
+        None,
+    )
+    .await;
+    assert_eq!(statut, 403, "{corps}");
+
+    let parts: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM charge_distributions WHERE expense_id = $1")
+            .bind(expense_id)
+            .fetch_one(&etat.pool)
+            .await
+            .expect("décompte des parts");
+    assert_eq!(parts, 0);
 }
