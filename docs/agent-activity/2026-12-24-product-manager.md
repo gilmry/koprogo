@@ -181,3 +181,17 @@
 - **Question ouverte** : aucune règle ne dit comment corriger un constat avant la confirmation.
 - **Contrôles** : toujours 80 points d'API. 172 égalités recalculées par un script jetable, aucun écart.
 - **Pas fait** : aucun juriste n'a relu. Aucun code.
+
+## Passe courte : corriger un constat de vente
+
+- **Autorisé par** : la mission du coordinateur. Décidé par délégation du PO, à confirmer par un juriste et par
+  un comptable.
+- **Fait** :
+  - FR-043 : un nouveau constat remplace le précédent avant la confirmation. Après elle, plus rien ne se modifie.
+  - Contrat : identifiant de constat, exigé à la confirmation. Un constat remplacé se refuse par un 409.
+    Seul le syndic relit les constats remplacés, sans coordonnées.
+- **Vérifié** : par les routes existantes, un nouveau transfert remet le bon acheteur ou les bons droits. Il ne
+  corrige pas la date de l'acte, car il part des titulaires inscrits. C'est écrit comme limite, § 3.
+- **Pas fait** : la phrase prévue pour C8 n'est pas écrite dans le modèle, car elle promet aussi de corriger la
+  date. Aucun juriste, aucun comptable n'a relu. Aucun code.
+- **Contrôles** : toujours 80 points d'API. 172 égalités recalculées par un script jetable, aucun écart.
