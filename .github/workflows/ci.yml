@@ -1209,13 +1209,8 @@ jobs:
         # depuis que chromium échoue. Tout le Track D du WBS repose sur ces
         # enregistrements — treize lots qui attendaient une étape sautée.
         if: ${{ !cancelled() }}
-        # Phase C ouverte (issue #617) : les .scenario.ts (admin-setup,
-        # budget-workflow, etc.) cassent sur seeds + auth multi-rôle au
-        # même titre que les .spec.ts Phase B FE déjà exclus via testIgnore.
-        # Décision @gilmry 2026-06-15 : restaurer `continue-on-error: true`
-        # le temps de stabiliser dans Phase C. À retirer quand toutes les
-        # sub-tasks C-Scen sont DONE et 0 flake sur 3 runs successifs.
-        continue-on-error: true
+        # Bloquante depuis #1088. Chaque échec se lit : un scénario rouge est
+        # soit un défaut du produit, soit un scénario qui a pris du retard.
         env:
           PLAYWRIGHT_BASE_URL: http://localhost:3000
           PLAYWRIGHT_API_BASE: http://localhost:8080/api/v1

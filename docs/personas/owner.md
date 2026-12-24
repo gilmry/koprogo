@@ -47,9 +47,9 @@ par #807. Chacune est rejouée par
    vérifié en #784 ; la lecture, atteignable, l'est aussi : aucun garde de
    rôle ne restreint `/convocations`, cf. `frontend/src/lib/guards.ts`).
 7. Voter, ou donner procuration → `vote-unit-select`, `vote-btn-pour`,
-   `resolution-vote-submit-button` (vote direct) ou `vote-proxy-input`
-   (procuration, non rejouée par ce parcours mais déjà couverte par
-   `Resolutions.spec.ts`).
+   `resolution-vote-submit-button` (vote direct). 🔴 #1120 : la
+   procuration (`vote-proxy-input`) est refusée depuis l'écran : voir l'étape 5 de
+   [`assemblee-generale.md`](../workflows/assemblee-generale.md).
 8. Lire le résultat d'une assemblée → `vote-progress-pour` (décompte
    plafonné correct, cf. `Resolutions.spec.ts`).
 9. Consulter le procès-verbal → `meeting-documents-list`, sur le même écran

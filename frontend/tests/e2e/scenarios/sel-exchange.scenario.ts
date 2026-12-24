@@ -169,7 +169,9 @@ test.describe("Scenario: SEL multi-role (Alice offre, Bob parcourt)", () => {
     await waitForSpinner(page);
     await page.waitForTimeout(PACE.AFTER_NAVIGATION);
 
-    await expect(page.locator("main h1").first()).toContainText("SEL");
+    await expect(page.locator("main h1").first()).toContainText(
+      "Système d'échange local",
+    );
     await stepPause(page);
 
     // Attendre la selection de l'immeuble
@@ -221,7 +223,9 @@ test.describe("Scenario: SEL multi-role (Alice offre, Bob parcourt)", () => {
     await waitForSpinner(page);
     await page.waitForTimeout(PACE.AFTER_NAVIGATION);
 
-    await expect(page.locator("main h1").first()).toContainText("SEL");
+    await expect(page.locator("main h1").first()).toContainText(
+      "Système d'échange local",
+    );
 
     // Attendre la selection de l'immeuble
     await waitForSpinner(page);

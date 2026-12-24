@@ -29,6 +29,13 @@ import {
 
 import { API_BASE } from "../helpers/adresses";
 
+/**
+ * L'assemblée du monde de démonstration, par son titre. « La première carte
+ * qui contient AG » désignait aussi bien celle que le scénario du cycle de vie
+ * crée juste avant, sans résolution ouverte à ce vote.
+ */
+const AG_SEMEE = "AG Ordinaire 2026";
+
 test.describe("Scenario: Vote multi-role sur une resolution en AG", () => {
   test.setTimeout(180_000);
 
@@ -86,7 +93,9 @@ test.describe("Scenario: Vote multi-role sur une resolution en AG", () => {
     await waitForSpinner(page);
     await page.waitForTimeout(PACE.AFTER_NAVIGATION);
 
-    await expect(page.locator("main h1").first()).toContainText("Assemblées");
+    await expect(page.locator("main h1").first()).toContainText(
+      "Gestion des assemblées",
+    );
     await stepPause(page);
 
     // Cliquer sur l'assemblee pour voir le detail
@@ -97,7 +106,7 @@ test.describe("Scenario: Vote multi-role sur une resolution en AG", () => {
 
     const meetingCard = page
       .getByTestId("meeting-card")
-      .filter({ hasText: "AG" })
+      .filter({ hasText: AG_SEMEE })
       .first();
     await expect(meetingCard).toBeVisible({ timeout: 15000 });
 
@@ -148,7 +157,7 @@ test.describe("Scenario: Vote multi-role sur une resolution en AG", () => {
 
     const meetingCard2 = page
       .getByTestId("meeting-card")
-      .filter({ hasText: "AG" })
+      .filter({ hasText: AG_SEMEE })
       .first();
     await expect(meetingCard2).toBeVisible({ timeout: 15000 });
 
@@ -202,11 +211,8 @@ test.describe("Scenario: Vote multi-role sur une resolution en AG", () => {
     //
     // Chercher un bouton par son texte est un pari sur la langue ; ici il
     // etait meme ambigu DANS la langue choisie.
-    // Story 4.2 — renommé `vote-cast-submit` (le champ `auth_method` devenu
-    // obligatoire ne change rien ici : `voteAuthMethod` vaut `presence` par
-    // défaut, cohérent avec cette AG physique).
     const submitVoteBtn = resolutionItem2.locator(
-      '[data-testid="vote-cast-submit"]',
+      '[data-testid="resolution-vote-submit-button"]',
     );
     await humanClickLocator(page, submitVoteBtn);
     await confirmerSiDemande(page);
@@ -240,7 +246,7 @@ test.describe("Scenario: Vote multi-role sur une resolution en AG", () => {
 
     const meetingCard3 = page
       .getByTestId("meeting-card")
-      .filter({ hasText: "AG" })
+      .filter({ hasText: AG_SEMEE })
       .first();
     await expect(meetingCard3).toBeVisible({ timeout: 15000 });
 
@@ -272,11 +278,11 @@ test.describe("Scenario: Vote multi-role sur une resolution en AG", () => {
     await waitForSpinner(page);
     await page.waitForTimeout(PACE.AFTER_NAVIGATION);
 
-    // Verifier le statut final (Adoptee car vote Pour majoritaire)
-    const statusBadge = resolutionItem3.locator("span").filter({
-      hasText: /Adoptée|Rejetée|adoptée|rejetée/,
-    });
-    await expect(statusBadge).toBeVisible({ timeout: 15000 });
+    // Le badge porte le STATUT : il existe aussi « en attente », donc sa seule
+    // présence ne prouverait pas que le scrutin est clos.
+    await expect(
+      resolutionItem3.getByTestId("resolution-status-badge"),
+    ).toHaveAttribute("data-statut", "adopted", { timeout: 15000 });
     await stepPause(page);
 
     // ============================================================

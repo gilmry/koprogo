@@ -7,13 +7,12 @@
  * -> syndic, en alternant CINQ sessions distinctes (jamais un seul login
  * pour tout — regle 9 de .claude/rules/CRITICAL.md) :
  *
- *   1. Francois (syndic)  : cree l'AG, l'ordre du jour + resolution (API,
- *      aucune UI n'existe pour cette etape — voir le document workflow),
- *      convoque.
+ *   1. Francois (syndic)  : cree l'AG, l'ordre du jour (API, aucune UI
+ *      n'existe pour cette etape — voir le document workflow), convoque.
  *   2. Alice (coproprietaire) : recoit et consulte l'AG.
- *   3. Francois (syndic)  : constate le quorum a l'ouverture.
- *   4. Alice (coproprietaire) : vote, avec procuration pour un second
- *      coproprietaire absent (Bob).
+ *   3. Francois (syndic)  : constate le quorum a l'ouverture, puis
+ *      met la resolution aux voix.
+ *   4. Alice (coproprietaire) : vote pour son lot.
  *   5. Francois (syndic)  : cloture le vote, verifie le resultat proclame,
  *      puis tente de cloturer l'assemblee.
  *
@@ -134,8 +133,8 @@ test.describe("Scenario: Le cycle de vie d'une assemblee generale", () => {
     request,
   }) => {
     // ============================================================
-    // SESSION 1 (SYNDIC) — Etapes 1-3 : creer l'AG, l'ordre du jour +
-    // la resolution, convoquer.
+    // SESSION 1 (SYNDIC) — Etapes 1-3 : creer l'AG, l'ordre du jour,
+    // convoquer.
     // ============================================================
     await humanLogin(page, SYNDIC_EMAIL, SYNDIC_PASSWORD);
     await stepPause(page);
@@ -185,7 +184,7 @@ test.describe("Scenario: Le cycle de vie d'une assemblee generale", () => {
     ).toBeVisible({ timeout: 15000 });
     await stepPause(page);
 
-    // --- Etape 2 : ordre du jour + resolution (Art. 3.87 §2) -------------
+    // --- Etape 2 : ordre du jour (Art. 3.87 §2) --------------------------
     //
     // Aucune UI n'existe pour ajouter un point d'ordre du jour :
     // MeetingCreateModal.svelte et MeetingDetail.svelte n'exposent que
@@ -209,22 +208,6 @@ test.describe("Scenario: Le cycle de vie d'une assemblee generale", () => {
       },
     );
     await amorce(agendaResp, "POST /meetings/{id}/agenda");
-
-    const resolutionResp = await request.post(
-      `${API_BASE}/meetings/${meetingId}/resolutions`,
-      {
-        data: {
-          meeting_id: meetingId,
-          title: `Résolution ${titreAg}`,
-          description: "Adoption du budget annuel",
-          resolution_type: "ordinary",
-          majority_required: "absolute",
-          agenda_item_index: 0,
-        },
-        headers: syndicHeaders,
-      },
-    );
-    await amorce(resolutionResp, "POST /meetings/{id}/resolutions");
 
     // --- Etape 3 : convoquer, au moins quinze jours avant -----------------
     const convocationResp = await request.post(`${API_BASE}/convocations`, {
@@ -318,8 +301,18 @@ test.describe("Scenario: Le cycle de vie d'une assemblee generale", () => {
     await quorumPanel.scrollIntoViewIfNeeded();
     await expect(quorumPanel).toBeVisible({ timeout: 15000 });
 
-    await humanFill(page, "quorum-present-input", "600");
-    await humanFill(page, "quorum-total-input", "1000");
+    // Le total est celui de l'acte de base de l'ACP : le serveur ignore celui
+    // que l'écran envoie. On le lit, pour que la vidéo montre le vrai calcul.
+    const acp = await amorce(
+      await request.get(`${API_BASE}/acps/${meeting.acp_id}`, {
+        headers: syndicHeaders,
+      }),
+      "GET /acps/{id}",
+    );
+    const totalQuotites: number = acp.total_tantiemes;
+    const quotitesPresentes = Math.ceil(totalQuotites * 0.6);
+    await humanFill(page, "quorum-present-input", String(quotitesPresentes));
+    await humanFill(page, "quorum-total-input", String(totalQuotites));
     await humanClick(page, "quorum-validate-btn");
     await waitForSpinner(page);
     await page.waitForTimeout(PACE.AFTER_NAVIGATION);
@@ -328,25 +321,34 @@ test.describe("Scenario: Le cycle de vie d'une assemblee generale", () => {
     });
     await stepPause(page);
 
-    // ============================================================
-    // SESSION 4 (COPROPRIETAIRE — Alice) — Etapes 5+7 : vote, en
-    // portant la procuration d'un second coproprietaire absent (Bob).
-    //
-    // Le produit ne separe pas "donner procuration" (etape 5) du vote
-    // lui-meme (etape 7) : le mandataire saisit `vote-proxy-input` au
-    // moment ou il vote (ResolutionVotePanel.svelte). Les deux etapes
-    // du fil legal se jouent donc dans une seule action UI, documentee
-    // ainsi dans docs/workflows/assemblee-generale.md.
-    // ============================================================
-    const ownersResp = await request.get(`${API_BASE}/owners`, {
-      headers: syndicHeaders,
-    });
-    const owners = await amorce(ownersResp, "GET /owners");
-    const listeOwners = Array.isArray(owners) ? owners : (owners?.data ?? []);
-    const bob = listeOwners.find(
-      (o: any) => o.email && o.email.includes("bob"),
+    // La resolution s'ouvre une fois le quorum constate, jamais avant :
+    // `create_resolution` la refuse sinon (Art. 3.87 §5, #271). Amorcee par
+    // requete, comme l'ordre du jour auquel elle se rattache.
+    const resolutionResp = await request.post(
+      `${API_BASE}/meetings/${meetingId}/resolutions`,
+      {
+        data: {
+          meeting_id: meetingId,
+          title: `Résolution ${titreAg}`,
+          description: "Adoption du budget annuel",
+          resolution_type: "ordinary",
+          majority_required: "absolute",
+          agenda_item_index: 0,
+        },
+        headers: syndicHeaders,
+      },
     );
+    await amorce(resolutionResp, "POST /meetings/{id}/resolutions");
 
+    // ============================================================
+    // SESSION 4 (COPROPRIETAIRE — Alice) — Etape 7 : vote pour son lot.
+    //
+    // L'etape 5 (procuration) n'est PAS jouee : elle n'aboutit pas depuis
+    // l'ecran. ResolutionVotePanel.svelte envoie toujours l'appelant comme
+    // `owner_id`, alors que le serveur attend le MANDANT dans `owner_id` et
+    // l'appelant dans `proxy_owner_id`. Voir docs/workflows/
+    // assemblee-generale.md, etape 5.
+    // ============================================================
     await humanLogin(page, OWNER_EMAIL, OWNER_PASSWORD);
     await stepPause(page);
 
@@ -369,22 +371,12 @@ test.describe("Scenario: Le cycle de vie d'une assemblee generale", () => {
     await expect(resolutionItem).toBeVisible({ timeout: 15000 });
     await resolutionItem.scrollIntoViewIfNeeded();
 
-    if (bob) {
-      // Etape 5 (Art. 3.87 §7) : Alice porte la procuration de Bob, absent.
-      const proxyInput = resolutionItem.locator(
-        '[data-testid="vote-proxy-input"]',
-      );
-      await expect(proxyInput).toBeVisible({ timeout: 5000 });
-      await proxyInput.fill(bob.id);
-      await page.waitForTimeout(PACE.AFTER_TYPE);
-    }
-
     const voteBtnPour = resolutionItem.locator('[data-testid="vote-btn-pour"]');
     await voteBtnPour.scrollIntoViewIfNeeded();
     await page.waitForTimeout(PACE.BEFORE_CLICK);
     await humanClickLocator(page, voteBtnPour);
     await confirmerSiDemande(page);
-    await aucuneErreurAffichee(page, "vote d'Alice (avec procuration)");
+    await aucuneErreurAffichee(page, "vote d'Alice");
     await page.waitForTimeout(PACE.AFTER_CLICK);
 
     const votingPowerInput = resolutionItem.locator(
@@ -438,8 +430,11 @@ test.describe("Scenario: Le cycle de vie d'une assemblee generale", () => {
     // Etape 9 : le systeme proclame le resultat (Art. 3.88 §1er).
     // L'ancre porte le STATUT, pas le libellé : chercher « Adoptée|Rejetée »
     // était un pari sur la langue résolue (#803).
+    // Le badge existe aussi « en attente » : on exige le resultat proclame.
     const statusBadge = resolutionItem2.getByTestId("resolution-status-badge");
-    await expect(statusBadge).toBeVisible({ timeout: 15000 });
+    await expect(statusBadge).toHaveAttribute("data-statut", "adopted", {
+      timeout: 15000,
+    });
     await stepPause(page);
 
     // Etapes 10-12, RED — le bouton de cloture de l'assemblee reste

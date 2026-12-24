@@ -54,7 +54,7 @@ premier : « il ne peut pas se taire ».
 | 2 | Syndic | Établit l'ordre du jour | Art. 3.87 §2 (ordre du jour) | ⚠️ Fonctionnel, API seulement | `meeting_use_cases.rs::add_agenda_item` — `resolution_use_cases::tests::security_vote_refuse_sur_resolution_hors_ordre_du_jour` | `meeting-info-agenda` (lecture seule ; **aucun formulaire de création** — `MeetingCreateModal.svelte` et `MeetingDetail.svelte` n'exposent aucun champ agenda, confirmé par grep exhaustif du 2026-09-16 — aucune issue connue, à ouvrir) |
 | 3 | Syndic | Convoque, au moins quinze jours avant | Art. 3.87 §3 | ✅ Fonctionnel | `convocation.rs::Convocation::new` (refuse si délai dépassé) — `delai_de_convocation::tests::edge_la_borne_des_quinze_jours_est_tenable` | `convocation-detail-btn-send`, `convocation-detail-legal-deadline` |
 | 4 | Copropriétaire | Reçoit la convocation, la lit | Art. 3.87 §3 al. 3 | 🔴 Règle non appliquée — #784 | `envoi_convocation.rs::envoi_regulier` — `envoi_convocation::tests::security_un_courriel_sans_accord_rend_la_convocation_irreguliere` | `owner-quick-meetings` (l'AG est visible ; l'accord écrit préalable, lui, n'est jamais vérifié — détail ci-dessous) |
-| 5 | Copropriétaire | Donne procuration s'il ne peut venir | Art. 3.87 §7 | ✅ Fonctionnel (fusionné avec l'étape 7 dans l'UI, voir note) | `procurations.rs::verifier_procurations`, appelé par `resolution_use_cases.rs:493` — `procurations::tests::negative_quatre_procurations_au_dessus_de_dix_pourcents_sont_refusees` | `vote-proxy-input` |
+| 5 | Copropriétaire | Donne procuration s'il ne peut venir | Art. 3.87 §7 | 🔴 Refusé depuis l'écran (#1120), voir note ; fonctionnel par l'API | `procurations.rs::verifier_procurations`, appelé par `resolution_use_cases.rs:493` — `procurations::tests::negative_quatre_procurations_au_dessus_de_dix_pourcents_sont_refusees` | `vote-proxy-input` |
 | 6 | Syndic | Constate le quorum à l'ouverture | Art. 3.87 §5 | ✅ Fonctionnel | `meeting.rs` (quorum double : têtes + quotités) — `ag_session::tests::test_quotas_alone_do_not_carry_the_quorum` | `quorum-panel`, `quorum-present-input`, `quorum-total-input`, `quorum-validate-btn`, `quorum-validated-badge` |
 | 7 | Copropriétaire | Vote, ou son mandataire vote pour lui | Art. 3.87 §6 | ✅ Fonctionnel, avec réserve — #850 | `vote.rs::Vote::new`, `resolution_use_cases.rs::cast_vote` — **non couvert** : aucun test n'atteste que `voting_power` égale la quote-part du copropriétaire (`registre_legal.rs:255-262`) | `vote-btn-pour`, `vote-voting-power`, `vote-proxy-input`, `resolution-vote-submit-button` |
 | 8 | Syndic | Clôt le vote ; le plafonnement s'applique | Art. 3.87 §7 al. 4 | ✅ Fonctionnel (corrigé recette 5, 2026-09-06) | `resolution_use_cases.rs::close_voting` (appelle `verifier_procurations`) | `vote-close-btn` |
@@ -62,6 +62,21 @@ premier : « il ne peut pas se taire ».
 | 10 | Syndic | Rédige le procès-verbal | Art. 3.87 §10 | 🔴 Verrou circulaire — aucune issue connue, détail ci-dessous | `signatures_pv.rs::pv_valablement_signe` (orphelin) ; `meeting_use_cases.rs::attach_minutes` (inatteignable) | aucune — confirmé absent par `docs/personas/syndic.md` (2026-09-13) |
 | 11 | Syndic | Clôt l'assemblée | Art. 3.87 §4 | 🔴 Bloqué par le même verrou que l'étape 10 | `meeting.rs::assert_can_complete` — `MinutesDraftMissing` | `meeting-complete-btn` (visible, **désactivé**), `meeting-complete-button-disabled-reason` |
 | 12 | Syndic | Transmet le PV au registre, sous trente jours | Art. 3.87 §12 | 🔴 Inatteignable (dépend de 10-11) | `consignation_pv.rs::echeance`/`EtatConsignation` (orphelin, seul `DELAI_JOURS` est lu, pour un rappel de tableau de bord) — `consignation_pv::tests::security_un_seul_destinataire_oublie_suffit_a_faire_defaut` | rappel `stats_repository_impl.rs:504-539` (« PV à transmettre sous N jours ») — pas d'action |
+
+**Note, étape 2.** L'ordre du jour se fixe avant la convocation, mais la
+résolution elle-même ne peut être créée qu'une fois le quorum constaté
+(étape 6) : `resolution_use_cases.rs::create_resolution` la refuse avant
+(Art. 3.87 §5, #271).
+
+**Note, étape 5 (constat du 2026-12-24).** Une procuration ne peut pas être
+votée depuis l'écran. `ResolutionVotePanel.svelte` envoie toujours l'appelant
+comme `owner_id` ; `cast_vote` attend le mandant dans `owner_id`, l'appelant
+dans `proxy_owner_id`, et une procuration enregistrée sur la convocation. Le
+refus est le bon comportement du serveur ; c'est l'écran qui ne sait pas
+désigner le mandant ni son lot.
+
+**Note, étape 6.** Le total des quotités est celui de l'acte de base de l'ACP.
+Le serveur ignore le total saisi à l'écran.
 
 ## Ce que la règle non appliquée doit devenir visible (étape 4, #784)
 
@@ -172,17 +187,17 @@ qui accompagne ce document est un document public.
 - **François**, syndic — crée l'AG, convoque, constate le quorum, clôt le
   vote, tente de clôturer l'assemblée.
 - **Alice**, copropriétaire (présidente du conseil de copropriété dans le
-  seed) — reçoit/consulte l'AG, vote (avec procuration démontrée pour un
-  second copropriétaire absent).
+  seed) — reçoit/consulte l'AG, vote pour son lot.
 
 ## Le test e2e multi-session
 
 [`frontend/tests/e2e/scenarios/assemblee-generale-cycle-de-vie.scenario.ts`](../../frontend/tests/e2e/scenarios/assemblee-generale-cycle-de-vie.scenario.ts)
-joue les étapes 1, 3, 4, 6, 7 (avec procuration), 8, 9 au navigateur, avec
+joue les étapes 1, 3, 4, 6, 7 (vote direct), 8, 9 au navigateur, avec
 cinq bascules de session (`humanLogin` syndic → owner → syndic → owner →
 syndic — jamais un seul login pour tout, règle 9 de `.claude/rules/CRITICAL.md`).
-L'étape 2 (ordre du jour) est amorcée par requête directe, commentée comme
-telle : aucune UI n'existe pour la jouer autrement. Les étapes 10-12 sont
+L'étape 2 (ordre du jour) et la création de la résolution, après le quorum,
+sont amorcées par requête directe, commentées comme telles : aucune UI
+n'existe pour les jouer autrement. Les étapes 10-12 sont
 jouées jusqu'au constat du blocage : le test clique jusqu'à
 `meeting-complete-btn`, l'observe désactivé, et affirme la présence de
 `meeting-complete-button-disabled-reason` — la preuve, filmée, que le cycle
