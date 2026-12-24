@@ -2,13 +2,16 @@
 
 - **Statut** : signé par @gilmry le 2026-12-24, puis précisé le même jour par quatorze
   décisions du PO (D1 à D14, dans [validation.md](../conception/validation.md)) et par
-  trois droits (T10, G3, S1). La relecture par un juriste reste à faire.
+  trois droits (T10, G3, S1). D'autres choix sont décidés par délégation du PO. La
+  relecture par un juriste reste à faire.
 - **Date** : 2026-12-24
 - **Objet** : le jumeau numérique d'une association de copropriétaires belge.
 
 Chaque règle porte sa source :
 
 - **PO** : décidée par @gilmry le 2026-12-24.
+- **Décidé par délégation du PO** : tranchée le 2026-12-24 par la session principale, à qui
+  le PO a délégué ces choix. Celles qui touchent au droit ou aux comptes restent à confirmer.
 - **Proposé** : ajoutée à la rédaction, acceptée avec la signature.
 - **Loi** : lue dans le Code civil, Livre 3, version du 16 février 2026. Le détail
   et les sources sont dans [normes.md](normes.md). À confirmer par un juriste ou un
@@ -149,7 +152,7 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   ordre : le conseil, à défaut le président de la dernière assemblée, à défaut des
   copropriétaires ayant un cinquième des quotités. Le seul objet est de nommer un
   syndic. (Loi, 3.87 § 2) La personne qui convoque écrit ce seul point. (PO) Le cinquième
-  se prouve par une requête signée (G3). (Proposé)
+  se prouve par une requête signée (G3). (Décidé par délégation du PO)
 - **M21.** Sans syndic, la personne qui a convoqué (M7) tient la séance dans KoproGo :
   elle note présences et votes, puis dépose le PV signé. Ce droit vaut pour cette seule
   assemblée et s'éteint quand le PV est transmis. Il ne donne aucun autre pouvoir du
@@ -171,7 +174,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
 - **A1.** Un acte validé ne se modifie jamais. Cela vaut pour l'acte de base, les
   votes, les PV, les mandats et les comptes. (PO)
 - **A2.** On corrige par un second acte qui annule ou remplace. Les deux restent
-  visibles. (PO)
+  visibles. (PO) Un brouillon s'annule aussi, par la personne qui l'a encodé ou par le
+  syndic. (Décidé par délégation du PO)
 - **A3.** Un acte porte son auteur, son titre, sa date d'effet et sa date de
   validation. (Proposé)
 - **A4.** On peut lire l'ACP telle qu'elle était connue à une date passée. Une
@@ -180,7 +184,7 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   dans sa fiche, qu'on peut corriger ou effacer. (Proposé) Une personne sans accès, comme
   un fournisseur, un mandataire d'un jour ou une partie adverse, est citée par son nom, par
   la personne qui encode. (PO) Un copropriétaire est toujours cité par son identifiant,
-  sinon G11 et l'accès aux litiges ne jouent pas. (Proposé)
+  sinon G11 et l'accès aux litiges ne jouent pas. (Décidé par délégation du PO)
 
 - **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
   authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
@@ -189,6 +193,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   l'assemblée. Il s'inscrit avec sa pièce et produit les effets d'une décision.
   (Loi, 3.89 § 8 ; 3.92) Le syndic ou l'administrateur l'inscrit : un syndic ne bloque pas
   le jugement qui l'écarte. (PO)
+- **A8.** Une décision prise avant l'inscription de l'ACP se prouve par son PV, déposé comme
+  pièce. Elle peut fonder un budget et un contrat, et se montre partout comme antérieure.
+  Elle ne fonde ni une délégation, ni un pouvoir de valider, de payer ou d'appeler : il faut
+  alors une décision prise dans KoproGo. (Décidé par délégation du PO)
 
 ## 6. L'acte de base et les lots
 
@@ -197,7 +205,7 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
 - **B2.** Il ne change que par un acte modificatif, qui cite sa pièce. (PO) Cet acte
   est authentique. Il suit une décision de l'assemblée, un jugement ou, avant la
   réception provisoire, le droit des premiers signataires. (Loi, 3.85 §§ 1er et 2) Il dit
-  de quels lots viennent les lots nouveaux. (Proposé)
+  de quels lots viennent les lots nouveaux. (Décidé par délégation du PO)
 - **B3.** Un lot en indivision ou démembré (usufruit, emphytéose, superficie, usage,
   habitation) désigne un seul mandataire. Sinon sa participation est suspendue.
   (Loi, 3.87 § 1er) L'administrateur l'inscrit, sur l'écrit des titulaires. (PO)
@@ -272,7 +280,7 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   premier. (Loi, 3.87 §§ 5 et 8) L'arrivée d'un retardataire se note comme un départ. Une
   erreur de séance se corrige avant le PV signé, et la trace reste. Si la présence à
   l'ouverture était fausse, le quorum est recalculé, et sans quorum les votes tombent.
-  (PO pour la correction, Proposé pour l'effet)
+  (PO pour la correction ; l'effet est décidé par délégation du PO)
 - **G18.** L'assemblée est présidée par un copropriétaire. Le secrétaire est désigné à
   l'ouverture. (Loi, 3.87 §§ 5 et 10)
 - **G19.** Une procuration nomme son mandataire et vaut pour une assemblée, et pour la
@@ -286,9 +294,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
 - **G22.** À l'assemblée ordinaire, le syndic remet une évaluation des contrats
   réguliers, et le conseil, s'il existe, son rapport. (Loi, 3.89 § 5, 12° ; 3.90 § 4)
 
-- **G23.** Seul un copropriétaire propose un point ou signe une requête. Un membre du
-  conseil le fait sous son titre de copropriétaire. Le syndic, lui, compose l'ordre du
-  jour. (PO)
+- **G23.** Un copropriétaire propose un point. Le conseil aussi, par écrit. (Loi, 3.87 § 3)
+  Un membre du conseil propose alors en son nom, sous ce titre. (Décidé par délégation du PO)
+  Seul un copropriétaire signe une requête. Le syndic, lui, compose l'ordre du jour. (PO)
 
 ### La nature décide de la majorité
 
@@ -320,9 +328,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   jours. (Loi, 3.89 § 5, 5° ; 3.94 §§ 1er et 2)
 - **C8.** La part du vendeur dans le roulement lui est remboursée et elle est appelée auprès
   de l'acheteur. La réserve reste à l'ACP. (Loi, 3.94 § 5) Cette part se calcule sur le
-  roulement constitué au début de l'exercice, selon les quotités du lot. (Proposé, à
-  confirmer par un comptable) Le syndic constate l'acte de vente avec sa pièce, et
-  l'administrateur confirme le nouveau titulaire du lot. (PO)
+  roulement constitué au début de l'exercice, selon les quotités du lot.
+  (Décidé par délégation du PO, à confirmer par un comptable) Le syndic constate l'acte de
+  vente avec sa pièce, et l'administrateur confirme le nouveau titulaire du lot. (PO)
 - **C9.** Sous vingt lots, la comptabilité simplifiée suffit. À partir de vingt, le
   plan comptable normalisé est obligatoire. (Loi, 3.89 § 5, 15°)
 - **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
@@ -342,7 +350,7 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
 - **C15.** Le syndic informe sans délai les copropriétaires des actions en justice, par
   ou contre l'ACP. (Loi, 3.92 § 1er) La partie adverse ne lit pas la correspondance avec
   l'avocat de l'ACP, ni comme copropriétaire, ni comme membre du conseil. (PO) Il en va de
-  même sous tout autre titre. (Proposé)
+  même sous tout autre titre. (Décidé par délégation du PO)
 - **C16.** La comptabilité simplifiée montre au moins : recettes et dépenses,
   trésorerie, mouvements en espèces et en compte, les deux fonds, créances et dettes
   de chacun. (Loi, 3.89 § 5, 15°)
@@ -352,17 +360,21 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
 - **C19.** À tout moment : trésorerie + ce qu'on doit à l'ACP = roulement + réserve + ce que
   l'ACP doit. (PO, à confirmer par un comptable) Le solde d'un lot est son solde de départ,
   plus ce qu'il a payé, moins ce qu'on lui a appelé. À la clôture, l'écart entre les appels
-  hors réserve et sa part des charges lui est rendu ou réclamé. (Proposé)
+  hors réserve et sa part des charges lui est rendu ou réclamé. (Décidé par délégation du
+  PO, à confirmer par un comptable)
 - **C20.** Un exercice dure douze mois. Le ROI fixe son début, sinon c'est le 1er janvier.
   Le suivant s'ouvre seul quand le précédent finit, sauf si l'ACP a atteint vingt lots
-  (C17). Seule la clôture demande un acte. (Proposé)
+  (C17). Seule la clôture demande un acte. (Décidé par délégation du PO, à confirmer par un
+  comptable)
 
 ## 9. L'administrateur
 
 - **S1.** Il ne voit que ce qu'il inscrit : ACP, personnes, titres. (PO) Pour confirmer un
   titre ou un titulaire, il lit la seule pièce qui le prouve : le PV signé qui nomme la
   personne, ou l'acte de vente du lot. La confirmation donnée, il ne la lit plus. (PO,
-  Proposé pour la fin de lecture)
+  puis décidé par délégation du PO pour la fin de lecture) Pour une vente, l'avis du notaire
+  suffit, ou l'acte avec le prix masqué : l'écran le conseille au syndic. Une délégation se
+  confirme sur ce que montre le titre, sans lire son document. (Décidé par délégation du PO)
 - **S2.** Pour dépanner, il ouvre un accès motivé, limité dans le temps, visible de
   l'ACP et en lecture seule. (PO)
 - **S3.** Il n'inscrit aucun titre à son propre nom. (Proposé)
@@ -443,6 +455,16 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
    PV, même si elle est candidate ? (M21)
 10. Le dossier de vente contient-il les six informations et les quatre relevés attendus,
     et la liste des participants pour le notaire ? (C7, B9)
-11. L'administrateur lit l'acte de vente entier pour confirmer le titulaire. Faut-il lui
-    cacher le prix ? (S1)
-12. Les règles marquées « Loi » sont-elles exactes et complètes ?
+11. L'administrateur lit l'acte de vente pour confirmer le titulaire. L'écran conseille de
+    masquer le prix. Faut-il l'imposer, et l'avis du notaire suffit-il ? (S1)
+12. Une proposition « du conseil » demande-t-elle une décision du conseil, ou un membre
+    suffit-il ? (G23)
+13. Une décision prise avant l'inscription, prouvée par son PV, suffit-elle pour appeler des
+    fonds sur un budget ou signer un contrat ? (A8)
+14. Le cinquième des quotités se prouve-t-il par une requête signée ? (M7)
+15. Peut-on fermer à la partie adverse, même syndic ou commissaire, tout ce qui touche à son
+    procès ? (C15)
+16. Quand la présence à l'ouverture était fausse, les votes tombent-ils avec le quorum ? (G17)
+17. L'acte modificatif doit-il dire de quels lots viennent les nouveaux ? (B2)
+18. Citer les copropriétaires par un identifiant suffit-il dans un acte ? (A5)
+19. Les règles marquées « Loi » sont-elles exactes et complètes ?

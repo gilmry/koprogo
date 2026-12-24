@@ -18,7 +18,16 @@
 - L'exemple d'une arrivée en séance gardait le quorum d'avant. Corrigé : cinq personnes, 850 quotités.
 - Le contrat laissait l'administratrice lire le document d'une délégation. Aucune règle ne le permet.
   Retiré : le titre à confirmer montre déjà la personne, les pouvoirs et les dates.
-- La loi admet aussi les propositions écrites du conseil (3.87 § 3), pas la règle G23. À trancher.
+- La loi admet aussi les propositions écrites du conseil (3.87 § 3), que G23 refusait.
+
+## Décidé par délégation du PO
+
+- Le conseil propose en son nom (G23). Chacun annule le brouillon qu'il a encodé (A2).
+- Une décision d'avant l'inscription, avec son PV, fonde un budget ou un contrat, jamais une
+  délégation ni un pouvoir (A8, règle nouvelle).
+- Une délégation se confirme sans lire son document. L'écran conseille l'avis du notaire, ou l'acte
+  avec le prix masqué (S1).
+- M7, C8, C15, S1, B2, A5, G17, C19 et C20 : acceptées. Sept questions de plus pour le juriste.
 
 ## Pas fait
 

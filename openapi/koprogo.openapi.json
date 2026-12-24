@@ -4436,6 +4436,7 @@
                       "motif": "Le hall est encombré.",
                       "nature": "travaux_parties_communes",
                       "recue_le": "2027-01-15T10:00:00+01:00",
+                      "au_nom_du_conseil": false,
                       "inscrite_a": "prochaine_assemblee"
                     }
                   ],
@@ -4976,6 +4977,7 @@
                   "motif": "Le hall est encombré.",
                   "nature": "travaux_parties_communes",
                   "recue_le": "2027-01-15T10:00:00+01:00",
+                  "au_nom_du_conseil": false,
                   "inscrite_a": "prochaine_assemblee"
                 }
               }
@@ -5089,7 +5091,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Un copropriétaire, ou un membre du conseil au nom du conseil. Le titre sous lequel on agit le dit (G23)."
       }
     },
     "/api/v1/acps/{acp}/requetes": {
@@ -6977,9 +6980,10 @@
                   "$ref": "#/components/schemas/Refus"
                 },
                 "example": {
-                  "code": "champ_invalide",
-                  "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué."
+                  "code": "regle_non_respectee",
+                  "message": "Cette assemblée est postérieure à l'inscription de l'ACP.",
+                  "action": "Citez le point de l'ordre du jour.",
+                  "regle": "A8"
                 }
               }
             }
@@ -7045,7 +7049,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Avec « point » : mis au vote. Avec « decision_anterieure » : déjà voté avant l'inscription de l'ACP, PV à l'appui (A8). L'un ou l'autre, jamais les deux."
       }
     },
     "/api/v1/acps/{acp}/contrats": {
@@ -7600,7 +7605,8 @@
                       "piece": "0193f0a1-7c00-7000-8000-000000000058",
                       "fonds": "roulement"
                     }
-                  ]
+                  ],
+                  "par_moi": true
                 }
               }
             }
@@ -7855,7 +7861,8 @@
                           "piece": "0193f0a1-7c00-7000-8000-000000000058",
                           "fonds": "roulement"
                         }
-                      ]
+                      ],
+                      "par_moi": true
                     }
                   ],
                   "suivant": "curseur-opaque"
@@ -8226,7 +8233,7 @@
             }
           }
         },
-        "description": "Un brouillon s'annule aussi. La clôture refuse tout brouillon restant : on le valide ou on l'annule."
+        "description": "Un brouillon s'annule aussi, par la personne qui l'a encodé ou par le syndic. Une charge validée demande le pouvoir de valider. La clôture refuse tout brouillon restant : on le valide ou on l'annule."
       }
     },
     "/api/v1/acps/{acp}/charges/{charge}/paiement": {
@@ -12493,7 +12500,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000008",
-            "description": "Exigée pour valider, payer ou appeler (T4 bis)."
+            "description": "Exigée pour valider, payer ou appeler (T4 bis). Prise dans KoproGo : une décision antérieure n'est pas acceptée (A8)."
           }
         }
       },
@@ -13699,6 +13706,7 @@
           "intitule",
           "motif",
           "recue_le",
+          "au_nom_du_conseil",
           "inscrite_a"
         ],
         "properties": {
@@ -13763,6 +13771,11 @@
             "type": "string",
             "example": "2027-01-15T10:00:00+01:00",
             "format": "date-time"
+          },
+          "au_nom_du_conseil": {
+            "type": "boolean",
+            "example": false,
+            "description": "Vrai si elle est faite sous un titre de membre du conseil (G23)."
           },
           "inscrite_a": {
             "type": "string",
@@ -14639,8 +14652,7 @@
           "exercice",
           "nature",
           "lignes",
-          "reserve_centimes",
-          "point"
+          "reserve_centimes"
         ],
         "properties": {
           "exercice": {
@@ -14674,7 +14686,15 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000011",
-            "description": "Le point de l'ordre du jour qui le met au vote."
+            "description": "Le point de l'ordre du jour qui le met au vote. Exigé, sauf avec « decision_anterieure »."
+          },
+          "decision_anterieure": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DecisionAnterieure"
+              }
+            ],
+            "description": "À la place de « point » : le budget est déjà voté (A8)."
           }
         }
       },
@@ -14689,7 +14709,6 @@
           "total_centimes",
           "reserve_centimes",
           "reserve_minimum_centimes",
-          "point",
           "lignes"
         ],
         "properties": {
@@ -14743,6 +14762,14 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000011"
+          },
+          "decision_anterieure": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DecisionAnterieure"
+              }
+            ],
+            "description": "Présente : le budget a été voté avant l'inscription de l'ACP."
           },
           "decision": {
             "type": "string",
@@ -14808,7 +14835,15 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000008",
-            "description": "Exigée d'un contrat lié au syndic (C6) ou plus long que son mandat (M13)."
+            "description": "Exigée d'un contrat lié au syndic (C6) ou plus long que son mandat (M13), sauf avec « decision_anterieure »."
+          },
+          "decision_anterieure": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DecisionAnterieure"
+              }
+            ],
+            "description": "À la place de « decision », avec son PV (A8)."
           },
           "devis": {
             "type": "array",
@@ -14895,7 +14930,15 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000008",
-            "description": "Exigée d'un contrat lié au syndic (C6) ou plus long que son mandat (M13)."
+            "description": "Exigée d'un contrat lié au syndic (C6) ou plus long que son mandat (M13), sauf avec « decision_anterieure »."
+          },
+          "decision_anterieure": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DecisionAnterieure"
+              }
+            ],
+            "description": "À la place de « decision », avec son PV (A8)."
           },
           "devis": {
             "type": "array",
@@ -15138,7 +15181,8 @@
           "piece",
           "iban_change",
           "concerne_le_syndic",
-          "parts"
+          "parts",
+          "par_moi"
         ],
         "properties": {
           "identifiant": {
@@ -15240,6 +15284,11 @@
             "items": {
               "$ref": "#/components/schemas/Part"
             }
+          },
+          "par_moi": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si j'ai encodé cette charge : tant qu'elle est en brouillon, je peux l'annuler (A2)."
           }
         }
       },
@@ -16331,7 +16380,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000056",
-            "description": "L'acte, ou l'avis du notaire."
+            "description": "L'avis du notaire, ou l'acte avec le prix masqué de préférence : l'administratrice lit cette pièce (S1)."
           }
         }
       },
@@ -17558,6 +17607,33 @@
               "example": "0193f0a1-7c00-7000-8000-000000000011"
             },
             "description": "Les points dont le vote tombe, si la correction fait perdre le quorum."
+          }
+        }
+      },
+      "DecisionAnterieure": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Une décision prise avant l'inscription de l'ACP, prouvée par son PV. Elle fonde un budget ou un contrat, jamais une délégation ni un pouvoir (A8). L'écran la montre comme antérieure.",
+        "required": [
+          "assemblee_le",
+          "intitule",
+          "piece"
+        ],
+        "properties": {
+          "assemblee_le": {
+            "type": "string",
+            "example": "2026-03-13",
+            "format": "date"
+          },
+          "intitule": {
+            "type": "string",
+            "example": "Budget ordinaire 2027"
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000020",
+            "description": "Le PV, pièce commune."
           }
         }
       },

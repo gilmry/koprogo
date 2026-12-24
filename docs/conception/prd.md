@@ -3,7 +3,8 @@
 - **Statut** : validé par @gilmry le 2026-12-24, puis précisé le même jour par les
   décisions D1 à D14 ([validation.md](validation.md)) et par trois droits : l'administratrice
   confirme une délégation (FR-006), un copropriétaire dépose sa requête signée (FR-025),
-  l'administratrice lit l'acte de vente qu'elle confirme (FR-013, FR-043).
+  l'administratrice lit l'acte de vente qu'elle confirme (FR-013, FR-043). D'autres choix
+  sont décidés par délégation du PO (FR-006, 020, 030, 032, 036, 043).
 - **Date** : 2026-12-24
 - **Vient de** : [product-brief.md](product-brief.md), version 2
 - **S'appuie sur** : [modele-de-domaine.md](../domaine/modele-de-domaine.md) (règles
@@ -241,18 +242,21 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Avec une décision qui l'autorise pour un an, Anne valide jusqu'à cette date.
   - Bruno prépare la délégation d'Anne. Elle n'ouvre rien tant que Sofia, administratrice,
     ne l'a pas confirmée. Après deux jours d'attente, l'ACP est prévenue.
+  - Sofia confirme sur ce que montre le titre : personne, pouvoirs, dates. Elle ne lit pas le
+    document.
   - Bruno ne sait jamais si Anne avait déjà un compte.
   - La décision qui nomme Karim dit ses pouvoirs : encoder, valider, payer, appeler.
   - Karim, mandaté par l'ACP, garde son accès au départ de Bruno. Anne perd le sien.
 - **Tests** :
   - `@happy` : délégation d'encodage préparée par Bruno, confirmée par Sofia ; puis de
     validation, avec la décision citée.
-  - `@negative` : délégation de validation sans décision ; Anne encode avant la
+  - `@negative` : délégation de validation sans décision, ou avec un PV d'avant
+    l'inscription de l'ACP (A8) ; Anne encode avant la
     confirmation.
   - `@edge` : le mandat du syndic finit avant la délégation, qui s'éteint avec lui ; il finit
     avant la confirmation, qui est alors refusée.
   - `@security` : redéléguer est refusé ; appartenir au cabinet n'ouvre rien ; Bruno ne
-    confirme pas la délégation qu'il a préparée.
+    confirme pas la délégation qu'il a préparée ; Sofia n'ouvre pas son document.
 
 #### FR-007 : Dépanner une ACP
 - **En tant qu'**administratrice, **je veux** un accès court et motivé, **afin d'**aider
@@ -442,12 +446,13 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     affiche deux tiers, et personne ne peut le changer.
   - Une proposition de Nadia reçue trois semaines avant la période y figure. Reçue trop
     tard, elle passe à l'assemblée suivante, et Nadia le sait.
+  - Paul, membre du conseil, propose un point au nom du conseil. L'ordre du jour le dit.
 - **Tests** :
-  - `@happy` : comptes, budgets, toiture, nomination du syndic.
+  - `@happy` : comptes, budgets, toiture, nomination du syndic ; proposition du conseil.
   - `@negative` : point sans nature.
   - `@edge` : proposition reçue exactement trois semaines avant ; deux budgets annexés.
-  - `@security` : une majorité envoyée par l'écran est refusée ; Paul propose un point comme
-    copropriétaire, pas sous son titre de membre du conseil.
+  - `@security` : une majorité envoyée par l'écran est refusée ; Nadia, qui n'est pas
+    au conseil, ne propose pas en son nom ; ni le commissaire, ni un délégué ne proposent.
 
 #### FR-021 : Convoquer
 - **En tant que** syndic, **je veux** convoquer dans les formes, **afin que**
@@ -591,18 +596,21 @@ lots.
 #### FR-030 : Préparer les budgets
 - **En tant que** syndic, **je veux** proposer deux budgets, **afin que** l'assemblée
   les vote.
-- **Règles** : C2, C9, C10. **Loi** : 3.86 § 3, 3.89 § 5, 15° et 16°. **Brief** :
+- **Règles** : A8, C2, C9, C10. **Loi** : 3.86 § 3, 3.89 § 5, 15° et 16°. **Brief** :
   capacité 5.
 - **Critères** :
   - Budgets ordinaire et extraordinaire sont joints à l'ordre du jour.
   - Charges ordinaires de l'an passé : 12 000 €. Une réserve sous 600 € est signalée,
     sauf renonciation votée aux quatre cinquièmes.
+  - À la reprise, le budget 2027 a été voté avant l'inscription de l'ACP : Bruno l'inscrit avec
+    le PV. Il est voté, affiché « décision antérieure », et permet d'appeler.
 - **Tests** :
-  - `@happy` : deux budgets votés.
-  - `@negative` : un seul budget à l'ordre du jour.
+  - `@happy` : deux budgets votés ; un budget antérieur, avec son PV.
+  - `@negative` : un seul budget à l'ordre du jour ; budget antérieur sans PV.
   - `@edge` : réception provisoire il y a cinq ans jour pour jour ; première année sans
     exercice précédent.
-  - `@security` : un budget non voté ne permet aucun appel.
+  - `@security` : un budget non voté ne permet aucun appel ; une décision datée d'après
+    l'inscription n'est pas acceptée comme antérieure ; le PV est lisible de tous.
 
 #### FR-031 : Encoder et répartir une charge
 - **En tant que** comptable, **je veux** encoder une facture, **afin que** chacun
@@ -629,15 +637,16 @@ lots.
   - La charge cite son fondement : budget, décision ou acte conservatoire.
   - Bruno se fait rembourser des timbres : la dépense a sa pièce, et le conseil ou le
     commissaire la voit marquée « syndic ».
-  - Une erreur se corrige par une annulation, puis une nouvelle charge. Cela vaut aussi pour
-    un brouillon.
+  - Une erreur se corrige par une annulation, puis une nouvelle charge. Anne annule
+    seule le brouillon qu'elle a encodé. Bruno, lui, peut annuler tout brouillon.
   - Au paiement, le produit montre l'IBAN validé. S'il a changé, il refuse : on annule et on
     réencode.
 - **Tests** :
   - `@happy` : validation, virement préparé, paiement constaté.
   - `@negative` : dépense de réserve payée par le roulement ; charge sans fondement.
   - `@edge` : validation le dernier jour du mandat ; deux validations simultanées.
-  - `@security` : Anne, sans décision d'assemblée, ne valide pas ; sans syndic, rien ne
+  - `@security` : Anne, sans décision d'assemblée, ne valide pas, n'annule ni une
+    charge validée, ni le brouillon d'une autre personne ; sans syndic, rien ne
     se paie ; un IBAN de fournisseur changé demande une nouvelle validation.
 
 #### FR-033 : Appeler les fonds
@@ -693,7 +702,7 @@ lots.
 #### FR-036 : Inscrire un contrat
 - **En tant que** syndic, **je veux** inscrire les contrats de l'ACP, **afin de**
   rattacher les factures et de montrer les liens d'intérêt.
-- **Règles** : C6, C12, C18, G22, M3, M12, M13. **Loi** : 3.89 § 1 et § 5, 8° et 11° à 13°.
+- **Règles** : A8, C6, C12, C18, G22, M3, M12, M13. **Loi** : 3.89 § 1 et § 5, 8° et 11° à 13°.
   **Brief** : capacité 5.
 - **Critères** :
   - Au-dessus du seuil voté, le contrat cite plusieurs devis et leur cahier des charges.
@@ -702,13 +711,16 @@ lots.
   - Chaque contrat régulier reçoit une évaluation, jointe à l'assemblée ordinaire.
   - Un contrat avec un proche du syndic cite la décision qui l'autorise.
   - Un contrat plus long que le mandat demande une décision expresse.
+  - Une décision d'avant l'inscription de l'ACP est acceptée avec son PV, et affichée comme
+    antérieure.
   - Tout copropriétaire lit les contrats.
 - **Tests** :
-  - `@happy` : contrat d'entretien d'un an.
+  - `@happy` : contrat d'entretien d'un an ; contrat fondé sur une décision antérieure.
   - `@negative` : contrat lié au syndic sans décision ; un seul devis au-dessus du seuil,
     sans motif.
   - `@edge` : fin du contrat le jour de la fin du mandat.
-  - `@security` : la décision citée doit être de la même ACP, et non annulée.
+  - `@security` : la décision citée doit être de la même ACP, et non annulée ; une
+    décision datée d'après l'inscription n'est pas acceptée comme antérieure.
 
 ### Module : Dossier
 
@@ -770,10 +782,13 @@ lots.
     charge à cheval sur cette date est partagée au jour près.
   - Bruno constate l'acte avec sa pièce. Sofia lit cet acte, et lui seul, puis confirme le
     nouveau titulaire. Elle ne voit ni les six informations, ni les relevés.
+  - La pièce peut être l'avis du notaire, ou l'acte avec le prix masqué. L'écran le conseille à
+    Bruno avant le dépôt.
   - Après l'acte : la part du lot A2 dans le roulement de 3 000,00 €, soit 480,00 €, est
     remboursée à Nadia et appelée chez l'acheteur. La réserve ne bouge pas.
 - **Tests** :
-  - `@happy` : vente du lot A2 par Nadia, de la demande du notaire à la confirmation.
+  - `@happy` : vente du lot A2 par Nadia, de la demande du notaire à la confirmation, sur
+    l'avis du notaire.
   - `@negative` : transfert sans date d'acte, ou sans l'acte.
   - `@edge` : appel voté entre le compromis et l'acte, avec puis sans procuration de
     l'acheteur ; décès au lieu d'une vente.
@@ -973,6 +988,7 @@ met à jour ni ne se supprime en SQL.
 
 - L'égalité de la reprise et de l'état des comptes, et le solde d'un lot (C19).
 - La base du roulement remboursé à la vente : celui du début de l'exercice (C8).
+- L'exercice : douze mois, début fixé par le ROI, ouverture sans acte (C20).
 - La TVA sur les factures : la 0.1.0 encode des montants TVA comprise.
 
 ### Encore ouvert
@@ -1009,6 +1025,7 @@ met à jour ni ne se supprime en SQL.
 | A5 | FR-045 |
 | A6 | FR-032 |
 | A7 | FR-026 |
+| A8 | FR-030 |
 | B1 | FR-011 |
 | B2 | FR-012 |
 | B3, B4 | FR-013 |

@@ -55,6 +55,7 @@ de base dit autre chose, et le signale.
 | Propositions reçues trois semaines avant le premier jour de la période annuelle : inscrites. Les autres passent à l'assemblée suivante | 3.87 §§ 3 et 4 |
 | Convocation quinze jours avant au moins, sauf urgence | 3.87 § 3 |
 | Par recommandé, sauf accord individuel, explicite et écrit pour un autre moyen | 3.87 § 3 |
+| Le syndic inscrit les propositions écrites des copropriétaires et du conseil de copropriété, reçues à temps | 3.87 § 3 |
 | Présidée par un copropriétaire | 3.87 § 5 |
 | Une procuration notariée peut valoir pour plusieurs assemblées | 3.87 § 7 |
 | Quorum au début de séance : plus de la moitié des copropriétaires **et** au moins la moitié des quotes-parts, **ou** plus des trois quarts des quotes-parts | 3.87 § 5 |
