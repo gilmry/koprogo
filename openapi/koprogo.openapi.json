@@ -12674,6 +12674,15 @@
                 "example": {
                   "elements": [
                     {
+                      "le": "2027-04-12T10:15:00+02:00",
+                      "nature": "second_facteur_retire",
+                      "texte": "Le second facteur de Bruno Exemple a été retiré le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP avant d'en avoir préparé un nouveau. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
+                      "courriel": "envoye",
+                      "a_poster": [
+                        "0193f0a1-7c00-7000-8000-000000000033"
+                      ]
+                    },
+                    {
                       "le": "2027-04-02T10:00:00+02:00",
                       "nature": "decision_anterieure",
                       "texte": "Le syndic a inscrit le budget ordinaire 2027, voté le 12 décembre 2026, avant KoproGo. Le PV est joint. S'il est faux, dites-le au syndic et au conseil.",
@@ -18927,7 +18936,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000019",
-            "description": "L'appel que celui-ci renvoie, ou qui est passé du vendeur à l'acheteur. Il garde le rang de cet appel dans l'ordre des dettes. Passé du vendeur, il garde aussi son échéance ou, si elle est dépassée, échoit le jour de la confirmation."
+            "description": "L'appel que celui-ci renvoie, ou qui est passé du vendeur à l'acheteur. L'acheteur reçoit cet identifiant, mais lire l'appel qu'il désigne lui répond comme pour un appel inconnu (C8). Le nouvel appel garde le rang de l'ancien dans l'ordre des dettes. Passé du vendeur, il garde aussi son échéance ou, si elle est dépassée, échoit le jour de la confirmation."
           },
           "nature": {
             "type": "string",
@@ -20440,7 +20449,7 @@
               "second_facteur_retire"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Un geste sensible vient en premier, nommé, dans un courriel groupé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069)."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » vient en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce."
           },
           "texte": {
             "type": "string",

@@ -1327,6 +1327,10 @@ lots.
     ou acte modificatif), et mène au PV.
   - Compte bancaire de l'ACP inscrit ou changé : tous sont prévenus aussitôt. Dans un courriel
     groupé, ce geste vient en premier, nommé.
+  - Second facteur retiré : cette ligne vient avant toutes les autres dans un courriel groupé, même un
+    changement de compte. Le courriel ne nomme personne. L'annonce, dans le produit, dit qui et quand,
+    jamais pourquoi. Le texte est fixé dans [securite.md, § 5](securite.md#5-ce-que-chaque-test-doit-voir).
+    (Décidé par délégation du PO)
   - Convocation, PV et appel de fonds ont aussi leur annonce. Elle mène au document, sans second
     courriel.
   - Omar n'a pas de courriel : le syndic et le conseil voient qu'il faut lui poster l'annonce,
@@ -1335,11 +1339,13 @@ lots.
   - `@happy` : mandat échu ; budget antérieur inscrit par Bruno, Nadia et Lin sont prévenus ;
     Paul, du conseil, voit qu'il faut poster l'annonce à Omar.
   - `@negative` : courriel en échec, l'annonce reste visible.
-  - `@edge` : dix annonces le même jour, un seul courriel ; Omar, sans courriel, est à prévenir
-    sur papier ; un même PV cité par deux budgets donne deux annonces.
-  - `@security` : le courriel ne contient ni montant, ni IBAN, ni donnée d'un autre ; une
-    décision antérieure n'entre jamais sans son annonce, même si le courriel échoue ; une
-    annonce ne mène qu'à ce que la personne peut lire ; Nadia ne voit pas à qui poster.
+  - `@edge` : dix annonces le même jour, un seul courriel ; Omar, sans courriel, est à prévenir sur
+    papier ; un même PV cité par deux budgets donne deux annonces ; le même jour, un second facteur
+    retiré, un compte changé et un titre inscrit : un seul courriel, dans cet ordre.
+  - `@security` : le courriel ne contient ni montant, ni IBAN, ni donnée d'un autre ; une décision
+    antérieure n'entre jamais sans son annonce, même si le courriel échoue ; une annonce ne mène
+    qu'à ce que la personne peut lire ; Nadia ne voit pas à qui poster ; le courriel sur le second
+    facteur de Bruno ne contient pas son nom.
 
 ### Module : Serveur
 
@@ -1368,8 +1374,12 @@ lots.
   - Chaque ACP où Bruno a un titre qui exige le second facteur en est prévenue, dans la même
     transaction. L'annonce dit qui et quand, jamais pourquoi. Pour une administratrice, toutes les
     ACP inscrites sont prévenues. Bruno reçoit aussi un courriel.
+  - Les textes de l'annonce et des courriels, leurs destinataires et le contenu du motif sont fixés dans
+    [securite.md, § 5](securite.md#5-ce-que-chaque-test-doit-voir). Le motif nomme une fonction, jamais
+    une personne.
   - Chaque usage de la commande laisse une trace : quel geste, sur quel identifiant de personne,
-    quand, et le motif donné. Ni nom, ni courriel, ni secret, ni lien n'y figurent.
+    quand, et le motif donné. Ni nom, ni courriel, ni secret, ni lien n'y figurent. La trace
+    s'ajoute, et l'application ne peut ni la modifier, ni la supprimer.
 - **Tests** :
   - `@happy` : serveur neuf, Sofia est créée, active son accès, puis inscrit Les Tilleuls ; second
     facteur de Bruno retiré, Bruno en prépare un autre et convoque.
