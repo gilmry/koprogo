@@ -1,6 +1,6 @@
 # ADR 0062 : l'ACP est souveraine, on y accède par qualité ou par mandat
 
-- **Status**: Proposed (direction donnée par @gilmry le 2026-12-24 ; texte à relire et à signer)
+- **Status**: Proposed (direction donnée par @gilmry le 2026-12-24 ; texte à relire et à signer). Le détail et les décisions du même jour sont dans le [modèle de domaine](../domaine/modele-de-domaine.md), qui prime en cas d'écart
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance / Security
 - **Authors**: @gilmry (décision) + Claude (rédaction)
@@ -109,31 +109,13 @@ possible, par une nouvelle version qui cite l'acte modificatif.
 | `organization_id` sur une donnée d'ACP | retiré, ou `auteur_mandataire_id` pour la trace |
 | `subscription_plan`, `max_buildings`, `max_users` | retirés : aucune offre payante |
 
-## À trancher à la signature
+## Mise en œuvre
 
-1. **Le nom.** Recommandé : `Mandataire`, avec `Syndic` comme nature du mandat.
-   `Syndic` seul entre en collision avec le rôle du même nom, et un comptable
-   externe n'est pas un syndic.
-2. **La lecture par l'administrateur.** Aujourd'hui il passe toutes les gardes.
-   Recommandé : aucune lecture des comptes ou des votes par défaut, et un accès
-   de dépannage motivé, borné et visible de l'ACP.
-3. **Le syndic sortant.** Recommandé : lecture coupée à la fin du mandat, sauf le
-   temps de la passation. La conservation de ses propres archives demande un avis
-   juridique (déjà hors champ de l'ADR 0045).
-
-## Ordre des travaux
-
-1. Signer cette ADR ; valider l'ADR 0045 ; corriger les textes lus par les agents.
-2. Garde statique : le nombre de prédicats par `organization_id` et de cas
-   d'usage sans `AccesAcp` ne peut que baisser.
-3. Lot 2 (#1057) : table des mandats, reprise de l'existant, passation.
-4. Lot 3 (#1058) : `AccesAcp`, contexte par contexte. Assemblées et comptabilité
-   d'abord. Chaque contexte porte ses tests : autre ACP, mandat échu, mandat
-   futur, copropriétaire ayant vendu, collaborateur non désigné.
-5. Lot 4 (#1059) : `acp_id` partout, puis retrait de `organization_id`.
-6. Renommage en `Mandataire`, **en dernier** et sans autre changement. Renommer
-   d'abord donnerait un nom juste à un contrôle encore faux.
-7. Lot 5 (#1060) : isolation par ACP en base, seconde barrière.
+Le 2026-12-24, @gilmry a décidé de repartir d'un nouveau code plutôt que de
+corriger l'ancien. Les points laissés ouverts par la première rédaction (nom,
+lecture par l'administrateur, comptable, mandat échu) sont tranchés ou proposés
+dans le modèle de domaine. Les lots #1057 à #1060 seront triés avec les autres
+issues.
 
 ## Conséquences
 
