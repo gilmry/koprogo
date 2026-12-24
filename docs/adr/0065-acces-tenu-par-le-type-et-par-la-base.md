@@ -114,3 +114,25 @@ Le texte signé reste tel quel au-dessus. Il est complété ainsi.
    l'autorisation. Le serveur ne la relit jamais. Un test la compare à la matrice, pour chaque rôle.
 10. **Une délégation répond la même chose**, que la personne soit inscrite ou non. Sinon elle servirait à sonder les
     comptes.
+
+## Second amendement du 2026-12-24
+
+Après la revue de sécurité. Tout est décidé **par délégation du PO**. Les points 1 à 5 ouvrent une lecture : ils sont à
+[relire par le PO](../conception/matrice-des-roles.md#cinq-lectures-à-relire-par-le-po).
+
+1. **Convoquer sans syndic** : la personne lit les noms des personnes à convoquer, sans adresse, jusqu'au PV transmis. Cet
+   accès vient de l'assemblée qu'elle tient (§ 5), pas de son titre.
+2. **L'ancien copropriétaire** : un titre clos par une vente délivre un accès à un seul cas d'usage, son décompte arrêté à
+   l'acte (C8). Tout autre appel est refusé.
+3. **Encoder donne la lecture des comptes** (T5).
+4. **Chacun relit son propre vote** après le PV (G12). La requête filtre sur la personne connectée, jamais sur un
+   identifiant reçu. En dépannage, ce champ est absent.
+5. **Le conseil voit à qui remettre un papier**, sans adresse (S4).
+6. **`personnes` et `fiches` ont leur politique de lignes**, sans `acp_id`. Dans une ACP : la personne y a, ou y a eu, un
+   titre inscrit. Hors d'une ACP : soi, ou l'administratrice. La même règle décide quelle personne un corps peut citer
+   (SEC-002). Une clé étrangère et une contrainte d'unicité ignorent les politiques de lignes : le cas d'usage vérifie
+   donc avant d'écrire, et une erreur de la base ne sort jamais telle quelle.
+7. **Second facteur** : exigé de l'administratrice, du syndic, et de tout titre qui valide, paie ou appelle, comptable
+   externe compris.
+8. **Geste sensible** : le service d'accès refuse si le dernier code a plus de quinze minutes. L'accès délivré le dit
+   dans son type : un cas d'usage sensible ne compile pas avec un accès ordinaire.

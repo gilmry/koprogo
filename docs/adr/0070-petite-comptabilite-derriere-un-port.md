@@ -73,3 +73,26 @@ Le texte signé reste tel quel au-dessus. Les règles vont maintenant de C1 à C
 
 **Ce que la comptabilité complète demandera** est dit dans
 l'[architecture](../conception/architecture.md#14-ce-que-la-suite-demandera). Rien n'est ajouté à la 0.1.0.
+
+## Second amendement du 2026-12-24
+
+Décidé **par délégation du PO**, à confirmer par un comptable avant l'incrément 3.
+
+1. **L'argent reçu pour autre chose qu'une part** s'encode sans lot, avec le payeur et la nature. Il ne change le solde
+   d'aucun lot (C16).
+2. **Un paiement partiel éteint la dette la plus ancienne**, le roulement avant la réserve (C19). C'est calculé, jamais
+   saisi, et montré.
+3. **L'origine de chaque mouvement** (lot, charge, appel, nature, fondement) est gardée et exportée dès la 0.1.0. Un
+   passé sans origine ne se reconstruit pas toujours.
+4. **Un nouveau compte de l'ACP sert sept jours après son inscription**, sauf le premier (C1). Cela complète le point 4 de
+   l'amendement précédent.
+5. **Une dette de reprise se paie sans créer de charge.** Elle a sa ligne et son identifiant. La payer baisse la trésorerie
+   et la dette du même montant : l'égalité C19 tient, aucun fonds ne bouge.
+6. **Un avoir se déduit, ou se rembourse sur pièce.** Le mouvement est négatif. Il demande le pouvoir de payer.
+7. **Le vendeur garde un solde à lui après l'acte**, à part de celui de l'acheteur (C8). Ses paiements d'après s'y
+   ajoutent. Un solde se tient donc par lot **et** par titulaire.
+8. **Un appel non soldé se renvoie** quand l'ACP change de compte. Le nouvel appel prend le reste à payer et garde le rang
+   de l'ancien dans l'ordre des dettes. Rien n'est dû deux fois.
+
+**Ouvert** : la même personne a un avoir sur un lot et une dette sur un autre. Aucune compensation automatique. La question
+est au comptable.

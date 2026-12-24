@@ -1,6 +1,6 @@
 # ADR 0071 : KoproGo livre une image, Sluis l'exploite
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
 - **Date**: 2026-12-24
 - **Irréversible** : le lien entre branches et environnements, une fois un environnement réel ouvert
 - **Track**: Infrastructure
@@ -53,3 +53,19 @@ déploie un dossier `deploiement/`, avec des manifestes par cellule. Il faut dir
 - Aucune donnée réelle avant le socle de sécurité de Sluis (ADR-045) : sauvegarde restaurée,
   journaux hors de la machine, supervision depuis une autre.
 - Un dépôt de plus à tenir. Il n'est créé qu'à la première mise en recette.
+
+## Amendement du 2026-12-24
+
+Le texte signé reste tel quel au-dessus. Décidé **par délégation du PO**. Ce que Sluis doit garantir de plus, avant la
+première donnée réelle. Ce sont des exigences : rien n'est encore en place, ni prouvé.
+
+| KoproGo donne | Sluis garantit | Pourquoi |
+|---|---|---|
+| chaque jour, dans ses journaux, le rang et l'empreinte de fin de chaque chaîne, sans donnée personnelle | les garder hors de la machine, hors de portée du compte de l'application | sans cela, couper la fin de la chaîne ne se voit pas (SEC-008) |
+| la liste des clés détruites | la garder à part des sauvegardes des clés | une restauration ferait revenir ce qui était effacé (SEC-024) |
+| deux bases séparées, données et clés | deux lieux et deux durées de sauvegarde, les clés moins longtemps | des clés gardées avec les données ne protègent plus rien |
+| la commande qui rejoue les effacements, et annule sessions, liens et jetons | ne rouvrir le service qu'après l'avoir jouée ; un essai de restauration daté | idem |
+| la liste des adresses qui portent un jeton ou un nom | les masquer dans les journaux de l'entrée | un lien de vente s'y lirait (SEC-013) |
+
+Le partage complet est dans [sécurité, § 4](../conception/securite.md#4-segmentation-des-flux). Les durées de sauvegarde
+restent à fixer avec Sluis.

@@ -77,3 +77,18 @@ délégation du PO**, sauf mention.
    | calculs des exemples | une somme, une part, une majorité ou un IBAN faux dans un exemple |
 
 **Limite** : le parcours ne joue ni l'état d'un mandat, ni les dates, ni les refus. Cela revient aux tests du code.
+
+## Second amendement du 2026-12-24
+
+Décidé **par délégation du PO**. Toujours 80 points d'API, et `Titre-Id` facultatif sur 30 routes.
+
+1. **Tout ce qui s'envoie a une borne** : textes, listes, nombres, pages. Ce que le serveur compose n'en a pas dans le
+   contrat : un plafond y serait faux. Sa taille est mesurée par le gate `mesure`.
+2. **Deux refus ont un code fixe** : `second_facteur_requis` et `code_recent_requis`. L'écran sait quoi proposer.
+3. **Cinq cas de plus passent par des routes existantes** : dette de reprise payée, argent reçu sans lot, avoir remboursé,
+   décompte après la vente, appel renvoyé.
+4. **Le calcul des exemples les connaît** : un solde retire la part d'un appel renvoyé, et ajoute le roulement rendu à
+   l'ancien titulaire.
+
+**Limite** : aucun exemple du contrat ne montre encore un appel renvoyé, ni le décompte d'un ancien titulaire. Ces calculs
+sont prouvés par les seuls tests du gate.

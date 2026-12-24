@@ -1,8 +1,8 @@
 # Architecture : KoproGo 0.1.0
 
 - **Statut** : acceptée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
-  trois droits validés par le PO et les choix faits par délégation. Les ADR 0064 à 0066 et 0068 à 0070
-  portent chacune leur amendement daté
+  trois droits validés par le PO et les choix faits par délégation, sécurité comprise. Les ADR 0064 à 0066 et
+  0068 à 0071 portent chacune leurs amendements datés
 - **Date** : 2026-12-24
 - **Vient de** : [PRD](prd.md), [modèle de domaine](../domaine/modele-de-domaine.md),
   [contrat d'API](../../openapi/koprogo.openapi.json)
@@ -79,7 +79,7 @@ d'API par point d'API.
 |---|---|---|---|---|---|---|
 | Lire statuts, décisions, pièces communes | oui | oui | oui | oui | oui | selon délégation |
 | Lire toutes les pièces de gestion | non | oui | oui | oui | celles des comptes | selon délégation |
-| Lire sa propre part | oui | non | non | non | non | non |
+| Lire sa propre part, relire son propre vote après le PV | oui | non | non | non | non | non |
 | Lire les soldes de tous | non | oui | oui | oui | oui | selon délégation |
 | Demander la liste des participants | oui | non | non | oui | non | non |
 | Proposer un point | oui | au nom du conseil | non | non | non | non |
@@ -87,11 +87,12 @@ d'API par point d'API.
 | Composer, convoquer, tenir la séance, déposer le PV | s'il convoque | s'il convoque | non | oui | non | non |
 | Inscrire règles, contrats, litiges, budgets, ventes | non | non | non | oui | non | non |
 | Encoder une charge ou un encaissement, annuler son propre brouillon | non | non | non | oui | oui | si confié |
-| Valider une charge, préparer un paiement, appeler | non | non | non | oui | si une décision le dit | si une décision le dit |
+| Voir à qui remettre un papier : noms, sans adresse | s'il tient la séance | oui | non | oui | non | non |
+| Valider une charge, constater un paiement, rembourser un avoir, appeler ou renvoyer un appel | non | non | non | oui | si une décision le dit | si une décision le dit |
 | Déposer un rapport de contrôle | non | oui | oui | non | non | non |
 | Préparer une délégation | non | non | non | oui | non | non |
 
-À lire avec six précisions :
+À lire avec huit précisions :
 
 - **Un titre à la fois.** Paul, copropriétaire et membre du conseil, choisit. Son titre de conseil ne
   lui montre pas sa propre part.
@@ -102,6 +103,12 @@ d'API par point d'API.
   assemblée, puis des copropriétaires ayant un cinquième des quotités. La personne qui a convoqué tient
   la séance, pour cette assemblée seulement (M21). Elle écrit un seul point, nommer un syndic, et dépose
   procurations et PV. Aucun paiement.
+  Avant l'envoi et jusqu'au PV transmis, elle lit les noms des personnes à convoquer, sans adresse. Le service
+  d'accès le tire de l'assemblée qu'elle tient, pas d'un titre.
+- **Copropriétaire qui a vendu** : son titre est clos. Il n'ouvre plus qu'une lecture, son décompte arrêté à l'acte
+  (C8). Le service d'accès délivre un accès réduit à ce seul cas d'usage.
+- **Pouvoirs d'une délégation** : encoder, valider, payer ou appeler donne la lecture des comptes (T5). Tout titre qui
+  valide, paie ou appelle demande le second facteur.
 - **Requête restée trente jours sans suite** : un signataire convoque, sur les points de la requête et sur eux
   seuls (G3).
 - **Syndic provisoire, administrateur provisoire** : les seules missions de la décision ou du jugement.
@@ -111,8 +118,9 @@ d'API par point d'API.
   reste d'une ACP ne se lit qu'en dépannage.
 
 Le PO a décidé ce que lit un comptable externe (T9), qui signe une requête (G23), qui dépose un rapport de
-contrôle (M22). Que le conseil propose un point en son nom (G23) et que chacun annule son propre brouillon (A2)
-est décidé par délégation du PO. La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
+contrôle (M22). Est décidé **par délégation du PO** : que le conseil propose un point en son nom (G23), que chacun
+annule son propre brouillon (A2), et cinq lectures que le PO doit
+[relire](matrice-des-roles.md#cinq-lectures-à-relire-par-le-po). La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
 l'origine de chaque changement.
 
 La liste `droits` d'une réponse vient de cette table, par le même code que l'autorisation. Elle aide l'écran à
@@ -149,13 +157,43 @@ courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans Ko
   les comptes et sessions, et la preuve, dont le flux est l'ACP.
 - **Datés, jamais modifiés** : `comptes_acp`, `preuves_du_syndic`, `mouvements_de_seance`. Une correction est une
   ligne de plus.
+- **Calculé, jamais saisi ni stocké** : le jour où un compte de l'ACP devient utilisable, tiré de `inscrits_le` ; la
+  dette qu'un paiement éteint ; un solde, par lot et par titulaire, l'ancien à part du nouveau.
+- **Une ligne par dette de reprise**, avec son créancier, sa pièce et son identifiant. La payer l'éteint, sans créer
+  de charge.
+- **Renvoyer un appel** : l'ancien passe à « renvoyé », le nouveau naît et l'annonce part, en une transaction. Le
+  compte est copié dans l'appel à l'envoi.
 - **Clés composées** `(acp_id, id)` entre tables d'ACP.
+- **`personnes` et `fiches`** n'ont pas d'`acp_id`, mais ont leur politique de lignes. Dans une ACP, une ligne est
+  visible si la personne y a, ou y a eu, un titre inscrit. Hors d'une ACP, chacun voit la sienne, et
+  l'administratrice celles du registre. La connexion lit un compte par l'empreinte du courriel, jamais une fiche.
+- **Identifiant d'une personne** : aléatoire (UUID version 4). Une version datée dirait à toutes les ACP quand la
+  personne a été inscrite. Les autres objets gardent un identifiant daté. Aucun identifiant ne donne un droit
+  ([RFC 9562](https://www.rfc-editor.org/rfc/rfc9562.html), § 8).
 - **Deux bases** : les données, et les clés enveloppées.
 - **Deux comptes par base** : propriétaire pour les migrations, application sans privilège.
 - **Erreurs typées** jusqu'à l'écran. Un refus dit la règle, l'article et quoi faire. Une panne dit un
   numéro à communiquer, et rien de l'intérieur.
 - **Fichiers** : type vérifié sur le contenu, 20 Mo au plus, chiffrés avant l'envoi, servis en
-  téléchargement et jamais affichés par le serveur.
+  téléchargement et jamais affichés par le serveur. **Une clé par pièce**, enveloppée par la clé de l'ACP
+  ([ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#second-amendement-du-2026-12-24)).
+
+### Deux chemins particuliers
+
+**Un geste sensible** (la liste est dans [sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir)) :
+
+```
+ geste ──► session de moins de quinze minutes ? ── oui ──► suite normale
+                      │ non
+                      └──► 403 code_recent_requis ──► POST /session, avec le code ──► on recommence
+```
+
+Le moment du dernier code est gardé avec la session. Le geste n'est ni gardé, ni rejoué par le serveur : la personne
+le refait. Qui n'a pas de second facteur redonne son mot de passe.
+
+**Changer son courriel** : `PUT /moi/coordonnees` garde la nouvelle adresse à part et y envoie un lien. L'ancienne
+adresse reste en service et reçoit un avertissement. `POST /activation`, avec le jeton du lien, fait le changement. Sans
+confirmation, rien ne change. La réponse ne dit jamais que l'adresse est déjà celle d'une autre personne.
 
 ## 5. Écran
 
@@ -163,6 +201,9 @@ courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans Ko
 - Client généré depuis le contrat. Aucune adresse écrite à la main.
 - L'écran n'applique aucune règle : ni majorité, ni part, ni droit. Il affiche ce que le serveur dit.
 - Textes français dans des fichiers à part. Clavier, 360 px, WCAG 2.1 AA, page sous 300 Ko.
+- Le jeton d'un lien (activation, vente) est après `#` dans l'adresse de la page : le navigateur ne l'envoie ni au
+  serveur, ni dans `Referer`. Le contrat le porte encore dans `GET /liens/{jeton}` : le serveur et l'entrée le masquent
+  dans leurs journaux.
 - Aucune ressource chargée d'un autre site : ni police, ni mesure d'audience.
 - Politique de contenu stricte, sans script en ligne non signé.
 
@@ -176,9 +217,9 @@ qu'elle attend. Correspondance avec l'annexe A d'ISO 27001:2022 :
 | A.5.9 inventaire | composants listés à chaque image (SBOM) | machines et services |
 | A.5.15 contrôle d'accès | titres, second facteur, comptes de base séparés | accès aux machines |
 | A.8.8 vulnérabilités | analyse des dépendances | correctifs du système |
-| A.8.13 sauvegardes | essai de restauration du schéma et des clés | sauvegarder et restaurer |
-| A.8.15 journaux | faits sans donnée personnelle | garder hors de la machine |
-| A.8.24 cryptographie | une clé par personne et par ACP, preuve signée | le coffre et sa clé maîtresse |
+| A.8.13 sauvegardes | essai de restauration du schéma et des clés, commande qui rejoue les effacements | sauvegarder données et clés à deux endroits, les clés moins longtemps ; restaurer |
+| A.8.15 journaux | faits sans donnée personnelle, fin de chaque chaîne une fois par jour | garder hors de la machine, sans jeton |
+| A.8.24 cryptographie | une clé par personne, par ACP et par pièce, preuve signée | le coffre et sa clé maîtresse, la liste des clés détruites |
 | A.8.32 changements | gates, étiquette, migrations compatibles | accord humain, retour arrière |
 
 ## 7. Intégration continue
@@ -188,7 +229,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | Gate | Prouve | Quand |
 |---|---|---|
 | `secrets` | aucun secret dans le dépôt | déjà |
-| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; douze parcours joués sur le contrat et la matrice ; calculs des exemples refaits | déjà |
+| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; douze parcours joués sur le contrat et la matrice ; calculs des exemples refaits, appel renvoyé et vendeur sorti compris | déjà |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
 | `contrat`, `conformite` | code, écran et serveur suivent le contrat | squelette |
@@ -216,6 +257,8 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Donnée | Niveau | Personnelle | Où | Chiffrée par l'application |
 |---|---|---|---|---|
 | Fiche : nom, adresse, courriel, téléphone | confidentiel | oui | base | oui, clé de la personne |
+| Nouveau courriel à confirmer | confidentiel | oui | base | oui, clé de la personne ; effacé à la fin du lien |
+| IBAN d'une personne remboursée d'un avoir | confidentiel, jamais rendu | oui | base | oui, clé de la personne |
 | Mot de passe, session, codes de secours | confidentiel | oui | base | empreintes seulement |
 | Secret du second facteur | confidentiel | oui | base | oui, clé de la personne |
 | Votes, présences, soldes, titres | confidentiel | oui, par identifiant | base | non : il faut les calculer |
@@ -224,13 +267,14 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | IBAN d'un fournisseur | confidentiel | parfois | base | oui, clé de l'ACP |
 | Comptes de l'ACP (`comptes_acp`) | confidentiel, montré à qui doit payer | non | base | oui, clé de l'ACP |
 | Compte copié sur un appel envoyé | confidentiel, montré à qui doit payer | non | base | oui, clé de l'ACP |
-| Coordonnées à inscrire, d'un titre ou d'une vente à confirmer | confidentiel | oui | base | oui, clé de l'ACP ; effacées à la confirmation |
+| Coordonnées à inscrire, d'un titre ou d'une vente à confirmer | confidentiel | oui | base | oui, clé de l'ACP ; effacées à la confirmation, ou après quatre-vingt-dix jours |
 | Noms cités sans compte : fournisseur, mandataire d'un jour, partie adverse | interne à l'ACP | oui | base | oui, clé de l'ACP |
-| Bulletins notés en séance | confidentiel | oui, par identifiant | base | non ; montrés à qui tient la séance jusqu'au PV transmis |
+| Bulletins notés en séance | confidentiel | oui, par identifiant | base | non ; montrés à qui tient la séance jusqu'au PV transmis, puis à chacun le sien |
 | Annonces | interne à l'ACP | identifiants | base | non |
-| Pièces | confidentiel | oui | stockage | oui, clé de l'ACP |
+| Pièces | confidentiel | oui | stockage | oui, une clé par pièce, enveloppée par celle de l'ACP |
 | Preuve | interne à l'ACP | identifiants | base | non, signée |
-| Clés enveloppées | secret | non | base de clés | oui, clé maîtresse |
+| Clés enveloppées | secret | non | base de clés | oui : clé maîtresse, ou clé de l'ACP pour une pièce |
+| Liste des clés détruites | interne | un identifiant de clé, sans personne | base de clés, et copie gardée à part | non |
 
 ### Flux internes
 
@@ -245,8 +289,13 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 
 | Tiers | Sens | Protocole | Porte | Chiffré | Autorisé par |
 |---|---|---|---|---|---|
-| Relais de courriel, choisi par Sluis dans l'Union | sortant | SMTP avec TLS | adresse, convocation ou annonce. Ni montant, ni IBAN, ni donnée d'un autre | oui | FR-021, FR-046 |
+| Relais de courriel, choisi par Sluis dans l'Union | sortant | SMTP avec TLS | adresse, convocation, annonce ; lien d'activation, de mot de passe oublié ou de confirmation d'adresse ; avertissement à l'ancienne adresse. Ni montant, ni IBAN, ni donnée d'un autre dans le courriel | oui | FR-002, FR-003, FR-021, FR-045, FR-046 |
 | Notaire, par lien signé | entrant | HTTPS | un dossier de vente | oui | FR-043 |
+| Sluis, journaux | sortant | sortie standard, lue par Sluis | faits sans donnée personnelle ; chaque jour, rang et empreinte de fin de chaque chaîne | selon Sluis | FR-041, SEC-008 |
+| Sluis, sauvegarde des clés détruites | sortant | lecture de la base de clés | identifiants de clés détruites | selon Sluis | FR-045, SEC-024 |
+
+Un lien reçu par courriel ouvre un compte : c'est la donnée la plus sensible que le relais voit passer. D'où sa durée
+courte, son usage unique, et un second facteur qu'il ne lève jamais.
 
 Rien d'autre ne sort. Ni banque, ni BCE, ni mesure d'audience, ni intelligence artificielle. Un flux
 absent de ces tables n'est pas autorisé.
@@ -276,19 +325,23 @@ est dans [sécurité](securite.md) (SEC-019). Ce que l'architecture en dit :
 
 - **Qui** : le syndic en cours, par `POST /acps/{acp}/regles`. Ni un délégué, ni le comptable externe, ni
   l'administratrice.
-- **Avec quoi** : un document de la banque au nom de l'ACP (C1), et le second facteur exigé du syndic. Personne
-  d'autre ne confirme.
+- **Avec quoi** : un document de la banque au nom de l'ACP (C1), et un second facteur donné depuis moins de quinze
+  minutes. Personne d'autre ne confirme.
 - **Ce que le serveur vérifie** : la forme de l'IBAN et sa clé, deux comptes différents, la présence de la pièce.
   Il ne sait pas à qui est le compte.
 - **Ce qui reste** : chaque version est datée et signée. L'ancienne se lit toujours.
-- **Qui est prévenu** : tous les copropriétaires, dans la même transaction. Le courriel dit qu'un compte a
+- **Qui est prévenu** : tous les copropriétaires, dans la même transaction, dès la première inscription. Le courriel dit qu'un compte a
   changé, sans IBAN. L'IBAN se lit dans KoproGo.
-- **Appels déjà envoyés** : ils gardent le compte qu'ils portaient. Seuls les suivants prennent le nouveau.
-- **Qui lit les deux comptes** : aujourd'hui, tous ceux qui lisent les règles propres.
-- **Délai** : aucun, entre le changement et le premier appel qui s'en sert.
+- **Délai** : sept jours entre l'inscription et le premier usage. D'ici là, l'ancien sert. Le premier compte d'un fonds
+  sert tout de suite. Une date d'effet passée ne raccourcit rien (C1, décidé par délégation du PO).
+- **Appels déjà envoyés** : ils gardent le compte qu'ils portaient. Si l'ancien compte est fermé, le syndic les renvoie
+  sur le nouveau, avec une annonce (C3).
+- **Ce que l'appel montre** : le compte, le jour de son inscription et le nom de l'ACP comme bénéficiaire.
+- **Qui lit les deux comptes** : tous ceux qui lisent les règles propres.
 
-C'est l'inverse de SEC-011, qui parle du compte d'un **fournisseur** : là, `iban_change` prévient, et un
-paiement vers un autre compte que celui de la charge validée est refusé.
+C'est l'inverse de SEC-011, qui parle du compte d'un **fournisseur** : là, `iban_change` dit que le compte n'est plus le
+même, `iban_nouveau` que l'ACP ne l'a jamais payé. Un paiement vers un autre compte que celui de la charge validée, ou de
+la dette de reprise, est refusé.
 
 ## 10. Menaces
 
@@ -319,11 +372,11 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-016** | Faire agir une personne connectée à son insu (T) | cookie `SameSite=Strict`, origine vérifiée, un seul moyen de s'identifier | FR-003 |
 | **SEC-017** | Épuiser le serveur (D) | tailles, listes et nombres bornés, délais, débit et volume limités | contrat, `mesure` |
 | **SEC-018** | Contourner le second facteur, ou agir avec une session volée (S, E) | un nouveau lien ne le lève pas, le remplacer exige de l'avoir passé, un geste sensible exige un code récent | FR-003 |
-| **SEC-019** | Détourner les appels en changeant le compte de l'ACP (T) | pièce de la banque, second facteur récent, jamais dans le passé, annonce à tous, compte neuf signalé sur l'appel | FR-014, FR-033, FR-046 |
+| **SEC-019** | Détourner les appels en changeant le compte de l'ACP (T) | pièce de la banque, second facteur récent, sept jours avant usage même avec une date passée, annonce à tous, compte neuf signalé sur l'appel | FR-014, FR-033, FR-046 |
 | **SEC-020** | Prendre l'identité d'une personne par ses coordonnées (S) | courriel confirmé depuis la nouvelle adresse, ancienne prévenue, fiche existante jamais modifiée par un titre préparé | FR-002, FR-045 |
 | **SEC-021** | Rejouer la demande d'un autre pour lire sa réponse (I, T) | clé liée à la personne, au titre et au contenu ; accès vérifié avant | FR-005, contrat |
 | **SEC-022** | Faire exécuter un texte : base, écran, document, tableur, courriel (T, E) | paramètres liés, texte échappé, politique de contenu, cellules neutralisées | FR-020, FR-035, FR-046 |
-| **SEC-023** | Falsifier un vote, ou lire celui d'un voisin (T, I) | bulletins relus avant le PV, fermés ensuite à tous, correction tracée, empreinte sur le PV imprimé | FR-023, FR-024 |
+| **SEC-023** | Falsifier un vote, ou lire celui d'un voisin (T, I) | bulletins relus avant le PV, fermés ensuite à tous, chacun relisant le sien seul, correction tracée, empreinte sur le PV imprimé | FR-023, FR-024 |
 | **SEC-024** | Faire revenir par une sauvegarde ce qui était effacé ou révoqué (I, E) | effacements rejoués, sessions et liens annulés, clés gardées à part et moins longtemps | FR-045, A.8.13 |
 | **SEC-025** | Obtenir un secret ou une clé, ou signer à la place du produit (I, S) | un secret par usage, aucun par défaut, clés non exportables | FR-041, squelette |
 | **SEC-026** | Entrer par une dépendance ou une image modifiée (T, E) | versions figées, composants listés, empreinte, faille grave bloquante | `plancher` |
@@ -380,7 +433,7 @@ Un gate refuse les mots écartés par le modèle : organisation, client, unité,
 | [0066](../adr/0066-actes-immuables-et-deux-dates.md) | actes immuables, deux dates | **oui** |
 | [0067](../adr/0067-preuve-signee-par-kongruenz.md) | preuve signée avec Kongruenz, même transaction | **oui** |
 | [0068](../adr/0068-contrat-d-api-materialise.md) | contrat écrit d'abord, tenu par des contrôles | en partie |
-| [0069](../adr/0069-identite-et-donnees-personnelles.md) | comptes propres, second facteur, une clé par personne | **oui** |
+| [0069](../adr/0069-identite-et-donnees-personnelles.md) | comptes propres, second facteur, une clé par personne et par pièce | **oui** |
 | [0070](../adr/0070-petite-comptabilite-derriere-un-port.md) | centimes entiers, comptabilité remplaçable, TVA comprise | non |
 | [0071](../adr/0071-livraison-a-sluis.md) | une image livrée à Sluis, déploiement dans un dépôt à part | en partie |
 
@@ -392,8 +445,9 @@ Vérifié le 2026-12-24 : rien ici n'empêche la comptabilité complète de la 0
 points n'est ajouté à la 0.1.0.
 
 **Comptabilité complète.** Elle se branche derrière le port `Comptabilite`, qui reçoit des faits, et change au
-début d'un exercice (C17). Pour des écritures en partie double, il faudra en plus la nature de chaque dépense, la
-dette par fournisseur et le solde de départ par fonds. Ils se complètent après coup, pièces en main.
+début d'un exercice (C17). Pour des écritures en partie double, il faudra en plus la nature de chaque dépense et
+le solde de départ par fonds. Ils se complètent après coup, pièces en main. L'origine de chaque mouvement et chaque dette
+de reprise, avec son créancier, sont déjà gardées et exportées.
 
 **Une brique.** Elle dépend du noyau et passe par le même `AccesAcp` (K1, K2). Le noyau n'en nomme aucune : ni
 module, ni table, ni champ. Deux manques à traiter avec la première brique, pas avant :
@@ -408,6 +462,9 @@ module, ni table, ni champ. Deux manques à traiter avec la première brique, pa
 |---|---|---|
 | Format de preuve, schéma et registre des clés chez Kongruenz | PO | la première donnée réelle |
 | TVA comprise dans la charge | un comptable | l'incrément 3 |
+| Ordre des dettes éteintes, avoir, dette de reprise, vendeur après l'acte, appel renvoyé | un comptable | l'incrément 3 |
+| Cinq lectures décidées par délégation | PO | la validation des stories |
+| Effacer une seule pièce : qui, quand, à quelle demande | juriste, puis PO | la première donnée réelle |
 | Questions de droit du modèle, § 13 | un juriste | la fin de l'incrément 2 |
 | Mémoire, latence, trente ACP pour un syndic | mesure | la fin de l'incrément 1 |
 | Plan de gestion des vulnérabilités | agent, puis PO | la première recette |

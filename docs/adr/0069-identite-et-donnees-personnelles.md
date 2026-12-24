@@ -66,3 +66,48 @@ Le texte signé reste tel quel au-dessus. Ces précisions sont décidées **par 
 
 **Limite** : un nom cité sans compte partage la clé de toute l'ACP. On ne peut pas l'effacer en détruisant une clé.
 Des coordonnées jamais confirmées n'ont pas encore de durée de garde : à fixer par l'architecte sécurité.
+
+## Second amendement du 2026-12-24
+
+Après la revue de sécurité. Tout est décidé **par délégation du PO**.
+
+### Se connecter
+
+1. **Quinze caractères au moins**, au lieu de douze (point 1). Le NIST les demande quand le mot de passe est seul
+   ([SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), § 3.1.1.2). Il l'est toujours au moment où on le choisit.
+   Les mots de passe trop connus sont refusés, sur une liste locale.
+2. **Second facteur** (point 4) : aussi pour le comptable externe qui valide, paie ou appelle.
+3. **Un geste sensible demande un code de moins de quinze minutes.** Une session volée ne suffit pas.
+4. **Un courriel change après confirmation** depuis la nouvelle adresse. L'ancienne est prévenue. Des coordonnées
+   préparées avec un titre ne modifient jamais une fiche existante.
+5. **L'identifiant d'une personne est aléatoire** (UUID version 4), pas daté.
+
+### Protéger et effacer
+
+6. **Les clés se sauvegardent à part des données, et moins longtemps.** Sinon une vieille sauvegarde rend lisible ce qui a
+   été effacé.
+7. **La liste des clés détruites est gardée à part** et rejouée après toute restauration, avant d'ouvrir le service. Elle
+   porte des identifiants de clés, aucun nom.
+8. **Des coordonnées jamais confirmées sont effacées après quatre-vingt-dix jours.** Le titre reste « à confirmer ». Cela
+   ferme la limite de l'amendement précédent.
+9. **L'IBAN d'une personne remboursée** est chiffré avec sa clé, comme sa fiche, et jamais rendu.
+
+### Une clé par pièce
+
+10. **Chaque fichier a sa propre clé**, tirée au hasard et enveloppée par la clé de l'ACP. Elle vit dans la base des clés.
+    Cela remplace, au point 6 du texte signé, la clé unique de l'ACP pour les fichiers.
+
+| Option | Pour | Contre |
+|---|---|---|
+| Une clé par ACP | le plus simple | aucune pièce ne s'efface seule |
+| **Une clé par pièce (retenue)** | une pièce s'efface seule ; changer la clé de l'ACP ne rechiffre aucun fichier | une ligne de clé par pièce, une ouverture de clé par lecture |
+
+- **Pourquoi maintenant** : après la première donnée réelle, il faudrait rechiffrer tous les fichiers.
+- **Coût** : une ligne par pièce et une étape par lecture. La base des clés devient aussi nécessaire que le stockage : la
+  perdre, c'est perdre toutes les pièces. Rien n'est encore mesuré.
+- **Ce que cela change à l'effacement** : détruire cette clé rend cette seule pièce illisible, y compris dans les
+  sauvegardes, une fois passée la garde des anciennes clés. L'acte, son empreinte et la chaîne restent valables : on sait
+  qu'une pièce a existé, on ne la lit plus.
+- **Ce que cela ne fait pas** : effacer un seul nom dans un PV numérisé. C'est toute la pièce, ou rien.
+- **Aucun geste ne le permet en 0.1.0.** L'ouvrir créerait un droit nouveau, et une pièce peut devoir être gardée. C'est au
+  PO, après l'avis du juriste.
