@@ -65,6 +65,8 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
 - **T8.** Une société mandataire agit par une personne nommée dans le mandat, son
   représentant. Les autres personnes du cabinet n'agissent que par délégation.
   (Proposé)
+- **T9.** Le comptable externe lit les pièces des comptes et les soldes de tous. Les
+  autres pièces de gestion lui sont fermées. (PO)
 
 Deux accès existent hors titre, tous deux bornés : le **lien signé**, qui donne
 une seule pièce à un notaire ou à un prestataire, et la **personne** qui consulte
@@ -145,6 +147,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
 - **M9.** Le conseil de copropriété contrôle, il ne remplace pas le syndic. (PO)
   L'assemblée peut lui confier, aux deux tiers, des actes déterminés, pour un an.
   (Loi, 3.90 § 4)
+- **M22.** Le rapport de contrôle est déposé par le conseil ou par le commissaire aux
+  comptes, jamais par le syndic. (PO)
 
 ## 5. La vie d'un acte
 
@@ -253,6 +257,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   sans droit de vote. Leurs observations sont lues à l'assemblée. (Loi, 3.89 § 5, 6°)
 - **G22.** À l'assemblée ordinaire, le syndic remet une évaluation des contrats
   réguliers, et le conseil, s'il existe, son rapport. (Loi, 3.89 § 5, 12° ; 3.90 § 4)
+
+- **G23.** Seul un copropriétaire propose un point ou signe une requête. Un membre du
+  conseil le fait sous son titre de copropriétaire. Le syndic, lui, compose l'ordre du
+  jour. (PO)
 
 ### La nature décide de la majorité
 

@@ -83,8 +83,8 @@ Ce qui n'y est pas est refusé.
 - **Syndic provisoire, administrateur provisoire** : les seules missions de la décision ou du jugement.
 - **Administratrice** : aucune ligne ici. Elle inscrit, et ne lit une ACP qu'en dépannage.
 
-Points déduits, que le modèle ne dit pas en toutes lettres, à confirmer par le PO : le rapport
-du conseil, la proposition de point réservée aux copropriétaires, et ce que lit un comptable externe.
+Trois lignes viennent d'une décision du PO du 2026-12-24 : ce que lit un comptable externe (T9), qui
+propose un point ou signe une requête (G23), qui dépose un rapport de contrôle (M22).
 
 ## 3. Application
 
@@ -252,7 +252,7 @@ Une fausse pièce bien imitée peut tromper l'administratrice.
 - Quatre classes par story : `@happy`, `@negative`, `@edge`, `@security`.
 - Test rouge d'abord. Une fois corrigé, on remet le défaut : le test doit échouer.
 - Une règle est faite quand un cas d'usage appelé par le produit la prouve.
-- Pas d'objectif de couverture en pour cent. La mesure est : règles du modèle prouvées, sur 98, moins
+- Pas d'objectif de couverture en pour cent. La mesure est : règles du modèle prouvées, sur 101, moins
   celles qui sont hors de la 0.1.0.
 
 ## 12. Du mot au code
@@ -291,7 +291,6 @@ Un gate refuse les mots écartés par le modèle : organisation, client, unité,
 
 | Point | Qui | Avant |
 |---|---|---|
-| Les points déduits de la table des capacités | PO | les stories |
 | Format de preuve, schéma et registre des clés chez Kongruenz | PO | la première donnée réelle |
 | TVA comprise dans la charge | un comptable | l'incrément 3 |
 | Questions de droit du modèle, § 13 | un juriste | la fin de l'incrément 2 |

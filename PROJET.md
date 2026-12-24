@@ -79,9 +79,6 @@ liens). Les gates du code arrivent avec le kit, en phase B.
   - **Preuve jointe** : ADR 0066 (actes immuables), 0067 (preuve signée), 0069 (données
     personnelles).
   - **Question** : signer ces trois choix ?
-- **Point** : droits déduits du modèle, sans y être écrits.
-  - **Preuve jointe** : architecture, « Qui peut quoi ».
-  - **Question** : confirmer la table ?
 - **Point** : branches de l'ancien produit et publication du site.
   - **Question** : à montrer sur liste, accord séparé.
 
@@ -106,6 +103,7 @@ liens). Les gates du code arrivent avec le kit, en phase B.
 | PR et issues de l'ancien produit | 12 PR fermées. 202 issues étiquetées `legacy` et fermées. #1046 et #1175 restent ouvertes | @gilmry | 2026-12-24 |
 | Séance sans syndic | La personne qui a convoqué la tient, pour cette seule assemblée (M21) | @gilmry | 2026-12-24 |
 | Contrat d'API | Secret du second facteur montré une fois, nouveau lien par courriel (ADR 0068) | @gilmry | 2026-12-24 |
+| Trois droits précisés | Lecture du comptable externe (T9), point et requête aux copropriétaires (G23), rapport de contrôle jamais du syndic (M22) | @gilmry | 2026-12-24 |
 
 ## Journal
 
