@@ -1,0 +1,52 @@
+# ADR 0067 : la preuve est signée avec Kongruenz, dans la même transaction
+
+- **Status**: Accepted, signé par @gilmry le 2026-12-24
+- **Date**: 2026-12-24
+- **Irréversible** : oui, le format de la chaîne, dès la première donnée réelle
+- **Track**: Software / Security
+- **Related**: #1046, FR-041, [ADR 0066](0066-actes-immuables-et-deux-dates.md),
+  [Kongruenz](https://github.com/gilmry/kongruenz) ADR-011
+
+## Contexte
+
+Chaque acte validé ajoute une entrée signée à une chaîne. Kongruenz a cette chaîne : chaque
+entrée contient l'empreinte de la précédente et une signature Ed25519. Lu à `3a8f54a` :
+
+- son adaptateur PostgreSQL ouvre **sa propre transaction**. Utilisé tel quel, un acte pourrait
+  être validé sans preuve, ou l'inverse ;
+- il ne voit pas la suppression des **dernières** entrées ;
+- son format d'octets, son schéma et son registre des clés publiques attendent encore une
+  décision dans son dépôt (points A-3, A-9 et A-11).
+
+## Décision
+
+1. **KoproGo dépend du noyau de Kongruenz** par une révision Git fixe. Il en prend le format, le
+   scellement et la vérification, derrière un port `Preuve`. Il n'invente aucune cryptographie.
+2. **Une chaîne par ACP.** Le flux porte l'identifiant de l'ACP, son rang est la version. Les
+   validations d'une même ACP se suivent, celles de deux ACP ne se gênent pas.
+3. **Acte et preuve dans la même transaction.** KoproGo verrouille la fin de la chaîne, scelle,
+   signe, insère et valide ensemble. Si la signature échoue ou dépasse deux secondes, rien n'est
+   validé. On propose à Kongruenz une écriture qui accepte la transaction de l'appelant.
+4. **Ce que contient une entrée** : type et identifiant de l'acte, titre, dates, acte remplacé, et
+   l'empreinte du contenu. **Ni nom, ni montant, ni texte libre.** Le contenu est haché avec un
+   sel aléatoire gardé à côté de lui : le sel effacé, l'empreinte ne permet plus de deviner le contenu.
+5. **La fin de la chaîne est ancrée dehors.** Le registre des décisions, l'état des comptes et le
+   dossier de passation portent le rang et l'empreinte de la dernière entrée. Un
+   copropriétaire qui garde son papier peut prouver qu'on a coupé la suite.
+6. **Clés** : en production, la clé reste dans le coffre géré par Sluis et n'en sort pas. En essai,
+   une clé locale, refusée hors développement. Les clés publiques sont gardées avec la chaîne.
+
+## Alternatives écartées
+
+- **Signer plus tard, par une file.** Plus rapide, mais FR-041 exige qu'un acte sans signature ne soit
+  pas validé.
+- **Une chaîne unique pour toutes les ACP.** Elle mêle des ACP qui ne doivent rien savoir l'une de
+  l'autre, et fait attendre tout le monde.
+- **Écrire notre propre chaîne.** Deux formats à maintenir et à faire relire.
+
+## Conséquences
+
+- Coffre indisponible : on lit, on prépare, on ne valide pas. L'écran le dit.
+- Le format doit être tranché chez Kongruenz **avant la première donnée réelle**. Le développement,
+  sur données fictives, n'attend pas.
+- La preuve montre qu'on n'a pas retouché. Elle ne dit pas que l'acte était juste.

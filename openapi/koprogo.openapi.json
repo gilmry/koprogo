@@ -47,9 +47,10 @@
         "tags": [
           "Titres et accès"
         ],
-        "summary": "Activer son compte",
+        "summary": "Activer son compte, ou demander un nouveau lien",
         "x-exigences": [
-          "FR-002"
+          "FR-002",
+          "FR-003"
         ],
         "responses": {
           "201": {
@@ -62,7 +63,20 @@
                 "example": {
                   "personne": "0193f0a1-7c00-7000-8000-000000000002",
                   "expire_le": "2027-03-12T19:05:00+01:00",
-                  "second_facteur": true
+                  "second_facteur": false
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Demande reçue, que le courriel soit inscrit ou non.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NouveauLienRecu"
+                },
+                "example": {
+                  "message": "Si ce courriel est inscrit, un lien vient d'y être envoyé."
                 }
               }
             }
@@ -104,7 +118,14 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Activation"
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Activation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/NouveauLien"
+                  }
+                ]
               },
               "example": {
                 "jeton": "jeton-a-usage-unique",
@@ -112,7 +133,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Avec un jeton : le mot de passe est posé, les sessions ouvertes et les autres liens de la personne sont révoqués. Avec un courriel seul : un nouveau lien à usage unique est envoyé si la personne est inscrite. La réponse et sa durée sont les mêmes si elle ne l'est pas. Un nouveau mot de passe ne lève jamais le second facteur."
       }
     },
     "/api/v1/session": {
@@ -241,21 +263,43 @@
         "tags": [
           "Titres et accès"
         ],
-        "summary": "Activer le second facteur",
+        "summary": "Préparer, puis activer le second facteur",
         "x-exigences": [
           "FR-003"
         ],
         "responses": {
-          "201": {
-            "description": "Réussi",
+          "200": {
+            "description": "Secret à enregistrer, montré une seule fois",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SecondFacteurEtat"
+                  "$ref": "#/components/schemas/SecondFacteurSecret"
                 },
                 "example": {
-                  "actif": true,
-                  "codes_secours_restants": 8
+                  "secret": "EXEMPLEFICTIF",
+                  "uri": "otpauth://totp/KoproGo?secret=EXEMPLEFICTIF&issuer=KoproGo"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Second facteur actif",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecondFacteurActif"
+                },
+                "example": {
+                  "codes_secours": [
+                    "exemple-1",
+                    "exemple-2",
+                    "exemple-3",
+                    "exemple-4",
+                    "exemple-5",
+                    "exemple-6",
+                    "exemple-7",
+                    "exemple-8"
+                  ]
                 }
               }
             }
@@ -275,6 +319,21 @@
               }
             }
           },
+          "403": {
+            "description": "Cette session n'a pas passé le second facteur.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refus"
+                },
+                "example": {
+                  "code": "second_facteur_requis",
+                  "message": "Cette session n'a pas passé le second facteur.",
+                  "action": "Reconnectez-vous avec un code, ou un code de secours."
+                }
+              }
+            }
+          },
           "422": {
             "description": "Un champ est absent ou incorrect.",
             "content": {
@@ -286,6 +345,21 @@
                   "code": "champ_invalide",
                   "message": "Un champ est absent ou incorrect.",
                   "action": "Corrigez le champ indiqué."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Trop d'essais.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refus"
+                },
+                "example": {
+                  "code": "trop_d_essais",
+                  "message": "Trop d'essais.",
+                  "action": "Attendez quelques minutes."
                 }
               }
             }
@@ -303,7 +377,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Sans code : un secret est créé et montré une seule fois. Rien n'est encore actif ; un nouvel appel le remplace. Avec le code de l'application : le second facteur devient actif et les codes de secours sont montrés une seule fois. Si un second facteur est déjà actif, il reste valable jusqu'à cette activation, et seule une session qui l'a passé peut le remplacer."
       }
     },
     "/api/v1/moi": {
@@ -4735,6 +4810,7 @@
         ],
         "summary": "Ouvrir la séance et constater le quorum",
         "x-exigences": [
+          "FR-008",
           "FR-022"
         ],
         "responses": {
@@ -4897,6 +4973,7 @@
         ],
         "summary": "Noter un départ en cours de séance",
         "x-exigences": [
+          "FR-008",
           "FR-022",
           "FR-023"
         ],
@@ -5044,6 +5121,7 @@
         ],
         "summary": "Inscrire les votes et lire le résultat",
         "x-exigences": [
+          "FR-008",
           "FR-023"
         ],
         "responses": {
@@ -5222,6 +5300,7 @@
         ],
         "summary": "Rédiger le PV depuis les votes",
         "x-exigences": [
+          "FR-008",
           "FR-024"
         ],
         "responses": {
@@ -5340,6 +5419,7 @@
         ],
         "summary": "Déposer le PV signé et le transmettre",
         "x-exigences": [
+          "FR-008",
           "FR-024"
         ],
         "responses": {
@@ -10014,34 +10094,12 @@
       "SecondFacteurDemande": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "code"
-        ],
         "properties": {
           "code": {
             "type": "string",
             "example": "123456",
-            "pattern": "^[0-9]{6}$"
-          }
-        }
-      },
-      "SecondFacteurEtat": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "actif",
-          "codes_secours_restants"
-        ],
-        "properties": {
-          "actif": {
-            "type": "boolean",
-            "example": true
-          },
-          "codes_secours_restants": {
-            "type": "integer",
-            "format": "int64",
-            "minimum": 0,
-            "example": 8
+            "pattern": "^[0-9]{6}$",
+            "description": "Absent : demander un secret. Présent : activer."
           }
         }
       },
@@ -10065,7 +10123,8 @@
           },
           "code": {
             "type": "string",
-            "example": "123456"
+            "example": "123456",
+            "description": "Code de l'application, ou code de secours."
           }
         }
       },
@@ -10090,7 +10149,8 @@
           },
           "second_facteur": {
             "type": "boolean",
-            "example": true
+            "example": true,
+            "description": "Vrai si cette session a passé le second facteur."
           }
         }
       },
@@ -14067,6 +14127,69 @@
           "suivant": {
             "type": "string",
             "example": "curseur-opaque"
+          }
+        }
+      },
+      "SecondFacteurSecret": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "secret",
+          "uri"
+        ],
+        "properties": {
+          "secret": {
+            "type": "string",
+            "example": "EXEMPLEFICTIF"
+          },
+          "uri": {
+            "type": "string",
+            "example": "otpauth://totp/KoproGo?secret=EXEMPLEFICTIF&issuer=KoproGo"
+          }
+        }
+      },
+      "SecondFacteurActif": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "codes_secours"
+        ],
+        "properties": {
+          "codes_secours": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "example": "exemple-1"
+            }
+          }
+        }
+      },
+      "NouveauLien": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "courriel"
+        ],
+        "properties": {
+          "courriel": {
+            "type": "string",
+            "example": "nadia@exemple.invalid",
+            "format": "email"
+          }
+        }
+      },
+      "NouveauLienRecu": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Si ce courriel est inscrit, un lien vient d'y être envoyé."
           }
         }
       }

@@ -149,11 +149,20 @@ quarts et au plafonnement des voix.
   - Étant donné Bruno, copropriétaire et syndic, quand il convoque, alors l'acte porte
     son titre de syndic.
   - Étant donné une administratrice ou un syndic, alors le second facteur est exigé.
+  - Quand Bruno prépare son second facteur, alors il voit le secret une seule fois. Il
+    l'active avec un code, puis reçoit ses codes de secours, une seule fois.
+  - Bruno a oublié son mot de passe, ou son lien a expiré : il donne son courriel et
+    reçoit un nouveau lien à usage unique. Ses sessions sont fermées et le second facteur
+    reste exigé.
 - **Tests** :
-  - `@happy` : connexion, puis choix d'un titre parmi deux.
+  - `@happy` : connexion, puis choix d'un titre parmi deux ; second facteur préparé, puis
+    activé ; mot de passe oublié, puis changé.
   - `@negative` : mauvais mot de passe, mauvais code.
-  - `@edge` : aucun titre en cours, la personne ne voit que ses propres données.
-  - `@security` : essais répétés ralentis, session révoquée inutilisable.
+  - `@edge` : aucun titre en cours, la personne ne voit que ses propres données ; un code
+    de secours sert une fois ; un nouveau lien annule le précédent.
+  - `@security` : essais répétés ralentis, session révoquée inutilisable ; même réponse et
+    même durée pour un courriel inconnu, envois limités ; après un nouveau mot de passe,
+    agir comme syndic ou remplacer le second facteur sans l'avoir passé est refusé.
 
 #### FR-004 : Inscrire et clore un titre
 - **En tant qu'**administratrice, **je veux** inscrire un titre sur pièce, **afin que**
@@ -228,18 +237,24 @@ quarts et au plafonnement des voix.
 #### FR-008 : Vivre avec un mandat échu, ou sans syndic
 - **En tant que** copropriétaire, **je veux** que l'ACP continue sans syndic valable,
   **afin de** pouvoir en nommer un.
-- **Règles** : M2, M3, M7, M9. **Loi** : 3.87 § 2, 3.90 § 4. **Brief** : capacité 6.
+- **Règles** : M2, M3, M7, M9, M21. **Loi** : 3.87 §§ 2, 5 et 10, 3.90 § 4. **Brief** :
+  capacité 6.
 - **Critères** :
   - Le lendemain de l'échéance, Bruno convoque, paie l'urgent avec un motif et transmet.
     Tout le reste lui est refusé. Les copropriétaires sont prévenus.
   - Sans syndic, aucun paiement ne part.
   - Sans syndic, Paul convoque au nom du conseil, avec un seul objet : nommer un syndic.
+  - Paul tient cette séance : il note présences et votes, puis dépose le PV signé. Le PV
+    transmis, ce droit s'éteint.
 - **Tests** :
-  - `@happy` : passage en mode restreint, puis nomination.
-  - `@negative` : paiement non urgent en mode restreint.
+  - `@happy` : passage en mode restreint, puis nomination ; sans syndic, Paul convoque,
+    tient la séance et dépose le PV qui nomme Claire.
+  - `@negative` : paiement non urgent en mode restreint ; Nadia, qui n'a pas convoqué, ne
+    note pas la séance.
   - `@edge` : ni conseil, ni président connu : des copropriétaires ayant 200 quotités
     ou plus convoquent ; à 199, refus.
-  - `@security` : le conseil ne reçoit aucun pouvoir du syndic par défaut.
+  - `@security` : le conseil ne reçoit aucun pouvoir du syndic par défaut ; Paul ne tient
+    pas une autre assemblée, et plus rien une fois le PV transmis.
 
 #### FR-009 : Savoir ce qui m'attend
 - **En tant que** syndic, **je veux** voir mes prochaines échéances légales, **afin de**
@@ -364,7 +379,7 @@ quarts et au plafonnement des voix.
 #### FR-020 : Préparer l'ordre du jour
 - **En tant que** syndic, **je veux** composer l'ordre du jour, **afin que** chaque
   point porte la bonne majorité.
-- **Règles** : G0, G4, G9, G22. **Loi** : 3.87 §§ 2 à 4, 3.88, 3.89 § 5, 12°.
+- **Règles** : G0, G4, G9, G22, G23. **Loi** : 3.87 §§ 2 à 4, 3.88, 3.89 § 5, 12°.
   **Brief** : capacité 4.
 - **Critères** :
   - Une assemblée ordinaire propose d'office les points que la loi demande chaque année :
@@ -378,7 +393,8 @@ quarts et au plafonnement des voix.
   - `@happy` : comptes, budgets, toiture, nomination du syndic.
   - `@negative` : point sans nature.
   - `@edge` : proposition reçue exactement trois semaines avant ; deux budgets annexés.
-  - `@security` : une majorité envoyée par l'écran est refusée.
+  - `@security` : une majorité envoyée par l'écran est refusée ; Paul propose un point comme
+    copropriétaire, pas sous son titre de membre du conseil.
 
 #### FR-021 : Convoquer
 - **En tant que** syndic, **je veux** convoquer dans les formes, **afin que**
@@ -581,7 +597,7 @@ lots.
 #### FR-035 : Rendre les comptes
 - **En tant que** commissaire aux comptes, **je veux** un état simplifié complet,
   **afin de** contrôler avant l'assemblée.
-- **Règles** : C1, C9, C16, C17, A1, A3, M9. **Loi** : 3.89 § 5, 15°, 3.90 § 4, 3.91.
+- **Règles** : C1, C9, C16, C17, A1, A3, M9, M22. **Loi** : 3.89 § 5, 15°, 3.90 § 4, 3.91.
   **Brief** : capacité 5.
 - **Critères** :
   - L'état montre recettes et dépenses, trésorerie, mouvements en espèces et en compte,
@@ -593,7 +609,8 @@ lots.
   - `@negative` : clôture avec une charge encore en brouillon.
   - `@edge` : facture arrivée après la clôture, portée sur l'exercice ouvert ; l'ACP
     atteint vingt lots en cours d'exercice, il se termine en régime simplifié.
-  - `@security` : le conseil et le commissaire lisent toutes les pièces, sans écrire.
+  - `@security` : le conseil et le commissaire lisent toutes les pièces et n'écrivent que
+    leur rapport ; le syndic n'en dépose pas.
 
 #### FR-036 : Inscrire un contrat
 - **En tant que** syndic, **je veux** inscrire les contrats de l'ACP, **afin de**
@@ -617,7 +634,7 @@ lots.
 #### FR-040 : Garder les pièces
 - **En tant que** copropriétaire, **je veux** lire les pièces de l'ACP, **afin de**
   vérifier par moi-même.
-- **Règles** : A1, A3. **Loi** : 3.89 § 5, 9°, 3.90 § 4. **Brief** : capacité 3.
+- **Règles** : A1, A3, T9. **Loi** : 3.89 § 5, 9°, 3.90 § 4. **Brief** : capacité 3.
 - **Critères** :
   - Une pièce est soit commune, soit privée. Une pièce privée dit qui peut la lire.
   - Le conseil lit toutes les pièces de gestion ; le syndic en est avisé.
@@ -627,7 +644,8 @@ lots.
   - `@happy` : dépôt et lecture d'un devis.
   - `@negative` : type de fichier refusé, plus de 20 Mo.
   - `@edge` : même fichier déposé deux fois.
-  - `@security` : fichier déguisé refusé ; lien direct vers une pièce privée refusé.
+  - `@security` : fichier déguisé refusé ; lien direct vers une pièce privée refusé ;
+    Karim, comptable externe, ouvre une facture et lit les soldes, mais pas un litige.
 
 #### FR-041 : Prouver l'histoire
 - **En tant que** copropriétaire, **je veux** vérifier que rien n'a été retouché,
@@ -878,11 +896,13 @@ met à jour ni ne se supprime en SQL.
 | T3 | FR-003 |
 | T4, T4 bis, T5, T6 | FR-006 |
 | T7, T8 | FR-004 |
+| T9 | FR-040 |
 | M1, M4, M8, M10, M11, M14, M15 | FR-004 |
-| M2, M3, M7, M9 | FR-008 |
+| M2, M3, M7, M9, M21 | FR-008 |
 | M5, M6 | FR-042 |
 | M12, M13 | FR-036 |
 | M16, M17, M18, M19, M20 | FR-004 |
+| M22 | FR-035 |
 | A1, A2, A3 | FR-041 |
 | A4 | FR-044 |
 | A5 | FR-045 |
@@ -895,7 +915,7 @@ met à jour ni ne se supprime en SQL.
 | B6, B8 | FR-014 |
 | B7 | FR-001 |
 | B9 | FR-015 |
-| G0, G4, G9, G22 | FR-020 |
+| G0, G4, G9, G22, G23 | FR-020 |
 | G1, G2, G21 | FR-021 |
 | G3 | FR-025 |
 | G5, G6, G8, G17, G18, G19 | FR-022 |

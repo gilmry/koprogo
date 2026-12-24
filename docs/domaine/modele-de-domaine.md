@@ -1,13 +1,13 @@
 # KoproGo, modèle de domaine
 
-- **Statut** : à relire et à signer par @gilmry. Rien ne se code avant.
+- **Statut** : signé par @gilmry le 2026-12-24. La relecture par un juriste reste à faire.
 - **Date** : 2026-12-24
 - **Objet** : le jumeau numérique d'une association de copropriétaires belge.
 
 Chaque règle porte sa source :
 
 - **PO** : décidée par @gilmry le 2026-12-24.
-- **Proposé** : ajoutée à la rédaction, à accepter ou à refuser.
+- **Proposé** : ajoutée à la rédaction, acceptée avec la signature.
 - **Loi** : lue dans le Code civil, Livre 3, version du 16 février 2026. Le détail
   et les sources sont dans [normes.md](normes.md). À confirmer par un juriste ou un
   syndic en exercice avant d'être codée.
@@ -65,6 +65,8 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
 - **T8.** Une société mandataire agit par une personne nommée dans le mandat, son
   représentant. Les autres personnes du cabinet n'agissent que par délégation.
   (Proposé)
+- **T9.** Le comptable externe lit les pièces des comptes et les soldes de tous. Les
+  autres pièces de gestion lui sont fermées. (PO)
 
 Deux accès existent hors titre, tous deux bornés : le **lien signé**, qui donne
 une seule pièce à un notaire ou à un prestataire, et la **personne** qui consulte
@@ -135,11 +137,18 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   ordre : le conseil, à défaut le président de la dernière assemblée, à défaut des
   copropriétaires ayant un cinquième des quotités. Le seul objet est de nommer un
   syndic. (Loi, 3.87 § 2)
+- **M21.** Sans syndic, la personne qui a convoqué (M7) tient la séance dans KoproGo :
+  elle note présences et votes, puis dépose le PV signé. Ce droit vaut pour cette seule
+  assemblée et s'éteint quand le PV est transmis. Il ne donne aucun autre pouvoir du
+  syndic. (PO) Le président et le secrétaire restent désignés par l'assemblée (G18), et
+  le PV signé fait foi. (Loi, 3.87 §§ 5 et 10)
 - **M8.** Un syndic provisoire désigné par un juge est inscrit sur présentation du
   jugement. (PO) Seul le juge le révoque. (Loi, 3.89 § 7)
 - **M9.** Le conseil de copropriété contrôle, il ne remplace pas le syndic. (PO)
   L'assemblée peut lui confier, aux deux tiers, des actes déterminés, pour un an.
   (Loi, 3.90 § 4)
+- **M22.** Le rapport de contrôle est déposé par le conseil ou par le commissaire aux
+  comptes, jamais par le syndic. (PO)
 
 ## 5. La vie d'un acte
 
@@ -248,6 +257,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   sans droit de vote. Leurs observations sont lues à l'assemblée. (Loi, 3.89 § 5, 6°)
 - **G22.** À l'assemblée ordinaire, le syndic remet une évaluation des contrats
   réguliers, et le conseil, s'il existe, son rapport. (Loi, 3.89 § 5, 12° ; 3.90 § 4)
+
+- **G23.** Seul un copropriétaire propose un point ou signe une requête. Un membre du
+  conseil le fait sous son titre de copropriétaire. Le syndic, lui, compose l'ordre du
+  jour. (PO)
 
 ### La nature décide de la majorité
 
@@ -377,4 +390,6 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
    quorum. Mais nul autre n'est là : le plafonnement lui laisse zéro voix. Peut-on
    décider quelque chose ? (G5, G7)
 8. « Majorité des deux tiers » : deux tiers exactement suffisent-ils ? (G9)
-9. Les règles marquées « Loi » sont-elles exactes et complètes ?
+9. Sans syndic, la personne qui a convoqué peut-elle noter la séance et transmettre le
+   PV, même si elle est candidate ? (M21)
+10. Les règles marquées « Loi » sont-elles exactes et complètes ?
