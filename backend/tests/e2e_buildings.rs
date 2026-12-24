@@ -439,3 +439,49 @@ async fn security_un_comptable_ne_cree_pas_dimmeuble() {
         "le comptable tient les livres, pas l'acte de base"
     );
 }
+
+/// Le slug ne porte que le nom et la ville : deux copropriétés de la même
+/// commune ont le droit d'avoir chacune leur « Bloc A ».
+#[actix_web::test]
+#[serial]
+async fn edge_deux_acp_de_la_meme_ville_ont_chacune_leur_bloc_a() {
+    let (etat, _conteneur, org_id) = common::setup_test_db().await;
+    let mut slugs = Vec::new();
+    for rue in ["1 rue Haute", "2 rue Basse"] {
+        let immeuble = etat
+            .building_use_cases
+            .create_building(CreateBuildingDto {
+                acp_id: common::create_test_acp(&etat, org_id).await,
+                name: "Bloc A".to_string(),
+                address: rue.to_string(),
+                city: "Bruxelles".to_string(),
+                postal_code: "1000".to_string(),
+                country: "Belgium".to_string(),
+                total_units: 2,
+                construction_year: Some(1998),
+                total_tantiemes: Some(1000),
+            })
+            .await
+            .expect("le second « Bloc A » doit pouvoir être créé");
+        let slug: String = sqlx::query_scalar("SELECT slug FROM buildings WHERE id = $1::uuid")
+            .bind(&immeuble.id)
+            .fetch_one(&etat.pool)
+            .await
+            .expect("slug de l'immeuble");
+
+        let app = test::init_service(
+            App::new()
+                .app_data(etat.clone())
+                .configure(configure_routes),
+        )
+        .await;
+        let page = test::TestRequest::get()
+            .uri(&format!("/api/v1/public/buildings/{slug}/syndic"))
+            .to_request();
+        let corps: serde_json::Value = test::call_and_read_body_json(&app, page).await;
+        assert_eq!(corps["building_address"], rue, "{corps}");
+        slugs.push(slug);
+    }
+    assert_eq!(slugs[0], "bloc-a-bruxelles");
+    assert_ne!(slugs[0], slugs[1]);
+}
