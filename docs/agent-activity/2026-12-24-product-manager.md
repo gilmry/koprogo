@@ -166,3 +166,18 @@
   elle, leur solde ne se recalcule pas.
 - **Contrôles** : toujours 80 points d'API. 171 égalités recalculées par un script jetable, aucun écart.
 - **Pas fait** : aucun juriste, aucun comptable n'a relu. Aucun code.
+
+## Passe courte : suites de l'architecte sécurité
+
+- **Autorisé par** : la mission du coordinateur. Décidé par délégation du PO.
+- **Fait** :
+  - FR-043 : vendeur et acheteur lisent chacun, dans leur part, les dates et les procurations retenues pour
+    leur calcul. Au constat, un écart avec les procurations inscrites est signalé, sans rien bloquer.
+  - Contrat : 429 sur les 77 routes connectées, `quota_atteint` au dépôt d'une pièce, ordre et texte du
+    courriel de `second_facteur_retire`, lecture de l'appel cité dans `remplace`.
+  - PRD : § 7 (taille, débit, quota), § 10 (`gestes_du_serveur`), FR-040, FR-046, FR-050.
+- **À relire par le PO** : la procuration lue par le vendeur et l'acheteur ; le signalement, lu par le syndic
+  avec l'assemblée, et par l'administratrice comme un simple oui ou non.
+- **Question ouverte** : aucune règle ne dit comment corriger un constat avant la confirmation.
+- **Contrôles** : toujours 80 points d'API. 172 égalités recalculées par un script jetable, aucun écart.
+- **Pas fait** : aucun juriste n'a relu. Aucun code.
