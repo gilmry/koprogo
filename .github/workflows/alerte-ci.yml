@@ -1,0 +1,41 @@
+name: Alerte CI (feature/dev)
+
+# Le barrage est resté rouge sept jours sans que personne le sache (#1142).
+# Ce contrôle passe à chaque fin de run sur `feature/dev`, et une fois par jour
+# pour le cas où aucun run ne part.
+#
+# GitHub ne lit `workflow_run` et `schedule` que sur la branche par défaut : ce
+# contrôle ne prend effet qu'une fois ce fichier sur `main`.
+
+on:
+  workflow_run:
+    workflows:
+      - "VPS ecosolva (feature/dev)"
+      - "CI Pipeline"
+    types: [completed]
+    branches: [feature/dev]
+  schedule:
+    - cron: "43 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+# Deux contrôles simultanés ouvriraient chacun leur alerte.
+concurrency:
+  group: alerte-ci
+
+jobs:
+  alerter:
+    name: Alerter si feature/dev est bloquée
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: feature/dev
+      - run: bash scripts/alerte-ci.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
