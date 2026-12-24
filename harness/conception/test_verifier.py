@@ -16,7 +16,7 @@ class Conception(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.api_, cls.modele, cls.prd, _ = v.lire(RACINE)
-        cls.archi, cls.stories = v.lire_stories(RACINE)
+        cls.archi, cls.readme, cls.stories = v.lire_stories(RACINE)
         cls.parcours_, cls.matrice_ = v.lire_parcours(RACINE)
 
     def setUp(self):
@@ -115,61 +115,192 @@ class Conception(unittest.TestCase):
             next(op for _, op in v.operations(self.api))["x-exigences"].append("FR-050")
             self.vu(self.trace(), "FR-050 déclarée sans route, mais servie")
 
-    def decoupage(self, avant="", apres="", stories=None):
-        if avant:
-            self.assertIn(avant, self.stories, "le défaut à planter n'existe plus")
-        texte = stories if stories is not None else self.stories.replace(avant, apres, 1)
-        return v.verifier_stories(texte, self.prd, self.archi, self.api)
+    # --- stories : le défaut se plante d'après la structure, jamais d'après une phrase
+
+    def lues(self):
+        """Numéro -> texte de chaque story."""
+        morceaux = re.split(r"^### (\d+\.\d+) : ", self.stories, flags=re.M)
+        return dict(zip(morceaux[1::2], morceaux[2::2]))
+
+    def champ(self, n, nom):
+        ligne = re.search(rf"^- \*\*{nom}\*\* ?:.*(?:\n  (?!- ).*)*", self.lues()[n], re.M)
+        return ligne[0] if ligne else ""
+
+    def une_story(self, choix):
+        return next(n for n, bloc in self.lues().items() if choix(n, bloc))
+
+    def decoupage(self, n=None, avant="", apres="", readme=None):
+        """Change `avant` en `apres` dans la story `n`, et rend les écarts."""
+        texte = self.stories
+        if n:
+            bloc = self.lues()[n]
+            self.assertIn(avant, bloc, "le défaut à planter n'existe plus")
+            texte = texte.replace(f"### {n} : {bloc}", f"### {n} : {bloc.replace(avant, apres, 1)}")
+            self.assertNotEqual(texte, self.stories)
+        return v.verifier_stories(texte, readme or self.readme, self.prd, self.archi, self.api)
+
+    def route_de(self, n):
+        champ = self.champ(n, "Points d'API")
+        return [] if ": aucun" in champ else re.findall(r"`([A-Z]+ /[^`]*)`", champ)
 
     def test_stories_illisibles(self):
-        self.vu(self.decoupage(stories="rien"), "format a changé")
+        ecarts = v.verifier_stories("rien", self.readme, self.prd, self.archi, self.api)
+        self.vu(ecarts, "format a changé")
 
     def test_story_sans_classe(self):
-        self.vu(self.decoupage("`@edge`", "edge"), "0.1 : @edge attendu une fois")
+        for n in self.lues():
+            self.vu(self.decoupage(n, "  - `@edge` :", "  - edge :"), f"{n} : @edge attendu une fois")
 
     def test_story_sans_champ(self):
-        self.vu(self.decoupage("- **Critère** :", "- Critère :"), "0.1 : Critère absent")
+        n = next(iter(self.lues()))
+        self.vu(self.decoupage(n, "- **Critère** :", "- Critère :"), f"{n} : Critère absent")
 
     def test_exigence_sans_story(self):
-        self.vu(self.decoupage(stories=self.stories.replace("FR-044", "")), "FR-044 sans story")
+        self.stories = self.stories.replace("FR-044", "")
+        self.vu(self.decoupage(), "FR-044 sans story")
+
+    def test_exigence_sans_route_sans_story(self):
+        self.stories = self.stories.replace("FR-050", "")
+        self.vu(self.decoupage(), "FR-050 sans story")
 
     def test_exigence_inventee(self):
-        self.vu(self.decoupage("FR-044", "FR-099"), "FR-099 inconnue")
+        n = self.une_story(lambda n, _: "FR-" in self.champ(n, "Exigences"))
+        avant = self.champ(n, "Exigences")
+        self.vu(self.decoupage(n, avant, avant + ", FR-099"), "FR-099 inconnue")
 
     def test_risque_sans_story(self):
-        self.vu(self.decoupage(stories=self.stories.replace("SEC-013", "")), "SEC-013 sans story")
+        self.stories = self.stories.replace("SEC-013", "")
+        self.vu(self.decoupage(), "SEC-013 sans story")
 
     def test_route_sans_story(self):
-        self.vu(self.decoupage("`POST /session`, ", ""), "POST /session sans story")
+        n = self.une_story(lambda n, _: self.route_de(n))
+        route = self.route_de(n)[0]
+        self.vu(self.decoupage(n, f"`{route}`", ""), f"{route} sans story")
 
     def test_route_en_double(self):
-        self.vu(
-            self.decoupage("`POST /personnes`", "`POST /session`"), "POST /session créée deux fois"
-        )
+        n, autre = [n for n in self.lues() if self.route_de(n)][:2]
+        prise, route = self.route_de(n)[0], self.route_de(autre)[0]
+        self.vu(self.decoupage(autre, f"`{route}`", f"`{prise}`"), f"{prise} créée deux fois")
 
     def test_route_inventee(self):
-        self.vu(self.decoupage("`GET /moi`", "`GET /toi`"), "GET /toi absente du contrat")
+        n = self.une_story(lambda n, _: self.route_de(n))
+        ecarts = self.decoupage(n, f"`{self.route_de(n)[0]}`", "`GET /toi`")
+        self.vu(ecarts, "GET /toi absente du contrat")
 
     def test_route_sans_exigence_commune(self):
-        self.vu(
-            self.decoupage("- **Exigences** : FR-001, SEC-012\n", "- **Exigences** : FR-044\n"),
-            "POST /acps ne sert aucune exigence de la story",
-        )
+        n = self.une_story(lambda n, _: self.route_de(n))
+        ecarts = self.decoupage(n, self.champ(n, "Exigences"), "- **Exigences** : FR-044")
+        self.vu(ecarts, f"{self.route_de(n)[0]} ne sert aucune exigence de la story")
 
     def test_numero_en_double(self):
-        self.vu(self.decoupage("### 0.2 :", "### 0.1 :"), "0.1 écrite deux fois")
+        premier, second = list(self.lues())[:2]
+        self.stories = self.stories.replace(f"### {second} :", f"### {premier} :")
+        self.vu(self.decoupage(), f"{premier} écrite deux fois")
+
+    def attend(self, n, avant):
+        """La story `n` attend désormais `avant`, et rien d'autre."""
+        return self.decoupage(n, self.champ(n, "Après"), f"- **Après** : {avant}")
 
     def test_prerequis_inconnu(self):
-        self.vu(self.decoupage("- **Après** : 0.1\n", "- **Après** : 9.9\n"), "9.9 inconnu")
+        self.vu(self.attend(list(self.lues())[1], "9.9"), "9.9 inconnu")
 
     def test_prerequis_en_boucle(self):
-        self.vu(self.decoupage("- **Après** : rien\n", "- **Après** : 6.7\n"), "boucle")
+        # La première attend la dernière de l'ordre, qui remonte jusqu'à elle.
+        n = next(n for n, _ in self.lues().items() if re.search(r": rien", self.champ(n, "Après")))
+        self.vu(self.attend(n, n), "boucle")
 
     def test_prerequis_d_un_increment_suivant(self):
-        self.vu(
-            self.decoupage("- **Après** : 0.2, 0.6\n", "- **Après** : 0.2, 4.1\n"),
-            "1.1 attend 4.1, d'un incrément suivant",
-        )
+        tot = self.une_story(lambda n, _: n[0] == "1")
+        tard = self.une_story(lambda n, _: n[0] == "4")
+        self.vu(self.attend(tot, tard), f"{tot} attend {tard}, d'un incrément suivant")
+
+    def test_story_sans_defaut_a_remettre(self):
+        for n, bloc in self.lues().items():
+            defaut = re.search(r"[Dd]éfauts?\s+à\s+remettre\s*:", bloc)
+            self.assertTrue(defaut, n)
+            ecarts = self.decoupage(n, defaut[0], "Et")
+            self.vu(ecarts, f"{n} : @security sans défaut à remettre")
+
+    def test_story_defaut_a_remettre_vide(self):
+        n, bloc = next(iter(self.lues().items()))
+        ligne = re.search(r"  - `@security` : .*(?:\n    .*)*", bloc)[0]
+        vide = "  - `@security` : refusé. Défaut à remettre :"
+        self.vu(self.decoupage(n, ligne, vide), f"{n} : @security sans défaut à remettre")
+
+    def test_ordre_de_travail(self):
+        ordre = v.lire_ordre(self.readme)
+        n = next(n for n in ordre if self.champ(n, "Après").count("."))
+        avant = re.search(r"\d+\.\d+", self.champ(n, "Après"))[0]
+        debut = self.readme.index("| Incrément | Ordre |")
+        table = self.readme[debut:]
+
+        def range_(change):
+            return self.decoupage(readme=self.readme[:debut] + change(table))
+
+        def echange(texte):
+            noms = {n: avant, avant: n}
+            return re.sub(r"\b\d+\.\d+\b", lambda m: noms.get(m[0], m[0]), texte)
+
+        self.vu(range_(echange), f"{n} passe avant {avant}, qu'elle attend")
+        sans = rf"(?<![\d.]){re.escape(n)}(?![\d.])"
+        self.vu(range_(lambda x: re.sub(sans, "", x, count=1)), f"{n} absente de l'ordre")
+        self.vu(range_(lambda x: re.sub(sans, f"{n}, 9.9", x, count=1)), "9.9 dans l'ordre")
+        self.vu(range_(lambda x: re.sub(sans, f"{n}, {n}", x, count=1)), f"{n} deux fois")
+        self.vu(self.decoupage(readme="rien"), "absente de l'ordre")
+
+    # --- contrat : bornes, champs obligatoires, coordonnées
+
+    def test_bornes_de_ce_qui_s_envoie(self):
+        """Chaque borne retirée se voit : aucune n'est tenue par hasard."""
+        self.assertEqual(list(v.sans_borne(self.api)), [])
+        bornes = 0
+        for nom, schema in self.api["components"]["schemas"].items():
+            for champ, s in schema.get("properties", {}).items():
+                for borne in ("maxLength", "maxItems", "maximum"):
+                    if borne not in s:
+                        continue
+                    valeur = s.pop(borne)
+                    vus = list(v.sans_borne(self.api))
+                    s[borne] = valeur
+                    # Une borne sur ce que le serveur rend seulement ne compte pas ici.
+                    if vus:
+                        bornes += 1
+                        self.assertIn(f"{nom}.{champ}", vus[0])
+        self.assertGreater(bornes, 100)
+
+    def test_borne_retiree_du_contrat(self):
+        champ = self.api["components"]["schemas"]["ChargeDemande"]["properties"]["libelle"]
+        del champ["maxLength"]
+        self.vu(v.verifier_contrat(self.api), "ChargeDemande.libelle : texte sans longueur")
+
+    def test_motif_ouvert(self):
+        champ = self.api["components"]["schemas"]["SecondFacteurDemande"]["properties"]["code"]
+        champ["pattern"] = "^[0-9]+$"
+        self.vu(v.verifier_contrat(self.api), "SecondFacteurDemande.code : texte sans longueur")
+
+    def test_champ_de_calcul_facultatif(self):
+        for nom, champs in v.OBLIGATOIRES.items():
+            for champ in champs:
+                requis = self.api["components"]["schemas"][nom]["required"]
+                requis.remove(champ)
+                vu = f"schéma {nom} : {champ} doit être obligatoire"
+                self.vu(v.verifier_contrat(self.api), vu)
+                requis.append(champ)
+
+    def test_coordonnees_d_un_acquereur(self):
+        schemas = self.api["components"]["schemas"]
+        with self.subTest("rendues dans la vente"):
+            schemas["Acquereur"]["properties"]["courriel"] = {"type": "string"}
+            ecarts = v.verifier_contrat(self.api)
+            self.vu(ecarts, "GET /acps/{acp}/ventes/{vente}.acquereurs.courriel : coordonnées")
+            del schemas["Acquereur"]["properties"]["courriel"]
+        with self.subTest("montrées à tous dans la vente du lot"):
+            champ = schemas["VenteDuLot"]["properties"]["a_inscrire"]
+            champ["description"] = champ["description"].replace("à la seule administratrice", "à tous")
+            self.vu(v.verifier_contrat(self.api), "GET /acps/{acp}/lots.elements.vente.a_inscrire")
+
+    def test_coordonnees_exceptions_vivantes(self):
+        self.assertEqual(set(v.coordonnees_montrees(self.api)), v.COORDONNEES)
 
     def matrice(self, avant="", apres=""):
         texte = (RACINE / "docs/conception/matrice-des-roles.md").read_text(encoding="utf-8")
@@ -204,6 +335,27 @@ class Conception(unittest.TestCase):
 
     def test_matrice_case_vide(self):
         self.vu(self.matrice("| soi | non |", "| soi |  |"), "case illisible")
+
+    def case(self, route, colonne, mot):
+        """Met `mot` dans une case de la matrice."""
+        ligne = next(x for x in self.matrice_.splitlines() if f"`{route}`" in x)
+        cases = ligne.split("|")
+        cases[3 + v.COLONNES.index(colonne)] = f" {mot} "
+        return v.verifier_matrice(self.matrice_.replace(ligne, "|".join(cases)), self.api)
+
+    def test_matrice_lecture_des_autres(self):
+        for route in ("GET /acps/{acp}/appels", "GET /acps/{acp}/ma-part"):
+            self.vu(self.case(route, "copro", "oui"), f"{route} : un copropriétaire ne lit que")
+        route = "GET /acps/{acp}/ventes/{vente}"
+        self.vu(self.case(route, "copro", "partiel"), f"{route} : un copropriétaire ne lit que")
+
+    def test_matrice_commissaire_qui_ecrit(self):
+        route = "POST /acps/{acp}/ventes/{vente}/lien"
+        self.vu(self.case(route, "commissaire", "oui"), f"{route} : le commissaire n'écrit")
+
+    def test_matrice_depannage_qui_ecrit(self):
+        route = "POST /acps/{acp}/jugements"
+        self.vu(self.case(route, "depannage", "oui"), f"{route} : un dépannage est en lecture")
 
     def test_matrice_case_en_moins(self):
         self.vu(self.matrice("| soi | non |", "| soi |"), "8 cases attendues")

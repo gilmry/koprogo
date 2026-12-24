@@ -21,10 +21,31 @@ CLASSES = ("@happy", "@negative", "@edge", "@security")
 MAX_OPERATIONS = 80  # seuil du brief, § 13 : au-delà, on revoit le périmètre
 # Règles des vingt lots et plus : écrites dans le modèle, hors de la 0.1.0.
 HORS_0_1_0 = {"B10", "G20", "K1", "K2", "K3", "K4"}
+FORMATS_BORNES = {"uuid", "date", "date-time"}
+# Coordonnées qu'une autre personne que l'administratrice peut lire, et pourquoi.
+COORDONNEES = {
+    "POST /activation.courriel",  # le sien
+    "GET /moi/donnees.coordonnees.adresse",  # les siennes
+    "GET /moi/donnees.coordonnees.courriel",
+    "PUT /moi/coordonnees.adresse",
+    "PUT /moi/coordonnees.courriel",
+    "POST /acps/{acp}/participants/demandes.elements.adresse",  # liste demandée et inscrite (B9)
+    "GET /liens/{jeton}.participants.adresse",  # la même, pour le notaire
+    "GET /acps/{acp}/annonces.elements.courriel",  # un état d'envoi, pas une adresse
+    "POST /acps/{acp}/ventes/{vente}/lien.adresse",  # l'adresse du lien
+}
 CHAMPS = ("En tant que", "Exigences", "Points d'API", "Après", "Couches", "Critère", "Tests")
 CASES = {"oui", "non", "soi", "confié", "décision", "partiel"}
 # Une exigence sans route, déclarée une à une avec sa décision. Elle garde critères, tests et story.
 SANS_ROUTE = {"FR-050": "commande du serveur, ADR 0069"}
+# Sans ces champs, un calcul de vente ou de clôture n'a pas de base (C2, C8, C13).
+OBLIGATOIRES = {
+    "TransfertDemande": {"acte_le", "jouissance_le", "acquereurs", "piece"},
+    "RepriseDemande": {"roulement_centimes", "roulement_permanent_centimes"},
+    "Entree": {"le", "jouissance_le"},
+    "Sortie": {"le", "jouissance_le"},
+    "Appel": {"nature"},
+}
 INCREMENT = {"0": 0, "1": 1, "2": 1, "3": 1, "4": 2, "5": 3, "6": 4}  # par epic
 
 
@@ -78,6 +99,72 @@ def verifier_openapi(api):
         return [f"illisible, {type(e).__name__} : {e}"]
 
 
+def sans_borne(api):
+    """Ce qu'une personne envoie et dont la taille n'a pas de limite."""
+    vus = set()
+
+    def parcourt(schema, ou):
+        if "$ref" in schema:
+            nom = schema["$ref"].split("/")[-1]
+            if nom in vus:
+                return
+            vus.add(nom)
+            yield from parcourt(api["components"]["schemas"][nom], nom)
+            return
+        for mot in ("allOf", "oneOf", "anyOf"):
+            for morceau in schema.get(mot, []):
+                yield from parcourt(morceau, ou)
+        genre = schema.get("type")
+        ferme = {"enum", "const", "maxLength"} & set(schema)
+        if genre == "string" and not ferme and schema.get("format") not in FORMATS_BORNES:
+            motif = schema.get("pattern", "")
+            fini = motif.startswith("^") and motif.endswith("$")
+            if not fini or re.search(r"[*+]|,\}", motif):
+                yield f"{ou} : texte sans longueur maximale"
+        if genre in ("integer", "number") and not {"minimum", "maximum"} <= set(schema):
+            if not {"enum", "const"} & set(schema):
+                yield f"{ou} : nombre sans minimum et maximum"
+        if genre == "array":
+            if "maxItems" not in schema:
+                yield f"{ou} : liste sans nombre maximal"
+            yield from parcourt(schema["items"], f"{ou}[]")
+        for nom, champ in schema.get("properties", {}).items():
+            yield from parcourt(champ, f"{ou}.{nom}")
+
+    for ou, op in operations(api):
+        for contenu in op.get("requestBody", {}).get("content", {}).values():
+            yield from parcourt(contenu["schema"], court(ou))
+        for p in op.get("parameters", []):
+            if "$ref" in p:
+                p = api["components"]["parameters"][p["$ref"].split("/")[-1]]
+            yield from parcourt(p["schema"], f"paramètre {p['name']}")
+
+
+def coordonnees_montrees(api):
+    """Une adresse ou un courriel rendu : à soi, à la seule administratrice, ou une exception dite."""
+
+    def parcourt(schema, ou, reserve, vus):
+        if "$ref" in schema:
+            nom = schema["$ref"].split("/")[-1]
+            if nom not in vus:
+                yield from parcourt(api["components"]["schemas"][nom], ou, reserve, vus | {nom})
+        for mot in ("allOf", "oneOf", "anyOf"):
+            for morceau in schema.get(mot, []):
+                yield from parcourt(morceau, ou, reserve, vus)
+        if "items" in schema:
+            yield from parcourt(schema["items"], ou, reserve, vus)
+        for nom, champ in schema.get("properties", {}).items():
+            a_part = reserve or "la seule administratrice" in champ.get("description", "")
+            if nom in ("adresse", "courriel") and not a_part:
+                yield f"{ou}.{nom}"
+            yield from parcourt(champ, f"{ou}.{nom}", a_part, vus)
+
+    for ou, op in operations(api):
+        for code, reponse in op["responses"].items():
+            for contenu in reponse.get("content", {}).values() if code[0] == "2" else ():
+                yield from parcourt(contenu["schema"], court(ou), False, frozenset())
+
+
 def verifier_contrat(api):
     """Ce que KoproGo exige en plus d'un document OpenAPI valide."""
     ecarts = []
@@ -88,6 +175,13 @@ def verifier_contrat(api):
     for nom, schema in api["components"]["schemas"].items():
         if schema.get("type") == "object" and schema.get("additionalProperties") is not False:
             ecarts.append(f"schéma {nom} : un champ inconnu serait accepté")
+
+    ecarts += list(sans_borne(api))
+    montrees = set(coordonnees_montrees(api))
+    ecarts += [f"{x} : coordonnées montrées à d'autres (S1)" for x in sorted(montrees - COORDONNEES)]
+    for nom, champs in OBLIGATOIRES.items():
+        requis = set(deplie(api, api["components"]["schemas"].get(nom, {})).get("required", []))
+        ecarts += [f"schéma {nom} : {c} doit être obligatoire" for c in sorted(champs - requis)]
 
     for ou, op in ops:
         contenus = [("demande", op.get("requestBody", {}).get("content", {}))]
@@ -148,7 +242,18 @@ def verifier_tracabilite(modele, prd, api):
     return ecarts
 
 
-def verifier_stories(texte, prd, archi, api):
+def lire_ordre(readme):
+    """La table « Ordre de travail » : les stories, dans l'ordre où elles se font."""
+    debut = readme.find("| Incrément | Ordre |")
+    ordre = []
+    for ligne in readme[debut:].splitlines() if debut >= 0 else ():
+        if not ligne.startswith("|"):
+            break
+        ordre += re.findall(r"\d+\.\d+", ligne.strip("|").split("|")[1])
+    return ordre
+
+
+def verifier_stories(texte, readme, prd, archi, api):
     """Chaque exigence, risque et point d'API a sa story ; l'ordre est tenable."""
     ecarts = []
     morceaux = re.split(r"^### (\d+\.\d+) : ", texte, flags=re.M)[1:]
@@ -168,6 +273,9 @@ def verifier_stories(texte, prd, archi, api):
             for c in CLASSES
             if len(re.findall(rf"^  - `{c}` : \S", bloc, re.M)) != 1
         ]
+        securite = re.search(r"^  - `@security` : (.*(?:\n    .*)*)", bloc, re.M)
+        if securite and not re.search(r"[Dd]éfauts?\s+à\s+remettre\s*:\s*\S", securite[1]):
+            ecarts.append(f"{n} : @security sans défaut à remettre")
         exigences = set(re.findall(r"(?:FR|SEC)-\d{3}", champs.get("Exigences", "")))
         citees |= exigences
         api_ = champs.get("Points d'API", "")
@@ -198,12 +306,39 @@ def verifier_stories(texte, prd, archi, api):
         reste = {n: a for n, a in reste.items() if n not in pretes}
     if reste:
         ecarts.append(f"prérequis en boucle : {', '.join(sorted(reste))}")
+
+    ordre = lire_ordre(readme)
+    ecarts += [f"{n} absente de l'ordre de travail" for n in sorted(set(apres) - set(ordre))]
+    ecarts += [f"{n} dans l'ordre de travail, sans story" for n in sorted(set(ordre) - set(apres))]
+    ecarts += [f"{n} deux fois dans l'ordre" for n in sorted({n for n in ordre if ordre.count(n) > 1})]
+    rang = {n: i for i, n in enumerate(ordre)}
+    for n, avant in apres.items():
+        for a in avant:
+            if n in rang and rang.get(a, -1) > rang[n]:
+                ecarts.append(f"{n} passe avant {a}, qu'elle attend")
     return ecarts
+
+
+ECRITS_DU_COMMISSAIRE = {
+    "POST /acps/{acp}/pieces",
+    "POST /acps/{acp}/exercices/{exercice}/rapports",
+}
+
+
+def page_de(api, noeud, cherches):
+    """Une page rend une liste : on regarde ce que ses éléments sont."""
+    for ref in references(noeud):
+        page = api["components"]["schemas"].get(ref.split("/")[-1], {})
+        elements = page.get("properties", {}).get("elements", {})
+        if cherches & set(references(elements)):
+            return True
+    return False
 
 
 def verifier_matrice(texte, api):
     """Chaque point d'API a sa ligne ; dans une ACP, chaque rôle a sa case."""
     ecarts, vues = [], []
+    personnels = {f"#/components/schemas/{nom}" for nom in ("Appel", "MaPart", "Vente")}
     for ligne in texte.splitlines():
         cases = [c.strip() for c in ligne.strip().strip("|").split("|")]
         route = len(cases) > 2 and re.fullmatch(r"`([A-Z]+ /\S*)`", cases[1])
@@ -225,6 +360,16 @@ def verifier_matrice(texte, api):
                 ecarts.append(f"{route[1]} : titre exigé, mais l'administratrice y a droit")
             elif not sans_titre and not (exige and not facultatif):
                 ecarts.append(f"{route[1]} : titre facultatif, mais l'administratrice n'y a pas droit")
+            # B4, C8 : l'appel, le décompte ou la vente d'une autre personne ne se lit pas.
+            reussites = [x for code, x in op["responses"].items() if code[0] == "2"]
+            if personnels & set(references(reussites)) or page_de(api, reussites, personnels):
+                if cases[2] not in ("soi", "non"):
+                    ecarts.append(f"{route[1]} : un copropriétaire ne lit que ce qui le concerne")
+            if not route[1].startswith("GET "):
+                if cases[9] != "non":
+                    ecarts.append(f"{route[1]} : un dépannage est en lecture seule (S2)")
+                if cases[4] != "non" and route[1] not in ECRITS_DU_COMMISSAIRE:
+                    ecarts.append(f"{route[1]} : le commissaire n'écrit que son rapport (M22)")
     routes = {court(ou) for ou, _ in operations(api)}
     ecarts += [f"{r} absente de la matrice" for r in sorted(routes - set(vues))]
     ecarts += [f"{r} absente du contrat" for r in sorted(set(vues) - routes)]
@@ -1166,7 +1311,8 @@ def lire(racine):
 def lire_stories(racine):
     archi = (racine / "docs/conception/architecture.md").read_text(encoding="utf-8")
     epics = sorted((racine / "docs/conception/stories").glob("[0-9]-*.md"))
-    return archi, "\n".join(f.read_text(encoding="utf-8") for f in epics)
+    readme = (racine / "docs/conception/stories/README.md").read_text(encoding="utf-8")
+    return archi, readme, "\n".join(f.read_text(encoding="utf-8") for f in epics)
 
 
 def lire_parcours(racine):
@@ -1177,7 +1323,7 @@ def lire_parcours(racine):
 
 def main(racine):
     api, modele, prd, md = lire(racine)
-    archi, stories = lire_stories(racine)
+    archi, readme, stories = lire_stories(racine)
     parcours, matrice = lire_parcours(racine)
     openapi = verifier_openapi(api)
     rouge = False
@@ -1186,7 +1332,7 @@ def main(racine):
         # Un document invalide ne se lit pas plus loin.
         ("contrat", [] if openapi else verifier_contrat(api)),
         ("tracabilite", [] if openapi else verifier_tracabilite(modele, prd, api)),
-        ("stories", [] if openapi else verifier_stories(stories, prd, archi, api)),
+        ("stories", [] if openapi else verifier_stories(stories, readme, prd, archi, api)),
         ("matrice", [] if openapi else verifier_matrice(matrice, api)),
         ("parcours", [] if openapi else verifier_parcours(parcours, api, matrice, modele, prd)),
         ("exemples", [] if openapi else verifier_exemples(api, modele)),
