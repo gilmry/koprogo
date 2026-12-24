@@ -31,3 +31,28 @@
 - Ni contrat, ni PRD, ni matrice, ni story modifiés : les demandes sont listées dans sécurité, § 6.
 - Trois questions attendent le PO : sécurité, § 7.
 - Aucun essai contre un système en ligne. `legacy` n'a pas été ouverte.
+
+## Seconde passe du même jour : après la validation croisée
+
+Départ : `1163c4a0`. Mission confiée par la session de coordination. Choix pris par délégation du PO.
+
+### Fait
+
+- [Sécurité](../conception/securite.md), § 5 : coordonnées à inscrire, titulaires d'un même lot et vente, commande du
+  serveur, taille des réponses, séance sans syndic. Chaque point dit ce que le test montre et le défaut à remettre.
+- Trois chiffres fixés pour SEC-017, et la story qui construit `mesure` : 3.5.
+- § 7, question D : aucun second facteur exigé de qui tient la séance sans syndic.
+- Table de la menace à la story, avec les exigences que des stories doivent encore citer.
+- Aucune exigence ajoutée : les 28 numéros suffisent.
+
+### Prouvé, et pas prouvé
+
+- Aucune parade n'est prouvée : il n'y a pas de code.
+- Le seuil d'un million d'octets vient d'une estimation à la main. Le débit et le quota sont des hypothèses. Rien n'a été
+  mesuré.
+- La table des stories a été tirée des fichiers de stories par un script, au départ de cette passe.
+
+### Pas fait
+
+- Aucun autre document modifié : les demandes aux autres personas sont dans la remise.
+- `legacy` n'a pas été ouverte.
