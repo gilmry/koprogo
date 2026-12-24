@@ -2,174 +2,243 @@
 
 Incrément 2. Avant de l'ouvrir : trois entretiens. Avant de le fermer : l'avis d'un juriste.
 
+Le module `assemblee` porte aussi les jugements et les litiges.
+
 ### 4.1 : Composer l'ordre du jour
 - **En tant que** syndic, **je veux** composer l'ordre du jour, **afin que** chaque point porte la bonne majorité.
-- **Exigences** : FR-020, SEC-010
+- **Exigences** : FR-020, SEC-010, SEC-022
 - **Points d'API** : `POST /acps/{acp}/assemblees`, `GET /acps/{acp}/assemblees`, `GET /acps/{acp}/assemblees/{assemblee}`, `POST /acps/{acp}/assemblees/{assemblee}/points`
 - **Après** : 3.5
 - **Couches** : toutes · **Taille** : L
 - **Critère** : Étant donné « Refaire la toiture », de nature « travaux aux parties communes », alors le produit
   affiche deux tiers, et personne ne peut le changer.
 - **Tests** :
-  - `@happy` : assemblée ordinaire avec ses points obligatoires, toiture, nomination du syndic.
-  - `@negative` : point sans nature ; point ajouté après la convocation.
-  - `@edge` : chaque nature de la liste fermée donne sa majorité ; période du ROI proche, le syndic est
-    prévenu.
-  - `@security` : une majorité envoyée par l'écran est refusée ; un comptable ne compose rien.
+  - `@happy` : assemblée ordinaire avec ses points d'office : comptes, deux budgets, commissaire aux comptes,
+    évaluation des contrats ; puis la toiture et la nomination du syndic.
+  - `@negative` : point sans nature ; point sans texte.
+  - `@edge` : chaque nature de la liste fermée donne sa majorité ; l'évaluation des contrats est un point
+    d'information, sans majorité, et l'écran dit qu'il ne se vote pas ; période du ROI proche sans assemblée, le syndic
+    est prévenu.
+  - `@security` : une majorité envoyée par l'écran est refusée ; Karim ne compose rien ; un point nommé `=1+1`, puis
+    un point avec une balise, s'affichent tels quels. Défauts à remettre : ignorer le champ inconnu ; afficher
+    l'intitulé sans l'échapper.
+- **Note** : `convocation`, `president` et `secretaire` se lisent dans l'assemblée une fois écrits par 4.4 et 4.5.
 
 ### 4.2 : Proposer un point
-- **En tant que** copropriétaire, **je veux** proposer un point, **afin que** l'assemblée en parle.
-- **Exigences** : FR-020
+- **En tant que** copropriétaire ou membre du conseil, **je veux** proposer un point, **afin que** l'assemblée en parle.
+- **Exigences** : FR-020, SEC-003
 - **Points d'API** : `POST /acps/{acp}/propositions`
 - **Après** : 4.1
 - **Couches** : toutes · **Taille** : S
 - **Critère** : Étant donné une proposition de Nadia reçue trop tard, alors elle passe à l'assemblée suivante et
   Nadia le sait.
 - **Tests** :
-  - `@happy` : proposition reçue à temps, inscrite.
+  - `@happy` : proposition de Nadia inscrite à l'ordre du jour ; Paul, sous son titre du conseil, propose au nom du
+    conseil, et l'ordre du jour le dit.
   - `@negative` : proposition sans texte.
-  - `@edge` : exactement trois semaines avant la période.
-  - `@security` : Paul propose comme copropriétaire, pas sous son titre de membre du conseil.
+  - `@edge` : reçue exactement trois semaines avant la période, elle y figure ; un jour plus tard, non.
+  - `@security` : Nadia, qui n'est pas au conseil, ne propose pas en son nom ; ni le commissaire, ni un délégué ne
+    proposent. Défaut à remettre : croire le « au nom du conseil » envoyé par l'écran, sans regarder le titre.
 
 ### 4.3 : Demander une assemblée
 - **En tant que** copropriétaire, **je veux** demander une assemblée avec d'autres, **afin de** ne pas dépendre
   du syndic.
-- **Exigences** : FR-025
+- **Exigences** : FR-025, SEC-002, SEC-003
 - **Points d'API** : `POST /acps/{acp}/requetes`
-- **Après** : 4.4
+- **Après** : 4.9, 2.7
 - **Couches** : toutes · **Taille** : M
-- **Critère** : Étant donné une requête de Nadia et Paul restée trente jours sans convocation, alors Nadia peut
-  convoquer.
+- **Critère** : Étant donné la requête de Nadia et Paul, 320 quotités, restée trente jours sans convocation, alors Nadia
+  convoque sur ses points et sur eux seuls, tient la séance et dépose le PV.
 - **Tests** :
-  - `@happy` : requête, puis convocation par le syndic.
-  - `@negative` : 160 quotités seulement.
-  - `@edge` : exactement 200 ; trentième jour, puis trente et unième.
-  - `@security` : un non-signataire ne convoque pas.
+  - `@happy` : requête signée déposée par Nadia, avec la date où le syndic a reçu le recommandé, puis convocation par
+    le syndic.
+  - `@negative` : 160 quotités seulement ; requête sans sa pièce signée.
+  - `@edge` : aux Bornes, L1 et L2 à 200, recevable, puis L1 à 199, refusée ; trentième jour, Nadia ne convoque pas
+    encore, trente et unième, oui.
+  - `@security` : une personne qui n'a pas signé ne dépose pas la requête et ne convoque pas ; un point ajouté à la
+    requête est refusé ; Nadia ne lit pas les noms à convoquer, mais demande la liste des participants ; le PV transmis,
+    ce droit s'éteint. Défaut à remettre : laisser convoquer tout copropriétaire dès le trente et unième jour.
+- **Note** : que la personne qui a signé dépose elle-même la requête est validé par le PO. La preuve du cinquième par
+  la requête signée est à confirmer par un juriste.
 
 ### 4.4 : Convoquer
 - **En tant que** syndic, **je veux** convoquer dans les formes, **afin que** l'assemblée soit valable.
-- **Exigences** : FR-021
+- **Exigences** : FR-021, FR-046, SEC-015
 - **Points d'API** : `PUT /acps/{acp}/accord-courriel`, `POST /acps/{acp}/assemblees/{assemblee}/convocation`
 - **Après** : 4.1
 - **Couches** : toutes · **Taille** : L
-- **Critère** : Étant donné Nadia qui a accepté le courriel et Omar non, alors elle le reçoit et le recommandé
-  d'Omar est prêt à poster.
+- **Critère** : Étant donné Nadia, qui a déposé son accord au courriel, et Omar non, quand Bruno demande l'aperçu, alors
+  il lit la convocation et le canal de chaque personne, et rien ne part. Quand il l'envoie, Nadia a son courriel et le
+  recommandé d'Omar est prêt à poster.
 - **Tests** :
-  - `@happy` : envoi vingt jours avant ; affiche pour les occupants prête.
-  - `@negative` : quatorze jours avant, sans urgence.
-  - `@edge` : exactement quinze jours ; urgence motivée ; courriel refusé, le papier est proposé ; lot en
+  - `@happy` : aperçu, puis envoi vingt jours avant ; affiche pour les occupants prête, avec la date ; la convocation
+    dit si l'on participe à distance et reste lisible par chacun, avec sa date d'envoi.
+  - `@negative` : quatorze jours avant, sans urgence ; accord au courriel sans pièce ; point ajouté après l'envoi.
+  - `@edge` : exactement quinze jours ; urgence motivée ; courriel refusé par le serveur, le papier est proposé ; lot en
     indivision, son mandataire est convoqué.
-  - `@security` : un comptable ne convoque pas ; aucune adresse d'un autre n'est visible.
+  - `@security` : Karim ne convoque pas ; aucune adresse d'une autre personne n'est visible ; personne ne dépose
+    l'accord d'une autre. Défaut à remettre : rendre l'adresse dans la liste des destinataires de l'aperçu.
+- **Note** : les noms à convoquer, lus par qui convoque sans syndic, se prouvent en 6.2.
 
 ### 4.5 : Ouvrir la séance
 - **En tant que** secrétaire de séance, **je veux** que présents et procurations soient notés, **afin de** savoir
   si l'assemblée peut délibérer.
-- **Exigences** : FR-022
+- **Exigences** : FR-022, SEC-002, SEC-010
 - **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/ouverture`
-- **Après** : 4.4
+- **Après** : 4.4, 2.3, 2.5
 - **Couches** : toutes · **Taille** : L
 - **Critère** : Étant donné Bruno, Lin et Nadia seuls, avec 540 quotités mais trois têtes sur six, alors le
-  quorum est manqué.
+  quorum est manqué, la phrase le dit avec ces nombres, et le produit donne la première date possible.
 - **Tests** :
-  - `@happy` : quatre sur six et 660 quotités ; Le Parc, atteint par trois quarts.
-  - `@negative` : quatrième procuration au-delà de 10 % des voix ; le syndic reçoit une procuration.
-  - `@edge` : exactement la moitié des têtes ; exactement 750 quotités ; quotités du jour de la séance ;
-    procuration notariée durable.
-  - `@security` : une présence ne change plus après l'ouverture sans acte correctif.
+  - `@happy` : Bruno, Nadia, Paul et Omar, quatre sur six et 660 quotités, atteint ; Le Parc, le promoteur seul avec 800
+    quotités, atteint par trois quarts ; président copropriétaire et secrétaire gardés.
+  - `@negative` : président qui n'est pas copropriétaire ; quatrième procuration au-delà de 10 % des voix ; le syndic
+    reçoit une procuration.
+  - `@edge` : exactement la moitié des têtes, avec 540 quotités, manqué ; aux Bornes, exactement 750 quotités et quatre
+    têtes sur onze, manqué ; quotités du jour de la séance après un acte modificatif ; procuration notariée durable ;
+    mandataire sans compte, son nom suffit ; lot suspendu, compté dans le quorum.
+  - `@security` : une personne d'une autre ACP citée parmi les présents est refusée comme une personne inconnue ; un
+    quorum envoyé par l'écran est refusé. Défaut à remettre : chercher la personne citée sans regarder l'ACP.
+- **Note** : le lot suspendu compté dans le quorum est à confirmer par un juriste.
 
-### 4.6 : Noter un départ, tenir une seconde séance
-- **En tant que** secrétaire de séance, **je veux** noter un départ, **afin que** la majorité reste juste.
-- **Exigences** : FR-022, FR-023
-- **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/departs`
+### 4.6 : Noter une arrivée, un départ ou une correction
+- **En tant que** secrétaire de séance, **je veux** noter qui arrive, qui part et mes erreurs, **afin que** la
+  majorité reste juste.
+- **Exigences** : FR-022, FR-023, SEC-007
+- **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/presences`
 - **Après** : 4.5, 4.7
 - **Couches** : toutes · **Taille** : M
-- **Critère** : Quand Omar part entre deux votes, alors le quorum reste acquis et le second vote se compte sans lui.
+- **Critère** : Quand Lin arrive à 20 h 20, après le vote de la toiture, alors 5 personnes et 850 quotités sont là, Lin
+  vote les points suivants, et le quorum constaté à l'ouverture ne change pas.
 - **Tests** :
-  - `@happy` : un départ ; quorum manqué, puis seconde séance qui délibère sans quorum.
-  - `@negative` : seconde séance quatorze jours après.
-  - `@edge` : exactement quinze jours ; une procuration vaut pour la seconde séance ; départ du mandataire de
-    trois absents.
-  - `@security` : un vote déjà noté ne change pas après un départ.
+  - `@happy` : arrivée de Lin ; départ d'Omar entre deux votes, le second se calcule sans son vote.
+  - `@negative` : correction sans motif ; arrivée d'une personne déjà là ; mouvement après le PV signé.
+  - `@edge` : départ du mandataire de trois absents ; arrivée avec une procuration ; correction de l'ouverture qui fait
+    perdre le quorum, les votes déjà notés tombent et sont nommés ; correction qui le garde, rien ne tombe.
+  - `@security` : une présence ne change jamais sans mouvement tracé, même en base ; la correction laisse lire ce qui
+    était noté avant. Défaut à remettre : remplacer la ligne de présence au lieu d'ajouter un mouvement.
+- **Note** : l'effet d'une correction sur les votes est décidé par délégation du PO.
 
 ### 4.7 : Voter
 - **En tant que** copropriétaire, **je veux** que mon vote compte pour ma quote-part, **afin que** la décision
   soit juste.
-- **Exigences** : FR-023, SEC-010
+- **Exigences** : FR-023, SEC-002, SEC-010, SEC-023
 - **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote`
 - **Après** : 4.5
 - **Couches** : toutes · **Taille** : L
-- **Critère** : Étant donné la toiture, 440 voix pour et 220 contre, alors elle est adoptée aux deux tiers.
+- **Critère** : Étant donné la toiture, Bruno, Nadia et Paul pour, 510 voix, et Omar contre, 150, alors elle est
+  adoptée, car deux tiers de 660 font 440.
 - **Tests** :
-  - `@happy` : majorité absolue, deux tiers, quatre cinquièmes.
-  - `@negative` : point absent de l'ordre du jour ; vote d'un lot suspendu.
-  - `@edge` : égalité refusée ; 439 contre 221 ; aucune voix émise ; abstentions ignorées.
-  - `@security` : Bruno ne vote pas sur son contrat ; un lot ne vote pas deux fois.
+  - `@happy` : majorité absolue, deux tiers, puis quatre cinquièmes aux Bornes, 800 contre 200.
+  - `@negative` : point absent de l'ordre du jour ; point d'information ; vote d'un lot suspendu ; vote d'une personne
+    absente.
+  - `@edge` : aux Bornes, égalité à 241, refusée ; 440 contre 220, adopté ; 439 contre 221, refusé ; abstentions
+    ignorées ; aucune voix émise, refusé ; vote corrigé avant le PV signé, la trace reste.
+  - `@security` : une majorité envoyée avec le vote est refusée ; Bruno ne vote pas sur son contrat de syndic ; un lot ne
+    vote pas deux fois ; seule la personne qui tient la séance relit les bulletins, ni Nadia, ni Sofia en dépannage.
+    Défauts à remettre : citer dans un vote une personne d'une autre ACP et lire son nom en retour ; rendre les
+    bulletins en dépannage.
 
 ### 4.8 : Compter les votes particuliers
 - **En tant que** petit copropriétaire, **je veux** que la loi me protège du plus gros, **afin que** ma voix compte.
-- **Exigences** : FR-023
+- **Exigences** : FR-023, SEC-010
 - **Points d'API** : aucun nouveau, celui de 4.7
 - **Après** : 4.7, 2.6
 - **Couches** : domain, écran · **Taille** : M
 - **Critère** : Étant donné le promoteur du Parc, 800 voix contre 120 aux autres présents, alors il vote pour 120.
 - **Tests** :
-  - `@happy` : plafonnement ; vote réservé aux lots qui paient l'ascenseur ; unanimité de tous.
+  - `@happy` : plafonnement ; vote réservé aux lots qui paient l'ascenseur, les garages n'y votent pas ; unanimité des
+    1 000 voix des Tilleuls.
   - `@negative` : unanimité des seuls présents pour changer les quotités.
-  - `@edge` : promoteur seul présent, zéro voix ; unanimité manquée par absence, seconde séance après trente
-    jours.
-  - `@security` : le plafond s'applique aussi aux voix reçues par procuration.
+  - `@edge` : promoteur seul présent, zéro voix ; plafond recalculé après un départ.
+  - `@security` : le plafond s'applique aussi aux voix reçues par procuration. Défaut à remettre : plafonner avant
+    d'ajouter les procurations.
 
 ### 4.9 : Rédiger et transmettre le PV
 - **En tant que** syndic, **je veux** un PV tiré des votes, **afin qu'**il soit exact.
-- **Exigences** : FR-024
+- **Exigences** : FR-024, FR-046, SEC-007, SEC-022, SEC-023
 - **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal`, `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature`
-- **Après** : 4.7
-- **Couches** : toutes · **Taille** : M
-- **Critère** : Quand le PV signé est déposé, alors les décisions entrent au registre et partent à tous.
+- **Après** : 4.7, 4.6
+- **Couches** : toutes · **Taille** : L
+- **Critère** : Quand le PV signé est déposé, alors les décisions entrent au registre et partent à tous, et les bulletins
+  se ferment : chacun lit les totaux, les noms des votes contre et des abstentions, et son seul vote.
 - **Tests** :
-  - `@happy` : PV complet, imprimé, signé, transmis.
-  - `@negative` : validation sans la pièce signée.
-  - `@edge` : trentième jour, puis alerte ; copropriétaire parti avant la fin.
-  - `@security` : un PV validé ne se modifie pas, même par le syndic.
-- **Note** : une nomination votée prépare le titre, que Sofia confirme.
+  - `@happy` : votes relus par Bruno, PV complet, imprimé avec l'empreinte de la chaîne, signé, transmis ; Nadia relit
+    son vote « pour » ; Bruno et Paul voient qu'il faut remettre le PV à Omar sur papier, sans son adresse.
+  - `@negative` : signature sans la pièce signée ; PV signé déposé avant d'avoir été rédigé.
+  - `@edge` : trentième jour, puis trente et unième avec alerte ; copropriétaire parti avant la fin ; Nadia relit le
+    vote donné par son mandataire ; une nomination votée prépare le titre, que Sofia confirme en lisant ce seul PV.
+  - `@security` : un PV validé ne se modifie pas, même par le syndic ; avant le PV transmis, Nadia ne lit aucun vote
+    nommé ; ensuite, ni Bruno, ni Sofia en dépannage ne lisent qui d'autre a voté pour ; une balise dans un point ne
+    change pas le document imprimé et n'appelle rien. Défauts à remettre : laisser les bulletins ouverts après le PV ;
+    rendre le `mon_vote` d'une autre personne.
+- **Note** : relire son propre vote est décidé par délégation du PO, **à relire par le PO**, et à confirmer par un
+  juriste. Que le conseil voie à qui remettre le PV sur papier est décidé par délégation du PO, **à relire par le PO**.
 
 ### 4.10 : Tenir le registre et suivre un recours
 - **En tant que** copropriétaire, **je veux** lire les décisions et leur délai de recours, **afin d'**agir à temps.
-- **Exigences** : FR-026, FR-041
+- **Exigences** : FR-026, FR-041, FR-012, SEC-014
 - **Points d'API** : `GET /acps/{acp}/decisions`, `POST /acps/{acp}/jugements`
-- **Après** : 4.9
+- **Après** : 4.9, 3.2, 2.3
 - **Couches** : toutes · **Taille** : M
 - **Critère** : Étant donné un jugement qui annule une décision, alors elle reste lisible, marquée annulée.
 - **Tests** :
-  - `@happy` : registre imprimé avec l'empreinte ; jugement inscrit.
-  - `@negative` : jugement sans pièce.
-  - `@edge` : assemblée du 31 octobre, délai au 28 ou 29 février.
-  - `@security` : une décision annulée ne fonde plus aucun acte nouveau.
+  - `@happy` : registre imprimé avec l'empreinte ; jugement inscrit par Bruno, puis un autre par Sofia, qui désigne la
+    décision par la date de l'assemblée et son rang au PV ; décision qui fonde un acte de base modificatif.
+  - `@negative` : jugement sans pièce ; décision visée inconnue.
+  - `@edge` : assemblée du 31 octobre, délai au 28 février, ou au 29 une année bissextile ; un même jugement qui vise
+    deux décisions.
+  - `@security` : une décision annulée ne fonde plus aucun acte nouveau ; Sofia inscrit le jugement sans que la réponse
+    lui montre la décision. Défaut à remettre : rendre à Sofia le texte de la décision visée.
+- **Note** : l'effet d'une annulation sur un paiement se prouve en 5.5.
 
 ### 4.11 : Suivre un litige
 - **En tant que** copropriétaire, **je veux** savoir si l'ACP est en procès, **afin de** connaître le risque.
-- **Exigences** : FR-027
+- **Exigences** : FR-027, FR-046, SEC-014
 - **Points d'API** : `POST /acps/{acp}/litiges`, `GET /acps/{acp}/litiges`
 - **Après** : 4.10
 - **Couches** : toutes · **Taille** : M
-- **Critère** : Quand Bruno inscrit une action, alors les copropriétaires sont prévenus.
+- **Critère** : Quand Bruno inscrit une action, avec son numéro de rôle, alors les copropriétaires sont prévenus.
 - **Tests** :
-  - `@happy` : action inscrite, puis jugement.
-  - `@negative` : action sans pièce.
-  - `@edge` : Nadia gagne en partie, elle n'est pas dispensée des frais.
-  - `@security` : la correspondance avec l'avocat reste cachée à la partie adverse, même copropriétaire.
+  - `@happy` : action inscrite, puis jugement inscrit par Sofia avec le seul numéro de rôle.
+  - `@negative` : action sans pièce ; jugement sur un numéro de rôle inconnu.
+  - `@edge` : deux litiges en cours, un seul avec Nadia ; litige terminé, toujours lisible ; issue « gagné en partie »
+    gardée.
+  - `@security` : Paul, partie adverse, ne lit pas la correspondance avec l'avocat, ni comme copropriétaire, ni comme
+    membre du conseil ; Karim non plus ; en dépannage, elle reste fermée si la personne est partie. Défaut à remettre :
+    ne regarder que le titre présenté, pas la personne.
 - **Note** : l'effet sur les frais se prouve en 5.3.
 
 ### 4.12 : Montrer que l'ACP décide
 - **En tant que** PO, **je veux** voir les flux 2 et 3 en entier, **afin de** juger l'incrément 2.
-- **Exigences** : FR-020, FR-021, FR-022, FR-023, FR-024
+- **Exigences** : FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, SEC-001
 - **Points d'API** : aucun
-- **Après** : 4.2, 4.3, 4.6, 4.8, 4.11
+- **Après** : 4.2, 4.3, 4.11, 4.13
 - **Couches** : écran, tests · **Taille** : M
 - **Critère** : Quand Bruno tient l'assemblée des Tilleuls, alors Nadia lit la décision et son délai de recours.
 - **Tests** :
-  - `@happy` : une assemblée entière, filmée, avec un compte par rôle.
-  - `@negative` : quorum manqué, puis seconde séance.
-  - `@edge` : séance tenue sur un écran de 360 px, connexion coupée puis reprise sans vote perdu.
-  - `@security` : Karim, comptable externe, n'atteint aucune page de séance.
+  - `@happy` : les parcours 2, 3 et 11 de [parcours.json](../parcours.json), sans le budget, avec un compte par rôle ;
+    les flux 2 et 3 sont filmés.
+  - `@negative` : quorum manqué, puis seconde séance ; chaque refus dit la règle et quoi faire.
+  - `@edge` : séance tenue sur un écran de 360 px, connexion coupée puis reprise sans vote perdu ni compté deux fois.
+  - `@security` : Karim, comptable externe, n'atteint aucune page de séance. Défaut à remettre : cacher le lien de
+    l'écran sans refuser l'appel.
 - **Attention** : l'incrément se ferme avec l'avis écrit d'un juriste sur le quorum, les majorités et le PV.
+
+### 4.13 : Tenir une seconde séance
+- **En tant que** copropriétaire présent, **je veux** qu'une seconde séance puisse décider, **afin que** les absents ne
+  bloquent pas l'ACP.
+- **Exigences** : FR-022, FR-023, SEC-010
+- **Points d'API** : aucun nouveau, ceux de 4.1, 4.4 et 4.5
+- **Après** : 4.6, 4.8
+- **Couches** : domain, application, écran · **Taille** : M
+- **Critère** : Étant donné un quorum manqué, quand quinze jours ont passé, alors une seconde séance délibère sans
+  quorum.
+- **Tests** :
+  - `@happy` : quorum manqué, puis seconde séance ; unanimité manquée par absence, puis seconde séance trente jours
+    après, à l'unanimité des présents et représentés.
+  - `@negative` : seconde séance sans dire laquelle est la première, ou sans sa raison.
+  - `@edge` : quatorze jours refusés, quinze acceptés après un quorum manqué ; vingt-neuf refusés, trente acceptés après
+    une unanimité manquée ; une procuration de la première séance vaut encore si le quorum manquait.
+  - `@security` : une unanimité manquée par un vote contre n'ouvre aucune seconde séance ; la raison envoyée par l'écran
+    est vérifiée contre la première séance. Défaut à remettre : croire la raison envoyée.
