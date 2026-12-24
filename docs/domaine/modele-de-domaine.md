@@ -416,6 +416,13 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste)
   - Le syndic constate l'acte de vente avec sa pièce, et l'administrateur confirme le nouveau
     titulaire du lot. (PO)
+  - **Corriger un constat.** Avant cette confirmation, le syndic peut envoyer un nouveau constat, qui
+    remplace le précédent. L'ancien reste dans la trace (A2). L'administrateur ne confirme que le
+    dernier : confirmer un constat remplacé est refusé. Vendeur et acheteur sont prévenus à la
+    confirmation. (Décidé par délégation du PO) Après elle, l'acte est validé et ne se modifie pas
+    (A1). La 0.1.0 n'a pas de second acte pour le corriger : c'est une limite. Une erreur sur le
+    compromis, la jouissance ou la procuration se règle alors hors du produit, entre les parties.
+    (Décidé par délégation du PO, à confirmer par un juriste et par un comptable)
   - **Le vendeur** qui n'a plus de lot lit encore son seul décompte. Le reste de l'ACP lui est
     fermé. (Décidé par délégation du PO) Son solde reste le sien, à part de celui du nouveau
     titulaire. S'y ajoutent encore ses paiements, ses remboursements et, à la clôture, son écart
@@ -482,6 +489,15 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     (Décidé par délégation du PO) Sans compromis, une décision prise au plus tard le jour du
     transfert suit la règle « avant le compromis ». (Décidé par délégation du PO, à
     confirmer par un juriste)
+  - **Ce que chacun lit.** Vendeur et acheteur lisent, chacun dans son décompte, les dates retenues
+    pour leur calcul et, pour chaque assemblée tenue entre le compromis et l'acte, la procuration
+    retenue. Les deux lisent la même chose. Aucun ne lit ce que l'autre doit ou a payé. (Décidé par
+    délégation du PO, à confirmer par un juriste)
+  - **Procuration à vérifier.** Au constat, le produit compare la procuration déclarée à celles
+    inscrites pour cette assemblée (G19). Un écart est signalé et ne bloque rien : le calcul suit la
+    déclaration. Le syndic voit l'assemblée en cause. L'administrateur voit seulement qu'une
+    procuration est à vérifier (S1), et peut confirmer. Personne d'autre ne voit ce signalement.
+    (Décidé par délégation du PO, à confirmer par un juriste)
   - **Accord contraire.** Vendeur et acheteur peuvent convenir d'autre chose sur ces dettes. (Loi,
     3.94 § 2, « contribution à la dette ») Le dossier le note, mais les comptes de l'ACP ne
     changent pas : ils le règlent entre eux. (Décidé par délégation du PO, à confirmer par un
@@ -766,6 +782,10 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
     jugement, entre le compromis et l'acte, suit-il la seule date de la demande de paiement ? (C13)
 32. L'exercice qui contient le cinquième anniversaire de la réception provisoire est-il bien le premier
     où la réserve est due ? (C2)
+33. Une vente confirmée avec une erreur de date ou de procuration peut-elle se régler entre vendeur et
+    acheteur seulement, ou l'ACP doit-elle corriger son décompte ? (C8)
+34. Vendeur et acheteur peuvent-ils lire tous deux les dates et les procurations retenues ? Quand la
+    procuration déclarée diffère de celles inscrites, laquelle fait foi ? (C13)
 
 ## 14. Pour le comptable
 
@@ -785,3 +805,5 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
    C20)
 9. L'écart d'une charge née d'un acte conservatoire ou d'un jugement se fait-il à la clôture de son
    exercice ? Une charge payée se corrige-t-elle par une note de crédit, à la date de celle-ci ? (C19)
+10. Une vente confirmée avec une erreur : les comptes de l'ACP peuvent-ils rester tels quels, ou
+    faut-il une écriture de correction, et à quelle date ? (C8)
