@@ -177,15 +177,18 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Bruno a oublié son mot de passe, ou son lien a expiré : il donne son courriel et
     reçoit un nouveau lien à usage unique. Ses sessions sont fermées et le second facteur
     reste exigé.
+  - Une connexion refusée donne toujours le même message : vérifier le courriel, le mot de passe
+    et, si on en a un, le code. Il ne dit pas lequel est faux.
 - **Tests** :
   - `@happy` : connexion, puis choix d'un titre parmi deux ; second facteur préparé, puis
     activé ; mot de passe oublié, puis changé.
-  - `@negative` : mauvais mot de passe, mauvais code.
+  - `@negative` : mauvais mot de passe, mauvais code, code absent.
   - `@edge` : aucun titre en cours, la personne ne voit que ses propres données ; un code
     de secours sert une fois ; un nouveau lien annule le précédent.
   - `@security` : essais répétés ralentis, session révoquée inutilisable ; même réponse et
-    même durée pour un courriel inconnu, envois limités ; après un nouveau mot de passe,
-    agir comme syndic ou remplacer le second facteur sans l'avoir passé est refusé.
+    même durée pour un courriel inconnu, un mot de passe faux ou un code absent ; envois
+    limités ; après un nouveau mot de passe, agir comme syndic ou remplacer le second facteur
+    sans l'avoir passé est refusé.
 
 #### FR-004 : Inscrire et clore un titre
 - **En tant qu'**administratrice, **je veux** inscrire un titre sur pièce, **afin que**
@@ -197,6 +200,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Étant donné un PV validé qui nomme Claire, quand le mandat est préparé, alors Sofia
     lit ce PV, et lui seul, le confirme, et les copropriétaires en sont avertis. Avant
     cela, Claire ne peut rien. Après deux jours d'attente, l'ACP est prévenue.
+  - Dans la liste de ses ACP, Sofia voit combien de confirmations l'attendent, et depuis quand
+    chaque titre est prêt.
   - Étant donné un mandat de quatre ans, alors il est refusé, avec l'article.
   - Étant donné une société syndic, alors son mandat nomme son représentant.
   - Le mandat de Bruno est gratuit, celui de Claire est rémunéré : tous deux demandent
@@ -226,12 +231,16 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Critères** :
   - Étant donné Claire, syndic des Tilleuls seulement, quand elle demande Le Parc,
     alors la réponse est la même que pour une ACP qui n'existe pas.
+  - L'ACP dit à chaque personne ce que son titre permet : l'écran ne montre que ces gestes.
+    C'est une aide à l'affichage. Le serveur vérifie l'accès à chaque appel, sans la croire.
 - **Tests** :
-  - `@happy` : lecture de l'ACP avec un titre en cours.
+  - `@happy` : lecture de l'ACP avec un titre en cours ; Bruno, copropriétaire puis syndic,
+    n'y lit pas les mêmes gestes.
   - `@negative` : titre à venir, titre clos.
   - `@edge` : titre qui se termine pendant la session.
   - `@security` : pour chaque route, objet d'une autre ACP passé dans le chemin, dans
-    le corps ou en pièce jointe.
+    le corps ou en pièce jointe ; un geste absent de la liste est refusé même appelé
+    directement ; un geste de la liste est refusé si le titre a changé depuis.
 
 #### FR-006 : Déléguer
 - **En tant que** syndic, **je veux** confier une part de mon travail à mon comptable,
@@ -345,14 +354,15 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-012 : Remplacer l'acte de base
 - **En tant qu'**administratrice, **je veux** inscrire un acte modificatif, **afin de**
   suivre une division de lot ou une correction.
-- **Règles** : B2, A2, A6, A7. **Loi** : 3.85 §§ 1 et 2, 3.88 § 3, 3.92 § 7.
+- **Règles** : B2, A2, A6, A7, A8. **Loi** : 3.85 §§ 1 et 2, 3.88 § 3, 3.92 § 7.
   **Brief** : capacités 1 et 3.
 - **Critères** :
   - Quand le lot A1 est divisé, alors un nouvel acte remplace l'ancien à sa date
     d'effet et dit que A1a et A1b viennent de A1. Les deux restent lisibles.
-  - L'acte modificatif cite la décision ou le jugement qui le fonde.
+  - L'acte modificatif cite la décision ou le jugement qui le fonde. Si la décision est
+    antérieure à KoproGo, tous les copropriétaires sont prévenus quand l'acte est figé.
 - **Tests** :
-  - `@happy` : division d'un lot avec sa pièce.
+  - `@happy` : division d'un lot avec sa pièce ; puis sur une décision antérieure, annoncée.
   - `@negative` : pas de pièce, ou total faux.
   - `@edge` : effet pendant une assemblée convoquée : elle garde les quotités du jour
     de la séance.
@@ -381,18 +391,24 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-014 : Inscrire les règles propres à l'ACP
 - **En tant que** syndic, **je veux** inscrire le ROI et les clés de répartition, **afin
   que** le produit les applique.
-- **Règles** : B6, B8, C12, C20, A2. **Loi** : 3.85, 3.93 § 3, 3.100. **Brief** : capacité 1.
+- **Règles** : A8, B6, B8, C1, C12, C20, A2. **Loi** : 3.85, 3.86 § 3, 3.93 § 3, 3.100.
+  **Brief** : capacité 1.
 - **Critères** :
   - La clé « ascenseur » exclut les garages : seuls les lots concernés paient.
-  - Le seuil de mise en concurrence cite la décision qui le fixe.
+  - Le seuil de mise en concurrence cite la décision qui le fixe. Si elle est antérieure à
+    KoproGo, son PV est joint et tous les copropriétaires sont prévenus.
+  - Bruno inscrit les deux comptes bancaires de l'ACP, avec un document de la banque. S'il les
+    change, tous les copropriétaires sont prévenus.
   - Le ROI fixe le début de l'exercice, sinon c'est le 1er janvier.
   - Une clause qui fixe la seconde assemblée à 25 % de présence n'est pas appliquée, et
     l'article 3.87 § 5 est affiché.
 - **Tests** :
   - `@happy` : période annuelle et deux clés.
-  - `@negative` : clé sans aucun lot, ou lot inconnu ; seuil sans décision.
+  - `@negative` : clé sans aucun lot, ou lot inconnu ; seuil sans décision ; compte sans
+    document de la banque, IBAN invalide, ou même compte pour les deux fonds.
   - `@edge` : règle remplacée en cours d'année, chaque charge suit celle de sa date.
-  - `@security` : un comptable ne change pas une clé.
+  - `@security` : un comptable ne change ni une clé, ni un compte de l'ACP ; un compte ne
+    change jamais sans annonce.
 
 #### FR-015 : Donner la liste des participants
 - **En tant que** copropriétaire, **je veux** la liste des autres copropriétaires,
@@ -444,6 +460,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Si la période du ROI approche sans assemblée, le produit prévient le syndic.
   - « Refaire la toiture » est de nature « travaux aux parties communes » : le produit
     affiche deux tiers, et personne ne peut le changer.
+  - « Évaluation des contrats réguliers » est un point d'information : il n'a pas de majorité,
+    et l'écran dit qu'il ne se vote pas.
   - Une proposition de Nadia reçue trois semaines avant la période y figure. Reçue trop
     tard, elle passe à l'assemblée suivante, et Nadia le sait.
   - Paul, membre du conseil, propose un point au nom du conseil. L'ordre du jour le dit.
@@ -464,9 +482,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     pas donné : son document est prêt pour le recommandé.
   - L'affiche pour les occupants est prête, avec la date.
   - La convocation dit si l'on peut participer à distance.
+  - Avant l'envoi, Bruno lit la convocation telle qu'elle partira, et qui la recevra par
+    courriel ou par recommandé. Rien ne part à ce moment.
+  - Après l'envoi, l'assemblée garde sa convocation : chacun la retrouve, avec sa date.
 - **Tests** :
-  - `@happy` : envoi vingt jours avant.
-  - `@negative` : quatorze jours avant, sans urgence.
+  - `@happy` : aperçu, puis envoi vingt jours avant.
+  - `@negative` : quatorze jours avant, sans urgence : le refus dit qu'il en faut quinze.
   - `@edge` : exactement quinze jours ; urgence motivée ; courriel refusé par le serveur,
     le document papier est proposé.
   - `@security` : un comptable ne convoque pas ; aucune adresse d'un autre n'est visible.
@@ -482,7 +503,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     quorum est atteint.
   - Bruno, Lin et Nadia sont seuls : 540 quotités mais 3 sur 6. Il est manqué.
   - Au Parc, le promoteur est seul avec 800 quotités : il est atteint par trois quarts.
-  - Quorum manqué : la seconde séance est possible quinze jours après au moins.
+  - Quorum manqué : la seconde séance est possible quinze jours après au moins. Le produit
+    donne la première date possible.
+  - Le résultat s'explique en une phrase, avec les nombres. L'assemblée garde le nom du
+    président et du secrétaire.
   - Lin arrive à 20 h 20, après le vote de la toiture : son arrivée est notée, et Lin vote les
     points suivants. Le quorum ne change pas.
   - Une présence notée par erreur se corrige avant le PV signé. La trace reste, et le
@@ -515,7 +539,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Tests** :
   - `@happy` : une décision par majorité, absolue, deux tiers, quatre cinquièmes,
     unanimité.
-  - `@negative` : point absent de l'ordre du jour ; vote d'un lot suspendu.
+  - `@negative` : point absent de l'ordre du jour ; point d'information ; vote d'un lot
+    suspendu.
   - `@edge` : aux Bornes, égalité à 241, refusée ; 440 contre 220, adopté ; 439 contre 221,
     refusé ; aucune voix émise ; unanimité manquée par absence, avec seconde séance après
     trente jours ; départ d'Omar entre deux votes, le second se calcule sans son vote ;
@@ -530,12 +555,15 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Le PV reprend présences, quorum, majorités et noms des opposants et des abstenus.
   - Il est imprimé, signé, puis déposé signé. Les décisions entrent au registre et
     partent à tous sous trente jours.
+  - Avant le PV transmis, Bruno, qui tient la séance, relit les votes notés pour corriger une
+    erreur. Ensuite, chaque vote ne montre que ses totaux et les noms que dit le PV.
 - **Tests** :
-  - `@happy` : PV complet, signé et transmis.
+  - `@happy` : votes relus, puis PV complet, signé et transmis.
   - `@negative` : validation sans la pièce signée.
   - `@edge` : trentième jour, puis trente et unième avec alerte ; copropriétaire parti
     avant la fin.
-  - `@security` : un PV validé ne se modifie pas, même par le syndic.
+  - `@security` : un PV validé ne se modifie pas, même par le syndic ; Nadia ne lit aucun vote
+    nommé avant le PV transmis, et personne ne lit ensuite qui a voté pour.
 
 #### FR-025 : Demander une assemblée
 - **En tant que** copropriétaire, **je veux** demander une assemblée avec d'autres,
@@ -603,14 +631,16 @@ lots.
   - Charges ordinaires de l'an passé : 12 000 €. Une réserve sous 600 € est signalée,
     sauf renonciation votée aux quatre cinquièmes.
   - À la reprise, le budget 2027 a été voté avant l'inscription de l'ACP : Bruno l'inscrit avec
-    le PV. Il est voté, affiché « décision antérieure », et permet d'appeler.
+    le PV. Il est voté dès son inscription, affiché « décision antérieure », et permet
+    d'appeler. Tous les copropriétaires en sont prévenus.
 - **Tests** :
-  - `@happy` : deux budgets votés ; un budget antérieur, avec son PV.
+  - `@happy` : deux budgets votés ; un budget antérieur, avec son PV, annoncé à tous.
   - `@negative` : un seul budget à l'ordre du jour ; budget antérieur sans PV.
   - `@edge` : réception provisoire il y a cinq ans jour pour jour ; première année sans
     exercice précédent.
   - `@security` : un budget non voté ne permet aucun appel ; une décision datée d'après
-    l'inscription n'est pas acceptée comme antérieure ; le PV est lisible de tous.
+    l'inscription n'est pas acceptée comme antérieure ; le PV est lisible de tous ;
+    un budget antérieur n'est jamais inscrit sans son annonce.
 
 #### FR-031 : Encoder et répartir une charge
 - **En tant que** comptable, **je veux** encoder une facture, **afin que** chacun
@@ -639,8 +669,8 @@ lots.
     commissaire la voit marquée « syndic ».
   - Une erreur se corrige par une annulation, puis une nouvelle charge. Anne annule
     seule le brouillon qu'elle a encodé. Bruno, lui, peut annuler tout brouillon.
-  - Au paiement, le produit montre l'IBAN validé. S'il a changé, il refuse : on annule et on
-    réencode.
+  - Au paiement, le produit montre l'IBAN validé. S'il a changé, il refuse : on annule la
+    charge et on en encode une nouvelle.
 - **Tests** :
   - `@happy` : validation, virement préparé, paiement constaté.
   - `@negative` : dépense de réserve payée par le roulement ; charge sans fondement.
@@ -652,16 +682,20 @@ lots.
 #### FR-033 : Appeler les fonds
 - **En tant que** syndic, **je veux** envoyer à chacun sa part, **afin de** financer le
   budget voté.
-- **Règles** : C2, C3, C5. **Loi** : 3.86 § 3. **Brief** : capacité 5.
+- **Règles** : C1, C2, C3, C5. **Loi** : 3.86 § 3. **Brief** : capacité 5.
 - **Critères** :
   - Budget de 12 000 €, et 600 € de réserve : l'appel du trimestre dit à Nadia 504,00 €, dont
     24,00 € pour la réserve.
+  - L'appel montre son calcul : (12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €.
+  - Il dit à Nadia où payer : le compte de roulement de l'ACP, et une communication qui ne sert
+    qu'à cet appel et à son lot.
   - Personne ne reçoit le total comme somme due.
 - **Tests** :
   - `@happy` : appel trimestriel.
-  - `@negative` : appel sans budget voté.
+  - `@negative` : appel sans budget voté ; sans compte inscrit pour l'ACP ; mois déjà appelé.
   - `@edge` : lot vendu entre deux appels ; usufruit, chaque titulaire est averti.
-  - `@security` : Nadia ne voit pas l'appel d'Omar.
+  - `@security` : Nadia ne voit pas l'appel d'Omar ; elle lit le compte de l'ACP, jamais
+    l'IBAN d'un fournisseur.
 
 #### FR-034 : Constater les paiements reçus
 - **En tant que** comptable, **je veux** inscrire un paiement reçu, **afin que** les
@@ -672,7 +706,7 @@ lots.
   - Deux paiements de même lot, même date et même montant : le second est accepté et signalé.
   - Le solde se recalcule à la main : départ, plus payé, moins appelé.
 - **Tests** :
-  - `@happy` : paiement exact.
+  - `@happy` : paiement exact, avec la communication de l'appel.
   - `@negative` : montant nul, date future.
   - `@edge` : même paiement encodé deux fois, signalé ; paiement mal attribué, corrigé
     par contre-passation.
@@ -691,9 +725,11 @@ lots.
   - Trésorerie et sommes dues à l'ACP égalent les deux fonds et les dettes, à toute date.
   - Le commissaire dépose son rapport, l'assemblée approuve, l'exercice se ferme. Chacun se
     voit rendre ou réclamer l'écart entre ses appels et ses charges.
+  - Les rapports déposés se lisent avec les comptes de l'exercice : qui, quand, quel avis.
 - **Tests** :
   - `@happy` : exercice complet approuvé.
-  - `@negative` : clôture avec une charge encore en brouillon.
+  - `@negative` : clôture avec une charge encore en brouillon : le refus dit de la valider ou de
+    l'annuler.
   - `@edge` : facture arrivée après la clôture, portée sur l'exercice ouvert ; l'ACP
     atteint vingt lots en cours d'exercice, il se termine en régime simplifié.
   - `@security` : le conseil et le commissaire lisent toutes les pièces et n'écrivent que
@@ -712,10 +748,11 @@ lots.
   - Un contrat avec un proche du syndic cite la décision qui l'autorise.
   - Un contrat plus long que le mandat demande une décision expresse.
   - Une décision d'avant l'inscription de l'ACP est acceptée avec son PV, et affichée comme
-    antérieure.
+    antérieure. Tous les copropriétaires en sont prévenus.
   - Tout copropriétaire lit les contrats.
 - **Tests** :
-  - `@happy` : contrat d'entretien d'un an ; contrat fondé sur une décision antérieure.
+  - `@happy` : contrat d'entretien d'un an ; contrat fondé sur une décision antérieure,
+    annoncé à tous.
   - `@negative` : contrat lié au syndic sans décision ; un seul devis au-dessus du seuil,
     sans motif.
   - `@edge` : fin du contrat le jour de la fin du mandat.
@@ -815,6 +852,7 @@ lots.
 - **Règles** : A5. **Loi** : RGPD, à relire à la source. **Brief** : capacité 3.
 - **Critères** :
   - Corriger mon adresse ne change aucun acte.
+  - Nadia voit qui a demandé la liste où elle figure, par son nom, et quand.
   - Un effacement est refusé tant qu'un titre est en cours. Ensuite, la fiche est
     effacée et les actes gardent l'identifiant.
 - **Tests** :
@@ -826,15 +864,25 @@ lots.
 #### FR-046 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu de ce qui change qui peut
   agir, **afin de** réagir.
-- **Règles** : C15, M2, S2, S4, T10. **Brief** : capacités 2 et 3.
+- **Règles** : A8, C1, C15, M2, S2, S4, T10. **Brief** : capacités 2 et 3.
 - **Critères** :
   - Titre inscrit, clos ou en attente depuis deux jours, mandat échu, dépense urgente, action
     en justice, dépannage : une annonce est visible dans le produit et part par courriel.
+  - Décision antérieure à KoproGo inscrite : tous les copropriétaires sont prévenus, à chaque
+    fois. L'annonce dit la date de l'assemblée, ce que la décision fonde (budget, contrat, seuil
+    ou acte modificatif), et mène au PV.
+  - Compte bancaire de l'ACP changé : tous sont prévenus.
+  - Convocation, PV et appel de fonds ont aussi leur annonce. Elle mène au document, sans second
+    courriel.
+  - Omar n'a pas de courriel : le syndic voit qu'il faut lui poster l'annonce.
 - **Tests** :
-  - `@happy` : mandat échu.
+  - `@happy` : mandat échu ; budget antérieur inscrit par Bruno, Nadia et Lin sont prévenus.
   - `@negative` : courriel en échec, l'annonce reste visible.
-  - `@edge` : dix annonces le même jour, un seul courriel.
-  - `@security` : le courriel ne contient ni montant, ni donnée d'un autre.
+  - `@edge` : dix annonces le même jour, un seul courriel ; Omar, sans courriel, est à prévenir
+    sur papier ; un même PV cité par deux budgets donne deux annonces.
+  - `@security` : le courriel ne contient ni montant, ni IBAN, ni donnée d'un autre ; une
+    décision antérieure n'entre jamais sans son annonce, même si le courriel échoue ; une
+    annonce ne mène qu'à ce que la personne peut lire.
 
 ## 7. Exigences non fonctionnelles
 
@@ -882,7 +930,9 @@ lots.
 ```
 
 L'ACP et le titre en cours restent visibles en haut de chaque page. Un refus dit la
-règle, son article et ce qu'on peut faire.
+règle, son article quand la loi en a un, et ce qu'on peut faire. Un champ refusé est désigné.
+L'écran cache les gestes que le titre ne permet pas, mais ce n'est jamais une protection : le
+serveur vérifie toujours.
 
 **Langue** : français. Les textes vivent dans des fichiers à part, prêts pour le
 néerlandais.
@@ -920,7 +970,10 @@ Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. 
   [matrice des rôles](matrice-des-roles.md) : absent, elle seule passe.
 - **Refus** : 401 non connecté, 403 titre insuffisant, 404 pour un objet absent **ou
   d'une autre ACP**, 409 pour un état qui a changé, 422 pour une règle non respectée,
-  avec son numéro et son article.
+  avec son numéro et son article. Un 403 cite aussi sa règle. Un 404 ne dit jamais pourquoi.
+- **Champ refusé** : `champ` donne son chemin dans l'envoi, jamais sa valeur.
+- **Droits** : `droits`, dans l'ACP, liste les opérations que le titre permet. Il aide à
+  l'affichage et ne donne aucun accès : le serveur vérifie chaque appel.
 
 ## 10. Données
 
@@ -933,7 +986,7 @@ Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. 
 | Dépannage | `depannages` | |
 | Acte de base, Lot | `actes_de_base`, `lots` | Un acte validé est immuable |
 | Détention, Mandataire de lot | `detentions`, `mandataires_de_lot` | Datées |
-| Règle propre, Clé | `regles_acp`, `cles_repartition` | Datées |
+| Règle propre, Clé, Compte de l'ACP | `regles_acp`, `cles_repartition`, `comptes_acp` | Datés |
 | Assemblée, Point | `assemblees`, `points` | |
 | Requête, Proposition | `requetes`, `propositions` | |
 | Convocation | `convocations` | Une ligne par destinataire |
