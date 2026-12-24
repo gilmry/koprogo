@@ -1,0 +1,51 @@
+# ADR 0064 : un seul programme, sur le kit Rust de Foyer
+
+- **Status**: Proposed, à signer par @gilmry
+- **Date**: 2026-12-24
+- **Track**: Software
+- **Related**: #1046, [architecture](../conception/architecture.md), [PRD](../conception/prd.md) § 5, § 7 et § 10
+
+## Contexte
+
+KoproGo repart sans code. Foyer fournit `kit-actix`, un squelette Rust complet : couches
+séparées, contrat contrôlé, identité, chiffrement par personne et gates. Lu le 2026-12-24 à la
+révision `dc4aa91`, il n'a **ni séparation par ligne en base, ni second facteur**.
+
+La cible est petite : une centaine d'ACP de moins de vingt lots, 128 Mo au repos.
+
+## Décision
+
+1. **On part de `kit-actix`**, à une révision notée dans `PROJET.md` : actix-web, PostgreSQL,
+   Astro et Svelte. Le domaine d'exemple est retiré à la première story.
+2. **SQL écrit à la main avec `sqlx`**, sans ORM. Les règles d'accès et d'immutabilité vivent
+   aussi dans la base : on doit lire exactement ce qui lui est demandé. Le second adaptateur
+   du kit (`sea-orm`) est retiré.
+3. **Un programme, un crate, cinq modules** : `titres`, `statuts`, `assemblee`, `comptes`,
+   `dossier`. Chacun a sa part dans `domain`, `application`, `adapter` et `http`.
+4. **Les dépendances entre modules vont dans un seul sens**, contrôlé par un gate :
+
+   ```
+   comptes ──► assemblee ──► statuts ──► titres
+   dossier ──► les quatre autres, en lecture
+   ```
+
+   L'assemblée ne connaît pas les comptes. Un budget voté est pour elle une décision comme une
+   autre, que les comptes viennent lire.
+5. **Une brique future dépend du noyau, jamais l'inverse** (K1). Le même gate le vérifie.
+6. **Ce qui manque au kit et sert à d'autres** (second facteur, séparation par ligne) est proposé
+   à Foyer après avoir servi ici, pas avant.
+
+## Alternatives écartées
+
+- **Plusieurs services.** Une validation touche l'acte, la preuve et l'annonce. Les séparer
+  casse la transaction unique, pour une charge qui n'existe pas.
+- **Un crate par module.** La frontière serait plus dure, mais les gates du kit attendent un seul
+  crate. À reprendre si le gate de sens des dépendances ne suffit pas.
+- **Bâtir comme un module de Kongruenz.** KoproGo dépendrait alors de tout son cadre. On n'en
+  prend que la preuve ([ADR 0067](0067-preuve-signee-par-kongruenz.md)).
+
+## Conséquences
+
+- La première story pose le squelette et ses gates, sans aucune règle métier.
+- Une mise à jour du kit se fait à la main, révision par révision.
+- Réversible tant qu'aucune donnée réelle n'existe. Ensuite, changer de base coûte une migration.

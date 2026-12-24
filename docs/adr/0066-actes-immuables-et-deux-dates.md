@@ -1,0 +1,45 @@
+# ADR 0066 : un acte validé est immuable, et porte deux dates
+
+- **Status**: Proposed, à signer par @gilmry
+- **Date**: 2026-12-24
+- **Irréversible** : oui, dès la première donnée réelle
+- **Track**: Software / Legal-compliance
+- **Related**: #1046, [modèle](../domaine/modele-de-domaine.md) règles A1 à A7,
+  FR-011, FR-012, FR-041 et FR-044
+
+## Contexte
+
+Un acte validé ne se modifie jamais. On l'annule ou on le remplace. On doit aussi lire l'ACP
+telle qu'elle était **connue** à une date passée, corrections postérieures signalées.
+
+## Décision
+
+1. **Un acte est une ligne**, avec : identifiant, `acp_id`, auteur, titre, fondement, pièce,
+   date d'effet, date de validation, et l'acte qu'il annule ou remplace.
+2. **Une seule transition écrit sur la ligne** : brouillon vers validé. Ensuite, un déclencheur
+   refuse toute modification et toute suppression de la ligne et de ses lignes filles (lots,
+   parts, votes). Le compte de l'application n'a pas le droit `TRUNCATE`.
+3. **« Annulé » et « remplacé » ne s'écrivent pas sur l'ancien acte.** Ils se déduisent de
+   l'existence du second. Un index unique interdit deux remplaçants.
+4. **Deux dates** : l'effet (quand c'est vrai) et la validation (quand on l'a su). Lire l'ACP au
+   12 mars, c'est prendre les effets au 12 mars, connus au 12 mars. Ce qui a été validé depuis
+   et prend effet avant est signalé à part.
+5. **Clore un titre est un acte.** La date de fin réelle vient de lui, pas d'une ligne retouchée.
+6. **Les dates légales sont des jours** du calendrier, à l'heure de Bruxelles. Les instants sont
+   en temps universel. L'heure passe par un port, jamais lue directement.
+7. **Deux validations en même temps** : une seule réussit, l'autre reçoit 409.
+
+## Alternatives écartées
+
+- **Reconstruire tout l'état depuis un journal d'événements.** Très fidèle, mais chaque lecture
+  demande une vue à tenir à jour. Trop pour cette taille.
+- **Une colonne « supprimé » ou une table d'historique.** L'acte d'origine reste modifiable, et
+  l'historique dépend d'un code qu'on peut oublier.
+
+## Conséquences
+
+- Une erreur de saisie se corrige avant la validation. Après, elle laisse une trace visible.
+- Ne sont pas des actes : la fiche d'une personne, les sessions et l'état d'envoi des courriels. Ils
+  se modifient.
+- **Limite** : celui qui possède la base peut retirer le déclencheur. La
+  [preuve signée](0067-preuve-signee-par-kongruenz.md) le révèle.

@@ -4,6 +4,14 @@
 |---|---|
 | [0062 : l'ACP est souveraine](0062-acp-souveraine-acces-par-qualite-ou-mandat.md) | proposée, à signer |
 | [0063 : reprise de l'ancien KoproGo](0063-reprise-de-l-ancien-koprogo.md) | proposée, à signer |
+| [0064 : un seul programme, sur le kit Rust de Foyer](0064-socle-et-decoupage-du-noyau.md) | proposée, à signer |
+| [0065 : l'accès tenu par le type, puis par la base](0065-acces-tenu-par-le-type-et-par-la-base.md) | proposée, à signer |
+| [0066 : actes immuables et deux dates](0066-actes-immuables-et-deux-dates.md) | proposée, à signer |
+| [0067 : preuve signée par Kongruenz](0067-preuve-signee-par-kongruenz.md) | proposée, à signer |
+| [0068 : contrat d'API matérialisé](0068-contrat-d-api-materialise.md) | proposée, à signer |
+| [0069 : identité et données personnelles](0069-identite-et-donnees-personnelles.md) | proposée, à signer |
+| [0070 : petite comptabilité derrière un port](0070-petite-comptabilite-derriere-un-port.md) | proposée, à signer |
+| [0071 : livraison à Sluis](0071-livraison-a-sluis.md) | proposée, à signer |
 
 Les décisions 0001 à 0061 concernent l'ancien produit. Elles sont
 [sur la branche `legacy`](https://github.com/gilmry/koprogo/tree/legacy/docs/adr) et ne

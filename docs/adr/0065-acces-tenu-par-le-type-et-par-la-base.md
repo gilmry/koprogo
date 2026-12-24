@@ -1,0 +1,83 @@
+# ADR 0065 : l'accès est tenu par le type, puis par la base
+
+- **Status**: Proposed, à signer par @gilmry
+- **Date**: 2026-12-24
+- **Track**: Software / Security
+- **Related**: #1046, [ADR 0062](0062-acp-souveraine-acces-par-qualite-ou-mandat.md),
+  [modèle](../domaine/modele-de-domaine.md) règles T, M et S
+
+## Contexte
+
+L'ADR 0062 décide que le contrôle est dans la signature du cas d'usage. Le PRD demande un refus
+dans l'application **et** dans la base. Il faut dire comment, et qui peut quoi.
+
+## Décision
+
+### 1. Six accès, et aucun autre
+
+| Type | Pour qui | Ouvre |
+|---|---|---|
+| `AccesAcp` | une personne et un de ses titres | une ACP |
+| `AccesPersonne` | la personne connectée | ses propres données et la liste de ses titres |
+| `AccesRegistre` | l'administratrice | ce qu'elle inscrit : ACP, personnes, titres, acte de base |
+| `AccesDepannage` | l'administratrice, sur motif | une ACP, en lecture, quatre heures au plus |
+| `AccesLien` | le porteur d'un lien signé | un dossier de vente |
+| `AccesPlanificateur` | le travail de fond | prévenir et envoyer les courriels, une ACP à la fois |
+
+Leurs champs sont privés et chacun naît dans un seul service. Un cas d'usage reçoit l'un des six.
+Un test qui **ne doit pas compiler** prouve qu'on ne peut pas en fabriquer un ailleurs.
+
+L'activation et la connexion sont les seuls cas d'usage sans accès. Leur liste est fermée.
+
+### 2. Le service d'accès lit la base à chaque appel
+
+Il reçoit la personne, l'ACP du chemin et l'en-tête `Titre-Id`. Il lit le titre, calcule son état
+à la date de Bruxelles, et délivre l'accès. L'état « échu » se **calcule** : aucun travail de nuit
+n'a besoin de passer pour qu'un mandat s'arrête.
+
+Une délégation exige aussi que le mandat qui la porte soit en cours.
+
+### 3. Une seule table dit qui peut quoi
+
+Elle est dans le domaine, écrite une fois, et reproduite dans
+l'[architecture](../conception/architecture.md#qui-peut-quoi). Un `match` sans cas par défaut
+oblige à décider pour chaque nouveau titre.
+
+### 4. La base refuse à son tour
+
+- Chaque lecture ou écriture passe par une transaction ouverte **avec un accès**. Elle pose
+  l'ACP et la portée, pour cette transaction seulement.
+- Chaque table d'ACP a une politique de lignes (`ROW LEVEL SECURITY`) sur `acp_id`. Sans
+  réglage posé, aucune ligne n'est visible.
+- PostgreSQL n'applique pas ces politiques au propriétaire d'une table. Il y a donc **deux
+  comptes** : l'un possède les tables et joue les migrations, l'autre sert l'application et ne
+  possède rien. `FORCE ROW LEVEL SECURITY` est posé en plus.
+- PostgreSQL ne les applique pas non plus aux clés étrangères. Chaque clé entre deux tables
+  d'ACP est donc **composée** : `(acp_id, id)`. Citer la pièce d'une autre ACP est impossible.
+- Un gate échoue si une table d'ACP n'a pas sa politique, ou si le compte de l'application a
+  un privilège de trop.
+
+### 5. Une séance sans syndic (proposé, règle à ajouter au modèle)
+
+La loi dit qui convoque sans syndic (M7). Rien ne dit qui tient alors la séance dans le produit.
+Proposition : **celui qui a convoqué** note la séance et dépose le PV signé, pour cette
+assemblée seulement. Sans cela, l'ACP ne peut pas nommer de syndic.
+
+## Alternatives écartées
+
+- **Filtrer seulement en SQL dans l'application.** Un filtre oublié ne se voit pas.
+- **Compter seulement sur la base.** Elle ne distingue pas un comptable d'un syndic.
+- **Un schéma ou une base par ACP.** Cent migrations à chaque release, et une personne inscrite
+  une seule fois n'y a plus de place.
+- **Mettre les titres dans le jeton de session.** Un titre clos resterait actif.
+
+## Conséquences
+
+- « Mes échéances » ouvre un accès par ACP. Pour trente ACP, c'est trente transactions courtes,
+  à mesurer.
+- **Limite** : la base protège d'un filtre oublié, pas d'un attaquant qui exécute du SQL à la place
+  de l'application. Contre lui, il reste les paramètres liés, le chiffrement et la preuve.
+- Réversible côté code. Ajouter `acp_id` après coup sur des données réelles serait coûteux : il est
+  présent dès la première migration.
+
+Source : [PostgreSQL, Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html).

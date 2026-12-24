@@ -9,9 +9,9 @@
 - **Archétype** : stateful full-stack (défaut annoncé)
 - **Niveau CyFun® visé** : Essential (défaut : données personnelles et financières)
 - **Substrat d'exécution** : conteneur (Docker)
-- **Kit d'origine** : aucun pour l'instant. `kit-actix` pressenti, à poser en phase B
+- **Kit d'origine** : aucun pour l'instant. `kit-actix` proposé (ADR 0064), lu à `dc4aa91`, à poser en phase B
 - **Démarré le** : 2026-12-24
-- **Dernière mise à jour** : 2026-12-24 (par : agent, rôles analyste et product manager)
+- **Dernière mise à jour** : 2026-12-24 (par : agent, rôle architecte)
 
 ## En-tête machine
 
@@ -40,9 +40,9 @@ kit-origine: —
 
 ## Position courante
 
-- **Phase / étape** : A, conception. Étape 2, PRD de la 0.1.0, validé.
-- **Prochaine action attendue** : le PO relit la PR du nouveau départ et autorise la
-  bascule de `main`. L'architecture avance pendant ce temps.
+- **Phase / étape** : A, conception. Étape 3, architecture, rédigée et à valider.
+- **Prochaine action attendue** : le PO relit l'architecture et tranche les points en attente
+  ci-dessous. Les stories viennent ensuite.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -56,7 +56,9 @@ kit-origine: —
 | [Contrat d'API](openapi/koprogo.openapi.json) | rédigé, 80 points d'API, suit le PRD |
 | [ADR 0062, ACP souveraine](docs/adr/0062-acp-souveraine-acces-par-qualite-ou-mandat.md) | rédigé, à signer |
 | [ADR 0063, reprise de l'ancien KoproGo](docs/adr/0063-reprise-de-l-ancien-koprogo.md) | rédigé, à signer |
-| Architecture et autres ADR | à faire |
+| [Architecture](docs/conception/architecture.md) | rédigée, à valider |
+| [ADR 0064 à 0071](docs/adr/README.md) | rédigés, à signer |
+| Plan de gestion des vulnérabilités | à faire avant la première recette |
 | Epics et stories | à faire |
 | Validation des stories | à faire |
 
@@ -73,12 +75,21 @@ liens). Les gates du code arrivent avec le kit, en phase B.
 
 ### 🔴 En attente
 
-- **Point** : bascule de `main` vers le nouveau départ.
-  - **Preuve jointe** : PR en brouillon, `legacy` et l'étiquette `legacy-2026-12-24` poussées.
-  - **Question** : remplacer les contrôles obligatoires de `main`, puis fusionner ?
-- **Point** : PR ouvertes, issues et branches de l'ancien produit.
-  - **Preuve jointe** : plan présenté le 2026-12-24. Le tri des issues reste à montrer.
-  - **Question** : fermer, étiqueter, archiver, sur listes relues ?
+- **Point** : choix difficiles à défaire après la première donnée réelle.
+  - **Preuve jointe** : ADR 0066 (actes immuables), 0067 (preuve signée), 0069 (données
+    personnelles).
+  - **Question** : signer ces trois choix ?
+- **Point** : deux trous dans le contrat d'API, second facteur et mot de passe oublié.
+  - **Preuve jointe** : ADR 0068. La correction tient dans les 80 points d'API.
+  - **Question** : corriger le contrat ainsi ?
+- **Point** : tenir une séance quand il n'y a pas de syndic.
+  - **Preuve jointe** : ADR 0065, point 5. La loi dit qui convoque, pas qui note la séance.
+  - **Question** : celui qui a convoqué, pour cette seule assemblée ?
+- **Point** : droits déduits du modèle, sans y être écrits.
+  - **Preuve jointe** : architecture, « Qui peut quoi ».
+  - **Question** : confirmer la table ?
+- **Point** : branches de l'ancien produit et publication du site.
+  - **Question** : à montrer sur liste, accord séparé.
 
 ### ✅ Tranchés
 
@@ -96,7 +107,9 @@ liens). Les gates du code arrivent avec le kit, en phase B.
 | Publics | 0.1.0 : moins de vingt lots, minimum légal, petite comptabilité simplifiée. 0.2.0 : vingt lots et plus, module comptable à elles | @gilmry | 2026-12-24 |
 | Syndics | Bénévoles et professionnels, mêmes règles. Le bénévole est défrayé, assuré, déclaré à la BCE | @gilmry | 2026-12-24 |
 | BCE | L'ACP y est inscrite et l'on sait qui y est déclaré syndic | @gilmry | 2026-12-24 |
-| Passage en `legacy` | Plan accepté. Branche et étiquette poussées, PR de départ en brouillon. La suite demande un accord à chaque étape | @gilmry | 2026-12-24 |
+| Passage en `legacy` | Plan accepté. Branche et étiquette poussées | @gilmry | 2026-12-24 |
+| Bascule de `main` | PR #1174 fusionnée, `Gates` seul contrôle obligatoire | @gilmry | 2026-12-24 |
+| PR et issues de l'ancien produit | 12 PR à fermer, 202 issues à étiqueter `legacy` et à fermer. #1046 et #1175 restent ouvertes | @gilmry | 2026-12-24 |
 
 ## Journal
 
@@ -105,3 +118,5 @@ liens). Les gates du code arrivent avec le kit, en phase B.
   PRD et contrat d'API rédigés. Contrat ramené de 84 à 80 points d'API.
 - 2026-12-24 : ancien code mis à l'abri sur `legacy`. Branche de départ préparée : documents
   validés, ADR de reprise, enseignement, feuille de route, gates de conception.
+- 2026-12-24 : `main` basculée, enseignement publié (#1175), fermeture des anciennes issues
+  lancée. Architecture et ADR 0064 à 0071 rédigés.
