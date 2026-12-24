@@ -471,7 +471,7 @@ class Conception(unittest.TestCase):
         self.vu(self.abime(2, "/accord-courriel", envoie=None), "piece obligatoire non fourni")
 
     def test_parcours_champ_exige_avec_un_autre(self):
-        # Le contrat laisse « constat » facultatif : un décès n'en a pas. Avec « vente », il l'exige.
+        # Facultatif au schéma : une première inscription n'en a pas. Avec « vente », il est exigé.
         envoie = {"piece": "avis_du_notaire", "titulaires.personne": "ida", "vente": "vente"}
         self.vu(self.abime(7, "/detentions", envoie=envoie), "constat exigé avec vente, non fourni")
 

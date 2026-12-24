@@ -137,3 +137,29 @@
   leur détail. Les tests des stories ne dépendent plus d'une phrase.
 - Le gate `stories` reste rouge pour FR-050, sans story. Les autres reprises de stories ne se voient pas dans le gate.
 - Transactions, concurrence et trace de la commande sont écrites, pas éprouvées. Aucun code produit, aucune mesure.
+
+## Cinquième passe du même jour : suites de la sécurité et constat de vente
+
+- **Autorisé par** : délégation du PO sur les choix techniques. Base : `e85980ed`
+
+### Fait
+
+- Gate : une réponse 429 sur chaque route, avec son code et son attente si la route est connectée ; les réponses partagées du
+  contrat sont contrôlées comme les autres ; vendeur et acheteur lisent les mêmes dates et procurations ; le signalement
+  reprend la déclaration envoyée ; un champ « exigé avec » un autre ne s'oublie plus dans un parcours.
+- Parcours 7 : l'administratrice reçoit `constat`, puis le renvoie.
+- Architecture, ADR 0065, 0068, 0069 et 0070 : constats en ajout seul, remplacement et confirmation l'un après l'autre,
+  coordonnées effacées au remplacement, signalement gardé avec le constat, ordre des limites de demandes, quota tenu à
+  l'écriture, trace du serveur en ajout seul.
+- Matrice : neuf lectures à relire par le PO, avec l'effet d'un refus.
+- `securite.md` : deux lignes pour SEC-009, deux pour SEC-020, à la demande du coordinateur.
+
+### Prouvé, et pas prouvé
+
+- Seize tests neufs, rouges avant le code. Treize défauts remis un par un dans une copie : tous refusés. L'ancien gate en
+  laissait passer douze.
+- Un test changé, parce que la règle a changé : la date de l'acte se modifie maintenant des deux côtés de la vente.
+- Aucun exemple du contrat n'a été trouvé faux.
+- Choix à connaître : les quatre-vingt-dix jours comptent depuis le constat qui porte les coordonnées.
+- Verrou, quota, limites de demandes et droits de la base sont écrits, pas éprouvés. Aucun code produit, aucune mesure.
+- Le gate `stories` reste rouge pour FR-050, sans story.
