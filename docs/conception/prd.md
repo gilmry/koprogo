@@ -717,7 +717,8 @@ lots.
   - Budgets ordinaire et extraordinaire sont joints à l'ordre du jour.
   - Réserve minimum : 5 % des charges ordinaires validées de l'exercice précédent, payées ou non,
     arrondis au centime du dessus. Une réserve plus basse est signalée, sauf renonciation votée aux
-    quatre cinquièmes. Elle ne bloque pas la proposition. (Décidé par délégation du PO)
+    quatre cinquièmes. Elle ne bloque pas la proposition. (Décidé par délégation du PO, arrondi à
+    confirmer par un comptable)
 
     | Budget proposé | Base | Minimum | L'écran dit |
     |---|---|---|---|
@@ -770,12 +771,14 @@ lots.
   1° à 3°. **Brief** : capacité 5.
 - **Critères** :
   - Bruno valide la facture. Le produit prépare le virement depuis le bon compte.
-  - La charge cite son fondement : budget, décision ou acte conservatoire.
+  - La charge cite son fondement, un parmi cinq : budget, contrat régulier, décision, acte
+    conservatoire ou jugement.
   - Bruno se fait rembourser des timbres : la dépense a sa pièce, et le conseil ou le
     commissaire la voit marquée « syndic ».
   - Une charge compte dès sa validation : le roulement ou la réserve baisse, et l'ACP doit cette
-    somme. La payer éteint la dette, sans toucher un fonds. L'annuler défait les deux. (Décidé par
-    délégation du PO, à confirmer par un comptable) Exemple à part, avec une facture de 600,00 € :
+    somme. La payer éteint la dette, sans toucher un fonds. L'annuler, possible seulement avant de la
+    payer, défait les deux. (Décidé par délégation du PO, à confirmer par un comptable) Exemple à
+    part, avec une facture de 600,00 € :
 
     | En € | Trésorerie | Dû par les lots | Roulement | Réserve | Dettes | Égalité |
     |---|---|---|---|---|---|---|
@@ -787,8 +790,8 @@ lots.
     (Décidé par délégation du PO, à confirmer par un comptable)
   - Une charge est ordinaire ou extraordinaire selon son fondement. Personne ne le choisit. Des
     travaux payés par un budget extraordinaire citent ce budget, pas la décision. (Décidé par
-    délégation du PO)
-  - Une erreur se corrige par une annulation, puis une nouvelle charge. Anne annule
+    délégation du PO, à confirmer par un comptable)
+  - Avant le paiement, une erreur se corrige par une annulation, puis une nouvelle charge. Anne annule
     seule le brouillon qu'elle a encodé. Bruno, lui, peut annuler tout brouillon.
   - Au paiement, le produit montre l'IBAN validé. S'il a changé, il refuse : on annule la
     charge et on en encode une nouvelle.
@@ -874,7 +877,7 @@ lots.
   - Le solde se recalcule à la main : départ, plus payé, moins appelé.
   - Un appel va à l'exercice de son budget, une charge à celui de sa date, un paiement à celui du jour
     où il est fait. Un exercice clos ne reçoit plus rien : ce qui arrive après va sur le plus ancien
-    exercice ouvert. (Décidé par délégation du PO)
+    exercice encore ouvert. (Décidé par délégation du PO, à confirmer par un comptable)
   - Un paiement éteint d'abord la dette la plus ancienne du lot et, dans un même appel, le
     roulement avant la réserve. La communication désigne le lot, elle ne change pas cet ordre.
     (Décidé par délégation du PO, à confirmer par un comptable)
@@ -898,7 +901,9 @@ lots.
     ses appels. (Décidé par délégation du PO, à confirmer par un comptable) Dès que l'argent n'est
     pas la part d'un lot, le payeur est nommé : un tiers par son nom, Lin par son identifiant.
   - Dès qu'un lot a changé de mains, chacun de ses paiements et remboursements dit à qui il
-    appartient, même ceux d'avant l'acte. L'acte n'en déplace aucun.
+    appartient, même ceux d'avant l'acte. L'acte n'en déplace aucun. Pour un lot en indivision, ils
+    suivent la même règle que l'appel (FR-033). (Décidé par délégation du PO, à confirmer par un
+    juriste)
   - Paul paie 600,00 € pour un appel de 504,00 € : son avoir est de 96,00 €. Bruno peut le
     rembourser, sur pièce, sur le compte de Paul, jamais au-delà. Sinon, l'appel suivant de
     504,00 € ne laisse que 408,00 € à payer. (Décidé par délégation du PO, à confirmer par un
@@ -1470,7 +1475,11 @@ met à jour ni ne se supprime en SQL.
 - La reprise en cours d'exercice : deux montants de roulement, et leur différence rendue à la
   première clôture à qui avait le lot le jour de la reprise (C8).
 - Que faire de travaux appelés avant la reprise et pas encore facturés ? (section 3)
-- La réserve minimum : sa base et le repère quand cette base manque (C2).
+- La réserve minimum : sa base, son arrondi au centime du dessus, et le repère quand cette base
+  manque (C2).
+- La nature d'une charge, ordinaire ou extraordinaire, lue dans son fondement (FR-032, C13).
+- L'exercice d'un appel, d'une charge ou d'un paiement : après une clôture, le plus ancien encore
+  ouvert (FR-034, C19).
 - Une charge compte dès sa validation, et l'exercice se clôt avec un impayé (C19).
 - Les frais extraordinaires ont leur propre écart, à la clôture où le syndic les dit terminés. Ceux
   d'un acte conservatoire ou d'un jugement, à la clôture de leur exercice (C19).

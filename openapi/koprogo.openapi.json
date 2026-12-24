@@ -8755,7 +8755,7 @@
             }
           }
         },
-        "description": "La charge compte dès cet instant : son fonds diminue et l'ACP doit cette somme, dans la même transaction (C19). L'exercice est celui de sa date ou, s'il est clos, le plus ancien exercice ouvert."
+        "description": "La charge compte dès cet instant : son fonds diminue et l'ACP doit cette somme, dans la même transaction (C19). L'exercice est celui de sa date ou, s'il est clos, le plus ancien exercice encore ouvert."
       }
     },
     "/api/v1/acps/{acp}/charges/{charge}/annulation": {
@@ -18230,7 +18230,7 @@
             "example": 2027,
             "minimum": 2000,
             "maximum": 2100,
-            "description": "L'exercice de cette charge : celui de sa date ou, s'il est clos, le plus ancien exercice ouvert (C19)."
+            "description": "L'exercice de cette charge : celui de sa date ou, s'il est clos, le plus ancien exercice encore ouvert (C19)."
           },
           "periode_debut": {
             "type": "string",
@@ -18981,7 +18981,7 @@
             "description": "Les rapports de contrôle déposés (M22), montrés à qui peut lire leur pièce."
           }
         },
-        "description": "L'état d'un exercice. Appels et charges sont ceux de l'exercice : un appel va à l'exercice de son budget, une charge à celui de sa date, un paiement à celui du jour où il est fait. Ce qui vise un exercice clos va sur l'exercice ouvert (C19). Fonds, comptes, dettes et soldes cumulent tout ce qui est rattaché aux exercices jusqu'à lui ; après sa clôture, l'écart y est compris."
+        "description": "L'état d'un exercice. Appels et charges sont ceux de l'exercice : un appel va à l'exercice de son budget, une charge à celui de sa date, un paiement à celui du jour où il est fait. Ce qui vise un exercice clos va sur le plus ancien exercice encore ouvert (C19). Fonds, comptes, dettes et soldes cumulent tout ce qui est rattaché aux exercices jusqu'à lui ; après sa clôture, l'écart y est compris."
       },
       "FraisExtraordinaires": {
         "type": "object",
