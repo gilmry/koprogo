@@ -3086,69 +3086,140 @@
                 "schema": {
                   "$ref": "#/components/schemas/PageLot"
                 },
-                "example": {
-                  "elements": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000006",
-                      "numero": "A2",
-                      "nature": "appartement",
-                      "quotites": 160,
-                      "titulaires": [
+                "examples": {
+                  "administratrice": {
+                    "summary": "Sofia, administratrice, avant de confirmer la vente de A2",
+                    "value": {
+                      "elements": [
                         {
-                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
-                          "nom": "Nadia Exemple",
-                          "droit": "propriete",
-                          "numerateur": 1,
-                          "denominateur": 1
-                        }
-                      ],
-                      "participation_suspendue": false,
-                      "vente": {
-                        "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
-                        "etat": "acte_constate",
-                        "acte_le": "2027-06-15",
-                        "acquereurs": [
-                          {
-                            "identite": {
-                              "nature": "humain",
-                              "nom": "Ida Exemple",
-                              "adresse": "Rue Neuve 3, 1000 Bruxelles",
-                              "courriel": "ida@exemple.invalid"
-                            },
-                            "droit": "propriete",
-                            "numerateur": 1,
-                            "denominateur": 1
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000006",
+                          "numero": "A2",
+                          "nature": "appartement",
+                          "quotites": 160,
+                          "titulaires": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                              "nom": "Nadia Exemple",
+                              "droit": "propriete",
+                              "numerateur": 1,
+                              "denominateur": 1
+                            }
+                          ],
+                          "participation_suspendue": false,
+                          "vente": {
+                            "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
+                            "etat": "acte_constate",
+                            "acte_le": "2027-06-15",
+                            "acquereurs": [
+                              {
+                                "nom": "Ida Exemple",
+                                "droit": "propriete",
+                                "numerateur": 1,
+                                "denominateur": 1
+                              }
+                            ],
+                            "a_inscrire": [
+                              {
+                                "nature": "humain",
+                                "nom": "Ida Exemple",
+                                "adresse": "Rue Neuve 3, 1000 Bruxelles",
+                                "courriel": "ida@exemple.invalid"
+                              }
+                            ],
+                            "piece": "0193f0a1-7c00-7000-8000-000000000056"
                           }
-                        ],
-                        "piece": "0193f0a1-7c00-7000-8000-000000000056"
-                      }
-                    },
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000053",
-                      "numero": "C2",
-                      "nature": "appartement",
-                      "quotites": 150,
-                      "titulaires": [
-                        {
-                          "personne": "0193f0a1-7c00-7000-8000-000000000047",
-                          "nom": "Ève Exemple",
-                          "droit": "indivision",
-                          "numerateur": 1,
-                          "denominateur": 2
                         },
                         {
-                          "personne": "0193f0a1-7c00-7000-8000-000000000048",
-                          "nom": "Marc Exemple",
-                          "droit": "indivision",
-                          "numerateur": 1,
-                          "denominateur": 2
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000053",
+                          "numero": "C2",
+                          "nature": "appartement",
+                          "quotites": 150,
+                          "titulaires": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000047",
+                              "nom": "Ève Exemple",
+                              "droit": "indivision",
+                              "numerateur": 1,
+                              "denominateur": 2
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000048",
+                              "nom": "Marc Exemple",
+                              "droit": "indivision",
+                              "numerateur": 1,
+                              "denominateur": 2
+                            }
+                          ],
+                          "mandataire": "0193f0a1-7c00-7000-8000-000000000047",
+                          "participation_suspendue": false
                         }
                       ],
-                      "mandataire": "0193f0a1-7c00-7000-8000-000000000047",
-                      "participation_suspendue": false
+                      "suivant": "curseur-opaque"
                     }
-                  ],
-                  "suivant": "curseur-opaque"
+                  },
+                  "autre_titre": {
+                    "summary": "Bruno, syndic, le même jour",
+                    "description": "Sans l'adresse ni le courriel d'Ida : seule l'administratrice les lit (S1).",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000006",
+                          "numero": "A2",
+                          "nature": "appartement",
+                          "quotites": 160,
+                          "titulaires": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                              "nom": "Nadia Exemple",
+                              "droit": "propriete",
+                              "numerateur": 1,
+                              "denominateur": 1
+                            }
+                          ],
+                          "participation_suspendue": false,
+                          "vente": {
+                            "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
+                            "etat": "acte_constate",
+                            "acte_le": "2027-06-15",
+                            "acquereurs": [
+                              {
+                                "nom": "Ida Exemple",
+                                "droit": "propriete",
+                                "numerateur": 1,
+                                "denominateur": 1
+                              }
+                            ],
+                            "piece": "0193f0a1-7c00-7000-8000-000000000056"
+                          }
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000053",
+                          "numero": "C2",
+                          "nature": "appartement",
+                          "quotites": 150,
+                          "titulaires": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000047",
+                              "nom": "Ève Exemple",
+                              "droit": "indivision",
+                              "numerateur": 1,
+                              "denominateur": 2
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000048",
+                              "nom": "Marc Exemple",
+                              "droit": "indivision",
+                              "numerateur": 1,
+                              "denominateur": 2
+                            }
+                          ],
+                          "mandataire": "0193f0a1-7c00-7000-8000-000000000047",
+                          "participation_suspendue": false
+                        }
+                      ],
+                      "suivant": "curseur-opaque"
+                    }
+                  }
                 }
               }
             }
@@ -3230,7 +3301,8 @@
           {
             "$ref": "#/components/parameters/Limite"
           }
-        ]
+        ],
+        "description": "Une vente en cours montre le nom et le droit de chaque acquéreur. Son adresse et son courriel, dans « a_inscrire », ne vont qu'à l'administratrice, jusqu'à sa confirmation (S1)."
       }
     },
     "/api/v1/acps/{acp}/lots/{lot}/detentions": {
@@ -14321,6 +14393,89 @@
           }
         }
       },
+      "PointDeRequete": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Un point demandé par une requête, tel qu'il est rendu. L'adresse et le courriel d'une personne à inscrire n'y sont jamais : seule l'administratrice les lit, dans « Titre.a_inscrire » (S1).",
+        "required": [
+          "intitule",
+          "nature"
+        ],
+        "properties": {
+          "intitule": {
+            "type": "string",
+            "example": "Refaire la toiture"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "comptes",
+              "budget_ordinaire",
+              "budget_extraordinaire",
+              "nomination_syndic",
+              "revocation_syndic",
+              "nomination_conseil",
+              "nomination_commissaire",
+              "mandat_comptable",
+              "travaux_imposes_ou_conservatoires",
+              "contrat_lie_au_syndic",
+              "delegation_du_syndic",
+              "engagement_au_dela_du_mandat",
+              "statuts_jouissance",
+              "travaux_parties_communes",
+              "seuil_concurrence",
+              "travaux_parties_privatives",
+              "mission_conseil",
+              "statuts_autres",
+              "repartition_charges",
+              "destination",
+              "reconstruction_partielle",
+              "acquisition_immeuble_commun",
+              "disposition_immeuble_commun",
+              "division_ou_reunion_lots",
+              "demolition_motivee",
+              "renonciation_reserve",
+              "quotites",
+              "demolition_sans_motif_legal",
+              "dissolution",
+              "information",
+              "autre"
+            ],
+            "example": "travaux_parties_communes",
+            "description": "« information » : un point qui ne se vote pas (G4)."
+          },
+          "personne_concernee": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PersonneCitee"
+              }
+            ],
+            "description": "Exigée d'une nomination, d'une révocation, d'un mandat ou d'un contrat."
+          },
+          "mandat": {
+            "$ref": "#/components/schemas/MandatPropose"
+          },
+          "proposition": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000012",
+            "description": "La proposition que ce point inscrit."
+          },
+          "cle": {
+            "type": "string",
+            "example": "quotites",
+            "description": "Si la charge ne concerne que certains lots (G7 bis)."
+          },
+          "pieces": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-000000000020"
+            }
+          }
+        }
+      },
       "Point": {
         "type": "object",
         "additionalProperties": false,
@@ -14864,7 +15019,7 @@
           "points": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PointDemande"
+              "$ref": "#/components/schemas/PointDeRequete"
             }
           },
           "quotites": {
@@ -17749,7 +17904,7 @@
           "acquereurs": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Acquereur"
+              "$ref": "#/components/schemas/AcquereurSaisi"
             },
             "minItems": 1,
             "maxItems": 200
@@ -18631,6 +18786,57 @@
       "Acquereur": {
         "type": "object",
         "additionalProperties": false,
+        "description": "Un acquéreur, tel qu'il est rendu : jamais son adresse ni son courriel (S1).",
+        "required": [
+          "nom",
+          "droit",
+          "numerateur",
+          "denominateur"
+        ],
+        "properties": {
+          "nom": {
+            "type": "string",
+            "example": "Ida Exemple"
+          },
+          "personne": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000032",
+            "description": "Si l'acquéreur est déjà copropriétaire dans cette ACP."
+          },
+          "droit": {
+            "type": "string",
+            "enum": [
+              "propriete",
+              "indivision",
+              "usufruit",
+              "nue_propriete",
+              "emphyteose",
+              "superficie",
+              "usage",
+              "habitation"
+            ],
+            "example": "propriete"
+          },
+          "numerateur": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "example": 1,
+            "maximum": 10000000
+          },
+          "denominateur": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "example": 1,
+            "maximum": 10000000
+          }
+        }
+      },
+      "AcquereurSaisi": {
+        "type": "object",
+        "additionalProperties": false,
         "required": [
           "identite",
           "droit",
@@ -18675,7 +18881,8 @@
             "example": 1,
             "maximum": 10000000
           }
-        }
+        },
+        "description": "Un acquéreur, tel que le syndic l'envoie. Son adresse et son courriel ne sont rendus qu'à l'administratrice, dans « a_inscrire » (S1)."
       },
       "VenteDuLot": {
         "type": "object",
@@ -18713,6 +18920,13 @@
             "items": {
               "$ref": "#/components/schemas/Acquereur"
             }
+          },
+          "a_inscrire": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonneDemande"
+            },
+            "description": "Les acquéreurs à inscrire, avec leur adresse et leur courriel, dans l'ordre de « acquereurs ». Montré à la seule administratrice, effacé à la confirmation (S1). Le syndic qui les a envoyés ne les relit pas."
           },
           "piece": {
             "type": "string",

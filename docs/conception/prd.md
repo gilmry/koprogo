@@ -407,7 +407,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     encore constaté.
   - `@edge` : mandataire changé après la convocation ; un même titulaire pour deux lots.
   - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce ; Sofia
-    ne lit aucune autre pièce de la vente ; Sofia ne s'inscrit titulaire d'aucun lot.
+    ne lit aucune autre pièce de la vente ; Sofia ne s'inscrit titulaire d'aucun lot ; avant la
+    confirmation, Sofia lit l'adresse et le courriel d'Ida, Bruno et Paul ne lisent que son nom
+    et son droit ; après la confirmation, Sofia ne les lit plus par la vente.
 
 #### FR-014 : Inscrire les règles propres à l'ACP
 - **En tant que** syndic, **je veux** inscrire le ROI et les clés de répartition, **afin
@@ -615,7 +617,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@edge` : aux Bornes, exactement 200, puis 199 ; trentième jour, Nadia ne convoque pas
     encore, trente et unième, Nadia convoque.
   - `@security` : un copropriétaire qui n'a pas signé ne dépose pas la requête et ne convoque
-    pas ; un point ajouté à la requête est refusé.
+    pas ; un point ajouté à la requête est refusé ; la requête nomme Claire comme syndic avec son
+    adresse et son courriel : Paul et Bruno relisent la requête sans eux.
 
 #### FR-026 : Suivre une décision contestée
 - **En tant que** copropriétaire, **je veux** connaître le délai de recours, **afin
@@ -983,7 +986,8 @@ lots.
     inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre pièce, et plus rien
     une fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces, ni les comptes,
     ni ce que doit ou paie l'acheteur, et Ida ne lit ni les paiements, ni l'écart de Nadia ; le
-    jeton du lien ne se retrouve dans aucun journal.
+    jeton du lien ne se retrouve dans aucun journal ; l'adresse et le courriel d'Ida, envoyés par
+    Bruno, ne reviennent que chez Sofia, jusqu'à sa confirmation, et jamais dans le dossier de vente.
 
 #### FR-044 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,
