@@ -1258,7 +1258,7 @@ lots.
 #### FR-050 : Créer la première administratrice, et rendre l'accès sans second facteur
 - **En tant que** personne qui tient le serveur, **je veux** une commande pour ces deux gestes,
   **afin que** personne ne puisse les faire depuis le réseau.
-- **Règles** : A5, S3, S5. **Décision** : [ADR 0069](../adr/0069-identite-et-donnees-personnelles.md).
+- **Règles** : A5, S3, S5, T3. **Décision** : [ADR 0069](../adr/0069-identite-et-donnees-personnelles.md).
 - **Critères** : (Décidé par délégation du PO)
   - KoproGo démarre sans aucun compte, ni mot de passe par défaut. La commande se lance sur le
     serveur. Aucune route ne la joint, et le contrat d'API n'en a pas.
@@ -1267,8 +1267,14 @@ lots.
     prépare son second facteur (FR-003). Avant cela, aucun geste d'administratrice ne passe.
   - Sofia inscrit ensuite une ACP, et n'y a aucun titre.
   - **Second facteur perdu.** Bruno a perdu son téléphone et ses codes de secours. Une administratrice
-    vérifie son identité hors du produit, puis demande la commande. Elle retire le second facteur,
-    annule les codes de secours et ferme toutes les sessions de Bruno. Son mot de passe ne change pas.
+    vérifie son identité hors du produit, puis demande le retrait à l'exploitant du serveur, qui seul
+    peut lancer la commande. Le motif est obligatoire. La commande retire le second facteur, annule
+    les codes de secours et ferme toutes les sessions de Bruno. Son mot de passe ne change pas.
+  - **Unique administratrice.** Sofia est seule administratrice et a perdu le sien. L'exploitant
+    vérifie lui-même son identité hors du produit, et le dit dans le motif. La trace est la même, et
+    toutes les ACP inscrites sont prévenues.
+  - KoproGo conseille d'avoir deux administratrices, sans l'imposer. La commande le rappelle quand elle
+    crée la première, et quand elle retire le second facteur de l'unique administratrice.
   - Bruno ne peut plus agir comme syndic tant qu'il n'a pas préparé un nouveau second facteur. Il lit
     encore sa part, comme copropriétaire.
   - Chaque ACP où Bruno a un titre qui exige le second facteur en est prévenue, dans la même
@@ -1284,9 +1290,11 @@ lots.
     qui n'a pas de second facteur, refusé et rien n'est annoncé.
   - `@edge` : lien d'activation expiré, Sofia en demande un autre par « mot de passe oublié » et y
     arrive ; commande lancée deux fois en même temps, une seule administratrice existe ; relais de
-    courriel en panne, la fiche existe et le lien se redemande ; Bruno est syndic de deux ACP, chacune
-    a son annonce ; Omar, simple copropriétaire, a un second facteur : il est retiré, et aucune ACP
-    n'est prévenue.
+    courriel en panne, la fiche existe et le lien se redemande ; Bruno est syndic de deux ACP,
+    chacune a son annonce ; Omar, simple copropriétaire, a un second facteur : il est retiré, et
+    aucune ACP n'est prévenue ; Sofia, unique administratrice, perd son second facteur : retiré avec
+    un motif qui dit qui a vérifié son identité, les deux ACP inscrites reçoivent l'annonce, sans le
+    motif, la trace le garde, et la commande conseille une seconde administratrice.
   - `@security` : aucune route ne crée la première administratrice, ni ne retire le second facteur
     d'une autre personne ; un serveur neuf refuse toute connexion ; Sofia ne peut pas agir avec le seul
     mot de passe ; les sessions ouvertes de Bruno sont refusées aussitôt ; la commande n'affiche ni
