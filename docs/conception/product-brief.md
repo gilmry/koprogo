@@ -328,7 +328,7 @@ Rien ne se copie sans repasser par le modèle et ses règles.
 | Contextes | 5 |
 | Entités | environ 41 |
 | Points d'API | 80, comptés dans le contrat (55 estimés en version 1) |
-| Stories | environ 75, soit deux par exigence du PRD (60 estimées en version 1) |
+| Stories | comptées dans le [plan des stories](stories/README.md), qui fait foi (60 estimées en version 1) |
 | Catégorie | Petit par ses 5 contextes, chargé par son contenu |
 
 Repère : au-delà de 80 points d'API pour la 0.1.0, on s'arrête et on revoit le
