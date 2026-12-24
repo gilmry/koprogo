@@ -130,11 +130,13 @@ moment du vote. L'unanimité se calcule sur les voix de tous, absents compris.
 | L'appel de fonds dit la part qui va à la réserve | 3.86 § 3 |
 | Plan comptable normalisé. Moins de vingt lots, sans compter caves, garages et parkings : comptabilité simplifiée permise | 3.89 § 5, 15° |
 | La comptabilité simplifiée montre recettes et dépenses, trésorerie, mouvements en espèces et en compte, les deux fonds, créances et dettes des copropriétaires | 3.89 § 5, 15° |
-| Avant la vente : six informations sous quinze jours, sur simple demande | 3.94 § 1 |
-| À la vente ou au décès : quatre relevés au notaire sous trente jours | 3.94 § 2 |
+| Avant la vente, sous quinze jours, sur simple demande : roulement et réserve ; arriérés du vendeur, frais compris ; appels pour la réserve décidés avant ; procédures en cours et montants ; PV de trois ans et décomptes de deux ans ; dernier bilan approuvé | 3.94 § 1 |
+| À la vente ou au décès, sous trente jours, sur recommandé du notaire : dépenses décidées avant et demandées après ; appels approuvés avant et travaux urgents ; frais d'acquisition de parties communes ; dettes certaines nées de litiges antérieurs | 3.94 § 2 |
+| Le notaire informe le syndic de l'acte, du lot et des personnes sous trente jours | 3.94 § 3 |
+| Les frais de transmission sont à charge du vendeur | 3.94 § 4 |
 | Le roulement est remboursé au sortant et appelé auprès de l'entrant. La réserve reste à l'ACP | 3.94 § 5 |
 | Le notaire retient les arriérés | 3.95 |
-| L'acheteur porte les charges ordinaires dès qu'il jouit des parties communes, et les dettes décidées avant mais appelées après, sauf accord contraire | 3.94 § 2 |
+| L'acheteur porte les charges ordinaires dès qu'il jouit des parties communes, et les dettes décidées avant mais appelées après, sauf accord contraire. S'il avait procuration pour l'assemblée, il porte aussi ce qu'elle a décidé entre le compromis et l'acte | 3.94 § 2 |
 | Qui gagne entièrement son procès contre l'ACP ne paie aucune part des frais et honoraires | 3.92 § 9 |
 
 ### Recours, publicité, fin

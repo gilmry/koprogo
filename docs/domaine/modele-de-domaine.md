@@ -1,6 +1,8 @@
 # KoproGo, modèle de domaine
 
-- **Statut** : signé par @gilmry le 2026-12-24. La relecture par un juriste reste à faire.
+- **Statut** : signé par @gilmry le 2026-12-24, puis précisé le même jour par quatorze
+  décisions du PO (D1 à D14, dans [validation.md](../conception/validation.md)) et par
+  trois droits (T10, G3, S1). La relecture par un juriste reste à faire.
 - **Date** : 2026-12-24
 - **Objet** : le jumeau numérique d'une association de copropriétaires belge.
 
@@ -51,9 +53,11 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
 - **T1.** Sans titre dans l'ACP, tout est refusé, quel que soit le métier. (PO)
 - **T2.** Un titre ne vaut que pour son ACP. (PO)
 - **T3.** Une personne peut cumuler des titres. Elle agit sous un seul à la fois,
-  et l'acte dit lequel. (Proposé)
+  et l'acte dit lequel. (Proposé) Perdre un titre ne touche pas les autres : un syndic
+  sortant qui a un lot reste copropriétaire. (Proposé)
 - **T4.** Le comptable du cabinet agit par délégation du syndic. Le comptable
-  externe a un mandat direct, qui survit au changement de syndic. (PO)
+  externe a un mandat direct, qui survit au changement de syndic. (PO) La décision qui
+  le nomme dit ses pouvoirs. (Proposé)
 - **T4 bis.** Le syndic ne délègue un **pouvoir** qu'avec l'accord de l'assemblée,
   pour une durée ou des fins déterminées. (Loi, 3.89 § 6) Sans cet accord, son
   comptable **prépare** : il encode, et le syndic valide. (PO)
@@ -68,6 +72,10 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
 - **T9.** Le comptable externe lit les pièces des comptes et les soldes de tous. Les
   autres pièces de gestion lui sont fermées. Il lit les décisions, pas les assemblées.
   (PO)
+- **T10.** Toute personne qui reçoit un accès est inscrite par l'administrateur. Un titre
+  préparé par un PV attend sa confirmation, et n'ouvre rien avant elle. De même, le syndic
+  prépare une délégation et l'administrateur la confirme. Au bout de deux jours, l'ACP est
+  prévenue de l'attente. (PO)
 
 Deux accès existent hors titre, tous deux bornés : le **lien signé**, qui donne
 une seule pièce à un notaire ou à un prestataire, et la **personne** qui consulte
@@ -79,14 +87,16 @@ ses propres données. (Proposé)
 |---|---|
 | À venir | Rien |
 | En cours | Ce que prévoit la nature du mandat |
-| Échu, sans successeur | Convoquer l'assemblée, payer l'urgent, transmettre le dossier |
+| Échu, sans successeur | Convoquer l'assemblée, payer l'urgent, reprendre les comptes, transmettre le dossier |
 | Clos | Transmettre le dossier pendant la passation, puis rien |
 
 - **M1.** Le mandat de syndic dure trois ans au plus. (Loi, 3.89 § 1er)
 - **M2.** Un mandat échu passe en mode restreint et les copropriétaires sont
-  prévenus. (PO ; étendue à confirmer par un juriste)
+  prévenus. (PO ; étendue à confirmer par un juriste) Le syndic échu peut encore faire la
+  reprise des comptes. (PO)
 - **M3.** L'urgent : factures des contrats déjà en cours et réparations
-  conservatoires. Chaque paiement est motivé et visible. (Proposé)
+  conservatoires. (Proposé) Une facture urgente nouvelle s'encode, se valide et se paie
+  pendant le mandat échu, avec un motif visible de tous les copropriétaires. (PO)
 - **M4.** Une ACP a au plus un syndic à la fois. (Proposé) L'assemblée peut lui
   adjoindre un syndic provisoire, pour une durée ou des fins déterminées. (Loi, 3.89
   § 7)
@@ -138,14 +148,16 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   syndic en assemblée. Aucun paiement n'est possible. (PO) Convoquent, dans cet
   ordre : le conseil, à défaut le président de la dernière assemblée, à défaut des
   copropriétaires ayant un cinquième des quotités. Le seul objet est de nommer un
-  syndic. (Loi, 3.87 § 2)
+  syndic. (Loi, 3.87 § 2) La personne qui convoque écrit ce seul point. (PO) Le cinquième
+  se prouve par une requête signée (G3). (Proposé)
 - **M21.** Sans syndic, la personne qui a convoqué (M7) tient la séance dans KoproGo :
   elle note présences et votes, puis dépose le PV signé. Ce droit vaut pour cette seule
   assemblée et s'éteint quand le PV est transmis. Il ne donne aucun autre pouvoir du
   syndic. (PO) Le président et le secrétaire restent désignés par l'assemblée (G18), et
   le PV signé fait foi. (Loi, 3.87 §§ 5 et 10)
 - **M8.** Un syndic provisoire désigné par un juge est inscrit sur présentation du
-  jugement. (PO) Seul le juge le révoque. (Loi, 3.89 § 7)
+  jugement. (PO) Seul le juge le révoque. (Loi, 3.89 § 7) Son titre dit sa mission.
+  (Proposé)
 - **M9.** Le conseil de copropriété contrôle, il ne remplace pas le syndic. (PO)
   L'assemblée peut lui confier, aux deux tiers, des actes déterminés, pour un an.
   (Loi, 3.90 § 4)
@@ -164,15 +176,19 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   validation. (Proposé)
 - **A4.** On peut lire l'ACP telle qu'elle était connue à une date passée. Une
   correction postérieure est signalée. (Proposé)
-- **A5.** Un acte désigne une personne par un identifiant. Nom et adresse vivent
-  dans sa fiche, qu'on peut corriger ou effacer. (Proposé)
+- **A5.** Un acte désigne une personne inscrite par un identifiant. Nom et adresse vivent
+  dans sa fiche, qu'on peut corriger ou effacer. (Proposé) Une personne sans accès, comme
+  un fournisseur, un mandataire d'un jour ou une partie adverse, est citée par son nom, par
+  la personne qui encode. (PO) Un copropriétaire est toujours cité par son identifiant,
+  sinon G11 et l'accès aux litiges ne jouent pas. (Proposé)
 
 - **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
   authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
   (Proposé)
 - **A7.** Un jugement peut nommer, révoquer, annuler, réformer ou décider à la place de
   l'assemblée. Il s'inscrit avec sa pièce et produit les effets d'une décision.
-  (Loi, 3.89 § 8 ; 3.92)
+  (Loi, 3.89 § 8 ; 3.92) Le syndic ou l'administrateur l'inscrit : un syndic ne bloque pas
+  le jugement qui l'écarte. (PO)
 
 ## 6. L'acte de base et les lots
 
@@ -180,7 +196,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   total, quel qu'il soit : 1 000, 10 000 ou autre. (Loi, 3.85 § 1er)
 - **B2.** Il ne change que par un acte modificatif, qui cite sa pièce. (PO) Cet acte
   est authentique. Il suit une décision de l'assemblée, un jugement ou, avant la
-  réception provisoire, le droit des premiers signataires. (Loi, 3.85 §§ 1er et 2)
+  réception provisoire, le droit des premiers signataires. (Loi, 3.85 §§ 1er et 2) Il dit
+  de quels lots viennent les lots nouveaux. (Proposé)
 - **B3.** Un lot en indivision ou démembré (usufruit, emphytéose, superficie, usage,
   habitation) désigne un seul mandataire. Sinon sa participation est suspendue.
   (Loi, 3.87 § 1er) L'administrateur l'inscrit, sur l'écrit des titulaires. (PO)
@@ -202,8 +219,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   nomination du syndic, et la période annuelle de quinze jours. Le syndic le tient à
   jour, et tout intéressé peut le lire. (Loi, 3.85 § 3 ; 3.93 § 3)
 - **B9.** Le syndic tient la liste des participants. Il donne aux copropriétaires qui
-  la demandent les noms, adresses, quotités et lots des autres. (Loi, 3.89 § 5, 14°)
-  Chaque demande laisse une trace. (Proposé)
+  la demandent les noms, adresses, quotités et lots des autres, et au notaire qui la
+  demande pour une vente. (Loi, 3.89 § 5, 14°) Chaque demande laisse une trace. (Proposé)
 - **B10.** Une ACP vit, puis est en liquidation, puis close. La destruction de
   l'immeuble ne suffit pas à la dissoudre. (Loi, 3.97 ; 3.98)
 
@@ -213,8 +230,12 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   autre se tient en cas d'urgence. (Loi, 3.87 § 2)
 - **G1.** Convocation quinze jours avant au moins, sauf urgence. (Loi, 3.87 § 3)
 - **G2.** Par recommandé, sauf accord individuel, explicite et écrit. (Loi, 3.87 § 3)
-- **G3.** Un cinquième des quotités peut exiger une assemblée. Le syndic convoque
-  sous trente jours, sinon un cosignataire convoque. (Loi, 3.87 § 2)
+  Le copropriétaire dépose lui-même son accord. Sans courriel, il est inscrit sans compte
+  et reçoit tout sur papier. (PO)
+- **G3.** Un cinquième des quotités peut exiger une assemblée. La requête va au syndic par
+  recommandé. Il convoque sous trente jours, sinon un cosignataire convoque. (Loi, 3.87
+  § 2) Un copropriétaire signataire dépose lui-même la requête signée. S'il convoque
+  ensuite, c'est sur les points de la requête, et sur eux seuls. (PO)
 - **G4.** On ne vote que sur un point de l'ordre du jour. (Loi, 3.87 § 2)
 - **G5.** Quorum : plus de la moitié des copropriétaires **et** au moins la moitié
   des quotités, ou bien plus des trois quarts des quotités. Il se constate au début
@@ -248,11 +269,16 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   3.88 § 3)
 - **G17.** Le quorum se constate une fois, à l'ouverture. La majorité se calcule avec
   ceux qui sont là **au moment du vote**. Un départ change donc la seconde, jamais le
-  premier. (Loi, 3.87 §§ 5 et 8)
+  premier. (Loi, 3.87 §§ 5 et 8) L'arrivée d'un retardataire se note comme un départ. Une
+  erreur de séance se corrige avant le PV signé, et la trace reste. Si la présence à
+  l'ouverture était fausse, le quorum est recalculé, et sans quorum les votes tombent.
+  (PO pour la correction, Proposé pour l'effet)
 - **G18.** L'assemblée est présidée par un copropriétaire. Le secrétaire est désigné à
   l'ouverture. (Loi, 3.87 §§ 5 et 10)
 - **G19.** Une procuration nomme son mandataire et vaut pour une assemblée, et pour la
-  seconde si le quorum manque. Une procuration notariée peut durer. (Loi, 3.87 § 7)
+  seconde si le quorum manque. Une procuration notariée peut durer. (Loi, 3.87 § 7) Le nom
+  du mandataire suffit : il n'a pas besoin de compte. La personne qui tient la séance
+  dépose les procurations et le PV signé. (PO)
 - **G20.** Les membres peuvent tout décider par écrit, à l'unanimité, sauf ce qui
   demande un acte authentique. Le syndic en dresse le PV. (Loi, 3.87 § 11)
 - **G21.** Le syndic fait connaître par affichage la date de l'assemblée aux occupants
@@ -289,36 +315,54 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
 - **C5.** On réclame à chacun sa part, jamais le total. (Proposé)
 - **C6.** Tout contrat entre l'ACP et le syndic ou ses proches exige l'accord
   préalable de l'assemblée. (Loi, 3.89 § 5, 13°)
-- **C7.** À la vente d'un lot, le relevé des dettes est donné au notaire sous
-  trente jours. (Loi, 3.89 § 5, 5°)
-- **C8.** Le roulement du vendeur lui est remboursé et il est appelé auprès de
-  l'acheteur. La réserve reste à l'ACP. (Loi, 3.94 § 5)
+- **C7.** Avant la vente d'un lot, six informations sont données sous quinze jours, sur
+  simple demande. À l'acte ou au décès, quatre relevés sont donnés au notaire sous trente
+  jours. (Loi, 3.89 § 5, 5° ; 3.94 §§ 1er et 2)
+- **C8.** La part du vendeur dans le roulement lui est remboursée et elle est appelée auprès
+  de l'acheteur. La réserve reste à l'ACP. (Loi, 3.94 § 5) Cette part se calcule sur le
+  roulement constitué au début de l'exercice, selon les quotités du lot. (Proposé, à
+  confirmer par un comptable) Le syndic constate l'acte de vente avec sa pièce, et
+  l'administrateur confirme le nouveau titulaire du lot. (PO)
 - **C9.** Sous vingt lots, la comptabilité simplifiée suffit. À partir de vingt, le
   plan comptable normalisé est obligatoire. (Loi, 3.89 § 5, 15°)
-- **C17.** Une ACP change de régime comptable au début d'un exercice, jamais au milieu.
-  (Proposé)
 - **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
   (Loi, 3.89 § 5, 16°)
-
 - **C11.** Toute dépense dit ce qui la fonde : un budget voté, une décision, ou un acte
   conservatoire que le syndic peut faire seul. (Loi, 3.89 § 5, 1° à 3°)
-- **C18.** Tout copropriétaire peut lire les contrats de l'ACP. (PO ; Loi, 3.89 § 5, 9°)
 - **C12.** Au-dessus du montant fixé par l'assemblée, plusieurs devis sont présentés,
-  sur un même cahier des charges. (Loi, 3.88 § 1er, 1° c ; 3.89 § 5, 11°)
+  sur un même cahier des charges. (Loi, 3.88 § 1er, 1° c ; 3.89 § 5, 11°) Le montant cite
+  la décision qui le fixe. Un seul devis est accepté avec un motif obligatoire, visible de
+  tous les copropriétaires. (PO)
 - **C13.** Lors d'une vente, l'acheteur porte les charges ordinaires dès qu'il jouit
   des parties communes. Il porte aussi ce qui a été décidé avant la vente et appelé
-  après, sauf accord contraire des parties. (Loi, 3.94 § 2)
+  après, sauf accord contraire des parties. Ce qui est décidé entre le compromis et l'acte
+  est pour lui s'il avait procuration pour voter à cette assemblée. (Loi, 3.94 § 2)
 - **C14.** Un copropriétaire qui gagne entièrement son procès contre l'ACP ne paie
   aucune part des honoraires et dépens. Les autres la portent. (Loi, 3.92 § 9)
 - **C15.** Le syndic informe sans délai les copropriétaires des actions en justice, par
-  ou contre l'ACP. (Loi, 3.92 § 1er)
+  ou contre l'ACP. (Loi, 3.92 § 1er) La partie adverse ne lit pas la correspondance avec
+  l'avocat de l'ACP, ni comme copropriétaire, ni comme membre du conseil. (PO) Il en va de
+  même sous tout autre titre. (Proposé)
 - **C16.** La comptabilité simplifiée montre au moins : recettes et dépenses,
   trésorerie, mouvements en espèces et en compte, les deux fonds, créances et dettes
   de chacun. (Loi, 3.89 § 5, 15°)
+- **C17.** Une ACP change de régime comptable au début d'un exercice, jamais au milieu.
+  (Proposé)
+- **C18.** Tout copropriétaire peut lire les contrats de l'ACP. (PO ; Loi, 3.89 § 5, 9°)
+- **C19.** À tout moment : trésorerie + ce qu'on doit à l'ACP = roulement + réserve + ce que
+  l'ACP doit. (PO, à confirmer par un comptable) Le solde d'un lot est son solde de départ,
+  plus ce qu'il a payé, moins ce qu'on lui a appelé. À la clôture, l'écart entre les appels
+  hors réserve et sa part des charges lui est rendu ou réclamé. (Proposé)
+- **C20.** Un exercice dure douze mois. Le ROI fixe son début, sinon c'est le 1er janvier.
+  Le suivant s'ouvre seul quand le précédent finit, sauf si l'ACP a atteint vingt lots
+  (C17). Seule la clôture demande un acte. (Proposé)
 
 ## 9. L'administrateur
 
-- **S1.** Il ne voit que ce qu'il inscrit : ACP, personnes, titres. (PO)
+- **S1.** Il ne voit que ce qu'il inscrit : ACP, personnes, titres. (PO) Pour confirmer un
+  titre ou un titulaire, il lit la seule pièce qui le prouve : le PV signé qui nomme la
+  personne, ou l'acte de vente du lot. La confirmation donnée, il ne la lit plus. (PO,
+  Proposé pour la fin de lecture)
 - **S2.** Pour dépanner, il ouvre un accès motivé, limité dans le temps, visible de
   l'ACP et en lecture seule. (PO)
 - **S3.** Il n'inscrit aucun titre à son propre nom. (Proposé)
@@ -397,4 +441,8 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
 8. « Majorité des deux tiers » : deux tiers exactement suffisent-ils ? (G9)
 9. Sans syndic, la personne qui a convoqué peut-elle noter la séance et transmettre le
    PV, même si elle est candidate ? (M21)
-10. Les règles marquées « Loi » sont-elles exactes et complètes ?
+10. Le dossier de vente contient-il les six informations et les quatre relevés attendus,
+    et la liste des participants pour le notaire ? (C7, B9)
+11. L'administrateur lit l'acte de vente entier pour confirmer le titulaire. Faut-il lui
+    cacher le prix ? (S1)
+12. Les règles marquées « Loi » sont-elles exactes et complètes ?
