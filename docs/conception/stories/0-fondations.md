@@ -14,7 +14,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Tests** :
   - `@happy` : clone, lancement, page d'accueil, gates verts.
   - `@negative` : une variable absente empêche le démarrage et est nommée.
-  - `@edge` : second lancement sur une base déjà migrée ; port déjà pris, message clair.
+  - `@edge` : second lancement sur une base déjà migrée, rien ne se rejoue et l'écran d'accueil répond ; port déjà
+    pris, le lancement s'arrête et nomme le port.
   - `@security` : une dépendance dont une faille grave est publiée bloque les gates ; une version non figée
     aussi. Défaut à remettre : ajouter une telle dépendance.
 - **Note** : `kit-actix` à une révision fixe, domaine d'exemple retiré. Le gate `architecture` refuse un
@@ -34,9 +35,11 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   - `@negative` : champ en trop, en moins, ou d'un autre type.
   - `@edge` : route « à venir » absente du serveur, acceptée ; la même, déjà servie mais encore dans la
     liste, refusée ; un refus désigne le champ, jamais sa valeur.
-  - `@security` : le serveur refuse un champ inconnu, un texte de 10 Mo et une page de plus de cent
-    éléments ; un texte avec une balise s'affiche tel quel, sans s'exécuter. Défauts à remettre : ignorer
-    le champ inconnu ; retirer une borne ; afficher le texte sans l'échapper.
+  - `@security` : le serveur refuse un champ inconnu, un texte de 10 Mo et une page de plus de cent éléments ; un
+    texte avec une balise s'affiche tel quel, sans s'exécuter. Défauts à remettre : ignorer le champ inconnu ;
+    retirer une borne ; afficher le texte sans l'échapper.
+- **Note** : une réponse que le serveur compose n'a pas de borne dans le contrat : sa taille est mesurée par le gate
+  `mesure`, construit en 3.5.
 
 ### 0.3 : Exiger un accès, dans le code et dans la base
 - **En tant qu'**ACP, **je veux** que nul n'entre sans titre, **afin d'**être la seule maîtresse de mes
@@ -52,8 +55,9 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     matrice.
   - `@negative` : aucun accès posé, aucune ligne visible ; citer une personne qui n'a, et n'a eu, aucun titre
     dans l'ACP donne la même réponse que pour une personne inconnue.
-  - `@edge` : deux demandes de deux ACP sur la même connexion réutilisée ; titre qui finit aujourd'hui à
-    minuit, heure de Bruxelles ; titre clos par une vente, accès réduit à « ma part ».
+  - `@edge` : deux demandes de deux ACP sur la même connexion réutilisée, chacune ne reçoit que ses lignes ; titre
+    qui finit aujourd'hui, il vaut jusqu'à minuit, heure de Bruxelles, et plus rien ensuite ; titre clos par une
+    vente, accès réduit à « ma part ».
   - `@security` : fabriquer un accès hors de son service ne compile pas, ni appeler un geste sensible avec un
     accès ordinaire ; citer l'objet d'une autre ACP échoue en base ; une demande rejouée avec la clé d'une
     autre personne, ou avec la sienne une fois le titre clos, ne rend rien. Défauts à remettre : retirer la
@@ -92,7 +96,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Tests** :
   - `@happy` : trois actes, trois entrées qui se suivent, chaîne vérifiée.
   - `@negative` : signature en panne, ou plus de deux secondes : rien n'est écrit.
-  - `@edge` : deux actes à la même seconde ; deux ACP qui valident ensemble sans s'attendre.
+  - `@edge` : deux actes à la même seconde, deux entrées qui se suivent et la vérification passe ; deux ACP valident
+    ensemble, aucune n'attend l'autre.
   - `@security` : une ligne changée avec le compte propriétaire de la base est trouvée, à la bonne entrée ;
     aucun nom, montant ni texte libre dans la chaîne ; la clé de signature ne s'exporte pas, et la clé locale
     est refusée hors développement. Défauts à remettre : valider l'acte avant la signature ; démarrer avec la
@@ -111,7 +116,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Tests** :
   - `@happy` : écrire puis lire une fiche et un fichier ; chaque pièce a sa clé, enveloppée par celle de l'ACP.
   - `@negative` : coffre injoignable, les noms ne s'affichent plus, les dates et les montants oui.
-  - `@edge` : deux personnes au même nom ; clé détruite pendant une lecture ; la commande qui rejoue les
+  - `@edge` : deux personnes au même nom, deux fiches et deux clés : effacer l'une laisse l'autre lisible ; clé
+    détruite pendant une lecture, la lecture suivante dit que la fiche est effacée ; la commande qui rejoue les
     effacements, lancée deux fois, donne le même résultat.
   - `@security` : une contrainte qui échoue sur un courriel ne l'écrit ni dans les journaux, ni dans l'erreur ;
     une sauvegarde d'avant l'effacement est restaurée, la commande est jouée, la fiche et l'empreinte du
@@ -136,10 +142,10 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     manque.
   - `@edge` : image précédente sur le nouveau schéma, elle marche ; deux serveurs, un seul courriel envoyé.
   - `@security` : aucun outil superflu ni secret dans l'image, désignée par son empreinte, avec la liste de ses
-    composants ; une demande trop grosse, trop lente ou trop fréquente est coupée ; seuls les cinq voisins
-    prévus sont appelés, et les mesures ne répondent pas à l'entrée. Défauts à remettre : démarrer avec le
-    secret de l'essai ; mettre une adresse dans un document produit et attendre un appel ; croire l'en-tête
-    d'adresse d'une entrée non déclarée.
-- **Note** : la boucle qui envoie les courriels en file est écrite ici. Le plan de gestion des
-  vulnérabilités aussi. Ce que Sluis garantit est dans l'ADR 0071 et se prouve en recette, pas dans cette
-  story. Aucune mise en ligne.
+    composants ; une demande trop grosse ou trop lente est coupée ; seuls les cinq voisins prévus sont appelés, et
+    les mesures ne répondent pas à l'entrée. Défauts à remettre : démarrer avec le secret de l'essai ; mettre une
+    adresse dans un document produit et attendre un appel ; croire l'en-tête d'adresse d'une entrée non déclarée.
+- **Note** : la boucle qui envoie les courriels en file est écrite ici. Le plan de gestion des vulnérabilités aussi.
+  Ce que Sluis garantit est dans l'ADR 0071 et se prouve en recette, pas dans cette story. Les limites de demandes
+  par personne et par ACP viennent en 1.8, et la commande du serveur s'ajoute à cette image en 1.12. Aucune mise en
+  ligne.
