@@ -7,7 +7,8 @@
   sont décidés par délégation du PO (FR-006, 020, 030, 032, 036, 043). Le même jour, neuf
   autres choix sont décidés par délégation du PO : FR-006, 008, 014, 024, 034, 035, 043 et 046.
   Cinq ouvrent un droit de lecture, que le PO doit relire : FR-006, 008, 024, 043 et 046.
-  Cinq précisions comptables le sont aussi : FR-016, 032, 033, 034 et 043.
+  Cinq précisions comptables le sont aussi : FR-016, 032, 033, 034 et 043. Après la validation
+  croisée, d'autres le sont encore : FR-003, 008, 013, 016, 025, 030 à 035, 043, 046 et 050.
 - **Date** : 2026-12-24
 - **Vient de** : [product-brief.md](product-brief.md), version 2
 - **S'appuie sur** : [modele-de-domaine.md](../domaine/modele-de-domaine.md) (règles
@@ -177,8 +178,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Tests** :
   - `@happy` : un humain, puis une société.
   - `@negative` : courriel mal formé ; un syndic sans courriel.
-  - `@edge` : lien d'activation expiré, ou déjà utilisé ; un courriel ajouté plus tard
-    ouvre un compte.
+  - `@edge` : lien d'activation expiré, ou déjà utilisé : refusé, et la personne en demande un
+    nouveau ; un courriel ajouté plus tard à la fiche d'Omar lui envoie un lien, qui ouvre un
+    compte.
   - `@security` : l'activation ne révèle pas si un courriel est connu.
 
 #### FR-003 : Se connecter et choisir son titre
@@ -208,8 +210,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@happy` : connexion, puis choix d'un titre parmi deux ; second facteur préparé, puis
     activé ; mot de passe oublié, puis changé.
   - `@negative` : mauvais mot de passe, mauvais code, code absent.
-  - `@edge` : aucun titre en cours, la personne ne voit que ses propres données ; un code
-    de secours sert une fois ; un nouveau lien annule le précédent.
+  - `@edge` : aucun titre en cours, la personne ne voit que ses propres données ; un code de secours
+    sert une fois, le second essai est refusé ; un nouveau lien annule le précédent.
   - `@security` : essais répétés ralentis, session révoquée inutilisable ; même réponse et
     même durée pour un courriel inconnu, un mot de passe faux ou un code absent ; envois
     limités ; après un nouveau mot de passe, agir comme syndic ou remplacer le second facteur
@@ -245,9 +247,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Tests** :
   - `@happy` : mandat issu d'un PV, puis syndic provisoire sur jugement.
   - `@negative` : pièce absente, durée de plus de trois ans.
-  - `@edge` : deux syndics titulaires à la même date ; trois ans jour pour jour ; un
-    mandat judiciaire révoqué par l'assemblée est refusé ; un syndic nommé par le ROI
-    cesse à la première assemblée ; ACP sans syndic alors que la BCE en nomme un.
+  - `@edge` : deux syndics titulaires à la même date, le second est refusé ; trois ans jour pour
+    jour, accepté, un jour de plus, refusé ; un mandat judiciaire révoqué par l'assemblée est refusé ;
+    un syndic nommé par le ROI cesse à la première assemblée ; ACP sans syndic alors que la BCE en
+    nomme un, l'écart est affiché à tous.
   - `@security` : sans titre, une personne non administratrice reçoit la même réponse que
     pour une ACP inconnue ; l'administratrice ne s'inscrit aucun titre ; un syndic ne peut pas
     être inscrit au conseil ni comme commissaire de la même ACP.
@@ -265,7 +268,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@happy` : lecture de l'ACP avec un titre en cours ; Bruno, copropriétaire puis syndic,
     n'y lit pas les mêmes gestes.
   - `@negative` : titre à venir, titre clos.
-  - `@edge` : titre qui se termine pendant la session.
+  - `@edge` : titre qui se termine pendant la session, le geste suivant est refusé.
   - `@security` : pour chaque route, objet d'une autre ACP passé dans le chemin, dans
     le corps ou en pièce jointe ; un geste absent de la liste est refusé même appelé
     directement ; un geste de la liste est refusé si le titre a changé depuis.
@@ -308,7 +311,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Tests** :
   - `@happy` : ouverture, lecture, fin.
   - `@negative` : motif vide, durée de plus de quatre heures, second dépannage pendant le premier.
-  - `@edge` : expiration pendant une lecture.
+  - `@edge` : expiration pendant une lecture, la lecture suivante est refusée.
   - `@security` : toute écriture est refusée ; hors dépannage, elle ne voit ni compte,
     ni vote, ni pièce.
 
@@ -358,7 +361,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Tests** :
   - `@happy` : Bruno, puis Claire avec trois ACP.
   - `@negative` : une échéance tenue disparaît de la liste.
-  - `@edge` : mandat qui finit avant la prochaine assemblée ordinaire.
+  - `@edge` : mandat qui finit avant la prochaine assemblée ordinaire, sa fin est affichée avec sa
+    date et l'étape proposée est de convoquer.
   - `@security` : une ACP perdue par Claire disparaît aussitôt de sa liste.
 
 ### Module : Statuts et lots
@@ -388,7 +392,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Tests** :
   - `@happy` : 1 000 sur 1 000.
   - `@negative` : 999, puis 1 001.
-  - `@edge` : total de 10 000 ; deux validations en même temps.
+  - `@edge` : total de 10 000, accepté si les lots font 10 000, refusé s'ils font 9 999 ; deux
+    validations en même temps, une seule passe, l'autre dit que l'acte a changé.
   - `@security` : une écriture directe en base sur un acte validé échoue.
 
 #### FR-012 : Remplacer l'acte de base
@@ -425,7 +430,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     après lecture de l'acte de vente.
   - `@negative` : parts d'indivision qui ne font pas un entier ; vente dont l'acte n'est pas
     encore constaté.
-  - `@edge` : mandataire changé après la convocation ; un même titulaire pour deux lots.
+  - `@edge` : mandataire changé après la convocation, le nouveau vote et la convocation reste
+    valable ; un même titulaire pour deux lots compte pour une tête, avec les quotités des deux.
   - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce ; Sofia
     ne lit aucune autre pièce de la vente ; Sofia ne s'inscrit titulaire d'aucun lot ; avant la
     confirmation, Sofia lit l'adresse et le courriel d'Ida, Bruno et Paul ne lisent que son nom
@@ -539,7 +545,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Tests** :
   - `@happy` : comptes, budgets, toiture, nomination du syndic ; proposition du conseil.
   - `@negative` : point sans nature.
-  - `@edge` : proposition reçue exactement trois semaines avant ; deux budgets annexés.
+  - `@edge` : proposition reçue exactement trois semaines avant, elle est à l'ordre du jour ; reçue
+    un jour plus tard, elle passe à l'assemblée suivante ; deux budgets annexés, l'ordinaire et
+    l'extraordinaire, chacun a son point.
   - `@security` : une majorité envoyée par l'écran est refusée ; Nadia, qui n'est pas
     au conseil, ne propose pas en son nom ; ni le commissaire, ni un délégué ne proposent.
 
@@ -559,8 +567,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Tests** :
   - `@happy` : aperçu, puis envoi vingt jours avant.
   - `@negative` : quatorze jours avant, sans urgence : le refus dit qu'il en faut quinze.
-  - `@edge` : exactement quinze jours ; urgence motivée ; courriel refusé par le serveur,
-    le document papier est proposé.
+  - `@edge` : exactement quinze jours, accepté, quatorze, refusé ; urgence motivée, un délai plus
+    court est accepté et le motif est dans la convocation ; courriel refusé par le serveur, le
+    document papier est proposé.
   - `@security` : un comptable ne convoque pas ; aucune adresse d'un autre n'est visible.
 
 #### FR-022 : Constater les présences et le quorum
@@ -587,10 +596,11 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@happy` : les trois cas ci-dessus.
   - `@negative` : quatrième procuration au-delà de 10 % des voix ; le syndic reçoit une
     procuration.
-  - `@edge` : exactement la moitié des têtes ; aux Bornes, exactement 750 quotités ; une
-    procuration vaut aussi pour la seconde séance ; procuration notariée durable ; départ
-    après l'ouverture, le quorum reste acquis ; une correction qui fait perdre le quorum
-    annule les votes.
+  - `@edge` : exactement la moitié des têtes, le quorum est manqué ; aux Bornes, exactement 750
+    quotités avec quatre têtes sur onze, manqué, car il en faut plus des trois quarts ; une
+    procuration vaut aussi pour la seconde séance ; une procuration notariée durable vaut pour
+    l'assemblée suivante ; départ après l'ouverture, le quorum reste acquis ; une correction qui
+    fait perdre le quorum annule les votes.
   - `@security` : une présence ne change plus après l'ouverture sans mouvement tracé, ni
     après le PV signé.
 
@@ -612,10 +622,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     unanimité.
   - `@negative` : point absent de l'ordre du jour ; point d'information ; vote d'un lot
     suspendu.
-  - `@edge` : aux Bornes, égalité à 241, refusée ; 440 contre 220, adopté ; 439 contre 221,
-    refusé ; aucune voix émise ; unanimité manquée par absence, avec seconde séance après
-    trente jours ; départ d'Omar entre deux votes, le second se calcule sans son vote ;
-    promoteur seul présent, zéro voix.
+  - `@edge` : aux Bornes, égalité à 241, refusée ; 440 contre 220, adopté ; 439 contre 221, refusé ;
+    aucune voix émise, refusé ; unanimité manquée par absence, une seconde séance est possible
+    trente jours après, refusée au vingt-neuvième ; départ d'Omar entre deux votes, le second se
+    calcule sans son vote ; promoteur seul présent, zéro voix, rien n'est adopté.
   - `@security` : Bruno ne vote pas sur son contrat de syndic ; un même lot ne vote pas
     deux fois.
 
@@ -634,8 +644,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Tests** :
   - `@happy` : votes relus, puis PV complet, signé et transmis ; Nadia relit son vote « pour ».
   - `@negative` : validation sans la pièce signée.
-  - `@edge` : trentième jour, puis trente et unième avec alerte ; copropriétaire parti
-    avant la fin.
+  - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est signalé ;
+    copropriétaire parti avant la fin, le PV se dépose sans sa signature.
   - `@security` : un PV validé ne se modifie pas, même par le syndic ; Nadia ne lit aucun vote
     nommé avant le PV transmis ; ensuite, personne ne lit qui d'autre a voté pour, ni le
     syndic, ni Sofia en dépannage.
@@ -653,8 +663,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Tests** :
   - `@happy` : requête signée déposée par Nadia, puis convocation par le syndic.
   - `@negative` : 160 quotités seulement ; requête sans sa pièce signée.
-  - `@edge` : aux Bornes, exactement 200, puis 199 ; trentième jour, Nadia ne convoque pas
-    encore, trente et unième, Nadia convoque.
+  - `@edge` : aux Bornes, exactement 200, la requête est recevable, à 199, elle est refusée ;
+    trentième jour, Nadia ne convoque pas encore, trente et unième, Nadia convoque.
   - `@security` : un copropriétaire qui n'a pas signé ne dépose pas la requête et ne convoque
     pas ; un point ajouté à la requête est refusé ; la requête nomme Claire comme syndic avec son
     adresse et son courriel : Paul et Bruno relisent la requête sans eux.
@@ -671,7 +681,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Tests** :
   - `@happy` : jugement inscrit.
   - `@negative` : jugement sans pièce.
-  - `@edge` : assemblée du 31 octobre, délai au 28 ou 29 février.
+  - `@edge` : assemblée du 31 octobre, le délai finit le 28 février, ou le 29 d'une année
+    bissextile.
   - `@security` : une décision annulée ne permet plus aucun paiement nouveau ;
     l'administratrice inscrit un jugement sans lire les décisions.
 
@@ -1010,7 +1021,8 @@ lots.
     annoncé à tous.
   - `@negative` : contrat lié au syndic sans décision ; un seul devis au-dessus du seuil,
     sans motif.
-  - `@edge` : fin du contrat le jour de la fin du mandat.
+  - `@edge` : fin du contrat le jour de la fin du mandat, accepté sans décision expresse, le
+    lendemain, refusé sans elle.
   - `@security` : la décision citée doit être de la même ACP, et non annulée ; une
     décision datée d'après l'inscription n'est pas acceptée comme antérieure.
 
@@ -1028,7 +1040,8 @@ lots.
 - **Tests** :
   - `@happy` : dépôt et lecture d'un devis.
   - `@negative` : type de fichier refusé ; 20 000 001 octets, refusé.
-  - `@edge` : même fichier déposé deux fois ; 20 Mo juste, soit 20 000 000 octets, accepté.
+  - `@edge` : même fichier déposé deux fois, deux pièces de même empreinte ;
+    20 Mo juste, soit 20 000 000 octets, accepté.
   - `@security` : fichier déguisé refusé ; lien direct vers une pièce privée refusé ;
     Karim, comptable externe, ouvre une facture et lit les soldes, mais pas un litige.
 
@@ -1042,7 +1055,8 @@ lots.
 - **Tests** :
   - `@happy` : chaîne vérifiée après un exercice complet.
   - `@negative` : signature indisponible : l'acte n'est pas validé.
-  - `@edge` : deux actes validés à la même seconde.
+  - `@edge` : deux actes validés à la même seconde, deux entrées qui se suivent dans la chaîne, et
+    la vérification passe.
   - `@security` : une ligne changée en base est détectée, à la bonne entrée ; aucun nom
     ni texte libre dans la chaîne.
 
@@ -1057,8 +1071,8 @@ lots.
 - **Tests** :
   - `@happy` : de Bruno à Claire.
   - `@negative` : remise déclarée complète avec une pièce obligatoire absente.
-  - `@edge` : pas de successeur, le président de la dernière assemblée reçoit ;
-    trente et unième jour.
+  - `@edge` : pas de successeur, le président de la dernière assemblée reçoit ; trente et unième
+    jour, le retard est affiché.
   - `@security` : Bruno, comme syndic sortant, ne lit rien de ce qui suit son départ. Comme
     copropriétaire, il garde tous ses droits.
 
@@ -1183,7 +1197,8 @@ lots.
 - **Tests** :
   - `@happy` : état du 12 mars.
   - `@negative` : date future.
-  - `@edge` : date avant l'inscription ; jour d'un changement de syndic.
+  - `@edge` : date avant l'inscription, rien à montrer et l'écran le dit ; jour d'un changement de
+    syndic, les deux titres sont montrés avec leurs dates.
   - `@security` : la lecture passée suit les droits d'aujourd'hui.
 
 #### FR-045 : Gérer ses données personnelles
@@ -1384,13 +1399,15 @@ Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. 
 | Contrat, Évaluation | `contrats`, `evaluations` | |
 | Litige | `litiges` | |
 | Consultation de la liste | `consultations` | Qui, quand |
-| Budget, Exercice | `budgets`, `exercices` | |
+| Budget, Exercice | `budgets`, `exercices` | Dont les travaux que le syndic dit terminés |
 | Charge, Part | `charges`, `parts` | Centimes entiers |
 | Appel, Encaissement, Mouvement | `appels`, `encaissements`, `mouvements` | Deux comptes |
 | Pièce | `pieces` | Le fichier passe par un port |
 | Passation, Vente, Lien | `passations`, `ventes`, `liens` | |
+| Assemblée avant l'acte | `assemblees_avant_acte` | Pour une vente : l'acheteur avait-il procuration ? |
+| Coordonnées en attente | `coordonnees_en_attente` | Hors de l'acte, effacées à la confirmation |
 | Annonce, Échéance | `annonces`, calculée | |
-| Reprise | `reprises` | Situation de départ, datée |
+| Reprise | `reprises` | Situation de départ, datée, avec les charges ordinaires connues |
 | Entrée de preuve | `audit_entrees` | Forme donnée par Kongruenz |
 
 Toute table d'ACP porte `acp_id`, et la base filtre dessus. Aucun acte validé ne se
