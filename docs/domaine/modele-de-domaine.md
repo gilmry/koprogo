@@ -8,8 +8,9 @@ Chaque règle porte sa source :
 
 - **PO** : décidée par @gilmry le 2026-12-24.
 - **Proposé** : ajoutée à la rédaction, à accepter ou à refuser.
-- **Loi** : reprise du registre légal de l'ancien code, avec son article. À
-  confirmer par un juriste ou un syndic en exercice avant d'être codée.
+- **Loi** : lue dans le Code civil, Livre 3, version du 16 février 2026. Le détail
+  et les sources sont dans [normes.md](normes.md). À confirmer par un juriste ou un
+  syndic en exercice avant d'être codée.
 
 ## 1. L'idée
 
@@ -51,6 +52,9 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
   et l'acte dit lequel. (Proposé)
 - **T4.** Le comptable du cabinet agit par délégation du syndic. Le comptable
   externe a un mandat direct, qui survit au changement de syndic. (PO)
+- **T4 bis.** Le syndic ne délègue un **pouvoir** qu'avec l'accord de l'assemblée,
+  pour une durée ou des fins déterminées. (Loi, 3.89 § 6) Sans cet accord, son
+  comptable **prépare** : il encode, et le syndic valide. (Proposé)
 - **T5.** On ne délègue pas plus que ce qu'on a. Une délégation ne se redélègue
   pas. (Proposé)
 - **T6.** Appartenir à un cabinet n'ouvre aucun droit. (Proposé)
@@ -75,19 +79,26 @@ ses propres données. (Proposé)
   prévenus. (PO ; étendue à confirmer par un juriste)
 - **M3.** L'urgent : factures des contrats déjà en cours et réparations
   conservatoires. Chaque paiement est motivé et visible. (Proposé)
-- **M4.** Une ACP a au plus un syndic à la fois. (Proposé)
+- **M4.** Une ACP a au plus un syndic à la fois. (Proposé) L'assemblée peut lui
+  adjoindre un syndic provisoire, pour une durée ou des fins déterminées. (Loi, 3.89
+  § 7)
 - **M5.** Changer de syndic, c'est clore un mandat et en ouvrir un autre. Aucune
   donnée ne bouge. Le nouveau voit toute l'histoire. (PO)
-- **M6.** Le dossier complet est transmis au successeur dans les trente jours.
-  (Loi, 3.89 § 5, 7°)
+- **M6.** Le dossier complet est transmis sous trente jours au successeur ou, sans
+  successeur, au président de la dernière assemblée. (Loi, 3.89 § 5, 7°)
 
 ### L'ACP sans syndic
 
-- **M7.** Les copropriétaires lisent tout ce qui les concerne, peuvent demander et
-  convoquer l'assemblée, et y nommer un syndic. Aucun paiement n'est possible. (PO)
+- **M7.** Les copropriétaires lisent tout ce qui les concerne et peuvent nommer un
+  syndic en assemblée. Aucun paiement n'est possible. (PO) Convoquent, dans cet
+  ordre : le conseil, à défaut le président de la dernière assemblée, à défaut des
+  copropriétaires ayant un cinquième des quotités. Le seul objet est de nommer un
+  syndic. (Loi, 3.87 § 2)
 - **M8.** Un syndic provisoire désigné par un juge est inscrit sur présentation du
-  jugement. (PO)
+  jugement. (PO) Seul le juge le révoque. (Loi, 3.89 § 7)
 - **M9.** Le conseil de copropriété contrôle, il ne remplace pas le syndic. (PO)
+  L'assemblée peut lui confier, aux deux tiers, des actes déterminés, pour un an.
+  (Loi, 3.90 § 4)
 
 ## 5. La vie d'un acte
 
@@ -109,25 +120,32 @@ ses propres données. (Proposé)
 - **B1.** L'acte de base se valide si la somme des quotités des lots égale son
   total, quel qu'il soit : 1 000, 10 000 ou autre. (Loi, 3.85 § 1er)
 - **B2.** Il ne change que par un acte modificatif, qui cite sa pièce. (PO)
-- **B3.** Un lot en indivision ou en usufruit désigne une seule personne pour
-  voter. Sinon son vote est suspendu. (Loi, 3.87 § 1er)
+- **B3.** Un lot en indivision ou démembré (usufruit, emphytéose, superficie, usage,
+  habitation) désigne un seul mandataire. Sinon sa participation est suspendue.
+  (Loi, 3.87 § 1er)
 - **B4.** En cas d'usufruit, les titulaires répondent ensemble des charges.
   (Loi, 3.86 § 3)
+- **B5.** Chaque lot dit s'il est une cave, un garage ou un parking : la loi ne les
+  compte pas dans les seuils de vingt lots. (Loi, 3.89 § 5, 15° ; 3.90)
+- **B6.** Une clause des statuts contraire à la loi ne s'applique pas. Le produit
+  applique la loi et le signale. (Loi, 3.100)
 
 ## 7. L'assemblée générale
 
 - **G1.** Convocation quinze jours avant au moins, sauf urgence. (Loi, 3.87 § 3)
-- **G2.** Par recommandé, sauf accord individuel et écrit. (Loi, 3.87 § 3)
+- **G2.** Par recommandé, sauf accord individuel, explicite et écrit. (Loi, 3.87 § 3)
 - **G3.** Un cinquième des quotités peut exiger une assemblée. Le syndic convoque
   sous trente jours, sinon un cosignataire convoque. (Loi, 3.87 § 2)
 - **G4.** On ne vote que sur un point de l'ordre du jour. (Loi, 3.87 § 2)
 - **G5.** Quorum : plus de la moitié des copropriétaires **et** au moins la moitié
-  des quotités, ou bien plus des trois quarts des quotités. Un seul calcul, pour
-  ouvrir le vote, clore et rédiger le PV. (Loi, 3.87 § 5)
+  des quotités, ou bien plus des trois quarts des quotités. Il se constate au début
+  de la séance. Un seul calcul sert partout. (Loi, 3.87 § 5)
 - **G6.** Quorum manqué : une seconde assemblée, quinze jours après au moins,
   délibère sans quorum. (Loi, 3.87 § 5)
-- **G7.** Les voix suivent les quotités. Nul ne pèse plus que tous les autres
-  réunis. (Loi, 3.87 §§ 6 et 7)
+- **G7.** Les voix suivent les quotités. Nul ne vote pour plus de voix que tous les
+  autres présents ou représentés réunis. (Loi, 3.87 §§ 6 et 7)
+- **G7 bis.** Si une charge ne concerne que certains copropriétaires, eux seuls
+  votent, selon leur part dans cette charge. (Loi, 3.87 § 6)
 - **G8.** Trois procurations au plus, sauf si le total des voix ne dépasse pas
   10 %. Le syndic n'en reçoit pas. (Loi, 3.87 § 7)
 - **G9.** La nature de la décision fixe la majorité. Personne ne la choisit.
@@ -135,15 +153,24 @@ ses propres données. (Proposé)
 - **G10.** Abstentions, blancs et nuls ne comptent pas. (Loi, 3.87 § 8)
 - **G11.** Un prestataire de l'ACP ne vote pas sur sa propre mission.
   (Loi, 3.87 § 9)
-- **G12.** Le PV est signé par le président, le secrétaire et les copropriétaires
-  encore présents, puis transmis à tous sous trente jours. (Loi, 3.87 §§ 10 et 12)
+- **G12.** Le PV dit les majorités et nomme ceux qui ont voté contre ou se sont
+  abstenus. (Loi, 3.87 § 10)
+- **G13.** Le PV est signé en fin de séance par le président, le secrétaire et les
+  copropriétaires encore présents, puis transmis à tous sous trente jours.
+  (Loi, 3.87 §§ 10 et 12)
+- **G14.** Unanimité manquée par absence : nouvelle assemblée trente jours après au
+  moins, à l'unanimité des présents et représentés. (Loi, 3.88 § 4)
+- **G15.** Une décision se conteste en justice pendant quatre mois. Le produit
+  affiche ce délai. (Loi, 3.92 § 3) Un jugement qui annule s'inscrit comme un acte,
+  avec sa pièce. (Proposé)
 
 ## 8. Les charges et les comptes
 
 - **C1.** Fonds de roulement et fonds de réserve ont chacun leur compte, au nom de
   l'ACP. (Loi, 3.86 § 3)
 - **C2.** La réserve est due cinq ans après la réception provisoire, pour au moins
-  5 % des charges ordinaires de l'année précédente. (Loi, 3.86 § 3)
+  5 % des charges ordinaires de l'année précédente. L'assemblée peut y renoncer aux
+  quatre cinquièmes. (Loi, 3.86 § 3)
 - **C3.** Chaque appel de fonds dit la part qui va à la réserve. (Loi, 3.86 § 3)
 - **C4.** Une charge est répartie selon les quotités ou la clé de l'acte de base.
   La somme des parts égale la charge, au centime. (Proposé)
@@ -152,6 +179,12 @@ ses propres données. (Proposé)
   préalable de l'assemblée. (Loi, 3.89 § 5, 13°)
 - **C7.** À la vente d'un lot, le relevé des dettes est donné au notaire sous
   trente jours. (Loi, 3.89 § 5, 5°)
+- **C8.** Le roulement du vendeur lui est remboursé et il est appelé auprès de
+  l'acheteur. La réserve reste à l'ACP. (Loi, 3.94 § 5)
+- **C9.** Sous vingt lots, la comptabilité simplifiée suffit. À partir de vingt, le
+  plan comptable normalisé est obligatoire. (Loi, 3.89 § 5, 15°)
+- **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
+  (Loi, 3.89 § 5, 16°)
 
 ## 9. L'administrateur
 
@@ -215,9 +248,15 @@ Les **briques** viennent après, une par une :
 
 ## 13. Pour le juriste
 
+La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
+
 1. Que peut faire un syndic dont le mandat est échu ? (M2, M3)
-2. Sans syndic, qui convoque, et sous quel délai ? (M7)
+2. L'encodage par un comptable du cabinet est-il une délégation au sens de
+   l'article 3.89, § 6 ? (T4 bis)
 3. Que peut encore consulter un syndic sortant, et combien de temps ? (M5)
-4. Quels noms doivent rester dans un PV malgré une demande d'effacement ? (A5)
-5. Le plafonnement des voix joue-t-il aussi quand l'unanimité est requise ? (G7)
-6. Les règles marquées « Loi » sont-elles exactes et complètes ?
+4. Combien de temps garder dans un PV le nom de ceux qui ont voté contre, malgré une
+   demande d'effacement ? (A5, G12)
+5. Un lot dont la participation est suspendue compte-t-il dans le total du quorum ?
+   Des indivisaires comptent-ils pour une tête ? (B3, G5)
+6. Le plafonnement des voix joue-t-il quand l'unanimité est requise ? (G7)
+7. Les règles marquées « Loi » sont-elles exactes et complètes ?
