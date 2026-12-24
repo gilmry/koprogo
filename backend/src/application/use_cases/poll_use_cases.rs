@@ -841,6 +841,13 @@ mod tests {
             unimplemented!()
         }
 
+        async fn find_active_in_acp_of_building(
+            &self,
+            building_id: Uuid,
+        ) -> Result<Vec<(Uuid, Uuid, rust_decimal::Decimal)>, String> {
+            self.find_active_by_building(building_id).await
+        }
+
         async fn find_active_by_building(
             &self,
             _building_id: Uuid,

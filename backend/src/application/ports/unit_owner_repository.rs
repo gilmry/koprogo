@@ -58,6 +58,16 @@ pub trait UnitOwnerRepository: Send + Sync {
         building_id: Uuid,
     ) -> Result<Vec<(Uuid, Uuid, Decimal)>, String>;
 
+    /// Détentions actives de TOUTE l'ACP dont relève cet immeuble.
+    ///
+    /// Pour ce qui regarde l'assemblée générale, qui est celle de l'ACP et non
+    /// d'un bloc (Art. 3.87 § 1er CC). Même réserve que ci-dessus sur le
+    /// pourcentage : ce n'est pas une quote-part de charge.
+    async fn find_active_in_acp_of_building(
+        &self,
+        building_id: Uuid,
+    ) -> Result<Vec<(Uuid, Uuid, Decimal)>, String>;
+
     /// Quotes-parts de CHARGE des détenteurs actifs d'un immeuble.
     ///
     /// Renvoie `(unit_id, owner_id, part)` où `part` est la fraction `[0, 1]` du

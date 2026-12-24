@@ -38,8 +38,8 @@ impl MeetingCompletionCheckerPort for PostgresMeetingCompletionChecker {
         &self,
         meeting_id: Uuid,
     ) -> Result<MeetingCompletionChecklist, String> {
-        // 1 round-trip, 6 sous-queries. Le building_id du meeting est résolu
-        // inline pour `total_quotas` (SUM units.quota du building).
+        // 1 round-trip, 6 sous-queries. L'ACP de la réunion porte
+        // `total_quotas` : l'assemblée est la sienne, pas celle d'un immeuble.
         //
         // **Schema notes** (cf. migrations 2024010100005 / 20251115120000 /
         // 20251119000000 / 20260312000000 / 20260323000001) :
@@ -47,17 +47,16 @@ impl MeetingCompletionCheckerPort for PostgresMeetingCompletionChecker {
         //  - `resolutions.status = 'Pending'` → open_resolution
         //  - `meetings.present_quotas IS NOT NULL` → attendance_recorded
         //  - `meetings.present_quotas` → attended_quotas (DOUBLE PRECISION)
-        //  - `SUM(units.quota) WHERE building_id = meetings.building_id`
-        //    → total_quotas (Decimal natif via units.quota NUMERIC)
+        //  - `acps.total_tantiemes` (acte de base, ADR-0010) → total_quotas
         //  - `meetings.minutes_document_id IS NOT NULL` → minutes_draft_exists
         //
-        // Si le meeting n'existe pas, la sous-query "building_id" renvoie
+        // Si le meeting n'existe pas, la sous-query "acp_id" renvoie
         // NULL — le `COALESCE` en aval rend les valeurs sûres mais on
         // détecte explicitement le cas via une row meeting check préalable.
         let row = sqlx::query(
             r#"
             WITH m AS (
-                SELECT id, building_id, present_quotas, present_owners_count, minutes_document_id
+                SELECT id, acp_id, present_quotas, present_owners_count, minutes_document_id
                 FROM meetings
                 WHERE id = $1
             )
@@ -77,20 +76,18 @@ impl MeetingCompletionCheckerPort for PostgresMeetingCompletionChecker {
                 (SELECT present_quotas IS NOT NULL FROM m) AS attendance_recorded,
                 COALESCE((SELECT present_quotas FROM m), 0) AS attended_quotas,
                 COALESCE(
-                    (SELECT SUM(u.quota)
-                     FROM units u
-                     JOIN m ON m.building_id = u.building_id),
+                    (SELECT a.total_tantiemes FROM acps a JOIN m ON m.acp_id = a.id),
                     0
-                ) AS total_quotas,
+                )::numeric AS total_quotas,
                 -- Story H9 — volet têtes du quorum double (Art. 3.87 §5).
                 -- présents : saisi par le syndic (meetings.present_owners_count).
                 COALESCE((SELECT present_owners_count FROM m), 0)::int AS present_owners_count,
-                -- total : COUNT DISTINCT copropriétaires actifs du building.
+                -- total : COUNT DISTINCT copropriétaires actifs de l'ACP.
                 COALESCE((
                     SELECT COUNT(DISTINCT uo.owner_id)
                     FROM unit_owners uo
                     JOIN units u ON uo.unit_id = u.id
-                    JOIN m ON m.building_id = u.building_id
+                    JOIN m ON m.acp_id = u.acp_id
                     WHERE uo.end_date IS NULL
                 ), 0)::int AS total_owners_count,
                 (SELECT minutes_document_id IS NOT NULL FROM m) AS minutes_draft_exists

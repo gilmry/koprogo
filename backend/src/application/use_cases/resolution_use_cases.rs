@@ -423,13 +423,15 @@ impl ResolutionUseCases {
             .await?
             .ok_or_else(|| format!("Lot introuvable : {unit_id}"))?;
 
-        // Un lot d'un AUTRE immeuble n'a rien à voter ici. Rien ne l'empêchait :
-        // la route acceptait n'importe quel `unit_id`, et le seul contrôle
-        // portait sur la titularité de ce lot, pas sur son rattachement à
-        // l'assemblée.
-        if unit.building_id != meeting.building_id {
+        // Un lot d'une AUTRE copropriété n'a rien à voter ici.
+        //
+        // Le rattachement se lit sur l'ACP, jamais sur l'immeuble : « chaque
+        // propriétaire d'un lot fait partie de l'assemblée générale »
+        // (Art. 3.87 § 1er CC). Comparer les immeubles privait de vote tous
+        // les blocs d'une ACP sauf celui où la réunion est enregistrée.
+        if unit.acp_id != meeting.acp_id {
             return Err(format!(
-                "Le lot {unit_id} n'appartient pas à l'immeuble de cette \
+                "Le lot {unit_id} n'appartient pas à la copropriété de cette \
                  assemblée : il ne peut pas prendre part à ce vote."
             ));
         }
@@ -892,6 +894,13 @@ mod tests {
                     .expect("détention de test"),
             ))
         }
+        async fn find_active_in_acp_of_building(
+            &self,
+            building_id: Uuid,
+        ) -> Result<Vec<(Uuid, Uuid, rust_decimal::Decimal)>, String> {
+            self.find_active_by_building(building_id).await
+        }
+
         async fn find_active_by_building(
             &self,
             _building_id: Uuid,

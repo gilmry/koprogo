@@ -87,7 +87,11 @@ impl ConvocationUseCases {
         Ok(ConvocationResponse::from(created))
     }
 
-    /// Identifiants des copropriétaires actifs d'un immeuble, dédupliqués.
+    /// Identifiants des copropriétaires actifs de l'ACP dont relève cet
+    /// immeuble, dédupliqués.
+    ///
+    /// L'ACP entière, pas l'immeuble : n'en convoquer qu'un bloc rendrait
+    /// l'assemblée annulable (Art. 3.87 § 1er et § 3 CC).
     ///
     /// Partagé par `send_convocation` (destinataires par défaut) et
     /// `list_eligible_recipients` (écran de sélection, #780 verrou 1 / #784) :
@@ -96,7 +100,7 @@ impl ConvocationUseCases {
     async fn active_owner_ids(&self, building_id: Uuid) -> Result<Vec<Uuid>, String> {
         let detenteurs = self
             .unit_owner_repository
-            .find_active_by_building(building_id)
+            .find_active_in_acp_of_building(building_id)
             .await?;
         // Un copropriétaire détenant plusieurs lots ne doit être convoqué
         // qu'une fois.
@@ -265,7 +269,7 @@ impl ConvocationUseCases {
 
         // Les destinataires : ceux qu'on nous donne (liste non vide, déjà
         // vérifié plus haut), ou — champ absent, ancien client — tous les
-        // copropriétaires actifs de l'immeuble par défaut.
+        // copropriétaires actifs de l'ACP par défaut.
         let destinataires: Vec<Uuid> = match &request.recipient_owner_ids {
             Some(ids) => ids.clone(),
             None => self.active_owner_ids(convocation.building_id).await?,
@@ -806,6 +810,7 @@ mod tests {
             async fn get_total_ownership_percentage(&self, unit_id: Uuid) -> Result<rust_decimal::Decimal, String>;
             async fn find_active_by_unit_and_owner(&self, unit_id: Uuid, owner_id: Uuid) -> Result<Option<crate::domain::entities::UnitOwner>, String>;
             async fn find_active_by_building(&self, building_id: Uuid) -> Result<Vec<(Uuid, Uuid, rust_decimal::Decimal)>, String>;
+            async fn find_active_in_acp_of_building(&self, building_id: Uuid) -> Result<Vec<(Uuid, Uuid, rust_decimal::Decimal)>, String>;
             async fn find_active_quota_shares_by_building(&self, building_id: Uuid) -> Result<Vec<(Uuid, Uuid, rust_decimal::Decimal)>, String>;
             async fn find_voting_holders_by_unit(&self, unit_id: Uuid) -> Result<Vec<crate::domain::copropriete::LotHolder>, String>;
             async fn is_voting_representative(&self, unit_owner_id: Uuid) -> Result<bool, String>;
@@ -894,7 +899,7 @@ mod tests {
         // serveur déduit quand l'appelant ne fournit pas de destinataires.
         let mut unit_owner_repo = MockUnitOwnerRepo::new();
         unit_owner_repo
-            .expect_find_active_by_building()
+            .expect_find_active_in_acp_of_building()
             .returning(|_| {
                 Ok(vec![
                     (
@@ -1569,7 +1574,7 @@ mod tests {
 
         let mut unit_owner_repo = MockUnitOwnerRepo::new();
         unit_owner_repo
-            .expect_find_active_by_building()
+            .expect_find_active_in_acp_of_building()
             .returning(move |_| {
                 Ok(vec![
                     (Uuid::new_v4(), zoe_id, rust_decimal::Decimal::from(500)),
@@ -1622,7 +1627,7 @@ mod tests {
     async fn edge_list_eligible_recipients_immeuble_sans_lots_rend_liste_vide() {
         let mut unit_owner_repo = MockUnitOwnerRepo::new();
         unit_owner_repo
-            .expect_find_active_by_building()
+            .expect_find_active_in_acp_of_building()
             .returning(|_| Ok(vec![]));
 
         let uc = ConvocationUseCases::new(
@@ -1649,7 +1654,7 @@ mod tests {
         let owner_id = Uuid::new_v4();
         let mut unit_owner_repo = MockUnitOwnerRepo::new();
         unit_owner_repo
-            .expect_find_active_by_building()
+            .expect_find_active_in_acp_of_building()
             .returning(move |_| {
                 Ok(vec![(
                     Uuid::new_v4(),

@@ -5,6 +5,7 @@ use crate::application::dto::{
 use crate::application::error::AppError;
 use crate::infrastructure::audit::{AuditEventType, AuditLogEntry};
 use crate::infrastructure::web::classification_erreurs::est_interdit;
+use crate::infrastructure::web::handlers::meeting_handlers::total_de_l_acte_de_base;
 use crate::infrastructure::web::middleware::scope_guard::verify_acp_org_access;
 use crate::infrastructure::web::{AppState, AuthenticatedUser};
 use actix_web::{delete, get, post, put, web, HttpResponse, Responder, ResponseError};
@@ -751,8 +752,8 @@ pub async fn close_voting(
         return err.error_response();
     }
 
-    // Le dénominateur de la majorité est lu SUR L'IMMEUBLE, jamais reçu du
-    // client.
+    // Le dénominateur de la majorité est lu SUR L'ACTE DE BASE DE L'ACP,
+    // jamais reçu du client.
     //
     // `close_voting` le prenait dans le corps de la requête. Deux défauts d'un
     // coup : le frontend envoyait `{}`, donc la désérialisation échouait en 400
@@ -761,8 +762,8 @@ pub async fn close_voting(
     // AG d'aboutir (#780). Et surtout, un client qui aurait fourni un total
     // erroné faisait proclamer une majorité qui n'existe pas.
     //
-    // Les tantièmes de l'acte de base sont une donnée de l'immeuble. C'est là
-    // qu'on les prend.
+    // Il se lisait sur l'immeuble de la réunion. Dans une ACP de deux blocs,
+    // les voix d'un seul suffisaient alors à proclamer l'unanimité.
     let total_voting_power = {
         let Ok(Some(resolution)) = state
             .resolution_use_cases
@@ -776,25 +777,10 @@ pub async fn close_voting(
         if let Some(refus) = verifier_mandat_sur_ag(&state, &user, resolution.meeting_id).await {
             return refus;
         }
-        let Ok(Some(meeting)) = state
-            .meeting_use_cases
-            .get_meeting(resolution.meeting_id)
-            .await
-        else {
-            return HttpResponse::NotFound().json(serde_json::json!({
-                "error": "Meeting not found"
-            }));
-        };
-        let Ok(Some(building)) = state
-            .building_use_cases
-            .get_building(meeting.building_id)
-            .await
-        else {
-            return HttpResponse::NotFound().json(serde_json::json!({
-                "error": "Building not found"
-            }));
-        };
-        rust_decimal::Decimal::from(building.total_tantiemes)
+        match total_de_l_acte_de_base(&state, resolution.meeting_id).await {
+            Ok(total) => total,
+            Err(refus) => return *refus,
+        }
     };
 
     match state

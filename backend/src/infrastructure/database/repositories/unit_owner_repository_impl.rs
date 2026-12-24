@@ -332,6 +332,25 @@ impl UnitOwnerRepository for PostgresUnitOwnerRepository {
             .collect())
     }
 
+    async fn find_active_in_acp_of_building(
+        &self,
+        building_id: Uuid,
+    ) -> Result<Vec<(Uuid, Uuid, Decimal)>, String> {
+        sqlx::query_as::<_, (Uuid, Uuid, Decimal)>(
+            r#"
+            SELECT uo.unit_id, uo.owner_id, uo.ownership_percentage
+            FROM unit_owners uo
+            JOIN units u ON uo.unit_id = u.id
+            JOIN buildings b ON b.acp_id = u.acp_id
+            WHERE b.id = $1 AND uo.end_date IS NULL
+            "#,
+        )
+        .bind(building_id)
+        .fetch_all(&self.pool)
+        .await
+        .map_err(|e| format!("Failed to find active unit_owners by ACP: {}", e))
+    }
+
     async fn find_active_quota_shares_by_building(
         &self,
         building_id: Uuid,

@@ -128,7 +128,7 @@ impl From<Meeting> for MeetingResponse {
 pub struct ValidateQuorumRequest {
     /// Millièmes présents + représentés par procuration (Decimal exact — ADR-0008)
     pub present_quotas: Decimal,
-    /// Total millièmes du bâtiment (généralement 1000, Decimal exact — ADR-0008)
+    /// Accepté et ignoré : le total se lit sur l'acte de base de l'ACP.
     pub total_quotas: Decimal,
 }
 

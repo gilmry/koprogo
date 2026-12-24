@@ -85,6 +85,38 @@ async fn verify_meeting_org_access(
     }
 }
 
+/// Le total des tantièmes de l'ACP dont c'est l'assemblée.
+///
+/// Un seul endroit répond à « sur combien compte-t-on ? », pour le quorum comme
+/// pour l'unanimité. `acps.total_tantiemes` fait foi ; celui d'un immeuble
+/// n'est que le sous-total d'un bloc (ADR-0010).
+pub(crate) async fn total_de_l_acte_de_base(
+    state: &web::Data<AppState>,
+    meeting_id: Uuid,
+) -> Result<rust_decimal::Decimal, Box<HttpResponse>> {
+    let introuvable = |quoi: &str| {
+        Box::new(
+            HttpResponse::NotFound()
+                .json(serde_json::json!({ "error": format!("{quoi} not found") })),
+        )
+    };
+    let meeting = match state.meeting_use_cases.get_meeting(meeting_id).await {
+        Ok(Some(meeting)) => meeting,
+        Ok(None) => return Err(introuvable("Meeting")),
+        Err(err) => {
+            return Err(Box::new(
+                HttpResponse::InternalServerError()
+                    .json(serde_json::json!({ "error": err.to_string() })),
+            ))
+        }
+    };
+    match state.acp_use_cases.find_acp(meeting.acp_id).await {
+        Ok(Some(acp)) => Ok(rust_decimal::Decimal::from(acp.total_tantiemes)),
+        Ok(None) => Err(introuvable("ACP")),
+        Err(err) => Err(Box::new(err.error_response())),
+    }
+}
+
 /// POST /meetings/{id}/validate-quorum — Art. 3.87 §5 CC
 /// Validates quorum (>50% millièmes présents + procurations).
 /// If quorum not reached, automatically schedules a 2nd convocation 15 days later.
@@ -103,9 +135,17 @@ pub async fn validate_meeting_quorum(
         return refus;
     }
 
+    // `req.total_quotas` est accepté et ignoré, comme `total_voting_power` à la
+    // clôture d'un vote : le total des quotités est une donnée de l'ACP, pas
+    // une déclaration de l'appelant.
+    let total_quotas = match total_de_l_acte_de_base(&state, meeting_id).await {
+        Ok(total) => total,
+        Err(refus) => return *refus,
+    };
+
     match state
         .meeting_use_cases
-        .validate_quorum(meeting_id, req.present_quotas, req.total_quotas)
+        .validate_quorum(meeting_id, req.present_quotas, total_quotas)
         .await
     {
         Ok((quorum_reached, meeting)) => {
@@ -118,7 +158,7 @@ pub async fn validate_meeting_quorum(
             .with_metadata(serde_json::json!({
                 "quorum_reached": quorum_reached,
                 "present_quotas": req.present_quotas,
-                "total_quotas": req.total_quotas,
+                "total_quotas": total_quotas,
                 "quorum_percentage": meeting.quorum_percentage,
                 "auto_second_convocation": !quorum_reached,
             }))
