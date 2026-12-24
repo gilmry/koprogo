@@ -60,3 +60,28 @@
 - Sept flux déroulés, sans défaut. Calculs des exemples revérifiés, avec les IBAN, les
   communications, les règles citées et les champs refusés. Scripts jetables, hors du dépôt.
 - Le gate `conception` est rouge comme avant : stories 4, matrice 5, liens 1. Aucun écart nouveau.
+
+## Seconde passe : neuf choix, et les retours de sécurité
+
+- **Autorisé par** : la mission reçue du coordinateur. Les neuf choix sont décidés par délégation
+  du PO. Le PO doit relire les cinq qui ouvrent une lecture : noms à convoquer, décompte de
+  l'ancien copropriétaire, comptes lus par qui encode, propre vote, annonces à poster.
+
+### Fait
+
+- Modèle : T5, M21, G12, C1, C3, C7, C8, C11, C16, C19, S2, S3, S4. Aucune règle nouvelle. Trois
+  questions de plus pour le juriste.
+- PRD : deux exemples chiffrés en FR-034, le paiement partiel et l'argent sans lot.
+- Contrat : 80 points d'API, 147 schémas. Tout ce qui est envoyé a une borne.
+- L'ancien exemple contredisait l'ordre des dettes : l'appel de Nadia passait pour soldé, et sa
+  réserve était déjà virée, alors qu'il restait 25,00 € dus. Il est corrigé.
+
+### Contrôles
+
+- Gate `conception` rouge comme avant : 14 écarts, tous dans `stories`. Les autres sont verts.
+- 157 égalités recalculées par un script jetable, hors du dépôt.
+
+### Pas fait
+
+- Aucun juriste, aucun comptable n'a relu. Aucun code. Les règles d'accès sont écrites, pas prouvées.
+- La maquette v1 ne se reconstruit pas sur ce contrat. C'était déjà le cas avant cette passe.
