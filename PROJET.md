@@ -103,7 +103,7 @@ liens). Les gates du code arrivent avec le kit, en phase B.
 | BCE | L'ACP y est inscrite et l'on sait qui y est déclaré syndic | @gilmry | 2026-12-24 |
 | Passage en `legacy` | Plan accepté. Branche et étiquette poussées | @gilmry | 2026-12-24 |
 | Bascule de `main` | PR #1174 fusionnée, `Gates` seul contrôle obligatoire | @gilmry | 2026-12-24 |
-| PR et issues de l'ancien produit | 12 PR fermées. 202 issues à étiqueter `legacy` et à fermer, en cours. #1046 et #1175 restent ouvertes | @gilmry | 2026-12-24 |
+| PR et issues de l'ancien produit | 12 PR fermées. 202 issues étiquetées `legacy` et fermées. #1046 et #1175 restent ouvertes | @gilmry | 2026-12-24 |
 | Séance sans syndic | La personne qui a convoqué la tient, pour cette seule assemblée (M21) | @gilmry | 2026-12-24 |
 | Contrat d'API | Secret du second facteur montré une fois, nouveau lien par courriel (ADR 0068) | @gilmry | 2026-12-24 |
 
