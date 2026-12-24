@@ -4,7 +4,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 
 ### 3.1 : Déposer et lire une pièce
 - **En tant que** copropriétaire, **je veux** lire les pièces de l'ACP, **afin de** vérifier par moi-même.
-- **Exigences** : FR-040, SEC-012, SEC-014
+- **Exigences** : FR-040, SEC-012, SEC-014, SEC-017
 - **Points d'API** : `POST /acps/{acp}/pieces`, `GET /acps/{acp}/pieces`, `GET /acps/{acp}/pieces/{piece}`
 - **Après** : 1.5, 0.6
 - **Couches** : toutes · **Taille** : L
@@ -15,14 +15,19 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     syndic en est avisé.
   - `@negative` : type refusé ; 20 000 001 octets ; correspondance d'avocat sans son litige ; nature `convocation`, que
     seul KoproGo produit.
-  - `@edge` : 20 000 000 octets acceptés ; même fichier déposé deux fois ; stockage injoignable, aucune pièce inscrite.
-  - `@security` : une page HTML nommée `.pdf` et un nom avec `../` sont refusés ou neutralisés ; lien direct vers une
-    pièce privée refusé ; Karim lit une facture, pas un litige ; chaque rôle ne dépose que les natures de la matrice.
-    Défauts à remettre : croire l'extension ; accepter une facture déposée par Nadia.
-- **Note** : ce que chaque titre dépose, selon la matrice. Copropriétaire : accord au courriel, requête signée. Conseil
-  et commissaire : leur rapport. Comptable externe : une facture. Administratrice : ce qui fonde un titre, un acte de
-  base ou une détention, un jugement, les preuves du syndic. Qui tient une séance : procurations et PV de cette séance.
-  Les titres n'existent pas encore : la règle s'écrit ici avec des accès d'essai, et se rejoue en 1.8.
+  - `@edge` : 20 000 000 octets acceptés ; même fichier déposé deux fois, deux pièces de même empreinte ; stockage
+    injoignable, aucune pièce inscrite ; dépôt qui amène l'ACP à 5 000 000 000 octets juste, accepté ; un octet de
+    plus, refusé avec sa raison, rien n'est gardé et les pièces déjà là se lisent toujours.
+  - `@security` : une page HTML nommée `.pdf` et un nom avec `../` sont refusés ou neutralisés ; lien direct vers
+    une pièce privée refusé ; Karim lit une facture, pas un litige ; chaque rôle ne dépose que les natures de la
+    matrice ; deux dépôts en même temps, dont un seul tient dans la limite, un accepté et l'autre refusé. Défauts à
+    remettre : croire l'extension ; accepter une facture déposée par Nadia ; lire le total des pièces, puis écrire,
+    sans tenir les deux ensemble.
+- **Note** : ce que chaque titre dépose, selon la matrice. Copropriétaire : accord au courriel, requête signée.
+  Conseil et commissaire : leur rapport. Comptable externe : une facture. Administratrice : ce qui fonde un titre,
+  un acte de base ou une détention, un jugement, les preuves du syndic. Qui tient une séance : procurations et PV de
+  cette séance. Les titres n'existent pas encore : la règle s'écrit ici avec des accès d'essai, et se rejoue en 1.8.
+  La limite de 5 000 000 000 octets par ACP est décidée par délégation du PO.
 
 ### 3.2 : Vérifier que rien n'a été retouché
 - **En tant que** copropriétaire, **je veux** vérifier la chaîne moi-même, **afin de** faire confiance aux actes.
@@ -35,9 +40,12 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Tests** :
   - `@happy` : chaîne intacte, dernière empreinte affichée et imprimée.
   - `@negative` : une entrée changée, une entrée retirée au milieu.
-  - `@edge` : ACP qui n'a que son inscription ; mille entrées.
+  - `@edge` : deux actes validés à la même seconde, deux entrées qui se suivent et la vérification passe ; ACP qui
+    n'a que son inscription, une seule entrée et la vérification passe ; mille entrées, toutes vérifiées.
   - `@security` : dernières entrées supprimées, l'empreinte imprimée et celle gardée dans les journaux ne se retrouvent
     plus. Défaut à remettre : ne vérifier que la suite des entrées, sans comparer la fin.
+- **Note** : le registre des décisions, à imprimer pour le siège, vient en 4.10. La chaîne d'un exercice complet se
+  vérifie en 5.11.
 
 ### 3.3 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu quand change qui peut agir, **afin de** réagir.
@@ -52,16 +60,19 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     manquante ; Paul, du conseil, voit qu'il faut poster à Omar.
   - `@negative` : courriel en échec, l'annonce reste visible ; second courriel pour une convocation, un PV ou un appel,
     aucun ne part.
-  - `@edge` : dix annonces le même jour, un seul courriel ; titre qui attend depuis un jour, aucune annonce ; un même PV
-    cité par deux actes donne deux annonces.
-  - `@security` : dans un courriel groupé de dix annonces, le changement de compte se lit d'abord, nommé ; ni montant, ni
-    IBAN, ni texte libre, ni donnée d'un autre ; un nom d'ACP avec un retour à la ligne n'ajoute aucun en-tête ; `objet`
-    n'apparaît que si la personne peut le lire ; Nadia ne voit pas à qui poster, et personne n'y lit d'adresse ; le
-    titre du destinataire est relu à l'envoi. Défauts à remettre : ranger les annonces par heure seulement ; rendre
-    `a_poster` à tous.
+  - `@edge` : dix annonces le même jour, un seul courriel ; un second facteur retiré, un compte changé et un titre
+    inscrit le même jour, un seul courriel, dans cet ordre ; titre qui attend depuis un jour, aucune annonce ; un
+    même PV cité par deux actes donne deux annonces.
+  - `@security` : dans un courriel groupé de dix annonces, le second facteur retiré, puis le changement de compte,
+    se lisent d'abord ; le courriel ne nomme personne, et l'annonce du second facteur dit qui et quand, jamais
+    pourquoi ; ni montant, ni IBAN, ni texte libre, ni donnée d'un autre ; un nom d'ACP avec un retour à la ligne
+    n'ajoute aucun en-tête ; `objet` n'apparaît que si la personne peut le lire ; Nadia ne voit pas à qui poster, et
+    personne n'y lit d'adresse ; le titre du destinataire est relu à l'envoi. Défauts à remettre : ranger les
+    annonces par heure seulement ; rendre `a_poster` à tous.
 - **Note** : cette story porte l'annonce de tous les titres de 1.6. Les actes qui préviennent (2.3, 2.6, 5.1 et la
-  suite) viennent après elle et n'ajoutent que leur nature d'annonce. Le changement de compte vient ici de données
-  d'essai. Que le conseil voie à qui poster est décidé par délégation du PO, **à relire par le PO**.
+  suite) viennent après elle et n'ajoutent que leur nature d'annonce. Le changement de compte et le second facteur
+  retiré viennent ici de données d'essai : les vrais gestes sont en 2.6 et en 1.13. Que le conseil voie à qui poster
+  est décidé par délégation du PO, **à relire par le PO**.
 
 ### 3.4 : Gérer ses données personnelles
 - **En tant que** personne, **je veux** lire, corriger et faire effacer mes données, **afin d'**exercer mes droits.
@@ -87,17 +98,25 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 
 ### 3.5 : Montrer que l'ACP existe
 - **En tant que** PO, **je veux** voir le flux 1 en entier, **afin de** juger l'incrément 1.
-- **Exigences** : FR-001, FR-002, FR-003, FR-004, FR-005, FR-010, FR-011, FR-013, SEC-001
+- **Exigences** : FR-001, FR-002, FR-003, FR-004, FR-005, FR-010, FR-011, FR-013, FR-050, SEC-001, SEC-017
 - **Points d'API** : aucun
-- **Après** : 1.7, 1.9, 1.10, 1.11, 2.3, 2.5, 2.7, 2.9, 3.2, 3.4
-- **Couches** : écran, tests · **Taille** : M
-- **Critère** : Étant donné un produit vide, quand Sofia crée Les Tilleuls, alors Nadia y entre, et une personne
-  sans titre ne voit rien.
+- **Après** : 1.7, 1.10, 1.11, 1.13, 2.3, 2.5, 2.7, 2.9, 3.2, 3.4
+- **Couches** : écran, tests · **Taille** : L
+- **Critère** : Étant donné un serveur neuf, quand Sofia, créée par la commande, inscrit Les Tilleuls, alors Nadia y
+  entre, et une personne sans titre ne voit rien. Sur 100 ACP de 19 lots et cinq ans d'histoire, 95 % des lectures
+  répondent en moins de 300 ms, et aucune réponse ne dépasse 1 000 000 octets avant compression, fichiers des pièces
+  exclus.
 - **Tests** :
   - `@happy` : le parcours 1 de [parcours.json](../parcours.json) en entier, le 8 sans l'accord au courriel, puis la
     reprise, les règles, la délégation et la liste du 9, avec un compte par rôle ; le flux 1 est filmé.
   - `@negative` : chaque refus montré dit la règle, l'article quand la loi en a un, et quoi faire.
-  - `@edge` : tout au clavier ; écran de 360 px.
-  - `@security` : une personne sans titre, puis avec un titre du Parc, essaie chaque page et chaque route. Défaut à
-    remettre : retirer la politique de lignes d'une table.
-- **Note** : mesures sur 100 ACP : lectures sous 300 ms, moins de 128 Mo au repos, pages sous 300 Ko.
+  - `@edge` : tout au clavier et à 360 px, le parcours se termine sans rien perdre ; application au repos sous 128
+    Mo, pages sous 300 Ko hors pièces.
+  - `@security` : une personne sans titre, puis avec un titre du Parc, essaie chaque page et chaque route : elle
+    reçoit la réponse d'une ACP inconnue ; le gate `mesure` lit chaque lecture déjà construite avec chaque titre et
+    garde la plus grande réponse. Défauts à remettre : retirer la politique de lignes d'une table ; rendre une liste
+    entière sans la couper en pages.
+- **Note** : cette story construit le gate `mesure` et sa base remplie, qui ne contient que ce qui existe à ce jour.
+  Les votes s'ajoutent en 4.12, les comptes en 5.11, la vente en 6.7. Si une réponse dépasse, sa liste passe en
+  pages dans le contrat, on ne relève pas le chiffre. Tous ces chiffres sont des hypothèses à revoir à la première
+  mesure.
