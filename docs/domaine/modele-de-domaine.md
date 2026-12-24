@@ -454,7 +454,7 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Extraordinaire, décidée avant le compromis.** Appelée avant le jour de l'acte, elle reste au
     vendeur. Appelée ce jour-là ou après, elle est à l'acheteur. (Loi, 3.94 § 2, 1° à 4° ; le premier
     cas s'en déduit. « Avant le compromis » : décidé par délégation du PO. Le jour même :
-    complété le 2026-12-24, pas encore accepté, à confirmer par un juriste)
+    décidé par délégation du PO, à confirmer par un juriste)
   - **Extraordinaire, décidée par une assemblée tenue entre le compromis et l'acte.** Elle est à
     l'acheteur s'il avait procuration pour y assister. (Loi, 3.94 § 2) Sinon, elle est au
     vendeur. (Lecture du même texte, qui ne le dit pas en toutes lettres, à confirmer par un
@@ -467,7 +467,7 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Extraordinaire, décidée sans assemblée**, par un acte conservatoire ou un jugement, du
     compromis à l'acte, ces deux jours compris. La procuration ne joue pas : elle suit la même règle
     qu'avant le compromis. Sans appel, c'est la clôture qui la demande (C19). (Lu dans 3.94 § 2,
-    complété le 2026-12-24, pas encore accepté, à confirmer par un juriste)
+    décidé par délégation du PO, à confirmer par un juriste)
   - **Extraordinaire, décidée après le jour de l'acte.** Elle est à l'acheteur.
   - **Le dossier de vente** porte la date du compromis et dit, pour chaque assemblée tenue entre
     le compromis et l'acte, si l'acheteur avait procuration. (Décidé par délégation du PO, à
@@ -475,7 +475,7 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste) Pour tout
     autre transfert qu'une vente, une donation par exemple, la date du compromis est facultative.
     (Décidé par délégation du PO) Sans compromis, une décision prise au plus tard le jour du
-    transfert suit la règle « avant le compromis ». (Complété le 2026-12-24, pas encore accepté, à
+    transfert suit la règle « avant le compromis ». (Décidé par délégation du PO, à
     confirmer par un juriste)
   - **Accord contraire.** Vendeur et acheteur peuvent convenir d'autre chose sur ces dettes. (Loi,
     3.94 § 2, « contribution à la dette ») Le dossier le note, mais les comptes de l'ACP ne

@@ -1095,14 +1095,14 @@ lots.
 #### FR-043 : Vendre un lot
 - **En tant que** syndic, **je veux** répondre au notaire dans les délais, **afin que**
   la vente se passe bien.
-- **Règles** : B9, C7, C8, C13, C19, C20, S1. **Loi** : 3.94, 3.95. **Brief** : capacité 6.
+- **Règles** : B9, C5, C7, C8, C11, C13, C19, C20, S1. **Loi** : 3.94, 3.95. **Brief** : capacité 6.
 - **Critères** :
   - Avant la vente : les six informations, sous quinze jours.
   - À l'acte : les quatre relevés, sous trente jours, par lien signé, qui vit trente jours au
     plus. Le notaire reçoit aussi la liste des participants s'il la demande.
   - Deux jours comptent, et le décompte montre les deux. Au jour de l'acte : le roulement et le
     changement de solde. Au jour de la jouissance : les charges ordinaires. (Décidé par délégation
-    du PO)
+    du PO, à confirmer par un juriste)
   - L'acheteur porte les charges ordinaires dès le jour où il jouit des parties communes, ce jour
     compris. Une charge avec une période est partagée au jour près sur cette période : la part du
     vendeur s'arrondit au centime le plus proche, l'acheteur a le reste. Une charge sans période va
@@ -1110,19 +1110,47 @@ lots.
   - Bruno note la date du compromis et, pour chaque assemblée tenue du compromis à l'acte, si Ida
     avait procuration. Un décès n'a pas de compromis. (Décidé par délégation du PO, à confirmer par un
     juriste)
-  - Les frais extraordinaires ne se partagent pas au jour près. Décidés avant le compromis : appelés
-    avant l'acte, ils sont à Nadia ; appelés après, à Ida. Décidés après l'acte, ils sont à Ida.
-    Entre les deux, tout dépend de la procuration. Exemple : compromis le 10 avril, assemblée le
-    20 mai, acte le 15 juin, 5 000,00 € votés, soit 800,00 € pour A2. (Décidé par délégation du PO,
-    à confirmer par un juriste)
+  - Les frais extraordinaires ne se partagent pas au jour près. Qui les porte dépend du jour de leur
+    décision, et du jour de l'appel. Une assemblée tenue le jour même du compromis ou de l'acte compte
+    comme tenue entre les deux. (Décidé par délégation du PO, à confirmer par un juriste)
 
-    | L'appel part | Ida avait procuration | Ida n'en avait pas |
+    | Décidés | Appelés avant le jour de l'acte | Appelés ce jour-là ou après |
     |---|---|---|
-    | Le 1er juillet, après l'acte | Ida doit 800,00 € | Nadia doit 800,00 € |
-    | Le 1er juin, avant l'acte | Nadia est appelée, puis les 800,00 € passent à Ida le jour de l'acte | Nadia doit 800,00 € |
+    | Avant le compromis | vendeur | acheteur |
+    | Par une assemblée entre compromis et acte, avec procuration de l'acheteur | vendeur, puis acheteur le jour de l'acte | acheteur |
+    | Par une assemblée entre compromis et acte, sans procuration | vendeur | vendeur |
+    | Par un acte conservatoire ou un jugement, entre compromis et acte | vendeur | acheteur |
+    | Après le jour de l'acte | sans objet | acheteur |
+    | Transfert sans compromis, au plus tard le jour du transfert | ancien titulaire | nouveau titulaire |
+    | Transfert sans compromis, après ce jour | sans objet | nouveau titulaire |
 
-    Si Nadia avait déjà payé, ces 800,00 € deviennent son avoir : avec ses 480,00 € de roulement, son
-    solde est de 1 280,00 €, et celui d'Ida de -1 280,00 €.
+  - Dans la 0.1.0, un appel demande un budget voté. Un acte conservatoire ou un jugement n'a donc pas
+    d'appel à lui : la clôture demande sa part à qui porterait un appel ce jour-là. (Décidé par
+    délégation du PO, à confirmer par un juriste et par un comptable)
+  - Un appel parti au nom de Nadia le jour de l'acte ou après, avant que Sofia confirme, passe à Ida à
+    la confirmation, s'il est à Ida selon ce tableau.
+  - Un cas de test par case. Sauf mention contraire, compromis le 10 avril 2027 et acte le 15 juin.
+    L'assemblée vote 5 000,00 €, soit 800,00 € pour A2. L'acte conservatoire et le jugement coûtent
+    500,00 € chacun, soit 80,00 €. Pour la donation, Nadia donne A2 à Ida le 15 juin, sans compromis.
+
+    | Cas | Décidé | Appelé | Résultat |
+    |---|---|---|---|
+    | 1 | assemblée du 12 mars | le 14 juin | Nadia doit 800,00 € |
+    | 2 | assemblée du 12 mars | le 15 juin, jour de l'acte | Ida doit 800,00 € |
+    | 3 | assemblée du 20 mai, avec procuration | le 1er juin | Nadia est appelée, puis les 800,00 € passent à Ida le 15 juin |
+    | 4 | assemblée du 20 mai, avec procuration | le 1er juillet | Ida doit 800,00 € |
+    | 5 | assemblée du 20 mai, sans procuration | le 1er juin | Nadia doit 800,00 € |
+    | 6 | assemblée du 20 mai, sans procuration | le 1er juillet | Nadia doit 800,00 € |
+    | 7 | acte conservatoire du 20 mai | à la clôture, le 15 mars 2028 | Ida doit 80,00 € |
+    | 8 | jugement du 20 mai | à la clôture, le 15 mars 2028 | Ida doit 80,00 € |
+    | 9 | acte conservatoire du 20 décembre 2027, compromis le 1er décembre, acte le 10 avril 2028 | à la clôture, le 15 mars 2028 | Nadia doit 80,00 € |
+    | 10 | assemblée du 16 juin | le 1er juillet | Ida doit 800,00 € |
+    | 11 | donation, assemblée du 20 mai | le 1er juin | Nadia doit 800,00 € |
+    | 12 | donation, assemblée du 15 juin | le 15 juin | Ida doit 800,00 € |
+    | 13 | donation, assemblée du 16 juin | le 1er juillet | Ida doit 800,00 € |
+
+    Dans le cas 3, si Nadia avait déjà payé, ces 800,00 € deviennent son avoir : avec ses 480,00 €
+    de roulement, son solde est de 1 280,00 €, et celui d'Ida de -1 280,00 €.
   - Vendeur et acheteur peuvent convenir d'autre chose. Le dossier le note, les comptes de l'ACP ne
     changent pas : ils le règlent entre eux. (Décidé par délégation du PO, à confirmer par un juriste)
   - Bruno constate l'acte avec sa pièce. Sofia lit cet acte, et lui seul, puis confirme le
@@ -1180,21 +1208,24 @@ lots.
     l'avis du notaire ; Nadia retrouve ensuite son remboursement de 480,00 € ; Ida voit les
     480,00 € appelés.
   - `@negative` : transfert sans date d'acte, ou sans l'acte ; vente sans date de compromis, ou
-    compromis daté d'après l'acte ; décès avec un compromis ; assemblée du 20 mai oubliée, le refus
+    compromis daté d'après l'acte ; décès avec un compromis ; donation sans
+    compromis, avec une assemblée « entre les deux » ; assemblée du 20 mai oubliée, le refus
     la nomme ; assemblée d'une autre ACP ; paiement après l'acte au nom d'une
     personne qui n'a jamais détenu ce lot.
-  - `@edge` : les quatre cases du tableau des 800,00 €, une par une ; assemblée le jour même du
-    compromis ou de l'acte, elle compte comme tenue entre les deux et le dossier la demande ; acte le
-    15 juin et jouissance le 1er juillet, 11 000,00 € de charges sur l'année : 181 jours sur 365,
-    872,77 € pour Nadia et 887,23 € pour Ida, le roulement restant dû au 15 juin ; facture sans
-    période datée du 30 juin, elle est à Nadia, datée du 1er juillet, à Ida ; vente le 15 février
-    2028, Nadia a 480,00 € puis 640,00 € après la clôture, Ida reste à -480,00 € ; travaux à
-    9 500,00 €, Nadia reçoit 80,00 €, à 10 500,00 €, Ida doit 80,00 € ; décès au lieu d'une vente,
-    aucun compromis demandé, un appel de travaux envoyé après le transfert est à l'héritier ; accord
-    contraire noté, aucun montant ne change ; lien demandé pour trente jours, accepté, puis trente et
-    un, refusé ; Nadia paie une dette après l'acte, son solde bouge, celui d'Ida non ; clôture après
-    la vente, Nadia a 164,38 € et Ida doit 4,38 € ; Ida avait déjà un lot, son départ reste celui de
-    ce lot à la reprise.
+  - `@edge` : les treize cas du tableau, chacun avec son résultat ; assemblée le jour même du
+    compromis ou de l'acte, elle compte comme tenue entre les deux et le dossier la demande ; appel
+    du 20 juin pour des travaux du 12 mars, acte confirmé le 25, les 800,00 € partis au nom de Nadia
+    passent à Ida ; acte le 15 juin et jouissance le 1er juillet, 11 000,00 € de charges sur l'année :
+    181 jours sur 365, 872,77 € pour Nadia et 887,23 € pour Ida, le roulement restant dû au 15 juin ;
+    facture sans période datée du 30 juin, elle est à Nadia, datée du 1er juillet, à Ida ; vente le
+    15 février 2028, Nadia a 480,00 € puis 640,00 € après la clôture, Ida reste à -480,00 € ;
+    travaux à 9 500,00 €, Nadia reçoit 80,00 €, à 10 500,00 €, Ida doit 80,00 € ; décès au lieu
+    d'une vente, aucun compromis demandé, travaux votés avant ce jour : appelés la veille, ils
+    restent à la succession, appelés le jour même, ils sont à l'héritier ; accord contraire noté,
+    aucun montant ne change ; lien demandé pour trente jours, accepté, puis trente et un, refusé ;
+    Nadia paie une dette après l'acte, son solde bouge, celui d'Ida non ; clôture après la vente,
+    Nadia a 164,38 € et Ida doit 4,38 € ; Ida avait déjà un lot, son départ reste celui de ce lot à
+    la reprise.
   - `@security` : le lien donne ce dossier seul, expire, se révoque, et chaque ouverture est
     inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre pièce, et plus rien
     une fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces, ni les comptes,
@@ -1471,6 +1502,15 @@ met à jour ni ne se supprime en SQL.
 - Des travaux votés entre le compromis et l'acte, sans procuration de l'acheteur, sont au vendeur.
   Une assemblée tenue le jour même du compromis ou de l'acte compte comme tenue entre les deux. Un
   appel déjà envoyé au vendeur passe à l'acheteur s'il avait procuration (FR-043, C13).
+- Un appel envoyé le jour même de l'acte est à l'acheteur (FR-043, C13).
+- Un acte conservatoire ou un jugement entre le compromis et l'acte : la procuration ne joue pas, seul
+  compte le jour de l'appel (FR-043, C13).
+- Un transfert sans compromis : une décision prise au plus tard ce jour-là suit la règle « avant le
+  compromis » (FR-043, C13).
+- Le roulement et le solde changent au jour de l'acte, les charges ordinaires au jour de la jouissance
+  (FR-043, C8).
+- L'appel d'un lot en indivision est au nom du mandataire, à défaut du premier titulaire inscrit. Les
+  paiements suivent la même règle (FR-013, 033 et 034, C5, C19).
 - Un accord contraire entre vendeur et acheteur ne change pas les comptes de l'ACP (FR-043, C13).
 - Le cinquième anniversaire de la réception provisoire : le premier exercice où la réserve est due
   est celui qui contient ce jour (FR-030, C2).

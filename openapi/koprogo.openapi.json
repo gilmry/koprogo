@@ -3325,7 +3325,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente",
-        "description": "Avec « vente » : confirme l'acte constaté par le syndic. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Les frais extraordinaires déjà appelés au vendeur, et décidés par une assemblée où l'acheteur avait procuration, passent à l'acheteur dans la même transaction (C13). Tous ces effets sont datés de l'acte.",
+        "description": "Avec « vente » : confirme l'acte constaté par le syndic. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Tous ces effets sont datés de l'acte.",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -13891,7 +13891,7 @@
             }
           }
         },
-        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). Vendre entre la fin d'un exercice et sa clôture est permis (C20)."
+        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis, s'il y en a un, et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). Vendre entre la fin d'un exercice et sa clôture est permis (C20)."
       }
     },
     "/api/v1/liens/{jeton}": {
@@ -18435,7 +18435,7 @@
             "description": "Des appels à annuler et à renvoyer pour ce qui reste dû, dans la même transaction. « budget » et la période sont les leurs. Refusé si l'appel est soldé, déjà renvoyé, ou si son compte sert encore : le nouveau compte doit être utilisable (C3)."
           }
         },
-        "description": "Le serveur choisit la personne appelée. Budget ordinaire : le titulaire du lot. Budget extraordinaire, après une vente : l'acheteur, sauf si le budget est voté par une assemblée tenue entre le compromis et l'acte sans procuration de l'acheteur. Il va alors au vendeur (C13, à confirmer par un juriste)."
+        "description": "Le serveur choisit la personne appelée. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit (C5). Budget ordinaire : le titulaire du lot. Budget extraordinaire, quand le lot change de mains (C13) : voté avant le compromis, ou sans compromis au plus tard le jour du transfert, l'appel est au vendeur s'il part avant le jour de l'acte, à l'acheteur s'il part ce jour-là ou après. Voté par une assemblée tenue du compromis à l'acte, ces deux jours compris : à l'acheteur s'il avait procuration, sinon au vendeur, quelle que soit la date de l'appel. Voté après le jour de l'acte : à l'acheteur. Un acte conservatoire ou un jugement n'a pas de budget, donc pas d'appel : la clôture demande sa part, selon la même règle (C19). À confirmer par un juriste."
       },
       "Appel": {
         "type": "object",
@@ -18519,7 +18519,7 @@
             "type": "string",
             "format": "date",
             "example": "2027-06-15",
-            "description": "Avec « passe » : le jour de l'acte."
+            "description": "Avec « passe » : le jour de l'acte, même si l'appel est parti ensuite, avant la confirmation."
           },
           "calcul": {
             "type": "string",
@@ -18987,7 +18987,7 @@
             "items": {
               "$ref": "#/components/schemas/SoldeLot"
             },
-            "description": "Exercice clos seulement : l'écart rendu (positif) ou réclamé (négatif) à chaque lot, entre ses appels hors réserve et sa part des charges validées, payées ou non. Frais extraordinaires terminés et écart d'avant la reprise compris. Déjà compris dans « soldes », et retiré du roulement. Pour un lot vendu dans l'exercice, une ligne pour l'ancien titulaire et une pour le nouveau (C8, C19). Un copropriétaire n'y voit que les siennes."
+            "description": "Exercice clos seulement : l'écart rendu (positif) ou réclamé (négatif) à chaque lot, entre ses appels hors réserve et sa part des charges validées, payées ou non. Frais extraordinaires terminés et écart d'avant la reprise compris. Déjà compris dans « soldes », et retiré du roulement. Pour un lot vendu avant cette clôture, une ligne pour chaque titulaire qui a un écart, l'ancien et le nouveau (C8, C19). Un copropriétaire n'y voit que les siennes."
           },
           "reprise": {
             "$ref": "#/components/schemas/Reprise"
@@ -19728,7 +19728,7 @@
             "type": "string",
             "format": "date",
             "example": "2027-04-10",
-            "description": "Le jour du compromis. Absent d'un décès (C13)."
+            "description": "Le jour du compromis. Absent d'un décès, et d'un autre transfert qui n'en a pas (C13)."
           },
           "acte_le": {
             "type": "string",
@@ -19752,7 +19752,7 @@
             "items": {
               "$ref": "#/components/schemas/AssembleeAvantActe"
             },
-            "description": "Les assemblées tenues entre le compromis et l'acte. Absent s'il n'y en a pas."
+            "description": "Les assemblées tenues entre le compromis et l'acte. Absent s'il n'y en a pas. Absent aussi sans compromis."
           },
           "accord_contraire": {
             "type": "boolean",
@@ -19765,7 +19765,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000056"
           }
         },
-        "description": "Le dossier d'une vente. L'administratrice ne le lit pas : elle ne voit que « VenteDuLot ». « jouissance_le », « compromis_le », « assemblees_avant_acte » et « accord_contraire » sont présents une fois l'acte constaté."
+        "description": "Le dossier d'une vente. L'administratrice ne le lit pas : elle ne voit que « VenteDuLot ». « jouissance_le », « compromis_le », « assemblees_avant_acte » et « accord_contraire » sont présents une fois l'acte constaté, s'ils existent."
       },
       "LienDemande": {
         "type": "object",
@@ -19875,7 +19875,7 @@
               "$ref": "#/components/schemas/AssembleeAvantActe"
             },
             "maxItems": 50,
-            "description": "Une ligne par assemblée tenue entre le compromis et l'acte. Une assemblée connue de KoproGo et oubliée est refusée, avec sa date. Absent s'il n'y en a pas."
+            "description": "Une ligne par assemblée tenue entre le compromis et l'acte. Une assemblée connue de KoproGo et oubliée est refusée, avec sa date. Absent s'il n'y en a pas. Refusé sans « compromis_le » : aucune assemblée n'est alors entre les deux (C13)."
           },
           "accord_contraire": {
             "type": "boolean",
@@ -19924,7 +19924,7 @@
             "format": "int64",
             "example": 0,
             "minimum": 0,
-            "description": "Les appels déjà envoyés au vendeur pour des frais extraordinaires décidés par une assemblée où l'acheteur avait procuration. Ils passent à l'acheteur le jour de l'acte, pour le même montant, en centimes (C13)."
+            "description": "Les appels de frais extraordinaires envoyés au vendeur et qui passent à l'acheteur le jour de l'acte, pour le même montant, en centimes (C13). Deux cas : décidés par une assemblée où l'acheteur avait procuration ; ou envoyés au vendeur le jour de l'acte ou après, avant la confirmation, alors qu'ils sont à l'acheteur. Un appel parti entre ce constat et la confirmation passe aussi."
           },
           "roulement_rembourse_centimes": {
             "type": "integer",
@@ -22073,7 +22073,7 @@
               "avant_reprise"
             ],
             "example": "ordinaire",
-            "description": "« ordinaire » : mes appels ordinaires hors réserve, moins ma part des charges ordinaires validées prises sur le roulement. « extraordinaire » : les mêmes, pour un budget extraordinaire ou une décision terminés. « avant_reprise » : ma part de l'écart qui existait déjà le jour de la reprise (C8)."
+            "description": "« ordinaire » : mes appels ordinaires hors réserve, moins ma part des charges ordinaires validées prises sur le roulement. « extraordinaire » : les mêmes, pour un budget extraordinaire ou une décision terminés, ou pour une charge fondée sur un acte conservatoire ou un jugement. « avant_reprise » : ma part de l'écart qui existait déjà le jour de la reprise (C8)."
           },
           "reference": {
             "type": "string",
