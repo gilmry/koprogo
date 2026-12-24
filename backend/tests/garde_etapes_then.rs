@@ -29,7 +29,8 @@ const MUETTES: usize = 96;
 
 /// Résultats qu'un test écrit en toutes lettres. **Ne doit que baisser.**
 /// Trois traduisent une absence que le produit a bien rendue (`Ok(None)`) ;
-/// les huit autres simulent un refus, dont cinq refus de rôle : TST-05.
+/// les huit autres simulent un refus : l'état daté incomplet relève de TST-05,
+/// les factures, rappels et paiements de REL-17 à REL-19.
 const FABRIQUES: usize = 11;
 
 struct Fonction {

@@ -261,6 +261,9 @@ impl PostgresGdprRepository {
 
         Ok(records
             .into_iter()
+            // Une fiche anonymisée ne porte plus aucune donnée de la personne :
+            // la rendre dans son export y mettrait « Anonymized User ».
+            .filter(|r| !r.is_anonymized)
             .map(|r| OwnerData {
                 id: r.id,
                 organization_id: r.organization_id,
