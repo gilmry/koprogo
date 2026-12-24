@@ -9,10 +9,14 @@ Pas de date promise. Une étape est finie quand sa preuve existe. Le détail est
 |---|---|
 | Règles de la loi relues à la source | fait, à relire par un juriste |
 | Brief et PRD de la 0.1.0 | validés le 24 décembre 2026 |
-| Architecture et décisions | signées le 24 décembre 2026 |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 24 décembre 2026 |
-| [Stories](docs/conception/stories/README.md) | 61 proposées, à valider |
+| Architecture et décisions | signées le 24 décembre 2026, complétées le même jour |
+| [Sécurité](docs/conception/securite.md) | menaces et 28 exigences écrites, rien à éprouver avant le code |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 24 décembre 2026, mise à jour ensuite ; cinq lectures à relire par le PO |
+| [Stories](docs/conception/stories/README.md) | 61 proposées, à reprendre |
+| [Validation croisée](docs/conception/validation.md) | FAIL le 24 décembre 2026, à rejouer après les stories |
+| [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne, avec des données fictives |
 
+Reste, dans l'ordre : reprendre les stories, rejouer la validation, puis l'accord du PO.
 Aucun code avant la fin de cette étape.
 
 ## 0.1.0 : les ACP de moins de vingt lots

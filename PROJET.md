@@ -11,7 +11,7 @@
 - **Substrat d'exécution** : conteneur (Docker)
 - **Kit d'origine** : aucun pour l'instant. `kit-actix` proposé (ADR 0064), lu à `dc4aa91`, à poser en phase B
 - **Démarré le** : 2026-12-24
-- **Dernière mise à jour** : 2026-12-24 (par : agent, rôle architecte)
+- **Dernière mise à jour** : 2026-12-24 (par : agent, rôle architecte, seconde passe)
 
 ## En-tête machine
 
@@ -40,9 +40,11 @@ kit-origine: —
 
 ## Position courante
 
-- **Phase / étape** : A, conception. Étape 4, epics et stories.
-- **Prochaine action attendue** : le PO tranche D1 à D14, l'agent corrige,
-  puis on revalide. Aucun code avant.
+- **Phase / étape** : A, conception. Étape 4, epics et stories, à reprendre après la
+  validation FAIL.
+- **Prochaine action attendue** : le Scrum Master aligne les stories (14 écarts vus par le gate),
+  puis le Validateur rejoue la validation croisée. Aucun code avant un PASS.
+- **Déjà repris** : modèle, PRD, contrat, matrice, architecture, ADR et sécurité.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -50,23 +52,27 @@ kit-origine: —
 | Livrable | État |
 |---|---|
 | [Registre des normes](docs/domaine/normes.md) | rédigé, à relire par un juriste |
-| [Modèle de domaine](docs/domaine/modele-de-domaine.md) | signé le 2026-12-24, à relire par un juriste |
+| [Modèle de domaine](docs/domaine/modele-de-domaine.md) | signé le 2026-12-24, complété après D1 à D14, à relire par un juriste et un comptable |
 | [Product brief](docs/conception/product-brief.md) | version 2 validée le 2026-12-24 |
-| [PRD de la 0.1.0](docs/conception/prd.md) | validé le 2026-12-24 |
+| [PRD de la 0.1.0](docs/conception/prd.md) | validé le 2026-12-24, complété après D1 à D14 |
 | [Contrat d'API](openapi/koprogo.openapi.json) | rédigé, 80 points d'API, suit le PRD |
 | [ADR 0062, ACP souveraine](docs/adr/0062-acp-souveraine-acces-par-qualite-ou-mandat.md) | signé le 2026-12-24 |
 | [ADR 0063, reprise de l'ancien KoproGo](docs/adr/0063-reprise-de-l-ancien-koprogo.md) | signé le 2026-12-24 |
-| [Architecture](docs/conception/architecture.md) | acceptée le 2026-12-24 |
-| [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24 |
+| [Architecture](docs/conception/architecture.md) | acceptée le 2026-12-24, mise à jour le même jour |
+| [Sécurité](docs/conception/securite.md) | proposée le 2026-12-24, 28 exigences |
+| [Parcours](docs/conception/parcours.json) | douze, joués par le gate `conception` |
+| [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24 |
-| [Epics et stories](docs/conception/stories/README.md) | 61 stories proposées, à valider |
-| [Validation croisée](docs/conception/validation.md) | FAIL le 2026-12-24, quatorze décisions attendues |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Cinq lectures à relire par le PO |
+| [Epics et stories](docs/conception/stories/README.md) | 61 stories proposées, à reprendre par le Scrum Master, puis à valider |
+| [Validation croisée](docs/conception/validation.md) | FAIL le 2026-12-24. Les quatorze décisions sont prises, à rejouer |
+| [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
+| [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne le 2026-12-24 (PR #1177) |
 
 ## Gates
 
 Phase A : `bash harness/ci.sh` joue `secrets` et `conception` (contrat, traçabilité,
-stories, matrice des rôles, liens). Les gates du code arrivent avec le kit, en phase B.
+stories, matrice des rôles, parcours, calculs des exemples, liens). Les gates du code arrivent avec le kit, en phase B.
 
 ## Cible de déploiement
 
@@ -76,8 +82,13 @@ stories, matrice des rôles, liens). Les gates du code arrivent avec le kit, en 
 
 ### 🔴 En attente
 
-- **Point** : quatorze décisions de la validation croisée (D1 à D14).
-  - **Question** : suivre les recommandations du [rapport](docs/conception/validation.md) ?
+- **Point** : cinq lectures ouvertes par délégation du PO.
+  - **Question** : les garder ?
+    La [liste](docs/conception/matrice-des-roles.md#cinq-lectures-à-relire-par-le-po) dit ce que
+    change un non.
+
+- **Point** : effacer une seule pièce. La clé par pièce le rend possible, aucun geste ne le fait.
+  - **Question** : à poser au PO après l'avis du juriste, avant la première donnée réelle.
 
 - **Point** : branches de l'ancien produit et publication du site.
   - **Question** : à montrer sur liste, accord séparé.
@@ -106,7 +117,28 @@ stories, matrice des rôles, liens). Les gates du code arrivent avec le kit, en 
 | Trois droits précisés | Lecture du comptable externe (T9), point et requête aux copropriétaires (G23), rapport de contrôle jamais du syndic (M22) | @gilmry | 2026-12-24 |
 | Choix difficiles à défaire | ADR 0066 (actes immuables), 0067 (preuve signée) et 0069 (identité, une clé par personne) signés | @gilmry | 2026-12-24 |
 | Matrice des rôles | Validée, avec deux corrections du contrat et quatre droits (M20, B3, C18, T9, S6) | @gilmry | 2026-12-24 |
+| D1 à D14 | Toutes les recommandations de la [validation](docs/conception/validation.md) sont suivies | @gilmry | 2026-12-24 |
+| Trois droits | L'administratrice confirme une délégation, et lit l'acte de vente à confirmer. Un copropriétaire dépose sa requête signée | @gilmry | 2026-12-24 |
 | Modèle de domaine, architecture, ADR 0062 à 0071 | Signés. La TVA et les points de droit restent à confirmer par un comptable et un juriste | @gilmry | 2026-12-24 |
+
+### 🟡 Tranchés par délégation du PO
+
+Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir sur chacun.
+
+| Point | Choix | À confirmer par |
+|---|---|---|
+| Argent reçu pour autre chose qu'une part | encaissé sans lot, avec le payeur et la nature | un comptable |
+| Paiement partiel | la dette la plus ancienne, le roulement avant la réserve | un comptable |
+| Origine de chaque mouvement | gardée et exportée | — |
+| Dette de reprise, avoir, vendeur après l'acte, appel renvoyé | voir l'[ADR 0070](docs/adr/0070-petite-comptabilite-derriere-un-port.md) | un comptable |
+| Nouveau compte de l'ACP | sert après sept jours, sauf le premier ; annonce immédiate | — |
+| Convoquer sans syndic | lire les noms, sans adresse | le PO |
+| Ancien copropriétaire | lire son seul décompte, arrêté à la vente | le PO |
+| Qui peut seulement encoder | lire les comptes | le PO |
+| Son propre vote après le PV | chacun relit le sien | le PO, le juriste |
+| Annonces à poster | vues aussi par le conseil | le PO |
+| Brouillon, décision antérieure, point du conseil, fin de lecture d'une pièce | A2, A8, G23, S1 du modèle | — |
+| Sécurité | quinze caractères, code récent, une clé par pièce ([ADR 0069](docs/adr/0069-identite-et-donnees-personnelles.md)) | — |
 
 ## Journal
 
@@ -119,3 +151,9 @@ stories, matrice des rôles, liens). Les gates du code arrivent avec le kit, en 
   lancée. Architecture et ADR 0064 à 0071 rédigés.
 - 2026-12-24 : modèle, architecture et ADR 0062 à 0071 signés. Étape 4 ouverte.
 - 2026-12-24 : epics et stories rédigées. Matrice des rôles ajoutée à la demande du PO.
+- 2026-12-24 : validation croisée FAIL. Le PO accepte D1 à D14 et trois droits, et délègue les
+  choix techniques.
+- 2026-12-24 : vitrine v1 en ligne. Économie circulaire et comptabilité complète modélisées pour
+  la suite.
+- 2026-12-24 : modèle, PRD, contrat, matrice, architecture, ADR et sécurité repris. Il reste les
+  stories, puis la revalidation.

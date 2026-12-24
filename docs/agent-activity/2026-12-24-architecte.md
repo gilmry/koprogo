@@ -53,3 +53,35 @@
 - Les parcours ne jouent ni l'état d'un mandat, ni les dates, ni les refus. La phrase et les nombres du quorum ne sont
   pas recalculés.
 - Aucun code produit, aucune mesure. `legacy` n'a pas été ouverte.
+
+## Seconde passe du même jour : sécurité et neuf choix
+
+- **Autorisé par** : délégation du PO sur les choix techniques. Base : `56530544`
+
+### Fait
+
+- Gate `exemples` : le solde de « ma part » connaît l'appel renvoyé et le vendeur après l'acte. Il le fallait : le contrat
+  les définit, et le premier exemple juste aurait été refusé. Sept tests neufs, dont cinq rouges avant la correction.
+- `parcours.json` : dix-neuf étapes de plus, toujours douze parcours.
+- Matrice, architecture, ADR 0065, 0068, 0069, 0070 et 0071 alignés. Une clé par pièce retenue.
+- `securite.md` : faits dépassés corrigés et datés. Menaces inchangées. SEC-011, 019 et 023 sont plus précises. SEC-017 dit
+  ce que le contrat borne (tout ce qui s'envoie, les pages) et ce que `mesure` surveille (les réponses).
+- `PROJET.md`, `ROADMAP.md`, `AGENTS.md` : validé par le PO d'un côté, tranché par délégation de l'autre.
+
+### Trouvé en route, pour le PM
+
+- `PUT /moi/coordonnees` ne prévoit pas le refus 403 `code_recent_requis`, alors que changer son courriel est un geste
+  sensible.
+- `POST /activation` exige un mot de passe et dit le poser. Pour confirmer un courriel, rien ne dit lequel envoyer.
+- « Ma part » ne montre pas le roulement appelé chez l'acheteur, ni ne définit son solde de départ. Le contrat ne dit pas si
+  la régularisation entre dans le solde, ni ce que devient l'écart du vendeur après la vente.
+- Rembourser un avoir n'est ni annoncé, ni un geste sensible : à voir avec l'architecte sécurité.
+
+### Prouvé, et pas prouvé
+
+- Un vote faussé a été planté à chacun des trois endroits du contrat, dans des copies jetables : vu les trois fois.
+- Aucun exemple du contrat ne montre encore un appel renvoyé ni un ancien titulaire : seuls les tests du gate le prouvent.
+  La part de réserve d'un appel renvoyé et le départ de l'acheteur ne sont pas recalculés.
+- Les parcours ne jouent pas les dates : ni les sept jours, ni les quinze minutes.
+- Le gate `stories` reste rouge pour quatorze écarts, qui reviennent au Scrum Master.
+- Ce que Sluis doit garantir est écrit, pas prouvé. Aucun code produit, aucune mesure.

@@ -14,7 +14,7 @@ Lisez d'abord [PROJET.md](PROJET.md) : il dit l'étape en cours et ce qui attend
 
 ## L'ordre
 
-Phase A : aucun code avant l'architecture et des stories validées. L'infrastructure est
+Phase A : aucun code avant des stories reprises, une validation croisée PASS et l'accord du PO. L'infrastructure est
 hors du dépôt, chez Sluis.
 
 **N'ouvrez pas la branche `legacy` pour la 0.1.0**
@@ -37,6 +37,8 @@ bash harness/ci.sh
   `@security`. N'affaiblissez jamais un test pour qu'il passe.
 - Ne dites « vert » que pour ce que vous avez lancé, avec le commit. Dites aussi ce que
   vous n'avez pas lancé.
+- Distinguez ce que le PO a validé de ce qui est « décidé par délégation du PO ». Un droit
+  nouveau revient au PO.
 - Une personne décide des issues, des fusions, des suppressions, des publications et de
   tout ce qui touche à la production ([règles critiques](.claude/rules/CRITICAL.md)).
 - Une faille se signale au PO en privé. Le dépôt est public.
