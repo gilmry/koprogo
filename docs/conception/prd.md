@@ -149,11 +149,20 @@ quarts et au plafonnement des voix.
   - Étant donné Bruno, copropriétaire et syndic, quand il convoque, alors l'acte porte
     son titre de syndic.
   - Étant donné une administratrice ou un syndic, alors le second facteur est exigé.
+  - Quand Bruno prépare son second facteur, alors il voit le secret une seule fois. Il
+    l'active avec un code, puis reçoit ses codes de secours, une seule fois.
+  - Bruno a oublié son mot de passe, ou son lien a expiré : il donne son courriel et
+    reçoit un nouveau lien à usage unique. Ses sessions sont fermées et le second facteur
+    reste exigé.
 - **Tests** :
-  - `@happy` : connexion, puis choix d'un titre parmi deux.
+  - `@happy` : connexion, puis choix d'un titre parmi deux ; second facteur préparé, puis
+    activé ; mot de passe oublié, puis changé.
   - `@negative` : mauvais mot de passe, mauvais code.
-  - `@edge` : aucun titre en cours, la personne ne voit que ses propres données.
-  - `@security` : essais répétés ralentis, session révoquée inutilisable.
+  - `@edge` : aucun titre en cours, la personne ne voit que ses propres données ; un code
+    de secours sert une fois ; un nouveau lien annule le précédent.
+  - `@security` : essais répétés ralentis, session révoquée inutilisable ; même réponse et
+    même durée pour un courriel inconnu, envois limités ; après un nouveau mot de passe,
+    agir comme syndic ou remplacer le second facteur sans l'avoir passé est refusé.
 
 #### FR-004 : Inscrire et clore un titre
 - **En tant qu'**administratrice, **je veux** inscrire un titre sur pièce, **afin que**

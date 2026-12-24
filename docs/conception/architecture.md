@@ -233,6 +233,7 @@ exigence est citée par au moins un test `@security`.
 | **SEC-015** | Trouver un nom dans un journal ou une erreur (I) | identifiants seulement, contrôle automatique | FR-041, FR-045 |
 | **SEC-016** | Faire agir une personne connectée à son insu (T) | cookie `SameSite=Strict`, origine vérifiée | FR-003 |
 | **SEC-017** | Épuiser le serveur (D) | tailles et pages bornées, délais, débit limité | contrat, `mesure` |
+| **SEC-018** | Contourner le second facteur par une boîte de courriel volée (S, E) | un nouveau lien ne le lève pas, le remplacer exige de l'avoir passé | FR-003 |
 
 **Risques acceptés, à dire aux ACP** : celui qui administre le serveur peut lire ce qu'il affiche (S5).
 Une fausse pièce bien imitée peut tromper l'administratrice.
@@ -290,7 +291,6 @@ Un gate refuse les mots écartés par le modèle : organisation, client, unité,
 
 | Point | Qui | Avant |
 |---|---|---|
-| Les deux trous du contrat : second facteur, mot de passe oublié | PO | les stories |
 | Les points déduits de la table des capacités | PO | les stories |
 | Format de preuve, schéma et registre des clés chez Kongruenz | PO | la première donnée réelle |
 | TVA comprise dans la charge | un comptable | l'incrément 3 |

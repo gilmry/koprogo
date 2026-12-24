@@ -15,7 +15,7 @@
 - Le magasin de preuve de Kongruenz ouvre sa propre transaction et ne voit pas la suppression des
   dernières entrées. L'ADR 0067 répond aux deux.
 - Le contrat d'API ne donne jamais le secret du second facteur, et ne prévoit pas le mot de passe
-  oublié. Il n'est pas modifié : l'ADR 0068 propose la correction.
+  oublié. Corrigé avec l'accord du PO (ADR 0068), toujours en 80 points d'API.
 - Le modèle ne disait pas qui note une séance sans syndic. Le PO a tranché : la personne qui a
   convoqué. Règle M21 ajoutée au modèle, au PRD (FR-008) et à l'ADR 0065.
 

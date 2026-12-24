@@ -28,16 +28,23 @@ existe : 80 points d'API, le plafond fixé par le brief.
 4. **Aucun identifiant d'ACP, aucune majorité, aucune part dans un corps** de demande. Ils viennent
    du chemin, du titre ou du calcul.
 
-### Deux trous trouvés, à corriger dans le contrat
+### Deux trous corrigés
 
-Ils tiennent dans les 80 points. Le contrat n'est pas modifié avant accord.
+Accord de @gilmry le 2026-12-24. Le contrat garde ses 80 points d'API.
 
-| Manque | Correction proposée |
+| Manque | Correction |
 |---|---|
-| `POST /moi/second-facteur` demande un code, mais rien ne donne le secret à enregistrer dans l'application, ni les codes de secours | Sans code, la réponse donne le secret, une seule fois. Avec le code, elle active et donne les codes de secours, une seule fois |
-| Aucun chemin pour un mot de passe oublié ou un lien d'activation expiré | `POST /activation` avec un courriel seul envoie un nouveau lien. La réponse est la même, que le courriel soit connu ou non |
+| Rien ne donnait le secret du second facteur, ni les codes de secours | `POST /moi/second-facteur` sans code donne le secret, une seule fois. Avec le code, il active et donne huit codes de secours, une seule fois |
+| Aucun chemin pour un mot de passe oublié ou un lien expiré | `POST /activation` avec un courriel seul envoie un nouveau lien. La réponse est la même, que le courriel soit inscrit ou non |
 
-Le nouveau mot de passe ne lève pas le second facteur.
+Deux protections vont avec :
+
+- un nouveau mot de passe ferme les sessions ouvertes et ne lève pas le second facteur ;
+- un second facteur actif ne se remplace que depuis une session qui l'a passé. Sinon, une
+  boîte de courriel volée suffirait à en poser un autre.
+
+**Limite** : tant qu'une personne n'a pas activé son second facteur, sa boîte de courriel est sa seule
+protection. Un syndic l'active donc avant son premier acte.
 
 ## Alternatives écartées
 
