@@ -1362,7 +1362,7 @@
             }
           }
         },
-        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Le PV et le document de délégation sont les seules pièces qu'elle lit pour cela. Le titre d'un copropriétaire naît de l'inscription de son lot."
+        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot."
       },
       "get": {
         "operationId": "get_acps_acp_titres",
@@ -9949,7 +9949,7 @@
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ],
-        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé, document de délégation ou acte de vente (S1)."
+        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1)."
       }
     },
     "/api/v1/acps/{acp}/preuve": {
@@ -11867,7 +11867,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000025",
-            "description": "La pièce qui fonde le titre. L'administratrice lit celle d'un titre à confirmer, et elle seule (S1)."
+            "description": "La pièce qui fonde le titre. Si c'est un PV à confirmer, l'administratrice le lit, et lui seul (S1)."
           },
           "a_inscrire": {
             "type": "array",
