@@ -189,7 +189,11 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   dans sa fiche, qu'on peut corriger ou effacer. (Proposé) Une personne sans accès, comme
   un fournisseur, un mandataire d'un jour ou une partie adverse, est citée par son nom, par
   la personne qui encode. (PO) Un copropriétaire est toujours cité par son identifiant,
-  sinon G11 et l'accès aux litiges ne jouent pas. (Décidé par délégation du PO)
+  sinon G11 et l'accès aux litiges ne jouent pas. (Décidé par délégation du PO) Chacun corrige
+  ses coordonnées. Changer son courriel est un geste sensible : il demande de s'être connecté
+  depuis moins de quinze minutes, avec le code, ou avec le mot de passe pour qui n'a pas de second
+  facteur. Le nouveau courriel sert une fois confirmé, et l'ancien est prévenu. (Décidé par
+  délégation du PO)
 
 - **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
   authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
@@ -362,7 +366,12 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   vendeur qui n'a plus de lot lit encore son seul décompte, arrêté au jour de l'acte. Le reste
   de l'ACP lui est fermé. (Décidé par délégation du PO) Ses charges s'arrêtent à la vente, mais
   ses propres paiements et remboursements s'y ajoutent encore. Son solde reste le sien, à part de
-  celui du nouveau titulaire. (Décidé par délégation du PO, à confirmer par un comptable)
+  celui du nouveau titulaire. (Décidé par délégation du PO, à confirmer par un comptable) Le solde
+  de l'acheteur pour ce lot part de zéro au jour de l'acte. La part du roulement qu'on lui appelle
+  s'en déduit aussitôt : c'est sa dette la plus ancienne pour ce lot. À la clôture, vendeur et
+  acheteur ont chacun leur écart (C19) : ses propres appels hors réserve, moins sa propre part des
+  charges, partagées au jour de la jouissance. Celui du vendeur entre dans son solde, même après la
+  vente. (Décidé par délégation du PO, à confirmer par un comptable)
 - **C9.** Sous vingt lots, la comptabilité simplifiée suffit. À partir de vingt, le
   plan comptable normalisé est obligatoire. (Loi, 3.89 § 5, 15°)
 - **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
@@ -400,15 +409,18 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
 - **C19.** À tout moment : trésorerie + ce qu'on doit à l'ACP = roulement + réserve + ce que
   l'ACP doit. (PO, à confirmer par un comptable) Le solde d'un lot est son solde de départ,
   plus ce qu'il a payé, moins ce qu'on lui a appelé. À la clôture, l'écart entre les appels
-  hors réserve et sa part des charges lui est rendu ou réclamé. Un paiement éteint d'abord la
-  dette la plus ancienne du lot et, dans un même appel, le roulement avant la réserve. Un solde
-  de départ dû est la plus ancienne, et compte comme du roulement. Un avoir s'impute de même
-  sur l'appel suivant. L'argent reçu sans lot ne touche aucun solde : il augmente le fonds dont
-  le compte le reçoit, ou éteint une autre créance de la reprise. La reprise garde une ligne
-  par créancier, avec sa pièce. Payer cette dette l'éteint, sans créer de charge ni toucher un
+  hors réserve et sa part des charges payées par le roulement lui est rendu ou réclamé. Cet écart
+  entre dans son solde le jour de la clôture, pas avant, et le roulement bouge d'autant : l'égalité
+  tient. Lors d'une vente, la part de roulement rendue ou appelée y entre aussi (C8). Un paiement
+  éteint d'abord la dette la plus ancienne du lot et, dans un même appel, le roulement avant la
+  réserve. Un solde de départ dû est la plus ancienne, et compte comme du roulement. Un avoir
+  s'impute de même sur l'appel suivant. L'argent reçu sans lot ne touche aucun solde : il augmente
+  le fonds dont le compte le reçoit, ou éteint une autre créance de la reprise. La reprise
+  garde une ligne par créancier, avec sa pièce. Payer cette dette l'éteint, sans créer de charge ni toucher un
   fonds : le paiement la cite à la place d'une charge. Le syndic peut rembourser l'avoir d'un
   lot, sur pièce, avec le pouvoir de payer, sur le compte de la personne, et jamais plus que cet
-  avoir. (Décidé par délégation du PO, à confirmer par un comptable)
+  avoir. C'est un geste sensible, comme en A5, et le conseil le voit dans les comptes. (Décidé par
+  délégation du PO, à confirmer par un comptable)
 - **C20.** Un exercice dure douze mois. Le ROI fixe son début, sinon c'est le 1er janvier.
   Le suivant s'ouvre seul quand le précédent finit, sauf si l'ACP a atteint vingt lots
   (C17). Seule la clôture demande un acte. (Décidé par délégation du PO, à confirmer par un

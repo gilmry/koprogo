@@ -178,12 +178,15 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     aussi de tout titre qui valide, paie ou appelle, comme Karim ou un délégué.
   - Un mot de passe compte quinze caractères au moins. Un geste sensible, comme changer le
     compte de l'ACP, demande un code de moins de quinze minutes, ou le mot de passe pour qui
-    n'a pas de second facteur.
+    n'a pas de second facteur. Sinon le refus le dit : on se reconnecte, puis on recommence.
   - Quand Bruno prépare son second facteur, alors il voit le secret une seule fois. Il
     l'active avec un code, puis reçoit ses codes de secours, une seule fois.
   - Bruno a oublié son mot de passe, ou son lien a expiré : il donne son courriel et
     reçoit un nouveau lien à usage unique. Ses sessions sont fermées et le second facteur
     reste exigé.
+  - Un lien ne sert qu'à son usage : premier accès, mot de passe oublié, ou courriel à confirmer.
+    Les deux premiers posent un mot de passe. Le troisième n'en demande pas, n'en pose pas et
+    n'ouvre pas de session. (Décidé par délégation du PO)
   - Une connexion refusée donne toujours le même message : vérifier le courriel, le mot de passe
     et, si on en a un, le code. Il ne dit pas lequel est faux.
 - **Tests** :
@@ -195,7 +198,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@security` : essais répétés ralentis, session révoquée inutilisable ; même réponse et
     même durée pour un courriel inconnu, un mot de passe faux ou un code absent ; envois
     limités ; après un nouveau mot de passe, agir comme syndic ou remplacer le second facteur
-    sans l'avoir passé est refusé ; Karim, qui paie, est refusé sans second facteur.
+    sans l'avoir passé est refusé ; Karim, qui paie, est refusé sans second facteur ; un lien
+    de confirmation d'un courriel ne pose aucun mot de passe.
 
 #### FR-004 : Inscrire et clore un titre
 - **En tant qu'**administratrice, **je veux** inscrire un titre sur pièce, **afin que**
@@ -801,6 +805,9 @@ lots.
     | Avant | 15 378,99 | 2 671,00 | 5 899,99 | 12 150,00 | 18 049,99 |
     | Paul paie 600,00 | 15 978,99 | 2 071,00 | 5 899,99 | 12 150,00 | 18 049,99 |
     | Bruno rembourse 96,00 | 15 882,99 | 2 167,00 | 5 899,99 | 12 150,00 | 18 049,99 |
+  - Rembourser un avoir est un geste sensible : Bruno donne un code de moins de quinze minutes.
+    Le conseil voit ce remboursement dans les comptes, avec le lot et la pièce, sans le compte de
+    Paul. (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : paiement exact, avec la communication de l'appel ; paiement partiel de Nadia ;
     indemnité d'assurance sans lot ; loyer payé par Lin ; avoir de Paul remboursé.
@@ -813,7 +820,8 @@ lots.
     le remboursement est refusé.
   - `@security` : le solde d'un autre reste caché, sauf aux titres qui tiennent ou
     contrôlent les comptes ; Anne, qui encode, ne rembourse pas ; sans syndic, aucun
-    remboursement ; l'IBAN de Paul ne sort ni à l'écran d'un autre, ni dans l'export.
+    remboursement ; avec un code de plus de quinze minutes, non plus ; l'IBAN de Paul ne sort ni
+    à l'écran d'un autre, ni dans l'export.
 
 #### FR-035 : Rendre les comptes
 - **En tant que** commissaire aux comptes, **je veux** un état simplifié complet,
@@ -827,13 +835,25 @@ lots.
     garde son origine : lot, charge, appel, nature, fondement. (Décidé par délégation du PO)
   - Trésorerie et sommes dues à l'ACP égalent les deux fonds et les dettes, à toute date.
   - Le commissaire dépose son rapport, l'assemblée approuve, l'exercice se ferme. Chacun se
-    voit rendre ou réclamer l'écart entre ses appels et ses charges.
+    voit rendre ou réclamer l'écart entre ses appels hors réserve et ses charges. Cet écart entre
+    dans son solde le jour de la clôture, pas avant. (Décidé par délégation du PO, à confirmer par
+    un comptable)
+  - Exemple à part, avec l'année entière : 12 000,00 € appelés hors réserve et 600,00 € pour la
+    réserve, 11 000,00 € de charges, tout est payé. La clôture rend 1 000,00 € aux lots, et le
+    roulement revient à ses 3 000,00 €.
+
+    | En €, exercice 2027 entier | Trésorerie | Dû par les lots, avoirs déduits | Roulement | Réserve | Égalité |
+    |---|---|---|---|---|---|
+    | Avant la clôture | 16 600,00 | 0,00 | 4 000,00 | 12 600,00 | 16 600,00 |
+    | Après la clôture | 16 600,00 | -1 000,00 | 3 000,00 | 12 600,00 | 15 600,00 |
+    | Bruno rembourse à Nadia ses 164,38 (FR-043) | 16 435,62 | -835,62 | 3 000,00 | 12 600,00 | 15 600,00 |
   - Les rapports déposés se lisent avec les comptes de l'exercice : qui, quand, quel avis.
 - **Tests** :
-  - `@happy` : exercice complet approuvé ; export dont chaque ligne dit son origine.
+  - `@happy` : exercice complet approuvé, 1 000,00 € rendus aux lots ; export dont chaque ligne
+    dit son origine.
   - `@negative` : clôture avec une charge encore en brouillon : le refus dit de la valider ou de
     l'annuler.
-  - `@edge` : facture arrivée après la clôture, portée sur l'exercice ouvert ; l'ACP
+  - `@edge` : écart nul ; écart réclamé ; facture arrivée après la clôture, portée sur l'exercice ouvert ; l'ACP
     atteint vingt lots en cours d'exercice, il se termine en régime simplifié.
   - `@security` : le conseil et le commissaire lisent toutes les pièces et n'écrivent que
     leur rapport ; le syndic n'en dépose pas.
@@ -875,8 +895,8 @@ lots.
     l'original. (3.96)
 - **Tests** :
   - `@happy` : dépôt et lecture d'un devis.
-  - `@negative` : type de fichier refusé, plus de 20 Mo.
-  - `@edge` : même fichier déposé deux fois.
+  - `@negative` : type de fichier refusé ; 20 000 001 octets, refusé.
+  - `@edge` : même fichier déposé deux fois ; 20 Mo juste, soit 20 000 000 octets, accepté.
   - `@security` : fichier déguisé refusé ; lien direct vers une pièce privée refusé ;
     Karim, comptable externe, ouvre une facture et lit les soldes, mais pas un litige.
 
@@ -930,18 +950,40 @@ lots.
     délégation du PO)
   - Ses charges s'arrêtent là. Ce que Nadia paie ou reçoit ensuite s'y ajoute, comme ses
     480,00 € de roulement. (Décidé par délégation du PO, à confirmer par un comptable)
+  - Ida achète A2. Son solde part de zéro au jour de l'acte. « Ma part » lui montre les 480,00 €
+    appelés à l'entrée, le compte où les payer et ce qu'il en reste dû. C'est sa dette la plus
+    ancienne. (Décidé par délégation du PO, à confirmer par un comptable)
+  - À la clôture, Nadia et Ida ont chacune leur écart. Suite de l'exemple de FR-035 : 11 000,00 € de
+    charges sur l'année, soit 1 760,00 € pour A2. Nadia en porte 165 jours sur 365, soit 795,62 €,
+    et Ida 964,38 €. Chacune a été appelée de deux trimestres : 960,00 € hors réserve. (Décidé par
+    délégation du PO, à confirmer par un comptable)
+
+    | En € | Départ | Appelé | Payé, moins remboursé | Roulement rendu ou appelé | Écart de clôture | Solde |
+    |---|---|---|---|---|---|---|
+    | Nadia, au jour de l'acte | -25,00 | 1 008,00 | 1 033,00 | 480,00 | 0,00 | 480,00 |
+    | Nadia, remboursée de 480,00 | -25,00 | 1 008,00 | 553,00 | 480,00 | 0,00 | 0,00 |
+    | Nadia, après la clôture | -25,00 | 1 008,00 | 553,00 | 480,00 | 164,38 | 164,38 |
+    | Ida, au jour de l'acte | 0,00 | 0,00 | 0,00 | -480,00 | 0,00 | -480,00 |
+    | Ida, fin décembre | 0,00 | 1 008,00 | 1 488,00 | -480,00 | 0,00 | 0,00 |
+    | Ida, après la clôture | 0,00 | 1 008,00 | 1 488,00 | -480,00 | -4,38 | -4,38 |
+
+    Solde : départ, moins appelé, plus payé, plus roulement, plus écart. Les deux écarts font les
+    160,00 € du lot, soit 1 920,00 € appelés moins 1 760,00 € de charges.
 - **Tests** :
   - `@happy` : vente du lot A2 par Nadia, de la demande du notaire à la confirmation, sur
-    l'avis du notaire ; Nadia retrouve ensuite son remboursement de 480,00 €.
+    l'avis du notaire ; Nadia retrouve ensuite son remboursement de 480,00 € ; Ida voit les
+    480,00 € appelés.
   - `@negative` : transfert sans date d'acte, ou sans l'acte ; paiement après l'acte au nom d'une
     personne qui n'a jamais détenu ce lot.
   - `@edge` : appel voté entre le compromis et l'acte, avec puis sans procuration de
     l'acheteur ; décès au lieu d'une vente ; lien demandé pour trente jours, puis trente et un,
-    refusé ; Nadia paie une dette après l'acte, son solde baisse, celui d'Ida ne bouge pas.
+    refusé ; Nadia paie une dette après l'acte, son solde bouge, celui d'Ida non ; clôture après
+    la vente, chacune a son écart ; Ida avait déjà un lot, son départ ne change pas.
   - `@security` : le lien donne ce dossier seul, expire, se révoque, et chaque ouverture est
     inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre pièce, et plus rien
     une fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces, ni les comptes,
-    ni ce que doit ou paie l'acheteur, et Ida ne lit pas les paiements de Nadia.
+    ni ce que doit ou paie l'acheteur, et Ida ne lit ni les paiements, ni l'écart de Nadia ; le
+    jeton du lien ne se retrouve dans aucun journal.
 
 #### FR-044 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,
@@ -962,16 +1004,19 @@ lots.
 - **Règles** : A5. **Loi** : RGPD, à relire à la source. **Brief** : capacité 3.
 - **Critères** :
   - Corriger mon adresse ne change aucun acte.
-  - Un nouveau courriel sert une fois confirmé par le lien qu'il a reçu. L'ancien est prévenu.
+  - Un nouveau courriel sert une fois confirmé par le lien qu'il a reçu, sans mot de passe à
+    poser. L'ancien est prévenu.
+  - Changer de courriel est un geste sensible : il faut s'être connecté depuis moins de quinze
+    minutes. Corriger une adresse ou un téléphone ne le demande pas. (Décidé par délégation du PO)
   - Nadia voit qui a demandé la liste où elle figure, par son nom, et quand.
   - Un effacement est refusé tant qu'un titre est en cours. Ensuite, la fiche est
     effacée et les actes gardent l'identifiant.
 - **Tests** :
-  - `@happy` : lecture, correction.
+  - `@happy` : lecture, correction ; nouveau courriel confirmé.
   - `@negative` : effacement par un copropriétaire en titre.
   - `@edge` : nom présent dans un PV, réponse suspendue à l'avis du juriste.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non
-    confirmé ne remplace pas l'ancien.
+    confirmé ne remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé.
 
 #### FR-046 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu de ce qui change qui peut
@@ -1041,7 +1086,7 @@ lots.
   /ma-part               mon décompte expliqué
   /dossier               pièces, passation, ventes
 /administration          ACP, personnes, titres, dépannage
-/lien/:jeton             dossier de vente pour le notaire
+/lien#jeton              dossier de vente pour le notaire
 ```
 
 L'ACP et le titre en cours restent visibles en haut de chaque page. Un refus dit la
@@ -1164,6 +1209,8 @@ met à jour ni ne se supprime en SQL.
 - L'argent reçu sans lot reste dans le fonds à la clôture, il n'est pas rendu aux lots (C19).
 - La dette de reprise payée sans charge, l'avoir remboursé, le solde du vendeur tenu à part et
   l'appel renvoyé pour son reste (C3, C8, C16, C19).
+- L'écart de clôture entre dans le solde à la clôture. Vendeur et acheteur ont chacun le leur, et
+  l'acheteur part de zéro, moins le roulement appelé (C8, C19).
 - L'avoir d'un lot se rembourse-t-il quand la même personne doit pour un autre lot ? (C19)
 - La base du roulement remboursé à la vente : celui du début de l'exercice (C8).
 - L'exercice : douze mois, début fixé par le ROI, ouverture sans acte (C20).
