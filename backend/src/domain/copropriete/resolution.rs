@@ -708,6 +708,47 @@ mod tests {
         assert_eq!(result, ResolutionStatus::Adopted);
     }
 
+    // ===== Bornes exactes des majorités (#1173, A11) =====
+
+    /// Le résultat d'un vote sans abstention, sur un acte de base de 1000.
+    fn depouiller(majorite: MajorityType, pour: Decimal, contre: Decimal) -> ResolutionStatus {
+        let mut resolution = Resolution::new(
+            Uuid::new_v4(),
+            "Borne".to_string(),
+            "Borne exacte".to_string(),
+            ResolutionType::Extraordinary,
+            majorite,
+            Some(0),
+        )
+        .unwrap();
+        resolution.record_vote_pour(pour);
+        resolution.record_vote_contre(contre);
+        resolution.calculate_result(dec!(1000))
+    }
+
+    /// « La majorité absolue » : la moitié pile ne suffit pas.
+    #[test]
+    fn edge_majorite_absolue_a_egalite_est_rejetee() {
+        let vote = |pour, contre| depouiller(MajorityType::Absolute, pour, contre);
+        assert_eq!(vote(dec!(500), dec!(500)), ResolutionStatus::Rejected);
+        assert_eq!(vote(dec!(500.01), dec!(499.99)), ResolutionStatus::Adopted);
+    }
+
+    /// « Les deux tiers » et « les quatre cinquièmes » : la borne est comprise.
+    #[test]
+    fn edge_deux_tiers_exacts_suffisent() {
+        let vote = |pour, contre| depouiller(MajorityType::TwoThirds, pour, contre);
+        assert_eq!(vote(dec!(600), dec!(300)), ResolutionStatus::Adopted);
+        assert_eq!(vote(dec!(599.99), dec!(300.01)), ResolutionStatus::Rejected);
+    }
+
+    #[test]
+    fn edge_quatre_cinquiemes_exacts_suffisent() {
+        let vote = |pour, contre| depouiller(MajorityType::FourFifths, pour, contre);
+        assert_eq!(vote(dec!(800), dec!(200)), ResolutionStatus::Adopted);
+        assert_eq!(vote(dec!(799.99), dec!(200.01)), ResolutionStatus::Rejected);
+    }
+
     // ===== Unanimity (Art. 3.88 §1, 3°) — requires ALL tantièmes =====
 
     #[test]

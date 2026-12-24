@@ -446,6 +446,16 @@ mod tests {
         assert_eq!(p.scale(), 2, "la pénalité doit être arrondie au centime");
     }
 
+    /// @edge : le demi-centime exact monte. 1 € sur un an doit 0,045 €, donc
+    /// 0,05 € ; l'arrondi au pair dirait 0,04, et diviser par 365 avant de
+    /// multiplier aussi (0,04499…).
+    #[test]
+    fn edge_le_demi_centime_exact_est_arrondi_vers_le_haut() {
+        for (montant, attendu) in [(dec!(1), dec!(0.05)), (dec!(5), dec!(0.23))] {
+            assert_eq!(PaymentReminder::calculate_penalty(montant, 365), attendu);
+        }
+    }
+
     /// @security — un montant dû doit valoir au moins un centime. Cet invariant
     /// était porté par `#[validate(range(min = 0.01))]` sur le DTO ; `validator`
     /// ne sachant pas borner un `Decimal`, il vit désormais dans le domaine —
