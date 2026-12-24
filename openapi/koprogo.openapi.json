@@ -44,14 +44,28 @@
         "tags": [
           "Titres et accès"
         ],
-        "summary": "Activer son compte, ou demander un nouveau lien",
+        "summary": "Activer son compte, confirmer un courriel, ou demander un nouveau lien",
         "x-exigences": [
           "FR-002",
-          "FR-003"
+          "FR-003",
+          "FR-045"
         ],
         "responses": {
+          "200": {
+            "description": "Courriel confirmé. Aucune session ouverte.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourrielConfirme"
+                },
+                "example": {
+                  "courriel": "nadia@exemple.invalid"
+                }
+              }
+            }
+          },
           "201": {
-            "description": "Réussi",
+            "description": "Mot de passe posé, session ouverte.",
             "content": {
               "application/json": {
                 "schema": {
@@ -121,18 +135,22 @@
                     "$ref": "#/components/schemas/Activation"
                   },
                   {
+                    "$ref": "#/components/schemas/CourrielAConfirmer"
+                  },
+                  {
                     "$ref": "#/components/schemas/NouveauLien"
                   }
                 ]
               },
               "example": {
                 "jeton": "jeton-a-usage-unique",
+                "usage": "premier_acces",
                 "mot_de_passe": "exemple-fictif-long"
               }
             }
           }
         },
-        "description": "Avec un jeton : le mot de passe est posé, les sessions ouvertes et les autres liens de la personne sont révoqués. Avec un courriel seul : un nouveau lien à usage unique est envoyé si la personne est inscrite. La réponse et sa durée sont les mêmes si elle ne l'est pas. Un nouveau mot de passe ne lève jamais le second facteur."
+        "description": "Trois envois, trois effets. « jeton » et « mot_de_passe » : premier accès ou mot de passe oublié. Le mot de passe est posé, les sessions ouvertes et les autres liens de la personne sont révoqués. Un nouveau mot de passe ne lève jamais le second facteur. « jeton » et « courriel_a_confirmer » : le nouveau courriel remplace l'ancien. Aucun mot de passe n'est demandé ni posé, et aucune session n'est ouverte. « courriel » seul : un nouveau lien à usage unique est envoyé si la personne est inscrite. La réponse et sa durée sont les mêmes si elle ne l'est pas. Un jeton ne sert qu'à son usage, une seule fois."
       }
     },
     "/api/v1/session": {
@@ -575,7 +593,7 @@
           "Titres et accès"
         ],
         "summary": "Corriger mes coordonnées",
-        "description": "Un nouveau courriel sert une fois confirmé par le lien qu'il a reçu, avec « /activation ». L'ancien est prévenu, et reste en usage d'ici là.",
+        "description": "Un nouveau courriel est un geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Corriger l'adresse ou le téléphone ne le demande pas. Le nouveau courriel sert une fois confirmé par le lien qu'il a reçu, avec « /activation » et l'usage « courriel_a_confirmer ». L'ancien est prévenu, et reste en usage d'ici là : la réponse montre le courriel en usage (A5).",
         "x-exigences": [
           "FR-045"
         ],
@@ -606,6 +624,22 @@
                   "code": "non_connecte",
                   "message": "Connectez-vous pour continuer.",
                   "action": "Se connecter."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Changer de courriel demande de s'être connecté depuis moins de quinze minutes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refus"
+                },
+                "example": {
+                  "code": "code_recent_requis",
+                  "message": "Changer de courriel demande de confirmer que c'est bien vous.",
+                  "action": "Reconnectez-vous avec votre code, ou votre mot de passe si vous n'avez pas de second facteur, puis recommencez.",
+                  "regle": "A5"
                 }
               }
             }
@@ -8960,7 +8994,7 @@
           "Comptes"
         ],
         "summary": "Constater un paiement reçu, un avoir remboursé, ou un virement entre les deux comptes",
-        "description": "Avec « lot » : le paiement de sa part par un copropriétaire. Avec « lot » et « sens » à « rembourse » : son avoir lui est rendu, et le mouvement est négatif. Avec « payeur » et « nature » : l'argent reçu pour autre chose, qui ne change le solde d'aucun lot. Avec « virement_interne » : ni l'un, ni l'autre.",
+        "description": "Avec « lot » : le paiement de sa part par un copropriétaire. Avec « lot » et « sens » à « rembourse » : son avoir lui est rendu, et le mouvement est négatif. Avec « payeur » et « nature » : l'argent reçu pour autre chose, qui ne change le solde d'aucun lot. Avec « virement_interne » : ni l'un, ni l'autre. Rembourser un avoir est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (C19).",
         "x-exigences": [
           "FR-034"
         ],
@@ -9269,7 +9303,7 @@
           "Comptes"
         ],
         "summary": "Comprendre ce que je dois",
-        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte pour les charges, avec ses propres paiements et remboursements reçus ensuite. Les pièces citées ne s'ouvrent plus (C8).",
+        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte pour les charges, avec ses propres paiements et remboursements reçus ensuite. Les pièces citées ne s'ouvrent plus (C8). L'acheteur y voit le roulement appelé à l'entrée.",
         "x-exigences": [
           "FR-016",
           "FR-031",
@@ -9878,6 +9912,7 @@
           "Comptes"
         ],
         "summary": "Clore l'exercice approuvé",
+        "description": "L'écart de chaque titulaire entre dans son solde, et le roulement bouge d'autant. L'ancien titulaire d'un lot vendu a le sien (C8, C19).",
         "x-exigences": [
           "FR-035"
         ],
@@ -11353,7 +11388,7 @@
                   "$ref": "#/components/schemas/Lien"
                 },
                 "example": {
-                  "adresse": "https://koprogo.exemple.invalid/lien/jeton-fictif",
+                  "adresse": "https://koprogo.exemple.invalid/lien#jeton-fictif",
                   "expire_le": "2027-05-01T00:00:00+02:00",
                   "ouvertures": 0
                 }
@@ -11799,6 +11834,7 @@
           "Dossier"
         ],
         "summary": "Lire un dossier par lien signé",
+        "description": "Sans « piece » : le dossier. Avec : une pièce de ce dossier, et d'aucun autre. Chaque ouverture est inscrite. Le chemin porte le jeton : le serveur et l'entrée le masquent dans leurs journaux, erreurs comprises. La réponse n'est jamais gardée en cache.",
         "x-exigences": [
           "FR-015",
           "FR-043"
@@ -11959,8 +11995,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000025"
           }
         ],
-        "security": [],
-        "description": "Sans « piece » : le dossier. Avec : une pièce de ce dossier, et d'aucun autre. Chaque ouverture est inscrite."
+        "security": []
       }
     }
   },
@@ -12044,7 +12079,7 @@
           "code": {
             "type": "string",
             "example": "titre_insuffisant",
-            "description": "« second_facteur_requis » : ce titre valide, paie ou appelle, ou la personne est syndic ou administratrice. « code_recent_requis » : geste sensible, on se reconnecte, puis on recommence."
+            "description": "« second_facteur_requis » : ce titre valide, paie ou appelle, ou la personne est syndic ou administratrice. « code_recent_requis » : geste sensible, et la connexion a plus de quinze minutes. On se reconnecte, avec son code, ou son mot de passe si on n'a pas de second facteur, puis on recommence."
           },
           "message": {
             "type": "string",
@@ -12130,6 +12165,7 @@
         "additionalProperties": false,
         "required": [
           "jeton",
+          "usage",
           "mot_de_passe"
         ],
         "properties": {
@@ -12139,6 +12175,15 @@
             "minLength": 1,
             "maxLength": 500
           },
+          "usage": {
+            "type": "string",
+            "enum": [
+              "premier_acces",
+              "mot_de_passe_oublie"
+            ],
+            "example": "premier_acces",
+            "description": "Pourquoi le lien a été envoyé. L'adresse du lien le dit à l'écran, après « # ». S'il ne correspond pas au jeton, l'envoi est refusé comme un lien expiré."
+          },
           "mot_de_passe": {
             "type": "string",
             "example": "exemple-fictif-long",
@@ -12147,7 +12192,8 @@
             "maxLength": 128,
             "description": "Quinze caractères au moins. Au moment de le choisir, il est seul : le second facteur vient après."
           }
-        }
+        },
+        "description": "Poser son mot de passe : au premier accès, ou après l'avoir oublié."
       },
       "SecondFacteurDemande": {
         "type": "object",
@@ -12607,7 +12653,8 @@
           "fichier": {
             "type": "string",
             "format": "binary",
-            "description": "La preuve de transcription des statuts. Elle devient la première pièce de l'ACP, commune, de nature « statuts »."
+            "description": "La preuve de transcription des statuts. Elle devient la première pièce de l'ACP, commune, de nature « statuts ». PDF, JPEG ou PNG, 20 Mo au plus, soit 20 000 000 octets.",
+            "maxLength": 20000000
           }
         }
       },
@@ -16661,7 +16708,7 @@
             "items": {
               "$ref": "#/components/schemas/SoldeLot"
             },
-            "description": "À la clôture : ce qui est rendu (positif) ou réclamé (négatif) à chaque lot (C19)."
+            "description": "À la clôture : l'écart rendu (positif) ou réclamé (négatif) à chaque lot. Déjà compris dans « soldes », et retiré du roulement. Pour un lot vendu dans l'exercice, une ligne pour l'ancien titulaire et une pour le nouveau (C8, C19). Un copropriétaire n'y voit que les siennes."
           },
           "reprise": {
             "$ref": "#/components/schemas/Reprise"
@@ -16700,7 +16747,7 @@
             "type": "integer",
             "format": "int64",
             "example": -2500,
-            "description": "Montant en centimes"
+            "description": "Montant en centimes. Départ, moins les appels, sans leur part renvoyée, plus les paiements, moins le roulement appelé à l'entrée, plus le roulement rendu, plus la régularisation (C3, C8, C19)."
           },
           "appels": {
             "type": "array",
@@ -16718,12 +16765,13 @@
             "type": "integer",
             "format": "int64",
             "example": -2500,
-            "description": "Le solde de départ, en centimes. Négatif : le lot doit à l'ACP. Positif : l'ACP lui doit."
+            "description": "Le solde de départ, en centimes. Négatif : le lot doit à l'ACP. Positif : l'ACP lui doit. Un lot acheté ensuite compte pour zéro (C8)."
           },
           "depart_le": {
             "type": "string",
             "example": "2027-01-01",
-            "format": "date"
+            "format": "date",
+            "description": "Le jour de la reprise. Pour qui n'a que des lots achetés ensuite : le jour du premier acte."
           },
           "depart_pieces": {
             "type": "array",
@@ -16732,13 +16780,13 @@
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000083"
             },
-            "description": "Ce qui fonde le solde de départ."
+            "description": "Ce qui fonde le solde de départ. Vide pour qui n'a que des lots achetés ensuite."
           },
           "regularisation_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 1200,
-            "description": "À la clôture, en centimes. Positif : l'ACP le rend."
+            "description": "L'écart des exercices clos, en centimes : mes appels hors réserve, moins ma part des charges payées par le roulement. Positif : l'ACP le rend. Il entre dans le solde le jour de la clôture. Absent avant (C19)."
           },
           "paiements": {
             "type": "array",
@@ -16751,13 +16799,20 @@
             "type": "string",
             "example": "2027-06-15",
             "format": "date",
-            "description": "Présent si je n'ai plus de lot : le jour de l'acte de vente. Les appels et les charges s'arrêtent là. Seuls mes paiements et remboursements s'y ajoutent ensuite. Rien du nouveau titulaire (C8)."
+            "description": "Présent si je n'ai plus de lot : le jour de l'acte de vente. Aucun appel ne s'y ajoute ensuite, et ma part des charges s'arrête à la jouissance de l'acheteur. S'y ajoutent encore mes paiements, mes remboursements et, à la clôture, mon écart. Rien du nouveau titulaire (C8)."
           },
           "roulement_rendu_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 48000,
             "description": "Après une vente : ma part du roulement, rendue par l'ACP, en centimes. Elle s'ajoute à mon solde (C8)."
+          },
+          "entrees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Entree"
+            },
+            "description": "Une ligne par lot acheté depuis que l'ACP est dans KoproGo. Absent sinon."
           }
         }
       },
@@ -16819,7 +16874,9 @@
         "properties": {
           "fichier": {
             "type": "string",
-            "format": "binary"
+            "format": "binary",
+            "maxLength": 20000000,
+            "description": "PDF, JPEG ou PNG, 20 Mo au plus, soit 20 000 000 octets."
           },
           "nature": {
             "type": "string",
@@ -17336,7 +17393,8 @@
         "properties": {
           "adresse": {
             "type": "string",
-            "example": "https://koprogo.exemple.invalid/lien/jeton-fictif"
+            "example": "https://koprogo.exemple.invalid/lien#jeton-fictif",
+            "description": "L'adresse à remettre au notaire. Le jeton est après « # » : le navigateur ne l'envoie ni au serveur, ni dans l'en-tête « Referer »."
           },
           "expire_le": {
             "type": "string",
@@ -17993,7 +18051,8 @@
             "minLength": 1,
             "maxLength": 254
           }
-        }
+        },
+        "description": "Mot de passe oublié, ou lien expiré : demander un nouveau lien. Sans jeton."
       },
       "NouveauLienRecu": {
         "type": "object",
@@ -19076,12 +19135,13 @@
             "type": "string",
             "enum": [
               "solde_de_depart",
+              "roulement_d_entree",
               "appel",
               "regularisation",
               "avance"
             ],
             "example": "appel",
-            "description": "« solde_de_depart » : ce que le lot devait à la reprise. « avance » : rien à éteindre, l'avoir s'impute sur l'appel suivant. Un remboursement reprend une « avance », avec un montant négatif."
+            "description": "« solde_de_depart » : ce que le lot devait à la reprise. « avance » : rien à éteindre, l'avoir s'impute sur l'appel suivant. Un remboursement reprend une « avance », avec un montant négatif. « roulement_d_entree » : la part du roulement appelée à l'acheteur (C8). « regularisation » : l'écart réclamé à la clôture (C19)."
           },
           "appel": {
             "type": "string",
@@ -19262,6 +19322,113 @@
             "type": "boolean",
             "example": true,
             "description": "Vrai si cette ACP n'a jamais payé ce compte (C11). Absent si je ne peux pas lire l'IBAN."
+          }
+        }
+      },
+      "CourrielAConfirmer": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Confirmer son nouveau courriel. Aucun mot de passe n'est demandé : la personne l'a déjà donné, ou son code, pour changer de courriel (A5).",
+        "required": [
+          "jeton",
+          "usage"
+        ],
+        "properties": {
+          "jeton": {
+            "type": "string",
+            "example": "jeton-a-usage-unique",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "usage": {
+            "type": "string",
+            "enum": [
+              "courriel_a_confirmer"
+            ],
+            "example": "courriel_a_confirmer",
+            "description": "Ce lien ne confirme qu'un courriel. Il ne pose jamais un mot de passe."
+          }
+        }
+      },
+      "CourrielConfirme": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Le courriel est changé. Aucune session n'est ouverte.",
+        "required": [
+          "courriel"
+        ],
+        "properties": {
+          "courriel": {
+            "type": "string",
+            "example": "nadia@exemple.invalid",
+            "format": "email",
+            "description": "Le courriel désormais en usage."
+          }
+        }
+      },
+      "Entree": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Le roulement appelé à l'acheteur d'un lot (C8). C'est sa dette la plus ancienne pour ce lot.",
+        "required": [
+          "lot",
+          "le",
+          "centimes",
+          "reste_centimes",
+          "iban",
+          "communication",
+          "compte_inscrit_le",
+          "beneficiaire",
+          "calcul"
+        ],
+        "properties": {
+          "lot": {
+            "type": "string",
+            "example": "A2"
+          },
+          "le": {
+            "type": "string",
+            "example": "2027-06-15",
+            "format": "date",
+            "description": "Le jour de l'acte. Pour ce lot, le solde part de zéro ce jour-là."
+          },
+          "centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 48000,
+            "description": "La part du roulement appelée à l'entrée, en centimes. Elle se déduit du solde."
+          },
+          "reste_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 48000,
+            "description": "Ce qui en reste à payer, en centimes."
+          },
+          "iban": {
+            "type": "string",
+            "example": "BE71096123456769",
+            "description": "Le compte de roulement de l'ACP, où payer, tel qu'il était à la confirmation de la vente."
+          },
+          "communication": {
+            "type": "string",
+            "example": "+++000/0000/02929+++",
+            "description": "La communication structurée à recopier. Elle ne sert qu'à cette dette et à ce lot."
+          },
+          "compte_inscrit_le": {
+            "type": "string",
+            "example": "2027-01-05",
+            "format": "date",
+            "description": "Le jour où ce compte de l'ACP a été inscrit. Récent, il invite à vérifier (C3)."
+          },
+          "beneficiaire": {
+            "type": "string",
+            "example": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+            "description": "Le nom de l'ACP, titulaire du compte."
+          },
+          "calcul": {
+            "type": "string",
+            "example": "3 000,00 € × 160 / 1 000 = 480,00 €",
+            "description": "Le roulement constitué au début de l'exercice, selon les quotités du lot (C8)."
           }
         }
       }
