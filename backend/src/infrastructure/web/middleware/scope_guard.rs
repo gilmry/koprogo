@@ -1022,10 +1022,6 @@ pub async fn verify_expense_org_access(
     building_use_cases: &BuildingUseCases,
     acp_use_cases: &AcpUseCases,
 ) -> Result<(), AppError> {
-    if user.is_superadmin() {
-        return Ok(());
-    }
-
     let depense = expense_use_cases
         .get_expense(expense_id)
         .await
@@ -1033,6 +1029,12 @@ pub async fn verify_expense_org_access(
         .ok_or(AppError::NotFound(format!(
             "Expense not found: {expense_id}"
         )))?;
+
+    // Après la lecture, pas avant : une dépense inexistante est un 404 pour
+    // tout le monde, superadmin compris.
+    if user.is_superadmin() {
+        return Ok(());
+    }
 
     let building_id = Uuid::parse_str(&depense.building_id)
         .map_err(|_| AppError::Internal("Invalid expense.building_id format".to_string()))?;

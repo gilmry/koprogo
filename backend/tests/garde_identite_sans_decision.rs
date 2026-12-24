@@ -406,6 +406,9 @@ const EXCEPTIONS: &[(&str, &str)] = &[
 /// 32 → 15 le 2026-12-24 (SEC-04). Le plafond rejoint la mesure, et trois
 /// exceptions IoT en sortent : elles tenaient sur « l'organisation est passée
 /// au cas d'usage », où elle ne servait qu'au journal d'audit.
+///
+/// Les quatre transitions de facture nommées plus haut sont corrigées depuis
+/// TST-06 : elles vérifient que l'ACP a mandaté le cabinet de l'appelant.
 const NON_CLASSEES_AU_2026_09_13: usize = 15;
 
 #[test]

@@ -20,6 +20,18 @@ pub async fn calculate_and_save_distribution(
         }));
     }
 
+    if let Err(err) = verify_expense_org_access(
+        &user,
+        *expense_id,
+        &state.expense_use_cases,
+        &state.building_use_cases,
+        &state.acp_use_cases,
+    )
+    .await
+    {
+        return err.error_response();
+    }
+
     match state
         .charge_distribution_use_cases
         .calculate_and_save_distribution(*expense_id)

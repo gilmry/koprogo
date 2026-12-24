@@ -38,7 +38,7 @@ use std::path::{Path, PathBuf};
 
 /// Routes à identifiant sans contrôle de périmètre. Le nombre est EXACT : il
 /// baisse avec la correction qui le fait baisser, et ne remonte jamais.
-const NON_CLOISONNEES: usize = 86;
+const NON_CLOISONNEES: usize = 81;
 
 /// Les gardes qui rapprochent la ressource de l'appelant. Liste FERMÉE : un
 /// nom qui commence par `verify_` n'y entre pas de lui-même, et

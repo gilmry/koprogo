@@ -745,6 +745,11 @@ pub async fn update_invoice_draft(
     if let Some(response) = verify_accountant_role(&user) {
         return response;
     }
+    // Seul le cabinet mandaté par l'ACP agit sur ses factures : le rôle dit
+    // ce qu'on sait faire, pas pour quelle copropriété.
+    if let Some(response) = verify_expense_org_access(&state, &user, *id).await {
+        return response;
+    }
 
     if let Err(errors) = dto.validate() {
         return HttpResponse::BadRequest().json(serde_json::json!({
@@ -798,6 +803,11 @@ pub async fn submit_invoice_for_approval(
     if let Some(response) = verify_accountant_role(&user) {
         return response;
     }
+    // Seul le cabinet mandaté par l'ACP agit sur ses factures : le rôle dit
+    // ce qu'on sait faire, pas pour quelle copropriété.
+    if let Some(response) = verify_expense_org_access(&state, &user, *id).await {
+        return response;
+    }
 
     match state
         .expense_use_cases
@@ -844,6 +854,11 @@ pub async fn approve_invoice(
     id: web::Path<Uuid>,
 ) -> impl Responder {
     if let Some(response) = verify_syndic_role(&user) {
+        return response;
+    }
+    // Seul le cabinet mandaté par l'ACP agit sur ses factures : le rôle dit
+    // ce qu'on sait faire, pas pour quelle copropriété.
+    if let Some(response) = verify_expense_org_access(&state, &user, *id).await {
         return response;
     }
 
@@ -893,6 +908,11 @@ pub async fn reject_invoice(
     dto: web::Json<RejectInvoiceDto>,
 ) -> impl Responder {
     if let Some(response) = verify_syndic_role(&user) {
+        return response;
+    }
+    // Seul le cabinet mandaté par l'ACP agit sur ses factures : le rôle dit
+    // ce qu'on sait faire, pas pour quelle copropriété.
+    if let Some(response) = verify_expense_org_access(&state, &user, *id).await {
         return response;
     }
 
