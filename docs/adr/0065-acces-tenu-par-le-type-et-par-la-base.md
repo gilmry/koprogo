@@ -149,3 +149,16 @@ Décidé **par délégation du PO**. Le point 1 ouvre une lecture : elle est à
    même pour un appel passé de l'un à l'autre (C8).
 3. **Un seul cas d'usage écrit dans plusieurs ACP** : la commande du serveur, pour ses annonces. Elle ouvre les ACP une à
    une, dans une seule transaction, et n'y lit rien.
+
+## Quatrième amendement du 2026-12-24
+
+Décidé **par délégation du PO**. Les points 1 et 2 ouvrent chacun une lecture, à
+[relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+
+1. **Vendeur et acheteur lisent les mêmes dates et les mêmes procurations**, chacun dans son décompte : ce que le calcul a
+   retenu (C13). Aucun montant de l'autre. Le reste de la coupure du troisième amendement ne bouge pas.
+2. **Une procuration à vérifier** se lit chez le syndic, avec l'assemblée, et chez l'administratrice, par oui ou non. Personne
+   d'autre, ni au dossier, ni aux lots.
+3. **La pièce qu'une administratrice peut lire est celle du dernier constat** non confirmé. Un remplacement la ferme.
+4. **La limite de demandes de la personne passe avant l'accès, celle de l'ACP après.** Sans accès, la réponse reste 404 et
+   la limite de l'ACP n'est pas entamée. L'inverse laisserait une personne étrangère à l'ACP la rendre muette.

@@ -139,7 +139,7 @@ d'API par point d'API.
 
 Le PO a décidé ce que lit un comptable externe (T9), qui signe une requête (G23), qui dépose un rapport de
 contrôle (M22). Est décidé **par délégation du PO** : que le conseil propose un point en son nom (G23), que chacun
-annule son propre brouillon (A2), et sept lectures que le PO doit
+annule son propre brouillon (A2), et neuf lectures que le PO doit
 [relire](matrice-des-roles.md#lectures-à-relire-par-le-po). La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
 l'origine de chaque changement.
 
@@ -175,19 +175,29 @@ courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans Ko
 - **SQL à la main** (`sqlx`), paramètres toujours liés, lecture et écriture séparées.
 - **Tables** : celles du [PRD](prd.md), section 10. Chacune a `acp_id`, sauf `personnes`, `fiches`,
   les comptes et sessions, et la preuve, dont le flux est l'ACP.
-- **Datés, jamais modifiés** : `comptes_acp`, `preuves_du_syndic`, `mouvements_de_seance`. Une correction est une
-  ligne de plus.
+- **Datés, jamais modifiés** : `comptes_acp`, `preuves_du_syndic`, `mouvements_de_seance`, `constats_de_vente`. Une
+  correction est une ligne de plus.
 - **Calculé, jamais saisi ni stocké** : le jour où un compte de l'ACP devient utilisable, tiré de `inscrits_le` ; la
   dette qu'un paiement éteint ; un solde, par lot et par titulaire, l'ancien à part du nouveau ; le roulement
   permanent, tiré de la reprise et des clôtures ; ce qu'un budget extraordinaire a appelé, dépensé et laissé ; la
   réserve minimum et sa base.
 - **Gardé avec la clôture** : les travaux que le syndic dit terminés. Leur écart se fait ce jour-là, une seule fois.
-- **`assemblees_avant_acte`** : une ligne par vente et par assemblée tenue du compromis à l'acte, avec la réponse
-  « l'acheteur avait procuration ». Écrites avec l'acte constaté, jamais modifiées. Une assemblée connue et oubliée est
-  refusée avec sa date. Sans compromis, toute ligne est refusée (C13).
+- **`constats_de_vente`** : une ligne par constat, avec son rang dans la vente, ses dates, ses acquéreurs et sa pièce.
+  Ajout seul. Un constat est « remplacé » dès qu'un autre le suit : cela se déduit, rien n'est modifié. Le moment du
+  remplacement est celui du suivant (C8).
+- **`assemblees_avant_acte`** : une ligne par constat et par assemblée tenue du compromis à l'acte, avec la réponse
+  « l'acheteur avait procuration ». Écrites avec le constat, jamais modifiées : celles d'un constat remplacé restent. Une
+  assemblée connue et oubliée est refusée avec sa date. Sans compromis, toute ligne est refusée (C13).
+- **Le signalement de procuration** est dans cette même ligne. Il est calculé au constat, sur les procurations inscrites
+  pour cette assemblée, puis gardé tel quel : chacun relit ce qui a été signalé ce jour-là. Aucun calcul ne le lit.
 - **`coordonnees_en_attente`** : adresse et courriel d'une personne à inscrire, chiffrés par la clé de l'ACP, hors de
-  l'acte. L'administratrice seule les lit. La confirmation les efface dans sa transaction. Sans elle, le travail de fond
-  les efface après quatre-vingt-dix jours (S1, SEC-020).
+  l'acte. Celles d'un acquéreur vont avec un constat. L'administratrice seule les lit. Elles s'effacent à la
+  confirmation, ou quand un constat remplace celui qui les porte, dans la même transaction. Sinon, le travail de fond les
+  efface quatre-vingt-dix jours après ce constat (S1, SEC-020).
+- **Quota de pièces** : le total de chaque ACP est une ligne. Le dépôt l'augmente dans sa transaction, à condition de
+  rester sous le quota. La base tranche entre deux dépôts simultanés, pas une lecture faite avant d'écrire. Refusé, le
+  fichier déjà envoyé au stockage est effacé (SEC-017).
+- **`gestes_du_serveur`** : le compte de l'application peut ajouter une ligne, jamais la modifier ni la supprimer.
 - **Une ligne par dette de reprise**, avec son créancier, sa pièce et son identifiant. La payer l'éteint, sans créer
   de charge.
 - **Renvoyer un appel** : l'ancien passe à « renvoyé », le nouveau naît et l'annonce part, en une transaction. Le
@@ -207,7 +217,7 @@ courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans Ko
   téléchargement et jamais affichés par le serveur. **Une clé par pièce**, enveloppée par la clé de l'ACP
   ([ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#second-amendement-du-2026-12-24)).
 
-### Trois chemins particuliers
+### Quatre chemins particuliers
 
 **Un geste sensible** (la liste est dans [sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir)) :
 
@@ -229,6 +239,7 @@ confirmation, rien ne change. La réponse ne dit jamais que l'adresse est déjà
 
 ```
  verrou sur la vente
+   0. le constat envoyé est-il le dernier ? sinon 409 constat_remplace, et rien ne change
    1. nouvelle détention, fin de l'ancienne au jour de l'acte
    2. roulement permanent : part rendue au vendeur, appelée à l'acheteur
    3. appels qui changent de mains : « passé » chez le vendeur, neuf chez l'acheteur, même montant
@@ -241,6 +252,21 @@ confirmation, rien ne change. La réponse ne dit jamais que l'adresse est déjà
 - **Un appel envoyé au même moment** prend le même verrou. Il part donc au bon nom, ou change de mains, jamais ni l'un ni
   l'autre.
 - **Confirmer deux fois** : la seconde demande reçoit un 409. Aucun appel ne passe deux fois.
+- **Remplacer un constat** prend le même verrou : les deux gestes passent l'un après l'autre. Le remplacement d'abord, la
+  confirmation de l'ancien est refusée (`constat_remplace`). La confirmation d'abord, le nouveau constat est refusé
+  (`deja_confirmee`). L'état se relit une fois le verrou obtenu, jamais avant.
+- **La pièce d'un constat remplacé** se ferme aussitôt à l'administratrice, sauf si le nouveau constat cite la même.
+- **Après la confirmation**, plus aucun constat sur cette vente. Un mauvais acheteur se corrige par un nouveau transfert.
+
+**Limiter les demandes** (SEC-017) : l'ordre compte.
+
+```
+ session ──► limite de la personne ──► accès à l'ACP ──► limite de l'ACP ──► geste
+                   │ 429                    │ 404              │ 429
+```
+
+Une personne sans accès reçoit 404 et n'entame pas la limite de l'ACP : elle ne peut ni la rendre muette, ni apprendre
+qu'elle existe. Les compteurs sont par personne et par ACP, jamais par adresse du client.
 
 **La commande du serveur** : elle est au § 9 bis.
 
@@ -278,7 +304,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | Gate | Prouve | Quand |
 |---|---|---|
 | `secrets` | aucun secret dans le dépôt | déjà |
-| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; bornes de tout ce qui s'envoie ; douze parcours joués sur le contrat et la matrice ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
+| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; douze parcours joués sur le contrat et la matrice ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
 | `contrat`, `conformite` | code, écran et serveur suivent le contrat | squelette |
@@ -287,7 +313,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | `plancher` | dépendances connues et sans faille grave non traitée | squelette |
 | `scenarios` | les scénarios BDD passent par les cas d'usage | incrément 1 |
 | `e2e`, `visuel` | les flux du PRD, dans un vrai navigateur | incrément 1 |
-| `mesure` | latence, mémoire, poids des pages | incrément 1 |
+| `mesure` | latence, mémoire, poids des pages, taille de la plus grande réponse : 1 000 000 octets au plus avant compression, hors fichiers | incrément 1, story 3.5 |
 
 En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, puis sur `main`.
 
@@ -316,7 +342,7 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | IBAN d'un fournisseur | confidentiel | parfois | base | oui, clé de l'ACP |
 | Comptes de l'ACP (`comptes_acp`) | confidentiel, montré à qui doit payer | non | base | oui, clé de l'ACP |
 | Compte copié sur un appel envoyé | confidentiel, montré à qui doit payer | non | base | oui, clé de l'ACP |
-| Coordonnées à inscrire, d'un titre ou d'une vente à confirmer | confidentiel | oui | base | oui, clé de l'ACP ; effacées à la confirmation, ou après quatre-vingt-dix jours |
+| Coordonnées à inscrire, d'un titre ou d'une vente à confirmer | confidentiel | oui | base | oui, clé de l'ACP ; effacées à la confirmation, au remplacement du constat, ou après quatre-vingt-dix jours |
 | Noms cités sans compte : fournisseur, mandataire d'un jour, partie adverse | interne à l'ACP | oui | base | oui, clé de l'ACP |
 | Bulletins notés en séance | confidentiel | oui, par identifiant | base | non ; montrés à qui tient la séance jusqu'au PV transmis, puis à chacun le sien |
 | Annonces | interne à l'ACP | identifiants | base | non |
@@ -408,7 +434,8 @@ Deux gestes n'ont pas de route : créer la première administratrice, et retirer
   ne laisse aucune fiche. Pour un retrait, le second trouve un second facteur déjà retiré : refusé, rien n'est annoncé.
 - **Annonces dans plusieurs ACP** : la transaction ouvre l'accès à une ACP, écrit son annonce, puis passe à la suivante.
   C'est le seul cas d'usage qui écrit dans plusieurs ACP. Il n'y lit rien et n'y écrit rien d'autre.
-- **Trace** : une ligne dans `gestes_du_serveur`, en ajout seul. Le geste, l'identifiant de la personne, le moment, le
+- **Trace** : une ligne dans `gestes_du_serveur`, en ajout seul, que la base refuse de modifier ou de supprimer au compte
+  de l'application. Le geste, l'identifiant de la personne, le moment, le
   motif. Ni nom, ni courriel, ni secret, ni lien. La commande demande de ne nommer personne dans le motif.
 - **Journal** : le geste, l'identifiant et le moment. Jamais le motif, qui est un texte libre.
 - **À l'écran de la commande** : l'issue et l'identifiant. Le lien d'activation part par courriel seulement.
@@ -430,27 +457,27 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-004** | Prendre un compte par essais ou vol de mot de passe (S) | ralentissement, mots de passe connus refusés, second facteur, code à usage unique | FR-003 |
 | **SEC-005** | Garder une session volée (S) | révocation immédiate, cookie strict, douze heures au plus | FR-003 |
 | **SEC-006** | Savoir si une personne a un compte (I) | même réponse, même durée, sur toutes les routes | FR-002, FR-003, FR-006 |
-| **SEC-007** | Retoucher ou supprimer un acte en base (T, R) | déclencheur, puis chaîne signée | FR-011, FR-041 |
+| **SEC-007** | Retoucher ou supprimer un acte en base (T, R) | déclencheur, puis chaîne signée ; trace du serveur en ajout seul | FR-011, FR-041, FR-050 |
 | **SEC-008** | Couper la fin de la chaîne (T, R) | dernière empreinte imprimée sur les documents remis, et gardée hors de la base | FR-041 |
-| **SEC-009** | Valider un acte sans preuve (R) | une seule transaction | FR-041 |
+| **SEC-009** | Valider un acte sans preuve, à moitié, ou sur un constat remplacé (R, T) | une seule transaction, un seul verrou par vente | FR-041, FR-043 |
 | **SEC-010** | Envoyer une majorité, une part ou une ACP depuis l'écran (T) | champ inconnu refusé, calcul au serveur | FR-020, FR-031 |
 | **SEC-011** | Détourner un paiement en changeant l'IBAN d'un fournisseur (T) | nouvelle validation, montrée au conseil ; tout IBAN jamais payé est signalé | FR-032 |
 | **SEC-012** | Déposer un fichier piégé (T, E) | types admis lus dans le contenu, nom neutralisé, téléchargement seul | FR-040 |
 | **SEC-013** | Deviner, retrouver ou faire suivre un lien de notaire (S, I) | 256 bits de hasard, empreinte gardée, trente jours au plus, retrait, trace, jeton absent des journaux | FR-043 |
-| **SEC-014** | Abuser du rôle d'administratrice (E, I) | aucun titre pour soi, par aucun chemin ; un dépannage à la fois, motivé et annoncé | FR-004, FR-007, FR-013 |
-| **SEC-015** | Trouver un nom, un IBAN ou un jeton dans un journal ou une erreur (I) | identifiants seulement, contrôle automatique | FR-041, FR-045 |
+| **SEC-014** | Abuser du rôle d'administratrice (E, I) | aucun titre pour soi, par aucun chemin ; un dépannage à la fois, motivé et annoncé ; première administratrice par la commande seule | FR-004, FR-007, FR-013, FR-050 |
+| **SEC-015** | Trouver un nom, un IBAN ou un jeton dans un journal ou une erreur (I) | identifiants seulement, contrôle automatique | FR-041, FR-045, FR-050 |
 | **SEC-016** | Faire agir une personne connectée à son insu (T) | cookie `SameSite=Strict`, origine vérifiée, un seul moyen de s'identifier | FR-003 |
-| **SEC-017** | Épuiser le serveur (D) | tailles, listes et nombres bornés, délais, débit et volume limités | contrat, `mesure` |
-| **SEC-018** | Contourner le second facteur, ou agir avec une session volée (S, E) | un nouveau lien ne le lève pas, le remplacer exige de l'avoir passé, un geste sensible exige un code récent | FR-003 |
+| **SEC-017** | Épuiser le serveur (D) | tailles, listes et nombres bornés, délais, débit et volume limités. Chiffres : [sécurité, § 5](securite.md#taille-débit-et-quota-sec-017) | contrat, FR-040, `mesure` |
+| **SEC-018** | Contourner le second facteur, ou agir avec une session volée (S, E) | un nouveau lien ne le lève pas, le remplacer exige de l'avoir passé, un geste sensible exige un code récent, la commande seule le retire | FR-003, FR-050 |
 | **SEC-019** | Détourner les appels en changeant le compte de l'ACP (T) | pièce de la banque, second facteur récent, sept jours avant usage même avec une date passée, annonce à tous, compte neuf signalé sur l'appel | FR-014, FR-033, FR-046 |
-| **SEC-020** | Prendre l'identité d'une personne par ses coordonnées (S) | courriel confirmé depuis la nouvelle adresse, ancienne prévenue, fiche existante jamais modifiée par un titre préparé | FR-002, FR-045 |
+| **SEC-020** | Prendre l'identité d'une personne par ses coordonnées, ou les lire (S, I) | courriel confirmé depuis la nouvelle adresse, ancienne prévenue, fiche existante jamais modifiée par un titre préparé, coordonnées à inscrire lues par l'administratrice seule puis effacées | FR-002, FR-013, FR-025, FR-043, FR-045 |
 | **SEC-021** | Rejouer la demande d'un autre pour lire sa réponse (I, T) | clé liée à la personne, au titre et au contenu ; accès vérifié avant | FR-005, contrat |
 | **SEC-022** | Faire exécuter un texte : base, écran, document, tableur, courriel (T, E) | paramètres liés, texte échappé, politique de contenu, cellules neutralisées | FR-020, FR-035, FR-046 |
 | **SEC-023** | Falsifier un vote, ou lire celui d'un voisin (T, I) | bulletins relus avant le PV, fermés ensuite à tous, chacun relisant le sien seul, correction tracée, empreinte sur le PV imprimé | FR-023, FR-024 |
 | **SEC-024** | Faire revenir par une sauvegarde ce qui était effacé ou révoqué (I, E) | effacements rejoués, sessions et liens annulés, clés gardées à part et moins longtemps | FR-045, A.8.13 |
 | **SEC-025** | Obtenir un secret ou une clé, ou signer à la place du produit (I, S) | un secret par usage, aucun par défaut, clés non exportables | FR-041, squelette |
 | **SEC-026** | Entrer par une dépendance ou une image modifiée (T, E) | versions figées, composants listés, empreinte, faille grave bloquante | `plancher` |
-| **SEC-027** | Taire ou noyer l'annonce d'un geste grave (R) | annonce écrite avec l'acte, geste sensible nommé en premier | FR-046 |
+| **SEC-027** | Taire ou noyer l'annonce d'un geste grave (R) | annonce écrite avec l'acte, geste sensible nommé en premier | FR-046, FR-050 |
 | **SEC-028** | Ouvrir un flux non prévu, entrant ou sortant (I, E) | cinq voisins, aucune adresse suivie, mesures fermées à l'entrée | `integration`, Sluis |
 
 **Risques acceptés, à dire aux ACP** : celui qui administre le serveur peut lire ce qu'il affiche (S5).
@@ -489,6 +516,7 @@ Le code parle la langue du [modèle](../domaine/modele-de-domaine.md), en franç
 | Jugement, litige | `Jugement`, `Litige` | `decisions`, `litiges` |
 | Compte de l'ACP | `CompteAcp` | `comptes_acp` |
 | Roulement permanent, frais extraordinaires | `RoulementPermanent`, `FraisExtraordinaires` | calculés |
+| Constat de vente | `ConstatDeVente` | `constats_de_vente` |
 | Assemblée avant l'acte | `AssembleeAvantActe` | `assemblees_avant_acte` |
 | Coordonnées en attente | `CoordonneesEnAttente` | `coordonnees_en_attente` |
 | Charge, part | `Charge`, `Part` | `charges`, `parts` |
@@ -536,8 +564,8 @@ module, ni table, ni champ. Deux manques à traiter avec la première brique, pa
 | Format de preuve, schéma et registre des clés chez Kongruenz | PO | la première donnée réelle |
 | TVA comprise dans la charge | un comptable | l'incrément 3 |
 | Ordre des dettes éteintes, avoir, dette de reprise, vendeur après l'acte, appel renvoyé, dette née à la validation, roulement permanent, écart des frais extraordinaires | un comptable | l'incrément 3 |
-| Qui porte des frais extraordinaires après une vente ; à qui s'adresse l'appel d'un lot à plusieurs titulaires | un juriste | l'incrément 3 |
-| Sept lectures décidées par délégation | PO | la validation des stories |
+| Qui porte des frais extraordinaires après une vente ; correction par un nouveau transfert ; à qui s'adresse l'appel d'un lot à plusieurs titulaires | un juriste | l'incrément 3 |
+| Neuf lectures décidées par délégation | PO | la validation des stories |
 | Effacer une seule pièce : qui, quand, à quelle demande | juriste, puis PO | la première donnée réelle |
 | Questions de droit du modèle, § 13 | un juriste | la fin de l'incrément 2 |
 | Mémoire, latence, trente ACP pour un syndic | mesure | la fin de l'incrément 1 |

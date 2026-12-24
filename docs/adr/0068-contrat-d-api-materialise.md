@@ -119,3 +119,21 @@ Après la validation croisée. Décidé **par délégation du PO**. Toujours 80 
 **Limites** : une règle écrite en phrase ne se contrôle pas ainsi, et un montant isolé dans une phrase non plus. Remplacer
 « à la clôture » par « à la fin de l'exercice » passe. Un contrôle sur les mots casserait à chaque reformulation : c'est le
 travail d'une relecture. Un montant de story remplacé par un autre montant du PRD passe aussi.
+
+## Quatrième amendement du 2026-12-24
+
+Décidé **par délégation du PO**. Toujours 80 points d'API. Quatre contrôles de plus dans le gate `conception` :
+
+| Contrôle | Ce qu'il voit |
+|---|---|
+| limite de demandes | une route sans réponse 429 ; une route connectée qui ne dit pas `trop_de_demandes`, ou combien attendre |
+| champ exigé avec un autre | un parcours qui envoie `vente` sans `constat`, ou l'inverse. Le gate lit « Exigé avec « … » » dans la description du champ |
+| vente lue des deux côtés | une date ou une procuration qui diffère entre l'exemple du vendeur et celui de l'acheteur |
+| procuration à vérifier | un signalement qui ne reprend pas la déclaration envoyée, ou une assemblée hors de la période |
+
+Pourquoi lire la description : `constat` est facultatif au schéma, car une détention inscrite sans vente n'en a pas. Un test échoue si
+la phrase disparaît du contrat.
+
+**Limites** : ce contrôle ne porte que sur les identifiants, seuls champs que les parcours suivent. Les exemples d'une vente
+se comparent par leur nom, `vendeur_x` et `acheteur_x`. Le gate ne voit pas si le serveur applique la limite : c'est la
+story 1.8.

@@ -130,3 +130,27 @@ juriste pour les points 5 à 7.
 
 **Limites de la 0.1.0** : aucun geste n'augmente le roulement permanent. Des travaux appelés avant la reprise et pas encore
 facturés ne se suivent pas à part. L'écran de la reprise dit les deux.
+
+## Quatrième amendement du 2026-12-24
+
+Décidé **par délégation du PO**. Il précise les points 5 et 6 du troisième amendement : un constat de vente se corrige avant
+la confirmation (C8).
+
+1. **Chaque envoi est une ligne neuve** de `constats_de_vente`, en ajout seul. « Remplacé » se déduit du rang.
+2. **Une ligne par constat et par assemblée** dans `assemblees_avant_acte`. La déclaration d'un constat remplacé reste lisible
+   du syndic, et n'entre dans aucun calcul.
+3. **Le signalement de procuration est gardé avec cette ligne**, tel que calculé au constat. Les montants suivent la
+   déclaration, jamais le signalement (C13).
+4. **Confirmer désigne un constat.** Remplacer et confirmer prennent le même verrou sur la vente : l'un passe, l'autre reçoit
+   un 409 et ne change rien.
+5. **Aucun montant ne naît d'un constat.** Tout naît à la confirmation, depuis le dernier. Remplacer ne défait donc rien.
+
+| Option | Pour | Contre |
+|---|---|---|
+| Modifier le constat | une seule ligne | on ne sait plus ce qui avait été déclaré, ni ce que l'administratrice a lu |
+| Un état « remplacé » écrit sur l'ancien | se lit d'un coup | un acte se modifie, et deux vérités peuvent se contredire |
+| **Une ligne de plus, l'état se déduit (retenue)** | rien ne se modifie | il faut toujours chercher la dernière |
+
+**Limite de la 0.1.0** : après la confirmation, une erreur sur la date de l'acte, le compromis, la jouissance ou la procuration
+se règle hors du produit. Un mauvais acheteur ou de mauvais droits se corrigent par un nouveau transfert, au jour de l'acte
+rectificatif. À confirmer par un juriste.

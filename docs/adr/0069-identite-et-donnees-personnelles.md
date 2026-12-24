@@ -139,3 +139,14 @@ Décidé **par délégation du PO**. Il précise le point 5 du texte signé et l
 
 **Limite** : celui qui administre le serveur peut modifier cette table (S5). La copie du journal, gardée hors de la
 machine par Sluis, montre qu'une ligne manque. Elle ne dit pas le motif.
+
+## Quatrième amendement du 2026-12-24
+
+Décidé **par délégation du PO**.
+
+1. **La trace de la commande est en ajout seul dans la base.** Le compte de l'application ajoute une ligne à
+   `gestes_du_serveur`. La base lui refuse de la modifier ou de la supprimer. La limite du troisième amendement reste : celui
+   qui administre le serveur le peut.
+2. **Les coordonnées d'un acquéreur suivent le constat qui les porte.** Un constat remplacé perd les siennes dans la
+   transaction du remplacement. Les quatre-vingt-dix jours comptent depuis le constat qui les porte : un nouveau constat
+   redonne les coordonnées, donc un nouveau délai.
