@@ -132,3 +132,22 @@
 - **À relire par le PO** : tout copropriétaire lit le roulement permanent et les frais extraordinaires, comme
   les autres totaux des comptes.
 - **Pas fait** : aucun juriste, aucun comptable n'a relu. Aucun code. Le gate revient à l'Architecte.
+
+## Passe courte : écarts trouvés par l'Analyste
+
+- **Autorisé par** : la mission du coordinateur. Décidé par délégation du PO, à confirmer par un juriste
+  ou par un comptable, comme le modèle le dit.
+- **Fait** :
+  - FR-030, 032, 034 : cinq fondements, annulation avant paiement seulement, plus ancien exercice encore
+    ouvert, mentions de relecture ajoutées.
+  - FR-050 : l'unique administratrice, dont l'exploitant vérifie l'identité ; conseil d'en avoir deux.
+  - FR-013, 033 : l'appel d'un lot en indivision, au nom du mandataire ou du premier inscrit.
+    `titulaire` est rendu même sans vente. Un exemple d'appel pour C2 est ajouté.
+  - FR-043 : tableau complet de C13 et treize cas avec leur résultat. Dans le contrat, un appel parti au
+    nom du vendeur depuis le jour de l'acte passe aussi à l'acheteur.
+  - Modèle : trois mentions de statut, rien d'autre.
+- **Contrôles** : toujours 80 points d'API. 170 égalités recalculées par un script jetable, aucun écart. Les
+  montants des treize cas sont calculés à la main. `harness/ci.sh` reste rouge, pour les mêmes lignes qu'avant.
+- **Limite** : un acte conservatoire ou un jugement n'a pas d'appel à lui dans la 0.1.0, car un appel
+  demande un budget voté. Sa part se demande à la clôture.
+- **Pas fait** : aucun juriste, aucun comptable n'a relu. Aucun code.
