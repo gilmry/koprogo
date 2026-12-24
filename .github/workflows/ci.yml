@@ -125,6 +125,21 @@ jobs:
       - name: Tous les gates bloquants
         run: bash harness/ci.sh
 
+  # Hors ci.sh : une compilation du backend par mutant (AGENTS.md, TST-15).
+  mutants:
+    name: Mutants déclarés
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HARNESS_MEM: 14g
+      HARNESS_JOBS: "4"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Chaque règle cassée fait rougir un test
+        run: bash harness/mutants.sh
+
   test-unit:
     name: Unit Tests
     runs-on: ubuntu-latest

@@ -1,0 +1,113 @@
+# Mutants déclarés (TST-15). Mode d'emploi : AGENTS.md, « Déclarer un mutant ».
+#
+# Une ligne par règle, à sa borne exacte. `note` dit la règle, pas le mutant.
+# Le contrôle du quorum à l'ouverture des votes (`validate_quorum`, plus strict
+# que la loi) n'y est pas : il entre avec TST-10, qui le corrige.
+
+[[mutant]]
+id = "M-majorite-absolue"
+protege = "R-art-3.88-majorites"
+fichier = "backend/src/domain/copropriete/resolution.rs"
+avant = "self.total_voting_power_pour > expressed / dec!(2)"
+apres = "self.total_voting_power_pour >= expressed / dec!(2)"
+tests = ["domain::copropriete::resolution::tests::edge_majorite_absolue_a_egalite_est_rejetee"]
+note = "la moitié pile n'est pas une majorité"
+
+[[mutant]]
+id = "M-deux-tiers"
+protege = "R-art-3.88-majorites"
+fichier = "backend/src/domain/copropriete/resolution.rs"
+avant = ">= dec!(2) / dec!(3)"
+apres = "> dec!(2) / dec!(3)"
+tests = ["domain::copropriete::resolution::tests::edge_deux_tiers_exacts_suffisent"]
+note = "les deux tiers pile suffisent"
+
+[[mutant]]
+id = "M-quatre-cinquiemes"
+protege = "R-art-3.88-majorites"
+fichier = "backend/src/domain/copropriete/resolution.rs"
+avant = ">= dec!(4) / dec!(5)"
+apres = "> dec!(4) / dec!(5)"
+tests = ["domain::copropriete::resolution::tests::edge_quatre_cinquiemes_exacts_suffisent"]
+note = "les quatre cinquièmes pile suffisent"
+
+[[mutant]]
+id = "M-unanimite"
+protege = "R-art-3.88-majorites"
+fichier = "backend/src/domain/copropriete/resolution.rs"
+avant = "(self.total_voting_power_pour - total_voting_power).abs()"
+apres = "(self.total_voting_power_pour - expressed).abs()"
+tests = ["domain::copropriete::resolution::tests::test_unanimity_requires_all_tantiemes_not_just_present"]
+note = "l'unanimité se compte sur toute l'ACP, pas sur les présents"
+
+[[mutant]]
+id = "M-quorum-quotites"
+protege = "R-art-3.87-5-quorum"
+fichier = "backend/src/domain/copropriete/meeting.rs"
+avant = "attended_quotas * dec!(2) >= total_quotas"
+apres = "attended_quotas * dec!(2) > total_quotas"
+tests = ["domain::copropriete::meeting::assert_can_complete_tests::edge_quorum_quotas_exact_50_percent_accepted_with_heads_ok"]
+note = "au moins la moitié des quotes-parts"
+
+[[mutant]]
+id = "M-quorum-tetes"
+protege = "R-art-3.87-5-quorum"
+fichier = "backend/src/domain/copropriete/meeting.rs"
+avant = "present_owners_count * 2 > total_owners_count"
+apres = "present_owners_count * 2 >= total_owners_count"
+tests = ["domain::copropriete::meeting::assert_can_complete_tests::edge_heads_exactly_50_percent_rejected"]
+note = "plus de la moitié des copropriétaires"
+
+[[mutant]]
+id = "M-quorum-trois-quarts"
+protege = "R-art-3.87-5-quorum"
+fichier = "backend/src/domain/copropriete/meeting.rs"
+avant = "attended_quotas * dec!(4) > total_quotas * dec!(3)"
+apres = "attended_quotas * dec!(4) >= total_quotas * dec!(3)"
+tests = ["domain::copropriete::meeting::assert_can_complete_tests::edge_three_quarters_boundary"]
+note = "plus de trois quarts des quotes-parts, seuls"
+
+[[mutant]]
+id = "M-syndic-mandataire"
+protege = "R-art-3.87-7-mandats"
+fichier = "backend/src/domain/copropriete/procurations.rs"
+avant = "if mandats > 0 {"
+apres = "if mandats > 1 {"
+tests = ["domain::copropriete::procurations::tests::security_le_syndic_ne_porte_pas_le_lot_dun_autre"]
+note = "le syndic ne vote pour aucun copropriétaire"
+
+[[mutant]]
+id = "M-procurations-dix-pourcents"
+protege = "R-art-3.87-7-mandats"
+fichier = "backend/src/domain/copropriete/procurations.rs"
+avant = "if poids > seuil {"
+apres = "if poids >= seuil {"
+tests = ["domain::copropriete::procurations::tests::edge_exactement_dix_pourcents_passe"]
+note = "dix pour cent pile n'excède pas dix pour cent"
+
+[[mutant]]
+id = "M-quote-part-indivision"
+protege = "ADR-0010"
+fichier = "backend/src/domain/comptabilite/charge_distribution.rs"
+avant = "Ok((unit_quota / total_tantiemes) * ownership_percentage)"
+apres = "Ok(unit_quota / total_tantiemes)"
+tests = ["domain::comptabilite::charge_distribution::tests::happy_resolve_owner_quota_by_value"]
+note = "deux indivisaires ne paient pas chacun le lot entier"
+
+[[mutant]]
+id = "M-penalite-centime"
+protege = "ADR-0008"
+fichier = "backend/src/domain/comptabilite/payment_reminder.rs"
+avant = ".round_dp_with_strategy(2, RoundingStrategy::MidpointAwayFromZero)"
+apres = ".round_dp_with_strategy(2, RoundingStrategy::MidpointNearestEven)"
+tests = ["domain::comptabilite::payment_reminder::tests::edge_le_demi_centime_exact_est_arrondi_vers_le_haut"]
+note = "le demi-centime monte"
+
+[[mutant]]
+id = "M-role-comptable-communaute"
+protege = "ADR-0052"
+fichier = "backend/src/infrastructure/web/middleware/community_access_guard.rs"
+avant = "active.iter().any(|a| a.role.is_accountant())"
+apres = "false"
+tests = ["infrastructure::web::middleware::community_access_guard::tests::security_pure_accountant_emetteur_is_denied"]
+note = "la garde de rôle retirée : le comptable entre dans la communauté"

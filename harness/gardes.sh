@@ -24,3 +24,5 @@ rust '
   done
   echo "$total gardes"
   if [ -n "$rouges" ]; then echo "rouges :$rouges" >&2; exit 1; fi'
+
+rust 'python3 /depot/harness/mutants.py --racine /depot --ancres'
