@@ -1,98 +1,14 @@
-# Dependabot config — KoproGo
-# https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot-yml-file
-#
-# All PRs target `feature/dev` so they go through the official GitFlow:
-#   feature/dev → dev → integration → staging → production → main
-# Direct dependency bumps to `main` would bypass the CI gates configured in PR-E
-# (ci.yml + security.yml + docker-build-push.yml triggers).
-
+# Correctifs de sécurité seulement : la limite à 0 suspend les PR de version, pas
+# celles de sécurité. À relever quand l'application aura ses dépendances (phase B).
 version: 2
 updates:
-  # Backend dependencies (Rust/Cargo)
-  - package-ecosystem: "cargo"
-    directory: "/backend"
-    target-branch: "feature/dev"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    commit-message:
-      prefix: "chore(deps)"
-      include: "scope"
-    # Group patch + minor bumps — reduces PR noise
-    groups:
-      cargo-patch:
-        update-types:
-          - "patch"
-      cargo-minor:
-        update-types:
-          - "minor"
-
-  # Frontend dependencies (npm)
-  - package-ecosystem: "npm"
-    directory: "/frontend"
-    target-branch: "feature/dev"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    commit-message:
-      prefix: "chore(deps)"
-      include: "scope"
-    groups:
-      npm-patch:
-        update-types:
-          - "patch"
-      npm-minor:
-        update-types:
-          - "minor"
-
-  # GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
-    target-branch: "feature/dev"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "chore(deps)"
-      include: "scope"
-    groups:
-      gh-actions:
-        update-types:
-          - "patch"
-          - "minor"
-
-  # Empreintes des images (EXP-13). Une empreinte figée que personne n'avance
-  # garde aussi ses failles.
-  - package-ecosystem: "docker"
-    directories:
-      - "/backend"
-      - "/frontend"
-      - "/harness"
-    target-branch: "feature/dev"
+    open-pull-requests-limit: 0
+  - package-ecosystem: "pip"
+    directory: "/harness/conception"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 2
-    commit-message:
-      prefix: "chore(deps)"
-      include: "scope"
-    groups:
-      images:
-        patterns:
-          - "*"
-
-  - package-ecosystem: "docker-compose"
-    directories:
-      - "/"
-      - "/infrastructure/_shared/docker-compose"
-      - "/infrastructure/_shared/monitoring"
-    target-branch: "feature/dev"
-    schedule:
-      interval: "monthly"
-    open-pull-requests-limit: 1
-    commit-message:
-      prefix: "chore(deps)"
-      include: "scope"
-    groups:
-      piles:
-        patterns:
-          - "*"
+    open-pull-requests-limit: 0

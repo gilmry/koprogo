@@ -4,10 +4,10 @@
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance / Security
 - **Authors**: @gilmry (décision) + Claude (rédaction)
-- **Related**: #1046, #1057, #1058, #1059, #1060, #694, [ADR 0045](0045-comptabilite-appartient-a-lacp.md),
-  [ADR 0053](0053-acces-acp-refus-par-defaut.md), [ADR 0055](0055-acps-organization-id-cache-du-mandat.md),
-  [ADR 0057](0057-coproprietaire-personne-globale.md)
-- **Remplace, une fois signée**: ADR-007 « Multi-tenancy par organisation_id » de `Maury/architecture.md`
+- **Related**: #1046, #1057, #1058, #1059, #1060, #694, [ADR 0045](https://github.com/gilmry/koprogo/blob/legacy/docs/adr/0045-comptabilite-appartient-a-lacp.md),
+  [ADR 0053](https://github.com/gilmry/koprogo/blob/legacy/docs/adr/0053-acces-acp-refus-par-defaut.md), [ADR 0055](https://github.com/gilmry/koprogo/blob/legacy/docs/adr/0055-acps-organization-id-cache-du-mandat.md),
+  [ADR 0057](https://github.com/gilmry/koprogo/blob/legacy/docs/adr/0057-coproprietaire-personne-globale.md)
+- **Remplace, une fois signée**: ADR-007 « Multi-tenancy par organisation_id » de `Maury/architecture.md`, sur la branche `legacy`
 
 ## Contexte
 
@@ -15,7 +15,7 @@ KoproGo n'est pas un SaaS vendu à des organisations. C'est le jumeau numérique
 de plusieurs ACP, gérées par plusieurs syndics qui en sont les mandataires.
 Tout tient dans l'ACP.
 
-Le dépôt enseigne l'inverse. Mesuré le 2026-12-24 sur `751b9fe8` :
+L'ancien dépôt enseignait l'inverse. Mesuré le 2026-12-24 sur `751b9fe8` :
 
 | Mesure | Organisation | ACP |
 |---|---|---|

@@ -1,42 +1,28 @@
 #!/usr/bin/env bash
-# La commande unique : dit si ce commit est bon. Tous les gates bloquants
-# d'AGENTS.md, du plus rapide au plus long ; le premier rouge arrête tout.
-#
-# Usage : bash harness/ci.sh        (hôte : bash, git, Docker)
-set -euo pipefail
-RACINE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Tous les gates, en local comme en CI. Il faut bash, git et Docker, rien d'autre.
+# Les gates ne dépendent pas l'un de l'autre : ils tournent ensemble.
+# Sortie 0 : vert. Tout autre code : rouge.
+set -uo pipefail
+ici="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+journaux="$(mktemp -d)"
+trap 'rm -rf "$journaux"' EXIT
 
-jouer() {
-  local nom code=0
-  nom="$(basename "$1" .sh)"
-  echo ""
-  echo "▶ $nom"
-  bash "$RACINE/$1" || code=$?
-  if [[ $code -ne 0 ]]; then
-    echo "🔴 $nom (code $code). Rejouer seul : bash $1. Les gates suivants n'ont pas été joués." >&2
-    exit "$code"
-  fi
-}
+gates=(secrets conception)
+declare -A pids
+for gate in "${gates[@]}"; do
+  bash "$ici/$gate.sh" >"$journaux/$gate" 2>&1 &
+  pids[$gate]=$!
+done
 
-jouer harness/secrets.sh
-jouer harness/statique.sh
-jouer harness/format.sh
-jouer harness/sbom.sh
-jouer harness/gardes.sh
-jouer harness/migrations.sh
-jouer harness/audit.sh
-jouer harness/lint.sh
-jouer harness/unit.sh
-jouer harness/contrat.sh
-jouer harness/frontend.sh
+rouges=()
+for gate in "${gates[@]}"; do
+  wait "${pids[$gate]}" || rouges+=("$gate")
+  echo "── $gate"
+  cat "$journaux/$gate"
+done
 
-# Un vert se rattache à un commit. Un arbre modifié n'en est pas un.
-commit="hors git"
-if git -C "$RACINE" rev-parse HEAD >/dev/null 2>&1; then
-  commit="$(git -C "$RACINE" rev-parse --short HEAD)"
+if ((${#rouges[@]})); then
+  echo "ROUGE : ${rouges[*]}" >&2
+  exit 1
 fi
-if [[ -n "$(git -C "$RACINE" status --porcelain 2>/dev/null)" ]]; then
-  commit="$commit, arbre modifié"
-fi
-echo ""
-echo "🟢 tous les gates bloquants sont verts ($commit)."
+echo "tous les gates : vert"
