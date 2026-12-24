@@ -20,6 +20,10 @@
 
 - Modèle, PRD, contrat, ADR 0065 et 0068. Le gate compare maintenant le contrat et la matrice.
 
+## Validation croisée
+
+- Un agent neuf a rendu un FAIL : 34 constats, quatorze décisions pour le PO.
+
 ## Pas fait
 
 - Aucun code. Aucune durée estimée. `legacy` n'a pas été ouverte.

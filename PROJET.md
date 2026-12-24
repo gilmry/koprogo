@@ -41,7 +41,8 @@ kit-origine: —
 ## Position courante
 
 - **Phase / étape** : A, conception. Étape 4, epics et stories.
-- **Prochaine action attendue** : le PO valide les stories. Aucun code avant.
+- **Prochaine action attendue** : le PO tranche D1 à D14, l'agent corrige,
+  puis on revalide. Aucun code avant.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -60,7 +61,7 @@ kit-origine: —
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24 |
 | [Epics et stories](docs/conception/stories/README.md) | 61 stories proposées, à valider |
-| Validation des stories | à faire |
+| [Validation croisée](docs/conception/validation.md) | FAIL le 2026-12-24, quatorze décisions attendues |
 
 ## Gates
 
@@ -75,8 +76,8 @@ stories, matrice des rôles, liens). Les gates du code arrivent avec le kit, en 
 
 ### 🔴 En attente
 
-- **Point** : les stories de la 0.1.0.
-  - **Question** : les valider, après lecture du rapport de validation croisée ?
+- **Point** : quatorze décisions de la validation croisée (D1 à D14).
+  - **Question** : suivre les recommandations du [rapport](docs/conception/validation.md) ?
 
 - **Point** : branches de l'ancien produit et publication du site.
   - **Question** : à montrer sur liste, accord séparé.
