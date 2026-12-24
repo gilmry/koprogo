@@ -140,7 +140,7 @@ d'API par point d'API.
 Le PO a décidé ce que lit un comptable externe (T9), qui signe une requête (G23), qui dépose un rapport de
 contrôle (M22). Est décidé **par délégation du PO** : que le conseil propose un point en son nom (G23), que chacun
 annule son propre brouillon (A2), et sept lectures que le PO doit
-[relire](matrice-des-roles.md#cinq-lectures-à-relire-par-le-po). La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
+[relire](matrice-des-roles.md#lectures-à-relire-par-le-po). La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
 l'origine de chaque changement.
 
 La liste `droits` d'une réponse vient de cette table, par le même code que l'autorisation. Elle aide l'écran à

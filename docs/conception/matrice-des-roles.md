@@ -2,8 +2,8 @@
 
 - **Statut** : validée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
   trois droits validés par le PO et les choix faits par délégation. Chaque changement est tracé
-  [en fin de page](#mise-à-jour-du-2026-12-24). Cinq lectures décidées par délégation du PO sont
-  [à relire par le PO](#cinq-lectures-à-relire-par-le-po).
+  [en fin de page](#mise-à-jour-du-2026-12-24). Sept lectures décidées par délégation du PO sont
+  [à relire par le PO](#lectures-à-relire-par-le-po).
 - **Source** : [modèle de domaine](../domaine/modele-de-domaine.md) (règles T, M, G, S),
   [PRD](prd.md), et la table courte de l'[architecture](architecture.md#qui-peut-quoi), qu'elle
   détaille. En cas d'écart, le modèle signé prime.
@@ -88,7 +88,8 @@ Une personne peut avoir plusieurs titres. Elle agit sous un seul à la fois (T3)
 
 Lire les lots : un copropriétaire voit les lots et leurs quotités. Pour les noms des autres, il demande
 la liste des participants, et sa demande est inscrite (FR-015). L'administratrice y lit la vente à
-confirmer. Avec cette vente, elle confirme l'acte et le nouveau titulaire (C8).
+confirmer. Avec cette vente, elle confirme l'acte et le nouveau titulaire (C8). Elle seule y lit l'adresse et le
+courriel des acquéreurs à inscrire, jusqu'à sa confirmation, quatre-vingt-dix jours au plus (S1).
 
 Inscrire les règles propres : le syndic y inscrit aussi les deux comptes de l'ACP. Un nouveau compte sert sept
 jours après son inscription, le premier tout de suite. Tous sont prévenus aussitôt (C1).
@@ -163,7 +164,13 @@ Inscrire la situation de départ : le syndic, même échu (M2).
 | Déposer un rapport de contrôle | `POST /acps/{acp}/exercices/{exercice}/rapports` | non | oui | oui | non | non | non | non | non |
 | Clore un exercice approuvé | `POST /acps/{acp}/exercices/{exercice}/cloture` | non | non | non | oui | non | non | non | non |
 
-- **Partiel, en lecture** : un copropriétaire lit les charges et les totaux, jamais ce que doit un autre.
+- **Partiel, en lecture** : un copropriétaire lit les charges et les totaux, jamais ce que doit un autre. Parmi ces
+  totaux : le roulement permanent, et les frais extraordinaires, appelés, dépensés et restants (C8, C19).
+- **Soi, pour les appels et sa part** : ce qui concerne ses lots. Quand un lot a plusieurs titulaires, en indivision
+  comme en usufruit, chacun lit les appels, les paiements et l'écart de clôture de ce lot, même au nom d'un autre
+  (C5, C19). Rien d'autre de l'autre personne : ni ses autres lots, ni ses coordonnées, ni son compte bancaire.
+- **Après une vente**, vendeur et acheteur ne lisent rien l'un de l'autre, même pour un appel passé de l'un à l'autre
+  (C8). Chacun lit l'appel qui est à son nom.
 - **Annuler une charge** : le comptable externe et le délégué annulent le brouillon qu'ils ont eux-mêmes encodé
   (A2). Une charge validée demande en plus une décision de l'assemblée, comme pour valider (T4 bis).
 - **Constater un paiement** : vaut aussi pour une dette inscrite à la reprise, avec les mêmes droits. Aucune charge
@@ -207,6 +214,8 @@ Inscrire la situation de départ : le syndic, même échu (M2).
   qui tient une séance dépose les procurations et le PV de cette séance (G19).
 - **Annonces à poster** : le syndic et le conseil voient les noms des personnes sans courriel, sans adresse (S4).
   Pour les autres, cette liste n'est pas montrée.
+- **Lire une vente** : le nom des acquéreurs, jamais leur adresse ni leur courriel, pas même pour le syndic qui les a
+  envoyés (S1). Il en va de même des personnes citées dans les points d'une requête.
 - **Passation** : le syndic sortant remet. Sans successeur, le président de la dernière assemblée
   reçoit et lit (M6).
 
@@ -230,6 +239,10 @@ Inscrire la situation de départ : le syndic, même échu (M2).
 | Ouvrir un dépannage | `POST /depannages` | l'administratrice |
 | Fermer un dépannage | `POST /depannages/{depannage}/fin` | l'administratrice |
 | Lire un dossier de vente par lien | `GET /liens/{jeton}` | le porteur du lien |
+
+**Hors de cette matrice** : créer la première administratrice, et retirer un second facteur perdu. Aucun rôle ne le peut
+dans KoproGo. Seule la personne qui exploite le serveur le fait, par une commande (FR-050,
+[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#troisième-amendement-du-2026-12-24)).
 
 ## Quand la situation change
 
@@ -286,11 +299,14 @@ Décidé par @gilmry le 2026-12-24.
 | La partie adverse est écartée sous tout autre titre | délégation du PO, C15 |
 | Les titres des autres copropriétaires ne se lisent pas dans la liste des titres | conséquence de B9 |
 | Un virement entre les deux comptes de l'ACP demande le pouvoir de payer | conséquence de T4 bis |
+| Tout copropriétaire lit le roulement permanent et les frais extraordinaires | délégation du PO, C8, C19, **à relire** |
+| Chaque titulaire d'un lot lit les appels, les paiements et l'écart de ce lot | délégation du PO, C5, C19, **à relire** |
+| L'administratrice seule lit l'adresse et le courriel d'un acquéreur à inscrire | délégation du PO, S1 |
 | Déclaration à la BCE, assurance et agréation sur une seule route, renommée | conséquence de M12, M19, M20 |
 
-### Cinq lectures à relire par le PO
+### Lectures à relire par le PO
 
-Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
+Il y en a sept. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
 
 | Lecture | Pourquoi | Si le PO dit non |
 |---|---|---|
@@ -299,3 +315,5 @@ Elles sont décidées par délégation du PO. Le PO ne les a pas validées une �
 | Comptes, pour qui peut seulement encoder | une facture ne s'encode pas à l'aveugle | le contrat et T5 changent |
 | Son propre vote | un vote mal noté se voit à temps. À confirmer par le juriste | il ne se voit que sur le papier |
 | Noms à prévenir sur papier, pour le conseil | un syndic peut oublier de poster | le syndic reste seul à le savoir |
+| Roulement permanent et frais extraordinaires de l'ACP, pour tout copropriétaire | des totaux, sans lot ni personne : ils expliquent le roulement rendu à la vente et l'écart de clôture | il lit ces montants sans leur origine ; le contrat les réserve au syndic, au contrôle et aux comptes |
+| Appels, paiements et écart d'un lot, pour chacun de ses titulaires | chacun peut devoir la somme ; sans eux, le solde du lot ne se recalcule pas. À confirmer par le juriste | seul le titulaire à qui l'appel s'adresse les lit ; les autres les demandent au syndic, et C5, C19 et le contrat changent |

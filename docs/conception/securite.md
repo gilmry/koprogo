@@ -180,7 +180,7 @@ n'existe.
 
 Tranchées le 2026-12-24 **par délégation du PO**, chaque fois pour l'option recommandée. Le PO ne les a pas validées une à
 une. B et C ouvrent une lecture : elles sont
-[à relire par le PO](matrice-des-roles.md#cinq-lectures-à-relire-par-le-po).
+[à relire par le PO](matrice-des-roles.md#lectures-à-relire-par-le-po).
 
 **A. Un délai avant d'utiliser un nouveau compte de l'ACP.** Il retarde un geste du syndic. Règle C1.
 

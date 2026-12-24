@@ -118,7 +118,7 @@ Le texte signé reste tel quel au-dessus. Il est complété ainsi.
 ## Second amendement du 2026-12-24
 
 Après la revue de sécurité. Tout est décidé **par délégation du PO**. Les points 1 à 5 ouvrent une lecture : ils sont à
-[relire par le PO](../conception/matrice-des-roles.md#cinq-lectures-à-relire-par-le-po).
+[relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
 
 1. **Convoquer sans syndic** : la personne lit les noms des personnes à convoquer, sans adresse, jusqu'au PV transmis. Cet
    accès vient de l'assemblée qu'elle tient (§ 5), pas de son titre.
@@ -140,7 +140,7 @@ Après la revue de sécurité. Tout est décidé **par délégation du PO**. Les
 ## Troisième amendement du 2026-12-24
 
 Décidé **par délégation du PO**. Le point 1 ouvre une lecture : elle est à
-[relire par le PO](../conception/matrice-des-roles.md#cinq-lectures-à-relire-par-le-po).
+[relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
 
 1. **La portée d'un copropriétaire est son lot, pas son nom.** Il lit les appels, les paiements et l'écart de ses lots
    actuels, même au nom d'un autre titulaire (C5, C19). La requête part des détentions de la personne connectée. Les

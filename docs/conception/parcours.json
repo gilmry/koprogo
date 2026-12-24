@@ -21,7 +21,8 @@
   "t_karim": {"personne": "karim", "role": "comptable"},
   "t_claire": {"personne": "claire", "role": "syndic"},
   "t_anne": {"personne": "anne", "role": "delegue"},
-  "t_ida": {"personne": "ida", "role": "copro"}
+  "t_ida": {"personne": "ida", "role": "copro"},
+  "t_marc": {"personne": "marc", "role": "copro"}
  },
  "parcours": [
   {"numero": 1, "nom": "Une ACP naît", "apres": [], "etapes": [
@@ -107,6 +108,9 @@
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/charges/{charge}/paiement", "chemin": {"charge": "charge"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/appels", "envoie": {"budget": "budget_2027"}, "recoit": {"identifiant": "appel"}},
    {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/appels", "recoit": {"elements.identifiant": "appel"}},
+   {"qui": "marc", "appel": "GET /moi", "recoit": {"personne": "marc", "titres.identifiant": "t_marc", "titres.acp": "acp"}},
+   {"qui": "marc", "titre": "t_marc", "appel": "GET /acps/{acp}/appels", "recoit": {"elements.identifiant": "appel_c2", "elements.titulaire": "eve"}},
+   {"qui": "marc", "titre": "t_marc", "appel": "GET /acps/{acp}/ma-part"},
    {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/ma-part", "recoit": {"parts.charge": "charge", "parts.piece": "facture", "depart_pieces": "releves"}},
    {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/pieces/{piece}", "chemin": {"piece": "facture"}, "selon": "M7"},
    {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/pieces/{piece}", "chemin": {"piece": "releves"}, "selon": "M7"},
@@ -181,12 +185,14 @@
    {"qui": "claire", "titre": "t_claire", "appel": "DELETE /acps/{acp}/ventes/{vente}/lien", "chemin": {"vente": "vente"}},
    {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/ventes/{vente}/lien", "chemin": {"vente": "vente"}, "envoie": {"elements.pieces": "releves"}, "recoit": {"adresse": "jeton_releves"}},
    {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "avis_du_notaire"}},
-   {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/ventes/{vente}/transfert", "chemin": {"vente": "vente"}, "envoie": {"piece": "avis_du_notaire"}},
+   {"qui": "claire", "titre": "t_claire", "appel": "GET /acps/{acp}/assemblees", "recoit": {"elements.identifiant": "ag_du_printemps"}},
+   {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/ventes/{vente}/transfert", "chemin": {"vente": "vente"}, "envoie": {"piece": "avis_du_notaire", "assemblees_avant_acte.assemblee": "ag_du_printemps"}},
    {"qui": "sofia", "appel": "GET /acps/{acp}/lots", "recoit": {"elements.identifiant": "lot_a2", "elements.vente.identifiant": "vente", "elements.vente.piece": "avis_du_notaire"}},
    {"qui": "sofia", "appel": "GET /acps/{acp}/pieces/{piece}", "chemin": {"piece": "avis_du_notaire"}, "selon": "S1"},
    {"qui": "sofia", "appel": "POST /personnes", "recoit": {"identifiant": "ida"}},
    {"qui": "sofia", "appel": "POST /acps/{acp}/lots/{lot}/detentions", "chemin": {"lot": "lot_a2"}, "envoie": {"piece": "avis_du_notaire", "titulaires.personne": "ida", "vente": "vente"}},
    {"qui": "ida", "appel": "GET /moi", "recoit": {"personne": "ida", "titres.identifiant": "t_ida", "titres.acp": "acp"}},
+   {"qui": "ida", "titre": "t_ida", "appel": "GET /acps/{acp}/appels", "recoit": {"elements.identifiant": "appel_passe_a_ida"}},
    {"qui": "ida", "titre": "t_ida", "appel": "GET /acps/{acp}/ma-part"},
    {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "demande_de_nadia"}},
    {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/encaissements", "envoie": {"lot": "lot_a2", "titulaire": "nadia", "piece": "demande_de_nadia"}, "recoit": {"identifiant": "roulement_rendu"}},

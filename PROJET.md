@@ -84,7 +84,7 @@ stories, matrice des rôles, parcours, calculs des exemples, liens). Les gates d
 
 - **Point** : cinq lectures ouvertes par délégation du PO.
   - **Question** : les garder ?
-    La [liste](docs/conception/matrice-des-roles.md#cinq-lectures-à-relire-par-le-po) dit ce que
+    La [liste](docs/conception/matrice-des-roles.md#lectures-à-relire-par-le-po) dit ce que
     change un non.
 
 - **Point** : effacer une seule pièce. La clé par pièce le rend possible, aucun geste ne le fait.
