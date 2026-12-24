@@ -14,6 +14,7 @@ h1 { font-size: 2rem; line-height: 1.2; }
 h2 { font-size: 1.25rem; margin-top: 2.5rem; border-top: 1px solid var(--trait); padding-top: 1.5rem; }
 a { color: var(--lien); }
 li { margin: .5rem 0; }
+video { display: block; width: 100%; max-width: 18rem; height: auto; aspect-ratio: 9 / 16; margin: 1.5rem auto; border-radius: .5rem; background: #14342b; }
 </style>
 </head>
 <body>
@@ -22,6 +23,9 @@ li { margin: .5rem 0; }
 <p>Nous construisons le jumeau numérique de l'association des copropriétaires (ACP) belge :
 un logiciel libre qui connaît la loi, l'applique et le prouve. Il n'y a pas encore
 d'application à installer. Le projet est en conception depuis le 24 décembre 2026.</p>
+<h2>À voir</h2>
+<p><a href="vitrine/"><strong>La vitrine</strong></a> : la maquette à essayer et chaque
+parcours filmé, avec ses commentaires. C'est une maquette, avec des données fictives.</p>
 <h2>À lire</h2>
 <ul>
 <li><a href="https://github.com/gilmry/koprogo/blob/main/ROADMAP.md">Feuille de route</a> : d'abord les ACP de moins de vingt lots</li>
@@ -31,6 +35,13 @@ d'application à installer. Le projet est en conception depuis le 24 décembre 2
 <h2>Pourquoi recommencer</h2>
 <p>Le premier KoproGo a été écrit très vite, sans modèle signé. C'était une erreur, et nous
 la racontons : <a href="https://github.com/gilmry/koprogo/blob/main/docs/enseignement/mode-yolo.md">ce que le mode YOLO nous a appris</a>.</p>
+<video controls playsinline preload="none" width="1080" height="1920"
+ poster="pivot/koprogo-pivot-2026-12-24.jpg" aria-describedby="pivot-resume">
+<source src="pivot/koprogo-pivot-2026-12-24.mp4" type="video/mp4">
+</video>
+<p id="pivot-resume">Le pivot en une minute trente, sans son. L'ancien logiciel était construit
+autour de l'« organisation » cliente. Le nouveau l'est autour de l'ACP : le syndic change,
+elle reste, avec ses données. Et aucun code n'est écrit avant un modèle signé.</p>
 <h2>L'ancien KoproGo</h2>
 <p>Son code et sa documentation sont
 <a href="https://github.com/gilmry/koprogo/tree/legacy">archivés sur la branche legacy</a>.

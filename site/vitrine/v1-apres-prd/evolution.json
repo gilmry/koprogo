@@ -1,0 +1,2927 @@
+{
+ "avant": {
+  "nom": "contrat signé, avant la validation croisée",
+  "commit": "e2d86c16"
+ },
+ "apres": {
+  "nom": "version 1, après le PRD",
+  "commit": "9d5f08f3"
+ },
+ "totaux": {
+  "operations_avant": 80,
+  "operations_apres": 80,
+  "changements": 305,
+  "sans_raison": 36,
+  "par_genre": {
+   "operation_renommee": 2,
+   "champ_renomme": 4,
+   "forme_ajoutee": 24,
+   "forme_retiree": 2,
+   "champ_ajoute": 175,
+   "champ_retire": 5,
+   "reglage_change": 34,
+   "valeurs_changees": 19,
+   "devenu_facultatif": 40
+  }
+ },
+ "themes": [
+  {
+   "titre": "Une arrivée tardive se note, une erreur de séance se corrige",
+   "gens": "Lin arrive à 20 h 20 : l'heure est notée, et Lin vote la suite. Une erreur se corrige tant que le procès-verbal n'est pas signé, et la trace reste.",
+   "genre": "décision",
+   "source": "D11, puis choix par délégation pour l'effet sur le quorum (règle G17)"
+  },
+  {
+   "titre": "Les preuves du syndic s'ajoutent au fil du temps",
+   "gens": "Claire dépose son assurance aujourd'hui, son agréation plus tard. Chacun voit ce qui manque.",
+   "genre": "constat",
+   "source": "constat 12 de la validation croisée"
+  },
+  {
+   "titre": "Une personne sans compte se cite par son nom",
+   "gens": "Un réparateur, une personne qui vote par procuration ou une partie adverse n'ont pas besoin d'un compte : leur nom suffit. Qui reçoit un accès est inscrit par l'administratrice.",
+   "genre": "décision",
+   "source": "D1 (règles A5 et T10)"
+  },
+  {
+   "titre": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "gens": "Sofia n'a de titre dans aucun immeuble. L'administratrice inscrit les ACP et les titres, sans se faire passer pour quelqu'un d'autre.",
+   "genre": "décision",
+   "source": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "titre": "Un titre attend sa confirmation",
+   "gens": "L'assemblée nomme Claire : le titre est prêt, mais n'ouvre rien tant que l'administratrice n'a pas lu le procès-verbal signé.",
+   "genre": "décision",
+   "source": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "titre": "Chaque titre dit ce qu'il permet",
+   "gens": "La délégation d'Anne dit : encoder, et rien d'autre. Un syndic provisoire a une mission écrite par le juge.",
+   "genre": "constat",
+   "source": "constats 16 et 17 de la validation croisée"
+  },
+  {
+   "titre": "Mandat échu : l'urgent, avec un motif visible",
+   "gens": "La chaudière tombe en panne et le mandat est fini. Bruno peut faire réparer, mais son motif est lu par tous.",
+   "genre": "décision",
+   "source": "D10 (règle M3)"
+  },
+  {
+   "titre": "Sans courriel, tout arrive sur papier",
+   "gens": "Omar n'a pas de courriel. KoproGo l'inscrit quand même, et dit quelles lettres poster.",
+   "genre": "décision",
+   "source": "D12"
+  },
+  {
+   "titre": "La vente d'un lot va au bout",
+   "gens": "Six informations avant la vente, quatre relevés à l'acte. Le syndic constate, l'administratrice confirme, et le partage entre vendeur et acheteur montre son calcul.",
+   "genre": "décision",
+   "source": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "titre": "Les comptes de départ tombent juste",
+   "gens": "L'argent en banque et ce qu'on doit à l'immeuble égalent les deux fonds et les dettes. Sinon, KoproGo refuse de démarrer.",
+   "genre": "décision",
+   "source": "D6 (règle C19)"
+  },
+  {
+   "titre": "Une décision d'avant KoproGo garde sa valeur",
+   "gens": "Le budget voté en 2026 se recopie avec son procès-verbal, et s'affiche partout comme antérieur.",
+   "genre": "délégation",
+   "source": "choix par délégation du PO (règle A8)"
+  },
+  {
+   "titre": "Un seul devis : permis, avec un motif lu par tous",
+   "gens": "Si une seule entreprise a répondu, le syndic l'écrit, et chacun peut le lire.",
+   "genre": "décision",
+   "source": "D14 (règle C6)"
+  },
+  {
+   "titre": "Le seuil de mise en concurrence cite sa décision",
+   "gens": "Le montant à partir duquel il faut plusieurs devis vient d'un vote, et ce vote est cité.",
+   "genre": "décision",
+   "source": "D8"
+  },
+  {
+   "titre": "Un jugement s'inscrit sans passer par le syndic qu'il écarte",
+   "gens": "Le syndic ou l'administratrice l'inscrit, sur pièce.",
+   "genre": "décision",
+   "source": "D13"
+  },
+  {
+   "titre": "Qui peut déposer une pièce",
+   "gens": "Un copropriétaire dépose son accord au courriel. La personne qui tient la séance dépose les procurations et le PV signé.",
+   "genre": "décision",
+   "source": "D2"
+  },
+  {
+   "titre": "En procès contre l'immeuble, on ne lit pas son avocat",
+   "gens": "La partie adverse est connue par son nom, et les courriers de l'avocat lui sont fermés.",
+   "genre": "décision",
+   "source": "D9 (règle C15)"
+  },
+  {
+   "titre": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "gens": "Nadia dépose elle-même la lettre signée, avec les points voulus. L'immeuble voit la demande et sa date limite.",
+   "genre": "droit",
+   "source": "droit validé (règle G3) et D3"
+  },
+  {
+   "titre": "Les propositions se relisent",
+   "gens": "Une idée envoyée au syndic ne se perd plus : on voit si elle est à l'ordre du jour. Le conseil peut aussi proposer, en son nom.",
+   "genre": "constat",
+   "source": "constat 15, et choix par délégation pour le conseil (règle G23)"
+  },
+  {
+   "titre": "Chaque part montre d'où elle vient",
+   "gens": "Nadia voit la facture, la règle de partage et la pièce derrière chaque euro.",
+   "genre": "constat",
+   "source": "constat 19"
+  },
+  {
+   "titre": "Le numéro de compte se vérifie au paiement",
+   "gens": "Si l'IBAN change entre la facture et le paiement, KoproGo bloque : c'est le piège de la fausse facture.",
+   "genre": "constat",
+   "source": "constat 5"
+  },
+  {
+   "titre": "Un paiement noté deux fois s'annule",
+   "gens": "Chaque mouvement a son identifiant. L'erreur s'annule, et reste écrite.",
+   "genre": "constat",
+   "source": "constat 6"
+  },
+  {
+   "titre": "Le budget est relié à son vote",
+   "gens": "Chaque ligne dit qui la paie, et le budget cite la décision qui l'a voté.",
+   "genre": "constat",
+   "source": "constat 18"
+  },
+  {
+   "titre": "Quand les lots changent, l'acte dit d'où ils viennent",
+   "gens": "Diviser ou transformer un lot demande une décision ou un jugement, cité dans le nouvel acte.",
+   "genre": "constat",
+   "source": "constat 24, et choix par délégation (règle B2)"
+  },
+  {
+   "titre": "Le règlement de l'immeuble entre dans KoproGo",
+   "gens": "Ses clauses particulières ont enfin une place, avec la pièce qui les prouve.",
+   "genre": "constat",
+   "source": "constat 13"
+  },
+  {
+   "titre": "L'année comptable suit le règlement",
+   "gens": "Un exercice dure douze mois et commence quand le règlement le dit, sinon le 1er janvier.",
+   "genre": "délégation",
+   "source": "choix par délégation du PO (règle C20)"
+  },
+  {
+   "titre": "Le solde se régularise à la clôture",
+   "gens": "L'écart entre les appels et la vraie part de chacun est rendu ou réclamé.",
+   "genre": "délégation",
+   "source": "choix par délégation du PO (règle C19)"
+  },
+  {
+   "titre": "Unanimité manquée par des absences : une seconde séance",
+   "gens": "Si tous les présents étaient d'accord, une nouvelle assemblée peut décider.",
+   "genre": "constat",
+   "source": "constat 28"
+  },
+  {
+   "titre": "Participer à distance, entendre les occupants",
+   "gens": "La séance note qui suit à distance, et ce que les occupants ont fait savoir.",
+   "genre": "constat",
+   "source": "constat 26"
+  },
+  {
+   "titre": "Le dossier transmis dit ce qu'il contient",
+   "gens": "Pour chaque élément : présent, ou manquant avec une explication. Et l'immeuble sait où trouver le dossier.",
+   "genre": "constat",
+   "source": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "titre": "Tout copropriétaire peut lire les contrats",
+   "gens": "Prestataire, dates, pièce, avis du syndic : la fiche du contrat est complète.",
+   "genre": "décision",
+   "source": "décision du PO (règle C18)"
+  }
+ ],
+ "changements": [
+  {
+   "genre": "operation_renommee",
+   "ou": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+   "avant": "POST /acps/{acp}/assemblees/{assemblee}/departs",
+   "apres": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+   "theme": "Une arrivée tardive se note, une erreur de séance se corrige",
+   "raison": "D11, puis choix par délégation pour l'effet sur le quorum (règle G17)"
+  },
+  {
+   "genre": "operation_renommee",
+   "ou": "PUT /acps/{acp}/preuves-du-syndic",
+   "avant": "PUT /acps/{acp}/declaration-bce",
+   "apres": "PUT /acps/{acp}/preuves-du-syndic",
+   "theme": "Les preuves du syndic s'ajoutent au fil du temps",
+   "raison": "constat 12 de la validation croisée"
+  },
+  {
+   "genre": "champ_renomme",
+   "ou": "AcpDemande",
+   "champ": "fichier",
+   "avant": "piece",
+   "apres": "fichier",
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_renomme",
+   "ou": "Passation",
+   "champ": "elements",
+   "avant": "presents",
+   "apres": "elements",
+   "theme": "Le dossier transmis dit ce qu'il contient",
+   "raison": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "genre": "champ_renomme",
+   "ou": "RemiseDemande",
+   "champ": "elements",
+   "avant": "pieces",
+   "apres": "elements",
+   "theme": "Le dossier transmis dit ce qu'il contient",
+   "raison": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "genre": "champ_renomme",
+   "ou": "RequeteDemande",
+   "champ": "points",
+   "avant": "objet",
+   "apres": "points",
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "Acquereur",
+   "champs": 5,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "AgreationSaisie",
+   "champs": 2,
+   "theme": "Les preuves du syndic s'ajoutent au fil du temps",
+   "raison": "constat 12 de la validation croisée"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "AssuranceSaisie",
+   "champs": 2,
+   "theme": "Les preuves du syndic s'ajoutent au fil du temps",
+   "raison": "constat 12 de la validation croisée"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "ClauseRoi",
+   "champs": 3,
+   "theme": "Le règlement de l'immeuble entre dans KoproGo",
+   "raison": "constat 13"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "ContratDuSyndic",
+   "champs": 5,
+   "theme": "Participer à distance, entendre les occupants",
+   "raison": "constat 26"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "DecisionAnterieure",
+   "champs": 3,
+   "theme": "Une décision d'avant KoproGo garde sa valeur",
+   "raison": "choix par délégation du PO (règle A8)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "DecisionVisee",
+   "champs": 2,
+   "theme": "Un jugement s'inscrit sans passer par le syndic qu'il écarte",
+   "raison": "D13"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "DeclarationBceSaisie",
+   "champs": 3,
+   "theme": "Les preuves du syndic s'ajoutent au fil du temps",
+   "raison": "constat 12 de la validation croisée"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "ElementDossier",
+   "champs": 4,
+   "theme": "Le dossier transmis dit ce qu'il contient",
+   "raison": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "ElementVente",
+   "champs": 5,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "FondementActe",
+   "champs": 3,
+   "theme": "Quand les lots changent, l'acte dit d'où ils viennent",
+   "raison": "constat 24, et choix par délégation (règle B2)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "MandatPropose",
+   "champs": 9,
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "MouvementSeance",
+   "champs": 3,
+   "theme": "Une arrivée tardive se note, une erreur de séance se corrige",
+   "raison": "D11, puis choix par délégation pour l'effet sur le quorum (règle G17)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "MouvementSeanceDemande",
+   "champs": 8,
+   "theme": "Une arrivée tardive se note, une erreur de séance se corrige",
+   "raison": "D11, puis choix par délégation pour l'effet sur le quorum (règle G17)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "POST /acps/{acp}/charges/{charge}/validation, corps",
+   "champs": 0,
+   "theme": "Mandat échu : l'urgent, avec un motif visible",
+   "raison": "D10 (règle M3)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "PersonneCitee",
+   "champs": 3,
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "PresenceNotee",
+   "champs": 7,
+   "theme": "Une arrivée tardive se note, une erreur de séance se corrige",
+   "raison": "D11, puis choix par délégation pour l'effet sur le quorum (règle G17)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "PreuvesDemande",
+   "champs": 3,
+   "theme": "Les preuves du syndic s'ajoutent au fil du temps",
+   "raison": "constat 12 de la validation croisée"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "PreuvesDuSyndic",
+   "champs": 6,
+   "theme": "Les preuves du syndic s'ajoutent au fil du temps",
+   "raison": "constat 12 de la validation croisée"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "Reprise",
+   "champs": 17,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "Supplement",
+   "champs": 2,
+   "theme": "Participer à distance, entendre les occupants",
+   "raison": "constat 26"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "TitulaireDemande",
+   "champs": 4,
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "ValidationDemande",
+   "champs": 3,
+   "theme": "Mandat échu : l'urgent, avec un motif visible",
+   "raison": "D10 (règle M3)"
+  },
+  {
+   "genre": "forme_ajoutee",
+   "ou": "VenteDuLot",
+   "champs": 6,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "forme_retiree",
+   "ou": "DeclarationBceDemande",
+   "champs": 3,
+   "theme": "Les preuves du syndic s'ajoutent au fil du temps",
+   "raison": "constat 12 de la validation croisée"
+  },
+  {
+   "genre": "forme_retiree",
+   "ou": "DepartDemande",
+   "champs": 2,
+   "theme": "Une arrivée tardive se note, une erreur de séance se corrige",
+   "raison": "D11, puis choix par délégation pour l'effet sur le quorum (règle G17)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Acp",
+   "champ": "exercice",
+   "requis": false,
+   "theme": "L'année comptable suit le règlement",
+   "raison": "choix par délégation du PO (règle C20)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Acp",
+   "champ": "nom_syndic",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Acp",
+   "champ": "passation",
+   "requis": false,
+   "theme": "Le dossier transmis dit ce qu'il contient",
+   "raison": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ActeDeBase",
+   "champ": "associations_partielles",
+   "requis": true,
+   "theme": "Quand les lots changent, l'acte dit d'où ils viennent",
+   "raison": "constat 24, et choix par délégation (règle B2)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ActeDeBase",
+   "champ": "fondement",
+   "requis": false,
+   "theme": "Quand les lots changent, l'acte dit d'où ils viennent",
+   "raison": "constat 24, et choix par délégation (règle B2)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ActeDeBase",
+   "champ": "piece",
+   "requis": true,
+   "theme": "Quand les lots changent, l'acte dit d'où ils viennent",
+   "raison": "constat 24, et choix par délégation (règle B2)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ActeDeBase",
+   "champ": "remplace",
+   "requis": false,
+   "theme": "Quand les lots changent, l'acte dit d'où ils viennent",
+   "raison": "constat 24, et choix par délégation (règle B2)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Assemblee",
+   "champ": "lieu_distant",
+   "requis": false,
+   "theme": "Participer à distance, entendre les occupants",
+   "raison": "constat 26"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Assemblee",
+   "champ": "observations_occupants",
+   "requis": false,
+   "theme": "Participer à distance, entendre les occupants",
+   "raison": "constat 26"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Assemblee",
+   "champ": "presences",
+   "requis": false,
+   "theme": "Une arrivée tardive se note, une erreur de séance se corrige",
+   "raison": "D11, puis choix par délégation pour l'effet sur le quorum (règle G17)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Assemblee",
+   "champ": "proces_verbal",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Assemblee",
+   "champ": "quorum",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Assemblee",
+   "champ": "requete",
+   "requis": false,
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "AssembleeDemande",
+   "champ": "raison",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "AssembleeDemande",
+   "champ": "requete",
+   "requis": false,
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Budget",
+   "champ": "decision",
+   "requis": false,
+   "theme": "Le budget est relié à son vote",
+   "raison": "constat 18"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Budget",
+   "champ": "decision_anterieure",
+   "requis": false,
+   "theme": "Une décision d'avant KoproGo garde sa valeur",
+   "raison": "choix par délégation du PO (règle A8)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Budget",
+   "champ": "lignes",
+   "requis": true,
+   "theme": "Le budget est relié à son vote",
+   "raison": "constat 18"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Budget",
+   "champ": "point",
+   "requis": false,
+   "theme": "Le budget est relié à son vote",
+   "raison": "constat 18"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "BudgetDemande",
+   "champ": "decision_anterieure",
+   "requis": false,
+   "theme": "Une décision d'avant KoproGo garde sa valeur",
+   "raison": "choix par délégation du PO (règle A8)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "BudgetDemande",
+   "champ": "point",
+   "requis": false,
+   "theme": "Le budget est relié à son vote",
+   "raison": "constat 18"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "cle",
+   "requis": false,
+   "theme": "Le budget est relié à son vote",
+   "raison": "constat 18"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "contrat",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "date",
+   "requis": true,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "fondement",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "fonds",
+   "requis": true,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "fournisseur",
+   "requis": true,
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "iban",
+   "requis": false,
+   "theme": "Le numéro de compte se vérifie au paiement",
+   "raison": "constat 5"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "iban_change",
+   "requis": true,
+   "theme": "Le numéro de compte se vérifie au paiement",
+   "raison": "constat 5"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "litige",
+   "requis": false,
+   "theme": "En procès contre l'immeuble, on ne lit pas son avocat",
+   "raison": "D9 (règle C15)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "motif_urgence",
+   "requis": false,
+   "theme": "Mandat échu : l'urgent, avec un motif visible",
+   "raison": "D10 (règle M3)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "par_moi",
+   "requis": true,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "periode_debut",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "periode_fin",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Charge",
+   "champ": "piece",
+   "requis": true,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ChargeDemande",
+   "champ": "litige",
+   "requis": false,
+   "theme": "En procès contre l'immeuble, on ne lit pas son avocat",
+   "raison": "D9 (règle C15)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ChargeDemande",
+   "champ": "motif_urgence",
+   "requis": false,
+   "theme": "Mandat échu : l'urgent, avec un motif visible",
+   "raison": "D10 (règle M3)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ChargeDemande",
+   "champ": "periode_debut",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ChargeDemande",
+   "champ": "periode_fin",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Contrat",
+   "champ": "cahier_des_charges",
+   "requis": false,
+   "theme": "Tout copropriétaire peut lire les contrats",
+   "raison": "décision du PO (règle C18)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Contrat",
+   "champ": "contrat_du_syndic",
+   "requis": false,
+   "theme": "Participer à distance, entendre les occupants",
+   "raison": "constat 26"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Contrat",
+   "champ": "debut",
+   "requis": true,
+   "theme": "Tout copropriétaire peut lire les contrats",
+   "raison": "décision du PO (règle C18)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Contrat",
+   "champ": "decision",
+   "requis": false,
+   "theme": "Tout copropriétaire peut lire les contrats",
+   "raison": "décision du PO (règle C18)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Contrat",
+   "champ": "decision_anterieure",
+   "requis": false,
+   "theme": "Une décision d'avant KoproGo garde sa valeur",
+   "raison": "choix par délégation du PO (règle A8)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Contrat",
+   "champ": "devis",
+   "requis": false,
+   "theme": "Un seul devis : permis, avec un motif lu par tous",
+   "raison": "D14 (règle C6)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Contrat",
+   "champ": "evaluation",
+   "requis": false,
+   "theme": "Tout copropriétaire peut lire les contrats",
+   "raison": "décision du PO (règle C18)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Contrat",
+   "champ": "lie_au_syndic",
+   "requis": true,
+   "theme": "Tout copropriétaire peut lire les contrats",
+   "raison": "décision du PO (règle C18)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Contrat",
+   "champ": "motif_devis_unique",
+   "requis": false,
+   "theme": "Un seul devis : permis, avec un motif lu par tous",
+   "raison": "D14 (règle C6)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Contrat",
+   "champ": "piece",
+   "requis": true,
+   "theme": "Tout copropriétaire peut lire les contrats",
+   "raison": "décision du PO (règle C18)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Contrat",
+   "champ": "prestataire",
+   "requis": true,
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Contrat",
+   "champ": "regulier",
+   "requis": true,
+   "theme": "Tout copropriétaire peut lire les contrats",
+   "raison": "décision du PO (règle C18)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ContratDemande",
+   "champ": "contrat_du_syndic",
+   "requis": false,
+   "theme": "Participer à distance, entendre les occupants",
+   "raison": "constat 26"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ContratDemande",
+   "champ": "decision_anterieure",
+   "requis": false,
+   "theme": "Une décision d'avant KoproGo garde sa valeur",
+   "raison": "choix par délégation du PO (règle A8)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ContratDemande",
+   "champ": "motif_devis_unique",
+   "requis": false,
+   "theme": "Un seul devis : permis, avec un motif lu par tous",
+   "raison": "D14 (règle C6)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Decision",
+   "champ": "piece",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Decision",
+   "champ": "rang",
+   "requis": true,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "DetentionDemande",
+   "champ": "vente",
+   "requis": false,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "DossierVente",
+   "champ": "elements",
+   "requis": true,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "DossierVente",
+   "champ": "etape",
+   "requis": true,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "DossierVente",
+   "champ": "participants",
+   "requis": false,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Echeance",
+   "champ": "modele",
+   "requis": false,
+   "theme": "Participer à distance, entendre les occupants",
+   "raison": "constat 26"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Echeance",
+   "champ": "objet",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "EtatComptes",
+   "champ": "autres_creances_centimes",
+   "requis": true,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "EtatComptes",
+   "champ": "compte_reserve_centimes",
+   "requis": true,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "EtatComptes",
+   "champ": "compte_roulement_centimes",
+   "requis": true,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "EtatComptes",
+   "champ": "debut",
+   "requis": true,
+   "theme": "L'année comptable suit le règlement",
+   "raison": "choix par délégation du PO (règle C20)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "EtatComptes",
+   "champ": "dettes_centimes",
+   "requis": true,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "EtatComptes",
+   "champ": "fin",
+   "requis": true,
+   "theme": "L'année comptable suit le règlement",
+   "raison": "choix par délégation du PO (règle C20)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "EtatComptes",
+   "champ": "regularisations",
+   "requis": false,
+   "theme": "Le solde se régularise à la clôture",
+   "raison": "choix par délégation du PO (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "EtatComptes",
+   "champ": "reprise",
+   "requis": false,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "EtatComptes",
+   "champ": "tresorerie_centimes",
+   "requis": true,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "GET /liens/{jeton}, demande",
+   "champ": "piece (query)",
+   "requis": false,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "JugementDemande",
+   "champ": "numero_de_role",
+   "requis": false,
+   "theme": "Un jugement s'inscrit sans passer par le syndic qu'il écarte",
+   "raison": "D13"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "JugementDemande",
+   "champ": "vise",
+   "requis": false,
+   "theme": "Un jugement s'inscrit sans passer par le syndic qu'il écarte",
+   "raison": "D13"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "LienDemande",
+   "champ": "elements",
+   "requis": true,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "LienDemande",
+   "champ": "etape",
+   "requis": true,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "LienDemande",
+   "champ": "participants",
+   "requis": false,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "LigneBudget",
+   "champ": "cle",
+   "requis": false,
+   "theme": "Le budget est relié à son vote",
+   "raison": "constat 18"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Litige",
+   "champ": "numero_de_role",
+   "requis": false,
+   "theme": "En procès contre l'immeuble, on ne lit pas son avocat",
+   "raison": "D9 (règle C15)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Litige",
+   "champ": "partie_adverse",
+   "requis": false,
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Litige",
+   "champ": "pieces",
+   "requis": false,
+   "theme": "En procès contre l'immeuble, on ne lit pas son avocat",
+   "raison": "D9 (règle C15)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "LitigeDemande",
+   "champ": "numero_de_role",
+   "requis": false,
+   "theme": "En procès contre l'immeuble, on ne lit pas son avocat",
+   "raison": "D9 (règle C15)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Lot",
+   "champ": "vente",
+   "requis": false,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "LotSaisi",
+   "champ": "issu_de",
+   "requis": false,
+   "theme": "Quand les lots changent, l'acte dit d'où ils viennent",
+   "raison": "constat 24, et choix par délégation (règle B2)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "MaPart",
+   "champ": "depart_centimes",
+   "requis": true,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "MaPart",
+   "champ": "depart_le",
+   "requis": true,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "MaPart",
+   "champ": "depart_pieces",
+   "requis": true,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "MaPart",
+   "champ": "paiements",
+   "requis": true,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "MaPart",
+   "champ": "regularisation_centimes",
+   "requis": false,
+   "theme": "Le solde se régularise à la clôture",
+   "raison": "choix par délégation du PO (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Mouvement",
+   "champ": "doublon_de",
+   "requis": false,
+   "theme": "Un paiement noté deux fois s'annule",
+   "raison": "constat 6"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Mouvement",
+   "champ": "identifiant",
+   "requis": true,
+   "theme": "Un paiement noté deux fois s'annule",
+   "raison": "constat 6"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "OuvertureDemande",
+   "champ": "a_distance",
+   "requis": false,
+   "theme": "Participer à distance, entendre les occupants",
+   "raison": "constat 26"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "OuvertureDemande",
+   "champ": "observations_occupants",
+   "requis": false,
+   "theme": "Participer à distance, entendre les occupants",
+   "raison": "constat 26"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "PageAssemblee",
+   "champ": "propositions",
+   "requis": false,
+   "theme": "Les propositions se relisent",
+   "raison": "constat 15, et choix par délégation pour le conseil (règle G23)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "PageAssemblee",
+   "champ": "requetes",
+   "requis": false,
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "PaiementDemande",
+   "champ": "iban",
+   "requis": false,
+   "theme": "Le numéro de compte se vérifie au paiement",
+   "raison": "constat 5"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Part",
+   "champ": "charge",
+   "requis": true,
+   "theme": "Chaque part montre d'où elle vient",
+   "raison": "constat 19"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Part",
+   "champ": "cle",
+   "requis": true,
+   "theme": "Chaque part montre d'où elle vient",
+   "raison": "constat 19"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Part",
+   "champ": "fonds",
+   "requis": true,
+   "theme": "Chaque part montre d'où elle vient",
+   "raison": "constat 19"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Part",
+   "champ": "libelle",
+   "requis": true,
+   "theme": "Chaque part montre d'où elle vient",
+   "raison": "constat 19"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Part",
+   "champ": "piece",
+   "requis": true,
+   "theme": "Chaque part montre d'où elle vient",
+   "raison": "constat 19"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Participant",
+   "champ": "personne",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Passation",
+   "champ": "elements[]",
+   "requis": true,
+   "theme": "Le dossier transmis dit ce qu'il contient",
+   "raison": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Piece",
+   "champ": "lisible_par",
+   "requis": false,
+   "theme": "Qui peut déposer une pièce",
+   "raison": "D2"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Piece",
+   "champ": "litige",
+   "requis": false,
+   "theme": "En procès contre l'immeuble, on ne lit pas son avocat",
+   "raison": "D9 (règle C15)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "PieceDemande",
+   "champ": "litige",
+   "requis": false,
+   "theme": "En procès contre l'immeuble, on ne lit pas son avocat",
+   "raison": "D9 (règle C15)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Point",
+   "champ": "cle",
+   "requis": false,
+   "theme": "Le budget est relié à son vote",
+   "raison": "constat 18"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Point",
+   "champ": "mandat",
+   "requis": false,
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Point",
+   "champ": "personne_concernee",
+   "requis": false,
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Point",
+   "champ": "pieces",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Point",
+   "champ": "proposition",
+   "requis": false,
+   "theme": "Les propositions se relisent",
+   "raison": "constat 15, et choix par délégation pour le conseil (règle G23)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Point",
+   "champ": "vote",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "PointDemande",
+   "champ": "a_inscrire",
+   "requis": false,
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "PointDemande",
+   "champ": "mandat",
+   "requis": false,
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "PointDemande",
+   "champ": "proposition",
+   "requis": false,
+   "theme": "Les propositions se relisent",
+   "raison": "constat 15, et choix par délégation pour le conseil (règle G23)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "PointDemande",
+   "champ": "remplace",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ProcesVerbal",
+   "champ": "a_poster",
+   "requis": true,
+   "theme": "Sans courriel, tout arrive sur papier",
+   "raison": "D12"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ProcesVerbal",
+   "champ": "piece",
+   "requis": false,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ProcesVerbal",
+   "champ": "titres_a_confirmer",
+   "requis": false,
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Proposition",
+   "champ": "au_nom_du_conseil",
+   "requis": true,
+   "theme": "Les propositions se relisent",
+   "raison": "constat 15, et choix par délégation pour le conseil (règle G23)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Proposition",
+   "champ": "intitule",
+   "requis": true,
+   "theme": "Les propositions se relisent",
+   "raison": "constat 15, et choix par délégation pour le conseil (règle G23)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Proposition",
+   "champ": "motif",
+   "requis": true,
+   "theme": "Les propositions se relisent",
+   "raison": "constat 15, et choix par délégation pour le conseil (règle G23)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Proposition",
+   "champ": "nature",
+   "requis": false,
+   "theme": "Les propositions se relisent",
+   "raison": "constat 15, et choix par délégation pour le conseil (règle G23)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Proposition",
+   "champ": "pieces",
+   "requis": false,
+   "theme": "Les propositions se relisent",
+   "raison": "constat 15, et choix par délégation pour le conseil (règle G23)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Proposition",
+   "champ": "point",
+   "requis": false,
+   "theme": "Les propositions se relisent",
+   "raison": "constat 15, et choix par délégation pour le conseil (règle G23)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "PropositionDemande",
+   "champ": "nature",
+   "requis": false,
+   "theme": "Les propositions se relisent",
+   "raison": "constat 15, et choix par délégation pour le conseil (règle G23)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "PropositionDemande",
+   "champ": "pieces",
+   "requis": false,
+   "theme": "Les propositions se relisent",
+   "raison": "constat 15, et choix par délégation pour le conseil (règle G23)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Regle",
+   "champ": "clauses",
+   "requis": false,
+   "theme": "Le règlement de l'immeuble entre dans KoproGo",
+   "raison": "constat 13"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Regle",
+   "champ": "exercice_debut",
+   "requis": true,
+   "theme": "L'année comptable suit le règlement",
+   "raison": "choix par délégation du PO (règle C20)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Regle",
+   "champ": "piece",
+   "requis": true,
+   "theme": "Le règlement de l'immeuble entre dans KoproGo",
+   "raison": "constat 13"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Regle",
+   "champ": "seuil_concurrence_centimes",
+   "requis": false,
+   "theme": "Le seuil de mise en concurrence cite sa décision",
+   "raison": "D8"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Regle",
+   "champ": "seuil_decision",
+   "requis": false,
+   "theme": "Le seuil de mise en concurrence cite sa décision",
+   "raison": "D8"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Regle",
+   "champ": "seuil_piece",
+   "requis": false,
+   "theme": "Le seuil de mise en concurrence cite sa décision",
+   "raison": "D8"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "RegleDemande",
+   "champ": "clauses",
+   "requis": false,
+   "theme": "Le règlement de l'immeuble entre dans KoproGo",
+   "raison": "constat 13"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "RegleDemande",
+   "champ": "exercice_debut",
+   "requis": false,
+   "theme": "L'année comptable suit le règlement",
+   "raison": "choix par délégation du PO (règle C20)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "RegleDemande",
+   "champ": "seuil_decision",
+   "requis": false,
+   "theme": "Le seuil de mise en concurrence cite sa décision",
+   "raison": "D8"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "RegleDemande",
+   "champ": "seuil_piece",
+   "requis": false,
+   "theme": "Le seuil de mise en concurrence cite sa décision",
+   "raison": "D8"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "RemiseDemande",
+   "champ": "elements[]",
+   "requis": true,
+   "theme": "Le dossier transmis dit ce qu'il contient",
+   "raison": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "RepriseDemande",
+   "champ": "autres_creances_centimes",
+   "requis": false,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "RepriseDemande",
+   "champ": "compte_reserve_centimes",
+   "requis": true,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "RepriseDemande",
+   "champ": "compte_roulement_centimes",
+   "requis": true,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "RepriseDemande",
+   "champ": "especes_centimes",
+   "requis": true,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "RepriseDemande",
+   "champ": "remplace",
+   "requis": false,
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Requete",
+   "champ": "cosignataires",
+   "requis": true,
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Requete",
+   "champ": "etat",
+   "requis": true,
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Requete",
+   "champ": "points",
+   "requis": true,
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Requete",
+   "champ": "recommande_recu_le",
+   "requis": false,
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "RequeteDemande",
+   "champ": "piece",
+   "requis": true,
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "RequeteDemande",
+   "champ": "points[]",
+   "requis": true,
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "ResultatVote",
+   "champ": "seconde_seance_apres",
+   "requis": false,
+   "theme": "Unanimité manquée par des absences : une seconde séance",
+   "raison": "constat 28"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Titre",
+   "champ": "a_inscrire",
+   "requis": false,
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Titre",
+   "champ": "decision",
+   "requis": false,
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Titre",
+   "champ": "mission_texte",
+   "requis": false,
+   "theme": "Chaque titre dit ce qu'il permet",
+   "raison": "constats 16 et 17 de la validation croisée"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Titre",
+   "champ": "missions",
+   "requis": false,
+   "theme": "Chaque titre dit ce qu'il permet",
+   "raison": "constats 16 et 17 de la validation croisée"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Titre",
+   "champ": "nom",
+   "requis": true,
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Titre",
+   "champ": "passation",
+   "requis": false,
+   "theme": "Le dossier transmis dit ce qu'il contient",
+   "raison": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Titre",
+   "champ": "personne",
+   "requis": false,
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Titre",
+   "champ": "piece",
+   "requis": false,
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Titre",
+   "champ": "pouvoirs",
+   "requis": false,
+   "theme": "Chaque titre dit ce qu'il permet",
+   "raison": "constats 16 et 17 de la validation croisée"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Titre",
+   "champ": "remuneration",
+   "requis": false,
+   "theme": "Chaque titre dit ce qu'il permet",
+   "raison": "constats 16 et 17 de la validation croisée"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "TitreDemande",
+   "champ": "a_confirmer",
+   "requis": false,
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "TitreDemande",
+   "champ": "mission_texte",
+   "requis": false,
+   "theme": "Chaque titre dit ce qu'il permet",
+   "raison": "constats 16 et 17 de la validation croisée"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "TitreDemande",
+   "champ": "missions",
+   "requis": false,
+   "theme": "Chaque titre dit ce qu'il permet",
+   "raison": "constats 16 et 17 de la validation croisée"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Titulaire",
+   "champ": "nom",
+   "requis": true,
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Transfert",
+   "champ": "calcul",
+   "requis": true,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Transfert",
+   "champ": "etat",
+   "requis": true,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Vente",
+   "champ": "acquereurs",
+   "requis": false,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Vente",
+   "champ": "elements",
+   "requis": true,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Vente",
+   "champ": "lien_expire_le",
+   "requis": false,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Vente",
+   "champ": "lien_ouvertures",
+   "requis": false,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Vente",
+   "champ": "motif",
+   "requis": true,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Vente",
+   "champ": "numero",
+   "requis": true,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "Vente",
+   "champ": "piece",
+   "requis": false,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "VenteDemande",
+   "champ": "demande",
+   "requis": true,
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_ajoute",
+   "ou": "VoteDemande",
+   "champ": "motif_correction",
+   "requis": false,
+   "theme": "Une arrivée tardive se note, une erreur de séance se corrige",
+   "raison": "D11, puis choix par délégation pour l'effet sur le quorum (règle G17)"
+  },
+  {
+   "genre": "champ_retire",
+   "ou": "Passation",
+   "champ": "presents[]",
+   "theme": "Le dossier transmis dit ce qu'il contient",
+   "raison": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "genre": "champ_retire",
+   "ou": "RemiseDemande",
+   "champ": "manquants_expliques",
+   "theme": "Le dossier transmis dit ce qu'il contient",
+   "raison": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "genre": "champ_retire",
+   "ou": "RemiseDemande",
+   "champ": "pieces[]",
+   "theme": "Le dossier transmis dit ce qu'il contient",
+   "raison": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "genre": "champ_retire",
+   "ou": "Vente",
+   "champ": "arrieres_centimes",
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "champ_retire",
+   "ou": "Vente",
+   "champ": "documents",
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "AcpDemande",
+   "champ": "fichier",
+   "avant": {
+    "format": "uuid"
+   },
+   "apres": {
+    "format": "binary"
+   },
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "ActeDeBaseDemande",
+   "champ": "fondement",
+   "avant": {
+    "format": "uuid",
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "schema": "FondementActe",
+    "type": null
+   },
+   "theme": "Quand les lots changent, l'acte dit d'où ils viennent",
+   "raison": "constat 24, et choix par délégation (règle B2)"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "Annonce",
+   "champ": "courriel",
+   "ajoute": [
+    "papier"
+   ],
+   "retire": [],
+   "theme": "Sans courriel, tout arrive sur papier",
+   "raison": "D12"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "Annonce",
+   "champ": "nature",
+   "ajoute": [
+    "consultation_du_conseil",
+    "depense_urgente",
+    "titre_a_confirmer"
+   ],
+   "retire": [],
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "ChargeDemande",
+   "champ": "fournisseur",
+   "avant": {
+    "format": "uuid",
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "schema": "PersonneCitee",
+    "type": null
+   },
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "ChargeDemande",
+   "champ": "iban",
+   "theme": "Le numéro de compte se vérifie au paiement",
+   "raison": "constat 5"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "Cloture",
+   "champ": "piece",
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "Contrat",
+   "champ": "montant_centimes",
+   "avant": {
+    "minimum": null
+   },
+   "apres": {
+    "minimum": 0
+   },
+   "theme": "Tout copropriétaire peut lire les contrats",
+   "raison": "décision du PO (règle C18)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "ContratDemande",
+   "champ": "montant_centimes",
+   "avant": {
+    "minimum": null
+   },
+   "apres": {
+    "minimum": 0
+   },
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "ContratDemande",
+   "champ": "prestataire",
+   "avant": {
+    "format": "uuid",
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "schema": "PersonneCitee",
+    "type": null
+   },
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "DeclarationBce",
+   "champ": "syndic_declare",
+   "avant": {
+    "format": "uuid",
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "schema": "PersonneCitee",
+    "type": null
+   },
+   "theme": "Les preuves du syndic s'ajoutent au fil du temps",
+   "raison": "constat 12 de la validation croisée"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "DelegationDemande",
+   "champ": "personne",
+   "avant": {
+    "format": "uuid",
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "schema": "PersonneDemande",
+    "type": null
+   },
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "DelegationDemande",
+   "champ": "pouvoirs",
+   "avant": {
+    "minItems": null
+   },
+   "apres": {
+    "minItems": 1
+   },
+   "theme": "Chaque titre dit ce qu'il permet",
+   "raison": "constats 16 et 17 de la validation croisée"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "DelegationDemande",
+   "champ": "pouvoirs[]",
+   "ajoute": [
+    "appeler",
+    "lire_assemblees",
+    "lire_comptes",
+    "lire_dossier"
+   ],
+   "retire": [],
+   "theme": "Chaque titre dit ce qu'il permet",
+   "raison": "constats 16 et 17 de la validation croisée"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "DetentionDemande",
+   "champ": "titulaires[]",
+   "avant": {
+    "schema": "Titulaire"
+   },
+   "apres": {
+    "schema": "TitulaireDemande"
+   },
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "EncaissementDemande",
+   "champ": "centimes",
+   "avant": {
+    "minimum": null
+   },
+   "apres": {
+    "minimum": 1
+   },
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "EncaissementDemande",
+   "champ": "lot",
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "EncaissementDemande",
+   "champ": "moyen",
+   "ajoute": [
+    "virement_interne"
+   ],
+   "retire": [],
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/actes-de-base, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/annonces, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/appels, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/assemblees, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/assemblees/{assemblee}, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/charges, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/contrats, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/decisions, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/depannages, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/exercices/{exercice}, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "GET /acps/{acp}/exercices/{exercice}, demande",
+   "champ": "exercice (path)",
+   "avant": {
+    "format": "uuid",
+    "minimum": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "minimum": 2000,
+    "type": "integer"
+   },
+   "theme": "L'année comptable suit le règlement",
+   "raison": "choix par délégation du PO (règle C20)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/litiges, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/lots, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/passations/{passation}, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/pieces, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/pieces/{piece}, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/preuve, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/regles, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/titres, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "GET /acps/{acp}/ventes/{vente}, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "LitigeDemande",
+   "champ": "partie_adverse",
+   "avant": {
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "schema": "PersonneCitee",
+    "type": null
+   },
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "Lot",
+   "champ": "titulaires",
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "Mouvement",
+   "champ": "fonds",
+   "ajoute": [
+    "reserve",
+    "roulement"
+   ],
+   "retire": [],
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "Mouvement",
+   "champ": "moyen",
+   "ajoute": [
+    "especes",
+    "virement",
+    "virement_interne"
+   ],
+   "retire": [],
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "Mouvement",
+   "champ": "piece",
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "OuvertureDemande",
+   "champ": "secretaire",
+   "avant": {
+    "format": "uuid",
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "schema": "PersonneCitee",
+    "type": null
+   },
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "POST /acps/{acp}/actes-de-base, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "POST /acps/{acp}/actes-de-base/{acte}/validation, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "POST /acps/{acp}/assemblees/{assemblee}/presences, corps",
+   "champ": "",
+   "avant": {
+    "schema": "DepartDemande"
+   },
+   "apres": {
+    "schema": "MouvementSeanceDemande"
+   },
+   "theme": "Une arrivée tardive se note, une erreur de séance se corrige",
+   "raison": "D11, puis choix par délégation pour l'effet sur le quorum (règle G17)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "POST /acps/{acp}/assemblees/{assemblee}/presences, réponse 201",
+   "champ": "",
+   "avant": {
+    "schema": "Etat"
+   },
+   "apres": {
+    "schema": "MouvementSeance"
+   },
+   "theme": "Une arrivée tardive se note, une erreur de séance se corrige",
+   "raison": "D11, puis choix par délégation pour l'effet sur le quorum (règle G17)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "POST /acps/{acp}/exercices/{exercice}/cloture, demande",
+   "champ": "exercice (path)",
+   "avant": {
+    "format": "uuid",
+    "minimum": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "minimum": 2000,
+    "type": "integer"
+   },
+   "theme": "L'année comptable suit le règlement",
+   "raison": "choix par délégation du PO (règle C20)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "POST /acps/{acp}/exercices/{exercice}/rapports, demande",
+   "champ": "exercice (path)",
+   "avant": {
+    "format": "uuid",
+    "minimum": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "minimum": 2000,
+    "type": "integer"
+   },
+   "theme": "L'année comptable suit le règlement",
+   "raison": "choix par délégation du PO (règle C20)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "POST /acps/{acp}/jugements, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "POST /acps/{acp}/lots/{lot}/detentions, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "POST /acps/{acp}/lots/{lot}/mandataire, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "POST /acps/{acp}/pieces, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "POST /acps/{acp}/reprise, réponse 201",
+   "champ": "",
+   "avant": {
+    "schema": "Cree"
+   },
+   "apres": {
+    "schema": "Reprise"
+   },
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "POST /acps/{acp}/titres, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "POST /acps/{acp}/titres/{titre}/cloture, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "PUT /acps/{acp}/actes-de-base/{acte}, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "L'administratrice agit sans titre, pour ce qu'elle inscrit",
+   "raison": "décision du PO avec la matrice des rôles (règle S6)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "PUT /acps/{acp}/preuves-du-syndic, corps",
+   "champ": "",
+   "avant": {
+    "schema": "DeclarationBceDemande"
+   },
+   "apres": {
+    "schema": "PreuvesDemande"
+   },
+   "theme": "Les preuves du syndic s'ajoutent au fil du temps",
+   "raison": "constat 12 de la validation croisée"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "PUT /acps/{acp}/preuves-du-syndic, demande",
+   "champ": "Titre-Id (header)",
+   "theme": "Les preuves du syndic s'ajoutent au fil du temps",
+   "raison": "constat 12 de la validation croisée"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "PUT /acps/{acp}/preuves-du-syndic, réponse 200",
+   "champ": "",
+   "avant": {
+    "schema": "DeclarationBce"
+   },
+   "apres": {
+    "schema": "PreuvesDuSyndic"
+   },
+   "theme": "Les preuves du syndic s'ajoutent au fil du temps",
+   "raison": "constat 12 de la validation croisée"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "Passation",
+   "champ": "destinataire",
+   "avant": {
+    "format": "uuid",
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "schema": "PersonneCitee",
+    "type": null
+   },
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "Passation",
+   "champ": "manquants[]",
+   "ajoute": [
+    "affectation_des_sommes",
+    "assurances",
+    "comptes",
+    "contrats",
+    "litiges",
+    "participants",
+    "proces_verbaux",
+    "registre_des_decisions",
+    "reglement_ordre_interieur",
+    "releves_bancaires",
+    "sinistres",
+    "statuts"
+   ],
+   "retire": [],
+   "theme": "Le dossier transmis dit ce qu'il contient",
+   "raison": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "Passation",
+   "champ": "sortant",
+   "avant": {
+    "format": "uuid",
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "schema": "PersonneCitee",
+    "type": null
+   },
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "PersonneDemande",
+   "champ": "courriel",
+   "theme": "Sans courriel, tout arrive sur papier",
+   "raison": "D12"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "Piece",
+   "champ": "nature",
+   "ajoute": [
+    "accord_courriel",
+    "acte_de_vente",
+    "agreation",
+    "assurance",
+    "autre",
+    "cahier_des_charges",
+    "contrat",
+    "correspondance_avocat",
+    "declaration_bce",
+    "devis",
+    "dossier_intervention_ulterieure",
+    "facture",
+    "jugement",
+    "plan",
+    "proces_verbal",
+    "procuration",
+    "rapport_de_controle",
+    "reglement_ordre_interieur",
+    "releve_bancaire",
+    "requete",
+    "sinistre",
+    "statuts",
+    "traduction"
+   ],
+   "retire": [],
+   "theme": "Qui peut déposer une pièce",
+   "raison": "D2"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "PieceDemande",
+   "champ": "nature",
+   "ajoute": [
+    "accord_courriel",
+    "acte_de_vente",
+    "agreation",
+    "cahier_des_charges",
+    "correspondance_avocat",
+    "declaration_bce",
+    "procuration",
+    "rapport_de_controle",
+    "releve_bancaire",
+    "requete"
+   ],
+   "retire": [],
+   "theme": "Qui peut déposer une pièce",
+   "raison": "D2"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "Point",
+   "champ": "majorite",
+   "ajoute": [
+    "unanimite_des_presents"
+   ],
+   "retire": [],
+   "theme": "Unanimité manquée par des absences : une seconde séance",
+   "raison": "constat 28"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "Point",
+   "champ": "nature",
+   "ajoute": [
+    "mandat_comptable"
+   ],
+   "retire": [],
+   "theme": "Chaque titre dit ce qu'il permet",
+   "raison": "constats 16 et 17 de la validation croisée"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "Point",
+   "champ": "resultat",
+   "ajoute": [
+    "seconde_seance"
+   ],
+   "retire": [],
+   "theme": "Unanimité manquée par des absences : une seconde séance",
+   "raison": "constat 28"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "PointDemande",
+   "champ": "nature",
+   "ajoute": [
+    "mandat_comptable"
+   ],
+   "retire": [],
+   "theme": "Chaque titre dit ce qu'il permet",
+   "raison": "constats 16 et 17 de la validation croisée"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "PointDemande",
+   "champ": "personne_concernee",
+   "avant": {
+    "format": "uuid",
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "schema": "PersonneCitee",
+    "type": null
+   },
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "Procuration",
+   "champ": "mandataire",
+   "avant": {
+    "format": "uuid",
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "schema": "PersonneCitee",
+    "type": null
+   },
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "PvSigne",
+   "champ": "signataires",
+   "avant": {
+    "minItems": 2
+   },
+   "apres": {
+    "minItems": 1
+   },
+   "theme": null,
+   "raison": "raison à préciser"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "PvSigne",
+   "champ": "signataires[]",
+   "avant": {
+    "format": "uuid",
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "schema": "PersonneCitee",
+    "type": null
+   },
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "RegleDemande",
+   "champ": "seuil_concurrence_centimes",
+   "avant": {
+    "minimum": null
+   },
+   "apres": {
+    "minimum": 0
+   },
+   "theme": "Le seuil de mise en concurrence cite sa décision",
+   "raison": "D8"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "RemiseDemande",
+   "champ": "elements",
+   "avant": {
+    "minItems": null
+   },
+   "apres": {
+    "minItems": 1
+   },
+   "theme": "Le dossier transmis dit ce qu'il contient",
+   "raison": "constat 7, et règle M6 pour la liste"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "RepriseDemande",
+   "champ": "dettes_centimes",
+   "avant": {
+    "minimum": null
+   },
+   "apres": {
+    "minimum": 0
+   },
+   "theme": "Les comptes de départ tombent juste",
+   "raison": "D6 (règle C19)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "Requete",
+   "champ": "convoquer_avant_le",
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "RequeteDemande",
+   "champ": "points",
+   "avant": {
+    "minItems": null,
+    "type": "string"
+   },
+   "apres": {
+    "minItems": 1,
+    "type": "array"
+   },
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "RequeteDemande",
+   "champ": "recommande_recu_le",
+   "theme": "Un cinquième des quotités peut exiger une assemblée, preuve à l'appui",
+   "raison": "droit validé (règle G3) et D3"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "ResultatVote",
+   "champ": "majorite",
+   "ajoute": [
+    "unanimite_des_presents"
+   ],
+   "retire": [],
+   "theme": "Unanimité manquée par des absences : une seconde séance",
+   "raison": "constat 28"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "ResultatVote",
+   "champ": "resultat",
+   "ajoute": [
+    "seconde_seance"
+   ],
+   "retire": [],
+   "theme": "Unanimité manquée par des absences : une seconde séance",
+   "raison": "constat 28"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "Titre",
+   "champ": "etat",
+   "ajoute": [
+    "a_confirmer"
+   ],
+   "retire": [],
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "Titre",
+   "champ": "representant",
+   "avant": {
+    "format": "uuid",
+    "schema": null,
+    "type": "string"
+   },
+   "apres": {
+    "format": null,
+    "schema": "PersonneCitee",
+    "type": null
+   },
+   "theme": "Une personne sans compte se cite par son nom",
+   "raison": "D1 (règles A5 et T10)"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "TitreDemande",
+   "champ": "nature",
+   "ajoute": [
+    "delegue"
+   ],
+   "retire": [],
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "TitreDemande",
+   "champ": "source",
+   "ajoute": [
+    "delegation"
+   ],
+   "retire": [],
+   "theme": "Un titre attend sa confirmation",
+   "raison": "D7, et droit validé sur la délégation (règle T10)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "TransfertDemande",
+   "champ": "acquereurs[]",
+   "avant": {
+    "schema": "Titulaire"
+   },
+   "apres": {
+    "schema": "Acquereur"
+   },
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "valeurs_changees",
+   "ou": "Vente",
+   "champ": "etat",
+   "ajoute": [
+    "acte_constate",
+    "informations_donnees",
+    "releves_donnes"
+   ],
+   "retire": [],
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "Vente",
+   "champ": "informations_avant_le",
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "reglage_change",
+   "ou": "Vente",
+   "champ": "lot",
+   "avant": {
+    "format": null
+   },
+   "apres": {
+    "format": "uuid"
+   },
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  },
+  {
+   "genre": "devenu_facultatif",
+   "ou": "Vente",
+   "champ": "releves_avant_le",
+   "theme": "La vente d'un lot va au bout",
+   "raison": "D4 (règles C7, C8 et B9)"
+  }
+ ]
+}
