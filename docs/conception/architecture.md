@@ -1,6 +1,8 @@
 # Architecture : KoproGo 0.1.0
 
-- **Statut** : acceptée par @gilmry le 2026-12-24
+- **Statut** : acceptée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
+  trois droits validés par le PO et les choix faits par délégation. Les ADR 0064 à 0066 et 0068 à 0070
+  portent chacune leur amendement daté
 - **Date** : 2026-12-24
 - **Vient de** : [PRD](prd.md), [modèle de domaine](../domaine/modele-de-domaine.md),
   [contrat d'API](../../openapi/koprogo.openapi.json)
@@ -39,14 +41,30 @@ objet invalide ne peut pas exister.
 
 | Module | Objets principaux | Règles |
 |---|---|---|
-| `titres` | Personne, Titre, Mandat, Délégation, Dépannage, table des capacités | T, M, S |
+| `titres` | Personne, Titre, Mandat, Délégation, Preuve du syndic, Dépannage, table des capacités | T, M, S |
 | `statuts` | ACP, ActeDeBase, Lot, Quotité, Détention, RèglePropre, Clé | B |
-| `assemblee` | Assemblée, Point, Quorum, Majorité, Vote, PV, Décision | G |
-| `comptes` | Centimes, Budget, Charge, Part, Appel, Mouvement, Exercice | C |
-| `dossier` | Pièce, Passation, Vente, Lien, Annonce, Litige | A, C7, C8, C13 à C15, M5, M6 |
+| `assemblee` | Assemblée, Point, Requête, Quorum, Majorité, Vote, PV, Décision, Jugement, Litige | G, A7, A8, C15 |
+| `comptes` | Centimes, Compte de l'ACP, Budget, Contrat, Charge, Part, Appel, Mouvement, Exercice, Décompte de vente | C, sauf C7 et C15 |
+| `dossier` | Pièce, Passation, Vente, Lien, lecture des annonces | A, C7, M5, M6 |
 
-Sont communs aux cinq : `Acte` (brouillon, puis validé), `Fondement`, `Jour` (calendrier de
-Bruxelles) et `Refus` (numéro de règle, article, action possible).
+Sont communs aux cinq : `Acte` (brouillon, puis validé), `Fondement`, `PieceId`, `Avis` (ce qu'il faut
+annoncer, et à qui), `Jour` (calendrier de Bruxelles) et `Refus` (numéro de règle, article, action possible).
+
+Le sens des dépendances ([ADR 0064](../adr/0064-socle-et-decoupage-du-noyau.md)) :
+
+```
+ comptes ──► assemblee ──► statuts ──► titres
+ dossier ──► les quatre autres
+```
+
+- **Le litige est dans `assemblee`.** Un jugement y produit les effets d'une décision (A7). `comptes` y lit
+  l'issue du procès et les personnes dispensées des frais (C14) ; `dossier` y lit la partie adverse, à qui il
+  cache la correspondance (C15).
+- **Une vente se joue dans `dossier`**, qui demande deux actes : à `comptes` le décompte (C8, C13), à
+  `statuts` le nouveau titulaire, une fois l'acte confirmé. Chaque module écrit ses propres actes. Aucun
+  ne connaît la vente.
+- **Une décision antérieure** (A8) se reconnaît à une seule chose : la date de son assemblée, comparée à celle
+  de l'inscription de l'ACP. Le type qui fonde un pouvoir ou une délégation ne peut pas en contenir une.
 
 Trois calculs n'existent qu'à un seul endroit : le **quorum**, la **majorité** et la **répartition
 au centime**.
@@ -64,29 +82,41 @@ d'API par point d'API.
 | Lire sa propre part | oui | non | non | non | non | non |
 | Lire les soldes de tous | non | oui | oui | oui | oui | selon délégation |
 | Demander la liste des participants | oui | non | non | oui | non | non |
-| Proposer un point, signer une requête | oui | non | non | non | non | non |
-| Composer, convoquer, tenir la séance, déposer le PV | non | sans syndic | non | oui | non | non |
+| Proposer un point | oui | au nom du conseil | non | non | non | non |
+| Signer et déposer une requête | oui | non | non | non | non | non |
+| Composer, convoquer, tenir la séance, déposer le PV | s'il convoque | s'il convoque | non | oui | non | non |
 | Inscrire règles, contrats, litiges, budgets, ventes | non | non | non | oui | non | non |
-| Encoder une charge ou un encaissement | non | non | non | oui | oui | si confié |
+| Encoder une charge ou un encaissement, annuler son propre brouillon | non | non | non | oui | oui | si confié |
 | Valider une charge, préparer un paiement, appeler | non | non | non | oui | si une décision le dit | si une décision le dit |
 | Déposer un rapport de contrôle | non | oui | oui | non | non | non |
-| Déléguer | non | non | non | oui | non | non |
+| Préparer une délégation | non | non | non | oui | non | non |
 
-À lire avec cinq précisions :
+À lire avec six précisions :
 
 - **Un titre à la fois.** Paul, copropriétaire et membre du conseil, choisit. Son titre de conseil ne
   lui montre pas sa propre part.
-- **Syndic échu** : convoquer, payer l'urgent avec un motif, transmettre. **Syndic sortant** :
-  transmettre, et ne rien lire de postérieur à son départ.
+- **Syndic échu** : convoquer, faire la reprise des comptes, encoder, valider et payer l'urgent avec un
+  motif visible de tous, transmettre. **Syndic sortant** : transmettre, et ne rien lire de postérieur à son
+  départ. S'il a un lot, son titre de copropriétaire ne change pas (T3).
 - **Sans syndic** : le conseil convoque pour en nommer un. À défaut, le président de la dernière
   assemblée, puis des copropriétaires ayant un cinquième des quotités. La personne qui a convoqué tient
-  la séance, pour cette assemblée seulement (M21). Aucun paiement.
+  la séance, pour cette assemblée seulement (M21). Elle écrit un seul point, nommer un syndic, et dépose
+  procurations et PV. Aucun paiement.
+- **Requête restée trente jours sans suite** : un signataire convoque, sur les points de la requête et sur eux
+  seuls (G3).
 - **Syndic provisoire, administrateur provisoire** : les seules missions de la décision ou du jugement.
-- **Administratrice** : aucune ligne ici. Elle agit sans titre (S6), pour ce qu'elle inscrit. Elle ne
-  lit le reste d'une ACP qu'en dépannage.
+- **Administratrice** : aucune ligne ici. Elle agit sans titre (S6), pour ce qu'elle inscrit : titres,
+  statuts, titulaires, jugements, preuves du syndic. Elle confirme un titre préparé par un PV, une délégation
+  préparée par le syndic, le titulaire après une vente. Pour cela elle lit une seule pièce, et plus après. Le
+  reste d'une ACP ne se lit qu'en dépannage.
 
-Trois lignes viennent d'une décision du PO du 2026-12-24 : ce que lit un comptable externe (T9), qui
-propose un point ou signe une requête (G23), qui dépose un rapport de contrôle (M22).
+Le PO a décidé ce que lit un comptable externe (T9), qui signe une requête (G23), qui dépose un rapport de
+contrôle (M22). Que le conseil propose un point en son nom (G23) et que chacun annule son propre brouillon (A2)
+est décidé par délégation du PO. La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
+l'origine de chaque changement.
+
+La liste `droits` d'une réponse vient de cette table, par le même code que l'autorisation. Elle aide l'écran à
+cacher un geste. Le serveur ne la relit jamais : chaque appel est contrôlé de nouveau.
 
 ## 3. Application
 
@@ -105,14 +135,20 @@ Un cas d'usage par action du contrat. Chacun reçoit un accès, jamais un identi
 Une version d'essai est refusée hors développement : le serveur ne démarre pas.
 
 **Travail de fond** : une boucle dans le serveur envoie les courriels en file et prévient d'un
-mandat échu. Elle ne décide rien : l'état d'un titre se calcule à chaque lecture. Deux serveurs peuvent
-tourner sans envoyer deux fois.
+mandat échu ou d'un titre qui attend sa confirmation depuis deux jours. Elle ne décide rien : l'état d'un
+titre se calcule à chaque lecture. Deux serveurs peuvent tourner sans envoyer deux fois.
+
+**Annonce** : l'acte, sa preuve et son annonce sont dans la même transaction. Le courriel part après. Un
+courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans KoproGo, et la liste des personnes
+à prévenir sur papier est donnée au syndic.
 
 ## 4. Infrastructure du serveur
 
 - **SQL à la main** (`sqlx`), paramètres toujours liés, lecture et écriture séparées.
 - **Tables** : celles du [PRD](prd.md), section 10. Chacune a `acp_id`, sauf `personnes`, `fiches`,
   les comptes et sessions, et la preuve, dont le flux est l'ACP.
+- **Datés, jamais modifiés** : `comptes_acp`, `preuves_du_syndic`, `mouvements_de_seance`. Une correction est une
+  ligne de plus.
 - **Clés composées** `(acp_id, id)` entre tables d'ACP.
 - **Deux bases** : les données, et les clés enveloppées.
 - **Deux comptes par base** : propriétaire pour les migrations, application sans privilège.
@@ -151,7 +187,8 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 
 | Gate | Prouve | Quand |
 |---|---|---|
-| `secrets`, `conception` | en place | déjà |
+| `secrets` | aucun secret dans le dépôt | déjà |
+| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; douze parcours joués sur le contrat et la matrice ; calculs des exemples refaits | déjà |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
 | `contrat`, `conformite` | code, écran et serveur suivent le contrat | squelette |
@@ -185,6 +222,12 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Statuts, lots, budgets, décisions | interne à l'ACP | peu | base | non |
 | Textes libres : points, motifs, PV | interne à l'ACP | possible | base | non, l'écran déconseille d'y mettre un nom |
 | IBAN d'un fournisseur | confidentiel | parfois | base | oui, clé de l'ACP |
+| Comptes de l'ACP (`comptes_acp`) | confidentiel, montré à qui doit payer | non | base | oui, clé de l'ACP |
+| Compte copié sur un appel envoyé | confidentiel, montré à qui doit payer | non | base | oui, clé de l'ACP |
+| Coordonnées à inscrire, d'un titre ou d'une vente à confirmer | confidentiel | oui | base | oui, clé de l'ACP ; effacées à la confirmation |
+| Noms cités sans compte : fournisseur, mandataire d'un jour, partie adverse | interne à l'ACP | oui | base | oui, clé de l'ACP |
+| Bulletins notés en séance | confidentiel | oui, par identifiant | base | non ; montrés à qui tient la séance jusqu'au PV transmis |
+| Annonces | interne à l'ACP | identifiants | base | non |
 | Pièces | confidentiel | oui | stockage | oui, clé de l'ACP |
 | Preuve | interne à l'ACP | identifiants | base | non, signée |
 | Clés enveloppées | secret | non | base de clés | oui, clé maîtresse |
@@ -202,11 +245,43 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 
 | Tiers | Sens | Protocole | Porte | Chiffré | Autorisé par |
 |---|---|---|---|---|---|
-| Relais de courriel, choisi par Sluis dans l'Union | sortant | SMTP avec TLS | adresse, convocation ou annonce. Ni montant, ni donnée d'un autre | oui | FR-021, FR-046 |
+| Relais de courriel, choisi par Sluis dans l'Union | sortant | SMTP avec TLS | adresse, convocation ou annonce. Ni montant, ni IBAN, ni donnée d'un autre | oui | FR-021, FR-046 |
 | Notaire, par lien signé | entrant | HTTPS | un dossier de vente | oui | FR-043 |
 
 Rien d'autre ne sort. Ni banque, ni BCE, ni mesure d'audience, ni intelligence artificielle. Un flux
 absent de ces tables n'est pas autorisé.
+
+### Frontières de confiance
+
+| Passage | Ce qui entre | Ce qui est cru sans autre contrôle |
+|---|---|---|
+| navigateur → serveur | tout corps, tout en-tête, tout fichier | rien : session, titre, règle et forme sont vérifiés à chaque appel |
+| une ACP → une autre | aucun passage | rien : `AccesAcp`, puis politique de lignes |
+| syndic → administratrice | un titre, une délégation ou une vente à confirmer, avec sa pièce | la pièce : c'est une personne qui la lit |
+| personne qui encode → ACP | nom d'un tiers, IBAN, date et contenu d'une pièce | la vérité de la pièce : KoproGo vérifie la forme, jamais le fond |
+| lien de notaire → dossier de vente | un jeton | sa possession, jusqu'à sa fin ou son retrait |
+| serveur → base, coffre, fichiers | actes, clés enveloppées, fichiers chiffrés | celui qui administre le serveur (S5) |
+
+### Le compte de l'ACP : les faits
+
+Le compte où payer figure sur chaque appel. Le changer change où va l'argent de tous. L'analyse de cette menace
+revient à l'architecte sécurité. Ce que l'architecture en dit :
+
+- **Qui** : le syndic en cours, par `POST /acps/{acp}/regles`. Ni un délégué, ni le comptable externe, ni
+  l'administratrice.
+- **Avec quoi** : un document de la banque au nom de l'ACP (C1), et le second facteur exigé du syndic. Personne
+  d'autre ne confirme.
+- **Ce que le serveur vérifie** : la forme de l'IBAN et sa clé, deux comptes différents, la présence de la pièce.
+  Il ne sait pas à qui est le compte.
+- **Ce qui reste** : chaque version est datée et signée. L'ancienne se lit toujours.
+- **Qui est prévenu** : tous les copropriétaires, dans la même transaction. Le courriel dit qu'un compte a
+  changé, sans IBAN. L'IBAN se lit dans KoproGo.
+- **Appels déjà envoyés** : ils gardent le compte qu'ils portaient. Seuls les suivants prennent le nouveau.
+- **Qui lit les deux comptes** : aujourd'hui, tous ceux qui lisent les règles propres.
+- **Délai** : aucun, entre le changement et le premier appel qui s'en sert.
+
+C'est l'inverse de SEC-011, qui parle du compte d'un **fournisseur** : là, `iban_change` prévient, et un
+paiement vers un autre compte que celui de la charge validée est refusé.
 
 ## 10. Menaces
 
@@ -254,8 +329,9 @@ Une fausse pièce bien imitée peut tromper l'administratrice.
 - Quatre classes par story : `@happy`, `@negative`, `@edge`, `@security`.
 - Test rouge d'abord. Une fois corrigé, on remet le défaut : le test doit échouer.
 - Une règle est faite quand un cas d'usage appelé par le produit la prouve.
-- Pas d'objectif de couverture en pour cent. La mesure est : règles du modèle prouvées, sur 103, moins
-  celles qui sont hors de la 0.1.0.
+- Pas d'objectif de couverture en pour cent. La mesure est : règles du modèle prouvées, sur toutes celles que lit
+  le gate `conception`, moins celles qui sont hors de la 0.1.0 (B10, G20, K1 à K4).
+- Un test compare la liste `droits` à la matrice, pour chaque rôle.
 
 ## 12. Du mot au code
 
@@ -268,6 +344,8 @@ Le code parle la langue du [modèle](../domaine/modele-de-domaine.md), en franç
 | Acte de base, lot, quotité | `ActeDeBase`, `Lot`, `Quotite` | `actes_de_base`, `lots` |
 | Détention | `Detention` | `detentions` |
 | Assemblée, point, décision | `Assemblee`, `Point`, `Decision` | `assemblees`, `points`, `decisions` |
+| Jugement, litige | `Jugement`, `Litige` | `decisions`, `litiges` |
+| Compte de l'ACP | `CompteAcp` | `comptes_acp` |
 | Charge, part | `Charge`, `Part` | `charges`, `parts` |
 | Pièce | `Piece` | `pieces` |
 | Preuve | `Preuve` | `audit_entrees`, nom donné par Kongruenz |
@@ -282,14 +360,30 @@ Un gate refuse les mots écartés par le modèle : organisation, client, unité,
 | [0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md) | accès tenu par le type, puis par la base | non |
 | [0066](../adr/0066-actes-immuables-et-deux-dates.md) | actes immuables, deux dates | **oui** |
 | [0067](../adr/0067-preuve-signee-par-kongruenz.md) | preuve signée avec Kongruenz, même transaction | **oui** |
-| [0068](../adr/0068-contrat-d-api-materialise.md) | contrat écrit d'abord, tenu par quatre contrôles | en partie |
+| [0068](../adr/0068-contrat-d-api-materialise.md) | contrat écrit d'abord, tenu par des contrôles | en partie |
 | [0069](../adr/0069-identite-et-donnees-personnelles.md) | comptes propres, second facteur, une clé par personne | **oui** |
 | [0070](../adr/0070-petite-comptabilite-derriere-un-port.md) | centimes entiers, comptabilité remplaçable, TVA comprise | non |
 | [0071](../adr/0071-livraison-a-sluis.md) | une image livrée à Sluis, déploiement dans un dépôt à part | en partie |
 
 « Oui » vaut à partir de la première donnée réelle. D'ici là, tout se change.
 
-## 14. Ce qui reste ouvert
+## 14. Ce que la suite demandera
+
+Vérifié le 2026-12-24 : rien ici n'empêche la comptabilité complète de la 0.2.0, ni une brique. Aucun de ces
+points n'est ajouté à la 0.1.0.
+
+**Comptabilité complète.** Elle se branche derrière le port `Comptabilite`, qui reçoit des faits, et change au
+début d'un exercice (C17). Pour des écritures en partie double, il faudra en plus la nature de chaque dépense, la
+dette par fournisseur et le solde de départ par fonds. Ils se complètent après coup, pièces en main.
+
+**Une brique.** Elle dépend du noyau et passe par le même `AccesAcp` (K1, K2). Le noyau n'en nomme aucune : ni
+module, ni table, ni champ. Deux manques à traiter avec la première brique, pas avant :
+
+- l'activation par ACP (K3) n'a pas de place. Elle ira dans le module qui accueille les briques, pas dans `Acp` ;
+- une brique doit savoir qu'un titre a pris fin. Elle le lit à chaque geste par `AccesAcp`, comme le noyau. Aucun
+  signal n'est émis vers elle.
+
+## 15. Ce qui reste ouvert
 
 | Point | Qui | Avant |
 |---|---|---|

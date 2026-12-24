@@ -1,6 +1,6 @@
 # ADR 0069 : identité propre, second facteur, une clé par personne
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
 - **Date**: 2026-12-24
 - **Irréversible** : le format chiffré et la séparation des clés, dès la première donnée réelle
 - **Track**: Security / Legal-compliance
@@ -54,3 +54,15 @@ Le kit a les comptes, les sessions et le chiffrement par personne. Il n'a pas le
 - Coffre indisponible : les noms ne s'affichent plus, les chiffres et les dates oui.
 - **Limites** : le serveur voit en clair ce qu'il affiche. Un PV signé et numérisé contient des noms
   qu'on ne peut pas effacer un par un : la question est chez le juriste (modèle, § 13, point 4).
+
+## Amendement du 2026-12-24
+
+Le texte signé reste tel quel au-dessus. Ces précisions sont décidées **par délégation du PO**.
+
+1. **La clé de l'ACP** protège aussi les comptes bancaires, les noms cités sans compte (A5) et les coordonnées qui
+   attendent une confirmation. Une personne pas encore inscrite n'a pas de clé à elle.
+2. **Ces coordonnées en attente vivent hors de l'acte**, comme une fiche. L'acte, immuable, n'en garde que la
+   référence. À la confirmation, la fiche de la personne est créée et elles sont effacées.
+
+**Limite** : un nom cité sans compte partage la clé de toute l'ACP. On ne peut pas l'effacer en détruisant une clé.
+Des coordonnées jamais confirmées n'ont pas encore de durée de garde : à fixer par l'architecte sécurité.

@@ -1,6 +1,6 @@
 # ADR 0066 : un acte validé est immuable, et porte deux dates
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
 - **Date**: 2026-12-24
 - **Irréversible** : oui, dès la première donnée réelle
 - **Track**: Software / Legal-compliance
@@ -43,3 +43,14 @@ telle qu'elle était **connue** à une date passée, corrections postérieures s
   se modifient.
 - **Limite** : celui qui possède la base peut retirer le déclencheur. La
   [preuve signée](0067-preuve-signee-par-kongruenz.md) le révèle.
+
+## Amendement du 2026-12-24
+
+Le texte signé reste tel quel au-dessus. Ces trois précisions sont décidées **par délégation du PO**.
+
+1. **Un brouillon s'annule** (A2), par la personne qui l'a encodé ou par le syndic. L'annulation est un second acte,
+   comme au point 3. L'index unique empêche de valider ensuite le brouillon annulé.
+2. **L'acte, sa preuve et son annonce sont dans la même transaction** (A8, C1). Le courriel part après. S'il échoue,
+   l'acte et l'annonce restent.
+3. **Une erreur de séance** se corrige par une ligne de plus, avant le PV signé, jamais en modifiant la première. Le PO
+   a décidé que la trace reste (D11, G17).

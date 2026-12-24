@@ -1,6 +1,6 @@
 # ADR 0064 : un seul programme, sur le kit Rust de Foyer
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
 - **Date**: 2026-12-24
 - **Track**: Software
 - **Related**: #1046, [architecture](../conception/architecture.md), [PRD](../conception/prd.md) § 5, § 7 et § 10
@@ -49,3 +49,22 @@ La cible est petite : une centaine d'ACP de moins de vingt lots, 128 Mo au repos
 - La première story pose le squelette et ses gates, sans aucune règle métier.
 - Une mise à jour du kit se fait à la main, révision par révision.
 - Réversible tant qu'aucune donnée réelle n'existe. Ensuite, changer de base coûte une migration.
+
+## Amendement du 2026-12-24
+
+Le texte signé reste tel quel au-dessus. Ce qui suit le complète, **par délégation du PO** pour les choix
+techniques.
+
+1. **Le litige et le jugement vont dans `assemblee`**, pas dans `dossier`. Les comptes doivent lire l'issue d'un
+   procès pour dispenser qui l'a gagné (C14), et `comptes` ne dépend pas de `dossier`. Le jugement produit les
+   effets d'une décision (A7) : il est donc à côté d'elle.
+2. **`dossier` lit les quatre autres, et leur demande deux actes** pour une vente : le décompte à `comptes` (C8,
+   C13), le nouveau titulaire à `statuts`, une fois confirmé. Chaque module écrit ses actes. Le sens ne change
+   pas : aucun des quatre ne connaît `dossier`.
+3. **`PieceId` et `Avis` deviennent communs.** Tous les modules citent une pièce et annoncent quelque chose. Sans
+   cela, chacun dépendrait de `dossier`, et le schéma tournerait en rond.
+4. **Le service d'accès est au-dessus des modules.** Il lit les titres, et l'assemblée pour savoir qui a convoqué
+   (M21). `titres` ne dépend donc pas d'`assemblee`.
+
+Le PO a décidé que l'administratrice inscrit un jugement (D13) et confirme le titulaire après une vente (D4). Ces
+deux décisions ont montré les points 1 et 2.

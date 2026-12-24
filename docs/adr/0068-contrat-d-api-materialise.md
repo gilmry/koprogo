@@ -1,6 +1,6 @@
 # ADR 0068 : le contrat d'API est écrit d'abord, le code le rejoint
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -58,3 +58,22 @@ protection. Un syndic l'active donc avant son premier acte.
 
 - Ajouter un point d'API demande d'en retirer un, ou de revoir le périmètre avec le PO.
 - Changer le contrat se fait dans la même PR que le code, avec sa raison.
+
+## Amendement du 2026-12-24
+
+Le texte signé reste tel quel au-dessus. Le contrat a changé et garde ses 80 points d'API. Choix faits **par
+délégation du PO**, sauf mention.
+
+1. **`Titre-Id` est facultatif sur 30 routes**, et non plus 29 : `POST /jugements` s'ajoute, puisque l'administratrice
+   inscrit un jugement (D13, **décidé par le PO**).
+2. **Deux routes renommées** avant tout usage : `…/departs` devient `…/presences`, qui note aussi une arrivée et une
+   correction (D11, **décidé par le PO**) ; `…/declaration-bce` devient `…/preuves-du-syndic`.
+3. **Un refus dit sa règle** : 403 porte `regle`, et une forme refusée porte `champ`.
+4. **Deux contrôles de plus**, dès maintenant, dans le gate `conception` :
+
+   | Contrôle | Ce qu'il voit |
+   |---|---|
+   | [parcours](../conception/parcours.json) joués sur le contrat et la matrice | un identifiant que la personne n'a jamais reçu, un appel que son titre ne permet pas, une route que personne n'utilise |
+   | calculs des exemples | une somme, une part, une majorité ou un IBAN faux dans un exemple |
+
+**Limite** : le parcours ne joue ni l'état d'un mandat, ni les dates, ni les refus. Cela revient aux tests du code.

@@ -1,6 +1,6 @@
 # ADR 0065 : l'accès est tenu par le type, puis par la base
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
 - **Date**: 2026-12-24
 - **Track**: Software / Security
 - **Related**: #1046, [ADR 0062](0062-acp-souveraine-acces-par-qualite-ou-mandat.md),
@@ -87,3 +87,30 @@ nouveau titre, ni une délégation : rien n'est à inscrire, rien n'est à clore
   présent dès la première migration.
 
 Source : [PostgreSQL, Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html).
+
+## Amendement du 2026-12-24
+
+Le texte signé reste tel quel au-dessus. Il est complété ainsi.
+
+**Décidé par le PO**
+
+1. **Rien ne s'ouvre avant la confirmation** (T10). Un titre préparé par un PV, ou une délégation préparée par le
+   syndic, a l'état « à confirmer ». Le service d'accès ne délivre rien pour lui.
+2. **Une séance sans syndic** (§ 5) : la personne qui convoque écrit un seul point, nommer un syndic (D3), et dépose
+   procurations et PV (D2). Un signataire d'une requête restée sans suite convoque sur les points de la requête, et
+   sur eux seuls (G3).
+3. **Le syndic échu** fait la reprise des comptes (D5), et encode, valide et paie une facture urgente
+   nouvelle, avec un motif visible de tous (D10).
+4. **`AccesRegistre` lit une seule pièce** : le PV signé qui nomme la personne (D7), ou l'acte de vente. Il permet aussi
+   d'inscrire un jugement (D13), sans lire ni décisions, ni litiges.
+5. **La partie adverse** ne lit pas la correspondance avec l'avocat, même comme membre du conseil (D9).
+
+**Décidé par délégation du PO**
+
+6. Cette lecture **s'arrête à la confirmation** (S1). Le document d'une délégation ne se lit pas.
+7. La partie adverse est écartée **sous tous ses titres** : la règle porte sur la personne, pas sur le titre (C15).
+8. Chacun annule **son propre brouillon** (A2). Un membre du conseil propose un point au nom du conseil (G23).
+9. **`droits`** : la réponse liste les gestes permis. Elle sort de la table du § 3, par le même code que
+   l'autorisation. Le serveur ne la relit jamais. Un test la compare à la matrice, pour chaque rôle.
+10. **Une délégation répond la même chose**, que la personne soit inscrite ou non. Sinon elle servirait à sonder les
+    comptes.

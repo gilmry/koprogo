@@ -1,6 +1,6 @@
 # ADR 0070 : une petite comptabilité en centimes, remplaçable
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
 - **Related**: #1046, #1008, FR-030 à FR-036, règles C1 à C17
@@ -51,3 +51,25 @@ pas une règle lue dans la loi.
 
 - Le port est écrit pour un seul usage. La 0.2.0 le fera bouger, et c'est accepté.
 - L'exemple du PRD (100,01 € pour 1 000 quotités) est le premier test.
+
+## Amendement du 2026-12-24
+
+Le texte signé reste tel quel au-dessus. Les règles vont maintenant de C1 à C20.
+
+**Décidé par le PO, à confirmer par un comptable**
+
+1. **Une égalité tient à tout moment** (D6, C19) : trésorerie + ce qu'on doit à l'ACP = roulement + réserve + ce que
+   l'ACP doit. Le domaine la vérifie à la reprise et après chaque mouvement. Un écart est une erreur, jamais une
+   ligne d'ajustement.
+
+**Décidé par délégation du PO**
+
+2. **Le solde d'un lot** : son départ, plus ce qu'il a payé, moins ce qu'on lui a appelé (C19).
+3. **Une reprise fausse se remplace** par une autre. Elle ne se modifie pas.
+4. **Les deux comptes de l'ACP** sont inscrits avec un document de la banque, datés, et tout changement est annoncé à
+   tous (C1). Un appel envoyé garde le compte qu'il portait.
+5. **Un appel montre son calcul**, le compte et la communication à recopier. Il couvre des mois entiers (C3).
+6. **Un exercice dure douze mois** et le suivant s'ouvre seul, sauf à vingt lots (C20).
+
+**Ce que la comptabilité complète demandera** est dit dans
+l'[architecture](../conception/architecture.md#14-ce-que-la-suite-demandera). Rien n'est ajouté à la 0.1.0.
