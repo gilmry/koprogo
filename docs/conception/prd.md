@@ -1,6 +1,6 @@
 # PRD : KoproGo 0.1.0
 
-- **Statut** : à valider par @gilmry. L'architecture ne commence pas avant.
+- **Statut** : validé par @gilmry le 2026-12-24.
 - **Date** : 2026-12-24
 - **Vient de** : [product-brief.md](product-brief.md), version 2
 - **S'appuie sur** : [modele-de-domaine.md](../domaine/modele-de-domaine.md) (règles

@@ -1,6 +1,6 @@
 # Product Brief : KoproGo
 
-- **Statut** : version 1 validée par @gilmry le 2026-12-24. **Version 2 à valider.**
+- **Statut** : version 2 validée par @gilmry le 2026-12-24.
 - **Version 2** : deux publics successifs, moins de vingt lots en 0.1.0, vingt et plus en
   0.2.0. Syndics bénévoles et professionnels. Changent les
   sections 1, 5bis, 6, 10, 11, 12, 13, 15, 17, 18 et 19.
