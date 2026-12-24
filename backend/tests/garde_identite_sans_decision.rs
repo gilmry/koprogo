@@ -17,6 +17,12 @@
 //! compte. Une route qui prend une identité et l'ignore n'était comptée par
 //! rien.
 //!
+//! ── Le rôle ici, le périmètre ailleurs ─────────────────────────────────────
+//!
+//! Ce relevé dit qu'une route décide QUELQUE CHOSE : un contrôle de rôle lui
+//! suffit. Il ne dit pas que la ressource est bien celle de l'appelant. Cette
+//! seconde question a son propre relevé, `garde_perimetre` (SEC-04).
+//!
 //! ── Ce que le compte VAUT, et ce qu'il ne vaut pas ────────────────────────
 //!
 //! **C'est un plafond, pas un verdict.** Le détecteur est textuel : il cherche
@@ -129,7 +135,9 @@ const DECISION: [&str; 9] = [
 /// données que je rends (cloisonnement), et qui a le droit de faire ce geste
 /// (autorisation). Cette route cloisonnait correctement et n'autorisait
 /// personne. Le cliquet la comptait, à raison.
-const SANS_DECISION_AU_2026_09_13: usize = 52;
+///
+/// 52 → 51 le 2026-12-24 : le plafond rejoint la mesure (SEC-04).
+const SANS_DECISION_AU_2026_09_13: usize = 51;
 
 /// Les handlers qui prennent `AuthenticatedUser` sans trace de décision.
 fn sans_decision() -> BTreeMap<String, String> {
@@ -232,18 +240,6 @@ const EXCEPTIONS: &[(&str, &str)] = &[
     (
         "meeting_handlers.rs::list_meetings",
         "`user.organization_id` passé au cas d'usage",
-    ),
-    (
-        "iot_handlers.rs::create_iot_reading",
-        "`organization_id` passé au cas d'usage — corrigé par 46ee956a",
-    ),
-    (
-        "iot_handlers.rs::delete_linky_device",
-        "`organization_id` passé au cas d'usage — corrigé par 46ee956a",
-    ),
-    (
-        "iot_handlers.rs::toggle_linky_sync",
-        "`organization_id` passé au cas d'usage — corrigé par 46ee956a",
     ),
     // ── La route ne sert que son appelant : rien à cloisonner ──────────────
     (
@@ -406,7 +402,11 @@ const EXCEPTIONS: &[(&str, &str)] = &[
 /// corrigées ici faute de pouvoir exécuter `cargo test`/`clippy` dans cette
 /// session pour démontrer le rouge puis le vert — corriger sans ce filet
 /// serait produire du code non mesuré.
-const NON_CLASSEES_AU_2026_09_13: usize = 32;
+///
+/// 32 → 15 le 2026-12-24 (SEC-04). Le plafond rejoint la mesure, et trois
+/// exceptions IoT en sortent : elles tenaient sur « l'organisation est passée
+/// au cas d'usage », où elle ne servait qu'au journal d'audit.
+const NON_CLASSEES_AU_2026_09_13: usize = 15;
 
 #[test]
 fn chaque_exception_est_encore_dans_le_releve() {
@@ -456,13 +456,15 @@ fn le_nombre_de_routes_non_lues_ne_grossit_pas() {
          `@edge` de #864 : « chacune est classée cloisonnée, légitimement non \
          cloisonnée avec sa raison écrite, ou corrigée. Aucune n'est déclarée \
          traitée sans lecture. »\n\n\
-         Les dix premières à lire :\n{}",
-        non_classees
-            .iter()
-            .take(10)
-            .map(|r| format!("  {r}"))
-            .collect::<Vec<_>>()
-            .join("\n")
+         {}",
+        match std::env::var("PERIMETRE_LISTE").is_ok() && std::env::var("CI").is_err() {
+            true => non_classees
+                .iter()
+                .map(|r| format!("  {r}"))
+                .collect::<Vec<_>>()
+                .join("\n"),
+            false => "La liste s'obtient en local : PERIMETRE_LISTE=1.".to_string(),
+        }
     );
 }
 
