@@ -159,15 +159,72 @@ Aucune ne se code comme obligation avant lecture du texte officiel.
 
 | Norme | Ce qu'on en attend | État |
 |---|---|---|
-| AR du 12 juillet 2012, modifié le 18 avril 2013 | Plan comptable des ACP | Connu par la Commission des normes comptables, avis 2012/14 |
+| Arrêtés du 12 juillet 2012 et du 18 avril 2013 | Plan comptable des ACP | Lus à la source le 2026-12-24 : voir le § 4 |
 | AR du 15 mars 2017 | Inscription du syndic, bénévole compris, sur la fiche de l'ACP à la Banque-Carrefour | Sources secondaires concordantes ([Homegrade](https://homegrade.brussels/fiches-infos/copropriete-enregistrement-association-souscription-assurances), [Partena](https://www.partena-professional.be/fr/node/22376)). Dérogations et sanctions à vérifier |
 | Agréation du syndic professionnel, et dispense du copropriétaire bénévole | Qui doit être agréé, à quelles conditions | Sources secondaires seulement ([ARAG](https://www.arag.be/medien/pdf/votre_brochure_copropriété_arag.pdf)) |
 | AR du 29 juin 2018 | Déontologie de l'agent immobilier : conservation, transmission, comptes | À lire |
-| Règlement (UE) 2016/679 (RGPD) | Droits des personnes, registre, sous-traitance, violation | À relire article par article avec la conception |
+| Règlement (UE) 2016/679 (RGPD) | Droits des personnes, registre, sous-traitance, violation | Articles 2, 5, 6, 7, 9 et 17 lus le 2026-12-24 pour l'économie circulaire (§ 4). Le reste : à relire article par article avec la conception |
 | Loi du 18 septembre 2017 | Anti-blanchiment, pour les syndics professionnels | À lire, sans doute hors noyau |
 | Taux d'intérêt légal | Retards de paiement | À relire chaque année, à inscrire avec sa date |
 
-## 4. À surveiller
+## 4. Normes lues pour après la 0.1.0
+
+Lues à la source le 2026-12-24, pour la [comptabilité complète](comptabilite-complete.md) et
+l'[économie circulaire](economie-circulaire.md). Pas encore relues par un juriste ni un comptable.
+
+### Comptabilité normalisée
+
+| Règle | Article |
+|---|---|
+| Vingt lots ou plus, sans caves, garages ni parkings : plan comptable minimum normalisé | AR 12/7/2012, 1 |
+| Les comptes couvrent toutes les opérations, avoirs, droits, dettes et engagements | AR, 2 |
+| Partie double, sans retard, par ordre de dates, en journal unique ou journaux spécialisés | AR, 3 |
+| Pièce datée et référencée pour chaque écriture. Gardée sept ans, ou trois si elle ne prouve rien à l'égard de tiers | AR, 4 |
+| Livres en série continue, écritures irréversibles | AR, 5 |
+| Ni blancs ni lacunes. Écriture corrigée toujours lisible. Livres gardés sept ans dès le 1er janvier suivant leur clôture | AR, 6 |
+| Inventaire complet une fois l'an au moins, dans l'ordre du plan | AR, 7 |
+| Un compte sans utilité ne figure pas dans le plan | AR, 8 |
+| Actif à la valeur d'acquisition, moins amortissements et réductions de valeur | AR, 10 |
+
+- **Arrêté royal du 12 juillet 2012**, Moniteur du 3 août 2012, en vigueur le 1er janvier 2013 :
+  <https://www.ejustice.just.fgov.be/eli/arrete/2012/07/12/2012009298/justel>
+- **Arrêté royal du 18 avril 2013**, en vigueur le 6 mai 2013. Il remplace seulement la rubrique 423 :
+  <https://www.ejustice.just.fgov.be/eli/arrete/2013/04/18/2013009188/justel>
+- **Point ouvert.** L'article 9 renvoie à [l'arrêté du 30 janvier 2001](https://www.ejustice.just.fgov.be/eli/arrete/2001/01/30/2001009091/justel),
+  abrogé par [celui du 29 avril 2019](https://www.ejustice.just.fgov.be/eli/arrete/2019/04/29/2019011967/justel), art. 9:1.
+- **Avis CNC 2012/14**, du 5 septembre 2012. Un avis, pas une norme. Ses totaux ne concordent pas tous :
+  <https://www.cnc-cbn.be/fr/avis/exemple-chiffre-relatif-au-plan-comptable-minimum-normalise-pour-les-associations-de>
+
+### Prêt, service et responsabilité
+
+| Règle | Article | Valable |
+|---|---|---|
+| Prêt à usage : gratuité, garde, usage, retard, défauts, retour | Ancien Code civil, 1875 à 1891 | Prêts conclus avant le 1er septembre 2027 |
+| Prêt à usage : définition, renvoi au bail, urgence, décès, usage personnel | Code civil, 7.3.40 à 7.3.46 | Dès le 1er septembre 2027 |
+| Contrat de service gratuit ou onéreux. Le prix peut être un service | Code civil, 7.4.1 | Dès le 1er septembre 2027 |
+| Faute et norme de prudence | Code civil, 6.5 et 6.6 | Depuis le 1er janvier 2025 |
+| Parents d'un mineur | Code civil, 6.12 | Depuis le 1er janvier 2025 |
+| Chose affectée d'un vice, gardien, propriétaire présumé gardien | Code civil, 6.16 | Depuis le 1er janvier 2025 |
+
+- **Ancien Code civil** : <https://www.ejustice.just.fgov.be/eli/loi/1804/03/21/1804032154/justel>
+- **Loi du 22 juillet 2026**, Livre 7 « Les contrats spéciaux », art. 49 et 50 :
+  <https://www.ejustice.just.fgov.be/eli/loi/2026/07/22/2026005775/justel>
+- **Loi du 7 février 2024**, Livre 6 : <https://www.ejustice.just.fgov.be/eli/loi/2024/02/07/2024001600/justel>
+- **Loi du 3 juillet 2005** sur les volontaires, art. 3, 5 et 6 : <https://www.ejustice.just.fgov.be/eli/loi/2005/07/03/2005022674/justel>
+
+### Données et contenus
+
+- **Règlement (UE) 2016/679**, art. 2, 5, 6, 7, 9 et 17 : <https://eur-lex.europa.eu/eli/reg/2016/679/oj>
+- **Règlement (UE) 2022/2065** sur les services numériques, art. 6, 14, 16, 17 et 19 :
+  <https://eur-lex.europa.eu/eli/reg/2022/2065/oj>
+
+### Pas lu à la source
+
+- **Fiscalité des services entre particuliers.** Justel ne met plus à jour le Code des impôts sur les
+  revenus depuis 2002, et le site du SPF Finances refuse la lecture automatique. Aucune règle du produit
+  ne s'appuie dessus.
+
+## 5. À surveiller
 
 - **DOC 56 1152** (Chambre) : assemblées hybrides. Texte et état non vérifiés.
 - **Accord de gouvernement 2025-2029** : majorité allégée pour les travaux
@@ -178,7 +235,7 @@ Aucune ne se code comme obligation avant lecture du texte officiel.
 Conséquence pour le code : une majorité, un délai ou un seuil est une donnée datée,
 relue par un humain, jamais une constante éparpillée.
 
-## 5. Erreurs trouvées dans l'ancien registre
+## 6. Erreurs trouvées dans l'ancien registre
 
 L'ancien KoproGo portait un registre légal recopié, jamais relu contre la source.
 

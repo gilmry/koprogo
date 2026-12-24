@@ -266,6 +266,10 @@ grandes ACP, pour que la suite s'ajoute sans rien refaire.
 | **0.2.0** | Vingt lots et plus | Module comptable normalisé, conseil obligatoire, associations partielles |
 | Suivantes | Les deux | Confort du noyau, puis briques, une à la fois |
 
+Deux modèles sont écrits d'avance, sans rien ajouter à la 0.1.0 : la
+[comptabilité complète](../domaine/comptabilite-complete.md) pour la 0.2.0, et
+[l'économie circulaire](../domaine/economie-circulaire.md) pour une brique.
+
 ### Ce qui change à vingt lots
 
 | Sujet | Moins de vingt | Vingt et plus | Article |
@@ -299,7 +303,7 @@ partielles. Si elle en a, elle attend la 0.2.0.
 | Brique | Contenu |
 |---|---|
 | Travaux | Chantiers, prestataires, tickets |
-| Économie circulaire | Échanges, prêt d'objets, compétences, annonces |
+| [Économie circulaire](../domaine/economie-circulaire.md) | Échanges, prêt d'objets, compétences, annonces |
 | Énergie | Achats groupés, relevés |
 | Objets connectés | Capteurs, compteurs |
 

@@ -423,10 +423,14 @@ Les **briques** viennent après, une par une :
 
 | Brique | Contenu |
 |---|---|
-| Économie circulaire | Échanges, prêt d'objets, compétences, annonces, réservations |
+| [Économie circulaire](economie-circulaire.md) | Échanges, prêt d'objets, compétences, annonces, réservations |
 | Énergie | Achats groupés, relevés |
 | Objets connectés | Capteurs, compteurs |
 | Travaux et prestataires | Devis, tickets, rapports, évaluations |
+
+L'économie circulaire est modélisée à part, pour après la 0.1.0. La
+[comptabilité complète](comptabilite-complete.md) n'est pas une brique : c'est le régime de la
+0.2.0, derrière le port comptable.
 
 - **K1.** Une brique dépend du noyau. Le noyau ne connaît aucune brique. (Proposé)
 - **K2.** Une brique passe par le même `AccesAcp`. (Proposé)
