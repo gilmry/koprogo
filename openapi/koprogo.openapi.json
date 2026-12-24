@@ -798,11 +798,24 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Seule l'administratrice peut faire cette inscription.",
-                  "action": "Demandez-lui de l'inscrire.",
-                  "regle": "S6"
+                "examples": {
+                  "titre_insuffisant": {
+                    "summary": "La personne connectée n'est pas administratrice",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Seule l'administratrice peut faire cette inscription.",
+                      "action": "Demandez-lui de l'inscrire.",
+                      "regle": "S6"
+                    }
+                  },
+                  "second_facteur_requis": {
+                    "summary": "Sofia est administratrice, mais sa session n'a pas passé le second facteur",
+                    "value": {
+                      "code": "second_facteur_requis",
+                      "message": "Inscrire une ACP demande le second facteur.",
+                      "action": "Donnez le code de votre application, puis recommencez."
+                    }
+                  }
                 }
               }
             }
@@ -20045,10 +20058,11 @@
               "proces_verbal",
               "appel",
               "decision_anterieure",
-              "compte_de_l_acp"
+              "compte_de_l_acp",
+              "second_facteur_retire"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Un geste sensible vient en premier, nommé, dans un courriel groupé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Un geste sensible vient en premier, nommé, dans un courriel groupé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069)."
           },
           "texte": {
             "type": "string",
@@ -20909,7 +20923,7 @@
             "items": {
               "$ref": "#/components/schemas/PersonneDemande"
             },
-            "description": "Les acquéreurs à inscrire, avec leur adresse et leur courriel, dans l'ordre de « acquereurs ». Montré à la seule administratrice, effacé à la confirmation (S1). Le syndic qui les a envoyés ne les relit pas."
+            "description": "Les acquéreurs à inscrire, avec leur adresse et leur courriel, dans l'ordre de « acquereurs ». Montré à la seule administratrice, effacé à la confirmation, ou après quatre-vingt-dix jours sans elle (S1, ADR 0069). Le syndic qui les a envoyés ne les relit pas."
           },
           "piece": {
             "type": "string",

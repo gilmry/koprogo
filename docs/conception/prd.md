@@ -105,6 +105,7 @@ Le glossaire du brief (section 8) est figé. S'y ajoutent :
 | Comptes | FR-030 à FR-036 | 3 |
 | Dossier | FR-040, FR-041, FR-045, FR-046 | 1 |
 | Dossier | FR-042, FR-043, FR-044 | 4 |
+| Serveur | FR-050 | 1, avant FR-001 |
 
 ## 6. Exigences fonctionnelles
 
@@ -158,7 +159,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     à l'inscription et devient la première pièce de l'ACP.
 - **Tests** :
   - `@happy` : inscription complète avec sa pièce.
-  - `@negative` : pièce absente, ou numéro d'entreprise invalide.
+  - `@negative` : pièce absente, ou numéro d'entreprise invalide ; Sofia connectée sans second
+    facteur, le refus demande son code.
   - `@edge` : même numéro inscrit deux fois en même temps, une seule ACP créée.
   - `@security` : une personne non administratrice est refusée.
 
@@ -191,6 +193,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Un mot de passe compte quinze caractères au moins. Un geste sensible, comme changer le
     compte de l'ACP, demande un code de moins de quinze minutes, ou le mot de passe pour qui
     n'a pas de second facteur. Sinon le refus le dit : on se reconnecte, puis on recommence.
+  - Téléphone et codes de secours perdus : seule la commande du serveur rend l'accès (FR-050).
   - Quand Bruno prépare son second facteur, alors il voit le secret une seule fois. Il
     l'active avec un code, puis reçoit ses codes de secours, une seule fois.
   - Bruno a oublié son mot de passe, ou son lien a expiré : il donne son courriel et
@@ -1209,7 +1212,8 @@ lots.
 - **Règles** : A8, C1, C15, M2, S2, S4, T10. **Brief** : capacités 2 et 3.
 - **Critères** :
   - Titre inscrit, clos ou en attente depuis deux jours, mandat échu, dépense urgente, action
-    en justice, dépannage : une annonce est visible dans le produit et part par courriel.
+    en justice, dépannage, second facteur retiré par la commande du serveur (FR-050) : une annonce
+    est visible dans le produit et part par courriel.
   - Décision antérieure à KoproGo inscrite : tous les copropriétaires sont prévenus, à chaque
     fois. L'annonce dit la date de l'assemblée, ce que la décision fonde (budget, contrat, seuil
     ou acte modificatif), et mène au PV.
@@ -1228,6 +1232,45 @@ lots.
   - `@security` : le courriel ne contient ni montant, ni IBAN, ni donnée d'un autre ; une
     décision antérieure n'entre jamais sans son annonce, même si le courriel échoue ; une
     annonce ne mène qu'à ce que la personne peut lire ; Nadia ne voit pas à qui poster.
+
+### Module : Serveur
+
+#### FR-050 : Créer la première administratrice, et rendre l'accès sans second facteur
+- **En tant que** personne qui tient le serveur, **je veux** une commande pour ces deux gestes,
+  **afin que** personne ne puisse les faire depuis le réseau.
+- **Règles** : A5, S3, S5. **Décision** : [ADR 0069](../adr/0069-identite-et-donnees-personnelles.md).
+- **Critères** : (Décidé par délégation du PO)
+  - KoproGo démarre sans aucun compte, ni mot de passe par défaut. La commande se lance sur le
+    serveur. Aucune route ne la joint, et le contrat d'API n'en a pas.
+  - **Première administratrice.** La commande reçoit le nom, l'adresse et le courriel de Sofia, et
+    crée sa fiche. Sofia reçoit un lien d'activation à usage unique, choisit son mot de passe, puis
+    prépare son second facteur (FR-003). Avant cela, aucun geste d'administratrice ne passe.
+  - Sofia inscrit ensuite une ACP, et n'y a aucun titre.
+  - **Second facteur perdu.** Bruno a perdu son téléphone et ses codes de secours. Une administratrice
+    vérifie son identité hors du produit, puis demande la commande. Elle retire le second facteur,
+    annule les codes de secours et ferme toutes les sessions de Bruno. Son mot de passe ne change pas.
+  - Bruno ne peut plus agir comme syndic tant qu'il n'a pas préparé un nouveau second facteur. Il lit
+    encore sa part, comme copropriétaire.
+  - Chaque ACP où Bruno a un titre qui exige le second facteur en est prévenue, dans la même
+    transaction. L'annonce dit qui et quand, jamais pourquoi. Pour une administratrice, toutes les
+    ACP inscrites sont prévenues. Bruno reçoit aussi un courriel.
+  - Chaque usage de la commande laisse une trace : quel geste, sur quel identifiant de personne,
+    quand, et le motif donné. Ni nom, ni courriel, ni secret, ni lien n'y figurent.
+- **Tests** :
+  - `@happy` : serveur neuf, Sofia est créée, active son accès, puis inscrit Les Tilleuls ; second
+    facteur de Bruno retiré, Bruno en prépare un autre et convoque.
+  - `@negative` : créer une première administratrice alors qu'il en existe une, refusé et rien ne
+    change ; courriel mal formé ; personne inconnue ; retrait sans motif ; retrait pour une personne
+    qui n'a pas de second facteur, refusé et rien n'est annoncé.
+  - `@edge` : lien d'activation expiré, Sofia en demande un autre par « mot de passe oublié » et y
+    arrive ; commande lancée deux fois en même temps, une seule administratrice existe ; relais de
+    courriel en panne, la fiche existe et le lien se redemande ; Bruno est syndic de deux ACP, chacune
+    a son annonce ; Omar, simple copropriétaire, a un second facteur : il est retiré, et aucune ACP
+    n'est prévenue.
+  - `@security` : aucune route ne crée la première administratrice, ni ne retire le second facteur
+    d'une autre personne ; un serveur neuf refuse toute connexion ; Sofia ne peut pas agir avec le seul
+    mot de passe ; les sessions ouvertes de Bruno sont refusées aussitôt ; la commande n'affiche ni
+    mot de passe, ni secret, et le journal ne contient ni nom, ni courriel, ni lien.
 
 ## 7. Exigences non fonctionnelles
 
