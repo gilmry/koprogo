@@ -65,7 +65,8 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
   pour une durée ou des fins déterminées. (Loi, 3.89 § 6) Sans cet accord, son
   comptable **prépare** : il encode, et le syndic valide. (PO)
 - **T5.** On ne délègue pas plus que ce qu'on a. Une délégation ne se redélègue
-  pas. (Proposé)
+  pas. (Proposé) Qui peut encoder, valider, payer ou appeler peut aussi lire les comptes.
+  (Décidé par délégation du PO)
 - **T6.** Appartenir à un cabinet n'ouvre aucun droit. (Proposé)
 - **T7.** Le syndic n'est ni membre du conseil, ni commissaire aux comptes de la
   même ACP. (Loi, 3.89 § 9)
@@ -80,9 +81,10 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
   prépare une délégation et l'administrateur la confirme. Au bout de deux jours, l'ACP est
   prévenue de l'attente. (PO)
 
-Deux accès existent hors titre, tous deux bornés : le **lien signé**, qui donne
-une seule pièce à un notaire ou à un prestataire, et la **personne** qui consulte
-ses propres données. (Proposé)
+Trois accès existent hors titre en cours, tous bornés : le **lien signé**, qui donne
+une seule pièce à un notaire ou à un prestataire, la **personne** qui consulte
+ses propres données (Proposé), et l'**ancien copropriétaire**, qui relit son décompte
+arrêté à la vente (C8). (Décidé par délégation du PO)
 
 ## 4. La vie d'un mandat
 
@@ -157,7 +159,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   elle note présences et votes, puis dépose le PV signé. Ce droit vaut pour cette seule
   assemblée et s'éteint quand le PV est transmis. Il ne donne aucun autre pouvoir du
   syndic. (PO) Le président et le secrétaire restent désignés par l'assemblée (G18), et
-  le PV signé fait foi. (Loi, 3.87 §§ 5 et 10)
+  le PV signé fait foi. (Loi, 3.87 §§ 5 et 10) Cette personne lit aussi le nom des personnes
+  à convoquer, sans leur adresse, pour cette seule assemblée et jusqu'au PV transmis. Pour
+  poster un recommandé, elle demande la liste des participants sous son titre de
+  copropriétaire (B9). (Décidé par délégation du PO)
 - **M8.** Un syndic provisoire désigné par un juge est inscrit sur présentation du
   jugement. (PO) Seul le juge le révoque. (Loi, 3.89 § 7) Son titre dit sa mission.
   (Proposé)
@@ -268,8 +273,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   (Loi, 3.87 § 9)
 - **G12.** Le PV dit les majorités et nomme ceux qui ont voté contre ou se sont
   abstenus. (Loi, 3.87 § 10) Pour corriger une erreur (G17), la personne qui tient la séance
-  relit les votes qu'elle a notés, jusqu'au PV transmis. Ensuite, le produit ne montre plus que
-  ce que dit le PV. (Décidé par délégation du PO)
+  relit les votes qu'elle a notés, jusqu'au PV transmis. Ensuite, le produit montre à tous ce
+  que dit le PV, et rien de plus. (Décidé par délégation du PO) Chacun relit alors, en plus, le
+  vote noté à son nom, et lui seul. Personne d'autre ne le lit, même en dépannage. (Décidé par
+  délégation du PO, à confirmer par un juriste)
 - **G13.** Le PV est signé en fin de séance par le président, le secrétaire et les
   copropriétaires encore présents, puis transmis à tous sous trente jours.
   (Loi, 3.87 §§ 10 et 12)
@@ -322,13 +329,16 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
 
 - **C1.** Fonds de roulement et fonds de réserve ont chacun leur compte, au nom de
   l'ACP. (Loi, 3.86 § 3) Le syndic inscrit ces deux comptes, avec un document de la banque au
-  nom de l'ACP. Tout changement de compte est annoncé à tous les copropriétaires. (Décidé par
-  délégation du PO)
+  nom de l'ACP. Chaque inscription d'un compte, la première comprise, est annoncée aussitôt à
+  tous les copropriétaires. Le premier compte d'un fonds sert tout de suite. Un nouveau compte
+  sert sept jours après son inscription, jamais plus tôt, même avec une date d'effet passée.
+  D'ici là, l'ancien reste en usage. (Décidé par délégation du PO)
 - **C2.** La réserve est due cinq ans après la réception provisoire, pour au moins
   5 % des charges ordinaires de l'année précédente. L'assemblée peut y renoncer aux
   quatre cinquièmes. (Loi, 3.86 § 3)
 - **C3.** Chaque appel de fonds dit la part qui va à la réserve. (Loi, 3.86 § 3) Il dit aussi
-  son calcul, le compte de l'ACP à créditer et la communication à recopier. Il couvre des mois
+  son calcul, le nom de l'ACP, le compte à créditer, la date où ce compte a été inscrit et la
+  communication à recopier. Il garde le compte qu'il portait à l'envoi. Il couvre des mois
   entiers de l'exercice : trois mois valent trois douzièmes du budget et de la réserve. Un mois
   ne s'appelle qu'une fois par budget. (Décidé par délégation du PO)
 - **C4.** Une charge est répartie selon les quotités ou la clé de l'acte de base.
@@ -338,18 +348,24 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   préalable de l'assemblée. (Loi, 3.89 § 5, 13°)
 - **C7.** Avant la vente d'un lot, six informations sont données sous quinze jours, sur
   simple demande. À l'acte ou au décès, quatre relevés sont donnés au notaire sous trente
-  jours. (Loi, 3.89 § 5, 5° ; 3.94 §§ 1er et 2)
+  jours. (Loi, 3.89 § 5, 5° ; 3.94 §§ 1er et 2) Le lien remis au notaire vit trente jours au
+  plus. (Décidé par délégation du PO)
 - **C8.** La part du vendeur dans le roulement lui est remboursée et elle est appelée auprès
   de l'acheteur. La réserve reste à l'ACP. (Loi, 3.94 § 5) Cette part se calcule sur le
   roulement constitué au début de l'exercice, selon les quotités du lot.
   (Décidé par délégation du PO, à confirmer par un comptable) Le syndic constate l'acte de
-  vente avec sa pièce, et l'administrateur confirme le nouveau titulaire du lot. (PO)
+  vente avec sa pièce, et l'administrateur confirme le nouveau titulaire du lot. (PO) Le
+  vendeur qui n'a plus de lot lit encore son seul décompte, arrêté au jour de l'acte. Le reste
+  de l'ACP lui est fermé. (Décidé par délégation du PO)
 - **C9.** Sous vingt lots, la comptabilité simplifiée suffit. À partir de vingt, le
   plan comptable normalisé est obligatoire. (Loi, 3.89 § 5, 15°)
 - **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
   (Loi, 3.89 § 5, 16°)
 - **C11.** Toute dépense dit ce qui la fonde : un budget voté, une décision, ou un acte
-  conservatoire que le syndic peut faire seul. (Loi, 3.89 § 5, 1° à 3°)
+  conservatoire que le syndic peut faire seul. (Loi, 3.89 § 5, 1° à 3°) Un compte que l'ACP
+  n'a jamais payé est signalé avant la validation, même pour un nouveau fournisseur. Un
+  fournisseur se reconnaît à son numéro d'entreprise, à défaut à son nom. (Décidé par
+  délégation du PO)
 - **C12.** Au-dessus du montant fixé par l'assemblée, plusieurs devis sont présentés,
   sur un même cahier des charges. (Loi, 3.88 § 1er, 1° c ; 3.89 § 5, 11°) Le montant cite
   la décision qui le fixe. Un seul devis est accepté avec un motif obligatoire, visible de
@@ -366,14 +382,21 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   même sous tout autre titre. (Décidé par délégation du PO)
 - **C16.** La comptabilité simplifiée montre au moins : recettes et dépenses,
   trésorerie, mouvements en espèces et en compte, les deux fonds, créances et dettes
-  de chacun. (Loi, 3.89 § 5, 15°)
+  de chacun. (Loi, 3.89 § 5, 15°) L'argent reçu d'un autre que d'un copropriétaire s'encaisse
+  sans lot, avec son payeur et sa nature : intérêt, loyer, indemnité, subside. Chaque
+  mouvement garde son origine, et l'export la donne : lot, charge, appel, nature, fondement.
+  (Décidé par délégation du PO)
 - **C17.** Une ACP change de régime comptable au début d'un exercice, jamais au milieu.
   (Proposé)
 - **C18.** Tout copropriétaire peut lire les contrats de l'ACP. (PO ; Loi, 3.89 § 5, 9°)
 - **C19.** À tout moment : trésorerie + ce qu'on doit à l'ACP = roulement + réserve + ce que
   l'ACP doit. (PO, à confirmer par un comptable) Le solde d'un lot est son solde de départ,
   plus ce qu'il a payé, moins ce qu'on lui a appelé. À la clôture, l'écart entre les appels
-  hors réserve et sa part des charges lui est rendu ou réclamé. (Décidé par délégation du
+  hors réserve et sa part des charges lui est rendu ou réclamé. Un paiement éteint d'abord la
+  dette la plus ancienne du lot et, dans un même appel, le roulement avant la réserve. Un solde
+  de départ dû est la plus ancienne, et compte comme du roulement. Un avoir s'impute de même
+  sur l'appel suivant. L'argent reçu sans lot ne touche aucun solde : il augmente le fonds dont
+  le compte le reçoit, ou éteint une autre créance de la reprise. (Décidé par délégation du
   PO, à confirmer par un comptable)
 - **C20.** Un exercice dure douze mois. Le ROI fixe son début, sinon c'est le 1er janvier.
   Le suivant s'ouvre seul quand le précédent finit, sauf si l'ACP a atteint vingt lots
@@ -389,10 +412,14 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   suffit, ou l'acte avec le prix masqué : l'écran le conseille au syndic. Une délégation se
   confirme sur ce que montre le titre, sans lire son document. (Décidé par délégation du PO)
 - **S2.** Pour dépanner, il ouvre un accès motivé, limité dans le temps, visible de
-  l'ACP et en lecture seule. (PO)
-- **S3.** Il n'inscrit aucun titre à son propre nom. (Proposé)
+  l'ACP et en lecture seule. (PO) Une ACP n'en a qu'un ouvert à la fois. (Décidé par
+  délégation du PO)
+- **S3.** Il n'inscrit aucun titre à son propre nom. (Proposé) Cela vaut aussi pour un lot
+  qu'il détient et pour une vente qu'il devrait confirmer : une autre personne administratrice
+  le fait. (Décidé par délégation du PO)
 - **S4.** Chaque inscription cite sa pièce et est annoncée aux copropriétaires.
-  (Proposé)
+  (Proposé) L'annonce faite à une personne sans courriel se poste : le syndic et le conseil
+  voient à qui, sans son adresse. (Décidé par délégation du PO)
 - **S5.** Celui qui administre le serveur peut techniquement lire la base. On le
   dit aux ACP. (Proposé)
 - **S6.** Il agit sans titre, puisqu'il n'en a pas. Cela ne vaut que pour ce qu'il
@@ -484,4 +511,9 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
 16. Quand la présence à l'ouverture était fausse, les votes tombent-ils avec le quorum ? (G17)
 17. L'acte modificatif doit-il dire de quels lots viennent les nouveaux ? (B2)
 18. Citer les copropriétaires par un identifiant suffit-il dans un acte ? (A5)
-19. Les règles marquées « Loi » sont-elles exactes et complètes ?
+19. Peut-on garder et montrer à chacun le vote noté à son nom, après la transmission du PV ?
+    Combien de temps ? (G12, A5)
+20. Un copropriétaire qui doit plusieurs sommes peut-il choisir celle que son paiement
+    éteint ? Le modèle impose la plus ancienne. (C19)
+21. L'ancien copropriétaire garde-t-il l'accès à son décompte, et jusqu'à quand ? (C8)
+22. Les règles marquées « Loi » sont-elles exactes et complètes ?
