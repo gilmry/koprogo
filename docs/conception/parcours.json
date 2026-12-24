@@ -84,6 +84,8 @@
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature", "chemin": {"assemblee": "ag"}, "envoie": {"piece": "pv", "signataires.personne": ["nadia", "bruno", "paul"]}, "recoit": {"a_poster": "omar"}},
    {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/decisions", "recoit": {"elements.identifiant": "decision_toiture", "elements.piece": "pv"}},
    {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/pieces/{piece}", "chemin": {"piece": "pv"}, "selon": "M7"},
+   {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/assemblees/{assemblee}", "chemin": {"assemblee": "ag"}, "recoit": {"points.identifiant": "point_toiture"}},
+   {"qui": "paul", "titre": "t_paul_conseil", "appel": "GET /acps/{acp}/annonces", "recoit": {"elements.a_poster": "omar"}},
    {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/preuve"}
   ]},
   {"numero": 3, "nom": "Un quorum manqué", "apres": [1], "etapes": [
@@ -151,8 +153,8 @@
    {"qui": "sofia", "appel": "POST /acps/{acp}/titres/{titre}/cloture", "chemin": {"titre": "t_bruno"}, "envoie": {"piece": "demission"}},
    {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees", "recoit": {"identifiant": "ag"}, "selon": "M7"},
    {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees/{assemblee}/points", "chemin": {"assemblee": "ag"}, "recoit": {"identifiant": "point_syndic"}, "selon": "M7"},
-   {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees/{assemblee}/convocation", "chemin": {"assemblee": "ag"}, "recoit": {"documents": "convocation"}, "selon": "M7"},
-   {"qui": "paul", "titre": "t_paul_conseil", "appel": "GET /acps/{acp}/lots", "recoit": {"elements.titulaires.personne": ["nadia", "paul", "lin", "eve", "omar"]}},
+   {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees/{assemblee}/convocation", "chemin": {"assemblee": "ag"}, "recoit": {"documents": "convocation", "destinataires.personne": ["nadia", "paul", "lin", "eve", "omar"]}, "selon": "M7"},
+   {"qui": "paul", "titre": "t_paul_conseil", "appel": "GET /acps/{acp}/pieces/{piece}", "chemin": {"piece": "convocation"}},
    {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "procuration"}, "selon": "G19, M21"},
    {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees/{assemblee}/ouverture", "chemin": {"assemblee": "ag"}, "envoie": {"president": "nadia", "secretaire.personne": "paul", "presents": ["nadia", "paul", "lin", "eve"], "procurations.mandant": "omar", "procurations.piece": "procuration"}, "selon": "M21"},
    {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees/{assemblee}/presences", "chemin": {"assemblee": "ag"}, "envoie": {"personne": "eve"}, "selon": "M21"},
@@ -169,7 +171,7 @@
    {"qui": "claire", "titre": "t_claire", "appel": "GET /acps/{acp}"}
   ]},
   {"numero": 7, "nom": "Un lot est vendu", "apres": [5], "etapes": [
-   {"qui": "claire", "titre": "t_claire", "appel": "GET /acps/{acp}/lots", "recoit": {"elements.identifiant": ["lot_a1", "lot_a2", "lot_b1", "lot_c2"]}},
+   {"qui": "claire", "titre": "t_claire", "appel": "GET /acps/{acp}/lots", "recoit": {"elements.identifiant": ["lot_a1", "lot_a2", "lot_b1", "lot_c2"], "elements.titulaires.personne": "nadia"}},
    {"qui": "claire", "titre": "t_claire", "appel": "GET /acps/{acp}/pieces", "recoit": {"elements.identifiant": "pv"}},
    {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/ventes", "envoie": {"lot": "lot_a2"}, "recoit": {"identifiant": "vente", "elements.pieces": "releves"}},
    {"qui": "claire", "titre": "t_claire", "appel": "GET /acps/{acp}/ventes/{vente}", "chemin": {"vente": "vente"}},
@@ -185,7 +187,11 @@
    {"qui": "sofia", "appel": "POST /personnes", "recoit": {"identifiant": "ida"}},
    {"qui": "sofia", "appel": "POST /acps/{acp}/lots/{lot}/detentions", "chemin": {"lot": "lot_a2"}, "envoie": {"piece": "avis_du_notaire", "titulaires.personne": "ida", "vente": "vente"}},
    {"qui": "ida", "appel": "GET /moi", "recoit": {"personne": "ida", "titres.identifiant": "t_ida", "titres.acp": "acp"}},
-   {"qui": "ida", "titre": "t_ida", "appel": "GET /acps/{acp}/ma-part"}
+   {"qui": "ida", "titre": "t_ida", "appel": "GET /acps/{acp}/ma-part"},
+   {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "demande_de_nadia"}},
+   {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/encaissements", "envoie": {"lot": "lot_a2", "titulaire": "nadia", "piece": "demande_de_nadia"}, "recoit": {"identifiant": "roulement_rendu"}},
+   {"qui": "nadia", "appel": "GET /moi", "recoit": {"personne": "nadia", "titres.identifiant": "t_nadia", "titres.acp": "acp"}},
+   {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/ma-part", "recoit": {"paiements.identifiant": "roulement_rendu"}}
   ]},
   {"numero": 8, "nom": "Mon compte et mes données", "maquette": true, "apres": [1], "etapes": [
    {"qui": "nadia", "appel": "POST /activation"},
@@ -200,8 +206,9 @@
   ]},
   {"numero": 9, "nom": "Le syndic prépare l'année", "maquette": true, "apres": [1], "etapes": [
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "releves"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "facture_chauffage"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/reprise", "envoie": {"pieces": "releves", "soldes.lot": ["lot_a1", "lot_a2", "lot_b1", "lot_c2"]}, "recoit": {"identifiant": "reprise"}},
-   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/reprise", "envoie": {"pieces": "releves", "soldes.lot": ["lot_a1", "lot_a2", "lot_b1", "lot_c2"], "remplace": "reprise"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/reprise", "envoie": {"pieces": "releves", "soldes.lot": ["lot_a1", "lot_a2", "lot_b1", "lot_c2"], "remplace": "reprise", "dettes.piece": "facture_chauffage"}, "recoit": {"dettes.identifiant": "dette_chauffage"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "pv_2026"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/budgets", "envoie": {"decision_anterieure.piece": "pv_2026"}, "recoit": {"identifiant": "budget_2027"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "roi"}},
@@ -227,6 +234,18 @@
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/charges/{charge}/annulation", "chemin": {"charge": "charge_en_double"}},
    {"qui": "anne", "titre": "t_anne", "appel": "POST /acps/{acp}/charges", "envoie": {"piece": "facture"}, "recoit": {"identifiant": "brouillon_anne"}, "selon": "T4 bis"},
    {"qui": "anne", "titre": "t_anne", "appel": "POST /acps/{acp}/charges/{charge}/annulation", "chemin": {"charge": "brouillon_anne"}, "selon": "A2"},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "GET /acps/{acp}", "recoit": {"exercice": "exercice_2027"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "GET /acps/{acp}/exercices/{exercice}", "chemin": {"exercice": "exercice_2027"}, "recoit": {"reprise.dettes.identifiant": "dette_chauffage"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/charges/{charge}/paiement", "chemin": {"charge": "dette_chauffage"}},
+   {"qui": "karim", "titre": "t_karim", "appel": "GET /acps/{acp}/lots", "recoit": {"elements.titulaires.personne": "lin"}},
+   {"qui": "karim", "titre": "t_karim", "appel": "POST /acps/{acp}/encaissements", "envoie": {"payeur.personne": "lin"}, "recoit": {"identifiant": "loyer_du_jardin"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "demande_de_paul"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/encaissements", "envoie": {"lot": "lot_b1", "titulaire": "paul", "piece": "demande_de_paul"}, "recoit": {"identifiant": "avoir_rendu"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "nouveau_document_banque"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/regles", "envoie": {"piece": "roi", "comptes.piece": "nouveau_document_banque"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/appels", "envoie": {"budget": "budget_2027", "renvoie": "appel"}, "recoit": {"identifiant": "appel_renvoye"}},
+   {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/annonces", "recoit": {"elements.objet": "appel_renvoye"}},
+   {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/appels", "recoit": {"elements.identifiant": "appel_renvoye", "elements.remplace": "appel"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "GET /acps/{acp}/contrats", "recoit": {"elements.identifiant": "contrat"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/contrats/{contrat}/evaluations", "chemin": {"contrat": "contrat"}},
    {"qui": "lin", "titre": "t_lin_commissaire", "appel": "GET /acps/{acp}", "recoit": {"exercice": "exercice_2027"}},
