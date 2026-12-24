@@ -85,3 +85,14 @@
 
 - Aucun juriste, aucun comptable n'a relu. Aucun code. Les règles d'accès sont écrites, pas prouvées.
 - La maquette v1 ne se reconstruit pas sur ce contrat. C'était déjà le cas avant cette passe.
+
+## Troisième passe : cinq trous comptables fermés
+
+- **Autorisé par** : la mission du coordinateur. Décidé par délégation du PO, à confirmer par un
+  comptable.
+- **Fait** : dette de reprise payée sans charge, loyer d'un copropriétaire, avoir remboursé, solde du
+  vendeur tenu à part, appel renvoyé après un changement de compte. Règles C3, C8, C16 et C19.
+  Exigences FR-016, 032, 033, 034 et 043. Toujours 80 points d'API.
+- **Contrôles** : gate `conception` rouge comme avant, 14 écarts, tous dans `stories`. Les exemples
+  chiffrés sont recalculés par un script jetable.
+- **Pas fait** : aucun comptable n'a relu. Aucun code.
