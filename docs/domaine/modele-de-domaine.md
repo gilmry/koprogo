@@ -188,9 +188,30 @@ Scénario: Les Tilleuls changent de syndic sans perdre une donnée
   Et aucune donnée de l'ACP n'a été modifiée
 ```
 
-## 12. Hors de la première version
+## 12. Le noyau et les briques
 
-Voisinage, énergie et objets connectés. (PO)
+Le **noyau** est le jumeau numérique du Code civil : les sections 3 à 9. Il vient
+en premier et se suffit à lui-même. (PO)
+
+Les rôles du noyau restent simples : copropriétaire, membre du conseil,
+commissaire aux comptes, syndic, comptable, administrateur. L'avocat,
+l'architecte et les autres métiers viendront avec un besoin prouvé. (PO pour la
+simplicité, liste proposée)
+
+Les **briques** viennent après, une par une :
+
+| Brique | Contenu |
+|---|---|
+| Économie circulaire | Échanges, prêt d'objets, compétences, annonces, réservations |
+| Énergie | Achats groupés, relevés |
+| Objets connectés | Capteurs, compteurs |
+| Travaux et prestataires | Devis, tickets, rapports, évaluations |
+
+- **K1.** Une brique dépend du noyau. Le noyau ne connaît aucune brique. (Proposé)
+- **K2.** Une brique passe par le même `AccesAcp`. (Proposé)
+- **K3.** Chaque ACP active les briques qu'elle veut. (Proposé)
+- **K4.** Retirer une brique ne change rien au noyau, et un test le prouve.
+  (Proposé)
 
 ## 13. Pour le juriste
 
