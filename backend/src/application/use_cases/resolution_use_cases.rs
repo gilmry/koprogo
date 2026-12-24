@@ -929,6 +929,13 @@ mod tests {
         }
     }
 
+    /// L'ACP d'un immeuble de test. Une copropriété d'un seul immeuble est le
+    /// cas courant : la réunion et le lot doivent alors nommer la MÊME ACP, ce
+    /// que deux `Uuid::new_v4()` ne disaient pas.
+    fn acp_de(building_id: Uuid) -> Uuid {
+        Uuid::from_u128(building_id.as_u128() ^ 1)
+    }
+
     // Mock repositories for testing
     /// Les lots, pour que la quotité se LISE (#850).
     ///
@@ -966,8 +973,20 @@ mod tests {
 
         /// Enregistre un lot d'une quotité donnée, dans l'immeuble donné.
         fn lot(&self, unit_id: Uuid, building_id: Uuid, quota: rust_decimal::Decimal) {
+            self.lot_dans_lacp(unit_id, acp_de(building_id), building_id, quota);
+        }
+
+        /// Un lot dont l'ACP est nommée : un bloc de plus dans la même
+        /// copropriété, ou un immeuble d'une copropriété voisine.
+        fn lot_dans_lacp(
+            &self,
+            unit_id: Uuid,
+            acp_id: Uuid,
+            building_id: Uuid,
+            quota: rust_decimal::Decimal,
+        ) {
             let mut unit = Unit::new(
-                Uuid::new_v4(),
+                acp_id,
                 building_id,
                 format!("L{}", &unit_id.to_string()[..4]),
                 UnitType::Apartment,
@@ -995,7 +1014,7 @@ mod tests {
             let defaut = *self.defaut.lock().unwrap();
             Ok(defaut.map(|(building_id, quota)| {
                 let mut unit = Unit::new(
-                    Uuid::new_v4(),
+                    acp_de(building_id),
                     building_id,
                     format!("L{}", &id.to_string()[..4]),
                     UnitType::Apartment,
@@ -1740,7 +1759,7 @@ mod tests {
 
         // Create a meeting with quorum reached
         let mut meeting = Meeting::new(
-            Uuid::new_v4(), // acp_id
+            acp_de(building_id),
             org_id,
             building_id,
             MeetingType::Ordinary,
@@ -1803,7 +1822,7 @@ mod tests {
 
         // Create a meeting with quorum NOT reached
         let mut meeting = Meeting::new(
-            Uuid::new_v4(), // acp_id
+            acp_de(building_id),
             org_id,
             building_id,
             MeetingType::Ordinary,
@@ -1903,14 +1922,14 @@ mod tests {
         );
     }
 
-    /// #850 — un lot d'un AUTRE immeuble n'a rien à voter dans cette assemblée.
+    /// #850 — un lot d'une AUTRE copropriété n'a rien à voter dans cette assemblée.
     ///
     /// La route acceptait n'importe quel `unit_id` : le seul contrôle portait
     /// sur la titularité du lot, jamais sur son rattachement à l'assemblée.
     /// Un lot d'un immeuble voisin pouvait donc peser sur une décision qui ne
     /// le concerne pas.
     #[tokio::test]
-    async fn security_un_lot_dun_autre_immeuble_ne_peut_pas_voter() {
+    async fn security_un_lot_dune_autre_acp_ne_peut_pas_voter() {
         let resolution_repo = Arc::new(MockResolutionRepository::new());
         let vote_repo = Arc::new(MockVoteRepository::new());
         let meeting_repo = Arc::new(MockMeetingRepository::new());
@@ -1941,12 +1960,59 @@ mod tests {
                 owner_id,
             )
             .await
-            .expect_err("un lot d'un autre immeuble ne peut pas voter ici");
+            .expect_err("un lot d'une autre ACP ne peut pas voter ici");
 
         assert!(
-            erreur.contains("n'appartient pas à l'immeuble"),
+            erreur.contains("n'appartient pas à la copropriété"),
             "le refus doit dire POURQUOI, got: {erreur}"
         );
+    }
+
+    /// L'assemblée est celle de l'ACP, pas d'un immeuble (Art. 3.87 § 1er) :
+    /// « chaque propriétaire d'un lot fait partie de l'assemblée générale ».
+    ///
+    /// Une copropriété de deux blocs tient UNE assemblée, rattachée en base à
+    /// l'un d'eux. Les copropriétaires de l'autre bloc y étaient refusés.
+    #[tokio::test]
+    async fn happy_un_lot_dun_autre_bloc_de_la_meme_acp_vote() {
+        let resolution_repo = Arc::new(MockResolutionRepository::new());
+        let vote_repo = Arc::new(MockVoteRepository::new());
+        let meeting_repo = Arc::new(MockMeetingRepository::new());
+        let unit_repo = Arc::new(MockUnitRepository::new());
+        let resolution =
+            meeting_with_quorum_and_resolution(&resolution_repo, &meeting_repo, &unit_repo).await;
+        let meeting = meeting_repo
+            .find_by_id(resolution.meeting_id)
+            .await
+            .unwrap()
+            .unwrap();
+
+        let lot_du_bloc_b = Uuid::new_v4();
+        unit_repo.lot_dans_lacp(lot_du_bloc_b, meeting.acp_id, Uuid::new_v4(), dec!(70));
+
+        let use_cases = ResolutionUseCases::new(
+            resolution_repo.clone(),
+            vote_repo.clone(),
+            meeting_repo.clone(),
+            Arc::new(MockUnitOwnerRepository::new()),
+            unit_repo.clone(),
+        );
+
+        let owner_id = Uuid::new_v4();
+        let vote = use_cases
+            .cast_vote(
+                resolution.id,
+                owner_id,
+                lot_du_bloc_b,
+                VoteChoice::Pour,
+                None,
+                Some(VoteAuthMethod::Presence),
+                owner_id,
+            )
+            .await
+            .expect("un lot de l'ACP vote, quel que soit son bloc");
+
+        assert_eq!(vote.voting_power, dec!(70));
     }
 
     /// #850 — un lot qui n'existe pas ne vote pas.
@@ -2013,7 +2079,7 @@ mod tests {
 
         // Create a meeting with quorum reached
         let mut meeting = Meeting::new(
-            Uuid::new_v4(), // acp_id
+            acp_de(building_id),
             org_id,
             building_id,
             MeetingType::Ordinary,
@@ -2104,7 +2170,7 @@ mod tests {
 
         // Create a meeting with quorum reached
         let mut meeting = Meeting::new(
-            Uuid::new_v4(), // acp_id
+            acp_de(building_id),
             org_id,
             building_id,
             MeetingType::Ordinary,
@@ -2198,7 +2264,7 @@ mod tests {
 
         // Create a meeting with quorum reached
         let mut meeting = Meeting::new(
-            Uuid::new_v4(), // acp_id
+            acp_de(building_id),
             org_id,
             building_id,
             MeetingType::Ordinary,
@@ -2312,7 +2378,7 @@ mod tests {
         let meeting_id = Uuid::new_v4();
 
         let mut meeting = Meeting::new(
-            Uuid::new_v4(),
+            acp_de(building_id),
             org_id,
             building_id,
             MeetingType::Ordinary,
@@ -2420,7 +2486,7 @@ mod tests {
 
         // Create a meeting with quorum reached
         let mut meeting = Meeting::new(
-            Uuid::new_v4(), // acp_id
+            acp_de(building_id),
             org_id,
             building_id,
             MeetingType::Ordinary,
@@ -2657,7 +2723,7 @@ mod tests {
         let building_id = Uuid::new_v4();
         unit_repo.pose_defaut(building_id, dec!(100));
         let mut meeting = Meeting::new(
-            Uuid::new_v4(), // acp_id
+            acp_de(building_id),
             Uuid::new_v4(),
             building_id,
             MeetingType::Ordinary,
@@ -2712,7 +2778,7 @@ mod tests {
         let building_id = Uuid::new_v4();
         unit_repo.pose_defaut(building_id, dec!(100));
         let mut meeting = Meeting::new(
-            Uuid::new_v4(), // acp_id
+            acp_de(building_id),
             Uuid::new_v4(),
             building_id,
             MeetingType::Ordinary,

@@ -606,6 +606,7 @@ jobs:
             --test e2e_cloisonnement_inter_organisations \
             --test e2e_caracterisation_rattachement_acp \
             --test e2e_cycle_ag_complet \
+            --test e2e_assemblee_de_lacp \
             --test e2e_indivision_vote \
             --test e2e_cloisonnement_coproprietaire
           # Lot 3 et 4 — 41 harnais supplementaires, mesures verts les
