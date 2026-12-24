@@ -3,7 +3,7 @@
   "info": {
     "title": "KoproGo",
     "version": "0.1.0",
-    "description": "Contrat de la 0.1.0 : ACP de moins de vingt lots. Toutes les données sont fictives. Un objet absent et un objet d'une autre ACP donnent la même réponse 404. Tout champ inconnu est refusé.",
+    "description": "Contrat de la 0.1.0 : ACP de moins de vingt lots. Toutes les données sont fictives. Un objet absent et un objet d'une autre ACP donnent la même réponse 404. Tout champ inconnu est refusé. Tout ce qui s'envoie a une borne : textes, listes, nombres. Les réponses composées par le serveur n'en ont pas, sauf les pages, de cent éléments au plus.",
     "license": {
       "name": "AGPL-3.0",
       "identifier": "AGPL-3.0-only"
@@ -18,9 +18,6 @@
   "security": [
     {
       "session": []
-    },
-    {
-      "porteur": []
     }
   ],
   "tags": [
@@ -130,7 +127,7 @@
               },
               "example": {
                 "jeton": "jeton-a-usage-unique",
-                "mot_de_passe": "exemple-fictif"
+                "mot_de_passe": "exemple-fictif-long"
               }
             }
           }
@@ -221,7 +218,7 @@
               },
               "example": {
                 "courriel": "nadia@exemple.invalid",
-                "mot_de_passe": "exemple-fictif",
+                "mot_de_passe": "exemple-fictif-long",
                 "code": "123456"
               }
             }
@@ -578,6 +575,7 @@
           "Titres et accès"
         ],
         "summary": "Corriger mes coordonnées",
+        "description": "Un nouveau courriel sert une fois confirmé par le lien qu'il a reçu, avec « /activation ». L'ancien est prévenu, et reste en usage d'ici là.",
         "x-exigences": [
           "FR-045"
         ],
@@ -1246,7 +1244,9 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
             },
             "example": "Claire"
           },
@@ -1266,6 +1266,7 @@
           "Titres et accès"
         ],
         "summary": "Inscrire un titre sur pièce, ou confirmer un titre préparé",
+        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot. L'administratrice n'inscrit aucun titre à son propre nom, même pour un lot qu'elle détient (S3).",
         "x-exigences": [
           "FR-004",
           "FR-006",
@@ -1402,8 +1403,7 @@
               }
             }
           }
-        },
-        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot."
+        }
       },
       "get": {
         "operationId": "get_acps_acp_titres",
@@ -2018,6 +2018,7 @@
           "Titres et accès"
         ],
         "summary": "Ouvrir un dépannage motivé",
+        "description": "Une ACP n'a qu'un dépannage ouvert à la fois (S2).",
         "x-exigences": [
           "FR-007"
         ],
@@ -2068,6 +2069,22 @@
                   "code": "titre_insuffisant",
                   "message": "Seule l'administratrice ouvre un dépannage.",
                   "action": "Demandez-lui, en disant le motif.",
+                  "regle": "S2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Cet élément a changé depuis votre lecture.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refus"
+                },
+                "example": {
+                  "code": "etat_change",
+                  "message": "Un dépannage est déjà ouvert pour cette ACP.",
+                  "action": "Attendez sa fin, ou fermez-le.",
                   "regle": "S2"
                 }
               }
@@ -3189,6 +3206,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente",
+        "description": "Avec « vente » : confirme l'acte constaté par le syndic. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3).",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -3337,8 +3355,7 @@
               }
             }
           }
-        },
-        "description": "Avec « vente » : confirme l'acte constaté par le syndic. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8)."
+        }
       }
     },
     "/api/v1/acps/{acp}/lots/{lot}/mandataire": {
@@ -3496,7 +3513,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire le ROI et les clés de répartition",
-        "description": "On y inscrit aussi les deux comptes bancaires de l'ACP. Si « seuil_piece » cite une décision antérieure, ou si un compte change, tous les copropriétaires sont prévenus dans la même transaction (A8, C1).",
+        "description": "On y inscrit aussi les deux comptes bancaires de l'ACP. Si « seuil_piece » cite une décision antérieure, ou si un compte est inscrit ou changé, tous les copropriétaires sont prévenus dans la même transaction (A8, C1). Un nouveau compte sert sept jours après son inscription, le premier tout de suite (C1).",
         "x-exigences": [
           "FR-014",
           "FR-046"
@@ -3751,7 +3768,9 @@
                       "comptes": {
                         "roulement_iban": "BE71096123456769",
                         "reserve_iban": "BE62510007547061",
-                        "piece": "0193f0a1-7c00-7000-8000-000000000097"
+                        "piece": "0193f0a1-7c00-7000-8000-000000000097",
+                        "inscrits_le": "2027-01-05T10:00:00+01:00",
+                        "utilisables_le": "2027-01-05"
                       }
                     }
                   ],
@@ -4744,7 +4763,8 @@
                             "nom": "Omar Exemple",
                             "choix": "contre"
                           }
-                        ]
+                        ],
+                        "mon_vote": "pour"
                       }
                     },
                     {
@@ -4821,9 +4841,7 @@
                     "titres_a_confirmer": [
                       "0193f0a1-7c00-7000-8000-000000000039"
                     ],
-                    "a_poster": [
-                      "0193f0a1-7c00-7000-8000-000000000033"
-                    ]
+                    "a_poster": []
                   },
                   "president": {
                     "personne": "0193f0a1-7c00-7000-8000-000000000002",
@@ -5539,7 +5557,7 @@
           "Assemblée"
         ],
         "summary": "Convoquer",
-        "description": "Avec « apercu » : lire la convocation telle qu'elle partira, sans rien envoyer. Après l'envoi, l'assemblée garde sa convocation.",
+        "description": "Avec « apercu » : lire la convocation telle qu'elle partira, sans rien envoyer. Après l'envoi, l'assemblée garde sa convocation. Sans syndic, la personne qui convoque lit les noms, sans adresse. Pour poster un recommandé, elle demande la liste des participants sous son titre de copropriétaire (B9).",
         "x-exigences": [
           "FR-008",
           "FR-021",
@@ -5565,27 +5583,33 @@
                   "destinataires": [
                     {
                       "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                      "canal": "courriel"
+                      "canal": "courriel",
+                      "nom": "Bruno Exemple"
                     },
                     {
                       "personne": "0193f0a1-7c00-7000-8000-000000000002",
-                      "canal": "courriel"
+                      "canal": "courriel",
+                      "nom": "Nadia Exemple"
                     },
                     {
                       "personne": "0193f0a1-7c00-7000-8000-000000000032",
-                      "canal": "courriel"
+                      "canal": "courriel",
+                      "nom": "Paul Exemple"
                     },
                     {
                       "personne": "0193f0a1-7c00-7000-8000-000000000033",
-                      "canal": "recommande"
+                      "canal": "recommande",
+                      "nom": "Omar Exemple"
                     },
                     {
                       "personne": "0193f0a1-7c00-7000-8000-000000000035",
-                      "canal": "courriel"
+                      "canal": "courriel",
+                      "nom": "Lin Exemple"
                     },
                     {
                       "personne": "0193f0a1-7c00-7000-8000-000000000047",
-                      "canal": "courriel"
+                      "canal": "courriel",
+                      "nom": "Ève Exemple"
                     }
                   ]
                 }
@@ -5611,27 +5635,33 @@
                   "destinataires": [
                     {
                       "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                      "canal": "courriel"
+                      "canal": "courriel",
+                      "nom": "Bruno Exemple"
                     },
                     {
                       "personne": "0193f0a1-7c00-7000-8000-000000000002",
-                      "canal": "courriel"
+                      "canal": "courriel",
+                      "nom": "Nadia Exemple"
                     },
                     {
                       "personne": "0193f0a1-7c00-7000-8000-000000000032",
-                      "canal": "courriel"
+                      "canal": "courriel",
+                      "nom": "Paul Exemple"
                     },
                     {
                       "personne": "0193f0a1-7c00-7000-8000-000000000033",
-                      "canal": "recommande"
+                      "canal": "recommande",
+                      "nom": "Omar Exemple"
                     },
                     {
                       "personne": "0193f0a1-7c00-7000-8000-000000000035",
-                      "canal": "courriel"
+                      "canal": "courriel",
+                      "nom": "Lin Exemple"
                     },
                     {
                       "personne": "0193f0a1-7c00-7000-8000-000000000047",
-                      "canal": "courriel"
+                      "canal": "courriel",
+                      "nom": "Ève Exemple"
                     }
                   ],
                   "envoyee_le": "2027-02-20T09:00:00+01:00"
@@ -7865,7 +7895,8 @@
                       "fonds": "roulement"
                     }
                   ],
-                  "par_moi": true
+                  "par_moi": true,
+                  "iban_nouveau": true
                 }
               }
             }
@@ -8122,7 +8153,8 @@
                           "fonds": "roulement"
                         }
                       ],
-                      "par_moi": true
+                      "par_moi": true,
+                      "iban_nouveau": true
                     }
                   ],
                   "suivant": "curseur-opaque"
@@ -8527,7 +8559,13 @@
                   "moyen": "virement",
                   "centimes": -10001,
                   "libelle": "Facture de nettoyage",
-                  "piece": "0193f0a1-7c00-7000-8000-000000000058"
+                  "piece": "0193f0a1-7c00-7000-8000-000000000058",
+                  "nature": "paiement_d_une_charge",
+                  "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                  "fondement": {
+                    "nature": "budget",
+                    "reference": "0193f0a1-7c00-7000-8000-000000000016"
+                  }
                 }
               }
             }
@@ -8830,7 +8868,11 @@
                       "etat": "envoye",
                       "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
                       "iban": "BE71096123456769",
-                      "communication": "+++000/0000/01919+++"
+                      "communication": "+++000/0000/01919+++",
+                      "reste_centimes": 50400,
+                      "reste_reserve_centimes": 2400,
+                      "compte_inscrit_le": "2027-01-05",
+                      "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
                     }
                   ],
                   "suivant": "curseur-opaque"
@@ -8915,6 +8957,7 @@
           "Comptes"
         ],
         "summary": "Constater un paiement reçu, ou un virement entre les deux comptes",
+        "description": "Avec « lot » : le paiement d'un copropriétaire. Avec « payeur » et « nature » : l'argent d'un tiers, qui ne change le solde d'aucun lot. Avec « virement_interne » : ni l'un, ni l'autre.",
         "x-exigences": [
           "FR-034"
         ],
@@ -8932,7 +8975,23 @@
                   "fonds": "roulement",
                   "moyen": "virement",
                   "centimes": 50400,
-                  "libelle": "Appel d'avril à juin 2027, lot A2"
+                  "libelle": "Appel d'avril à juin 2027, lot A2",
+                  "nature": "paiement_d_un_lot",
+                  "lot": "A2",
+                  "appel": "0193f0a1-7c00-7000-8000-000000000019",
+                  "affectations": [
+                    {
+                      "dette": "solde_de_depart",
+                      "fonds": "roulement",
+                      "centimes": 2500
+                    },
+                    {
+                      "dette": "appel",
+                      "appel": "0193f0a1-7c00-7000-8000-000000000019",
+                      "fonds": "roulement",
+                      "centimes": 47900
+                    }
+                  ]
                 }
               }
             }
@@ -9207,11 +9266,13 @@
           "Comptes"
         ],
         "summary": "Comprendre ce que je dois",
+        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte. Les pièces citées ne s'ouvrent plus (C8).",
         "x-exigences": [
           "FR-016",
           "FR-031",
           "FR-033",
-          "FR-034"
+          "FR-034",
+          "FR-043"
         ],
         "responses": {
           "200": {
@@ -9240,10 +9301,14 @@
                       "centimes": 50400,
                       "dont_reserve_centimes": 2400,
                       "echeance": "2027-04-15",
-                      "etat": "solde",
+                      "etat": "partiel",
                       "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
                       "iban": "BE71096123456769",
-                      "communication": "+++000/0000/01919+++"
+                      "communication": "+++000/0000/01919+++",
+                      "reste_centimes": 2500,
+                      "reste_reserve_centimes": 2400,
+                      "compte_inscrit_le": "2027-01-05",
+                      "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
                     }
                   ],
                   "paiements": [
@@ -9253,7 +9318,23 @@
                       "fonds": "roulement",
                       "moyen": "virement",
                       "centimes": 50400,
-                      "libelle": "Appel d'avril à juin 2027, lot A2"
+                      "libelle": "Appel d'avril à juin 2027, lot A2",
+                      "nature": "paiement_d_un_lot",
+                      "lot": "A2",
+                      "appel": "0193f0a1-7c00-7000-8000-000000000019",
+                      "affectations": [
+                        {
+                          "dette": "solde_de_depart",
+                          "fonds": "roulement",
+                          "centimes": 2500
+                        },
+                        {
+                          "dette": "appel",
+                          "appel": "0193f0a1-7c00-7000-8000-000000000019",
+                          "fonds": "roulement",
+                          "centimes": 47900
+                        }
+                      ]
                     }
                   ],
                   "parts": [
@@ -9404,8 +9485,8 @@
                   "regime": "simplifie",
                   "recettes_centimes": 50400,
                   "depenses_centimes": 10001,
-                  "compte_roulement_centimes": 335499,
-                  "compte_reserve_centimes": 1202400,
+                  "compte_roulement_centimes": 337899,
+                  "compte_reserve_centimes": 1200000,
                   "especes_centimes": 0,
                   "tresorerie_centimes": 1537899,
                   "roulement_centimes": 589999,
@@ -9420,7 +9501,13 @@
                       "moyen": "virement",
                       "centimes": -10001,
                       "libelle": "Facture de nettoyage",
-                      "piece": "0193f0a1-7c00-7000-8000-000000000058"
+                      "piece": "0193f0a1-7c00-7000-8000-000000000058",
+                      "nature": "paiement_d_une_charge",
+                      "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                      "fondement": {
+                        "nature": "budget",
+                        "reference": "0193f0a1-7c00-7000-8000-000000000016"
+                      }
                     },
                     {
                       "identifiant": "0193f0a1-7c00-7000-8000-000000000042",
@@ -9428,15 +9515,23 @@
                       "fonds": "roulement",
                       "moyen": "virement",
                       "centimes": 50400,
-                      "libelle": "Appel d'avril à juin 2027, lot A2"
-                    },
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000049",
-                      "date": "2027-04-13",
-                      "fonds": "reserve",
-                      "moyen": "virement_interne",
-                      "centimes": 2400,
-                      "libelle": "Part de réserve, appel d'avril à juin 2027"
+                      "libelle": "Appel d'avril à juin 2027, lot A2",
+                      "nature": "paiement_d_un_lot",
+                      "lot": "A2",
+                      "appel": "0193f0a1-7c00-7000-8000-000000000019",
+                      "affectations": [
+                        {
+                          "dette": "solde_de_depart",
+                          "fonds": "roulement",
+                          "centimes": 2500
+                        },
+                        {
+                          "dette": "appel",
+                          "appel": "0193f0a1-7c00-7000-8000-000000000019",
+                          "fonds": "roulement",
+                          "centimes": 47900
+                        }
+                      ]
                     }
                   ],
                   "soldes": [
@@ -9541,9 +9636,10 @@
               },
               "text/csv": {
                 "schema": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Une ligne par mouvement, et une par dette éteinte quand un paiement en éteint plusieurs : la somme des lignes reste celle des mouvements. Chaque ligne garde son origine (C16). Aucun IBAN. Les règles de lecture de « Mouvement » s'appliquent."
                 },
-                "example": "date;fonds;moyen;centimes;libelle\n2027-02-10;roulement;virement;-10001;Facture de nettoyage\n2027-04-12;roulement;virement;50400;Appel d'avril à juin 2027, lot A2\n2027-04-13;reserve;virement_interne;2400;Part de réserve, appel d'avril à juin 2027\n"
+                "example": "date;fonds;moyen;centimes;libelle;nature;lot;appel;dette;dette_fonds;charge;fondement;reference_fondement;payeur;piece;mouvement\n2027-02-10;roulement;virement;-10001;Facture de nettoyage;paiement_d_une_charge;;;;;0193f0a1-7c00-7000-8000-000000000018;budget;0193f0a1-7c00-7000-8000-000000000016;;0193f0a1-7c00-7000-8000-000000000058;0193f0a1-7c00-7000-8000-000000000041\n2027-04-12;roulement;virement;2500;Appel d'avril à juin 2027, lot A2;paiement_d_un_lot;A2;;solde_de_depart;roulement;;;;;;0193f0a1-7c00-7000-8000-000000000042\n2027-04-12;roulement;virement;47900;Appel d'avril à juin 2027, lot A2;paiement_d_un_lot;A2;0193f0a1-7c00-7000-8000-000000000019;appel;roulement;;;;;;0193f0a1-7c00-7000-8000-000000000042\n"
               }
             }
           },
@@ -9611,7 +9707,8 @@
             "required": true,
             "schema": {
               "type": "integer",
-              "minimum": 2000
+              "minimum": 2000,
+              "maximum": 2100
             },
             "example": 2027
           },
@@ -9741,7 +9838,8 @@
             "required": true,
             "schema": {
               "type": "integer",
-              "minimum": 2000
+              "minimum": 2000,
+              "maximum": 2100
             },
             "example": 2027
           },
@@ -9890,7 +9988,8 @@
             "required": true,
             "schema": {
               "type": "integer",
-              "minimum": 2000
+              "minimum": 2000,
+              "maximum": 2100
             },
             "example": 2027
           },
@@ -10371,6 +10470,7 @@
           "Dossier"
         ],
         "summary": "Lire les annonces",
+        "description": "L'exemple est la lecture d'un membre du conseil.",
         "x-exigences": [
           "FR-046"
         ],
@@ -10389,13 +10489,29 @@
                       "nature": "decision_anterieure",
                       "texte": "Le syndic a inscrit le budget ordinaire 2027, voté le 12 décembre 2026, avant KoproGo. Le PV est joint. S'il est faux, dites-le au syndic et au conseil.",
                       "courriel": "envoye",
-                      "objet": "0193f0a1-7c00-7000-8000-000000000098"
+                      "objet": "0193f0a1-7c00-7000-8000-000000000098",
+                      "a_poster": [
+                        "0193f0a1-7c00-7000-8000-000000000033"
+                      ]
                     },
                     {
                       "le": "2027-04-01T00:05:00+02:00",
                       "nature": "titre_clos",
                       "texte": "Le mandat du syndic a pris fin le 31 mars.",
-                      "courriel": "envoye"
+                      "courriel": "envoye",
+                      "a_poster": [
+                        "0193f0a1-7c00-7000-8000-000000000033"
+                      ]
+                    },
+                    {
+                      "le": "2027-01-05T10:00:00+01:00",
+                      "nature": "compte_de_l_acp",
+                      "texte": "Le syndic a inscrit les comptes bancaires de l'ACP, avec un document de la banque. Si vous avez un doute, demandez ce document au syndic ou au conseil.",
+                      "courriel": "envoye",
+                      "objet": "0193f0a1-7c00-7000-8000-000000000097",
+                      "a_poster": [
+                        "0193f0a1-7c00-7000-8000-000000000033"
+                      ]
                     }
                   ],
                   "suivant": "curseur-opaque"
@@ -11822,7 +11938,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "jeton-fictif"
+              "example": "jeton-fictif",
+              "maxLength": 500
             },
             "example": "jeton-fictif"
           },
@@ -11849,10 +11966,6 @@
         "type": "apiKey",
         "in": "cookie",
         "name": "session"
-      },
-      "porteur": {
-        "type": "http",
-        "scheme": "bearer"
       }
     },
     "parameters": {
@@ -11895,7 +12008,8 @@
         "required": false,
         "description": "Curseur de la page suivante",
         "schema": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 500
         },
         "example": "curseur-opaque"
       },
@@ -11925,7 +12039,8 @@
         "properties": {
           "code": {
             "type": "string",
-            "example": "titre_insuffisant"
+            "example": "titre_insuffisant",
+            "description": "« second_facteur_requis » : ce titre valide, paie ou appelle, ou la personne est syndic ou administratrice. « code_recent_requis » : geste sensible, on se reconnecte, puis on recommence."
           },
           "message": {
             "type": "string",
@@ -11951,7 +12066,7 @@
             "description": "Avec « champ_invalide » : le chemin du champ dans l'envoi, jamais sa valeur."
           }
         },
-        "description": "Tout refus dit pourquoi et quoi faire. Un refus 403 cite toujours sa règle. Un refus 404 ne dit jamais si l'objet existe."
+        "description": "Tout refus dit pourquoi et quoi faire. Un refus 403 cite toujours sa règle, sauf s'il ne demande qu'un second facteur ou un code récent. Un refus 404 ne dit jamais si l'objet existe."
       },
       "Cree": {
         "type": "object",
@@ -12016,13 +12131,17 @@
         "properties": {
           "jeton": {
             "type": "string",
-            "example": "jeton-a-usage-unique"
+            "example": "jeton-a-usage-unique",
+            "minLength": 1,
+            "maxLength": 500
           },
           "mot_de_passe": {
             "type": "string",
-            "example": "exemple-fictif",
+            "example": "exemple-fictif-long",
             "format": "password",
-            "minLength": 12
+            "minLength": 15,
+            "maxLength": 128,
+            "description": "Quinze caractères au moins. Au moment de le choisir, il est seul : le second facteur vient après."
           }
         }
       },
@@ -12049,17 +12168,22 @@
           "courriel": {
             "type": "string",
             "example": "nadia@exemple.invalid",
-            "format": "email"
+            "format": "email",
+            "minLength": 1,
+            "maxLength": 254
           },
           "mot_de_passe": {
             "type": "string",
-            "example": "exemple-fictif",
-            "format": "password"
+            "example": "exemple-fictif-long",
+            "format": "password",
+            "maxLength": 128
           },
           "code": {
             "type": "string",
             "example": "123456",
-            "description": "Code de l'application, ou code de secours."
+            "description": "Code de l'application, ou code de secours. Un geste sensible demande un code de moins de quinze minutes : on se reconnecte.",
+            "minLength": 1,
+            "maxLength": 20
           }
         }
       },
@@ -12117,7 +12241,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000031",
-            "description": "Absente tant qu'un titre à confirmer vise une personne non inscrite."
+            "description": "Absente de tout titre à confirmer, que la personne soit déjà inscrite ou non. Seule l'administratrice la voit."
           },
           "nom": {
             "type": "string",
@@ -12205,7 +12329,7 @@
               ],
               "example": "encoder"
             },
-            "description": "Les quatre premiers donnent aussi « lire_comptes ». « lire_comptes » : statuts, lots, règles, contrats, charges, appels, exercices, pièces des comptes et preuve. « lire_assemblees » : assemblées et décisions. « lire_dossier » : pièces et annonces."
+            "description": "Les quatre premiers donnent aussi « lire_comptes » (T5). « lire_comptes » : statuts, lots, règles, contrats, charges, appels, exercices, pièces des comptes et preuve. « lire_assemblees » : assemblées et décisions. « lire_dossier » : pièces et annonces."
           },
           "decision": {
             "type": "string",
@@ -12278,7 +12402,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Titre"
-            }
+            },
+            "description": "Mes titres. Un titre de copropriétaire clos par une vente reste visible, et n'ouvre que « /ma-part », jusqu'à l'effacement de ma fiche (C8)."
           }
         }
       },
@@ -12292,16 +12417,22 @@
         "properties": {
           "adresse": {
             "type": "string",
-            "example": "Rue des Tilleuls 1, 1000 Bruxelles"
+            "example": "Rue des Tilleuls 1, 1000 Bruxelles",
+            "minLength": 1,
+            "maxLength": 500
           },
           "courriel": {
             "type": "string",
             "example": "nadia@exemple.invalid",
-            "format": "email"
+            "format": "email",
+            "minLength": 1,
+            "maxLength": 254
           },
           "telephone": {
             "type": "string",
-            "example": "+32 2 000 00 00"
+            "example": "+32 2 000 00 00",
+            "minLength": 1,
+            "maxLength": 200
           }
         }
       },
@@ -12444,11 +12575,15 @@
         "properties": {
           "situation": {
             "type": "string",
-            "example": "Rue des Tilleuls 1, 1000 Bruxelles"
+            "example": "Rue des Tilleuls 1, 1000 Bruxelles",
+            "minLength": 1,
+            "maxLength": 200
           },
           "nom_usuel": {
             "type": "string",
-            "example": "Les Tilleuls"
+            "example": "Les Tilleuls",
+            "minLength": 1,
+            "maxLength": 200
           },
           "numero_entreprise": {
             "type": "string",
@@ -12642,21 +12777,29 @@
           },
           "nom": {
             "type": "string",
-            "example": "Claire Exemple"
+            "example": "Claire Exemple",
+            "minLength": 1,
+            "maxLength": 200
           },
           "adresse": {
             "type": "string",
-            "example": "Avenue du Parc 2, 1000 Bruxelles"
+            "example": "Avenue du Parc 2, 1000 Bruxelles",
+            "minLength": 1,
+            "maxLength": 500
           },
           "courriel": {
             "type": "string",
             "example": "claire@exemple.invalid",
             "format": "email",
-            "description": "Absent : la personne est inscrite sans compte et reçoit tout sur papier. Un syndic en a toujours un."
+            "description": "Absent : la personne est inscrite sans compte et reçoit tout sur papier. Un syndic en a toujours un.",
+            "minLength": 1,
+            "maxLength": 254
           },
           "numero_entreprise": {
             "type": "string",
-            "example": "0123.456.749"
+            "example": "0123.456.749",
+            "minLength": 1,
+            "maxLength": 200
           }
         }
       },
@@ -12781,11 +12924,14 @@
               ],
               "example": "assemblees"
             },
-            "description": "Ce que la décision ou le jugement permet, et rien d'autre. Exigé d'un syndic provisoire et d'un administrateur provisoire."
+            "description": "Ce que la décision ou le jugement permet, et rien d'autre. Exigé d'un syndic provisoire et d'un administrateur provisoire.",
+            "maxItems": 200
           },
           "mission_texte": {
             "type": "string",
-            "example": "Convoquer une assemblée."
+            "example": "Convoquer une assemblée.",
+            "minLength": 1,
+            "maxLength": 2000
           },
           "assurance_piece": {
             "type": "string",
@@ -12794,7 +12940,9 @@
           },
           "agreation": {
             "type": "string",
-            "example": "numéro-fictif"
+            "example": "numéro-fictif",
+            "minLength": 1,
+            "maxLength": 200
           }
         }
       },
@@ -12859,7 +13007,8 @@
               "example": "encoder"
             },
             "minItems": 1,
-            "description": "Les quatre premiers donnent aussi « lire_comptes ». « lire_comptes » : statuts, lots, règles, contrats, charges, appels, exercices, pièces des comptes et preuve. « lire_assemblees » : assemblées et décisions. « lire_dossier » : pièces et annonces."
+            "description": "Les quatre premiers donnent aussi « lire_comptes » (T5). « lire_comptes » : statuts, lots, règles, contrats, charges, appels, exercices, pièces des comptes et preuve. « lire_assemblees » : assemblées et décisions. « lire_dossier » : pièces et annonces.",
+            "maxItems": 200
           },
           "debut": {
             "type": "string",
@@ -12895,7 +13044,9 @@
           },
           "motif": {
             "type": "string",
-            "example": "Le syndic ne voit plus un PV."
+            "example": "Le syndic ne voit plus un PV.",
+            "minLength": 1,
+            "maxLength": 2000
           },
           "duree_minutes": {
             "type": "integer",
@@ -12961,7 +13112,9 @@
         "properties": {
           "numero": {
             "type": "string",
-            "example": "A1"
+            "example": "A1",
+            "minLength": 1,
+            "maxLength": 200
           },
           "nature": {
             "type": "string",
@@ -12980,15 +13133,19 @@
             "type": "integer",
             "format": "int64",
             "minimum": 1,
-            "example": 160
+            "example": 160,
+            "maximum": 10000000
           },
           "issu_de": {
             "type": "array",
             "items": {
               "type": "string",
-              "example": "A1"
+              "example": "A1",
+              "minLength": 1,
+              "maxLength": 200
             },
-            "description": "Dans un acte modificatif : les lots de l'ancien acte dont celui-ci vient."
+            "description": "Dans un acte modificatif : les lots de l'ancien acte dont celui-ci vient.",
+            "maxItems": 200
           }
         }
       },
@@ -13007,7 +13164,8 @@
             "type": "integer",
             "format": "int64",
             "minimum": 1,
-            "example": 1000
+            "example": 1000,
+            "maximum": 10000000
           },
           "effet": {
             "type": "string",
@@ -13028,7 +13186,8 @@
             "items": {
               "$ref": "#/components/schemas/LotSaisi"
             },
-            "minItems": 1
+            "minItems": 1,
+            "maxItems": 200
           },
           "remplace": {
             "type": "string",
@@ -13247,7 +13406,8 @@
             "items": {
               "$ref": "#/components/schemas/TitulaireDemande"
             },
-            "minItems": 1
+            "minItems": 1,
+            "maxItems": 200
           },
           "vente": {
             "type": "string",
@@ -13300,7 +13460,8 @@
             "type": "integer",
             "format": "int64",
             "minimum": 1,
-            "example": 160
+            "example": 160,
+            "maximum": 10000000
           }
         }
       },
@@ -13314,14 +13475,17 @@
         "properties": {
           "nom": {
             "type": "string",
-            "example": "Ascenseur"
+            "example": "Ascenseur",
+            "minLength": 1,
+            "maxLength": 200
           },
           "lots": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PoidsLot"
             },
-            "minItems": 1
+            "minItems": 1,
+            "maxItems": 200
           }
         }
       },
@@ -13354,14 +13518,16 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ClePartage"
-            }
+            },
+            "maxItems": 200
           },
           "seuil_concurrence_centimes": {
             "type": "integer",
             "format": "int64",
             "minimum": 0,
             "example": 500000,
-            "description": "Montant en centimes. Avec « seuil_decision » ou « seuil_piece »."
+            "description": "Montant en centimes. Avec « seuil_decision » ou « seuil_piece ».",
+            "maximum": 10000000000
           },
           "seuil_decision": {
             "type": "string",
@@ -13386,7 +13552,8 @@
             "items": {
               "$ref": "#/components/schemas/ClauseRoi"
             },
-            "description": "Les clauses que le produit compare à la loi (B6)."
+            "description": "Les clauses que le produit compare à la loi (B6).",
+            "maxItems": 200
           },
           "comptes": {
             "allOf": [
@@ -13394,7 +13561,7 @@
                 "$ref": "#/components/schemas/ComptesAcp"
               }
             ],
-            "description": "Absent : les comptes déjà inscrits restent. Tout changement est annoncé à tous les copropriétaires (C1)."
+            "description": "Absent : les comptes déjà inscrits restent. Toute inscription est annoncée aussitôt à tous, la première comprise. Un nouveau compte sert sept jours après son inscription, même si « effet » est passé (C1)."
           }
         }
       },
@@ -13492,7 +13659,7 @@
             }
           },
           "comptes": {
-            "$ref": "#/components/schemas/ComptesAcp"
+            "$ref": "#/components/schemas/ComptesInscrits"
           }
         }
       },
@@ -13552,7 +13719,9 @@
             "type": "integer",
             "format": "int64",
             "example": -2500,
-            "description": "Montant en centimes. Négatif : le lot doit à l'ACP. Positif : l'ACP lui doit."
+            "description": "Montant en centimes. Négatif : le lot doit à l'ACP. Positif : l'ACP lui doit.",
+            "minimum": -10000000000,
+            "maximum": 10000000000
           }
         }
       },
@@ -13582,51 +13751,64 @@
             "type": "integer",
             "format": "int64",
             "example": 297500,
-            "description": "Le compte bancaire du roulement, en centimes"
+            "description": "Le compte bancaire du roulement, en centimes",
+            "minimum": -10000000000,
+            "maximum": 10000000000
           },
           "compte_reserve_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 1200000,
-            "description": "Le compte bancaire de la réserve, en centimes"
+            "description": "Le compte bancaire de la réserve, en centimes",
+            "minimum": -10000000000,
+            "maximum": 10000000000
           },
           "especes_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 0,
-            "description": "La caisse, en centimes"
+            "description": "La caisse, en centimes",
+            "minimum": -10000000000,
+            "maximum": 10000000000
           },
           "roulement_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 300000,
-            "description": "Montant en centimes"
+            "description": "Montant en centimes",
+            "minimum": -10000000000,
+            "maximum": 10000000000
           },
           "reserve_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 1200000,
-            "description": "Montant en centimes"
+            "description": "Montant en centimes",
+            "minimum": -10000000000,
+            "maximum": 10000000000
           },
           "autres_creances_centimes": {
             "type": "integer",
             "format": "int64",
             "minimum": 0,
             "example": 0,
-            "description": "Ce que doivent à l'ACP d'autres que les copropriétaires, en centimes"
+            "description": "Ce que doivent à l'ACP d'autres que les copropriétaires, en centimes",
+            "maximum": 10000000000
           },
           "dettes_centimes": {
             "type": "integer",
             "format": "int64",
             "minimum": 0,
             "example": 0,
-            "description": "Ce que l'ACP doit à d'autres que les copropriétaires, en centimes"
+            "description": "Ce que l'ACP doit à d'autres que les copropriétaires, en centimes",
+            "maximum": 10000000000
           },
           "soldes": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/SoldeLot"
-            }
+            },
+            "maxItems": 200
           },
           "pieces": {
             "type": "array",
@@ -13634,14 +13816,18 @@
               "type": "string",
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000020"
-            }
+            },
+            "maxItems": 50
           },
           "manquants": {
             "type": "array",
             "items": {
               "type": "string",
-              "example": "PV de 2023"
-            }
+              "example": "PV de 2023",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "maxItems": 50
           },
           "remplace": {
             "type": "string",
@@ -13662,7 +13848,9 @@
         "properties": {
           "intitule": {
             "type": "string",
-            "example": "Refaire la toiture"
+            "example": "Refaire la toiture",
+            "minLength": 1,
+            "maxLength": 200
           },
           "nature": {
             "type": "string",
@@ -13722,7 +13910,9 @@
           "cle": {
             "type": "string",
             "example": "quotites",
-            "description": "Si la charge ne concerne que certains lots (G7 bis)."
+            "description": "Si la charge ne concerne que certains lots (G7 bis).",
+            "minLength": 1,
+            "maxLength": 200
           },
           "pieces": {
             "type": "array",
@@ -13730,14 +13920,16 @@
               "type": "string",
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000020"
-            }
+            },
+            "maxItems": 50
           },
           "a_inscrire": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PersonneDemande"
             },
-            "description": "Exigé pour un mandat : la personne nommée et son représentant, tels que l'administratrice les inscrira. N'apparaît pas dans l'ordre du jour."
+            "description": "Exigé pour un mandat : la personne nommée et son représentant, tels que l'administratrice les inscrira. N'apparaît pas dans l'ordre du jour.",
+            "maxItems": 200
           },
           "remplace": {
             "type": "string",
@@ -13902,11 +14094,15 @@
           },
           "lieu": {
             "type": "string",
-            "example": "Salle communale"
+            "example": "Salle communale",
+            "minLength": 1,
+            "maxLength": 200
           },
           "lieu_distant": {
             "type": "string",
-            "example": "https://reunion.exemple.invalid/tilleuls"
+            "example": "https://reunion.exemple.invalid/tilleuls",
+            "minLength": 1,
+            "maxLength": 500
           },
           "urgence": {
             "type": "boolean",
@@ -14060,11 +14256,15 @@
         "properties": {
           "intitule": {
             "type": "string",
-            "example": "Installer un local à vélos"
+            "example": "Installer un local à vélos",
+            "minLength": 1,
+            "maxLength": 200
           },
           "motif": {
             "type": "string",
-            "example": "Le hall est encombré."
+            "example": "Le hall est encombré.",
+            "minLength": 1,
+            "maxLength": 2000
           },
           "nature": {
             "type": "string",
@@ -14110,7 +14310,8 @@
               "type": "string",
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000020"
-            }
+            },
+            "maxItems": 50
           }
         }
       },
@@ -14228,14 +14429,16 @@
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000002"
             },
-            "minItems": 1
+            "minItems": 1,
+            "maxItems": 200
           },
           "points": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PointDemande"
             },
-            "minItems": 1
+            "minItems": 1,
+            "maxItems": 200
           },
           "recommande_recu_le": {
             "type": "string",
@@ -14324,11 +14527,15 @@
         "properties": {
           "motif_urgence": {
             "type": "string",
-            "example": "Fuite en toiture"
+            "example": "Fuite en toiture",
+            "minLength": 1,
+            "maxLength": 2000
           },
           "consultation_documents": {
             "type": "string",
-            "example": "En ligne, ou chez le syndic sur rendez-vous"
+            "example": "En ligne, ou chez le syndic sur rendez-vous",
+            "minLength": 1,
+            "maxLength": 2000
           },
           "apercu": {
             "type": "boolean",
@@ -14468,7 +14675,8 @@
               "type": "string",
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000002"
-            }
+            },
+            "maxItems": 200
           },
           "a_distance": {
             "type": "array",
@@ -14477,18 +14685,22 @@
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000032"
             },
-            "description": "Parmi les présents, qui participe à distance."
+            "description": "Parmi les présents, qui participe à distance.",
+            "maxItems": 200
           },
           "procurations": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Procuration"
-            }
+            },
+            "maxItems": 200
           },
           "observations_occupants": {
             "type": "string",
             "example": "Le hall est mal éclairé.",
-            "description": "Lues à l'assemblée (G21)."
+            "description": "Lues à l'assemblée (G21).",
+            "minLength": 1,
+            "maxLength": 2000
           }
         }
       },
@@ -14594,12 +14806,15 @@
             "items": {
               "$ref": "#/components/schemas/Bulletin"
             },
-            "minItems": 1
+            "minItems": 1,
+            "maxItems": 200
           },
           "motif_correction": {
             "type": "string",
             "example": "Bulletin mal lu",
-            "description": "Exigé pour noter de nouveau un point déjà voté, avant le PV signé. L'ancien résultat reste lisible."
+            "description": "Exigé pour noter de nouveau un point déjà voté, avant le PV signé. L'ancien résultat reste lisible.",
+            "minLength": 1,
+            "maxLength": 2000
           }
         }
       },
@@ -14740,6 +14955,18 @@
               "$ref": "#/components/schemas/VoixNommee"
             },
             "description": "Qui a voté contre ou s'est abstenu, tel que le PV le dit (G12). Montré à partir du PV transmis, à qui peut le lire. Jamais qui a voté pour."
+          },
+          "mon_vote": {
+            "type": "string",
+            "enum": [
+              "pour",
+              "contre",
+              "abstention",
+              "blanc",
+              "nul"
+            ],
+            "example": "pour",
+            "description": "Le vote noté à mon nom, même donné par mon mandataire. Montré à partir du PV transmis, à ce seul copropriétaire, jamais à un autre, ni pendant un dépannage (G12)."
           }
         }
       },
@@ -14799,7 +15026,7 @@
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000033"
             },
-            "description": "Les personnes qui reçoivent le PV sur papier."
+            "description": "Les personnes qui reçoivent le PV sur papier. Montré au syndic, au conseil et à la personne qui tient la séance. Vide pour les autres."
           }
         }
       },
@@ -14821,7 +15048,8 @@
             "items": {
               "$ref": "#/components/schemas/PersonneCitee"
             },
-            "minItems": 1
+            "minItems": 1,
+            "maxItems": 200
           }
         }
       },
@@ -14919,7 +15147,8 @@
               "type": "string",
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000002"
-            }
+            },
+            "maxItems": 200
           },
           "effet": {
             "type": "string",
@@ -14945,7 +15174,9 @@
           },
           "texte": {
             "type": "string",
-            "example": "La décision est annulée."
+            "example": "La décision est annulée.",
+            "minLength": 1,
+            "maxLength": 2000
           },
           "vise": {
             "allOf": [
@@ -14958,7 +15189,9 @@
           "numero_de_role": {
             "type": "string",
             "example": "27/1234/A",
-            "description": "À la place de « litige », pour l'administratrice."
+            "description": "À la place de « litige », pour l'administratrice.",
+            "minLength": 1,
+            "maxLength": 200
           }
         }
       },
@@ -14991,13 +15224,17 @@
           },
           "objet": {
             "type": "string",
-            "example": "Malfaçon en toiture"
+            "example": "Malfaçon en toiture",
+            "minLength": 1,
+            "maxLength": 200
           },
           "montant_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 1500000,
-            "description": "Montant en centimes"
+            "description": "Montant en centimes",
+            "minimum": -10000000000,
+            "maximum": 10000000000
           },
           "piece": {
             "type": "string",
@@ -15007,7 +15244,9 @@
           "numero_de_role": {
             "type": "string",
             "example": "27/1234/A",
-            "description": "Le numéro donné par le tribunal."
+            "description": "Le numéro donné par le tribunal.",
+            "minLength": 1,
+            "maxLength": 200
           }
         }
       },
@@ -15093,18 +15332,24 @@
         "properties": {
           "libelle": {
             "type": "string",
-            "example": "Assurance incendie"
+            "example": "Assurance incendie",
+            "minLength": 1,
+            "maxLength": 200
           },
           "centimes": {
             "type": "integer",
             "format": "int64",
             "example": 120000,
-            "description": "Montant en centimes"
+            "description": "Montant en centimes",
+            "minimum": -10000000000,
+            "maximum": 10000000000
           },
           "cle": {
             "type": "string",
             "example": "quotites",
-            "description": "Absente : les quotités."
+            "description": "Absente : les quotités.",
+            "minLength": 1,
+            "maxLength": 200
           }
         }
       },
@@ -15121,8 +15366,9 @@
           "exercice": {
             "type": "integer",
             "format": "int64",
-            "minimum": 0,
-            "example": 2027
+            "minimum": 2000,
+            "example": 2027,
+            "maximum": 2100
           },
           "nature": {
             "type": "string",
@@ -15137,13 +15383,16 @@
             "items": {
               "$ref": "#/components/schemas/LigneBudget"
             },
-            "minItems": 1
+            "minItems": 1,
+            "maxItems": 200
           },
           "reserve_centimes": {
             "type": "integer",
             "format": "int64",
             "example": 60000,
-            "description": "Montant en centimes"
+            "description": "Montant en centimes",
+            "minimum": -10000000000,
+            "maximum": 10000000000
           },
           "point": {
             "type": "string",
@@ -15265,7 +15514,9 @@
         "properties": {
           "objet": {
             "type": "string",
-            "example": "Nettoyage des communs"
+            "example": "Nettoyage des communs",
+            "minLength": 1,
+            "maxLength": 200
           },
           "prestataire": {
             "$ref": "#/components/schemas/PersonneCitee"
@@ -15285,7 +15536,8 @@
             "format": "int64",
             "minimum": 0,
             "example": 480000,
-            "description": "Montant en centimes"
+            "description": "Montant en centimes",
+            "maximum": 10000000000
           },
           "lie_au_syndic": {
             "type": "boolean",
@@ -15315,12 +15567,15 @@
               "type": "string",
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000020"
-            }
+            },
+            "maxItems": 50
           },
           "motif_devis_unique": {
             "type": "string",
             "example": "Deux autres entreprises ont refusé de remettre un prix.",
-            "description": "Exigé au-dessus du seuil avec un seul devis. Visible de tous les copropriétaires (C12)."
+            "description": "Exigé au-dessus du seuil avec un seul devis. Visible de tous les copropriétaires (C12).",
+            "minLength": 1,
+            "maxLength": 2000
           },
           "cahier_des_charges": {
             "type": "string",
@@ -15461,7 +15716,9 @@
           },
           "commentaire": {
             "type": "string",
-            "example": "Deux pannes, réparées dans la journée."
+            "example": "Deux pannes, réparées dans la journée.",
+            "minLength": 1,
+            "maxLength": 2000
           }
         }
       },
@@ -15504,13 +15761,17 @@
         "properties": {
           "libelle": {
             "type": "string",
-            "example": "Facture de nettoyage"
+            "example": "Facture de nettoyage",
+            "minLength": 1,
+            "maxLength": 200
           },
           "centimes": {
             "type": "integer",
             "format": "int64",
             "example": 10001,
-            "description": "Montant en centimes, TVA comprise. Négatif pour une note de crédit."
+            "description": "Montant en centimes, TVA comprise. Négatif pour une note de crédit.",
+            "minimum": -10000000000,
+            "maximum": 10000000000
           },
           "fonds": {
             "type": "string",
@@ -15542,11 +15803,14 @@
           "iban": {
             "type": "string",
             "example": "BE68539007547034",
-            "description": "Exigé pour payer par virement."
+            "description": "Exigé pour payer par virement.",
+            "pattern": "^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$"
           },
           "cle": {
             "type": "string",
-            "example": "quotites"
+            "example": "quotites",
+            "minLength": 1,
+            "maxLength": 200
           },
           "fondement": {
             "$ref": "#/components/schemas/Fondement"
@@ -15565,7 +15829,9 @@
           "motif_urgence": {
             "type": "string",
             "example": "Chaudière en panne",
-            "description": "Exigé pendant un mandat échu. Visible de tous les copropriétaires (M3)."
+            "description": "Exigé pendant un mandat échu. Visible de tous les copropriétaires (M3).",
+            "minLength": 1,
+            "maxLength": 2000
           },
           "piece": {
             "type": "string",
@@ -15737,7 +16003,7 @@
           "iban_change": {
             "type": "boolean",
             "example": false,
-            "description": "Vrai si ce fournisseur a déjà été payé sur un autre compte."
+            "description": "Vrai si ce fournisseur a déjà été payé sur un autre compte. Il est reconnu à son numéro d'entreprise, à défaut à son nom (C11)."
           },
           "concerne_le_syndic": {
             "type": "boolean",
@@ -15753,6 +16019,11 @@
             "type": "boolean",
             "example": true,
             "description": "Vrai si j'ai encodé cette charge : tant qu'elle est en brouillon, je peux l'annuler (A2)."
+          },
+          "iban_nouveau": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si cette ACP n'a jamais payé ce compte. Vrai aussi pour un nouveau fournisseur : un nom presque pareil n'y échappe pas (C11). Absent si je ne peux pas lire l'IBAN."
           }
         }
       },
@@ -15765,7 +16036,9 @@
         "properties": {
           "motif": {
             "type": "string",
-            "example": "Facture encodée deux fois"
+            "example": "Facture encodée deux fois",
+            "minLength": 1,
+            "maxLength": 2000
           }
         }
       },
@@ -15793,16 +16066,21 @@
           },
           "reference": {
             "type": "string",
-            "example": "2027-014"
+            "example": "2027-014",
+            "minLength": 1,
+            "maxLength": 200
           },
           "motif_urgence": {
             "type": "string",
-            "example": "Contrat en cours"
+            "example": "Contrat en cours",
+            "minLength": 1,
+            "maxLength": 2000
           },
           "iban": {
             "type": "string",
             "example": "BE68539007547034",
-            "description": "Exigé pour un virement. S'il n'est pas celui de la charge validée, le paiement est refusé : on annule la charge et on en encode une nouvelle."
+            "description": "Exigé pour un virement. S'il n'est pas celui de la charge validée, le paiement est refusé : on annule la charge et on en encode une nouvelle.",
+            "pattern": "^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$"
           }
         }
       },
@@ -15854,7 +16132,11 @@
           "etat",
           "calcul",
           "iban",
-          "communication"
+          "communication",
+          "reste_centimes",
+          "reste_reserve_centimes",
+          "compte_inscrit_le",
+          "beneficiaire"
         ],
         "properties": {
           "identifiant": {
@@ -15902,7 +16184,8 @@
               "solde",
               "partiel"
             ],
-            "example": "envoye"
+            "example": "envoye",
+            "description": "« solde » : plus rien à payer. « partiel » : il reste « reste_centimes »."
           },
           "calcul": {
             "type": "string",
@@ -15912,12 +16195,35 @@
           "iban": {
             "type": "string",
             "example": "BE71096123456769",
-            "description": "Le compte de roulement de l'ACP, où payer. Jamais celui d'un fournisseur."
+            "description": "Le compte de roulement de l'ACP, où payer, tel qu'il était à l'envoi de l'appel. Il ne change plus, même si l'ACP change de compte (C3). Jamais celui d'un fournisseur."
           },
           "communication": {
             "type": "string",
             "example": "+++000/0000/01919+++",
-            "description": "La communication structurée à recopier. Elle ne sert qu'à cet appel et à ce lot."
+            "description": "La communication structurée à recopier. Elle ne sert qu'à cet appel et à ce lot. Elle désigne le lot, sans changer l'ordre des dettes éteintes."
+          },
+          "reste_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2500,
+            "description": "Ce qui reste à payer sur cet appel, en centimes. Un paiement éteint d'abord la dette la plus ancienne du lot (C19)."
+          },
+          "reste_reserve_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2400,
+            "description": "Dans ce reste, la part de réserve, en centimes. Le roulement s'éteint d'abord (C19)."
+          },
+          "compte_inscrit_le": {
+            "type": "string",
+            "example": "2027-01-05",
+            "format": "date",
+            "description": "Le jour où ce compte de l'ACP a été inscrit. Récent, il invite à vérifier (C3)."
+          },
+          "beneficiaire": {
+            "type": "string",
+            "example": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+            "description": "Le nom de l'ACP, titulaire du compte."
           }
         }
       },
@@ -15936,14 +16242,15 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000006",
-            "description": "Exigé, sauf pour un virement interne."
+            "description": "Le lot dont c'est le paiement. Absent d'un virement interne et de l'argent reçu d'un autre que d'un copropriétaire."
           },
           "centimes": {
             "type": "integer",
             "format": "int64",
             "minimum": 1,
             "example": 50400,
-            "description": "Montant en centimes"
+            "description": "Montant en centimes",
+            "maximum": 10000000000
           },
           "recu_le": {
             "type": "string",
@@ -15972,7 +16279,36 @@
           "reference": {
             "type": "string",
             "example": "+++000/0000/01919+++",
-            "description": "La communication reçue. Celle d'un appel le désigne."
+            "description": "La communication reçue. Celle d'un appel désigne son lot. L'ordre des dettes éteintes ne change pas : la plus ancienne, puis le roulement avant la réserve (C19).",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "payeur": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PersonneCitee"
+              }
+            ],
+            "description": "Qui a payé, si ce n'est pas un copropriétaire : assureur, banque, locataire. Exigé sans lot, hors virement interne. Refusé avec un lot (C16)."
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "interet",
+              "loyer",
+              "indemnite_assurance",
+              "subside",
+              "creance_de_depart",
+              "autre"
+            ],
+            "example": "indemnite_assurance",
+            "description": "Ce que paie « payeur ». Exigée avec « payeur ». « creance_de_depart » : une somme due à l'ACP avant KoproGo ; elle éteint « autres_creances_centimes » et ne change aucun fonds. Les autres augmentent le fonds du compte qui reçoit (C19)."
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000099",
+            "description": "Ce qui prouve l'argent reçu, si on l'a : décompte de l'assureur, avis de la banque."
           }
         }
       },
@@ -15985,7 +16321,8 @@
           "fonds",
           "moyen",
           "centimes",
-          "libelle"
+          "libelle",
+          "nature"
         ],
         "properties": {
           "identifiant": {
@@ -16036,8 +16373,65 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000042",
             "description": "Un paiement de même lot, même date et même montant existe déjà. Celui-ci est inscrit quand même."
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "paiement_d_un_lot",
+              "paiement_d_une_charge",
+              "virement_interne",
+              "interet",
+              "loyer",
+              "indemnite_assurance",
+              "subside",
+              "creance_de_depart",
+              "autre"
+            ],
+            "example": "paiement_d_une_charge",
+            "description": "D'où vient ce mouvement (C16). Une contre-passation garde la nature, avec un montant inversé."
+          },
+          "lot": {
+            "type": "string",
+            "example": "A2",
+            "description": "Le lot qui paie."
+          },
+          "appel": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000019",
+            "description": "L'appel que désigne la communication reçue."
+          },
+          "charge": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000018",
+            "description": "La charge payée."
+          },
+          "fondement": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Fondement"
+              }
+            ],
+            "description": "Le fondement de la charge payée."
+          },
+          "payeur": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PersonneCitee"
+              }
+            ],
+            "description": "Qui a payé, si ce n'est pas un copropriétaire."
+          },
+          "affectations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Affectation"
+            },
+            "description": "Les dettes du lot éteintes par ce paiement. Leur somme est le montant du mouvement. Refaites si un paiement antérieur est corrigé."
           }
-        }
+        },
+        "description": "Un mouvement d'un compte ou de la caisse, avec son origine (C16). Pour un mouvement qui n'est pas le sien, un copropriétaire ne voit ni « lot », ni « appel », ni « payeur », ni « affectations », et le libellé ne nomme ni lot, ni personne."
       },
       "EtatComptes": {
         "type": "object",
@@ -16087,7 +16481,7 @@
             "type": "integer",
             "format": "int64",
             "example": 990000,
-            "description": "Montant en centimes"
+            "description": "Tout l'argent entré pendant l'exercice, en centimes, paiements des lots et argent de tiers compris, sans les virements internes."
           },
           "depenses_centimes": {
             "type": "integer",
@@ -16167,7 +16561,7 @@
             "format": "int64",
             "minimum": 0,
             "example": 0,
-            "description": "Montant en centimes"
+            "description": "Ce que des tiers doivent encore à l'ACP, en centimes. Un encaissement « creance_de_depart » la diminue."
           },
           "dettes_centimes": {
             "type": "integer",
@@ -16265,6 +16659,12 @@
             "items": {
               "$ref": "#/components/schemas/Mouvement"
             }
+          },
+          "arrete_le": {
+            "type": "string",
+            "example": "2027-06-15",
+            "format": "date",
+            "description": "Présent si je n'ai plus de lot : le jour de l'acte de vente. Rien de ce qui suit n'est montré (C8)."
           }
         }
       },
@@ -16371,7 +16771,8 @@
               "type": "string",
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000002"
-            }
+            },
+            "maxItems": 200
           },
           "traduction_de": {
             "type": "string",
@@ -16643,7 +17044,8 @@
               "$ref": "#/components/schemas/ElementDossier"
             },
             "minItems": 1,
-            "description": "Ce que le sortant ajoute. Un élément attendu, sans pièce ni explication, bloque la remise."
+            "description": "Ce que le sortant ajoute. Un élément attendu, sans pièce ni explication, bloque la remise.",
+            "maxItems": 200
           }
         }
       },
@@ -16804,7 +17206,8 @@
           "expire_le": {
             "type": "string",
             "example": "2027-05-01T00:00:00+02:00",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "Trente jours au plus après la création (C7)."
           },
           "etape": {
             "type": "string",
@@ -16819,7 +17222,8 @@
             "items": {
               "$ref": "#/components/schemas/ElementVente"
             },
-            "minItems": 1
+            "minItems": 1,
+            "maxItems": 200
           },
           "participants": {
             "type": "boolean",
@@ -16880,7 +17284,8 @@
             "items": {
               "$ref": "#/components/schemas/Acquereur"
             },
-            "minItems": 1
+            "minItems": 1,
+            "maxItems": 200
           },
           "accord_contraire": {
             "type": "boolean",
@@ -17060,7 +17465,7 @@
               "compte_de_l_acp"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, à chaque changement (C1). « convocation », « proces_verbal » et « appel » : sans second courriel."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Un geste sensible vient en premier, nommé, dans un courriel groupé. « convocation », « proces_verbal » et « appel » : sans second courriel."
           },
           "texte": {
             "type": "string",
@@ -17090,7 +17495,7 @@
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000033"
             },
-            "description": "Les personnes sans courriel, à prévenir sur papier. Montré au syndic."
+            "description": "Les personnes sans courriel, à prévenir sur papier. Montré au syndic et au conseil, sans adresse (S4)."
           }
         },
         "description": "Inscrite dans la même transaction que l'acte. Le courriel ne contient ni montant, ni IBAN, ni donnée d'une autre personne."
@@ -17106,7 +17511,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Echeance"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17125,7 +17531,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Acp"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17144,7 +17551,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Personne"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17163,7 +17571,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Titre"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17182,7 +17591,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Depannage"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17201,7 +17611,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ActeDeBase"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17220,7 +17631,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Lot"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17239,7 +17651,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Regle"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17258,7 +17671,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Participant"
-            }
+            },
+            "maxItems": 100
           }
         }
       },
@@ -17273,7 +17687,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Assemblee"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17306,7 +17721,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Decision"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17325,7 +17741,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Litige"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17344,7 +17761,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Contrat"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17363,7 +17781,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Charge"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17382,7 +17801,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Appel"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17401,7 +17821,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Piece"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17420,7 +17841,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Annonce"
-            }
+            },
+            "maxItems": 100
           },
           "suivant": {
             "type": "string",
@@ -17474,7 +17896,9 @@
           "courriel": {
             "type": "string",
             "example": "nadia@exemple.invalid",
-            "format": "email"
+            "format": "email",
+            "minLength": 1,
+            "maxLength": 254
           }
         }
       },
@@ -17506,11 +17930,15 @@
           },
           "nom": {
             "type": "string",
-            "example": "Claire Exemple"
+            "example": "Claire Exemple",
+            "minLength": 1,
+            "maxLength": 200
           },
           "numero_entreprise": {
             "type": "string",
-            "example": "0123.456.749"
+            "example": "0123.456.749",
+            "minLength": 1,
+            "maxLength": 200
           }
         }
       },
@@ -17568,7 +17996,9 @@
         "properties": {
           "numero": {
             "type": "string",
-            "example": "numéro-fictif"
+            "example": "numéro-fictif",
+            "minLength": 1,
+            "maxLength": 200
           },
           "piece": {
             "type": "string",
@@ -17651,7 +18081,8 @@
             "type": "integer",
             "format": "int64",
             "minimum": 1,
-            "example": 2
+            "example": 2,
+            "maximum": 200
           }
         }
       },
@@ -17717,13 +18148,15 @@
             "type": "integer",
             "format": "int64",
             "minimum": 1,
-            "example": 1
+            "example": 1,
+            "maximum": 10000000
           },
           "denominateur": {
             "type": "integer",
             "format": "int64",
             "minimum": 1,
-            "example": 1
+            "example": 1,
+            "maximum": 10000000
           }
         }
       },
@@ -17764,13 +18197,15 @@
             "type": "integer",
             "format": "int64",
             "minimum": 1,
-            "example": 1
+            "example": 1,
+            "maximum": 10000000
           },
           "denominateur": {
             "type": "integer",
             "format": "int64",
             "minimum": 1,
-            "example": 1
+            "example": 1,
+            "maximum": 10000000
           }
         }
       },
@@ -17840,11 +18275,15 @@
           },
           "valeur": {
             "type": "string",
-            "example": "25 %"
+            "example": "25 %",
+            "minLength": 1,
+            "maxLength": 200
           },
           "texte": {
             "type": "string",
-            "example": "La seconde assemblée exige 25 % de présence."
+            "example": "La seconde assemblée exige 25 % de présence.",
+            "minLength": 1,
+            "maxLength": 2000
           }
         }
       },
@@ -17994,11 +18433,14 @@
                 "dossier"
               ],
               "example": "assemblees"
-            }
+            },
+            "maxItems": 200
           },
           "mission_texte": {
             "type": "string",
-            "example": "Convoquer une assemblée."
+            "example": "Convoquer une assemblée.",
+            "minLength": 1,
+            "maxLength": 2000
           },
           "pouvoirs": {
             "type": "array",
@@ -18015,7 +18457,8 @@
               ],
               "example": "encoder"
             },
-            "description": "Pour un comptable externe. Les quatre premiers donnent aussi « lire_comptes ». « lire_comptes » : statuts, lots, règles, contrats, charges, appels, exercices, pièces des comptes et preuve. « lire_assemblees » : assemblées et décisions. « lire_dossier » : pièces et annonces."
+            "description": "Pour un comptable externe. Les quatre premiers donnent aussi « lire_comptes » (T5). « lire_comptes » : statuts, lots, règles, contrats, charges, appels, exercices, pièces des comptes et preuve. « lire_assemblees » : assemblées et décisions. « lire_dossier » : pièces et annonces.",
+            "maxItems": 200
           }
         }
       },
@@ -18110,12 +18553,15 @@
             "items": {
               "$ref": "#/components/schemas/Procuration"
             },
-            "description": "Celles que la personne apporte en arrivant."
+            "description": "Celles que la personne apporte en arrivant.",
+            "maxItems": 200
           },
           "motif": {
             "type": "string",
             "example": "Nom coché par erreur",
-            "description": "Exigé pour une correction."
+            "description": "Exigé pour une correction.",
+            "minLength": 1,
+            "maxLength": 2000
           }
         }
       },
@@ -18158,7 +18604,9 @@
           },
           "intitule": {
             "type": "string",
-            "example": "Budget ordinaire 2027"
+            "example": "Budget ordinaire 2027",
+            "minLength": 1,
+            "maxLength": 200
           },
           "piece": {
             "type": "string",
@@ -18178,14 +18626,17 @@
         "properties": {
           "libelle": {
             "type": "string",
-            "example": "Assemblée extraordinaire"
+            "example": "Assemblée extraordinaire",
+            "minLength": 1,
+            "maxLength": 200
           },
           "centimes": {
             "type": "integer",
             "format": "int64",
             "minimum": 0,
             "example": 15000,
-            "description": "Montant en centimes"
+            "description": "Montant en centimes",
+            "maximum": 10000000000
           }
         }
       },
@@ -18203,15 +18654,19 @@
             "type": "array",
             "items": {
               "type": "string",
-              "example": "L'assemblée annuelle"
+              "example": "L'assemblée annuelle",
+              "minLength": 1,
+              "maxLength": 200
             },
-            "minItems": 1
+            "minItems": 1,
+            "maxItems": 200
           },
           "supplements": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Supplement"
-            }
+            },
+            "maxItems": 200
           },
           "assurance_piece": {
             "type": "string",
@@ -18235,7 +18690,9 @@
           },
           "motif_urgence": {
             "type": "string",
-            "example": "Chaudière en panne"
+            "example": "Chaudière en panne",
+            "minLength": 1,
+            "maxLength": 2000
           }
         }
       },
@@ -18271,12 +18728,15 @@
               "type": "string",
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000020"
-            }
+            },
+            "maxItems": 50
           },
           "explication": {
             "type": "string",
             "example": "Jamais reçu du syndic précédent.",
-            "description": "Exigée si aucune pièce ne prouve cet élément."
+            "description": "Exigée si aucune pièce ne prouve cet élément.",
+            "minLength": 1,
+            "maxLength": 2000
           }
         }
       },
@@ -18309,7 +18769,9 @@
             "type": "integer",
             "format": "int64",
             "example": 2500,
-            "description": "Montant en centimes"
+            "description": "Montant en centimes",
+            "minimum": -10000000000,
+            "maximum": 10000000000
           },
           "pieces": {
             "type": "array",
@@ -18317,12 +18779,15 @@
               "type": "string",
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000020"
-            }
+            },
+            "maxItems": 50
           },
           "explication": {
             "type": "string",
             "example": "Aucun",
-            "description": "Exigée sans montant ni pièce."
+            "description": "Exigée sans montant ni pièce.",
+            "minLength": 1,
+            "maxLength": 2000
           }
         }
       },
@@ -18339,12 +18804,14 @@
           "roulement_iban": {
             "type": "string",
             "example": "BE71096123456769",
-            "description": "Le compte du fonds de roulement, au nom de l'ACP."
+            "description": "Le compte du fonds de roulement, au nom de l'ACP.",
+            "pattern": "^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$"
           },
           "reserve_iban": {
             "type": "string",
             "example": "BE62510007547061",
-            "description": "Le compte du fonds de réserve, différent du premier."
+            "description": "Le compte du fonds de réserve, différent du premier.",
+            "pattern": "^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$"
           },
           "piece": {
             "type": "string",
@@ -18357,7 +18824,7 @@
       "DestinataireConvocation": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Sans nom ni adresse.",
+        "description": "Jamais d'adresse.",
         "required": [
           "personne",
           "canal"
@@ -18375,6 +18842,11 @@
               "recommande"
             ],
             "example": "courriel"
+          },
+          "nom": {
+            "type": "string",
+            "example": "Nadia Exemple",
+            "description": "Montré au syndic, ou à la personne qui convoque sans syndic, pour cette seule assemblée (M21)."
           }
         }
       },
@@ -18402,6 +18874,13 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000023",
             "description": "L'affiche pour les occupants."
+          },
+          "destinataires": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DestinataireConvocation"
+            },
+            "description": "Montré au syndic, ou à la personne qui convoque sans syndic, jusqu'au PV transmis (M21). Absent pour les autres."
           }
         }
       },
@@ -18479,6 +18958,91 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000027"
+          }
+        }
+      },
+      "Affectation": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Une dette du lot que le paiement éteint. Calculée par le serveur, de la plus ancienne à la plus récente, le roulement avant la réserve (C19).",
+        "required": [
+          "dette",
+          "fonds",
+          "centimes"
+        ],
+        "properties": {
+          "dette": {
+            "type": "string",
+            "enum": [
+              "solde_de_depart",
+              "appel",
+              "regularisation",
+              "avance"
+            ],
+            "example": "appel",
+            "description": "« solde_de_depart » : ce que le lot devait à la reprise. « avance » : rien à éteindre, l'avoir s'impute sur l'appel suivant."
+          },
+          "appel": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000019",
+            "description": "L'appel éteint, avec « appel »."
+          },
+          "fonds": {
+            "type": "string",
+            "enum": [
+              "roulement",
+              "reserve"
+            ],
+            "example": "roulement"
+          },
+          "centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 47900,
+            "description": "La part du paiement, en centimes"
+          }
+        }
+      },
+      "ComptesInscrits": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Les deux comptes bancaires de l'ACP, avec le jour où ils servent (C1).",
+        "required": [
+          "roulement_iban",
+          "reserve_iban",
+          "piece",
+          "inscrits_le",
+          "utilisables_le"
+        ],
+        "properties": {
+          "roulement_iban": {
+            "type": "string",
+            "example": "BE71096123456769",
+            "description": "Le compte du fonds de roulement, au nom de l'ACP."
+          },
+          "reserve_iban": {
+            "type": "string",
+            "example": "BE62510007547061",
+            "description": "Le compte du fonds de réserve, différent du premier."
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000097",
+            "description": "Le document de la banque, au nom de l'ACP."
+          },
+          "inscrits_le": {
+            "type": "string",
+            "example": "2027-01-05T10:00:00+01:00",
+            "format": "date-time",
+            "description": "Le moment de l'inscription, donné par le serveur."
+          },
+          "utilisables_le": {
+            "type": "string",
+            "example": "2027-01-05",
+            "format": "date",
+            "description": "Le jour où appels et virements s'en servent. Le premier compte d'un fonds : à l'inscription. Un nouveau compte : sept jours après l'inscription, ou à « effet » s'il est plus tard. D'ici là, l'ancien sert."
           }
         }
       }
