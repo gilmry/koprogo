@@ -434,8 +434,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Extraordinaire, décidée avant la vente.** Appelée avant l'acte, elle reste au vendeur.
     Appelée après, elle est à l'acheteur. (Loi, 3.94 § 2, 1° à 4° ; le premier cas s'en déduit)
   - **Extraordinaire, décidée par une assemblée tenue entre le compromis et l'acte.** Elle est à
-    l'acheteur s'il avait procuration pour y assister, sinon au vendeur. (Loi, 3.94 § 2) Cela
-    vaut quelle que soit la date de l'appel. Avec procuration, un appel déjà envoyé au vendeur
+    l'acheteur s'il avait procuration pour y assister. (Loi, 3.94 § 2) Sinon, elle est au
+    vendeur. (Lecture du même texte, qui ne le dit pas en toutes lettres, à confirmer par un
+    juriste) Cela vaut quelle que soit la date de l'appel. Avec procuration, un appel déjà envoyé au vendeur
     passe au solde de l'acheteur le jour de l'acte, pour le même montant. Si le vendeur l'avait
     payé, cela devient son avoir. Sans procuration, un appel envoyé après l'acte va au vendeur.
     (Proposé après la signature, à confirmer par un juriste)
@@ -694,8 +695,8 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
 22. Les règles marquées « Loi » sont-elles exactes et complètes ?
 23. La « date certaine du transfert » est-elle celle du compromis ou celle de l'acte ? Le modèle
     prend l'acte. (C13)
-24. Un appel pour des travaux votés entre le compromis et l'acte, sans procuration de l'acheteur,
-    peut-il partir au nom du vendeur après l'acte ? Avec procuration, peut-on faire passer à
+24. Des travaux votés entre le compromis et l'acte, sans procuration de l'acheteur, sont-ils bien
+    au vendeur ? L'appel peut-il partir au nom du vendeur après l'acte ? Avec procuration, peut-on faire passer à
     l'acheteur un appel déjà envoyé au vendeur ? (C13)
 25. L'ACP peut-elle ignorer l'accord contraire entre vendeur et acheteur ? Que peut-elle réclamer,
     et à qui, si l'un d'eux ne paie pas ? (C13)
