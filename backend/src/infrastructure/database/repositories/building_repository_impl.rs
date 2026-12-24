@@ -15,11 +15,37 @@ impl PostgresBuildingRepository {
     pub fn new(pool: DbPool) -> Self {
         Self { pool }
     }
+
+    /// L'adresse publique de l'immeuble, distinguée si elle est déjà prise.
+    ///
+    /// Le slug est unique sur toute la base et ne porte que le nom et la
+    /// ville : sans ce suffixe, deux copropriétés bruxelloises ne pouvaient
+    /// pas avoir chacune leur « Bloc A ».
+    async fn slug_libre(&self, building: &Building) -> Result<Option<String>, String> {
+        let Some(slug) = &building.slug else {
+            return Ok(None);
+        };
+        let pris: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM buildings WHERE slug = $1 AND id <> $2)",
+        )
+        .bind(slug)
+        .bind(building.id)
+        .fetch_one(&self.pool)
+        .await
+        .map_err(|e| format!("Database error: {}", e))?;
+
+        Ok(Some(if pris {
+            format!("{slug}-{}", building.id.simple())
+        } else {
+            slug.clone()
+        }))
+    }
 }
 
 #[async_trait]
 impl BuildingRepository for PostgresBuildingRepository {
     async fn create(&self, building: &Building) -> Result<Building, String> {
+        let slug = self.slug_libre(building).await?;
         sqlx::query(
             r#"
             INSERT INTO buildings (id, acp_id, name, address, city, postal_code, country, total_units, total_tantiemes, construction_year, syndic_name, syndic_email, syndic_phone, syndic_address, syndic_office_hours, syndic_emergency_contact, slug, created_at, updated_at)
@@ -42,14 +68,17 @@ impl BuildingRepository for PostgresBuildingRepository {
         .bind(&building.syndic_address)
         .bind(&building.syndic_office_hours)
         .bind(&building.syndic_emergency_contact)
-        .bind(&building.slug)
+        .bind(&slug)
         .bind(building.created_at)
         .bind(building.updated_at)
         .execute(&self.pool)
         .await
         .map_err(|e| format!("Database error: {}", e))?;
 
-        Ok(building.clone())
+        Ok(Building {
+            slug,
+            ..building.clone()
+        })
     }
 
     async fn find_by_id(&self, id: Uuid) -> Result<Option<Building>, String> {
@@ -330,6 +359,7 @@ impl BuildingRepository for PostgresBuildingRepository {
     }
 
     async fn update(&self, building: &Building) -> Result<Building, String> {
+        let slug = self.slug_libre(building).await?;
         sqlx::query(
             r#"
             UPDATE buildings
@@ -353,13 +383,16 @@ impl BuildingRepository for PostgresBuildingRepository {
         .bind(&building.syndic_address)
         .bind(&building.syndic_office_hours)
         .bind(&building.syndic_emergency_contact)
-        .bind(&building.slug)
+        .bind(&slug)
         .bind(building.updated_at)
         .execute(&self.pool)
         .await
         .map_err(|e| format!("Database error: {}", e))?;
 
-        Ok(building.clone())
+        Ok(Building {
+            slug,
+            ..building.clone()
+        })
     }
 
     async fn delete(&self, id: Uuid) -> Result<bool, String> {
