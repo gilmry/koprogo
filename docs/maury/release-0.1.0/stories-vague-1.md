@@ -1,14 +1,14 @@
 ---
 feature: release-0.1.0-perimetre-elargi
 phase: Epics & Stories (BMAD, étape 4 sur 5 — Scrum Master), vague 1
-status: DRAFT, à signer par le PO
+status: SIGNÉ par @gilmry (PO) le 2026-12-23, les 34 stories
 date: "2026-12-22"
 authors: [Claude (drafting)]
 ---
 
 # Stories de la vague 1 — le filet
 
-34 stories, **24.25 jours**, 97 tours. S'y ajoutent #1093, #880 et #432,
+34 stories, **24.50 jours**, 98 tours. S'y ajoutent #1093, #880 et #432,
 déjà prêtes. #954, #955, #957, #958 et #959 semblent corrigées : elles
 attendent une fermeture sur preuve.
 
@@ -26,28 +26,24 @@ ferme la vague.
 ### EXP-14 — Livrer les mises à jour de sécurité en attente
 
 - **En tant que** mainteneur **je veux** les correctifs de sécurité livrés malgré le gel des versions **afin de** ne pas laisser ouvert un avis déjà corrigé en amont.
-- Étant donné les PR Dependabot de sécurité, quand la suite complète passe sur leur fusion, alors l'audit ne relève plus aucun avis qu'elles corrigent.
-- `@happy` fusion, suite complète verte, audit relu · `@negative` une montée qui casse un test n'est pas fusionnée · `@edge` deux PR touchent le même verrou ; versions majeures laissées au gel · `@security` aucun avis haut ou critique atteignable ne reste sans échéance écrite.
+- Étant donné les avis de sécurité ouverts, **cargo et npm**, quand la suite complète passe sur leur correction, alors les deux audits ne relèvent plus aucun avis corrigeable.
+- `@happy` PR cargo fusionnées, montées npm faites, suite complète verte, deux audits relus · `@negative` une montée qui casse un test n'est pas fusionnée · `@edge` avis qu'aucune PR ne corrige : montée faite à la main ; deux PR sur le même verrou ; version majeure laissée au gel · `@security` aucun avis haut ou critique atteignable ne reste sans échéance écrite.
 - **Couche(s)** : IaC / CI (dépendances)
-- **Taille** : M · **Tours** : 3 · **Dépend de** : aucune
+- **Taille** : L · **Tours** : 4 · **Dépend de** : aucune
 
-### EXP-02 — Constat réservé
+### EXP-02 — Borner la mémoire prise par un corps compressé
 
-- **En tant que** exploitant **je veux** ce constat corrigé **afin de** ne pas
-  accueillir de donnée réelle avec lui.
-- Étant donné le critère du rapport remis au PO, quand le correctif est livré,
-  alors son témoin passe et échoue si on retire le correctif.
-- `@happy`, `@negative`, `@edge`, `@security` : cas détaillés dans le rapport.
+- **En tant que** exploitant **je veux** un serveur qui borne la mémoire d'un corps compressé **afin de** ne pas perdre le service sur une seule requête.
+- Étant donné un corps brotli à grande fenêtre sur une route publique, quand il est reçu, alors la réponse est 4xx et la mémoire du processus reste bornée.
+- `@happy` requête ordinaire, compressée ou non, inchangée · `@negative` corps à grande fenêtre refusé · `@edge` plusieurs requêtes à la fois ; taille limite exacte · `@security` limite mémoire posée sur le conteneur ; joué contre une pile jetable, jamais la démo.
 - **Couche(s)** : Infra
 - **Taille** : S · **Tours** : 2 · **Dépend de** : EXP-14
 
-### EXP-03 — Constat réservé
+### EXP-03 — Refuser un JSON trop imbriqué
 
-- **En tant que** exploitant **je veux** ce constat corrigé **afin de** ne pas
-  accueillir de donnée réelle avec lui.
-- Étant donné le critère du rapport remis au PO, quand le correctif est livré,
-  alors son témoin passe et échoue si on retire le correctif.
-- `@happy`, `@negative`, `@edge`, `@security` : cas détaillés dans le rapport.
+- **En tant que** exploitant **je veux** un serveur qui refuse un JSON piégé **afin de** ne pas perdre le service sur une seule requête.
+- Étant donné un JSON imbriqué au-delà de la limite, quand il est posté sur la route du lien prestataire, alors la réponse est 400 et le processus n'a pas redémarré.
+- `@happy` rapport valide accepté · `@negative` imbrication excessive : 400 · `@edge` profondeur limite exacte ; champ absent · `@security` la route sans compte lit un DTO typé, sans valeur JSON libre.
 - **Couche(s)** : Infra
 - **Taille** : S · **Tours** : 2 · **Dépend de** : EXP-14
 
@@ -91,7 +87,7 @@ ferme la vague.
 - Étant donné une PR qui ajoute une route non annotée, quand la CI tourne, alors la PR est refusée.
 - `@happy` PR conforme acceptée · `@negative` route non annotée refusée · `@edge` plafond atteint exactement · `@security` PR d'un fork : aucun secret exposé.
 - **Couche(s)** : IaC / CI
-- **Taille** : M · **Tours** : 3 · **Dépend de** : RET-01
+- **Taille** : M · **Tours** : 3 · **Dépend de** : RET-01, EXP-01
 
 ### #983 — Brancher ou retirer la garde des assistants locaux
 
@@ -107,7 +103,7 @@ ferme la vague.
 - Étant donné une cible `[[test]]` absente des workflows, quand la garde tourne, alors elle la nomme et échoue.
 - `@happy` les quatre cibles tournent · `@negative` cible absente : rouge · `@edge` cible déclarée par chemin · `@security` l'isolation entre cabinets fait partie des tests joués.
 - **Couche(s)** : IaC / CI
-- **Taille** : S · **Tours** : 2 · **Dépend de** : RET-01
+- **Taille** : S · **Tours** : 2 · **Dépend de** : RET-01, EXP-01
 
 ### TST-14 — Jouer les suites MCP et grille, ou les retirer
 
@@ -123,7 +119,7 @@ ferme la vague.
 - Étant donné la tête de `feature/dev`, quand la nuit passe, alors la campagne a tourné et son verdict porte ce commit.
 - `@happy` campagne complète verte · `@negative` échec : alerte le jour même · `@edge` aucun commit nouveau : pas de campagne · `@security` jamais jouée contre les données de la démo.
 - **Couche(s)** : IaC / CI
-- **Taille** : M · **Tours** : 3 · **Dépend de** : RET-01
+- **Taille** : M · **Tours** : 3 · **Dépend de** : RET-01, EXP-01
 
 ### #1142 — Alerter quand le barrage est rouge
 
@@ -137,7 +133,7 @@ ferme la vague.
 
 - **En tant que** PO **je veux** une CI qui tourne **afin de** prouver un commit et le déployer.
 - Étant donné Actions réactivé, quand un commit arrive sur `feature/dev`, alors le barrage tourne sur lui.
-- `@happy` push suivi d'un run · `@negative` worker indisponible : commit marqué non vérifié · `@edge` pushs passés : relance à la main de la tête · `@security` déploiement soumis au même barrage qu'avant.
+- `@happy` push suivi d'un run · `@negative` worker indisponible : commit marqué non vérifié · `@edge` pushs passés : relance à la main de la tête · `@security` aucun déploiement : il est suspendu tant que les failles d'accès de #1173 sont ouvertes.
 - **Couche(s)** : IaC / CI
 - **Taille** : S · **Tours** : 2 · **Dépend de** : geste du PO
 
@@ -196,11 +192,12 @@ ferme la vague.
 ### TST-04 — Remplacer les étapes qui n'affirment rien
 
 - **En tant que** mainteneur **je veux** des étapes qui interrogent le produit **afin de** voir une régression sur l'argent ou les droits.
-- Étant donné une étape `Then` sans assertion, quand la garde tourne, alors elle nomme fichier et ligne.
-- `@happy` étape qui relit l'état · `@negative` résultat fabriqué par le test : refusé · `@edge` assertion dans une fonction appelée · `@security` les refus de rôle passent par la vraie route.
+- Étant donné une étape `Then` sans assertion, quand la garde tourne, alors elle nomme fichier et ligne, et leur nombre ne peut que baisser. Mesuré le 2026-12-23 : 123 sur 862, dont 117 au corps vide.
+- `@happy` les 29 étapes de `bdd.rs` et `bdd_acp.rs` (droits, RGPD, audit) relisent l'état · `@negative` résultat fabriqué par le test : refusé · `@edge` assertion dans une fonction appelée ; étape d'une fonction absente du produit : scénario retiré, avec sa raison · `@security` les refus de rôle passent par la vraie route.
 - **Couche(s)** : Application
 - **Taille** : L · **Tours** : 4 · **Dépend de** : TST-03
 
+- **Hors de cette story** : les 94 autres étapes, réparties dans REL-17, REL-18 et REL-19.
 ### TST-06 — Rendre décisifs les tests d'API permissifs
 
 - **En tant que** mainteneur **je veux** un statut exact attendu **afin de** voir une route supprimée.
@@ -213,7 +210,7 @@ ferme la vague.
 
 - **En tant que** mainteneur **je veux** deux relevés distincts **afin de** ne pas croire cloisonnée une route qui ne l'est pas.
 - Étant donné une route à identifiant qui ne contrôle que le rôle, quand le cliquet tourne, alors elle est comptée non cloisonnée.
-- `@happy` route aux deux contrôles · `@negative` rôle seul : comptée · `@edge` exception sans raison vérifiable refusée · `@security` liste fermée des gardes de périmètre.
+- `@happy` route aux deux contrôles · `@negative` rôle seul : comptée · `@edge` exception sans raison vérifiable refusée · `@security` liste fermée des gardes de périmètre ; la CI publique n'affiche qu'un nombre, la liste des routes s'obtient en local.
 - **Couche(s)** : Infra
 - **Taille** : M · **Tours** : 3 · **Dépend de** : aucune
 
@@ -221,15 +218,15 @@ ferme la vague.
 
 - **En tant que** mainteneur **je veux** savoir quel test garde quelle règle **afin de** voir une preuve disparaître.
 - Étant donné un mutant déclaré tué, quand aucun test ne rougit, alors le gate le nomme et échoue.
-- `@happy` dix mutants tués · `@negative` mutant survivant : rouge · `@edge` bornes de quorum et de majorité exactes · `@security` un mutant retire une garde de rôle.
+- `@happy` dix mutants tués · `@negative` mutant survivant : rouge · `@edge` bornes exactes des majorités et du quorum double (A11) ; le contrôle à l'ouverture des votes entre avec TST-10, qui le corrige · `@security` un mutant retire une garde de rôle.
 - **Couche(s)** : Domain
 - **Taille** : M · **Tours** : 3 · **Dépend de** : TST-03, TST-06
 
 ### TST-12 — Donner un motif vivant à chaque test sauté
 
 - **En tant que** mainteneur **je veux** que chaque saut cite une issue ouverte **afin de** ne pas oublier un test désactivé.
-- Étant donné un `test.skip`, quand la garde tourne, alors il cite une issue ouverte, sinon elle échoue.
-- `@happy` tests des clés API réactivés · `@negative` saut sans issue : rouge · `@edge` issue citée mais fermée : rouge · `@security` consentement et incidents gardent une preuve.
+- Étant donné un `test.skip`, quand la garde tourne, alors il cite une issue et une raison, sinon elle échoue.
+- `@happy` chaque saut a son issue et sa raison · `@negative` saut sans issue : rouge · `@edge` issue citée mais fermée : signalée par la campagne de nuit, sans rougir un commit inchangé ; module désactivé par A4 (clés API) : saut admis, avec ce motif · `@security` consentement et incidents gardent une preuve.
 - **Couche(s)** : Frontend
 - **Taille** : M · **Tours** : 3 · **Dépend de** : RET-01
 
@@ -278,8 +275,8 @@ ferme la vague.
 ### RET-03 — Relier chaque exigence de sécurité à un test
 
 - **En tant que** mainteneur **je veux** chaque `SEC-xxx` cité par un test **afin de** voir une menace sans preuve.
-- Étant donné une exigence, quand `trace-sec` tourne, alors un test la cite, sinon elle est rouge.
-- `@happy` vingt exigences reliées · `@negative` exigence orpheline : rouge · `@edge` exigence différée avec échéance · `@security` la liste des manques reste hors du dépôt public.
+- Étant donné une exigence, quand `trace-sec` tourne, alors un test la cite, ou le lot où sa preuve est due est écrit et encore ouvert.
+- `@happy` vingt exigences, chacune avec son test ou son lot · `@negative` ni l'un ni l'autre : rouge · `@edge` lot clos sans la preuve due : rouge · `@security` les vingt reçoivent un lot selon le plan, sans dire laquelle est tenue ; la CI publique n'affiche qu'un nombre.
 - **Couche(s)** : Application
 - **Taille** : L · **Tours** : 4 · **Dépend de** : SEC-04
 

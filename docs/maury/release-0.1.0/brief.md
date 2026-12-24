@@ -1,7 +1,7 @@
 ---
 feature: release-0.1.0-perimetre-elargi
 phase: Product Brief (BMAD, étape 1 sur 5 — Analyste, Stratège, Chercheur UX, Veilleur, DPO)
-status: SIGNÉ par @gilmry (PO) le 2026-12-22
+status: SIGNÉ par @gilmry (PO) le 2026-12-22 ; amendé le 2026-12-23 (A11, A12, A13)
 date: "2026-12-22"
 authors: [Claude (drafting)]
 related_adr: [0049, 0055, 0056, 0057, 0058, 0060, 0061]
@@ -139,14 +139,14 @@ cette échelle.
 ## 14. Contraintes
 
 Données personnelles et financières ; Code civil, Livre 3 ; RGPD. Migrations
-de données : geste du PO (ADR 0060). Aucune donnée réelle avant la vague 2.
+de données : geste du PO (ADR 0060). Aucune donnée réelle avant la fin de la vague 4 (A12).
 
 ## 15. Risques
 
 | Risque | Probabilité | Impact | Mitigation |
 |---|---|---|---|
 | Le périmètre repousse la livraison sans fin | haute | fort | A1 ; vagues livrables séparément |
-| Une donnée réelle entre avant la vague 2 | moyenne | fort | règle écrite ici, base de démo seulement |
+| Une donnée réelle entre avant la fin de la vague 4 | moyenne | fort | règle écrite ici, base de démo seulement |
 | Migrations des lots 2 à 5 irréversibles | moyenne | fort | C9.6 d'abord : restauration prouvée |
 | Le besoin n'existe pas tel qu'imaginé | moyenne | fort | C13.2 dès maintenant, en parallèle |
 | CI coupée | avérée | fort | A2 |
@@ -166,12 +166,13 @@ Hexagonale, DDD, TDD et BDD en quatre classes, documentation vivante.
 
 **191,25 jours de supervision** en borne haute de première passe, hors les 16
 issues de longue portée, non chiffrables avant découpage. 29 issues sont sans
-doute déjà faites. Coût modèle non estimé, faute de télémétrie.
+doute déjà faites. Coût modèle : voir le
+[Gantt](../../GANTT_PASSES_v0_1_0.md), d'après 75 passages mesurés en septembre.
 
 ## Arbitrages du PO
 
-**Tranchés le 2026-12-22 : les onze recommandations sont retenues.** A10 et A11
-restent suspendus à un avis qualifié, que le PO demande.
+**Tranchés le 2026-12-22 : les onze recommandations sont retenues.** A10
+reste suspendu à un avis qualifié, que le PO demande.
 
 | # | Question | Décision |
 |---|---|---|
@@ -185,7 +186,30 @@ restent suspendus à un avis qualifié, que le PO demande.
 | A8 | Que fait « Payer » ? | Virement guidé vers l'IBAN de l'ACP ; pas de Stripe |
 | A9 | Migrations au démarrage, sauvegarde avant le tag ? | Commande séparée ; restauration prouvée exigée |
 | A10 | Entité signataire et base légale (ADR 0057) ? | Avis qualifié d'abord ; pas de donnée réelle d'ici là |
-| A11 | Quorum à 50 % pile, centimes restants ? | Avis juridique ; plus fort reste |
+| A11 | Quorum à 50 % pile, centimes restants ? | **Quorum tranché le 2026-12-23**, voir ci-dessous ; plus fort reste |
+| A12 | Quand accepter une donnée réelle ? | Fin de la vague 4 : les invariants 3 à 5 ne sont prouvés qu'en vagues 3 et 4 (2026-12-23) |
+| A13 | Quand chercher le pilote (C13.2) ? | Dès maintenant, en parallèle des vagues (2026-12-23) |
 
 A7 rouvre en partie la décision de #1155 (comptes créés par l'administrateur
 seul).
+
+### A11 : le quorum, d'après l'article 3.87, § 5 du Code civil
+
+Première assemblée, constaté au **début** de la séance. Il faut les deux :
+
+| Condition | Règle | À 50 % pile |
+|---|---|---|
+| Copropriétaires présents ou représentés | plus de la moitié | non atteint |
+| Quotités qu'ils possèdent | au moins la moitié | atteint |
+
+Exception : plus de trois quarts des quotités suffisent seuls. À défaut, une
+deuxième assemblée, quinze jours plus tard au moins, délibère sans quorum.
+
+Source : [Justel, livre 3](https://www.ejustice.just.fgov.be/eli/loi/2020/02/04/2020020347/justel),
+version mise à jour le 2020-12-24. Une modification
+ultérieure du § 5 n'est pas exclue : à revérifier quand TST-10 sera fabriquée.
+
+TST-10 en tire trois corrections : la borne des quotités à l'ouverture, le
+compte des personnes à l'ouverture, la dispense de quorum de la deuxième
+assemblée à la clôture. Le test qui affirme que 50 % pile des quotités est
+refusé contredit la loi : il change avec le code, et cette décision est sa raison.

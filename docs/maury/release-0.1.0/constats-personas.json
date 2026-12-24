@@ -240,8 +240,8 @@
   {
    "id": "TST-10",
    "capacite": "C1.1",
-   "titre": "Trancher le quorum à 50 % pile, traité différemment à l'ouverture et à la clôture",
-   "taille": "S",
+   "titre": "Appliquer le quorum légal (A11) à l'ouverture des votes, et sa dispense à la clôture d'une deuxième assemblée",
+   "taille": "M",
    "severite": "haute",
    "reserve": false,
    "lie_a": [
@@ -749,7 +749,7 @@
    "id": "EXP-14",
    "capacite": "C9.3",
    "titre": "Constat réservé (détail remis au PO hors dépôt)",
-   "taille": "M",
+   "taille": "L",
    "severite": null,
    "reserve": true,
    "lie_a": []

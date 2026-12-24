@@ -37,7 +37,7 @@ signées et qu'une relecture indépendante n'a pas eu lieu.
 
 ## Incohérences détectées
 
-1. Le [Gantt](../../GANTT_PASSES_v0_1_0.md), le WBS et le RICE portent sur
+1. *(Levée le 2026-12-23.)* Le [Gantt](../../GANTT_PASSES_v0_1_0.md), le WBS et le RICE portaient sur
    l'ancien périmètre. Ils se refont après signature (phase A bis).
 2. #1155 réserve la création de comptes au superadmin ; le PRD propose que le
    syndic invite (A7).
@@ -48,4 +48,21 @@ signées et qu'une relecture indépendante n'a pas eu lieu.
 1. ~~Le PO tranche A1 à A11 et signe brief, PRD et architecture.~~ Fait le
    2026-12-22.
 2. Le PO signe les [34 stories de la vague 1](stories-vague-1.md), écrites.
-3. Une relecture indépendante de ce dossier, par un agent qui ne l'a pas écrit.
+3. ~~Une relecture indépendante de ce dossier.~~ Faite le 2026-12-23, ci-dessous.
+
+## Relecture indépendante — 2026-12-23
+
+Par un agent qui n'a pas écrit le dossier, sur `9576ef44`. **Verdict :
+CONCERNS**, pour d'autres raisons que ci-dessus.
+
+- **Le score de 84 n'est pas repris.** Trois termes sur quatre vérifient qu'une
+  chose existe, pas qu'elle est juste : les contradictions trouvées ici ne le
+  font pas bouger. Le seul terme mesuré, les stories prêtes, vaut 98 sur 272.
+- **Corrigé** : date des données réelles, périmètre d'EXP-14, discrétion de
+  SEC-04 et RET-03, quorum dans TST-15, dépendances à Actions, TST-12, TST-04,
+  rangs de C10.1 et C13.2.
+- **Reste avant la vague 2** : matrice rôle × geste (REL-05), décision d'accès
+  unique (REL-15), ADR manquants (REL-16).
+- **Non relu** : EXP-02 et EXP-03, dont le détail est réservé. Le PO est seul à
+  pouvoir juger ces deux stories.
+- **La vague 1 peut être signée**, sous cette réserve.

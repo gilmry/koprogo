@@ -108,13 +108,12 @@ def charger_module(nom, fichier):
 
 def issues_github():
     """Titre et corps de chaque issue ouverte du jalon, pour le palier."""
-    brut = subprocess.run(
-        ["gh", "issue", "list", "--state", "open", "--limit", "300",
-         "--label", "release:0.1.0", "--json", "number,title,body,labels"],
-        capture_output=True, text=True, cwd=DEPOT)
-    if brut.returncode != 0:
+    # Le périmètre est tout ce qui est ouvert depuis le 2026-12-22 : filtrer
+    # sur l'étiquette mettait 61 issues au palier plancher sans le dire.
+    try:
+        return charger_module("bs", "backlog-structure.py").issues_ouvertes()
+    except subprocess.CalledProcessError:
         return {}
-    return {i["number"]: i for i in json.loads(brut.stdout)}
 
 
 def palier(num, fiches):
@@ -193,6 +192,10 @@ def calculer():
 
     lignes = []
     for num, m in meta.items():
+        # Les constats sans issue n'ont pas de corps où lire un palier ; les
+        # chapeaux et la longue portée n'ont pas de coût, donc pas de score.
+        if not isinstance(num, int):
+            continue
         taille = m["taille"]
         imp, raison_imp = palier(num, fiches)
         conf, raison_conf = confiance(taille, tours_mesures, n_utilisables)
@@ -261,7 +264,7 @@ def verifier(lignes, n_utilisables, fiches):
     confs = {l["confiance"] for l in lignes}
     if len(confs) == 1:
         print(
-            f"⚠️  Confiance identique ({confs.pop()}) pour les 88 issues : "
+            f"⚠️  Confiance identique ({confs.pop()}) pour toutes les issues : "
             "elle ne HIÉRARCHISE rien aujourd'hui.\n"
             "   Le score se réduit donc à (Reach*+1) × Impact* ÷ Effort. "
             "C'est trois facteurs sur quatre, et c'est normal tant que le "
@@ -308,6 +311,9 @@ def tableau(lignes, n_utilisables):
     w(f"**Confiance** : {n_utilisables} passe(s) réellement mesurée(s) au ")
     w("registre CSI. Tant que ce nombre est bas, le classement vaut comme")
     w("**ordre**, pas comme mesure.")
+    w("")
+    w(f"**Portée** : les {len(lignes)} issues planifiées au Gantt. Les constats sans")
+    w("issue, les chapeaux et les issues « à fermer ? » n'y figurent pas.")
     w("")
     w("**L'ADR 0049 tient** : tout reste dans la 0.1.0. Un score bas dit")
     w("« en dernier », jamais « hors release ».")

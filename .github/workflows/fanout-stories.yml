@@ -64,7 +64,7 @@ on:
   workflow_dispatch:
     inputs:
       vague:
-        description: "Vague du plan (1 à 4). Vide = toutes."
+        description: "Lot du WBS (1 à 5, 7). Vide = tous."
         required: false
         type: string
       creneau:

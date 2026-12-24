@@ -21,7 +21,7 @@ C14.1 à C14.4. Il n'y a plus de 0.1.1.
 | Diagnostic du rétrofit ([ADR 0061](../adr/0061-diagnostic-retrofit-foyer.md)) | fait, ADR encore « Proposed » |
 | Revue par six équipes de personas | faite, 88 constats |
 | Cadrage BMAD, onze arbitrages | **signé** le 2026-12-22 |
-| [34 stories de la vague 1](../maury/release-0.1.0/stories-vague-1.md) | écrites, **non signées** |
+| [34 stories de la vague 1](../maury/release-0.1.0/stories-vague-1.md) | **signées** le 2026-12-23 |
 | Relecture indépendante du cadrage | à faire |
 | Gantt sur le nouveau périmètre | à faire |
 | Code de la 0.1.0 élargie | rien n'est commencé |
@@ -71,10 +71,10 @@ documents et `scripts/backlog-structure.py` ont changé.
 ## Ce que le PO doit faire lui-même
 
 - Signer les stories.
-- Réactiver GitHub Actions, puis relancer `vps-feature-dev.yml` sur la tête de
-  `feature/dev` : les anciens push ne sont pas rejoués.
-- Demander les avis qualifiés : base légale et entité signataire (A10), quorum à
-  50 % pile (A11).
+- ~~Réactiver GitHub Actions.~~ Fait le 2026-12-23. **Ne pas relancer le
+  déploiement** : il est suspendu, voir le registre.
+- Demander les avis qualifiés : base légale et entité signataire (A10). Le quorum
+  (A11) est tranché depuis le 2026-12-23.
 - Nommer une ACP pilote (A3).
 
 ## À lui soumettre, sans agir avant son accord
@@ -96,7 +96,7 @@ documents et `scripts/backlog-structure.py` ont changé.
   se fait sur `feature/dev`.
 - Pas de PR, de fermeture ni de commentaire GitHub sans demande du PO.
 - Un vert ne se déclare que mesuré, avec son commit.
-- Aucune donnée réelle de copropriété avant la fin de la vague 2.
+- Aucune donnée réelle de copropriété avant la fin de la vague 4 (A12).
 
 ## Pièges rencontrés
 

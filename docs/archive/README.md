@@ -10,6 +10,7 @@ seule chose qui permette de refaire le chemin.
 
 | Document | Ce qu'il était | Périmé par |
 |---|---|---|
+| `WBS_v0_1_0_r5.md` | WBS par provenance, 2026-09-02 au 2026-10-20 | `WBS_v0_1_0.md` r6, par capacité |
 | `WBS_GO_LIVE_v0.1.0.md` | WBS de mise en ligne, 2026-05-16 au 2026-08-29 | `WBS_v0_1_0.md`, qui a repris ses items ouverts (D1, F3, G1, G2, cascade `AppError`, reliquat `f64`) |
 | `WBS_RELEASE_0_1_0.md` | premier WBS de release, 2026-03-30 | `WBS_GO_LIVE_v0.1.0.md` |
 | `WBS_BUGFIX_UI_v0.1.0.md` | 16 bugs de la revue humaine du 2026-04-01 | `WBS_GO_LIVE_v0.1.0.md` (correctifs livrés ou vérifiés déjà corrigés) |
