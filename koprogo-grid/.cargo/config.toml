@@ -1,3 +1,0 @@
-[env]
-# Allow SQLx offline mode for compilation without database
-SQLX_OFFLINE = "true"
