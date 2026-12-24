@@ -4,31 +4,20 @@
 
 mod common;
 
-use actix_web::http::header;
+use actix_web::http::{header, Method};
 use actix_web::{test, App};
 use chrono::Utc;
 use koprogo_api::application::dto::{CreateEtatDateRequest, CreateOwnerDto};
 use koprogo_api::domain::entities::EtatDateLanguage;
-use koprogo_api::infrastructure::web::configure_routes;
-use serde_json::json;
+use koprogo_api::infrastructure::web::{configure_routes, AppState};
+use serde_json::{json, Value};
 use serial_test::serial;
 use uuid::Uuid;
 
-/// Crée un état daté réel (building + unit + owner) pour les tests du lien
-/// notaire (#845 / ADR 0048 / ADR 0051). Retourne (syndic_token, etat_date_id,
-/// reference_number).
-///
-/// L'état daté n'est pas une fixture triviale : `create_etat_date` exige un
-/// lot réel (FK) ET au moins un copropriétaire actif dessus (« Unit has no
-/// active owners »). Un `Uuid::new_v4()` inventé échoue à l'insertion, pas au
-/// contrôle qu'on cherche à tester — c'est ce qui rendait l'ancien
-/// `test_get_etat_date_by_reference_number` incapable de prouver quoi que ce
-/// soit (aucune assertion de statut, référence jamais créée).
-async fn create_notary_link_fixture(
-    app_state: &actix_web::web::Data<koprogo_api::infrastructure::web::AppState>,
-    org_id: Uuid,
-) -> (String, Uuid, String) {
-    let syndic_token = common::register_and_login_with_role(app_state, org_id, "syndic").await;
+type Etat = actix_web::web::Data<AppState>;
+
+/// Un lot et son copropriétaire actif : (immeuble, lot).
+async fn lot_occupe(app_state: &Etat, org_id: Uuid) -> (Uuid, Uuid) {
     let building_id = common::create_test_building(app_state, org_id).await;
     let unit_id = common::create_test_unit(app_state, building_id).await;
 
@@ -47,14 +36,31 @@ async fn create_notary_link_fixture(
             user_id: None,
         })
         .await
-        .expect("create_notary_link_fixture: create_owner failed");
+        .expect("lot_occupe: create_owner failed");
     let owner_id = Uuid::parse_str(&owner.id).expect("parse owner_id");
 
     app_state
         .unit_owner_use_cases
         .add_owner_to_unit(unit_id, owner_id, rust_decimal_macros::dec!(1.0), true)
         .await
-        .expect("create_notary_link_fixture: add_owner_to_unit failed");
+        .expect("lot_occupe: add_owner_to_unit failed");
+
+    (building_id, unit_id)
+}
+
+/// Crée un état daté réel (building + unit + owner) pour les tests du lien
+/// notaire (#845 / ADR 0048 / ADR 0051). Retourne (syndic_token, etat_date_id,
+/// reference_number).
+///
+/// L'état daté n'est pas une fixture triviale : `create_etat_date` exige un
+/// lot réel (FK) ET au moins un copropriétaire actif dessus (« Unit has no
+/// active owners »). Un `Uuid::new_v4()` inventé échoue à l'insertion, pas au
+/// contrôle qu'on cherche à tester — c'est ce qui rendait l'ancien
+/// `test_get_etat_date_by_reference_number` incapable de prouver quoi que ce
+/// soit (aucune assertion de statut, référence jamais créée).
+async fn create_notary_link_fixture(app_state: &Etat, org_id: Uuid) -> (String, Uuid, String) {
+    let syndic_token = common::register_and_login_with_role(app_state, org_id, "syndic").await;
+    let (building_id, unit_id) = lot_occupe(app_state, org_id).await;
 
     let etat_date = app_state
         .etat_date_use_cases
@@ -72,170 +78,6 @@ async fn create_notary_link_fixture(
         .expect("create_notary_link_fixture: create_etat_date failed");
 
     (syndic_token, etat_date.id, etat_date.reference_number)
-}
-
-#[actix_web::test]
-#[serial]
-async fn test_create_etat_date_request() {
-    let (app_state, _container, org_id) = common::setup_test_db().await;
-    let token = common::register_and_login(&app_state, org_id).await;
-
-    let app = test::init_service(
-        App::new()
-            .app_data(app_state.clone())
-            .configure(configure_routes),
-    )
-    .await;
-
-    let building_id = Uuid::new_v4();
-    let unit_id = Uuid::new_v4();
-
-    let etat_date_dto = json!({
-        "building_id": building_id.to_string(),
-        "unit_id": unit_id.to_string(),
-        "reference_date": Utc::now().to_rfc3339(),
-        "requestor_name": "Notaire Jean Dupont",
-        "requestor_email": "jdupont@notaire.be",
-        "requestor_phone": "+32 2 123 45 67"
-    });
-
-    let req = test::TestRequest::post()
-        .uri("/api/v1/etats-dates")
-        .insert_header(header::ContentType::json())
-        .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-        .set_json(&etat_date_dto)
-        .to_request();
-
-    let resp = test::call_service(&app, req).await;
-
-    // Belgian law: État Daté must be delivered within 15 days
-    assert!(
-        resp.status().is_success() || resp.status().is_client_error(),
-        "Expected valid response, got: {}",
-        resp.status()
-    );
-}
-
-#[actix_web::test]
-#[serial]
-async fn test_etat_date_workflow_requested_to_delivered() {
-    let (app_state, _container, org_id) = common::setup_test_db().await;
-    let token = common::register_and_login(&app_state, org_id).await;
-
-    let app = test::init_service(
-        App::new()
-            .app_data(app_state.clone())
-            .configure(configure_routes),
-    )
-    .await;
-
-    let etat_date_id = Uuid::new_v4();
-
-    // 1. Mark as InProgress (Requested → InProgress)
-    let req = test::TestRequest::put()
-        .uri(&format!("/api/v1/etats-dates/{}/in-progress", etat_date_id))
-        .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-        .to_request();
-
-    let _resp = test::call_service(&app, req).await;
-    // Workflow transition test
-
-    // 2. Update financial data (16 legal sections required)
-    let financial_data = json!({
-        "quota_ordinary": "0.0250",  // 2.5% of building
-        "quota_extraordinary": "0.0250",
-        "provisions_paid_amount_cents": 150_000_i64,  // 1,500 EUR
-        "outstanding_amount_cents": 0i64,
-        "pending_works_amount_cents": 500_000_i64,  // 5,000 EUR for elevator
-        "pending_litigation": false,
-        "insurance_policy_number": "BE-ASSUR-12345",
-        "reserve_fund_amount_cents": 5_000_000_i64,  // 50,000 EUR
-        "building_debt_amount_cents": 0i64,
-        "building_credit_amount_cents": 1_000_000_i64
-    });
-
-    let req = test::TestRequest::put()
-        .uri(&format!(
-            "/api/v1/etats-dates/{}/financial-data",
-            etat_date_id
-        ))
-        .insert_header(header::ContentType::json())
-        .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-        .set_json(&financial_data)
-        .to_request();
-
-    let _resp = test::call_service(&app, req).await;
-
-    // 3. Mark as Generated (InProgress → Generated)
-    let req = test::TestRequest::put()
-        .uri(&format!("/api/v1/etats-dates/{}/generated", etat_date_id))
-        .insert_header(header::ContentType::json())
-        .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-        .set_json(json!({
-            "pdf_file_path": "/documents/etat_date_123.pdf"
-        }))
-        .to_request();
-
-    let _resp = test::call_service(&app, req).await;
-
-    // 4. Mark as Delivered (Generated → Delivered)
-    let req = test::TestRequest::put()
-        .uri(&format!("/api/v1/etats-dates/{}/delivered", etat_date_id))
-        .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-        .to_request();
-
-    let _resp = test::call_service(&app, req).await;
-    // Complete workflow: Requested → InProgress → Generated → Delivered
-}
-
-#[actix_web::test]
-#[serial]
-async fn test_list_overdue_etats_dates() {
-    let (app_state, _container, org_id) = common::setup_test_db().await;
-    let token = common::register_and_login(&app_state, org_id).await;
-
-    let app = test::init_service(
-        App::new()
-            .app_data(app_state.clone())
-            .configure(configure_routes),
-    )
-    .await;
-
-    let req = test::TestRequest::get()
-        .uri("/api/v1/etats-dates/overdue")
-        .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-        .to_request();
-
-    let resp = test::call_service(&app, req).await;
-
-    // Belgian law: État Daté MUST be delivered within 15 days
-    // Overdue = requested_date + 15 days < NOW and status != Delivered
-    assert!(resp.status().is_success() || resp.status().is_client_error());
-}
-
-#[actix_web::test]
-#[serial]
-async fn test_list_expired_etats_dates() {
-    let (app_state, _container, org_id) = common::setup_test_db().await;
-    let token = common::register_and_login(&app_state, org_id).await;
-
-    let app = test::init_service(
-        App::new()
-            .app_data(app_state.clone())
-            .configure(configure_routes),
-    )
-    .await;
-
-    let req = test::TestRequest::get()
-        .uri("/api/v1/etats-dates/expired")
-        .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-        .to_request();
-
-    let resp = test::call_service(&app, req).await;
-
-    // État Daté expires after 3 months (90 days)
-    // Seller must request a new one if not used
-    assert!(resp.status().is_success() || resp.status().is_client_error());
 }
 
 // ============================================================================
@@ -523,76 +365,175 @@ async fn security_a_syndic_from_another_organization_cannot_issue_a_link() {
     );
 }
 
-#[actix_web::test]
-#[serial]
-async fn test_etat_date_statistics() {
-    let (app_state, _container, org_id) = common::setup_test_db().await;
-    let token = common::register_and_login(&app_state, org_id).await;
+// ── Le cycle d'un état daté : demandé, en cours, généré, délivré ───────────
 
-    let app = test::init_service(
-        App::new()
-            .app_data(app_state.clone())
-            .configure(configure_routes),
-    )
-    .await;
-
-    let building_id = Uuid::new_v4();
-
-    let req = test::TestRequest::get()
-        .uri(&format!(
-            "/api/v1/etats-dates/stats?building_id={}",
-            building_id
-        ))
-        .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-        .to_request();
-
-    let _resp = test::call_service(&app, req).await;
-
-    // Expected stats: total, by status, average delivery time, overdue count
-    // Critical for syndic dashboard to monitor legal compliance
+async fn appeler(
+    etat: &Etat,
+    jeton: &str,
+    methode: Method,
+    chemin: &str,
+    corps: Option<Value>,
+) -> (u16, Value) {
+    common::appeler(etat, methode, chemin, Some(jeton), corps).await
 }
 
 #[actix_web::test]
 #[serial]
-async fn test_etat_date_16_legal_sections_validation() {
-    let (app_state, _container, org_id) = common::setup_test_db().await;
-    let token = common::register_and_login(&app_state, org_id).await;
-
-    let app = test::init_service(
-        App::new()
-            .app_data(app_state.clone())
-            .configure(configure_routes),
-    )
-    .await;
-
-    let etat_date_id = Uuid::new_v4();
-
-    // Belgian law requires 16 sections in État Daté
-    let additional_data = json!({
-        // Sections beyond financial data
-        "regulation_copy_url": "/documents/reglement_copropriete.pdf",
-        "recent_ag_minutes_urls": [
-            "/documents/pv_ag_2025_01.pdf",
-            "/documents/pv_ag_2024_12.pdf"
-        ],
-        "budget_url": "/documents/budget_2026.pdf",
-        "insurance_certificate_url": "/documents/assurance_2026.pdf",
-        "guarantees_and_mortgages": "None",
-        "observations": "Elevator renovation approved in AG 2025-01-15, work starts 2026-03-01"
+async fn happy_la_demande_d_un_notaire_ouvre_un_etat_date() {
+    let (etat, _container, org_id) = common::setup_test_db().await;
+    let syndic = common::register_and_login_with_role(&etat, org_id, "syndic").await;
+    let (immeuble, lot) = lot_occupe(&etat, org_id).await;
+    let demande = json!({
+        "building_id": immeuble,
+        "unit_id": lot,
+        "reference_date": Utc::now().to_rfc3339(),
+        "language": "fr",
+        "notary_name": "Me Démonstration",
+        "notary_email": "notaire@example.com"
     });
 
-    let req = test::TestRequest::put()
-        .uri(&format!(
-            "/api/v1/etats-dates/{}/additional-data",
-            etat_date_id
-        ))
-        .insert_header(header::ContentType::json())
-        .insert_header((header::AUTHORIZATION, format!("Bearer {}", token)))
-        .set_json(&additional_data)
-        .to_request();
+    let (statut, cree) = appeler(
+        &etat,
+        &syndic,
+        Method::POST,
+        "/etats-dates",
+        Some(demande.clone()),
+    )
+    .await;
+    assert_eq!(statut, 201, "{cree}");
+    assert_eq!(cree["status"], "requested");
+    assert_eq!(cree["unit_id"], json!(lot));
 
-    let _resp = test::call_service(&app, req).await;
+    // Sans langue, la demande est illisible : le document part au notaire.
+    let mut sans_langue = demande;
+    sans_langue
+        .as_object_mut()
+        .expect("un objet")
+        .remove("language");
+    let (statut, corps) = appeler(
+        &etat,
+        &syndic,
+        Method::POST,
+        "/etats-dates",
+        Some(sans_langue),
+    )
+    .await;
+    assert_eq!(statut, 400, "{corps}");
+}
 
-    // All 16 sections must be filled before marking as Generated
-    // Validation ensures legal compliance
+#[actix_web::test]
+#[serial]
+async fn happy_un_etat_date_va_de_la_demande_a_la_remise() {
+    let (etat, _container, org_id) = common::setup_test_db().await;
+    let (syndic, id, _) = create_notary_link_fixture(&etat, org_id).await;
+    let chemin = format!("/etats-dates/{id}");
+
+    for (suffixe, corps, attendu) in [
+        ("mark-in-progress", None, "in_progress"),
+        (
+            "financial",
+            Some(json!({
+                "owner_balance": "1500.00",
+                "arrears_amount": "0.00",
+                "monthly_provision_amount": "125.50",
+                "total_balance": "1500.00",
+                "approved_works_unpaid": "5000.00"
+            })),
+            "in_progress",
+        ),
+        (
+            "additional-data",
+            Some(json!({ "additional_data": { "observations": "Ascenseur à rénover" } })),
+            "in_progress",
+        ),
+        (
+            "mark-generated",
+            Some(json!({ "pdf_file_path": "/documents/etat-date.pdf" })),
+            "generated",
+        ),
+        ("mark-delivered", None, "delivered"),
+    ] {
+        let geste = format!("{chemin}/{suffixe}");
+        let (statut, corps) = appeler(&etat, &syndic, Method::PUT, &geste, corps).await;
+        assert_eq!(statut, 200, "{suffixe} : {corps}");
+        let (statut, relu) = appeler(&etat, &syndic, Method::GET, &chemin, None).await;
+        assert_eq!(statut, 200, "{relu}");
+        assert_eq!(relu["status"], attendu, "{suffixe}");
+    }
+
+    let (_, relu) = appeler(&etat, &syndic, Method::GET, &chemin, None).await;
+    assert_eq!(relu["monthly_provision_amount"], "125.50");
+    assert_eq!(relu["approved_works_unpaid"], "5000.00");
+    assert_eq!(
+        relu["additional_data"]["observations"],
+        "Ascenseur à rénover"
+    );
+    assert_eq!(relu["pdf_file_path"], "/documents/etat-date.pdf");
+    assert!(relu["delivered_date"].is_string(), "{relu}");
+}
+
+#[actix_web::test]
+#[serial]
+async fn negative_un_etat_date_non_genere_ne_se_remet_pas() {
+    let (etat, _container, org_id) = common::setup_test_db().await;
+    let (syndic, id, _) = create_notary_link_fixture(&etat, org_id).await;
+    let chemin = format!("/etats-dates/{id}");
+
+    let remise = format!("{chemin}/mark-delivered");
+    let (statut, corps) = appeler(&etat, &syndic, Method::PUT, &remise, None).await;
+    assert_eq!(statut, 400, "{corps}");
+    // Les données additionnelles sont un objet, pas une liste.
+    let ajout = format!("{chemin}/additional-data");
+    let liste = json!({ "additional_data": ["règlement"] });
+    let (statut, corps) = appeler(&etat, &syndic, Method::PUT, &ajout, Some(liste)).await;
+    assert_eq!(statut, 400, "{corps}");
+
+    let (_, relu) = appeler(&etat, &syndic, Method::GET, &chemin, None).await;
+    assert_eq!(relu["status"], "requested");
+}
+
+/// Art. 3.94 § 1er CC : quinze jours pour répondre. La péremption, elle,
+/// court sur quatre-vingt-dix jours depuis la date de référence.
+#[actix_web::test]
+#[serial]
+async fn edge_le_retard_et_la_peremption_se_comptent_en_jours() {
+    let (etat, _container, org_id) = common::setup_test_db().await;
+    let (syndic, id, _) = create_notary_link_fixture(&etat, org_id).await;
+
+    for (liste, vieillir) in [
+        (
+            "/etats-dates/overdue",
+            "UPDATE etats_dates SET requested_date = NOW() - INTERVAL '16 days' WHERE id = $1",
+        ),
+        (
+            "/etats-dates/expired",
+            "UPDATE etats_dates SET reference_date = NOW() - INTERVAL '91 days' WHERE id = $1",
+        ),
+    ] {
+        let (statut, corps) = appeler(&etat, &syndic, Method::GET, liste, None).await;
+        assert_eq!(statut, 200, "{corps}");
+        assert_eq!(corps, json!([]), "{liste} avant l'échéance");
+
+        sqlx::query(vieillir)
+            .bind(id)
+            .execute(&etat.pool)
+            .await
+            .expect("vieillir l'état daté");
+        let (statut, corps) = appeler(&etat, &syndic, Method::GET, liste, None).await;
+        assert_eq!(statut, 200, "{corps}");
+        assert_eq!(corps.as_array().map(Vec::len), Some(1), "{liste}");
+        assert_eq!(corps[0]["id"], json!(id));
+    }
+}
+
+#[actix_web::test]
+#[serial]
+async fn happy_les_statistiques_comptent_les_demandes_du_cabinet() {
+    let (etat, _container, org_id) = common::setup_test_db().await;
+    let (syndic, _, _) = create_notary_link_fixture(&etat, org_id).await;
+    let (statut, stats) = appeler(&etat, &syndic, Method::GET, "/etats-dates/stats", None).await;
+    assert_eq!(statut, 200, "{stats}");
+    assert_eq!(stats["total_requests"], 1);
+    assert_eq!(stats["requested_count"], 1);
+    assert_eq!(stats["delivered_count"], 0);
 }
