@@ -2,7 +2,8 @@
 
 - **Statut** : validée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
   trois droits validés par le PO et les choix faits par délégation. Chaque changement est tracé
-  [en fin de page](#mise-à-jour-du-2026-12-24).
+  [en fin de page](#mise-à-jour-du-2026-12-24). Cinq lectures décidées par délégation du PO sont
+  [à relire par le PO](#cinq-lectures-à-relire-par-le-po).
 - **Source** : [modèle de domaine](../domaine/modele-de-domaine.md) (règles T, M, G, S),
   [PRD](prd.md), et la table courte de l'[architecture](architecture.md#qui-peut-quoi), qu'elle
   détaille. En cas d'écart, le modèle signé prime.
@@ -57,9 +58,15 @@ Une personne peut avoir plusieurs titres. Elle agit sous un seul à la fois (T3)
   participants (B9). L'administratrice seule lit les coordonnées des personnes à inscrire, jusqu'à la
   confirmation du titre.
 - **Inscrire un titre** : l'administratrice inscrit, ou confirme un titre préparé par un PV ou par une
-  délégation (T10).
+  délégation (T10). Jamais à son propre nom, ni par un titre, ni par un lot, ni par une vente : une autre
+  personne administratrice le fait (S3).
+- **Délégué, « confié » et « décision »** : la délégation donne des pouvoirs. Encoder, valider, payer ou appeler
+  donne aussi la lecture des comptes : statuts, lots, règles, contrats, charges, appels, exercices, pièces des
+  comptes et preuve (T5). Lire les assemblées ou le dossier se confie à part.
 - **Clore un titre** : le syndic ne retire que ses propres délégations.
 - **Inscrire les preuves du syndic** : déclaration à la BCE, assurance, agréation (M12, M19, M20).
+- **Second facteur** : exigé de l'administratrice, du syndic, et de tout titre qui valide, paie ou appelle. Sans
+  lui, la case « oui », « décision » ou « confié » ne suffit pas (FR-003).
 - **Préparer une délégation** : le syndic prépare. Rien ne s'ouvre avant la confirmation de
   l'administratrice (T10). La réponse est la même, que la personne soit déjà inscrite ou non.
 
@@ -82,6 +89,9 @@ Une personne peut avoir plusieurs titres. Elle agit sous un seul à la fois (T3)
 Lire les lots : un copropriétaire voit les lots et leurs quotités. Pour les noms des autres, il demande
 la liste des participants, et sa demande est inscrite (FR-015). L'administratrice y lit la vente à
 confirmer. Avec cette vente, elle confirme l'acte et le nouveau titulaire (C8).
+
+Inscrire les règles propres : le syndic y inscrit aussi les deux comptes de l'ACP. Un nouveau compte sert sept
+jours après son inscription, le premier tout de suite. Tous sont prévenus aussitôt (C1).
 
 Inscrire la situation de départ : le syndic, même échu (M2).
 
@@ -115,9 +125,15 @@ Inscrire la situation de départ : le syndic, même échu (M2).
   un syndic (M7). Après une requête sans suite, les points de la requête, et eux seuls (G3).
 - **Proposer un point** : un copropriétaire, ou un membre du conseil au nom du conseil. Seul un
   copropriétaire signe et dépose une requête (G23).
+- **Lire les noms des personnes à convoquer** : sans syndic, la personne qui convoque les lit, sans adresse, pour
+  cette seule assemblée et jusqu'au PV transmis. Pour poster, elle demande la liste des participants sous son titre
+  de copropriétaire (B9). Un signataire qui convoque alors qu'il y a un syndic passe lui aussi par cette liste.
 - **Relire les votes** : la personne qui tient la séance relit les votes qu'elle a notés, jusqu'au PV
-  transmis. Ensuite, chacun lit ce que dit le PV : qui a voté contre ou s'est abstenu. Personne ne lit plus
-  qui a voté pour (G12, G17).
+  transmis. Ensuite, chacun lit ce que dit le PV : qui a voté contre ou s'est abstenu. Chaque copropriétaire relit
+  aussi son propre vote, même donné par son mandataire. Personne d'autre ne lit qui a voté pour, pas même en
+  dépannage (G12, G17).
+- **Savoir à qui remettre le PV sur papier** : le syndic, le conseil et la personne qui tient la séance voient les
+  noms, sans adresse (S4).
 - **Inscrire un jugement** : le syndic, ou l'administratrice. Elle désigne la décision par sa date et son
   rang, ou le litige par son numéro de rôle, sans lire ni l'un ni l'autre (A7).
 - **Partiel, pour les litiges** : tous savent qu'un litige existe. La correspondance avec l'avocat
@@ -150,7 +166,17 @@ Inscrire la situation de départ : le syndic, même échu (M2).
 - **Partiel, en lecture** : un copropriétaire lit les charges et les totaux, jamais ce que doit un autre.
 - **Annuler une charge** : le comptable externe et le délégué annulent le brouillon qu'ils ont eux-mêmes encodé
   (A2). Une charge validée demande en plus une décision de l'assemblée, comme pour valider (T4 bis).
-- **Encoder un paiement reçu** : un virement entre les deux comptes de l'ACP demande le pouvoir de payer.
+- **Constater un paiement** : vaut aussi pour une dette inscrite à la reprise, avec les mêmes droits. Aucune charge
+  n'est créée (C19).
+- **Appeler les fonds** : vaut aussi pour renvoyer un appel non soldé sur le nouveau compte de l'ACP (C3).
+- **Encoder un paiement reçu** : la part d'un copropriétaire, avec son lot ; ou l'argent reçu pour autre chose, d'un
+  copropriétaire ou d'un tiers, sans lot, avec le payeur et la nature (C16). Un virement entre les deux comptes de
+  l'ACP demande le pouvoir de payer.
+- **Rembourser un avoir** : même point d'API, mais il demande le pouvoir de payer et une pièce. Impossible sans
+  syndic (M7), et refusé au syndic échu, car ce n'est pas urgent (M3).
+- **Comprendre sa part** : l'ancien copropriétaire garde cette seule lecture, avec son titre clos. Son décompte
+  s'arrête au jour de l'acte. Il y voit ensuite ses propres paiements et remboursements, rien du nouveau titulaire,
+  et les pièces citées ne s'ouvrent plus (C8).
 - **Budget et contrat** : une décision prise avant l'inscription de l'ACP est admise avec son PV, et annoncée
   à tous. Elle ne donne aucun pouvoir (A8).
 
@@ -179,6 +205,8 @@ Inscrire la situation de départ : le syndic, même échu (M2).
   conseil et le commissaire, leur rapport ; le comptable externe, une facture ; l'administratrice, ce qui
   fonde un titre, un acte de base ou une détention, un jugement (A7), les preuves du syndic (M20). La personne
   qui tient une séance dépose les procurations et le PV de cette séance (G19).
+- **Annonces à poster** : le syndic et le conseil voient les noms des personnes sans courriel, sans adresse (S4).
+  Pour les autres, cette liste n'est pas montrée.
 - **Passation** : le syndic sortant remet. Sans successeur, le président de la dernière assemblée
   reçoit et lit (M6).
 
@@ -212,6 +240,8 @@ Inscrire la situation de départ : le syndic, même échu (M2).
 | **Syndic sortant** | transmettre le dossier, sans rien lire de postérieur à son départ. S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
 | **ACP sans syndic** | lire, et nommer un syndic : c'est le seul point à l'ordre du jour. Aucun paiement (M7) |
 | **Syndic provisoire**, **administrateur provisoire** | les seules missions de la décision ou du jugement (M4, M15) |
+| **Copropriétaire qui a vendu son dernier lot** | lire son seul décompte, arrêté au jour de l'acte, et ses mouvements d'après (C8). Rien d'autre dans l'ACP |
+| **Nouveau compte de l'ACP**, moins de sept jours | l'ancien sert encore aux appels et aux virements (C1) |
 | **Mandat du syndic terminé** | ses délégués perdent leur accès le même jour. Le comptable externe garde le sien (T4) |
 
 ## Ce que la matrice a fait corriger
@@ -245,7 +275,27 @@ Décidé par @gilmry le 2026-12-24.
 | L'administratrice ne lit plus la pièce après sa confirmation | délégation du PO, S1 |
 | Une décision antérieure fonde un budget ou un contrat, et ne donne aucun pouvoir | délégation du PO, A8 |
 | Qui tient la séance relit les votes jusqu'au PV transmis | délégation du PO, G12 |
+| Qui convoque sans syndic lit les noms des personnes à convoquer, sans adresse | délégation du PO, M21, **à relire** |
+| L'ancien copropriétaire lit son décompte arrêté à la vente | délégation du PO, C8, **à relire** |
+| Qui peut seulement encoder lit les comptes | délégation du PO, T5, **à relire** |
+| Chacun relit son propre vote après le PV | délégation du PO, G12, **à relire** |
+| Le conseil voit aussi les noms des personnes à prévenir sur papier | délégation du PO, S4, **à relire** |
+| Un nouveau compte de l'ACP sert après sept jours | délégation du PO, C1 |
+| L'argent reçu pour autre chose qu'une part s'encode sans lot | délégation du PO, C16 |
+| Un avoir se rembourse avec le pouvoir de payer ; une dette de reprise se paie ; un appel se renvoie | délégation du PO, C3, C8, C19 |
 | La partie adverse est écartée sous tout autre titre | délégation du PO, C15 |
 | Les titres des autres copropriétaires ne se lisent pas dans la liste des titres | conséquence de B9 |
 | Un virement entre les deux comptes de l'ACP demande le pouvoir de payer | conséquence de T4 bis |
 | Déclaration à la BCE, assurance et agréation sur une seule route, renommée | conséquence de M12, M19, M20 |
+
+### Cinq lectures à relire par le PO
+
+Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
+
+| Lecture | Pourquoi | Si le PO dit non |
+|---|---|---|
+| Noms des personnes à convoquer, pour qui convoque sans syndic | sans eux, l'envoi ne se vérifie pas | la personne demande la liste des participants ; un membre du conseil sans lot ne le peut pas |
+| Décompte de l'ancien copropriétaire | il peut encore devoir, ou recevoir | le syndic le lui remet hors de KoproGo |
+| Comptes, pour qui peut seulement encoder | une facture ne s'encode pas à l'aveugle | le contrat et T5 changent |
+| Son propre vote | un vote mal noté se voit à temps. À confirmer par le juriste | il ne se voit que sur le papier |
+| Noms à prévenir sur papier, pour le conseil | un syndic peut oublier de poster | le syndic reste seul à le savoir |
