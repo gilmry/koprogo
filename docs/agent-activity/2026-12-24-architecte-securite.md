@@ -80,3 +80,26 @@ Départ : `32e15b1e`. Mission confiée par la session de coordination. Choix pri
 
 - Aucun autre document modifié : les demandes aux autres personas sont dans la remise.
 - `legacy` n'a pas été ouverte.
+
+## Quatrième passe, le 2026-12-25 : constat, confirmation et délai
+
+Départ : `0f327cdb`. Mission confiée par la session de coordination. Choix pris par délégation du PO.
+
+### Fait
+
+- Relecture de ce qui a changé depuis `7f00d815`, et du § 5 de [sécurité](../conception/securite.md) écrit par l'Architecte.
+- § 5 : deux parties neuves, « Constater et confirmer » et « Titulaires et acte de base corrigé », avec leurs tests et leurs défauts à
+  remettre. Nom corrigé : la pièce est exigée. SEC-009 et SEC-014 complétées.
+- § 4 : la commande du serveur et le stockage. § 6 : quatre lignes.
+- [Architecture](../conception/architecture.md), § 10 : ligne SEC-014.
+- Aucune exigence ajoutée : les 28 numéros suffisent.
+
+### Prouvé, et pas prouvé
+
+- Aucune parade n'est prouvée : il n'y a pas de code.
+- La table de la menace à la story n'a pas été recomptée : les stories ne sont pas encore reprises.
+
+### Pas fait
+
+- Aucun autre document modifié : les demandes aux autres personas sont dans la remise.
+- `legacy` n'a pas été ouverte.
