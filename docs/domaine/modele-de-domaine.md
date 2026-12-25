@@ -87,6 +87,11 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
   préparé par un PV attend sa confirmation, et n'ouvre rien avant elle. De même, le syndic
   prépare une délégation et l'administrateur la confirme. Au bout de deux jours, l'ACP est
   prévenue de l'attente. (PO)
+  - **Qui prépare ne confirme pas.** La personne qui a tenu la séance, déposé son PV ou la requête de
+    convocation (G3), ou préparé la délégation, n'inscrit ni ne confirme le titre qui en naît. Un autre
+    administrateur le fait ; au besoin, il est ajouté selon S5. (Décidé par délégation du PO)
+  - Déposer comme pièce un jugement, le ROI ou un PV d'avant l'inscription de l'ACP n'est pas préparer un
+    titre : un administrateur seul peut l'inscrire. (Décidé par délégation du PO)
 
 Trois accès existent hors titre en cours, tous bornés : le **lien signé**, qui donne
 une seule pièce à un notaire ou à un prestataire, la **personne** qui consulte
@@ -174,7 +179,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   le PV signé fait foi. (Loi, 3.87 §§ 5 et 10) Cette personne lit aussi le nom des personnes
   à convoquer, sans leur adresse, pour cette seule assemblée et jusqu'au PV transmis. Pour
   poster un recommandé, elle demande la liste des participants sous son titre de
-  copropriétaire (B9). (Décidé par délégation du PO)
+  copropriétaire (B9). Si elle est aussi administratrice, elle ne confirme pas les titres nés de cette
+  assemblée (T10). (Décidé par délégation du PO)
 - **M8.** Un syndic provisoire désigné par un juge est inscrit sur présentation du
   jugement. (PO) Seul le juge le révoque. (Loi, 3.89 § 7) Son titre dit sa mission.
   (Proposé) Le délai de quinze jours de C8 vaut aussi pour lui. (Décidé par délégation du PO)
@@ -210,7 +216,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   facteur. Le nouveau courriel sert une fois confirmé, et l'ancien est prévenu. (Décidé par
   délégation du PO)
   - **Code de moins de quinze minutes** : exigé pour chaque geste sensible. La liste du PRD (FR-003)
-    fait foi. L'inscription simple d'une personne n'en est pas un.
+    fait foi. L'inscription simple d'une personne n'en est pas un. En font aussi partie : constater une
+    vente, un autre transfert ou une correction, dire un constat sans suite, clore un titre, valider un
+    acte de base et inscrire le mandataire d'un lot. (Décidé par délégation du PO)
   - **Tout courriel saisi par l'administrateur est « à confirmer » jusqu'à l'usage de son lien
     d'activation**, à l'inscription comme après. D'ici là, la fiche compte comme sans courriel : seuls
     le lien et son renvoi partent à cette adresse, le reste part sur papier (G2, S4). Un syndic
@@ -222,6 +230,14 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   - **Adresse postale** : avant l'usage du lien, ou sans courriel, l'administrateur la corrige à la demande
     de la personne, par le même geste et aux mêmes conditions. Un geste change une seule chose. L'annonce
     sur papier part à l'ancienne et à la nouvelle adresse.
+  - **Fiche d'un syndic**, ou du représentant d'une société syndic, dont le compte n'est pas ouvert : un
+    courriel ajouté, remplacé ou retiré, par l'administrateur ou par la commande du serveur, est annoncé à
+    tous les copropriétaires de chaque ACP où ce titre est inscrit, et rouvre ses quinze jours (C8).
+    L'annonce ne montre pas le courriel. La première inscription n'est pas un ajout. (Décidé par délégation
+    du PO)
+  - **Fiche d'un administrateur** : aucun autre administrateur n'en change le courriel ni l'adresse, compte
+    ouvert ou non. Seule la commande du serveur le fait (S5). La personne garde ses propres gestes sur son
+    compte ouvert. (Décidé par délégation du PO)
   - **Après**, le compte est ouvert : seule la personne change son courriel et son adresse.
   - **Lien expiré** : la personne en demande un autre. Jamais confirmé, le courriel s'efface
     quatre-vingt-dix jours après sa saisie. Un renvoi du lien ne prolonge pas ce délai, un remplacement
@@ -243,7 +259,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
 - **A7.** Un jugement peut nommer, révoquer, annuler, réformer ou décider à la place de
   l'assemblée. Il s'inscrit avec sa pièce et produit les effets d'une décision.
   (Loi, 3.89 § 8 ; 3.92) Le syndic ou l'administrateur l'inscrit : un syndic ne bloque pas
-  le jugement qui l'écarte. (PO)
+  le jugement qui l'écarte. (PO) Une décision annulée par un jugement est annoncée à tous les
+  copropriétaires. L'annonce dit la décision et le jour du jugement, sans ouvrir sa pièce à qui ne peut pas
+  la lire (C15). (Décidé par délégation du PO)
 - **A8.** Une décision prise avant l'inscription de l'ACP se prouve par son PV, déposé comme
   pièce. Elle peut fonder un budget, un contrat, le montant de mise en concurrence (C12) ou un
   acte modificatif (B2), et se montre partout comme antérieure. Elle ne fonde ni une
@@ -265,10 +283,10 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Décidé par dél
 | Courriel ou adresse d'une personne | l'administrateur, puis la personne | avant, puis après l'ouverture du compte | A5 |
 | Nom d'une personne, mal écrit | la commande du serveur corrige l'orthographe sur la fiche | toujours ; les actes validés et les PV gardent le nom d'alors | A5, S5 |
 | Mauvaise personne, ou nature fausse | une autre fiche, puis son titre ou son lot corrigé | comme ce titre ou ce lot | A5, C8 |
-| Lot, nature, quotités, total | le brouillon se corrige ; validé, un autre acte de base, même pièce ; les titulaires restent | toujours, depuis le plus ancien exercice ouvert | B2 |
+| Lot, nature, quotités, total | le brouillon se corrige ; validé, un autre acte de base, même pièce, qu'un autre administrateur valide après le premier titre de syndic ; les titulaires restent | toujours, depuis le plus ancien exercice ouvert | B2 |
 | Premiers titulaires, droits, parts | constat de correction, après les quinze jours du syndic | première clôture ou premier transfert du lot, puis transfert rectificatif | C8 |
-| Titulaires oubliés sur un lot | l'administrateur les inscrit, annoncé à tous après le premier titre de syndic ; pour un lot né d'une correction de l'acte de base, un constat du syndic ; aucun appel ne part avant | toujours | B2, C8 |
-| Mandataire d'un lot | nouvelle désignation, sur l'écrit des titulaires | toujours ; les appels déjà envoyés restent | B3 |
+| Titulaires oubliés sur un lot | l'administrateur les inscrit, annoncé à tous après le premier titre de syndic ; pour un lot ajouté à l'acte de base depuis ce titre, un constat du syndic ; aucun appel ne part avant | toujours | B2, C8 |
+| Mandataire d'un lot | nouvelle désignation, sur l'écrit des titulaires, annoncée à chacun d'eux | toujours ; les appels déjà envoyés restent | B3 |
 | Titre d'un syndic, d'un conseiller, d'un commissaire ou d'un comptable | le clore pour « erreur de saisie », puis inscrire le bon | toujours ; les actes faits sous ce titre restent | A1, T10 |
 | Preuve du syndic | nouvelle preuve | toujours | M12 |
 | Compte bancaire de l'ACP | nouveau compte, qui sert sept jours après | toujours | C1 |
@@ -299,9 +317,22 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Décidé par dél
   - **Attente et réunion** : un lot ne se divise pas tant qu'un constat l'attend. Apprise après la division,
     une vente se constate sur chaque lot né de lui, au plus tôt au jour de la division : limite de la
     0.1.0. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits : sinon, un
-    transfert d'abord. Un lot qui ne vient d'aucun autre reçoit ses premiers titulaires de
-    l'administrateur, sauf s'il naît d'une erreur de saisie corrigée, voir plus bas. (Décidé par
-    délégation du PO)
+    transfert d'abord. (Décidé par délégation du PO)
+  - **Lot neuf, qui ne vient d'aucun autre** : dès qu'un premier titre de syndic a été inscrit, ses premiers
+    titulaires passent par un constat de correction du syndic, que l'administrateur confirme (C8). L'écran
+    le dit avant la validation de l'acte. Ce constat reste possible après une clôture. Avant ce titre,
+    l'administrateur les inscrit. (Décidé par délégation du PO)
+  - **Premier titre de syndic** : le premier inscrit pour l'ACP, provisoire compris, même clos depuis. Un
+    titre à confirmer ne compte pas. (Décidé par délégation du PO)
+  - **Qui écrit un acte ne le valide pas.** Après ce premier titre, si un acte change la liste des lots,
+    leur nature, leurs quotités ou le total, qui a écrit ou corrigé son brouillon ne le valide pas. Un autre
+    administrateur le fait ; au besoin, il est ajouté selon S5. Cela vaut pour l'acte modificatif et pour
+    l'erreur de saisie. (Décidé par délégation du PO) Si tous ont touché au brouillon, l'un d'eux en écrit
+    un nouveau et un autre le valide. (Décidé par délégation du PO)
+  - **Un numéro, un lot** : un numéro présent dans l'acte remplacé désigne toujours le même lot dans l'acte
+    qui le remplace. Dire d'où vient un lot ne donne jamais ce numéro à un autre. Un lot réuni à un autre
+    peut garder le sien. Si deux numéros étaient échangés, on corrige la nature et les quotités, puis les
+    titulaires par un constat. (Décidé par délégation du PO)
   - **Erreur de saisie** : si l'acte inscrit ne dit pas ce que dit sa pièce, l'administrateur en inscrit un
     autre, avec la même pièce et un motif, sans décision ni nouvel acte authentique. Tous les
     copropriétaires en sont prévenus. Il vaut depuis le premier jour du plus ancien exercice ouvert. Les
@@ -326,7 +357,9 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Décidé par dél
   habitation) désigne un seul mandataire. Sinon sa participation est suspendue.
   (Loi, 3.87 § 1er) L'administrateur l'inscrit, sur l'écrit des titulaires. (PO) S'il change
   après la convocation, le nouveau vote et la convocation reste valable. (Décidé par délégation
-  du PO, à confirmer par un juriste)
+  du PO, à confirmer par un juriste) Chaque inscription d'un mandataire est annoncée à chaque titulaire du
+  lot. L'administrateur ne s'inscrit jamais lui-même comme mandataire : un autre le fait (S3). (Décidé par
+  délégation du PO)
 - **B4.** En cas d'usufruit, les titulaires répondent ensemble des charges.
   (Loi, 3.86 § 3)
 - **B5.** Chaque lot dit s'il est une cave, un garage ou un parking : la loi ne les
@@ -524,12 +557,12 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste)
   - Le syndic constate l'acte de vente avec sa pièce, et l'administrateur confirme le nouveau
     titulaire du lot. (PO) L'administrateur n'inscrit seul que les premiers titulaires d'un lot. Pour un lot
-    né d'une correction de l'acte de base, B2 dit quand il ne le peut plus. Dès que le lot en a, en ajouter,
+    ajouté à l'acte de base, neuf ou né d'une correction, B2 dit quand il ne le peut plus. Dès que le lot en a, en ajouter,
     en ôter ou en changer un passe par un constat du syndic : vente, autre transfert, ou correction des
     premiers titulaires. (Décidé par délégation du PO)
   - **Titulaires oubliés.** Après le premier titre de syndic, l'administrateur inscrit encore seul les
-    titulaires d'un lot qui n'en a jamais eu et ne naît pas d'une correction. Tous les copropriétaires en sont
-    prévenus. (Décidé par délégation du PO)
+    titulaires d'un lot qui n'en a jamais eu, s'il était déjà dans l'acte de base avant ce titre. Tous les
+    copropriétaires en sont prévenus. (Décidé par délégation du PO)
   - **Qui constate ne confirme pas.** La personne qui a inscrit un constat ne le confirme pas, quels que
     soient ses titres au moment de confirmer. Cela vaut aussi pour qui a inscrit une version remplacée de ce
     constat, ou l'a dit sans suite. Un autre administrateur confirme ; au besoin, il est ajouté selon S5.
@@ -540,8 +573,12 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     constat. Pour un nom sans fiche citée, la fiche rattachée, nouvelle ou existante, porte ce nom. Une fois
     la confirmation faite, le syndic voit la fiche retenue parmi les titulaires du lot. (Décidé par
     délégation du PO)
-    - Majuscules, accents, espaces et traits d'union ne comptent pas dans cette comparaison. (Décidé par
-      délégation du PO)
+    - Majuscules, accents, espaces, traits d'union et apostrophes ne comptent pas dans cette comparaison.
+      (Décidé par délégation du PO)
+    - **Courriel** : si le constat en donne un, la fiche confirmée porte le même, ou aucun. Un autre courriel
+      est refusé, comme une autre personne, et le syndic remplace le constat, au besoin sans courriel. Les
+      majuscules ne comptent pas. Si le constat n'en donne pas, une fiche inscrite depuis ce constat n'en
+      porte pas à la confirmation. Il s'ajoute ensuite selon A5. (Décidé par délégation du PO)
     - **Fiche au nom mal écrit** : son nom se corrige d'abord (S5), ou la personne est inscrite sur une autre
       fiche, sans courriel (A5). Si c'est le constat qui est mal écrit, le syndic le remplace. (Déduit de A5
       et S5)
@@ -554,7 +591,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     peut se confirmer. Le renouvellement de la même personne sans interruption ne rouvre pas le délai.
     (Décidé par délégation du PO)
     - **Départ** : le jour où l'annonce paraît dans KoproGo et où ses courriels partent. Les lettres à poster
-      (S4) ne le retardent pas. Si l'ACP n'a encore aucun titulaire inscrit, il part le jour où elle en a un.
+      (S4) ne le retardent pas. Tant que l'envoi des courriels n'a pas été essayé, il n'est pas parti. Si l'ACP
+      n'a encore aucun titulaire inscrit, il part le jour où elle en a un.
       Annonce le 1er avril : constat possible dès le 16. (Décidé par délégation du PO)
     - **Sans interruption** : le nouveau mandat commence au plus tard le lendemain de la fin du précédent. Un
       délai en cours continue. Un mandat échu, puis renouvelé plus tard, rouvre le délai. Un syndic
@@ -562,6 +600,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       du PO)
     - **Société syndic** : si elle change de représentant, le délai court pour le nouveau, depuis l'annonce
       de son inscription. Un représentant déjà en place n'est pas retenu. (Décidé par délégation du PO)
+    - **Courriel changé avant l'ouverture du compte** (A5) : le délai repart de cette annonce. (Décidé par
+      délégation du PO)
     - **Clôture** : elle reste permise pendant le délai, selon C20. (Décidé par délégation du PO)
     - **Administrateur provisoire** : s'il tient la place du syndic (M15), même délai. (Décidé par
       délégation du PO)
@@ -743,7 +783,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   à confirmer par un comptable) Le payeur est donc toujours nommé : une personne extérieure à
   l'ACP par son nom, un copropriétaire par son identifiant (A5). Un paiement inscrit au mauvais nom ou
   au mauvais lot se contre-passe, puis s'inscrit de nouveau au bon : les deux lignes restent visibles
-  (A2). (Décidé par délégation du PO) Un fournisseur qui rend l'argent d'une charge d'avant la reprise
+  (A2). (Décidé par délégation du PO) Le copropriétaire au nom de qui il était inscrit en est prévenu, même
+  s'il n'a plus de lot. Le courriel ne dit pas le montant. (Décidé par délégation du PO) Un fournisseur qui rend l'argent d'une charge d'avant la reprise
   paie sans lot lui aussi : aucune charge n'est à citer. Ce remboursement va au plus ancien exercice
   ouvert. (Décidé par délégation du PO)
 - **C17.** Une ACP change de régime comptable au début d'un exercice, jamais au milieu.
@@ -941,8 +982,9 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   délégation du PO)
 - **S3.** Il n'inscrit aucun titre à son propre nom. (Proposé) Cela vaut aussi pour un lot
   qu'il détient et pour une vente qu'il devrait confirmer : une autre personne administratrice,
-  ajoutée selon S5, le fait. Il en va de même d'un constat qu'il a lui-même inscrit (C8). (Décidé par
-  délégation du PO)
+  ajoutée selon S5, le fait. Il en va de même d'un constat qu'il a lui-même inscrit (C8), d'un titre qu'il
+  a préparé (T10), d'un acte de base qu'il a écrit (B2) et d'un lot dont il serait le mandataire (B3). (Décidé
+  par délégation du PO)
   - **Administrateur qui part** : la fermeture de son accès met fin à sa qualité d'administrateur.
     Pour l'unique, la commande de création relancée la lui rend, sur la même fiche. Ses autres
     titres ne changent pas. S'il ne revient pas, la commande en ajoute un autre (S5). (Décidé par
@@ -951,7 +993,7 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   (Proposé) L'annonce faite à une personne sans courriel, ou dont le courriel est à confirmer
   (A5), se poste. Dans chaque ACP où elle a un titre, le syndic et le conseil voient à qui, sans son
   adresse. Un courriel ajouté, remplacé ou retiré cite un motif à la place d'une pièce. Seule la
-  personne en est prévenue, et l'annonce ne montre pas ce courriel. Si personne d'autre qu'elle, au
+  personne en est prévenue, sauf pour un syndic (A5), et l'annonce ne montre pas ce courriel. Si personne d'autre qu'elle, au
   syndic ou au conseil, n'a de compte ouvert dans l'ACP, ou si elle n'a de titre dans aucune ACP,
   l'administrateur voit qu'il faut poster cette annonce, née de son geste, et aucune autre (S1).
   (Décidé par délégation du PO) Limite de la 0.1.0 : les autres annonces à poster de cette ACP
@@ -978,6 +1020,11 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   - **Autre administrateur** : la commande l'ajoute, avec motif et trace, et les administrateurs en place
     sont prévenus par courriel. Aucune route ne le fait. Quand un administrateur part, son accès est
     fermé, et la commande avertit si c'est le dernier.
+  - **Courriel et adresse d'un administrateur** (A5). Compte pas encore ouvert : la création relancée
+    remplace le courriel, et la commande corrige l'adresse, avec motif et trace. L'exploitant poste l'avis
+    à l'ancienne et à la nouvelle adresse. Compte ouvert : la personne les change elle-même. Si elle ne le
+    peut plus, son accès se ferme, avec l'adresse vérifiée, puis la commande lui rend sa qualité avec un
+    autre courriel. (Décidé par délégation du PO)
   - **Quand il n'en reste aucun**, la même commande en ajoute un, avec motif et trace. Personne n'est
     alors à prévenir. Elle n'est refusée que si aucun n'a jamais été créé : c'est la commande de création
     qui sert. Ajouter le remplaçant avant de fermer l'accès du dernier est conseillé, pas obligatoire.
@@ -1000,11 +1047,21 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   - **Avant de rouvrir après une restauration**, les effacements et les accès fermés depuis la sauvegarde
     sont rejoués. Si le journal des gestes manque ou n'est pas complet, le service ne rouvre
     pas. (Décidé par délégation du PO)
+    - **Fin d'un titre ou d'une délégation** : le journal en garde les identifiants et le moment. Elle est
+      rejouée. Un titre que la sauvegarde ne connaît pas s'inscrit de nouveau, comme tout titre. Pour un
+      copropriétaire qui n'avait plus de lot, seul son accès à l'ACP se ferme : le lot et les comptes
+      attendent que le transfert soit constaté et confirmé de nouveau. (Décidé par délégation du PO)
+    - **Mot de passe, second facteur, codes de secours, courriel** : le journal dit qu'ils ont changé, jamais
+      leur contenu. Un code de secours utilisé compte comme un changement. Au rejeu, l'ancien ne sert plus,
+      et l'ancien courriel d'une fiche ne reçoit plus rien. (Décidé par délégation du PO)
+    - **Rouvrir l'accès** : mot de passe oublié, ou nouveau second facteur, comme d'ordinaire (T3). Une fiche
+      dont le courriel avait changé n'en a plus, et son compte n'est plus ouvert : l'administrateur en saisit
+      un autre (A5) ou, pour un administrateur, la commande. (Décidé par délégation du PO)
   - **Après une restauration** : la commande liste à l'exploitant les fiches modifiées depuis la
     sauvegarde (identifiants, geste, moment) ; il les transmet à l'administrateur, qui refait les gestes
     utiles. Ces gestes sur les fiches peuvent se refaire après la réouverture. La même liste porte les
-    gestes de la commande qui ne se rejouent pas : un second facteur retiré, un administrateur ajouté, une
-    pièce effacée, un nom corrigé. L'exploitant les refait avant la réouverture. (Décidé par délégation du
+    gestes de la commande qui ne se rejouent pas : un administrateur ajouté, son adresse corrigée, une pièce
+    effacée, un nom corrigé. L'exploitant les refait avant la réouverture. (Décidé par délégation du
     PO)
 - **S6.** Il agit sans titre, puisqu'il n'en a pas. Cela ne vaut que pour ce qu'il
   inscrit, ou pendant un dépannage. Sans titre, toute autre personne est refusée. (PO)
