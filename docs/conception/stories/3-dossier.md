@@ -49,58 +49,69 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 
 ### 3.3 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu quand change qui peut agir, **afin de** réagir.
-- **Exigences** : FR-046, FR-004, SEC-015, SEC-022, SEC-027
+- **Exigences** : FR-046, FR-004, FR-002, SEC-001, SEC-015, SEC-022, SEC-027
 - **Points d'API** : `GET /acps/{acp}/annonces`
 - **Après** : 1.6, 2.4
 - **Couches** : toutes · **Taille** : L
-- **Critère** : Quand un titre est inscrit ou clos, alors une annonce est visible de tous les copropriétaires et part
-  par courriel, sauf à Omar, que le syndic et le conseil voient à prévenir sur papier.
+- **Critère** : Quand un titre est inscrit ou clos, alors une annonce est visible de tous les copropriétaires et
+  part par courriel, sauf à Omar, sans courriel, que le syndic et le conseil voient à prévenir sur papier.
 - **Tests** :
   - `@happy` : mandat inscrit, puis échu ; titre qui attend sa confirmation depuis deux jours ; preuve du syndic
     manquante ; Paul, du conseil, voit qu'il faut poster à Omar.
   - `@negative` : courriel en échec, l'annonce reste visible ; second courriel pour une convocation, un PV ou un appel,
     aucun ne part.
-  - `@edge` : dix annonces le même jour, un seul courriel ; un second facteur retiré, un compte changé et un titre
-    inscrit le même jour, un seul courriel, dans cet ordre ; titre qui attend depuis un jour, aucune annonce ; un
-    même PV cité par deux actes donne deux annonces.
-  - `@security` : dans un courriel groupé de dix annonces, le second facteur retiré, puis le changement de compte,
-    se lisent d'abord ; le courriel ne nomme personne, et l'annonce du second facteur dit qui et quand, jamais
-    pourquoi ; ni montant, ni IBAN, ni texte libre, ni donnée d'un autre ; un nom d'ACP avec un retour à la ligne
-    n'ajoute aucun en-tête ; `objet` n'apparaît que si la personne peut le lire ; Nadia ne voit pas à qui poster, et
-    personne n'y lit d'adresse ; le titre du destinataire est relu à l'envoi. Défauts à remettre : ranger les
-    annonces par heure seulement ; rendre `a_poster` à tous.
+  - `@edge` : dix annonces le même jour, un seul courriel ; courriel d'Omar à confirmer, ses annonces restent à
+    poster ; son lien utilisé, les suivantes partent par courriel ; Claire, syndic, n'a pas utilisé son lien, ses
+    annonces sont à poster ; Omar a un titre dans deux ACP, chaque syndic voit à poster les annonces de la sienne ;
+    un accès fermé, un second facteur retiré, un compte changé et un titre inscrit le même jour, un seul courriel,
+    où les deux premiers viennent avant le compte, et le titre en dernier ; titre qui attend depuis un jour, aucune
+    annonce ; un même PV cité par deux actes donne deux annonces.
+  - `@security` : dans un courriel groupé de dix annonces, l'accès fermé et le second facteur retiré, puis le
+    changement de compte, se lisent d'abord ; le courriel ne nomme personne, et l'annonce de ces deux gestes dit qui
+    et quand, jamais pourquoi ; ni montant, ni IBAN, ni texte libre, ni donnée d'un autre ; un nom d'ACP avec un
+    retour à la ligne n'ajoute aucun en-tête ; `objet` n'apparaît que si la personne peut le lire ; Nadia ne voit
+    pas à qui poster, et personne n'y lit d'adresse ; le syndic du Parc ne voit rien des annonces des Tilleuls ; le
+    titre du destinataire est relu à l'envoi. Défauts à remettre : ranger les annonces par heure seulement ; rendre
+    `a_poster` à tous ; tenir un courriel à confirmer pour un courriel qui sert ; rendre à un syndic les annonces à
+    poster des autres ACP d'Omar.
 - **Note** : cette story porte l'annonce de tous les titres de 1.6. Les actes qui préviennent (2.3, 2.6, 5.1 et la
-  suite) viennent après elle et n'ajoutent que leur nature d'annonce. Le changement de compte et le second facteur
-  retiré viennent ici de données d'essai : les vrais gestes sont en 2.6 et en 1.13. Que le conseil voie à qui poster
-  est décidé par délégation du PO, **à relire par le PO**.
+  suite) viennent après elle et n'ajoutent que leur nature d'annonce. Le changement de compte, le second facteur
+  retiré et l'accès fermé viennent ici de données d'essai : les vrais gestes sont en 2.6, en 1.13 et en 1.14. Un
+  courriel ou une adresse corrigés s'annoncent en 1.16. Limite de la 0.1.0 : sans compte ouvert au syndic ni au
+  conseil, ce qui est à poster attend. Que le conseil voie à qui poster est décidé par délégation du PO, **à relire
+  par le PO**.
 
 ### 3.4 : Gérer ses données personnelles
 - **En tant que** personne, **je veux** lire, corriger et faire effacer mes données, **afin d'**exercer mes droits.
 - **Exigences** : FR-045, SEC-006, SEC-015, SEC-018, SEC-020, SEC-024
 - **Points d'API** : `GET /moi/donnees`, `PUT /moi/coordonnees`, `POST /moi/effacement`
-- **Après** : 1.4, 1.9, 2.7
+- **Après** : 1.4, 1.9, 1.14, 2.7
 - **Couches** : toutes · **Taille** : L
 - **Critère** : Étant donné Nadia qui change son courriel, quand elle ouvre le lien reçu à la nouvelle adresse, alors ce
   courriel sert, sans mot de passe à poser. Avant cela, l'ancien reste en usage et il est prévenu.
 - **Tests** :
-  - `@happy` : lecture, avec qui a demandé la liste, par son nom, et quand ; adresse corrigée ; courriel changé puis
-    confirmé ; fiche effacée une fois sans titre, les actes restent valables et gardent l'identifiant.
-  - `@negative` : effacement par un copropriétaire en titre ; lien de confirmation expiré ou déjà utilisé.
+  - `@happy` : lecture, avec qui a demandé la liste, par son nom, et quand ; adresse corrigée par la personne, son
+    compte ouvert ; courriel changé puis confirmé ; fiche effacée une fois sans titre, les actes restent valables et
+    gardent l'identifiant.
+  - `@negative` : effacement par un copropriétaire en titre ; lien de confirmation expiré ou déjà utilisé ; accès
+    fermé pendant qu'un nouveau courriel attend, ce courriel ne se confirme plus.
   - `@edge` : session de quatorze minutes acceptée pour changer de courriel, de seize refusée ; adresse et téléphone
     corrigés avec une session d'une heure ; coordonnées jamais confirmées effacées après quatre-vingt-dix jours, le titre
     reste à confirmer ; nom présent dans un PV, la réponse dit que la question est chez le juriste.
-  - `@security` : personne n'agit sur la fiche d'un autre ; changer de courriel avec une session d'une heure est refusé
-    (`code_recent_requis`) ; le lien de confirmation ne pose aucun mot de passe et n'ouvre aucune session ; un courriel
-    déjà pris donne la même réponse ; après l'effacement, une sauvegarde restaurée ne rend ni la fiche, ni les sessions,
-    ni les liens. Défauts à remettre : écrire le nouveau courriel avant sa confirmation ; restaurer sans rejouer les
-    effacements.
-- **Note** : le code récent pour changer de courriel est décidé par délégation du PO.
+  - `@security` : personne n'agit sur la fiche d'un autre ; changer de courriel avec une session d'une heure est
+    refusé (`code_recent_requis`) ; le lien de confirmation ne pose aucun mot de passe et n'ouvre aucune session ;
+    un courriel déjà pris donne la même réponse ; après l'effacement, une sauvegarde restaurée ne rend ni la fiche,
+    ni les sessions, ni les liens ; un accès fermé après la sauvegarde reste fermé. Défauts à remettre : écrire le
+    nouveau courriel avant sa confirmation ; restaurer sans rejouer les effacements ; oublier le courriel en attente
+    à la fermeture d'un accès.
+- **Note** : le code récent pour changer de courriel est décidé par délégation du PO. Avant l'ouverture du compte,
+  l'administratrice corrige la fiche (1.16). La restauration en entier est en 1.17.
 
 ### 3.5 : Montrer que l'ACP existe
 - **En tant que** PO, **je veux** voir le flux 1 en entier, **afin de** juger l'incrément 1.
 - **Exigences** : FR-001, FR-002, FR-003, FR-004, FR-005, FR-010, FR-011, FR-013, FR-050, SEC-001, SEC-017
 - **Points d'API** : aucun
-- **Après** : 1.7, 1.10, 1.11, 1.13, 2.3, 2.5, 2.7, 2.9, 3.2, 3.4
+- **Après** : 1.7, 1.10, 1.11, 1.17, 2.3, 2.5, 2.7, 2.9, 3.2, 3.4
 - **Couches** : écran, tests · **Taille** : L
 - **Critère** : Étant donné un serveur neuf, quand Sofia, créée par la commande, inscrit Les Tilleuls, alors Nadia y
   entre, et une personne sans titre ne voit rien. Sur 100 ACP de 19 lots et cinq ans d'histoire, 95 % des lectures

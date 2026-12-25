@@ -55,9 +55,9 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 
 ### 2.4 : Inscrire les titulaires d'un lot
 - **En tant qu'**administratrice, **je veux** inscrire qui détient un lot, **afin de** savoir qui vote et qui paie.
-- **Exigences** : FR-013, SEC-002, SEC-014, SEC-020
+- **Exigences** : FR-013, SEC-002, SEC-014, SEC-018, SEC-020
 - **Points d'API** : `GET /acps/{acp}/lots`, `POST /acps/{acp}/lots/{lot}/detentions`
-- **Après** : 2.2, 1.6
+- **Après** : 2.2, 1.6, 1.15
 - **Couches** : toutes · **Taille** : M
 - **Critère** : Quand Nadia est inscrite comme propriétaire de A2, alors elle a un titre de copropriétaire à la
   même date.
@@ -65,14 +65,16 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   - `@happy` : propriétaire unique ; Bruno pour A1 et G1, un seul titre de copropriétaire.
   - `@negative` : parts d'indivision qui ne font pas un entier ; détention sans pièce.
   - `@edge` : usufruit et nue-propriété, tous tenus de la charge entière ; détention à venir, elle s'inscrit et
-    n'ouvre rien avant sa date.
+    n'ouvre rien avant sa date ; titulaire dont le courriel est à confirmer, son titre est inscrit et ne lui ouvre
+    rien avant l'usage de son lien ; détention inscrite avec un code de quatorze minutes, acceptée.
   - `@security` : le titre naît de la détention, jamais d'une demande directe ; Sofia ne s'inscrit titulaire d'aucun
-    lot, une autre administratrice le fait ; Nadia ne voit pas les titulaires des lots des autres ; pour une
-    personne encore à inscrire, Bruno, Paul, le commissaire et Nadia lisent au plus le nom et le droit, jamais
+    lot, une autre administratrice, ajoutée en 1.15, le fait ; avec un code de plus de quinze minutes, elle
+    n'inscrit aucune détention (`code_recent_requis`) ; Nadia ne voit pas les titulaires des lots des autres ; pour
+    une personne encore à inscrire, Bruno, Paul, le commissaire et Nadia lisent au plus le nom et le droit, jamais
     l'adresse ni le courriel, que Sofia seule lit. Défauts à remettre : laisser Sofia s'inscrire titulaire d'un
-    lot ; rendre `a_inscrire` à tout lecteur des lots.
+    lot ; oublier l'âge du code sur cette route ; rendre `a_inscrire` à tout lecteur des lots.
 - **Note** : la confirmation après une vente passe par la même route, avec le constat que Sofia a lu. Elle est dans
-  6.12.
+  6.12. Ce qui part sur papier se prouve en 3.3.
 
 ### 2.5 : Désigner le mandataire d'un lot partagé
 - **En tant qu'**indivisaire, **je veux** que l'un de nous soit désigné, **afin que** notre lot participe.

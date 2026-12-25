@@ -107,24 +107,32 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 ### 0.6 : Protéger les fiches et les fichiers
 - **En tant que** personne, **je veux** que mes données soient chiffrées, **afin qu'**une base volée ne dise
   rien de moi.
-- **Exigences** : FR-040, FR-045, ADR 0069, SEC-015, SEC-024, SEC-025
+- **Exigences** : FR-040, FR-045, ADR 0069, ADR 0071, SEC-007, SEC-015, SEC-024, SEC-025
 - **Points d'API** : aucun
 - **Après** : 0.3
 - **Couches** : application, adapter · **Taille** : L
 - **Critère** : Étant donné la clé d'une personne détruite, quand on lit sa fiche, y compris dans une
   sauvegarde, alors elle est illisible.
 - **Tests** :
-  - `@happy` : écrire puis lire une fiche et un fichier ; chaque pièce a sa clé, enveloppée par celle de l'ACP.
-  - `@negative` : coffre injoignable, les noms ne s'affichent plus, les dates et les montants oui.
+  - `@happy` : écrire puis lire une fiche et un fichier ; chaque pièce a sa clé, enveloppée par celle de l'ACP ; un
+    effacement écrit sa ligne dans le journal des gestes : rang, geste, identifiants, moment ; une sauvegarde
+    restaurée est marquée, le journal est rejoué, l'effacement revient.
+  - `@negative` : coffre injoignable, les noms ne s'affichent plus, les dates et les montants oui ; journal absent,
+    illisible ou avec un rang manquant : le rejeu échoue, le dit, ne change rien et laisse la marque.
   - `@edge` : deux personnes au même nom, deux fiches et deux clés : effacer l'une laisse l'autre lisible ; clé
-    détruite pendant une lecture, la lecture suivante dit que la fiche est effacée ; la commande qui rejoue les
-    effacements, lancée deux fois, donne le même résultat.
-  - `@security` : une contrainte qui échoue sur un courriel ne l'écrit ni dans les journaux, ni dans l'erreur ;
-    une sauvegarde d'avant l'effacement est restaurée, la commande est jouée, la fiche et l'empreinte du
-    courriel restent introuvables. Défauts à remettre : laisser passer l'erreur brute de la base ; ne pas
-    rejouer la liste des clés détruites.
-- **Note** : les clés vivent dans leur propre base, avec la liste des clés détruites. La garde de cette liste
-  hors du serveur dépend de Sluis (ADR 0071) : elle se prouve en recette, pas ici.
+    détruite pendant une lecture, la lecture suivante dit que la fiche est effacée ; journal rejoué deux fois, même
+    résultat ; geste refusé, aucune ligne et aucun rang sauté.
+  - `@security` : une contrainte qui échoue sur un courriel ne l'écrit ni dans les journaux, ni dans l'erreur ; une
+    sauvegarde d'avant l'effacement est restaurée, la commande est jouée, la fiche et l'empreinte du courriel
+    restent introuvables ; un nom, un courriel, une adresse et un motif témoins ne sont pas dans le journal des
+    gestes ; le compte de l'application ajoute une ligne au journal, sans pouvoir la modifier ni la supprimer.
+    Défauts à remettre : laisser passer l'erreur brute de la base ; ne pas rejouer la liste des clés détruites ;
+    tenir un journal absent pour un journal vide ; écrire la fiche dans le journal ; donner à l'application le droit
+    de le modifier.
+- **Note** : les clés vivent dans leur propre base, avec la liste des clés détruites. Cette liste et le journal se
+  rejouent ensemble. Leur garde hors du serveur dépend de Sluis (ADR 0071) : elle se prouve en recette, pas ici. La
+  marque empêche le serveur de se dire « prêt » : cela se voit en 0.7. Les autres gestes, et la réouverture en
+  entier, sont en 1.17.
 
 ### 0.7 : Livrer une image
 - **En tant qu'**exploitant (Sluis), **je veux** une image unique et ses besoins écrits, **afin de** la
@@ -136,10 +144,10 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Critère** : Étant donné l'image et une base vide, quand je joue les migrations puis lance le serveur,
   alors il se dit « prêt ».
 - **Tests** :
-  - `@happy` : migrations, démarrage, « vivant », puis « prêt » ; la fin de chaque chaîne s'écrit chaque jour
-    dans les journaux.
-  - `@negative` : schéma d'une autre version, ou secret absent : le serveur ne se dit pas prêt et nomme ce qui
-    manque.
+  - `@happy` : migrations, démarrage, « vivant », puis « prêt » ; la fin de chaque chaîne et le dernier rang du
+    journal des gestes s'écrivent chaque jour dans les journaux.
+  - `@negative` : schéma d'une autre version, secret absent, ou base restaurée encore marquée : le serveur ne se dit
+    pas prêt et nomme ce qui manque.
   - `@edge` : image précédente sur le nouveau schéma, elle marche ; deux serveurs, un seul courriel envoyé.
   - `@security` : aucun outil superflu ni secret dans l'image, désignée par son empreinte, avec la liste de ses
     composants ; une demande trop grosse ou trop lente est coupée ; seuls les cinq voisins prévus sont appelés, et

@@ -68,7 +68,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **En tant que** syndic, **je veux** convoquer dans les formes, **afin que** l'assemblée soit valable.
 - **Exigences** : FR-021, FR-046, FR-050, SEC-015, SEC-018
 - **Points d'API** : `PUT /acps/{acp}/accord-courriel`, `POST /acps/{acp}/assemblees/{assemblee}/convocation`
-- **Après** : 4.1
+- **Après** : 4.1, 1.14
 - **Couches** : toutes · **Taille** : L
 - **Critère** : Étant donné Nadia, qui a déposé son accord au courriel, et Omar non, quand Bruno demande l'aperçu, alors
   il lit la convocation et le canal de chaque personne, et rien ne part. Quand il l'envoie, Nadia a son courriel et le
@@ -80,11 +80,15 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     pièce ; point ajouté après l'envoi.
   - `@edge` : exactement quinze jours, accepté ; urgence motivée, un délai plus court est accepté et le motif est
     dans la convocation ; courriel refusé par le serveur, le document papier est proposé ; lot en indivision, son
-    mandataire est convoqué.
+    mandataire est convoqué ; courriel à confirmer, ou confirmé sans accord déposé, la convocation part en
+    recommandé ; accord déposé, la suivante part par courriel ; accès de Nadia fermé puis rouvert avec un nouveau
+    courriel confirmé, elle est convoquée en recommandé dans chacune de ses ACP, jusqu'à un nouvel accord dans
+    chacune.
   - `@security` : Karim ne convoque pas ; après un retrait de son second facteur, Bruno ne convoque pas avec son
     seul mot de passe, puis convoque une fois le nouveau préparé ; aucune adresse d'une autre personne n'est
     visible ; personne ne dépose l'accord d'une autre. Défauts à remettre : rendre l'adresse dans la liste des
-    destinataires de l'aperçu ; traiter « pas de second facteur » comme « second facteur passé ».
+    destinataires de l'aperçu ; traiter « pas de second facteur » comme « second facteur passé » ; garder l'accord
+    après une fermeture, ou ne le finir que dans la première ACP ; tenir un courriel confirmé pour un accord.
 - **Note** : les noms à convoquer, lus par qui convoque sans syndic, se prouvent en 6.2.
 
 ### 4.5 : Ouvrir la séance

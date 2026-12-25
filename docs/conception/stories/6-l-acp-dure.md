@@ -87,9 +87,9 @@ Incrément 4. Les moments où tout se perd d'habitude.
 
 ### 6.5 : Ouvrir un dossier au notaire
 - **En tant que** notaire, **je veux** un lien vers le dossier, **afin de** préparer l'acte sans compte.
-- **Exigences** : FR-043, FR-015, SEC-013, SEC-015, SEC-018
+- **Exigences** : FR-043, FR-015, FR-050, SEC-013, SEC-015, SEC-018
 - **Points d'API** : `POST /acps/{acp}/ventes/{vente}/lien`, `DELETE /acps/{acp}/ventes/{vente}/lien`, `GET /liens/{jeton}`
-- **Après** : 6.9, 2.7
+- **Après** : 6.9, 2.7, 1.14
 - **Couches** : toutes · **Taille** : M
 - **Critère** : Quand le notaire ouvre le lien, alors il voit ce dossier seul, tel qu'il était à la création, et
   l'ouverture est inscrite.
@@ -98,11 +98,13 @@ Incrément 4. Les moments où tout se perd d'habitude.
     relevés, avec la liste des participants que le notaire a demandée, et cette demande est inscrite.
   - `@negative` : lien expiré, retiré ou inconnu, même réponse.
   - `@edge` : lien demandé pour trente jours, accepté, pour trente et un, refusé ; nouveau lien, l'ancien s'éteint ;
-    pièce ajoutée après la création, absente du dossier.
+    pièce ajoutée après la création, absente du dossier ; accès de Bruno fermé, les liens créés sous cet accès sont
+    refusés dans chacune de ses ACP, et celui de Claire sert encore.
   - `@security` : jeton deviné ou modifié ; pièce d'un autre dossier refusée ; sans demande du notaire, aucun nom de
-    participant ; après une ouverture, puis une erreur, le jeton est cherché dans tous les journaux et n'y est pas ; un
-    code de plus de quinze minutes ne crée aucun lien. Défauts à remettre : écrire le chemin entier dans le journal des
-    erreurs ; accepter un lien sans fin.
+    participant ; après une ouverture, puis une erreur, le jeton est cherché dans tous les journaux et n'y est pas ;
+    un code de plus de quinze minutes ne crée aucun lien. Défauts à remettre : écrire le chemin entier dans le
+    journal des erreurs ; accepter un lien sans fin ; ne retirer les liens d'un accès fermé que dans la première
+    ACP ; retirer tous les liens de l'ACP.
 - **Note** : la page lit le jeton après « # ». Le masquage par l'entrée dépend de Sluis (ADR 0071) : il se prouve en
   recette, pas ici.
 
@@ -125,7 +127,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
 
 ### 6.7 : Montrer que l'ACP dure
 - **En tant que** PO, **je veux** voir les flux 5, 6 et 7 en entier, **afin de** juger la 0.1.0.
-- **Exigences** : FR-004, FR-006, FR-008, FR-021, FR-042, FR-043, SEC-001, SEC-017, SEC-024
+- **Exigences** : FR-004, FR-006, FR-008, FR-021, FR-042, FR-043, FR-045, FR-050, SEC-001, SEC-007, SEC-015,
+  SEC-017, SEC-024
 - **Points d'API** : aucun
 - **Après** : 6.2, 6.5, 6.6, 6.8, 6.13, 6.14
 - **Couches** : écran, tests · **Taille** : L
@@ -133,11 +136,16 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Tests** :
   - `@happy` : les douze parcours de [parcours.json](../parcours.json), avec un compte par rôle ; les flux 5, 6 et 7 sont
     filmés.
-  - `@negative` : une règle du modèle visée par la 0.1.0 sans son test fait refuser la release.
-  - `@edge` : une sauvegarde restaurée rend la même ACP, une chaîne intacte, et rejoue les effacements ; base de
+  - `@negative` : une règle du modèle visée par la 0.1.0 sans son test fait refuser la release ; journal absent
+    après une restauration, le service ne rouvre pas ; geste de la commande listé et pas refait, il ne rouvre pas.
+  - `@edge` : une sauvegarde des Tilleuls restaurée rend la même ACP et une chaîne intacte ; les effacements et les
+    accès fermés depuis sont rejoués avant la réouverture ; un second facteur retiré et une administratrice ajoutée
+    sont dans la liste, l'exploitant les refait avant de rouvrir ; une fiche modifiée est dans la même liste, le
+    service rouvre, puis Sofia refait le geste ; rien depuis la sauvegarde, la liste est vide et le dit ; base de
     `mesure` complétée des ventes et des passations, aucune réponse ne dépasse 1 000 000 octets.
-  - `@security` : les 28 exigences SEC ont leur test, et chacun échoue quand on remet son défaut (sécurité, § 5) ; revue
-    par un agent neuf, sans contexte. Défaut à remettre : retirer un seul de ces tests, la release est refusée.
+  - `@security` : les 28 exigences SEC ont leur test, et chacun échoue quand on remet son défaut (sécurité, § 5) ;
+    ni le journal, ni la liste ne contiennent un nom, un courriel, une adresse ou un motif ; revue par un agent
+    neuf, sans contexte. Défaut à remettre : retirer un seul de ces tests, la release est refusée.
 - **Attention** : publier la 0.1.0 reste une décision du PO.
 
 ### 6.8 : Remettre le dossier
@@ -185,11 +193,12 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Tests** :
   - `@happy` : acte constaté avec sa pièce, le jour de la jouissance et un accord contraire noté ; l'écran conseille
     à Bruno l'avis du notaire, ou l'acte avec le prix masqué, et lui dit qu'une erreur de date ou de procuration ne
-    se corrige plus une fois la vente confirmée ; un second constat remplace le premier, personne n'est prévenu, et
-    Bruno relit l'ancien.
+    se corrige plus une fois la vente confirmée, et que les comptes ne changeront pas pour elle ; un second constat
+    remplace le premier, personne n'est prévenu, et Bruno relit l'ancien.
   - `@negative` : sans date d'acte, ou sans la pièce ; vente sans compromis, ou compromis daté d'après l'acte ;
     décès avec un compromis ; donation sans compromis, avec une assemblée « entre les deux » ; assemblée du 20 mai
-    oubliée, le refus la nomme ; assemblée d'une autre ACP.
+    oubliée, le refus la nomme ; assemblée d'une autre ACP ; vente déjà confirmée, un nouveau constat est refusé
+    (`etat_change`).
   - `@edge` : assemblée tenue le jour du compromis ou de l'acte, le dossier la demande ; procuration déclarée et
     inscrite, ou ni l'une ni l'autre, aucun signalement ; déclarée sans être inscrite, ou inscrite sans être
     déclarée, l'écart est signalé et l'acte est constaté ; procuration notariée encore valable, elle compte comme
@@ -250,7 +259,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
   seule fois.
 - **Exigences** : FR-043, FR-013, FR-004, FR-033, SEC-003, SEC-009, SEC-014, SEC-018, SEC-020
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/lots/{lot}/detentions`
-- **Après** : 6.10, 2.4, 1.6, 5.7
+- **Après** : 6.10, 2.4, 1.6, 1.15, 5.7
 - **Couches** : toutes · **Taille** : L
 - **Critère** : Étant donné l'acte du 15 juin 2027 constaté par Bruno, quand Sofia le lit et confirme ce constat,
   alors Ida est titulaire de A2 à cette date, le titre de Nadia se clôt, et toutes deux sont prévenues.
@@ -259,22 +268,28 @@ Incrément 4. Les moments où tout se perd d'habitude.
     dates et la procuration ne se corrigeront plus ; un appel ordinaire envoyé à Nadia après l'acte passe à Ida au
     même instant.
   - `@negative` : vente sans acte constaté ; vente sans dire quel constat est confirmé ; constat remplacé depuis la
-    lecture : c'est refusé et Nadia reste titulaire ; nouveau constat de Bruno après la confirmation, refusé, et les
-    montants ne changent pas.
-  - `@edge` : décès, avec deux héritiers en indivision, les deux deviennent titulaires ; Nadia détient un autre lot,
-    elle garde son titre ; une procuration à vérifier est signalée, Sofia confirme quand même et les montants
-    suivent la déclaration ; deux confirmations en même temps, une seule passe ; remplacement et confirmation en
-    même temps, un seul passe et l'autre est refusé.
+    lecture (`etat_change`) : c'est refusé et Nadia reste titulaire ; nouveau constat de Bruno après la
+    confirmation, refusé (`etat_change`) ; Sofia achète le lot et reste seule administratrice, la vente n'est pas
+    confirmée.
+  - `@edge` : erreur sur la date de l'acte, du compromis ou de la jouissance, ou sur une procuration, vue après la
+    confirmation : les comptes ne changent pas, et pour ces erreurs seules ; courriel d'Ida déjà sur la fiche d'une
+    autre personne, la vente se confirme et Ida est inscrite sans courriel ; Ida est cette personne, Sofia vise sa
+    fiche et la vente se confirme ; Ida n'a pas utilisé son lien, ce qui s'adresse à elle est à envoyer sur papier ;
+    Sofia achète le lot, une autre administratrice, ajoutée en 1.15, confirme ; décès, avec deux héritiers en
+    indivision, les deux deviennent titulaires ; Nadia détient un autre lot, elle garde son titre ; une procuration
+    à vérifier est signalée, Sofia confirme quand même et les montants suivent la déclaration ; deux confirmations
+    en même temps, une seule passe ; remplacement et confirmation en même temps, un seul passe et l'autre est
+    refusé.
   - `@security` : Sofia lit cet acte et lui seul, puis plus rien une fois la confirmation donnée ; elle ne confirme
     pas une vente dont elle est l'acquéreuse ; avec un code de plus de quinze minutes, elle ne confirme pas ; un
     appel qui ne peut pas passer, rien n'est confirmé ; Ida ne voit rien avant ; Marc cède sa part de C2, sa session
-    déjà ouverte ne lit plus les appels suivants ; ses coordonnées se lisent chez Sofia jusqu'à la confirmation,
-    puis leur ligne n'existe plus en base ; sans confirmation, elles se lisent au quatre-vingt-dixième jour du
-    constat qui les porte et sont effacées au quatre-vingt-onzième ; un courriel préparé ne remplace pas celui d'une
-    personne déjà inscrite. Défauts à remettre : confirmer le dernier constat sans comparer l'identifiant ; lire le
-    dernier constat avant de prendre le verrou ; faire passer les appels hors de la transaction ; garder l'état du
-    titre en mémoire pendant la session ; laisser l'acte lisible après la confirmation ; garder les coordonnées
-    après elle ; écrire le courriel préparé dans la fiche existante.
+    déjà ouverte ne lit plus les appels suivants ; les coordonnées d'Ida se lisent chez Sofia jusqu'à la
+    confirmation, puis leur ligne n'existe plus en base ; sans confirmation, elles se lisent au quatre-vingt-dixième
+    jour du constat qui les porte et sont effacées au quatre-vingt-onzième ; un courriel préparé ne remplace pas
+    celui d'une personne déjà inscrite. Défauts à remettre : confirmer le dernier constat sans comparer
+    l'identifiant ; lire le dernier constat avant de prendre le verrou ; faire passer les appels hors de la
+    transaction ; garder l'état du titre en mémoire pendant la session ; laisser l'acte lisible après la
+    confirmation ; garder les coordonnées après elle ; écrire le courriel préparé dans la fiche existante.
 - **Note** : que l'administratrice lise l'acte de vente est validé par le PO. Confirmer un constat précis, et ne
   plus rien corriger ensuite, est décidé par délégation du PO, la seconde règle à confirmer par un juriste et par un
   comptable. Le module `statuts` inscrit le titulaire. Les montants de chacune sont dans 6.11.
@@ -311,7 +326,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 ### 6.14 : Corriger un acheteur ou des droits après la vente
 - **En tant que** syndic, **je veux** suivre un acte rectificatif, **afin que** le bon titulaire soit inscrit sans
   refaire le passé.
-- **Exigences** : FR-043, FR-013, SEC-007, SEC-014
+- **Exigences** : FR-043, FR-013, SEC-001, SEC-007, SEC-014, SEC-018
 - **Points d'API** : aucun nouveau, ceux de 6.4, 6.10 et 2.4
 - **Après** : 6.11
 - **Couches** : domain, application, écran · **Taille** : M
@@ -321,13 +336,15 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Tests** :
   - `@happy` : nouveau transfert sans compromis, avec l'acte rectificatif comme pièce ; la vente d'origine reste
     lisible, inchangée ; Ida et Lin sont prévenues.
-  - `@negative` : acte rectificatif sans sa pièce ; nouveau constat envoyé sur la vente déjà confirmée ; date de
-    l'acte d'origine à changer, refusé : l'écran dit que cela se règle entre les parties.
+  - `@negative` : acte rectificatif sans sa pièce ; nouveau constat envoyé sur la vente déjà confirmée
+    (`etat_change`) ; date de l'acte d'origine à changer, refusé : l'écran dit que cela se règle entre les parties.
   - `@edge` : l'appel de 504,00 € envoyé le 20 juin reste à Ida ; Ida n'avait que l'usufruit et Lin la
     nue-propriété, Ida reçoit 480,00 €, et 480,00 € sont appelés pour le lot, au nom du mandataire ou du premier
     inscrit.
   - `@security` : la vente confirmée ne se modifie pas en base ; Lin ne lit rien de ce qu'a payé Ida avant le 1er
-    septembre ; Sofia ne lit que l'acte rectificatif, et ne le confirme pas si elle est l'acquéreuse. Défaut à
-    remettre : changer le titulaire dans la vente d'origine au lieu d'ajouter un transfert.
+    septembre ; Sofia ne lit que l'acte rectificatif, et ne le confirme ni si elle est l'acquéreuse, ni avec un code
+    de plus de quinze minutes (`code_recent_requis`). Défauts à remettre : oublier l'âge du code quand la pièce est
+    un acte rectificatif ; lire selon le lot sans regarder la date ; changer le titulaire dans la vente d'origine au
+    lieu d'ajouter un transfert.
 - **Note** : décidé par délégation du PO, à confirmer par un juriste. Qu'une erreur de date ou de procuration ne se
   corrige pas dans le produit est une limite de la 0.1.0, à confirmer par un juriste et par un comptable.

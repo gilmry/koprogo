@@ -1,6 +1,6 @@
 # Epics et stories de la 0.1.0
 
-- **Statut** : reprises le 2026-12-24 après la seconde validation, CONCERNS. À relire par le Validateur, puis à
+- **Statut** : reprises le 2026-12-25, après la seconde validation, CONCERNS. À relire par le Validateur, puis à
   accepter par le PO, avant tout code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
   [matrice des rôles](../matrice-des-roles.md), [contrat d'API](../../../openapi/koprogo.openapi.json),
@@ -9,21 +9,23 @@
 | Epic | Incrément | Stories | S | M | L |
 |---|---|---|---|---|---|
 | [0. Fondations](0-fondations.md) | avant 1 | 7 | 0 | 2 | 5 |
-| [1. Titres et accès](1-titres-et-acces.md) | 1 | 13 | 0 | 10 | 3 |
+| [1. Titres et accès](1-titres-et-acces.md) | 1 | 17 | 0 | 12 | 5 |
 | [2. Statuts et lots](2-statuts-et-lots.md) | 1 | 9 | 3 | 4 | 2 |
 | [3. Dossier](3-dossier.md) | 1 | 5 | 0 | 1 | 4 |
 | [4. Assemblée](4-assemblee.md) | 2 | 13 | 1 | 7 | 5 |
 | [5. Comptes](5-comptes.md) | 3 | 17 | 3 | 10 | 4 |
 | [6. L'ACP dure](6-l-acp-dure.md) | 4 | 14 | 0 | 8 | 6 |
-| **Total** | | **78** | 7 | 42 | 29 |
+| **Total** | | **82** | 7 | 44 | 31 |
 
-Dix-sept stories se sont ajoutées aux 61 premières. Elles prennent un numéro libre à la fin de leur epic : aucun autre
+Vingt et une stories se sont ajoutées aux 61 premières. Elles prennent un numéro libre à la fin de leur epic : aucun autre
 numéro n'a bougé.
 
 - Première reprise, neuf découpes : 2.9, 4.13, 5.12, 5.13, 5.14, 6.8, 6.9, 6.10 et 6.11.
 - Seconde reprise, huit stories : 1.12 (première administratrice), 1.13 (accès sans second facteur), 5.15 (clore des
   travaux), 5.16 (réserve trop basse), 5.17 (première clôture après une reprise), 6.12 (confirmer la vente), 6.13
   (frais extraordinaires) et 6.14 (corriger un acheteur ou des droits).
+- Troisième reprise, quatre stories : 1.14 (fermer un accès), 1.15 (ajouter une administratrice), 1.16 (corriger la
+  fiche d'une personne sans compte) et 1.17 (rouvrir après une restauration).
 
 ## Ordre de travail
 
@@ -32,12 +34,13 @@ Les numéros rangent les sujets, pas le travail. Voici un ordre où chaque story
 | Incrément | Ordre |
 |---|---|
 | Avant 1 | 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7 |
-| 1. L'ACP existe | 1.12, 1.1, 1.2, 1.3, 1.4, 1.5, 3.1, 1.6, 1.8, 1.7, 2.1, 2.2, 2.4, 3.3, 1.9, 1.13, 1.10, 2.3, 2.5, 2.6, 1.11, 2.7, 2.8, 2.9, 3.2, 3.4, 3.5 |
+| 1. L'ACP existe | 1.12, 1.1, 1.2, 1.3, 1.15, 1.4, 1.5, 3.1, 1.6, 1.8, 1.7, 2.1, 2.2, 2.4, 3.3, 1.16, 1.9, 1.13, 1.10, 2.3, 2.5, 2.6, 1.14, 1.17, 1.11, 2.7, 2.8, 2.9, 3.2, 3.4, 3.5 |
 | 2. L'ACP décide | 4.1, 4.2, 4.4, 4.5, 4.7, 4.6, 4.8, 4.13, 4.9, 4.10, 4.11, 4.3, 4.12 |
 | 3. L'ACP compte | 5.1, 5.12, 5.2, 5.3, 5.4, 5.5, 5.16, 5.6, 5.7, 5.8, 5.10, 5.13, 5.14, 5.9, 5.15, 5.17, 5.11 |
 | 4. L'ACP dure | 6.1, 6.2, 6.3, 6.8, 6.4, 6.9, 6.5, 6.10, 6.12, 6.11, 6.13, 6.14, 6.6, 6.7 |
 
-L'annonce (3.3) vient avant les actes qui préviennent, et les comptes de l'ACP (2.6) avant le premier appel (5.6).
+L'annonce (3.3) vient avant les actes qui préviennent, et les comptes de l'ACP (2.6) avant le premier appel (5.6). La
+fermeture d'un accès (1.14) vient après les actes qu'elle liste (1.9 et 2.6).
 
 ## Ce que dit une story
 
@@ -54,12 +57,12 @@ L'annonce (3.3) vient avant les actes qui préviennent, et les comptes de l'ACP 
 ## Estimation
 
 Ce n'est qu'une estimation : rien n'a encore été mesuré. Avec le gabarit de Foyer (S = 0,5 jour, M = 0,75 jour,
-L = 1 jour), les 78 stories font 64 jours, et 76,8 jours avec un cinquième de réserve. On corrigera après l'epic 0,
+L = 1 jour), les 82 stories font 67,5 jours, et 81 jours avec un cinquième de réserve. On corrigera après l'epic 0,
 avec les durées réelles.
 
 | Epic | 0 | 1 | 2 | 3 | 4 | 5 | 6 | Total |
 |---|---|---|---|---|---|---|---|---|
-| Jours, sans réserve | 6,5 | 10,5 | 6,5 | 4,75 | 10,75 | 13 | 12 | 64 |
+| Jours, sans réserve | 6,5 | 14 | 6,5 | 4,75 | 10,75 | 13 | 12 | 67,5 |
 
 ## Finie, pour toute story
 
@@ -93,6 +96,9 @@ avec les durées réelles.
 | PO | appels, paiements et écart d'un lot, pour chacun de ses titulaires | 5.6, 5.7, 5.8, 5.9 |
 | PO | dates et procurations retenues, pour le vendeur et l'acheteur | 6.11 |
 | PO | procuration à vérifier, pour le syndic et l'administratrice | 6.10 |
+| PO | courriel à confirmer, oui ou non, pour l'administratrice | 1.3 |
+| PO | annonce à poster née de son geste, pour l'administratrice | 1.16 |
+| PO | adresse changée, sans la lire, pour le syndic et le conseil | 1.16 |
 | Juriste | mandat échu, deux tiers exactement, cinquième prouvé par requête, lot suspendu dans le quorum | 6.1, 4.7, 4.3, 4.5 |
 | Juriste | son propre vote, nom dans un PV | 4.9, 3.4 |
 | Juriste | appel au nom du mandataire ou du premier inscrit ; premier exercice où la réserve est due | 5.6, 5.16 |
@@ -100,13 +106,14 @@ avec les durées réelles.
 | Juriste | procuration déclarée ou inscrite, laquelle fait foi ; dates lues par les deux | 6.10, 6.11 |
 | Juriste | qui porte les frais extraordinaires, accord contraire | 6.13 |
 | Juriste | erreur vue après la confirmation, acte rectificatif | 6.12, 6.14 |
+| Juriste | traces gardées cinq ans (question 36) | 1.15 |
 | Comptable | égalité et dettes de la reprise, première clôture | 2.8, 2.9, 5.17 |
 | Comptable | début d'exercice, réserve minimum, TVA | 5.1, 5.16, 5.3 |
 | Comptable | ordre des dettes, renvoi, argent sans lot, avoir | 5.5, 5.7, 5.8, 5.13, 5.14 |
 | Comptable | écart de clôture, écart des travaux | 5.9, 5.15 |
 | Comptable | partage de la vente, appel passé, erreur après la confirmation | 6.11, 6.12, 6.13, 6.14 |
 
-Les neuf lectures, et ce que change un non, sont dans la
+Les douze lectures, et ce que change un non, sont dans la
 [matrice des rôles](../matrice-des-roles.md#lectures-à-relire-par-le-po). Les questions complètes sont dans le
 [modèle](../../domaine/modele-de-domaine.md), § 13 pour le juriste et § 14 pour le comptable.
 
