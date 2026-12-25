@@ -1,0 +1,35 @@
+// Les captures d'un lot : l'écran entier, sans la consigne de la maquette.
+// NODE_PATH=<dossier de playwright> CHROME=<navigateur> node captures.js <site construit> <dossier> [360|1280 scene[+geste…]]…
+const path = require("path"), fs = require("fs"), { lancer, servir } = require("../joueur.js");
+const [site, dossier, ...demande] = process.argv.slice(2);
+
+(async () => {
+  const s = await servir(path.resolve(site)), nav = await lancer();
+  fs.mkdirSync(dossier, { recursive: true });
+  let rang = 0, largeur = 360;
+  for (const d of demande) {
+    if (/^\d+$/.test(d)) { largeur = +d; continue; }
+    const [id, ...gestes] = d.split("+"), haut = largeur === 360 ? 740 : 860;
+    const ctx = await nav.newContext({ viewport: { width: largeur, height: haut }, deviceScaleFactor: largeur === 360 ? 2 : 1, reducedMotion: "reduce", locale: "fr-BE" }), p = await ctx.newPage();
+    p.setDefaultTimeout(5000);
+    await p.goto(`${s.base}/index.html#/t/${id}`);
+    await p.waitForFunction((x) => etat.scene?.id === x, id);
+    const attente = gestes[0] === "attente";
+    if (!attente) await p.evaluate(() => calme());
+    for (const g of attente ? [] : gestes) {
+      const f = p.locator(g.includes(":") ? `main form[data-cle="${g}"]` : `main form[data-cle="${g}"], main form[data-cle^="${g}:"]`).first(), t = f.locator("xpath=ancestor::details[1]");
+      if (await t.count() && !(await t.evaluate((e) => e.open))) await t.locator("> summary").click();
+      await f.locator("[type=submit]").click(); await p.evaluate(() => calme());
+    }
+    await p.evaluate(() => { document.documentElement.classList.add("sans-guide"); document.activeElement?.blur(); });
+    // La fenêtre prend la hauteur de la page : le menu du bas ne couvre rien.
+    const h = await p.evaluate(() => document.documentElement.scrollHeight);
+    await p.setViewportSize({ width: largeur, height: Math.max(haut, h) });
+    await p.evaluate(() => scrollTo(0, 0));
+    const nom = `${String(++rang).padStart(2, "0")}-${largeur === 360 ? "telephone" : "ordinateur"}-${d.replace(/[+:]/g, "-")}.png`;
+    await p.screenshot({ path: path.join(dossier, nom) });
+    console.log(nom, `${largeur} x ${Math.max(haut, h)}`);
+    await ctx.close();
+  }
+  await nav.close(); s.fermer();
+})().catch((e) => { console.error(e.message); process.exit(1); });

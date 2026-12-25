@@ -1,0 +1,5550 @@
+{
+ "empreinte": "e60fd83d73fb08d82e66c02d235745348e9c77db76eaf8ad656a90a874afc553",
+ "scenes": [
+  {
+   "id": "entree",
+   "lot": "0",
+   "stories": [
+    "0.1"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "entree",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "accueil_sans_donnee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "attente",
+   "lot": "0",
+   "stories": [
+    "0.1"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les annonces. | Demandez au syndic d'élargir la délégation."
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "chargement",
+    "aucune_echeance",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "attente",
+   "lot": "0",
+   "stories": [
+    "0.1"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "panne",
+   "lot": "0",
+   "stories": [
+    "0.7"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "service_indisponible"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "inconnue",
+   "lot": "0",
+   "stories": [
+    "0.3",
+    "1.8"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "page_inconnue"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "effacee",
+   "lot": "0",
+   "stories": [
+    "0.6"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes",
+    "titre_clos",
+    "personne_effacee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "effacee",
+   "lot": "0",
+   "stories": [
+    "0.6"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "pas-confie",
+   "lot": "0",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "anne",
+   "role": "delegue",
+   "page": "refus",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "accueil-nadia",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [
+    4
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "accueil-paul",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "accueil",
+   "parcours": [
+    4
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "accueil-lin",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "lin",
+   "role": "commissaire",
+   "page": "accueil",
+   "parcours": [
+    10
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "accueil-bruno",
+   "lot": "1",
+   "stories": [
+    "1.8",
+    "1.11"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "accueil",
+   "parcours": [
+    1,
+    10
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "echeance",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "accueil-karim",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "karim",
+   "role": "comptable",
+   "page": "accueil",
+   "parcours": [
+    5,
+    10
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "accueil-anne",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "anne",
+   "role": "delegue",
+   "page": "accueil",
+   "parcours": [
+    4
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "accueil-sofia",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "accueil-depannage",
+   "lot": "1",
+   "stories": [
+    "1.10"
+   ],
+   "qui": "sofia",
+   "role": "depannage",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "depannage_ouvert",
+    "aucune_echeance",
+    "annonce_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "connexion-sofia",
+   "lot": "1",
+   "stories": [
+    "1.1",
+    "1.2"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    1,
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": "connexion_refusee | La connexion n'a pas abouti. | Vérifiez le courriel, le mot de passe et, si vous en avez un, le code."
+    },
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": "trop_d_essais | Trop d'essais. | Attendez quelques minutes."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "connexion-sofia",
+   "lot": "1",
+   "stories": [
+    "1.1",
+    "1.2"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "moi",
+   "parcours": [
+    1,
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucun_titre"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "connexion-rosa",
+   "lot": "1",
+   "stories": [
+    "1.1"
+   ],
+   "qui": "rosa",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "connexion-rosa",
+   "lot": "1",
+   "stories": [
+    "1.1"
+   ],
+   "qui": "rosa",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_a_confirmer",
+    "acp_sans_syndic"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "activation-bruno",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "trop_d_essais | Trop d'essais. | Attendez quelques minutes."
+    }
+   ],
+   "etats": [
+    "champ_designe",
+    "mot_de_passe_court"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "activation-bruno",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "moi",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "choix_du_titre",
+    "titre_en_cours",
+    "echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "activation-nadia",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "connexion",
+   "parcours": [
+    8
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "activation-nadia",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [
+    8
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "connexion-nadia",
+   "lot": "1",
+   "stories": [
+    "1.1"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "connexion",
+   "parcours": [
+    8
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "connexion-nadia",
+   "lot": "1",
+   "stories": [
+    "1.1"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [
+    8
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "premiere-administratrice",
+   "lot": "1",
+   "stories": [
+    "1.12",
+    "1.15"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "premiere-administratrice",
+   "lot": "1",
+   "stories": [
+    "1.12",
+    "1.15"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "moi",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucun_titre"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lien-mort",
+   "lot": "1",
+   "stories": [
+    "1.4",
+    "1.12"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    }
+   ],
+   "etats": [
+    "lien_expire"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "oubli",
+   "lot": "1",
+   "stories": [
+    "1.4"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "trop_d_essais | Trop d'essais. | Attendez quelques minutes."
+    }
+   ],
+   "etats": [
+    "lien_envoye"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "nouveau-mot-de-passe",
+   "lot": "1",
+   "stories": [
+    "1.4"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "nouveau-mot-de-passe",
+   "lot": "1",
+   "stories": [
+    "1.4"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "moi",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "choix_du_titre",
+    "titre_en_cours",
+    "echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acces-ferme-connexion",
+   "lot": "1",
+   "stories": [
+    "1.14"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": "connexion_refusee | La connexion n'a pas abouti. | Vérifiez le courriel, le mot de passe et, si vous en avez un, le code."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "trop-d-essais",
+   "lot": "1",
+   "stories": [
+    "1.1"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": "trop_d_essais | Trop d'essais. | Attendez quelques minutes."
+    }
+   ],
+   "etats": [
+    "attente_essais"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "session-finie",
+   "lot": "1",
+   "stories": [
+    "1.1"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "session_finie"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "session-finie",
+   "lot": "1",
+   "stories": [
+    "1.1"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-sofia",
+   "lot": "1",
+   "stories": [
+    "1.1",
+    "1.2"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "moi",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /moi/second-facteur",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /moi/second-facteur",
+     "vu": true,
+     "refus": "second_facteur_requis | Cette session n'a pas passé le second facteur. | Reconnectez-vous avec un code, ou un code de secours."
+    },
+    {
+     "route": "POST /moi/second-facteur",
+     "vu": true,
+     "refus": "code_recent_requis | Remplacer votre second facteur demande de confirmer que c'est bien vous. L'ancien reste actif. | Reconnectez-vous avec un code, ou un code de secours, puis recommencez."
+    },
+    {
+     "route": "POST /moi/second-facteur",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /moi/second-facteur",
+     "vu": true,
+     "refus": "trop_d_essais | Trop d'essais. | Attendez quelques minutes."
+    },
+    {
+     "route": "POST /moi/second-facteur",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "DELETE /session",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "DELETE /session",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "aucun_titre",
+    "secret_montre",
+    "codes_de_secours"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-sofia",
+   "lot": "1",
+   "stories": [
+    "1.1",
+    "1.2"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /moi/second-facteur",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "DELETE /session",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-sofia-ancien",
+   "lot": "1",
+   "stories": [
+    "1.2"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "moi",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /moi/second-facteur",
+     "vu": true,
+     "refus": "code_recent_requis | Remplacer votre second facteur demande de confirmer que c'est bien vous. L'ancien reste actif. | Reconnectez-vous avec un code, ou un code de secours, puis recommencez."
+    },
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /moi/second-facteur",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucun_titre",
+    "code_ancien",
+    "secret_montre"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-sofia-ancien",
+   "lot": "1",
+   "stories": [
+    "1.2"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [],
+   "etats": [
+    "code_ancien"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-nadia",
+   "lot": "1",
+   "stories": [
+    "1.1",
+    "1.8"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [
+    1,
+    7
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": "titre_insuffisant | Aucun de vos titres n'est en cours. | Demandez au syndic de votre ACP ce qu'il en est."
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-nadia",
+   "lot": "1",
+   "stories": [
+    "1.1",
+    "1.8"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "connexion",
+   "parcours": [
+    1,
+    7
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-nadia-facteur",
+   "lot": "1",
+   "stories": [
+    "1.2"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [
+    8
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /moi/second-facteur",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "aucune_echeance",
+    "secret_montre",
+    "codes_de_secours"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-nadia-facteur",
+   "lot": "1",
+   "stories": [
+    "1.2"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "connexion",
+   "parcours": [
+    8
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "DELETE /session",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-bruno",
+   "lot": "1",
+   "stories": [
+    "1.8",
+    "1.11"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "moi",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "choix_du_titre",
+    "titre_en_cours",
+    "echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-paul",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "moi",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "choix_du_titre",
+    "titre_en_cours",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-lin",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "lin",
+   "role": "commissaire",
+   "page": "moi",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-karim",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "karim",
+   "role": "comptable",
+   "page": "moi",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-anne",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "anne",
+   "role": "delegue",
+   "page": "moi",
+   "parcours": [
+    4
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-marc",
+   "lot": "1",
+   "stories": [
+    "1.1"
+   ],
+   "qui": "marc",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [
+    4
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucun_titre"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-ida",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "ida",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [
+    7
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-bruno-facteur",
+   "lot": "1",
+   "stories": [
+    "1.13"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "moi",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /moi/second-facteur",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "choix_du_titre",
+    "titre_en_cours",
+    "echeance",
+    "second_facteur_a_preparer",
+    "secret_montre",
+    "codes_de_secours"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-bruno-echu",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "bruno",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_echu",
+    "titre_en_cours",
+    "echeance",
+    "echeance_en_retard"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-bruno-clos",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "bruno",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [
+    5
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_clos",
+    "titre_en_cours",
+    "echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-claire-venir",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "claire",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [
+    5
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_a_venir",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-claire",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "moi",
+   "parcours": [
+    6
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "moi-claire-trois",
+   "lot": "1",
+   "stories": [
+    "1.11",
+    "1.8"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "moi",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "choix_du_titre",
+    "titre_en_cours",
+    "echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "registre-vide",
+   "lot": "1",
+   "stories": [
+    "1.5"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    1
+   ],
+   "branches": [
+    "1/refus"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "regle_non_respectee | La preuve de transcription manque. | Joignez la pièce."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "second_facteur_requis | Inscrire une ACP demande le second facteur. | Donnez le code de votre application, puis recommencez."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "champ_invalide | Corriger l'inscription d'une ACP demande un motif. | Écrivez ce qui était faux."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "regle_non_respectee | Ce numéro d'entreprise est déjà celui d'une autre ACP. | Vérifiez le numéro."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "envoi_en_cours",
+    "acp_sans_syndic"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "registre-vide",
+   "lot": "1",
+   "stories": [
+    "1.5"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "aucune-acp",
+   "lot": "1",
+   "stories": [
+    "1.5"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres n'est en cours. | Demandez au syndic de votre ACP ce qu'il en est."
+    },
+    {
+     "route": "GET /acps",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "aucune_acp"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "aucune-acp",
+   "lot": "1",
+   "stories": [
+    "1.5"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acp-neuve",
+   "lot": "1",
+   "stories": [
+    "1.5"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "acp_sans_syndic"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "corriger-acp",
+   "lot": "1",
+   "stories": [
+    "1.28"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    1
+   ],
+   "branches": [
+    "1/correction"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "champ_invalide | Corriger l'inscription d'une ACP demande un motif. | Écrivez ce qui était faux."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "second_facteur_requis | Inscrire une ACP demande le second facteur. | Donnez le code de votre application, puis recommencez."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "regle_non_respectee | La preuve de transcription manque. | Joignez la pièce."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "regle_non_respectee | Ce numéro d'entreprise est déjà celui d'une autre ACP. | Vérifiez le numéro."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "champ_designe",
+    "titre_en_cours",
+    "preuves_presentes",
+    "aucun_depannage",
+    "inscription_remplacee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "corriger-acp",
+   "lot": "1",
+   "stories": [
+    "1.28"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "inscrire-bruno",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    1,
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "code_recent_requis | Changer le courriel ou l'adresse d'une fiche demande de confirmer que c'est bien vous. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "etat_change | Cette fiche a changé depuis votre lecture. Rien n'est modifié. | Cherchez de nouveau la personne, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Dites pourquoi vous changez cette fiche. | Ajoutez un motif, sans nommer personne."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Ce geste ne change que le courriel ou l'adresse. Rien n'est modifié. | Retirez le champ indiqué."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Un geste change une seule chose. Rien n'est modifié. | Envoyez le courriel et l'adresse l'un après l'autre."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "regle_non_respectee | Le compte de cette personne est ouvert : elle seule change son courriel et son adresse. Rien n'est modifié. | Demandez-lui de le changer elle-même."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "regle_non_respectee | Une autre fiche porte déjà ce courriel. Rien n'est modifié, aucun lien n'est parti. | Remplacez ou retirez d'abord celui de la fiche fausse, ou inscrivez cette personne sans courriel."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette personne est administratrice : son courriel et son adresse ne se changent pas ici. Rien n'est modifié. | Demandez à la personne qui tient le serveur de le faire."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "fiche_proposee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "inscrire-bruno",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    1,
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "chercher",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice cherche une personne inscrite. | Citez la personne par son nom dans votre acte."
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "personne_introuvable",
+    "fiche_proposee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "chercher",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "chercher-societe",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "fiche_proposee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "inscrire-ida",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    7
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "fiche_proposee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "fiche-omar",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "code_recent_requis | Changer le courriel ou l'adresse d'une fiche demande de confirmer que c'est bien vous. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "etat_change | Cette fiche a changé depuis votre lecture. Rien n'est modifié. | Cherchez de nouveau la personne, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Dites pourquoi vous changez cette fiche. | Ajoutez un motif, sans nommer personne."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Ce geste ne change que le courriel ou l'adresse. Rien n'est modifié. | Retirez le champ indiqué."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Un geste change une seule chose. Rien n'est modifié. | Envoyez le courriel et l'adresse l'un après l'autre."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "regle_non_respectee | Le compte de cette personne est ouvert : elle seule change son courriel et son adresse. Rien n'est modifié. | Demandez-lui de le changer elle-même."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "regle_non_respectee | Une autre fiche porte déjà ce courriel. Rien n'est modifié, aucun lien n'est parti. | Remplacez ou retirez d'abord celui de la fiche fausse, ou inscrivez cette personne sans courriel."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette personne est administratrice : son courriel et son adresse ne se changent pas ici. Rien n'est modifié. | Demandez à la personne qui tient le serveur de le faire."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "sans_courriel",
+    "courriel_a_confirmer"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "fiche-omar",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "fiche-omar-adresse",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "sans_courriel"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "fiche-ouverte",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "compte_ouvert"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "fiche-claire-syndic",
+   "lot": "1",
+   "stories": [
+    "1.26"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "code_recent_requis | Changer le courriel ou l'adresse d'une fiche demande de confirmer que c'est bien vous. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "etat_change | Cette fiche a changé depuis votre lecture. Rien n'est modifié. | Cherchez de nouveau la personne, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Dites pourquoi vous changez cette fiche. | Ajoutez un motif, sans nommer personne."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Ce geste ne change que le courriel ou l'adresse. Rien n'est modifié. | Retirez le champ indiqué."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Un geste change une seule chose. Rien n'est modifié. | Envoyez le courriel et l'adresse l'un après l'autre."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "regle_non_respectee | Le compte de cette personne est ouvert : elle seule change son courriel et son adresse. Rien n'est modifié. | Demandez-lui de le changer elle-même."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "regle_non_respectee | Une autre fiche porte déjà ce courriel. Rien n'est modifié, aucun lien n'est parti. | Remplacez ou retirez d'abord celui de la fiche fausse, ou inscrivez cette personne sans courriel."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette personne est administratrice : son courriel et son adresse ne se changent pas ici. Rien n'est modifié. | Demandez à la personne qui tient le serveur de le faire."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "courriel_a_confirmer",
+    "syndic_tous_prevenus"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "fiche-claire-syndic",
+   "lot": "1",
+   "stories": [
+    "1.26"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "fiche-rosa",
+   "lot": "1",
+   "stories": [
+    "1.27"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "compte_ouvert",
+    "fiche_d_administratrice"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "registre",
+   "lot": "1",
+   "stories": [
+    "1.6"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    6,
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_a_confirmer",
+    "acp_sans_syndic"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "registre-rosa",
+   "lot": "1",
+   "stories": [
+    "1.6",
+    "1.23"
+   ],
+   "qui": "rosa",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_a_confirmer",
+    "acp_sans_syndic"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "prepare-par-sofia",
+   "lot": "1",
+   "stories": [
+    "1.23"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    1
+   ],
+   "branches": [
+    "1/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "titre_insuffisant | Vous avez préparé ce titre : vous ne l'inscrivez pas et ne le confirmez pas. Rien n'est inscrit. | Demandez à une autre administratrice de le faire."
+    },
+    {
+     "route": "PUT /acps/{acp}/preuves-du-syndic",
+     "vu": true,
+     "refus": "titre_insuffisant | Seuls le syndic et l'administratrice ajoutent une preuve du syndic. | Demandez au syndic de le faire."
+    },
+    {
+     "route": "PUT /acps/{acp}/preuves-du-syndic",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "PUT /acps/{acp}/preuves-du-syndic",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "PUT /acps/{acp}/preuves-du-syndic",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "PUT /acps/{acp}/preuves-du-syndic",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "PUT /acps/{acp}/preuves-du-syndic",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "titre_insuffisant | Le syndic ne retire que ses propres délégations. | Demandez à l'administratrice, avec la pièce."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "code_recent_requis | Clore un titre ou retirer une délégation demande de confirmer que c'est bien vous. Rien n'est clos. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "regle_non_respectee | Seul le juge révoque ce syndic. | Joignez un jugement."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice inscrit un titre. | Préparez la délégation ou le PV, elle le confirmera."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "code_recent_requis | Inscrire ou confirmer un titre demande de confirmer que c'est bien vous. Rien n'est inscrit. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "regle_non_respectee | Le mandat dépasse trois ans. | Réduisez sa durée."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /depannages",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice ouvre un dépannage. | Demandez-lui, en disant le motif."
+    },
+    {
+     "route": "POST /depannages",
+     "vu": true,
+     "refus": "code_recent_requis | Ouvrir un dépannage demande de confirmer que c'est bien vous. Rien n'est ouvert. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /depannages",
+     "vu": true,
+     "refus": "etat_change | Un dépannage est déjà ouvert pour cette ACP. | Attendez sa fin, ou fermez-le."
+    },
+    {
+     "route": "POST /depannages",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /depannages",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /depannages",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes",
+    "aucun_depannage",
+    "titre_prepare_par_soi"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "prepare-par-sofia",
+   "lot": "1",
+   "stories": [
+    "1.23"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "PUT /acps/{acp}/preuves-du-syndic",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "POST /depannages",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "inscrit-par-rosa",
+   "lot": "1",
+   "stories": [
+    "1.23",
+    "1.6"
+   ],
+   "qui": "rosa",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    1
+   ],
+   "branches": [
+    "1/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "inscrire-titre",
+   "lot": "1",
+   "stories": [
+    "1.6"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "titres",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice cherche une personne inscrite. | Citez la personne par son nom dans votre acte."
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "inscrire-titre",
+   "lot": "1",
+   "stories": [
+    "1.6"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "preuves-sofia",
+   "lot": "1",
+   "stories": [
+    "1.7"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "titres",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "PUT /acps/{acp}/preuves-du-syndic",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_manquantes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "confirmer-claire",
+   "lot": "1",
+   "stories": [
+    "1.6",
+    "1.24"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "titres",
+   "parcours": [
+    5,
+    6
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "code_recent_requis | Changer le courriel ou l'adresse d'une fiche demande de confirmer que c'est bien vous. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "etat_change | Cette fiche a changé depuis votre lecture. Rien n'est modifié. | Cherchez de nouveau la personne, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Dites pourquoi vous changez cette fiche. | Ajoutez un motif, sans nommer personne."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Ce geste ne change que le courriel ou l'adresse. Rien n'est modifié. | Retirez le champ indiqué."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "champ_invalide | Un geste change une seule chose. Rien n'est modifié. | Envoyez le courriel et l'adresse l'un après l'autre."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "regle_non_respectee | Le compte de cette personne est ouvert : elle seule change son courriel et son adresse. Rien n'est modifié. | Demandez-lui de le changer elle-même."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "regle_non_respectee | Une autre fiche porte déjà ce courriel. Rien n'est modifié, aucun lien n'est parti. | Remplacez ou retirez d'abord celui de la fiche fausse, ou inscrivez cette personne sans courriel."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette personne est administratrice : son courriel et son adresse ne se changent pas ici. Rien n'est modifié. | Demandez à la personne qui tient le serveur de le faire."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "titre_a_confirmer",
+    "personne_introuvable",
+    "titre_en_cours",
+    "preuves_presentes",
+    "fiche_proposee",
+    "titre_a_venir",
+    "preuves_manquantes",
+    "titre_clos"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "confirmer-claire",
+   "lot": "1",
+   "stories": [
+    "1.6",
+    "1.24"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    5,
+    6
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "mandat-trop-long",
+   "lot": "1",
+   "stories": [
+    "1.6"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "titres",
+   "parcours": [
+    5
+   ],
+   "branches": [
+    "5/refus"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "regle_non_respectee | Le mandat dépasse trois ans. | Réduisez sa durée."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice inscrit un titre. | Préparez la délégation ou le PV, elle le confirmera."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "code_recent_requis | Inscrire ou confirmer un titre demande de confirmer que c'est bien vous. Rien n'est inscrit. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "titre_insuffisant | Vous avez préparé ce titre : vous ne l'inscrivez pas et ne le confirmez pas. Rien n'est inscrit. | Demandez à une autre administratrice de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "titre_a_confirmer",
+    "fiche_proposee",
+    "titre_en_cours",
+    "preuves_presentes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "mandat-trop-long",
+   "lot": "1",
+   "stories": [
+    "1.6"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    5
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "corriger-paul",
+   "lot": "1",
+   "stories": [
+    "1.24"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [
+    "5/correction"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes",
+    "aucun_depannage",
+    "titre_clos",
+    "titre_corrige"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "deux-syndics",
+   "lot": "1",
+   "stories": [
+    "1.24"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "titre_clos"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "deleguer",
+   "lot": "1",
+   "stories": [
+    "1.9"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "titres",
+   "parcours": [
+    9
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/delegations",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/delegations",
+     "vu": true,
+     "refus": "titre_insuffisant | Une délégation ne se redélègue pas. | Demandez au syndic de préparer la délégation."
+    },
+    {
+     "route": "POST /acps/{acp}/delegations",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/delegations",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/delegations",
+     "vu": true,
+     "refus": "regle_non_respectee | Aucune décision n'autorise cette délégation. | Limitez-la à l'encodage, ou citez la décision."
+    },
+    {
+     "route": "POST /acps/{acp}/delegations",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/delegations",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes",
+    "titre_a_confirmer",
+    "delegation_en_attente"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "deleguer",
+   "lot": "1",
+   "stories": [
+    "1.9"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    9
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/delegations",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "deleguer-claire",
+   "lot": "1",
+   "stories": [
+    "1.9"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "titres",
+   "parcours": [
+    5
+   ],
+   "branches": [
+    "5/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/delegations",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_manquantes",
+    "titre_a_confirmer",
+    "delegation_en_attente",
+    "preuves_presentes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "confirmer-anne",
+   "lot": "1",
+   "stories": [
+    "1.9",
+    "1.6"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "titres",
+   "parcours": [
+    5,
+    9
+   ],
+   "branches": [
+    "5/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_a_confirmer",
+    "delegation_avec_fiche",
+    "personne_introuvable",
+    "titre_en_cours",
+    "preuves_presentes",
+    "fiche_proposee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "retirer-anne",
+   "lot": "1",
+   "stories": [
+    "1.9"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "code_recent_requis | Clore un titre ou retirer une délégation demande de confirmer que c'est bien vous. Rien n'est clos. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "titre_insuffisant | Le syndic ne retire que ses propres délégations. | Demandez à l'administratrice, avec la pièce."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "regle_non_respectee | Seul le juge révoque ce syndic. | Joignez un jugement."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes",
+    "code_ancien",
+    "titre_clos",
+    "delegation_retiree"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "retirer-anne",
+   "lot": "1",
+   "stories": [
+    "1.9"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [
+    "code_ancien"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "titres-nadia",
+   "lot": "1",
+   "stories": [
+    "1.7"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "titres-paul",
+   "lot": "1",
+   "stories": [
+    "1.7"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "titres-lin",
+   "lot": "1",
+   "stories": [
+    "1.7"
+   ],
+   "qui": "lin",
+   "role": "commissaire",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "titres-karim",
+   "lot": "1",
+   "stories": [
+    "1.7"
+   ],
+   "qui": "karim",
+   "role": "comptable",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "titres-anne",
+   "lot": "1",
+   "stories": [
+    "1.7"
+   ],
+   "qui": "anne",
+   "role": "delegue",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "titres-depannage",
+   "lot": "1",
+   "stories": [
+    "1.10"
+   ],
+   "qui": "sofia",
+   "role": "depannage",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "preuves-claire",
+   "lot": "1",
+   "stories": [
+    "1.7"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "titres",
+   "parcours": [
+    5
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "PUT /acps/{acp}/preuves-du-syndic",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_manquantes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "preuves-claire-fin",
+   "lot": "1",
+   "stories": [
+    "1.7"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "PUT /acps/{acp}/preuves-du-syndic",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_manquantes",
+    "preuves_presentes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acp-claire",
+   "lot": "1",
+   "stories": [
+    "1.7",
+    "1.8"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "accueil",
+   "parcours": [
+    5,
+    6
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "ecart_bce",
+    "aucune_echeance",
+    "annonce_preuve_manquante",
+    "annonce_titre_clos",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ecart",
+   "lot": "1",
+   "stories": [
+    "1.7"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "ecart_bce",
+    "aucune_echeance",
+    "annonce_preuve_manquante",
+    "annonce_titre_clos",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "sans-syndic",
+   "lot": "1",
+   "stories": [
+    "1.7"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "acp_sans_syndic",
+    "ecart_bce",
+    "aucune_echeance",
+    "annonce_titre_a_confirmer",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "mandat-echu",
+   "lot": "1",
+   "stories": [
+    "1.7"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_echu",
+    "aucune_echeance",
+    "annonce_mandat_echu",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "echu-sofia",
+   "lot": "1",
+   "stories": [
+    "1.6"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "titre_echu"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "titre-fini",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "karim",
+   "role": "comptable",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_fini_en_session"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "trop-de-demandes",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "trop_de_demandes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonces-serveur",
+   "lot": "1",
+   "stories": [
+    "1.13",
+    "1.14"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_acces_ferme",
+    "annonce_second_facteur_retire",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "depart-sofia",
+   "lot": "1",
+   "stories": [
+    "1.19"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_acces_ferme",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-courriel",
+   "lot": "1",
+   "stories": [
+    "1.26"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "ecart_bce",
+    "aucune_echeance",
+    "annonce_courriel_modifie",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-inscription",
+   "lot": "1",
+   "stories": [
+    "1.28"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_inscription_corrigee",
+    "aucun_depannage",
+    "inscription_remplacee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "aucune-annonce",
+   "lot": "1",
+   "stories": [
+    "1.8"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "depanner",
+   "lot": "1",
+   "stories": [
+    "1.10"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    12
+   ],
+   "branches": [
+    "12/depannage"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /depannages/{depannage}/fin",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes",
+    "aucun_depannage",
+    "depannage_ouvert",
+    "depannage_fini"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "second-depannage",
+   "lot": "1",
+   "stories": [
+    "1.10"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    12
+   ],
+   "branches": [
+    "12/refus"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /depannages",
+     "vu": true,
+     "refus": "etat_change | Un dépannage est déjà ouvert pour cette ACP. | Attendez sa fin, ou fermez-le."
+    },
+    {
+     "route": "POST /depannages/{depannage}/fin",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice ferme un dépannage. | Attendez la fin prévue, ou demandez-lui de le fermer."
+    },
+    {
+     "route": "POST /depannages/{depannage}/fin",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /depannages/{depannage}/fin",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /depannages/{depannage}/fin",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_presentes",
+    "depannage_ouvert"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "second-depannage",
+   "lot": "1",
+   "stories": [
+    "1.10"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /depannages/{depannage}/fin",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "depannage-annonce",
+   "lot": "1",
+   "stories": [
+    "1.10"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "depannage_ouvert",
+    "aucune_echeance",
+    "annonce_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "depannage-lu",
+   "lot": "1",
+   "stories": [
+    "1.10"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_titre_inscrit",
+    "depannage_fini"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  }
+ ]
+}
