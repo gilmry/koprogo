@@ -196,11 +196,13 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       minutes. Une trace garde le geste et son motif.
     - **Adresse postale** : tant que le compte n'est pas ouvert, Sofia la corrige aussi, à la demande
       d'Omar, par le même geste et aux mêmes conditions. Un geste change une seule chose : le courriel
-      ou l'adresse. L'annonce sur papier part à l'ancienne et à la nouvelle adresse (FR-046).
+      ou l'adresse. Sofia poste elle-même l'annonce, à l'ancienne et à la nouvelle adresse (FR-046).
+      Limite de la 0.1.0 : le produit ne lui montre pas l'ancienne, elle la reprend de ses papiers.
     - Remplacer ou retirer annule aussitôt l'ancien lien et efface l'ancien courriel. Un nouveau lien
       part au nouveau courriel, s'il y en a un.
-    - Chacun de ces gestes est annoncé à Omar, et à lui seul, sur papier (FR-046). La première
-      inscription ne demande ni ce motif, ni cette annonce.
+    - Chacun de ces gestes est annoncé à Omar, et à lui seul, sur papier. Pour une adresse, le syndic et
+      le conseil voient seulement qu'elle a changé, sans la lire (FR-046). La première inscription ne
+      demande ni ce motif, ni cette annonce.
     - **Lien utilisé** : le compte est ouvert. Sofia ne peut plus ajouter, remplacer ni retirer : c'est
       refusé et rien ne change. Seul Omar change son courriel et son adresse (FR-045). Un accès fermé
       rouvre la saisie (FR-050).
@@ -234,8 +236,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     lien ; courriel confirmé sans accord déposé : la convocation suivante part en recommandé ; Omar dépose
     son accord, celle d'après part par courriel ; deux ajouts en même temps sur sa fiche, un seul passe et
     un seul lien part ; deux ajouts l'un après l'autre, le second remplace le premier ; adresse corrigée,
-    l'annonce est à poster aux deux adresses, l'ancienne et la nouvelle ; adresse corrigée pendant qu'un
-    courriel est à confirmer, le lien envoyé reste bon.
+    Sofia voit qu'elle doit poster l'annonce aux deux adresses, l'ancienne et la nouvelle ; adresse
+    corrigée pendant qu'un courriel est à confirmer, le lien envoyé reste bon.
   - `@security` : l'activation ne révèle pas si un courriel est connu ; Bruno, syndic, ne complète pas la
     fiche d'Omar ; ajouter, remplacer ou retirer un courriel avec un code de plus de quinze minutes est
     refusé ; après l'ajout, Bruno et Paul voient qu'il faut poster l'annonce à Omar, sans lire ni son
@@ -1401,7 +1403,7 @@ lots.
 #### FR-045 : Gérer ses données personnelles
 - **En tant que** personne, **je veux** lire, corriger et faire effacer mes données,
   **afin d'**exercer mes droits.
-- **Règles** : A5. **Loi** : RGPD, à relire à la source. **Brief** : capacité 3.
+- **Règles** : A5, S5. **Loi** : RGPD, à relire à la source. **Brief** : capacité 3.
 - **Critères** :
   - Corriger mon adresse ne change aucun acte.
   - Un nouveau courriel sert une fois confirmé par le lien qu'il a reçu, sans mot de passe à
@@ -1413,10 +1415,11 @@ lots.
   - Nadia voit qui a demandé la liste où elle figure, par son nom, et quand.
   - Un effacement est refusé tant qu'un titre est en cours. Ensuite, la fiche est
     effacée et les actes gardent l'identifiant.
-  - **Après une restauration**, et avant toute réouverture du service, les effacements et les accès fermés
+  - **Avant de rouvrir le service** après une restauration, les effacements et les accès fermés
     (FR-050) sont rejoués depuis un journal gardé hors de la machine
     ([ADR 0071](../adr/0071-livraison-a-sluis.md)). Ce journal note aussi les gestes sur les fiches
-    (FR-002). Il garde le geste, les identifiants et le moment, jamais le contenu. (Décidé par
+    (FR-002). Il garde le geste, les identifiants et le moment, jamais le contenu.
+    S'il est absent, illisible, ou s'il y manque un rang, le service ne rouvre pas. (Décidé par
     délégation du PO)
   - **Après une restauration** : la commande liste à l'exploitant les fiches modifiées depuis la
     sauvegarde (identifiants, geste, moment) ; il les transmet à l'administratrice, qui refait les
@@ -1424,14 +1427,16 @@ lots.
 - **Tests** :
   - `@happy` : lecture, correction ; nouveau courriel confirmé ; adresse corrigée par la personne, une
     fois son compte ouvert ; sauvegarde restaurée, journal rejoué, puis service rouvert.
-  - `@negative` : effacement par un copropriétaire en titre ; journal absent ou illisible après une
-    restauration, le rejeu échoue, le dit, et le service ne rouvre pas.
+  - `@negative` : effacement par un copropriétaire en titre ; journal absent, illisible ou
+    avec un rang manquant après une restauration, le rejeu échoue, le dit, et le service ne rouvre pas.
   - `@edge` : nom présent dans un PV, réponse suspendue à l'avis du juriste ; sauvegarde d'avant un
-    effacement et d'avant une fermeture, les deux sont rejoués ; journal rejoué deux fois, même résultat.
+    effacement et d'avant une fermeture, les deux sont rejoués ; journal rejoué deux fois, même résultat ;
+    adresse d'Omar corrigée après la sauvegarde, sa fiche est dans la liste, le service rouvre, puis Sofia
+    refait le geste ; aucune fiche modifiée, la liste est vide et le dit.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
     remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
     restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; le
-    journal ne contient ni nom, ni courriel, ni adresse, ni motif.
+    journal et la liste des fiches ne contiennent ni nom, ni courriel, ni adresse, ni motif.
 
 #### FR-046 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu de ce qui change qui peut
@@ -1454,26 +1459,24 @@ lots.
     courriel.
   - Omar n'a pas de courriel, ou le sien est à confirmer (FR-002) : l'annonce se poste. Dans chaque ACP
     où Omar a un titre, le syndic et le conseil voient qu'il faut la lui poster, chacun pour son ACP,
-    sans son adresse. (Décidé par délégation du PO)
-  - Courriel ajouté, remplacé ou retiré, ou adresse corrigée, sur la fiche d'Omar (FR-002) : cette annonce
-    n'est que pour Omar, et se poste. Elle ne montre ni ce courriel, ni une adresse. Pour une adresse
-    corrigée, elle part à l'ancienne et à la nouvelle. Si personne d'autre qu'Omar, au syndic ou au conseil,
-    n'a de compte ouvert dans l'ACP, ou s'il n'a de titre dans aucune ACP, Sofia voit qu'il faut la
-    poster. Elle ne voit aucune autre annonce de l'ACP. (Décidé par délégation du PO)
+    sans son adresse. Deux lettres font exception, dites plus bas : adresse corrigée et accès fermé.
+    (Décidé par délégation du PO)
+  - Courriel ajouté, remplacé ou retiré sur la fiche d'Omar (FR-002) : cette annonce n'est que pour Omar,
+    et se poste, comme ci-dessus. Elle ne montre pas ce courriel. Si personne d'autre qu'Omar, au syndic
+    ou au conseil, n'a de compte ouvert dans l'ACP, ou s'il n'a de titre dans aucune ACP, Sofia voit qu'il
+    faut la poster. Elle ne voit aucune autre annonce de l'ACP. (Décidé par délégation du PO)
   - Limite de la 0.1.0 : les autres annonces à poster de cette ACP attendent qu'un compte de syndic ou de
     membre du conseil y soit ouvert.
-  - Accès d'Omar fermé (FR-050) : une annonce, pour lui seul, se poste, comme ci-dessus, à l'adresse
-    vérifiée par la commande. Limite de la 0.1.0 : si personne d'autre, au syndic ou au conseil, n'a de
-    compte ouvert dans ses ACP, ou s'il n'a aucun titre, le produit ne la montre à personne. L'exploitant
-    le prévient hors du produit.
   - **Qui poste quand l'adresse change** : l'administratrice poste elle-même l'annonce d'une adresse
     corrigée, aux deux adresses, qu'elle connaît. Le syndic et le conseil voient seulement qu'une
     adresse a changé, sans la lire. L'avis de fermeture d'un accès est posté par l'exploitant, à
     l'adresse vérifiée ; les ACP voient seulement l'annonce. (Décidé par délégation du PO)
+  - Ces deux lettres se postent toujours ainsi, même si un syndic ou un membre du conseil a un compte
+    ouvert, et même si Omar n'a aucun titre. Aucune annonce ne montre une adresse.
 - **Tests** :
   - `@happy` : mandat échu ; budget antérieur inscrit par Bruno, Nadia et Lin sont prévenus ; Paul, du
-    conseil, voit qu'il faut poster l'annonce à Omar ; adresse d'Omar corrigée, le syndic et le conseil
-    voient qu'il faut lui poster l'annonce.
+    conseil, voit qu'il faut poster l'annonce à Omar ; adresse d'Omar corrigée, Sofia voit
+    qu'elle doit lui poster l'annonce, et le syndic et le conseil voient seulement qu'une adresse a changé.
   - `@negative` : courriel en échec, l'annonce reste visible ; adresse d'Omar corrigée, aucun courriel ne
     part.
   - `@edge` : dix annonces le même jour, un seul courriel ; Omar, sans courriel, est à prévenir sur
@@ -1482,15 +1485,17 @@ lots.
     confirmer : ses annonces restent à poster ; une fois le lien utilisé, les suivantes partent par
     courriel ; Omar a un titre dans deux ACP : chaque syndic voit qu'il faut poster, pour son ACP ;
     courriel ajouté pour Omar, sans aucun titre, ou dans une ACP où nul autre, syndic ou conseil, n'a de
-    compte ouvert : Sofia voit qu'il faut poster cette annonce ; adresse corrigée, l'annonce part aux deux
-    adresses ; accès d'Omar fermé, l'avis part à l'adresse vérifiée, pas à l'ancienne.
+    compte ouvert : Sofia voit qu'il faut poster cette annonce ; adresse corrigée alors
+    que Bruno, syndic, a un compte ouvert : Sofia poste quand même l'annonce, aux deux adresses ; accès
+    d'Omar fermé : l'exploitant poste l'avis à l'adresse vérifiée, pas à l'ancienne, et ni le syndic, ni le
+    conseil, ni Sofia ne le voient à poster.
   - `@security` : le courriel ne contient ni montant, ni IBAN, ni donnée d'un autre ; une décision
     antérieure n'entre jamais sans son annonce, même si le courriel échoue ; une annonce ne mène qu'à ce
     que la personne peut lire ; Nadia ne voit pas à qui poster ; le courriel sur le second facteur de
     Bruno ne contient pas son nom ; l'annonce d'un courriel ajouté ne va ni à Nadia, ni à Lin, et ne
     montre pas ce courriel ; dans une ACP où nul autre n'a de compte ouvert, Sofia ne voit que l'annonce
-    née de son geste ; l'annonce d'une adresse corrigée ne montre ni l'ancienne, ni la nouvelle, et ne va
-    à personne d'autre.
+    née de son geste ; l'annonce d'une adresse corrigée ne montre ni l'ancienne, ni la nouvelle ;
+    Bruno et Paul voient qu'une adresse a changé, sans la lire, et Nadia ne voit rien.
 
 ### Module : Serveur
 
@@ -1511,9 +1516,8 @@ lots.
     autre commande en ajoute, avec un motif et une trace. Si la personne a déjà une fiche, la commande la
     vise et n'en crée pas d'autre. Sinon elle en crée une, avec un courriel à confirmer (FR-002). Les
     administratrices en place sont prévenues par courriel.
-  - **Administratrice qui part.** La commande ferme son accès, comme ci-dessous, et avertit si c'est la
-    dernière.
-  - **Administratrice qui part** : la fermeture de son accès met fin à sa qualité d'administratrice.
+  - **Administratrice qui part** : la commande ferme son accès, comme ci-dessous. Si c'est la dernière,
+    elle avertit, et ferme. La fermeture de son accès met fin à sa qualité d'administratrice.
     Pour l'unique, la commande de création relancée la lui rend, sur la même fiche. Ses autres
     titres ne changent pas. (Décidé par délégation du PO)
   - Sofia inscrit ensuite une ACP, et n'y a aucun titre.
@@ -1528,14 +1532,15 @@ lots.
     l'accès d'une personne. Elle retire tout ce qui en dépend : sessions, liens, mot de passe, second
     facteur, codes de secours, courriel, et accord à être convoqué par courriel (FR-021).
     - La commande reçoit l'adresse postale, vérifiée avec l'identité. Elle l'inscrit dans la fiche et
-      efface le téléphone. L'avis sur papier part à cette adresse.
+      efface le téléphone. L'exploitant poste lui-même l'avis sur papier, à cette adresse.
     - Les liens de vente créés sous cet accès sont retirés aussi (FR-043).
     - Elle liste à l'exploitant les délégations et les changements de compte bancaire faits sous cet
       accès, à relire. Elle ne les annule pas.
     - Après une restauration, la fermeture est rejouée (FR-045).
     - La fiche revient sans courriel. Sofia peut ensuite en saisir un autre (FR-002). Pour
       l'unique administratrice, la commande de création se relance, comme ci-dessus.
-    - La personne est prévenue sur papier (FR-046), et ses ACP comme pour un second facteur retiré.
+    - Ses ACP sont prévenues comme pour un second facteur retiré. Elles voient seulement l'annonce, et
+      n'ont rien à poster à la personne (FR-046).
     - Les actes validés restent, et se corrigent par leurs voies ordinaires.
   - KoproGo conseille d'avoir deux administratrices, sans l'imposer. La commande le rappelle quand elle
     crée la première, et quand elle retire le second facteur de l'unique administratrice.
@@ -1549,8 +1554,9 @@ lots.
     une personne.
   - Chaque usage de la commande laisse une trace : quel geste, sur quel identifiant de personne,
     quand, et le motif donné. Ni nom, ni courriel, ni adresse, ni secret, ni lien n'y figurent. La trace
-    s'ajoute, et l'application ne peut ni la modifier, ni la supprimer. Cette trace et celle des gestes
-    sur les fiches (FR-002) se gardent cinq ans. (Durée à confirmer par un juriste)
+    s'ajoute, et l'application ne peut ni la modifier, ni la supprimer. Cette trace, celle des
+    gestes sur les fiches (FR-002) et le journal (FR-045) se gardent cinq ans. (Durée à confirmer par un
+    juriste)
 - **Tests** :
   - `@happy` : serveur neuf, Sofia est créée, active son accès, puis inscrit Les Tilleuls ; second facteur
     de Bruno retiré, Bruno en prépare un autre et convoque ; accès de Bruno fermé, Sofia saisit un
@@ -1573,13 +1579,14 @@ lots.
     la commande conseille une seconde administratrice ; commande relancée avec un autre courriel, l'ancien
     lien est refusé, le nouveau ouvre le compte, et une seule fiche existe ; courriel de Sofia effacé
     après quatre-vingt-dix jours, commande relancée, Sofia active son compte ; accès de Bruno fermé,
-    chacune de ses deux ACP a son annonce et la sienne est à poster ; accès d'Omar, simple copropriétaire,
-    fermé, aucune ACP n'est prévenue et son annonce est à poster ; un PV signé par Bruno avant la
-    fermeture reste tel quel ; une administratrice sur deux part, son accès est fermé sans avertissement ;
-    la dernière part, la commande avertit ; Nadia, copropriétaire, devient administratrice, sa fiche reste
-    la seule ; Bruno avait confié une délégation et changé le compte de l'ACP, la commande les liste, et
-    les deux restent ; Bruno n'en a fait aucun, la liste est vide et le dit ; trace présente à cinq ans,
-    supprimée le lendemain.
+    chacune de ses deux ACP a son annonce et l'exploitant lui poste son avis ; accès d'Omar, simple
+    copropriétaire, fermé, aucune ACP n'est prévenue et l'exploitant lui poste son avis ; un PV signé par
+    Bruno avant la fermeture reste tel quel ; une administratrice sur deux part, son accès est fermé sans
+    avertissement, et, son compte rouvert, elle n'est plus administratrice ; la dernière part, la commande
+    avertit et ferme, puis la création relancée lui rend sa qualité sur la même fiche, ses autres titres
+    inchangés ; Nadia, copropriétaire, devient administratrice, sa fiche reste la seule ; Bruno avait
+    confié une délégation et changé le compte de l'ACP, la commande les liste, et les deux restent ; Bruno
+    n'en a fait aucun, la liste est vide et le dit ; trace présente à cinq ans, supprimée le lendemain.
   - `@security` : aucune route ne crée une administratrice, ni ne retire le second facteur d'une autre
     personne ; un serveur neuf refuse toute connexion ; Sofia ne peut pas agir avec le seul mot de passe ;
     les sessions ouvertes de Bruno sont refusées aussitôt ; la commande n'affiche ni mot de passe, ni
@@ -1722,6 +1729,7 @@ Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. 
 | Reprise | `reprises` | Situation de départ, datée, avec les charges ordinaires connues |
 | Geste du serveur | `gestes_du_serveur` | Hors de toute ACP. Ajout seul, non signé : geste, identifiant de la personne, moment, motif (FR-050) |
 | Geste sur une fiche | `gestes_sur_les_fiches` | Hors de toute ACP. Ajout seul : geste, identifiants, moment, motif (FR-002). Gardé cinq ans, comme `gestes_du_serveur` |
+| Journal des gestes | `journal_des_gestes` | Table technique, hors de toute ACP. Ajout seul : rang, geste, identifiants, moment, jamais le contenu ni le motif (FR-045, FR-050). Copie gardée hors de la machine. Gardé cinq ans. [Architecture, § 9 bis](architecture.md#9-bis-la-commande-du-serveur), [ADR 0071](../adr/0071-livraison-a-sluis.md#second-amendement-du-2026-12-25) |
 | Entrée de preuve | `audit_entrees` | Forme donnée par Kongruenz |
 
 Toute table d'ACP porte `acp_id`, et la base filtre dessus. Aucun acte validé ne se
@@ -1778,7 +1786,8 @@ met à jour ni ne se supprime en SQL.
 - Un accord contraire entre vendeur et acheteur ne change pas les comptes de l'ACP (FR-043, C13).
 - Le cinquième anniversaire de la réception provisoire : le premier exercice où la réserve est due
   est celui qui contient ce jour (FR-030, C2).
-- Les traces de la commande du serveur et des gestes sur les fiches se gardent cinq ans (FR-050).
+- Les traces de la commande du serveur et des gestes sur les fiches, et le journal des gestes, se gardent
+  cinq ans (FR-050).
 - Les délais se comptent en jours calendrier, à l'heure de Bruxelles.
 
 ### À confirmer par un comptable
