@@ -205,6 +205,20 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   depuis moins de quinze minutes, avec le code, ou avec le mot de passe pour qui n'a pas de second
   facteur. Le nouveau courriel sert une fois confirmé, et l'ancien est prévenu. (Décidé par
   délégation du PO)
+  - **Ajouter un courriel à une fiche qui n'en a pas.** La personne le demande, et l'administrateur
+    le saisit, avec un motif obligatoire. C'est un geste sensible : il demande un code de moins de
+    quinze minutes. Il ne change que le courriel, et il en reste une trace.
+  - **Refus.** Si la fiche a déjà un courriel confirmé ou un compte, c'est refusé : la personne corrige
+    elle-même. Si une autre fiche porte ce courriel, c'est refusé aussi, et les fiches ne se
+    fusionnent pas.
+  - **À confirmer.** Un lien d'activation part à ce courriel. Tant que ce lien n'a pas servi, le
+    courriel est « à confirmer » : pour toutes les autres règles, la fiche reste sans courriel, et tout
+    part sur papier (G2).
+  - **Remplacer avant l'usage du lien.** L'administrateur peut saisir un autre courriel, aux mêmes
+    conditions. L'ancien lien est annulé aussitôt, et l'ancien courriel à confirmer s'efface.
+  - **Après l'usage du lien**, le compte est ouvert : seule la personne change son courriel.
+  - Chaque ajout est annoncé à la personne sur papier (S4). (Ces six points : décidé par délégation
+    du PO)
 
 - **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
   authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
@@ -264,7 +278,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
 - **G1.** Convocation quinze jours avant au moins, sauf urgence. (Loi, 3.87 § 3)
 - **G2.** Par recommandé, sauf accord individuel, explicite et écrit. (Loi, 3.87 § 3)
   Le copropriétaire dépose lui-même son accord. Sans courriel, il est inscrit sans compte
-  et reçoit tout sur papier. (PO)
+  et reçoit tout sur papier. (PO) Un courriel ajouté ensuite à sa fiche ne compte qu'une fois son
+  lien utilisé (A5). Il ne vaut pas accord : tant que la personne n'a pas déposé le sien, sa
+  convocation part par recommandé. (Décidé par délégation du PO)
 - **G3.** Un cinquième des quotités peut exiger une assemblée. La requête va au syndic par
   recommandé. Il convoque sous trente jours, sinon un cosignataire convoque. (Loi, 3.87
   § 2) Un copropriétaire signataire dépose lui-même la requête signée. S'il convoque
@@ -661,7 +677,10 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   le fait. (Décidé par délégation du PO)
 - **S4.** Chaque inscription cite sa pièce et est annoncée aux copropriétaires.
   (Proposé) L'annonce faite à une personne sans courriel se poste : le syndic et le conseil
-  voient à qui, sans son adresse. (Décidé par délégation du PO)
+  voient à qui, sans son adresse. (Décidé par délégation du PO) Un courriel ajouté à une fiche (A5)
+  cite un motif à la place d'une pièce, et n'est annoncé qu'à la personne, sur papier. L'annonce ne
+  montre pas ce courriel. Si la personne n'a de titre dans aucune ACP, c'est l'administrateur qui voit
+  qu'il faut la poster. (Décidé par délégation du PO)
 - **S5.** Celui qui administre le serveur peut techniquement lire la base. On le
   dit aux ACP. (Proposé) Quand une personne a perdu son second facteur et ses codes de secours,
   lui seul le retire, par une commande lancée sur le serveur, avec un motif obligatoire.
