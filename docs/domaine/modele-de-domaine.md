@@ -188,7 +188,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
 **Brouillon → Validé → éventuellement Annulé, ou Remplacé par un autre acte**
 
 - **A1.** Un acte validé ne se modifie jamais. Cela vaut pour l'acte de base, les
-  votes, les PV, les mandats et les comptes. (PO)
+  votes, les PV, les mandats et les comptes. (PO) Une pièce déposée à tort peut perdre son contenu, par la
+  commande du serveur seule (S5). Restent son empreinte, sa date et la trace du geste. L'acte qu'elle
+  prouvait reste et cite une pièce retirée. Une nouvelle pièce peut être déposée. (Décidé par délégation
+  du PO, à confirmer par un juriste)
 - **A2.** On corrige par un second acte qui annule ou remplace. Les deux restent
   visibles. (PO) Un brouillon s'annule aussi, par la personne qui l'a encodé ou par le
   syndic. (Décidé par délégation du PO) Une charge payée se corrige par une note de crédit (C19).
@@ -228,6 +231,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     personne, sinon il est inscrit sans courriel.
   - **Limite de la 0.1.0.** Un courriel ne sert qu'à une personne. Si deux époux le partagent, l'un des
     deux reste sur papier. (Ces huit points : décidé par délégation du PO)
+  - **Un nom mal écrit** se corrige sur la fiche, par la commande du serveur seule (S5). Les actes validés
+    et les PV gardent le nom d'alors. Changer de personne n'est pas corriger un nom : c'est un constat
+    (C8) ou un autre titre. (Décidé par délégation du PO)
 
 - **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
   authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
@@ -248,14 +254,15 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
 
 Toute saisie validée du démarrage a un chemin de correction ou une limite écrite. À défaut d'une règle
 propre, elle se corrige par une nouvelle inscription de même nature, qui cite celle qu'elle remplace, sa
-pièce et un motif (A2). Un exercice clos n'en change jamais. (Proposé, pas encore accepté)
+pièce et un motif (A2). Un exercice clos n'en change jamais. (Décidé par délégation du PO)
 
 | Saisie | Chemin | Jusqu'à quand | Règle |
 |---|---|---|---|
 | Nom, situation, numéro ou dates de l'ACP | nouvelle inscription, annoncée à tous | toujours ; les documents déjà sortis restent | A2 |
 | ACP inscrite en trop | aucun : elle reste, vide et sans syndic | limite de la 0.1.0 | A1 |
 | Courriel ou adresse d'une personne | l'administrateur, puis la personne | avant, puis après l'ouverture du compte | A5 |
-| Nom ou nature d'une personne | une autre fiche, puis son titre ou son lot corrigé | limite de la 0.1.0 : une fiche ne change jamais de nom | A5, C8 |
+| Nom d'une personne, mal écrit | la commande du serveur corrige l'orthographe sur la fiche | toujours ; les actes validés et les PV gardent le nom d'alors | A5, S5 |
+| Mauvaise personne, ou nature fausse | une autre fiche, puis son titre ou son lot corrigé | comme ce titre ou ce lot | A5, C8 |
 | Lot, nature, quotités, total | le brouillon se corrige ; validé, un autre acte de base, même pièce | toujours, depuis le plus ancien exercice ouvert | B2 |
 | Premiers titulaires, droits, parts | constat de correction | première clôture ou premier transfert du lot, puis transfert rectificatif | C8 |
 | Titulaires oubliés sur un lot | l'administrateur les inscrit ; aucun appel ne part avant | toujours | C8 |
@@ -268,9 +275,9 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Proposé, pas enc
 | Reprise : date, soldes, fonds, dettes | nouvelle reprise | première clôture ou premier transfert confirmé ; ensuite, limite de la 0.1.0 | C8 |
 | Budget antérieur | nouveau budget, même PV | avant son premier appel ; ensuite, la clôture corrige l'écart | A8, C19 |
 | Contrat | nouveau contrat ; l'ancien ne fonde plus de charge | toujours ; les charges validées restent | A8, C11 |
-| Pièce déposée à tort | la bonne à côté ; la première reste | limite de la 0.1.0 | A1 |
+| Pièce déposée à tort | la commande du serveur en efface le contenu ; la bonne se dépose à côté | toujours ; l'acte reste et cite une pièce retirée | A1, S5 |
 
-(Ce tableau : proposé, pas encore accepté, sauf ce que les règles citées disent déjà décidé)
+(Ce tableau : décidé par délégation du PO)
 
 ## 6. L'acte de base et les lots
 
@@ -283,21 +290,21 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Proposé, pas enc
   - **Lots nés d'une division** : leurs premiers titulaires sont ceux du lot divisé, avec les mêmes
     droits. Tout changement est un transfert. (Décidé par délégation du PO) Le mandataire reste le même.
     Corriger les premiers titulaires du lot divisé (C8) corrige aussi ceux des lots nés de lui. C'est refusé
-    si l'un d'eux a déjà changé de mains. (Proposé, pas encore accepté)
+    si l'un d'eux a déjà changé de mains. (Décidé par délégation du PO)
   - **Leurs comptes** : le solde, les appels et les paiements d'avant restent à l'ancien lot, au nom de son
     titulaire. Les charges ordinaires se partagent au jour de l'effet, entre l'ancien lot et les nouveaux,
-    selon leurs quotités. (Proposé, pas encore accepté)
+    selon leurs quotités. (Décidé par délégation du PO)
   - **Attente et réunion** : un lot ne se divise pas tant qu'un constat l'attend. Apprise après la division,
     une vente se constate sur chaque lot né de lui, au plus tôt au jour de la division : limite de la
     0.1.0. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits : sinon, un
     transfert d'abord. Un lot qui ne vient d'aucun autre reçoit ses premiers titulaires de
-    l'administrateur. (Proposé, pas encore accepté)
+    l'administrateur. (Décidé par délégation du PO)
   - **Erreur de saisie** : si l'acte inscrit ne dit pas ce que dit sa pièce, l'administrateur en inscrit un
     autre, avec la même pièce et un motif, sans décision ni nouvel acte authentique. Tous les
     copropriétaires en sont prévenus. Il vaut depuis le premier jour du plus ancien exercice ouvert. Les
     appels envoyés, les transferts confirmés et les votes restent : la clôture corrige la part ordinaire
     hors réserve, pas la part de réserve. Un lot saisi en trop ne se retire plus dès qu'un montant est
-    inscrit à son nom. (Proposé, pas encore accepté)
+    inscrit à son nom. (Décidé par délégation du PO)
 - **B3.** Un lot en indivision ou démembré (usufruit, emphytéose, superficie, usage,
   habitation) désigne un seul mandataire. Sinon sa participation est suspendue.
   (Loi, 3.87 § 1er) L'administrateur l'inscrit, sur l'écrit des titulaires. (PO) S'il change
@@ -422,8 +429,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   sert sept jours après son inscription, jamais plus tôt, même avec une date d'effet passée.
   D'ici là, l'ancien reste en usage. (Décidé par délégation du PO) Un premier compte mal saisi ne fait
   pas exception, pour que ce délai ne se contourne pas. Limite de la 0.1.0 : l'écran conseille de ne rien
-  appeler pendant ces sept jours. Un appel déjà parti se renvoie ensuite (C3). (Proposé, pas encore
-  accepté)
+  appeler pendant ces sept jours. Un appel déjà parti se renvoie ensuite (C3). (Décidé par délégation
+  du PO)
 - **C2.** La réserve est due au plus tard cinq ans après la réception provisoire. Chaque année,
   elle reçoit au moins 5 % des charges ordinaires de l'exercice précédent. L'assemblée peut y
   renoncer aux quatre cinquièmes. (Loi, 3.86 § 3)
@@ -489,12 +496,12 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     plus dès qu'un exercice est clos ou qu'un transfert est confirmé. Corriger les premiers titulaires
     n'est pas un transfert : cela ne la fige pas. (Décidé par délégation du PO, à confirmer par un
     comptable) Sa date n'est jamais après celle d'un appel, d'une charge ou d'un paiement déjà inscrit :
-    ils compteraient deux fois. (Proposé, pas encore accepté)
+    ils compteraient deux fois. (Décidé par délégation du PO)
   - **La reprise d'abord.** Un transfert se constate sans elle, mais ne se confirme qu'une fois la reprise
     inscrite, même à zéro. Le refus le dit. Une ACP neuve inscrit une reprise à zéro : une vente n'y rend
     et n'y appelle alors aucun roulement. (Décidé par délégation du PO) Un exercice ne se clôt pas non
     plus sans elle : elle ne pourrait plus s'inscrire ensuite, et plus aucun transfert ne se
-    confirmerait. (Proposé, pas encore accepté)
+    confirmerait. (Décidé par délégation du PO)
   - **Deux jours.** Le roulement et le changement de solde se jouent au jour de l'acte. Les charges
     ordinaires se partagent au jour de la jouissance (C13). Le décompte montre les deux dates.
     (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste)
@@ -514,26 +521,26 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       sont prévenues. (Décidé par délégation du PO, à confirmer par un comptable)
     - **Qui a payé ?** Avant de rembourser cet avoir, le syndic regarde de quel compte l'argent est venu.
       Un paiement inscrit au mauvais nom se corrige selon C16. Sinon la bonne personne paierait deux
-      fois. (Proposé, pas encore accepté)
+      fois. (Décidé par délégation du PO)
     - **Plusieurs titulaires.** Si la personne à qui les appels s'adressent (C5) reste titulaire, aucun
       montant ne bouge et elle le reste. Sinon, tout passe à celle qui la remplace selon C5. Un mandataire
-      retiré des titulaires perd aussi ce rôle. (Proposé, pas encore accepté)
+      retiré des titulaires perd aussi ce rôle. (Décidé par délégation du PO)
     - **Jusqu'à quand.** Elle est refusée dès qu'un exercice est clos ou qu'un transfert de ce lot est
       confirmé. Avant, elle peut se refaire. (Décidé par délégation du PO, à confirmer par un comptable)
-      Pour un lot inscrit plus tard, seul compte un exercice clos depuis son inscription. (Proposé, pas
-      encore accepté)
+      Pour un lot inscrit plus tard, seul compte un exercice clos depuis son inscription. (Décidé par
+      délégation du PO)
     - **Ensuite, limite de la 0.1.0.** Un transfert rectificatif, comme pour un mauvais acheteur, inscrit
       la bonne personne au jour de son acte ou, si cet acte n'est pas après la reprise, au jour du
-      constat. Le roulement change alors de main. (Proposé, pas encore accepté) L'argent d'avant se règle
+      constat. Le roulement change alors de main. (Décidé par délégation du PO) L'argent d'avant se règle
       entre les personnes. (Décidé par délégation du PO, à confirmer par un comptable)
     - **Pendant l'attente.** Une correction à confirmer retient la clôture (C20) et tout transfert du même
-      lot. (Proposé, pas encore accepté)
+      lot. (Décidé par délégation du PO)
     - **Ce que lit la personne remplacée.** Sans autre titre, elle ne lit plus que ses paiements et son
-      avoir. (Proposé, pas encore accepté)
+      avoir. (Décidé par délégation du PO)
   - **Depuis quand.** Les premiers titulaires portent tout depuis la reprise, et les charges datées
     d'avant elle, quelle que soit la date d'effet saisie. Pour un lot créé ensuite, c'est depuis l'effet
-    de l'acte qui le crée (B2). Aucun appel ne part tant qu'un lot n'a pas de titulaire. (Proposé, pas
-    encore accepté)
+    de l'acte qui le crée (B2). Aucun appel ne part tant qu'un lot n'a pas de titulaire. (Décidé par
+    délégation du PO)
   - **Limite de la 0.1.0, sans syndic en fonction.** Personne ne constate une vente. Elle se constate dès
     qu'un syndic, même provisoire, est désigné, et vaut au jour de l'acte. (Décidé par délégation du PO,
     à confirmer par un juriste)
@@ -564,7 +571,7 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Dans l'ordre des actes.** Un transfert daté d'avant le début de la détention en cours est refusé.
     (Décidé par délégation du PO) Un acte plus ancien, oublié, ne s'inscrit donc plus : limite de la
     0.1.0, réglée entre les personnes. Pour les premiers titulaires, c'est la date de la reprise
-    qui compte ou, pour un lot créé ensuite, l'effet de l'acte qui le crée. (Proposé, pas encore accepté)
+    qui compte ou, pour un lot créé ensuite, l'effet de l'acte qui le crée. (Décidé par délégation du PO)
   - **Assemblée inscrite après le constat.** Si elle s'est tenue entre le compromis et l'acte (C13), le
     constat ne dit rien de la procuration pour elle. La confirmation est refusée et nomme l'assemblée par
     son jour. Le syndic remplace le constat. Toute autre assemblée ne bloque pas. (Décidé par délégation
@@ -676,7 +683,7 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   à confirmer par un comptable) Le payeur est donc toujours nommé : une personne extérieure à
   l'ACP par son nom, un copropriétaire par son identifiant (A5). Un paiement inscrit au mauvais nom ou
   au mauvais lot se contre-passe, puis s'inscrit de nouveau au bon : les deux lignes restent visibles
-  (A2). (Proposé, pas encore accepté)
+  (A2). (Décidé par délégation du PO)
 - **C17.** Une ACP change de régime comptable au début d'un exercice, jamais au milieu.
   (Proposé)
 - **C18.** Tout copropriétaire peut lire les contrats de l'ACP. (PO ; Loi, 3.89 § 5, 9°)
@@ -697,8 +704,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     avait porté cette charge. (Décidé par délégation du PO, à confirmer par un comptable) Si cette charge
     est dans un exercice clos, la note reprend donc ses parts telles que la clôture les a faites, même
     quand une vente a été apprise après (C8). Une note sur une charge de la réserve remonte la réserve et
-    ne va à personne. Les notes d'une charge ne dépassent jamais son montant. (Proposé, pas encore
-    accepté)
+    ne va à personne. Les notes d'une charge ne dépassent jamais son montant. (Décidé par délégation
+    du PO)
   - **Le solde d'un lot** est son solde de départ, plus ce qu'il a payé, moins ce qu'on lui a
     appelé. Il se tient par lot et par titulaire. (Décidé par délégation du PO, à confirmer par un
     comptable) Quand un lot a changé de mains, chacun de ses paiements et remboursements dit
@@ -750,8 +757,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     retient aussi : un manque de travaux se demande au titulaire de ce jour-là (C19). (Décidé par
     délégation du PO, à confirmer par un comptable)
   - Une correction des premiers titulaires qui attend sa confirmation la retient aussi : la clôture la
-    rendrait impossible (C8). Sans reprise inscrite, on ne clôt pas non plus (C8). (Proposé, pas encore
-    accepté)
+    rendrait impossible (C8). Sans reprise inscrite, on ne clôt pas non plus (C8). (Décidé par délégation
+    du PO)
 
 ### Exemples chiffrés
 
@@ -917,6 +924,11 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     La commande liste à l'exploitant les délégations et les changements de compte bancaire faits sous
     cet accès, à relire ; elle ne les annule pas. Les actes validés restent et se corrigent par leurs
     voies ordinaires.
+  - **Effacer une pièce déposée à tort**, après une demande vérifiée hors du produit, avec motif et trace :
+    la commande en efface le contenu (A1). Les ACP concernées sont prévenues, sans le motif. (Décidé par
+    délégation du PO, à confirmer par un juriste)
+  - **Corriger l'orthographe d'un nom**, après la même vérification d'identité, avec motif et trace : seul
+    le nom de la fiche change (A5). La personne et ses ACP sont prévenues. (Décidé par délégation du PO)
   - **Garde des traces** : celles de la commande et des gestes sur les fiches se gardent cinq ans, à
     confirmer par un juriste. (Ces points : décidé par délégation du PO)
   - **Avant de rouvrir après une restauration**, les effacements et les accès fermés depuis la sauvegarde
@@ -925,8 +937,9 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   - **Après une restauration** : la commande liste à l'exploitant les fiches modifiées depuis la
     sauvegarde (identifiants, geste, moment) ; il les transmet à l'administrateur, qui refait les gestes
     utiles. Ces gestes sur les fiches peuvent se refaire après la réouverture. La même liste porte les
-    gestes de la commande qui ne se rejouent pas, comme un second facteur retiré ou un administrateur
-    ajouté : l'exploitant les refait avant la réouverture. (Décidé par délégation du PO)
+    gestes de la commande qui ne se rejouent pas : un second facteur retiré, un administrateur ajouté, une
+    pièce effacée, un nom corrigé. L'exploitant les refait avant la réouverture. (Décidé par délégation du
+    PO)
 - **S6.** Il agit sans titre, puisqu'il n'en a pas. Cela ne vaut que pour ce qu'il
   inscrit, ou pendant un dépannage. Sans titre, toute autre personne est refusée. (PO)
 
@@ -1060,6 +1073,8 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
     (C8)
 40. Une erreur de recopie de l'acte de base peut-elle se corriger sur la même pièce, sans décision de
     l'assemblée ? (B2)
+41. Le contenu d'une pièce déposée à tort peut-il s'effacer, quand un acte validé la cite ? Suffit-il d'en
+    garder l'empreinte, la date et la trace ? (A1, S5)
 
 ## 14. Pour le comptable
 
