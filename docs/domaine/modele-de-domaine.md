@@ -622,8 +622,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   plus. (Décidé par délégation du PO)
   - **Élément à compléter.** Chaque information est donnée par un montant, une pièce ou une explication. Le
     syndic complète ce qui manque dans le dossier de la vente, que la demande vienne du notaire, d'un
-    intermédiaire ou du copropriétaire. Il n'a pas à créer un lien de notaire pour cela. (Décidé par
-    délégation du PO)
+    intermédiaire ou du copropriétaire. Il n'a pas à créer un lien de notaire pour cela. Remis sans lien, à un
+    intermédiaire ou au copropriétaire, le dossier est donné au jour que le syndic dit, une fois que rien n'y
+    manque. Au notaire, il se donne par le lien. (Décidé par délégation du PO)
   - **Retard.** L'échéance s'affiche au syndic. Le retard se lit aussi chez qui lit déjà les dates de ce
     dossier, et chez personne d'autre. (Décidé par délégation du PO)
 - **C8.** À la vente, la part du lot dans le roulement est remboursée au vendeur et appelée

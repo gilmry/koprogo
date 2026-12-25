@@ -1700,8 +1700,9 @@ lots.
 - **Critères** :
   - Avant la vente : les six informations, sous quinze jours. Chacune est donnée par un montant, une pièce
     ou une explication. Bruno complète ce qui manque dans le dossier de la vente, sans créer de lien de
-    notaire. Le retard se lit chez Bruno et chez qui lit déjà les dates de ce dossier, et chez personne
-    d'autre. (Décidé par délégation du PO)
+    notaire. Remis sans lien, à un intermédiaire ou au copropriétaire, le dossier est donné au jour que Bruno
+    dit, si rien n'y manque. Le retard se lit chez Bruno et chez qui lit déjà les dates de ce dossier, et
+    chez personne d'autre. (Décidé par délégation du PO)
   - À l'acte : les quatre relevés, sous trente jours, par lien signé, qui vit trente jours au plus. Le
     notaire reçoit aussi la liste des participants s'il la demande. Un lien expiré, retiré ou inconnu donne
     le même texte, écrit pour le notaire : « Ce lien ne s'ouvre pas, ou plus. Demandez un nouveau lien au
@@ -2013,7 +2014,8 @@ lots.
     premiers titulaires de A2 corrigés avant la reprise, puis la reprise s'inscrit (cas a) ; corrigés après
     elle (cas b) ; constat de Bruno, confirmé par Sofia pendant les quinze jours de Claire ; information
     manquante complétée par une explication, à la demande de Nadia, sans lien de notaire.
-  - `@negative` : transfert sans date d'acte, ou sans l'acte ; vente sans date de compromis, ou compromis
+  - `@negative` : informations dites données alors qu'il en manque une, refusé, et elle est nommée ;
+    transfert sans date d'acte, ou sans l'acte ; vente sans date de compromis, ou compromis
     daté d'après l'acte ; décès avec un compromis ; donation sans compromis, avec une assemblée « entre les
     deux » ; assemblée du 20 mai oubliée, le refus la nomme ; assemblée d'une autre ACP ; paiement après
     l'acte au nom d'une personne qui n'a jamais été inscrite sur ce lot ; confirmation d'un constat

@@ -1959,8 +1959,8 @@ class Conception(unittest.TestCase):
 
     def annonce(self, nature):
         contenu = self.api["paths"]["/api/v1/acps/{acp}/annonces"]["get"]["responses"]["200"]
-        elements = contenu["content"]["application/json"]["example"]["elements"]
-        return next(x for x in elements if x["nature"] == nature)
+        exemples = contenu["content"]["application/json"]["examples"].values()
+        return next(x for e in exemples for x in e["value"]["elements"] if x["nature"] == nature)
 
     def test_annonce_du_courriel(self):
         for change, attendu in (
@@ -2095,6 +2095,7 @@ class Conception(unittest.TestCase):
             ("ResultatVote", "exclus"),
             ("Point", "votants"),
             ("Convocation", "a_recommander"),
+            ("Annonce", "a_poster"),
         ):
             with self.subTest(champ):
                 self.setUp()
@@ -2156,6 +2157,39 @@ class Conception(unittest.TestCase):
             (lambda: lu("annule_par").pop("annule_par"), "les deux lignes ne se citent pas"),
             (lambda: lu("annule").update(centimes=-1), "le montant n'est pas l'inverse"),
             (lambda: lu("annule").pop("motif"), "paiement annulé : sans motif"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
+    def test_dossiers_mal_montres(self):
+        lu, omar = self.lu, {"personne": "0193f0a1-7c00-7000-8000-000000000033", "nom": "Omar Exemple"}
+        remise = lambda x: x.get("etat") == "remise"  # noqa: E731
+        types = lambda: self.api["components"]["schemas"]  # noqa: E731
+        for change, attendu in (
+            (lambda: types()["TypeActe"]["enum"].remove("piece"), "une liste fixe, avec « piece »"),
+            (
+                lambda: types()["PremiereRupture"]["properties"].update(type={"type": "string"}),
+                "« type » vient de la liste fixe",
+            ),
+            (lambda: lu("premiere_rupture").pop("premiere_rupture"), "si, et seulement si, elle existe"),
+            (lambda: self.annonce("appel").update(a_poster=[omar]), "« a_poster » est absent"),
+            (lambda: self.annonce("appel").update(en_tete=False), "sans être en tête"),
+            (lambda: self.annonce("compte_de_l_acp").update(en_tete=True), "viennent d'abord"),
+            (
+                lambda: self.annonce("remboursement_autre_compte").update(texte="96,00 € vous sont rendus."),
+                "ni montant, ni IBAN",
+            ),
+            (lambda: lu("sortant").update(manquants=["litiges"]), "nomme les éléments vides"),
+            (lambda: lu("remise_le").pop("remise_le"), "va avec l'état « remise »"),
+            (lambda: lu("remise_le").update(remise_le="2027-05-04T10:00:00+02:00"), "le retard se lit encore"),
+            (
+                lambda: lu("manquants", remise)["elements"][8].pop("explication"),
+                "remise avec un élément vide",
+            ),
+            (lambda: lu("elements", lambda x: x.get("etat") == "releves_donnes")["elements"].pop(), "9 éléments"),
+            (lambda: lu("donnees_le", lambda x: x.get("etat") == "releves_donnes").pop("donnees_le"), "sans le jour"),
         ):
             with self.subTest(attendu):
                 self.setUp()

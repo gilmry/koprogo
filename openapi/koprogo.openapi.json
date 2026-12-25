@@ -4802,7 +4802,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente ou une correction",
-        "description": "Sans « vente » : inscrit les premiers titulaires d'un lot. Refusé si le lot en a déjà : tout changement passe par un constat du syndic (C8). Les premiers titulaires portent tout depuis la reprise, quelle que soit « effet ». Les lots nés d'une division ont déjà les leurs : ceux du lot divisé (B2, C8). Un lot ajouté à l'acte de base après le premier titre de syndic, neuf ou né d'une correction, n'est pas inscrit ici : ses titulaires viennent de son lot d'origine ou d'un constat de correction (B2). Un lot qui n'a jamais eu de titulaire, et qui était déjà dans l'acte de base avant ce titre, reçoit encore les siens ici, et tous les copropriétaires en sont prévenus. Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). La personne qui a inscrit un constat de ce dossier, même remplacé ou sans suite, ne confirme pas, quels que soient ses titres ce jour-là : une autre administratrice le fait (C8). Les personnes inscrites sont celles du constat, ni plus, ni moins. Pour un nom sans fiche citée, la fiche porte ce nom ; majuscules, accents, espaces, traits d'union et apostrophes ne comptent pas (C8). La fiche porte le courriel du constat, ou aucun, sans compter les majuscules. Si le constat n'en donne pas, une fiche inscrite depuis ce constat n'en porte pas. Sinon, le refus est « autre_personne » (C8). Toutes les dates sont revérifiées : si la reprise a été corrigée et tombe désormais le jour de l'acte ou après, le refus est le même qu'au constat (C8). Une assemblée tenue entre le compromis et l'acte, et inscrite depuis le constat, fait aussi refuser : le refus dit son jour, et le syndic remplace le constat (C8, C13). Sans reprise inscrite, aucun transfert ne se confirme : le refus dit de l'inscrire, même à zéro (C8). « vente » cite aussi un dossier de correction des premiers titulaires. « effet » est alors le jour de leur première inscription, et la confirmation est possible avant la reprise. Le solde de départ, les appels et les charges passent à la bonne personne. Rien n'est rendu ni appelé au titre du roulement, et ce qu'une personne a payé ou reçu reste à son nom (C8). Les deux personnes sont prévenues. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Seuls passent les appels d'un exercice encore ouvert. Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte, sauf dans un exercice clos, qui ne change jamais : le partage commence alors au premier jour du plus ancien exercice ouvert, ou à la jouissance si elle vient après, et le roulement change de main dans cet exercice (C8). L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite, si elle porte le nom du constat (A5, C8). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
+        "description": "Sans « vente » : inscrit les premiers titulaires d'un lot. Refusé si le lot en a déjà : tout changement passe par un constat du syndic (C8). Les premiers titulaires portent tout depuis la reprise, quelle que soit « effet ». Les lots nés d'une division ont déjà les leurs : ceux du lot divisé (B2, C8). Un lot ajouté à l'acte de base après le premier titre de syndic, neuf ou né d'une correction, n'est pas inscrit ici : ses titulaires viennent de son lot d'origine ou d'un constat de correction (B2). Un lot qui n'a jamais eu de titulaire, et qui était déjà dans l'acte de base avant ce titre, reçoit encore les siens ici, et tous les copropriétaires en sont prévenus. Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). La personne qui a inscrit un constat de ce dossier, même remplacé ou sans suite, ne confirme pas, quels que soient ses titres ce jour-là : une autre administratrice le fait (C8). Les personnes inscrites sont celles du constat, ni plus, ni moins. Pour un nom sans fiche citée, la fiche porte ce nom ; majuscules, accents, espaces, traits d'union et apostrophes ne comptent pas (C8). La fiche porte le courriel du constat, ou aucun, sans compter les majuscules. Si le constat n'en donne pas, une fiche inscrite depuis ce constat n'en porte pas. Sinon, le refus est « autre_personne » (C8). Toutes les dates sont revérifiées : si la reprise a été corrigée et tombe désormais le jour de l'acte ou après, le refus est le même qu'au constat (C8). Une assemblée tenue entre le compromis et l'acte, et inscrite depuis le constat, fait aussi refuser : le refus dit son jour, et le syndic remplace le constat (C8, C13). Sans reprise inscrite, aucun transfert ne se confirme : le refus dit de l'inscrire, même à zéro (C8). « vente » cite aussi un dossier de correction des premiers titulaires. Le jour est celui de leur première inscription, que la liste des lots donne à l'administratrice, et la confirmation est possible avant la reprise. Le solde de départ, les appels et les charges passent à la bonne personne. Rien n'est rendu ni appelé au titre du roulement, et ce qu'une personne a payé ou reçu reste à son nom (C8). Les deux personnes sont prévenues. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Seuls passent les appels d'un exercice encore ouvert. Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte, sauf dans un exercice clos, qui ne change jamais : le partage commence alors au premier jour du plus ancien exercice ouvert, ou à la jouissance si elle vient après, et le roulement change de main dans cet exercice (C8). L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite, si elle porte le nom du constat (A5, C8). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -5136,7 +5136,6 @@
                 "correction": {
                   "summary": "Autre cas : confirmer que A2 est à Nadia depuis le début",
                   "value": {
-                    "effet": "2027-01-01",
                     "piece": "0193f0a1-7c00-7000-8000-000000000056",
                     "titulaires": [
                       {
@@ -15752,7 +15751,12 @@
                   "octets": 120400,
                   "empreinte": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
                   "visibilite": "commune",
-                  "deposee_le": "2027-03-12T19:05:00+01:00"
+                  "deposee_le": "2027-03-12T19:05:00+01:00",
+                  "deposee_par": {
+                    "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                    "nom": "Bruno Exemple",
+                    "titre": "syndic"
+                  }
                 }
               }
             }
@@ -15919,19 +15923,67 @@
                 "schema": {
                   "$ref": "#/components/schemas/PagePiece"
                 },
-                "example": {
-                  "elements": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000020",
-                      "nature": "devis",
-                      "nom": "devis-toiture.pdf",
-                      "octets": 120400,
-                      "empreinte": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
-                      "visibilite": "commune",
-                      "deposee_le": "2027-03-12T19:05:00+01:00"
+                "examples": {
+                  "toutes": {
+                    "summary": "La première page, sans filtre",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000020",
+                          "nature": "devis",
+                          "nom": "devis-toiture.pdf",
+                          "octets": 120400,
+                          "empreinte": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+                          "visibilite": "commune",
+                          "deposee_le": "2027-03-12T19:05:00+01:00",
+                          "deposee_par": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                            "nom": "Bruno Exemple",
+                            "titre": "syndic"
+                          }
+                        }
+                      ],
+                      "suivant": "curseur-opaque"
                     }
-                  ],
-                  "suivant": "curseur-opaque"
+                  },
+                  "privee": {
+                    "summary": "Autre cas : la correspondance avec l'avocat, lue par Paul, du conseil",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000077",
+                          "nature": "correspondance_avocat",
+                          "nom": "avocat-toiture.pdf",
+                          "octets": 84200,
+                          "empreinte": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+                          "visibilite": "privee",
+                          "deposee_le": "2027-03-02T10:00:00+01:00",
+                          "deposee_par": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                            "nom": "Bruno Exemple",
+                            "titre": "syndic"
+                          },
+                          "litige": "0193f0a1-7c00-7000-8000-000000000015",
+                          "lisible_par": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                              "nom": "Bruno Exemple"
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                              "nom": "Paul Exemple"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "vide": {
+                    "summary": "Autre cas : aucune pièce de cette nature, ou aucune que ce titre ouvre",
+                    "value": {
+                      "elements": []
+                    }
+                  }
                 }
               }
             }
@@ -16004,13 +16056,49 @@
             "$ref": "#/components/parameters/TitreIdFacultatif"
           },
           {
+            "name": "nature",
+            "in": "query",
+            "required": false,
+            "description": "Ne rendre que cette nature. Une nature fermée au lecteur donne la même réponse qu'une nature sans aucune pièce : une liste vide (FR-040).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "statuts",
+                "reglement_ordre_interieur",
+                "proces_verbal",
+                "facture",
+                "devis",
+                "cahier_des_charges",
+                "contrat",
+                "jugement",
+                "assurance",
+                "declaration_bce",
+                "agreation",
+                "plan",
+                "dossier_intervention_ulterieure",
+                "sinistre",
+                "accord_courriel",
+                "procuration",
+                "requete",
+                "rapport_de_controle",
+                "correspondance_avocat",
+                "acte_de_vente",
+                "releve_bancaire",
+                "traduction",
+                "convocation",
+                "autre"
+              ]
+            },
+            "example": "devis"
+          },
+          {
             "$ref": "#/components/parameters/Apres"
           },
           {
             "$ref": "#/components/parameters/Limite"
           }
         ],
-        "description": "Une pièce retirée reste dans la liste, avec « retiree_le » (A1)."
+        "description": "Une pièce retirée reste dans la liste, avec « retiree_le » (A1). « nature » filtre toute la liste, pas la page déjà lue. (Décidé par délégation du PO)"
       }
     },
     "/api/v1/acps/{acp}/pieces/{piece}": {
@@ -16153,17 +16241,65 @@
                 "schema": {
                   "$ref": "#/components/schemas/Preuve"
                 },
-                "example": {
-                  "entrees": 214,
-                  "intacte": true,
-                  "derniere": {
-                    "rang": 214,
-                    "acte": "0193f0a1-7c00-7000-8000-000000000008",
-                    "type": "decision",
-                    "version": 1,
-                    "auteur": "0193f0a1-7c00-7000-8000-000000000031",
-                    "le": "2027-03-12T19:05:00+01:00",
-                    "empreinte": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+                "examples": {
+                  "intacte": {
+                    "summary": "Rien n'a été retouché",
+                    "value": {
+                      "entrees": 214,
+                      "intacte": true,
+                      "derniere": {
+                        "rang": 214,
+                        "acte": "0193f0a1-7c00-7000-8000-000000000008",
+                        "type": "decision",
+                        "version": 1,
+                        "auteur": "0193f0a1-7c00-7000-8000-000000000031",
+                        "le": "2027-03-12T19:05:00+01:00",
+                        "empreinte": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+                      }
+                    }
+                  },
+                  "rompue": {
+                    "summary": "Autre cas : une facture a été retouchée. Paul, du conseil, lit son nom",
+                    "value": {
+                      "entrees": 214,
+                      "intacte": false,
+                      "derniere": {
+                        "rang": 214,
+                        "acte": "0193f0a1-7c00-7000-8000-000000000008",
+                        "type": "decision",
+                        "version": 1,
+                        "auteur": "0193f0a1-7c00-7000-8000-000000000031",
+                        "le": "2027-03-12T19:05:00+01:00",
+                        "empreinte": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+                      },
+                      "premiere_rupture": {
+                        "rang": 131,
+                        "type": "facture",
+                        "le": "2027-02-03T10:00:00+01:00",
+                        "nom": "Nettoyage de janvier, 100,00 €"
+                      }
+                    }
+                  },
+                  "rompue_sans_nom": {
+                    "summary": "Autre cas : une pièce que le titre de Karim, comptable externe, n'ouvre pas",
+                    "value": {
+                      "entrees": 214,
+                      "intacte": false,
+                      "derniere": {
+                        "rang": 214,
+                        "acte": "0193f0a1-7c00-7000-8000-000000000008",
+                        "type": "decision",
+                        "version": 1,
+                        "auteur": "0193f0a1-7c00-7000-8000-000000000031",
+                        "le": "2027-03-12T19:05:00+01:00",
+                        "empreinte": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+                      },
+                      "premiere_rupture": {
+                        "rang": 140,
+                        "type": "piece",
+                        "le": "2027-02-18T09:30:00+01:00"
+                      }
+                    }
                   }
                 }
               }
@@ -16194,7 +16330,7 @@
                 "example": {
                   "code": "titre_insuffisant",
                   "message": "Votre délégation ne permet pas de vérifier la preuve.",
-                  "action": "Demandez au syndic d'élargir la délégation.",
+                  "action": "Demandez au syndic d'ajouter la lecture des comptes à votre délégation : elle ouvre aussi la preuve.",
                   "regle": "T5"
                 }
               }
@@ -16258,81 +16394,226 @@
                 "schema": {
                   "$ref": "#/components/schemas/PageAnnonce"
                 },
-                "example": {
-                  "elements": [
-                    {
-                      "le": "2027-09-10T10:00:00+02:00",
-                      "nature": "decision_annulee",
-                      "texte": "La décision « Refaire la toiture », point 6 de l'assemblée du 12 mars 2027, a été annulée par un jugement du 1er septembre 2027.",
-                      "courriel": "envoye",
-                      "a_poster": [
-                        "0193f0a1-7c00-7000-8000-000000000033"
-                      ]
-                    },
-                    {
-                      "le": "2027-04-21T09:00:00+02:00",
-                      "nature": "adresse_modifiee",
-                      "texte": "L'adresse d'Omar Exemple a été corrigée sur sa fiche KoproGo le 21 avril 2027 à 9 h, par l'administratrice, qui le lui écrit elle-même.",
-                      "courriel": "papier"
-                    },
-                    {
-                      "le": "2027-04-19T14:00:00+02:00",
-                      "nature": "acces_ferme",
-                      "texte": "L'accès de Bruno Exemple à KoproGo a été fermé le 19 avril 2027 à 14 h, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP avant d'avoir activé un nouvel accès. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
-                      "courriel": "envoye",
-                      "a_poster": [
-                        "0193f0a1-7c00-7000-8000-000000000033"
-                      ]
-                    },
-                    {
-                      "le": "2027-04-13T09:30:00+02:00",
-                      "nature": "courriel_modifie",
-                      "texte": "Un courriel a été ajouté à la fiche KoproGo d'Omar Exemple le 13 avril 2027 à 9 h 30, par l'administratrice. Tout reste envoyé sur papier jusqu'à l'usage du lien d'activation. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
-                      "courriel": "papier",
-                      "a_poster": [
-                        "0193f0a1-7c00-7000-8000-000000000033"
-                      ]
-                    },
-                    {
-                      "le": "2027-04-12T10:15:00+02:00",
-                      "nature": "second_facteur_retire",
-                      "texte": "Le second facteur de Bruno Exemple a été retiré le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP avant d'en avoir préparé un nouveau. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
-                      "courriel": "envoye",
-                      "a_poster": [
-                        "0193f0a1-7c00-7000-8000-000000000033"
-                      ]
-                    },
-                    {
-                      "le": "2027-04-02T10:00:00+02:00",
-                      "nature": "decision_anterieure",
-                      "texte": "Le syndic a inscrit le budget ordinaire 2027, voté le 12 décembre 2026, avant KoproGo. Le PV est joint. S'il est faux, dites-le au syndic et au conseil.",
-                      "courriel": "envoye",
-                      "objet": "0193f0a1-7c00-7000-8000-000000000098",
-                      "a_poster": [
-                        "0193f0a1-7c00-7000-8000-000000000033"
-                      ]
-                    },
-                    {
-                      "le": "2027-04-01T00:05:00+02:00",
-                      "nature": "titre_clos",
-                      "texte": "Le mandat du syndic a pris fin le 31 mars.",
-                      "courriel": "envoye",
-                      "a_poster": [
-                        "0193f0a1-7c00-7000-8000-000000000033"
-                      ]
-                    },
-                    {
-                      "le": "2027-01-05T10:00:00+01:00",
-                      "nature": "compte_de_l_acp",
-                      "texte": "Le syndic a inscrit les comptes bancaires de l'ACP, avec un document de la banque. Si vous avez un doute, demandez ce document au syndic ou au conseil.",
-                      "courriel": "envoye",
-                      "objet": "0193f0a1-7c00-7000-8000-000000000097",
-                      "a_poster": [
-                        "0193f0a1-7c00-7000-8000-000000000033"
+                "examples": {
+                  "conseil": {
+                    "summary": "Paul, du conseil : qui prévenir sur papier",
+                    "value": {
+                      "elements": [
+                        {
+                          "le": "2027-09-10T10:00:00+02:00",
+                          "nature": "decision_annulee",
+                          "texte": "La décision « Refaire la toiture », point 6 de l'assemblée du 12 mars 2027, a été annulée par un jugement du 1er septembre 2027.",
+                          "en_tete": false,
+                          "courriel": "envoye",
+                          "a_poster": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                              "nom": "Omar Exemple",
+                              "lots": [
+                                "C1"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "le": "2027-04-21T09:00:00+02:00",
+                          "nature": "adresse_modifiee",
+                          "texte": "L'adresse d'Omar Exemple a été corrigée sur sa fiche KoproGo le 21 avril 2027 à 9 h, par l'administratrice, qui le lui écrit elle-même.",
+                          "en_tete": false,
+                          "courriel": "papier"
+                        },
+                        {
+                          "le": "2027-04-19T14:00:00+02:00",
+                          "nature": "acces_ferme",
+                          "texte": "L'accès de Bruno Exemple à KoproGo a été fermé le 19 avril 2027 à 14 h, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP avant d'avoir activé un nouvel accès. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
+                          "en_tete": false,
+                          "courriel": "envoye",
+                          "a_poster": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                              "nom": "Omar Exemple",
+                              "lots": [
+                                "C1"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "le": "2027-04-13T09:30:00+02:00",
+                          "nature": "courriel_modifie",
+                          "texte": "Un courriel a été ajouté à la fiche KoproGo d'Omar Exemple le 13 avril 2027 à 9 h 30, par l'administratrice. Tout reste envoyé sur papier jusqu'à l'usage du lien d'activation. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
+                          "en_tete": false,
+                          "courriel": "papier",
+                          "a_poster": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                              "nom": "Omar Exemple",
+                              "lots": [
+                                "C1"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "le": "2027-04-12T10:15:00+02:00",
+                          "nature": "second_facteur_retire",
+                          "texte": "Le second facteur de Bruno Exemple a été retiré le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP avant d'en avoir préparé un nouveau. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
+                          "en_tete": false,
+                          "courriel": "envoye",
+                          "a_poster": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                              "nom": "Omar Exemple",
+                              "lots": [
+                                "C1"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "le": "2027-04-02T10:00:00+02:00",
+                          "nature": "decision_anterieure",
+                          "texte": "Le syndic a inscrit le budget ordinaire 2027, voté le 10 décembre 2026, avant KoproGo. Le PV est joint. S'il est faux, dites-le au syndic et au conseil.",
+                          "en_tete": false,
+                          "courriel": "envoye",
+                          "objet": "0193f0a1-7c00-7000-8000-000000000098",
+                          "a_poster": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                              "nom": "Omar Exemple",
+                              "lots": [
+                                "C1"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "le": "2027-04-01T00:05:00+02:00",
+                          "nature": "titre_clos",
+                          "texte": "Le mandat de syndic de Bruno Exemple a pris fin le 31 mars 2027.",
+                          "en_tete": false,
+                          "courriel": "envoye",
+                          "a_poster": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                              "nom": "Omar Exemple",
+                              "lots": [
+                                "C1"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "le": "2027-01-05T10:00:00+01:00",
+                          "nature": "compte_de_l_acp",
+                          "texte": "Le syndic a inscrit les comptes bancaires de l'ACP, avec un document de la banque. Si vous avez un doute, demandez ce document au syndic ou au conseil.",
+                          "en_tete": false,
+                          "courriel": "envoye",
+                          "objet": "0193f0a1-7c00-7000-8000-000000000097",
+                          "a_poster": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                              "nom": "Omar Exemple",
+                              "lots": [
+                                "C1"
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "suivant": "curseur-opaque"
+                    }
+                  },
+                  "coproprietaire": {
+                    "summary": "Autre lecture : Nadia, le 3 avril. L'appel reste en tête, et personne n'est à poster",
+                    "value": {
+                      "elements": [
+                        {
+                          "le": "2027-04-01T09:00:00+02:00",
+                          "nature": "appel",
+                          "texte": "Un appel de 504,00 € est parti pour le lot A2. À payer avant le 15 avril 2027.",
+                          "en_tete": true,
+                          "en_tete_jusqu_au": "2027-04-15",
+                          "courriel": "envoye",
+                          "objet": "0193f0a1-7c00-7000-8000-000000000019"
+                        },
+                        {
+                          "le": "2027-04-02T10:00:00+02:00",
+                          "nature": "decision_anterieure",
+                          "texte": "Le syndic a inscrit le budget ordinaire 2027, voté le 10 décembre 2026, avant KoproGo. Le PV est joint. S'il est faux, dites-le au syndic et au conseil.",
+                          "en_tete": false,
+                          "courriel": "envoye",
+                          "objet": "0193f0a1-7c00-7000-8000-000000000098"
+                        },
+                        {
+                          "le": "2027-04-01T00:05:00+02:00",
+                          "nature": "titre_clos",
+                          "texte": "Le mandat de syndic de Bruno Exemple a pris fin le 31 mars 2027.",
+                          "en_tete": false,
+                          "courriel": "envoye"
+                        },
+                        {
+                          "le": "2027-01-05T10:00:00+01:00",
+                          "nature": "compte_de_l_acp",
+                          "texte": "Le syndic a inscrit les comptes bancaires de l'ACP, avec un document de la banque. Si vous avez un doute, demandez ce document au syndic ou au conseil.",
+                          "en_tete": false,
+                          "courriel": "envoye",
+                          "objet": "0193f0a1-7c00-7000-8000-000000000097"
+                        }
                       ]
                     }
-                  ],
-                  "suivant": "curseur-opaque"
+                  },
+                  "remboursement": {
+                    "summary": "Autre lecture : Paul, copropriétaire de B1, le 5 mai. Son avoir est rendu sur un autre compte",
+                    "value": {
+                      "elements": [
+                        {
+                          "le": "2027-05-04T11:00:00+02:00",
+                          "nature": "remboursement_autre_compte",
+                          "texte": "Votre avoir est rendu sur un autre compte que celui d'où l'argent est venu. Votre demande a été confirmée le 3 mai 2027. Si vous n'avez rien demandé, prévenez tout de suite le syndic et le conseil.",
+                          "en_tete": false,
+                          "courriel": "envoye"
+                        },
+                        {
+                          "le": "2027-04-19T14:00:00+02:00",
+                          "nature": "acces_ferme",
+                          "texte": "L'accès de Bruno Exemple à KoproGo a été fermé le 19 avril 2027 à 14 h, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP avant d'avoir activé un nouvel accès. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
+                          "en_tete": false,
+                          "courriel": "envoye"
+                        },
+                        {
+                          "le": "2027-04-12T10:15:00+02:00",
+                          "nature": "second_facteur_retire",
+                          "texte": "Le second facteur de Bruno Exemple a été retiré le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP avant d'en avoir préparé un nouveau. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
+                          "en_tete": false,
+                          "courriel": "envoye"
+                        },
+                        {
+                          "le": "2027-04-02T10:00:00+02:00",
+                          "nature": "decision_anterieure",
+                          "texte": "Le syndic a inscrit le budget ordinaire 2027, voté le 10 décembre 2026, avant KoproGo. Le PV est joint. S'il est faux, dites-le au syndic et au conseil.",
+                          "en_tete": false,
+                          "courriel": "envoye",
+                          "objet": "0193f0a1-7c00-7000-8000-000000000098"
+                        },
+                        {
+                          "le": "2027-04-01T00:05:00+02:00",
+                          "nature": "titre_clos",
+                          "texte": "Le mandat de syndic de Bruno Exemple a pris fin le 31 mars 2027.",
+                          "en_tete": false,
+                          "courriel": "envoye"
+                        },
+                        {
+                          "le": "2027-01-05T10:00:00+01:00",
+                          "nature": "compte_de_l_acp",
+                          "texte": "Le syndic a inscrit les comptes bancaires de l'ACP, avec un document de la banque. Si vous avez un doute, demandez ce document au syndic ou au conseil.",
+                          "en_tete": false,
+                          "courriel": "envoye",
+                          "objet": "0193f0a1-7c00-7000-8000-000000000097"
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -16431,93 +16712,611 @@
                 "schema": {
                   "$ref": "#/components/schemas/Passation"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
-                  "sortant": {
-                    "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                    "nom": "Bruno Exemple"
-                  },
-                  "destinataire": {
-                    "personne": "0193f0a1-7c00-7000-8000-000000000034",
-                    "nom": "Claire Exemple"
-                  },
-                  "echeance": "2027-04-30",
-                  "etat": "ouverte",
-                  "elements": [
-                    {
-                      "element": "statuts",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000072"
-                      ]
-                    },
-                    {
-                      "element": "reglement_ordre_interieur",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000057"
-                      ]
-                    },
-                    {
-                      "element": "proces_verbaux",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000025"
-                      ]
-                    },
-                    {
-                      "element": "registre_des_decisions",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000086"
-                      ]
-                    },
-                    {
-                      "element": "comptes",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000087"
-                      ]
-                    },
-                    {
-                      "element": "releves_bancaires",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000083"
-                      ]
-                    },
-                    {
-                      "element": "contrats",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000073"
-                      ]
-                    },
-                    {
-                      "element": "assurances",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000088"
-                      ]
-                    },
-                    {
-                      "element": "sinistres",
-                      "pieces": []
-                    },
-                    {
-                      "element": "litiges",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000077"
-                      ]
-                    },
-                    {
-                      "element": "participants",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000089"
-                      ]
-                    },
-                    {
-                      "element": "affectation_des_sommes",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000087"
+                "examples": {
+                  "ouverte": {
+                    "summary": "Un élément manque",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
+                      "sortant": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      "destinataire": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000034",
+                        "nom": "Claire Exemple"
+                      },
+                      "echeance": "2027-04-30",
+                      "en_retard": false,
+                      "etat": "ouverte",
+                      "elements": [
+                        {
+                          "element": "statuts",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                              "nom": "acte-de-base.pdf",
+                              "nature": "statuts"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "reglement_ordre_interieur",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                              "nom": "reglement-interieur.pdf",
+                              "nature": "reglement_ordre_interieur"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "proces_verbaux",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                              "nom": "pv-2027-03-12.pdf",
+                              "nature": "proces_verbal"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "registre_des_decisions",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000086",
+                              "nom": "registre-des-decisions.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "comptes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "releves_bancaires",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000083",
+                              "nom": "releves-bancaires-2027.pdf",
+                              "nature": "releve_bancaire"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "contrats",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000073",
+                              "nom": "contrat-nettoyage.pdf",
+                              "nature": "contrat"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "assurances",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000088",
+                              "nom": "assurance-immeuble.pdf",
+                              "nature": "assurance"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "sinistres",
+                          "pieces": []
+                        },
+                        {
+                          "element": "litiges",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000077",
+                              "nom": "avocat-toiture.pdf",
+                              "nature": "correspondance_avocat"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "participants",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000089",
+                              "nom": "liste-des-participants.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "affectation_des_sommes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        }
+                      ],
+                      "manquants": [
+                        "sinistres"
                       ]
                     }
-                  ],
-                  "manquants": [
-                    "sinistres"
-                  ]
+                  },
+                  "remise": {
+                    "summary": "Autre cas : le dossier est remis, dans les temps",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
+                      "sortant": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      "destinataire": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000034",
+                        "nom": "Claire Exemple"
+                      },
+                      "echeance": "2027-04-30",
+                      "remise_le": "2027-04-20T10:00:00+02:00",
+                      "en_retard": false,
+                      "etat": "remise",
+                      "elements": [
+                        {
+                          "element": "statuts",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                              "nom": "acte-de-base.pdf",
+                              "nature": "statuts"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "reglement_ordre_interieur",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                              "nom": "reglement-interieur.pdf",
+                              "nature": "reglement_ordre_interieur"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "proces_verbaux",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                              "nom": "pv-2027-03-12.pdf",
+                              "nature": "proces_verbal"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "registre_des_decisions",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000086",
+                              "nom": "registre-des-decisions.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "comptes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "releves_bancaires",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000083",
+                              "nom": "releves-bancaires-2027.pdf",
+                              "nature": "releve_bancaire"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "contrats",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000073",
+                              "nom": "contrat-nettoyage.pdf",
+                              "nature": "contrat"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "assurances",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000088",
+                              "nom": "assurance-immeuble.pdf",
+                              "nature": "assurance"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "sinistres",
+                          "pieces": [],
+                          "explication": "Jamais reçu du syndic précédent."
+                        },
+                        {
+                          "element": "litiges",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000077",
+                              "nom": "avocat-toiture.pdf",
+                              "nature": "correspondance_avocat"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "participants",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000089",
+                              "nom": "liste-des-participants.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "affectation_des_sommes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        }
+                      ],
+                      "manquants": []
+                    }
+                  },
+                  "remise_en_retard": {
+                    "summary": "Autre cas : remis quatre jours après l'échéance",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
+                      "sortant": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      "destinataire": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000034",
+                        "nom": "Claire Exemple"
+                      },
+                      "echeance": "2027-04-30",
+                      "remise_le": "2027-05-04T10:00:00+02:00",
+                      "en_retard": true,
+                      "etat": "remise",
+                      "elements": [
+                        {
+                          "element": "statuts",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                              "nom": "acte-de-base.pdf",
+                              "nature": "statuts"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "reglement_ordre_interieur",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                              "nom": "reglement-interieur.pdf",
+                              "nature": "reglement_ordre_interieur"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "proces_verbaux",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                              "nom": "pv-2027-03-12.pdf",
+                              "nature": "proces_verbal"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "registre_des_decisions",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000086",
+                              "nom": "registre-des-decisions.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "comptes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "releves_bancaires",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000083",
+                              "nom": "releves-bancaires-2027.pdf",
+                              "nature": "releve_bancaire"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "contrats",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000073",
+                              "nom": "contrat-nettoyage.pdf",
+                              "nature": "contrat"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "assurances",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000088",
+                              "nom": "assurance-immeuble.pdf",
+                              "nature": "assurance"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "sinistres",
+                          "pieces": [],
+                          "explication": "Jamais reçu du syndic précédent."
+                        },
+                        {
+                          "element": "litiges",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000077",
+                              "nom": "avocat-toiture.pdf",
+                              "nature": "correspondance_avocat"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "participants",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000089",
+                              "nom": "liste-des-participants.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "affectation_des_sommes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        }
+                      ],
+                      "manquants": []
+                    }
+                  },
+                  "sans_syndic_suivant": {
+                    "summary": "Autre cas : aucun syndic ne suit. Nadia, qui présidait la dernière assemblée, reçoit le dossier",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
+                      "sortant": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      "destinataire": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                        "nom": "Nadia Exemple"
+                      },
+                      "echeance": "2027-04-30",
+                      "en_retard": false,
+                      "etat": "ouverte",
+                      "elements": [
+                        {
+                          "element": "statuts",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                              "nom": "acte-de-base.pdf",
+                              "nature": "statuts"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "reglement_ordre_interieur",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                              "nom": "reglement-interieur.pdf",
+                              "nature": "reglement_ordre_interieur"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "proces_verbaux",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                              "nom": "pv-2027-03-12.pdf",
+                              "nature": "proces_verbal"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "registre_des_decisions",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000086",
+                              "nom": "registre-des-decisions.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "comptes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "releves_bancaires",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000083",
+                              "nom": "releves-bancaires-2027.pdf",
+                              "nature": "releve_bancaire"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "contrats",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000073",
+                              "nom": "contrat-nettoyage.pdf",
+                              "nature": "contrat"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "assurances",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000088",
+                              "nom": "assurance-immeuble.pdf",
+                              "nature": "assurance"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "sinistres",
+                          "pieces": []
+                        },
+                        {
+                          "element": "litiges",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000077",
+                              "nom": "avocat-toiture.pdf",
+                              "nature": "correspondance_avocat"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "participants",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000089",
+                              "nom": "liste-des-participants.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "affectation_des_sommes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        }
+                      ],
+                      "manquants": [
+                        "sinistres"
+                      ],
+                      "participants": [
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "nom": "Bruno Exemple",
+                          "lots": [
+                            "A1",
+                            "G1"
+                          ],
+                          "quotites": 190
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "nom": "Nadia Exemple",
+                          "lots": [
+                            "A2"
+                          ],
+                          "quotites": 160
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                          "nom": "Paul Exemple",
+                          "lots": [
+                            "B1"
+                          ],
+                          "quotites": 160
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                          "nom": "Lin Exemple",
+                          "lots": [
+                            "B2",
+                            "G2"
+                          ],
+                          "quotites": 190
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                          "nom": "Omar Exemple",
+                          "lots": [
+                            "C1"
+                          ],
+                          "quotites": 150
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000047",
+                          "nom": "Ève Exemple",
+                          "lots": [
+                            "C2"
+                          ],
+                          "quotites": 150
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000048",
+                          "nom": "Marc Exemple",
+                          "lots": [
+                            "C2"
+                          ],
+                          "quotites": 150
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -16633,82 +17432,127 @@
                     "nom": "Claire Exemple"
                   },
                   "echeance": "2027-04-30",
-                  "etat": "ouverte",
+                  "remise_le": "2027-04-20T10:00:00+02:00",
+                  "en_retard": false,
+                  "etat": "remise",
                   "elements": [
                     {
                       "element": "statuts",
                       "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000072"
+                        {
+                          "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                          "nom": "acte-de-base.pdf",
+                          "nature": "statuts"
+                        }
                       ]
                     },
                     {
                       "element": "reglement_ordre_interieur",
                       "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000057"
+                        {
+                          "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                          "nom": "reglement-interieur.pdf",
+                          "nature": "reglement_ordre_interieur"
+                        }
                       ]
                     },
                     {
                       "element": "proces_verbaux",
                       "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000025"
+                        {
+                          "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                          "nom": "pv-2027-03-12.pdf",
+                          "nature": "proces_verbal"
+                        }
                       ]
                     },
                     {
                       "element": "registre_des_decisions",
                       "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000086"
+                        {
+                          "piece": "0193f0a1-7c00-7000-8000-000000000086",
+                          "nom": "registre-des-decisions.pdf",
+                          "nature": "autre"
+                        }
                       ]
                     },
                     {
                       "element": "comptes",
                       "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000087"
+                        {
+                          "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                          "nom": "comptes-2027.pdf",
+                          "nature": "autre"
+                        }
                       ]
                     },
                     {
                       "element": "releves_bancaires",
                       "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000083"
+                        {
+                          "piece": "0193f0a1-7c00-7000-8000-000000000083",
+                          "nom": "releves-bancaires-2027.pdf",
+                          "nature": "releve_bancaire"
+                        }
                       ]
                     },
                     {
                       "element": "contrats",
                       "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000073"
+                        {
+                          "piece": "0193f0a1-7c00-7000-8000-000000000073",
+                          "nom": "contrat-nettoyage.pdf",
+                          "nature": "contrat"
+                        }
                       ]
                     },
                     {
                       "element": "assurances",
                       "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000088"
+                        {
+                          "piece": "0193f0a1-7c00-7000-8000-000000000088",
+                          "nom": "assurance-immeuble.pdf",
+                          "nature": "assurance"
+                        }
                       ]
                     },
                     {
                       "element": "sinistres",
-                      "pieces": []
+                      "pieces": [],
+                      "explication": "Jamais reçu du syndic précédent."
                     },
                     {
                       "element": "litiges",
                       "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000077"
+                        {
+                          "piece": "0193f0a1-7c00-7000-8000-000000000077",
+                          "nom": "avocat-toiture.pdf",
+                          "nature": "correspondance_avocat"
+                        }
                       ]
                     },
                     {
                       "element": "participants",
                       "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000089"
+                        {
+                          "piece": "0193f0a1-7c00-7000-8000-000000000089",
+                          "nom": "liste-des-participants.pdf",
+                          "nature": "autre"
+                        }
                       ]
                     },
                     {
                       "element": "affectation_des_sommes",
                       "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000087"
+                        {
+                          "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                          "nom": "comptes-2027.pdf",
+                          "nature": "autre"
+                        }
                       ]
                     }
                   ],
-                  "manquants": [
-                    "sinistres"
-                  ]
+                  "manquants": []
                 }
               }
             }
@@ -16865,6 +17709,65 @@
           "FR-043"
         ],
         "responses": {
+          "200": {
+            "description": "La vente ouverte, complétée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vente"
+                },
+                "examples": {
+                  "complement": {
+                    "summary": "Les six informations sont données, sans lien",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
+                      "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                      "numero": "A2",
+                      "motif": "vente",
+                      "etat": "informations_donnees",
+                      "informations_avant_le": "2027-04-16",
+                      "en_retard": false,
+                      "donnees_le": "2027-04-12",
+                      "elements": [
+                        {
+                          "element": "fonds_roulement_et_reserve",
+                          "pieces": [],
+                          "centimes": 1500000
+                        },
+                        {
+                          "element": "arrieres_et_frais",
+                          "centimes": 2500,
+                          "pieces": []
+                        },
+                        {
+                          "element": "appels_pour_la_reserve",
+                          "centimes": 9600,
+                          "pieces": []
+                        },
+                        {
+                          "element": "procedures_en_cours",
+                          "pieces": [],
+                          "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
+                        },
+                        {
+                          "element": "pv_et_decomptes",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000025"
+                          ]
+                        },
+                        {
+                          "element": "dernier_bilan",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000084"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
           "201": {
             "description": "Réussi",
             "content": {
@@ -16882,6 +17785,7 @@
                       "motif": "vente",
                       "etat": "informations_a_donner",
                       "informations_avant_le": "2027-04-16",
+                      "en_retard": false,
                       "elements": [
                         {
                           "element": "fonds_roulement_et_reserve",
@@ -17002,11 +17906,43 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "champ_invalide",
-                  "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué.",
-                  "champ": "demande_le"
+                "examples": {
+                  "champ": {
+                    "summary": "Un champ est absent ou incorrect",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Un champ est absent ou incorrect.",
+                      "action": "Corrigez le champ indiqué.",
+                      "champ": "demande_le",
+                      "raison": "champ"
+                    }
+                  },
+                  "element_manquant": {
+                    "summary": "Autre cas : donner les informations alors qu'il en manque une",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "element_manquant",
+                      "message": "Il manque une information : les procédures en cours. Rien n'est donné.",
+                      "regle": "C7",
+                      "article": "3.94 § 1er",
+                      "action": "Donnez un montant, une pièce ou une explication.",
+                      "champ": "elements",
+                      "elements": [
+                        "procedures_en_cours"
+                      ]
+                    }
+                  },
+                  "par_lien": {
+                    "summary": "Autre cas : la demande vient du notaire",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "par_lien",
+                      "message": "Le notaire reçoit ce dossier par un lien.",
+                      "regle": "C7",
+                      "action": "Complétez le dossier sans ce jour, puis créez le lien.",
+                      "champ": "donnees_le"
+                    }
+                  }
                 }
               }
             }
@@ -17047,6 +17983,9 @@
                   },
                   {
                     "$ref": "#/components/schemas/DossierDeCorrectionDemande"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ComplementDeVenteDemande"
                   }
                 ]
               },
@@ -17067,12 +18006,26 @@
                     "lot": "0193f0a1-7c00-7000-8000-000000000006",
                     "motif": "correction_des_titulaires"
                   }
+                },
+                "complement": {
+                  "summary": "Autre cas : la demande vient d'un intermédiaire, et le syndic complète puis donne les six informations",
+                  "value": {
+                    "vente": "0193f0a1-7c00-7000-8000-000000000029",
+                    "elements": [
+                      {
+                        "element": "procedures_en_cours",
+                        "pieces": [],
+                        "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
+                      }
+                    ],
+                    "donnees_le": "2027-04-12"
+                  }
                 }
               }
             }
           }
         },
-        "description": "Avec « motif » à « correction_des_titulaires » : ouvre un dossier pour corriger les premiers titulaires du lot, ou pour inscrire ceux d'un lot né d'une correction de l'acte de base et qui n'en a pas (B2). Il n'a ni demandeur, ni élément à donner, et se poursuit par « transfert » (C8). Il ne complète jamais une vente ouverte, et une demande de vente ne le complète pas."
+        "description": "Avec « motif » à « correction_des_titulaires » : ouvre un dossier pour corriger les premiers titulaires du lot, ou pour inscrire ceux d'un lot né d'une correction de l'acte de base et qui n'en a pas (B2). Il n'a ni demandeur, ni élément à donner, et se poursuit par « transfert » (C8). Il ne complète jamais une vente ouverte, et une demande de vente ne le complète pas. Avec « vente » : complète les éléments d'un dossier ouvert, sans créer de lien, et répond 200. Seul « /lien » remet un dossier au notaire (C7)."
       }
     },
     "/api/v1/acps/{acp}/ventes/{vente}": {
@@ -17104,6 +18057,7 @@
                       "motif": "vente",
                       "etat": "informations_a_donner",
                       "informations_avant_le": "2027-04-16",
+                      "en_retard": false,
                       "elements": [
                         {
                           "element": "fonds_roulement_et_reserve",
@@ -17149,6 +18103,9 @@
                       "motif": "vente",
                       "etat": "acte_constate",
                       "informations_avant_le": "2027-04-16",
+                      "releves_avant_le": "2027-06-20",
+                      "en_retard": false,
+                      "donnees_le": "2027-06-10",
                       "elements": [
                         {
                           "element": "fonds_roulement_et_reserve",
@@ -17181,71 +18138,28 @@
                           "pieces": [
                             "0193f0a1-7c00-7000-8000-000000000084"
                           ]
-                        }
-                      ],
-                      "compromis_le": "2027-04-10",
-                      "acte_le": "2027-06-15",
-                      "jouissance_le": "2027-06-15",
-                      "acquereurs": [
-                        {
-                          "nom": "Ida Exemple",
-                          "droit": "propriete",
-                          "numerateur": 1,
-                          "denominateur": 1
-                        }
-                      ],
-                      "assemblees_avant_acte": [
-                        {
-                          "assemblee": "0193f0a1-7c00-7000-8000-0000000000c6",
-                          "acheteur_avait_procuration": true
-                        }
-                      ],
-                      "accord_contraire": false,
-                      "piece": "0193f0a1-7c00-7000-8000-000000000056"
-                    }
-                  },
-                  "constat_remplace": {
-                    "summary": "Autre cas : Bruno, syndic, a corrigé la procuration du 20 mai",
-                    "description": "Lu par le syndic. Tout autre lecteur du dossier voit le dernier constat seul.",
-                    "value": {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
-                      "lot": "0193f0a1-7c00-7000-8000-000000000006",
-                      "numero": "A2",
-                      "motif": "vente",
-                      "etat": "acte_constate",
-                      "informations_avant_le": "2027-04-16",
-                      "elements": [
-                        {
-                          "element": "fonds_roulement_et_reserve",
-                          "pieces": [],
-                          "centimes": 1500000
                         },
                         {
-                          "element": "arrieres_et_frais",
-                          "centimes": 2500,
-                          "pieces": []
-                        },
-                        {
-                          "element": "appels_pour_la_reserve",
-                          "centimes": 9600,
-                          "pieces": []
-                        },
-                        {
-                          "element": "procedures_en_cours",
-                          "pieces": [],
-                          "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
-                        },
-                        {
-                          "element": "pv_et_decomptes",
+                          "element": "depenses_decidees_avant",
+                          "centimes": 80000,
                           "pieces": [
                             "0193f0a1-7c00-7000-8000-000000000025"
                           ]
                         },
                         {
-                          "element": "dernier_bilan",
-                          "pieces": [
-                            "0193f0a1-7c00-7000-8000-000000000084"
-                          ]
+                          "element": "appels_approuves_et_urgents",
+                          "centimes": 50400,
+                          "pieces": []
+                        },
+                        {
+                          "element": "acquisitions_de_parties_communes",
+                          "pieces": [],
+                          "explication": "Aucun achat décidé par l'assemblée."
+                        },
+                        {
+                          "element": "dettes_de_litiges",
+                          "pieces": [],
+                          "explication": "Aucune dette. Une action est encore en cours."
                         }
                       ],
                       "compromis_le": "2027-04-10",
@@ -17267,6 +18181,122 @@
                       ],
                       "accord_contraire": false,
                       "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                      "transfert": {
+                        "acte_le": "2027-06-15",
+                        "constat": "0193f0a1-7c00-7000-8000-0000000000e3",
+                        "jouissance_le": "2027-06-15",
+                        "appels_passes_centimes": 80000,
+                        "etat": "acte_constate",
+                        "roulement_rembourse_centimes": 48000,
+                        "roulement_appele_centimes": 48000,
+                        "charges_sortant_centimes": 10279,
+                        "charges_entrant_centimes": 10521,
+                        "reserve_inchangee": true,
+                        "calcul": "Roulement : 3 000,00 € × 160 / 1 000 = 480,00 €. Nettoyage de janvier : 16,00 € au sortant. Assurance 2027, 1 200,00 € × 160 / 1 000 = 192,00 € : 165 jours sur 365 au sortant, soit 86,79 €, et 105,21 € à l'entrant. Travaux votés le 20 mai : 5 000,00 € × 160 / 1 000 = 800,00 €, déjà appelés à Nadia le 1er juin. Ida avait procuration : ils passent à Ida le 15 juin."
+                      }
+                    }
+                  },
+                  "constat_remplace": {
+                    "summary": "Autre cas : Bruno, syndic, a corrigé la procuration du 20 mai",
+                    "description": "Lu par le syndic. Tout autre lecteur du dossier voit le dernier constat seul.",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
+                      "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                      "numero": "A2",
+                      "motif": "vente",
+                      "etat": "acte_constate",
+                      "informations_avant_le": "2027-04-16",
+                      "releves_avant_le": "2027-06-20",
+                      "en_retard": false,
+                      "donnees_le": "2027-06-10",
+                      "elements": [
+                        {
+                          "element": "fonds_roulement_et_reserve",
+                          "pieces": [],
+                          "centimes": 1500000
+                        },
+                        {
+                          "element": "arrieres_et_frais",
+                          "centimes": 2500,
+                          "pieces": []
+                        },
+                        {
+                          "element": "appels_pour_la_reserve",
+                          "centimes": 9600,
+                          "pieces": []
+                        },
+                        {
+                          "element": "procedures_en_cours",
+                          "pieces": [],
+                          "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
+                        },
+                        {
+                          "element": "pv_et_decomptes",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000025"
+                          ]
+                        },
+                        {
+                          "element": "dernier_bilan",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000084"
+                          ]
+                        },
+                        {
+                          "element": "depenses_decidees_avant",
+                          "centimes": 80000,
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000025"
+                          ]
+                        },
+                        {
+                          "element": "appels_approuves_et_urgents",
+                          "centimes": 50400,
+                          "pieces": []
+                        },
+                        {
+                          "element": "acquisitions_de_parties_communes",
+                          "pieces": [],
+                          "explication": "Aucun achat décidé par l'assemblée."
+                        },
+                        {
+                          "element": "dettes_de_litiges",
+                          "pieces": [],
+                          "explication": "Aucune dette. Une action est encore en cours."
+                        }
+                      ],
+                      "compromis_le": "2027-04-10",
+                      "acte_le": "2027-06-15",
+                      "jouissance_le": "2027-06-15",
+                      "acquereurs": [
+                        {
+                          "nom": "Ida Exemple",
+                          "droit": "propriete",
+                          "numerateur": 1,
+                          "denominateur": 1
+                        }
+                      ],
+                      "assemblees_avant_acte": [
+                        {
+                          "assemblee": "0193f0a1-7c00-7000-8000-0000000000c6",
+                          "acheteur_avait_procuration": true
+                        }
+                      ],
+                      "accord_contraire": false,
+                      "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                      "transfert": {
+                        "acte_le": "2027-06-15",
+                        "constat": "0193f0a1-7c00-7000-8000-0000000000e3",
+                        "jouissance_le": "2027-06-15",
+                        "appels_passes_centimes": 80000,
+                        "etat": "acte_constate",
+                        "roulement_rembourse_centimes": 48000,
+                        "roulement_appele_centimes": 48000,
+                        "charges_sortant_centimes": 10279,
+                        "charges_entrant_centimes": 10521,
+                        "reserve_inchangee": true,
+                        "calcul": "Roulement : 3 000,00 € × 160 / 1 000 = 480,00 €. Nettoyage de janvier : 16,00 € au sortant. Assurance 2027, 1 200,00 € × 160 / 1 000 = 192,00 € : 165 jours sur 365 au sortant, soit 86,79 €, et 105,21 € à l'entrant. Travaux votés le 20 mai : 5 000,00 € × 160 / 1 000 = 800,00 €, déjà appelés à Nadia le 1er juin. Ida avait procuration : ils passent à Ida le 15 juin."
+                      },
                       "constats_remplaces": [
                         {
                           "constat": "0193f0a1-7c00-7000-8000-0000000000e2",
@@ -17305,6 +18335,9 @@
                       "motif": "vente",
                       "etat": "releves_donnes",
                       "informations_avant_le": "2027-04-16",
+                      "releves_avant_le": "2027-06-20",
+                      "en_retard": false,
+                      "donnees_le": "2027-06-10",
                       "elements": [
                         {
                           "element": "fonds_roulement_et_reserve",
@@ -17337,6 +18370,28 @@
                           "pieces": [
                             "0193f0a1-7c00-7000-8000-000000000084"
                           ]
+                        },
+                        {
+                          "element": "depenses_decidees_avant",
+                          "centimes": 80000,
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000025"
+                          ]
+                        },
+                        {
+                          "element": "appels_approuves_et_urgents",
+                          "centimes": 50400,
+                          "pieces": []
+                        },
+                        {
+                          "element": "acquisitions_de_parties_communes",
+                          "pieces": [],
+                          "explication": "Aucun achat décidé par l'assemblée."
+                        },
+                        {
+                          "element": "dettes_de_litiges",
+                          "pieces": [],
+                          "explication": "Aucune dette. Une action est encore en cours."
                         }
                       ],
                       "constats_remplaces": [
@@ -17371,6 +18426,52 @@
                           "constate_le": "2027-06-18T09:00:00+02:00",
                           "motif": "L'acte n'a pas été signé.",
                           "remplace": "0193f0a1-7c00-7000-8000-0000000000e2"
+                        }
+                      ]
+                    }
+                  },
+                  "en_retard": {
+                    "summary": "Autre cas : Nadia, le 18 avril. Les informations ne sont pas encore données",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
+                      "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                      "numero": "A2",
+                      "motif": "vente",
+                      "etat": "informations_a_donner",
+                      "informations_avant_le": "2027-04-16",
+                      "en_retard": true,
+                      "elements": [
+                        {
+                          "element": "fonds_roulement_et_reserve",
+                          "pieces": [],
+                          "centimes": 1500000
+                        },
+                        {
+                          "element": "arrieres_et_frais",
+                          "centimes": 2500,
+                          "pieces": []
+                        },
+                        {
+                          "element": "appels_pour_la_reserve",
+                          "centimes": 9600,
+                          "pieces": []
+                        },
+                        {
+                          "element": "procedures_en_cours",
+                          "pieces": [],
+                          "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
+                        },
+                        {
+                          "element": "pv_et_decomptes",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000025"
+                          ]
+                        },
+                        {
+                          "element": "dernier_bilan",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000084"
+                          ]
                         }
                       ]
                     }
@@ -18713,11 +19814,21 @@
                 "sinistres",
                 "litiges",
                 "participants",
-                "affectation_des_sommes"
+                "affectation_des_sommes",
+                "fonds_roulement_et_reserve",
+                "arrieres_et_frais",
+                "appels_pour_la_reserve",
+                "procedures_en_cours",
+                "pv_et_decomptes",
+                "dernier_bilan",
+                "depenses_decidees_avant",
+                "appels_approuves_et_urgents",
+                "acquisitions_de_parties_communes",
+                "dettes_de_litiges"
               ],
               "example": "sinistres"
             },
-            "description": "À la remise d'un dossier : chaque élément sans pièce ni explication, dans l'ordre de la liste (M6)."
+            "description": "À la remise d'un dossier : chaque élément sans pièce ni explication, dans l'ordre de la liste (M6). Au dossier d'une vente, les informations ou les relevés qui manquent (C7)."
           }
         },
         "description": "Tout refus dit pourquoi et quoi faire. Un refus 403 cite toujours sa règle, sauf s'il ne demande qu'un second facteur ou un code récent. Un refus 404 ne dit jamais si l'objet existe."
@@ -20465,7 +21576,6 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "effet",
           "piece",
           "titulaires"
         ],
@@ -20474,7 +21584,7 @@
             "type": "string",
             "example": "2027-05-01",
             "format": "date",
-            "description": "Le jour où la détention commence. Pour une vente, celui de l'acte. Pour une correction, celui de la première inscription (C8)."
+            "description": "Le jour où la détention commence. Exigé sans « vente ». Avec « vente », il n'est pas à envoyer : c'est celui du constat. Envoyé et différent, la confirmation est refusée (C8)."
           },
           "piece": {
             "type": "string",
@@ -24610,6 +25720,10 @@
             "example": "2027-03-12T19:05:00+01:00",
             "format": "date-time"
           },
+          "deposee_par": {
+            "$ref": "#/components/schemas/DeposeePar",
+            "description": "Qui l'a déposée. Absente d'une pièce produite par KoproGo, et du dossier remis au notaire."
+          },
           "litige": {
             "type": "string",
             "format": "uuid",
@@ -24618,11 +25732,9 @@
           "lisible_par": {
             "type": "array",
             "items": {
-              "type": "string",
-              "format": "uuid",
-              "example": "0193f0a1-7c00-7000-8000-000000000002"
+              "$ref": "#/components/schemas/PersonneCitee"
             },
-            "description": "Pour une pièce privée : qui peut la lire."
+            "description": "Pour une pièce privée : qui peut la lire, avec son nom. Montré au syndic, au conseil et à qui l'a déposée. Absent pour tout autre lecteur."
           },
           "retiree_le": {
             "type": "string",
@@ -24657,8 +25769,7 @@
             "example": "0193f0a1-7c00-7000-8000-000000000008"
           },
           "type": {
-            "type": "string",
-            "example": "decision"
+            "$ref": "#/components/schemas/TypeActe"
           },
           "version": {
             "type": "integer",
@@ -24702,10 +25813,8 @@
             "example": true
           },
           "premiere_rupture": {
-            "type": "integer",
-            "format": "int64",
-            "minimum": 0,
-            "example": 0
+            "$ref": "#/components/schemas/PremiereRupture",
+            "description": "Présente si « intacte » est faux, absente sinon."
           },
           "derniere": {
             "$ref": "#/components/schemas/EntreePreuve"
@@ -24721,7 +25830,8 @@
           "echeance",
           "etat",
           "elements",
-          "manquants"
+          "manquants",
+          "en_retard"
         ],
         "properties": {
           "identifiant": {
@@ -24746,6 +25856,17 @@
             "format": "date",
             "description": "Trente jours après la fin du mandat (M6)."
           },
+          "remise_le": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Le moment de la remise. Présent si « etat » vaut « remise » (M6).",
+            "example": "2027-04-20T10:00:00+02:00"
+          },
+          "en_retard": {
+            "type": "boolean",
+            "description": "Vrai si l'échéance est passée sans remise, ou si la remise est venue après elle. Il se lit encore après la remise (M6).",
+            "example": false
+          },
           "etat": {
             "type": "string",
             "enum": [
@@ -24757,7 +25878,7 @@
           "elements": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ElementDossier"
+              "$ref": "#/components/schemas/ElementRemis"
             },
             "description": "Les douze éléments attendus, déjà remplis avec ce que KoproGo possède."
           },
@@ -24781,6 +25902,13 @@
               ],
               "example": "sinistres"
             }
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ParticipantSansCoordonnees"
+            },
+            "description": "La liste des participants, sans coordonnées. Montrée à la seule personne qui présidait la dernière assemblée et qui reçoit le dossier, sans syndic suivant. Absente pour tout autre lecteur, et dès qu'un syndic est en fonction. Pour une adresse : la convocation à poster (M21), ou la demande de la liste, avec un lot (B9). (Décidé par délégation du PO, à relire par le PO)"
           }
         }
       },
@@ -24913,12 +26041,23 @@
             "example": "2027-05-31",
             "format": "date"
           },
+          "en_retard": {
+            "type": "boolean",
+            "description": "Vrai si l'échéance est passée sans que les informations ou les relevés soient donnés, ou s'ils l'ont été après elle. À qui lit déjà ces dates, et à personne d'autre (C7). Absent d'un dossier de correction.",
+            "example": false
+          },
+          "donnees_le": {
+            "type": "string",
+            "format": "date",
+            "description": "Le jour où la dernière étape demandée a été donnée : par le lien du notaire, ou hors du produit, au jour dit par le syndic (C7).",
+            "example": "2027-04-12"
+          },
           "elements": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ElementVente"
             },
-            "description": "Remplis par le produit quand il connaît la réponse. Le syndic complète. Vide pour une correction des titulaires."
+            "description": "Remplis par le produit quand il connaît la réponse. Le syndic complète. Vide pour une correction des titulaires. Un élément sans montant, sans pièce et sans explication reste à compléter (C7)."
           },
           "lien_expire_le": {
             "type": "string",
@@ -24971,6 +26110,10 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000056"
+          },
+          "transfert": {
+            "$ref": "#/components/schemas/Transfert",
+            "description": "Les montants du dernier constat, et la procuration à vérifier, tels que le constat les a rendus et recalculés à la lecture. Montré au syndic seul, tant que la vente n'est pas confirmée. Absent d'un dossier de correction, qui a « correction » (C8, C13)."
           },
           "constats_remplaces": {
             "type": "array",
@@ -25363,7 +26506,8 @@
           "le",
           "nature",
           "texte",
-          "courriel"
+          "courriel",
+          "en_tete"
         ],
         "properties": {
           "le": {
@@ -25401,14 +26545,26 @@
               "budget_corrige",
               "mandataire_inscrit",
               "decision_annulee",
-              "paiement_contre_passe"
+              "paiement_contre_passe",
+              "remboursement_autre_compte"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit, et ses quinze jours repartent (A5, C8). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8)."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit, et ses quinze jours repartent (A5, C8). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « remboursement_autre_compte » : à la seule personne titulaire de l'avoir, quand il est rendu vers un autre compte que celui d'où l'argent est venu. Ni montant, ni IBAN (C19)."
           },
           "texte": {
             "type": "string",
-            "example": "Le mandat du syndic a pris fin le 31 mars."
+            "example": "Le mandat de syndic de Bruno Exemple a pris fin le 31 mars 2027."
+          },
+          "en_tete": {
+            "type": "boolean",
+            "description": "Vrai tant que l'annonce est importante et que sa date utile n'est pas passée. Ces annonces viennent d'abord ; les autres suivent, la plus récente d'abord. KoproGo ne note pas qui a lu une annonce (S4).",
+            "example": false
+          },
+          "en_tete_jusqu_au": {
+            "type": "string",
+            "format": "date",
+            "description": "Le dernier jour en tête, compris, s'il est connu : le jour de l'assemblée, le dernier jour pour payer. Absent quand c'est un fait qui la retire, comme une preuve déposée ou un dépannage fini (S4).",
+            "example": "2027-04-15"
           },
           "courriel": {
             "type": "string",
@@ -25430,11 +26586,9 @@
           "a_poster": {
             "type": "array",
             "items": {
-              "type": "string",
-              "format": "uuid",
-              "example": "0193f0a1-7c00-7000-8000-000000000033"
+              "$ref": "#/components/schemas/PersonneEtLots"
             },
-            "description": "Les personnes sans courriel, ou dont le courriel est à confirmer, à prévenir sur papier. Montré au syndic et au conseil, sans adresse. Absent quand quelqu'un d'autre poste : « adresse_modifiee » (S4)."
+            "description": "Les personnes à prévenir sur papier : le nom et les lots, jamais l'adresse ni la raison. Montré au syndic et au conseil et, pour la convocation et le PV d'une assemblée sans syndic, à la personne qui a convoqué, jusqu'au PV transmis (M21). Absent, et non vide, pour tout autre lecteur, et quand quelqu'un d'autre poste : « adresse_modifiee » (S4)."
           }
         },
         "description": "Inscrite dans la même transaction que l'acte. Le courriel ne contient ni montant, ni IBAN, ni donnée d'une autre personne."
@@ -26279,6 +27433,12 @@
             "type": "string",
             "example": "2027-06-15",
             "format": "date"
+          },
+          "effet": {
+            "type": "string",
+            "format": "date",
+            "description": "Pour une correction : le jour de la première inscription des titulaires, calculé par le serveur. Montré à la seule administratrice, avec les titulaires et la pièce, jusqu'à sa confirmation (C8, S1). Absent pour une vente.",
+            "example": "2027-01-01"
           },
           "acquereurs": {
             "type": "array",
@@ -28702,6 +29862,264 @@
           }
         },
         "description": "Le solde d'un lot le jour de la reprise."
+      },
+      "TypeActe": {
+        "type": "string",
+        "enum": [
+          "inscription",
+          "acte_de_base",
+          "titulaires",
+          "mandataire",
+          "titre",
+          "delegation",
+          "assemblee",
+          "convocation",
+          "presence",
+          "vote",
+          "proces_verbal",
+          "decision",
+          "action_en_justice",
+          "contrat",
+          "budget",
+          "compte_bancaire",
+          "situation_de_depart",
+          "facture",
+          "appel",
+          "paiement",
+          "cloture",
+          "rapport_de_controle",
+          "vente",
+          "passation",
+          "accord_courriel",
+          "requete",
+          "piece"
+        ],
+        "description": "Le type d'un acte dans la preuve, dans une liste fixe. Une pièce est « piece », jamais sa nature (A1).",
+        "example": "decision"
+      },
+      "PremiereRupture": {
+        "type": "object",
+        "description": "La première entrée touchée, et elle seule, quand la preuve est rompue (A1). (Décidé par délégation du PO)",
+        "required": [
+          "rang",
+          "type",
+          "le"
+        ],
+        "properties": {
+          "rang": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "example": 131
+          },
+          "type": {
+            "$ref": "#/components/schemas/TypeActe"
+          },
+          "le": {
+            "type": "string",
+            "format": "date-time",
+            "description": "La date de cette entrée."
+          },
+          "nom": {
+            "type": "string",
+            "description": "Le nom lisible de l'acte, lu dans l'acte au moment de la réponse. Présent seulement si le titre du lecteur ouvre cet acte aujourd'hui, avec la même règle que pour l'ouvrir (C15). Sinon absent, et l'écran dit : « Votre titre n'ouvre pas cet acte. » Il n'entre jamais dans la preuve."
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeposeePar": {
+        "type": "object",
+        "description": "Qui a déposé une pièce, et sous quel titre (FR-040). (Décidé par délégation du PO)",
+        "required": [
+          "nom",
+          "titre"
+        ],
+        "properties": {
+          "personne": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000031"
+          },
+          "nom": {
+            "type": "string",
+            "example": "Bruno Exemple"
+          },
+          "titre": {
+            "type": "string",
+            "enum": [
+              "coproprietaire",
+              "membre_conseil",
+              "commissaire_aux_comptes",
+              "syndic",
+              "syndic_provisoire",
+              "administrateur_provisoire",
+              "comptable_externe",
+              "delegue",
+              "administrateur"
+            ],
+            "description": "Le titre sous lequel la pièce a été déposée.",
+            "example": "syndic"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PieceDuDossier": {
+        "type": "object",
+        "description": "Une pièce d'un élément du dossier, avec son nom (M6).",
+        "required": [
+          "piece",
+          "nom",
+          "nature"
+        ],
+        "properties": {
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000025"
+          },
+          "nom": {
+            "type": "string",
+            "example": "pv-2027-03-12.pdf"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "statuts",
+              "reglement_ordre_interieur",
+              "proces_verbal",
+              "facture",
+              "devis",
+              "cahier_des_charges",
+              "contrat",
+              "jugement",
+              "assurance",
+              "declaration_bce",
+              "agreation",
+              "plan",
+              "dossier_intervention_ulterieure",
+              "sinistre",
+              "accord_courriel",
+              "procuration",
+              "requete",
+              "rapport_de_controle",
+              "correspondance_avocat",
+              "acte_de_vente",
+              "releve_bancaire",
+              "traduction",
+              "convocation",
+              "autre"
+            ],
+            "example": "devis",
+            "description": "« convocation » : produite par KoproGo, jamais déposée."
+          }
+        },
+        "additionalProperties": false
+      },
+      "ElementRemis": {
+        "type": "object",
+        "description": "Un des douze éléments du dossier, tel qu'il se lit.",
+        "required": [
+          "element",
+          "pieces"
+        ],
+        "properties": {
+          "element": {
+            "type": "string",
+            "enum": [
+              "statuts",
+              "reglement_ordre_interieur",
+              "proces_verbaux",
+              "registre_des_decisions",
+              "comptes",
+              "releves_bancaires",
+              "contrats",
+              "assurances",
+              "sinistres",
+              "litiges",
+              "participants",
+              "affectation_des_sommes"
+            ],
+            "example": "sinistres"
+          },
+          "pieces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PieceDuDossier"
+            }
+          },
+          "explication": {
+            "type": "string",
+            "example": "Jamais reçu du syndic précédent.",
+            "description": "Pourquoi aucune pièce ne prouve cet élément."
+          }
+        },
+        "additionalProperties": false
+      },
+      "ParticipantSansCoordonnees": {
+        "type": "object",
+        "description": "Une ligne de la liste des participants : nom, lots et parts. Ni adresse, ni courriel, ni téléphone (M6).",
+        "required": [
+          "nom",
+          "lots",
+          "quotites"
+        ],
+        "properties": {
+          "personne": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000033"
+          },
+          "nom": {
+            "type": "string",
+            "example": "Omar Exemple"
+          },
+          "lots": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "C1"
+            }
+          },
+          "quotites": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "example": 150,
+            "description": "Les parts de ses lots. Deux titulaires d'un même lot portent chacun les parts du lot entier."
+          }
+        },
+        "additionalProperties": false
+      },
+      "ComplementDeVenteDemande": {
+        "type": "object",
+        "description": "Le syndic complète le dossier d'une vente, sans créer de lien (C7). Le demandeur, l'étape et les échéances ne changent pas. (Décidé par délégation du PO)",
+        "required": [
+          "vente",
+          "elements"
+        ],
+        "properties": {
+          "vente": {
+            "type": "string",
+            "format": "uuid",
+            "description": "La vente ouverte à compléter.",
+            "example": "0193f0a1-7c00-7000-8000-000000000029"
+          },
+          "elements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ElementVente"
+            },
+            "minItems": 1,
+            "maxItems": 200
+          },
+          "donnees_le": {
+            "type": "string",
+            "format": "date",
+            "description": "Le jour où le syndic a remis cette étape au demandeur, hors du produit. Absent : le dossier est complété, pas encore donné. Refusé si un élément manque, si le jour est à venir, ou si la demande vient du notaire, à qui le dossier se donne par un lien.",
+            "example": "2027-04-12"
+          }
+        },
+        "additionalProperties": false
       }
     },
     "responses": {

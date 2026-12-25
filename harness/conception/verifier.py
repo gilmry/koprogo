@@ -56,7 +56,7 @@ OBLIGATOIRES = {
     "Effacement": {"reste"},
 }
 # Dans une réponse, ces personnes et ces pièces se nomment : un identifiant seul ne se lit pas.
-NOMMES = {"a_recommander", "bulletins", "cosignataires", "exclus", "mandataire", "votants"}
+NOMMES = {"a_poster", "a_recommander", "bulletins", "cosignataires", "exclus", "mandataire", "votants"}
 # Ce qu'une réponse ne montre jamais, même si un écran le demandait : schéma, champs, raison.
 INTERDITS = {
     "DestinataireApercu": ({"adresse"}, "rien n'est encore parti (M21)"),
@@ -68,6 +68,8 @@ INTERDITS = {
     "SommeSansAppel": ({"echeance"}, "aucune date limite n'est inventée (C19)"),
     "Mouvement": ({"iban"}, "aucun IBAN n'est rendu (C19)"),
     "AutreCompte": ({"iban"}, "aucun IBAN n'est rendu (C19)"),
+    "PremiereRupture": ({"acte", "auteur", "nature"}, "le rang, le type et la date (A1)"),
+    "ParticipantSansCoordonnees": ({"adresse", "courriel", "telephone"}, "aucune coordonnée (M6)"),
 }
 # La seule lecture qui rend une commune : entre homonymes, à l'administratrice (A5).
 COMMUNE = "GET /personnes"
@@ -88,6 +90,14 @@ EXEMPLES_EXIGES = {
         "422 autre_compte_sans_confirmation": "regle_non_respectee",
     },
     "GET /acps/{acp}/pieces/{piece}": {"403 iban_reserve": "titre_insuffisant"},
+    "GET /acps/{acp}/pieces": {"200 vide": None},
+    "GET /acps/{acp}/preuve": {"200 rompue": None, "200 rompue_sans_nom": None},
+    "GET /acps/{acp}/annonces": {"200 conseil": None, "200 coproprietaire": None},
+    "GET /acps/{acp}/passations/{passation}": {"200 remise_en_retard": None, "200 sans_syndic_suivant": None},
+    "POST /acps/{acp}/ventes": {
+        "422 element_manquant": "regle_non_respectee",
+        "422 par_lien": "regle_non_respectee",
+    },
     "POST /acps/{acp}/pieces": {
         "422 type_refuse": "champ_invalide",
         "422 trop_lourd": "champ_invalide",
@@ -199,7 +209,7 @@ ANNONCES = (
     "adresse_modifiee", "courriel_modifie", "acces_ferme", "second_facteur_retire", "piece_retiree",
     "nom_corrige", "titulaires_corriges", "inscription_corrigee", "acte_de_base_corrige",
     "budget_corrige", "titulaires_inscrits", "mandataire_inscrit", "decision_annulee",
-    "paiement_contre_passe",
+    "paiement_contre_passe", "remboursement_autre_compte",
 )  # fmt: skip
 # L'écran dit : année, facture, situation de départ, numéro de compte. Un refus aussi (FR-046).
 MOTS_DE_COMPTABLE = re.compile(r"\b(?:exercices?|charges?|reprises?|IBAN|cl[oô]t\w*)\b", re.I)
@@ -478,6 +488,48 @@ def assemblees_mal_montrees(api):
         if str(x.get("mouvement", "")).startswith("correction_") and "present" not in x:
             if "heure_notee" not in x or "motif" not in x:
                 yield f"{ou} : heure corrigée : l'heure notée et le motif vont avec"
+
+
+def dossiers_mal_montres(api):
+    """La preuve, les annonces, la passation et la vente disent leur état sans se contredire."""
+    schemas = api["components"]["schemas"]
+    if "piece" not in schemas.get("TypeActe", {}).get("enum", ()):
+        yield "schéma TypeActe : une liste fixe, avec « piece » (A1)"
+    for nom in ("EntreePreuve", "PremiereRupture"):
+        if not schemas[nom]["properties"]["type"].get("$ref", "").endswith("/TypeActe"):
+            yield f"schéma {nom} : « type » vient de la liste fixe (A1)"
+    lues = api["paths"]["/api/v1/acps/{acp}/annonces"]["get"]["responses"]["200"]["content"]
+    for nom, exemple in lues["application/json"].get("examples", {}).items():
+        if nom != "conseil" and any("a_poster" in z for z in exemple["value"]["elements"]):
+            yield f"annonces, {nom} : « a_poster » est absent pour ce lecteur (S4)"
+    for ou, x in objets_des_exemples(api):
+        if "intacte" in x and x["intacte"] == ("premiere_rupture" in x):
+            yield f"{ou} : preuve : une rupture se montre si, et seulement si, elle existe"
+        if "en_tete_jusqu_au" in x and not x["en_tete"]:
+            yield f"{ou} : annonce {x['nature']} : une date en tête, sans être en tête"
+        if x.get("nature") == "remboursement_autre_compte":
+            if MONTANT.search(x["texte"]) or re.search(r"\b[A-Z]{2}\d\d", x["texte"]):
+                yield f"{ou} : annonce {x['nature']} : ni montant, ni IBAN"
+        rangs = [not z["en_tete"] for z in x.get("elements", ()) if isinstance(z, dict) and "en_tete" in z]
+        if rangs != sorted(rangs):
+            yield f"{ou} : annonces : celles en tête viennent d'abord"
+        if "sortant" in x and "manquants" in x:
+            vides = [e["element"] for e in x["elements"] if not e["pieces"] and "explication" not in e]
+            if x["manquants"] != vides:
+                yield f"{ou} : passation : « manquants » nomme les éléments vides"
+            if (x["etat"] == "remise") != ("remise_le" in x):
+                yield f"{ou} : passation : le jour de la remise va avec l'état « remise »"
+            if x["etat"] == "remise" and vides:
+                yield f"{ou} : passation : remise avec un élément vide"
+            if "remise_le" in x and x["en_retard"] != (x["remise_le"][:10] > x["echeance"]):
+                yield f"{ou} : passation : le retard se lit encore après la remise"
+        attendus = {"informations_donnees": 6, "releves_donnes": 10}.get(x.get("etat"))
+        if attendus and "elements" in x:
+            dits = [e for e in x["elements"] if e["pieces"] or {"centimes", "explication"} & e.keys()]
+            if len(dits) != attendus:
+                yield f"{ou} : vente {x['etat']} : {len(dits)} éléments donnés sur {attendus}"
+            if "donnees_le" not in x:
+                yield f"{ou} : vente {x['etat']} : sans le jour"
 
 
 def comptes_mal_montres(api):
@@ -2103,6 +2155,7 @@ def verifier_exemples(api, modele):
         if ADRESSE.search(x.get("annonce_a_poster", {}).get("texte", "")):
             ecarts.append(f"{ou} : annonce à poster : montre une adresse")
     ecarts += [*assemblees_mal_montrees(api), *comptes_mal_montres(api)]
+    ecarts += dossiers_mal_montres(api)
     rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]
     if "annonce_a_poster" not in rendues.get("adresse_corrigee", {}).get("value", {}):
         ecarts.append("adresse corrigée : l'administratrice ne reçoit pas l'annonce à poster")
