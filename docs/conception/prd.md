@@ -1367,7 +1367,7 @@ lots.
     | Confirmation le 20 mars | 19 750,00 | -1 000,00 | 6 000,00 | 12 750,00 | 18 750,00 |
 
     Le roulement contient encore les 3 000,00 € appelés pour janvier à mars 2028.
-  - Cinq cas de test, avec les mêmes appels et les mêmes charges chaque année. Un appel part le 20 du
+  - Six cas de test, avec les mêmes appels et les mêmes charges chaque année. Un appel part le 20 du
     mois qui précède son trimestre, et la personne appelée le paie. Une clôture a lieu le 15 mars. Le 20
     mars, la confirmation passe avant l'appel du jour.
 
@@ -1495,7 +1495,7 @@ lots.
     le bon acheteur était Lin, acte rectificatif du 1er septembre : Ida reçoit 480,00 € de roulement
     et Lin en doit 480,00 €, l'appel de 504,00 € envoyé le 20 juin reste à Ida ; Ida n'avait que
     l'usufruit et Lin la nue-propriété : Ida reçoit 480,00 €, et 480,00 € sont appelés pour le lot,
-    au nom du mandataire ou du premier inscrit ; les cinq cas, avec 11 000,00 € puis 12 500,00 € de
+    au nom du mandataire ou du premier inscrit ; les six cas, avec 11 000,00 € puis 12 500,00 € de
     charges, chacun avec ses écarts, et ses soldes pour 11 000,00 € ; cas 7 des treize confirmé après la
     clôture de 2027 : les 80,00 € restent à Nadia ; travaux appelés en 2027 au nom de Nadia après l'acte,
     exercice clos, travaux non terminés : l'appel de 800,00 € reste à Nadia, puis, à la clôture de 2028,
