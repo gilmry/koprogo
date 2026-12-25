@@ -259,3 +259,32 @@ Décidé **par délégation du PO**, à relire par le PO. Il complète le neuvi�
 |---|---|---|
 | Une nature de plus | un mot propre | deux natures pour un même document |
 | **La nature « statuts » et la qualité de qui dépose (retenu)** | rien à ajouter au contrat | deux faits à garder au dépôt |
+
+## Onzième amendement du 2026-12-25
+
+Décidé **par délégation du PO**, à relire par le PO. Il complète le dixième amendement, d'après les écrans de la maquette v2 et
+l'avis de l'architecte sécurité. Les lectures à relire sont maintenant vingt.
+
+1. **L'adresse pour un recommandé, sans syndic** (M21). Le cas d'usage reçoit l'accès de l'ACP avec la personne connectée. Il la rend
+   si cette personne a convoqué au nom du conseil, ou après avoir présidé la dernière assemblée, si la convocation est partie, si
+   l'assemblée n'est ni tenue ni annulée, et si aucun syndic n'est en fonction. Elle ne porte que sur les destinataires d'un
+   recommandé de cette assemblée. Chaque lecture laisse une trace, écrite avant la réponse, sans l'adresse.
+2. **La liste des participants, sans syndic suivant** (M6). Noms, lots et parts, sans coordonnées, pour la personne qui présidait et que
+   la passation désigne. Elle se ferme dès qu'un syndic est en fonction.
+3. **La commune entre homonymes** (A5). Pour l'administratrice seule, et seulement si la recherche rend plusieurs personnes du même
+   nom.
+4. **Le nom d'un acte dont la preuve est rompue** (A1). Le rang, le type et le jour vont à qui lit la preuve. Le nom passe par la
+   fonction qui ouvre l'acte lui-même, C15 comprise. Si elle refuse, le nom est absent.
+5. **La pièce d'un remboursement vers un autre compte** (C19). Elle montre un IBAN : ni le conseil, ni le commissaire ne l'ouvrent. Ils
+   lisent qu'elle existe, et que le syndic dit avoir confirmé la demande.
+6. **L'effacement réussi ferme les accès** de la personne dans la même transaction. **Geste sensible** : la liste est celle de
+   FR-003. Le contrat porte le refus sur chacune de ses quatorze routes.
+
+Les trois premières sont des lectures nouvelles, à
+[relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+
+| Nommer l'acte d'une preuve rompue | Pour | Contre |
+|---|---|---|
+| Toujours | on trouve l'acte tout de suite | un titre lirait le nom d'un acte qui lui est fermé |
+| Jamais | une seule réponse pour tous | le syndic cherche avec un rang |
+| **Selon la règle qui ouvre l'acte (retenu)** | aucun droit nouveau | deux réponses à dessiner |

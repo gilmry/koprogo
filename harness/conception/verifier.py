@@ -682,7 +682,7 @@ def verifier_contrat(api):
     return ecarts
 
 
-def verifier_gestes_sensibles(api, prd, securite):
+def verifier_gestes_sensibles(api, prd, securite, matrice):
     """La liste de FR-003, le contrat et la table de securite.md nomment les mêmes gestes."""
     ecarts = []
     bloc = re.sub(r"\s+", " ", prd[prd.index("#### FR-003") :])
@@ -712,6 +712,14 @@ def verifier_gestes_sensibles(api, prd, securite):
     dites = set(re.findall(r"`((?:POST|PUT|DELETE) /[^`]+)`", table))
     ecarts += [f"securite.md : {r} absent des gestes sensibles" for r in sorted(routes - dites)]
     ecarts += [f"securite.md : {r} en trop dans les gestes sensibles" for r in sorted(dites - routes)]
+
+    # Le nombre écrit suit la liste. L'en-tête de securite.md raconte les passes d'avant : il n'est pas lu.
+    exigence = "".join(x for x in securite.splitlines() if x.startswith("| SEC-018, gestes sensibles |"))
+    code = matrice.partition("**Code de moins de quinze minutes**")[2].partition("\n\n")[0]
+    for nom, texte in (("securite.md, § 6", exigence), ("matrice", code)):
+        nombres = re.findall(rf"\b({'|'.join(NOMBRES)})\s+routes\b", texte)
+        if nombres != [NOMBRES[len(routes)]]:
+            ecarts.append(f"{nom} : {nombres or 'aucun nombre de'} routes, {NOMBRES[len(routes)]} attendues")
     return ecarts
 
 
@@ -1011,7 +1019,7 @@ NOMBRES = (
 ).split()
 
 
-def verifier_lectures(matrice, archi):
+def verifier_lectures(matrice, archi, autres=()):
     """Les lectures à relire par le PO : une table fermée, expliquées une à une, et bien comptées."""
     lues = {tuple(entetes): x for _, entetes, x in tables(matrice)}
     marquees = {x[0] for x in lues.get(("Changement", "Origine"), ()) if "**à relire**" in x[1]}
@@ -1021,7 +1029,7 @@ def verifier_lectures(matrice, archi):
     expliquees = len(lues.get(("Lecture", "Pourquoi", "Si le PO dit non"), ()))
     if expliquees != attendu:
         ecarts.append(f"lectures à relire : {expliquees} expliquées, {attendu} attendues")
-    for nom, texte in (("matrice", matrice), ("architecture", archi)):
+    for nom, texte in (("matrice", matrice), ("architecture", archi), *autres):
         for mot in re.findall(rf"\b({'|'.join(NOMBRES)}) lectures\b", texte.lower()):
             if mot != NOMBRES[attendu]:
                 ecarts.append(f"{nom} : {mot} lectures écrites, {NOMBRES[attendu]} attendues")
@@ -2695,6 +2703,12 @@ def lire_textes(racine):
     return {str(f.relative_to(racine)): f.read_text(encoding="utf-8") for f in sorted(fichiers)}
 
 
+def lire_comptes(racine):
+    """Les autres pages qui disent combien de lectures le PO doit relire."""
+    pages = ("PROJET.md", "ROADMAP.md", "docs/conception/stories/README.md")
+    return [(p, (racine / p).read_text(encoding="utf-8")) for p in pages]
+
+
 def lire_parcours(racine):
     dossier = racine / "docs/conception"
     parcours = json.loads((dossier / "parcours.json").read_text(encoding="utf-8"))
@@ -2715,12 +2729,12 @@ def main(racine):
         ("tracabilite", [] if openapi else verifier_tracabilite(modele, prd, api)),
         ("validation", [] if openapi else verifier_validation(api, modele, prd)),
         ("pièce d'un brouillon", [] if openapi else verifier_piece_du_brouillon(api, modele, prd)),
-        ("sensibles", [] if openapi else verifier_gestes_sensibles(api, prd, textes[SECURITE])),
+        ("sensibles", [] if openapi else verifier_gestes_sensibles(api, prd, textes[SECURITE], matrice)),
         ("codes", [] if openapi else verifier_codes(api, textes)),
         ("stories", [] if openapi else verifier_stories(stories, readme, prd, archi, api)),
         (
             "matrice",
-            [] if openapi else verifier_matrice(matrice, api) + verifier_lectures(matrice, archi),
+            [] if openapi else verifier_matrice(matrice, api) + verifier_lectures(matrice, archi, lire_comptes(racine)),
         ),
         ("conservation", verifier_conservation(archi)),
         ("parcours", [] if openapi else verifier_parcours(parcours, api, matrice, modele, prd)),

@@ -184,8 +184,15 @@ Deux serveurs peuvent tourner sans envoyer deux fois.
 
 **Annonce** : l'acte, sa preuve et son annonce sont dans la même transaction. Le courriel part après. Un
 courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans KoproGo, et la liste des personnes
-à prévenir sur papier est donnée au syndic et au conseil, sans adresse (S4) : courriel absent,
-ou encore à confirmer.
+à prévenir sur papier est donnée au syndic et au conseil : courriel absent, ou encore à confirmer. Elle donne
+le nom et les lots de chacun, jamais l'adresse ni la raison (S4). Pour la convocation et le PV d'une assemblée sans
+syndic, la personne qui a convoqué la lit aussi, jusqu'au PV transmis (M21). Pour tout autre lecteur, le champ est
+absent, pas vide. Le serveur dit aussi si l'annonce est en tête, et jusqu'à quel jour : l'écran ne le calcule pas.
+
+**Un nom, seulement si le titre l'ouvre** : le cas d'usage rend un nom à côté de chaque identifiant qu'il montre. Il le
+lit au moment de la réponse. Pour une preuve rompue, il rend le rang, le type et le jour de la première entrée touchée ;
+le nom de l'acte n'y est que si la règle qui ouvre cet acte l'ouvre aussi à ce lecteur (E1). C'est la même fonction,
+jamais une règle à part. Le nom n'entre jamais dans la chaîne.
 
 ## 4. Infrastructure du serveur
 
@@ -245,6 +252,16 @@ ou encore à confirmer.
 - **`journal_des_gestes`**, table technique qui s'ajoute à celles du PRD : une ligne par geste de la commande, par geste sur une fiche, par effacement et par lecture de la pièce d'un acte de base à valider (§ 4), écrite dans la
   transaction du geste. Un rang sans trou, le geste, les identifiants, le moment. Jamais le contenu, jamais le motif. En ajout
   seul. Le travail de fond la sort sur la sortie standard, au moins une fois ; sa position est gardée à part (§ 9 bis).
+- **`effet` d'une correction** : le jour de la première inscription se calcule au constat et se rend avec lui. À la
+  confirmation d'un constat, ce jour n'est plus demandé. Envoyé et différent, il est refusé (C8).
+- **L'adresse pour un recommandé, sans syndic** : lue à la demande, jamais gardée avec la convocation. Elle est absente de
+  l'aperçu, de la pièce, de l'annonce et de l'export. Chaque lecture laisse une trace, sans l'adresse, écrite avant de rendre
+  la réponse ; chaque personne la voit dans ses données (M21, FR-008).
+- **Le remboursement vers un autre compte** garde la déclaration du syndic : la demande écrite et le jour où il l'a
+  confirmée. KoproGo ne compare pas les comptes et ne le laisse pas croire. La pièce qui montre l'IBAN est réservée : le
+  conseil et le commissaire lisent qu'elle existe (C19, FR-035).
+- **L'effacement** ferme, dans sa transaction, toutes les sessions de la personne, ses liens, ses codes et son second facteur.
+  La réponse est la dernière rendue. Refusé, il ne ferme rien. Rejoué après une restauration, il les ferme aussi (A5).
 - **Un lien de vente** garde l'identifiant de la personne qui l'a créé : fermer son accès le retire.
 - **Courriel « à confirmer »** : la fiche garde son état et le moment de sa saisie. Il devient confirmé à l'usage du
   lien d'activation, dans la même transaction. Un renvoi du lien ne touche pas au moment de la saisie, un remplacement le
@@ -591,6 +608,12 @@ qu'elle existe. Les compteurs sont par personne et par ACP, jamais par adresse d
 - Pages Astro statiques, îlots Svelte pour ce qui bouge. Un dossier par module.
 - Client généré depuis le contrat. Aucune adresse écrite à la main.
 - L'écran n'applique aucune règle : ni majorité, ni part, ni droit. Il affiche ce que le serveur dit.
+- **Un refus se lit en trois champs** : `code`, puis `raison`, un mot fixe, et `champ`, l'endroit de la demande. L'écran place
+  le message et choisit sa suite par ces mots, jamais en lisant la phrase.
+- **`Idempotency-Key`** : l'écran tire une clé par geste et la garde jusqu'à la réponse. Un envoi repris, vote compris, porte la
+  même clé : même demande, même réponse, et rien de plus. La clé reste dans l'en-tête, elle n'est pas dans le corps.
+- Le texte « La correspondance avec l'avocat n'est pas ouverte à la partie adverse » est une phrase fixe de l'écran, sur
+  chaque litige. La réponse ne dit jamais qu'une pièce manque (C15).
 - Textes français dans des fichiers à part. Clavier, 360 px, WCAG 2.1 AA, page sous 300 Ko.
 - Le jeton d'un lien (activation, vente) est après `#` dans l'adresse de la page : le navigateur ne l'envoie ni au
   serveur, ni dans `Referer`. Le contrat le porte encore dans `GET /liens/{jeton}` : le serveur et l'entrée le masquent
@@ -620,7 +643,8 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | Gate | Prouve | Quand |
 |---|---|---|
 | `secrets` | aucun secret dans le dépôt | déjà |
-| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; codes de refus cités par les documents ; code récent sur chaque geste sensible de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; douze parcours joués sur le contrat et la matrice, où qui prépare un titre ne le confirme pas et qui écrit un acte de base ne le valide pas ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
+| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; codes de refus cités par les documents ; raison et champ de chaque refus ; un nom à côté de chaque personne, et rien de plus ; états montrés d'une assemblée, des comptes, d'une vente, d'une passation et de la preuve ; code récent sur chacun des quatorze gestes sensibles de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; douze parcours joués sur le contrat et la matrice, où qui prépare un titre ne le confirme pas et qui écrit un acte de base ne le valide pas ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
+| `maquette` | la maquette v2 montre chaque point d'API, refus, rôle, état et étape du contrat, sans navigateur. **Pas encore obligatoire** : il le devient après la passe du Chercheur UX ([ADR 0068](../adr/0068-contrat-d-api-materialise.md)) | déjà, il informe |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
 | `contrat`, `conformite` | code, écran et serveur suivent le contrat | squelette |

@@ -65,7 +65,7 @@ kit-origine: —
 | [Parcours](docs/conception/parcours.json) | douze, joués par le gate `conception` |
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Dix-sept lectures à relire par le PO |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures à relire par le PO |
 | [Epics et stories](docs/conception/stories/README.md) | 112 stories, reprises le 2026-12-25 sur le modèle, le PRD et le contrat du jour, à relire |
 | [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-25, 97 sur 100. R6 fermée, une réfutation ouverte, R7 |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
@@ -73,8 +73,9 @@ kit-origine: —
 
 ## Gates
 
-Phase A : `bash harness/ci.sh` joue `secrets` et `conception` (contrat, traçabilité,
-stories, matrice des rôles, parcours, calculs des exemples, montants des documents, liens). Les gates du code arrivent avec le kit, en phase B.
+Phase A : `bash harness/ci.sh` joue `secrets`, `conception` (contrat, traçabilité,
+stories, matrice des rôles, parcours, calculs des exemples, montants des documents, liens) et `maquette`
+(couverture de la maquette v2, affichée, pas encore obligatoire). Les gates du code arrivent avec le kit, en phase B.
 
 ## Cible de déploiement
 
@@ -84,7 +85,7 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 
 ### 🔴 En attente
 
-- **Point** : dix-sept lectures ouvertes par délégation du PO.
+- **Point** : vingt lectures ouvertes par délégation du PO.
   - **Question** : les garder ?
     La [liste](docs/conception/matrice-des-roles.md#lectures-à-relire-par-le-po) dit ce que
     change un non.

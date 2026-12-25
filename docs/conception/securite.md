@@ -20,6 +20,9 @@
   neuf, aucune exigence affaiblie. La table des stories n'est pas recomptée : les stories n'ont pas encore été reprises.
 - **Complété le 2026-12-25 par l'architecte sécurité (sixième passe)** : la pièce d'un acte de base, qui la cite et qui la lit (§ 5).
   Lecture à relire par le PO. Aucun numéro neuf.
+- **Complété le 2026-12-25 par l'Architecte**, d'après les écrans de la maquette v2 et l'avis de l'architecte sécurité : ce qui
+  se lit et ne se lit pas, § 5 et 6. Quatorze gestes sensibles. Aucun numéro neuf, aucune exigence affaiblie. À relire par
+  l'architecte sécurité.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -583,6 +586,28 @@ d'abord, comme pour un second facteur.
 | La trace cite la pièce par son identifiant, sans son nom de fichier | recopier le nom du fichier |
 | Aucune route ne corrige un nom, pas même pour Sofia ou pour la personne | l'ajouter à `PUT /moi/coordonnees` |
 
+### Ce que les écrans montrent, et à qui (SEC-001, SEC-003, SEC-011, SEC-014, SEC-018, SEC-020)
+
+Décidé par délégation du PO, à relire par le PO. Trois lectures sont nouvelles : l'adresse d'un recommandé, la liste sans
+syndic suivant, la commune. Elles sont dans la [liste à relire](matrice-des-roles.md#lectures-à-relire-par-le-po).
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Sans syndic, Paul a convoqué au nom du conseil : il lit l'adresse d'Omar, à prévenir par recommandé. Aucune adresse dans l'aperçu, ni pour qui reçoit un courriel, ni pour un autre membre du conseil | rendre l'adresse à tout le conseil ; la rendre pour chaque canal |
+| L'assemblée est tenue ou annulée, ou Claire est en fonction : plus aucune adresse | ne pas relire l'état à chaque lecture |
+| Omar voit dans ses données qui a lu son adresse, et quand. La trace ne contient pas l'adresse | tracer après avoir rendu la réponse ; recopier l'adresse |
+| Bruno et Paul lisent `a_poster` : des noms et des lots. Nadia lit la même annonce sans ce champ, absent et non vide. Ni adresse, ni courriel, ni raison pour personne | rendre une liste vide ; dire pourquoi le papier est nécessaire |
+| Sans syndic suivant, qui présidait lit noms, lots et parts, sans coordonnées. Claire en fonction : plus rien | rendre la fiche entière ; garder la lecture après le nouveau titre |
+| Deux personnes du même nom : Sofia lit la commune de chacune. Une seule : la commune est absente. Aucun autre titre ne la reçoit | rendre la commune à chaque recherche |
+| Preuve rompue : qui lit la preuve lit le rang, le type et le jour. Le nom de l'acte n'est là que si son titre l'ouvre. Pour une pièce, le type est « pièce », sans sa nature | une règle à part pour le nom ; dire la nature de la pièce |
+| Avoir rendu sur un autre compte : ni sans demande écrite, ni sans confirmation datée. Le conseil et le commissaire lisent que la pièce existe et ne l'ouvrent pas. Aucun IBAN dans l'annonce, ni dans la réponse | ouvrir la pièce à qui lit les comptes |
+| Un effacement réussi ferme toutes les sessions, liens et codes, celle qui a servi comprise. Refusé, il ne ferme rien. Rejoué, il ferme encore | ne fermer que la session en cours ; fermer avant de savoir si l'effacement passe |
+| Correction confirmée : le jour de la première inscription vient du constat. Un autre jour envoyé est refusé. Le motif reste au syndic | prendre le jour envoyé |
+| Sofia, titulaire d'un lot à inscrire, est refusée, pour une première inscription, une vente et une correction | ne le contrôler qu'à la première inscription |
+| Cosignataires d'une requête : une personne inconnue et une personne d'une autre ACP reçoivent le même refus | dire laquelle des deux raisons |
+| Sur chaque litige, la phrase sur la correspondance avec l'avocat est la même. Une pièce retirée de la liste ne se devine ni au nombre, ni à l'état | rendre un compte de pièces cachées |
+| Nadia lit le total dû par les lots, avoirs déduits, et son propre solde. Aucun autre solde, aucun nombre de lots | rendre le détail à côté du total |
+
 ### Après une restauration (SEC-005, SEC-007, SEC-014, SEC-015, SEC-024)
 
 Le journal des gestes est gardé hors de la machine ([ADR 0071](../adr/0071-livraison-a-sluis.md#sixième-amendement-du-2026-12-25)).
@@ -702,7 +727,11 @@ n'existe.
 | SEC-007, pièce retirée et nom corrigé | commande du serveur, aucune route ; flux de la commande vers le stockage | fait : PRD, contrat (natures d'annonce), architecture § 9 bis, ADR 0069. La table du § 4 est à jour |
 | SEC-016, un seul moyen | `porteur` retiré | fait : contrat |
 | SEC-017, bornes | tout ce qui s'envoie est borné, et les pages | fait : contrat. Trois chiffres fixés au [§ 5](#5-ce-que-chaque-test-doit-voir). Le refus 429 des routes et le refus de quota au dépôt y sont aussi |
-| SEC-018, gestes sensibles | `second_facteur_requis`, `code_recent_requis` ; comptable externe compris ; changer son courriel et rembourser un avoir aussi | fait : contrat, sur les treize routes du [§ 5](#5-ce-que-chaque-test-doit-voir), et gate ; ADR 0069 |
+| SEC-018, gestes sensibles | `second_facteur_requis`, `code_recent_requis` ; comptable externe compris ; changer son courriel et rembourser un avoir aussi | fait : contrat, sur les quatorze routes du [§ 5](#5-ce-que-chaque-test-doit-voir), et gate ; ADR 0069 |
+| SEC-020, écrans de la maquette v2 | adresse d'un recommandé sans syndic, liste sans syndic suivant, commune entre homonymes, `a_poster` avec les lots | fait : modèle M6, M21, A5 et S4, PRD, matrice, contrat, ADR 0065. À relire par le PO |
+| SEC-003, nom d'un acte à la preuve rompue | rendu selon la règle qui ouvre l'acte | fait : modèle A1, FR-041, contrat, ADR 0065 |
+| SEC-011, avoir rendu sur un autre compte | demande écrite et confirmation datée ; pièce fermée au conseil et au commissaire | fait : modèle C19, FR-034 et FR-035, matrice, contrat |
+| SEC-005, SEC-018, effacement | quatorzième geste sensible ; ferme toutes les sessions | fait : modèle A5, FR-003 et FR-045, contrat |
 | SEC-019 | annonce dès la première inscription, sept jours, mentions sur l'appel | fait : contrat, C1 et C3 |
 | SEC-001, titulaires d'un même lot | la lecture suit le lot, coupée par la vente | fait : contrat, matrice, ADR 0065 |
 | SEC-018, second facteur perdu | commande du serveur, aucune route (FR-050) | fait : PRD, architecture § 9 bis, ADR 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |

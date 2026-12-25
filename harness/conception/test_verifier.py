@@ -1713,6 +1713,17 @@ class Conception(unittest.TestCase):
         ):
             self.vu(v.verifier_lectures(matrice, archi), "douze lectures écrites")
 
+    def test_lectures_comptees_dans_les_autres_pages(self):
+        pages = v.lire_comptes(RACINE)
+        n = v.NOMBRES[len(v.LECTURES_A_RELIRE)]
+        self.assertEqual(v.verifier_lectures(self.matrice_, self.archi, pages), [])
+        for nom, texte in pages:
+            with self.subTest(page=nom):
+                self.assertIn(f"{n} lectures", texte.lower())
+                faux = re.sub(f"{n} lectures", "douze lectures", texte, flags=re.I)
+                vus = v.verifier_lectures(self.matrice_, self.archi, [(nom, faux)])
+                self.vu(vus, f"{nom} : douze lectures écrites")
+
     def test_montants_ecart_d_une_story(self):
         # C19 : ce qui est rendu est ce qui a été appelé, moins ce qui a été validé.
         faux = self.montants(
@@ -1995,8 +2006,21 @@ class Conception(unittest.TestCase):
     def securite(self):
         return (RACINE / "docs/conception/securite.md").read_text(encoding="utf-8")
 
-    def sensibles(self, prd=None, securite=None):
-        return v.verifier_gestes_sensibles(self.api, prd or self.prd, securite or self.securite())
+    def sensibles(self, prd=None, securite=None, matrice=None):
+        return v.verifier_gestes_sensibles(
+            self.api, prd or self.prd, securite or self.securite(), matrice or self.matrice_
+        )
+
+    def test_nombre_de_gestes_sensibles(self):
+        for quoi, texte, nom in (
+            ("securite", self.securite(), "securite.md, § 6"),
+            ("matrice", self.matrice_, "matrice"),
+        ):
+            for faux in ("treize routes", "des routes"):
+                with self.subTest(quoi=quoi, faux=faux):
+                    self.assertIn("quatorze routes", texte)
+                    vus = self.sensibles(**{quoi: texte.replace("quatorze routes", faux)})
+                    self.vu(vus, f"{nom} : ")
 
     def op(self, route):
         return next(op for r, op in v.operations(self.api) if v.court(r) == route)

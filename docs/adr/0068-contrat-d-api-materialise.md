@@ -235,3 +235,35 @@ Décidé **par délégation du PO**. Toujours 80 points d'API.
 | parcours | un acte de base qui cite une pièce qu'aucune administratrice n'a déposée ; une administratrice qui lit la pièce d'un acte sans avoir à le valider |
 
 **Limites** : un parcours ne dit pas la nature d'une pièce. Le gate vérifie qui l'a déposée, pas qu'elle est de nature « statuts ».
+
+## Onzième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API. Le contrat a été relu d'après tous les écrans de la maquette v2.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| refus | chaque refus du domaine porte sa raison, un mot fixe, et le champ de la demande qu'il désigne |
+| noms | une personne rendue sans son nom ; un champ que l'avis de sécurité ferme et qui réapparaît |
+| assemblées | un point, une présence ou un vote dans un état qui contredit l'assemblée |
+| comptes | une somme due hors des sommes à payer, un avoir rendu sans le compte dit, une correction montrée sans ce qu'elle remplace |
+| dossiers | une preuve rompue sans sa première entrée, une passation ou une vente en retard qui ne le dit pas, un dossier remis sans son jour |
+| exemples exigés | les états que l'écran montre : preuve rompue, avec et sans nom ; remise refusée ; liste filtrée, liste vide |
+| annonces | `remboursement_autre_compte` |
+| gestes sensibles | quatorze routes, et ce nombre dans la sécurité et la matrice |
+| lectures à relire | vingt lectures, et ce nombre dans le projet, la feuille de route et le sommaire des stories |
+
+**Un gate de plus, `maquette`.** Il rejoue sans navigateur la couverture de la maquette v2 : ce que ses scènes ont montré, comparé au
+contrat, à la matrice, aux parcours et aux stories. Le contrat vient de changer et les écrans ne l'ont pas encore suivi : ce gate est
+rouge aujourd'hui.
+
+| Quand le rendre obligatoire | Pour | Contre |
+|---|---|---|
+| Tout de suite | rien ne passe | aucun commit de conception ne passe avant les écrans |
+| Plus tard, sans le lancer | rien à lire | le trou s'oublie |
+| **Lancé et affiché à chaque fois, obligatoire après la passe du Chercheur UX (retenu)** | l'écart se lit à chaque passage | une personne doit retirer la ligne qui le rend facultatif |
+
+Le gate dit « pas encore obligatoire » dans sa sortie et dans la dernière ligne de `harness/ci.sh`. Il ne dit jamais « vert » à la place
+d'un rouge. Le jour où il est vert, il devient rouge s'il est encore marqué facultatif : la marque ne peut pas rester.
+
+**Limites** : la couverture lit une trace enregistrée. Elle voit qu'elle est périmée, elle ne la rejoue pas : il y faut un navigateur.
+Le gate `conception` lit des exemples, pas un serveur : un nom rendu à qui n'y a pas droit se prouvera par les tests `@security`.
