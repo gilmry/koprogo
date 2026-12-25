@@ -15575,7 +15575,7 @@
                     "description": "Aucun montant ne bouge. La reprise inscrit ensuite le solde de départ à Nadia.",
                     "value": {
                       "constat": "0193f0a1-7c00-7000-8000-0000000000eb",
-                      "constate_le": "2026-12-29T09:00:00+01:00",
+                      "constate_le": "2027-01-21T09:00:00+01:00",
                       "etat": "acte_constate",
                       "effet": "2027-01-01",
                       "titulaires": [
@@ -15592,6 +15592,30 @@
                       "solde_de_depart_centimes": 0,
                       "appels_passes_centimes": 0,
                       "calcul": "Aucun compte n'est encore inscrit : aucun montant ne passe."
+                    }
+                  },
+                  "correction_lot_sans_titulaire": {
+                    "summary": "Autre cas : les titulaires d'un lot né d'une correction de l'acte de base",
+                    "description": "Le lot G3 n'avait aucun titulaire. À la confirmation, Nadia l'est depuis l'effet de l'acte qui le crée.",
+                    "value": {
+                      "constat": "0193f0a1-7c00-7000-8000-0000000000ed",
+                      "constate_le": "2027-04-20T09:00:00+02:00",
+                      "etat": "acte_constate",
+                      "effet": "2027-01-01",
+                      "titulaires": [
+                        {
+                          "nom": "Nadia Exemple",
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "droit": "propriete",
+                          "numerateur": 1,
+                          "denominateur": 1
+                        }
+                      ],
+                      "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                      "motif": "Le lot G3 manquait dans l'acte de base.",
+                      "solde_de_depart_centimes": 0,
+                      "appels_passes_centimes": 0,
+                      "calcul": "Le lot G3 n'avait aucun titulaire : aucun montant ne passe."
                     }
                   }
                 }

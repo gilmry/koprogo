@@ -78,15 +78,25 @@ EXEMPLES_EXIGES = {
         "422 avant_la_detention": "regle_non_respectee",
         "422 correction_en_attente": "regle_non_respectee",
         "422 correction_trop_tard": "regle_non_respectee",
+        "403 constat_par_la_meme_personne": "titre_insuffisant",
+        "422 autre_personne": "regle_non_respectee",
+        "422 lot_ne_d_une_correction": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/actes-de-base": {
+        "demande lot_renumerote": None,
+        "422 lot_sans_remplacant": "regle_non_respectee",
+        "422 remplacant_different": "regle_non_respectee",
     },
     "POST /acps/{acp}/ventes/{vente}/transfert": {
         "demande correction": None,
         "201 correction": None,
         "201 correction_avant_la_reprise": None,
+        "201 correction_lot_sans_titulaire": None,
         "demande sans_suite": None,
         "200 sans_suite": None,
         "403 titre": "titre_insuffisant",
         "403 mandat_echu": "titre_insuffisant",
+        "403 titre_recent": "titre_insuffisant",
         "409 deja_confirmee": "etat_change",
         "422 motif_absent": "champ_invalide",
         "422 aucun_constat": "regle_non_respectee",
@@ -122,8 +132,18 @@ EXEMPLES_EXIGES = {
 ANNONCES = (
     "adresse_modifiee", "courriel_modifie", "acces_ferme", "second_facteur_retire", "piece_retiree",
     "nom_corrige", "titulaires_corriges", "inscription_corrigee", "acte_de_base_corrige",
-    "budget_corrige",
+    "budget_corrige", "titulaires_inscrits",
 )  # fmt: skip
+# C8 : un nouveau titre de syndic attend quinze jours avant son premier constat.
+DELAI_DU_SYNDIC = timedelta(days=15)
+APRES_LE_DELAI = "quinze jours après l'annonce du titre"
+# C8, B2 : ce que chaque exemple de correction montre. Le contrat ne dit pas si la reprise est
+# inscrite : c'est ici que cela se lit, jamais dans le jour du constat.
+SITUATIONS_DE_CORRECTION = {
+    "correction": "reprise inscrite",
+    "correction_avant_la_reprise": "reprise pas encore inscrite",
+    "correction_lot_sans_titulaire": "lot sans titulaire",
+}
 # Les gestes sensibles, dans les mots de FR-003, et la route de chacun.
 GESTES_SENSIBLES = {
     "inscrire ou confirmer un titre ou une détention": (
@@ -883,6 +903,8 @@ def verifier_parcours(doc, api, matrice, modele, prd):
     par_numero = {p["numero"]: p for p in doc["parcours"]}
     servies = {n: set() for n in par_numero}
     savoirs, en_cours = {}, set()
+    tenus = {}  # par parcours : les lots qui ont un titulaire
+    dossiers = {}  # par parcours et par vente : qui a constaté, et les personnes du dernier constat
 
     def permis(ou, qui, etape, route):
         """La case de la matrice, pour le titre annoncé ou pour l'administratrice."""
@@ -915,6 +937,36 @@ def verifier_parcours(doc, api, matrice, modele, prd):
             return [f"{ou} : règle citée pour rien ({mot})"]
         return inconnues
 
+    def transferer(ou, etape, numero):
+        """C8 : qui constate ne confirme pas, et la confirmation porte les personnes du constat."""
+        envoie, qui = etape.get("envoie", {}), etape["qui"]
+        if etape["appel"].endswith("/transfert"):
+            vente = etape.get("chemin", {}).get("vente")
+            auteurs, _ = dossiers[numero].get(vente, (frozenset(), None))
+            personnes = None  # « sans suite », sans pièce : plus rien à confirmer.
+            if "piece" in envoie:
+                cites = [envoie.get(f"{x}.personne", ()) for x in ("titulaires", "acquereurs")]
+                personnes = {x for z in (*cites, etape.get("nomme", ())) for x in liste(z)}
+                if not personnes:
+                    yield f"{ou} : le constat ne nomme personne"
+                if etape.get("quand") != APRES_LE_DELAI:
+                    yield f"{ou} : « quand » doit dire {APRES_LE_DELAI}"
+            dossiers[numero][vente] = (auteurs | {qui}, personnes)
+        if etape["appel"].endswith("/detentions"):
+            lot, vente = etape.get("chemin", {}).get("lot"), envoie.get("vente")
+            if vente is None:
+                if lot in tenus[numero]:
+                    yield f"{ou} : {lot} a un titulaire, vente et constat attendus"
+            else:
+                auteurs, personnes = dossiers[numero].get(vente, (frozenset(), None))
+                if qui in auteurs:
+                    yield f"{ou} : {qui} a inscrit un constat de {vente}, et ne confirme pas"
+                if personnes is None:
+                    yield f"{ou} : aucun constat à confirmer pour {vente}"
+                elif set(liste(envoie.get("titulaires.personne", ()))) != personnes:
+                    yield f"{ou} : pas les personnes du constat, {', '.join(sorted(personnes))}"
+            tenus[numero].add(lot)
+
     def jouer(numero):
         if numero in savoirs:
             return savoirs[numero]
@@ -923,12 +975,15 @@ def verifier_parcours(doc, api, matrice, modele, prd):
             return {}
         en_cours.add(numero)
         parcours, sait = par_numero[numero], {}
+        tenus[numero], dossiers[numero] = set(), {}
         for avant in parcours["apres"]:
             if avant not in par_numero:
                 ecarts.append(f"parcours {numero} : parcours {avant} inconnu")
                 continue
             for qui, noms in jouer(avant).items():
                 sait.setdefault(qui, set()).update(noms)
+            tenus[numero] |= tenus[avant]
+            dossiers[numero].update(dossiers[avant])
 
         for rang, etape in enumerate(parcours["etapes"], 1):
             qui = etape["qui"]
@@ -948,6 +1003,7 @@ def verifier_parcours(doc, api, matrice, modele, prd):
             joues.add(route)
             servies[numero] |= set(op["x-exigences"])
             ecarts.extend(permis(ou, qui, etape, route))
+            ecarts.extend(transferer(ou, etape, numero))
 
             chemin = {"acp": "acp", **etape.get("chemin", {})}
             utilises = []
@@ -1418,12 +1474,17 @@ def verifier_exemples(api, modele):
         for nom, x in nommes(route, "201").items():
             if "titulaires" not in x:
                 continue
-            ou, apres = f"{route}, {nom}", x["constate_le"][:10] > reprise["date"]
+            ou, situation = f"{route}, {nom}", SITUATIONS_DE_CORRECTION.get(nom)
+            if situation is None:
+                ecarts.append(f"correction : {nom} : situation inconnue du gate")
+                continue
+            apres = situation == "reprise inscrite"
             attendus = [depart, passe, passe - depart] if apres else [0, 0]
             egal("correction : premier jour", x["effet"], reprise["date"], ou)
             egal("correction : titulaires", qui(x["titulaires"]), qui(demande["titulaires"]), ou)
             egal("correction : pièce", x["piece"], demande["piece"], ou)
-            egal("correction : motif", x["motif"], demande["motif"], ou)
+            if situation != "lot sans titulaire":  # Un autre lot, donc un autre motif.
+                egal("correction : motif", x["motif"], demande["motif"], ou)
             egal("correction : départ", x["solde_de_depart_centimes"], attendus[0], ou)
             egal("correction : appels passés", x["appels_passes_centimes"], attendus[1], ou)
             egal("correction : calcul", montants(x["calcul"]), attendus if apres else [], ou)
@@ -1433,6 +1494,48 @@ def verifier_exemples(api, modele):
             total = sum(m["centimes"] for m in z["paiements"])
             egal("mes données : avoir", z["avoir_centimes"], total)
             egal("mes données : avoir d'après la correction", z["avoir_centimes"], passe - depart)
+
+    def lots_corriges():
+        """B2 : dans une erreur de saisie, un lot reste, ou un autre dit qu'il le remplace."""
+        route = "POST /actes-de-base"
+        avant = {x["numero"]: x for x in exemple(route, "demande")["lots"]}
+        for nom, acte in nommes(route, "demande").items():
+            if acte.get("fondement", {}).get("nature") != "erreur_de_saisie":
+                continue
+            ou, numeros = f"acte de base, {nom}", {x["numero"] for x in acte["lots"]}
+            egal(f"{ou} : total", sum(x["quotites"] for x in acte["lots"]), acte["total"])
+            cites = [n for x in acte["lots"] for n in x.get("issu_de", ())]
+            ecarts.extend(f"{ou} : {n} cité, inconnu" for n in cites if n not in avant)
+            for n in sorted(set(avant) - numeros - set(cites)):
+                ecarts.append(f"{ou} : {n} retiré sans remplaçant")
+            for x in acte["lots"] if nom == "lot_renumerote" else ():
+                for n in x.get("issu_de", ()):
+                    if n in avant:
+                        change = {**x, "numero": n}
+                        change.pop("issu_de")
+                        egal(f"{ou} : {x['numero']}", change, avant[n])
+
+    def delai_du_syndic():
+        """C8 : aucun constat à moins de quinze jours d'un titre, ou des premiers titulaires."""
+        departs = [
+            z["debut"]
+            for z in exemple("GET /titres", "200")["elements"]
+            if z["nature"] in ("syndic", "syndic_provisoire", "administrateur_provisoire")
+        ]
+        departs.append(exemple("POST /reprise", "demande")["date"])
+        for ou, x in objets_des_exemples(api):
+            if "constate_le" in x:
+                jour_ = date.fromisoformat(x["constate_le"][:10])
+                for depart in map(date.fromisoformat, departs):
+                    if depart <= jour_ < depart + DELAI_DU_SYNDIC:
+                        tot = f"constat : {jour_}, à moins de quinze jours du {depart}"
+                        ecarts.append(f"{ou} : {tot}")
+        op = ops["POST /acps/{acp}/ventes/{vente}/transfert"]
+        refus = op["responses"]["403"]["content"]["application/json"]["examples"]
+        if "titre_recent" in refus:
+            x = refus["titre_recent"]["value"]
+            possible = jour(x["message"]) + DELAI_DU_SYNDIC
+            egal("titre récent : jour possible", jour(x["action"]), possible)
 
     def signale(x, demande, ou):
         # C13 : le signalement rend la déclaration du constat, assemblée par assemblée.
@@ -1624,6 +1727,8 @@ def verifier_exemples(api, modele):
         ("vote", vote),
         ("vente", vente),
         ("correction", correction),
+        ("lots corrigés", lots_corriges),
+        ("délai du syndic", delai_du_syndic),
         ("ma part", ma_part),
         ("exercices clos", exercices_clos),
         ("vente des deux côtés", deux_cotes),

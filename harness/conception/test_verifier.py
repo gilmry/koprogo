@@ -527,6 +527,67 @@ class Conception(unittest.TestCase):
         }
         self.vu(self.abime(7, "/lots", "sofia", recoit=recoit), "sofia ne connaît pas constat (constat)")
 
+    def test_parcours_lot_detenu_sans_vente(self):
+        # C8 : un lot qui a un titulaire en change par un constat, jamais autrement.
+        envoie = {"piece": "avis_du_notaire", "titulaires.personne": "ida"}
+        self.vu(self.abime(7, "/detentions", envoie=envoie), "lot_a2 a un titulaire, vente et constat")
+        envoie = {"piece": "acte_de_c2", "titulaires.personne": ["eve", "marc"]}
+        self.vu(self.abime(9, "/detentions", envoie=envoie), "lot_c2 a un titulaire, vente et constat")
+
+        def deux_fois(etapes, _):
+            i = etapes[1].index(self.etape(etapes[1], "/detentions"))
+            etapes[1].insert(i, copy.deepcopy(etapes[1][i]))
+
+        self.vu(self.parcours(deux_fois), "lot_a2 a un titulaire, vente et constat")
+
+    def test_parcours_qui_constate_ne_confirme_pas(self):
+        def constate(rang):
+            def faire(etapes, _):
+                les = [e for e in etapes[7] if e.get("appel", "").endswith("/transfert")]
+                les[rang].update(qui="sofia")
+                les[rang].pop("titre")
+
+            return faire
+
+        # Le premier constat est remplacé, le deuxième est sans suite, le troisième se confirme.
+        for rang in range(3):
+            with self.subTest(rang=rang):
+                self.vu(self.parcours(constate(rang)), "sofia a inscrit un constat de vente")
+
+    def test_parcours_personnes_du_constat(self):
+        def confirme(numero, personnes):
+            def faire(etapes, _):
+                self.etape(etapes[numero], "/detentions")["envoie"]["titulaires.personne"] = personnes
+
+            return self.parcours(faire)
+
+        for numero, personnes in (
+            (7, "lin"), (7, ["ida", "lin"]), (9, "eve"), (9, ["eve", "marc", "lin"]), (9, ["eve", "lin"])
+        ):  # fmt: skip
+            with self.subTest(numero=numero, personnes=personnes):
+                self.vu(confirme(numero, personnes), "pas les personnes du constat")
+        self.vu(self.abime(9, "/transfert", envoie={"piece": "acte_de_c2"}), "ne nomme personne")
+
+    def test_parcours_dernier_constat(self):
+        def sans_suite(etapes, _):
+            les = [e for e in etapes[7] if e.get("appel", "").endswith("/transfert")]
+            etapes[7][:] = [e for e in etapes[7] if e is not les[2]]
+
+        self.vu(self.parcours(sans_suite), "aucun constat à confirmer")
+
+        def jamais(etapes, _):
+            for e in [e for e in etapes[9] if e.get("appel", "").endswith("/transfert")]:
+                etapes[9].remove(e)
+
+        self.vu(self.parcours(jamais), "aucun constat à confirmer")
+
+    def test_parcours_quinze_jours(self):
+        # C8 : un constat dit que le délai du titre est passé. « Sans suite » n'attend pas.
+        for numero in (7, 9):
+            with self.subTest(numero=numero):
+                self.vu(self.abime(numero, "/transfert", quand=None), "quinze jours")
+                self.vu(self.abime(numero, "/transfert", quand="le lendemain"), "quinze jours")
+
     def test_parcours_champ_absent_de_la_reponse(self):
         self.vu(
             self.abime(2, "/propositions", recoit={"numero": "proposition"}),
@@ -988,6 +1049,47 @@ class Conception(unittest.TestCase):
         avant = self.correction("correction_avant_la_reprise")
         self.refuse(avant, {"solde_de_depart_centimes": -2500}, "correction :")
         self.refuse(avant, {"appels_passes_centimes": 50400}, "correction :")
+
+    def test_exemples_correction_sans_montant(self):
+        # Reprise pas encore inscrite, ou lot sans titulaire : aucun montant ne passe.
+        for nom in ("correction_avant_la_reprise", "correction_lot_sans_titulaire"):
+            x = self.correction(nom)
+            for champs in (
+                {"solde_de_depart_centimes": -2500},
+                {"appels_passes_centimes": 50400},
+                {"effet": "2027-01-21"},
+                {"calcul": self.correction()["calcul"]},
+            ):
+                with self.subTest(nom=nom, champs=champs):
+                    self.refuse(x, champs, "correction :")
+
+    def test_exemples_correction_l_etat_de_la_reprise(self):
+        # L'état de la reprise se lit. Il ne se déduit pas du jour du constat.
+        self.correction()["constate_le"] = "2027-01-21T09:00:00+01:00"
+        self.assertEqual(self.exemples(), [])
+        op = self.api["paths"]["/api/v1/acps/{acp}/ventes/{vente}/transfert"]["post"]
+        exemples = op["responses"]["201"]["content"]["application/json"]["examples"]
+        exemples["autre_correction"] = copy.deepcopy(exemples["correction"])
+        self.vu(self.exemples(), "autre_correction : situation inconnue du gate")
+
+    def test_exemples_quinze_jours(self):
+        for nom in ("correction", "correction_avant_la_reprise", "correction_lot_sans_titulaire"):
+            with self.subTest(nom):
+                tot = {"constate_le": "2027-01-15T09:00:00+01:00"}
+                self.refuse(self.correction(nom), tot, "constat : 2027-01-15")
+                self.correction(nom)["constate_le"] = "2027-01-16T09:00:00+01:00"
+                self.assertEqual(self.exemples(), [])
+        op = self.api["paths"]["/api/v1/acps/{acp}/ventes/{vente}/transfert"]["post"]
+        refus = op["responses"]["403"]["content"]["application/json"]["examples"]["titre_recent"]
+        self.refuse(refus["value"], {"action": "Recommencez à partir du 15 avril 2027."}, "titre récent")
+
+    def test_exemples_lots_d_une_erreur_de_saisie(self):
+        # B2 : un lot ne se retire pas sans dire quel lot le remplace.
+        demande = self.exemple("POST /acps/{acp}/actes-de-base", "demande", "lot_renumerote")
+        for champ, faux in (("issu_de", ["G9"]), ("quotites", 40), ("nature", "cave")):
+            with self.subTest(champ):
+                self.refuse(demande["lots"][-1], {champ: faux}, "acte de base, lot_renumerote")
+        self.refuse(demande, {"lots": demande["lots"][:-1]}, "G2 retiré sans remplaçant")
 
     def test_exemples_vente_toujours_refaite(self):
         # Reconnaître une correction ne dispense aucune vente du calcul.

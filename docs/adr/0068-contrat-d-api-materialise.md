@@ -188,3 +188,22 @@ Décidé **par délégation du PO**. Toujours 80 points d'API.
 
 **Limites** : les cas a, c, d, e et f sont exigés, pas recalculés. Une règle dite en toutes lettres, sans exemple ni montant, n'est
 pas relue par le gate : une recherche de mots casserait à la première tournure.
+
+## Huitième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| exemples exigés | six refus : qui a constaté et confirme, autre personne que celles du constat, titulaires d'un lot né d'une correction, titre de syndic trop récent, lot sans remplaçant, remplaçant différent ; la demande qui renumérote un lot ; le constat d'un lot sans titulaire |
+| annonces | `titulaires_inscrits` |
+| corrections | la situation de chaque exemple, reprise inscrite ou non, lot sans titulaire, est dans une liste fermée du gate. Elle ne se déduit plus d'une date. Un exemple inconnu est refusé |
+| acte de base corrigé | un lot retiré sans remplaçant ; un ancien lot cité qui n'existe pas ; un lot renuméroté dont la nature ou les quotités changent |
+| quinze jours | un constat montré trop tôt après un titre de syndic ou après les premiers titulaires ; un refus qui ne dit pas le bon jour |
+| parcours | des titulaires inscrits sans vente sur un lot qui en a ; une confirmation sans constat, ou d'un constat dit « sans suite » ; la personne qui a constaté et qui confirme ; d'autres personnes que celles du constat ; un constat qui ne dit pas que les quinze jours sont passés |
+
+Une étape de parcours peut porter deux champs de plus : `nomme`, les personnes que le constat désigne sans fiche, et `quand`, le temps
+écoulé avant elle.
+
+**Limites** : le contrat n'a pas de champ qui dise si la reprise est inscrite. Le gate le lit dans le nom de l'exemple. Il ne compare
+ni les droits, ni les parts, ni l'écriture d'un nom. Dans un parcours, le délai est dit, pas mesuré.
