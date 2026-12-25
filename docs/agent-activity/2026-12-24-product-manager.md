@@ -354,3 +354,25 @@
 - **Contrôles** : `bash harness/ci.sh` avant les commits.
 - **Pas fait** : le gate, l'architecture, les ADR, la matrice, la sécurité, les parcours et les stories
   suivent.
+
+## Passe 19 : préparer et confirmer, acte de base, fiches, code récent, restauration
+
+- **Autorisé par** : la mission du coordinateur, qui ouvre par exception trois points du modèle, la table des
+  gestes sensibles de securite.md et leur liste dans le gate. Décidé par délégation du PO.
+- **Fait** :
+  - Modèle : limite pour un PV d'avant l'inscription de l'ACP et pour le ROI (T10), décision réformée annoncée
+    (A7), quinze jours après une restauration (S5).
+  - PRD : FR-002, 003, 004, 006, 008, 011, 012, 013, 026, 034, 043, 045, 046 et 050, avec leurs tests.
+  - Contrat : 80 routes, aucune neuve. Cinq refus, trois annonces, et un code récent sur quatre routes de plus.
+  - Code récent : FR-003, le contrat, la table et le gate changent ensemble, treize routes au lieu de neuf.
+  - Rosa, seconde administratrice fictive, entre dans les exemples du PRD.
+- **Précisé par le PM, à relire** :
+  - le ROI suit la même limite qu'un PV antérieur ;
+  - Sofia, seule, inscrit d'abord le conseil, le commissaire et le comptable d'un PV antérieur, puis le syndic ;
+  - un acte dont seule la date d'effet change ne demande pas une autre personne ;
+  - une fiche d'avant le constat peut porter un courriel quand le constat n'en donne pas ;
+  - l'annonce d'un mandataire dit le lot, la personne et le jour ; son courriel ne nomme personne ;
+  - le contrat ne rend pas qui a écrit un brouillon d'acte : le refus le dit.
+- **Contrôles** : `bash harness/ci.sh` avant les commits, vert.
+- **Pas fait** : les parcours, la matrice, l'architecture, les ADR, le reste de la sécurité, la maquette et les
+  stories suivent. Le gate n'exige pas encore les refus et les annonces neufs.
