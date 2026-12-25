@@ -11,7 +11,7 @@
 - **Substrat d'exécution** : conteneur (Docker)
 - **Kit d'origine** : aucun pour l'instant. `kit-actix` proposé (ADR 0064), lu à `dc4aa91`, à poser en phase B
 - **Démarré le** : 2026-12-24
-- **Dernière mise à jour** : 2026-12-25 (par : agent, rôle Validateur)
+- **Dernière mise à jour** : 2026-12-25 (par : agent, rôle Scrum Master)
 
 ## En-tête machine
 
@@ -40,13 +40,13 @@ kit-origine: —
 
 ## Position courante
 
-- **Phase / étape** : A, conception. Étape 5, validation croisée : CONCERNS le 2026-12-25,
-  97 sur 100, sur `b5d5b400`. R6 est fermée. Une nouvelle réfutation, R7 : une erreur sur les premiers titulaires d'un
-  lot ne se corrige pas.
-- **Prochaine action attendue** : corriger R7, du modèle aux stories, puis une validation limitée. Aucun code avant un PASS et l'accord du PO.
-- **Déjà repris après la validation du 2026-12-24** : modèle, PRD, contrat, gate, matrice, architecture,
-  ADR, sécurité et stories.
-- **Pas encore** : maquette.
+- **Phase / étape** : A, conception. Étape 5, validation croisée. La dernière écrite est CONCERNS, 97 sur 100, sur
+  `b5d5b400`. La réfutation qu'elle laissait ouverte, R7, est corrigée depuis, du modèle aux stories : le Validateur ne
+  l'a pas encore relu.
+- **Fait depuis** : maquette v2 de tous les écrans, retours portés dans le modèle, le PRD, le contrat, la matrice,
+  l'architecture et la sécurité, puis dans les 120 stories.
+- **Prochaine action attendue** : ajuster la maquette aux 120 stories, puis une validation complète. Aucun code avant un
+  PASS et l'accord du PO.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -66,8 +66,8 @@ kit-origine: —
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures à relire par le PO |
-| [Epics et stories](docs/conception/stories/README.md) | 112 stories, reprises le 2026-12-25 sur le modèle, le PRD et le contrat du jour, à relire |
-| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-25, 97 sur 100. R6 fermée, une réfutation ouverte, R7 |
+| [Epics et stories](docs/conception/stories/README.md) | 120 stories, reprises le 2026-12-25 sur le modèle, le PRD et le contrat du jour, à relire |
+| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-25, 97 sur 100, sur `b5d5b400`. R7 corrigée depuis, à relire |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne le 2026-12-24 (PR #1177) |
 
@@ -90,8 +90,8 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
     La [liste](docs/conception/matrice-des-roles.md#lectures-à-relire-par-le-po) dit ce que
     change un non.
 
-- **Point** : effacer une seule pièce. La clé par pièce le rend possible, aucun geste ne le fait.
-  - **Question** : à poser au PO après l'avis du juriste, avant la première donnée réelle.
+- **Point** : effacer une seule pièce. Une commande de l'exploitant le fait (story 1.21), décidée par délégation du PO.
+  - **Question** : à relire par le PO après l'avis du juriste, avant la première donnée réelle.
 
 - **Point** : branches de l'ancien produit et publication du site.
   - **Question** : à montrer sur liste, accord séparé.
@@ -135,7 +135,8 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
 | Origine de chaque mouvement | gardée et exportée | — |
 | Dette de reprise, avoir, vendeur après l'acte, appel renvoyé | voir l'[ADR 0070](docs/adr/0070-petite-comptabilite-derriere-un-port.md) | un comptable |
 | Nouveau compte de l'ACP | sert après sept jours, sauf le premier ; annonce immédiate | — |
-| Convoquer sans syndic | lire les noms, sans adresse | le PO |
+| Convoquer sans syndic | lire les noms ; après l'envoi, l'adresse des seules personnes à qui poster un recommandé | le PO, le juriste |
+| Avoir rendu | pièce fermée, sauf à qui rembourse et à la personne ; annonce sans montant | le PO, un comptable |
 | Ancien copropriétaire | lire son seul décompte, arrêté à la vente | le PO |
 | Qui peut seulement encoder | lire les comptes | le PO |
 | Son propre vote après le PV | chacun relit le sien | le PO, le juriste |
@@ -176,3 +177,6 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
   premiers titulaires d'un lot ne se corrige pas.
 - 2026-12-25 : R7 et la suite corrigées dans le modèle, le PRD et le contrat, puis dans les stories, 90 devenues 112. Il
   reste la maquette de tous les écrans, puis la validation complète et l'accord du PO.
+- 2026-12-25 : maquette v2 de tous les écrans, puis passe commune : retours des écrans portés dans le modèle, le PRD, le
+  contrat, l'architecture et la sécurité, puis dans les stories, 112 devenues 120. Il reste à ajuster la maquette, puis la
+  validation complète et l'accord du PO.

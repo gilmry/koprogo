@@ -12,11 +12,12 @@ Pas de date promise. Une étape est finie quand sa preuve existe. Le détail est
 | Architecture et décisions | signées le 24 décembre 2026, complétées le même jour |
 | [Sécurité](docs/conception/securite.md) | menaces et 28 exigences écrites, rien à éprouver avant le code |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 24 décembre 2026, mise à jour ensuite ; vingt lectures à relire par le PO |
-| [Stories](docs/conception/stories/README.md) | 112, reprises le 25 décembre 2026, à relire |
-| [Validation croisée](docs/conception/validation.md) | CONCERNS le 25 décembre 2026 (commit `b4561dfa`), corrections faites, à relire |
+| [Stories](docs/conception/stories/README.md) | 120, reprises le 25 décembre 2026, à relire |
+| [Validation croisée](docs/conception/validation.md) | CONCERNS le 25 décembre 2026 (commit `b5d5b400`, 97 sur 100), corrections faites, à relire |
+| Maquette v2 | tous les écrans dessinés, à ajuster aux dernières stories |
 | [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne, avec des données fictives |
 
-Reste, dans l'ordre : relire les points ouverts, puis l'accord du PO.
+Reste, dans l'ordre : ajuster la maquette, une validation complète, relire les points ouverts, puis l'accord du PO.
 Aucun code avant la fin de cette étape.
 
 ## 0.1.0 : les ACP de moins de vingt lots
