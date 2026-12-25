@@ -195,3 +195,20 @@
 - **Pas fait** : la phrase prévue pour C8 n'est pas écrite dans le modèle, car elle promet aussi de corriger la
   date. Aucun juriste, aucun comptable n'a relu. Aucun code.
 - **Contrôles** : toujours 80 points d'API. 172 égalités recalculées par un script jetable, aucun écart.
+
+## Passe 10 : courriel ajouté à une fiche, et mots de la vente confirmée
+
+- **Autorisé par** : la mission du coordinateur. Décidé par délégation du PO.
+- **Fait** :
+  - FR-002 et FR-046 : l'administratrice ajoute un courriel à une fiche sans courriel et sans compte.
+    Refus dans les autres cas, annonce sur papier, aucun accord à être convoqué par courriel.
+  - § 3, § 12 et FR-043 : après la confirmation, une erreur sur la date de l'acte, le compromis, la
+    jouissance ou la procuration se règle entre les parties. Un nouveau transfert corrige l'acheteur ou
+    les droits, et prend effet au jour de l'acte rectificatif.
+- **Relu** : FR-020, FR-021 (accord) et FR-045 ne contredisent pas la règle. C8 du modèle et le PRD
+  disent la même chose sur la vente.
+- **Question ouverte** : une faute de frappe dans le courriel ajouté. La fiche a alors un courriel, donc
+  Sofia ne peut plus la compléter, et Omar n'a pas de compte pour la corriger.
+- **Contrôles** : `bash harness/ci.sh` vert avant les commits.
+- **Pas fait** : le modèle ne dit pas qu'une administratrice peut ajouter un courriel (A5, G2). Le
+  contrat, l'architecture et les stories suivent.
