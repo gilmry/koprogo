@@ -153,3 +153,18 @@ la seule exigence sans route. Cinq contrôles de plus dans le gate `conception` 
 
 **Limites** : le gate lit des textes d'exemple. Il ne voit ni l'ordre des vérifications dans le serveur, ni la durée d'une
 réponse. Il ne vérifie pas que le PRD et le contrat disent la même règle : cela se relit.
+
+## Sixième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API : `POST /personnes` corrige aussi l'adresse d'une fiche. Le gate
+`conception` a un contrôle de plus, `sensibles`, et trois contrôles étendus :
+
+| Contrôle | Ce qu'il voit |
+|---|---|
+| gestes sensibles | une route de la liste de FR-003 sans refus `code_recent_requis` en exemple, ou qui ne dit pas « quinze minutes » ; une route qui l'exige hors de la liste ; une liste différente dans le PRD ou dans `securite.md` |
+| exemples exigés | l'adresse corrigée, et l'envoi de deux choses à la fois |
+| geste sur une fiche | l'adresse avec un autre champ, ou sans motif ou version |
+| annonce à poster | une adresse corrigée annoncée par courriel, donnée à poster à une ACP, ou qui montre une adresse |
+
+**Limites** : la correspondance entre un geste et sa route est écrite dans le gate. Un geste neuf dans FR-003 le fait échouer
+tant qu'on ne lui donne pas sa route. Le gate ne voit pas si le serveur applique le délai : chaque story le prouve.

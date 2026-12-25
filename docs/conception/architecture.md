@@ -139,7 +139,7 @@ d'API par point d'API.
 
 Le PO a décidé ce que lit un comptable externe (T9), qui signe une requête (G23), qui dépose un rapport de
 contrôle (M22). Est décidé **par délégation du PO** : que le conseil propose un point en son nom (G23), que chacun
-annule son propre brouillon (A2), et onze lectures que le PO doit
+annule son propre brouillon (A2), et douze lectures que le PO doit
 [relire](matrice-des-roles.md#lectures-à-relire-par-le-po). La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
 l'origine de chaque changement.
 
@@ -201,6 +201,10 @@ ou encore à confirmer.
   rester sous le quota. La base tranche entre deux dépôts simultanés, pas une lecture faite avant d'écrire. Refusé, le
   fichier déjà envoyé au stockage est effacé (SEC-017).
 - **`gestes_du_serveur`** : le compte de l'application peut ajouter une ligne, jamais la modifier ni la supprimer.
+- **`journal_des_gestes`**, table technique qui s'ajoute à celles du PRD : une ligne par geste de la commande, par geste sur une fiche et par effacement, écrite dans la
+  transaction du geste. Un rang sans trou, le geste, les identifiants, le moment. Jamais le contenu, jamais le motif. En ajout
+  seul. Le travail de fond la sort sur la sortie standard, au moins une fois ; sa position est gardée à part (§ 9 bis).
+- **Un lien de vente** garde l'identifiant de la personne qui l'a créé : fermer son accès le retire.
 - **Courriel « à confirmer »** : la fiche garde son état et le moment de sa saisie. Il devient confirmé à l'usage du
   lien d'activation, dans la même transaction. Un renvoi du lien ne touche pas au moment de la saisie, un remplacement le
   recommence. Tant qu'il est à confirmer, le reste du produit reçoit « sans courriel » : une seule fonction le dit, et
@@ -209,9 +213,9 @@ ou encore à confirmer.
   une clé du coffre, sur le courriel sans espace et en minuscules : la fiche, elle, reste chiffrée. Le nouveau courriel
   qu'une personne se choisit n'y entre qu'une fois confirmé. S'il est pris d'ici là, son lien est refusé comme un lien
   expiré.
-- **`gestes_sur_les_fiches`** : la trace d'un courriel ajouté, remplacé ou retiré. Hors de toute ACP, en ajout seul comme
+- **`gestes_sur_les_fiches`** : la trace d'un courriel ajouté, remplacé ou retiré, ou d'une adresse corrigée. Hors de toute ACP, en ajout seul comme
   `gestes_du_serveur`. Le geste, l'identifiant de la fiche, celui de l'administratrice, le moment, le motif. Ni nom, ni
-  courriel. Aucune route ne la rend : l'exploitant seul la lit.
+  courriel, ni adresse. Aucune route ne la rend : l'exploitant seul la lit.
 - **Une ligne par dette de reprise**, avec son créancier, sa pièce et son identifiant. La payer l'éteint, sans créer
   de charge.
 - **Renvoyer un appel** : l'ancien passe à « renvoyé », le nouveau naît et l'annonce part, en une transaction. Le
@@ -249,8 +253,8 @@ adresse reste en service et reçoit un avertissement. `POST /activation`, avec l
 changement. Aucun mot de passe n'est demandé, aucune session n'est ouverte. Un jeton ne sert qu'à son usage. Sans
 confirmation, rien ne change. La réponse ne dit jamais que l'adresse est déjà celle d'une autre personne.
 
-**Saisir le courriel d'une fiche** : `POST /personnes`, à l'administratrice. Sans fiche visée, il inscrit. Avec une fiche
-visée, il ajoute, remplace ou retire le courriel, et rien d'autre.
+**Saisir le courriel ou l'adresse d'une fiche** : `POST /personnes`, à l'administratrice. Sans fiche visée, il inscrit. Avec
+une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adresse postale : une seule chose à la fois.
 
 ```
  titre ──► code récent ──► forme et motif ──► verrou sur la fiche ──► règles ──► écriture
@@ -265,7 +269,11 @@ visée, il ajoute, remplace ou retire le courriel, et rien d'autre.
   Refusé, rien n'a changé : ni la fiche, ni l'ancien lien, ni la trace.
 - **L'usage du lien prend le même verrou.** Le lien d'abord, le compte est ouvert et le geste est refusé. Le geste d'abord,
   l'ancien lien est refusé.
-- **Annonces** : une par ACP où la personne a un titre, à elle seule. Le syndic et le conseil voient qu'il faut la poster.
+- **Corriger l'adresse** suit le même ordre et le même verrou. Ni le courriel, ni son lien, ni son délai ne changent.
+- **Annonces d'une adresse corrigée** : l'administratrice la reçoit toujours dans la réponse, et la poste elle-même, à
+  l'ancienne et à la nouvelle adresse. Dans chaque ACP où la personne a un titre, le syndic et le conseil voient seulement
+  qu'une adresse a changé, sans la lire. Limite de la 0.1.0 : aucune réponse ne montre l'ancienne adresse.
+- **Annonces d'un courriel** : une par ACP où la personne a un titre, à elle seule. Le syndic et le conseil voient qu'il faut la poster.
   Si la personne n'a aucun titre, ou si dans une de ses ACP nul autre au syndic ou au conseil n'a de compte ouvert, la
   réponse la rend à l'administratrice (`annonce_a_poster`). Le serveur ne lit dans l'ACP que ce oui ou non.
 - **Limite** : cette annonce n'est rendue qu'une fois. Si la réponse se perd, l'administratrice refait le geste.
@@ -331,8 +339,8 @@ qu'elle attend. Correspondance avec l'annexe A d'ISO 27001:2022 :
 | A.5.9 inventaire | composants listés à chaque image (SBOM) | machines et services |
 | A.5.15 contrôle d'accès | titres, second facteur, comptes de base séparés | accès aux machines |
 | A.8.8 vulnérabilités | analyse des dépendances | correctifs du système |
-| A.8.13 sauvegardes | essai de restauration du schéma et des clés, commande qui rejoue les effacements | sauvegarder données et clés à deux endroits, les clés moins longtemps ; restaurer |
-| A.8.15 journaux | faits sans donnée personnelle, fin de chaque chaîne une fois par jour | garder hors de la machine, sans jeton |
+| A.8.13 sauvegardes | essai de restauration du schéma et des clés, commande qui rejoue effacements et accès fermés | sauvegarder données et clés à deux endroits, les clés moins longtemps ; restaurer |
+| A.8.15 journaux | faits sans donnée personnelle, fin de chaque chaîne une fois par jour, journal des gestes | garder hors de la machine, sans jeton ; rendre le journal des gestes après une restauration |
 | A.8.24 cryptographie | une clé par personne, par ACP et par pièce, preuve signée | le coffre et sa clé maîtresse, la liste des clés détruites |
 | A.8.32 changements | gates, étiquette, migrations compatibles | accord humain, retour arrière |
 
@@ -343,7 +351,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | Gate | Prouve | Quand |
 |---|---|---|
 | `secrets` | aucun secret dans le dépôt | déjà |
-| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; codes de refus cités par les documents ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; douze parcours joués sur le contrat et la matrice ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
+| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; codes de refus cités par les documents ; code récent sur chaque geste sensible de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; douze parcours joués sur le contrat et la matrice ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
 | `contrat`, `conformite` | code, écran et serveur suivent le contrat | squelette |
@@ -388,7 +396,8 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Bulletins notés en séance | confidentiel | oui, par identifiant | base | non ; montrés à qui tient la séance jusqu'au PV transmis, puis à chacun le sien |
 | Annonces | interne à l'ACP | identifiants | base | non |
 | Trace de la commande du serveur (`gestes_du_serveur`) | interne à l'exploitation | un identifiant ; motif libre | base | non ; lue par l'exploitant seul |
-| Trace des gestes sur un courriel (`gestes_sur_les_fiches`) | interne à l'exploitation | deux identifiants ; motif libre | base | non ; lue par l'exploitant seul |
+| Trace des gestes sur une fiche (`gestes_sur_les_fiches`) | interne à l'exploitation | deux identifiants ; motif libre | base | non ; lue par l'exploitant seul |
+| Journal des gestes (`journal_des_gestes`) | interne à l'exploitation | identifiants | base, et copie hors de la machine | non ; lu par l'exploitant seul |
 | Pièces | confidentiel | oui | stockage | oui, une clé par pièce, enveloppée par celle de l'ACP |
 | Preuve | interne à l'ACP | identifiants | base | non, signée |
 | Clés enveloppées | secret | non | base de clés | oui : clé maîtresse, ou clé de l'ACP pour une pièce |
@@ -410,6 +419,8 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Relais de courriel, choisi par Sluis dans l'Union | sortant | SMTP avec TLS | adresse, convocation, annonce ; lien d'activation, de mot de passe oublié ou de confirmation d'adresse ; avertissement à l'ancienne adresse. Ni montant, ni IBAN, ni donnée d'un autre dans le courriel | oui | FR-002, FR-003, FR-021, FR-045, FR-046 |
 | Notaire, par lien signé | entrant | HTTPS | un dossier de vente | oui | FR-043 |
 | Sluis, journaux | sortant | sortie standard, lue par Sluis | faits sans donnée personnelle ; chaque jour, rang et empreinte de fin de chaque chaîne | selon Sluis | FR-041, SEC-008 |
+| Sluis, journal des gestes | sortant | sortie standard, lue par Sluis | rang, geste, identifiants, moment. Ni nom, ni contenu, ni motif | selon Sluis | FR-045, FR-050, SEC-024 |
+| Sluis, journal des gestes, après une restauration | entrant | fichier donné à la commande du serveur | les mêmes lignes | selon Sluis | FR-045, ADR 0071 |
 | Sluis, sauvegarde des clés détruites | sortant | lecture de la base de clés | identifiants de clés détruites | selon Sluis | FR-045, SEC-024 |
 
 Un lien reçu par courriel ouvre un compte : c'est la donnée la plus sensible que le relais voit passer. D'où sa durée
@@ -463,21 +474,45 @@ la dette de reprise, est refusé.
 
 ## 9 bis. La commande du serveur
 
-Trois gestes n'ont pas de route (FR-050,
-[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#cinquième-amendement-du-2026-12-25)) :
+Ces gestes n'ont pas de route (FR-050,
+[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#sixième-amendement-du-2026-12-25)) :
 
 | Geste | Motif | Refusé si |
 |---|---|---|
 | Créer la première administratrice | non | il en existe une |
 | Relancer cette création, avec un autre courriel | oui | un compte d'administratrice est ouvert |
+| Ajouter une autre administratrice | oui | il n'en existe aucune ; le courriel est sur la fiche d'une autre personne |
 | Retirer un second facteur perdu | oui | la personne n'en a pas |
-| Fermer un accès | oui | le compte de la personne n'est pas ouvert |
+| Fermer un accès, avec l'adresse vérifiée | oui | le compte de la personne n'est pas ouvert ; l'adresse manque |
+| Rejouer le journal après une restauration | non | le journal est absent, illisible, ou un rang manque |
 
 - **Relancer** : la même fiche, jamais une seconde. L'ancien lien est annulé, un nouveau part. Cela vaut aussi quand le
   courriel a été effacé après quatre-vingt-dix jours, et pour l'unique administratrice dont l'accès a été fermé.
-- **Fermer un accès** retire tout ce qui en dépend : sessions, liens, mot de passe, second facteur, codes de secours,
-  courriel, nouveau courriel en attente, et l'accord de convocation dans chaque ACP. La fiche reste, sans courriel. Les titres
-  et les actes validés ne bougent pas. L'administratrice peut ensuite saisir un courriel, comme au § 4.
+- **Ajouter une administratrice** : si la personne a déjà une fiche, la commande la vise et n'en crée pas d'autre. Sinon elle
+  en crée une, avec un courriel à confirmer. Les administratrices en place sont prévenues par courriel.
+- **Administratrice qui part** : la fermeture de son accès met fin à sa qualité d'administratrice. Ses autres titres ne
+  changent pas. Si c'est la dernière, la commande avertit, et ferme. La création se relance alors, et rend la qualité sur
+  la même fiche. Limite de la 0.1.0 : pour donner la place à une autre personne, l'ajouter avant de fermer. La commande le
+  rappelle.
+
+### Fermer un accès
+
+En une transaction :
+
+1. **Fiche** : l'adresse vérifiée y est inscrite, le téléphone et le courriel sont effacés, et le nouveau courriel en attente.
+2. **Accès** : sessions, liens, mot de passe, second facteur et codes de secours retirés.
+3. **Dans chaque ACP** : fin de l'accord de convocation, retrait des liens de vente que cette personne a créés, annonce.
+4. **Liste rendue à l'exploitant** : les délégations et les changements de compte bancaire faits depuis l'ouverture de cet
+   accès. L'ACP, l'identifiant de l'acte, son moment. Ni IBAN, ni nom. Rien n'est annulé. Une liste vide se dit.
+5. **Trace et journal**.
+
+La fiche reste, sans courriel. Les titres et les actes validés ne bougent pas. L'administratrice peut ensuite saisir un
+courriel, comme au § 4. La commande attend que la ligne du journal soit sortie, et dit si elle ne l'est pas encore.
+
+**L'avis sur papier** : l'exploitant le poste lui-même, à l'adresse vérifiée. Les ACP voient seulement l'annonce, dans les
+mêmes cas que pour un second facteur retiré.
+
+### Règles communes
 
 - **Où** : dans l'image du produit, à côté de `migrate`. Elle utilise les mêmes cas d'usage, le même domaine et le même
   compte de base que le serveur, sans privilège de plus.
@@ -488,18 +523,48 @@ Trois gestes n'ont pas de route (FR-050,
 - **Deux lancements en même temps** : la base n'accepte qu'une seule « première administratrice ». Le second est refusé et
   ne laisse aucune fiche. Pour un retrait, le second trouve un second facteur déjà retiré : refusé, rien n'est annoncé. Pour
   une fermeture, il trouve un compte qui n'est plus ouvert : de même.
-- **Dans plusieurs ACP** : la transaction ouvre l'accès à une ACP, y écrit, puis passe à la suivante. Elle n'y lit rien.
-  Une fermeture y écrit deux choses, et rien d'autre : l'annonce et la fin de l'accord de convocation. Les autres gestes
-  n'y écrivent que l'annonce.
-- **Qui est prévenu d'une fermeture** : la personne, sur papier, et ses ACP dans les mêmes cas que pour un second facteur
-  retiré. Dans chaque ACP où elle a un titre, le syndic et le conseil voient qu'il faut lui poster l'annonce. Limite de la
-  0.1.0 : si nul autre n'y a de compte ouvert, ou si elle n'a aucun titre, le produit ne montre cette annonce à personne.
-  La commande le dit, et l'exploitant prévient la personne hors du produit.
+- **Dans plusieurs ACP** : la transaction ouvre l'accès à une ACP, y écrit, puis passe à la suivante. Une fermeture y écrit
+  trois choses, et rien d'autre : l'annonce, la fin de l'accord de convocation, le retrait des liens de vente. Elle n'y lit
+  que ces liens et la liste à relire. Les autres gestes n'y écrivent que l'annonce, et n'y lisent rien.
 - **Trace** : une ligne dans `gestes_du_serveur`, en ajout seul, que la base refuse de modifier ou de supprimer au compte
   de l'application. Le geste, l'identifiant de la personne, le moment, le
   motif. Ni nom, ni courriel, ni secret, ni lien. La commande demande de ne nommer personne dans le motif.
 - **Journal** : le geste, l'identifiant et le moment. Jamais le motif, qui est un texte libre.
-- **À l'écran de la commande** : l'issue et l'identifiant. Le lien d'activation part par courriel seulement.
+- **À l'écran de la commande** : l'issue, l'identifiant et les listes dites ici. Le lien d'activation part par courriel
+  seulement.
+
+### Garder les traces cinq ans
+
+`gestes_du_serveur`, `gestes_sur_les_fiches` et `journal_des_gestes` se gardent cinq ans, durée à confirmer par un juriste.
+Une ligne se lit encore à cinq ans, et disparaît le lendemain.
+
+- **Qui supprime** : le compte propriétaire, par une étape à part, à côté de `migrate`, que Sluis lance chaque jour. Le
+  serveur ne le fait pas : son compte ne peut rien supprimer dans ces tables.
+- **Ce que la base tient** : un déclencheur refuse toute suppression d'une ligne de moins de cinq ans, même à ce compte, et
+  toute modification.
+
+### Après une restauration
+
+Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé hors de la machine
+([ADR 0071](../adr/0071-livraison-a-sluis.md#second-amendement-du-2026-12-25)), dit ce qui s'est passé depuis.
+
+```
+ base restaurée, marquée ──► rejeu du journal ── échec ──► le service reste fermé, la commande dit pourquoi
+        « pas prêt »               │ réussi
+                                   └──► marque retirée ──► liste des fiches à revoir ──► réouverture
+```
+
+1. **Marque** : la restauration la pose avant de démarrer le serveur. Tant qu'elle y est, il ne se dit pas « prêt ».
+2. **Lecture** : le journal reprend au rang qui suit le dernier de la base. Absent, illisible ou troué : tout s'arrête.
+3. **Rejeu** : les effacements et les fermetures, dans l'ordre des rangs, en une transaction. Une ligne déjà dans la base est
+   passée : rejouer deux fois donne le même état. Sessions, liens et jetons de la sauvegarde sont annulés.
+4. **Liste rendue à l'exploitant** : les fiches modifiées depuis la sauvegarde, avec le geste et le moment. Il la transmet à
+   l'administratrice, qui refait les gestes utiles. Le service peut rouvrir avant. Les gestes de la commande qui ne se
+   rejouent pas y sont aussi : l'exploitant les refait.
+
+Une fermeture rejouée efface l'accès et le téléphone. L'adresse vérifiée n'est pas dans le journal : la fiche est donc dans
+la liste. **Limite de la 0.1.0** : une ligne pas encore sortie au moment de la panne est perdue avec la machine. Chaque jour,
+le journal du serveur dit le dernier rang : une fin coupée se voit au jour près.
 
 ## 10. Menaces
 
@@ -518,7 +583,7 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-004** | Prendre un compte par essais ou vol de mot de passe (S) | ralentissement, mots de passe connus refusés, second facteur, code à usage unique | FR-003 |
 | **SEC-005** | Garder une session volée (S) | révocation immédiate, cookie strict, douze heures au plus | FR-003 |
 | **SEC-006** | Savoir si une personne a un compte (I) | même réponse, même durée, sur toutes les routes | FR-002, FR-003, FR-006 |
-| **SEC-007** | Retoucher ou supprimer un acte en base (T, R) | déclencheur, puis chaîne signée ; trace du serveur en ajout seul | FR-011, FR-041, FR-050 |
+| **SEC-007** | Retoucher ou supprimer un acte en base (T, R) | déclencheur, puis chaîne signée ; traces des gestes en ajout seul, gardées cinq ans | FR-011, FR-041, FR-050 |
 | **SEC-008** | Couper la fin de la chaîne (T, R) | dernière empreinte imprimée sur les documents remis, et gardée hors de la base | FR-041 |
 | **SEC-009** | Valider un acte sans preuve, à moitié, ou sur un constat remplacé (R, T) | une seule transaction, un seul verrou par vente | FR-041, FR-043 |
 | **SEC-010** | Envoyer une majorité, une part ou une ACP depuis l'écran (T) | champ inconnu refusé, calcul au serveur | FR-020, FR-031 |
@@ -535,7 +600,7 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-021** | Rejouer la demande d'un autre pour lire sa réponse (I, T) | clé liée à la personne, au titre et au contenu ; accès vérifié avant | FR-005, contrat |
 | **SEC-022** | Faire exécuter un texte : base, écran, document, tableur, courriel (T, E) | paramètres liés, texte échappé, politique de contenu, cellules neutralisées | FR-020, FR-035, FR-046 |
 | **SEC-023** | Falsifier un vote, ou lire celui d'un voisin (T, I) | bulletins relus avant le PV, fermés ensuite à tous, chacun relisant le sien seul, correction tracée, empreinte sur le PV imprimé | FR-023, FR-024 |
-| **SEC-024** | Faire revenir par une sauvegarde ce qui était effacé ou révoqué (I, E) | effacements rejoués, sessions et liens annulés, clés gardées à part et moins longtemps | FR-045, A.8.13 |
+| **SEC-024** | Faire revenir par une sauvegarde ce qui était effacé ou révoqué (I, E) | effacements et accès fermés rejoués avant la réouverture, sessions et liens annulés, clés gardées à part et moins longtemps | FR-045, FR-050, A.8.13 |
 | **SEC-025** | Obtenir un secret ou une clé, ou signer à la place du produit (I, S) | un secret par usage, aucun par défaut, clés non exportables | FR-041, squelette |
 | **SEC-026** | Entrer par une dépendance ou une image modifiée (T, E) | versions figées, composants listés, empreinte, faille grave bloquante | `plancher` |
 | **SEC-027** | Taire ou noyer l'annonce d'un geste grave (R) | annonce écrite avec l'acte, geste sensible nommé en premier | FR-046, FR-050 |
@@ -627,7 +692,7 @@ module, ni table, ni champ. Deux manques à traiter avec la première brique, pa
 | TVA comprise dans la charge | un comptable | l'incrément 3 |
 | Ordre des dettes éteintes, avoir, dette de reprise, vendeur après l'acte, appel renvoyé, dette née à la validation, roulement permanent, écart des frais extraordinaires | un comptable | l'incrément 3 |
 | Qui porte des frais extraordinaires après une vente ; correction par un nouveau transfert ; à qui s'adresse l'appel d'un lot à plusieurs titulaires | un juriste | l'incrément 3 |
-| Onze lectures décidées par délégation | PO | la validation des stories |
+| Douze lectures décidées par délégation | PO | la validation des stories |
 | Effacer une seule pièce : qui, quand, à quelle demande | juriste, puis PO | la première donnée réelle |
 | Questions de droit du modèle, § 13 | un juriste | la fin de l'incrément 2 |
 | Mémoire, latence, trente ACP pour un syndic | mesure | la fin de l'incrément 1 |

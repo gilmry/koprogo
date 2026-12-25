@@ -177,3 +177,18 @@ Décidé **par délégation du PO**. Il remplace le point 3 du troisième amende
 
 2. **`AccesRegistre` n'ouvre pas les annonces d'une ACP.** La réponse au geste rend celle qui en naît, et aucune autre. Cette
    lecture est à [relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+
+## Sixième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il remplace la table du cinquième amendement. La liste reste fermée à deux cas d'usage.
+
+| Cas d'usage | Écrit dans chaque ACP | Y lit |
+|---|---|---|
+| La commande du serveur, pour fermer un accès | l'annonce, la fin de l'accord de convocation, le retrait des liens de vente créés sous cet accès | ces liens ; les délégations et les changements de compte faits sous cet accès : identifiant et moment |
+| La commande du serveur, pour ses autres gestes | l'annonce, s'il y en a une | rien |
+| Le geste de l'administratrice sur une fiche | l'annonce | pour un courriel, par oui ou non : une autre personne, au syndic ou au conseil, a-t-elle un compte ouvert ? Pour une adresse, rien |
+
+1. **La liste à relire va à l'exploitant**, à l'écran de la commande, sans IBAN ni nom. Aucune route ne la rend.
+2. **Le syndic et le conseil voient qu'une adresse a changé**, sans la lire. Cette lecture est à
+   [relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+3. **Geste sensible** : la liste est celle de FR-003. Le contrat porte le refus sur chacune de ses neuf routes.

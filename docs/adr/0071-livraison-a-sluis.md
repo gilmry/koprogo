@@ -1,6 +1,6 @@
 # ADR 0071 : KoproGo livre une image, Sluis l'exploite
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé jusqu'au 2026-12-25, voir en fin de page
 - **Date**: 2026-12-24
 - **Irréversible** : le lien entre branches et environnements, une fois un environnement réel ouvert
 - **Track**: Infrastructure
@@ -69,3 +69,29 @@ première donnée réelle. Ce sont des exigences : rien n'est encore en place, n
 
 Le partage complet est dans [sécurité, § 4](../conception/securite.md#4-segmentation-des-flux). Les durées de sauvegarde
 restent à fixer avec Sluis.
+
+## Second amendement du 2026-12-25
+
+Décidé **par délégation du PO** (FR-045, FR-050). Ce sont des exigences : rien n'est encore en place, ni prouvé.
+
+| KoproGo donne | Sluis garantit | Pourquoi |
+|---|---|---|
+| un journal des gestes, sur la sortie standard : effacements, gestes de la commande du serveur, gestes sur les fiches. Rang, geste, identifiants, moment | le garder hors de la machine, hors de portée du compte de l'application, aussi longtemps que la plus ancienne sauvegarde, et cinq ans au plus | une sauvegarde ne sait rien de ce qui l'a suivie |
+| une marque dans la base restaurée, et la commande qui rejoue le journal puis la retire | poser la marque avant de démarrer le serveur, donner le journal à la commande | tant que la marque y est, le serveur ne se dit pas « prêt » |
+| une étape qui supprime les traces de plus de cinq ans | la lancer chaque jour, avec le compte propriétaire | la durée se tient sans droit de plus pour le serveur |
+
+1. **Avant la réouverture**, la commande rejoue les effacements et les accès fermés. Journal absent, illisible, ou avec un rang
+   manquant : elle échoue, le dit, et le service ne rouvre pas.
+2. **La commande liste à l'exploitant les fiches modifiées depuis la sauvegarde** : identifiants, geste, moment. Il les transmet
+   à l'administratrice, qui refait les gestes utiles. Le service peut rouvrir avant.
+3. **Le journal ne porte jamais le contenu** : ni nom, ni courriel, ni adresse, ni motif.
+4. **La liste des clés détruites reste gardée à part** (premier amendement). Les deux se rejouent ensemble.
+
+| D'où rejouer | Pour | Contre |
+|---|---|---|
+| La base restaurée seule | rien à garder ailleurs | elle ignore ce qui a suivi la sauvegarde |
+| Un journal complet, avec le contenu | tout revient seul | des données personnelles de plus, hors de la machine |
+| **Un journal d'identifiants (retenu)** | aucun contenu hors de la base | les gestes sur les fiches se refont à la main |
+
+**Limite de la 0.1.0** : une ligne pas encore sortie au moment de la panne est perdue. Chaque jour, le journal dit son dernier
+rang, à côté de la fin des chaînes : une fin coupée se voit au jour près.

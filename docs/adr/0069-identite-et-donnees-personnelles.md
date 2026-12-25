@@ -186,3 +186,30 @@ Décidé **par délégation du PO**. Il remplace le point 1 du troisième amende
 
 **Limites** : l'annonce rendue à l'administratrice ne l'est qu'une fois. L'avis d'une fermeture peut n'être montré à personne
 dans le produit : l'exploitant prévient alors la personne lui-même.
+
+## Sixième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète les points 2, 5, 6 et 8 du cinquième amendement, et remplace son point 9.
+
+1. **Adresse d'une fiche** : tant que le compte n'est pas ouvert, l'administratrice la corrige aussi, aux mêmes conditions
+   qu'un courriel. Un geste change une seule chose. Elle poste elle-même l'annonce, à l'ancienne et à la nouvelle adresse.
+2. **Autre administratrice** : la commande l'ajoute, avec motif et trace. Une fiche existante est visée, jamais doublée. Les
+   administratrices en place sont prévenues par courriel. La création de la première refuse toujours s'il en existe une.
+3. **Fermer un accès** : la commande reçoit l'adresse vérifiée avec l'identité, l'inscrit et efface le téléphone. Elle retire
+   aussi les liens de vente créés sous cet accès. Elle liste à l'exploitant les délégations et les changements de compte
+   bancaire faits sous cet accès, sans les annuler.
+4. **Administratrice qui part** : la fermeture met fin à sa qualité. La commande avertit si c'est la dernière. Pour l'unique, la
+   création relancée la lui rend, sur la même fiche. Ses autres titres ne changent pas.
+5. **Qui est prévenu d'une fermeture** : ses ACP comme pour un second facteur retiré, et la personne sur papier. L'exploitant
+   poste cet avis, à l'adresse vérifiée. L'annonce ne dit pas le motif.
+6. **Garde des traces** : cinq ans, à confirmer par un juriste. Le compte propriétaire supprime ensuite, par une étape
+   quotidienne à côté de `migrate`. La base refuse la suppression d'une ligne plus jeune.
+
+| Qui supprime les traces | Pour | Contre |
+|---|---|---|
+| Le serveur | rien à lancer de plus | son compte pourrait supprimer une trace |
+| L'exploitant, à la main | rien à construire | un oubli, et la durée n'est pas tenue |
+| **Une étape quotidienne, compte propriétaire (retenue)** | le serveur garde l'ajout seul | une étape de plus à lancer par Sluis |
+
+**Limites** : aucune réponse ne montre l'ancienne adresse, l'administratrice la reprend de ses papiers. L'annonce rendue ne
+l'est qu'une fois.
