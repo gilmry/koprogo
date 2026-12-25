@@ -1423,7 +1423,9 @@ lots.
     délégation du PO)
   - **Après une restauration** : la commande liste à l'exploitant les fiches modifiées depuis la
     sauvegarde (identifiants, geste, moment) ; il les transmet à l'administratrice, qui refait les
-    gestes utiles. Le service peut rouvrir avant. (Décidé par délégation du PO)
+    gestes utiles. La même liste porte les gestes de la commande qui ne se rejouent pas (FR-050), comme un
+    second facteur retiré ou une administratrice ajoutée : l'exploitant les refait. Le service peut rouvrir
+    avant. (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : lecture, correction ; nouveau courriel confirmé ; adresse corrigée par la personne, une
     fois son compte ouvert ; sauvegarde restaurée, journal rejoué, puis service rouvert.
@@ -1432,11 +1434,13 @@ lots.
   - `@edge` : nom présent dans un PV, réponse suspendue à l'avis du juriste ; sauvegarde d'avant un
     effacement et d'avant une fermeture, les deux sont rejoués ; journal rejoué deux fois, même résultat ;
     adresse d'Omar corrigée après la sauvegarde, sa fiche est dans la liste, le service rouvre, puis Sofia
-    refait le geste ; aucune fiche modifiée, la liste est vide et le dit.
+    refait le geste ; second facteur de Bruno retiré et administratrice ajoutée après la sauvegarde :
+    les deux gestes sont dans la liste, et l'exploitant les refait ; rien depuis la sauvegarde, la liste
+    est vide et le dit.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
     remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
     restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; le
-    journal et la liste des fiches ne contiennent ni nom, ni courriel, ni adresse, ni motif.
+    journal et la liste ne contiennent ni nom, ni courriel, ni adresse, ni motif.
 
 #### FR-046 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu de ce qui change qui peut
@@ -1513,13 +1517,17 @@ lots.
     relance avec un autre courriel et un motif. Elle garde la fiche, annule l'ancien lien et en envoie un
     nouveau. Une fois le compte ouvert, elle refuse. Elle ne crée jamais une seconde fiche.
   - **Autre administratrice.** S'il en existe une, la création de la première est toujours refusée. Une
-    autre commande en ajoute, avec un motif et une trace. Si la personne a déjà une fiche, la commande la
-    vise et n'en crée pas d'autre. Sinon elle en crée une, avec un courriel à confirmer (FR-002). Les
-    administratrices en place sont prévenues par courriel.
+    autre commande en ajoute, avec un motif et une trace. Elle marche aussi quand il n'en reste aucune.
+    Elle n'est refusée que si aucune n'a jamais été créée : c'est alors la commande de création. Si la
+    personne a déjà une fiche, la commande la vise et n'en crée pas d'autre. Sinon elle en crée une, avec
+    un courriel à confirmer (FR-002). Les administratrices en place sont prévenues par courriel. S'il n'en
+    reste pas, personne n'est à prévenir.
   - **Administratrice qui part** : la commande ferme son accès, comme ci-dessous. Si c'est la dernière,
     elle avertit, et ferme. La fermeture de son accès met fin à sa qualité d'administratrice.
     Pour l'unique, la commande de création relancée la lui rend, sur la même fiche. Ses autres
     titres ne changent pas. (Décidé par délégation du PO)
+  - Il est conseillé, pas obligatoire, d'ajouter la remplaçante avant de fermer l'accès de la dernière. La
+    commande le rappelle dans son avertissement.
   - Sofia inscrit ensuite une ACP, et n'y a aucun titre.
   - **Second facteur perdu.** Bruno a perdu son téléphone et ses codes de secours. Une administratrice
     vérifie son identité hors du produit, puis demande le retrait à l'exploitant du serveur, qui seul
@@ -1568,7 +1576,8 @@ lots.
     motif ; retrait pour une personne qui n'a pas de second facteur, refusé et rien n'est annoncé ;
     fermeture pour une personne dont le compte n'est pas ouvert, refusée et rien n'est annoncé : son
     courriel se remplace selon FR-002 ; créer une première administratrice alors qu'il en existe une
-    autre, refusé ; ajout sans motif ; fermeture sans adresse postale ; courriel de la nouvelle
+    autre, refusé ; ajout sans motif, même quand il n'en reste aucune ; ajout alors qu'aucune n'a jamais
+    été créée, refusé et rien ne change ; fermeture sans adresse postale ; courriel de la nouvelle
     administratrice déjà sur la fiche d'une autre personne, refusé.
   - `@edge` : lien d'activation expiré, Sofia en demande un autre par « mot de passe oublié » et y
     arrive ; commande lancée deux fois en même temps, une seule administratrice existe ; relais de
@@ -1584,9 +1593,11 @@ lots.
     Bruno avant la fermeture reste tel quel ; une administratrice sur deux part, son accès est fermé sans
     avertissement, et, son compte rouvert, elle n'est plus administratrice ; la dernière part, la commande
     avertit et ferme, puis la création relancée lui rend sa qualité sur la même fiche, ses autres titres
-    inchangés ; Nadia, copropriétaire, devient administratrice, sa fiche reste la seule ; Bruno avait
-    confié une délégation et changé le compte de l'ACP, la commande les liste, et les deux restent ; Bruno
-    n'en a fait aucun, la liste est vide et le dit ; trace présente à cinq ans, supprimée le lendemain.
+    inchangés ; la dernière est partie, une autre personne est ajoutée avec un motif : elle active son
+    accès, la trace existe et aucun courriel de prévenance ne part ; Nadia, copropriétaire, devient
+    administratrice, sa fiche reste la seule ; Bruno avait confié une délégation et changé le compte de
+    l'ACP, la commande les liste, et les deux restent ; Bruno n'en a fait aucun, la liste est vide et le
+    dit ; trace présente à cinq ans, supprimée le lendemain.
   - `@security` : aucune route ne crée une administratrice, ni ne retire le second facteur d'une autre
     personne ; un serveur neuf refuse toute connexion ; Sofia ne peut pas agir avec le seul mot de passe ;
     les sessions ouvertes de Bruno sont refusées aussitôt ; la commande n'affiche ni mot de passe, ni
