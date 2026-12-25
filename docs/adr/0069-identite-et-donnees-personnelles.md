@@ -272,3 +272,21 @@ Décidé **par délégation du PO**. Il précise le point 4 du neuvième amendem
 2. **Comparer un nom** : une seule fonction du domaine, employée à la confirmation d'un constat. Majuscules, accents, espaces et
    traits d'union ne comptent pas. Tout autre écart compte.
 3. **Un nom mal écrit** se corrige avant la confirmation : la fiche par la commande, le constat par un constat qui le remplace.
+
+## Onzième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète le dixième amendement, et remplace la liste du point 3 du septième (A5, C8, S5).
+
+1. **La fiche d'une administratrice** : son courriel et son adresse ne changent que par la commande du serveur, tant que son compte
+   n'est pas ouvert. Compte ouvert, la personne les change elle-même. L'adresse est un geste de plus de la commande, avec motif et
+   trace. L'exploitant poste l'avis à l'ancienne et à la nouvelle adresse.
+2. **Le courriel d'un syndic**, ou du représentant d'une société syndic, au compte pas ouvert : ajouté, remplacé ou retiré, il est annoncé à
+   tous les copropriétaires de chaque ACP où ce titre est inscrit, sans être montré. Le délai du syndic repart (C8).
+3. **Comparer un nom** : les apostrophes, droites ou courbes, ne comptent pas non plus.
+4. **Comparer un courriel** : sans majuscules. La fiche confirmée porte celui du constat, ou aucun. Si le constat n'en donne pas, une fiche
+   inscrite depuis ce constat n'en porte pas à la confirmation.
+5. **Après une restauration**, un second facteur retiré est rejoué. L'exploitant refait à la main : une administratrice ajoutée, son
+   adresse corrigée, une pièce retirée, un nom corrigé
+   ([ADR 0071](0071-livraison-a-sluis.md#sixième-amendement-du-2026-12-25)).
+6. **Un mot de passe, un second facteur, des codes de secours ou un courriel changés depuis la sauvegarde** : l'ancien ne sert plus. L'accès se
+   rouvre par les voies ordinaires.

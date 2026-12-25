@@ -122,3 +122,31 @@ Décidé **par délégation du PO**. Il complète le point 1 du quatrième amend
 3. **Le journal ne porte ni nom, ni nom de fichier, ni motif** : l'exploitant les redonne.
 4. **Ce que Sluis garantit ne change pas** : clés sauvegardées à part et moins longtemps, liste des clés détruites et journal gardés
    hors de la machine. Une pièce retirée reste chiffrée dans les sauvegardes, jusqu'à la fin de celles de sa clé.
+
+## Sixième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète les amendements précédents, et remplace la liste du point 1 du cinquième (FR-003, FR-041,
+FR-045, FR-050). Ce sont des exigences : rien n'est encore en place, ni prouvé.
+
+| KoproGo donne | Sluis garantit |
+|---|---|
+| des délais, des codes et des dates lus sur la seule horloge de la machine, jamais sur l'écran | cette horloge est réglée sur une source de temps, et son écart est surveillé |
+| une commande du serveur et une étape de migration, sans route | l'accès à la machine, aux bases, au coffre, aux sauvegardes et aux journaux est nominatif : un compte par personne, jamais partagé, et chaque accès laisse une trace hors de la machine |
+| trois signaux : chaîne rompue, coffre injoignable, file de courriels bloquée | trois alertes, chacune reçue par une personne nommée ; un essai daté de chacune |
+
+**Ce que porte le journal hors de la machine**, par geste, identifiants et moment, jamais le contenu :
+
+1. effacements, accès fermés, autres gestes de la commande et gestes sur les fiches, comme avant ;
+2. la fin d'un titre ou d'une délégation ;
+3. un mot de passe, un second facteur, des codes de secours ou un courriel changés. Un code de secours utilisé compte comme un changement.
+
+**Au rejeu, avant la réouverture** :
+
+1. la fin d'un titre ou d'une délégation est refaite. Un titre que la sauvegarde ne connaît pas s'inscrit de nouveau ;
+2. l'ancien mot de passe, l'ancien second facteur et les anciens codes ne servent plus. Une fiche dont le courriel avait changé n'en a
+   plus, et son compte n'est plus ouvert ;
+3. **un second facteur retiré par la commande est rejoué.** Il sort de la liste que l'exploitant refait. Cette liste garde quatre
+   gestes : une administratrice ajoutée, son adresse corrigée, une pièce retirée, un nom corrigé ;
+4. les quinze jours repartent pour un syndic dont le titre est inscrit de nouveau, ou dont le courriel est ressaisi (C8).
+
+L'écart d'horloge admis et le délai de chaque alerte restent à fixer avec Sluis.

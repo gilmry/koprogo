@@ -221,3 +221,25 @@ en plus (C8).
 |---|---|---|
 | Un droit retiré à l'ouverture de l'accès | refusé tôt | lu hors du verrou, donc dépassé si un constat arrive entre-temps |
 | **Dans le geste, sous le verrou (retenu)** | juste au moment de l'écriture | un test par cas d'usage, le type ne suffit pas |
+
+## Neuvième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète le huitième amendement, et remplace le point 3 du sixième (T10, B2, B3, A5).
+
+1. **Inscrire ou confirmer un titre** reçoit l'`AccesRegistre` avec la personne connectée. Sous le verrou de l'ACP, le cas d'usage relit
+   qui a tenu la séance, déposé son PV ou la requête, ou préparé la délégation. Si cette personne en est, il refuse. Le lien se cherche
+   par le titre préparé et par la pièce.
+2. **Exceptions** : un jugement, toujours. Un PV d'avant l'inscription de l'ACP et le ROI, jusqu'au premier titre de syndic.
+3. **Valider un acte de base** reçoit le même accès. Après le premier titre de syndic, une personne qui a écrit ou corrigé le brouillon ne
+   le valide pas, quel que soit le changement. Les auteurs du brouillon se relisent sous le verrou.
+4. **Inscrire un mandataire** : jamais la personne connectée elle-même.
+5. **La fiche d'une administratrice** : aucune route n'en change le courriel ni l'adresse, sauf ceux de la personne elle-même. La
+   commande du serveur le fait.
+6. **Geste sensible** : la liste est celle de FR-003. Le contrat porte le refus sur chacune de ses treize routes.
+
+L'auteur gardé est une personne, jamais un titre ni une société.
+
+| Quels actes de base une autre personne valide | Pour | Contre |
+|---|---|---|
+| Ceux qui changent les lots, leur nature, leurs quotités ou le total | moins de gestes à deux | une liste de champs à tenir à jour |
+| **Tous, après le premier titre de syndic (retenu)** | une seule règle, sans liste | un geste à deux pour une simple date |

@@ -239,3 +239,18 @@ Décidé **par délégation du PO**. Il complète les points 3, 4 et 7 du sixiè
 | **Un jour calculé sous le verrou (retenu)** | toujours celui des titres et des annonces inscrits | relire la suite des titres à chaque constat |
 
 **Limite de la 0.1.0** : ce verrou n'est pas éprouvé. Il l'est avec l'incrément qui l'introduit.
+
+## Huitième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète le septième amendement (B2, C8, T10).
+
+1. **Un numéro de l'acte remplacé garde l'identifiant de son lot**, dans tout acte qui le remplace, donc ses titulaires et ses montants.
+   `issu_de` ne donne pas ce numéro à un autre lot. Un lot réuni à un autre peut garder le sien.
+2. **Un lot neuf**, ajouté après le premier titre de syndic, reçoit ses titulaires par un constat, comme un lot né d'une correction, même après
+   une clôture. Aucun montant ne passe.
+3. **Un lot déjà dans l'acte avant ce titre**, et sans titulaire, s'inscrit encore sans constat.
+4. **Le verrou de l'ACP** vaut aussi pour écrire ou corriger un brouillon d'acte de base, signer un PV, inscrire, confirmer ou clore
+   tout titre, et changer le courriel d'un syndic dont le compte n'est pas ouvert. Ce dernier geste prend d'abord le verrou de la fiche,
+   puis celui de chaque ACP, dans l'ordre de leurs identifiants.
+
+**Limite de la 0.1.0** : ces verrous ne sont pas éprouvés. Ils le sont avec l'incrément qui les introduit.

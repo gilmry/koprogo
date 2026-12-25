@@ -207,3 +207,18 @@ Une étape de parcours peut porter deux champs de plus : `nomme`, les personnes 
 
 **Limites** : le contrat n'a pas de champ qui dise si la reprise est inscrite. Le gate le lit dans le nom de l'exemple. Il ne compare
 ni les droits, ni les parts, ni l'écriture d'un nom. Dans un parcours, le délai est dit, pas mesuré.
+
+## Neuvième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| exemples exigés | cinq refus : titre inscrit ou confirmé par qui l'a préparé, acte de base validé par qui l'a écrit, numéro de lot repris par un autre, fiche d'une administratrice, mandataire inscrit pour soi |
+| annonces | `mandataire_inscrit`, `decision_annulee`, `paiement_contre_passe` |
+| gestes sensibles | treize routes |
+| validation | le modèle, le PRD et le contrat disent la même règle sur tout acte de base, sans condition de plus |
+| parcours | plusieurs administratrices ; qui a tenu la séance, déposé le PV ou la requête, ou préparé la délégation, et qui inscrit ou confirme ce titre ; qui a écrit ou corrigé un acte de base et le valide après le premier titre de syndic. Un jugement est libre ; toute autre pièce déposée l'est jusqu'à ce titre |
+
+**Limites** : un parcours ne dit pas la nature d'une pièce. Le gate prend pour jugement celle qu'un jugement inscrit cite. Le contrat ne
+rend pas l'auteur d'un brouillon d'acte : l'écran l'apprend par le refus.
