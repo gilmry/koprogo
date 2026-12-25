@@ -36,6 +36,7 @@ COORDONNEES = {
 }
 CHAMPS = ("En tant que", "Exigences", "Points d'API", "Après", "Couches", "Critère", "Tests")
 CASES = {"oui", "non", "soi", "confié", "décision", "partiel"}
+SECURITE = "docs/conception/securite.md"
 # Une exigence sans route, déclarée une à une avec sa décision. Elle garde critères, tests et story.
 SANS_ROUTE = {"FR-050": "commande du serveur, ADR 0069"}
 # Sans ces champs, un calcul de vente ou de clôture n'a pas de base (C2, C8, C13).
@@ -54,25 +55,49 @@ EXEMPLES_EXIGES = {
         "demande remplacer": None,
         "demande retirer": None,
         "demande acheteur_sans_courriel": None,
+        "demande corriger_l_adresse": None,
+        "200 adresse_corrigee": None,
         "403 titre_insuffisant": "titre_insuffisant",
         "403 code_recent": "code_recent_requis",
         "409 etat_change": "etat_change",
         "422 motif_absent": "champ_invalide",
         "422 autre_champ": "champ_invalide",
+        "422 deux_choses": "champ_invalide",
         "422 compte_ouvert": "regle_non_respectee",
         "422 courriel_deja_pris": "regle_non_respectee",
     },
     "POST /acps/{acp}/lots/{lot}/detentions": {"409 constat_remplace": "etat_change"},
     "POST /acps/{acp}/ventes/{vente}/transfert": {"409 deja_confirmee": "etat_change"},
 }
-# Un geste sur le courriel d'une fiche ne change rien d'autre (A5).
+# Les gestes sensibles, dans les mots de FR-003, et la route de chacun.
+GESTES_SENSIBLES = {
+    "inscrire ou confirmer un titre ou une détention": (
+        "POST /acps/{acp}/titres",
+        "POST /acps/{acp}/lots/{lot}/detentions",
+    ),
+    "confirmer une délégation ou une vente": (
+        "POST /acps/{acp}/titres",
+        "POST /acps/{acp}/lots/{lot}/detentions",
+    ),
+    "ouvrir un dépannage": ("POST /depannages",),
+    "changer le compte de l'ACP": ("POST /acps/{acp}/regles",),
+    "remettre un lien de vente": ("POST /acps/{acp}/ventes/{vente}/lien",),
+    "rembourser un avoir": ("POST /acps/{acp}/encaissements",),
+    "changer son courriel": ("PUT /moi/coordonnees",),
+    "remplacer son second facteur": ("POST /moi/second-facteur",),
+    "changer le courriel ou l'adresse d'une fiche": ("POST /personnes",),
+}
+# Un geste sur une fiche change le courriel ou l'adresse, et rien d'autre (A5).
 GESTE_SUR_FICHE = {"personne", "version", "motif"}
 SEULS_CHAMPS = {
     "CourrielDeFiche": GESTE_SUR_FICHE | {"courriel"},
     "RetraitDeCourriel": GESTE_SUR_FICHE | {"retirer_courriel"},
+    "AdresseDeFiche": GESTE_SUR_FICHE | {"adresse"},
 }
 # Le seul endroit où l'administratrice lit une annonce, née de son geste (S4).
 A_POSTER = ("POST /personnes", "200")
+# Une adresse dans un texte : une rue, ou un code postal suivi d'une commune.
+ADRESSE = re.compile(r"\b(?:[Rr]ue|[Aa]venue|[Cc]haussée|[Bb]oulevard|Place)\b|\b\d{4} [A-ZÉ]")
 # Le seul refus qui dit qu'un courriel est connu : à l'administratrice (SEC-006).
 COURRIEL_CONNU = ("POST /personnes", "422")
 INCREMENT = {"0": 0, "1": 1, "2": 1, "3": 1, "4": 2, "5": 3, "6": 4}  # par epic
@@ -212,9 +237,9 @@ def limites_de_demandes(api):
             yield f"{ou} : 429 sans « Retry-After »"
 
 
-def exemples_exiges(api):
+def exemples_exiges(api, exiges):
     ops = {court(ou): op for ou, op in operations(api)}
-    for route, attendus in EXEMPLES_EXIGES.items():
+    for route, attendus in exiges.items():
         for ou, code in attendus.items():
             statut, nom = ou.split()
             op = ops.get(route, {})
@@ -281,7 +306,7 @@ def verifier_contrat(api):
         ecarts += [f"schéma {nom} : {c} doit être obligatoire" for c in sorted(champs - requis)]
 
     ecarts += list(limites_de_demandes(api))
-    ecarts += [*exemples_exiges(api), *courriels_reveles(api), *annonces_a_poster(api)]
+    ecarts += [*exemples_exiges(api, EXEMPLES_EXIGES), *courriels_reveles(api), *annonces_a_poster(api)]
     if not any(court(ou) == A_POSTER[0] and A_POSTER[1] in op["responses"] for ou, op in ops):
         ecarts.append(f"{A_POSTER[0]} [{A_POSTER[1]}] : ne rend pas l'annonce à poster")
     for nom, champs in SEULS_CHAMPS.items():
@@ -314,6 +339,39 @@ def verifier_contrat(api):
 
     if re.search(r"organi[sz]ation", json.dumps(api, ensure_ascii=False), re.I):
         ecarts.append("le mot « organisation » est banni du contrat (ADR 0062)")
+    return ecarts
+
+
+def verifier_gestes_sensibles(api, prd, securite):
+    """La liste de FR-003, le contrat et la table de securite.md nomment les mêmes gestes."""
+    ecarts = []
+    bloc = re.sub(r"\s+", " ", prd[prd.index("#### FR-003") :])
+    liste = re.search(r"Les gestes sensibles : (.*?)\. L'inscription simple", bloc)
+    if not liste:
+        return ["FR-003 : la liste des gestes sensibles est illisible"]
+    dits = re.sub(r" \(FR-\d+\)", "", liste.group(1)).split(", ")
+    dits = {d.removeprefix("et ") for d in dits}
+    ecarts += [f"FR-003 : « {g} » sans route connue" for g in sorted(dits - set(GESTES_SENSIBLES))]
+    ecarts += [f"FR-003 : « {g} » absent de la liste" for g in sorted(set(GESTES_SENSIBLES) - dits)]
+
+    routes = {r for rs in GESTES_SENSIBLES.values() for r in rs}
+    refus = {"403 code_recent": "code_recent_requis"}
+    ecarts += exemples_exiges(api, {r: refus for r in sorted(routes)})
+    for ou, op in operations(api):
+        exige = any(
+            x.get("code") == "code_recent_requis"
+            for reponse in op["responses"].values()
+            for x in valeurs(reponse.get("content", {}).get("application/json", {}))
+        )
+        if exige and court(ou) not in routes:
+            ecarts.append(f"{court(ou)} : code récent exigé, hors de la liste de FR-003")
+        if court(ou) in routes and "quinze minutes" not in op.get("description", ""):
+            ecarts.append(f"{court(ou)} : la description ne dit pas « quinze minutes »")
+
+    table = securite.partition("| Geste sensible | Route |")[2].partition("\n\n")[0]
+    dites = set(re.findall(r"`((?:POST|PUT|DELETE) /[^`]+)`", table))
+    ecarts += [f"securite.md : {r} absent des gestes sensibles" for r in sorted(routes - dites)]
+    ecarts += [f"securite.md : {r} en trop dans les gestes sensibles" for r in sorted(dites - routes)]
     return ecarts
 
 
@@ -1266,7 +1324,7 @@ def verifier_exemples(api, modele):
             ecarts.append(f"{nom} : illisible, {type(e).__name__} {e}")
     # S4, S5 : ce que la commande du serveur ou un geste sur un courriel annonce.
     natures = api["components"]["schemas"]["Annonce"]["properties"]["nature"]["enum"]
-    for nature in ("courriel_modifie", "acces_ferme", "second_facteur_retire"):
+    for nature in ("adresse_modifiee", "courriel_modifie", "acces_ferme", "second_facteur_retire"):
         if nature not in natures:
             ecarts.append(f"annonce {nature} : absente du contrat")
     for ou, x in objets_des_exemples(api):
@@ -1277,6 +1335,18 @@ def verifier_exemples(api, modele):
                 ecarts.append(f"{ou} : annonce courriel_modifie : se poste")
             if len(x["a_poster"]) != 1:
                 ecarts.append(f"{ou} : annonce courriel_modifie : une seule personne")
+        if x.get("nature") == "adresse_modifiee":
+            if x["courriel"] != "papier":
+                ecarts.append(f"{ou} : annonce adresse_modifiee : se poste")
+            if "a_poster" in x:
+                ecarts.append(f"{ou} : annonce adresse_modifiee : l'administratrice la poste elle-même")
+            if ADRESSE.search(x["texte"]):
+                ecarts.append(f"{ou} : annonce adresse_modifiee : montre une adresse")
+        if ADRESSE.search(x.get("annonce_a_poster", {}).get("texte", "")):
+            ecarts.append(f"{ou} : annonce à poster : montre une adresse")
+    rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]
+    if "annonce_a_poster" not in rendues.get("adresse_corrigee", {}).get("value", {}):
+        ecarts.append("adresse corrigée : l'administratrice ne reçoit pas l'annonce à poster")
     return ecarts
 
 
@@ -1543,6 +1613,7 @@ def main(racine):
     api, modele, prd, md = lire(racine)
     archi, readme, stories = lire_stories(racine)
     parcours, matrice = lire_parcours(racine)
+    textes = lire_textes(racine)
     openapi = verifier_openapi(api)
     rouge = False
     for nom, ecarts in (
@@ -1550,7 +1621,8 @@ def main(racine):
         # Un document invalide ne se lit pas plus loin.
         ("contrat", [] if openapi else verifier_contrat(api)),
         ("tracabilite", [] if openapi else verifier_tracabilite(modele, prd, api)),
-        ("codes", [] if openapi else verifier_codes(api, lire_textes(racine))),
+        ("sensibles", [] if openapi else verifier_gestes_sensibles(api, prd, textes[SECURITE])),
+        ("codes", [] if openapi else verifier_codes(api, textes)),
         ("stories", [] if openapi else verifier_stories(stories, readme, prd, archi, api)),
         ("matrice", [] if openapi else verifier_matrice(matrice, api)),
         ("parcours", [] if openapi else verifier_parcours(parcours, api, matrice, modele, prd)),

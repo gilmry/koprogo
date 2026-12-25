@@ -1246,7 +1246,7 @@ class Conception(unittest.TestCase):
                 self.vu(self.exemples(), f"annonce courriel_modifie : {attendu}")
 
     def test_nature_d_annonce_retiree(self):
-        for nature in ("courriel_modifie", "acces_ferme", "second_facteur_retire"):
+        for nature in ("adresse_modifiee", "courriel_modifie", "acces_ferme", "second_facteur_retire"):
             self.setUp()
             natures = self.api["components"]["schemas"]["Annonce"]["properties"]["nature"]
             natures["enum"].remove(nature)
@@ -1261,6 +1261,91 @@ class Conception(unittest.TestCase):
         self.vu(codes("il reçoit 422 `inconnu_au_contrat`"), "422 inconnu_au_contrat")
         self.vu(codes("il reçoit 404 `etat_change`"), "404 etat_change")
         self.assertEqual(codes("409 `etat_change`, 422, avec l'article ; 403 code_recent_requis"), [])
+
+    # Gestes sensibles (FR-003) et adresse d'une fiche (A5, S4)
+
+    def securite(self):
+        return (RACINE / "docs/conception/securite.md").read_text(encoding="utf-8")
+
+    def sensibles(self, prd=None, securite=None):
+        return v.verifier_gestes_sensibles(self.api, prd or self.prd, securite or self.securite())
+
+    def op(self, route):
+        return next(op for r, op in v.operations(self.api) if v.court(r) == route)
+
+    def test_geste_sensible_sans_son_refus(self):
+        routes = sorted({r for rs in v.GESTES_SENSIBLES.values() for r in rs})
+        self.assertEqual(len(routes), 9)
+        for route in routes:
+            with self.subTest(route=route):
+                self.setUp()
+                contenu = self.op(route)["responses"]["403"]["content"]["application/json"]
+                del contenu["examples"]["code_recent"]
+                self.vu(self.sensibles(), f"{route} : exemple « code_recent » attendu (403)")
+
+    def test_geste_sensible_avec_un_autre_code(self):
+        contenu = self.op("POST /depannages")["responses"]["403"]["content"]["application/json"]
+        contenu["examples"]["code_recent"]["value"]["code"] = "titre_insuffisant"
+        self.vu(self.sensibles(), "POST /depannages : exemple « code_recent » : code code_recent_requis")
+
+    def test_geste_sensible_que_la_description_tait(self):
+        op = self.op("POST /depannages")
+        op["description"] = op["description"].replace("quinze minutes", "un moment")
+        self.vu(self.sensibles(), "POST /depannages : la description ne dit pas")
+
+    def test_geste_sensible_ajoute_au_prd(self):
+        prd = self.prd.replace("ouvrir un dépannage, changer", "ouvrir un dépannage, rêver, changer")
+        self.vu(self.sensibles(prd=prd), "FR-003 : « rêver » sans route connue")
+
+    def test_geste_sensible_retire_du_prd(self):
+        prd = self.prd.replace("ouvrir un dépannage, changer", "changer")
+        self.vu(self.sensibles(prd=prd), "FR-003 : « ouvrir un dépannage » absent de la liste")
+
+    def test_code_recent_exige_hors_de_la_liste(self):
+        contenu = self.op("POST /acps")["responses"]["403"]["content"]["application/json"]
+        contenu.pop("examples", None)
+        contenu["example"] = {"code": "code_recent_requis", "message": "x", "action": "y"}
+        self.vu(self.sensibles(), "POST /acps : code récent exigé, hors de la liste de FR-003")
+
+    def test_table_de_securite_incomplete(self):
+        lignes = self.securite().splitlines()
+        sans = "\n".join(x for x in lignes if not x.endswith("| `POST /depannages` |"))
+        self.vu(self.sensibles(securite=sans), "securite.md : POST /depannages absent")
+        trop = self.securite().replace("| `POST /depannages` |", "| `POST /acps` |")
+        self.vu(self.sensibles(securite=trop), "securite.md : POST /acps en trop")
+
+    def test_geste_sur_l_adresse(self):
+        self.api["components"]["schemas"]["AdresseDeFiche"]["properties"]["courriel"] = {
+            "type": "string",
+            "maxLength": 254,
+        }
+        self.vu(v.verifier_contrat(self.api), "schéma AdresseDeFiche : courriel en trop")
+        for champ in ("personne", "version", "adresse", "motif"):
+            self.setUp()
+            self.api["components"]["schemas"]["AdresseDeFiche"]["required"].remove(champ)
+            self.vu(v.verifier_contrat(self.api), f"schéma AdresseDeFiche : {champ} doit être")
+
+    def test_annonce_de_l_adresse(self):
+        for change, attendu in (
+            ({"courriel": "envoye"}, "se poste"),
+            ({"a_poster": ["0193f0a1-7c00-7000-8000-000000000033"]}, "l'administratrice la poste"),
+            ({"texte": "Nouvelle adresse : Rue des Tilleuls 1, 1000 Bruxelles."}, "montre une adresse"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                self.annonce("adresse_modifiee").update(change)
+                self.vu(self.exemples(), f"annonce adresse_modifiee : {attendu}")
+
+    def test_adresse_corrigee_sans_annonce_a_poster(self):
+        exemples = self.inscrire()["responses"]["200"]["content"]["application/json"]["examples"]
+        del exemples["adresse_corrigee"]["value"]["annonce_a_poster"]
+        self.vu(self.exemples(), "adresse corrigée : l'administratrice ne reçoit pas l'annonce")
+
+    def test_annonce_a_poster_montre_une_adresse(self):
+        exemples = self.inscrire()["responses"]["200"]["content"]["application/json"]["examples"]
+        annonce = exemples["adresse_corrigee"]["value"]["annonce_a_poster"]
+        annonce["texte"] += " Rue des Tilleuls 1, 1000 Bruxelles."
+        self.vu(self.exemples(), "annonce à poster : montre une adresse")
 
 
 if __name__ == "__main__":
