@@ -169,6 +169,7 @@ Un test `@security` compte seulement si, la protection retirée, il **échoue**.
 | Clore un titre, retrait d'une délégation compris | `POST /acps/{acp}/titres/{titre}/cloture` |
 | Valider un acte de base. En écrire ou en corriger le brouillon ne l'est pas | `POST /acps/{acp}/actes-de-base/{acte}/validation` |
 | Inscrire le mandataire d'un lot | `POST /acps/{acp}/lots/{lot}/mandataire` |
+| Demander l'effacement de ses données | `POST /moi/effacement` |
 
 Un code trop ancien donne un refus qui le dit : on se reconnecte, puis on recommence. Celui qui n'a pas de second facteur
 redonne son mot de passe. Corriger soi-même son adresse ou son téléphone n'est pas un geste sensible. Chaque ligne a son

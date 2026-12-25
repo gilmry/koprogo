@@ -784,6 +784,7 @@
           "Titres et accès"
         ],
         "summary": "Demander l'effacement de ma fiche",
+        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien (A5).",
         "x-exigences": [
           "FR-045"
         ],
@@ -814,6 +815,27 @@
                   "code": "non_connecte",
                   "message": "Connectez-vous pour continuer.",
                   "action": "Se connecter."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Demander l'effacement demande de s'être connecté depuis moins de quinze minutes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refus"
+                },
+                "examples": {
+                  "code_recent": {
+                    "summary": "Une session de plus de quinze minutes",
+                    "value": {
+                      "code": "code_recent_requis",
+                      "message": "Demander l'effacement de vos données demande de confirmer que c'est bien vous. Rien n'est effacé.",
+                      "action": "Reconnectez-vous avec votre code, ou votre mot de passe si vous n'avez pas de second facteur, puis recommencez.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }

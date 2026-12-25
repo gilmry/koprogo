@@ -145,7 +145,7 @@ avec les durées réelles.
 | Comptable | note de crédit, avant et après une clôture (question 13) | 5.20, 5.18, 6.25 |
 | Comptable | quotités mal recopiées, depuis l'exercice ouvert (question 14) | 6.26 |
 
-Les dix-sept lectures, et ce que change un non, sont dans la
+Les vingt lectures, et ce que change un non, sont dans la
 [matrice des rôles](../matrice-des-roles.md#lectures-à-relire-par-le-po). Les questions complètes sont dans le
 [modèle](../../domaine/modele-de-domaine.md), § 13 pour le juriste et § 14 pour le comptable.
 

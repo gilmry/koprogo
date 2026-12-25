@@ -2,8 +2,9 @@
 
 - **Statut** : validée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
   trois droits validés par le PO et les choix faits par délégation, puis le 2026-12-25. Chaque changement est tracé
-  [en fin de page](#mise-à-jour-du-2026-12-24). Dix-sept lectures décidées par délégation du PO sont
-  [à relire par le PO](#lectures-à-relire-par-le-po).
+  [en fin de page](#mise-à-jour-du-2026-12-24). Vingt lectures décidées par délégation du PO sont
+  [à relire par le PO](#lectures-à-relire-par-le-po), avec
+  [quatre précisions](#précisions-de-lectures-à-relire-par-le-po).
 - **Source** : [modèle de domaine](../domaine/modele-de-domaine.md) (règles T, M, G, S),
   [PRD](prd.md), et la table courte de l'[architecture](architecture.md#qui-peut-quoi), qu'elle
   détaille. En cas d'écart, le modèle signé prime.
@@ -99,8 +100,9 @@ plus (S1). Le syndic et elle, et personne d'autre, y lisent :
 Inscrire les titulaires d'un lot : sans constat, elle n'inscrit que les premiers titulaires d'un lot. Dès que le lot en a,
 tout changement passe par un constat du syndic : vente, autre transfert, ou correction des premiers titulaires (C8). Elle
 confirme le dernier constat, celui qu'elle a lu. Remplacé entre temps, daté d'avant une reprise corrigée depuis, ou envoyé sans
-reprise inscrite, rien n'est confirmé. Une correction, elle, se confirme avant la reprise. Elle en lit la pièce et les bons
-titulaires, jusqu'à sa confirmation, jamais le motif (C8).
+reprise inscrite, rien n'est confirmé. Une correction, elle, se confirme avant la reprise. Elle en lit la pièce, les bons
+titulaires et le jour de la première inscription, jusqu'à sa confirmation, jamais le motif. Le produit calcule ce jour, elle
+ne le retape pas (C8).
 
 - **Qui a inscrit un constat ne le confirme pas**, même remplacé ou « sans suite », quels que soient ses titres au moment de
   confirmer. Une autre administratrice confirme, ajoutée au besoin par la commande du serveur (C8, S5).
@@ -120,7 +122,7 @@ titulaires, jusqu'à sa confirmation, jamais le motif (C8).
 | Figer un acte de base, après le premier titre de syndic | qui a écrit ou corrigé son brouillon | B2 |
 | Confirmer un titulaire | qui a inscrit un constat du dossier | C8 |
 | Inscrire le mandataire d'un lot | la personne à inscrire | B3, S3 |
-| Inscrire un titre, un lot, une vente | la personne concernée | S3 |
+| Inscrire un titre, un lot dès sa première inscription, une vente, une correction | la personne concernée | S3 |
 | Changer le courriel ou l'adresse d'une administratrice | toute administratrice ; la commande du serveur le fait | A5, S5 |
 
 La case « oui » de la matrice ne suffit pas : le serveur relit qui a agi, sous le verrou de l'ACP.
@@ -162,19 +164,28 @@ correction des premiers titulaires ne la fige pas (C8).
   un syndic (M7). Après une requête sans suite, les points de la requête, et eux seuls (G3).
 - **Proposer un point** : un copropriétaire, ou un membre du conseil au nom du conseil. Seul un
   copropriétaire signe et dépose une requête (G23).
-- **Lire les noms des personnes à convoquer** : sans syndic, la personne qui convoque les lit, sans adresse, pour
-  cette seule assemblée et jusqu'au PV transmis. Pour poster, elle demande la liste des participants sous son titre
-  de copropriétaire (B9). Un signataire qui convoque alors qu'il y a un syndic passe lui aussi par cette liste.
+- **Accepter le courriel** : la même route sert à refuser ou à retirer son accord, sans pièce. L'accord, lui, garde sa preuve
+  écrite (G2).
+- **Exiger une assemblée** : pour nommer les cosignataires, la personne demande la liste des participants (B9). Aucune autre
+  recherche ne lui est ouverte (G3).
+- **Lire les noms des personnes à convoquer** : sans syndic, la personne qui convoque les lit, pour cette seule assemblée et
+  jusqu'au PV transmis (M21).
+- **Lire l'adresse pour un recommandé** : sans syndic, la personne qui convoque au nom du conseil, ou qui présidait la
+  dernière assemblée, lit l'adresse postale des seules personnes à qui poster un recommandé pour cette assemblée. Une fois la
+  convocation envoyée, et jusqu'à ce que l'assemblée soit tenue ou annulée, ou qu'un syndic soit en fonction. Chaque lecture
+  laisse une trace, que la personne concernée voit (M21). Qui convoque au titre du cinquième des quotités, ou après une
+  requête, passe par la liste des participants (B9).
 - **Relire les votes** : la personne qui tient la séance relit les votes qu'elle a notés, jusqu'au PV
   transmis. Ensuite, chacun lit ce que dit le PV : qui a voté contre ou s'est abstenu. Chaque copropriétaire relit
   aussi son propre vote, même donné par son mandataire. Personne d'autre ne lit qui a voté pour, pas même en
   dépannage (G12, G17).
-- **Savoir à qui remettre le PV sur papier** : le syndic, le conseil et la personne qui tient la séance voient les
-  noms, sans adresse (S4).
+- **Savoir à qui remettre le PV sur papier** : le syndic et le conseil voient le nom et le lot, sans adresse. Sans syndic, la
+  personne qui a convoqué aussi, jusqu'au PV transmis (S4, M21).
 - **Inscrire un jugement** : le syndic, ou l'administratrice. Elle désigne la décision par sa date et son
   rang, ou le litige par son numéro de rôle, sans lire ni l'un ni l'autre (A7).
-- **Partiel, pour les litiges** : tous savent qu'un litige existe. La correspondance avec l'avocat
-  reste cachée à la partie adverse, même membre du conseil, et sous tout autre titre (C15).
+- **Partiel, pour les litiges** : tous savent qu'un litige existe. La correspondance avec l'avocat reste cachée à la partie
+  adverse, même membre du conseil, et sous tout autre titre. L'écran le dit à tous par une même phrase ; la réponse ne dit pas
+  qu'une pièce manque (C15).
 - Voter n'est pas une action de l'écran en 0.1.0. Le vote se donne en séance, et la personne qui la
   tient le note.
 
@@ -200,8 +211,9 @@ correction des premiers titulaires ne la fige pas (C8).
 | Déposer un rapport de contrôle | `POST /acps/{acp}/exercices/{exercice}/rapports` | non | oui | oui | non | non | non | non | non |
 | Clore un exercice approuvé | `POST /acps/{acp}/exercices/{exercice}/cloture` | non | non | non | oui | non | non | non | non |
 
-- **Partiel, en lecture** : un copropriétaire lit les charges et les totaux, jamais ce que doit un autre. Parmi ces
-  totaux : le roulement permanent, et les frais extraordinaires, appelés, dépensés et restants (C8, C19).
+- **Partiel, en lecture** : un copropriétaire lit les charges et les totaux, jamais ce que doit un autre. Parmi ces totaux :
+  le roulement permanent, les frais extraordinaires, appelés, dépensés et restants, et un seul montant dû par les lots, avoirs
+  déduits (C8, C16, C19).
 - **Soi, pour les appels et sa part** : ce qui concerne ses lots. Quand un lot a plusieurs titulaires, en indivision
   comme en usufruit, chacun lit les appels, les paiements et l'écart de clôture de ce lot, même au nom d'un autre
   (C5, C19). Rien d'autre de l'autre personne : ni ses autres lots, ni ses coordonnées, ni son compte bancaire.
@@ -220,8 +232,10 @@ correction des premiers titulaires ne la fige pas (C8).
   copropriétaire ou d'un tiers, sans lot, avec le payeur et la nature (C16). C'est aussi le cas d'un fournisseur qui rend l'argent
   d'une charge d'avant la reprise. Un virement entre les deux comptes de
   l'ACP demande le pouvoir de payer.
-- **Rembourser un avoir** : même point d'API, mais il demande le pouvoir de payer et une pièce. Impossible sans
-  syndic (M7), et refusé au syndic échu, car ce n'est pas urgent (M3).
+- **Rembourser un avoir** : même point d'API, mais il demande le pouvoir de payer et une pièce. Impossible sans syndic (M7),
+  et refusé au syndic échu, car ce n'est pas urgent (M3). Vers un autre compte que celui d'où l'argent est venu, il faut une
+  demande confirmée. Le conseil voit alors « autre compte » et le lot. Une pièce qui montre un IBAN ne lui est pas ouverte :
+  il voit qu'elle existe (C19).
 - **Comprendre sa part** : l'ancien copropriétaire garde cette seule lecture, avec son titre clos. Son décompte
   s'arrête au jour de l'acte. Il y voit ensuite ses propres paiements et remboursements, rien du nouveau titulaire,
   et les pièces citées ne s'ouvrent plus (C8).
@@ -258,11 +272,12 @@ correction des premiers titulaires ne la fige pas (C8).
   conseil et le commissaire, leur rapport ; le comptable externe, une facture ; l'administratrice, ce qui
   fonde un titre, un acte de base ou une détention, un jugement (A7), les preuves du syndic (M20). La personne
   qui tient une séance dépose les procurations et le PV de cette séance (G19).
-- **Annonces à poster** : le syndic et le conseil voient les noms des personnes sans courriel, ou dont le courriel est à
-  confirmer, sans adresse (S4). Pour les autres, cette liste n'est pas montrée. Une annonce à une seule personne n'est
-  montrée qu'à elle, et au syndic et au conseil, qui la postent. L'administratrice ne lit pas les annonces d'une ACP. Elle
-  reçoit seulement celle qui naît de son geste sur une fiche, dans la réponse à ce geste : pour un courriel, si nul autre ne
-  peut la voir ; pour une adresse, toujours.
+- **Annonces à poster** : le syndic et le conseil voient le nom et le lot de chaque personne à prévenir sur papier, ou son nom
+  seul si elle n'a pas de lot. Ni adresse, ni courriel, ni téléphone, ni la raison du papier (S4). Pour la convocation et le
+  PV d'une assemblée sans syndic, la personne qui a convoqué la voit aussi, jusqu'au PV transmis (M21). Pour les autres, cette
+  liste est absente. Une annonce à une seule personne n'est montrée qu'à elle, et au syndic et au conseil, qui la postent.
+  L'administratrice ne lit pas les annonces d'une ACP. Elle reçoit seulement celle qui naît de son geste sur une fiche, dans
+  la réponse à ce geste : pour un courriel, si nul autre ne peut la voir ; pour une adresse, toujours.
 - **Lire une vente** : le nom des acquéreurs, jamais leur adresse ni leur courriel, pas même pour le syndic qui les a
   envoyés (S1). Il en va de même des personnes citées dans les points d'une requête. Les constats remplacés
   (`constats_remplaces`) ne se lisent que par le syndic : tout autre lecteur du dossier ne voit que le dernier (C8).
@@ -275,8 +290,11 @@ correction des premiers titulaires ne la fige pas (C8).
   correction de l'acte de base (B2, C8).
 - **Pièce retirée** : aucun rôle ne retire une pièce. Chacun la voit dans la liste s'il pouvait la lire, avec son empreinte et ses
   dates. Personne ne l'ouvre plus (A1, S5).
-- **Passation** : le syndic sortant remet. Sans successeur, le président de la dernière assemblée
-  reçoit et lit (M6).
+- **Preuve rompue** : qui lit la preuve voit le rang, le type et la date de la première entrée touchée. Le nom de l'acte ne se
+  lit que si son titre ouvre cet acte aujourd'hui, C15 comprise. L'administratrice ne lit pas la preuve (A1).
+- **Passation** : le syndic sortant remet. Sans successeur, la personne qui présidait la dernière assemblée reçoit et lit.
+  Elle lit aussi la liste des participants, noms, lots et parts, sans coordonnées, de la passation jusqu'à ce qu'un syndic
+  soit en fonction (M6).
 
 ### Qui poste une annonce
 
@@ -316,8 +334,17 @@ seule à dire qui la poste ; les autres documents y renvoient, et le gate la rel
 **Courriel ou adresse d'une fiche** : ces gestes demandent un motif et un code de moins de quinze minutes. Un geste change une
 seule chose. Une fois le compte ouvert, la personne seule change son courriel et son adresse, par `PUT /moi/coordonnees` (A5).
 
-**Code de moins de quinze minutes** : le titre ne suffit pas pour un geste sensible. La liste et ses treize routes sont dans
+**Code de moins de quinze minutes** : le titre ne suffit pas pour un geste sensible. La liste et ses quatorze routes sont dans
 [sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir).
+
+**Demander l'effacement** : avec un code récent. Réussi, il ferme aussitôt toutes les sessions de la personne ; ses liens, ses
+codes et son second facteur ne servent plus. Refusé, il ne ferme rien. La réponse dit ce qui reste, et pourquoi (A5).
+
+**Chercher une personne** : entre plusieurs personnes du même nom, l'administratrice, et elle seule, lit la commune de chacune.
+Sans homonyme, la commune est absente. Ni rue, ni code postal, ni courriel, ni téléphone, ni date de naissance (A5). Un
+courriel déjà pris est refusé à l'inscription, sans dire à qui il est.
+
+**Dossier de vente par lien** : un lien expiré, retiré ou inconnu donne la même réponse (FR-043).
 
 **Hors de cette matrice** : créer la première administratrice et relancer cette création tant que son compte n'est pas
 ouvert, ajouter une autre administratrice, retirer un second facteur perdu, fermer un accès, retirer le contenu d'une pièce
@@ -354,7 +381,8 @@ Décidé par @gilmry le 2026-12-24.
 
 ## Mise à jour du 2026-12-24
 
-Les lignes sur le courriel ou l'adresse d'une fiche, le code récent et la commande du serveur sont du 2026-12-25.
+Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la commande du serveur, et celles apprises des écrans
+(adresse d'un recommandé, liste sans successeur, commune, effacement, autre compte) sont du 2026-12-25.
 
 | Changement | Origine |
 |---|---|
@@ -422,13 +450,19 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent et la comma
 | La commande du serveur retire le contenu d'une pièce, et corrige l'orthographe d'un nom | délégation du PO, A1, A5, S5 |
 | Les copropriétaires lisent qu'une pièce a été retirée, sans motif | délégation du PO, S5, **à relire** |
 | La personne appelée à valider un acte de base lit sa pièce, le temps de l'attente | délégation du PO, S1, B2, **à relire** |
+| Qui convoque sans syndic pour le conseil, ou en ayant présidé, lit l'adresse des seules personnes à qui poster un recommandé | délégation du PO, M7, M21, **à relire** |
+| Sans successeur, la personne qui présidait lit les noms, les lots et les parts des participants | délégation du PO, M6, **à relire** |
+| L'administratrice lit la commune entre personnes du même nom | délégation du PO, A5, **à relire** |
+| Demander l'effacement de ses données demande un code récent, et ferme toutes les sessions | délégation du PO, A5 |
+| Un avoir se rend au compte d'où l'argent est venu, ou à un autre sur demande confirmée | délégation du PO, C19 |
+| Refuser ou retirer son accord au courriel se fait sans pièce | délégation du PO, G2 |
 | Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin, par une administratrice | délégation du PO, B2 |
 | La commande du serveur ajoute une autre administratrice ; fermer son accès met fin à cette qualité | délégation du PO, S3, S5 |
 | Déclaration à la BCE, assurance et agréation sur une seule route, renommée | conséquence de M12, M19, M20 |
 
 ### Lectures à relire par le PO
 
-Il y en a dix-sept. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
+Il y en a vingt. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
 
 | Lecture | Pourquoi | Si le PO dit non |
 |---|---|---|
@@ -449,3 +483,18 @@ Il y en a dix-sept. Elles sont décidées par délégation du PO. Le PO ne les a
 | Ses paiements et son avoir, pour la personne remplacée, dans « toutes mes données » | son argent est encore dans l'ACP, et elle n'y a plus de titre | le syndic les lui dit hors de KoproGo ; C8, FR-043 et le contrat changent |
 | Pièce retirée et jour du retrait, pour les copropriétaires | un acte cite cette pièce : chacun sait pourquoi elle ne s'ouvre plus. Une pièce privée n'est nommée qu'à qui pouvait la lire. Le motif n'est pas montré | le syndic et le conseil seuls le savent ; S5, FR-046 et le contrat changent |
 | Pièce d'un acte de base à valider, pour l'administratrice qui n'a ni envoyé ni corrigé le brouillon | elle compare l'acte et sa pièce avant de valider. Seulement une pièce déposée pour un acte de base, et le temps de l'attente. Chaque lecture laisse une trace | elle valide sans lire la pièce, ou se la fait montrer hors de KoproGo ; S1, FR-011 et le contrat changent |
+| Adresse postale des seules personnes à qui poster un recommandé, pour qui convoque sans syndic au nom du conseil ou en ayant présidé la dernière assemblée | sans adresse, la lettre ne part pas, et un membre du conseil sans lot ne peut pas demander la liste. Après l'envoi seulement, avec une trace que la personne voit. À confirmer par le juriste | la personne demande la liste des participants, si elle a un lot ; M21, FR-008 et le contrat changent |
+| Noms, lots et parts des participants, pour la personne qui présidait, sans successeur | elle reçoit le dossier et doit savoir qui compose l'ACP. Aucune coordonnée, et rien une fois un syndic en fonction. À confirmer par le juriste | elle ne lit que le reste du dossier ; M6, FR-042 et le contrat changent |
+| Commune, pour l'administratrice, entre personnes du même nom | elle choisit la bonne fiche sans lire d'autre donnée | elle vérifie avec le syndic, sur la pièce, hors de l'écran ; A5, FR-002 et le contrat changent |
+
+### Précisions de lectures, à relire par le PO
+
+Elles précisent une lecture que la personne a déjà. Elles n'ont pas de numéro et ne s'ajoutent pas aux vingt. Elles sont décidées
+par délégation du PO.
+
+| Précision | Qui la lit | Limite |
+|---|---|---|
+| Total dû par les lots, avoirs déduits (C16) | qui lit déjà les totaux de l'ACP | un seul montant ; ni combien de lots, ni lesquels, ni depuis quand |
+| Lot, à côté du nom, dans la liste à poster (S4) | qui lit déjà cette liste | ni adresse, ni courriel, ni téléphone, ni la raison du papier |
+| Type et date de la première entrée touchée, si la preuve est rompue (A1) | qui lit déjà la preuve | le nom de l'acte seulement si son titre ouvre cet acte |
+| Jour de la première inscription, dans une correction des premiers titulaires (C8) | l'administratrice qui confirme, avec la pièce et les titulaires | jusqu'à sa confirmation ; jamais le motif |

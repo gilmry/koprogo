@@ -1964,7 +1964,7 @@ class Conception(unittest.TestCase):
 
     def test_geste_sensible_sans_son_refus(self):
         routes = sorted({r for rs in v.GESTES_SENSIBLES.values() for r in rs})
-        self.assertEqual(len(routes), 13)
+        self.assertEqual(len(routes), 14)
         for route in routes:
             with self.subTest(route=route):
                 self.setUp()

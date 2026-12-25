@@ -185,6 +185,7 @@ GESTES_SENSIBLES = {
     "clore un titre ou retirer une délégation": ("POST /acps/{acp}/titres/{titre}/cloture",),
     "valider un acte de base": ("POST /acps/{acp}/actes-de-base/{acte}/validation",),
     "inscrire le mandataire d'un lot": ("POST /acps/{acp}/lots/{lot}/mandataire",),
+    "demander l'effacement de ses données": ("POST /moi/effacement",),
 }
 # Un geste sur une fiche change le courriel ou l'adresse, et rien d'autre (A5).
 GESTE_SUR_FICHE = {"personne", "version", "motif"}
@@ -759,6 +760,10 @@ LECTURES_A_RELIRE = {
     "La personne remplacée lit ses paiements et son avoir dans « toutes mes données »",
     "Les copropriétaires lisent qu'une pièce a été retirée, sans motif",
     "La personne appelée à valider un acte de base lit sa pièce, le temps de l'attente",
+    "Qui convoque sans syndic pour le conseil, ou en ayant présidé,"
+    " lit l'adresse des seules personnes à qui poster un recommandé",
+    "Sans successeur, la personne qui présidait lit les noms, les lots et les parts des participants",
+    "L'administratrice lit la commune entre personnes du même nom",
 }
 NOMBRES = (
     "zéro une deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize"
