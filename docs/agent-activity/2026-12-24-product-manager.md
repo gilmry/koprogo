@@ -228,3 +228,17 @@
   attendre qu'un compte de syndic ou du conseil soit ouvert.
 - **Contrôles** : `bash harness/ci.sh` vert avant les commits.
 - **Pas fait** : le contrat, l'architecture, la sécurité, la matrice et les stories suivent.
+
+## Passe 12 : adresse, administratrices, code récent et restauration
+
+- **Autorisé par** : la mission du coordinateur. Décidé par délégation du PO.
+- **Fait** :
+  - Modèle, A5, S3, S5 et § 13 : adresse postale d'une personne sans compte, code de moins de quinze
+    minutes, autre administrateur, fermeture d'un accès, garde des traces (question 36).
+  - PRD : FR-003 porte la liste des gestes sensibles. FR-002, 013, 045, 046 et 050 ont leurs quatre
+    classes de tests. La restauration est dans FR-045, faute d'exigence à elle.
+  - Chaque « autre personne administratrice » renvoie à la commande qui l'ajoute (FR-050, S5).
+- **Précisé par le PM, à relire** : une personne qui a déjà une fiche devient administratrice sur cette
+  fiche ; une fermeture sans adresse postale est refusée.
+- **Contrôles** : `bash harness/ci.sh` vert avant les commits.
+- **Pas fait** : le contrat, l'architecture, la sécurité, la matrice et les stories suivent.
