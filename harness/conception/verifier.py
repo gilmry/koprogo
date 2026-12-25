@@ -50,6 +50,18 @@ OBLIGATOIRES = {
 }
 # Ce que le contrat doit montrer par un exemple nommé, et le code du refus.
 EXEMPLES_EXIGES = {
+    "POST /activation": {
+        "422 lien_inutilisable": "champ_invalide",
+        "422 mot_de_passe_trop_court": "champ_invalide",
+        "422 mot_de_passe_trop_connu": "champ_invalide",
+    },
+    "POST /acps/{acp}/requetes": {"422 cosignataire_refuse": "regle_non_respectee"},
+    "POST /acps/{acp}/charges/{charge}/annulation": {"422 deja_payee": "regle_non_respectee"},
+    "POST /acps/{acp}/pieces": {
+        "422 type_refuse": "champ_invalide",
+        "422 trop_lourd": "champ_invalide",
+        "422 quota": "quota_atteint",
+    },
     "POST /personnes": {
         "demande inscrire": None,
         "demande ajouter": None,
@@ -82,9 +94,13 @@ EXEMPLES_EXIGES = {
         "403 constat_par_la_meme_personne": "titre_insuffisant",
         "422 autre_personne": "regle_non_respectee",
         "422 lot_ne_d_une_correction": "regle_non_respectee",
+        "403 lot_a_son_nom": "titre_insuffisant",
+        "422 effet_different": "regle_non_respectee",
     },
     "POST /acps/{acp}/actes-de-base": {
         "demande lot_renumerote": None,
+        "422 associations_partielles_sous_vingt_lots": "regle_non_respectee",
+        "422 associations_partielles_pas_encore": "regle_non_respectee",
         "422 lot_sans_remplacant": "regle_non_respectee",
         "422 remplacant_different": "regle_non_respectee",
         "422 numero_repris": "regle_non_respectee",
@@ -138,9 +154,13 @@ EXEMPLES_EXIGES = {
     "POST /acps/{acp}/charges": {
         "422 note_sans_charge": "champ_invalide",
         "422 note_trop_grande": "regle_non_respectee",
+        "422 mandat_echu_sans_motif": "champ_invalide",
+        "422 dette_de_depart": "regle_non_respectee",
     },
     "POST /acps/{acp}/appels": {
         "422 lot_sans_titulaire": "regle_non_respectee",
+        "422 mois_deja_appeles": "regle_non_respectee",
+        "422 ancien_compte_en_service": "regle_non_respectee",
     },
 }
 # Ce que l'ACP ou la personne apprend toujours (A2, A7, A8, B2, B3, C8, C16, S4, S5).
@@ -150,6 +170,8 @@ ANNONCES = (
     "budget_corrige", "titulaires_inscrits", "mandataire_inscrit", "decision_annulee",
     "paiement_contre_passe",
 )  # fmt: skip
+# L'écran dit : année, facture, situation de départ, numéro de compte. Un refus aussi (FR-046).
+MOTS_DE_COMPTABLE = re.compile(r"\b(?:exercices?|charges?|reprises?|IBAN|cl[oô]t\w*)\b", re.I)
 # C8 : un nouveau titre de syndic attend quinze jours avant son premier constat.
 DELAI_DU_SYNDIC = timedelta(days=15)
 APRES_LE_DELAI = "quinze jours après l'annonce du titre"
@@ -352,6 +374,23 @@ def exemples_exiges(api, exiges):
                 yield f"{route} : exemple « {nom} » : code {code} attendu"
 
 
+def refus_mal_dits(api):
+    """Un refus se reconnaît à sa raison, jamais à son texte, et parle les mots de l'écran."""
+    for ou, op in operations(api):
+        for statut, reponse in op["responses"].items():
+            if statut[0] != "4" or statut == "429" or "$ref" in reponse:
+                continue
+            for contenu in reponse.get("content", {}).values():
+                nommes = contenu.get("examples", {})
+                for nom, exemple in nommes.items() if len(nommes) > 1 else ():
+                    if exemple["value"].get("raison") != nom:
+                        yield f"{court(ou)} [{statut}] : la raison du refus « {nom} » manque ou diffère"
+                for x in valeurs(contenu):
+                    mot = MOTS_DE_COMPTABLE.search(f"{x.get('message', '')} {x.get('action', '')}")
+                    if mot:
+                        yield f"{court(ou)} [{statut}] : « {mot[0]} » n'est pas un mot de l'écran"
+
+
 def courriels_reveles(api):
     """Un refus ne recopie aucun courriel, et un seul dit qu'une fiche le porte déjà (SEC-006)."""
     for ou, op in operations(api):
@@ -407,6 +446,7 @@ def verifier_contrat(api):
 
     ecarts += list(limites_de_demandes(api))
     ecarts += [*exemples_exiges(api, EXEMPLES_EXIGES), *courriels_reveles(api), *annonces_a_poster(api)]
+    ecarts += list(refus_mal_dits(api))
     if not any(court(ou) == A_POSTER[0] and A_POSTER[1] in op["responses"] for ou, op in ops):
         ecarts.append(f"{A_POSTER[0]} [{A_POSTER[1]}] : ne rend pas l'annonce à poster")
     for nom, champs in SEULS_CHAMPS.items():
@@ -1836,10 +1876,13 @@ def verifier_exemples(api, modele):
                     if code == "403" and x.get("code") != "second_facteur_requis":
                         if x.get("regle") not in regles:
                             ecarts.append(f"{route} [403] : règle {x.get('regle')} inconnue")
-                    if x.get("code") == "champ_invalide":
-                        corps = next(iter(op["requestBody"]["content"].values()))["schema"]
-                        champ = x["champ"]
-                        if not a_le_champ(api, corps, champ.split(".")):
+                    champ = x.get("champ")
+                    if champ is None and x.get("code") == "champ_invalide":
+                        ecarts.append(f"{route} [{code}] : champ_invalide sans son champ")
+                    if champ is not None:
+                        corps = [c["schema"] for c in op.get("requestBody", {}).get("content", {}).values()]
+                        connu = any(a_le_champ(api, c, champ.split(".")) for c in corps)
+                        if not connu and champ not in {q.get("name") for q in op.get("parameters", [])}:
                             ecarts.append(f"{route} [{code}] : champ {champ} absent de la demande")
 
     def calculs():

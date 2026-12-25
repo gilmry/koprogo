@@ -1877,6 +1877,30 @@ class Conception(unittest.TestCase):
         self.refus("422")["compte_ouvert"]["value"]["code"] = "champ_invalide"
         self.vu(v.verifier_contrat(self.api), "« compte_ouvert » : code regle_non_respectee attendu")
 
+    def test_refus_sans_sa_raison(self):
+        op = self.op("POST /acps/{acp}/pieces")
+        exemples = op["responses"]["422"]["content"]["application/json"]["examples"]
+        del exemples["trop_lourd"]["value"]["raison"]
+        self.vu(v.verifier_contrat(self.api), "la raison du refus « trop_lourd » manque ou diffère")
+        exemples["trop_lourd"]["value"]["raison"] = "type_refuse"
+        self.vu(v.verifier_contrat(self.api), "la raison du refus « trop_lourd » manque ou diffère")
+
+    def test_refus_en_mots_de_comptable(self):
+        for mot in ("Cet exercice est clos", "La reprise manque", "L'IBAN diffère", "On clôt en mars"):
+            with self.subTest(mot):
+                self.setUp()
+                op = self.op("GET /acps/{acp}/preuve")
+                op["responses"]["403"]["content"]["application/json"]["example"]["message"] = mot
+                self.vu(v.verifier_contrat(self.api), "n'est pas un mot de l'écran")
+
+    def test_refus_qui_ne_designe_pas_son_champ(self):
+        op = self.op("GET /acps/{acp}/lots")
+        refus = op["responses"]["422"]["content"]["application/json"]["example"]
+        refus["champ"] = "jour"
+        self.vu(self.exemples(), "champ jour absent de la demande")
+        del refus["champ"]
+        self.vu(self.exemples(), "champ_invalide sans son champ")
+
     def test_courriel_connu_dit_a_un_autre(self):
         # Avant de savoir qui demande, puis sur une route d'une autre personne.
         dit = "Une autre fiche porte déjà ce courriel."

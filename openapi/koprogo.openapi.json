@@ -93,17 +93,43 @@
             }
           },
           "422": {
-            "description": "Un champ est absent ou incorrect.",
+            "description": "Le lien ne sert plus, ou le mot de passe est refusé.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "champ_invalide",
-                  "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué.",
-                  "champ": "mot_de_passe"
+                "examples": {
+                  "lien_inutilisable": {
+                    "summary": "Lien inconnu, expiré, déjà utilisé, ou envoyé pour autre chose : un seul refus",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "lien_inutilisable",
+                      "message": "Ce lien ne s'ouvre pas, ou plus.",
+                      "action": "Demandez un nouveau lien.",
+                      "champ": "jeton"
+                    }
+                  },
+                  "mot_de_passe_trop_court": {
+                    "summary": "Moins de quinze caractères",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "mot_de_passe_trop_court",
+                      "message": "Ce mot de passe fait moins de quinze caractères.",
+                      "action": "Choisissez-en un de quinze caractères au moins.",
+                      "champ": "mot_de_passe"
+                    }
+                  },
+                  "mot_de_passe_trop_connu": {
+                    "summary": "Un mot de passe de la liste des plus connus",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "mot_de_passe_trop_connu",
+                      "message": "Ce mot de passe est trop connu.",
+                      "action": "Choisissez-en un autre, de quinze caractères au moins.",
+                      "champ": "mot_de_passe"
+                    }
+                  }
                 }
               }
             }
@@ -150,7 +176,7 @@
             }
           }
         },
-        "description": "Trois envois, trois effets. « jeton » et « mot_de_passe » : premier accès ou mot de passe oublié. Le mot de passe est posé, les sessions ouvertes et les autres liens de la personne sont révoqués. Un nouveau mot de passe ne lève jamais le second facteur. « jeton » et « courriel_a_confirmer » : le nouveau courriel remplace l'ancien. Aucun mot de passe n'est demandé ni posé, et aucune session n'est ouverte. « courriel » seul : un nouveau lien à usage unique est envoyé si la personne est inscrite. La réponse et sa durée sont les mêmes si elle ne l'est pas. Un jeton ne sert qu'à son usage, une seule fois."
+        "description": "Trois envois, trois effets. « jeton » et « mot_de_passe » : premier accès ou mot de passe oublié. Le mot de passe est posé, les sessions ouvertes et les autres liens de la personne sont révoqués. Un nouveau mot de passe ne lève jamais le second facteur. « jeton » et « courriel_a_confirmer » : le nouveau courriel remplace l'ancien. Aucun mot de passe n'est demandé ni posé, et aucune session n'est ouverte. « courriel » seul : un nouveau lien à usage unique est envoyé si la personne est inscrite. La réponse et sa durée sont les mêmes si elle ne l'est pas. Un jeton ne sert qu'à son usage, une seule fois. Inconnu, expiré, déjà utilisé ou envoyé pour autre chose : le refus est le même, « lien_inutilisable »."
       }
     },
     "/api/v1/session": {
@@ -351,6 +377,7 @@
                     "summary": "Remplacer un second facteur actif, sans l'avoir passé",
                     "value": {
                       "code": "second_facteur_requis",
+                      "raison": "second_facteur_requis",
                       "message": "Cette session n'a pas passé le second facteur.",
                       "action": "Reconnectez-vous avec un code, ou un code de secours."
                     }
@@ -359,6 +386,7 @@
                     "summary": "Remplacer un second facteur actif, avec un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
+                      "raison": "code_recent",
                       "message": "Remplacer votre second facteur demande de confirmer que c'est bien vous. L'ancien reste actif.",
                       "action": "Reconnectez-vous avec un code, ou un code de secours, puis recommencez.",
                       "regle": "A5"
@@ -939,6 +967,7 @@
                     "summary": "La personne connectée n'est pas administratrice",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_insuffisant",
                       "message": "Seule l'administratrice peut faire cette inscription.",
                       "action": "Demandez-lui de l'inscrire.",
                       "regle": "S6"
@@ -948,6 +977,7 @@
                     "summary": "Sofia est administratrice, mais sa session n'a pas passé le second facteur",
                     "value": {
                       "code": "second_facteur_requis",
+                      "raison": "second_facteur_requis",
                       "message": "Inscrire une ACP demande le second facteur.",
                       "action": "Donnez le code de votre application, puis recommencez."
                     }
@@ -983,16 +1013,19 @@
                     "summary": "La preuve de transcription manque",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "piece",
                       "message": "La preuve de transcription manque.",
                       "action": "Joignez la pièce.",
                       "regle": "B7",
-                      "article": "3.86 § 1er"
+                      "article": "3.86 § 1er",
+                      "champ": "fichier"
                     }
                   },
                   "remplacement_sans_motif": {
                     "summary": "Inscription corrigée, sans motif",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "remplacement_sans_motif",
                       "message": "Corriger l'inscription d'une ACP demande un motif.",
                       "action": "Écrivez ce qui était faux.",
                       "champ": "motif",
@@ -1003,9 +1036,11 @@
                     "summary": "Le numéro est celui d'une autre ACP",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "numero_deja_pris",
                       "message": "Ce numéro d'entreprise est déjà celui d'une autre ACP.",
                       "action": "Vérifiez le numéro.",
-                      "regle": "B7"
+                      "regle": "B7",
+                      "champ": "numero_entreprise"
                     }
                   }
                 }
@@ -1271,6 +1306,22 @@
               }
             }
           },
+          "422": {
+            "description": "La date demandée n'est pas encore arrivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refus"
+                },
+                "example": {
+                  "code": "champ_invalide",
+                  "message": "Cette date n'est pas encore arrivée.",
+                  "action": "Choisissez aujourd'hui, ou un jour passé.",
+                  "champ": "au"
+                }
+              }
+            }
+          },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
           }
@@ -1412,6 +1463,7 @@
                     "summary": "Une autre personne que l'administratrice, que le courriel soit connu ou non",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_insuffisant",
                       "message": "Seule l'administratrice peut faire cette inscription.",
                       "action": "Demandez-lui de l'inscrire.",
                       "regle": "S6"
@@ -1421,6 +1473,7 @@
                     "summary": "Un geste sur une fiche, avec un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
+                      "raison": "code_recent",
                       "message": "Changer le courriel ou l'adresse d'une fiche demande de confirmer que c'est bien vous.",
                       "action": "Reconnectez-vous avec votre code, puis recommencez.",
                       "regle": "A5"
@@ -1462,6 +1515,7 @@
                     "summary": "Un champ absent ou incorrect",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "champ_invalide",
                       "message": "Un champ est absent ou incorrect.",
                       "action": "Corrigez le champ indiqué.",
                       "champ": "nom"
@@ -1471,6 +1525,7 @@
                     "summary": "Changer le courriel ou l'adresse sans motif",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "motif_absent",
                       "message": "Dites pourquoi vous changez cette fiche.",
                       "action": "Ajoutez un motif, sans nommer personne.",
                       "champ": "motif",
@@ -1481,6 +1536,7 @@
                     "summary": "Un autre nom envoyé avec un courriel ou une adresse : la fiche ne change pas",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "autre_champ",
                       "message": "Ce geste ne change que le courriel ou l'adresse. Rien n'est modifié.",
                       "action": "Retirez le champ indiqué.",
                       "champ": "nom",
@@ -1491,6 +1547,7 @@
                     "summary": "Un courriel et une adresse dans le même envoi",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "deux_choses",
                       "message": "Un geste change une seule chose. Rien n'est modifié.",
                       "action": "Envoyez le courriel et l'adresse l'un après l'autre.",
                       "champ": "adresse",
@@ -1501,6 +1558,7 @@
                     "summary": "Le compte est ouvert",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "compte_ouvert",
                       "message": "Le compte de cette personne est ouvert : elle seule change son courriel et son adresse. Rien n'est modifié.",
                       "action": "Demandez-lui de le changer elle-même.",
                       "regle": "A5"
@@ -1510,15 +1568,18 @@
                     "summary": "Une autre fiche porte ce courriel, confirmé ou à confirmer. Vaut aussi à l'inscription",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "courriel_deja_pris",
                       "message": "Une autre fiche porte déjà ce courriel. Rien n'est modifié, aucun lien n'est parti.",
                       "action": "Remplacez ou retirez d'abord celui de la fiche fausse, ou inscrivez cette personne sans courriel.",
-                      "regle": "A5"
+                      "regle": "A5",
+                      "champ": "courriel"
                     }
                   },
                   "fiche_d_une_administratrice": {
                     "summary": "La fiche d'une autre administratrice, compte ouvert ou non",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "fiche_d_une_administratrice",
                       "message": "Cette personne est administratrice : son courriel et son adresse ne se changent pas ici. Rien n'est modifié.",
                       "action": "Demandez à la personne qui tient le serveur de le faire.",
                       "regle": "A5"
@@ -1763,6 +1824,7 @@
                     "summary": "Le titre ne permet pas cette action",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_insuffisant",
                       "message": "Seule l'administratrice inscrit un titre.",
                       "action": "Préparez la délégation ou le PV, elle le confirmera.",
                       "regle": "T10"
@@ -1772,6 +1834,7 @@
                     "summary": "Un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
+                      "raison": "code_recent",
                       "message": "Inscrire ou confirmer un titre demande de confirmer que c'est bien vous. Rien n'est inscrit.",
                       "action": "Reconnectez-vous avec votre code, puis recommencez.",
                       "regle": "A5"
@@ -1781,6 +1844,7 @@
                     "summary": "La personne a tenu la séance, déposé son PV ou la requête, ou préparé la délégation",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_prepare_par_la_meme_personne",
                       "message": "Vous avez préparé ce titre : vous ne l'inscrivez pas et ne le confirmez pas. Rien n'est inscrit.",
                       "action": "Demandez à une autre administratrice de le faire.",
                       "regle": "T10"
@@ -1830,9 +1894,10 @@
                 "example": {
                   "code": "regle_non_respectee",
                   "message": "Le mandat dépasse trois ans.",
-                  "action": "Réduisez sa durée.",
+                  "action": "Le titre se prépare à nouveau, pour trois ans au plus.",
                   "regle": "M1",
-                  "article": "3.89 § 1er"
+                  "article": "3.89 § 1er",
+                  "champ": "fin"
                 }
               }
             }
@@ -1992,6 +2057,22 @@
               }
             }
           },
+          "422": {
+            "description": "La date demandée n'est pas encore arrivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refus"
+                },
+                "example": {
+                  "code": "champ_invalide",
+                  "message": "Cette date n'est pas encore arrivée.",
+                  "action": "Choisissez aujourd'hui, ou un jour passé.",
+                  "champ": "au"
+                }
+              }
+            }
+          },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
           }
@@ -2084,6 +2165,7 @@
                     "summary": "Le titre ne permet pas cette action",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_insuffisant",
                       "message": "Le syndic ne retire que ses propres délégations.",
                       "action": "Demandez à l'administratrice, avec la pièce.",
                       "regle": "T5"
@@ -2093,6 +2175,7 @@
                     "summary": "Un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
+                      "raison": "code_recent",
                       "message": "Clore un titre ou retirer une délégation demande de confirmer que c'est bien vous. Rien n'est clos.",
                       "action": "Reconnectez-vous avec votre code, puis recommencez.",
                       "regle": "A5"
@@ -2144,7 +2227,8 @@
                   "message": "Seul le juge révoque ce syndic.",
                   "action": "Joignez un jugement.",
                   "regle": "M8",
-                  "article": "3.89 § 7"
+                  "article": "3.89 § 7",
+                  "champ": "piece"
                 }
               }
             }
@@ -2459,7 +2543,8 @@
                   "message": "Aucune décision n'autorise cette délégation.",
                   "action": "Limitez-la à l'encodage, ou citez la décision.",
                   "regle": "T4 bis",
-                  "article": "3.89 § 6"
+                  "article": "3.89 § 6",
+                  "champ": "decision"
                 }
               }
             }
@@ -2571,6 +2656,7 @@
                     "summary": "Le titre ne permet pas cette action",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_insuffisant",
                       "message": "Seule l'administratrice ouvre un dépannage.",
                       "action": "Demandez-lui, en disant le motif.",
                       "regle": "S2"
@@ -2580,6 +2666,7 @@
                     "summary": "Un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
+                      "raison": "code_recent",
                       "message": "Ouvrir un dépannage demande de confirmer que c'est bien vous. Rien n'est ouvert.",
                       "action": "Reconnectez-vous avec votre code, puis recommencez.",
                       "regle": "A5"
@@ -2945,16 +3032,19 @@
                     "summary": "Rien ne fonde l'acte modificatif",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "fondement_absent",
                       "message": "L'acte modificatif ne cite pas ce qui le fonde.",
                       "action": "Citez la décision ou le jugement.",
                       "regle": "B2",
-                      "article": "3.85 § 1er"
+                      "article": "3.85 § 1er",
+                      "champ": "fondement"
                     }
                   },
                   "erreur_sans_motif": {
                     "summary": "Erreur de saisie, sans motif",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "erreur_sans_motif",
                       "message": "Une erreur de saisie demande un motif.",
                       "action": "Écrivez ce qui était mal recopié.",
                       "champ": "fondement.motif",
@@ -2965,72 +3055,111 @@
                     "summary": "Erreur de saisie, avec une autre pièce",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "erreur_autre_piece",
                       "message": "Une erreur de saisie se corrige sur la pièce de l'acte inscrit.",
                       "action": "Citez la même pièce, ou la décision qui change l'acte.",
-                      "regle": "B2"
+                      "regle": "B2",
+                      "champ": "piece"
                     }
                   },
                   "constat_en_attente": {
                     "summary": "Le lot à diviser attend la confirmation d'un constat",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "constat_en_attente",
                       "message": "Un constat du lot A2 attend sa confirmation : le lot ne se divise pas.",
                       "action": "Faites d'abord confirmer ce constat, ou dites-le sans suite.",
-                      "regle": "B2"
+                      "regle": "B2",
+                      "champ": "lots"
                     }
                   },
                   "titulaires_differents": {
                     "summary": "Réunion de lots qui n'ont pas les mêmes titulaires",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "titulaires_differents",
                       "message": "Les lots A1 et A2 n'ont pas les mêmes titulaires, avec les mêmes droits.",
                       "action": "Inscrivez d'abord le transfert qui les réunit.",
-                      "regle": "B2"
+                      "regle": "B2",
+                      "champ": "lots"
                     }
                   },
                   "lot_deja_appele": {
                     "summary": "Retrait d'un lot qui a déjà un montant à son nom",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "lot_deja_appele",
                       "message": "Un montant est inscrit au nom du lot G2 : il ne se retire plus.",
                       "action": "Gardez ce lot dans l'acte.",
-                      "regle": "B2"
+                      "regle": "B2",
+                      "champ": "lots"
                     }
                   },
                   "lot_sans_remplacant": {
                     "summary": "Erreur de saisie : un lot est retiré, et aucun autre ne le cite",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "lot_sans_remplacant",
                       "message": "Le lot G2 est retiré, et aucun lot ne le remplace.",
                       "action": "Dites quels lots le remplacent, dans « issu_de ».",
-                      "regle": "B2"
+                      "regle": "B2",
+                      "champ": "lots"
                     }
                   },
                   "remplacant_different": {
                     "summary": "Erreur de saisie : le lot qui remplace a d'autres titulaires, ou d'autres droits",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "remplacant_different",
                       "message": "Les lots G1 et G2 n'ont pas les mêmes titulaires, avec les mêmes droits : G1 ne remplace pas G2.",
                       "action": "Demandez d'abord au syndic de constater la correction des titulaires.",
-                      "regle": "B2"
+                      "regle": "B2",
+                      "champ": "lots"
                     }
                   },
                   "numero_repris": {
                     "summary": "Un numéro de l'acte remplacé, donné à un autre lot",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "numero_repris",
                       "message": "Le numéro A2 désigne déjà un lot de l'acte remplacé : il ne passe pas à un lot qui vient de B1.",
                       "action": "Gardez ce numéro au même lot, ou donnez un numéro neuf à l'autre.",
-                      "regle": "B2"
+                      "regle": "B2",
+                      "champ": "lots"
                     }
                   },
                   "piece_pas_deposee_pour_un_acte": {
                     "summary": "La pièce citée est inconnue, ou n'a pas été déposée pour fonder un acte de base",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "piece_pas_deposee_pour_un_acte",
                       "message": "Cette pièce n'a pas été déposée pour fonder un acte de base.",
                       "action": "Déposez l'acte authentique en administratrice, sans choisir de titre, avec la nature « statuts ». Puis citez-le.",
-                      "regle": "B2"
+                      "regle": "B2",
+                      "champ": "piece"
+                    }
+                  },
+                  "associations_partielles_sous_vingt_lots": {
+                    "summary": "Moins de vingt lots, tous comptés : la loi",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "associations_partielles_sous_vingt_lots",
+                      "message": "L'acte a 19 lots en tout : la loi ne permet pas d'associations partielles en dessous de vingt.",
+                      "regle": "B11",
+                      "article": "3.84",
+                      "action": "Inscrivez l'acte sans elles.",
+                      "champ": "associations_partielles"
+                    }
+                  },
+                  "associations_partielles_pas_encore": {
+                    "summary": "À partir de vingt lots : limite de la 0.1.0",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "associations_partielles_pas_encore",
+                      "message": "KoproGo ne tient pas encore les associations partielles.",
+                      "regle": "B11",
+                      "action": "Attendez une version qui les tient. Rien n'est inscrit.",
+                      "champ": "associations_partielles"
                     }
                   }
                 }
@@ -3539,6 +3668,7 @@
                     "summary": "Un champ est absent ou incorrect",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "champ",
                       "message": "Un champ est absent ou incorrect.",
                       "action": "Corrigez le champ indiqué.",
                       "champ": "total"
@@ -3548,9 +3678,11 @@
                     "summary": "La pièce citée est inconnue, ou n'a pas été déposée pour fonder un acte de base",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "piece_pas_deposee_pour_un_acte",
                       "message": "Cette pièce n'a pas été déposée pour fonder un acte de base.",
                       "action": "Déposez l'acte authentique en administratrice, sans choisir de titre, avec la nature « statuts ». Puis citez-le.",
-                      "regle": "B2"
+                      "regle": "B2",
+                      "champ": "piece"
                     }
                   }
                 }
@@ -3706,6 +3838,7 @@
                     "summary": "Le titre ne permet pas cette action",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_insuffisant",
                       "message": "Seule l'administratrice fige un acte de base.",
                       "action": "Demandez-lui de le figer.",
                       "regle": "S6"
@@ -3715,6 +3848,7 @@
                     "summary": "Un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
+                      "raison": "code_recent",
                       "message": "Valider un acte de base demande de confirmer que c'est bien vous. L'acte reste un brouillon.",
                       "action": "Reconnectez-vous avec votre code, puis recommencez.",
                       "regle": "A5"
@@ -3724,6 +3858,7 @@
                     "summary": "La personne qui valide a écrit ou corrigé ce brouillon",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "acte_par_la_meme_personne",
                       "message": "Vous avez écrit ou corrigé ce brouillon : vous ne le validez pas. L'acte reste un brouillon.",
                       "action": "Demandez à une autre administratrice de le valider. Si toutes y ont touché, écrivez-en un nouveau.",
                       "regle": "B2"
@@ -4022,6 +4157,22 @@
               }
             }
           },
+          "422": {
+            "description": "La date demandée n'est pas encore arrivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refus"
+                },
+                "example": {
+                  "code": "champ_invalide",
+                  "message": "Cette date n'est pas encore arrivée.",
+                  "action": "Choisissez aujourd'hui, ou un jour passé.",
+                  "champ": "au"
+                }
+              }
+            }
+          },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
           }
@@ -4114,6 +4265,7 @@
                     "summary": "Le titre ne permet pas cette action",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_insuffisant",
                       "message": "Seule l'administratrice peut faire cette inscription.",
                       "action": "Demandez-lui de l'inscrire.",
                       "regle": "S6"
@@ -4123,6 +4275,7 @@
                     "summary": "Un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
+                      "raison": "code_recent",
                       "message": "Inscrire des titulaires ou confirmer une vente demande de confirmer que c'est bien vous. Rien n'est inscrit.",
                       "action": "Reconnectez-vous avec votre code, puis recommencez.",
                       "regle": "A5"
@@ -4132,9 +4285,20 @@
                     "summary": "La personne qui confirme a inscrit un constat de ce dossier",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "constat_par_la_meme_personne",
                       "message": "Vous avez inscrit un constat de ce dossier : vous ne le confirmez pas.",
                       "action": "Demandez à une autre administratrice de le confirmer.",
                       "regle": "C8"
+                    }
+                  },
+                  "lot_a_son_nom": {
+                    "summary": "L'administratrice inscrirait un lot à son propre nom",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "raison": "lot_a_son_nom",
+                      "message": "Vous êtes parmi les titulaires à inscrire : vous ne le faites pas vous-même. Rien n'est inscrit.",
+                      "regle": "S3",
+                      "action": "Demandez à une autre administratrice de le faire."
                     }
                   }
                 }
@@ -4168,6 +4332,7 @@
                     "summary": "Le lot a changé",
                     "value": {
                       "code": "etat_change",
+                      "raison": "etat_change",
                       "message": "Cet élément a changé depuis votre lecture.",
                       "action": "Relisez-le, puis recommencez."
                     }
@@ -4176,6 +4341,7 @@
                     "summary": "Le syndic a remplacé le constat lu",
                     "value": {
                       "code": "etat_change",
+                      "raison": "constat_remplace",
                       "message": "Le syndic a remplacé ce constat. Rien n'est confirmé.",
                       "action": "Relisez la vente et sa pièce, puis confirmez le dernier constat.",
                       "regle": "C8"
@@ -4197,16 +4363,19 @@
                     "summary": "Des parts qui ne font pas un entier",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "parts",
                       "message": "Les parts ne font pas un entier.",
                       "action": "Corrigez les parts.",
                       "regle": "B3",
-                      "article": "3.87 § 1er"
+                      "article": "3.87 § 1er",
+                      "champ": "titulaires"
                     }
                   },
                   "constat_absent": {
                     "summary": "« vente » sans « constat »",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "constat_absent",
                       "message": "Dites quel constat vous confirmez.",
                       "action": "Relisez la vente, puis renvoyez son constat.",
                       "champ": "constat",
@@ -4217,6 +4386,7 @@
                     "summary": "Sans « vente », sur un lot qui a déjà un titulaire",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "lot_deja_detenu",
                       "message": "Ce lot a déjà un titulaire.",
                       "action": "Demandez au syndic de constater la vente, le transfert, ou la correction des premiers titulaires.",
                       "regle": "C8"
@@ -4226,8 +4396,9 @@
                     "summary": "La reprise a été corrigée depuis le constat : elle tombe maintenant le jour de l'acte ou après",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "L'acte n'est pas après la reprise des comptes, le 1er juillet 2027. Rien n'est confirmé.",
-                      "action": "Demandez au syndic de vérifier la date de l'acte et celle de la reprise.",
+                      "raison": "avant_la_reprise",
+                      "message": "L'acte n'est pas après la situation de départ, datée du 1er juillet 2027. Rien n'est confirmé.",
+                      "action": "Demandez au syndic de vérifier la date de l'acte et celle de la situation de départ.",
                       "regle": "C8"
                     }
                   },
@@ -4235,6 +4406,7 @@
                     "summary": "Une assemblée tenue entre le compromis et l'acte a été inscrite depuis le constat",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "assemblee_oubliee",
                       "message": "Le constat ne dit rien de l'assemblée du 20 mai 2027, tenue entre le compromis et l'acte. Rien n'est confirmé.",
                       "action": "Demandez au syndic de remplacer son constat.",
                       "regle": "C13",
@@ -4245,8 +4417,9 @@
                     "summary": "Les comptes de départ ne sont pas inscrits",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "La reprise des comptes n'est pas inscrite. Rien n'est confirmé.",
-                      "action": "Demandez au syndic d'inscrire la reprise, même à zéro, puis recommencez.",
+                      "raison": "reprise_absente",
+                      "message": "La situation de départ n'est pas inscrite. Rien n'est confirmé.",
+                      "action": "Demandez au syndic de l'inscrire, même à zéro, puis recommencez.",
                       "regle": "C8"
                     }
                   },
@@ -4254,6 +4427,7 @@
                     "summary": "Un transfert plus récent a été confirmé depuis le constat",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "avant_la_detention",
                       "message": "Le lot A2 a changé de mains le 15 juin 2027, après l'acte à confirmer. Rien n'est confirmé.",
                       "action": "Demandez au syndic de vérifier la date de l'acte.",
                       "regle": "C8"
@@ -4263,6 +4437,7 @@
                     "summary": "Une correction des premiers titulaires de ce lot attend",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "correction_en_attente",
                       "message": "Une correction des premiers titulaires du lot A2 attend sa confirmation. Rien n'est confirmé.",
                       "action": "Confirmez d'abord la correction, ou demandez au syndic de la dire sans suite.",
                       "regle": "C8"
@@ -4272,6 +4447,7 @@
                     "summary": "Correction à confirmer, alors qu'un transfert de ce lot l'a été depuis",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "correction_trop_tard",
                       "message": "Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus.",
                       "action": "Demandez au syndic de constater un transfert rectificatif.",
                       "regle": "C8"
@@ -4281,18 +4457,32 @@
                     "summary": "Une personne de plus, de moins ou différente, une fiche à un autre nom, ou un autre courriel que celui du constat",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "autre_personne",
                       "message": "Les personnes à inscrire ne sont pas celles du constat. Rien n'est confirmé.",
                       "action": "Citez les personnes du constat, avec des fiches à leur nom et à leur courriel, ou sans courriel. Si le constat est faux, demandez au syndic de le remplacer.",
-                      "regle": "C8"
+                      "regle": "C8",
+                      "champ": "titulaires"
                     }
                   },
                   "lot_ne_d_une_correction": {
                     "summary": "Sans « vente », sur un lot ajouté à l'acte de base après le premier titre de syndic, neuf ou né d'une correction",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "lot_ne_d_une_correction",
                       "message": "Le lot G3 a été ajouté à l'acte de base après le premier titre de syndic. Rien n'est inscrit.",
                       "action": "Demandez au syndic de constater ses titulaires.",
                       "regle": "B2"
+                    }
+                  },
+                  "effet_different": {
+                    "summary": "Confirmation avec un autre jour que celui du constat",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "effet_different",
+                      "message": "Le jour envoyé n'est pas celui du constat. Rien n'est confirmé.",
+                      "regle": "C8",
+                      "action": "Relisez la vente, puis confirmez sans ce jour.",
+                      "champ": "effet"
                     }
                   }
                 }
@@ -4432,6 +4622,7 @@
                     "summary": "Le titre ne permet pas cette action",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_insuffisant",
                       "message": "Seule l'administratrice peut faire cette inscription.",
                       "action": "Demandez-lui de l'inscrire.",
                       "regle": "S6"
@@ -4441,6 +4632,7 @@
                     "summary": "Un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
+                      "raison": "code_recent",
                       "message": "Inscrire le mandataire d'un lot demande de confirmer que c'est bien vous. Rien n'est inscrit.",
                       "action": "Reconnectez-vous avec votre code, puis recommencez.",
                       "regle": "A5"
@@ -4450,6 +4642,7 @@
                     "summary": "L'administratrice se désigne elle-même",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "mandataire_pour_soi",
                       "message": "Vous ne vous inscrivez pas vous-même comme mandataire. Rien n'est inscrit.",
                       "action": "Demandez à une autre administratrice de le faire, sur l'écrit des titulaires.",
                       "regle": "S3"
@@ -4609,6 +4802,7 @@
                     "summary": "Le titre ne permet pas cette action",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_insuffisant",
                       "message": "Seul le syndic tient à jour les règles propres à l'ACP.",
                       "action": "Demandez au syndic de le faire.",
                       "regle": "B8",
@@ -4619,6 +4813,7 @@
                     "summary": "Un compte inscrit ou changé, avec un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
+                      "raison": "code_recent",
                       "message": "Changer un compte de l'ACP demande de confirmer que c'est bien vous. Rien n'est modifié.",
                       "action": "Reconnectez-vous avec votre code, puis recommencez.",
                       "regle": "A5"
@@ -4670,19 +4865,23 @@
                     "summary": "Une clé sans lot",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "cle_vide",
                       "message": "La clé ne contient aucun lot.",
                       "action": "Ajoutez au moins un lot.",
                       "regle": "B8",
-                      "article": "3.85 § 3"
+                      "article": "3.85 § 3",
+                      "champ": "cles"
                     }
                   },
                   "exercice_commence": {
                     "summary": "Début d'exercice changé après le premier appel ou la première charge",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "Un appel ou une charge est déjà inscrit : le début de l'exercice ne change plus.",
-                      "action": "Gardez le début d'exercice inscrit.",
-                      "regle": "C20"
+                      "raison": "exercice_commence",
+                      "message": "Un appel ou une facture est déjà inscrit : le début de l'année comptable ne change plus.",
+                      "action": "Gardez le début d'année inscrit.",
+                      "regle": "C20",
+                      "champ": "exercice_debut"
                     }
                   }
                 }
@@ -5285,6 +5484,7 @@
                     "summary": "Les soldes ne correspondent pas aux fonds. Écart : 25,00 €",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "egalite",
                       "message": "Trésorerie et sommes dues dépassent les fonds et les dettes de 25,00 €.",
                       "action": "Corrigez les montants.",
                       "regle": "C19"
@@ -5294,8 +5494,9 @@
                     "summary": "Un exercice est clos",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "L'exercice 2027 est clos : la reprise ne se corrige plus.",
-                      "action": "Gardez la reprise inscrite.",
+                      "raison": "exercice_clos",
+                      "message": "L'année 2027 est close : la situation de départ ne se corrige plus.",
+                      "action": "Gardez la situation de départ inscrite.",
                       "regle": "C8"
                     }
                   },
@@ -5303,8 +5504,9 @@
                     "summary": "Un transfert est confirmé",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "Un transfert du lot A2 est confirmé : la reprise ne se corrige plus.",
-                      "action": "Gardez la reprise inscrite.",
+                      "raison": "vente_confirmee",
+                      "message": "Un transfert du lot A2 est confirmé : la situation de départ ne se corrige plus.",
+                      "action": "Gardez la situation de départ inscrite.",
                       "regle": "C8"
                     }
                   },
@@ -5312,9 +5514,11 @@
                     "summary": "Reprise datée après un paiement déjà inscrit",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "Un paiement du 12 mars 2027 est déjà inscrit : la reprise ne peut pas être datée du 1er avril 2027.",
-                      "action": "Datez la reprise du 12 mars 2027 au plus tard.",
-                      "regle": "C8"
+                      "raison": "apres_un_mouvement",
+                      "message": "Un paiement du 12 mars 2027 est déjà inscrit : la situation de départ ne peut pas être datée du 1er avril 2027.",
+                      "action": "Datez-la du 12 mars 2027 au plus tard.",
+                      "regle": "C8",
+                      "champ": "date"
                     }
                   }
                 }
@@ -5587,7 +5791,8 @@
                   "message": "La seconde séance est trop proche.",
                   "action": "Choisissez une date quinze jours après au moins.",
                   "regle": "G6",
-                  "article": "3.87 § 5"
+                  "article": "3.87 § 5",
+                  "champ": "le"
                 }
               }
             }
@@ -6330,7 +6535,8 @@
                   "message": "Sans syndic, le seul objet est d'en nommer un.",
                   "action": "Retirez les autres points.",
                   "regle": "M7",
-                  "article": "3.87 § 2"
+                  "article": "3.87 § 2",
+                  "champ": "nature"
                 }
               }
             }
@@ -6641,18 +6847,36 @@
             }
           },
           "422": {
-            "description": "160 quotités sur les 200 requises.",
+            "description": "Les signataires ne réunissent pas le cinquième, ou l'une des personnes citées ne peut pas signer.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "La requête réunit 160 quotités. Il en faut 200.",
-                  "action": "Ajoutez un signataire.",
-                  "regle": "G3",
-                  "article": "3.87 § 2"
+                "examples": {
+                  "quotites_insuffisantes": {
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "quotites_insuffisantes",
+                      "message": "La requête réunit 160 quotités. Il en faut 200.",
+                      "action": "Ajoutez un signataire.",
+                      "regle": "G3",
+                      "article": "3.87 § 2",
+                      "champ": "cosignataires"
+                    }
+                  },
+                  "cosignataire_refuse": {
+                    "summary": "Personne inconnue, ou étrangère à l'ACP : un seul refus",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "cosignataire_refuse",
+                      "message": "Une des personnes citées ne signe pas de requête dans cette ACP.",
+                      "regle": "G3",
+                      "article": "3.87 § 2",
+                      "action": "Choisissez les signataires dans la liste des participants.",
+                      "champ": "cosignataires"
+                    }
+                  }
                 }
               }
             }
@@ -7202,7 +7426,8 @@
                   "message": "Une quatrième procuration dépasse 10 % des voix.",
                   "action": "Donnez-la à une autre personne.",
                   "regle": "G8",
-                  "article": "3.87 § 7"
+                  "article": "3.87 § 7",
+                  "champ": "procurations"
                 }
               }
             }
@@ -7567,7 +7792,8 @@
                   "message": "Ce copropriétaire ne vote pas sur sa propre mission.",
                   "action": "Retirez son bulletin.",
                   "regle": "G11",
-                  "article": "3.87 § 9"
+                  "article": "3.87 § 9",
+                  "champ": "bulletins"
                 }
               }
             }
@@ -7881,7 +8107,8 @@
                   "message": "Le PV signé manque.",
                   "action": "Déposez le document signé.",
                   "regle": "G13",
-                  "article": "3.87 § 10"
+                  "article": "3.87 § 10",
+                  "champ": "piece"
                 }
               }
             }
@@ -8673,15 +8900,18 @@
                     "summary": "Une décision antérieure prise après l'inscription de l'ACP",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "decision_posterieure",
                       "message": "Cette assemblée est postérieure à l'inscription de l'ACP.",
                       "action": "Citez le point de l'ordre du jour.",
-                      "regle": "A8"
+                      "regle": "A8",
+                      "champ": "decision_anterieure.assemblee_le"
                     }
                   },
                   "remplacement_sans_motif": {
                     "summary": "Budget corrigé, sans motif",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "remplacement_sans_motif",
                       "message": "Corriger un budget demande un motif.",
                       "action": "Écrivez ce qui était mal recopié.",
                       "champ": "motif",
@@ -8692,18 +8922,22 @@
                     "summary": "Le budget à corriger a déjà un appel",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "deja_appele",
                       "message": "Ce budget est déjà appelé : il ne se remplace plus.",
-                      "action": "Gardez-le. La clôture corrigera l'écart.",
-                      "regle": "A8"
+                      "action": "Gardez-le. L'écart se corrigera quand l'année sera close.",
+                      "regle": "A8",
+                      "champ": "remplace"
                     }
                   },
                   "vote_dans_koprogo": {
                     "summary": "Le budget à corriger est voté dans KoproGo",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "vote_dans_koprogo",
                       "message": "Ce budget est voté par une assemblée tenue dans KoproGo : il ne se remplace pas ainsi.",
                       "action": "Proposez un autre budget au vote.",
-                      "regle": "A8"
+                      "regle": "A8",
+                      "champ": "remplace"
                     }
                   }
                 }
@@ -8896,16 +9130,19 @@
                     "summary": "Contrat lié au syndic, sans décision",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "lie_au_syndic",
                       "message": "Ce contrat lié au syndic demande une décision.",
                       "action": "Citez la décision de l'assemblée.",
                       "regle": "C6",
-                      "article": "3.89 § 5, 13°"
+                      "article": "3.89 § 5, 13°",
+                      "champ": "decision"
                     }
                   },
                   "remplacement_sans_motif": {
                     "summary": "Contrat corrigé, sans motif",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "remplacement_sans_motif",
                       "message": "Corriger un contrat demande un motif.",
                       "action": "Écrivez ce qui était mal saisi.",
                       "champ": "motif",
@@ -9426,7 +9663,7 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas d'encoder une charge.",
+                  "message": "Votre titre ne permet pas d'encoder une facture.",
                   "action": "Demandez au syndic de le faire.",
                   "regle": "M9"
                 }
@@ -9475,17 +9712,20 @@
                     "summary": "La facture manque",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "piece",
                       "message": "La pièce manque.",
                       "action": "Joignez la facture.",
-                      "regle": "A3"
+                      "regle": "A3",
+                      "champ": "piece"
                     }
                   },
                   "note_sans_charge": {
                     "summary": "Un montant négatif, sans la charge corrigée",
                     "value": {
                       "code": "champ_invalide",
-                      "message": "Une note de crédit cite la charge qu'elle corrige.",
-                      "action": "Choisissez cette charge.",
+                      "raison": "note_sans_charge",
+                      "message": "Une note de crédit cite la facture qu'elle corrige.",
+                      "action": "Choisissez cette facture.",
                       "champ": "corrige",
                       "regle": "C13"
                     }
@@ -9494,18 +9734,44 @@
                     "summary": "Les notes dépasseraient le montant de la charge",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "Les notes de crédit de cette charge dépasseraient son montant, 100,01 €.",
-                      "action": "Vérifiez le montant et la charge citée.",
-                      "regle": "C19"
+                      "raison": "note_trop_grande",
+                      "message": "Les notes de crédit de cette facture dépasseraient son montant, 100,01 €.",
+                      "action": "Vérifiez le montant et la facture citée.",
+                      "regle": "C19",
+                      "champ": "centimes"
                     }
                   },
                   "contrat_remplace": {
                     "summary": "Le contrat cité a été remplacé",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "Ce contrat a été remplacé : il ne fonde plus aucune charge.",
+                      "raison": "contrat_remplace",
+                      "message": "Ce contrat a été remplacé : il ne fonde plus aucune facture.",
                       "action": "Citez le contrat qui le remplace.",
-                      "regle": "C11"
+                      "regle": "C11",
+                      "champ": "contrat"
+                    }
+                  },
+                  "mandat_echu_sans_motif": {
+                    "summary": "Mandat terminé, sans motif d'urgence",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "mandat_echu_sans_motif",
+                      "message": "Votre mandat est terminé : seule une dépense urgente s'encode, avec un motif.",
+                      "regle": "M3",
+                      "action": "Écrivez pourquoi c'est urgent.",
+                      "champ": "motif_urgence"
+                    }
+                  },
+                  "dette_de_depart": {
+                    "summary": "Facture déjà inscrite comme dette de départ",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "dette_de_depart",
+                      "message": "Cette facture est déjà dans la situation de départ, comme somme à payer.",
+                      "regle": "C19",
+                      "action": "Payez-la depuis la situation de départ, sans l'encoder.",
+                      "champ": "piece"
                     }
                   }
                 }
@@ -9928,10 +10194,11 @@
                 },
                 "example": {
                   "code": "regle_non_respectee",
-                  "message": "La charge ne dit pas ce qui la fonde.",
+                  "message": "La facture ne dit pas ce qui la fonde.",
                   "action": "Citez un budget, une décision ou l'acte conservatoire.",
                   "regle": "C11",
-                  "article": "3.89 § 5"
+                  "article": "3.89 § 5",
+                  "champ": "fondement"
                 }
               }
             }
@@ -10075,17 +10342,32 @@
             }
           },
           "422": {
-            "description": "Un champ est absent ou incorrect.",
+            "description": "Le motif manque, ou la facture est déjà payée.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "champ_invalide",
-                  "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué.",
-                  "champ": "motif"
+                "examples": {
+                  "motif_absent": {
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "motif_absent",
+                      "message": "Une annulation demande un motif.",
+                      "action": "Écrivez pourquoi.",
+                      "champ": "motif"
+                    }
+                  },
+                  "deja_payee": {
+                    "summary": "Facture payée",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "deja_payee",
+                      "message": "Cette facture est payée : elle ne s'annule plus.",
+                      "regle": "C19",
+                      "action": "Si le fournisseur rend l'argent, encodez une note de crédit."
+                    }
+                  }
                 }
               }
             }
@@ -10247,9 +10529,10 @@
                 },
                 "example": {
                   "code": "regle_non_respectee",
-                  "message": "L'IBAN n'est pas celui de la charge validée.",
-                  "action": "Annulez la charge et encodez-en une nouvelle.",
-                  "regle": "A1"
+                  "message": "Le numéro de compte n'est pas celui de la facture validée.",
+                  "action": "Annulez la facture et encodez-en une nouvelle.",
+                  "regle": "A1",
+                  "champ": "iban"
                 }
               }
             }
@@ -10395,7 +10678,7 @@
             }
           },
           "422": {
-            "description": "Le budget n'est pas voté.",
+            "description": "Le budget n'est pas voté, un lot n'a pas de titulaire, un mois est déjà appelé, ou l'ancien compte sert encore.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10406,19 +10689,44 @@
                     "summary": "Le budget n'est pas voté",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "budget_non_vote",
                       "message": "Le budget n'est pas voté.",
                       "action": "Faites voter le budget.",
                       "regle": "C10",
-                      "article": "3.89 § 5, 16°"
+                      "article": "3.89 § 5, 16°",
+                      "champ": "budget"
                     }
                   },
                   "lot_sans_titulaire": {
                     "summary": "Un lot n'a pas de titulaire",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "lot_sans_titulaire",
                       "message": "Le lot A2 n'a pas de titulaire : aucun appel n'est parti.",
                       "action": "Demandez à l'administratrice d'inscrire ses titulaires ou, pour un lot ajouté à l'acte de base après le premier titre de syndic, constatez-les.",
                       "regle": "C8"
+                    }
+                  },
+                  "mois_deja_appeles": {
+                    "summary": "Un mois de la période est déjà appelé",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "mois_deja_appeles",
+                      "message": "Avril 2027 est déjà appelé pour ce budget.",
+                      "regle": "C3",
+                      "action": "Choisissez des mois qui ne sont pas encore appelés.",
+                      "champ": "periode_debut"
+                    }
+                  },
+                  "ancien_compte_en_service": {
+                    "summary": "Renvoi demandé alors que l'ancien compte sert encore",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "ancien_compte_en_service",
+                      "message": "L'ancien compte sert encore jusqu'au 10 mars 2027 : aucun appel n'est renvoyé.",
+                      "regle": "C1",
+                      "action": "Recommencez à partir du 10 mars 2027.",
+                      "champ": "renvoie"
                     }
                   }
                 }
@@ -10724,6 +11032,7 @@
                     "summary": "Le titre ne permet pas cette action",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_insuffisant",
                       "message": "Votre titre ne permet pas d'encoder un paiement reçu.",
                       "action": "Demandez au syndic de le faire.",
                       "regle": "M9"
@@ -10733,6 +11042,7 @@
                     "summary": "Un avoir remboursé, avec un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
+                      "raison": "code_recent",
                       "message": "Rembourser un avoir demande de confirmer que c'est bien vous. Rien n'est inscrit.",
                       "action": "Reconnectez-vous avec votre code, puis recommencez.",
                       "regle": "A5"
@@ -10784,6 +11094,7 @@
                     "summary": "Un montant incorrect",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "champ",
                       "message": "Un champ est absent ou incorrect.",
                       "action": "Corrigez le champ indiqué.",
                       "champ": "centimes"
@@ -10793,18 +11104,22 @@
                     "summary": "« titulaire » n'a jamais été inscrit sur ce lot",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "jamais_inscrite",
                       "message": "Cette personne n'a jamais été inscrite sur ce lot.",
                       "action": "Vérifiez le lot et la personne.",
-                      "regle": "C8"
+                      "regle": "C8",
+                      "champ": "titulaire"
                     }
                   },
                   "avoir_depasse": {
                     "summary": "Le remboursement dépasse l'avoir",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "avoir_depasse",
                       "message": "L'avoir de cette personne sur ce lot est de 529,00 €.",
                       "action": "Remboursez au plus ce montant.",
-                      "regle": "C19"
+                      "regle": "C19",
+                      "champ": "centimes"
                     }
                   }
                 }
@@ -13437,7 +13752,7 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Seul le syndic clôt un exercice approuvé.",
+                  "message": "Seul le syndic peut clore l'année, une fois ses comptes approuvés.",
                   "action": "Demandez au syndic de le faire.",
                   "regle": "M9"
                 }
@@ -13486,7 +13801,8 @@
                     "summary": "Une charge en brouillon",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "Une charge est encore en brouillon.",
+                      "raison": "brouillon",
+                      "message": "Une facture est encore en brouillon.",
                       "action": "Validez-la ou annulez-la.",
                       "regle": "A1"
                     }
@@ -13495,8 +13811,9 @@
                     "summary": "Un exercice plus ancien est encore ouvert",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "L'exercice 2027 est encore ouvert : il se clôt avant 2028.",
-                      "action": "Clôturez d'abord l'exercice 2027.",
+                      "raison": "dans_l_ordre",
+                      "message": "L'année 2027 est encore ouverte : elle passe avant 2028.",
+                      "action": "Commencez par clore l'année 2027.",
                       "regle": "C20"
                     }
                   },
@@ -13504,6 +13821,7 @@
                     "summary": "Un constat de vente attend sa confirmation",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "vente_a_confirmer",
                       "message": "La vente du lot A2 attend sa confirmation : acte et jouissance le 15 juin 2027.",
                       "action": "Demandez à l'administratrice de la confirmer, ou remplacez son constat.",
                       "regle": "C20"
@@ -13513,6 +13831,7 @@
                     "summary": "Une correction des premiers titulaires attend sa confirmation",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "correction_a_confirmer",
                       "message": "La correction des premiers titulaires du lot A2 attend sa confirmation.",
                       "action": "Demandez à l'administratrice de la confirmer, ou dites-la sans suite.",
                       "regle": "C20"
@@ -13522,8 +13841,9 @@
                     "summary": "La reprise des comptes n'est pas inscrite",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "La reprise des comptes n'est pas inscrite.",
-                      "action": "Inscrivez la reprise, même à zéro, puis recommencez.",
+                      "raison": "reprise_absente",
+                      "message": "La situation de départ n'est pas inscrite.",
+                      "action": "Inscrivez-la, même à zéro, puis recommencez.",
                       "regle": "C8"
                     }
                   }
@@ -13688,19 +14008,30 @@
             }
           },
           "422": {
-            "description": "Un champ est absent ou incorrect, ou l'ACP a atteint son quota de pièces.",
+            "description": "Le fichier est refusé, ou l'ACP a atteint son quota de pièces.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
                 "examples": {
-                  "champ": {
-                    "summary": "Fichier refusé",
+                  "type_refuse": {
+                    "summary": "Type refusé, lu dans le contenu et non dans le nom",
                     "value": {
                       "code": "champ_invalide",
-                      "message": "Un champ est absent ou incorrect.",
-                      "action": "Corrigez le champ indiqué.",
+                      "raison": "type_refuse",
+                      "message": "Ce fichier n'est ni un PDF, ni un JPEG, ni un PNG.",
+                      "action": "Choisissez un fichier d'un de ces trois types.",
+                      "champ": "fichier"
+                    }
+                  },
+                  "trop_lourd": {
+                    "summary": "Plus de 20 000 000 octets",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "trop_lourd",
+                      "message": "Ce fichier dépasse 20 Mo.",
+                      "action": "Choisissez un fichier plus petit.",
                       "champ": "fichier"
                     }
                   },
@@ -13708,8 +14039,10 @@
                     "summary": "L'ACP garderait plus de 5 Go de pièces",
                     "value": {
                       "code": "quota_atteint",
+                      "raison": "quota",
                       "message": "Avec ce fichier, les pièces de cette ACP dépasseraient 5 Go.",
-                      "action": "Rien n'est gardé de ce dépôt. Les autres pièces se lisent toujours. Déposez un fichier plus petit, ou prévenez l'administratrice."
+                      "action": "Rien n'est gardé de ce dépôt. Les autres pièces se lisent toujours. Déposez un fichier plus petit, ou prévenez l'administratrice.",
+                      "champ": "fichier"
                     }
                   }
                 }
@@ -14024,7 +14357,7 @@
                 },
                 "example": {
                   "code": "titre_insuffisant",
-                  "message": "Votre délégation ne permet pas de lire les comptes.",
+                  "message": "Votre délégation ne permet pas de vérifier la preuve.",
                   "action": "Demandez au syndic d'élargir la délégation.",
                   "regle": "T5"
                 }
@@ -14598,7 +14931,7 @@
             }
           },
           "422": {
-            "description": "Une pièce obligatoire manque sans explication.",
+            "description": "Un élément au moins n'a ni pièce ni explication. Le refus les nomme tous.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14606,10 +14939,15 @@
                 },
                 "example": {
                   "code": "regle_non_respectee",
-                  "message": "Une pièce obligatoire manque sans explication.",
-                  "action": "Expliquez ce qui manque.",
+                  "message": "Il manque deux éléments, sans explication : les sinistres et les litiges.",
                   "regle": "M6",
-                  "article": "3.89 § 5, 7°"
+                  "article": "3.89 § 5, 7°",
+                  "action": "Joignez une pièce, ou expliquez ce qui manque, pour chacun.",
+                  "champ": "elements",
+                  "elements": [
+                    "sinistres",
+                    "litiges"
+                  ]
                 }
               }
             }
@@ -14664,7 +15002,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Refusée, elle nomme chaque élément qui n'a ni pièce ni explication, dans « elements », et rien n'est remis (M6)."
       }
     },
     "/api/v1/acps/{acp}/ventes": {
@@ -15321,6 +15660,7 @@
                     "summary": "Le titre ne permet pas cette action",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_insuffisant",
                       "message": "Seul le syndic tient le dossier d'une vente.",
                       "action": "Demandez au syndic de le faire.",
                       "regle": "C7",
@@ -15331,6 +15671,7 @@
                     "summary": "Un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
+                      "raison": "code_recent",
                       "message": "Remettre un lien de vente demande de confirmer que c'est bien vous. Aucun lien n'est créé.",
                       "action": "Reconnectez-vous avec votre code, puis recommencez.",
                       "regle": "A5"
@@ -15817,6 +16158,7 @@
                     "summary": "Un autre que le syndic",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre",
                       "message": "Seul le syndic constate l'acte de vente.",
                       "action": "Demandez au syndic de le faire.",
                       "regle": "C8",
@@ -15827,6 +16169,7 @@
                     "summary": "Le mandat du syndic est échu",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "mandat_echu",
                       "message": "Votre mandat est échu : vous ne constatez plus de vente.",
                       "action": "Un syndic désigné, même provisoire, la constatera quinze jours après l'annonce de son titre.",
                       "regle": "M3"
@@ -15836,6 +16179,7 @@
                     "summary": "Moins de quinze jours depuis l'annonce du titre du syndic",
                     "value": {
                       "code": "titre_insuffisant",
+                      "raison": "titre_recent",
                       "message": "Votre titre de syndic a été annoncé le 1er avril 2027 : vous ne constatez pas encore de transfert ni de correction.",
                       "action": "Recommencez à partir du 16 avril 2027.",
                       "regle": "C8"
@@ -15845,6 +16189,7 @@
                     "summary": "Un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
+                      "raison": "code_recent",
                       "message": "Constater un transfert ou une correction, ou les dire sans suite, demande de confirmer que c'est bien vous. Rien n'est inscrit.",
                       "action": "Reconnectez-vous avec votre code, puis recommencez.",
                       "regle": "A5"
@@ -15881,6 +16226,7 @@
                     "summary": "La vente a changé",
                     "value": {
                       "code": "etat_change",
+                      "raison": "etat_change",
                       "message": "Cet élément a changé depuis votre lecture.",
                       "action": "Relisez-le, puis recommencez."
                     }
@@ -15889,6 +16235,7 @@
                     "summary": "L'administratrice a déjà confirmé cette vente",
                     "value": {
                       "code": "etat_change",
+                      "raison": "deja_confirmee",
                       "message": "Cette vente est confirmée : son constat ne se remplace plus.",
                       "action": "Relisez la vente.",
                       "regle": "C8"
@@ -15910,6 +16257,7 @@
                     "summary": "Date d'acte absente",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "champ",
                       "message": "Un champ est absent ou incorrect.",
                       "action": "Corrigez le champ indiqué.",
                       "champ": "acte_le"
@@ -15919,16 +16267,19 @@
                     "summary": "Une assemblée tenue avant l'acte n'est pas citée",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "assemblee_oubliee",
                       "message": "L'assemblée du 20 mai 2027 s'est tenue entre le compromis et l'acte.",
                       "action": "Dites si l'acheteur y avait procuration.",
                       "regle": "C13",
-                      "article": "3.94 § 2"
+                      "article": "3.94 § 2",
+                      "champ": "assemblees_avant_acte"
                     }
                   },
                   "motif_absent": {
                     "summary": "Constat sans suite, sans motif",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "motif_absent",
                       "message": "Un constat sans suite demande un motif.",
                       "action": "Écrivez pourquoi.",
                       "champ": "motif",
@@ -15939,6 +16290,7 @@
                     "summary": "Constat sans suite, alors qu'aucun constat n'attend sa confirmation",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "aucun_constat",
                       "message": "Aucun constat de cette vente n'attend sa confirmation.",
                       "action": "Relisez la vente.",
                       "regle": "C8"
@@ -15948,24 +16300,29 @@
                     "summary": "Acte daté du jour de la reprise des comptes, ou d'avant",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "L'acte est daté du 1er janvier 2027, le jour de la reprise des comptes.",
+                      "raison": "avant_la_reprise",
+                      "message": "L'acte est daté du 1er janvier 2027, le jour de la situation de départ.",
                       "action": "Vérifiez la date de l'acte. S'il est bien de ce jour-là ou d'avant, l'acheteur est le premier titulaire : corrigez les premiers titulaires du lot.",
-                      "regle": "C8"
+                      "regle": "C8",
+                      "champ": "acte_le"
                     }
                   },
                   "avant_la_detention": {
                     "summary": "Acte daté d'avant le début de la détention en cours",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "avant_la_detention",
                       "message": "Le lot A2 a changé de mains le 15 juin 2027 : un acte du 1er juin 2027 ne s'inscrit plus.",
                       "action": "Vérifiez la date de l'acte. Un acte oublié se règle entre les personnes.",
-                      "regle": "C8"
+                      "regle": "C8",
+                      "champ": "acte_le"
                     }
                   },
                   "correction_sans_motif": {
                     "summary": "Correction des titulaires, sans motif",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "correction_sans_motif",
                       "message": "Une correction des titulaires demande un motif.",
                       "action": "Écrivez pourquoi.",
                       "champ": "motif",
@@ -15976,6 +16333,7 @@
                     "summary": "Correction des titulaires, sans pièce",
                     "value": {
                       "code": "champ_invalide",
+                      "raison": "correction_sans_piece",
                       "message": "Une correction des titulaires demande une pièce.",
                       "action": "Joignez ce qui prouve les bons titulaires.",
                       "champ": "piece",
@@ -15986,7 +16344,8 @@
                     "summary": "Correction demandée après une clôture",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "L'exercice 2027 est clos : les premiers titulaires du lot A2 ne se corrigent plus.",
+                      "raison": "correction_exercice_clos",
+                      "message": "L'année 2027 est close : les premiers titulaires du lot A2 ne se corrigent plus.",
                       "action": "Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes.",
                       "regle": "C8"
                     }
@@ -15995,6 +16354,7 @@
                     "summary": "Correction demandée après un transfert confirmé de ce lot",
                     "value": {
                       "code": "regle_non_respectee",
+                      "raison": "correction_transfert_confirme",
                       "message": "Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus.",
                       "action": "Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes.",
                       "regle": "C8"
@@ -16196,7 +16556,7 @@
           "Dossier"
         ],
         "summary": "Lire un dossier par lien signé",
-        "description": "Sans « piece » : le dossier. Avec : une pièce de ce dossier, et d'aucun autre. Chaque ouverture est inscrite. Le chemin porte le jeton : le serveur et l'entrée le masquent dans leurs journaux, erreurs comprises. La réponse n'est jamais gardée en cache.",
+        "description": "Sans « piece » : le dossier. Avec : une pièce de ce dossier, et d'aucun autre. Chaque ouverture est inscrite. Le chemin porte le jeton : le serveur et l'entrée le masquent dans leurs journaux, erreurs comprises. La réponse n'est jamais gardée en cache. Un lien inconnu, expiré ou retiré donne la même réponse 404 (C7).",
         "x-exigences": [
           "FR-015",
           "FR-043"
@@ -16303,7 +16663,7 @@
             }
           },
           "404": {
-            "description": "Rien de tel dans vos ACP.",
+            "description": "Lien inconnu, expiré ou retiré : un seul refus.",
             "content": {
               "application/json": {
                 "schema": {
@@ -16311,8 +16671,8 @@
                 },
                 "example": {
                   "code": "introuvable",
-                  "message": "Rien de tel dans vos ACP.",
-                  "action": "Vérifiez l'adresse."
+                  "message": "Ce lien ne s'ouvre pas, ou plus.",
+                  "action": "Demandez un nouveau lien au syndic."
                 }
               }
             }
@@ -16443,6 +16803,11 @@
             "example": "titre_insuffisant",
             "description": "« second_facteur_requis » : ce titre valide, paie ou appelle, ou la personne est syndic ou administratrice. « code_recent_requis » : geste sensible, et la connexion a plus de quinze minutes. On se reconnecte, avec son code, ou son mot de passe si on n'a pas de second facteur, puis on recommence. « trop_d_essais » : trop de mots de passe, de codes ou de liens essayés. « trop_de_demandes » : trop de demandes en une minute, pour la personne ou pour l'ACP. « quota_atteint » : les pièces de l'ACP dépasseraient leur total permis."
           },
+          "raison": {
+            "type": "string",
+            "example": "titre_recent",
+            "description": "Laquelle des causes de ce refus. Un mot stable, présent dès qu'un même statut a plusieurs causes sur la route : l'écran s'y fie, jamais au texte du message. C'est le nom de l'exemple."
+          },
           "message": {
             "type": "string",
             "example": "Votre titre ne permet pas cette action."
@@ -16464,7 +16829,29 @@
           "champ": {
             "type": "string",
             "example": "assurance.jusqu_au",
-            "description": "Avec « champ_invalide » : le chemin du champ dans l'envoi, jamais sa valeur."
+            "description": "Le chemin du champ à corriger dans l'envoi, jamais sa valeur. Présent dès qu'un champ de l'envoi est en cause, quel que soit le code."
+          },
+          "elements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "statuts",
+                "reglement_ordre_interieur",
+                "proces_verbaux",
+                "registre_des_decisions",
+                "comptes",
+                "releves_bancaires",
+                "contrats",
+                "assurances",
+                "sinistres",
+                "litiges",
+                "participants",
+                "affectation_des_sommes"
+              ],
+              "example": "sinistres"
+            },
+            "description": "À la remise d'un dossier : chaque élément sans pièce ni explication, dans l'ordre de la liste (M6)."
           }
         },
         "description": "Tout refus dit pourquoi et quoi faire. Un refus 403 cite toujours sa règle, sauf s'il ne demande qu'un second facteur ou un code récent. Un refus 404 ne dit jamais si l'objet existe."
