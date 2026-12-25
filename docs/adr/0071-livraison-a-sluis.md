@@ -95,3 +95,10 @@ Décidé **par délégation du PO** (FR-045, FR-050). Ce sont des exigences : ri
 
 **Limite de la 0.1.0** : une ligne pas encore sortie au moment de la panne est perdue. Chaque jour, le journal dit son dernier
 rang, à côté de la fin des chaînes : une fin coupée se voit au jour près.
+
+## Troisième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète le point 2 du second amendement (FR-045, FR-050).
+
+La même liste porte aussi les gestes de la commande qui ne se rejouent pas, comme un second facteur retiré ou une
+administratrice ajoutée : identifiants, geste, moment. L'exploitant les refait lui-même.

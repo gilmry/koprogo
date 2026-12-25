@@ -213,3 +213,14 @@ Décidé **par délégation du PO**. Il complète les points 2, 5, 6 et 8 du cin
 
 **Limites** : aucune réponse ne montre l'ancienne adresse, l'administratrice la reprend de ses papiers. L'annonce rendue ne
 l'est qu'une fois.
+
+## Septième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète les points 2 et 4 du sixième amendement.
+
+1. **Ajouter une administratrice marche aussi quand il n'en reste aucune.** Le motif et la trace restent obligatoires.
+   Personne n'est à prévenir. L'ajout n'est refusé que si aucune n'a jamais été créée : c'est alors la commande de
+   création.
+2. **Ajouter la remplaçante avant de fermer l'accès de la dernière** est conseillé, pas obligatoire.
+3. **Après une restauration**, l'exploitant refait les gestes de la commande qui ne se rejouent pas
+   ([ADR 0071](0071-livraison-a-sluis.md#troisième-amendement-du-2026-12-25)).
