@@ -914,14 +914,53 @@ def verifier_exemples(api, modele):
             return
         # C13 : au jour de la jouissance, pas à celui de l'acte.
         debut, fin = date(annees[0], 1, 1), date(annees[0], 12, 31)
-        attendu = entiere
-        for sens in ("sorties", "entrees"):
-            for z in montre.get(sens, ()):
-                if z["lot"] == lot:
-                    jouissance = date.fromisoformat(z["jouissance_le"])
-                    vendeur = part_du_vendeur(entiere, debut, fin, jouissance)
-                    attendu = vendeur if sens == "sorties" else entiere - vendeur
+
+        def au_vendeur(z):
+            # C8, C20 : clos à la confirmation, l'exercice reste entier à qui était inscrit.
+            if annees[0] in z.get("exercices_clos", ()):
+                return entiere
+            return part_du_vendeur(entiere, debut, fin, date.fromisoformat(z["jouissance_le"]))
+
+        vendus, achetes = (
+            [au_vendeur(z) for z in montre.get(sens, ()) if z["lot"] == lot]
+            for sens in ("sorties", "entrees")
+        )
+        attendu = max(min(vendus, default=entiere) - max(achetes, default=0), 0)
         egal(f"charge : partage de {lot}", p["centimes"], attendu, ou)
+
+    def exercices_clos():
+        """C8 : un exercice clos à la confirmation ne change pas, et le partage commence après."""
+        for ou, x in partout("depart_centimes"):
+            for cote, sens in (("le vendeur", "sorties"), ("l'acheteur", "entrees")):
+                for z in x.get(sens, ()):
+                    lot, clos = z["lot"], z.get("exercices_clos")
+                    if ("exercices_clos" in z) != ("partage_le" in z):
+                        ecarts.append(
+                            f"{lot} : « exercices_clos » et « partage_le » vont ensemble dans {ou}"
+                        )
+                        continue
+                    if clos is None:
+                        continue
+                    jouissance = date.fromisoformat(z["jouissance_le"])
+                    premier = min(date.fromisoformat(z["le"]).year, jouissance.year)
+                    suite = [premier + i for i in range(max(len(clos), 1))]
+                    egal(f"exercices clos de {lot}", clos, suite, ou)
+                    debut = max(jouissance, date(suite[-1] + 1, 1, 1)).isoformat()
+                    egal(f"partage de {lot}, premier jour", z["partage_le"], debut, ou)
+                    for a in x["appels"]:
+                        annee = date.fromisoformat(a["periode_debut"]).year
+                        bouge = a["etat"] == "passe" or "remplace" in a
+                        if a["lot"] == lot and annee in clos and bouge:
+                            ecarts.append(
+                                f"exercice clos : appel de {annee} qui change de mains, chez {cote}"
+                                f" de {lot} dans {ou}"
+                            )
+                    for e in x.get("ecarts", ()):
+                        if sens == "entrees" and e["lot"] == lot and e.get("exercice") in clos:
+                            ecarts.append(
+                                f"exercice clos : écart de {e['exercice']} chez l'acheteur de {lot}"
+                                f" dans {ou}"
+                            )
 
     def charges_validees(x):
         """C19 : une charge compte à sa validation. Payées, plus celles que l'ACP doit encore."""
@@ -1159,7 +1198,10 @@ def verifier_exemples(api, modele):
             vendus, achetes = ({z["lot"]: z for z in lus[c]} for c in ("vendeur", "acheteur"))
             egal("vente des deux côtés : lots", sorted(achetes), sorted(vendus), cas)
             for lot in set(vendus) & set(achetes):
-                for champ in ("le", "jouissance_le", "compromis_le", "procurations"):
+                for champ in (
+                    "le", "jouissance_le", "compromis_le", "procurations", "exercices_clos",
+                    "partage_le",
+                ):  # fmt: skip
                     lu, attendu = achetes[lot].get(champ), vendus[lot].get(champ)
                     egal(f"vente des deux côtés : {champ}", lu, attendu, cas)
         if not montrees:
@@ -1311,6 +1353,7 @@ def verifier_exemples(api, modele):
         ("vote", vote),
         ("vente", vente),
         ("ma part", ma_part),
+        ("exercices clos", exercices_clos),
         ("vente des deux côtés", deux_cotes),
         ("convocation", convocation),
         ("droits", droits),

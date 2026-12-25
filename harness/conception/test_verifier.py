@@ -945,11 +945,15 @@ class Conception(unittest.TestCase):
         self.refuse(x, {"reserve_insuffisante": True}, "budget : réserve insuffisante")
 
     def test_reserve_minimum_repere(self):
-        x = self.budget("ordinaire_2028")
+        # Un budget de 2029, qu'aucun appel ne montre : ceux de 2028 ont maintenant leurs appels.
+        op = self.api["paths"]["/api/v1/acps/{acp}/budgets"]["post"]
+        exemples = op["responses"]["201"]["content"]["application/json"]["examples"]
+        exemples["ordinaire_2029"] = copy.deepcopy(exemples["ordinaire_2028"])
+        x = self.budget("ordinaire_2029")
+        x.update(exercice=2029)
         x.update(reserve_minimum_origine="budget_propose", reserve_minimum_centimes=60000)
         x.update(reserve_minimum_base_centimes=1200000, reserve_centimes=100)
         del x["reserve_minimum_exercice"]
-        # `reserve_centimes` change aussi le budget appelé en 2028, qu'aucun appel ne montre.
         self.assertEqual(self.exemples(), [])
         self.refuse(x, {"reserve_insuffisante": True}, "budget : réserve insuffisante")
 
@@ -973,6 +977,95 @@ class Conception(unittest.TestCase):
         x = self.part_de("vendeur_vente_avant_cloture")
         x["parts"][0]["centimes"] = 79562
         self.vu(self.exemples(), "charge : partage de A2 : 79562 écrit, 176000")
+
+    def acte_appris(self):
+        """Vendeur, acheteur, et la ligne de la vente chez chacun."""
+        nadia, ida = (self.part_de(f"{x}_acte_appris") for x in ("vendeur", "acheteur"))
+        return nadia, ida, nadia["sorties"][0], ida["entrees"][0]
+
+    def test_exercice_clos_ne_se_partage_pas(self):
+        # C8, C20 : l'année 2027 est close. Un partage au jour de la jouissance y est faux, même
+        # quand l'écart et le solde sont refaits avec lui.
+        nadia, _, _, _ = self.acte_appris()
+        nadia["parts"][0]["centimes"] = 79562
+        vus = self.exemples()
+        self.vu(vus, "charge : partage de A2 : 79562 écrit, 176000 attendu")
+        for x in (nadia, nadia["ecarts"][0]):
+            x["solde_centimes" if x is nadia else "centimes"] += 96438
+        nadia["regularisation_centimes"] += 96438
+        self.assertEqual(self.exemples(), [e for e in vus if "partage de A2" in e])
+
+    def test_exercice_ouvert_se_partage_encore(self):
+        # C13 : la même vente, sans exercice clos. La part entière au vendeur devient fausse.
+        _, _, vendu, achete = self.acte_appris()
+        for z in (vendu, achete):
+            del z["exercices_clos"], z["partage_le"]
+        self.vu(self.exemples(), "charge : partage de A2 : 176000 écrit, 79562 attendu")
+
+    def test_exercice_clos_rien_a_l_acheteur(self):
+        nadia, ida, _, _ = self.acte_appris()
+        ida["parts"] = [{**nadia["parts"][0], "centimes": 96438}]
+        ida["ecarts"] = [{**nadia["ecarts"][0], "centimes": -96438}]
+        ida["regularisation_centimes"] = -96438
+        ida["solde_centimes"] -= 96438
+        vus = self.exemples()
+        self.vu(vus, "charge : partage de A2 : 96438 écrit, 0 attendu")
+        self.vu(vus, "exercice clos : écart de 2027 chez l'acheteur de A2")
+
+    def test_autre_exercice_que_les_clos_se_partage(self):
+        # « exercices_clos » ne vaut que pour ses années : 2027 reste ouvert ici, 2026 est clos.
+        _, _, vendu, achete = self.acte_appris()
+        for z in (vendu, achete):
+            z["exercices_clos"], z["partage_le"] = [2026], "2027-06-15"
+        self.vu(self.exemples(), "charge : partage de A2 : 176000 écrit, 79562 attendu")
+
+    def test_jour_de_partage(self):
+        # C8 : premier jour du plus ancien exercice ouvert, ou jouissance si elle vient après.
+        def les_deux(**champs):
+            self.setUp()
+            _, _, vendu, achete = self.acte_appris()
+            for z in (vendu, achete):
+                z.update(champs)
+            return self.exemples()
+
+        self.vu(les_deux(partage_le="2027-06-15"), "partage de A2, premier jour")
+        self.vu(les_deux(partage_le="2028-01-02"), "partage de A2, premier jour")
+        self.assertEqual(les_deux(jouissance_le="2028-02-01", partage_le="2028-02-01"), [])
+        self.vu(les_deux(jouissance_le="2028-02-01"), "partage de A2, premier jour")
+        self.vu(les_deux(exercices_clos=[]), "exercices clos de A2")
+        self.vu(les_deux(exercices_clos=[2028], partage_le="2029-01-01"), "exercices clos de A2")
+        vus = les_deux(exercices_clos=[2027, 2029], partage_le="2030-01-01")
+        self.vu(vus, "exercices clos de A2")
+
+    def test_exercices_clos_et_jour_de_partage_ensemble(self):
+        for champ in ("exercices_clos", "partage_le"):
+            self.setUp()
+            _, _, vendu, achete = self.acte_appris()
+            del vendu[champ], achete[champ]
+            self.vu(self.exemples(), "« exercices_clos » et « partage_le » vont ensemble")
+
+    def test_exercice_clos_lu_des_deux_cotes(self):
+        for champ in ("exercices_clos", "partage_le"):
+            for rang in (2, 3):
+                self.setUp()
+                del self.acte_appris()[rang][champ]
+                self.vu(self.exemples(), f"vente des deux côtés : {champ}")
+
+    def test_appel_d_un_exercice_clos_ne_passe_pas(self):
+        nadia, ida, _, _ = self.acte_appris()
+        for z in (nadia["appels"][1], ida["appels"][0]):
+            z["periode_debut"], z["periode_fin"] = "2027-10-01", "2027-12-31"
+        vus = self.exemples()
+        for x in ("le vendeur", "l'acheteur"):
+            self.assertTrue(any(f"appel de 2027 qui change de mains, chez {x}" in e for e in vus), vus)
+
+    def test_ecart_sans_l_appel_d_un_autre_exercice(self):
+        # C19 : l'écart de 2027 ne compte pas l'appel de 2028.
+        nadia, _, _, _ = self.acte_appris()
+        nadia["appels"][1].update(etat="solde", annule_centimes=0)
+        nadia["ecarts"][0]["centimes"] += 48000
+        nadia["regularisation_centimes"] += 48000
+        self.vu(self.exemples(), "ma part : écart de clôture : 64000 écrit, 16000 attendu")
 
     def test_charge_extraordinaire_jamais_partagee(self):
         x = self.part_de("vendeur_travaux")
