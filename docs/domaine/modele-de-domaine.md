@@ -117,7 +117,8 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
   adjoindre un syndic provisoire, pour une durée ou des fins déterminées. (Loi, 3.89
   § 7)
 - **M5.** Changer de syndic, c'est clore un mandat et en ouvrir un autre. Aucune
-  donnée ne bouge. Le nouveau voit toute l'histoire. (PO)
+  donnée ne bouge. Le nouveau voit toute l'histoire. (PO) Il attend quinze jours avant de
+  constater une vente ou une correction (C8). (Décidé par délégation du PO)
 - **M6.** Le dossier complet est transmis sous trente jours au successeur ou, sans
   successeur, au président de la dernière assemblée. (Loi, 3.89 § 5, 7°)
 
@@ -176,7 +177,7 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   copropriétaire (B9). (Décidé par délégation du PO)
 - **M8.** Un syndic provisoire désigné par un juge est inscrit sur présentation du
   jugement. (PO) Seul le juge le révoque. (Loi, 3.89 § 7) Son titre dit sa mission.
-  (Proposé)
+  (Proposé) Le délai de quinze jours de C8 vaut aussi pour lui. (Décidé par délégation du PO)
 - **M9.** Le conseil de copropriété contrôle, il ne remplace pas le syndic. (PO)
   L'assemblée peut lui confier, aux deux tiers, des actes déterminés, pour un an.
   (Loi, 3.90 § 4)
@@ -228,10 +229,11 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   - **Un courriel, une fiche** : si une autre fiche le porte, confirmé ou non, il est refusé.
     L'administrateur remplace ou retire d'abord celui de la fiche fausse. Les fiches ne se fusionnent
     pas. Une vente se confirme quand même : on vise la fiche existante si l'acheteur est la même
-    personne, sinon il est inscrit sans courriel.
+    personne et que cette fiche porte le nom du constat (C8), sinon il est inscrit sans courriel.
   - **Limite de la 0.1.0.** Un courriel ne sert qu'à une personne. Si deux époux le partagent, l'un des
     deux reste sur papier. (Ces huit points : décidé par délégation du PO)
-  - **Un nom mal écrit** se corrige sur la fiche, par la commande du serveur seule (S5). Les actes validés
+  - **Un nom mal écrit** se corrige sur la fiche, par la commande du serveur seule, sur pièce (S5). Cela ne
+    touche que l'orthographe. Les actes validés
     et les PV gardent le nom d'alors. Changer de personne n'est pas corriger un nom : c'est un constat
     (C8) ou un autre titre. (Décidé par délégation du PO)
 
@@ -263,9 +265,9 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Décidé par dél
 | Courriel ou adresse d'une personne | l'administrateur, puis la personne | avant, puis après l'ouverture du compte | A5 |
 | Nom d'une personne, mal écrit | la commande du serveur corrige l'orthographe sur la fiche | toujours ; les actes validés et les PV gardent le nom d'alors | A5, S5 |
 | Mauvaise personne, ou nature fausse | une autre fiche, puis son titre ou son lot corrigé | comme ce titre ou ce lot | A5, C8 |
-| Lot, nature, quotités, total | le brouillon se corrige ; validé, un autre acte de base, même pièce | toujours, depuis le plus ancien exercice ouvert | B2 |
-| Premiers titulaires, droits, parts | constat de correction | première clôture ou premier transfert du lot, puis transfert rectificatif | C8 |
-| Titulaires oubliés sur un lot | l'administrateur les inscrit ; aucun appel ne part avant | toujours | C8 |
+| Lot, nature, quotités, total | le brouillon se corrige ; validé, un autre acte de base, même pièce ; les titulaires restent | toujours, depuis le plus ancien exercice ouvert | B2 |
+| Premiers titulaires, droits, parts | constat de correction, après les quinze jours du syndic | première clôture ou premier transfert du lot, puis transfert rectificatif | C8 |
+| Titulaires oubliés sur un lot | l'administrateur les inscrit ; pour un lot né d'une correction de l'acte de base, un constat du syndic ; aucun appel ne part avant | toujours | B2, C8 |
 | Mandataire d'un lot | nouvelle désignation, sur l'écrit des titulaires | toujours ; les appels déjà envoyés restent | B3 |
 | Titre d'un syndic, d'un conseiller, d'un commissaire ou d'un comptable | le clore pour « erreur de saisie », puis inscrire le bon | toujours ; les actes faits sous ce titre restent | A1, T10 |
 | Preuve du syndic | nouvelle preuve | toujours | M12 |
@@ -298,13 +300,28 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Décidé par dél
     une vente se constate sur chaque lot né de lui, au plus tôt au jour de la division : limite de la
     0.1.0. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits : sinon, un
     transfert d'abord. Un lot qui ne vient d'aucun autre reçoit ses premiers titulaires de
-    l'administrateur. (Décidé par délégation du PO)
+    l'administrateur, sauf s'il naît d'une erreur de saisie corrigée, voir plus bas. (Décidé par
+    délégation du PO)
   - **Erreur de saisie** : si l'acte inscrit ne dit pas ce que dit sa pièce, l'administrateur en inscrit un
     autre, avec la même pièce et un motif, sans décision ni nouvel acte authentique. Tous les
     copropriétaires en sont prévenus. Il vaut depuis le premier jour du plus ancien exercice ouvert. Les
     appels envoyés, les transferts confirmés et les votes restent : la clôture corrige la part ordinaire
     hors réserve, pas la part de réserve. Un lot saisi en trop ne se retire plus dès qu'un montant est
     inscrit à son nom. (Décidé par délégation du PO)
+  - **Titulaires et erreur de saisie** : dès qu'un premier titre de syndic a été inscrit pour l'ACP, même
+    clos depuis, un lot qui a des titulaires les garde quand l'acte est corrigé, même s'il change de
+    numéro. Il ne se retire pas sans dire quels lots le remplacent. Un lot né de la correction a les
+    titulaires de son lot d'origine. S'ils sont autres, ou s'il n'a pas de lot d'origine, ils passent par
+    un constat de correction du syndic, que l'administrateur confirme (C8). Avant ce premier titre,
+    l'administrateur les inscrit, et tous les copropriétaires en sont prévenus. (Décidé par délégation du
+    PO)
+    - Un lot qui change de numéro reste le même lot, avec ses montants. (Proposé, pas encore accepté)
+    - Le lot qui en remplace un autre peut être déjà inscrit, s'il a les mêmes titulaires, avec les mêmes
+      droits. Sinon, un constat corrige d'abord les titulaires. (Proposé, pas encore accepté)
+    - Pour un lot encore sans titulaire, ce constat reste possible après une clôture. (Proposé, pas encore
+      accepté)
+    - Un lot dont les titulaires ont été constatés à part les garde quand ceux de son lot d'origine sont
+      corrigés. (Proposé, pas encore accepté)
 - **B3.** Un lot en indivision ou démembré (usufruit, emphytéose, superficie, usage,
   habitation) désigne un seul mandataire. Sinon sa participation est suspendue.
   (Loi, 3.87 § 1er) L'administrateur l'inscrit, sur l'écrit des titulaires. (PO) S'il change
@@ -506,9 +523,43 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     ordinaires se partagent au jour de la jouissance (C13). Le décompte montre les deux dates.
     (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste)
   - Le syndic constate l'acte de vente avec sa pièce, et l'administrateur confirme le nouveau
-    titulaire du lot. (PO) L'administrateur n'inscrit seul que les premiers titulaires d'un lot. Dès que
-    le lot en a, tout changement passe par un constat du syndic : vente, autre transfert, ou correction
-    des premiers titulaires. (Décidé par délégation du PO)
+    titulaire du lot. (PO) L'administrateur n'inscrit seul que les premiers titulaires d'un lot. Pour un lot
+    né d'une correction de l'acte de base, B2 dit quand il ne le peut plus. Dès que le lot en a, tout changement passe par un
+    constat du syndic : vente, autre transfert, ou correction des premiers titulaires. (Décidé par
+    délégation du PO)
+  - **Qui constate ne confirme pas.** La personne qui a inscrit un constat ne le confirme pas, quels que
+    soient ses titres au moment de confirmer. Cela vaut aussi pour qui a inscrit une version remplacée de ce
+    constat, ou l'a dit sans suite. Un autre administrateur confirme ; au besoin, il est ajouté selon S5.
+    (Décidé par délégation du PO) Pour une société, c'est la personne qui a agi qui compte. (Déduit de T8)
+  - **Les personnes du constat.** Le constat nomme chaque acquéreur ou titulaire : sa fiche, s'il est déjà
+    copropriétaire dans l'ACP, sinon le nom et l'adresse lus dans la pièce. La confirmation reprend ces
+    personnes. Toute autre personne, en plus, en moins ou à la place, est refusée : le syndic remplace le
+    constat. Pour un nom sans fiche citée, la fiche rattachée, nouvelle ou existante, porte ce nom. Une fois
+    la confirmation faite, le syndic voit la fiche retenue parmi les titulaires du lot. (Décidé par
+    délégation du PO)
+    - Majuscules, accents, espaces et traits d'union ne comptent pas dans cette comparaison. (Proposé, pas
+      encore accepté)
+    - **Fiche au nom mal écrit** : son nom se corrige d'abord (S5), ou la personne est inscrite sur une autre
+      fiche, sans courriel (A5). Si c'est le constat qui est mal écrit, le syndic le remplace. (Déduit de A5
+      et S5)
+    - **Mauvaise fiche retenue, alors que l'acte est juste** : un transfert rectificatif, avec la même pièce,
+      prend effet au jour de son constat. (Proposé, pas encore accepté)
+  - **Quinze jours pour un nouveau titre de syndic.** Un syndic n'inscrit un constat de vente, d'autre
+    transfert ou de correction que quinze jours après l'envoi aux copropriétaires de l'annonce de son titre.
+    Cela vaut pour tout titre de syndic : le premier, un titre provisoire, ou celui qui remplace un titre clos
+    pour erreur. Ses autres actes ne sont pas retenus, ni un constat « sans suite ». Un constat déjà inscrit
+    peut se confirmer. Le renouvellement de la même personne sans interruption ne rouvre pas le délai.
+    (Décidé par délégation du PO)
+    - **Départ** : le jour où l'annonce paraît dans KoproGo et où ses courriels partent. Les lettres à poster
+      (S4) ne le retardent pas. Si l'ACP n'a encore aucun titulaire inscrit, il part le jour où elle en a un.
+      Annonce le 1er avril : constat possible dès le 16. (Proposé, pas encore accepté)
+    - **Sans interruption** : le nouveau mandat commence au plus tard le lendemain de la fin du précédent. Un
+      délai en cours continue. Un mandat échu, puis renouvelé plus tard, rouvre le délai. (Proposé, pas encore
+      accepté)
+    - **Administrateur provisoire** : s'il tient la place du syndic (M15), même délai. (Proposé, pas encore
+      accepté)
+    - Une vente qui attend ce délai vaut au jour de l'acte. Si un exercice est clos entre-temps, elle suit
+      « Acte appris après une clôture », et une correction suit « Ensuite ». (Déduit des règles de C8)
   - **Corriger les premiers titulaires.** Le syndic envoie un constat de cette nature, avec pièce et motif.
     L'administrateur le confirme, comme une vente. La correction vaut depuis la première inscription : la
     bonne personne prend la place de l'autre. Elle corrige aussi les droits et les parts. (Décidé par
@@ -543,9 +594,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     d'avant elle, quelle que soit la date d'effet saisie. Pour un lot créé ensuite, c'est depuis l'effet
     de l'acte qui le crée (B2). Aucun appel ne part tant qu'un lot n'a pas de titulaire. (Décidé par
     délégation du PO)
-  - **Limite de la 0.1.0, sans syndic en fonction.** Personne ne constate une vente. Elle se constate dès
-    qu'un syndic, même provisoire, est désigné, et vaut au jour de l'acte. (Décidé par délégation du PO,
-    à confirmer par un juriste)
+  - **Limite de la 0.1.0, sans syndic en fonction.** Personne ne constate une vente, pas même un syndic
+    échu. Elle se constate une fois un syndic, même provisoire, désigné et ses quinze jours passés. Elle vaut
+    au jour de l'acte. (Décidé par délégation du PO, à confirmer par un juriste)
   - **Corriger un constat.** Avant cette confirmation, le syndic peut envoyer un nouveau constat, qui
     remplace le précédent. L'ancien reste dans la trace (A2). L'administrateur ne confirme que le
     dernier : confirmer un constat remplacé est refusé. Vendeur et acheteur sont prévenus à la
@@ -763,6 +814,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - Une correction des premiers titulaires qui attend sa confirmation la retient aussi : la clôture la
     rendrait impossible (C8). Sans reprise inscrite, on ne clôt pas non plus (C8). (Décidé par délégation
     du PO)
+  - Seul un constat inscrit la retient. Une vente connue, mais que le syndic ne peut pas encore constater
+    (C8), ne la retient pas. (Déduit de C8)
 
 ### Exemples chiffrés
 
@@ -881,7 +934,8 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   délégation du PO)
 - **S3.** Il n'inscrit aucun titre à son propre nom. (Proposé) Cela vaut aussi pour un lot
   qu'il détient et pour une vente qu'il devrait confirmer : une autre personne administratrice,
-  ajoutée selon S5, le fait. (Décidé par délégation du PO)
+  ajoutée selon S5, le fait. Il en va de même d'un constat qu'il a lui-même inscrit (C8). (Décidé par
+  délégation du PO)
   - **Administrateur qui part** : la fermeture de son accès met fin à sa qualité d'administrateur.
     Pour l'unique, la commande de création relancée la lui rend, sur la même fiche. Ses autres
     titres ne changent pas. S'il ne revient pas, la commande en ajoute un autre (S5). (Décidé par
@@ -931,8 +985,9 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   - **Effacer une pièce déposée à tort**, après une demande vérifiée hors du produit, avec motif et trace :
     la commande en efface le contenu (A1). Les ACP concernées sont prévenues, sans le motif. (Décidé par
     délégation du PO, à confirmer par un juriste)
-  - **Corriger l'orthographe d'un nom**, après la même vérification d'identité, avec motif et trace : seul
-    le nom de la fiche change (A5). La personne et ses ACP sont prévenues. (Décidé par délégation du PO)
+  - **Corriger l'orthographe d'un nom**, après la même vérification d'identité, sur pièce, avec motif et
+    trace : seul le nom de la fiche change (A5), et jamais pour désigner quelqu'un d'autre. La personne et
+    ses ACP sont prévenues. (Décidé par délégation du PO)
   - **Garde des traces** : celles de la commande et des gestes sur les fiches se gardent cinq ans, à
     confirmer par un juriste. (Ces points : décidé par délégation du PO)
   - **Avant de rouvrir après une restauration**, les effacements et les accès fermés depuis la sauvegarde
@@ -1070,8 +1125,8 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
     bonne durée ? (A5, S5)
 37. Une vente est apprise après la clôture. L'ACP peut-elle laisser l'exercice clos au vendeur, lui
     réclamer encore ses appels impayés, et laisser vendeur et acheteur régler cette partie entre eux ? (C8)
-38. Sans syndic en fonction, une vente attend d'être constatée. Qui convoquer entre-temps, et les votes
-    émis avant ce constat restent-ils valables ? (C8)
+38. Sans syndic en fonction, ou pendant les quinze jours d'un nouveau syndic, une vente attend d'être
+    constatée. Qui convoquer entre-temps, et les votes émis avant ce constat restent-ils valables ? (C8)
 39. Les premiers titulaires d'un lot étaient mal inscrits. Les votes émis et les actes validés entre-temps
     restent-ils valables ? Après une clôture, peut-on laisser les personnes régler l'argent entre elles ?
     (C8)
