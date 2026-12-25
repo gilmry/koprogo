@@ -9,7 +9,8 @@
 - **Repris le 2026-12-25 par l'architecte sécurité** : courriel à confirmer, accès fermé, textes de ces annonces, table des
   stories. Aucun numéro neuf.
 - **Complété le 2026-12-25 par l'Architecte**, au § 5 seulement : table des gestes sensibles, adresse d'une fiche, autre
-  administratrice, fermeture d'un accès, restauration. Aucune exigence n'est affaiblie.
+  administratrice, fermeture d'un accès, restauration, puis correction des premiers titulaires, pièce retirée et nom corrigé.
+  Aucune exigence n'est affaiblie.
 - **Complété le 2026-12-25 par le Scrum Master**, au § 5 seulement : gestes de la commande refaits avant la réouverture, et
   citations relevées dans les 90 stories, et ce que dit le refus d'une confirmation.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
@@ -281,13 +282,30 @@ La règle a deux bords, donc deux défauts opposés. Un test qui n'en voit qu'un
 **Inscrire les titulaires d'un lot** (C8) : l'administratrice n'inscrit seule que les premiers titulaires d'un lot. Ensuite, tout
 changement passe par un constat du syndic, qu'elle confirme.
 
+### Corriger les premiers titulaires d'un lot (SEC-001, SEC-003, SEC-009, SEC-014, SEC-018, SEC-027)
+
+La correction suit le chemin d'une vente : un constat du syndic avec sa pièce, puis une confirmation avec un code récent (C8).
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Sofia envoie de nouveaux titulaires sans constat, sur un lot qui en a : refusé, rien n'a changé | regarder si le lot a changé de mains, au lieu de regarder s'il a un titulaire |
+| Sofia lit la pièce et les bons titulaires d'une correction, jusqu'à sa confirmation. Le motif n'est jamais dans sa réponse | rendre à Sofia le constat entier ; laisser la pièce ouverte après |
+| Sofia ne confirme pas une correction pour un lot à elle, ni avec un code de seize minutes | ne vérifier l'un ou l'autre que pour une vente |
+| Un constat de correction remplacé et confirmé en même temps : un seul geste passe, l'autre est refusé (409) | lire l'état avant le verrou |
+| Correction et clôture en même temps : une seule passe | oublier la correction dans les refus de la clôture |
+| Dès la confirmation, la session ouverte d'Ida ne lit plus rien de l'ACP, si elle n'a pas d'autre titre | garder son titre jusqu'à la prochaine connexion |
+| Ida lit dans « toutes mes données » ses paiements et son avoir. Ni appel, ni pièce, ni nom de Nadia, ni paiement de Nadia | lire selon le lot, sans regarder à qui est le paiement |
+| Nadia ne lit ni les paiements, ni l'avoir d'Ida | lui montrer tout le passé du lot |
+| Ida et Nadia sont prévenues. Lin et Paul ne le sont pas | annoncer à toute l'ACP ; oublier la personne remplacée |
+| Une écriture échoue au milieu : ni titulaire, ni montant, ni annonce n'a changé | une transaction par effet |
+
 ### La commande du serveur (FR-050 : SEC-007, SEC-014, SEC-015, SEC-018, SEC-027)
 
 Menace : obtenir un accès d'administratrice, ou faire tomber le second facteur d'une autre personne, sans que cela se voie.
 
 - **Qui.** La personne qui exploite le serveur. L'accès à la machine est la seule preuve : la commande ne demande pas
   d'autre mot de passe, qui serait gardé au même endroit.
-- **Motif.** Obligatoire pour une relance, un ajout, un retrait et une fermeture. Vide, ou fait d'espaces : refusé. Il dit qui a vérifié l'identité et comment, par
+- **Motif.** Obligatoire pour une relance, un ajout, un retrait, une fermeture, une pièce retirée et un nom corrigé. Vide, ou fait d'espaces : refusé. Il dit qui a vérifié l'identité et comment, par
   la fonction (« l'administratrice, en personne »), sans nommer personne. Il reste dans la trace, et nulle part ailleurs.
 - **Première administratrice.** Pas de motif à la création : le geste dit déjà pourquoi. Une seule, et c'est la base qui le
   tient. La relancer garde la même fiche, annule l'ancien lien, et se refuse dès qu'un compte d'administratrice est ouvert.
@@ -383,6 +401,50 @@ Chaque élément retiré a son test, et son défaut est de l'oublier, lui seul.
 | L'écriture échoue dans la deuxième ACP : rien n'est retiré, ni tracé, ni annoncé | une transaction par ACP |
 | Deux fermetures en même temps : une seule trace, une annonce par ACP | annoncer avant de relire l'état |
 
+**Retirer le contenu d'une pièce** (SEC-001, SEC-007, SEC-008, SEC-015, SEC-024, SEC-027). La demande est vérifiée d'abord, hors du
+produit. Où la pièce se retrouve ensuite est dans l'[architecture](architecture.md#retirer-le-contenu-dune-pièce).
+
+- **Destinataires de `piece_retiree`** : tous les copropriétaires de l'ACP de cette pièce. Qui pouvait la lire voit sa nature et le
+  jour de son dépôt. Les autres lisent « une pièce privée ». Le nom du fichier n'est jamais redonné.
+
+| Où | Texte |
+|---|---|
+| Annonce, pour qui pouvait la lire | « Le contenu d'une pièce (facture, déposée le 12 mars 2027) a été effacé le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. L'acte qui la cite reste valable. Si cela vous surprend, demandez au syndic, autrement que par KoproGo. » |
+| Annonce, pour les autres | « Le contenu d'une pièce privée a été effacé le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. L'acte qui la cite reste valable. » |
+| Courriel, sans nom | « Le contenu d'une pièce des Tilleuls a été effacé. Lisez l'annonce dans KoproGo. » |
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| La pièce répond 404 à chaque titre, au dépannage, au lien du notaire et au dossier de passation | ne fermer que la route de lecture |
+| Un acte signé la cite : la chaîne se vérifie, et l'acte rend la même empreinte qu'avant | mettre le nom du fichier ou l'état de la pièce dans ce qui est signé |
+| Son empreinte et ses dates se lisent encore. Son nom de fichier n'est plus nulle part | garder le nom en clair dans la ligne |
+| Clé détruite, fichier effacé, clé dans la liste des clés détruites. Un arrêt entre les trois : la pièce ne s'ouvre déjà plus, et la commande relancée finit, sans seconde annonce | dire « fait » avant la dernière étape ; annoncer à chaque relance |
+| Sauvegarde d'avant le retrait, restaurée avec ses clés : la pièce ne s'ouvre pour personne à la réouverture | rejouer les clés des personnes seules |
+| Le même fichier est déposé deux fois : la commande donne l'identifiant de l'autre pièce, et n'y touche pas | retirer les deux ; ne rien dire |
+| La correspondance avec l'avocat est retirée : la partie adverse lit « une pièce privée » | dire la nature à tous |
+| Sans motif, pièce inconnue ou déjà retirée : refusé, ni trace, ni annonce | annoncer avant de relire l'état |
+| Aucune route ne retire une pièce | ajouter une route |
+
+**Corriger un nom** (SEC-007, SEC-009, SEC-015, SEC-027). L'identité est vérifiée d'abord, comme pour un second facteur.
+
+- **Destinataires de `nom_corrige`** : la personne, dans tous les cas, et tous les copropriétaires de chaque ACP où elle a un titre.
+  L'ancien nom n'est jamais redonné.
+
+| Où | Texte |
+|---|---|
+| Annonce dans KoproGo | « Le nom d'Omar Exemple a été corrigé sur sa fiche le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. Ses titres et ses lots ne changent pas. Les actes déjà validés gardent le nom d'alors. Si cela vous surprend, demandez-lui, autrement que par KoproGo. » |
+| Courriel aux copropriétaires, sans nom | « Le nom d'une personne a été corrigé dans Les Tilleuls. Lisez l'annonce dans KoproGo. » |
+| À la personne, par courriel ou sur papier | « Votre nom a été corrigé sur votre fiche le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. Si vous n'avez rien demandé, prévenez-la tout de suite. » |
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Titres, lots, soldes, courriel et accès sont inchangés | refaire la fiche au lieu d'y corriger le nom |
+| Un PV et un acte validés gardent le nom d'alors, la chaîne se vérifie. Le document suivant porte le bon | recalculer un document déjà produit |
+| Omar a un titre dans deux ACP : chacune a son annonce. Il n'en a aucun : lui seul est prévenu | oublier la seconde ACP |
+| Ni l'ancien nom, ni le nouveau ne sont dans la trace ou le journal. Le motif est dans la trace seule. L'annonce ne redonne pas l'ancien nom | écrire « de … à … » dans l'annonce ; recopier le nom dans la trace |
+| Sans motif, nom vide ou personne inconnue : refusé, rien n'est annoncé | accepter un nom fait d'espaces |
+| Aucune route ne corrige un nom, pas même pour Sofia ou pour la personne | l'ajouter à `PUT /moi/coordonnees` |
+
 ### Après une restauration (SEC-005, SEC-007, SEC-015, SEC-024)
 
 Le journal des gestes est gardé hors de la machine ([ADR 0071](../adr/0071-livraison-a-sluis.md#second-amendement-du-2026-12-25)).
@@ -394,9 +456,9 @@ Il porte le geste, les identifiants et le moment, jamais le contenu.
 | Journal absent, illisible, ou avec un rang manquant : la commande échoue, le dit, et le serveur ne répond pas « prêt » | tenir un journal absent pour un journal vide |
 | Journal rejoué deux fois : même état, aucune annonce de plus | annoncer à chaque rejeu |
 | La commande liste les fiches modifiées depuis la sauvegarde : identifiants, geste, moment. Aucune : elle le dit | lister sans regarder le moment de la sauvegarde |
-| La même liste porte un second facteur retiré et une administratrice ajoutée depuis la sauvegarde. L'exploitant les refait avant la réouverture ; d'ici là, le serveur ne répond pas « prêt » | ne lister que les fiches ; retirer la marque dès la fin du rejeu |
+| La même liste porte un second facteur retiré, une administratrice ajoutée, une pièce retirée et un nom corrigé depuis la sauvegarde. L'exploitant les refait avant la réouverture ; d'ici là, le serveur ne répond pas « prêt » | ne lister que les fiches ; oublier l'un des quatre gestes ; retirer la marque dès la fin du rejeu |
 | Seule une fiche modifiée est dans la liste : le serveur répond « prêt », et Sofia refait le geste ensuite | attendre aussi les gestes sur les fiches |
-| Un nom, un courriel, une adresse et un motif témoins ne sont ni dans le journal, ni dans la liste | écrire la fiche dans le journal |
+| Un nom, un courriel, une adresse, un nom de fichier et un motif témoins ne sont ni dans le journal, ni dans la liste | écrire la fiche, ou la pièce, dans le journal |
 | Une ligne de trace se lit à cinq ans et n'existe plus le lendemain. Le compte de l'application ne peut pas la supprimer, même passé ce délai | donner la suppression au compte de l'application ; supprimer sans regarder l'âge |
 
 ### Taille, débit et quota (SEC-017)
@@ -558,7 +620,7 @@ récent, avant que le titre de Claire s'ouvre. Celui qui a déjà un second fact
 - **Une ACP de plus de 19 lots** n'est pas mesurée : la 0.1.0 s'arrête là.
 - **Un nom écrit dans un PV numérisé** ne s'efface pas seul. Un identifiant qui reste dans un acte après l'effacement
   est encore une donnée personnelle tant qu'on peut le relier à quelqu'un [N8].
-- **Ce qui a été téléchargé** ne se reprend pas.
+- **Ce qui a été téléchargé** ne se reprend pas, même si la pièce est retirée ensuite.
 
 ## 9. Sources
 
