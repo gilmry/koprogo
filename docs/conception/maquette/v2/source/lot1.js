@@ -30,7 +30,8 @@ const CONNEXION = {
     champ("lien", "courriel", "Courriel", { type: "email", auto: "username", defaut: `${etat.scene.qui}@exemple.invalid` }))}<a href="${lienVers("connexion")}">Retour à la connexion</a>`,
   envoye: () => h`${enseigne("Regardez vos courriels")}<div data-etat="lien_envoye" style="display:grid;gap:12px"><p>Pour un mot de passe oublié, le lien vaut une heure. Pour un premier accès, sept jours. Il ne sert qu'une fois, et un nouveau lien annule le précédent.</p><p class="doux">Rien reçu ? Regardez les indésirables, puis demandez à la personne qui vous a inscrit quel courriel elle a noté.</p></div><a href="${lienVers("connexion", "oublie")}">Demander un autre lien</a><a href="${lienVers("connexion")}">Retour à la connexion</a>`,
   lien: () => {
-    const oubli = etat.scene.usage === "mot_de_passe_oublie", mort = refusDe("poser")?.corps.champ === "jeton";
+    if (etat.scene.usage === "courriel_a_confirmer" && refusDe("confirmer_courriel")?.corps.champ !== "jeton") return h`${enseigne("Confirmer votre courriel")}<p>Vous avez demandé que KoproGo vous écrive à cette adresse. Elle servira dès que vous l'aurez confirmée. D'ici là, l'ancienne sert encore.</p>${formulaire("confirmer_courriel", "post_activation", "Confirmer ce courriel")}`;
+    const oubli = etat.scene.usage === "mot_de_passe_oublie", mort = [refusDe("poser"), refusDe("confirmer_courriel")].some((r) => r?.corps.champ === "jeton");
     if (mort) return h`${enseigne("Ce lien ne sert plus")}<div class="refus" role="alert" data-refus="post_activation" data-etat="lien_expire">${texteDuRefus(etat.refus.corps)}<p>Le lien a déjà servi, ou son délai est passé.</p></div><div class="boutons"><a class="bouton fort" href="${lienVers("connexion", "oublie")}">Demander un nouveau lien</a></div>`;
     return h`${enseigne(oubli ? "Choisir un nouveau mot de passe" : "Ouvrir votre accès")}<p>${oubli ? "Vos sessions ouvertes ailleurs seront fermées. Votre second facteur ne change pas." : "Choisissez votre mot de passe. Votre courriel sera confirmé en même temps."}</p>${formulaire("poser", "post_activation", oubli ? "Changer mon mot de passe" : "Ouvrir mon accès",
       champ("poser", "mot_de_passe", "Mot de passe", { type: "password", auto: "new-password", aide: MDP, defaut: "exemple-fictif-long", etat: "mot_de_passe_court" }))}`;
@@ -39,6 +40,7 @@ const CONNEXION = {
 
 // --- Mon compte ---
 function moi() {
+  if (etat.vue === "donnees") return donnees();
   const m = lis("get_moi"), admin = m.administrateur, enCours = m.titres.filter((t) => t.etat === "en_cours");
   return h`<div class="montre" data-lit="get_moi" style="display:grid;gap:6px"><h1>${m.nom}</h1>${admin && h`<p>Vous êtes administratrice de cette installation.</p>`}</div>
     <section><h2>Vos titres</h2>${m.titres.length ? h`${enCours.length > 1 && h`<p data-etat="choix_du_titre">Choisissez sous quel titre vous entrez. Vos actes le diront.</p>`}<ul style="display:grid;gap:10px">${m.titres.map(monTitre)}</ul>`
@@ -46,6 +48,7 @@ function moi() {
         : vide("Vous n'avez aucun titre en cours.", "Vous ne voyez que vos propres données. Pour entrer dans une ACP, demandez à son syndic où en est votre titre.", "aucun_titre")}</section>
     ${(m.titres.length > 0) && h`<section><h2>Ce qui vous attend</h2>${echeances()}</section>`}
     ${mesDonnees()}
+    <section><h2>Mes données</h2><p>Votre adresse, votre courriel, et qui a demandé à vous lire.</p><div class="boutons"><a class="bouton" href="${lienVers("moi", "donnees")}">Lire et corriger mes données</a></div></section>
     ${accordCourriel(m)}
     <section><h2>Second facteur</h2>${secondFacteur()}</section>
     <section><form data-cle="deconnecter" data-op="delete_session" class="boutons">${boiteRefus("deconnecter")}<button type="submit" class="bouton">Me déconnecter</button></form></section>`;
@@ -54,13 +57,14 @@ function monTitre(t) {
   const ouvre = t.etat === "en_cours" || (t.etat === "echu" && t.nature === "syndic");
   const dedans = h`<span class="rang"><b>${MOTS.titre[t.nature]}</b>${marque(MOTS.etatTitre[t.etat], PUCES[t.etat])}</span><span>${nomDe(t.acp)}</span><span class="petit doux">${periode(t)}</span>`;
   const attend = t.etat === "a_venir" ? h`<span class="petit">Vous pourrez agir à partir du ${jour(t.debut)}.</span>` : null;
-  return h`<li data-etat="titre_${t.etat}">${ouvre ? h`<button type="button" class="option" data-faire="entrer" data-titre="${t.identifiant}">${dedans}</button>` : h`<div class="option">${dedans}${attend}</div>`}</li>`;
+  return h`<li data-etat="titre_${t.etat}">${ouvre ? h`<button type="button" class="option" data-faire="entrer" data-titre="${t.identifiant}">${dedans}</button>` : h`<div class="option">${dedans}${attend}</div>`}${t.etat === "clos" && t.passation && h`<div class="note" style="margin-top:8px"><b>Il vous reste un dossier à remettre.</b><p>Le syndic suivant en a besoin pour travailler.</p><div class="boutons"><button type="button" class="bouton fort" data-faire="entrer" data-titre="${t.identifiant}" data-vue="passation">Remettre le dossier</button></div></div>`}</li>`;
 }
 FAIRE.entrer = (b) => {
   const t = lis("get_moi").titres.find((x) => x.identifiant === b.dataset.titre); etat.titre = t.identifiant;
   // Le même immeuble ne se lit pas pareil sous un autre titre : le serveur rend d'autres droits.
   Object.assign(etat.lectures, AUTRES_ACP[t.acp] ?? (t.nature === "coproprietaire" ? SOUS_COPROPRIETAIRE : {}));
-  location.hash = lienVers("accueil"); };
+  if (b.dataset.vue) Object.assign(etat.lectures, SOUS_TITRE_CLOS);
+  location.hash = b.dataset.vue ? lienVers("dossier", b.dataset.vue) : lienVers("accueil"); };
 function echeances(acp) {
   const l = liste("get_moi_echeances").filter((e) => !acp || e.acp === acp);
   return montre("get_moi_echeances", l.length ? h`<ul class="liste">${l.map((e) => h`<li class="quand" data-etat="echeance ${e.en_retard ? "echeance_en_retard" : ""}">${dateCourte(e.avant_le)}<div><b>${e.quoi}</b>${!acp && h`<span>${e.nom_acp}</span>`}<span class="petit">Avant le ${jour(e.avant_le)}. ${e.pourquoi}</span>${e.article && h`<span class="article">Code civil, article ${e.article}</span>`}${e.en_retard && marque("En retard", "non")}${e.modele && h`<button type="button" class="lien" data-faire="piece" data-nom="le modèle">Ouvrir le modèle</button>`}</div></li>`)}</ul>`
@@ -93,9 +97,9 @@ function mandat(a) {
   return h`<div class="carte">${a.etat_mandat === "absent" ? h`<div data-etat="acp_sans_syndic"><b>Cette ACP n'a pas de syndic.</b><p>L'assemblée en nomme un.</p></div>`
     : h`<div class="rang" ${a.etat_mandat === "echu" ? h`data-etat="titre_echu"` : ""}><b>${a.nom_syndic}</b>${marque(MOTS.mandat[a.etat_mandat], a.etat_mandat === "echu" ? "non" : "bon")}</div>${a.mandat_fin && h`<p>${a.etat_mandat === "echu" ? "Terminé le" : "Jusqu'au"} ${jour(a.mandat_fin)}.</p>`}`}
     ${a.bce && (faux ? h`<div class="note" data-etat="ecart_bce"><b>La Banque-Carrefour des Entreprises nomme ${a.bce.syndic_declare.nom}.</b><p>Ce n'est pas le syndic inscrit ici. Déclaration du ${jour(a.bce.declare_le)}, à corriger.</p></div>` : h`<p class="petit">Déclaré à la Banque-Carrefour des Entreprises le ${jour(a.bce.declare_le)}.</p>`)}
-    <a href="${lienVers("titres")}">Voir qui peut agir</a></div>`;
+    ${peut("get_acps_acp_titres") && h`<a href="${lienVers("titres")}">Voir qui peut agir</a>`}</div>`;
 }
-const annonces = () => { const l = liste("get_acps_acp_annonces"); return l.length ? h`<ul class="liste">${l.map((x) => h`<li class="quand" data-etat="annonce_${x.nature}">${dateCourte(x.le)}<div><b>${MOTS.annonce[x.nature] ?? "Annonce"}</b><p>${x.texte}</p><span class="petit doux">${jourHeure(x.le)}, ${MOTS.courriel[x.courriel]}</span></div></li>`)}</ul>` : vide("Aucune annonce.", "Ce qui touche tous les copropriétaires s'affichera ici."); };
+const annonces = () => { const l = liste("get_acps_acp_annonces"); return montre("get_acps_acp_annonces", l.length ? h`<ul class="liste">${l.map((x) => h`<li class="quand" data-etat="annonce_${x.nature}">${dateCourte(x.le)}<div><b>${MOTS.annonce[x.nature] ?? "Annonce"}</b><p>${x.texte}</p><span class="petit doux">${jourHeure(x.le)}, ${MOTS.courriel[x.courriel]}</span>${x.a_poster?.length > 0 && h`<span class="petit"><b>À poster à : ${enFil(x.a_poster.map(quiEst))}.</b></span>`}</div></li>`)}</ul>` : vide("Aucune annonce.", "Ce qui touche tous les copropriétaires s'affichera ici.", "aucune_annonce")); };
 const depannagesLus = (l) => montre("get_acps_acp_depannages", l.length ? h`<ul class="liste">${l.map((d) => h`<li data-etat="${d.lectures.length ? "depannage_fini" : ""}"><b>${jour(d.debut)}, de ${aHeure(d.debut)} à ${aHeure(d.fin)}</b><p>Motif : ${d.motif}</p>${d.lectures.length ? h`<p>Lu pendant le dépannage : ${d.lectures.join(", ")}.</p>` : h`<p class="doux">Aucune lecture pour le moment.</p>`}</li>`)}</ul>` : h`<p class="petit doux" data-etat="aucun_depannage">Aucun dépannage.</p>`);
 const versions = (a) => h`<div data-etat="inscription_remplacee" style="display:grid;gap:10px"><h2>Inscriptions précédentes</h2>${a.inscriptions_remplacees.map((v) => h`<div class="carte close"><div class="rang"><b>${v.nom_usuel}</b>${marque("Remplacée")}</div><dl class="faits"><div><dt>Situation</dt><dd>${v.situation}</dd></div><div><dt>Numéro</dt><dd>${v.numero_entreprise}</dd></div><div><dt>Transcrits le</dt><dd>${jour(v.transcription_le)}</dd></div><div><dt>Remplacée le</dt><dd>${jourHeure(v.remplacee_le)}</dd></div><div><dt>Pourquoi</dt><dd>${v.motif}</dd></div></dl></div>`)}</div>`;
 
@@ -218,7 +222,7 @@ const ADMIN = {
   },
 };
 const motif = (cle) => champ(cle, "motif", "Motif", { long: true, aide: "Ne nommez personne.", defaut: "Demande signée, reçue le 12 avril." });
-const aPoster = (r) => r?.annonce_a_poster && h`<div class="note"><b>Une lettre est à poster.</b><p>${r.annonce_a_poster.texte}</p><p class="petit">Copiez-la maintenant : elle n'est montrée qu'ici.</p></div>`;
+const aPoster = (r) => r?.annonce_a_poster && h`<div class="note" data-etat="annonce_a_poster"><b>Une lettre est à poster.</b><p>${r.annonce_a_poster.texte}</p><p class="petit">Copiez-la maintenant : elle n'est montrée qu'ici.</p></div>`;
 const champsACP = (c) => [champ(c, "nom_usuel", "Nom usuel", { defaut: "Les Tilleuls" }), champ(c, "situation", "Situation de l'immeuble", { defaut: "Rue des Tilleuls 1, 1000 Bruxelles", aide: "Le nom légal en est tiré." }), champ(c, "numero_entreprise", "Numéro d'entreprise", { defaut: "0123.456.749" }),
   champ(c, "transcription_le", "Statuts transcrits le", { type: "date", defaut: "2015-06-01" }), champ(c, "reception_provisoire_le", "Réception provisoire des parties communes le", { type: "date", defaut: "2015-05-01" }), fichier(c, "Joindre la preuve de transcription", "statuts-transcrits.pdf", "acp")];
 function depannage(l) {
@@ -234,6 +238,7 @@ const GESTES = {
   connecter: { fait: "Connexion faite.", vers: ["moi"] },
   lien: { rend: "202", fait: (r) => r.message, vers: ["connexion", "envoye"] },
   poser: { rend: "201", fait: "Votre mot de passe est posé. Votre session est ouverte.", vers: ["moi"] },
+  confirmer_courriel: { rend: "200", fait: (r) => `Votre courriel est confirmé : ${etat.scene.confirme ?? r.courriel}. Il sert dès maintenant pour vous connecter.`, vers: ["connexion"] },
   deconnecter: { fait: "Votre session est fermée.", vers: ["connexion"] },
   preparer: { rend: "200", fait: "Votre clé est prête. Rien n'est encore actif." },
   activer: { rend: "201", fait: "Votre second facteur est actif. Vos autres sessions sont fermées." },

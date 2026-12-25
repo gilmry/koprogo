@@ -1,6 +1,7 @@
 // Le moteur : une scène, une personne, ce que le serveur répond. Tout vient des exemples du contrat, sans serveur.
 const etat = { fil: "t", scene: null, page: null, vue: "", acp: null, lectures: {}, force: {}, repond: {}, recu: {}, refus: null, fait: null, retour: null, avis: null, envoi: null, saisie: {}, au: {}, avant: {}, nb: {} };
 const SCENES = [], JOURNAL = [];
+const LIRE_PIECE = "get_acps_acp_pieces_piece", DEPOSER = "post_acps_acp_pieces";
 let occupe = 0, tour = 0, LUS = new Set();
 const calme = () => new Promise((ok) => { const v = () => occupe ? setTimeout(v, 5) : ok(); setTimeout(v, 0); });
 const attendre = async (ms) => { occupe++; await new Promise((ok) => setTimeout(ok, ms)); occupe--; };
@@ -48,7 +49,7 @@ const adresse = (page = etat.page, vue = etat.vue) => `#/${etat.fil}/${etat.scen
 const lienVers = (page, vue = "") => adresse(page, vue);
 function entre(s) {
   Object.assign(etat, { scene: s, page: s.page, vue: s.vue ?? "", lectures: { ...s.lectures }, force: {}, repond: Object.fromEntries(Object.entries(s.repond ?? {}).map(([k, v]) => [k, [...v]])),
-    recu: {}, refus: null, fait: null, retour: null, panne: !!s.panne, coupee: !!s.coupee, reprise: false, titre: s.sous ?? null, avis: s.avis ?? null, envoi: null, saisie: {}, au: {}, avant: {}, nb: {} });
+    recu: {}, refus: null, fait: null, retour: null, panne: !!s.panne, coupee: !!s.coupee, reprise: false, titre: s.sous ?? null, avis: s.avis ?? null, envoi: null, saisie: {}, au: {}, avant: {}, nb: {}, verifie: false, preuve: null, suite: false, attendu: null });
   if (s.session) etat.recu.post_session = reponseDe("post_session", s.session).corps;
 }
 async function lireAdresse() {
@@ -94,7 +95,6 @@ function dessine(haut, vers) {
 const corpsDePage = () => {
   if (etat.panne) return pagePanne();
   if (Object.hasOwn(PAGES, etat.page)) return PAGES[etat.page]();
-  if (Object.hasOwn(PAGES_ACP, etat.page)) return pagePlusTard();
   return pageInconnue();
 };
 
@@ -108,7 +108,8 @@ async function geste(cle, op, valeurs) {
   const r = reponseDe(op, etat.force[op] ?? etat.repond[nom]?.shift() ?? g.rend ?? commun.rend);
   delete etat.force[op]; etat.envoi = null;
   // Une pièce jointe est d'abord déposée au dossier, puis citée par le geste.
-  if (valeurs["fichier:piece"]) note("post_acps_acp_pieces", reponseDe("post_acps_acp_pieces"));
+  const depose = op !== DEPOSER && Object.keys(valeurs).some((k) => k.startsWith("fichier:") && k !== "fichier:acp" && valeurs[k]);
+  if (depose) note(DEPOSER, reponseDe(DEPOSER));
   note(op, r);
   if (r.statut >= "400") {
     if (r.corps.code === "non_connecte") { etat.retour = { page: etat.page, vue: etat.vue }; va("connexion"); etat.avis = { ...r, etat: "session_finie" }; return dessine(true); }
@@ -122,7 +123,7 @@ async function geste(cle, op, valeurs) {
   const dit = g.fait ?? commun.fait;
   let vers = g.vers ?? commun.vers;
   if (op === "post_session" && etat.retour) { vers = [etat.retour.page, etat.retour.vue]; etat.retour = null; etat.fait = { op, texte: "C'est bien vous. Votre saisie est gardée : recommencez." }; }
-  else etat.fait = { op, cle, mauvais: !!commun.mauvais?.(r.corps), texte: typeof dit === "function" ? dit(r.corps, valeurs) : dit };
+  else etat.fait = { op, cle, depose, mauvais: !!commun.mauvais?.(r.corps), texte: typeof dit === "function" ? dit(r.corps, valeurs) : dit };
   etat.avis = null; LUS = new Set();
   if (vers) va(...vers);
   dessine(true, vers ? null : ".fait");
@@ -145,10 +146,16 @@ function demarrer() {
   });
   document.addEventListener("change", (e) => {
     const f = e.target.closest("form[data-cle]"); if (f) etat.saisie[f.dataset.cle] = valeursDe(f);
+    const tri = e.target.closest("select[data-tri]"); if (tri) { location.hash = lienVers(etat.page, tri.value); return; }
     const s = e.target.closest("select[data-force]"); if (!s) return;
     if (s.value) etat.force[s.dataset.force] = s.value; else delete etat.force[s.dataset.force];
     // Une lecture change tout de suite ; un geste attend qu'on l'envoie.
-    if (s.dataset.force.startsWith("get_")) { LUS = new Set(); dessine(true); }
+    if (s.dataset.force.startsWith("get_")) {
+      LUS = new Set(); dessine(true);
+      // Une lecture faite au toucher : on touche, pour voir la réponse choisie.
+      const b = s.value && document.querySelector(s.dataset.force === LIRE_PIECE ? 'main [data-faire="piece"]:not([data-par])' : `main [data-lirait="${s.dataset.force}"]`);
+      if (b) FAIRE[b.dataset.faire](b);
+    }
   });
   lireAdresse();
 }

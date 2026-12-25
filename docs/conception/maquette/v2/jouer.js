@@ -1,9 +1,9 @@
 // Joue chaque scène de la maquette v2 dans un navigateur, à 360 et 1280 px, puis chaque refus du contrat sur chaque geste et chaque lecture.
-// NODE_PATH=<dossier de playwright> CHROME=<navigateur> node jouer.js <dossier du site> [--scene id] [--sans-refus] [--images dossier id…]
+// NODE_PATH=<dossier de playwright> CHROME=<navigateur> node jouer.js <dossier du site> [--scene id,id] [--sans-refus] [--images dossier id…]
 // Écrit joue.json : ce qui s'est vraiment vu à l'écran. couverture.py en tire la mesure.
 const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process"), { servir, lancer } = require("../joueur.js");
 const [site, ...reste] = process.argv.slice(2), option = (n) => { const i = reste.indexOf(n); return i < 0 ? null : reste[i + 1]; };
-const seule = option("--scene"), images = option("--images"), sansRefus = reste.includes("--sans-refus");
+const seule = option("--scene")?.split(","), images = option("--images"), sansRefus = reste.includes("--sans-refus");
 const python = (...a) => execFileSync("python3", ["-B", ...a], { cwd: __dirname, encoding: "utf-8", stdio: ["ignore", "pipe", "inherit"] }).trim();
 const sources = () => python("-c", "import couverture; print(couverture.empreinte())");
 const INTERDITS = /[Oo]rganisation|\b[Cc]lient|\b[Tt]enant|[Aa]bonnement|[Ss]uperadmin|undefined|\[object|NaN|—|null/;
@@ -37,7 +37,7 @@ const REGARD = () => {
   if (double) defauts.push("identifiant double : " + double);
   if (document.querySelectorAll("h1").length !== 1) defauts.push("h1 : " + document.querySelectorAll("h1").length);
   // Les gestes proposés, comparés aux droits que le serveur a rendus. Rangés ou non, ils comptent.
-  const libres = ["post_session", "delete_session", "post_activation", "post_moi_second_facteur"];
+  const libres = ["post_session", "delete_session", "post_activation", "post_moi_second_facteur", "put_moi_coordonnees", "post_moi_effacement"];
   let droits = null, admin = false;
   const lue = (op) => { try { return reponseDe(op, etat.lectures[op] ?? PERSONNES[etat.scene.qui][op]).corps; } catch { return null; } };
   if (etat.scene) { droits = lue("get_acps_acp")?.droits ?? []; admin = !!lue("get_moi")?.administrateur && !etat.scene.depannage; }
@@ -94,12 +94,12 @@ const lisse = (t) => t.replace(/\s+/g, " ");
       for (const d = f.locator("xpath=ancestor::details[not(@open)]"); await d.count();) await d.first().locator("> summary").click();
       await f.locator("[type=submit]").click(); return true;
     };
-    const image = async (nom) => { if (images && (!seule || scene.id === seule)) await p.screenshot({ path: path.join(images, `${largeur}-${nom}.png`), fullPage: true }); };
+    const image = async (nom) => { if (images && (!seule || seule.includes(scene.id))) await p.screenshot({ path: path.join(images, `${largeur}-${nom}.png`), fullPage: true }); };
 
     await p.goto(s.base + "/index.html#/"); await calme(); await regarde("menu");
     const scenes = await p.evaluate(() => SCENES.map((x) => ({ ...x })));
     for (scene of scenes) {
-      if (seule && scene.id !== seule) continue;
+      if (seule && !seule.includes(scene.id)) continue;
       try {
         await ouvrir(scene.id);
         // L'attente se regarde tout de suite, la page ensuite.
@@ -110,7 +110,13 @@ const lisse = (t) => t.replace(/\s+/g, " ");
         let n = 0, dernier = premier, derniere;
         for (const cle of scene.joue ?? []) {
           n++;
-          if (cle[0] === "!") { await p.locator(`main [data-faire="${cle.slice(1)}"]`).first().click(); await calme(); dernier = await regarde("après " + cle); continue; }
+          // « =remettre|explication:sinistres|Texte » : remplir un champ, comme le ferait la personne.
+          if (cle[0] === "=") { const [forme, nom, v] = cle.slice(1).split("|"); await p.locator(`main form[data-cle="${forme}"] [name="${nom}"]`).fill(v); continue; }
+          if (cle[0] === "!") {
+            // « !piece:relevés » : le bouton dont le nom contient ce mot. Un aperçu ouvert se ferme par son propre bouton.
+            const [faire, mot] = cle.slice(1).split(":"), quoi = `[data-faire="${faire}"]${mot ? `[data-nom*="${mot}"]` : ""}`, b = p.locator(`main ${quoi}, #boite ${quoi}`).first();
+            for (const d = b.locator("xpath=ancestor::details[not(@open)]"); await d.count();) await d.first().locator("> summary").click();
+            await b.click(); await calme(); dernier = await regarde("après " + cle); continue; }
           if (!(await soumettre(cle))) break;
           await regarde("envoi " + cle); await calme();
           dernier = await regarde("après " + cle); await image(`${scene.id}-${n}-${cle.split(":")[0]}`);

@@ -339,7 +339,7 @@ SITUATIONS = {
     "moi_claire_a_venir": ("get_moi", "200", moi(CLAIRE, "Claire Exemple", avec(T_CLAIRE, etat="a_venir"))),
     "moi_marc_aucun": ("get_moi", "200", moi(u("48"), "Marc Exemple")),
     "moi_bruno_echu": ("get_moi", "200", moi(BRUNO, "Bruno Exemple", avec(T_BRUNO, etat="echu"), T_BRUNO_COPRO)),
-    "moi_bruno_clos": ("get_moi", "200", moi(BRUNO, "Bruno Exemple", avec(T_BRUNO, etat="clos", fin="2027-03-31"), T_BRUNO_COPRO)),
+    "moi_bruno_clos": ("get_moi", "200", moi(BRUNO, "Bruno Exemple", avec(T_BRUNO, etat="clos", fin="2027-03-31", passation=u("28")), T_BRUNO_COPRO)),
     "moi_ida": ("get_moi", "200", moi(IDA, "Ida Exemple", titre("b12", IDA, "Ida Exemple", "coproprietaire", "2027-05-10"))),
     "session_sans_facteur": ("post_session", "201", avec(ex("post_session", "201"), second_facteur=False)),
     # Le contrat ne nomme pas un lien mort : seul le champ désigné le dit.
@@ -996,3 +996,127 @@ SITUATIONS.update({
 for _nom, _p in [(n, v) for n, (op, _, v) in SITUATIONS.items() if op == MP]:
     if _p["solde_centimes"] != solde_de(_p):
         raise SystemExit(f"Maquette : le solde de {_nom} vaut {_p['solde_centimes']}, ses lignes font {solde_de(_p)}")
+
+
+# --- Lot 5 : le dossier, la passation, la preuve, les annonces à poster, mes données ---
+LIRE_PIECES, DEPOSER, PASSER, REMETTRE, PROUVER, ANNONCER, MES_DONNEES = (
+    "get_acps_acp_pieces", "post_acps_acp_pieces", "get_acps_acp_passations_passation", "post_acps_acp_passations_passation_remise",
+    "get_acps_acp_preuve", "get_acps_acp_annonces", "get_moi_donnees")
+PIECE = ex(DEPOSER, "201")
+LA_PASSATION = u("28")
+
+
+def piece(bout, nature, nom, jour, octets, **plus):
+    return avec(PIECE, identifiant=u(bout), nature=nature, nom=nom, octets=octets, deposee_le=jour + "T10:00:00+0" + ("2" if "03-28" <= jour[5:] < "10-31" else "1") + ":00", **plus)
+
+
+P_STATUTS = piece("72", "statuts", "statuts-2015.pdf", "2026-12-28", 2400000)
+P_ROI = piece("57", "reglement_ordre_interieur", "reglement-ordre-interieur.pdf", "2027-01-05", 640000)
+P_PV26 = piece("82", "proces_verbal", "proces-verbal-2026-03-15.pdf", "2026-12-28", 310000)
+P_PV27 = piece("25", "proces_verbal", "proces-verbal-2027-03-12.pdf", "2027-03-15", 480000)
+P_CONTRAT = piece("73", "contrat", "contrat-nettoyage.pdf", "2027-01-06", 220000)
+P_FACTURE = piece("e19", "facture", "facture-nettoyage-janvier.pdf", "2027-02-02", 88000)
+P_RELEVE = piece("83", "releve_bancaire", "releve-janvier.pdf", "2027-02-03", 96000)
+P_RELEVE_2 = piece("e83", "releve_bancaire", "releve-fevrier.pdf", "2027-03-02", 97000)
+P_ASSURANCE = piece("88", "assurance", "attestation-assurance-immeuble.pdf", "2027-01-05", 150000)
+P_DEVIS = piece("20", "devis", "devis-toiture.pdf", "2027-02-10", 120400)
+P_CONTROLE = piece("e20", "rapport_de_controle", "rapport-de-controle-2026.pdf", "2027-02-26", 260000)
+P_ACCORD = piece("e21", "accord_courriel", "accord-courriel.pdf", "2027-01-09", 74000, visibilite="privee", lisible_par=[NADIA, BRUNO])
+P_AVOCAT = piece("e22", "correspondance_avocat", "lettre-avocat.pdf", "2027-05-03", 132000, visibilite="privee", lisible_par=[BRUNO, PAUL])
+P_RETIREE = piece("e23", "facture", "pièce retirée", "2027-03-12", 91000, retiree_le="2027-04-12T10:15:00+02:00")
+P_SINISTRE = piece("e24", "sinistre", "declaration-sinistre.pdf", "2027-04-05", 180000)
+GESTION = [P_RELEVE_2, P_DEVIS, P_RELEVE, P_FACTURE, P_CONTRAT, P_ROI, P_ASSURANCE, P_STATUTS, P_PV26]
+A_CLAIRE = dict(syndic=T_CLAIRE["identifiant"], nom_syndic="Claire Exemple", mandat_fin="2030-03-31", bce=A_JOUR, passation=LA_PASSATION)
+
+PASSEE = ex(PASSER)
+
+
+def passation(vides=("sinistres",), expliques=None, **plus):
+    """Les douze éléments, dont ceux qui manquent. « manquants » suit, comme le serveur le rendrait."""
+    expliques = expliques or {}
+    elements = [{"element": e["element"], "pieces": [] if e["element"] in vides or e["element"] in expliques else e["pieces"],
+                 **({"explication": expliques[e["element"]]} if e["element"] in expliques else {})} for e in PASSEE["elements"]]
+    return avec(PASSEE, elements=elements, manquants=[e["element"] for e in elements if not e["pieces"] and "explication" not in e], **plus)
+
+
+def vue_passation(role, lu_au="2027-04-05", **plus):
+    a = acp(role, **{**A_CLAIRE, "lu_au": lu_au, **plus})
+    return {**a, "droits": [*a["droits"], PASSER]}
+
+
+def donnees(situation, adresse, telephone=None, courriel=None, consultations=(), **plus):
+    m = SITUATIONS[situation][2]
+    nom = m["nom"].split()[0].lower().replace("è", "e")
+    return (MES_DONNEES, "200", {"personne": m["personne"], "nom": m["nom"], "titres": m["titres"], "consultations": list(consultations),
+                                 "coordonnees": {"adresse": adresse, "courriel": courriel or nom + "@exemple.invalid", **({"telephone": telephone} if telephone else {})}, **plus})
+
+
+LUE_PAR_PAUL = ex(MES_DONNEES, nom="nadia")["consultations"]
+TILLEULS = "Rue des Tilleuls 1, 1000 Bruxelles"
+JAMAIS_RECU = "Le syndic d'avant ne m'a remis aucun dossier de sinistre."
+SORTANT = ["get_acps_acp", PASSER, REMETTRE, DEPOSER, "get_acps_acp_pieces_piece"]
+ANNONCE_PV = annonce("proces_verbal", "2027-03-15T10:00:00+01:00", "Le procès-verbal de l'assemblée du 12 mars 2027 est à lire.")
+ANNONCE_OMAR = ANNONCES["courriel_modifie"]
+ANNONCE_NOM = annonce("nom_corrige", "2027-04-12T10:15:00+02:00", "Le nom d'Omar Exemple a été corrigé sur sa fiche le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. Ses titres et ses lots ne changent pas. Les actes déjà validés gardent le nom d'alors. Si cela vous surprend, demandez-lui, autrement que par KoproGo.")
+RETIREE_LUE = "Le contenu d'une pièce (facture, déposée le 12 mars 2027) a été effacé le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. L'acte qui la cite reste valable. Si cela vous surprend, demandez au syndic, autrement que par KoproGo."
+RETIREE_PRIVEE = "Le contenu d'une pièce privée a été effacé le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. L'acte qui la cite reste valable."
+
+
+def retrait(texte):
+    return page(annonce("piece_retiree", "2027-04-12T10:15:00+02:00", texte), ANNONCE_PV)
+
+
+SITUATIONS.update({
+    # Les pièces, selon le titre
+    "pieces_lues": (LIRE_PIECES, "200", page(*GESTION)), "pieces_nadia": (LIRE_PIECES, "200", page(P_RELEVE_2, P_DEVIS, P_RELEVE, P_FACTURE, P_CONTRAT, P_ACCORD, P_ROI, P_ASSURANCE, P_STATUTS, P_PV26)),
+    "pieces_syndic": (LIRE_PIECES, "200", page(P_RELEVE_2, P_CONTROLE, P_DEVIS, P_RELEVE, P_FACTURE, P_ACCORD, P_CONTRAT, P_ROI, P_ASSURANCE, P_STATUTS, P_PV26)),
+    "pieces_comptes": (LIRE_PIECES, "200", page(P_RELEVE_2, P_RELEVE, P_FACTURE, P_CONTRAT)),
+    "pieces_admin": (LIRE_PIECES, "200", page(P_PV27, P_STATUTS, P_PV26)), "pieces_aucune": (LIRE_PIECES, "200", page()),
+    "pieces_apres_pv": (LIRE_PIECES, "200", page(P_PV27, *GESTION)),
+    "pieces_debut": (LIRE_PIECES, "200", {**page(P_PV27, P_RELEVE_2, P_CONTROLE, P_DEVIS), "suivant": "curseur-opaque"}),
+    "pieces_suite": (LIRE_PIECES, "200", page(P_RELEVE, P_FACTURE, P_ACCORD, P_CONTRAT, P_ROI, P_ASSURANCE, P_STATUTS, P_PV26)),
+    "pieces_retiree": (LIRE_PIECES, "200", page(P_PV27, P_RETIREE, *GESTION)),
+    "pieces_avocat": (LIRE_PIECES, "200", page(P_AVOCAT, P_PV27, *GESTION)),
+    "pieces_deposee": (LIRE_PIECES, "200", page(P_AVOCAT, P_PV27, P_RELEVE_2, P_CONTROLE, P_DEVIS, P_RELEVE, P_FACTURE, P_ACCORD, P_CONTRAT, P_ROI, P_ASSURANCE, P_STATUTS, P_PV26)),
+    "depot_avocat": (DEPOSER, "201", P_AVOCAT), "depot_facture": (DEPOSER, "201", P_FACTURE), "depot_controle": (DEPOSER, "201", P_CONTROLE),
+
+    # La passation, de Bruno à Claire
+    "acp_sortant": ("get_acps_acp", "200", avec(acp("copro", **{**A_CLAIRE, "lu_au": "2027-04-05"}), droits=SORTANT)),
+    "acp_claire_passation": ("get_acps_acp", "200", vue_passation("syndic")),
+    "acp_claire_retard": ("get_acps_acp", "200", vue_passation("syndic", "2027-05-04")),
+    "acp_claire_recu": ("get_acps_acp", "200", vue_passation("syndic", "2027-04-28")),
+    "acp_paul_passation": ("get_acps_acp", "200", vue_passation("conseil")),
+    "acp_lin_passation": ("get_acps_acp", "200", vue_passation("commissaire")),
+    "passation_ouverte": (PASSER, "200", passation()),
+    "passation_a_completer": (PASSER, "200", passation(("releves_bancaires", "sinistres"))),
+    "passation_sans_suivant": (PASSER, "200", avec(passation(), sans=("destinataire",))),
+    "passation_remise": (PASSER, "200", passation((), {"sinistres": JAMAIS_RECU}, etat="remise")),
+    "remise_faite": (REMETTRE, "200", passation((), {"sinistres": JAMAIS_RECU}, etat="remise")),
+    "passation_piece_retiree": (PASSER, "200", avec(passation(), elements=[{**e, "pieces": [P_RETIREE["identifiant"]]} if e["element"] == "contrats" else e for e in passation()["elements"]], manquants=["contrats", "sinistres"])),
+    "pieces_contrat_retire": (LIRE_PIECES, "200", page(P_PV27, avec(P_RETIREE, nature="contrat"), *[p for p in GESTION if p is not P_CONTRAT])),
+    "moi_bruno_remis": ("get_moi", "200", moi(BRUNO, "Bruno Exemple", avec(T_BRUNO, etat="clos", fin="2027-03-31"), T_BRUNO_COPRO)),
+
+    # La preuve
+    "preuve_rompue": (PROUVER, "200", avec(ex(PROUVER), intacte=False, premiere_rupture=187)),
+
+    # Les annonces, et ceux qu'on prévient sur papier
+    "annonces_pv_a_poster": (ANNONCER, "200", page({**ANNONCE_PV, "a_poster": [OMAR]}, annonce("titre_inscrit", "2026-03-20T10:00:00+01:00", "Paul Exemple est membre du conseil depuis le 15 mars 2026."))),
+    "annonces_courriel_omar": (ANNONCER, "200", page({**ANNONCE_OMAR, "a_poster": [OMAR]}, {**ANNONCE_PV, "a_poster": [OMAR]})),
+    "annonces_adresse_omar": (ANNONCER, "200", page(ANNONCES["adresse_modifiee"], {**ANNONCE_OMAR, "a_poster": [OMAR]}, {**ANNONCE_PV, "a_poster": [OMAR]})),
+    "annonces_nom": (ANNONCER, "200", page(ANNONCE_NOM, ANNONCE_PV)),
+    "annonces_retiree": (ANNONCER, "200", retrait(RETIREE_LUE)), "annonces_retiree_privee": (ANNONCER, "200", retrait(RETIREE_PRIVEE)),
+    "annonces_renvoi": (ANNONCER, "200", page(annonce("appel", "2027-04-27T09:00:00+02:00", "Votre appel a été annulé, puis renvoyé avec le bon montant. Seul le nouveau est à payer."), ANNONCE_PV)),
+
+    # Mes données, par personne
+    "donnees_nadia_corrigees": (MES_DONNEES, "200", avec(ex(MES_DONNEES, nom="nadia"), coordonnees={"adresse": "Rue des Tilleuls 1, boîte 2, 1000 Bruxelles", "courriel": "nadia@exemple.invalid", "telephone": "+32 2 000 00 00"})),
+    "donnees_nadia_partie": (MES_DONNEES, "200", avec(ex(MES_DONNEES, nom="nadia"), titres=[avec(T_NADIA, etat="clos", fin="2027-06-14")])),
+    "moi_nadia_partie": ("get_moi", "200", moi(NADIA, "Nadia Exemple", avec(T_NADIA, etat="clos", fin="2027-06-14"))),
+    "nouveau_courriel": ("post_activation", "200", {"courriel": "nadia.nouvelle@exemple.invalid"}),
+    "coordonnees_nadia": ("put_moi_coordonnees", "200", {"adresse": "Rue des Tilleuls 1, boîte 2, 1000 Bruxelles", "courriel": "nadia@exemple.invalid", "telephone": "+32 2 000 00 00"}),
+    "donnees_sofia": donnees("moi_sofia", "Rue du Registre 1, 1000 Bruxelles"), "donnees_rosa": donnees("moi_rosa", "Rue du Registre 2, 1000 Bruxelles"),
+    "donnees_paul": donnees("moi_paul", TILLEULS), "donnees_lin": donnees("moi_lin", TILLEULS, consultations=LUE_PAR_PAUL),
+    "donnees_bruno": donnees("moi_bruno", TILLEULS, "+32 2 000 00 01", consultations=LUE_PAR_PAUL), "donnees_karim": donnees("moi_karim", "Rue des Comptes 5, 1000 Bruxelles"),
+    "donnees_anne": donnees("moi_anne", FICHE_ANNE["adresse"]), "donnees_claire": donnees("moi_claire", "Avenue du Parc 2, 1000 Bruxelles"),
+    "donnees_marc": donnees("moi_marc_aucun", TILLEULS), "donnees_ida": donnees("moi_ida", "Rue Neuve 3, 1000 Bruxelles"),
+    "donnees_eve": donnees("moi_eve", TILLEULS, consultations=LUE_PAR_PAUL), "donnees_omar": donnees("moi_omar", TILLEULS, consultations=LUE_PAR_PAUL),
+})
