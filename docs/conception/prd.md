@@ -82,15 +82,16 @@ Décidé par délégation du PO. L'écran de la reprise les dit au syndic.
   le rendrait aux lots. L'écran conseille de faire la reprise une fois ces travaux facturés. (À
   confirmer par un comptable)
 
-### Une vente confirmée ne se corrige pas
+### Après la confirmation d'une vente, ses dates ne se corrigent pas
 
 Décidé par délégation du PO, à confirmer par un juriste et par un comptable. L'écran le dit à Bruno au
 constat et à Sofia avant sa confirmation.
 
 - La date de l'acte, le compromis, la jouissance et la procuration restent tels que confirmés. Une
-  erreur se règle entre les parties, et les comptes de l'ACP ne changent pas.
-- Un nouveau transfert remet le bon acheteur ou les bons droits, sans effet sur le passé (FR-043). Il ne
-  corrige pas une date : il part des titulaires inscrits et vaut au jour de son propre acte.
+  erreur sur l'un d'eux se règle entre les parties, et les comptes de l'ACP ne changent pas.
+- Un mauvais acheteur ou de mauvais droits se corrigent par un nouveau transfert (FR-043). Il part des
+  titulaires inscrits et prend effet au jour de l'acte rectificatif : ce jour-là, les comptes changent
+  comme pour tout transfert. Ce qui a été voté ou appelé avant ne se refait pas.
 
 ## 4. Mots
 
@@ -1228,12 +1229,14 @@ lots.
     Sofia confirme le constat qu'elle a lu. S'il a été remplacé, c'est refusé et rien ne change. Nadia et
     Ida sont prévenues à la confirmation, pas à chaque constat. (Décidé par délégation du PO)
   - **Après la confirmation**, le constat ne se modifie plus. Une erreur sur la date de l'acte, le
-    compromis, la jouissance ou la procuration se règle hors du produit, entre les parties. (Décidé par
-    délégation du PO, à confirmer par un juriste et par un comptable)
+    compromis, la jouissance ou la procuration se règle hors du produit, entre les parties, et les
+    comptes de l'ACP ne changent pas. (Décidé par délégation du PO, à confirmer par un juriste et par un
+    comptable)
   - **Mauvais acheteur, ou mauvais droits**, vus après la confirmation : Bruno constate un nouveau
     transfert sans compromis, avec l'acte rectificatif comme pièce, et Sofia le confirme. Il part des
-    titulaires inscrits et vaut au jour de l'acte rectificatif, une fois confirmé. Ce qui a été voté, ou
-    appelé avant ce jour, ne se refait pas. (Décidé par délégation du PO, à confirmer par un juriste)
+    titulaires inscrits et, une fois confirmé, prend effet au jour de l'acte rectificatif : le roulement
+    change de main comme pour tout transfert. Ce qui a été voté ou appelé avant ce jour ne se refait pas.
+    (Décidé par délégation du PO, à confirmer par un juriste)
   - La pièce peut être l'avis du notaire, ou l'acte avec le prix masqué. L'écran le conseille à
     Bruno avant le dépôt.
   - Après l'acte : la part du lot A2 dans le roulement permanent de 3 000,00 €, soit 480,00 €, est
@@ -1631,9 +1634,10 @@ met à jour ni ne se supprime en SQL.
 - L'appel d'un lot à plusieurs titulaires, en indivision comme en usufruit, est au nom du mandataire,
   à défaut du premier titulaire inscrit. Il ne dit pas qui doit la somme. Les paiements suivent la
   même règle (FR-013, 033 et 034, C5, C19).
-- Une vente confirmée avec une erreur de date ou de procuration se règle entre les parties. Un mauvais
-  acheteur ou de mauvais droits se corrigent par un nouveau transfert, sans effet sur le passé
-  (FR-043, C8).
+- Une erreur sur la date de l'acte, le compromis, la jouissance ou la procuration d'une vente confirmée
+  se règle entre les parties. Un mauvais acheteur ou de mauvais droits se corrigent par un nouveau
+  transfert, qui prend effet au jour de l'acte rectificatif. Ce qui a été voté ou appelé avant ce jour
+  ne se refait pas (FR-043, C8).
 - Un accord contraire entre vendeur et acheteur ne change pas les comptes de l'ACP (FR-043, C13).
 - Le cinquième anniversaire de la réception provisoire : le premier exercice où la réserve est due
   est celui qui contient ce jour (FR-030, C2).
@@ -1661,7 +1665,8 @@ met à jour ni ne se supprime en SQL.
   manque (C2).
 - Un appel ordinaire envoyé au vendeur le jour de l'acte ou après passe à l'acheteur, et ce que le
   vendeur avait payé devient son avoir (FR-043, C8).
-- Une vente confirmée avec une erreur : les comptes de l'ACP restent tels quels (FR-043, C8).
+- Une vente confirmée avec une erreur sur la date de l'acte, le compromis, la jouissance ou la
+  procuration : les comptes de l'ACP restent tels quels (FR-043, C8).
 - La nature d'une charge, ordinaire ou extraordinaire, lue dans son fondement (FR-032, C13).
 - L'exercice d'un appel, d'une charge ou d'un paiement : après une clôture, le plus ancien encore
   ouvert (FR-034, C19).
