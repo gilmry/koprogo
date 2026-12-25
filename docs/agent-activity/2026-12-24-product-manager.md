@@ -290,3 +290,18 @@
   `bash harness/ci.sh` est **rouge** : le gate partage encore une charge d'un exercice clos. C'est sa seule
   erreur. L'Architecte doit suivre.
 - **Pas fait** : le gate, l'architecture, les ADR, la sécurité, la matrice et les stories suivent.
+
+## Passe 16 : quatre réponses sur la vente, la reprise et la relance
+
+- **Autorisé par** : la mission du coordinateur, qui ouvre par exception C8 et S5 du modèle, et une ligne de
+  l'architecture § 4. Décidé par délégation du PO.
+- **Fait** :
+  - C8, FR-043, contrat et architecture § 4 : une assemblée inscrite après le constat, tenue entre le
+    compromis et l'acte, fait refuser la confirmation. Le refus dit son jour.
+  - C8, FR-016, FR-043 et contrat : sans reprise, l'ACP part de zéro. Une première reprise est refusée après
+    une vente confirmée ou un exercice clos.
+  - C13, FR-043 et contrat : une part de charge porte sa date.
+  - S5 : l'exception de la relance, déjà dans FR-050. FR-050 ne change pas.
+- **Précisé par le PM, à relire** : une part montre aussi la période de la charge, quand elle en a une.
+- **Contrôles** : `bash harness/ci.sh` avant les commits. 191 égalités du contrat recalculées à part.
+- **Pas fait** : les stories, la matrice et la sécurité suivent.
