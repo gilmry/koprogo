@@ -47,14 +47,15 @@ Pour une version 2 : ajouter une entrée à `versions.json`, écrire `evolution-
 ## La version 2, en cours
 
 Elle est dans [`v2/`](v2/), et repart du contrat, pas des écrans de la version 1. Elle n'est pas dans la vitrine : la version 1 en
-ligne ne bouge pas. Le socle, le lot 1 (accès, titres, administratrices) et le lot 2 (acte de base, lots, vente, correction) sont
-faits. Les lots 3 à 5 ne sont pas dessinés.
+ligne ne bouge pas. Le socle et trois lots sont faits : accès, titres et administratrices ; acte de base, lots, vente et
+correction ; assemblée, votes, procès-verbal et décisions. Les lots 4 et 5 ne sont pas dessinés. Les pages « Dossier » et
+« Comptes » ne montrent que ce dont le lot 3 a besoin : les actions en justice, et la dépense urgente après la fin d'un mandat.
 
 | Commande, dans `v2/` | Ce qu'elle fait |
 |---|---|
 | `python3 -B construire.py <site>` | vérifie chaque réponse contre le contrat, puis écrit le site |
-| `node jouer.js <site>` | joue chaque écran, chaque geste et chaque refus à 360 et 1280 px, et écrit `joue.json` (un quart d'heure ; `--sans-refus` pour aller vite, sans trace) |
-| `python3 -B couverture.py [--lot 0 --lot 1 --lot 2]` | compare `joue.json` au contrat, à la matrice, aux parcours et aux stories ; liste chaque trou |
+| `node jouer.js <site>` | reconstruit le site, joue chaque écran, chaque geste et chaque refus à 360 et 1280 px, et écrit `joue.json` (plus d'un quart d'heure ; `--sans-refus` pour aller vite, sans trace) |
+| `python3 -B couverture.py [--lot 0 --lot 1 --lot 2 --lot 3]` | compare `joue.json` au contrat, à la matrice, aux parcours et aux stories ; liste chaque trou |
 | `python3 -B -m unittest test_couverture` | retire une chose à la fois et vérifie que le contrôle rougit |
 | `node captures.js <site> <dossier> 360 <scène>…` | prend l'écran entier, sans la consigne de la maquette |
 
@@ -63,8 +64,10 @@ vieille que les écrans.
 
 Une « Note de maquette : règle à écrire » marque un endroit où la conception ne dit pas encore quoi faire. L'écran ne le devine pas.
 
-Trois limites. Une story est comptée par écran, pas clause par clause. Les réponses sont choisies par la scène : la saisie n'est
-pas vérifiée. Un refus provoqué par le menu de la maquette peut s'afficher chez une personne qui ne le recevrait pas.
+Quatre limites. Une story est comptée par écran, pas clause par clause. Une branche ou une story portée par plusieurs scènes
+reste verte tant qu'il en reste une : retirer « convocation trop tardive » n'a rien fait rougir. Les réponses sont choisies
+par la scène : la saisie n'est pas vérifiée. Un refus provoqué par le menu de la maquette peut s'afficher chez une personne
+qui ne le recevrait pas.
 
 Ces commandes ne sont pas dans `harness/ci.sh`.
 

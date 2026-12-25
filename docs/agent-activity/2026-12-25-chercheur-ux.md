@@ -59,3 +59,39 @@
 
 - Les lots 3 à 5, et les films. Aucun essai avec de vraies personnes, ni vrai téléphone, ni lecteur d'écran.
 - Le simulateur indépendant n'a pas rejoué la version 2. Rien n'est poussé ni publié.
+
+# 2026-12-25 : maquette 2, lot 3
+
+- **Base** : `4892b8df`. **Demande** : l'assemblée, après trois retouches du lot 2.
+
+## Fait
+
+- Retouches : les lots sont triés par numéro ; après un refus définitif pour la personne, le bouton disparaît ; dans une vente, les
+  valeurs sont alignées, les montants à droite.
+- Le lot 3 : proposition, requête, ordre du jour, convocation à quinze jours, accord pour le courriel, procurations, présences,
+  quorum et seconde séance, votes, procès-verbal, décisions, actions en justice, séance sans syndic. 92 écrans de plus, 264 en tout.
+- Les présences et le vote se font au téléphone, une case par personne. Si la connexion coupe, les choix restent à l'écran.
+- « Dossier » et « Comptes » n'ont que la partie utile à ce lot. Le reste est annoncé comme non dessiné.
+- `construire.py` refuse deux scènes du même nom. Le cas s'était produit, et la trace en était faussée.
+
+## Prouvé
+
+- `couverture.py` : socle 13 sur 13, lot 1 221 sur 221, lot 2 163 sur 163, lot 3 144 sur 144. Les lots 4 et 5 ont 295 trous.
+- `jouer.js` : 1436 refus joués, 4960 écrans contrôlés à 360 et 1280 px, 0 défaut.
+- Il rougit : sur une copie, la scène « réparation urgente, après le mandat » retirée et tout rejoué, `couverture.py --lot 3` sort en
+  code 1, 143 sur 144, et nomme « parcours 6/urgence ».
+- Il ne rougit pas toujours : « convocation trop tardive » retirée de la même façon, il reste vert. D'autres scènes portent les mêmes
+  attendus. C'est écrit dans les limites du README.
+- `jouer.js` avait un défaut : il jouait le site déjà construit, mais signait avec l'empreinte des sources. Sur la copie, un site ancien
+  est passé pour vert. Il reconstruit maintenant le site lui-même, s'arrête en code 1 si la construction échoue, et n'écrit rien si une
+  source change pendant le jeu (ce dernier refus n'a pas été provoqué). Le site joué pour ce lot était identique aux sources.
+
+## Trouvé en route
+
+- Vingt-six points pour les autres rôles, remis avec ce travail. Trois bloquent un geste : l'adresse des recommandés quand le conseil
+  convoque, une présence corrigée par erreur, et la pièce exigée pour refuser le courriel. Rien n'est comblé dans la maquette.
+
+## Pas fait
+
+- Les lots 4 et 5, et les films. Aucun essai avec de vraies personnes, ni vrai téléphone, ni lecteur d'écran.
+- Le simulateur indépendant n'a pas rejoué la version 2. Rien n'est poussé ni publié.

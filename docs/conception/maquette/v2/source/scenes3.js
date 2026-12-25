@@ -17,7 +17,8 @@ const PUIS = (une, toutes, plus) => ({ apres: DANS(une, toutes, plus) });
 const [BRUNO, NADIA, PAUL, OMAR, LIN, EVE] = ["31", "2", "32", "33", "35", "47"].map(ID);
 const FEUILLE = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => ["presence:" + k, v]));
 const URNE = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => ["bulletin:" + k, v]));
-const CE_SOIR = { ...FEUILLE({ [BRUNO]: "present", [NADIA]: "present", [PAUL]: "present", [OMAR]: "represente", [LIN]: "absent", [EVE]: "absent" }), ["mandataire:" + OMAR]: "Rita Exemple", president: NADIA };
+const CE_SOIR = { ...FEUILLE({ [BRUNO]: "present", [NADIA]: "present", [PAUL]: "distance", [OMAR]: "represente", [LIN]: "absent", [EVE]: "absent" }), ["mandataire:" + OMAR]: "Rita Exemple", president: NADIA };
+const TROP = { ...FEUILLE({ [BRUNO]: "present", [LIN]: "present", [NADIA]: "represente", [PAUL]: "represente", [OMAR]: "represente", [EVE]: "represente" }), ...Object.fromEntries([NADIA, PAUL, OMAR, EVE].map((x) => ["mandataire:" + x, "Rita Exemple"])), president: LIN };
 const TROIS = { ...FEUILLE({ [BRUNO]: "present", [NADIA]: "present", [LIN]: "present", [PAUL]: "absent", [OMAR]: "absent", [EVE]: "absent" }), president: NADIA };
 const POUR = { [BRUNO]: "pour", [NADIA]: "pour", [PAUL]: "pour", [OMAR]: "pour" }, SANS_CESSE = (r) => Array(9).fill(r);
 
@@ -48,7 +49,7 @@ SCENES.push(
 
   // --- Bruno tient la séance, debout, au téléphone ---
   { id: "ouvrir", lot: "3", stories: ["4.5"], parcours: [2], qui: "bruno", page: "assemblee", vue: "ouvrir", valeurs: { ouvrir_seance: CE_SOIR }, titre: "Bruno ouvre la séance", dit: "Une ligne par personne. Rita porte la procuration d'Omar.", gestes: { ouvrir_seance: PUIS("@as_ouverte") }, joue: ["ouvrir_seance"] },
-  { id: "ouvrir-procurations", lot: "3", stories: ["4.5"], qui: "bruno", page: "assemblee", vue: "ouvrir", valeurs: { ouvrir_seance: CE_SOIR }, titre: "Une procuration de trop", dit: "Au-delà de trois, la limite de 10 % des voix s'applique. La feuille reste remplie.", repond: { ouvrir_seance: SANS_CESSE("422") }, joue: ["ouvrir_seance"] },
+  { id: "ouvrir-procurations", lot: "3", stories: ["4.5"], qui: "bruno", page: "assemblee", vue: "ouvrir", valeurs: { ouvrir_seance: TROP }, titre: "Une procuration de trop", dit: "Au-delà de trois, la limite de 10 % des voix s'applique. La feuille reste remplie.", repond: { ouvrir_seance: SANS_CESSE("422") }, joue: ["ouvrir_seance"] },
   { id: "ouvrir-manque", lot: "3", stories: ["4.5", "4.13"], parcours: [3], qui: "bruno", page: "assemblee", vue: "ouvrir", valeurs: { ouvrir_seance: TROIS }, titre: "Le quorum manque", dit: "Trois personnes sur six. Rien ne se décide ce soir, et l'écran dit la suite.", gestes: { ouvrir_seance: { rend: "@ouverture_manquee", ...PUIS("@as_manque", "@assemblees_manquee") } }, joue: ["ouvrir_seance"] },
   { id: "seance", lot: "3", stories: ["4.5", "4.7"], parcours: [2], qui: "bruno", page: "assemblee", vue: "une", lectures: DANS("@as_ouverte"), titre: "La séance est ouverte", dit: "Le quorum, les points à voter, qui est là." },
   { id: "voter-comptes", lot: "3", stories: ["4.7"], parcours: [2], qui: "bruno", page: "assemblee", vue: "vote-1", lectures: DANS("@as_ouverte"), valeurs: { vote: URNE(POUR) }, titre: "Bruno note le premier vote", dit: "Tous pour d'un geste, puis on corrige qui vote autrement.", gestes: { vote: { rend: "@vote_comptes", ...PUIS("@as_un_vote") } }, joue: ["vote"] },

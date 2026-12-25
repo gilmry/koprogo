@@ -1,5 +1,5 @@
 {
- "empreinte": "c9af72acecd64306e4afcd7400c9b31b7e1ccf95f3cb2d3e876114ea7bfe6c26",
+ "empreinte": "59d7ab3db1110c33c1a4b9f52edf20516484a070d2ba5d8d5c1034007c333757",
  "scenes": [
   {
    "id": "entree",
@@ -54,6 +54,11 @@
     },
     {
      "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": null
     },
@@ -119,6 +124,26 @@
     },
     {
      "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "titre_insuffisant | Le comptable externe lit les décisions, pas les assemblées. | Lisez le registre des décisions."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
@@ -201,6 +226,16 @@
     },
     {
      "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
@@ -459,6 +494,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -503,6 +543,11 @@
     },
     {
      "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": null
     },
@@ -555,6 +600,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -601,6 +651,11 @@
     },
     {
      "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": null
     },
@@ -773,6 +828,11 @@
     },
     {
      "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": null
     },
@@ -1652,6 +1712,36 @@
      "refus": null
     },
     {
+     "route": "PUT /acps/{acp}/accord-courriel",
+     "vu": true,
+     "refus": "titre_insuffisant | Chaque copropriétaire donne son propre accord. | Agissez sous votre titre de copropriétaire."
+    },
+    {
+     "route": "PUT /acps/{acp}/accord-courriel",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "PUT /acps/{acp}/accord-courriel",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "PUT /acps/{acp}/accord-courriel",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "PUT /acps/{acp}/accord-courriel",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "PUT /acps/{acp}/accord-courriel",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
      "route": "GET /acps",
      "vu": false,
      "refus": "titre_insuffisant | Aucun de vos titres n'est en cours. | Demandez au syndic de votre ACP ce qu'il en est."
@@ -1700,6 +1790,11 @@
    ],
    "branches": [],
    "appels": [
+    {
+     "route": "PUT /acps/{acp}/accord-courriel",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
     {
      "route": "GET /moi",
      "vu": false,
@@ -4795,6 +4890,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -4840,6 +4940,11 @@
     },
     {
      "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": null
     },
@@ -4893,6 +4998,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -4900,6 +5010,7 @@
    ],
    "etats": [
     "aucune_echeance",
+    "convoquer_sans_syndic",
     "acp_sans_syndic",
     "ecart_bce",
     "annonce_titre_a_confirmer",
@@ -4942,6 +5053,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -4949,6 +5065,7 @@
    ],
    "etats": [
     "aucune_echeance",
+    "mandat_echu_urgence",
     "titre_echu",
     "annonce_mandat_echu",
     "aucun_depannage"
@@ -5088,6 +5205,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -5135,6 +5257,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -5177,6 +5304,11 @@
     },
     {
      "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": null
     },
@@ -5229,6 +5361,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -5272,6 +5409,11 @@
     },
     {
      "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": null
     },
@@ -5482,6 +5624,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -5526,6 +5673,11 @@
     },
     {
      "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": null
     },
@@ -6785,6 +6937,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -7654,6 +7811,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -7696,6 +7858,11 @@
     },
     {
      "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": null
     },
@@ -10638,6 +10805,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -10684,6 +10856,11 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": false,
      "refus": null
@@ -10693,6 +10870,4997 @@
     "aucune_echeance",
     "annonce_titre_inscrit",
     "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "accord-courriel",
+   "lot": "3",
+   "stories": [
+    "4.4"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [
+    2,
+    8
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "PUT /acps/{acp}/accord-courriel",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "accord-papier",
+   "lot": "3",
+   "stories": [
+    "4.4"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "PUT /acps/{acp}/accord-courriel",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "aucune_echeance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "proposer",
+   "lot": "3",
+   "stories": [
+    "4.2"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [
+    2,
+    11
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/propositions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/propositions",
+     "vu": true,
+     "refus": "titre_insuffisant | Seuls un copropriétaire ou le conseil proposent un point. | Agissez sous votre titre de copropriétaire, si vous en avez un."
+    },
+    {
+     "route": "POST /acps/{acp}/propositions",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/propositions",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/propositions",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/propositions",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/propositions",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "proposer",
+   "lot": "3",
+   "stories": [
+    "4.2"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "connexion",
+   "parcours": [
+    2,
+    11
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/propositions",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "proposer-tard",
+   "lot": "3",
+   "stories": [
+    "4.2"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/propositions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "proposition_reportee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "proposer-conseil",
+   "lot": "3",
+   "stories": [
+    "4.2"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/propositions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "accueil-proposition",
+   "lot": "3",
+   "stories": [
+    "4.2"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "proposition_reportee",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "requete-refus",
+   "lot": "3",
+   "stories": [
+    "4.3"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [
+    11
+   ],
+   "branches": [
+    "11/refus"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/requetes",
+     "vu": true,
+     "refus": "regle_non_respectee | La requête réunit 160 quotités. Il en faut 200. | Ajoutez un signataire."
+    },
+    {
+     "route": "POST /acps/{acp}/requetes",
+     "vu": true,
+     "refus": "titre_insuffisant | Seul un copropriétaire signataire dépose la requête. | Demandez à un signataire de la déposer."
+    },
+    {
+     "route": "POST /acps/{acp}/requetes",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/requetes",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/requetes",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/requetes",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "requete-refus",
+   "lot": "3",
+   "stories": [
+    "4.3"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "connexion",
+   "parcours": [
+    11
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/requetes",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "requete",
+   "lot": "3",
+   "stories": [
+    "4.3"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [
+    11
+   ],
+   "branches": [
+    "11/refus"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/participants/demandes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/requetes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_assemblee",
+    "requete_trente_jours"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "accueil-requete",
+   "lot": "3",
+   "stories": [
+    "4.3"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "echeance",
+    "aucune_assemblee",
+    "requete_trente_jours",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-aucune",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "titre_insuffisant | Le comptable externe lit les décisions, pas les assemblées. | Lisez le registre des décisions."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "aucune_assemblee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-aucune",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-preparer",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "titre_insuffisant | Il y a un syndic en titre : c'est lui qui convoque. | Proposez un point, ou déposez une requête signée."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "regle_non_respectee | La seconde séance est trop proche. | Choisissez une date quinze jours après au moins."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "ordre_du_jour"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-preparer",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-points",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "titre_insuffisant | Un copropriétaire n'ajoute pas un point lui-même quand il y a un syndic. | Proposez ce point : le syndic l'inscrira."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "regle_non_respectee | Sans syndic, le seul objet est d'en nommer un. | Retirez les autres points."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": "titre_insuffisant | Le comptable externe lit les décisions, pas les assemblées. | Lisez le registre des décisions."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "ordre_du_jour"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-points",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-reprendre",
+   "lot": "3",
+   "stories": [
+    "4.1",
+    "4.2"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "ordre_du_jour"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "convoquer-tard",
+   "lot": "3",
+   "stories": [
+    "4.4"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [
+    "2/refus"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": "regle_non_respectee | La convocation partirait quatorze jours avant l'assemblée. Il en faut quinze. | Reportez l'assemblée, ou motivez l'urgence."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": "titre_insuffisant | Il y a un syndic en titre : c'est lui qui convoque. | Demandez au syndic de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "convoquer-tard",
+   "lot": "3",
+   "stories": [
+    "4.4"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "convoquer",
+   "lot": "3",
+   "stories": [
+    "4.4"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [
+    "2/refus"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "convocation_a_poster"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "convoquer-urgence",
+   "lot": "3",
+   "stories": [
+    "4.4"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "convocation_a_poster"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-accueil",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_convocation",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-liste",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-convoquee",
+   "lot": "3",
+   "stories": [
+    "4.1",
+    "4.4"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-convoquee-eve",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "eve",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ouvrir",
+   "lot": "3",
+   "stories": [
+    "4.5"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule la personne qui a convoqué tient cette séance. | Demandez-lui de le noter."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": "regle_non_respectee | Une quatrième procuration dépasse 10 % des voix. | Donnez-la à une autre personne."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ouvrir",
+   "lot": "3",
+   "stories": [
+    "4.5"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ouvrir-procurations",
+   "lot": "3",
+   "stories": [
+    "4.5"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": "regle_non_respectee | Une quatrième procuration dépasse 10 % des voix. | Donnez-la à une autre personne."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ouvrir-manque",
+   "lot": "3",
+   "stories": [
+    "4.5",
+    "4.13"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    3
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "quorum_manque",
+    "seconde_seance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "seance",
+   "lot": "3",
+   "stories": [
+    "4.5",
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule la personne qui a convoqué tient cette séance. | Demandez-lui de le noter."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule la personne qui a convoqué tient cette séance. | Demandez-lui de le noter."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "seance",
+   "lot": "3",
+   "stories": [
+    "4.5",
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "voter-comptes",
+   "lot": "3",
+   "stories": [
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule la personne qui a convoqué tient cette séance. | Demandez-lui de le noter."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "regle_non_respectee | Ce copropriétaire ne vote pas sur sa propre mission. | Retirez son bulletin."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "voter-comptes",
+   "lot": "3",
+   "stories": [
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "voter-information",
+   "lot": "3",
+   "stories": [
+    "4.1",
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "voter-toiture",
+   "lot": "3",
+   "stories": [
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "corriger-vote",
+   "lot": "3",
+   "stories": [
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [
+    "2/vote-corrige"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule la personne qui a convoqué tient cette séance. | Demandez-lui de le noter."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "regle_non_respectee | Ce copropriétaire ne vote pas sur sa propre mission. | Retirez son bulletin."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "vote_corrige"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "corriger-vote",
+   "lot": "3",
+   "stories": [
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "arrivee",
+   "lot": "3",
+   "stories": [
+    "4.6"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [
+    "2/vote-corrige"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "depart",
+   "lot": "3",
+   "stories": [
+    "4.6"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [
+    "2/vote-corrige"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "corriger-presence",
+   "lot": "3",
+   "stories": [
+    "4.6"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vote_tombe",
+    "quorum_manque",
+    "seconde_seance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "voter-ascenseur",
+   "lot": "3",
+   "stories": [
+    "4.8"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "voter-mission-refus",
+   "lot": "3",
+   "stories": [
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "regle_non_respectee | Ce copropriétaire ne vote pas sur sa propre mission. | Retirez son bulletin."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "voter-mission",
+   "lot": "3",
+   "stories": [
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "voter-parc",
+   "lot": "3",
+   "stories": [
+    "4.8"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "voix_plafonnees"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "voter-quotites",
+   "lot": "3",
+   "stories": [
+    "4.8",
+    "4.13"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "unanimite_manquee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "voter-quotites-contre",
+   "lot": "3",
+   "stories": [
+    "4.8",
+    "4.13"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "coupure-arrive",
+   "lot": "3",
+   "stories": [
+    "4.12",
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "connexion_coupee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "coupure-perdu",
+   "lot": "3",
+   "stories": [
+    "4.12",
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "connexion_coupee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "voter-syndic",
+   "lot": "3",
+   "stories": [
+    "4.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "seance-lue",
+   "lot": "3",
+   "stories": [
+    "4.7"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "seconde-tot",
+   "lot": "3",
+   "stories": [
+    "4.13"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    3
+   ],
+   "branches": [
+    "3/seconde-seance"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "regle_non_respectee | La seconde séance est trop proche. | Choisissez une date quinze jours après au moins."
+    }
+   ],
+   "etats": [
+    "seconde_seance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "seconde-preparer",
+   "lot": "3",
+   "stories": [
+    "4.13"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    3
+   ],
+   "branches": [
+    "3/seconde-seance"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "seconde_seance",
+    "ordre_du_jour"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "seconde-convoquer",
+   "lot": "3",
+   "stories": [
+    "4.13",
+    "4.4"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    3
+   ],
+   "branches": [
+    "3/seconde-seance"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "convocation_a_poster"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "seconde-ouvrir",
+   "lot": "3",
+   "stories": [
+    "4.13",
+    "4.5"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    3
+   ],
+   "branches": [
+    "3/seconde-seance"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "seconde-unanimite",
+   "lot": "3",
+   "stories": [
+    "4.13"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "seconde_seance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "pv-rediger",
+   "lot": "3",
+   "stories": [
+    "4.9"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "pv_a_signer"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "pv-signer",
+   "lot": "3",
+   "stories": [
+    "4.9"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
+     "vu": true,
+     "refus": "regle_non_respectee | Le PV signé manque. | Déposez le document signé."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule la personne qui a convoqué dépose le PV de cette séance. | Remettez-lui le PV signé."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "pv_a_signer"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "pv-signer",
+   "lot": "3",
+   "stories": [
+    "4.9"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "pv-retard",
+   "lot": "3",
+   "stories": [
+    "4.9"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "pv_a_signer",
+    "pv_en_retard"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "pv-attendu",
+   "lot": "3",
+   "stories": [
+    "4.9"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "pv-lu",
+   "lot": "3",
+   "stories": [
+    "4.9"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "pv-accueil",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_proces_verbal",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "pv-titre",
+   "lot": "3",
+   "stories": [
+    "4.9"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_a_confirmer",
+    "titre_en_cours",
+    "preuves_presentes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-paul",
+   "lot": "3",
+   "stories": [
+    "4.9"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-lin",
+   "lot": "3",
+   "stories": [
+    "4.9"
+   ],
+   "qui": "lin",
+   "role": "commissaire",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-anne",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "anne",
+   "role": "delegue",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-depannage",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "sofia",
+   "role": "depannage",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "ag-claire",
+   "lot": "3",
+   "stories": [
+    "4.1"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [
+    7
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "decisions",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "registre",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les décisions. | Demandez au syndic d'élargir la délégation."
+    },
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "decisions",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "connexion",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "registre-aucune",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "registre",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_decision"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "registre-juger",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "registre",
+   "parcours": [
+    10
+   ],
+   "branches": [
+    "2/annulation"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "titre_insuffisant | Seuls le syndic et l'administratrice inscrivent un jugement. | Remettez-leur le jugement."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "decision_annulee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "registre-juger",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    10
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "registre-annulee",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "registre",
+   "parcours": [
+    10
+   ],
+   "branches": [
+    "2/annulation"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "decision_annulee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "registre-reformee",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "lin",
+   "role": "commissaire",
+   "page": "registre",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "decision_annulee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "registre-karim",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "karim",
+   "role": "comptable",
+   "page": "registre",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "registre-anne",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "anne",
+   "role": "delegue",
+   "page": "registre",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "registre-depannage",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "sofia",
+   "role": "depannage",
+   "page": "registre",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annulee-accueil",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [
+    "2/annulation"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_decision_annulee",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "jugement-sofia",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "titre_insuffisant | Seuls le syndic et l'administratrice inscrivent un jugement. | Remettez-leur le jugement."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "jugement-sofia",
+   "lot": "3",
+   "stories": [
+    "4.10"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "litige-inscrire",
+   "lot": "3",
+   "stories": [
+    "4.11"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "dossier",
+   "parcours": [
+    9
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/litiges",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "titre_insuffisant | Seul le syndic inscrit une action en justice. | Demandez au syndic de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "titre_insuffisant | Le comptable externe ne lit que les pièces des comptes. | Demandez au syndic ce qu'il vous faut."
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "litige-inscrire",
+   "lot": "3",
+   "stories": [
+    "4.11"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    9
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "litige-lu",
+   "lot": "3",
+   "stories": [
+    "4.11"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "dossier",
+   "parcours": [
+    9
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "litige-partie",
+   "lot": "3",
+   "stories": [
+    "4.11"
+   ],
+   "qui": "eve",
+   "role": "copro",
+   "page": "dossier",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "litige-juger",
+   "lot": "3",
+   "stories": [
+    "4.11"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "dossier",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "titre_insuffisant | Seuls le syndic et l'administratrice inscrivent un jugement. | Remettez-leur le jugement."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "litige_termine"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "litige-juger",
+   "lot": "3",
+   "stories": [
+    "4.11"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "litige-accueil",
+   "lot": "3",
+   "stories": [
+    "4.11"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_litige",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "conseil-consulte",
+   "lot": "3",
+   "stories": [
+    "4.11"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "echeance",
+    "annonce_consultation_du_conseil",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "nadia-prepare",
+   "lot": "3",
+   "stories": [
+    "4.3"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [
+    11
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "ordre_du_jour"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "nadia-point",
+   "lot": "3",
+   "stories": [
+    "4.3"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [
+    11
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "titre_insuffisant | Un copropriétaire n'ajoute pas un point lui-même quand il y a un syndic. | Proposez ce point : le syndic l'inscrira."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "regle_non_respectee | Sans syndic, le seul objet est d'en nommer un. | Retirez les autres points."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "ordre_du_jour"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "nadia-point",
+   "lot": "3",
+   "stories": [
+    "4.3"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "connexion",
+   "parcours": [
+    11
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "nadia-convoque",
+   "lot": "3",
+   "stories": [
+    "4.3",
+    "4.4"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [
+    11
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/participants/demandes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "convocation_a_poster"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "nadia-ouvre",
+   "lot": "3",
+   "stories": [
+    "4.3",
+    "4.5"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [
+    11
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "nadia-vote",
+   "lot": "3",
+   "stories": [
+    "4.3",
+    "4.7"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [
+    11
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "nadia-pv",
+   "lot": "3",
+   "stories": [
+    "4.3",
+    "4.9"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "assemblee",
+   "parcours": [
+    11
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "pv_a_signer"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "sans-syndic-accueil",
+   "lot": "3",
+   "stories": [
+    "6.2"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "convoquer_sans_syndic",
+    "acp_sans_syndic",
+    "ecart_bce",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "paul-prepare",
+   "lot": "3",
+   "stories": [
+    "6.2"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "assemblee",
+   "parcours": [
+    6
+   ],
+   "branches": [
+    "6/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "ordre_du_jour"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "paul-point",
+   "lot": "3",
+   "stories": [
+    "6.2"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "assemblee",
+   "parcours": [
+    6
+   ],
+   "branches": [
+    "6/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "regle_non_respectee | Sans syndic, le seul objet est d'en nommer un. | Retirez les autres points."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "ordre_du_jour"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "paul-convoque",
+   "lot": "3",
+   "stories": [
+    "6.2",
+    "4.4"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "assemblee",
+   "parcours": [
+    6
+   ],
+   "branches": [
+    "6/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "convocation_a_poster"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "paul-ouvre",
+   "lot": "3",
+   "stories": [
+    "6.2",
+    "4.5"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "assemblee",
+   "parcours": [
+    6
+   ],
+   "branches": [
+    "6/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "paul-arrivee",
+   "lot": "3",
+   "stories": [
+    "6.2",
+    "4.6"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "assemblee",
+   "parcours": [
+    6
+   ],
+   "branches": [
+    "6/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "paul-vote",
+   "lot": "3",
+   "stories": [
+    "6.2",
+    "4.7"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "assemblee",
+   "parcours": [
+    6
+   ],
+   "branches": [
+    "6/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "paul-pv",
+   "lot": "3",
+   "stories": [
+    "6.2",
+    "4.9"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "assemblee",
+   "parcours": [
+    6
+   ],
+   "branches": [
+    "6/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "pv_a_signer"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "sofia-confirme-claire",
+   "lot": "3",
+   "stories": [
+    "6.2",
+    "4.9"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "titres",
+   "parcours": [
+    6
+   ],
+   "branches": [
+    "6/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_a_confirmer",
+    "fiche_proposee",
+    "titre_en_cours",
+    "titre_clos",
+    "preuves_manquantes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "echu-accueil",
+   "lot": "3",
+   "stories": [
+    "6.1"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "mandat_echu_urgence",
+    "titre_echu",
+    "annonce_mandat_echu",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "echu-urgence",
+   "lot": "3",
+   "stories": [
+    "6.1"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "comptes",
+   "parcours": [
+    6
+   ],
+   "branches": [
+    "6/urgence"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/charges",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre titre ne permet pas d'encoder une charge. | Demandez au syndic de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "regle_non_respectee | La pièce manque. | Joignez la facture."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "champ_invalide | Une note de crédit cite la charge qu'elle corrige. | Choisissez cette charge."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "regle_non_respectee | Les notes de crédit de cette charge dépasseraient son montant, 100,01 €. | Vérifiez le montant et la charge citée."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "regle_non_respectee | Ce contrat a été remplacé : il ne fonde plus aucune charge. | Citez le contrat qui le remplace."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/charges",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
+    },
+    {
+     "route": "GET /acps/{acp}/charges",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/charges",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/charges",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "mandat_echu_urgence"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "echu-urgence",
+   "lot": "3",
+   "stories": [
+    "6.1"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    6
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/charges",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}/charges",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "echu-comptes-nadia",
+   "lot": "3",
+   "stories": [
+    "6.1"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "comptes",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/charges",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "mandat_echu_urgence"
    ],
    "hors_droit": [],
    "defauts": []

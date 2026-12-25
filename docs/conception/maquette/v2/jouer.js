@@ -1,9 +1,11 @@
 // Joue chaque scène de la maquette v2 dans un navigateur, à 360 et 1280 px, puis chaque refus du contrat sur chaque geste et chaque lecture.
-// NODE_PATH=<dossier de playwright> CHROME=<navigateur> node jouer.js <site construit> [--scene id] [--sans-refus] [--images dossier id…]
+// NODE_PATH=<dossier de playwright> CHROME=<navigateur> node jouer.js <dossier du site> [--scene id] [--sans-refus] [--images dossier id…]
 // Écrit joue.json : ce qui s'est vraiment vu à l'écran. couverture.py en tire la mesure.
 const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process"), { servir, lancer } = require("../joueur.js");
 const [site, ...reste] = process.argv.slice(2), option = (n) => { const i = reste.indexOf(n); return i < 0 ? null : reste[i + 1]; };
 const seule = option("--scene"), images = option("--images"), sansRefus = reste.includes("--sans-refus");
+const python = (...a) => execFileSync("python3", ["-B", ...a], { cwd: __dirname, encoding: "utf-8", stdio: ["ignore", "pipe", "inherit"] }).trim();
+const sources = () => python("-c", "import couverture; print(couverture.empreinte())");
 const INTERDITS = /[Oo]rganisation|\b[Cc]lient|\b[Tt]enant|[Aa]bonnement|[Ss]uperadmin|undefined|\[object|NaN|—|null/;
 
 // Dans la page : ce qui se voit, et ce qui cloche.
@@ -49,6 +51,9 @@ const REGARD = () => {
 const lisse = (t) => t.replace(/\s+/g, " ");
 
 (async () => {
+  // Le site joué est toujours celui des sources : un site ancien porterait leur empreinte sans les montrer.
+  const empreinte = sources();
+  try { python("construire.py", path.resolve(site)); } catch { console.log("refusé : la construction échoue, rien n'est joué"); process.exit(1); }
   const s = await servir(path.resolve(site)), nav = await lancer(), trace = new Map(), essais = new Set();
   let regards = 0, refusJoues = 0;
   for (const largeur of [360, 1280]) {
@@ -141,7 +146,7 @@ const lisse = (t) => t.replace(/\s+/g, " ");
   console.log(`${new Set(lignes.map((l) => l.id)).size} scènes, ${refusJoues} refus joués, ${regards} écrans contrôlés, ${defauts.length} défauts`);
   for (const d of defauts.slice(0, 60)) console.log(" - " + d);
   if (!seule && !sansRefus) {
-    const empreinte = execFileSync("python3", ["-B", "-c", "import couverture; print(couverture.empreinte())"], { cwd: __dirname, encoding: "utf-8" }).trim();
+    if (sources() !== empreinte) { console.log("refusé : une source a changé pendant le jeu, joue.json n'est pas écrit"); process.exit(1); }
     fs.writeFileSync(path.join(__dirname, "joue.json"), JSON.stringify({ empreinte, scenes: lignes }, null, 1) + "\n");
   }
   process.exit(defauts.length ? 1 : 0);

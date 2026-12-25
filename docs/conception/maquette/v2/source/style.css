@@ -96,7 +96,7 @@ form.saisie > *, .deux > *, .champ > * { min-width: 0; }
 form.saisie { background: #fff; border-radius: 12px; padding: 16px 14px 18px; display: grid; gap: 16px; border: 1px solid var(--trait); }
 .champ { display: grid; gap: 5px; } .champ > label, .champ > legend { font-weight: 600; } .champ .aide { font-size: .9375rem; color: var(--encre2); }
 .champ input:not([type=checkbox]), .champ select, .champ textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid #71837a; border-radius: 8px; background: #fff; }
-.champ textarea { min-height: 84px; resize: vertical; }
+.champ select { padding-left: 8px; padding-right: 2px; } .champ textarea { min-height: 108px; resize: vertical; }
 .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .fichier { display: flex; gap: 12px; align-items: center; border: 1.5px dashed #71837a; border-radius: 8px; padding: 12px; min-height: 52px; font-weight: 600; cursor: pointer; }
 .fichier input { width: 22px; height: 22px; accent-color: var(--marque); flex: none; margin: 0; } .fichier:has(input:checked) { border-style: solid; background: var(--vert-fond); }
@@ -194,7 +194,7 @@ button[disabled] { opacity: 1; background: #dfe6e2 !important; color: var(--encr
 details.gerer > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 40px; color: var(--marque); text-decoration: underline; text-underline-offset: 3px; } details.gerer > summary::-webkit-details-marker { display: none; }
 details.gerer > div { display: grid; gap: 12px; padding: 8px 0 4px; }
 .lot-saisi { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 5rem; gap: 6px; padding: 10px 0; border-top: 1px solid var(--trait); } .lot-saisi .champ { gap: 2px; } .lot-saisi .champ > label { font-size: .875rem; font-weight: 550; }
-.lot-saisi .champ input, .lot-saisi .champ select { padding: 8px 6px !important; } .lot-saisi .vient { grid-column: 1 / -1; grid-template-columns: 5.5rem 1fr; align-items: center; }
+.lot-saisi .champ input, .lot-saisi .champ select { padding: 8px 6px !important; } .lot-saisi .champ select { padding: 8px 0 8px 4px !important; } .lot-saisi .vient { grid-column: 1 / -1; grid-template-columns: 5.5rem 1fr; align-items: center; }
 .element { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .carte table { margin: 0; } .carte .liste > li:last-child { border-bottom: 0; padding-bottom: 0; }
 .liste > li > .marque { justify-self: start; }
