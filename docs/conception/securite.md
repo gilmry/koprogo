@@ -13,6 +13,8 @@
   Aucune exigence n'est affaiblie.
 - **Complété le 2026-12-25 par le Scrum Master**, au § 5 seulement : gestes de la commande refaits avant la réouverture, et
   citations relevées dans les 90 stories, et ce que dit le refus d'une confirmation.
+- **Repris le 2026-12-25 par l'architecte sécurité (quatrième passe)** : constat, confirmation, délai d'un nouveau titre de syndic,
+  titulaires et acte de base, nom corrigé sur pièce, flux de la commande. Le § 5 écrit par l'Architecte est relu. Aucun numéro neuf.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -98,11 +100,12 @@ Des exigences, pas une configuration. L'infrastructure est chez Sluis
 | serveur | base des données | compte **application** | utiliser le compte propriétaire |
 | serveur | base des clés | compte **application** de cette base | un même compte pour les deux bases |
 | serveur | coffre | signer, ouvrir et envelopper une clé | créer, exporter ou supprimer une clé maîtresse |
-| serveur | stockage | déposer et lire des fichiers déjà chiffrés | rendre un fichier public, donner une adresse directe |
+| serveur | stockage | déposer et lire des fichiers déjà chiffrés ; effacer un fichier dont le dépôt est refusé | rendre un fichier public, donner une adresse directe |
 | serveur | relais de courriel | annonces, convocations, liens d'activation, de mot de passe oublié et de confirmation d'adresse | recevoir du courriel |
 | `migrate` | base des données, base des clés | compte **propriétaire**, le temps de la migration | rester lancé, être joignable |
 | suppression quotidienne des traces de plus de cinq ans | base des données | compte **propriétaire**, le temps de l'étape | supprimer une ligne plus jeune, être appelée par une route |
-| commande d'administration | base des données, base des clés, coffre | administratrices, second facteur perdu, accès fermé, rejeu du journal | être appelée par une route |
+| commande d'administration | base des données, base des clés, coffre | compte **application** : administratrices, second facteur perdu, accès fermé, pièce retirée, nom corrigé, rejeu du journal | être appelée par une route ; utiliser le compte propriétaire |
+| commande d'administration | stockage | effacer le fichier d'une pièce retirée | lire un fichier |
 | sauvegarde | bases, stockage | lire | passer par le serveur ; garder données et clés au même endroit |
 | supervision | santé, mesures, journaux | lire | recevoir un nom, un montant, un courriel |
 
@@ -137,12 +140,12 @@ Un test `@security` compte seulement si, la protection retirée, il **échoue**.
 | **SEC-006** | connexion, activation, délégation, liste des titres, changement de courriel : rien ne dit qu'une personne avait un compte. Seule exception : le refus d'un courriel déjà pris, à l'administratrice, après la vérification de son titre | répondre « déjà utilisé » ; vérifier le courriel avant le titre ; envoyer le courriel avant de répondre |
 | **SEC-007** | le compte de l'application ne peut ni modifier, ni supprimer un acte, une ligne de `gestes_du_serveur` ou de `gestes_sur_les_fiches`, ni lever le déclencheur | modifier une ligne avec le compte propriétaire : la vérification doit le dire |
 | **SEC-008** | la fin de la chaîne est comparée à une copie gardée hors de la base, et aux documents remis | supprimer la dernière entrée |
-| **SEC-009** | coffre lent ou absent : rien n'est écrit. Un constat de vente remplacé et confirmé en même temps : un seul geste passe, l'autre est refusé. Une clôture et un constat, ou une clôture et une confirmation, envoyés ensemble : l'un après l'autre, sous le verrou de l'ACP | valider l'acte avant la signature ; lire le dernier constat avant de prendre le verrou, ou confirmer sans comparer l'identifiant ; verrouiller la vente au lieu de l'ACP |
+| **SEC-009** | coffre lent ou absent : rien n'est écrit. Un constat de vente remplacé et confirmé en même temps : un seul geste passe, l'autre est refusé. Deux gestes de la table de l'[architecture, § 4](architecture.md#des-gestes-dune-même-acp-lun-après-lautre), envoyés ensemble : l'un après l'autre, sous le verrou de l'ACP. Chaque ligne a son test PostgreSQL, à deux connexions | valider l'acte avant la signature ; lire le dernier constat avant de prendre le verrou, ou confirmer sans comparer l'identifiant ; verrouiller la vente au lieu de l'ACP |
 | **SEC-010** | champ inconnu refusé, jamais ignoré | envoyer une majorité dans le vote |
 | **SEC-011** | un IBAN **jamais payé par cette ACP** est signalé (`iban_nouveau`), même pour un fournisseur dit nouveau ; un compte changé l'est aussi (`iban_change`), et le numéro d'entreprise compare mieux que le nom ; un paiement vers un autre compte que celui de la charge, ou de la dette de reprise, est refusé | reprendre un fournisseur connu avec une lettre de plus et un autre IBAN ; payer une dette de reprise sur un autre compte |
 | **SEC-012** | types admis : PDF, JPEG, PNG, lus dans le contenu ; nom de fichier neutralisé ; nature de pièce permise par le titre | une page HTML nommée `.pdf` ; un nom avec `../` |
 | **SEC-013** | trente jours au plus ; contenu figé à la création ; retrait possible par le syndic suivant ; jeton absent de tout journal et de l'en-tête `Referer` | lien sans fin ; jeton retrouvé dans un journal |
-| **SEC-014** | aucun titre pour soi par l'inscription, par la détention d'un lot ni par une vente ; un seul dépannage ouvert par ACP ; pièce de litige fermée à la partie adverse, même en dépannage ; recherche de personnes tracée | s'inscrire titulaire d'un lot ; ouvrir deux dépannages. Première administratrice : voir plus bas |
+| **SEC-014** | aucun titre pour soi par l'inscription, par la détention d'un lot ni par une vente ; qui a inscrit un constat ne le confirme pas ; seules les personnes du constat se confirment ; quinze jours avant le premier constat d'un nouveau titre de syndic ; un seul dépannage ouvert par ACP ; pièce de litige fermée à la partie adverse, même en dépannage ; recherche de personnes tracée | s'inscrire titulaire d'un lot ; ouvrir deux dépannages. Constat, délai et première administratrice : voir plus bas |
 | **SEC-015** | noms, courriels, IBAN, jetons, paramètres d'adresse, messages d'erreur de la base | faire échouer une contrainte sur un courriel et chercher ce courriel |
 | **SEC-016** | cookie strict **et** origine vérifiée ; lire ne modifie jamais ; un seul moyen de s'identifier | envoyer un geste depuis une autre origine |
 | **SEC-017** | chaque texte, liste et nombre **envoyé** a une borne dans le contrat, et chaque page aussi ; ce que le serveur compose n'en a pas dans le contrat, mais sa taille est mesurée par `mesure` ; débit limité par personne et par ACP ; quota de pièces. Chiffres : voir plus bas | un texte de 10 Mo ; une page de 100 000 lignes ; tous les exercices dans une seule réponse |
@@ -280,7 +283,63 @@ La règle a deux bords, donc deux défauts opposés. Un test qui n'en voit qu'un
 | Marc cède sa part. Dès la confirmation, sa session ouverte ne lit plus les appels suivants de C2 | garder la liste des titulaires en mémoire |
 
 **Inscrire les titulaires d'un lot** (C8) : l'administratrice n'inscrit seule que les premiers titulaires d'un lot. Ensuite, tout
-changement passe par un constat du syndic, qu'elle confirme.
+changement passe par un constat du syndic, qu'une administratrice confirme.
+
+### Constater et confirmer (SEC-001, SEC-009, SEC-014, SEC-020)
+
+Règles : C8, FR-004, FR-013, FR-043. Elles valent pour une vente, un autre transfert et une correction. Après chaque refus, rien
+n'a changé et rien n'est annoncé.
+
+**Qui a constaté ne confirme pas.** Refus : 403 `titre_insuffisant`.
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Sofia a inscrit le dernier constat du dossier : elle ne le confirme pas. Une autre administratrice le confirme | oublier la règle |
+| Elle a inscrit une version remplacée, ou un « sans suite » du même dossier : même refus | lire le dernier constat seul |
+| Son titre de syndic est clos depuis : même refus | comparer les titres, et non les personnes |
+| Elle a agi comme représentante d'une société : même refus | comparer à la société |
+
+**Les personnes du constat, et elles seules.** Refus : 422 `regle_non_respectee`.
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Une personne en plus, en moins, ou autre : refusé | comparer leur nombre ; vérifier la première seule |
+| Un autre droit, ou une autre part : refusé | comparer les personnes seules |
+| Personne citée par sa fiche : une autre fiche au même nom est refusée | comparer le nom quand le constat donne la fiche |
+| Personne citée par son nom : la fiche rattachée porte ce nom. Une majuscule, un accent, un espace ou un trait d'union de différence ne compte pas ; une lettre compte | accepter toute fiche ; comparer à la lettre près |
+| Le refus est le même dans tous ces cas, et ne nomme personne | dire quelle personne diffère |
+| Bruno voit la fiche retenue après la confirmation, jamais avant ni dans un refus | la rendre dans le dossier en attente |
+
+**Quinze jours pour un nouveau titre de syndic.** Refus : 403 `titre_insuffisant`, avec le premier jour permis.
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Annonce le 1er avril : constat refusé le 15, accepté le 16 | compter quatorze ou seize jours ; compter depuis le début du mandat |
+| Un changement d'heure tombe dans le délai : le jour permis ne bouge pas | compter des heures |
+| L'envoi des courriels n'a pas encore été essayé : le délai n'est pas parti. Un courriel en échec ou une lettre à poster ne le retardent pas | compter depuis l'inscription ; attendre que tout soit reçu |
+| L'ACP n'a aucun titulaire : il part le jour où elle en a un | compter depuis l'annonce seule |
+| Même personne, sans interruption, provisoire élu compris : pas de nouveau délai, et un délai en cours continue. Un jour d'interruption : nouveau délai | repartir à chaque titre ; oublier l'interruption |
+| Un titre clos pour erreur, puis inscrit de nouveau : nouveau délai | y voir un renouvellement |
+| Nouveau représentant d'une société : son propre délai. Celui déjà en place constate | compter pour la société |
+| Administrateur provisoire à la place du syndic : même délai | regarder la seule nature « syndic » |
+| Pendant le délai : « sans suite », confirmation d'un constat antérieur, reprise, appel et clôture passent | bloquer tous les gestes du syndic |
+| Le jour envoyé par l'écran ne compte pas : le serveur lit son horloge | croire le jour reçu |
+
+### Titulaires et acte de base corrigé (SEC-009, SEC-014, SEC-027)
+
+Règles : B2, C8, FR-012, FR-013. Elles jouent dès le premier titre de syndic inscrit, provisoire compris, même clos depuis. Un
+titre à confirmer ne compte pas.
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| L'acte est corrigé après ce titre : chaque lot garde ses titulaires, même renuméroté, avec ses montants | créer un lot neuf pour un numéro neuf |
+| Un lot retiré sans dire quels lots le remplacent : refusé | accepter, et perdre ses titulaires |
+| Un lot déjà inscrit en remplace un autre : accepté avec les mêmes titulaires et les mêmes droits, sinon refusé | comparer les personnes sans leurs droits |
+| Un lot né de la correction, sans lot d'origine : Sofia n'inscrit pas ses titulaires sans constat | regarder seulement s'il a des titulaires |
+| Titre clos depuis : mêmes refus. Titre à confirmer : règle d'avant | lire le titre en cours seul ; compter un titre à confirmer |
+| Brouillon écrit avant le titre, validé après : la règle d'après s'applique | vérifier à l'envoi seulement |
+| Avant ce titre, ou pour des titulaires oubliés après lui : Sofia inscrit, et tous sont prévenus, avec le lot et le jour, sans nom | oublier l'annonce ; y nommer la personne |
+| L'annonce de l'acte corrigé échoue : l'acte n'est pas validé | écrire l'annonce après la transaction |
 
 ### Corriger les premiers titulaires d'un lot (SEC-001, SEC-003, SEC-009, SEC-014, SEC-018, SEC-027)
 
@@ -425,7 +484,8 @@ produit. Où la pièce se retrouve ensuite est dans l'[architecture](architectur
 | Sans motif, pièce inconnue ou déjà retirée : refusé, ni trace, ni annonce | annoncer avant de relire l'état |
 | Aucune route ne retire une pièce | ajouter une route |
 
-**Corriger un nom** (SEC-007, SEC-009, SEC-015, SEC-027). L'identité est vérifiée d'abord, comme pour un second facteur.
+**Corriger un nom** (SEC-007, SEC-009, SEC-015, SEC-027). L'orthographe seulement, sur pièce et avec un motif. L'identité est vérifiée
+d'abord, comme pour un second facteur.
 
 - **Destinataires de `nom_corrige`** : la personne, dans tous les cas, et tous les copropriétaires de chaque ACP où elle a un titre.
   L'ancien nom n'est jamais redonné.
@@ -443,6 +503,8 @@ produit. Où la pièce se retrouve ensuite est dans l'[architecture](architectur
 | Omar a un titre dans deux ACP : chacune a son annonce. Il n'en a aucun : lui seul est prévenu | oublier la seconde ACP |
 | Ni l'ancien nom, ni le nouveau ne sont dans la trace ou le journal. Le motif est dans la trace seule. L'annonce ne redonne pas l'ancien nom | écrire « de … à … » dans l'annonce ; recopier le nom dans la trace |
 | Sans motif, nom vide ou personne inconnue : refusé, rien n'est annoncé | accepter un nom fait d'espaces |
+| Sans pièce, pièce inconnue ou pièce effacée : refusé, rien n'est annoncé | rendre la pièce facultative ; ne pas regarder si elle est effacée |
+| La trace cite la pièce par son identifiant, sans son nom de fichier | recopier le nom du fichier |
 | Aucune route ne corrige un nom, pas même pour Sofia ou pour la personne | l'ajouter à `PUT /moi/coordonnees` |
 
 ### Après une restauration (SEC-005, SEC-007, SEC-015, SEC-024)
@@ -548,6 +610,10 @@ n'existe.
 | SEC-011, IBAN jamais payé | `iban_nouveau`, à côté de `iban_change` | fait : contrat |
 | SEC-013, lien | trente jours au plus ; jeton après `#` dans la page | fin bornée, adresse `/lien#jeton`, réponse jamais gardée en cache : fait, contrat. `GET /liens/{jeton}` porte encore le jeton : le serveur et l'entrée doivent le masquer dans leurs journaux. L'entrée dépend de Sluis (ADR 0071). Rien n'est prouvé |
 | SEC-014, trois chemins | une autre administratrice inscrit celle qui détient un lot (S3) | fait : contrat, matrice |
+| SEC-014, constat et confirmation | la confirmation reçoit la personne connectée ; ni l'auteur d'un constat, ni une personne hors du constat | fait : modèle C8, PRD, contrat, architecture § 4 |
+| SEC-014, nouveau titre de syndic | quinze jours avant un constat, comptés par le serveur | fait : modèle C8, PRD, contrat, architecture § 4 |
+| SEC-014, acte de base corrigé | un lot garde ses titulaires après le premier titre de syndic ; annonce `titulaires_inscrits` | fait : modèle B2, PRD, contrat, architecture § 4 |
+| SEC-007, pièce retirée et nom corrigé | commande du serveur, aucune route ; flux de la commande vers le stockage | fait : PRD, contrat (natures d'annonce), architecture § 9 bis, ADR 0069. La table du § 4 est à jour |
 | SEC-016, un seul moyen | `porteur` retiré | fait : contrat |
 | SEC-017, bornes | tout ce qui s'envoie est borné, et les pages | fait : contrat. Trois chiffres fixés au [§ 5](#5-ce-que-chaque-test-doit-voir). Le refus 429 des routes et le refus de quota au dépôt y sont aussi |
 | SEC-018, gestes sensibles | `second_facteur_requis`, `code_recent_requis` ; comptable externe compris ; changer son courriel et rembourser un avoir aussi | fait : contrat, sur les neuf routes du [§ 5](#5-ce-que-chaque-test-doit-voir), et gate ; ADR 0069 |
