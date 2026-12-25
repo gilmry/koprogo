@@ -128,3 +128,26 @@ Départ : `f0406ed2`. Mission confiée par la session de coordination. Choix pri
 - La table de la menace à la story n'est pas recomptée : les stories ne sont pas encore reprises.
 - Le nombre de lectures à relire par le PO ne change pas : seize.
 - `legacy` n'a pas été ouverte.
+
+## Sixième passe, le 2026-12-25 : la pièce d'un acte de base
+
+Départ : `4a5ae627`. Mission confiée par la session de coordination. Décidé par délégation du PO, à relire par le PO.
+
+### Fait
+
+- Une règle : un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin (B2). Une lecture : qui est appelé à le valider lit
+  cette pièce, le temps de l'attente, avec une trace (S1).
+- Modèle, PRD, contrat, matrice, parcours 12, architecture § 4 et 9 bis, [sécurité](../conception/securite.md) § 5, ADR 0065, 0068 et
+  0071. Dix-sept lectures à relire par le PO, 80 points d'API.
+- Gate `conception` : un refus exigé sur deux routes, une phrase commune, deux contrôles des parcours. Tests écrits d'abord, vus rouges.
+  Seize défauts remis un par un dans une copie : tous vus.
+
+### Prouvé, et pas prouvé
+
+- Aucune parade n'est prouvée : il n'y a pas de code.
+- Le gate ne lit pas la nature d'une pièce dans un parcours.
+
+### Pas fait
+
+- Les stories et leur README, qui reviennent au Scrum Master.
+- `legacy` n'a pas été ouverte.

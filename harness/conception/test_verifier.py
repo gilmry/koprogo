@@ -735,6 +735,78 @@ class Conception(unittest.TestCase):
                 op["description"] = liste
                 self.vu(v.verifier_validation(self.api, self.modele, self.prd), route)
 
+    def test_piece_d_un_brouillon_une_seule_regle(self):
+        # B2, S1 : la même règle dans le modèle, le PRD, l'envoi et la correction. La lecture le dit aussi.
+        regle = "un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin"
+        self.assertEqual(v.verifier_piece_du_brouillon(self.api, self.modele, self.prd), [])
+
+        def sans(texte):
+            motif = regle.replace(" ", r"\s+")
+            self.assertRegex(texte, re.compile(motif, re.I))
+            return re.sub(motif, "un brouillon d'acte de base cite une pièce", texte, flags=re.I)
+
+        self.vu(v.verifier_piece_du_brouillon(self.api, sans(self.modele), self.prd), "modèle, B2")
+        self.vu(v.verifier_piece_du_brouillon(self.api, self.modele, sans(self.prd)), "PRD, FR-012")
+        base = "/acps/{acp}/actes-de-base"
+        for route in (f"POST {base}", f"PUT {base}/{{acte}}"):
+            with self.subTest(route=route):
+                self.setUp()
+                op = next(op for ou, op in v.operations(self.api) if v.court(ou) == route)
+                op["description"] = sans(op["description"])
+                self.vu(v.verifier_piece_du_brouillon(self.api, self.modele, self.prd), route)
+        self.setUp()
+        route = "GET /acps/{acp}/pieces/{piece}"
+        op = next(op for ou, op in v.operations(self.api) if v.court(ou) == route)
+        op["description"] = op["description"].replace("attend encore sa validation", "existe")
+        self.vu(v.verifier_piece_du_brouillon(self.api, self.modele, self.prd), route)
+
+    def test_parcours_piece_d_un_brouillon(self):
+        # B2 : la pièce d'un acte de base est déposée par une administratrice, sans titre.
+        def cite(route):
+            def faire(etapes, _):
+                e = next(x for x in etapes[12] if x.get("appel") == "POST /acps/{acp}/actes-de-base")
+                rang = etapes[12].index(e)
+                if route.startswith("PUT"):
+                    corrige = {"qui": "sofia", "appel": route, "chemin": {"acte": "base_2"}}
+                    etapes[12].insert(rang + 1, {**corrige, "envoie": {"piece": "autre"}})
+                else:
+                    e["envoie"]["piece"] = "autre"
+                etapes[12][rang:rang] = [
+                    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/pieces",
+                     "recoit": {"identifiant": "autre"}},
+                    {"qui": "bruno", "a": "sofia", "transmet": ["autre"]},
+                ]  # fmt: skip
+
+            return self.parcours(faire)
+
+        for route in ("POST /acps/{acp}/actes-de-base", "PUT /acps/{acp}/actes-de-base/{acte}"):
+            with self.subTest(route=route):
+                vus = [x for x in cite(route) if "déposée par une administratrice" in x]
+                self.assertEqual(len(vus), 1, vus)
+                self.assertIn(f"{route} : autre n'a pas été", vus[0])
+
+    def test_parcours_lire_la_piece_a_valider(self):
+        # S1 : ni après la validation, ni par qui a corrigé le brouillon.
+        lire = "/pieces/{piece}"
+        valider = "/actes-de-base/{acte}/validation"
+        refus = "rosa n'a pas à lire acte_modificatif"
+
+        def deplace(etapes, _):
+            lecture = self.etape(etapes[12], lire, "rosa")
+            etapes[12].remove(lecture)
+            etapes[12].insert(etapes[12].index(self.etape(etapes[12], valider)) + 1, lecture)
+
+        self.vu(self.parcours(deplace), refus)
+
+        def touche(etapes, _):
+            lecture = etapes[12].index(self.etape(etapes[12], lire, "rosa"))
+            etapes[12].insert(lecture, {
+                "qui": "rosa", "appel": "PUT /acps/{acp}/actes-de-base/{acte}",
+                "chemin": {"acte": "base_2"}, "envoie": {"piece": "acte_modificatif"},
+            })  # fmt: skip
+
+        self.vu(self.parcours(touche), refus)
+
     def test_parcours_quinze_jours(self):
         # C8 : un constat dit que le délai du titre est passé. « Sans suite » n'attend pas.
         for numero in (7, 9):

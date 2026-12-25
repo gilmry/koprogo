@@ -3001,6 +3001,15 @@
                       "action": "Gardez ce numéro au même lot, ou donnez un numéro neuf à l'autre.",
                       "regle": "B2"
                     }
+                  },
+                  "piece_pas_deposee_pour_un_acte": {
+                    "summary": "La pièce citée est inconnue, ou n'a pas été déposée pour fonder un acte de base",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Cette pièce n'a pas été déposée pour fonder un acte de base.",
+                      "action": "Déposez l'acte authentique en administratrice, sans choisir de titre, avec la nature « statuts ». Puis citez-le.",
+                      "regle": "B2"
+                    }
                   }
                 }
               }
@@ -3206,7 +3215,7 @@
             }
           }
         },
-        "description": "Un lot ne se divise pas tant qu'un constat l'attend. Les lots nés d'une division ont les titulaires et le mandataire du lot divisé. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits. Un lot déjà cité par un montant ne se retire plus : limite de la 0.1.0 (B2). Erreur de saisie, dès qu'un premier titre de syndic a été inscrit, même clos depuis : un lot garde ses titulaires, et ne se retire pas sans qu'un lot le cite dans « issu_de ». Un lot retiré que cite un seul lot, au numéro neuf, est ce même lot, renuméroté : il garde ses titulaires et ses montants. Un lot né de la correction a les titulaires de son lot d'origine. Un lot déjà inscrit peut en remplacer un autre, s'il a les mêmes titulaires, avec les mêmes droits. Avant ce premier titre, l'administratrice inscrit les titulaires, et tous les copropriétaires en sont prévenus (B2). Après le premier titre de syndic, provisoire compris, même clos depuis, un lot neuf, qui ne vient d'aucun autre, reçoit ses premiers titulaires par un constat de correction du syndic, confirmé : l'écran le dit avant la validation (B2, C8). Un numéro de l'acte remplacé désigne le même lot : « issu_de » ne l'attribue pas à un autre. Un lot réuni à un autre peut garder le sien (B2). Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2)."
+        "description": "Un lot ne se divise pas tant qu'un constat l'attend. Les lots nés d'une division ont les titulaires et le mandataire du lot divisé. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits. Un lot déjà cité par un montant ne se retire plus : limite de la 0.1.0 (B2). Erreur de saisie, dès qu'un premier titre de syndic a été inscrit, même clos depuis : un lot garde ses titulaires, et ne se retire pas sans qu'un lot le cite dans « issu_de ». Un lot retiré que cite un seul lot, au numéro neuf, est ce même lot, renuméroté : il garde ses titulaires et ses montants. Un lot né de la correction a les titulaires de son lot d'origine. Un lot déjà inscrit peut en remplacer un autre, s'il a les mêmes titulaires, avec les mêmes droits. Avant ce premier titre, l'administratrice inscrit les titulaires, et tous les copropriétaires en sont prévenus (B2). Après le premier titre de syndic, provisoire compris, même clos depuis, un lot neuf, qui ne vient d'aucun autre, reçoit ses premiers titulaires par un constat de correction du syndic, confirmé : l'écran le dit avant la validation (B2, C8). Un numéro de l'acte remplacé désigne le même lot : « issu_de » ne l'attribue pas à un autre. Un lot réuni à un autre peut garder le sien (B2). Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2). Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin : la pièce de nature « statuts », déposée par une administratrice, à ce titre. Inconnue ou déposée pour autre chose, le refus est le même (B2)."
       },
       "get": {
         "operationId": "get_acps_acp_actes_de_base",
@@ -3497,17 +3506,31 @@
             }
           },
           "422": {
-            "description": "Un champ est absent ou incorrect.",
+            "description": "Un champ est absent ou incorrect, ou la pièce citée n'a pas été déposée à cette fin.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "champ_invalide",
-                  "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué.",
-                  "champ": "total"
+                "examples": {
+                  "champ": {
+                    "summary": "Un champ est absent ou incorrect",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Un champ est absent ou incorrect.",
+                      "action": "Corrigez le champ indiqué.",
+                      "champ": "total"
+                    }
+                  },
+                  "piece_pas_deposee_pour_un_acte": {
+                    "summary": "La pièce citée est inconnue, ou n'a pas été déposée pour fonder un acte de base",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Cette pièce n'a pas été déposée pour fonder un acte de base.",
+                      "action": "Déposez l'acte authentique en administratrice, sans choisir de titre, avec la nature « statuts ». Puis citez-le.",
+                      "regle": "B2"
+                    }
+                  }
                 }
               }
             }
@@ -3602,7 +3625,7 @@
             }
           }
         },
-        "description": "Corriger un brouillon. Les règles et les refus sont ceux de l'envoi. Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2)."
+        "description": "Corriger un brouillon. Les règles et les refus sont ceux de l'envoi. Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2). Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin : la pièce de nature « statuts », déposée par une administratrice, à ce titre. Inconnue ou déposée pour autre chose, le refus est le même (B2)."
       }
     },
     "/api/v1/acps/{acp}/actes-de-base/{acte}/validation": {
@@ -13708,7 +13731,7 @@
             }
           }
         },
-        "description": "Un copropriétaire dépose son accord au courriel et sa requête signée. La personne qui tient une séance dépose les procurations et le PV de cette séance. Une ACP garde 5 000 000 000 octets de pièces au plus. Au-delà, le dépôt est refusé, et deux dépôts en même temps ne dépassent pas ce total ensemble."
+        "description": "Un copropriétaire dépose son accord au courriel et sa requête signée. La personne qui tient une séance dépose les procurations et le PV de cette séance. Une ACP garde 5 000 000 000 octets de pièces au plus. Au-delà, le dépôt est refusé, et deux dépôts en même temps ne dépassent pas ce total ensemble. La pièce d'un acte de base se dépose avec la nature « statuts », par une administratrice (B2)."
       },
       "get": {
         "operationId": "get_acps_acp_pieces",
@@ -13918,7 +13941,7 @@
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ],
-        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5)."
+        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5). La personne appelée à valider un acte de base lit aussi sa pièce : celle qu'une administratrice a déposée à cette fin, si elle n'a ni envoyé ni corrigé ce brouillon, et tant que l'acte attend encore sa validation. Chaque lecture laisse une trace (S1, B2)."
       }
     },
     "/api/v1/acps/{acp}/preuve": {
@@ -17793,7 +17816,8 @@
           "piece": {
             "type": "string",
             "format": "uuid",
-            "example": "0193f0a1-7c00-7000-8000-000000000020"
+            "example": "0193f0a1-7c00-7000-8000-000000000020",
+            "description": "L'acte authentique, déposé par une administratrice avec la nature « statuts ». Toute autre pièce est refusée (B2)."
           },
           "associations_partielles": {
             "type": "boolean",

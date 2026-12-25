@@ -333,6 +333,10 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Décidé par dél
     autre administrateur le fait ; au besoin, il est ajouté selon S5. Cela vaut pour l'acte modificatif et
     pour l'erreur de saisie. Si tous ont touché au brouillon, l'un d'eux en écrit un nouveau et un autre le
     valide. (Décidé par délégation du PO)
+  - **La pièce d'un brouillon.** Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin : la
+    pièce de nature « statuts », déposée par un administrateur, à ce titre. Sinon, il est refusé. Pour une
+    erreur de saisie, la pièce de l'acte inscrit l'a déjà été. Qui valide l'acte lit cette pièce (S1).
+    (Décidé par délégation du PO, à relire par le PO)
   - **Un numéro, un lot** : un numéro présent dans l'acte remplacé désigne toujours le même lot dans l'acte
     qui le remplace. Dire d'où vient un lot ne donne jamais ce numéro à un autre. Un lot réuni à un autre
     peut garder le sien. Si deux numéros étaient échangés, on corrige la nature et les quotités, puis les
@@ -981,6 +985,11 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   puis décidé par délégation du PO pour la fin de lecture) Pour une vente, l'avis du notaire
   suffit, ou l'acte avec le prix masqué : l'écran le conseille au syndic. Une délégation se
   confirme sur ce que montre le titre, sans lire son document. (Décidé par délégation du PO)
+  - **Pièce d'un acte de base à valider** : l'administrateur appelé à valider l'acte lit sa pièce si, à la
+    fois, elle a été déposée par un administrateur pour fonder un acte de base (B2), il n'a ni envoyé ni
+    corrigé ce brouillon, et l'acte attend encore sa validation. Chaque lecture laisse une trace. La pièce
+    du jugement ou de la décision qui fonde l'acte ne s'ouvre pas ainsi. (Décidé par délégation du PO, à
+    relire par le PO)
 - **S2.** Pour dépanner, il ouvre un accès motivé, limité dans le temps, visible de
   l'ACP et en lecture seule. (PO) Une ACP n'en a qu'un ouvert à la fois. (Décidé par
   délégation du PO)

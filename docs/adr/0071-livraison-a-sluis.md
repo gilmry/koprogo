@@ -150,3 +150,9 @@ FR-045, FR-050). Ce sont des exigences : rien n'est encore en place, ni prouvé.
 4. les quinze jours repartent pour un syndic dont le titre est inscrit de nouveau, ou dont le courriel est ressaisi (C8).
 
 L'écart d'horloge admis et le délai de chaque alerte restent à fixer avec Sluis.
+
+## Septième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète le sixième amendement. Le journal hors de la machine porte aussi chaque lecture de la pièce
+d'un acte de base à valider : rang, personne, pièce, acte, moment, jamais le contenu. Au rejeu, il n'y a rien à refaire. Ce que Sluis
+garantit ne change pas.

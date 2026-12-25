@@ -242,3 +242,20 @@ L'auteur gardé est une personne, jamais un titre ni une société.
 |---|---|---|
 | Ceux qui changent les lots, leur nature, leurs quotités ou le total | moins de gestes à deux | une liste de champs à tenir à jour |
 | **Tous, après le premier titre de syndic (retenu)** | une seule règle, sans liste | un geste à deux pour une simple date |
+
+## Dixième amendement du 2026-12-25
+
+Décidé **par délégation du PO**, à relire par le PO. Il complète le neuvième amendement (B2, S1).
+
+1. **Lire la pièce d'un acte de base à valider** reçoit l'`AccesRegistre` avec la personne connectée. Le cas d'usage la rend si, à la
+   fois, une administratrice l'a déposée pour fonder un acte de base, cette personne n'a ni envoyé ni corrigé le brouillon, et l'acte
+   attend encore sa validation. Cette lecture est à
+   [relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+2. **Chaque lecture laisse une trace** dans le journal des gestes, écrite avant de rendre le fichier. Au rejeu, il n'y a rien à refaire.
+3. **Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin** : nature « statuts », déposée par une administratrice
+   agissant comme telle.
+
+| Dire qu'une pièce fonde un acte de base | Pour | Contre |
+|---|---|---|
+| Une nature de plus | un mot propre | deux natures pour un même document |
+| **La nature « statuts » et la qualité de qui dépose (retenu)** | rien à ajouter au contrat | deux faits à garder au dépôt |

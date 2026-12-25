@@ -18,6 +18,8 @@
 - **Repris le 2026-12-25 par l'architecte sécurité (cinquième passe)** : titre préparé, acte de base, mandataire, fiche d'une
   administratrice, courriel d'un syndic, annonces, treize gestes sensibles, flux et rejeu. § 2, 3 et 8 refaits. Aucun numéro
   neuf, aucune exigence affaiblie. La table des stories n'est pas recomptée : les stories n'ont pas encore été reprises.
+- **Complété le 2026-12-25 par l'architecte sécurité (sixième passe)** : la pièce d'un acte de base, qui la cite et qui la lit (§ 5).
+  Lecture à relire par le PO. Aucun numéro neuf.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -134,7 +136,7 @@ Un test `@security` compte seulement si, la protection retirée, il **échoue**.
 | **SEC-011** | un IBAN **jamais payé par cette ACP** est signalé (`iban_nouveau`), même pour un fournisseur dit nouveau ; un compte changé l'est aussi (`iban_change`), et le numéro d'entreprise compare mieux que le nom ; un paiement vers un autre compte que celui de la charge, ou de la dette de reprise, est refusé | reprendre un fournisseur connu avec une lettre de plus et un autre IBAN ; payer une dette de reprise sur un autre compte |
 | **SEC-012** | types admis : PDF, JPEG, PNG, lus dans le contenu ; nom de fichier neutralisé ; nature de pièce permise par le titre | une page HTML nommée `.pdf` ; un nom avec `../` |
 | **SEC-013** | trente jours au plus ; contenu figé à la création ; retrait possible par le syndic suivant ; jeton absent de tout journal et de l'en-tête `Referer` | lien sans fin ; jeton retrouvé dans un journal |
-| **SEC-014** | aucun titre pour soi par l'inscription, par la détention d'un lot ni par une vente ; qui a inscrit un constat ne le confirme pas ; seules les personnes du constat se confirment ; quinze jours avant le premier constat d'un nouveau titre de syndic ; qui prépare un titre ne le confirme pas ; qui écrit un acte de base ne le valide pas, après le premier titre de syndic ; aucun mandataire inscrit pour soi ; fiche d'une administratrice changée par la commande seule ; un seul dépannage ouvert par ACP ; pièce de litige fermée à la partie adverse, même en dépannage ; recherche de personnes tracée | s'inscrire titulaire d'un lot ; ouvrir deux dépannages. Le reste : voir plus bas |
+| **SEC-014** | aucun titre pour soi par l'inscription, par la détention d'un lot ni par une vente ; qui a inscrit un constat ne le confirme pas ; seules les personnes du constat se confirment ; quinze jours avant le premier constat d'un nouveau titre de syndic ; qui prépare un titre ne le confirme pas ; qui écrit un acte de base ne le valide pas, après le premier titre de syndic ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, et seul qui peut le valider la lit, le temps de l'attente ; aucun mandataire inscrit pour soi ; fiche d'une administratrice changée par la commande seule ; un seul dépannage ouvert par ACP ; pièce de litige fermée à la partie adverse, même en dépannage ; recherche de personnes tracée | s'inscrire titulaire d'un lot ; ouvrir deux dépannages. Le reste : voir plus bas |
 | **SEC-015** | noms, courriels, IBAN, jetons, paramètres d'adresse, messages d'erreur de la base | faire échouer une contrainte sur un courriel et chercher ce courriel |
 | **SEC-016** | cookie strict **et** origine vérifiée ; lire ne modifie jamais ; un seul moyen de s'identifier | envoyer un geste depuis une autre origine |
 | **SEC-017** | chaque texte, liste et nombre **envoyé** a une borne dans le contrat, et chaque page aussi ; ce que le serveur compose n'en a pas dans le contrat, mais sa taille est mesurée par `mesure` ; débit limité par personne et par ACP ; quota de pièces. Chiffres : voir plus bas | un texte de 10 Mo ; une page de 100 000 lignes ; tous les exercices dans une seule réponse |
@@ -375,6 +377,24 @@ titre à confirmer ne compte pas.
 | Brouillon d'avant ce titre, validé après : même refus. Titre clos depuis : même refus | vérifier à l'envoi seulement ; lire le titre en cours seul |
 | Toutes ont touché au brouillon : l'une en écrit un nouveau, une autre le valide | garder les auteurs de l'ancien brouillon |
 | Le brouillon est corrigé pendant la validation : un seul des deux gestes passe | lire les auteurs avant de prendre le verrou |
+
+**La pièce d'un acte de base** (B2, S1, FR-011, FR-012). Décidé par délégation du PO, à relire par le PO. Un brouillon qui cite une
+autre pièce est refusé : 422 `regle_non_respectee`, et rien ne change. Le reste est dans
+l'[architecture, § 4](architecture.md#des-gestes-dune-même-acp-lun-après-lautre).
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Le brouillon cite des statuts déposés par une administratrice : accepté, à l'envoi comme à la correction | exiger que la pièce soit de la même personne |
+| Il cite une pièce d'une autre nature : refusé, à l'envoi et à la correction. Un test par route | vérifier à l'envoi seulement |
+| Il cite des statuts déposés par le syndic : refusé. La même personne, syndic et administratrice, qui les dépose comme syndic : refusé | regarder la nature seule ; regarder la personne, et non la qualité employée |
+| Une pièce inconnue, une pièce d'une autre ACP et une pièce d'une autre nature : le même refus, mot pour mot | dire que la pièce n'existe pas |
+| Une erreur de saisie cite la pièce de l'acte inscrit : acceptée | exiger un nouveau dépôt |
+| Rosa lit la pièce du brouillon de Sofia, puis le valide. Validé, elle ne la lit plus | ouvrir sans regarder l'état de l'acte |
+| Rosa corrige le brouillon : elle ne lit plus une pièce déposée par Sofia | lire le seul auteur de l'envoi |
+| Le brouillon remplace un acte déjà remplacé : la pièce ne se lit plus | regarder l'état du brouillon seul |
+| Le jugement ou le PV cité comme fondement ne s'ouvre pas | ouvrir toute pièce citée par l'acte |
+| Une pièce retirée répond 404, même citée par un brouillon | oublier le retrait |
+| Chaque lecture a sa ligne : personne, pièce, acte, moment, ni nom de fichier, ni contenu. L'écriture échoue : aucun octet n'est rendu | écrire la trace après l'envoi du fichier ; ignorer son échec |
 
 ### Mandataire d'un lot (SEC-014, SEC-018, SEC-027)
 
@@ -670,7 +690,7 @@ n'existe.
 | SEC-014, trois chemins | une autre administratrice inscrit celle qui détient un lot (S3) | fait : contrat, matrice |
 | SEC-014, constat et confirmation | la confirmation reçoit la personne connectée ; ni l'auteur d'un constat, ni une personne hors du constat | fait : modèle C8, PRD, contrat, architecture § 4 |
 | SEC-014, nouveau titre de syndic | quinze jours avant un constat, comptés par le serveur | fait : modèle C8, PRD, contrat, architecture § 4 |
-| SEC-014, acte de base corrigé | un lot garde ses titulaires et son numéro après le premier titre de syndic ; lot neuf par un constat ; qui écrit l'acte ne le valide pas ; annonce `titulaires_inscrits` | fait : modèle B2, PRD, contrat, architecture § 4, ADR 0065 et 0070 |
+| SEC-014, acte de base corrigé | un lot garde ses titulaires et son numéro après le premier titre de syndic ; lot neuf par un constat ; qui écrit l'acte ne le valide pas ; pièce déposée à cette fin, lue par qui valide ; annonce `titulaires_inscrits` | fait : modèle B2 et S1, PRD, contrat, architecture § 4, ADR 0065 et 0070 |
 | SEC-014, titre préparé | qui a tenu la séance, déposé le PV ou la requête, ou préparé la délégation n'inscrit ni ne confirme le titre | fait : modèle T10, PRD, contrat, architecture § 4, ADR 0065 |
 | SEC-014, mandataire d'un lot | jamais pour soi ; annonce `mandataire_inscrit` à chaque titulaire | fait : modèle B3, PRD, contrat, matrice |
 | SEC-014, SEC-020, fiche d'une administratrice | courriel et adresse par la commande seule ; ses propres gestes restent | fait : modèle A5 et S5, PRD, contrat, architecture § 9 bis, ADR 0069 |

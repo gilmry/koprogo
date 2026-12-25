@@ -147,12 +147,13 @@ d'API par point d'API.
 - **Syndic provisoire, administrateur provisoire** : les seules missions de la décision ou du jugement.
 - **Administratrice** : aucune ligne ici. Elle agit sans titre (S6), pour ce qu'elle inscrit : titres,
   statuts, titulaires, jugements, preuves du syndic. Elle confirme un titre préparé par un PV, une délégation
-  préparée par le syndic, le titulaire après une vente. Pour cela elle lit une seule pièce, et plus après. Le
+  préparée par le syndic, le titulaire après une vente. Pour cela elle lit une seule pièce, et plus après. Elle lit de même
+  la pièce d'un acte de base à valider (§ 4, « La pièce d'un acte de base »). Le
   reste d'une ACP ne se lit qu'en dépannage.
 
 Le PO a décidé ce que lit un comptable externe (T9), qui signe une requête (G23), qui dépose un rapport de
 contrôle (M22). Est décidé **par délégation du PO** : que le conseil propose un point en son nom (G23), que chacun
-annule son propre brouillon (A2), et seize lectures que le PO doit
+annule son propre brouillon (A2), et dix-sept lectures que le PO doit
 [relire](matrice-des-roles.md#lectures-à-relire-par-le-po). La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
 l'origine de chaque changement.
 
@@ -241,7 +242,7 @@ ou encore à confirmer.
   rester sous le quota. La base tranche entre deux dépôts simultanés, pas une lecture faite avant d'écrire. Refusé, le
   fichier déjà envoyé au stockage est effacé (SEC-017).
 - **`gestes_du_serveur`** : le compte de l'application peut ajouter une ligne, jamais la modifier ni la supprimer.
-- **`journal_des_gestes`**, table technique qui s'ajoute à celles du PRD : une ligne par geste de la commande, par geste sur une fiche et par effacement, écrite dans la
+- **`journal_des_gestes`**, table technique qui s'ajoute à celles du PRD : une ligne par geste de la commande, par geste sur une fiche, par effacement et par lecture de la pièce d'un acte de base à valider (§ 4), écrite dans la
   transaction du geste. Un rang sans trou, le geste, les identifiants, le moment. Jamais le contenu, jamais le motif. En ajout
   seul. Le travail de fond la sort sur la sortie standard, au moins une fois ; sa position est gardée à part (§ 9 bis).
 - **Un lien de vente** garde l'identifiant de la personne qui l'a créé : fermer son accès le retire.
@@ -362,6 +363,18 @@ lot et le jour, sans nommer personne (S4).
 - **Ce que le cas d'usage reçoit** : l'`AccesRegistre`, avec la personne connectée, l'acte et la version lue. **Ce qu'il relit sous le
   verrou** : la version du brouillon, ses auteurs, l'existence d'un premier titre de syndic, l'acte remplacé et ses lots, les
   constats qui attendent.
+
+**La pièce d'un acte de base** (B2, S1) :
+
+- **À l'envoi et à la correction** d'un brouillon, la pièce citée est de nature « statuts », déposée par une administratrice agissant
+  comme telle. Sinon 422 `regle_non_respectee`. Une pièce inconnue reçoit le même refus. La nature et la qualité de qui dépose sont
+  gardées au dépôt et ne changent plus. La pièce du fondement, jugement ou décision, n'est pas concernée.
+- **La lire avant de valider** : la route qui lit une pièce, avec l'`AccesRegistre`. Le cas d'usage relit quatre faits dans une même
+  transaction : la nature de la pièce, la qualité de qui l'a déposée, un brouillon qui la cite et peut encore être validé, l'absence
+  de la lectrice parmi ses auteurs. S'il en manque un, la réponse est celle d'une pièce qu'elle ne peut pas lire. Un brouillon qui
+  remplace un acte déjà remplacé n'attend plus.
+- **Trace** : une ligne dans `journal_des_gestes`, écrite avant d'envoyer le fichier : la lecture, la personne, la pièce, l'acte, le
+  moment. Si elle ne s'écrit pas, rien n'est rendu.
 
 **Corriger l'acte de base** (« erreur de saisie ») : les règles sur les lots se vérifient à l'envoi, puis de nouveau à la
 **validation**, sous le verrou. Après le premier titre de syndic (B2) :
@@ -874,6 +887,7 @@ Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé h
 | second facteur retiré par la commande | refait |
 | administratrice ajoutée, son adresse corrigée, pièce retirée, nom corrigé | dans la liste de l'exploitant |
 | geste sur une fiche | dans la liste, pour l'administratrice |
+| lecture de la pièce d'un acte de base à valider | rien à refaire : la ligne reste |
 
 Les lignes sont écrites dans la transaction du geste, par la route comme par la commande. Aucune ne porte de contenu : un courriel
 changé se note, il ne se lit pas.
@@ -920,7 +934,7 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-011** | Détourner un paiement en changeant l'IBAN d'un fournisseur (T) | nouvelle validation, montrée au conseil ; tout IBAN jamais payé est signalé | FR-032 |
 | **SEC-012** | Déposer un fichier piégé (T, E) | types admis lus dans le contenu, nom neutralisé, téléchargement seul | FR-040 |
 | **SEC-013** | Deviner, retrouver ou faire suivre un lien de notaire (S, I) | 256 bits de hasard, empreinte gardée, trente jours au plus, retrait, trace, jeton absent des journaux | FR-043 |
-| **SEC-014** | Abuser du rôle d'administratrice (E, I) | aucun titre pour soi, par aucun chemin ; un dépannage à la fois, motivé et annoncé ; première administratrice par la commande seule ; les premiers titulaires se corrigent par un constat du syndic ; qui constate ne confirme pas ; seules les personnes du constat se confirment ; quinze jours avant le premier constat d'un nouveau titre de syndic ; un lot garde ses titulaires quand l'acte de base est corrigé ; qui prépare un titre ne le confirme pas ; après le premier titre de syndic, qui écrit un acte de base ne le valide pas ; aucun mandataire inscrit pour soi ; fiche d'une administratrice par la commande seule | FR-002, FR-004, FR-006, FR-007, FR-011, FR-012, FR-013, FR-043, FR-050 |
+| **SEC-014** | Abuser du rôle d'administratrice (E, I) | aucun titre pour soi, par aucun chemin ; un dépannage à la fois, motivé et annoncé ; première administratrice par la commande seule ; les premiers titulaires se corrigent par un constat du syndic ; qui constate ne confirme pas ; seules les personnes du constat se confirment ; quinze jours avant le premier constat d'un nouveau titre de syndic ; un lot garde ses titulaires quand l'acte de base est corrigé ; qui prépare un titre ne le confirme pas ; après le premier titre de syndic, qui écrit un acte de base ne le valide pas ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, lue le temps de l'attente et avec une trace ; aucun mandataire inscrit pour soi ; fiche d'une administratrice par la commande seule | FR-002, FR-004, FR-006, FR-007, FR-011, FR-012, FR-013, FR-043, FR-050 |
 | **SEC-015** | Trouver un nom, un IBAN ou un jeton dans un journal ou une erreur (I) | identifiants seulement, contrôle automatique | FR-041, FR-045, FR-050 |
 | **SEC-016** | Faire agir une personne connectée à son insu (T) | cookie `SameSite=Strict`, origine vérifiée, un seul moyen de s'identifier | FR-003 |
 | **SEC-017** | Épuiser le serveur (D) | tailles, listes et nombres bornés, délais, débit et volume limités. Chiffres : [sécurité, § 5](securite.md#taille-débit-et-quota-sec-017) | contrat, FR-040, `mesure` |
@@ -1021,7 +1035,7 @@ module, ni table, ni champ. Deux manques à traiter avec la première brique, pa
 | TVA comprise dans la charge | un comptable | l'incrément 3 |
 | Ordre des dettes éteintes, avoir, dette de reprise, vendeur après l'acte, appel renvoyé, dette née à la validation, roulement permanent, écart des frais extraordinaires | un comptable | l'incrément 3 |
 | Qui porte des frais extraordinaires après une vente ; correction par un nouveau transfert ; à qui s'adresse l'appel d'un lot à plusieurs titulaires | un juriste | l'incrément 3 |
-| Seize lectures décidées par délégation | PO | la validation des stories |
+| Dix-sept lectures décidées par délégation | PO | la validation des stories |
 | Effacer le contenu d'une pièce : une demande vérifiée suffit-elle, et peut-on garder l'empreinte, la date et la trace ? | un juriste | la première donnée réelle |
 | Questions de droit du modèle, § 13 | un juriste | la fin de l'incrément 2 |
 | Mémoire, latence, trente ACP pour un syndic | mesure | la fin de l'incrément 1 |

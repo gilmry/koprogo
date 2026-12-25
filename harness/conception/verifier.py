@@ -88,6 +88,10 @@ EXEMPLES_EXIGES = {
         "422 lot_sans_remplacant": "regle_non_respectee",
         "422 remplacant_different": "regle_non_respectee",
         "422 numero_repris": "regle_non_respectee",
+        "422 piece_pas_deposee_pour_un_acte": "regle_non_respectee",
+    },
+    "PUT /acps/{acp}/actes-de-base/{acte}": {
+        "422 piece_pas_deposee_pour_un_acte": "regle_non_respectee",
     },
     "POST /acps/{acp}/actes-de-base/{acte}/validation": {
         "403 acte_par_la_meme_personne": "titre_insuffisant",
@@ -492,6 +496,27 @@ def verifier_validation(api, modele, prd):
     return ecarts
 
 
+def verifier_piece_du_brouillon(api, modele, prd):
+    """B2 : un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin. S1 : qui la lit."""
+    base, titre = "/acps/{acp}/actes-de-base", "**La pièce d'un brouillon.**"
+    lire = "GET /acps/{acp}/pieces/{piece}"
+    decrits = {court(ou): op.get("description", "") for ou, op in operations(api)}
+    dits = {
+        "modèle, B2": modele.partition(titre)[2].partition("\n  - **")[0],
+        "PRD, FR-012": prd.partition(titre)[2].partition("\n  - **")[0],
+        **{ou: decrits.get(ou, "") for ou in (f"POST {base}", f"PUT {base}/{{acte}}")},
+    }
+    regle = "un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin"
+    ecarts = [
+        f"{ou} : ne dit pas qu'{regle}"
+        for ou, texte in dits.items()
+        if regle not in re.sub(r"\s+", " ", texte).lower()
+    ]
+    if "attend encore sa validation" not in decrits.get(lire, ""):
+        ecarts.append(f"{lire} : ne dit pas que la pièce se lit tant que l'acte attend encore sa validation")
+    return ecarts
+
+
 def verifier_codes(api, textes):
     """Un code de refus cité par un document existe au contrat, avec ce statut (`409 etat_change`)."""
     codes, noms = {}, set()
@@ -733,6 +758,7 @@ LECTURES_A_RELIRE = {
     "L'administratrice lit d'une correction la pièce et les titulaires, pas le motif",
     "La personne remplacée lit ses paiements et son avoir dans « toutes mes données »",
     "Les copropriétaires lisent qu'une pièce a été retirée, sans motif",
+    "La personne appelée à valider un acte de base lit sa pièce, le temps de l'attente",
 }
 NOMBRES = (
     "zéro une deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize"
@@ -1051,6 +1077,28 @@ def verifier_parcours(doc, api, matrice, modele, prd):
                 x for x in (neuf, prepare) if doc["titres"].get(x, {}).get("role") == "syndic"
             }
 
+    def citer(ou, etape, numero):
+        """B2, S1 : un brouillon cite la pièce d'une administratrice ; qui le valide la lit, et lui seul."""
+        qui, piece, trace = etape["qui"], etape.get("envoie", {}).get("piece"), traces[numero]
+        neuf, chemin = etape.get("recoit", {}).get("identifiant"), etape.get("chemin", {})
+        verbe, fin = etape["appel"].split(" ")[0], etape["appel"].rsplit("/", 1)[1]
+        admin = "titre" not in etape and "depannage" not in etape and qui in doc["administratrices"]
+        deposees, actes = trace["deposees"], trace["actes"]
+        if verbe == "POST" and fin == "pieces":
+            deposees[neuf] = qui if admin else None
+        elif verbe != "GET" and fin in ("actes-de-base", "{acte}"):
+            if deposees.get(piece) is None:
+                yield f"{ou} : {piece} n'a pas été déposée par une administratrice"
+            actes[neuf if fin == "actes-de-base" else chemin.get("acte")] = piece
+        elif verbe == "POST" and fin == "validation":
+            trace["valides"].add(chemin.get("acte"))
+        elif verbe == "GET" and fin == "{piece}" and admin:
+            lue = chemin.get("piece")
+            citants = {x for x, cite in actes.items() if cite == lue}
+            attendus = {x for x in citants - trace["valides"] if qui not in trace["auteurs"].get(x, ())}
+            if citants and not attendus and deposees.get(lue) != qui:
+                yield f"{ou} : {qui} n'a pas à lire {lue}"
+
     def jouer(numero):
         if numero in savoirs:
             return savoirs[numero]
@@ -1060,7 +1108,10 @@ def verifier_parcours(doc, api, matrice, modele, prd):
         en_cours.add(numero)
         parcours, sait = par_numero[numero], {}
         tenus[numero], dossiers[numero] = set(), {}
-        traces[numero] = {"auteurs": {}, "seances": {}, "jugements": set(), "syndics": set()}
+        traces[numero] = {
+            "auteurs": {}, "seances": {}, "jugements": set(), "syndics": set(),
+            "deposees": {}, "actes": {}, "valides": set(),
+        }  # fmt: skip
         for avant in parcours["apres"]:
             if avant not in par_numero:
                 ecarts.append(f"parcours {numero} : parcours {avant} inconnu")
@@ -1071,7 +1122,7 @@ def verifier_parcours(doc, api, matrice, modele, prd):
             dossiers[numero].update(dossiers[avant])
             for x, auteurs in traces[avant]["auteurs"].items():
                 traces[numero]["auteurs"].setdefault(x, set()).update(auteurs)
-            for quoi in ("seances", "jugements", "syndics"):
+            for quoi in ("seances", "jugements", "syndics", "deposees", "actes", "valides"):
                 traces[numero][quoi].update(traces[avant][quoi])
 
         for rang, etape in enumerate(parcours["etapes"], 1):
@@ -1094,6 +1145,7 @@ def verifier_parcours(doc, api, matrice, modele, prd):
             ecarts.extend(permis(ou, qui, etape, route))
             ecarts.extend(transferer(ou, etape, numero))
             ecarts.extend(separer(ou, etape, numero))
+            ecarts.extend(citer(ou, etape, numero))
 
             chemin = {"acp": "acp", **etape.get("chemin", {})}
             utilises = []
@@ -2412,6 +2464,7 @@ def main(racine):
         ("contrat", [] if openapi else verifier_contrat(api)),
         ("tracabilite", [] if openapi else verifier_tracabilite(modele, prd, api)),
         ("validation", [] if openapi else verifier_validation(api, modele, prd)),
+        ("pièce d'un brouillon", [] if openapi else verifier_piece_du_brouillon(api, modele, prd)),
         ("sensibles", [] if openapi else verifier_gestes_sensibles(api, prd, textes[SECURITE])),
         ("codes", [] if openapi else verifier_codes(api, textes)),
         ("stories", [] if openapi else verifier_stories(stories, readme, prd, archi, api)),

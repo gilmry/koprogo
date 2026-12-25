@@ -555,7 +555,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-010 : Préparer l'acte de base
 - **En tant qu'**administratrice, **je veux** saisir les lots et leurs quotités,
   **afin de** reproduire l'acte authentique.
-- **Règles** : B5, B11. **Loi** : 3.84, 3.85 § 1, 3.89 § 5, 15°. **Brief** : capacité 1.
+- **Règles** : B2, B5, B11. **Loi** : 3.84, 3.85 § 1, 3.89 § 5, 15°. **Brief** : capacité 1.
 - **Critères** :
   - Chaque lot porte un numéro, une nature et des quotités entières.
   - Le produit montre à tout moment l'écart avec le total de l'acte.
@@ -570,7 +570,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-011 : Figer l'acte de base
 - **En tant qu'**administratrice, **je veux** valider l'acte, **afin que** plus personne
   ne le change en silence.
-- **Règles** : B1, B2, A1, A3. **Loi** : 3.85 § 1. **Brief** : capacités 1 et 3.
+- **Règles** : B1, B2, A1, A3, S1. **Loi** : 3.85 § 1. **Brief** : capacités 1 et 3.
 - **Critères** :
   - Avec un total de 999 sur 1 000, la validation est refusée et dit qu'il manque 1.
   - Une fois validé, l'acte est en lecture seule, et la preuve est inscrite. Une erreur vue ensuite se
@@ -578,14 +578,19 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Après le premier titre de syndic, Sofia ne valide pas l'acte dont elle a écrit ou corrigé le
     brouillon : Rosa le fait (FR-012). Avant ce titre, Sofia écrit et valide seule. (Décidé par délégation
     du PO)
+  - Rosa, appelée à valider, lit la pièce de l'acte si, à la fois, une administratrice l'a déposée pour
+    fonder un acte de base, Rosa n'a ni envoyé ni corrigé ce brouillon, et l'acte attend encore sa
+    validation. Chaque lecture laisse une trace. (Décidé par délégation du PO, à relire par le PO)
 - **Tests** :
-  - `@happy` : 1 000 sur 1 000.
+  - `@happy` : 1 000 sur 1 000 ; Rosa lit la pièce de l'acte écrit par Sofia, puis le valide.
   - `@negative` : 999, puis 1 001.
   - `@edge` : total de 10 000, accepté si les lots font 10 000, refusé s'ils font 9 999 ; deux
     validations en même temps, une seule passe, l'autre dit que l'acte a changé.
   - `@security` : une écriture directe en base sur un acte validé échoue ; valider avec un code de plus de
     quinze minutes est refusé et l'acte reste un brouillon ; après le premier titre de syndic, valider
-    l'acte qu'on a écrit ou corrigé est refusé et l'acte reste un brouillon.
+    l'acte qu'on a écrit ou corrigé est refusé et l'acte reste un brouillon ; Rosa n'ouvre plus la pièce
+    déposée par Sofia dès qu'elle a corrigé le brouillon, ni une fois l'acte validé ; elle n'ouvre pas la
+    pièce du jugement qui le fonde ; chaque lecture a sa trace, et sans trace rien n'est rendu.
 
 #### FR-012 : Remplacer l'acte de base
 - **En tant qu'**administratrice, **je veux** inscrire un acte modificatif, **afin de**
@@ -623,6 +628,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     autre personne que celle qui a écrit ou corrigé son brouillon, même si seule la date d'effet change.
     Cela vaut pour l'acte modificatif et pour l'erreur de saisie. Sofia écrit, Rosa valide. Si toutes ont
     touché au brouillon, l'une en écrit un nouveau et une autre le valide. (Décidé par délégation du PO)
+  - **La pièce d'un brouillon.** Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin : la
+    pièce de nature « statuts », déposée par une administratrice, à ce titre. Sinon, l'envoi ou la
+    correction est refusé, et le refus dit quoi déposer. Il est le même si la pièce n'existe pas. (Décidé
+    par délégation du PO, à relire par le PO)
   - **Un numéro, un lot.** Un numéro de l'acte remplacé désigne le même lot dans l'acte qui le remplace.
     Dire d'où vient un lot ne donne jamais ce numéro à un autre. Un lot réuni à un autre peut garder le
     sien. Si deux numéros étaient échangés, on corrige la nature et les quotités, puis les titulaires par
@@ -660,7 +669,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     d'autres titulaires ou d'autres droits, refusé et rien ne change ; après ce titre, Sofia valide l'acte
     qu'elle a écrit, ou dont elle a corrigé le brouillon, même pour la seule date d'effet, refusé et le
     brouillon reste ; Sofia inscrit
-    seule les titulaires d'un lot neuf, refusé ; numéro A2 donné à un lot qui vient de B1, refusé.
+    seule les titulaires d'un lot neuf, refusé ; numéro A2 donné à un lot qui vient de B1, refusé ;
+    brouillon envoyé, puis corrigé, avec un PV, un jugement, des statuts déposés par Bruno ou une pièce
+    inconnue : même refus, et rien ne change.
   - `@edge` : effet pendant une assemblée convoquée : elle garde les quotités du jour de la séance ; les
     deux exemples, chacun avec ses montants ; correction des premiers titulaires de A2 après la division,
     A2a et A2b sont corrigés aussi ; la même après la vente de A2b, refusée ; A2b corrigé à part, puis A2 :
@@ -2379,7 +2390,7 @@ Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. 
 | Reprise | `reprises` | Situation de départ, datée, avec les charges ordinaires connues |
 | Geste du serveur | `gestes_du_serveur` | Hors de toute ACP. Ajout seul, non signé : geste, identifiant de la personne ou de la pièce, moment, motif (FR-050) |
 | Geste sur une fiche | `gestes_sur_les_fiches` | Hors de toute ACP. Ajout seul : geste, identifiants, moment, motif (FR-002). Gardé cinq ans, comme `gestes_du_serveur` |
-| Journal des gestes | `journal_des_gestes` | Table technique, hors de toute ACP. Ajout seul : rang, geste, identifiants, moment, jamais le contenu ni le motif (FR-045, FR-050). Copie gardée hors de la machine. Gardé cinq ans. [Architecture, § 9 bis](architecture.md#9-bis-la-commande-du-serveur), [ADR 0071](../adr/0071-livraison-a-sluis.md#second-amendement-du-2026-12-25) |
+| Journal des gestes | `journal_des_gestes` | Table technique, hors de toute ACP. Ajout seul : rang, geste, identifiants, moment, jamais le contenu ni le motif (FR-045, FR-050). Porte aussi chaque lecture de la pièce d'un acte de base à valider (FR-011). Copie gardée hors de la machine. Gardé cinq ans. [Architecture, § 9 bis](architecture.md#9-bis-la-commande-du-serveur), [ADR 0071](../adr/0071-livraison-a-sluis.md#second-amendement-du-2026-12-25) |
 | Entrée de preuve | `audit_entrees` | Forme donnée par Kongruenz |
 
 Toute table d'ACP porte `acp_id`, et la base filtre dessus. Aucun acte validé ne se

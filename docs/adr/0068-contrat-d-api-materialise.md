@@ -222,3 +222,16 @@ Décidé **par délégation du PO**. Toujours 80 points d'API.
 
 **Limites** : un parcours ne dit pas la nature d'une pièce. Le gate prend pour jugement celle qu'un jugement inscrit cite. Le contrat ne
 rend pas l'auteur d'un brouillon d'acte : l'écran l'apprend par le refus.
+
+## Dixième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| exemples exigés | un refus, à l'envoi et à la correction : la pièce citée par un brouillon d'acte de base n'a pas été déposée à cette fin |
+| lectures à relire | dix-sept lectures |
+| pièce d'un brouillon | le modèle, le PRD, l'envoi et la correction disent la même règle ; la lecture d'une pièce dit jusqu'à quand elle s'ouvre |
+| parcours | un acte de base qui cite une pièce qu'aucune administratrice n'a déposée ; une administratrice qui lit la pièce d'un acte sans avoir à le valider |
+
+**Limites** : un parcours ne dit pas la nature d'une pièce. Le gate vérifie qui l'a déposée, pas qu'elle est de nature « statuts ».

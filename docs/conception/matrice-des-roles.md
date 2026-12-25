@@ -2,7 +2,7 @@
 
 - **Statut** : validée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
   trois droits validés par le PO et les choix faits par délégation, puis le 2026-12-25. Chaque changement est tracé
-  [en fin de page](#mise-à-jour-du-2026-12-24). Seize lectures décidées par délégation du PO sont
+  [en fin de page](#mise-à-jour-du-2026-12-24). Dix-sept lectures décidées par délégation du PO sont
   [à relire par le PO](#lectures-à-relire-par-le-po).
 - **Source** : [modèle de domaine](../domaine/modele-de-domaine.md) (règles T, M, G, S),
   [PRD](prd.md), et la table courte de l'[architecture](architecture.md#qui-peut-quoi), qu'elle
@@ -251,6 +251,9 @@ correction des premiers titulaires ne la fige pas (C8).
   comptes (T9). L'administratrice lit celles qu'elle a déposées, et la seule pièce à confirmer : le PV signé
   qui nomme la personne, ou l'acte de vente. Une fois la confirmation donnée, elle ne la lit plus. La pièce d'un
   constat remplacé se ferme dès le remplacement. Elle ne lit jamais le document d'une délégation (S1).
+- **Pièce d'un acte de base à valider** : l'administratrice appelée à le valider la lit si, à la fois, elle a été déposée par
+  une administratrice pour fonder un acte de base, la lectrice n'a ni envoyé ni corrigé ce brouillon, et l'acte attend encore
+  sa validation. Chaque lecture laisse une trace. La pièce du jugement ou de la décision qui fonde l'acte reste fermée (S1, B2).
 - **Pièces en dépôt** : un copropriétaire dépose son accord au courriel (G2) et sa requête signée (G3) ; le
   conseil et le commissaire, leur rapport ; le comptable externe, une facture ; l'administratrice, ce qui
   fonde un titre, un acte de base ou une détention, un jugement (A7), les preuves du syndic (M20). La personne
@@ -418,12 +421,14 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent et la comma
 | La commande du serveur ferme un accès, et relance la création de la première administratrice | délégation du PO, S5 |
 | La commande du serveur retire le contenu d'une pièce, et corrige l'orthographe d'un nom | délégation du PO, A1, A5, S5 |
 | Les copropriétaires lisent qu'une pièce a été retirée, sans motif | délégation du PO, S5, **à relire** |
+| La personne appelée à valider un acte de base lit sa pièce, le temps de l'attente | délégation du PO, S1, B2, **à relire** |
+| Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin, par une administratrice | délégation du PO, B2 |
 | La commande du serveur ajoute une autre administratrice ; fermer son accès met fin à cette qualité | délégation du PO, S3, S5 |
 | Déclaration à la BCE, assurance et agréation sur une seule route, renommée | conséquence de M12, M19, M20 |
 
 ### Lectures à relire par le PO
 
-Il y en a seize. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
+Il y en a dix-sept. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
 
 | Lecture | Pourquoi | Si le PO dit non |
 |---|---|---|
@@ -443,3 +448,4 @@ Il y en a seize. Elles sont décidées par délégation du PO. Le PO ne les a pa
 | Pièce et bons titulaires d'une correction, pour l'administratrice | elle confirme sur pièce, comme une vente. Le motif reste au syndic | elle confirme sans rien lire, ou une autre personne confirme ; C8, FR-013 et le contrat changent |
 | Ses paiements et son avoir, pour la personne remplacée, dans « toutes mes données » | son argent est encore dans l'ACP, et elle n'y a plus de titre | le syndic les lui dit hors de KoproGo ; C8, FR-043 et le contrat changent |
 | Pièce retirée et jour du retrait, pour les copropriétaires | un acte cite cette pièce : chacun sait pourquoi elle ne s'ouvre plus. Une pièce privée n'est nommée qu'à qui pouvait la lire. Le motif n'est pas montré | le syndic et le conseil seuls le savent ; S5, FR-046 et le contrat changent |
+| Pièce d'un acte de base à valider, pour l'administratrice qui n'a ni envoyé ni corrigé le brouillon | elle compare l'acte et sa pièce avant de valider. Seulement une pièce déposée pour un acte de base, et le temps de l'attente. Chaque lecture laisse une trace | elle valide sans lire la pièce, ou se la fait montrer hors de KoproGo ; S1, FR-011 et le contrat changent |

@@ -8,7 +8,7 @@
   "« transmet » : un identifiant passé de la main à la main, hors du produit.",
   "« nomme » : les personnes que le constat désigne par leur nom, sans fiche. La confirmation reprend celles du constat, ni plus, ni moins (C8).",
   "« quand » : le temps écoulé avant l'étape. Un constat attend quinze jours après l'annonce du titre du syndic (C8).",
-  "« administratrices » : Sofia et Rosa. Qui prépare un titre ne le confirme pas (T10). Après le premier titre de syndic, qui écrit un acte de base ne le valide pas (B2).",
+  "« administratrices » : Sofia et Rosa. Qui prépare un titre ne le confirme pas (T10). Après le premier titre de syndic, qui écrit un acte de base ne le valide pas (B2). Qui le valide lit sa pièce, déposée par une administratrice (S1).",
   "« apres » : les parcours dont on garde ce que chacun sait. « maquette » : parcours absent du PRD, montré par la maquette."
  ],
  "administratrices": ["sofia", "rosa"],
@@ -310,7 +310,8 @@
    {"qui": "sofia", "appel": "POST /acps/{acp}/actes-de-base", "envoie": {"piece": "acte_modificatif", "remplace": "base"}, "recoit": {"identifiant": "base_2"}},
    {"qui": "rosa", "appel": "POST /session", "recoit": {"personne": "rosa"}},
    {"qui": "rosa", "appel": "GET /acps", "recoit": {"elements.identifiant": "acp"}},
-   {"qui": "rosa", "appel": "GET /acps/{acp}/actes-de-base", "recoit": {"elements.identifiant": "base_2"}},
+   {"qui": "rosa", "appel": "GET /acps/{acp}/actes-de-base", "recoit": {"elements.identifiant": "base_2", "elements.piece": "acte_modificatif"}},
+   {"qui": "rosa", "appel": "GET /acps/{acp}/pieces/{piece}", "chemin": {"piece": "acte_modificatif"}, "selon": "S1, B2"},
    {"qui": "rosa", "appel": "POST /acps/{acp}/actes-de-base/{acte}/validation", "chemin": {"acte": "base_2"}},
    {"qui": "sofia", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "jugement"}, "selon": "S1, S4"},
    {"qui": "sofia", "appel": "POST /acps/{acp}/jugements", "envoie": {"piece": "jugement"}}
