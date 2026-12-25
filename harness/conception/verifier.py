@@ -66,8 +66,33 @@ EXEMPLES_EXIGES = {
         "422 compte_ouvert": "regle_non_respectee",
         "422 courriel_deja_pris": "regle_non_respectee",
     },
-    "POST /acps/{acp}/lots/{lot}/detentions": {"409 constat_remplace": "etat_change"},
-    "POST /acps/{acp}/ventes/{vente}/transfert": {"409 deja_confirmee": "etat_change"},
+    "POST /acps/{acp}/lots/{lot}/detentions": {
+        "409 constat_remplace": "etat_change",
+        "422 parts": "regle_non_respectee",
+        "422 constat_absent": "champ_invalide",
+        "422 lot_deja_detenu": "regle_non_respectee",
+        "422 avant_la_reprise": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/ventes/{vente}/transfert": {
+        "demande sans_suite": None,
+        "200 sans_suite": None,
+        "403 titre": "titre_insuffisant",
+        "403 mandat_echu": "titre_insuffisant",
+        "409 deja_confirmee": "etat_change",
+        "422 motif_absent": "champ_invalide",
+        "422 aucun_constat": "regle_non_respectee",
+        "422 avant_la_reprise": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/exercices/{exercice}/cloture": {
+        "422 brouillon": "regle_non_respectee",
+        "422 dans_l_ordre": "regle_non_respectee",
+        "422 vente_a_confirmer": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/reprise": {
+        "422 egalite": "regle_non_respectee",
+        "422 exercice_clos": "regle_non_respectee",
+        "422 vente_confirmee": "regle_non_respectee",
+    },
 }
 # Les gestes sensibles, dans les mots de FR-003, et la route de chacun.
 GESTES_SENSIBLES = {
@@ -516,6 +541,117 @@ ECRITS_DU_COMMISSAIRE = {
 }
 
 
+# Qui écrit, par route : « oui » ne se dit pas, « non » se tait. Un droit change ici et dans la
+# matrice, jamais dans la matrice seule : c'est une décision du PO.
+ECRITURES = {
+    "POST /acps/{acp}/titres": "admin",
+    "POST /acps/{acp}/titres/{titre}/cloture": "syndic:partiel admin",
+    "PUT /acps/{acp}/preuves-du-syndic": "syndic admin",
+    "POST /acps/{acp}/delegations": "syndic:partiel",
+    "POST /acps/{acp}/actes-de-base": "admin",
+    "PUT /acps/{acp}/actes-de-base/{acte}": "admin",
+    "POST /acps/{acp}/actes-de-base/{acte}/validation": "admin",
+    "POST /acps/{acp}/lots/{lot}/detentions": "admin",
+    "POST /acps/{acp}/lots/{lot}/mandataire": "admin",
+    "POST /acps/{acp}/regles": "syndic",
+    "POST /acps/{acp}/participants/demandes": "copro syndic",
+    "POST /acps/{acp}/reprise": "syndic",
+    "POST /acps/{acp}/assemblees": "copro:partiel conseil:partiel syndic",
+    "POST /acps/{acp}/assemblees/{assemblee}/points": "copro:partiel conseil:partiel syndic",
+    "POST /acps/{acp}/propositions": "copro conseil",
+    "POST /acps/{acp}/requetes": "copro",
+    "PUT /acps/{acp}/accord-courriel": "copro:soi",
+    "POST /acps/{acp}/assemblees/{assemblee}/convocation": "copro:partiel conseil:partiel syndic",
+    "POST /acps/{acp}/assemblees/{assemblee}/ouverture": "copro:partiel conseil:partiel syndic",
+    "POST /acps/{acp}/assemblees/{assemblee}/presences": "copro:partiel conseil:partiel syndic",
+    "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote": (
+        "copro:partiel conseil:partiel syndic"
+    ),
+    "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal": "copro:partiel conseil:partiel syndic",
+    "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature": (
+        "copro:partiel conseil:partiel syndic"
+    ),
+    "POST /acps/{acp}/jugements": "syndic admin",
+    "POST /acps/{acp}/litiges": "syndic",
+    "POST /acps/{acp}/budgets": "syndic",
+    "POST /acps/{acp}/contrats": "syndic",
+    "POST /acps/{acp}/contrats/{contrat}/evaluations": "syndic",
+    "POST /acps/{acp}/charges": "syndic comptable delegue:confié",
+    "POST /acps/{acp}/charges/{charge}/validation": "syndic comptable:décision delegue:décision",
+    "POST /acps/{acp}/charges/{charge}/annulation": "syndic comptable:partiel delegue:partiel",
+    "POST /acps/{acp}/charges/{charge}/paiement": "syndic comptable:décision delegue:décision",
+    "POST /acps/{acp}/appels": "syndic comptable:décision delegue:décision",
+    "POST /acps/{acp}/encaissements": "syndic comptable delegue:confié",
+    "POST /acps/{acp}/encaissements/{encaissement}/annulation": "syndic comptable delegue:confié",
+    "POST /acps/{acp}/exercices/{exercice}/rapports": "conseil commissaire",
+    "POST /acps/{acp}/exercices/{exercice}/cloture": "syndic",
+    "POST /acps/{acp}/pieces": (
+        "copro:partiel conseil:partiel commissaire:partiel syndic comptable:partiel delegue:confié admin:partiel"
+    ),
+    "POST /acps/{acp}/passations/{passation}/remise": "syndic:partiel",
+    "POST /acps/{acp}/ventes": "syndic",
+    "POST /acps/{acp}/ventes/{vente}/lien": "syndic",
+    "DELETE /acps/{acp}/ventes/{vente}/lien": "syndic",
+    "POST /acps/{acp}/ventes/{vente}/transfert": "syndic",
+    "POST /activation": "toute personne qui a un lien",
+    "POST /session": "toute personne inscrite",
+    "DELETE /session": "soi",
+    "POST /moi/second-facteur": "soi",
+    "PUT /moi/coordonnees": "soi",
+    "POST /moi/effacement": "soi, sans titre en cours",
+    "POST /acps": "l'administratrice",
+    "POST /personnes": "l'administratrice",
+    "POST /depannages": "l'administratrice",
+    "POST /depannages/{depannage}/fin": "l'administratrice",
+}
+# S4 : qui poste une annonce sur papier, et où.
+QUI_POSTE = {
+    "adresse_modifiee": ("l'administratrice", "l'ancienne et la nouvelle"),
+    "acces_ferme": ("l'exploitant", "l'adresse vérifiée"),
+    "courriel_modifie": (
+        "le syndic et le conseil ; l'administratrice, si nul autre ne peut la voir",
+        "non montrée au syndic ni au conseil",
+    ),
+    "les autres": ("le syndic et le conseil", "non montrée"),
+}
+# Les traces, hors de toute ACP (SEC-027). Durée à confirmer par un juriste.
+CONSERVATION = {
+    "gestes_du_serveur": "cinq ans",
+    "gestes_sur_les_fiches": "cinq ans",
+    "journal_des_gestes": "cinq ans",
+}
+
+
+def verifier_qui_poste(texte):
+    lues = [x for _, entetes, x in tables(texte) if entetes[:2] == ["Annonce", "Qui la poste"]]
+    if len(lues) != 1:
+        return ["qui poste : table absente, ou écrite deux fois"]
+    ecrit = {x[0].strip("`"): tuple(x[1:]) for x in lues[0]}
+    return [
+        f"« {nom} » se poste autrement : {ecrit.get(nom)} écrit, {QUI_POSTE.get(nom)} décidé"
+        for nom in sorted(ecrit.keys() | QUI_POSTE.keys())
+        if ecrit.get(nom) != QUI_POSTE.get(nom)
+    ]
+
+
+def verifier_conservation(archi):
+    lues = [x for _, entetes, x in tables(archi) if entetes == ["Trace", "Gardée"]]
+    ecrit = {x[0].strip("`"): x[1] for x in lues[0]} if lues else {}
+    return [
+        f"{nom} : gardée « {ecrit.get(nom)} », « {CONSERVATION.get(nom)} » décidé"
+        for nom in sorted(ecrit.keys() | CONSERVATION.keys())
+        if ecrit.get(nom) != CONSERVATION.get(nom)
+    ]
+
+
+def droit_d_ecrire(route, cases):
+    """Ce que la matrice donne, dans les mots de ECRITURES."""
+    if "/acps/{acp}" not in route:
+        return cases[2]
+    dits = zip(COLONNES, cases[2:], strict=False)
+    return " ".join(nom if c == "oui" else f"{nom}:{c}" for nom, c in dits if c != "non")
+
+
 def page_de(api, noeud, cherches):
     """Une page rend une liste : on regarde ce que ses éléments sont."""
     for ref in references(noeud):
@@ -536,6 +672,14 @@ def verifier_matrice(texte, api):
         if not route:
             continue
         vues.append(route[1])
+        if not route[1].startswith("GET "):
+            if route[1] not in ECRITURES:
+                ecarts.append(f"{route[1]} : droit d'écrire inconnu du gate")
+            elif droit_d_ecrire(route[1], cases) != ECRITURES[route[1]]:
+                ecarts.append(
+                    f"{route[1]} : droit d'écrire « {droit_d_ecrire(route[1], cases)} »,"
+                    f" « {ECRITURES[route[1]]} » décidé"
+                )
         if "/acps/{acp}" not in route[1]:
             continue
         if len(cases) != 10:
@@ -565,7 +709,7 @@ def verifier_matrice(texte, api):
     ecarts += [f"{r} absente de la matrice" for r in sorted(routes - set(vues))]
     ecarts += [f"{r} absente du contrat" for r in sorted(set(vues) - routes)]
     ecarts += [f"{r} écrite {vues.count(r)} fois" for r in sorted(set(vues)) if vues.count(r) > 1]
-    return ecarts
+    return ecarts + verifier_qui_poste(texte)
 
 
 COLONNES = (
@@ -1668,6 +1812,7 @@ def main(racine):
         ("codes", [] if openapi else verifier_codes(api, textes)),
         ("stories", [] if openapi else verifier_stories(stories, readme, prd, archi, api)),
         ("matrice", [] if openapi else verifier_matrice(matrice, api)),
+        ("conservation", verifier_conservation(archi)),
         ("parcours", [] if openapi else verifier_parcours(parcours, api, matrice, modele, prd)),
         ("exemples", [] if openapi else verifier_exemples(api, modele)),
         ("montants", verifier_montants(prd, modele, stories)),

@@ -6,6 +6,7 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import verifier as v
 
@@ -385,6 +386,44 @@ class Conception(unittest.TestCase):
     def test_matrice_depannage_qui_ecrit(self):
         route = "POST /acps/{acp}/jugements"
         self.vu(self.case(route, "depannage", "oui"), f"{route} : un dépannage est en lecture")
+
+    def test_matrice_droit_d_ecrire_change(self):
+        # Une case d'écriture ne change pas seule : le droit est aussi dans le gate.
+        titulaires = "POST /acps/{acp}/lots/{lot}/detentions"
+        for colonne in ("copro", "conseil", "syndic", "comptable", "delegue"):
+            with self.subTest(colonne=colonne):
+                self.vu(self.case(titulaires, colonne, "oui"), f"{titulaires} : droit d'écrire")
+        for route in ("POST /acps/{acp}/exercices/{exercice}/cloture", "POST /acps/{acp}/reprise"):
+            self.vu(self.case(route, "comptable", "oui"), f"{route} : droit d'écrire")
+        self.vu(self.case(titulaires, "admin", "partiel"), f"{titulaires} : droit d'écrire")
+        vus = self.matrice("`POST /personnes` | l'administratrice", "`POST /personnes` | soi")
+        self.vu(vus, "POST /personnes : droit d'écrire")
+
+    def test_matrice_ecriture_sans_droit_dans_le_gate(self):
+        route = "POST /acps/{acp}/ventes"
+        with mock.patch.dict(v.ECRITURES):
+            del v.ECRITURES[route]
+            self.vu(self.matrice(), f"{route} : droit d'écrire inconnu du gate")
+
+    def test_matrice_qui_poste(self):
+        self.vu(
+            self.matrice("| `adresse_modifiee` | l'administratrice |", "| `adresse_modifiee` | le syndic |"),
+            "« adresse_modifiee » se poste autrement",
+        )
+        self.vu(
+            self.matrice("| `acces_ferme` | l'exploitant |", "| `acces_ferme` | le syndic |"),
+            "« acces_ferme » se poste autrement",
+        )
+        self.vu(self.matrice("| l'adresse vérifiée |", "| l'ancienne |"), "se poste autrement")
+        self.vu(self.matrice("| Annonce | Qui la poste |", "| Avis | Qui |"), "qui poste : table absente")
+
+    def test_traces_gardees_cinq_ans(self):
+        self.assertEqual(v.verifier_conservation(self.archi), [])
+        for table in ("gestes_du_serveur", "gestes_sur_les_fiches", "journal_des_gestes"):
+            faux = self.archi.replace(f"| `{table}` | cinq ans |", f"| `{table}` | deux ans |")
+            self.vu(v.verifier_conservation(faux), f"{table} : gardée « deux ans »")
+            sans = self.archi.replace(f"| `{table}` | cinq ans |\n", "")
+            self.vu(v.verifier_conservation(sans), f"{table} : gardée")
 
     def test_matrice_case_en_moins(self):
         self.vu(self.matrice("| soi | non |", "| soi |"), "8 cases attendues")

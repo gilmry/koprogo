@@ -3672,7 +3672,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente",
-        "description": "Sans « vente » : inscrit les premiers titulaires d'un lot. Refusé si le lot en a déjà : tout changement passe par un constat du syndic (C8). Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Seuls passent les appels d'un exercice encore ouvert. Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte, sauf dans un exercice clos, qui ne change jamais : le partage commence alors au premier jour du plus ancien exercice ouvert, ou à la jouissance si elle vient après, et le roulement change de main dans cet exercice (C8). L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite (A5). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
+        "description": "Sans « vente » : inscrit les premiers titulaires d'un lot. Refusé si le lot en a déjà : tout changement passe par un constat du syndic (C8). Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Toutes les dates sont revérifiées : si la reprise a été corrigée et tombe désormais après l'acte, le refus est le même qu'au constat (C8). Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Seuls passent les appels d'un exercice encore ouvert. Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte, sauf dans un exercice clos, qui ne change jamais : le partage commence alors au premier jour du plus ancien exercice ouvert, ou à la jouissance si elle vient après, et le roulement change de main dans cet exercice (C8). L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite (A5). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -3782,7 +3782,7 @@
             }
           },
           "422": {
-            "description": "Les parts ne font pas un entier, le constat à confirmer manque, ou le lot a déjà un titulaire.",
+            "description": "Les parts ne font pas un entier, le constat à confirmer manque, le lot a déjà un titulaire, ou l'acte est d'avant la reprise.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3815,6 +3815,15 @@
                       "code": "regle_non_respectee",
                       "message": "Ce lot a déjà un titulaire.",
                       "action": "Demandez au syndic de constater la vente ou le transfert.",
+                      "regle": "C8"
+                    }
+                  },
+                  "avant_la_reprise": {
+                    "summary": "La reprise a été corrigée depuis le constat : l'acte est maintenant d'avant elle",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "L'acte est daté d'avant la reprise des comptes, le 1er juillet 2027. Rien n'est confirmé.",
+                      "action": "Demandez au syndic de vérifier la date de l'acte et celle de la reprise.",
                       "regle": "C8"
                     }
                   }
@@ -12660,7 +12669,7 @@
             }
           },
           "422": {
-            "description": "Une charge est encore en brouillon, ou une vente attend sa confirmation.",
+            "description": "Une charge est encore en brouillon, un exercice plus ancien est ouvert, ou une vente attend sa confirmation.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12674,6 +12683,15 @@
                       "message": "Une charge est encore en brouillon.",
                       "action": "Validez-la ou annulez-la.",
                       "regle": "A1"
+                    }
+                  },
+                  "dans_l_ordre": {
+                    "summary": "Un exercice plus ancien est encore ouvert",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "L'exercice 2027 est encore ouvert : il se clôt avant 2028.",
+                      "action": "Clôturez d'abord l'exercice 2027.",
+                      "regle": "C20"
                     }
                   },
                   "vente_a_confirmer": {
@@ -14809,11 +14827,16 @@
                 "schema": {
                   "$ref": "#/components/schemas/SansSuite"
                 },
-                "example": {
-                  "constat": "0193f0a1-7c00-7000-8000-0000000000e4",
-                  "constate_le": "2027-06-18T09:00:00+02:00",
-                  "motif": "L'acte n'a pas été signé.",
-                  "remplace": "0193f0a1-7c00-7000-8000-0000000000e2"
+                "examples": {
+                  "sans_suite": {
+                    "summary": "Le dernier constat de la vente, dit sans suite",
+                    "value": {
+                      "constat": "0193f0a1-7c00-7000-8000-0000000000e4",
+                      "constate_le": "2027-06-18T09:00:00+02:00",
+                      "motif": "L'acte n'a pas été signé.",
+                      "remplace": "0193f0a1-7c00-7000-8000-0000000000e2"
+                    }
+                  }
                 }
               }
             }

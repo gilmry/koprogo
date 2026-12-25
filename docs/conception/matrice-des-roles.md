@@ -226,8 +226,6 @@ Inscrire la situation de départ : le syndic, même échu (M2).
   montrée qu'à elle, et au syndic et au conseil, qui la postent. L'administratrice ne lit pas les annonces d'une ACP. Elle
   reçoit seulement celle qui naît de son geste sur une fiche, dans la réponse à ce geste : pour un courriel, si nul autre ne
   peut la voir ; pour une adresse, toujours.
-- **Qui poste** : l'administratrice, pour une adresse corrigée, à l'ancienne et à la nouvelle. L'exploitant, pour l'avis d'un
-  accès fermé, à l'adresse vérifiée. Le syndic et le conseil voient ces deux annonces, sans adresse. Ils postent les autres.
 - **Lire une vente** : le nom des acquéreurs, jamais leur adresse ni leur courriel, pas même pour le syndic qui les a
   envoyés (S1). Il en va de même des personnes citées dans les points d'une requête. Les constats remplacés
   (`constats_remplaces`) ne se lisent que par le syndic : tout autre lecteur du dossier ne voit que le dernier (C8).
@@ -235,6 +233,20 @@ Inscrire la situation de départ : le syndic, même échu (M2).
   refusé (C8). La réponse lui dit, assemblée par assemblée, quelle procuration est à vérifier (C13).
 - **Passation** : le syndic sortant remet. Sans successeur, le président de la dernière assemblée
   reçoit et lit (M6).
+
+### Qui poste une annonce
+
+Une annonce part sur papier quand la personne n'a pas de courriel, ou quand il est à confirmer (S4). Cette table est la
+seule à dire qui la poste ; les autres documents y renvoient, et le gate la relit.
+
+| Annonce | Qui la poste | À quelle adresse |
+|---|---|---|
+| `adresse_modifiee` | l'administratrice | l'ancienne et la nouvelle |
+| `acces_ferme` | l'exploitant | l'adresse vérifiée |
+| `courriel_modifie` | le syndic et le conseil ; l'administratrice, si nul autre ne peut la voir | non montrée au syndic ni au conseil |
+| les autres | le syndic et le conseil | non montrée |
+
+`acces_ferme` : il s'agit de l'avis à la personne. Le syndic et le conseil voient les deux premières annonces, sans adresse.
 
 ## Hors d'une ACP
 

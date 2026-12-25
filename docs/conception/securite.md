@@ -241,8 +241,9 @@ Menace : prendre l'identité d'une personne par son courriel, ou apprendre qui e
 Même geste, mêmes conditions et même trace que pour un courriel : titre, code récent, motif, version de la fiche, compte pas
 ouvert. Un geste change une seule chose, le courriel ou l'adresse.
 
-**Annonce `adresse_modifiee`** : à la personne seule, sur papier, jamais par courriel. L'administratrice la poste elle-même, à
-l'ancienne et à la nouvelle adresse. Le syndic et le conseil voient seulement qu'une adresse a changé, sans la lire.
+**Annonce `adresse_modifiee`** : à la personne seule, sur papier, jamais par courriel. Qui la poste, et où, est dans la
+[matrice](matrice-des-roles.md#qui-poste-une-annonce). Le syndic et le conseil voient seulement qu'une adresse a changé, sans
+la lire.
 
 | Où | Texte |
 |---|---|
@@ -339,8 +340,8 @@ KoproGo. » Rien ne part à un courriel à confirmer.
 second facteur.
 
 - **Destinataires de `acces_ferme`** : dans les ACP, les mêmes que pour `second_facteur_retire`. Si aucun titre n'exige le
-  second facteur, la personne seule. Elle est prévenue sur papier dans tous les cas. L'exploitant poste cet avis, à l'adresse
-  vérifiée. Les ACP voient seulement l'annonce. Rien ne part à l'ancien courriel.
+  second facteur, la personne seule. Elle est prévenue sur papier dans tous les cas ; qui poste cet avis est dans
+  la [matrice](matrice-des-roles.md#qui-poste-une-annonce). Les ACP voient seulement l'annonce. Rien ne part à l'ancien courriel.
 - **Adresse vérifiée** : la commande la reçoit avec le motif, l'inscrit dans la fiche et efface le téléphone. Sans elle, elle refuse.
 - **Liens de vente** : ceux qui ont été créés sous cet accès sont retirés, dans chaque ACP. Le syndic en remet un autre.
 - **Liste à relire** : les délégations et les changements de compte bancaire faits sous cet accès. L'ACP, l'identifiant de

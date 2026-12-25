@@ -270,9 +270,9 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 - **L'usage du lien prend le même verrou.** Le lien d'abord, le compte est ouvert et le geste est refusé. Le geste d'abord,
   l'ancien lien est refusé.
 - **Corriger l'adresse** suit le même ordre et le même verrou. Ni le courriel, ni son lien, ni son délai ne changent.
-- **Annonces d'une adresse corrigée** : l'administratrice la reçoit toujours dans la réponse, et la poste elle-même, à
-  l'ancienne et à la nouvelle adresse. Dans chaque ACP où la personne a un titre, le syndic et le conseil voient seulement
-  qu'une adresse a changé, sans la lire. Limite de la 0.1.0 : aucune réponse ne montre l'ancienne adresse.
+- **Annonces d'une adresse corrigée** : l'administratrice la reçoit toujours dans la réponse. Dans chaque ACP où la personne a un
+  titre, le syndic et le conseil voient seulement qu'une adresse a changé, sans la lire. Qui poste est dans la
+  [matrice](matrice-des-roles.md#qui-poste-une-annonce). Limite de la 0.1.0 : aucune réponse ne montre l'ancienne adresse.
 - **Annonces d'un courriel** : une par ACP où la personne a un titre, à elle seule. Le syndic et le conseil voient qu'il faut la poster.
   Si la personne n'a aucun titre, ou si dans une de ses ACP nul autre au syndic ou au conseil n'a de compte ouvert, la
   réponse la rend à l'administratrice (`annonce_a_poster`). Le serveur ne lit dans l'ACP que ce oui ou non.
@@ -510,8 +510,8 @@ En une transaction :
 La fiche reste, sans courriel. Les titres et les actes validés ne bougent pas. L'administratrice peut ensuite saisir un
 courriel, comme au § 4. La commande attend que la ligne du journal soit sortie, et dit si elle ne l'est pas encore.
 
-**L'avis sur papier** : l'exploitant le poste lui-même, à l'adresse vérifiée. Les ACP voient seulement l'annonce, dans les
-mêmes cas que pour un second facteur retiré.
+**L'avis sur papier** : qui le poste, et où, est dans la [matrice](matrice-des-roles.md#qui-poste-une-annonce). Les ACP voient
+seulement l'annonce, dans les mêmes cas que pour un second facteur retiré.
 
 ### Règles communes
 
@@ -536,13 +536,18 @@ mêmes cas que pour un second facteur retiré.
 
 ### Garder les traces cinq ans
 
-`gestes_du_serveur`, `gestes_sur_les_fiches` et `journal_des_gestes` se gardent cinq ans, durée à confirmer par un juriste.
-Une ligne se lit encore à cinq ans, et disparaît le lendemain.
+Durées à confirmer par un juriste. Une ligne se lit encore le jour où sa durée finit, et disparaît le lendemain.
+
+| Trace | Gardée |
+|---|---|
+| `gestes_du_serveur` | cinq ans |
+| `gestes_sur_les_fiches` | cinq ans |
+| `journal_des_gestes` | cinq ans |
 
 - **Qui supprime** : le compte propriétaire, par une étape à part, à côté de `migrate`, que Sluis lance chaque jour. Le
   serveur ne le fait pas : son compte ne peut rien supprimer dans ces tables.
-- **Ce que la base tient** : un déclencheur refuse toute suppression d'une ligne de moins de cinq ans, même à ce compte, et
-  toute modification.
+- **Ce que la base tient** : un déclencheur refuse toute suppression d'une ligne avant la fin de sa durée, même à ce
+  compte, et toute modification.
 
 ### Après une restauration
 
