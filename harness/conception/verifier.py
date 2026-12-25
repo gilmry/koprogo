@@ -161,6 +161,12 @@ GESTES_SENSIBLES = {
     "changer son courriel": ("PUT /moi/coordonnees",),
     "remplacer son second facteur": ("POST /moi/second-facteur",),
     "changer le courriel ou l'adresse d'une fiche": ("POST /personnes",),
+    "constater un transfert ou une correction ou les dire sans suite": (
+        "POST /acps/{acp}/ventes/{vente}/transfert",
+    ),
+    "clore un titre ou retirer une délégation": ("POST /acps/{acp}/titres/{titre}/cloture",),
+    "valider un acte de base": ("POST /acps/{acp}/actes-de-base/{acte}/validation",),
+    "inscrire le mandataire d'un lot": ("POST /acps/{acp}/lots/{lot}/mandataire",),
 }
 # Un geste sur une fiche change le courriel ou l'adresse, et rien d'autre (A5).
 GESTE_SUR_FICHE = {"personne", "version", "motif"}

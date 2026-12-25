@@ -174,6 +174,10 @@ Un test `@security` compte seulement si, la protection retirée, il **échoue**.
 | Changer son courriel | `PUT /moi/coordonnees` |
 | Remplacer son second facteur. Préparer le premier ne l'est pas | `POST /moi/second-facteur` |
 | Changer le courriel ou l'adresse d'une fiche dont le compte n'est pas ouvert. Inscrire une personne ne l'est pas | `POST /personnes` |
+| Constater une vente, un autre transfert ou une correction, ou les dire sans suite | `POST /acps/{acp}/ventes/{vente}/transfert` |
+| Clore un titre, retrait d'une délégation compris | `POST /acps/{acp}/titres/{titre}/cloture` |
+| Valider un acte de base. En écrire ou en corriger le brouillon ne l'est pas | `POST /acps/{acp}/actes-de-base/{acte}/validation` |
+| Inscrire le mandataire d'un lot | `POST /acps/{acp}/lots/{lot}/mandataire` |
 
 Un code trop ancien donne un refus qui le dit : on se reconnecte, puis on recommence. Celui qui n'a pas de second facteur
 redonne son mot de passe. Corriger soi-même son adresse ou son téléphone n'est pas un geste sensible. Chaque ligne a son
