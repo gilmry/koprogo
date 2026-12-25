@@ -1172,13 +1172,52 @@
         "tags": [
           "Titres et accès"
         ],
-        "summary": "Inscrire une personne",
+        "summary": "Inscrire une personne, ou saisir son courriel tant que son compte n'est pas ouvert",
+        "description": "Quatre gestes, à l'administratrice seule. Sans « personne » : inscrire. Avec « personne » : ajouter ou remplacer le courriel de cette fiche, ou le retirer avec « retirer_courriel ». Ces trois gestes demandent un motif et une session de moins de quinze minutes, ouverte avec un code. Ils ne changent rien d'autre dans la fiche : tout autre champ est refusé. Tout courriel saisi ici est « à confirmer » jusqu'à l'usage de son lien d'activation. D'ici là, seuls ce lien et son renvoi y partent, le reste part sur papier. Remplacer ou retirer annule aussitôt l'ancien lien et efface l'ancien courriel. Jamais confirmé, un courriel s'efface quatre-vingt-dix jours après sa saisie. Un nouveau lien ne prolonge pas ce délai. Une fois le compte ouvert, seule la personne change son courriel. Un courriel ne sert qu'à une fiche, confirmé ou non. Le titre et le code récent sont vérifiés avant tout le reste : toute autre personne reçoit le même refus, que le courriel soit connu ou non. Refusé, le geste ne change ni la fiche, ni le lien en cours (A5, S4).",
         "x-exigences": [
           "FR-002"
         ],
         "responses": {
+          "200": {
+            "description": "Courriel ajouté, remplacé ou retiré. Le reste de la fiche est inchangé.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FicheModifiee"
+                },
+                "examples": {
+                  "le_syndic_poste": {
+                    "summary": "Le syndic ou le conseil voit qu'il faut poster l'annonce",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000033",
+                      "nature": "humain",
+                      "nom": "Omar Exemple",
+                      "activee": false,
+                      "courriel_a_confirmer": true,
+                      "version": 2
+                    }
+                  },
+                  "a_poster": {
+                    "summary": "Personne d'autre ne peut la voir : l'administratrice la poste",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000033",
+                      "nature": "humain",
+                      "nom": "Omar Exemple",
+                      "activee": false,
+                      "courriel_a_confirmer": false,
+                      "version": 4,
+                      "annonce_a_poster": {
+                        "le": "2027-04-14T09:00:00+02:00",
+                        "texte": "Le courriel inscrit sur votre fiche KoproGo a été retiré le 14 avril 2027 à 9 h, par l'administratrice. Vous recevez tout sur papier. Si cela vous surprend, demandez-lui, autrement que par KoproGo."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
           "201": {
-            "description": "Réussi",
+            "description": "Personne inscrite.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1188,7 +1227,9 @@
                   "identifiant": "0193f0a1-7c00-7000-8000-000000000034",
                   "nature": "humain",
                   "nom": "Claire Exemple",
-                  "activee": false
+                  "activee": false,
+                  "courriel_a_confirmer": true,
+                  "version": 1
                 }
               }
             }
@@ -1209,17 +1250,31 @@
             }
           },
           "403": {
-            "description": "Le titre utilisé ne permet pas cette action.",
+            "description": "Ce geste demande le titre d'administratrice, ou un code récent.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Seule l'administratrice peut faire cette inscription.",
-                  "action": "Demandez-lui de l'inscrire.",
-                  "regle": "S6"
+                "examples": {
+                  "titre_insuffisant": {
+                    "summary": "Une autre personne que l'administratrice, que le courriel soit connu ou non",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Seule l'administratrice peut faire cette inscription.",
+                      "action": "Demandez-lui de l'inscrire.",
+                      "regle": "S6"
+                    }
+                  },
+                  "code_recent": {
+                    "summary": "Ajouter, remplacer ou retirer, avec un code de plus de quinze minutes",
+                    "value": {
+                      "code": "code_recent_requis",
+                      "message": "Changer le courriel d'une fiche demande de confirmer que c'est bien vous.",
+                      "action": "Reconnectez-vous avec votre code, puis recommencez.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }
@@ -1231,26 +1286,74 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "etat_change",
-                  "message": "Cet élément a changé depuis votre lecture.",
-                  "action": "Relisez-le, puis recommencez."
+                "examples": {
+                  "etat_change": {
+                    "summary": "Deux gestes en même temps sur la même fiche : un seul passe, un seul lien part",
+                    "value": {
+                      "code": "etat_change",
+                      "message": "Cette fiche a changé depuis votre lecture. Rien n'est modifié.",
+                      "action": "Cherchez de nouveau la personne, puis recommencez."
+                    }
+                  }
                 }
               }
             }
           },
           "422": {
-            "description": "Un champ est absent ou incorrect.",
+            "description": "Un champ est absent ou incorrect, ou la règle du courriel n'est pas respectée.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "champ_invalide",
-                  "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué.",
-                  "champ": "nom"
+                "examples": {
+                  "champ_invalide": {
+                    "summary": "Un champ absent ou incorrect",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Un champ est absent ou incorrect.",
+                      "action": "Corrigez le champ indiqué.",
+                      "champ": "nom"
+                    }
+                  },
+                  "motif_absent": {
+                    "summary": "Ajouter, remplacer ou retirer sans motif",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Dites pourquoi vous changez ce courriel.",
+                      "action": "Ajoutez un motif, sans nommer personne.",
+                      "champ": "motif",
+                      "regle": "S4"
+                    }
+                  },
+                  "autre_champ": {
+                    "summary": "Un autre nom envoyé avec un courriel : la fiche ne change pas",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Ce geste ne change que le courriel. Rien n'est modifié.",
+                      "action": "Retirez le champ indiqué.",
+                      "champ": "nom",
+                      "regle": "A5"
+                    }
+                  },
+                  "compte_ouvert": {
+                    "summary": "Le compte est ouvert",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Le compte de cette personne est ouvert : elle seule change son courriel. Rien n'est modifié.",
+                      "action": "Demandez-lui de le changer elle-même.",
+                      "regle": "A5"
+                    }
+                  },
+                  "courriel_deja_pris": {
+                    "summary": "Une autre fiche porte ce courriel, confirmé ou à confirmer. Vaut aussi à l'inscription",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Une autre fiche porte déjà ce courriel. Rien n'est modifié, aucun lien n'est parti.",
+                      "action": "Remplacez ou retirez d'abord celui de la fiche fausse, ou inscrivez cette personne sans courriel.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }
@@ -1264,13 +1367,63 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PersonneDemande"
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/PersonneDemande"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CourrielDeFiche"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RetraitDeCourriel"
+                  }
+                ]
               },
-              "example": {
-                "nature": "humain",
-                "nom": "Claire Exemple",
-                "adresse": "Avenue du Parc 2, 1000 Bruxelles",
-                "courriel": "claire@exemple.invalid"
+              "examples": {
+                "inscrire": {
+                  "summary": "Inscrire une personne",
+                  "value": {
+                    "nature": "humain",
+                    "nom": "Claire Exemple",
+                    "adresse": "Avenue du Parc 2, 1000 Bruxelles",
+                    "courriel": "claire@exemple.invalid"
+                  }
+                },
+                "ajouter": {
+                  "summary": "Ajouter un courriel à une fiche qui n'en a pas",
+                  "value": {
+                    "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                    "version": 1,
+                    "courriel": "omar@exemple.invalid",
+                    "motif": "Demande signée, reçue le 12 avril."
+                  }
+                },
+                "remplacer": {
+                  "summary": "Remplacer un courriel à confirmer",
+                  "value": {
+                    "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                    "version": 2,
+                    "courriel": "omar.exemple@exemple.invalid",
+                    "motif": "Adresse mal recopiée."
+                  }
+                },
+                "retirer": {
+                  "summary": "Retirer un courriel à confirmer",
+                  "value": {
+                    "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                    "version": 3,
+                    "retirer_courriel": true,
+                    "motif": "La personne préfère le papier."
+                  }
+                },
+                "acheteur_sans_courriel": {
+                  "summary": "Un acheteur dont le courriel est déjà sur la fiche d'une autre personne : inscrit sans courriel, la vente se confirme ensuite",
+                  "value": {
+                    "nature": "humain",
+                    "nom": "Ida Exemple",
+                    "adresse": "Rue des Tilleuls 1, 1000 Bruxelles"
+                  }
+                }
               }
             }
           }
@@ -1299,7 +1452,17 @@
                       "identifiant": "0193f0a1-7c00-7000-8000-000000000034",
                       "nature": "humain",
                       "nom": "Claire Exemple",
-                      "activee": false
+                      "activee": false,
+                      "courriel_a_confirmer": true,
+                      "version": 1
+                    },
+                    {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000033",
+                      "nature": "humain",
+                      "nom": "Omar Exemple",
+                      "activee": false,
+                      "courriel_a_confirmer": false,
+                      "version": 1
                     }
                   ],
                   "suivant": "curseur-opaque"
@@ -3425,7 +3588,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente",
-        "description": "Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte.",
+        "description": "Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte. L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite (A5).",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -5863,6 +6026,7 @@
           "Assemblée"
         ],
         "summary": "Accepter ou refuser le courriel",
+        "description": "Déposé par la personne elle-même. Un courriel confirmé ne vaut pas accord : sans accord, la convocation part par recommandé (G2). Un accès fermé par la commande du serveur met fin à l'accord dans toutes ses ACP : il faut en déposer un autre (S5).",
         "x-exigences": [
           "FR-021"
         ],
@@ -9303,7 +9467,7 @@
           "Comptes"
         ],
         "summary": "Appeler les fonds d'une période",
-        "description": "Des mois entiers du même exercice, chacun appelé une seule fois par budget (C3). Refusé tant que les comptes de l'ACP ne sont pas inscrits. Une annonce prévient chaque personne concernée. Avec « renvoie » : l'ACP a changé de compte, les appels non soldés repartent avec le nouveau. L'annonce le dit. Pour un budget extraordinaire, le serveur lit le dossier de vente pour savoir qui est appelé, du vendeur ou de l'acheteur (C13).",
+        "description": "Des mois entiers du même exercice, chacun appelé une seule fois par budget (C3). Refusé tant que les comptes de l'ACP ne sont pas inscrits. Une annonce prévient chaque personne concernée. Avec « renvoie » : l'ACP a changé de compte, les appels non soldés repartent avec le nouveau. L'annonce le dit. Pour un budget extraordinaire, le serveur lit le dossier de vente pour savoir qui est appelé, du vendeur ou de l'acheteur (C13). À une personne sans courriel, ou dont le courriel est à confirmer, l'appel est à poster (A5).",
         "x-exigences": [
           "FR-033",
           "FR-046"
@@ -12691,7 +12855,7 @@
           "Dossier"
         ],
         "summary": "Lire les annonces",
-        "description": "L'exemple est la lecture d'un membre du conseil.",
+        "description": "L'exemple est la lecture d'un membre du conseil. Une annonce à une seule personne, « courriel_modifie » par exemple, n'est rendue qu'à elle, et au syndic et au conseil, qui la postent. Chaque ACP où elle a un titre a la sienne (S4).",
         "x-exigences": [
           "FR-046"
         ],
@@ -12705,6 +12869,25 @@
                 },
                 "example": {
                   "elements": [
+                    {
+                      "le": "2027-04-19T14:00:00+02:00",
+                      "nature": "acces_ferme",
+                      "texte": "L'accès de Bruno Exemple à KoproGo a été fermé le 19 avril 2027 à 14 h, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP avant d'avoir activé un nouvel accès. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
+                      "courriel": "envoye",
+                      "a_poster": [
+                        "0193f0a1-7c00-7000-8000-000000000031",
+                        "0193f0a1-7c00-7000-8000-000000000033"
+                      ]
+                    },
+                    {
+                      "le": "2027-04-13T09:30:00+02:00",
+                      "nature": "courriel_modifie",
+                      "texte": "Un courriel a été ajouté à la fiche KoproGo d'Omar Exemple le 13 avril 2027 à 9 h 30, par l'administratrice. Tout reste envoyé sur papier jusqu'à l'usage du lien d'activation. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
+                      "courriel": "papier",
+                      "a_poster": [
+                        "0193f0a1-7c00-7000-8000-000000000033"
+                      ]
+                    },
                     {
                       "le": "2027-04-12T10:15:00+02:00",
                       "nature": "second_facteur_retire",
@@ -15423,7 +15606,7 @@
             "type": "string",
             "example": "claire@exemple.invalid",
             "format": "email",
-            "description": "Absent : la personne est inscrite sans compte et reçoit tout sur papier. Un syndic en a toujours un.",
+            "description": "Absent : la personne est inscrite sans compte et reçoit tout sur papier. Présent : il est « à confirmer » jusqu'à l'usage de son lien d'activation. Un syndic s'inscrit avec un courriel, même à confirmer ; ensuite, il peut ne plus en avoir (A5).",
             "minLength": 1,
             "maxLength": 254
           },
@@ -15435,6 +15618,87 @@
           }
         }
       },
+      "CourrielDeFiche": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Ajouter ou remplacer le courriel d'une fiche dont le compte n'est pas ouvert. Rien d'autre ne change (A5).",
+        "required": [
+          "personne",
+          "version",
+          "courriel",
+          "motif"
+        ],
+        "properties": {
+          "personne": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000033",
+            "description": "La fiche visée. Son compte n'est pas ouvert."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "example": 1,
+            "description": "La version de la fiche lue. Si elle a changé, le geste est refusé."
+          },
+          "courriel": {
+            "type": "string",
+            "example": "omar@exemple.invalid",
+            "format": "email",
+            "minLength": 1,
+            "maxLength": 254,
+            "description": "Il sera « à confirmer ». Un nouveau lien y part."
+          },
+          "motif": {
+            "type": "string",
+            "example": "Demande signée, reçue le 12 avril.",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Gardé dans la trace, jamais montré dans l'annonce. Sans nommer personne."
+          }
+        }
+      },
+      "RetraitDeCourriel": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Retirer un courriel à confirmer. La personne reçoit tout sur papier (A5).",
+        "required": [
+          "personne",
+          "version",
+          "retirer_courriel",
+          "motif"
+        ],
+        "properties": {
+          "personne": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000033",
+            "description": "La fiche visée. Son compte n'est pas ouvert."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "example": 1,
+            "description": "La version de la fiche lue. Si elle a changé, le geste est refusé."
+          },
+          "retirer_courriel": {
+            "type": "boolean",
+            "const": true,
+            "example": true
+          },
+          "motif": {
+            "type": "string",
+            "example": "Demande signée, reçue le 12 avril.",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Gardé dans la trace, jamais montré dans l'annonce. Sans nommer personne."
+          }
+        }
+      },
       "Personne": {
         "type": "object",
         "additionalProperties": false,
@@ -15442,7 +15706,9 @@
           "identifiant",
           "nature",
           "nom",
-          "activee"
+          "activee",
+          "courriel_a_confirmer",
+          "version"
         ],
         "properties": {
           "identifiant": {
@@ -15464,7 +15730,93 @@
           },
           "activee": {
             "type": "boolean",
-            "example": true
+            "example": true,
+            "description": "Le compte est ouvert : la personne a utilisé son lien d'activation."
+          },
+          "courriel_a_confirmer": {
+            "type": "boolean",
+            "example": false,
+            "description": "Un courriel est saisi, et son lien n'a pas encore servi. Faux sans courriel, ou une fois le compte ouvert. Le courriel lui-même n'est jamais rendu."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "example": 1,
+            "description": "À renvoyer pour ajouter, remplacer ou retirer un courriel."
+          }
+        }
+      },
+      "FicheModifiee": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "identifiant",
+          "nature",
+          "nom",
+          "activee",
+          "courriel_a_confirmer",
+          "version"
+        ],
+        "properties": {
+          "identifiant": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000002"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "humain",
+              "societe"
+            ],
+            "example": "humain"
+          },
+          "nom": {
+            "type": "string",
+            "example": "Claire Exemple"
+          },
+          "activee": {
+            "type": "boolean",
+            "example": true,
+            "description": "Le compte est ouvert : la personne a utilisé son lien d'activation."
+          },
+          "courriel_a_confirmer": {
+            "type": "boolean",
+            "example": false,
+            "description": "Un courriel est saisi, et son lien n'a pas encore servi. Faux sans courriel, ou une fois le compte ouvert. Le courriel lui-même n'est jamais rendu."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "example": 1,
+            "description": "À renvoyer pour ajouter, remplacer ou retirer un courriel."
+          },
+          "annonce_a_poster": {
+            "$ref": "#/components/schemas/AnnonceAPoster",
+            "description": "Présente seulement si la personne n'a de titre dans aucune ACP, ou si, dans une de ses ACP, nul autre au syndic ou au conseil n'a de compte ouvert. Une seule lettre suffit, même pour plusieurs ACP. L'administratrice ne lit aucune autre annonce (S1, S4)."
+          }
+        },
+        "description": "La fiche après le geste sur son courriel."
+      },
+      "AnnonceAPoster": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "L'annonce née de ce geste, à poster à la personne. Elle ne montre ni le courriel, ni le motif.",
+        "required": [
+          "le",
+          "texte"
+        ],
+        "properties": {
+          "le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-04-14T09:00:00+02:00"
+          },
+          "texte": {
+            "type": "string",
+            "example": "Le courriel inscrit sur votre fiche KoproGo a été retiré le 14 avril 2027 à 9 h, par l'administratrice."
           }
         }
       },
@@ -20608,10 +20960,12 @@
               "appel",
               "decision_anterieure",
               "compte_de_l_acp",
-              "second_facteur_retire"
+              "second_facteur_retire",
+              "acces_ferme",
+              "courriel_modifie"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » vient en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. Si son titre n'exige pas de second facteur, elle ne va qu'à la personne (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Une annonce à une seule personne n'est montrée qu'à elle, et au syndic et au conseil, qui la postent. Elle ne montre ni le courriel, ni le motif (S4)."
           },
           "texte": {
             "type": "string",
@@ -20626,7 +20980,7 @@
               "papier"
             ],
             "example": "envoye",
-            "description": "« papier » : la personne n'a pas de courriel."
+            "description": "« papier » : la personne n'a pas de courriel, ou il est à confirmer (A5)."
           },
           "objet": {
             "type": "string",
@@ -20641,7 +20995,7 @@
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000033"
             },
-            "description": "Les personnes sans courriel, à prévenir sur papier. Montré au syndic et au conseil, sans adresse (S4)."
+            "description": "Les personnes sans courriel, ou dont le courriel est à confirmer, à prévenir sur papier. Montré au syndic et au conseil, sans adresse (S4)."
           }
         },
         "description": "Inscrite dans la même transaction que l'acte. Le courriel ne contient ni montant, ni IBAN, ni donnée d'une autre personne."
@@ -22103,7 +22457,8 @@
               "courriel",
               "recommande"
             ],
-            "example": "courriel"
+            "example": "courriel",
+            "description": "« recommande » : la personne n'a pas déposé son accord, n'a pas de courriel, ou le sien est à confirmer (A5, G2)."
           },
           "nom": {
             "type": "string",
