@@ -59,5 +59,6 @@ article:not(.film):not(.version) { padding: 20px 0 8px; border-top: 1px solid va
 @media (min-width: 640px) { .chiffres { grid-template-columns: repeat(4, 1fr); } .film { grid-template-columns: 150px 1fr; } .vignette { width: 150px; height: 220px; } dialog video { max-width: 460px; margin: 0 auto; } }
 
 .pitch video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 14px 0 4px; border-radius: 10px; background: var(--nuit); } .pitch h3 { margin-top: 18px; }
+.paroles p { margin: 14px 0 0; line-height: 1.6; }
 .sauts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .sauts button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1.5px solid var(--marque); background: #fff; color: var(--marque); cursor: pointer; } .sauts button:hover { background: #e0efe6; } .sauts span { font-weight: 400; color: var(--encre2); font-variant-numeric: tabular-nums; }
