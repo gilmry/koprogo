@@ -151,7 +151,7 @@ function convoquer() {
   return h`<div class="montre" data-lit="${UNE}" style="display:grid;gap:20px"><h1>Convoquer l'assemblée</h1><p>${heureDe(a)}. ${unOuDes(a.points.length, "point", "points")} à l'ordre du jour.</p>
     <div class="note ${court ? "grave" : ""}"><b>Il reste ${unOuDes(reste, "jour", "jours")} avant l'assemblée.</b><p>${court ? "Il en faut quinze. Reportez l'assemblée, ou écrivez pourquoi c'est urgent." : "Il en faut quinze au moins : vous êtes dans les temps."}</p></div>
     ${r && !r.envoyee_le ? h`<section><h2>À qui, et comment</h2>${destinataires(r.destinataires)}<div class="boutons"><button type="button" class="bouton" data-faire="piece" data-par="${UNE}" data-nom="la convocation, en brouillon">Relire la convocation</button><button type="button" class="bouton" data-faire="piece" data-par="${UNE}" data-nom="l'affiche pour les occupants">Relire l'affiche</button></div></section>` : formulaire("apercu", CONVOQUER, "Voir qui la reçoit", h`<p>Rien ne part encore.</p>`)}
-    ${formulaire(c, CONVOQUER, "Envoyer la convocation", champ(c, "consultation_documents", "Où consulter les documents", { long: true, defaut: `Dans KoproGo, page Dossier. Sur papier, ${role() === "syndic" ? "chez le syndic, " : ""}sur rendez-vous.` }), champ(c, "motif_urgence", "Pourquoi c'est urgent", { long: true, aide: "Seulement si le délai est plus court que quinze jours. Tous le liront." }), h`<p class="petit">Une fois partie, la convocation ne se modifie plus.</p>`)}
+    ${formulaire(c, CONVOQUER, "Envoyer la convocation", champ(c, "consultation_documents", "Où consulter les documents", { long: true, defaut: `Dans KoproGo, page Dossier. Sur papier, ${role() === "syndic" ? "chez le syndic, " : ""}sur rendez-vous.` }), court && champ(c, "motif_urgence", "Pourquoi c'est urgent", { long: true, aide: "Tous le liront." }), h`<p class="petit">Une fois partie, la convocation ne se modifie plus.</p>`)}
     ${role() !== "syndic" && h`<div class="note"><b>Vous voyez les noms, pas les adresses.</b><p>${peut(LISTE) ? "Pour poster un recommandé, demandez la liste des participants." : "Il en faut une pour poster un recommandé."}</p></div>`}${role() !== "syndic" && (peut(LISTE) ? participants(false) : aEcrire("Où trouver les adresses à qui poster ?", "Sous le titre du conseil, la liste des participants n'est pas ouverte."))}</div>`;
 }
 const destinataires = (l) => { const poste = l.filter((d) => d.canal === "recommande"), mail = l.filter((d) => d.canal === "courriel"); return h`<ul class="liste">${mail.length > 0 && h`<li><b>${mail.length === 1 ? "Un courriel part" : `${mail.length} courriels partent`} tout seuls</b><span>${enFil(mail.map((d) => d.nom))}</span></li>`}${poste.length > 0 && h`<li data-etat="convocation_a_poster"><b>${poste.length === 1 ? "Un recommandé est à poster" : `${poste.length} recommandés sont à poster`}</b><span>${enFil(poste.map((d) => d.nom))}</span><span class="petit">Pas de courriel, ou pas d'accord pour le courriel.</span></li>`}</ul>`; };
@@ -179,8 +179,9 @@ function compte(prefixe, sur, v) {
 }
 const recompter = (f) => { const p = f?.querySelector("[data-compte]"); if (p) p.textContent = compte(p.dataset.compte, p.dataset.sur, valeursDe(f)); };
 document.addEventListener("change", (e) => recompter(e.target.closest("form[data-cle]")));
-FAIRE.touspour = (b) => { const f = b.closest("form"); for (const g of f.querySelectorAll(".votant")) if (!g.querySelector("input:checked")) g.querySelector("input[value=pour]").checked = true; etat.saisie[f.dataset.cle] = valeursDe(f); recompter(f); };
-FAIRE.effacer = (b) => { const f = b.closest("form"); for (const i of b.closest(".votant").querySelectorAll("input:checked")) i.checked = false; etat.saisie[f.dataset.cle] = valeursDe(f); recompter(f); };
+/** Une ligne déjà notée, vidée exprès, ou d'une personne qui ne vote pas sur ce point reste telle quelle. */
+FAIRE.remplir = (b) => { const f = b.closest("form"); for (const g of f.querySelectorAll(".votant")) { const i = g.querySelector(`input[value=${b.dataset.valeur}]`); if (i && !g.dataset.vide && !g.querySelector("input:checked") && !(b.dataset.sauf && i.name.endsWith(b.dataset.sauf))) i.checked = true; } etat.saisie[f.dataset.cle] = valeursDe(f); recompter(f); };
+FAIRE.effacer = (b) => { const f = b.closest("form"); b.closest(".votant").dataset.vide = "1"; for (const i of b.closest(".votant").querySelectorAll("input:checked")) i.checked = false; etat.saisie[f.dataset.cle] = valeursDe(f); recompter(f); };
 
 // --- Le quorum et les présences ---
 function lequorum(a) {
@@ -215,7 +216,7 @@ function voter(rang) {
     ${etat.coupee && h`<div class="note grave" role="status" data-etat="connexion_coupee"><b>La connexion est coupée.</b><p>On ne sait pas encore si le vote est arrivé. Vos choix restent ici : ne fermez pas la page. À la reprise, l'écran vérifie.</p><div class="boutons"><button type="button" class="bouton fort" data-faire="reprendre">Reprendre</button></div></div>`}
     ${etat.reprise && h`<div class="note" role="status"><b>${p.vote ? "Ce vote était bien arrivé." : "Ce vote n'était pas arrivé."}</b><p>${p.vote ? "Il est compté une seule fois. Rien à refaire." : "Vos choix sont encore là. Envoyez-les."}</p></div>`}
     ${p.vote ? h`${resultatDuVote(p, a)}${!ferme && ranger(k, "Corriger ce vote", formulaire(k, VOTER, "Noter le vote corrigé", h`<p>Possible jusqu'au PV signé. L'ancien résultat reste inscrit.</p>`, bulletins(k), champ(k, "motif_correction", "Ce qui était faux", { long: true })))}`
-      : !p.majorite || ferme ? null : formulaire(c, VOTER, etat.coupee ? "Envoyer après la reprise" : "Noter ce vote", h`<div class="boutons"><button type="button" class="bouton" data-faire="touspour">Tous pour, puis je corrige</button></div>`, bulletins(c), h`<p class="petit">Une ligne vide ne compte pas : pour un lot suspendu, ou une personne qui ne vote pas sur ce point.</p>`)}
+      : !p.majorite || ferme ? null : formulaire(c, VOTER, etat.coupee ? "Envoyer après la reprise" : "Noter ce vote", bulletins(c), h`<fieldset class="champ"><legend>Mettre les lignes encore vides à :</legend><div class="boutons">${[["pour", "Pour"], ["contre", "Contre"], ["abstention", "S'abstient"]].map(([v, nom]) => h`<button type="button" class="bouton" data-faire="remplir" data-valeur="${v}" data-sauf="${p.nature === "contrat_lie_au_syndic" ? p.personne_concernee?.personne ?? "" : ""}">${nom}</button>`)}</div><p class="petit">Les lignes déjà notées ne changent pas.</p></fieldset><p class="petit">Une ligne vide ne compte pas : pour un lot suspendu, ou une personne qui ne vote pas sur ce point.</p>`)}
     <div class="boutons">${suivant ? h`<a class="bouton ${p.vote || !p.majorite ? "fort" : ""}" href="${lienVers("assemblee", "vote-" + suivant.rang)}">Point suivant : ${suivant.intitule}</a>` : (p.vote || !p.majorite) && h`<a class="bouton fort" href="${lienVers("assemblee", "une")}">Tous les points sont vus</a>`}</div></div>`;
 }
 FAIRE.reprendre = () => { etat.coupee = false; etat.reprise = true; Object.assign(etat.lectures, etat.scene.relu); LUS = new Set(); dessine(true); };
@@ -272,15 +273,6 @@ function dossier() {
     <div class="plus-tard"><p><b>Le reste du dossier n'est pas encore dessiné.</b></p><p>Pièces et contrats arrivent avec le lot 5 de la maquette.</p></div>`;
 }
 
-// --- Les comptes, quand le mandat est terminé. Le reste vient au lot 4 ---
-function comptes() {
-  const a = lis("get_acps_acp"), c = "urgence"; if (a.etat_mandat !== "echu" || !a.droits.includes(PAGES_ACP.comptes.lire)) return pagePlusTard();
-  const l = liste(CHARGES).filter((x) => x.motif_urgence);
-  return h`<h1>Les comptes</h1>${mandatEchu()}<section data-lit="${CHARGES}"><h2>Dépenses urgentes</h2>${l.length ? l.map((x) => h`<article class="carte"><div class="rang"><h3>${x.libelle}</h3><b>${euros(x.centimes)}</b></div><p>${x.fournisseur.nom}, le ${jour(x.date)}.</p><p><b>Pourquoi c'était urgent :</b> ${x.motif_urgence}</p>${lirePiece("la facture")}</article>`) : h`<p>Aucune depuis la fin du mandat.</p>`}
-      ${peut("post_acps_acp_charges") && role() === "syndic" && ranger(c, "Encoder une réparation urgente", formulaire(c, "post_acps_acp_charges", "Encoder cette facture", champ(c, "libelle", "Ce qui a été réparé", { defaut: "Réparer la chaudière" }), champ(c, "fournisseur.nom", "Fournisseur", { defaut: "Chauffage Exemple" }), h`<div class="deux">${champ(c, "centimes", "Montant, en euros", { defaut: "850,00" })}${champ(c, "date", "Date", { type: "date", defaut: "2028-04-01" })}</div>`, champ(c, "motif_urgence", "Pourquoi c'est urgent", { long: true, defaut: "L'immeuble n'a plus de chauffage.", aide: "Tous les copropriétaires le liront." }), fichier(c, "Joindre la facture", "facture-chaudiere.pdf")))}</section>
-    <div class="plus-tard"><p><b>Le reste des comptes n'est pas encore dessiné.</b></p><p>Il arrive avec le lot 4 de la maquette.</p></div>`;
-}
-
 // --- Mon compte : recevoir par courriel ---
 function accordCourriel(m) {
   const t = m.titres.find((x) => x.nature === "coproprietaire" && x.etat === "en_cours"); if (!t || role() !== "copro" || !dessous("get_acps_acp").droits?.includes("put_acps_acp_accord_courriel")) return null;
@@ -288,7 +280,7 @@ function accordCourriel(m) {
   return h`<section><h2>Recevoir les convocations</h2><p>Sans votre accord écrit, elles arrivent par recommandé, sur papier.</p>${r && h`<p><b>${r.accepte ? "Vous avez accepté le courriel." : "Vous recevez tout sur papier."}</b></p>`}${formulaire(c, "put_acps_acp_accord_courriel", "Enregistrer mon choix", champ(c, "accepte", "Comment", { choix: { oui: "Par courriel", non: "Sur papier, par recommandé" }, aide: "Vous pouvez changer d'avis à tout moment." }), fichier(c, "Joindre l'accord signé", "accord-courriel.pdf"))}</section>`;
 }
 
-Object.assign(PAGES, { assemblee, registre, dossier, comptes });
+Object.assign(PAGES, { assemblee, registre, dossier });
 Object.assign(GESTES, {
   accord: { fait: (r) => r.accepte ? "C'est noté : vos convocations viendront par courriel." : "C'est noté : tout viendra sur papier." },
   proposer: { fait: (r) => r.inscrite_a === "prochaine_assemblee" ? "Votre proposition est reçue. Elle ira à la prochaine assemblée." : "Votre proposition est reçue. Elle ira à l'assemblée suivante.", vers: ["assemblee"] },

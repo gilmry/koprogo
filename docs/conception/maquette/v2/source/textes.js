@@ -16,7 +16,8 @@ const MOTS = {
     preuve_manquante: "Preuve manquante", second_facteur_retire: "Second facteur retiré", acces_ferme: "Accès fermé", courriel_modifie: "Courriel remplacé",
     inscription_corrigee: "Inscription corrigée", acte_de_base_corrige: "Acte de base corrigé", titulaires_corriges: "Titulaires corrigés",
     titulaires_inscrits: "Titulaires inscrits", mandataire_inscrit: "Mandataire inscrit",
-    consultation_du_conseil: "Consultation du conseil", convocation: "Convocation", proces_verbal: "Procès-verbal", decision_annulee: "Décision annulée", litige: "Action en justice" },
+    consultation_du_conseil: "Consultation du conseil", convocation: "Convocation", proces_verbal: "Procès-verbal", decision_annulee: "Décision annulée", litige: "Action en justice",
+    appel: "Appel de fonds", budget_corrige: "Budget corrigé", compte_de_l_acp: "Nouveau compte bancaire", decision_anterieure: "Budget repris", depense_urgente: "Dépense urgente", paiement_contre_passe: "Paiement corrigé" },
   lot: { appartement: "Appartement", commerce: "Commerce", bureau: "Bureau", cave: "Cave", garage: "Garage", parking: "Parking", autre: "Autre" },
   droit: { propriete: "propriété", indivision: "indivision", usufruit: "usufruit", nue_propriete: "nue-propriété", emphyteose: "emphytéose", superficie: "superficie", usage: "usage", habitation: "habitation" },
   fondement: { decision: "Décision de l'assemblée", decision_anterieure: "Décision d'avant KoproGo", jugement: "Jugement", premiers_signataires: "Premiers signataires des statuts", erreur_de_saisie: "Erreur de saisie" },
@@ -40,7 +41,7 @@ const MOTS = {
   page: { accueil: "Accueil", titres: "Qui peut agir", lots: "Lots", assemblee: "Assemblées", registre: "Décisions", comptes: "Comptes", "ma-part": "Ma part",
     dossier: "Dossier", administration: "Administration", moi: "Mon compte" },
   champ: { courriel: "Courriel", mot_de_passe: "Mot de passe", code: "Code", nom: "Nom", adresse: "Adresse postale", motif: "Motif", duree_minutes: "Durée",
-    "assurance.jusqu_au": "Assurance valable jusqu'au", jeton: "Lien reçu", constat: "Constat", total: "Total des quotités", effet: "Date d'effet", piece: "Pièce", acte_le: "Date de l'acte", intitule: "Intitulé", accepte: "Votre accord", montant_centimes: "Montant", le: "Date du jugement" },
+    "assurance.jusqu_au": "Assurance valable jusqu'au", jeton: "Lien reçu", constat: "Constat", total: "Total des quotités", effet: "Date d'effet", piece: "Pièce", acte_le: "Date de l'acte", intitule: "Intitulé", accepte: "Votre accord", montant_centimes: "Montant", le: "Date du jugement", centimes: "Montant", commentaire: "En quelques mots", avis: "Avis", corrige: "Facture corrigée", iban: "Compte", fondement: "Prévu par", lot: "Lot" },
 };
 // Ce que chaque rôle peut attendre de son accueil. Le reste vient des droits rendus par le serveur.
 const ROLES = {

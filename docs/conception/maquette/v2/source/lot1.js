@@ -45,6 +45,7 @@ function moi() {
       : admin ? h`<div class="vide" data-etat="aucun_titre"><b>Vous n'avez aucun titre.</b>Vous tenez le registre des titres, sans en détenir.</div><div class="boutons"><a class="bouton fort" href="${lienVers("administration")}">Ouvrir l'administration</a></div>`
         : vide("Vous n'avez aucun titre en cours.", "Vous ne voyez que vos propres données. Pour entrer dans une ACP, demandez à son syndic où en est votre titre.", "aucun_titre")}</section>
     ${(m.titres.length > 0) && h`<section><h2>Ce qui vous attend</h2>${echeances()}</section>`}
+    ${mesDonnees()}
     ${accordCourriel(m)}
     <section><h2>Second facteur</h2>${secondFacteur()}</section>
     <section><form data-cle="deconnecter" data-op="delete_session" class="boutons">${boiteRefus("deconnecter")}<button type="submit" class="bouton">Me déconnecter</button></form></section>`;

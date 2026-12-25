@@ -665,3 +665,333 @@ SITUATIONS = {
     "annonces_conseil": ("get_acps_acp_annonces", "200", page(annonce("consultation_du_conseil", "2027-02-18T10:00:00+01:00", "Paul Exemple, du conseil, a lu les pièces de la reprise."))),
     "titres_claire_mai": ("get_acps_acp_titres", "200", page(avec(T_CLAIRE_PREPARE, debut="2027-05-01", fin="2030-04-30", prepare_le="2027-04-27T10:00:00+02:00"), avec(T_BRUNO, etat="clos", fin="2027-03-31"), T_PAUL, T_LIN, T_KARIM)),
 }
+
+# --- Le lot 4 : ma part et les comptes ---
+EXO, AP, CO, RG, MP = (PAR_ROUTE["GET /acps/{acp}/" + c] for c in ("exercices/{exercice}", "appels", "contrats", "regles", "ma-part"))
+ENCODER, VALIDER, ANNULER, PAYER, RECEVOIR, BUDGETER, REPRISES = (PAR_ROUTE["POST /acps/{acp}/" + c] for c in (
+    "charges", "charges/{charge}/validation", "charges/{charge}/annulation", "charges/{charge}/paiement", "encaissements", "budgets", "reprise"))
+# Le contrat et la maquette n'ont pas donné les mêmes identifiants aux lots : ceux de la maquette restent.
+MEMES_LOTS = {u(a): u(b) for a, b in (("40", "701"), ("50", "702"), ("51", "703"), ("52", "704"), ("54", "705"), ("55", "706"))}
+ID_LOT = {n: x["identifiant"] for n, x in LOTS.items()}
+
+
+def nos_lots(v):
+    if isinstance(v, dict):
+        return {k: MEMES_LOTS.get(x, x) if k == "lot" else nos_lots(x) for k, x in v.items()}
+    return [nos_lots(x) for x in v] if isinstance(v, list) else v
+
+
+def soldes(**par_lot):
+    return [{"lot": ID_LOT[n], "centimes": par_lot.get(n, 0)} for n in ("A1", "A2", "B1", "B2", "C1", "C2", "G1", "G2")]
+
+
+def comptes(base, *neufs, retire=(), soldes_de=None, **ecart):
+    """Un état des comptes, changé de quelques montants. L'argent et ce à quoi il sert doivent rester égaux."""
+    e = copy.deepcopy(base)
+    for k, v in ecart.items():
+        e[k] = e[k] + v if isinstance(v, int) and k.endswith("_centimes") else v
+    e["tresorerie_centimes"] = e["compte_roulement_centimes"] + e["compte_reserve_centimes"] + e["especes_centimes"]
+    for n, c in (soldes_de or {}).items():
+        next(s for s in e["soldes"] if s["lot"] == ID_LOT[n])["centimes"] = c
+    e["mouvements"] = [m for m in e["mouvements"] if m["identifiant"] not in retire] + list(neufs)
+    e = {k: v for k, v in e.items() if v is not None}
+    du = -sum(s["centimes"] for s in e["soldes"] if s["centimes"] < 0)
+    trop = sum(s["centimes"] for s in e["soldes"] if s["centimes"] > 0)
+    gauche = e["tresorerie_centimes"] + du + e["autres_creances_centimes"]
+    droite = e["roulement_centimes"] + e["reserve_centimes"] + e["dettes_centimes"] + trop
+    if gauche != droite:
+        raise SystemExit(f"Maquette : comptes inégaux, {gauche} contre {droite} ({ecart})")
+    return e
+
+
+def mouvement(bout, date, centimes, libelle, nature, **plus):
+    return {"identifiant": u(bout), "date": date, "fonds": "roulement", "moyen": "virement", "centimes": centimes, "libelle": libelle, "nature": nature, **plus}
+
+
+REPRISE_OK = nos_lots(ex(REPRISES, "201", "debut_exercice"))
+REPRISE_JUILLET = nos_lots(ex(REPRISES, "201", "en_cours_exercice"))
+CHAUFFAGE = {"identifiant": u("d41"), "creancier": {"nom": "Chauffage Exemple"}, "centimes": 30000, "fonds": "roulement", "iban": "BE68539007547034", "piece": u("d42"), "etat": "due"}
+REPRISE_DETTE = avec(REPRISE_OK, compte_roulement_centimes=327500, dettes_centimes=30000, dettes=[CHAUFFAGE])
+REPRISE_CORRIGEE = avec(REPRISE_DETTE, identifiant=u("d43"), remplace=u("43"))
+REPRISE_ZERO = {"identifiant": u("d44"), "date": "2027-01-01", **{k: 0 for k in REPRISE_OK if k.endswith("_centimes")}, "soldes": soldes(), "pieces": [u("83")], "manquants": [], "dettes": []}
+
+B27, B28, B_TOIT = (ex(BUDGETER, "201", n) for n in ("ordinaire_2027", "ordinaire_2028", "extraordinaire"))
+VOTE27, VOTE_TOIT_B = avec(B27, etat="vote", decision=u("61")), avec(B_TOIT, etat="vote", decision=u("c8"))
+B28_BAS = avec(B28, reserve_centimes=54999, reserve_insuffisante=True)
+B27_REPERE = avec(B27, sans=("reserve_minimum_exercice",), reserve_minimum_origine="budget_propose")
+AVANT_KOPROGO = {"assemblee_le": "2026-12-10", "intitule": "Budget 2027", "piece": u("d45")}
+B27_ANTERIEUR = avec(B27, sans=("point",), identifiant=u("d46"), etat="vote", decision_anterieure=AVANT_KOPROGO)
+B27_FAUX = avec(B27_ANTERIEUR, identifiant=u("d47"), total_centimes=1100000, lignes=[avec(B27["lignes"][0]), {**B27["lignes"][1], "centimes": 380000}, *B27["lignes"][2:]])
+B27_REMPLACE = avec(B27_FAUX, etat="remplace")
+B27_BON = avec(B27_ANTERIEUR, remplace=u("d47"), motif="Le nettoyage était mal recopié : 4 800 €, et non 3 800 €.")
+
+E_AVRIL = nos_lots(avec(ex(EXO, nom="en_cours"), sans=("rapports",)))
+E_CLOS = nos_lots(ex(EXO, nom="clos_avec_impaye"))
+E_TRAVAUX = nos_lots(ex(EXO, nom="travaux_en_cours"))
+E_REPRIS = comptes(E_AVRIL, mouvements=[], soldes=REPRISE_OK["soldes"], budgets=[], recettes_centimes=-50400, depenses_centimes=-10001, compte_roulement_centimes=-40399,
+                   roulement_centimes=-289999, reserve_centimes=-15000)
+E_JANVIER = {**E_REPRIS, "budgets": [B27, B_TOIT]}
+E_DETTE = comptes(E_REPRIS, reprise=REPRISE_DETTE, compte_roulement_centimes=30000, dettes_centimes=30000)
+E_DETTE_PAYEE = comptes(E_DETTE, mouvement("d48", "2027-01-25", -30000, "Chauffage Exemple, facture de 2026", "paiement_d_une_dette_de_depart", dette_de_depart=u("d41")),
+                        reprise={**REPRISE_DETTE, "dettes": [{**CHAUFFAGE, "etat": "payee"}]}, compte_roulement_centimes=-30000, dettes_centimes=-30000, depenses_centimes=30000)
+E_VIDE = comptes(E_REPRIS, reprise=REPRISE_ZERO, soldes=soldes(), compte_roulement_centimes=-297500, compte_reserve_centimes=-1200000, roulement_centimes=-300000, roulement_permanent_centimes=-300000, reserve_centimes=-1200000)
+E_SANS = avec(E_VIDE, sans=("reprise",))
+E_JUILLET = comptes(E_VIDE, reprise=REPRISE_JUILLET, compte_roulement_centimes=340000, compte_reserve_centimes=1230000, roulement_centimes=340000, roulement_permanent_centimes=300000, reserve_centimes=1230000)
+P_NETTOYAGE, P_NADIA = E_AVRIL["mouvements"]
+E_VOTE = comptes(E_REPRIS, P_NETTOYAGE, budgets=[VOTE27], compte_roulement_centimes=-10001, roulement_centimes=-10001, depenses_centimes=10001)
+P_PAUL = mouvement("d51", "2027-04-14", 60000, "Appel d'avril à juin 2027, lot B1", "paiement_d_un_lot", lot="B1", appel=u("d61"), affectations=[
+    {"dette": "appel", "appel": u("d61"), "fonds": "roulement", "centimes": 48000}, {"dette": "appel", "appel": u("d61"), "fonds": "reserve", "centimes": 2400}, {"dette": "avance", "fonds": "roulement", "centimes": 9600}])
+P_RENDU = mouvement("d52", "2027-04-26", -9600, "Remboursement, lot B1", "remboursement_d_un_avoir", lot="B1", piece=u("d53"), affectations=[{"dette": "avance", "fonds": "roulement", "centimes": -9600}])
+E_PAUL = comptes(E_AVRIL, P_PAUL, soldes_de={"B1": 9600}, compte_roulement_centimes=60000, recettes_centimes=60000)
+E_RENDU = comptes(E_PAUL, P_RENDU, soldes_de={"B1": 0}, compte_roulement_centimes=-9600, depenses_centimes=9600)
+P_FAUX = mouvement("d54", "2027-04-13", 50400, "Virement reçu, lot A2", "paiement_d_un_lot", lot="A2", affectations=[
+    {"dette": "appel", "appel": u("19"), "fonds": "roulement", "centimes": 100}, {"dette": "appel", "appel": u("19"), "fonds": "reserve", "centimes": 2400}, {"dette": "avance", "fonds": "roulement", "centimes": 47900}])
+P_DEFAIT = avec(P_FAUX, sans=("affectations",), identifiant=u("d55"), date="2027-04-14", centimes=-50400, libelle="Annulation, virement reçu, lot A2")
+P_REINSCRIT = mouvement("d56", "2027-04-13", 50400, "Appel d'avril à juin 2027, lot B1", "paiement_d_un_lot", lot="B1", appel=u("d61"), affectations=P_PAUL["affectations"][:2])
+E_FAUX = comptes(E_AVRIL, P_FAUX, soldes_de={"A2": 47900}, compte_roulement_centimes=50400, recettes_centimes=50400)
+E_DEFAIT = comptes(E_AVRIL, P_FAUX, P_DEFAIT)
+E_REFAIT = comptes(E_DEFAIT, P_REINSCRIT, soldes_de={"B1": 0}, compte_roulement_centimes=50400, recettes_centimes=50400)
+P_LOYER = ex(RECEVOIR, "201", "loyer")
+P_ASSURANCE = mouvement("d57", "2027-04-21", 35000, "Dégât des eaux du hall", "indemnite_assurance", payeur={"nom": "Assurance Exemple"})
+P_INTERET = {**mouvement("d58", "2027-04-22", 1234, "Intérêt du compte d'épargne", "interet", payeur={"nom": "Banque Exemple"}), "fonds": "reserve"}
+P_VIREMENT = {**mouvement("d59", "2027-04-22", 15000, "Part de réserve, avril à juin", "virement_interne"), "fonds": "reserve", "moyen": "virement_interne"}
+E_LOYER = comptes(E_AVRIL, P_LOYER, compte_roulement_centimes=5000, roulement_centimes=5000, recettes_centimes=5000)
+E_AUTRES = comptes(E_LOYER, P_ASSURANCE, P_INTERET, compte_roulement_centimes=35000, roulement_centimes=35000, compte_reserve_centimes=1234, reserve_centimes=1234, recettes_centimes=36234)
+E_VIRE = comptes(E_AUTRES, P_VIREMENT, compte_roulement_centimes=-15000, compte_reserve_centimes=15000)
+# Facture de 600 € : 17 200 € en banque, puis 16 600 €.
+E_600_DUE = comptes(E_CLOS, etat="ouvert", regularisations=None, soldes=soldes(), roulement_centimes=100000)
+E_600_AVANT = comptes(E_600_DUE, roulement_centimes=60000, dettes_centimes=-60000)
+P_600 = mouvement("d5a", "2027-12-20", -60000, "Entretien technique, décembre", "paiement_d_une_charge", charge=u("d71"), piece=u("d72"), fondement={"nature": "budget", "reference": u("16")})
+E_600_PAYEE = comptes(E_600_DUE, P_600, compte_roulement_centimes=-60000, dettes_centimes=-60000, depenses_centimes=60000)
+RAPPORT = ex(EXO, nom="en_cours")["rapports"][0]
+E_A_CLORE = {**E_600_DUE, "rapports": [avec(RAPPORT, depose_le="2028-02-20T18:00:00+01:00")]}
+E_CLOS_LU = {**E_CLOS, "rapports": E_A_CLORE["rapports"]}
+E_TOIT = comptes(E_TRAVAUX, soldes=soldes())
+TOIT = E_TRAVAUX["frais_extraordinaires"][0]
+P_TOIT = mouvement("d5b", "2027-09-20", -950000, "Toiture", "paiement_d_une_charge", charge=u("d5"), piece=u("d6"))
+E_TOIT_PAYE = comptes(E_TOIT, P_TOIT, compte_roulement_centimes=-950000, roulement_centimes=-950000, depenses_centimes=950000, frais_extraordinaires=[{**TOIT, "valide_centimes": 950000, "reste_centimes": 50000}])
+R_TOIT = soldes(A1=8000, A2=8000, B1=8000, B2=8000, C1=7500, C2=7500, G1=1500, G2=1500)
+E_TOIT_CLOS = comptes(E_TOIT_PAYE, etat="clos", soldes=R_TOIT, regularisations=R_TOIT, roulement_centimes=-50000, frais_extraordinaires=[{**TOIT, "valide_centimes": 950000, "reste_centimes": 50000, "termine": True}])
+# 2028 : l'année d'avant est close, 600 € restent à payer, les avoirs de 2027 sont là.
+E_2028 = comptes(E_CLOS, exercice=2028, debut="2028-01-01", fin="2028-12-31", etat="ouvert", regularisations=None, mouvements=[], budgets=[B28], recettes_centimes=-1262500, depenses_centimes=-1040000)
+E_2028_NOTE = comptes(E_2028, autres_creances_centimes=50000, roulement_centimes=50000)
+P_NOTE = mouvement("d5c", "2028-03-01", 50000, "Note de crédit, assurance de 2027", "paiement_d_une_charge", charge=u("d75"), piece=u("d76"))
+E_2028_RECUE = comptes(E_2028_NOTE, P_NOTE, autres_creances_centimes=-50000, compte_roulement_centimes=50000, recettes_centimes=50000)
+E_2028_NEUF = comptes(E_600_DUE, exercice=2028, debut="2028-01-01", fin="2028-12-31", mouvements=[], budgets=[], recettes_centimes=-1262500, depenses_centimes=-1040000)
+E_ECHU_DU = comptes(E_2028, dettes_centimes=85000, roulement_centimes=-85000)
+P_URGENT = mouvement("d5d", "2028-04-02", -85000, "Réparer la chaudière", "paiement_d_une_charge", charge=u("18b"), piece=u("58"))
+E_ECHU_PAYE = comptes(E_ECHU_DU, P_URGENT, compte_roulement_centimes=-85000, dettes_centimes=-85000, depenses_centimes=85000)
+# Une autre personne avait été inscrite sur A2 par erreur : Ida a payé 529 €.
+P_IDA = ex("get_moi_donnees", nom="personne_remplacee")["apres_correction"][0]["paiements"][0]
+AVOIR_IDA = {"lot": ID_LOT["A2"], "centimes": 52900, "ancien_titulaire": IDA}
+E_IDA = comptes(E_AVRIL, P_IDA, retire=(u("42"),), soldes=[*({**s, "centimes": -52900} if s["lot"] == ID_LOT["A2"] else s for s in E_AVRIL["soldes"]), AVOIR_IDA], compte_roulement_centimes=2500, recettes_centimes=2500)
+E_IDA_RENDU = comptes(E_IDA, ex(RECEVOIR, "201", "personne_remplacee"), soldes=E_IDA["soldes"][:-1], compte_roulement_centimes=-52900, depenses_centimes=52900)
+# La vente du 15 juin : le roulement de Nadia lui est rendu.
+E_VENTE = comptes(E_AVRIL, soldes=[*({**s, "centimes": -48000} if s["lot"] == ID_LOT["A2"] else s for s in E_AVRIL["soldes"]), {"lot": ID_LOT["A2"], "centimes": 48000, "ancien_titulaire": NADIA}], compte_roulement_centimes=2500, recettes_centimes=2500)
+P_VENTE = mouvement("ba", "2027-06-30", -48000, "Remboursement du roulement, lot A2", "remboursement_d_un_avoir", lot="A2", piece=u("be"), titulaire=NADIA)
+E_VENTE_RENDU = comptes(E_VENTE, P_VENTE, soldes=E_VENTE["soldes"][:-1], compte_roulement_centimes=-48000, depenses_centimes=48000)
+
+
+# --- Ce que chacun lit : sans le solde des autres ---
+def lue_par(e, lot_=None):
+    siens = (ID_LOT.get(lot_),)
+    pour_tous = [m if m.get("lot") in (None, lot_) else {**{k: v for k, v in m.items() if k not in ("lot", "appel", "payeur", "titulaire", "affectations")}, "libelle": "Paiement d'un copropriétaire" if m["centimes"] > 0 else "Somme rendue à un copropriétaire"}
+                 for m in e["mouvements"]]
+    pour_tous = [avec(m, sans=("payeur",)) if m["nature"] == "loyer" else m for m in pour_tous]
+    plus = {k: [s for s in e[k] if s["lot"] in siens and "ancien_titulaire" not in s] for k in ("soldes", "regularisations") if k in e}
+    rep = {"reprise": {**e["reprise"], "soldes": [s for s in e["reprise"]["soldes"] if s["lot"] in siens]}} if "reprise" in e else {}
+    return {**e, "mouvements": pour_tous, **plus, **rep}
+
+
+# --- Factures ---
+F = ex(CH)["elements"][0] if "example" in next(iter(OPS[CH][2]["responses"]["200"]["content"].values())) else ex(ENCODER, "201")
+
+
+def parts(total, libelle, date, **plus):
+    rendu = []
+    for n, x in LOTS.items():
+        rendu.append((n, x["quotites"], total * x["quotites"] // 1000))
+    return [{"lot": n, "libelle": libelle, "date": date, "cle": "quotites", "centimes": c, "calcul": f"{euros(total)} × {q} / 1 000 = {euros(c)}", **plus} for n, q, c in rendu]
+
+
+def euros(c):
+    e, r = divmod(abs(c), 100)
+    return ("-" if c < 0 else "") + f"{e:,}".replace(",", " ") + f",{r:02d} €"
+
+
+def facture(bout, libelle, centimes, date, etat, fournisseur, sans=(), **plus):
+    base = avec(F, sans=("contrat", "iban_nouveau", *sans), identifiant=u(bout), libelle=libelle, centimes=centimes, date=date, etat=etat, fournisseur={"nom": fournisseur}, **plus)
+    return avec(base, parts=parts(centimes, libelle, date, charge=u(bout), piece=base["piece"], fonds="roulement", nature="ordinaire", **{k: base[k] for k in ("periode_debut", "periode_fin") if k in base}))
+
+
+def pour_lot(charge, *numeros):
+    return {**charge, "parts": [p for p in charge["parts"] if p["lot"] in numeros]}
+
+
+F_VALIDE, F_PAYEE, F_ANNULEE = avec(F, etat="valide"), avec(F, sans=("iban_nouveau",), etat="payee"), avec(F, etat="annulee")
+F_ANNE = facture("d73", "Entretien de la chaudière", 24000, "2027-04-15", "brouillon", "Chauffage Exemple", par_moi=True, periode_debut="2027-04-01", periode_fin="2027-04-30")
+F_AUTRE = avec(F, par_moi=False)
+F_CHANGE = avec(F, etat="valide", iban="BE43068999999501", iban_change=True)
+F_600 = facture("d71", "Entretien technique, décembre", 60000, "2027-12-05", "brouillon", "Technique Exemple", piece=u("d72"), periode_debut="2027-12-01", periode_fin="2027-12-31")
+F_SYNDIC = facture("d74", "Frais du syndic, sur pièces", 12000, "2027-04-08", "payee", "Bruno Exemple", concerne_le_syndic=True, periode_debut="2027-01-01", periode_fin="2027-03-31")
+F_NOTE = avec(F, sans=("contrat", "iban", "iban_nouveau"), identifiant=u("d77"), etat="brouillon", libelle="Note de crédit, facture de nettoyage", centimes=-10001, date="2027-04-16", corrige=F["identifiant"],
+              parts=[{**p, "charge": u("d77"), "libelle": "Note de crédit, facture de nettoyage", "date": "2027-04-16", "centimes": -p["centimes"], "calcul": f"Même part que la facture du 1er février, en sens inverse : {euros(-p['centimes'])}"} for p in F["parts"]])
+F_NOTE_2028 = facture("d75", "Note de crédit, assurance de 2027", -50000, "2028-02-20", "valide", "Assurance Exemple", sans=("iban",), exercice=2028, piece=u("d76"), corrige=u("d78"), periode_debut="2027-01-01", periode_fin="2027-12-31")
+URGENT_ENCODE = {**REPARATION, "etat": "brouillon", "par_moi": True}
+
+# --- Appels ---
+A_NADIA = ex(MP, nom="deuxieme_trimestre")["appels"][0]
+COMPTE_NEUF = {"iban": "BE43068999999501", "compte_inscrit_le": "2027-04-15", "echeance": "2027-04-30"}
+
+
+def appel(bout, numero, reste=None, etat="envoye", **plus):
+    q = LOTS[numero]["quotites"]
+    c = 1260000 * q // 4000
+    r = 60000 * q // 4000
+    reste = c if reste is None else reste
+    return avec(A_NADIA, **{"identifiant": u(bout), "lot": numero, "centimes": c, "dont_reserve_centimes": r, "etat": etat, "reste_centimes": reste, "reste_reserve_centimes": min(r, reste),
+                            "communication": f"+++000/0000/0{bout[-2:].replace('d', '1').replace('e', '2').replace('f', '3').rjust(4, '4')}+++", "calcul": f"(12 000,00 € + 600,00 €) × 3 / 12 × {q} / 1 000 = {euros(c)}", **plus})
+
+
+A_PAUL, A_OMAR, A_C2 = appel("d61", "B1"), appel("d62", "C1"), ex(AP)["elements"][1]
+TOUS_APPELS = [appel("d60", "A1"), A_NADIA, A_PAUL, appel("d63", "B2"), A_OMAR, A_C2, appel("d64", "G1"), appel("d65", "G2")]
+VIEUX_NADIA, VIEUX_OMAR = avec(A_NADIA, etat="renvoye", reste_centimes=0, reste_reserve_centimes=0, annule_centimes=2500, remplace_par=u("d66")), avec(A_OMAR, etat="renvoye", reste_centimes=0, reste_reserve_centimes=0, annule_centimes=47250, remplace_par=u("d67"))
+NEUF_NADIA = {**avec(A_NADIA, etat="envoye", centimes=2500, dont_reserve_centimes=2400, reste_centimes=2500, remplace=A_NADIA["identifiant"], identifiant=u("d66"), communication="+++000/0000/04747+++", calcul="Ce qui restait dû sur l'appel d'avril à juin : 25,00 €"), **COMPTE_NEUF}
+NEUF_OMAR = {**avec(A_OMAR, remplace=A_OMAR["identifiant"], identifiant=u("d67"), communication="+++000/0000/04848+++"), **COMPTE_NEUF}
+PAYES = [avec(x, etat="solde", reste_centimes=0, reste_reserve_centimes=0) for x in TOUS_APPELS if x["lot"] not in ("A2", "C1")]
+
+# --- Contrats et règles ---
+CONTRAT_N = ex(CO)["elements"][0]
+CONTRAT_LIE = avec(CONTRAT_N, sans=("devis", "motif_devis_unique", "cahier_des_charges"), identifiant=u("d81"), objet="Entretien du jardin", prestataire={"nom": "Jardin Exemple"}, montant_centimes=90000, lie_au_syndic=True, regulier=False, alertes=[])
+CONTRAT_FAUX = avec(CONTRAT_N, remplace_par=u("d82"))
+CONTRAT_BON = avec(CONTRAT_N, identifiant=u("d82"), montant_centimes=460000, remplace=CONTRAT_N["identifiant"], motif="Le montant était mal recopié : 4 600 €.")
+CONTRAT_NOTE = avec(CONTRAT_N, evaluation={"avis": "satisfaisant", "commentaire": "Travail soigné, horaires tenus."})
+REGLE = nos_lots(ex(RG)["elements"][0])
+
+
+def regle_neuve(inscrits, utiles):
+    return avec(REGLE, identifiant=u("d83"), effet=inscrits[:10], comptes={**REGLE["comptes"], "roulement_iban": "BE43068999999501", "piece": u("d84"), "inscrits_le": inscrits, "utilisables_le": utiles})
+
+
+# --- Ma part, pour chacun ---
+def ma_part(lots_, appels=(), paiements=(), parts_=(), depart=0, **plus):
+    p = {"lots": lots_, "depart_centimes": depart, "depart_le": "2027-01-01", "depart_pieces": [u("83")], "solde_centimes": 0, "appels": list(appels), "paiements": list(paiements), "parts": list(parts_), **plus}
+    return {**p, "solde_centimes": solde_de(p)}
+
+
+def solde_de(p):
+    return (p["depart_centimes"] - sum(a["centimes"] - a.get("annule_centimes", 0) for a in p["appels"]) + sum(m["centimes"] for m in p["paiements"]) + p.get("roulement_rendu_centimes", 0)
+            - sum(e["centimes"] for e in p.get("entrees", ())) + p.get("regularisation_centimes", 0))
+
+
+def part_de(charge, numero):
+    return next(p for p in charge["parts"] if p["lot"] == numero)
+
+
+M_NADIA = ex(MP, nom="deuxieme_trimestre")
+SOLDE = {"etat": "solde", "reste_centimes": 0, "reste_reserve_centimes": 0}
+A_PAUL_ETE = appel("d68", "B1", 40800, "partiel", periode_debut="2027-07-01", periode_fin="2027-09-30", echeance="2027-07-15")
+P_PAUL_ETE = {**P_PAUL, "affectations": [*P_PAUL["affectations"][:2], {"dette": "appel", "appel": u("d68"), "fonds": "roulement", "centimes": 9600}]}
+SORTIE = ex(MP, nom="vendeur_apres_cloture")["sorties"][0]
+M_VENDEUR = ex(MP, nom="vendeur_apres_cloture")
+AN_NADIA = [avec(appel(b, "A2", 0, "solde"), periode_debut=d, periode_fin=f) for b, d, f in (("d91", "2027-07-01", "2027-12-31"),)]
+F_ANNEE = ex(MP, nom="vendeur_acte_appris")["parts"][0]
+NOTE_80 = {"lot": "A2", "charge": u("d75"), "libelle": "Note de crédit, assurance de 2027", "date": "2028-02-20", "periode_debut": "2027-01-01", "periode_fin": "2027-12-31", "cle": "quotites", "centimes": -8000,
+           "calcul": "-500,00 € × 160 / 1 000 = -80,00 €", "piece": u("d76"), "fonds": "roulement", "nature": "ordinaire"}
+A_2028 = appel("d92", "A2", 0, "solde", periode_debut="2028-01-01", periode_fin="2028-12-31", centimes=201600, dont_reserve_centimes=9600, echeance="2028-01-15", calcul="(12 000,00 € + 600,00 €) × 12 / 12 × 160 / 1 000 = 2 016,00 €")
+P_2028 = mouvement("d93", "2028-01-12", 201600, "Appel de l'année 2028, lot A2", "paiement_d_un_lot", lot="A2", appel=u("d92"), affectations=[{"dette": "appel", "appel": u("d92"), "fonds": "roulement", "centimes": 192000}, {"dette": "appel", "appel": u("d92"), "fonds": "reserve", "centimes": 9600}])
+A_JUILLET = appel("d94", "A2", 0, "solde", periode_debut="2027-07-01", periode_fin="2027-12-31", centimes=100800, dont_reserve_centimes=4800, echeance="2027-07-15", calcul="(12 000,00 € + 600,00 €) × 6 / 12 × 160 / 1 000 = 1 008,00 €")
+P_JUILLET = mouvement("d95", "2027-07-12", 100800, "Appel de juillet à décembre 2027, lot A2", "paiement_d_un_lot", lot="A2", appel=u("d94"), affectations=[{"dette": "appel", "appel": u("d94"), "fonds": "roulement", "centimes": 96000}, {"dette": "appel", "appel": u("d94"), "fonds": "reserve", "centimes": 4800}])
+PART_JUILLET = {**NOTE_80, "charge": u("d96"), "libelle": "Charges de juillet à décembre 2027, réunies pour l'exemple", "date": "2027-12-31", "periode_debut": "2027-07-01", "centimes": 88000, "calcul": "5 500,00 € × 160 / 1 000 = 880,00 €", "piece": u("d97")}
+A_TOIT = ex(MP, nom="vendeur_travaux")["appels"][0]
+P_TOIT_NADIA = ex(MP, nom="vendeur_travaux")["paiements"][0]
+PART_TOIT = {**ex(MP, nom="vendeur_travaux")["parts"][0], "calcul": "9 500,00 € × 160 / 1 000 = 1 520,00 €"}
+P_IDA_ENTREE = ex(MP, nom="acheteur_appel_passe")["entrees"][0]
+DIVISES = [appel("d98", "A2", periode_debut="2027-07-01", periode_fin="2027-09-30", echeance="2027-07-15", lot="A2a", centimes=31500, dont_reserve_centimes=1500, reste_centimes=31500, reste_reserve_centimes=1500, calcul="(12 000,00 € + 600,00 €) × 3 / 12 × 100 / 1 000 = 315,00 €"),
+           appel("d99", "A2", periode_debut="2027-07-01", periode_fin="2027-09-30", echeance="2027-07-15", lot="A2b", centimes=18900, dont_reserve_centimes=900, reste_centimes=18900, reste_reserve_centimes=900, calcul="(12 000,00 € + 600,00 €) × 3 / 12 × 60 / 1 000 = 189,00 €")]
+MA_PART = {
+    "vide": ma_part(["A2"]), "vide_autre": ma_part(["C2"]), "paul_mars": ma_part(["B1"], parts_=[part_de(F_PAYEE, "B1")]), "bruno_mars": ma_part(["A1", "G1"], parts_=[part_de(F_PAYEE, "A1"), part_de(F_PAYEE, "G1")]),
+    "nadia_depart": ma_part(["A2"], depart=-2500),
+    "nadia_faux": {**M_NADIA, "appels": [{**A_NADIA, **SOLDE}], "paiements": [P_NADIA, P_FAUX], "solde_centimes": 47900},
+    "nadia_defait": {**M_NADIA, "paiements": [P_NADIA, P_FAUX, P_DEFAIT]},
+    "nadia_renvoi": ma_part(["A2"], [VIEUX_NADIA, NEUF_NADIA], [P_NADIA], M_NADIA["parts"], -2500),
+    "nadia_note": {**M_NADIA, "parts": [part_de(F_PAYEE, "A2"), part_de(F_NOTE, "A2")]},
+    "nadia_toit": ma_part(["A2"], [avec(A_TOIT, sans=("titulaire",))], [avec(P_TOIT_NADIA, sans=("titulaire",))], [PART_TOIT], -2500, regularisation_centimes=8000, ecarts=ex(MP, nom="vendeur_travaux")["ecarts"]),
+    "nadia_juillet": {**ma_part(["A2"], [A_JUILLET], [P_JUILLET], [PART_JUILLET], regularisation_centimes=14400, ecarts=[
+        {"exercice": 2027, "lot": "A2", "nature": "ordinaire", "centimes": 8000, "calcul": "960,00 € appelés hors réserve - 880,00 € de charges = 80,00 €"},
+        {"exercice": 2027, "lot": "A2", "nature": "avant_reprise", "centimes": 6400, "calcul": "(3 400,00 € - 3 000,00 €) × 160 / 1 000 = 64,00 €"}]), "depart_le": "2027-07-01"},
+    "nadia_2028": {**ma_part(["A2"], [A_2028], [P_2028], [NOTE_80], 0), "depart_le": "2028-01-01"},
+    "nadia_note_tardive": {**M_VENDEUR, "parts": [*M_VENDEUR["parts"], NOTE_80], "ecarts": [*M_VENDEUR["ecarts"], {"exercice": 2028, "lot": "A2", "nature": "ordinaire", "centimes": 8000, "calcul": "0,00 € appelé + 80,00 € rendus par l'assurance = 80,00 €"}],
+                           "regularisation_centimes": 24438, "solde_centimes": 24438},
+    "nadia_divise": ma_part(["A2a", "A2b"], [{**A_NADIA, **SOLDE}, *DIVISES], [P_NADIA, mouvement("d9a", "2027-05-10", 2500, "Solde de l'appel d'avril à juin 2027, lot A2", "paiement_d_un_lot", lot="A2", appel=u("19"), affectations=[
+        {"dette": "appel", "appel": u("19"), "fonds": "roulement", "centimes": 100}, {"dette": "appel", "appel": u("19"), "fonds": "reserve", "centimes": 2400}])], M_NADIA["parts"], -2500),
+    "nadia_sans_paiement": ma_part(["A2"], [avec(A_NADIA, etat="envoye", reste_centimes=50400)], [], M_NADIA["parts"], -2500),
+    "nadia_vendue": {**ma_part(["A2"], [], [mouvement("d9b", "2027-04-12", 2500, "Solde de départ, lot A2", "paiement_d_un_lot", lot="A2", titulaire=NADIA, affectations=[{"dette": "solde_de_depart", "fonds": "roulement", "centimes": 2500}]), P_VENTE], [], -2500, roulement_rendu_centimes=48000, sorties=[SORTIE], arrete_le="2027-06-15")},
+    "ida_entree": ma_part(["A2"], [], [], [], entrees=[avec(P_IDA_ENTREE, sans=("procurations",))], depart_le="2027-06-15", depart_pieces=[]),
+    "paul_avoir": ma_part(["B1"], [{**A_PAUL, **SOLDE}], [P_PAUL], [part_de(F_PAYEE, "B1")]),
+    "paul_ete": ma_part(["B1"], [{**A_PAUL, **SOLDE}, A_PAUL_ETE], [P_PAUL_ETE], [part_de(F_PAYEE, "B1")]),
+    "paul_rendu": ma_part(["B1"], [{**A_PAUL, **SOLDE}], [P_PAUL, P_RENDU], [part_de(F_PAYEE, "B1")]),
+    "bruno": ma_part(["A1", "G1"], [{**appel("d60", "A1"), **SOLDE}, {**appel("d64", "G1"), **SOLDE}], [mouvement("d9c", "2027-04-10", 59850, "Appels d'avril à juin 2027, lots A1 et G1", "paiement_d_un_lot", lot="A1", appel=u("d60"), affectations=[
+        {"dette": "appel", "appel": u("d60"), "fonds": "roulement", "centimes": 48000}, {"dette": "appel", "appel": u("d60"), "fonds": "reserve", "centimes": 2400}, {"dette": "appel", "appel": u("d64"), "fonds": "roulement", "centimes": 9000}, {"dette": "appel", "appel": u("d64"), "fonds": "reserve", "centimes": 450}])],
+        [part_de(F_PAYEE, "A1"), part_de(F_PAYEE, "G1")]),
+    "c2": ma_part(["C2"], [A_C2], [], [part_de(F_PAYEE, "C2")]),
+    "omar_renvoi": ma_part(["C1"], [VIEUX_OMAR, NEUF_OMAR], [], [part_de(F_PAYEE, "C1")]),
+}
+
+# --- Les vues de l'ACP, à chaque moment ---
+EN_2028 = {"lu_au": "2028-02-25", "exercice": 2028, "exercices_a_clore": [2027]}
+APRES_CLOTURE = {"lu_au": "2028-03-20", "exercice": 2028}
+SITUATIONS.update({
+    **{f"acp_{nom}_{quand}": ("get_acps_acp", "200", acp(r, *p, **plus)) for nom, r, p in (("syndic", "syndic", ()), ("copro", "copro", ()), ("conseil", "conseil", ()), ("commissaire", "commissaire", ()), ("comptable", "comptable", ("encoder",)), ("delegue", "delegue", ("encoder", "lire_comptes")))
+       for quand, plus in (("fin_avril", {"lu_au": "2027-04-28"}), ("en_2028", EN_2028), ("apres_cloture", APRES_CLOTURE))
+       if (nom, quand) not in (("conseil", "en_2028"), ("conseil", "apres_cloture"), ("comptable", "en_2028"), ("comptable", "apres_cloture"), ("delegue", "en_2028"), ("delegue", "apres_cloture"), ("commissaire", "fin_avril"), ("copro", "en_2028"), ("commissaire", "apres_cloture"))},
+    **{f"acp_{nom}_annule": ("get_acps_acp", "200", (lambda a: {**a, "droits": [*a["droits"], ANNULER]})(acp(r, *p, lu_au="2027-04-28"))) for nom, r, p in (("comptable", "comptable", ("encoder",)), ("delegue", "delegue", ("encoder", "lire_comptes")))},
+    "acp_syndic_mars_3": ("get_acps_acp", "200", acp("syndic", lu_au="2027-03-03")),
+    "acp_claire_juin": ("get_acps_acp", "200", acp("syndic", **{**CHEZ_CLAIRE, "lu_au": "2027-06-28"}, bce=A_JOUR)),
+    "acp_copro_juillet": ("get_acps_acp", "200", acp("copro", **{**CHEZ_CLAIRE, "lu_au": "2027-07-02"}, bce=A_JOUR)),
+    "acp_urgence": ("get_acps_acp", "200", (lambda a: {**a, "droits": [*a["droits"], VALIDER, PAYER]})(SITUATIONS["acp_syndic_echu"][2])),
+    "moi_lin_2028": ("get_moi", "200", moi(LIN, "Lin Exemple", avec(T_LIN, fin="2028-03-31"))),
+    "moi_marc": ("get_moi", "200", moi(MARC, "Marc Exemple", titre("d9d", MARC, "Marc Exemple", "coproprietaire", "2015-06-01"))),
+    "moi_omar": ("get_moi", "200", moi(OMAR, "Omar Exemple", titre("da1", OMAR, "Omar Exemple", "coproprietaire", "2015-06-01"))),
+    "lots_omar": (L, "200", lots(siens=("C1",))),
+    "moi_ida_aucun": ("get_moi", "200", moi(IDA, "Ida Exemple")),
+    "lots_divises": (L, "200", page(*[x for x in lots(siens=("A2",))["elements"] if x["numero"] != "A2"], lot("d9e", "A2a", 100, T_NADIA_A2), lot("d9f", "A2b", 60, T_NADIA_A2))),
+    **{f"comptes_{n}": (EXO, "200", v) for n, v in {
+        "sans_reprise": E_SANS, "zero": E_VIDE, "repris": E_REPRIS, "janvier": E_JANVIER, "dette": E_DETTE, "dette_corrigee": {**E_DETTE, "reprise": REPRISE_CORRIGEE}, "dette_payee": E_DETTE_PAYEE, "juillet": E_JUILLET,
+        "budget_faux": {**E_REPRIS, "budgets": [B27_FAUX]}, "budget_anterieur": {**E_REPRIS, "budgets": [B27_ANTERIEUR]}, "budget_corrige": {**E_REPRIS, "budgets": [B27_BON, B27_REMPLACE]}, "budget_repere": {**E_REPRIS, "budgets": [B27_REPERE]},
+        "avril": E_AVRIL, "vote": E_VOTE,
+        "paul": E_PAUL, "rendu": E_RENDU, "faux": E_FAUX, "defait": E_DEFAIT, "refait": E_REFAIT, "loyer": E_LOYER, "autres": E_AUTRES, "vire": E_VIRE,
+        "600_avant": E_600_AVANT, "600_due": E_600_DUE, "600_payee": E_600_PAYEE, "a_clore": E_A_CLORE, "clos": E_CLOS_LU, "toit": {**E_TOIT, "budgets": [VOTE_TOIT_B]}, "toit_clos": {**E_TOIT_CLOS, "budgets": [VOTE_TOIT_B]},
+        "2028": E_2028, "2028_neuf": E_2028_NEUF, "2028_budget": {**E_2028_NEUF, "budgets": [B28]}, "2028_bas": {**E_2028_NEUF, "budgets": [B28_BAS]}, "2028_note": E_2028_NOTE, "2028_recue": E_2028_RECUE, "echu_du": E_ECHU_DU, "echu_paye": E_ECHU_PAYE,
+        "ida": E_IDA, "ida_rendu": E_IDA_RENDU, "vente": E_VENTE, "vente_rendue": E_VENTE_RENDU,
+        "sans_rapport": E_600_DUE, "nadia_avril": lue_par(E_AVRIL, "A2"), "autres_avril": lue_par(E_AVRIL), "nadia_vote": lue_par(E_VOTE, "A2"), "autres_vote": lue_par(E_VOTE), "paul_faux": lue_par(E_REFAIT, "B1"), "nadia_clos": lue_par(E_CLOS_LU, "A2"), "nadia_2028": lue_par(E_2028, "A2"), "nadia_echu": lue_par(E_ECHU_PAYE, "A2"),
+        "nadia_toit": lue_par({**E_TOIT_CLOS, "budgets": [VOTE_TOIT_B]}, "A2")}.items()},
+    **{f"ma_part_{n}": (MP, "200", v) for n, v in MA_PART.items()},
+    "charges_nettoyage": (CH, "200", page(F)), "charges_validee": (CH, "200", page(F_VALIDE)), "charges_payee": (CH, "200", page(F_PAYEE)), "charges_annulee": (CH, "200", page(F_ANNULEE)), "charges_change": (CH, "200", page(F_CHANGE)),
+    "charges_avril": (CH, "200", page(F_SYNDIC, F_PAYEE)), "charges_karim": (CH, "200", page(F_ANNE, F_AUTRE)), "charges_karim_sans": (CH, "200", page(F_AUTRE, avec(F_ANNE, etat="annulee"))), "charges_nadia_mars": (CH, "200", page(pour_lot(F_PAYEE, "A2"))), "charges_nadia": (CH, "200", page(pour_lot(F_SYNDIC, "A2"), pour_lot(F_PAYEE, "A2"))),
+    "charges_600": (CH, "200", page(F_600)), "charges_600_due": (CH, "200", page(avec(F_600, etat="valide"))), "charges_600_payee": (CH, "200", page(avec(F_600, etat="payee"))),
+    "charges_note": (CH, "200", page(F_NOTE, F_PAYEE)), "charges_2028_note": (CH, "200", page(F_NOTE_2028)), "charges_2028_recue": (CH, "200", page(avec(F_NOTE_2028, etat="payee"))),
+    "charges_urgente_brouillon": (CH, "200", page(URGENT_ENCODE)), "charges_urgente_due": (CH, "200", page(avec(URGENT_ENCODE, etat="valide"))),
+    "charge_anne": (ENCODER, "201", F_ANNE), "charge_note": (ENCODER, "201", F_NOTE),
+    "paye_600": (PAYER, "201", P_600), "paye_dette": (PAYER, "201", E_DETTE_PAYEE["mouvements"][-1]), "paye_urgent": (PAYER, "201", P_URGENT), "paye_note": (PAYER, "201", P_NOTE),
+    "appels_aucun": (AP, "200", page()), "appels_nadia": (AP, "200", page(A_NADIA)), "appels_tous": (AP, "200", page(*TOUS_APPELS)), "appels_c2": (AP, "200", page(A_C2)),
+    "appels_vieux": (AP, "200", page(A_NADIA, A_OMAR, *PAYES)), "appels_renvoyes": (AP, "200", page(NEUF_NADIA, NEUF_OMAR, VIEUX_NADIA, VIEUX_OMAR, *PAYES)), "appels_nadia_renvoi": (AP, "200", page(NEUF_NADIA, VIEUX_NADIA)),
+    "appels_ida": (AP, "200", page(ex(MP, nom="acheteur_appel_passe")["appels"][0])),
+    "recu_paul": (RECEVOIR, "201", P_PAUL), "recu_refait": (RECEVOIR, "201", P_REINSCRIT), "recu_assurance": (RECEVOIR, "201", P_ASSURANCE), "recu_virement": (RECEVOIR, "201", P_VIREMENT), "recu_rendu": (RECEVOIR, "201", P_RENDU), "recu_vente": (RECEVOIR, "201", P_VENTE),
+    "recu_double": (RECEVOIR, "201", {**P_NADIA, "identifiant": u("d5e"), "doublon_de": P_NADIA["identifiant"]}),
+    "budget_bas": (BUDGETER, "201", B28_BAS), "budget_repere": (BUDGETER, "201", B27_REPERE), "budget_anterieur": (BUDGETER, "201", B27_ANTERIEUR), "budget_bon": (BUDGETER, "201", B27_BON),
+    "reprise_dette": (REPRISES, "201", REPRISE_DETTE), "reprise_corrigee": (REPRISES, "201", REPRISE_CORRIGEE), "reprise_zero": (REPRISES, "201", REPRISE_ZERO),
+    "contrats_aucun": (CO, "200", page()), "contrats_corriges": (CO, "200", page(CONTRAT_BON, CONTRAT_FAUX)), "contrats_evalues": (CO, "200", page(CONTRAT_NOTE)), "contrats_lie": (CO, "200", page(CONTRAT_LIE, CONTRAT_N)),
+    "regles_aucune": (RG, "200", page()), "regles_une": (RG, "200", page(REGLE)), "regles_mars": (RG, "200", page(regle_neuve("2027-03-03T10:00:00+01:00", "2027-03-10"), REGLE)),
+    "regles_attente": (RG, "200", page(regle_neuve("2027-04-25T10:00:00+02:00", "2027-05-02"), REGLE)), "regles_avril": (RG, "200", page(regle_neuve("2027-04-15T10:00:00+02:00", "2027-04-22"), REGLE)),
+    **{f"annonces_{n}": ("get_acps_acp_annonces", "200", page(annonce(nat, le, t))) for n, nat, le, t in (
+        ("appel", "appel", "2027-04-01T09:00:00+02:00", "Un appel de 504,00 € est parti pour le lot A2. À payer avant le 15 avril 2027."),
+        ("compte", "compte_de_l_acp", "2027-03-03T10:00:00+01:00", "L'ACP change de compte bancaire. Le nouveau servira à partir du 10 mars 2027. D'ici là, rien ne change."),
+        ("budget_repris", "decision_anterieure", "2027-01-20T10:00:00+01:00", "Un budget voté avant KoproGo, à l'assemblée du 10 décembre 2026, a été inscrit pour 2027."),
+        ("budget_corrige", "budget_corrige", "2027-01-21T10:00:00+01:00", "Le budget 2027 a été corrigé. Motif : le nettoyage était mal recopié."),
+        ("urgente", "depense_urgente", "2028-04-02T10:00:00+02:00", "Une dépense urgente de 850,00 € a été validée après la fin du mandat. Motif : l'immeuble n'a plus de chauffage."),
+        ("corrige", "paiement_contre_passe", "2027-04-14T10:00:00+02:00", "Un paiement de 504,00 € inscrit à votre nom a été annulé : il venait d'une autre personne."))},
+})
+for _nom, _p in [(n, v) for n, (op, _, v) in SITUATIONS.items() if op == MP]:
+    if _p["solde_centimes"] != solde_de(_p):
+        raise SystemExit(f"Maquette : le solde de {_nom} vaut {_p['solde_centimes']}, ses lignes font {solde_de(_p)}")

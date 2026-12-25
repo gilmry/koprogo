@@ -2,10 +2,10 @@
 // Les pages d'une ACP, dans l'ordre du menu. « lire » : le droit qui les ouvre. « lot » : quand la maquette les dessine.
 const PAGES_ACP = {
   accueil: { lire: "get_acps_acp" }, titres: { lire: "get_acps_acp_titres" },
-  assemblee: { lire: "get_acps_acp_assemblees_assemblee" }, "ma-part": { lire: "get_acps_acp_ma_part", lot: 4 }, comptes: { lire: "get_acps_acp_exercices_exercice", lot: 4 },
+  assemblee: { lire: "get_acps_acp_assemblees_assemblee" }, "ma-part": { lire: "get_acps_acp_ma_part" }, comptes: { lire: "get_acps_acp_exercices_exercice" },
   registre: { lire: "get_acps_acp_decisions" }, lots: { lire: "get_acps_acp_lots" }, dossier: { lire: "get_acps_acp_pieces", lot: 5 },
 };
-const LOTS = { 4: "Comptes, appels et clôture", 5: "Dossier, annonces, passation et mes données" };
+const LOTS = { 5: "Dossier, annonces, passation et mes données" };
 
 // --- Dates : celles du serveur, écrites en clair ---
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -63,7 +63,10 @@ const REFUS_CONNUS = [
   ["Vous avez préparé ce titre", "titre_prepare_par_soi", null, true], ["Vous avez écrit ou corrigé ce brouillon", "acte_a_valider", null, true],
   ["Vous avez inscrit un constat de ce dossier", "", null, true], ["Vous ne vous inscrivez pas vous-même comme mandataire", "", null, true], ["Le syndic a remplacé ce constat", "constat_change"],
   ["Votre titre de syndic a été annoncé", "attente_quinze_jours", () => h`<p>D'ici là, vous pouvez ouvrir le dossier d'une vente, répondre au notaire, et dire un constat sans suite.</p>`],
-  ["L'exercice 2027 est clos : les premiers", "", () => h`<a class="bouton fort" href="${lienVers("lots")}">Ouvrir un transfert rectificatif</a>`], ["Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus", "", () => peut("post_acps_acp_ventes") && h`<a class="bouton fort" href="${lienVers("lots")}">Ouvrir un transfert rectificatif</a>`],
+  ["L'exercice 2027 est clos : les premiers", "", () => h`<a class="bouton fort" href="${lienVers("lots")}">Ouvrir un transfert rectificatif</a>`], ["L'exercice 2027 est clos : la reprise", "reprise_figee"], ["Un transfert du lot A2 est confirmé : la reprise", "reprise_figee"],
+  ["Une charge est encore en brouillon", "cloture_retenue", () => h`<a class="bouton fort" href="${lienVers("comptes", "factures")}">Voir les factures</a>`], ["L'exercice 2027 est encore ouvert", "cloture_retenue"],
+  ["La vente du lot", "cloture_retenue", () => h`<a class="bouton fort" href="${lienVers("lots")}">Voir les lots</a>`], ["La correction des premiers titulaires du lot A2 attend", "cloture_retenue", () => h`<a class="bouton fort" href="${lienVers("lots")}">Voir les lots</a>`],
+  ["La reprise des comptes n'est pas inscrite", "cloture_retenue", () => h`<a class="bouton fort" href="${lienVers("comptes", "depart")}">Inscrire la situation de départ</a>`], ["Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus", "", () => peut("post_acps_acp_ventes") && h`<a class="bouton fort" href="${lienVers("lots")}">Ouvrir un transfert rectificatif</a>`],
 ];
 const refusConnu = (c) => REFUS_CONNUS.find(([debut]) => c.message.startsWith(debut));
 const ETAT_DU_REFUS = { trop_d_essais: "attente_essais", trop_de_demandes: "trop_de_demandes", code_recent_requis: "code_ancien" };
@@ -175,9 +178,9 @@ function menu() {
   const lien = (fil) => (s) => h`<a href="#/${fil}/${s.id}"><b>${s.titre}</b><small>${s.dit}</small></a>`;
   const bloc = (nom, fil) => { const l = SCENES.filter((s) => dansLeFil(s, fil)); return l.length ? h`<details><summary>${nom} (${l.length} écrans)</summary><div class="scenes">${l.map(lien(fil))}</div></details>` : null; };
   const stories = [...new Set(SCENES.flatMap((s) => s.stories))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
-  return h`<div class="bande"><span>Maquette, données fictives</span></div><div class="menu"><header><h1>KoproGo, maquette 2</h1><p>Lots 1 à 3 : se connecter, savoir qui peut agir, tenir le registre, l'acte de base, les lots, les ventes et l'assemblée. Tout se touche, rien n'est enregistré.</p><p>Simulation sur les exemples du contrat, sans serveur.</p>${new Brut(DONNEES.facade)}</header>
+  return h`<div class="bande"><span>Maquette, données fictives</span></div><div class="menu"><header><h1>KoproGo, maquette 2</h1><p>Lots 1 à 4 : se connecter, savoir qui peut agir, tenir le registre, l'acte de base, les lots, les ventes, l'assemblée et les comptes. Tout se touche, rien n'est enregistré.</p><p>Simulation sur les exemples du contrat, sans serveur.</p>${new Brut(DONNEES.facade)}</header>
     <h2>Accueil de chaque rôle</h2><div class="scenes">${SCENES.filter((s) => s.accueilDe).map(lien("r"))}</div>
-    <h2>Les parcours</h2><p class="doux">Seules les étapes des lots 1 à 3 sont dessinées.</p>${Object.entries(PARCOURS).map(([n, nom]) => bloc(`${n}. ${nom}`, "p" + n))}
+    <h2>Les parcours</h2><p class="doux">Seules les étapes des lots 1 à 4 sont dessinées.</p>${Object.entries(PARCOURS).map(([n, nom]) => bloc(`${n}. ${nom}`, "p" + n))}
     <h2>Toutes les situations, par story</h2>${stories.map((n) => bloc(`Story ${n}${STORIES[n] ? " : " + STORIES[n] : ""}`, "s" + n))}
     <h2>Pas encore dessiné</h2><div class="plus-tard"><ul style="display:grid;gap:6px">${Object.entries(LOTS).map(([n, t]) => h`<li>Lot ${n} : ${t}</li>`)}</ul></div></div>`;
 }
