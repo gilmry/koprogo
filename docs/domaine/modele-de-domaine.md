@@ -467,7 +467,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     et l'acte tombent dans deux exercices. (Décidé par délégation du PO, à confirmer par un juriste et
     par un comptable)
   - **Charge datée d'un exercice clos, inscrite dans un exercice ouvert (C19).** Elle suit C13 à sa vraie
-    date ou sur sa vraie période, même si elle est d'avant ce premier jour. (Proposé, pas encore accepté)
+    date ou sur sa vraie période, même si elle est d'avant ce premier jour. (Décidé par délégation du PO,
+    à confirmer par un comptable)
+  - **Limite de la 0.1.0, un acte d'avant la reprise.** Un acte daté d'avant la reprise des comptes n'est
+    pas géré. (Décidé par délégation du PO)
   - **Mauvais acheteur ou mauvais droits, après la confirmation.** Le syndic constate un nouveau
     transfert sans compromis, avec l'acte rectificatif comme pièce, et l'administrateur le confirme.
     Il part des titulaires inscrits et prend effet au jour de cet acte rectificatif, comme tout
@@ -635,8 +638,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     confirmation et que son acte ou sa jouissance tombe dans cet exercice ou avant. Le refus nomme la
     vente. (Décidé par délégation du PO, à confirmer par un comptable)
   - Un constat dont l'acte tombe après la fin de l'exercice, mais au plus tard le jour de la clôture, la
-    retient aussi : un manque de travaux se demande au titulaire de ce jour-là (C19). (Proposé, pas
-    encore accepté)
+    retient aussi : un manque de travaux se demande au titulaire de ce jour-là (C19). (Décidé par
+    délégation du PO, à confirmer par un comptable)
 
 ### Exemples chiffrés
 
