@@ -8,7 +8,8 @@
   autres choix sont décidés par délégation du PO : FR-006, 008, 014, 024, 034, 035, 043 et 046.
   Cinq ouvrent un droit de lecture, que le PO doit relire : FR-006, 008, 024, 043 et 046.
   Cinq précisions comptables le sont aussi : FR-016, 032, 033, 034 et 043. Après la validation
-  croisée, d'autres le sont encore : FR-002, 003, 008, 013, 016, 025, 030 à 035, 040, 043, 046 et 050.
+  croisée, d'autres le sont encore : FR-002, 003, 004, 008, 013, 016, 021, 025, 030 à 035, 040, 043,
+  045, 046 et 050.
   Le PO doit aussi relire ce que FR-043 montre des procurations d'une vente.
 - **Date** : 2026-12-24
 - **Vient de** : [product-brief.md](product-brief.md), version 2
@@ -180,39 +181,59 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-002 : Inscrire une personne
 - **En tant qu'**administratrice, **je veux** inscrire une personne une seule fois,
   **afin qu'**elle retrouve toutes ses ACP avec un seul compte.
-- **Règles** : A5, G2, S1. **Brief** : capacité 2.
+- **Règles** : A5, G2, S1, S4. **Brief** : capacité 2.
 - **Critères** :
-  - Quand Sofia inscrit Claire, alors Claire reçoit un lien d'activation à usage unique.
+  - Quand Sofia inscrit Claire avec un courriel, alors Claire reçoit un lien d'activation à usage unique.
   - Étant donné Claire déjà inscrite, quand on l'inscrit de nouveau, alors le produit
     propose la fiche existante.
   - Omar n'a pas de courriel : il est inscrit sans compte et reçoit tout sur papier.
-  - **Omar a maintenant un courriel**, et demande à Sofia de l'ajouter. Sofia passe par l'inscription, en
-    visant la fiche d'Omar, avec le courriel et un motif obligatoire. (Décidé par délégation du PO)
-    - Seule une fiche sans courriel et sans compte se complète ainsi. Sinon, c'est refusé et rien ne
-      change : la personne corrige elle-même ses coordonnées (FR-045).
-    - Si une autre fiche porte déjà ce courriel, c'est refusé. Les deux fiches ne se fusionnent pas.
-    - Seul le courriel change. Une trace garde le geste et son motif. Un lien d'activation part à la
-      nouvelle adresse.
-    - L'ajout est aussi annoncé à Omar sur papier : le syndic et le conseil voient qu'il faut poster
-      cette annonce, sans son adresse (FR-046).
-    - Ajouter un courriel ne vaut pas accord pour être convoqué par courriel. Omar dépose cet accord
+  - **Une seule règle pour tout courriel saisi par Sofia.** Il est « à confirmer » jusqu'à l'usage du
+    lien d'activation, à l'inscription comme après. D'ici là, seuls le lien et son renvoi partent à
+    cette adresse. Tout le reste part sur papier. (Décidé par délégation du PO)
+    - Un syndic s'inscrit avec un courriel, même à confirmer. Il n'agit qu'une fois son compte ouvert.
+    - **Ajouter, remplacer ou retirer**, tant que le lien n'a pas servi : Omar le demande, et Sofia
+      passe par l'inscription, en visant sa fiche. Il faut un motif, et un code de moins de quinze
+      minutes. Seul le courriel change. Une trace garde le geste et son motif.
+    - Remplacer ou retirer annule aussitôt l'ancien lien et efface l'ancien courriel. Un nouveau lien
+      part au nouveau courriel, s'il y en a un.
+    - Chacun de ces gestes est annoncé à Omar, et à lui seul, sur papier (FR-046). La première
+      inscription ne demande ni ce motif, ni cette annonce.
+    - **Lien utilisé** : le compte est ouvert. Sofia ne peut plus ajouter, remplacer ni retirer : c'est
+      refusé et rien ne change. Seul Omar change son courriel (FR-045). Un accès fermé rouvre la
+      saisie (FR-050).
+    - **Lien expiré** : le courriel reste à confirmer, et Omar demande un nouveau lien (FR-003). Jamais
+      confirmé, le courriel s'efface quatre-vingt-dix jours après sa saisie. Un renvoi du lien ne
+      prolonge pas ce délai, un remplacement le recommence. La fiche reste, sans courriel, et Sofia peut
+      en saisir un autre.
+    - **Une autre fiche porte déjà ce courriel**, confirmé ou à confirmer : c'est refusé. Sofia remplace
+      ou retire d'abord celui de la fiche fausse. Les deux fiches ne se fusionnent pas.
+    - Limite de la 0.1.0 : un courriel ne sert qu'à une personne. Si deux époux le partagent, l'un des
+      deux reste sur papier.
+    - Un courriel confirmé ne vaut pas accord pour être convoqué par courriel. Omar dépose cet accord
       lui-même (FR-021). D'ici là, sa convocation part en recommandé.
   - Un fournisseur n'est pas inscrit : la personne qui encode la facture écrit son nom.
 - **Tests** :
   - `@happy` : un humain, puis une société ; fiche d'Omar, sans courriel ni compte, complétée par Sofia :
-    le lien part à la nouvelle adresse et ouvre un compte, et le reste de la fiche ne change pas.
-  - `@negative` : courriel mal formé ; un syndic sans courriel ; courriel ajouté sans motif, refusé ;
-    courriel ajouté à la fiche de Nadia, qui en a déjà un, ou à une fiche qui a un compte, refusé et
-    rien ne change ; courriel de Nadia ajouté à la fiche d'Omar, refusé, les deux fiches restent
-    telles quelles et aucun lien ne part.
-  - `@edge` : lien d'activation expiré, ou déjà utilisé : refusé, et la personne en demande un
-    nouveau ; courriel ajouté à la fiche d'Omar, sans accord déposé : la convocation suivante part
-    en recommandé ; Omar dépose son accord, celle d'après part par courriel ; deux ajouts en même
-    temps sur sa fiche, un seul passe et un seul lien part.
+    le lien part à la nouvelle adresse et ouvre un compte, et le reste de la fiche ne change pas ;
+    courriel mal saisi à l'inscription, remplacé avant l'usage du lien, le nouveau lien ouvre le compte.
+  - `@negative` : courriel mal formé ; un syndic inscrit sans courriel ; courriel ajouté, remplacé ou
+    retiré sans motif, refusé ; courriel saisi sur la fiche de Nadia, qui a un compte, refusé et rien ne
+    change ; courriel de Nadia, confirmé, saisi pour Omar, refusé ; de même si ce courriel est encore à
+    confirmer sur la fiche de Nadia : les deux fiches restent telles quelles et aucun lien ne part.
+  - `@edge` : lien d'activation expiré, ou déjà utilisé : refusé, et la personne en demande un nouveau ;
+    après un remplacement ou un retrait, l'ancien lien est refusé ; courriel de Nadia saisi par erreur pour
+    Omar, retiré, puis accepté pour Nadia ; lien renvoyé au quatre-vingtième jour, le courriel s'efface
+    quand même au quatre-vingt-onzième ; remplacé, le délai repart ; courriel jamais confirmé, présent au
+    quatre-vingt-dixième jour, effacé au quatre-vingt-onzième, la fiche reste et Sofia en saisit un
+    autre ; courriel à confirmer, une annonce est à poster et aucun courriel ne part, sauf le lien ;
+    courriel confirmé sans accord déposé : la convocation suivante part en recommandé ; Omar dépose son
+    accord, celle d'après part par courriel ; deux ajouts en même temps sur sa fiche, un seul passe et
+    un seul lien part ; deux ajouts l'un après l'autre, le second remplace le premier.
   - `@security` : l'activation ne révèle pas si un courriel est connu ; Bruno, syndic, ne complète pas
-    la fiche d'Omar ; après l'ajout, Bruno et Paul voient qu'il faut poster l'annonce à Omar, sans lire
-    ni son adresse, ni son courriel ; un ajout de courriel qui envoie aussi un autre nom ou une autre
-    adresse ne les change pas dans la fiche.
+    la fiche d'Omar ; ajouter, remplacer ou retirer un courriel avec un code de plus de quinze minutes est
+    refusé ; après l'ajout, Bruno et Paul voient qu'il faut poster l'annonce à Omar, sans lire ni son
+    adresse, ni son courriel ; un ajout de courriel qui envoie aussi un autre nom ou une autre adresse
+    ne les change pas dans la fiche.
 
 #### FR-003 : Se connecter et choisir son titre
 - **En tant que** personne inscrite, **je veux** choisir l'ACP et le titre sous lequel
@@ -232,6 +253,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Bruno a oublié son mot de passe, ou son lien a expiré : il donne son courriel et
     reçoit un nouveau lien à usage unique. Ses sessions sont fermées et le second facteur
     reste exigé.
+  - Un nouveau lien ne prolonge pas la garde d'un courriel à confirmer : elle compte depuis sa saisie.
+    Une fois ce courriel effacé, aucun lien ne part, et la réponse reste la même (FR-002).
   - Un lien ne sert qu'à son usage : premier accès, mot de passe oublié, ou courriel à confirmer.
     Les deux premiers posent un mot de passe. Le troisième n'en demande pas, n'en pose pas et
     n'ouvre pas de session. (Décidé par délégation du PO)
@@ -281,7 +304,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@edge` : deux syndics titulaires à la même date, le second est refusé ; trois ans jour pour
     jour, accepté, un jour de plus, refusé ; un mandat judiciaire révoqué par l'assemblée est refusé ;
     un syndic nommé par le ROI cesse à la première assemblée ; ACP sans syndic alors que la BCE en
-    nomme un, l'écart est affiché à tous.
+    nomme un, l'écart est affiché à tous ; Claire, syndic, n'a pas encore utilisé son lien : son titre
+    est inscrit, elle ne peut rien faire, et ses annonces sont à poster.
   - `@security` : sans titre, une personne non administratrice reçoit la même réponse que
     pour une ACP inconnue ; l'administratrice ne s'inscrit aucun titre ; un syndic ne peut pas
     être inscrit au conseil ni comme commissaire de la même ACP.
@@ -459,6 +483,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Un lot en usufruit : ses titulaires sont tous tenus de la charge entière.
   - Le lot A2 est vendu : Bruno constate l'acte. Sofia lit cet acte, et lui seul, puis
     confirme le nouveau titulaire.
+  - Le courriel d'Ida, inscrit à la confirmation, est à confirmer (FR-002). D'ici l'usage de son lien, ce
+    qui s'adresse à elle part sur papier.
+  - Si ce courriel est déjà sur une autre fiche, la vente se confirme quand même. Si c'est la même
+    personne, Sofia vise la fiche existante. Sinon, Ida est inscrite sans courriel.
   - Si l'acheteur est Sofia, une autre personne administratrice confirme.
 - **Tests** :
   - `@happy` : propriétaire unique, puis indivision avec mandataire ; titulaire confirmé
@@ -469,7 +497,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     valable ; un même titulaire pour deux lots compte pour une tête, avec les quotités des deux ;
     Ève et Marc sans mandataire, l'appel de C2 est au nom d'Ève ; Marc désigné, le suivant est au
     nom de Marc ; lot en usufruit sans mandataire, l'appel est au nom du premier titulaire inscrit,
-    et tous restent tenus de la charge entière.
+    et tous restent tenus de la charge entière ; Ida confirmée comme titulaire, lien pas encore
+    utilisé : son appel est à envoyer sur papier ; courriel d'Ida déjà sur la fiche d'une autre
+    personne, la vente se confirme et Ida est inscrite sans courriel.
   - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce ; Sofia
     ne lit aucune autre pièce de la vente ; Sofia ne s'inscrit titulaire d'aucun lot ; avant la
     confirmation, Sofia lit l'adresse et le courriel d'Ida, Bruno et Paul ne lisent que son nom
@@ -597,6 +627,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Critères** :
   - Nadia a déposé elle-même son accord écrit : elle est convoquée par courriel. Omar n'en a
     pas donné : son document est prêt pour le recommandé.
+    Une personne dont le courriel est à confirmer est convoquée par recommandé (FR-002).
+    Un accès fermé retire l'accord : il faut en déposer un nouveau (FR-050).
   - L'affiche pour les occupants est prête, avec la date.
   - La convocation dit si l'on peut participer à distance.
   - Avant l'envoi, Bruno lit la convocation telle qu'elle partira, et qui la recevra par
@@ -1356,6 +1388,8 @@ lots.
   - Corriger mon adresse ne change aucun acte.
   - Un nouveau courriel sert une fois confirmé par le lien qu'il a reçu, sans mot de passe à
     poser. L'ancien est prévenu.
+  - Cette règle vaut pour qui a un compte. Avant l'usage du premier lien, c'est l'administratrice qui
+    remplace le courriel (FR-002).
   - Changer de courriel est un geste sensible : il faut s'être connecté depuis moins de quinze
     minutes. Corriger une adresse ou un téléphone ne le demande pas. (Décidé par délégation du PO)
   - Nadia voit qui a demandé la liste où elle figure, par son nom, et quand.
@@ -1371,26 +1405,34 @@ lots.
 #### FR-046 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu de ce qui change qui peut
   agir, **afin de** réagir.
-- **Règles** : A8, C1, C15, M2, S2, S4, T10. **Brief** : capacités 2 et 3.
+- **Règles** : A5, A8, C1, C15, M2, S2, S4, S5, T10. **Brief** : capacités 2 et 3.
 - **Critères** :
   - Titre inscrit, clos ou en attente depuis deux jours, mandat échu, dépense urgente, action
-    en justice, dépannage, second facteur retiré par la commande du serveur (FR-050) : une annonce
-    est visible dans le produit et part par courriel.
+    en justice, dépannage, second facteur retiré ou accès fermé par la commande du serveur
+    (FR-050) : une annonce est visible dans le produit et part par courriel.
   - Décision antérieure à KoproGo inscrite : tous les copropriétaires sont prévenus, à chaque
     fois. L'annonce dit la date de l'assemblée, ce que la décision fonde (budget, contrat, seuil
     ou acte modificatif), et mène au PV.
   - Compte bancaire de l'ACP inscrit ou changé : tous sont prévenus aussitôt. Dans un courriel
     groupé, ce geste vient en premier, nommé.
-  - Second facteur retiré : cette ligne vient avant toutes les autres dans un courriel groupé, même un
-    changement de compte. Le courriel ne nomme personne. L'annonce, dans le produit, dit qui et quand,
-    jamais pourquoi. Le texte est fixé dans [securite.md, § 5](securite.md#5-ce-que-chaque-test-doit-voir).
-    (Décidé par délégation du PO)
+  - Second facteur retiré, ou accès fermé : cette ligne vient avant toutes les autres dans un courriel
+    groupé, même un changement de compte. Le courriel ne nomme personne. L'annonce, dans le produit, dit
+    qui et quand, jamais pourquoi. Le texte se fixe dans
+    [securite.md, § 5](securite.md#5-ce-que-chaque-test-doit-voir). (Décidé par délégation du PO)
   - Convocation, PV et appel de fonds ont aussi leur annonce. Elle mène au document, sans second
     courriel.
-  - Omar n'a pas de courriel : le syndic et le conseil voient qu'il faut lui poster l'annonce,
+  - Omar n'a pas de courriel, ou le sien est à confirmer (FR-002) : l'annonce se poste. Dans chaque ACP
+    où Omar a un titre, le syndic et le conseil voient qu'il faut la lui poster, chacun pour son ACP,
     sans son adresse. (Décidé par délégation du PO)
-  - Courriel ajouté à la fiche d'Omar (FR-002) : cette annonce est pour Omar, et se poste, même si sa
-    fiche a maintenant un courriel. Elle ne montre pas ce courriel. (Décidé par délégation du PO)
+  - Courriel ajouté, remplacé ou retiré sur la fiche d'Omar (FR-002) : cette annonce n'est que pour Omar,
+    et se poste. Elle ne montre pas ce courriel. Si personne d'autre qu'Omar, au syndic ou au conseil,
+    n'a de compte ouvert dans l'ACP, ou s'il n'a de titre dans aucune ACP, Sofia voit qu'il faut la
+    poster. Elle ne voit aucune autre annonce de l'ACP. (Décidé par délégation du PO)
+  - Limite de la 0.1.0 : les autres annonces à poster de cette ACP attendent qu'un compte de syndic ou de
+    membre du conseil y soit ouvert.
+  - Accès d'Omar fermé (FR-050) : une annonce, pour lui seul, se poste, comme ci-dessus. Limite de la
+    0.1.0 : si personne d'autre, au syndic ou au conseil, n'a de compte ouvert dans ses ACP, ou s'il n'a
+    aucun titre, le produit ne la montre à personne. L'exploitant le prévient hors du produit.
 - **Tests** :
   - `@happy` : mandat échu ; budget antérieur inscrit par Bruno, Nadia et Lin sont prévenus ;
     Paul, du conseil, voit qu'il faut poster l'annonce à Omar.
@@ -1398,16 +1440,21 @@ lots.
   - `@edge` : dix annonces le même jour, un seul courriel ; Omar, sans courriel, est à prévenir sur
     papier ; un même PV cité par deux budgets donne deux annonces ; le même jour, un second facteur
     retiré, un compte changé et un titre inscrit : un seul courriel, dans cet ordre ; courriel
-    ajouté à la fiche d'Omar, cette annonce reste à poster.
+    d'Omar à confirmer : ses annonces restent à poster ; une fois le lien utilisé, les suivantes partent
+    par courriel ; Omar a un titre dans deux ACP : chaque syndic voit qu'il faut poster, pour son ACP ;
+    courriel ajouté pour Omar, sans aucun titre, ou dans une ACP où nul autre, syndic ou conseil, n'a
+    de compte ouvert : Sofia voit qu'il faut poster cette annonce.
   - `@security` : le courriel ne contient ni montant, ni IBAN, ni donnée d'un autre ; une décision
     antérieure n'entre jamais sans son annonce, même si le courriel échoue ; une annonce ne mène
     qu'à ce que la personne peut lire ; Nadia ne voit pas à qui poster ; le courriel sur le second
-    facteur de Bruno ne contient pas son nom.
+    facteur de Bruno ne contient pas son nom ; l'annonce d'un courriel ajouté ne va ni à Nadia, ni à
+    Lin, et ne montre pas ce courriel ; dans une ACP où nul autre n'a de compte ouvert, Sofia ne voit
+    que l'annonce née de son geste.
 
 ### Module : Serveur
 
-#### FR-050 : Créer la première administratrice, et rendre l'accès sans second facteur
-- **En tant que** personne qui tient le serveur, **je veux** une commande pour ces deux gestes,
+#### FR-050 : Créer la première administratrice, et rendre ou fermer un accès
+- **En tant que** personne qui tient le serveur, **je veux** une commande pour ces gestes,
   **afin que** personne ne puisse les faire depuis le réseau.
 - **Règles** : A5, S3, S5, T3. **Décision** : [ADR 0069](../adr/0069-identite-et-donnees-personnelles.md).
 - **Critères** : (Décidé par délégation du PO)
@@ -1416,6 +1463,9 @@ lots.
   - **Première administratrice.** La commande reçoit le nom, l'adresse et le courriel de Sofia, et
     crée sa fiche. Sofia reçoit un lien d'activation à usage unique, choisit son mot de passe, puis
     prépare son second facteur (FR-003). Avant cela, aucun geste d'administratrice ne passe.
+  - Le courriel de Sofia est à confirmer (FR-002). Tant que son compte n'est pas ouvert, la commande se
+    relance avec un autre courriel et un motif. Elle garde la fiche, annule l'ancien lien et en envoie un
+    nouveau. Une fois le compte ouvert, elle refuse. Elle ne crée jamais une seconde fiche.
   - Sofia inscrit ensuite une ACP, et n'y a aucun titre.
   - **Second facteur perdu.** Bruno a perdu son téléphone et ses codes de secours. Une administratrice
     vérifie son identité hors du produit, puis demande le retrait à l'exploitant du serveur, qui seul
@@ -1424,6 +1474,13 @@ lots.
   - **Unique administratrice.** Sofia est seule administratrice et a perdu le sien. L'exploitant
     vérifie lui-même son identité hors du produit, et le dit dans le motif. La trace est la même, et
     toutes les ACP inscrites sont prévenues.
+  - **Fermer un accès.** Après la même vérification d'identité, et avec un motif, la commande ferme
+    l'accès d'une personne. Elle retire tout ce qui en dépend : sessions, liens, mot de passe, second
+    facteur, codes de secours, courriel, et accord à être convoqué par courriel (FR-021).
+    - La fiche revient sans courriel. Sofia peut ensuite en saisir un autre (FR-002). Pour
+      l'unique administratrice, la commande de création se relance, comme ci-dessus.
+    - La personne est prévenue sur papier (FR-046), et ses ACP comme pour un second facteur retiré.
+    - Les actes validés restent, et se corrigent par leurs voies ordinaires.
   - KoproGo conseille d'avoir deux administratrices, sans l'imposer. La commande le rappelle quand elle
     crée la première, et quand elle retire le second facteur de l'unique administratrice.
   - Bruno ne peut plus agir comme syndic tant qu'il n'a pas préparé un nouveau second facteur. Il lit
@@ -1439,21 +1496,33 @@ lots.
     s'ajoute, et l'application ne peut ni la modifier, ni la supprimer.
 - **Tests** :
   - `@happy` : serveur neuf, Sofia est créée, active son accès, puis inscrit Les Tilleuls ; second
-    facteur de Bruno retiré, Bruno en prépare un autre et convoque.
-  - `@negative` : créer une première administratrice alors qu'il en existe une, refusé et rien ne
-    change ; courriel mal formé ; personne inconnue ; retrait sans motif ; retrait pour une personne
-    qui n'a pas de second facteur, refusé et rien n'est annoncé.
+    facteur de Bruno retiré, Bruno en prépare un autre et convoque ; accès de Bruno fermé, Sofia saisit
+    un courriel, le nouveau lien ouvre son compte.
+  - `@negative` : relancer la création alors que le compte de Sofia est ouvert, refusé et rien ne
+    change ; relance sans motif ; fermeture sans motif ; courriel mal formé ; personne inconnue ; retrait
+    sans motif ; retrait pour une personne qui n'a pas de second facteur, refusé et rien n'est annoncé ;
+    fermeture pour une personne dont le compte n'est pas ouvert, refusée et rien n'est annoncé : son
+    courriel se remplace selon FR-002.
   - `@edge` : lien d'activation expiré, Sofia en demande un autre par « mot de passe oublié » et y
     arrive ; commande lancée deux fois en même temps, une seule administratrice existe ; relais de
     courriel en panne, la fiche existe et le lien se redemande ; Bruno est syndic de deux ACP,
     chacune a son annonce ; Omar, simple copropriétaire, a un second facteur : il est retiré, et
     aucune ACP n'est prévenue ; Sofia, unique administratrice, perd son second facteur : retiré avec
     un motif qui dit qui a vérifié son identité, les deux ACP inscrites reçoivent l'annonce, sans le
-    motif, la trace le garde, et la commande conseille une seconde administratrice.
+    motif, la trace le garde, et la commande conseille une seconde administratrice ; commande relancée
+    avec un autre courriel, l'ancien lien est refusé, le nouveau ouvre le compte, et une seule fiche
+    existe ; courriel de Sofia effacé après quatre-vingt-dix jours, commande relancée, Sofia active son
+    compte ; accès de Bruno fermé, chacune de ses deux ACP a son annonce et la sienne est à poster ;
+    accès d'Omar, simple copropriétaire, fermé, aucune ACP n'est prévenue et son annonce est à poster ;
+    un PV signé par Bruno avant la fermeture reste tel quel.
   - `@security` : aucune route ne crée la première administratrice, ni ne retire le second facteur
     d'une autre personne ; un serveur neuf refuse toute connexion ; Sofia ne peut pas agir avec le seul
     mot de passe ; les sessions ouvertes de Bruno sont refusées aussitôt ; la commande n'affiche ni
-    mot de passe, ni secret, et le journal ne contient ni nom, ni courriel, ni lien.
+    mot de passe, ni secret, et le journal ne contient ni nom, ni courriel, ni lien ; après une
+    fermeture, les sessions, le mot de passe, le second facteur, les codes de secours et les liens
+    d'avant sont refusés ; l'accord d'avant ne vaut plus, même une fois le nouveau courriel confirmé : la
+    convocation suivante part en recommandé ; aucune route ne ferme l'accès d'une autre personne ; la
+    trace ne contient pas le courriel.
 
 ## 7. Exigences non fonctionnelles
 
