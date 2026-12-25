@@ -111,7 +111,7 @@ def carte(f):
 def page_films(films, contrat, ecrans, couverture, dessin):
     cartes = [carte(f) for f in films]
     return page("KoproGo, vitrine version 2", f"""<header class="tete"><p><a href="../index.html">Toutes les versions</a></p><h1>Le même immeuble, en entier</h1>
-<p>Les Tilleuls : huit lots, six copropriétaires, un syndic bénévole. La conception est finie. Voici tous les écrans de la première version de KoproGo.</p>{dessin}</header>
+<p>Les Tilleuls : huit lots, six copropriétaires, un syndic bénévole. La conception est écrite, sa relecture finale reste à faire. Voici tous les écrans de la première version de KoproGo.</p>{dessin}</header>
 <main>{AVIS}<a class="bouton large" href="maquette/index.html">Essayer la maquette</a>
 <section><h2>La vie d'un immeuble</h2><p class="doux">Sept films, dans l'ordre. Touchez une image pour lancer.</p>{''.join(cartes[:7])}</section>
 <section><h2>Et aussi</h2><p class="doux">Cinq films de plus, pour voir le reste.</p>{''.join(cartes[7:])}</section>
