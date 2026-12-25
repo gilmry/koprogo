@@ -213,6 +213,13 @@
    {"qui": "nadia", "appel": "DELETE /session"}
   ]},
   {"numero": 9, "nom": "Le syndic prépare l'année", "maquette": true, "apres": [1], "etapes": [
+   {"qui": "bruno", "titre": "t_bruno", "appel": "GET /acps/{acp}/lots", "recoit": {"elements.identifiant": ["lot_a1", "lot_a2", "lot_b1", "lot_c2"], "elements.titulaires.personne": ["eve", "marc"]}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/ventes", "envoie": {"lot": "lot_c2"}, "recoit": {"identifiant": "dossier_de_correction"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "acte_de_c2"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/ventes/{vente}/transfert", "chemin": {"vente": "dossier_de_correction"}, "envoie": {"piece": "acte_de_c2", "titulaires.personne": ["eve", "marc"]}, "recoit": {"constat": "constat_de_correction"}},
+   {"qui": "sofia", "appel": "GET /acps/{acp}/lots", "recoit": {"elements.identifiant": "lot_c2", "elements.vente.identifiant": "dossier_de_correction", "elements.vente.piece": "acte_de_c2", "elements.vente.constat": "constat_de_correction"}},
+   {"qui": "sofia", "appel": "GET /acps/{acp}/pieces/{piece}", "chemin": {"piece": "acte_de_c2"}, "selon": "S1"},
+   {"qui": "sofia", "appel": "POST /acps/{acp}/lots/{lot}/detentions", "chemin": {"lot": "lot_c2"}, "envoie": {"piece": "acte_de_c2", "titulaires.personne": ["eve", "marc"], "vente": "dossier_de_correction", "constat": "constat_de_correction"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "releves"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "facture_chauffage"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/reprise", "envoie": {"pieces": "releves", "soldes.lot": ["lot_a1", "lot_a2", "lot_b1", "lot_c2"]}, "recoit": {"identifiant": "reprise"}},
