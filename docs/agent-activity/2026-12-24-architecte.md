@@ -232,3 +232,12 @@
   montre. Il prend maintenant l'année 2029. Aucune vérification retirée.
 - Verrou, transactions et ordre des gestes sont écrits, pas éprouvés. Aucun code produit, aucune mesure. Les stories et la
   maquette ne sont pas reprises. Le juriste et le comptable n'ont rien confirmé.
+
+## Neuvième passe : comptes périmés, verrou et date d'une part
+
+- **Autorisé par** : délégation du PO sur les choix techniques. Base : `5ece8f59`, le 2026-12-25
+- Gate : trois exemples de refus exigés de plus. Une part de charge montre la date et la période de sa charge, partout les
+  mêmes, et le partage se refait sur elles, plus sur l'année entière.
+- Architecture : treize lectures à relire. Inscrire une assemblée prend aussi le verrou de l'ACP, puisque la confirmation la lit.
+- ADR 0070 : le quatrième amendement dit le verrou de l'ACP. PRD (FR-043) : six cas de test, aux deux endroits.
+- Six tests neufs, rouges avant le code. Aucun test existant changé. Le verrou est écrit, pas éprouvé.
