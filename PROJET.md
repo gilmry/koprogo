@@ -11,7 +11,7 @@
 - **Substrat d'exécution** : conteneur (Docker)
 - **Kit d'origine** : aucun pour l'instant. `kit-actix` proposé (ADR 0064), lu à `dc4aa91`, à poser en phase B
 - **Démarré le** : 2026-12-24
-- **Dernière mise à jour** : 2026-12-24 (par : agent, rôle Scrum Master, seconde passe)
+- **Dernière mise à jour** : 2026-12-25 (par : agent, rôle Validateur)
 
 ## En-tête machine
 
@@ -40,11 +40,11 @@ kit-origine: —
 
 ## Position courante
 
-- **Phase / étape** : A, conception. Étape 5, validation croisée : CONCERNS le 2026-12-24.
-  Corrections faites, à relire.
-- **Prochaine action attendue** : le Validateur relit les points ouverts. Aucun code avant un PASS
-  et l'accord du PO.
-- **Déjà repris après cette validation** : modèle, PRD, contrat, gate, matrice, architecture,
+- **Phase / étape** : A, conception. Étape 5, validation croisée : CONCERNS le 2026-12-25,
+  96 sur 100. Une seule réfutation, R6 : une vente confirmée après la clôture de son exercice.
+- **Prochaine action attendue** : l'Analyste corrige R6 dans le modèle, puis PRD, contrat, architecture et
+  stories. Ensuite, validation limitée à R6. Aucun code avant un PASS et l'accord du PO.
+- **Déjà repris après la validation du 2026-12-24** : modèle, PRD, contrat, gate, matrice, architecture,
   ADR, sécurité et stories.
 - **Pas encore** : maquette.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
@@ -66,8 +66,8 @@ kit-origine: —
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Douze lectures à relire par le PO |
-| [Epics et stories](docs/conception/stories/README.md) | 82 stories, reprises le 2026-12-25, à relire |
-| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-24, après un premier FAIL. Corrections faites, à relire |
+| [Epics et stories](docs/conception/stories/README.md) | 82 stories, relues le 2026-12-25. Cinq attendent R6 : 5.9, 6.11 à 6.14 |
+| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-25, 96 sur 100. Une réfutation, R6 |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne le 2026-12-24 (PR #1177) |
 
@@ -167,3 +167,5 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
   reste la relecture ciblée, puis l'accord du PO.
 - 2026-12-25 : courriel et adresse d'une fiche, accès fermé, administratrices et restauration : modèle, PRD,
   contrat, architecture, sécurité, puis stories, 78 devenues 82. Il reste la relecture ciblée, puis l'accord du PO.
+- 2026-12-25 : validation croisée rejouée sur `5b1d113c`, CONCERNS. Les cinq réfutations d'avant sont fermées, une
+  nouvelle est ouverte : R6, une vente confirmée après la clôture de son exercice.
