@@ -59,6 +59,9 @@ Les écrans suivent la conception du 25 décembre 2026.
 | `node navigation.js <site>` | va partout par les seuls liens : chaque écran s'atteint depuis « Mon compte », mène ailleurs, et chaque parcours se suit du premier au dernier écran ; `--defaut lien`, `vue` ou `impasse` plante un défaut, et doit le faire rougir |
 | `python3 -B -m unittest test_couverture` | retire une chose à la fois et vérifie que le contrôle rougit |
 | `node captures.js <site> <dossier> 360 <scène>…` | prend l'écran entier, sans la consigne de la maquette ; `<scène>+@<geste>` ouvre un formulaire, `<scène>+<geste>` l'envoie, `<scène>+!<bouton>` clique un bouton, `<scène>+=<geste>\|<champ>\|<valeur>` corrige un champ |
+| `bash filmer.sh <site> <dossier> [parcours…]` | joue un parcours, et s'arrête au premier défaut ; écrit le film, son image et son commentaire (environ une minute et demie par film) |
+
+Les mots des films sont dans `films.js`. Une phrase au plus par geste, un refus quand le parcours en a un, une variante au plus.
 
 `couverture.py` sans `--lot` contrôle tout. Il refuse aussi une trace plus vieille que les écrans.
 

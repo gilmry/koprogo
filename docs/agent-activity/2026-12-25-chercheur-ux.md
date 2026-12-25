@@ -195,3 +195,21 @@
 ## Pas fait
 
 - Aucun essai avec de vraies personnes, ni vrai téléphone, ni lecteur d'écran. Le simulateur indépendant n'a pas rejoué la version 2.
+
+# 2026-12-25 : maquette 2, les douze films
+
+- **Demande** : un film par parcours, commenté à l'écran, lisible sur un téléphone, selon la liste du Scrum Master.
+
+## Fait
+
+- Douze films, 22 min 28 en tout, de 1 min 03 à 2 min 53. 720 px de large, sans le son. 20 Mo avec les images.
+- Onze montrent un refus. Le parcours 9 n'en a pas : la liste n'en prévoit aucun.
+
+## Prouvé
+
+- `filmer.js` joue les vrais gestes et s'arrête au premier défaut : écran inattendu, refus absent, texte hors du cadre. 0 défaut.
+- Des images de chaque film final ont été regardées. Un texte était faux dans le film 8 : corrigé, puis retourné.
+
+## Pas fait
+
+- Aucune personne extérieure n'a regardé les films. Il n'y a ni voix, ni sous-titres séparés : le commentaire se lit aussi sur la page.
