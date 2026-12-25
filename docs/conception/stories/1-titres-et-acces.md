@@ -53,9 +53,10 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     fois ; remplacer le facteur avec une session d'une heure.
 - **Note** : deux refus naissent ici, et chaque route s'en sert ensuite. `second_facteur_requis` : pour
   l'administratrice, le syndic et tout titre qui valide, paie ou appelle. `code_recent_requis` : pour un geste
-  sensible, après quinze minutes. Sans second facteur, on redonne son mot de passe. Deux refus 429 ne se confondent
-  pas : `trop_d_essais`, pour trop de codes faux, est prouvé ici ; `trop_de_demandes` l'est en 1.8. Téléphone et
-  codes de secours perdus : aucune route ne rend l'accès, seule la commande du serveur le fait (1.13).
+  sensible, après quinze minutes. Sans second facteur, on redonne son mot de passe. Quatorze gestes le demandent,
+  l'effacement de ses données compris (FR-003) : chaque story concernée le prouve pour sa route. Deux refus 429 ne
+  se confondent pas : `trop_d_essais`, pour trop de codes faux, est prouvé ici ; `trop_de_demandes` l'est en 1.8.
+  Téléphone et codes de secours perdus : aucune route ne rend l'accès, seule la commande du serveur le fait (1.13).
 
 ### 1.3 : Inscrire une personne
 - **En tant qu'**administratrice, **je veux** inscrire une personne une seule fois, **afin qu'**elle retrouve
@@ -63,32 +64,39 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Exigences** : FR-002, SEC-006, SEC-014, SEC-018, SEC-020
 - **Points d'API** : `POST /personnes`, `GET /personnes`
 - **Après** : 1.2, 0.7
-- **Couches** : toutes · **Taille** : M
-- **Écran** : `/administration` : chercher une personne, l'inscrire ; fiche existante proposée ; courriel à
-  confirmer, pas de courriel ; refus d'un courriel déjà pris.
+- **Couches** : toutes · **Taille** : L
+- **Écran** : `/administration` : chercher une personne, l'inscrire ; fiche existante proposée ; commune entre
+  homonymes, et vérification avec le syndic si elle est la même ; courriel à confirmer jusqu'au jour dit, pas de
+  courriel ; courriel déjà pris, chercher la fiche ou inscrire sans courriel.
 - **Critère** : Quand Sofia inscrit Claire, alors Claire reçoit un lien à usage unique, valable sept jours, et
   choisit un mot de passe de quinze caractères au moins. D'ici là, son courriel est « à confirmer ».
 - **Tests** :
   - `@happy` : un humain, puis une société ; Claire ouvre son lien et pose son mot de passe, par la route de 1.12 :
-    son compte est ouvert et son courriel confirmé.
+    son compte est ouvert et son courriel confirmé ; deux personnes du même nom, Sofia lit la commune de chacune et
+    choisit la bonne fiche.
   - `@negative` : courriel mal formé ; un syndic sans courriel ; courriel d'une autre fiche, confirmé ou encore à
-    confirmer : c'est refusé, aucune fiche ne naît et aucun lien ne part.
+    confirmer : c'est refusé, aucune fiche ne naît et aucun lien ne part ; pour un courriel déjà pris, le refus
+    propose de chercher la fiche existante ou d'inscrire sans courriel.
   - `@edge` : personne déjà inscrite, sa fiche est proposée et aucune seconde n'est créée ; Omar, sans courriel, est
     inscrit sans compte et recevra tout sur papier ; lien expiré ou déjà utilisé, refusé, et Claire en demande un
     nouveau ; courriel jamais confirmé, présent au quatre-vingt-dixième jour, effacé au quatre-vingt-onzième avec
     son empreinte : la fiche reste, et ce courriel redevient libre ; inscrire une personne avec un code de plus de
-    quinze minutes, accepté.
+    quinze minutes, accepté ; une seule personne trouvée, la commune est absente ; même nom et même commune, l'écran
+    dit de vérifier avec le syndic, sur la pièce, hors de l'écran, et rien de plus n'est montré ; courriel à
+    confirmer, le jour où il s'effacera est rendu.
   - `@security` : Sofia sans second facteur est refusée (`second_facteur_requis`) ; inscrire de nouveau Claire avec
     un autre courriel ne change pas sa fiche ; Bruno, qui n'est pas administrateur, envoie un courriel connu, puis
     un inconnu : le même refus (`titre_insuffisant`) ; la réponse à un lien refusé ne dit pas si le courriel est
     connu ; Bruno ne cherche personne, et chaque recherche est tracée ; la recherche dit si un courriel est à
-    confirmer, sans le montrer. Défauts à remettre : traiter « pas de second facteur » comme « second facteur
-    passé » ; vérifier le courriel avant le titre ; écrire le nouveau courriel dans la fiche existante ; arrêter le
-    travail qui efface.
-- **Note** : décidé par délégation du PO. Que Sofia voie qu'un courriel est à confirmer, oui ou non, est **à relire
-  par le PO**. Dire qu'un courriel est déjà pris n'est permis qu'ici, à l'administratrice. Corriger une fiche se
-  fait par la même route : le courriel en 1.16, l'adresse en 1.20. Limite de la 0.1.0 : un courriel ne sert qu'à une
-  personne.
+    confirmer, sans le montrer ; Sofia, comme administratrice, lit la commune entre homonymes seulement, sans rue,
+    code postal, courriel, téléphone ni date de naissance, et aucun autre titre ne la reçoit ; le refus d'un
+    courriel déjà pris ne nomme personne. Défauts à remettre : traiter « pas de second facteur » comme « second
+    facteur passé » ; vérifier le courriel avant le titre ; écrire le nouveau courriel dans la fiche existante ;
+    arrêter le travail qui efface ; rendre la commune à chaque recherche.
+- **Note** : décidé par délégation du PO. Que Sofia voie qu'un courriel est à confirmer, oui ou non, et la commune
+  entre homonymes, est **à relire par le PO**. Dire qu'un courriel est déjà pris n'est permis qu'ici, à
+  l'administratrice. Corriger une fiche se fait par la même route : le courriel en 1.16, l'adresse en 1.20. Limite
+  de la 0.1.0 : un courriel ne sert qu'à une personne.
 
 ### 1.4 : Retrouver son accès
 - **En tant que** syndic bénévole, **je veux** un nouveau lien quand j'ai oublié mon mot de passe, **afin de**
@@ -98,21 +106,26 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   `mot_de_passe_oublie`
 - **Après** : 1.3
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/connexion` : lien demandé, lien envoyé, lien expiré, nouveau mot de passe.
+- **Écran** : `/connexion` : lien demandé, et la même phrase pour tous : « Si ce courriel peut servir, un lien
+  part. » ; lien qui ne s'ouvre pas, ou plus ; nouveau mot de passe, trop court ou trop connu.
 - **Critère** : Étant donné Bruno qui a oublié son mot de passe, quand il donne son courriel, alors il reçoit
   un lien valable une heure, et ses anciennes sessions se ferment au changement.
 - **Tests** :
   - `@happy` : demande, lien, nouveau mot de passe, connexion avec le code.
-  - `@negative` : lien expiré ; nouveau mot de passe de quatorze caractères : à chaque fois, c'est refusé et
-    l'ancien mot de passe sert encore.
+  - `@negative` : lien expiré, déjà utilisé ou inconnu, le même refus (`champ_invalide`, exemple
+    « lien_inutilisable » du contrat) ; nouveau mot de passe de quatorze caractères (exemple
+    « mot_de_passe_trop_court »), ou trop connu (exemple « mot_de_passe_trop_connu ») : à chaque fois, c'est refusé
+    et l'ancien mot de passe sert encore.
   - `@edge` : deux demandes de suite, le nouveau lien annule le précédent, qui est refusé ; lien de premier accès
     redemandé au quatre-vingtième jour, le courriel à confirmer s'efface quand même au quatre-vingt-onzième ; ce
     courriel effacé, aucun lien ne part et la réponse reste la même ; quatre-vingt-dix-neuf échecs de suite, le bon
     mot de passe passe encore, ralenti ; au centième, il ne suffit plus, et un nouveau lien rend l'accès.
   - `@security` : même réponse et même durée pour un courriel inconnu ; envois limités ; la session ouverte par le
-    lien n'a pas passé le second facteur, qui reste exigé : agir comme syndic ou le remplacer est refusé. Défauts à
-    remettre : envoyer le courriel avant de répondre ; lever le second facteur avec le lien ; garder les anciennes
-    sessions ; ne plus compter les échecs ; compter les quatre-vingt-dix jours depuis le dernier lien envoyé.
+    lien n'a pas passé le second facteur, qui reste exigé : agir comme syndic ou le remplacer est refusé ; lien déjà
+    utilisé et mot de passe trop court ensemble, le refus parle du lien seul. Défauts à remettre : envoyer le
+    courriel avant de répondre ; lever le second facteur avec le lien ; garder les anciennes sessions ; ne plus
+    compter les échecs ; compter les quatre-vingt-dix jours depuis le dernier lien envoyé ; juger le mot de passe
+    avant le lien.
 
 ### 1.5 : Inscrire une ACP
 - **En tant qu'**administratrice, **je veux** inscrire une ACP sur pièce, **afin qu'**elle existe avant toute
@@ -147,21 +160,24 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Après** : 1.5, 1.3, 1.15, 3.1
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/administration` et `/acp/:id/titres` : titre à confirmer et depuis quand, sa pièce, la confirmation,
-  chaque refus avec son article.
+  chaque refus avec son article ; mandat voté pour plus de trois ans : la durée votée, la durée inscrite et
+  l'article, avant la confirmation.
 - **Critère** : Étant donné un titre de syndic préparé pour Bruno, quand Sofia lit le PV signé puis le confirme,
   alors le mandat commence à sa date. Avant cela, Bruno ne peut rien.
 - **Tests** :
   - `@happy` : syndic, membre du conseil, commissaire, comptable externe ; syndic provisoire sur jugement, avec sa
     mission ; titre préparé, montré avec sa date de préparation, compté dans la liste des ACP, puis confirmé.
-  - `@negative` : pièce absente ; mandat de plus de trois ans, avec l'article ; société sans représentant ;
-    confirmation avec d'autres dates ou d'autres pouvoirs que ceux préparés : à chaque fois, c'est refusé, aucun
-    titre ne naît, et un titre préparé reste à confirmer.
-  - `@edge` : trois ans jour pour jour, accepté, un jour de plus, refusé ; deux syndics titulaires à la même date,
-    le second est refusé ; syndic nommé par le ROI, son titre cesse à la première assemblée ; mandat judiciaire
-    révoqué par l'assemblée, refusé, car seul le juge le révoque ; conseil et commissaire, leur titre cesse à
-    l'assemblée ordinaire suivante, sauf nouvelle élection ; Claire, syndic, n'a pas encore utilisé son lien : son
-    titre est inscrit, elle ne peut rien faire ; titre inscrit avec un code de quatorze minutes, accepté ; deux
-    titres de syndic inscrits en même temps, à deux connexions : l'un passe, l'autre est refusé.
+  - `@negative` : pièce absente ; mandat de plus de trois ans, avec l'article, et le refus dit de préparer le titre
+    à nouveau ; société sans représentant ; confirmation avec d'autres dates ou d'autres pouvoirs que ceux
+    préparés : à chaque fois, c'est refusé, aucun titre ne naît, et un titre préparé reste à confirmer.
+  - `@edge` : trois ans jour pour jour, accepté, un jour de plus, refusé ; PV qui vote quatre ans, titre préparé
+    pour trois ans, l'écran l'annonce, puis Sofia confirme (exemple « mandat_ramene_a_trois_ans » du contrat) ; deux
+    syndics titulaires à la même date, le second est refusé ; syndic nommé par le ROI, son titre cesse à la première
+    assemblée ; mandat judiciaire révoqué par l'assemblée, refusé, car seul le juge le révoque ; conseil et
+    commissaire, leur titre cesse à l'assemblée ordinaire suivante, sauf nouvelle élection ; Claire, syndic, n'a pas
+    encore utilisé son lien : son titre est inscrit, elle ne peut rien faire ; titre inscrit avec un code de
+    quatorze minutes, accepté ; deux titres de syndic inscrits en même temps, à deux connexions : l'un passe,
+    l'autre est refusé.
   - `@security` : sans titre, seule l'administratrice passe, les autres reçoivent la réponse d'une ACP inconnue ;
     Sofia ne s'inscrit aucun titre, une autre administratrice, ajoutée en 1.15, le fait ; elle lit la seule pièce à
     confirmer, et plus après la confirmation ; inscrire ou confirmer avec un code de plus de quinze minutes est
@@ -172,7 +188,9 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Note** : le titre préparé vient ici des données d'essai. Il naît vraiment d'une délégation en 1.9 et d'un PV en
   4.9. Le clore est en 1.24, et qui prépare un titre ne le confirme pas (1.23). L'annonce aux copropriétaires, et
   celle d'un titre qui attend depuis deux jours, viennent en 3.3. Jusqu'à la story 6.1, un mandat échu ne permet
-  plus rien, sauf la reprise (2.8). C'est plus strict que la cible.
+  plus rien, sauf la reprise (2.8). C'est plus strict que la cible. Un titre préparé se confirme tel quel, ou pas du
+  tout. Inscrire pour trois ans un mandat voté pour plus est décidé par délégation du PO, à confirmer par un
+  juriste.
 
 ### 1.24 : Clore un titre
 - **En tant qu'**administratrice, **je veux** clore un titre, même mal saisi, **afin que** l'ACP n'ait que des
@@ -372,8 +390,9 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   - `@negative` : relancer alors que le compte de Sofia est ouvert ; relancer sans motif, ou avec des espaces ;
     relancer avec un courriel déjà sur la fiche d'une autre personne ; créer une première administratrice avec un
     tel courriel, ou alors qu'il en existe une autre ; courriel mal formé : à chaque fois, c'est refusé, et ni la
-    fiche, ni le lien en cours, ni la trace ne changent ; quatorze caractères ; mot de passe trop connu : c'est
-    refusé et le compte reste à ouvrir.
+    fiche, ni le lien en cours, ni la trace ne changent ; quatorze caractères (exemple « mot_de_passe_trop_court »
+    du contrat) ; mot de passe trop connu (exemple « mot_de_passe_trop_connu ») : c'est refusé et le compte reste à
+    ouvrir.
   - `@edge` : lien expiré ou déjà utilisé, refusé, et Sofia en obtient un autre avec son seul courriel ; après une
     relance, l'ancien lien est refusé et une seule fiche existe ; courriel de Sofia effacé après quatre-vingt-dix
     jours, création relancée, Sofia active son compte ; relais de courriel en panne, la fiche existe et le lien se

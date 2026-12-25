@@ -10,8 +10,9 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Points d'API** : `POST /acps/{acp}/assemblees`, `GET /acps/{acp}/assemblees`, `GET /acps/{acp}/assemblees/{assemblee}`, `POST /acps/{acp}/assemblees/{assemblee}/points`
 - **Après** : 3.5
 - **Couches** : toutes · **Taille** : L
-- **Écran** : `/acp/:id` et `/acp/:id/assemblees/:id` : assemblées à venir et passées, brouillon, points d'office,
-  majorité affichée et pas modifiable ; aucune assemblée encore.
+- **Écran** : `/acp/:id` et `/acp/:id/assemblees/:id` : assemblées à venir et passées, sans leurs points, puis les
+  points à l'ouverture de l'une d'elles, brouillon, points d'office, majorité affichée et pas modifiable ; aucune
+  assemblée encore.
 - **Critère** : Étant donné « Refaire la toiture », de nature « travaux aux parties communes », alors le produit
   affiche deux tiers, et personne ne peut le changer.
 - **Tests** :
@@ -33,8 +34,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Points d'API** : `POST /acps/{acp}/propositions`
 - **Après** : 4.1
 - **Couches** : toutes · **Taille** : S
-- **Écran** : `/acp/:id` : proposer un point ; proposition reçue, ou reportée à l'assemblée suivante, avec la
-  raison.
+- **Écran** : `/acp/:id` : proposer un point ; proposition reçue, ou reportée à l'assemblée suivante, avec la raison
+  et la date limite dépassée.
 - **Critère** : Étant donné une proposition de Nadia reçue trop tard, alors elle passe à l'assemblée suivante et
   Nadia le sait.
 - **Tests** :
@@ -42,7 +43,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     conseil, et l'ordre du jour le dit.
   - `@negative` : proposition sans texte : c'est refusé et rien n'est inscrit.
   - `@edge` : reçue exactement trois semaines avant la période, elle est à l'ordre du jour ; reçue un jour plus
-    tard, elle passe à l'assemblée suivante.
+    tard, elle passe à l'assemblée suivante, et la réponse dit la date limite (exemple « assemblee_suivante » du
+    contrat).
   - `@security` : Nadia, qui n'est pas au conseil, ne propose pas en son nom ; ni le commissaire, ni un délégué ne
     proposent. Défaut à remettre : croire le « au nom du conseil » envoyé par l'écran, sans regarder le titre.
 
@@ -52,58 +54,90 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Exigences** : FR-025, FR-004, SEC-002, SEC-003, SEC-014, SEC-020
 - **Points d'API** : `POST /acps/{acp}/requetes`
 - **Après** : 4.9, 2.7
-- **Couches** : toutes · **Taille** : M
-- **Écran** : `/acp/:id` et `/acp/:id/assemblees/:id` : déposer une requête, quotités réunies et ce qui manque ;
-  attente des trente jours ; convoquer soi-même.
+- **Couches** : toutes · **Taille** : L
+- **Écran** : `/acp/:id` et `/acp/:id/assemblees/:id` : choisir les cosignataires dans la liste des participants ;
+  quotités réunies et ce qui manque ; échéance de trente jours chez Bruno ; jour où l'on peut convoquer, chez les
+  signataires.
 - **Critère** : Étant donné la requête de Nadia et Paul, 320 quotités, restée trente jours sans convocation, alors Nadia
   convoque sur ses points et sur eux seuls, tient la séance et dépose le PV.
 - **Tests** :
   - `@happy` : requête signée déposée par Nadia, avec la date où le syndic a reçu le recommandé, puis convocation par
     le syndic.
-  - `@negative` : 160 quotités seulement ; requête sans sa pièce signée : à chaque fois, c'est refusé et aucune
-    requête n'est inscrite.
+  - `@negative` : 160 quotités seulement (`regle_non_respectee`, exemple « quotites_insuffisantes » du contrat) ;
+    requête sans sa pièce signée : à chaque fois, c'est refusé et aucune requête n'est inscrite.
   - `@edge` : aux Bornes, L1 et L2 à 200 juste, recevable, puis L1 à 199, refusée ; trentième jour, Nadia ne
     convoque pas encore, trente et unième, Nadia convoque ; titre voté à cette assemblée et préparé pour
-    confirmation : Sofia a déposé la requête, Rosa le confirme.
+    confirmation : Sofia a déposé la requête, Rosa le confirme ; recommandé reçu par Bruno le 1er avril, requête
+    déposée le 5 : les trente jours courent depuis le 1er ; liste des participants déjà demandée pour cette requête,
+    elle n'est pas demandée une seconde fois.
   - `@security` : une personne qui n'a pas signé ne dépose pas la requête et ne convoque pas ; un point ajouté à la
     requête est refusé ; la requête nomme Claire comme syndic, avec son adresse et son courriel : Paul et Bruno
     relisent la requête et l'assemblée sans eux ; Nadia ne lit pas les noms à convoquer, mais demande la liste des
     participants ; le PV transmis, ce droit s'éteint ; Sofia, qui a déposé la requête, ne confirme pas ce titre
-    (`titre_insuffisant`, exemple « titre_prepare_par_la_meme_personne » du contrat). Défauts à remettre : laisser
-    convoquer tout copropriétaire dès le trente et unième jour ; rendre le point tel qu'il a été envoyé ; ne pas
-    garder qui a déposé la requête.
+    (`titre_insuffisant`, exemple « titre_prepare_par_la_meme_personne » du contrat) ; cosignataire inconnu et
+    cosignataire d'une autre ACP reçoivent le même refus (`regle_non_respectee`, exemple « cosignataire_refuse ») ;
+    Bruno lit son échéance, les signataires le jour où ils peuvent convoquer, et Lin ni l'une ni l'autre. Défauts à
+    remettre : laisser convoquer tout copropriétaire dès le trente et unième jour ; rendre le point tel qu'il a été
+    envoyé ; ne pas garder qui a déposé la requête ; dire laquelle des deux raisons ; rendre ces dates à tout
+    copropriétaire.
 - **Note** : que la personne qui a signé dépose elle-même la requête est validé par le PO. La preuve du cinquième par
   la requête signée est à confirmer par un juriste.
+
+### 4.15 : Donner ou retirer son accord au courriel
+- **En tant que** copropriétaire, **je veux** dire si l'on peut me convoquer par courriel, **afin de** choisir et de
+  changer d'avis.
+- **Exigences** : FR-021, FR-004, SEC-001, SEC-007
+- **Points d'API** : `PUT /acps/{acp}/accord-courriel`
+- **Après** : 3.5, 1.14
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/moi` : accord au courriel, par ACP, sa pièce, le jour ; retrait ; accord sans pièce, refusé.
+- **Critère** : Étant donné Nadia, sans accord, quand elle dépose son accord écrit, alors il est inscrit avec le
+  jour et son nom, et il vaut pour les convocations suivantes de cette ACP.
+- **Tests** :
+  - `@happy` : accord déposé avec sa pièce, puis retiré sans pièce ; le jour et l'auteur de chaque choix restent
+    lisibles par Nadia.
+  - `@negative` : accord sans pièce (`regle_non_respectee`, exemple « accord_ecrit_absent » du contrat) ; accord
+    sans dire oui ou non (`champ_invalide`, exemple « accepte_absent ») : à chaque fois, c'est refusé et l'accord
+    d'avant ne change pas.
+  - `@edge` : refus déposé sans avoir jamais accepté, accepté sans pièce ; accord donné aux Tilleuls, rien ne change
+    au Parc ; retrait, puis nouvel accord avec une nouvelle pièce, le dernier choix vaut ; courriel à confirmer,
+    l'accord s'inscrit et l'écran dit que la convocation part en recommandé d'ici là.
+  - `@security` : personne ne dépose ni ne retire l'accord d'une autre, pas même Bruno ; Omar ne lit pas l'accord de
+    Nadia. Défauts à remettre : accepter une personne envoyée par l'écran ; remplacer l'ancien choix au lieu d'en
+    ajouter un.
+- **Note** : décidé par délégation du PO. Que l'accord se retire sans écrit est à confirmer par un juriste.
 
 ### 4.4 : Convoquer
 - **En tant que** syndic, **je veux** convoquer dans les formes, **afin que** l'assemblée soit valable.
 - **Exigences** : FR-021, FR-046, FR-050, SEC-015, SEC-018
-- **Points d'API** : `PUT /acps/{acp}/accord-courriel`, `POST /acps/{acp}/assemblees/{assemblee}/convocation`
-- **Après** : 4.1, 1.14
+- **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/convocation`
+- **Après** : 4.1, 4.15, 1.14
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/assemblees/:id` : aperçu avec le canal de chacun, envoi, ce qui est à poster ; délai trop
-  court ; urgence et son motif ; courriel refusé. `/moi` : accord au courriel.
+  court ; urgence et son motif ; courriel refusé.
 - **Critère** : Étant donné Nadia, qui a déposé son accord au courriel, et Omar non, quand Bruno demande l'aperçu, alors
   il lit la convocation et le canal de chaque personne, et rien ne part. Quand il l'envoie, Nadia a son courriel et le
   recommandé d'Omar est prêt à poster.
 - **Tests** :
   - `@happy` : aperçu, puis envoi vingt jours avant ; affiche pour les occupants prête, avec la date ; la convocation
     dit si l'on participe à distance et reste lisible par chacun, avec sa date d'envoi.
-  - `@negative` : quatorze jours avant, sans urgence : le refus dit qu'il en faut quinze ; accord au courriel sans
-    pièce ; point ajouté après l'envoi : à chaque fois, c'est refusé, et ni la convocation, ni l'accord, ni l'ordre du
-    jour ne changent.
+  - `@negative` : quatorze jours avant, sans urgence : le refus dit qu'il en faut quinze ; délai trop court avec une
+    urgence, mais sans son motif ; point ajouté après l'envoi : à chaque fois, c'est refusé, et ni la convocation,
+    ni l'ordre du jour ne changent.
   - `@edge` : exactement quinze jours, accepté ; urgence motivée, un délai plus court est accepté et le motif est
     dans la convocation ; courriel refusé par le serveur, le document papier est proposé ; lot en indivision, son
     mandataire est convoqué ; courriel à confirmer, ou confirmé sans accord déposé, la convocation part en
-    recommandé ; accord déposé, la suivante part par courriel ; accès de Nadia fermé puis rouvert avec un nouveau
+    recommandé ; accord déposé, la suivante part par courriel ; accord retiré après l'envoi, la convocation partie
+    reste valable ; délai respecté, aucun motif n'est demandé ; accès de Nadia fermé puis rouvert avec un nouveau
     courriel confirmé, elle est convoquée en recommandé dans chacune de ses ACP, jusqu'à un nouvel accord dans
     chacune.
   - `@security` : Karim ne convoque pas ; après un retrait de son second facteur, Bruno ne convoque pas avec son
     seul mot de passe, puis convoque une fois le nouveau préparé ; aucune adresse d'une autre personne n'est
-    visible ; personne ne dépose l'accord d'une autre. Défauts à remettre : rendre l'adresse dans la liste des
-    destinataires de l'aperçu ; traiter « pas de second facteur » comme « second facteur passé » ; garder l'accord
-    après une fermeture, ou ne le finir que dans la première ACP ; tenir un courriel confirmé pour un accord.
-- **Note** : les noms à convoquer, lus par qui convoque sans syndic, se prouvent en 6.2.
+    visible. Défauts à remettre : rendre l'adresse dans la liste des destinataires de l'aperçu ; traiter « pas de
+    second facteur » comme « second facteur passé » ; garder l'accord après une fermeture, ou ne le finir que dans
+    la première ACP ; tenir un courriel confirmé pour un accord.
+- **Note** : donner ou retirer son accord est en 4.15. Les noms à convoquer, lus par qui convoque sans syndic, se
+  prouvent en 6.2, et l'adresse pour un recommandé en 6.29.
 
 ### 4.5 : Ouvrir la séance
 - **En tant que** secrétaire de séance, **je veux** que présents et procurations soient notés, **afin de** savoir
@@ -131,28 +165,26 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     Défauts à remettre : chercher la personne citée sans regarder l'ACP ; garder le titre employé sans la personne.
 - **Note** : le lot suspendu compté dans le quorum est à confirmer par un juriste.
 
-### 4.6 : Noter une arrivée, un départ ou une correction
-- **En tant que** secrétaire de séance, **je veux** noter qui arrive, qui part et mes erreurs, **afin que** la
-  majorité reste juste.
+### 4.6 : Noter une arrivée ou un départ
+- **En tant que** secrétaire de séance, **je veux** noter qui arrive et qui part, **afin que** la majorité reste
+  juste.
 - **Exigences** : FR-022, FR-023, SEC-007
 - **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/presences`
 - **Après** : 4.5, 4.7
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/acp/:id/assemblees/:id` : arrivée, départ, correction ; votes tombés, nommés un par un.
+- **Écran** : `/acp/:id/assemblees/:id` : arrivée, départ, et les voix présentes après chacun.
 - **Critère** : Quand Lin arrive à 20 h 20, après le vote de la toiture, alors 5 personnes et 850 quotités sont là, Lin
   vote les points suivants, et le quorum constaté à l'ouverture ne change pas.
 - **Tests** :
   - `@happy` : arrivée de Lin ; départ d'Omar entre deux votes, le second se calcule sans son vote.
-  - `@negative` : correction sans motif ; arrivée d'une personne déjà là ; mouvement après le PV signé : à chaque
-    fois, c'est refusé et les présences ne changent pas.
+  - `@negative` : arrivée d'une personne déjà là ; départ d'une personne absente ; mouvement après le PV signé : à
+    chaque fois, c'est refusé et les présences ne changent pas.
   - `@edge` : départ du mandataire de trois absents, le quorum reste acquis et les votes suivants se calculent sans
-    leurs voix ; arrivée avec une procuration, les voix de l'absent comptent dès le vote suivant ; correction de
-    l'ouverture qui fait perdre le quorum, les votes déjà notés tombent et sont nommés ; correction qui le garde,
-    rien ne tombe.
-  - `@security` : une présence ne change jamais sans mouvement tracé, même en base ; la correction laisse lire ce
-    qui était noté avant ; la personne qui note chaque mouvement est gardée avec lui. Défauts à remettre : remplacer
-    la ligne de présence au lieu d'ajouter un mouvement ; garder le dernier auteur seul.
-- **Note** : l'effet d'une correction sur les votes est décidé par délégation du PO.
+    leurs voix ; arrivée avec une procuration, les voix de l'absent comptent dès le vote suivant.
+  - `@security` : une présence ne change jamais sans mouvement tracé, même en base ; la personne qui note chaque
+    mouvement est gardée avec lui. Défauts à remettre : remplacer la ligne de présence au lieu d'ajouter un
+    mouvement ; garder le dernier auteur seul.
+- **Note** : une présence ou une heure mal notée se corrige en 4.14.
 
 ### 4.7 : Voter
 - **En tant que** copropriétaire, **je veux** que mon vote compte pour ma quote-part, **afin que** la décision
@@ -161,8 +193,9 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote`
 - **Après** : 4.5
 - **Couches** : toutes · **Taille** : L
-- **Écran** : `/acp/:id/assemblees/:id` : vote par point, voix comptées, adopté ou refusé avec le calcul ; lot
-  suspendu ; Bruno écarté de son propre contrat ; vote corrigé.
+- **Écran** : `/acp/:id/assemblees/:id` : vote par point ; « Mettre les lignes encore vides à : Pour, Contre,
+  S'abstient », trois boutons de même poids, aucun choisi d'avance ; voix comptées, adopté ou refusé avec le
+  calcul ; lot suspendu ; Bruno écarté de son propre contrat ; vote corrigé.
 - **Critère** : Étant donné la toiture, Bruno, Nadia et Paul pour, 510 voix, et Omar contre, 150, alors elle est
   adoptée, car deux tiers de 660 font 440.
 - **Tests** :
@@ -170,13 +203,19 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@negative` : point absent de l'ordre du jour ; point d'information ; vote d'un lot suspendu ; vote d'une
     personne absente : à chaque fois, c'est refusé et aucune voix n'est notée.
   - `@edge` : aux Bornes, égalité à 241, refusée ; 440 contre 220, adopté ; 439 contre 221, refusé ; abstentions
-    ignorées ; aucune voix émise, refusé ; vote corrigé avant le PV signé, la trace reste.
+    ignorées ; aucune voix émise, refusé ; bulletin blanc ou nul, noté « S'abstient » ; Omar noté contre, puis les
+    lignes vides mises à pour : Omar reste contre, et un lot suspendu reste vide ; envoi rejoué après une coupure,
+    un seul vote ; même envoi avec d'autres votes, refusé (`etat_change`, exemple « cle_deja_servie » du contrat) ;
+    vote corrigé avant le PV signé, la trace reste.
   - `@security` : une majorité envoyée avec le vote est refusée ; Bruno ne vote pas sur son contrat de syndic ; un
-    lot ne vote pas deux fois ; seule la personne qui tient la séance relit les bulletins, ni Nadia, ni Sofia en
-    dépannage ; la personne qui note chaque vote est gardée avec lui, même si le vote est corrigé ensuite. Défauts à
-    remettre : citer dans un vote une personne d'une autre ACP et lire son nom en retour ; rendre les bulletins en
-    dépannage ; remplacer l'auteur d'un vote par celui de sa correction.
-- **Note** : deux tiers exactement suffisent, à confirmer par un juriste.
+    lot ne vote pas deux fois ; seule la personne qui tient la séance relit les bulletins et le nom des votants,
+    jusqu'au PV transmis, ni Nadia, ni Paul au titre du conseil, ni Sofia en dépannage ; avant le PV transmis, le
+    résultat d'un point se lit comme les présences, par les mêmes personnes ; la personne qui note chaque vote est
+    gardée avec lui, même si le vote est corrigé ensuite. Défauts à remettre : citer dans un vote une personne d'une
+    autre ACP et lire son nom en retour ; rendre les bulletins en dépannage ; les rendre au conseil ; rendre le
+    résultat à tout copropriétaire avant le PV transmis ; remplacer l'auteur d'un vote par celui de sa correction.
+- **Note** : deux tiers exactement suffisent, à confirmer par un juriste, comme le bulletin blanc ou nul compté en
+  abstention, décidé par délégation du PO.
 
 ### 4.8 : Compter les votes particuliers
 - **En tant que** petit copropriétaire, **je veux** que la loi me protège du plus gros, **afin que** ma voix compte.
@@ -194,17 +233,18 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     changent pas.
   - `@edge` : promoteur seul présent, zéro voix, rien n'est adopté ; après un départ, le plafond du vote suivant se
     calcule avec ceux qui restent.
-  - `@security` : le plafond s'applique aussi aux voix reçues par procuration. Défaut à remettre : plafonner avant
-    d'ajouter les procurations.
+  - `@security` : le plafond s'applique aussi aux voix reçues par procuration ; avant le PV transmis, `exclus` et
+    `plafonnes` se lisent comme les présences, par les mêmes personnes. Défauts à remettre : plafonner avant
+    d'ajouter les procurations ; rendre les voix plafonnées à tout copropriétaire.
 
 ### 4.9 : Rédiger et transmettre le PV
 - **En tant que** syndic, **je veux** un PV tiré des votes, **afin qu'**il soit exact.
 - **Exigences** : FR-024, FR-004, FR-046, SEC-007, SEC-014, SEC-022, SEC-023
 - **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal`, `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature`
-- **Après** : 4.7, 4.6, 1.23
+- **Après** : 4.7, 4.14, 1.23
 - **Couches** : toutes · **Taille** : L
-- **Écran** : `/acp/:id/assemblees/:id` : PV à relire, à imprimer, à signer, transmis ; retard ; mon vote ; à
-  remettre sur papier. `/titres` : titre à confirmer, refusé à qui l'a préparé.
+- **Écran** : `/acp/:id/assemblees/:id` : PV à relire, à imprimer, à signer, transmis et quel jour ; retard ; mon
+  vote ; à remettre sur papier. `/titres` : titre à confirmer, refusé à qui l'a préparé.
 - **Critère** : Quand le PV signé est déposé, alors les décisions entrent au registre et partent à tous, et les bulletins
   se ferment : chacun lit les totaux, les noms des votes contre et des abstentions, et son seul vote.
 - **Tests** :
@@ -221,8 +261,10 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     change pas le document imprimé et n'appelle rien ; qui a ouvert la séance, noté une présence ou un vote, produit
     le PV, l'a signé ou a déposé sa pièce ne confirme pas le titre qu'il prépare (`titre_insuffisant`, exemple
     « titre_prepare_par_la_meme_personne » du contrat), un test par geste ; inscrire ce titre sans citer sa
-    préparation reçoit le même refus. Défauts à remettre : laisser les bulletins ouverts après le PV ; rendre le
-    `mon_vote` d'une autre personne ; ne regarder que le dépôt du PV ; ne chercher le lien que par le titre cité.
+    préparation reçoit le même refus ; le PV transmis, aucun bulletin ne se lit plus, par personne, même avec une
+    page de séance restée ouverte. Défauts à remettre : laisser les bulletins ouverts après le PV ; rendre le
+    `mon_vote` d'une autre personne ; ne regarder que le dépôt du PV ; ne chercher le lien que par le titre cité ;
+    ne pas relire l'état de l'assemblée.
 - **Note** : relire son propre vote est décidé par délégation du PO, **à relire par le PO**, et à confirmer par un
   juriste. Que le conseil voie à qui remettre le PV sur papier est décidé par délégation du PO, **à relire par le PO**.
 
@@ -257,8 +299,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Points d'API** : `POST /acps/{acp}/litiges`, `GET /acps/{acp}/litiges`
 - **Après** : 4.10
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/acp/:id/dossier` : litiges en cours et terminés ; correspondance fermée à la partie adverse ; pièce
-  retirée.
+- **Écran** : `/acp/:id/dossier` : litiges en cours et terminés ; sur chacun, la même phrase : « La correspondance
+  avec l'avocat n'est pas ouverte à la partie adverse. » ; pièce retirée.
 - **Critère** : Quand Bruno inscrit une action, avec son numéro de rôle, alors les copropriétaires sont prévenus.
 - **Tests** :
   - `@happy` : action inscrite, puis jugement inscrit par Sofia avec le seul numéro de rôle.
@@ -267,9 +309,11 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@edge` : deux litiges en cours, un seul contre Nadia : elle lit la correspondance de l'autre, pas celle du
     sien ; litige terminé, il reste lisible ; issue « gagné en partie », elle est gardée ; pièce du litige effacée
     par la commande (1.21), le litige reste et dit que sa pièce est retirée.
-  - `@security` : Paul, partie adverse, ne lit pas la correspondance avec l'avocat, ni comme copropriétaire, ni comme
-    membre du conseil ; Karim non plus ; en dépannage, elle reste fermée si la personne est partie. Défaut à remettre :
-    ne regarder que le titre présenté, pas la personne.
+  - `@security` : Paul, partie adverse, ne lit pas la correspondance avec l'avocat, ni comme copropriétaire, ni
+    comme membre du conseil ; Karim non plus ; en dépannage, elle reste fermée si la personne est partie ; la phrase
+    est la même sur chaque litige et pour chaque lecteur ; rien ne dit qu'une pièce est cachée, ni combien, ni
+    quand, ni laquelle. Défauts à remettre : ne regarder que le titre présenté, pas la personne ; rendre un compte
+    de pièces cachées.
 - **Note** : l'effet sur les frais se prouve en 5.3.
 
 ### 4.12 : Montrer que l'ACP décide
@@ -312,3 +356,29 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     manquait.
   - `@security` : une unanimité manquée par un vote contre n'ouvre aucune seconde séance ; la raison envoyée par l'écran
     est vérifiée contre la première séance. Défaut à remettre : croire la raison envoyée.
+
+### 4.14 : Corriger une présence ou une heure
+- **En tant que** secrétaire de séance, **je veux** corriger une présence mal notée après avoir vu l'effet, **afin
+  de** ne faire tomber aucun vote par surprise.
+- **Exigences** : FR-022, FR-023, SEC-007, SEC-023
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/assemblees/{assemblee}/presences`
+- **Après** : 4.6
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/assemblees/:id` : corriger, l'effet montré d'abord, votes qui tombent ou reviennent, nommés
+  un par un ; motif, puis confirmation ; ce qui était noté avant.
+- **Critère** : Étant donné une présence notée à l'ouverture par erreur, quand Bruno demande l'effet de sa
+  correction, alors l'écran nomme les votes qui tombent et rien n'est inscrit ; quand il confirme avec un motif, la
+  correction s'inscrit et ces votes tombent.
+- **Tests** :
+  - `@happy` : correction qui garde le quorum, aucun vote ne tombe ; heure d'une arrivée corrigée, les votes se
+    recalculent.
+  - `@negative` : correction sans motif ; correction après le PV signé ; correction d'une personne jamais notée : à
+    chaque fois, c'est refusé, et ni les présences, ni les votes ne changent.
+  - `@edge` : correction de l'ouverture qui fait perdre le quorum, les votes tombent et sont nommés, leurs bulletins
+    sont gardés ; seconde correction qui le rend, ces votes se recalculent ; départ avancé avant un vote, le
+    bulletin de la personne partie ne compte plus.
+  - `@security` : l'effet demandé n'écrit rien, même en base ; l'ancienne valeur, le motif, le jour et l'auteur
+    restent, lus par qui tient la séance, jusqu'au PV transmis, et par personne d'autre. Défauts à remettre :
+    inscrire dès la demande de l'effet ; remplacer l'ancienne heure ; effacer les bulletins des votes tombés ;
+    rendre l'ancienne valeur à tout copropriétaire.
+- **Note** : décidé par délégation du PO. Que les votes reviennent avec le quorum est à confirmer par un juriste.

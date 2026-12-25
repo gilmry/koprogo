@@ -68,7 +68,7 @@ les deux fonds et les dettes.
 - **Après** : 5.1, 5.2, 2.6
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/comptes` : encoder une facture, aperçu des parts et de leur calcul ; IBAN jamais payé ;
-  facture déjà dans la reprise ; contrat remplacé.
+  facture déjà dans la situation de départ ; contrat remplacé.
 - **Critère** : Étant donné 100,01 € pour 1 000 quotités, alors A1 doit 16,01 €, A2, B1 et B2 16,00 €, C1 et C2 15,00 €,
   G1 et G2 3,00 €, et le total fait 100,01 €.
 - **Tests** :
@@ -76,17 +76,18 @@ les deux fonds et les dettes.
     de la charge ; facture sans période du 30 juin, sa part montre sa seule date, facture de l'année, sa part montre
     aussi le début et la fin de la période ; une charge fondée sur le budget ordinaire ou un contrat régulier est
     ordinaire, toute autre est extraordinaire, et l'écran le dit sans le demander.
-  - `@negative` : facture sans pièce ; montant nul ; facture déjà inscrite comme dette de reprise ; charge qui cite
-    un contrat remplacé (`regle_non_respectee`, exemple « contrat_remplace » du contrat) ; montant négatif sans
-    charge citée (`champ_invalide`, exemple « note_sans_charge ») : à chaque fois, c'est refusé et aucune charge
-    n'est encodée.
+  - `@negative` : facture sans pièce ; montant nul ; facture déjà inscrite comme dette de reprise
+    (`regle_non_respectee`, exemple « dette_de_depart » du contrat) ; charge qui cite un contrat remplacé
+    (`regle_non_respectee`, exemple « contrat_remplace » du contrat) ; montant négatif sans charge citée
+    (`champ_invalide`, exemple « note_sans_charge ») : à chaque fois, c'est refusé et aucune charge n'est encodée.
   - `@edge` : 0,01 €, tout va au lot A1, les autres à 0,00 € ; restes égaux, l'ordre des lots de l'acte départage ;
     début d'exercice à changer après cette première charge, refusé (`regle_non_respectee`, exemple
     « exercice_commence ») ; procès gagné en entier par Nadia, elle n'en porte rien ; gagné en partie, elle
     participe. Au hasard : la somme des parts est toujours exacte.
   - `@security` : une part envoyée par l'écran est refusée ; « Ascenseurs Dupond » au lieu de « Ascenseurs Dupont »,
-    avec un autre IBAN, est signalé comme jamais payé ; Nadia ne lit pas l'IBAN du fournisseur. Défauts à remettre :
-    ignorer le champ inconnu ; ne comparer l'IBAN que si le nom est déjà connu.
+    avec un autre IBAN, est signalé comme jamais payé ; Nadia ne lit pas l'IBAN du fournisseur ; une charge qui cite
+    une pièce de remboursement reçoit le refus d'une pièce inconnue. Défauts à remettre : ignorer le champ inconnu ;
+    ne comparer l'IBAN que si le nom est déjà connu ; ne contrôler la nature de la pièce que pour un remboursement.
 - **Note** : montants TVA comprise, à confirmer par un comptable. Qu'une charge soit ordinaire ou extraordinaire
   selon son fondement est décidé par délégation du PO, à confirmer par un comptable. Une note de crédit s'encode en
   5.20, une facture d'un exercice clos en 5.18. Une charge à cheval sur une vente se prouve en 6.17, et en 6.19 si
@@ -108,9 +109,9 @@ les deux fonds et les dettes.
     conservatoire ou jugement ; par Anne, avec une décision qui l'autorise pour un an, et la charge cite cette
     décision ; annulation, puis nouvelle charge ; Anne annule le brouillon qu'elle a encodé ; Bruno annule un
     brouillon d'Anne ; timbres remboursés à Bruno, marqués « syndic » pour le conseil et le commissaire.
-  - `@negative` : charge sans fondement ; décision annulée ; charge déjà annulée ; le lendemain du terme de sa
-    décision, Anne ne valide plus : à chaque fois, c'est refusé, et ni la charge, ni les fonds, ni les dettes ne
-    changent.
+  - `@negative` : charge sans fondement ; décision annulée ; charge déjà annulée ; annulation sans motif
+    (`champ_invalide`, exemple « motif_absent » du contrat) ; le lendemain du terme de sa décision, Anne ne valide
+    plus : à chaque fois, c'est refusé, et ni la charge, ni les fonds, ni les dettes ne changent.
   - `@edge` : dernier jour du mandat, la validation est acceptée ; deux validations en même temps, une seule passe
     et la dette ne naît qu'une fois ; contrat remplacé après la validation, la charge reste telle quelle.
   - `@security` : Anne, sans décision, ne valide pas, n'annule ni une charge validée, ni le brouillon d'une autre
@@ -160,8 +161,9 @@ les deux fonds et les dettes.
   - `@happy` : virement préparé avec l'IBAN validé, paiement constaté ; les 300,00 € du chauffagiste payés sans créer de
     charge : la trésorerie passe de 15 275,00 € à 14 975,00 €, les fonds ne bougent pas et personne ne reçoit de part.
   - `@negative` : dépense de réserve payée par le roulement ; charge non validée ; charge ou dette de reprise déjà
-    payée ; annulation d'une charge payée, le refus dit d'encoder la note de crédit du fournisseur, avec sa pièce :
-    à chaque fois, c'est refusé, et ni la trésorerie, ni les dettes ne changent.
+    payée ; annulation d'une charge payée (`regle_non_respectee`, exemple « deja_payee » du contrat), le refus dit
+    d'encoder la note de crédit du fournisseur, avec sa pièce : à chaque fois, c'est refusé, et ni la trésorerie, ni
+    les dettes ne changent.
   - `@edge` : IBAN du fournisseur changé depuis la validation, refusé : on annule la charge et on en encode une
     nouvelle ; paiement constaté à une date passée, il porte cette date ; deux paiements en même temps de la même
     dette, un seul passe ; reprise corrigée après ce paiement, la dette payée le reste.
@@ -186,8 +188,8 @@ les deux fonds et les dettes.
   - `@happy` : appel d'avril à juin ; Nadia lit le compte de roulement, l'ACP comme bénéficiaire, la date où ce compte a
     été inscrit, une communication propre à cet appel et à son lot, et le reste dû.
   - `@negative` : budget non voté ; lot A2 sans titulaire, le refus le nomme (`regle_non_respectee`, exemple
-    « lot_sans_titulaire » du contrat) ; aucun compte inscrit pour l'ACP ; mois déjà appelé ; période qui déborde de
-    l'exercice : à chaque fois, c'est refusé et aucun appel ne part.
+    « lot_sans_titulaire » du contrat) ; aucun compte inscrit pour l'ACP ; mois déjà appelé (exemple
+    « mois_deja_appeles ») ; période qui déborde de l'exercice : à chaque fois, c'est refusé et aucun appel ne part.
   - `@edge` : quatre trimestres font l'année au centime ; C2 sans mandataire, un seul appel de 472,50 €, au nom
     d'Ève, première inscrite ; Marc désigné, le suivant est au nom de Marc ; usufruit, un seul appel, et chaque
     titulaire est averti et le lit ; appel envoyé pendant les sept jours d'un nouveau compte, il porte l'ancien, et
@@ -214,7 +216,7 @@ les deux fonds et les dettes.
 - **Après** : 5.6
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/acp/:id/comptes` : inscrire un paiement, partiel, exact, trop-perçu ; même paiement déjà inscrit,
-  signalé.
+  signalé. `/acp/:id/ma-part` : « dû par les lots, avoirs déduits », et mon solde.
 - **Critère** : Étant donné Paul qui paie 600,00 € pour un appel de 504,00 €, alors son avoir est de 96,00 €, et l'appel
   suivant de 504,00 € ne laisse que 408,00 € à payer.
 - **Tests** :
@@ -226,13 +228,15 @@ les deux fonds et les dettes.
     janvier 2028 sur un appel de 2027, il va à l'exercice 2028 et l'appel reste sur 2027 ; paiement pour C2 sans
     titulaire dit, il est au nom d'Ève, comme l'appel.
   - `@security` : un encaissement ne se modifie pas en base ; Anne, si sa délégation ne porte pas l'encodage,
-    n'encode pas ; Nadia ne lit pas ce qu'a payé Paul ; Marc lit les paiements de C2, et aucun de l'autre lot d'Ève.
-    Défauts à remettre : laisser changer la ligne en base ; lire selon la personne nommée sur le paiement ; étendre
-    la lecture à tous les lots du cotitulaire.
+    n'encode pas ; Nadia ne lit pas ce qu'a payé Paul ; Marc lit les paiements de C2, et aucun de l'autre lot
+    d'Ève ; Nadia lit le total dû par les lots, avoirs déduits, et son solde, ni un autre solde, ni le nombre de
+    lots en dette. Défauts à remettre : laisser changer la ligne en base ; lire selon la personne nommée sur le
+    paiement ; étendre la lecture à tous les lots du cotitulaire ; rendre le détail par lot.
 - **Note** : l'ordre des dettes et l'exercice de chaque mouvement sont décidés par délégation du PO, à confirmer par
   un comptable. Que chaque titulaire d'un lot lise ses paiements est décidé par délégation du PO, **à relire par le
-  PO**. Un paiement mal attribué se corrige en 5.19. L'argent sans lot et le remboursement d'un avoir sont dans
-  5.14. Le paiement qui arrive après une clôture est en 5.9, celui d'un lot vendu en 6.11.
+  PO**. Un paiement mal attribué se corrige en 5.19. Le total est décidé par délégation du PO, **à relire par le
+  PO**. L'argent sans lot est en 5.21, le remboursement d'un avoir en 5.14. Le paiement qui arrive après une clôture
+  est en 5.9, celui d'un lot vendu en 6.11.
 
 ### 5.19 : Corriger un paiement mal attribué
 - **En tant que** comptable, **je veux** contre-passer un paiement inscrit au mauvais nom, **afin que** le bon solde
@@ -241,8 +245,8 @@ les deux fonds et les dettes.
 - **Points d'API** : `POST /acps/{acp}/encaissements/{encaissement}/annulation`
 - **Après** : 5.7, 3.3
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/acp/:id/comptes` : contre-passer, puis réinscrire, les deux lignes visibles. `/acp/:id` : l'annonce
-  à la personne.
+- **Écran** : `/acp/:id/comptes` : contre-passer, puis réinscrire, les deux lignes visibles ; l'annulation cite le
+  paiement d'origine et son motif. `/acp/:id` : l'annonce à la personne.
 - **Critère** : Étant donné un paiement inscrit à Nadia au lieu de Paul, quand Karim le contre-passe avec un motif
   et l'inscrit au nom de Paul, alors les deux lignes restent visibles, et Nadia est prévenue.
 - **Tests** :
@@ -278,22 +282,24 @@ les deux fonds et les dettes.
     correction ; ACP sans aucune charge, le décompte montre le solde de départ et rien d'autre.
   - `@security` : jamais la part d'un autre ; Marc ne lit ni appel, ni paiement, ni solde de l'autre lot d'Ève ; un
     lot d'essai qui a changé de mains, chaque côté lit son seul décompte ; Paul, sous son titre de conseil,
-    n'obtient pas la sienne ; l'IBAN d'un fournisseur n'y est pas. Défauts à remettre : prendre la personne dans
-    l'adresse, pas dans la session ; lire selon la personne nommée ; lire selon le lot seul après une vente.
+    n'obtient pas la sienne ; l'IBAN d'un fournisseur n'y est pas ; le mouvement d'un autre lot ne porte ni `piece`,
+    ni `piece_reservee`, ni `autre_compte`. Défauts à remettre : prendre la personne dans l'adresse, pas dans la
+    session ; lire selon la personne nommée ; lire selon le lot seul après une vente ; ne retirer que le lot.
 - **Note** : l'absence de compensation entre deux lots est à confirmer par un comptable. La lecture par chaque
-  titulaire d'un lot est décidée par délégation du PO, **à relire par le PO**. L'écart d'un exercice clos s'ajoute
-  au décompte en 5.9, celui des travaux en 5.15. Le décompte de l'ancien copropriétaire est dans 6.11, et l'exercice
-  clos avec le jour où commence le partage dans 6.19.
+  titulaire d'un lot est décidée par délégation du PO, **à relire par le PO**. Un avoir rendu vient ici de données
+  d'essai : le vrai geste est en 5.14. L'écart d'un exercice clos s'ajoute au décompte en 5.9, celui des travaux en
+  5.15. Le décompte de l'ancien copropriétaire est dans 6.11, et l'exercice clos avec le jour où commence le partage
+  dans 6.19.
 
 ### 5.9 : Rendre les comptes
 - **En tant que** commissaire aux comptes, **je veux** un état simplifié complet, **afin de** contrôler avant
   l'assemblée.
 - **Exigences** : FR-035, FR-034, SEC-001, SEC-007, SEC-009, SEC-014, SEC-022
 - **Points d'API** : `POST /acps/{acp}/exercices/{exercice}/rapports`, `POST /acps/{acp}/exercices/{exercice}/cloture`
-- **Après** : 5.5, 5.8, 5.10, 5.12, 5.13, 5.14, 5.20
+- **Après** : 5.5, 5.8, 5.10, 5.12, 5.13, 5.14, 5.20, 5.21
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/comptes` : rapport du commissaire, clôture et ce qui la retient, une raison à la fois :
-  brouillon, ordre, reprise absente, décision absente ; exercice clos ; export.
+  brouillon, ordre, situation de départ absente, décision absente ; année close ; export.
 - **Critère** : Étant donné 12 000,00 € appelés hors réserve et 11 000,00 € de charges validées, dont 600,00 €
   impayés, quand l'exercice approuvé se ferme, alors 1 000,00 € sont rendus aux lots, jamais 1 600,00 € : le
   roulement passe de 4 000,00 € à 3 000,00 €, la réserve reste à 12 600,00 € et la dette de 600,00 € reste due.
@@ -315,12 +321,16 @@ les deux fonds et les dettes.
     même clôture passe.
   - `@security` : conseil et commissaire lisent tout et n'écrivent que leur rapport ; le syndic n'en dépose pas ;
     Marc lit l'écart de C2, pas celui de l'autre lot d'Ève ; un fournisseur nommé `=1+1` ne devient pas une formule
-    dans le CSV ; l'export ne contient pas l'IBAN d'un copropriétaire remboursé. Défauts à remettre : écrire les
+    dans le CSV ; l'export ne contient pas l'IBAN d'un copropriétaire remboursé ; Lin et Karim lisent d'un avoir
+    rendu sur un autre compte le montant, la date, le libellé, que sa pièce est réservée et que la demande a été
+    confirmée le 3 mai ; l'export ne contient ni IBAN, ni pièce de remboursement. Défauts à remettre : écrire les
     cellules sans les neutraliser ; ouvrir le dépôt d'un rapport au syndic ; lire les charges ou la reprise avant de
-    prendre le verrou de l'ACP ; rendre l'écart de chaque lot à tout copropriétaire.
+    prendre le verrou de l'ACP ; rendre l'écart de chaque lot à tout copropriétaire ; exporter toutes les pièces des
+    comptes.
 - **Note** : l'écart à la clôture, et clore avec un impayé, sont décidés par délégation du PO, à confirmer par un
   comptable. Les travaux terminés sont dans 5.15. La première clôture après une reprise, et la reprise qui ne change
-  plus ensuite, sont dans 5.17. Une note ou une facture d'un exercice clos est en 5.18. L'écart du vendeur et de
+  plus ensuite, sont dans 5.17. Une note ou une facture d'un exercice clos est en 5.18. Contrôler un avoir rendu
+  sans ouvrir sa pièce est décidé par délégation du PO, à confirmer par un comptable. L'écart du vendeur et de
   l'acheteur est dans 6.17, la clôture qui attend une vente dans 6.18.
 
 ### 5.10 : Repartir des soldes repris
@@ -346,7 +356,7 @@ les deux fonds et les dettes.
 - **En tant que** PO, **je veux** voir le flux 4 en entier, **afin de** juger l'incrément 3.
 - **Exigences** : FR-016, FR-030, FR-031, FR-032, FR-033, FR-034, FR-035, FR-036, SEC-001, SEC-017
 - **Points d'API** : aucun
-- **Après** : 5.15, 5.16, 5.17, 5.18, 5.19
+- **Après** : 5.15, 5.16, 5.17, 5.18, 5.19, 5.22
 - **Couches** : écran, tests · **Taille** : M
 - **Écran** : ceux de l'epic 5, enchaînés, à 360 px de large.
 - **Critère** : Quand Anne encode et que Bruno valide et appelle, alors la part de Nadia tombe juste au centime.
@@ -406,9 +416,9 @@ les deux fonds et les dettes.
 - **Tests** :
   - `@happy` : les deux renvois, annoncés avec leur raison ; avant et après, 15 378,99 € et 2 671,00 € font 5 899,99 € et
     12 150,00 €, soit 18 049,99 €.
-  - `@negative` : appel soldé ; appel déjà renvoyé ; appel dont le compte sert encore : à chaque fois, c'est refusé
-    et l'appel garde son compte et son montant ; budget antérieur remplacé après son premier appel
-    (`regle_non_respectee`, exemple « deja_appele » du contrat).
+  - `@negative` : appel soldé ; appel déjà renvoyé ; appel dont le compte sert encore (`regle_non_respectee`,
+    exemple « ancien_compte_en_service » du contrat) : à chaque fois, c'est refusé et l'appel garde son compte et
+    son montant ; budget antérieur remplacé après son premier appel (exemple « deja_appele »).
   - `@edge` : sixième jour refusé, septième accepté ; l'appel renvoyé garde son rang parmi les dettes ; Nadia paie
     avec l'ancienne communication, son lot est reconnu et rien n'est compté deux fois ; budget antérieur remplacé
     avant tout appel, le premier appel part du nouveau ; remplacement et appel envoyés ensemble, l'un passe après
@@ -417,31 +427,43 @@ les deux fonds et les dettes.
     sans prévenir que le compte a changé.
 - **Note** : le renvoi est décidé par délégation du PO, à confirmer par un comptable.
 
-### 5.14 : Encaisser sans lot et rembourser un avoir
-- **En tant que** syndic, **je veux** inscrire l'argent qui ne vient d'aucun lot et rendre un avoir, **afin que** les
-  comptes disent tout.
-- **Exigences** : FR-034, SEC-003, SEC-015, SEC-018
+### 5.14 : Rembourser un avoir
+- **En tant que** syndic, **je veux** rendre un avoir sur pièce, **afin que** la personne retrouve son argent et le
+  sache.
+- **Exigences** : FR-034, FR-040, FR-046, SEC-001, SEC-003, SEC-011, SEC-015, SEC-018, SEC-020, SEC-027
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/encaissements`
-- **Après** : 5.7, 5.10
-- **Couches** : toutes · **Taille** : M
-- **Écran** : `/acp/:id/comptes` : argent sans lot, son payeur et sa nature ; rembourser un avoir, montant permis ;
-  code trop ancien ; avoir baissé entre-temps.
+- **Après** : 5.7, 5.10, 3.6, 3.3
+- **Couches** : toutes · **Taille** : L
+- **Écran** : `/acp/:id/comptes` : rembourser un avoir, montant permis ; le compte d'où l'argent est venu, un autre,
+  ou des espèces ; demande écrite et jour de sa confirmation ; code trop ancien ; avoir baissé entre-temps.
+  `/acp/:id` : l'annonce à Paul.
 - **Critère** : Étant donné l'avoir de 96,00 € de Paul, quand Bruno le rembourse sur pièce, alors la trésorerie passe de
   15 978,99 € à 15 882,99 €, les fonds ne bougent pas, et le conseil voit le mouvement sans le compte de Paul.
 - **Tests** :
-  - `@happy` : assureur, 350,00 € au roulement ; banque, 12,34 € d'intérêt sur la réserve ; loyer du jardin payé par
-    Lin, nommé par son identifiant, qui n'éteint pas ses appels ; virement entre les deux comptes de l'ACP.
-  - `@negative` : sans payeur ou sans nature ; lot et payeur ensemble ; remboursement sans pièce, sans IBAN pour un
-    virement, ou de 96,01 € : à chaque fois, c'est refusé, et ni la trésorerie, ni l'avoir de Paul ne changent.
-  - `@edge` : 200,00 € dus par un tiers, nommé, avant KoproGo, la créance baisse et les fonds ne bougent pas ; avoir
-    exact, remboursé ; appel envoyé entre-temps, l'avoir a baissé et le remboursement est refusé ; réserve de
-    24,00 € non payée, rien n'est à virer ; fournisseur qui rend 120,00 € sur une facture d'avant la reprise :
-    l'argent s'encaisse sans lot, dans le plus ancien exercice ouvert, et ne change le solde de personne.
-  - `@security` : avec un code de plus de quinze minutes, aucun remboursement ; Anne, qui encode, ne rembourse pas ; sans
-    syndic, personne ; l'IBAN de Paul ne sort ni à l'écran d'un autre, ni dans une erreur. Défauts à remettre : garder
-    une session d'une heure pour ce geste ; ouvrir le remboursement au pouvoir d'encoder.
-- **Note** : garder l'argent sans lot dans le fonds, rembourser un avoir et le loyer payé par un copropriétaire sont
-  décidés par délégation du PO, à confirmer par un comptable. Le refus au syndic échu se prouve en 6.1.
+  - `@happy` : avoir rendu sur le compte d'où l'argent est venu, sur un autre compte avec sa demande écrite et le
+    jour où Bruno l'a confirmée, puis en espèces : à chaque fois, la trésorerie baisse d'autant et Paul est prévenu.
+  - `@negative` : remboursement sans pièce, sans IBAN pour un virement, ou de 96,01 € ; sans dire si le compte est
+    celui d'où l'argent est venu (`regle_non_respectee`, exemple « compte_non_dit » du contrat) ; autre compte sans
+    demande écrite (exemple « autre_compte_sans_demande »), sans le jour de la confirmation (exemple
+    « autre_compte_sans_confirmation »), ou avec un jour à venir : à chaque fois, c'est refusé, ni la trésorerie, ni
+    l'avoir de Paul ne changent, et personne n'est prévenu.
+  - `@edge` : avoir exact, remboursé ; appel envoyé entre-temps, l'avoir a baissé et le remboursement est refusé ;
+    réserve de 24,00 € non payée, rien n'est à virer ; compte d'origine et demande écrite envoyés ensemble, refusé ;
+    Paul sans courriel, l'annonce est à poster ; demande confirmée le jour même, accepté.
+  - `@security` : Paul est prévenu les trois fois, avec le syndic et le conseil, sans montant ni IBAN dans
+    l'annonce, et ni Nadia, ni Lin ne le sont ; l'annonce échoue, rien n'est remboursé ; `piece`, puis
+    `demande_ecrite`, d'une autre nature que « remboursement » sont refusées (exemple
+    « piece_d_une_autre_nature ») ; Paul ouvre sa pièce après le remboursement, pas avant, et jamais celle d'une
+    autre personne ; Paul, au titre du conseil, voit le mouvement et ne l'ouvre pas ; un `titulaire` jamais inscrit
+    sur ce lot et un inconnu reçoivent le même refus ; avec un code de plus de quinze minutes, aucun remboursement ;
+    Anne, qui encode, ne rembourse pas ; sans syndic, personne ; l'IBAN de Paul ne sort ni à l'écran d'un autre, ni
+    dans une erreur. Défauts à remettre : n'annoncer que l'autre compte ; annoncer hors de la transaction ; ne
+    contrôler que `piece` ; rendre la date facultative ; ouvrir la pièce à tout copropriétaire remboursé ; dire que
+    la personne n'existe pas ; garder une session d'une heure pour ce geste ; ouvrir le remboursement au pouvoir
+    d'encoder.
+- **Note** : rembourser un avoir, l'annonce et la confirmation d'un autre compte sont décidés par délégation du PO,
+  **à relire par le PO**, et à confirmer par un comptable. L'argent sans lot est en 5.21. Le refus au syndic échu se
+  prouve en 6.1, l'avoir d'une personne remplacée en 6.21.
 
 ### 5.15 : Clore des travaux
 - **En tant que** syndic, **je veux** dire quels travaux sont terminés à la clôture, **afin que** ce qui reste
@@ -551,3 +573,53 @@ les deux fonds et les dettes.
     Défauts à remettre : rouvrir l'exercice clos ; dater la note du jour où elle est inscrite ; la répartir sur les
     titulaires du jour.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Les mêmes après une vente sont en 6.25.
+
+### 5.21 : Encaisser sans lot
+- **En tant que** comptable, **je veux** inscrire l'argent qui ne vient d'aucun lot, **afin que** les comptes disent
+  tout.
+- **Exigences** : FR-034, SEC-003, SEC-007, SEC-015
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/encaissements`
+- **Après** : 5.7, 5.10
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/comptes` : argent sans lot, son payeur, sa nature et le fonds ; virement entre deux
+  comptes ; lot et payeur ensemble, refusé.
+- **Critère** : Étant donné 350,00 € versés par l'assureur, quand Karim les inscrit au roulement, alors la
+  trésorerie et le roulement montent de 350,00 €, et le solde d'aucun lot ne change.
+- **Tests** :
+  - `@happy` : assureur, 350,00 € au roulement ; banque, 12,34 € d'intérêt sur la réserve ; loyer du jardin payé par
+    Lin, nommé par son identifiant, qui n'éteint pas ses appels ; virement entre les deux comptes de l'ACP.
+  - `@negative` : sans payeur ; sans nature ; lot et payeur ensemble : à chaque fois, c'est refusé, et ni la
+    trésorerie, ni un fonds, ni un solde ne changent.
+  - `@edge` : 200,00 € dus par un tiers, nommé, avant KoproGo, la créance baisse et les fonds ne bougent pas ;
+    fournisseur qui rend 120,00 € sur une facture d'avant la reprise : l'argent s'encaisse sans lot, dans le plus
+    ancien exercice ouvert, et ne change le solde de personne ; virement entre les deux comptes, la trésorerie
+    totale ne bouge pas.
+  - `@security` : Anne, si sa délégation ne porte pas l'encodage, n'inscrit rien ; Nadia lit le mouvement et sa
+    nature, sans l'IBAN du payeur ; la ligne ne se modifie pas en base. Défauts à remettre : ouvrir ce geste à toute
+    délégation ; rendre l'IBAN avec le payeur ; éteindre les appels de Lin avec son loyer.
+- **Note** : garder l'argent sans lot dans le fonds, et le loyer payé par un copropriétaire, sont décidés par
+  délégation du PO, à confirmer par un comptable. Le remboursement d'un avoir est en 5.14.
+
+### 5.22 : Payer une somme due sans appel
+- **En tant que** copropriétaire, **je veux** payer ce que je dois sans attendre un appel, **afin de** ne pas garder
+  une dette.
+- **Exigences** : FR-033, FR-034, FR-016, SEC-001, SEC-019
+- **Points d'API** : aucun nouveau, `GET /acps/{acp}/ma-part`
+- **Après** : 5.7, 5.8, 5.10
+- **Couches** : domain, application, écran · **Taille** : M
+- **Écran** : `/acp/:id/ma-part` : somme due sans appel, à part, où et comment payer, sans date limite ; payée ;
+  aucune.
+- **Critère** : Étant donné 25,00 € dus par Nadia au départ, avant tout appel, quand elle ouvre sa part, alors elle
+  lit cette somme, le compte de roulement et une communication propre à son lot et à elle, sans date limite.
+- **Tests** :
+  - `@happy` : Nadia lit ses 25,00 € (exemple « avant_tout_appel » du contrat), les paie, Karim les inscrit, et la
+    somme n'est plus montrée ; non payée, elle se lit à part à côté de l'appel suivant : 504,00 € et 25,00 €.
+  - `@negative` : Nadia demande la part d'Omar : c'est refusé, aucune somme n'en sort et rien ne change.
+  - `@edge` : la somme n'est jamais fondue dans l'appel, ni comptée deux fois ; avoir au départ, rien n'est à
+    payer ; paiement partiel de 1,00 €, il reste 24,00 € ; compte de l'ACP changé, la somme se paie sur le compte en
+    service ce jour-là.
+  - `@security` : Ève et Marc lisent la somme due pour C2, chacun avec sa communication, et aucun ne lit celle de
+    l'autre lot d'Ève ; la communication ne contient ni nom, ni numéro de compte. Défauts à remettre : ajouter la
+    somme au montant de l'appel ; donner la même communication à tous les titulaires ; lire selon la personne
+    nommée.
+- **Note** : décidé par délégation du PO, à confirmer par un comptable.

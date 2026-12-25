@@ -1,6 +1,6 @@
 # Epics et stories de la 0.1.0
 
-- **Statut** : reprises une cinquième fois le 2026-12-25, à partir du commit `bc79f12d`, sur le modèle, le PRD et le
+- **Statut** : reprises une sixième fois le 2026-12-25, à partir du commit `2cd18f54`, sur le modèle, le PRD et le
   contrat de ce jour. À relire par le Validateur, puis à accepter par le PO, avant tout code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
   [matrice des rôles](../matrice-des-roles.md), [contrat d'API](../../../openapi/koprogo.openapi.json),
@@ -9,15 +9,15 @@
 | Epic | Incrément | Stories | S | M | L |
 |---|---|---|---|---|---|
 | [0. Fondations](0-fondations.md) | avant 1 | 7 | 0 | 2 | 5 |
-| [1. Titres et accès](1-titres-et-acces.md) | 1 | 28 | 1 | 19 | 8 |
+| [1. Titres et accès](1-titres-et-acces.md) | 1 | 28 | 1 | 18 | 9 |
 | [2. Statuts et lots](2-statuts-et-lots.md) | 1 | 11 | 1 | 4 | 6 |
-| [3. Dossier](3-dossier.md) | 1 | 5 | 0 | 1 | 4 |
-| [4. Assemblée](4-assemblee.md) | 2 | 13 | 1 | 7 | 5 |
-| [5. Comptes](5-comptes.md) | 3 | 20 | 1 | 15 | 4 |
-| [6. L'ACP dure](6-l-acp-dure.md) | 4 | 28 | 0 | 16 | 12 |
-| **Total** | | **112** | 4 | 64 | 44 |
+| [3. Dossier](3-dossier.md) | 1 | 8 | 0 | 4 | 4 |
+| [4. Assemblée](4-assemblee.md) | 2 | 15 | 1 | 8 | 6 |
+| [5. Comptes](5-comptes.md) | 3 | 22 | 1 | 16 | 5 |
+| [6. L'ACP dure](6-l-acp-dure.md) | 4 | 29 | 0 | 15 | 14 |
+| **Total** | | **120** | 4 | 67 | 49 |
 
-Cinquante et une stories se sont ajoutées aux 61 premières. Elles prennent un numéro libre à la fin de leur epic : aucun autre
+Cinquante-neuf stories se sont ajoutées aux 61 premières. Elles prennent un numéro libre à la fin de leur epic : aucun autre
 numéro n'a bougé.
 
 - Première reprise, neuf découpes : 2.9, 4.13, 5.12, 5.13, 5.14, 6.8, 6.9, 6.10 et 6.11.
@@ -38,6 +38,9 @@ numéro n'a bougé.
   (quinze jours après un titre de syndic), 6.23 (personnes du constat), 6.24 (titulaires d'un lot neuf), 6.25 (note tardive
   après une vente), 6.26 (comptes d'un lot divisé ou corrigé), 6.27 (procuration à vérifier) et 6.28 (coordonnées de
   l'acheteur).
+- Sixième reprise, huit stories : 3.6 (pièce de remboursement privée), 3.7 (faire effacer ses données), 3.8 (l'essentiel
+  d'abord, et à qui poster), 4.14 (corriger une présence ou une heure), 4.15 (accord au courriel), 5.21 (encaisser sans
+  lot), 5.22 (payer une somme due sans appel) et 6.29 (adresse pour un recommandé).
 
 ## Ordre de travail
 
@@ -46,15 +49,17 @@ Les numéros rangent les sujets, pas le travail. Voici un ordre où chaque story
 | Incrément | Ordre |
 |---|---|
 | Avant 1 | 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7 |
-| 1. L'ACP existe | 1.12, 1.1, 1.2, 1.3, 1.15, 1.4, 1.5, 3.1, 1.6, 1.24, 1.23, 1.8, 1.7, 2.1, 2.2, 2.10, 2.4, 3.3, 1.28, 1.16, 1.20, 1.26, 1.27, 1.9, 1.13, 1.14, 1.19, 1.10, 2.5, 2.3, 2.11, 2.6, 1.18, 3.2, 1.21, 1.22, 1.17, 1.25, 1.11, 2.7, 2.8, 2.9, 3.4, 3.5 |
-| 2. L'ACP décide | 4.1, 4.2, 4.4, 4.5, 4.7, 4.6, 4.8, 4.13, 4.9, 4.10, 4.11, 4.3, 4.12 |
-| 3. L'ACP compte | 5.1, 5.12, 5.2, 5.3, 5.4, 5.20, 5.5, 5.16, 5.6, 5.7, 5.19, 5.8, 5.10, 5.13, 5.14, 5.9, 5.15, 5.17, 5.18, 5.11 |
-| 4. L'ACP dure | 6.1, 6.2, 6.3, 6.8, 6.4, 6.9, 6.5, 6.10, 6.27, 6.15, 6.12, 6.28, 6.22, 6.23, 6.16, 6.11, 6.17, 6.20, 6.21, 6.24, 6.18, 6.19, 6.25, 6.26, 6.13, 6.14, 6.6, 6.7 |
+| 1. L'ACP existe | 1.12, 1.1, 1.2, 1.3, 1.15, 1.4, 1.5, 3.1, 1.6, 1.24, 1.23, 1.8, 1.7, 2.1, 2.2, 2.10, 2.4, 3.3, 3.8, 1.28, 1.16, 1.20, 1.26, 1.27, 1.9, 1.13, 1.14, 1.19, 1.10, 3.6, 2.5, 2.3, 2.11, 2.6, 1.18, 3.2, 1.21, 1.22, 1.17, 1.25, 1.11, 2.7, 2.8, 2.9, 3.4, 3.7, 3.5 |
+| 2. L'ACP décide | 4.1, 4.2, 4.15, 4.4, 4.5, 4.7, 4.6, 4.14, 4.8, 4.13, 4.9, 4.10, 4.11, 4.3, 4.12 |
+| 3. L'ACP compte | 5.1, 5.12, 5.2, 5.3, 5.4, 5.20, 5.5, 5.16, 5.6, 5.7, 5.19, 5.8, 5.10, 5.21, 5.22, 5.13, 5.14, 5.9, 5.15, 5.17, 5.18, 5.11 |
+| 4. L'ACP dure | 6.1, 6.2, 6.29, 6.3, 6.8, 6.4, 6.9, 6.5, 6.10, 6.27, 6.15, 6.12, 6.28, 6.22, 6.23, 6.16, 6.11, 6.17, 6.20, 6.21, 6.24, 6.18, 6.19, 6.25, 6.26, 6.13, 6.14, 6.6, 6.7 |
 
 L'annonce (3.3) vient avant les actes qui préviennent, et les comptes de l'ACP (2.6) avant le premier appel (5.6). La
 relecture de ce qu'un accès fermé a fait (1.18) vient après les actes qu'elle liste (1.9 et 2.6).
 Clore un titre (1.24) vient avant d'en confirmer un autre (1.23). Les gestes de la commande se refont (1.25) après la
 dernière story qui en ajoute un. Une correction de titulaires (6.20) suit le constat, sa confirmation et les quinze jours.
+La pièce de remboursement (3.6) vient bien avant l'avoir rendu (5.14), et l'accord au courriel (4.15) avant de
+convoquer (4.4).
 
 ## Ce que dit une story
 
@@ -73,12 +78,12 @@ dernière story qui en ajoute un. Une correction de titulaires (6.20) suit le co
 ## Estimation
 
 Ce n'est qu'une estimation : rien n'a encore été mesuré. Avec le gabarit de Foyer (S = 0,5 jour, M = 0,75 jour,
-L = 1 jour), les 112 stories font 94 jours, et 112,8 jours avec un cinquième de réserve. On corrigera après l'epic 0,
+L = 1 jour), les 120 stories font 101,25 jours, et 121,5 jours avec un cinquième de réserve. On corrigera après l'epic 0,
 avec les durées réelles.
 
 | Epic | 0 | 1 | 2 | 3 | 4 | 5 | 6 | Total |
 |---|---|---|---|---|---|---|---|---|
-| Jours, sans réserve | 6,5 | 22,75 | 9,5 | 4,75 | 10,75 | 15,75 | 24 | 94 |
+| Jours, sans réserve | 6,5 | 23 | 9,5 | 7 | 12,5 | 17,5 | 25,25 | 101,25 |
 
 ## Finie, pour toute story
 
@@ -103,17 +108,21 @@ avec les durées réelles.
 
 | Qui | Quoi | Stories |
 |---|---|---|
-| PO | noms à convoquer sans syndic | 6.2 |
+| PO | noms à convoquer sans syndic, puis adresse pour un recommandé | 6.2, 6.29 |
 | PO | décompte de l'ancien copropriétaire | 6.11 |
 | PO | comptes, pour qui peut seulement encoder | 1.9, 5.1 |
 | PO | son propre vote | 4.9 |
-| PO | noms à prévenir sur papier, pour le conseil | 3.3, 4.9 |
+| PO | noms à prévenir sur papier, et leur lot, pour le conseil | 3.8, 4.9 |
 | PO | roulement permanent et frais extraordinaires, en totaux | 5.1, 5.15 |
 | PO | appels, paiements et écart d'un lot, pour chacun de ses titulaires | 5.6, 5.7, 5.8, 5.9 |
 | PO | jour de l'assemblée qui bloque une confirmation, pour l'administratrice | 6.16 |
 | PO | dates et procurations retenues, pour le vendeur et l'acheteur | 6.11 |
 | PO | procuration à vérifier, pour le syndic et l'administratrice | 6.27 |
-| PO | courriel à confirmer, oui ou non, pour l'administratrice | 1.3 |
+| PO | courriel à confirmer, oui ou non, et commune entre homonymes, pour l'administratrice | 1.3 |
+| PO | noms, lots et parts, sans coordonnées, pour qui présidait, quand aucun syndic ne suit | 6.3 |
+| PO | pièce de remboursement fermée, et avoir rendu annoncé à la personne, au syndic et au conseil | 3.6, 5.14 |
+| PO | total dû par les lots, avoirs déduits, pour chaque copropriétaire | 5.7 |
+| PO | dossier de vente complété et remis sans lien | 6.4 |
 | PO | annonce à poster née de son geste, pour l'administratrice | 1.16, 1.20 |
 | PO | adresse changée, sans la lire, pour le syndic et le conseil | 1.20 |
 | PO | pièce et bons titulaires d'une correction, pour l'administratrice | 6.20 |
@@ -121,7 +130,7 @@ avec les durées réelles.
 | PO | pièce retirée et jour du retrait, pour les copropriétaires | 1.21 |
 | PO | pièce d'un acte de base à valider, pour l'administratrice qui n'y a pas touché | 2.1, 2.10 |
 | Juriste | mandat échu, deux tiers exactement, cinquième prouvé par requête, lot suspendu dans le quorum | 6.1, 4.7, 4.3, 4.5 |
-| Juriste | son propre vote, nom dans un PV | 4.9, 3.4 |
+| Juriste | son propre vote, nom dans un PV | 4.9, 3.7 |
 | Juriste | appel au nom du mandataire ou du premier inscrit ; premier exercice où la réserve est due | 5.6, 5.16 |
 | Juriste | dossier de vente, décompte de l'ancien copropriétaire | 6.4, 6.11 |
 | Juriste | procuration déclarée ou inscrite, laquelle fait foi ; dates lues par les deux | 6.27, 6.11 |
@@ -134,9 +143,13 @@ avec les durées réelles.
 | Juriste | premiers titulaires corrigés, votes et actes d'entre-temps (question 39) | 6.20, 6.21 |
 | Juriste | erreur de recopie de l'acte de base, sur la même pièce (question 40) | 2.11 |
 | Juriste | pièce effacée alors qu'un acte la cite (question 41) | 1.21 |
+| Juriste | votes recalculés après une correction (question 16) | 4.14 |
+| Juriste | accord au courriel retiré sans écrit (question 42) ; bulletin blanc ou nul (question 43) | 4.15, 4.7 |
+| Juriste | mandat voté pour plus de trois ans (question 44) | 1.6 |
+| Juriste | liste sans coordonnées, sans syndic suivant (question 45) ; adresse pour un recommandé (question 46) | 6.3, 6.29 |
 | Comptable | égalité et dettes de la reprise, première clôture | 2.8, 2.9, 5.17 |
 | Comptable | début d'exercice, réserve minimum, TVA | 5.1, 5.16, 5.3 |
-| Comptable | ordre des dettes, renvoi, argent sans lot, avoir | 5.5, 5.7, 5.8, 5.13, 5.14 |
+| Comptable | ordre des dettes, renvoi, argent sans lot, avoir | 5.5, 5.7, 5.8, 5.13, 5.14, 5.21 |
 | Comptable | écart de clôture, écart des travaux | 5.9, 5.15 |
 | Comptable | partage de la vente, appel passé, erreur après la confirmation | 6.11, 6.12, 6.13, 6.14, 6.17 |
 | Comptable | acte appris après une clôture, charge à sa vraie date | 6.19 |
@@ -144,6 +157,8 @@ avec les durées réelles.
 | Comptable | premiers titulaires corrigés, sans toucher au roulement (question 12) | 6.20, 6.21 |
 | Comptable | note de crédit, avant et après une clôture (question 13) | 5.20, 5.18, 6.25 |
 | Comptable | quotités mal recopiées, depuis l'exercice ouvert (question 14) | 6.26 |
+| Comptable | somme due payée sans appel (question 15) | 5.22 |
+| Comptable | avoir rendu contrôlé sans ouvrir sa pièce (question 16) | 3.6, 5.9, 5.14 |
 
 Les vingt lectures, et ce que change un non, sont dans la
 [matrice des rôles](../matrice-des-roles.md#lectures-à-relire-par-le-po). Les questions complètes sont dans le

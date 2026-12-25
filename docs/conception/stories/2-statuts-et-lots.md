@@ -9,24 +9,29 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Points d'API** : `POST /acps/{acp}/actes-de-base`, `GET /acps/{acp}/actes-de-base`, `PUT /acps/{acp}/actes-de-base/{acte}`
 - **Après** : 1.8, 3.1
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/acp/:id/lots` : brouillon des lots, écart en direct, pièce à choisir ; refus de la pièce, qui dit
-  quoi déposer ; seuil de vingt lots.
+- **Écran** : `/acp/:id/lots` : brouillon des lots, somme et écart lus après l'enregistrement, pièce à choisir ;
+  refus de la pièce, qui dit quoi déposer ; seuil de vingt lots ; associations partielles refusées, et pourquoi.
 - **Critère** : Étant donné les lots A1 à G1 saisis, soit 970 quotités sur 1 000, quand Sofia lit le brouillon, alors
   l'écart est de -30 : il manque 30.
 - **Tests** :
   - `@happy` : les huit lots des Tilleuls, écart de 0 ; brouillon qui cite les statuts déposés par Sofia, ou par une
-    autre administratrice.
+    autre administratrice ; brouillon à 999 sur 1 000, enregistré quand même, et l'écran montre qu'il manque 1
+    (exemple « il_manque_une_quotite » du contrat).
   - `@negative` : quotité nulle, négative ou décimale ; numéro en double ; acte sans pièce : à chaque fois, c'est
     refusé et l'acte en préparation ne change pas ; brouillon qui cite un PV, un jugement, des statuts déposés par
     Bruno, une pièce inconnue ou une pièce d'une autre ACP : le même refus, qui dit quoi déposer
     (`regle_non_respectee`, exemple « piece_pas_deposee_pour_un_acte » du contrat), et rien ne change.
   - `@edge` : 19 appartements et 10 garages acceptés ; 20 appartements refusés, avec la raison ; 15 appartements et
-    10 garages acceptés, sauf si l'acte crée des associations partielles ; seule la date d'effet du brouillon
-    change, la même pièce reste acceptée.
-  - `@security` : Bruno, syndic, ne saisit pas l'acte de base ; un écart envoyé par l'écran est refusé ; la règle
-    sur la pièce vaut à l'envoi et à la correction, un test par route ; Bruno, syndic et administrateur, dépose les
-    statuts comme syndic : refusé. Défauts à remettre : ouvrir la route au titre de syndic ; vérifier la pièce à
-    l'envoi seulement ; regarder sa nature sans la qualité de qui l'a déposée ; dire que la pièce n'existe pas.
+    10 garages acceptés, sauf si l'acte crée des associations partielles ; associations partielles avec 19 lots en
+    tout, refusées, et le refus cite la loi (`regle_non_respectee`, exemple
+    « associations_partielles_sous_vingt_lots » du contrat) ; avec 25 lots en tout, refusées, et le refus dit la
+    limite de la 0.1.0 (exemple « associations_partielles_pas_encore ») ; seule la date d'effet du brouillon change,
+    la même pièce reste acceptée.
+  - `@security` : Bruno, syndic, ne saisit pas l'acte de base ; une somme ou un écart envoyés par l'écran sont
+    refusés, le produit les calcule à l'enregistrement ; la règle sur la pièce vaut à l'envoi et à la correction, un
+    test par route ; Bruno, syndic et administrateur, dépose les statuts comme syndic : refusé. Défauts à remettre :
+    ouvrir la route au titre de syndic ; vérifier la pièce à l'envoi seulement ; regarder sa nature sans la qualité
+    de qui l'a déposée ; dire que la pièce n'existe pas.
 - **Note** : décidé par délégation du PO, **à relire par le PO** : un brouillon ne cite qu'une pièce de nature
   « statuts », déposée par une administratrice à ce titre. L'auteur de chaque envoi et de chaque correction est
   gardé avec le brouillon : 2.10 s'en sert.
@@ -37,11 +42,12 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Points d'API** : `POST /acps/{acp}/actes-de-base/{acte}/validation`
 - **Après** : 2.1
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/acp/:id/lots` : valider, avec l'écart qui bloque ; acte figé ; brouillon changé entre-temps ; code
-  trop ancien.
+- **Écran** : `/acp/:id/lots` : valider, avec l'écart qui bloque ; acte figé, le jour et par qui ; brouillon changé
+  entre-temps ; code trop ancien.
 - **Critère** : Étant donné 999 quotités sur 1 000, quand Sofia valide, alors c'est refusé et il manque 1.
 - **Tests** :
-  - `@happy` : 1 000 sur 1 000, l'acte se verrouille et la preuve est inscrite.
+  - `@happy` : 1 000 sur 1 000, l'acte se verrouille et la preuve est inscrite ; qui lit l'acte lit le jour de la
+    validation et la personne qui l'a validé.
   - `@negative` : 999, puis 1 001 : figer est refusé, l'écart est de -1, puis de 1, et l'acte reste en préparation.
   - `@edge` : total de 10 000 accepté si les lots font 10 000, refusé s'ils font 9 999 ; deux validations en même
     temps, une seule passe, l'autre dit que l'acte a changé ; code de quatorze minutes, accepté ; validation et
@@ -67,14 +73,16 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   pas le valider : Rosa lit la pièce de l'acte, puis le valide.
 - **Tests** :
   - `@happy` : Sofia écrit, Rosa lit la pièce, puis valide ; chaque lecture laisse sa ligne : la personne, la pièce,
-    l'acte, le moment.
+    l'acte, le moment ; le brouillon sans écart compte dans les confirmations en attente de Rosa, et Sofia, qui l'a
+    écrit, lit qu'il attend une autre personne.
   - `@negative` : Sofia valide le brouillon qu'elle a envoyé, ou qu'elle a corrigé, même pour la seule date
     d'effet : c'est refusé (`titre_insuffisant`, exemple « acte_par_la_meme_personne » du contrat), et l'acte reste
     un brouillon.
   - `@edge` : brouillon écrit avant le premier titre de syndic, validé après : la même règle vaut ; ce titre est
     provisoire, ou clos depuis : de même ; il est encore à confirmer : Sofia valide seule ; Rosa a corrigé le
-    brouillon de Sofia : ni l'une, ni l'autre ne le valide, Sofia en écrit un nouveau et Rosa le valide ; premier
-    titre de syndic et validation envoyés ensemble, à deux connexions : l'un après l'autre.
+    brouillon de Sofia : ni l'une, ni l'autre ne le valide, Sofia en écrit un nouveau et Rosa le valide ; brouillon
+    avec un écart, il ne compte chez personne ; premier titre de syndic et validation envoyés ensemble, à deux
+    connexions : l'un après l'autre.
   - `@security` : une fois l'acte validé, ou dès qu'elle a corrigé le brouillon, Rosa n'ouvre plus la pièce déposée
     par Sofia ; le jugement ou le PV cité comme fondement ne s'ouvre pas ; une pièce retirée répond 404 ; la ligne
     de lecture ne s'écrit pas, alors rien n'est rendu. Défauts à remettre : oublier la règle ; garder le dernier
@@ -90,8 +98,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Points d'API** : aucun nouveau, ceux de 2.1 et 2.2
 - **Après** : 2.4, 2.5, 2.10, 3.3
 - **Couches** : domain, application, écran · **Taille** : L
-- **Écran** : `/acp/:id/lots` : diviser, réunir, d'où vient chaque lot ; les deux actes et leurs dates ; effet à
-  venir.
+- **Écran** : `/acp/:id/lots` : diviser, réunir, d'où vient chaque lot ; les deux actes et leurs dates ; « validé,
+  pas encore en effet », puis l'ancien « remplacé ».
 - **Critère** : Quand le lot A2 est divisé, alors un nouvel acte remplace l'ancien à sa date d'effet, dit que A2a et
   A2b viennent de A2, Nadia est titulaire des deux sans autre saisie, et les deux actes restent lisibles.
 - **Tests** :
@@ -102,9 +110,11 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     titulaires, avec les mêmes droits ; premiers titulaires inscrits sur A2a, qui en a déjà ; numéro A2 donné à un
     lot qui vient de B1 (`regle_non_respectee`, exemple « numero_repris » du contrat) : à chaque fois, c'est refusé
     et l'acte en vigueur reste le même.
-  - `@edge` : effet à venir, l'ancien acte vaut jusque-là ; lot divisé en indivision, les nouveaux lots ont les
-    mêmes droits et le même mandataire ; deux actes modificatifs écrits sur le même acte : l'un est validé, l'autre
-    reçoit `etat_change`, et sa pièce ne s'ouvre plus à qui devait le valider.
+  - `@edge` : acte validé le 1er mars avec effet au 1er avril, il est « validé, pas encore en effet », l'ancien vaut
+    jusqu'au 31 mars, puis il est « remplacé » (exemple « pas_encore_en_effet » du contrat) ; effet déjà passé,
+    l'ancien est remplacé dès la validation ; lot divisé en indivision, les nouveaux lots ont les mêmes droits et le
+    même mandataire ; deux actes modificatifs écrits sur le même acte : l'un est validé, l'autre reçoit
+    `etat_change`, et sa pièce ne s'ouvre plus à qui devait le valider.
   - `@security` : l'ancien acte ne peut être ni supprimé, ni redaté ; une décision datée d'après l'inscription de
     l'ACP n'est pas acceptée comme antérieure ; si l'annonce ne peut pas s'écrire, l'acte n'est pas figé ; deux lots
     qui citent chacun le numéro de l'autre sont refusés. Défauts à remettre : écrire l'annonce après l'acte, hors de
@@ -157,7 +167,7 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Après** : 2.2, 1.6, 1.15
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/lots` : lot sans titulaire, un titulaire, indivision et ses parts, usufruit ; lot déjà
-  détenu, qui mène au constat du syndic.
+  détenu, qui mène au constat du syndic ; lot à son propre nom, à inscrire par une autre administratrice.
 - **Critère** : Quand Nadia est inscrite comme propriétaire de A2, qui n'a encore aucun titulaire, alors elle a un
   titre de copropriétaire à la même date. Dès que le lot a un titulaire, tout changement passe par un constat du
   syndic.
@@ -166,7 +176,9 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     copropriétaire.
   - `@negative` : parts d'indivision qui ne font pas un entier ; détention sans pièce : c'est refusé et le lot reste
     sans titulaire ; nouveaux titulaires inscrits sans vente sur A2, qui en a déjà (`regle_non_respectee`, exemple
-    « lot_deja_detenu » du contrat) : c'est refusé, Nadia reste titulaire et aucun titre ne naît.
+    « lot_deja_detenu » du contrat) : c'est refusé, Nadia reste titulaire et aucun titre ne naît ; Sofia parmi les
+    titulaires à inscrire (`titre_insuffisant`, exemple « lot_a_son_nom ») : c'est refusé, le lot reste sans
+    titulaire et le refus dit qu'une autre administratrice le fait.
   - `@edge` : usufruit et nue-propriété, tous tenus de la charge entière ; deux inscriptions envoyées ensemble pour
     un lot sans titulaire, une passe et l'autre est refusée ; détention à venir, elle s'inscrit et n'ouvre rien
     avant sa date ; titulaire dont le courriel est à confirmer, son titre est inscrit et ne lui ouvre rien avant
@@ -174,12 +186,13 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     sans titulaire, inscrit par Sofia après le titre de Bruno, accepté ; date d'effet saisie au 1er mars, Nadia
     porte quand même tout depuis la reprise, et l'écran le dit.
   - `@security` : le titre naît de la détention, jamais d'une demande directe ; Sofia ne s'inscrit titulaire d'aucun
-    lot, une autre administratrice, ajoutée en 1.15, le fait ; avec un code de plus de quinze minutes, elle
-    n'inscrit aucune détention (`code_recent_requis`) ; Nadia ne voit pas les titulaires des lots des autres ; pour
-    une personne encore à inscrire, Bruno, Paul, le commissaire et Nadia lisent au plus le nom et le droit, jamais
-    l'adresse ni le courriel, que Sofia seule lit. Défauts à remettre : laisser Sofia s'inscrire titulaire d'un
-    lot ; oublier l'âge du code sur cette route ; lire les titulaires du lot avant de prendre le verrou de l'ACP ;
-    accepter l'inscription sur un lot qui a un titulaire ; rendre `a_inscrire` à tout lecteur des lots.
+    lot, seule ou avec d'autres, dès la première inscription, et une autre administratrice, ajoutée en 1.15, le
+    fait ; avec un code de plus de quinze minutes, elle n'inscrit aucune détention (`code_recent_requis`) ; Nadia ne
+    voit pas les titulaires des lots des autres ; pour une personne encore à inscrire, Bruno, Paul, le commissaire
+    et Nadia lisent au plus le nom et le droit, jamais l'adresse ni le courriel, que Sofia seule lit. Défauts à
+    remettre : ne contrôler le lot à son nom qu'à la vente ; oublier l'âge du code sur cette route ; lire les
+    titulaires du lot avant de prendre le verrou de l'ACP ; accepter l'inscription sur un lot qui a un titulaire ;
+    rendre `a_inscrire` à tout lecteur des lots.
 - **Note** : que l'administratrice n'inscrive seule que les premiers titulaires est décidé par délégation du PO. Le
   verrou de l'ACP naît ici ([architecture, § 4](../architecture.md#des-gestes-dune-même-acp-lun-après-lautre)), les
   autres gestes le prennent ensuite. La confirmation après une vente passe par la même route, avec le constat que
@@ -193,8 +206,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Points d'API** : `POST /acps/{acp}/lots/{lot}/mandataire`
 - **Après** : 2.4, 3.3
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/acp/:id/lots` : participation suspendue et comment la rétablir ; mandataire inscrit ; refus pour
-  soi. `/acp/:id` : l'annonce, pour les titulaires.
+- **Écran** : `/acp/:id/lots` : participation suspendue et comment la rétablir ; mandataire inscrit, avec son nom ;
+  refus pour soi. `/acp/:id` : l'annonce, pour les titulaires.
 - **Critère** : Étant donné Ève et Marc qui n'ont désigné personne, quand on lit le lot C2, alors sa participation est
   suspendue et le produit dit comment la rétablir.
 - **Tests** :
@@ -208,9 +221,10 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     sont prévenus de nouveau ; code de quatorze minutes, accepté.
   - `@security` : Ève ne se désigne pas elle-même : la route est fermée aux copropriétaires, avec ou sans pièce ;
     avec un code de plus de quinze minutes, Sofia n'inscrit aucun mandataire (`code_recent_requis`) ; Lin et Paul ne
-    voient pas l'annonce, et le courriel ne nomme personne. Défauts à remettre : ouvrir la route aux titulaires du
-    lot ; laisser Sofia s'inscrire ; oublier l'âge du code ; prévenir le premier titulaire seul ; annoncer à toute
-    l'ACP.
+    voient pas l'annonce, et le courriel ne nomme personne ; un copropriétaire lit le nom du mandataire de ses
+    propres lots, pas celui des autres. Défauts à remettre : ouvrir la route aux titulaires du lot ; laisser Sofia
+    s'inscrire ; oublier l'âge du code ; prévenir le premier titulaire seul ; annoncer à toute l'ACP ; rendre le
+    mandataire à tout copropriétaire.
 - **Note** : le vote et la tête se rejouent en séance en 4.5 et en 4.7. Le nom porté par l'appel se prouve en 5.6.
 
 ### 2.6 : Inscrire les règles et les comptes de l'ACP
@@ -250,7 +264,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Points d'API** : `POST /acps/{acp}/participants/demandes`
 - **Après** : 2.4
 - **Couches** : toutes · **Taille** : S
-- **Écran** : `/acp/:id/lots` : demander la liste, qui prévient que la demande est inscrite ; puis la liste.
+- **Écran** : `/acp/:id/lots` : avant la demande : « Votre demande est inscrite. Les personnes de la liste la
+  verront. » ; puis la liste.
 - **Critère** : Quand Nadia demande la liste, alors elle reçoit noms, adresses, quotités et lots, et sa demande
   est inscrite.
 - **Tests** :
@@ -270,8 +285,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Points d'API** : `POST /acps/{acp}/reprise`
 - **Après** : 2.4, 1.6
 - **Couches** : toutes · **Taille** : L
-- **Écran** : `/acp/:id/comptes` : reprise en étapes, les deux côtés et leur écart, ce qui manque ; reprise à zéro ;
-  aucune reprise encore.
+- **Écran** : `/acp/:id/comptes` : reprise en étapes, un champ par lot, les deux côtés et leur écart, ce qui
+  manque ; reprise à zéro ; aucune reprise encore.
 - **Critère** : Étant donné 14 975,00 € en banque et 25,00 € dus par Nadia, quand Bruno valide 3 000,00 € de
   roulement, tous permanents, et 12 000,00 € de réserve, alors la reprise est figée, car les deux côtés font
   15 000,00 €.
@@ -288,13 +303,14 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     tiers entre dans l'égalité.
   - `@security` : Sofia ne fait pas la reprise et n'en voit rien ; sans syndic, personne ne la fait ; ni Karim, ni un
     délégué. Défaut à remettre : traiter le mandat échu comme un mandat en cours pour toutes les routes.
-- **Note** : l'écran dit deux limites avant la validation : le roulement permanent ne s'augmente pas en 0.1.0, et
-  mieux vaut faire la reprise une fois facturés les travaux déjà appelés. Les deux montants du roulement, les
-  charges d'avant et ces limites sont décidés par délégation du PO. Ils sont à confirmer par un comptable, comme
-  l'égalité. Tant qu'aucune reprise n'est inscrite, aucun transfert ne se confirme (6.16) et aucun exercice ne se
-  clôt (5.9). Sa date n'est jamais après celle d'un appel, d'une charge ou d'un paiement déjà inscrit : cela se
-  prouve en 5.7. Les comptes s'ouvrent sur ces montants en 5.1. Les charges d'avant fixent la réserve minimum en
-  5.16. Ce que la première clôture rend ou réclame se prouve en 5.17. Chacun voit son solde de départ en 5.10.
+- **Note** : la saisie d'un grand nombre de lots attend la 0.2.0. L'écran dit deux limites avant la validation : le
+  roulement permanent ne s'augmente pas en 0.1.0, et mieux vaut faire la reprise une fois facturés les travaux déjà
+  appelés. Les deux montants du roulement, les charges d'avant et ces limites sont décidés par délégation du PO. Ils
+  sont à confirmer par un comptable, comme l'égalité. Tant qu'aucune reprise n'est inscrite, aucun transfert ne se
+  confirme (6.16) et aucun exercice ne se clôt (5.9). Sa date n'est jamais après celle d'un appel, d'une charge ou
+  d'un paiement déjà inscrit : cela se prouve en 5.7. Les comptes s'ouvrent sur ces montants en 5.1. Les charges
+  d'avant fixent la réserve minimum en 5.16. Ce que la première clôture rend ou réclame se prouve en 5.17. Chacun
+  voit son solde de départ en 5.10.
 
 ### 2.9 : Reprendre les dettes et corriger la reprise
 - **En tant que** syndic, **je veux** inscrire ce que l'ACP doit, créancier par créancier, et corriger une erreur,
