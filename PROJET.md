@@ -41,9 +41,9 @@ kit-origine: —
 ## Position courante
 
 - **Phase / étape** : A, conception. Étape 5, validation croisée : CONCERNS le 2026-12-25,
-  96 sur 100. Une seule réfutation, R6 : une vente confirmée après la clôture de son exercice.
-- **Prochaine action attendue** : l'Analyste corrige R6 dans le modèle, puis PRD, contrat, architecture et
-  stories. Ensuite, validation limitée à R6. Aucun code avant un PASS et l'accord du PO.
+  96 sur 100 (rapport au commit `b4561dfa`). Une seule réfutation, R6 : une vente confirmée après la clôture de son
+  exercice. Corrigée depuis, du modèle aux stories.
+- **Prochaine action attendue** : validation limitée à R6 et aux remarques 6 à 8. Aucun code avant un PASS et l'accord du PO.
 - **Déjà repris après la validation du 2026-12-24** : modèle, PRD, contrat, gate, matrice, architecture,
   ADR, sécurité et stories.
 - **Pas encore** : maquette.
@@ -65,9 +65,9 @@ kit-origine: —
 | [Parcours](docs/conception/parcours.json) | douze, joués par le gate `conception` |
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Douze lectures à relire par le PO |
-| [Epics et stories](docs/conception/stories/README.md) | 82 stories, relues le 2026-12-25. Cinq attendent R6 : 5.9, 6.11 à 6.14 |
-| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-25, 96 sur 100. Une réfutation, R6 |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Treize lectures à relire par le PO |
+| [Epics et stories](docs/conception/stories/README.md) | 90 stories, reprises le 2026-12-25 après R6, à relire |
+| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-25, 96 sur 100. Une réfutation, R6, corrigée, à relire |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne le 2026-12-24 (PR #1177) |
 
@@ -84,7 +84,7 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 
 ### 🔴 En attente
 
-- **Point** : douze lectures ouvertes par délégation du PO.
+- **Point** : treize lectures ouvertes par délégation du PO.
   - **Question** : les garder ?
     La [liste](docs/conception/matrice-des-roles.md#lectures-à-relire-par-le-po) dit ce que
     change un non.
@@ -161,7 +161,7 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
   stories, puis la revalidation.
 - 2026-12-24 : stories reprises, 61 devenues 70 par découpe. Il reste la revalidation, puis
   l'accord du PO.
-- 2026-12-24 : seconde validation croisée, CONCERNS. Modèle, PRD et contrat corrigés, puis gate,
+- 2026-12-24 : validation croisée rejouée sur `3b30a7a2`, CONCERNS. Modèle, PRD et contrat corrigés, puis gate,
   matrice, architecture et ADR. Il reste la sécurité, les stories et une relecture ciblée.
 - 2026-12-24 : sécurité, puis stories reprises : 70 devenues 78. Le gate `conception` est vert. Il
   reste la relecture ciblée, puis l'accord du PO.
@@ -169,3 +169,5 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
   contrat, architecture, sécurité, puis stories, 78 devenues 82. Il reste la relecture ciblée, puis l'accord du PO.
 - 2026-12-25 : validation croisée rejouée sur `5b1d113c`, CONCERNS. Les cinq réfutations d'avant sont fermées, une
   nouvelle est ouverte : R6, une vente confirmée après la clôture de son exercice.
+- 2026-12-25 : R6 corrigée dans le modèle, le PRD, le contrat et l'architecture, puis dans les stories, 82 devenues 90.
+  Il reste la validation limitée à R6, puis l'accord du PO.

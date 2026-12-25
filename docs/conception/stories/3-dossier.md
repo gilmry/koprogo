@@ -13,8 +13,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Tests** :
   - `@happy` : dépôt et lecture d'un devis ; traduction à côté de l'original ; le conseil lit une pièce de gestion et le
     syndic en est avisé.
-  - `@negative` : type refusé ; 20 000 001 octets ; correspondance d'avocat sans son litige ; nature `convocation`, que
-    seul KoproGo produit.
+  - `@negative` : type refusé ; 20 000 001 octets ; correspondance d'avocat sans son litige ; nature `convocation`,
+    que seul KoproGo produit : à chaque fois, c'est refusé et rien n'est gardé.
   - `@edge` : 20 000 000 octets acceptés ; même fichier déposé deux fois, deux pièces de même empreinte ; stockage
     injoignable, aucune pièce inscrite ; dépôt qui amène l'ACP à 5 000 000 000 octets juste, accepté ; un octet de
     plus, refusé avec sa raison, rien n'est gardé et les pièces déjà là se lisent toujours.
@@ -39,7 +39,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   acte la preuve est rompue.
 - **Tests** :
   - `@happy` : chaîne intacte, dernière empreinte affichée et imprimée.
-  - `@negative` : une entrée changée, une entrée retirée au milieu.
+  - `@negative` : une entrée changée, une entrée retirée au milieu : la chaîne est refusée à partir de cet acte, qui
+    est nommé, et la vérification ne répare ni ne change rien.
   - `@edge` : deux actes validés à la même seconde, deux entrées qui se suivent et la vérification passe ; ACP qui
     n'a que son inscription, une seule entrée et la vérification passe ; mille entrées, toutes vérifiées.
   - `@security` : dernières entrées supprimées, l'empreinte imprimée et celle gardée dans les journaux ne se retrouvent
@@ -58,8 +59,9 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Tests** :
   - `@happy` : mandat inscrit, puis échu ; titre qui attend sa confirmation depuis deux jours ; preuve du syndic
     manquante ; Paul, du conseil, voit qu'il faut poster à Omar.
-  - `@negative` : courriel en échec, l'annonce reste visible ; second courriel pour une convocation, un PV ou un appel,
-    aucun ne part.
+  - `@negative` : Sofia, administratrice, demande les annonces de l'ACP : c'est refusé et rien n'est lu ; courriel
+    en échec, l'annonce reste visible et inchangée ; second courriel pour une convocation, un PV ou un appel, aucun
+    ne part.
   - `@edge` : dix annonces le même jour, un seul courriel ; courriel d'Omar à confirmer, ses annonces restent à
     poster ; son lien utilisé, les suivantes partent par courriel ; Claire, syndic, n'a pas utilisé son lien, ses
     annonces sont à poster ; Omar a un titre dans deux ACP, chaque syndic voit à poster les annonces de la sienne ;
@@ -77,7 +79,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Note** : cette story porte l'annonce de tous les titres de 1.6. Les actes qui préviennent (2.3, 2.6, 5.1 et la
   suite) viennent après elle et n'ajoutent que leur nature d'annonce. Le changement de compte, le second facteur
   retiré et l'accès fermé viennent ici de données d'essai : les vrais gestes sont en 2.6, en 1.13 et en 1.14. Un
-  courriel ou une adresse corrigés s'annoncent en 1.16. Limite de la 0.1.0 : sans compte ouvert au syndic ni au
+  courriel corrigé s'annonce en 1.16, une adresse en 1.20. Limite de la 0.1.0 : sans compte ouvert au syndic ni au
   conseil, ce qui est à poster attend. Que le conseil voie à qui poster est décidé par délégation du PO, **à relire
   par le PO**.
 
@@ -93,8 +95,9 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   - `@happy` : lecture, avec qui a demandé la liste, par son nom, et quand ; adresse corrigée par la personne, son
     compte ouvert ; courriel changé puis confirmé ; fiche effacée une fois sans titre, les actes restent valables et
     gardent l'identifiant.
-  - `@negative` : effacement par un copropriétaire en titre ; lien de confirmation expiré ou déjà utilisé ; accès
-    fermé pendant qu'un nouveau courriel attend, ce courriel ne se confirme plus.
+  - `@negative` : effacement par un copropriétaire en titre : c'est refusé et sa fiche ne change pas ; lien de
+    confirmation expiré ou déjà utilisé ; accès fermé pendant qu'un nouveau courriel attend : ce lien est refusé et
+    aucun courriel n'est remplacé.
   - `@edge` : session de quatorze minutes acceptée pour changer de courriel, de seize refusée ; adresse et téléphone
     corrigés avec une session d'une heure ; coordonnées jamais confirmées effacées après quatre-vingt-dix jours, le titre
     reste à confirmer ; nom présent dans un PV, la réponse dit que la question est chez le juriste.
@@ -105,13 +108,13 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     nouveau courriel avant sa confirmation ; restaurer sans rejouer les effacements ; oublier le courriel en attente
     à la fermeture d'un accès.
 - **Note** : le code récent pour changer de courriel est décidé par délégation du PO. Avant l'ouverture du compte,
-  l'administratrice corrige la fiche (1.16). La restauration en entier est en 1.17.
+  l'administratrice corrige la fiche (1.16 et 1.20). La restauration en entier est en 1.17.
 
 ### 3.5 : Montrer que l'ACP existe
 - **En tant que** PO, **je veux** voir le flux 1 en entier, **afin de** juger l'incrément 1.
 - **Exigences** : FR-001, FR-002, FR-003, FR-004, FR-005, FR-010, FR-011, FR-013, FR-050, SEC-001, SEC-017
 - **Points d'API** : aucun
-- **Après** : 1.7, 1.10, 1.11, 1.17, 2.3, 2.5, 2.7, 2.9, 3.2, 3.4
+- **Après** : 1.7, 1.10, 1.11, 1.17, 1.18, 2.3, 2.5, 2.7, 2.9, 3.2, 3.4
 - **Couches** : écran, tests · **Taille** : L
 - **Critère** : Étant donné un serveur neuf, quand Sofia, créée par la commande, inscrit Les Tilleuls, alors Nadia y
   entre, et une personne sans titre ne voit rien. Sur 100 ACP de 19 lots et cinq ans d'histoire, 95 % des lectures
@@ -120,9 +123,11 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Tests** :
   - `@happy` : le parcours 1 de [parcours.json](../parcours.json) en entier, le 8 sans l'accord au courriel, puis la
     reprise, les règles, la délégation et la liste du 9, avec un compte par rôle ; le flux 1 est filmé.
-  - `@negative` : chaque refus montré dit la règle, l'article quand la loi en a un, et quoi faire.
+  - `@negative` : chaque geste refusé pendant le parcours dit la règle, l'article quand la loi en a un, et quoi
+    faire, et rien n'a changé dans l'ACP.
   - `@edge` : tout au clavier et à 360 px, le parcours se termine sans rien perdre ; application au repos sous 128
-    Mo, pages sous 300 Ko hors pièces.
+    Mo, pages sous 300 Ko hors pièces ; l'attente sous le verrou de l'ACP est mesurée et notée, aucun seuil n'est
+    fixé.
   - `@security` : une personne sans titre, puis avec un titre du Parc, essaie chaque page et chaque route : elle
     reçoit la réponse d'une ACP inconnue ; le gate `mesure` lit chaque lecture déjà construite avec chaque titre et
     garde la plus grande réponse. Défauts à remettre : retirer la politique de lignes d'une table ; rendre une liste

@@ -15,7 +15,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : assemblée ordinaire avec ses points d'office : comptes, deux budgets, commissaire aux comptes,
     évaluation des contrats ; puis la toiture et la nomination du syndic.
-  - `@negative` : point sans nature ; point sans texte.
+  - `@negative` : point sans nature ; point sans texte : à chaque fois, c'est refusé et l'ordre du jour ne change
+    pas.
   - `@edge` : chaque nature de la liste fermée donne sa majorité ; deux budgets annexés, l'ordinaire et
     l'extraordinaire, chacun a son point ; l'évaluation des contrats est un point d'information, sans majorité, et
     l'écran dit qu'il ne se vote pas ; période du ROI proche sans assemblée, le syndic est prévenu.
@@ -35,7 +36,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : proposition de Nadia inscrite à l'ordre du jour ; Paul, sous son titre du conseil, propose au nom du
     conseil, et l'ordre du jour le dit.
-  - `@negative` : proposition sans texte.
+  - `@negative` : proposition sans texte : c'est refusé et rien n'est inscrit.
   - `@edge` : reçue exactement trois semaines avant la période, elle est à l'ordre du jour ; reçue un jour plus
     tard, elle passe à l'assemblée suivante.
   - `@security` : Nadia, qui n'est pas au conseil, ne propose pas en son nom ; ni le commissaire, ni un délégué ne
@@ -53,7 +54,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : requête signée déposée par Nadia, avec la date où le syndic a reçu le recommandé, puis convocation par
     le syndic.
-  - `@negative` : 160 quotités seulement ; requête sans sa pièce signée.
+  - `@negative` : 160 quotités seulement ; requête sans sa pièce signée : à chaque fois, c'est refusé et aucune
+    requête n'est inscrite.
   - `@edge` : aux Bornes, L1 et L2 à 200 juste, recevable, puis L1 à 199, refusée ; trentième jour, Nadia ne
     convoque pas encore, trente et unième, Nadia convoque.
   - `@security` : une personne qui n'a pas signé ne dépose pas la requête et ne convoque pas ; un point ajouté à la
@@ -77,7 +79,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@happy` : aperçu, puis envoi vingt jours avant ; affiche pour les occupants prête, avec la date ; la convocation
     dit si l'on participe à distance et reste lisible par chacun, avec sa date d'envoi.
   - `@negative` : quatorze jours avant, sans urgence : le refus dit qu'il en faut quinze ; accord au courriel sans
-    pièce ; point ajouté après l'envoi.
+    pièce ; point ajouté après l'envoi : à chaque fois, c'est refusé, et ni la convocation, ni l'accord, ni l'ordre du
+    jour ne changent.
   - `@edge` : exactement quinze jours, accepté ; urgence motivée, un délai plus court est accepté et le motif est
     dans la convocation ; courriel refusé par le serveur, le document papier est proposé ; lot en indivision, son
     mandataire est convoqué ; courriel à confirmer, ou confirmé sans accord déposé, la convocation part en
@@ -103,8 +106,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : Bruno, Nadia, Paul et Omar, quatre sur six et 660 quotités, atteint ; Le Parc, le promoteur seul avec 800
     quotités, atteint par trois quarts ; président copropriétaire et secrétaire gardés.
-  - `@negative` : président qui n'est pas copropriétaire ; quatrième procuration au-delà de 10 % des voix ; le syndic
-    reçoit une procuration.
+  - `@negative` : président qui n'est pas copropriétaire ; quatrième procuration au-delà de 10 % des voix ; le
+    syndic reçoit une procuration : à chaque fois, c'est refusé et la séance n'est pas ouverte.
   - `@edge` : exactement la moitié des têtes, avec 540 quotités, manqué ; aux Bornes, exactement 750 quotités et
     quatre têtes sur onze, manqué, car il en faut plus des trois quarts ; après un acte modificatif, les quotités
     sont celles du jour de la séance ; mandataire du lot C2 changé après la convocation, le nouveau est noté présent
@@ -125,7 +128,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   vote les points suivants, et le quorum constaté à l'ouverture ne change pas.
 - **Tests** :
   - `@happy` : arrivée de Lin ; départ d'Omar entre deux votes, le second se calcule sans son vote.
-  - `@negative` : correction sans motif ; arrivée d'une personne déjà là ; mouvement après le PV signé.
+  - `@negative` : correction sans motif ; arrivée d'une personne déjà là ; mouvement après le PV signé : à chaque
+    fois, c'est refusé et les présences ne changent pas.
   - `@edge` : départ du mandataire de trois absents, le quorum reste acquis et les votes suivants se calculent sans
     leurs voix ; arrivée avec une procuration, les voix de l'absent comptent dès le vote suivant ; correction de
     l'ouverture qui fait perdre le quorum, les votes déjà notés tombent et sont nommés ; correction qui le garde,
@@ -145,8 +149,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   adoptée, car deux tiers de 660 font 440.
 - **Tests** :
   - `@happy` : majorité absolue, deux tiers, puis quatre cinquièmes aux Bornes, 800 contre 200.
-  - `@negative` : point absent de l'ordre du jour ; point d'information ; vote d'un lot suspendu ; vote d'une personne
-    absente.
+  - `@negative` : point absent de l'ordre du jour ; point d'information ; vote d'un lot suspendu ; vote d'une
+    personne absente : à chaque fois, c'est refusé et aucune voix n'est notée.
   - `@edge` : aux Bornes, égalité à 241, refusée ; 440 contre 220, adopté ; 439 contre 221, refusé ; abstentions
     ignorées ; aucune voix émise, refusé ; vote corrigé avant le PV signé, la trace reste.
   - `@security` : une majorité envoyée avec le vote est refusée ; Bruno ne vote pas sur son contrat de syndic ; un lot ne
@@ -165,7 +169,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : plafonnement ; vote réservé aux lots qui paient l'ascenseur, les garages n'y votent pas ; unanimité des
     1 000 voix des Tilleuls.
-  - `@negative` : unanimité des seuls présents pour changer les quotités.
+  - `@negative` : unanimité des seuls présents pour changer les quotités : l'adoption est refusée et les quotités ne
+    changent pas.
   - `@edge` : promoteur seul présent, zéro voix, rien n'est adopté ; après un départ, le plafond du vote suivant se
     calcule avec ceux qui restent.
   - `@security` : le plafond s'applique aussi aux voix reçues par procuration. Défaut à remettre : plafonner avant
@@ -182,7 +187,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : votes relus par Bruno, PV complet, imprimé avec l'empreinte de la chaîne, signé, transmis ; Nadia relit
     son vote « pour » ; Bruno et Paul voient qu'il faut remettre le PV à Omar sur papier, sans son adresse.
-  - `@negative` : signature sans la pièce signée ; PV signé déposé avant d'avoir été rédigé.
+  - `@negative` : signature sans la pièce signée ; PV signé déposé avant d'avoir été rédigé : à chaque fois, c'est
+    refusé et le PV reste comme il était, sans signature.
   - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est signalé ; copropriétaire parti avant la
     fin, le PV se dépose sans sa signature ; Nadia relit le vote donné par son mandataire ; une nomination votée
     prépare le titre, que Sofia confirme en lisant ce seul PV.
@@ -203,7 +209,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : registre imprimé avec l'empreinte ; jugement inscrit par Bruno, puis un autre par Sofia, qui désigne la
     décision par la date de l'assemblée et son rang au PV ; décision qui fonde un acte de base modificatif.
-  - `@negative` : jugement sans pièce ; décision visée inconnue.
+  - `@negative` : jugement sans pièce ; décision visée inconnue : à chaque fois, c'est refusé et le registre ne
+    change pas.
   - `@edge` : assemblée du 31 octobre, le délai finit le 28 février, ou le 29 une année bissextile ; un même
     jugement qui vise deux décisions, les deux sont marquées annulées.
   - `@security` : une décision annulée ne fonde plus aucun acte nouveau ; Sofia inscrit le jugement sans que la réponse
@@ -219,7 +226,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Critère** : Quand Bruno inscrit une action, avec son numéro de rôle, alors les copropriétaires sont prévenus.
 - **Tests** :
   - `@happy` : action inscrite, puis jugement inscrit par Sofia avec le seul numéro de rôle.
-  - `@negative` : action sans pièce ; jugement sur un numéro de rôle inconnu.
+  - `@negative` : action sans pièce ; jugement sur un numéro de rôle inconnu : à chaque fois, c'est refusé et aucun
+    litige ne change.
   - `@edge` : deux litiges en cours, un seul contre Nadia : elle lit la correspondance de l'autre, pas celle du
     sien ; litige terminé, il reste lisible ; issue « gagné en partie », elle est gardée.
   - `@security` : Paul, partie adverse, ne lit pas la correspondance avec l'avocat, ni comme copropriétaire, ni comme
@@ -237,7 +245,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : les parcours 2, 3 et 11 de [parcours.json](../parcours.json), sans le budget, avec un compte par rôle ;
     les flux 2 et 3 sont filmés.
-  - `@negative` : quorum manqué, puis seconde séance ; chaque refus dit la règle et quoi faire.
+  - `@negative` : quorum manqué, le vote est refusé et aucune voix n'est notée, puis une seconde séance se tient ;
+    chaque refus dit la règle et quoi faire.
   - `@edge` : séance tenue sur un écran de 360 px, connexion coupée puis reprise sans vote perdu ni compté deux
     fois ; base de `mesure` complétée des assemblées et des votes, aucune réponse ne dépasse 1 000 000 octets.
   - `@security` : Karim, comptable externe, n'atteint aucune page de séance. Défauts à remettre : cacher le lien de
@@ -256,7 +265,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : quorum manqué, puis seconde séance ; unanimité manquée par absence, puis seconde séance trente jours
     après, à l'unanimité des présents et représentés.
-  - `@negative` : seconde séance sans dire laquelle est la première, ou sans sa raison.
+  - `@negative` : seconde séance sans dire laquelle est la première, ou sans sa raison : à chaque fois, c'est refusé
+    et aucune séance ne s'ouvre.
   - `@edge` : quatorze jours refusés, quinze acceptés après un quorum manqué ; vingt-neuf refusés, trente acceptés
     après une unanimité manquée par absence ; une procuration de la première séance vaut encore si le quorum
     manquait.

@@ -13,7 +13,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   l'écart est de -30 : il manque 30.
 - **Tests** :
   - `@happy` : les huit lots des Tilleuls, écart de 0.
-  - `@negative` : quotité nulle, négative ou décimale ; numéro en double ; acte sans pièce.
+  - `@negative` : quotité nulle, négative ou décimale ; numéro en double ; acte sans pièce : à chaque fois, c'est
+    refusé et l'acte en préparation ne change pas.
   - `@edge` : 19 appartements et 10 garages acceptés ; 20 appartements refusés, avec la raison ; 15 appartements et
     10 garages acceptés, sauf si l'acte crée des associations partielles.
   - `@security` : Bruno, syndic, ne saisit pas l'acte de base ; un écart envoyé par l'écran est refusé. Défaut à
@@ -28,7 +29,7 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Critère** : Étant donné 999 quotités sur 1 000, quand Sofia valide, alors c'est refusé et il manque 1.
 - **Tests** :
   - `@happy` : 1 000 sur 1 000, l'acte se verrouille et la preuve est inscrite.
-  - `@negative` : 999, puis 1 001 : l'écart est de -1, puis de 1.
+  - `@negative` : 999, puis 1 001 : figer est refusé, l'écart est de -1, puis de 1, et l'acte reste en préparation.
   - `@edge` : total de 10 000 accepté si les lots font 10 000, refusé s'ils font 9 999 ; deux validations en même
     temps, une seule passe, l'autre dit que l'acte a changé.
   - `@security` : une écriture directe en base sur un acte validé échoue ; signature en panne, rien n'est figé.
@@ -45,7 +46,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Tests** :
   - `@happy` : division sur un jugement, avec sa pièce ; puis sur une décision antérieure à KoproGo : tous les
     copropriétaires sont prévenus quand l'acte est figé.
-  - `@negative` : pas de pièce ; pas de fondement ; total faux ; lot nouveau qui ne dit pas d'où il vient.
+  - `@negative` : pas de pièce ; pas de fondement ; total faux ; lot nouveau qui ne dit pas d'où il vient : à chaque
+    fois, c'est refusé et l'acte en vigueur reste le même.
   - `@edge` : effet à venir, l'ancien acte vaut jusque-là ; le titulaire du lot divisé garde ses droits.
   - `@security` : l'ancien acte ne peut être ni supprimé, ni redaté ; une décision datée d'après l'inscription de
     l'ACP n'est pas acceptée comme antérieure ; si l'annonce ne peut pas s'écrire, l'acte n'est pas figé. Défaut à
@@ -53,28 +55,36 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Note** : une décision prise dans KoproGo comme fondement se prouve en 4.10. Les quotités du jour de la séance se
   prouvent en 4.5.
 
-### 2.4 : Inscrire les titulaires d'un lot
+### 2.4 : Inscrire les premiers titulaires d'un lot
 - **En tant qu'**administratrice, **je veux** inscrire qui détient un lot, **afin de** savoir qui vote et qui paie.
-- **Exigences** : FR-013, SEC-002, SEC-014, SEC-018, SEC-020
+- **Exigences** : FR-013, SEC-002, SEC-009, SEC-014, SEC-018, SEC-020
 - **Points d'API** : `GET /acps/{acp}/lots`, `POST /acps/{acp}/lots/{lot}/detentions`
 - **Après** : 2.2, 1.6, 1.15
 - **Couches** : toutes · **Taille** : M
-- **Critère** : Quand Nadia est inscrite comme propriétaire de A2, alors elle a un titre de copropriétaire à la
-  même date.
+- **Critère** : Quand Nadia est inscrite comme propriétaire de A2, qui n'a encore aucun titulaire, alors elle a un
+  titre de copropriétaire à la même date. Dès que le lot a un titulaire, tout changement passe par un constat du
+  syndic.
 - **Tests** :
-  - `@happy` : propriétaire unique ; Bruno pour A1 et G1, un seul titre de copropriétaire.
-  - `@negative` : parts d'indivision qui ne font pas un entier ; détention sans pièce.
-  - `@edge` : usufruit et nue-propriété, tous tenus de la charge entière ; détention à venir, elle s'inscrit et
-    n'ouvre rien avant sa date ; titulaire dont le courriel est à confirmer, son titre est inscrit et ne lui ouvre
-    rien avant l'usage de son lien ; détention inscrite avec un code de quatorze minutes, acceptée.
+  - `@happy` : propriétaire unique sur A2 ; Ève et Marc en indivision sur C2 ; Bruno pour A1 et G1, un seul titre de
+    copropriétaire.
+  - `@negative` : parts d'indivision qui ne font pas un entier ; détention sans pièce : c'est refusé et le lot reste
+    sans titulaire ; nouveaux titulaires inscrits sans vente sur A2, qui en a déjà (`regle_non_respectee`, exemple
+    « lot_deja_detenu » du contrat) : c'est refusé, Nadia reste titulaire et aucun titre ne naît.
+  - `@edge` : usufruit et nue-propriété, tous tenus de la charge entière ; deux inscriptions envoyées ensemble pour
+    un lot sans titulaire, une passe et l'autre est refusée ; détention à venir, elle s'inscrit et n'ouvre rien
+    avant sa date ; titulaire dont le courriel est à confirmer, son titre est inscrit et ne lui ouvre rien avant
+    l'usage de son lien ; détention inscrite avec un code de quatorze minutes, acceptée.
   - `@security` : le titre naît de la détention, jamais d'une demande directe ; Sofia ne s'inscrit titulaire d'aucun
     lot, une autre administratrice, ajoutée en 1.15, le fait ; avec un code de plus de quinze minutes, elle
     n'inscrit aucune détention (`code_recent_requis`) ; Nadia ne voit pas les titulaires des lots des autres ; pour
     une personne encore à inscrire, Bruno, Paul, le commissaire et Nadia lisent au plus le nom et le droit, jamais
     l'adresse ni le courriel, que Sofia seule lit. Défauts à remettre : laisser Sofia s'inscrire titulaire d'un
-    lot ; oublier l'âge du code sur cette route ; rendre `a_inscrire` à tout lecteur des lots.
-- **Note** : la confirmation après une vente passe par la même route, avec le constat que Sofia a lu. Elle est dans
-  6.12. Ce qui part sur papier se prouve en 3.3.
+    lot ; oublier l'âge du code sur cette route ; lire les titulaires du lot avant de prendre le verrou de l'ACP ;
+    accepter l'inscription sur un lot qui a un titulaire ; rendre `a_inscrire` à tout lecteur des lots.
+- **Note** : que l'administratrice n'inscrive seule que les premiers titulaires est décidé par délégation du PO. Le
+  verrou de l'ACP naît ici ([architecture, § 4](../architecture.md#des-gestes-dune-même-acp-lun-après-lautre)), les
+  autres gestes le prennent ensuite. La confirmation après une vente passe par la même route, avec le constat que
+  Sofia a lu : elle est dans 6.12. Le mandataire se désigne en 2.5. Ce qui part sur papier se prouve en 3.3.
 
 ### 2.5 : Désigner le mandataire d'un lot partagé
 - **En tant qu'**indivisaire, **je veux** que l'un de nous soit désigné, **afin que** notre lot participe.
@@ -86,7 +96,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   suspendue et le produit dit comment la rétablir.
 - **Tests** :
   - `@happy` : désignation d'Ève, inscrite par l'administratrice sur l'écrit des titulaires.
-  - `@negative` : désignation sans pièce.
+  - `@negative` : désignation sans pièce : c'est refusé et le mandataire reste le même, ou le lot reste sans
+    mandataire.
   - `@edge` : mandataire changé après la convocation, le nouveau vote et la convocation reste valable ; un même
     titulaire pour deux lots compte pour une tête, avec les quotités des deux.
   - `@security` : Ève ne se désigne pas elle-même : la route est fermée aux copropriétaires, avec ou sans pièce.
@@ -107,7 +118,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     document de la banque : ils servent tout de suite et sont annoncés ; seuil fixé par une décision antérieure, avec
     son PV, annoncé à tous.
   - `@negative` : clé sans aucun lot, ou lot inconnu ; seuil sans décision ; compte sans document de la banque, IBAN
-    invalide, même compte pour les deux fonds.
+    invalide, même compte pour les deux fonds : à chaque fois, c'est refusé, et les règles et les comptes en vigueur
+    ne changent pas.
   - `@edge` : règle remplacée en cours d'année, l'ancienne vaut pour les dates d'avant ; sixième jour, l'ancien
     compte, septième, le nouveau ; un second changement pendant l'attente repart pour sept jours ; clause de seconde
     assemblée à 25 % de présence, non appliquée, l'article 3.87 § 5 est affiché ; sans date au ROI, l'exercice
@@ -128,7 +140,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   est inscrite.
 - **Tests** :
   - `@happy` : demande de Nadia ; demande de Bruno, syndic.
-  - `@negative` : demande d'un ancien copropriétaire.
+  - `@negative` : demande d'un ancien copropriétaire : c'est refusé, aucun nom ne sort et aucune demande n'est
+    inscrite.
   - `@edge` : ACP sans syndic, la liste reste disponible.
   - `@security` : ni courriel, ni téléphone ; Karim, Paul sous son titre de conseil et Sofia ne l'obtiennent pas ; elle
     ne se lit jamais sans demande inscrite. Défaut à remettre : rendre la liste avant d'inscrire la demande, puis
@@ -149,8 +162,9 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   - `@happy` : reprise des Tilleuls au 1er janvier 2027, avec ses pièces, sans aucune dette, et les 12 000,00 € de
     charges ordinaires de 2026 ; autre cas, reprise au 1er juillet 2027, 3 400,00 € de roulement, dont 3 000,00 €
     permanents, et les charges ordinaires de 2027 d'avant la reprise en plus de celles de 2026.
-  - `@negative` : date à venir ; réserve de 11 999,99 € : l'écart d'un centime est montré et bloque ; roulement
-    permanent absent ou négatif ; charges ordinaires sans pièce, ou deux lignes pour le même exercice.
+  - `@negative` : date à venir ; réserve de 11 999,99 € : l'écart d'un centime est montré ; roulement permanent
+    absent ou négatif ; charges ordinaires sans pièce, ou deux lignes pour le même exercice : à chaque fois, c'est
+    refusé et aucune reprise n'est inscrite.
   - `@edge` : mandat de Bruno déjà échu, la reprise passe et le reste lui est refusé ; PV de 2023 introuvable, ou
     charges de 2026 absentes : listés comme manquants, et la reprise passe ; roulement du jour de 2 800,00 € pour
     3 000,00 € permanents, accepté ; ACP neuve, roulement permanent à zéro, accepté ; une autre somme de 200,00 €
@@ -175,10 +189,16 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Tests** :
   - `@happy` : reprise avec deux créanciers ; puis un solde corrigé par une nouvelle reprise, les deux restent
     lisibles.
-  - `@negative` : dettes sans ligne ; somme des lignes fausse d'un centime ; ligne sans facture.
+  - `@negative` : dettes sans ligne ; somme des lignes fausse d'un centime ; ligne sans facture : à chaque fois,
+    c'est refusé et la reprise en vigueur ne change pas.
   - `@edge` : la même reprise corrigée deux fois en même temps, une seule réussit ; corriger une reprise déjà
     remplacée est refusé.
   - `@security` : une reprise validée ne se modifie pas en base ; l'IBAN d'un créancier ne sort ni dans une erreur, ni
     dans un journal. Défaut à remettre : laisser l'erreur de la base citer la ligne refusée.
-- **Note** : une ligne par créancier est décidée par délégation du PO, à confirmer par un comptable. La correction qui
-  garde les dettes déjà payées se prouve en 5.5. La lecture par Nadia, sans l'IBAN du créancier, se prouve en 5.10.
+- **Note** : une ligne par créancier est décidée par délégation du PO, à confirmer par un comptable. La reprise ne
+  s'inscrit et ne se corrige plus dès qu'un exercice est clos ou qu'une vente est confirmée : décidé par délégation
+  du PO, la correction à confirmer par un comptable. Ces gestes n'existent pas encore : les refus se prouvent en
+  5.17 pour la clôture (exemples « exercice_clos » et « premiere_exercice_clos » du contrat) et en 6.16 pour la
+  vente (exemples « vente_confirmee » et « premiere_vente_confirmee »). La correction qui garde les dettes déjà
+  payées se prouve en 5.5. Une ACP sans reprise part de zéro (5.10). La lecture par Nadia, sans l'IBAN du créancier,
+  se prouve en 5.10.

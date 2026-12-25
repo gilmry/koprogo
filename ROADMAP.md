@@ -11,9 +11,9 @@ Pas de date promise. Une étape est finie quand sa preuve existe. Le détail est
 | Brief et PRD de la 0.1.0 | validés le 24 décembre 2026 |
 | Architecture et décisions | signées le 24 décembre 2026, complétées le même jour |
 | [Sécurité](docs/conception/securite.md) | menaces et 28 exigences écrites, rien à éprouver avant le code |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 24 décembre 2026, mise à jour ensuite ; douze lectures à relire par le PO |
-| [Stories](docs/conception/stories/README.md) | 82, reprises le 25 décembre 2026, à relire |
-| [Validation croisée](docs/conception/validation.md) | CONCERNS le 24 décembre 2026, corrections faites, à relire |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 24 décembre 2026, mise à jour ensuite ; treize lectures à relire par le PO |
+| [Stories](docs/conception/stories/README.md) | 90, reprises le 25 décembre 2026, à relire |
+| [Validation croisée](docs/conception/validation.md) | CONCERNS le 25 décembre 2026 (commit `b4561dfa`), corrections faites, à relire |
 | [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne, avec des données fictives |
 
 Reste, dans l'ordre : relire les points ouverts, puis l'accord du PO.

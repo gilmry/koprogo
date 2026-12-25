@@ -106,3 +106,30 @@
 
 - Aucun code. Aucun juriste, aucun comptable, aucun PO n'a relu ces stories.
 - L'estimation de 67,5 jours n'est pas une mesure.
+
+## Quatrième passe, le 2026-12-25 : R6 et remarques 6 à 8
+
+- **Autorisé par** : la mission du coordinateur. Aucun droit nouveau. Les choix de découpe sont décidés par
+  délégation du PO.
+
+### Fait
+
+- 90 stories, huit de plus, aucun autre numéro n'a bougé. 1.14 donne 1.18 et 1.19 ; 1.16 donne 1.20 ; 6.10 donne 6.15 ;
+  6.12 garde la confirmation et laisse la revérification du constat à 6.16 ; 6.11 donne 6.17, 6.18 et 6.19.
+- Les cas de R6 sont dans 6.13, 6.14, 6.18 et 6.19, avec leurs montants. Les tableaux entiers restent dans le PRD.
+- La reprise qui se fige après une clôture est prouvée en 5.17, qui passe de S à M. La liste proposait 5.9, déjà à L.
+- Chaque `@negative` dit « refusé » et ce qui ne change pas.
+- Un rapport de validation se cite par son commit, plus par son rang.
+- Par exception : la treizième lecture dans la matrice et la sécurité, et la table « De la menace à la story ».
+- README, PROJET.md et la feuille de route suivent. Treize lectures attendent le PO.
+
+### Trouvé en route
+
+- Le gate refuse un nom d'exemple du contrat écrit comme un code. Les stories citent donc le vrai code du refus, puis
+  l'exemple entre guillemets.
+- L'architecture dit encore « douze lectures », à deux endroits. C'est à l'Architecte.
+
+### Pas fait
+
+- Aucun code. Aucun juriste, aucun comptable, aucun PO n'a relu ces stories.
+- L'estimation de 73,75 jours n'est pas une mesure.

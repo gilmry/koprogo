@@ -2,7 +2,7 @@
 
 - **Statut** : validée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
   trois droits validés par le PO et les choix faits par délégation, puis le 2026-12-25. Chaque changement est tracé
-  [en fin de page](#mise-à-jour-du-2026-12-24). Douze lectures décidées par délégation du PO sont
+  [en fin de page](#mise-à-jour-du-2026-12-24). Treize lectures décidées par délégation du PO sont
   [à relire par le PO](#lectures-à-relire-par-le-po).
 - **Source** : [modèle de domaine](../domaine/modele-de-domaine.md) (règles T, M, G, S),
   [PRD](prd.md), et la table courte de l'[architecture](architecture.md#qui-peut-quoi), qu'elle
@@ -348,6 +348,7 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent et la comma
 | L'administratrice seule lit l'adresse et le courriel d'un acquéreur à inscrire | délégation du PO, S1 |
 | Vendeur et acheteur lisent les dates et les procurations retenues pour leur calcul | délégation du PO, C13, **à relire** |
 | Le syndic et l'administratrice lisent qu'une procuration est à vérifier | délégation du PO, C13, **à relire** |
+| L'administratrice lit le jour de l'assemblée qui bloque sa confirmation, et rien d'autre | délégation du PO, C8, C13, **à relire** |
 | Le syndic remplace un constat avant la confirmation, et relit seul les anciens | délégation du PO, C8 |
 | L'administratrice confirme un constat désigné, et ne lit plus la pièce d'un constat remplacé | délégation du PO, C8, S1 |
 | Le syndic dit un constat sans suite, et relit seul le motif | délégation du PO, C8 |
@@ -365,7 +366,7 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent et la comma
 
 ### Lectures à relire par le PO
 
-Il y en a douze. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
+Il y en a treize. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
 
 | Lecture | Pourquoi | Si le PO dit non |
 |---|---|---|
@@ -378,6 +379,7 @@ Il y en a douze. Elles sont décidées par délégation du PO. Le PO ne les a pa
 | Appels, paiements et écart d'un lot, pour chacun de ses titulaires | chacun peut devoir la somme ; sans eux, le solde du lot ne se recalcule pas. À confirmer par le juriste | seul le titulaire à qui l'appel s'adresse les lit ; les autres les demandent au syndic, et C5, C19 et le contrat changent |
 | Dates et procurations retenues à une vente, pour le vendeur et l'acheteur | elles fondent leur calcul ; sans elles, aucun des deux ne le refait. Aucun montant de l'autre | le décompte ne montre que le résultat ; chacun demande les dates au syndic ; C13, FR-043 et le contrat changent |
 | Procuration à vérifier, pour le syndic (l'assemblée) et l'administratrice (oui ou non) | une déclaration différente des procurations inscrites se voit avant la confirmation | l'administratrice confirme sans le savoir, et le syndic seul est averti ; ou personne, et la comparaison disparaît |
+| Jour de l'assemblée qui bloque une confirmation, pour l'administratrice | elle sait quoi demander au syndic : un constat qui tient compte de cette assemblée. Ni son contenu, ni une procuration | le refus ne dit pas le jour, elle le demande au syndic ; C8, FR-043 et le contrat changent |
 | Courriel à confirmer, oui ou non, pour l'administratrice | elle sait s'il se remplace encore, et qui n'a pas utilisé son lien. Le courriel n'est pas montré | elle l'apprend par un refus ; le contrat change |
 | Annonce à poster née de son geste, pour l'administratrice : pour un courriel, si nul autre ne peut la voir ; pour une adresse, toujours | sans elle, la personne ne serait pas prévenue. Elle en connaît déjà le contenu | l'exploitant prévient la personne hors du produit ; S4, FR-046 et le contrat changent |
 | Adresse corrigée, sans la lire, pour le syndic et le conseil | ils savent où en est la fiche de la personne. Aucune adresse n'est montrée | l'administratrice seule le sait ; S4, FR-046 et le contrat changent |

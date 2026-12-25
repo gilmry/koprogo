@@ -13,7 +13,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   les gates passent.
 - **Tests** :
   - `@happy` : clone, lancement, page d'accueil, gates verts.
-  - `@negative` : une variable absente empêche le démarrage et est nommée.
+  - `@negative` : une variable absente : le démarrage est refusé, la variable est nommée, et rien n'est écrit en
+    base.
   - `@edge` : second lancement sur une base déjà migrée, rien ne se rejoue et l'écran d'accueil répond ; port déjà
     pris, le lancement s'arrête et nomme le port.
   - `@security` : une dépendance dont une faille grave est publiée bloque les gates ; une version non figée
@@ -32,7 +33,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   ils sont rouges et nomment le champ.
 - **Tests** :
   - `@happy` : serveur, client généré et fichier concordent.
-  - `@negative` : champ en trop, en moins, ou d'un autre type.
+  - `@negative` : champ en trop, en moins, ou d'un autre type : la demande est refusée et rien ne change en base.
   - `@edge` : route « à venir » absente du serveur, acceptée ; la même, déjà servie mais encore dans la
     liste, refusée ; un refus désigne le champ, jamais sa valeur.
   - `@security` : le serveur refuse un champ inconnu, un texte de 10 Mo et une page de plus de cent éléments ; un
@@ -53,8 +54,9 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Tests** :
   - `@happy` : lecture et écriture avec l'accès de la bonne ACP ; pour chaque rôle, `droits` égale la
     matrice.
-  - `@negative` : aucun accès posé, aucune ligne visible ; citer une personne qui n'a, et n'a eu, aucun titre
-    dans l'ACP donne la même réponse que pour une personne inconnue.
+  - `@negative` : aucun accès posé, aucune ligne n'est visible et toute écriture est refusée, sans rien changer ;
+    citer une personne qui n'a, et n'a eu, aucun titre dans l'ACP est refusé, avec la même réponse que pour une
+    personne inconnue, et rien ne s'écrit.
   - `@edge` : deux demandes de deux ACP sur la même connexion réutilisée, chacune ne reçoit que ses lignes ; titre
     qui finit aujourd'hui, il vaut jusqu'à minuit, heure de Bruxelles, et plus rien ensuite ; titre clos par une
     vente, accès réduit à « ma part ».
@@ -77,8 +79,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Tests** :
   - `@happy` : brouillon, validé, puis remplacé par un second acte ; l'acte et son annonce s'écrivent
     ensemble.
-  - `@negative` : modifier ou supprimer un acte validé ou l'une de ses lignes ; annonce impossible à écrire,
-    l'acte ne s'écrit pas non plus.
+  - `@negative` : modifier ou supprimer un acte validé ou l'une de ses lignes : c'est refusé, et l'acte et ses
+    lignes restent tels quels ; annonce impossible à écrire, l'acte est refusé et rien n'est écrit.
   - `@edge` : deux validations en même temps, une seule réussit ; deux remplaçants, le second est refusé.
   - `@security` : le compte de l'application ne peut ni vider la table, ni retirer le déclencheur. Défaut à
     remettre : lui rendre le droit de modifier la table.
@@ -95,7 +97,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   preuve ne sont écrits.
 - **Tests** :
   - `@happy` : trois actes, trois entrées qui se suivent, chaîne vérifiée.
-  - `@negative` : signature en panne, ou plus de deux secondes : rien n'est écrit.
+  - `@negative` : signature en panne, ou plus de deux secondes : l'acte est refusé et rien n'est écrit.
   - `@edge` : deux actes à la même seconde, deux entrées qui se suivent et la vérification passe ; deux ACP valident
     ensemble, aucune n'attend l'autre.
   - `@security` : une ligne changée avec le compte propriétaire de la base est trouvée, à la bonne entrée ;
@@ -117,8 +119,9 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   - `@happy` : écrire puis lire une fiche et un fichier ; chaque pièce a sa clé, enveloppée par celle de l'ACP ; un
     effacement écrit sa ligne dans le journal des gestes : rang, geste, identifiants, moment ; une sauvegarde
     restaurée est marquée, le journal est rejoué, l'effacement revient.
-  - `@negative` : coffre injoignable, les noms ne s'affichent plus, les dates et les montants oui ; journal absent,
-    illisible ou avec un rang manquant : le rejeu échoue, le dit, ne change rien et laisse la marque.
+  - `@negative` : coffre injoignable, lire un nom est refusé, aucune fiche ne change, et les dates et les montants
+    se lisent encore ; journal absent, illisible ou avec un rang manquant : le rejeu est refusé, le dit, ne change
+    rien et laisse la marque.
   - `@edge` : deux personnes au même nom, deux fiches et deux clés : effacer l'une laisse l'autre lisible ; clé
     détruite pendant une lecture, la lecture suivante dit que la fiche est effacée ; journal rejoué deux fois, même
     résultat ; geste refusé, aucune ligne et aucun rang sauté.
@@ -146,8 +149,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Tests** :
   - `@happy` : migrations, démarrage, « vivant », puis « prêt » ; la fin de chaque chaîne et le dernier rang du
     journal des gestes s'écrivent chaque jour dans les journaux.
-  - `@negative` : schéma d'une autre version, secret absent, ou base restaurée encore marquée : le serveur ne se dit
-    pas prêt et nomme ce qui manque.
+  - `@negative` : schéma d'une autre version, secret absent, ou base restaurée encore marquée : le service est
+    refusé, le serveur ne se dit pas prêt et nomme ce qui manque, et la base ne change pas.
   - `@edge` : image précédente sur le nouveau schéma, elle marche ; deux serveurs, un seul courriel envoyé.
   - `@security` : aucun outil superflu ni secret dans l'image, désignée par son empreinte, avec la liste de ses
     composants ; une demande trop grosse ou trop lente est coupée ; seuls les cinq voisins prévus sont appelés, et
