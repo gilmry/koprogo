@@ -6,6 +6,8 @@
   et 7). Les menaces n'ont pas bougé, et aucune exigence n'est affaiblie.
 - **Repris le 2026-12-24 après la validation croisée, par l'architecte sécurité** : coordonnées à inscrire, titulaires
   d'un même lot, commande du serveur, taille des réponses, séance sans syndic, vente en deux temps. Aucun numéro neuf.
+- **Repris le 2026-12-25 par l'architecte sécurité** : courriel à confirmer, accès fermé, textes de ces annonces, table des
+  78 stories. Aucun numéro neuf.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -120,13 +122,13 @@ Un test `@security` compte seulement si, la protection retirée, il **échoue**.
 
 | Exigence | Précision | Défaut à planter |
 |---|---|---|
-| **SEC-001** | même réponse et même forme qu'une ACP inconnue ; `Titre-Id` d'une autre personne refusé pareil ; réponses jamais gardées en cache | retirer la politique de lignes ; accepter un titre sans regarder à qui il est. Entre titulaires : voir plus bas |
+| **SEC-001** | même réponse et même forme qu'une ACP inconnue ; `Titre-Id` d'une autre personne refusé pareil ; réponses jamais gardées en cache | retirer la politique de lignes ; accepter un titre sans regarder à qui il est. Entre titulaires, et gestes qui écrivent dans plusieurs ACP : voir plus bas |
 | **SEC-002** | vaut aussi pour les **personnes**, qui n'ont pas d'ACP : un identifiant est accepté seulement si la personne a ou a eu un titre ici. Sinon, même réponse que pour un inconnu | citer dans un vote une personne d'une autre ACP et lire son nom en retour |
 | **SEC-003** | mandat fini pendant la session, délégation dont le mandat est fini, titre à confirmer | garder l'état du titre en mémoire |
 | **SEC-004** | ralentissement par compte et par origine ; au centième échec de suite, un nouveau lien est demandé [N1] ; mots de passe trop connus refusés, sur une liste locale ; un code sert une fois, une période de décalage au plus [N3] | rejouer un code ; répartir les essais entre deux adresses |
 | **SEC-005** | douze heures au plus ; nouvel identifiant à la connexion ; changer de mot de passe ou de facteur ferme les autres sessions | garder l'ancienne session après le changement |
-| **SEC-006** | connexion, activation, délégation, liste des titres, changement de courriel : rien ne dit qu'une personne avait un compte | répondre « déjà utilisé » ; envoyer le courriel avant de répondre |
-| **SEC-007** | le compte de l'application ne peut ni modifier, ni supprimer un acte, ni lever le déclencheur | modifier une ligne avec le compte propriétaire : la vérification doit le dire |
+| **SEC-006** | connexion, activation, délégation, liste des titres, changement de courriel : rien ne dit qu'une personne avait un compte. Seule exception : le refus d'un courriel déjà pris, à l'administratrice, après la vérification de son titre | répondre « déjà utilisé » ; vérifier le courriel avant le titre ; envoyer le courriel avant de répondre |
+| **SEC-007** | le compte de l'application ne peut ni modifier, ni supprimer un acte, une ligne de `gestes_du_serveur` ou de `gestes_sur_les_fiches`, ni lever le déclencheur | modifier une ligne avec le compte propriétaire : la vérification doit le dire |
 | **SEC-008** | la fin de la chaîne est comparée à une copie gardée hors de la base, et aux documents remis | supprimer la dernière entrée |
 | **SEC-009** | coffre lent ou absent : rien n'est écrit. Un constat de vente remplacé et confirmé en même temps : un seul geste passe, l'autre est refusé | valider l'acte avant la signature ; lire le dernier constat avant de prendre le verrou, ou confirmer sans comparer l'identifiant |
 | **SEC-010** | champ inconnu refusé, jamais ignoré | envoyer une majorité dans le vote |
@@ -150,13 +152,14 @@ Un test `@security` compte seulement si, la protection retirée, il **échoue**.
 | **SEC-028** | cinq voisins et aucun autre ; port des mesures fermé à l'entrée ; en-tête d'adresse cru seulement d'une entrée déclarée | mettre une adresse dans un document produit et attendre un appel |
 
 **Gestes sensibles** : changer le compte de l'ACP, confirmer un titre, une délégation ou une vente, ouvrir un
-dépannage, créer un lien de vente, rembourser un avoir, changer son courriel, remplacer son second facteur. Un code
+dépannage, créer un lien de vente, rembourser un avoir, changer son courriel, remplacer son second facteur, ajouter, remplacer ou retirer le courriel d'une
+fiche dont le compte n'est pas ouvert. Un code
 trop ancien donne un refus qui le dit : on se reconnecte, puis on recommence. Celui qui n'a pas de second facteur
 redonne son mot de passe. Corriger son adresse ou son téléphone n'est pas un geste sensible.
 
 **Durées, par délégation du PO** : session douze heures ; lien de premier accès sept jours ; lien de mot de passe
 oublié une heure ; lien de vente trente jours ; coordonnées jamais confirmées effacées après quatre-vingt-dix jours,
-et le titre reste à confirmer.
+et le titre reste à confirmer ; courriel à confirmer effacé quatre-vingt-dix jours après sa saisie.
 
 Les précisions qui suivent sont décidées **par délégation du PO**. Chaque défaut est à remettre dans un test à part.
 
@@ -172,6 +175,47 @@ Menace : lire l'adresse ou le courriel d'une personne qui n'est pas encore entr�
 | Sofia les lit avant de confirmer. Juste après, la même lecture ne les donne plus, et la ligne n'existe plus en base | garder la ligne après la confirmation |
 | Bruno remplace son constat : les coordonnées de l'ancien ne se lisent plus, même par Sofia, et leur ligne n'existe plus en base. Celles du nouveau se lisent | garder les coordonnées du constat remplacé jusqu'à la confirmation |
 | Sans confirmation : lues au quatre-vingt-dixième jour, effacées au quatre-vingt-onzième. Le titre reste à confirmer, et il faut les redonner | arrêter le travail qui efface |
+
+### Courriel à confirmer (SEC-001, SEC-006, SEC-007, SEC-018, SEC-020, SEC-027)
+
+Menace : prendre l'identité d'une personne par son courriel, ou apprendre qui est inscrit. Règles : A5, FR-002,
+[architecture § 4](architecture.md#4-infrastructure-du-serveur) et ADR 0069, cinquième amendement.
+
+- **Code récent** : pour ajouter, remplacer ou retirer. Le contrat ne le demande pas pour une première inscription, avec
+  ou sans courriel : une fiche seule ne donne aucun droit. Le second facteur de l'administratrice reste exigé.
+- **Motif** : obligatoire pour ces trois gestes. Il dit qui l'a demandé et comment, par la fonction, sans nommer personne. Il
+  reste dans `gestes_sur_les_fiches`.
+- **Motif libre, non chiffré : il convient.** La table est hors de toute ACP, aucune route ne la rend, et l'exploitant seul la
+  lit. La même règle vaut pour `gestes_du_serveur`.
+- **Garde des deux tables** : cinq ans proposés, puis suppression par le compte propriétaire, jamais par celui de
+  l'application. Durée à confirmer par un juriste.
+- **Un seul refus dit qu'un courriel est pris** : le 422 `regle_non_respectee` de `POST /personnes`, à l'administratrice, après
+  son titre. `PUT /moi/coordonnees` ne le dit pas : le lien du nouveau courriel est alors refusé comme un lien expiré.
+- **Deux cas d'usage écrivent dans plusieurs ACP, et aucun autre** : la commande du serveur, qui n'y lit rien, et le geste de
+  l'administratrice sur un courriel, qui y lit un seul oui ou non : quelqu'un d'autre peut-il poster l'annonce ?
+
+**Annonce `courriel_modifie`** : à la personne seule, sur papier, jamais par courriel. Ni courriel, ni motif.
+
+| Geste | Texte |
+|---|---|
+| Ajouté | « Un courriel a été inscrit sur votre fiche KoproGo le 14 avril 2027 à 9 h, par l'administratrice. Tant que vous n'avez pas ouvert votre compte, vous recevez tout sur papier. Si cela vous surprend, demandez-lui, autrement que par KoproGo. » |
+| Remplacé | « Le courriel inscrit sur votre fiche KoproGo a été remplacé le 14 avril 2027 à 9 h, par l'administratrice. Tant que vous n'avez pas ouvert votre compte, vous recevez tout sur papier. Si cela vous surprend, demandez-lui, autrement que par KoproGo. » |
+| Retiré | « Le courriel inscrit sur votre fiche KoproGo a été retiré le 14 avril 2027 à 9 h, par l'administratrice. Vous recevez tout sur papier. Si cela vous surprend, demandez-lui, autrement que par KoproGo. » |
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Avec un code de plus de quinze minutes, Sofia n'ajoute, ne remplace ni ne retire rien : 403 `code_recent_requis` | vérifier le second facteur sans regarder son âge |
+| Bruno envoie un courriel connu, puis un inconnu : le même 403 `titre_insuffisant`. L'ordre et la durée se vérifient sur le serveur | vérifier le courriel avant le titre |
+| Chacun qui se choisit un courriel déjà pris reçoit la même réponse que pour un courriel libre | répondre « déjà utilisé » |
+| Après chaque refus, la fiche, l'ancien lien et la trace sont inchangés, et rien n'est annoncé | annuler l'ancien lien avant de vérifier |
+| Remplacer ou retirer : l'ancien lien est refusé aussitôt | laisser vivre l'ancien lien jusqu'à sa fin |
+| Le lien sert pendant que Sofia remplace le courriel : un seul des deux gestes passe | lire l'état de la fiche avant de prendre le verrou |
+| Le compte ouvert, Sofia ne change plus le courriel | oublier de regarder si le compte est ouvert |
+| Courriel à confirmer : seuls le lien et son renvoi y partent. Convocation, appel et annonce sont à poster | tenir tout courriel saisi pour confirmé |
+| Présent au quatre-vingt-dixième jour, effacé au quatre-vingt-onzième, son empreinte aussi. Un renvoi ne change rien, un remplacement recommence | compter depuis le dernier lien envoyé |
+| Sofia lit l'annonce qu'elle doit poster, une fois, et aucune autre annonce de l'ACP | lui rendre toutes les annonces de la personne |
+| Sofia n'apprend de chaque ACP rien de plus que ce oui ou non | rendre la liste des titres pour répondre |
+| Le motif contient un mot témoin : il est dans la trace, jamais dans l'annonce, la réponse ni le journal | recopier le motif dans l'annonce |
 
 ### Titulaires d'un même lot, et les deux côtés d'une vente (SEC-001, SEC-003)
 
@@ -193,9 +237,10 @@ Menace : obtenir un accès d'administratrice, ou faire tomber le second facteur 
 
 - **Qui.** La personne qui exploite le serveur. L'accès à la machine est la seule preuve : la commande ne demande pas
   d'autre mot de passe, qui serait gardé au même endroit.
-- **Motif.** Obligatoire pour un retrait. Vide, ou fait d'espaces : refusé. Il dit qui a vérifié l'identité et comment, par
+- **Motif.** Obligatoire pour une relance, un retrait et une fermeture. Vide, ou fait d'espaces : refusé. Il dit qui a vérifié l'identité et comment, par
   la fonction (« l'administratrice, en personne »), sans nommer personne. Il reste dans la trace, et nulle part ailleurs.
-- **Première administratrice.** Pas de motif : le geste dit déjà pourquoi. Une seule, et c'est la base qui le tient.
+- **Première administratrice.** Pas de motif à la création : le geste dit déjà pourquoi. Une seule, et c'est la base qui le
+  tient. La relancer garde la même fiche, annule l'ancien lien, et se refuse dès qu'un compte d'administratrice est ouvert.
 - **Unique administratrice.** L'exploitant vérifie lui-même et l'écrit dans le motif. L'annonce ne dit pas qu'elle est la
   seule : ce serait désigner une cible.
 - **Trace non signée : elle suffit.** Seul celui qui tient le serveur pourrait la retoucher, et il tient aussi l'accès au
@@ -219,13 +264,46 @@ est à prévenir sur papier, comme pour toute annonce (S4). La personne reçoit 
 | Aucune route ne crée une administratrice, ni ne retire le second facteur d'une autre personne | ajouter une route de retrait |
 | Deux créations en même temps : une réussit, l'autre est refusée et ne laisse aucune fiche | lire « aucune administratrice », puis écrire, sans contrainte en base |
 | Deux retraits en même temps : un retrait, une trace, une annonce par ACP | annoncer avant de relire l'état |
-| Retrait sans motif : refusé, rien n'a changé | rendre le motif facultatif |
+| Retrait ou relance sans motif : refusé, rien n'a changé | rendre le motif facultatif |
+| Relance : la même fiche, l'ancien lien refusé, une ligne de trace. Compte d'administratrice ouvert : refusée | créer une seconde fiche ; ne pas regarder si un compte est ouvert |
 | Après le retrait, la session ouverte de Bruno et ses codes de secours sont refusés | retirer le secret et oublier les sessions, puis oublier les codes |
 | Avec son seul mot de passe, Bruno ne convoque pas et n'appelle pas de fonds | traiter « pas de second facteur » comme « second facteur passé » |
 | Un motif contenant un mot témoin : ce mot est dans la trace, jamais dans l'annonce, le courriel, le journal ni l'écran | recopier le motif dans l'annonce, puis dans le journal |
 | L'écriture d'une annonce échoue dans la deuxième ACP : ni retrait, ni trace, ni première annonce | écrire les annonces après la transaction |
 | Le compte de l'application ne peut ni modifier ni supprimer une ligne de `gestes_du_serveur` | lui donner ce droit |
 | L'écran de la commande ne montre ni lien, ni courriel, ni secret | afficher le lien d'activation |
+
+**Fermer un accès** (SEC-005, SEC-007, SEC-009, SEC-018, SEC-020, SEC-027). L'identité est vérifiée d'abord, comme pour un
+second facteur.
+
+- **Destinataires de `acces_ferme`** : dans les ACP, les mêmes que pour `second_facteur_retire`. Si aucun titre n'exige le
+  second facteur, la personne seule. Elle est prévenue sur papier dans tous les cas. Rien ne part à l'ancien courriel.
+- **Fin de l'accord de convocation** : pas d'entrée de preuve, la trace du serveur suffit. Sans accord, la convocation part en
+  recommandé, ce que la loi demande par défaut. Condition : la fin s'ajoute avec sa date, et l'accord déposé ne change pas.
+
+| Où | Texte |
+|---|---|
+| Annonce dans KoproGo | « L'accès de Bruno Exemple à KoproGo a été fermé le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP dans KoproGo avant d'avoir ouvert un nouvel accès. Si cela vous surprend, demandez-lui, autrement que par KoproGo. » |
+| La même, pour une administratrice | « L'accès de Sofia Exemple, administratrice de KoproGo, a été fermé le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. Sofia Exemple ne peut plus agir avant d'avoir ouvert un nouvel accès. » |
+| Courriel aux copropriétaires, sans nom | « L'accès d'une personne qui agit pour Les Tilleuls a été fermé. Lisez l'annonce dans KoproGo. » Dans un courriel groupé, cette ligne vient en premier, avec celle du second facteur |
+| Papier à la personne | « Votre accès à KoproGo a été fermé le 12 avril 2027 à 10 h 15, par la personne qui tient le serveur. Vos titres et vos actes restent. Vous recevez tout sur papier. Pour ouvrir un nouvel accès, demandez-le à l'administratrice. Si cela vous surprend, demandez à la personne qui tient le serveur, autrement que par KoproGo. » |
+
+Chaque élément retiré a son test, et son défaut est de l'oublier, lui seul.
+
+| Après la fermeture | Défaut à remettre |
+|---|---|
+| Une session ouverte est refusée | oublier les sessions |
+| Un lien d'activation, de mot de passe oublié ou de confirmation d'adresse est refusé | oublier l'un des trois |
+| L'ancien mot de passe est refusé, comme un mot de passe faux | garder le mot de passe |
+| L'ancien second facteur ne sert plus, même au compte rouvert | garder le secret |
+| Un ancien code de secours ne sert plus, même au compte rouvert | garder les codes |
+| La fiche n'a plus de courriel, et son empreinte est libre | garder l'empreinte |
+| Le nouveau courriel en attente ne se confirme plus | oublier le courriel en attente |
+| Dans chaque ACP, la convocation suivante part en recommandé, même une fois le compte rouvert, tant qu'un accord neuf n'est pas déposé | garder l'accord, ou ne le finir que dans la première ACP |
+| Les titres et les actes validés sont inchangés, et la chaîne se vérifie | clore les titres avec l'accès |
+| Sans motif, ou si le compte n'est pas ouvert : refusé, rien n'a changé | rendre le motif facultatif ; accepter un compte jamais ouvert |
+| L'écriture échoue dans la deuxième ACP : rien n'est retiré, ni tracé, ni annoncé | une transaction par ACP |
+| Deux fermetures en même temps : une seule trace, une annonce par ACP | annoncer avant de relire l'état |
 
 ### Taille, débit et quota (SEC-017)
 
@@ -241,8 +319,7 @@ borné. Il manquait trois chiffres. Ce sont des hypothèses, à revoir à la pre
 | Demandes vers une même ACP | 1 200 par minute, toutes personnes ensemble | refus 429, sans effet sur les autres ACP | 1.8 |
 | Pièces d'une ACP | 5 000 000 000 octets, soit 250 fichiers de la plus grande taille | dépôt refusé, rien n'est gardé, les pièces déjà là se lisent toujours | 3.1 |
 
-**Où `mesure` se construit** : dans la story 3.5, qui clôt l'incrément 1. Pas de story à créer. Ses mesures, aujourd'hui une
-note, deviennent un critère. La base est celle du [PRD, § 7](prd.md#7-exigences-non-fonctionnelles) : 100 ACP de 19 lots,
+**Où `mesure` se construit** : dans la story 3.5, qui clôt l'incrément 1. Ses mesures y sont un critère. La base est celle du [PRD, § 7](prd.md#7-exigences-non-fonctionnelles) : 100 ACP de 19 lots,
 cinq ans d'histoire. À 3.5, elle ne contient que ce qui existe. Les votes s'ajoutent en 4.12, les comptes en 5.11, la vente
 en 6.7. Le gate lit chaque lecture du contrat avec chaque titre et garde la plus grande réponse.
 
@@ -265,36 +342,37 @@ première table de ce paragraphe, et dans les précisions.
 
 | Exigence | Menace, en bref | Stories qui la citent | À ajouter |
 |---|---|---|---|
-| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.8, 3.5, 4.12, 5.1, 5.6, 5.8, 5.11, 6.3, 6.4, 6.6, 6.7, 6.11 | 5.7 |
-| SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 4.3, 4.5, 4.7, 5.2 | rien |
-| SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 2.8, 4.2, 4.3, 5.1, 5.4, 5.5, 5.14, 6.1, 6.2, 6.3, 6.6, 6.8, 6.11 | rien |
-| SEC-004 | prendre un compte par essais | 1.1, 1.2 | rien |
-| SEC-005 | garder une session volée | 1.1, 1.2, 1.4 | rien |
+| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.8, 3.5, 4.12, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.17, 6.3, 6.4, 6.6, 6.7, 6.11, 6.13 | 1.3, 6.14 |
+| SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 4.3, 4.5, 4.7, 5.2, 5.15, 6.10 | rien |
+| SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 2.8, 4.2, 4.3, 5.1, 5.4, 5.5, 5.14, 6.1, 6.2, 6.3, 6.6, 6.8, 6.11, 6.12 | rien |
+| SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4 | rien |
+| SEC-005 | garder une session volée | 1.1, 1.2, 1.4 | 1.13 |
 | SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 3.4 | rien |
-| SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 2.2, 2.3, 2.9, 3.2, 4.6, 4.9, 5.4, 5.7, 5.9, 5.10, 5.12, 6.8 | FR-050 |
+| SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 1.12, 1.13, 2.2, 2.3, 2.9, 3.2, 4.6, 4.9, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 6.8, 6.14 | 1.3 |
 | SEC-008 | couper la fin de la chaîne | 0.7, 3.2 | rien |
-| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 2.2, 5.4 | 6.10 |
-| SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 5.3 | rien |
+| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 2.2, 5.4, 6.12, 6.13 | rien |
+| SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 5.3, 5.15, 5.16 | rien |
 | SEC-011 | changer l'IBAN d'un fournisseur | 5.3, 5.5 | rien |
 | SEC-012 | déposer un fichier piégé | 1.5, 3.1 | rien |
 | SEC-013 | deviner ou faire suivre un lien | 6.5 | rien |
-| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.10, 2.4, 3.1, 4.10, 4.11, 5.9, 6.4, 6.9, 6.10 | FR-050 |
-| SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 2.7, 2.9, 3.3, 3.4, 4.4, 5.10, 5.14, 6.2, 6.5 | FR-050 |
+| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.10, 1.12, 2.4, 3.1, 4.10, 4.11, 5.9, 6.4, 6.9, 6.10, 6.12, 6.14 | rien |
+| SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 2.7, 2.9, 3.3, 3.4, 4.4, 5.10, 5.14, 6.2, 6.5 | rien |
 | SEC-016 | faire agir une personne à son insu | 1.1 | rien |
-| SEC-017 | épuiser le serveur | 0.2, 0.7 | 1.8, 3.1, 3.5, 4.12, 5.11, 6.7 |
-| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 2.6, 3.4, 5.14, 6.5, 6.10 | 1.5, 6.2, FR-050 |
+| SEC-017 | épuiser le serveur | 0.2, 0.7, 1.8, 3.1, 3.5, 4.12, 5.11, 6.7 | rien |
+| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 2.6, 3.4, 4.4, 5.6, 5.14, 6.2, 6.5, 6.12 | 6.14 |
 | SEC-019 | changer le compte de l'ACP | 2.6, 5.6, 5.13 | rien |
-| SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 1.3, 1.6, 3.4, 6.10 | 2.4, 4.3 |
+| SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 1.3, 1.6, 2.4, 3.4, 4.3, 6.10, 6.12 | 1.13 |
 | SEC-021 | rejouer la demande d'un autre | 0.3 | rien |
 | SEC-022 | faire exécuter un texte | 0.2, 3.3, 4.1, 4.9, 5.9 | rien |
 | SEC-023 | falsifier un vote, ou lire celui d'un voisin | 1.10, 4.7, 4.9 | rien |
 | SEC-024 | faire revenir ce qui était effacé | 0.6, 3.4, 6.7 | rien |
 | SEC-025 | obtenir un secret ou une clé | 0.5, 0.6, 0.7 | rien |
 | SEC-026 | entrer par une dépendance | 0.1, 0.7 | rien |
-| SEC-027 | taire ou noyer une annonce grave | 2.3, 2.6, 3.3, 5.12 | FR-050 |
+| SEC-027 | taire ou noyer une annonce grave | 1.13, 2.3, 2.6, 3.3, 5.12 | 1.3 |
 | SEC-028 | ouvrir un flux non prévu | 0.7 | rien |
 
-« FR-050 » : la ou les stories de la commande du serveur, à écrire.
+Citations relevées dans les 78 stories le 2026-12-25. Si la fermeture d'un accès devient une story à part, elle reprend de 1.13 : SEC-005,
+SEC-007, SEC-015, SEC-018, SEC-020 et SEC-027.
 
 ## 6. Ce qui change un flux ou un droit
 
@@ -313,13 +391,15 @@ n'existe.
 | SEC-013, lien | trente jours au plus ; jeton après `#` dans la page | fin bornée, adresse `/lien#jeton`, réponse jamais gardée en cache : fait, contrat. `GET /liens/{jeton}` porte encore le jeton : le serveur et l'entrée doivent le masquer dans leurs journaux. L'entrée dépend de Sluis (ADR 0071). Rien n'est prouvé |
 | SEC-014, trois chemins | une autre administratrice inscrit celle qui détient un lot (S3) | fait : contrat, matrice |
 | SEC-016, un seul moyen | `porteur` retiré | fait : contrat |
-| SEC-017, bornes | tout ce qui s'envoie est borné, et les pages | fait : contrat. Trois chiffres fixés au [§ 5](#5-ce-que-chaque-test-doit-voir). Reste au contrat : le refus 429 sur les routes connectées, et le refus de quota |
+| SEC-017, bornes | tout ce qui s'envoie est borné, et les pages | fait : contrat. Trois chiffres fixés au [§ 5](#5-ce-que-chaque-test-doit-voir). Le refus 429 des routes et le refus de quota au dépôt y sont aussi |
 | SEC-018, gestes sensibles | `second_facteur_requis`, `code_recent_requis` ; comptable externe compris ; changer son courriel et rembourser un avoir aussi | fait : contrat (`PUT /moi/coordonnees`, `POST /encaissements`), ADR 0069 |
 | SEC-019 | annonce dès la première inscription, sept jours, mentions sur l'appel | fait : contrat, C1 et C3 |
 | SEC-001, titulaires d'un même lot | la lecture suit le lot, coupée par la vente | fait : contrat, matrice, ADR 0065 |
 | SEC-018, second facteur perdu | commande du serveur, aucune route (FR-050) | fait : PRD, architecture § 9 bis, ADR 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |
 | SEC-020, lecture | `a_inscrire` pour l'administratrice seule ; `PointDeRequete` sans coordonnées | fait : contrat, matrice |
 | SEC-020 | confirmation par l'ancienne route d'activation, et courriel à l'ancienne adresse | fait : contrat, architecture § 4. Le lien seul confirme : ni mot de passe, ni session ouverte |
+| SEC-018, SEC-020, courriel d'une fiche | à confirmer jusqu'au lien, code récent, motif, annonce `courriel_modifie`, effacement à quatre-vingt-dix jours | fait : modèle A5, PRD, contrat (`POST /personnes`), architecture § 4, ADR 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |
+| SEC-018, SEC-020, accès fermé | commande du serveur, annonce `acces_ferme`, aucune route | fait : PRD, contrat (nature de l'annonce), architecture § 9 bis, ADR 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |
 | SEC-021, 022, 025, 026 | rien | sans objet |
 | SEC-023 | chacun relit son propre vote (`mon_vote`) | fait : contrat, matrice |
 | SEC-024 | flux : liste des clés détruites, gardée à part | exigence écrite : ADR 0069 et 0071. À prouver par Sluis |
