@@ -144,7 +144,7 @@ d'API par point d'API.
 
 Le PO a décidé ce que lit un comptable externe (T9), qui signe une requête (G23), qui dépose un rapport de
 contrôle (M22). Est décidé **par délégation du PO** : que le conseil propose un point en son nom (G23), que chacun
-annule son propre brouillon (A2), et douze lectures que le PO doit
+annule son propre brouillon (A2), et treize lectures que le PO doit
 [relire](matrice-des-roles.md#lectures-à-relire-par-le-po). La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
 l'origine de chaque changement.
 
@@ -248,8 +248,8 @@ ou encore à confirmer.
 ### Des gestes d'une même ACP, l'un après l'autre
 
 Constater une vente ou la dire sans suite, la confirmer, inscrire les titulaires d'un lot, clore un exercice, inscrire ou
-corriger la reprise, valider ou annuler une charge, envoyer des appels, inscrire un paiement : chacun lit ce qu'un autre
-écrit. Ils prennent donc tous le même verrou, celui de l'ACP.
+corriger la reprise, inscrire une assemblée ou changer son jour, valider ou annuler une charge, envoyer des appels, inscrire
+un paiement : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de l'ACP.
 
 ```
  titre ──► code récent ──► forme ──► verrou de l'ACP ──► état relu ──► règles ──► écriture ──► preuve, annonce
@@ -286,7 +286,7 @@ premiers. Ensuite, tout changement passe par un constat du syndic (C8).
    clôture : refusé, et la vente est nommée (C20). Un constat « sans suite » ne retient rien ;
 4. l'écart de chaque titulaire, puis le roulement permanent ; preuve et annonce.
 
-**Corriger la reprise** : refusé dès qu'un exercice est clos ou qu'une vente est confirmée (C8).
+**Inscrire une première reprise, ou la corriger** : refusé dès qu'un exercice est clos ou qu'une vente est confirmée (C8).
 
 ### Cinq chemins particuliers
 
@@ -761,7 +761,7 @@ module, ni table, ni champ. Deux manques à traiter avec la première brique, pa
 | TVA comprise dans la charge | un comptable | l'incrément 3 |
 | Ordre des dettes éteintes, avoir, dette de reprise, vendeur après l'acte, appel renvoyé, dette née à la validation, roulement permanent, écart des frais extraordinaires | un comptable | l'incrément 3 |
 | Qui porte des frais extraordinaires après une vente ; correction par un nouveau transfert ; à qui s'adresse l'appel d'un lot à plusieurs titulaires | un juriste | l'incrément 3 |
-| Douze lectures décidées par délégation | PO | la validation des stories |
+| Treize lectures décidées par délégation | PO | la validation des stories |
 | Effacer une seule pièce : qui, quand, à quelle demande | juriste, puis PO | la première donnée réelle |
 | Questions de droit du modèle, § 13 | un juriste | la fin de l'incrément 2 |
 | Mémoire, latence, trente ACP pour un syndic | mesure | la fin de l'incrément 1 |

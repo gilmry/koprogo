@@ -141,8 +141,9 @@ la confirmation (C8).
    du syndic, et n'entre dans aucun calcul.
 3. **Le signalement de procuration est gardé avec cette ligne**, tel que calculé au constat. Les montants suivent la
    déclaration, jamais le signalement (C13).
-4. **Confirmer désigne un constat.** Remplacer et confirmer prennent le même verrou sur la vente : l'un passe, l'autre reçoit
-   un 409 et ne change rien.
+4. **Confirmer désigne un constat.** Remplacer et confirmer prennent le même verrou, **celui de l'ACP** depuis le
+   [cinquième amendement](#cinquième-amendement-du-2026-12-25) (d'abord celui de la vente) : l'un passe, l'autre reçoit un 409
+   et ne change rien.
 5. **Aucun montant ne naît d'un constat.** Tout naît à la confirmation, depuis le dernier. Remplacer ne défait donc rien.
 
 | Option | Pour | Contre |
@@ -158,7 +159,7 @@ rectificatif. À confirmer par un juriste.
 ## Cinquième amendement du 2026-12-25
 
 Décidé **par délégation du PO**, à confirmer par un juriste et par un comptable. Il complète les points 5 et 6 du troisième
-amendement, et remplace le verrou du point 4 du quatrième (C8, C13, C20).
+amendement, et remplace le verrou sur la vente du quatrième par un verrou sur l'ACP (C8, C13, C20).
 
 1. **La clôture attend les ventes.** Elle est refusée tant qu'un constat est à confirmer et que son acte ou sa jouissance
    tombe au plus tard le jour de la clôture.
@@ -170,8 +171,8 @@ amendement, et remplace le verrou du point 4 du quatrième (C8, C13, C20).
 5. **Le roulement permanent change de main une seule fois**, dans le plus ancien exercice ouvert. L'écriture cite la date de
    l'acte.
 6. **Constat « sans suite »** : une ligne de plus dans `constats_de_vente`, avec son motif. Plus rien n'est à confirmer.
-7. **La reprise ne se corrige plus** dès qu'un exercice est clos ou qu'une vente est confirmée. La confirmation revérifie les
-   dates : l'acte peut se trouver d'avant une reprise corrigée depuis le constat.
+7. **La reprise ne s'inscrit ni ne se corrige plus** dès qu'un exercice est clos ou qu'une vente est confirmée. La
+   confirmation revérifie les dates : l'acte peut se trouver d'avant une reprise corrigée depuis le constat.
 8. **Un seul verrou, celui de l'ACP**, pour tous les gestes qui écrivent dans un exercice ou changent un titulaire.
 
 | Un acte appris après la clôture | Pour | Contre |

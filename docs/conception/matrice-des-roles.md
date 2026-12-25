@@ -103,8 +103,8 @@ Remplacé entre temps, ou daté d'avant une reprise corrigée depuis, rien n'est
 Inscrire les règles propres : le syndic y inscrit aussi les deux comptes de l'ACP. Un nouveau compte sert sept
 jours après son inscription, le premier tout de suite. Tous sont prévenus aussitôt (C1).
 
-Inscrire la situation de départ : le syndic, même échu (M2). Elle ne se corrige plus dès qu'un exercice est clos ou qu'une
-vente est confirmée (C8).
+Inscrire la situation de départ : le syndic, même échu (M2). Elle ne s'inscrit ni ne se corrige plus dès qu'un exercice est
+clos ou qu'une vente est confirmée (C8).
 
 ### Assemblée
 
