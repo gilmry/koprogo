@@ -163,3 +163,22 @@
 - Choix à connaître : les quatre-vingt-dix jours comptent depuis le constat qui porte les coordonnées.
 - Verrou, quota, limites de demandes et droits de la base sont écrits, pas éprouvés. Aucun code produit, aucune mesure.
 - Le gate `stories` reste rouge pour FR-050, sans story.
+
+## Sixième passe : courriel à confirmer et accès fermé
+
+- **Autorisé par** : délégation du PO sur les choix techniques. Base : `f91599b9`, le 2026-12-25
+
+### Fait
+
+- Contrat : `POST /personnes` inscrit, ajoute, remplace ou retire un courriel. Une réponse 200, huit exemples de refus, deux
+  natures d'annonce. Toujours 80 points d'API.
+- Un constat remplacé se refuse avec `etat_change`, partout.
+- Architecture, ADR 0065, 0068 et 0069 : état du courriel, unicité, trace, relance de la création, fermeture d'un accès.
+- Matrice : onze lectures à relire par le PO, deux de plus. Parcours 12 : un courriel ajouté, puis son annonce lue par le syndic.
+- Gate : cinq contrôles de plus.
+
+### Prouvé, et pas prouvé
+
+- Tests neufs rouges avant le code et avant le contrat. Dix-sept défauts remis un à un dans une copie, tous refusés.
+  L'ancien gate en laissait passer treize. Aucun test existant changé.
+- Verrou, unicité, délai, trace et fermeture sont écrits, pas éprouvés. Aucun code produit, aucune mesure.
