@@ -338,6 +338,7 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
  verrou de l'ACP
    0. le constat envoyé est-il le dernier ? sinon 409 etat_change, et rien ne change
       ses dates tiennent-elles encore ? sinon 422, le même refus qu'au constat
+      une assemblée tenue entre le compromis et l'acte manque-t-elle au constat ? 422, et son jour est dit
    1. nouvelle détention, fin de l'ancienne au jour de l'acte
    2. roulement permanent : part rendue au vendeur, appelée à l'acheteur, dans le plus ancien exercice ouvert
    3. appels d'un exercice ouvert qui changent de mains : « passé » chez le vendeur, neuf chez l'acheteur, même montant
