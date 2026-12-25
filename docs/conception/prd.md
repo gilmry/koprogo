@@ -71,7 +71,7 @@ Il le dit au syndic, qui le fait lui-même : mettre à jour la fiche BCE de l'AC
 recommandés, afficher les documents à l'entrée, tenir le registre au siège, et suivre
 les actes notariés.
 
-### Deux limites de la comptabilité
+### Trois limites de la comptabilité
 
 Décidé par délégation du PO. L'écran de la reprise les dit au syndic.
 
@@ -82,6 +82,8 @@ Décidé par délégation du PO. L'écran de la reprise les dit au syndic.
   argent entre dans la différence entre le roulement du jour et le permanent. La première clôture
   le rendrait aux lots. L'écran conseille de faire la reprise une fois ces travaux facturés. (À
   confirmer par un comptable)
+- **La reprise se fige.** Elle ne se corrige plus dès qu'un exercice est clos ou qu'une vente est
+  confirmée (FR-016). (À confirmer par un comptable)
 
 ### Après la confirmation d'une vente, ses dates ne se corrigent pas
 
@@ -92,7 +94,18 @@ constat et à Sofia avant sa confirmation.
   erreur sur l'un d'eux se règle entre les parties, et les comptes de l'ACP ne changent pas.
 - Un mauvais acheteur ou de mauvais droits se corrigent par un nouveau transfert (FR-043). Il part des
   titulaires inscrits et prend effet au jour de l'acte rectificatif : ce jour-là, les comptes changent
-  comme pour tout transfert. Ce qui a été voté ou appelé avant ne se refait pas.
+  comme pour tout transfert, sauf dans un exercice déjà clos. Ce qui a été voté ou appelé avant ne se
+  refait pas.
+
+### Deux ventes que la 0.1.0 ne traite pas
+
+Décidé par délégation du PO.
+
+- **Sans syndic en fonction**, mandat échu compris, personne ne constate une vente. Elle se constate dès
+  qu'un syndic, même provisoire, est désigné, et vaut au jour de l'acte (FR-043). (À confirmer par un
+  juriste)
+- **Un acte daté d'avant la reprise des comptes** n'est pas géré : son constat est refusé
+  (FR-043).
 
 ## 4. Mots
 
@@ -397,9 +410,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     Tout le reste lui est refusé. Les copropriétaires sont prévenus.
   - Une chaudière casse pendant ce temps : Bruno encode, valide et paie la réparation. Son
     motif est visible de tous.
-  - Pendant ce temps, Bruno n'encode aucun paiement reçu, n'appelle pas, ne rembourse pas et ne clôt
-    aucun exercice : cela n'a rien d'urgent. Nadia paie quand même son appel. Claire, une fois
-    syndic, ou Karim, le comptable, inscrit ce paiement à sa vraie date.
+  - Pendant ce temps, Bruno n'encode aucun paiement reçu, n'appelle pas, ne rembourse pas, ne constate
+    aucune vente (FR-043) et ne clôt aucun exercice : cela n'a rien d'urgent. Nadia paie quand même son
+    appel. Claire, une fois syndic, ou Karim, le comptable, inscrit ce paiement à sa vraie date.
   - Sans syndic, aucun paiement ne part.
   - Sans syndic, Paul convoque au nom du conseil et écrit le seul point permis : nommer un
     syndic.
@@ -500,6 +513,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Un lot en usufruit : ses titulaires sont tous tenus de la charge entière.
   - Le lot A2 est vendu : Bruno constate l'acte. Sofia lit cet acte, et lui seul, puis
     confirme le nouveau titulaire.
+  - Sofia n'inscrit seule que les premiers titulaires d'un lot. Dès que le lot en a, c'est refusé : tout
+    changement passe par un constat de Bruno, vente ou autre transfert (FR-043). Le mandataire d'un lot
+    se désigne comme avant. (Décidé par délégation du PO)
   - Le courriel d'Ida, inscrit à la confirmation, est à confirmer (FR-002). D'ici l'usage de son lien, ce
     qui s'adresse à elle part sur papier.
   - Si ce courriel est déjà sur une autre fiche, la vente se confirme quand même. Si c'est la même
@@ -508,10 +524,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     (FR-050), confirme.
   - Inscrire une détention, comme la confirmer, est un geste sensible (FR-003).
 - **Tests** :
-  - `@happy` : propriétaire unique, puis indivision avec mandataire ; titulaire confirmé après lecture de
-    l'acte de vente ; Sofia achète un lot, une seconde administratrice est ajoutée, puis confirme.
+  - `@happy` : premiers titulaires inscrits, un propriétaire unique sur un lot, une indivision avec
+    mandataire sur un autre ; titulaire confirmé après lecture de l'acte de vente ; Sofia achète un lot,
+    une seconde administratrice est ajoutée, puis confirme.
   - `@negative` : parts d'indivision qui ne font pas un entier ; vente dont l'acte n'est pas
-    encore constaté ; Sofia achète un lot et reste seule administratrice, la vente n'est pas confirmée.
+    encore constaté ; Sofia achète un lot et reste seule administratrice, la vente n'est pas confirmée ;
+    nouveaux titulaires inscrits sans vente sur un lot qui en a déjà, refusé et rien ne change.
   - `@edge` : mandataire changé après la convocation, le nouveau vote et la convocation reste valable ; un
     même titulaire pour deux lots compte pour une tête, avec les quotités des deux ; Ève et Marc sans
     mandataire, l'appel de C2 est au nom d'Ève ; Marc désigné, le suivant est au nom de Marc ; lot en
@@ -596,19 +614,23 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Ce qui manque est listé comme manquant. Rien d'antérieur n'est reconstitué.
   - Chaque copropriétaire voit son solde de départ et la pièce qui le fonde. S'il est faux,
     une nouvelle reprise remplace la première, et les deux restent lisibles.
+  - Limite de la 0.1.0 : la reprise ne se corrige plus dès qu'un exercice est clos ou qu'une vente est
+    confirmée. (Décidé par délégation du PO, à confirmer par un comptable)
 - **Tests** :
   - `@happy` : reprise des Tilleuls au 1er janvier ; puis un solde corrigé ; puis une reprise
     avec deux créanciers.
   - `@negative` : trésorerie et sommes dues à l'ACP différentes des deux fonds et des
     dettes, l'écart est montré et bloque la validation ; dettes sans ligne, ou dont la somme est
     fausse ; roulement permanent absent ou négatif ; charges ordinaires sans pièce, ou deux lignes
-    pour le même exercice.
+    pour le même exercice ; reprise corrigée après une clôture, refusée ; après une vente confirmée,
+    refusée.
   - `@edge` : mandat du syndic déjà échu à la reprise, mode restreint aussitôt ; la reprise qui
     corrige garde les dettes déjà payées ; reprise au 1er juillet, les 400,00 € d'écart d'avant sont
     rendus une seule fois, à la première clôture ; roulement du jour de 2 800,00 € pour 3 000,00 €
     permanents, la première clôture réclame 200,00 €, dont 32,00 € pour A2 ; ACP neuve, roulement
     permanent à zéro, la vente ne rend et n'appelle rien ; charges de 2026 absentes, la reprise est
-    validée et le budget suivant montre un repère.
+    validée et le budget suivant montre un repère ; reprise corrigée alors qu'un constat de vente attend
+    sa confirmation, acceptée.
   - `@security` : une reprise validée ne se refait pas, elle se corrige par un acte qui la
     remplace ; Nadia n'y lit pas l'IBAN d'un créancier.
 
@@ -947,7 +969,7 @@ lots.
     Chaque titulaire du lot le lit, Marc aussi. (Décidé par délégation du PO, à confirmer par un
     juriste)
   - Un appel ordinaire envoyé au nom du vendeur le jour de l'acte ou après, avant la confirmation, passe
-    à l'acheteur à la confirmation (FR-043).
+    à l'acheteur à la confirmation, si son exercice est encore ouvert (FR-043).
   - Dès qu'un lot a changé de mains, ou a plusieurs titulaires, chacun de ses appels dit à qui il est
     adressé. Les titulaires du lot de ce côté de la vente le lisent, ainsi que les titres qui tiennent
     ou contrôlent les comptes. Après une vente, l'autre partie ne le lit pas.
@@ -1035,7 +1057,7 @@ lots.
 #### FR-035 : Rendre les comptes
 - **En tant que** commissaire aux comptes, **je veux** un état simplifié complet,
   **afin de** contrôler avant l'assemblée.
-- **Règles** : A1, A3, C1, C9, C13, C16, C17, C19, C20, M9, M22. **Loi** : 3.89 § 5, 15°, 3.90
+- **Règles** : A1, A3, C1, C8, C9, C13, C16, C17, C19, C20, M9, M22. **Loi** : 3.89 § 5, 15°, 3.90
   § 4, 3.91. **Brief** : capacité 5.
 - **Critères** :
   - L'état montre recettes et dépenses, trésorerie, mouvements en espèces et en compte,
@@ -1061,8 +1083,9 @@ lots.
     | Avant la clôture | 16 600,00 | 0,00 | 4 000,00 | 12 600,00 | 16 600,00 |
     | Après la clôture | 16 600,00 | -1 000,00 | 3 000,00 | 12 600,00 | 15 600,00 |
     | Bruno rembourse à Nadia ses 164,38 (FR-043) | 16 435,62 | -835,62 | 3 000,00 | 12 600,00 | 15 600,00 |
-  - Une facture validée et impayée n'empêche pas de clore. Seul un brouillon bloque. Même année, avec
-    600,00 € encore dus au 31 décembre. (Décidé par délégation du PO, à confirmer par un comptable)
+  - Une facture validée et impayée n'empêche pas de clore. Un brouillon bloque, une vente à confirmer
+    aussi. Même année, avec 600,00 € encore dus au 31 décembre. (Décidé par délégation du PO, à confirmer
+    par un comptable)
 
     | En € | Trésorerie | Dû par les lots, avoirs déduits | Roulement | Réserve | Dettes | Égalité |
     |---|---|---|---|---|---|---|
@@ -1072,6 +1095,10 @@ lots.
     | Payée le 20 mars 2028 | 16 600,00 | -1 000,00 | 3 000,00 | 12 600,00 | 0,00 | 15 600,00 |
 
     La clôture rend 1 000,00 €, jamais 1 600,00 €. Le paiement de mars va à l'exercice 2028.
+  - Bruno ne clôt aucun exercice tant qu'un constat de vente attend sa confirmation, si son acte ou sa
+    jouissance tombe au plus tard le jour de la clôture. Le refus nomme la vente, avec son lot et ses
+    deux dates : Sofia la confirme, ou Bruno remplace son constat (FR-043). (Décidé par délégation du PO,
+    à confirmer par un comptable)
   - Les frais extraordinaires pris sur le roulement ont leur propre écart, par budget extraordinaire
     ou par décision. À la clôture, Bruno cite ceux qui sont terminés. Les autres restent dans le
     roulement, comme une avance. Un surplus revient à ceux qui ont été appelés, en proportion. Un
@@ -1092,7 +1119,9 @@ lots.
     dit son origine ; toiture terminée à 10 000,00 €, son écart est nul.
   - `@negative` : clôture avec une charge encore en brouillon : le refus dit de la valider ou de
     l'annuler ; clôture de 2028 avant celle de 2027 ; travaux terminés qui citent un budget ordinaire,
-    un budget d'une autre ACP ou des travaux déjà terminés.
+    un budget d'une autre ACP ou des travaux déjà terminés ; clôture de 2027, le 15 mars 2028, avec un
+    constat à confirmer, refusée et la vente est nommée : acte du 15 juin 2027 ; jouissance le 1er
+    décembre 2027 et acte le 15 janvier 2028 ; acte du 15 février 2028.
   - `@edge` : 12 000,00 € appelés et 12 000,00 € de charges, l'écart est nul et le roulement ne bouge
     pas ; 12 500,00 € de charges, A2 doit 80,00 € ; facture de 600,00 € impayée à la clôture, payée
     ensuite : la clôture rend 1 000,00 €, puis le paiement ne change ni un fonds, ni un solde ; la même
@@ -1101,7 +1130,10 @@ lots.
     2027 n'en rend rien, celle de 2028 fait son écart ; toiture à 9 500,00 €, A2 reçoit 80,00 € ; à
     10 500,00 €, A2 doit 80,00 € ; chaudière réparée sur acte conservatoire pour 500,00 € sans aucun
     appel, A2 doit 80,00 € à la clôture ; l'ACP atteint vingt lots en cours d'exercice, il se termine
-    en régime simplifié et aucun autre ne s'ouvre.
+    en régime simplifié et aucun autre ne s'ouvre ; la vente confirmée, ou son constat remplacé par un
+    constat sans suite, la même clôture passe ; clôture et constat envoyés en même temps, un seul passe
+    d'abord : si c'est le constat, la clôture est refusée, si c'est la clôture, le constat est inscrit et
+    2027 ne change plus.
   - `@security` : le conseil et le commissaire lisent toutes les pièces et n'écrivent que
     leur rapport ; le syndic n'en dépose pas.
 
@@ -1198,7 +1230,8 @@ lots.
   - L'acheteur porte les charges ordinaires dès le jour où il jouit des parties communes, ce jour
     compris. Une charge avec une période est partagée au jour près sur cette période : la part du
     vendeur s'arrondit au centime le plus proche, l'acheteur a le reste. Une charge sans période va
-    à qui jouissait du lot à sa date. (Décidé par délégation du PO, à confirmer par un comptable)
+    à qui jouissait du lot à sa date. (Décidé par délégation du PO, à confirmer par un comptable) Un
+    exercice déjà clos à la confirmation ne se partage pas, voir « Acte appris après une clôture ».
   - Bruno note la date du compromis et, pour chaque assemblée tenue du compromis à l'acte, si Ida
     avait procuration. Un décès n'a pas de compromis. (Décidé par délégation du PO, à confirmer par un
     juriste)
@@ -1220,11 +1253,12 @@ lots.
     d'appel à lui : la clôture demande sa part à qui porterait un appel ce jour-là. (Décidé par
     délégation du PO, à confirmer par un juriste et par un comptable)
   - Un appel parti au nom de Nadia le jour de l'acte ou après, avant que Sofia confirme, passe à Ida à
-    la confirmation, s'il est à Ida selon ce tableau.
+    la confirmation, s'il est à Ida selon ce tableau et si son exercice est encore ouvert.
   - Il en va de même d'un appel ordinaire parti au nom de Nadia le jour de l'acte ou après : il passe à
-    Ida à la confirmation. Si Nadia l'avait payé, cela devient son avoir. (Décidé par délégation du PO,
-    à confirmer par un comptable) Exemple : acte le 15 juin, appel de 504,00 € pour juillet à septembre
-    envoyé le 20, vente confirmée le 25. Nadia ne devait plus rien avant cet appel.
+    Ida à la confirmation, si son exercice est encore ouvert. Si Nadia l'avait payé, cela devient son
+    avoir. (Décidé par délégation du PO, à confirmer par un comptable) Exemple : acte le 15 juin, appel
+    de 504,00 € pour juillet à septembre envoyé le 20, vente confirmée le 25. Nadia ne devait plus rien
+    avant cet appel.
 
     | En € | Nadia, avant la confirmation | Nadia, après | Ida, après |
     |---|---|---|---|
@@ -1289,6 +1323,76 @@ lots.
     titulaires inscrits et, une fois confirmé, prend effet au jour de l'acte rectificatif : le roulement
     change de main comme pour tout transfert. Ce qui a été voté ou appelé avant ce jour ne se refait pas.
     (Décidé par délégation du PO, à confirmer par un juriste)
+  - **Constat sans suite.** Avant la confirmation, Bruno peut remplacer son constat par un constat « sans
+    suite », avec un motif. Plus rien n'est à confirmer, les coordonnées d'Ida s'effacent, et la clôture
+    n'attend plus. La vente reste ouverte : il peut envoyer un nouveau constat. Lui seul relit le motif.
+    (Décidé par délégation du PO)
+  - **Acte appris après une clôture.** Bruno le constate et Sofia le confirme quand même. Ida est
+    titulaire au jour de l'acte, mais un exercice clos ne change jamais : ses charges, son écart et ses
+    appels, payés ou non, restent à qui était inscrit à la clôture. Le partage commence au premier jour
+    du plus ancien exercice ouvert, ou au jour de la jouissance s'il vient après. Seuls les appels des
+    exercices ouverts passent à Ida. Les 480,00 € de roulement changent de main une seule fois, dans cet
+    exercice ouvert. Nadia et Ida règlent la partie close entre elles. Cela vaut aussi pour un acte
+    rectificatif, et quand la jouissance et l'acte tombent dans deux exercices. (Décidé par délégation du
+    PO, à confirmer par un juriste et par un comptable)
+  - Une charge inscrite dans un exercice ouvert suit sa vraie date, ou sa vraie période, même d'avant ce
+    premier jour. Exemple : acte et jouissance le 15 juin 2027, facture de 500,00 € du 10 décembre 2027
+    inscrite en 2028, après la clôture. Les 80,00 € d'A2 sont à Ida. (Décidé par délégation du PO, à
+    confirmer par un comptable)
+  - Exemple : acte et jouissance le 15 juin 2027, 11 000,00 € de charges sur l'année, clôture de 2027 le
+    15 mars 2028. Nadia ne devait rien avant 2027. Tous les appels sont partis à son nom et elle les a
+    payés, celui de janvier à mars 2028 compris : 504,00 €, partis le 20 décembre.
+
+    | En €, le soir du 20 mars 2028 | Confirmée le 10 mars, avant la clôture | Confirmée le 20 mars, après la clôture |
+    |---|---|---|
+    | Écart de 2027, Nadia | 164,38 | 160,00 |
+    | Écart de 2027, Ida | -4,38 | 0,00 |
+    | Roulement rendu à Nadia et appelé à Ida | 480,00 | 480,00 |
+    | Appels qui passent de Nadia à Ida | 1 512,00 | 504,00 |
+    | Solde de Nadia | 2 156,38 | 1 144,00 |
+    | Solde d'Ida | -1 996,38 | -984,00 |
+
+    Les totaux de l'ACP finissent pareils dans les deux cas :
+
+    | En €, confirmée le 20 mars | Trésorerie | Dû par les lots | Roulement | Réserve | Égalité |
+    |---|---|---|---|---|---|
+    | Avant la clôture | 19 750,00 | 0,00 | 7 000,00 | 12 750,00 | 19 750,00 |
+    | Clôture de 2027 le 15 mars | 19 750,00 | -1 000,00 | 6 000,00 | 12 750,00 | 18 750,00 |
+    | Confirmation le 20 mars | 19 750,00 | -1 000,00 | 6 000,00 | 12 750,00 | 18 750,00 |
+
+    Le roulement contient encore les 3 000,00 € appelés pour janvier à mars 2028.
+  - Cinq cas de test, avec les mêmes appels et les mêmes charges chaque année. Un appel part le 20 du
+    mois qui précède son trimestre, et la personne appelée le paie. Une clôture a lieu le 15 mars. Le 20
+    mars, la confirmation passe avant l'appel du jour.
+
+    | Cas | Acte | Jouissance | Confirmation |
+    |---|---|---|---|
+    | 1 | 15 juin 2027 | 15 juin 2027 | 10 mars 2028, 2027 encore ouvert |
+    | 2 | 15 juin 2027 | 15 juin 2027 | 20 mars 2028, 2027 clos |
+    | 3a | 15 janvier 2028 | 1er décembre 2027 | 20 mars 2028, 2027 clos |
+    | 3b | 15 janvier 2028 | 1er décembre 2027 | 10 mars 2028, 2027 encore ouvert |
+    | 4 | rectificatif du 1er septembre 2027, d'Ida à Lin | 1er septembre 2027 | 20 mars 2028, 2027 clos. Nadia avait vendu à Ida le 15 juin 2027, vente confirmée le 25 |
+    | 5 | 15 juin 2027 | 15 juin 2027 | 20 mars 2029, 2027 et 2028 clos |
+
+    | Cas | Écart de 2027, en € | Soldes juste après la confirmation, en € | Soldes après la clôture qui suit, en € |
+    |---|---|---|---|
+    | 1 | Nadia 164,38 ; Ida -4,38 | Nadia 1 992,00 ; Ida -1 992,00 | 2027 : Nadia 2 156,38 ; Ida -1 996,38 |
+    | 2 | Nadia 160,00 | Nadia 1 144,00 ; Ida -984,00 | 2028 : Nadia 1 144,00 ; Ida -824,00 |
+    | 3a | Nadia 160,00 | Nadia 640,00 ; Ida -480,00 | 2028 : Nadia 1 120,00 ; Ida -800,00 |
+    | 3b | Nadia 309,48 ; Ida -149,48 | Nadia 480,00 ; Ida -480,00 | 2027 : Nadia 789,48 ; Ida -629,48. 2028 : Nadia 1 269,48 ; Ida -949,48 |
+    | 4 | Nadia 164,38 ; Ida -4,38 ; Lin rien | Nadia 1 148,38 ; Ida -4,38 ; Lin -984,00 | 2028 : Nadia 1 148,38 ; Ida -4,38 ; Lin -824,00 |
+    | 5 | Nadia 160,00, puis 160,00 pour 2028 | Nadia 1 304,00 ; Ida -984,00 | 2029 : Nadia 1 304,00 ; Ida -824,00 |
+
+    En 3a et 3b, l'appel du 20 décembre est parti avant l'acte : il reste à Nadia, et la clôture de 2028
+    lui rend 480,00 €. Avec 12 500,00 € de charges, l'écart de 2027 devient : cas 1 et 4, Nadia 55,89 €
+    et Ida -135,89 € ; cas 2, 3a et 5, Nadia -80,00 € ; cas 3b, Nadia 89,86 € et Ida -169,86 €.
+  - Dans leur part, Nadia et Ida lisent l'exercice déjà clos et le jour où le partage commence. Aucune ne
+    lit un montant de l'autre. (Décidé par délégation du PO)
+  - **Limite de la 0.1.0** : sans syndic en fonction, mandat échu compris, personne ne constate une
+    vente. Elle se constate dès qu'un syndic, même provisoire, est désigné, et vaut au jour de l'acte.
+    (Décidé par délégation du PO, à confirmer par un juriste)
+  - **Limite de la 0.1.0** : un acte daté d'avant la reprise des comptes n'est pas géré. Son constat est
+    refusé. (Décidé par délégation du PO)
   - La pièce peut être l'avis du notaire, ou l'acte avec le prix masqué. L'écran le conseille à
     Bruno avant le dépôt.
   - Après l'acte : la part du lot A2 dans le roulement permanent de 3 000,00 €, soit 480,00 €, est
@@ -1347,7 +1451,9 @@ lots.
     autre ACP ; paiement après l'acte au nom d'une personne qui n'a jamais détenu ce lot ;
     confirmation d'un constat remplacé, refusée, Nadia reste titulaire ; confirmation d'une vente
     sans dire quel constat, refusée ; nouveau constat après la confirmation, refusé, et les montants
-    ne changent pas.
+    ne changent pas ; constat sans suite sans motif, refusé ; sans aucun constat à remplacer, refusé ;
+    après la confirmation, refusé ; confirmation d'un constat remplacé par un constat sans suite,
+    refusée ; constat envoyé sous un mandat échu, refusé ; acte daté de la veille de la reprise, refusé.
   - `@edge` : les treize cas du tableau, chacun avec son résultat ; assemblée le jour même du
     compromis ou de l'acte, elle compte comme tenue entre les deux et le dossier la demande ; appel
     du 20 juin pour des travaux du 12 mars, acte confirmé le 25, les 800,00 € partis au nom de Nadia
@@ -1373,7 +1479,15 @@ lots.
     le bon acheteur était Lin, acte rectificatif du 1er septembre : Ida reçoit 480,00 € de roulement
     et Lin en doit 480,00 €, l'appel de 504,00 € envoyé le 20 juin reste à Ida ; Ida n'avait que
     l'usufruit et Lin la nue-propriété : Ida reçoit 480,00 €, et 480,00 € sont appelés pour le lot,
-    au nom du mandataire ou du premier inscrit.
+    au nom du mandataire ou du premier inscrit ; les cinq cas, avec 11 000,00 € puis 12 500,00 € de
+    charges, chacun avec ses écarts, et ses soldes pour 11 000,00 € ; cas 7 des treize confirmé après la
+    clôture de 2027 : les 80,00 € restent à Nadia ; travaux appelés en 2027 au nom de Nadia après l'acte,
+    exercice clos, travaux non terminés : l'appel de 800,00 € reste à Nadia, puis, à la clôture de 2028,
+    un surplus va à Nadia et un manque est demandé à Ida ; Ida a payé l'appel de 2028 avant la
+    confirmation, et ce paiement est inscrit au nom de Nadia : Bruno le contre-passe et le réinscrit au
+    nom d'Ida, qui ne paie pas deux fois ; facture sans période du 10 décembre 2027, inscrite après la
+    clôture, elle est à Ida, datée du 14 juin 2027, à Nadia ; constat sans suite, puis nouveau constat,
+    qui se confirme ; acte daté du jour de la reprise, accepté.
   - `@security` : le lien donne ce dossier seul, expire, se révoque, et chaque ouverture est
     inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre pièce, et plus rien une
     fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces, ni les comptes, ni ce que
@@ -1384,7 +1498,8 @@ lots.
     sans aucun montant de l'autre ; le signalement ne se lit que chez Bruno et Sofia, pas chez
     Nadia, Paul ni le commissaire, et il n'ouvre à Sofia ni la séance, ni le dossier ; après un
     remplacement, Sofia ne lit plus ni la pièce, ni les coordonnées de l'ancien constat, et Nadia et
-    Paul ne voient pas qu'il a existé.
+    Paul ne voient pas qu'il a existé, constat sans suite et motif compris ; après une clôture, Nadia et
+    Ida lisent le même jour de partage, sans aucun montant de l'autre.
 
 #### FR-044 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,
@@ -1425,19 +1540,19 @@ lots.
     sauvegarde (identifiants, geste, moment) ; il les transmet à l'administratrice, qui refait les
     gestes utiles, au besoin après la réouverture. La même liste porte les gestes de la commande qui ne se
     rejouent pas (FR-050), comme un second facteur retiré ou une administratrice ajoutée : l'exploitant les
-    refait **avant** la réouverture. (Décidé par délégation du PO)
+    refait **avant** la réouverture, et le confirme à la commande. (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : lecture, correction ; nouveau courriel confirmé ; adresse corrigée par la personne, une
     fois son compte ouvert ; sauvegarde restaurée, journal rejoué, puis service rouvert.
   - `@negative` : effacement par un copropriétaire en titre ; journal absent, illisible ou
     avec un rang manquant après une restauration, le rejeu échoue, le dit, et le service ne rouvre pas ;
-    un geste de la commande est dans la liste et n'est pas refait : le service ne rouvre pas.
+    un geste de la commande est dans la liste et n'est pas confirmé : le service ne rouvre pas.
   - `@edge` : nom présent dans un PV, réponse suspendue à l'avis du juriste ; sauvegarde d'avant un
     effacement et d'avant une fermeture, les deux sont rejoués ; journal rejoué deux fois, même résultat ;
     adresse d'Omar corrigée après la sauvegarde, sa fiche est dans la liste, le service rouvre, puis Sofia
     refait le geste ; second facteur de Bruno retiré et administratrice ajoutée après la sauvegarde :
-    les deux gestes sont dans la liste, l'exploitant les refait, puis le service rouvre ; rien depuis la sauvegarde, la liste
-    est vide et le dit.
+    les deux gestes sont dans la liste, l'exploitant les refait et les confirme, puis le service rouvre ;
+    rien depuis la sauvegarde, la liste est vide et le dit.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
     remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
     restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; le
@@ -1517,7 +1632,10 @@ lots.
   - Le courriel de Sofia est à confirmer (FR-002). Tant que son compte n'est pas ouvert, la commande se
     relance avec un autre courriel et un motif. Elle garde la fiche, annule l'ancien lien et en envoie un
     nouveau. Une fois le compte ouvert, elle refuse. Elle ne crée jamais une seconde fiche.
-  - **Autre administratrice.** S'il en existe une, la création de la première est toujours refusée. Une
+  - Si le courriel donné est déjà sur la fiche d'une autre personne, c'est refusé et rien ne change.
+  - **Autre administratrice.** S'il en existe une, la création de la première est refusée. Une seule
+    exception : la personne ajoutée n'a pas encore ouvert son compte, et son courriel est à remplacer. La
+    création relancée, avec un motif, remplace le courriel de la fiche visée et n'en crée pas d'autre. Une
     autre commande en ajoute, avec un motif et une trace. Elle marche aussi quand il n'en reste aucune.
     Elle n'est refusée que si aucune n'a jamais été créée : c'est alors la commande de création. Si la
     personne a déjà une fiche, la commande la vise et n'en crée pas d'autre. Sinon elle en crée une, avec
@@ -1577,9 +1695,10 @@ lots.
     motif ; retrait pour une personne qui n'a pas de second facteur, refusé et rien n'est annoncé ;
     fermeture pour une personne dont le compte n'est pas ouvert, refusée et rien n'est annoncé : son
     courriel se remplace selon FR-002 ; créer une première administratrice alors qu'il en existe une
-    autre, refusé ; ajout sans motif, même quand il n'en reste aucune ; ajout alors qu'aucune n'a jamais
-    été créée, refusé et rien ne change ; fermeture sans adresse postale ; courriel de la nouvelle
-    administratrice déjà sur la fiche d'une autre personne, refusé.
+    autre, refusé ; première création, ou relance, avec un courriel déjà sur la fiche d'une autre
+    personne, refusée et rien ne change ; ajout sans motif, même quand il n'en reste aucune ; ajout alors
+    qu'aucune n'a jamais été créée, refusé et rien ne change ; fermeture sans adresse postale ; courriel
+    de la nouvelle administratrice déjà sur la fiche d'une autre personne, refusé.
   - `@edge` : lien d'activation expiré, Sofia en demande un autre par « mot de passe oublié » et y
     arrive ; commande lancée deux fois en même temps, une seule administratrice existe ; relais de
     courriel en panne, la fiche existe et le lien se redemande ; Bruno est syndic de deux ACP, chacune a
@@ -1595,7 +1714,9 @@ lots.
     avertissement, et, son compte rouvert, elle n'est plus administratrice ; la dernière part, la commande
     avertit et ferme, puis la création relancée lui rend sa qualité sur la même fiche, ses autres titres
     inchangés ; la dernière est partie, une autre personne est ajoutée avec un motif : elle active son
-    accès, la trace existe et aucun courriel de prévenance ne part ; Nadia, copropriétaire, devient
+    accès, la trace existe et aucun courriel de prévenance ne part ; création relancée après un ajout pas
+    encore activé, le courriel de la fiche visée est remplacé, l'ancien lien est refusé, et aucune autre
+    fiche n'est créée ; Nadia, copropriétaire, devient
     administratrice, sa fiche reste la seule ; Bruno avait confié une délégation et changé le compte de
     l'ACP, la commande les liste, et les deux restent ; Bruno n'en a fait aucun, la liste est vide et le
     dit ; trace présente à cinq ans, supprimée le lendemain.
@@ -1734,7 +1855,7 @@ Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. 
 | Appel, Encaissement, Mouvement | `appels`, `encaissements`, `mouvements` | Deux comptes |
 | Pièce | `pieces` | Le fichier passe par un port |
 | Passation, Vente, Lien | `passations`, `ventes`, `liens` | |
-| Constat de vente | `constats_de_vente` | Un par envoi. Seul le dernier se confirme, les autres restent |
+| Constat de vente | `constats_de_vente` | Un par envoi, constat sans suite et son motif compris. Seul le dernier se confirme, les autres restent |
 | Assemblée avant l'acte | `assemblees_avant_acte` | Pour une vente : l'acheteur avait-il procuration ? |
 | Coordonnées en attente | `coordonnees_en_attente` | Hors de l'acte, effacées à la confirmation |
 | Annonce, Échéance | `annonces`, calculée | |
@@ -1795,6 +1916,10 @@ met à jour ni ne se supprime en SQL.
   se règle entre les parties. Un mauvais acheteur ou de mauvais droits se corrigent par un nouveau
   transfert, qui prend effet au jour de l'acte rectificatif. Ce qui a été voté ou appelé avant ce jour
   ne se refait pas (FR-043, C8).
+- Un acte appris après la clôture : l'acheteur est titulaire au jour de l'acte, l'exercice clos ne change
+  pas, et vendeur et acheteur règlent cette partie entre eux (FR-043, C8).
+- Sans syndic en fonction, une vente attend d'être constatée, et vaut quand même au jour de l'acte
+  (FR-043, C8).
 - Un accord contraire entre vendeur et acheteur ne change pas les comptes de l'ACP (FR-043, C13).
 - Le cinquième anniversaire de la réception provisoire : le premier exercice où la réserve est due
   est celui qui contient ce jour (FR-030, C2).
@@ -1826,6 +1951,13 @@ met à jour ni ne se supprime en SQL.
   vendeur avait payé devient son avoir (FR-043, C8).
 - Une vente confirmée avec une erreur sur la date de l'acte, le compromis, la jouissance ou la
   procuration : les comptes de l'ACP restent tels quels (FR-043, C8).
+- Un acte appris après la clôture : le partage commence au premier jour du plus ancien exercice ouvert, et
+  le roulement change de main dans cet exercice (FR-043, C8).
+- Une charge datée d'un exercice clos, inscrite dans un exercice ouvert, se partage à sa vraie date
+  (FR-043, C8, C13).
+- La clôture attend toute vente à confirmer dont l'acte ou la jouissance tombe au plus tard ce jour-là
+  (FR-035, C20).
+- La reprise ne se corrige plus après une clôture ou une vente confirmée (FR-016, C8).
 - La nature d'une charge, ordinaire ou extraordinaire, lue dans son fondement (FR-032, C13).
 - L'exercice d'un appel, d'une charge ou d'un paiement : après une clôture, le plus ancien encore
   ouvert (FR-034, C19).
