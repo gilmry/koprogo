@@ -242,3 +242,17 @@
   fiche ; une fermeture sans adresse postale est refusée.
 - **Contrôles** : `bash harness/ci.sh` vert avant les commits.
 - **Pas fait** : le contrat, l'architecture, la sécurité, la matrice et les stories suivent.
+
+## Passe 13 : qui poste, administratrice qui part, journal des gestes
+
+- **Autorisé par** : la mission du coordinateur. Décidé par délégation du PO.
+- **Fait**, PRD seulement :
+  - FR-002 et FR-046 : l'administratrice poste toujours l'annonce d'une adresse corrigée. Le syndic et le
+    conseil voient seulement qu'une adresse a changé.
+  - FR-046 et FR-050 : l'exploitant poste l'avis d'accès fermé. La limite de la 0.1.0 qui en parlait tombe.
+  - FR-045 : un rang manquant empêche aussi la réouverture. La liste des fiches modifiées a ses tests.
+  - FR-050 : la qualité d'administratrice, perdue puis rendue, a ses tests.
+  - § 10 : `journal_des_gestes`.
+- **Relu** : FR-002, 003, 045, 046 et 050, avec A5, S3, S4 et S5. FR-003 ne change pas.
+- **Contrôles** : `bash harness/ci.sh` avant les commits.
+- **Pas fait** : le modèle n'est pas touché. Les stories suivent.
