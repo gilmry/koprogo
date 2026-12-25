@@ -168,3 +168,23 @@ Décidé **par délégation du PO**. Toujours 80 points d'API : `POST /personnes
 
 **Limites** : la correspondance entre un geste et sa route est écrite dans le gate. Un geste neuf dans FR-003 le fait échouer
 tant qu'on ne lui donne pas sa route. Le gate ne voit pas si le serveur applique le délai : chaque story le prouve.
+
+## Septième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API.
+
+1. **Un constat créé répond 201**, qu'il s'agisse d'un transfert ou d'une correction des premiers titulaires. « Sans suite » répond
+   200 : il ne crée rien à confirmer. Le contrat ne s'adapte pas au gate : c'est le gate qui distingue les deux natures.
+2. **`GET /moi/donnees` rend `apres_correction`** : les paiements et l'avoir d'une personne remplacée, sans appel, ni pièce, ni nom
+   d'une autre personne.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| exemples exigés | les refus de la reprise, de la correction, de la clôture, des notes de crédit et d'un lot sans titulaire ; les deux constats de correction en 201. Deux exemples ne sont plus exigés : leur règle a été retirée (C8) |
+| calculs des exemples | une correction, et l'avoir de la personne remplacée |
+| montants du PRD | les cas b, g, h, i et j de la correction et des notes de crédit (FR-043) |
+| annonces | les dix natures qui ont une règle de lecture propre |
+| lectures à relire | la liste fermée des seize lectures, la même dans la table des changements et dans celle à relire, et le même nombre écrit dans la matrice et dans l'architecture |
+
+**Limites** : les cas a, c, d, e et f sont exigés, pas recalculés. Une règle dite en toutes lettres, sans exemple ni montant, n'est
+pas relue par le gate : une recherche de mots casserait à la première tournure.

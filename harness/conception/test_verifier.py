@@ -968,6 +968,54 @@ class Conception(unittest.TestCase):
         del op["requestBody"]["content"]["application/json"]["examples"]["procuration_a_verifier"]
         self.vu(self.exemples(), "vente : signalement sans la demande")
 
+    def test_exemples_correction_des_titulaires(self):
+        # C8 : un constat de correction est un 201, comme tout constat créé. Il n'est pas une vente.
+        nadia, ida = self.correction()["titulaires"][0]["personne"], self.donnees()["personne"]
+        self.assertNotEqual(nadia, ida)
+        for champ, faux in (
+            ("solde_de_depart_centimes", 0),
+            ("solde_de_depart_centimes", 2500),
+            ("appels_passes_centimes", 50300),
+            ("effet", "2027-04-20"),
+            ("piece", "0193f0a1-7c00-7000-8000-000000000057"),
+            ("motif", "Un autre motif."),
+            ("titulaires", [{**self.correction()["titulaires"][0], "personne": ida}]),
+            ("titulaires", [{**self.correction()["titulaires"][0], "droit": "usufruit"}]),
+            ("calcul", self.correction()["calcul"].replace("529,00", "504,00")),
+        ):
+            with self.subTest(champ=champ, faux=faux):
+                self.refuse(self.correction(), {champ: faux}, "correction :")
+        avant = self.correction("correction_avant_la_reprise")
+        self.refuse(avant, {"solde_de_depart_centimes": -2500}, "correction :")
+        self.refuse(avant, {"appels_passes_centimes": 50400}, "correction :")
+
+    def test_exemples_vente_toujours_refaite(self):
+        # Reconnaître une correction ne dispense aucune vente du calcul.
+        op = self.api["paths"]["/api/v1/acps/{acp}/ventes/{vente}/transfert"]["post"]
+        exemples = op["responses"]["201"]["content"]["application/json"]["examples"]
+        ventes = [nom for nom, e in exemples.items() if "titulaires" not in e["value"]]
+        self.assertGreater(len(ventes), 4)
+        for nom in ventes:
+            with self.subTest(nom):
+                x = exemples[nom]["value"]
+                champs = {"roulement_appele_centimes": x["roulement_appele_centimes"] + 1}
+                self.refuse(x, champs, "vente : roulement appelé")
+
+    def test_exemples_mes_donnees_apres_une_correction(self):
+        # C8, C19 : la personne remplacée garde ce qu'elle a payé, et rien d'autre.
+        x = self.donnees()["apres_correction"][0]
+        self.refuse(x, {"avoir_centimes": 50400}, "mes données : avoir")
+        self.refuse(x, {"paiements": []}, "mes données : avoir")
+        moins = [{**x["paiements"][0], "centimes": 50400}]
+        faux = {"avoir_centimes": 50400, "paiements": moins}
+        self.refuse(x, faux, "mes données : avoir d'après la correction")
+
+    def correction(self, nom="correction"):
+        return self.transfert(nom)
+
+    def donnees(self):
+        return self.exemple("GET /moi/donnees", "200", "personne_remplacee")
+
     def test_exemples_signalement_plus_montre(self):
         del self.transfert("procuration_a_verifier")["procurations_a_verifier"]
         self.vu(self.exemples(), "vente : aucun signalement montré")
@@ -1287,6 +1335,56 @@ class Conception(unittest.TestCase):
             vus = v.verifier_montants(**{"prd": self.prd, "modele": self.modele, ou: suite}, stories="")
             self.vu(vus, "base de la vente fausse (C8)")
 
+    def test_montants_cas_d_une_correction(self):
+        """Les cas b, g, h, i et j de FR-043 : chaque montant et chaque nom compte."""
+        self.assertEqual(list(v.cas_de_correction_faux(self.prd)), [])
+        lignes = [x for x in self.prd.splitlines() if re.match(r" *\| [bghij]\. ", x)]
+        self.assertEqual(len(lignes), 5)
+        essais = 0
+        for ligne in lignes:
+            defauts = [
+                ligne[: m.start()] + "777,77" + ligne[m.end() :] for m in v.MONTANT.finditer(ligne)
+            ]
+            debut, resultat = ligne.rsplit(" | ", 1)
+            autre = {"Nadia": "Ida", "Ida": "Nadia"}
+            defauts.append(f"{debut} | " + re.sub("Nadia|Ida", lambda m: autre[m[0]], resultat))
+            for faux in defauts:
+                vus = list(v.cas_de_correction_faux(self.prd.replace(ligne, faux)))
+                self.vu(vus, f"cas {ligne.split('| ')[1][0]}")
+                essais += 1
+        self.assertGreater(essais, 20)
+
+    def test_montants_cas_d_une_correction_changes(self):
+        # La situation change, le résultat écrit ne suit plus.
+        for avant, apres in (
+            (r"(\| g\. .*?)15 juin 2027", r"\g<1>15 juillet 2027"),
+            (r"(\| h\. .*?)15 juin 2028", r"\g<1>15 juin 2027"),
+            (r"(\| i\. .*?)15 juin 2027", r"\g<1>15 juillet 2027"),
+            (r"(\| i\. .*?)avant la clôture", r"\g<1>après la clôture"),
+            (r"(\| j\. .*?)après la clôture", r"\g<1>avant la clôture"),
+            (r"\| f\. [^\n]*\n", ""),
+            (r"\| Situation \| Montants attendus \|", "| Cas | Montants attendus |"),
+        ):
+            with self.subTest(avant):
+                self.vu(self.montants(avant, apres), "correction")
+
+    def test_lectures_a_relire(self):
+        self.assertEqual(v.verifier_lectures(self.matrice_, self.archi), [])
+        for lecture in v.LECTURES_A_RELIRE:
+            ligne = next(x for x in self.matrice_.splitlines() if x.startswith(f"| {lecture} |"))
+            for faux in (ligne.replace(", **à relire**", ""), ""):
+                texte = self.matrice_.replace(ligne, faux)
+                self.vu(v.verifier_lectures(texte, self.archi), f"« {lecture} »")
+        ligne = next(x for x in self.matrice_.splitlines() if x.startswith("| Son propre vote |"))
+        sans = self.matrice_.replace(ligne + "\n", "")
+        self.vu(v.verifier_lectures(sans, self.archi), "expliquées")
+        n = v.NOMBRES[len(v.LECTURES_A_RELIRE)]
+        for matrice, archi in (
+            (self.matrice_.replace(f"{n.capitalize()} lectures", "Douze lectures"), self.archi),
+            (self.matrice_, self.archi.replace(f"{n} lectures", "douze lectures")),
+        ):
+            self.vu(v.verifier_lectures(matrice, archi), "douze lectures écrites")
+
     def test_montants_ecart_d_une_story(self):
         # C19 : ce qui est rendu est ce qui a été appelé, moins ce qui a été validé.
         faux = self.montants(
@@ -1508,7 +1606,7 @@ class Conception(unittest.TestCase):
                 self.vu(self.exemples(), f"annonce courriel_modifie : {attendu}")
 
     def test_nature_d_annonce_retiree(self):
-        for nature in ("adresse_modifiee", "courriel_modifie", "acces_ferme", "second_facteur_retire"):
+        for nature in v.ANNONCES:
             self.setUp()
             natures = self.api["components"]["schemas"]["Annonce"]["properties"]["nature"]
             natures["enum"].remove(nature)

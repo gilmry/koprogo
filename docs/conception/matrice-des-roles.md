@@ -2,7 +2,7 @@
 
 - **Statut** : validée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
   trois droits validés par le PO et les choix faits par délégation, puis le 2026-12-25. Chaque changement est tracé
-  [en fin de page](#mise-à-jour-du-2026-12-24). Treize lectures décidées par délégation du PO sont
+  [en fin de page](#mise-à-jour-du-2026-12-24). Seize lectures décidées par délégation du PO sont
   [à relire par le PO](#lectures-à-relire-par-le-po).
 - **Source** : [modèle de domaine](../domaine/modele-de-domaine.md) (règles T, M, G, S),
   [PRD](prd.md), et la table courte de l'[architecture](architecture.md#qui-peut-quoi), qu'elle
@@ -96,15 +96,18 @@ plus (S1). Le syndic et elle, et personne d'autre, y lisent :
 - `procuration_a_verifier` : la procuration déclarée ne correspond pas à celles inscrites. Elle ne voit ni l'assemblée, ni
   la procuration. Elle demande au syndic, et peut confirmer (C13).
 
-Inscrire les titulaires d'un lot : sans vente, elle n'inscrit que les premiers titulaires d'un lot. Dès que le lot en a,
-tout changement passe par un constat du syndic (C8). Après une vente, elle confirme le dernier constat, celui qu'elle a lu.
-Remplacé entre temps, ou daté d'avant une reprise corrigée depuis, rien n'est confirmé (C8).
+Inscrire les titulaires d'un lot : sans constat, elle n'inscrit que les premiers titulaires d'un lot. Dès que le lot en a,
+tout changement passe par un constat du syndic : vente, autre transfert, ou correction des premiers titulaires (C8). Elle
+confirme le dernier constat, celui qu'elle a lu. Remplacé entre temps, daté d'avant une reprise corrigée depuis, ou envoyé sans
+reprise inscrite, rien n'est confirmé. Une correction, elle, se confirme avant la reprise. Elle en lit la pièce et les bons
+titulaires, jusqu'à sa confirmation, jamais le motif (C8).
 
 Inscrire les règles propres : le syndic y inscrit aussi les deux comptes de l'ACP. Un nouveau compte sert sept
 jours après son inscription, le premier tout de suite. Tous sont prévenus aussitôt (C1).
 
-Inscrire la situation de départ : le syndic, même échu (M2). Elle ne s'inscrit ni ne se corrige plus dès qu'un exercice est
-clos ou qu'une vente est confirmée (C8).
+Inscrire la situation de départ : le syndic, même échu (M2). Sans elle, aucun transfert ne se confirme et aucun exercice ne se
+clôt : elle s'inscrit, même à zéro. Elle ne se corrige plus dès qu'un exercice est clos ou qu'un transfert est confirmé. Une
+correction des premiers titulaires ne la fige pas (C8).
 
 ### Assemblée
 
@@ -188,15 +191,19 @@ clos ou qu'une vente est confirmée (C8).
   n'est créée (C19).
 - **Appeler les fonds** : vaut aussi pour renvoyer un appel non soldé sur le nouveau compte de l'ACP (C3).
 - **Clore un exercice** : les exercices se closent dans l'ordre. La clôture attend toute vente à confirmer dont l'acte ou la
-  jouissance tombe au plus tard ce jour-là (C20).
+  jouissance tombe au plus tard ce jour-là, et toute correction des premiers titulaires à confirmer. Elle demande une reprise
+  inscrite (C8, C20).
 - **Encoder un paiement reçu** : la part d'un copropriétaire, avec son lot ; ou l'argent reçu pour autre chose, d'un
-  copropriétaire ou d'un tiers, sans lot, avec le payeur et la nature (C16). Un virement entre les deux comptes de
+  copropriétaire ou d'un tiers, sans lot, avec le payeur et la nature (C16). C'est aussi le cas d'un fournisseur qui rend l'argent
+  d'une charge d'avant la reprise. Un virement entre les deux comptes de
   l'ACP demande le pouvoir de payer.
 - **Rembourser un avoir** : même point d'API, mais il demande le pouvoir de payer et une pièce. Impossible sans
   syndic (M7), et refusé au syndic échu, car ce n'est pas urgent (M3).
 - **Comprendre sa part** : l'ancien copropriétaire garde cette seule lecture, avec son titre clos. Son décompte
   s'arrête au jour de l'acte. Il y voit ensuite ses propres paiements et remboursements, rien du nouveau titulaire,
   et les pièces citées ne s'ouvrent plus (C8).
+- **Personne remplacée par une correction des premiers titulaires** : elle n'a pas cette lecture. Sans autre titre, elle n'a plus
+  accès à l'ACP. « Toutes mes données » lui rend ses paiements et son avoir, et rien d'autre (C8).
 - **Budget et contrat** : une décision prise avant l'inscription de l'ACP est admise avec son PV, et annoncée
   à tous. Elle ne donne aucun pouvoir (A8).
 
@@ -236,6 +243,10 @@ clos ou qu'une vente est confirmée (C8).
 - **Constater le transfert** : le syndic. Avant la confirmation, un nouveau constat remplace le précédent. Après, il est
   refusé (C8). La réponse lui dit, assemblée par assemblée, quelle procuration est à vérifier (C13). Il peut aussi dire son
   constat « sans suite », avec un motif que lui seul relit. Un syndic échu ne constate pas (M3).
+- **Corriger les premiers titulaires** : la même route, le syndic seul, avec la pièce et un motif que lui seul relit. L'administratrice
+  confirme. Refusé dès qu'un exercice est clos ou qu'un transfert de ce lot est confirmé (C8).
+- **Pièce retirée** : aucun rôle ne retire une pièce. Chacun la voit dans la liste s'il pouvait la lire, avec son empreinte et ses
+  dates. Personne ne l'ouvre plus (A1, S5).
 - **Passation** : le syndic sortant remet. Sans successeur, le président de la dernière assemblée
   reçoit et lit (M6).
 
@@ -281,10 +292,11 @@ seule chose. Une fois le compte ouvert, la personne seule change son courriel et
 [sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir).
 
 **Hors de cette matrice** : créer la première administratrice et relancer cette création tant que son compte n'est pas
-ouvert, ajouter une autre administratrice, retirer un second facteur perdu, fermer un accès, rejouer le journal après une
-restauration. La fermeture de son accès met fin à la qualité d'administratrice. Aucun rôle ne le peut dans KoproGo.
+ouvert, ajouter une autre administratrice, retirer un second facteur perdu, fermer un accès, retirer le contenu d'une pièce
+déposée à tort, corriger l'orthographe d'un nom, rejouer le journal après une restauration. La fermeture de son accès met fin
+à la qualité d'administratrice. Aucun rôle ne le peut dans KoproGo.
 Seule la personne qui exploite le serveur le fait, par une commande (FR-050,
-[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#sixième-amendement-du-2026-12-25)).
+[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#neuvième-amendement-du-2026-12-25)).
 
 ## Quand la situation change
 
@@ -296,6 +308,7 @@ Seule la personne qui exploite le serveur le fait, par une commande (FR-050,
 | **ACP sans syndic** | lire, et nommer un syndic : c'est le seul point à l'ordre du jour. Aucun paiement (M7) |
 | **Syndic provisoire**, **administrateur provisoire** | les seules missions de la décision ou du jugement (M4, M15) |
 | **Copropriétaire qui a vendu son dernier lot** | lire son seul décompte, arrêté au jour de l'acte, et ses mouvements d'après (C8). Rien d'autre dans l'ACP |
+| **Personne remplacée par une correction des premiers titulaires**, sans autre titre | lire ses paiements et son avoir, dans « toutes mes données » (C8). Rien dans l'ACP |
 | **Nouveau compte de l'ACP**, moins de sept jours | l'ancien sert encore aux appels et aux virements (C1) |
 | **Mandat du syndic terminé** | ses délégués perdent leur accès le même jour. Le comptable externe garde le sien (T4) |
 
@@ -353,7 +366,11 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent et la comma
 | L'administratrice confirme un constat désigné, et ne lit plus la pièce d'un constat remplacé | délégation du PO, C8, S1 |
 | Le syndic dit un constat sans suite, et relit seul le motif | délégation du PO, C8 |
 | L'administratrice n'inscrit seule que les premiers titulaires d'un lot | délégation du PO, C8 |
-| La clôture attend les ventes à confirmer ; la reprise se fige à la première clôture ou vente confirmée | délégation du PO, C8, C20 |
+| La clôture attend les ventes et les corrections à confirmer, et demande une reprise ; la reprise ne se corrige plus après une clôture ou un transfert confirmé | délégation du PO, C8, C20 |
+| Le syndic constate une correction des premiers titulaires, et relit seul le motif ; l'administratrice la confirme | délégation du PO, C8 |
+| L'administratrice lit d'une correction la pièce et les titulaires, pas le motif | délégation du PO, C8, **à relire** |
+| La personne remplacée lit ses paiements et son avoir dans « toutes mes données » | délégation du PO, C8, **à relire** |
+| L'argent d'un fournisseur, pour une charge d'avant la reprise, s'encode sans lot | délégation du PO, C16 |
 | L'administratrice ajoute, remplace ou retire un courriel tant que le compte n'est pas ouvert | délégation du PO, A5 |
 | L'administratrice voit si un courriel est à confirmer, sans le lire | délégation du PO, A5, **à relire** |
 | L'administratrice lit l'annonce à poster née de son geste, si nul autre ne peut la voir | délégation du PO, S4, **à relire** |
@@ -361,12 +378,14 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent et la comma
 | Le syndic et le conseil voient qu'une adresse a changé, sans la lire | délégation du PO, S4, **à relire** |
 | Inscrire un titre ou une détention demande un code récent, comme les confirmer | délégation du PO, A5 |
 | La commande du serveur ferme un accès, et relance la création de la première administratrice | délégation du PO, S5 |
+| La commande du serveur retire le contenu d'une pièce, et corrige l'orthographe d'un nom | délégation du PO, A1, A5, S5 |
+| Les copropriétaires lisent qu'une pièce a été retirée, sans motif | délégation du PO, S5, **à relire** |
 | La commande du serveur ajoute une autre administratrice ; fermer son accès met fin à cette qualité | délégation du PO, S3, S5 |
 | Déclaration à la BCE, assurance et agréation sur une seule route, renommée | conséquence de M12, M19, M20 |
 
 ### Lectures à relire par le PO
 
-Il y en a treize. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
+Il y en a seize. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
 
 | Lecture | Pourquoi | Si le PO dit non |
 |---|---|---|
@@ -383,3 +402,6 @@ Il y en a treize. Elles sont décidées par délégation du PO. Le PO ne les a p
 | Courriel à confirmer, oui ou non, pour l'administratrice | elle sait s'il se remplace encore, et qui n'a pas utilisé son lien. Le courriel n'est pas montré | elle l'apprend par un refus ; le contrat change |
 | Annonce à poster née de son geste, pour l'administratrice : pour un courriel, si nul autre ne peut la voir ; pour une adresse, toujours | sans elle, la personne ne serait pas prévenue. Elle en connaît déjà le contenu | l'exploitant prévient la personne hors du produit ; S4, FR-046 et le contrat changent |
 | Adresse corrigée, sans la lire, pour le syndic et le conseil | ils savent où en est la fiche de la personne. Aucune adresse n'est montrée | l'administratrice seule le sait ; S4, FR-046 et le contrat changent |
+| Pièce et bons titulaires d'une correction, pour l'administratrice | elle confirme sur pièce, comme une vente. Le motif reste au syndic | elle confirme sans rien lire, ou une autre personne confirme ; C8, FR-013 et le contrat changent |
+| Ses paiements et son avoir, pour la personne remplacée, dans « toutes mes données » | son argent est encore dans l'ACP, et elle n'y a plus de titre | le syndic les lui dit hors de KoproGo ; C8, FR-043 et le contrat changent |
+| Pièce retirée et jour du retrait, pour les copropriétaires | un acte cite cette pièce : chacun sait pourquoi elle ne s'ouvre plus. Une pièce privée n'est nommée qu'à qui pouvait la lire. Le motif n'est pas montré | le syndic et le conseil seuls le savent ; S5, FR-046 et le contrat changent |

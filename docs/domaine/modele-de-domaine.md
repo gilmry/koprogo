@@ -535,8 +535,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       entre les personnes. (Décidé par délégation du PO, à confirmer par un comptable)
     - **Pendant l'attente.** Une correction à confirmer retient la clôture (C20) et tout transfert du même
       lot. (Décidé par délégation du PO)
-    - **Ce que lit la personne remplacée.** Sans autre titre, elle ne lit plus que ses paiements et son
-      avoir. (Décidé par délégation du PO)
+    - **Ce que lit la personne remplacée.** Sans autre titre, elle n'a plus accès à l'ACP. Elle lit ses
+      paiements et son avoir dans « toutes mes données », et rien d'autre. (Décidé par délégation du PO)
+    - **Ce que lit l'administrateur.** La pièce et les bons titulaires, jusqu'à sa confirmation. Pas le
+      motif : seul le syndic le relit. (Décidé par délégation du PO)
   - **Depuis quand.** Les premiers titulaires portent tout depuis la reprise, et les charges datées
     d'avant elle, quelle que soit la date d'effet saisie. Pour un lot créé ensuite, c'est depuis l'effet
     de l'acte qui le crée (B2). Aucun appel ne part tant qu'un lot n'a pas de titulaire. (Décidé par
@@ -683,7 +685,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   à confirmer par un comptable) Le payeur est donc toujours nommé : une personne extérieure à
   l'ACP par son nom, un copropriétaire par son identifiant (A5). Un paiement inscrit au mauvais nom ou
   au mauvais lot se contre-passe, puis s'inscrit de nouveau au bon : les deux lignes restent visibles
-  (A2). (Décidé par délégation du PO)
+  (A2). (Décidé par délégation du PO) Un fournisseur qui rend l'argent d'une charge d'avant la reprise
+  paie sans lot lui aussi : aucune charge n'est à citer. Ce remboursement va au plus ancien exercice
+  ouvert. (Décidé par délégation du PO)
 - **C17.** Une ACP change de régime comptable au début d'un exercice, jamais au milieu.
   (Proposé)
 - **C18.** Tout copropriétaire peut lire les contrats de l'ACP. (PO ; Loi, 3.89 § 5, 9°)

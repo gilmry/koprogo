@@ -79,6 +79,11 @@ au centime** et **qui porte des frais extraordinaires** (C13).
 - **Ordinaire ou extraordinaire** se lit dans le fondement de la charge (C11, C13). Personne ne le choisit.
 - **Deux jours dans une vente** : le roulement et le solde changent au jour de l'acte, les charges ordinaires se partagent
   au jour de la jouissance.
+- **Une note de crédit suit la charge qu'elle cite** (C19). Elle en garde la date ou la période. Si cette charge est dans un
+  exercice clos, la note reprend les parts gardées à la clôture : rien n'est recalculé, même si une vente a été apprise depuis.
+  La somme des notes d'une charge ne dépasse jamais son montant. C'est vérifié sous le verrou de l'ACP.
+- **Un fournisseur rend l'argent d'une charge d'avant la reprise** : de l'argent reçu sans lot, dans le plus ancien exercice
+  ouvert (C16). Aucune charge n'est citée, aucun solde ne bouge.
 - **Un exercice clos ne change jamais** (C8, C20). Ses charges, son écart et ses appels restent à qui était inscrit à la
   clôture. Le partage commence au plus tardif de deux jours : la jouissance, et le premier jour du plus ancien exercice
   ouvert. Le roulement change de main une seule fois, dans cet exercice.
@@ -117,7 +122,7 @@ d'API par point d'API.
 | Déposer un rapport de contrôle | non | oui | oui | non | non | non |
 | Préparer une délégation | non | non | non | oui | non | non |
 
-À lire avec huit précisions :
+À lire avec neuf précisions :
 
 - **Un titre à la fois.** Paul, copropriétaire et membre du conseil, choisit. Son titre de conseil ne
   lui montre pas sa propre part.
@@ -132,6 +137,9 @@ d'API par point d'API.
   d'accès le tire de l'assemblée qu'elle tient, pas d'un titre.
 - **Copropriétaire qui a vendu** : son titre est clos. Il n'ouvre plus qu'une lecture, son décompte arrêté à l'acte
   (C8). Le service d'accès délivre un accès réduit à ce seul cas d'usage.
+- **Personne remplacée par une correction des premiers titulaires** : elle n'a plus de titre pour ce lot, donc aucun accès par
+  lui. Elle lit ses paiements et son avoir dans « toutes mes données » (C8). Un seul cas d'usage les rend, ACP par ACP, sur les
+  seuls mouvements à son nom. Ni appel, ni pièce, ni nom d'une autre personne.
 - **Pouvoirs d'une délégation** : encoder, valider, payer ou appeler donne la lecture des comptes (T5). Tout titre qui
   valide, paie ou appelle demande le second facteur.
 - **Requête restée trente jours sans suite** : un signataire convoque, sur les points de la requête et sur eux
@@ -144,7 +152,7 @@ d'API par point d'API.
 
 Le PO a décidé ce que lit un comptable externe (T9), qui signe une requête (G23), qui dépose un rapport de
 contrôle (M22). Est décidé **par délégation du PO** : que le conseil propose un point en son nom (G23), que chacun
-annule son propre brouillon (A2), et treize lectures que le PO doit
+annule son propre brouillon (A2), et seize lectures que le PO doit
 [relire](matrice-des-roles.md#lectures-à-relire-par-le-po). La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
 l'origine de chaque changement.
 
@@ -196,6 +204,14 @@ ou encore à confirmer.
 - **Un constat « sans suite »** est une ligne de plus dans cette table, avec son motif, sans date, acquéreur ni pièce. S'il
   est le dernier, rien n'est à confirmer. Dans la même transaction, les coordonnées en attente s'effacent et la pièce se
   ferme à l'administratrice. Le motif n'est lu que par le syndic.
+- **Un constat de correction** est une ligne de cette même table, avec sa nature, son motif et les bons titulaires, sans
+  compromis, ni jour d'acte, ni jouissance. Le syndic seul relit son motif, et les corrections qu'il a remplacées
+  (`corrections_remplacees`).
+- **Une détention corrigée** reste, close et citée par celle qui la corrige (`corrige`). Une lecture à une date passée montre la
+  bonne personne, et dit qu'une correction a été faite depuis (FR-044).
+- **Une saisie remplacée** (inscription de l'ACP, acte de base, budget antérieur, reprise) est une ligne de plus, qui cite
+  l'ancienne (`remplace`). L'ACP garde son identifiant : elle a une version de plus, et ses anciennes inscriptions se relisent
+  (`inscriptions_remplacees`).
 - **Les exercices clos à la confirmation** ne se stockent pas. Ils se déduisent de l'ordre des clôtures et de la
   confirmation, que le verrou de l'ACP rend certain. Vendeur et acheteur lisent la même liste.
 - **`assemblees_avant_acte`** : une ligne par constat et par assemblée tenue du compromis à l'acte, avec la réponse
@@ -207,6 +223,8 @@ ou encore à confirmer.
   l'acte. Celles d'un acquéreur vont avec un constat. L'administratrice seule les lit. Elles s'effacent à la confirmation,
   ou quand un constat, même « sans suite », remplace celui qui les porte, dans la même transaction. Sinon, le travail de
   fond les efface quatre-vingt-dix jours après ce constat (S1, SEC-020).
+- **Pièce retirée** : la ligne reste, avec son empreinte, ses dates et le jour du retrait (`retiree_le`). Son nom de fichier est
+  chiffré avec la clé de la pièce : il disparaît avec elle. Suite au [§ 9 bis](#retirer-le-contenu-dune-pièce).
 - **Quota de pièces** : le total de chaque ACP est une ligne. Le dépôt l'augmente dans sa transaction, à condition de
   rester sous le quota. La base tranche entre deux dépôts simultanés, pas une lecture faite avant d'écrire. Refusé, le
   fichier déjà envoyé au stockage est effacé (SEC-017).
@@ -247,9 +265,11 @@ ou encore à confirmer.
 
 ### Des gestes d'une même ACP, l'un après l'autre
 
-Constater une vente ou la dire sans suite, la confirmer, inscrire les titulaires d'un lot, clore un exercice, inscrire ou
-corriger la reprise, inscrire une assemblée ou changer son jour, valider ou annuler une charge, envoyer des appels, inscrire
-un paiement : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de l'ACP.
+Constater une vente ou une correction des premiers titulaires, la dire sans suite, la confirmer, inscrire les titulaires d'un
+lot, valider ou remplacer un acte de base, clore un exercice, inscrire ou corriger la reprise, remplacer un budget antérieur ou
+l'inscription de l'ACP, inscrire une assemblée ou changer son jour, valider ou annuler une charge, inscrire une note de crédit,
+envoyer des appels, inscrire un paiement : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de
+l'ACP.
 
 ```
  titre ──► code récent ──► forme ──► verrou de l'ACP ──► état relu ──► règles ──► écriture ──► preuve, annonce
@@ -273,22 +293,40 @@ un paiement : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même 
 | | la confirmation | la reprise ne se corrige plus (422) |
 | Reprise corrigée et clôture | la reprise | la clôture compte depuis elle |
 | | la clôture | la reprise ne se corrige plus (422) |
+| Première reprise et confirmation d'un transfert | la reprise | la confirmation passe, si l'acte est après elle |
+| | la confirmation | elle est refusée : la reprise manque (422). La reprise s'inscrit ensuite |
+| Clôture et constat de correction | la clôture | elle passe. La correction est refusée : un exercice est clos (422) |
+| | le constat | la clôture est refusée : la correction est à confirmer (422) |
+| Correction et transfert du même lot, à confirmer | la correction | elle passe. Le transfert est vérifié ensuite, sur les bons titulaires |
+| | le transfert | il est refusé : la correction attend (422) |
+| Correction confirmée et appel envoyé | la correction | l'appel part au nom de la bonne personne |
+| | l'appel | il passe à elle avec les autres |
+| Deux notes de crédit sur une charge | l'une | l'autre est refusée si leur somme dépasse la charge (422) |
+| Lot retiré de l'acte de base et premier montant à son nom | l'acte de base | le montant est refusé : le lot n'y est plus |
+| | le montant | le lot ne se retire plus (422) |
 | Deux inscriptions de titulaires sur un lot | l'une | l'autre est refusée : le lot a déjà un titulaire (422) |
 
 **Inscrire des titulaires sans vente** : pour un lot sans titulaire, et lui seul. L'administratrice n'inscrit que les
-premiers. Ensuite, tout changement passe par un constat du syndic (C8).
+premiers. Ensuite, tout changement passe par un constat du syndic : vente, autre transfert, ou correction des premiers
+titulaires (C8). Un lot né d'une division a déjà les siens : ceux du lot divisé (B2). Aucun appel ne part tant qu'un lot n'a pas
+de titulaire (C8).
 
 **Clore un exercice**, sous ce verrou, dans cet ordre :
 
 1. un exercice plus ancien est ouvert : refusé (C20) ;
-2. une charge de l'exercice est en brouillon : refusé (A1) ;
-3. le dernier constat d'une vente est à confirmer, et son acte **ou** sa jouissance tombe au plus tard le jour de la
+2. aucune reprise n'est inscrite : refusé (C8). Elle s'inscrit, même à zéro ;
+3. une charge de l'exercice est en brouillon : refusé (A1) ;
+4. une correction de premiers titulaires est à confirmer : refusé (C20) ;
+5. le dernier constat d'une vente est à confirmer, et son acte **ou** sa jouissance tombe au plus tard le jour de la
    clôture : refusé, et la vente est nommée (C20). Un constat « sans suite » ne retient rien ;
-4. l'écart de chaque titulaire, puis le roulement permanent ; preuve et annonce.
+6. l'écart de chaque titulaire, puis le roulement permanent ; les parts de chaque charge sont gardées ; preuve et annonce.
 
-**Inscrire une première reprise, ou la corriger** : refusé dès qu'un exercice est clos ou qu'une vente est confirmée (C8).
+**La première reprise** s'inscrit à tout moment, si sa date n'est pas après celle d'un appel, d'une charge ou d'un paiement déjà
+inscrit. Sans elle, aucun transfert ne se confirme et aucun exercice ne se clôt : rien ne peut donc la figer avant qu'elle
+existe. **La corriger** suit la même règle de date. C'est refusé, en plus, dès qu'un exercice est clos ou qu'un transfert est
+confirmé. Une correction des premiers titulaires n'est pas un transfert : elle ne la fige pas (C8).
 
-### Cinq chemins particuliers
+### Six chemins particuliers
 
 **Un geste sensible** (la liste est dans [sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir)) :
 
@@ -337,7 +375,9 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 ```
  verrou de l'ACP
    0. le constat envoyé est-il le dernier ? sinon 409 etat_change, et rien ne change
-      ses dates tiennent-elles encore ? sinon 422, le même refus qu'au constat
+      la reprise est-elle inscrite ? une correction de ce lot attend-elle ? sinon, ou si oui, 422
+      ses dates tiennent-elles encore ? l'acte est après la reprise, et pas avant la détention en cours
+      sinon 422, le même refus qu'au constat
       une assemblée tenue entre le compromis et l'acte manque-t-elle au constat ? 422, et son jour est dit
    1. nouvelle détention, fin de l'ancienne au jour de l'acte
    2. roulement permanent : part rendue au vendeur, appelée à l'acheteur, dans le plus ancien exercice ouvert
@@ -362,6 +402,25 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 - **Après la confirmation**, plus aucun constat sur cette vente. Un mauvais acheteur ou de mauvais droits se corrigent par
   un nouveau transfert. Il part des titulaires inscrits et prend effet au jour de l'acte rectificatif : ce qui a été voté ou
   appelé avant ne se refait pas (FR-043, C8).
+
+**Confirmer une correction des premiers titulaires** : la même route, le même verrou, une seule transaction (C8).
+
+```
+ verrou de l'ACP
+   0. le constat envoyé est-il le dernier ? sinon 409 etat_change
+      un exercice clos depuis l'inscription du lot, ou un transfert confirmé de ce lot ? 422
+   1. la bonne détention commence à la première inscription ; l'autre est close et citée
+   2. la personne à qui les appels s'adressent est-elle encore titulaire ? alors aucun montant ne bouge
+      sinon passent à celle qui la remplace : solde de départ, roulement permanent, appels, charges
+   3. ce que chacun a payé ou reçu reste à son nom : avoir, ou somme à rendre
+   4. titre clos s'il ne porte plus aucun lot ; coordonnées en attente effacées
+   5. preuve, puis annonce aux deux personnes seules
+```
+
+- **Rien n'est rendu ni appelé** au titre du roulement : la base du calcul ne change pas, seul son porteur change.
+- **Elle peut précéder la reprise.** Celle-ci s'inscrit alors au nom de la bonne personne.
+- **Lots nés d'une division** : corriger le lot divisé corrige aussi les leurs. Refusé si l'un d'eux a changé de mains (B2).
+- **Un constat de correction répond 201**, comme tout constat créé. Seul « sans suite » répond 200.
 
 **Limiter les demandes** (SEC-017) : l'ordre compte.
 
@@ -533,7 +592,7 @@ la dette de reprise, est refusé.
 ## 9 bis. La commande du serveur
 
 Ces gestes n'ont pas de route (FR-050,
-[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#sixième-amendement-du-2026-12-25)) :
+[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#neuvième-amendement-du-2026-12-25)) :
 
 | Geste | Motif | Refusé si |
 |---|---|---|
@@ -542,6 +601,8 @@ Ces gestes n'ont pas de route (FR-050,
 | Ajouter une autre administratrice | oui | aucune n'a jamais été créée ; le courriel est sur la fiche d'une autre personne |
 | Retirer un second facteur perdu | oui | la personne n'en a pas |
 | Fermer un accès, avec l'adresse vérifiée | oui | le compte de la personne n'est pas ouvert ; l'adresse manque |
+| Retirer le contenu d'une pièce déposée à tort | oui | la pièce est inconnue, ou déjà retirée |
+| Corriger l'orthographe d'un nom | oui | la personne est inconnue ; le nom est vide |
 | Rejouer le journal après une restauration | non | le journal est absent, illisible, ou un rang manque |
 
 - **Relancer** : la même fiche, jamais une seconde, et la commande remplace le courriel de la fiche visée. L'ancien lien
@@ -572,6 +633,36 @@ courriel, comme au § 4. La commande attend que la ligne du journal soit sortie,
 **L'avis sur papier** : qui le poste, et où, est dans la [matrice](matrice-des-roles.md#qui-poste-une-annonce). Les ACP voient
 seulement l'annonce, dans les mêmes cas que pour un second facteur retiré.
 
+### Retirer le contenu d'une pièce
+
+Après une demande vérifiée hors du produit (A1, S5). À confirmer par un juriste.
+
+1. **Dans la base**, en une transaction : le jour du retrait, le total de l'ACP baissé de la taille du fichier, la trace, la ligne
+   du journal, l'annonce. Dès cet instant, la pièce répond 404 à tous.
+2. **Puis** la clé de la pièce est détruite et rejoint la liste des clés détruites, et le fichier est effacé du stockage. Les trois
+   lieux ne partagent pas de transaction. Si une étape échoue, la commande le dit. Relancée, elle finit le travail, sans seconde
+   trace ni seconde annonce. Une fois tout fait, la relancer est refusé.
+3. **À l'exploitant**, elle dit si une autre pièce de l'ACP a la même empreinte : le même fichier a pu être déposé deux fois. Elle
+   donne l'identifiant, et ne retire rien de plus.
+
+| Où la pièce se retrouve | Ce qui arrive |
+|---|---|
+| Un acte validé qui la cite | il ne change pas. Il porte l'identifiant et l'empreinte de la pièce, jamais son nom de fichier ni son état. Son empreinte à lui reste donc juste |
+| La chaîne de preuve | elle se vérifie comme avant. La vérification lit l'empreinte gardée, elle n'ouvre jamais le fichier |
+| Le dossier de vente et le dossier de passation | ils citent des pièces, ils n'en gardent pas de copie. Le lien ouvert ensuite dit « pièce retirée » |
+| L'export | empreinte, dates, « pièce retirée », pas de fichier |
+| Ce qui manque à une passation | une pièce obligatoire retirée y est listée, tant qu'une autre n'est pas déposée (FR-042) |
+| Les sauvegardes | le fichier y reste chiffré. Il devient illisible quand la dernière sauvegarde de sa clé disparaît |
+| Une restauration | la liste des clés détruites est rejouée : la pièce ne s'ouvre pas. L'exploitant refait le geste avant la réouverture, pour la date, la trace et l'annonce |
+| Une copie déjà téléchargée ou remise | hors d'atteinte. On le dit à qui demande |
+
+### Corriger un nom
+
+Après la même vérification d'identité que pour un second facteur (A5, S5). En une transaction : le nom de la fiche, la trace, la
+ligne du journal, l'annonce dans chaque ACP où la personne a un titre, et l'avis à elle-même. Rien d'autre ne change dans la
+fiche : ni titre, ni lot, ni accès, ni courriel. Un document déjà produit et un acte validé gardent le nom d'alors ; le suivant
+porte le bon. Changer de personne n'est pas corriger un nom : c'est un constat, ou un autre titre.
+
 ### Règles communes
 
 - **Où** : dans l'image du produit, à côté de `migrate`. Elle utilise les mêmes cas d'usage, le même domaine et le même
@@ -585,9 +676,10 @@ seulement l'annonce, dans les mêmes cas que pour un second facteur retiré.
   une fermeture, il trouve un compte qui n'est plus ouvert : de même.
 - **Dans plusieurs ACP** : la transaction ouvre l'accès à une ACP, y écrit, puis passe à la suivante. Une fermeture y écrit
   trois choses, et rien d'autre : l'annonce, la fin de l'accord de convocation, le retrait des liens de vente. Elle n'y lit
-  que ces liens et la liste à relire. Les autres gestes n'y écrivent que l'annonce, et n'y lisent rien.
+  que ces liens et la liste à relire. Retirer une pièce n'ouvre que l'ACP de cette pièce, et n'y lit que son empreinte, sa taille et
+  celles qui lui sont égales. Les autres gestes n'y écrivent que l'annonce, et n'y lisent rien.
 - **Trace** : une ligne dans `gestes_du_serveur`, en ajout seul, que la base refuse de modifier ou de supprimer au compte
-  de l'application. Le geste, l'identifiant de la personne, le moment, le
+  de l'application. Le geste, l'identifiant de la personne ou de la pièce, le moment, le
   motif. Ni nom, ni courriel, ni secret, ni lien. La commande demande de ne nommer personne dans le motif.
 - **Journal** : le geste, l'identifiant et le moment. Jamais le motif, qui est un texte libre.
 - **À l'écran de la commande** : l'issue, l'identifiant et les listes dites ici. Le lien d'activation part par courriel
@@ -624,8 +716,8 @@ Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé h
 3. **Rejeu** : les effacements et les fermetures, dans l'ordre des rangs, en une transaction. Une ligne déjà dans la base est
    passée : rejouer deux fois donne le même état. Sessions, liens et jetons de la sauvegarde sont annulés.
 4. **Liste rendue à l'exploitant**, avec le geste, les identifiants et le moment :
-   - les gestes de la commande qui ne se rejouent pas, comme un second facteur retiré ou une administratrice ajoutée :
-     l'exploitant les refait **avant** la réouverture ;
+   - les gestes de la commande qui ne se rejouent pas : second facteur retiré, administratrice ajoutée, pièce retirée, nom
+     corrigé. L'exploitant les refait **avant** la réouverture. Le journal ne dit ni le nom, ni le motif : il les redonne ;
    - les fiches modifiées depuis la sauvegarde : il les transmet à l'administratrice, qui refait les gestes utiles, au
      besoin après la réouverture.
 5. **Marque retirée** : aussitôt, si la liste ne porte aucun geste de la commande. Sinon, l'exploitant les refait, puis le
@@ -659,7 +751,7 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-011** | Détourner un paiement en changeant l'IBAN d'un fournisseur (T) | nouvelle validation, montrée au conseil ; tout IBAN jamais payé est signalé | FR-032 |
 | **SEC-012** | Déposer un fichier piégé (T, E) | types admis lus dans le contenu, nom neutralisé, téléchargement seul | FR-040 |
 | **SEC-013** | Deviner, retrouver ou faire suivre un lien de notaire (S, I) | 256 bits de hasard, empreinte gardée, trente jours au plus, retrait, trace, jeton absent des journaux | FR-043 |
-| **SEC-014** | Abuser du rôle d'administratrice (E, I) | aucun titre pour soi, par aucun chemin ; un dépannage à la fois, motivé et annoncé ; première administratrice par la commande seule | FR-004, FR-007, FR-013, FR-050 |
+| **SEC-014** | Abuser du rôle d'administratrice (E, I) | aucun titre pour soi, par aucun chemin ; un dépannage à la fois, motivé et annoncé ; première administratrice par la commande seule ; les premiers titulaires se corrigent par un constat du syndic | FR-004, FR-007, FR-013, FR-050 |
 | **SEC-015** | Trouver un nom, un IBAN ou un jeton dans un journal ou une erreur (I) | identifiants seulement, contrôle automatique | FR-041, FR-045, FR-050 |
 | **SEC-016** | Faire agir une personne connectée à son insu (T) | cookie `SameSite=Strict`, origine vérifiée, un seul moyen de s'identifier | FR-003 |
 | **SEC-017** | Épuiser le serveur (D) | tailles, listes et nombres bornés, délais, débit et volume limités. Chiffres : [sécurité, § 5](securite.md#taille-débit-et-quota-sec-017) | contrat, FR-040, `mesure` |
@@ -711,7 +803,7 @@ Le code parle la langue du [modèle](../domaine/modele-de-domaine.md), en franç
 | Jugement, litige | `Jugement`, `Litige` | `decisions`, `litiges` |
 | Compte de l'ACP | `CompteAcp` | `comptes_acp` |
 | Roulement permanent, frais extraordinaires | `RoulementPermanent`, `FraisExtraordinaires` | calculés |
-| Constat de vente | `ConstatDeVente` | `constats_de_vente` |
+| Constat de vente, ou de correction des premiers titulaires | `ConstatDeVente`, `ConstatDeCorrection` | `constats_de_vente` |
 | Assemblée avant l'acte | `AssembleeAvantActe` | `assemblees_avant_acte` |
 | Coordonnées en attente | `CoordonneesEnAttente` | `coordonnees_en_attente` |
 | Charge, part | `Charge`, `Part` | `charges`, `parts` |
@@ -761,8 +853,8 @@ module, ni table, ni champ. Deux manques à traiter avec la première brique, pa
 | TVA comprise dans la charge | un comptable | l'incrément 3 |
 | Ordre des dettes éteintes, avoir, dette de reprise, vendeur après l'acte, appel renvoyé, dette née à la validation, roulement permanent, écart des frais extraordinaires | un comptable | l'incrément 3 |
 | Qui porte des frais extraordinaires après une vente ; correction par un nouveau transfert ; à qui s'adresse l'appel d'un lot à plusieurs titulaires | un juriste | l'incrément 3 |
-| Treize lectures décidées par délégation | PO | la validation des stories |
-| Effacer une seule pièce : qui, quand, à quelle demande | juriste, puis PO | la première donnée réelle |
+| Seize lectures décidées par délégation | PO | la validation des stories |
+| Effacer le contenu d'une pièce : une demande vérifiée suffit-elle, et peut-on garder l'empreinte, la date et la trace ? | un juriste | la première donnée réelle |
 | Questions de droit du modèle, § 13 | un juriste | la fin de l'incrément 2 |
 | Mémoire, latence, trente ACP pour un syndic | mesure | la fin de l'incrément 1 |
 | Plan de gestion des vulnérabilités | agent, puis PO | la première recette |

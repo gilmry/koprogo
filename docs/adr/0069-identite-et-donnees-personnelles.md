@@ -235,3 +235,30 @@ Décidé **par délégation du PO**. Il complète le point 7 du cinquième amend
    administratrice a ouvert le sien. Elle remplace le courriel de la fiche visée, avec un motif, et n'en crée pas d'autre.
 3. **Dans tous les autres cas**, elle est refusée dès qu'un compte d'administratrice est ouvert. Une fiche dont le compte est
    ouvert n'est jamais visée.
+
+## Neuvième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il ouvre, par la commande du serveur seule, ce que le second amendement laissait fermé : effacer
+une pièce. À confirmer par un juriste avant la première donnée réelle.
+
+1. **Retirer le contenu d'une pièce déposée à tort**, même citée par un acte validé (A1, S5). Demande vérifiée hors du produit,
+   motif, trace, journal hors de la machine, annonce à l'ACP sans le motif. Restent l'empreinte et les dates. Le nom du fichier,
+   qui peut nommer quelqu'un, est chiffré avec la clé de la pièce et disparaît avec elle.
+2. **Détruire la clé de la pièce** est ce qui l'efface. Elle rejoint la liste des clés détruites. Le fichier est effacé du
+   stockage ensuite.
+3. **La preuve tient** ([ADR 0067](0067-preuve-signee-par-kongruenz.md)) : un acte porte l'identifiant et l'empreinte de ses pièces,
+   jamais leur nom de fichier ni leur état. Retirer une pièce ne change donc rien de ce qui est signé.
+4. **Corriger l'orthographe d'un nom** (A5, S5) : même vérification d'identité que pour un second facteur, motif, trace, journal. Le
+   nom de la fiche change, et rien d'autre. Actes et PV gardent le nom d'alors.
+5. **Personne remplacée** par une correction des premiers titulaires : elle lit ses paiements et son avoir dans « toutes mes
+   données ». Aucun accès à l'ACP.
+
+| Que faire d'une pièce déposée à tort | Pour | Contre |
+|---|---|---|
+| Ne rien permettre | rien à construire | une donnée déposée par erreur reste pour toujours |
+| Une route, pour le syndic ou l'administratrice | rapide | un droit neuf, et une preuve gênante s'efface d'un compte volé |
+| Effacer la ligne entière | plus rien ne reste | l'acte cite une pièce qui n'a jamais existé |
+| **La commande du serveur, contenu seul (retenu)** | l'acte et la chaîne tiennent, le geste se voit | il faut passer par l'exploitant |
+
+**Limites** : une copie déjà téléchargée est hors d'atteinte. Dans les sauvegardes, la pièce devient illisible quand la dernière
+sauvegarde de sa clé disparaît, pas avant. Qui possède le fichier peut encore montrer, par l'empreinte, que c'était lui.

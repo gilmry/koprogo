@@ -583,34 +583,74 @@
                 "schema": {
                   "$ref": "#/components/schemas/MesDonnees"
                 },
-                "example": {
-                  "personne": "0193f0a1-7c00-7000-8000-000000000002",
-                  "nom": "Nadia Exemple",
-                  "coordonnees": {
-                    "adresse": "Rue des Tilleuls 1, 1000 Bruxelles",
-                    "courriel": "nadia@exemple.invalid",
-                    "telephone": "+32 2 000 00 00"
-                  },
-                  "titres": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000003",
-                      "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                "examples": {
+                  "nadia": {
+                    "summary": "Nadia, copropriétaire",
+                    "value": {
                       "personne": "0193f0a1-7c00-7000-8000-000000000002",
                       "nom": "Nadia Exemple",
-                      "nature": "coproprietaire",
-                      "etat": "en_cours",
-                      "debut": "2026-01-01",
-                      "preuves_manquantes": []
+                      "coordonnees": {
+                        "adresse": "Rue des Tilleuls 1, 1000 Bruxelles",
+                        "courriel": "nadia@exemple.invalid",
+                        "telephone": "+32 2 000 00 00"
+                      },
+                      "titres": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000003",
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "nom": "Nadia Exemple",
+                          "nature": "coproprietaire",
+                          "etat": "en_cours",
+                          "debut": "2026-01-01",
+                          "preuves_manquantes": []
+                        }
+                      ],
+                      "consultations": [
+                        {
+                          "par": "0193f0a1-7c00-7000-8000-000000000032",
+                          "nom": "Paul Exemple",
+                          "le": "2027-03-12T18:05:00+01:00",
+                          "objet": "liste_des_participants"
+                        }
+                      ]
                     }
-                  ],
-                  "consultations": [
-                    {
-                      "par": "0193f0a1-7c00-7000-8000-000000000032",
-                      "nom": "Paul Exemple",
-                      "le": "2027-03-12T18:05:00+01:00",
-                      "objet": "liste_des_participants"
+                  },
+                  "personne_remplacee": {
+                    "summary": "Autre cas : Ida, remplacée sur A2 par une correction des premiers titulaires",
+                    "description": "Elle n'a plus de titre dans l'ACP. Ses paiements et son avoir restent à son nom (C8).",
+                    "value": {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000046",
+                      "nom": "Ida Exemple",
+                      "coordonnees": {
+                        "adresse": "Rue Neuve 3, 1000 Bruxelles",
+                        "courriel": "ida@exemple.invalid"
+                      },
+                      "titres": [],
+                      "consultations": [],
+                      "apres_correction": [
+                        {
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "nom_acp": "Les Tilleuls",
+                          "lot": "A2",
+                          "avoir_centimes": 52900,
+                          "paiements": [
+                            {
+                              "identifiant": "0193f0a1-7c00-7000-8000-0000000000f5",
+                              "date": "2027-04-12",
+                              "fonds": "roulement",
+                              "moyen": "virement",
+                              "centimes": 52900,
+                              "libelle": "Paiement reçu, lot A2",
+                              "nature": "paiement_d_un_lot",
+                              "lot": "A2",
+                              "titulaire": "0193f0a1-7c00-7000-8000-000000000046"
+                            }
+                          ]
+                        }
+                      ]
                     }
-                  ]
+                  }
                 }
               }
             }
@@ -633,7 +673,8 @@
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
           }
-        }
+        },
+        "description": "La personne lit ses seules données, avec ou sans titre en cours. Si une correction des premiers titulaires l'a retirée d'un lot, « apres_correction » montre ce qu'elle a payé pour ce lot et son avoir (C8)."
       }
     },
     "/api/v1/moi/coordonnees": {
@@ -10325,7 +10366,7 @@
           "Comptes"
         ],
         "summary": "Constater un paiement reçu, un avoir remboursé, ou un virement entre les deux comptes",
-        "description": "Avec « lot » : le paiement de sa part par un copropriétaire. Avec « lot » et « sens » à « rembourse » : son avoir lui est rendu, et le mouvement est négatif. La personne remplacée par une correction des premiers titulaires est remboursée de même. Avant de rembourser, le syndic regarde de quel compte l'argent est venu : s'il venait de la bonne personne, il contre-passe le paiement et l'inscrit à son nom (C8, C19). Avec « payeur » et « nature » : l'argent reçu pour autre chose, qui ne change le solde d'aucun lot. Avec « virement_interne » : ni l'un, ni l'autre. Rembourser un avoir est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (C19). L'argent va à l'exercice du jour où il est reçu (C19). Un syndic échu n'encode rien ici : il n'a que l'urgent (M3).",
+        "description": "Avec « lot » : le paiement de sa part par un copropriétaire. Avec « lot » et « sens » à « rembourse » : son avoir lui est rendu, et le mouvement est négatif. La personne remplacée par une correction des premiers titulaires est remboursée de même. Avant de rembourser, le syndic regarde de quel compte l'argent est venu : s'il venait de la bonne personne, il contre-passe le paiement et l'inscrit à son nom (C8, C19). Avec « payeur » et « nature » : l'argent reçu pour autre chose, qui ne change le solde d'aucun lot. Un fournisseur qui rend l'argent d'une charge d'avant la reprise paie ainsi, avec la nature « autre » : aucune charge n'est à citer (C16). Avec « virement_interne » : ni l'un, ni l'autre. Rembourser un avoir est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (C19). L'argent va à l'exercice du jour où il est reçu (C19). Seule exception : ce remboursement d'un fournisseur va au plus ancien exercice ouvert (C16). Un syndic échu n'encode rien ici : il n'a que l'urgent (M3).",
         "x-exigences": [
           "FR-034"
         ],
@@ -10394,6 +10435,22 @@
                       "nature": "remboursement_d_un_avoir",
                       "lot": "A2",
                       "piece": "0193f0a1-7c00-7000-8000-0000000000ed"
+                    }
+                  },
+                  "fournisseur_avant_la_reprise": {
+                    "summary": "Autre cas : un fournisseur rend l'argent d'une charge d'avant la reprise",
+                    "description": "Ni « lot », ni « charge » : aucun solde ne bouge (C16).",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-0000000000f4",
+                      "date": "2027-04-28",
+                      "fonds": "roulement",
+                      "moyen": "virement",
+                      "centimes": 12000,
+                      "libelle": "Remboursement, facture de 2026",
+                      "nature": "autre",
+                      "payeur": {
+                        "nom": "Chauffage Exemple"
+                      }
                     }
                   }
                 }
@@ -10584,6 +10641,20 @@
                     "iban": "BE68539007547034",
                     "piece": "0193f0a1-7c00-7000-8000-0000000000ed"
                   }
+                },
+                "fournisseur_avant_la_reprise": {
+                  "summary": "Autre cas : un fournisseur rend l'argent d'une charge d'avant la reprise",
+                  "value": {
+                    "centimes": 12000,
+                    "recu_le": "2027-04-28",
+                    "moyen": "virement",
+                    "fonds": "roulement",
+                    "reference": "Remboursement, facture de 2026",
+                    "payeur": {
+                      "nom": "Chauffage Exemple"
+                    },
+                    "nature": "autre"
+                  }
                 }
               }
             }
@@ -10748,7 +10819,7 @@
           "Comptes"
         ],
         "summary": "Comprendre ce que je dois",
-        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte pour les charges, avec ses propres paiements et remboursements reçus ensuite. Les pièces citées ne s'ouvrent plus (C8). L'acheteur y voit le roulement appelé à l'entrée. Après une vente, vendeur et acheteur lisent chacun les dates et les procurations retenues pour leur calcul, jamais ce que l'autre doit ou a payé (C8, C13). Si la vente est confirmée après une clôture, les deux lisent aussi les exercices déjà clos et le jour où le partage commence (C8). La personne remplacée par une correction des premiers titulaires, sans autre titre, n'y lit que ses paiements et son avoir : ni appel, ni charge, ni solde de départ (C8).",
+        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte pour les charges, avec ses propres paiements et remboursements reçus ensuite. Les pièces citées ne s'ouvrent plus (C8). L'acheteur y voit le roulement appelé à l'entrée. Après une vente, vendeur et acheteur lisent chacun les dates et les procurations retenues pour leur calcul, jamais ce que l'autre doit ou a payé (C8, C13). Si la vente est confirmée après une clôture, les deux lisent aussi les exercices déjà clos et le jour où le partage commence (C8). La personne remplacée par une correction des premiers titulaires, sans autre titre dans l'ACP, n'y a plus accès : ses paiements et son avoir sont dans « /moi/donnees » (C8).",
         "x-exigences": [
           "FR-016",
           "FR-031",
@@ -15267,11 +15338,18 @@
         ],
         "responses": {
           "201": {
-            "description": "Réussi",
+            "description": "Constat inscrit : l'acte de vente, ou une correction des premiers titulaires.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Transfert"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Transfert"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Correction"
+                    }
+                  ]
                 },
                 "examples": {
                   "sans_assemblee": {
@@ -15363,34 +15441,6 @@
                         }
                       ]
                     }
-                  }
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Constat sans suite, ou constat de correction, inscrit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/SansSuite"
-                    },
-                    {
-                      "$ref": "#/components/schemas/Correction"
-                    }
-                  ]
-                },
-                "examples": {
-                  "sans_suite": {
-                    "summary": "Le dernier constat de la vente, dit sans suite",
-                    "value": {
-                      "constat": "0193f0a1-7c00-7000-8000-0000000000e4",
-                      "constate_le": "2027-06-18T09:00:00+02:00",
-                      "motif": "L'acte n'a pas été signé.",
-                      "remplace": "0193f0a1-7c00-7000-8000-0000000000e2"
-                    }
                   },
                   "correction": {
                     "summary": "Les premiers titulaires de A2, corrigés après la reprise et un appel",
@@ -15438,6 +15488,27 @@
                       "solde_de_depart_centimes": 0,
                       "appels_passes_centimes": 0,
                       "calcul": "Aucun compte n'est encore inscrit : aucun montant ne passe."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Constat sans suite inscrit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SansSuite"
+                },
+                "examples": {
+                  "sans_suite": {
+                    "summary": "Le dernier constat de la vente, dit sans suite",
+                    "value": {
+                      "constat": "0193f0a1-7c00-7000-8000-0000000000e4",
+                      "constate_le": "2027-06-18T09:00:00+02:00",
+                      "motif": "L'acte n'a pas été signé.",
+                      "remplace": "0193f0a1-7c00-7000-8000-0000000000e2"
                     }
                   }
                 }
@@ -16549,6 +16620,13 @@
             "items": {
               "$ref": "#/components/schemas/Consultation"
             }
+          },
+          "apres_correction": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvoirApresCorrection"
+            },
+            "description": "Une ligne par lot dont une correction des premiers titulaires a retiré la personne : ses paiements et son avoir. Absent sinon (C8)."
           }
         }
       },
@@ -24915,6 +24993,46 @@
           "motif": {
             "type": "string",
             "example": "Le nom usuel était mal écrit."
+          }
+        }
+      },
+      "AvoirApresCorrection": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Ce qui reste au nom d'une personne remplacée par une correction des premiers titulaires. Elle n'a plus de titre pour ce lot : ni appel, ni charge, ni solde de départ, ni pièce, ni nom de la bonne personne (C8).",
+        "required": [
+          "acp",
+          "nom_acp",
+          "lot",
+          "avoir_centimes",
+          "paiements"
+        ],
+        "properties": {
+          "acp": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000001"
+          },
+          "nom_acp": {
+            "type": "string",
+            "example": "Les Tilleuls"
+          },
+          "lot": {
+            "type": "string",
+            "example": "A2"
+          },
+          "avoir_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 52900,
+            "description": "La somme des paiements, moins ce qui a été remboursé, en centimes. Négatif : la personne doit rendre ce montant (C19)."
+          },
+          "paiements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mouvement"
+            },
+            "description": "Ce que la personne a payé pour ce lot et, en négatif, ce qui lui a été remboursé. Jamais ceux de la bonne personne. Ni « appel », ni « affectations » : les dettes sont parties."
           }
         }
       }

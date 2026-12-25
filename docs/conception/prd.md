@@ -583,6 +583,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     soit la date d'effet saisie. Pour un lot créé ensuite, c'est depuis l'effet de l'acte qui le crée
     (FR-012). (Décidé par délégation du PO)
   - Un premier titulaire faux, ou de mauvais droits, se corrigent par un constat de correction (FR-043).
+    Sofia en lit la pièce et les bons titulaires, jusqu'à sa confirmation. Elle ne lit pas le motif.
+    (Décidé par délégation du PO)
   - Le courriel d'Ida, inscrit à la confirmation, est à confirmer (FR-002). D'ici l'usage de son lien, ce
     qui s'adresse à elle part sur papier.
   - Si ce courriel est déjà sur une autre fiche, la vente se confirme quand même. Si c'est la même
@@ -606,7 +608,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     inscrite sans courriel ; une détention inscrite avec un code de quatorze minutes, acceptée ; Nadia
     inscrite avec effet au 1er mars, reprise au 1er janvier : elle porte les charges de janvier et février.
   - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce ; Sofia ne lit aucune
-    autre pièce de la vente ; Sofia ne s'inscrit titulaire d'aucun lot ; avant la confirmation, Sofia lit
+    autre pièce de la vente ; d'une correction, elle lit la pièce et les titulaires, jamais le motif ;
+    Sofia ne s'inscrit titulaire d'aucun lot ; avant la confirmation, Sofia lit
     l'adresse et le courriel d'Ida, Bruno et Paul ne lisent que son nom et son droit ; après la
     confirmation, Sofia ne les lit plus par la vente ; avec un code de plus de quinze minutes, Sofia
     n'inscrit ni ne confirme une détention.
@@ -696,6 +699,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     reprise à zéro. (Décidé par délégation du PO)
   - Sa date n'est jamais après celle d'un appel, d'une charge ou d'un paiement déjà inscrit. (Décidé par
     délégation du PO)
+  - Un fournisseur rend l'argent d'une charge d'avant la reprise : Bruno l'encode comme de l'argent reçu
+    sans lot, au nom du fournisseur (FR-034). Il va au plus ancien exercice ouvert. Aucun solde ne bouge.
+    (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : reprise des Tilleuls au 1er janvier ; puis un solde corrigé ; puis une reprise
     avec deux créanciers ; ACP neuve, reprise à zéro.
@@ -713,7 +719,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     validée et le budget suivant montre un repère ; reprise corrigée alors qu'un constat de vente attend
     sa confirmation, acceptée ; première reprise inscrite alors qu'un constat de vente attend sa
     confirmation, acceptée ; reprise corrigée après une correction confirmée des premiers titulaires,
-    acceptée ; reprise datée du jour même du premier paiement inscrit, acceptée.
+    acceptée ; reprise datée du jour même du premier paiement inscrit, acceptée ; 120,00 € rendus par un
+    fournisseur pour une facture de 2026, encodés sans lot, dans le plus ancien exercice ouvert.
   - `@security` : une reprise validée ne se refait pas, elle se corrige par un acte qui la
     remplace ; Nadia n'y lit pas l'IBAN d'un créancier.
 
@@ -1561,8 +1568,8 @@ lots.
       délégation du PO, à confirmer par un comptable)
     - Tant qu'il attend sa confirmation, aucun exercice ne se clôt et aucun transfert du même lot ne se
       confirme. (Décidé par délégation du PO)
-    - Sans autre titre, la personne remplacée ne lit plus que ses paiements et son avoir. (Décidé par
-      délégation du PO)
+    - Sans autre titre, la personne remplacée n'a plus accès à l'ACP. Elle lit ses paiements et son avoir
+      dans « toutes mes données » (FR-045), et rien d'autre. (Décidé par délégation du PO)
   - Cas de test de la correction, des dates et des notes de crédit. L'appel est de 504,00 € par trimestre,
     chacun le paie, et les charges de l'année sont de 11 000,00 €. (Décidé par délégation du PO, à confirmer
     par un comptable)
@@ -1723,8 +1730,8 @@ lots.
     Ida lisent le même jour de partage, sans aucun montant de l'autre ; le refus dit à Sofia le jour de
     l'assemblée, sans son contenu ni aucune procuration ; Sofia ne corrige aucun titulaire sans constat, ne
     confirme pas une correction pour un lot à elle, ni avec un code de plus de quinze minutes ; après une
-    correction, la personne remplacée ne lit que ses paiements et son avoir, et la bonne personne ne lit pas
-    ces paiements.
+    correction, la personne remplacée n'ouvre plus l'ACP, ne lit que ses paiements et son avoir dans « toutes
+    mes données », et la bonne personne ne lit pas ces paiements.
 
 #### FR-044 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,
