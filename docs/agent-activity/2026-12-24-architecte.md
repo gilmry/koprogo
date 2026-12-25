@@ -241,3 +241,15 @@
 - Architecture : treize lectures à relire. Inscrire une assemblée prend aussi le verrou de l'ACP, puisque la confirmation la lit.
 - ADR 0070 : le quatrième amendement dit le verrou de l'ACP. PRD (FR-043) : six cas de test, aux deux endroits.
 - Six tests neufs, rouges avant le code. Aucun test existant changé. Le verrou est écrit, pas éprouvé.
+
+## Dixième passe : premiers titulaires corrigés, pièce retirée, nom corrigé
+
+- **Autorisé par** : délégation du PO. Base : `8a708925`, le 2026-12-25. Le gate y était rouge : deux exemples d'une règle retirée.
+- Gate : les exemples de la règle en vigueur sont exigés ; cas b, g, h, i et j de FR-043 refaits ; liste fermée des seize lectures à
+  relire par le PO, avec leur nombre ; dix annonces. Six tests neufs, rouges avant le contrat et l'architecture.
+- Par exception : C8, C16, FR-013, FR-016, FR-043 et le contrat. Un constat de correction répond 201. Toujours 80 points d'API.
+- Architecture, matrice et sécurité : correction des premiers titulaires, reprise exigée, note reliée à sa charge, saisies
+  remplacées, pièce retirée de bout en bout, nom corrigé, restauration.
+- ADR 0065 (septième amendement), 0068 (septième), 0069 (neuvième), 0070 (sixième), 0071 (cinquième).
+- Parcours 9 : le syndic constate une correction, l'administratrice la lit et la confirme.
+- Écrit, pas éprouvé : verrou, transactions, destruction d'une clé et restauration. Un juriste et un comptable restent à consulter.
