@@ -6,18 +6,18 @@
 ## Fait
 
 - Lu : modèle, PRD, contrat, matrice, architecture, ADR 0064 à 0071, stories des epics 0 et 1.
-- Rédigé : [sécurité](../conception/securite.md). Actifs, acteurs, abus par parcours, flux permis, défaut à planter
+- Rédigé : [sécurité](../conception/securite.md). Actifs, acteurs, exigences par parcours, flux permis, défaut à planter
   pour chaque exigence, sources.
 - Architecture : segmentation au § 9, table des menaces au § 10. SEC-019 à SEC-028 ajoutées. Quinze anciennes précisées
   dans la table, aucune retirée.
 
 ## Trouvé en route
 
-- Une personne n'appartient à aucune ACP : ni la clé composée, ni la politique de lignes d'ACP ne la protègent.
-- Des coordonnées préparées par un syndic pouvaient devenir celles d'une personne déjà inscrite.
-- La liste des titres disait au syndic si son délégué avait déjà un compte.
-- Le contrat ne borne presque aucun texte, liste ou nombre, et décrit un second moyen de s'identifier, jamais expliqué.
-- Une clé détruite revient si la sauvegarde des clés est restaurée.
+- Une personne n'appartient à aucune ACP : `personnes` et `fiches` ont leur propre politique de lignes.
+- Des coordonnées préparées avec un titre ne modifient jamais une fiche déjà inscrite.
+- La liste des titres répond la même chose, que le délégué ait un compte ou non.
+- Tout ce qui s'envoie est borné dans le contrat, et il n'y a qu'un seul moyen de s'identifier.
+- La liste des clés détruites est rejouée après une restauration.
 
 ## Prouvé, et pas prouvé
 
@@ -102,4 +102,29 @@ Départ : `0f327cdb`. Mission confiée par la session de coordination. Choix pri
 ### Pas fait
 
 - Aucun autre document modifié : les demandes aux autres personas sont dans la remise.
+- `legacy` n'a pas été ouverte.
+
+## Cinquième passe, le 2026-12-25 : règles neuves, flux et restauration
+
+Départ : `f0406ed2`. Mission confiée par la session de coordination. Choix pris par délégation du PO.
+
+### Fait
+
+- [Sécurité](../conception/securite.md), § 5 : titre préparé, acte de base, numéro de lot, lot neuf, mandataire, fiche d'une
+  administratrice, courriel d'un syndic, trois annonces, rejeu du journal, avec leurs tests et leurs défauts à remettre.
+- § 4 : flux de la commande, du journal et de l'horloge ; accès nominatif et alertes, à garantir par Sluis. § 6 : treize routes.
+- § 2, 3 et 8 : accès, exigences par parcours et limites utiles aux ACP.
+- [Architecture](../conception/architecture.md), § 9 et 10, ADR 0065 et 0069, règle C1 du modèle : phrases raccourcies, règles
+  inchangées.
+- Aucune exigence ajoutée ni affaiblie : les 28 numéros suffisent.
+
+### Prouvé, et pas prouvé
+
+- Aucune parade n'est prouvée : il n'y a pas de code.
+- L'écart d'horloge admis et le délai des alertes restent à fixer avec Sluis.
+
+### Pas fait
+
+- La table de la menace à la story n'est pas recomptée : les stories ne sont pas encore reprises.
+- Le nombre de lectures à relire par le PO ne change pas : seize.
 - `legacy` n'a pas été ouverte.
