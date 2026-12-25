@@ -47,7 +47,15 @@ OBLIGATOIRES = {
     "Entree": {"le", "jouissance_le"},
     "Sortie": {"le", "jouissance_le"},
     "Appel": {"nature"},
+    # Sans eux, un écran devine un état ou tait ce qui reste (A5, A7).
+    "Moi": {"second_facteur"},
+    "Depannage": {"etat"},
+    "Effacement": {"reste"},
 }
+# Dans une réponse, ces personnes et ces pièces se nomment : un identifiant seul ne se lit pas.
+NOMMES = {"mandataire"}
+# La seule lecture qui rend une commune : entre homonymes, à l'administratrice (A5).
+COMMUNE = "GET /personnes"
 # Ce que le contrat doit montrer par un exemple nommé, et le code du refus.
 EXEMPLES_EXIGES = {
     "POST /activation": {
@@ -374,6 +382,46 @@ def exemples_exiges(api, exiges):
                 yield f"{route} : exemple « {nom} » : code {code} attendu"
 
 
+def champs_rendus(api):
+    """Chaque champ de chaque réponse réussie : sa route, son chemin, son nom et son schéma."""
+
+    def parcourt(schema, ou, vus):
+        if "$ref" in schema:
+            nom = schema["$ref"].split("/")[-1]
+            if nom not in vus:
+                yield from parcourt(api["components"]["schemas"][nom], ou, vus | {nom})
+        for mot in ("allOf", "oneOf", "anyOf"):
+            for morceau in schema.get(mot, []):
+                yield from parcourt(morceau, ou, vus)
+        if "items" in schema:
+            yield from parcourt(schema["items"], ou, vus)
+        for nom, champ in schema.get("properties", {}).items():
+            yield ou[0], f"{ou[1]}.{nom}", nom, champ
+            yield from parcourt(champ, (ou[0], f"{ou[1]}.{nom}"), vus)
+
+    for ou, op in operations(api):
+        for code, reponse in op["responses"].items():
+            for contenu in reponse.get("content", {}).values() if code[0] == "2" else ():
+                yield from parcourt(contenu["schema"], (court(ou), court(ou)), frozenset())
+
+
+def lectures_mal_rendues(api):
+    """Un nom à la place d'un identifiant nu, et la commune là seulement où le modèle l'ouvre."""
+    for route, ou, nom, champ in champs_rendus(api):
+        objet = champ.get("items", champ)
+        if nom in NOMMES and objet.get("format") == "uuid":
+            yield f"{ou} : un identifiant sans nom"
+        if nom == "commune" and route != COMMUNE:
+            yield f"{ou} : la commune ne se lit que dans « {COMMUNE} » (A5)"
+
+
+def pannes_tues(api):
+    """Toute route dit la même chose quand le service ne répond pas."""
+    for ou, op in operations(api):
+        if op["responses"].get("503") != {"$ref": "#/components/responses/Indisponible"}:
+            yield f"{ou} : pas de réponse 503 commune"
+
+
 def refus_mal_dits(api):
     """Un refus se reconnaît à sa raison, jamais à son texte, et parle les mots de l'écran."""
     for ou, op in operations(api):
@@ -446,7 +494,7 @@ def verifier_contrat(api):
 
     ecarts += list(limites_de_demandes(api))
     ecarts += [*exemples_exiges(api, EXEMPLES_EXIGES), *courriels_reveles(api), *annonces_a_poster(api)]
-    ecarts += list(refus_mal_dits(api))
+    ecarts += [*refus_mal_dits(api), *lectures_mal_rendues(api), *pannes_tues(api)]
     if not any(court(ou) == A_POSTER[0] and A_POSTER[1] in op["responses"] for ou, op in ops):
         ecarts.append(f"{A_POSTER[0]} [{A_POSTER[1]}] : ne rend pas l'annonce à poster")
     for nom, champs in SEULS_CHAMPS.items():

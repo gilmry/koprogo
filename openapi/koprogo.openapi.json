@@ -148,6 +148,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "security": [],
@@ -250,6 +253,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "security": [],
@@ -299,6 +305,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         }
       }
@@ -450,6 +459,9 @@
                 "example": 30
               }
             }
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "requestBody": {
@@ -490,10 +502,12 @@
                   "personne": "0193f0a1-7c00-7000-8000-000000000002",
                   "nom": "Nadia Exemple",
                   "administrateur": false,
+                  "second_facteur": false,
                   "titres": [
                     {
                       "identifiant": "0193f0a1-7c00-7000-8000-000000000003",
                       "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                      "nom_acp": "Les Tilleuls",
                       "personne": "0193f0a1-7c00-7000-8000-000000000002",
                       "nom": "Nadia Exemple",
                       "nature": "coproprietaire",
@@ -523,6 +537,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         }
       }
@@ -581,6 +598,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -626,6 +646,7 @@
                         {
                           "identifiant": "0193f0a1-7c00-7000-8000-000000000003",
                           "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "nom_acp": "Les Tilleuls",
                           "personne": "0193f0a1-7c00-7000-8000-000000000002",
                           "nom": "Nadia Exemple",
                           "nature": "coproprietaire",
@@ -678,6 +699,28 @@
                         }
                       ]
                     }
+                  },
+                  "adresse_lue": {
+                    "summary": "Autre cas : Omar, dont l'adresse a servi à poster une convocation, sans syndic",
+                    "value": {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                      "nom": "Omar Exemple",
+                      "coordonnees": {
+                        "adresse": "Rue des Tilleuls 1, 1000 Bruxelles",
+                        "courriel": "omar@exemple.invalid",
+                        "courriel_en_attente": "omar.exemple@exemple.invalid"
+                      },
+                      "titres": [],
+                      "consultations": [
+                        {
+                          "par": "0193f0a1-7c00-7000-8000-000000000032",
+                          "nom": "Paul Exemple",
+                          "le": "2027-02-20T10:00:00+01:00",
+                          "objet": "adresse_pour_un_recommande",
+                          "assemblee_du": "2027-03-12"
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -700,6 +743,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "description": "La personne lit ses seules données, avec ou sans titre en cours. Si une correction des premiers titulaires l'a retirée d'un lot, « apres_correction » montre ce qu'elle a payé pour ce lot et son avoir (C8)."
@@ -712,7 +758,7 @@
           "Titres et accès"
         ],
         "summary": "Corriger mes coordonnées",
-        "description": "Un nouveau courriel est un geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Corriger l'adresse ou le téléphone ne le demande pas. Le nouveau courriel sert une fois confirmé par le lien qu'il a reçu, avec « /activation » et l'usage « courriel_a_confirmer ». L'ancien est prévenu, et reste en usage d'ici là : la réponse montre le courriel en usage (A5).",
+        "description": "Un nouveau courriel est un geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Corriger l'adresse ou le téléphone ne le demande pas. Le nouveau courriel sert une fois confirmé par le lien qu'il a reçu, avec « /activation » et l'usage « courriel_a_confirmer ». L'ancien est prévenu, et reste en usage d'ici là : la réponse montre le courriel en usage, et celui qui attend dans « courriel_en_attente ». « GET /moi/donnees » le redit tant qu'il attend (A5).",
         "x-exigences": [
           "FR-045"
         ],
@@ -724,10 +770,24 @@
                 "schema": {
                   "$ref": "#/components/schemas/Coordonnees"
                 },
-                "example": {
-                  "adresse": "Rue des Tilleuls 1, 1000 Bruxelles",
-                  "courriel": "nadia@exemple.invalid",
-                  "telephone": "+32 2 000 00 00"
+                "examples": {
+                  "enregistrees": {
+                    "value": {
+                      "adresse": "Rue des Tilleuls 1, 1000 Bruxelles",
+                      "courriel": "nadia@exemple.invalid",
+                      "telephone": "+32 2 000 00 00"
+                    },
+                    "summary": "Adresse ou téléphone corrigés"
+                  },
+                  "courriel_en_attente": {
+                    "summary": "Nouveau courriel : l'ancien reste en usage, le nouveau attend son lien",
+                    "value": {
+                      "adresse": "Rue des Tilleuls 1, 1000 Bruxelles",
+                      "courriel": "nadia@exemple.invalid",
+                      "courriel_en_attente": "nadia.neuve@exemple.invalid",
+                      "telephone": "+32 2 000 00 00"
+                    }
+                  }
                 }
               }
             }
@@ -786,6 +846,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "requestBody": {
@@ -822,12 +885,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Etat"
+                  "$ref": "#/components/schemas/Effacement"
                 },
                 "example": {
                   "identifiant": "0193f0a1-7c00-7000-8000-000000000090",
                   "etat": "valide",
-                  "valide_le": "2027-07-01T09:00:00+02:00"
+                  "valide_le": "2027-07-01T09:00:00+02:00",
+                  "reste": [
+                    {
+                      "quoi": "Votre nom, dans les procès-verbaux",
+                      "pourquoi": "Un procès-verbal est un acte validé : il ne se réécrit pas. La question est posée à un juriste."
+                    },
+                    {
+                      "quoi": "Les comptes de l'ACP",
+                      "pourquoi": "Ils gardent vos paiements, sous « Personne effacée »."
+                    }
+                  ]
                 }
               }
             }
@@ -886,6 +959,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "requestBody": {
@@ -1049,6 +1125,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "requestBody": {
@@ -1108,35 +1187,75 @@
                 "schema": {
                   "$ref": "#/components/schemas/PageAcp"
                 },
-                "example": {
-                  "elements": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000001",
-                      "nom_legal": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
-                      "nom_usuel": "Les Tilleuls",
-                      "numero_entreprise": "0123.456.749",
-                      "total_quotites": 1000,
-                      "lots_comptes": 6,
-                      "lots_total": 8,
-                      "regime_comptable": "simplifie",
-                      "syndic": "0193f0a1-7c00-7000-8000-000000000038",
-                      "etat_mandat": "en_cours",
-                      "bce": {
-                        "syndic_declare": {
-                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                          "nom": "Bruno Exemple"
-                        },
-                        "declare_le": "2025-04-02",
-                        "conforme_au_titre": true
-                      },
-                      "corrections_posterieures": false,
-                      "lu_au": "2027-03-12",
-                      "nom_syndic": "Bruno Exemple",
-                      "exercice": 2027,
-                      "mandat_fin": "2028-03-31"
+                "examples": {
+                  "liste": {
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000001",
+                          "nom_legal": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nom_usuel": "Les Tilleuls",
+                          "numero_entreprise": "0123.456.749",
+                          "total_quotites": 1000,
+                          "lots_comptes": 6,
+                          "lots_total": 8,
+                          "regime_comptable": "simplifie",
+                          "syndic": "0193f0a1-7c00-7000-8000-000000000038",
+                          "etat_mandat": "en_cours",
+                          "bce": {
+                            "syndic_declare": {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                              "nom": "Bruno Exemple"
+                            },
+                            "declare_le": "2025-04-02",
+                            "conforme_au_titre": true
+                          },
+                          "corrections_posterieures": false,
+                          "lu_au": "2027-03-12",
+                          "nom_syndic": "Bruno Exemple",
+                          "exercice": 2027,
+                          "reprise_inscrite": true,
+                          "mandat_fin": "2028-03-31"
+                        }
+                      ],
+                      "suivant": "curseur-opaque"
+                    },
+                    "summary": "Nadia, copropriétaire"
+                  },
+                  "administratrice": {
+                    "summary": "Sofia, administratrice : une confirmation l'attend",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000001",
+                          "nom_legal": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nom_usuel": "Les Tilleuls",
+                          "numero_entreprise": "0123.456.749",
+                          "total_quotites": 1000,
+                          "lots_comptes": 6,
+                          "lots_total": 8,
+                          "regime_comptable": "simplifie",
+                          "syndic": "0193f0a1-7c00-7000-8000-000000000038",
+                          "etat_mandat": "en_cours",
+                          "bce": {
+                            "syndic_declare": {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                              "nom": "Bruno Exemple"
+                            },
+                            "declare_le": "2025-04-02",
+                            "conforme_au_titre": true
+                          },
+                          "corrections_posterieures": false,
+                          "lu_au": "2027-03-12",
+                          "nom_syndic": "Bruno Exemple",
+                          "exercice": 2027,
+                          "reprise_inscrite": true,
+                          "mandat_fin": "2028-03-31",
+                          "confirmations_en_attente": 1
+                        }
+                      ]
                     }
-                  ],
-                  "suivant": "curseur-opaque"
+                  }
                 }
               }
             }
@@ -1174,6 +1293,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -1206,56 +1328,107 @@
                 "schema": {
                   "$ref": "#/components/schemas/Acp"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000001",
-                  "nom_legal": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
-                  "nom_usuel": "Les Tilleuls",
-                  "numero_entreprise": "0123.456.749",
-                  "total_quotites": 1000,
-                  "lots_comptes": 6,
-                  "lots_total": 8,
-                  "regime_comptable": "simplifie",
-                  "syndic": "0193f0a1-7c00-7000-8000-000000000038",
-                  "etat_mandat": "en_cours",
-                  "bce": {
-                    "syndic_declare": {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                      "nom": "Bruno Exemple"
+                "examples": {
+                  "nadia": {
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000001",
+                      "nom_legal": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                      "nom_usuel": "Les Tilleuls",
+                      "numero_entreprise": "0123.456.749",
+                      "total_quotites": 1000,
+                      "lots_comptes": 6,
+                      "lots_total": 8,
+                      "regime_comptable": "simplifie",
+                      "syndic": "0193f0a1-7c00-7000-8000-000000000038",
+                      "etat_mandat": "en_cours",
+                      "bce": {
+                        "syndic_declare": {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "nom": "Bruno Exemple"
+                        },
+                        "declare_le": "2025-04-02",
+                        "conforme_au_titre": true
+                      },
+                      "corrections_posterieures": false,
+                      "lu_au": "2027-03-12",
+                      "nom_syndic": "Bruno Exemple",
+                      "exercice": 2027,
+                      "reprise_inscrite": true,
+                      "mandat_fin": "2028-03-31",
+                      "droits": [
+                        "get_acps_acp",
+                        "get_acps_acp_titres",
+                        "get_acps_acp_depannages",
+                        "get_acps_acp_actes_de_base",
+                        "get_acps_acp_lots",
+                        "get_acps_acp_regles",
+                        "post_acps_acp_participants_demandes",
+                        "get_acps_acp_assemblees",
+                        "get_acps_acp_assemblees_assemblee",
+                        "post_acps_acp_propositions",
+                        "post_acps_acp_requetes",
+                        "put_acps_acp_accord_courriel",
+                        "get_acps_acp_decisions",
+                        "get_acps_acp_litiges",
+                        "get_acps_acp_contrats",
+                        "get_acps_acp_charges",
+                        "get_acps_acp_appels",
+                        "get_acps_acp_ma_part",
+                        "get_acps_acp_exercices_exercice",
+                        "post_acps_acp_pieces",
+                        "get_acps_acp_pieces",
+                        "get_acps_acp_pieces_piece",
+                        "get_acps_acp_preuve",
+                        "get_acps_acp_annonces"
+                      ]
                     },
-                    "declare_le": "2025-04-02",
-                    "conforme_au_titre": true
+                    "summary": "Nadia, copropriétaire"
                   },
-                  "corrections_posterieures": false,
-                  "lu_au": "2027-03-12",
-                  "nom_syndic": "Bruno Exemple",
-                  "exercice": 2027,
-                  "mandat_fin": "2028-03-31",
-                  "droits": [
-                    "get_acps_acp",
-                    "get_acps_acp_titres",
-                    "get_acps_acp_depannages",
-                    "get_acps_acp_actes_de_base",
-                    "get_acps_acp_lots",
-                    "get_acps_acp_regles",
-                    "post_acps_acp_participants_demandes",
-                    "get_acps_acp_assemblees",
-                    "get_acps_acp_assemblees_assemblee",
-                    "post_acps_acp_propositions",
-                    "post_acps_acp_requetes",
-                    "put_acps_acp_accord_courriel",
-                    "get_acps_acp_decisions",
-                    "get_acps_acp_litiges",
-                    "get_acps_acp_contrats",
-                    "get_acps_acp_charges",
-                    "get_acps_acp_appels",
-                    "get_acps_acp_ma_part",
-                    "get_acps_acp_exercices_exercice",
-                    "post_acps_acp_pieces",
-                    "get_acps_acp_pieces",
-                    "get_acps_acp_pieces_piece",
-                    "get_acps_acp_preuve",
-                    "get_acps_acp_annonces"
-                  ]
+                  "administratrice": {
+                    "summary": "Sofia, administratrice : l'inscription se relit avant une correction",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000001",
+                      "nom_legal": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                      "nom_usuel": "Les Tilleuls",
+                      "numero_entreprise": "0123.456.749",
+                      "total_quotites": 1000,
+                      "lots_comptes": 6,
+                      "lots_total": 8,
+                      "regime_comptable": "simplifie",
+                      "syndic": "0193f0a1-7c00-7000-8000-000000000038",
+                      "etat_mandat": "en_cours",
+                      "bce": {
+                        "syndic_declare": {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "nom": "Bruno Exemple"
+                        },
+                        "declare_le": "2025-04-02",
+                        "conforme_au_titre": true
+                      },
+                      "corrections_posterieures": false,
+                      "lu_au": "2027-03-12",
+                      "nom_syndic": "Bruno Exemple",
+                      "exercice": 2027,
+                      "reprise_inscrite": true,
+                      "inscription": {
+                        "situation": "Rue des Tilleuls 1, 1000 Bruxelles",
+                        "transcription_le": "2015-06-01",
+                        "reception_provisoire_le": "2015-05-01",
+                        "piece": "0193f0a1-7c00-7000-8000-000000000072"
+                      },
+                      "mandat_fin": "2028-03-31",
+                      "droits": [
+                        "get_acps_acp",
+                        "get_acps_acp_titres",
+                        "get_acps_acp_depannages",
+                        "get_acps_acp_actes_de_base",
+                        "get_acps_acp_lots",
+                        "post_acps_acp_titres",
+                        "post_acps_acp_actes_de_base",
+                        "post_acps_acp_pieces"
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -1324,6 +1497,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -1381,6 +1557,7 @@
                       "nom": "Omar Exemple",
                       "activee": false,
                       "courriel_a_confirmer": true,
+                      "courriel_efface_le": "2027-07-13",
                       "version": 2
                     }
                   },
@@ -1431,6 +1608,7 @@
                   "nom": "Claire Exemple",
                   "activee": false,
                   "courriel_a_confirmer": true,
+                  "courriel_efface_le": "2027-06-18",
                   "version": 1
                 }
               }
@@ -1591,6 +1769,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "requestBody": {
@@ -1689,26 +1870,57 @@
                 "schema": {
                   "$ref": "#/components/schemas/PagePersonne"
                 },
-                "example": {
-                  "elements": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000034",
-                      "nature": "humain",
-                      "nom": "Claire Exemple",
-                      "activee": false,
-                      "courriel_a_confirmer": true,
-                      "version": 1
+                "examples": {
+                  "liste": {
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000034",
+                          "nature": "humain",
+                          "nom": "Claire Exemple",
+                          "activee": false,
+                          "courriel_a_confirmer": true,
+                          "courriel_efface_le": "2027-06-18",
+                          "version": 1
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000033",
+                          "nature": "humain",
+                          "nom": "Omar Exemple",
+                          "activee": false,
+                          "courriel_a_confirmer": false,
+                          "version": 1
+                        }
+                      ],
+                      "suivant": "curseur-opaque"
                     },
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000033",
-                      "nature": "humain",
-                      "nom": "Omar Exemple",
-                      "activee": false,
-                      "courriel_a_confirmer": false,
-                      "version": 1
+                    "summary": "Deux personnes trouvées, aux noms différents"
+                  },
+                  "homonymes": {
+                    "summary": "Autre cas : deux personnes du même nom, avec leur commune",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000047",
+                          "nature": "humain",
+                          "nom": "Ève Exemple",
+                          "commune": "Bruxelles",
+                          "activee": true,
+                          "courriel_a_confirmer": false,
+                          "version": 1
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000fa",
+                          "nature": "humain",
+                          "nom": "Ève Exemple",
+                          "commune": "Namur",
+                          "activee": false,
+                          "courriel_a_confirmer": false,
+                          "version": 1
+                        }
+                      ]
                     }
-                  ],
-                  "suivant": "curseur-opaque"
+                  }
                 }
               }
             }
@@ -1746,6 +1958,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -1766,7 +1981,8 @@
           {
             "$ref": "#/components/parameters/Limite"
           }
-        ]
+        ],
+        "description": "À l'administratrice seule. Entre plusieurs personnes du même nom, chacune est rendue avec sa commune, et rien d'autre ne les distingue (A5)."
       }
     },
     "/api/v1/acps/{acp}/titres": {
@@ -1776,7 +1992,7 @@
           "Titres et accès"
         ],
         "summary": "Inscrire un titre sur pièce, ou confirmer un titre préparé",
-        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot. L'administratrice n'inscrit aucun titre à son propre nom, même pour un lot qu'elle détient (S3). Inscrire un titre, comme le confirmer, délégation comprise, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Un syndic, ou un administrateur provisoire qui tient sa place, constate une vente, un autre transfert ou une correction quinze jours après l'annonce de son titre, sauf renouvellement sans interruption. Le délai ne part pas tant que l'envoi des courriels n'a pas été essayé. Il repart si le courriel du syndic est ajouté, remplacé ou retiré avant l'ouverture de son compte, ou si son titre est inscrit de nouveau après une restauration. Pour le nouveau représentant d'une société syndic, le délai court depuis l'annonce de son inscription (C8). Qui a tenu la séance, déposé son PV ou la requête de convocation, ou préparé la délégation n'inscrit ni ne confirme le titre qui en naît, avec ou sans « a_confirmer » : une autre administratrice le fait (T10). Déposer un jugement n'est pas préparer un titre. Déposer un PV d'avant l'inscription de l'ACP, ou le ROI, ne l'est pas non plus jusqu'au premier titre de syndic ; ensuite, qui l'a déposé ne confirme pas (T10).",
+        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot. L'administratrice n'inscrit aucun titre à son propre nom, même pour un lot qu'elle détient (S3). Inscrire un titre, comme le confirmer, délégation comprise, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Un syndic, ou un administrateur provisoire qui tient sa place, constate une vente, un autre transfert ou une correction quinze jours après l'annonce de son titre, sauf renouvellement sans interruption. Le délai ne part pas tant que l'envoi des courriels n'a pas été essayé. Il repart si le courriel du syndic est ajouté, remplacé ou retiré avant l'ouverture de son compte, ou si son titre est inscrit de nouveau après une restauration. Pour le nouveau représentant d'une société syndic, le délai court depuis l'annonce de son inscription (C8). Qui a tenu la séance, déposé son PV ou la requête de convocation, ou préparé la délégation n'inscrit ni ne confirme le titre qui en naît, avec ou sans « a_confirmer » : une autre administratrice le fait (T10). Déposer un jugement n'est pas préparer un titre. Déposer un PV d'avant l'inscription de l'ACP, ou le ROI, ne l'est pas non plus jusqu'au premier titre de syndic ; ensuite, qui l'a déposé ne confirme pas (T10). Un titre préparé ne se retouche pas : l'administratrice le confirme tel quel, ou ne le confirme pas, et il se prépare à nouveau. Un mandat voté pour plus de trois ans est préparé pour trois ans, et « fin_votee » dit ce que l'assemblée avait voté (T10, M1).",
         "x-exigences": [
           "FR-004",
           "FR-006",
@@ -1904,6 +2120,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -1964,49 +2183,92 @@
                 "schema": {
                   "$ref": "#/components/schemas/PageTitre"
                 },
-                "example": {
-                  "elements": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000038",
-                      "acp": "0193f0a1-7c00-7000-8000-000000000001",
-                      "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                      "nom": "Bruno Exemple",
-                      "nature": "syndic",
-                      "etat": "en_cours",
-                      "debut": "2025-04-01",
-                      "fin": "2028-03-31",
-                      "remuneration": "gratuit",
-                      "piece": "0193f0a1-7c00-7000-8000-000000000082",
-                      "preuves_manquantes": []
-                    },
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000039",
-                      "acp": "0193f0a1-7c00-7000-8000-000000000001",
-                      "nom": "Claire Exemple",
-                      "nature": "syndic",
-                      "etat": "a_confirmer",
-                      "debut": "2027-04-01",
-                      "fin": "2030-03-31",
-                      "remuneration": "forfait",
-                      "decision": "0193f0a1-7c00-7000-8000-000000000064",
-                      "piece": "0193f0a1-7c00-7000-8000-000000000025",
-                      "a_inscrire": [
+                "examples": {
+                  "liste": {
+                    "value": {
+                      "elements": [
                         {
-                          "nature": "humain",
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000038",
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "nom": "Bruno Exemple",
+                          "nature": "syndic",
+                          "etat": "en_cours",
+                          "debut": "2025-04-01",
+                          "fin": "2028-03-31",
+                          "remuneration": "gratuit",
+                          "piece": "0193f0a1-7c00-7000-8000-000000000082",
+                          "preuves_manquantes": []
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000039",
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
                           "nom": "Claire Exemple",
-                          "adresse": "Avenue du Parc 2, 1000 Bruxelles",
-                          "courriel": "claire@exemple.invalid"
+                          "nature": "syndic",
+                          "etat": "a_confirmer",
+                          "debut": "2027-04-01",
+                          "fin": "2030-03-31",
+                          "remuneration": "forfait",
+                          "decision": "0193f0a1-7c00-7000-8000-000000000064",
+                          "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                          "source": "decision",
+                          "a_inscrire": [
+                            {
+                              "nature": "humain",
+                              "nom": "Claire Exemple",
+                              "adresse": "Avenue du Parc 2, 1000 Bruxelles",
+                              "courriel": "claire@exemple.invalid"
+                            }
+                          ],
+                          "preuves_manquantes": [
+                            "assurance",
+                            "bce",
+                            "agreation"
+                          ],
+                          "prepare_le": "2027-03-20T10:00:00+01:00",
+                          "prepare_par_moi": false
                         }
                       ],
-                      "preuves_manquantes": [
-                        "assurance",
-                        "bce",
-                        "agreation"
-                      ],
-                      "prepare_le": "2027-03-20T10:00:00+01:00"
+                      "suivant": "curseur-opaque"
+                    },
+                    "summary": "Sofia, administratrice : le syndic en titre et le suivant, à confirmer"
+                  },
+                  "mandat_ramene_a_trois_ans": {
+                    "summary": "Autre cas : l'assemblée a voté cinq ans, le titre est préparé pour trois",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000039",
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "nom": "Claire Exemple",
+                          "nature": "syndic",
+                          "etat": "a_confirmer",
+                          "debut": "2027-04-01",
+                          "fin": "2030-03-31",
+                          "fin_votee": "2032-03-31",
+                          "remuneration": "forfait",
+                          "decision": "0193f0a1-7c00-7000-8000-000000000064",
+                          "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                          "source": "decision",
+                          "a_inscrire": [
+                            {
+                              "nature": "humain",
+                              "nom": "Claire Exemple",
+                              "adresse": "Avenue du Parc 2, 1000 Bruxelles",
+                              "courriel": "claire@exemple.invalid"
+                            }
+                          ],
+                          "preuves_manquantes": [
+                            "assurance",
+                            "bce",
+                            "agreation"
+                          ],
+                          "prepare_le": "2027-03-20T10:00:00+01:00",
+                          "prepare_par_moi": false
+                        }
+                      ]
                     }
-                  ],
-                  "suivant": "curseur-opaque"
+                  }
                 }
               }
             }
@@ -2075,6 +2337,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -2235,6 +2500,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -2398,6 +2666,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -2551,6 +2822,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -2620,6 +2894,7 @@
                   "identifiant": "0193f0a1-7c00-7000-8000-000000000004",
                   "acp": "0193f0a1-7c00-7000-8000-000000000001",
                   "motif": "Le syndic ne voit plus un PV.",
+                  "etat": "fini",
                   "debut": "2027-03-12T19:05:00+01:00",
                   "fin": "2027-03-12T20:05:00+01:00",
                   "lectures": [
@@ -2710,6 +2985,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "requestBody": {
@@ -2751,6 +3029,7 @@
                   "identifiant": "0193f0a1-7c00-7000-8000-000000000004",
                   "acp": "0193f0a1-7c00-7000-8000-000000000001",
                   "motif": "Le syndic ne voit plus un PV.",
+                  "etat": "fini",
                   "debut": "2027-03-12T19:05:00+01:00",
                   "fin": "2027-03-12T20:05:00+01:00",
                   "lectures": [
@@ -2808,6 +3087,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -2848,6 +3130,7 @@
                       "identifiant": "0193f0a1-7c00-7000-8000-000000000004",
                       "acp": "0193f0a1-7c00-7000-8000-000000000001",
                       "motif": "Le syndic ne voit plus un PV.",
+                      "etat": "fini",
                       "debut": "2027-03-12T19:05:00+01:00",
                       "fin": "2027-03-12T20:05:00+01:00",
                       "lectures": [
@@ -2908,6 +3191,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -2950,11 +3236,123 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Cree"
+                  "$ref": "#/components/schemas/ActeDeBase"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000005",
-                  "version": 1
+                "examples": {
+                  "complet": {
+                    "summary": "La somme égale le total : une autre administratrice peut le valider",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000005",
+                      "etat": "brouillon",
+                      "version": 1,
+                      "total": 1000,
+                      "somme": 1000,
+                      "ecart": 0,
+                      "effet": "2015-06-01",
+                      "par_moi": true,
+                      "lots": [
+                        {
+                          "numero": "A1",
+                          "nature": "appartement",
+                          "quotites": 160
+                        },
+                        {
+                          "numero": "A2",
+                          "nature": "appartement",
+                          "quotites": 160
+                        },
+                        {
+                          "numero": "B1",
+                          "nature": "appartement",
+                          "quotites": 160
+                        },
+                        {
+                          "numero": "B2",
+                          "nature": "appartement",
+                          "quotites": 160
+                        },
+                        {
+                          "numero": "C1",
+                          "nature": "appartement",
+                          "quotites": 150
+                        },
+                        {
+                          "numero": "C2",
+                          "nature": "appartement",
+                          "quotites": 150
+                        },
+                        {
+                          "numero": "G1",
+                          "nature": "garage",
+                          "quotites": 30
+                        },
+                        {
+                          "numero": "G2",
+                          "nature": "garage",
+                          "quotites": 30
+                        }
+                      ],
+                      "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                      "associations_partielles": false
+                    }
+                  },
+                  "il_manque_une_quotite": {
+                    "summary": "Autre cas : G2 à 29. Le brouillon s'enregistre, et l'écart se lit",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000005",
+                      "etat": "brouillon",
+                      "version": 1,
+                      "total": 1000,
+                      "somme": 999,
+                      "ecart": -1,
+                      "effet": "2015-06-01",
+                      "par_moi": true,
+                      "lots": [
+                        {
+                          "numero": "A1",
+                          "nature": "appartement",
+                          "quotites": 160
+                        },
+                        {
+                          "numero": "A2",
+                          "nature": "appartement",
+                          "quotites": 160
+                        },
+                        {
+                          "numero": "B1",
+                          "nature": "appartement",
+                          "quotites": 160
+                        },
+                        {
+                          "numero": "B2",
+                          "nature": "appartement",
+                          "quotites": 160
+                        },
+                        {
+                          "numero": "C1",
+                          "nature": "appartement",
+                          "quotites": 150
+                        },
+                        {
+                          "numero": "C2",
+                          "nature": "appartement",
+                          "quotites": 150
+                        },
+                        {
+                          "numero": "G1",
+                          "nature": "garage",
+                          "quotites": 30
+                        },
+                        {
+                          "numero": "G2",
+                          "nature": "garage",
+                          "quotites": 29
+                        }
+                      ],
+                      "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                      "associations_partielles": false
+                    }
+                  }
                 }
               }
             }
@@ -3168,6 +3566,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -3366,7 +3767,7 @@
             }
           }
         },
-        "description": "Un lot ne se divise pas tant qu'un constat l'attend. Les lots nés d'une division ont les titulaires et le mandataire du lot divisé. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits. Un lot déjà cité par un montant ne se retire plus : limite de la 0.1.0 (B2). Erreur de saisie, dès qu'un premier titre de syndic a été inscrit, même clos depuis : un lot garde ses titulaires, et ne se retire pas sans qu'un lot le cite dans « issu_de ». Un lot retiré que cite un seul lot, au numéro neuf, est ce même lot, renuméroté : il garde ses titulaires et ses montants. Un lot né de la correction a les titulaires de son lot d'origine. Un lot déjà inscrit peut en remplacer un autre, s'il a les mêmes titulaires, avec les mêmes droits. Avant ce premier titre, l'administratrice inscrit les titulaires, et tous les copropriétaires en sont prévenus (B2). Après le premier titre de syndic, provisoire compris, même clos depuis, un lot neuf, qui ne vient d'aucun autre, reçoit ses premiers titulaires par un constat de correction du syndic, confirmé : l'écran le dit avant la validation (B2, C8). Un numéro de l'acte remplacé désigne le même lot : « issu_de » ne l'attribue pas à un autre. Un lot réuni à un autre peut garder le sien (B2). Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2). Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin : la pièce de nature « statuts », déposée par une administratrice, à ce titre. Inconnue ou déposée pour autre chose, le refus est le même (B2)."
+        "description": "Un lot ne se divise pas tant qu'un constat l'attend. Les lots nés d'une division ont les titulaires et le mandataire du lot divisé. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits. Un lot déjà cité par un montant ne se retire plus : limite de la 0.1.0 (B2). Erreur de saisie, dès qu'un premier titre de syndic a été inscrit, même clos depuis : un lot garde ses titulaires, et ne se retire pas sans qu'un lot le cite dans « issu_de ». Un lot retiré que cite un seul lot, au numéro neuf, est ce même lot, renuméroté : il garde ses titulaires et ses montants. Un lot né de la correction a les titulaires de son lot d'origine. Un lot déjà inscrit peut en remplacer un autre, s'il a les mêmes titulaires, avec les mêmes droits. Avant ce premier titre, l'administratrice inscrit les titulaires, et tous les copropriétaires en sont prévenus (B2). Après le premier titre de syndic, provisoire compris, même clos depuis, un lot neuf, qui ne vient d'aucun autre, reçoit ses premiers titulaires par un constat de correction du syndic, confirmé : l'écran le dit avant la validation (B2, C8). Un numéro de l'acte remplacé désigne le même lot : « issu_de » ne l'attribue pas à un autre. Un lot réuni à un autre peut garder le sien (B2). Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2). Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin : la pièce de nature « statuts », déposée par une administratrice, à ce titre. Inconnue ou déposée pour autre chose, le refus est le même (B2). La réponse rend le brouillon avec sa somme et son écart, calculés à l'enregistrement. Un écart n'empêche pas d'enregistrer : il empêche de valider (B1)."
       },
       "get": {
         "operationId": "get_acps_acp_actes_de_base",
@@ -3387,63 +3788,202 @@
                 "schema": {
                   "$ref": "#/components/schemas/PageActeDeBase"
                 },
-                "example": {
-                  "elements": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000005",
-                      "etat": "valide",
-                      "version": 1,
-                      "total": 1000,
-                      "somme": 1000,
-                      "ecart": 0,
-                      "effet": "2015-06-01",
-                      "lots": [
+                "examples": {
+                  "liste": {
+                    "value": {
+                      "elements": [
                         {
-                          "numero": "A1",
-                          "nature": "appartement",
-                          "quotites": 160
-                        },
-                        {
-                          "numero": "A2",
-                          "nature": "appartement",
-                          "quotites": 160
-                        },
-                        {
-                          "numero": "B1",
-                          "nature": "appartement",
-                          "quotites": 160
-                        },
-                        {
-                          "numero": "B2",
-                          "nature": "appartement",
-                          "quotites": 160
-                        },
-                        {
-                          "numero": "C1",
-                          "nature": "appartement",
-                          "quotites": 150
-                        },
-                        {
-                          "numero": "C2",
-                          "nature": "appartement",
-                          "quotites": 150
-                        },
-                        {
-                          "numero": "G1",
-                          "nature": "garage",
-                          "quotites": 30
-                        },
-                        {
-                          "numero": "G2",
-                          "nature": "garage",
-                          "quotites": 30
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000005",
+                          "etat": "valide",
+                          "version": 1,
+                          "total": 1000,
+                          "somme": 1000,
+                          "ecart": 0,
+                          "effet": "2015-06-01",
+                          "valide_le": "2026-12-28T10:00:00+01:00",
+                          "valide_par": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000049",
+                            "nom": "Rosa Exemple"
+                          },
+                          "lots": [
+                            {
+                              "numero": "A1",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "A2",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "B1",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "B2",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "C1",
+                              "nature": "appartement",
+                              "quotites": 150
+                            },
+                            {
+                              "numero": "C2",
+                              "nature": "appartement",
+                              "quotites": 150
+                            },
+                            {
+                              "numero": "G1",
+                              "nature": "garage",
+                              "quotites": 30
+                            },
+                            {
+                              "numero": "G2",
+                              "nature": "garage",
+                              "quotites": 30
+                            }
+                          ],
+                          "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                          "associations_partielles": false
                         }
                       ],
-                      "piece": "0193f0a1-7c00-7000-8000-000000000072",
-                      "associations_partielles": false
+                      "suivant": "curseur-opaque"
+                    },
+                    "summary": "L'acte de base validé"
+                  },
+                  "pas_encore_en_effet": {
+                    "summary": "Autre cas : un acte modificatif validé, pas encore en effet. L'ancien vaut jusqu'au 31 mars",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000005",
+                          "etat": "valide",
+                          "version": 1,
+                          "total": 1000,
+                          "somme": 1000,
+                          "ecart": 0,
+                          "effet": "2015-06-01",
+                          "valide_le": "2026-12-28T10:00:00+01:00",
+                          "valide_par": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000049",
+                            "nom": "Rosa Exemple"
+                          },
+                          "lots": [
+                            {
+                              "numero": "A1",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "A2",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "B1",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "B2",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "C1",
+                              "nature": "appartement",
+                              "quotites": 150
+                            },
+                            {
+                              "numero": "C2",
+                              "nature": "appartement",
+                              "quotites": 150
+                            },
+                            {
+                              "numero": "G1",
+                              "nature": "garage",
+                              "quotites": 30
+                            },
+                            {
+                              "numero": "G2",
+                              "nature": "garage",
+                              "quotites": 30
+                            }
+                          ],
+                          "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                          "associations_partielles": false
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000fb",
+                          "etat": "a_venir",
+                          "version": 1,
+                          "total": 1000,
+                          "somme": 1000,
+                          "ecart": 0,
+                          "effet": "2027-04-01",
+                          "valide_le": "2027-03-01T10:00:00+01:00",
+                          "valide_par": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000049",
+                            "nom": "Rosa Exemple"
+                          },
+                          "lots": [
+                            {
+                              "numero": "A1",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "A2",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "B1",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "B2",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "C1",
+                              "nature": "appartement",
+                              "quotites": 150
+                            },
+                            {
+                              "numero": "C2",
+                              "nature": "appartement",
+                              "quotites": 150
+                            },
+                            {
+                              "numero": "G1",
+                              "nature": "garage",
+                              "quotites": 60,
+                              "issu_de": [
+                                "G2"
+                              ]
+                            }
+                          ],
+                          "piece": "0193f0a1-7c00-7000-8000-0000000000fc",
+                          "associations_partielles": false,
+                          "remplace": "0193f0a1-7c00-7000-8000-000000000005",
+                          "fondement": {
+                            "nature": "decision",
+                            "decision": {
+                              "assemblee_le": "2027-02-12",
+                              "rang": 3
+                            }
+                          }
+                        }
+                      ]
                     }
-                  ],
-                  "suivant": "curseur-opaque"
+                  }
                 }
               }
             }
@@ -3496,6 +4036,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -3547,6 +4090,7 @@
                   "somme": 1000,
                   "ecart": 0,
                   "effet": "2015-06-01",
+                  "par_moi": true,
                   "lots": [
                     {
                       "numero": "A1",
@@ -3691,6 +4235,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -3917,6 +4464,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -4035,7 +4585,10 @@
                               "denominateur": 2
                             }
                           ],
-                          "mandataire": "0193f0a1-7c00-7000-8000-000000000047",
+                          "mandataire": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000047",
+                            "nom": "Ève Exemple"
+                          },
                           "participation_suspendue": false
                         }
                       ],
@@ -4100,11 +4653,30 @@
                               "denominateur": 2
                             }
                           ],
-                          "mandataire": "0193f0a1-7c00-7000-8000-000000000047",
+                          "mandataire": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000047",
+                            "nom": "Ève Exemple"
+                          },
                           "participation_suspendue": false
                         }
                       ],
                       "suivant": "curseur-opaque"
+                    }
+                  },
+                  "lot_sans_titulaire": {
+                    "summary": "Autre cas : un garage né d'un acte modificatif, sans titulaire. Le syndic constate, l'administratrice confirme",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000fd",
+                          "numero": "G3",
+                          "nature": "garage",
+                          "quotites": 30,
+                          "titulaires": [],
+                          "a_constater": true,
+                          "participation_suspendue": false
+                        }
+                      ]
                     }
                   }
                 }
@@ -4175,6 +4747,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -4491,6 +5066,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -4700,6 +5278,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -4890,6 +5471,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -5106,6 +5690,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -5238,6 +5825,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -5527,6 +6117,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -5799,6 +6392,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -6125,6 +6721,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -6399,6 +6998,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -6543,6 +7145,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -6703,6 +7308,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -6883,6 +7491,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -7040,6 +7651,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -7276,6 +7890,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -7434,6 +8051,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -7617,6 +8237,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -7800,6 +8423,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -7965,6 +8591,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -8115,6 +8744,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -8261,6 +8893,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -8393,6 +9028,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -8538,6 +9176,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -8668,6 +9309,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -8946,6 +9590,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -9155,6 +9802,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -9299,6 +9949,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -9429,6 +10082,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -9780,6 +10436,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -10071,6 +10730,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -10205,6 +10867,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -10374,6 +11039,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -10539,6 +11207,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -10735,6 +11406,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -10882,6 +11556,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -11128,6 +11805,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -11323,6 +12003,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -12470,6 +13153,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -13518,6 +14204,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -13653,6 +14342,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -13853,6 +14545,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -14051,6 +14746,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -14170,6 +14868,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -14269,6 +14970,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -14381,6 +15085,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -14546,6 +15253,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -14729,6 +15439,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -14954,6 +15667,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -15165,6 +15881,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -15577,6 +16296,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -15729,6 +16451,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -15886,6 +16611,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -15929,6 +16657,27 @@
           "FR-043"
         ],
         "responses": {
+          "200": {
+            "description": "Constat sans suite inscrit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SansSuite"
+                },
+                "examples": {
+                  "sans_suite": {
+                    "summary": "Le dernier constat de la vente, dit sans suite",
+                    "value": {
+                      "constat": "0193f0a1-7c00-7000-8000-0000000000e4",
+                      "constate_le": "2027-06-18T09:00:00+02:00",
+                      "motif": "L'acte n'a pas été signé.",
+                      "remplace": "0193f0a1-7c00-7000-8000-0000000000e2"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "201": {
             "description": "Constat inscrit : l'acte de vente, ou une correction des premiers titulaires.",
             "content": {
@@ -16104,27 +16853,6 @@
                       "solde_de_depart_centimes": 0,
                       "appels_passes_centimes": 0,
                       "calcul": "Le lot G3 n'avait aucun titulaire : aucun montant ne passe."
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Constat sans suite inscrit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SansSuite"
-                },
-                "examples": {
-                  "sans_suite": {
-                    "summary": "Le dernier constat de la vente, dit sans suite",
-                    "value": {
-                      "constat": "0193f0a1-7c00-7000-8000-0000000000e4",
-                      "constate_le": "2027-06-18T09:00:00+02:00",
-                      "motif": "L'acte n'a pas été signé.",
-                      "remplace": "0193f0a1-7c00-7000-8000-0000000000e2"
                     }
                   }
                 }
@@ -16366,6 +17094,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -16691,6 +17422,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "$ref": "#/components/responses/Indisponible"
           }
         },
         "parameters": [
@@ -17036,6 +17770,11 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000001"
           },
+          "nom_acp": {
+            "type": "string",
+            "example": "Les Tilleuls",
+            "description": "Le nom de l'ACP. Toujours présent dans « /moi » et « /moi/donnees », où plusieurs ACP se suivent."
+          },
           "personne": {
             "type": "string",
             "format": "uuid",
@@ -17044,7 +17783,13 @@
           },
           "nom": {
             "type": "string",
-            "example": "Bruno Exemple"
+            "example": "Bruno Exemple",
+            "description": "Le nom de la personne. Fiche effacée : « Personne effacée », et « personne_effacee » est vrai."
+          },
+          "personne_effacee": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si la fiche de cette personne a été effacée (A5). Absent sinon."
           },
           "nature": {
             "type": "string",
@@ -17081,6 +17826,12 @@
             "type": "string",
             "example": "2028-03-31",
             "format": "date"
+          },
+          "fin_votee": {
+            "type": "string",
+            "format": "date",
+            "example": "2032-03-31",
+            "description": "La fin que l'assemblée a votée, si elle dépasse trois ans. Le titre est alors préparé pour trois ans, « fin » le dit, et l'écran montre les deux dates et l'article 3.89 § 1er avant toute confirmation (T10, M1). Absent sinon."
           },
           "representant": {
             "$ref": "#/components/schemas/PersonneCitee"
@@ -17141,6 +17892,29 @@
             "example": "0193f0a1-7c00-7000-8000-000000000025",
             "description": "La pièce qui fonde le titre. Si c'est un PV à confirmer, l'administratrice le lit, et lui seul (S1)."
           },
+          "source": {
+            "type": "string",
+            "enum": [
+              "decision",
+              "jugement",
+              "reglement_ordre_interieur",
+              "delegation"
+            ],
+            "example": "decision",
+            "description": "Ce qui fonde le titre. Présent pour un titre « à confirmer »."
+          },
+          "motif_de_fin": {
+            "type": "string",
+            "enum": [
+              "revocation",
+              "demission",
+              "deces",
+              "fin_de_fonction",
+              "erreur_de_saisie"
+            ],
+            "example": "fin_de_fonction",
+            "description": "Pourquoi un titre a été clos. Montré à la personne, au syndic, au conseil et à l'administratrice. Absent pour tout autre lecteur, et tant que le titre n'est pas clos."
+          },
           "a_inscrire": {
             "type": "array",
             "items": {
@@ -17171,6 +17945,17 @@
             "example": "2027-03-20T10:00:00+01:00",
             "format": "date-time",
             "description": "Le moment où un titre « à confirmer » a été préparé."
+          },
+          "prepare_par_moi": {
+            "type": "boolean",
+            "example": false,
+            "description": "Vrai si j'ai tenu la séance, déposé son PV ou la requête, ou préparé la délégation : une autre administratrice confirme (T10). L'écran le dit avant le geste. Montré à l'administratrice, pour un titre « à confirmer »."
+          },
+          "constate_des_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-04-16",
+            "description": "Le premier jour où ce syndic constate une vente, un autre transfert ou une correction : quinze jours après l'annonce de son titre (C8). Montré au syndic et à l'administratrice, tant que ce jour n'est pas passé. Absent aussi si l'annonce n'est pas encore partie."
           }
         }
       },
@@ -17181,7 +17966,8 @@
           "personne",
           "nom",
           "administrateur",
-          "titres"
+          "titres",
+          "second_facteur"
         ],
         "properties": {
           "personne": {
@@ -17196,6 +17982,11 @@
           "administrateur": {
             "type": "boolean",
             "example": false
+          },
+          "second_facteur": {
+            "type": "boolean",
+            "example": false,
+            "description": "Vrai si mon second facteur est actif."
           },
           "titres": {
             "type": "array",
@@ -17226,6 +18017,13 @@
             "format": "email",
             "minLength": 1,
             "maxLength": 254
+          },
+          "courriel_en_attente": {
+            "type": "string",
+            "format": "email",
+            "example": "nadia.neuve@exemple.invalid",
+            "maxLength": 254,
+            "description": "Mon nouveau courriel, tant que je ne l'ai pas confirmé par son lien. Ignoré à l'envoi. Absent s'il n'y en a pas."
           },
           "telephone": {
             "type": "string",
@@ -17262,7 +18060,18 @@
           },
           "objet": {
             "type": "string",
-            "example": "liste_des_participants"
+            "enum": [
+              "liste_des_participants",
+              "adresse_pour_un_recommande"
+            ],
+            "example": "liste_des_participants",
+            "description": "Ce qui a été lu. « adresse_pour_un_recommande » : l'adresse postale de la personne, pour poster une convocation sans syndic (M21)."
+          },
+          "assemblee_du": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-03-12",
+            "description": "Le jour de l'assemblée pour laquelle l'adresse a été lue. Présent avec « adresse_pour_un_recommande » seulement."
           }
         }
       },
@@ -17560,6 +18369,19 @@
             },
             "description": "Les exercices finis et pas encore clos, du plus ancien au plus récent. Absent s'il n'y en a pas. L'écran dit toujours dans lequel on est (C20)."
           },
+          "inscription": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InscriptionAcp"
+              }
+            ],
+            "description": "Ce que l'administratrice relit avant de corriger l'inscription. Montré à la seule administratrice, dans « GET /acps/{acp} » seulement (A2)."
+          },
+          "reprise_inscrite": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si la situation de départ est inscrite. Montré à qui lit les comptes et à l'administratrice : sans elle, rien ne se confirme sur une vente (C8). Absent pour les autres."
+          },
           "passation": {
             "type": "string",
             "format": "uuid",
@@ -17572,7 +18394,7 @@
               "type": "string",
               "example": "get_acps_acp_ma_part"
             },
-            "description": "Les opérations (« operationId ») que le titre utilisé permet aujourd'hui, même en lecture à une date passée. C'est une aide à l'affichage, jamais une autorisation : le serveur vérifie l'accès à chaque appel, et un refus reste possible selon l'objet visé. Présent dans « GET /acps/{acp} » seulement."
+            "description": "Les opérations (« operationId ») que le titre utilisé permet aujourd'hui, même en lecture à une date passée. Un droit soumis à une condition y est quand elle est remplie : convoquer sans syndic, ou après trente jours sans réponse à une requête (M7, G3). C'est une aide à l'affichage, jamais une autorisation : le serveur vérifie l'accès à chaque appel, et un refus reste possible selon l'objet visé. Présent dans « GET /acps/{acp} » seulement."
           },
           "mandat_fin": {
             "type": "string",
@@ -17585,7 +18407,7 @@
             "format": "int64",
             "minimum": 0,
             "example": 1,
-            "description": "Titres et ventes à confirmer. Montré à la seule administratrice, dans « GET /acps »."
+            "description": "Ce que cette administratrice peut confirmer : titres, délégations, ventes, corrections des titulaires, et brouillons d'acte de base sans écart qu'elle n'a pas écrits (B2, C8, T10). Montré à la seule administratrice, dans « GET /acps »."
           },
           "inscriptions_remplacees": {
             "type": "array",
@@ -17802,6 +18624,22 @@
             "example": false,
             "description": "Un courriel est saisi, et son lien n'a pas encore servi. Faux sans courriel, ou une fois le compte ouvert. Le courriel lui-même n'est jamais rendu."
           },
+          "administrateur": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si cette fiche est celle d'une personne administratrice : son courriel et son adresse ne se changent pas ici (A5). Absent sinon."
+          },
+          "syndic": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si cette fiche est celle d'un syndic, ou de qui représente une société syndic : ajouter, remplacer ou retirer son courriel s'annonce à tous les copropriétaires, et les quinze jours repartent (A5, C8). Absent sinon."
+          },
+          "courriel_efface_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-07-13",
+            "description": "Le jour où un courriel jamais confirmé s'efface, quatre-vingt-dix jours après sa saisie (A5). Présent si « courriel_a_confirmer » est vrai."
+          },
           "version": {
             "type": "integer",
             "format": "int64",
@@ -17849,6 +18687,22 @@
             "type": "boolean",
             "example": false,
             "description": "Un courriel est saisi, et son lien n'a pas encore servi. Faux sans courriel, ou une fois le compte ouvert. Le courriel lui-même n'est jamais rendu."
+          },
+          "administrateur": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si cette fiche est celle d'une personne administratrice : son courriel et son adresse ne se changent pas ici (A5). Absent sinon."
+          },
+          "syndic": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si cette fiche est celle d'un syndic, ou de qui représente une société syndic : ajouter, remplacer ou retirer son courriel s'annonce à tous les copropriétaires, et les quinze jours repartent (A5, C8). Absent sinon."
+          },
+          "courriel_efface_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-07-13",
+            "description": "Le jour où un courriel jamais confirmé s'efface, quatre-vingt-dix jours après sa saisie (A5). Présent si « courriel_a_confirmer » est vrai."
           },
           "version": {
             "type": "integer",
@@ -18115,7 +18969,8 @@
           "motif",
           "debut",
           "fin",
-          "lectures"
+          "lectures",
+          "etat"
         ],
         "properties": {
           "identifiant": {
@@ -18131,6 +18986,15 @@
           "motif": {
             "type": "string",
             "example": "Le syndic ne voit plus un PV."
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "ouvert",
+              "fini"
+            ],
+            "example": "ouvert",
+            "description": "« fini » : l'heure de fin est passée, ou l'administratrice l'a fermé."
           },
           "debut": {
             "type": "string",
@@ -18275,10 +19139,12 @@
             "type": "string",
             "enum": [
               "brouillon",
+              "a_venir",
               "valide",
               "remplace"
             ],
-            "example": "brouillon"
+            "example": "brouillon",
+            "description": "« a_venir » : validé, pas encore en effet ; l'ancien acte vaut jusque-là. « remplace » : le nouvel acte a pris effet (B2)."
           },
           "version": {
             "type": "integer",
@@ -18307,6 +19173,25 @@
             "type": "string",
             "example": "2015-06-01",
             "format": "date"
+          },
+          "par_moi": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si j'ai écrit ou corrigé ce brouillon : une autre administratrice le valide (B2). L'écran le dit avant le geste. Montré à l'administratrice, sur un brouillon."
+          },
+          "valide_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-20T10:00:00+01:00",
+            "description": "Quand l'acte a été validé. Absent d'un brouillon."
+          },
+          "valide_par": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PersonneCitee"
+              }
+            ],
+            "description": "Qui l'a validé. Montré à qui lit cet acte (A3). Absent d'un brouillon."
           },
           "lots": {
             "type": "array",
@@ -18416,12 +19301,19 @@
             "items": {
               "$ref": "#/components/schemas/Titulaire"
             },
-            "description": "Après la confirmation, et pas avant, le syndic y voit la fiche retenue (C8). Un copropriétaire ne voit que ceux de ses propres lots. Pour les autres, il demande la liste des participants."
+            "description": "Vide : ce lot n'a aucun titulaire inscrit. Absent : votre titre ne les montre pas. Après la confirmation, et pas avant, le syndic y voit la fiche retenue (C8). Un copropriétaire ne voit que ceux de ses propres lots. Pour les autres, il demande la liste des participants."
+          },
+          "a_constater": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si le lot n'a pas de titulaire et est né après le premier titre de syndic : le syndic constate d'abord ses titulaires, l'administratrice confirme ensuite (B2, C8). Montré au syndic et à l'administratrice. Absent sinon."
           },
           "mandataire": {
-            "type": "string",
-            "format": "uuid",
-            "example": "0193f0a1-7c00-7000-8000-000000000002",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PersonneCitee"
+              }
+            ],
             "description": "Le mandataire du lot, montré comme les titulaires."
           },
           "participation_suspendue": {
@@ -23305,7 +24197,7 @@
           "elements": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Personne"
+              "$ref": "#/components/schemas/PersonneTrouvee"
             },
             "maxItems": 100
           },
@@ -23328,6 +24220,11 @@
               "$ref": "#/components/schemas/Titre"
             },
             "maxItems": 100
+          },
+          "corrections_posterieures": {
+            "type": "boolean",
+            "example": false,
+            "description": "Vrai si une correction inscrite après « au » change ce qui est lu à cette date (A3). Présent avec « au » seulement."
           },
           "suivant": {
             "type": "string",
@@ -23388,6 +24285,11 @@
               "$ref": "#/components/schemas/Lot"
             },
             "maxItems": 100
+          },
+          "corrections_posterieures": {
+            "type": "boolean",
+            "example": false,
+            "description": "Vrai si une correction inscrite après « au » change ce qui est lu à cette date (A3). Présent avec « au » seulement."
           },
           "suivant": {
             "type": "string",
@@ -25720,6 +26622,161 @@
             "description": "Ce que la personne a payé pour ce lot et, en négatif, ce qui lui a été remboursé. Jamais ceux de la bonne personne. Ni « appel », ni « affectations » : les dettes sont parties."
           }
         }
+      },
+      "PersonneTrouvee": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "identifiant",
+          "nature",
+          "nom",
+          "activee",
+          "courriel_a_confirmer",
+          "version"
+        ],
+        "properties": {
+          "identifiant": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000002"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "humain",
+              "societe"
+            ],
+            "example": "humain"
+          },
+          "nom": {
+            "type": "string",
+            "example": "Claire Exemple"
+          },
+          "commune": {
+            "type": "string",
+            "example": "Bruxelles",
+            "description": "La commune de son adresse, si la recherche rend plusieurs personnes du même nom. Absente sinon. Ni rue, ni code postal, ni aucune autre donnée. Même nom et même commune : on vérifie avec le syndic, sur la pièce (A5)."
+          },
+          "activee": {
+            "type": "boolean",
+            "example": true,
+            "description": "Le compte est ouvert : la personne a utilisé son lien d'activation."
+          },
+          "courriel_a_confirmer": {
+            "type": "boolean",
+            "example": false,
+            "description": "Un courriel est saisi, et son lien n'a pas encore servi. Faux sans courriel, ou une fois le compte ouvert. Le courriel lui-même n'est jamais rendu."
+          },
+          "administrateur": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si cette fiche est celle d'une personne administratrice : son courriel et son adresse ne se changent pas ici (A5). Absent sinon."
+          },
+          "syndic": {
+            "type": "boolean",
+            "example": true,
+            "description": "Vrai si cette fiche est celle d'un syndic, ou de qui représente une société syndic : ajouter, remplacer ou retirer son courriel s'annonce à tous les copropriétaires, et les quinze jours repartent (A5, C8). Absent sinon."
+          },
+          "courriel_efface_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-07-13",
+            "description": "Le jour où un courriel jamais confirmé s'efface, quatre-vingt-dix jours après sa saisie (A5). Présent si « courriel_a_confirmer » est vrai."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "example": 1,
+            "description": "À renvoyer pour ajouter, remplacer ou retirer un courriel, ou corriger une adresse."
+          }
+        },
+        "description": "Une personne trouvée par son nom, pour l'administratrice seule."
+      },
+      "Effacement": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "L'effacement fait, et ce qui reste. C'est la dernière réponse rendue : toutes les sessions de la personne se ferment aussitôt (A5).",
+        "required": [
+          "identifiant",
+          "etat",
+          "valide_le",
+          "reste"
+        ],
+        "properties": {
+          "identifiant": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000090"
+          },
+          "etat": {
+            "type": "string",
+            "const": "valide",
+            "example": "valide"
+          },
+          "valide_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-07-01T09:00:00+02:00"
+          },
+          "reste": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "quoi",
+                "pourquoi"
+              ],
+              "properties": {
+                "quoi": {
+                  "type": "string",
+                  "example": "Votre nom, dans les procès-verbaux",
+                  "description": "Ce qui n'est pas effacé."
+                },
+                "pourquoi": {
+                  "type": "string",
+                  "example": "Un procès-verbal est un acte validé : il ne se réécrit pas.",
+                  "description": "La raison, en une phrase."
+                }
+              }
+            },
+            "description": "Ce qui reste, et pourquoi (A1, A5).",
+            "minItems": 1
+          }
+        }
+      },
+      "InscriptionAcp": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "L'inscription de l'ACP, telle qu'elle a été saisie (A2).",
+        "required": [
+          "situation",
+          "transcription_le",
+          "reception_provisoire_le",
+          "piece"
+        ],
+        "properties": {
+          "situation": {
+            "type": "string",
+            "example": "Rue des Tilleuls 1, 1000 Bruxelles"
+          },
+          "transcription_le": {
+            "type": "string",
+            "example": "2015-06-01",
+            "format": "date"
+          },
+          "reception_provisoire_le": {
+            "type": "string",
+            "example": "2015-05-01",
+            "format": "date"
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000072"
+          }
+        }
       }
     },
     "responses": {
@@ -25758,6 +26815,21 @@
                   "action": "Attendez une minute, puis recommencez."
                 }
               }
+            }
+          }
+        }
+      },
+      "Indisponible": {
+        "description": "KoproGo ne répond pas pour le moment. Une demande déjà partie se renvoie avec la même clé : elle ne s'inscrit pas deux fois.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Refus"
+            },
+            "example": {
+              "code": "service_indisponible",
+              "message": "KoproGo ne répond pas pour le moment.",
+              "action": "Réessayez dans quelques minutes."
             }
           }
         }

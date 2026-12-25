@@ -1877,6 +1877,20 @@ class Conception(unittest.TestCase):
         self.refus("422")["compte_ouvert"]["value"]["code"] = "champ_invalide"
         self.vu(v.verifier_contrat(self.api), "« compte_ouvert » : code regle_non_respectee attendu")
 
+    def test_identifiant_sans_nom(self):
+        lot = self.api["components"]["schemas"]["Lot"]["properties"]
+        lot["mandataire"] = {"type": "string", "format": "uuid"}
+        self.vu(v.verifier_contrat(self.api), "mandataire : un identifiant sans nom")
+
+    def test_commune_hors_de_la_recherche(self):
+        fiche = self.api["components"]["schemas"]["FicheModifiee"]["properties"]
+        fiche["commune"] = {"type": "string", "example": "Bruxelles"}
+        self.vu(v.verifier_contrat(self.api), "la commune ne se lit que dans « GET /personnes »")
+
+    def test_panne_sans_reponse_commune(self):
+        del self.op("GET /acps/{acp}/lots")["responses"]["503"]
+        self.vu(v.verifier_contrat(self.api), "/acps/{acp}/lots : pas de réponse 503 commune")
+
     def test_refus_sans_sa_raison(self):
         op = self.op("POST /acps/{acp}/pieces")
         exemples = op["responses"]["422"]["content"]["application/json"]["examples"]
