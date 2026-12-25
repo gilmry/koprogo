@@ -481,7 +481,7 @@ Ces gestes n'ont pas de route (FR-050,
 |---|---|---|
 | Créer la première administratrice | non | il en existe une |
 | Relancer cette création, avec un autre courriel | oui | un compte d'administratrice est ouvert |
-| Ajouter une autre administratrice | oui | il n'en existe aucune ; le courriel est sur la fiche d'une autre personne |
+| Ajouter une autre administratrice | oui | aucune n'a jamais été créée ; le courriel est sur la fiche d'une autre personne |
 | Retirer un second facteur perdu | oui | la personne n'en a pas |
 | Fermer un accès, avec l'adresse vérifiée | oui | le compte de la personne n'est pas ouvert ; l'adresse manque |
 | Rejouer le journal après une restauration | non | le journal est absent, illisible, ou un rang manque |
@@ -489,11 +489,12 @@ Ces gestes n'ont pas de route (FR-050,
 - **Relancer** : la même fiche, jamais une seconde. L'ancien lien est annulé, un nouveau part. Cela vaut aussi quand le
   courriel a été effacé après quatre-vingt-dix jours, et pour l'unique administratrice dont l'accès a été fermé.
 - **Ajouter une administratrice** : si la personne a déjà une fiche, la commande la vise et n'en crée pas d'autre. Sinon elle
-  en crée une, avec un courriel à confirmer. Les administratrices en place sont prévenues par courriel.
+  en crée une, avec un courriel à confirmer. Les administratrices en place sont prévenues par courriel. La commande marche
+  aussi quand il n'en reste aucune : motif et trace restent obligatoires, et personne n'est à prévenir.
 - **Administratrice qui part** : la fermeture de son accès met fin à sa qualité d'administratrice. Ses autres titres ne
   changent pas. Si c'est la dernière, la commande avertit, et ferme. La création se relance alors, et rend la qualité sur
-  la même fiche. Limite de la 0.1.0 : pour donner la place à une autre personne, l'ajouter avant de fermer. La commande le
-  rappelle.
+  la même fiche. Si elle ne revient pas, une autre personne s'ajoute. Ajouter la remplaçante avant de fermer est conseillé,
+  pas obligatoire : la commande le rappelle.
 
 ### Fermer un accès
 
@@ -560,7 +561,7 @@ Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé h
    passée : rejouer deux fois donne le même état. Sessions, liens et jetons de la sauvegarde sont annulés.
 4. **Liste rendue à l'exploitant** : les fiches modifiées depuis la sauvegarde, avec le geste et le moment. Il la transmet à
    l'administratrice, qui refait les gestes utiles. Le service peut rouvrir avant. Les gestes de la commande qui ne se
-   rejouent pas y sont aussi : l'exploitant les refait.
+   rejouent pas y sont aussi, comme un second facteur retiré ou une administratrice ajoutée : l'exploitant les refait.
 
 Une fermeture rejouée efface l'accès et le téléphone. L'adresse vérifiée n'est pas dans le journal : la fiche est donc dans
 la liste. **Limite de la 0.1.0** : une ligne pas encore sortie au moment de la panne est perdue avec la machine. Chaque jour,

@@ -284,8 +284,9 @@ Menace : obtenir un accès d'administratrice, ou faire tomber le second facteur 
   la fonction (« l'administratrice, en personne »), sans nommer personne. Il reste dans la trace, et nulle part ailleurs.
 - **Première administratrice.** Pas de motif à la création : le geste dit déjà pourquoi. Une seule, et c'est la base qui le
   tient. La relancer garde la même fiche, annule l'ancien lien, et se refuse dès qu'un compte d'administratrice est ouvert.
-- **Autre administratrice.** S'il en existe une, une autre commande en ajoute, avec motif et trace. Une fiche existante est
-  visée, jamais doublée. Les administratrices en place reçoivent un courriel.
+- **Autre administratrice.** Une autre commande en ajoute, avec motif et trace, même quand il n'en reste aucune. Elle
+  n'est refusée que si aucune n'a jamais été créée. Une fiche existante est visée, jamais doublée. Les administratrices en
+  place reçoivent un courriel ; s'il n'en reste pas, personne n'est à prévenir.
 - **Administratrice qui part.** La fermeture de son accès met fin à sa qualité d'administratrice. La commande avertit si c'est
   la dernière, et ferme. Pour l'unique, la création relancée la lui rend, sur la même fiche. Ses autres titres ne changent pas.
 - **Unique administratrice.** L'exploitant vérifie lui-même et l'écrit dans le motif. L'annonce ne dit pas qu'elle est la
@@ -323,6 +324,8 @@ KoproGo. » Rien ne part à un courriel à confirmer.
 | Le courriel donné est celui d'une autre fiche : refusé, rien n'est créé | créer la fiche avant de vérifier |
 | L'accès d'une administratrice sur deux est fermé : elle rouvre un compte, et n'est plus administratrice. Aucun avertissement | garder la qualité avec la fiche |
 | L'accès de la dernière est fermé : la commande avertit, et ferme. La création relancée la lui rend, sur la même fiche | refuser la fermeture ; créer une seconde fiche |
+| Il n'en reste aucune : une autre personne s'ajoute, avec motif et trace, sans courriel de prévenance. Sans motif : refusé | refuser l'ajout parce qu'il n'en reste aucune |
+| Aucune n'a jamais été créée : l'ajout est refusé, rien n'a changé | laisser l'ajout créer la première |
 | Après le retrait, la session ouverte de Bruno et ses codes de secours sont refusés | retirer le secret et oublier les sessions, puis oublier les codes |
 | Avec son seul mot de passe, Bruno ne convoque pas et n'appelle pas de fonds | traiter « pas de second facteur » comme « second facteur passé » |
 | Un motif contenant un mot témoin : ce mot est dans la trace, jamais dans l'annonce, le courriel, le journal ni l'écran | recopier le motif dans l'annonce, puis dans le journal |
@@ -382,6 +385,7 @@ Il porte le geste, les identifiants et le moment, jamais le contenu.
 | Journal absent, illisible, ou avec un rang manquant : la commande échoue, le dit, et le serveur ne répond pas « prêt » | tenir un journal absent pour un journal vide |
 | Journal rejoué deux fois : même état, aucune annonce de plus | annoncer à chaque rejeu |
 | La commande liste les fiches modifiées depuis la sauvegarde : identifiants, geste, moment. Aucune : elle le dit | lister sans regarder le moment de la sauvegarde |
+| La même liste porte un second facteur retiré et une administratrice ajoutée depuis la sauvegarde. L'exploitant les refait | ne lister que les fiches |
 | Un nom, un courriel, une adresse et un motif témoins ne sont ni dans le journal, ni dans la liste | écrire la fiche dans le journal |
 | Une ligne de trace se lit à cinq ans et n'existe plus le lendemain. Le compte de l'application ne peut pas la supprimer, même passé ce délai | donner la suppression au compte de l'application ; supprimer sans regarder l'âge |
 
