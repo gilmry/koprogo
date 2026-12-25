@@ -3672,7 +3672,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente",
-        "description": "Sans « vente » : inscrit les premiers titulaires d'un lot. Refusé si le lot en a déjà : tout changement passe par un constat du syndic (C8). Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Toutes les dates sont revérifiées : si la reprise a été corrigée et tombe désormais après l'acte, le refus est le même qu'au constat (C8). Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Seuls passent les appels d'un exercice encore ouvert. Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte, sauf dans un exercice clos, qui ne change jamais : le partage commence alors au premier jour du plus ancien exercice ouvert, ou à la jouissance si elle vient après, et le roulement change de main dans cet exercice (C8). L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite (A5). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
+        "description": "Sans « vente » : inscrit les premiers titulaires d'un lot. Refusé si le lot en a déjà : tout changement passe par un constat du syndic (C8). Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Toutes les dates sont revérifiées : si la reprise a été corrigée et tombe désormais après l'acte, le refus est le même qu'au constat (C8). Une assemblée tenue entre le compromis et l'acte, et inscrite depuis le constat, fait aussi refuser : le refus dit son jour, et le syndic remplace le constat (C8, C13). Sans reprise inscrite, l'ACP part de zéro et la vente se confirme. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Seuls passent les appels d'un exercice encore ouvert. Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte, sauf dans un exercice clos, qui ne change jamais : le partage commence alors au premier jour du plus ancien exercice ouvert, ou à la jouissance si elle vient après, et le roulement change de main dans cet exercice (C8). L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite (A5). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -3782,7 +3782,7 @@
             }
           },
           "422": {
-            "description": "Les parts ne font pas un entier, le constat à confirmer manque, le lot a déjà un titulaire, ou l'acte est d'avant la reprise.",
+            "description": "Les parts ne font pas un entier, le constat à confirmer manque, le lot a déjà un titulaire, l'acte est d'avant la reprise, ou une assemblée manque au constat.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3825,6 +3825,16 @@
                       "message": "L'acte est daté d'avant la reprise des comptes, le 1er juillet 2027. Rien n'est confirmé.",
                       "action": "Demandez au syndic de vérifier la date de l'acte et celle de la reprise.",
                       "regle": "C8"
+                    }
+                  },
+                  "assemblee_oubliee": {
+                    "summary": "Une assemblée tenue entre le compromis et l'acte a été inscrite depuis le constat",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Le constat ne dit rien de l'assemblée du 20 mai 2027, tenue entre le compromis et l'acte. Rien n'est confirmé.",
+                      "action": "Demandez au syndic de remplacer son constat.",
+                      "regle": "C13",
+                      "article": "3.94 § 2"
                     }
                   }
                 }
@@ -4745,7 +4755,7 @@
             }
           },
           "422": {
-            "description": "Les soldes ne correspondent pas aux fonds, ou la reprise ne se corrige plus.",
+            "description": "Les soldes ne correspondent pas aux fonds, ou la reprise ne s'inscrit plus, ni ne se corrige.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4776,6 +4786,24 @@
                       "code": "regle_non_respectee",
                       "message": "Une vente du lot A2 est confirmée : la reprise ne se corrige plus.",
                       "action": "Gardez la reprise inscrite.",
+                      "regle": "C8"
+                    }
+                  },
+                  "premiere_exercice_clos": {
+                    "summary": "Première reprise, alors qu'un exercice est clos",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "L'exercice 2027 est clos : une première reprise ne s'inscrit plus.",
+                      "action": "Continuez sans reprise : l'ACP est partie de zéro.",
+                      "regle": "C8"
+                    }
+                  },
+                  "premiere_vente_confirmee": {
+                    "summary": "Première reprise, alors qu'une vente est confirmée",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Une vente du lot A2 est confirmée : une première reprise ne s'inscrit plus.",
+                      "action": "Continuez sans reprise : l'ACP est partie de zéro.",
                       "regle": "C8"
                     }
                   }
@@ -4943,7 +4971,7 @@
             }
           }
         },
-        "description": "Le syndic, même échu. Une reprise validée ne se modifie pas : une nouvelle la remplace, tant qu'aucun exercice n'est clos et qu'aucune vente n'est confirmée (C8). Elle dit deux montants pour le roulement : celui du jour et, dedans, le permanent (C8). Les charges ordinaires d'avant servent à la réserve minimum (C2). Des travaux appelés avant la reprise et pas encore facturés ne se distinguent pas : la 0.1.0 ne sait pas les suivre à part."
+        "description": "Le syndic, même échu. Une reprise validée ne se modifie pas : une nouvelle la remplace, tant qu'aucun exercice n'est clos et qu'aucune vente n'est confirmée (C8). Une première reprise est refusée dans les deux mêmes cas : sans reprise, l'ACP part de zéro. Elle dit deux montants pour le roulement : celui du jour et, dedans, le permanent (C8). Les charges ordinaires d'avant servent à la réserve minimum (C2). Des travaux appelés avant la reprise et pas encore facturés ne se distinguent pas : la 0.1.0 ne sait pas les suivre à part."
       }
     },
     "/api/v1/acps/{acp}/assemblees": {
@@ -8700,6 +8728,9 @@
                       "lot": "A1",
                       "charge": "0193f0a1-7c00-7000-8000-000000000018",
                       "libelle": "Facture de nettoyage",
+                      "date": "2027-02-01",
+                      "periode_debut": "2027-01-01",
+                      "periode_fin": "2027-01-31",
                       "cle": "quotites",
                       "centimes": 1601,
                       "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, plus un centime d'arrondi, soit 16,01 €",
@@ -8711,6 +8742,9 @@
                       "lot": "A2",
                       "charge": "0193f0a1-7c00-7000-8000-000000000018",
                       "libelle": "Facture de nettoyage",
+                      "date": "2027-02-01",
+                      "periode_debut": "2027-01-01",
+                      "periode_fin": "2027-01-31",
                       "cle": "quotites",
                       "centimes": 1600,
                       "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
@@ -8722,6 +8756,9 @@
                       "lot": "B1",
                       "charge": "0193f0a1-7c00-7000-8000-000000000018",
                       "libelle": "Facture de nettoyage",
+                      "date": "2027-02-01",
+                      "periode_debut": "2027-01-01",
+                      "periode_fin": "2027-01-31",
                       "cle": "quotites",
                       "centimes": 1600,
                       "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
@@ -8733,6 +8770,9 @@
                       "lot": "B2",
                       "charge": "0193f0a1-7c00-7000-8000-000000000018",
                       "libelle": "Facture de nettoyage",
+                      "date": "2027-02-01",
+                      "periode_debut": "2027-01-01",
+                      "periode_fin": "2027-01-31",
                       "cle": "quotites",
                       "centimes": 1600,
                       "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
@@ -8744,6 +8784,9 @@
                       "lot": "C1",
                       "charge": "0193f0a1-7c00-7000-8000-000000000018",
                       "libelle": "Facture de nettoyage",
+                      "date": "2027-02-01",
+                      "periode_debut": "2027-01-01",
+                      "periode_fin": "2027-01-31",
                       "cle": "quotites",
                       "centimes": 1500,
                       "calcul": "100,01 € × 150 / 1 000 = 15,0015 €, soit 15,00 €",
@@ -8755,6 +8798,9 @@
                       "lot": "C2",
                       "charge": "0193f0a1-7c00-7000-8000-000000000018",
                       "libelle": "Facture de nettoyage",
+                      "date": "2027-02-01",
+                      "periode_debut": "2027-01-01",
+                      "periode_fin": "2027-01-31",
                       "cle": "quotites",
                       "centimes": 1500,
                       "calcul": "100,01 € × 150 / 1 000 = 15,0015 €, soit 15,00 €",
@@ -8766,6 +8812,9 @@
                       "lot": "G1",
                       "charge": "0193f0a1-7c00-7000-8000-000000000018",
                       "libelle": "Facture de nettoyage",
+                      "date": "2027-02-01",
+                      "periode_debut": "2027-01-01",
+                      "periode_fin": "2027-01-31",
                       "cle": "quotites",
                       "centimes": 300,
                       "calcul": "100,01 € × 30 / 1 000 = 3,0003 €, soit 3,00 €",
@@ -8777,6 +8826,9 @@
                       "lot": "G2",
                       "charge": "0193f0a1-7c00-7000-8000-000000000018",
                       "libelle": "Facture de nettoyage",
+                      "date": "2027-02-01",
+                      "periode_debut": "2027-01-01",
+                      "periode_fin": "2027-01-31",
                       "cle": "quotites",
                       "centimes": 300,
                       "calcul": "100,01 € × 30 / 1 000 = 3,0003 €, soit 3,00 €",
@@ -8971,6 +9023,9 @@
                           "lot": "A1",
                           "charge": "0193f0a1-7c00-7000-8000-000000000018",
                           "libelle": "Facture de nettoyage",
+                          "date": "2027-02-01",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-01-31",
                           "cle": "quotites",
                           "centimes": 1601,
                           "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, plus un centime d'arrondi, soit 16,01 €",
@@ -8982,6 +9037,9 @@
                           "lot": "A2",
                           "charge": "0193f0a1-7c00-7000-8000-000000000018",
                           "libelle": "Facture de nettoyage",
+                          "date": "2027-02-01",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-01-31",
                           "cle": "quotites",
                           "centimes": 1600,
                           "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
@@ -8993,6 +9051,9 @@
                           "lot": "B1",
                           "charge": "0193f0a1-7c00-7000-8000-000000000018",
                           "libelle": "Facture de nettoyage",
+                          "date": "2027-02-01",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-01-31",
                           "cle": "quotites",
                           "centimes": 1600,
                           "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
@@ -9004,6 +9065,9 @@
                           "lot": "B2",
                           "charge": "0193f0a1-7c00-7000-8000-000000000018",
                           "libelle": "Facture de nettoyage",
+                          "date": "2027-02-01",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-01-31",
                           "cle": "quotites",
                           "centimes": 1600,
                           "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
@@ -9015,6 +9079,9 @@
                           "lot": "C1",
                           "charge": "0193f0a1-7c00-7000-8000-000000000018",
                           "libelle": "Facture de nettoyage",
+                          "date": "2027-02-01",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-01-31",
                           "cle": "quotites",
                           "centimes": 1500,
                           "calcul": "100,01 € × 150 / 1 000 = 15,0015 €, soit 15,00 €",
@@ -9026,6 +9093,9 @@
                           "lot": "C2",
                           "charge": "0193f0a1-7c00-7000-8000-000000000018",
                           "libelle": "Facture de nettoyage",
+                          "date": "2027-02-01",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-01-31",
                           "cle": "quotites",
                           "centimes": 1500,
                           "calcul": "100,01 € × 150 / 1 000 = 15,0015 €, soit 15,00 €",
@@ -9037,6 +9107,9 @@
                           "lot": "G1",
                           "charge": "0193f0a1-7c00-7000-8000-000000000018",
                           "libelle": "Facture de nettoyage",
+                          "date": "2027-02-01",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-01-31",
                           "cle": "quotites",
                           "centimes": 300,
                           "calcul": "100,01 € × 30 / 1 000 = 3,0003 €, soit 3,00 €",
@@ -9048,6 +9121,9 @@
                           "lot": "G2",
                           "charge": "0193f0a1-7c00-7000-8000-000000000018",
                           "libelle": "Facture de nettoyage",
+                          "date": "2027-02-01",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-01-31",
                           "cle": "quotites",
                           "centimes": 300,
                           "calcul": "100,01 € × 30 / 1 000 = 3,0003 €, soit 3,00 €",
@@ -10351,6 +10427,9 @@
                           "lot": "A2",
                           "charge": "0193f0a1-7c00-7000-8000-000000000018",
                           "libelle": "Facture de nettoyage",
+                          "date": "2027-02-01",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-01-31",
                           "cle": "quotites",
                           "centimes": 1600,
                           "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
@@ -10545,6 +10624,9 @@
                           "lot": "A2",
                           "charge": "0193f0a1-7c00-7000-8000-0000000000b5",
                           "libelle": "Charges de l'année 2027, réunies pour l'exemple",
+                          "date": "2027-12-31",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-12-31",
                           "cle": "quotites",
                           "centimes": 79562,
                           "calcul": "11 000,00 € × 160 / 1 000 = 1 760,00 €. 165 jours sur 365, soit 795,62 €",
@@ -10693,6 +10775,9 @@
                           "lot": "A2",
                           "charge": "0193f0a1-7c00-7000-8000-0000000000b5",
                           "libelle": "Charges de l'année 2027, réunies pour l'exemple",
+                          "date": "2027-12-31",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-12-31",
                           "cle": "quotites",
                           "centimes": 96438,
                           "calcul": "11 000,00 € × 160 / 1 000 = 1 760,00 €. 200 jours sur 365, soit 964,38 €",
@@ -10812,6 +10897,9 @@
                           "lot": "A2",
                           "charge": "0193f0a1-7c00-7000-8000-0000000000d2",
                           "libelle": "Charges de l'année 2027, réunies pour l'exemple",
+                          "date": "2027-12-31",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-12-31",
                           "cle": "quotites",
                           "centimes": 176000,
                           "calcul": "11 000,00 € × 160 / 1 000 = 1 760,00 €. Toute l'année 2027 est à Nadia",
@@ -10942,6 +11030,7 @@
                           "lot": "A2",
                           "charge": "0193f0a1-7c00-7000-8000-0000000000d5",
                           "libelle": "Toiture",
+                          "date": "2027-09-15",
                           "cle": "quotites",
                           "centimes": 152000,
                           "calcul": "9 500,00 € × 160 / 1 000 = 1 520,00 €. Appelé avant l'acte : à Nadia",
@@ -11231,6 +11320,9 @@
                           "lot": "A2",
                           "charge": "0193f0a1-7c00-7000-8000-0000000000d2",
                           "libelle": "Charges de l'année 2027, réunies pour l'exemple",
+                          "date": "2027-12-31",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-12-31",
                           "cle": "quotites",
                           "centimes": 176000,
                           "calcul": "11 000,00 € × 160 / 1 000 = 1 760,00 €. Toute l'année 2027 est à Nadia",
@@ -19599,6 +19691,7 @@
           "lot",
           "charge",
           "libelle",
+          "date",
           "cle",
           "centimes",
           "calcul",
@@ -19618,6 +19711,23 @@
           "libelle": {
             "type": "string",
             "example": "Facture de nettoyage"
+          },
+          "date": {
+            "type": "string",
+            "example": "2027-02-01",
+            "format": "date",
+            "description": "La date de la charge. Sans période, une charge ordinaire va à qui jouissait du lot ce jour-là (C13)."
+          },
+          "periode_debut": {
+            "type": "string",
+            "example": "2027-01-01",
+            "format": "date",
+            "description": "Avec « periode_fin » : la période de la charge, si elle en a une. Une charge ordinaire se partage alors au jour près sur cette période (C13)."
+          },
+          "periode_fin": {
+            "type": "string",
+            "example": "2027-01-31",
+            "format": "date"
           },
           "cle": {
             "type": "string",
