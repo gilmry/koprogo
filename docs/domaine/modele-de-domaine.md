@@ -439,6 +439,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Corriger la reprise.** Une nouvelle reprise la remplace. Limite de la 0.1.0 : elle ne se corrige
     plus dès qu'un exercice est clos ou qu'une vente est confirmée. (Décidé par délégation du PO, à
     confirmer par un comptable)
+  - **Sans reprise inscrite.** L'ACP part de zéro, roulement permanent compris. Une vente se constate et
+    se confirme quand même. Une première reprise est alors refusée, comme une correction, dès qu'une vente
+    est confirmée ou qu'un exercice est clos. (Décidé par délégation du PO)
   - **Deux jours.** Le roulement et le changement de solde se jouent au jour de l'acte. Les charges
     ordinaires se partagent au jour de la jouissance (C13). Le décompte montre les deux dates.
     (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste)
@@ -472,6 +475,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Limite de la 0.1.0, un acte d'avant la reprise.** Un acte daté d'avant la reprise des comptes n'est
     pas géré. La confirmation revérifie toutes les dates : si la reprise a été corrigée et tombe désormais
     après l'acte, même refus qu'au constat. (Décidé par délégation du PO)
+  - **Assemblée inscrite après le constat.** Si elle s'est tenue entre le compromis et l'acte (C13), le
+    constat ne dit rien de la procuration pour elle. La confirmation est refusée et nomme l'assemblée par
+    son jour. Le syndic remplace le constat. Toute autre assemblée ne bloque pas. (Décidé par délégation
+    du PO)
   - **Mauvais acheteur ou mauvais droits, après la confirmation.** Le syndic constate un nouveau
     transfert sans compromis, avec l'acte rectificatif comme pièce, et l'administrateur le confirme.
     Il part des titulaires inscrits et prend effet au jour de cet acte rectificatif, comme tout
@@ -550,8 +557,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Ce que chacun lit.** Vendeur et acheteur lisent, chacun dans son décompte, les dates retenues
     pour leur calcul et, pour chaque assemblée tenue entre le compromis et l'acte, la procuration
     retenue. Si un exercice était déjà clos à la confirmation, ils lisent aussi lequel, et le jour où le
-    partage commence (C8). Les deux lisent la même chose. Aucun ne lit ce que l'autre doit ou a payé.
-    (Décidé par délégation du PO, à confirmer par un juriste)
+    partage commence (C8). Les deux lisent la même chose. Chaque part de charge porte la date de la
+    charge, et sa période si elle en a une. (Décidé par délégation du PO) Aucun ne lit ce que
+    l'autre doit ou a payé. (Décidé par délégation du PO, à confirmer par un juriste)
   - **Procuration à vérifier.** Au constat, le produit compare la procuration déclarée à celles
     inscrites pour cette assemblée (G19). Un écart est signalé et ne bloque rien : le calcul suit la
     déclaration. Le syndic voit l'assemblée en cause. L'administrateur voit seulement qu'une
@@ -766,7 +774,9 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   - Le produit conseille d'avoir deux administrateurs, sans l'imposer.
   - La commande crée aussi le premier administrateur, avec un courriel à confirmer (A5). Tant que son
     compte n'est pas ouvert, elle se relance avec un autre courriel : même fiche, ancien lien annulé,
-    motif et trace. S'il existe déjà un administrateur, elle refuse toujours d'en créer un premier.
+    motif et trace. S'il existe déjà un administrateur, elle refuse d'en créer un premier. Une seule
+    exception : la personne ajoutée n'a pas encore ouvert son compte. La création relancée, avec un motif,
+    remplace alors le courriel de cette fiche et n'en crée pas d'autre. (Décidé par délégation du PO)
   - **Autre administrateur** : la commande l'ajoute, avec motif et trace, et les administrateurs en place
     sont prévenus par courriel. Aucune route ne le fait. Quand un administrateur part, son accès est
     fermé, et la commande avertit si c'est le dernier.
