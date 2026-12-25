@@ -182,3 +182,27 @@
 - Tests neufs rouges avant le code et avant le contrat. Dix-sept défauts remis un à un dans une copie, tous refusés.
   L'ancien gate en laissait passer treize. Aucun test existant changé.
 - Verrou, unicité, délai, trace et fermeture sont écrits, pas éprouvés. Aucun code produit, aucune mesure.
+
+## Septième passe : gestes sensibles, adresse, administratrices et restauration
+
+- **Autorisé par** : délégation du PO sur les choix techniques. Base : `e9a8697d`, le 2026-12-25
+
+### Fait
+
+- Contrat : `code_recent_requis`, avec son exemple, sur les neuf routes des gestes sensibles de FR-003. `POST /personnes`
+  corrige aussi une adresse. Une nature d'annonce de plus. Toujours 80 points d'API. Parcours 12 : une adresse corrigée.
+- Gate : un contrôle de plus, `sensibles`, qui compare FR-003, le contrat et `securite.md`.
+- Architecture, ADR 0065, 0068, 0069 et 0071 : fermeture d'un accès, autre administratrice, journal gardé hors de la
+  machine, restauration, garde de cinq ans.
+- `securite.md`, § 5 : table des gestes sensibles, textes d'annonce manquants, tests et défauts.
+- Matrice : douze lectures à relire par le PO, une de plus.
+- Modèle (S3, S4, S5) et PRD (FR-045, 046, 050) : trois règles, telles que décidées, et rien d'autre.
+
+### Prouvé, et pas prouvé
+
+- Onze tests neufs, rouges avant le code. Vingt-six défauts remis un à un dans une copie, tous refusés. L'ancien gate en
+  laissait passer vingt-quatre. Un test existant renforcé, aucun affaibli.
+- Choix à connaître : une table technique de plus, `journal_des_gestes` ; une ligne pas encore sortie au moment d'une panne
+  est perdue ; aucune réponse ne montre l'ancienne adresse.
+- Journal, rejeu, suppression à cinq ans et fermeture sont écrits, pas éprouvés. Sluis n'a rien garanti encore. Aucun code
+  produit, aucune mesure. Les stories et la maquette ne sont pas reprises.
