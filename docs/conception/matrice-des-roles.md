@@ -105,9 +105,25 @@ titulaires, jusqu'à sa confirmation, jamais le motif (C8).
 - **Qui a inscrit un constat ne le confirme pas**, même remplacé ou « sans suite », quels que soient ses titres au moment de
   confirmer. Une autre administratrice confirme, ajoutée au besoin par la commande du serveur (C8, S5).
 - **Elle confirme les personnes du constat**, ni plus, ni moins. Une fiche rattachée à un nom sans fiche porte ce nom (C8).
-- **Lot né d'une correction de l'acte de base** : avant le premier titre de syndic, elle en inscrit les titulaires, et tous sont
+- **Lot ajouté à l'acte de base**, neuf ou né d'une correction : avant le premier titre de syndic, elle en inscrit les
+  titulaires. Pour une correction, tous sont
   prévenus. Après, il garde ceux de son lot d'origine, ou passe par un constat (B2).
-- **Titulaires oubliés**, sur un lot qui n'en a jamais eu et ne naît pas d'une correction : elle les inscrit, et tous sont prévenus.
+- **Titulaires oubliés**, sur un lot qui n'en a jamais eu et était dans l'acte avant ce titre : elle les inscrit, et tous sont
+  prévenus.
+- **Le courriel de la fiche** est celui du constat, ou aucun (C8).
+
+**Une autre personne administratrice** agit, sans droit de plus pour personne, quand :
+
+| Geste | Qui ne le fait pas | Règle |
+|---|---|---|
+| Inscrire ou confirmer un titre | qui a tenu la séance, déposé son PV ou la requête, ou préparé la délégation. Exceptions : un jugement, toujours ; un PV d'avant l'inscription de l'ACP et le ROI, jusqu'au premier titre de syndic | T10 |
+| Figer un acte de base, après le premier titre de syndic | qui a écrit ou corrigé son brouillon | B2 |
+| Confirmer un titulaire | qui a inscrit un constat du dossier | C8 |
+| Inscrire le mandataire d'un lot | la personne à inscrire | B3, S3 |
+| Inscrire un titre, un lot, une vente | la personne concernée | S3 |
+| Changer le courriel ou l'adresse d'une administratrice | toute administratrice ; la commande du serveur le fait | A5, S5 |
+
+La case « oui » de la matrice ne suffit pas : le serveur relit qui a agi, sous le verrou de l'ACP.
 
 Inscrire les règles propres : le syndic y inscrit aussi les deux comptes de l'ACP. Un nouveau compte sert sept
 jours après son inscription, le premier tout de suite. Tous sont prévenus aussitôt (C1).
@@ -297,12 +313,13 @@ seule à dire qui la poste ; les autres documents y renvoient, et le gate la rel
 **Courriel ou adresse d'une fiche** : ces gestes demandent un motif et un code de moins de quinze minutes. Un geste change une
 seule chose. Une fois le compte ouvert, la personne seule change son courriel et son adresse, par `PUT /moi/coordonnees` (A5).
 
-**Code de moins de quinze minutes** : le titre ne suffit pas pour un geste sensible. La liste et ses neuf routes sont dans
+**Code de moins de quinze minutes** : le titre ne suffit pas pour un geste sensible. La liste et ses treize routes sont dans
 [sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir).
 
 **Hors de cette matrice** : créer la première administratrice et relancer cette création tant que son compte n'est pas
 ouvert, ajouter une autre administratrice, retirer un second facteur perdu, fermer un accès, retirer le contenu d'une pièce
-déposée à tort, corriger l'orthographe d'un nom, rejouer le journal après une restauration. La fermeture de son accès met fin
+déposée à tort, corriger l'orthographe d'un nom, corriger l'adresse d'une
+administratrice dont le compte n'est pas ouvert, rejouer le journal après une restauration. La fermeture de son accès met fin
 à la qualité d'administratrice. Aucun rôle ne le peut dans KoproGo.
 Seule la personne qui exploite le serveur le fait, par une commande (FR-050,
 [ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#neuvième-amendement-du-2026-12-25)).
@@ -379,6 +396,11 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent et la comma
 | L'administratrice confirme exactement les personnes du constat | délégation du PO, C8 |
 | Le syndic voit la fiche retenue après la confirmation seulement | délégation du PO, C8 |
 | Un nouveau titre de syndic ne constate que quinze jours après son annonce | délégation du PO, C8 |
+| Qui a préparé un titre ne le confirme pas ; une autre administratrice le fait | délégation du PO, T10 |
+| Après le premier titre de syndic, qui a écrit ou corrigé un acte de base ne le valide pas | délégation du PO, B2 |
+| Une administratrice ne s'inscrit pas comme mandataire d'un lot ; chaque titulaire est prévenu | délégation du PO, B3, S3 |
+| Le courriel et l'adresse d'une administratrice changent par la commande du serveur, tant que son compte n'est pas ouvert | délégation du PO, A5, S5 |
+| Constater, clore un titre, figer un acte de base et inscrire un mandataire demandent un code récent | délégation du PO, A5 |
 | Après le premier titre de syndic, un lot corrigé garde ses titulaires ou passe par un constat | délégation du PO, B2 |
 | Tous sont prévenus des titulaires inscrits sans constat sur un lot né d'une correction ou oublié | délégation du PO, S4 |
 | La commande du serveur corrige un nom sur pièce, orthographe seulement | délégation du PO, S5 |

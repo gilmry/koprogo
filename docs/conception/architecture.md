@@ -213,8 +213,12 @@ ou encore à confirmer.
   premier jour où ce titre permet un constat **ne se stocke pas** : il se calcule (« Constater », plus bas).
 - **« Un premier titre de syndic a été inscrit »** se déduit des titres de l'ACP, même clos. Un titre préparé et pas encore
   confirmé ne compte pas. Un titre ne s'efface jamais : la réponse ne repasse jamais à non (B2).
-- **Un lot renuméroté** garde son identifiant : titulaires, montants et constats le suivent. **Un lot né d'une correction** se
-  reconnaît dans la chaîne des actes de base : absent de l'acte remplacé, présent dans l'acte corrigé (B2).
+- **L'auteur de chaque préparation** est gardé, par personne et non par titre : chaque envoi et chaque correction d'un brouillon
+  d'acte de base ; chaque geste de la séance ; le dépôt du PV et celui de la requête ; la délégation. Ces lignes ne se corrigent
+  pas (B2, T10).
+- **Un lot renuméroté** garde son identifiant : titulaires, montants et constats le suivent. Un numéro déjà dans l'acte remplacé
+  désigne toujours le même lot. **Un lot ajouté**, neuf ou né d'une correction, se reconnaît dans la chaîne des actes de base :
+  absent de l'acte remplacé, présent dans le nouveau. Le jour de validation de cet acte se compare au premier titre de syndic (B2).
 - **Une détention corrigée** reste, close et citée par celle qui la corrige (`corrige`). Une lecture à une date passée montre la
   bonne personne, et dit qu'une correction a été faite depuis (FR-044).
 - **Une saisie remplacée** (inscription de l'ACP, acte de base, budget antérieur, reprise) est une ligne de plus, qui cite
@@ -274,10 +278,10 @@ ou encore à confirmer.
 ### Des gestes d'une même ACP, l'un après l'autre
 
 Constater une vente ou une correction des premiers titulaires, la dire sans suite, la confirmer, inscrire les titulaires d'un
-lot, valider ou remplacer un acte de base, clore un exercice, inscrire ou corriger la reprise, remplacer un budget antérieur ou
+lot, écrire, corriger, valider ou remplacer un acte de base, clore un exercice, inscrire ou corriger la reprise, remplacer un budget antérieur ou
 l'inscription de l'ACP, inscrire une assemblée ou changer son jour, valider ou annuler une charge, inscrire une note de crédit,
-envoyer des appels, inscrire un paiement, inscrire, confirmer ou clore un titre de syndic, changer le représentant d'une société
-syndic : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de
+envoyer des appels, inscrire un paiement, signer un PV, inscrire, confirmer ou clore un titre, changer le représentant d'une
+société syndic, changer le courriel d'un syndic dont le compte n'est pas ouvert : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de
 l'ACP.
 
 ```
@@ -288,6 +292,9 @@ l'ACP.
 - **Un seul verrou, pris avant de lire l'état.** Un verrou par vente ne suffit pas : une clôture regarde toutes les ventes,
   et deux verrous pris dans un ordre différent se bloqueraient. La fin de la chaîne de preuve se tient déjà ACP par ACP
   ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md)) : ces gestes passaient déjà l'un après l'autre à la fin.
+- **Un geste sur une fiche prend d'abord le verrou de la fiche.** Pour un syndic, ou le représentant d'une société syndic, il
+  prend ensuite celui de chaque ACP où ce titre est inscrit, dans l'ordre de leurs identifiants. Aucun geste ne les prend dans
+  l'autre sens.
 - **Une transaction par geste.** Refusé, rien n'a changé. Aucun appel vers l'extérieur sous ce verrou, sauf la signature.
 
 | Envoyés ensemble | Qui passe d'abord | Ce qui arrive |
@@ -317,10 +324,14 @@ l'ACP.
 | Titre de syndic clos et constat | la clôture du titre | le constat est refusé : le titre ne le permet plus (403) |
 | | le constat | il est inscrit, et se confirme |
 | Constat remplacé et confirmation par la même personne | l'un ou l'autre | la confirmation est refusée : cette personne a inscrit un constat du dossier (403) |
-| Premier titre de syndic et acte de base corrigé | le titre | l'acte suit la règle d'après ce titre (B2) |
-| | l'acte | il suit la règle d'avant. Le titre s'inscrit ensuite |
-| Premier titre de syndic et titulaires inscrits sans constat, sur un lot né d'une correction | le titre | l'inscription est refusée : un constat est attendu (422) |
-| | l'inscription | elle passe, et tous sont prévenus |
+| Premier titre de syndic et validation d'un acte de base | le titre | l'acte suit la règle d'après ce titre (B2) : qui l'a écrit ou corrigé ne le valide pas (403) |
+| | la validation | elle suit la règle d'avant. Le titre s'inscrit ensuite |
+| Validation d'un acte de base et correction de son brouillon | la validation | la correction est refusée : l'acte n'est plus un brouillon (409) |
+| | la correction | la validation est refusée : le brouillon a changé (409). Relu, il se valide par une personne qui n'y a pas touché |
+| Premier titre de syndic et titulaires d'un lot déjà dans l'acte | le titre | l'inscription passe, et tous sont prévenus |
+| | l'inscription | elle passe. Le titre s'inscrit ensuite |
+| Courriel d'un syndic changé et constat | le courriel | le délai est reparti : le constat est refusé (403) |
+| | le constat | il est inscrit, et se confirme |
 | Acte de base corrigé et constat sur un lot | l'acte | le constat est vérifié sur les lots du nouvel acte |
 | | le constat | le lot ne se divise pas (422). Renuméroté, il reste le même lot : le constat se confirme ensuite |
 | Deux corrections de l'acte de base | l'une | l'autre remplace un acte qui n'est plus le dernier : refusée (409) |
@@ -331,12 +342,26 @@ premiers. Ensuite, tout changement passe par un constat du syndic : vente, autre
 titulaires (C8). Un lot né d'une division a déjà les siens : ceux du lot divisé (B2). Aucun appel ne part tant qu'un lot n'a pas
 de titulaire (C8). Après le premier titre de syndic :
 
-- un lot qui n'en a jamais eu, et qui ne naît pas d'une correction de l'acte de base, s'inscrit encore ainsi ;
-- un lot né d'une correction prend les titulaires de son lot d'origine. Sinon, il passe par un constat de correction : l'inscription
-  est refusée (422).
+- un lot qui n'en a jamais eu, et qui était déjà dans l'acte de base avant ce titre, s'inscrit encore ainsi ;
+- un lot ajouté par un acte validé depuis, né d'une correction, prend les titulaires de son lot d'origine. S'ils sont autres, ou
+  si le lot est neuf et ne vient d'aucun autre, il passe par un constat de correction, même après une clôture. L'inscription
+  directe est refusée (422). L'écran le dit avant la validation de l'acte.
 
 Dans le premier cas, et pour un lot né d'une correction avant ce titre, l'annonce `titulaires_inscrits` part à tous. Elle dit le
 lot et le jour, sans nommer personne (S4).
+
+**Valider un acte de base** : le premier acte, un acte modificatif ou une erreur de saisie.
+
+- **L'auteur de chaque écriture** est gardé avec le brouillon : qui l'a envoyé, puis qui l'a corrigé. C'est la personne, jamais son
+  titre. Corriger ajoute un auteur, n'en retire aucun.
+- **Après le premier titre de syndic**, tout acte de base est validé par une personne qui n'est pas dans cette liste, même si seule
+  la date d'effet change (B2). Sinon 403 `titre_insuffisant`, et l'acte reste un brouillon. Un brouillon écrit avant ce titre et
+  validé après suit la même règle. Un nouveau brouillon part d'une liste vide.
+- **Un numéro de l'acte remplacé garde l'identifiant de son lot**, dans tout acte qui le remplace. Si `issu_de` donne ce numéro à un
+  autre lot : 422 `regle_non_respectee`. Un lot réuni à un autre peut garder le sien.
+- **Ce que le cas d'usage reçoit** : l'`AccesRegistre`, avec la personne connectée, l'acte et la version lue. **Ce qu'il relit sous le
+  verrou** : la version du brouillon, ses auteurs, l'existence d'un premier titre de syndic, l'acte remplacé et ses lots, les
+  constats qui attendent.
 
 **Corriger l'acte de base** (« erreur de saisie ») : les règles sur les lots se vérifient à l'envoi, puis de nouveau à la
 **validation**, sous le verrou. Après le premier titre de syndic (B2) :
@@ -345,6 +370,38 @@ lot et le jour, sans nommer personne (S4).
 2. un seul lot cite l'ancien, sous un numéro neuf : c'est le même lot. Il garde identifiant, titulaires et montants ;
 3. un lot déjà inscrit en remplace un autre s'il a les mêmes titulaires, avec les mêmes droits : sinon 422, et les deux
    lots sont nommés.
+
+**Inscrire ou confirmer un titre** (T10) :
+
+```
+ administratrice ──► code récent ──► forme ──► verrou de l'ACP
+   0. est-ce un titre pour elle-même ? 403
+      a-t-elle préparé ce titre ? 403 titre_insuffisant
+   1. le titre, sa pièce ; preuve
+   2. annonce
+```
+
+| D'où vient le titre | Qui l'a préparé |
+|---|---|
+| une assemblée tenue dans KoproGo | qui a tenu la séance, déposé son PV, ou déposé la requête de convocation |
+| une délégation | qui l'a préparée |
+| un PV d'avant l'inscription de l'ACP, ou le ROI | personne, jusqu'au premier titre de syndic ; ensuite, qui l'a déposé |
+| un jugement | personne |
+
+- **Ouvrir la séance, noter une présence, un vote, produire le PV ou le signer** : chacun de ces gestes, c'est tenir la séance.
+- **Ce que le cas d'usage reçoit** : l'`AccesRegistre`, avec la personne connectée, la pièce, et le titre préparé s'il est cité.
+- **Ce qu'il relit sous le verrou** : le titre préparé, l'assemblée ou la délégation dont il vient, la pièce et sa nature, les
+  auteurs de chacun, et l'existence d'un premier titre de syndic. Le lien se cherche par le titre cité **et** par la pièce : ne pas
+  citer le titre préparé ne change rien.
+- **L'auteur est une personne**, gardée avec le geste. Le titre sous lequel elle a agi ne compte pas. Les auteurs d'une séance, d'un
+  dépôt et d'une délégation sont écrits avec eux, et ne se corrigent pas.
+
+**Inscrire le mandataire d'un lot** (B3) : le cas d'usage reçoit l'`AccesRegistre`, avec la personne connectée. Si elle est la
+mandataire à inscrire : 403. Sous le verrou, il relit les titulaires du lot. L'annonce `mandataire_inscrit` part à chacun d'eux.
+
+**Annoncer aux personnes concernées** : `decision_annulee` part à tous les copropriétaires, pour une décision annulée ou réformée par
+un jugement (A7). `paiement_contre_passe` part à la seule personne concernée, et le courriel n'a pas de montant (C16). Chacune est
+écrite dans la transaction du geste.
 
 **Clore un exercice**, sous ce verrou, dans l'ordre ci-dessous. Un constat inscrit retient la clôture, jamais le délai d'un nouveau
 syndic (C20) :
@@ -392,6 +449,11 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
   non. Dire qu'une fiche le porte déjà n'est permis qu'à l'administratrice, et seulement ici.
 - **Règles relues sous le verrou** : la version lue est-elle la bonne ? sinon `etat_change`. Le compte est-il encore
   fermé ? Le courriel est-il libre ? C'est la contrainte de la base qui tranche, pas une lecture faite avant.
+- **Fiche d'une administratrice** : refusé (422), compte ouvert ou non. Le cas d'usage reçoit l'`AccesRegistre` et relit sous le verrou
+  de la fiche si la personne visée est administratrice. La commande du serveur fait ce geste (§ 9 bis).
+- **Fiche d'un syndic**, ou du représentant d'une société syndic, compte pas ouvert : un courriel ajouté, remplacé ou retiré est annoncé
+  à tous les copropriétaires de chaque ACP où ce titre est inscrit, sans montrer le courriel. Le délai du syndic repart de
+  cette annonce (A5, C8). La première inscription n'est pas un ajout.
 - **Écriture** : courriel, ancien lien annulé, nouveau lien, trace, annonces et courriel en file, en une transaction.
   Refusé, rien n'a changé : ni la fiche, ni l'ancien lien, ni la trace.
 - **L'usage du lien prend le même verrou.** Le lien d'abord, le compte est ouvert et le geste est refusé. Le geste d'abord,
@@ -420,6 +482,8 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
   l'`Horloge`. Jamais un jour envoyé par l'écran. Le domaine calcule le premier jour permis, à partir des titres et des annonces
   relus sous le verrou. L'accès dit qui agit, il ne dit pas que le délai est passé.
 - **Le calcul** : quinze jours après le plus tardif de deux jours, celui de l'annonce et celui où l'ACP a son premier titulaire.
+  L'annonce est celle du titre, ou celle du dernier courriel changé avant l'ouverture du compte. Après une restauration, un titre
+  inscrit de nouveau ou un courriel ressaisi fait repartir le délai, sans exception.
   Jours du calendrier, heure de Bruxelles. Annonce le 1er avril : possible dès le 16.
 - **Une suite de mandats sans interruption** compte comme un seul titre : le suivant commence au plus tard le lendemain de la fin
   du précédent, pour la même personne. Un délai en cours continue. Un titre clos pour erreur n'ouvre aucune suite. Le représentant
@@ -452,8 +516,11 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
   règle à lui seul : le domaine compare, et rend le refus. Les titres de la personne ne comptent pas.
 - **Les personnes du constat** : une comparaison d'ensembles, personne, droit et part. Ni une de plus, ni une de moins. Une fiche
   citée au constat se compare par son identifiant. Un nom sans fiche se compare au nom de la fiche rattachée, par une seule
-  fonction du domaine : sans majuscules, accents, espaces ni traits d'union. Le refus est le même dans tous les cas. Il ne dit pas
+  fonction du domaine : sans majuscules, accents, espaces, traits d'union ni apostrophes, droites ou courbes. Le refus est le même dans tous les cas. Il ne dit pas
   quelle personne diffère.
+- **Le courriel** : si le constat en donne un, la fiche rattachée porte le même, ou aucun. Les majuscules ne comptent pas. Un autre
+  courriel : le même refus que pour une autre personne. Si le constat n'en donne pas, une fiche inscrite depuis ce constat n'en
+  porte pas à la confirmation. Il s'ajoute ensuite (A5). Fiche et constat se relisent sous le verrou.
 - **La fiche retenue** se lit par le syndic parmi les titulaires du lot, après la confirmation. Avant, aucune réponse ne la montre.
 - **Quels appels changent de mains** : un appel ordinaire parti au nom du vendeur le jour de l'acte ou après (C8), et un
   appel extraordinaire que C13 donne à l'acheteur. Un appel d'un exercice clos reste où il est. Un appel « passé »
@@ -489,7 +556,7 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 
 - **Rien n'est rendu ni appelé** au titre du roulement : la base du calcul ne change pas, seul son porteur change.
 - **Elle peut précéder la reprise.** Celle-ci s'inscrit alors au nom de la bonne personne.
-- **Un lot sans titulaire**, né d'une correction de l'acte de base, se constate par la même route, même après une clôture (C8).
+- **Un lot sans titulaire**, ajouté à l'acte de base après le premier titre de syndic, neuf ou né d'une correction, se constate par la même route, même après une clôture (C8).
 - **Lots nés d'une division** : corriger le lot divisé corrige aussi les leurs, sauf ceux d'un lot constaté à part : il les
   garde. Refusé si l'un d'eux a changé de mains (B2).
 - **Un constat de correction répond 201**, comme tout constat créé. Seul « sans suite » répond 200.
@@ -540,7 +607,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | Gate | Prouve | Quand |
 |---|---|---|
 | `secrets` | aucun secret dans le dépôt | déjà |
-| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; codes de refus cités par les documents ; code récent sur chaque geste sensible de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; douze parcours joués sur le contrat et la matrice ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
+| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; codes de refus cités par les documents ; code récent sur chaque geste sensible de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; douze parcours joués sur le contrat et la matrice, où qui prépare un titre ne le confirme pas et qui écrit un acte de base ne le valide pas ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
 | `contrat`, `conformite` | code, écran et serveur suivent le contrat | squelette |
@@ -558,7 +625,8 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 - « Vivant » et « prêt », hors du contrat public.
 - Mesures sur un port interne : durée des réponses, refus par règle, courriels en attente, âge de la
   dernière preuve, résultat de la vérification quotidienne des chaînes.
-- Trois alertes à donner à Sluis : chaîne rompue, coffre injoignable, file de courriels bloquée.
+- Trois alertes à donner à Sluis : chaîne rompue, coffre injoignable, file de courriels bloquée. Chacune arrive à une personne
+  nommée ([ADR 0071](../adr/0071-livraison-a-sluis.md#sixième-amendement-du-2026-12-25)).
 - Le plan de gestion des vulnérabilités est un livrable à part, à écrire avant la première recette.
 
 ## 9. Données et flux
@@ -598,8 +666,14 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 |---|---|---|---|---|
 | navigateur → serveur | HTTPS | ce que le titre permet | oui | contrat d'API |
 | serveur → bases | PostgreSQL | toutes les données | oui, exigé hors développement | ADR 0065 |
-| serveur → coffre | HTTPS | clés enveloppées, empreintes à signer | oui | ADR 0067, 0069 |
+| serveur → coffre | HTTPS | clés à envelopper ou à ouvrir, empreintes à signer. Jamais une donnée | oui | ADR 0067, 0069 |
 | serveur → fichiers | HTTPS (S3) | pièces déjà chiffrées | oui | ADR 0069 |
+| serveur → relais de courriel | SMTP avec TLS | la file des courriels, vidée par le travail de fond, après la transaction qui l'a écrite | oui | FR-046 |
+| commande du serveur → bases, coffre, fichiers | comme le serveur | ce que le geste change, et sa trace | oui | FR-050, ADR 0069 |
+| commande du serveur → relais de courriel | aucun : elle écrit dans la file, le serveur envoie | lien d'activation, annonces | sans objet | FR-050 |
+| serveur et commande → journal hors de la machine | sortie standard, lue par Sluis | rang, geste, identifiants, moment | selon Sluis | FR-045, ADR 0071 |
+| journal hors de la machine → commande | fichier, après une restauration seulement | les mêmes lignes | selon Sluis | FR-045, ADR 0071 |
+| horloge de la machine → serveur et commande | appel du système | l'heure. Aucune heure ne vient de l'écran | sans objet | FR-003, C8, ADR 0071 |
 
 ### Flux externes
 
@@ -674,6 +748,7 @@ Ces gestes n'ont pas de route (FR-050,
 | Retirer un second facteur perdu | oui | la personne n'en a pas |
 | Fermer un accès, avec l'adresse vérifiée | oui | le compte de la personne n'est pas ouvert ; l'adresse manque |
 | Retirer le contenu d'une pièce déposée à tort | oui | la pièce est inconnue, ou déjà retirée |
+| Corriger l'adresse d'une administratrice | oui | son compte est ouvert ; la fiche n'est pas celle d'une administratrice |
 | Corriger l'orthographe d'un nom, sur pièce | oui | la personne ou la pièce est inconnue ; la pièce est effacée ; la pièce manque ; le nom est vide |
 | Rejouer le journal après une restauration | non | le journal est absent, illisible, ou un rang manque |
 
@@ -683,6 +758,11 @@ Ces gestes n'ont pas de route (FR-050,
 - **Ajouter une administratrice** : si la personne a déjà une fiche, la commande la vise et n'en crée pas d'autre. Sinon elle
   en crée une, avec un courriel à confirmer. Les administratrices en place sont prévenues par courriel. La commande marche
   aussi quand il n'en reste aucune : motif et trace restent obligatoires, et personne n'est à prévenir.
+- **Courriel et adresse d'une administratrice** : cette commande seule les change, tant que le compte n'est pas ouvert. Le courriel, par
+  la création relancée. L'adresse, par son propre geste : l'exploitant poste l'avis à l'ancienne et à la nouvelle. Compte
+  ouvert, la personne les change elle-même. Si elle ne le peut plus, son accès se ferme, puis la commande lui rend sa qualité avec un
+  autre courriel (A5, S5).
+- **Courriel d'un syndic au compte pas ouvert**, changé par la commande : même annonce et même délai que par la route (§ 4).
 - **Administratrice qui part** : la fermeture de son accès met fin à sa qualité d'administratrice. Ses autres titres ne
   changent pas. Si c'est la dernière, la commande avertit, et ferme. La création se relance alors, et rend la qualité sur
   la même fiche. Si elle ne revient pas, une autre personne s'ajoute. Ajouter la remplaçante avant de fermer est conseillé,
@@ -754,7 +834,8 @@ ou un autre titre.
 - **Trace** : une ligne dans `gestes_du_serveur`, en ajout seul, que la base refuse de modifier ou de supprimer au compte
   de l'application. Le geste, l'identifiant de la personne ou de la pièce, le moment, le
   motif. Ni nom, ni courriel, ni secret, ni lien. La commande demande de ne nommer personne dans le motif.
-- **Journal** : le geste, l'identifiant et le moment. Jamais le motif, qui est un texte libre.
+- **Journal** : le geste, l'identifiant et le moment. Jamais le motif, qui est un texte libre. Ce que le journal porte en tout est
+  plus bas, « Après une restauration ».
 - **À l'écran de la commande** : l'issue, l'identifiant et les listes dites ici. Le lien d'activation part par courriel
   seulement.
 
@@ -784,17 +865,32 @@ Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé h
                                    └──► liste ──► gestes de la commande refaits ──► marque retirée ──► réouverture
 ```
 
+| Ce que le journal note, par geste, identifiants et moment | Au rejeu |
+|---|---|
+| effacement, accès fermé | refait |
+| fin d'un titre ou d'une délégation | refaite. Un titre que la sauvegarde ne connaît pas s'inscrit de nouveau (FR-004). Pour un copropriétaire qui n'avait plus de lot, seul son accès à l'ACP se ferme |
+| mot de passe, second facteur, codes de secours changés ; code de secours utilisé | l'ancien ne sert plus. L'accès se rouvre par « mot de passe oublié » ou par un nouveau second facteur |
+| courriel changé | la fiche n'en a plus, et son compte n'est plus ouvert. L'administratrice en saisit un autre ; pour une administratrice, la commande |
+| second facteur retiré par la commande | refait |
+| administratrice ajoutée, son adresse corrigée, pièce retirée, nom corrigé | dans la liste de l'exploitant |
+| geste sur une fiche | dans la liste, pour l'administratrice |
+
+Les lignes sont écrites dans la transaction du geste, par la route comme par la commande. Aucune ne porte de contenu : un courriel
+changé se note, il ne se lit pas.
+
 1. **Marque** : la restauration la pose avant de démarrer le serveur. Tant qu'elle y est, il ne se dit pas « prêt ».
 2. **Lecture** : le journal reprend au rang qui suit le dernier de la base. Absent, illisible ou troué : tout s'arrête.
-3. **Rejeu** : les effacements et les fermetures, dans l'ordre des rangs, en une transaction. Une ligne déjà dans la base est
+3. **Rejeu** : la table ci-dessus, dans l'ordre des rangs, en une transaction, sans nouvelle annonce. Une ligne déjà dans la base est
    passée : rejouer deux fois donne le même état. Sessions, liens et jetons de la sauvegarde sont annulés.
 4. **Liste rendue à l'exploitant**, avec le geste, les identifiants et le moment :
-   - les gestes de la commande qui ne se rejouent pas : second facteur retiré, administratrice ajoutée, pièce retirée, nom
-     corrigé. L'exploitant les refait **avant** la réouverture. Le journal ne dit ni le nom, ni le motif : il les redonne ;
+   - les gestes de la commande qui ne se rejouent pas : administratrice ajoutée, son adresse corrigée, pièce retirée,
+     nom corrigé. L'exploitant les refait **avant** la réouverture. Le journal ne dit ni le nom, ni le motif : il les redonne ;
    - les fiches modifiées depuis la sauvegarde : il les transmet à l'administratrice, qui refait les gestes utiles, au
      besoin après la réouverture.
 5. **Marque retirée** : aussitôt, si la liste ne porte aucun geste de la commande. Sinon, l'exploitant les refait, puis le
    confirme à la commande, qui retire la marque.
+
+**Quinze jours** : le délai repart pour un syndic dont le titre est inscrit de nouveau, ou dont le courriel est ressaisi (C8).
 
 Une fermeture rejouée efface l'accès et le téléphone. L'adresse vérifiée n'est pas dans le journal : la fiche est donc dans
 la liste. **Limite de la 0.1.0** : une ligne pas encore sortie au moment de la panne est perdue avec la machine. Chaque jour,
