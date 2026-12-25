@@ -1430,8 +1430,8 @@ lots.
     moyen que celui de la demande, et avec des coordonnées connues avant elle. La demande est la pièce, ou
     lui est jointe. Bruno déclare avoir confirmé, et quand. (Décidé par délégation du PO)
     - Paul en est prévenu, sans montant ni IBAN (FR-046). Le conseil voit « autre compte » et le lot. Une
-      pièce qui montre un IBAN ne lui est pas ouverte : il voit qu'elle existe. (Décidé par délégation du
-      PO)
+      pièce qui montre un IBAN ne lui est pas ouverte : il voit qu'elle existe. Le commissaire a la même
+      limite (FR-035). (Décidé par délégation du PO)
     - Compte d'origine inconnu ou fermé, ou paiement en espèces : la même demande confirmée suffit. (Décidé
       par délégation du PO)
   - **Somme due sans appel.** Un solde de départ, un écart de clôture ou le roulement appelé à l'acheteur se
@@ -1487,6 +1487,9 @@ lots.
     les deux fonds, créances et dettes de chacun.
   - Il s'exporte en entier, dans un format ouvert, pour changer d'outil. Chaque mouvement y
     garde son origine : lot, charge, appel, nature, fondement. (Décidé par délégation du PO)
+  - Le commissaire lit les pièces des comptes, sauf une : celle d'un avoir rendu sur un autre compte, car
+    elle montre un IBAN. Il lit le montant, la date, le motif, et qu'une demande écrite existe et a été
+    confirmée. (Décidé par délégation du PO, à confirmer par un comptable)
   - Trésorerie et sommes dues à l'ACP égalent les deux fonds et les dettes, à toute date. Les dettes
     sont celles de la reprise et les charges validées, pas encore payées.
   - L'état montre à part le roulement permanent et les frais extraordinaires pas encore terminés.
@@ -1570,7 +1573,8 @@ lots.
     2027 ne change plus ; reprise inscrite à zéro, puis la même clôture passe ; note de 500,00 € sur 2027,
     inscrite en 2028 : la clôture de 2028 la rend à qui avait porté la charge, et 2027 ne change pas.
   - `@security` : le conseil et le commissaire lisent les pièces que leur titre ouvre (FR-034, FR-040) et
-    n'écrivent que leur rapport ; le syndic n'en dépose pas.
+    n'écrivent que leur rapport ; le syndic n'en dépose pas ; Lin, commissaire, lit les 96,00 € rendus à
+    Paul sur un autre compte et la demande confirmée le 3 mai, sans ouvrir la pièce.
 
 #### FR-036 : Inscrire un contrat
 - **En tant que** syndic, **je veux** inscrire les contrats de l'ACP, **afin de**

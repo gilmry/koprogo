@@ -217,7 +217,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   L'assemblée peut lui confier, aux deux tiers, des actes déterminés, pour un an.
   (Loi, 3.90 § 4)
 - **M22.** Le rapport de contrôle est déposé par le conseil ou par le commissaire aux
-  comptes, jamais par le syndic. (PO)
+  comptes, jamais par le syndic. (PO) Tous deux lisent les pièces des comptes, sauf celle qui montre l'IBAN
+  d'une personne remboursée sur un autre compte (C19). (Décidé par délégation du PO)
 
 ## 5. La vie d'un acte
 
@@ -975,7 +976,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       et quand. (Décidé par délégation du PO)
     - **Qui le sait.** La personne est prévenue, sans montant ni IBAN. Le conseil voit qu'il s'agit d'un autre
       compte, avec le lot. Une pièce qui montre un IBAN ne lui est pas ouverte : il voit qu'elle existe.
-      (Décidé par délégation du PO)
+      (Décidé par délégation du PO) Le commissaire a la même limite : il lit le montant, la date, le motif, et
+      qu'une demande écrite existe et a été confirmée. (Décidé par délégation du PO, à confirmer par un
+      comptable)
     - **Compte d'origine inconnu ou fermé, ou paiement en espèces** : la même demande confirmée suffit.
       (Décidé par délégation du PO)
 - **C20.** Un exercice dure douze mois. Le ROI fixe son début, sinon c'est le 1er janvier.
@@ -1438,4 +1441,5 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
 15. Une somme due sans appel, comme un solde de départ ou un écart de clôture, est-elle payable tout de suite,
     sans date limite ? Suffit-il de la montrer à part dans l'appel suivant ? (C19)
 16. Un avoir se rend-il au compte d'où l'argent est venu, et à un autre sur demande confirmée ? Que garder comme
-    pièce ? (C19)
+    pièce ? Pour contrôler, suffit-il au commissaire de lire le montant, la date, le motif, et que la demande
+    écrite existe et a été confirmée, sans ouvrir la pièce qui montre l'IBAN ? (C19)

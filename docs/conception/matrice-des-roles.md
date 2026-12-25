@@ -235,7 +235,7 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Rembourser un avoir** : même point d'API, mais il demande le pouvoir de payer et une pièce. Impossible sans syndic (M7),
   et refusé au syndic échu, car ce n'est pas urgent (M3). Vers un autre compte que celui d'où l'argent est venu, il faut une
   demande confirmée. Le conseil voit alors « autre compte » et le lot. Une pièce qui montre un IBAN ne lui est pas ouverte :
-  il voit qu'elle existe (C19).
+  il voit qu'elle existe. Le commissaire a la même limite : montant, date, motif, et la demande confirmée, sans la pièce (C19).
 - **Comprendre sa part** : l'ancien copropriétaire garde cette seule lecture, avec son titre clos. Son décompte
   s'arrête au jour de l'acte. Il y voit ensuite ses propres paiements et remboursements, rien du nouveau titulaire,
   et les pièces citées ne s'ouvrent plus (C8).

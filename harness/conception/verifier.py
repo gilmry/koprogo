@@ -65,6 +65,9 @@ INTERDITS = {
         {"points", "presences", "votants", "proces_verbal", "convocation"},
         "la liste reste courte, le reste se lit dans l'assemblée",
     ),
+    "SommeSansAppel": ({"echeance"}, "aucune date limite n'est inventée (C19)"),
+    "Mouvement": ({"iban"}, "aucun IBAN n'est rendu (C19)"),
+    "AutreCompte": ({"iban"}, "aucun IBAN n'est rendu (C19)"),
 }
 # La seule lecture qui rend une commune : entre homonymes, à l'administratrice (A5).
 COMMUNE = "GET /personnes"
@@ -77,6 +80,14 @@ EXEMPLES_EXIGES = {
     },
     "POST /acps/{acp}/requetes": {"422 cosignataire_refuse": "regle_non_respectee"},
     "POST /acps/{acp}/charges/{charge}/annulation": {"422 deja_payee": "regle_non_respectee"},
+    "POST /acps/{acp}/encaissements": {
+        "demande autre_compte": None,
+        "201 autre_compte": None,
+        "422 compte_non_dit": "regle_non_respectee",
+        "422 autre_compte_sans_demande": "regle_non_respectee",
+        "422 autre_compte_sans_confirmation": "regle_non_respectee",
+    },
+    "GET /acps/{acp}/pieces/{piece}": {"403 iban_reserve": "titre_insuffisant"},
     "POST /acps/{acp}/pieces": {
         "422 type_refuse": "champ_invalide",
         "422 trop_lourd": "champ_invalide",
@@ -467,6 +478,40 @@ def assemblees_mal_montrees(api):
         if str(x.get("mouvement", "")).startswith("correction_") and "present" not in x:
             if "heure_notee" not in x or "motif" not in x:
                 yield f"{ou} : heure corrigée : l'heure notée et le motif vont avec"
+
+
+def comptes_mal_montres(api):
+    """Une somme due se paie, une annulation cite ce qu'elle annule, un lot garde son numéro (C16, C19)."""
+    vus = list(objets_des_exemples(api))
+    numeros_, lignes = {}, {}
+    for ou, x in vus:
+        if {"lot", "numero", "centimes"} <= x.keys():
+            connu = numeros_.setdefault(x["lot"], x["numero"])
+            if connu != x["numero"]:
+                yield f"{ou} : solde : le lot {x['lot']} a deux numéros, {connu} et {x['numero']}"
+        if "annule" in x or "annule_par" in x:
+            lignes[ou, x["identifiant"]] = x
+        # Tout ce qu'un lot doit peut se payer : un appel, un roulement d'entrée, une somme sans appel.
+        if "depart_centimes" in x and x["solde_centimes"] < 0:
+            sommes = x.get("sommes_sans_appel", [])
+            du = sum(z["reste_centimes"] for z in x["appels"] + x.get("entrees", []) + sommes)
+            if du != -x["solde_centimes"]:
+                yield f"{ou} : ma part : {du} à payer pour {-x['solde_centimes']} dus"
+            lignes_dues = x["appels"] + x.get("entrees", []) + sommes
+            dites = [z["communication"] for z in lignes_dues if z.get("etat") != "renvoye"]
+            if len(set(dites)) != len(dites):
+                yield f"{ou} : ma part : deux sommes ont la même communication"
+        if x.get("compte_du_remboursement") == "autre_compte":
+            if "demande_ecrite" not in x or x.get("demande_confirmee_le", "9") > x["recu_le"]:
+                yield f"{ou} : autre compte : la demande écrite, confirmée avant de rendre l'argent"
+    for (ou, i), x in lignes.items():
+        autre = lignes.get((ou, x.get("annule") or x.get("annule_par")), {})
+        if i not in (autre.get("annule"), autre.get("annule_par")):
+            yield f"{ou} : paiement annulé : les deux lignes ne se citent pas"
+        elif x["centimes"] != -autre["centimes"]:
+            yield f"{ou} : paiement annulé : le montant n'est pas l'inverse"
+        if "annule" in x and "motif" not in x:
+            yield f"{ou} : paiement annulé : sans motif"
 
 
 def pannes_tues(api):
@@ -2057,7 +2102,7 @@ def verifier_exemples(api, modele):
                 ecarts.append(f"{ou} : annonce adresse_modifiee : montre une adresse")
         if ADRESSE.search(x.get("annonce_a_poster", {}).get("texte", "")):
             ecarts.append(f"{ou} : annonce à poster : montre une adresse")
-    ecarts += assemblees_mal_montrees(api)
+    ecarts += [*assemblees_mal_montrees(api), *comptes_mal_montres(api)]
     rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]
     if "annonce_a_poster" not in rendues.get("adresse_corrigee", {}).get("value", {}):
         ecarts.append("adresse corrigée : l'administratrice ne reçoit pas l'annonce à poster")

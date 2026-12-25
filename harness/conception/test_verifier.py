@@ -2135,6 +2135,33 @@ class Conception(unittest.TestCase):
             lambda x: any("adresse" in q for q in x["convocation"].get("destinataires", ())),
         )["etat"] = "close"
 
+    def test_comptes_mal_montres(self):
+        lu = self.lu
+        for change, attendu in (
+            (lambda: lu("numero", lambda x: "centimes" in x).update(numero="Z9"), "a deux numéros"),
+            (lambda: lu("sommes_sans_appel").pop("sommes_sans_appel"), "0 à payer pour 438 dus"),
+            (
+                lambda: lu("sommes_sans_appel")["sommes_sans_appel"].append(
+                    dict(lu("sommes_sans_appel")["sommes_sans_appel"][0], reste_centimes=0)
+                ),
+                "la même communication",
+            ),
+            (lambda: lu("demande_ecrite").pop("demande_ecrite"), "autre compte : la demande"),
+            (
+                lambda: lu("demande_confirmee_le", lambda x: "recu_le" in x).update(
+                    demande_confirmee_le="2027-05-05"
+                ),
+                "autre compte : la demande",
+            ),
+            (lambda: lu("annule_par").pop("annule_par"), "les deux lignes ne se citent pas"),
+            (lambda: lu("annule").update(centimes=-1), "le montant n'est pas l'inverse"),
+            (lambda: lu("annule").pop("motif"), "paiement annulé : sans motif"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
 
 if __name__ == "__main__":
     unittest.main()
