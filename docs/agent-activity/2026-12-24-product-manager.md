@@ -270,3 +270,23 @@
     « administrateur ».
 - **Contrôles** : `bash harness/ci.sh` avant les commits.
 - **Pas fait** : les stories suivent.
+
+## Passe 15 : la clôture et la vente
+
+- **Autorisé par** : la mission du coordinateur, qui ouvre le contrat et, par exception, deux points du
+  modèle. Décidé par délégation du PO.
+- **Fait** :
+  - FR-035 : la clôture attend une vente à confirmer. FR-043 : constat sans suite, acte appris après une
+    clôture, exemple chiffré et cinq cas.
+  - FR-013 : premiers titulaires seulement. FR-016 : la reprise se fige.
+  - FR-008 et section 3 : deux ventes que la 0.1.0 ne traite pas.
+  - FR-045 : « confirmé ». FR-050 : courriel déjà pris, et création relancée.
+  - Contrat : les mêmes règles, un exemple par refus, toujours 80 routes.
+  - Modèle : C8 et C20, « Décidé par délégation du PO », et la limite d'un acte d'avant la reprise.
+- **Précisé par le PM, à relire** : le constat d'un acte d'avant la reprise est refusé ; un constat sans
+  suite répond 200 ; son motif n'est lu que par le syndic.
+- **Relu** : FR-032 à FR-043, aucune phrase contraire à la règle.
+- **Contrôles** : les cinq cas et l'exemple recalculés à part, égalité C19 comprise, sans écart.
+  `bash harness/ci.sh` est **rouge** : le gate partage encore une charge d'un exercice clos. C'est sa seule
+  erreur. L'Architecte doit suivre.
+- **Pas fait** : le gate, l'architecture, les ADR, la sécurité, la matrice et les stories suivent.
