@@ -205,6 +205,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   depuis moins de quinze minutes, avec le code, ou avec le mot de passe pour qui n'a pas de second
   facteur. Le nouveau courriel sert une fois confirmé, et l'ancien est prévenu. (Décidé par
   délégation du PO)
+  - **Code de moins de quinze minutes** : exigé aussi pour inscrire comme pour confirmer un titre ou une
+    détention, confirmer une délégation ou une vente, ouvrir un dépannage, changer le compte de l'ACP,
+    remettre un lien de vente. L'inscription simple d'une personne n'en demande pas.
   - **Tout courriel saisi par l'administrateur est « à confirmer » jusqu'à l'usage de son lien
     d'activation**, à l'inscription comme après. D'ici là, la fiche compte comme sans courriel : seuls
     le lien et son renvoi partent à cette adresse, le reste part sur papier (G2, S4). Un syndic
@@ -213,7 +216,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     de la personne : motif, code de moins de quinze minutes, trace, annonce sur papier. Rien d'autre
     ne change dans la fiche. Remplacer ou retirer annule aussitôt l'ancien lien et efface l'ancien
     courriel. La première inscription ne demande ni ce motif, ni cette annonce.
-  - **Après**, le compte est ouvert : seule la personne change son courriel.
+  - **Adresse postale** : avant l'usage du lien, ou sans courriel, l'administrateur la corrige à la demande
+    de la personne, par le même geste et aux mêmes conditions. Un geste change une seule chose. L'annonce
+    sur papier part à l'ancienne et à la nouvelle adresse.
+  - **Après**, le compte est ouvert : seule la personne change son courriel et son adresse.
   - **Lien expiré** : la personne en demande un autre. Jamais confirmé, le courriel s'efface
     quatre-vingt-dix jours après sa saisie. Un renvoi du lien ne prolonge pas ce délai, un remplacement
     le recommence. La fiche reste, et l'administrateur peut saisir un autre courriel.
@@ -222,7 +228,7 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     pas. Une vente se confirme quand même : on vise la fiche existante si l'acheteur est la même
     personne, sinon il est inscrit sans courriel.
   - **Limite de la 0.1.0.** Un courriel ne sert qu'à une personne. Si deux époux le partagent, l'un des
-    deux reste sur papier. (Ces six points : décidé par délégation du PO)
+    deux reste sur papier. (Ces huit points : décidé par délégation du PO)
 
 - **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
   authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
@@ -677,8 +683,8 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   l'ACP et en lecture seule. (PO) Une ACP n'en a qu'un ouvert à la fois. (Décidé par
   délégation du PO)
 - **S3.** Il n'inscrit aucun titre à son propre nom. (Proposé) Cela vaut aussi pour un lot
-  qu'il détient et pour une vente qu'il devrait confirmer : une autre personne administratrice
-  le fait. (Décidé par délégation du PO)
+  qu'il détient et pour une vente qu'il devrait confirmer : une autre personne administratrice,
+  ajoutée selon S5, le fait. (Décidé par délégation du PO)
 - **S4.** Chaque inscription cite sa pièce et est annoncée aux copropriétaires.
   (Proposé) L'annonce faite à une personne sans courriel, ou dont le courriel est à confirmer
   (A5), se poste. Dans chaque ACP où elle a un titre, le syndic et le conseil voient à qui, sans son
@@ -700,12 +706,20 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   - Le produit conseille d'avoir deux administrateurs, sans l'imposer.
   - La commande crée aussi le premier administrateur, avec un courriel à confirmer (A5). Tant que son
     compte n'est pas ouvert, elle se relance avec un autre courriel : même fiche, ancien lien annulé,
-    motif et trace.
+    motif et trace. S'il existe déjà un administrateur, elle refuse toujours d'en créer un premier.
+  - **Autre administrateur** : la commande l'ajoute, avec motif et trace, et les administrateurs en place
+    sont prévenus par courriel. Aucune route ne le fait. Quand un administrateur part, son accès est
+    fermé, et la commande avertit si c'est le dernier.
   - **Fermer un accès**, après la même vérification, avec motif et trace, retire tout ce qui en
     dépend : sessions, liens, mot de passe, second facteur, codes de secours, courriel, et l'accord à
-    être convoqué par courriel. La personne est prévenue sur papier, et ses ACP comme pour un second
-    facteur retiré. Les actes validés restent et se corrigent par leurs voies ordinaires. (Ces points :
-    décidé par délégation du PO)
+    être convoqué par courriel. Elle retire aussi les liens de vente créés sous cet accès. Elle reçoit
+    l'adresse postale vérifiée avec l'identité, l'inscrit dans la fiche et efface le téléphone. La
+    personne est prévenue sur papier, à cette adresse, et ses ACP comme pour un second facteur retiré.
+    La commande liste à l'exploitant les délégations et les changements de compte bancaire faits sous
+    cet accès, à relire ; elle ne les annule pas. Les actes validés restent et se corrigent par leurs
+    voies ordinaires.
+  - **Garde des traces** : celles de la commande et des gestes sur les fiches se gardent cinq ans, à
+    confirmer par un juriste. (Ces points : décidé par délégation du PO)
 - **S6.** Il agit sans titre, puisqu'il n'en a pas. Cela ne vaut que pour ce qu'il
   inscrit, ou pendant un dépannage. Sans titre, toute autre personne est refusée. (PO)
 
@@ -828,6 +842,8 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
     procuration déclarée diffère de celles inscrites, laquelle fait foi ? (C13)
 35. Quand l'acheteur inscrit ou ses droits étaient faux, le transfert peut-il ne valoir qu'au jour de
     l'acte rectificatif ? Les votes et les appels d'avant restent-ils valables, et qui les doit ? (C8)
+36. Garder cinq ans la trace des gestes de la commande du serveur et des gestes sur les fiches, est-ce la
+    bonne durée ? (A5, S5)
 
 ## 14. Pour le comptable
 
