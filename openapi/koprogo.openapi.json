@@ -830,9 +830,21 @@
                 "schema": {
                   "$ref": "#/components/schemas/Cree"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000001",
-                  "version": 1
+                "examples": {
+                  "inscription": {
+                    "summary": "L'ACP est inscrite",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000001",
+                      "version": 1
+                    }
+                  },
+                  "remplacement": {
+                    "summary": "Autre cas : l'inscription est corrigée",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000001",
+                      "version": 2
+                    }
+                  }
                 }
               }
             }
@@ -903,12 +915,36 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "La preuve de transcription manque.",
-                  "action": "Joignez la pièce.",
-                  "regle": "B7",
-                  "article": "3.86 § 1er"
+                "examples": {
+                  "piece": {
+                    "summary": "La preuve de transcription manque",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "La preuve de transcription manque.",
+                      "action": "Joignez la pièce.",
+                      "regle": "B7",
+                      "article": "3.86 § 1er"
+                    }
+                  },
+                  "remplacement_sans_motif": {
+                    "summary": "Inscription corrigée, sans motif",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Corriger l'inscription d'une ACP demande un motif.",
+                      "action": "Écrivez ce qui était faux.",
+                      "champ": "motif",
+                      "regle": "A2"
+                    }
+                  },
+                  "numero_deja_pris": {
+                    "summary": "Le numéro est celui d'une autre ACP",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Ce numéro d'entreprise est déjà celui d'une autre ACP.",
+                      "action": "Vérifiez le numéro.",
+                      "regle": "B7"
+                    }
+                  }
                 }
               }
             }
@@ -924,18 +960,36 @@
               "schema": {
                 "$ref": "#/components/schemas/AcpDemande"
               },
-              "example": {
-                "situation": "Rue des Tilleuls 1, 1000 Bruxelles",
-                "nom_usuel": "Les Tilleuls",
-                "numero_entreprise": "0123.456.749",
-                "transcription_le": "2015-06-01",
-                "reception_provisoire_le": "2015-05-01",
-                "fichier": "(contenu)"
+              "examples": {
+                "inscription": {
+                  "summary": "Inscrire l'ACP",
+                  "value": {
+                    "situation": "Rue des Tilleuls 1, 1000 Bruxelles",
+                    "nom_usuel": "Les Tilleuls",
+                    "numero_entreprise": "0123.456.749",
+                    "transcription_le": "2015-06-01",
+                    "reception_provisoire_le": "2015-05-01",
+                    "fichier": "(contenu)"
+                  }
+                },
+                "remplacement": {
+                  "summary": "Autre cas : corriger cette inscription",
+                  "value": {
+                    "situation": "Rue des Tilleuls 1, 1000 Bruxelles",
+                    "nom_usuel": "Les Tilleuls",
+                    "numero_entreprise": "0123.456.749",
+                    "transcription_le": "2015-06-01",
+                    "reception_provisoire_le": "2015-05-01",
+                    "fichier": "(contenu)",
+                    "remplace": "0193f0a1-7c00-7000-8000-000000000001",
+                    "motif": "Le nom usuel était mal écrit."
+                  }
+                }
               }
             }
           }
         },
-        "description": "L'ACP et sa première pièce naissent ensemble, ou pas du tout. Le fichier suit les mêmes contrôles que toute pièce."
+        "description": "L'ACP et sa première pièce naissent ensemble, ou pas du tout. Le fichier suit les mêmes contrôles que toute pièce. Avec « remplace » : corrige l'inscription d'une ACP, avec sa pièce et un motif. L'ACP garde son identifiant et son dossier, et l'ancienne inscription reste lisible. Tous les copropriétaires sont prévenus (A2)."
       },
       "get": {
         "operationId": "get_acps",
@@ -2791,12 +2845,63 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "L'acte modificatif ne cite pas ce qui le fonde.",
-                  "action": "Citez la décision ou le jugement.",
-                  "regle": "B2",
-                  "article": "3.85 § 1er"
+                "examples": {
+                  "fondement_absent": {
+                    "summary": "Rien ne fonde l'acte modificatif",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "L'acte modificatif ne cite pas ce qui le fonde.",
+                      "action": "Citez la décision ou le jugement.",
+                      "regle": "B2",
+                      "article": "3.85 § 1er"
+                    }
+                  },
+                  "erreur_sans_motif": {
+                    "summary": "Erreur de saisie, sans motif",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Une erreur de saisie demande un motif.",
+                      "action": "Écrivez ce qui était mal recopié.",
+                      "champ": "fondement.motif",
+                      "regle": "B2"
+                    }
+                  },
+                  "erreur_autre_piece": {
+                    "summary": "Erreur de saisie, avec une autre pièce",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Une erreur de saisie se corrige sur la pièce de l'acte inscrit.",
+                      "action": "Citez la même pièce, ou la décision qui change l'acte.",
+                      "regle": "B2"
+                    }
+                  },
+                  "constat_en_attente": {
+                    "summary": "Le lot à diviser attend la confirmation d'un constat",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Un constat du lot A2 attend sa confirmation : le lot ne se divise pas.",
+                      "action": "Faites d'abord confirmer ce constat, ou dites-le sans suite.",
+                      "regle": "B2"
+                    }
+                  },
+                  "titulaires_differents": {
+                    "summary": "Réunion de lots qui n'ont pas les mêmes titulaires",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Les lots A1 et A2 n'ont pas les mêmes titulaires, avec les mêmes droits.",
+                      "action": "Inscrivez d'abord le transfert qui les réunit.",
+                      "regle": "B2"
+                    }
+                  },
+                  "lot_deja_appele": {
+                    "summary": "Retrait d'un lot qui a déjà un montant à son nom",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Un montant est inscrit au nom du lot G2 : il ne se retire plus.",
+                      "action": "Gardez ce lot dans l'acte.",
+                      "regle": "B2"
+                    }
+                  }
                 }
               }
             }
@@ -2830,57 +2935,119 @@
               "schema": {
                 "$ref": "#/components/schemas/ActeDeBaseDemande"
               },
-              "example": {
-                "total": 1000,
-                "effet": "2015-06-01",
-                "piece": "0193f0a1-7c00-7000-8000-000000000072",
-                "associations_partielles": false,
-                "lots": [
-                  {
-                    "numero": "A1",
-                    "nature": "appartement",
-                    "quotites": 160
-                  },
-                  {
-                    "numero": "A2",
-                    "nature": "appartement",
-                    "quotites": 160
-                  },
-                  {
-                    "numero": "B1",
-                    "nature": "appartement",
-                    "quotites": 160
-                  },
-                  {
-                    "numero": "B2",
-                    "nature": "appartement",
-                    "quotites": 160
-                  },
-                  {
-                    "numero": "C1",
-                    "nature": "appartement",
-                    "quotites": 150
-                  },
-                  {
-                    "numero": "C2",
-                    "nature": "appartement",
-                    "quotites": 150
-                  },
-                  {
-                    "numero": "G1",
-                    "nature": "garage",
-                    "quotites": 30
-                  },
-                  {
-                    "numero": "G2",
-                    "nature": "garage",
-                    "quotites": 30
+              "examples": {
+                "acte_de_base": {
+                  "summary": "Le premier acte de base",
+                  "value": {
+                    "total": 1000,
+                    "effet": "2015-06-01",
+                    "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                    "associations_partielles": false,
+                    "lots": [
+                      {
+                        "numero": "A1",
+                        "nature": "appartement",
+                        "quotites": 160
+                      },
+                      {
+                        "numero": "A2",
+                        "nature": "appartement",
+                        "quotites": 160
+                      },
+                      {
+                        "numero": "B1",
+                        "nature": "appartement",
+                        "quotites": 160
+                      },
+                      {
+                        "numero": "B2",
+                        "nature": "appartement",
+                        "quotites": 160
+                      },
+                      {
+                        "numero": "C1",
+                        "nature": "appartement",
+                        "quotites": 150
+                      },
+                      {
+                        "numero": "C2",
+                        "nature": "appartement",
+                        "quotites": 150
+                      },
+                      {
+                        "numero": "G1",
+                        "nature": "garage",
+                        "quotites": 30
+                      },
+                      {
+                        "numero": "G2",
+                        "nature": "garage",
+                        "quotites": 30
+                      }
+                    ]
                   }
-                ]
+                },
+                "erreur_de_saisie": {
+                  "summary": "Autre cas : A2 avait 106 quotités au lieu de 160, sur la même pièce",
+                  "value": {
+                    "total": 1000,
+                    "effet": "2027-01-01",
+                    "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                    "associations_partielles": false,
+                    "lots": [
+                      {
+                        "numero": "A1",
+                        "nature": "appartement",
+                        "quotites": 160
+                      },
+                      {
+                        "numero": "A2",
+                        "nature": "appartement",
+                        "quotites": 160
+                      },
+                      {
+                        "numero": "B1",
+                        "nature": "appartement",
+                        "quotites": 160
+                      },
+                      {
+                        "numero": "B2",
+                        "nature": "appartement",
+                        "quotites": 160
+                      },
+                      {
+                        "numero": "C1",
+                        "nature": "appartement",
+                        "quotites": 150
+                      },
+                      {
+                        "numero": "C2",
+                        "nature": "appartement",
+                        "quotites": 150
+                      },
+                      {
+                        "numero": "G1",
+                        "nature": "garage",
+                        "quotites": 30
+                      },
+                      {
+                        "numero": "G2",
+                        "nature": "garage",
+                        "quotites": 30
+                      }
+                    ],
+                    "remplace": "0193f0a1-7c00-7000-8000-000000000005",
+                    "fondement": {
+                      "nature": "erreur_de_saisie",
+                      "motif": "Les quotités de A2 étaient mal recopiées."
+                    }
+                  }
+                }
               }
             }
           }
-        }
+        },
+        "description": "Un lot ne se divise pas tant qu'un constat l'attend. Les lots nés d'une division ont les titulaires et le mandataire du lot divisé. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits. Un lot déjà cité par un montant ne se retire plus : limite de la 0.1.0 (B2)."
       },
       "get": {
         "operationId": "get_acps_acp_actes_de_base",
@@ -3671,8 +3838,8 @@
         "tags": [
           "Statuts et lots"
         ],
-        "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente",
-        "description": "Sans « vente » : inscrit les premiers titulaires d'un lot. Refusé si le lot en a déjà : tout changement passe par un constat du syndic (C8). Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Toutes les dates sont revérifiées : si la reprise a été corrigée et tombe désormais après l'acte, le refus est le même qu'au constat (C8). Une assemblée tenue entre le compromis et l'acte, et inscrite depuis le constat, fait aussi refuser : le refus dit son jour, et le syndic remplace le constat (C8, C13). Sans reprise inscrite, l'ACP part de zéro et la vente se confirme. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Seuls passent les appels d'un exercice encore ouvert. Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte, sauf dans un exercice clos, qui ne change jamais : le partage commence alors au premier jour du plus ancien exercice ouvert, ou à la jouissance si elle vient après, et le roulement change de main dans cet exercice (C8). L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite (A5). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
+        "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente ou une correction",
+        "description": "Sans « vente » : inscrit les premiers titulaires d'un lot. Refusé si le lot en a déjà : tout changement passe par un constat du syndic (C8). Les premiers titulaires portent tout depuis la reprise, quelle que soit « effet ». Les lots nés d'une division ont déjà les leurs : ceux du lot divisé (B2, C8). Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Toutes les dates sont revérifiées : si la reprise a été corrigée et tombe désormais le jour de l'acte ou après, le refus est le même qu'au constat (C8). Une assemblée tenue entre le compromis et l'acte, et inscrite depuis le constat, fait aussi refuser : le refus dit son jour, et le syndic remplace le constat (C8, C13). Sans reprise inscrite, aucun transfert ne se confirme : le refus dit de l'inscrire, même à zéro (C8). « vente » cite aussi un dossier de correction des premiers titulaires. « effet » est alors le jour de leur première inscription, et la confirmation est possible avant la reprise. Le solde de départ, les appels et les charges passent à la bonne personne. Rien n'est rendu ni appelé au titre du roulement, et ce qu'une personne a payé ou reçu reste à son nom (C8). Les deux personnes sont prévenues. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Seuls passent les appels d'un exercice encore ouvert. Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte, sauf dans un exercice clos, qui ne change jamais : le partage commence alors au premier jour du plus ancien exercice ouvert, ou à la jouissance si elle vient après, et le roulement change de main dans cet exercice (C8). L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite (A5). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -3782,7 +3949,7 @@
             }
           },
           "422": {
-            "description": "Les parts ne font pas un entier, le constat à confirmer manque, le lot a déjà un titulaire, l'acte est d'avant la reprise, ou une assemblée manque au constat.",
+            "description": "Les parts ne font pas un entier, le constat à confirmer manque, le lot a déjà un titulaire, la reprise n'est pas inscrite, une date ne convient pas, une correction attend ou vient trop tard, ou une assemblée manque au constat.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3814,15 +3981,15 @@
                     "value": {
                       "code": "regle_non_respectee",
                       "message": "Ce lot a déjà un titulaire.",
-                      "action": "Demandez au syndic de constater la vente ou le transfert.",
+                      "action": "Demandez au syndic de constater la vente, le transfert, ou la correction des premiers titulaires.",
                       "regle": "C8"
                     }
                   },
                   "avant_la_reprise": {
-                    "summary": "La reprise a été corrigée depuis le constat : l'acte est maintenant d'avant elle",
+                    "summary": "La reprise a été corrigée depuis le constat : elle tombe maintenant le jour de l'acte ou après",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "L'acte est daté d'avant la reprise des comptes, le 1er juillet 2027. Rien n'est confirmé.",
+                      "message": "L'acte n'est pas après la reprise des comptes, le 1er juillet 2027. Rien n'est confirmé.",
                       "action": "Demandez au syndic de vérifier la date de l'acte et celle de la reprise.",
                       "regle": "C8"
                     }
@@ -3835,6 +4002,42 @@
                       "action": "Demandez au syndic de remplacer son constat.",
                       "regle": "C13",
                       "article": "3.94 § 2"
+                    }
+                  },
+                  "reprise_absente": {
+                    "summary": "Les comptes de départ ne sont pas inscrits",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "La reprise des comptes n'est pas inscrite. Rien n'est confirmé.",
+                      "action": "Demandez au syndic d'inscrire la reprise, même à zéro, puis recommencez.",
+                      "regle": "C8"
+                    }
+                  },
+                  "avant_la_detention": {
+                    "summary": "Un transfert plus récent a été confirmé depuis le constat",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Le lot A2 a changé de mains le 15 juin 2027, après l'acte à confirmer. Rien n'est confirmé.",
+                      "action": "Demandez au syndic de vérifier la date de l'acte.",
+                      "regle": "C8"
+                    }
+                  },
+                  "correction_en_attente": {
+                    "summary": "Une correction des premiers titulaires de ce lot attend",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Une correction des premiers titulaires du lot A2 attend sa confirmation. Rien n'est confirmé.",
+                      "action": "Confirmez d'abord la correction, ou demandez au syndic de la dire sans suite.",
+                      "regle": "C8"
+                    }
+                  },
+                  "correction_trop_tard": {
+                    "summary": "Correction à confirmer, alors qu'un transfert de ce lot l'a été depuis",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus.",
+                      "action": "Demandez au syndic de constater un transfert rectificatif.",
+                      "regle": "C8"
                     }
                   }
                 }
@@ -3880,19 +4083,41 @@
               "schema": {
                 "$ref": "#/components/schemas/DetentionDemande"
               },
-              "example": {
-                "effet": "2027-06-15",
-                "piece": "0193f0a1-7c00-7000-8000-000000000056",
-                "titulaires": [
-                  {
-                    "personne": "0193f0a1-7c00-7000-8000-000000000046",
-                    "droit": "propriete",
-                    "numerateur": 1,
-                    "denominateur": 1
+              "examples": {
+                "vente": {
+                  "summary": "Confirmer la vente de A2 à Ida",
+                  "value": {
+                    "effet": "2027-06-15",
+                    "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                    "titulaires": [
+                      {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000046",
+                        "droit": "propriete",
+                        "numerateur": 1,
+                        "denominateur": 1
+                      }
+                    ],
+                    "vente": "0193f0a1-7c00-7000-8000-000000000029",
+                    "constat": "0193f0a1-7c00-7000-8000-0000000000e2"
                   }
-                ],
-                "vente": "0193f0a1-7c00-7000-8000-000000000029",
-                "constat": "0193f0a1-7c00-7000-8000-0000000000e2"
+                },
+                "correction": {
+                  "summary": "Autre cas : confirmer que A2 est à Nadia depuis le début",
+                  "value": {
+                    "effet": "2027-01-01",
+                    "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                    "titulaires": [
+                      {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                        "droit": "propriete",
+                        "numerateur": 1,
+                        "denominateur": 1
+                      }
+                    ],
+                    "vente": "0193f0a1-7c00-7000-8000-0000000000ea",
+                    "constat": "0193f0a1-7c00-7000-8000-0000000000eb"
+                  }
+                }
               }
             }
           }
@@ -4057,7 +4282,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire le ROI et les clés de répartition",
-        "description": "On y inscrit aussi les deux comptes bancaires de l'ACP. Si « seuil_piece » cite une décision antérieure, ou si un compte est inscrit ou changé, tous les copropriétaires sont prévenus dans la même transaction (A8, C1). Un nouveau compte sert sept jours après son inscription, le premier tout de suite (C1). Avec « comptes », c'est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis ». Sans « comptes », le ROI et les clés ne le demandent pas (A5).",
+        "description": "On y inscrit aussi les deux comptes bancaires de l'ACP. Si « seuil_piece » cite une décision antérieure, ou si un compte est inscrit ou changé, tous les copropriétaires sont prévenus dans la même transaction (A8, C1). Un nouveau compte sert sept jours après son inscription, le premier tout de suite (C1). Avec « comptes », c'est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis ». Sans « comptes », le ROI et les clés ne le demandent pas (A5). « exercice_debut » se corrige par de nouvelles règles, avant le premier appel ou la première charge. Ensuite, c'est refusé : limite de la 0.1.0 (C20).",
         "x-exigences": [
           "FR-014",
           "FR-046"
@@ -4160,12 +4385,26 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "La clé ne contient aucun lot.",
-                  "action": "Ajoutez au moins un lot.",
-                  "regle": "B8",
-                  "article": "3.85 § 3"
+                "examples": {
+                  "cle_vide": {
+                    "summary": "Une clé sans lot",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "La clé ne contient aucun lot.",
+                      "action": "Ajoutez au moins un lot.",
+                      "regle": "B8",
+                      "article": "3.85 § 3"
+                    }
+                  },
+                  "exercice_commence": {
+                    "summary": "Début d'exercice changé après le premier appel ou la première charge",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Un appel ou une charge est déjà inscrit : le début de l'exercice ne change plus.",
+                      "action": "Gardez le début d'exercice inscrit.",
+                      "regle": "C20"
+                    }
+                  }
                 }
               }
             }
@@ -4755,7 +4994,7 @@
             }
           },
           "422": {
-            "description": "Les soldes ne correspondent pas aux fonds, ou la reprise ne s'inscrit plus, ni ne se corrige.",
+            "description": "Les soldes ne correspondent pas aux fonds, la reprise ne se corrige plus, ou elle est datée après un mouvement inscrit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4781,29 +5020,20 @@
                     }
                   },
                   "vente_confirmee": {
-                    "summary": "Une vente est confirmée",
+                    "summary": "Un transfert est confirmé",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "Une vente du lot A2 est confirmée : la reprise ne se corrige plus.",
+                      "message": "Un transfert du lot A2 est confirmé : la reprise ne se corrige plus.",
                       "action": "Gardez la reprise inscrite.",
                       "regle": "C8"
                     }
                   },
-                  "premiere_exercice_clos": {
-                    "summary": "Première reprise, alors qu'un exercice est clos",
+                  "apres_un_mouvement": {
+                    "summary": "Reprise datée après un paiement déjà inscrit",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "L'exercice 2027 est clos : une première reprise ne s'inscrit plus.",
-                      "action": "Continuez sans reprise : l'ACP est partie de zéro.",
-                      "regle": "C8"
-                    }
-                  },
-                  "premiere_vente_confirmee": {
-                    "summary": "Première reprise, alors qu'une vente est confirmée",
-                    "value": {
-                      "code": "regle_non_respectee",
-                      "message": "Une vente du lot A2 est confirmée : une première reprise ne s'inscrit plus.",
-                      "action": "Continuez sans reprise : l'ACP est partie de zéro.",
+                      "message": "Un paiement du 12 mars 2027 est déjà inscrit : la reprise ne peut pas être datée du 1er avril 2027.",
+                      "action": "Datez la reprise du 12 mars 2027 au plus tard.",
                       "regle": "C8"
                     }
                   }
@@ -4971,7 +5201,7 @@
             }
           }
         },
-        "description": "Le syndic, même échu. Une reprise validée ne se modifie pas : une nouvelle la remplace, tant qu'aucun exercice n'est clos et qu'aucune vente n'est confirmée (C8). Une première reprise est refusée dans les deux mêmes cas : sans reprise, l'ACP part de zéro. Elle dit deux montants pour le roulement : celui du jour et, dedans, le permanent (C8). Les charges ordinaires d'avant servent à la réserve minimum (C2). Des travaux appelés avant la reprise et pas encore facturés ne se distinguent pas : la 0.1.0 ne sait pas les suivre à part."
+        "description": "Le syndic, même échu. Une reprise validée ne se modifie pas : une nouvelle la remplace, tant qu'aucun exercice n'est clos et qu'aucun transfert n'est confirmé (C8). Corriger les premiers titulaires d'un lot ne la fige pas. Tant qu'elle n'est pas inscrite, aucun transfert ne se confirme et aucun exercice ne se clôt : une ACP neuve inscrit une reprise à zéro (C8). Sa date n'est jamais après celle d'un appel, d'une charge ou d'un paiement déjà inscrit (C8). Elle dit deux montants pour le roulement : celui du jour et, dedans, le permanent (C8). Les charges ordinaires d'avant servent à la réserve minimum (C2). Des travaux appelés avant la reprise et pas encore facturés ne se distinguent pas : la 0.1.0 ne sait pas les suivre à part."
       }
     },
     "/api/v1/acps/{acp}/assemblees": {
@@ -8157,11 +8387,44 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "Cette assemblée est postérieure à l'inscription de l'ACP.",
-                  "action": "Citez le point de l'ordre du jour.",
-                  "regle": "A8"
+                "examples": {
+                  "decision_posterieure": {
+                    "summary": "Une décision antérieure prise après l'inscription de l'ACP",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Cette assemblée est postérieure à l'inscription de l'ACP.",
+                      "action": "Citez le point de l'ordre du jour.",
+                      "regle": "A8"
+                    }
+                  },
+                  "remplacement_sans_motif": {
+                    "summary": "Budget corrigé, sans motif",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Corriger un budget demande un motif.",
+                      "action": "Écrivez ce qui était mal recopié.",
+                      "champ": "motif",
+                      "regle": "A2"
+                    }
+                  },
+                  "deja_appele": {
+                    "summary": "Le budget à corriger a déjà un appel",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Ce budget est déjà appelé : il ne se remplace plus.",
+                      "action": "Gardez-le. La clôture corrigera l'écart.",
+                      "regle": "A8"
+                    }
+                  },
+                  "vote_dans_koprogo": {
+                    "summary": "Le budget à corriger est voté dans KoproGo",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Ce budget est voté par une assemblée tenue dans KoproGo : il ne se remplace pas ainsi.",
+                      "action": "Proposez un autre budget au vote.",
+                      "regle": "A8"
+                    }
+                  }
                 }
               }
             }
@@ -8231,7 +8494,7 @@
             }
           }
         },
-        "description": "Avec « point » : mis au vote. Avec « decision_anterieure » : déjà voté avant l'inscription de l'ACP, PV à l'appui (A8). L'un ou l'autre, jamais les deux. Avec « decision_anterieure », tous les copropriétaires sont prévenus dans la même transaction (A8). Le budget répond « propose » avec un point, « vote » dès l'inscription avec une décision antérieure. La réserve minimum d'un budget ordinaire se calcule sur les charges ordinaires validées de l'exercice précédent, pas sur le budget proposé (C2)."
+        "description": "Avec « point » : mis au vote. Avec « decision_anterieure » : déjà voté avant l'inscription de l'ACP, PV à l'appui (A8). L'un ou l'autre, jamais les deux. Avec « decision_anterieure », tous les copropriétaires sont prévenus dans la même transaction (A8). Le budget répond « propose » avec un point, « vote » dès l'inscription avec une décision antérieure. La réserve minimum d'un budget ordinaire se calcule sur les charges ordinaires validées de l'exercice précédent, pas sur le budget proposé (C2). Un budget voté avant KoproGo et mal recopié se corrige par un autre, avec « remplace », le même PV et un motif, avant son premier appel. Tous les copropriétaires sont prévenus. Ensuite, la clôture corrige l'écart (A2, A8)."
       }
     },
     "/api/v1/acps/{acp}/contrats": {
@@ -8241,7 +8504,7 @@
           "Comptes"
         ],
         "summary": "Inscrire un contrat",
-        "description": "Avec « decision_anterieure », tous les copropriétaires sont prévenus dans la même transaction (A8).",
+        "description": "Avec « decision_anterieure », tous les copropriétaires sont prévenus dans la même transaction (A8). Un contrat mal saisi se corrige par un autre, avec « remplace », sa pièce et un motif. L'ancien reste lisible et ne fonde plus aucune charge. Les charges déjà validées restent (A2, C11).",
         "x-exigences": [
           "FR-036",
           "FR-046"
@@ -8347,12 +8610,27 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "Ce contrat lié au syndic demande une décision.",
-                  "action": "Citez la décision de l'assemblée.",
-                  "regle": "C6",
-                  "article": "3.89 § 5, 13°"
+                "examples": {
+                  "lie_au_syndic": {
+                    "summary": "Contrat lié au syndic, sans décision",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Ce contrat lié au syndic demande une décision.",
+                      "action": "Citez la décision de l'assemblée.",
+                      "regle": "C6",
+                      "article": "3.89 § 5, 13°"
+                    }
+                  },
+                  "remplacement_sans_motif": {
+                    "summary": "Contrat corrigé, sans motif",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Corriger un contrat demande un motif.",
+                      "action": "Écrivez ce qui était mal saisi.",
+                      "champ": "motif",
+                      "regle": "A2"
+                    }
+                  }
                 }
               }
             }
@@ -8911,11 +9189,44 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "La pièce manque.",
-                  "action": "Joignez la facture.",
-                  "regle": "A3"
+                "examples": {
+                  "piece": {
+                    "summary": "La facture manque",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "La pièce manque.",
+                      "action": "Joignez la facture.",
+                      "regle": "A3"
+                    }
+                  },
+                  "note_sans_charge": {
+                    "summary": "Un montant négatif, sans la charge corrigée",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Une note de crédit cite la charge qu'elle corrige.",
+                      "action": "Choisissez cette charge.",
+                      "champ": "corrige",
+                      "regle": "C13"
+                    }
+                  },
+                  "note_trop_grande": {
+                    "summary": "Les notes dépasseraient le montant de la charge",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Les notes de crédit de cette charge dépasseraient son montant, 100,01 €.",
+                      "action": "Vérifiez le montant et la charge citée.",
+                      "regle": "C19"
+                    }
+                  },
+                  "contrat_remplace": {
+                    "summary": "Le contrat cité a été remplacé",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Ce contrat a été remplacé : il ne fonde plus aucune charge.",
+                      "action": "Citez le contrat qui le remplace.",
+                      "regle": "C11"
+                    }
+                  }
                 }
               }
             }
@@ -8949,29 +9260,53 @@
               "schema": {
                 "$ref": "#/components/schemas/ChargeDemande"
               },
-              "example": {
-                "libelle": "Facture de nettoyage",
-                "centimes": 10001,
-                "fonds": "roulement",
-                "date": "2027-02-01",
-                "periode_debut": "2027-01-01",
-                "periode_fin": "2027-01-31",
-                "fournisseur": {
-                  "nom": "Nettoyage Exemple",
-                  "numero_entreprise": "0123.456.749"
+              "examples": {
+                "nettoyage": {
+                  "summary": "La facture de nettoyage de janvier",
+                  "value": {
+                    "libelle": "Facture de nettoyage",
+                    "centimes": 10001,
+                    "fonds": "roulement",
+                    "date": "2027-02-01",
+                    "periode_debut": "2027-01-01",
+                    "periode_fin": "2027-01-31",
+                    "fournisseur": {
+                      "nom": "Nettoyage Exemple",
+                      "numero_entreprise": "0123.456.749"
+                    },
+                    "iban": "BE68539007547034",
+                    "cle": "quotites",
+                    "fondement": {
+                      "nature": "budget",
+                      "reference": "0193f0a1-7c00-7000-8000-000000000016"
+                    },
+                    "contrat": "0193f0a1-7c00-7000-8000-000000000017",
+                    "piece": "0193f0a1-7c00-7000-8000-000000000058"
+                  }
                 },
-                "iban": "BE68539007547034",
-                "cle": "quotites",
-                "fondement": {
-                  "nature": "budget",
-                  "reference": "0193f0a1-7c00-7000-8000-000000000016"
-                },
-                "contrat": "0193f0a1-7c00-7000-8000-000000000017",
-                "piece": "0193f0a1-7c00-7000-8000-000000000058"
+                "note_de_credit": {
+                  "summary": "Autre cas : une note de crédit de 50,00 € sur cette facture",
+                  "value": {
+                    "libelle": "Note de crédit, nettoyage de janvier",
+                    "centimes": -5000,
+                    "fonds": "roulement",
+                    "date": "2027-02-01",
+                    "periode_debut": "2027-01-01",
+                    "periode_fin": "2027-01-31",
+                    "fournisseur": {
+                      "nom": "Nettoyage Exemple",
+                      "numero_entreprise": "0123.456.749"
+                    },
+                    "cle": "quotites",
+                    "corrige": "0193f0a1-7c00-7000-8000-000000000018",
+                    "piece": "0193f0a1-7c00-7000-8000-0000000000ee"
+                  }
+                }
               }
             }
           }
-        }
+        },
+        "description": "Une note de crédit a un montant négatif et cite la charge qu'elle corrige, dans « corrige ». Elle en garde la clé, la date et la période, et revient à qui avait porté cette charge, même si le lot est vendu ou l'exercice clos depuis (C13, C19). Sur un exercice clos, une note ou une charge tardive s'inscrit dans le plus ancien exercice ouvert. Une note sur une charge de la réserve remonte la réserve et ne va à personne. Un contrat remplacé ne fonde plus aucune charge (C11)."
       },
       "get": {
         "operationId": "get_acps_acp_charges",
@@ -9696,7 +10031,7 @@
           "Comptes"
         ],
         "summary": "Appeler les fonds d'une période",
-        "description": "Des mois entiers du même exercice, chacun appelé une seule fois par budget (C3). Refusé tant que les comptes de l'ACP ne sont pas inscrits. Une annonce prévient chaque personne concernée. Avec « renvoie » : l'ACP a changé de compte, les appels non soldés repartent avec le nouveau. L'annonce le dit. Pour un budget extraordinaire, le serveur lit le dossier de vente pour savoir qui est appelé, du vendeur ou de l'acheteur (C13). À une personne sans courriel, ou dont le courriel est à confirmer, l'appel est à poster (A5).",
+        "description": "Des mois entiers du même exercice, chacun appelé une seule fois par budget (C3). Refusé tant que les comptes de l'ACP ne sont pas inscrits. Une annonce prévient chaque personne concernée. Avec « renvoie » : l'ACP a changé de compte, les appels non soldés repartent avec le nouveau. L'annonce le dit. Pour un budget extraordinaire, le serveur lit le dossier de vente pour savoir qui est appelé, du vendeur ou de l'acheteur (C13). À une personne sans courriel, ou dont le courriel est à confirmer, l'appel est à poster (A5). Aucun appel ne part tant qu'un lot n'a pas de titulaire (C8).",
         "x-exigences": [
           "FR-033",
           "FR-046"
@@ -9785,12 +10120,26 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "Le budget n'est pas voté.",
-                  "action": "Faites voter le budget.",
-                  "regle": "C10",
-                  "article": "3.89 § 5, 16°"
+                "examples": {
+                  "budget_non_vote": {
+                    "summary": "Le budget n'est pas voté",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Le budget n'est pas voté.",
+                      "action": "Faites voter le budget.",
+                      "regle": "C10",
+                      "article": "3.89 § 5, 16°"
+                    }
+                  },
+                  "lot_sans_titulaire": {
+                    "summary": "Un lot n'a pas de titulaire",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Le lot A2 n'a pas de titulaire : aucun appel n'est parti.",
+                      "action": "Demandez à l'administratrice d'inscrire ses titulaires.",
+                      "regle": "C8"
+                    }
+                  }
                 }
               }
             }
@@ -9976,7 +10325,7 @@
           "Comptes"
         ],
         "summary": "Constater un paiement reçu, un avoir remboursé, ou un virement entre les deux comptes",
-        "description": "Avec « lot » : le paiement de sa part par un copropriétaire. Avec « lot » et « sens » à « rembourse » : son avoir lui est rendu, et le mouvement est négatif. Avec « payeur » et « nature » : l'argent reçu pour autre chose, qui ne change le solde d'aucun lot. Avec « virement_interne » : ni l'un, ni l'autre. Rembourser un avoir est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (C19). L'argent va à l'exercice du jour où il est reçu (C19). Un syndic échu n'encode rien ici : il n'a que l'urgent (M3).",
+        "description": "Avec « lot » : le paiement de sa part par un copropriétaire. Avec « lot » et « sens » à « rembourse » : son avoir lui est rendu, et le mouvement est négatif. La personne remplacée par une correction des premiers titulaires est remboursée de même. Avant de rembourser, le syndic regarde de quel compte l'argent est venu : s'il venait de la bonne personne, il contre-passe le paiement et l'inscrit à son nom (C8, C19). Avec « payeur » et « nature » : l'argent reçu pour autre chose, qui ne change le solde d'aucun lot. Avec « virement_interne » : ni l'un, ni l'autre. Rembourser un avoir est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (C19). L'argent va à l'exercice du jour où il est reçu (C19). Un syndic échu n'encode rien ici : il n'a que l'urgent (M3).",
         "x-exigences": [
           "FR-034"
         ],
@@ -10031,6 +10380,20 @@
                         "personne": "0193f0a1-7c00-7000-8000-000000000035",
                         "nom": "Lin Exemple"
                       }
+                    }
+                  },
+                  "personne_remplacee": {
+                    "summary": "Autre cas : Ida, remplacée par une correction, est remboursée",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-0000000000f0",
+                      "date": "2027-04-26",
+                      "fonds": "roulement",
+                      "moyen": "virement",
+                      "centimes": -52900,
+                      "libelle": "Remboursement, lot A2",
+                      "nature": "remboursement_d_un_avoir",
+                      "lot": "A2",
+                      "piece": "0193f0a1-7c00-7000-8000-0000000000ed"
                     }
                   }
                 }
@@ -10119,11 +10482,34 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "champ_invalide",
-                  "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué.",
-                  "champ": "centimes"
+                "examples": {
+                  "champ": {
+                    "summary": "Un montant incorrect",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Un champ est absent ou incorrect.",
+                      "action": "Corrigez le champ indiqué.",
+                      "champ": "centimes"
+                    }
+                  },
+                  "jamais_inscrite": {
+                    "summary": "« titulaire » n'a jamais été inscrit sur ce lot",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Cette personne n'a jamais été inscrite sur ce lot.",
+                      "action": "Vérifiez le lot et la personne.",
+                      "regle": "C8"
+                    }
+                  },
+                  "avoir_depasse": {
+                    "summary": "Le remboursement dépasse l'avoir",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "L'avoir de cette personne sur ce lot est de 529,00 €.",
+                      "action": "Remboursez au plus ce montant.",
+                      "regle": "C19"
+                    }
+                  }
                 }
               }
             }
@@ -10182,6 +10568,21 @@
                       "nom": "Lin Exemple"
                     },
                     "nature": "loyer"
+                  }
+                },
+                "personne_remplacee": {
+                  "summary": "Autre cas : Ida, remplacée par une correction, est remboursée",
+                  "value": {
+                    "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                    "centimes": 52900,
+                    "recu_le": "2027-04-26",
+                    "moyen": "virement",
+                    "fonds": "roulement",
+                    "reference": "Remboursement, lot A2",
+                    "sens": "rembourse",
+                    "titulaire": "0193f0a1-7c00-7000-8000-000000000046",
+                    "iban": "BE68539007547034",
+                    "piece": "0193f0a1-7c00-7000-8000-0000000000ed"
                   }
                 }
               }
@@ -10347,7 +10748,7 @@
           "Comptes"
         ],
         "summary": "Comprendre ce que je dois",
-        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte pour les charges, avec ses propres paiements et remboursements reçus ensuite. Les pièces citées ne s'ouvrent plus (C8). L'acheteur y voit le roulement appelé à l'entrée. Après une vente, vendeur et acheteur lisent chacun les dates et les procurations retenues pour leur calcul, jamais ce que l'autre doit ou a payé (C8, C13). Si la vente est confirmée après une clôture, les deux lisent aussi les exercices déjà clos et le jour où le partage commence (C8).",
+        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte pour les charges, avec ses propres paiements et remboursements reçus ensuite. Les pièces citées ne s'ouvrent plus (C8). L'acheteur y voit le roulement appelé à l'entrée. Après une vente, vendeur et acheteur lisent chacun les dates et les procurations retenues pour leur calcul, jamais ce que l'autre doit ou a payé (C8, C13). Si la vente est confirmée après une clôture, les deux lisent aussi les exercices déjà clos et le jour où le partage commence (C8). La personne remplacée par une correction des premiers titulaires, sans autre titre, n'y lit que ses paiements et son avoir : ni appel, ni charge, ni solde de départ (C8).",
         "x-exigences": [
           "FR-016",
           "FR-031",
@@ -12679,7 +13080,7 @@
           "Comptes"
         ],
         "summary": "Clore l'exercice approuvé",
-        "description": "L'écart de chaque titulaire entre dans son solde, et le roulement bouge d'autant. L'ancien titulaire d'un lot vendu a le sien (C8, C19). L'écart porte sur les charges validées, payées ou non : clore avec un impayé est permis. Les exercices se closent dans l'ordre, du plus ancien au plus récent. Un exercice clos ne reçoit plus rien (C19). La clôture attend toute vente à confirmer dont l'acte ou la jouissance tombe au plus tard le jour de la clôture : le refus la nomme (C20).",
+        "description": "L'écart de chaque titulaire entre dans son solde, et le roulement bouge d'autant. L'ancien titulaire d'un lot vendu a le sien (C8, C19). L'écart porte sur les charges validées, payées ou non : clore avec un impayé est permis. Les exercices se closent dans l'ordre, du plus ancien au plus récent. Un exercice clos ne reçoit plus rien (C19). La clôture attend toute vente à confirmer dont l'acte ou la jouissance tombe au plus tard le jour de la clôture : le refus la nomme (C20). Elle attend de même une correction des premiers titulaires à confirmer. Sans reprise inscrite, aucun exercice ne se clôt (C8).",
         "x-exigences": [
           "FR-035"
         ],
@@ -12761,7 +13162,7 @@
             }
           },
           "422": {
-            "description": "Une charge est encore en brouillon, un exercice plus ancien est ouvert, ou une vente attend sa confirmation.",
+            "description": "Une charge est encore en brouillon, un exercice plus ancien est ouvert, une vente ou une correction attend sa confirmation, ou la reprise manque.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12793,6 +13194,24 @@
                       "message": "La vente du lot A2 attend sa confirmation : acte et jouissance le 15 juin 2027.",
                       "action": "Demandez à l'administratrice de la confirmer, ou remplacez son constat.",
                       "regle": "C20"
+                    }
+                  },
+                  "correction_a_confirmer": {
+                    "summary": "Une correction des premiers titulaires attend sa confirmation",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "La correction des premiers titulaires du lot A2 attend sa confirmation.",
+                      "action": "Demandez à l'administratrice de la confirmer, ou dites-la sans suite.",
+                      "regle": "C20"
+                    }
+                  },
+                  "reprise_absente": {
+                    "summary": "La reprise des comptes n'est pas inscrite",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "La reprise des comptes n'est pas inscrite.",
+                      "action": "Inscrivez la reprise, même à zéro, puis recommencez.",
+                      "regle": "C8"
                     }
                   }
                 }
@@ -13127,7 +13546,8 @@
           {
             "$ref": "#/components/parameters/Limite"
           }
-        ]
+        ],
+        "description": "Une pièce retirée reste dans la liste, avec « retiree_le » (A1)."
       }
     },
     "/api/v1/acps/{acp}/pieces/{piece}": {
@@ -13230,7 +13650,7 @@
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ],
-        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1)."
+        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5)."
       }
     },
     "/api/v1/acps/{acp}/preuve": {
@@ -13943,47 +14363,63 @@
                 "schema": {
                   "$ref": "#/components/schemas/Vente"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
-                  "lot": "0193f0a1-7c00-7000-8000-000000000006",
-                  "numero": "A2",
-                  "motif": "vente",
-                  "etat": "informations_a_donner",
-                  "informations_avant_le": "2027-04-16",
-                  "elements": [
-                    {
-                      "element": "fonds_roulement_et_reserve",
-                      "pieces": [],
-                      "centimes": 1500000
-                    },
-                    {
-                      "element": "arrieres_et_frais",
-                      "centimes": 2500,
-                      "pieces": []
-                    },
-                    {
-                      "element": "appels_pour_la_reserve",
-                      "centimes": 9600,
-                      "pieces": []
-                    },
-                    {
-                      "element": "procedures_en_cours",
-                      "pieces": [],
-                      "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
-                    },
-                    {
-                      "element": "pv_et_decomptes",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000025"
-                      ]
-                    },
-                    {
-                      "element": "dernier_bilan",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000084"
+                "examples": {
+                  "vente": {
+                    "summary": "Le dossier de la vente de A2",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
+                      "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                      "numero": "A2",
+                      "motif": "vente",
+                      "etat": "informations_a_donner",
+                      "informations_avant_le": "2027-04-16",
+                      "elements": [
+                        {
+                          "element": "fonds_roulement_et_reserve",
+                          "pieces": [],
+                          "centimes": 1500000
+                        },
+                        {
+                          "element": "arrieres_et_frais",
+                          "centimes": 2500,
+                          "pieces": []
+                        },
+                        {
+                          "element": "appels_pour_la_reserve",
+                          "centimes": 9600,
+                          "pieces": []
+                        },
+                        {
+                          "element": "procedures_en_cours",
+                          "pieces": [],
+                          "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
+                        },
+                        {
+                          "element": "pv_et_decomptes",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000025"
+                          ]
+                        },
+                        {
+                          "element": "dernier_bilan",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000084"
+                          ]
+                        }
                       ]
                     }
-                  ]
+                  },
+                  "correction": {
+                    "summary": "Autre cas : un dossier de correction, qui attend son constat",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-0000000000ea",
+                      "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                      "numero": "A2",
+                      "motif": "correction_des_titulaires",
+                      "etat": "a_constater",
+                      "elements": []
+                    }
+                  }
                 }
               }
             }
@@ -14093,18 +14529,38 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/VenteDemande"
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/VenteDemande"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DossierDeCorrectionDemande"
+                  }
+                ]
               },
-              "example": {
-                "lot": "0193f0a1-7c00-7000-8000-000000000006",
-                "demandeur": "notaire",
-                "motif": "vente",
-                "demande": "informations",
-                "demande_le": "2027-04-01"
+              "examples": {
+                "vente": {
+                  "summary": "Le notaire demande les informations avant la vente",
+                  "value": {
+                    "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                    "demandeur": "notaire",
+                    "motif": "vente",
+                    "demande": "informations",
+                    "demande_le": "2027-04-01"
+                  }
+                },
+                "correction": {
+                  "summary": "Autre cas : les premiers titulaires de A2 sont faux",
+                  "value": {
+                    "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                    "motif": "correction_des_titulaires"
+                  }
+                }
               }
             }
           }
-        }
+        },
+        "description": "Avec « motif » à « correction_des_titulaires » : ouvre un dossier pour corriger les premiers titulaires du lot. Il n'a ni demandeur, ni élément à donner, et se poursuit par « transfert » (C8). Il ne complète jamais une vente ouverte, et une demande de vente ne le complète pas."
       }
     },
     "/api/v1/acps/{acp}/ventes/{vente}": {
@@ -14805,7 +15261,7 @@
         "tags": [
           "Dossier"
         ],
-        "summary": "Constater l'acte de vente, ou le dire sans suite",
+        "summary": "Constater l'acte de vente, le dire sans suite, ou corriger les premiers titulaires",
         "x-exigences": [
           "FR-043"
         ],
@@ -14913,11 +15369,18 @@
             }
           },
           "200": {
-            "description": "Constat sans suite inscrit : plus rien n'est à confirmer.",
+            "description": "Constat sans suite, ou constat de correction, inscrit.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SansSuite"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SansSuite"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Correction"
+                    }
+                  ]
                 },
                 "examples": {
                   "sans_suite": {
@@ -14927,6 +15390,54 @@
                       "constate_le": "2027-06-18T09:00:00+02:00",
                       "motif": "L'acte n'a pas été signé.",
                       "remplace": "0193f0a1-7c00-7000-8000-0000000000e2"
+                    }
+                  },
+                  "correction": {
+                    "summary": "Les premiers titulaires de A2, corrigés après la reprise et un appel",
+                    "description": "Rien ne bouge avant la confirmation. Ensuite, Ida a un avoir de 529,00 € et Nadia doit 529,00 € (C8, C19).",
+                    "value": {
+                      "constat": "0193f0a1-7c00-7000-8000-0000000000eb",
+                      "constate_le": "2027-04-20T09:00:00+02:00",
+                      "etat": "acte_constate",
+                      "effet": "2027-01-01",
+                      "titulaires": [
+                        {
+                          "nom": "Nadia Exemple",
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "droit": "propriete",
+                          "numerateur": 1,
+                          "denominateur": 1
+                        }
+                      ],
+                      "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                      "motif": "Le lot A2 a été inscrit au nom d'une autre personne.",
+                      "solde_de_depart_centimes": -2500,
+                      "appels_passes_centimes": 50400,
+                      "calcul": "Passent d'Ida à Nadia : le solde de départ, -25,00 €, et l'appel d'avril à juin, 504,00 €. Les 529,00 € payés par Ida restent à son nom : c'est son avoir. Le roulement ne change pas."
+                    }
+                  },
+                  "correction_avant_la_reprise": {
+                    "summary": "La même, avant la reprise des comptes",
+                    "description": "Aucun montant ne bouge. La reprise inscrit ensuite le solde de départ à Nadia.",
+                    "value": {
+                      "constat": "0193f0a1-7c00-7000-8000-0000000000eb",
+                      "constate_le": "2026-12-29T09:00:00+01:00",
+                      "etat": "acte_constate",
+                      "effet": "2027-01-01",
+                      "titulaires": [
+                        {
+                          "nom": "Nadia Exemple",
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "droit": "propriete",
+                          "numerateur": 1,
+                          "denominateur": 1
+                        }
+                      ],
+                      "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                      "motif": "Le lot A2 a été inscrit au nom d'une autre personne.",
+                      "solde_de_depart_centimes": 0,
+                      "appels_passes_centimes": 0,
+                      "calcul": "Aucun compte n'est encore inscrit : aucun montant ne passe."
                     }
                   }
                 }
@@ -15070,11 +15581,58 @@
                     }
                   },
                   "avant_la_reprise": {
-                    "summary": "Acte daté d'avant la reprise des comptes",
+                    "summary": "Acte daté du jour de la reprise des comptes, ou d'avant",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "L'acte est daté d'avant la reprise des comptes, le 1er janvier 2027.",
-                      "action": "Vérifiez la date de l'acte. La 0.1.0 ne traite pas un acte d'avant la reprise.",
+                      "message": "L'acte est daté du 1er janvier 2027, le jour de la reprise des comptes.",
+                      "action": "Vérifiez la date de l'acte. S'il est bien de ce jour-là ou d'avant, l'acheteur est le premier titulaire : corrigez les premiers titulaires du lot.",
+                      "regle": "C8"
+                    }
+                  },
+                  "avant_la_detention": {
+                    "summary": "Acte daté d'avant le début de la détention en cours",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Le lot A2 a changé de mains le 15 juin 2027 : un acte du 1er juin 2027 ne s'inscrit plus.",
+                      "action": "Vérifiez la date de l'acte. Un acte oublié se règle entre les personnes.",
+                      "regle": "C8"
+                    }
+                  },
+                  "correction_sans_motif": {
+                    "summary": "Correction des titulaires, sans motif",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Une correction des titulaires demande un motif.",
+                      "action": "Écrivez pourquoi.",
+                      "champ": "motif",
+                      "regle": "C8"
+                    }
+                  },
+                  "correction_sans_piece": {
+                    "summary": "Correction des titulaires, sans pièce",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Une correction des titulaires demande une pièce.",
+                      "action": "Joignez ce qui prouve les bons titulaires.",
+                      "champ": "piece",
+                      "regle": "C8"
+                    }
+                  },
+                  "correction_exercice_clos": {
+                    "summary": "Correction demandée après une clôture",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "L'exercice 2027 est clos : les premiers titulaires du lot A2 ne se corrigent plus.",
+                      "action": "Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes.",
+                      "regle": "C8"
+                    }
+                  },
+                  "correction_transfert_confirme": {
+                    "summary": "Correction demandée après un transfert confirmé de ce lot",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus.",
+                      "action": "Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes.",
                       "regle": "C8"
                     }
                   }
@@ -15125,6 +15683,9 @@
                   },
                   {
                     "$ref": "#/components/schemas/SansSuiteDemande"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CorrectionDemande"
                   }
                 ]
               },
@@ -15235,12 +15796,33 @@
                     "sans_suite": true,
                     "motif": "L'acte n'a pas été signé."
                   }
+                },
+                "correction": {
+                  "summary": "Autre cas : A2 était au nom d'Ida, il est à Nadia",
+                  "value": {
+                    "correction": true,
+                    "titulaires": [
+                      {
+                        "identite": {
+                          "nature": "humain",
+                          "nom": "Nadia Exemple",
+                          "adresse": "Rue des Tilleuls 1, 1000 Bruxelles"
+                        },
+                        "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                        "droit": "propriete",
+                        "numerateur": 1,
+                        "denominateur": 1
+                      }
+                    ],
+                    "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                    "motif": "Le lot A2 a été inscrit au nom d'une autre personne."
+                  }
                 }
               }
             }
           }
         },
-        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis, s'il y en a un, et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). La procuration déclarée est comparée à celles inscrites pour cette assemblée : un écart est signalé, sans rien bloquer. Vendre entre la fin d'un exercice et sa clôture est permis (C20). Tant que la vente n'est pas confirmée, un nouvel envoi remplace le constat précédent, qui reste dans la trace. Une fois confirmée, tout nouvel envoi est refusé (A1, C8). Avant, un constat « sans suite », avec un motif, remplace aussi le précédent : plus rien n'est à confirmer, les coordonnées envoyées s'effacent, la clôture n'attend plus et la vente reste ouverte (C8, C20). Un acte appris après la clôture de son exercice se constate aussi : cet exercice ne change pas, et « calcul » le dit (C8). Sans syndic en fonction, mandat échu compris, personne ne constate. Limite de la 0.1.0 : un acte daté d'avant la reprise des comptes est refusé."
+        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis, s'il y en a un, et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). La procuration déclarée est comparée à celles inscrites pour cette assemblée : un écart est signalé, sans rien bloquer. Vendre entre la fin d'un exercice et sa clôture est permis (C20). Tant que la vente n'est pas confirmée, un nouvel envoi remplace le constat précédent, qui reste dans la trace. Une fois confirmée, tout nouvel envoi est refusé (A1, C8). Avant, un constat « sans suite », avec un motif, remplace aussi le précédent : plus rien n'est à confirmer, les coordonnées envoyées s'effacent, la clôture n'attend plus et la vente reste ouverte (C8, C20). Un acte appris après la clôture de son exercice se constate aussi : cet exercice ne change pas, et « calcul » le dit (C8). Sans syndic en fonction, mandat échu compris, personne ne constate. Un transfert se constate avant la reprise des comptes, mais ne se confirme qu'après (C8). Un acte daté du jour de la reprise, ou d'avant, est refusé : l'acheteur est alors le premier titulaire. Un acte daté d'avant le début de la détention en cours est refusé aussi (C8). Avec « correction », dans un dossier ouvert pour cela : les bons premiers titulaires du lot, une pièce et un motif. La correction vaut depuis la première inscription. Elle se confirme, se remplace ou reste sans suite comme une vente. Elle peut précéder la reprise et ne la fige pas. Elle est refusée dès qu'un exercice est clos, ou qu'un transfert de ce lot est confirmé (C8). Pour un lot inscrit plus tard, seul compte un exercice clos depuis son inscription. Tant qu'elle attend, aucun exercice ne se clôt et aucun transfert de ce lot ne se confirme (C8, C20)."
       }
     },
     "/api/v1/liens/{jeton}": {
@@ -16071,6 +16653,19 @@
             "format": "binary",
             "description": "La preuve de transcription des statuts. Elle devient la première pièce de l'ACP, commune, de nature « statuts ». PDF, JPEG ou PNG, 20 Mo au plus, soit 20 000 000 octets.",
             "maxLength": 20000000
+          },
+          "remplace": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000001",
+            "description": "L'ACP dont cette inscription corrige le nom, la situation, le numéro ou les dates. La réponse rend le même identifiant, avec une version de plus."
+          },
+          "motif": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "example": "Le nom usuel était mal écrit.",
+            "description": "Exigé avec « remplace », refusé sinon. Lu par tous les copropriétaires : sans nommer personne."
           }
         }
       },
@@ -16233,6 +16828,13 @@
             "minimum": 0,
             "example": 1,
             "description": "Titres et ventes à confirmer. Montré à la seule administratrice, dans « GET /acps »."
+          },
+          "inscriptions_remplacees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InscriptionRemplacee"
+            },
+            "description": "Les inscriptions corrigées, de la plus ancienne à la plus récente. Présent dans « GET /acps/{acp} » seulement. Absent s'il n'y en a pas (A2)."
           }
         }
       },
@@ -16648,9 +17250,11 @@
               "revocation",
               "demission",
               "deces",
-              "fin_de_fonction"
+              "fin_de_fonction",
+              "erreur_de_saisie"
             ],
-            "example": "revocation"
+            "example": "revocation",
+            "description": "« erreur_de_saisie » : le titre était mal inscrit. Le bon s'inscrit ensuite, les actes faits sous l'ancien restent, et aucune passation ne s'ouvre (A1, T10)."
           },
           "effet": {
             "type": "string",
@@ -16661,7 +17265,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000020",
-            "description": "Exigée, sauf quand le syndic retire sa propre délégation."
+            "description": "Exigée, sauf quand le syndic retire sa propre délégation. Pour « erreur_de_saisie » : ce qui montre la bonne saisie."
           }
         }
       },
@@ -17082,7 +17686,8 @@
           "effet": {
             "type": "string",
             "example": "2027-05-01",
-            "format": "date"
+            "format": "date",
+            "description": "Le jour où la détention commence. Pour une vente, celui de l'acte. Pour une correction, celui de la première inscription (C8)."
           },
           "piece": {
             "type": "string",
@@ -17101,7 +17706,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000029",
-            "description": "La vente constatée par le syndic que cette inscription confirme. Le lot, la date et les droits doivent être ceux de « constat » (C8)."
+            "description": "La vente ou la correction constatée par le syndic que cette inscription confirme. Le lot, la date et les droits doivent être ceux de « constat » (C8)."
           },
           "constat": {
             "type": "string",
@@ -19216,6 +19821,19 @@
               }
             ],
             "description": "À la place de « point » : le budget est déjà voté (A8)."
+          },
+          "remplace": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000f1",
+            "description": "Le budget que celui-ci corrige. Seulement avec « decision_anterieure », et avant son premier appel."
+          },
+          "motif": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "example": "Une ligne était mal recopiée.",
+            "description": "Exigé avec « remplace », refusé sinon. Lu par tous les copropriétaires."
           }
         }
       },
@@ -19256,10 +19874,11 @@
             "enum": [
               "propose",
               "vote",
-              "rejete"
+              "rejete",
+              "remplace"
             ],
             "example": "propose",
-            "description": "« propose » jusqu'au vote. « vote » dès l'inscription s'il cite une décision antérieure (A8)."
+            "description": "« propose » jusqu'au vote. « vote » dès l'inscription s'il cite une décision antérieure (A8). « remplace » : un autre l'a corrigé, et il ne s'appelle plus."
           },
           "total_centimes": {
             "type": "integer",
@@ -19334,6 +19953,17 @@
             "items": {
               "$ref": "#/components/schemas/LigneBudget"
             }
+          },
+          "remplace": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000f1",
+            "description": "Le budget que celui-ci corrige. Absent sinon."
+          },
+          "motif": {
+            "type": "string",
+            "example": "Une ligne était mal recopiée.",
+            "description": "Pourquoi il le corrige. Présent avec « remplace »."
           }
         }
       },
@@ -19428,6 +20058,19 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000073"
+          },
+          "remplace": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000017",
+            "description": "Le contrat que celui-ci corrige."
+          },
+          "motif": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "example": "Le montant était mal recopié.",
+            "description": "Exigé avec « remplace », refusé sinon. Lu par tous les copropriétaires."
           }
         }
       },
@@ -19533,6 +20176,23 @@
               "type": "string",
               "example": "Un seul devis alors que le seuil est dépassé."
             }
+          },
+          "remplace": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000017",
+            "description": "Le contrat que celui-ci corrige. Absent sinon."
+          },
+          "motif": {
+            "type": "string",
+            "example": "Le montant était mal recopié.",
+            "description": "Pourquoi il le corrige. Présent avec « remplace »."
+          },
+          "remplace_par": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000f2",
+            "description": "Le contrat qui a corrigé celui-ci : il ne fonde plus aucune charge. Absent sinon."
           }
         }
       },
@@ -19608,7 +20268,7 @@
             "type": "integer",
             "format": "int64",
             "example": 10001,
-            "description": "Montant en centimes, TVA comprise. Négatif pour une note de crédit.",
+            "description": "Montant en centimes, TVA comprise. Négatif pour une note de crédit, qui cite « corrige ». Jamais zéro.",
             "minimum": -10000000000,
             "maximum": 10000000000
           },
@@ -19681,6 +20341,12 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000058"
+          },
+          "corrige": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000018",
+            "description": "La charge que cette note de crédit corrige, dans la même ACP. Exigée si « centimes » est négatif, refusée sinon. La clé, la date et la période sont celles de cette charge (C13, C19)."
           }
         }
       },
@@ -19914,6 +20580,12 @@
             "type": "boolean",
             "example": true,
             "description": "Vrai si cette ACP n'a jamais payé ce compte. Vrai aussi pour un nouveau fournisseur : un nom presque pareil n'y échappe pas (C11). Absent si je ne peux pas lire l'IBAN."
+          },
+          "corrige": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000018",
+            "description": "Pour une note de crédit : la charge qu'elle corrige. Absente sinon (C13, C19)."
           }
         }
       },
@@ -20269,7 +20941,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000002",
-            "description": "Avec « rembourse » : la personne remboursée, exigée. Avec un paiement : la personne qui paie, si le lot a changé de mains. Absent d'un paiement : qui détenait le lot le jour « recu_le » et, à plusieurs, le mandataire, à défaut le premier inscrit (C5). Une personne qui n'a jamais détenu ce lot est refusée (C8, C19)."
+            "description": "Avec « rembourse » : la personne remboursée, exigée. Avec un paiement : la personne qui paie, si le lot a changé de mains. Absent d'un paiement : qui détenait le lot le jour « recu_le » et, à plusieurs, le mandataire, à défaut le premier inscrit (C5). Une personne remplacée par une correction des premiers titulaires se cite aussi, pour ce qu'elle a payé ou pour son avoir. Une personne jamais inscrite sur ce lot est refusée (C8, C19)."
           },
           "iban": {
             "type": "string",
@@ -21008,6 +21680,12 @@
               "example": "0193f0a1-7c00-7000-8000-000000000002"
             },
             "description": "Pour une pièce privée : qui peut la lire."
+          },
+          "retiree_le": {
+            "type": "string",
+            "example": "2027-03-20T10:00:00+01:00",
+            "format": "date-time",
+            "description": "Présent si le contenu a été effacé par la commande du serveur. L'empreinte et les dates restent, « nom » vaut « pièce retirée », et l'ouvrir répond 404 (A1, S5)."
           }
         }
       },
@@ -21263,13 +21941,15 @@
             "enum": [
               "vente",
               "deces",
-              "autre_transfert"
+              "autre_transfert",
+              "correction_des_titulaires"
             ],
             "example": "vente"
           },
           "etat": {
             "type": "string",
             "enum": [
+              "a_constater",
               "informations_a_donner",
               "informations_donnees",
               "releves_a_donner",
@@ -21277,7 +21957,8 @@
               "acte_constate",
               "transfere"
             ],
-            "example": "informations_a_donner"
+            "example": "informations_a_donner",
+            "description": "« a_constater » : un dossier de correction des premiers titulaires, qui attend son constat. Ensuite « acte_constate », puis « transfere » une fois confirmé (C8)."
           },
           "informations_avant_le": {
             "type": "string",
@@ -21294,7 +21975,7 @@
             "items": {
               "$ref": "#/components/schemas/ElementVente"
             },
-            "description": "Remplis par le produit quand il connaît la réponse. Le syndic complète."
+            "description": "Remplis par le produit quand il connaît la réponse. Le syndic complète. Vide pour une correction des titulaires."
           },
           "lien_expire_le": {
             "type": "string",
@@ -21328,7 +22009,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Acquereur"
-            }
+            },
+            "description": "Pour une correction : les bons premiers titulaires."
           },
           "assemblees_avant_acte": {
             "type": "array",
@@ -21360,6 +22042,21 @@
               "$ref": "#/components/schemas/SansSuite"
             },
             "description": "Les constats sans suite, du plus ancien au plus récent. Montré au syndic seul. Absent s'il n'y en a pas (C8)."
+          },
+          "correction": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Correction"
+              }
+            ],
+            "description": "Pour une correction des premiers titulaires : son dernier constat. Les champs de l'acte sont alors absents (C8)."
+          },
+          "corrections_remplacees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CorrectionRemplacee"
+            },
+            "description": "Les constats de correction remplacés, du plus ancien au plus récent. Montré au syndic seul. Absent s'il n'y en a pas."
           }
         },
         "description": "Le dossier d'une vente. L'administratrice ne le lit pas : elle ne voit que « VenteDuLot ». « jouissance_le », « compromis_le », « assemblees_avant_acte » et « accord_contraire » sont présents une fois l'acte constaté, s'ils existent. Après un constat sans suite, « etat » redevient celui d'avant le constat, et les champs de l'acte sont absents."
@@ -21444,7 +22141,7 @@
             "type": "string",
             "example": "2027-06-15",
             "format": "date",
-            "description": "Le jour de l'acte. Le roulement et le solde changent de main ce jour-là (C8)."
+            "description": "Le jour de l'acte. Le roulement et le solde changent de main ce jour-là (C8). Après la reprise, et pas avant le début de la détention en cours. Transfert rectificatif d'un premier titulaire, quand la correction n'est plus possible : le jour de son acte ou, si cet acte n'est pas après la reprise, celui du constat."
           },
           "compromis_le": {
             "type": "string",
@@ -21751,10 +22448,16 @@
               "second_facteur_retire",
               "acces_ferme",
               "courriel_modifie",
-              "adresse_modifiee"
+              "adresse_modifiee",
+              "piece_retiree",
+              "nom_corrige",
+              "titulaires_corriges",
+              "inscription_corrigee",
+              "acte_de_base_corrige",
+              "budget_corrige"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4)."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8)."
           },
           "texte": {
             "type": "string",
@@ -22390,10 +23093,11 @@
               "decision",
               "decision_anterieure",
               "jugement",
-              "premiers_signataires"
+              "premiers_signataires",
+              "erreur_de_saisie"
             ],
             "example": "decision",
-            "description": "« decision » : prise dans KoproGo. « decision_anterieure » : prise avant l'inscription de l'ACP, prouvée par la pièce."
+            "description": "« decision » : prise dans KoproGo. « decision_anterieure » : prise avant l'inscription de l'ACP, prouvée par la pièce. « erreur_de_saisie » : l'acte inscrit ne dit pas ce que dit sa pièce. Même pièce, avec « motif », sans décision. L'effet est le premier jour du plus ancien exercice ouvert. Tous les copropriétaires sont prévenus (B2)."
           },
           "decision": {
             "$ref": "#/components/schemas/DecisionVisee"
@@ -22402,6 +23106,13 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000020"
+          },
+          "motif": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "example": "Les quotités de A2 étaient mal recopiées.",
+            "description": "Exigé avec « erreur_de_saisie », refusé sinon. Lu par tous les copropriétaires : sans nommer personne."
           }
         }
       },
@@ -22590,6 +23301,7 @@
           "etat": {
             "type": "string",
             "enum": [
+              "a_constater",
               "informations_a_donner",
               "informations_donnees",
               "releves_a_donner",
@@ -22597,7 +23309,8 @@
               "acte_constate",
               "transfere"
             ],
-            "example": "acte_constate"
+            "example": "acte_constate",
+            "description": "« a_constater » : un dossier de correction des premiers titulaires, qui attend son constat. Ensuite « acte_constate », puis « transfere » une fois confirmé (C8)."
           },
           "constat": {
             "type": "string",
@@ -22627,12 +23340,17 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000056",
-            "description": "L'acte de vente du dernier constat. La pièce d'un constat remplacé lui est fermée. De cette vente, l'administratrice ne lit que lui, jusqu'à sa confirmation (S1)."
+            "description": "L'acte de vente du dernier constat ou, pour une correction, la pièce qui la prouve. La pièce d'un constat remplacé lui est fermée. De cette vente, l'administratrice ne lit que lui, jusqu'à sa confirmation (S1)."
           },
           "procuration_a_verifier": {
             "type": "boolean",
             "example": false,
             "description": "Vrai si, au constat, une procuration déclarée ne correspond pas à celles inscrites. Montré au syndic et à l'administratrice seuls, une fois l'acte constaté, et absent pour tout autre lecteur. Il ne bloque pas la confirmation. L'administratrice ne lit ni l'assemblée, ni la procuration : elle demande au syndic (S1, C13)."
+          },
+          "correction": {
+            "type": "boolean",
+            "example": false,
+            "description": "Vrai si ce constat corrige les premiers titulaires du lot. « acquereurs » donne alors les bons titulaires, et « acte_le » est absent. L'administratrice lit la pièce, pas le motif (C8, S1). Absent pour une vente."
           }
         }
       },
@@ -23957,6 +24675,246 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000056"
+          }
+        }
+      },
+      "DossierDeCorrectionDemande": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Ouvre un dossier pour corriger les premiers titulaires d'un lot (C8). Le constat, sa pièce et son motif suivent dans « transfert ».",
+        "required": [
+          "lot",
+          "motif"
+        ],
+        "properties": {
+          "lot": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000006"
+          },
+          "motif": {
+            "type": "string",
+            "const": "correction_des_titulaires",
+            "example": "correction_des_titulaires"
+          }
+        }
+      },
+      "CorrectionDemande": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Corrige les premiers titulaires d'un lot : la personne, son droit ou sa part (C8). Ni date d'acte, ni compromis, ni jouissance, ni procuration : la correction vaut depuis la première inscription.",
+        "required": [
+          "correction",
+          "titulaires",
+          "piece",
+          "motif"
+        ],
+        "properties": {
+          "correction": {
+            "type": "boolean",
+            "const": true,
+            "example": true,
+            "description": "Toujours vrai."
+          },
+          "titulaires": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AcquereurSaisi"
+            },
+            "minItems": 1,
+            "maxItems": 200,
+            "description": "Tous les bons titulaires, avec leurs droits et leurs parts : ceux qui étaient justes aussi."
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000056",
+            "description": "Ce qui prouve les bons titulaires. L'administratrice la lit (S1)."
+          },
+          "motif": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "example": "Le lot A2 a été inscrit au nom d'une autre personne.",
+            "description": "Gardé avec le constat, lu par le syndic seul. Sans nommer personne."
+          }
+        }
+      },
+      "Correction": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Un constat de correction des premiers titulaires. Ses effets se font à la confirmation, et sont recalculés ce jour-là (C8). Lu par le syndic seul.",
+        "required": [
+          "constat",
+          "constate_le",
+          "etat",
+          "effet",
+          "titulaires",
+          "piece",
+          "motif",
+          "solde_de_depart_centimes",
+          "appels_passes_centimes",
+          "calcul"
+        ],
+        "properties": {
+          "constat": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000eb",
+            "description": "À renvoyer dans « /lots/{lot}/detentions » pour confirmer."
+          },
+          "constate_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-04-20T09:00:00+02:00"
+          },
+          "etat": {
+            "type": "string",
+            "const": "acte_constate",
+            "example": "acte_constate"
+          },
+          "effet": {
+            "type": "string",
+            "example": "2027-01-01",
+            "format": "date",
+            "description": "Le jour de la première inscription des titulaires de ce lot."
+          },
+          "titulaires": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Acquereur"
+            }
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000056"
+          },
+          "motif": {
+            "type": "string",
+            "example": "Le lot A2 a été inscrit au nom d'une autre personne.",
+            "description": "Lu par le syndic seul."
+          },
+          "solde_de_depart_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": -2500,
+            "description": "Le solde de départ qui passe à la bonne personne, en centimes. Zéro avant la reprise, ou si la personne à qui les appels s'adressent reste titulaire."
+          },
+          "appels_passes_centimes": {
+            "type": "integer",
+            "format": "int64",
+            "example": 50400,
+            "description": "Les appels qui passent à la bonne personne, en centimes. Zéro dans les mêmes cas."
+          },
+          "calcul": {
+            "type": "string",
+            "example": "Passent d'Ida à Nadia : le solde de départ, -25,00 €, et l'appel d'avril à juin, 504,00 €. Les 529,00 € payés par Ida restent à son nom : c'est son avoir. Le roulement ne change pas.",
+            "description": "Ce qui passe, et ce qui reste au nom de chacun."
+          },
+          "remplace": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000ec",
+            "description": "Le constat de correction remplacé, s'il y en a un."
+          }
+        }
+      },
+      "CorrectionRemplacee": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Un constat de correction remplacé avant sa confirmation (A2, C8). Jamais l'adresse ni le courriel des titulaires (S1).",
+        "required": [
+          "constat",
+          "constate_le",
+          "remplace_le",
+          "titulaires",
+          "piece",
+          "motif"
+        ],
+        "properties": {
+          "constat": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000ec"
+          },
+          "constate_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-04-19T09:00:00+02:00"
+          },
+          "remplace_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-04-20T09:00:00+02:00"
+          },
+          "titulaires": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Acquereur"
+            }
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000056"
+          },
+          "motif": {
+            "type": "string",
+            "example": "Le lot A2 a été inscrit au nom d'une autre personne."
+          }
+        }
+      },
+      "InscriptionRemplacee": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Une inscription de l'ACP, corrigée depuis (A2).",
+        "required": [
+          "situation",
+          "nom_usuel",
+          "numero_entreprise",
+          "transcription_le",
+          "reception_provisoire_le",
+          "piece",
+          "remplacee_le",
+          "motif"
+        ],
+        "properties": {
+          "situation": {
+            "type": "string",
+            "example": "Rue des Tilleuls 1, 1000 Bruxelles"
+          },
+          "nom_usuel": {
+            "type": "string",
+            "example": "Les Tileuls"
+          },
+          "numero_entreprise": {
+            "type": "string",
+            "example": "0123.456.749"
+          },
+          "transcription_le": {
+            "type": "string",
+            "example": "2015-06-01",
+            "format": "date"
+          },
+          "reception_provisoire_le": {
+            "type": "string",
+            "example": "2015-05-01",
+            "format": "date"
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000072"
+          },
+          "remplacee_le": {
+            "type": "string",
+            "example": "2026-12-28T10:00:00+01:00",
+            "format": "date-time"
+          },
+          "motif": {
+            "type": "string",
+            "example": "Le nom usuel était mal écrit."
           }
         }
       }
