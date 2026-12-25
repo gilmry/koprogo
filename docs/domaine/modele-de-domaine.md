@@ -436,16 +436,38 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     confirmer par un comptable) Leur différence est l'écart d'avant la reprise. À la première
     clôture, il est rendu ou réclamé selon les quotités, à qui avait le lot le jour de la
     reprise. (Proposé après la signature, accepté par délégation du PO, à confirmer par un comptable)
+  - **Corriger la reprise.** Une nouvelle reprise la remplace. Limite de la 0.1.0 : elle ne se corrige
+    plus dès qu'un exercice est clos ou qu'une vente est confirmée. (Décidé par délégation du PO, à
+    confirmer par un comptable)
   - **Deux jours.** Le roulement et le changement de solde se jouent au jour de l'acte. Les charges
     ordinaires se partagent au jour de la jouissance (C13). Le décompte montre les deux dates.
     (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste)
   - Le syndic constate l'acte de vente avec sa pièce, et l'administrateur confirme le nouveau
-    titulaire du lot. (PO)
+    titulaire du lot. (PO) L'administrateur n'inscrit seul que les premiers titulaires d'un lot. Dès que
+    le lot en a, tout changement passe par un constat du syndic, vente ou autre transfert. (Décidé par
+    délégation du PO)
+  - **Limite de la 0.1.0, sans syndic en fonction.** Personne ne constate une vente. Elle se constate dès
+    qu'un syndic, même provisoire, est désigné, et vaut au jour de l'acte. (Décidé par délégation du PO,
+    à confirmer par un juriste)
   - **Corriger un constat.** Avant cette confirmation, le syndic peut envoyer un nouveau constat, qui
     remplace le précédent. L'ancien reste dans la trace (A2). L'administrateur ne confirme que le
     dernier : confirmer un constat remplacé est refusé. Vendeur et acheteur sont prévenus à la
     confirmation. (Décidé par délégation du PO) Après elle, l'acte est validé et ne se modifie pas
     (A1).
+  - **Constat sans suite.** Avant la confirmation, le syndic peut aussi le remplacer par un constat « sans
+    suite », avec un motif. Plus rien n'est à confirmer, et la clôture n'attend plus (C20). La vente reste
+    ouverte : un nouveau constat reste possible. (Décidé par délégation du PO)
+  - **Acte appris après une clôture.** Il se constate et se confirme quand même, et l'acheteur est
+    titulaire au jour de l'acte. Mais un exercice clos ne change jamais : ses charges, son écart et ses
+    appels, payés ou non, restent à celui qui était inscrit à la clôture. Le partage commence au premier
+    jour du plus ancien exercice ouvert, ou au jour de la jouissance s'il vient après. Seuls les appels
+    des exercices ouverts passent à l'acheteur. Le roulement permanent change de main une seule fois :
+    l'écriture va dans le plus ancien exercice ouvert et cite la date de l'acte. Vendeur et acheteur
+    règlent la partie close entre eux. Cela vaut aussi pour un acte rectificatif, et quand la jouissance
+    et l'acte tombent dans deux exercices. (Décidé par délégation du PO, à confirmer par un juriste et
+    par un comptable)
+  - **Charge datée d'un exercice clos, inscrite dans un exercice ouvert (C19).** Elle suit C13 à sa vraie
+    date ou sur sa vraie période, même si elle est d'avant ce premier jour. (Proposé, pas encore accepté)
   - **Mauvais acheteur ou mauvais droits, après la confirmation.** Le syndic constate un nouveau
     transfert sans compromis, avec l'acte rectificatif comme pièce, et l'administrateur le confirme.
     Il part des titulaires inscrits et prend effet au jour de cet acte rectificatif, comme tout
@@ -464,9 +486,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     appelle s'en déduit aussitôt : c'est sa dette la plus ancienne pour ce lot. (Décidé par
     délégation du PO, à confirmer par un comptable)
   - **Un appel ordinaire parti trop tard au nom du vendeur.** Envoyé le jour de l'acte ou après,
-    parce que la vente n'était pas encore confirmée, il passe à l'acheteur à la confirmation. Si le
-    vendeur l'avait payé, cela devient son avoir. (Décidé par délégation du PO, à confirmer par un
-    comptable) Pour des frais extraordinaires, voir C13.
+    parce que la vente n'était pas encore confirmée, il passe à l'acheteur à la confirmation, si son
+    exercice est encore ouvert. Si le vendeur l'avait payé, cela devient son avoir.
+    (Décidé par délégation du PO, à confirmer par un comptable) Pour des frais extraordinaires, voir C13.
 - **C9.** Sous vingt lots, la comptabilité simplifiée suffit. À partir de vingt, le
   plan comptable normalisé est obligatoire. (Loi, 3.89 § 5, 15°)
 - **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
@@ -523,8 +545,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     confirmer par un juriste)
   - **Ce que chacun lit.** Vendeur et acheteur lisent, chacun dans son décompte, les dates retenues
     pour leur calcul et, pour chaque assemblée tenue entre le compromis et l'acte, la procuration
-    retenue. Les deux lisent la même chose. Aucun ne lit ce que l'autre doit ou a payé. (Décidé par
-    délégation du PO, à confirmer par un juriste)
+    retenue. Si un exercice était déjà clos à la confirmation, ils lisent aussi lequel, et le jour où le
+    partage commence (C8). Les deux lisent la même chose. Aucun ne lit ce que l'autre doit ou a payé.
+    (Décidé par délégation du PO, à confirmer par un juriste)
   - **Procuration à vérifier.** Au constat, le produit compare la procuration déclarée à celles
     inscrites pour cette assemblée (G19). Un écart est signalé et ne bloque rien : le calcul suit la
     déclaration. Le syndic voit l'assemblée en cause. L'administrateur voit seulement qu'une
@@ -575,8 +598,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     sur le roulement. Il entre dans son solde ce jour-là, pas avant, et le roulement bouge
     d'autant. (Décidé par délégation du PO, à confirmer par un comptable)
   - **Clore avec un impayé.** Une charge validée et impayée n'empêche pas la clôture : elle reste
-    une dette de l'ACP. Son paiement, l'année suivante, éteint cette dette. Seul un brouillon
-    empêche de clore. (Décidé par délégation du PO, à confirmer par un comptable)
+    une dette de l'ACP. Son paiement, l'année suivante, éteint cette dette. Un brouillon
+    empêche de clore, une vente à confirmer aussi (C20). (Décidé par délégation du PO, à
+    confirmer par un comptable)
   - **Les frais extraordinaires** pris sur le roulement ont leur propre écart, par budget
     extraordinaire ou par décision. Il se fait à la clôture où le syndic les dit terminés. D'ici là,
     ce qui est appelé et pas dépensé reste dans le roulement, comme une avance. S'il en reste, le
@@ -607,6 +631,12 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   l'écran dit dans lequel on est. Les exercices se closent dans l'ordre. (Décidé par délégation du
   PO, à confirmer par un comptable) Vendre un lot pendant ce temps est permis (C8). (Déduit de C8 et
   C19)
+  - **La clôture attend les ventes.** On ne clôt pas un exercice tant qu'un constat de vente attend sa
+    confirmation et que son acte ou sa jouissance tombe dans cet exercice ou avant. Le refus nomme la
+    vente. (Décidé par délégation du PO, à confirmer par un comptable)
+  - Un constat dont l'acte tombe après la fin de l'exercice, mais au plus tard le jour de la clôture, la
+    retient aussi : un manque de travaux se demande au titulaire de ce jour-là (C19). (Proposé, pas
+    encore accepté)
 
 ### Exemples chiffrés
 
@@ -638,6 +668,25 @@ au même dernier état. Les appels de 2028 ne sont pas montrés.
 
 Nadia reçoit 480,00 €, puis 160,00 € une seule fois : 1 920,00 € d'appels moins 1 760,00 € de charges.
 Ida paie 480,00 €, ce que vaut la part de A2 après la clôture.
+
+**Un acte appris après la clôture (C8).** Acte et jouissance le 15 juin 2027, clôture de 2027 le 15
+mars, confirmation le 20 mars 2028. L'appel de 504,00 € du premier trimestre 2028 est parti le 20
+décembre au nom de Nadia, qui l'a payé.
+
+| En € | Trésorerie | Lots | Roulement | Réserve | Égalité |
+|---|---:|---:|---:|---:|---:|
+| Avant la clôture | 19 750,00 | 0,00 | 7 000,00 | 12 750,00 | 19 750,00 |
+| Clôture de 2027 | 19 750,00 | -1 000,00 | 6 000,00 | 12 750,00 | 18 750,00 |
+| Confirmation | 19 750,00 | -1 000,00 | 6 000,00 | 12 750,00 | 18 750,00 |
+
+| Solde, en € | Nadia | Ida |
+|---|---:|---:|
+| Clôture de 2027 | 160,00 | 0,00 |
+| Confirmation | 1 144,00 | -984,00 |
+
+Nadia garde les 160,00 € de 2027 et ses appels de cette année-là. Elle reçoit 480,00 € de roulement et
+504,00 € pour l'appel de 2028, qu'Ida doit à sa place. Confirmée le 10 mars, avant la clôture, la vente
+aurait donné 164,38 € à Nadia et 4,38 € à payer à Ida pour 2027 (C13).
 
 **Une reprise le 1er juillet 2027 (C8).** Le roulement est de 3 400,00 €, dont 3 000,00 € permanents.
 De juillet à décembre, 6 000,00 € sont appelés hors réserve et 5 500,00 € validés. Si Nadia vend en
@@ -862,6 +911,10 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
     l'acte rectificatif ? Les votes et les appels d'avant restent-ils valables, et qui les doit ? (C8)
 36. Garder cinq ans la trace des gestes de la commande du serveur et des gestes sur les fiches, est-ce la
     bonne durée ? (A5, S5)
+37. Une vente est apprise après la clôture. L'ACP peut-elle laisser l'exercice clos au vendeur, lui
+    réclamer encore ses appels impayés, et laisser vendeur et acheteur régler cette partie entre eux ? (C8)
+38. Sans syndic en fonction, une vente attend d'être constatée. Qui convoquer entre-temps, et les votes
+    émis avant ce constat restent-ils valables ? (C8)
 
 ## 14. Pour le comptable
 
@@ -883,3 +936,6 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
    exercice ? Une charge payée se corrige-t-elle par une note de crédit, à la date de celle-ci ? (C19)
 10. Une vente confirmée avec une erreur : les comptes de l'ACP peuvent-ils rester tels quels, ou
     faut-il une écriture de correction, et à quelle date ? (C8)
+11. Une vente confirmée après une clôture peut-elle ne se partager qu'à partir du plus ancien exercice
+    ouvert ? Faut-il la clôture bloquée tant qu'une vente attend, et une reprise figée dès la première
+    clôture ou la première vente ? (C8, C20)
