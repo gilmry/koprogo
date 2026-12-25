@@ -1383,6 +1383,48 @@ class Conception(unittest.TestCase):
         x.pop("lignes")
         self.vu(self.exemples(), "budget : illisible")
 
+    def test_part_a_la_date_de_sa_charge(self):
+        # Une part porte la date et la période de sa charge, partout où le contrat montre les deux.
+        faux = {"date": "2027-02-02", "periode_debut": "2027-01-02", "periode_fin": "2027-02-28"}
+        for route, code in (("POST /acps/{acp}/charges", "201"), ("GET /acps/{acp}/ma-part", "200")):
+            for champ, valeur in faux.items():
+                with self.subTest(route=route, champ=champ):
+                    self.setUp()
+                    self.exemple(route, code)["parts"][0][champ] = valeur
+                    self.vu(self.exemples(), "charge : date et période")
+
+    def test_part_sans_la_periode_de_sa_charge(self):
+        part = self.exemple("GET /acps/{acp}/ma-part", "200")["parts"][0]
+        del part["periode_debut"], part["periode_fin"]
+        self.vu(self.exemples(), "charge : date et période")
+
+    def test_part_a_moitie_datee(self):
+        # La même moitié partout : seule la règle « les deux ensemble » le voit.
+        for _, x in v.objets_des_exemples(self.api):
+            x.pop("periode_fin", None) if "fournisseur" in x or "charge" in x else None
+        self.vu(self.exemples(), "« periode_debut » et « periode_fin » vont ensemble")
+
+    def test_part_d_une_charge_non_montree(self):
+        # Le vendeur et l'acheteur lisent la même charge : les mêmes dates.
+        self.vendeur()["parts"][0]["date"] = "2027-12-30"
+        self.vu(self.exemples(), "charge : date et période")
+
+    def test_partage_sur_la_periode_de_la_charge(self):
+        # C13 : la période de la charge partage, pas l'année. Mêmes dates des deux côtés.
+        for x in (self.vendeur(), self.acheteur()):
+            x["parts"][0]["periode_debut"] = "2027-07-01"
+        self.vu(self.exemples(), "charge : partage de A2 : 79562 écrit, 0 attendu")
+
+    def test_charge_sans_periode_a_qui_jouissait(self):
+        # C13 : sans période, elle va entière à qui jouissait du lot à sa date.
+        for x in (self.vendeur(), self.acheteur()):
+            part = x["parts"][0]
+            del part["periode_debut"], part["periode_fin"]
+            part["date"] = "2027-06-14"
+        vus = self.exemples()
+        self.vu(vus, "charge : partage de A2 : 79562 écrit, 176000 attendu")
+        self.vu(vus, "charge : partage de A2 : 96438 écrit, 0 attendu")
+
     # Courriel saisi par l'administratrice (A5, S4, S5)
 
     def inscrire(self):

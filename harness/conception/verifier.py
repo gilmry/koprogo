@@ -73,6 +73,7 @@ EXEMPLES_EXIGES = {
         "422 constat_absent": "champ_invalide",
         "422 lot_deja_detenu": "regle_non_respectee",
         "422 avant_la_reprise": "regle_non_respectee",
+        "422 assemblee_oubliee": "regle_non_respectee",
     },
     "POST /acps/{acp}/ventes/{vente}/transfert": {
         "demande sans_suite": None,
@@ -93,6 +94,8 @@ EXEMPLES_EXIGES = {
         "422 egalite": "regle_non_respectee",
         "422 exercice_clos": "regle_non_respectee",
         "422 vente_confirmee": "regle_non_respectee",
+        "422 premiere_exercice_clos": "regle_non_respectee",
+        "422 premiere_vente_confirmee": "regle_non_respectee",
     },
 }
 # Les gestes sensibles, dans les mots de FR-003, et la route de chacun.
@@ -1037,6 +1040,22 @@ def verifier_exemples(api, modele):
                 else:
                     a_part(montre, p, ou)
 
+    def dates_des_parts():
+        """C13 : une part montre la date et la période de sa charge, partout les mêmes."""
+        champs = ("date", "periode_debut", "periode_fin")
+        vus = list(objets_des_exemples(api))
+        entiere = {"identifiant", "parts", "date"}
+        charges = [(x["identifiant"], ou, x) for ou, x in vus if entiere <= x.keys()]
+        parts = [(x["charge"], ou, x) for ou, x in vus if {"charge", "cle", "calcul"} <= x.keys()]
+        dites = {}  # la charge d'abord ; à défaut, la première part qui la cite
+        for qui, ou, x in charges + parts:
+            lues = tuple(x.get(c) for c in champs)
+            if (lues[1] is None) != (lues[2] is None):
+                ecarts.append(
+                    f"charge : « periode_debut » et « periode_fin » vont ensemble dans {ou}"
+                )
+            egal(f"charge : date et période de {qui}", lues, dites.setdefault(qui, lues), ou)
+
     def a_part(montre, p, ou):
         """La part d'une charge que le contrat ne montre pas : elle se refait, ou se refuse."""
         lot, total = p["lot"], base(p["calcul"])
@@ -1058,7 +1077,8 @@ def verifier_exemples(api, modele):
             ecarts.append(sans)
             return
         # C13 : au jour de la jouissance, pas à celui de l'acte.
-        debut, fin = date(annees[0], 1, 1), date(annees[0], 12, 31)
+        # Sur la période de la charge ; sans période, à sa date.
+        debut, fin = (date.fromisoformat(p.get(c, p["date"])) for c in ("periode_debut", "periode_fin"))
 
         def au_vendeur(z):
             # C8, C20 : clos à la confirmation, l'exercice reste entier à qui était inscrit.
@@ -1491,6 +1511,7 @@ def verifier_exemples(api, modele):
 
     for nom, calcul in (
         ("charge", charge),
+        ("dates des parts", dates_des_parts),
         ("budget", budget),
         ("appel", appel),
         ("fonds", fonds),
