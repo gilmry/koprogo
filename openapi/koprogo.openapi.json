@@ -3672,7 +3672,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente",
-        "description": "Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte. L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite (A5). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
+        "description": "Sans « vente » : inscrit les premiers titulaires d'un lot. Refusé si le lot en a déjà : tout changement passe par un constat du syndic (C8). Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Seuls passent les appels d'un exercice encore ouvert. Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte, sauf dans un exercice clos, qui ne change jamais : le partage commence alors au premier jour du plus ancien exercice ouvert, ou à la jouissance si elle vient après, et le roulement change de main dans cet exercice (C8). L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite (A5). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -3782,7 +3782,7 @@
             }
           },
           "422": {
-            "description": "Les parts ne font pas un entier, ou le constat à confirmer manque.",
+            "description": "Les parts ne font pas un entier, le constat à confirmer manque, ou le lot a déjà un titulaire.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3806,6 +3806,15 @@
                       "message": "Dites quel constat vous confirmez.",
                       "action": "Relisez la vente, puis renvoyez son constat.",
                       "champ": "constat",
+                      "regle": "C8"
+                    }
+                  },
+                  "lot_deja_detenu": {
+                    "summary": "Sans « vente », sur un lot qui a déjà un titulaire",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Ce lot a déjà un titulaire.",
+                      "action": "Demandez au syndic de constater la vente ou le transfert.",
                       "regle": "C8"
                     }
                   }
@@ -4727,17 +4736,40 @@
             }
           },
           "422": {
-            "description": "Les soldes ne correspondent pas aux fonds. Écart : 25,00 €.",
+            "description": "Les soldes ne correspondent pas aux fonds, ou la reprise ne se corrige plus.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "Trésorerie et sommes dues dépassent les fonds et les dettes de 25,00 €.",
-                  "action": "Corrigez les montants.",
-                  "regle": "C19"
+                "examples": {
+                  "egalite": {
+                    "summary": "Les soldes ne correspondent pas aux fonds. Écart : 25,00 €",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Trésorerie et sommes dues dépassent les fonds et les dettes de 25,00 €.",
+                      "action": "Corrigez les montants.",
+                      "regle": "C19"
+                    }
+                  },
+                  "exercice_clos": {
+                    "summary": "Un exercice est clos",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "L'exercice 2027 est clos : la reprise ne se corrige plus.",
+                      "action": "Gardez la reprise inscrite.",
+                      "regle": "C8"
+                    }
+                  },
+                  "vente_confirmee": {
+                    "summary": "Une vente est confirmée",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Une vente du lot A2 est confirmée : la reprise ne se corrige plus.",
+                      "action": "Gardez la reprise inscrite.",
+                      "regle": "C8"
+                    }
+                  }
                 }
               }
             }
@@ -4902,7 +4934,7 @@
             }
           }
         },
-        "description": "Le syndic, même échu. Une reprise validée ne se modifie pas : une nouvelle la remplace. Elle dit deux montants pour le roulement : celui du jour et, dedans, le permanent (C8). Les charges ordinaires d'avant servent à la réserve minimum (C2). Des travaux appelés avant la reprise et pas encore facturés ne se distinguent pas : la 0.1.0 ne sait pas les suivre à part."
+        "description": "Le syndic, même échu. Une reprise validée ne se modifie pas : une nouvelle la remplace, tant qu'aucun exercice n'est clos et qu'aucune vente n'est confirmée (C8). Elle dit deux montants pour le roulement : celui du jour et, dedans, le permanent (C8). Les charges ordinaires d'avant servent à la réserve minimum (C2). Des travaux appelés avant la reprise et pas encore facturés ne se distinguent pas : la 0.1.0 ne sait pas les suivre à part."
       }
     },
     "/api/v1/acps/{acp}/assemblees": {
@@ -10230,7 +10262,7 @@
           "Comptes"
         ],
         "summary": "Comprendre ce que je dois",
-        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte pour les charges, avec ses propres paiements et remboursements reçus ensuite. Les pièces citées ne s'ouvrent plus (C8). L'acheteur y voit le roulement appelé à l'entrée. Après une vente, vendeur et acheteur lisent chacun les dates et les procurations retenues pour leur calcul, jamais ce que l'autre doit ou a payé (C8, C13).",
+        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte pour les charges, avec ses propres paiements et remboursements reçus ensuite. Les pièces citées ne s'ouvrent plus (C8). L'acheteur y voit le roulement appelé à l'entrée. Après une vente, vendeur et acheteur lisent chacun les dates et les procurations retenues pour leur calcul, jamais ce que l'autre doit ou a payé (C8, C13). Si la vente est confirmée après une clôture, les deux lisent aussi les exercices déjà clos et le jour où le partage commence (C8).",
         "x-exigences": [
           "FR-016",
           "FR-031",
@@ -11041,6 +11073,210 @@
                               "acheteur_avait_procuration": true
                             }
                           ],
+                          "centimes": 48000,
+                          "reste_centimes": 48000,
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0000/02929+++",
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
+                        }
+                      ]
+                    }
+                  },
+                  "vendeur_acte_appris": {
+                    "summary": "Autre cas : l'acte du 15 juin 2027 est confirmé le 20 mars 2028, après la clôture de 2027",
+                    "description": "Solde : -25,00 - 2 016,00 + 2 545,00 + 480,00 + 160,00 = 1 144,00 €. L'exercice 2027 reste à Nadia. L'appel de 504,00 € de 2028, qu'elle avait payé, passe à Ida et devient son avoir (C8).",
+                    "value": {
+                      "lots": [
+                        "A2"
+                      ],
+                      "depart_centimes": -2500,
+                      "depart_le": "2027-01-01",
+                      "depart_pieces": [
+                        "0193f0a1-7c00-7000-8000-000000000083"
+                      ],
+                      "solde_centimes": 114400,
+                      "regularisation_centimes": 16000,
+                      "ecarts": [
+                        {
+                          "exercice": 2027,
+                          "lot": "A2",
+                          "nature": "ordinaire",
+                          "centimes": 16000,
+                          "calcul": "1 920,00 € appelés hors réserve - 1 760,00 € de charges = 160,00 €"
+                        }
+                      ],
+                      "arrete_le": "2027-06-15",
+                      "roulement_rendu_centimes": 48000,
+                      "sorties": [
+                        {
+                          "lot": "A2",
+                          "le": "2027-06-15",
+                          "jouissance_le": "2027-06-15",
+                          "exercices_clos": [
+                            2027
+                          ],
+                          "partage_le": "2028-01-01",
+                          "compromis_le": "2027-04-10",
+                          "centimes": 48000,
+                          "calcul": "3 000,00 € × 160 / 1 000 = 480,00 €"
+                        }
+                      ],
+                      "appels": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000d0",
+                          "periode_debut": "2027-01-01",
+                          "periode_fin": "2027-12-31",
+                          "lot": "A2",
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002",
+                          "centimes": 201600,
+                          "dont_reserve_centimes": 9600,
+                          "echeance": "2027-01-15",
+                          "etat": "solde",
+                          "calcul": "(12 000,00 € + 600,00 €) × 12 / 12 × 160 / 1 000 = 2 016,00 €",
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0020/80042+++",
+                          "reste_centimes": 0,
+                          "reste_reserve_centimes": 0,
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nature": "ordinaire"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000e5",
+                          "periode_debut": "2028-01-01",
+                          "periode_fin": "2028-03-31",
+                          "lot": "A2",
+                          "centimes": 50400,
+                          "dont_reserve_centimes": 2400,
+                          "echeance": "2028-01-15",
+                          "etat": "passe",
+                          "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0021/90176+++",
+                          "reste_centimes": 0,
+                          "reste_reserve_centimes": 0,
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nature": "ordinaire",
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002",
+                          "passe_le": "2027-06-15",
+                          "annule_centimes": 50400
+                        }
+                      ],
+                      "paiements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000d1",
+                          "date": "2027-01-12",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 204100,
+                          "libelle": "Appel de l'année 2027, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-0000000000d0",
+                          "affectations": [
+                            {
+                              "dette": "solde_de_depart",
+                              "fonds": "roulement",
+                              "centimes": 2500
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000d0",
+                              "fonds": "roulement",
+                              "centimes": 192000
+                            },
+                            {
+                              "dette": "appel",
+                              "appel": "0193f0a1-7c00-7000-8000-0000000000d0",
+                              "fonds": "reserve",
+                              "centimes": 9600
+                            }
+                          ],
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000e6",
+                          "date": "2028-01-10",
+                          "fonds": "roulement",
+                          "moyen": "virement",
+                          "centimes": 50400,
+                          "libelle": "Appel de janvier à mars 2028, lot A2",
+                          "nature": "paiement_d_un_lot",
+                          "lot": "A2",
+                          "appel": "0193f0a1-7c00-7000-8000-0000000000e5",
+                          "affectations": [
+                            {
+                              "dette": "avance",
+                              "fonds": "roulement",
+                              "centimes": 50400
+                            }
+                          ],
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000002"
+                        }
+                      ],
+                      "parts": [
+                        {
+                          "lot": "A2",
+                          "charge": "0193f0a1-7c00-7000-8000-0000000000d2",
+                          "libelle": "Charges de l'année 2027, réunies pour l'exemple",
+                          "cle": "quotites",
+                          "centimes": 176000,
+                          "calcul": "11 000,00 € × 160 / 1 000 = 1 760,00 €. Toute l'année 2027 est à Nadia",
+                          "piece": "0193f0a1-7c00-7000-8000-0000000000b6",
+                          "fonds": "roulement",
+                          "nature": "ordinaire"
+                        }
+                      ]
+                    }
+                  },
+                  "acheteur_acte_appris": {
+                    "summary": "Autre cas : la même vente, chez Ida",
+                    "description": "Solde : -480,00 - 504,00 = -984,00 €. Rien de 2027 n'est à Ida : son partage commence le 1er janvier 2028 (C8).",
+                    "value": {
+                      "lots": [
+                        "A2"
+                      ],
+                      "depart_centimes": 0,
+                      "depart_le": "2027-06-15",
+                      "depart_pieces": [],
+                      "solde_centimes": -98400,
+                      "appels": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000e7",
+                          "periode_debut": "2028-01-01",
+                          "periode_fin": "2028-03-31",
+                          "lot": "A2",
+                          "centimes": 50400,
+                          "dont_reserve_centimes": 2400,
+                          "echeance": "2028-01-15",
+                          "etat": "envoye",
+                          "calcul": "(12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000 = 504,00 €",
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0021/90277+++",
+                          "reste_centimes": 50400,
+                          "reste_reserve_centimes": 2400,
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                          "nature": "ordinaire",
+                          "titulaire": "0193f0a1-7c00-7000-8000-000000000046",
+                          "remplace": "0193f0a1-7c00-7000-8000-0000000000e5"
+                        }
+                      ],
+                      "paiements": [],
+                      "parts": [],
+                      "entrees": [
+                        {
+                          "lot": "A2",
+                          "le": "2027-06-15",
+                          "jouissance_le": "2027-06-15",
+                          "exercices_clos": [
+                            2027
+                          ],
+                          "partage_le": "2028-01-01",
+                          "compromis_le": "2027-04-10",
                           "centimes": 48000,
                           "reste_centimes": 48000,
                           "iban": "BE71096123456769",
@@ -12342,7 +12578,7 @@
           "Comptes"
         ],
         "summary": "Clore l'exercice approuvé",
-        "description": "L'écart de chaque titulaire entre dans son solde, et le roulement bouge d'autant. L'ancien titulaire d'un lot vendu a le sien (C8, C19). L'écart porte sur les charges validées, payées ou non : clore avec un impayé est permis. Les exercices se closent dans l'ordre, du plus ancien au plus récent. Un exercice clos ne reçoit plus rien (C19).",
+        "description": "L'écart de chaque titulaire entre dans son solde, et le roulement bouge d'autant. L'ancien titulaire d'un lot vendu a le sien (C8, C19). L'écart porte sur les charges validées, payées ou non : clore avec un impayé est permis. Les exercices se closent dans l'ordre, du plus ancien au plus récent. Un exercice clos ne reçoit plus rien (C19). La clôture attend toute vente à confirmer dont l'acte ou la jouissance tombe au plus tard le jour de la clôture : le refus la nomme (C20).",
         "x-exigences": [
           "FR-035"
         ],
@@ -12424,17 +12660,31 @@
             }
           },
           "422": {
-            "description": "Une charge est encore en brouillon.",
+            "description": "Une charge est encore en brouillon, ou une vente attend sa confirmation.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "Une charge est encore en brouillon.",
-                  "action": "Validez-la ou annulez-la.",
-                  "regle": "A1"
+                "examples": {
+                  "brouillon": {
+                    "summary": "Une charge en brouillon",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Une charge est encore en brouillon.",
+                      "action": "Validez-la ou annulez-la.",
+                      "regle": "A1"
+                    }
+                  },
+                  "vente_a_confirmer": {
+                    "summary": "Un constat de vente attend sa confirmation",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "La vente du lot A2 attend sa confirmation : acte et jouissance le 15 juin 2027.",
+                      "action": "Demandez à l'administratrice de la confirmer, ou remplacez son constat.",
+                      "regle": "C20"
+                    }
+                  }
                 }
               }
             }
@@ -13966,6 +14216,86 @@
                         }
                       ]
                     }
+                  },
+                  "sans_suite": {
+                    "summary": "Autre cas : Bruno, syndic, a dit le constat sans suite",
+                    "description": "Lu par le syndic. Plus rien n'est à confirmer, et un nouveau constat reste possible.",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
+                      "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                      "numero": "A2",
+                      "motif": "vente",
+                      "etat": "releves_donnes",
+                      "informations_avant_le": "2027-04-16",
+                      "elements": [
+                        {
+                          "element": "fonds_roulement_et_reserve",
+                          "pieces": [],
+                          "centimes": 1500000
+                        },
+                        {
+                          "element": "arrieres_et_frais",
+                          "centimes": 2500,
+                          "pieces": []
+                        },
+                        {
+                          "element": "appels_pour_la_reserve",
+                          "centimes": 9600,
+                          "pieces": []
+                        },
+                        {
+                          "element": "procedures_en_cours",
+                          "pieces": [],
+                          "explication": "Une action en justice est en cours. Elle est décrite dans le dossier."
+                        },
+                        {
+                          "element": "pv_et_decomptes",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000025"
+                          ]
+                        },
+                        {
+                          "element": "dernier_bilan",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000084"
+                          ]
+                        }
+                      ],
+                      "constats_remplaces": [
+                        {
+                          "constat": "0193f0a1-7c00-7000-8000-0000000000e2",
+                          "constate_le": "2027-06-16T09:00:00+02:00",
+                          "remplace_le": "2027-06-18T09:00:00+02:00",
+                          "acte_le": "2027-06-15",
+                          "compromis_le": "2027-04-10",
+                          "jouissance_le": "2027-06-15",
+                          "acquereurs": [
+                            {
+                              "nom": "Ida Exemple",
+                              "droit": "propriete",
+                              "numerateur": 1,
+                              "denominateur": 1
+                            }
+                          ],
+                          "assemblees_avant_acte": [
+                            {
+                              "assemblee": "0193f0a1-7c00-7000-8000-0000000000c6",
+                              "acheteur_avait_procuration": false
+                            }
+                          ],
+                          "accord_contraire": false,
+                          "piece": "0193f0a1-7c00-7000-8000-000000000056"
+                        }
+                      ],
+                      "constats_sans_suite": [
+                        {
+                          "constat": "0193f0a1-7c00-7000-8000-0000000000e4",
+                          "constate_le": "2027-06-18T09:00:00+02:00",
+                          "motif": "L'acte n'a pas été signé.",
+                          "remplace": "0193f0a1-7c00-7000-8000-0000000000e2"
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -14365,7 +14695,7 @@
         "tags": [
           "Dossier"
         ],
-        "summary": "Constater l'acte de vente",
+        "summary": "Constater l'acte de vente, ou le dire sans suite",
         "x-exigences": [
           "FR-043"
         ],
@@ -14472,6 +14802,22 @@
               }
             }
           },
+          "200": {
+            "description": "Constat sans suite inscrit : plus rien n'est à confirmer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SansSuite"
+                },
+                "example": {
+                  "constat": "0193f0a1-7c00-7000-8000-0000000000e4",
+                  "constate_le": "2027-06-18T09:00:00+02:00",
+                  "motif": "L'acte n'a pas été signé.",
+                  "remplace": "0193f0a1-7c00-7000-8000-0000000000e2"
+                }
+              }
+            }
+          },
           "401": {
             "description": "Connectez-vous pour continuer.",
             "content": {
@@ -14494,12 +14840,26 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Seul le syndic constate l'acte de vente.",
-                  "action": "Demandez au syndic de le faire.",
-                  "regle": "C8",
-                  "article": "3.94 § 5"
+                "examples": {
+                  "titre": {
+                    "summary": "Un autre que le syndic",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Seul le syndic constate l'acte de vente.",
+                      "action": "Demandez au syndic de le faire.",
+                      "regle": "C8",
+                      "article": "3.94 § 5"
+                    }
+                  },
+                  "mandat_echu": {
+                    "summary": "Le mandat du syndic est échu",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Votre mandat est échu : vous ne constatez plus de vente.",
+                      "action": "Un syndic désigné, même provisoire, la constatera.",
+                      "regle": "M3"
+                    }
+                  }
                 }
               }
             }
@@ -14574,6 +14934,34 @@
                       "regle": "C13",
                       "article": "3.94 § 2"
                     }
+                  },
+                  "motif_absent": {
+                    "summary": "Constat sans suite, sans motif",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Un constat sans suite demande un motif.",
+                      "action": "Écrivez pourquoi.",
+                      "champ": "motif",
+                      "regle": "C8"
+                    }
+                  },
+                  "aucun_constat": {
+                    "summary": "Constat sans suite, alors qu'aucun constat n'attend sa confirmation",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Aucun constat de cette vente n'attend sa confirmation.",
+                      "action": "Relisez la vente.",
+                      "regle": "C8"
+                    }
+                  },
+                  "avant_la_reprise": {
+                    "summary": "Acte daté d'avant la reprise des comptes",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "L'acte est daté d'avant la reprise des comptes, le 1er janvier 2027.",
+                      "action": "Vérifiez la date de l'acte. La 0.1.0 ne traite pas un acte d'avant la reprise.",
+                      "regle": "C8"
+                    }
                   }
                 }
               }
@@ -14616,7 +15004,14 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TransfertDemande"
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/TransfertDemande"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SansSuiteDemande"
+                  }
+                ]
               },
               "examples": {
                 "sans_assemblee": {
@@ -14718,12 +15113,19 @@
                       }
                     ]
                   }
+                },
+                "sans_suite": {
+                  "summary": "Autre cas : le constat précédent n'a pas de suite",
+                  "value": {
+                    "sans_suite": true,
+                    "motif": "L'acte n'a pas été signé."
+                  }
                 }
               }
             }
           }
         },
-        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis, s'il y en a un, et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). La procuration déclarée est comparée à celles inscrites pour cette assemblée : un écart est signalé, sans rien bloquer. Vendre entre la fin d'un exercice et sa clôture est permis (C20). Tant que la vente n'est pas confirmée, un nouvel envoi remplace le constat précédent, qui reste dans la trace. Une fois confirmée, tout nouvel envoi est refusé (A1, C8)."
+        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis, s'il y en a un, et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). La procuration déclarée est comparée à celles inscrites pour cette assemblée : un écart est signalé, sans rien bloquer. Vendre entre la fin d'un exercice et sa clôture est permis (C20). Tant que la vente n'est pas confirmée, un nouvel envoi remplace le constat précédent, qui reste dans la trace. Une fois confirmée, tout nouvel envoi est refusé (A1, C8). Avant, un constat « sans suite », avec un motif, remplace aussi le précédent : plus rien n'est à confirmer, les coordonnées envoyées s'effacent, la clôture n'attend plus et la vente reste ouverte (C8, C20). Un acte appris après la clôture de son exercice se constate aussi : cet exercice ne change pas, et « calcul » le dit (C8). Sans syndic en fonction, mandat échu compris, personne ne constate. Limite de la 0.1.0 : un acte daté d'avant la reprise des comptes est refusé."
       }
     },
     "/api/v1/liens/{jeton}": {
@@ -19483,7 +19885,7 @@
             "description": "Des appels à annuler et à renvoyer pour ce qui reste dû, dans la même transaction. « budget » et la période sont les leurs. Refusé si l'appel est soldé, déjà renvoyé, ou si son compte sert encore : le nouveau compte doit être utilisable (C3)."
           }
         },
-        "description": "Le serveur choisit la personne appelée. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit (C5). Budget ordinaire : le titulaire du lot. Parti au nom du vendeur le jour de l'acte ou après, avant la confirmation de la vente, l'appel passe à l'acheteur à cette confirmation (C8). Budget extraordinaire, quand le lot change de mains (C13) : voté avant le compromis, ou sans compromis au plus tard le jour du transfert, l'appel est au vendeur s'il part avant le jour de l'acte, à l'acheteur s'il part ce jour-là ou après. Voté par une assemblée tenue du compromis à l'acte, ces deux jours compris : à l'acheteur s'il avait procuration, sinon au vendeur, quelle que soit la date de l'appel. Voté après le jour de l'acte : à l'acheteur. Un acte conservatoire ou un jugement n'a pas de budget, donc pas d'appel : la clôture demande sa part, selon la même règle (C19). À confirmer par un juriste."
+        "description": "Le serveur choisit la personne appelée. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit (C5). Budget ordinaire : le titulaire du lot. Parti au nom du vendeur le jour de l'acte ou après, avant la confirmation de la vente, l'appel passe à l'acheteur à cette confirmation, si son exercice est encore ouvert (C8). Budget extraordinaire, quand le lot change de mains (C13) : voté avant le compromis, ou sans compromis au plus tard le jour du transfert, l'appel est au vendeur s'il part avant le jour de l'acte, à l'acheteur s'il part ce jour-là ou après. Voté par une assemblée tenue du compromis à l'acte, ces deux jours compris : à l'acheteur s'il avait procuration, sinon au vendeur, quelle que soit la date de l'appel. Voté après le jour de l'acte : à l'acheteur. Un acte conservatoire ou un jugement n'a pas de budget, donc pas d'appel : la clôture demande sa part, selon la même règle (C19). À confirmer par un juriste."
       },
       "Appel": {
         "type": "object",
@@ -20035,7 +20437,7 @@
             "items": {
               "$ref": "#/components/schemas/SoldeLot"
             },
-            "description": "Exercice clos seulement : l'écart rendu (positif) ou réclamé (négatif) à chaque lot, entre ses appels hors réserve et sa part des charges validées, payées ou non. Frais extraordinaires terminés et écart d'avant la reprise compris. Déjà compris dans « soldes », et retiré du roulement. Pour un lot vendu avant cette clôture, une ligne pour chaque titulaire qui a un écart, l'ancien et le nouveau (C8, C19). Un copropriétaire n'y voit que les siennes."
+            "description": "Exercice clos seulement : l'écart rendu (positif) ou réclamé (négatif) à chaque lot, entre ses appels hors réserve et sa part des charges validées, payées ou non. Frais extraordinaires terminés et écart d'avant la reprise compris. Déjà compris dans « soldes », et retiré du roulement. Pour un lot dont la vente est confirmée avant cette clôture, une ligne pour chaque titulaire qui a un écart, l'ancien et le nouveau (C8, C19). Un copropriétaire n'y voit que les siennes."
           },
           "reprise": {
             "$ref": "#/components/schemas/Reprise"
@@ -20818,9 +21220,16 @@
               "$ref": "#/components/schemas/ConstatRemplace"
             },
             "description": "Les constats remplacés, du plus ancien au plus récent. Montré au syndic seul. Absent s'il n'y en a pas."
+          },
+          "constats_sans_suite": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SansSuite"
+            },
+            "description": "Les constats sans suite, du plus ancien au plus récent. Montré au syndic seul. Absent s'il n'y en a pas (C8)."
           }
         },
-        "description": "Le dossier d'une vente. L'administratrice ne le lit pas : elle ne voit que « VenteDuLot ». « jouissance_le », « compromis_le », « assemblees_avant_acte » et « accord_contraire » sont présents une fois l'acte constaté, s'ils existent."
+        "description": "Le dossier d'une vente. L'administratrice ne le lit pas : elle ne voit que « VenteDuLot ». « jouissance_le », « compromis_le », « assemblees_avant_acte » et « accord_contraire » sont présents une fois l'acte constaté, s'ils existent. Après un constat sans suite, « etat » redevient celui d'avant le constat, et les champs de l'acte sont absents."
       },
       "LienDemande": {
         "type": "object",
@@ -20946,6 +21355,30 @@
         },
         "description": "Pour une vente (« motif » à « vente »), « compromis_le » est exigé. Pour un décès, il est refusé : seule la date du transfert compte (C13)."
       },
+      "SansSuiteDemande": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sans_suite",
+          "motif"
+        ],
+        "properties": {
+          "sans_suite": {
+            "type": "boolean",
+            "const": true,
+            "example": true,
+            "description": "Toujours vrai : ce constat remplace le précédent, et rien ne le suit."
+          },
+          "motif": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "example": "L'acte n'a pas été signé.",
+            "description": "Gardé avec le constat, lu par le syndic seul. Sans nommer personne."
+          }
+        },
+        "description": "Remplace le constat qui attend sa confirmation, sans nouvel acte (C8). Refusé s'il n'y en a pas, ou si la vente est confirmée."
+      },
       "Transfert": {
         "type": "object",
         "additionalProperties": false,
@@ -20986,7 +21419,7 @@
             "format": "int64",
             "example": 0,
             "minimum": 0,
-            "description": "Les appels envoyés au vendeur et qui passent à l'acheteur le jour de l'acte, pour le même montant, en centimes (C8, C13). Trois cas : des frais extraordinaires décidés par une assemblée où l'acheteur avait procuration ; d'autres frais extraordinaires à l'acheteur, appelés le jour de l'acte ou après, avant la confirmation ; un appel ordinaire envoyé le jour de l'acte ou après, avant la confirmation. Ce que le vendeur avait payé devient son avoir. Un appel parti entre ce constat et la confirmation passe aussi."
+            "description": "Les appels envoyés au vendeur et qui passent à l'acheteur le jour de l'acte, pour le même montant, en centimes (C8, C13). Trois cas : des frais extraordinaires décidés par une assemblée où l'acheteur avait procuration ; d'autres frais extraordinaires à l'acheteur, appelés le jour de l'acte ou après, avant la confirmation ; un appel ordinaire envoyé le jour de l'acte ou après, avant la confirmation. Ce que le vendeur avait payé devient son avoir. Un appel parti entre ce constat et la confirmation passe aussi. Un appel d'un exercice clos ne passe jamais (C8)."
           },
           "roulement_rembourse_centimes": {
             "type": "integer",
@@ -21004,7 +21437,7 @@
             "type": "integer",
             "format": "int64",
             "example": 10000,
-            "description": "La part du vendeur dans les charges ordinaires déjà validées de l'exercice de la jouissance, en centimes (C13). Pour information : elle ne change aucun solde avant la clôture."
+            "description": "La part du vendeur dans les charges ordinaires déjà validées de l'exercice de la jouissance, en centimes (C13). S'il est clos : celles du plus ancien exercice ouvert (C8). Pour information : elle ne change aucun solde avant la clôture."
           },
           "charges_entrant_centimes": {
             "type": "integer",
@@ -21038,6 +21471,41 @@
           }
         },
         "description": "Ce que la confirmation de l'administratrice inscrira. Lu par le syndic qui constate l'acte."
+      },
+      "SansSuite": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "constat",
+          "constate_le",
+          "motif",
+          "remplace"
+        ],
+        "properties": {
+          "constat": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000e4",
+            "description": "Ce constat sans suite. Il ne se confirme pas."
+          },
+          "constate_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-06-18T09:00:00+02:00"
+          },
+          "motif": {
+            "type": "string",
+            "example": "L'acte n'a pas été signé.",
+            "description": "Gardé avec le constat, lu par le syndic seul. Sans nommer personne."
+          },
+          "remplace": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-0000000000e2",
+            "description": "Le constat remplacé. Il ne se confirme plus."
+          }
+        },
+        "description": "Un constat sans suite. Aucun compte ne change et la vente reste ouverte : un nouveau constat reste possible (C8). Lu par le syndic seul."
       },
       "DossierVente": {
         "type": "object",
@@ -21975,7 +22443,7 @@
       "VenteDuLot": {
         "type": "object",
         "additionalProperties": false,
-        "description": "La vente en cours. Sans acte constaté, l'administratrice ne la voit pas. Pour tout autre titre, montrée à qui peut lire ce dossier.",
+        "description": "La vente en cours. Sans acte constaté, ou après un constat sans suite, l'administratrice ne la voit pas. Pour tout autre titre, montrée à qui peut lire ce dossier.",
         "required": [
           "identifiant",
           "etat"
@@ -23042,7 +23510,24 @@
             "type": "string",
             "format": "date",
             "example": "2027-06-15",
-            "description": "Le premier jour où je jouis des parties communes : ma part des charges ordinaires commence ce jour-là (C13)."
+            "description": "Le premier jour où je jouis des parties communes : ma part des charges ordinaires commence ce jour-là (C13), sauf si « partage_le » est présent."
+          },
+          "exercices_clos": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 2000,
+              "maximum": 2100,
+              "example": 2027
+            },
+            "description": "Les exercices déjà clos à la confirmation, depuis l'acte ou la jouissance. Ils ne changent pas : charges, écart et appels y restent à qui était inscrit à la clôture. Vendeur et acheteur lisent la même liste. Absent s'il n'y en a pas (C8)."
+          },
+          "partage_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2028-01-01",
+            "description": "Présent avec « exercices_clos » : le jour où le partage commence, premier jour du plus ancien exercice ouvert, ou jour de la jouissance s'il vient après. Une charge inscrite dans un exercice ouvert suit quand même sa vraie date (C8)."
           },
           "compromis_le": {
             "type": "string",
@@ -23123,7 +23608,24 @@
             "type": "string",
             "format": "date",
             "example": "2027-06-15",
-            "description": "Le premier jour où l'acheteur jouit des parties communes. Ma part des charges ordinaires s'arrête la veille (C13)."
+            "description": "Le premier jour où l'acheteur jouit des parties communes. Ma part des charges ordinaires s'arrête la veille (C13), sauf si « partage_le » est présent."
+          },
+          "exercices_clos": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 2000,
+              "maximum": 2100,
+              "example": 2027
+            },
+            "description": "Les exercices déjà clos à la confirmation, depuis l'acte ou la jouissance. Ils ne changent pas : charges, écart et appels y restent à qui était inscrit à la clôture. Vendeur et acheteur lisent la même liste. Absent s'il n'y en a pas (C8)."
+          },
+          "partage_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2028-01-01",
+            "description": "Présent avec « exercices_clos » : le jour où le partage commence, premier jour du plus ancien exercice ouvert, ou jour de la jouissance s'il vient après. Une charge inscrite dans un exercice ouvert suit quand même sa vraie date (C8)."
           },
           "compromis_le": {
             "type": "string",
