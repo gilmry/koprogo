@@ -8,7 +8,7 @@
   autres choix sont décidés par délégation du PO : FR-006, 008, 014, 024, 034, 035, 043 et 046.
   Cinq ouvrent un droit de lecture, que le PO doit relire : FR-006, 008, 024, 043 et 046.
   Cinq précisions comptables le sont aussi : FR-016, 032, 033, 034 et 043. Après la validation
-  croisée, d'autres le sont encore : FR-003, 008, 013, 016, 025, 030 à 035, 040, 043, 046 et 050.
+  croisée, d'autres le sont encore : FR-002, 003, 008, 013, 016, 025, 030 à 035, 040, 043, 046 et 050.
   Le PO doit aussi relire ce que FR-043 montre des procurations d'une vente.
 - **Date** : 2026-12-24
 - **Vient de** : [product-brief.md](product-brief.md), version 2
@@ -185,14 +185,33 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Étant donné Claire déjà inscrite, quand on l'inscrit de nouveau, alors le produit
     propose la fiche existante.
   - Omar n'a pas de courriel : il est inscrit sans compte et reçoit tout sur papier.
+  - **Omar a maintenant un courriel**, et demande à Sofia de l'ajouter. Sofia passe par l'inscription, en
+    visant la fiche d'Omar, avec le courriel et un motif obligatoire. (Décidé par délégation du PO)
+    - Seule une fiche sans courriel et sans compte se complète ainsi. Sinon, c'est refusé et rien ne
+      change : la personne corrige elle-même ses coordonnées (FR-045).
+    - Si une autre fiche porte déjà ce courriel, c'est refusé. Les deux fiches ne se fusionnent pas.
+    - Seul le courriel change. Une trace garde le geste et son motif. Un lien d'activation part à la
+      nouvelle adresse.
+    - L'ajout est aussi annoncé à Omar sur papier : le syndic et le conseil voient qu'il faut poster
+      cette annonce, sans son adresse (FR-046).
+    - Ajouter un courriel ne vaut pas accord pour être convoqué par courriel. Omar dépose cet accord
+      lui-même (FR-021). D'ici là, sa convocation part en recommandé.
   - Un fournisseur n'est pas inscrit : la personne qui encode la facture écrit son nom.
 - **Tests** :
-  - `@happy` : un humain, puis une société.
-  - `@negative` : courriel mal formé ; un syndic sans courriel.
+  - `@happy` : un humain, puis une société ; fiche d'Omar, sans courriel ni compte, complétée par Sofia :
+    le lien part à la nouvelle adresse et ouvre un compte, et le reste de la fiche ne change pas.
+  - `@negative` : courriel mal formé ; un syndic sans courriel ; courriel ajouté sans motif, refusé ;
+    courriel ajouté à la fiche de Nadia, qui en a déjà un, ou à une fiche qui a un compte, refusé et
+    rien ne change ; courriel de Nadia ajouté à la fiche d'Omar, refusé, les deux fiches restent
+    telles quelles et aucun lien ne part.
   - `@edge` : lien d'activation expiré, ou déjà utilisé : refusé, et la personne en demande un
-    nouveau ; un courriel ajouté plus tard à la fiche d'Omar lui envoie un lien, qui ouvre un
-    compte.
-  - `@security` : l'activation ne révèle pas si un courriel est connu.
+    nouveau ; courriel ajouté à la fiche d'Omar, sans accord déposé : la convocation suivante part
+    en recommandé ; Omar dépose son accord, celle d'après part par courriel ; deux ajouts en même
+    temps sur sa fiche, un seul passe et un seul lien part.
+  - `@security` : l'activation ne révèle pas si un courriel est connu ; Bruno, syndic, ne complète pas
+    la fiche d'Omar ; après l'ajout, Bruno et Paul voient qu'il faut poster l'annonce à Omar, sans lire
+    ni son adresse, ni son courriel ; un ajout de courriel qui envoie aussi un autre nom ou une autre
+    adresse ne les change pas dans la fiche.
 
 #### FR-003 : Se connecter et choisir son titre
 - **En tant que** personne inscrite, **je veux** choisir l'ACP et le titre sous lequel
@@ -1367,13 +1386,16 @@ lots.
     courriel.
   - Omar n'a pas de courriel : le syndic et le conseil voient qu'il faut lui poster l'annonce,
     sans son adresse. (Décidé par délégation du PO)
+  - Courriel ajouté à la fiche d'Omar (FR-002) : cette annonce est pour Omar, et se poste, même si sa
+    fiche a maintenant un courriel. Elle ne montre pas ce courriel. (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : mandat échu ; budget antérieur inscrit par Bruno, Nadia et Lin sont prévenus ;
     Paul, du conseil, voit qu'il faut poster l'annonce à Omar.
   - `@negative` : courriel en échec, l'annonce reste visible.
   - `@edge` : dix annonces le même jour, un seul courriel ; Omar, sans courriel, est à prévenir sur
     papier ; un même PV cité par deux budgets donne deux annonces ; le même jour, un second facteur
-    retiré, un compte changé et un titre inscrit : un seul courriel, dans cet ordre.
+    retiré, un compte changé et un titre inscrit : un seul courriel, dans cet ordre ; courriel
+    ajouté à la fiche d'Omar, cette annonce reste à poster.
   - `@security` : le courriel ne contient ni montant, ni IBAN, ni donnée d'un autre ; une décision
     antérieure n'entre jamais sans son annonce, même si le courriel échoue ; une annonce ne mène
     qu'à ce que la personne peut lire ; Nadia ne voit pas à qui poster ; le courriel sur le second
