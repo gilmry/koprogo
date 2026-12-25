@@ -183,7 +183,7 @@ function formulaireFacture(c) {
 // --- Les appels ---
 function appels() {
   const l = liste(APPELS), moi = lis("get_moi").personne, a = lis("get_acps_acp"), copro = role() === "copro", periodes = [...new Set(l.map((x) => x.periode_debut + "/" + x.periode_fin))].sort().reverse();
-  return h`${copro && h`<p>Ce que l'ACP vous demande. Le total est dans <a href="${lienVers("ma-part")}">votre part</a>.</p>`}${!l.length && vide("Aucun appel pour le moment.", peut(APPELER) ? "Un budget voté s'appelle par mois entiers." : "Le premier appel s'affichera ici.")}
+  return h`${copro && h`<p>Ce que l'ACP vous demande. ${peut(MA_PART) && h`Le total est dans <a href="${lienVers("ma-part")}">votre part</a>.`}</p>`}${!l.length && vide("Aucun appel pour le moment.", peut(APPELER) ? "Un budget voté s'appelle par mois entiers." : "Le premier appel s'affichera ici.")}
     ${periodes.map((p) => { const [d, f] = p.split("/"), siens = l.filter((x) => x.periode_debut === d && x.periode_fin === f); return h`<section><h2>${mots(d, f)}</h2>${siens.map((x) => ligneAppel(x, copro ? moi : null))}</section>`; })}
     ${peut(APPELER) && l.length > 0 && renvoyer(l, a)}
     ${peut(APPELER) && h`<section>${ranger("c_appeler", "Appeler les fonds", formulaire("c_appeler", APPELER, "Envoyer les appels", champ("c_appeler", "budget", "Budget", { choix: Object.fromEntries(lis(EX).budgets.filter((b) => b.etat === "vote").map((b) => [b.identifiant, nomBudget(b)])), defaut: "" }),

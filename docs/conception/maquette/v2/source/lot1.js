@@ -22,7 +22,7 @@ const enseigne = (titre) => h`<p class="enseigne">KoproGo</p><h1>${titre}</h1>`;
 const MDP = "Quinze caractères au moins. Une phrase entière se retient bien.";
 const CONNEXION = {
   "": () => h`${enseigne("Se connecter")}${avis()}${formulaire("connecter", "post_session", "Me connecter",
-    champ("connecter", "courriel", "Courriel", { type: "email", auto: "username", defaut: `${etat.scene.qui}@exemple.invalid` }),
+    champ("connecter", "courriel", "Courriel", { type: "email", auto: "username", defaut: etat.recu.post_activation?.courriel ?? `${etat.scene.qui}@exemple.invalid` }),
     champ("connecter", "mot_de_passe", "Mot de passe", { type: "password", auto: "current-password", defaut: "exemple-fictif-long" }),
     champ("connecter", "code", "Code de votre application", { auto: "one-time-code", aide: "Six chiffres, ou un code de secours. Laissez vide si vous n'avez pas de second facteur.", defaut: "123456" }))}
     <a href="${lienVers("connexion", "oublie")}">J'ai oublié mon mot de passe, ou je n'ai plus de lien valable</a>`,
@@ -60,9 +60,12 @@ function monTitre(t) {
   return h`<li data-etat="titre_${t.etat}">${ouvre ? h`<button type="button" class="option" data-faire="entrer" data-titre="${t.identifiant}">${dedans}</button>` : h`<div class="option">${dedans}${attend}</div>`}${t.etat === "clos" && t.passation && h`<div class="note" style="margin-top:8px"><b>Il vous reste un dossier à remettre.</b><p>Le syndic suivant en a besoin pour travailler.</p><div class="boutons"><button type="button" class="bouton fort" data-faire="entrer" data-titre="${t.identifiant}" data-vue="passation">Remettre le dossier</button></div></div>`}</li>`;
 }
 FAIRE.entrer = (b) => {
-  const t = lis("get_moi").titres.find((x) => x.identifiant === b.dataset.titre); etat.titre = t.identifiant;
+  const m = lis("get_moi"), t = m.titres.find((x) => x.identifiant === b.dataset.titre);
+  // Déjà sous ce titre, dans une situation qui dit ses droits : on y revient, rien ne change.
+  const deja = etat.scene.lectures?.get_acps_acp && t.identifiant === (etat.titre ?? m.titres.find((x) => x.etat === "en_cours")?.identifiant);
+  etat.titre = t.identifiant;
   // Le même immeuble ne se lit pas pareil sous un autre titre : le serveur rend d'autres droits.
-  Object.assign(etat.lectures, AUTRES_ACP[t.acp] ?? (t.nature === "coproprietaire" ? SOUS_COPROPRIETAIRE : {}));
+  if (!deja) Object.assign(etat.lectures, AUTRES_ACP[t.acp] ?? (t.nature === "coproprietaire" ? SOUS_COPROPRIETAIRE : {}));
   if (b.dataset.vue) Object.assign(etat.lectures, SOUS_TITRE_CLOS);
   location.hash = b.dataset.vue ? lienVers("dossier", b.dataset.vue) : lienVers("accueil"); };
 function echeances(acp) {

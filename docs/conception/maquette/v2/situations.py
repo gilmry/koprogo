@@ -1082,6 +1082,7 @@ SITUATIONS.update({
 
     # La passation, de Bruno à Claire
     "acp_sortant": ("get_acps_acp", "200", avec(acp("copro", **{**A_CLAIRE, "lu_au": "2027-04-05"}), droits=SORTANT)),
+    "acp_sortant_seul": ("get_acps_acp", "200", avec(acp("copro", **SANS_SYNDIC, bce=ECART, passation=LA_PASSATION), droits=SORTANT)),
     "acp_claire_passation": ("get_acps_acp", "200", vue_passation("syndic")),
     "acp_claire_retard": ("get_acps_acp", "200", vue_passation("syndic", "2027-05-04")),
     "acp_claire_recu": ("get_acps_acp", "200", vue_passation("syndic", "2027-04-28")),
@@ -1089,7 +1090,9 @@ SITUATIONS.update({
     "acp_lin_passation": ("get_acps_acp", "200", vue_passation("commissaire")),
     "passation_ouverte": (PASSER, "200", passation()),
     "passation_a_completer": (PASSER, "200", passation(("releves_bancaires", "sinistres"))),
-    "passation_sans_suivant": (PASSER, "200", avec(passation(), sans=("destinataire",))),
+    "passation_sans_suivant": (PASSER, "200", passation(destinataire=CLOSE["president"])),
+    "passation_a_nadia": (PASSER, "200", passation((), {"sinistres": JAMAIS_RECU}, etat="remise", destinataire=CLOSE["president"])),
+    "acp_nadia_recoit": ("get_acps_acp", "200", avec(acp("copro", **{**SANS_SYNDIC, "lu_au": "2027-04-28"}, bce=ECART, passation=LA_PASSATION), droits=[*droits("copro"), PASSER])),
     "passation_remise": (PASSER, "200", passation((), {"sinistres": JAMAIS_RECU}, etat="remise")),
     "remise_faite": (REMETTRE, "200", passation((), {"sinistres": JAMAIS_RECU}, etat="remise")),
     "passation_piece_retiree": (PASSER, "200", avec(passation(), elements=[{**e, "pieces": [P_RETIREE["identifiant"]]} if e["element"] == "contrats" else e for e in passation()["elements"]], manquants=["contrats", "sinistres"])),

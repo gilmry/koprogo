@@ -13,7 +13,7 @@ const MOTS = {
   motif: { revocation: "Révocation", demission: "Démission", deces: "Décès", fin_de_fonction: "Fin de fonction", erreur_de_saisie: "Erreur de saisie" },
   personne: { humain: "Une personne", societe: "Une société" },
   annonce: { titre_a_confirmer: "Un titre attend", titre_inscrit: "Titre inscrit", titre_clos: "Titre terminé", mandat_echu: "Mandat échu", depannage: "Dépannage",
-    preuve_manquante: "Preuve manquante", second_facteur_retire: "Second facteur retiré", acces_ferme: "Accès fermé", courriel_modifie: "Courriel remplacé",
+    preuve_manquante: "Preuve manquante", second_facteur_retire: "Second facteur retiré", acces_ferme: "Accès fermé", courriel_modifie: "Courriel changé",
     inscription_corrigee: "Inscription corrigée", acte_de_base_corrige: "Acte de base corrigé", titulaires_corriges: "Titulaires corrigés",
     titulaires_inscrits: "Titulaires inscrits", mandataire_inscrit: "Mandataire inscrit",
     consultation_du_conseil: "Consultation du conseil", convocation: "Convocation", proces_verbal: "Procès-verbal", decision_annulee: "Décision annulée", litige: "Action en justice",

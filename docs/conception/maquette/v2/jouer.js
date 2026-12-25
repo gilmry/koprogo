@@ -36,6 +36,8 @@ const REGARD = () => {
   const ids = [...document.querySelectorAll("[id]")].map((e) => e.id), double = ids.find((x, i) => ids.indexOf(x) !== i);
   if (double) defauts.push("identifiant double : " + double);
   if (document.querySelectorAll("h1").length !== 1) defauts.push("h1 : " + document.querySelectorAll("h1").length);
+  // Un cul-de-sac : plus rien à toucher, hors de la consigne et de la bande de la maquette. Deux exceptions : la page du notaire (sans compte, il lit, puis redemande au syndic) et une page qui se charge, qui passe toute seule.
+  if (etat.scene && etat.page !== "lien" && !document.querySelector('[data-etat="chargement"]') && !tous("#app a[href], #app button, #app summary, #boite button").some((e) => !e.closest(".guide, .bande"))) defauts.push("cul-de-sac : " + court(document.querySelector("h1") ?? document.body));
   // Les gestes proposés, comparés aux droits que le serveur a rendus. Rangés ou non, ils comptent.
   const libres = ["post_session", "delete_session", "post_activation", "post_moi_second_facteur", "put_moi_coordonnees", "post_moi_effacement"];
   let droits = null, admin = false;

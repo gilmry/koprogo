@@ -162,10 +162,12 @@ function cadre(corps) {
 
 // --- La consigne, étrangère au produit ---
 function suivante() {
-  const s = SCENES.filter((x) => dansLeFil(x, etat.fil));
+  const s = duFil(etat.fil);
   return s[s.indexOf(etat.scene) + 1];
 }
-const dansLeFil = (s, fil) => fil === "t" || (fil === "r" ? !!s.accueilDe : fil[0] === "s" ? s.stories.includes(fil.slice(1)) : s.parcours?.includes(Number(fil.slice(1))));
+/** Les scènes d'un fil. Un parcours se suit dans son ordre à lui. */
+const duFil = (fil) => fil[0] === "p" ? ORDRE[fil.slice(1)].map((id) => SCENES.find((s) => s.id === id)) : SCENES.filter((s) => dansLeFil(s, fil));
+const dansLeFil = (s, fil) => fil === "t" || (fil === "r" ? !!s.accueilDe : fil[0] === "s" ? s.stories.includes(fil.slice(1)) : false);
 function guide(page) {
   const ops = [...new Set([...LUS, ...[...page.matchAll(/data-op="(\w+)"/g)].map((m) => m[1]), ...(/data-faire="piece"(?![^>]*data-par)/.test(page) ? [LIRE_PIECE] : []), ...[...page.matchAll(/data-lirait="(\w+)"/g)].map((m) => m[1])])], n = suivante();
   return h`<aside class="guide" aria-label="Consigne de la maquette"><p class="pas">${etat.scene.titre}</p><p>${etat.scene.dit}</p>
@@ -177,7 +179,7 @@ function guide(page) {
 }
 function menu() {
   const lien = (fil) => (s) => h`<a href="#/${fil}/${s.id}"><b>${s.titre}</b><small>${s.dit}</small></a>`;
-  const bloc = (nom, fil) => { const l = SCENES.filter((s) => dansLeFil(s, fil)); return l.length ? h`<details><summary>${nom} (${l.length} écrans)</summary><div class="scenes">${l.map(lien(fil))}</div></details>` : null; };
+  const bloc = (nom, fil) => { const l = duFil(fil); return l.length ? h`<details><summary>${nom} (${l.length} écrans)</summary><div class="scenes">${l.map(lien(fil))}</div></details>` : null; };
   const stories = [...new Set(SCENES.flatMap((s) => s.stories))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
   return h`<div class="bande"><span>Maquette, données fictives</span></div><div class="menu"><header><h1>KoproGo, maquette 2</h1><p>Tous les écrans : se connecter, savoir qui peut agir, tenir le registre, l'acte de base, les lots, les ventes, l'assemblée, les comptes, le dossier et ses propres données. Tout se touche, rien n'est enregistré.</p><p>Simulation sur les exemples du contrat, sans serveur.</p>${new Brut(DONNEES.facade)}</header>
     <h2>Accueil de chaque rôle</h2><div class="scenes">${SCENES.filter((s) => s.accueilDe).map(lien("r"))}</div>

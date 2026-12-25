@@ -129,3 +129,41 @@
 
 - Le lot 5, et les films. Aucun essai avec de vraies personnes, ni vrai téléphone, ni lecteur d'écran.
 - Le simulateur indépendant n'a pas rejoué la version 2. Rien n'est poussé ni publié.
+
+# 2026-12-25 : maquette 2, lot 5
+
+- **Base** : `69a25d68`. **Demande** : dossier, annonces, passation, mes données, après trois retouches. Ce lot ferme la maquette.
+
+## Fait
+
+- Retouches : l'étiquette « Concerne le syndic » reprend sa largeur à 1280 px ; « Les comptes » montrent deux blocs de même total, ce
+  que l'ACP a, puis à quoi c'est destiné ; au téléphone, le menu dit « Qui agit », sur une ligne.
+- Le lot 5 : pièces par titre, dépôt, pièce privée, pièce retirée, preuve, annonces, passation, remise, dossier reçu, coordonnées,
+  courriel à confirmer, effacement. 44 écrans de plus, 422 en tout.
+- Les douze parcours se suivent dans l'ordre de `parcours.json`. Avant, ils suivaient l'ordre des lots.
+- `navigation.js` : chaque écran s'atteint par les liens, aucun n'est sans issue, aucun n'est orphelin.
+
+## Prouvé
+
+- `jouer.js`, complet : 422 scènes, 2186 refus joués, 7486 écrans, 0 défaut. `test_couverture` : 8 tests verts.
+- `couverture.py` : lot 0, 13 sur 13 ; lot 1, 221 ; lot 2, 163 ; lot 3, 144 ; lot 4, 203 ; lot 5, 105 sur 105. Aucun trou.
+- `navigation.js` : 420 scènes, 48 vues, 12 parcours suivis jusqu'au bout, 0 défaut. Les écrans « panne » et « refus » n'y sont pas.
+- Le premier jeu complet avait six défauts. Les nouvelles réponses par défaut avaient vidé la liste des actions en justice du lot 3,
+  et Paul ouvrait la convocation avant de l'avoir demandée. Corrigé dans les scènes, puis tout rejoué.
+- `navigation.js` rougit : lien vers « Mes données » retiré, vue jamais citée, page « Plus » sans lien. Les trois sont nommés.
+- `navigation.js` a trouvé un vrai défaut : en repassant par « Mon compte », Nadia perdait le droit de convoquer que lui donne sa
+  requête, dans cinq écrans, et l'état de sa vente dans un sixième. Le bouton garde maintenant la situation.
+- `jouer.js` a un contrôle neuf, le cul-de-sac. Il a rougi sur la page du notaire et sur une page qui se charge. Les deux sont
+  admises : sans compte, le notaire lit, puis redemande un lien au syndic ; un chargement passe tout seul.
+- La relecture des stories a trouvé ce que la couverture ne voyait pas : sans syndic suivant, Nadia, qui présidait la dernière
+  assemblée, reçoit le dossier. Deux écrans ajoutés.
+
+## Trouvé en route
+
+- Dix-sept points pour les autres rôles, remis avec ce travail. Aucun ne bloque un geste. Deux critères ne tiennent pas à l'écran
+  seul : l'acte où la preuve est rompue n'a pas de nom, et le refus d'une remise ne nomme pas l'élément. Rien n'est comblé.
+
+## Pas fait
+
+- Les films : ils se font après la passe de corrections. Aucun essai avec de vraies personnes, ni vrai téléphone, ni lecteur d'écran.
+- Le simulateur indépendant n'a pas rejoué la version 2. Rien n'est poussé ni publié.

@@ -78,7 +78,7 @@ function va(page, vue = "") {
 
 // --- Dessiner ---
 function typographie(t) {
-  return t.replace(/ ([?!:;»§])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/>[^<]+/g, (x) => x.replace(/(\d) (?=\d{3}(?!\d)|h\b|€|%)/g, "$1\u00a0"));
+  return t.replace(/ ([?!:;»§])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/>[^<]+/g, (x) => x.replace(/(\d) (?=\d{3}(?!\d)|h\b|€|%|[km]o\b|Mo\b|jours?\b)/g, "$1\u00a0"));
 }
 function dessine(haut, vers) {
   const app = document.getElementById("app"), boite = document.getElementById("boite"), garde = document.activeElement?.id;

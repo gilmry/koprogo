@@ -30,7 +30,7 @@ const taille = (o) => o < 1e6 ? `${Math.max(1, Math.round(o / 1e3))} ko` : `${(o
 function unePiece(p) {
   if (p.retiree_le) return h`<li data-etat="piece_retiree"><div class="rang"><b>Pièce retirée</b>${marque("Retirée")}</div><span>${MOTS.nature[p.nature]}, au dossier depuis le ${jour(p.deposee_le)}.</span><p class="petit">Son contenu a été effacé le ${jourHeure(p.retiree_le)}. L'acte qui la cite reste valable.</p></li>`;
   const prive = p.visibilite === "privee";
-  return h`<li ${prive ? h`data-etat="piece_privee"` : ""}><div class="rang"><b class="nom-de-piece">${p.nom}</b>${prive && marque("Privée", "attente")}</div><span>${MOTS.nature[p.nature]}. ${jour(p.deposee_le)}, ${taille(p.octets)}.</span>${prive && h`<p class="petit">${quiLaLit(p)}</p>`}${lirePiece(p.nom)}</li>`;
+  return h`<li ${prive ? h`data-etat="piece_privee"` : ""}><div class="rang"><b>${MOTS.nature[p.nature]}</b>${prive && marque("Privée", "attente")}</div><span>Au dossier depuis le ${jour(p.deposee_le)}, ${taille(p.octets)}.</span>${prive && h`<p class="petit">${quiLaLit(p)}</p>`}${lirePiece(p.nom)}</li>`;
 }
 /** Un nom, quand un autre écran le donne à cette personne. Sinon, l'écran compte sans nommer. */
 function quiEst(id) {
@@ -67,7 +67,9 @@ function passationEnBref(a) {
   if (a.passation && !peut(PASSATION)) return null;
   if (!a.passation) return h`<section><h2>Passation</h2><p data-etat="aucune_passation">Aucune passation en cours.</p></section>`;
   const finie = etat.recu[REMETTRE] || lis(PASSATION).etat === "remise";
-  if (finie) return h`<section><h2>Passation</h2><div class="carte"><b>Le dossier est remis.</b><p>Les douze éléments se lisent encore.</p><div class="boutons"><a class="bouton" href="${lienVers("dossier", "passation")}">Voir la passation</a></div></div></section>`;
+  // Sans syndic suivant, la personne qui présidait la dernière assemblée reçoit et lit (M6).
+  const pourMoi = role() === "copro" && !sortant();
+  if (finie) return h`<section><h2>Passation</h2><div class="carte"><b>${pourMoi ? "Le dossier du syndic vous est remis." : "Le dossier est remis."}</b><p>${pourMoi ? "Vous présidiez la dernière assemblée, et aucun syndic ne suit encore." : "Les douze éléments se lisent encore."}</p><div class="boutons"><a class="bouton" href="${lienVers("dossier", "passation")}">Voir la passation</a></div></div></section>`;
   return h`<section><h2>Passation</h2><div class="carte travail"><b>${sortant() ? "Votre dossier est à remettre." : "Le syndic qui part remet le dossier."}</b><p>Douze éléments passent d'un syndic au suivant.</p><div class="boutons"><a class="bouton ${sortant() ? "fort" : ""}" href="${lienVers("dossier", "passation")}">${sortant() ? "Remettre le dossier" : "Voir la passation"}</a></div></div></section>`;
 }
 const resteJours = (du, au) => { const n = joursEntre(du, au); return n ? `Il reste ${unOuDes(n, "jour", "jours")}.` : "C'est le dernier jour."; };
@@ -75,8 +77,8 @@ function laPassation() {
   const a = lis("get_acps_acp"), p = etat.recu[REMETTRE] ?? lis(PASSATION), tard = enRetard(p, a), remise = p.etat === "remise", mien = sortant(), n = p.manquants.length;
   const connues = peut(PIECES) ? lis(PIECES).elements : [], retiree = (id) => connues.some((x) => x.identifiant === id && x.retiree_le);
   return h`<div class="montre" data-lit="${PASSATION}" data-etat="${remise ? "passation_remise" : "passation_ouverte"} ${tard ? "passation_en_retard" : ""}" style="display:grid;gap:20px"><div style="display:grid;gap:10px">${peut(PIECES) || !remise ? h`<a href="${lienVers("dossier")}">Retour au dossier</a>` : null}<h1>La passation</h1>
-      <p>${p.sortant.nom} remet le dossier ${p.destinataire ? h`à <b>${p.destinataire.nom}</b>` : "à la personne qui présidait la dernière assemblée"}.</p></div>
-    ${remise ? h`<div class="note"><b>Le dossier est remis.</b><p>Chaque élément a sa pièce, ou dit pourquoi il manque.</p>${mien && h`<div class="boutons"><a class="bouton" href="${lienVers("moi")}">Revenir à mon compte</a></div>`}</div>`
+      <p>${p.sortant.nom} ${remise ? "a remis" : "remet"} le dossier ${p.destinataire ? h`à <b>${p.destinataire.nom}</b>${a.syndic ? "" : ", qui présidait la dernière assemblée"}` : "à la personne qui présidait la dernière assemblée"}.</p>${!a.syndic && h`<p>Il n'y a pas encore de syndic suivant.</p>`}</div>
+    ${remise ? h`<div class="note bonne"><b>Le dossier est remis.</b><p>Chaque élément a sa pièce, ou dit pourquoi il manque.</p>${mien && h`<div class="boutons"><a class="bouton" href="${lienVers("moi")}">Revenir à mon compte</a></div>`}</div>`
       : h`<div class="note ${tard ? "grave" : ""}"><b>${tard ? `En retard : il fallait remettre avant le ${jour(p.echeance)}.` : `À remettre au plus tard le ${jour(p.echeance)}. ${resteJours(a.lu_au, p.echeance)}`}</b><p>${n ? `${unOuDes(n, "élément manque", "éléments manquent")} encore : ${enFil(p.manquants.map((m) => MOTS.passation[m].toLowerCase()))}.` : "Rien ne manque."}</p></div>`}
     <section><h2>Les douze éléments</h2><ul class="liste">${p.elements.map((e) => unDesDouze(e, p, retiree))}</ul></section>
     ${!remise && mien && peut(REMETTRE) && h`<section><h2>Remettre le dossier</h2>${formulaireRemise(p)}</section>`}

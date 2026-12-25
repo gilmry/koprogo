@@ -114,6 +114,7 @@ form.saisie { background: #fff; border-radius: 12px; padding: 16px 14px 18px; di
 .refus .non { font-size: 1.125rem; font-weight: 700; color: var(--brique); } .refus .faire { font-weight: 600; }
 .fait { background: var(--vert-fond); color: #0f3b27; border-left: 6px solid var(--marque); border-radius: 0 10px 10px 0; padding: 12px 14px; font-weight: 600; }
 .note { border-left: 6px solid #c18a14; background: var(--or-fond); padding: 12px 14px; border-radius: 0 10px 10px 0; display: grid; gap: 4px; }
+.note.bonne { border-color: var(--marque); background: var(--vert-fond); }
 .note.grave { border-color: var(--brique); background: var(--brique-fond); }
 .resultat { display: grid; gap: 10px; background: #fff; border: 1px solid var(--trait); border-radius: 12px; padding: 14px; }
 .verdict { font-size: 1.5rem; font-weight: 750; letter-spacing: -.02em; } .verdict.adopte { color: var(--marque); } .verdict.rejete { color: var(--brique); }

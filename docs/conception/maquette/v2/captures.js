@@ -1,4 +1,4 @@
-// Les captures d'un lot : l'écran entier, sans la consigne de la maquette.
+// Les captures d'un lot : l'écran entier, sans la consigne de la maquette. « scene+geste » envoie, « scene+@geste » ouvre, « scene+!faire » clique un bouton.
 // NODE_PATH=<dossier de playwright> CHROME=<navigateur> node captures.js <site construit> <dossier> [360|1280 scene[+geste…]]…
 const path = require("path"), fs = require("fs"), { lancer, servir } = require("../joueur.js");
 const [site, dossier, ...demande] = process.argv.slice(2);
@@ -17,6 +17,8 @@ const [site, dossier, ...demande] = process.argv.slice(2);
     const attente = gestes[0] === "attente";
     if (!attente) await p.evaluate(() => calme());
     for (const geste of attente ? [] : gestes) {
+      // « !faire » : un bouton qui n'envoie pas de formulaire, comme dans jouer.js.
+      if (geste[0] === "!") { await p.locator(`main [data-faire="${geste.slice(1)}"]`).first().click(); await p.evaluate(() => calme()); continue; }
       // « @geste » ouvre le formulaire sans l'envoyer.
       const g = geste.replace(/^@/, "");
       const f = p.locator(g.includes(":") ? `main form[data-cle="${g}"]` : `main form[data-cle="${g}"], main form[data-cle^="${g}:"]`).first();
@@ -29,7 +31,7 @@ const [site, dossier, ...demande] = process.argv.slice(2);
     const h = await p.evaluate(() => document.documentElement.scrollHeight);
     await p.setViewportSize({ width: largeur, height: Math.max(haut, h) });
     await p.evaluate(() => scrollTo(0, 0));
-    const nom = `${String(++rang).padStart(2, "0")}-${largeur === 360 ? "telephone" : "ordinateur"}-${d.replace(/[+:@]+/g, "-")}.png`;
+    const nom = `${String(++rang).padStart(2, "0")}-${largeur === 360 ? "telephone" : "ordinateur"}-${d.replace(/[+:@!]+/g, "-")}.png`;
     await p.screenshot({ path: path.join(dossier, nom) });
     console.log(nom, `${largeur} x ${Math.max(haut, h)}`);
     await ctx.close();
