@@ -56,3 +56,27 @@ Départ : `1163c4a0`. Mission confiée par la session de coordination. Choix pri
 
 - Aucun autre document modifié : les demandes aux autres personas sont dans la remise.
 - `legacy` n'a pas été ouverte.
+
+## Troisième passe, le 2026-12-25 : courriel à confirmer et accès fermé
+
+Départ : `32e15b1e`. Mission confiée par la session de coordination. Choix pris par délégation du PO.
+
+### Fait
+
+- [Sécurité](../conception/securite.md), § 5 : courriel à confirmer, fermeture d'un accès, relance de la première
+  administratrice. Textes des annonces `courriel_modifie` et `acces_ferme`, tests et défauts à remettre.
+- Traces hors ACP : motif libre accepté, garde de cinq ans proposée.
+- § 6 : la ligne SEC-017 est à jour, le contrat porte le 429 et le refus de quota.
+- Table de la menace à la story : 78 stories, avec ce que 1.3, 1.13 et 6.14 doivent encore citer.
+- Aucune exigence ajoutée.
+
+### Prouvé, et pas prouvé
+
+- Aucune parade n'est prouvée : il n'y a pas de code.
+- La table des stories a été tirée des fichiers par un script. La colonne « À ajouter » est un jugement.
+- La durée de garde des traces est à confirmer par un juriste.
+
+### Pas fait
+
+- Aucun autre document modifié : les demandes aux autres personas sont dans la remise.
+- `legacy` n'a pas été ouverte.
