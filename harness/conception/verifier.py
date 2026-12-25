@@ -12,6 +12,7 @@ import unicodedata
 from datetime import date
 from fractions import Fraction
 from pathlib import Path
+from typing import NamedTuple
 
 from jsonschema import Draft202012Validator
 from openapi_spec_validator import OpenAPIV31SpecValidator
@@ -1644,6 +1645,8 @@ def verifier_table(entetes, lignes):
                 n, i = lu(x, nadia) - lu(avant, nadia), lu(x, ida) - lu(avant, ida)
                 vente = re.search(rf"({NOMBRE}) × ({NOMBRE}) / ({NOMBRE})", x[0])
                 if vente:
+                    if centimes(vente[1]) != PERMANENT:
+                        yield f"« {x[0]} » : base de la vente fausse (C8)"
                     quotite = Fraction(centimes(vente[2]), centimes(vente[3]))
                     attendu = (quotite * centimes(vente[1]),) * 2
                     juste = (n, -i) == attendu
@@ -1713,9 +1716,220 @@ def verifier_table(entetes, lignes):
                 yield f"« cas {x[0]} » : frais extraordinaires mal attribués (C13)"
 
 
+class Transfert(NamedTuple):
+    de: str
+    a: str
+    acte: date
+    jouissance: date
+    confirmation: date
+
+
+def simule(ventes, charges, fin):
+    """Le lot A2 jusqu'au soir de `fin` (C8, C13, C19, C20). Un appel part le 20 du mois qui précède
+    son trimestre, et la personne appelée le paie. Un exercice se clôt le 15 mars suivant."""
+    hors_reserve = BUDGET // 4 * A2 // TOTAL
+    un_appel = (BUDGET + RESERVE) // 4 * A2 // TOTAL
+    rendu, part = PERMANENT * A2 // TOTAL, charges * A2 // TOTAL
+    gestes = [(z.confirmation, 1, z) for z in ventes]
+    for an in range(2027, fin.year + 2):
+        gestes.append((date(an + 1, 3, 15), 0, an))
+        departs = (date(an - 1, 12, 20), date(an, 3, 20), date(an, 6, 20), date(an, 9, 20))
+        gestes += [(le, 2, an) for le in departs]
+    soldes, ecarts, appels, confirmees, passes = {"Nadia": 0}, {}, [], [], 0
+    # Le même jour : la clôture, puis la confirmation, puis l'appel.
+    for le, genre, quoi in sorted(gestes, key=lambda g: g[:2]):
+        if le > fin:
+            break
+        if genre == 2:
+            inscrit = confirmees[-1].a if confirmees else "Nadia"
+            appels.append({"le": le, "annee": quoi, "a": inscrit})
+        elif genre == 1:
+            # C8 : le roulement change de main une fois. Un exercice clos garde ses appels.
+            confirmees.append(quoi)
+            soldes[quoi.de] += rendu
+            soldes[quoi.a] = soldes.get(quoi.a, 0) - rendu
+            for z in appels:
+                if z["a"] == quoi.de and z["le"] >= quoi.acte and z["annee"] not in ecarts:
+                    z["a"], passes = quoi.a, passes + 1
+                    soldes[quoi.de] += un_appel
+                    soldes[quoi.a] -= un_appel
+        else:
+            # C19 : les appels hors réserve de l'année, moins les charges au jour près.
+            siens, avant, qui = {}, 0, "Nadia"
+            for z in confirmees:
+                jusque = part_du_vendeur(part, date(quoi, 1, 1), date(quoi, 12, 31), z.jouissance)
+                siens[qui] = siens.get(qui, 0) + jusque - avant
+                avant, qui = jusque, z.a
+            siens[qui] = siens.get(qui, 0) + part - avant
+            ecarts[quoi] = {
+                nom: hors_reserve * sum(z["a"] == nom and z["annee"] == quoi for z in appels)
+                - siens.get(nom, 0)
+                for nom in soldes
+            }
+            for nom, ecart in ecarts[quoi].items():
+                soldes[nom] += ecart
+    return {"soldes": soldes, "ecarts": ecarts, "passes": passes * un_appel, "rendu": rendu}
+
+
+def par_personne(texte):
+    """« Nadia 164,38 ; Ida -4,38 ; Lin rien » : chaque nom et son montant."""
+    lus = re.findall(rf"([A-Z][a-z]+) (rien|{MONTANT.pattern})", texte)
+    return {nom: 0 if m == "rien" else centimes(m) for nom, m in lus}
+
+
+def sans_zero(montants_):
+    return {nom: m for nom, m in montants_.items() if m}
+
+
+def table_d_une_vente(entetes, lignes):
+    """Les tables de l'acte appris après une clôture, reconnues à leurs en-têtes."""
+    if entetes[0].startswith("En €, le soir du"):
+        return "soir"
+    if entetes[:3] == ["Cas", "Acte", "Jouissance"]:
+        return "cas"
+    if entetes[0] == "Cas" and entetes[1].startswith("Écart de 2027"):
+        return "resultats"
+    if entetes[0] == "Solde, en €":
+        return "soldes"
+    if "Égalité" in entetes and lignes[-1][0].startswith("Confirmation"):
+        return "egalite"
+    return None
+
+
+# Où chaque table se lit. Absente, elle ne se vérifierait plus.
+TABLES_D_UNE_VENTE = {"prd": {"soir", "cas", "resultats", "egalite"}, "modele": {"soldes", "egalite"}}
+
+
+def lire_cas(ligne):
+    """Une ligne de la table des cas : ses ventes, dans l'ordre, et les exercices dits clos."""
+    acte, jouissance, dit = ligne[1:4]
+    confirmation = jour(dit)
+    ventes, de, a = [], "Nadia", "Ida"
+    entre = re.search(r"d'(\w+) à (\w+)", acte)
+    if entre:
+        de, a = entre.groups()
+        avant = re.search(r"(\w+) avait vendu à (\w+) le ([^,]+), vente confirmée le (\d+)", dit)
+        le = jour(avant[3])
+        ventes.append(Transfert(avant[1], avant[2], le, le, le.replace(day=int(avant[4]))))
+    ventes.append(Transfert(de, a, jour(acte), jour(jouissance), confirmation))
+    clos = re.search(r"((?:\d{4}(?: et )?)+) clos", dit)
+    return ventes, [int(x) for x in re.findall(r"\d{4}", clos[1])] if clos else []
+
+
+def ventes_fausses(nom, texte):
+    """L'acte du 15 juin 2027 appris avant ou après la clôture, refait geste par geste."""
+    ecarts, lues = [], {}
+    for ligne, entetes, lignes in tables(texte):
+        genre = table_d_une_vente(entetes, lignes)
+        if genre:
+            lues[genre] = (entetes, lignes)
+    manquent = TABLES_D_UNE_VENTE[nom] - lues.keys()
+    if manquent:
+        return [f"{nom} : table d'un acte appris absente, {', '.join(sorted(manquent))}"]
+
+    def egal(quoi, lu, attendu):
+        if lu != attendu:
+            ecarts.append(f"{nom} : {quoi} : {lu} écrit, {attendu} attendu (C8)")
+
+    def le_15_juin(confirmation):
+        return [Transfert("Nadia", "Ida", date(2027, 6, 15), date(2027, 6, 15), confirmation)]
+
+    # Toute l'ACP : cinq appels payés, une année de charges payée, puis l'écart rendu.
+    roulement, reserve = PERMANENT + BUDGET * 5 // 4 - CHARGES, BUDGET + RESERVE * 5 // 4
+    ecart, tresorerie = BUDGET - CHARGES, roulement + reserve
+    apres = [tresorerie, -ecart, roulement - ecart, reserve, tresorerie - ecart]
+    lignes = lues["egalite"][1]
+    lu = [[centimes(c) for c in x[1:]] for x in lignes]
+    egal("totaux de l'ACP", lu, [[tresorerie, 0, roulement, reserve, tresorerie], apres, apres])
+
+    if nom == "modele":
+        for x in lues["soldes"][1]:
+            fin = date(2028, 3, 15 if x[0].startswith("Clôture") else 20)
+            soldes = simule(le_15_juin(date(2028, 3, 20)), CHARGES, fin)["soldes"]
+            attendu = [soldes.get(qui, 0) for qui in lues["soldes"][0][1:]]
+            egal(f"solde, {x[0]}", [centimes(c) for c in x[1:]], attendu)
+        return ecarts
+
+    entetes, lignes = lues["soir"]
+    for i, titre in enumerate(entetes[1:], 1):
+        x = simule(le_15_juin(jour(titre, 2028)), CHARGES, jour(entetes[0]))
+        attendu = {
+            "Écart de 2027, Nadia": x["ecarts"][2027]["Nadia"],
+            "Écart de 2027, Ida": x["ecarts"][2027].get("Ida", 0),
+            "Roulement rendu à Nadia et appelé à Ida": x["rendu"],
+            "Appels qui passent de Nadia à Ida": x["passes"],
+            "Solde de Nadia": x["soldes"]["Nadia"],
+            "Solde d'Ida": x["soldes"]["Ida"],
+        }
+        egal(titre, {z[0]: centimes(z[i]) for z in lignes}, attendu)
+
+    cas = {x[0]: lire_cas(x) for x in lues["cas"][1]}
+    resultats = {x[0]: x[1:] for x in lues["resultats"][1]}
+    egal("cas montrés", sorted(resultats), sorted(cas))
+    for numero, (ventes, clos) in cas.items():
+        confirmation = ventes[-1].confirmation
+        x = simule(ventes, CHARGES, confirmation)
+        egal(f"cas {numero}, exercices clos", clos, sorted(x["ecarts"]))
+        dits, juste, suite = resultats[numero]
+        # « Nadia 160,00, puis 160,00 pour 2028 »
+        puis = re.search(rf"(\w+) {MONTANT.pattern}, puis ({MONTANT.pattern}) pour (\d{{4}})", dits)
+        lu = {2027: sans_zero(par_personne(dits))}
+        if puis:
+            lu[int(puis[3])] = {puis[1]: centimes(puis[2])}
+        jusque = simule(ventes, CHARGES, max(confirmation, date(2028, 3, 15)))["ecarts"]
+        egal(f"cas {numero}, écart", lu, {an: sans_zero(e) for an, e in jusque.items()})
+        egal(f"cas {numero}, soldes", sans_zero(par_personne(juste)), sans_zero(x["soldes"]))
+        annees = re.split(r"(\d{4}) : ", suite)[1:]
+        premiere = max(x["ecarts"], default=2026) + 1
+        egal(f"cas {numero}, clôture qui suit", annees[0:1], [str(premiere)])
+        for an, dit in zip(annees[::2], annees[1::2], strict=True):
+            soldes = simule(ventes, CHARGES, date(int(an) + 1, 3, 15))["soldes"]
+            egal(f"cas {numero}, soldes de {an}", sans_zero(par_personne(dit)), sans_zero(soldes))
+
+    phrase = re.search(
+        rf"Avec ({MONTANT.pattern}) € de charges, l'écart de 2027 devient : ([^.]*)\.",
+        re.sub(r"\s+", " ", texte),
+    )
+    if not phrase:
+        return [*ecarts, f"{nom} : écarts avec d'autres charges : phrase absente"]
+    vus = []
+    for bout in phrase[2].split(" ; "):
+        numeros, reste = re.fullmatch(r"cas ((?:\d[ab]?(?:, (?=\d)| et )?)+), (.*)", bout).groups()
+        for numero in re.findall(r"\d[ab]?", numeros):
+            vus.append(numero)
+            ventes = cas[numero][0]
+            jusque = max(ventes[-1].confirmation, date(2028, 3, 15))
+            e = simule(ventes, centimes(phrase[1]), jusque)["ecarts"][2027]
+            quoi = f"avec {phrase[1]} € de charges, cas {numero}"
+            egal(quoi, sans_zero(par_personne(reste)), sans_zero(e))
+    egal(f"cas montrés avec {phrase[1]} € de charges", sorted(vus), sorted(cas))
+    return ecarts
+
+
+def ecart_des_stories(stories):
+    """C19 : ce que la clôture rend est ce qui a été appelé, moins les charges validées."""
+    m = rf"({MONTANT.pattern}) €"
+    lus = re.findall(
+        rf"{m} appelés hors réserve et {m} de charges validées(?:(?!\*\*).)*?{m} sont rendus aux lots",
+        re.sub(r"\s+", " ", stories),
+    )
+    if not lus:
+        yield "stories : écart de clôture absent"
+    for trois in lus:
+        appele, valide, rendu = map(centimes, trois)
+        if rendu != appele - valide:
+            attendu = (appele - valide) / 100
+            yield f"stories : {rendu / 100:.2f} rendus, {attendu:.2f} attendus (C19)"
+
+
 def verifier_montants(prd, modele, stories):
     """Les montants écrits dans les documents se recalculent, ou viennent du PRD."""
-    ecarts, vues = [], 0
+    ecarts, vues = list(ecart_des_stories(stories)), 0
+    for nom, texte in (("prd", prd), ("modele", modele)):
+        try:
+            ecarts += ventes_fausses(nom, texte)
+        except (ValueError, IndexError, TypeError, KeyError, AttributeError) as e:
+            ecarts.append(f"{nom} : vente illisible, {type(e).__name__} {e}")
     for nom, texte in (("prd", prd), ("modele", modele), ("stories", stories)):
         ecarts += [f"{nom} : calcul faux, {x}" for x in egalites_fausses(texte)]
         for ligne, entetes, lignes in tables(texte):

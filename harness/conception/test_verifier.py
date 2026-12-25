@@ -5,6 +5,7 @@ import os
 import re
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest import mock
 
@@ -1209,6 +1210,93 @@ class Conception(unittest.TestCase):
                             self.assertTrue(vus, f"{entetes[i]} de « {ligne[0]} »")
                             essais += 1
         self.assertGreater(essais, 200)
+
+    def test_ventes_de_l_exemple(self):
+        """Les cas du PRD, refaits ici à la main pour deux d'entre eux."""
+        def vente(confirmee):
+            return v.Transfert("Nadia", "Ida", date(2027, 6, 15), date(2027, 6, 15), confirmee)
+
+        # Cas 2 : 160,00 d'écart, 480,00 de roulement, 504,00 pour l'appel de 2028.
+        x = v.simule([vente(date(2028, 3, 20))], v.CHARGES, date(2028, 3, 20))
+        self.assertEqual(x["soldes"], {"Nadia": 114400, "Ida": -98400})
+        # Cas 1 : 165 jours sur 365 des 1 760,00 sont à Nadia, et trois appels de 504,00 passent.
+        x = v.simule([vente(date(2028, 3, 10))], v.CHARGES, date(2028, 3, 20))
+        self.assertEqual(x["ecarts"][2027], {"Nadia": 16438, "Ida": -438})
+        self.assertEqual(x["soldes"], {"Nadia": 215638, "Ida": -199638})
+
+    def test_montants_tables_d_un_acte_appris(self):
+        for nom, texte in (("prd", self.prd), ("modele", self.modele)):
+            self.assertEqual(v.ventes_fausses(nom, texte), [])
+        essais = 0
+        for nom in ("prd", "modele"):
+            texte = getattr(self, nom)
+            for ligne, entetes, lignes in v.tables(texte):
+                if not v.table_d_une_vente(entetes, lignes):
+                    continue
+                for rang, cases in enumerate(lignes):
+                    for i, case in enumerate(cases[1:], 1):
+                        for m in v.MONTANT.finditer(case):
+                            faux = case[: m.start()] + "777,77" + case[m.end() :]
+                            toutes = texte.splitlines()
+                            numero = ligne + 1 + rang
+                            self.assertIn(case, toutes[numero])
+                            coupees = toutes[numero].split("|")
+                            coupees[i + 1] = f" {faux} "
+                            toutes[numero] = "|".join(coupees)
+                            vus = v.ventes_fausses(nom, "\n".join(toutes))
+                            self.assertNotEqual(vus, [], toutes[numero])
+                            essais += 1
+        self.assertGreater(essais, 50)
+
+    def test_montants_cas_change(self):
+        # Une date qui change un résultat : les soldes écrits ne suivent plus.
+        for avant, apres in (
+            (r"\| 3a \| 15 janvier 2028 \| 1er décembre 2027", "| 3a | 15 janvier 2028 | 1er janvier 2028"),
+            (r"\| 5 \| (.*?) \| 20 mars 2029, 2027 et 2028 clos", r"| 5 | \1 | 20 mars 2028, 2027 clos"),
+        ):
+            if "3a" in avant:
+                # 2027 est clos : la jouissance n'y change rien, seul 3b la suit.
+                self.assertEqual(self.montants(avant, apres), [])
+                avant, apres = avant.replace("3a", "3b"), apres.replace("3a", "3b")
+            self.assertNotEqual(self.montants(avant, apres), [], avant)
+
+    def test_montants_ecarts_a_12500(self):
+        for juste, faux in (("55,89", "55,90"), ("-135,89", "-135,80"), ("-80,00", "80,00"),
+                            ("89,86", "98,86"), ("-169,86", "-169,68")):  # fmt: skip
+            self.vu(self.montants(rf"(?<=[ ]){juste} €", f"{faux} €"), "12 500,00 € de charges")
+
+    def test_montants_tables_d_une_vente_absentes(self):
+        for avant, ou in (
+            (r"\| En €, le soir du 20 mars 2028 \|", "prd"),
+            (r"\| Cas \| Écart de 2027, en € \|", "prd"),
+            (r"\| Cas \| Acte \|", "prd"),
+            (r"\| Confirmation le 20 mars \|", "prd"),
+            (r"\| Confirmation \| 19 750,00 \|", "modele"),
+            (r"\| Solde, en € \|", "modele"),
+        ):
+            self.vu(self.montants(avant, avant.replace("\\", "").replace("| ", "| Autre, ", 1), ou), "absente")
+        self.vu(self.montants(r"Avec 12 500,00 € de charges", "Avec plus de charges"), "absente")
+
+    def test_montants_base_de_la_vente(self):
+        # C8 : la base est le roulement permanent, jamais avec l'écart d'un exercice non clos.
+        for ou in ("prd", "modele"):
+            textes = {"prd": self.prd, "modele": self.modele}[ou]
+            ligne = next(x for x in textes.splitlines() if "| Vente : 3 000,00 × 160" in x)
+            faux = ligne.replace("3 000,00 ×", "4 000,00 ×").replace("480,00", "640,00")
+            suite = textes.replace(ligne, faux)
+            vus = v.verifier_montants(**{"prd": self.prd, "modele": self.modele, ou: suite}, stories="")
+            self.vu(vus, "base de la vente fausse (C8)")
+
+    def test_montants_ecart_d_une_story(self):
+        # C19 : ce qui est rendu est ce qui a été appelé, moins ce qui a été validé.
+        faux = self.montants(
+            r"1 000,00 € sont rendus aux lots, jamais\s+1 600,00 €",
+            "1 600,00 € sont rendus aux lots, jamais 1 000,00 €",
+            "stories",
+        )
+        self.vu(faux, "stories : 1600.00 rendus, 1000.00 attendus (C19)")
+        sans = self.montants(r"€ sont rendus aux\s+lots", "€ reviennent aux lots", "stories")
+        self.vu(sans, "stories : écart de clôture absent")
 
     def test_montants_tables_lues(self):
         for prd, vu in ((self.prd.replace("| Égalité |", "| Somme |"), "format a changé"),):
