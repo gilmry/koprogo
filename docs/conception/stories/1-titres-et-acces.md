@@ -11,6 +11,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : `POST /session`, `DELETE /session`, `GET /moi`
 - **Après** : 0.2, 0.6, 1.12
 - **Couches** : toutes · **Taille** : M
+- **Écran** : `/connexion`, puis `/moi` : formulaire, refus au message unique, attente après trop d'essais, session
+  finie.
 - **Critère** : Étant donné Sofia, créée par la commande du serveur et déjà activée (1.12), quand elle se connecte,
   alors elle voit qu'elle administre et qu'elle n'a aucun titre.
 - **Tests** :
@@ -34,6 +36,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : `POST /moi/second-facteur`
 - **Après** : 1.1
 - **Couches** : toutes · **Taille** : M
+- **Écran** : `/moi` : secret, code, codes de secours montrés une seule fois ; refus d'un code trop ancien, qui
+  renvoie à `/connexion`.
 - **Critère** : Étant donné Sofia sans second facteur, quand elle prépare le sien puis donne un code, alors il
   devient actif et ses codes de secours s'affichent une seule fois.
 - **Tests** :
@@ -60,6 +64,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : `POST /personnes`, `GET /personnes`
 - **Après** : 1.2, 0.7
 - **Couches** : toutes · **Taille** : M
+- **Écran** : `/administration` : chercher une personne, l'inscrire ; fiche existante proposée ; courriel à
+  confirmer, pas de courriel ; refus d'un courriel déjà pris.
 - **Critère** : Quand Sofia inscrit Claire, alors Claire reçoit un lien à usage unique, valable sept jours, et
   choisit un mot de passe de quinze caractères au moins. D'ici là, son courriel est « à confirmer ».
 - **Tests** :
@@ -92,6 +98,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   `mot_de_passe_oublie`
 - **Après** : 1.3
 - **Couches** : toutes · **Taille** : M
+- **Écran** : `/connexion` : lien demandé, lien envoyé, lien expiré, nouveau mot de passe.
 - **Critère** : Étant donné Bruno qui a oublié son mot de passe, quand il donne son courriel, alors il reçoit
   un lien valable une heure, et ses anciennes sessions se ferment au changement.
 - **Tests** :
@@ -114,6 +121,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : `POST /acps`, `GET /acps`
 - **Après** : 1.2, 0.5
 - **Couches** : toutes · **Taille** : M
+- **Écran** : `/administration` : inscrire une ACP avec sa pièce ; envoi en cours ; numéro déjà inscrit ; liste
+  vide, puis une ACP sans syndic.
 - **Critère** : Étant donné les statuts transcrits, quand Sofia inscrit « Les Tilleuls », alors l'ACP existe,
   sans syndic, et sa première pièce est la preuve de transcription.
 - **Tests** :
@@ -128,15 +137,17 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     l'extension du fichier.
 - **Note** : la liste porte `confirmations_en_attente`, montré à la seule administratrice. Il vaut zéro ici et se
   prouve en 1.6. Cette story finit aussi la preuve de FR-050 : la première administratrice, née en 1.12, inscrit Les
-  Tilleuls et n'y a aucun titre.
+  Tilleuls et n'y a aucun titre. Corriger une inscription est en 1.28.
 
-### 1.6 : Inscrire, confirmer et clore un titre
+### 1.6 : Inscrire et confirmer un titre
 - **En tant qu'**administratrice, **je veux** inscrire un titre sur pièce, **afin que** la personne agisse pour
   cette ACP, et pour elle seule.
 - **Exigences** : FR-004, SEC-003, SEC-006, SEC-014, SEC-018, SEC-020
-- **Points d'API** : `POST /acps/{acp}/titres`, `GET /acps/{acp}/titres`, `POST /acps/{acp}/titres/{titre}/cloture`
+- **Points d'API** : `POST /acps/{acp}/titres`, `GET /acps/{acp}/titres`
 - **Après** : 1.5, 1.3, 1.15, 3.1
 - **Couches** : toutes · **Taille** : L
+- **Écran** : `/administration` et `/acp/:id/titres` : titre à confirmer et depuis quand, sa pièce, la confirmation,
+  chaque refus avec son article.
 - **Critère** : Étant donné un titre de syndic préparé pour Bruno, quand Sofia lit le PV signé puis le confirme,
   alors le mandat commence à sa date. Avant cela, Bruno ne peut rien.
 - **Tests** :
@@ -149,18 +160,73 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     le second est refusé ; syndic nommé par le ROI, son titre cesse à la première assemblée ; mandat judiciaire
     révoqué par l'assemblée, refusé, car seul le juge le révoque ; conseil et commissaire, leur titre cesse à
     l'assemblée ordinaire suivante, sauf nouvelle élection ; Claire, syndic, n'a pas encore utilisé son lien : son
-    titre est inscrit, elle ne peut rien faire ; titre inscrit avec un code de quatorze minutes, accepté.
+    titre est inscrit, elle ne peut rien faire ; titre inscrit avec un code de quatorze minutes, accepté ; deux
+    titres de syndic inscrits en même temps, à deux connexions : l'un passe, l'autre est refusé.
   - `@security` : sans titre, seule l'administratrice passe, les autres reçoivent la réponse d'une ACP inconnue ;
     Sofia ne s'inscrit aucun titre, une autre administratrice, ajoutée en 1.15, le fait ; elle lit la seule pièce à
     confirmer, et plus après la confirmation ; inscrire ou confirmer avec un code de plus de quinze minutes est
     refusé (`code_recent_requis`), et rien ne change ; un titre préparé avec un autre courriel ne change pas une
     fiche existante ; un syndic n'entre ni au conseil, ni comme commissaire. Défauts à remettre : laisser Sofia
     s'inscrire ; oublier l'âge du code sur cette route seule ; laisser la pièce lisible après la confirmation ;
-    écrire dans la fiche les coordonnées préparées.
-- **Note** : le titre préparé vient ici des données d'essai. Il naît vraiment d'une délégation en 1.9 et d'un PV
-  en 4.9. L'annonce aux copropriétaires, et celle d'un titre qui attend depuis deux jours, viennent en 3.3.
-  Jusqu'à la story 6.1, un mandat échu ne permet plus rien, sauf la reprise (2.8). C'est plus strict que la
-  cible.
+    écrire dans la fiche les coordonnées préparées ; prendre le verrou après avoir lu les titres.
+- **Note** : le titre préparé vient ici des données d'essai. Il naît vraiment d'une délégation en 1.9 et d'un PV en
+  4.9. Le clore est en 1.24, et qui prépare un titre ne le confirme pas (1.23). L'annonce aux copropriétaires, et
+  celle d'un titre qui attend depuis deux jours, viennent en 3.3. Jusqu'à la story 6.1, un mandat échu ne permet
+  plus rien, sauf la reprise (2.8). C'est plus strict que la cible.
+
+### 1.24 : Clore un titre
+- **En tant qu'**administratrice, **je veux** clore un titre, même mal saisi, **afin que** l'ACP n'ait que des
+  titres justes.
+- **Exigences** : FR-004, FR-003, SEC-003, SEC-009, SEC-014, SEC-018
+- **Points d'API** : `POST /acps/{acp}/titres/{titre}/cloture`
+- **Après** : 1.6
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/administration` et `/acp/:id/titres` : clore, avec le motif ; titre clos et titre corrigé côte à
+  côte ; refus d'un code trop ancien.
+- **Critère** : Étant donné le titre de Paul, inscrit avec une date fausse, quand Sofia le clôt pour « erreur de
+  saisie », puis inscrit le bon, alors un seul titre est en cours et les deux se lisent.
+- **Tests** :
+  - `@happy` : titre clos à sa date, avec son motif ; titre de Paul clos pour « erreur de saisie », puis inscrit
+    avec la bonne date.
+  - `@negative` : motif inconnu ; titre déjà clos ; Paul demande la clôture du titre de Bruno : à chaque fois, c'est
+    refusé et aucun titre ne change.
+  - `@edge` : titre de Bruno clos pour « erreur de saisie », l'acte qu'il a déjà fait reste ; code de quatorze
+    minutes, accepté ; deux clôtures en même temps, une seule passe ; clôture et nouveau titre envoyés ensemble, à
+    deux connexions : l'un après l'autre, jamais deux syndics titulaires à la même date.
+  - `@security` : avec un code de plus de quinze minutes, c'est refusé (`code_recent_requis`) et rien ne change ; le
+    titre clos, le geste suivant de cette personne est refusé, même dans une session ouverte. Défauts à remettre :
+    oublier l'âge du code sur cette route ; annuler les actes faits sous ce titre ; garder l'état du titre en
+    mémoire ; lire les titres avant de prendre le verrou.
+- **Note** : décidé par délégation du PO. Une clôture pour « erreur de saisie » n'ouvre aucune passation : cela se
+  prouve en 6.3. Le constat et la clôture d'un titre envoyés ensemble se prouvent en 6.22.
+
+### 1.23 : Faire confirmer un titre par une autre
+- **En tant que** copropriétaire, **je veux** que la personne qui prépare un titre ne le confirme pas, **afin que**
+  deux personnes l'aient regardé.
+- **Exigences** : FR-004, SEC-009, SEC-014
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/titres`
+- **Après** : 1.6, 1.15, 1.24
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/administration` : titre que cette administratrice a préparé, avec le refus et ce qu'il faut faire :
+  une autre le confirme.
+- **Critère** : Étant donné Sofia, qui a déposé un PV antérieur après le premier titre de syndic, quand elle inscrit
+  le conseiller qu'il nomme, alors c'est refusé, et Rosa l'inscrit.
+- **Tests** :
+  - `@happy` : Sofia, seule, inscrit d'un même PV antérieur le conseil, le commissaire et le comptable, puis le
+    premier syndic ; Sofia, seule, inscrit un syndic sur un jugement qu'elle a déposé ; Rosa inscrit un titre que
+    Sofia a préparé.
+  - `@negative` : après le premier titre de syndic, Sofia inscrit ou confirme un titre né d'un PV antérieur ou du
+    ROI qu'elle a déposé : c'est refusé (`titre_insuffisant`, exemple « titre_prepare_par_la_meme_personne » du
+    contrat), et rien ne change.
+  - `@edge` : premier titre de syndic provisoire, ou clos depuis : la même règle vaut ; ce titre encore à
+    confirmer : la règle d'avant vaut ; jugement déposé par Sofia après ce titre, accepté.
+  - `@security` : Sofia inscrit le titre sans citer celui qui est préparé, avec la même pièce : même refus ; elle a
+    préparé sous un autre titre, clos depuis : même refus. Défauts à remettre : chercher par le titre cité seul ;
+    comparer les titres, et non les personnes ; étendre la règle au jugement ; laisser l'exception du PV antérieur
+    sans fin ; lire le titre en cours seul.
+- **Note** : décidé par délégation du PO. Le titre préparé vient ici des données d'essai. Huit gestes préparent un
+  titre, et chacun se prouve là où il naît : la délégation en 1.9, la requête en 4.3, l'ouverture et la présence en
+  4.5, le vote en 4.7, le PV produit, signé ou déposé en 4.9. L'auteur gardé est une personne, jamais un titre.
 
 ### 1.7 : Tenir les preuves du mandat
 - **En tant que** copropriétaire, **je veux** voir si le syndic est assuré et déclaré, **afin de** réagir s'il
@@ -169,6 +235,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : `PUT /acps/{acp}/preuves-du-syndic`
 - **Après** : 1.6, 1.8
 - **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id` et `/titres` : preuves présentes et manquantes, écart avec la BCE, vu par tous.
 - **Critère** : Étant donné Claire syndic et la BCE qui nomme encore Bruno, quand Nadia ouvre l'ACP, alors elle
   voit l'écart, jusqu'à la preuve de la correction.
 - **Tests** :
@@ -190,6 +257,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : `GET /acps/{acp}`
 - **Après** : 1.6
 - **Couches** : toutes · **Taille** : L
+- **Écran** : `/moi`, puis `/acp/:id` : choisir un titre parmi deux ; accueil de chaque rôle ; ACP introuvable ;
+  titre fini pendant la session ; trop de demandes.
 - **Critère** : Étant donné Claire, syndic des Tilleuls seulement, quand elle demande Le Parc, alors la
   réponse est la même que pour une ACP qui n'existe pas.
 - **Tests** :
@@ -214,10 +283,12 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 ### 1.9 : Déléguer
 - **En tant que** syndic, **je veux** confier une part de mon travail, **afin que** mon comptable encode sans
   partager mon compte.
-- **Exigences** : FR-006, SEC-003, SEC-006, SEC-018
+- **Exigences** : FR-006, FR-004, SEC-003, SEC-006, SEC-014, SEC-018
 - **Points d'API** : `POST /acps/{acp}/delegations`
-- **Après** : 1.8, 3.3
+- **Après** : 1.8, 1.23, 1.24, 3.3
 - **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/titres` : préparer, attendre la confirmation, retirer ; vu par Bruno sans la fiche, par
+  Sofia avec elle.
 - **Critère** : Étant donné Bruno qui prépare la délégation d'Anne, quand Sofia la confirme sur ce que montre le
   titre, alors Anne peut encoder. Avant cela, la délégation n'ouvre rien.
 - **Tests** :
@@ -230,9 +301,11 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   - `@security` : Bruno ne confirme pas la délégation qu'il a préparée ; Sofia n'ouvre pas son document ; elle ne
     confirme pas avec un code de plus de quinze minutes (`code_recent_requis`) ; la réponse est la même qu'Anne ait
     déjà un compte ou non, et la liste des titres ne montre pas sa fiche à Bruno ; redéléguer est refusé ;
-    appartenir au cabinet n'ouvre rien. Défauts à remettre : ouvrir l'accès dès la préparation ; oublier l'âge du
-    code quand le titre est une délégation ; rendre `personne` à Bruno ; garder la délégation après la fin du
-    mandat.
+    appartenir au cabinet n'ouvre rien ; Bruno, syndic et administrateur, a préparé la délégation : il ne la
+    confirme pas (`titre_insuffisant`), et Sofia le fait ; la retirer avec un code de plus de quinze minutes est
+    refusé, et Anne garde son accès. Défauts à remettre : ouvrir l'accès dès la préparation ; oublier l'âge du code
+    quand le titre est une délégation ; rendre `personne` à Bruno ; garder la délégation après la fin du mandat ;
+    comparer les titres, et non les personnes ; oublier l'âge du code au retrait.
 - **Note** : confirmer une délégation est un droit validé par le PO. Encoder, valider, payer ou appeler donne
   aussi la lecture des comptes (T5) : décidé par délégation du PO, **à relire par le PO**. Cette lecture se prouve
   en 5.1, et la validation avec une décision en 5.4.
@@ -244,6 +317,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : `POST /depannages`, `POST /depannages/{depannage}/fin`, `GET /acps/{acp}/depannages`
 - **Après** : 1.8, 3.3
 - **Couches** : toutes · **Taille** : M
+- **Écran** : `/administration` et `/acp/:id` : ouvrir avec un motif, temps restant, fin ; liste des lectures, vue
+  par Nadia.
 - **Critère** : Quand Sofia ouvre un dépannage d'une heure avec son motif, alors l'ACP est prévenue et chaque
   lecture est inscrite.
 - **Tests** :
@@ -252,9 +327,11 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     refusé, aucun dépannage ne s'ouvre, et celui en cours garde sa fin.
   - `@edge` : quatre heures juste, acceptées ; expiration pendant une lecture, la lecture suivante est refusée ;
     deux ouvertures en même temps, une seule réussit, l'autre dit qu'un dépannage est déjà ouvert.
-  - `@security` : toute écriture est refusée ; hors dépannage, ni compte, ni vote, ni pièce ; ouvrir avec un code
-    de plus de quinze minutes est refusé ; pendant le dépannage, `bulletins` et `mon_vote` ne sortent jamais.
-    Défauts à remettre : ouvrir deux dépannages ; rendre les bulletins à l'accès de dépannage.
+  - `@security` : toute écriture est refusée ; hors dépannage, ni compte, ni vote, ni pièce, sauf celles que S1 lui
+    ouvre : la pièce d'un titre ou d'une détention à confirmer, et celle d'un acte de base à valider ; aucune autre
+    pièce ne s'ouvre ; ouvrir avec un code de plus de quinze minutes est refusé ; pendant le dépannage, `bulletins`
+    et `mon_vote` ne sortent jamais. Défauts à remettre : ouvrir deux dépannages ; rendre les bulletins à l'accès de
+    dépannage ; ouvrir toute pièce à l'administratrice.
 - **Note** : les votes n'existent pas encore. Le test sur les bulletins porte ici sur le type de réponse, et se
   rejoue en 4.7 et 4.9.
 
@@ -264,6 +341,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : `GET /moi/echeances`
 - **Après** : 1.7, 1.8, 2.6
 - **Couches** : toutes · **Taille** : M
+- **Écran** : `/moi` et `/acp/:id` : échéances, la plus proche d'abord, raison et modèle ; aucune échéance.
 - **Critère** : Étant donné Claire et ses trois ACP, quand elle ouvre ses échéances, alors elle les voit toutes, la
   plus proche d'abord, avec la raison de chacune et un modèle prêt.
 - **Tests** :
@@ -283,6 +361,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : `POST /activation`
 - **Après** : 0.6, 0.7
 - **Couches** : toutes · **Taille** : L
+- **Écran** : `/connexion` : poser son mot de passe depuis le lien ; lien expiré. La commande n'a pas d'écran.
 - **Critère** : Étant donné un serveur neuf, sans aucun compte, quand la commande reçoit le nom, l'adresse et le
   courriel de Sofia, alors sa fiche existe, elle reçoit un lien à usage unique, et elle choisit un mot de passe de
   quinze caractères au moins.
@@ -313,7 +392,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   sont ici, le mot de passe oublié en 1.4, le courriel à confirmer en 3.4. La commande est dans l'image, à côté de
   `migrate`. Le second facteur de Sofia vient en 1.2, et sa première ACP en 1.5 : jusque-là, aucun geste
   d'administratrice ne passe. Ajouter une autre administratrice est en 1.15, relancer pour une personne ajoutée
-  aussi, relancer après une fermeture en 1.19.
+  aussi, relancer après une fermeture en 1.19, et corriger l'adresse d'une administratrice en 1.27.
 
 ### 1.13 : Rendre l'accès sans second facteur
 - **En tant que** syndic qui a perdu son téléphone et ses codes de secours, **je veux** faire retirer mon second
@@ -322,6 +401,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : aucun, une commande sur le serveur
 - **Après** : 1.2, 1.9, 2.4, 3.3
 - **Couches** : domain, application, adapter, commande · **Taille** : M
+- **Écran** : aucun écran propre, une commande. Son effet se voit dans les annonces de `/acp/:id`, et sur `/moi` :
+  second facteur à préparer.
 - **Critère** : Étant donné Bruno, dont Sofia a vérifié l'identité hors du produit, quand l'exploitant du serveur
   lance le retrait avec son motif, alors ses codes de secours sont annulés, ses sessions fermées, et Les Tilleuls
   sont prévenus. Son mot de passe ne change pas.
@@ -356,6 +437,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : aucun, une commande sur le serveur
 - **Après** : 1.12, 1.13, 1.16, 3.3
 - **Couches** : domain, application, adapter, commande · **Taille** : L
+- **Écran** : aucun écran propre, une commande. Son effet se voit dans les annonces de `/acp/:id` et sur
+  `/connexion`.
 - **Critère** : Étant donné Bruno, dont l'identité et l'adresse sont vérifiées hors du produit, quand l'exploitant
   lance la fermeture avec son motif et cette adresse, alors plus rien de l'ancien accès ne sert, l'adresse est dans
   la fiche, et ses ACP sont prévenues.
@@ -390,9 +473,10 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Exigences** : FR-050, FR-002, SEC-007, SEC-014, SEC-015, SEC-018, SEC-027
 - **Points d'API** : aucun, une commande sur le serveur
 - **Après** : 1.3, 1.12
-- **Couches** : domain, application, adapter, commande · **Taille** : M
-- **Critère** : Étant donné Sofia, seule administratrice, quand l'exploitant en ajoute une autre avec un motif,
-  alors cette personne reçoit son lien, active son accès, et Sofia est prévenue par courriel.
+- **Couches** : domain, application, adapter, commande · **Taille** : L
+- **Écran** : aucun, une commande et un courriel. La personne ajoutée passe par l'écran de 1.12.
+- **Critère** : Étant donné Sofia, seule administratrice, quand l'exploitant ajoute Rosa avec un motif, alors Rosa
+  reçoit son lien, active son accès, et Sofia est prévenue par courriel.
 - **Tests** :
   - `@happy` : ajout, trace, courriel à Sofia sans nom ; la nouvelle administratrice active son accès, prépare son
     second facteur et inscrit une personne.
@@ -420,12 +504,14 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   durée de cinq ans est à confirmer par un juriste.
 
 ### 1.16 : Corriger le courriel d'une personne sans compte
-- **En tant que** personne sans compte ouvert, **je veux** faire corriger mon courriel ou mon adresse, **afin de**
-  recevoir ce qui m'est destiné.
+- **En tant que** personne sans compte ouvert, **je veux** faire corriger mon courriel, **afin de** recevoir ce qui
+  m'est destiné.
 - **Exigences** : FR-002, FR-046, SEC-001, SEC-006, SEC-007, SEC-015, SEC-018, SEC-020, SEC-027
 - **Points d'API** : aucun nouveau, `POST /personnes`
 - **Après** : 1.3, 1.4, 3.3
 - **Couches** : toutes · **Taille** : L
+- **Écran** : `/administration` : fiche au compte pas ouvert, courriel et motif ; annonce à poster, montrée une
+  fois ; fiche changée entre-temps. `/acp/:id` : annonce à poster, pour le syndic.
 - **Critère** : Étant donné Omar, sans courriel ni compte, quand Sofia vise sa fiche et y ajoute un courriel avec un
   motif, alors le lien part à ce courriel et ouvre un compte, le reste de la fiche ne change pas, et l'annonce est à
   poster à Omar seul.
@@ -452,37 +538,67 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     les annonces de l'ACP ; recopier le motif dans l'annonce.
 - **Note** : décidé par délégation du PO. Que Sofia lise l'annonce née de son geste est **à relire par le PO**. Les
   textes sont fixés dans [sécurité, § 5](../securite.md#5-ce-que-chaque-test-doit-voir). Limite de la 0.1.0 :
-  l'annonce n'est rendue qu'une fois. L'adresse postale se corrige en 1.20. Une fois le compte ouvert, la personne
-  corrige seule (3.4).
+  l'annonce n'est rendue qu'une fois. L'adresse postale se corrige en 1.20, le courriel d'un syndic en 1.26, et la
+  fiche d'une administratrice en 1.27. Une fois le compte ouvert, la personne corrige seule (3.4).
 
-### 1.17 : Rouvrir après une restauration
+### 1.17 : Rejouer le journal après une restauration
 - **En tant que** personne qui tient le serveur, **je veux** remettre ce qui a suivi la sauvegarde, **afin de**
   rouvrir sans rien faire revenir.
-- **Exigences** : FR-045, FR-050, SEC-005, SEC-007, SEC-015, SEC-024
+- **Exigences** : FR-045, FR-050, SEC-005, SEC-007, SEC-014, SEC-015, SEC-024
 - **Points d'API** : aucun, une commande sur le serveur
-- **Après** : 0.6, 0.7, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20
-- **Couches** : application, adapter, commande · **Taille** : M
+- **Après** : 0.6, 0.7, 1.9, 1.13, 1.14, 1.16, 1.19, 1.20, 1.24, 1.26
+- **Couches** : application, adapter, commande · **Taille** : L
+- **Écran** : aucun, une commande sur le serveur.
 - **Critère** : Étant donné une sauvegarde d'avant la fermeture de l'accès de Bruno, quand l'exploitant rejoue le
-  journal, alors cet accès est de nouveau fermé, la commande liste ce qui reste à refaire, et le service ne rouvre
-  qu'une fois les gestes de la commande refaits et confirmés.
+  journal, alors cet accès est de nouveau fermé, et le service rouvre si la liste ne porte aucun geste de la
+  commande à refaire.
 - **Tests** :
-  - `@happy` : effacement et fermeture rejoués ; second facteur retiré et administratrice ajoutée depuis la
-    sauvegarde, l'exploitant les refait et le confirme à la commande, puis le serveur se dit « prêt ».
-  - `@negative` : journal absent, illisible, ou avec un rang manquant ; geste de la commande listé, que l'exploitant
-    n'a pas confirmé avoir refait : à chaque fois, la réouverture est refusée, la commande le dit, la marque reste
-    et le serveur ne se dit pas « prêt ».
-  - `@edge` : journal rejoué deux fois, même état et aucune annonce de plus ; adresse d'Omar corrigée depuis la
-    sauvegarde, sa fiche est dans la liste, le service rouvre, puis Sofia refait le geste ; fermeture rejouée, la
-    fiche est dans la liste, car l'adresse vérifiée est à remettre ; rien depuis la sauvegarde, la liste est vide,
-    elle le dit, et le service rouvre.
-  - `@security` : l'accès fermé le reste : l'ancien mot de passe, les sessions et les liens d'avant sont refusés ;
-    un nom, un courriel, une adresse et un motif témoins ne sont ni dans le journal, ni dans la liste, qui donne le
-    geste, les identifiants et le moment. Défauts à remettre : rejouer les effacements seuls ; annoncer à chaque
-    rejeu ; lister sans regarder le moment de la sauvegarde ; ne lister que les fiches ; retirer la marque dès la
-    fin du rejeu ; attendre aussi les gestes sur les fiches.
+  - `@happy` : effacement, fermeture d'accès, fin du titre de Bruno et de la délégation d'Anne rejoués ; second
+    facteur retiré par la commande, rejoué aussi ; puis le serveur se dit « prêt ».
+  - `@negative` : journal absent, illisible, ou avec un rang manquant : la réouverture est refusée, la commande le
+    dit, la marque reste et le serveur ne se dit pas « prêt ».
+  - `@edge` : journal rejoué deux fois, même état et aucune annonce de plus ; mot de passe de Paul changé depuis la
+    sauvegarde, il passe par « mot de passe oublié » ; second facteur de Bruno remplacé, ou code de secours utilisé,
+    il en prépare un nouveau ; courriel de Nadia changé, sa fiche n'en a plus, Sofia en saisit un autre et le
+    nouveau lien ouvre le compte ; titre de Claire inscrit depuis la sauvegarde, il s'inscrit de nouveau ; Nadia
+    n'avait plus de lot, seul son accès à l'ACP se ferme, et le lot attend un nouveau constat ; adresse d'Omar
+    corrigée, sa fiche est dans la liste, le service rouvre, puis Sofia refait le geste ; fermeture rejouée, la
+    fiche est dans la liste, car l'adresse vérifiée est à remettre ; lecture de la pièce d'un acte de base, rien à
+    refaire ; rien depuis la sauvegarde, la liste est vide, elle le dit, et le service rouvre.
+  - `@security` : sont refusés après le rejeu : l'ancien mot de passe, l'ancien second facteur, un code de secours
+    déjà utilisé, les sessions et les liens d'avant ; un titre clos n'ouvre rien ; rien ne part à l'ancien
+    courriel ; un nom, un courriel, une adresse et un motif témoins ne sont ni dans le journal, ni dans la liste,
+    qui donne le geste, les identifiants et le moment. Défauts à remettre : rejouer les effacements seuls ; rejouer
+    les accès fermés sans les titres ; un à la fois, oublier le mot de passe, le second facteur, les codes, le
+    courriel ; attendre de l'exploitant le second facteur retiré ; annoncer à chaque rejeu ; lister sans regarder le
+    moment de la sauvegarde ; attendre aussi les gestes sur les fiches.
 - **Note** : décidé par délégation du PO. Le journal des gestes et le rejeu des effacements sont construits en 0.6.
-  Sa garde hors de la machine dépend de Sluis (ADR 0071) : elle se prouve en recette. Limite de la 0.1.0 : une ligne
-  pas encore sortie au moment de la panne est perdue.
+  Les gestes de la commande qui ne se rejouent pas sont en 1.25. Les quinze jours d'un syndic inscrit de nouveau, ou
+  au courriel ressaisi, se prouvent en 6.22. La garde du journal hors de la machine dépend de Sluis (ADR 0071) :
+  elle se prouve en recette. Limite de la 0.1.0 : une ligne pas encore sortie au moment de la panne est perdue.
+
+### 1.25 : Refaire les gestes de la commande avant de rouvrir
+- **En tant que** personne qui tient le serveur, **je veux** la liste des gestes à refaire, **afin de** ne rouvrir
+  qu'une fois tout remis.
+- **Exigences** : FR-045, FR-050, SEC-007, SEC-015, SEC-024
+- **Points d'API** : aucun, une commande sur le serveur
+- **Après** : 1.15, 1.17, 1.21, 1.22, 1.27
+- **Couches** : application, adapter, commande · **Taille** : M
+- **Écran** : aucun, une commande sur le serveur.
+- **Critère** : Étant donné une pièce effacée depuis la sauvegarde, quand le journal est rejoué, alors la commande
+  liste ce geste, et le service ne rouvre qu'une fois le geste refait et confirmé.
+- **Tests** :
+  - `@happy` : Rosa ajoutée, son adresse corrigée, une pièce effacée et le nom d'Omar corrigé depuis la sauvegarde :
+    l'exploitant refait les quatre, le confirme à la commande, puis le serveur se dit « prêt ».
+  - `@negative` : un des quatre gestes n'est pas confirmé : la réouverture est refusée, la commande le dit, et la
+    marque reste.
+  - `@edge` : liste avec une fiche modifiée et une pièce effacée, le service attend la pièce seule ; confirmer deux
+    fois, même état.
+  - `@security` : la pièce effacée depuis la sauvegarde ne s'ouvre pour personne à la réouverture ; un nom, une
+    adresse, un motif et un nom de fichier témoins ne sont pas dans la liste. Défauts à remettre : oublier un des
+    quatre gestes ; ne lister que les fiches ; retirer la marque dès la fin du rejeu ; rejouer les clés des
+    personnes seules ; écrire le nom dans le journal.
+- **Note** : décidé par délégation du PO. L'exploitant redonne le nom et le motif : le journal ne les porte pas.
 
 ### 1.18 : Relire ce qu'un accès fermé a fait
 - **En tant que** personne qui tient le serveur, **je veux** la liste des gestes graves faits sous l'accès que je
@@ -491,6 +607,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : aucun, une commande sur le serveur
 - **Après** : 1.14, 1.9, 2.6
 - **Couches** : domain, application, commande · **Taille** : S
+- **Écran** : aucun, une liste rendue par la commande.
 - **Critère** : Étant donné Bruno, qui a choisi une déléguée et changé un compte de l'ACP, quand l'exploitant ferme
   son accès, alors la commande liste ces deux gestes, et les deux restent.
 - **Tests** :
@@ -511,6 +628,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : aucun, une commande sur le serveur
 - **Après** : 1.12, 1.14, 1.15
 - **Couches** : domain, application, commande · **Taille** : M
+- **Écran** : aucun écran propre, une commande. Son effet se voit dans les annonces de `/acp/:id`.
 - **Critère** : Étant donné deux administratrices, quand l'exploitant ferme l'accès de l'une, alors elle n'est plus
   administratrice, même son compte rouvert, et toutes les ACP inscrites sont prévenues.
 - **Tests** :
@@ -522,7 +640,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     fiches ne changent.
   - `@edge` : elle était aussi copropriétaire, ses autres titres ne changent pas, ni à la fermeture, ni à la
     relance ; il n'en reste aucune, l'ajout d'une autre personne marche (1.15) ; deux ACP inscrites, une annonce
-    dans chacune.
+    dans chacune ; Rosa, compte ouvert, ne peut plus y entrer : son accès est fermé avec l'adresse vérifiée, puis
+    elle est ajoutée de nouveau avec un autre courriel, sur la même fiche.
   - `@security` : sa session ouverte ne fait plus aucun geste d'administratrice ; l'annonce dit qui et quand, jamais
     pourquoi. Défauts à remettre : garder la qualité d'administratrice ; prévenir seulement les ACP où elle a un
     titre ; créer une seconde fiche à la relance ; refuser de fermer l'accès de la dernière.
@@ -535,6 +654,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : aucun nouveau, `POST /personnes`
 - **Après** : 1.16
 - **Couches** : toutes · **Taille** : M
+- **Écran** : `/administration` : même fiche, l'adresse ; annonce à poster aux deux adresses. `/acp/:id` : une
+  adresse a changé.
 - **Critère** : Étant donné Omar, sans compte ouvert, quand Sofia corrige son adresse avec un motif, alors rien
   d'autre ne change dans sa fiche, et Sofia reçoit l'annonce à poster, à l'ancienne et à la nouvelle adresse.
 - **Tests** :
@@ -554,4 +675,136 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     Bruno.
 - **Note** : décidé par délégation du PO. Que Sofia lise l'annonce née de son geste, et que le syndic et le conseil
   voient qu'une adresse a changé, est **à relire par le PO**. Limites de la 0.1.0 : l'ancienne adresse n'est pas
-  montrée à Sofia, et l'annonce n'est rendue qu'une fois.
+  montrée à Sofia, et l'annonce n'est rendue qu'une fois. L'adresse d'une administratrice se corrige en 1.27.
+
+### 1.21 : Effacer une pièce déposée à tort
+- **En tant que** personne qui tient le serveur, **je veux** effacer le contenu d'une pièce déposée à tort, **afin
+  que** plus personne ne l'ouvre.
+- **Exigences** : FR-050, FR-040, FR-041, FR-046, SEC-007, SEC-009, SEC-014, SEC-015, SEC-027
+- **Points d'API** : aucun, une commande sur le serveur
+- **Après** : 1.13, 3.1, 3.2, 3.3
+- **Couches** : domain, application, adapter, commande · **Taille** : L
+- **Écran** : aucun écran propre, une commande. Son effet se voit dans `/acp/:id/dossier`, « pièce retirée », et
+  dans les deux annonces de `/acp/:id`.
+- **Critère** : Étant donné une pièce déposée à tort et une demande vérifiée hors du produit, quand l'exploitant
+  donne son identifiant et un motif, alors son contenu est effacé, son empreinte et ses dates restent, et l'ACP est
+  prévenue.
+- **Tests** :
+  - `@happy` : pièce effacée ; la liste des pièces la montre « retirée », avec le jour ; l'acte qu'elle prouve reste
+    et cite une pièce retirée ; une nouvelle pièce se dépose à côté.
+  - `@negative` : sans motif ; pièce inconnue ; pièce déjà effacée : à chaque fois, c'est refusé, rien ne change et
+    rien n'est annoncé.
+  - `@edge` : acte signé qui cite la pièce : la chaîne se vérifie et l'acte garde son empreinte ; arrêt entre la
+    base, la clé et le fichier : la pièce ne s'ouvre déjà plus, et la commande relancée finit, sans seconde trace ni
+    seconde annonce ; même fichier déposé deux fois, la commande donne l'identifiant de l'autre pièce et n'y touche
+    pas ; le total des pièces de l'ACP baisse de la taille du fichier.
+  - `@security` : la pièce répond 404 à chaque titre et pendant un dépannage ; son nom de fichier n'est plus nulle
+    part ; l'annonce dit quelle pièce et quand, jamais pourquoi ; qui ne pouvait pas lire la pièce lit « une pièce
+    privée » ; aucune route n'efface une pièce ; un motif témoin n'est que dans la trace. Défauts à remettre : ne
+    fermer que la route de lecture ; mettre le nom du fichier ou l'état de la pièce dans ce qui est signé ; dire
+    « fait » avant la dernière étape ; annoncer à chaque relance ; retirer les deux pièces égales sans le dire ;
+    dire la nature à tous ; annoncer avant de relire l'état ; ajouter une route.
+- **Note** : décidé par délégation du PO, à confirmer par un juriste. La lecture « pièce retirée », pour les
+  copropriétaires, est **à relire par le PO**. Les textes sont fixés dans [sécurité,
+  § 5](../securite.md#5-ce-que-chaque-test-doit-voir). La pièce d'un litige se rejoue en 4.11, le lien du notaire en
+  6.5, la passation en 6.3.
+
+### 1.22 : Corriger l'orthographe d'un nom
+- **En tant que** personne inscrite, **je veux** faire corriger mon nom mal écrit, **afin que** les documents
+  suivants portent le bon.
+- **Exigences** : FR-050, FR-045, FR-046, SEC-007, SEC-009, SEC-015, SEC-027
+- **Points d'API** : aucun, une commande sur le serveur
+- **Après** : 1.21, 2.4, 3.3
+- **Couches** : domain, application, adapter, commande · **Taille** : M
+- **Écran** : aucun écran propre, une commande. Son effet se voit dans les annonces de `/acp/:id` et sur `/moi`.
+- **Critère** : Étant donné Omar, dont l'identité est vérifiée hors du produit, quand l'exploitant donne la pièce,
+  le nom juste et un motif, alors sa fiche porte ce nom, et rien d'autre n'y change.
+- **Tests** :
+  - `@happy` : nom corrigé, trace écrite ; Omar et tous les copropriétaires de ses ACP sont prévenus ; le document
+    suivant porte le bon nom.
+  - `@negative` : sans motif ; sans pièce ; pièce inconnue ou effacée ; nom vide ou fait d'espaces ; personne
+    inconnue : à chaque fois, c'est refusé, le nom ne change pas et rien n'est annoncé.
+  - `@edge` : un acte déjà validé garde le nom d'alors, et la chaîne se vérifie ; Omar a un titre dans deux ACP,
+    chacune a son annonce ; il n'en a aucun, lui seul est prévenu ; il n'a pas de courriel, son avis est à poster.
+  - `@security` : titres, lots, soldes, courriel et accès sont inchangés ; l'annonce ne redonne pas l'ancien nom ;
+    la trace cite la pièce par son identifiant, sans nom de personne ni de fichier ; aucune route ne corrige un nom,
+    ni pour Sofia, ni pour la personne. Défauts à remettre : refaire la fiche au lieu d'y corriger le nom ;
+    recalculer un document déjà produit ; oublier la seconde ACP ; écrire l'ancien nom dans l'annonce ; recopier le
+    nom dans la trace ; rendre la pièce facultative ; ne pas regarder si elle est effacée.
+- **Note** : décidé par délégation du PO. Changer de personne n'est pas corriger un nom : c'est un constat ou un
+  autre titre. Le PV d'avant garde le nom d'alors : cela se rejoue en 4.9. Le nom corrigé pendant une confirmation
+  se prouve en 6.23.
+
+### 1.26 : Changer le courriel d'un syndic sans compte
+- **En tant que** copropriétaire, **je veux** savoir que le courriel de mon syndic a changé, **afin de**
+  suivre la vie de mon ACP.
+- **Exigences** : FR-002, FR-004, FR-046, FR-050, SEC-009, SEC-014, SEC-020, SEC-027
+- **Points d'API** : aucun nouveau, `POST /personnes`
+- **Après** : 1.12, 1.16, 1.24
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/administration` : la fiche d'un syndic, qui dit que tous seront prévenus. `/acp/:id` : l'annonce,
+  sans le courriel.
+- **Critère** : Étant donné Claire, syndic de deux ACP et sans compte ouvert, quand Sofia remplace son courriel,
+  alors tous les copropriétaires des deux ACP sont prévenus, sans voir ce courriel.
+- **Tests** :
+  - `@happy` : courriel remplacé, une annonce dans chaque ACP ; de même quand il est ajouté, puis retiré ; de même
+    pour le représentant d'une société syndic.
+  - `@negative` : sans motif ; compte de Claire ouvert : c'est refusé, rien ne change et rien n'est annoncé.
+  - `@edge` : première inscription de Claire avec un courriel, aucune annonce de courriel ; Rosa, syndic et
+    administratrice au compte pas ouvert, voit son courriel remplacé par la commande : même annonce à tous ;
+    courriel changé et titre clos en même temps, à deux connexions : l'un après l'autre.
+  - `@security` : l'annonce ne montre ni le courriel, ni le motif ; l'annonce de la seconde ACP échoue, alors rien
+    n'a changé. Défauts à remettre : oublier l'ajout, le remplacement ou le retrait ; montrer le courriel ; ne
+    prévenir que la personne ; ne traiter que la route et oublier la commande ; prendre le verrou de l'ACP avant
+    celui de la fiche.
+- **Note** : décidé par délégation du PO. Les quinze jours du syndic repartent de cette annonce : cela se prouve en
+  6.22.
+
+### 1.27 : Corriger la fiche d'une administratrice
+- **En tant que** personne qui tient le serveur, **je veux** corriger l'adresse d'une administratrice sans compte
+  ouvert, **afin que** ses avis lui arrivent.
+- **Exigences** : FR-050, FR-002, SEC-007, SEC-014, SEC-015, SEC-018, SEC-020
+- **Points d'API** : aucun nouveau, une commande sur le serveur, et `POST /personnes`
+- **Après** : 1.15, 1.20
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/administration` : fiche d'une administratrice, sans geste possible, et qui dit à qui s'adresser. La
+  commande n'a pas d'écran.
+- **Critère** : Étant donné Rosa, ajoutée et sans compte ouvert, quand l'exploitant corrige son adresse avec un
+  motif, alors sa fiche porte la nouvelle, une trace existe, et il poste l'avis aux deux adresses.
+- **Tests** :
+  - `@happy` : adresse de Rosa corrigée par la commande, rien d'autre ne change dans sa fiche ; l'avis est à poster
+    aux deux adresses.
+  - `@negative` : sans motif ; compte de Rosa ouvert ; Sofia change le courriel ou l'adresse de Rosa, compte ouvert
+    ou non : à chaque fois, c'est refusé (`regle_non_respectee`, exemple « fiche_d_une_administratrice » du contrat)
+    et rien ne change.
+  - `@edge` : Nadia, copropriétaire et administratrice : même refus pour Sofia ; Rosa n'est plus administratrice et
+    son accès est fermé, Sofia saisit de nouveau son courriel.
+  - `@security` : la trace et le journal ne contiennent pas l'adresse ; aucune route ne change le courriel ou
+    l'adresse d'une autre administratrice. Défauts à remettre : regarder l'état du compte avant la qualité ; ne
+    traiter que le courriel ; accepter un compte ouvert ; recopier l'adresse dans la trace.
+- **Note** : décidé par délégation du PO. Le refus de la commande est un message à l'écran, celui de la route un
+  422. Son courriel mal saisi se remplace par la création relancée (1.12, 1.15). Ses propres gestes sur son courriel
+  et son adresse se prouvent en 3.4.
+
+### 1.28 : Corriger l'inscription d'une ACP
+- **En tant qu'**administratrice, **je veux** remplacer une inscription mal saisie, **afin que** les documents
+  suivants soient justes.
+- **Exigences** : FR-001, FR-046, SEC-009, SEC-014, SEC-018, SEC-027
+- **Points d'API** : aucun nouveau, `POST /acps`
+- **Après** : 1.5, 2.4, 3.3
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/administration` : inscription à corriger, motif, les versions qui se lisent. `/acp/:id` : l'annonce.
+- **Critère** : Étant donné Les Tilleuls, inscrits avec un nom mal recopié, quand Sofia envoie une nouvelle
+  inscription, avec sa pièce, un motif et celle qu'elle remplace, alors le dossier ne change pas, les deux se
+  lisent, et tous sont prévenus.
+- **Tests** :
+  - `@happy` : nom corrigé, le document suivant porte le bon ; situation, numéro et dates corrigés de même.
+  - `@negative` : sans motif ; sans pièce ; numéro d'une autre ACP : c'est refusé (`champ_invalide`,
+    `regle_non_respectee`), l'inscription d'avant reste et rien n'est annoncé.
+  - `@edge` : inscription corrigée deux fois, la dernière compte et les trois se lisent ; deux corrections en même
+    temps, à deux connexions : une seule passe ; les documents déjà sortis restent.
+  - `@security` : Bruno, syndic, ne remplace pas une inscription (`titre_insuffisant`) ; Sofia sans second facteur
+    non plus (`second_facteur_requis`) ; l'annonce échoue, alors rien ne change. Défauts à remettre : créer une
+    seconde ACP ; vérifier le titre pour inscrire seulement ; écrire l'annonce après la transaction ; effacer
+    l'inscription d'avant.
+- **Note** : décidé par délégation du PO. Limite de la 0.1.0 : une ACP inscrite en trop reste, vide et sans syndic.

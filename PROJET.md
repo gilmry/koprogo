@@ -66,7 +66,7 @@ kit-origine: —
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Dix-sept lectures à relire par le PO |
-| [Epics et stories](docs/conception/stories/README.md) | 90 stories, reprises le 2026-12-25 après R6, relues. Reste R7 : 2.4, 2.8 et 6.16 |
+| [Epics et stories](docs/conception/stories/README.md) | 112 stories, reprises le 2026-12-25 sur le modèle, le PRD et le contrat du jour, à relire |
 | [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-25, 97 sur 100. R6 fermée, une réfutation ouverte, R7 |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne le 2026-12-24 (PR #1177) |
@@ -173,3 +173,5 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
   Il reste la validation limitée à R6, puis l'accord du PO.
 - 2026-12-25 : validation limitée sur `b5d5b400`, CONCERNS, 97 sur 100. R6 est fermée. R7 est ouverte : une erreur sur les
   premiers titulaires d'un lot ne se corrige pas.
+- 2026-12-25 : R7 et la suite corrigées dans le modèle, le PRD et le contrat, puis dans les stories, 90 devenues 112. Il
+  reste la maquette de tous les écrans, puis la validation complète et l'accord du PO.

@@ -9,6 +9,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Points d'API** : aucun
 - **Après** : rien
 - **Couches** : toutes · **Taille** : L
+- **Écran** : la page d'accueil, seule, sans donnée.
 - **Critère** : Étant donné un clone neuf, quand je lance la commande, alors l'écran d'accueil répond et
   les gates passent.
 - **Tests** :
@@ -29,6 +30,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Points d'API** : aucun
 - **Après** : 0.1
 - **Couches** : http, écran, CI · **Taille** : M
+- **Écran** : aucun à elle ; le client généré sert à tous. Un refus désigne le champ, à côté de lui.
 - **Critère** : Étant donné une route qui rend un champ absent du fichier, quand les gates tournent, alors
   ils sont rouges et nomment le champ.
 - **Tests** :
@@ -49,6 +51,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Points d'API** : aucun
 - **Après** : 0.1
 - **Couches** : domain, application, adapter · **Taille** : L
+- **Écran** : aucun à elle ; une page sans droit et une page inconnue se ressemblent.
 - **Critère** : Étant donné deux ACP, quand une requête écrite sans filtre tourne avec l'accès des
   Tilleuls, alors elle ne rend que les lignes des Tilleuls.
 - **Tests** :
@@ -75,6 +78,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Points d'API** : aucun
 - **Après** : 0.3
 - **Couches** : domain, adapter · **Taille** : M
+- **Écran** : aucun.
 - **Critère** : Étant donné un acte validé, quand on tente de le modifier en SQL, alors la base refuse.
 - **Tests** :
   - `@happy` : brouillon, validé, puis remplacé par un second acte ; l'acte et son annonce s'écrivent
@@ -93,6 +97,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Points d'API** : aucun
 - **Après** : 0.4
 - **Couches** : application, adapter · **Taille** : L
+- **Écran** : aucun.
 - **Critère** : Étant donné une signature indisponible, quand on valide un acte, alors ni l'acte ni la
   preuve ne sont écrits.
 - **Tests** :
@@ -113,6 +118,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Points d'API** : aucun
 - **Après** : 0.3
 - **Couches** : application, adapter · **Taille** : L
+- **Écran** : aucun à elle ; une fiche effacée se dit « effacée », partout où son nom se lirait.
 - **Critère** : Étant donné la clé d'une personne détruite, quand on lit sa fiche, y compris dans une
   sauvegarde, alors elle est illisible.
 - **Tests** :
@@ -144,6 +150,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Points d'API** : aucun
 - **Après** : 0.2, 0.5, 0.6
 - **Couches** : CI, livraison · **Taille** : L
+- **Écran** : aucun, une image et des commandes sur le serveur. Une page dit « service indisponible » tant qu'il
+  n'est pas prêt.
 - **Critère** : Étant donné l'image et une base vide, quand je joue les migrations puis lance le serveur,
   alors il se dit « prêt ».
 - **Tests** :
