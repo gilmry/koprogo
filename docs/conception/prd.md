@@ -494,7 +494,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@negative` : motif vide, durée de plus de quatre heures, second dépannage pendant le premier.
   - `@edge` : expiration pendant une lecture, la lecture suivante est refusée.
   - `@security` : toute écriture est refusée ; hors dépannage, elle ne voit ni compte,
-    ni vote, ni pièce.
+    ni vote, ni pièce, sauf celles que S1 lui ouvre. Aucune autre pièce ne s'ouvre.
 
 #### FR-008 : Vivre avec un mandat échu, ou sans syndic
 - **En tant que** copropriétaire, **je veux** que l'ACP continue sans syndic valable,
