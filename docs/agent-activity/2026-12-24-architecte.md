@@ -206,3 +206,29 @@
   est perdue ; aucune réponse ne montre l'ancienne adresse.
 - Journal, rejeu, suppression à cinq ans et fermeture sont écrits, pas éprouvés. Sluis n'a rien garanti encore. Aucun code
   produit, aucune mesure. Les stories et la maquette ne sont pas reprises.
+
+## Huitième passe : exercice clos, clôture et vente
+
+- **Autorisé par** : délégation du PO sur les choix techniques. Base : `122ce24c`, le 2026-12-25
+
+### Fait
+
+- Gate : une charge d'un exercice clos ne se partage plus ; celle d'un exercice ouvert se partage toujours (C8, C13, C20).
+  L'exemple du contrat était juste, le gate était faux.
+- Gate : droits d'écrire de chaque point d'API, qui poste une annonce, durée de garde des traces, exemples de refus exigés,
+  montants de la story 5.9, tables d'une vente apprise après une clôture. Un contrôle de plus, `conservation`.
+- Contrat : deux exemples de refus de plus, `avant_la_reprise` et `dans_l_ordre`. Toujours 80 points d'API.
+- Architecture, ADR 0069 et 0070 : un seul verrou par ACP, clôture qui attend une vente, acte appris après, constat sans
+  suite, reprise figée, première administratrice. Il remplace le verrou par vente.
+- Matrice, parcours 7 et `securite.md` : mêmes règles. Modèle (C8) et PRD (FR-043) : une phrase, telle que décidée.
+
+### Prouvé, et pas prouvé
+
+- Vingt tests neufs. Trente-huit défauts remis un à un dans une copie : trente-six refusés. L'ancien gate en laissait passer
+  vingt-six.
+- **Deux défauts passent encore** : dans la prose de C8, ce que contient le roulement permanent, et le jour où il se lit.
+  Les voir demanderait une recherche de mots, fragile. Seuls les montants qui en découlent sont recalculés.
+- Un test changé, `test_reserve_minimum_repere` : il supposait qu'aucun exemple ne montre un appel de 2028. Le contrat en
+  montre. Il prend maintenant l'année 2029. Aucune vérification retirée.
+- Verrou, transactions et ordre des gestes sont écrits, pas éprouvés. Aucun code produit, aucune mesure. Les stories et la
+  maquette ne sont pas reprises. Le juriste et le comptable n'ont rien confirmé.
