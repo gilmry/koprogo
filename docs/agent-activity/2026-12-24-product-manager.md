@@ -329,3 +329,28 @@
 - **Contrôles** : les cas chiffrés et l'égalité C19 refaits à part, sans écart. 191 égalités du contrat aussi.
   Le gate `conception` est rouge : il exige encore deux exemples de la règle retirée. L'Architecte les enlève.
 - **Pas fait** : l'architecture, les ADR, la sécurité, la matrice, les stories et le gate suivent.
+
+## Passe 18 : constat, confirmation, titre de syndic, correction de l'acte de base
+
+- **Autorisé par** : la mission du coordinateur, qui ouvre par exception des points du modèle. Décidé par
+  délégation du PO.
+- **Fait** :
+  - Modèle : les « Proposé, pas encore accepté » de B2 et C8 deviennent « Décidé par délégation du PO ».
+    Ajoutés : représentant d'une société syndic, syndic provisoire élu, titulaires oubliés, clôture pendant
+    le délai.
+  - PRD : qui constate ne confirme pas, et personnes du constat (FR-013, FR-043) ; quinze jours pour un
+    nouveau titre de syndic (FR-004, FR-008, FR-035, FR-043) ; titulaires et erreur de saisie de l'acte de
+    base (FR-012, FR-013) ; annonces (FR-046) ; orthographe d'un nom, sur pièce (FR-050).
+  - Corrigé : deux phrases sur la vente sans syndic (section 3, FR-043), une sur le lot qui ne vient d'aucun
+    autre (FR-012), une question au juriste (section 12).
+  - Contrat : 80 routes, aucune neuve. Six refus, une demande d'exemple et une annonce.
+- **Précisé par le PM, à relire** :
+  - le refus du délai est un 403, comme le mandat échu, et dit le jour possible ;
+  - ouvrir un dossier de vente n'est pas un constat ;
+  - un ancien lot cité par un seul lot, au numéro neuf, est ce même lot ;
+  - l'annonce de titulaires inscrits dit le lot et le jour, sans nom.
+- **Dates relues** : les constats de juin 2027 conviennent. À revoir avec le gate : l'exemple
+  `correction_avant_la_reprise`, daté du 29 décembre 2026. Les parcours n'ont pas de date.
+- **Contrôles** : `bash harness/ci.sh` avant les commits.
+- **Pas fait** : le gate, l'architecture, les ADR, la matrice, la sécurité, les parcours et les stories
+  suivent.
