@@ -701,8 +701,11 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   - La commande crée aussi le premier administrateur, avec un courriel à confirmer (A5). Tant que son
     compte n'est pas ouvert, elle se relance avec un autre courriel : même fiche, ancien lien annulé,
     motif et trace.
-  - Elle peut enfin fermer l'accès d'une personne et remettre sa fiche sans courriel, après la même
-    vérification, avec motif et trace. (Ces points : décidé par délégation du PO)
+  - **Fermer un accès**, après la même vérification, avec motif et trace, retire tout ce qui en
+    dépend : sessions, liens, mot de passe, second facteur, codes de secours, courriel, et l'accord à
+    être convoqué par courriel. La personne est prévenue sur papier, et ses ACP comme pour un second
+    facteur retiré. Les actes validés restent et se corrigent par leurs voies ordinaires. (Ces points :
+    décidé par délégation du PO)
 - **S6.** Il agit sans titre, puisqu'il n'en a pas. Cela ne vaut que pour ce qu'il
   inscrit, ou pendant un dépannage. Sans titre, toute autre personne est refusée. (PO)
 
