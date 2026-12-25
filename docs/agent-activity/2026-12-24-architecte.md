@@ -267,3 +267,17 @@
 - Parcours 7 et 9 : les quinze jours sont passés. Le constat du parcours 7 nomme l'acheteur.
 - Écrit, pas éprouvé : verrou, transactions, calcul du délai. `securite.md`, stories et maquette ne sont pas repris. Un juriste et un
   comptable restent à consulter.
+
+## Douzième passe : préparer et confirmer, écrire et valider, journal et horloge
+
+- **Autorisé par** : délégation du PO. Base : `4211e05a`, le 2026-12-25.
+- Par exception, dans le modèle (B2), le PRD (FR-011, FR-012) et le contrat : après le premier titre de syndic, tout acte de base est
+  validé par une autre personne que celle qui a écrit ou corrigé son brouillon. Toujours 80 points d'API.
+- Gate : cinq refus et trois annonces exigés de plus ; un contrôle neuf, `validation` ; dans les parcours, qui prépare un titre et qui écrit
+  un acte de base. Dix tests neufs, rouges avant les documents. Un test existant change : `test_exemples_exiges` lisait le corps
+  de la demande de chaque route, et la validation d'un acte n'en a pas. Il vérifie autant qu'avant.
+- Parcours : une seconde administratrice, Rosa. Parcours 1, le titre du syndic en dernier. Parcours 12, Rosa valide.
+- Architecture (§ 4, § 8, § 9, § 9 bis), matrice, ADR 0065 (neuvième amendement), 0068 (neuvième), 0069 (onzième), 0070 (huitième) et
+  0071 (sixième).
+- Écrit, pas éprouvé : verrous, transactions, rejeu du journal, horloge, alertes. `securite.md`, stories et maquette ne sont pas
+  repris. Un juriste et un comptable restent à consulter.
