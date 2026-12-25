@@ -2,7 +2,7 @@
 
 - **Statut** : validée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
   trois droits validés par le PO et les choix faits par délégation, puis le 2026-12-25. Chaque changement est tracé
-  [en fin de page](#mise-à-jour-du-2026-12-24). Onze lectures décidées par délégation du PO sont
+  [en fin de page](#mise-à-jour-du-2026-12-24). Douze lectures décidées par délégation du PO sont
   [à relire par le PO](#lectures-à-relire-par-le-po).
 - **Source** : [modèle de domaine](../domaine/modele-de-domaine.md) (règles T, M, G, S),
   [PRD](prd.md), et la table courte de l'[architecture](architecture.md#qui-peut-quoi), qu'elle
@@ -224,7 +224,10 @@ Inscrire la situation de départ : le syndic, même échu (M2).
 - **Annonces à poster** : le syndic et le conseil voient les noms des personnes sans courriel, ou dont le courriel est à
   confirmer, sans adresse (S4). Pour les autres, cette liste n'est pas montrée. Une annonce à une seule personne n'est
   montrée qu'à elle, et au syndic et au conseil, qui la postent. L'administratrice ne lit pas les annonces d'une ACP. Elle
-  reçoit seulement celle qui naît de son geste sur un courriel, dans la réponse à ce geste, si nul autre ne peut la voir.
+  reçoit seulement celle qui naît de son geste sur une fiche, dans la réponse à ce geste : pour un courriel, si nul autre ne
+  peut la voir ; pour une adresse, toujours.
+- **Qui poste** : l'administratrice, pour une adresse corrigée, à l'ancienne et à la nouvelle. L'exploitant, pour l'avis d'un
+  accès fermé, à l'adresse vérifiée. Le syndic et le conseil voient ces deux annonces, sans adresse. Ils postent les autres.
 - **Lire une vente** : le nom des acquéreurs, jamais leur adresse ni leur courriel, pas même pour le syndic qui les a
   envoyés (S1). Il en va de même des personnes citées dans les points d'une requête. Les constats remplacés
   (`constats_remplaces`) ne se lisent que par le syndic : tout autre lecteur du dossier ne voit que le dernier (C8).
@@ -249,19 +252,22 @@ Inscrire la situation de départ : le syndic, même échu (M2).
 | Lister les ACP | `GET /acps` | soi, ses ACP ; l'administratrice, celles du registre |
 | Inscrire une ACP | `POST /acps` | l'administratrice |
 | Chercher une personne | `GET /personnes` | l'administratrice |
-| Inscrire une personne ; ajouter, remplacer ou retirer son courriel tant que son compte n'est pas ouvert | `POST /personnes` | l'administratrice |
+| Inscrire une personne ; ajouter, remplacer ou retirer son courriel, ou corriger son adresse, tant que son compte n'est pas ouvert | `POST /personnes` | l'administratrice |
 | Ouvrir un dépannage | `POST /depannages` | l'administratrice |
 | Fermer un dépannage | `POST /depannages/{depannage}/fin` | l'administratrice |
 | Lire un dossier de vente par lien | `GET /liens/{jeton}` | le porteur du lien |
 
-**Courriel d'une fiche** : ajouter, remplacer et retirer demandent un motif et un code de moins de quinze minutes. Rien
-d'autre ne change dans la fiche. Une fois le compte ouvert, la personne seule change son courriel, par
-`PUT /moi/coordonnees` (A5).
+**Courriel ou adresse d'une fiche** : ces gestes demandent un motif et un code de moins de quinze minutes. Un geste change une
+seule chose. Une fois le compte ouvert, la personne seule change son courriel et son adresse, par `PUT /moi/coordonnees` (A5).
+
+**Code de moins de quinze minutes** : le titre ne suffit pas pour un geste sensible. La liste et ses neuf routes sont dans
+[sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir).
 
 **Hors de cette matrice** : créer la première administratrice et relancer cette création tant que son compte n'est pas
-ouvert, retirer un second facteur perdu, fermer un accès. Aucun rôle ne le peut dans KoproGo.
+ouvert, ajouter une autre administratrice, retirer un second facteur perdu, fermer un accès, rejouer le journal après une
+restauration. La fermeture de son accès met fin à la qualité d'administratrice. Aucun rôle ne le peut dans KoproGo.
 Seule la personne qui exploite le serveur le fait, par une commande (FR-050,
-[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#cinquième-amendement-du-2026-12-25)).
+[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#sixième-amendement-du-2026-12-25)).
 
 ## Quand la situation change
 
@@ -289,7 +295,7 @@ Décidé par @gilmry le 2026-12-24.
 
 ## Mise à jour du 2026-12-24
 
-Les quatre lignes sur le courriel d'une fiche et la commande du serveur sont du 2026-12-25.
+Les lignes sur le courriel ou l'adresse d'une fiche, le code récent et la commande du serveur sont du 2026-12-25.
 
 | Changement | Origine |
 |---|---|
@@ -330,12 +336,16 @@ Les quatre lignes sur le courriel d'une fiche et la commande du serveur sont du 
 | L'administratrice ajoute, remplace ou retire un courriel tant que le compte n'est pas ouvert | délégation du PO, A5 |
 | L'administratrice voit si un courriel est à confirmer, sans le lire | délégation du PO, A5, **à relire** |
 | L'administratrice lit l'annonce à poster née de son geste, si nul autre ne peut la voir | délégation du PO, S4, **à relire** |
+| L'administratrice corrige l'adresse d'une fiche tant que le compte n'est pas ouvert, et poste elle-même l'annonce | délégation du PO, A5, S4 |
+| Le syndic et le conseil voient qu'une adresse a changé, sans la lire | délégation du PO, S4, **à relire** |
+| Inscrire un titre ou une détention demande un code récent, comme les confirmer | délégation du PO, A5 |
 | La commande du serveur ferme un accès, et relance la création de la première administratrice | délégation du PO, S5 |
+| La commande du serveur ajoute une autre administratrice ; fermer son accès met fin à cette qualité | délégation du PO, S3, S5 |
 | Déclaration à la BCE, assurance et agréation sur une seule route, renommée | conséquence de M12, M19, M20 |
 
 ### Lectures à relire par le PO
 
-Il y en a onze. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
+Il y en a douze. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
 
 | Lecture | Pourquoi | Si le PO dit non |
 |---|---|---|
@@ -349,4 +359,5 @@ Il y en a onze. Elles sont décidées par délégation du PO. Le PO ne les a pas
 | Dates et procurations retenues à une vente, pour le vendeur et l'acheteur | elles fondent leur calcul ; sans elles, aucun des deux ne le refait. Aucun montant de l'autre | le décompte ne montre que le résultat ; chacun demande les dates au syndic ; C13, FR-043 et le contrat changent |
 | Procuration à vérifier, pour le syndic (l'assemblée) et l'administratrice (oui ou non) | une déclaration différente des procurations inscrites se voit avant la confirmation | l'administratrice confirme sans le savoir, et le syndic seul est averti ; ou personne, et la comparaison disparaît |
 | Courriel à confirmer, oui ou non, pour l'administratrice | elle sait s'il se remplace encore, et qui n'a pas utilisé son lien. Le courriel n'est pas montré | elle l'apprend par un refus ; le contrat change |
-| Annonce à poster née de son geste sur un courriel, pour l'administratrice, si nul autre ne peut la voir | sans elle, la personne ne serait pas prévenue. Elle en connaît déjà le contenu | l'exploitant prévient la personne hors du produit ; S4, FR-046 et le contrat changent |
+| Annonce à poster née de son geste, pour l'administratrice : pour un courriel, si nul autre ne peut la voir ; pour une adresse, toujours | sans elle, la personne ne serait pas prévenue. Elle en connaît déjà le contenu | l'exploitant prévient la personne hors du produit ; S4, FR-046 et le contrat changent |
+| Adresse corrigée, sans la lire, pour le syndic et le conseil | ils savent où en est la fiche de la personne. Aucune adresse n'est montrée | l'administratrice seule le sait ; S4, FR-046 et le contrat changent |
