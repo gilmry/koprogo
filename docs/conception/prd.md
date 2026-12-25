@@ -1423,19 +1423,20 @@ lots.
     délégation du PO)
   - **Après une restauration** : la commande liste à l'exploitant les fiches modifiées depuis la
     sauvegarde (identifiants, geste, moment) ; il les transmet à l'administratrice, qui refait les
-    gestes utiles. La même liste porte les gestes de la commande qui ne se rejouent pas (FR-050), comme un
-    second facteur retiré ou une administratrice ajoutée : l'exploitant les refait. Le service peut rouvrir
-    avant. (Décidé par délégation du PO)
+    gestes utiles, au besoin après la réouverture. La même liste porte les gestes de la commande qui ne se
+    rejouent pas (FR-050), comme un second facteur retiré ou une administratrice ajoutée : l'exploitant les
+    refait **avant** la réouverture. (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : lecture, correction ; nouveau courriel confirmé ; adresse corrigée par la personne, une
     fois son compte ouvert ; sauvegarde restaurée, journal rejoué, puis service rouvert.
   - `@negative` : effacement par un copropriétaire en titre ; journal absent, illisible ou
-    avec un rang manquant après une restauration, le rejeu échoue, le dit, et le service ne rouvre pas.
+    avec un rang manquant après une restauration, le rejeu échoue, le dit, et le service ne rouvre pas ;
+    un geste de la commande est dans la liste et n'est pas refait : le service ne rouvre pas.
   - `@edge` : nom présent dans un PV, réponse suspendue à l'avis du juriste ; sauvegarde d'avant un
     effacement et d'avant une fermeture, les deux sont rejoués ; journal rejoué deux fois, même résultat ;
     adresse d'Omar corrigée après la sauvegarde, sa fiche est dans la liste, le service rouvre, puis Sofia
     refait le geste ; second facteur de Bruno retiré et administratrice ajoutée après la sauvegarde :
-    les deux gestes sont dans la liste, et l'exploitant les refait ; rien depuis la sauvegarde, la liste
+    les deux gestes sont dans la liste, l'exploitant les refait, puis le service rouvre ; rien depuis la sauvegarde, la liste
     est vide et le dit.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
     remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une

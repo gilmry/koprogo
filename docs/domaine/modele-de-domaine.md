@@ -735,9 +735,9 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     pas. (Décidé par délégation du PO)
   - **Après une restauration** : la commande liste à l'exploitant les fiches modifiées depuis la
     sauvegarde (identifiants, geste, moment) ; il les transmet à l'administrateur, qui refait les gestes
-    utiles. La même liste porte les gestes de la commande qui ne se rejouent pas, comme un second facteur
-    retiré ou un administrateur ajouté : l'exploitant les refait. Le service peut rouvrir avant. (Décidé
-    par délégation du PO)
+    utiles. Ces gestes sur les fiches peuvent se refaire après la réouverture. La même liste porte les
+    gestes de la commande qui ne se rejouent pas, comme un second facteur retiré ou un administrateur
+    ajouté : l'exploitant les refait avant la réouverture. (Décidé par délégation du PO)
 - **S6.** Il agit sans titre, puisqu'il n'en a pas. Cela ne vaut que pour ce qu'il
   inscrit, ou pendant un dépannage. Sans titre, toute autre personne est refusée. (PO)
 

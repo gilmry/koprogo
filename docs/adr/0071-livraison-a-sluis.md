@@ -102,3 +102,11 @@ Décidé **par délégation du PO**. Il complète le point 2 du second amendemen
 
 La même liste porte aussi les gestes de la commande qui ne se rejouent pas, comme un second facteur retiré ou une
 administratrice ajoutée : identifiants, geste, moment. L'exploitant les refait lui-même.
+
+## Quatrième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète le troisième amendement et précise le point 2 du second.
+
+1. **Les gestes de la commande se refont avant la réouverture.** La marque ne se retire qu'une fois ces gestes refaits, ce que
+   l'exploitant confirme à la commande. S'il n'y en a aucun, elle se retire après le rejeu.
+2. **Les gestes sur les fiches** peuvent se refaire après la réouverture.

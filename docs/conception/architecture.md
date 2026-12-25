@@ -552,16 +552,20 @@ Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé h
 ```
  base restaurée, marquée ──► rejeu du journal ── échec ──► le service reste fermé, la commande dit pourquoi
         « pas prêt »               │ réussi
-                                   └──► marque retirée ──► liste des fiches à revoir ──► réouverture
+                                   └──► liste ──► gestes de la commande refaits ──► marque retirée ──► réouverture
 ```
 
 1. **Marque** : la restauration la pose avant de démarrer le serveur. Tant qu'elle y est, il ne se dit pas « prêt ».
 2. **Lecture** : le journal reprend au rang qui suit le dernier de la base. Absent, illisible ou troué : tout s'arrête.
 3. **Rejeu** : les effacements et les fermetures, dans l'ordre des rangs, en une transaction. Une ligne déjà dans la base est
    passée : rejouer deux fois donne le même état. Sessions, liens et jetons de la sauvegarde sont annulés.
-4. **Liste rendue à l'exploitant** : les fiches modifiées depuis la sauvegarde, avec le geste et le moment. Il la transmet à
-   l'administratrice, qui refait les gestes utiles. Le service peut rouvrir avant. Les gestes de la commande qui ne se
-   rejouent pas y sont aussi, comme un second facteur retiré ou une administratrice ajoutée : l'exploitant les refait.
+4. **Liste rendue à l'exploitant**, avec le geste, les identifiants et le moment :
+   - les gestes de la commande qui ne se rejouent pas, comme un second facteur retiré ou une administratrice ajoutée :
+     l'exploitant les refait **avant** la réouverture ;
+   - les fiches modifiées depuis la sauvegarde : il les transmet à l'administratrice, qui refait les gestes utiles, au
+     besoin après la réouverture.
+5. **Marque retirée** : aussitôt, si la liste ne porte aucun geste de la commande. Sinon, l'exploitant les refait, puis le
+   confirme à la commande, qui retire la marque.
 
 Une fermeture rejouée efface l'accès et le téléphone. L'adresse vérifiée n'est pas dans le journal : la fiche est donc dans
 la liste. **Limite de la 0.1.0** : une ligne pas encore sortie au moment de la panne est perdue avec la machine. Chaque jour,
