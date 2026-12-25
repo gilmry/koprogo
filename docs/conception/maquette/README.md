@@ -3,7 +3,8 @@
 Une maquette à essayer sur un téléphone. Données fictives, aucun logiciel derrière : un simulateur, dans le navigateur,
 répond aux vraies routes du contrat d'API.
 
-Le résultat est dans [`site-vitrine/`](../../../site-vitrine/vitrine/index.html). Ce dossier-ci contient de quoi le refaire.
+La version 1 est dans [`site-vitrine/`](../../../site-vitrine/vitrine/index.html). La version 2 est dans
+[`site/vitrine/`](../../../site/vitrine/index.html), à côté de l'accueil du site. Ce dossier-ci contient de quoi les refaire.
 
 ## La voir
 
@@ -30,7 +31,7 @@ Playwright n'est pas encore dans un conteneur : ces étapes ne sont donc pas dan
 La vidéo du pivot et son affiche sont dans `pivot/`, à côté de `vitrine/`, et viennent de la publication. L'étape 6 les cite comme
 non essayées. Pour les essayer aussi : `SITE=<dossier du site assemblé> node pages.js`, qui ne tolère alors aucun manque.
 
-Pour une version 2 : ajouter une entrée à `versions.json`, écrire `evolution-v2.json`, et passer le nom du dossier aux scripts.
+La version 2 a ses propres outils, dans `v2/`. Seul `evolution.py` sert aux deux.
 
 ## Ce qui est écrit à la main
 
@@ -60,6 +61,8 @@ Les écrans suivent la conception du 25 décembre 2026.
 | `python3 -B -m unittest test_couverture` | retire une chose à la fois et vérifie que le contrôle rougit |
 | `node captures.js <site> <dossier> 360 <scène>…` | prend l'écran entier, sans la consigne de la maquette ; `<scène>+@<geste>` ouvre un formulaire, `<scène>+<geste>` l'envoie, `<scène>+!<bouton>` clique un bouton, `<scène>+=<geste>\|<champ>\|<valeur>` corrige un champ |
 | `bash filmer.sh <site> <dossier> [parcours…]` | joue un parcours, et s'arrête au premier défaut ; écrit le film, son image et son commentaire (environ une minute et demie par film) |
+| `python3 -B vitrine.py <site> <dossier vitrine> 916/916` | écrit les pages de la version 2, l'évolution du contrat (`../evolution-v2.json`), et la fiche de l'accueil |
+| `node pages.js <site assemblé> [captures]` | va de lien en lien à 360 et 1280 px, lit les douze films, essaie les douze boutons ; `--defaut lien`, `large` ou `film` doit le faire rougir |
 
 Les mots des films sont dans `films.js`. Une phrase au plus par geste, un refus quand le parcours en a un, une variante au plus.
 

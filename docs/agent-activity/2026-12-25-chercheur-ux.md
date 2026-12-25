@@ -202,7 +202,7 @@
 
 ## Fait
 
-- Douze films, 22 min 28 en tout, de 1 min 03 à 2 min 53. 720 px de large, sans le son. 20 Mo avec les images.
+- Douze films, 23 min 09 en tout, de 1 min 06 à 2 min 56. 720 px de large, sans le son. 20 Mo avec les images.
 - Onze montrent un refus. Le parcours 9 n'en a pas : la liste n'en prévoit aucun.
 
 ## Prouvé
@@ -213,3 +213,23 @@
 ## Pas fait
 
 - Aucune personne extérieure n'a regardé les films. Il n'y a ni voix, ni sous-titres séparés : le commentaire se lit aussi sur la page.
+
+# 2026-12-25 : vitrine, version 2
+
+- **Demande** : la maquette, les films, le contrat, et ce qui a changé depuis la version 1. La version 1 ne bouge pas.
+
+## Fait
+
+- `site/vitrine/v2-apres-conception/` : films, maquette à essayer, différence (neuf règles, douze parcours côte à côte), évolution du
+  contrat. 740 changements, chacun rangé sous une raison ; 80 points d'API avant et après.
+- L'accueil de la vitrine porte la fiche « Version 2 ». Seuls cette fiche et le bouton du haut changent.
+- Chaque page dit que rien n'est programmé, que les données sont fictives, et que ni juriste ni comptable n'ont relu.
+
+## Prouvé
+
+- `pages.js`, sur le site assemblé, à 360 et 1280 px : liens, douze films lus, douze boutons « Essayer », débordement. 0 défaut.
+- Il rougit sur un lien cassé, une page trop large et un film illisible. Il a trouvé des durées trop courtes de 3,5 s : corrigé.
+
+## Pas fait
+
+- Rien n'est poussé ni publié. Ni vrai téléphone, ni lecteur d'écran, ni personne extérieure.

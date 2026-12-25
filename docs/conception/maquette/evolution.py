@@ -130,7 +130,9 @@ def expliquer(liste, themes):
     """Donne à chaque changement le premier thème qui le reconnaît. Aucun : « raison à préciser »."""
     for x in liste:
         nu = " | ".join([x["ou"], *filter(None, [x.get("champ", "")])])
-        t = next((t for t in themes if any(re.search(m, nu) or (len(m) > 6 and "|" not in m and "^" not in m and re.search(m, cle(x))) for m in t["motifs"])), None)
+        # Un thème de réglages prend un changement qui ne touche qu'à eux : une limite ajoutée, sans autre effet.
+        limite = lambda t: x["genre"] == "reglage_change" and set(x["apres"]) <= set(t.get("reglages", []))
+        t = next((t for t in themes if limite(t) or any(re.search(m, nu) or (len(m) > 6 and "|" not in m and "^" not in m and re.search(m, cle(x))) for m in t["motifs"])), None)
         x["theme"], x["raison"] = (t["titre"], t["source"]) if t else (None, RIEN)
     vides = [t["titre"] for t in themes if not any(x["theme"] == t["titre"] for x in liste)]
     if vides:
@@ -172,13 +174,14 @@ def page(e):
     fin = f"""<article class="reste"><h3>Raison à préciser</h3><p>{pluriel(len(reste), 'changement n’a', 'changements n’ont')} pas de raison écrite dans le dépôt. Nous ne l’inventons pas.</p>
 <details><summary>Voir la liste</summary>{detail(reste)}</details></article>""" if reste else ""
     a, b, t = e["avant"], e["apres"], e["totaux"]
+    v = e.get("page", {"version": 1, "dit": "Le contrat décrit tout ce que KoproGo saura faire. Entre sa signature et la version 1, il a été relu, contesté, puis corrigé."})
     chiffres = [(f"{t['operations_avant']} → {t['operations_apres']}", "points d'API"), (n("operation_renommee"), "renommés"), (n("champ_ajoute"), "champs ajoutés"), (n("champ_retire"), "champs retirés"),
                 (n("forme_ajoutee"), "formes de données ajoutées"), (n("devenu_facultatif"), "champs devenus facultatifs"), (n("devenu_obligatoire"), "devenus obligatoires"), (n("valeurs_changees"), "listes de valeurs changées")]
     return f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ce qui a changé dans le contrat, KoproGo</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../vitrine.css"></head>
-<body><header class="tete simple"><p><a href="index.html">La vitrine, version 1</a></p><h1>Ce qui a changé</h1>
-<p>Le contrat décrit tout ce que KoproGo saura faire. Entre sa signature et la version 1, il a été relu, contesté, puis corrigé.</p></header>
+<body><header class="tete simple"><p><a href="index.html">La vitrine, version {v['version']}</a></p><h1>Ce qui a changé</h1>
+<p>{escape(v['dit'])}</p></header>
 <main><section><p class="trajet">De : {escape(a['nom'])}, commit <code>{a['commit']}</code>.<br>À : {escape(b['nom'])}, commit <code>{b['commit']}</code>.</p>
 <dl class="chiffres">{''.join(f'<div><dt>{m}</dt><dd>{v}</dd></div>' for v, m in chiffres)}</dl>
 <p>{pluriel(t['changements'], 'changement', 'changements')} en tout, dont {t['sans_raison']} sans raison connue. Les données, pour un outil : <a href="evolution.json">evolution.json</a>.</p></section>
@@ -191,7 +194,9 @@ def main():
     liste, totaux = comparer(avant, apres, notes["renommes"])
     expliquer(liste, notes["themes"])
     totaux |= {"changements": len(liste), "sans_raison": sum(1 for x in liste if x["raison"] == RIEN), "par_genre": dict(Counter(x["genre"] for x in liste))}
-    e = {"avant": notes["avant"], "apres": notes["apres"], "totaux": totaux, "themes": [{k: v for k, v in t.items() if k != "motifs"} for t in notes["themes"]], "changements": liste}
+    e = {"avant": notes["avant"], "apres": notes["apres"], "totaux": totaux, "themes": [{k: v for k, v in t.items() if k not in ("motifs", "reglages")} for t in notes["themes"]], "changements": liste}
+    if "page" in notes:
+        e["page"] = notes["page"]
     sortie = Path(sys.argv[4])
     (sortie / "evolution.json").write_text(json.dumps(e, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (sortie / "evolution.html").write_text(page(e), encoding="utf-8")

@@ -97,6 +97,7 @@ iframe{border:0;width:${L}px;height:${H - BAS}px;display:block;background:#edf1e
   await p.evaluate(() => { const c = document.querySelector("#carte"); c.hidden = false; c.querySelector("h1").textContent = "À vous d'essayer"; c.querySelector("p").textContent = "Les mêmes écrans se touchent dans la maquette, avec les mêmes personnes."; c.querySelector(".a").textContent = "Ni juriste ni comptable n'ont encore relu ces règles."; });
   await image(3.5);
   if (!fs.existsSync(path.join(ici, "affiche.png"))) defauts.push("pas d'image d'attente");
+  t += images.at(-1)[1]; // la dernière image est citée deux fois : l'encodeur la tient deux fois
   fs.writeFileSync(path.join(ici, "liste.txt"), images.map(([x, d]) => `file '${x}'\nduration ${d.toFixed(3)}`).join("\n") + `\nfile '${images.at(-1)[0]}'\n`);
   if (!defauts.length) fs.writeFileSync(path.join(ici, "film.json"), JSON.stringify({ n: Number(n), titre: film.titre, avec: film.avec, dit: film.dit, premiere: film.scenes[0][0], scenes: film.scenes.map((x) => x[0]), duree: Math.round(t), texte }, null, 1) + "\n");
   console.log(`${n} ${film.titre} : ${Math.round(t)} s, ${images.length} images, ${defauts.length} défauts`);

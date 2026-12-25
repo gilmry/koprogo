@@ -70,6 +70,12 @@ class Evolution(unittest.TestCase):
         self.assertEqual(sorted(x["ou"] for x in liste if x["raison"] == "D4"), ["Lot", "Vente"])
         self.assertTrue(all(x["raison"] == RIEN and x["theme"] is None for x in liste if x["raison"] != "D4"))
 
+    def test_un_theme_de_reglages_ne_prend_que_les_limites(self):
+        liste = expliquer(comparer(AVANT, apres(), NOMS)[0], [{"titre": "Tailles", "source": "D1", "motifs": [], "reglages": ["maxLength"]}])
+        self.assertEqual([(x["genre"], x["champ"]) for x in liste if x["raison"] == "D1"], [("reglage_change", "note")])
+        with self.assertRaises(SystemExit):
+            expliquer(comparer(AVANT, apres(), NOMS)[0], [{"titre": "Tailles", "source": "D1", "motifs": [], "reglages": ["pattern"]}])
+
     def test_un_theme_sans_effet_est_refuse(self):
         with self.assertRaises(SystemExit):
             expliquer(comparer(AVANT, apres(), NOMS)[0], [{"titre": "Rien", "source": "?", "motifs": ["zzz"]}])
