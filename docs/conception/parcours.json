@@ -292,6 +292,7 @@
    {"qui": "sofia", "appel": "GET /personnes", "recoit": {"elements.identifiant": "omar"}},
    {"qui": "sofia", "appel": "POST /personnes", "envoie": {"personne": "omar"}, "recoit": {"identifiant": "omar"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "GET /acps/{acp}/annonces", "recoit": {"elements.a_poster": "omar"}},
+   {"qui": "sofia", "appel": "POST /personnes", "envoie": {"personne": "omar"}, "recoit": {"identifiant": "omar"}},
    {"qui": "sofia", "appel": "GET /acps/{acp}/actes-de-base", "recoit": {"elements.identifiant": "base"}},
    {"qui": "sofia", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "acte_modificatif"}, "selon": "S1, S4"},
    {"qui": "sofia", "appel": "POST /acps/{acp}/actes-de-base", "envoie": {"piece": "acte_modificatif", "remplace": "base"}, "recoit": {"identifiant": "base_2"}},

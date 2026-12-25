@@ -340,16 +340,30 @@
             }
           },
           "403": {
-            "description": "Cette session n'a pas passé le second facteur.",
+            "description": "Un second facteur est actif : cette session ne l'a pas passé, ou son code a plus de quinze minutes.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "second_facteur_requis",
-                  "message": "Cette session n'a pas passé le second facteur.",
-                  "action": "Reconnectez-vous avec un code, ou un code de secours."
+                "examples": {
+                  "second_facteur_requis": {
+                    "summary": "Remplacer un second facteur actif, sans l'avoir passé",
+                    "value": {
+                      "code": "second_facteur_requis",
+                      "message": "Cette session n'a pas passé le second facteur.",
+                      "action": "Reconnectez-vous avec un code, ou un code de secours."
+                    }
+                  },
+                  "code_recent": {
+                    "summary": "Remplacer un second facteur actif, avec un code de plus de quinze minutes",
+                    "value": {
+                      "code": "code_recent_requis",
+                      "message": "Remplacer votre second facteur demande de confirmer que c'est bien vous. L'ancien reste actif.",
+                      "action": "Reconnectez-vous avec un code, ou un code de secours, puis recommencez.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }
@@ -423,7 +437,7 @@
             }
           }
         },
-        "description": "Sans code : un secret est créé et montré une seule fois. Rien n'est encore actif ; un nouvel appel le remplace. Avec le code de l'application : le second facteur devient actif et les codes de secours sont montrés une seule fois. Si un second facteur est déjà actif, il reste valable jusqu'à cette activation, et seule une session qui l'a passé peut le remplacer."
+        "description": "Sans code : un secret est créé et montré une seule fois. Rien n'est encore actif ; un nouvel appel le remplace. Avec le code de l'application : le second facteur devient actif et les codes de secours sont montrés une seule fois. Si un second facteur est déjà actif, il reste valable jusqu'à cette activation, et seule une session qui l'a passé peut le remplacer. Remplacer un second facteur actif est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis ». Le préparer pour la première fois ne le demande pas."
       }
     },
     "/api/v1/moi": {
@@ -671,11 +685,16 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "code_recent_requis",
-                  "message": "Changer de courriel demande de confirmer que c'est bien vous.",
-                  "action": "Reconnectez-vous avec votre code, ou votre mot de passe si vous n'avez pas de second facteur, puis recommencez.",
-                  "regle": "A5"
+                "examples": {
+                  "code_recent": {
+                    "summary": "Un nouveau courriel, avec une session de plus de quinze minutes",
+                    "value": {
+                      "code": "code_recent_requis",
+                      "message": "Changer de courriel demande de confirmer que c'est bien vous.",
+                      "action": "Reconnectez-vous avec votre code, ou votre mot de passe si vous n'avez pas de second facteur, puis recommencez.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }
@@ -1172,14 +1191,14 @@
         "tags": [
           "Titres et accès"
         ],
-        "summary": "Inscrire une personne, ou saisir son courriel tant que son compte n'est pas ouvert",
-        "description": "Quatre gestes, à l'administratrice seule. Sans « personne » : inscrire. Avec « personne » : ajouter ou remplacer le courriel de cette fiche, ou le retirer avec « retirer_courriel ». Ces trois gestes demandent un motif et une session de moins de quinze minutes, ouverte avec un code. Ils ne changent rien d'autre dans la fiche : tout autre champ est refusé. Tout courriel saisi ici est « à confirmer » jusqu'à l'usage de son lien d'activation. D'ici là, seuls ce lien et son renvoi y partent, le reste part sur papier. Remplacer ou retirer annule aussitôt l'ancien lien et efface l'ancien courriel. Jamais confirmé, un courriel s'efface quatre-vingt-dix jours après sa saisie. Un nouveau lien ne prolonge pas ce délai. Une fois le compte ouvert, seule la personne change son courriel. Un courriel ne sert qu'à une fiche, confirmé ou non. Le titre et le code récent sont vérifiés avant tout le reste : toute autre personne reçoit le même refus, que le courriel soit connu ou non. Refusé, le geste ne change ni la fiche, ni le lien en cours (A5, S4).",
+        "summary": "Inscrire une personne, ou corriger son courriel ou son adresse tant que son compte n'est pas ouvert",
+        "description": "Cinq gestes, à l'administratrice seule. Sans « personne » : inscrire. Avec « personne » : ajouter ou remplacer le courriel de cette fiche, le retirer avec « retirer_courriel », ou corriger l'adresse postale avec « adresse ». Ces quatre gestes demandent un motif et une session de moins de quinze minutes, ouverte avec un code. L'inscription simple n'en demande pas. Un geste change une seule chose : le courriel et l'adresse ensemble, ou tout autre champ, sont refusés. Tout courriel saisi ici est « à confirmer » jusqu'à l'usage de son lien d'activation. D'ici là, seuls ce lien et son renvoi y partent, le reste part sur papier. Remplacer ou retirer annule aussitôt l'ancien lien et efface l'ancien courriel. Corriger l'adresse ne touche ni au courriel, ni à son lien. Jamais confirmé, un courriel s'efface quatre-vingt-dix jours après sa saisie. Un nouveau lien ne prolonge pas ce délai. Une fois le compte ouvert, seule la personne change son courriel et son adresse. L'annonce d'une adresse corrigée est toujours rendue ici : l'administratrice la poste elle-même, à l'ancienne et à la nouvelle adresse. Un courriel ne sert qu'à une fiche, confirmé ou non. Le titre et le code récent sont vérifiés avant tout le reste : toute autre personne reçoit le même refus, que le courriel soit connu ou non. Refusé, le geste ne change ni la fiche, ni le lien en cours (A5, S4).",
         "x-exigences": [
           "FR-002"
         ],
         "responses": {
           "200": {
-            "description": "Courriel ajouté, remplacé ou retiré. Le reste de la fiche est inchangé.",
+            "description": "Courriel ajouté, remplacé ou retiré, ou adresse corrigée. Le reste de la fiche est inchangé.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1209,6 +1228,21 @@
                       "annonce_a_poster": {
                         "le": "2027-04-14T09:00:00+02:00",
                         "texte": "Le courriel inscrit sur votre fiche KoproGo a été retiré le 14 avril 2027 à 9 h, par l'administratrice. Vous recevez tout sur papier. Si cela vous surprend, demandez-lui, autrement que par KoproGo."
+                      }
+                    }
+                  },
+                  "adresse_corrigee": {
+                    "summary": "L'administratrice poste l'annonce elle-même, aux deux adresses",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000033",
+                      "nature": "humain",
+                      "nom": "Omar Exemple",
+                      "activee": false,
+                      "courriel_a_confirmer": false,
+                      "version": 5,
+                      "annonce_a_poster": {
+                        "le": "2027-04-21T09:00:00+02:00",
+                        "texte": "L'adresse inscrite sur votre fiche KoproGo a été corrigée le 21 avril 2027 à 9 h, par l'administratrice. Cette lettre part à l'ancienne et à la nouvelle adresse. Si cela vous surprend, demandez-lui, autrement que par KoproGo."
                       }
                     }
                   }
@@ -1267,10 +1301,10 @@
                     }
                   },
                   "code_recent": {
-                    "summary": "Ajouter, remplacer ou retirer, avec un code de plus de quinze minutes",
+                    "summary": "Un geste sur une fiche, avec un code de plus de quinze minutes",
                     "value": {
                       "code": "code_recent_requis",
-                      "message": "Changer le courriel d'une fiche demande de confirmer que c'est bien vous.",
+                      "message": "Changer le courriel ou l'adresse d'une fiche demande de confirmer que c'est bien vous.",
                       "action": "Reconnectez-vous avec votre code, puis recommencez.",
                       "regle": "A5"
                     }
@@ -1300,7 +1334,7 @@
             }
           },
           "422": {
-            "description": "Un champ est absent ou incorrect, ou la règle du courriel n'est pas respectée.",
+            "description": "Un champ est absent ou incorrect, ou la règle de la fiche n'est pas respectée.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1317,22 +1351,32 @@
                     }
                   },
                   "motif_absent": {
-                    "summary": "Ajouter, remplacer ou retirer sans motif",
+                    "summary": "Changer le courriel ou l'adresse sans motif",
                     "value": {
                       "code": "champ_invalide",
-                      "message": "Dites pourquoi vous changez ce courriel.",
+                      "message": "Dites pourquoi vous changez cette fiche.",
                       "action": "Ajoutez un motif, sans nommer personne.",
                       "champ": "motif",
                       "regle": "S4"
                     }
                   },
                   "autre_champ": {
-                    "summary": "Un autre nom envoyé avec un courriel : la fiche ne change pas",
+                    "summary": "Un autre nom envoyé avec un courriel ou une adresse : la fiche ne change pas",
                     "value": {
                       "code": "champ_invalide",
-                      "message": "Ce geste ne change que le courriel. Rien n'est modifié.",
+                      "message": "Ce geste ne change que le courriel ou l'adresse. Rien n'est modifié.",
                       "action": "Retirez le champ indiqué.",
                       "champ": "nom",
+                      "regle": "A5"
+                    }
+                  },
+                  "deux_choses": {
+                    "summary": "Un courriel et une adresse dans le même envoi",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Un geste change une seule chose. Rien n'est modifié.",
+                      "action": "Envoyez le courriel et l'adresse l'un après l'autre.",
+                      "champ": "adresse",
                       "regle": "A5"
                     }
                   },
@@ -1340,7 +1384,7 @@
                     "summary": "Le compte est ouvert",
                     "value": {
                       "code": "regle_non_respectee",
-                      "message": "Le compte de cette personne est ouvert : elle seule change son courriel. Rien n'est modifié.",
+                      "message": "Le compte de cette personne est ouvert : elle seule change son courriel et son adresse. Rien n'est modifié.",
                       "action": "Demandez-lui de le changer elle-même.",
                       "regle": "A5"
                     }
@@ -1376,6 +1420,9 @@
                   },
                   {
                     "$ref": "#/components/schemas/RetraitDeCourriel"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AdresseDeFiche"
                   }
                 ]
               },
@@ -1414,6 +1461,15 @@
                     "version": 3,
                     "retirer_courriel": true,
                     "motif": "La personne préfère le papier."
+                  }
+                },
+                "corriger_l_adresse": {
+                  "summary": "Corriger l'adresse postale, à la demande de la personne",
+                  "value": {
+                    "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                    "version": 4,
+                    "adresse": "Rue des Tilleuls 1, 1000 Bruxelles",
+                    "motif": "Demande signée, reçue le 20 avril."
                   }
                 },
                 "acheteur_sans_courriel": {
@@ -1533,7 +1589,7 @@
           "Titres et accès"
         ],
         "summary": "Inscrire un titre sur pièce, ou confirmer un titre préparé",
-        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot. L'administratrice n'inscrit aucun titre à son propre nom, même pour un lot qu'elle détient (S3).",
+        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot. L'administratrice n'inscrit aucun titre à son propre nom, même pour un lot qu'elle détient (S3). Inscrire un titre, comme le confirmer, délégation comprise, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
         "x-exigences": [
           "FR-004",
           "FR-006",
@@ -1570,17 +1626,31 @@
             }
           },
           "403": {
-            "description": "Le titre utilisé ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action, ou le code a plus de quinze minutes.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Seule l'administratrice inscrit un titre.",
-                  "action": "Préparez la délégation ou le PV, elle le confirmera.",
-                  "regle": "T10"
+                "examples": {
+                  "titre_insuffisant": {
+                    "summary": "Le titre ne permet pas cette action",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Seule l'administratrice inscrit un titre.",
+                      "action": "Préparez la délégation ou le PV, elle le confirmera.",
+                      "regle": "T10"
+                    }
+                  },
+                  "code_recent": {
+                    "summary": "Un code de plus de quinze minutes",
+                    "value": {
+                      "code": "code_recent_requis",
+                      "message": "Inscrire ou confirmer un titre demande de confirmer que c'est bien vous. Rien n'est inscrit.",
+                      "action": "Reconnectez-vous avec votre code, puis recommencez.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }
@@ -2300,7 +2370,7 @@
           "Titres et accès"
         ],
         "summary": "Ouvrir un dépannage motivé",
-        "description": "Une ACP n'a qu'un dépannage ouvert à la fois (S2).",
+        "description": "Une ACP n'a qu'un dépannage ouvert à la fois (S2). Ouvrir un dépannage est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
         "x-exigences": [
           "FR-007"
         ],
@@ -2341,17 +2411,31 @@
             }
           },
           "403": {
-            "description": "Le titre utilisé ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action, ou le code a plus de quinze minutes.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Seule l'administratrice ouvre un dépannage.",
-                  "action": "Demandez-lui, en disant le motif.",
-                  "regle": "S2"
+                "examples": {
+                  "titre_insuffisant": {
+                    "summary": "Le titre ne permet pas cette action",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Seule l'administratrice ouvre un dépannage.",
+                      "action": "Demandez-lui, en disant le motif.",
+                      "regle": "S2"
+                    }
+                  },
+                  "code_recent": {
+                    "summary": "Un code de plus de quinze minutes",
+                    "value": {
+                      "code": "code_recent_requis",
+                      "message": "Ouvrir un dépannage demande de confirmer que c'est bien vous. Rien n'est ouvert.",
+                      "action": "Reconnectez-vous avec votre code, puis recommencez.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }
@@ -3588,7 +3672,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente",
-        "description": "Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte. L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite (A5).",
+        "description": "Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte. L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite (A5). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -3624,17 +3708,31 @@
             }
           },
           "403": {
-            "description": "Le titre utilisé ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action, ou le code a plus de quinze minutes.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Seule l'administratrice peut faire cette inscription.",
-                  "action": "Demandez-lui de l'inscrire.",
-                  "regle": "S6"
+                "examples": {
+                  "titre_insuffisant": {
+                    "summary": "Le titre ne permet pas cette action",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Seule l'administratrice peut faire cette inscription.",
+                      "action": "Demandez-lui de l'inscrire.",
+                      "regle": "S6"
+                    }
+                  },
+                  "code_recent": {
+                    "summary": "Un code de plus de quinze minutes",
+                    "value": {
+                      "code": "code_recent_requis",
+                      "message": "Inscrire des titulaires ou confirmer une vente demande de confirmer que c'est bien vous. Rien n'est inscrit.",
+                      "action": "Reconnectez-vous avec votre code, puis recommencez.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }
@@ -3931,7 +4029,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire le ROI et les clés de répartition",
-        "description": "On y inscrit aussi les deux comptes bancaires de l'ACP. Si « seuil_piece » cite une décision antérieure, ou si un compte est inscrit ou changé, tous les copropriétaires sont prévenus dans la même transaction (A8, C1). Un nouveau compte sert sept jours après son inscription, le premier tout de suite (C1).",
+        "description": "On y inscrit aussi les deux comptes bancaires de l'ACP. Si « seuil_piece » cite une décision antérieure, ou si un compte est inscrit ou changé, tous les copropriétaires sont prévenus dans la même transaction (A8, C1). Un nouveau compte sert sept jours après son inscription, le premier tout de suite (C1). Avec « comptes », c'est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis ». Sans « comptes », le ROI et les clés ne le demandent pas (A5).",
         "x-exigences": [
           "FR-014",
           "FR-046"
@@ -3967,18 +4065,32 @@
             }
           },
           "403": {
-            "description": "Le titre utilisé ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action, ou le code a plus de quinze minutes.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Seul le syndic tient à jour les règles propres à l'ACP.",
-                  "action": "Demandez au syndic de le faire.",
-                  "regle": "B8",
-                  "article": "3.93 § 3"
+                "examples": {
+                  "titre_insuffisant": {
+                    "summary": "Le titre ne permet pas cette action",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Seul le syndic tient à jour les règles propres à l'ACP.",
+                      "action": "Demandez au syndic de le faire.",
+                      "regle": "B8",
+                      "article": "3.93 § 3"
+                    }
+                  },
+                  "code_recent": {
+                    "summary": "Un compte inscrit ou changé, avec un code de plus de quinze minutes",
+                    "value": {
+                      "code": "code_recent_requis",
+                      "message": "Changer un compte de l'ACP demande de confirmer que c'est bien vous. Rien n'est modifié.",
+                      "action": "Reconnectez-vous avec votre code, puis recommencez.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }
@@ -9824,17 +9936,31 @@
             }
           },
           "403": {
-            "description": "Le titre utilisé ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action, ou le code a plus de quinze minutes.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Votre titre ne permet pas d'encoder un paiement reçu.",
-                  "action": "Demandez au syndic de le faire.",
-                  "regle": "M9"
+                "examples": {
+                  "titre_insuffisant": {
+                    "summary": "Le titre ne permet pas cette action",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Votre titre ne permet pas d'encoder un paiement reçu.",
+                      "action": "Demandez au syndic de le faire.",
+                      "regle": "M9"
+                    }
+                  },
+                  "code_recent": {
+                    "summary": "Un avoir remboursé, avec un code de plus de quinze minutes",
+                    "value": {
+                      "code": "code_recent_requis",
+                      "message": "Rembourser un avoir demande de confirmer que c'est bien vous. Rien n'est inscrit.",
+                      "action": "Reconnectez-vous avec votre code, puis recommencez.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }
@@ -12870,12 +12996,17 @@
                 "example": {
                   "elements": [
                     {
+                      "le": "2027-04-21T09:00:00+02:00",
+                      "nature": "adresse_modifiee",
+                      "texte": "L'adresse d'Omar Exemple a été corrigée sur sa fiche KoproGo le 21 avril 2027 à 9 h, par l'administratrice, qui le lui écrit elle-même.",
+                      "courriel": "papier"
+                    },
+                    {
                       "le": "2027-04-19T14:00:00+02:00",
                       "nature": "acces_ferme",
                       "texte": "L'accès de Bruno Exemple à KoproGo a été fermé le 19 avril 2027 à 14 h, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP avant d'avoir activé un nouvel accès. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
                       "courriel": "envoye",
                       "a_poster": [
-                        "0193f0a1-7c00-7000-8000-000000000031",
                         "0193f0a1-7c00-7000-8000-000000000033"
                       ]
                     },
@@ -13925,6 +14056,7 @@
           "Dossier"
         ],
         "summary": "Remettre le dossier au notaire, par un lien signé",
+        "description": "Remettre un lien de vente est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Retirer un lien ne le demande pas. Fermer l'accès de la personne qui a créé le lien le retire (S5).",
         "x-exigences": [
           "FR-043"
         ],
@@ -13960,18 +14092,32 @@
             }
           },
           "403": {
-            "description": "Le titre utilisé ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action, ou le code a plus de quinze minutes.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Seul le syndic tient le dossier d'une vente.",
-                  "action": "Demandez au syndic de le faire.",
-                  "regle": "C7",
-                  "article": "3.94 § 1er"
+                "examples": {
+                  "titre_insuffisant": {
+                    "summary": "Le titre ne permet pas cette action",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Seul le syndic tient le dossier d'une vente.",
+                      "action": "Demandez au syndic de le faire.",
+                      "regle": "C7",
+                      "article": "3.94 § 1er"
+                    }
+                  },
+                  "code_recent": {
+                    "summary": "Un code de plus de quinze minutes",
+                    "value": {
+                      "code": "code_recent_requis",
+                      "message": "Remettre un lien de vente demande de confirmer que c'est bien vous. Aucun lien n'est créé.",
+                      "action": "Reconnectez-vous avec votre code, puis recommencez.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }
@@ -15699,6 +15845,47 @@
           }
         }
       },
+      "AdresseDeFiche": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Corriger l'adresse postale d'une fiche dont le compte n'est pas ouvert. Rien d'autre ne change : ni le courriel, ni son lien (A5).",
+        "required": [
+          "personne",
+          "version",
+          "adresse",
+          "motif"
+        ],
+        "properties": {
+          "personne": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000033",
+            "description": "La fiche visée. Son compte n'est pas ouvert."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "example": 1,
+            "description": "La version de la fiche lue. Si elle a changé, le geste est refusé."
+          },
+          "adresse": {
+            "type": "string",
+            "example": "Avenue du Parc 2, 1000 Bruxelles",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "La nouvelle adresse postale. Aucune réponse ne la montre."
+          },
+          "motif": {
+            "type": "string",
+            "example": "Demande signée, reçue le 12 avril.",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Gardé dans la trace, jamais montré dans l'annonce. Sans nommer personne."
+          }
+        }
+      },
       "Personne": {
         "type": "object",
         "additionalProperties": false,
@@ -15743,7 +15930,7 @@
             "format": "int64",
             "minimum": 1,
             "example": 1,
-            "description": "À renvoyer pour ajouter, remplacer ou retirer un courriel."
+            "description": "À renvoyer pour ajouter, remplacer ou retirer un courriel, ou corriger une adresse."
           }
         }
       },
@@ -15791,19 +15978,19 @@
             "format": "int64",
             "minimum": 1,
             "example": 1,
-            "description": "À renvoyer pour ajouter, remplacer ou retirer un courriel."
+            "description": "À renvoyer pour ajouter, remplacer ou retirer un courriel, ou corriger une adresse."
           },
           "annonce_a_poster": {
             "$ref": "#/components/schemas/AnnonceAPoster",
-            "description": "Présente seulement si la personne n'a de titre dans aucune ACP, ou si, dans une de ses ACP, nul autre au syndic ou au conseil n'a de compte ouvert. Une seule lettre suffit, même pour plusieurs ACP. L'administratrice ne lit aucune autre annonce (S1, S4)."
+            "description": "Adresse corrigée : toujours présente, l'administratrice la poste elle-même, à l'ancienne et à la nouvelle adresse. Courriel : présente seulement si la personne n'a de titre dans aucune ACP, ou si, dans une de ses ACP, nul autre au syndic ou au conseil n'a de compte ouvert. Une seule lettre suffit, même pour plusieurs ACP. L'administratrice ne lit aucune autre annonce (S1, S4)."
           }
         },
-        "description": "La fiche après le geste sur son courriel."
+        "description": "La fiche après le geste sur son courriel ou son adresse."
       },
       "AnnonceAPoster": {
         "type": "object",
         "additionalProperties": false,
-        "description": "L'annonce née de ce geste, à poster à la personne. Elle ne montre ni le courriel, ni le motif.",
+        "description": "L'annonce née de ce geste, à poster à la personne. Elle ne montre ni le courriel, ni une adresse, ni le motif.",
         "required": [
           "le",
           "texte"
@@ -20962,10 +21149,11 @@
               "compte_de_l_acp",
               "second_facteur_retire",
               "acces_ferme",
-              "courriel_modifie"
+              "courriel_modifie",
+              "adresse_modifiee"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. Si son titre n'exige pas de second facteur, elle ne va qu'à la personne (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Une annonce à une seule personne n'est montrée qu'à elle, et au syndic et au conseil, qui la postent. Elle ne montre ni le courriel, ni le motif (S4)."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4)."
           },
           "texte": {
             "type": "string",
@@ -20995,7 +21183,7 @@
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000033"
             },
-            "description": "Les personnes sans courriel, ou dont le courriel est à confirmer, à prévenir sur papier. Montré au syndic et au conseil, sans adresse (S4)."
+            "description": "Les personnes sans courriel, ou dont le courriel est à confirmer, à prévenir sur papier. Montré au syndic et au conseil, sans adresse. Absent quand quelqu'un d'autre poste : « adresse_modifiee » (S4)."
           }
         },
         "description": "Inscrite dans la même transaction que l'acte. Le courriel ne contient ni montant, ni IBAN, ni donnée d'une autre personne."
