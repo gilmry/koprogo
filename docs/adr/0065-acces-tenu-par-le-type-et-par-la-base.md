@@ -112,8 +112,7 @@ Le texte signé reste tel quel au-dessus. Il est complété ainsi.
 8. Chacun annule **son propre brouillon** (A2). Un membre du conseil propose un point au nom du conseil (G23).
 9. **`droits`** : la réponse liste les gestes permis. Elle sort de la table du § 3, par le même code que
    l'autorisation. Le serveur ne la relit jamais. Un test la compare à la matrice, pour chaque rôle.
-10. **Une délégation répond la même chose**, que la personne soit inscrite ou non. Sinon elle servirait à sonder les
-    comptes.
+10. **Une délégation répond la même chose**, que la personne soit inscrite ou non.
 
 ## Second amendement du 2026-12-24
 
@@ -161,7 +160,7 @@ Décidé **par délégation du PO**. Les points 1 et 2 ouvrent chacun une lectur
    d'autre, ni au dossier, ni aux lots.
 3. **La pièce qu'une administratrice peut lire est celle du dernier constat** non confirmé. Un remplacement la ferme.
 4. **La limite de demandes de la personne passe avant l'accès, celle de l'ACP après.** Sans accès, la réponse reste 404 et
-   la limite de l'ACP n'est pas entamée. L'inverse laisserait une personne étrangère à l'ACP la rendre muette.
+   la limite de l'ACP n'est pas entamée.
 
 ## Cinquième amendement du 2026-12-25
 

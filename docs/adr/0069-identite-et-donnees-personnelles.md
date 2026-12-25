@@ -77,7 +77,7 @@ Après la revue de sécurité. Tout est décidé **par délégation du PO**.
    ([SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), § 3.1.1.2). Il l'est toujours au moment où on le choisit.
    Les mots de passe trop connus sont refusés, sur une liste locale.
 2. **Second facteur** (point 4) : aussi pour le comptable externe qui valide, paie ou appelle.
-3. **Un geste sensible demande un code de moins de quinze minutes.** Une session volée ne suffit pas.
+3. **Un geste sensible demande un code de moins de quinze minutes.**
 4. **Un courriel change après confirmation** depuis la nouvelle adresse. L'ancienne est prévenue. Des coordonnées
    préparées avec un titre ne modifient jamais une fiche existante.
 5. **L'identifiant d'une personne est aléatoire** (UUID version 4), pas daté.
@@ -137,8 +137,7 @@ Décidé **par délégation du PO**. Il précise le point 5 du texte signé et l
 | La chaîne signée d'une ACP | déjà signée | le geste ne concerne aucune ACP en particulier |
 | **Une table à part, dans la même transaction (retenue)** | jamais de geste sans trace | elle n'est pas signée |
 
-**Limite** : celui qui administre le serveur peut modifier cette table (S5). La copie du journal, gardée hors de la
-machine par Sluis, montre qu'une ligne manque. Elle ne dit pas le motif.
+**Copie** : le journal, gardé hors de la machine par Sluis, se compare à cette table. Il ne dit pas le motif.
 
 ## Quatrième amendement du 2026-12-24
 
@@ -256,7 +255,7 @@ une pièce. À confirmer par un juriste avant la première donnée réelle.
 | Que faire d'une pièce déposée à tort | Pour | Contre |
 |---|---|---|
 | Ne rien permettre | rien à construire | une donnée déposée par erreur reste pour toujours |
-| Une route, pour le syndic ou l'administratrice | rapide | un droit neuf, et une preuve gênante s'efface d'un compte volé |
+| Une route, pour le syndic ou l'administratrice | rapide | un droit neuf, et une preuve s'efface depuis l'écran |
 | Effacer la ligne entière | plus rien ne reste | l'acte cite une pièce qui n'a jamais existé |
 | **La commande du serveur, contenu seul (retenu)** | l'acte et la chaîne tiennent, le geste se voit | il faut passer par l'exploitant |
 

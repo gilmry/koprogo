@@ -61,7 +61,7 @@ première donnée réelle. Ce sont des exigences : rien n'est encore en place, n
 
 | KoproGo donne | Sluis garantit | Pourquoi |
 |---|---|---|
-| chaque jour, dans ses journaux, le rang et l'empreinte de fin de chaque chaîne, sans donnée personnelle | les garder hors de la machine, hors de portée du compte de l'application | sans cela, couper la fin de la chaîne ne se voit pas (SEC-008) |
+| chaque jour, dans ses journaux, le rang et l'empreinte de fin de chaque chaîne, sans donnée personnelle | les garder hors de la machine, hors de portée du compte de l'application | la vérification compare la fin de la chaîne à cette copie (SEC-008) |
 | la liste des clés détruites | la garder à part des sauvegardes des clés | une restauration ferait revenir ce qui était effacé (SEC-024) |
 | deux bases séparées, données et clés | deux lieux et deux durées de sauvegarde, les clés moins longtemps | des clés gardées avec les données ne protègent plus rien |
 | la commande qui rejoue les effacements, et annule sessions, liens et jetons | ne rouvrir le service qu'après l'avoir jouée ; un essai de restauration daté | idem |

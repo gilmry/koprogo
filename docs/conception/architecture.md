@@ -568,7 +568,7 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
                    │ 429                    │ 404              │ 429
 ```
 
-Une personne sans accès reçoit 404 et n'entame pas la limite de l'ACP : elle ne peut ni la rendre muette, ni apprendre
+Une personne sans accès reçoit 404 et n'entame pas la limite de l'ACP : elle n'apprend pas
 qu'elle existe. Les compteurs sont par personne et par ACP, jamais par adresse du client.
 
 **La commande du serveur** : elle est au § 9 bis.
@@ -712,8 +712,8 @@ sauvegardent à deux endroits. Le détail, et le partage entre KoproGo et Sluis,
 
 ### Le compte de l'ACP : les faits
 
-Le compte où payer figure sur chaque appel. Le changer change où va l'argent de tous. L'analyse de cette menace
-est dans [sécurité](securite.md) (SEC-019). Ce que l'architecture en dit :
+Le compte où payer figure sur chaque appel. Le changer est un geste sensible
+([sécurité](securite.md), SEC-019). Ce que l'architecture en dit :
 
 - **Qui** : le syndic en cours, par `POST /acps/{acp}/regles`. Ni un délégué, ni le comptable externe, ni
   l'administratrice.
@@ -901,7 +901,7 @@ le journal du serveur dit le dernier rang : une fin coupée se voit au jour prè
 **Frontières** : le navigateur, chaque ACP envers les autres, le serveur envers la base, le produit
 envers ceux qui l'exploitent.
 
-Le modèle de menaces, le défaut que chaque test doit voir et les sources sont dans [sécurité](securite.md). Cette
+Les exigences par parcours, le défaut que chaque test doit voir et les sources sont dans [sécurité](securite.md). Cette
 table fait foi pour la liste. Aucune menace n'est avérée, puisqu'il n'y a pas de code. Chaque exigence est citée par
 au moins un test `@security`, qui échoue quand la protection manque.
 
@@ -930,15 +930,14 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-021** | Rejouer la demande d'un autre pour lire sa réponse (I, T) | clé liée à la personne, au titre et au contenu ; accès vérifié avant | FR-005, contrat |
 | **SEC-022** | Faire exécuter un texte : base, écran, document, tableur, courriel (T, E) | paramètres liés, texte échappé, politique de contenu, cellules neutralisées | FR-020, FR-035, FR-046 |
 | **SEC-023** | Falsifier un vote, ou lire celui d'un voisin (T, I) | bulletins relus avant le PV, fermés ensuite à tous, chacun relisant le sien seul, correction tracée, empreinte sur le PV imprimé | FR-023, FR-024 |
-| **SEC-024** | Faire revenir par une sauvegarde ce qui était effacé ou révoqué (I, E) | effacements et accès fermés rejoués avant la réouverture, sessions et liens annulés, clés gardées à part et moins longtemps | FR-045, FR-050, A.8.13 |
+| **SEC-024** | Faire revenir par une sauvegarde ce qui était effacé ou révoqué (I, E) | effacements, accès fermés, fins de titre et accès changés rejoués avant la réouverture, sessions et liens annulés, clés gardées à part et moins longtemps | FR-045, FR-050, A.8.13 |
 | **SEC-025** | Obtenir un secret ou une clé, ou signer à la place du produit (I, S) | un secret par usage, aucun par défaut, clés non exportables | FR-041, squelette |
 | **SEC-026** | Entrer par une dépendance ou une image modifiée (T, E) | versions figées, composants listés, empreinte, faille grave bloquante | `plancher` |
 | **SEC-027** | Taire ou noyer l'annonce d'un geste grave (R) | annonce écrite avec l'acte, geste sensible nommé en premier | FR-046, FR-050 |
 | **SEC-028** | Ouvrir un flux non prévu, entrant ou sortant (I, E) | cinq voisins, aucune adresse suivie, mesures fermées à l'entrée | `integration`, Sluis |
 
-**Risques acceptés, à dire aux ACP** : celui qui administre le serveur peut lire ce qu'il affiche (S5).
-Une fausse pièce bien imitée peut tromper la personne qui la lit. Un code à six chiffres peut être relayé par une fausse
-page. La liste complète est dans [sécurité, § 8](securite.md#8-risques-qui-restent-à-dire-aux-acp).
+**Limites utiles aux ACP** : celui qui administre le serveur peut lire ce qu'il affiche (S5). KoproGo vérifie la forme d'une
+pièce, jamais le fond. La liste est dans [sécurité, § 8](securite.md#8-limites-utiles-aux-acp).
 
 ## 11. Tests
 

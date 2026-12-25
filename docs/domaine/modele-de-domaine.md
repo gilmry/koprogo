@@ -482,7 +482,7 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   tous les copropriétaires. Le premier compte d'un fonds sert tout de suite. Un nouveau compte
   sert sept jours après son inscription, jamais plus tôt, même avec une date d'effet passée.
   D'ici là, l'ancien reste en usage. (Décidé par délégation du PO) Un premier compte mal saisi ne fait
-  pas exception, pour que ce délai ne se contourne pas. Limite de la 0.1.0 : l'écran conseille de ne rien
+  pas exception. Limite de la 0.1.0 : l'écran conseille de ne rien
   appeler pendant ces sept jours. Un appel déjà parti se renvoie ensuite (C3). (Décidé par délégation
   du PO)
 - **C2.** La réserve est due au plus tard cinq ans après la réception provisoire. Chaque année,
