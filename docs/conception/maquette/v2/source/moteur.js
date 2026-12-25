@@ -49,7 +49,7 @@ const adresse = (page = etat.page, vue = etat.vue) => `#/${etat.fil}/${etat.scen
 const lienVers = (page, vue = "") => adresse(page, vue);
 function entre(s) {
   Object.assign(etat, { scene: s, page: s.page, vue: s.vue ?? "", lectures: { ...s.lectures }, force: {}, repond: Object.fromEntries(Object.entries(s.repond ?? {}).map(([k, v]) => [k, [...v]])),
-    recu: {}, refus: null, fait: null, retour: null, panne: !!s.panne, coupee: !!s.coupee, reprise: false, titre: s.sous ?? null, avis: s.avis ?? null, envoi: null, saisie: {}, au: {}, avant: {}, nb: {}, verifie: false, preuve: null, suite: false, attendu: null });
+    recu: {}, refus: null, fait: null, retour: null, panne: !!s.panne, coupee: !!s.coupee, reprise: false, titre: s.sous ?? null, avis: s.avis ?? null, envoi: null, saisie: {}, au: {}, avant: {}, nb: {}, verifie: false, preuve: null, suite: false, attendu: null, apercu: null });
   if (s.session) etat.recu.post_session = reponseDe("post_session", s.session).corps;
 }
 async function lireAdresse() {
@@ -126,7 +126,7 @@ async function geste(cle, op, valeurs) {
   else etat.fait = { op, cle, depose, mauvais: !!commun.mauvais?.(r.corps), texte: typeof dit === "function" ? dit(r.corps, valeurs) : dit };
   etat.avis = null; LUS = new Set();
   if (vers) va(...vers);
-  dessine(true, vers ? null : ".fait");
+  dessine(true, vers ? null : commun.vise ?? ".fait");
 }
 function valeursDe(form) {
   const v = {};

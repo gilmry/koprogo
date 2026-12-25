@@ -8,9 +8,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-# Le contrat a changé d'après les écrans, et les écrans ne l'ont pas encore suivi. Mettre True dans le commit du
-# Chercheur UX qui les accorde : le gate l'exige dès qu'il est vert.
-OBLIGATOIRE = False
+# Vrai depuis que les écrans suivent la conception du 25 décembre 2026. Le remettre à faux est un choix du Chercheur UX,
+# à écrire dans son journal : tant qu'il l'est, un trou s'affiche sans bloquer.
+OBLIGATOIRE = True
 
 VERT, ROUGE, INFORME = 0, 1, 3
 SUJET = "docs/conception/maquette/v2"

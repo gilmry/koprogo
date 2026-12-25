@@ -35,13 +35,13 @@ function champ(cle, nom, libelle, { type = "text", defaut = "", aide, choix, lon
 }
 /** Un fichier d'exemple, jamais un vrai : la maquette ne lit rien sur l'appareil. */
 function fichier(cle, libelle, exemple, nom = "piece") {
-  const c = valeur(cle, "fichier:" + nom, false), id = `${cle}-f-${nom}`.replace(/[^\w-]/g, "_"), faux = nom === "piece" && refusDe(cle)?.corps.champ === "fichier";
-  return h`<div class="champ" ${faux ? h`data-etat="champ_designe"` : ""}>${faux && h`<p class="faux" id="${id}-faux">Ce fichier est à changer : PDF, JPEG ou PNG, 20 Mo au plus.</p>`}<label class="fichier" for="${id}"><input type="checkbox" id="${id}" name="fichier:${nom}" ${faux ? h`aria-invalid="true" aria-describedby="${id}-faux"` : ""} ${c ? "checked" : ""}><span>${libelle}<small>Fichier d'exemple : ${exemple}</small></span></label></div>`;
+  const c = valeur(cle, "fichier:" + nom, false), id = `${cle}-f-${nom}`.replace(/[^\w-]/g, "_"), vise = refusDe(cle)?.corps.champ, faux = vise === nom || (nom === "piece" && vise === "fichier");
+  return h`<div class="champ" ${faux ? h`data-etat="champ_designe"` : ""}>${faux && h`<p class="faux" id="${id}-faux">${vise === "fichier" ? "Ce fichier est à changer : PDF, JPEG ou PNG, 20 Mo au plus." : "Ce document est à joindre, ou à changer."}</p>`}<label class="fichier" for="${id}"><input type="checkbox" id="${id}" name="fichier:${nom}" ${faux ? h`aria-invalid="true" aria-describedby="${id}-faux"` : ""} ${c ? "checked" : ""}><span>${libelle}<small>Fichier d'exemple : ${exemple}</small></span></label></div>`;
 }
 function formulaire(cle, op, bouton, ...contenu) {
   // Un refus qui ne vise aucun champ ne se lève pas ici : l'étape suivante est dans le refus, plus dans ce bouton.
   const refuse = refusDe(cle)?.corps, sansIssue = refuse && !refuse.champ;
-  if (refuse && refusConnu(refuse)?.[3]) return boiteRefus(cle);
+  if (refuse && refusConnu(refusDe(cle)).sansIssue) return boiteRefus(cle);
   const envoi = etat.envoi === cle, lent = envoi && etat.scene.gestes?.[cle.split(":")[0]]?.lent;
   return h`<form class="saisie" data-cle="${cle}" data-op="${op}" novalidate>${boiteRefus(cle)}${contenu}
     ${lent && h`<div data-etat="envoi_en_cours" role="status"><p>Envoi du fichier. Gardez cette page ouverte.</p><div class="jauge"><i></i></div></div>`}
@@ -52,25 +52,28 @@ function gerer(cle, ...gestes) {
   const t = plat(gestes); if (!t) return null;
   return h`<details class="gerer" data-garde="gerer:${cle}" ${t.includes(" data-ouvert ") ? "open" : ""}><summary>Gérer</summary><div>${new Brut(t)}</div></details>`;
 }
-/** Ce que la conception n'a pas encore écrit. La maquette le montre, elle ne l'invente pas. */
-const aEcrire = (titre, texte) => h`<div class="plus-tard"><p><b>${titre}</b></p><p>${texte}</p><p class="petit">Note de maquette : règle à écrire.</p></div>`;
 /** Un geste rangé derrière son nom. Il reste ouvert tant qu'il est refusé ou en cours. */
 const ranger = (cle, nom, contenu) => h`<details class="ouvrir" data-garde="${cle}" ${refusDe(cle) || etat.envoi === cle || etat.saisie[cle] || (etat.scene.ouvre === cle.split(":")[0] && !Object.keys(etat.recu).length) ? "open data-ouvert " : ""}><summary>${nom}</summary>${contenu}</details>`;
 
 // --- Les refus : le texte du serveur, puis de quoi continuer ---
-// Le contrat n'a pas de code propre pour ces refus : l'écran les reconnaît à leur texte.
-// Le dernier mot, « true » : le refus tient à la personne. Recommencer n'y change rien, le bouton s'en va.
-const REFUS_CONNUS = [
-  ["Vous avez préparé ce titre", "titre_prepare_par_soi", null, true], ["Vous avez écrit ou corrigé ce brouillon", "acte_a_valider", null, true],
-  ["Vous avez inscrit un constat de ce dossier", "", null, true], ["Vous ne vous inscrivez pas vous-même comme mandataire", "", null, true], ["Le syndic a remplacé ce constat", "constat_change"],
-  ["Votre titre de syndic a été annoncé", "attente_quinze_jours", () => h`<p>D'ici là, vous pouvez ouvrir le dossier d'une vente, répondre au notaire, et dire un constat sans suite.</p>`],
-  ["L'exercice 2027 est clos : les premiers", "", () => h`<a class="bouton fort" href="${lienVers("lots")}">Ouvrir un transfert rectificatif</a>`], ["L'exercice 2027 est clos : la reprise", "reprise_figee"], ["Un transfert du lot A2 est confirmé : la reprise", "reprise_figee"],
-  ["Un titre est encore en cours", "effacement_refuse"],
-  ["Une charge est encore en brouillon", "cloture_retenue", () => h`<a class="bouton fort" href="${lienVers("comptes", "factures")}">Voir les factures</a>`], ["L'exercice 2027 est encore ouvert", "cloture_retenue"],
-  ["La vente du lot", "cloture_retenue", () => h`<a class="bouton fort" href="${lienVers("lots")}">Voir les lots</a>`], ["La correction des premiers titulaires du lot A2 attend", "cloture_retenue", () => h`<a class="bouton fort" href="${lienVers("lots")}">Voir les lots</a>`],
-  ["La reprise des comptes n'est pas inscrite", "cloture_retenue", () => h`<a class="bouton fort" href="${lienVers("comptes", "depart")}">Inscrire la situation de départ</a>`], ["Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus", "", () => peut("post_acps_acp_ventes") && h`<a class="bouton fort" href="${lienVers("lots")}">Ouvrir un transfert rectificatif</a>`],
-];
-const refusConnu = (c) => REFUS_CONNUS.find(([debut]) => c.message.startsWith(debut));
+// Le contrat nomme la cause d'un refus, « raison ». La clé la plus précise gagne : l'opération et la raison, puis la raison seule.
+// « sansIssue » : le refus tient à la personne. Recommencer n'y change rien, le bouton s'en va.
+const versLots = (texte) => () => h`<a class="bouton fort" href="${lienVers("lots")}">${texte}</a>`;
+const RECTIFIER = { suite: () => peut("post_acps_acp_ventes") && versLots("Ouvrir un transfert rectificatif")() };
+const CLOTURE = "post_acps_acp_exercices_exercice_cloture/", RETENUE = "cloture_retenue";
+const SUITES = {
+  titre_prepare_par_la_meme_personne: { etat: "titre_prepare_par_soi", sansIssue: true }, acte_par_la_meme_personne: { etat: "acte_a_valider", sansIssue: true },
+  constat_par_la_meme_personne: { sansIssue: true }, mandataire_pour_soi: { sansIssue: true }, lot_a_son_nom: { sansIssue: true },
+  constat_remplace: { etat: "constat_change" },
+  titre_recent: { etat: "attente_quinze_jours", suite: () => h`<p>D'ici là, vous pouvez ouvrir le dossier d'une vente, répondre au notaire, et dire un constat sans suite.</p>` },
+  correction_exercice_clos: RECTIFIER, correction_transfert_confirme: RECTIFIER, correction_trop_tard: RECTIFIER,
+  exercice_clos: { etat: "reprise_figee" }, vente_confirmee: { etat: "reprise_figee" },
+  "post_moi_effacement/422": { etat: "effacement_refuse" },
+  [CLOTURE + "brouillon"]: { etat: RETENUE, suite: () => h`<a class="bouton fort" href="${lienVers("comptes", "factures")}">Voir les factures</a>` },
+  [CLOTURE + "dans_l_ordre"]: { etat: RETENUE }, [CLOTURE + "vente_a_confirmer"]: { etat: RETENUE, suite: versLots("Voir les lots") }, [CLOTURE + "correction_a_confirmer"]: { etat: RETENUE, suite: versLots("Voir les lots") },
+  [CLOTURE + "reprise_absente"]: { etat: RETENUE, suite: () => h`<a class="bouton fort" href="${lienVers("comptes", "depart")}">Inscrire la situation de départ</a>` },
+};
+const refusConnu = (r) => SUITES[`${r.op}/${r.corps.raison ?? r.statut}`] ?? SUITES[r.corps.raison] ?? {};
 const ETAT_DU_REFUS = { trop_d_essais: "attente_essais", trop_de_demandes: "trop_de_demandes", code_recent_requis: "code_ancien" };
 function suiteDuRefus(c, op) {
   if (c.code === "code_recent_requis") return h`<button type="button" class="bouton fort" data-faire="redonner">Redonner mon code</button>`;
@@ -84,9 +87,9 @@ function texteDuRefus(c) {
 }
 function boiteRefus(cle) {
   const r = refusDe(cle); if (!r) return null;
-  const connu = [...document.querySelectorAll(`[data-cle="${cle}"] [name]`)].some((e) => e.name === r.corps.champ || (r.corps.champ === "fichier" && e.name === "fichier:piece"));
-  return h`<div class="refus" role="alert" data-refus="${r.op}" data-etat="${ETAT_DU_REFUS[r.corps.code] ?? ""} ${refusConnu(r.corps)?.[1] ?? ""}">${texteDuRefus(r.corps)}
-    ${r.corps.champ && !connu && h`<p>Champ indiqué : ${MOTS.champ[r.corps.champ] ?? r.corps.champ}.</p>`}${refusConnu(r.corps)?.[2]?.()}${suiteDuRefus(r.corps, r.op)}</div>`;
+  const connu = [...document.querySelectorAll(`[data-cle="${cle}"] [name]`)].some((e) => e.name === r.corps.champ || e.name === "fichier:" + r.corps.champ || (r.corps.champ === "fichier" && e.name === "fichier:piece"));
+  return h`<div class="refus" role="alert" data-refus="${r.op}" data-etat="${ETAT_DU_REFUS[r.corps.code] ?? ""} ${refusConnu(r).etat ?? ""}">${texteDuRefus(r.corps)}
+    ${r.corps.champ && !connu && h`<p>Champ indiqué : ${MOTS.champ[r.corps.champ] ?? r.corps.champ}.</p>`}${refusConnu(r).suite?.()}${suiteDuRefus(r.corps, r.op)}</div>`;
 }
 /** Une lecture refusée prend toute la page. */
 function pageRefusee(e) {
@@ -96,6 +99,7 @@ function pageRefusee(e) {
     etat.retour = { page: etat.page, vue: etat.vue }; va("connexion"); etat.avis = { op: e.op, ...e.reponse, etat: "session_finie" };
     return PAGES.connexion();
   }
+  if (c.code === "service_indisponible") return pagePanne(e.op, c);
   if (e.op === "get_liens_jeton") return lienFini(c);
   if (c.code === "introuvable") return pageInconnue(e.op, c);
   const finie = e.op === "get_acps_acp" && c.code === "titre_insuffisant";
@@ -106,7 +110,8 @@ function pageRefusee(e) {
 function pageInconnue(op, c = Object.values(DONNEES.contrat.get_acps_acp.reponses["404"])[0].corps) {
   return h`<h1>Page introuvable</h1><div class="refus" role="alert" data-etat="page_inconnue" ${op ? h`data-refus="${op}"` : ""}>${texteDuRefus(c)}</div><div class="boutons"><a class="bouton fort" href="${lienVers("moi")}">Mes ACP</a></div>`;
 }
-const pagePanne = () => h`<p class="enseigne">KoproGo</p><h1>Service indisponible</h1><div class="note" role="status" data-etat="service_indisponible"><p><b>KoproGo ne répond pas pour le moment.</b></p><p>Rien de ce que vous aviez déjà envoyé n'est perdu. Réessayez dans quelques minutes.</p></div><div class="boutons"><button type="button" class="bouton fort" data-faire="reessayer">Réessayer</button></div>`;
+/** Le même texte partout : celui du contrat. */
+const pagePanne = (op = "get_acps_acp", c = Object.values(DONNEES.contrat[op].reponses["503"])[0].corps) => h`<p class="enseigne">KoproGo</p><h1>Service indisponible</h1><div class="refus" role="alert" data-refus="${op}" data-etat="service_indisponible">${texteDuRefus(c)}<p>Rien de ce que vous aviez déjà envoyé n'est perdu.</p></div><div class="boutons"><button type="button" class="bouton fort" data-faire="reessayer">Réessayer</button></div>`;
 const enAttente = () => h`<div class="bande"><span>Maquette, données fictives</span></div><main class="nue"><h1 class="lu">Chargement</h1><div class="attend" data-etat="chargement" role="status"><span class="lu">La page se charge.</span><i></i><i></i><i></i><i></i></div></main>`;
 const boiteFaite = () => etat.fait && h`<div class="fait ${etat.fait.mauvais ? "manque" : ""}" role="status" tabindex="-1" data-rendu="${etat.fait.op}">${etat.fait.texte}${etat.fait.depose && h`<span class="depose" data-rendu="${DEPOSER}">La pièce jointe est au dossier.</span>`}</div>`;
 
@@ -190,7 +195,7 @@ function menu() {
 const FAIRE = {
   recommencer() { entre(etat.scene); LUS = new Set(); history.replaceState(null, "", `#/${etat.fil}/${etat.scene.id}`); charge(60); },
   relire() { Object.assign(etat.lectures, etat.scene.relu); etat.force = {}; etat.refus = null; LUS = new Set(); charge(60); },
-  reessayer() { etat.panne = false; charge(400); },
+  reessayer() { etat.panne = false; etat.force = {}; charge(400); },
   redonner() { etat.avis = { ...etat.refus, etat: "code_ancien" }; etat.retour = { page: etat.page, vue: etat.vue }; etat.refus = null; va("connexion"); dessine(true); },
   piece(b) {
     const op = b.dataset.par ?? LIRE_PIECE, r = reponseDe(op, op === LIRE_PIECE ? etat.force[op] ?? etat.lectures[op] : undefined), d = document.getElementById("boite"), nom = b.dataset.nom;

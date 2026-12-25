@@ -167,3 +167,31 @@
 
 - Les films : ils se font après la passe de corrections. Aucun essai avec de vraies personnes, ni vrai téléphone, ni lecteur d'écran.
 - Le simulateur indépendant n'a pas rejoué la version 2. Rien n'est poussé ni publié.
+
+# 2026-12-25 : maquette 2, les écrans suivent la conception finale
+
+- **Base** : `eccddb9a`. **Demande** : ajuster les écrans au contrat neuf, puis rendre le gate `maquette` obligatoire.
+
+## Fait
+
+- Les refus se lisent dans `raison`. La liste des refus connus, écrite à la main, a disparu.
+- Rendre un avoir : le compte d'origine, un autre compte ou la caisse. Trois annonces, et une pièce « existe, réservée ».
+- Les huit stories neuves ont leur écran. Au vote : « Mettre les lignes encore vides à ». L'urgence ne se motive que si le délai est court.
+- Plus aucune « Note de maquette », plus aucun écran « pas encore dessiné ». 452 écrans, contre 422.
+- `OBLIGATOIRE = True` dans `harness/maquette/gate.py`, dans le même commit que la trace neuve.
+
+## Prouvé
+
+- `jouer.js`, complet : 452 scènes, 2670 refus joués, 8822 écrans contrôlés à 360 et 1280 px, 0 défaut.
+- `couverture.py` : 916 vérifications sur 916, aucun trou, aucun écart. `test_couverture` : 8 tests verts.
+- Le premier jeu complet avait 14 défauts, 3 trous et 15 écarts. Tous corrigés, puis tout rejoué.
+- `navigation.js` : 450 scènes, 49 vues, 12 parcours suivis, 0 défaut. Il en avait trouvé quatre : une assemblée préparée après une
+  autre n'entrait pas dans la liste. La liste suit maintenant chaque étape, pour Bruno, Paul et Nadia.
+
+## Trouvé en route
+
+- Des défauts de règle, d'exemple ou de texte, remis avec ce travail. Rien n'est comblé à l'écran.
+
+## Pas fait
+
+- Aucun essai avec de vraies personnes, ni vrai téléphone, ni lecteur d'écran. Le simulateur indépendant n'a pas rejoué la version 2.

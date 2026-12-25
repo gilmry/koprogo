@@ -1,5 +1,5 @@
 {
- "empreinte": "5bf3c74b6a96693f2a411c0132a83f188868b0127feaa180d00ccbe80126ef5f",
+ "empreinte": "d69bae09b39a51020074892f468d878c2063477338c1bf088ff4b014541397fe",
  "scenes": [
   {
    "id": "entree",
@@ -80,6 +80,11 @@
     {
      "route": "GET /acps/{acp}",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
@@ -88,6 +93,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
@@ -96,6 +106,11 @@
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/depannages",
@@ -118,6 +133,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /moi/echeances",
      "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
@@ -126,6 +146,11 @@
      "route": "GET /moi/echeances",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/assemblees",
@@ -148,6 +173,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}/annonces",
      "vu": true,
      "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les annonces. | Demandez au syndic d'élargir la délégation."
@@ -166,6 +196,11 @@
      "route": "GET /acps/{acp}/annonces",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -343,12 +378,22 @@
     {
      "route": "GET /acps/{acp}/titres",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "GET /acps/{acp}/titres",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}",
@@ -363,6 +408,11 @@
     {
      "route": "GET /acps/{acp}",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
@@ -371,6 +421,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
@@ -379,6 +434,11 @@
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -672,6 +732,11 @@
     {
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
+     "refus": "titre_insuffisant | Cette pièce est réservée au syndic et à la personne remboursée. Vous lisez le montant et la date du remboursement. | Demandez au syndic ce qu'il vous manque pour contrôler."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
      "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
     },
     {
@@ -683,6 +748,11 @@
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -926,7 +996,8 @@
    "etats": [
     "depannage_ouvert",
     "aucune_echeance",
-    "annonce_depannage"
+    "annonce_depannage",
+    "annonce_en_tete"
    ],
    "hors_droit": [],
    "defauts": []
@@ -966,6 +1037,11 @@
      "route": "POST /session",
      "vu": true,
      "refus": "trop_d_essais | Trop d'essais. | Attendez quelques minutes."
+    },
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -1087,12 +1163,27 @@
     {
      "route": "POST /activation",
      "vu": true,
-     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+     "refus": "champ_invalide | Ce mot de passe fait moins de quinze caractères. | Choisissez-en un de quinze caractères au moins."
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "champ_invalide | Ce mot de passe est trop connu. | Choisissez-en un autre, de quinze caractères au moins."
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "champ_invalide | Ce lien ne s'ouvre pas, ou plus. | Demandez un nouveau lien."
     },
     {
      "route": "POST /activation",
      "vu": true,
      "refus": "trop_d_essais | Trop d'essais. | Attendez quelques minutes."
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -1206,7 +1297,8 @@
    ],
    "etats": [
     "titre_en_cours",
-    "aucune_echeance"
+    "aucune_echeance",
+    "accord_donne"
    ],
    "hors_droit": [],
    "defauts": []
@@ -1272,7 +1364,8 @@
    ],
    "etats": [
     "titre_en_cours",
-    "aucune_echeance"
+    "aucune_echeance",
+    "accord_donne"
    ],
    "hors_droit": [],
    "defauts": []
@@ -1351,7 +1444,7 @@
     {
      "route": "POST /activation",
      "vu": true,
-     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+     "refus": "champ_invalide | Ce lien ne s'ouvre pas, ou plus. | Demandez un nouveau lien."
     }
    ],
    "etats": [
@@ -1385,12 +1478,27 @@
     {
      "route": "POST /activation",
      "vu": true,
-     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+     "refus": "champ_invalide | Ce lien ne s'ouvre pas, ou plus. | Demandez un nouveau lien."
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "champ_invalide | Ce mot de passe fait moins de quinze caractères. | Choisissez-en un de quinze caractères au moins."
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "champ_invalide | Ce mot de passe est trop connu. | Choisissez-en un autre, de quinze caractères au moins."
     },
     {
      "route": "POST /activation",
      "vu": true,
      "refus": "trop_d_essais | Trop d'essais. | Attendez quelques minutes."
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -1582,7 +1690,8 @@
    ],
    "etats": [
     "titre_en_cours",
-    "aucune_echeance"
+    "aucune_echeance",
+    "accord_donne"
    ],
    "hors_droit": [],
    "defauts": []
@@ -1636,6 +1745,11 @@
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /moi/second-facteur",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "DELETE /session",
      "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
@@ -1646,6 +1760,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "DELETE /session",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
@@ -1654,6 +1773,11 @@
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -1810,12 +1934,22 @@
     {
      "route": "PUT /acps/{acp}/accord-courriel",
      "vu": true,
+     "refus": "regle_non_respectee | Pour être convoqué par courriel, il faut votre accord écrit. | Joignez l'accord signé. Pour refuser, aucune pièce n'est demandée."
+    },
+    {
+     "route": "PUT /acps/{acp}/accord-courriel",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "PUT /acps/{acp}/accord-courriel",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "PUT /acps/{acp}/accord-courriel",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps",
@@ -1833,6 +1967,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /moi/echeances",
      "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
@@ -1841,11 +1980,47 @@
      "route": "GET /moi/echeances",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre titre ne permet pas de lire les pièces de gestion. | Demandez au syndic ce qu'il vous faut."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "titre_insuffisant | Cette pièce est réservée au syndic et à la personne remboursée. Vous lisez le montant et la date du remboursement. | Demandez au syndic ce qu'il vous manque pour contrôler."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
     "titre_en_cours",
-    "aucune_echeance"
+    "aucune_echeance",
+    "accord_donne"
    ],
    "hors_droit": [],
    "defauts": []
@@ -1888,6 +2063,16 @@
     },
     {
      "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
      "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
     }
@@ -1934,6 +2119,7 @@
    "etats": [
     "titre_en_cours",
     "aucune_echeance",
+    "accord_donne",
     "secret_montre",
     "codes_de_secours"
    ],
@@ -1993,26 +2179,6 @@
      "route": "GET /moi/echeances",
      "vu": true,
      "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/pieces/{piece}",
-     "vu": true,
-     "refus": "titre_insuffisant | Votre titre ne permet pas de lire les pièces de gestion. | Demandez au syndic ce qu'il vous faut."
-    },
-    {
-     "route": "GET /acps/{acp}/pieces/{piece}",
-     "vu": true,
-     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
-    },
-    {
-     "route": "GET /acps/{acp}/pieces/{piece}",
-     "vu": true,
-     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
-    },
-    {
-     "route": "GET /acps/{acp}/pieces/{piece}",
-     "vu": true,
-     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     }
    ],
    "etats": [
@@ -2020,46 +2186,6 @@
     "titre_en_cours",
     "echeance"
    ],
-   "hors_droit": [],
-   "defauts": []
-  },
-  {
-   "id": "moi-bruno",
-   "lot": "1",
-   "stories": [
-    "1.8",
-    "1.11"
-   ],
-   "qui": "bruno",
-   "role": "syndic",
-   "page": "connexion",
-   "parcours": [
-    1
-   ],
-   "branches": [],
-   "appels": [
-    {
-     "route": "GET /moi",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /acps",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /moi/echeances",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/pieces/{piece}",
-     "vu": true,
-     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
-    }
-   ],
-   "etats": [],
    "hors_droit": [],
    "defauts": []
   },
@@ -2245,6 +2371,11 @@
      "route": "GET /moi/donnees",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi/donnees",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -2314,7 +2445,8 @@
    ],
    "etats": [
     "titre_en_cours",
-    "aucune_echeance"
+    "aucune_echeance",
+    "accord_donne"
    ],
    "hors_droit": [],
    "defauts": []
@@ -2621,6 +2753,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
@@ -2629,6 +2766,11 @@
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -2703,6 +2845,11 @@
      "route": "GET /acps",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -2856,6 +3003,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /acps",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}",
      "vu": true,
      "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
@@ -2868,12 +3020,22 @@
     {
      "route": "GET /acps/{acp}",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "GET /acps/{acp}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -3009,6 +3171,11 @@
      "route": "POST /personnes",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -3080,6 +3247,11 @@
      "route": "GET /personnes",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -3115,6 +3287,39 @@
     }
    ],
    "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "homonymes",
+   "lot": "1",
+   "stories": [
+    "1.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "personne_introuvable",
+    "fiche_proposee",
+    "homonymes"
+   ],
    "hors_droit": [],
    "defauts": []
   },
@@ -3271,6 +3476,11 @@
      "route": "POST /personnes",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -3455,6 +3665,11 @@
      "route": "POST /personnes",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -3657,6 +3872,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "PUT /acps/{acp}/preuves-du-syndic",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "POST /acps/{acp}/titres/{titre}/cloture",
      "vu": true,
      "refus": "titre_insuffisant | Le syndic ne retire que ses propres délégations. | Demandez à l'administratrice, avec la pièce."
@@ -3692,6 +3912,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "POST /acps/{acp}/titres",
      "vu": true,
      "refus": "titre_insuffisant | Seule l'administratrice inscrit un titre. | Préparez la délégation ou le PV, elle le confirmera."
@@ -3714,7 +3939,7 @@
     {
      "route": "POST /acps/{acp}/titres",
      "vu": true,
-     "refus": "regle_non_respectee | Le mandat dépasse trois ans. | Réduisez sa durée."
+     "refus": "regle_non_respectee | Le mandat dépasse trois ans. | Le titre se prépare à nouveau, pour trois ans au plus."
     },
     {
      "route": "POST /acps/{acp}/titres",
@@ -3725,6 +3950,11 @@
      "route": "POST /acps/{acp}/titres",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "POST /depannages",
@@ -3757,6 +3987,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /depannages",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}/titres",
      "vu": true,
      "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
@@ -3769,12 +4004,22 @@
     {
      "route": "GET /acps/{acp}/titres",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "GET /acps/{acp}/titres",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/depannages",
@@ -3795,6 +4040,11 @@
      "route": "GET /acps/{acp}/depannages",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -3979,6 +4229,11 @@
      "route": "GET /personnes",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -4194,6 +4449,11 @@
      "route": "POST /personnes",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -4227,6 +4487,127 @@
    "appels": [
     {
      "route": "POST /personnes",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "mandat-ramene",
+   "lot": "1",
+   "stories": [
+    "1.6"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "titres",
+   "parcours": [
+    5
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice inscrit un titre. | Préparez la délégation ou le PV, elle le confirmera."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "code_recent_requis | Inscrire ou confirmer un titre demande de confirmer que c'est bien vous. Rien n'est inscrit. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "titre_insuffisant | Vous avez préparé ce titre : vous ne l'inscrivez pas et ne le confirmez pas. Rien n'est inscrit. | Demandez à une autre administratrice de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "regle_non_respectee | Le mandat dépasse trois ans. | Le titre se prépare à nouveau, pour trois ans au plus."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    }
+   ],
+   "etats": [
+    "titre_a_confirmer",
+    "mandat_ramene",
+    "fiche_proposee",
+    "titre_en_cours",
+    "preuves_presentes",
+    "titre_a_venir",
+    "preuves_manquantes"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "mandat-ramene",
+   "lot": "1",
+   "stories": [
+    "1.6"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    5
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/titres",
      "vu": true,
      "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
     }
@@ -4274,95 +4655,36 @@
     {
      "route": "POST /acps/{acp}/titres",
      "vu": true,
-     "refus": "regle_non_respectee | Le mandat dépasse trois ans. | Réduisez sa durée."
-    },
-    {
-     "route": "POST /acps/{acp}/titres",
-     "vu": true,
-     "refus": "titre_insuffisant | Seule l'administratrice inscrit un titre. | Préparez la délégation ou le PV, elle le confirmera."
-    },
-    {
-     "route": "POST /acps/{acp}/titres",
-     "vu": true,
-     "refus": "code_recent_requis | Inscrire ou confirmer un titre demande de confirmer que c'est bien vous. Rien n'est inscrit. | Reconnectez-vous avec votre code, puis recommencez."
-    },
-    {
-     "route": "POST /acps/{acp}/titres",
-     "vu": true,
-     "refus": "titre_insuffisant | Vous avez préparé ce titre : vous ne l'inscrivez pas et ne le confirmez pas. Rien n'est inscrit. | Demandez à une autre administratrice de le faire."
-    },
-    {
-     "route": "POST /acps/{acp}/titres",
-     "vu": true,
-     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
-    },
-    {
-     "route": "POST /acps/{acp}/titres",
-     "vu": true,
-     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
-    },
-    {
-     "route": "POST /acps/{acp}/titres",
-     "vu": true,
-     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
-    },
-    {
-     "route": "POST /acps/{acp}/titres",
-     "vu": true,
-     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
-    },
-    {
-     "route": "GET /acps/{acp}/pieces/{piece}",
-     "vu": true,
-     "refus": "titre_insuffisant | Votre titre ne permet pas de lire les pièces de gestion. | Demandez au syndic ce qu'il vous faut."
-    },
-    {
-     "route": "GET /acps/{acp}/pieces/{piece}",
-     "vu": true,
-     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
-    },
-    {
-     "route": "GET /acps/{acp}/pieces/{piece}",
-     "vu": true,
-     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
-    },
-    {
-     "route": "GET /acps/{acp}/pieces/{piece}",
-     "vu": true,
-     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+     "refus": "regle_non_respectee | Le mandat dépasse trois ans. | Le titre se prépare à nouveau, pour trois ans au plus."
     }
    ],
    "etats": [
-    "titre_a_confirmer",
-    "fiche_proposee",
     "titre_en_cours",
-    "preuves_presentes"
+    "titre_clos",
+    "champ_designe"
    ],
    "hors_droit": [],
    "defauts": []
   },
   {
-   "id": "mandat-trop-long",
+   "id": "prepare-relu",
    "lot": "1",
    "stories": [
-    "1.6"
+    "1.23"
    ],
-   "qui": "sofia",
+   "qui": "rosa",
    "role": "admin",
-   "page": "connexion",
+   "page": "titres",
    "parcours": [
     5
    ],
-   "branches": [],
+   "branches": [
+    "1/seconde-personne"
+   ],
    "appels": [
     {
-     "route": "POST /acps/{acp}/titres",
-     "vu": true,
-     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
-    },
-    {
      "route": "GET /acps/{acp}/titres",
-     "vu": false,
+     "vu": true,
      "refus": null
     },
     {
@@ -4379,14 +4701,14 @@
      "route": "GET /moi",
      "vu": false,
      "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/pieces/{piece}",
-     "vu": true,
-     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
     }
    ],
-   "etats": [],
+   "etats": [
+    "titre_a_confirmer",
+    "titre_prepare_par_soi",
+    "titre_en_cours",
+    "preuves_presentes"
+   ],
    "hors_droit": [],
    "defauts": []
   },
@@ -4553,6 +4875,11 @@
      "route": "POST /acps/{acp}/delegations",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/delegations",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -4766,6 +5093,11 @@
      "route": "POST /acps/{acp}/titres/{titre}/cloture",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/titres/{titre}/cloture",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -5151,6 +5483,7 @@
     "aucune_echeance",
     "ecart_bce",
     "annonce_preuve_manquante",
+    "annonce_en_tete",
     "annonce_titre_clos",
     "annonce_titre_inscrit",
     "aucun_depannage"
@@ -5205,6 +5538,7 @@
     "aucune_echeance",
     "ecart_bce",
     "annonce_preuve_manquante",
+    "annonce_en_tete",
     "annonce_titre_clos",
     "annonce_titre_inscrit",
     "aucun_depannage"
@@ -5261,6 +5595,7 @@
     "acp_sans_syndic",
     "ecart_bce",
     "annonce_titre_a_confirmer",
+    "annonce_en_tete",
     "annonce_titre_inscrit",
     "aucun_depannage"
    ],
@@ -5315,6 +5650,7 @@
     "mandat_echu_urgence",
     "titre_echu",
     "annonce_mandat_echu",
+    "annonce_en_tete",
     "aucun_depannage"
    ],
    "hors_droit": [],
@@ -5628,6 +5964,226 @@
    "defauts": []
   },
   {
+   "id": "annonce-tete-paul",
+   "lot": "1",
+   "stories": [
+    "3.8",
+    "3.3"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "accueil",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_convocation",
+    "annonce_en_tete",
+    "annonce_papier",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-tete-bruno",
+   "lot": "1",
+   "stories": [
+    "3.8"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "echeance",
+    "annonce_convocation",
+    "annonce_en_tete",
+    "annonce_papier",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-tete-nadia",
+   "lot": "1",
+   "stories": [
+    "3.8"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [
+    2
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_convocation",
+    "annonce_en_tete",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-passee",
+   "lot": "1",
+   "stories": [
+    "3.8"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_proces_verbal",
+    "annonce_convocation",
+    "annonce_papier",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
    "id": "aucune-annonce",
    "lot": "1",
    "stories": [
@@ -5806,6 +6362,11 @@
      "route": "POST /depannages/{depannage}/fin",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /depannages/{depannage}/fin",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -5886,7 +6447,8 @@
    "etats": [
     "depannage_ouvert",
     "aucune_echeance",
-    "annonce_depannage"
+    "annonce_depannage",
+    "annonce_en_tete"
    ],
    "hors_droit": [],
    "defauts": []
@@ -6046,12 +6608,27 @@
     {
      "route": "POST /acps/{acp}/actes-de-base",
      "vu": true,
+     "refus": "regle_non_respectee | L'acte a 19 lots en tout : la loi ne permet pas d'associations partielles en dessous de vingt. | Inscrivez l'acte sans elles."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | KoproGo ne tient pas encore les associations partielles. | Attendez une version qui les tient. Rien n'est inscrit."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/actes-de-base",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}",
@@ -6066,12 +6643,22 @@
     {
      "route": "GET /acps/{acp}",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "GET /acps/{acp}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/actes-de-base",
@@ -6094,6 +6681,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
@@ -6102,9 +6694,15 @@
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
+    "champ_designe",
     "acte_brouillon"
    ],
    "hors_droit": [],
@@ -6259,9 +6857,19 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
      "refus": "titre_insuffisant | Votre titre ne permet pas de lire les pièces de gestion. | Demandez au syndic ce qu'il vous faut."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "titre_insuffisant | Cette pièce est réservée au syndic et à la personne remboursée. Vous lisez le montant et la date du remboursement. | Demandez au syndic ce qu'il vous manque pour contrôler."
     },
     {
      "route": "GET /acps/{acp}/pieces/{piece}",
@@ -6277,6 +6885,11 @@
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -6411,6 +7024,11 @@
      "route": "PUT /acps/{acp}/actes-de-base/{acte}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "PUT /acps/{acp}/actes-de-base/{acte}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -6587,12 +7205,27 @@
     {
      "route": "POST /acps/{acp}/actes-de-base",
      "vu": true,
+     "refus": "regle_non_respectee | L'acte a 19 lots en tout : la loi ne permet pas d'associations partielles en dessous de vingt. | Inscrivez l'acte sans elles."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | KoproGo ne tient pas encore les associations partielles. | Attendez une version qui les tient. Rien n'est inscrit."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/actes-de-base",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -6736,9 +7369,19 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
      "refus": "titre_insuffisant | Votre titre ne permet pas de lire les pièces de gestion. | Demandez au syndic ce qu'il vous faut."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "titre_insuffisant | Cette pièce est réservée au syndic et à la personne remboursée. Vous lisez le montant et la date du remboursement. | Demandez au syndic ce qu'il vous manque pour contrôler."
     },
     {
      "route": "GET /acps/{acp}/pieces/{piece}",
@@ -6754,12 +7397,18 @@
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
     "acte_brouillon",
     "acte_a_valider",
-    "acte_fige"
+    "acte_fige",
+    "acte_a_venir"
    ],
    "hors_droit": [],
    "defauts": []
@@ -6838,7 +7487,8 @@
     }
    ],
    "etats": [
-    "acte_fige"
+    "acte_fige",
+    "acte_a_venir"
    ],
    "hors_droit": [],
    "defauts": []
@@ -7060,12 +7710,27 @@
     {
      "route": "POST /acps/{acp}/actes-de-base",
      "vu": true,
+     "refus": "regle_non_respectee | L'acte a 19 lots en tout : la loi ne permet pas d'associations partielles en dessous de vingt. | Inscrivez l'acte sans elles."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | KoproGo ne tient pas encore les associations partielles. | Attendez une version qui les tient. Rien n'est inscrit."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/actes-de-base",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -7340,6 +8005,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /acps/{acp}/participants/demandes",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
      "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
@@ -7352,12 +8022,22 @@
     {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -7526,12 +8206,27 @@
     {
      "route": "POST /acps/{acp}/ventes",
      "vu": true,
+     "refus": "regle_non_respectee | Il manque une information : les procédures en cours. Rien n'est donné. | Donnez un montant, une pièce ou une explication."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "regle_non_respectee | Le notaire reçoit ce dossier par un lien. | Complétez le dossier sans ce jour, puis créez le lien."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/ventes",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -7760,6 +8455,11 @@
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
      "vu": true,
+     "refus": "titre_insuffisant | Vous êtes parmi les titulaires à inscrire : vous ne le faites pas vous-même. Rien n'est inscrit. | Demandez à une autre administratrice de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
      "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
     },
     {
@@ -7790,7 +8490,7 @@
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
      "vu": true,
-     "refus": "regle_non_respectee | L'acte n'est pas après la reprise des comptes, le 1er juillet 2027. Rien n'est confirmé. | Demandez au syndic de vérifier la date de l'acte et celle de la reprise."
+     "refus": "regle_non_respectee | L'acte n'est pas après la situation de départ, datée du 1er juillet 2027. Rien n'est confirmé. | Demandez au syndic de vérifier la date de l'acte et celle de la situation de départ."
     },
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
@@ -7800,7 +8500,7 @@
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
      "vu": true,
-     "refus": "regle_non_respectee | La reprise des comptes n'est pas inscrite. Rien n'est confirmé. | Demandez au syndic d'inscrire la reprise, même à zéro, puis recommencez."
+     "refus": "regle_non_respectee | La situation de départ n'est pas inscrite. Rien n'est confirmé. | Demandez au syndic de l'inscrire, même à zéro, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
@@ -7830,12 +8530,22 @@
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
      "vu": true,
+     "refus": "regle_non_respectee | Le jour envoyé n'est pas celui du constat. Rien n'est confirmé. | Relisez la vente, puis confirmez sans ce jour."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -7921,6 +8631,11 @@
      "route": "GET /personnes",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -8034,6 +8749,11 @@
      "route": "POST /acps/{acp}/lots/{lot}/mandataire",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/mandataire",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -8427,12 +9147,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     }
@@ -8485,12 +9205,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -8522,7 +9242,9 @@
    "qui": "claire",
    "role": "syndic",
    "page": "lots",
-   "parcours": [],
+   "parcours": [
+    7
+   ],
    "branches": [],
    "appels": [
     {
@@ -8536,12 +9258,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -8554,6 +9276,56 @@
      "route": "GET /moi",
      "vu": false,
      "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "regle_non_respectee | Il manque une information : les procédures en cours. Rien n'est donné. | Donnez un montant, une pièce ou une explication."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "titre_insuffisant | Seul le syndic tient le dossier d'une vente. | Demandez au syndic de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "regle_non_respectee | Le notaire reçoit ce dossier par un lien. | Complétez le dossier sans ce jour, puis créez le lien."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "POST /acps/{acp}/ventes/{vente}/lien",
@@ -8591,34 +9363,9 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
-     "route": "POST /acps/{acp}/ventes",
+     "route": "POST /acps/{acp}/ventes/{vente}/lien",
      "vu": true,
-     "refus": "titre_insuffisant | Seul le syndic tient le dossier d'une vente. | Demandez au syndic de le faire."
-    },
-    {
-     "route": "POST /acps/{acp}/ventes",
-     "vu": true,
-     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
-    },
-    {
-     "route": "POST /acps/{acp}/ventes",
-     "vu": true,
-     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
-    },
-    {
-     "route": "POST /acps/{acp}/ventes",
-     "vu": true,
-     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
-    },
-    {
-     "route": "POST /acps/{acp}/ventes",
-     "vu": true,
-     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
-    },
-    {
-     "route": "POST /acps/{acp}/ventes",
-     "vu": true,
-     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
@@ -8678,7 +9425,7 @@
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
      "vu": true,
-     "refus": "regle_non_respectee | L'acte est daté du 1er janvier 2027, le jour de la reprise des comptes. | Vérifiez la date de l'acte. S'il est bien de ce jour-là ou d'avant, l'acheteur est le premier titulaire : corrigez les premiers titulaires du lot."
+     "refus": "regle_non_respectee | L'acte est daté du 1er janvier 2027, le jour de la situation de départ. | Vérifiez la date de l'acte. S'il est bien de ce jour-là ou d'avant, l'acheteur est le premier titulaire : corrigez les premiers titulaires du lot."
     },
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
@@ -8698,7 +9445,7 @@
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
      "vu": true,
-     "refus": "regle_non_respectee | L'exercice 2027 est clos : les premiers titulaires du lot A2 ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
+     "refus": "regle_non_respectee | L'année 2027 est close : les premiers titulaires du lot A2 ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
     },
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
@@ -8714,6 +9461,11 @@
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/ventes/{vente}",
@@ -8736,14 +9488,9 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/ventes/{vente}",
      "vu": true,
-     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
-    },
-    {
-     "route": "GET /moi/echeances",
-     "vu": true,
-     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/assemblees",
@@ -8764,10 +9511,46 @@
      "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
-    "vente_ouverte"
+    "vente_ouverte",
+    "etape_donnee"
    ],
    "hors_droit": [],
    "defauts": []
@@ -8781,16 +9564,18 @@
    "qui": "claire",
    "role": "syndic",
    "page": "connexion",
-   "parcours": [],
+   "parcours": [
+    7
+   ],
    "branches": [],
    "appels": [
     {
-     "route": "POST /acps/{acp}/ventes/{vente}/lien",
+     "route": "POST /acps/{acp}/ventes",
      "vu": true,
      "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
     },
     {
-     "route": "POST /acps/{acp}/ventes",
+     "route": "POST /acps/{acp}/ventes/{vente}/lien",
      "vu": true,
      "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
     },
@@ -8815,22 +9600,77 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": true,
      "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
     }
    ],
    "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-completer-notaire",
+   "lot": "2",
+   "stories": [
+    "6.4"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "regle_non_respectee | Le notaire reçoit ce dossier par un lien. | Complétez le dossier sans ce jour, puis créez le lien."
+    }
+   ],
+   "etats": [
+    "vente_ouverte",
+    "champ_designe"
+   ],
    "hors_droit": [],
    "defauts": []
   },
@@ -8857,12 +9697,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
-     "vu": true,
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -8910,12 +9750,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -8971,12 +9811,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
-     "vu": true,
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -9026,12 +9866,17 @@
     {
      "route": "GET /liens/{jeton}",
      "vu": true,
-     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+     "refus": "introuvable | Ce lien ne s'ouvre pas, ou plus. | Demandez un nouveau lien au syndic."
     },
     {
      "route": "GET /liens/{jeton}",
      "vu": true,
      "refus": "trop_d_essais | Trop d'essais. | Attendez quelques minutes."
+    },
+    {
+     "route": "GET /liens/{jeton}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -9081,7 +9926,7 @@
     {
      "route": "GET /liens/{jeton}",
      "vu": true,
-     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+     "refus": "introuvable | Ce lien ne s'ouvre pas, ou plus. | Demandez un nouveau lien au syndic."
     },
     {
      "route": "GET /moi",
@@ -9118,12 +9963,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -9161,6 +10006,11 @@
      "route": "DELETE /acps/{acp}/ventes/{vente}/lien",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "DELETE /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -9216,12 +10066,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -9247,7 +10097,9 @@
     }
    ],
    "etats": [
-    "vente_ouverte"
+    "etape_donnee",
+    "vente_ouverte",
+    "releves"
    ],
    "hors_droit": [],
    "defauts": []
@@ -9280,12 +10132,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -9311,7 +10163,8 @@
     }
    ],
    "etats": [
-    "vente_ouverte"
+    "vente_ouverte",
+    "releves"
    ],
    "hors_droit": [],
    "defauts": []
@@ -9339,12 +10192,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -9394,12 +10247,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -9426,7 +10279,8 @@
    ],
    "etats": [
     "vente_ouverte",
-    "procuration_a_verifier"
+    "procuration_a_verifier",
+    "releves"
    ],
    "hors_droit": [],
    "defauts": []
@@ -9493,12 +10347,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -9580,7 +10434,7 @@
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
      "vu": true,
-     "refus": "regle_non_respectee | L'acte est daté du 1er janvier 2027, le jour de la reprise des comptes. | Vérifiez la date de l'acte. S'il est bien de ce jour-là ou d'avant, l'acheteur est le premier titulaire : corrigez les premiers titulaires du lot."
+     "refus": "regle_non_respectee | L'acte est daté du 1er janvier 2027, le jour de la situation de départ. | Vérifiez la date de l'acte. S'il est bien de ce jour-là ou d'avant, l'acheteur est le premier titulaire : corrigez les premiers titulaires du lot."
     },
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
@@ -9600,7 +10454,7 @@
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
      "vu": true,
-     "refus": "regle_non_respectee | L'exercice 2027 est clos : les premiers titulaires du lot A2 ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
+     "refus": "regle_non_respectee | L'année 2027 est close : les premiers titulaires du lot A2 ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
     },
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
@@ -9616,10 +10470,17 @@
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
+    "procuration_a_verifier",
     "vente_ouverte",
+    "releves",
     "constat_remplace"
    ],
    "hors_droit": [],
@@ -9676,12 +10537,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -9709,7 +10570,9 @@
    "etats": [
     "constat_remplace",
     "vente_ouverte",
+    "releves",
     "champ_designe",
+    "etape_donnee",
     "vente_sans_suite"
    ],
    "hors_droit": [],
@@ -9749,7 +10612,8 @@
     }
    ],
    "etats": [
-    "vente_ouverte"
+    "vente_ouverte",
+    "releves"
    ],
    "hors_droit": [],
    "defauts": []
@@ -9845,12 +10709,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -9876,7 +10740,8 @@
     }
    ],
    "etats": [
-    "vente_ouverte"
+    "vente_ouverte",
+    "releves"
    ],
    "hors_droit": [],
    "defauts": []
@@ -9923,12 +10788,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -9973,12 +10838,12 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
+     "route": "GET /acps/{acp}/assemblees",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/titres",
      "vu": false,
      "refus": null
     },
@@ -9994,7 +10859,8 @@
     }
    ],
    "etats": [
-    "vente_ouverte"
+    "vente_ouverte",
+    "releves"
    ],
    "hors_droit": [],
    "defauts": []
@@ -10041,11 +10907,6 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
-     "vu": false,
-     "refus": null
-    },
-    {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
      "vu": true,
      "refus": "champ_invalide | Une correction des titulaires demande un motif. | Écrivez pourquoi."
@@ -10083,11 +10944,6 @@
     },
     {
      "route": "GET /acps/{acp}",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /moi/echeances",
      "vu": false,
      "refus": null
     },
@@ -10159,7 +11015,7 @@
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
      "vu": true,
-     "refus": "regle_non_respectee | L'acte est daté du 1er janvier 2027, le jour de la reprise des comptes. | Vérifiez la date de l'acte. S'il est bien de ce jour-là ou d'avant, l'acheteur est le premier titulaire : corrigez les premiers titulaires du lot."
+     "refus": "regle_non_respectee | L'acte est daté du 1er janvier 2027, le jour de la situation de départ. | Vérifiez la date de l'acte. S'il est bien de ce jour-là ou d'avant, l'acheteur est le premier titulaire : corrigez les premiers titulaires du lot."
     },
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
@@ -10179,7 +11035,7 @@
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
      "vu": true,
-     "refus": "regle_non_respectee | L'exercice 2027 est clos : les premiers titulaires du lot A2 ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
+     "refus": "regle_non_respectee | L'année 2027 est close : les premiers titulaires du lot A2 ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
     },
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
@@ -10195,6 +11051,11 @@
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -10249,11 +11110,6 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
-     "vu": false,
-     "refus": null
-    },
-    {
      "route": "GET /acps/{acp}/lots",
      "vu": false,
      "refus": null
@@ -10299,11 +11155,6 @@
      "refus": null
     },
     {
-     "route": "GET /moi/echeances",
-     "vu": false,
-     "refus": null
-    },
-    {
      "route": "GET /acps/{acp}/lots",
      "vu": false,
      "refus": null
@@ -10321,7 +11172,7 @@
     {
      "route": "POST /acps/{acp}/ventes/{vente}/transfert",
      "vu": true,
-     "refus": "regle_non_respectee | L'exercice 2027 est clos : les premiers titulaires du lot A2 ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
+     "refus": "regle_non_respectee | L'année 2027 est close : les premiers titulaires du lot A2 ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
     }
    ],
    "etats": [],
@@ -10363,11 +11214,6 @@
     {
      "route": "GET /acps/{acp}/ventes/{vente}",
      "vu": true,
-     "refus": null
-    },
-    {
-     "route": "GET /moi/echeances",
-     "vu": false,
      "refus": null
     },
     {
@@ -10419,13 +11265,13 @@
      "refus": null
     },
     {
-     "route": "GET /personnes",
-     "vu": true,
+     "route": "GET /acps/{acp}",
+     "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}",
-     "vu": false,
+     "route": "GET /personnes",
+     "vu": true,
      "refus": null
     },
     {
@@ -10456,12 +11302,22 @@
     {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -10531,13 +11387,13 @@
      "refus": null
     },
     {
-     "route": "GET /personnes",
-     "vu": true,
+     "route": "GET /acps/{acp}",
+     "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}",
-     "vu": false,
+     "route": "GET /personnes",
+     "vu": true,
      "refus": null
     },
     {
@@ -10568,6 +11424,11 @@
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
      "vu": true,
+     "refus": "titre_insuffisant | Vous êtes parmi les titulaires à inscrire : vous ne le faites pas vous-même. Rien n'est inscrit. | Demandez à une autre administratrice de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
      "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
     },
     {
@@ -10593,7 +11454,7 @@
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
      "vu": true,
-     "refus": "regle_non_respectee | L'acte n'est pas après la reprise des comptes, le 1er juillet 2027. Rien n'est confirmé. | Demandez au syndic de vérifier la date de l'acte et celle de la reprise."
+     "refus": "regle_non_respectee | L'acte n'est pas après la situation de départ, datée du 1er juillet 2027. Rien n'est confirmé. | Demandez au syndic de vérifier la date de l'acte et celle de la situation de départ."
     },
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
@@ -10603,7 +11464,7 @@
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
      "vu": true,
-     "refus": "regle_non_respectee | La reprise des comptes n'est pas inscrite. Rien n'est confirmé. | Demandez au syndic d'inscrire la reprise, même à zéro, puis recommencez."
+     "refus": "regle_non_respectee | La situation de départ n'est pas inscrite. Rien n'est confirmé. | Demandez au syndic de l'inscrire, même à zéro, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
@@ -10633,12 +11494,22 @@
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
      "vu": true,
+     "refus": "regle_non_respectee | Le jour envoyé n'est pas celui du constat. Rien n'est confirmé. | Relisez la vente, puis confirmez sans ce jour."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -10701,13 +11572,13 @@
      "refus": null
     },
     {
-     "route": "GET /personnes",
-     "vu": true,
+     "route": "GET /acps/{acp}",
+     "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}",
-     "vu": false,
+     "route": "GET /personnes",
+     "vu": true,
      "refus": null
     },
     {
@@ -10747,13 +11618,13 @@
      "refus": null
     },
     {
-     "route": "GET /personnes",
-     "vu": true,
+     "route": "GET /acps/{acp}",
+     "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}",
-     "vu": false,
+     "route": "GET /personnes",
+     "vu": true,
      "refus": null
     },
     {
@@ -10793,26 +11664,26 @@
      "refus": null
     },
     {
-     "route": "GET /personnes",
-     "vu": true,
-     "refus": null
-    },
-    {
      "route": "GET /acps/{acp}",
      "vu": false,
      "refus": null
     },
     {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "POST /acps/{acp}/lots/{lot}/detentions",
      "vu": true,
-     "refus": "regle_non_respectee | La reprise des comptes n'est pas inscrite. Rien n'est confirmé. | Demandez au syndic d'inscrire la reprise, même à zéro, puis recommencez."
+     "refus": "regle_non_respectee | La situation de départ n'est pas inscrite. Rien n'est confirmé. | Demandez au syndic de l'inscrire, même à zéro, puis recommencez."
     }
    ],
    "etats": [
     "vente_a_confirmer",
+    "reprise_attendue",
     "personnes_du_constat",
-    "fiche_proposee",
-    "cloture_retenue"
+    "fiche_proposee"
    ],
    "hors_droit": [],
    "defauts": []
@@ -10840,13 +11711,13 @@
      "refus": null
     },
     {
-     "route": "GET /personnes",
-     "vu": true,
+     "route": "GET /acps/{acp}",
+     "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}",
-     "vu": false,
+     "route": "GET /personnes",
+     "vu": true,
      "refus": null
     },
     {
@@ -10886,13 +11757,13 @@
      "refus": null
     },
     {
-     "route": "GET /personnes",
-     "vu": true,
+     "route": "GET /acps/{acp}",
+     "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}",
-     "vu": false,
+     "route": "GET /personnes",
+     "vu": true,
      "refus": null
     }
    ],
@@ -10927,13 +11798,13 @@
      "refus": null
     },
     {
-     "route": "GET /personnes",
-     "vu": true,
+     "route": "GET /acps/{acp}",
+     "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}",
-     "vu": false,
+     "route": "GET /personnes",
+     "vu": true,
      "refus": null
     }
    ],
@@ -10974,12 +11845,12 @@
      "refus": null
     },
     {
-     "route": "GET /personnes",
+     "route": "GET /acps/{acp}",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}",
+     "route": "GET /personnes",
      "vu": false,
      "refus": null
     },
@@ -11019,12 +11890,12 @@
      "refus": null
     },
     {
-     "route": "GET /personnes",
+     "route": "GET /acps/{acp}",
      "vu": false,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}",
+     "route": "GET /personnes",
      "vu": false,
      "refus": null
     },
@@ -11154,6 +12025,59 @@
    "defauts": []
   },
   {
+   "id": "annonce-vendeur",
+   "lot": "2",
+   "stories": [
+    "6.12"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [
+    7
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_titre_clos",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
    "id": "annonce-vente",
    "lot": "2",
    "stories": [
@@ -11208,6 +12132,7 @@
    "id": "accord-courriel",
    "lot": "3",
    "stories": [
+    "4.15",
     "4.4"
    ],
    "qui": "nadia",
@@ -11242,12 +12167,20 @@
     {
      "route": "PUT /acps/{acp}/accord-courriel",
      "vu": true,
+     "refus": "regle_non_respectee | Pour être convoqué par courriel, il faut votre accord écrit. | Joignez l'accord signé. Pour refuser, aucune pièce n'est demandée."
+    },
+    {
+     "route": "PUT /acps/{acp}/accord-courriel",
+     "vu": true,
      "refus": null
     }
    ],
    "etats": [
     "titre_en_cours",
-    "aucune_echeance"
+    "aucune_echeance",
+    "accord_absent",
+    "champ_designe",
+    "accord_donne"
    ],
    "hors_droit": [],
    "defauts": []
@@ -11256,7 +12189,7 @@
    "id": "accord-papier",
    "lot": "3",
    "stories": [
-    "4.4"
+    "4.15"
    ],
    "qui": "nadia",
    "role": "copro",
@@ -11280,11 +12213,6 @@
      "refus": null
     },
     {
-     "route": "POST /acps/{acp}/pieces",
-     "vu": true,
-     "refus": null
-    },
-    {
      "route": "PUT /acps/{acp}/accord-courriel",
      "vu": true,
      "refus": null
@@ -11292,7 +12220,9 @@
    ],
    "etats": [
     "titre_en_cours",
-    "aucune_echeance"
+    "aucune_echeance",
+    "accord_donne",
+    "accord_retire"
    ],
    "hors_droit": [],
    "defauts": []
@@ -11363,6 +12293,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /acps/{acp}/propositions",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}",
      "vu": true,
      "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
@@ -11375,6 +12310,11 @@
     {
      "route": "GET /acps/{acp}",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
@@ -11383,6 +12323,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
@@ -11391,6 +12336,11 @@
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -11614,12 +12564,22 @@
     {
      "route": "POST /acps/{acp}/requetes",
      "vu": true,
+     "refus": "regle_non_respectee | Une des personnes citées ne signe pas de requête dans cette ACP. | Choisissez les signataires dans la liste des participants."
+    },
+    {
+     "route": "POST /acps/{acp}/requetes",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/requetes",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/requetes",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -11803,6 +12763,11 @@
      "route": "GET /acps/{acp}/assemblees",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -11901,6 +12866,11 @@
      "route": "POST /acps/{acp}/assemblees",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -12003,6 +12973,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}/assemblees/{assemblee}",
      "vu": true,
      "refus": "titre_insuffisant | Le comptable externe lit les décisions, pas les assemblées. | Lisez le registre des décisions."
@@ -12021,6 +12996,11 @@
      "route": "GET /acps/{acp}/assemblees/{assemblee}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -12163,6 +13143,11 @@
      "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -12270,6 +13255,7 @@
     }
    ],
    "etats": [
+    "convoquee_en_urgence",
     "convocation_a_poster"
    ],
    "hors_droit": [],
@@ -12323,6 +13309,7 @@
    "etats": [
     "aucune_echeance",
     "annonce_convocation",
+    "annonce_en_tete",
     "aucun_depannage"
    ],
    "hors_droit": [],
@@ -12400,6 +13387,11 @@
     {
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
+     "refus": "titre_insuffisant | Cette pièce est réservée au syndic et à la personne remboursée. Vous lisez le montant et la date du remboursement. | Demandez au syndic ce qu'il vous manque pour contrôler."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
      "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
     },
     {
@@ -12411,6 +13403,11 @@
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -12552,6 +13549,11 @@
      "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -12723,6 +13725,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
      "vu": true,
      "refus": "titre_insuffisant | Seule la personne qui a convoqué tient cette séance. | Demandez-lui de le noter."
@@ -12746,6 +13753,11 @@
      "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -12834,6 +13846,11 @@
     {
      "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
      "vu": true,
+     "refus": "etat_change | Cet envoi a déjà été reçu avec d'autres votes. Rien n'a changé. | Relisez les votes notés, puis corrigez-les au besoin."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
      "refus": "regle_non_respectee | Ce copropriétaire ne vote pas sur sa propre mission. | Retirez son bulletin."
     },
     {
@@ -12845,6 +13862,11 @@
      "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -13001,6 +14023,11 @@
     {
      "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
      "vu": true,
+     "refus": "etat_change | Cet envoi a déjà été reçu avec d'autres votes. Rien n'a changé. | Relisez les votes notés, puis corrigez-les au besoin."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
      "refus": "regle_non_respectee | Ce copropriétaire ne vote pas sur sa propre mission. | Retirez son bulletin."
     },
     {
@@ -13012,10 +14039,16 @@
      "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
-    "vote_corrige"
+    "vote_corrige",
+    "ancien_resultat"
    ],
    "hors_droit": [],
    "defauts": []
@@ -13130,7 +14163,7 @@
    "id": "corriger-presence",
    "lot": "3",
    "stories": [
-    "4.6"
+    "4.14"
    ],
    "qui": "bruno",
    "role": "syndic",
@@ -13160,9 +14193,50 @@
     }
    ],
    "etats": [
+    "presence_apercu",
     "vote_tombe",
     "quorum_manque",
     "seconde_seance"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "corriger-heure",
+   "lot": "3",
+   "stories": [
+    "4.14"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "assemblee",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "presence_apercu",
+    "presence_corrigee"
    ],
    "hors_droit": [],
    "defauts": []
@@ -13205,43 +14279,6 @@
    "defauts": []
   },
   {
-   "id": "voter-mission-refus",
-   "lot": "3",
-   "stories": [
-    "4.7"
-   ],
-   "qui": "bruno",
-   "role": "syndic",
-   "page": "assemblee",
-   "parcours": [],
-   "branches": [],
-   "appels": [
-    {
-     "route": "GET /acps/{acp}/assemblees/{assemblee}",
-     "vu": true,
-     "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /moi",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
-     "vu": true,
-     "refus": "regle_non_respectee | Ce copropriétaire ne vote pas sur sa propre mission. | Retirez son bulletin."
-    }
-   ],
-   "etats": [],
-   "hors_droit": [],
-   "defauts": []
-  },
-  {
    "id": "voter-mission",
    "lot": "3",
    "stories": [
@@ -13274,7 +14311,9 @@
      "refus": null
     }
    ],
-   "etats": [],
+   "etats": [
+    "hors_du_vote"
+   ],
    "hors_droit": [],
    "defauts": []
   },
@@ -13573,13 +14612,19 @@
      "refus": null
     },
     {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": false,
+     "refus": null
+    },
+    {
      "route": "POST /acps/{acp}/assemblees",
      "vu": true,
      "refus": "regle_non_respectee | La seconde séance est trop proche. | Choisissez une date quinze jours après au moins."
     }
    ],
    "etats": [
-    "seconde_seance"
+    "seconde_seance",
+    "champ_designe"
    ],
    "hors_droit": [],
    "defauts": []
@@ -13616,12 +14661,12 @@
      "refus": null
     },
     {
-     "route": "POST /acps/{acp}/assemblees",
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
      "vu": true,
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "route": "POST /acps/{acp}/assemblees",
      "vu": true,
      "refus": null
     }
@@ -13743,6 +14788,11 @@
     },
     {
      "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
      "vu": false,
      "refus": null
     }
@@ -13867,10 +14917,16 @@
      "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
-    "pv_a_signer"
+    "pv_a_signer",
+    "champ_designe"
    ],
    "hors_droit": [],
    "defauts": []
@@ -14309,6 +15365,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}",
      "vu": true,
      "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
@@ -14321,6 +15382,11 @@
     {
      "route": "GET /acps/{acp}",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
@@ -14329,6 +15395,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
@@ -14337,6 +15408,11 @@
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/pieces/{piece}",
@@ -14346,6 +15422,11 @@
     {
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
+     "refus": "titre_insuffisant | Cette pièce est réservée au syndic et à la personne remboursée. Vous lisez le montant et la date du remboursement. | Demandez au syndic ce qu'il vous manque pour contrôler."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
      "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
     },
     {
@@ -14359,9 +15440,14 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}/preuve",
      "vu": true,
-     "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
+     "refus": "titre_insuffisant | Votre délégation ne permet pas de vérifier la preuve. | Demandez au syndic d'ajouter la lecture des comptes à votre délégation : elle ouvre aussi la preuve."
     },
     {
      "route": "GET /acps/{acp}/preuve",
@@ -14377,6 +15463,11 @@
      "route": "GET /acps/{acp}/preuve",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/preuve",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -14546,6 +15637,11 @@
      "route": "POST /acps/{acp}/jugements",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -14862,6 +15958,11 @@
      "route": "POST /acps/{acp}/jugements",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -14969,12 +16070,22 @@
     {
      "route": "POST /acps/{acp}/pieces",
      "vu": true,
-     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+     "refus": "champ_invalide | Ce fichier n'est ni un PDF, ni un JPEG, ni un PNG. | Choisissez un fichier d'un de ces trois types."
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": true,
+     "refus": "champ_invalide | Ce fichier dépasse 20 Mo. | Choisissez un fichier plus petit."
     },
     {
      "route": "POST /acps/{acp}/pieces",
      "vu": true,
      "refus": "quota_atteint | Avec ce fichier, les pièces de cette ACP dépasseraient 5 Go. | Rien n'est gardé de ce dépôt. Les autres pièces se lisent toujours. Déposez un fichier plus petit, ou prévenez l'administratrice."
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": true,
+     "refus": "champ_invalide | Une pièce de remboursement est toujours privée, et KoproGo fixe qui la lit. Rien n'est gardé de ce dépôt. | Choisissez « privée », sans choisir de lecteur."
     },
     {
      "route": "POST /acps/{acp}/pieces",
@@ -14985,6 +16096,11 @@
      "route": "POST /acps/{acp}/pieces",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "POST /acps/{acp}/litiges",
@@ -15017,6 +16133,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}",
      "vu": true,
      "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
@@ -15029,6 +16150,11 @@
     {
      "route": "GET /acps/{acp}",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
@@ -15037,6 +16163,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
@@ -15045,6 +16176,11 @@
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/pieces",
@@ -15067,6 +16203,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}/pieces",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
      "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
@@ -15079,12 +16220,22 @@
     {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/titres",
@@ -15099,12 +16250,22 @@
     {
      "route": "GET /acps/{acp}/titres",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "GET /acps/{acp}/titres",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/litiges",
@@ -15127,9 +16288,19 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
      "refus": "titre_insuffisant | Votre titre ne permet pas de lire les pièces de gestion. | Demandez au syndic ce qu'il vous faut."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "titre_insuffisant | Cette pièce est réservée au syndic et à la personne remboursée. Vous lisez le montant et la date du remboursement. | Demandez au syndic ce qu'il vous manque pour contrôler."
     },
     {
      "route": "GET /acps/{acp}/pieces/{piece}",
@@ -15145,6 +16316,11 @@
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -15283,16 +16459,6 @@
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/lots",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/titres",
-     "vu": false,
-     "refus": null
-    },
-    {
      "route": "GET /acps/{acp}/litiges",
      "vu": true,
      "refus": null
@@ -15417,6 +16583,11 @@
      "route": "POST /acps/{acp}/jugements",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/jugements",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -15667,6 +16838,11 @@
      "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/assemblees/{assemblee}/points",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -16072,7 +17248,47 @@
     }
    ],
    "etats": [
-    "convocation_a_poster"
+    "convocation_a_poster",
+    "adresse_du_recommande"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "paul-adresse",
+   "lot": "3",
+   "stories": [
+    "6.29"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "assemblee",
+   "parcours": [
+    6
+   ],
+   "branches": [
+    "6/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/assemblees/{assemblee}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "convocation_a_poster",
+    "adresse_du_recommande"
    ],
    "hors_droit": [],
    "defauts": []
@@ -16363,6 +17579,7 @@
     "mandat_echu_urgence",
     "titre_echu",
     "annonce_mandat_echu",
+    "annonce_en_tete",
     "aucun_depannage"
    ],
    "hors_droit": [],
@@ -16422,7 +17639,7 @@
     {
      "route": "POST /acps/{acp}/charges",
      "vu": true,
-     "refus": "titre_insuffisant | Votre titre ne permet pas d'encoder une charge. | Demandez au syndic de le faire."
+     "refus": "titre_insuffisant | Votre titre ne permet pas d'encoder une facture. | Demandez au syndic de le faire."
     },
     {
      "route": "POST /acps/{acp}/charges",
@@ -16442,17 +17659,27 @@
     {
      "route": "POST /acps/{acp}/charges",
      "vu": true,
-     "refus": "champ_invalide | Une note de crédit cite la charge qu'elle corrige. | Choisissez cette charge."
+     "refus": "champ_invalide | Une note de crédit cite la facture qu'elle corrige. | Choisissez cette facture."
     },
     {
      "route": "POST /acps/{acp}/charges",
      "vu": true,
-     "refus": "regle_non_respectee | Les notes de crédit de cette charge dépasseraient son montant, 100,01 €. | Vérifiez le montant et la charge citée."
+     "refus": "regle_non_respectee | Les notes de crédit de cette facture dépasseraient son montant, 100,01 €. | Vérifiez le montant et la facture citée."
     },
     {
      "route": "POST /acps/{acp}/charges",
      "vu": true,
-     "refus": "regle_non_respectee | Ce contrat a été remplacé : il ne fonde plus aucune charge. | Citez le contrat qui le remplace."
+     "refus": "regle_non_respectee | Ce contrat a été remplacé : il ne fonde plus aucune facture. | Citez le contrat qui le remplace."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "champ_invalide | Votre mandat est terminé : seule une dépense urgente s'encode, avec un motif. | Écrivez pourquoi c'est urgent."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette facture est déjà dans la situation de départ, comme somme à payer. | Payez-la depuis la situation de départ, sans l'encoder."
     },
     {
      "route": "POST /acps/{acp}/charges",
@@ -16463,6 +17690,11 @@
      "route": "POST /acps/{acp}/charges",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}",
@@ -16477,6 +17709,11 @@
     {
      "route": "GET /acps/{acp}",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
@@ -16485,6 +17722,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}/exercices/{exercice}",
      "vu": true,
      "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
@@ -16503,6 +17745,11 @@
      "route": "GET /acps/{acp}/exercices/{exercice}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/exercices/{exercice}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /moi",
@@ -16515,6 +17762,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}/charges",
      "vu": true,
      "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
@@ -16535,6 +17787,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}/charges",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
      "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
@@ -16547,12 +17804,22 @@
     {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -16677,6 +17944,11 @@
     {
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
+     "refus": "titre_insuffisant | Cette pièce est réservée au syndic et à la personne remboursée. Vous lisez le montant et la date du remboursement. | Demandez au syndic ce qu'il vous manque pour contrôler."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
      "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
     },
     {
@@ -16688,6 +17960,11 @@
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -16852,17 +18129,17 @@
     {
      "route": "POST /acps/{acp}/reprise",
      "vu": true,
-     "refus": "regle_non_respectee | L'exercice 2027 est clos : la reprise ne se corrige plus. | Gardez la reprise inscrite."
+     "refus": "regle_non_respectee | L'année 2027 est close : la situation de départ ne se corrige plus. | Gardez la situation de départ inscrite."
     },
     {
      "route": "POST /acps/{acp}/reprise",
      "vu": true,
-     "refus": "regle_non_respectee | Un transfert du lot A2 est confirmé : la reprise ne se corrige plus. | Gardez la reprise inscrite."
+     "refus": "regle_non_respectee | Un transfert du lot A2 est confirmé : la situation de départ ne se corrige plus. | Gardez la situation de départ inscrite."
     },
     {
      "route": "POST /acps/{acp}/reprise",
      "vu": true,
-     "refus": "regle_non_respectee | Un paiement du 12 mars 2027 est déjà inscrit : la reprise ne peut pas être datée du 1er avril 2027. | Datez la reprise du 12 mars 2027 au plus tard."
+     "refus": "regle_non_respectee | Un paiement du 12 mars 2027 est déjà inscrit : la situation de départ ne peut pas être datée du 1er avril 2027. | Datez-la du 12 mars 2027 au plus tard."
     },
     {
      "route": "POST /acps/{acp}/reprise",
@@ -16873,6 +18150,11 @@
      "route": "POST /acps/{acp}/reprise",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/reprise",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -16967,17 +18249,17 @@
     {
      "route": "POST /acps/{acp}/reprise",
      "vu": true,
-     "refus": "regle_non_respectee | L'exercice 2027 est clos : la reprise ne se corrige plus. | Gardez la reprise inscrite."
+     "refus": "regle_non_respectee | L'année 2027 est close : la situation de départ ne se corrige plus. | Gardez la situation de départ inscrite."
     },
     {
      "route": "POST /acps/{acp}/reprise",
      "vu": true,
-     "refus": "regle_non_respectee | Un transfert du lot A2 est confirmé : la reprise ne se corrige plus. | Gardez la reprise inscrite."
+     "refus": "regle_non_respectee | Un transfert du lot A2 est confirmé : la situation de départ ne se corrige plus. | Gardez la situation de départ inscrite."
     },
     {
      "route": "POST /acps/{acp}/reprise",
      "vu": true,
-     "refus": "regle_non_respectee | Un paiement du 12 mars 2027 est déjà inscrit : la reprise ne peut pas être datée du 1er avril 2027. | Datez la reprise du 12 mars 2027 au plus tard."
+     "refus": "regle_non_respectee | Un paiement du 12 mars 2027 est déjà inscrit : la situation de départ ne peut pas être datée du 1er avril 2027. | Datez-la du 12 mars 2027 au plus tard."
     },
     {
      "route": "POST /acps/{acp}/reprise",
@@ -16988,6 +18270,11 @@
      "route": "POST /acps/{acp}/reprise",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/reprise",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -17065,7 +18352,43 @@
     }
    ],
    "etats": [
-    "reprise_remplacee"
+    "reprise_remplacee",
+    "reprise_ancienne"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "reprise-lue-nadia",
+   "lot": "4",
+   "stories": [
+    "2.9"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "comptes",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/exercices/{exercice}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "reprise_remplacee",
+    "reprise_ancienne"
    ],
    "hors_droit": [],
    "defauts": []
@@ -17105,7 +18428,7 @@
     {
      "route": "POST /acps/{acp}/reprise",
      "vu": true,
-     "refus": "regle_non_respectee | L'exercice 2027 est clos : la reprise ne se corrige plus. | Gardez la reprise inscrite."
+     "refus": "regle_non_respectee | L'année 2027 est close : la situation de départ ne se corrige plus. | Gardez la situation de départ inscrite."
     }
    ],
    "etats": [
@@ -17255,7 +18578,7 @@
     {
      "route": "POST /acps/{acp}/charges/{charge}/paiement",
      "vu": true,
-     "refus": "regle_non_respectee | L'IBAN n'est pas celui de la charge validée. | Annulez la charge et encodez-en une nouvelle."
+     "refus": "regle_non_respectee | Le numéro de compte n'est pas celui de la facture validée. | Annulez la facture et encodez-en une nouvelle."
     },
     {
      "route": "POST /acps/{acp}/charges/{charge}/paiement",
@@ -17268,9 +18591,14 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /acps/{acp}/charges/{charge}/paiement",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "POST /acps/{acp}/charges",
      "vu": true,
-     "refus": "titre_insuffisant | Votre titre ne permet pas d'encoder une charge. | Demandez au syndic de le faire."
+     "refus": "titre_insuffisant | Votre titre ne permet pas d'encoder une facture. | Demandez au syndic de le faire."
     },
     {
      "route": "POST /acps/{acp}/charges",
@@ -17290,17 +18618,27 @@
     {
      "route": "POST /acps/{acp}/charges",
      "vu": true,
-     "refus": "champ_invalide | Une note de crédit cite la charge qu'elle corrige. | Choisissez cette charge."
+     "refus": "champ_invalide | Une note de crédit cite la facture qu'elle corrige. | Choisissez cette facture."
     },
     {
      "route": "POST /acps/{acp}/charges",
      "vu": true,
-     "refus": "regle_non_respectee | Les notes de crédit de cette charge dépasseraient son montant, 100,01 €. | Vérifiez le montant et la charge citée."
+     "refus": "regle_non_respectee | Les notes de crédit de cette facture dépasseraient son montant, 100,01 €. | Vérifiez le montant et la facture citée."
     },
     {
      "route": "POST /acps/{acp}/charges",
      "vu": true,
-     "refus": "regle_non_respectee | Ce contrat a été remplacé : il ne fonde plus aucune charge. | Citez le contrat qui le remplace."
+     "refus": "regle_non_respectee | Ce contrat a été remplacé : il ne fonde plus aucune facture. | Citez le contrat qui le remplace."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "champ_invalide | Votre mandat est terminé : seule une dépense urgente s'encode, avec un motif. | Écrivez pourquoi c'est urgent."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette facture est déjà dans la situation de départ, comme somme à payer. | Payez-la depuis la situation de départ, sans l'encoder."
     },
     {
      "route": "POST /acps/{acp}/charges",
@@ -17311,6 +18649,11 @@
      "route": "POST /acps/{acp}/charges",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/contrats",
@@ -17331,6 +18674,11 @@
      "route": "GET /acps/{acp}/contrats",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/contrats",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -17494,7 +18842,7 @@
     {
      "route": "POST /acps/{acp}/regles",
      "vu": true,
-     "refus": "regle_non_respectee | Un appel ou une charge est déjà inscrit : le début de l'exercice ne change plus. | Gardez le début d'exercice inscrit."
+     "refus": "regle_non_respectee | Un appel ou une facture est déjà inscrit : le début de l'année comptable ne change plus. | Gardez le début d'année inscrit."
     },
     {
      "route": "POST /acps/{acp}/regles",
@@ -17505,6 +18853,11 @@
      "route": "POST /acps/{acp}/regles",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/regles",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/regles",
@@ -17525,6 +18878,11 @@
      "route": "GET /acps/{acp}/regles",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/regles",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -17699,6 +19057,7 @@
    "etats": [
     "aucune_echeance",
     "annonce_compte_de_l_acp",
+    "annonce_en_tete",
     "aucun_depannage"
    ],
    "hors_droit": [],
@@ -17770,6 +19129,11 @@
      "route": "POST /acps/{acp}/contrats",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/contrats",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -17905,6 +19269,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "POST /acps/{acp}/contrats/{contrat}/evaluations",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "POST /acps/{acp}/contrats",
      "vu": true,
      "refus": "titre_insuffisant | Seul le syndic inscrit un contrat. | Demandez au syndic de le faire."
@@ -17938,6 +19307,11 @@
      "route": "POST /acps/{acp}/contrats",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/contrats",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -18115,7 +19489,7 @@
     {
      "route": "POST /acps/{acp}/budgets",
      "vu": true,
-     "refus": "regle_non_respectee | Ce budget est déjà appelé : il ne se remplace plus. | Gardez-le. La clôture corrigera l'écart."
+     "refus": "regle_non_respectee | Ce budget est déjà appelé : il ne se remplace plus. | Gardez-le. L'écart se corrigera quand l'année sera close."
     },
     {
      "route": "POST /acps/{acp}/budgets",
@@ -18131,6 +19505,11 @@
      "route": "POST /acps/{acp}/budgets",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/budgets",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -18321,7 +19700,7 @@
     {
      "route": "POST /acps/{acp}/budgets",
      "vu": true,
-     "refus": "regle_non_respectee | Ce budget est déjà appelé : il ne se remplace plus. | Gardez-le. La clôture corrigera l'écart."
+     "refus": "regle_non_respectee | Ce budget est déjà appelé : il ne se remplace plus. | Gardez-le. L'écart se corrigera quand l'année sera close."
     },
     {
      "route": "POST /acps/{acp}/budgets",
@@ -18337,6 +19716,11 @@
      "route": "POST /acps/{acp}/budgets",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/budgets",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -18793,7 +20177,12 @@
     {
      "route": "POST /acps/{acp}/charges/{charge}/annulation",
      "vu": true,
-     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+     "refus": "champ_invalide | Une annulation demande un motif. | Écrivez pourquoi."
+    },
+    {
+     "route": "POST /acps/{acp}/charges/{charge}/annulation",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette facture est payée : elle ne s'annule plus. | Si le fournisseur rend l'argent, encodez une note de crédit."
     },
     {
      "route": "POST /acps/{acp}/charges/{charge}/annulation",
@@ -18804,6 +20193,11 @@
      "route": "POST /acps/{acp}/charges/{charge}/annulation",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/charges/{charge}/annulation",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -19002,7 +20396,7 @@
     {
      "route": "POST /acps/{acp}/charges/{charge}/validation",
      "vu": true,
-     "refus": "regle_non_respectee | La charge ne dit pas ce qui la fonde. | Citez un budget, une décision ou l'acte conservatoire."
+     "refus": "regle_non_respectee | La facture ne dit pas ce qui la fonde. | Citez un budget, une décision ou l'acte conservatoire."
     },
     {
      "route": "POST /acps/{acp}/charges/{charge}/validation",
@@ -19013,6 +20407,11 @@
      "route": "POST /acps/{acp}/charges/{charge}/validation",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/charges/{charge}/validation",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -19337,11 +20736,12 @@
     {
      "route": "POST /acps/{acp}/charges/{charge}/paiement",
      "vu": true,
-     "refus": "regle_non_respectee | L'IBAN n'est pas celui de la charge validée. | Annulez la charge et encodez-en une nouvelle."
+     "refus": "regle_non_respectee | Le numéro de compte n'est pas celui de la facture validée. | Annulez la facture et encodez-en une nouvelle."
     }
    ],
    "etats": [
-    "iban_nouveau"
+    "iban_nouveau",
+    "champ_designe"
    ],
    "hors_droit": [],
    "defauts": []
@@ -19446,7 +20846,7 @@
     {
      "route": "POST /acps/{acp}/charges",
      "vu": true,
-     "refus": "titre_insuffisant | Votre titre ne permet pas d'encoder une charge. | Demandez au syndic de le faire."
+     "refus": "titre_insuffisant | Votre titre ne permet pas d'encoder une facture. | Demandez au syndic de le faire."
     },
     {
      "route": "POST /acps/{acp}/charges",
@@ -19466,17 +20866,27 @@
     {
      "route": "POST /acps/{acp}/charges",
      "vu": true,
-     "refus": "champ_invalide | Une note de crédit cite la charge qu'elle corrige. | Choisissez cette charge."
+     "refus": "champ_invalide | Une note de crédit cite la facture qu'elle corrige. | Choisissez cette facture."
     },
     {
      "route": "POST /acps/{acp}/charges",
      "vu": true,
-     "refus": "regle_non_respectee | Les notes de crédit de cette charge dépasseraient son montant, 100,01 €. | Vérifiez le montant et la charge citée."
+     "refus": "regle_non_respectee | Les notes de crédit de cette facture dépasseraient son montant, 100,01 €. | Vérifiez le montant et la facture citée."
     },
     {
      "route": "POST /acps/{acp}/charges",
      "vu": true,
-     "refus": "regle_non_respectee | Ce contrat a été remplacé : il ne fonde plus aucune charge. | Citez le contrat qui le remplace."
+     "refus": "regle_non_respectee | Ce contrat a été remplacé : il ne fonde plus aucune facture. | Citez le contrat qui le remplace."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "champ_invalide | Votre mandat est terminé : seule une dépense urgente s'encode, avec un motif. | Écrivez pourquoi c'est urgent."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette facture est déjà dans la situation de départ, comme somme à payer. | Payez-la depuis la situation de départ, sans l'encoder."
     },
     {
      "route": "POST /acps/{acp}/charges",
@@ -19487,6 +20897,11 @@
      "route": "POST /acps/{acp}/charges",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/charges",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -19740,12 +21155,27 @@
     {
      "route": "POST /acps/{acp}/appels",
      "vu": true,
+     "refus": "regle_non_respectee | Avril 2027 est déjà appelé pour ce budget. | Choisissez des mois qui ne sont pas encore appelés."
+    },
+    {
+     "route": "POST /acps/{acp}/appels",
+     "vu": true,
+     "refus": "regle_non_respectee | L'ancien compte sert encore jusqu'au 10 mars 2027 : aucun appel n'est renvoyé. | Recommencez à partir du 10 mars 2027."
+    },
+    {
+     "route": "POST /acps/{acp}/appels",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/appels",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/appels",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/appels",
@@ -19766,6 +21196,11 @@
      "route": "GET /acps/{acp}/appels",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/appels",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -19852,6 +21287,7 @@
    "etats": [
     "aucune_echeance",
     "annonce_appel",
+    "annonce_en_tete",
     "aucun_depannage"
    ],
    "hors_droit": [],
@@ -19869,6 +21305,39 @@
    "parcours": [
     4
    ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/appels",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "appels-nadia-a-part",
+   "lot": "4",
+   "stories": [
+    "5.6",
+    "5.22"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "comptes",
+   "parcours": [],
    "branches": [],
    "appels": [
     {
@@ -20057,12 +21526,27 @@
     {
      "route": "POST /acps/{acp}/appels",
      "vu": true,
+     "refus": "regle_non_respectee | Avril 2027 est déjà appelé pour ce budget. | Choisissez des mois qui ne sont pas encore appelés."
+    },
+    {
+     "route": "POST /acps/{acp}/appels",
+     "vu": true,
+     "refus": "regle_non_respectee | L'ancien compte sert encore jusqu'au 10 mars 2027 : aucun appel n'est renvoyé. | Recommencez à partir du 10 mars 2027."
+    },
+    {
+     "route": "POST /acps/{acp}/appels",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/appels",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/appels",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -20208,12 +21692,37 @@
     {
      "route": "POST /acps/{acp}/encaissements",
      "vu": true,
+     "refus": "regle_non_respectee | Dites si ce compte est celui d'où l'argent est venu. | Choisissez « compte d'origine » ou « autre compte ». Rien n'est parti."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "regle_non_respectee | Rendre un avoir sur un autre compte demande une demande écrite de la personne. Rien n'est parti. | Joignez sa demande écrite, ou choisissez le compte d'où l'argent est venu."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "regle_non_respectee | Vous n'avez pas dit quand vous avez confirmé cette demande avec la personne. Rien n'est parti. | Confirmez la demande par un autre moyen, avec des coordonnées que vous aviez déjà, puis notez la date."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette pièce ne peut pas prouver un remboursement. Rien n'est parti. | Déposez-la avec la nature « remboursement », puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/encaissements",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "POST /acps/{acp}/encaissements/{encaissement}/annulation",
@@ -20244,6 +21753,11 @@
      "route": "POST /acps/{acp}/encaissements/{encaissement}/annulation",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements/{encaissement}/annulation",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -20364,7 +21878,7 @@
    "id": "loyer",
    "lot": "4",
    "stories": [
-    "5.14"
+    "5.21"
    ],
    "qui": "karim",
    "role": "comptable",
@@ -20400,7 +21914,9 @@
      "refus": null
     }
    ],
-   "etats": [],
+   "etats": [
+    "argent_sans_lot"
+   ],
    "hors_droit": [],
    "defauts": []
   },
@@ -20408,7 +21924,7 @@
    "id": "assurance",
    "lot": "4",
    "stories": [
-    "5.14"
+    "5.21"
    ],
    "qui": "bruno",
    "role": "syndic",
@@ -20479,15 +21995,42 @@
     {
      "route": "POST /acps/{acp}/encaissements",
      "vu": true,
+     "refus": "regle_non_respectee | Dites si ce compte est celui d'où l'argent est venu. | Choisissez « compte d'origine » ou « autre compte ». Rien n'est parti."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "regle_non_respectee | Rendre un avoir sur un autre compte demande une demande écrite de la personne. Rien n'est parti. | Joignez sa demande écrite, ou choisissez le compte d'où l'argent est venu."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "regle_non_respectee | Vous n'avez pas dit quand vous avez confirmé cette demande avec la personne. Rien n'est parti. | Confirmez la demande par un autre moyen, avec des coordonnées que vous aviez déjà, puis notez la date."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette pièce ne peut pas prouver un remboursement. Rien n'est parti. | Déposez-la avec la nature « remboursement », puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/encaissements",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
-   "etats": [],
+   "etats": [
+    "argent_sans_lot"
+   ],
    "hors_droit": [],
    "defauts": []
   },
@@ -20495,7 +22038,7 @@
    "id": "assurance",
    "lot": "4",
    "stories": [
-    "5.14"
+    "5.21"
    ],
    "qui": "bruno",
    "role": "syndic",
@@ -20514,10 +22057,54 @@
    "defauts": []
   },
   {
-   "id": "virement",
+   "id": "interet",
    "lot": "4",
    "stories": [
-    "5.14"
+    "5.21"
+   ],
+   "qui": "karim",
+   "role": "comptable",
+   "page": "comptes",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/exercices/{exercice}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "argent_sans_lot"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "fournisseur-rend",
+   "lot": "4",
+   "stories": [
+    "5.21"
    ],
    "qui": "bruno",
    "role": "syndic",
@@ -20551,7 +22138,97 @@
      "refus": null
     }
    ],
-   "etats": [],
+   "etats": [
+    "argent_sans_lot"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "tiers-refuse",
+   "lot": "4",
+   "stories": [
+    "5.21"
+   ],
+   "qui": "karim",
+   "role": "comptable",
+   "page": "comptes",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/exercices/{exercice}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    }
+   ],
+   "etats": [
+    "champ_designe"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "virement",
+   "lot": "4",
+   "stories": [
+    "5.21"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "comptes",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/exercices/{exercice}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "argent_sans_lot"
+   ],
    "hors_droit": [],
    "defauts": []
   },
@@ -20590,6 +22267,16 @@
      "refus": null
     },
     {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "regle_non_respectee | Vous n'avez pas dit quand vous avez confirmé cette demande avec la personne. Rien n'est parti. | Confirmez la demande par un autre moyen, avec des coordonnées que vous aviez déjà, puis notez la date."
+    },
+    {
      "route": "POST /acps/{acp}/encaissements",
      "vu": true,
      "refus": null
@@ -20632,12 +22319,112 @@
     {
      "route": "POST /acps/{acp}/encaissements",
      "vu": true,
+     "refus": "regle_non_respectee | Dites si ce compte est celui d'où l'argent est venu. | Choisissez « compte d'origine » ou « autre compte ». Rien n'est parti."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "regle_non_respectee | Rendre un avoir sur un autre compte demande une demande écrite de la personne. Rien n'est parti. | Joignez sa demande écrite, ou choisissez le compte d'où l'argent est venu."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette pièce ne peut pas prouver un remboursement. Rien n'est parti. | Déposez-la avec la nature « remboursement », puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/encaissements",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    }
+   ],
+   "etats": [
+    "champ_designe",
+    "avoir",
+    "autre_compte"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "rembourser",
+   "lot": "4",
+   "stories": [
+    "5.14"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    10
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "rembourser-origine",
+   "lot": "4",
+   "stories": [
+    "5.14"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "comptes",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/exercices/{exercice}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": null
     }
    ],
    "etats": [
@@ -20647,26 +22434,51 @@
    "defauts": []
   },
   {
-   "id": "rembourser",
+   "id": "rembourser-especes",
    "lot": "4",
    "stories": [
     "5.14"
    ],
    "qui": "bruno",
    "role": "syndic",
-   "page": "connexion",
-   "parcours": [
-    10
-   ],
+   "page": "comptes",
+   "parcours": [],
    "branches": [],
    "appels": [
     {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/exercices/{exercice}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": true,
+     "refus": null
+    },
+    {
      "route": "POST /acps/{acp}/encaissements",
      "vu": true,
-     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+     "refus": null
     }
    ],
-   "etats": [],
+   "etats": [
+    "avoir"
+   ],
    "hors_droit": [],
    "defauts": []
   },
@@ -20679,6 +22491,44 @@
    "qui": "paul",
    "role": "conseil",
    "page": "comptes",
+   "parcours": [
+    10
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/exercices/{exercice}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "avoir",
+    "autre_compte",
+    "piece_reservee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "nadia-voit-rendu",
+   "lot": "4",
+   "stories": [
+    "5.14"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "comptes",
    "parcours": [],
    "branches": [],
    "appels": [
@@ -20699,7 +22549,164 @@
     }
    ],
    "etats": [
-    "avoir"
+    "avoir",
+    "autre_compte",
+    "piece_reservee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-rendu",
+   "lot": "4",
+   "stories": [
+    "5.14"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "accueil",
+   "parcours": [
+    10
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_avoir_rendu",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-rendu-origine",
+   "lot": "4",
+   "stories": [
+    "5.14"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_avoir_rendu",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-rendu-especes",
+   "lot": "4",
+   "stories": [
+    "5.14"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_avoir_rendu",
+    "aucun_depannage"
    ],
    "hors_droit": [],
    "defauts": []
@@ -20925,12 +22932,22 @@
     {
      "route": "GET /acps/{acp}",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "GET /acps/{acp}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     },
     {
      "route": "GET /acps/{acp}/ma-part",
@@ -20953,6 +22970,11 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "GET /acps/{acp}/ma-part",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
@@ -20961,6 +22983,11 @@
      "route": "GET /moi",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -21015,43 +23042,8 @@
    "id": "part-depart",
    "lot": "4",
    "stories": [
-    "5.10"
-   ],
-   "qui": "nadia",
-   "role": "copro",
-   "page": "ma-part",
-   "parcours": [],
-   "branches": [],
-   "appels": [
-    {
-     "route": "GET /acps/{acp}",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/ma-part",
-     "vu": true,
-     "refus": null
-    },
-    {
-     "route": "GET /moi",
-     "vu": false,
-     "refus": null
-    }
-   ],
-   "etats": [
-    "aucune_ligne"
-   ],
-   "hors_droit": [],
-   "defauts": []
-  },
-  {
-   "id": "part-a-payer",
-   "lot": "4",
-   "stories": [
-    "5.6",
-    "5.8",
-    "5.10"
+    "5.10",
+    "5.22"
    ],
    "qui": "nadia",
    "role": "copro",
@@ -21082,6 +23074,11 @@
     {
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
+     "refus": "titre_insuffisant | Cette pièce est réservée au syndic et à la personne remboursée. Vous lisez le montant et la date du remboursement. | Demandez au syndic ce qu'il vous manque pour contrôler."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
      "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
     },
     {
@@ -21093,21 +23090,26 @@
      "route": "GET /acps/{acp}/pieces/{piece}",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
+    "somme_sans_appel",
     "solde_repris"
    ],
    "hors_droit": [],
    "defauts": []
   },
   {
-   "id": "part-a-payer",
+   "id": "part-depart",
    "lot": "4",
    "stories": [
-    "5.6",
-    "5.8",
-    "5.10"
+    "5.10",
+    "5.22"
    ],
    "qui": "nadia",
    "role": "copro",
@@ -21141,10 +23143,84 @@
    "defauts": []
   },
   {
+   "id": "part-depart-payee",
+   "lot": "4",
+   "stories": [
+    "5.7",
+    "5.22"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "ma-part",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/ma-part",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "solde_repris"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "part-a-payer",
+   "lot": "4",
+   "stories": [
+    "5.6",
+    "5.8",
+    "5.10",
+    "5.22"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "ma-part",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/ma-part",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "somme_sans_appel",
+    "solde_repris"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
    "id": "part-nadia",
    "lot": "4",
    "stories": [
     "5.6",
+    "5.7",
     "5.8",
     "5.10"
    ],
@@ -21226,12 +23302,22 @@
     {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
+     "refus": "champ_invalide | Cette date n'est pas encore arrivée. | Choisissez aujourd'hui, ou un jour passé."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
      "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
     },
     {
      "route": "GET /acps/{acp}/lots",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -21408,7 +23494,8 @@
     }
    ],
    "etats": [
-    "avoir"
+    "avoir",
+    "autre_compte"
    ],
    "hors_droit": [],
    "defauts": []
@@ -21990,6 +24077,7 @@
     }
    ],
    "etats": [
+    "somme_sans_appel",
     "exercice_clos",
     "charge_partagee"
    ],
@@ -22273,6 +24361,7 @@
     }
    ],
    "etats": [
+    "somme_sans_appel",
     "solde_repris"
    ],
    "hors_droit": [],
@@ -22621,6 +24710,11 @@
      "route": "POST /acps/{acp}/exercices/{exercice}/rapports",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/exercices/{exercice}/rapports",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -22695,7 +24789,7 @@
     {
      "route": "POST /acps/{acp}/exercices/{exercice}/cloture",
      "vu": true,
-     "refus": "titre_insuffisant | Seul le syndic clôt un exercice approuvé. | Demandez au syndic de le faire."
+     "refus": "titre_insuffisant | Seul le syndic peut clore l'année, une fois ses comptes approuvés. | Demandez au syndic de le faire."
     },
     {
      "route": "POST /acps/{acp}/exercices/{exercice}/cloture",
@@ -22710,12 +24804,12 @@
     {
      "route": "POST /acps/{acp}/exercices/{exercice}/cloture",
      "vu": true,
-     "refus": "regle_non_respectee | Une charge est encore en brouillon. | Validez-la ou annulez-la."
+     "refus": "regle_non_respectee | Une facture est encore en brouillon. | Validez-la ou annulez-la."
     },
     {
      "route": "POST /acps/{acp}/exercices/{exercice}/cloture",
      "vu": true,
-     "refus": "regle_non_respectee | L'exercice 2027 est encore ouvert : il se clôt avant 2028. | Clôturez d'abord l'exercice 2027."
+     "refus": "regle_non_respectee | L'année 2027 est encore ouverte : elle passe avant 2028. | Commencez par clore l'année 2027."
     },
     {
      "route": "POST /acps/{acp}/exercices/{exercice}/cloture",
@@ -22725,7 +24819,7 @@
     {
      "route": "POST /acps/{acp}/exercices/{exercice}/cloture",
      "vu": true,
-     "refus": "regle_non_respectee | La reprise des comptes n'est pas inscrite. | Inscrivez la reprise, même à zéro, puis recommencez."
+     "refus": "regle_non_respectee | La situation de départ n'est pas inscrite. | Inscrivez-la, même à zéro, puis recommencez."
     },
     {
      "route": "POST /acps/{acp}/exercices/{exercice}/cloture",
@@ -22736,6 +24830,11 @@
      "route": "POST /acps/{acp}/exercices/{exercice}/cloture",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/exercices/{exercice}/cloture",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -23594,11 +25693,6 @@
      "refus": null
     },
     {
-     "route": "GET /acps/{acp}/lots",
-     "vu": false,
-     "refus": null
-    },
-    {
      "route": "GET /acps/{acp}/litiges",
      "vu": true,
      "refus": null
@@ -23696,7 +25790,7 @@
     {
      "route": "POST /acps/{acp}/pieces",
      "vu": true,
-     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+     "refus": "champ_invalide | Ce fichier n'est ni un PDF, ni un JPEG, ni un PNG. | Choisissez un fichier d'un de ces trois types."
     },
     {
      "route": "POST /acps/{acp}/pieces",
@@ -23763,7 +25857,266 @@
    ],
    "etats": [
     "aucune_passation",
-    "piece_privee"
+    "piece_privee",
+    "champ_designe"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "deposer-lourd",
+   "lot": "5",
+   "stories": [
+    "3.1"
+   ],
+   "qui": "anne",
+   "role": "delegue",
+   "page": "dossier",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/pieces",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": true,
+     "refus": "champ_invalide | Ce fichier dépasse 20 Mo. | Choisissez un fichier plus petit."
+    }
+   ],
+   "etats": [
+    "champ_designe"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "deposer-remboursement",
+   "lot": "5",
+   "stories": [
+    "3.6"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "dossier",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/pieces",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": true,
+     "refus": "champ_invalide | Une pièce de remboursement est toujours privée, et KoproGo fixe qui la lit. Rien n'est gardé de ce dépôt. | Choisissez « privée », sans choisir de lecteur."
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_passation",
+    "piece_privee",
+    "champ_designe",
+    "remboursement_prive"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "remboursement-claire",
+   "lot": "5",
+   "stories": [
+    "3.6"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "dossier",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/passations/{passation}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/pieces",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/pieces/{piece}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/passations/{passation}",
+     "vu": true,
+     "refus": "titre_insuffisant | Cette passation ne concerne pas votre titre. | Demandez au syndic."
+    },
+    {
+     "route": "GET /acps/{acp}/passations/{passation}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/passations/{passation}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/passations/{passation}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/passations/{passation}",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    }
+   ],
+   "etats": [
+    "piece_privee",
+    "remboursement_prive"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "remboursement-claire",
+   "lot": "5",
+   "stories": [
+    "3.6"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/passations/{passation}",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "remboursement-lin",
+   "lot": "5",
+   "stories": [
+    "3.6"
+   ],
+   "qui": "lin",
+   "role": "commissaire",
+   "page": "dossier",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/pieces",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/litiges",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_passation",
+    "aucune_piece"
    ],
    "hors_droit": [],
    "defauts": []
@@ -23793,16 +26146,6 @@
     {
      "route": "GET /acps/{acp}/pieces",
      "vu": true,
-     "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/lots",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/titres",
-     "vu": false,
      "refus": null
     },
     {
@@ -23898,6 +26241,46 @@
    "defauts": []
   },
   {
+   "id": "preuve-sans-nom",
+   "lot": "5",
+   "stories": [
+    "3.2"
+   ],
+   "qui": "karim",
+   "role": "comptable",
+   "page": "registre",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/decisions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/preuve",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "preuve_rompue",
+    "rupture_sans_nom"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
    "id": "annonce-pv-paul",
    "lot": "5",
    "stories": [
@@ -23940,93 +26323,15 @@
      "route": "GET /acps/{acp}/annonces",
      "vu": true,
      "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/lots",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/lots",
-     "vu": true,
-     "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
-    },
-    {
-     "route": "GET /acps/{acp}/lots",
-     "vu": true,
-     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
-    },
-    {
-     "route": "GET /acps/{acp}/lots",
-     "vu": true,
-     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
-    },
-    {
-     "route": "GET /acps/{acp}/lots",
-     "vu": true,
-     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     }
    ],
    "etats": [
     "aucune_echeance",
     "annonce_proces_verbal",
+    "annonce_papier",
     "annonce_titre_inscrit",
     "aucun_depannage"
    ],
-   "hors_droit": [],
-   "defauts": []
-  },
-  {
-   "id": "annonce-pv-paul",
-   "lot": "5",
-   "stories": [
-    "3.3"
-   ],
-   "qui": "paul",
-   "role": "conseil",
-   "page": "connexion",
-   "parcours": [
-    2
-   ],
-   "branches": [],
-   "appels": [
-    {
-     "route": "GET /acps/{acp}",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /moi",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/depannages",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /moi/echeances",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/assemblees",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/annonces",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/lots",
-     "vu": true,
-     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
-    }
-   ],
-   "etats": [],
    "hors_droit": [],
    "defauts": []
   },
@@ -24076,16 +26381,12 @@
      "route": "GET /acps/{acp}/annonces",
      "vu": true,
      "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/lots",
-     "vu": false,
-     "refus": null
     }
    ],
    "etats": [
     "aucune_echeance",
     "annonce_courriel_modifie",
+    "annonce_papier",
     "annonce_proces_verbal",
     "aucun_depannage"
    ],
@@ -24137,17 +26438,13 @@
      "route": "GET /acps/{acp}/annonces",
      "vu": true,
      "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/lots",
-     "vu": false,
-     "refus": null
     }
    ],
    "etats": [
     "aucune_echeance",
     "annonce_adresse_modifiee",
     "annonce_courriel_modifie",
+    "annonce_papier",
     "annonce_proces_verbal",
     "aucun_depannage"
    ],
@@ -24203,6 +26500,7 @@
    "etats": [
     "aucune_echeance",
     "annonce_appel",
+    "annonce_en_tete",
     "annonce_proces_verbal",
     "aucun_depannage"
    ],
@@ -24292,7 +26590,8 @@
    ],
    "etats": [
     "titre_en_cours",
-    "aucune_echeance"
+    "aucune_echeance",
+    "accord_absent"
    ],
    "hors_droit": [],
    "defauts": []
@@ -24540,7 +26839,7 @@
     {
      "route": "POST /acps/{acp}/passations/{passation}/remise",
      "vu": true,
-     "refus": "regle_non_respectee | Une pièce obligatoire manque sans explication. | Expliquez ce qui manque."
+     "refus": "regle_non_respectee | Il manque deux éléments, sans explication : les sinistres et les litiges. | Joignez une pièce, ou expliquez ce qui manque, pour chacun."
     },
     {
      "route": "POST /acps/{acp}/passations/{passation}/remise",
@@ -24571,6 +26870,11 @@
      "route": "POST /acps/{acp}/passations/{passation}/remise",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/passations/{passation}/remise",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [
@@ -24659,60 +26963,6 @@
      "route": "GET /acps/{acp}/litiges",
      "vu": true,
      "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/passations/{passation}",
-     "vu": true,
-     "refus": "titre_insuffisant | Cette passation ne concerne pas votre titre. | Demandez au syndic."
-    },
-    {
-     "route": "GET /acps/{acp}/passations/{passation}",
-     "vu": true,
-     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
-    },
-    {
-     "route": "GET /acps/{acp}/passations/{passation}",
-     "vu": true,
-     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
-    },
-    {
-     "route": "GET /acps/{acp}/passations/{passation}",
-     "vu": true,
-     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
-    }
-   ],
-   "etats": [],
-   "hors_droit": [],
-   "defauts": []
-  },
-  {
-   "id": "passation-dossier",
-   "lot": "5",
-   "stories": [
-    "6.3"
-   ],
-   "qui": "claire",
-   "role": "syndic",
-   "page": "connexion",
-   "parcours": [
-    5
-   ],
-   "branches": [],
-   "appels": [
-    {
-     "route": "GET /acps/{acp}",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /moi",
-     "vu": false,
-     "refus": null
-    },
-    {
-     "route": "GET /acps/{acp}/passations/{passation}",
-     "vu": true,
-     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
     }
    ],
    "etats": [],
@@ -24800,6 +27050,46 @@
    ],
    "etats": [
     "passation_ouverte",
+    "passation_en_retard"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "passation-remise-tard",
+   "lot": "5",
+   "stories": [
+    "6.8"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "dossier",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/passations/{passation}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "passation_remise",
     "passation_en_retard"
    ],
    "hors_droit": [],
@@ -25077,7 +27367,8 @@
     }
    ],
    "etats": [
-    "passation_remise"
+    "passation_remise",
+    "participants_remis"
    ],
    "hors_droit": [],
    "defauts": []
@@ -25186,6 +27477,16 @@
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
     },
     {
+     "route": "PUT /moi/coordonnees",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
+    },
+    {
+     "route": "POST /moi/effacement",
+     "vu": true,
+     "refus": "code_recent_requis | Demander l'effacement de vos données demande de confirmer que c'est bien vous. Rien n'est effacé. | Reconnectez-vous avec votre code, ou votre mot de passe si vous n'avez pas de second facteur, puis recommencez."
+    },
+    {
      "route": "POST /moi/effacement",
      "vu": true,
      "refus": "regle_non_respectee | Un titre est encore en cours. | Attendez sa fin."
@@ -25199,6 +27500,11 @@
      "route": "POST /moi/effacement",
      "vu": true,
      "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /moi/effacement",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -25309,6 +27615,75 @@
    "defauts": []
   },
   {
+   "id": "donnees-attente",
+   "lot": "5",
+   "stories": [
+    "3.4"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi/donnees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "courriel_en_attente"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "donnees-omar",
+   "lot": "5",
+   "stories": [
+    "3.4",
+    "6.29"
+   ],
+   "qui": "omar",
+   "role": "copro",
+   "page": "moi",
+   "parcours": [
+    6
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi/donnees",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
    "id": "courriel-confirme",
    "lot": "5",
    "stories": [
@@ -25337,12 +27712,27 @@
     {
      "route": "POST /activation",
      "vu": true,
-     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+     "refus": "champ_invalide | Ce lien ne s'ouvre pas, ou plus. | Demandez un nouveau lien."
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "champ_invalide | Ce mot de passe fait moins de quinze caractères. | Choisissez-en un de quinze caractères au moins."
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "champ_invalide | Ce mot de passe est trop connu. | Choisissez-en un autre, de quinze caractères au moins."
     },
     {
      "route": "POST /activation",
      "vu": true,
      "refus": "trop_d_essais | Trop d'essais. | Attendez quelques minutes."
+    },
+    {
+     "route": "POST /activation",
+     "vu": true,
+     "refus": "service_indisponible | KoproGo ne répond pas pour le moment. | Réessayez dans quelques minutes."
     }
    ],
    "etats": [],
@@ -25353,7 +27743,7 @@
    "id": "effacer-refuse",
    "lot": "5",
    "stories": [
-    "3.4"
+    "3.7"
    ],
    "qui": "nadia",
    "role": "copro",
@@ -25396,7 +27786,7 @@
    "id": "effacer-nadia",
    "lot": "5",
    "stories": [
-    "3.4"
+    "3.7"
    ],
    "qui": "nadia",
    "role": "copro",
@@ -25422,9 +27812,21 @@
      "route": "GET /moi",
      "vu": false,
      "refus": null
+    },
+    {
+     "route": "POST /moi/effacement",
+     "vu": true,
+     "refus": "code_recent_requis | Demander l'effacement de vos données demande de confirmer que c'est bien vous. Rien n'est effacé. | Reconnectez-vous avec votre code, ou votre mot de passe si vous n'avez pas de second facteur, puis recommencez."
+    },
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": null
     }
    ],
-   "etats": [],
+   "etats": [
+    "code_ancien"
+   ],
    "hors_droit": [],
    "defauts": []
   },
@@ -25432,7 +27834,7 @@
    "id": "effacer-nadia",
    "lot": "5",
    "stories": [
-    "3.4"
+    "3.7"
    ],
    "qui": "nadia",
    "role": "copro",
@@ -25448,7 +27850,10 @@
      "refus": null
     }
    ],
-   "etats": [],
+   "etats": [
+    "code_ancien",
+    "fiche_effacee"
+   ],
    "hors_droit": [],
    "defauts": []
   }

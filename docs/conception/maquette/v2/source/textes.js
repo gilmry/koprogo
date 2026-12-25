@@ -17,7 +17,7 @@ const MOTS = {
     inscription_corrigee: "Inscription corrigée", acte_de_base_corrige: "Acte de base corrigé", titulaires_corriges: "Titulaires corrigés",
     titulaires_inscrits: "Titulaires inscrits", mandataire_inscrit: "Mandataire inscrit",
     consultation_du_conseil: "Consultation du conseil", convocation: "Convocation", proces_verbal: "Procès-verbal", decision_annulee: "Décision annulée", litige: "Action en justice",
-    appel: "Appel de fonds", budget_corrige: "Budget corrigé", compte_de_l_acp: "Nouveau compte bancaire", decision_anterieure: "Budget repris", depense_urgente: "Dépense urgente", paiement_contre_passe: "Paiement corrigé",
+    appel: "Appel de fonds", budget_corrige: "Budget corrigé", compte_de_l_acp: "Nouveau compte bancaire", decision_anterieure: "Budget repris", depense_urgente: "Dépense urgente", paiement_contre_passe: "Paiement corrigé", avoir_rendu: "Avoir rendu",
     adresse_modifiee: "Adresse corrigée", nom_corrige: "Nom corrigé", piece_retiree: "Pièce retirée" },
   lot: { appartement: "Appartement", commerce: "Commerce", bureau: "Bureau", cave: "Cave", garage: "Garage", parking: "Parking", autre: "Autre" },
   droit: { propriete: "propriété", indivision: "indivision", usufruit: "usufruit", nue_propriete: "nue-propriété", emphyteose: "emphytéose", superficie: "superficie", usage: "usage", habitation: "habitation" },
@@ -45,13 +45,16 @@ const MOTS = {
   menu: { titres: "Qui agit" },
   nature: { statuts: "Statuts", reglement_ordre_interieur: "Règlement d'ordre intérieur", proces_verbal: "Procès-verbal", facture: "Facture", devis: "Devis", cahier_des_charges: "Cahier des charges", contrat: "Contrat", jugement: "Jugement",
     assurance: "Attestation d'assurance", declaration_bce: "Déclaration à la Banque-Carrefour des Entreprises", agreation: "Agréation professionnelle", plan: "Plan", dossier_intervention_ulterieure: "Dossier d'intervention ultérieure", sinistre: "Sinistre",
-    accord_courriel: "Accord au courriel", procuration: "Procuration", requete: "Requête signée", rapport_de_controle: "Rapport de contrôle", correspondance_avocat: "Correspondance d'avocat", acte_de_vente: "Acte de vente", releve_bancaire: "Relevé bancaire", traduction: "Traduction", convocation: "Convocation", autre: "Autre pièce" },
+    accord_courriel: "Accord au courriel", procuration: "Procuration", requete: "Requête signée", rapport_de_controle: "Rapport de contrôle", correspondance_avocat: "Correspondance d'avocat", acte_de_vente: "Acte de vente", releve_bancaire: "Relevé bancaire", traduction: "Traduction", convocation: "Convocation", remboursement: "Remboursement", autre: "Autre pièce" },
   // Les douze éléments qu'un syndic remet au suivant.
   passation: { statuts: "Les statuts", reglement_ordre_interieur: "Le règlement d'ordre intérieur", proces_verbaux: "Les procès-verbaux", registre_des_decisions: "Le registre des décisions", comptes: "Les comptes", releves_bancaires: "Les relevés bancaires",
     contrats: "Les contrats", assurances: "Les assurances", sinistres: "Les sinistres", litiges: "Les actions en justice", participants: "La liste des participants", affectation_des_sommes: "À quoi l'argent est destiné" },
-  consultation: { liste_des_participants: "la liste des participants" },
+  consultation: { liste_des_participants: "la liste des participants", adresse_pour_un_recommande: "votre adresse, pour vous envoyer un recommandé" },
   champ: { courriel: "Courriel", mot_de_passe: "Mot de passe", code: "Code", nom: "Nom", adresse: "Adresse postale", motif: "Motif", duree_minutes: "Durée",
-    "assurance.jusqu_au": "Assurance valable jusqu'au", jeton: "Lien reçu", constat: "Constat", total: "Total des quotités", effet: "Date d'effet", piece: "Pièce", acte_le: "Date de l'acte", intitule: "Intitulé", accepte: "Votre accord", montant_centimes: "Montant", le: "Date du jugement", centimes: "Montant", commentaire: "En quelques mots", avis: "Avis", corrige: "Facture corrigée", iban: "Compte", fondement: "Prévu par", lot: "Lot", telephone: "Téléphone", fichier: "Fichier" },
+    "assurance.jusqu_au": "Assurance valable jusqu'au", jeton: "Lien reçu", constat: "Constat", total: "Total des quotités", effet: "Date d'effet", piece: "Pièce", acte_le: "Date de l'acte", intitule: "Intitulé", accepte: "Votre accord", montant_centimes: "Montant", le: "Date du jugement", centimes: "Montant", commentaire: "En quelques mots", avis: "Avis", corrige: "Facture corrigée", iban: "Compte", fondement: "Prévu par", lot: "Lot", telephone: "Téléphone", fichier: "Fichier",
+    compte_du_remboursement: "Compte du remboursement", demande_ecrite: "Demande écrite", demande_confirmee_le: "Demande confirmée le", visibilite: "Qui peut la lire", periode_debut: "Premier mois", lots: "Lots", cles: "Clés de répartition", titulaires: "Titulaires", titulaire: "Titulaire",
+    elements: "Informations", remplace: "Budget remplacé", exercice_debut: "Début de l'année", contrat: "Contrat", motif_urgence: "Pourquoi c'est urgent", cosignataires: "Signataires", numero_entreprise: "Numéro d'entreprise", budget: "Budget", donnees_le: "Donné le", associations_partielles: "Associations partielles",
+    decision: "Décision", assemblees_avant_acte: "Assemblées avant l'acte", renvoie: "Appel à renvoyer", "fondement.motif": "Motif", "decision_anterieure.assemblee_le": "Date de l'assemblée", fin: "Fin", nature: "Nature", expire_le: "Valable jusqu'au", demande_le: "Demandé le", au: "Jusqu'au", bulletins: "Votes", procurations: "Procurations", date: "Date" },
 };
 // Ce que chaque rôle peut attendre de son accueil. Le reste vient des droits rendus par le serveur.
 const ROLES = {

@@ -113,7 +113,7 @@ const lisse = (t) => t.replace(/\s+/g, " ");
         for (const cle of scene.joue ?? []) {
           n++;
           // « =remettre|explication:sinistres|Texte » : remplir un champ, comme le ferait la personne.
-          if (cle[0] === "=") { const [forme, nom, v] = cle.slice(1).split("|"); await p.locator(`main form[data-cle="${forme}"] [name="${nom}"]`).fill(v); continue; }
+          if (cle[0] === "=") { const [forme, nom, v] = cle.slice(1).split("|"), champ = p.locator(`main form[data-cle="${forme}"] [name="${nom}"]`); await (await champ.evaluate((e) => e.tagName === "SELECT") ? champ.selectOption(v) : champ.fill(v)); continue; }
           if (cle[0] === "!") {
             // « !piece:relevés » : le bouton dont le nom contient ce mot. Un aperçu ouvert se ferme par son propre bouton.
             const [faire, mot] = cle.slice(1).split(":"), quoi = `[data-faire="${faire}"]${mot ? `[data-nom*="${mot}"]` : ""}`, b = p.locator(`main ${quoi}, #boite ${quoi}`).first();

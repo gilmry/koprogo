@@ -124,7 +124,7 @@ form.saisie { background: #fff; border-radius: 12px; padding: 16px 14px 18px; di
 
 .somme { font-size: 2.5rem; line-height: 1.05; font-weight: 780; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .addition { background: #fff; border-radius: 12px; border: 1px solid var(--trait); padding: 4px 14px; } .addition > div { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--trait); align-items: baseline; }
-.addition > div:last-child { border-bottom: 0; border-top: 2px solid var(--encre); margin-top: -1px; font-weight: 750; } .addition dd { text-align: right; } .addition small { display: block; color: var(--encre2); font-size: .9375rem; font-weight: 400; }
+.addition:not(.sans-total) > div:last-child { border-bottom: 0; border-top: 2px solid var(--encre); margin-top: -1px; font-weight: 750; } .addition dd { text-align: right; } .addition small { display: block; color: var(--encre2); font-size: .9375rem; font-weight: 400; }
 details.ligne { border-top: 1px solid var(--trait); } details.ligne:last-of-type { border-bottom: 1px solid var(--trait); }
 details.ligne > summary { padding: 13px 0; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; list-style: none; } details.ligne > summary::-webkit-details-marker { display: none; }
 details.ligne > summary > :first-child { min-width: 0; } details.ligne > summary .ouvre { justify-self: end; color: var(--marque); font-size: .9375rem; text-decoration: underline; text-underline-offset: 3px; } details[open] > summary .ouvre .o, details:not([open]) > summary .ouvre .f { display: none; }
@@ -169,7 +169,6 @@ dialog form, dialog > div { display: grid; gap: 14px; } .feuille { border: 1px s
 .scenes a small { font-size: .9375rem; color: var(--encre2); }
 .menu details > summary { padding: 14px 0; min-height: 48px; cursor: pointer; font-weight: 650; border-bottom: 1px solid var(--trait); }
 .menu details .scenes { padding-left: 14px; border-left: 3px solid var(--trait); }
-.plus-tard { border: 2px dashed #15211c; border-radius: 10px; background: #fff; padding: 16px; display: grid; gap: 8px; }
 .sous-menu { display: flex; flex-wrap: wrap; gap: 8px; } .sous-menu a[aria-current] { background: var(--marque); color: #fff; }
 .carte { background: #fff; border: 1px solid var(--trait); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
 .carte.close { background: transparent; } .carte > * { min-width: 0; }
@@ -219,3 +218,7 @@ nav.menu-bas .entier { display: none; } @media (min-width: 1000px) { nav.menu-ba
 .si-privee, .si-avocat, .si-traduction { display: none; gap: 16px; } form:has(option[value=privee]:checked) .si-privee, form:has(option[value=correspondance_avocat]:checked) .si-avocat, form:has(option[value=traduction]:checked) .si-traduction { display: grid; }
 .liste > li > .lien, .quand .lien { justify-self: start; }
 .empreinte { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9375rem; overflow-wrap: anywhere; }
+.si-heure { display: none; } form:has(option[value=correction_arrivee]:checked, option[value=correction_depart]:checked) .si-heure { display: block; } form:has(option[value=correction_arrivee]:checked, option[value=correction_depart]:checked) .si-ouverture { display: none; }
+.si-virement, .si-autre-compte { display: none; gap: 16px; } form:has(option[value=virement]:checked) .si-virement, form:has(option[value=autre_compte]:checked) .si-virement .si-autre-compte { display: grid; }
+form:has(option[value=especes]:checked) .si-virement { display: none; }
+.si-remboursement { display: none; } form:has(option[value=remboursement]:checked) .si-remboursement { display: block; } form:has(option[value=remboursement]:checked) .si-privee { display: none; }
