@@ -79,6 +79,11 @@ au centime** et **qui porte des frais extraordinaires** (C13).
 - **Ordinaire ou extraordinaire** se lit dans le fondement de la charge (C11, C13). Personne ne le choisit.
 - **Deux jours dans une vente** : le roulement et le solde changent au jour de l'acte, les charges ordinaires se partagent
   au jour de la jouissance.
+- **Un exercice clos ne change jamais** (C8, C20). Ses charges, son écart et ses appels restent à qui était inscrit à la
+  clôture. Le partage commence au plus tardif de deux jours : la jouissance, et le premier jour du plus ancien exercice
+  ouvert. Le roulement change de main une seule fois, dans cet exercice.
+- **Ce qui dit si une charge se partage**, c'est l'exercice où elle est inscrite, pas ce jour. Inscrite dans un exercice
+  ouvert, elle suit sa vraie date ou sa vraie période, même plus ancienne.
 - **Qui porte des frais extraordinaires** : une seule fonction du domaine, avec cinq entrées. Le jour et le genre de la
   décision, le jour de l'appel, le compromis s'il existe, le jour de l'acte, la procuration. Les treize cas de FR-043
   sont ses tests. La vente et la clôture appellent la même.
@@ -188,15 +193,20 @@ ou encore à confirmer.
 - **`constats_de_vente`** : une ligne par constat, avec son rang dans la vente, ses dates, ses acquéreurs et sa pièce.
   Ajout seul. Un constat est « remplacé » dès qu'un autre le suit : cela se déduit, rien n'est modifié. Le moment du
   remplacement est celui du suivant (C8).
+- **Un constat « sans suite »** est une ligne de plus dans cette table, avec son motif, sans date, acquéreur ni pièce. S'il
+  est le dernier, rien n'est à confirmer. Dans la même transaction, les coordonnées en attente s'effacent et la pièce se
+  ferme à l'administratrice. Le motif n'est lu que par le syndic.
+- **Les exercices clos à la confirmation** ne se stockent pas. Ils se déduisent de l'ordre des clôtures et de la
+  confirmation, que le verrou de l'ACP rend certain. Vendeur et acheteur lisent la même liste.
 - **`assemblees_avant_acte`** : une ligne par constat et par assemblée tenue du compromis à l'acte, avec la réponse
   « l'acheteur avait procuration ». Écrites avec le constat, jamais modifiées : celles d'un constat remplacé restent. Une
   assemblée connue et oubliée est refusée avec sa date. Sans compromis, toute ligne est refusée (C13).
 - **Le signalement de procuration** est dans cette même ligne. Il est calculé au constat, sur les procurations inscrites
   pour cette assemblée, puis gardé tel quel : chacun relit ce qui a été signalé ce jour-là. Aucun calcul ne le lit.
 - **`coordonnees_en_attente`** : adresse et courriel d'une personne à inscrire, chiffrés par la clé de l'ACP, hors de
-  l'acte. Celles d'un acquéreur vont avec un constat. L'administratrice seule les lit. Elles s'effacent à la
-  confirmation, ou quand un constat remplace celui qui les porte, dans la même transaction. Sinon, le travail de fond les
-  efface quatre-vingt-dix jours après ce constat (S1, SEC-020).
+  l'acte. Celles d'un acquéreur vont avec un constat. L'administratrice seule les lit. Elles s'effacent à la confirmation,
+  ou quand un constat, même « sans suite », remplace celui qui les porte, dans la même transaction. Sinon, le travail de
+  fond les efface quatre-vingt-dix jours après ce constat (S1, SEC-020).
 - **Quota de pièces** : le total de chaque ACP est une ligne. Le dépôt l'augmente dans sa transaction, à condition de
   rester sous le quota. La base tranche entre deux dépôts simultanés, pas une lecture faite avant d'écrire. Refusé, le
   fichier déjà envoyé au stockage est effacé (SEC-017).
@@ -235,6 +245,49 @@ ou encore à confirmer.
   téléchargement et jamais affichés par le serveur. **Une clé par pièce**, enveloppée par la clé de l'ACP
   ([ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#second-amendement-du-2026-12-24)).
 
+### Des gestes d'une même ACP, l'un après l'autre
+
+Constater une vente ou la dire sans suite, la confirmer, inscrire les titulaires d'un lot, clore un exercice, inscrire ou
+corriger la reprise, valider ou annuler une charge, envoyer des appels, inscrire un paiement : chacun lit ce qu'un autre
+écrit. Ils prennent donc tous le même verrou, celui de l'ACP.
+
+```
+ titre ──► code récent ──► forme ──► verrou de l'ACP ──► état relu ──► règles ──► écriture ──► preuve, annonce
+ 403        403             422                          409           422
+```
+
+- **Un seul verrou, pris avant de lire l'état.** Un verrou par vente ne suffit pas : une clôture regarde toutes les ventes,
+  et deux verrous pris dans un ordre différent se bloqueraient. La fin de la chaîne de preuve se tient déjà ACP par ACP
+  ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md)) : ces gestes passaient déjà l'un après l'autre à la fin.
+- **Une transaction par geste.** Refusé, rien n'a changé. Aucun appel vers l'extérieur sous ce verrou, sauf la signature.
+
+| Envoyés ensemble | Qui passe d'abord | Ce qui arrive |
+|---|---|---|
+| Clôture et constat | la clôture | elle passe. Le constat est inscrit, et l'exercice clos ne change pas |
+| | le constat | la clôture est refusée, et nomme la vente (422) |
+| Clôture et confirmation | la clôture | elle est refusée : la vente est à confirmer (422). La confirmation passe ensuite |
+| | la confirmation | la clôture passe, et partage l'exercice |
+| Confirmation et constat, même « sans suite » | la confirmation | le constat est refusé (409) |
+| | le constat | la confirmation est refusée (409) |
+| Reprise corrigée et confirmation | la reprise | la confirmation revérifie les dates : l'acte est refusé s'il est d'avant elle (422) |
+| | la confirmation | la reprise ne se corrige plus (422) |
+| Reprise corrigée et clôture | la reprise | la clôture compte depuis elle |
+| | la clôture | la reprise ne se corrige plus (422) |
+| Deux inscriptions de titulaires sur un lot | l'une | l'autre est refusée : le lot a déjà un titulaire (422) |
+
+**Inscrire des titulaires sans vente** : pour un lot sans titulaire, et lui seul. L'administratrice n'inscrit que les
+premiers. Ensuite, tout changement passe par un constat du syndic (C8).
+
+**Clore un exercice**, sous ce verrou, dans cet ordre :
+
+1. un exercice plus ancien est ouvert : refusé (C20) ;
+2. une charge de l'exercice est en brouillon : refusé (A1) ;
+3. le dernier constat d'une vente est à confirmer, et son acte **ou** sa jouissance tombe au plus tard le jour de la
+   clôture : refusé, et la vente est nommée (C20). Un constat « sans suite » ne retient rien ;
+4. l'écart de chaque titulaire, puis le roulement permanent ; preuve et annonce.
+
+**Corriger la reprise** : refusé dès qu'un exercice est clos ou qu'une vente est confirmée (C8).
+
 ### Cinq chemins particuliers
 
 **Un geste sensible** (la liste est dans [sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir)) :
@@ -270,9 +323,10 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 - **L'usage du lien prend le même verrou.** Le lien d'abord, le compte est ouvert et le geste est refusé. Le geste d'abord,
   l'ancien lien est refusé.
 - **Corriger l'adresse** suit le même ordre et le même verrou. Ni le courriel, ni son lien, ni son délai ne changent.
-- **Annonces d'une adresse corrigée** : l'administratrice la reçoit toujours dans la réponse. Dans chaque ACP où la personne a un
-  titre, le syndic et le conseil voient seulement qu'une adresse a changé, sans la lire. Qui poste est dans la
-  [matrice](matrice-des-roles.md#qui-poste-une-annonce). Limite de la 0.1.0 : aucune réponse ne montre l'ancienne adresse.
+- **Annonces d'une adresse corrigée** : l'administratrice la reçoit toujours dans la réponse. Dans chaque ACP où la
+  personne a un titre, le syndic et le conseil voient seulement qu'une adresse a changé, sans la lire. Qui poste est dans
+  la [matrice](matrice-des-roles.md#qui-poste-une-annonce). Limite de la 0.1.0 : aucune réponse ne montre l'ancienne
+  adresse.
 - **Annonces d'un courriel** : une par ACP où la personne a un titre, à elle seule. Le syndic et le conseil voient qu'il faut la poster.
   Si la personne n'a aucun titre, ou si dans une de ses ACP nul autre au syndic ou au conseil n'a de compte ouvert, la
   réponse la rend à l'administratrice (`annonce_a_poster`). Le serveur ne lit dans l'ACP que ce oui ou non.
@@ -281,17 +335,20 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 **Confirmer le nouveau titulaire** : un seul geste, une seule transaction. Tout passe, ou rien.
 
 ```
- verrou sur la vente
+ verrou de l'ACP
    0. le constat envoyé est-il le dernier ? sinon 409 etat_change, et rien ne change
+      ses dates tiennent-elles encore ? sinon 422, le même refus qu'au constat
    1. nouvelle détention, fin de l'ancienne au jour de l'acte
-   2. roulement permanent : part rendue au vendeur, appelée à l'acheteur
-   3. appels qui changent de mains : « passé » chez le vendeur, neuf chez l'acheteur, même montant
+   2. roulement permanent : part rendue au vendeur, appelée à l'acheteur, dans le plus ancien exercice ouvert
+   3. appels d'un exercice ouvert qui changent de mains : « passé » chez le vendeur, neuf chez l'acheteur, même montant
    4. coordonnées en attente effacées
    5. preuve, puis annonce
 ```
 
 - **Quels appels changent de mains** : un appel ordinaire parti au nom du vendeur le jour de l'acte ou après (C8), et un
-  appel extraordinaire que C13 donne à l'acheteur. Payé par le vendeur, il devient son avoir : son paiement reste à lui.
+  appel extraordinaire que C13 donne à l'acheteur. Un appel d'un exercice clos reste où il est. Un appel « passé »
+  que le vendeur avait payé devient son avoir : son paiement reste à lui.
+- **Les dates se revérifient** par la même fonction qu'au constat. La reprise a pu être corrigée entre les deux (C8).
 - **Un appel envoyé au même moment** prend le même verrou. Il part donc au bon nom, ou change de mains, jamais ni l'un ni
   l'autre.
 - **Confirmer deux fois** : la seconde demande reçoit un 409. Aucun appel ne passe deux fois.
@@ -596,7 +653,7 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-006** | Savoir si une personne a un compte (I) | même réponse, même durée, sur toutes les routes | FR-002, FR-003, FR-006 |
 | **SEC-007** | Retoucher ou supprimer un acte en base (T, R) | déclencheur, puis chaîne signée ; traces des gestes en ajout seul, gardées cinq ans | FR-011, FR-041, FR-050 |
 | **SEC-008** | Couper la fin de la chaîne (T, R) | dernière empreinte imprimée sur les documents remis, et gardée hors de la base | FR-041 |
-| **SEC-009** | Valider un acte sans preuve, à moitié, ou sur un constat remplacé (R, T) | une seule transaction, un seul verrou par vente | FR-041, FR-043 |
+| **SEC-009** | Valider un acte sans preuve, à moitié, ou sur un constat remplacé (R, T) | une seule transaction, un seul verrou par ACP | FR-041, FR-043 |
 | **SEC-010** | Envoyer une majorité, une part ou une ACP depuis l'écran (T) | champ inconnu refusé, calcul au serveur | FR-020, FR-031 |
 | **SEC-011** | Détourner un paiement en changeant l'IBAN d'un fournisseur (T) | nouvelle validation, montrée au conseil ; tout IBAN jamais payé est signalé | FR-032 |
 | **SEC-012** | Déposer un fichier piégé (T, E) | types admis lus dans le contenu, nom neutralisé, téléchargement seul | FR-040 |

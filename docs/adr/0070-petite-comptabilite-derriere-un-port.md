@@ -154,3 +154,37 @@ la confirmation (C8).
 **Limite de la 0.1.0** : après la confirmation, une erreur sur la date de l'acte, le compromis, la jouissance ou la procuration
 se règle hors du produit. Un mauvais acheteur ou de mauvais droits se corrigent par un nouveau transfert, au jour de l'acte
 rectificatif. À confirmer par un juriste.
+
+## Cinquième amendement du 2026-12-25
+
+Décidé **par délégation du PO**, à confirmer par un juriste et par un comptable. Il complète les points 5 et 6 du troisième
+amendement, et remplace le verrou du point 4 du quatrième (C8, C13, C20).
+
+1. **La clôture attend les ventes.** Elle est refusée tant qu'un constat est à confirmer et que son acte ou sa jouissance
+   tombe au plus tard le jour de la clôture.
+2. **Un exercice clos ne change jamais.** Un acte appris après la clôture se constate et se confirme quand même. Les
+   charges, l'écart et les appels de l'exercice clos restent à qui était inscrit à la clôture.
+3. **Le partage commence** au plus tardif de deux jours : la jouissance, et le premier jour du plus ancien exercice ouvert.
+   Seuls les appels des exercices ouverts passent à l'acheteur.
+4. **Une charge inscrite dans un exercice ouvert** suit sa vraie date ou sa vraie période, même d'avant ce jour.
+5. **Le roulement permanent change de main une seule fois**, dans le plus ancien exercice ouvert. L'écriture cite la date de
+   l'acte.
+6. **Constat « sans suite »** : une ligne de plus dans `constats_de_vente`, avec son motif. Plus rien n'est à confirmer.
+7. **La reprise ne se corrige plus** dès qu'un exercice est clos ou qu'une vente est confirmée. La confirmation revérifie les
+   dates : l'acte peut se trouver d'avant une reprise corrigée depuis le constat.
+8. **Un seul verrou, celui de l'ACP**, pour tous les gestes qui écrivent dans un exercice ou changent un titulaire.
+
+| Un acte appris après la clôture | Pour | Contre |
+|---|---|---|
+| Rouvrir l'exercice | chacun a sa part exacte | des comptes approuvés par l'assemblée changent |
+| Corriger par une écriture dans l'exercice ouvert | parts exactes, sans rouvrir | une charge de l'année passée entre dans un écart qui n'est pas le sien |
+| Refuser la vente | rien à calculer | l'acheteur, titulaire par l'acte, n'existe pas dans KoproGo |
+| **Garder l'exercice clos, partager ensuite (retenue)** | aucun compte approuvé ne bouge | vendeur et acheteur règlent la partie close entre eux |
+
+| Le verrou | Pour | Contre |
+|---|---|---|
+| Sur la vente | n'arrête que cette vente | une clôture regarde toutes les ventes : une neuve lui échappe |
+| Sur la vente et l'exercice | plus fin | deux verrous, un ordre à tenir partout, et une charge peut changer d'exercice |
+| **Sur l'ACP (retenue)** | un ordre certain, un seul verrou | deux gestes d'une même ACP s'attendent. La preuve les mettait déjà l'un après l'autre |
+
+**Limite de la 0.1.0** : l'attente sous ce verrou n'est pas mesurée. Elle l'est avec l'incrément qui l'introduit.

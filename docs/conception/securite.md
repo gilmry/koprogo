@@ -136,7 +136,7 @@ Un test `@security` compte seulement si, la protection retirée, il **échoue**.
 | **SEC-006** | connexion, activation, délégation, liste des titres, changement de courriel : rien ne dit qu'une personne avait un compte. Seule exception : le refus d'un courriel déjà pris, à l'administratrice, après la vérification de son titre | répondre « déjà utilisé » ; vérifier le courriel avant le titre ; envoyer le courriel avant de répondre |
 | **SEC-007** | le compte de l'application ne peut ni modifier, ni supprimer un acte, une ligne de `gestes_du_serveur` ou de `gestes_sur_les_fiches`, ni lever le déclencheur | modifier une ligne avec le compte propriétaire : la vérification doit le dire |
 | **SEC-008** | la fin de la chaîne est comparée à une copie gardée hors de la base, et aux documents remis | supprimer la dernière entrée |
-| **SEC-009** | coffre lent ou absent : rien n'est écrit. Un constat de vente remplacé et confirmé en même temps : un seul geste passe, l'autre est refusé | valider l'acte avant la signature ; lire le dernier constat avant de prendre le verrou, ou confirmer sans comparer l'identifiant |
+| **SEC-009** | coffre lent ou absent : rien n'est écrit. Un constat de vente remplacé et confirmé en même temps : un seul geste passe, l'autre est refusé. Une clôture et un constat, ou une clôture et une confirmation, envoyés ensemble : l'un après l'autre, sous le verrou de l'ACP | valider l'acte avant la signature ; lire le dernier constat avant de prendre le verrou, ou confirmer sans comparer l'identifiant ; verrouiller la vente au lieu de l'ACP |
 | **SEC-010** | champ inconnu refusé, jamais ignoré | envoyer une majorité dans le vote |
 | **SEC-011** | un IBAN **jamais payé par cette ACP** est signalé (`iban_nouveau`), même pour un fournisseur dit nouveau ; un compte changé l'est aussi (`iban_change`), et le numéro d'entreprise compare mieux que le nom ; un paiement vers un autre compte que celui de la charge, ou de la dette de reprise, est refusé | reprendre un fournisseur connu avec une lettre de plus et un autre IBAN ; payer une dette de reprise sur un autre compte |
 | **SEC-012** | types admis : PDF, JPEG, PNG, lus dans le contenu ; nom de fichier neutralisé ; nature de pièce permise par le titre | une page HTML nommée `.pdf` ; un nom avec `../` |
@@ -277,6 +277,9 @@ La règle a deux bords, donc deux défauts opposés. Un test qui n'en voit qu'un
 | Un appel passe de Nadia à Ida. Nadia lit le sien, à l'état « passe », sans `remplace_par`. Ida lit le nouveau. L'identifiant reçu dans `remplace` lui donne la même réponse qu'un appel inconnu | rendre `remplace_par` au vendeur ; ouvrir à Ida l'appel cité dans `remplace` |
 | Marc cède sa part. Dès la confirmation, sa session ouverte ne lit plus les appels suivants de C2 | garder la liste des titulaires en mémoire |
 
+**Inscrire les titulaires d'un lot** (C8) : l'administratrice n'inscrit seule que les premiers titulaires d'un lot. Ensuite, tout
+changement passe par un constat du syndic, qu'elle confirme.
+
 ### La commande du serveur (FR-050 : SEC-007, SEC-014, SEC-015, SEC-018, SEC-027)
 
 Menace : obtenir un accès d'administratrice, ou faire tomber le second facteur d'une autre personne, sans que cela se voie.
@@ -287,11 +290,11 @@ Menace : obtenir un accès d'administratrice, ou faire tomber le second facteur 
   la fonction (« l'administratrice, en personne »), sans nommer personne. Il reste dans la trace, et nulle part ailleurs.
 - **Première administratrice.** Pas de motif à la création : le geste dit déjà pourquoi. Une seule, et c'est la base qui le
   tient. La relancer garde la même fiche, annule l'ancien lien, et se refuse dès qu'un compte d'administratrice est ouvert.
+  Une exception : la fiche visée est celle d'une administratrice ajoutée qui n'a pas encore ouvert son compte. Un courriel
+  déjà sur la fiche d'une autre personne est refusé, à la création comme à la relance.
 - **Autre administratrice.** Une autre commande en ajoute, avec motif et trace, même quand il n'en reste aucune. Elle
   n'est refusée que si aucune n'a jamais été créée. Une fiche existante est visée, jamais doublée. Les administratrices en
   place reçoivent un courriel ; s'il n'en reste pas, personne n'est à prévenir.
-  Une exception : la fiche visée est celle d'une administratrice ajoutée qui n'a pas encore ouvert son compte. Un courriel
-  déjà sur la fiche d'une autre personne est refusé, à la création comme à la relance.
 - **Administratrice qui part.** La fermeture de son accès met fin à sa qualité d'administratrice. La commande avertit si c'est
   la dernière, et ferme. Pour l'unique, la création relancée la lui rend, sur la même fiche. Ses autres titres ne changent pas.
 - **Unique administratrice.** L'exploitant vérifie lui-même et l'écrit dans le motif. L'annonce ne dit pas qu'elle est la

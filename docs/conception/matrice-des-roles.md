@@ -96,13 +96,15 @@ plus (S1). Le syndic et elle, et personne d'autre, y lisent :
 - `procuration_a_verifier` : la procuration déclarée ne correspond pas à celles inscrites. Elle ne voit ni l'assemblée, ni
   la procuration. Elle demande au syndic, et peut confirmer (C13).
 
-Inscrire les titulaires d'un lot : après une vente, elle confirme le dernier constat, celui qu'elle a lu. Remplacé entre
-temps, rien n'est confirmé (C8).
+Inscrire les titulaires d'un lot : sans vente, elle n'inscrit que les premiers titulaires d'un lot. Dès que le lot en a,
+tout changement passe par un constat du syndic (C8). Après une vente, elle confirme le dernier constat, celui qu'elle a lu.
+Remplacé entre temps, ou daté d'avant une reprise corrigée depuis, rien n'est confirmé (C8).
 
 Inscrire les règles propres : le syndic y inscrit aussi les deux comptes de l'ACP. Un nouveau compte sert sept
 jours après son inscription, le premier tout de suite. Tous sont prévenus aussitôt (C1).
 
-Inscrire la situation de départ : le syndic, même échu (M2).
+Inscrire la situation de départ : le syndic, même échu (M2). Elle ne se corrige plus dès qu'un exercice est clos ou qu'une
+vente est confirmée (C8).
 
 ### Assemblée
 
@@ -185,6 +187,8 @@ Inscrire la situation de départ : le syndic, même échu (M2).
 - **Constater un paiement** : vaut aussi pour une dette inscrite à la reprise, avec les mêmes droits. Aucune charge
   n'est créée (C19).
 - **Appeler les fonds** : vaut aussi pour renvoyer un appel non soldé sur le nouveau compte de l'ACP (C3).
+- **Clore un exercice** : les exercices se closent dans l'ordre. La clôture attend toute vente à confirmer dont l'acte ou la
+  jouissance tombe au plus tard ce jour-là (C20).
 - **Encoder un paiement reçu** : la part d'un copropriétaire, avec son lot ; ou l'argent reçu pour autre chose, d'un
   copropriétaire ou d'un tiers, sans lot, avec le payeur et la nature (C16). Un virement entre les deux comptes de
   l'ACP demande le pouvoir de payer.
@@ -230,7 +234,8 @@ Inscrire la situation de départ : le syndic, même échu (M2).
   envoyés (S1). Il en va de même des personnes citées dans les points d'une requête. Les constats remplacés
   (`constats_remplaces`) ne se lisent que par le syndic : tout autre lecteur du dossier ne voit que le dernier (C8).
 - **Constater le transfert** : le syndic. Avant la confirmation, un nouveau constat remplace le précédent. Après, il est
-  refusé (C8). La réponse lui dit, assemblée par assemblée, quelle procuration est à vérifier (C13).
+  refusé (C8). La réponse lui dit, assemblée par assemblée, quelle procuration est à vérifier (C13). Il peut aussi dire son
+  constat « sans suite », avec un motif que lui seul relit. Un syndic échu ne constate pas (M3).
 - **Passation** : le syndic sortant remet. Sans successeur, le président de la dernière assemblée
   reçoit et lit (M6).
 
@@ -345,6 +350,9 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent et la comma
 | Le syndic et l'administratrice lisent qu'une procuration est à vérifier | délégation du PO, C13, **à relire** |
 | Le syndic remplace un constat avant la confirmation, et relit seul les anciens | délégation du PO, C8 |
 | L'administratrice confirme un constat désigné, et ne lit plus la pièce d'un constat remplacé | délégation du PO, C8, S1 |
+| Le syndic dit un constat sans suite, et relit seul le motif | délégation du PO, C8 |
+| L'administratrice n'inscrit seule que les premiers titulaires d'un lot | délégation du PO, C8 |
+| La clôture attend les ventes à confirmer ; la reprise se fige à la première clôture ou vente confirmée | délégation du PO, C8, C20 |
 | L'administratrice ajoute, remplace ou retire un courriel tant que le compte n'est pas ouvert | délégation du PO, A5 |
 | L'administratrice voit si un courriel est à confirmer, sans le lire | délégation du PO, A5, **à relire** |
 | L'administratrice lit l'annonce à poster née de son geste, si nul autre ne peut la voir | délégation du PO, S4, **à relire** |

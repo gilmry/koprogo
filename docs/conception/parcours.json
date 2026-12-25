@@ -187,6 +187,8 @@
    {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "avis_du_notaire"}},
    {"qui": "claire", "titre": "t_claire", "appel": "GET /acps/{acp}/assemblees", "recoit": {"elements.identifiant": "ag_du_printemps"}},
    {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/ventes/{vente}/transfert", "chemin": {"vente": "vente"}, "envoie": {"piece": "avis_du_notaire", "assemblees_avant_acte.assemblee": "ag_du_printemps"}},
+   {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/ventes/{vente}/transfert", "chemin": {"vente": "vente"}, "recoit": {"constat": "constat_sans_suite"}},
+   {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/ventes/{vente}/transfert", "chemin": {"vente": "vente"}, "envoie": {"piece": "avis_du_notaire", "assemblees_avant_acte.assemblee": "ag_du_printemps"}},
    {"qui": "sofia", "appel": "GET /acps/{acp}/lots", "recoit": {"elements.identifiant": "lot_a2", "elements.vente.identifiant": "vente", "elements.vente.piece": "avis_du_notaire", "elements.vente.constat": "constat"}},
    {"qui": "sofia", "appel": "GET /acps/{acp}/pieces/{piece}", "chemin": {"piece": "avis_du_notaire"}, "selon": "S1"},
    {"qui": "sofia", "appel": "POST /personnes", "recoit": {"identifiant": "ida"}},
