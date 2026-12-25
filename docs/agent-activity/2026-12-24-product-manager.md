@@ -256,3 +256,17 @@
 - **Relu** : FR-002, 003, 045, 046 et 050, avec A5, S3, S4 et S5. FR-003 ne change pas.
 - **Contrôles** : `bash harness/ci.sh` avant les commits.
 - **Pas fait** : le modèle n'est pas touché. Les stories suivent.
+
+## Passe 14 : ajouter une administratrice, et la liste après une restauration
+
+- **Autorisé par** : la mission du coordinateur, qui ouvre par exception le modèle, l'architecture, la sécurité
+  et les ADR. Décidé par délégation du PO.
+- **Fait** :
+  - S3, S5, FR-050, architecture § 9 bis, securite.md § 5 et ADR 0069 : la commande ajoute une
+    administratrice même quand il n'en reste aucune.
+  - S5, FR-045, architecture § 9 bis, securite.md § 5 et ADR 0071 : la liste porte aussi les gestes de la
+    commande qui ne se rejouent pas, et l'exploitant les refait.
+  - Modèle : A5 renvoie à la liste de FR-003. S5 dit le rejeu avant la réouverture. Un seul mot,
+    « administrateur ».
+- **Contrôles** : `bash harness/ci.sh` avant les commits.
+- **Pas fait** : les stories suivent.
