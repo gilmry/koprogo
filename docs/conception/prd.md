@@ -1429,11 +1429,17 @@ lots.
   - **Vers un autre compte**, il faut une demande écrite de Paul. Bruno la confirme avec Paul par un autre
     moyen que celui de la demande, et avec des coordonnées connues avant elle. La demande est la pièce, ou
     lui est jointe. Bruno déclare avoir confirmé, et quand. (Décidé par délégation du PO)
-    - Paul en est prévenu, sans montant ni IBAN (FR-046). Le conseil voit « autre compte » et le lot. Une
-      pièce qui montre un IBAN ne lui est pas ouverte : il voit qu'elle existe. Le commissaire a la même
-      limite (FR-035). (Décidé par délégation du PO)
+    - Le conseil voit « autre compte » et le lot. (Décidé par délégation du PO)
     - Compte d'origine inconnu ou fermé, ou paiement en espèces : la même demande confirmée suffit. (Décidé
       par délégation du PO)
+  - Paul est prévenu chaque fois qu'un avoir lui est rendu : sur le compte d'où l'argent est venu, sur un
+    autre compte ou en espèces. L'annonce dit lequel des trois, sans montant ni IBAN (FR-046). (Décidé par
+    délégation du PO, à relire par le PO)
+  - **La pièce de remboursement.** Bruno la dépose avec la nature « remboursement », quel que soit le compte
+    dit, et en espèces aussi. La demande écrite de Paul a la même nature. Un remboursement ne cite que des
+    pièces de cette nature, et aucun autre acte n'en cite une. Bruno la lit, puis Paul une fois l'avoir
+    rendu. Ni le conseil, ni le commissaire, ni le comptable externe ne l'ouvrent : ils voient qu'elle
+    existe (FR-035, FR-040). (Décidé par délégation du PO, à relire par le PO)
   - **Somme due sans appel.** Un solde de départ, un écart de clôture ou le roulement appelé à l'acheteur se
     paie tout de suite. La part montre le compte de roulement de l'ACP et une communication propre au lot et
     à son titulaire. Aucune date limite n'est inventée. Pas payée avant, elle apparaît à part dans l'appel
@@ -1455,12 +1461,14 @@ lots.
 - **Tests** :
   - `@happy` : paiement exact, avec la communication de l'appel ; paiement partiel de Nadia ; indemnité
     d'assurance sans lot ; loyer payé par Lin ; avoir de Paul remboursé ; paiement de Nadia contre-passé,
-    elle en est prévenue ; avoir de Paul rendu sur un autre compte, demande confirmée le 3 mai, Paul est
-    prévenu ; Nadia paie ses 25,00 € de départ avant tout appel, avec leur propre communication.
+    elle en est prévenue ; avoir de Paul rendu sur le compte d'où l'argent est venu, sur un autre compte,
+    demande confirmée le 3 mai, puis en espèces : Paul est prévenu les trois fois ; Paul ouvre la pièce de
+    son remboursement ; Nadia paie ses 25,00 € de départ avant tout appel, avec leur propre communication.
   - `@negative` : montant nul, date future ; argent sans lot, sans payeur ou sans nature ; lot et payeur
     ensemble ; remboursement sans pièce, sans IBAN pour un virement, ou d'un centime de plus que l'avoir ;
     autre compte sans demande écrite, ou sans confirmation déclarée et datée, refusé et rien ne part ;
-    paiement annulé sans motif, refusé.
+    paiement annulé sans motif, refusé ; remboursement ou demande écrite qui cite une facture, refusé et rien
+    ne part ; facture encodée avec une pièce de remboursement, refusée comme avec une pièce inconnue.
   - `@edge` : même paiement encodé deux fois, signalé ; paiement mal attribué, corrigé par contre-passation,
     qui refait l'ordre des dettes éteintes ; un avoir s'impute sur l'appel suivant ; l'avoir exact est
     remboursé ; après la vente du 15 juin, le paiement de Nadia du 12 avril porte son nom ; un paiement du
@@ -1474,8 +1482,10 @@ lots.
     Anne, qui encode, ne rembourse pas ; sans syndic, aucun remboursement ; avec un code de plus de quinze
     minutes, non plus ; l'IBAN de Paul ne sort ni à l'écran d'un autre, ni dans l'export ; le courriel d'un
     paiement contre-passé ne dit aucun montant, et ni Lin ni Ida n'en sont prévenues ; le conseil lit
-    « autre compte » et le lot, sans ouvrir la pièce qui montre l'IBAN ; l'annonce à Paul ne dit ni montant,
-    ni IBAN ; Nadia lit le total dû par les lots et son propre solde, aucun autre.
+    « autre compte » et le lot ; Lin, commissaire, et Karim, comptable externe, n'ouvrent aucune pièce de
+    remboursement, compte d'origine, autre compte ou espèces, ni par la liste, ni par un lien direct ;
+    Paul n'ouvre pas celle d'un autre, même comme membre du conseil ; Claire, syndic suivante, l'ouvre ;
+    l'annonce à Paul ne dit ni montant, ni IBAN ; Nadia lit le total dû par les lots et son propre solde, aucun autre.
 
 #### FR-035 : Rendre les comptes
 - **En tant que** commissaire aux comptes, **je veux** un état simplifié complet,
@@ -1487,9 +1497,12 @@ lots.
     les deux fonds, créances et dettes de chacun.
   - Il s'exporte en entier, dans un format ouvert, pour changer d'outil. Chaque mouvement y
     garde son origine : lot, charge, appel, nature, fondement. (Décidé par délégation du PO)
-  - Le commissaire lit les pièces des comptes, sauf une : celle d'un avoir rendu sur un autre compte, car
-    elle montre un IBAN. Il lit le montant, la date, le motif, et qu'une demande écrite existe et a été
-    confirmée. (Décidé par délégation du PO, à confirmer par un comptable)
+  - Le commissaire lit les pièces des comptes, sauf celles de nature « remboursement » (FR-034). Il lit le
+    montant, la date, le libellé et qu'une pièce existe. Pour un autre compte, il lit aussi que la demande
+    écrite a été confirmée. Le comptable externe a la même limite. (Décidé par délégation du PO, à relire par
+    le PO et à confirmer par un comptable)
+  - L'export dit qu'une pièce de remboursement existe, sans son contenu. (Décidé par délégation du PO, à
+    relire par le PO)
   - Trésorerie et sommes dues à l'ACP égalent les deux fonds et les dettes, à toute date. Les dettes
     sont celles de la reprise et les charges validées, pas encore payées.
   - L'état montre à part le roulement permanent et les frais extraordinaires pas encore terminés.
@@ -1574,7 +1587,9 @@ lots.
     inscrite en 2028 : la clôture de 2028 la rend à qui avait porté la charge, et 2027 ne change pas.
   - `@security` : le conseil et le commissaire lisent les pièces que leur titre ouvre (FR-034, FR-040) et
     n'écrivent que leur rapport ; le syndic n'en dépose pas ; Lin, commissaire, lit les 96,00 € rendus à
-    Paul sur un autre compte et la demande confirmée le 3 mai, sans ouvrir la pièce.
+    Paul sur un autre compte et la demande confirmée le 3 mai, sans ouvrir la pièce ; il lit de même les
+    529,00 € rendus à Ida sur le compte d'où l'argent est venu ; l'export ne contient aucune pièce de
+    remboursement.
 
 #### FR-036 : Inscrire un contrat
 - **En tant que** syndic, **je veux** inscrire les contrats de l'ACP, **afin de**
@@ -1613,8 +1628,11 @@ lots.
 - **Critères** :
   - Une pièce est soit commune, soit privée. Une pièce privée dit qui peut la lire.
   - Le conseil lit les pièces de gestion ; le syndic en est avisé. Deux pièces lui restent fermées : celle
-    d'un remboursement qui montre un IBAN (FR-034) et, pour un membre qui est partie adverse, la
+    d'un remboursement, quel que soit le compte (FR-034) et, pour un membre qui est partie adverse, la
     correspondance avec l'avocat (FR-027).
+  - Une pièce de nature « remboursement » est toujours privée, et KoproGo fixe qui la lit. Demander qu'elle
+    soit commune, ou choisir ses lecteurs, est refusé. Aucune route ne change la nature d'une pièce.
+    (Décidé par délégation du PO, à relire par le PO)
   - La traduction d'un document, demandée par un copropriétaire, se dépose à côté de
     l'original. (3.96)
   - Une ACP garde 5 Go de pièces au plus, soit 5 000 000 000 octets. Au-delà, le dépôt est refusé, rien
@@ -1631,7 +1649,8 @@ lots.
 - **Tests** :
   - `@happy` : dépôt et lecture d'un devis ; liste filtrée sur les devis, avec le nom et le titre de qui a
     déposé.
-  - `@negative` : type de fichier refusé ; 20 000 001 octets, refusé ; chaque refus dit s'il s'agit du type
+  - `@negative` : pièce de remboursement déposée comme commune, ou avec des lecteurs choisis, refusée et rien
+    n'est gardé ; type de fichier refusé ; 20 000 001 octets, refusé ; chaque refus dit s'il s'agit du type
     ou de la taille.
   - `@edge` : même fichier déposé deux fois, deux pièces de même empreinte ; 20 Mo juste, soit 20 000 000
     octets, accepté ; dépôt qui amène l'ACP à 5 000 000 000 octets juste, accepté, un octet de plus,
@@ -1640,7 +1659,8 @@ lots.
     vide et le dit.
   - `@security` : fichier déguisé refusé ; aucune route n'efface une pièce ; lien direct vers une pièce
     privée refusé ; Karim, comptable externe, ouvre une facture et lit les soldes, mais pas un litige ;
-    Nadia filtre sur une nature qui lui est fermée : la réponse est la même que s'il n'y en avait aucune.
+    Nadia filtre sur une nature qui lui est fermée : la réponse est la même que s'il n'y en avait aucune ;
+    Lin filtre sur « remboursement » : la liste est vide.
 
 #### FR-041 : Prouver l'histoire
 - **En tant que** copropriétaire, **je veux** vérifier que rien n'a été retouché,
@@ -1702,7 +1722,9 @@ lots.
     ou une explication. Bruno complète ce qui manque dans le dossier de la vente, sans créer de lien de
     notaire. Remis sans lien, à un intermédiaire ou au copropriétaire, le dossier est donné au jour que Bruno
     dit, si rien n'y manque. Le retard se lit chez Bruno et chez qui lit déjà les dates de ce dossier, et
-    chez personne d'autre. (Décidé par délégation du PO)
+    chez personne d'autre. (Décidé par délégation du PO) Un complément ne change pas un lien déjà créé : le
+    notaire le reçoit par un nouveau lien. Le dossier garde qui l'a complété et quand. (Décidé par délégation
+    du PO, à relire par le PO)
   - À l'acte : les quatre relevés, sous trente jours, par lien signé, qui vit trente jours au plus. Le
     notaire reçoit aussi la liste des participants s'il la demande. Un lien expiré, retiré ou inconnu donne
     le même texte, écrit pour le notaire : « Ce lien ne s'ouvre pas, ou plus. Demandez un nouveau lien au
@@ -2237,8 +2259,9 @@ lots.
   - Paiement contre-passé (FR-034) : le copropriétaire au nom de qui il était inscrit est prévenu, même
     s'il n'a plus de lot. Le courriel ne dit pas le montant. Un payeur sans fiche n'est pas prévenu.
     (Décidé par délégation du PO)
-  - Avoir rendu sur un autre compte (FR-034) : la personne titulaire de l'avoir est prévenue, elle seule,
-    sans montant ni IBAN. (Décidé par délégation du PO)
+  - Avoir rendu (FR-034) : la personne à qui il est rendu est prévenue, elle seule, même si elle n'a plus de
+    lot. L'annonce dit si c'est sur le compte d'où l'argent est venu, sur un autre ou en espèces, sans montant
+    ni IBAN. (Décidé par délégation du PO, à relire par le PO)
   - Titulaires inscrits par Sofia sur un lot né d'une correction, avant le premier titre de syndic (FR-012),
     ou titulaires oubliés, inscrits après lui (FR-013) : tous les copropriétaires sont prévenus. L'annonce
     dit le lot et le jour, sans nommer personne. (Décidé par délégation du PO)
@@ -2275,7 +2298,8 @@ lots.
     Sofia voit qu'elle doit lui poster l'annonce, et le syndic et le conseil voient seulement qu'une adresse
     a changé ; mandataire de C2 inscrit, Ève et Marc sont prévenus ; décision annulée, tous le sont ;
     paiement de Nadia contre-passé, elle l'est ; courriel de Claire, syndic au compte pas ouvert, remplacé,
-    tous le sont ; avoir de Paul rendu sur un autre compte, Paul est prévenu ; chaque annonce porte le texte
+    tous le sont ; avoir de Paul rendu, sur le compte d'où l'argent est venu, sur un autre ou en
+    espèces, Paul est prévenu ; chaque annonce porte le texte
     du modèle.
   - `@negative` : courriel en échec, l'annonce reste visible ; adresse d'Omar corrigée, aucun courriel ne
     part ; mandataire refusé, ou contre-passation refusée, rien n'est annoncé ; remboursement refusé, rien

@@ -2187,6 +2187,31 @@ class Conception(unittest.TestCase):
                 change()
                 self.vu(self.exemples(), attendu)
 
+    def test_remboursements_mal_montres(self):
+        lu, piece = self.lu, "0193f0a1-7c00-7000-8000-0000000000f6"
+        schemas = lambda: self.api["components"]["schemas"]  # noqa: E731
+        natures = lambda nom: schemas()[nom]["properties"]["nature"]["enum"]  # noqa: E731
+        liste = lambda: self.api["paths"]["/api/v1/acps/{acp}/pieces"]["get"]  # noqa: E731
+        filtre = lambda: next(p for p in liste()["parameters"] if p.get("name") == "nature")  # noqa: E731
+        deposee = lambda: lu("visibilite", lambda x: x["nature"] == "remboursement")  # noqa: E731
+        rendu = lambda x: x.get("nature") == "remboursement_d_un_avoir"  # noqa: E731
+        for change, attendu in (
+            (lambda: natures("PieceDemande").remove("remboursement"), "PieceDemande : la nature"),
+            (lambda: natures("Piece").remove("remboursement"), "Piece : la nature"),
+            (lambda: filtre()["schema"]["enum"].remove("remboursement"), "filtre des pièces : la nature"),
+            (lambda: natures("PieceDuDossier").append("remboursement"), "dans aucun dossier remis"),
+            (lambda: lu("piece_reservee").update(piece=piece), "jamais les deux"),
+            (lambda: lu("piece", rendu).pop("piece"), "jamais les deux"),
+            (lambda: deposee().update(visibilite="commune"), "toujours privée"),
+            (lambda: deposee().update(nature="facture"), "une autre nature"),
+            (lambda: lu("piece", lambda x: "charge" in x).update(piece=piece), "citée par un autre acte"),
+            (lambda: lu("pieces", lambda x: "element" in x).update(pieces=[{"piece": piece}]), "citée par"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
     def test_dossiers_mal_montres(self):
         lu, omar = self.lu, {"personne": "0193f0a1-7c00-7000-8000-000000000033", "nom": "Omar Exemple"}
         remise = lambda x: x.get("etat") == "remise"  # noqa: E731
@@ -2202,7 +2227,7 @@ class Conception(unittest.TestCase):
             (lambda: self.annonce("appel").update(en_tete=False), "sans être en tête"),
             (lambda: self.annonce("compte_de_l_acp").update(en_tete=True), "viennent d'abord"),
             (
-                lambda: self.annonce("remboursement_autre_compte").update(texte="96,00 € vous sont rendus."),
+                lambda: self.annonce("avoir_rendu").update(texte="96,00 € vous sont rendus."),
                 "ni montant, ni IBAN",
             ),
             (lambda: lu("sortant").update(manquants=["litiges"]), "nomme les éléments vides"),

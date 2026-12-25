@@ -82,7 +82,8 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
   (Proposé)
 - **T9.** Le comptable externe lit les pièces des comptes et les soldes de tous. Les
   autres pièces de gestion lui sont fermées. Il lit les décisions, pas les assemblées.
-  (PO)
+  (PO) Une pièce de remboursement ne lui est pas ouverte (C19). (Décidé par délégation du PO, à relire par le PO
+  et à confirmer par un comptable)
 - **T10.** Toute personne qui reçoit un accès est inscrite par l'administrateur. Un titre
   préparé par un PV attend sa confirmation, et n'ouvre rien avant elle. De même, le syndic
   prépare une délégation et l'administrateur la confirme. Au bout de deux jours, l'ACP est
@@ -217,8 +218,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   L'assemblée peut lui confier, aux deux tiers, des actes déterminés, pour un an.
   (Loi, 3.90 § 4)
 - **M22.** Le rapport de contrôle est déposé par le conseil ou par le commissaire aux
-  comptes, jamais par le syndic. (PO) Tous deux lisent les pièces des comptes, sauf celle qui montre l'IBAN
-  d'une personne remboursée sur un autre compte (C19). (Décidé par délégation du PO)
+  comptes, jamais par le syndic. (PO) Tous deux lisent les pièces des comptes, sauf celles de nature
+  « remboursement » (C19). (Décidé par délégation du PO, à relire par le PO)
 
 ## 5. La vie d'un acte
 
@@ -624,7 +625,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     syndic complète ce qui manque dans le dossier de la vente, que la demande vienne du notaire, d'un
     intermédiaire ou du copropriétaire. Il n'a pas à créer un lien de notaire pour cela. Remis sans lien, à un
     intermédiaire ou au copropriétaire, le dossier est donné au jour que le syndic dit, une fois que rien n'y
-    manque. Au notaire, il se donne par le lien. (Décidé par délégation du PO)
+    manque. Au notaire, il se donne par le lien. (Décidé par délégation du PO) Compléter le dossier ne change
+    pas un lien déjà créé : le notaire reçoit le complément par un nouveau lien. Le dossier garde qui l'a
+    complété et quand. (Décidé par délégation du PO, à relire par le PO)
   - **Retard.** L'échéance s'affiche au syndic. Le retard se lit aussi chez qui lit déjà les dates de ce
     dossier, et chez personne d'autre. (Décidé par délégation du PO)
 - **C8.** À la vente, la part du lot dans le roulement est remboursée au vendeur et appelée
@@ -975,11 +978,20 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       confirme avec elle par un autre moyen que celui de la demande, et avec des coordonnées connues avant
       elle. La demande est la pièce du remboursement, ou est jointe à elle. Le syndic déclare avoir confirmé,
       et quand. (Décidé par délégation du PO)
-    - **Qui le sait.** La personne est prévenue, sans montant ni IBAN. Le conseil voit qu'il s'agit d'un autre
-      compte, avec le lot. Une pièce qui montre un IBAN ne lui est pas ouverte : il voit qu'elle existe.
-      (Décidé par délégation du PO) Le commissaire a la même limite : il lit le montant, la date, le motif, et
-      qu'une demande écrite existe et a été confirmée. (Décidé par délégation du PO, à confirmer par un
-      comptable)
+    - **Qui le sait.** La personne à qui un avoir est rendu en est prévenue à chaque fois, même si elle n'a
+      plus de lot. L'annonce dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en
+      espèces, sans montant ni IBAN. (Décidé par délégation du PO, à relire par le PO) Le conseil voit le lot
+      et, le cas échéant, qu'il s'agit d'un autre compte. (Décidé par délégation du PO)
+    - **La pièce de remboursement.** Tout ce qui prouve un avoir à rendre, demande écrite comprise, se dépose
+      avec la nature « remboursement », quel que soit le compte dit, et en espèces aussi. Cette nature se
+      choisit au dépôt et ne change plus. Un remboursement ne cite que des pièces de cette nature, et aucun
+      autre acte n'en cite une. La pièce est toujours privée. La lisent : qui peut rembourser un avoir et,
+      une fois l'avoir rendu, la personne remboursée, tant qu'elle a un titre dans l'ACP. Personne d'autre,
+      ni le conseil, ni le commissaire. Elle n'entre ni dans le dossier du notaire, ni dans l'export.
+      (Décidé par délégation du PO, à relire par le PO)
+    - **Contrôler sans l'ouvrir.** Qui lit les comptes lit le montant, la date, le libellé et qu'une pièce
+      existe. Pour un autre compte, il lit aussi que la demande écrite existe et a été confirmée. (Décidé par
+      délégation du PO, à confirmer par un comptable)
     - **Compte d'origine inconnu ou fermé, ou paiement en espèces** : la même demande confirmée suffit.
       (Décidé par délégation du PO)
 - **C20.** Un exercice dure douze mois. Le ROI fixe son début, sinon c'est le 1er janvier.
@@ -1258,7 +1270,9 @@ chaque annonce est dans sa règle. Sans date dans la dernière colonne, l'annonc
 | Appel de fonds | « Un appel de 504,00 € est parti pour le lot A2. À payer avant le 15 avril 2027. » | le dernier jour pour payer |
 | Appel renvoyé | « Votre appel du 1er avril 2027 a été annulé, puis renvoyé : l'ACP a changé de compte. Seul le nouveau est à payer. » | le dernier jour pour payer |
 | Paiement corrigé | « Un paiement de 504,00 € inscrit à votre nom a été annulé. Le motif se lit dans vos comptes. » | aucune |
-| Remboursement sur un autre compte | « Votre avoir est rendu sur un autre compte que celui d'où l'argent est venu. Votre demande a été confirmée le 3 mai 2027. Si vous n'avez rien demandé, prévenez tout de suite le syndic et le conseil. » | aucune |
+| Avoir rendu, compte d'où l'argent est venu | « Le syndic a inscrit le 26 avril 2027 que votre avoir vous est rendu, sur le compte d'où l'argent est venu. Si vous ne le recevez pas, prévenez le syndic et le conseil. » | aucune |
+| Avoir rendu, autre compte | « Votre avoir est rendu sur un autre compte que celui d'où l'argent est venu. Le syndic dit avoir confirmé votre demande avec vous le 3 mai 2027. Si vous n'avez rien demandé, prévenez tout de suite le syndic et le conseil. » | aucune |
+| Avoir rendu, en espèces | « Le syndic a inscrit le 26 avril 2027 que votre avoir vous est rendu en espèces. Si vous ne l'avez pas reçu, prévenez le syndic et le conseil. » | aucune |
 | Dépense urgente | « Une dépense urgente de 850,00 € a été validée après la fin du mandat. Motif : l'immeuble n'a plus de chauffage. » | aucune |
 
 Les textes sur un second facteur retiré, un accès fermé, un courriel ou une adresse changés, une pièce retirée et
@@ -1442,5 +1456,5 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
 15. Une somme due sans appel, comme un solde de départ ou un écart de clôture, est-elle payable tout de suite,
     sans date limite ? Suffit-il de la montrer à part dans l'appel suivant ? (C19)
 16. Un avoir se rend-il au compte d'où l'argent est venu, et à un autre sur demande confirmée ? Que garder comme
-    pièce ? Pour contrôler, suffit-il au commissaire de lire le montant, la date, le motif, et que la demande
-    écrite existe et a été confirmée, sans ouvrir la pièce qui montre l'IBAN ? (C19)
+    pièce ? Pour contrôler, suffit-il au commissaire et au comptable externe de lire le montant, la date, le
+    libellé, qu'une pièce existe et, pour un autre compte, que la demande a été confirmée ? (C19, T9)

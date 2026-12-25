@@ -267,3 +267,15 @@ d'un rouge. Le jour où il est vert, il devient rouge s'il est encore marqué fa
 
 **Limites** : la couverture lit une trace enregistrée. Elle voit qu'elle est périmée, elle ne la rejoue pas : il y faut un navigateur.
 Le gate `conception` lit des exemples, pas un serveur : un nom rendu à qui n'y a pas droit se prouvera par les tests `@security`.
+
+## Douzième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API, quatorze gestes sensibles et vingt lectures à relire.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| annonces | `avoir_rendu` remplace `remboursement_autre_compte` : un avoir rendu s'annonce quel que soit le compte |
+| exemples exigés | une pièce d'une autre nature refusée au remboursement ; une pièce de remboursement refusée comme commune ; l'annonce pour les deux comptes |
+| pièces de remboursement | la nature manque au dépôt, à la lecture ou au filtre ; elle entre dans un dossier remis ; une telle pièce est commune, ou citée par un autre acte ; un avoir rendu montre à la fois la pièce et qu'elle est réservée, ou ni l'un ni l'autre |
+
+**Limites** : le gate lit des exemples. Qui ouvre une pièce se prouvera par les tests `@security`.

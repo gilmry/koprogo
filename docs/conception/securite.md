@@ -21,8 +21,9 @@
 - **Complété le 2026-12-25 par l'architecte sécurité (sixième passe)** : la pièce d'un acte de base, qui la cite et qui la lit (§ 5).
   Lecture à relire par le PO. Aucun numéro neuf.
 - **Complété le 2026-12-25 par l'Architecte**, d'après les écrans de la maquette v2 et l'avis de l'architecte sécurité : ce qui
-  se lit et ne se lit pas, § 5 et 6. Quatorze gestes sensibles. Aucun numéro neuf, aucune exigence affaiblie. À relire par
-  l'architecte sécurité.
+  se lit et ne se lit pas, § 5 et 6. Quatorze gestes sensibles. Aucun numéro neuf, aucune exigence affaiblie.
+- **Relu et complété le 2026-12-25 par l'architecte sécurité (septième passe)** : la section de l'Architecte au § 5, pièce d'un
+  remboursement, annonce de tout avoir rendu, dossier de vente complété. Toujours quatorze gestes sensibles, aucun numéro neuf.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -600,7 +601,18 @@ syndic suivant, la commune. Elles sont dans la [liste à relire](matrice-des-rol
 | Sans syndic suivant, qui présidait lit noms, lots et parts, sans coordonnées. Claire en fonction : plus rien | rendre la fiche entière ; garder la lecture après le nouveau titre |
 | Deux personnes du même nom : Sofia lit la commune de chacune. Une seule : la commune est absente. Aucun autre titre ne la reçoit | rendre la commune à chaque recherche |
 | Preuve rompue : qui lit la preuve lit le rang, le type et le jour. Le nom de l'acte n'est là que si son titre l'ouvre. Pour une pièce, le type est « pièce », sans sa nature | une règle à part pour le nom ; dire la nature de la pièce |
-| Avoir rendu sur un autre compte : ni sans demande écrite, ni sans confirmation datée. Le conseil et le commissaire lisent que la pièce existe et ne l'ouvrent pas. Aucun IBAN dans l'annonce, ni dans la réponse | ouvrir la pièce à qui lit les comptes |
+| Avoir rendu sur un autre compte : ni sans demande écrite, ni sans confirmation datée. Aucun IBAN dans l'annonce, ni dans la réponse | rendre la date facultative |
+| Avoir rendu sur le compte d'où l'argent est venu, sur un autre, ou en espèces : la personne est prévenue les trois fois. Remboursement refusé : aucune annonce | n'annoncer que l'autre compte ; annoncer hors de la transaction |
+| Pièce de nature « remboursement », dans les trois cas : Paul, du conseil, Lin, Karim, une personne déléguée sans le pouvoir de payer et un dépannage ne l'ouvrent pas. La liste filtrée est vide pour eux. Ils lisent qu'elle existe | ne fermer que l'autre compte ; fermer la lecture et pas la liste |
+| Qui ne lit pas les comptes reçoit, pour cette pièce, la réponse d'une pièce inconnue | répondre qu'elle est réservée |
+| Claire, syndic suivante, ouvre la pièce, Bruno sorti ne l'ouvre plus. La personne remboursée ouvre la sienne, après le remboursement, jamais celle d'une autre | lier la lecture à qui a déposé ; ouvrir à tout copropriétaire remboursé |
+| Un remboursement ou une demande écrite qui cite une facture : refusé, rien ne part. Une charge, un point ou un dossier de vente qui cite une pièce de remboursement : refus d'une pièce inconnue | ne contrôler que « piece », pas « demande_ecrite » ; ne contrôler que dans un sens |
+| Pièce de remboursement déposée comme commune, ou avec des lecteurs choisis : refusée. L'export et le dossier du notaire n'en contiennent aucune | garder la visibilité envoyée |
+| Un copropriétaire qui lit un mouvement d'un autre lot ne reçoit ni `piece`, ni `piece_reservee`, ni `autre_compte` d'un remboursement | ne retirer que le lot |
+| Un complément au dossier de vente ne change pas ce qu'un lien déjà créé montre. Il garde qui l'a fait et quand | relire le dossier à l'ouverture du lien |
+| Remboursement au nom d'une personne jamais inscrite sur ce lot, puis d'une personne inconnue : le même refus | dire que la personne n'existe pas |
+| Activation avec un lien usé et un mot de passe trop court : le refus parle du lien seul | juger le mot de passe d'abord |
+| Avant le PV transmis, `vote`, avec `exclus` et `plafonnes`, se lit comme les présences | rendre le résultat à tout copropriétaire |
 | Un effacement réussi ferme toutes les sessions, liens et codes, celle qui a servi comprise. Refusé, il ne ferme rien. Rejoué, il ferme encore | ne fermer que la session en cours ; fermer avant de savoir si l'effacement passe |
 | Correction confirmée : le jour de la première inscription vient du constat. Un autre jour envoyé est refusé. Le motif reste au syndic | prendre le jour envoyé |
 | Sofia, titulaire d'un lot à inscrire, est refusée, pour une première inscription, une vente et une correction | ne le contrôler qu'à la première inscription |
@@ -730,7 +742,9 @@ n'existe.
 | SEC-018, gestes sensibles | `second_facteur_requis`, `code_recent_requis` ; comptable externe compris ; changer son courriel et rembourser un avoir aussi | fait : contrat, sur les quatorze routes du [§ 5](#5-ce-que-chaque-test-doit-voir), et gate ; ADR 0069 |
 | SEC-020, écrans de la maquette v2 | adresse d'un recommandé sans syndic, liste sans syndic suivant, commune entre homonymes, `a_poster` avec les lots | fait : modèle M6, M21, A5 et S4, PRD, matrice, contrat, ADR 0065. À relire par le PO |
 | SEC-003, nom d'un acte à la preuve rompue | rendu selon la règle qui ouvre l'acte | fait : modèle A1, FR-041, contrat, ADR 0065 |
-| SEC-011, avoir rendu sur un autre compte | demande écrite et confirmation datée ; pièce fermée au conseil et au commissaire | fait : modèle C19, FR-034 et FR-035, matrice, contrat |
+| SEC-011, avoir rendu | autre compte : demande écrite et confirmation datée ; annonce `avoir_rendu` à chaque fois | fait : modèle C19, FR-034 et FR-046, contrat. À relire par le PO |
+| SEC-003, SEC-020, pièce d'un remboursement | nature « remboursement », toujours privée, fermée à qui contrôle les comptes | fait : modèle C19 et T9, FR-034, FR-035 et FR-040, matrice, contrat, gate. À relire par le PO |
+| SEC-013, SEC-018, dossier de vente complété | pas un geste sensible : rien ne sort de KoproGo, aucun argent ni aucun lot ne bouge. Le lien, lui, demande un code récent, et son contenu ne change plus | fait : modèle C7, FR-043, contrat |
 | SEC-005, SEC-018, effacement | quatorzième geste sensible ; ferme toutes les sessions | fait : modèle A5, FR-003 et FR-045, contrat |
 | SEC-019 | annonce dès la première inscription, sept jours, mentions sur l'appel | fait : contrat, C1 et C3 |
 | SEC-001, titulaires d'un même lot | la lecture suit le lot, coupée par la vente | fait : contrat, matrice, ADR 0065 |

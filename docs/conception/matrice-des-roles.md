@@ -234,8 +234,10 @@ correction des premiers titulaires ne la fige pas (C8).
   l'ACP demande le pouvoir de payer.
 - **Rembourser un avoir** : même point d'API, mais il demande le pouvoir de payer et une pièce. Impossible sans syndic (M7),
   et refusé au syndic échu, car ce n'est pas urgent (M3). Vers un autre compte que celui d'où l'argent est venu, il faut une
-  demande confirmée. Le conseil voit alors « autre compte » et le lot. Une pièce qui montre un IBAN ne lui est pas ouverte :
-  il voit qu'elle existe. Le commissaire a la même limite : montant, date, motif, et la demande confirmée, sans la pièce (C19).
+  demande confirmée. Le conseil voit alors « autre compte » et le lot. La personne remboursée est prévenue à chaque fois (C19).
+- **Pièce de nature « remboursement »** : la lisent qui peut rembourser un avoir et, une fois l'avoir rendu, la personne remboursée,
+  tant qu'elle a un titre. Le conseil, le commissaire, le comptable externe, un délégué sans le pouvoir de payer et un dépannage
+  lisent le montant, la date, le libellé et qu'elle existe, quel que soit le compte (C19, T9).
 - **Comprendre sa part** : l'ancien copropriétaire garde cette seule lecture, avec son titre clos. Son décompte
   s'arrête au jour de l'acte. Il y voit ensuite ses propres paiements et remboursements, rien du nouveau titulaire,
   et les pièces citées ne s'ouvrent plus (C8).
@@ -262,7 +264,7 @@ correction des premiers titulaires ne la fige pas (C8).
 | Constater le transfert | `POST /acps/{acp}/ventes/{vente}/transfert` | non | non | non | oui | non | non | non | non |
 
 - **Pièces en lecture** : le copropriétaire lit les pièces communes ; le comptable externe, celles des
-  comptes (T9). L'administratrice lit celles qu'elle a déposées, et la seule pièce à confirmer : le PV signé
+  comptes (T9), sauf celles de nature « remboursement ». L'administratrice lit celles qu'elle a déposées, et la seule pièce à confirmer : le PV signé
   qui nomme la personne, ou l'acte de vente. Une fois la confirmation donnée, elle ne la lit plus. La pièce d'un
   constat remplacé se ferme dès le remplacement. Elle ne lit jamais le document d'une délégation (S1).
 - **Pièce d'un acte de base à valider** : l'administratrice appelée à le valider la lit si, à la fois, elle a été déposée par
@@ -455,6 +457,8 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la command
 | L'administratrice lit la commune entre personnes du même nom | délégation du PO, A5, **à relire** |
 | Demander l'effacement de ses données demande un code récent, et ferme toutes les sessions | délégation du PO, A5 |
 | Un avoir se rend au compte d'où l'argent est venu, ou à un autre sur demande confirmée | délégation du PO, C19 |
+| Une pièce de remboursement est fermée au conseil, au commissaire et au comptable externe, quel que soit le compte | délégation du PO, C19, T9 |
+| La personne à qui un avoir est rendu en est prévenue à chaque fois | délégation du PO, C19 |
 | Refuser ou retirer son accord au courriel se fait sans pièce | délégation du PO, G2 |
 | Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin, par une administratrice | délégation du PO, B2 |
 | La commande du serveur ajoute une autre administratrice ; fermer son accès met fin à cette qualité | délégation du PO, S3, S5 |
@@ -497,4 +501,5 @@ par délégation du PO.
 | Total dû par les lots, avoirs déduits (C16) | qui lit déjà les totaux de l'ACP | un seul montant ; ni combien de lots, ni lesquels, ni depuis quand |
 | Lot, à côté du nom, dans la liste à poster (S4) | qui lit déjà cette liste | ni adresse, ni courriel, ni téléphone, ni la raison du papier |
 | Type et date de la première entrée touchée, si la preuve est rompue (A1) | qui lit déjà la preuve | le nom de l'acte seulement si son titre ouvre cet acte |
+| Pièce de son propre remboursement, et la demande écrite qui l'accompagne (C19) | la personne remboursée, qui a un titre dans l'ACP | une fois l'avoir rendu ; jamais celle d'une autre personne |
 | Jour de la première inscription, dans une correction des premiers titulaires (C8) | l'administratrice qui confirme, avec la pièce et les titulaires | jusqu'à sa confirmation ; jamais le motif |

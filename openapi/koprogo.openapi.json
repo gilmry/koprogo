@@ -179,7 +179,7 @@
             }
           }
         },
-        "description": "Trois envois, trois effets. « jeton » et « mot_de_passe » : premier accès ou mot de passe oublié. Le mot de passe est posé, les sessions ouvertes et les autres liens de la personne sont révoqués. Un nouveau mot de passe ne lève jamais le second facteur. « jeton » et « courriel_a_confirmer » : le nouveau courriel remplace l'ancien. Aucun mot de passe n'est demandé ni posé, et aucune session n'est ouverte. « courriel » seul : un nouveau lien à usage unique est envoyé si la personne est inscrite. La réponse et sa durée sont les mêmes si elle ne l'est pas. Un jeton ne sert qu'à son usage, une seule fois. Inconnu, expiré, déjà utilisé ou envoyé pour autre chose : le refus est le même, « lien_inutilisable »."
+        "description": "Trois envois, trois effets. « jeton » et « mot_de_passe » : premier accès ou mot de passe oublié. Le mot de passe est posé, les sessions ouvertes et les autres liens de la personne sont révoqués. Un nouveau mot de passe ne lève jamais le second facteur. « jeton » et « courriel_a_confirmer » : le nouveau courriel remplace l'ancien. Aucun mot de passe n'est demandé ni posé, et aucune session n'est ouverte. « courriel » seul : un nouveau lien à usage unique est envoyé si la personne est inscrite. La réponse et sa durée sont les mêmes si elle ne l'est pas. Un jeton ne sert qu'à son usage, une seule fois. Inconnu, expiré, déjà utilisé ou envoyé pour autre chose : le refus est le même, « lien_inutilisable ». Le lien est vérifié d'abord : le mot de passe n'est jugé que si le lien est bon."
       }
     },
     "/api/v1/session": {
@@ -12206,7 +12206,7 @@
           "Comptes"
         ],
         "summary": "Constater un paiement reçu, un avoir remboursé, ou un virement entre les deux comptes",
-        "description": "Avec « lot » : le paiement de sa part par un copropriétaire. Avec « lot » et « sens » à « rembourse » : son avoir lui est rendu, et le mouvement est négatif. La personne remplacée par une correction des premiers titulaires est remboursée de même. Avant de rembourser, le syndic regarde de quel compte l'argent est venu : s'il venait de la bonne personne, il contre-passe le paiement et l'inscrit à son nom (C8, C19). Avec « payeur » et « nature » : l'argent reçu pour autre chose, qui ne change le solde d'aucun lot. Un fournisseur qui rend l'argent d'une charge d'avant la reprise paie ainsi, avec la nature « autre » : aucune charge n'est à citer (C16). Avec « virement_interne » : ni l'un, ni l'autre. Rembourser un avoir est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (C19). L'avoir se rend au compte d'où l'argent est venu. Vers un autre compte, il faut une demande écrite, et le syndic déclare quand il l'a confirmée. La personne remboursée en est prévenue, sans montant ni IBAN (C19). L'argent va à l'exercice du jour où il est reçu (C19). Seule exception : ce remboursement d'un fournisseur va au plus ancien exercice ouvert (C16). Un syndic échu n'encode rien ici : il n'a que l'urgent (M3).",
+        "description": "Avec « lot » : le paiement de sa part par un copropriétaire. Avec « lot » et « sens » à « rembourse » : son avoir lui est rendu, et le mouvement est négatif. La personne remplacée par une correction des premiers titulaires est remboursée de même. Avant de rembourser, le syndic regarde de quel compte l'argent est venu : s'il venait de la bonne personne, il contre-passe le paiement et l'inscrit à son nom (C8, C19). Avec « payeur » et « nature » : l'argent reçu pour autre chose, qui ne change le solde d'aucun lot. Un fournisseur qui rend l'argent d'une charge d'avant la reprise paie ainsi, avec la nature « autre » : aucune charge n'est à citer (C16). Avec « virement_interne » : ni l'un, ni l'autre. Rembourser un avoir est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (C19). L'avoir se rend au compte d'où l'argent est venu. Vers un autre compte, il faut une demande écrite, et le syndic déclare quand il l'a confirmée. La personne remboursée est prévenue à chaque fois, quel que soit le compte dit, et en espèces aussi, sans montant ni IBAN. La pièce et la demande écrite sont de nature « remboursement » (C19). L'argent va à l'exercice du jour où il est reçu (C19). Seule exception : ce remboursement d'un fournisseur va au plus ancien exercice ouvert (C16). Un syndic échu n'encode rien ici : il n'a que l'urgent (M3).",
         "x-exigences": [
           "FR-034"
         ],
@@ -12463,6 +12463,17 @@
                       "action": "Confirmez la demande par un autre moyen, avec des coordonnées que vous aviez déjà, puis notez la date.",
                       "regle": "C19",
                       "champ": "demande_confirmee_le"
+                    }
+                  },
+                  "piece_d_une_autre_nature": {
+                    "summary": "La pièce citée n'est pas une pièce de remboursement, ou est inconnue",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "piece_d_une_autre_nature",
+                      "message": "Cette pièce ne peut pas prouver un remboursement. Rien n'est parti.",
+                      "action": "Déposez-la avec la nature « remboursement », puis recommencez.",
+                      "regle": "C19",
+                      "champ": "piece"
                     }
                   }
                 }
@@ -13005,7 +13016,6 @@
                           "libelle": "Remboursement du roulement, lot A2",
                           "nature": "remboursement_d_un_avoir",
                           "lot": "A2",
-                          "piece": "0193f0a1-7c00-7000-8000-0000000000be",
                           "titulaire": "0193f0a1-7c00-7000-8000-000000000002",
                           "affectations": [
                             {
@@ -13013,7 +13023,8 @@
                               "fonds": "roulement",
                               "centimes": -48000
                             }
-                          ]
+                          ],
+                          "piece_reservee": true
                         }
                       ],
                       "parts": [
@@ -15859,6 +15870,17 @@
                       "action": "Rien n'est gardé de ce dépôt. Les autres pièces se lisent toujours. Déposez un fichier plus petit, ou prévenez l'administratrice.",
                       "champ": "fichier"
                     }
+                  },
+                  "remboursement_prive": {
+                    "summary": "Une pièce de remboursement déposée comme commune, ou avec des lecteurs choisis",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "remboursement_prive",
+                      "message": "Une pièce de remboursement est toujours privée, et KoproGo fixe qui la lit. Rien n'est gardé de ce dépôt.",
+                      "action": "Choisissez « privée », sans choisir de lecteur.",
+                      "regle": "C19",
+                      "champ": "visibilite"
+                    }
                   }
                 }
               }
@@ -15904,7 +15926,7 @@
             }
           }
         },
-        "description": "Un copropriétaire dépose son accord au courriel et sa requête signée. La personne qui tient une séance dépose les procurations et le PV de cette séance. Une ACP garde 5 000 000 000 octets de pièces au plus. Au-delà, le dépôt est refusé, et deux dépôts en même temps ne dépassent pas ce total ensemble. La pièce d'un acte de base se dépose avec la nature « statuts », par une administratrice (B2)."
+        "description": "Un copropriétaire dépose son accord au courriel et sa requête signée. La personne qui tient une séance dépose les procurations et le PV de cette séance. Une ACP garde 5 000 000 000 octets de pièces au plus. Au-delà, le dépôt est refusé, et deux dépôts en même temps ne dépassent pas ce total ensemble. La pièce d'un acte de base se dépose avec la nature « statuts », par une administratrice (B2). Une pièce de nature « remboursement » est toujours privée, et KoproGo fixe qui la lit. Seul qui peut rembourser un avoir la dépose. Tout acte autre qu'un remboursement qui la cite reçoit le refus d'une pièce inconnue (C19)."
       },
       "get": {
         "operationId": "get_acps_acp_pieces",
@@ -15964,6 +15986,37 @@
                             "titre": "syndic"
                           },
                           "litige": "0193f0a1-7c00-7000-8000-000000000015",
+                          "lisible_par": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                              "nom": "Bruno Exemple"
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                              "nom": "Paul Exemple"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "remboursement": {
+                    "summary": "Autre cas : la pièce d'un remboursement, lue par Bruno, une fois l'avoir rendu à Paul",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000f6",
+                          "nature": "remboursement",
+                          "nom": "remboursement-b1.pdf",
+                          "octets": 84200,
+                          "empreinte": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+                          "visibilite": "privee",
+                          "deposee_le": "2027-05-04T10:30:00+02:00",
+                          "deposee_par": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                            "nom": "Bruno Exemple",
+                            "titre": "syndic"
+                          },
                           "lisible_par": [
                             {
                               "personne": "0193f0a1-7c00-7000-8000-000000000031",
@@ -16084,6 +16137,7 @@
                 "correspondance_avocat",
                 "acte_de_vente",
                 "releve_bancaire",
+                "remboursement",
                 "traduction",
                 "convocation",
                 "autre"
@@ -16098,7 +16152,7 @@
             "$ref": "#/components/parameters/Limite"
           }
         ],
-        "description": "Une pièce retirée reste dans la liste, avec « retiree_le » (A1). « nature » filtre toute la liste, pas la page déjà lue. (Décidé par délégation du PO)"
+        "description": "Une pièce retirée reste dans la liste, avec « retiree_le » (A1). « nature » filtre toute la liste, pas la page déjà lue. (Décidé par délégation du PO) Une pièce de nature « remboursement » n'est dans la liste que pour qui peut l'ouvrir (C19)."
       }
     },
     "/api/v1/acps/{acp}/pieces/{piece}": {
@@ -16160,11 +16214,11 @@
                     }
                   },
                   "iban_reserve": {
-                    "summary": "Le commissaire ouvre la pièce d'un avoir rendu sur un autre compte",
+                    "summary": "Le commissaire ouvre la pièce d'un avoir rendu, quel que soit le compte",
                     "value": {
                       "code": "titre_insuffisant",
                       "raison": "iban_reserve",
-                      "message": "Cette pièce montre le numéro de compte d'une personne. Vous lisez le montant, la date, et que la demande a été confirmée.",
+                      "message": "Cette pièce est réservée au syndic et à la personne remboursée. Vous lisez le montant et la date du remboursement.",
                       "action": "Demandez au syndic ce qu'il vous manque pour contrôler.",
                       "regle": "C19"
                     }
@@ -16220,7 +16274,7 @@
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ],
-        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5). La personne appelée à valider un acte de base lit aussi sa pièce : celle qu'une administratrice a déposée à cette fin, si elle n'a ni envoyé ni corrigé ce brouillon, et tant que l'acte attend encore sa validation. Chaque lecture laisse une trace (S1, B2). La pièce et la demande écrite d'un avoir rendu sur un autre compte montrent un IBAN : ni le conseil, ni le commissaire ne les ouvrent (C19)."
+        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5). La personne appelée à valider un acte de base lit aussi sa pièce : celle qu'une administratrice a déposée à cette fin, si elle n'a ni envoyé ni corrigé ce brouillon, et tant que l'acte attend encore sa validation. Chaque lecture laisse une trace (S1, B2). Une pièce de nature « remboursement » s'ouvre pour qui peut rembourser un avoir et, une fois l'avoir rendu, pour la personne remboursée, tant qu'elle a un titre. Tout autre lecteur des comptes, conseil, commissaire et comptable externe compris, reçoit « iban_reserve », quel que soit le compte. Pour toute autre personne : 404, comme une pièce inconnue (C19, T9)."
       }
     },
     "/api/v1/acps/{acp}/preuve": {
@@ -16569,8 +16623,8 @@
                       "elements": [
                         {
                           "le": "2027-05-04T11:00:00+02:00",
-                          "nature": "remboursement_autre_compte",
-                          "texte": "Votre avoir est rendu sur un autre compte que celui d'où l'argent est venu. Votre demande a été confirmée le 3 mai 2027. Si vous n'avez rien demandé, prévenez tout de suite le syndic et le conseil.",
+                          "nature": "avoir_rendu",
+                          "texte": "Votre avoir est rendu sur un autre compte que celui d'où l'argent est venu. Le syndic dit avoir confirmé votre demande avec vous le 3 mai 2027. Si vous n'avez rien demandé, prévenez tout de suite le syndic et le conseil.",
                           "en_tete": false,
                           "courriel": "envoye"
                         },
@@ -16610,6 +16664,20 @@
                           "en_tete": false,
                           "courriel": "envoye",
                           "objet": "0193f0a1-7c00-7000-8000-000000000097"
+                        }
+                      ]
+                    }
+                  },
+                  "remboursement_compte_d_origine": {
+                    "summary": "Autre lecture : Nadia, qui a vendu, le 30 juin. Son avoir est rendu sur le compte d'où l'argent est venu",
+                    "value": {
+                      "elements": [
+                        {
+                          "le": "2027-06-30T10:00:00+02:00",
+                          "nature": "avoir_rendu",
+                          "texte": "Le syndic a inscrit le 30 juin 2027 que votre avoir vous est rendu, sur le compte d'où l'argent est venu. Si vous ne le recevez pas, prévenez le syndic et le conseil.",
+                          "en_tete": false,
+                          "courriel": "envoye"
                         }
                       ]
                     }
@@ -18025,7 +18093,7 @@
             }
           }
         },
-        "description": "Avec « motif » à « correction_des_titulaires » : ouvre un dossier pour corriger les premiers titulaires du lot, ou pour inscrire ceux d'un lot né d'une correction de l'acte de base et qui n'en a pas (B2). Il n'a ni demandeur, ni élément à donner, et se poursuit par « transfert » (C8). Il ne complète jamais une vente ouverte, et une demande de vente ne le complète pas. Avec « vente » : complète les éléments d'un dossier ouvert, sans créer de lien, et répond 200. Seul « /lien » remet un dossier au notaire (C7)."
+        "description": "Avec « motif » à « correction_des_titulaires » : ouvre un dossier pour corriger les premiers titulaires du lot, ou pour inscrire ceux d'un lot né d'une correction de l'acte de base et qui n'en a pas (B2). Il n'a ni demandeur, ni élément à donner, et se poursuit par « transfert » (C8). Il ne complète jamais une vente ouverte, et une demande de vente ne le complète pas. Avec « vente » : complète les éléments d'un dossier ouvert, sans créer de lien, et répond 200. Un complément ne change pas un lien déjà créé, et ne demande pas de code récent. Seul « /lien » remet un dossier au notaire (C7)."
       }
     },
     "/api/v1/acps/{acp}/ventes/{vente}": {
@@ -18568,7 +18636,7 @@
           "Dossier"
         ],
         "summary": "Remettre le dossier au notaire, par un lien signé",
-        "description": "Remettre un lien de vente est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Retirer un lien ne le demande pas. Fermer l'accès de la personne qui a créé le lien le retire (S5).",
+        "description": "Remettre un lien de vente est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Le lien montre le dossier tel qu'il est à sa création. Retirer un lien ne le demande pas. Fermer l'accès de la personne qui a créé le lien le retire (S5).",
         "x-exigences": [
           "FR-043"
         ],
@@ -22381,7 +22449,8 @@
             "description": "« seconde_seance » : l'unanimité a manqué par absence (G14)."
           },
           "vote": {
-            "$ref": "#/components/schemas/ResultatVote"
+            "$ref": "#/components/schemas/ResultatVote",
+            "description": "Montré comme les présences : à qui tient la séance ou contrôle avant le PV transmis, puis à qui lit ce PV."
           },
           "votants": {
             "type": "array",
@@ -24917,7 +24986,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000099",
-            "description": "Exigée avec « rembourse ». Sinon, ce qui prouve l'argent reçu, si on l'a : décompte de l'assureur, avis de la banque."
+            "description": "Exigée avec « rembourse ». Sinon, ce qui prouve l'argent reçu, si on l'a : décompte de l'assureur, avis de la banque. Avec « rembourse » : une pièce de nature « remboursement », sinon « piece_d_une_autre_nature » (C19)."
           },
           "sens": {
             "type": "string",
@@ -24933,7 +25002,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000002",
-            "description": "Avec « rembourse » : la personne remboursée, exigée. Avec un paiement : la personne qui paie, si le lot a changé de mains. Absent d'un paiement : qui détenait le lot le jour « recu_le » et, à plusieurs, le mandataire, à défaut le premier inscrit (C5). Une personne remplacée par une correction des premiers titulaires se cite aussi, pour ce qu'elle a payé ou pour son avoir. Une personne jamais inscrite sur ce lot est refusée (C8, C19)."
+            "description": "Avec « rembourse » : la personne remboursée, exigée. Avec un paiement : la personne qui paie, si le lot a changé de mains. Absent d'un paiement : qui détenait le lot le jour « recu_le » et, à plusieurs, le mandataire, à défaut le premier inscrit (C5). Une personne remplacée par une correction des premiers titulaires se cite aussi, pour ce qu'elle a payé ou pour son avoir. Une personne jamais inscrite sur ce lot est refusée ; une personne inconnue reçoit le même refus (C8, C19)."
           },
           "iban": {
             "type": "string",
@@ -24952,7 +25021,7 @@
           "demande_ecrite": {
             "type": "string",
             "format": "uuid",
-            "description": "Exigée avec « autre_compte », refusée sinon : la demande écrite de la personne remboursée. Ce peut être la même pièce que « piece » (C19)."
+            "description": "Exigée avec « autre_compte », refusée sinon : la demande écrite de la personne remboursée. De nature « remboursement ». Ce peut être la même pièce que « piece » (C19). D'une autre nature, ou inconnue : « piece_d_une_autre_nature », avec ce champ."
           },
           "demande_confirmee_le": {
             "type": "string",
@@ -25016,11 +25085,11 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000058",
-            "description": "Pour un avoir rendu sur un autre compte : absente pour le conseil et pour le commissaire, car elle montre un IBAN. « piece_reservee » leur dit qu'elle existe (C19)."
+            "description": "Pour un avoir rendu : de nature « remboursement ». Présente pour qui peut rembourser un avoir et pour la personne remboursée, tant qu'elle a un titre. Tout autre lecteur des comptes lit « piece_reservee » (C19)."
           },
           "piece_reservee": {
             "type": "boolean",
-            "description": "Vrai si une pièce existe et que le lecteur ne peut pas l'ouvrir. Absent sinon (C19)."
+            "description": "Vrai si une pièce existe et que le lecteur ne peut pas l'ouvrir. Absent sinon. Jamais avec « piece » (C19)."
           },
           "doublon_de": {
             "type": "string",
@@ -25116,7 +25185,7 @@
             "$ref": "#/components/schemas/AutreCompte"
           }
         },
-        "description": "Un mouvement d'un compte ou de la caisse, avec son origine (C16). Pour un mouvement qui n'est ni le sien, ni celui d'un lot dont il est un des titulaires, un copropriétaire ne voit ni « lot », ni « appel », ni « payeur », ni « titulaire », ni « affectations », ni « motif », et le libellé ne nomme ni lot, ni personne. Le nouveau titulaire d'un lot ne voit pas les mouvements de l'ancien, ni l'inverse."
+        "description": "Un mouvement d'un compte ou de la caisse, avec son origine (C16). Pour un mouvement qui n'est ni le sien, ni celui d'un lot dont il est un des titulaires, un copropriétaire ne voit ni « lot », ni « appel », ni « payeur », ni « titulaire », ni « affectations », ni « motif », ni « autre_compte », ni, pour un avoir rendu, « piece » ou « piece_reservee », et le libellé ne nomme ni lot, ni personne. Le nouveau titulaire d'un lot ne voit pas les mouvements de l'ancien, ni l'inverse."
       },
       "EtatComptes": {
         "type": "object",
@@ -25609,10 +25678,12 @@
               "correspondance_avocat",
               "acte_de_vente",
               "releve_bancaire",
+              "remboursement",
               "traduction",
               "autre"
             ],
-            "example": "statuts"
+            "example": "statuts",
+            "description": "« remboursement » : tout ce qui prouve un avoir à rendre, demande écrite comprise, quel que soit le compte, et en espèces aussi. Toujours privée. La nature ne change plus après le dépôt (C19)."
           },
           "visibilite": {
             "type": "string",
@@ -25629,7 +25700,8 @@
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000002"
             },
-            "maxItems": 200
+            "maxItems": 200,
+            "description": "Pour une pièce privée. Refusé avec la nature « remboursement » : KoproGo fixe qui la lit (C19)."
           },
           "traduction_de": {
             "type": "string",
@@ -25686,12 +25758,13 @@
               "correspondance_avocat",
               "acte_de_vente",
               "releve_bancaire",
+              "remboursement",
               "traduction",
               "convocation",
               "autre"
             ],
             "example": "devis",
-            "description": "« convocation » : produite par KoproGo, jamais déposée."
+            "description": "« convocation » : produite par KoproGo, jamais déposée. « remboursement » : la lisent qui peut rembourser un avoir et, une fois l'avoir rendu, la personne remboursée (C19)."
           },
           "nom": {
             "type": "string",
@@ -26546,10 +26619,10 @@
               "mandataire_inscrit",
               "decision_annulee",
               "paiement_contre_passe",
-              "remboursement_autre_compte"
+              "avoir_rendu"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit, et ses quinze jours repartent (A5, C8). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « remboursement_autre_compte » : à la seule personne titulaire de l'avoir, quand il est rendu vers un autre compte que celui d'où l'argent est venu. Ni montant, ni IBAN (C19)."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit, et ses quinze jours repartent (A5, C8). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « avoir_rendu » : à la seule personne à qui un avoir est rendu, à chaque fois, même sans lot. Le texte dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en espèces. Ni montant, ni IBAN (C19)."
           },
           "texte": {
             "type": "string",
@@ -29813,7 +29886,7 @@
           "demande_ecrite": {
             "type": "string",
             "format": "uuid",
-            "description": "La demande écrite. Ouverte à la personne remboursée et à qui rembourse. Au conseil et au commissaire, ce champ est absent : la présence de « autre_compte » dit que la demande existe et qu'elle est confirmée (C19)."
+            "description": "La demande écrite, une pièce de nature « remboursement ». Présente pour qui peut ouvrir cette pièce. Pour tout autre lecteur des comptes, ce champ est absent : la présence de « autre_compte » dit que la demande existe et qu'elle est confirmée (C19)."
           }
         },
         "additionalProperties": false
@@ -30010,7 +30083,7 @@
               "autre"
             ],
             "example": "devis",
-            "description": "« convocation » : produite par KoproGo, jamais déposée."
+            "description": "« convocation » : produite par KoproGo, jamais déposée. Une pièce de nature « remboursement » n'entre dans aucun dossier remis (C19)."
           }
         },
         "additionalProperties": false

@@ -288,3 +288,20 @@ Les trois premières sont des lectures nouvelles, à
 | Toujours | on trouve l'acte tout de suite | un titre lirait le nom d'un acte qui lui est fermé |
 | Jamais | une seule réponse pour tous | le syndic cherche avec un rang |
 | **Selon la règle qui ouvre l'acte (retenu)** | aucun droit nouveau | deux réponses à dessiner |
+
+## Douzième amendement du 2026-12-25
+
+Décidé **par délégation du PO**, à relire par le PO. Il remplace le point 5 du onzième amendement (C19, T9).
+
+1. **La pièce d'un remboursement a sa nature**, « remboursement », choisie au dépôt et jamais changée. Elle est toujours privée. La
+   lisent qui peut rembourser un avoir et, une fois l'avoir rendu, la personne remboursée, tant qu'elle a un titre. Une seule
+   fonction le décide, pour la lecture, la liste et les lecteurs montrés.
+2. **Un remboursement ne cite que cette nature, et aucun autre acte ne la cite.** Qui lit les comptes voit qu'une pièce existe. Pour
+   tout autre lecteur, elle est inconnue.
+3. **Tout avoir rendu est annoncé** à la personne remboursée, dans la même transaction.
+
+| Dire qu'une pièce de remboursement est réservée | Pour | Contre |
+|---|---|---|
+| Une case à cocher au dépôt | rien à ajouter aux natures | un choix de plus à faire |
+| Selon le compte dit au remboursement | moins de pièces fermées | deux règles pour un même geste |
+| **La nature de la pièce (retenu)** | une règle, vraie dès le dépôt | une nature de plus ; qui contrôle demande la pièce au syndic |

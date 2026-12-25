@@ -257,9 +257,14 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
 - **L'adresse pour un recommandé, sans syndic** : lue à la demande, jamais gardée avec la convocation. Elle est absente de
   l'aperçu, de la pièce, de l'annonce et de l'export. Chaque lecture laisse une trace, sans l'adresse, écrite avant de rendre
   la réponse ; chaque personne la voit dans ses données (M21, FR-008).
-- **Le remboursement vers un autre compte** garde la déclaration du syndic : la demande écrite et le jour où il l'a
-  confirmée. KoproGo ne compare pas les comptes et ne le laisse pas croire. La pièce qui montre l'IBAN est réservée : le
-  conseil et le commissaire lisent qu'elle existe (C19, FR-035).
+- **Le remboursement d'un avoir** garde le compte dit par le syndic et, pour un autre compte, la demande écrite et le jour où il
+  l'a confirmée. L'annonce à la personne remboursée s'écrit dans la même transaction, quel que soit le compte dit, et en espèces
+  aussi (C19, FR-034).
+- **La pièce d'un remboursement** est de nature « remboursement ». La nature est gardée au dépôt et ne change plus. Une seule fonction
+  dit qui l'ouvre, pour la lecture, la liste et les lecteurs montrés : qui peut rembourser un avoir et, une fois l'avoir rendu, la
+  personne remboursée, tant qu'elle a un titre. « Commune » est refusé. Un remboursement qui cite une autre nature est refusé avec
+  422 `regle_non_respectee`, comme avec une pièce inconnue. Tout autre acte qui cite cette nature reçoit le refus d'une pièce
+  inconnue. Qui lit les comptes voit `piece_reservee` (C19, FR-035, FR-040).
 - **L'effacement** ferme, dans sa transaction, toutes les sessions de la personne, ses liens, ses codes et son second facteur.
   La réponse est la dernière rendue. Refusé, il ne ferme rien. Rejoué après une restauration, il les ferme aussi (A5).
 - **Un lien de vente** garde l'identifiant de la personne qui l'a créé : fermer son accès le retire.

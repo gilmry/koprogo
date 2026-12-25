@@ -88,11 +88,17 @@ EXEMPLES_EXIGES = {
         "422 compte_non_dit": "regle_non_respectee",
         "422 autre_compte_sans_demande": "regle_non_respectee",
         "422 autre_compte_sans_confirmation": "regle_non_respectee",
+        "422 piece_d_une_autre_nature": "regle_non_respectee",
     },
     "GET /acps/{acp}/pieces/{piece}": {"403 iban_reserve": "titre_insuffisant"},
-    "GET /acps/{acp}/pieces": {"200 vide": None},
+    "GET /acps/{acp}/pieces": {"200 vide": None, "200 remboursement": None},
     "GET /acps/{acp}/preuve": {"200 rompue": None, "200 rompue_sans_nom": None},
-    "GET /acps/{acp}/annonces": {"200 conseil": None, "200 coproprietaire": None},
+    "GET /acps/{acp}/annonces": {
+        "200 conseil": None,
+        "200 coproprietaire": None,
+        "200 remboursement": None,
+        "200 remboursement_compte_d_origine": None,
+    },
     "GET /acps/{acp}/passations/{passation}": {"200 remise_en_retard": None, "200 sans_syndic_suivant": None},
     "POST /acps/{acp}/ventes": {
         "422 element_manquant": "regle_non_respectee",
@@ -102,6 +108,7 @@ EXEMPLES_EXIGES = {
         "422 type_refuse": "champ_invalide",
         "422 trop_lourd": "champ_invalide",
         "422 quota": "quota_atteint",
+        "422 remboursement_prive": "champ_invalide",
     },
     "POST /personnes": {
         "demande inscrire": None,
@@ -209,7 +216,7 @@ ANNONCES = (
     "adresse_modifiee", "courriel_modifie", "acces_ferme", "second_facteur_retire", "piece_retiree",
     "nom_corrige", "titulaires_corriges", "inscription_corrigee", "acte_de_base_corrige",
     "budget_corrige", "titulaires_inscrits", "mandataire_inscrit", "decision_annulee",
-    "paiement_contre_passe", "remboursement_autre_compte",
+    "paiement_contre_passe", "avoir_rendu",
 )  # fmt: skip
 # L'écran dit : année, facture, situation de départ, numéro de compte. Un refus aussi (FR-046).
 MOTS_DE_COMPTABLE = re.compile(r"\b(?:exercices?|charges?|reprises?|IBAN|cl[oô]t\w*)\b", re.I)
@@ -507,7 +514,7 @@ def dossiers_mal_montres(api):
             yield f"{ou} : preuve : une rupture se montre si, et seulement si, elle existe"
         if "en_tete_jusqu_au" in x and not x["en_tete"]:
             yield f"{ou} : annonce {x['nature']} : une date en tête, sans être en tête"
-        if x.get("nature") == "remboursement_autre_compte":
+        if x.get("nature") == "avoir_rendu":
             if MONTANT.search(x["texte"]) or re.search(r"\b[A-Z]{2}\d\d", x["texte"]):
                 yield f"{ou} : annonce {x['nature']} : ni montant, ni IBAN"
         rangs = [not z["en_tete"] for z in x.get("elements", ()) if isinstance(z, dict) and "en_tete" in z]
@@ -530,6 +537,43 @@ def dossiers_mal_montres(api):
                 yield f"{ou} : vente {x['etat']} : {len(dits)} éléments donnés sur {attendus}"
             if "donnees_le" not in x:
                 yield f"{ou} : vente {x['etat']} : sans le jour"
+
+
+def remboursements_mal_montres(api):
+    """Une pièce de remboursement a sa nature, reste privée, et ne prouve rien d'autre (C19)."""
+    schemas = api["components"]["schemas"]
+    liste = next(op for ou, op in operations(api) if court(ou) == "GET /acps/{acp}/pieces")
+    filtre = next(p["schema"] for p in liste["parameters"] if p.get("name") == "nature")
+    for ou, champ in (
+        ("PieceDemande", schemas["PieceDemande"]["properties"]["nature"]),
+        ("Piece", schemas["Piece"]["properties"]["nature"]),
+        ("filtre des pièces", filtre),
+    ):
+        if "remboursement" not in champ["enum"]:
+            yield f"{ou} : la nature « remboursement » manque (C19)"
+    if "remboursement" in schemas["PieceDuDossier"]["properties"]["nature"]["enum"]:
+        yield "PieceDuDossier : une pièce de remboursement n'entre dans aucun dossier remis (C19)"
+    vus = list(objets_des_exemples(api))
+    rendus = [
+        x for _, x in vus
+        if x.get("sens") == "rembourse"
+        or (x.get("nature") == "remboursement_d_un_avoir" and "annule" not in x)
+    ]  # fmt: skip
+    demandes = [x["autre_compte"] for x in rendus if "autre_compte" in x]
+    prouvent = {x[c] for x in rendus + demandes for c in ("piece", "demande_ecrite") if c in x}
+    for ou, x in vus:
+        if x.get("nature") == "remboursement_d_un_avoir" and "annule" not in x:
+            if ("piece" in x) == ("piece_reservee" in x):
+                yield f"{ou} : avoir rendu : la pièce, ou qu'elle est réservée, jamais les deux"
+        if "visibilite" in x:
+            if x["nature"] == "remboursement" and x["visibilite"] != "privee":
+                yield f"{ou} : pièce de remboursement : toujours privée"
+            if x.get("identifiant") in prouvent and x["nature"] != "remboursement":
+                yield f"{ou} : pièce de remboursement : une autre nature"
+        citees = [x.get("piece"), *(x["pieces"] if isinstance(x.get("pieces"), list) else ())]
+        citees = [p.get("piece") if isinstance(p, dict) else p for p in citees]
+        if prouvent & {p for p in citees if isinstance(p, str)} and not any(x is r for r in rendus):
+            yield f"{ou} : pièce de remboursement : citée par un autre acte"
 
 
 def comptes_mal_montres(api):
@@ -2163,7 +2207,7 @@ def verifier_exemples(api, modele):
         if ADRESSE.search(x.get("annonce_a_poster", {}).get("texte", "")):
             ecarts.append(f"{ou} : annonce à poster : montre une adresse")
     ecarts += [*assemblees_mal_montrees(api), *comptes_mal_montres(api)]
-    ecarts += dossiers_mal_montres(api)
+    ecarts += [*dossiers_mal_montres(api), *remboursements_mal_montres(api)]
     rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]
     if "annonce_a_poster" not in rendues.get("adresse_corrigee", {}).get("value", {}):
         ecarts.append("adresse corrigée : l'administratrice ne reçoit pas l'annonce à poster")
