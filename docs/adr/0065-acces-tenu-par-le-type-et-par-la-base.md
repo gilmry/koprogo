@@ -192,3 +192,16 @@ Décidé **par délégation du PO**. Il remplace la table du cinquième amendeme
 2. **Le syndic et le conseil voient qu'une adresse a changé**, sans la lire. Cette lecture est à
    [relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
 3. **Geste sensible** : la liste est celle de FR-003. Le contrat porte le refus sur chacune de ses neuf routes.
+
+## Septième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète le sixième amendement. La liste des cas d'usage qui écrivent dans plusieurs ACP ne
+change pas.
+
+1. **Retirer le contenu d'une pièce** est un geste de la commande. Il n'ouvre que l'ACP de cette pièce. Il y écrit le jour du
+   retrait, le total des pièces et l'annonce. Il n'y lit que l'empreinte et la taille de la pièce, et les identifiants de celles
+   qui ont la même empreinte.
+2. **Corriger un nom** écrit l'annonce dans chaque ACP où la personne a un titre, et n'y lit rien.
+3. **La personne remplacée par une correction** des premiers titulaires n'a plus de titre pour ce lot. « Toutes mes données » lui
+   rend ses paiements et son avoir par un seul cas d'usage, ACP par ACP, borné aux mouvements à son nom. Aucun accès à l'ACP n'est
+   délivré. Cette lecture est à [relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).

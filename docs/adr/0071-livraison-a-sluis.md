@@ -110,3 +110,15 @@ Décidé **par délégation du PO**. Il complète le troisième amendement et pr
 1. **Les gestes de la commande se refont avant la réouverture.** La marque ne se retire qu'une fois ces gestes refaits, ce que
    l'exploitant confirme à la commande. S'il n'y en a aucun, elle se retire après le rejeu.
 2. **Les gestes sur les fiches** peuvent se refaire après la réouverture.
+
+## Cinquième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète le point 1 du quatrième amendement (FR-045, FR-050).
+
+1. **Quatre gestes de la commande se refont avant la réouverture** : un second facteur retiré, une administratrice ajoutée, une
+   pièce retirée, un nom corrigé. L'exploitant le confirme à la commande, qui retire alors la marque.
+2. **Pièce retirée** : la clé détruite est dans la liste des clés détruites, rejouée avec le journal. La pièce ne s'ouvre donc déjà
+   plus quand l'exploitant refait le geste. Le refaire remet la date, la trace et l'annonce.
+3. **Le journal ne porte ni nom, ni nom de fichier, ni motif** : l'exploitant les redonne.
+4. **Ce que Sluis garantit ne change pas** : clés sauvegardées à part et moins longtemps, liste des clés détruites et journal gardés
+   hors de la machine. Une pièce retirée reste chiffrée dans les sauvegardes, jusqu'à la fin de celles de sa clé.

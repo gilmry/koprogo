@@ -189,3 +189,33 @@ amendement, et remplace le verrou sur la vente du quatrième par un verrou sur l
 | **Sur l'ACP (retenue)** | un ordre certain, un seul verrou | deux gestes d'une même ACP s'attendent. La preuve les mettait déjà l'un après l'autre |
 
 **Limite de la 0.1.0** : l'attente sous ce verrou n'est pas mesurée. Elle l'est avec l'incrément qui l'introduit.
+
+## Sixième amendement du 2026-12-25
+
+Décidé **par délégation du PO**, à confirmer par un comptable. Il remplace le point 7 du cinquième amendement et complète son
+point 1 (C8, C16, C19, C20, B2).
+
+1. **Seule la correction de la reprise se fige**, dès qu'un exercice est clos ou qu'un transfert est confirmé. La première reprise
+   s'inscrit à tout moment. Sa date n'est jamais après celle d'un appel, d'une charge ou d'un paiement déjà inscrit.
+2. **La reprise est exigée**, même à zéro, pour confirmer un transfert et pour clore un exercice. Sans reprise, le roulement
+   permanent n'a pas de valeur : zéro se dit, il ne se devine pas.
+3. **Corriger les premiers titulaires** n'est pas un transfert. Le solde de départ, le roulement permanent, les appels et les
+   charges changent de porteur. Rien n'est rendu ni appelé. Ce que chacun a payé reste à son nom. Refusé dès qu'un exercice est
+   clos ou qu'un transfert de ce lot est confirmé.
+4. **La clôture attend aussi** une correction à confirmer.
+5. **Une note de crédit cite sa charge** et en garde la date ou la période. Si l'exercice de cette charge est clos, elle reprend les
+   parts gardées à la clôture, sans nouveau calcul. La somme des notes ne dépasse jamais la charge.
+6. **Un fournisseur qui rend l'argent** d'une charge d'avant la reprise paie sans lot, dans le plus ancien exercice ouvert.
+7. **Le même verrou, celui de l'ACP**, vaut pour ces gestes et pour les saisies remplacées : acte de base, budget antérieur,
+   inscription de l'ACP.
+
+| Les parts d'une note sur un exercice clos | Pour | Contre |
+|---|---|---|
+| Recalculer avec les titulaires connus aujourd'hui | suit la vérité apprise depuis | la note rend de l'argent à qui n'a pas porté la charge |
+| Partager entre les titulaires du jour | rien à garder | idem, à chaque vente |
+| **Reprendre les parts de la clôture (retenu)** | l'argent revient à qui a payé | il faut garder ces parts avec la clôture |
+
+| Une ACP sans reprise | Pour | Contre |
+|---|---|---|
+| Partir de zéro sans le dire | rien à saisir | un oubli passe pour un zéro, et ne se rattrape plus après la clôture |
+| **Exiger une reprise, même à zéro (retenu)** | l'oubli se voit au premier refus | un geste de plus pour une ACP neuve |
