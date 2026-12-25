@@ -513,7 +513,16 @@
                       "nature": "coproprietaire",
                       "etat": "en_cours",
                       "debut": "2026-01-01",
-                      "preuves_manquantes": []
+                      "preuves_manquantes": [],
+                      "accord_courriel": {
+                        "accepte": true,
+                        "piece": "0193f0a1-7c00-7000-8000-000000000074",
+                        "depuis_le": "2027-01-12T18:00:00+01:00",
+                        "par": {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "nom": "Nadia Exemple"
+                        }
+                      }
                     }
                   ]
                 }
@@ -6461,176 +6470,13 @@
                       "etat": "close",
                       "le": "2027-03-12T19:00:00+01:00",
                       "lieu": "Salle communale",
-                      "points": [
-                        {
-                          "identifiant": "0193f0a1-7c00-7000-8000-000000000066",
-                          "rang": 1,
-                          "intitule": "Approuver les comptes 2026",
-                          "nature": "comptes",
-                          "majorite": "absolue",
-                          "article": "3.87 § 8",
-                          "resultat": "adopte"
-                        },
-                        {
-                          "identifiant": "0193f0a1-7c00-7000-8000-000000000067",
-                          "rang": 2,
-                          "intitule": "Budget ordinaire 2027",
-                          "nature": "budget_ordinaire",
-                          "majorite": "absolue",
-                          "article": "3.87 § 8",
-                          "resultat": "adopte"
-                        },
-                        {
-                          "identifiant": "0193f0a1-7c00-7000-8000-000000000068",
-                          "rang": 3,
-                          "intitule": "Budget extraordinaire 2027",
-                          "nature": "budget_extraordinaire",
-                          "majorite": "absolue",
-                          "article": "3.87 § 8",
-                          "resultat": "adopte"
-                        },
-                        {
-                          "identifiant": "0193f0a1-7c00-7000-8000-000000000069",
-                          "rang": 4,
-                          "intitule": "Commissaire aux comptes",
-                          "nature": "nomination_commissaire",
-                          "majorite": "absolue",
-                          "article": "3.87 § 8",
-                          "personne_concernee": {
-                            "personne": "0193f0a1-7c00-7000-8000-000000000035",
-                            "nom": "Lin Exemple"
-                          },
-                          "resultat": "adopte"
-                        },
-                        {
-                          "identifiant": "0193f0a1-7c00-7000-8000-000000000070",
-                          "rang": 5,
-                          "intitule": "Évaluation des contrats réguliers",
-                          "nature": "information"
-                        },
-                        {
-                          "identifiant": "0193f0a1-7c00-7000-8000-000000000011",
-                          "rang": 6,
-                          "intitule": "Refaire la toiture",
-                          "nature": "travaux_parties_communes",
-                          "majorite": "deux_tiers",
-                          "article": "3.88 § 1er, 1° b",
-                          "pieces": [
-                            "0193f0a1-7c00-7000-8000-000000000020"
-                          ],
-                          "resultat": "adopte",
-                          "vote": {
-                            "majorite": "deux_tiers",
-                            "pour": 510,
-                            "contre": 150,
-                            "abstentions": 0,
-                            "base_calcul": 660,
-                            "requis": 440,
-                            "plafonnes": [],
-                            "exclus": [],
-                            "resultat": "adopte",
-                            "decision": "0193f0a1-7c00-7000-8000-000000000008",
-                            "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour.",
-                            "nommes": [
-                              {
-                                "personne": "0193f0a1-7c00-7000-8000-000000000033",
-                                "nom": "Omar Exemple",
-                                "choix": "contre"
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "identifiant": "0193f0a1-7c00-7000-8000-000000000071",
-                          "rang": 7,
-                          "intitule": "Nommer Claire Exemple comme syndic",
-                          "nature": "nomination_syndic",
-                          "majorite": "absolue",
-                          "article": "3.87 § 8",
-                          "personne_concernee": {
-                            "nom": "Claire Exemple"
-                          },
-                          "mandat": {
-                            "debut": "2027-04-01",
-                            "fin": "2030-03-31",
-                            "remuneration": "forfait"
-                          },
-                          "resultat": "adopte"
-                        }
-                      ],
-                      "lieu_distant": "https://reunion.exemple.invalid/tilleuls",
-                      "quorum": {
-                        "tetes_presentes": 4,
-                        "tetes_total": 6,
-                        "quotites_presentes": 660,
-                        "quotites_total": 1000,
-                        "atteint": true,
-                        "par": "double_moitie",
-                        "explication": "Quatre copropriétaires sur six sont là, avec 660 quotités sur 1 000. La moitié des deux est atteinte."
-                      },
-                      "presences": [
-                        {
-                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                          "nom": "Bruno Exemple",
-                          "mouvement": "present",
-                          "a": "2027-03-12T19:00:00+01:00"
-                        },
-                        {
-                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
-                          "nom": "Nadia Exemple",
-                          "mouvement": "present",
-                          "a": "2027-03-12T19:00:00+01:00"
-                        },
-                        {
-                          "personne": "0193f0a1-7c00-7000-8000-000000000032",
-                          "nom": "Paul Exemple",
-                          "mouvement": "present",
-                          "a": "2027-03-12T19:00:00+01:00",
-                          "a_distance": true
-                        },
-                        {
-                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
-                          "nom": "Omar Exemple",
-                          "mouvement": "represente",
-                          "a": "2027-03-12T19:00:00+01:00",
-                          "mandataire": {
-                            "nom": "Rita Exemple"
-                          }
-                        },
-                        {
-                          "personne": "0193f0a1-7c00-7000-8000-000000000035",
-                          "nom": "Lin Exemple",
-                          "mouvement": "arrivee",
-                          "a": "2027-03-12T20:20:00+01:00"
-                        }
-                      ],
-                      "observations_occupants": "Le hall est mal éclairé.",
-                      "proces_verbal": {
-                        "identifiant": "0193f0a1-7c00-7000-8000-000000000014",
-                        "etat": "valide",
-                        "document": "0193f0a1-7c00-7000-8000-000000000024",
-                        "transmettre_avant_le": "2027-04-11",
-                        "piece": "0193f0a1-7c00-7000-8000-000000000025",
-                        "titres_a_confirmer": [
-                          "0193f0a1-7c00-7000-8000-000000000039"
-                        ],
-                        "a_poster": [
-                          "0193f0a1-7c00-7000-8000-000000000033"
-                        ]
-                      },
-                      "president": {
-                        "personne": "0193f0a1-7c00-7000-8000-000000000002",
-                        "nom": "Nadia Exemple"
-                      },
-                      "secretaire": {
+                      "tenue_par": {
                         "personne": "0193f0a1-7c00-7000-8000-000000000031",
                         "nom": "Bruno Exemple"
                       },
-                      "convocation": {
-                        "envoyee_le": "2027-02-20T09:00:00+01:00",
-                        "piece": "0193f0a1-7c00-7000-8000-000000000022",
-                        "affiche": "0193f0a1-7c00-7000-8000-000000000023"
-                      }
+                      "par_moi": false,
+                      "nombre_de_points": 7,
+                      "pv_transmis_le": "2027-03-20T10:00:00+01:00"
                     }
                   ],
                   "propositions": [
@@ -6648,8 +6494,14 @@
                     {
                       "identifiant": "0193f0a1-7c00-7000-8000-000000000013",
                       "cosignataires": [
-                        "0193f0a1-7c00-7000-8000-000000000002",
-                        "0193f0a1-7c00-7000-8000-000000000032"
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "nom": "Nadia Exemple"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                          "nom": "Paul Exemple"
+                        }
                       ],
                       "points": [
                         {
@@ -6746,7 +6598,8 @@
           {
             "$ref": "#/components/parameters/Limite"
           }
-        ]
+        ],
+        "description": "L'exemple est la lecture d'un membre du conseil. Chaque assemblée est résumée ; elle se lit en entier par son identifiant."
       }
     },
     "/api/v1/acps/{acp}/assemblees/{assemblee}": {
@@ -6771,180 +6624,621 @@
                 "schema": {
                   "$ref": "#/components/schemas/Assemblee"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000010",
-                  "nature": "ordinaire",
-                  "etat": "close",
-                  "le": "2027-03-12T19:00:00+01:00",
-                  "lieu": "Salle communale",
-                  "points": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000066",
-                      "rang": 1,
-                      "intitule": "Approuver les comptes 2026",
-                      "nature": "comptes",
-                      "majorite": "absolue",
-                      "article": "3.87 § 8",
-                      "resultat": "adopte"
-                    },
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000067",
-                      "rang": 2,
-                      "intitule": "Budget ordinaire 2027",
-                      "nature": "budget_ordinaire",
-                      "majorite": "absolue",
-                      "article": "3.87 § 8",
-                      "resultat": "adopte"
-                    },
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000068",
-                      "rang": 3,
-                      "intitule": "Budget extraordinaire 2027",
-                      "nature": "budget_extraordinaire",
-                      "majorite": "absolue",
-                      "article": "3.87 § 8",
-                      "resultat": "adopte"
-                    },
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000069",
-                      "rang": 4,
-                      "intitule": "Commissaire aux comptes",
-                      "nature": "nomination_commissaire",
-                      "majorite": "absolue",
-                      "article": "3.87 § 8",
-                      "personne_concernee": {
-                        "personne": "0193f0a1-7c00-7000-8000-000000000035",
-                        "nom": "Lin Exemple"
-                      },
-                      "resultat": "adopte"
-                    },
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000070",
-                      "rang": 5,
-                      "intitule": "Évaluation des contrats réguliers",
-                      "nature": "information"
-                    },
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000011",
-                      "rang": 6,
-                      "intitule": "Refaire la toiture",
-                      "nature": "travaux_parties_communes",
-                      "majorite": "deux_tiers",
-                      "article": "3.88 § 1er, 1° b",
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000020"
+                "examples": {
+                  "close": {
+                    "summary": "Nadia, après le PV transmis",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000010",
+                      "nature": "ordinaire",
+                      "etat": "close",
+                      "le": "2027-03-12T19:00:00+01:00",
+                      "lieu": "Salle communale",
+                      "points": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000066",
+                          "rang": 1,
+                          "intitule": "Approuver les comptes 2026",
+                          "nature": "comptes",
+                          "majorite": "absolue",
+                          "article": "3.87 § 8",
+                          "resultat": "adopte"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000067",
+                          "rang": 2,
+                          "intitule": "Budget ordinaire 2027",
+                          "nature": "budget_ordinaire",
+                          "majorite": "absolue",
+                          "article": "3.87 § 8",
+                          "resultat": "adopte"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000068",
+                          "rang": 3,
+                          "intitule": "Budget extraordinaire 2027",
+                          "nature": "budget_extraordinaire",
+                          "majorite": "absolue",
+                          "article": "3.87 § 8",
+                          "resultat": "adopte"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000069",
+                          "rang": 4,
+                          "intitule": "Commissaire aux comptes",
+                          "nature": "nomination_commissaire",
+                          "majorite": "absolue",
+                          "article": "3.87 § 8",
+                          "personne_concernee": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                            "nom": "Lin Exemple"
+                          },
+                          "resultat": "adopte"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000070",
+                          "rang": 5,
+                          "intitule": "Évaluation des contrats réguliers",
+                          "nature": "information"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000011",
+                          "rang": 6,
+                          "intitule": "Refaire la toiture",
+                          "nature": "travaux_parties_communes",
+                          "majorite": "deux_tiers",
+                          "article": "3.88 § 1er, 1° b",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000020"
+                          ],
+                          "resultat": "adopte",
+                          "vote": {
+                            "majorite": "deux_tiers",
+                            "pour": 510,
+                            "contre": 150,
+                            "abstentions": 0,
+                            "base_calcul": 660,
+                            "requis": 440,
+                            "plafonnes": [],
+                            "exclus": [],
+                            "resultat": "adopte",
+                            "decision": "0193f0a1-7c00-7000-8000-000000000008",
+                            "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour.",
+                            "nommes": [
+                              {
+                                "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                                "nom": "Omar Exemple",
+                                "choix": "contre"
+                              }
+                            ],
+                            "mon_vote": "pour"
+                          }
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000071",
+                          "rang": 7,
+                          "intitule": "Nommer Claire Exemple comme syndic",
+                          "nature": "nomination_syndic",
+                          "majorite": "absolue",
+                          "article": "3.87 § 8",
+                          "personne_concernee": {
+                            "nom": "Claire Exemple"
+                          },
+                          "mandat": {
+                            "debut": "2027-04-01",
+                            "fin": "2030-03-31",
+                            "remuneration": "forfait"
+                          },
+                          "resultat": "adopte"
+                        }
                       ],
-                      "resultat": "adopte",
-                      "vote": {
-                        "majorite": "deux_tiers",
-                        "pour": 510,
-                        "contre": 150,
-                        "abstentions": 0,
-                        "base_calcul": 660,
-                        "requis": 440,
-                        "plafonnes": [],
-                        "exclus": [],
-                        "resultat": "adopte",
-                        "decision": "0193f0a1-7c00-7000-8000-000000000008",
-                        "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour.",
-                        "nommes": [
+                      "lieu_distant": "https://reunion.exemple.invalid/tilleuls",
+                      "quorum": {
+                        "tetes_presentes": 4,
+                        "tetes_total": 6,
+                        "quotites_presentes": 660,
+                        "quotites_total": 1000,
+                        "atteint": true,
+                        "par": "double_moitie",
+                        "explication": "Quatre copropriétaires sur six sont là, avec 660 quotités sur 1 000. La moitié des deux est atteinte."
+                      },
+                      "presences": [
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "nom": "Bruno Exemple",
+                          "mouvement": "present",
+                          "a": "2027-03-12T19:00:00+01:00"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "nom": "Nadia Exemple",
+                          "mouvement": "present",
+                          "a": "2027-03-12T19:00:00+01:00"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                          "nom": "Paul Exemple",
+                          "mouvement": "present",
+                          "a": "2027-03-12T19:00:00+01:00",
+                          "a_distance": true
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                          "nom": "Omar Exemple",
+                          "mouvement": "represente",
+                          "a": "2027-03-12T19:00:00+01:00",
+                          "mandataire": {
+                            "nom": "Rita Exemple"
+                          }
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                          "nom": "Lin Exemple",
+                          "mouvement": "arrivee",
+                          "a": "2027-03-12T20:20:00+01:00"
+                        }
+                      ],
+                      "observations_occupants": "Le hall est mal éclairé.",
+                      "proces_verbal": {
+                        "identifiant": "0193f0a1-7c00-7000-8000-000000000014",
+                        "etat": "valide",
+                        "document": "0193f0a1-7c00-7000-8000-000000000024",
+                        "transmettre_avant_le": "2027-04-11",
+                        "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                        "titres_a_confirmer": [
                           {
-                            "personne": "0193f0a1-7c00-7000-8000-000000000033",
-                            "nom": "Omar Exemple",
-                            "choix": "contre"
+                            "titre": "0193f0a1-7c00-7000-8000-000000000039",
+                            "nature": "syndic",
+                            "nom": "Claire Exemple"
                           }
                         ],
-                        "mon_vote": "pour"
-                      }
-                    },
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000071",
-                      "rang": 7,
-                      "intitule": "Nommer Claire Exemple comme syndic",
-                      "nature": "nomination_syndic",
-                      "majorite": "absolue",
-                      "article": "3.87 § 8",
-                      "personne_concernee": {
-                        "nom": "Claire Exemple"
+                        "transmis_le": "2027-03-20T10:00:00+01:00"
                       },
-                      "mandat": {
-                        "debut": "2027-04-01",
-                        "fin": "2030-03-31",
-                        "remuneration": "forfait"
+                      "president": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                        "nom": "Nadia Exemple"
                       },
-                      "resultat": "adopte"
+                      "secretaire": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      "convocation": {
+                        "envoyee_le": "2027-02-20T09:00:00+01:00",
+                        "piece": "0193f0a1-7c00-7000-8000-000000000022",
+                        "affiche": "0193f0a1-7c00-7000-8000-000000000023"
+                      },
+                      "tenue_par": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      "par_moi": false,
+                      "urgence": false,
+                      "bulletins_fermes": true
                     }
-                  ],
-                  "lieu_distant": "https://reunion.exemple.invalid/tilleuls",
-                  "quorum": {
-                    "tetes_presentes": 4,
-                    "tetes_total": 6,
-                    "quotites_presentes": 660,
-                    "quotites_total": 1000,
-                    "atteint": true,
-                    "par": "double_moitie",
-                    "explication": "Quatre copropriétaires sur six sont là, avec 660 quotités sur 1 000. La moitié des deux est atteinte."
                   },
-                  "presences": [
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                      "nom": "Bruno Exemple",
-                      "mouvement": "present",
-                      "a": "2027-03-12T19:00:00+01:00"
-                    },
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000002",
-                      "nom": "Nadia Exemple",
-                      "mouvement": "present",
-                      "a": "2027-03-12T19:00:00+01:00"
-                    },
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000032",
-                      "nom": "Paul Exemple",
-                      "mouvement": "present",
-                      "a": "2027-03-12T19:00:00+01:00",
-                      "a_distance": true
-                    },
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000033",
-                      "nom": "Omar Exemple",
-                      "mouvement": "represente",
-                      "a": "2027-03-12T19:00:00+01:00",
-                      "mandataire": {
-                        "nom": "Rita Exemple"
+                  "seance_ouverte": {
+                    "summary": "Bruno tient la séance : qui peut voter, les votes notés, une heure et un vote corrigés",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000010",
+                      "nature": "ordinaire",
+                      "etat": "ouverte",
+                      "le": "2027-03-12T19:00:00+01:00",
+                      "lieu": "Salle communale",
+                      "points": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000066",
+                          "rang": 1,
+                          "intitule": "Approuver les comptes 2026",
+                          "nature": "comptes",
+                          "majorite": "absolue",
+                          "article": "3.87 § 8",
+                          "resultat": "adopte"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000067",
+                          "rang": 2,
+                          "intitule": "Budget ordinaire 2027",
+                          "nature": "budget_ordinaire",
+                          "majorite": "absolue",
+                          "article": "3.87 § 8",
+                          "resultat": "adopte"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000068",
+                          "rang": 3,
+                          "intitule": "Budget extraordinaire 2027",
+                          "nature": "budget_extraordinaire",
+                          "majorite": "absolue",
+                          "article": "3.87 § 8",
+                          "resultat": "adopte"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000069",
+                          "rang": 4,
+                          "intitule": "Commissaire aux comptes",
+                          "nature": "nomination_commissaire",
+                          "majorite": "absolue",
+                          "article": "3.87 § 8",
+                          "personne_concernee": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                            "nom": "Lin Exemple"
+                          },
+                          "resultat": "adopte"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000070",
+                          "rang": 5,
+                          "intitule": "Évaluation des contrats réguliers",
+                          "nature": "information"
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000011",
+                          "rang": 6,
+                          "intitule": "Refaire la toiture",
+                          "nature": "travaux_parties_communes",
+                          "majorite": "deux_tiers",
+                          "article": "3.88 § 1er, 1° b",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000020"
+                          ],
+                          "resultat": "adopte",
+                          "vote": {
+                            "majorite": "deux_tiers",
+                            "pour": 510,
+                            "contre": 150,
+                            "abstentions": 0,
+                            "base_calcul": 660,
+                            "requis": 440,
+                            "plafonnes": [],
+                            "exclus": [],
+                            "resultat": "adopte",
+                            "decision": "0193f0a1-7c00-7000-8000-000000000008",
+                            "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour.",
+                            "bulletins": [
+                              {
+                                "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                                "nom": "Bruno Exemple",
+                                "choix": "pour"
+                              },
+                              {
+                                "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                                "nom": "Nadia Exemple",
+                                "choix": "pour"
+                              },
+                              {
+                                "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                                "nom": "Paul Exemple",
+                                "choix": "pour"
+                              },
+                              {
+                                "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                                "nom": "Omar Exemple",
+                                "choix": "contre"
+                              }
+                            ]
+                          },
+                          "votants": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                              "nom": "Bruno Exemple",
+                              "lots": [
+                                "A1",
+                                "G1"
+                              ],
+                              "voix": 190,
+                              "peut_voter": true
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                              "nom": "Nadia Exemple",
+                              "lots": [
+                                "A2"
+                              ],
+                              "voix": 160,
+                              "peut_voter": true
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                              "nom": "Paul Exemple",
+                              "lots": [
+                                "B1"
+                              ],
+                              "voix": 160,
+                              "peut_voter": true
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                              "nom": "Omar Exemple",
+                              "lots": [
+                                "C1"
+                              ],
+                              "voix": 150,
+                              "mandataire": {
+                                "nom": "Rita Exemple"
+                              },
+                              "peut_voter": true
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                              "nom": "Lin Exemple",
+                              "lots": [
+                                "B2",
+                                "G2"
+                              ],
+                              "voix": 190,
+                              "peut_voter": false,
+                              "raison": "absent_a_ce_moment"
+                            }
+                          ],
+                          "anciens_resultats": [
+                            {
+                              "pour": 660,
+                              "contre": 0,
+                              "abstentions": 0,
+                              "resultat": "adopte",
+                              "motif": "Omar avait voté contre, par Rita Exemple.",
+                              "le": "2027-03-12T20:15:00+01:00",
+                              "par": {
+                                "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                                "nom": "Bruno Exemple"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000071",
+                          "rang": 7,
+                          "intitule": "Nommer Claire Exemple comme syndic",
+                          "nature": "nomination_syndic",
+                          "majorite": "absolue",
+                          "article": "3.87 § 8",
+                          "personne_concernee": {
+                            "nom": "Claire Exemple"
+                          },
+                          "mandat": {
+                            "debut": "2027-04-01",
+                            "fin": "2030-03-31",
+                            "remuneration": "forfait"
+                          },
+                          "votants": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                              "nom": "Bruno Exemple",
+                              "lots": [
+                                "A1",
+                                "G1"
+                              ],
+                              "voix": 190,
+                              "peut_voter": true
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                              "nom": "Nadia Exemple",
+                              "lots": [
+                                "A2"
+                              ],
+                              "voix": 160,
+                              "peut_voter": true
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                              "nom": "Paul Exemple",
+                              "lots": [
+                                "B1"
+                              ],
+                              "voix": 160,
+                              "peut_voter": true
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                              "nom": "Omar Exemple",
+                              "lots": [
+                                "C1"
+                              ],
+                              "voix": 150,
+                              "mandataire": {
+                                "nom": "Rita Exemple"
+                              },
+                              "peut_voter": true
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                              "nom": "Lin Exemple",
+                              "lots": [
+                                "B2",
+                                "G2"
+                              ],
+                              "voix": 190,
+                              "peut_voter": true
+                            }
+                          ]
+                        }
+                      ],
+                      "lieu_distant": "https://reunion.exemple.invalid/tilleuls",
+                      "quorum": {
+                        "tetes_presentes": 4,
+                        "tetes_total": 6,
+                        "quotites_presentes": 660,
+                        "quotites_total": 1000,
+                        "atteint": true,
+                        "par": "double_moitie",
+                        "explication": "Quatre copropriétaires sur six sont là, avec 660 quotités sur 1 000. La moitié des deux est atteinte."
+                      },
+                      "presences": [
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "nom": "Bruno Exemple",
+                          "mouvement": "present",
+                          "a": "2027-03-12T19:00:00+01:00"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "nom": "Nadia Exemple",
+                          "mouvement": "present",
+                          "a": "2027-03-12T19:00:00+01:00"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                          "nom": "Paul Exemple",
+                          "mouvement": "present",
+                          "a": "2027-03-12T19:00:00+01:00",
+                          "a_distance": true
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                          "nom": "Omar Exemple",
+                          "mouvement": "represente",
+                          "a": "2027-03-12T19:00:00+01:00",
+                          "mandataire": {
+                            "nom": "Rita Exemple"
+                          }
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                          "nom": "Lin Exemple",
+                          "mouvement": "arrivee",
+                          "a": "2027-03-12T20:20:00+01:00",
+                          "corrections": [
+                            {
+                              "mouvement": "arrivee",
+                              "a": "2027-03-12T20:10:00+01:00",
+                              "motif": "L'heure notée était celle de l'appel, pas de l'arrivée.",
+                              "le": "2027-03-12T20:25:00+01:00",
+                              "par": {
+                                "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                                "nom": "Bruno Exemple"
+                              }
+                            }
+                          ],
+                          "motif": "L'heure notée était celle de l'appel, pas de l'arrivée."
+                        }
+                      ],
+                      "observations_occupants": "Le hall est mal éclairé.",
+                      "president": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                        "nom": "Nadia Exemple"
+                      },
+                      "secretaire": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      "convocation": {
+                        "envoyee_le": "2027-02-20T09:00:00+01:00",
+                        "piece": "0193f0a1-7c00-7000-8000-000000000022",
+                        "affiche": "0193f0a1-7c00-7000-8000-000000000023",
+                        "destinataires": [
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                            "canal": "courriel",
+                            "nom": "Bruno Exemple"
+                          },
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                            "canal": "courriel",
+                            "nom": "Nadia Exemple"
+                          },
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                            "canal": "courriel",
+                            "nom": "Paul Exemple"
+                          },
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                            "canal": "recommande",
+                            "nom": "Omar Exemple"
+                          },
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                            "canal": "courriel",
+                            "nom": "Lin Exemple"
+                          },
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000047",
+                            "canal": "courriel",
+                            "nom": "Ève Exemple"
+                          }
+                        ]
+                      },
+                      "tenue_par": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      "par_moi": true,
+                      "urgence": false,
+                      "bulletins_fermes": false
+                    }
+                  },
+                  "sans_syndic": {
+                    "summary": "Autre cas : Paul a convoqué au nom du conseil. L'adresse d'Omar se lit pour son recommandé, jusqu'à la séance",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-0000000000a1",
+                      "nature": "extraordinaire",
+                      "etat": "convoquee",
+                      "le": "2028-04-25T19:00:00+02:00",
+                      "lieu": "Salle communale",
+                      "points": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000a2",
+                          "rang": 1,
+                          "intitule": "Nommer Claire Exemple comme syndic",
+                          "nature": "nomination_syndic",
+                          "majorite": "absolue",
+                          "article": "3.87 § 8",
+                          "personne_concernee": {
+                            "nom": "Claire Exemple"
+                          },
+                          "mandat": {
+                            "debut": "2028-05-01",
+                            "fin": "2031-04-30",
+                            "remuneration": "forfait"
+                          }
+                        }
+                      ],
+                      "tenue_par": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                        "nom": "Paul Exemple"
+                      },
+                      "par_moi": true,
+                      "urgence": false,
+                      "bulletins_fermes": false,
+                      "convocation": {
+                        "envoyee_le": "2028-04-05T09:00:00+02:00",
+                        "piece": "0193f0a1-7c00-7000-8000-000000000022",
+                        "affiche": "0193f0a1-7c00-7000-8000-000000000023",
+                        "destinataires": [
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                            "canal": "courriel",
+                            "nom": "Bruno Exemple"
+                          },
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                            "canal": "courriel",
+                            "nom": "Nadia Exemple"
+                          },
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                            "canal": "courriel",
+                            "nom": "Paul Exemple"
+                          },
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                            "canal": "recommande",
+                            "nom": "Omar Exemple",
+                            "adresse": "Rue des Tilleuls 1, 1000 Bruxelles"
+                          },
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                            "canal": "courriel",
+                            "nom": "Lin Exemple"
+                          },
+                          {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000047",
+                            "canal": "courriel",
+                            "nom": "Ève Exemple"
+                          }
+                        ]
                       }
-                    },
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000035",
-                      "nom": "Lin Exemple",
-                      "mouvement": "arrivee",
-                      "a": "2027-03-12T20:20:00+01:00"
                     }
-                  ],
-                  "observations_occupants": "Le hall est mal éclairé.",
-                  "proces_verbal": {
-                    "identifiant": "0193f0a1-7c00-7000-8000-000000000014",
-                    "etat": "valide",
-                    "document": "0193f0a1-7c00-7000-8000-000000000024",
-                    "transmettre_avant_le": "2027-04-11",
-                    "piece": "0193f0a1-7c00-7000-8000-000000000025",
-                    "titres_a_confirmer": [
-                      "0193f0a1-7c00-7000-8000-000000000039"
-                    ],
-                    "a_poster": []
-                  },
-                  "president": {
-                    "personne": "0193f0a1-7c00-7000-8000-000000000002",
-                    "nom": "Nadia Exemple"
-                  },
-                  "secretaire": {
-                    "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                    "nom": "Bruno Exemple"
-                  },
-                  "convocation": {
-                    "envoyee_le": "2027-02-20T09:00:00+01:00",
-                    "piece": "0193f0a1-7c00-7000-8000-000000000022",
-                    "affiche": "0193f0a1-7c00-7000-8000-000000000023"
                   }
                 }
               }
@@ -7216,14 +7510,33 @@
                 "schema": {
                   "$ref": "#/components/schemas/Proposition"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000012",
-                  "intitule": "Installer un local à vélos",
-                  "motif": "Le hall est encombré.",
-                  "nature": "travaux_parties_communes",
-                  "recue_le": "2027-01-15T10:00:00+01:00",
-                  "au_nom_du_conseil": false,
-                  "inscrite_a": "prochaine_assemblee"
+                "examples": {
+                  "prochaine_assemblee": {
+                    "summary": "Reçue à temps",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000012",
+                      "intitule": "Installer un local à vélos",
+                      "motif": "Le hall est encombré.",
+                      "nature": "travaux_parties_communes",
+                      "recue_le": "2027-01-15T10:00:00+01:00",
+                      "au_nom_du_conseil": false,
+                      "inscrite_a": "prochaine_assemblee"
+                    }
+                  },
+                  "assemblee_suivante": {
+                    "summary": "Autre cas : reçue trop tard, elle passe à l'assemblée suivante",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000012",
+                      "intitule": "Installer un local à vélos",
+                      "motif": "Le hall est encombré.",
+                      "nature": "travaux_parties_communes",
+                      "recue_le": "2027-02-10T10:00:00+01:00",
+                      "au_nom_du_conseil": false,
+                      "inscrite_a": "assemblee_suivante",
+                      "limite_manquee_le": "2027-02-08",
+                      "prochaine_limite_le": "2028-02-09"
+                    }
+                  }
                 }
               }
             }
@@ -7370,8 +7683,14 @@
                 "example": {
                   "identifiant": "0193f0a1-7c00-7000-8000-000000000013",
                   "cosignataires": [
-                    "0193f0a1-7c00-7000-8000-000000000002",
-                    "0193f0a1-7c00-7000-8000-000000000032"
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                      "nom": "Nadia Exemple"
+                    },
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                      "nom": "Paul Exemple"
+                    }
                   ],
                   "points": [
                     {
@@ -7552,7 +7871,7 @@
           "Assemblée"
         ],
         "summary": "Accepter ou refuser le courriel",
-        "description": "Déposé par la personne elle-même. Un courriel confirmé ne vaut pas accord : sans accord, la convocation part par recommandé (G2). Un accès fermé par la commande du serveur met fin à l'accord dans toutes ses ACP : il faut en déposer un autre (S5).",
+        "description": "Déposé par la personne elle-même. La même route sert à accepter, à refuser et à retirer son accord ; seul l'accord demande une pièce (G2). Un courriel confirmé ne vaut pas accord : sans accord, la convocation part par recommandé (G2). Un accès fermé par la commande du serveur met fin à l'accord dans toutes ses ACP : il faut en déposer un autre (S5).",
         "x-exigences": [
           "FR-021"
         ],
@@ -7564,9 +7883,29 @@
                 "schema": {
                   "$ref": "#/components/schemas/AccordCourriel"
                 },
-                "example": {
-                  "accepte": true,
-                  "piece": "0193f0a1-7c00-7000-8000-000000000074"
+                "examples": {
+                  "accepte": {
+                    "value": {
+                      "accepte": true,
+                      "piece": "0193f0a1-7c00-7000-8000-000000000074",
+                      "depuis_le": "2027-01-12T18:00:00+01:00",
+                      "par": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                        "nom": "Nadia Exemple"
+                      }
+                    }
+                  },
+                  "retire": {
+                    "summary": "Autre cas",
+                    "value": {
+                      "accepte": false,
+                      "depuis_le": "2027-05-02T18:00:00+02:00",
+                      "par": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                        "nom": "Nadia Exemple"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -7640,11 +7979,27 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "champ_invalide",
-                  "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué.",
-                  "champ": "accepte"
+                "examples": {
+                  "accepte_absent": {
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "accepte_absent",
+                      "message": "Un champ est absent ou incorrect.",
+                      "action": "Corrigez le champ indiqué.",
+                      "champ": "accepte"
+                    }
+                  },
+                  "accord_ecrit_absent": {
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "accord_ecrit_absent",
+                      "message": "Pour être convoqué par courriel, il faut votre accord écrit.",
+                      "action": "Joignez l'accord signé. Pour refuser, aucune pièce n'est demandée.",
+                      "regle": "G2",
+                      "article": "3.87 § 3",
+                      "champ": "piece"
+                    }
+                  }
                 }
               }
             }
@@ -7679,11 +8034,21 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AccordCourriel"
+                "$ref": "#/components/schemas/AccordCourrielDemande"
               },
-              "example": {
-                "accepte": true,
-                "piece": "0193f0a1-7c00-7000-8000-000000000074"
+              "examples": {
+                "accepter": {
+                  "value": {
+                    "accepte": true,
+                    "piece": "0193f0a1-7c00-7000-8000-000000000074"
+                  }
+                },
+                "retirer": {
+                  "summary": "Autre cas : retirer son accord, sans pièce",
+                  "value": {
+                    "accepte": false
+                  }
+                }
               }
             }
           }
@@ -7697,7 +8062,7 @@
           "Assemblée"
         ],
         "summary": "Convoquer",
-        "description": "Avec « apercu » : lire la convocation telle qu'elle partira, sans rien envoyer. Après l'envoi, l'assemblée garde sa convocation. Sans syndic, la personne qui convoque lit les noms, sans adresse. Pour poster un recommandé, elle demande la liste des participants sous son titre de copropriétaire (B9).",
+        "description": "Avec « apercu » : lire la convocation telle qu'elle partira, sans rien envoyer. Après l'envoi, l'assemblée garde sa convocation. Sans syndic, la personne qui convoque lit les noms, jusqu'au PV transmis. Si elle convoque au nom du conseil, ou comme présidente de la dernière assemblée, elle lit aussi, après l'envoi, l'adresse postale des seules personnes à qui poster un recommandé (M21). Toute autre personne qui convoque demande la liste des participants sous son titre de copropriétaire (B9).",
         "x-exigences": [
           "FR-008",
           "FR-021",
@@ -7709,12 +8074,18 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Convocation"
+                  "$ref": "#/components/schemas/ConvocationApercu"
                 },
                 "example": {
                   "envoyees_par_courriel": 5,
                   "a_recommander": [
-                    "0193f0a1-7c00-7000-8000-000000000033"
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                      "nom": "Omar Exemple",
+                      "lots": [
+                        "C1"
+                      ]
+                    }
                   ],
                   "documents": [
                     "0193f0a1-7c00-7000-8000-000000000022"
@@ -7763,48 +8134,112 @@
                 "schema": {
                   "$ref": "#/components/schemas/Convocation"
                 },
-                "example": {
-                  "envoyees_par_courriel": 5,
-                  "a_recommander": [
-                    "0193f0a1-7c00-7000-8000-000000000033"
-                  ],
-                  "documents": [
-                    "0193f0a1-7c00-7000-8000-000000000022"
-                  ],
-                  "affiche": "0193f0a1-7c00-7000-8000-000000000023",
-                  "destinataires": [
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                      "canal": "courriel",
-                      "nom": "Bruno Exemple"
-                    },
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000002",
-                      "canal": "courriel",
-                      "nom": "Nadia Exemple"
-                    },
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000032",
-                      "canal": "courriel",
-                      "nom": "Paul Exemple"
-                    },
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000033",
-                      "canal": "recommande",
-                      "nom": "Omar Exemple"
-                    },
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000035",
-                      "canal": "courriel",
-                      "nom": "Lin Exemple"
-                    },
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000047",
-                      "canal": "courriel",
-                      "nom": "Ève Exemple"
+                "examples": {
+                  "avec_syndic": {
+                    "summary": "Bruno, syndic, convoque",
+                    "value": {
+                      "envoyees_par_courriel": 5,
+                      "a_recommander": [
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                          "nom": "Omar Exemple",
+                          "lots": [
+                            "C1"
+                          ]
+                        }
+                      ],
+                      "documents": [
+                        "0193f0a1-7c00-7000-8000-000000000022"
+                      ],
+                      "affiche": "0193f0a1-7c00-7000-8000-000000000023",
+                      "destinataires": [
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "canal": "courriel",
+                          "nom": "Bruno Exemple"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "canal": "courriel",
+                          "nom": "Nadia Exemple"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                          "canal": "courriel",
+                          "nom": "Paul Exemple"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                          "canal": "recommande",
+                          "nom": "Omar Exemple"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                          "canal": "courriel",
+                          "nom": "Lin Exemple"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000047",
+                          "canal": "courriel",
+                          "nom": "Ève Exemple"
+                        }
+                      ],
+                      "envoyee_le": "2027-02-20T09:00:00+01:00"
                     }
-                  ],
-                  "envoyee_le": "2027-02-20T09:00:00+01:00"
+                  },
+                  "sans_syndic": {
+                    "summary": "Autre cas : le mandat est échu, sans successeur. Paul convoque au nom du conseil, et poste lui-même le recommandé d'Omar",
+                    "value": {
+                      "envoyees_par_courriel": 5,
+                      "a_recommander": [
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                          "nom": "Omar Exemple",
+                          "lots": [
+                            "C1"
+                          ]
+                        }
+                      ],
+                      "documents": [
+                        "0193f0a1-7c00-7000-8000-000000000022"
+                      ],
+                      "affiche": "0193f0a1-7c00-7000-8000-000000000023",
+                      "destinataires": [
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "canal": "courriel",
+                          "nom": "Bruno Exemple"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "canal": "courriel",
+                          "nom": "Nadia Exemple"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                          "canal": "courriel",
+                          "nom": "Paul Exemple"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                          "canal": "recommande",
+                          "nom": "Omar Exemple",
+                          "adresse": "Rue des Tilleuls 1, 1000 Bruxelles"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                          "canal": "courriel",
+                          "nom": "Lin Exemple"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000047",
+                          "canal": "courriel",
+                          "nom": "Ève Exemple"
+                        }
+                      ],
+                      "envoyee_le": "2028-04-05T09:00:00+02:00"
+                    }
+                  }
                 }
               }
             }
@@ -8135,8 +8570,8 @@
           "FR-023"
         ],
         "responses": {
-          "201": {
-            "description": "Réussi",
+          "200": {
+            "description": "Aperçu : rien n'est inscrit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8144,15 +8579,112 @@
                 },
                 "example": {
                   "quorum": {
-                    "tetes_presentes": 5,
+                    "tetes_presentes": 3,
                     "tetes_total": 6,
-                    "quotites_presentes": 850,
+                    "quotites_presentes": 500,
+                    "quotites_total": 1000,
+                    "atteint": false,
+                    "par": "aucun",
+                    "explication": "Trois copropriétaires sur six sont là, avec 500 quotités sur 1 000. Il faut plus de la moitié des copropriétaires : le quorum est manqué.",
+                    "seconde_seance_apres": "2027-03-27"
+                  },
+                  "quorum_avant": {
+                    "tetes_presentes": 4,
+                    "tetes_total": 6,
+                    "quotites_presentes": 660,
                     "quotites_total": 1000,
                     "atteint": true,
                     "par": "double_moitie",
-                    "explication": "Cinq copropriétaires sur six sont là, avec 850 quotités sur 1 000. Le quorum constaté à l'ouverture ne change pas."
+                    "explication": "Quatre copropriétaires sur six sont là, avec 660 quotités sur 1 000. La moitié des deux est atteinte."
                   },
-                  "votes_annules": []
+                  "avant": {
+                    "present": true
+                  },
+                  "votes_annules": [
+                    {
+                      "point": "0193f0a1-7c00-7000-8000-000000000066",
+                      "rang": 1,
+                      "intitule": "Approuver les comptes 2026"
+                    },
+                    {
+                      "point": "0193f0a1-7c00-7000-8000-000000000067",
+                      "rang": 2,
+                      "intitule": "Budget ordinaire 2027"
+                    },
+                    {
+                      "point": "0193f0a1-7c00-7000-8000-000000000068",
+                      "rang": 3,
+                      "intitule": "Budget extraordinaire 2027"
+                    },
+                    {
+                      "point": "0193f0a1-7c00-7000-8000-000000000069",
+                      "rang": 4,
+                      "intitule": "Commissaire aux comptes"
+                    },
+                    {
+                      "point": "0193f0a1-7c00-7000-8000-000000000011",
+                      "rang": 6,
+                      "intitule": "Refaire la toiture"
+                    }
+                  ],
+                  "votes_revenus": [],
+                  "votes_recalcules": []
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Mouvement inscrit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MouvementSeance"
+                },
+                "examples": {
+                  "arrivee": {
+                    "summary": "Lin est là",
+                    "value": {
+                      "quorum": {
+                        "tetes_presentes": 5,
+                        "tetes_total": 6,
+                        "quotites_presentes": 850,
+                        "quotites_total": 1000,
+                        "atteint": true,
+                        "par": "double_moitie",
+                        "explication": "Cinq copropriétaires sur six sont là, avec 850 quotités sur 1 000. Le quorum constaté à l'ouverture ne change pas."
+                      },
+                      "votes_annules": [],
+                      "votes_revenus": [],
+                      "votes_recalcules": []
+                    }
+                  },
+                  "correction_d_une_heure": {
+                    "summary": "L'heure corrigée",
+                    "value": {
+                      "quorum": {
+                        "tetes_presentes": 5,
+                        "tetes_total": 6,
+                        "quotites_presentes": 850,
+                        "quotites_total": 1000,
+                        "atteint": true,
+                        "par": "double_moitie",
+                        "explication": "Cinq copropriétaires sur six sont là, avec 850 quotités sur 1 000. Le quorum constaté à l'ouverture ne change pas."
+                      },
+                      "votes_annules": [],
+                      "votes_revenus": [],
+                      "votes_recalcules": [
+                        {
+                          "point": "0193f0a1-7c00-7000-8000-000000000011",
+                          "rang": 6,
+                          "intitule": "Refaire la toiture"
+                        }
+                      ],
+                      "avant": {
+                        "present": true,
+                        "a": "2027-03-12T20:10:00+01:00"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -8277,14 +8809,41 @@
               "schema": {
                 "$ref": "#/components/schemas/MouvementSeanceDemande"
               },
-              "example": {
-                "personne": "0193f0a1-7c00-7000-8000-000000000035",
-                "mouvement": "arrivee",
-                "a": "2027-03-12T20:20:00+01:00"
+              "examples": {
+                "arrivee": {
+                  "summary": "Lin arrive à 20 h 20",
+                  "value": {
+                    "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                    "mouvement": "arrivee",
+                    "a": "2027-03-12T20:20:00+01:00"
+                  }
+                },
+                "apercu_d_une_correction": {
+                  "summary": "Autre cas : Paul n'était pas là à l'ouverture. Bruno regarde l'effet",
+                  "value": {
+                    "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                    "mouvement": "correction_ouverture",
+                    "a": "2027-03-12T19:00:00+01:00",
+                    "present": false,
+                    "motif": "Paul a suivi la réunion sans y participer.",
+                    "apercu": true
+                  }
+                },
+                "correction_d_une_heure": {
+                  "summary": "Autre cas : l'arrivée de Lin était notée à 20 h 10",
+                  "value": {
+                    "personne": "0193f0a1-7c00-7000-8000-000000000035",
+                    "mouvement": "correction_arrivee",
+                    "heure_notee": "2027-03-12T20:10:00+01:00",
+                    "a": "2027-03-12T20:20:00+01:00",
+                    "motif": "L'heure notée était celle de l'appel, pas de l'arrivée."
+                  }
+                }
               }
             }
           }
-        }
+        },
+        "description": "Avec « apercu » : lire l'effet d'une correction, le quorum et les votes touchés, sans rien inscrire. La même demande sans « apercu » l'inscrit. Une présence ou une heure se corrige à nouveau jusqu'au dépôt du PV signé (G17)."
       }
     },
     "/api/v1/acps/{acp}/assemblees/{assemblee}/points/{point}/vote": {
@@ -8294,7 +8853,7 @@
           "Assemblée"
         ],
         "summary": "Inscrire les votes et lire le résultat",
-        "description": "Un point d'information ne se vote pas : le vote est refusé (G4).",
+        "description": "Un point d'information ne se vote pas : le vote est refusé (G4). Un envoi coupé se renvoie avec la même clé « Idempotency-Key » : les votes ne comptent qu'une fois, et la réponse est la même (FR-023).",
         "x-exigences": [
           "FR-008",
           "FR-023"
@@ -8321,19 +8880,23 @@
                   "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour.",
                   "bulletins": [
                     {
-                      "coproprietaire": "0193f0a1-7c00-7000-8000-000000000031",
+                      "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                      "nom": "Bruno Exemple",
                       "choix": "pour"
                     },
                     {
-                      "coproprietaire": "0193f0a1-7c00-7000-8000-000000000002",
+                      "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                      "nom": "Nadia Exemple",
                       "choix": "pour"
                     },
                     {
-                      "coproprietaire": "0193f0a1-7c00-7000-8000-000000000032",
+                      "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                      "nom": "Paul Exemple",
                       "choix": "pour"
                     },
                     {
-                      "coproprietaire": "0193f0a1-7c00-7000-8000-000000000033",
+                      "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                      "nom": "Omar Exemple",
                       "choix": "contre"
                     }
                   ]
@@ -8395,10 +8958,24 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "etat_change",
-                  "message": "Cet élément a changé depuis votre lecture.",
-                  "action": "Relisez-le, puis recommencez."
+                "examples": {
+                  "etat_change": {
+                    "value": {
+                      "code": "etat_change",
+                      "raison": "etat_change",
+                      "message": "Cet élément a changé depuis votre lecture.",
+                      "action": "Relisez-le, puis recommencez."
+                    }
+                  },
+                  "cle_deja_servie": {
+                    "summary": "La clé de ce vote a déjà servi pour d'autres bulletins",
+                    "value": {
+                      "code": "etat_change",
+                      "raison": "cle_deja_servie",
+                      "message": "Cet envoi a déjà été reçu avec d'autres votes. Rien n'a changé.",
+                      "action": "Relisez les votes notés, puis corrigez-les au besoin."
+                    }
+                  }
                 }
               }
             }
@@ -8653,11 +9230,22 @@
                   "transmettre_avant_le": "2027-04-11",
                   "piece": "0193f0a1-7c00-7000-8000-000000000025",
                   "titres_a_confirmer": [
-                    "0193f0a1-7c00-7000-8000-000000000039"
+                    {
+                      "titre": "0193f0a1-7c00-7000-8000-000000000039",
+                      "nature": "syndic",
+                      "nom": "Claire Exemple"
+                    }
                   ],
                   "a_poster": [
-                    "0193f0a1-7c00-7000-8000-000000000033"
-                  ]
+                    {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                      "nom": "Omar Exemple",
+                      "lots": [
+                        "C1"
+                      ]
+                    }
+                  ],
+                  "transmis_le": "2027-03-20T10:00:00+01:00"
                 }
               }
             }
@@ -17490,7 +18078,7 @@
         "name": "Idempotency-Key",
         "in": "header",
         "required": true,
-        "description": "Rejouer la même demande ne crée rien de plus.",
+        "description": "Une clé par geste, tirée par l'écran et gardée jusqu'à la réponse. Même clé, même demande : la même réponse, et rien de plus. Même clé, autre demande : refusée.",
         "schema": {
           "type": "string",
           "format": "uuid"
@@ -17956,6 +18544,10 @@
             "format": "date",
             "example": "2027-04-16",
             "description": "Le premier jour où ce syndic constate une vente, un autre transfert ou une correction : quinze jours après l'annonce de son titre (C8). Montré au syndic et à l'administratrice, tant que ce jour n'est pas passé. Absent aussi si l'annonce n'est pas encore partie."
+          },
+          "accord_courriel": {
+            "$ref": "#/components/schemas/AccordCourriel",
+            "description": "Mon accord pour être convoqué par courriel, dans cette ACP, et depuis quand (G2). Montré à la seule personne, dans « /moi » et « /moi/donnees », sur son titre de copropriétaire. Absent s'il n'a jamais été ni donné, ni refusé."
           }
         }
       },
@@ -20130,6 +20722,24 @@
           },
           "vote": {
             "$ref": "#/components/schemas/ResultatVote"
+          },
+          "votants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Votant"
+            },
+            "description": "Qui peut voter sur ce point, avec combien de voix, avant tout bulletin. Le serveur applique la même règle qu'au moment du vote. Montré à la seule personne qui tient la séance, une fois la séance ouverte, jusqu'au PV transmis. Absent d'un point d'information."
+          },
+          "vote_tombe": {
+            "type": "boolean",
+            "description": "Vrai : une correction de l'ouverture a fait tomber ce vote. Ses bulletins sont gardés, et il revient si le quorum revient (G17). Montré comme les présences : à qui tient la séance ou contrôle avant le PV transmis, puis à qui lit ce PV. Absent sinon."
+          },
+          "anciens_resultats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AncienResultat"
+            },
+            "description": "Les résultats corrigés, le plus récent d'abord. Montré à la personne qui tient la séance, jusqu'au PV transmis (G17). Absent ensuite, et pour tout autre lecteur."
           }
         }
       },
@@ -20216,7 +20826,11 @@
           "etat",
           "le",
           "lieu",
-          "points"
+          "points",
+          "tenue_par",
+          "par_moi",
+          "urgence",
+          "bulletins_fermes"
         ],
         "properties": {
           "identifiant": {
@@ -20263,6 +20877,35 @@
             "type": "string",
             "example": "https://reunion.exemple.invalid/tilleuls"
           },
+          "tenue_par": {
+            "$ref": "#/components/schemas/PersonneCitee",
+            "description": "La personne qui la prépare, la convoque et la tient, et elle seule (M21)."
+          },
+          "par_moi": {
+            "type": "boolean",
+            "description": "Vrai si c'est moi qui la tiens."
+          },
+          "urgence": {
+            "type": "boolean",
+            "description": "Vrai si elle est convoquée moins de quinze jours avant (G1)."
+          },
+          "motif_urgence": {
+            "type": "string",
+            "description": "Le motif écrit dans la convocation. Présent si « urgence » est vrai."
+          },
+          "premiere_seance": {
+            "$ref": "#/components/schemas/SeanceCitee",
+            "description": "La séance que celle-ci reprend. Présent pour une seconde séance."
+          },
+          "raison": {
+            "type": "string",
+            "enum": [
+              "quorum_manque",
+              "unanimite_manquee"
+            ],
+            "example": "quorum_manque",
+            "description": "Pourquoi une seconde séance : le quorum a manqué (G6), ou l'unanimité (G14). Présent pour une seconde séance."
+          },
           "requete": {
             "type": "string",
             "format": "uuid",
@@ -20277,6 +20920,10 @@
               "$ref": "#/components/schemas/PresenceNotee"
             },
             "description": "Avant le PV transmis, montrées à qui tient la séance ou contrôle."
+          },
+          "bulletins_fermes": {
+            "type": "boolean",
+            "description": "Vrai dès le PV transmis : personne ne relit plus les votes notés, et plus rien ne se corrige (G12, G17)."
           },
           "observations_occupants": {
             "type": "string",
@@ -20474,6 +21121,16 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000011",
             "description": "Le point qui la reprend, une fois inscrit."
+          },
+          "limite_manquee_le": {
+            "type": "string",
+            "format": "date",
+            "description": "Présent si la proposition passe à l'assemblée suivante : le dernier jour qu'il ne fallait pas dépasser, trois semaines avant la période du règlement (3.87 § 3). C'est la raison du report."
+          },
+          "prochaine_limite_le": {
+            "type": "string",
+            "format": "date",
+            "description": "Présent avec « limite_manquee_le » : le dernier jour pour l'assemblée ordinaire suivante. La proposition déjà reçue y est inscrite, sans rien renvoyer."
           }
         }
       },
@@ -20539,10 +21196,9 @@
           "cosignataires": {
             "type": "array",
             "items": {
-              "type": "string",
-              "format": "uuid",
-              "example": "0193f0a1-7c00-7000-8000-000000000002"
-            }
+              "$ref": "#/components/schemas/PersonneCitee"
+            },
+            "description": "Les signataires, avec leur nom. La requête n'est montrée qu'aux signataires, au syndic et au contrôle."
           },
           "points": {
             "type": "array",
@@ -20617,7 +21273,8 @@
           "a_recommander",
           "documents",
           "affiche",
-          "destinataires"
+          "destinataires",
+          "envoyee_le"
         ],
         "properties": {
           "envoyees_par_courriel": {
@@ -20629,10 +21286,9 @@
           "a_recommander": {
             "type": "array",
             "items": {
-              "type": "string",
-              "format": "uuid",
-              "example": "0193f0a1-7c00-7000-8000-000000000006"
-            }
+              "$ref": "#/components/schemas/PersonneEtLots"
+            },
+            "description": "À qui poster un recommandé."
           },
           "documents": {
             "type": "array",
@@ -20641,7 +21297,7 @@
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000022"
             },
-            "description": "La convocation et l'ordre du jour, à lire comme une pièce. Dans un aperçu : un brouillon, lisible de la seule personne qui convoque."
+            "description": "La convocation et l'ordre du jour, à lire comme une pièce."
           },
           "affiche": {
             "type": "string",
@@ -20657,17 +21313,18 @@
           "envoyee_le": {
             "type": "string",
             "example": "2027-02-20T09:00:00+01:00",
-            "format": "date-time",
-            "description": "Absent d'un aperçu."
+            "format": "date-time"
           }
-        }
+        },
+        "description": "La convocation, une fois envoyée."
       },
       "AccordCourriel": {
         "type": "object",
         "additionalProperties": false,
         "required": [
           "accepte",
-          "piece"
+          "depuis_le",
+          "par"
         ],
         "properties": {
           "accepte": {
@@ -20677,7 +21334,17 @@
           "piece": {
             "type": "string",
             "format": "uuid",
-            "example": "0193f0a1-7c00-7000-8000-000000000020"
+            "example": "0193f0a1-7c00-7000-8000-000000000020",
+            "description": "L'accord écrit. Absent d'un refus ou d'un retrait."
+          },
+          "depuis_le": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Le moment où cet état a été déposé."
+          },
+          "par": {
+            "$ref": "#/components/schemas/PersonneCitee",
+            "description": "Qui l'a déposé."
           }
         }
       },
@@ -20889,13 +21556,17 @@
         "required": [
           "personne",
           "voix_propres",
-          "voix_retenues"
+          "voix_retenues",
+          "nom"
         ],
         "properties": {
           "personne": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000002"
+          },
+          "nom": {
+            "type": "string"
           },
           "voix_propres": {
             "type": "integer",
@@ -20972,15 +21643,15 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Plafond"
-            }
+            },
+            "description": "Les personnes dont les voix sont plafonnées (G7), avec leur nom."
           },
           "exclus": {
             "type": "array",
             "items": {
-              "type": "string",
-              "format": "uuid",
-              "example": "0193f0a1-7c00-7000-8000-000000000003"
-            }
+              "$ref": "#/components/schemas/PersonneCitee"
+            },
+            "description": "Les personnes qui n'ont pas voté sur ce point : leur propre mission (G11), une charge qui ne les concerne pas (G7 bis), un lot sans mandataire (B3)."
           },
           "resultat": {
             "type": "string",
@@ -21010,9 +21681,9 @@
           "bulletins": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Bulletin"
+              "$ref": "#/components/schemas/BulletinNote"
             },
-            "description": "Les votes notés, montrés à la seule personne qui tient la séance, jusqu'au PV transmis, pour corriger une erreur (G17). Absents ensuite, pour tous."
+            "description": "Les votes notés, montrés à la seule personne qui tient la séance, jusqu'au PV transmis, pour corriger une erreur (G17). Absents ensuite, pour tous : « bulletins_fermes » de l'assemblée le dit."
           },
           "nommes": {
             "type": "array",
@@ -21042,8 +21713,7 @@
           "identifiant",
           "etat",
           "document",
-          "transmettre_avant_le",
-          "a_poster"
+          "transmettre_avant_le"
         ],
         "properties": {
           "identifiant": {
@@ -21069,6 +21739,11 @@
             "example": "2027-04-11",
             "format": "date"
           },
+          "transmis_le": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Le moment où le PV est parti à tous. Absent tant qu'il ne l'est pas."
+          },
           "piece": {
             "type": "string",
             "format": "uuid",
@@ -21078,20 +21753,16 @@
           "titres_a_confirmer": {
             "type": "array",
             "items": {
-              "type": "string",
-              "format": "uuid",
-              "example": "0193f0a1-7c00-7000-8000-000000000039"
+              "$ref": "#/components/schemas/TitrePrepare"
             },
             "description": "Les titres que ce PV prépare."
           },
           "a_poster": {
             "type": "array",
             "items": {
-              "type": "string",
-              "format": "uuid",
-              "example": "0193f0a1-7c00-7000-8000-000000000033"
+              "$ref": "#/components/schemas/PersonneEtLots"
             },
-            "description": "Les personnes qui reçoivent le PV sur papier. Montré au syndic, au conseil et à la personne qui tient la séance. Vide pour les autres."
+            "description": "À qui remettre ce PV sur papier. Montré au syndic et au conseil. Sans syndic, aussi à la personne qui a convoqué, jusqu'au PV transmis (M21). Absent pour tout autre lecteur, jamais vide à sa place (S4)."
           }
         }
       },
@@ -24343,7 +25014,7 @@
           "elements": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Assemblee"
+              "$ref": "#/components/schemas/AssembleeResumee"
             },
             "maxItems": 100
           },
@@ -25276,9 +25947,11 @@
               "represente",
               "arrivee",
               "depart",
+              "absent",
               "correction_ouverture"
             ],
-            "example": "arrivee"
+            "example": "arrivee",
+            "description": "« absent » : une correction de l'ouverture a retiré cette présence (G17)."
           },
           "a": {
             "type": "string",
@@ -25294,14 +25967,22 @@
           },
           "motif": {
             "type": "string",
-            "example": "Nom coché par erreur"
+            "example": "Nom coché par erreur",
+            "description": "Le motif de la dernière correction. Montré comme « corrections »."
+          },
+          "corrections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CorrectionNotee"
+            },
+            "description": "Les valeurs corrigées, la plus récente d'abord. Montré à la personne qui tient la séance, jusqu'au PV transmis (G17). Absent ensuite, et pour tout autre lecteur."
           }
         }
       },
       "MouvementSeanceDemande": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Une arrivée ou un départ ne change pas le quorum. Une correction de l'ouverture le recalcule (G17). Refusé après le PV signé.",
+        "description": "Une arrivée ou un départ ne change pas le quorum. Une correction de l'ouverture le recalcule. Une correction d'heure recalcule chaque vote avec les personnes présentes à ce moment (G17). Refusé après le PV signé.",
         "required": [
           "personne",
           "mouvement",
@@ -25318,14 +25999,23 @@
             "enum": [
               "arrivee",
               "depart",
-              "correction_ouverture"
+              "correction_ouverture",
+              "correction_arrivee",
+              "correction_depart"
             ],
-            "example": "arrivee"
+            "example": "arrivee",
+            "description": "« correction_arrivee », « correction_depart » : l'heure notée était fausse. « a » porte la bonne, « heure_notee » celle à corriger."
           },
           "a": {
             "type": "string",
             "example": "2027-03-12T20:20:00+01:00",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "Le moment du mouvement. Pour une correction de l'ouverture : l'heure de l'ouverture."
+          },
+          "heure_notee": {
+            "type": "string",
+            "format": "date-time",
+            "description": "L'heure à corriger, telle qu'elle est notée. Exigée d'une correction d'heure, refusée sinon."
           },
           "a_distance": {
             "type": "boolean",
@@ -25347,9 +26037,13 @@
           "motif": {
             "type": "string",
             "example": "Nom coché par erreur",
-            "description": "Exigé pour une correction.",
+            "description": "Exigé pour toute correction, aperçu compris. Gardé avec l'ancienne valeur.",
             "minLength": 1,
             "maxLength": 2000
+          },
+          "apercu": {
+            "type": "boolean",
+            "description": "Vrai : la réponse montre l'effet, rien n'est inscrit. L'écran le demande avant toute correction, puis la personne confirme (G17)."
           }
         }
       },
@@ -25358,7 +26052,9 @@
         "additionalProperties": false,
         "required": [
           "quorum",
-          "votes_annules"
+          "votes_annules",
+          "votes_revenus",
+          "votes_recalcules"
         ],
         "properties": {
           "quorum": {
@@ -25367,11 +26063,31 @@
           "votes_annules": {
             "type": "array",
             "items": {
-              "type": "string",
-              "format": "uuid",
-              "example": "0193f0a1-7c00-7000-8000-000000000011"
+              "$ref": "#/components/schemas/PointTouche"
             },
-            "description": "Les points dont le vote tombe, si la correction fait perdre le quorum."
+            "description": "Les points dont le vote tombe. Leurs bulletins sont gardés (G17)."
+          },
+          "votes_revenus": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PointTouche"
+            },
+            "description": "Les points dont le vote revient avec ses bulletins, parce que la correction ramène le quorum (G17)."
+          },
+          "votes_recalcules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PointTouche"
+            },
+            "description": "Les points dont le résultat se recalcule, parce qu'une heure est corrigée (G17)."
+          },
+          "avant": {
+            "$ref": "#/components/schemas/PresenceAvant",
+            "description": "Présent pour une correction."
+          },
+          "quorum_avant": {
+            "$ref": "#/components/schemas/Quorum",
+            "description": "Le quorum avant une correction de l'ouverture. Absent sinon."
           }
         }
       },
@@ -25612,7 +26328,7 @@
       "DestinataireConvocation": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Jamais d'adresse.",
+        "description": "Une personne convoquée, et par quel moyen.",
         "required": [
           "personne",
           "canal"
@@ -25636,6 +26352,10 @@
             "type": "string",
             "example": "Nadia Exemple",
             "description": "Montré au syndic, ou à la personne qui convoque sans syndic, pour cette seule assemblée (M21)."
+          },
+          "adresse": {
+            "type": "string",
+            "description": "L'adresse postale pour poster ce recommandé, et rien d'autre (M21). Sans syndic, montrée à la seule personne qui convoque au nom du conseil, ou qui présidait la dernière assemblée (M7). Canal « recommande » seulement, une fois la convocation envoyée, jamais dans un aperçu. Absente dès que l'assemblée est tenue ou annulée, ou qu'un syndic est en fonction. Chaque lecture laisse une trace, que la personne concernée voit. Elle n'est ni dans une annonce, ni dans la pièce de la convocation, ni dans l'export, ni dans un journal. Qui convoque au titre du cinquième des quotités, ou après une requête, demande la liste des participants (B9)."
           }
         }
       },
@@ -26775,6 +27495,466 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000072"
+          }
+        }
+      },
+      "PersonneEtLots": {
+        "type": "object",
+        "description": "Une personne à prévenir sur papier : son nom et ses lots. Jamais l'adresse, le courriel, le téléphone, ni la raison du papier (S4).",
+        "required": [
+          "personne",
+          "nom"
+        ],
+        "properties": {
+          "personne": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "lots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Les numéros de ses lots. Absent si la personne n'a pas de lot."
+          }
+        },
+        "additionalProperties": false
+      },
+      "DestinataireApercu": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Une personne qui sera convoquée, et par quel moyen. Jamais d'adresse : rien n'est parti.",
+        "required": [
+          "personne",
+          "canal"
+        ],
+        "properties": {
+          "personne": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000002"
+          },
+          "canal": {
+            "type": "string",
+            "enum": [
+              "courriel",
+              "recommande"
+            ],
+            "example": "courriel",
+            "description": "« recommande » : la personne n'a pas déposé son accord, n'a pas de courriel, ou le sien est à confirmer (A5, G2)."
+          },
+          "nom": {
+            "type": "string",
+            "example": "Nadia Exemple",
+            "description": "Montré au syndic, ou à la personne qui convoque sans syndic, pour cette seule assemblée (M21)."
+          }
+        }
+      },
+      "ConvocationApercu": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "envoyees_par_courriel",
+          "a_recommander",
+          "documents",
+          "affiche",
+          "destinataires"
+        ],
+        "properties": {
+          "envoyees_par_courriel": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "example": 4
+          },
+          "a_recommander": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonneEtLots"
+            },
+            "description": "À qui poster un recommandé."
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-000000000022"
+            },
+            "description": "La convocation et l'ordre du jour, à lire comme une pièce. Dans un aperçu : un brouillon, lisible de la seule personne qui convoque."
+          },
+          "affiche": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000023"
+          },
+          "destinataires": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DestinataireApercu"
+            }
+          }
+        },
+        "description": "La convocation telle qu'elle partira. Rien n'est envoyé."
+      },
+      "PresenceAvant": {
+        "type": "object",
+        "description": "Ce qui était noté avant ce mouvement (G17).",
+        "required": [
+          "present"
+        ],
+        "properties": {
+          "present": {
+            "type": "boolean",
+            "description": "La personne était-elle notée présente ou représentée à ce moment ?"
+          },
+          "a": {
+            "type": "string",
+            "format": "date-time",
+            "description": "L'heure notée, pour une correction d'heure."
+          }
+        },
+        "additionalProperties": false
+      },
+      "PointTouche": {
+        "type": "object",
+        "required": [
+          "point",
+          "rang",
+          "intitule"
+        ],
+        "properties": {
+          "point": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rang": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Le rang du point à l'ordre du jour."
+          },
+          "intitule": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CorrectionNotee": {
+        "type": "object",
+        "description": "Une présence ou une heure corrigée : ce qui était noté avant, pourquoi, quand et par qui (G17).",
+        "required": [
+          "mouvement",
+          "a",
+          "motif",
+          "le",
+          "par"
+        ],
+        "properties": {
+          "mouvement": {
+            "type": "string",
+            "enum": [
+              "present",
+              "represente",
+              "absent",
+              "arrivee",
+              "depart"
+            ],
+            "description": "Ce qui était noté."
+          },
+          "a": {
+            "type": "string",
+            "format": "date-time",
+            "description": "L'heure qui était notée."
+          },
+          "motif": {
+            "type": "string"
+          },
+          "le": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Le moment de la correction."
+          },
+          "par": {
+            "$ref": "#/components/schemas/PersonneCitee",
+            "description": "Qui a corrigé."
+          }
+        },
+        "additionalProperties": false
+      },
+      "BulletinNote": {
+        "type": "object",
+        "description": "Un vote noté, avec le nom de la personne.",
+        "required": [
+          "personne",
+          "nom",
+          "choix"
+        ],
+        "properties": {
+          "personne": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "choix": {
+            "type": "string",
+            "enum": [
+              "pour",
+              "contre",
+              "abstention",
+              "blanc",
+              "nul"
+            ],
+            "example": "pour"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AncienResultat": {
+        "type": "object",
+        "description": "Le résultat d'un vote avant sa correction (G17).",
+        "required": [
+          "pour",
+          "contre",
+          "abstentions",
+          "resultat",
+          "motif",
+          "le",
+          "par"
+        ],
+        "properties": {
+          "pour": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Voix pour."
+          },
+          "contre": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Voix contre."
+          },
+          "abstentions": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Voix des abstentions."
+          },
+          "resultat": {
+            "type": "string",
+            "enum": [
+              "adopte",
+              "rejete",
+              "seconde_seance"
+            ],
+            "example": "adopte",
+            "description": "« seconde_seance » : l'unanimité a manqué par absence (G14)."
+          },
+          "motif": {
+            "type": "string",
+            "description": "Pourquoi le vote a été corrigé."
+          },
+          "le": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Le moment de la correction."
+          },
+          "par": {
+            "$ref": "#/components/schemas/PersonneCitee",
+            "description": "Qui a corrigé."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Votant": {
+        "type": "object",
+        "description": "Une personne présente ou représentée, et ce qu'elle peut faire sur ce point.",
+        "required": [
+          "personne",
+          "nom",
+          "lots",
+          "voix",
+          "peut_voter"
+        ],
+        "properties": {
+          "personne": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "lots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Les numéros de ses lots."
+          },
+          "voix": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Ses voix sur ce point, avant tout plafonnement (G7, G7 bis)."
+          },
+          "mandataire": {
+            "$ref": "#/components/schemas/PersonneCitee",
+            "description": "Qui vote en son nom, si une procuration est notée."
+          },
+          "peut_voter": {
+            "type": "boolean"
+          },
+          "raison": {
+            "type": "string",
+            "enum": [
+              "propre_mission",
+              "charge_d_autres_lots",
+              "lot_sans_mandataire",
+              "absent_a_ce_moment"
+            ],
+            "description": "Présente si la personne ne vote pas. « propre_mission » : G11. « charge_d_autres_lots » : G7 bis. « lot_sans_mandataire » : B3. « absent_a_ce_moment » : arrivée après le vote, ou partie avant (G17)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "SeanceCitee": {
+        "type": "object",
+        "required": [
+          "assemblee",
+          "le"
+        ],
+        "properties": {
+          "assemblee": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "le": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TitrePrepare": {
+        "type": "object",
+        "description": "Un titre que ce PV prépare, à confirmer par l'administratrice (T10).",
+        "required": [
+          "titre",
+          "nature",
+          "nom"
+        ],
+        "properties": {
+          "titre": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "coproprietaire",
+              "membre_conseil",
+              "commissaire_aux_comptes",
+              "syndic",
+              "syndic_provisoire",
+              "administrateur_provisoire",
+              "comptable_externe",
+              "delegue"
+            ],
+            "example": "syndic"
+          },
+          "nom": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AssembleeResumee": {
+        "type": "object",
+        "description": "Une assemblée dans la liste. Ses points, ses votes et son PV se lisent dans l'assemblée elle-même.",
+        "required": [
+          "identifiant",
+          "nature",
+          "etat",
+          "le",
+          "lieu",
+          "tenue_par",
+          "par_moi",
+          "nombre_de_points"
+        ],
+        "properties": {
+          "identifiant": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000010"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "ordinaire",
+              "extraordinaire",
+              "seconde_seance"
+            ],
+            "example": "ordinaire"
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "en_preparation",
+              "convoquee",
+              "ouverte",
+              "quorum_manque",
+              "close"
+            ],
+            "example": "en_preparation"
+          },
+          "le": {
+            "type": "string",
+            "example": "2027-03-12T19:05:00+01:00",
+            "format": "date-time"
+          },
+          "lieu": {
+            "type": "string",
+            "example": "Salle communale"
+          },
+          "tenue_par": {
+            "$ref": "#/components/schemas/PersonneCitee",
+            "description": "La personne qui la prépare, la convoque et la tient, et elle seule (M21)."
+          },
+          "par_moi": {
+            "type": "boolean",
+            "description": "Vrai si c'est moi qui la tiens."
+          },
+          "nombre_de_points": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Combien de points à l'ordre du jour."
+          },
+          "pv_transmis_le": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Le moment où le PV est parti à tous. Absent tant qu'il ne l'est pas."
+          }
+        },
+        "additionalProperties": false
+      },
+      "AccordCourrielDemande": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "accepte"
+        ],
+        "properties": {
+          "accepte": {
+            "type": "boolean",
+            "example": true,
+            "description": "Faux : refuser, ou retirer son accord. Cela vaut pour les envois suivants ; une convocation déjà partie reste valable (G2)."
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000020",
+            "description": "L'accord écrit. Exigé pour accepter. Pour refuser ou retirer son accord, aucune pièce n'est demandée (G2)."
           }
         }
       }

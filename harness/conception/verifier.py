@@ -34,6 +34,9 @@ COORDONNEES = {
     "GET /liens/{jeton}.participants.adresse",  # la même, pour le notaire
     "GET /acps/{acp}/annonces.elements.courriel",  # un état d'envoi, pas une adresse
     "POST /acps/{acp}/ventes/{vente}/lien.adresse",  # l'adresse du lien
+    # Pour poster un recommandé, à qui convoque, une fois la convocation envoyée (M21).
+    "GET /acps/{acp}/assemblees/{assemblee}.convocation.destinataires.adresse",
+    "POST /acps/{acp}/assemblees/{assemblee}/convocation.destinataires.adresse",
 }
 CHAMPS = ("En tant que", "Exigences", "Points d'API", "Après", "Couches", "Critère", "Tests")
 CASES = {"oui", "non", "soi", "confié", "décision", "partiel"}
@@ -53,7 +56,16 @@ OBLIGATOIRES = {
     "Effacement": {"reste"},
 }
 # Dans une réponse, ces personnes et ces pièces se nomment : un identifiant seul ne se lit pas.
-NOMMES = {"mandataire"}
+NOMMES = {"a_recommander", "bulletins", "cosignataires", "exclus", "mandataire", "votants"}
+# Ce qu'une réponse ne montre jamais, même si un écran le demandait : schéma, champs, raison.
+INTERDITS = {
+    "DestinataireApercu": ({"adresse"}, "rien n'est encore parti (M21)"),
+    "PersonneEtLots": ({"adresse", "courriel", "telephone", "raison"}, "un nom et ses lots (S4)"),
+    "AssembleeResumee": (
+        {"points", "presences", "votants", "proces_verbal", "convocation"},
+        "la liste reste courte, le reste se lit dans l'assemblée",
+    ),
+}
 # La seule lecture qui rend une commune : entre homonymes, à l'administratrice (A5).
 COMMUNE = "GET /personnes"
 # Ce que le contrat doit montrer par un exemple nommé, et le code du refus.
@@ -415,6 +427,48 @@ def lectures_mal_rendues(api):
             yield f"{ou} : la commune ne se lit que dans « {COMMUNE} » (A5)"
 
 
+def champs_interdits(api):
+    """Ce qu'un schéma de réponse ne montre jamais : une adresse trop tôt, une raison de trop."""
+    for nom, (champs, raison) in INTERDITS.items():
+        schema = api["components"]["schemas"].get(nom)
+        if schema is None:
+            yield f"schéma {nom} : absent du contrat"
+            continue
+        for c in sorted(champs & set(schema.get("properties", {}))):
+            yield f"schéma {nom} : « {c} » en trop, {raison}"
+
+
+def assemblees_mal_montrees(api):
+    """Les états d'une assemblée se répondent, dans chaque exemple (G7, G17, G2, M21)."""
+    vus = list(objets_des_exemples(api))
+    lots = next((x["lots"] for _, x in vus if x.get("lots") and "quotites" in x["lots"][0]), ())
+    voix = {x["numero"]: x["quotites"] for x in lots}
+    for ou, x in vus:
+        # Les bulletins de chacun se ferment quand le PV est parti à tous, pas avant.
+        if "bulletins_fermes" in x:
+            parti = "transmis_le" in x.get("proces_verbal", {})
+            if x["bulletins_fermes"] != parti:
+                yield f"{ou} : assemblée : « bulletins_fermes » et le PV transmis se contredisent"
+            if parti and any("bulletins" in p.get("vote", {}) for p in x.get("points", ())):
+                yield f"{ou} : assemblée : des bulletins après le PV transmis"
+        # L'adresse sert à poster ce recommandé. Elle disparaît quand l'assemblée est tenue.
+        if "canal" in x and "adresse" in x and x["canal"] != "recommande":
+            yield f"{ou} : convocation : une adresse sans recommandé"
+        if x.get("etat") in ("ouverte", "quorum_manque", "close"):
+            if any("adresse" in q for q in x.get("convocation", {}).get("destinataires", ())):
+                yield f"{ou} : convocation : une adresse après la séance"
+        if "peut_voter" in x:
+            if x["peut_voter"] == ("raison" in x):
+                yield f"{ou} : votant {x['nom']} : une raison si, et seulement si, il ne vote pas"
+            if x["voix"] != sum(voix.get(n, 0) for n in x["lots"]):
+                yield f"{ou} : votant {x['nom']} : ses voix ne sont pas celles de ses lots"
+        if "accepte" in x and x["accepte"] != ("piece" in x):
+            yield f"{ou} : accord au courriel : une pièce pour accepter, aucune pour refuser"
+        if str(x.get("mouvement", "")).startswith("correction_") and "present" not in x:
+            if "heure_notee" not in x or "motif" not in x:
+                yield f"{ou} : heure corrigée : l'heure notée et le motif vont avec"
+
+
 def pannes_tues(api):
     """Toute route dit la même chose quand le service ne répond pas."""
     for ou, op in operations(api):
@@ -495,6 +549,7 @@ def verifier_contrat(api):
     ecarts += list(limites_de_demandes(api))
     ecarts += [*exemples_exiges(api, EXEMPLES_EXIGES), *courriels_reveles(api), *annonces_a_poster(api)]
     ecarts += [*refus_mal_dits(api), *lectures_mal_rendues(api), *pannes_tues(api)]
+    ecarts += champs_interdits(api)
     if not any(court(ou) == A_POSTER[0] and A_POSTER[1] in op["responses"] for ou, op in ops):
         ecarts.append(f"{A_POSTER[0]} [{A_POSTER[1]}] : ne rend pas l'annonce à poster")
     for nom, champs in SEULS_CHAMPS.items():
@@ -1153,7 +1208,7 @@ def verifier_parcours(doc, api, matrice, modele, prd):
             if fin == "signature":
                 auteurs[ag] |= auteurs.get(piece, set())
                 seances[piece] = ag
-            for titre in liste(recoit.get("titres_a_confirmer", ())):
+            for titre in liste(recoit.get("titres_a_confirmer.titre", ())):
                 seances[titre] = ag
         elif fin == "jugements":
             trace["jugements"].add(piece)
@@ -1905,7 +1960,7 @@ def verifier_exemples(api, modele):
         par_canal = [(z["canal"] == "courriel", z["personne"]) for z in x["destinataires"]]
         courriels = sum(c for c, _ in par_canal)
         egal("convocation : courriels", x["envoyees_par_courriel"], courriels)
-        egal("convocation : papier", x["a_recommander"], [p for c, p in par_canal if not c])
+        egal("convocation : papier", [z["personne"] for z in x["a_recommander"]], [p for c, p in par_canal if not c])
 
     def droits():
         connus = {op["operationId"] for op in ops.values()}
@@ -2002,6 +2057,7 @@ def verifier_exemples(api, modele):
                 ecarts.append(f"{ou} : annonce adresse_modifiee : montre une adresse")
         if ADRESSE.search(x.get("annonce_a_poster", {}).get("texte", "")):
             ecarts.append(f"{ou} : annonce à poster : montre une adresse")
+    ecarts += assemblees_mal_montrees(api)
     rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]
     if "annonce_a_poster" not in rendues.get("adresse_corrigee", {}).get("value", {}):
         ecarts.append("adresse corrigée : l'administratrice ne reçoit pas l'annonce à poster")

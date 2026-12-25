@@ -508,7 +508,7 @@ class Conception(unittest.TestCase):
         )
 
     def test_parcours_identifiant_obligatoire_oublie(self):
-        self.vu(self.abime(2, "/accord-courriel", envoie=None), "piece obligatoire non fourni")
+        self.vu(self.abime(2, "/ouverture", envoie=None), "president obligatoire non fourni")
 
     def test_parcours_champ_exige_avec_un_autre(self):
         # Facultatif au schéma : une première inscription n'en a pas. Avec « vente », il est exigé.
@@ -1945,8 +1945,9 @@ class Conception(unittest.TestCase):
 
     def test_annonce_a_poster_ailleurs(self):
         # La réponse du geste, et elle seule : ni la recherche, ni l'inscription.
-        fiche = self.api["components"]["schemas"]["Personne"]
-        fiche["properties"]["annonce_a_poster"] = {"$ref": "#/components/schemas/AnnonceAPoster"}
+        for nom in ("Personne", "PersonneTrouvee"):
+            fiche = self.api["components"]["schemas"][nom]
+            fiche["properties"]["annonce_a_poster"] = {"$ref": "#/components/schemas/AnnonceAPoster"}
         ecarts = v.verifier_contrat(self.api)
         self.vu(ecarts, "GET /personnes [200] : montre l'annonce à poster")
         self.vu(ecarts, "POST /personnes [201] : montre l'annonce à poster")
@@ -2073,6 +2074,66 @@ class Conception(unittest.TestCase):
         annonce = exemples["adresse_corrigee"]["value"]["annonce_a_poster"]
         annonce["texte"] += " Rue des Tilleuls 1, 1000 Bruxelles."
         self.vu(self.exemples(), "annonce à poster : montre une adresse")
+
+    # Les écrans de la maquette v2 : états, noms, et ce qui ne se montre pas.
+    def lu(self, champ, garde=lambda x: True):
+        """Le premier objet d'un exemple qui porte ce champ."""
+        return next(x for _, x in v.objets_des_exemples(self.api) if champ in x and garde(x))
+
+    def test_champ_interdit(self):
+        for nom, (champs, _) in v.INTERDITS.items():
+            for champ in champs:
+                with self.subTest(schema=nom, champ=champ):
+                    self.setUp()
+                    schema = self.api["components"]["schemas"][nom]
+                    schema["properties"][champ] = {"type": "string"}
+                    self.vu(v.verifier_contrat(self.api), f"schéma {nom} : « {champ} » en trop")
+
+    def test_personne_rendue_sans_nom(self):
+        nu = {"type": "array", "items": {"type": "string", "format": "uuid"}}
+        for schema, champ in (
+            ("ResultatVote", "exclus"),
+            ("Point", "votants"),
+            ("Convocation", "a_recommander"),
+        ):
+            with self.subTest(champ):
+                self.setUp()
+                self.api["components"]["schemas"][schema]["properties"][champ] = nu
+                self.vu(v.verifier_contrat(self.api), f"{champ} : un identifiant sans nom")
+
+    def test_assemblee_mal_montree(self):
+        pose = {"bulletins": []}
+        close = lambda x: x["bulletins_fermes"]  # noqa: E731
+        votant = lambda x: x["peut_voter"]  # noqa: E731
+        for change, attendu in (
+            (lambda: self.lu("bulletins_fermes").update(bulletins_fermes=False), "se contredisent"),
+            (
+                lambda: self.lu("bulletins_fermes", close)["points"][0].update(vote=pose),
+                "des bulletins après le PV",
+            ),
+            (
+                lambda: self.lu("canal", lambda x: x["canal"] == "courriel").update(adresse="x"),
+                "une adresse sans recommandé",
+            ),
+            (
+                lambda: self.lu("adresse", lambda x: "canal" in x) and self.fermer_la_seance(),
+                "une adresse après la séance",
+            ),
+            (lambda: self.lu("peut_voter", votant).update(raison="absent_a_ce_moment"), "une raison"),
+            (lambda: self.lu("peut_voter").update(voix=1), "ses voix ne sont pas"),
+            (lambda: self.lu("accepte", lambda x: x["accepte"]).pop("piece"), "une pièce pour"),
+            (lambda: self.lu("heure_notee").pop("motif"), "l'heure notée et le motif"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
+    def fermer_la_seance(self):
+        self.lu(
+            "convocation",
+            lambda x: any("adresse" in q for q in x["convocation"].get("destinataires", ())),
+        )["etat"] = "close"
 
 
 if __name__ == "__main__":
