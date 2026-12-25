@@ -253,3 +253,17 @@
 - ADR 0065 (septième amendement), 0068 (septième), 0069 (neuvième), 0070 (sixième), 0071 (cinquième).
 - Parcours 9 : le syndic constate une correction, l'administratrice la lit et la confirme.
 - Écrit, pas éprouvé : verrou, transactions, destruction d'une clé et restauration. Un juriste et un comptable restent à consulter.
+
+## Onzième passe : constat, confirmation, délai du syndic et lots corrigés
+
+- **Autorisé par** : délégation du PO. Base : `aacfb9b2`, le 2026-12-25.
+- Contrat, par exception : la date du constat d'avant la reprise, et un exemple pour un lot sans titulaire. Toujours 80 points
+  d'API.
+- Gate : six refus, une demande, un constat et une annonce exigés de plus ; situation d'une correction lue dans une liste fermée ;
+  acte de base corrigé, quinze jours, et confirmation dans les parcours. Neuf tests neufs, rouges avant le code. Aucun test
+  existant changé.
+- Architecture, matrice, ADR 0065 (huitième amendement), 0068 (huitième), 0069 (dixième) et 0070 (septième) : les règles B2, C8,
+  C20 et S5 décidées, leur ordre sous le verrou de l'ACP, et ce que reçoivent « constater » et « confirmer ».
+- Parcours 7 et 9 : les quinze jours sont passés. Le constat du parcours 7 nomme l'acheteur.
+- Écrit, pas éprouvé : verrou, transactions, calcul du délai. `securite.md`, stories et maquette ne sont pas repris. Un juriste et un
+  comptable restent à consulter.
