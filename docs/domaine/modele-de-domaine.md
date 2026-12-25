@@ -685,6 +685,9 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
 - **S3.** Il n'inscrit aucun titre à son propre nom. (Proposé) Cela vaut aussi pour un lot
   qu'il détient et pour une vente qu'il devrait confirmer : une autre personne administratrice,
   ajoutée selon S5, le fait. (Décidé par délégation du PO)
+  - **Administratrice qui part** : la fermeture de son accès met fin à sa qualité d'administratrice.
+    Pour l'unique, la commande de création relancée la lui rend, sur la même fiche. Ses autres
+    titres ne changent pas. (Décidé par délégation du PO)
 - **S4.** Chaque inscription cite sa pièce et est annoncée aux copropriétaires.
   (Proposé) L'annonce faite à une personne sans courriel, ou dont le courriel est à confirmer
   (A5), se poste. Dans chaque ACP où elle a un titre, le syndic et le conseil voient à qui, sans son
@@ -694,6 +697,10 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   l'administrateur voit qu'il faut poster cette annonce, née de son geste, et aucune autre (S1).
   (Décidé par délégation du PO) Limite de la 0.1.0 : les autres annonces à poster de cette ACP
   attendent qu'un compte de syndic ou de membre du conseil y soit ouvert.
+  - **Qui poste quand l'adresse change** : l'administratrice poste elle-même l'annonce d'une adresse
+    corrigée, aux deux adresses, qu'elle connaît. Le syndic et le conseil voient seulement qu'une
+    adresse a changé, sans la lire. L'avis de fermeture d'un accès est posté par l'exploitant, à
+    l'adresse vérifiée ; les ACP voient seulement l'annonce. (Décidé par délégation du PO)
 - **S5.** Celui qui administre le serveur peut techniquement lire la base. On le
   dit aux ACP. (Proposé) Quand une personne a perdu son second facteur et ses codes de secours,
   lui seul le retire, par une commande lancée sur le serveur, avec un motif obligatoire.
@@ -720,6 +727,9 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     voies ordinaires.
   - **Garde des traces** : celles de la commande et des gestes sur les fiches se gardent cinq ans, à
     confirmer par un juriste. (Ces points : décidé par délégation du PO)
+  - **Après une restauration** : la commande liste à l'exploitant les fiches modifiées depuis la
+    sauvegarde (identifiants, geste, moment) ; il les transmet à l'administratrice, qui refait les
+    gestes utiles. Le service peut rouvrir avant. (Décidé par délégation du PO)
 - **S6.** Il agit sans titre, puisqu'il n'en a pas. Cela ne vaut que pour ce qu'il
   inscrit, ou pendant un dépannage. Sans titre, toute autre personne est refusée. (PO)
 

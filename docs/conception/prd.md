@@ -1418,6 +1418,9 @@ lots.
     ([ADR 0071](../adr/0071-livraison-a-sluis.md)). Ce journal note aussi les gestes sur les fiches
     (FR-002). Il garde le geste, les identifiants et le moment, jamais le contenu. (Décidé par
     délégation du PO)
+  - **Après une restauration** : la commande liste à l'exploitant les fiches modifiées depuis la
+    sauvegarde (identifiants, geste, moment) ; il les transmet à l'administratrice, qui refait les
+    gestes utiles. Le service peut rouvrir avant. (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : lecture, correction ; nouveau courriel confirmé ; adresse corrigée par la personne, une
     fois son compte ouvert ; sauvegarde restaurée, journal rejoué, puis service rouvert.
@@ -1463,6 +1466,10 @@ lots.
     vérifiée par la commande. Limite de la 0.1.0 : si personne d'autre, au syndic ou au conseil, n'a de
     compte ouvert dans ses ACP, ou s'il n'a aucun titre, le produit ne la montre à personne. L'exploitant
     le prévient hors du produit.
+  - **Qui poste quand l'adresse change** : l'administratrice poste elle-même l'annonce d'une adresse
+    corrigée, aux deux adresses, qu'elle connaît. Le syndic et le conseil voient seulement qu'une
+    adresse a changé, sans la lire. L'avis de fermeture d'un accès est posté par l'exploitant, à
+    l'adresse vérifiée ; les ACP voient seulement l'annonce. (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : mandat échu ; budget antérieur inscrit par Bruno, Nadia et Lin sont prévenus ; Paul, du
     conseil, voit qu'il faut poster l'annonce à Omar ; adresse d'Omar corrigée, le syndic et le conseil
@@ -1506,6 +1513,9 @@ lots.
     administratrices en place sont prévenues par courriel.
   - **Administratrice qui part.** La commande ferme son accès, comme ci-dessous, et avertit si c'est la
     dernière.
+  - **Administratrice qui part** : la fermeture de son accès met fin à sa qualité d'administratrice.
+    Pour l'unique, la commande de création relancée la lui rend, sur la même fiche. Ses autres
+    titres ne changent pas. (Décidé par délégation du PO)
   - Sofia inscrit ensuite une ACP, et n'y a aucun titre.
   - **Second facteur perdu.** Bruno a perdu son téléphone et ses codes de secours. Une administratrice
     vérifie son identité hors du produit, puis demande le retrait à l'exploitant du serveur, qui seul
