@@ -209,16 +209,20 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     d'activation**, à l'inscription comme après. D'ici là, la fiche compte comme sans courriel : seuls
     le lien et son renvoi partent à cette adresse, le reste part sur papier (G2, S4). Un syndic
     s'inscrit avec un courriel, même à confirmer.
-  - **Avant l'usage du lien**, l'administrateur ajoute ou remplace le courriel, à la demande de la
-    personne : motif, code de moins de quinze minutes, trace, annonce sur papier. Rien d'autre ne
-    change dans la fiche. Remplacer annule aussitôt l'ancien lien et efface l'ancien courriel. La
-    première inscription ne demande ni ce motif, ni cette annonce.
+  - **Avant l'usage du lien**, l'administrateur ajoute, remplace ou retire le courriel, à la demande
+    de la personne : motif, code de moins de quinze minutes, trace, annonce sur papier. Rien d'autre
+    ne change dans la fiche. Remplacer ou retirer annule aussitôt l'ancien lien et efface l'ancien
+    courriel. La première inscription ne demande ni ce motif, ni cette annonce.
   - **Après**, le compte est ouvert : seule la personne change son courriel.
   - **Lien expiré** : la personne en demande un autre. Jamais confirmé, le courriel s'efface
-    quatre-vingt-dix jours après sa saisie. La fiche reste, et l'administrateur peut en saisir un autre.
+    quatre-vingt-dix jours après sa saisie. Un renvoi du lien ne prolonge pas ce délai, un remplacement
+    le recommence. La fiche reste, et l'administrateur peut saisir un autre courriel.
   - **Un courriel, une fiche** : si une autre fiche le porte, confirmé ou non, il est refusé.
-    L'administrateur remplace d'abord celui de la fiche fausse. Les fiches ne se fusionnent pas. (Ces
-    cinq points : décidé par délégation du PO)
+    L'administrateur remplace ou retire d'abord celui de la fiche fausse. Les fiches ne se fusionnent
+    pas. Une vente se confirme quand même : on vise la fiche existante si l'acheteur est la même
+    personne, sinon il est inscrit sans courriel.
+  - **Limite de la 0.1.0.** Un courriel ne sert qu'à une personne. Si deux époux le partagent, l'un des
+    deux reste sur papier. (Ces six points : décidé par délégation du PO)
 
 - **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
   authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
@@ -678,9 +682,12 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
 - **S4.** Chaque inscription cite sa pièce et est annoncée aux copropriétaires.
   (Proposé) L'annonce faite à une personne sans courriel, ou dont le courriel est à confirmer
   (A5), se poste. Dans chaque ACP où elle a un titre, le syndic et le conseil voient à qui, sans son
-  adresse. L'administrateur le voit si elle n'a de titre dans aucune ACP, ou si l'ACP n'a ni syndic ni
-  conseil. Un courriel ajouté ou remplacé cite un motif à la place d'une pièce. Seule la personne en
-  est prévenue, et l'annonce ne montre pas ce courriel. (Décidé par délégation du PO)
+  adresse. Un courriel ajouté, remplacé ou retiré cite un motif à la place d'une pièce. Seule la
+  personne en est prévenue, et l'annonce ne montre pas ce courriel. Si personne d'autre qu'elle, au
+  syndic ou au conseil, n'a de compte ouvert dans l'ACP, ou si elle n'a de titre dans aucune ACP,
+  l'administrateur voit qu'il faut poster cette annonce, née de son geste, et aucune autre (S1).
+  (Décidé par délégation du PO) Limite de la 0.1.0 : les autres annonces à poster de cette ACP
+  attendent qu'un compte de syndic ou de membre du conseil y soit ouvert.
 - **S5.** Celui qui administre le serveur peut techniquement lire la base. On le
   dit aux ACP. (Proposé) Quand une personne a perdu son second facteur et ses codes de secours,
   lui seul le retire, par une commande lancée sur le serveur, avec un motif obligatoire.
@@ -690,8 +697,12 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     nouveau sous un titre qui exige le second facteur qu'après en avoir préparé un autre (T3).
   - Il en reste une trace. Chaque ACP où elle a un tel titre est prévenue, et toutes les ACP s'il
     s'agit d'un administrateur. L'annonce dit qui et quand, jamais le motif.
-  - Le produit conseille d'avoir deux administrateurs, sans l'imposer. (Ces points : décidé par
-    délégation du PO)
+  - Le produit conseille d'avoir deux administrateurs, sans l'imposer.
+  - La commande crée aussi le premier administrateur, avec un courriel à confirmer (A5). Tant que son
+    compte n'est pas ouvert, elle se relance avec un autre courriel : même fiche, ancien lien annulé,
+    motif et trace.
+  - Elle peut enfin fermer l'accès d'une personne et remettre sa fiche sans courriel, après la même
+    vérification, avec motif et trace. (Ces points : décidé par délégation du PO)
 - **S6.** Il agit sans titre, puisqu'il n'en a pas. Cela ne vaut que pour ce qu'il
   inscrit, ou pendant un dépannage. Sans titre, toute autre personne est refusée. (PO)
 
