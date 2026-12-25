@@ -616,6 +616,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     une nouvelle reprise remplace la première, et les deux restent lisibles.
   - Limite de la 0.1.0 : la reprise ne se corrige plus dès qu'un exercice est clos ou qu'une vente est
     confirmée. (Décidé par délégation du PO, à confirmer par un comptable)
+  - Sans reprise inscrite, l'ACP part de zéro. Une vente se constate et se confirme quand même (FR-043).
+    Après une vente confirmée ou un exercice clos, une première reprise est refusée, comme une
+    correction. (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : reprise des Tilleuls au 1er janvier ; puis un solde corrigé ; puis une reprise
     avec deux créanciers.
@@ -623,14 +626,15 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     dettes, l'écart est montré et bloque la validation ; dettes sans ligne, ou dont la somme est
     fausse ; roulement permanent absent ou négatif ; charges ordinaires sans pièce, ou deux lignes
     pour le même exercice ; reprise corrigée après une clôture, refusée ; après une vente confirmée,
-    refusée.
+    refusée ; première reprise après une clôture, ou après une vente confirmée, refusée et rien ne change.
   - `@edge` : mandat du syndic déjà échu à la reprise, mode restreint aussitôt ; la reprise qui
     corrige garde les dettes déjà payées ; reprise au 1er juillet, les 400,00 € d'écart d'avant sont
     rendus une seule fois, à la première clôture ; roulement du jour de 2 800,00 € pour 3 000,00 €
     permanents, la première clôture réclame 200,00 €, dont 32,00 € pour A2 ; ACP neuve, roulement
     permanent à zéro, la vente ne rend et n'appelle rien ; charges de 2026 absentes, la reprise est
     validée et le budget suivant montre un repère ; reprise corrigée alors qu'un constat de vente attend
-    sa confirmation, acceptée.
+    sa confirmation, acceptée ; première reprise inscrite alors qu'un constat de vente attend sa
+    confirmation, acceptée.
   - `@security` : une reprise validée ne se refait pas, elle se corrige par un acte qui la
     remplace ; Nadia n'y lit pas l'IBAN d'un créancier.
 
@@ -1294,6 +1298,8 @@ lots.
     compromis, acte et jouissance, et, pour chaque assemblée tenue entre le compromis et l'acte, son
     jour et la procuration retenue. Les deux lisent la même chose. Aucun ne lit ce que l'autre doit ou
     a payé. (Décidé par délégation du PO, à relire par le PO)
+  - Chaque part de charge montre la date de la charge, et sa période si elle en a une : c'est ce qui sert
+    au partage. (Décidé par délégation du PO)
   - Au constat, KoproGo compare la procuration déclarée par Bruno à celles inscrites pour cette
     assemblée, avec une procuration notariée encore valable. Un écart, dans un sens ou dans l'autre,
     est signalé et ne bloque rien : le constat est inscrit et le calcul suit la déclaration.
@@ -1394,6 +1400,13 @@ lots.
   - **Limite de la 0.1.0** : un acte daté d'avant la reprise des comptes n'est pas géré. Son constat est
     refusé. La confirmation revérifie toutes les dates : si la reprise a été corrigée et tombe désormais
     après l'acte, même refus qu'au constat. (Décidé par délégation du PO)
+  - Sans reprise inscrite, l'ACP part de zéro : la vente se constate et se confirme, et aucun roulement
+    n'est rendu ni appelé. (Décidé par délégation du PO)
+  - **Assemblée inscrite après le constat.** Bruno inscrit l'assemblée du 20 mai après avoir envoyé son
+    constat. Il n'a rien dit de la procuration pour elle : la confirmation est refusée. Sofia lit le jour
+    de cette assemblée, et rien d'autre d'elle. Bruno remplace son constat. Toute autre assemblée, tenue
+    avant le compromis ou après l'acte, ne bloque pas. Un transfert sans compromis n'attend aucune
+    assemblée. (Décidé par délégation du PO)
   - La pièce peut être l'avis du notaire, ou l'acte avec le prix masqué. L'écran le conseille à
     Bruno avant le dépôt.
   - Après l'acte : la part du lot A2 dans le roulement permanent de 3 000,00 €, soit 480,00 €, est
@@ -1454,7 +1467,9 @@ lots.
     sans dire quel constat, refusée ; nouveau constat après la confirmation, refusé, et les montants
     ne changent pas ; constat sans suite sans motif, refusé ; sans aucun constat à remplacer, refusé ;
     après la confirmation, refusé ; confirmation d'un constat remplacé par un constat sans suite,
-    refusée ; constat envoyé sous un mandat échu, refusé ; acte daté de la veille de la reprise, refusé.
+    refusée ; constat envoyé sous un mandat échu, refusé ; acte daté de la veille de la reprise, refusé ;
+    assemblée du 20 mai inscrite après le constat, confirmation refusée, le refus la nomme et Nadia reste
+    titulaire.
   - `@edge` : les treize cas du tableau, chacun avec son résultat ; assemblée le jour même du
     compromis ou de l'acte, elle compte comme tenue entre les deux et le dossier la demande ; appel
     du 20 juin pour des travaux du 12 mars, acte confirmé le 25, les 800,00 € partis au nom de Nadia
@@ -1488,7 +1503,12 @@ lots.
     confirmation, et ce paiement est inscrit au nom de Nadia : Bruno le contre-passe et le réinscrit au
     nom d'Ida, qui ne paie pas deux fois ; facture sans période du 10 décembre 2027, inscrite après la
     clôture, elle est à Ida, datée du 14 juin 2027, à Nadia ; constat sans suite, puis nouveau constat,
-    qui se confirme ; acte daté du jour de la reprise, accepté.
+    qui se confirme ; acte daté du jour de la reprise, accepté ; assemblée du 20 mai inscrite après le
+    constat, constat remplacé avec sa procuration, la vente se confirme ; assemblée du 12 mars, ou du 16
+    juin, inscrite après le constat, la vente se confirme ; assemblée tenue le jour du compromis ou de
+    l'acte, inscrite après le constat, la confirmation est refusée ; ACP sans reprise inscrite, la vente
+    se confirme et 0,00 € de roulement change de main ; facture sans période du 30 juin et facture de
+    l'année, chaque part montre sa date, et la seconde sa période.
   - `@security` : le lien donne ce dossier seul, expire, se révoque, et chaque ouverture est
     inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre pièce, et plus rien une
     fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces, ni les comptes, ni ce que
@@ -1500,7 +1520,8 @@ lots.
     Nadia, Paul ni le commissaire, et il n'ouvre à Sofia ni la séance, ni le dossier ; après un
     remplacement, Sofia ne lit plus ni la pièce, ni les coordonnées de l'ancien constat, et Nadia et
     Paul ne voient pas qu'il a existé, constat sans suite et motif compris ; après une clôture, Nadia et
-    Ida lisent le même jour de partage, sans aucun montant de l'autre.
+    Ida lisent le même jour de partage, sans aucun montant de l'autre ; le refus dit à Sofia le jour de
+    l'assemblée, sans son contenu ni aucune procuration.
 
 #### FR-044 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,
