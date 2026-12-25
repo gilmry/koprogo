@@ -79,7 +79,7 @@ h3 + table, h3 + ul { margin-top: 8px; }
 .facade-cle span::before { content: ""; display: inline-block; width: 11px; height: 14px; border-radius: 2px 2px 0 0; margin-right: 7px; vertical-align: -2px; background: var(--c); box-shadow: 0 0 0 1px var(--encre2); }
 
 .liste > li { border-top: 1px solid var(--trait); padding: 13px 0; display: grid; gap: 3px; } .liste > li:last-child { border-bottom: 1px solid var(--trait); }
-.rang { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; } .rang > :first-child { min-width: 0; }
+.liste > li.rang { display: flex; } .rang { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; } .rang > :first-child { min-width: 0; }
 .quand, .liste > li.quand { display: grid; grid-template-columns: 3.4rem 1fr; gap: 12px; } .liste > li > .note, .liste > li > form, .liste > li > div:not(.rang, .jour) { margin-top: 5px; } .liste > li.quand > div { margin-top: 0 !important; } .quand .jour { text-align: center; line-height: 1.05; align-self: start; background: #fff; border-radius: 6px; padding: 7px 2px 8px; border: 1px solid var(--trait); }
 .jour b { display: block; font-size: 1.375rem; letter-spacing: -.02em; } .jour span { font-size: .8125rem; }
 .quand > div:last-child { display: grid; gap: 3px; justify-items: start; }
@@ -97,7 +97,7 @@ form.saisie { background: #fff; border-radius: 12px; padding: 16px 14px 18px; di
 .champ { display: grid; gap: 5px; } .champ > label, .champ > legend { font-weight: 600; } .champ .aide { font-size: .9375rem; color: var(--encre2); }
 .champ input:not([type=checkbox]), .champ select, .champ textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid #71837a; border-radius: 8px; background: #fff; }
 .champ select { padding-left: 8px; padding-right: 2px; } .champ textarea { min-height: 108px; resize: vertical; }
-.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .deux.quoi { grid-template-columns: 1fr 2fr; } .boutons.egaux { display: grid; grid-template-columns: repeat(3, 1fr); } .boutons.egaux > * { padding-inline: 6px; justify-content: center; } .deux.large { grid-template-columns: 5fr 3fr; }
 .fichier { display: flex; gap: 12px; align-items: center; border: 1.5px dashed #71837a; border-radius: 8px; padding: 12px; min-height: 52px; font-weight: 600; cursor: pointer; }
 .fichier input { width: 22px; height: 22px; accent-color: var(--marque); flex: none; margin: 0; } .fichier:has(input:checked) { border-style: solid; background: var(--vert-fond); }
 .fichier small { display: block; font-weight: 400; font-size: .9375rem; color: var(--encre2); }
@@ -126,7 +126,7 @@ form.saisie { background: #fff; border-radius: 12px; padding: 16px 14px 18px; di
 .addition > div:last-child { border-bottom: 0; border-top: 2px solid var(--encre); margin-top: -1px; font-weight: 750; } .addition dd { text-align: right; } .addition small { display: block; color: var(--encre2); font-size: .9375rem; font-weight: 400; }
 details.ligne { border-top: 1px solid var(--trait); } details.ligne:last-of-type { border-bottom: 1px solid var(--trait); }
 details.ligne > summary { padding: 13px 0; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; list-style: none; } details.ligne > summary::-webkit-details-marker { display: none; }
-details.ligne > summary > :first-child { min-width: 0; } details.ligne > summary .ouvre { color: var(--marque); font-size: .9375rem; text-decoration: underline; text-underline-offset: 3px; } details[open] > summary .ouvre .o, details:not([open]) > summary .ouvre .f { display: none; }
+details.ligne > summary > :first-child { min-width: 0; } details.ligne > summary .ouvre { justify-self: end; color: var(--marque); font-size: .9375rem; text-decoration: underline; text-underline-offset: 3px; } details[open] > summary .ouvre .o, details:not([open]) > summary .ouvre .f { display: none; }
 details.ligne > summary .marque { justify-self: end; }
 .dedans { padding: 2px 0 18px; display: grid; gap: 12px; }
 .calcul { font-size: 1.1875rem; font-weight: 650; line-height: 1.4; }
@@ -174,6 +174,7 @@ dialog form, dialog > div { display: grid; gap: 14px; } .feuille { border: 1px s
 .carte.close { background: transparent; } .carte > * { min-width: 0; }
 .carte.travail { border: 2px solid #c18a14; }
 .faits { display: grid; gap: 6px; } .faits > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; align-items: baseline; } .faits.montants > div { grid-template-columns: minmax(0, 1fr) auto; } .faits.montants dd { text-align: right; font-variant-numeric: tabular-nums; } .faits dt { color: var(--encre2); font-size: .9375rem; } .faits dd { overflow-wrap: anywhere; }
+@media (max-width: 479px) { .faits.payer { gap: 10px; } .faits.payer > div { grid-template-columns: 1fr; gap: 0; } }
 details.ouvrir > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 48px; padding: 11px 18px; border-radius: 8px; border: 1.5px solid var(--marque); color: var(--marque); font-weight: 650; background: #fff; }
 details.ouvrir > summary::-webkit-details-marker { display: none; } details.ouvrir[open] > summary { margin-bottom: 12px; background: var(--vert-fond); }
 .champ [aria-invalid=true] { border: 2.5px solid var(--brique) !important; } .champ .faux { color: var(--brique); font-weight: 650; }

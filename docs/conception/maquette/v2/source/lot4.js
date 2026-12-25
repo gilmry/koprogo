@@ -15,7 +15,7 @@ const nomCle = (c) => !c || c === "quotites" ? "Les quotités" : c;
 const choixDesLots = () => Object.fromEntries(parNumero(liste(LOTS_OP)).map((x) => [x.identifiant, x.numero]));
 const compteLignes = (...l) => h`<dl class="addition">${l.filter(Boolean).map(([nom, c, dit, suite]) => h`<div class="${suite ? "suite" : ""}"><dt>${nom}${dit && h`<small>${dit}</small>`}</dt><dd class="chiffre">${typeof c === "number" ? euros(c) : c}</dd></div>`)}</dl>`;
 /** Une ligne qui s'ouvre : quoi, combien, et le détail pour qui le veut. */
-const ligneOuverte = (quoi, combien, dit, nomEtat, ...dedans) => h`<details class="ligne" data-etat="${nomEtat ?? ""}"><summary><b>${quoi}</b><b class="chiffre">${combien}</b><span class="petit">${dit}</span><span class="ouvre"><span class="o">Détail</span><span class="f">Fermer</span></span></summary><div class="dedans">${dedans}</div></details>`;
+const ligneOuverte = (quoi, combien, dit, nomEtat, ...dedans) => { const t = plat(dedans); return h`<details class="ligne" data-etat="${nomEtat ?? ""}" ${t.includes(" data-ouvert ") ? "open" : ""}><summary><b>${quoi}</b><b class="chiffre">${combien}</b><span class="petit">${dit}</span><span class="ouvre"><span class="o">Détail</span><span class="f">Fermer</span></span></summary><div class="dedans">${new Brut(t)}</div></details>`; };
 const nette = (a) => a.centimes - (a.annule_centimes ?? 0);
 
 // --- Ma part ---
@@ -40,7 +40,7 @@ function maPart() {
     ${p.parts.length > 0 && h`<section><h2>Ma part des factures</h2><p>Rien à payer en plus : vos appels servent à cela.</p>${p.parts.map((x) => maPartDe(x, p))}</section>`}</div>`;
 }
 function ouPayer(x) {
-  return h`<dl class="faits">${fait("Compte", parQuatre(x.iban))}${fait("Au nom de", x.beneficiaire)}${fait("Communication", h`<b class="chiffre">${x.communication}</b>`)}${fait("Compte inscrit", "le " + jour(x.compte_inscrit_le))}</dl>`;
+  return h`<dl class="faits payer">${fait("Compte", parQuatre(x.iban))}${fait("Au nom de", x.beneficiaire)}${fait("Communication", h`<b class="chiffre">${x.communication}</b>`)}${fait("Compte inscrit", "le " + jour(x.compte_inscrit_le))}</dl>`;
 }
 function appelAPayer(a, p, moi) {
   const siens = p.paiements.filter((m) => m.appel === a.identifiant && m.centimes > 0), verse = somme(siens), ici = somme(siens.flatMap((m) => m.affectations ?? []).filter((x) => x.dette === "appel" && x.appel === a.identifiant)), avant = verse - ici;
@@ -52,7 +52,7 @@ function appelAPayer(a, p, moi) {
     ${a.remplace && h`<p>Cet appel en remplace un autre. Ne payez que celui-ci.</p>`}${autreNom(a, moi)}${ouPayer(a)}</section>`;
 }
 const autreNom = (a, moi) => a.titulaire && a.titulaire !== moi && a.etat !== "passe" && h`<p class="petit">Appel au nom de ${personneDe(a.titulaire) ?? "l'autre titulaire"}, pour tous les titulaires du lot.</p>`;
-const entreeAPayer = (e) => h`<section class="carte travail"><div class="rang"><h2>À payer pour votre entrée</h2><b class="chiffre">${euros(e.reste_centimes)}</b></div><p>Votre part du roulement, l'argent des dépenses courantes. L'ACP a rendu la sienne à qui vendait le lot ${e.lot}.</p><p class="calcul">${e.calcul}</p>${ouPayer(e)}</section>`;
+const entreeAPayer = (e) => h`<section class="carte travail"><div class="rang"><h2>À payer pour votre entrée</h2><b class="chiffre">${euros(e.reste_centimes)}</b></div><p>Votre part du roulement, l'argent des dépenses courantes. L'ACP a rendu la sienne à qui vendait le lot ${e.lot}.</p>${ouPayer(e)}</section>`;
 function leCompte(p) {
   const recus = p.paiements.filter((m) => m.nature !== "remboursement_d_un_avoir"), rendus = p.paiements.filter((m) => m.nature === "remboursement_d_un_avoir"), appele = somme(p.appels, nette);
   return h`<div data-etat="${p.depart_centimes ? "solde_repris" : ""}">${compteLignes(["Au départ", plus(p.depart_centimes), `Le ${jour(p.depart_le)}${p.depart_centimes < 0 ? ", vous deviez déjà cette somme" : ""}`],
@@ -69,9 +69,10 @@ function ligneAppel(a, moi) {
 }
 const ETEINT = { solde_de_depart: "Solde de départ", roulement_d_entree: "Roulement, à l'entrée", appel: "Appel", regularisation: "Compte de fin d'année", avance: "Avance, déduite du prochain appel" };
 const affectations = (m) => m.affectations?.length && h`<dl class="faits montants">${m.affectations.map((x) => fait(m.centimes < 0 ? "Pris sur ce que l'ACP vous devait" : ETEINT[x.dette] + (x.dette === "appel" ? x.fonds === "reserve" ? ", part de réserve" : ", dépenses courantes" : ""), euros(Math.abs(x.centimes))))}</dl>`;
-// Le contrat ne relie pas une annulation à son paiement : on les reconnaît au montant inversé.
-const annule = (m, l) => !l.some((x) => oppose(x, m)) ? "" : m.centimes < 0 ? "retour" : "annule";
+// Le contrat ne relie pas une annulation à son paiement. On la rapproche d'un seul paiement : même montant en sens inverse, même lot, même libellé d'abord, sinon le plus récent avant elle.
 const oppose = (x, m) => x.centimes === -m.centimes && x.nature === m.nature && x.lot === m.lot && x.payeur?.nom === m.payeur?.nom && x.charge === m.charge && !x.dette_de_depart;
+const visee = (r, l) => { const c = l.filter((x) => x.centimes > 0 && oppose(x, r)).sort((a, b) => b.date.localeCompare(a.date)), nom = r.libelle.toLowerCase(); return c.find((x) => nom.endsWith(x.libelle.toLowerCase())) ?? c.find((x) => x.date <= r.date) ?? c[0]; };
+const annule = (m, l) => m.centimes < 0 ? (visee(m, l) ? "retour" : "") : l.some((x) => x.centimes < 0 && visee(x, l) === m) ? "annule" : "";
 const monPaiement = (m, l) => { const a = annule(m, l); return ligneOuverte(m.libelle, plus(m.centimes), h`${jour(m.date)}${a && ". " + (a === "annule" ? "Annulé ensuite" : "Annulation")}`, a ? "paiement_corrige" : m.nature === "remboursement_d_un_avoir" ? "avoir" : "",
   a ? h`<p>${a === "annule" ? "Ce paiement n'était pas le vôtre. Il a été annulé, et reste lisible." : "Le même montant, en sens inverse : le paiement inscrit par erreur ne compte plus."}</p>` : affectations(m)); };
 function maPartDe(x, p) {
@@ -118,10 +119,10 @@ function comptes() {
 /** Entre la fin d'une année et sa clôture, deux années sont ouvertes. L'écran dit toujours laquelle on lit. */
 function lesAnnees(a, e) {
   const finies = a.exercices_a_clore ?? [], autres = [...new Set([...finies, a.exercice])].filter(Boolean).sort();
-  return h`${e.etat === "clos" && h`<p data-etat="exercice_clos">${marque("Année close", "bon")} Plus rien ne s'y inscrit.</p>`}${finies.length > 0 && etat.scene.annees && h`<div class="note" data-etat="deux_exercices"><b>Vous lisez ${e.exercice}. ${finies.join(" et ")} ${finies.length > 1 ? "restent" : "reste"} à fermer.</b><p>Deux années sont ouvertes. Une facture va dans celle de sa date.</p><div class="boutons">${autres.map((n) => n !== e.exercice && h`<button type="button" class="bouton" data-faire="annee" data-annee="${n}">Lire ${n}</button>`)}</div></div>`}`;
+  return h`${e.etat === "clos" && h`<p data-etat="exercice_clos">${marque("Année close", "bon")} Plus rien ne s'y inscrit.</p>`}${finies.length > 0 && etat.scene.annees && h`<div class="note" data-etat="deux_exercices"><b>Vous lisez ${e.exercice}${finies.length === 1 && finies[0] === e.exercice ? ", qui reste à fermer" : `. ${finies.join(" et ")} ${finies.length > 1 ? "restent" : "reste"} à fermer`}.</b><p>Deux années sont ouvertes. Une facture va dans celle de sa date.</p><div class="boutons">${autres.map((n) => n !== e.exercice && h`<button type="button" class="bouton" data-faire="annee" data-annee="${n}">Lire ${n}</button>`)}</div></div>`}`;
 }
 FAIRE.annee = (b) => { etat.lectures[EX] = etat.scene.annees[b.dataset.annee]; LUS = new Set(); dessine(true); };
-const tableauLots = (l) => h`<table><thead><tr><th>Lot</th><th class="d">Doit</th><th class="d">Reçoit</th></tr></thead><tbody>${l.map((s) => h`<tr><td>${lotDe(s.lot)}${s.ancien_titulaire && h`<br><span class="petit">avant la vente</span>`}</td><td class="d">${s.centimes < 0 ? euros(-s.centimes) : ""}</td><td class="d">${s.centimes > 0 ? euros(s.centimes) : ""}</td></tr>`)}</tbody></table>`;
+const tableauLots = (l) => { const doit = l.some((s) => s.centimes < 0), recoit = l.some((s) => s.centimes > 0) || !doit; return h`<table><thead><tr><th>Lot</th>${doit && h`<th class="d">Doit</th>`}${recoit && h`<th class="d">Reçoit</th>`}</tr></thead><tbody>${l.map((s) => h`<tr><td>${lotDe(s.lot)}${s.ancien_titulaire && h`<br><span class="petit">avant la vente</span>`}</td>${doit && h`<td class="d">${s.centimes < 0 ? euros(-s.centimes) : ""}</td>`}${recoit && h`<td class="d">${s.centimes > 0 ? euros(s.centimes) : ""}</td>`}</tr>`)}</tbody></table>`; };
 const travaux = (x) => h`<article class="carte ${x.termine ? "close" : ""}" data-etat="travaux_clos"><div class="rang"><h3>${x.libelle}</h3>${marque(x.termine ? "Terminés" : "En cours", x.termine ? "bon" : "attente")}</div><dl class="faits montants">${fait("Demandé aux copropriétaires", euros(x.appele_centimes))}${fait("Facturé", euros(x.valide_centimes))}${fait(x.termine ? "Rendu à la clôture" : x.reste_centimes < 0 ? "Avancé par l'ACP" : "Gardé pour la suite", euros(Math.abs(x.reste_centimes)))}</dl></article>`;
 function aFaire(e, a) {
   if (!peut(VALIDER_CH) && !peut(ENCODER)) return null;
@@ -235,8 +236,8 @@ function carteBudget(b, e) {
 }
 function formulaireBudget(c, bouton) {
   const type = c.split(":")[0], repris = type !== "c_budget", modele = etat.scene.lignes ?? LIGNES_BUDGET, n = etat.nb[c] ?? modele.length;
-  return formulaire(c, BUDGETER, bouton, h`<div class="deux">${champ(c, "exercice", "Année", { type: "number", defaut: "2027" })}${champ(c, "nature", "Pour", { choix: { ordinaire: "Dépenses courantes", extraordinaire: "Travaux" } })}</div>`,
-    Array.from({ length: n }, (_, i) => h`<div class="deux">${champ(c, `lignes.${i}.libelle`, `Dépense ${i + 1}`, { defaut: modele[i]?.[0] ?? "" })}${champ(c, `lignes.${i}.centimes`, h`Euros<span class="lu"> pour la dépense ${i + 1}</span>`, { defaut: modele[i]?.[1] ?? "" })}</div>`), h`<div class="boutons"><button type="button" class="bouton" id="plus-${c.replace(/\W/g, "_")}" data-faire="ajouter" data-n="${n}">Ajouter une dépense</button></div>`,
+  return formulaire(c, BUDGETER, bouton, h`<div class="deux quoi">${champ(c, "exercice", "Année", { type: "number", defaut: "2027" })}${champ(c, "nature", "Pour", { choix: { ordinaire: "Dépenses courantes", extraordinaire: "Travaux" } })}</div>`,
+    Array.from({ length: n }, (_, i) => h`<div class="deux large">${champ(c, `lignes.${i}.libelle`, `Dépense ${i + 1}`, { defaut: modele[i]?.[0] ?? "" })}${champ(c, `lignes.${i}.centimes`, h`Euros<span class="lu"> pour la dépense ${i + 1}</span>`, { defaut: modele[i]?.[1] ?? "" })}</div>`), h`<div class="boutons"><button type="button" class="bouton" id="plus-${c.replace(/\W/g, "_")}" data-faire="ajouter" data-n="${n}">Ajouter une dépense</button></div>`,
     champ(c, "reserve_centimes", "En plus, pour la réserve", { defaut: "600,00", aide: "Au moins 5 % des dépenses courantes de l'année d'avant. L'écran vous le dira si c'est trop peu." }),
     repris ? h`${champ(c, "decision_anterieure.assemblee_le", "Date de l'assemblée qui l'a voté", { type: "date", defaut: "2026-12-10" })}${champ(c, "decision_anterieure.intitule", "Intitulé dans le procès-verbal", { defaut: "Budget 2027" })}${fichier(c, "Joindre le procès-verbal", "pv-2026.pdf")}` : champ(c, "point", "Point de l'ordre du jour", { choix: { budget: "Voter le budget courant", travaux: "Voter le budget des travaux" } }),
     type === "c_remplacer_budget" && champ(c, "motif", "Ce qui était mal recopié", { long: true, defaut: "", aide: "Tous les copropriétaires le liront." }), repris && type !== "c_remplacer_budget" && h`<p class="petit">Tous les copropriétaires seront prévenus.</p>`);

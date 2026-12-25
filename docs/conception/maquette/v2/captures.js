@@ -16,18 +16,20 @@ const [site, dossier, ...demande] = process.argv.slice(2);
     await p.waitForFunction((x) => etat.scene?.id === x, id);
     const attente = gestes[0] === "attente";
     if (!attente) await p.evaluate(() => calme());
-    for (const g of attente ? [] : gestes) {
+    for (const geste of attente ? [] : gestes) {
+      // « @geste » ouvre le formulaire sans l'envoyer.
+      const g = geste.replace(/^@/, "");
       const f = p.locator(g.includes(":") ? `main form[data-cle="${g}"]` : `main form[data-cle="${g}"], main form[data-cle^="${g}:"]`).first();
       // Un repli peut en contenir un autre : on ouvre du plus large au plus proche.
       for (const d = f.locator("xpath=ancestor::details[not(@open)]"); await d.count();) await d.first().locator("> summary").click();
-      await f.locator("[type=submit]").click(); await p.evaluate(() => calme());
+      if (g === geste) await f.locator("[type=submit]").click(); await p.evaluate(() => calme());
     }
     await p.evaluate(() => { document.documentElement.classList.add("sans-guide"); document.activeElement?.blur(); });
     // La fenêtre prend la hauteur de la page : le menu du bas ne couvre rien.
     const h = await p.evaluate(() => document.documentElement.scrollHeight);
     await p.setViewportSize({ width: largeur, height: Math.max(haut, h) });
     await p.evaluate(() => scrollTo(0, 0));
-    const nom = `${String(++rang).padStart(2, "0")}-${largeur === 360 ? "telephone" : "ordinateur"}-${d.replace(/[+:]/g, "-")}.png`;
+    const nom = `${String(++rang).padStart(2, "0")}-${largeur === 360 ? "telephone" : "ordinateur"}-${d.replace(/[+:@]+/g, "-")}.png`;
     await p.screenshot({ path: path.join(dossier, nom) });
     console.log(nom, `${largeur} x ${Math.max(haut, h)}`);
     await ctx.close();

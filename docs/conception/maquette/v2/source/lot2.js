@@ -1,6 +1,6 @@
 // Lot 2 : les lots et leurs titulaires, l'acte de base, la vente, la correction des titulaires, le lien du notaire.
 const nb = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, " ");
-const euros = (c) => `${c < 0 ? "-" : ""}${nb(Math.floor(Math.abs(c) / 100))},${String(Math.abs(c) % 100).padStart(2, "0")} €`;
+const euros = (c) => `${c < 0 ? "- " : ""}${nb(Math.floor(Math.abs(c) / 100))},${String(Math.abs(c) % 100).padStart(2, "0")} €`;
 const LOTS_OP = "get_acps_acp_lots", VENTE_OP = "get_acps_acp_ventes_vente", CONSTATER = "post_acps_acp_ventes_vente_transfert";
 const PAGE_LOTS = { "": lesLots, acte: () => acteDeBase(), ecrire: () => ecrireActe("acte_ecrire"), brouillon: () => ecrireActe("acte_brouillon"), modifier: () => ecrireActe("acte_modifier"), saisie: () => ecrireActe("acte_saisie"), vente: () => vente() };
 const lots = () => (PAGE_LOTS[etat.vue] ?? lesLots)();

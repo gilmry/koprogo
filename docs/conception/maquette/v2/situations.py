@@ -948,6 +948,7 @@ SITUATIONS.update({
     **{f"acp_{nom}_annule": ("get_acps_acp", "200", (lambda a: {**a, "droits": [*a["droits"], ANNULER]})(acp(r, *p, lu_au="2027-04-28"))) for nom, r, p in (("comptable", "comptable", ("encoder",)), ("delegue", "delegue", ("encoder", "lire_comptes")))},
     "acp_syndic_mars_3": ("get_acps_acp", "200", acp("syndic", lu_au="2027-03-03")),
     "acp_claire_juin": ("get_acps_acp", "200", acp("syndic", **{**CHEZ_CLAIRE, "lu_au": "2027-06-28"}, bce=A_JOUR)),
+    "acp_comptable_claire": ("get_acps_acp", "200", acp("comptable", "encoder", **{**CHEZ_CLAIRE, "lu_au": "2027-04-28"}, bce=A_JOUR)),
     "acp_copro_juillet": ("get_acps_acp", "200", acp("copro", **{**CHEZ_CLAIRE, "lu_au": "2027-07-02"}, bce=A_JOUR)),
     "acp_urgence": ("get_acps_acp", "200", (lambda a: {**a, "droits": [*a["droits"], VALIDER, PAYER]})(SITUATIONS["acp_syndic_echu"][2])),
     "moi_lin_2028": ("get_moi", "200", moi(LIN, "Lin Exemple", avec(T_LIN, fin="2028-03-31"))),

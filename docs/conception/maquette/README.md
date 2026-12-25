@@ -47,20 +47,23 @@ Pour une version 2 : ajouter une entrée à `versions.json`, écrire `evolution-
 ## La version 2, en cours
 
 Elle est dans [`v2/`](v2/), et repart du contrat, pas des écrans de la version 1. Elle n'est pas dans la vitrine : la version 1 en
-ligne ne bouge pas. Le socle et trois lots sont faits : accès, titres et administratrices ; acte de base, lots, vente et
-correction ; assemblée, votes, procès-verbal et décisions. Les lots 4 et 5 ne sont pas dessinés. Les pages « Dossier » et
-« Comptes » ne montrent que ce dont le lot 3 a besoin : les actions en justice, et la dépense urgente après la fin d'un mandat.
+ligne ne bouge pas. Le socle et quatre lots sont faits : accès, titres et administratrices ; acte de base, lots, vente et
+correction ; assemblée, votes, procès-verbal et décisions ; ma part et comptes. Le lot 5 n'est pas dessiné. La page « Dossier »
+ne montre que ce dont le lot 3 a besoin : les actions en justice.
 
 | Commande, dans `v2/` | Ce qu'elle fait |
 |---|---|
 | `python3 -B construire.py <site>` | vérifie chaque réponse contre le contrat, puis écrit le site |
-| `node jouer.js <site>` | reconstruit le site, joue chaque écran, chaque geste et chaque refus à 360 et 1280 px, et écrit `joue.json` (plus d'un quart d'heure ; `--sans-refus` pour aller vite, sans trace) |
-| `python3 -B couverture.py [--lot 0 --lot 1 --lot 2 --lot 3]` | compare `joue.json` au contrat, à la matrice, aux parcours et aux stories ; liste chaque trou |
+| `node jouer.js <site>` | reconstruit le site, joue chaque écran, chaque geste et chaque refus à 360 et 1280 px, et écrit `joue.json` (environ une demi-heure ; `--sans-refus` pour aller vite, sans trace) |
+| `python3 -B couverture.py [--lot 0 --lot 1 --lot 2 --lot 3 --lot 4]` | compare `joue.json` au contrat, à la matrice, aux parcours et aux stories ; liste chaque trou |
 | `python3 -B -m unittest test_couverture` | retire une chose à la fois et vérifie que le contrôle rougit |
-| `node captures.js <site> <dossier> 360 <scène>…` | prend l'écran entier, sans la consigne de la maquette |
+| `node captures.js <site> <dossier> 360 <scène>…` | prend l'écran entier, sans la consigne de la maquette ; `<scène>+@<geste>` ouvre un formulaire, `<scène>+<geste>` l'envoie |
 
 `couverture.py` sans `--lot` est rouge tant que les cinq lots ne sont pas dessinés. C'est voulu. Il refuse aussi une trace plus
 vieille que les écrans.
+
+`construire.py` refuse aussi des comptes inégaux (ce que l'ACP a, et à quoi c'est destiné) et un solde de « Ma part » qui n'est pas
+la somme de ses lignes. Ces montants sont écrits à la main : l'écran ne les calcule pas à la place du serveur.
 
 Une « Note de maquette : règle à écrire » marque un endroit où la conception ne dit pas encore quoi faire. L'écran ne le devine pas.
 

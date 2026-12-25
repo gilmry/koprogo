@@ -95,3 +95,37 @@
 
 - Les lots 4 et 5, et les films. Aucun essai avec de vraies personnes, ni vrai téléphone, ni lecteur d'écran.
 - Le simulateur indépendant n'a pas rejoué la version 2. Rien n'est poussé ni publié.
+
+# 2026-12-25 : maquette 2, lot 4
+
+- **Base** : `708297d7`. **Demande** : ma part et les comptes, après deux retouches du lot 3.
+
+## Fait
+
+- Retouches : au vote, « Mettre les lignes encore vides à : Pour, Contre, S'abstient », trois boutons de même taille, une ligne notée
+  ne change pas ; à la convocation, « Pourquoi c'est urgent » n'apparaît que si le délai est plus court que quinze jours.
+- Le lot 4 : situation de départ, comptes bancaires, clés, contrats, budgets, factures, appels, paiements, remboursement, correction
+  d'un paiement, ma part, vente, contrôle, clôture, réparation urgente. 114 écrans de plus, 378 en tout.
+- Chaque écran dit d'abord la somme due ou le geste attendu. Les montants sont à droite. Le détail s'ouvre.
+- L'appel de Nadia dit « payé en partie », avec 25,00 € à payer, et pourquoi. L'erreur était dans la version 1, pas dans le contrat.
+
+## Prouvé
+
+- `construire.py` a deux contrôles neufs. Sur une copie, un centime ajouté aux dettes, puis au solde de Nadia : il refuse les deux.
+- `jouer.js` a un contrôle neuf : un texte ne sort pas de sa carte. Il a rougi sur la communication d'un appel, à 360 px.
+- `jouer.js` a trouvé un vrai défaut : un refus restait caché dans une ligne refermée. La ligne reste maintenant ouverte.
+- `couverture.py` a nommé une étape oubliée : Karim relit les comptes après le changement de syndic. L'écran a été ajouté.
+- L'œil a trouvé ce que les outils ne voyaient pas : après une correction, l'écran barrait deux paiements au lieu d'un.
+
+- `couverture.py` : socle 13 sur 13, lot 1 221 sur 221, lot 2 163 sur 163, lot 3 144 sur 144, lot 4 203 sur 203.
+- `jouer.js` : 1974 refus joués, 6686 écrans contrôlés à 360 et 1280 px, 0 défaut.
+
+## Trouvé en route
+
+- Quatorze points pour les autres rôles, remis avec ce travail. Un seul bloque un geste : payer une somme qui ne vient pas d'un appel.
+  L'écran le dit, il ne le comble pas.
+
+## Pas fait
+
+- Le lot 5, et les films. Aucun essai avec de vraies personnes, ni vrai téléphone, ni lecteur d'écran.
+- Le simulateur indépendant n'a pas rejoué la version 2. Rien n'est poussé ni publié.

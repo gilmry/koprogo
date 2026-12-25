@@ -29,6 +29,7 @@ const REGARD = () => {
   }
   if (document.documentElement.scrollWidth > L) defauts.push("déborde " + document.documentElement.scrollWidth);
   for (const e of tous("#app *")) if (!e.closest("svg,.lu") && e.getBoundingClientRect().right > L + 1) { defauts.push(`sort de l'écran : ${e.tagName}.${e.className} ${court(e)}`); break; }
+  for (const e of tous(".chiffre,dd,dt,p,h2,h3")) { const c = e.closest(".carte,.note"); if (c && e !== c && e.getBoundingClientRect().right > c.getBoundingClientRect().right - 8 && !e.closest(".lu")) { defauts.push("sort de sa carte : " + court(e)); break; } }
   for (const e of tous("button,label,nav a,.marque,.acp,.mandat,.titre,summary,h1,h2,h3")) if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== "inline" && !e.closest(".lu") && !e.matches(".lu")) defauts.push("coupé : " + court(e));
   for (const e of document.querySelectorAll("input:not([type=hidden]),select,textarea")) if (!e.labels?.length && !e.getAttribute("aria-label")) defauts.push("sans libellé : " + e.name);
   for (const e of tous("button,nav a,summary,select,.lien,.bouton")) if (e.getBoundingClientRect().height < 24) defauts.push("cible petite : " + court(e));
