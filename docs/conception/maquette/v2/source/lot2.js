@@ -6,6 +6,8 @@ const PAGE_LOTS = { "": lesLots, acte: () => acteDeBase(), ecrire: () => ecrireA
 const lots = () => (PAGE_LOTS[etat.vue] ?? lesLots)();
 const partDe = (t) => t.numerateur === t.denominateur ? "" : `, ${t.numerateur}/${t.denominateur}`;
 const personnesDe = (l) => h`<ul>${l.map((t) => h`<li><b>${t.nom}</b>, ${MOTS.droit[t.droit]}${partDe(t)}</li>`)}</ul>`;
+/** A1 avant A2, A2 avant A10. */
+const parNumero = (l) => [...l].sort((x, y) => x.numero.localeCompare(y.numero, "fr", { numeric: true }));
 const fait = (nom, ce) => ce && h`<div><dt>${nom}</dt><dd>${ce}</dd></div>`;
 
 // --- Lire à une autre date ---
@@ -30,7 +32,7 @@ function lesLots() {
   const a = lis("get_acps_acp"), l = liste(LOTS_OP), passe = etat.au[LOTS_OP], caches = l.some((x) => !x.titulaires);
   return h`<div class="montre" data-lit="${LOTS_OP}" style="display:grid;gap:12px"><h1>${passe ? "Les lots, ce jour-là" : "Les lots"}</h1>${passe ? bandeauDate(LOTS_OP) : h`<p>Chaque lot, ses titulaires et ses quotités, sur ${nb(a.total_quotites)}.</p>`}
       ${!passe && peut("get_acps_acp_actes_de_base") && h`<div class="boutons"><a class="bouton" href="${lienVers("lots", "acte")}">Lire l'acte de base</a></div>`}
-      ${l.length ? l.map((x) => carteLot(x, a, passe)) : passe ? rienCeJour() : vide("Aucun lot inscrit.", "Les lots viennent de l'acte de base, une fois validé.")}</div>
+      ${l.length ? parNumero(l).map((x) => carteLot(x, a, passe)) : passe ? rienCeJour() : vide("Aucun lot inscrit.", "Les lots viennent de l'acte de base, une fois validé.")}</div>
     ${!passe && peut("post_acps_acp_participants_demandes") && participants(caches)}
     <section>${lireAuneDate("au", LOTS_OP)}</section>`;
 }
@@ -168,7 +170,7 @@ function constatDeVente(v, tient) {
     ${(v.constats_remplaces || v.constats_sans_suite) && h`<section><h2>Constats précédents</h2>${v.constats_sans_suite?.map((k) => h`<div class="carte close" data-etat="vente_sans_suite"><div class="rang"><b>Sans suite</b>${marque(jour(k.constate_le))}</div><p>${k.motif}</p></div>`)}
       ${v.constats_remplaces?.map((k) => h`<div class="carte close" data-etat="constat_remplace"><div class="rang"><b>Constat du ${jour(k.constate_le)}</b>${marque("Remplacé")}</div><p class="petit">Remplacé le ${jourHeure(k.remplace_le)}.</p>${faitsDuConstat(k)}</div>`)}</section>`}`;
 }
-const montants = (r) => h`<section><h2>Ce qui changera à la confirmation</h2><dl class="faits">${fait("Roulement rendu", euros(r.roulement_rembourse_centimes))}${fait("Roulement appelé", euros(r.roulement_appele_centimes))}${fait("Appels qui passent", euros(r.appels_passes_centimes))}${fait("Charges du vendeur", euros(r.charges_sortant_centimes))}${fait("Charges de l'acheteur", euros(r.charges_entrant_centimes))}${r.reserve_inchangee && fait("Réserve", "elle reste à l'ACP")}</dl>
+const montants = (r) => h`<section><h2>Ce qui changera à la confirmation</h2><dl class="faits montants">${fait("Roulement rendu", euros(r.roulement_rembourse_centimes))}${fait("Roulement appelé", euros(r.roulement_appele_centimes))}${fait("Appels qui passent", euros(r.appels_passes_centimes))}${fait("Charges du vendeur", euros(r.charges_sortant_centimes))}${fait("Charges de l'acheteur", euros(r.charges_entrant_centimes))}${r.reserve_inchangee && fait("Réserve", "elle reste à l'ACP")}</dl>
     <details class="ouvrir"><summary>De quoi c'est fait</summary><p>${r.calcul}</p></details>
     ${r.procurations_a_verifier?.map((p) => h`<div class="note" data-etat="procuration_a_verifier"><b>Procuration à vérifier.</b><p>Pour l'assemblée du ${jour(p.tenue_le)}, vous dites que l'acheteur ${p.acheteur_avait_procuration ? "avait" : "n'avait pas"} procuration. Les procurations inscrites disent le contraire. Un nom écrit autrement peut suffire. Le constat est inscrit : remplacez-le s'il est faux.</p></div>`)}</section>`;
 function formulaireConstat(c, v) {
@@ -183,7 +185,7 @@ const formulaireSansSuite = (c) => formulaire(c, CONSTATER, "Dire sans suite", h
 function constatDeCorrection(v, tient) {
   const k = v.correction ?? (etat.recu[CONSTATER]?.titulaires ? etat.recu[CONSTATER] : null), c = "constater_correction:" + v.identifiant, s = "sans_suite:" + v.identifiant, nadia = [{ nom: "Nadia Exemple", adresse: "Rue des Tilleuls 1, 1000 Bruxelles", personne: "0193f0a1-7c00-7000-8000-000000000002" }];
   const form = tient && formulaire(c, CONSTATER, "Inscrire ce constat", h`<p>Dites tous les bons titulaires, ceux qui étaient justes aussi. La correction vaut depuis la première inscription.</p>`, lignesTitulaires(c, true, etat.scene.modele ?? nadia), fichier(c, "Joindre ce qui le prouve", "titre-de-propriete.pdf"), champ(c, "motif", "Pourquoi", { long: true, aide: "Ne nommez personne." }));
-  return h`${k ? h`<section data-lit="${VENTE_OP}" data-etat="correction_en_attente"><h2>Le constat</h2><div class="carte">${v.etat === "transfere" ? h`<p><b>La correction est confirmée.</b></p>` : h`<p><b>Ce constat attend l'administratrice.</b> D'ici là, rien ne change, et aucun exercice ne se clôt.</p>`}${personnesDe(k.titulaires)}<dl class="faits">${fait("Depuis le", jour(k.effet))}${fait("Motif", k.motif)}${fait("Solde de départ qui passe", euros(k.solde_de_depart_centimes))}${fait("Appels qui passent", euros(k.appels_passes_centimes))}</dl><p>${k.calcul}</p>${lirePiece("la pièce de la correction")}</div></section>` : h`<p>Ce dossier attend votre constat : les bons titulaires, une pièce et un motif.</p>`}
+  return h`${k ? h`<section data-lit="${VENTE_OP}" data-etat="correction_en_attente"><h2>Le constat</h2><div class="carte">${v.etat === "transfere" ? h`<p><b>La correction est confirmée.</b></p>` : h`<p><b>Ce constat attend l'administratrice.</b> D'ici là, rien ne change, et aucun exercice ne se clôt.</p>`}${personnesDe(k.titulaires)}<dl class="faits">${fait("Depuis le", jour(k.effet))}${fait("Motif", k.motif)}</dl><dl class="faits montants">${fait("Solde de départ qui passe", euros(k.solde_de_depart_centimes))}${fait("Appels qui passent", euros(k.appels_passes_centimes))}</dl><p>${k.calcul}</p>${lirePiece("la pièce de la correction")}</div></section>` : h`<p>Ce dossier attend votre constat : les bons titulaires, une pièce et un motif.</p>`}
     ${tient && v.etat !== "transfere" && h`<section>${k ? gerer(v.identifiant, ranger(c, "Remplacer ce constat", form), ranger(s, "Dire sans suite", formulaireSansSuite(s))) : ranger(c, "Constater les titulaires", form)}</section>`}
     ${v.corrections_remplacees && h`<section><h2>Constats précédents</h2>${v.corrections_remplacees.map((x) => h`<div class="carte close" data-etat="constat_remplace"><div class="rang"><b>Constat du ${jour(x.constate_le)}</b>${marque("Remplacé")}</div>${personnesDe(x.titulaires)}<p>${x.motif}</p></div>`)}</section>`}`;
 }
@@ -192,7 +194,7 @@ function constatDeCorrection(v, tient) {
 ADMIN.acte = () => acteDeBase();
 ADMIN.ventes = () => {
   const l = liste(LOTS_OP).filter((x) => x.vente?.etat === "acte_constate" && x.vente.constat);
-  return h`<div class="montre" data-lit="${LOTS_OP}" style="display:grid;gap:12px"><h1>Ventes et titulaires à confirmer</h1>${l.length ? l.map(aConfirmer) : vide("Rien à confirmer.", "Quand le syndic constate une vente ou une correction, elle attend ici.")}</div><a href="${lienVers("administration", "acp")}">Revenir à l'ACP</a>`;
+  return h`<div class="montre" data-lit="${LOTS_OP}" style="display:grid;gap:12px"><h1>Ventes et titulaires à confirmer</h1>${l.length ? parNumero(l).map(aConfirmer) : vide("Rien à confirmer.", "Quand le syndic constate une vente ou une correction, elle attend ici.")}</div><a href="${lienVers("administration", "acp")}">Revenir à l'ACP</a>`;
 };
 function aConfirmer(x) {
   const v = x.vente, c = "confirmer_vente:" + x.identifiant, fiches = liste("get_personnes"), inconnus = v.acquereurs.filter((q) => !q.personne), efface = inconnus.length > 0 && !v.a_inscrire;
@@ -212,7 +214,7 @@ function aConfirmer(x) {
 function lienDuNotaire() {
   const d = lis("get_liens_jeton"), nomDes = (e) => h`<span>${e.pieces.map((i) => { const p = d.documents.find((x) => x.identifiant === i); return !p ? null : p.retiree_le ? h`<span class="doux">Pièce retirée le ${jour(p.retiree_le)}</span>` : h`<button type="button" class="lien" data-faire="piece" data-par="get_liens_jeton" data-nom="${p.nom}">Ouvrir ${p.nom}</button>`; })}</span>`;
   return h`<div class="montre" data-lit="get_liens_jeton" style="display:grid;gap:20px"><div><p class="enseigne">KoproGo</p><h1>${d.acp}, lot ${d.lot}</h1><p>${MOTS.demande[d.etape]}, pour le notaire. Ce dossier est celui du jour où le lien a été créé.</p></div>
-    <dl class="faits">${fait("Roulement de l'ACP", euros(d.roulement_centimes))}${fait("Réserve de l'ACP", euros(d.reserve_centimes))}${fait("Arriérés du lot", euros(d.arrieres_centimes))}</dl>
+    <dl class="faits montants">${fait("Roulement de l'ACP", euros(d.roulement_centimes))}${fait("Réserve de l'ACP", euros(d.reserve_centimes))}${fait("Arriérés du lot", euros(d.arrieres_centimes))}</dl>
     <section><h2>${MOTS.demande[d.etape]}</h2><ul class="liste">${d.elements.map((e) => unElement(e, nomDes))}</ul></section>
     ${d.litiges.length > 0 && h`<section><h2>Actions en justice</h2><ul class="liste">${d.litiges.map((x) => h`<li><b>${x.objet}</b><span>L'ACP est en ${x.role === "demandeur" ? "demande" : "défense"}, pour ${euros(x.montant_centimes)}.</span>${x.numero_de_role && h`<span class="petit">Rôle ${x.numero_de_role}</span>`}</li>`)}</ul></section>`}
     ${d.participants && h`<section><h2>Les participants</h2><ul class="liste">${d.participants.map((p) => h`<li><b>${p.nom}</b><span>${p.adresse}</span><span class="petit">Lot ${p.lots.join(", ")}, ${nb(p.quotites)} quotités</span></li>`)}</ul></section>`}</div>`;

@@ -2,10 +2,10 @@
 // Les pages d'une ACP, dans l'ordre du menu. « lire » : le droit qui les ouvre. « lot » : quand la maquette les dessine.
 const PAGES_ACP = {
   accueil: { lire: "get_acps_acp" }, titres: { lire: "get_acps_acp_titres" },
-  assemblee: { lire: "get_acps_acp_assemblees_assemblee", lot: 3 }, "ma-part": { lire: "get_acps_acp_ma_part", lot: 4 }, comptes: { lire: "get_acps_acp_exercices_exercice", lot: 4 },
-  registre: { lire: "get_acps_acp_decisions", lot: 3 }, lots: { lire: "get_acps_acp_lots" }, dossier: { lire: "get_acps_acp_pieces", lot: 5 },
+  assemblee: { lire: "get_acps_acp_assemblees_assemblee" }, "ma-part": { lire: "get_acps_acp_ma_part", lot: 4 }, comptes: { lire: "get_acps_acp_exercices_exercice", lot: 4 },
+  registre: { lire: "get_acps_acp_decisions" }, lots: { lire: "get_acps_acp_lots" }, dossier: { lire: "get_acps_acp_pieces", lot: 5 },
 };
-const LOTS = { 3: "Assemblée", 4: "Comptes, appels et clôture", 5: "Dossier, annonces, passation et mes données" };
+const LOTS = { 4: "Comptes, appels et clôture", 5: "Dossier, annonces, passation et mes données" };
 
 // --- Dates : celles du serveur, écrites en clair ---
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -40,6 +40,7 @@ function fichier(cle, libelle, exemple, nom = "piece") {
 function formulaire(cle, op, bouton, ...contenu) {
   // Un refus qui ne vise aucun champ ne se lève pas ici : l'étape suivante est dans le refus, plus dans ce bouton.
   const refuse = refusDe(cle)?.corps, sansIssue = refuse && !refuse.champ;
+  if (refuse && refusConnu(refuse)?.[3]) return boiteRefus(cle);
   const envoi = etat.envoi === cle, lent = envoi && etat.scene.gestes?.[cle.split(":")[0]]?.lent;
   return h`<form class="saisie" data-cle="${cle}" data-op="${op}" novalidate>${boiteRefus(cle)}${contenu}
     ${lent && h`<div data-etat="envoi_en_cours" role="status"><p>Envoi du fichier. Gardez cette page ouverte.</p><div class="jauge"><i></i></div></div>`}
@@ -57,8 +58,10 @@ const ranger = (cle, nom, contenu) => h`<details class="ouvrir" data-garde="${cl
 
 // --- Les refus : le texte du serveur, puis de quoi continuer ---
 // Le contrat n'a pas de code propre pour ces refus : l'écran les reconnaît à leur texte.
+// Le dernier mot, « true » : le refus tient à la personne. Recommencer n'y change rien, le bouton s'en va.
 const REFUS_CONNUS = [
-  ["Vous avez préparé ce titre", "titre_prepare_par_soi"], ["Vous avez écrit ou corrigé ce brouillon", "acte_a_valider"], ["Le syndic a remplacé ce constat", "constat_change"],
+  ["Vous avez préparé ce titre", "titre_prepare_par_soi", null, true], ["Vous avez écrit ou corrigé ce brouillon", "acte_a_valider", null, true],
+  ["Vous avez inscrit un constat de ce dossier", "", null, true], ["Vous ne vous inscrivez pas vous-même comme mandataire", "", null, true], ["Le syndic a remplacé ce constat", "constat_change"],
   ["Votre titre de syndic a été annoncé", "attente_quinze_jours", () => h`<p>D'ici là, vous pouvez ouvrir le dossier d'une vente, répondre au notaire, et dire un constat sans suite.</p>`],
   ["L'exercice 2027 est clos : les premiers", "", () => h`<a class="bouton fort" href="${lienVers("lots")}">Ouvrir un transfert rectificatif</a>`], ["Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus", "", () => peut("post_acps_acp_ventes") && h`<a class="bouton fort" href="${lienVers("lots")}">Ouvrir un transfert rectificatif</a>`],
 ];
@@ -105,7 +108,7 @@ function pagePlusTard() {
   return h`<h1>${MOTS.page[etat.page]}</h1><div class="plus-tard"><p><b>Pas encore dessiné.</b></p><p>Cet écran arrive avec le lot ${p.lot} de la maquette : ${LOTS[p.lot]}.</p></div>`;
 }
 const enAttente = () => h`<div class="bande"><span>Maquette, données fictives</span></div><main class="nue"><h1 class="lu">Chargement</h1><div class="attend" data-etat="chargement" role="status"><span class="lu">La page se charge.</span><i></i><i></i><i></i><i></i></div></main>`;
-const boiteFaite = () => etat.fait && h`<div class="fait" role="status" tabindex="-1" data-rendu="${etat.fait.op}">${etat.fait.texte}</div>`;
+const boiteFaite = () => etat.fait && h`<div class="fait ${etat.fait.mauvais ? "manque" : ""}" role="status" tabindex="-1" data-rendu="${etat.fait.op}">${etat.fait.texte}</div>`;
 
 // --- Le cadre ---
 // Un dessin par page, pour s'y retrouver sans lire. Décoratif : le nom de la page est toujours écrit dessous.
@@ -120,7 +123,7 @@ function role() {
   if (etat.scene.depannage) return "depannage";
   const m = lis("get_moi");
   if (m.administrateur) return "admin";
-  const t = m.titres.find((x) => x.identifiant === etat.titre && x.etat === "en_cours") ?? m.titres.find((x) => x.etat === "en_cours");
+  const t = m.titres.find((x) => x.identifiant === etat.titre && ["en_cours", "echu"].includes(x.etat)) ?? m.titres.find((x) => x.etat === "en_cours");
   return { coproprietaire: "copro", membre_conseil: "conseil", commissaire_aux_comptes: "commissaire", syndic: "syndic", comptable_externe: "comptable", delegue: "delegue" }[t?.nature] ?? "copro";
 }
 const NOM_DU_ROLE = { copro: "coproprietaire", conseil: "membre_conseil", commissaire: "commissaire_aux_comptes", syndic: "syndic", comptable: "comptable_externe", delegue: "delegue", admin: "admin", depannage: "depannage" };
@@ -172,9 +175,9 @@ function menu() {
   const lien = (fil) => (s) => h`<a href="#/${fil}/${s.id}"><b>${s.titre}</b><small>${s.dit}</small></a>`;
   const bloc = (nom, fil) => { const l = SCENES.filter((s) => dansLeFil(s, fil)); return l.length ? h`<details><summary>${nom} (${l.length} écrans)</summary><div class="scenes">${l.map(lien(fil))}</div></details>` : null; };
   const stories = [...new Set(SCENES.flatMap((s) => s.stories))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
-  return h`<div class="bande"><span>Maquette, données fictives</span></div><div class="menu"><header><h1>KoproGo, maquette 2</h1><p>Lots 1 et 2 : se connecter, savoir qui peut agir, tenir le registre, l'acte de base, les lots et les ventes. Tout se touche, rien n'est enregistré.</p><p>Simulation sur les exemples du contrat, sans serveur.</p>${new Brut(DONNEES.facade)}</header>
+  return h`<div class="bande"><span>Maquette, données fictives</span></div><div class="menu"><header><h1>KoproGo, maquette 2</h1><p>Lots 1 à 3 : se connecter, savoir qui peut agir, tenir le registre, l'acte de base, les lots, les ventes et l'assemblée. Tout se touche, rien n'est enregistré.</p><p>Simulation sur les exemples du contrat, sans serveur.</p>${new Brut(DONNEES.facade)}</header>
     <h2>Accueil de chaque rôle</h2><div class="scenes">${SCENES.filter((s) => s.accueilDe).map(lien("r"))}</div>
-    <h2>Les parcours</h2><p class="doux">Seules les étapes des lots 1 et 2 sont dessinées.</p>${Object.entries(PARCOURS).map(([n, nom]) => bloc(`${n}. ${nom}`, "p" + n))}
+    <h2>Les parcours</h2><p class="doux">Seules les étapes des lots 1 à 3 sont dessinées.</p>${Object.entries(PARCOURS).map(([n, nom]) => bloc(`${n}. ${nom}`, "p" + n))}
     <h2>Toutes les situations, par story</h2>${stories.map((n) => bloc(`Story ${n}${STORIES[n] ? " : " + STORIES[n] : ""}`, "s" + n))}
     <h2>Pas encore dessiné</h2><div class="plus-tard"><ul style="display:grid;gap:6px">${Object.entries(LOTS).map(([n, t]) => h`<li>Lot ${n} : ${t}</li>`)}</ul></div></div>`;
 }

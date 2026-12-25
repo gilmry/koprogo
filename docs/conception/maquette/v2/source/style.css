@@ -173,7 +173,7 @@ dialog form, dialog > div { display: grid; gap: 14px; } .feuille { border: 1px s
 .carte { background: #fff; border: 1px solid var(--trait); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
 .carte.close { background: transparent; } .carte > * { min-width: 0; }
 .carte.travail { border: 2px solid #c18a14; }
-.faits { display: grid; gap: 6px; } .faits > div { display: grid; grid-template-columns: minmax(4.5rem, auto) minmax(52%, 1fr); gap: 10px; } .faits dt { color: var(--encre2); font-size: .9375rem; } .faits dd { overflow-wrap: anywhere; }
+.faits { display: grid; gap: 6px; } .faits > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; align-items: baseline; } .faits.montants > div { grid-template-columns: minmax(0, 1fr) auto; } .faits.montants dd { text-align: right; font-variant-numeric: tabular-nums; } .faits dt { color: var(--encre2); font-size: .9375rem; } .faits dd { overflow-wrap: anywhere; }
 details.ouvrir > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 48px; padding: 11px 18px; border-radius: 8px; border: 1.5px solid var(--marque); color: var(--marque); font-weight: 650; background: #fff; }
 details.ouvrir > summary::-webkit-details-marker { display: none; } details.ouvrir[open] > summary { margin-bottom: 12px; background: var(--vert-fond); }
 .champ [aria-invalid=true] { border: 2.5px solid var(--brique) !important; } .champ .faux { color: var(--brique); font-weight: 650; }
@@ -198,3 +198,14 @@ details.gerer > div { display: grid; gap: 12px; padding: 8px 0 4px; }
 .element { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .carte table { margin: 0; } .carte .liste > li:last-child { border-bottom: 0; padding-bottom: 0; }
 .liste > li > .marque { justify-self: start; }
+
+/* Lot 3 : la séance se tient debout, le téléphone dans une main. */
+.choix.seance label { min-height: 56px; font-size: 1rem; }
+.compteur { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 2; background: var(--nuit); color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 650; pointer-events: none; }
+.fait.manque { background: var(--or-fond); color: #4d3200; border-color: #c18a14; }
+.votant { position: relative; padding: 10px 0 12px; } .effacer { position: absolute; right: 0; top: 2px; min-height: 44px; display: none; } .votant:has(input[type=radio]:checked) .effacer { display: inline-flex; align-items: center; }
+.si-procuration, .si-mandat { display: none; gap: 12px; clear: both; } .votant:has(input[value=represente]:checked) .si-procuration { display: grid; grid-column: 1 / -1; }
+form:has(option[value=nomination_syndic]:checked, option[value=nomination_conseil]:checked, option[value=nomination_commissaire]:checked, option[value=mandat_comptable]:checked) .si-mandat { display: grid; border-left: 4px solid var(--trait); padding-left: 14px; }
+.ordre { display: grid; gap: 6px; padding-left: 1.25rem; } ol.ordre { list-style: decimal; } ul.ordre { list-style: disc; } .pas-a-pas { gap: 12px; }
+.votant legend { padding-right: 76px; } @media (max-width: 999px) { .si-mandat .deux { grid-template-columns: 1fr; } }
+@media (min-width: 1000px) { .effacer { right: 312px; } .compteur { bottom: 16px; } .votant .choix.quatre { min-width: 0; } .votant:has(.quatre) { grid-template-columns: 1fr 440px; } }

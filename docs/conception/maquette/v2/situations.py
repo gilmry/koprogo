@@ -43,6 +43,7 @@ POUVOIRS = {
     "encoder": ("post_acps_acp_charges", "post_acps_acp_encaissements", "post_acps_acp_encaissements_encaissement_annulation"),
     "lire_comptes": ("get_acps_acp_actes_de_base", "get_acps_acp_lots", "get_acps_acp_regles", "get_acps_acp_contrats", "get_acps_acp_charges",
                      "get_acps_acp_appels", "get_acps_acp_exercices_exercice", "get_acps_acp_preuve", "get_acps_acp_pieces", "get_acps_acp_pieces_piece"),
+    "lire_assemblees": ("get_acps_acp_assemblees", "get_acps_acp_assemblees_assemblee", "get_acps_acp_decisions"),
 }
 
 
@@ -223,6 +224,102 @@ RECTIFIE = {"acte_le": "2027-09-01", "constat": u("ef"), "jouissance_le": "2027-
             "charges_sortant_centimes": 0, "charges_entrant_centimes": 0, "reserve_inchangee": True,
             "calcul": "Roulement : 3 000,00 € × 160 / 1 000 = 480,00 €, rendus à Ida et appelés à Lin. Aucune charge n'est à partager."}
 
+# --- L'assemblée, étape par étape ---
+AS, UNE, DEC, LIT, CH = "get_acps_acp_assemblees", "get_acps_acp_assemblees_assemblee", "get_acps_acp_decisions", "get_acps_acp_litiges", "get_acps_acp_charges"
+SEANCE = [PAR_ROUTE[f"POST /acps/{{acp}}/{r}"] for r in ("assemblees", *("assemblees/{assemblee}/" + s for s in (
+    "points", "convocation", "ouverture", "presences", "points/{point}/vote", "proces-verbal", "proces-verbal/signature")))]
+CLOSE = ex(UNE)
+QUORUM, PRESENCES, PV_VALIDE, CONVOCATION = CLOSE["quorum"], CLOSE["presences"], CLOSE["proces_verbal"], CLOSE["convocation"]
+DESTINATAIRES = ex(SEANCE[2], "201")["destinataires"]
+SEANCE_OUVERTE, QUORUM_850 = ex(SEANCE[3], "201"), ex(SEANCE[4], "201")["quorum"]
+VOTE_TOIT = ex(SEANCE[5], "201")
+POINTS = [avec(p, sans=("resultat", "vote")) for p in CLOSE["points"]]
+COMPTES, ORDINAIRE, EXTRA, COMMISSAIRE, EVALUATION, TOITURE, NOMMER = POINTS
+PROPOSITION, REQUETE = ex(PAR_ROUTE["POST /acps/{acp}/propositions"], "201"), ex(PAR_ROUTE["POST /acps/{acp}/requetes"], "201")
+SOIR = "2027-03-12T%s:00+01:00"
+
+
+def liste_as(*elements, propositions=(), requetes=()):
+    return {**page(*elements), "propositions": list(propositions), "requetes": list(requetes)}
+
+
+def seance(etat, points, bout="10", **plus):
+    """Une assemblée à une étape. Rien de ce qui vient après n'y figure."""
+    return avec(CLOSE, sans=[k for k in ("quorum", "presences", "observations_occupants", "proces_verbal", "president", "secretaire", "convocation") if k not in plus],
+                **{"identifiant": u(bout), "etat": etat, "points": copy.deepcopy(list(points)), **plus})
+
+
+def bulletins(**choix):
+    return [{"coproprietaire": {"bruno": BRUNO, "nadia": NADIA, "paul": PAUL, "omar": OMAR, "lin": LIN, "eve": EVE, "claire": CLAIRE}[q], "choix": c} for q, c in choix.items()]
+
+
+def vote(majorite, pour, contre, requis, explication, resultat="adopte", abstentions=0, **plus):
+    return {"majorite": majorite, "pour": pour, "contre": contre, "abstentions": abstentions, "base_calcul": pour + contre, "requis": requis, "plafonnes": [], "exclus": [],
+            "resultat": resultat, "explication": explication, **plus}
+
+
+def vote_note(point, v):
+    return {**point, "resultat": v["resultat"], "vote": v}
+
+
+TOUS = {q: "pour" for q in ("bruno", "nadia", "paul", "omar")}
+V_660 = vote("absolue", 660, 0, 331, "Il faut plus de la moitié des 660 voix émises, soit 331. Il y en a 660 pour.", bulletins=bulletins(**TOUS))
+V_TOIT_FAUX = vote("deux_tiers", 350, 310, 440, "Deux tiers des 660 voix émises font 440. Il y en a 350 pour.", "rejete", bulletins=bulletins(bruno="pour", nadia="contre", paul="pour", omar="contre"))
+V_LIN = vote("absolue", 850, 0, 426, "Il faut plus de la moitié des 850 voix émises, soit 426. Il y en a 850 pour.", bulletins=bulletins(**TOUS, lin="pour"))
+QUOTITES = {"identifiant": u("76"), "rang": 1, "intitule": "Changer les quotités de C2 et de G1", "nature": "quotites", "majorite": "unanimite_de_tous", "article": "3.88 § 3"}
+ASCENSEUR = {"identifiant": u("77a"), "rang": 1, "intitule": "Réparer l'ascenseur", "nature": "travaux_parties_communes", "majorite": "deux_tiers", "article": "3.88 § 1er, 1° b"}
+VELOS = {**ASCENSEUR, "identifiant": u("12a"), "rang": 6, "intitule": PROPOSITION["intitule"], "proposition": PROPOSITION["identifiant"]}
+MISSION = {"identifiant": u("77b"), "rang": 2, "intitule": "Confier le nettoyage à une société liée au syndic", "nature": "contrat_lie_au_syndic", "majorite": "absolue", "article": "3.89 § 9", "personne_concernee": {"personne": BRUNO, "nom": "Bruno Exemple"}}
+REVOQUER = {"identifiant": u("77c"), "rang": 1, "intitule": "Révoquer le syndic", "nature": "revocation_syndic", "majorite": "absolue", "article": "3.87 § 8", "personne_concernee": {"personne": BRUNO, "nom": "Bruno Exemple"}}
+SEUL_POINT = {**NOMMER, "rang": 1}
+AVEC_NOMS = {**CONVOCATION, "destinataires": DESTINATAIRES}
+BUREAU = {"president": CLOSE["president"], "secretaire": CLOSE["secretaire"]}
+EN_SEANCE = {"convocation": AVEC_NOMS, "quorum": SEANCE_OUVERTE, "presences": PRESENCES[:4], **BUREAU}
+NOTES = [vote_note(COMPTES, V_660), vote_note(ORDINAIRE, V_660), vote_note(EXTRA, V_660), vote_note(COMMISSAIRE, V_660), EVALUATION]
+AVEC_LIN = {**EN_SEANCE, "presences": PRESENCES}
+SANS_OMAR = {**EN_SEANCE, "presences": PRESENCES + [{"personne": OMAR, "nom": "Omar Exemple", "mouvement": "depart", "a": SOIR % "20:40"}]}
+PERDU = {"tetes_presentes": 3, "tetes_total": 6, "quotites_presentes": 510, "quotites_total": 1000, "atteint": False, "par": "aucun", "seconde_seance_apres": "2027-03-27",
+         "explication": "Omar n'était pas représenté à l'ouverture. Trois copropriétaires sur six étaient là, avec 510 quotités sur 1 000. Il en faut plus de la moitié en nombre."}
+TOMBEE = {**EN_SEANCE, "quorum": PERDU, "presences": PRESENCES[:4] + [{"personne": OMAR, "nom": "Omar Exemple", "mouvement": "correction_ouverture", "a": SOIR % "20:50", "motif": "La procuration n'était pas signée."}]}
+MANQUE = {"tetes_presentes": 3, "tetes_total": 6, "quotites_presentes": 540, "quotites_total": 1000, "atteint": False, "par": "aucun", "seconde_seance_apres": "2027-03-27",
+          "explication": "Trois copropriétaires sur six sont là, avec 540 quotités sur 1 000. Il faut plus de la moitié des copropriétaires et la moitié des quotités, ou plus des trois quarts des quotités."}
+TROIS_LA = [avec(PRESENCES[0]), avec(PRESENCES[1]), {**PRESENCES[1], "personne": LIN, "nom": "Lin Exemple"}]
+SECONDE = {"tetes_presentes": 3, "tetes_total": 6, "quotites_presentes": 540, "quotites_total": 1000, "atteint": True, "par": "seconde_seance", "explication": "C'est une seconde séance : elle décide avec les personnes présentes, 540 quotités sur 1 000."}
+SIX_POINTS = [avec(p) for p in CLOSE["points"]]
+BROUILLON = {"identifiant": PV_VALIDE["identifiant"], "etat": "brouillon", "document": u("24"), "transmettre_avant_le": "2027-04-11", "a_poster": []}
+FINIE = {**AVEC_LIN, "observations_occupants": CLOSE["observations_occupants"]}
+VOTES_FINIS = [*NOTES, vote_note(TOITURE, VOTE_TOIT), vote_note(NOMMER, V_LIN)]
+MANQUEE = vote("unanimite_de_tous", 850, 0, 1000, "Il faut l'accord de tous, soit 1 000 voix. Il y en a 850 pour, et personne n'est contre.", "seconde_seance", seconde_seance_apres="2027-04-11")
+MANQUEE["base_calcul"] = 1000
+REFUSEE = vote("unanimite_de_tous", 690, 160, 1000, "Il faut l'accord de tous, soit 1 000 voix. Il y en a 690 pour et 160 contre. Quelqu'un a voté contre : pas de seconde séance.", "rejete")
+REFUSEE["base_calcul"] = 1000
+# Au Parc, une personne tient 800 quotités sur 1 000.
+ZED, YVE = u("b31"), u("b32")
+AU_PARC = [{"personne": ZED, "canal": "courriel", "nom": "Zoé Exemple"}, {"personne": YVE, "canal": "courriel", "nom": "Yves Exemple"}]
+QUORUM_PARC = {"tetes_presentes": 2, "tetes_total": 3, "quotites_presentes": 920, "quotites_total": 1000, "atteint": True, "par": "double_moitie", "explication": "Deux copropriétaires sur trois sont là, avec 920 quotités sur 1 000."}
+FACADE = {"identifiant": u("b33"), "rang": 1, "intitule": "Repeindre la façade", "nature": "autre", "majorite": "absolue", "article": "3.87 § 8"}
+V_PARC = vote("absolue", 120, 120, 121, "Les 800 voix de Zoé sont ramenées à 120, autant que toutes les autres. Il faut plus de la moitié des 240 voix, soit 121. Il y en a 120 pour.", "rejete",
+              plafonnes=[{"personne": ZED, "voix_propres": 800, "voix_retenues": 120}], bulletins=[{"coproprietaire": ZED, "choix": "pour"}, {"coproprietaire": YVE, "choix": "contre"}])
+PARC_OUVERTE = {"convocation": {**CONVOCATION, "destinataires": AU_PARC}, "quorum": QUORUM_PARC, "presences": [{"personne": q["personne"], "nom": q["nom"], "mouvement": "present", "a": "2027-05-05T19:00:00+02:00"} for q in AU_PARC],
+                "president": {"personne": YVE, "nom": "Yves Exemple"}, "secretaire": {"personne": CLAIRE, "nom": "Claire Exemple"}, "le": "2027-05-05T19:00:00+02:00"}
+V_ASCENSEUR = vote("deux_tiers", 480, 150, 420, "Seuls les lots qui paient l'ascenseur votent : les garages n'en sont pas. Deux tiers de 630 voix font 420. Il y en a 480 pour.", bulletins=bulletins(**{**TOUS, "omar": "contre"}))
+V_MISSION = vote("absolue", 320, 150, 236, "Bruno ne vote pas sur ce contrat. Il faut plus de la moitié des 470 voix émises, soit 236. Il y en a 320 pour.", exclus=[BRUNO], bulletins=bulletins(nadia="pour", paul="pour", omar="contre"))
+# Nadia convoque après la requête, Paul au nom du conseil.
+LE_5_MARS, LE_20_AVRIL = "2027-03-05T19:00:00+01:00", "2027-04-26T19:00:00+02:00"
+CHEZ_NADIA = {"le": LE_5_MARS, "nature": "extraordinaire", "requete": REQUETE["identifiant"], "bout": "10a"}
+CHEZ_PAUL = {"le": LE_20_AVRIL, "nature": "extraordinaire", "bout": "10b"}
+LA_LE_SOIR = lambda le: [{**p, "a": le} for p in PRESENCES[:4]]
+NADIA_SEANCE = {**CHEZ_NADIA, "convocation": {**AVEC_NOMS, "envoyee_le": "2027-02-16T09:00:00+01:00"}, "quorum": SEANCE_OUVERTE, "presences": LA_LE_SOIR(LE_5_MARS), "president": {"personne": PAUL, "nom": "Paul Exemple"}, "secretaire": {"personne": LIN, "nom": "Lin Exemple"}}
+PAUL_SEANCE = {**CHEZ_PAUL, "convocation": {**AVEC_NOMS, "envoyee_le": "2027-04-08T09:00:00+02:00"}, "quorum": SEANCE_OUVERTE, "presences": LA_LE_SOIR(LE_20_AVRIL), "president": CLOSE["president"], "secretaire": {"personne": LIN, "nom": "Lin Exemple"}}
+MANDAT_PAUL = {**SEUL_POINT, "mandat": {"debut": "2027-05-01", "fin": "2030-04-30", "remuneration": "forfait"}}
+SANS_NOMS = lambda k: avec(k, convocation=avec(k["convocation"], sans=("destinataires",)))
+V_REVOQUE = vote("absolue", 470, 190, 331, "Il faut plus de la moitié des 660 voix émises, soit 331. Il y en a 470 pour.", bulletins=bulletins(bruno="contre", nadia="pour", paul="pour", omar="pour"))
+DECIDEE = ex(DEC)["elements"][0]
+LITIGE = ex(LIT)["elements"][0]
+REPARATION = avec(ex(CH, nom=None) if "example" in next(iter(OPS[CH][2]["responses"]["200"]["content"].values())) else {"elements": [ex(PAR_ROUTE["POST /acps/{acp}/charges"], "201")]})["elements"][0]
+REPARATION = avec(REPARATION, sans=("periode_debut", "periode_fin", "contrat", "fondement", "iban", "cle"), identifiant=u("18b"), etat="payee", libelle="Réparer la chaudière", centimes=85000, date="2028-04-01", exercice=2028, parts=[],
+                  fournisseur={"nom": "Chauffage Exemple"}, motif_urgence="L'immeuble n'a plus de chauffage.")
+
 L, A, V = "get_acps_acp_lots", "get_acps_acp_actes_de_base", "get_acps_acp_ventes_vente"
 
 SITUATIONS = {
@@ -253,6 +350,7 @@ SITUATIONS = {
     "echeances_bruno": ("get_moi_echeances", "200", page(*ex("get_moi_echeances")["elements"], {
         "acp": ACP, "nom_acp": "Les Tilleuls", "quoi": "Transmettre le procès-verbal", "pourquoi": "Trente jours au plus après l'assemblée.",
         "article": "3.87 § 12", "avant_le": "2027-04-11", "en_retard": False})),
+    "echeances_requete": ("get_moi_echeances", "200", page(avec(echeance("Convoquer l'assemblée demandée", "Trente jours au plus après la requête.", "2027-02-14", "3.87 § 2", False), objet=u("13")))),
     "echeances_retard": ("get_moi_echeances", "200", page(
         {"acp": ACP, "nom_acp": "Les Tilleuls", "quoi": "Transmettre le procès-verbal", "pourquoi": "Trente jours au plus après l'assemblée.",
          "article": "3.87 § 12", "avant_le": "2027-04-11", "en_retard": True})),
@@ -296,6 +394,7 @@ SITUATIONS = {
     "acp_copro_ecart": ("get_acps_acp", "200", acp("copro", **CHEZ_CLAIRE, bce=ECART)),
     "acp_copro_sans_syndic": ("get_acps_acp", "200", acp("copro", **SANS_SYNDIC, bce=ECART)),
     "acp_admin_sans_syndic": ("get_acps_acp", "200", acp("admin", **SANS_SYNDIC, bce=ECART)),
+    "acp_admin_claire": ("get_acps_acp", "200", acp("admin", **CHEZ_CLAIRE, bce=ECART)),
     "acp_admin_neuve": ("get_acps_acp", "200", acp("admin", base=NEUVE, sans=("confirmations_en_attente",))),
     "acp_admin_echu": ("get_acps_acp", "200", acp("admin", etat_mandat="echu", lu_au="2028-04-03")),
     "acp_copro_echu": ("get_acps_acp", "200", acp("copro", etat_mandat="echu", lu_au="2028-04-03")),
@@ -451,4 +550,118 @@ SITUATIONS = {
     "annonces_inscrits": ("get_acps_acp_annonces", "200", page(annonce("titulaires_inscrits", "2027-01-10T10:00:00+01:00", "Les premiers titulaires du lot C2 ont été inscrits le 10 janvier 2027."))),
     "annonces_mandataire": ("get_acps_acp_annonces", "200", page(annonce("mandataire_inscrit", "2027-01-11T10:00:00+01:00", "Ève Exemple est mandataire du lot C2 à partir du 10 janvier 2027."))),
     "annonces_vente": ("get_acps_acp_annonces", "200", page(annonce("titre_inscrit", "2027-06-18T10:00:00+02:00", "Vous êtes titulaire du lot A2 depuis le 15 juin 2027."))),
+
+    # Lot 3 : qui peut tenir la séance
+    "acp_syndic_janvier": ("get_acps_acp", "200", acp("syndic", lu_au="2027-01-20")),
+    "acp_syndic_tard": ("get_acps_acp", "200", acp("syndic", lu_au="2027-02-26")),
+    "acp_syndic_fevrier": ("get_acps_acp", "200", acp("syndic", lu_au="2027-02-20")),
+    "acp_syndic_mars": ("get_acps_acp", "200", acp("syndic", lu_au="2027-03-14")),
+    "acp_syndic_avril": ("get_acps_acp", "200", acp("syndic", lu_au="2027-04-12")),
+    "acp_syndic_echu": ("get_acps_acp", "200", avec(acp("syndic", etat_mandat="echu", lu_au="2028-04-03"), droits=[
+        o for o in droits("syndic") if o.startswith("get_") or o in SEANCE or o in ("post_acps_acp_charges", "post_acps_acp_pieces")])),
+    "acp_copro_janvier": ("get_acps_acp", "200", acp("copro", lu_au="2027-01-20")),
+    "acp_nadia_lit_fevrier": ("get_acps_acp", "200", acp("copro", lu_au="2027-02-12")),
+    "acp_copro_avril": ("get_acps_acp", "200", acp("copro", lu_au="2027-04-12")),
+    "acp_nadia_convoque": ("get_acps_acp", "200", avec(acp("copro", lu_au="2027-02-16"), droits=[*droits("copro"), *SEANCE])),
+    "acp_paul_convoque": ("get_acps_acp", "200", avec(acp("conseil", **SANS_SYNDIC, bce=ECART), droits=[*droits("conseil"), *SEANCE])),
+    "acp_paul_apres": ("get_acps_acp", "200", acp("conseil", **{**SANS_SYNDIC, "lu_au": "2027-04-28"}, bce=ECART)),
+    "acp_delegue_assemblees": ("get_acps_acp", "200", acp("delegue", "encoder", "lire_comptes", "lire_assemblees")),
+
+    # Lot 3 : les listes
+    "assemblees_aucune": (AS, "200", liste_as()),
+    "assemblees_preparee": (AS, "200", liste_as(seance("en_preparation", POINTS[:5]), propositions=[PROPOSITION])),
+    "assemblees_convoquee": (AS, "200", liste_as(seance("convoquee", POINTS, convocation=CONVOCATION), propositions=[{**PROPOSITION, "point": u("12a")}])),
+    "assemblees_velos": (AS, "200", liste_as(seance("en_preparation", [*POINTS[:5], VELOS]), propositions=[{**PROPOSITION, "point": VELOS["identifiant"]}])),
+    "assemblees_reportee": (AS, "200", liste_as(seance("en_preparation", POINTS[:5]), propositions=[{**PROPOSITION, "recue_le": "2027-02-10T10:00:00+01:00", "inscrite_a": "assemblee_suivante"}])),
+    "assemblees_conseil": (AS, "200", liste_as(seance("en_preparation", POINTS[:5]), propositions=[{**PROPOSITION, "au_nom_du_conseil": True}])),
+    "assemblees_requete": (AS, "200", liste_as(requetes=[REQUETE])),
+    "assemblees_requete_suivie": (AS, "200", liste_as(seance("en_preparation", [REVOQUER], **CHEZ_NADIA), requetes=[{**REQUETE, "etat": "convoquee"}])),
+    "assemblees_manquee": (AS, "200", liste_as(seance("quorum_manque", POINTS, convocation=CONVOCATION, quorum=MANQUE, presences=TROIS_LA))),
+    "assemblees_unanimite": (AS, "200", liste_as(seance("close", [vote_note(QUOTITES, MANQUEE)], **SANS_NOMS(AVEC_LIN), proces_verbal=PV_VALIDE))),
+    "assemblees_de_mars": (AS, "200", liste_as(CLOSE)),
+
+    # Lot 3 : une assemblée, à chaque étape
+    "as_prep": (UNE, "200", seance("en_preparation", POINTS[:5])),
+    "as_prep_velos": (UNE, "200", seance("en_preparation", [*POINTS[:5], VELOS])),
+    "as_prep_toit": (UNE, "200", seance("en_preparation", POINTS[:6])),
+    "as_prep_complete": (UNE, "200", seance("en_preparation", POINTS)),
+    "as_convoquee": (UNE, "200", seance("convoquee", POINTS, convocation=AVEC_NOMS)),
+    "as_convoquee_lue": (UNE, "200", seance("convoquee", POINTS, convocation=CONVOCATION)),
+    "as_ouverte": (UNE, "200", seance("ouverte", POINTS, **EN_SEANCE)),
+    "as_ouverte_lue": (UNE, "200", seance("ouverte", [avec(p, sans=("vote",)) for p in NOTES] + [TOITURE, NOMMER], **SANS_NOMS(EN_SEANCE))),
+    "as_un_vote": (UNE, "200", seance("ouverte", [NOTES[0], *POINTS[1:]], **EN_SEANCE)),
+    "as_au_toit": (UNE, "200", seance("ouverte", [*NOTES, TOITURE, NOMMER], **EN_SEANCE)),
+    "as_toit_vote": (UNE, "200", seance("ouverte", [*NOTES, vote_note(TOITURE, VOTE_TOIT), NOMMER], **EN_SEANCE)),
+    "as_toit_faux": (UNE, "200", seance("ouverte", [*NOTES, vote_note(TOITURE, V_TOIT_FAUX), NOMMER], **EN_SEANCE)),
+    "as_lin": (UNE, "200", seance("ouverte", [*NOTES, vote_note(TOITURE, VOTE_TOIT), NOMMER], **AVEC_LIN)),
+    "as_sans_omar": (UNE, "200", seance("ouverte", [*NOTES, vote_note(TOITURE, VOTE_TOIT), NOMMER], **SANS_OMAR)),
+    "as_tombee": (UNE, "200", seance("quorum_manque", POINTS, **TOMBEE)),
+    "as_manque": (UNE, "200", seance("quorum_manque", POINTS, convocation=AVEC_NOMS, quorum=MANQUE, presences=TROIS_LA)),
+    "as_seconde_prep": (UNE, "200", seance("en_preparation", POINTS, bout="10c", nature="seconde_seance", le="2027-03-30T19:00:00+02:00")),
+    "as_seconde": (UNE, "200", seance("convoquee", POINTS, bout="10c", nature="seconde_seance", le="2027-03-30T19:00:00+02:00", convocation=AVEC_NOMS)),
+    "as_seconde_ouverte": (UNE, "200", seance("ouverte", POINTS, bout="10c", nature="seconde_seance", le="2027-03-30T19:00:00+02:00", convocation=AVEC_NOMS, quorum=SECONDE, presences=TROIS_LA, **BUREAU)),
+    "as_quotites": (UNE, "200", seance("ouverte", [QUOTITES], **AVEC_LIN)),
+    "as_quotites_manquee": (UNE, "200", seance("ouverte", [vote_note(QUOTITES, MANQUEE)], **AVEC_LIN)),
+    "as_quotites_refusee": (UNE, "200", seance("ouverte", [vote_note(QUOTITES, REFUSEE)], **AVEC_LIN)),
+    "as_parc": (UNE, "200", seance("ouverte", [FACADE], bout="b30", **PARC_OUVERTE)),
+    "as_parc_vote": (UNE, "200", seance("ouverte", [vote_note(FACADE, V_PARC)], bout="b30", **PARC_OUVERTE)),
+    "as_ascenseur": (UNE, "200", seance("ouverte", [ASCENSEUR, MISSION], **EN_SEANCE)),
+    "as_ascenseur_vote": (UNE, "200", seance("ouverte", [vote_note(ASCENSEUR, V_ASCENSEUR), MISSION], **EN_SEANCE)),
+    "as_mission_votee": (UNE, "200", seance("ouverte", [vote_note(ASCENSEUR, V_ASCENSEUR), vote_note(MISSION, V_MISSION)], **EN_SEANCE)),
+    "as_votes_finis": (UNE, "200", seance("ouverte", VOTES_FINIS, **AVEC_LIN)),
+    "as_pv_brouillon": (UNE, "200", seance("close", VOTES_FINIS, **FINIE, proces_verbal=BROUILLON)),
+    "as_pv_brouillon_lu": (UNE, "200", seance("close", [avec(p, sans=("vote",)) for p in VOTES_FINIS], **SANS_NOMS(FINIE), proces_verbal=BROUILLON)),
+    "as_pv_transmis": (UNE, "200", avec(CLOSE, proces_verbal={**PV_VALIDE, "a_poster": [OMAR]})),
+    "as_nadia_vide": (UNE, "200", seance("en_preparation", [], **CHEZ_NADIA)),
+    "as_nadia_prep": (UNE, "200", seance("en_preparation", [REVOQUER], **CHEZ_NADIA)),
+    "as_nadia_convoquee": (UNE, "200", seance("convoquee", [REVOQUER], **{k: v for k, v in NADIA_SEANCE.items() if k not in ("quorum", "presences", "president", "secretaire")})),
+    "as_nadia_ouverte": (UNE, "200", seance("ouverte", [REVOQUER], **NADIA_SEANCE)),
+    "as_nadia_votee": (UNE, "200", seance("ouverte", [vote_note(REVOQUER, V_REVOQUE)], **NADIA_SEANCE)),
+    "as_nadia_pv": (UNE, "200", seance("close", [vote_note(REVOQUER, V_REVOQUE)], **NADIA_SEANCE, proces_verbal={**BROUILLON, "transmettre_avant_le": "2027-04-04"})),
+    "as_nadia_transmise": (UNE, "200", seance("close", [vote_note(REVOQUER, avec(V_REVOQUE, sans=("bulletins",), nommes=[{"personne": BRUNO, "nom": "Bruno Exemple", "choix": "contre"}], mon_vote="pour"))], **SANS_NOMS(NADIA_SEANCE),
+                                                proces_verbal={**PV_VALIDE, "transmettre_avant_le": "2027-04-04", "titres_a_confirmer": [], "a_poster": [OMAR]})),
+    "as_paul_vide": (UNE, "200", seance("en_preparation", [], **CHEZ_PAUL)),
+    "as_paul_prep": (UNE, "200", seance("en_preparation", [MANDAT_PAUL], **CHEZ_PAUL)),
+    "as_paul_convoquee": (UNE, "200", seance("convoquee", [MANDAT_PAUL], **{k: v for k, v in PAUL_SEANCE.items() if k not in ("quorum", "presences", "president", "secretaire")})),
+    "as_paul_ouverte": (UNE, "200", seance("ouverte", [MANDAT_PAUL], **PAUL_SEANCE)),
+    "as_paul_lin": (UNE, "200", seance("ouverte", [MANDAT_PAUL], **{**PAUL_SEANCE, "presences": [*PAUL_SEANCE["presences"], {**PRESENCES[4], "a": "2027-04-26T19:20:00+02:00"}]})),
+    "as_paul_votee": (UNE, "200", seance("ouverte", [vote_note(MANDAT_PAUL, V_LIN)], **{**PAUL_SEANCE, "presences": [*PAUL_SEANCE["presences"], {**PRESENCES[4], "a": "2027-04-26T19:20:00+02:00"}]})),
+    "as_paul_pv": (UNE, "200", seance("close", [vote_note(MANDAT_PAUL, V_LIN)], **PAUL_SEANCE, proces_verbal={**BROUILLON, "transmettre_avant_le": "2027-05-26"})),
+    "as_paul_transmise": (UNE, "200", seance("close", [vote_note(MANDAT_PAUL, avec(V_LIN, sans=("bulletins",), nommes=[]))], **SANS_NOMS(PAUL_SEANCE), proces_verbal={**PV_VALIDE, "transmettre_avant_le": "2027-05-26", "a_poster": [OMAR]})),
+
+    # Lot 3 : ce que répond une présence ou un vote, quand l'exemple du contrat dit autre chose
+    "ouverture_manquee": (SEANCE[3], "201", MANQUE),
+    "ouverture_seconde": (SEANCE[3], "201", SECONDE),
+    "presence_tombee": (SEANCE[4], "201", {"quorum": PERDU, "votes_annules": [p["identifiant"] for p in (COMPTES, ORDINAIRE, EXTRA, COMMISSAIRE, TOITURE)]}),
+    "vote_comptes": (SEANCE[5], "201", V_660),
+    "vote_manque": (SEANCE[5], "201", MANQUEE),
+    "vote_refuse": (SEANCE[5], "201", REFUSEE),
+    "vote_parc": (SEANCE[5], "201", V_PARC),
+    "vote_ascenseur": (SEANCE[5], "201", V_ASCENSEUR),
+    "vote_mission": (SEANCE[5], "201", V_MISSION),
+    "vote_nomination": (SEANCE[5], "201", V_LIN),
+    "vote_revocation": (SEANCE[5], "201", V_REVOQUE),
+    "point_nommer": (SEANCE[1], "201", MANDAT_PAUL),
+    "point_velos": (SEANCE[1], "201", VELOS),
+    "point_revoquer": (SEANCE[1], "201", REVOQUER),
+    "proposition_tardive": (PAR_ROUTE["POST /acps/{acp}/propositions"], "201", {**PROPOSITION, "recue_le": "2027-02-10T10:00:00+01:00", "inscrite_a": "assemblee_suivante"}),
+    "proposition_du_conseil": (PAR_ROUTE["POST /acps/{acp}/propositions"], "201", {**PROPOSITION, "au_nom_du_conseil": True}),
+    "accord_refuse": ("put_acps_acp_accord_courriel", "200", {**ex("put_acps_acp_accord_courriel"), "accepte": False}),
+
+    # Lot 3 : décisions, litiges, dépenses urgentes, annonces
+    "decisions_aucune": (DEC, "200", page()),
+    "decisions_annulee": (DEC, "200", page({**DECIDEE, "etat": "annulee"})),
+    "decisions_reformee": (DEC, "200", page({**DECIDEE, "etat": "reformee"})),
+    "litiges_aucun": (LIT, "200", page()),
+    "litiges_termine": (LIT, "200", page({**LITIGE, "issue": "partiellement_fondee", "dispenses_des_frais": [NADIA]})),
+    "litiges_sans_piece": (LIT, "200", page(avec(LITIGE, sans=("pieces",)))),
+    "charges_aucune": (CH, "200", page()),
+    "charges_urgente": (CH, "200", page(REPARATION)),
+    "charge_urgente": (PAR_ROUTE["POST /acps/{acp}/charges"], "201", {**REPARATION, "etat": "brouillon", "par_moi": True}),
+    "annonces_convocation": ("get_acps_acp_annonces", "200", page(annonce("convocation", "2027-02-20T09:00:00+01:00", "L'assemblée se tient le 12 mars 2027 à 19 h, salle communale."))),
+    "annonces_pv": ("get_acps_acp_annonces", "200", page(annonce("proces_verbal", "2027-03-15T10:00:00+01:00", "Le procès-verbal de l'assemblée du 12 mars 2027 est à lire."))),
+    "annonces_annulee": ("get_acps_acp_annonces", "200", page(annonce("decision_annulee", "2027-09-10T10:00:00+02:00", "Un jugement annule la décision « Refaire la toiture », prise le 12 mars 2027."))),
+    "annonces_litige": ("get_acps_acp_annonces", "200", page(annonce("litige", "2027-05-03T10:00:00+02:00", "L'ACP demande 15 000 € en justice, pour une malfaçon en toiture."))),
+    "annonces_conseil": ("get_acps_acp_annonces", "200", page(annonce("consultation_du_conseil", "2027-02-18T10:00:00+01:00", "Paul Exemple, du conseil, a lu les pièces de la reprise."))),
+    "titres_claire_mai": ("get_acps_acp_titres", "200", page(avec(T_CLAIRE_PREPARE, debut="2027-05-01", fin="2030-04-30", prepare_le="2027-04-27T10:00:00+02:00"), avec(T_BRUNO, etat="clos", fin="2027-03-31"), T_PAUL, T_LIN, T_KARIM)),
 }

@@ -28,6 +28,8 @@ def ecarts():
     if set(droits("copro")) != set(LUE["droits"]):
         yield f"droits de copropriétaire : matrice et contrat diffèrent, {sorted(set(droits('copro')) ^ set(LUE['droits']))}"
     texte = "\n".join(f.read_text(encoding="utf-8") for f in (ICI / "source").glob("scenes*.js"))
+    ids = re.findall(r'^\s*\{ id: "([^"]+)"', texte, re.M)
+    yield from (f"{n} : deux scènes portent ce nom" for n in sorted({x for x in ids if ids.count(x) > 1}))
     cites = set(re.findall(r'"@(\w+)"', texte))
     yield from (f"{n} : cité par une scène, absent" for n in sorted(cites - set(SITUATIONS)))
     yield from (f"{n} : jamais cité par une scène" for n in sorted(set(SITUATIONS) - cites))

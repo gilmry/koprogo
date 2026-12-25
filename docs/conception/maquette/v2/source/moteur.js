@@ -48,7 +48,7 @@ const adresse = (page = etat.page, vue = etat.vue) => `#/${etat.fil}/${etat.scen
 const lienVers = (page, vue = "") => adresse(page, vue);
 function entre(s) {
   Object.assign(etat, { scene: s, page: s.page, vue: s.vue ?? "", lectures: { ...s.lectures }, force: {}, repond: Object.fromEntries(Object.entries(s.repond ?? {}).map(([k, v]) => [k, [...v]])),
-    recu: {}, refus: null, fait: null, retour: null, panne: !!s.panne, titre: s.sous ?? null, avis: s.avis ?? null, envoi: null, saisie: {}, au: {}, avant: {}, nb: {} });
+    recu: {}, refus: null, fait: null, retour: null, panne: !!s.panne, coupee: !!s.coupee, reprise: false, titre: s.sous ?? null, avis: s.avis ?? null, envoi: null, saisie: {}, au: {}, avant: {}, nb: {} });
   if (s.session) etat.recu.post_session = reponseDe("post_session", s.session).corps;
 }
 async function lireAdresse() {
@@ -122,7 +122,7 @@ async function geste(cle, op, valeurs) {
   const dit = g.fait ?? commun.fait;
   let vers = g.vers ?? commun.vers;
   if (op === "post_session" && etat.retour) { vers = [etat.retour.page, etat.retour.vue]; etat.retour = null; etat.fait = { op, texte: "C'est bien vous. Votre saisie est gardée : recommencez." }; }
-  else etat.fait = { op, cle, texte: typeof dit === "function" ? dit(r.corps, valeurs) : dit };
+  else etat.fait = { op, cle, mauvais: !!commun.mauvais?.(r.corps), texte: typeof dit === "function" ? dit(r.corps, valeurs) : dit };
   etat.avis = null; LUS = new Set();
   if (vers) va(...vers);
   dessine(true, vers ? null : ".fait");

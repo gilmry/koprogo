@@ -45,6 +45,7 @@ function moi() {
       : admin ? h`<div class="vide" data-etat="aucun_titre"><b>Vous n'avez aucun titre.</b>Vous tenez le registre des titres, sans en détenir.</div><div class="boutons"><a class="bouton fort" href="${lienVers("administration")}">Ouvrir l'administration</a></div>`
         : vide("Vous n'avez aucun titre en cours.", "Vous ne voyez que vos propres données. Pour entrer dans une ACP, demandez à son syndic où en est votre titre.", "aucun_titre")}</section>
     ${(m.titres.length > 0) && h`<section><h2>Ce qui vous attend</h2>${echeances()}</section>`}
+    ${accordCourriel(m)}
     <section><h2>Second facteur</h2>${secondFacteur()}</section>
     <section><form data-cle="deconnecter" data-op="delete_session" class="boutons">${boiteRefus("deconnecter")}<button type="submit" class="bouton">Me déconnecter</button></form></section>`;
 }
@@ -80,7 +81,7 @@ function accueil() {
   const dep = peut("get_acps_acp_depannages") ? liste("get_acps_acp_depannages") : [];
   return h`<section><h1>Ce qui vous attend</h1>    ${(etat.scene.depannageOuvert ? dep.slice(0, 1) : []).map((d) => h`<div class="note" data-etat="depannage_ouvert"><b>Un dépannage est ouvert jusqu'à ${aHeure(d.fin)}.</b><p>${r === "depannage" ? "Vous lisez" : "L'administratrice lit"} cette ACP, sans pouvoir rien écrire. Motif : ${d.motif}</p></div>`)}
     ${echeances(a.identifiant)}</section>
-    <section><h2>Le syndic</h2>${mandat(a)}</section>
+    ${a.etat_mandat === "echu" && mandatEchu()}${assembleeEnBref(a)}<section><h2>Le syndic</h2>${mandat(a)}</section>
     ${peut("get_acps_acp_annonces") && h`<section><h2>Annonces</h2>${annonces()}</section>`}
     ${dep.length ? h`<section><h2>Dépannages</h2>${depannagesLus(dep)}</section>` : null}
     ${a.inscriptions_remplacees?.length && h`<section>${versions(a)}</section>`}
@@ -191,7 +192,7 @@ const ADMIN = {
     return h`<div class="montre" data-lit="get_acps_acp" style="display:grid;gap:6px"><h1>${a.nom_usuel}</h1><p>${a.nom_legal}</p></div>
       ${attend.length > 0 && h`<section data-lit="get_acps_acp_titres"><h2>À confirmer</h2>${attend.map(carteTitre)}</section>`}
       <section><h2>Titres</h2>${autres.length ? autres.map(carteTitre) : vide("Aucun titre inscrit.", "Inscrivez ceux que le dernier procès-verbal nomme.")}${ranger("inscrire_titre", "Inscrire un titre", formulaireTitre())}</section>
-      <section><h2>Acte de base, lots et ventes</h2><ul class="liste"><li><a href="${lienVers("administration", "ventes")}">Ventes et titulaires à confirmer</a></li><li><a href="${lienVers("administration", "acte")}">Acte de base à valider</a></li><li><a href="${lienVers("lots")}">Les lots</a></li></ul></section>
+      <section><h2>Acte de base, lots et ventes</h2><ul class="liste"><li><a href="${lienVers("administration", "ventes")}">Ventes et titulaires à confirmer</a></li><li><a href="${lienVers("administration", "acte")}">Acte de base à valider</a></li><li><a href="${lienVers("lots")}">Les lots</a></li><li><a href="${lienVers("administration", "jugement")}">Inscrire un jugement</a></li></ul></section>
       <section><h2>Dépanner</h2>${depannage(dep)}</section>
       <section><h2>Inscription</h2>${FAITS_ACP(a)}<div class="boutons"><a class="bouton" href="${lienVers("administration", "corriger")}">Corriger l'inscription</a></div>${a.inscriptions_remplacees?.length && versions(a)}</section>`;
   },
