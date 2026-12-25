@@ -150,3 +150,39 @@ Décidé **par délégation du PO**.
 2. **Les coordonnées d'un acquéreur suivent le constat qui les porte.** Un constat remplacé perd les siennes dans la
    transaction du remplacement. Les quatre-vingt-dix jours comptent depuis le constat qui les porte : un nouveau constat
    redonne les coordonnées, donc un nouveau délai.
+
+## Cinquième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il remplace le point 1 du troisième amendement et complète le point 4 du deuxième
+(FR-002, FR-050, règles A5, S4 et S5).
+
+### Le courriel saisi par l'administratrice
+
+1. **Il est « à confirmer » jusqu'à l'usage de son lien d'activation.** D'ici là, la fiche compte comme sans courriel. Seuls
+   le lien et son renvoi y partent.
+2. **Avant l'usage du lien**, l'administratrice l'ajoute, le remplace ou le retire, avec un motif et un code récent. Rien
+   d'autre ne change dans la fiche. L'ancien lien est annulé aussitôt. **Après**, la personne seule change son courriel.
+3. **Un courriel, une fiche**, confirmé ou non. La base le garantit sur une empreinte avec clé, puisque la fiche est chiffrée.
+   Seule l'administratrice apprend qu'un courriel est pris, et sa route vérifie le titre avant tout le reste.
+4. **Jamais confirmé, il s'efface quatre-vingt-dix jours après sa saisie.** Un renvoi du lien ne prolonge pas ce délai, un
+   remplacement le recommence.
+5. **Chaque geste a sa trace**, dans une table à part, en ajout seul, hors de toute ACP. L'exploitant seul la lit.
+
+| Comment refuser le second de deux gestes simultanés | Pour | Contre |
+|---|---|---|
+| Le dernier gagne | rien à envoyer de plus | deux liens partent, et personne ne sait lequel compte |
+| Une clé d'idempotence | protège aussi d'une réponse perdue | elle ne voit pas deux gestes différents |
+| **La version de la fiche (retenue)** | un seul passe, l'autre relit | une réponse perdue se refait à la main |
+
+### La commande du serveur
+
+6. **Trois gestes** : créer la première administratrice, retirer un second facteur perdu, fermer un accès.
+7. **La création se relance** avec un autre courriel et un motif, tant qu'aucun compte d'administratrice n'est ouvert. Elle
+   garde la même fiche. S'il y a plusieurs administratrices, toutes sans compte ouvert, la commande demande l'identifiant.
+8. **Fermer un accès** retire sessions, liens, mot de passe, second facteur, codes de secours, courriel, et l'accord à être
+   convoqué par courriel. C'est refusé si le compte n'est pas ouvert. L'identité est vérifiée d'abord, comme pour un second
+   facteur. Les titres et les actes validés restent.
+9. **Qui est prévenu** : ses ACP comme pour un second facteur retiré, et la personne sur papier. L'annonce ne dit pas le motif.
+
+**Limites** : l'annonce rendue à l'administratrice ne l'est qu'une fois. L'avis d'une fermeture peut n'être montré à personne
+dans le produit : l'exploitant prévient alors la personne lui-même.

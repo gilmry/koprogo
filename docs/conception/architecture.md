@@ -139,7 +139,7 @@ d'API par point d'API.
 
 Le PO a décidé ce que lit un comptable externe (T9), qui signe une requête (G23), qui dépose un rapport de
 contrôle (M22). Est décidé **par délégation du PO** : que le conseil propose un point en son nom (G23), que chacun
-annule son propre brouillon (A2), et neuf lectures que le PO doit
+annule son propre brouillon (A2), et onze lectures que le PO doit
 [relire](matrice-des-roles.md#lectures-à-relire-par-le-po). La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
 l'origine de chaque changement.
 
@@ -164,11 +164,14 @@ Une version d'essai est refusée hors développement : le serveur ne démarre pa
 
 **Travail de fond** : une boucle dans le serveur envoie les courriels en file et prévient d'un
 mandat échu ou d'un titre qui attend sa confirmation depuis deux jours. Elle ne décide rien : l'état d'un
-titre se calcule à chaque lecture. Deux serveurs peuvent tourner sans envoyer deux fois.
+titre se calcule à chaque lecture. Elle efface aussi un courriel jamais confirmé, quatre-vingt-dix jours après sa
+saisie. Passé ce délai, il ne compte plus, même si la boucle n'est pas encore passée.
+Deux serveurs peuvent tourner sans envoyer deux fois.
 
 **Annonce** : l'acte, sa preuve et son annonce sont dans la même transaction. Le courriel part après. Un
 courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans KoproGo, et la liste des personnes
-à prévenir sur papier est donnée au syndic et au conseil, sans adresse (S4).
+à prévenir sur papier est donnée au syndic et au conseil, sans adresse (S4) : courriel absent,
+ou encore à confirmer.
 
 ## 4. Infrastructure du serveur
 
@@ -198,6 +201,17 @@ courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans Ko
   rester sous le quota. La base tranche entre deux dépôts simultanés, pas une lecture faite avant d'écrire. Refusé, le
   fichier déjà envoyé au stockage est effacé (SEC-017).
 - **`gestes_du_serveur`** : le compte de l'application peut ajouter une ligne, jamais la modifier ni la supprimer.
+- **Courriel « à confirmer »** : la fiche garde son état et le moment de sa saisie. Il devient confirmé à l'usage du
+  lien d'activation, dans la même transaction. Un renvoi du lien ne touche pas au moment de la saisie, un remplacement le
+  recommence. Tant qu'il est à confirmer, le reste du produit reçoit « sans courriel » : une seule fonction le dit, et
+  l'annonce, la convocation et l'appel l'appellent (A5).
+- **Un courriel, une fiche** : la base l'exige sur l'empreinte du courriel, confirmé ou non. L'empreinte est calculée avec
+  une clé du coffre, sur le courriel sans espace et en minuscules : la fiche, elle, reste chiffrée. Le nouveau courriel
+  qu'une personne se choisit n'y entre qu'une fois confirmé. S'il est pris d'ici là, son lien est refusé comme un lien
+  expiré.
+- **`gestes_sur_les_fiches`** : la trace d'un courriel ajouté, remplacé ou retiré. Hors de toute ACP, en ajout seul comme
+  `gestes_du_serveur`. Le geste, l'identifiant de la fiche, celui de l'administratrice, le moment, le motif. Ni nom, ni
+  courriel. Aucune route ne la rend : l'exploitant seul la lit.
 - **Une ligne par dette de reprise**, avec son créancier, sa pièce et son identifiant. La payer l'éteint, sans créer
   de charge.
 - **Renvoyer un appel** : l'ancien passe à « renvoyé », le nouveau naît et l'annonce part, en une transaction. Le
@@ -217,7 +231,7 @@ courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans Ko
   téléchargement et jamais affichés par le serveur. **Une clé par pièce**, enveloppée par la clé de l'ACP
   ([ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#second-amendement-du-2026-12-24)).
 
-### Quatre chemins particuliers
+### Cinq chemins particuliers
 
 **Un geste sensible** (la liste est dans [sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir)) :
 
@@ -235,15 +249,36 @@ adresse reste en service et reçoit un avertissement. `POST /activation`, avec l
 changement. Aucun mot de passe n'est demandé, aucune session n'est ouverte. Un jeton ne sert qu'à son usage. Sans
 confirmation, rien ne change. La réponse ne dit jamais que l'adresse est déjà celle d'une autre personne.
 
+**Saisir le courriel d'une fiche** : `POST /personnes`, à l'administratrice. Sans fiche visée, il inscrit. Avec une fiche
+visée, il ajoute, remplace ou retire le courriel, et rien d'autre.
+
+```
+ titre ──► code récent ──► forme et motif ──► verrou sur la fiche ──► règles ──► écriture
+ 403        403             422                                       409, 422
+```
+
+- **L'ordre compte.** Le titre passe avant tout : une autre personne reçoit le même refus, que le courriel soit connu ou
+  non. Dire qu'une fiche le porte déjà n'est permis qu'à l'administratrice, et seulement ici.
+- **Règles relues sous le verrou** : la version lue est-elle la bonne ? sinon `etat_change`. Le compte est-il encore
+  fermé ? Le courriel est-il libre ? C'est la contrainte de la base qui tranche, pas une lecture faite avant.
+- **Écriture** : courriel, ancien lien annulé, nouveau lien, trace, annonces et courriel en file, en une transaction.
+  Refusé, rien n'a changé : ni la fiche, ni l'ancien lien, ni la trace.
+- **L'usage du lien prend le même verrou.** Le lien d'abord, le compte est ouvert et le geste est refusé. Le geste d'abord,
+  l'ancien lien est refusé.
+- **Annonces** : une par ACP où la personne a un titre, à elle seule. Le syndic et le conseil voient qu'il faut la poster.
+  Si la personne n'a aucun titre, ou si dans une de ses ACP nul autre au syndic ou au conseil n'a de compte ouvert, la
+  réponse la rend à l'administratrice (`annonce_a_poster`). Le serveur ne lit dans l'ACP que ce oui ou non.
+- **Limite** : cette annonce n'est rendue qu'une fois. Si la réponse se perd, l'administratrice refait le geste.
+
 **Confirmer le nouveau titulaire** : un seul geste, une seule transaction. Tout passe, ou rien.
 
 ```
  verrou sur la vente
-   0. le constat envoyé est-il le dernier ? sinon 409 constat_remplace, et rien ne change
+   0. le constat envoyé est-il le dernier ? sinon 409 etat_change, et rien ne change
    1. nouvelle détention, fin de l'ancienne au jour de l'acte
    2. roulement permanent : part rendue au vendeur, appelée à l'acheteur
    3. appels qui changent de mains : « passé » chez le vendeur, neuf chez l'acheteur, même montant
-   4. coordonnées en attente effacées, fiche créée
+   4. coordonnées en attente effacées
    5. preuve, puis annonce
 ```
 
@@ -253,10 +288,14 @@ confirmation, rien ne change. La réponse ne dit jamais que l'adresse est déjà
   l'autre.
 - **Confirmer deux fois** : la seconde demande reçoit un 409. Aucun appel ne passe deux fois.
 - **Remplacer un constat** prend le même verrou : les deux gestes passent l'un après l'autre. Le remplacement d'abord, la
-  confirmation de l'ancien est refusée (`constat_remplace`). La confirmation d'abord, le nouveau constat est refusé
-  (`deja_confirmee`). L'état se relit une fois le verrou obtenu, jamais avant.
+  confirmation de l'ancien est refusée. La confirmation d'abord, le nouveau constat est refusé. Le code est le même,
+  `etat_change`. L'état se relit une fois le verrou obtenu, jamais avant.
 - **La pièce d'un constat remplacé** se ferme aussitôt à l'administratrice, sauf si le nouveau constat cite la même.
-- **Après la confirmation**, plus aucun constat sur cette vente. Un mauvais acheteur se corrige par un nouveau transfert.
+- **L'acheteur a sa fiche avant la confirmation**, par `POST /personnes`. Si son courriel est déjà sur la fiche d'une autre
+  personne, il est inscrit sans courriel. S'il a déjà une fiche, on la cite. La vente se confirme dans les deux cas (A5).
+- **Après la confirmation**, plus aucun constat sur cette vente. Un mauvais acheteur ou de mauvais droits se corrigent par
+  un nouveau transfert. Il part des titulaires inscrits et prend effet au jour de l'acte rectificatif : ce qui a été voté ou
+  appelé avant ne se refait pas (FR-043, C8).
 
 **Limiter les demandes** (SEC-017) : l'ordre compte.
 
@@ -304,7 +343,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | Gate | Prouve | Quand |
 |---|---|---|
 | `secrets` | aucun secret dans le dépôt | déjà |
-| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; douze parcours joués sur le contrat et la matrice ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
+| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; codes de refus cités par les documents ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; douze parcours joués sur le contrat et la matrice ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
 | `contrat`, `conformite` | code, écran et serveur suivent le contrat | squelette |
@@ -332,7 +371,9 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Donnée | Niveau | Personnelle | Où | Chiffrée par l'application |
 |---|---|---|---|---|
 | Fiche : nom, adresse, courriel, téléphone | confidentiel | oui | base | oui, clé de la personne |
-| Nouveau courriel à confirmer | confidentiel | oui | base | oui, clé de la personne ; effacé à la fin du lien |
+| Nouveau courriel qu'une personne se choisit | confidentiel | oui | base | oui, clé de la personne ; effacé à la fin du lien |
+| Courriel saisi par l'administratrice, à confirmer | confidentiel | oui | base | oui, clé de la personne ; effacé au remplacement, au retrait, ou quatre-vingt-dix jours après sa saisie |
+| Empreinte d'un courriel | confidentiel | oui | base | empreinte avec une clé du coffre ; effacée avec le courriel |
 | IBAN d'une personne remboursée d'un avoir | confidentiel, jamais rendu | oui | base | oui, clé de la personne |
 | Mot de passe, session, codes de secours | confidentiel | oui | base | empreintes seulement |
 | Secret du second facteur | confidentiel | oui | base | oui, clé de la personne |
@@ -347,6 +388,7 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Bulletins notés en séance | confidentiel | oui, par identifiant | base | non ; montrés à qui tient la séance jusqu'au PV transmis, puis à chacun le sien |
 | Annonces | interne à l'ACP | identifiants | base | non |
 | Trace de la commande du serveur (`gestes_du_serveur`) | interne à l'exploitation | un identifiant ; motif libre | base | non ; lue par l'exploitant seul |
+| Trace des gestes sur un courriel (`gestes_sur_les_fiches`) | interne à l'exploitation | deux identifiants ; motif libre | base | non ; lue par l'exploitant seul |
 | Pièces | confidentiel | oui | stockage | oui, une clé par pièce, enveloppée par celle de l'ACP |
 | Preuve | interne à l'ACP | identifiants | base | non, signée |
 | Clés enveloppées | secret | non | base de clés | oui : clé maîtresse, ou clé de l'ACP pour une pièce |
@@ -421,19 +463,38 @@ la dette de reprise, est refusé.
 
 ## 9 bis. La commande du serveur
 
-Deux gestes n'ont pas de route : créer la première administratrice, et retirer un second facteur perdu (FR-050,
-[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#troisième-amendement-du-2026-12-24)).
+Trois gestes n'ont pas de route (FR-050,
+[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#cinquième-amendement-du-2026-12-25)) :
+
+| Geste | Motif | Refusé si |
+|---|---|---|
+| Créer la première administratrice | non | il en existe une |
+| Relancer cette création, avec un autre courriel | oui | un compte d'administratrice est ouvert |
+| Retirer un second facteur perdu | oui | la personne n'en a pas |
+| Fermer un accès | oui | le compte de la personne n'est pas ouvert |
+
+- **Relancer** : la même fiche, jamais une seconde. L'ancien lien est annulé, un nouveau part. Cela vaut aussi quand le
+  courriel a été effacé après quatre-vingt-dix jours, et pour l'unique administratrice dont l'accès a été fermé.
+- **Fermer un accès** retire tout ce qui en dépend : sessions, liens, mot de passe, second facteur, codes de secours,
+  courriel, nouveau courriel en attente, et l'accord de convocation dans chaque ACP. La fiche reste, sans courriel. Les titres
+  et les actes validés ne bougent pas. L'administratrice peut ensuite saisir un courriel, comme au § 4.
 
 - **Où** : dans l'image du produit, à côté de `migrate`. Elle utilise les mêmes cas d'usage, le même domaine et le même
   compte de base que le serveur, sans privilège de plus.
 - **Qui** : la personne qui exploite le serveur, et elle seule. KoproGo ne peut pas vérifier qui elle est : c'est l'accès
   à la machine qui le dit (S5).
-- **Une transaction par geste** : fiche ou retrait, sessions fermées, codes de secours annulés, trace, annonces et
+- **Une transaction par geste** : la fiche, tout ce qui est retiré, la fin des accords, la trace, les annonces et les
   courriels en file. Si une étape échoue, rien n'a changé.
 - **Deux lancements en même temps** : la base n'accepte qu'une seule « première administratrice ». Le second est refusé et
-  ne laisse aucune fiche. Pour un retrait, le second trouve un second facteur déjà retiré : refusé, rien n'est annoncé.
-- **Annonces dans plusieurs ACP** : la transaction ouvre l'accès à une ACP, écrit son annonce, puis passe à la suivante.
-  C'est le seul cas d'usage qui écrit dans plusieurs ACP. Il n'y lit rien et n'y écrit rien d'autre.
+  ne laisse aucune fiche. Pour un retrait, le second trouve un second facteur déjà retiré : refusé, rien n'est annoncé. Pour
+  une fermeture, il trouve un compte qui n'est plus ouvert : de même.
+- **Dans plusieurs ACP** : la transaction ouvre l'accès à une ACP, y écrit, puis passe à la suivante. Elle n'y lit rien.
+  Une fermeture y écrit deux choses, et rien d'autre : l'annonce et la fin de l'accord de convocation. Les autres gestes
+  n'y écrivent que l'annonce.
+- **Qui est prévenu d'une fermeture** : la personne, sur papier, et ses ACP dans les mêmes cas que pour un second facteur
+  retiré. Dans chaque ACP où elle a un titre, le syndic et le conseil voient qu'il faut lui poster l'annonce. Limite de la
+  0.1.0 : si nul autre n'y a de compte ouvert, ou si elle n'a aucun titre, le produit ne montre cette annonce à personne.
+  La commande le dit, et l'exploitant prévient la personne hors du produit.
 - **Trace** : une ligne dans `gestes_du_serveur`, en ajout seul, que la base refuse de modifier ou de supprimer au compte
   de l'application. Le geste, l'identifiant de la personne, le moment, le
   motif. Ni nom, ni courriel, ni secret, ni lien. La commande demande de ne nommer personne dans le motif.
@@ -521,6 +582,7 @@ Le code parle la langue du [modèle](../domaine/modele-de-domaine.md), en franç
 | Coordonnées en attente | `CoordonneesEnAttente` | `coordonnees_en_attente` |
 | Charge, part | `Charge`, `Part` | `charges`, `parts` |
 | Pièce | `Piece` | `pieces` |
+| Courriel à confirmer | `CourrielAConfirmer` | `fiches` |
 | Preuve | `Preuve` | `audit_entrees`, nom donné par Kongruenz |
 
 Un gate refuse les mots écartés par le modèle : organisation, client, unité, superadmin.
@@ -565,7 +627,7 @@ module, ni table, ni champ. Deux manques à traiter avec la première brique, pa
 | TVA comprise dans la charge | un comptable | l'incrément 3 |
 | Ordre des dettes éteintes, avoir, dette de reprise, vendeur après l'acte, appel renvoyé, dette née à la validation, roulement permanent, écart des frais extraordinaires | un comptable | l'incrément 3 |
 | Qui porte des frais extraordinaires après une vente ; correction par un nouveau transfert ; à qui s'adresse l'appel d'un lot à plusieurs titulaires | un juriste | l'incrément 3 |
-| Neuf lectures décidées par délégation | PO | la validation des stories |
+| Onze lectures décidées par délégation | PO | la validation des stories |
 | Effacer une seule pièce : qui, quand, à quelle demande | juriste, puis PO | la première donnée réelle |
 | Questions de droit du modèle, § 13 | un juriste | la fin de l'incrément 2 |
 | Mémoire, latence, trente ACP pour un syndic | mesure | la fin de l'incrément 1 |

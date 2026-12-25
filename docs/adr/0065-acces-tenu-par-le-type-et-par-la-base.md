@@ -162,3 +162,18 @@ Décidé **par délégation du PO**. Les points 1 et 2 ouvrent chacun une lectur
 3. **La pièce qu'une administratrice peut lire est celle du dernier constat** non confirmé. Un remplacement la ferme.
 4. **La limite de demandes de la personne passe avant l'accès, celle de l'ACP après.** Sans accès, la réponse reste 404 et
    la limite de l'ACP n'est pas entamée. L'inverse laisserait une personne étrangère à l'ACP la rendre muette.
+
+## Cinquième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il remplace le point 3 du troisième amendement.
+
+1. **Deux cas d'usage écrivent dans plusieurs ACP**, et leur liste est fermée. Ils ouvrent les ACP une à une, dans une seule
+   transaction.
+
+| Cas d'usage | Écrit dans chaque ACP | Y lit |
+|---|---|---|
+| La commande du serveur | l'annonce ; pour une fermeture, aussi la fin de l'accord de convocation | rien |
+| Le geste de l'administratrice sur le courriel d'une fiche | l'annonce | par oui ou non : une autre personne, au syndic ou au conseil, a-t-elle un compte ouvert ? |
+
+2. **`AccesRegistre` n'ouvre pas les annonces d'une ACP.** La réponse au geste rend celle qui en naît, et aucune autre. Cette
+   lecture est à [relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).

@@ -137,3 +137,19 @@ la phrase disparaît du contrat.
 **Limites** : ce contrôle ne porte que sur les identifiants, seuls champs que les parcours suivent. Les exemples d'une vente
 se comparent par leur nom, `vendeur_x` et `acheteur_x`. Le gate ne voit pas si le serveur applique la limite : c'est la
 story 1.8.
+
+## Cinquième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API : `POST /personnes` porte aussi le courriel d'une fiche. FR-050 reste
+la seule exigence sans route. Cinq contrôles de plus dans le gate `conception` :
+
+| Contrôle | Ce qu'il voit |
+|---|---|
+| exemples exigés | un refus ou un envoi attendu sans exemple nommé, ou avec un autre code |
+| code cité | un document qui cite un code absent du contrat, sous un autre statut, ou un nom d'exemple pris pour un code |
+| courriel connu | un refus qui dit qu'un courriel est déjà pris, ailleurs qu'à l'administratrice ; un refus ou une annonce qui en montre un |
+| geste sur une fiche | un champ de plus que le courriel, ou un motif facultatif |
+| annonce à poster | l'annonce rendue par une autre route que celle du geste |
+
+**Limites** : le gate lit des textes d'exemple. Il ne voit ni l'ordre des vérifications dans le serveur, ni la durée d'une
+réponse. Il ne vérifie pas que le PRD et le contrat disent la même règle : cela se relit.
