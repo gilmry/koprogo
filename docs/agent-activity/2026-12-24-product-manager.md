@@ -305,3 +305,27 @@
 - **Précisé par le PM, à relire** : une part montre aussi la période de la charge, quand elle en a une.
 - **Contrôles** : `bash harness/ci.sh` avant les commits. 191 égalités du contrat recalculées à part.
 - **Pas fait** : les stories, la matrice et la sécurité suivent.
+
+## Passe 17 : corriger une saisie ratée du démarrage
+
+- **Autorisé par** : la mission du coordinateur, qui ouvre par exception des points du modèle : les « Proposé »
+  de l'Analyste, et deux règles neuves en A1, A5 et S5. Décidé par délégation du PO.
+- **Fait** :
+  - Modèle : les « Proposé, pas encore accepté » deviennent « Décidé par délégation du PO ». Une pièce déposée
+    à tort perd son contenu, et un nom mal écrit se corrige, par la commande du serveur.
+  - PRD : premiers titulaires corrigés par un constat (FR-043), reprise exigée avant un transfert et avant une
+    clôture (FR-016, FR-035), ordre des actes, notes de crédit (FR-031, FR-032), lots divisés et erreur de
+    recopie (FR-012), inscriptions qui remplacent (FR-001, FR-030, FR-036), titre clos pour erreur (FR-004),
+    gestes du serveur (FR-050), restauration (FR-045), annonces (FR-046). Limites en section 3.
+  - Retiré : « sans reprise, l'ACP part de zéro », et le refus d'une première reprise.
+  - Contrat : 80 routes, aucune neuve. Constat de correction, `corrige`, `remplace`, `erreur_de_saisie`,
+    remboursement d'une personne remplacée, refus neufs avec leur exemple.
+- **Précisé par le PM, à relire** :
+  - une correction se fait dans son propre dossier, et son motif n'est lu que par le syndic ;
+  - l'ACP garde son identifiant quand son inscription est corrigée ;
+  - une pièce retirée reste dans la liste, sous le nom « pièce retirée », et l'ouvrir répond 404 ;
+  - seules les deux personnes concernées sont prévenues d'une correction de titulaires.
+- **Relu** : FR-008 à FR-016 et FR-031 à FR-046.
+- **Contrôles** : les cas chiffrés et l'égalité C19 refaits à part, sans écart. 191 égalités du contrat aussi.
+  Le gate `conception` est rouge : il exige encore deux exemples de la règle retirée. L'Architecte les enlève.
+- **Pas fait** : l'architecture, les ADR, la sécurité, la matrice, les stories et le gate suivent.
