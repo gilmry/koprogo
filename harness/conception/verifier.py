@@ -46,6 +46,35 @@ OBLIGATOIRES = {
     "Sortie": {"le", "jouissance_le"},
     "Appel": {"nature"},
 }
+# Ce que le contrat doit montrer par un exemple nommé, et le code du refus.
+EXEMPLES_EXIGES = {
+    "POST /personnes": {
+        "demande inscrire": None,
+        "demande ajouter": None,
+        "demande remplacer": None,
+        "demande retirer": None,
+        "demande acheteur_sans_courriel": None,
+        "403 titre_insuffisant": "titre_insuffisant",
+        "403 code_recent": "code_recent_requis",
+        "409 etat_change": "etat_change",
+        "422 motif_absent": "champ_invalide",
+        "422 autre_champ": "champ_invalide",
+        "422 compte_ouvert": "regle_non_respectee",
+        "422 courriel_deja_pris": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/lots/{lot}/detentions": {"409 constat_remplace": "etat_change"},
+    "POST /acps/{acp}/ventes/{vente}/transfert": {"409 deja_confirmee": "etat_change"},
+}
+# Un geste sur le courriel d'une fiche ne change rien d'autre (A5).
+GESTE_SUR_FICHE = {"personne", "version", "motif"}
+SEULS_CHAMPS = {
+    "CourrielDeFiche": GESTE_SUR_FICHE | {"courriel"},
+    "RetraitDeCourriel": GESTE_SUR_FICHE | {"retirer_courriel"},
+}
+# Le seul endroit où l'administratrice lit une annonce, née de son geste (S4).
+A_POSTER = ("POST /personnes", "200")
+# Le seul refus qui dit qu'un courriel est connu : à l'administratrice (SEC-006).
+COURRIEL_CONNU = ("POST /personnes", "422")
 INCREMENT = {"0": 0, "1": 1, "2": 1, "3": 1, "4": 2, "5": 3, "6": 4}  # par epic
 
 
@@ -183,6 +212,56 @@ def limites_de_demandes(api):
             yield f"{ou} : 429 sans « Retry-After »"
 
 
+def exemples_exiges(api):
+    ops = {court(ou): op for ou, op in operations(api)}
+    for route, attendus in EXEMPLES_EXIGES.items():
+        for ou, code in attendus.items():
+            statut, nom = ou.split()
+            op = ops.get(route, {})
+            noeud = op.get("requestBody") if statut == "demande" else op.get("responses", {}).get(statut)
+            contenu = (noeud or {}).get("content", {}).get("application/json", {})
+            exemple = contenu.get("examples", {}).get(nom)
+            if exemple is None:
+                yield f"{route} : exemple « {nom} » attendu ({statut})"
+            elif code and exemple["value"].get("code") != code:
+                yield f"{route} : exemple « {nom} » : code {code} attendu"
+
+
+def courriels_reveles(api):
+    """Un refus ne recopie aucun courriel, et un seul dit qu'une fiche le porte déjà (SEC-006)."""
+    for ou, op in operations(api):
+        for statut, reponse in op["responses"].items():
+            for contenu in reponse.get("content", {}).values() if statut[0] == "4" else ():
+                for x in valeurs(contenu):
+                    dit = f"{x.get('message', '')} {x.get('action', '')}"
+                    if "@" in dit:
+                        yield f"{court(ou)} [{statut}] : montre un courriel"
+                    connu = re.search(r"\bcourriel\b", dit) and re.search(
+                        r"\bdéjà\b|\bautre (?:fiche|personne)|\bconnu", dit
+                    )
+                    if connu and (court(ou), statut) != COURRIEL_CONNU:
+                        yield f"{court(ou)} [{statut}] : dit qu'un courriel est connu"
+
+
+def annonces_a_poster(api):
+    """L'administratrice ne lit que l'annonce née de son geste, dans la réponse à ce geste."""
+
+    def montre(noeud, vus=frozenset()):
+        for ref in set(references(noeud)) - vus:
+            nom = ref.split("/")[-1]
+            suite = api["components"]["schemas"].get(nom, {})
+            if nom == "AnnonceAPoster" or montre(suite, vus | {ref}):
+                return True
+        return False
+
+    for ou, op in operations(api):
+        for statut, reponse in op["responses"].items():
+            if montre(reponse) and (court(ou), statut) != A_POSTER:
+                yield f"{court(ou)} [{statut}] : montre l'annonce à poster"
+            if (court(ou), statut) == A_POSTER and not montre(reponse):
+                yield f"{court(ou)} [{statut}] : ne rend pas l'annonce à poster"
+
+
 def verifier_contrat(api):
     """Ce que KoproGo exige en plus d'un document OpenAPI valide."""
     ecarts = []
@@ -202,6 +281,15 @@ def verifier_contrat(api):
         ecarts += [f"schéma {nom} : {c} doit être obligatoire" for c in sorted(champs - requis)]
 
     ecarts += list(limites_de_demandes(api))
+    ecarts += [*exemples_exiges(api), *courriels_reveles(api), *annonces_a_poster(api)]
+    if not any(court(ou) == A_POSTER[0] and A_POSTER[1] in op["responses"] for ou, op in ops):
+        ecarts.append(f"{A_POSTER[0]} [{A_POSTER[1]}] : ne rend pas l'annonce à poster")
+    for nom, champs in SEULS_CHAMPS.items():
+        schema = api["components"]["schemas"].get(nom, {})
+        en_trop = set(schema.get("properties", {})) - champs
+        ecarts += [f"schéma {nom} : {c} en trop, la fiche changerait" for c in sorted(en_trop)]
+        manquants = champs - set(schema.get("required", []))
+        ecarts += [f"schéma {nom} : {c} doit être obligatoire" for c in sorted(manquants)]
 
     contenus = [
         (f"réponse {nom}", r.get("content", {}))
@@ -226,6 +314,27 @@ def verifier_contrat(api):
 
     if re.search(r"organi[sz]ation", json.dumps(api, ensure_ascii=False), re.I):
         ecarts.append("le mot « organisation » est banni du contrat (ADR 0062)")
+    return ecarts
+
+
+def verifier_codes(api, textes):
+    """Un code de refus cité par un document existe au contrat, avec ce statut (`409 etat_change`)."""
+    codes, noms = {}, set()
+    for _, op in operations(api):
+        for statut, reponse in op["responses"].items():
+            if "$ref" in reponse:
+                reponse = api["components"]["responses"][reponse["$ref"].split("/")[-1]]
+            for contenu in reponse.get("content", {}).values() if statut[0] == "4" else ():
+                noms |= set(contenu.get("examples", {}))
+                for x in valeurs(contenu):
+                    codes.setdefault(x.get("code"), set()).add(statut)
+    ecarts = []
+    for ou, texte in textes.items():
+        for statut, code in re.findall(r"\b(4\d\d)\s+`?([a-z]+(?:_[a-z]+)+)", texte):
+            if statut not in codes.get(code, ()):
+                ecarts.append(f"{ou} : {statut} {code} absent du contrat")
+        for nom in sorted(set(re.findall(r"`([a-z]+(?:_[a-z]+)+)`", texte)) & noms - set(codes)):
+            ecarts.append(f"{ou} : « {nom} » est un nom d'exemple, pas un code")
     return ecarts
 
 
@@ -1155,6 +1264,19 @@ def verifier_exemples(api, modele):
             calcul()
         except (KeyError, IndexError, TypeError, ValueError, StopIteration) as e:
             ecarts.append(f"{nom} : illisible, {type(e).__name__} {e}")
+    # S4, S5 : ce que la commande du serveur ou un geste sur un courriel annonce.
+    natures = api["components"]["schemas"]["Annonce"]["properties"]["nature"]["enum"]
+    for nature in ("courriel_modifie", "acces_ferme", "second_facteur_retire"):
+        if nature not in natures:
+            ecarts.append(f"annonce {nature} : absente du contrat")
+    for ou, x in objets_des_exemples(api):
+        if x.get("nature") in natures and "@" in x.get("texte", ""):
+            ecarts.append(f"{ou} : annonce {x['nature']} : montre un courriel")
+        if x.get("nature") == "courriel_modifie" and "a_poster" in x:
+            if x["courriel"] != "papier":
+                ecarts.append(f"{ou} : annonce courriel_modifie : se poste")
+            if len(x["a_poster"]) != 1:
+                ecarts.append(f"{ou} : annonce courriel_modifie : une seule personne")
     return ecarts
 
 
@@ -1403,6 +1525,14 @@ def lire_stories(racine):
     return archi, readme, "\n".join(f.read_text(encoding="utf-8") for f in epics)
 
 
+def lire_textes(racine):
+    """Les documents qui citent un code de refus. Les journaux racontent le passé : ils n'y sont pas."""
+    docs = racine / "docs"
+    fichiers = [*(docs / "conception").glob("*.md"), *(docs / "adr").glob("*.md")]
+    fichiers += (docs / "conception/stories").glob("*.md")
+    return {str(f.relative_to(racine)): f.read_text(encoding="utf-8") for f in sorted(fichiers)}
+
+
 def lire_parcours(racine):
     dossier = racine / "docs/conception"
     parcours = json.loads((dossier / "parcours.json").read_text(encoding="utf-8"))
@@ -1420,6 +1550,7 @@ def main(racine):
         # Un document invalide ne se lit pas plus loin.
         ("contrat", [] if openapi else verifier_contrat(api)),
         ("tracabilite", [] if openapi else verifier_tracabilite(modele, prd, api)),
+        ("codes", [] if openapi else verifier_codes(api, lire_textes(racine))),
         ("stories", [] if openapi else verifier_stories(stories, readme, prd, archi, api)),
         ("matrice", [] if openapi else verifier_matrice(matrice, api)),
         ("parcours", [] if openapi else verifier_parcours(parcours, api, matrice, modele, prd)),

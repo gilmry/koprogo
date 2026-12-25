@@ -1163,6 +1163,105 @@ class Conception(unittest.TestCase):
         x.pop("lignes")
         self.vu(self.exemples(), "budget : illisible")
 
+    # Courriel saisi par l'administratrice (A5, S4, S5)
+
+    def inscrire(self):
+        return self.api["paths"]["/api/v1/personnes"]["post"]
+
+    def refus(self, statut):
+        return self.inscrire()["responses"][statut]["content"]["application/json"]["examples"]
+
+    def test_exemples_exiges(self):
+        for route, attendus in v.EXEMPLES_EXIGES.items():
+            for ou in attendus:
+                with self.subTest(route=route, ou=ou):
+                    self.setUp()
+                    ops = {v.court(r): op for r, op in v.operations(self.api)}
+                    statut, nom = ou.split()
+                    noeud = ops[route]["requestBody"]
+                    if statut != "demande":
+                        noeud = ops[route]["responses"][statut]
+                    del noeud["content"]["application/json"]["examples"][nom]
+                    self.vu(v.verifier_contrat(self.api), f"{route} : exemple « {nom} » attendu")
+
+    def test_exemple_exige_avec_un_autre_code(self):
+        self.refus("422")["compte_ouvert"]["value"]["code"] = "champ_invalide"
+        self.vu(v.verifier_contrat(self.api), "« compte_ouvert » : code regle_non_respectee attendu")
+
+    def test_courriel_connu_dit_a_un_autre(self):
+        # Avant de savoir qui demande, puis sur une route d'une autre personne.
+        dit = "Une autre fiche porte déjà ce courriel."
+        self.refus("403")["titre_insuffisant"]["value"]["message"] = dit
+        self.vu(v.verifier_contrat(self.api), "POST /personnes [403] : dit qu'un courriel est connu")
+        self.setUp()
+        moi = self.api["paths"]["/api/v1/moi/coordonnees"]["put"]["responses"]["422"]
+        moi["content"]["application/json"]["example"]["message"] = "Ce courriel est déjà utilisé."
+        self.vu(v.verifier_contrat(self.api), "PUT /moi/coordonnees [422] : dit qu'un courriel")
+
+    def test_refus_qui_recopie_un_courriel(self):
+        self.refus("422")["courriel_deja_pris"]["value"]["message"] += " nadia@exemple.invalid"
+        self.vu(v.verifier_contrat(self.api), "POST /personnes [422] : montre un courriel")
+
+    def test_geste_sur_le_courriel_change_la_fiche(self):
+        for nom in ("CourrielDeFiche", "RetraitDeCourriel"):
+            self.setUp()
+            schema = self.api["components"]["schemas"][nom]
+            schema["properties"]["adresse"] = {"type": "string", "maxLength": 500}
+            self.vu(v.verifier_contrat(self.api), f"schéma {nom} : adresse en trop")
+
+    def test_geste_sur_le_courriel_sans_motif(self):
+        for nom in ("CourrielDeFiche", "RetraitDeCourriel"):
+            for champ in ("personne", "version", "motif"):
+                self.setUp()
+                self.api["components"]["schemas"][nom]["required"].remove(champ)
+                self.vu(v.verifier_contrat(self.api), f"schéma {nom} : {champ} doit être obligatoire")
+
+    def test_annonce_a_poster_ailleurs(self):
+        # La réponse du geste, et elle seule : ni la recherche, ni l'inscription.
+        fiche = self.api["components"]["schemas"]["Personne"]
+        fiche["properties"]["annonce_a_poster"] = {"$ref": "#/components/schemas/AnnonceAPoster"}
+        ecarts = v.verifier_contrat(self.api)
+        self.vu(ecarts, "GET /personnes [200] : montre l'annonce à poster")
+        self.vu(ecarts, "POST /personnes [201] : montre l'annonce à poster")
+
+    def test_annonce_a_poster_absente(self):
+        fiche = self.api["components"]["schemas"]["FicheModifiee"]
+        del fiche["properties"]["annonce_a_poster"]
+        self.vu(v.verifier_contrat(self.api), "POST /personnes [200] : ne rend pas l'annonce à poster")
+
+    def annonce(self, nature):
+        contenu = self.api["paths"]["/api/v1/acps/{acp}/annonces"]["get"]["responses"]["200"]
+        elements = contenu["content"]["application/json"]["example"]["elements"]
+        return next(x for x in elements if x["nature"] == nature)
+
+    def test_annonce_du_courriel(self):
+        for change, attendu in (
+            ({"courriel": "envoye"}, "se poste"),
+            ({"a_poster": []}, "une seule personne"),
+            ({"texte": "Courriel remplacé par omar@exemple.invalid."}, "montre un courriel"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                self.annonce("courriel_modifie").update(change)
+                self.vu(self.exemples(), f"annonce courriel_modifie : {attendu}")
+
+    def test_nature_d_annonce_retiree(self):
+        for nature in ("courriel_modifie", "acces_ferme", "second_facteur_retire"):
+            self.setUp()
+            natures = self.api["components"]["schemas"]["Annonce"]["properties"]["nature"]
+            natures["enum"].remove(nature)
+            self.vu(self.exemples(), f"annonce {nature} : absente du contrat")
+
+    def test_code_cite_absent_du_contrat(self):
+        def codes(texte):
+            return v.verifier_codes(self.api, {"architecture.md": texte})
+
+        self.vu(codes("sinon 409 constat_remplace, et rien ne change"), "409 constat_remplace")
+        self.vu(codes("refusé (`deja_confirmee`)"), "« deja_confirmee » est un nom d'exemple")
+        self.vu(codes("il reçoit 422 `inconnu_au_contrat`"), "422 inconnu_au_contrat")
+        self.vu(codes("il reçoit 404 `etat_change`"), "404 etat_change")
+        self.assertEqual(codes("409 `etat_change`, 422, avec l'article ; 403 code_recent_requis"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
