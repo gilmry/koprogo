@@ -90,8 +90,13 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
   - **Qui prépare ne confirme pas.** La personne qui a tenu la séance, déposé son PV ou la requête de
     convocation (G3), ou préparé la délégation, n'inscrit ni ne confirme le titre qui en naît. Un autre
     administrateur le fait ; au besoin, il est ajouté selon S5. (Décidé par délégation du PO)
-  - Déposer comme pièce un jugement, le ROI ou un PV d'avant l'inscription de l'ACP n'est pas préparer un
-    titre : un administrateur seul peut l'inscrire. (Décidé par délégation du PO)
+  - Déposer un jugement comme pièce n'est pas préparer un titre : un administrateur seul peut l'inscrire.
+    (Décidé par délégation du PO)
+  - Il en va de même d'un PV d'avant l'inscription de l'ACP, jusqu'au premier titre de syndic (B2).
+    Ensuite, qui dépose un tel PV n'inscrit ni ne confirme le titre qui en naît. (Décidé par délégation du
+    PO)
+  - Le ROI n'ouvre pas de titre par lui-même. Un titre qu'il fonde (M10) s'inscrit comme tout titre, et
+    qui a déposé le ROI suit la même limite que pour un PV antérieur. (Décidé par délégation du PO)
 
 Trois accès existent hors titre en cours, tous bornés : le **lien signé**, qui donne
 une seule pièce à un notaire ou à un prestataire, la **personne** qui consulte
@@ -256,12 +261,11 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
 - **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
   authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
   (Proposé)
-- **A7.** Un jugement peut nommer, révoquer, annuler, réformer ou décider à la place de
-  l'assemblée. Il s'inscrit avec sa pièce et produit les effets d'une décision.
-  (Loi, 3.89 § 8 ; 3.92) Le syndic ou l'administrateur l'inscrit : un syndic ne bloque pas
-  le jugement qui l'écarte. (PO) Une décision annulée par un jugement est annoncée à tous les
-  copropriétaires. L'annonce dit la décision et le jour du jugement, sans ouvrir sa pièce à qui ne peut pas
-  la lire (C15). (Décidé par délégation du PO)
+- **A7.** Un jugement peut nommer, révoquer, annuler, réformer ou décider à la place de l'assemblée. Il
+  s'inscrit avec sa pièce et produit les effets d'une décision. (Loi, 3.89 § 8 ; 3.92) Le syndic ou
+  l'administrateur l'inscrit : un syndic ne bloque pas le jugement qui l'écarte. (PO) Une décision annulée
+  ou réformée par un jugement est annoncée à tous les copropriétaires. L'annonce dit la décision et le
+  jour du jugement, sans ouvrir sa pièce à qui ne peut pas la lire (C15). (Décidé par délégation du PO)
 - **A8.** Une décision prise avant l'inscription de l'ACP se prouve par son PV, déposé comme
   pièce. Elle peut fonder un budget, un contrat, le montant de mise en concurrence (C12) ou un
   acte modificatif (B2), et se montre partout comme antérieure. Elle ne fonde ni une
@@ -1057,6 +1061,8 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     - **Rouvrir l'accès** : mot de passe oublié, ou nouveau second facteur, comme d'ordinaire (T3). Une fiche
       dont le courriel avait changé n'en a plus, et son compte n'est plus ouvert : l'administrateur en saisit
       un autre (A5) ou, pour un administrateur, la commande. (Décidé par délégation du PO)
+    - **Quinze jours** : ils repartent pour un syndic dont le titre est inscrit de nouveau, ou dont le
+      courriel est ressaisi, sans exception (C8). (Décidé par délégation du PO)
   - **Après une restauration** : la commande liste à l'exploitant les fiches modifiées depuis la
     sauvegarde (identifiants, geste, moment) ; il les transmet à l'administrateur, qui refait les gestes
     utiles. Ces gestes sur les fiches peuvent se refaire après la réouverture. La même liste porte les
