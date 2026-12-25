@@ -205,9 +205,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   depuis moins de quinze minutes, avec le code, ou avec le mot de passe pour qui n'a pas de second
   facteur. Le nouveau courriel sert une fois confirmé, et l'ancien est prévenu. (Décidé par
   délégation du PO)
-  - **Code de moins de quinze minutes** : exigé aussi pour inscrire comme pour confirmer un titre ou une
-    détention, confirmer une délégation ou une vente, ouvrir un dépannage, changer le compte de l'ACP,
-    remettre un lien de vente. L'inscription simple d'une personne n'en demande pas.
+  - **Code de moins de quinze minutes** : exigé pour chaque geste sensible. La liste du PRD (FR-003)
+    fait foi. L'inscription simple d'une personne n'en est pas un.
   - **Tout courriel saisi par l'administrateur est « à confirmer » jusqu'à l'usage de son lien
     d'activation**, à l'inscription comme après. D'ici là, la fiche compte comme sans courriel : seuls
     le lien et son renvoi partent à cette adresse, le reste part sur papier (G2, S4). Un syndic
@@ -685,9 +684,10 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
 - **S3.** Il n'inscrit aucun titre à son propre nom. (Proposé) Cela vaut aussi pour un lot
   qu'il détient et pour une vente qu'il devrait confirmer : une autre personne administratrice,
   ajoutée selon S5, le fait. (Décidé par délégation du PO)
-  - **Administratrice qui part** : la fermeture de son accès met fin à sa qualité d'administratrice.
+  - **Administrateur qui part** : la fermeture de son accès met fin à sa qualité d'administrateur.
     Pour l'unique, la commande de création relancée la lui rend, sur la même fiche. Ses autres
-    titres ne changent pas. (Décidé par délégation du PO)
+    titres ne changent pas. S'il ne revient pas, la commande en ajoute un autre (S5). (Décidé par
+    délégation du PO)
 - **S4.** Chaque inscription cite sa pièce et est annoncée aux copropriétaires.
   (Proposé) L'annonce faite à une personne sans courriel, ou dont le courriel est à confirmer
   (A5), se poste. Dans chaque ACP où elle a un titre, le syndic et le conseil voient à qui, sans son
@@ -697,8 +697,8 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   l'administrateur voit qu'il faut poster cette annonce, née de son geste, et aucune autre (S1).
   (Décidé par délégation du PO) Limite de la 0.1.0 : les autres annonces à poster de cette ACP
   attendent qu'un compte de syndic ou de membre du conseil y soit ouvert.
-  - **Qui poste quand l'adresse change** : l'administratrice poste elle-même l'annonce d'une adresse
-    corrigée, aux deux adresses, qu'elle connaît. Le syndic et le conseil voient seulement qu'une
+  - **Qui poste quand l'adresse change** : l'administrateur poste lui-même l'annonce d'une adresse
+    corrigée, aux deux adresses, qu'il connaît. Le syndic et le conseil voient seulement qu'une
     adresse a changé, sans la lire. L'avis de fermeture d'un accès est posté par l'exploitant, à
     l'adresse vérifiée ; les ACP voient seulement l'annonce. (Décidé par délégation du PO)
 - **S5.** Celui qui administre le serveur peut techniquement lire la base. On le
@@ -717,6 +717,9 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   - **Autre administrateur** : la commande l'ajoute, avec motif et trace, et les administrateurs en place
     sont prévenus par courriel. Aucune route ne le fait. Quand un administrateur part, son accès est
     fermé, et la commande avertit si c'est le dernier.
+  - **Quand il n'en reste aucun**, la même commande en ajoute un, avec motif et trace. Personne n'est
+    alors à prévenir. Elle n'est refusée que si aucun n'a jamais été créé : c'est la commande de création
+    qui sert. Ajouter le remplaçant avant de fermer l'accès du dernier est conseillé, pas obligatoire.
   - **Fermer un accès**, après la même vérification, avec motif et trace, retire tout ce qui en
     dépend : sessions, liens, mot de passe, second facteur, codes de secours, courriel, et l'accord à
     être convoqué par courriel. Elle retire aussi les liens de vente créés sous cet accès. Elle reçoit
@@ -727,9 +730,14 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     voies ordinaires.
   - **Garde des traces** : celles de la commande et des gestes sur les fiches se gardent cinq ans, à
     confirmer par un juriste. (Ces points : décidé par délégation du PO)
+  - **Avant de rouvrir après une restauration**, les effacements et les accès fermés depuis la sauvegarde
+    sont rejoués. Si le journal des gestes manque ou n'est pas complet, le service ne rouvre
+    pas. (Décidé par délégation du PO)
   - **Après une restauration** : la commande liste à l'exploitant les fiches modifiées depuis la
-    sauvegarde (identifiants, geste, moment) ; il les transmet à l'administratrice, qui refait les
-    gestes utiles. Le service peut rouvrir avant. (Décidé par délégation du PO)
+    sauvegarde (identifiants, geste, moment) ; il les transmet à l'administrateur, qui refait les gestes
+    utiles. La même liste porte les gestes de la commande qui ne se rejouent pas, comme un second facteur
+    retiré ou un administrateur ajouté : l'exploitant les refait. Le service peut rouvrir avant. (Décidé
+    par délégation du PO)
 - **S6.** Il agit sans titre, puisqu'il n'en a pas. Cela ne vaut que pour ce qu'il
   inscrit, ou pendant un dépannage. Sans titre, toute autre personne est refusée. (PO)
 
