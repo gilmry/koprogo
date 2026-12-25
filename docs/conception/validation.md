@@ -1,14 +1,15 @@
 # Validation croisée de la 0.1.0
 
-- **Date** : 2026-12-25, sur le commit `5b1d113c`
-- **Par** : un agent neuf, chargé de réfuter (persona 05 de Foyer). Il n'a rien écrit de ce qu'il relit
-- **Statut global** : **CONCERNS**. Pas de PASS : il reste une réfutation, R6
-- **Score de traçabilité** : 96 sur 100. Le seuil est 80
-- **Avant ce rapport** : FAIL sur `4b9c9277`, puis CONCERNS sur `3b30a7a2`, 92 sur 100, cinq réfutations. Celui-ci les
-  remplace. L'historique git les garde
+- **Date** : 2026-12-25, sur le commit `b5d5b400`. Validation limitée : R6, les remarques d'avant, et tout ce qui a changé
+  depuis `5b1d113c`
+- **Par** : un agent chargé de réfuter (persona 05 de Foyer). Il n'a rien écrit de ce qu'il relit
+- **Statut global** : **CONCERNS**. Pas de PASS : R6 est fermée, une nouvelle réfutation est ouverte, R7
+- **Score de traçabilité** : 97 sur 100. Le seuil est 80
+- **Avant ce rapport** : FAIL sur `4b9c9277`, CONCERNS sur `3b30a7a2` (92, cinq réfutations), CONCERNS sur `5b1d113c` (96,
+  R6, rapport au commit `b4561dfa`). Celui-ci les remplace. L'historique git les garde
 
-**Peut-on coder la 0.1.0 sans rien inventer ? Presque.** Les cinq réfutations d'avant sont fermées. Il en reste une : une
-vente confirmée après la clôture de l'exercice où elle a eu lieu. Elle touche les stories 5.9, 6.11, 6.12, 6.13 et 6.14.
+**Peut-on coder la 0.1.0 sans rien inventer ? Presque.** Il manque une règle : comment corriger une erreur sur les premiers
+titulaires d'un lot. Elle touche les stories 2.4, 2.8 et 6.16.
 
 Pourquoi CONCERNS et non FAIL : la fiche réserve FAIL au contrat absent. Il est présent et lisible.
 
@@ -17,109 +18,105 @@ Pourquoi CONCERNS et non FAIL : la fiche réserve FAIL au contrat absent. Il est
 | Passage | Compte | Points sur 25 |
 |---|---|---|
 | Brief vers PRD | 6 capacités sur 6 | 25 |
-| PRD vers architecture | exigences toutes citées ; vente et clôture butent sur R6 | 24 |
+| PRD vers architecture | exigences toutes citées ; la correction des titulaires manque (R7) | 24 |
 | PRD vers stories | exigences toutes citées, même réserve | 24 |
-| Quatre classes de tests | présentes dans les 82 stories ; le cas de R6 manque, quelques `@negative` ne disent pas « refusé » | 23 |
+| Quatre classes de tests | présentes dans les 90 stories, les refus sont dits ; le cas de R7 manque | 24 |
 
 Les citations sont complètes. Les points retirés sont un jugement, pas une mesure.
 
 ## Réfutation
 
-### R6. Une vente confirmée après la clôture de son exercice
+### R7. Une erreur sur les premiers titulaires d'un lot ne se corrige pas
 
-- **Preuve** : seul un brouillon empêche de clore (C19, FR-035, refus 422 de la clôture). Un exercice clos ne reçoit plus
-  rien (contrat, même route). Or les effets d'une vente confirmée « sont datés de l'acte » (contrat, route des
-  détentions), et les charges ordinaires se partagent au jour de la jouissance (C8, C13). Rien ne dit quoi faire si ce
-  jour est dans un exercice déjà clos. Ni le modèle, ni le PRD, ni l'architecture, ni l'ADR 0070, ni les stories ne citent
-  ce cas. Ils traitent un autre cas : un acte du 15 février 2028, avant la clôture de 2027.
-- **Exemple** : lot A2, 160 quotités sur 1 000. En 2027, 1 920,00 € appelés hors réserve et 1 760,00 € de charges, tout est
-  payé. Acte et jouissance le 15 juin 2027. Le syndic clôt le 15 mars 2028. La vente est confirmée le 20 mars.
+- **Preuve** : l'administratrice n'inscrit que les premiers titulaires d'un lot. Ensuite, tout changement passe par un
+  constat du syndic, vente ou transfert (C8, FR-013, exemple « lot_deja_detenu » du contrat). Aucun document ne dit comment
+  corriger une erreur de saisie. « Mauvais acheteur » ne traite que l'après-vente. Reste donc un transfert, qui n'est pas
+  fait pour cela.
+- **Avant la reprise** : c'est l'ordre des stories, 2.4 puis 2.8. Le transfert confirmé compte comme une vente. La première
+  reprise est alors refusée pour toujours (exemple « premiere_vente_confirmee »), et l'ACP part de zéro. Les Tilleuls ne peuvent
+  plus inscrire leurs 15 000,00 €.
+- **Après la reprise** : la vraie date d'acquisition est refusée (exemple « avant_la_reprise »). Avec une date plus récente, le
+  roulement du lot, 480,00 € pour A2, est rendu à la personne inscrite par erreur et réclamé à la vraie titulaire, qui
+  l'a déjà payé. Le solde de départ reste à la mauvaise personne. La reprise ne se corrige plus.
+- **Effet** : une faute de saisie ordinaire, au premier jour, fait payer la mauvaise personne ou prive l'ACP de ses
+  comptes de départ. L'égalité de C19 tient : aucun contrôle ne le voit.
+- **Même mécanisme** : une vraie vente confirmée avant la première reprise la rend impossible. C'est décidé, mais rien ne
+  l'annonce avant la confirmation.
+- **Correction la plus simple** : un constat « premiers titulaires à corriger », avec pièce et motif, confirmé par
+  l'administratrice. Il prend effet à la date de la première inscription, ne bouge pas le roulement, emporte le solde de
+  départ et ne fige pas la reprise. Il est refusé après une clôture ou une vraie vente. Et l'écran annonce, avant la
+  confirmation d'un transfert, que la première reprise ne sera plus possible.
+- **À corriger par** : Analyste (C8), Product Manager (FR-013, FR-016, contrat), Architecte (architecture, gate), Scrum
+  Master (2.4, 2.8, 6.16). À confirmer par un comptable.
 
-  | En € | Nadia porte | Ida porte |
-  |---|---:|---:|
-  | Ce que veut C13 : 165 et 200 jours sur 365 | 795,62 | 964,38 |
-  | Ce qui arrive : l'écart de 160,00 € va tout entier à Nadia, puis 960,00 € d'appels passent à Ida | 800,00 | 960,00 |
+## R6 est fermée
 
-  L'écart est petit ici, parce que les charges suivent les appels. Il grandit avec un excédent plus fort ou une grosse
-  facture d'un seul semestre. Au cas 7 de FR-043, un acte conservatoire du 20 mai après un compromis, les 80,00 € sont
-  réclamés à Nadia au lieu d'Ida.
-- **Effet** : la mauvaise personne paie, contre C13. L'égalité de C19 tient : aucun contrôle ne le voit. Après la
-  confirmation et la clôture, plus rien ne se corrige dans le produit.
-- **Même trou** : un acte rectificatif daté dans un exercice clos (6.14). Et une jouissance d'un autre exercice que
-  l'acte : aucun texte ne dit si elle peut venir avant.
-- **Correction la plus simple** : refuser de clore tant qu'un constat attend sa confirmation, si son acte ou sa jouissance
-  tombe dans cet exercice ou avant. Puis dire ce que devient un acte appris seulement après la clôture : refus dit, ou
-  effet porté dans le plus ancien exercice ouvert.
-- **À corriger par** : Analyste (C8, C19, C20), Product Manager (FR-035, FR-043, contrat, exemple chiffré), Architecte
-  (architecture, ADR 0070, gate), Scrum Master (5.9, 6.11, 6.12, 6.14). À confirmer par un comptable.
+La règle est la même dans C8, C20, FR-035, FR-043, l'architecture, l'ADR 0070, le contrat et les stories 5.9, 5.17 et 6.10
+à 6.19. Les six cas et l'exemple chiffré ont été refaits à la main : tout est juste, égalité de C19 comprise.
 
-## Les cinq réfutations d'avant
+Quatre cas que personne n'avait écrits tiennent aussi, sur le lot A2 :
 
-| | Sujet | État | Où |
-|---|---|---|---|
-| R1 | Facture validée mais impayée | fermée | C19, FR-032, FR-035, ADR 0070, stories 5.4, 5.5 et 5.9, `dettes_centimes` |
-| R2 | Vente entre la fin de l'exercice et sa clôture | fermée | C8, FR-043, ADR 0070, stories 5.17 et 6.11, `roulement_permanent_centimes` |
-| R3 | Frais extraordinaires à la vente | fermée | C13, treize cas de FR-043, stories 6.10 et 6.13, `compromis_le`, `assemblees_avant_acte` |
-| R4 | Coordonnées trop montrées | fermée | schémas `Acquereur` et `PointDeRequete`, matrice, sécurité, stories 2.4, 4.3, 6.10 et 6.12 |
-| R5 | Base de la réserve minimum | fermée | C2, FR-016, FR-030, story 5.16, `reserve_minimum_origine` |
+| Cas | Résultat en € |
+|---|---|
+| Deux ventes du même lot, Nadia, Ida, puis Lin, apprises après la clôture | Nadia 1 144,00 ; Ida -504,00 ; Lin -480,00 ; somme 160,00 |
+| Exercice en déficit, 13 000,00 € de charges | même total, -160,00, que la vente soit confirmée avant ou après la clôture |
+| Acte en décembre 2027, jouissance en février 2028, 2027 clos | après la clôture de 2028 : Nadia 994,93 ; Ida -674,93 ; somme 320,00 |
+| Facture tardive | elle suit sa vraie date ou sa période |
 
-## Les quinze remarques d'avant
+R1 à R5 étaient déjà fermées sur `5b1d113c`. Rien dans ce qui a changé ne les rouvre.
 
-Quatorze sont fermées. La 11 l'est en partie : sur les onze défauts que le gate laissait passer, il en refuse dix.
-Reste C8, « après la dernière clôture » changé en « à la fin de l'exercice ».
+## Les huit remarques d'avant
+
+Sept sont fermées : 1, 2, 4, 5, 6, 7 et 8. La 3, le gate, l'est en grande partie. Sur ses huit défauts, il en refuse six.
+Les deux autres sont de la prose de C8. Relue à l'œil, elle est juste.
 
 ## Remarques
 
 | | Constat | Persona |
 |---|---|---|
-| 1 | Mandat échu ou pas de syndic : personne ne peut constater un acte de vente. L'acheteur n'est donc pas inscrit pour l'assemblée qui nomme le syndic. La limite n'est écrite nulle part | Analyste, Product Manager, un juriste |
-| 2 | Reprise corrigée après une vente ou une clôture : rien ne dit ce que devient le roulement déjà rendu | Analyste, Product Manager |
-| 3 | Le gate laisse passer huit défauts de prose ou de droit (liste plus bas). Le premier à fermer : un rôle de trop sur une écriture de la matrice | Architecte |
-| 4 | FR-045 : « un geste n'est pas refait : le service ne rouvre pas ». L'architecture repose sur ce que l'exploitant déclare. Écrire « n'est pas confirmé » | Product Manager |
-| 5 | Première administratrice : un courriel déjà pris, ou une création relancée après un ajout pas encore activé, n'ont pas de résultat écrit | Product Manager, Architecte |
-| 6 | Stories 1.14, 1.16 et 6.11 très chargées, 6.12 chargée. Une découpe est conseillée. 5.6 et 6.13 tiennent | Scrum Master |
-| 7 | Quelques `@negative` citent un cas sans écrire « refusé » | Scrum Master |
-| 8 | « Seconde validation » désigne deux rapports selon le document. Citer le commit | Scrum Master |
+| 1 | Acte daté du jour même de la reprise : il est accepté, mais rien ne dit à qui vont le solde de départ et l'écart d'avant | Analyste, Product Manager, un comptable |
+| 2 | Second transfert daté d'avant le début de la détention en cours : aucun refus écrit | Analyste, Product Manager |
+| 3 | Charge d'un exercice clos corrigée l'année suivante : l'avoir profite à l'acheteur, alors que le vendeur l'a payée. À dire | Product Manager, un comptable |
+| 4 | Lots nés d'une division : qui en est le premier titulaire n'est pas dit en toutes lettres | Product Manager |
+| 5 | Le gate laisse passer quatre défauts neufs de prose (liste plus bas). Celui de C20 rouvrirait R6 dans le modèle seul | Architecte |
+| 6 | README des stories : « corriger la courriel ». Story 1.16 : « ou mon adresse », alors que l'adresse est en 1.20 | Scrum Master |
 
 ## Grille de la fiche
 
 | Section | Avis |
 |---|---|
-| 1. DDD | Glossaire et contextes stables. Invariants codables, sauf C8 et C19 dans le cas de R6 |
+| 1. DDD | Glossaire et contextes stables. Invariants codables, sauf la correction des titulaires (R7) |
 | 2. SOLID | Rien à redire dans l'architecture |
 | 3. Traçabilité | Complète en citations |
 | 4. Hexagonale | Sens des modules tenu, serveur et écran |
 | 5. Glossaire vers code | Présent |
-| 6. BDD | Flux critiques couverts, sauf R6 |
+| 6. BDD | Flux critiques couverts, sauf R7 |
 | 7. TDD et 7 bis | Quatre classes par exigence et par story. Un défaut à remettre partout |
-| 7 ter. Contrat | Fichier présent, 80 routes, exemples conformes. Il manque un refus à la clôture (R6) |
-| 8. Readiness | Ordre et prérequis tenus. Une seule équipe : Nexus et SAFe hors sujet |
-| 9. Agent IA Ready | Oui, sauf 5.9, 6.11, 6.12, 6.13 et 6.14 |
+| 7 ter. Contrat | Fichier présent, 80 routes, exemples conformes. Il manque le geste de R7 |
+| 8. Readiness | Ordre et prérequis tenus. Rien de perdu dans la découpe, 82 devenues 90 |
+| 9. Agent IA Ready | Oui, sauf 2.4, 2.8 et 6.16 |
 
 ## Ce qui a été rejoué
 
-- `bash harness/ci.sh` sur `5b1d113c` : vert, 186 tests du gate.
-- Les montants du modèle, du PRD et des stories, à la main : tous justes.
-- Les 82 stories, lues une par une : tailles, quatre classes, résultat des `@edge`, ordre et prérequis.
-- Vingt-sept défauts remis un par un dans une copie, supprimée depuis, témoin vert d'abord. Dix-neuf refusés, huit
-  acceptés à tort :
-  - matrice : un copropriétaire inscrit les titulaires d'un lot ; le syndic poste l'adresse corrigée ;
-  - architecture : le syndic poste l'avis d'un accès fermé ; une trace gardée deux ans au lieu de cinq ;
-  - modèle : le roulement permanent « contient » l'écart non clos ; C8 « à la fin de l'exercice » ;
-  - contrat : l'exemple de refus « constat absent » retiré ;
-  - story 5.9 : 1 000,00 € et 1 600,00 € échangés.
+- `bash harness/ci.sh` sur `b5d5b400` : vert, 212 tests du gate.
+- Tout le diff depuis `5b1d113c`, et les stories découpées, comparées test par test.
+- Vingt-deux défauts remis un par un dans une copie, supprimée depuis, témoin vert d'abord. Seize refusés, six acceptés :
+  - les huit d'avant : six refusés. Acceptés : le roulement permanent « contient » l'écart non clos ; C8 « à la fin de
+    l'exercice » ;
+  - quatorze neufs : dix refusés. Acceptés : une lecture à relire par le PO retirée de la matrice ; le modèle dit qu'un
+    exercice clos « se refait » ; C20 ne regarde que l'acte ; l'architecture oublie la jouissance à la clôture.
 
 ## Non vérifié
 
-La loi n'a pas été relue à la source. Aucune mesure, aucun code. La maquette, le début du brief (§ 1 à 9), les parcours,
-le registre des normes et les ADR 0062 à 0067 n'ont pas été relus en entier. Ce qui attend un comptable, un juriste ou le
-PO n'est pas compté comme défaut quand le document tranche en attendant.
+La loi n'a pas été relue à la source. Aucune mesure, aucun code. Les tests du gate ont été survolés. La maquette, le début
+du brief, le registre des normes et les ADR 0062 à 0067 n'ont pas été relus en entier. Ce qui attend un comptable, un
+juriste ou le PO n'est pas compté comme défaut quand le document tranche en attendant.
 
 ## Recommandations
 
-1. Corriger R6 dans l'ordre : modèle, PRD, contrat, architecture, stories.
-2. Ajouter son exemple chiffré au gate.
-3. Rejouer une validation limitée à R6 et à ce qu'elle change. L'accord du PO vient après un PASS.
+1. Corriger R7 dans l'ordre : modèle, PRD, contrat, architecture, stories.
+2. Ajouter au gate un exemple chiffré de cette correction, avant et après la reprise.
+3. Rejouer une validation limitée à R7. L'accord du PO vient après un PASS.
 
 ## Décisions du PO, D1 à D14
 

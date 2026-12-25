@@ -41,9 +41,9 @@ kit-origine: —
 ## Position courante
 
 - **Phase / étape** : A, conception. Étape 5, validation croisée : CONCERNS le 2026-12-25,
-  96 sur 100 (rapport au commit `b4561dfa`). Une seule réfutation, R6 : une vente confirmée après la clôture de son
-  exercice. Corrigée depuis, du modèle aux stories.
-- **Prochaine action attendue** : validation limitée à R6 et aux remarques 6 à 8. Aucun code avant un PASS et l'accord du PO.
+  97 sur 100, sur `b5d5b400`. R6 est fermée. Une nouvelle réfutation, R7 : une erreur sur les premiers titulaires d'un
+  lot ne se corrige pas.
+- **Prochaine action attendue** : corriger R7, du modèle aux stories, puis une validation limitée. Aucun code avant un PASS et l'accord du PO.
 - **Déjà repris après la validation du 2026-12-24** : modèle, PRD, contrat, gate, matrice, architecture,
   ADR, sécurité et stories.
 - **Pas encore** : maquette.
@@ -66,8 +66,8 @@ kit-origine: —
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Treize lectures à relire par le PO |
-| [Epics et stories](docs/conception/stories/README.md) | 90 stories, reprises le 2026-12-25 après R6, à relire |
-| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-25, 96 sur 100. Une réfutation, R6, corrigée, à relire |
+| [Epics et stories](docs/conception/stories/README.md) | 90 stories, reprises le 2026-12-25 après R6, relues. Reste R7 : 2.4, 2.8 et 6.16 |
+| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-25, 97 sur 100. R6 fermée, une réfutation ouverte, R7 |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne le 2026-12-24 (PR #1177) |
 
@@ -171,3 +171,5 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
   nouvelle est ouverte : R6, une vente confirmée après la clôture de son exercice.
 - 2026-12-25 : R6 corrigée dans le modèle, le PRD, le contrat et l'architecture, puis dans les stories, 82 devenues 90.
   Il reste la validation limitée à R6, puis l'accord du PO.
+- 2026-12-25 : validation limitée sur `b5d5b400`, CONCERNS, 97 sur 100. R6 est fermée. R7 est ouverte : une erreur sur les
+  premiers titulaires d'un lot ne se corrige pas.
