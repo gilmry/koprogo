@@ -11,12 +11,12 @@ Pas de date promise. Une étape est finie quand sa preuve existe. Le détail est
 | Brief et PRD de la 0.1.0 | validés le 24 décembre 2026 |
 | Architecture et décisions | signées le 24 décembre 2026, complétées le même jour |
 | [Sécurité](docs/conception/securite.md) | menaces et 28 exigences écrites, rien à éprouver avant le code |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 24 décembre 2026, mise à jour ensuite ; sept lectures à relire par le PO |
-| [Stories](docs/conception/stories/README.md) | 70, à reprendre après la validation, une de plus attendue |
-| [Validation croisée](docs/conception/validation.md) | CONCERNS le 24 décembre 2026, corrections en cours |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 24 décembre 2026, mise à jour ensuite ; neuf lectures à relire par le PO |
+| [Stories](docs/conception/stories/README.md) | 78, reprises après la validation, à relire |
+| [Validation croisée](docs/conception/validation.md) | CONCERNS le 24 décembre 2026, corrections faites, à relire |
 | [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne, avec des données fictives |
 
-Reste, dans l'ordre : finir les corrections, relire les points ouverts, puis l'accord du PO.
+Reste, dans l'ordre : relire les points ouverts, puis l'accord du PO.
 Aucun code avant la fin de cette étape.
 
 ## 0.1.0 : les ACP de moins de vingt lots

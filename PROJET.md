@@ -11,15 +11,15 @@
 - **Substrat d'exécution** : conteneur (Docker)
 - **Kit d'origine** : aucun pour l'instant. `kit-actix` proposé (ADR 0064), lu à `dc4aa91`, à poser en phase B
 - **Démarré le** : 2026-12-24
-- **Dernière mise à jour** : 2026-12-24 (par : agent, rôle architecte, quatrième passe)
+- **Dernière mise à jour** : 2026-12-24 (par : agent, rôle Scrum Master, seconde passe)
 
 ## En-tête machine
 
 ```foyer-etat
 portes: nouveau
 phase: A
-gates-rouges: conception
-rouge-depuis: 2026-12-24
+gates-rouges: aucun
+rouge-depuis: —
 version: —
 version-precedente: —
 precedente-sur-serveur: —
@@ -41,13 +41,12 @@ kit-origine: —
 ## Position courante
 
 - **Phase / étape** : A, conception. Étape 5, validation croisée : CONCERNS le 2026-12-24.
-  Corrections en cours.
-- **Prochaine action attendue** : l'architecte sécurité, puis le Scrum Master, reprennent leurs
-  documents. Ensuite, le Validateur relit les points ouverts. Aucun code avant un PASS et l'accord
-  du PO.
-- **Déjà repris après cette validation** : modèle, PRD, contrat, gate, matrice, architecture et ADR.
-- **Pas encore** : sécurité, stories, maquette. Le gate `stories` est rouge tant que FR-050 n'a pas
-  sa story.
+  Corrections faites, à relire.
+- **Prochaine action attendue** : le Validateur relit les points ouverts. Aucun code avant un PASS
+  et l'accord du PO.
+- **Déjà repris après cette validation** : modèle, PRD, contrat, gate, matrice, architecture,
+  ADR, sécurité et stories.
+- **Pas encore** : maquette.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -67,8 +66,8 @@ kit-origine: —
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Neuf lectures à relire par le PO |
-| [Epics et stories](docs/conception/stories/README.md) | 70 stories, à reprendre après la validation. Une de plus attendue, pour FR-050 |
-| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-24, après un premier FAIL. Corrections en cours |
+| [Epics et stories](docs/conception/stories/README.md) | 78 stories, reprises après la seconde validation, à relire |
+| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-24, après un premier FAIL. Corrections faites, à relire |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne le 2026-12-24 (PR #1177) |
 
@@ -164,3 +163,5 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
   l'accord du PO.
 - 2026-12-24 : seconde validation croisée, CONCERNS. Modèle, PRD et contrat corrigés, puis gate,
   matrice, architecture et ADR. Il reste la sécurité, les stories et une relecture ciblée.
+- 2026-12-24 : sécurité, puis stories reprises : 70 devenues 78. Le gate `conception` est vert. Il
+  reste la relecture ciblée, puis l'accord du PO.

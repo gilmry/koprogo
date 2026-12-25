@@ -51,3 +51,32 @@
 
 - Aucun code. Aucun juriste, aucun comptable, aucun PO n'a relu ces stories.
 - Trois questions restent ouvertes pour le Product Manager. Elles sont marquées dans 5.9, 6.10 et 6.11.
+
+## Seconde passe, après la validation CONCERNS
+
+- **Autorisé par** : la mission du coordinateur. Aucun droit nouveau. Les choix de découpe sont décidés par
+  délégation du PO.
+
+### Fait
+
+- Les 70 stories relues contre le modèle, le PRD, le contrat et la sécurité du jour. Il y en a 78. Aucun autre
+  numéro n'a bougé.
+- Cinq stories conseillées par la liste : 1.12, 1.13, 5.15, 6.12 et 6.13.
+- Trois autres, pour ne pas entasser. 5.16 : la réserve minimum attend des charges validées et un vote, absents
+  en 5.1. 5.17 : la première clôture après une reprise a ses propres montants. 6.14 : l'acte rectificatif est
+  un second transfert, après une vente finie.
+- 6.10 devient « Constater l'acte de vente », la confirmation passe en 6.12.
+- Les tests aux limites disent leur résultat.
+- README, PROJET.md et la feuille de route suivent. Neuf lectures attendent le PO.
+
+### Trouvé en route
+
+- Beaucoup de tests aux limites nommaient un cas sans dire ce qui devait arriver. Le gate ne le voit pas.
+- Omar n'a pas de compte. Aucune route ne permet d'ajouter un courriel à sa fiche, alors que FR-002 le demande.
+  C'est à l'architecte.
+- La table « De la menace à la story » de la sécurité ne connaît pas encore les huit stories neuves.
+
+### Pas fait
+
+- Aucun code. Aucun juriste, aucun comptable, aucun PO n'a relu ces stories.
+- L'estimation de 64 jours n'est pas une mesure.
