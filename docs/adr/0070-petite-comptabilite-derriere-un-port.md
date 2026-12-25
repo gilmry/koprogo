@@ -219,3 +219,23 @@ point 1 (C8, C16, C19, C20, B2).
 |---|---|---|
 | Partir de zéro sans le dire | rien à saisir | un oubli passe pour un zéro, et ne se rattrape plus après la clôture |
 | **Exiger une reprise, même à zéro (retenu)** | l'oubli se voit au premier refus | un geste de plus pour une ACP neuve |
+
+## Septième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète les points 3, 4 et 7 du sixième amendement (B2, C8, C20).
+
+1. **Un lot renuméroté** garde son identifiant, donc ses titulaires et ses montants. Rien ne se recalcule.
+2. **Après le premier titre de syndic**, une correction de l'acte de base ne retire pas un lot sans dire lequel le remplace. Un lot
+   déjà inscrit le remplace s'il a les mêmes titulaires, avec les mêmes droits.
+3. **Un lot sans titulaire**, né d'une correction, reçoit les siens par un constat, même après une clôture. Aucun montant ne passe.
+4. **Le délai d'un nouveau syndic** ne retient pas la clôture. Seul un constat inscrit la retient. Une vente constatée ensuite suit la
+   règle d'un acte appris après une clôture.
+5. **Le verrou de l'ACP** vaut aussi pour inscrire, confirmer ou clore un titre de syndic, et pour changer le représentant d'une
+   société syndic.
+
+| Le premier jour où un syndic constate | Pour | Contre |
+|---|---|---|
+| Un jour stocké avec le titre | une lecture simple | faux dès qu'un titre est clos pour erreur, ou que les premiers titulaires arrivent |
+| **Un jour calculé sous le verrou (retenu)** | toujours celui des titres et des annonces inscrits | relire la suite des titres à chaque constat |
+
+**Limite de la 0.1.0** : ce verrou n'est pas éprouvé. Il l'est avec l'incrément qui l'introduit.

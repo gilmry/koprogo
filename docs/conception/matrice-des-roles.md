@@ -102,6 +102,13 @@ confirme le dernier constat, celui qu'elle a lu. Remplacé entre temps, daté d'
 reprise inscrite, rien n'est confirmé. Une correction, elle, se confirme avant la reprise. Elle en lit la pièce et les bons
 titulaires, jusqu'à sa confirmation, jamais le motif (C8).
 
+- **Qui a inscrit un constat ne le confirme pas**, même remplacé ou « sans suite », quels que soient ses titres au moment de
+  confirmer. Une autre administratrice confirme, ajoutée au besoin par la commande du serveur (C8, S5).
+- **Elle confirme les personnes du constat**, ni plus, ni moins. Une fiche rattachée à un nom sans fiche porte ce nom (C8).
+- **Lot né d'une correction de l'acte de base** : avant le premier titre de syndic, elle en inscrit les titulaires, et tous sont
+  prévenus. Après, il garde ceux de son lot d'origine, ou passe par un constat (B2).
+- **Titulaires oubliés**, sur un lot qui n'en a jamais eu et ne naît pas d'une correction : elle les inscrit, et tous sont prévenus.
+
 Inscrire les règles propres : le syndic y inscrit aussi les deux comptes de l'ACP. Un nouveau compte sert sept
 jours après son inscription, le premier tout de suite. Tous sont prévenus aussitôt (C1).
 
@@ -242,9 +249,11 @@ correction des premiers titulaires ne la fige pas (C8).
   (`constats_remplaces`) ne se lisent que par le syndic : tout autre lecteur du dossier ne voit que le dernier (C8).
 - **Constater le transfert** : le syndic. Avant la confirmation, un nouveau constat remplace le précédent. Après, il est
   refusé (C8). La réponse lui dit, assemblée par assemblée, quelle procuration est à vérifier (C13). Il peut aussi dire son
-  constat « sans suite », avec un motif que lui seul relit. Un syndic échu ne constate pas (M3).
+  constat « sans suite », avec un motif que lui seul relit. Un syndic échu ne constate pas (M3). Un nouveau titre de syndic ne constate que quinze jours après son annonce ; tout le
+  reste lui est permis, « sans suite » compris (C8). Après la confirmation, le syndic voit la fiche retenue, pas avant.
 - **Corriger les premiers titulaires** : la même route, le syndic seul, avec la pièce et un motif que lui seul relit. L'administratrice
-  confirme. Refusé dès qu'un exercice est clos ou qu'un transfert de ce lot est confirmé (C8).
+  confirme. Refusé dès qu'un exercice est clos ou qu'un transfert de ce lot est confirmé, sauf pour un lot sans titulaire né d'une
+  correction de l'acte de base (B2, C8).
 - **Pièce retirée** : aucun rôle ne retire une pièce. Chacun la voit dans la liste s'il pouvait la lire, avec son empreinte et ses
   dates. Personne ne l'ouvre plus (A1, S5).
 - **Passation** : le syndic sortant remet. Sans successeur, le président de la dernière assemblée
@@ -366,6 +375,13 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent et la comma
 | L'administratrice confirme un constat désigné, et ne lit plus la pièce d'un constat remplacé | délégation du PO, C8, S1 |
 | Le syndic dit un constat sans suite, et relit seul le motif | délégation du PO, C8 |
 | L'administratrice n'inscrit seule que les premiers titulaires d'un lot | délégation du PO, C8 |
+| Qui a inscrit un constat ne le confirme pas ; une autre administratrice le fait | délégation du PO, C8 |
+| L'administratrice confirme exactement les personnes du constat | délégation du PO, C8 |
+| Le syndic voit la fiche retenue après la confirmation seulement | délégation du PO, C8 |
+| Un nouveau titre de syndic ne constate que quinze jours après son annonce | délégation du PO, C8 |
+| Après le premier titre de syndic, un lot corrigé garde ses titulaires ou passe par un constat | délégation du PO, B2 |
+| Tous sont prévenus des titulaires inscrits sans constat sur un lot né d'une correction ou oublié | délégation du PO, S4 |
+| La commande du serveur corrige un nom sur pièce, orthographe seulement | délégation du PO, S5 |
 | La clôture attend les ventes et les corrections à confirmer, et demande une reprise ; la reprise ne se corrige plus après une clôture ou un transfert confirmé | délégation du PO, C8, C20 |
 | Le syndic constate une correction des premiers titulaires, et relit seul le motif ; l'administratrice la confirme | délégation du PO, C8 |
 | L'administratrice lit d'une correction la pièce et les titulaires, pas le motif | délégation du PO, C8, **à relire** |

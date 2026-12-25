@@ -207,6 +207,14 @@ ou encore à confirmer.
 - **Un constat de correction** est une ligne de cette même table, avec sa nature, son motif et les bons titulaires, sans
   compromis, ni jour d'acte, ni jouissance. Le syndic seul relit son motif, et les corrections qu'il a remplacées
   (`corrections_remplacees`).
+- **L'auteur d'un constat** est gardé sur sa ligne, « sans suite » compris : la personne qui a agi, avec le titre employé. Pour
+  une société, c'est son représentant. Cette personne ne confirme pas (C8).
+- **L'annonce d'un titre de syndic**, ou d'un nouveau représentant, garde le jour où elle paraît et où ses courriels partent. Le
+  premier jour où ce titre permet un constat **ne se stocke pas** : il se calcule (« Constater », plus bas).
+- **« Un premier titre de syndic a été inscrit »** se déduit des titres de l'ACP, même clos. Un titre préparé et pas encore
+  confirmé ne compte pas. Un titre ne s'efface jamais : la réponse ne repasse jamais à non (B2).
+- **Un lot renuméroté** garde son identifiant : titulaires, montants et constats le suivent. **Un lot né d'une correction** se
+  reconnaît dans la chaîne des actes de base : absent de l'acte remplacé, présent dans l'acte corrigé (B2).
 - **Une détention corrigée** reste, close et citée par celle qui la corrige (`corrige`). Une lecture à une date passée montre la
   bonne personne, et dit qu'une correction a été faite depuis (FR-044).
 - **Une saisie remplacée** (inscription de l'ACP, acte de base, budget antérieur, reprise) est une ligne de plus, qui cite
@@ -268,7 +276,8 @@ ou encore à confirmer.
 Constater une vente ou une correction des premiers titulaires, la dire sans suite, la confirmer, inscrire les titulaires d'un
 lot, valider ou remplacer un acte de base, clore un exercice, inscrire ou corriger la reprise, remplacer un budget antérieur ou
 l'inscription de l'ACP, inscrire une assemblée ou changer son jour, valider ou annuler une charge, inscrire une note de crédit,
-envoyer des appels, inscrire un paiement : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de
+envoyer des appels, inscrire un paiement, inscrire, confirmer ou clore un titre de syndic, changer le représentant d'une société
+syndic : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de
 l'ACP.
 
 ```
@@ -305,13 +314,39 @@ l'ACP.
 | Lot retiré de l'acte de base et premier montant à son nom | l'acte de base | le montant est refusé : le lot n'y est plus |
 | | le montant | le lot ne se retire plus (422) |
 | Deux inscriptions de titulaires sur un lot | l'une | l'autre est refusée : le lot a déjà un titulaire (422) |
+| Titre de syndic clos et constat | la clôture du titre | le constat est refusé : le titre ne le permet plus (403) |
+| | le constat | il est inscrit, et se confirme |
+| Constat remplacé et confirmation par la même personne | l'un ou l'autre | la confirmation est refusée : cette personne a inscrit un constat du dossier (403) |
+| Premier titre de syndic et acte de base corrigé | le titre | l'acte suit la règle d'après ce titre (B2) |
+| | l'acte | il suit la règle d'avant. Le titre s'inscrit ensuite |
+| Premier titre de syndic et titulaires inscrits sans constat, sur un lot né d'une correction | le titre | l'inscription est refusée : un constat est attendu (422) |
+| | l'inscription | elle passe, et tous sont prévenus |
+| Acte de base corrigé et constat sur un lot | l'acte | le constat est vérifié sur les lots du nouvel acte |
+| | le constat | le lot ne se divise pas (422). Renuméroté, il reste le même lot : le constat se confirme ensuite |
+| Deux corrections de l'acte de base | l'une | l'autre remplace un acte qui n'est plus le dernier : refusée (409) |
+| Nom corrigé et confirmation | l'un ou l'autre | la confirmation compare au nom inscrit quand elle le lit. Refusée, elle se refait |
 
 **Inscrire des titulaires sans vente** : pour un lot sans titulaire, et lui seul. L'administratrice n'inscrit que les
 premiers. Ensuite, tout changement passe par un constat du syndic : vente, autre transfert, ou correction des premiers
 titulaires (C8). Un lot né d'une division a déjà les siens : ceux du lot divisé (B2). Aucun appel ne part tant qu'un lot n'a pas
-de titulaire (C8).
+de titulaire (C8). Après le premier titre de syndic :
 
-**Clore un exercice**, sous ce verrou, dans cet ordre :
+- un lot qui n'en a jamais eu, et qui ne naît pas d'une correction de l'acte de base, s'inscrit encore ainsi ;
+- un lot né d'une correction prend les titulaires de son lot d'origine. Sinon, il passe par un constat de correction : l'inscription
+  est refusée (422).
+
+Dans le premier cas, et pour un lot né d'une correction avant ce titre, l'annonce `titulaires_inscrits` part à tous. Elle dit le
+lot et le jour, sans nommer personne (S4).
+
+**Corriger l'acte de base** (« erreur de saisie ») : les règles sur les lots se vérifient à l'envoi, puis de nouveau à la
+**validation**, sous le verrou. Après le premier titre de syndic (B2) :
+
+1. chaque lot de l'acte remplacé est repris, ou cité par un autre (`issu_de`) : sinon 422, et le lot est nommé ;
+2. un seul lot cite l'ancien, sous un numéro neuf : c'est le même lot. Il garde identifiant, titulaires et montants ;
+3. un lot déjà inscrit en remplace un autre s'il a les mêmes titulaires, avec les mêmes droits : sinon 422, et les deux
+   lots sont nommés.
+
+**Clore un exercice**, sous ce verrou, dans cet ordre. Seul un constat inscrit la retient, jamais le délai d'un nouveau syndic (C20) :
 
 1. un exercice plus ancien est ouvert : refusé (C20) ;
 2. aucune reprise n'est inscrite : refusé (C8). Elle s'inscrit, même à zéro ;
@@ -370,11 +405,36 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
   réponse la rend à l'administratrice (`annonce_a_poster`). Le serveur ne lit dans l'ACP que ce oui ou non.
 - **Limite** : cette annonce n'est rendue qu'une fois. Si la réponse se perd, l'administratrice refait le geste.
 
+**Constater** une vente, un autre transfert ou une correction (C8) :
+
+```
+ titre de syndic en fonction ──► code récent ──► forme ──► verrou de l'ACP
+   0. le titre est relu : clos ou échu depuis ? 403
+      le premier jour permis est-il atteint ? sinon 403 titre_insuffisant, et ce jour est dit
+   1. le dossier, le lot et les dates
+   2. le constat, avec la personne qui agit ; preuve
+```
+
+- **Ce que le cas d'usage reçoit** : un `AccesAcp`, qui porte la personne, son titre et la société représentée, et le `Jour` de
+  l'`Horloge`. Jamais un jour envoyé par l'écran. Le domaine calcule le premier jour permis, à partir des titres et des annonces
+  relus sous le verrou. L'accès dit qui agit, il ne dit pas que le délai est passé.
+- **Le calcul** : quinze jours après le plus tardif de deux jours, celui de l'annonce et celui où l'ACP a son premier titulaire.
+  Jours du calendrier, heure de Bruxelles. Annonce le 1er avril : possible dès le 16.
+- **Une suite de mandats sans interruption** compte comme un seul titre : le suivant commence au plus tard le lendemain de la fin
+  du précédent, pour la même personne. Un délai en cours continue. Un titre clos pour erreur n'ouvre aucune suite. Le représentant
+  d'une société a son propre jour, celui de l'annonce de son inscription.
+- **Les courriels** : le délai part avec leur envoi. Un courriel en échec et une lettre à poster ne le retardent pas. Tant que le
+  travail de fond n'a pas essayé de les envoyer, le délai n'est pas parti, et le constat est refusé.
+- **« Sans suite »** passe par la même route, sans ce contrôle : il ne nomme personne. Ouvrir un dossier, inscrire la reprise,
+  appeler, payer et clore non plus.
+
 **Confirmer le nouveau titulaire** : un seul geste, une seule transaction. Tout passe, ou rien.
 
 ```
  verrou de l'ACP
-   0. le constat envoyé est-il le dernier ? sinon 409 etat_change, et rien ne change
+   0. la personne a-t-elle inscrit un constat de ce dossier, même remplacé ou « sans suite » ? 403 titre_insuffisant
+      le constat envoyé est-il le dernier ? sinon 409 etat_change, et rien ne change
+      les titulaires envoyés sont-ils ceux du constat ? sinon 422 regle_non_respectee
       la reprise est-elle inscrite ? une correction de ce lot attend-elle ? sinon, ou si oui, 422
       ses dates tiennent-elles encore ? l'acte est après la reprise, et pas avant la détention en cours
       sinon 422, le même refus qu'au constat
@@ -386,6 +446,14 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
    5. preuve, puis annonce
 ```
 
+- **Ce que le cas d'usage reçoit** : l'`AccesRegistre`, qui porte l'identifiant de la **personne** connectée, pas seulement sa
+  qualité d'administratrice. Il relit sous le verrou les auteurs de tous les constats du dossier. Le type ne tient pas cette
+  règle à lui seul : le domaine compare, et rend le refus. Les titres de la personne ne comptent pas.
+- **Les personnes du constat** : une comparaison d'ensembles, personne, droit et part. Ni une de plus, ni une de moins. Une fiche
+  citée au constat se compare par son identifiant. Un nom sans fiche se compare au nom de la fiche rattachée, par une seule
+  fonction du domaine : sans majuscules, accents, espaces ni traits d'union. Le refus est le même dans tous les cas. Il ne dit pas
+  quelle personne diffère.
+- **La fiche retenue** se lit par le syndic parmi les titulaires du lot, après la confirmation. Avant, aucune réponse ne la montre.
 - **Quels appels changent de mains** : un appel ordinaire parti au nom du vendeur le jour de l'acte ou après (C8), et un
   appel extraordinaire que C13 donne à l'acheteur. Un appel d'un exercice clos reste où il est. Un appel « passé »
   que le vendeur avait payé devient son avoir : son paiement reste à lui.
@@ -407,9 +475,10 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 
 ```
  verrou de l'ACP
-   0. le constat envoyé est-il le dernier ? sinon 409 etat_change
-      un exercice clos depuis l'inscription du lot, ou un transfert confirmé de ce lot ? 422
+   0. même auteur ? 403 ; constat dépassé ? 409 ; autres titulaires que ceux du constat ? 422 : comme ci-dessus
+      le lot a des titulaires, et un exercice clos depuis son inscription ou un transfert confirmé ? 422
    1. la bonne détention commence à la première inscription ; l'autre est close et citée
+      lot sans titulaire : elle commence à l'effet de l'acte qui le crée, et l'étape 2 est sans objet
    2. la personne à qui les appels s'adressent est-elle encore titulaire ? alors aucun montant ne bouge
       sinon passent à celle qui la remplace : solde de départ, roulement permanent, appels, charges
    3. ce que chacun a payé ou reçu reste à son nom : avoir, ou somme à rendre
@@ -419,7 +488,9 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 
 - **Rien n'est rendu ni appelé** au titre du roulement : la base du calcul ne change pas, seul son porteur change.
 - **Elle peut précéder la reprise.** Celle-ci s'inscrit alors au nom de la bonne personne.
-- **Lots nés d'une division** : corriger le lot divisé corrige aussi les leurs. Refusé si l'un d'eux a changé de mains (B2).
+- **Un lot sans titulaire**, né d'une correction de l'acte de base, se constate par la même route, même après une clôture (C8).
+- **Lots nés d'une division** : corriger le lot divisé corrige aussi les leurs, sauf ceux d'un lot constaté à part : il les
+  garde. Refusé si l'un d'eux a changé de mains (B2).
 - **Un constat de correction répond 201**, comme tout constat créé. Seul « sans suite » répond 200.
 
 **Limiter les demandes** (SEC-017) : l'ordre compte.
@@ -602,7 +673,7 @@ Ces gestes n'ont pas de route (FR-050,
 | Retirer un second facteur perdu | oui | la personne n'en a pas |
 | Fermer un accès, avec l'adresse vérifiée | oui | le compte de la personne n'est pas ouvert ; l'adresse manque |
 | Retirer le contenu d'une pièce déposée à tort | oui | la pièce est inconnue, ou déjà retirée |
-| Corriger l'orthographe d'un nom | oui | la personne est inconnue ; le nom est vide |
+| Corriger l'orthographe d'un nom, sur pièce | oui | la personne ou la pièce est inconnue ; la pièce est effacée ; la pièce manque ; le nom est vide |
 | Rejouer le journal après une restauration | non | le journal est absent, illisible, ou un rang manque |
 
 - **Relancer** : la même fiche, jamais une seconde, et la commande remplace le courriel de la fiche visée. L'ancien lien
@@ -658,10 +729,10 @@ Après une demande vérifiée hors du produit (A1, S5). À confirmer par un juri
 
 ### Corriger un nom
 
-Après la même vérification d'identité que pour un second facteur (A5, S5). En une transaction : le nom de la fiche, la trace, la
+Après la même vérification d'identité que pour un second facteur, sur pièce et avec un motif (A5, S5). L'orthographe seulement. En une transaction : le nom de la fiche, la trace, la
 ligne du journal, l'annonce dans chaque ACP où la personne a un titre, et l'avis à elle-même. Rien d'autre ne change dans la
 fiche : ni titre, ni lot, ni accès, ni courriel. Un document déjà produit et un acte validé gardent le nom d'alors ; le suivant
-porte le bon. Changer de personne n'est pas corriger un nom : c'est un constat, ou un autre titre.
+porte le bon. La trace cite la pièce par son identifiant. Changer de personne n'est pas corriger un nom : c'est un constat, ou un autre titre.
 
 ### Règles communes
 

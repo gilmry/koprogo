@@ -262,3 +262,13 @@ une pièce. À confirmer par un juriste avant la première donnée réelle.
 
 **Limites** : une copie déjà téléchargée est hors d'atteinte. Dans les sauvegardes, la pièce devient illisible quand la dernière
 sauvegarde de sa clé disparaît, pas avant. Qui possède le fichier peut encore montrer, par l'empreinte, que c'était lui.
+
+## Dixième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il précise le point 4 du neuvième amendement (A5, C8, S5).
+
+1. **Corriger un nom** se fait sur pièce, avec un motif, et ne touche que l'orthographe. La trace cite la pièce par son identifiant.
+   Une pièce inconnue ou effacée est refusée.
+2. **Comparer un nom** : une seule fonction du domaine, employée à la confirmation d'un constat. Majuscules, accents, espaces et
+   traits d'union ne comptent pas. Tout autre écart compte.
+3. **Un nom mal écrit** se corrige avant la confirmation : la fiche par la commande, le constat par un constat qui le remplace.

@@ -205,3 +205,19 @@ change pas.
 3. **La personne remplacée par une correction** des premiers titulaires n'a plus de titre pour ce lot. « Toutes mes données » lui
    rend ses paiements et son avoir par un seul cas d'usage, ACP par ACP, borné aux mouvements à son nom. Aucun accès à l'ACP n'est
    délivré. Cette lecture est à [relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+
+## Huitième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète le premier point de la décision : ce que le type porte, et ce que le domaine vérifie
+en plus (C8).
+
+1. **Confirmer** reçoit l'`AccesRegistre` avec l'identifiant de la personne connectée. Sous le verrou de l'ACP, le cas d'usage relit
+   les auteurs de tous les constats du dossier. Si cette personne en est, il refuse, quels que soient ses titres.
+2. **Constater** reçoit un `AccesAcp` : la personne, son titre, la société qu'elle représente. Le jour vient de l'`Horloge`. Le premier
+   jour permis se calcule sous le verrou, à partir des titres et des annonces. L'accès ne le porte pas.
+3. **L'auteur gardé** avec un constat est la personne qui a agi, jamais la société ni le titre seuls.
+
+| Où tenir « qui constate ne confirme pas » | Pour | Contre |
+|---|---|---|
+| Un droit retiré à l'ouverture de l'accès | refusé tôt | lu hors du verrou, donc dépassé si un constat arrive entre-temps |
+| **Dans le geste, sous le verrou (retenu)** | juste au moment de l'écriture | un test par cas d'usage, le type ne suffit pas |
