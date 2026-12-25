@@ -7,9 +7,11 @@
 - **Repris le 2026-12-24 après la validation croisée, par l'architecte sécurité** : coordonnées à inscrire, titulaires
   d'un même lot, commande du serveur, taille des réponses, séance sans syndic, vente en deux temps. Aucun numéro neuf.
 - **Repris le 2026-12-25 par l'architecte sécurité** : courriel à confirmer, accès fermé, textes de ces annonces, table des
-  78 stories. Aucun numéro neuf.
+  stories. Aucun numéro neuf.
 - **Complété le 2026-12-25 par l'Architecte**, au § 5 seulement : table des gestes sensibles, adresse d'une fiche, autre
   administratrice, fermeture d'un accès, restauration. Aucune exigence n'est affaiblie.
+- **Complété le 2026-12-25 par le Scrum Master**, au § 5 seulement : gestes de la commande refaits avant la réouverture, et
+  citations relevées dans les 82 stories.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -427,37 +429,38 @@ première table de ce paragraphe, et dans les précisions.
 
 | Exigence | Menace, en bref | Stories qui la citent | À ajouter |
 |---|---|---|---|
-| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.8, 3.5, 4.12, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.17, 6.3, 6.4, 6.6, 6.7, 6.11, 6.13 | 1.3, 6.14 |
+| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.8, 1.16, 3.3, 3.5, 4.12, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.17, 6.3, 6.4, 6.6, 6.7, 6.11, 6.13, 6.14 | rien |
 | SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 4.3, 4.5, 4.7, 5.2, 5.15, 6.10 | rien |
 | SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 2.8, 4.2, 4.3, 5.1, 5.4, 5.5, 5.14, 6.1, 6.2, 6.3, 6.6, 6.8, 6.11, 6.12 | rien |
 | SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4 | rien |
-| SEC-005 | garder une session volée | 1.1, 1.2, 1.4 | 1.13 |
-| SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 3.4 | rien |
-| SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 1.12, 1.13, 2.2, 2.3, 2.9, 3.2, 4.6, 4.9, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 6.8, 6.14 | 1.3 |
+| SEC-005 | garder une session volée | 1.1, 1.2, 1.4, 1.13, 1.14, 1.17 | rien |
+| SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 3.4 | rien |
+| SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 2.2, 2.3, 2.9, 3.2, 4.6, 4.9, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 6.7, 6.8, 6.14 | rien |
 | SEC-008 | couper la fin de la chaîne | 0.7, 3.2 | rien |
-| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 2.2, 5.4, 6.12, 6.13 | rien |
+| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.14, 2.2, 5.4, 6.12, 6.13 | rien |
 | SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 5.3, 5.15, 5.16 | rien |
 | SEC-011 | changer l'IBAN d'un fournisseur | 5.3, 5.5 | rien |
 | SEC-012 | déposer un fichier piégé | 1.5, 3.1 | rien |
-| SEC-013 | deviner ou faire suivre un lien | 6.5 | rien |
-| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.10, 1.12, 2.4, 3.1, 4.10, 4.11, 5.9, 6.4, 6.9, 6.10, 6.12, 6.14 | rien |
-| SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 2.7, 2.9, 3.3, 3.4, 4.4, 5.10, 5.14, 6.2, 6.5 | rien |
+| SEC-013 | deviner ou faire suivre un lien | 1.14, 6.5 | rien |
+| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.10, 1.12, 1.15, 2.4, 3.1, 4.10, 4.11, 5.9, 6.4, 6.9, 6.10, 6.12, 6.14 | rien |
+| SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 2.7, 2.9, 3.3, 3.4, 4.4, 5.10, 5.14, 6.2, 6.5, 6.7 | rien |
 | SEC-016 | faire agir une personne à son insu | 1.1 | rien |
 | SEC-017 | épuiser le serveur | 0.2, 0.7, 1.8, 3.1, 3.5, 4.12, 5.11, 6.7 | rien |
-| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 2.6, 3.4, 4.4, 5.6, 5.14, 6.2, 6.5, 6.12 | 2.4, 6.14 |
+| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 2.4, 2.6, 3.4, 4.4, 5.6, 5.14, 6.2, 6.5, 6.12, 6.14 | rien |
 | SEC-019 | changer le compte de l'ACP | 2.6, 5.6, 5.13 | rien |
-| SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 1.3, 1.6, 2.4, 3.4, 4.3, 6.10, 6.12 | 1.13 |
+| SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 1.3, 1.6, 1.14, 1.16, 2.4, 3.4, 4.3, 6.10, 6.12 | rien |
 | SEC-021 | rejouer la demande d'un autre | 0.3 | rien |
 | SEC-022 | faire exécuter un texte | 0.2, 3.3, 4.1, 4.9, 5.9 | rien |
 | SEC-023 | falsifier un vote, ou lire celui d'un voisin | 1.10, 4.7, 4.9 | rien |
-| SEC-024 | faire revenir ce qui était effacé | 0.6, 3.4, 6.7 | rien |
+| SEC-024 | faire revenir ce qui était effacé | 0.6, 1.17, 3.4, 6.7 | rien |
 | SEC-025 | obtenir un secret ou une clé | 0.5, 0.6, 0.7 | rien |
 | SEC-026 | entrer par une dépendance | 0.1, 0.7 | rien |
-| SEC-027 | taire ou noyer une annonce grave | 1.13, 2.3, 2.6, 3.3, 5.12 | 1.3 |
+| SEC-027 | taire ou noyer une annonce grave | 1.13, 1.14, 1.15, 1.16, 2.3, 2.6, 3.3, 5.12 | rien |
 | SEC-028 | ouvrir un flux non prévu | 0.7 | rien |
 
-Citations relevées dans les 78 stories le 2026-12-25. La fermeture d'un accès devient une story à part : elle cite SEC-005,
-SEC-007, SEC-009, SEC-013, SEC-015, SEC-018, SEC-020 et SEC-027. La story 1.13 garde le retrait du second facteur.
+Citations relevées dans les 82 stories le 2026-12-25, après la troisième passe du Scrum Master. La fermeture d'un accès est la
+story 1.14, et la correction d'une fiche la story 1.16 : ce qui était à ajouter à 1.3 et à 1.13 pour ces gestes y est cité.
+La réouverture après une restauration est la story 1.17. La story 1.13 garde le retrait du second facteur.
 
 ## 6. Ce qui change un flux ou un droit
 

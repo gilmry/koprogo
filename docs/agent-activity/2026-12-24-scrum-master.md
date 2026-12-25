@@ -80,3 +80,29 @@
 
 - Aucun code. Aucun juriste, aucun comptable, aucun PO n'a relu ces stories.
 - L'estimation de 64 jours n'est pas une mesure.
+
+## Troisième passe, le 2026-12-25 : fiches, accès et restauration
+
+- **Autorisé par** : la mission du coordinateur. Aucun droit nouveau. Les choix de découpe sont décidés par
+  délégation du PO.
+
+### Fait
+
+- La règle « après une restauration, les gestes de la commande se refont avant la réouverture » est écrite dans le
+  modèle, le PRD, l'architecture, l'ADR 0071 et la sécurité, par exception.
+- 82 stories. Deux étaient demandées : 1.14 (fermer un accès) et 1.15 (ajouter une administratrice).
+- Deux autres, pour ne rien porter au-delà de L. 1.16 : corriger une fiche demande l'annonce (3.3), qui vient bien
+  après l'inscription (1.3). 1.17 : la réouverture demande les gestes de 1.13 à 1.16, qui n'existent pas en 0.6.
+- Seize stories de la liste reprises, puis 1.2 après relecture contre le PRD.
+- La table « De la menace à la story » de la sécurité est relevée par un script jetable : plus rien à ajouter.
+- README, PROJET.md et la feuille de route suivent. Douze lectures attendent le PO.
+
+### Trouvé en route
+
+- Une fois le rejeu fini, qui retire la marque « pas prêt » n'était pas dit. L'architecture dit maintenant que
+  l'exploitant confirme avoir refait les gestes de la commande. À relire par l'Architecte.
+
+### Pas fait
+
+- Aucun code. Aucun juriste, aucun comptable, aucun PO n'a relu ces stories.
+- L'estimation de 67,5 jours n'est pas une mesure.

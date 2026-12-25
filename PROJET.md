@@ -66,7 +66,7 @@ kit-origine: —
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Douze lectures à relire par le PO |
-| [Epics et stories](docs/conception/stories/README.md) | 78 stories, reprises après la seconde validation, à relire |
+| [Epics et stories](docs/conception/stories/README.md) | 82 stories, reprises le 2026-12-25, à relire |
 | [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-24, après un premier FAIL. Corrections faites, à relire |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne le 2026-12-24 (PR #1177) |
@@ -165,3 +165,5 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
   matrice, architecture et ADR. Il reste la sécurité, les stories et une relecture ciblée.
 - 2026-12-24 : sécurité, puis stories reprises : 70 devenues 78. Le gate `conception` est vert. Il
   reste la relecture ciblée, puis l'accord du PO.
+- 2026-12-25 : courriel et adresse d'une fiche, accès fermé, administratrices et restauration : modèle, PRD,
+  contrat, architecture, sécurité, puis stories, 78 devenues 82. Il reste la relecture ciblée, puis l'accord du PO.
