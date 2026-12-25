@@ -244,6 +244,34 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   copropriétaires, avec ce qu'elle fonde et son PV : chacun peut réagir si elle est fausse.
   (Décidé par délégation du PO)
 
+### Une saisie ratée au démarrage
+
+Toute saisie validée du démarrage a un chemin de correction ou une limite écrite. À défaut d'une règle
+propre, elle se corrige par une nouvelle inscription de même nature, qui cite celle qu'elle remplace, sa
+pièce et un motif (A2). Un exercice clos n'en change jamais. (Proposé, pas encore accepté)
+
+| Saisie | Chemin | Jusqu'à quand | Règle |
+|---|---|---|---|
+| Nom, situation, numéro ou dates de l'ACP | nouvelle inscription, annoncée à tous | toujours ; les documents déjà sortis restent | A2 |
+| ACP inscrite en trop | aucun : elle reste, vide et sans syndic | limite de la 0.1.0 | A1 |
+| Courriel ou adresse d'une personne | l'administrateur, puis la personne | avant, puis après l'ouverture du compte | A5 |
+| Nom ou nature d'une personne | une autre fiche, puis son titre ou son lot corrigé | limite de la 0.1.0 : une fiche ne change jamais de nom | A5, C8 |
+| Lot, nature, quotités, total | le brouillon se corrige ; validé, un autre acte de base, même pièce | toujours, depuis le plus ancien exercice ouvert | B2 |
+| Premiers titulaires, droits, parts | constat de correction | première clôture ou premier transfert du lot, puis transfert rectificatif | C8 |
+| Titulaires oubliés sur un lot | l'administrateur les inscrit ; aucun appel ne part avant | toujours | C8 |
+| Mandataire d'un lot | nouvelle désignation, sur l'écrit des titulaires | toujours ; les appels déjà envoyés restent | B3 |
+| Titre d'un syndic, d'un conseiller, d'un commissaire ou d'un comptable | le clore pour « erreur de saisie », puis inscrire le bon | toujours ; les actes faits sous ce titre restent | A1, T10 |
+| Preuve du syndic | nouvelle preuve | toujours | M12 |
+| Compte bancaire de l'ACP | nouveau compte, qui sert sept jours après | toujours | C1 |
+| Début d'exercice | nouvelles règles | avant le premier appel ou la première charge ; ensuite, limite de la 0.1.0 | C20 |
+| Clé, montant de mise en concurrence | nouvelles règles, à leur date | toujours ; une charge déjà validée suit C19 | C4, C12 |
+| Reprise : date, soldes, fonds, dettes | nouvelle reprise | première clôture ou premier transfert confirmé ; ensuite, limite de la 0.1.0 | C8 |
+| Budget antérieur | nouveau budget, même PV | avant son premier appel ; ensuite, la clôture corrige l'écart | A8, C19 |
+| Contrat | nouveau contrat ; l'ancien ne fonde plus de charge | toujours ; les charges validées restent | A8, C11 |
+| Pièce déposée à tort | la bonne à côté ; la première reste | limite de la 0.1.0 | A1 |
+
+(Ce tableau : proposé, pas encore accepté, sauf ce que les règles citées disent déjà décidé)
+
 ## 6. L'acte de base et les lots
 
 - **B1.** L'acte de base se valide si la somme des quotités des lots égale son
@@ -252,6 +280,24 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   est authentique. Il suit une décision de l'assemblée, un jugement ou, avant la
   réception provisoire, le droit des premiers signataires. (Loi, 3.85 §§ 1er et 2) Il dit
   de quels lots viennent les lots nouveaux. (Décidé par délégation du PO)
+  - **Lots nés d'une division** : leurs premiers titulaires sont ceux du lot divisé, avec les mêmes
+    droits. Tout changement est un transfert. (Décidé par délégation du PO) Le mandataire reste le même.
+    Corriger les premiers titulaires du lot divisé (C8) corrige aussi ceux des lots nés de lui. C'est refusé
+    si l'un d'eux a déjà changé de mains. (Proposé, pas encore accepté)
+  - **Leurs comptes** : le solde, les appels et les paiements d'avant restent à l'ancien lot, au nom de son
+    titulaire. Les charges ordinaires se partagent au jour de l'effet, entre l'ancien lot et les nouveaux,
+    selon leurs quotités. (Proposé, pas encore accepté)
+  - **Attente et réunion** : un lot ne se divise pas tant qu'un constat l'attend. Apprise après la division,
+    une vente se constate sur chaque lot né de lui, au plus tôt au jour de la division : limite de la
+    0.1.0. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits : sinon, un
+    transfert d'abord. Un lot qui ne vient d'aucun autre reçoit ses premiers titulaires de
+    l'administrateur. (Proposé, pas encore accepté)
+  - **Erreur de saisie** : si l'acte inscrit ne dit pas ce que dit sa pièce, l'administrateur en inscrit un
+    autre, avec la même pièce et un motif, sans décision ni nouvel acte authentique. Tous les
+    copropriétaires en sont prévenus. Il vaut depuis le premier jour du plus ancien exercice ouvert. Les
+    appels envoyés, les transferts confirmés et les votes restent : la clôture corrige la part ordinaire
+    hors réserve, pas la part de réserve. Un lot saisi en trop ne se retire plus dès qu'un montant est
+    inscrit à son nom. (Proposé, pas encore accepté)
 - **B3.** Un lot en indivision ou démembré (usufruit, emphytéose, superficie, usage,
   habitation) désigne un seul mandataire. Sinon sa participation est suspendue.
   (Loi, 3.87 § 1er) L'administrateur l'inscrit, sur l'écrit des titulaires. (PO) S'il change
@@ -374,7 +420,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   nom de l'ACP. Chaque inscription d'un compte, la première comprise, est annoncée aussitôt à
   tous les copropriétaires. Le premier compte d'un fonds sert tout de suite. Un nouveau compte
   sert sept jours après son inscription, jamais plus tôt, même avec une date d'effet passée.
-  D'ici là, l'ancien reste en usage. (Décidé par délégation du PO)
+  D'ici là, l'ancien reste en usage. (Décidé par délégation du PO) Un premier compte mal saisi ne fait
+  pas exception, pour que ce délai ne se contourne pas. Limite de la 0.1.0 : l'écran conseille de ne rien
+  appeler pendant ces sept jours. Un appel déjà parti se renvoie ensuite (C3). (Proposé, pas encore
+  accepté)
 - **C2.** La réserve est due au plus tard cinq ans après la réception provisoire. Chaque année,
   elle reçoit au moins 5 % des charges ordinaires de l'exercice précédent. L'assemblée peut y
   renoncer aux quatre cinquièmes. (Loi, 3.86 § 3)
@@ -437,18 +486,54 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     clôture, il est rendu ou réclamé selon les quotités, à qui avait le lot le jour de la
     reprise. (Proposé après la signature, accepté par délégation du PO, à confirmer par un comptable)
   - **Corriger la reprise.** Une nouvelle reprise la remplace. Limite de la 0.1.0 : elle ne se corrige
-    plus dès qu'un exercice est clos ou qu'une vente est confirmée. (Décidé par délégation du PO, à
-    confirmer par un comptable)
-  - **Sans reprise inscrite.** L'ACP part de zéro, roulement permanent compris. Une vente se constate et
-    se confirme quand même. Une première reprise est alors refusée, comme une correction, dès qu'une vente
-    est confirmée ou qu'un exercice est clos. (Décidé par délégation du PO)
+    plus dès qu'un exercice est clos ou qu'un transfert est confirmé. Corriger les premiers titulaires
+    n'est pas un transfert : cela ne la fige pas. (Décidé par délégation du PO, à confirmer par un
+    comptable) Sa date n'est jamais après celle d'un appel, d'une charge ou d'un paiement déjà inscrit :
+    ils compteraient deux fois. (Proposé, pas encore accepté)
+  - **La reprise d'abord.** Un transfert se constate sans elle, mais ne se confirme qu'une fois la reprise
+    inscrite, même à zéro. Le refus le dit. Une ACP neuve inscrit une reprise à zéro : une vente n'y rend
+    et n'y appelle alors aucun roulement. (Décidé par délégation du PO) Un exercice ne se clôt pas non
+    plus sans elle : elle ne pourrait plus s'inscrire ensuite, et plus aucun transfert ne se
+    confirmerait. (Proposé, pas encore accepté)
   - **Deux jours.** Le roulement et le changement de solde se jouent au jour de l'acte. Les charges
     ordinaires se partagent au jour de la jouissance (C13). Le décompte montre les deux dates.
     (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste)
   - Le syndic constate l'acte de vente avec sa pièce, et l'administrateur confirme le nouveau
     titulaire du lot. (PO) L'administrateur n'inscrit seul que les premiers titulaires d'un lot. Dès que
-    le lot en a, tout changement passe par un constat du syndic, vente ou autre transfert. (Décidé par
-    délégation du PO)
+    le lot en a, tout changement passe par un constat du syndic : vente, autre transfert, ou correction
+    des premiers titulaires. (Décidé par délégation du PO)
+  - **Corriger les premiers titulaires.** Le syndic envoie un constat de cette nature, avec pièce et motif.
+    L'administrateur le confirme, comme une vente. La correction vaut depuis la première inscription : la
+    bonne personne prend la place de l'autre. Elle corrige aussi les droits et les parts. (Décidé par
+    délégation du PO, à confirmer par un comptable)
+    - **Ce qui passe à elle** : le solde de départ, le roulement permanent, les appels et les charges.
+      Rien n'est rendu ni réclamé au titre du roulement. (Décidé par délégation du PO, à confirmer par un
+      comptable)
+    - **Ce qui reste** : ce qu'une personne a réellement payé ou reçu reste à son nom. Si la dette est
+      partie, son paiement devient un avoir. Les votes et les actes validés restent. Les deux personnes
+      sont prévenues. (Décidé par délégation du PO, à confirmer par un comptable)
+    - **Qui a payé ?** Avant de rembourser cet avoir, le syndic regarde de quel compte l'argent est venu.
+      Un paiement inscrit au mauvais nom se corrige selon C16. Sinon la bonne personne paierait deux
+      fois. (Proposé, pas encore accepté)
+    - **Plusieurs titulaires.** Si la personne à qui les appels s'adressent (C5) reste titulaire, aucun
+      montant ne bouge et elle le reste. Sinon, tout passe à celle qui la remplace selon C5. Un mandataire
+      retiré des titulaires perd aussi ce rôle. (Proposé, pas encore accepté)
+    - **Jusqu'à quand.** Elle est refusée dès qu'un exercice est clos ou qu'un transfert de ce lot est
+      confirmé. Avant, elle peut se refaire. (Décidé par délégation du PO, à confirmer par un comptable)
+      Pour un lot inscrit plus tard, seul compte un exercice clos depuis son inscription. (Proposé, pas
+      encore accepté)
+    - **Ensuite, limite de la 0.1.0.** Un transfert rectificatif, comme pour un mauvais acheteur, inscrit
+      la bonne personne au jour de son acte ou, si cet acte n'est pas après la reprise, au jour du
+      constat. Le roulement change alors de main. (Proposé, pas encore accepté) L'argent d'avant se règle
+      entre les personnes. (Décidé par délégation du PO, à confirmer par un comptable)
+    - **Pendant l'attente.** Une correction à confirmer retient la clôture (C20) et tout transfert du même
+      lot. (Proposé, pas encore accepté)
+    - **Ce que lit la personne remplacée.** Sans autre titre, elle ne lit plus que ses paiements et son
+      avoir. (Proposé, pas encore accepté)
+  - **Depuis quand.** Les premiers titulaires portent tout depuis la reprise, et les charges datées
+    d'avant elle, quelle que soit la date d'effet saisie. Pour un lot créé ensuite, c'est depuis l'effet
+    de l'acte qui le crée (B2). Aucun appel ne part tant qu'un lot n'a pas de titulaire. (Proposé, pas
+    encore accepté)
   - **Limite de la 0.1.0, sans syndic en fonction.** Personne ne constate une vente. Elle se constate dès
     qu'un syndic, même provisoire, est désigné, et vaut au jour de l'acte. (Décidé par délégation du PO,
     à confirmer par un juriste)
@@ -470,11 +555,16 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     et l'acte tombent dans deux exercices. (Décidé par délégation du PO, à confirmer par un juriste et
     par un comptable)
   - **Charge datée d'un exercice clos, inscrite dans un exercice ouvert (C19).** Elle suit C13 à sa vraie
-    date ou sur sa vraie période, même si elle est d'avant ce premier jour. (Décidé par délégation du PO,
-    à confirmer par un comptable)
-  - **Limite de la 0.1.0, un acte d'avant la reprise.** Un acte daté d'avant la reprise des comptes n'est
-    pas géré. La confirmation revérifie toutes les dates : si la reprise a été corrigée et tombe désormais
-    après l'acte, même refus qu'au constat. (Décidé par délégation du PO)
+    date ou sur sa vraie période, même si elle est d'avant ce premier jour. Une note de crédit suit la
+    charge qu'elle corrige (C19). (Décidé par délégation du PO, à confirmer par un comptable)
+  - **Acte daté du jour de la reprise ou d'avant.** Il est refusé : l'acheteur est alors le premier
+    titulaire, inscrit ou corrigé comme tel. La confirmation revérifie toutes les dates : si la reprise a
+    été corrigée et tombe désormais ce jour-là ou après, même refus qu'au constat. (Décidé par délégation
+    du PO)
+  - **Dans l'ordre des actes.** Un transfert daté d'avant le début de la détention en cours est refusé.
+    (Décidé par délégation du PO) Un acte plus ancien, oublié, ne s'inscrit donc plus : limite de la
+    0.1.0, réglée entre les personnes. Pour les premiers titulaires, c'est la date de la reprise
+    qui compte ou, pour un lot créé ensuite, l'effet de l'acte qui le crée. (Proposé, pas encore accepté)
   - **Assemblée inscrite après le constat.** Si elle s'est tenue entre le compromis et l'acte (C13), le
     constat ne dit rien de la procuration pour elle. La confirmation est refusée et nomme l'assemblée par
     son jour. Le syndic remplace le constat. Toute autre assemblée ne bloque pas. (Décidé par délégation
@@ -527,7 +617,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     sans période va à celui qui jouissait du lot à sa date. (Proposé après la signature,
     accepté par délégation du PO, à confirmer par un comptable) La part du vendeur s'arrondit au
     centime le plus proche, l'acheteur a le reste. (Décidé par délégation du PO, à confirmer par un
-    comptable)
+    comptable) Une note de crédit garde la date ou la période de la charge qu'elle corrige, jamais la
+    sienne (C19). (Décidé par délégation du PO, à confirmer par un comptable)
   - **Extraordinaire, décidée avant le compromis.** Appelée avant le jour de l'acte, elle reste au
     vendeur. Appelée ce jour-là ou après, elle est à l'acheteur. (Loi, 3.94 § 2, 1° à 4° ; le premier
     cas s'en déduit. « Avant le compromis » : décidé par délégation du PO. Le jour même :
@@ -583,7 +674,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   (Décidé par délégation du PO) Un copropriétaire qui paie autre chose que sa part, un loyer par
   exemple, est un payeur comme un autre : sans lot, avec sa nature. (Décidé par délégation du PO,
   à confirmer par un comptable) Le payeur est donc toujours nommé : une personne extérieure à
-  l'ACP par son nom, un copropriétaire par son identifiant (A5).
+  l'ACP par son nom, un copropriétaire par son identifiant (A5). Un paiement inscrit au mauvais nom ou
+  au mauvais lot se contre-passe, puis s'inscrit de nouveau au bon : les deux lignes restent visibles
+  (A2). (Proposé, pas encore accepté)
 - **C17.** Une ACP change de régime comptable au début d'un exercice, jamais au milieu.
   (Proposé)
 - **C18.** Tout copropriétaire peut lire les contrats de l'ACP. (PO ; Loi, 3.89 § 5, 9°)
@@ -599,6 +692,13 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     paiement à celui du jour où il est fait. Un exercice clos ne reçoit plus rien : ce qui arrive
     après va sur le plus ancien exercice encore ouvert. (Proposé après la signature, accepté par
     délégation du PO, à confirmer par un comptable)
+  - **Note de crédit ou charge tardive sur un exercice clos.** Elle s'inscrit dans le plus ancien exercice
+    ouvert. La note cite la charge qu'elle corrige et en garde la date ou la période : elle revient à qui
+    avait porté cette charge. (Décidé par délégation du PO, à confirmer par un comptable) Si cette charge
+    est dans un exercice clos, la note reprend donc ses parts telles que la clôture les a faites, même
+    quand une vente a été apprise après (C8). Une note sur une charge de la réserve remonte la réserve et
+    ne va à personne. Les notes d'une charge ne dépassent jamais son montant. (Proposé, pas encore
+    accepté)
   - **Le solde d'un lot** est son solde de départ, plus ce qu'il a payé, moins ce qu'on lui a
     appelé. Il se tient par lot et par titulaire. (Décidé par délégation du PO, à confirmer par un
     comptable) Quand un lot a changé de mains, chacun de ses paiements et remboursements dit
@@ -649,6 +749,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - Un constat dont l'acte tombe après la fin de l'exercice, mais au plus tard le jour de la clôture, la
     retient aussi : un manque de travaux se demande au titulaire de ce jour-là (C19). (Décidé par
     délégation du PO, à confirmer par un comptable)
+  - Une correction des premiers titulaires qui attend sa confirmation la retient aussi : la clôture la
+    rendrait impossible (C8). Sans reprise inscrite, on ne clôt pas non plus (C8). (Proposé, pas encore
+    accepté)
 
 ### Exemples chiffrés
 
@@ -699,6 +802,29 @@ décembre au nom de Nadia, qui l'a payé.
 Nadia garde les 160,00 € de 2027 et ses appels de cette année-là. Elle reçoit 480,00 € de roulement et
 504,00 € pour l'appel de 2028, qu'Ida doit à sa place. Confirmée le 10 mars, avant la clôture, la vente
 aurait donné 164,38 € à Nadia et 4,38 € à payer à Ida pour 2027 (C13).
+
+**Les premiers titulaires corrigés (C8).** À la reprise, 14 975,00 € en banque et 25,00 € dus pour A2. Ida
+est inscrite par erreur à la place de Nadia. L'appel du premier trimestre est parti, et Ida a tout payé :
+529,00 €.
+
+| En € | Trésorerie | Lots | Roulement | Réserve | Égalité |
+|---|---:|---:|---:|---:|---:|
+| Avant la correction | 18 150,00 | 0,00 | 6 000,00 | 12 150,00 | 18 150,00 |
+| Correction confirmée | 18 150,00 | 0,00 | 6 000,00 | 12 150,00 | 18 150,00 |
+| Ida est remboursée | 17 621,00 | 529,00 | 6 000,00 | 12 150,00 | 18 150,00 |
+| Nadia paie | 18 150,00 | 0,00 | 6 000,00 | 12 150,00 | 18 150,00 |
+
+À la correction, Ida a un avoir de 529,00 € et Nadia doit 529,00 € : 25,00 € de départ et 504,00 €
+d'appel. À la fin, chacune est à 0,00 €. Aucun roulement n'a changé de main. Si l'argent venait du compte
+de Nadia, le paiement passe à son nom et personne ne verse plus rien.
+
+**Une note de crédit sur l'année close (C19).** En 2028, l'assureur rend 500,00 € sur une prime qui couvre
+2027, soit 80,00 € pour A2. Nadia vend le 15 juin 2028. À la clôture de 2028, les 80,00 € sont à elle.
+
+**Un lot divisé, puis vendu (B2).** Le 1er juillet 2027, A2 devient A2a, 100 quotités, et A2b, 60. Nadia
+vend A2b à Ida le 15 septembre. Le roulement rendu à Nadia et appelé à Ida est de 180,00 €. À la clôture,
+11 000,00 € de charges sur l'année donnent 175,29 € à Nadia, ses lots ensemble, et 15,29 € à payer à
+Ida : 160,00 € en tout, comme sans division.
 
 **Une reprise le 1er juillet 2027 (C8).** Le roulement est de 3 400,00 €, dont 3 000,00 € permanents.
 De juillet à décembre, 6 000,00 € sont appelés hors réserve et 5 500,00 € validés. Si Nadia vend en
@@ -929,6 +1055,11 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
     réclamer encore ses appels impayés, et laisser vendeur et acheteur régler cette partie entre eux ? (C8)
 38. Sans syndic en fonction, une vente attend d'être constatée. Qui convoquer entre-temps, et les votes
     émis avant ce constat restent-ils valables ? (C8)
+39. Les premiers titulaires d'un lot étaient mal inscrits. Les votes émis et les actes validés entre-temps
+    restent-ils valables ? Après une clôture, peut-on laisser les personnes régler l'argent entre elles ?
+    (C8)
+40. Une erreur de recopie de l'acte de base peut-elle se corriger sur la même pièce, sans décision de
+    l'assemblée ? (B2)
 
 ## 14. Pour le comptable
 
@@ -953,3 +1084,9 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
 11. Une vente confirmée après une clôture peut-elle ne se partager qu'à partir du plus ancien exercice
     ouvert ? Faut-il la clôture bloquée tant qu'une vente attend, et une reprise figée dès la première
     clôture ou la première vente ? (C8, C20)
+12. Quand les premiers titulaires sont corrigés, le solde de départ, les appels et les charges peuvent-ils
+    passer à la bonne personne, sans toucher au roulement ? (C8)
+13. Une note de crédit reçue après la clôture revient-elle bien à qui avait porté la charge, même s'il a
+    vendu ? (C19)
+14. Des quotités mal recopiées peuvent-elles ne se corriger que depuis le plus ancien exercice ouvert, sans
+    reprendre la part de réserve déjà appelée ? (B2)
