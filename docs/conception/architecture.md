@@ -346,7 +346,8 @@ lot et le jour, sans nommer personne (S4).
 3. un lot déjà inscrit en remplace un autre s'il a les mêmes titulaires, avec les mêmes droits : sinon 422, et les deux
    lots sont nommés.
 
-**Clore un exercice**, sous ce verrou, dans cet ordre. Seul un constat inscrit la retient, jamais le délai d'un nouveau syndic (C20) :
+**Clore un exercice**, sous ce verrou, dans l'ordre ci-dessous. Un constat inscrit retient la clôture, jamais le délai d'un nouveau
+syndic (C20) :
 
 1. un exercice plus ancien est ouvert : refusé (C20) ;
 2. aucune reprise n'est inscrite : refusé (C8). Elle s'inscrit, même à zéro ;
@@ -426,7 +427,7 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 - **Les courriels** : le délai part avec leur envoi. Un courriel en échec et une lettre à poster ne le retardent pas. Tant que le
   travail de fond n'a pas essayé de les envoyer, le délai n'est pas parti, et le constat est refusé.
 - **« Sans suite »** passe par la même route, sans ce contrôle : il ne nomme personne. Ouvrir un dossier, inscrire la reprise,
-  appeler, payer et clore non plus.
+  appeler, payer et clore n'ont pas ce contrôle non plus.
 
 **Confirmer le nouveau titulaire** : un seul geste, une seule transaction. Tout passe, ou rien.
 
@@ -729,10 +730,11 @@ Après une demande vérifiée hors du produit (A1, S5). À confirmer par un juri
 
 ### Corriger un nom
 
-Après la même vérification d'identité que pour un second facteur, sur pièce et avec un motif (A5, S5). L'orthographe seulement. En une transaction : le nom de la fiche, la trace, la
-ligne du journal, l'annonce dans chaque ACP où la personne a un titre, et l'avis à elle-même. Rien d'autre ne change dans la
+Après la même vérification d'identité que pour un second facteur, sur pièce et avec un motif (A5, S5). L'orthographe seulement.
+En une transaction : le nom de la fiche, la trace, la ligne du journal, l'annonce dans chaque ACP où la personne a un titre, et l'avis à elle-même. Rien d'autre ne change dans la
 fiche : ni titre, ni lot, ni accès, ni courriel. Un document déjà produit et un acte validé gardent le nom d'alors ; le suivant
-porte le bon. La trace cite la pièce par son identifiant. Changer de personne n'est pas corriger un nom : c'est un constat, ou un autre titre.
+porte le bon. La trace cite la pièce par son identifiant. Changer de personne n'est pas corriger un nom : c'est un constat,
+ou un autre titre.
 
 ### Règles communes
 

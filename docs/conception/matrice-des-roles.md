@@ -249,8 +249,8 @@ correction des premiers titulaires ne la fige pas (C8).
   (`constats_remplaces`) ne se lisent que par le syndic : tout autre lecteur du dossier ne voit que le dernier (C8).
 - **Constater le transfert** : le syndic. Avant la confirmation, un nouveau constat remplace le précédent. Après, il est
   refusé (C8). La réponse lui dit, assemblée par assemblée, quelle procuration est à vérifier (C13). Il peut aussi dire son
-  constat « sans suite », avec un motif que lui seul relit. Un syndic échu ne constate pas (M3). Un nouveau titre de syndic ne constate que quinze jours après son annonce ; tout le
-  reste lui est permis, « sans suite » compris (C8). Après la confirmation, le syndic voit la fiche retenue, pas avant.
+  constat « sans suite », avec un motif que lui seul relit. Un syndic échu ne constate pas (M3). Un nouveau titre de
+  syndic ne constate que quinze jours après son annonce ; tout le reste lui est permis, « sans suite » compris (C8). Après la confirmation, le syndic voit la fiche retenue, pas avant.
 - **Corriger les premiers titulaires** : la même route, le syndic seul, avec la pièce et un motif que lui seul relit. L'administratrice
   confirme. Refusé dès qu'un exercice est clos ou qu'un transfert de ce lot est confirmé, sauf pour un lot sans titulaire né d'une
   correction de l'acte de base (B2, C8).
