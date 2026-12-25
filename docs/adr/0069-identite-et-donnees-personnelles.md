@@ -224,3 +224,14 @@ Décidé **par délégation du PO**. Il complète les points 2 et 4 du sixième 
 2. **Ajouter la remplaçante avant de fermer l'accès de la dernière** est conseillé, pas obligatoire.
 3. **Après une restauration**, l'exploitant refait les gestes de la commande qui ne se rejouent pas
    ([ADR 0071](0071-livraison-a-sluis.md#troisième-amendement-du-2026-12-25)).
+
+## Huitième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Il complète le point 7 du cinquième amendement et le point 2 du sixième.
+
+1. **Créer la première administratrice** est refusé si le courriel est déjà sur la fiche d'une autre personne. Rien ne
+   change.
+2. **La création se relance aussi après un ajout**, tant que la personne ajoutée n'a pas ouvert son compte, même si une autre
+   administratrice a ouvert le sien. Elle remplace le courriel de la fiche visée, avec un motif, et n'en crée pas d'autre.
+3. **Dans tous les autres cas**, elle est refusée dès qu'un compte d'administratrice est ouvert. Une fiche dont le compte est
+   ouvert n'est jamais visée.

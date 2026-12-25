@@ -290,6 +290,8 @@ Menace : obtenir un accès d'administratrice, ou faire tomber le second facteur 
 - **Autre administratrice.** Une autre commande en ajoute, avec motif et trace, même quand il n'en reste aucune. Elle
   n'est refusée que si aucune n'a jamais été créée. Une fiche existante est visée, jamais doublée. Les administratrices en
   place reçoivent un courriel ; s'il n'en reste pas, personne n'est à prévenir.
+  Une exception : la fiche visée est celle d'une administratrice ajoutée qui n'a pas encore ouvert son compte. Un courriel
+  déjà sur la fiche d'une autre personne est refusé, à la création comme à la relance.
 - **Administratrice qui part.** La fermeture de son accès met fin à sa qualité d'administratrice. La commande avertit si c'est
   la dernière, et ferme. Pour l'unique, la création relancée la lui rend, sur la même fiche. Ses autres titres ne changent pas.
 - **Unique administratrice.** L'exploitant vérifie lui-même et l'écrit dans le motif. L'annonce ne dit pas qu'elle est la
@@ -320,7 +322,7 @@ KoproGo. » Rien ne part à un courriel à confirmer.
 | Deux créations en même temps : une réussit, l'autre est refusée et ne laisse aucune fiche | lire « aucune administratrice », puis écrire, sans contrainte en base |
 | Deux retraits en même temps : un retrait, une trace, une annonce par ACP | annoncer avant de relire l'état |
 | Retrait ou relance sans motif : refusé, rien n'a changé | rendre le motif facultatif |
-| Relance : la même fiche, l'ancien lien refusé, une ligne de trace. Compte d'administratrice ouvert : refusée | créer une seconde fiche ; ne pas regarder si un compte est ouvert |
+| Relance : la même fiche, l'ancien lien refusé, une ligne de trace. Compte d'administratrice ouvert : refusée, sauf pour une administratrice ajoutée qui n'a pas ouvert le sien | créer une seconde fiche ; ne pas regarder si un compte est ouvert |
 | Une seconde administratrice est ajoutée : motif, trace, et courriel à celles en place. Sans motif : refusé | oublier le courriel ; rendre le motif facultatif |
 | Il en existe une : créer la première est refusé, même en même temps qu'un ajout | laisser la création passer si aucun compte n'est ouvert, sur une autre fiche |
 | Nadia, copropriétaire, devient administratrice : une seule fiche, ses titres inchangés. Elle n'inscrit rien à son nom (S3) | créer une seconde fiche |

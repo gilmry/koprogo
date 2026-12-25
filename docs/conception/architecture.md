@@ -479,15 +479,16 @@ Ces gestes n'ont pas de route (FR-050,
 
 | Geste | Motif | Refusé si |
 |---|---|---|
-| Créer la première administratrice | non | il en existe une |
-| Relancer cette création, avec un autre courriel | oui | un compte d'administratrice est ouvert |
+| Créer la première administratrice | non | il en existe une ; le courriel est sur la fiche d'une autre personne |
+| Relancer cette création, avec un autre courriel | oui | le compte de la fiche visée est ouvert ; une autre administratrice a un compte ouvert, et la fiche visée n'est pas celle d'une administratrice ajoutée qui n'a pas encore ouvert le sien ; le courriel est sur la fiche d'une autre personne |
 | Ajouter une autre administratrice | oui | aucune n'a jamais été créée ; le courriel est sur la fiche d'une autre personne |
 | Retirer un second facteur perdu | oui | la personne n'en a pas |
 | Fermer un accès, avec l'adresse vérifiée | oui | le compte de la personne n'est pas ouvert ; l'adresse manque |
 | Rejouer le journal après une restauration | non | le journal est absent, illisible, ou un rang manque |
 
-- **Relancer** : la même fiche, jamais une seconde. L'ancien lien est annulé, un nouveau part. Cela vaut aussi quand le
-  courriel a été effacé après quatre-vingt-dix jours, et pour l'unique administratrice dont l'accès a été fermé.
+- **Relancer** : la même fiche, jamais une seconde, et la commande remplace le courriel de la fiche visée. L'ancien lien
+  est annulé, un nouveau part. Cela vaut aussi quand le courriel a été effacé après quatre-vingt-dix jours, et pour
+  l'unique administratrice dont l'accès a été fermé.
 - **Ajouter une administratrice** : si la personne a déjà une fiche, la commande la vise et n'en crée pas d'autre. Sinon elle
   en crée une, avec un courriel à confirmer. Les administratrices en place sont prévenues par courriel. La commande marche
   aussi quand il n'en reste aucune : motif et trace restent obligatoires, et personne n'est à prévenir.
