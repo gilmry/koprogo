@@ -570,18 +570,22 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-011 : Figer l'acte de base
 - **En tant qu'**administratrice, **je veux** valider l'acte, **afin que** plus personne
   ne le change en silence.
-- **Règles** : B1, A1, A3. **Loi** : 3.85 § 1. **Brief** : capacités 1 et 3.
+- **Règles** : B1, B2, A1, A3. **Loi** : 3.85 § 1. **Brief** : capacités 1 et 3.
 - **Critères** :
   - Avec un total de 999 sur 1 000, la validation est refusée et dit qu'il manque 1.
   - Une fois validé, l'acte est en lecture seule, et la preuve est inscrite. Une erreur vue ensuite se
     corrige par un autre acte (FR-012). Valider est un geste sensible (FR-003).
+  - Après le premier titre de syndic, Sofia ne valide pas l'acte dont elle a écrit ou corrigé le
+    brouillon : Rosa le fait (FR-012). Avant ce titre, Sofia écrit et valide seule. (Décidé par délégation
+    du PO)
 - **Tests** :
   - `@happy` : 1 000 sur 1 000.
   - `@negative` : 999, puis 1 001.
   - `@edge` : total de 10 000, accepté si les lots font 10 000, refusé s'ils font 9 999 ; deux
     validations en même temps, une seule passe, l'autre dit que l'acte a changé.
   - `@security` : une écriture directe en base sur un acte validé échoue ; valider avec un code de plus de
-    quinze minutes est refusé et l'acte reste un brouillon.
+    quinze minutes est refusé et l'acte reste un brouillon ; après le premier titre de syndic, valider
+    l'acte qu'on a écrit ou corrigé est refusé et l'acte reste un brouillon.
 
 #### FR-012 : Remplacer l'acte de base
 - **En tant qu'**administratrice, **je veux** inscrire un acte modificatif, **afin de**
@@ -615,10 +619,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     un constat de correction de Bruno, que Sofia confirme (FR-043). Ce constat reste possible après une
     clôture. L'écran le dit avant la validation de l'acte. Avant ce titre, Sofia les inscrit (FR-013).
     (Décidé par délégation du PO)
-  - **Qui écrit un acte ne le valide pas.** Après ce premier titre, si l'acte change la liste des lots,
-    leur nature, leurs quotités ou le total, qui a écrit ou corrigé son brouillon ne le valide pas. Cela
-    vaut pour l'acte modificatif et pour l'erreur de saisie. Sofia écrit, Rosa valide. Si toutes ont touché
-    au brouillon, l'une en écrit un nouveau et une autre le valide. (Décidé par délégation du PO)
+  - **Qui écrit un acte ne le valide pas.** Après ce premier titre, tout acte de base est validé par une
+    autre personne que celle qui a écrit ou corrigé son brouillon, même si seule la date d'effet change.
+    Cela vaut pour l'acte modificatif et pour l'erreur de saisie. Sofia écrit, Rosa valide. Si toutes ont
+    touché au brouillon, l'une en écrit un nouveau et une autre le valide. (Décidé par délégation du PO)
   - **Un numéro, un lot.** Un numéro de l'acte remplacé désigne le même lot dans l'acte qui le remplace.
     Dire d'où vient un lot ne donne jamais ce numéro à un autre. Un lot réuni à un autre peut garder le
     sien. Si deux numéros étaient échangés, on corrige la nature et les quotités, puis les titulaires par
@@ -654,7 +658,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     titulaires ; retrait d'un lot déjà appelé ; premiers titulaires inscrits sur A2a, refusé : il en a
     déjà ; après le titre de Bruno, lot retiré sans dire lequel le remplace, ou remplacé par un lot qui a
     d'autres titulaires ou d'autres droits, refusé et rien ne change ; après ce titre, Sofia valide l'acte
-    qu'elle a écrit, ou dont elle a corrigé le brouillon, refusé et le brouillon reste ; Sofia inscrit
+    qu'elle a écrit, ou dont elle a corrigé le brouillon, même pour la seule date d'effet, refusé et le
+    brouillon reste ; Sofia inscrit
     seule les titulaires d'un lot neuf, refusé ; numéro A2 donné à un lot qui vient de B1, refusé.
   - `@edge` : effet pendant une assemblée convoquée : elle garde les quotités du jour de la séance ; les
     deux exemples, chacun avec ses montants ; correction des premiers titulaires de A2 après la division,
@@ -666,7 +671,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     titre de Bruno clos depuis, les mêmes règles valent ; avant ce titre, Sofia écrit et valide seule, et
     inscrit les titulaires d'un lot neuf ; brouillon écrit avant ce titre, validé après : une autre
     personne le valide ; Sofia et Rosa ont toutes deux touché au brouillon, Sofia en écrit un nouveau et
-    Rosa le valide ; seule la date d'effet change, Sofia valide ; numéros G1 et G2 échangés : nature et
+    Rosa le valide ; seule la date d'effet change, Sofia l'a écrit, Rosa le valide ; numéros G1 et G2 échangés : nature et
     quotités corrigées, puis les titulaires de chacun par un constat ; A1 et A2 réunis sous le numéro A1,
     accepté ; lot neuf constaté après une clôture, accepté ; mandat de Bruno échu, le lot neuf attend le
     constat du syndic suivant.

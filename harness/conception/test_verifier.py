@@ -581,6 +581,160 @@ class Conception(unittest.TestCase):
 
         self.vu(self.parcours(jamais), "aucun constat à confirmer")
 
+    def rang(self, etapes, fin, par=None, **envoie):
+        """Le rang de la première étape de cette route qui envoie ces champs."""
+        return next(
+            i for i, e in enumerate(etapes)
+            if e.get("appel", "").endswith(fin) and par in (None, e["qui"])
+            and envoie.items() <= e.get("envoie", {}).items()
+        )  # fmt: skip
+
+    def test_parcours_deux_administratrices(self):
+        def sans_rosa(_, doc):
+            doc["administratrices"].remove("rosa")
+
+        self.vu(self.parcours(sans_rosa), "rosa agit sans titre")
+        self.vu(self.abime(12, "/validation", qui="omar"), "omar agit sans titre")
+
+    def test_parcours_qui_ecrit_un_acte_ne_le_valide_pas(self):
+        self.vu(self.abime(12, "/validation", qui="sofia"), "sofia a écrit ou corrigé base_2")
+
+        def corrige(par):
+            def faire(etapes, _):
+                i = self.rang(etapes[12], "/validation")
+                etapes[12].insert(i, {
+                    "qui": par, "appel": "PUT /acps/{acp}/actes-de-base/{acte}",
+                    "chemin": {"acte": "base_2"}, "envoie": {"piece": "acte_modificatif"},
+                })  # fmt: skip
+
+            return self.parcours(faire)
+
+        self.vu(corrige("rosa"), "rosa a écrit ou corrigé base_2")
+        self.assertEqual(corrige("sofia"), [])
+
+    def test_parcours_nouveau_brouillon(self):
+        # B2 : toutes deux ont touché au brouillon. L'une en écrit un nouveau, l'autre le valide.
+        def faire(etapes, _):
+            i = self.rang(etapes[12], "/actes-de-base", "sofia", remplace="base")
+            etapes[12][i + 1:i + 1] = [
+                {"qui": "sofia", "transmet": ["acte_modificatif", "base_2"], "a": "rosa"},
+                {"qui": "rosa", "appel": "PUT /acps/{acp}/actes-de-base/{acte}",
+                 "chemin": {"acte": "base_2"}, "envoie": {"piece": "acte_modificatif"}},
+                copy.deepcopy(etapes[12][i]),
+            ]  # fmt: skip
+            lit = {"qui": "rosa", "appel": "GET /acps", "recoit": {"elements.identifiant": "acp"}}
+            etapes[12].insert(i + 1, lit)
+
+        self.assertEqual(self.parcours(faire), [])
+
+    def test_parcours_brouillon_d_avant_le_premier_titre(self):
+        # B2 : c'est le jour de la validation qui compte. Avant le titre, Sofia valide seule.
+        def faire(etapes, _):
+            valide = etapes[1].pop(self.rang(etapes[1], "/validation"))
+            etapes[1].append(valide)
+
+        self.vu(self.parcours(faire), "sofia a écrit ou corrigé base,")
+
+    def test_parcours_pv_anterieur(self):
+        # T10 : jusqu'au premier titre de syndic. Ensuite, une autre administratrice.
+        def bruno_d_abord(par):
+            def faire(etapes, _):
+                bruno = etapes[1].pop(self.rang(etapes[1], "/titres", personne="bruno"))
+                i = self.rang(etapes[1], "/titres")
+                etapes[1].insert(i, bruno)
+                for e in etapes[1][i + 1:]:
+                    if e.get("appel", "").endswith("/titres"):
+                        e["qui"] = par
+
+            return [x for x in self.parcours(faire) if "ne connaît pas" not in x]
+
+        vus = bruno_d_abord("sofia")
+        self.assertEqual(len([x for x in vus if "sofia a préparé ce titre" in x]), 3, vus)
+        self.assertEqual(bruno_d_abord("rosa"), [])
+
+    def test_parcours_qui_prepare_ne_confirme_pas(self):
+        # T10 : tenir la séance, déposer son PV, préparer la délégation.
+        def prepare(numero, fin, rang=0):
+            def faire(etapes, _):
+                les = [e for e in etapes[numero] if e.get("appel", "").endswith(fin)]
+                les[rang]["qui"] = "sofia"
+
+            return self.parcours(faire)
+
+        for fin, rang in (
+            ("/ouverture", 0), ("/presences", 0), ("/vote", 0), ("/vote", -1), ("/proces-verbal", 0),
+            ("/signature", 0), ("/pieces", -1),
+        ):  # fmt: skip
+            with self.subTest(fin=fin, rang=rang):
+                vus = prepare(2, fin, rang)
+                self.vu(vus, "sofia a préparé ce titre, et ne le confirme pas (t_claire)")
+        self.vu(prepare(6, "/ouverture"), "sofia a préparé ce titre")
+        for numero, titre in ((5, "t_aide"), (9, "t_anne")):
+            with self.subTest(numero=numero):
+                self.vu(prepare(numero, "/delegations"), f"ne le confirme pas ({titre})")
+
+    def test_parcours_titre_inscrit_sans_citer_celui_qui_est_prepare(self):
+        def faire(etapes, _):
+            self.etape(etapes[2], "/ouverture")["qui"] = "sofia"
+            e = etapes[5][self.rang(etapes[5], "/titres", personne="claire")]
+            del e["envoie"]["a_confirmer"]
+
+        self.vu(self.parcours(faire), "sofia a préparé ce titre, et ne le confirme pas (pv)")
+
+    def test_parcours_requete_puis_titre(self):
+        def faire(par, fin):
+            def abime(etapes, _):
+                self.etape(etapes[11], fin)["qui"] = par
+                etapes[11] += [{
+                    "qui": "sofia", "appel": "POST /acps/{acp}/titres",
+                    "envoie": {"personne": "lin", "piece": "pv"}, "recoit": {"identifiant": "t_neuf"},
+                }]  # fmt: skip
+
+            return self.parcours(abime)
+
+        for fin in ("/pieces", "/requetes"):
+            with self.subTest(fin=fin):
+                self.vu(faire("sofia", fin), "sofia a préparé ce titre")
+        self.assertFalse([x for x in faire("nadia", "/requetes") if "a préparé" in x])
+
+    def test_parcours_titre_ne_d_un_jugement(self):
+        # T10 : un jugement déposé n'est pas un titre préparé. Toute autre pièce, si.
+        def nomme(piece):
+            def faire(etapes, _):
+                etapes[12] += [
+                    {"qui": "sofia", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "roi"},
+                     "selon": "S1, S4"},
+                    {"qui": "sofia", "appel": "POST /acps/{acp}/titres",
+                     "envoie": {"personne": "omar", "piece": piece}, "recoit": {"identifiant": "t_neuf"}},
+                ]  # fmt: skip
+
+            return self.parcours(faire)
+
+        self.assertEqual(nomme("jugement"), [])
+        self.vu(nomme("roi"), "sofia a préparé ce titre, et ne le confirme pas (roi)")
+
+    def test_acte_de_base_une_seule_regle(self):
+        # B2 : tout acte de base, sans liste de champs, dans le modèle, le PRD et le contrat.
+        regle = "tout acte de base est validé par une autre personne"
+        self.assertEqual(v.verifier_validation(self.api, self.modele, self.prd), [])
+
+        def sans(texte):
+            self.assertRegex(texte, regle.replace(" ", r"\s+"))
+            return re.sub(regle.replace(" ", r"\s+"), "un acte est validé par une autre personne", texte)
+
+        self.vu(v.verifier_validation(self.api, sans(self.modele), self.prd), "modèle, B2")
+        self.vu(v.verifier_validation(self.api, self.modele, sans(self.prd)), "PRD, FR-012")
+        liste = regle + ", si les quotités changent"
+        base = "/acps/{acp}/actes-de-base"
+        for route in (f"POST {base}", f"PUT {base}/{{acte}}", f"POST {base}/{{acte}}/validation"):
+            with self.subTest(route=route):
+                self.setUp()
+                op = next(op for ou, op in v.operations(self.api) if v.court(ou) == route)
+                op["description"] = sans(op["description"])
+                self.vu(v.verifier_validation(self.api, self.modele, self.prd), route)
+                op["description"] = liste
+                self.vu(v.verifier_validation(self.api, self.modele, self.prd), route)
+
     def test_parcours_quinze_jours(self):
         # C8 : un constat dit que le délai du titre est passé. « Sans suite » n'attend pas.
         for numero in (7, 9):
@@ -1640,9 +1794,10 @@ class Conception(unittest.TestCase):
                     self.setUp()
                     ops = {v.court(r): op for r, op in v.operations(self.api)}
                     statut, nom = ou.split()
-                    noeud = ops[route]["requestBody"]
-                    if statut != "demande":
-                        noeud = ops[route]["responses"][statut]
+                    noeud = (
+                        ops[route]["requestBody"] if statut == "demande"
+                        else ops[route]["responses"][statut]
+                    )  # fmt: skip
                     del noeud["content"]["application/json"]["examples"][nom]
                     self.vu(v.verifier_contrat(self.api), f"{route} : exemple « {nom} » attendu")
 

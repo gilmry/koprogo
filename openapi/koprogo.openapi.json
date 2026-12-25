@@ -3206,7 +3206,7 @@
             }
           }
         },
-        "description": "Un lot ne se divise pas tant qu'un constat l'attend. Les lots nés d'une division ont les titulaires et le mandataire du lot divisé. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits. Un lot déjà cité par un montant ne se retire plus : limite de la 0.1.0 (B2). Erreur de saisie, dès qu'un premier titre de syndic a été inscrit, même clos depuis : un lot garde ses titulaires, et ne se retire pas sans qu'un lot le cite dans « issu_de ». Un lot retiré que cite un seul lot, au numéro neuf, est ce même lot, renuméroté : il garde ses titulaires et ses montants. Un lot né de la correction a les titulaires de son lot d'origine. Un lot déjà inscrit peut en remplacer un autre, s'il a les mêmes titulaires, avec les mêmes droits. Avant ce premier titre, l'administratrice inscrit les titulaires, et tous les copropriétaires en sont prévenus (B2). Après le premier titre de syndic, provisoire compris, même clos depuis, un lot neuf, qui ne vient d'aucun autre, reçoit ses premiers titulaires par un constat de correction du syndic, confirmé : l'écran le dit avant la validation (B2, C8). Un numéro de l'acte remplacé désigne le même lot : « issu_de » ne l'attribue pas à un autre. Un lot réuni à un autre peut garder le sien (B2). Qui écrit ce brouillon ne le valide pas, si la liste des lots, leur nature, leurs quotités ou le total changent (B2)."
+        "description": "Un lot ne se divise pas tant qu'un constat l'attend. Les lots nés d'une division ont les titulaires et le mandataire du lot divisé. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits. Un lot déjà cité par un montant ne se retire plus : limite de la 0.1.0 (B2). Erreur de saisie, dès qu'un premier titre de syndic a été inscrit, même clos depuis : un lot garde ses titulaires, et ne se retire pas sans qu'un lot le cite dans « issu_de ». Un lot retiré que cite un seul lot, au numéro neuf, est ce même lot, renuméroté : il garde ses titulaires et ses montants. Un lot né de la correction a les titulaires de son lot d'origine. Un lot déjà inscrit peut en remplacer un autre, s'il a les mêmes titulaires, avec les mêmes droits. Avant ce premier titre, l'administratrice inscrit les titulaires, et tous les copropriétaires en sont prévenus (B2). Après le premier titre de syndic, provisoire compris, même clos depuis, un lot neuf, qui ne vient d'aucun autre, reçoit ses premiers titulaires par un constat de correction du syndic, confirmé : l'écran le dit avant la validation (B2, C8). Un numéro de l'acte remplacé désigne le même lot : « issu_de » ne l'attribue pas à un autre. Un lot réuni à un autre peut garder le sien (B2). Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2)."
       },
       "get": {
         "operationId": "get_acps_acp_actes_de_base",
@@ -3602,7 +3602,7 @@
             }
           }
         },
-        "description": "Corriger un brouillon. Les règles et les refus sont ceux de l'envoi. Après le premier titre de syndic, qui corrige ce brouillon ne le valide pas, si la liste des lots, leur nature, leurs quotités ou le total changent (B2)."
+        "description": "Corriger un brouillon. Les règles et les refus sont ceux de l'envoi. Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2)."
       }
     },
     "/api/v1/acps/{acp}/actes-de-base/{acte}/validation": {
@@ -3612,7 +3612,7 @@
           "Statuts et lots"
         ],
         "summary": "Figer un acte de base",
-        "description": "Si l'acte modificatif cite une décision antérieure, tous les copropriétaires sont prévenus dans la même transaction (A8). Après le premier titre de syndic, si l'acte change la liste des lots, leur nature, leurs quotités ou le total, qui a écrit ou corrigé le brouillon ne le valide pas : une autre administratrice le fait. Si toutes y ont touché, l'une en écrit un nouveau et une autre le valide (B2). Valider un acte de base est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
+        "description": "Si l'acte modificatif cite une décision antérieure, tous les copropriétaires sont prévenus dans la même transaction (A8). Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2). Avant ce titre, une administratrice écrit et valide seule. Si toutes y ont touché, l'une en écrit un nouveau et une autre le valide (B2). Valider un acte de base est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
         "x-exigences": [
           "FR-011",
           "FR-012",

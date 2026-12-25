@@ -287,7 +287,7 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Décidé par dél
 | Courriel ou adresse d'une personne | l'administrateur, puis la personne | avant, puis après l'ouverture du compte | A5 |
 | Nom d'une personne, mal écrit | la commande du serveur corrige l'orthographe sur la fiche | toujours ; les actes validés et les PV gardent le nom d'alors | A5, S5 |
 | Mauvaise personne, ou nature fausse | une autre fiche, puis son titre ou son lot corrigé | comme ce titre ou ce lot | A5, C8 |
-| Lot, nature, quotités, total | le brouillon se corrige ; validé, un autre acte de base, même pièce, qu'un autre administrateur valide après le premier titre de syndic ; les titulaires restent | toujours, depuis le plus ancien exercice ouvert | B2 |
+| Lot, nature, quotités, total, date d'effet | le brouillon se corrige ; validé, un autre acte de base, même pièce, qu'un autre administrateur valide après le premier titre de syndic ; les titulaires restent | toujours, depuis le plus ancien exercice ouvert | B2 |
 | Premiers titulaires, droits, parts | constat de correction, après les quinze jours du syndic | première clôture ou premier transfert du lot, puis transfert rectificatif | C8 |
 | Titulaires oubliés sur un lot | l'administrateur les inscrit, annoncé à tous après le premier titre de syndic ; pour un lot ajouté à l'acte de base depuis ce titre, un constat du syndic ; aucun appel ne part avant | toujours | B2, C8 |
 | Mandataire d'un lot | nouvelle désignation, sur l'écrit des titulaires, annoncée à chacun d'eux | toujours ; les appels déjà envoyés restent | B3 |
@@ -328,11 +328,11 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Décidé par dél
     l'administrateur les inscrit. (Décidé par délégation du PO)
   - **Premier titre de syndic** : le premier inscrit pour l'ACP, provisoire compris, même clos depuis. Un
     titre à confirmer ne compte pas. (Décidé par délégation du PO)
-  - **Qui écrit un acte ne le valide pas.** Après ce premier titre, si un acte change la liste des lots,
-    leur nature, leurs quotités ou le total, qui a écrit ou corrigé son brouillon ne le valide pas. Un autre
-    administrateur le fait ; au besoin, il est ajouté selon S5. Cela vaut pour l'acte modificatif et pour
-    l'erreur de saisie. (Décidé par délégation du PO) Si tous ont touché au brouillon, l'un d'eux en écrit
-    un nouveau et un autre le valide. (Décidé par délégation du PO)
+  - **Qui écrit un acte ne le valide pas.** Après ce premier titre, tout acte de base est validé par une
+    autre personne que celle qui a écrit ou corrigé son brouillon, même si seule la date d'effet change. Un
+    autre administrateur le fait ; au besoin, il est ajouté selon S5. Cela vaut pour l'acte modificatif et
+    pour l'erreur de saisie. Si tous ont touché au brouillon, l'un d'eux en écrit un nouveau et un autre le
+    valide. (Décidé par délégation du PO)
   - **Un numéro, un lot** : un numéro présent dans l'acte remplacé désigne toujours le même lot dans l'acte
     qui le remplace. Dire d'où vient un lot ne donne jamais ce numéro à un autre. Un lot réuni à un autre
     peut garder le sien. Si deux numéros étaient échangés, on corrige la nature et les quotités, puis les

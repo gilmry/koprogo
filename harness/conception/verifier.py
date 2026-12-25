@@ -66,6 +66,7 @@ EXEMPLES_EXIGES = {
         "422 deux_choses": "champ_invalide",
         "422 compte_ouvert": "regle_non_respectee",
         "422 courriel_deja_pris": "regle_non_respectee",
+        "422 fiche_d_une_administratrice": "regle_non_respectee",
     },
     "POST /acps/{acp}/lots/{lot}/detentions": {
         "409 constat_remplace": "etat_change",
@@ -86,6 +87,16 @@ EXEMPLES_EXIGES = {
         "demande lot_renumerote": None,
         "422 lot_sans_remplacant": "regle_non_respectee",
         "422 remplacant_different": "regle_non_respectee",
+        "422 numero_repris": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/actes-de-base/{acte}/validation": {
+        "403 acte_par_la_meme_personne": "titre_insuffisant",
+    },
+    "POST /acps/{acp}/titres": {
+        "403 titre_prepare_par_la_meme_personne": "titre_insuffisant",
+    },
+    "POST /acps/{acp}/lots/{lot}/mandataire": {
+        "403 mandataire_pour_soi": "titre_insuffisant",
     },
     "POST /acps/{acp}/ventes/{vente}/transfert": {
         "demande correction": None,
@@ -128,15 +139,18 @@ EXEMPLES_EXIGES = {
         "422 lot_sans_titulaire": "regle_non_respectee",
     },
 }
-# Ce que l'ACP ou la personne apprend toujours (A2, A8, B2, C8, S4, S5).
+# Ce que l'ACP ou la personne apprend toujours (A2, A7, A8, B2, B3, C8, C16, S4, S5).
 ANNONCES = (
     "adresse_modifiee", "courriel_modifie", "acces_ferme", "second_facteur_retire", "piece_retiree",
     "nom_corrige", "titulaires_corriges", "inscription_corrigee", "acte_de_base_corrige",
-    "budget_corrige", "titulaires_inscrits",
+    "budget_corrige", "titulaires_inscrits", "mandataire_inscrit", "decision_annulee",
+    "paiement_contre_passe",
 )  # fmt: skip
 # C8 : un nouveau titre de syndic attend quinze jours avant son premier constat.
 DELAI_DU_SYNDIC = timedelta(days=15)
 APRES_LE_DELAI = "quinze jours après l'annonce du titre"
+# T10 : ces gestes tiennent la séance. Qui en fait un ne confirme pas le titre qui en naît.
+TENIR_LA_SEANCE = {"ouverture", "presences", "vote", "proces-verbal", "signature"}
 # C8, B2 : ce que chaque exemple de correction montre. Le contrat ne dit pas si la reprise est
 # inscrite : c'est ici que cela se lit, jamais dans le jour du constat.
 SITUATIONS_DE_CORRECTION = {
@@ -453,6 +467,28 @@ def verifier_gestes_sensibles(api, prd, securite):
     dites = set(re.findall(r"`((?:POST|PUT|DELETE) /[^`]+)`", table))
     ecarts += [f"securite.md : {r} absent des gestes sensibles" for r in sorted(routes - dites)]
     ecarts += [f"securite.md : {r} en trop dans les gestes sensibles" for r in sorted(dites - routes)]
+    return ecarts
+
+
+def verifier_validation(api, modele, prd):
+    """B2 : après le premier titre de syndic, tout acte de base est validé par une autre personne."""
+    base = "/acps/{acp}/actes-de-base"
+    titre = "**Qui écrit un acte ne le valide pas.**"
+    dits = {
+        ou: texte.partition(titre)[2].partition("\n  - **")[0]
+        for ou, texte in (("modèle, B2", modele), ("PRD, FR-012", prd))
+    }
+    for ou, op in operations(api):
+        if court(ou) in (f"POST {base}", f"PUT {base}/{{acte}}", f"POST {base}/{{acte}}/validation"):
+            dits[court(ou)] = op.get("description", "")
+    ecarts = []
+    for ou, texte in dits.items():
+        texte = re.sub(r"\s+", " ", texte)
+        phrase = re.search(r"[^.]*\btout acte de base est validé par une autre personne[^.]*\.", texte)
+        if not phrase:
+            ecarts.append(f"{ou} : ne dit pas que tout acte de base est validé par une autre personne")
+        elif re.search(r"(?<!même )\bsi\b", phrase[0]):
+            ecarts.append(f"{ou} : une condition de trop sur la validation d'un acte de base")
     return ecarts
 
 
@@ -911,6 +947,7 @@ def verifier_parcours(doc, api, matrice, modele, prd):
     savoirs, en_cours = {}, set()
     tenus = {}  # par parcours : les lots qui ont un titulaire
     dossiers = {}  # par parcours et par vente : qui a constaté, et les personnes du dernier constat
+    traces = {}  # par parcours : qui a écrit ou préparé quoi (T10, B2)
 
     def permis(ou, qui, etape, route):
         """La case de la matrice, pour le titre annoncé ou pour l'administratrice."""
@@ -920,7 +957,7 @@ def verifier_parcours(doc, api, matrice, modele, prd):
         if qui in doc["sans_compte"]:
             return [] if "lien" in str(case) else [f"{ou} : {qui} n'a pas de compte"]
         if isinstance(case, str):
-            if case == "l'administratrice" and qui != doc["administratrice"]:
+            if case == "l'administratrice" and qui not in doc["administratrices"]:
                 return [f"{ou} : réservé à l'administratrice"]
             return []
         if "titre" in etape:
@@ -928,7 +965,7 @@ def verifier_parcours(doc, api, matrice, modele, prd):
             if titre.get("personne") != qui:
                 return [f"{ou} : {etape['titre']} n'est pas à {qui}"]
             role = titre["role"]
-        elif qui != doc["administratrice"]:
+        elif qui not in doc["administratrices"]:
             return [f"{ou} : {qui} agit sans titre"]
         else:
             role = "depannage" if "depannage" in etape else "admin"
@@ -973,6 +1010,47 @@ def verifier_parcours(doc, api, matrice, modele, prd):
                     yield f"{ou} : pas les personnes du constat, {', '.join(sorted(personnes))}"
             tenus[numero].add(lot)
 
+    def separer(ou, etape, numero):
+        """T10, B2 : qui prépare un titre ne le confirme pas, qui écrit un acte ne le valide pas."""
+        qui, envoie, recoit = etape["qui"], etape.get("envoie", {}), etape.get("recoit", {})
+        chemin, trace = etape.get("chemin", {}), traces[numero]
+        auteurs, seances = trace["auteurs"], trace["seances"]
+        verbe, fin = etape["appel"].split(" ")[0], etape["appel"].rsplit("/", 1)[1]
+        neuf, piece = recoit.get("identifiant"), envoie.get("piece")
+        if verbe == "POST" and fin in ("pieces", "delegations", "actes-de-base", "requetes", "assemblees"):
+            for x in liste(neuf or ()):
+                # La requête et son écrit ont déjà un auteur. L'assemblée qui en vient les garde.
+                source = {"requetes": piece, "assemblees": envoie.get("requete")}.get(fin)
+                auteurs[x] = auteurs.get(source, set()) | ({qui} if fin != "assemblees" else set())
+                seances.pop(x, None)
+        elif fin == "{acte}" and verbe == "PUT":
+            auteurs.setdefault(chemin.get("acte"), set()).add(qui)
+        elif fin == "validation" and "acte" in chemin:
+            if trace["syndics"] and qui in auteurs.get(chemin["acte"], ()):
+                yield f"{ou} : {qui} a écrit ou corrigé {chemin['acte']}, et ne le valide pas"
+        elif fin in TENIR_LA_SEANCE and "assemblee" in chemin:
+            ag = chemin["assemblee"]
+            auteurs.setdefault(ag, set()).add(qui)
+            if fin == "signature":
+                auteurs[ag] |= auteurs.get(piece, set())
+                seances[piece] = ag
+            for titre in liste(recoit.get("titres_a_confirmer", ())):
+                seances[titre] = ag
+        elif fin == "jugements":
+            trace["jugements"].add(piece)
+        elif etape["appel"] == "POST /acps/{acp}/titres":
+            prepare = envoie.get("a_confirmer")
+            for x in filter(None, (prepare, piece)):
+                # Un jugement, jamais. Une autre pièce déposée, dès le premier titre de syndic.
+                libre = x == piece and x not in seances
+                if libre and (x in trace["jugements"] or not trace["syndics"]):
+                    continue
+                if qui in auteurs.get(seances.get(x, x), ()):
+                    yield f"{ou} : {qui} a préparé ce titre, et ne le confirme pas ({x})"
+            trace["syndics"] |= {
+                x for x in (neuf, prepare) if doc["titres"].get(x, {}).get("role") == "syndic"
+            }
+
     def jouer(numero):
         if numero in savoirs:
             return savoirs[numero]
@@ -982,6 +1060,7 @@ def verifier_parcours(doc, api, matrice, modele, prd):
         en_cours.add(numero)
         parcours, sait = par_numero[numero], {}
         tenus[numero], dossiers[numero] = set(), {}
+        traces[numero] = {"auteurs": {}, "seances": {}, "jugements": set(), "syndics": set()}
         for avant in parcours["apres"]:
             if avant not in par_numero:
                 ecarts.append(f"parcours {numero} : parcours {avant} inconnu")
@@ -990,6 +1069,10 @@ def verifier_parcours(doc, api, matrice, modele, prd):
                 sait.setdefault(qui, set()).update(noms)
             tenus[numero] |= tenus[avant]
             dossiers[numero].update(dossiers[avant])
+            for x, auteurs in traces[avant]["auteurs"].items():
+                traces[numero]["auteurs"].setdefault(x, set()).update(auteurs)
+            for quoi in ("seances", "jugements", "syndics"):
+                traces[numero][quoi].update(traces[avant][quoi])
 
         for rang, etape in enumerate(parcours["etapes"], 1):
             qui = etape["qui"]
@@ -1010,6 +1093,7 @@ def verifier_parcours(doc, api, matrice, modele, prd):
             servies[numero] |= set(op["x-exigences"])
             ecarts.extend(permis(ou, qui, etape, route))
             ecarts.extend(transferer(ou, etape, numero))
+            ecarts.extend(separer(ou, etape, numero))
 
             chemin = {"acp": "acp", **etape.get("chemin", {})}
             utilises = []
@@ -2327,6 +2411,7 @@ def main(racine):
         # Un document invalide ne se lit pas plus loin.
         ("contrat", [] if openapi else verifier_contrat(api)),
         ("tracabilite", [] if openapi else verifier_tracabilite(modele, prd, api)),
+        ("validation", [] if openapi else verifier_validation(api, modele, prd)),
         ("sensibles", [] if openapi else verifier_gestes_sensibles(api, prd, textes[SECURITE])),
         ("codes", [] if openapi else verifier_codes(api, textes)),
         ("stories", [] if openapi else verifier_stories(stories, readme, prd, archi, api)),
