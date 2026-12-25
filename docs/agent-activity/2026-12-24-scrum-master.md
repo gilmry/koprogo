@@ -133,3 +133,27 @@
 
 - Aucun code. Aucun juriste, aucun comptable, aucun PO n'a relu ces stories.
 - L'estimation de 73,75 jours n'est pas une mesure.
+
+## Cinquième passe, le 2026-12-25 : règles du jour et lignes « Écran »
+
+- **Autorisé par** : la mission du coordinateur, demandée par le PO. Aucun droit nouveau. Les choix de découpe sont décidés
+  par délégation du PO.
+
+### Fait
+
+- 112 stories, vingt-deux de plus, aucun autre numéro n'a bougé : 1.21 à 1.28, 2.10, 2.11, 5.18 à 5.20, 6.20 à 6.28.
+- La route qui contre-passe un paiement passe de 5.7 à 5.19. Aucune route neuve : 80 en tout.
+- Chaque story a une ligne « Écran » : la page, ses états, ses refus et ses attentes. Une story sans écran le dit.
+- Les stories déjà écrites sont comparées au modèle, au PRD et au contrat. Les phrases d'une règle d'avant sont refaites.
+- Par exception : FR-007 dans le PRD, et la table « De la menace à la story » de la sécurité.
+- README, PROJET.md et la feuille de route suivent. Dix-sept lectures attendent le PO.
+
+### Trouvé en route
+
+- Le gate ne contrôle ni la ligne « Écran », ni le nombre de lectures du README. C'est à l'Architecte.
+- La validation croisée parle encore de 90 stories. C'est au Validateur, à sa prochaine passe.
+
+### Pas fait
+
+- Aucun code. Aucun juriste, aucun comptable, aucun PO n'a relu ces stories.
+- L'estimation de 94 jours n'est pas une mesure.
