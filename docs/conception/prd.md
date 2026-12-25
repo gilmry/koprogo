@@ -110,15 +110,16 @@ constat et à Sofia avant sa confirmation.
 - Un mauvais acheteur ou de mauvais droits se corrigent par un nouveau transfert (FR-043). Il part des
   titulaires inscrits et prend effet au jour de l'acte rectificatif : ce jour-là, les comptes changent
   comme pour tout transfert, sauf dans un exercice déjà clos. Ce qui a été voté ou appelé avant ne se
-  refait pas.
+  refait pas. Si l'acte est juste et que seule la fiche retenue est mauvaise, la même pièce sert, et il
+  prend effet au jour du constat.
 
 ### Des ventes que la 0.1.0 ne traite pas
 
 Décidé par délégation du PO.
 
-- **Sans syndic en fonction**, mandat échu compris, personne ne constate une vente. Elle se constate dès
-  qu'un syndic, même provisoire, est désigné, et vaut au jour de l'acte (FR-043). (À confirmer par un
-  juriste)
+- **Sans syndic en fonction**, mandat échu compris, personne ne constate une vente. Elle attend qu'un
+  syndic, même provisoire, soit désigné, puis quinze jours après l'annonce de son titre. Elle vaut au jour
+  de l'acte (FR-043). (À confirmer par un juriste)
 - **Un acte daté du jour de la reprise des comptes, ou d'avant**, est refusé. L'acheteur est alors le
   premier titulaire, inscrit ou corrigé comme tel (FR-043).
 - **Un acte plus ancien, oublié**, ne s'inscrit plus une fois qu'un acte plus récent du même lot est
@@ -356,6 +357,20 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     serveur (FR-050), inscrit ce titre. (Décidé par délégation du PO)
   - Un titre mal saisi se clôt pour « erreur de saisie », puis Sofia inscrit le bon. Les actes faits sous
     ce titre restent. Cette clôture ne lance pas la passation (FR-042). (Décidé par délégation du PO)
+  - **Quinze jours pour un nouveau titre de syndic.** Un syndic n'inscrit un constat de vente, d'autre
+    transfert ou de correction (FR-043) que quinze jours après l'annonce de son titre. Ses autres actes ne
+    sont pas retenus. (Décidé par délégation du PO)
+    - Cela vaut pour le premier titre, un titre provisoire, un titre qui en remplace un autre clos pour
+      erreur, et un administrateur provisoire qui tient la place du syndic. (Décidé par délégation du PO)
+    - Le délai part le jour où l'annonce paraît et où ses courriels partent. Les lettres à poster ne le
+      retardent pas. Si l'ACP n'a encore aucun titulaire inscrit, il part le jour où elle en a un. Annonce
+      le 1er avril : constat possible dès le 16. (Décidé par délégation du PO)
+    - Un renouvellement sans interruption ne rouvre pas le délai : le nouveau mandat commence au plus tard
+      le lendemain de la fin du précédent. Un délai en cours continue. Il en va de même pour un syndic
+      provisoire élu ensuite syndic. Un mandat échu, puis renouvelé plus tard, rouvre le délai. (Décidé par
+      délégation du PO)
+    - Si une société syndic change de représentant, le délai court pour le nouveau, depuis l'annonce de son
+      inscription. Un représentant déjà en place n'est pas retenu. (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : mandat issu d'un PV, puis syndic provisoire sur jugement ; titre de Paul clos pour « erreur
     de saisie », puis inscrit avec la bonne date.
@@ -365,7 +380,14 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     un syndic nommé par le ROI cesse à la première assemblée ; ACP sans syndic alors que la BCE en
     nomme un, l'écart est affiché à tous ; Claire, syndic, n'a pas encore utilisé son lien : son titre
     est inscrit, elle ne peut rien faire, et ses annonces sont à poster ; titre de Bruno clos pour
-    « erreur de saisie » : aucune passation ne s'ouvre, et la charge qu'il a validée reste.
+    « erreur de saisie » : aucune passation ne s'ouvre, et la charge qu'il a validée reste ; titre de Claire
+    annoncé le 1er avril, constat refusé le 15 et accepté le 16 ; mandat de Bruno renouvelé dès le
+    lendemain, son constat passe le jour même ; renouvelé trois jours après l'échéance, il attend quinze
+    jours ; syndic provisoire élu sans interruption, aucun nouveau délai ; provisoire depuis cinq jours et
+    élu, il en attend encore dix ; nouveau représentant d'une société, son constat est refusé et celui d'un
+    représentant déjà en place passe ; administrateur provisoire à la place du syndic, il attend quinze
+    jours ; annonce à poster à Omar, le délai court quand même ; ACP sans titulaire, il part à la première
+    inscription.
   - `@security` : sans titre, une personne non administratrice reçoit la même réponse que
     pour une ACP inconnue ; l'administratrice ne s'inscrit aucun titre ; un syndic ne peut pas
     être inscrit au conseil ni comme commissaire de la même ACP.
@@ -443,7 +465,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Pendant ce temps, Bruno n'encode aucun paiement reçu, n'appelle pas, ne rembourse pas, ne constate
     ni vente ni correction de titulaires (FR-043) et ne clôt aucun exercice : cela n'a rien d'urgent. Nadia
     paie quand même son appel. Claire, une fois syndic, ou Karim, le comptable, inscrit ce paiement à sa
-    vraie date.
+    vraie date. Claire constate une vente quinze jours après l'annonce de son titre (FR-004).
   - Sans syndic, aucun paiement ne part.
   - Sans syndic, Paul convoque au nom du conseil et écrit le seul point permis : nommer un
     syndic.
@@ -525,8 +547,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     antérieure à KoproGo, tous les copropriétaires sont prévenus quand l'acte est figé.
   - **Lots nés d'une division** : leurs premiers titulaires sont ceux du lot divisé, avec les mêmes droits
     et le même mandataire. Personne ne les inscrit, et tout changement est un transfert (FR-043). Corriger
-    les premiers titulaires du lot divisé corrige aussi les leurs. C'est refusé si l'un de ces lots a déjà
-    changé de mains. (Décidé par délégation du PO)
+    les premiers titulaires du lot divisé corrige aussi les leurs, sauf ceux d'un lot dont les titulaires
+    ont été constatés à part : il les garde. C'est refusé si l'un de ces lots a déjà changé de mains.
+    (Décidé par délégation du PO)
   - **Leurs comptes** : le solde, les appels et les paiements d'avant restent à l'ancien lot, au nom de son
     titulaire. Les charges ordinaires se partagent au jour de l'effet, entre l'ancien lot et les nouveaux,
     selon leurs quotités. (Décidé par délégation du PO)
@@ -536,28 +559,47 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     charges sur l'année, la clôture rend 175,29 € à Nadia et réclame 15,29 € à Ida, soit 160,00 € en tout.
   - **Attente et réunion** : un lot ne se divise pas tant qu'un constat l'attend. Apprise après la division,
     une vente se constate sur chaque lot né de lui, au plus tôt au jour de la division : limite de la
-    0.1.0. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits. Un lot qui
-    ne vient d'aucun autre reçoit ses premiers titulaires de Sofia (FR-013). (Décidé par délégation du PO)
+    0.1.0. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits. Un lot
+    créé par un acte modificatif, et qui ne vient d'aucun autre, reçoit ses premiers titulaires de Sofia
+    (FR-013). (Décidé par délégation du PO)
   - **Erreur de saisie** : l'acte inscrit ne dit pas ce que dit sa pièce. Sofia en inscrit un autre, avec
     la même pièce et un motif, sans décision ni nouvel acte authentique. Tous les copropriétaires sont
     prévenus. Il vaut depuis le premier jour du plus ancien exercice ouvert. Les appels envoyés, les
     transferts confirmés et les votes restent. (Décidé par délégation du PO, à confirmer par un juriste)
+  - **Titulaires et erreur de saisie**, dès qu'un premier titre de syndic a été inscrit pour l'ACP, même
+    clos depuis :
+    - un lot garde ses titulaires, même s'il change de numéro. Il reste le même lot, avec ses montants ;
+    - un lot ne se retire pas sans dire quels lots le remplacent. Un lot déjà inscrit peut le remplacer,
+      s'il a les mêmes titulaires, avec les mêmes droits. Sinon, un constat corrige d'abord les
+      titulaires ;
+    - un lot né de la correction a les titulaires de son lot d'origine. S'ils sont autres, ou s'il n'a pas
+      de lot d'origine, ils passent par un constat de correction de Bruno, que Sofia confirme (FR-043).
+
+    Avant ce premier titre, Sofia inscrit elle-même les titulaires, et tous les copropriétaires en sont
+    prévenus. (Décidé par délégation du PO)
   - Exemple : A2 est saisi à 106 quotités au lieu de 160, et corrigé après le premier appel de 2027. La
     clôture remet la part ordinaire juste : A2 porte 1 760,00 € sur 11 000,00 €. La réserve appelée à A2
     sur l'année reste de 87,90 €, au lieu de 96,00 €. (À confirmer par un comptable)
   - Un lot saisi en trop ne se retire plus dès qu'un montant est inscrit à son nom : limite de la 0.1.0.
-    (Décidé par délégation du PO)
+    Un changement de numéro n'est pas un retrait. (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : division d'un lot avec sa pièce ; puis sur une décision antérieure, annoncée ; A2 divisé,
     Nadia est titulaire de A2a et de A2b sans autre saisie ; quotités mal recopiées, corrigées sur la même
-    pièce avec un motif, et tous sont prévenus.
+    pièce avec un motif, et tous sont prévenus ; A2 renuméroté A3 après le titre de Bruno, Nadia en reste
+    titulaire et son solde ne change pas.
   - `@negative` : pas de pièce, ou total faux ; erreur de saisie sans motif, ou avec une autre pièce ;
     division de A2 pendant qu'un constat l'attend ; réunion de deux lots qui n'ont pas les mêmes
-    titulaires ; retrait d'un lot déjà appelé ; premiers titulaires inscrits sur A2a, refusé : il en a déjà.
+    titulaires ; retrait d'un lot déjà appelé ; premiers titulaires inscrits sur A2a, refusé : il en a déjà ;
+    après le titre de Bruno, lot retiré sans dire lequel le remplace, ou remplacé par un lot qui a d'autres
+    titulaires ou d'autres droits, refusé et rien ne change.
   - `@edge` : effet pendant une assemblée convoquée : elle garde les quotités du jour
     de la séance ; les deux exemples, chacun avec ses montants ; correction des premiers titulaires de A2
-    après la division, A2a et A2b sont corrigés aussi ; la même après la vente de A2b, refusée ; correction
-    des quotités pendant un exercice, un exercice déjà clos ne change pas.
+    après la division, A2a et A2b sont corrigés aussi ; la même après la vente de A2b, refusée ; A2b
+    corrigé à part, puis A2 : A2a change, A2b garde les siens ; correction des quotités pendant un exercice,
+    un exercice déjà clos ne change pas ; même renumérotation avant le premier titre de syndic, Sofia
+    inscrit les titulaires et tous sont prévenus ; lot oublié, ajouté après ce titre, ses titulaires sont
+    constatés par Bruno puis confirmés ; lot remplacé par un lot déjà inscrit, de mêmes titulaires et de
+    mêmes droits, accepté ; titre de Bruno clos depuis, les mêmes règles valent.
   - `@security` : l'ancien acte ne peut être ni supprimé ni redaté ; un syndic n'inscrit pas une erreur de
     saisie ; elle n'entre jamais sans son annonce à tous.
 
@@ -576,9 +618,26 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Un lot en usufruit : ses titulaires sont tous tenus de la charge entière.
   - Le lot A2 est vendu : Bruno constate l'acte. Sofia lit cet acte, et lui seul, puis
     confirme le nouveau titulaire.
-  - Sofia n'inscrit seule que les premiers titulaires d'un lot. Dès que le lot en a, c'est refusé : tout
-    changement passe par un constat de Bruno, vente, autre transfert ou correction des premiers titulaires
-    (FR-043). Le mandataire d'un lot se désigne comme avant. (Décidé par délégation du PO)
+  - Sofia n'inscrit seule que les premiers titulaires d'un lot. Dès que le lot en a, c'est refusé : en
+    ajouter, en ôter ou en changer un passe par un constat de Bruno, vente, autre transfert ou correction
+    des premiers titulaires (FR-043). Le mandataire d'un lot se désigne comme avant. (Décidé par délégation
+    du PO)
+  - **Titulaires oubliés.** Après le premier titre de syndic, Sofia inscrit encore seule les titulaires d'un
+    lot qui n'en a jamais eu et ne naît pas d'une correction de l'acte de base. Tous les copropriétaires
+    sont prévenus. Pour un lot né d'une correction, c'est refusé : ses titulaires viennent de son lot
+    d'origine ou d'un constat (FR-012). (Décidé par délégation du PO)
+  - **Qui constate ne confirme pas.** La personne qui a inscrit un constat ne le confirme pas, quels que
+    soient ses titres au moment de confirmer. Cela vaut aussi pour qui a inscrit une version remplacée, ou
+    un constat sans suite de la même vente. Une autre administratrice confirme, ajoutée au besoin par la
+    commande du serveur (FR-050). (Décidé par délégation du PO)
+  - **Les personnes du constat.** Sofia confirme les personnes que le constat nomme. Une de plus, une de
+    moins ou une autre : c'est refusé, et Bruno remplace son constat. Pour un nom sans fiche citée, la fiche
+    rattachée, nouvelle ou existante, porte ce nom. Majuscules, accents, espaces et traits d'union ne
+    comptent pas. (Décidé par délégation du PO)
+  - Une fois la confirmation faite, et pas avant, Bruno voit la fiche retenue parmi les titulaires du lot.
+    (Décidé par délégation du PO)
+  - Si la fiche a un nom mal écrit, il se corrige d'abord (FR-050), ou la personne est inscrite sur une autre
+    fiche, sans courriel. Si c'est le constat qui est mal écrit, Bruno le remplace.
   - Les premiers titulaires portent tout depuis la reprise, et les charges datées d'avant elle, quelle que
     soit la date d'effet saisie. Pour un lot créé ensuite, c'est depuis l'effet de l'acte qui le crée
     (FR-012). (Décidé par délégation du PO)
@@ -588,17 +647,23 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Le courriel d'Ida, inscrit à la confirmation, est à confirmer (FR-002). D'ici l'usage de son lien, ce
     qui s'adresse à elle part sur papier.
   - Si ce courriel est déjà sur une autre fiche, la vente se confirme quand même. Si c'est la même
-    personne, Sofia vise la fiche existante. Sinon, Ida est inscrite sans courriel.
+    personne, Sofia vise la fiche existante, si elle porte le nom du constat. Sinon, Ida est inscrite sans
+    courriel.
   - Si l'acheteur est Sofia, une autre personne administratrice, ajoutée par la commande du serveur
     (FR-050), confirme.
   - Inscrire une détention, comme la confirmer, est un geste sensible (FR-003).
 - **Tests** :
   - `@happy` : premiers titulaires inscrits, un propriétaire unique sur un lot, une indivision avec
     mandataire sur un autre ; titulaire confirmé après lecture de l'acte de vente ; Sofia achète un lot,
-    une seconde administratrice est ajoutée, puis confirme.
+    une seconde administratrice est ajoutée, puis confirme ; Ida, sans fiche au constat, est inscrite sous
+    ce nom puis confirmée, et Bruno voit sa fiche ; Sofia a inscrit le constat, une autre administratrice le
+    confirme ; titulaires oubliés, inscrits par Sofia après le titre de Bruno, et tous sont prévenus.
   - `@negative` : parts d'indivision qui ne font pas un entier ; vente dont l'acte n'est pas
     encore constaté ; Sofia achète un lot et reste seule administratrice, la vente n'est pas confirmée ;
-    nouveaux titulaires inscrits sans constat sur un lot qui en a déjà, refusé et rien ne change.
+    nouveaux titulaires inscrits sans constat sur un lot qui en a déjà, refusé et rien ne change ; Lin
+    confirmée à la place d'Ida, Lin en plus d'Ida, ou une seule des deux personnes du constat, refusé chaque
+    fois et Nadia reste titulaire ; après le titre de Bruno, titulaires d'un lot né d'une correction
+    inscrits par Sofia sans constat, refusé.
   - `@edge` : mandataire changé après la convocation, le nouveau vote et la convocation reste valable ; un
     même titulaire pour deux lots compte pour une tête, avec les quotités des deux ; Ève et Marc sans
     mandataire, l'appel de C2 est au nom d'Ève ; Marc désigné, le suivant est au nom de Marc ; lot en
@@ -606,13 +671,17 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     charge entière ; Ida confirmée comme titulaire, lien pas encore utilisé : son appel est à envoyer sur
     papier ; courriel d'Ida déjà sur la fiche d'une autre personne, la vente se confirme et Ida est
     inscrite sans courriel ; une détention inscrite avec un code de quatorze minutes, acceptée ; Nadia
-    inscrite avec effet au 1er mars, reprise au 1er janvier : elle porte les charges de janvier et février.
+    inscrite avec effet au 1er mars, reprise au 1er janvier : elle porte les charges de janvier et février ;
+    fiche existante au nom du constat, à un accent près, la vente se confirme ; fiche au nom mal écrit,
+    refusée, puis corrigée par la commande du serveur, la même confirmation passe.
   - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce ; Sofia ne lit aucune
     autre pièce de la vente ; d'une correction, elle lit la pièce et les titulaires, jamais le motif ;
     Sofia ne s'inscrit titulaire d'aucun lot ; avant la confirmation, Sofia lit
     l'adresse et le courriel d'Ida, Bruno et Paul ne lisent que son nom et son droit ; après la
-    confirmation, Sofia ne les lit plus par la vente ; avec un code de plus de quinze minutes, Sofia
-    n'inscrit ni ne confirme une détention.
+    confirmation, Sofia ne les lit plus par la vente ; la personne qui a inscrit le constat ne le confirme
+    pas, ni si elle n'en a inscrit qu'une version remplacée, ni si elle n'est plus syndic, et chaque fois
+    rien ne change ; avant la confirmation, Bruno ne voit pas la fiche retenue ; avec un code de plus de
+    quinze minutes, Sofia n'inscrit ni ne confirme une détention.
 
 #### FR-014 : Inscrire les règles propres à l'ACP
 - **En tant que** syndic, **je veux** inscrire le ROI et les clés de répartition, **afin
@@ -1221,6 +1290,9 @@ lots.
     à confirmer par un comptable)
   - Une correction des premiers titulaires à confirmer retient aussi la clôture. Le refus nomme le lot.
     (Décidé par délégation du PO)
+  - Seul un constat inscrit retient la clôture. Pendant les quinze jours d'un nouveau syndic (FR-004), elle
+    reste permise. Une vente constatée ensuite suit « Acte appris après une clôture » (FR-043). (Décidé par
+    délégation du PO)
   - Sans reprise inscrite, aucun exercice ne se clôt. Le refus dit d'inscrire la reprise, même à zéro
     (FR-016). (Décidé par délégation du PO)
   - Une note de crédit ou une charge tardive sur un exercice clos entre dans l'écart du plus ancien
@@ -1454,7 +1526,8 @@ lots.
     nouveau titulaire. Elle ne voit ni les six informations, ni les relevés.
   - **Corriger avant la confirmation.** Bruno envoie un nouveau constat, qui remplace le précédent. Lui
     seul relit les anciens, sans adresse ni courriel : ces coordonnées s'effacent au remplacement.
-    Sofia confirme le constat qu'elle a lu. S'il a été remplacé, c'est refusé et rien ne change. Nadia et
+    Sofia confirme le constat qu'elle a lu, avec les personnes qu'il nomme, si elle n'en a inscrit aucune
+    version (FR-013). S'il a été remplacé, c'est refusé et rien ne change. Nadia et
     Ida sont prévenues à la confirmation, pas à chaque constat. (Décidé par délégation du PO)
   - **Après la confirmation**, le constat ne se modifie plus. Une erreur sur la date de l'acte, le
     compromis, la jouissance ou la procuration se règle hors du produit, entre les parties, et les
@@ -1465,6 +1538,9 @@ lots.
     titulaires inscrits et, une fois confirmé, prend effet au jour de l'acte rectificatif : le roulement
     change de main comme pour tout transfert. Ce qui a été voté ou appelé avant ce jour ne se refait pas.
     (Décidé par délégation du PO, à confirmer par un juriste)
+    - Si l'acte est juste et que seule la fiche retenue est mauvaise, Bruno envoie la même pièce. Ce
+      transfert rectificatif prend effet au jour de son constat, et suit les règles de tout constat. (Décidé
+      par délégation du PO)
   - **Constat sans suite.** Avant la confirmation, Bruno peut remplacer son constat par un constat « sans
     suite », avec un motif. Plus rien n'est à confirmer, les coordonnées d'Ida s'effacent, et la clôture
     n'attend plus. La vente reste ouverte : il peut envoyer un nouveau constat. Lui seul relit le motif.
@@ -1531,8 +1607,16 @@ lots.
   - Dans leur part, Nadia et Ida lisent l'exercice déjà clos et le jour où le partage commence. Aucune ne
     lit un montant de l'autre. (Décidé par délégation du PO)
   - **Limite de la 0.1.0** : sans syndic en fonction, mandat échu compris, personne ne constate une
-    vente. Elle se constate dès qu'un syndic, même provisoire, est désigné, et vaut au jour de l'acte.
-    (Décidé par délégation du PO, à confirmer par un juriste)
+    vente. Elle attend qu'un syndic, même provisoire, soit désigné, puis les quinze jours ci-dessous. Elle
+    vaut au jour de l'acte. (Décidé par délégation du PO, à confirmer par un juriste)
+  - **Quinze jours pour un nouveau syndic.** Claire n'inscrit un constat de vente, d'autre transfert ou de
+    correction que quinze jours après l'annonce de son titre (FR-004). Le refus dit le jour où ce sera
+    possible. (Décidé par délégation du PO)
+    - Pendant ce temps, elle ouvre un dossier, inscrit la reprise, appelle, paie et clôt. Elle peut aussi
+      dire « sans suite » un constat de Bruno. Un constat déjà inscrit se confirme. (Décidé par délégation
+      du PO)
+    - Si l'exercice est clos entre-temps, la vente suit « Acte appris après une clôture », et une correction
+      suit sa limite, ci-dessous.
   - **La reprise d'abord.** Sans reprise inscrite, Bruno constate un transfert, mais Sofia ne peut pas le
     confirmer. Le refus dit d'inscrire la reprise, même à zéro (FR-016). Après une reprise à zéro, la même
     confirmation passe : 0,00 € de roulement est rendu et appelé. (Décidé par délégation du PO)
@@ -1559,9 +1643,11 @@ lots.
       bouge, et elle le reste. Sinon, tout passe à celle qui la remplace selon FR-033. Un mandataire retiré
       des titulaires perd aussi ce rôle. (Décidé par délégation du PO)
     - Ce n'est pas un transfert : il peut précéder la reprise, et ne la fige pas (FR-016).
-    - Il est refusé dès qu'un exercice est clos, ou qu'un transfert de ce lot est confirmé. Avant, il peut
-      se refaire. Pour un lot inscrit plus tard, seul compte un exercice clos depuis son inscription.
-      (Décidé par délégation du PO, à confirmer par un comptable)
+    - Il sert aussi à inscrire les premiers titulaires d'un lot né d'une correction de l'acte de base et qui
+      n'en a pas (FR-012), même après une clôture. (Décidé par délégation du PO)
+    - Pour un lot qui a des titulaires, il est refusé dès qu'un exercice est clos, ou qu'un transfert de ce
+      lot est confirmé. Avant, il peut se refaire. Pour un lot inscrit plus tard, seul compte un exercice
+      clos depuis son inscription. (Décidé par délégation du PO, à confirmer par un comptable)
     - **Ensuite, limite de la 0.1.0** : Bruno constate un transfert rectificatif, comme pour un mauvais
       acheteur. Il vaut au jour de son acte ou, si cet acte n'est pas après la reprise, au jour du constat.
       Le roulement change alors de main, et l'argent d'avant se règle entre les personnes. (Décidé par
@@ -1652,7 +1738,8 @@ lots.
   - `@happy` : vente du lot A2 par Nadia, de la demande du notaire à la confirmation, sur
     l'avis du notaire ; Nadia retrouve ensuite son remboursement de 480,00 € ; Ida voit les
     480,00 € appelés ; premiers titulaires de A2 corrigés avant la reprise, puis la reprise s'inscrit (cas
-    a) ; corrigés après elle (cas b).
+    a) ; corrigés après elle (cas b) ; constat de Bruno, confirmé par Sofia pendant les quinze
+    jours de Claire.
   - `@negative` : transfert sans date d'acte, ou sans l'acte ; vente sans date de compromis, ou
     compromis daté d'après l'acte ; décès avec un compromis ; donation sans compromis, avec une
     assemblée « entre les deux » ; assemblée du 20 mai oubliée, le refus la nomme ; assemblée d'une
@@ -1668,7 +1755,9 @@ lots.
     titulaires sans pièce, sans motif, après une clôture, ou après un transfert confirmé de ce lot, refusée
     et rien ne change ; transfert de A2 confirmé pendant qu'une correction de A2 attend, refusé ;
     assemblée du 20 mai inscrite après le constat, confirmation refusée, le refus la nomme et Nadia reste
-    titulaire.
+    titulaire ; titre de Claire annoncé le 1er avril, constat de vente, de donation ou de correction le 15,
+    refusé, et le refus dit le 16 avril ; titre inscrit à la place d'un titre clos pour erreur, constat du
+    lendemain refusé.
   - `@edge` : les treize cas du tableau, chacun avec son résultat ; assemblée le jour même du
     compromis ou de l'acte, elle compte comme tenue entre les deux et le dossier la demande ; appel
     du 20 juin pour des travaux du 12 mars, acte confirmé le 25, les 800,00 € partis au nom de Nadia
@@ -1715,23 +1804,29 @@ lots.
     acceptée ; mandataire de C2 retiré des titulaires, l'appel suivant est au premier titulaire inscrit ;
     correction trop tardive, transfert rectificatif sans acte après la reprise, il vaut au jour du constat
     et 480,00 € de roulement changent de main ; facture sans période du 30 juin et facture de
-    l'année, chaque part montre sa date, et la seconde sa période.
-  - `@security` : le lien donne ce dossier seul, expire, se révoque, et chaque ouverture est
-    inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre pièce, et plus rien une
-    fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces, ni les comptes, ni ce que
-    doit ou paie l'acheteur, même pour un appel passé de l'une à l'autre, et Ida ne lit ni les
-    paiements, ni l'écart de Nadia ; le jeton du lien ne se retrouve dans aucun journal ; l'adresse
-    et le courriel d'Ida, envoyés par Bruno, ne reviennent que chez Sofia, jusqu'à sa confirmation,
-    et jamais dans le dossier de vente ; Nadia et Ida lisent les mêmes dates et la même procuration,
-    sans aucun montant de l'autre ; le signalement ne se lit que chez Bruno et Sofia, pas chez
+    l'année, chaque part montre sa date, et la seconde sa période ; titre de Claire annoncé le 1er avril,
+    constat du 16 accepté ; constat de Bruno dit sans suite par Claire pendant ses quinze jours, accepté, et
+    la clôture n'attend plus ; exercice clos pendant ces quinze jours, la vente se constate ensuite et
+    l'exercice clos ne change pas ; acte juste mais mauvaise fiche retenue, transfert rectificatif sur la
+    même pièce, il vaut au jour du constat et 480,00 € de roulement changent de main ; lot sans titulaire,
+    né d'une correction, constaté après une clôture, accepté.
+  - `@security` : la personne qui a inscrit un constat, une version remplacée ou un constat sans suite de
+    cette vente ne confirme pas, même si elle n'est plus syndic ; le lien donne ce dossier seul,
+    expire, se révoque, et chaque ouverture est inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni
+    une autre pièce, et plus rien une fois le titulaire confirmé ; après l'acte, Nadia ne lit ni les pièces,
+    ni les comptes, ni ce que doit ou paie l'acheteur, même pour un appel passé de l'une à l'autre, et Ida
+    ne lit ni les paiements, ni l'écart de Nadia ; le jeton du lien ne se retrouve dans aucun journal ;
+    l'adresse et le courriel d'Ida, envoyés par Bruno, ne reviennent que chez Sofia, jusqu'à sa
+    confirmation, et jamais dans le dossier de vente ; Nadia et Ida lisent les mêmes dates et la même
+    procuration, sans aucun montant de l'autre ; le signalement ne se lit que chez Bruno et Sofia, pas chez
     Nadia, Paul ni le commissaire, et il n'ouvre à Sofia ni la séance, ni le dossier ; après un
-    remplacement, Sofia ne lit plus ni la pièce, ni les coordonnées de l'ancien constat, et Nadia et
-    Paul ne voient pas qu'il a existé, constat sans suite et motif compris ; après une clôture, Nadia et
-    Ida lisent le même jour de partage, sans aucun montant de l'autre ; le refus dit à Sofia le jour de
-    l'assemblée, sans son contenu ni aucune procuration ; Sofia ne corrige aucun titulaire sans constat, ne
-    confirme pas une correction pour un lot à elle, ni avec un code de plus de quinze minutes ; après une
-    correction, la personne remplacée n'ouvre plus l'ACP, ne lit que ses paiements et son avoir dans « toutes
-    mes données », et la bonne personne ne lit pas ces paiements.
+    remplacement, Sofia ne lit plus ni la pièce, ni les coordonnées de l'ancien constat, et Nadia et Paul ne
+    voient pas qu'il a existé, constat sans suite et motif compris ; après une clôture, Nadia et Ida lisent
+    le même jour de partage, sans aucun montant de l'autre ; le refus dit à Sofia le jour de l'assemblée,
+    sans son contenu ni aucune procuration ; Sofia ne corrige aucun titulaire sans constat, ne confirme pas
+    une correction pour un lot à elle, ni avec un code de plus de quinze minutes ; après une correction, la
+    personne remplacée n'ouvre plus l'ACP, ne lit que ses paiements et son avoir dans « toutes mes
+    données », et la bonne personne ne lit pas ces paiements.
 
 #### FR-044 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,
@@ -1819,6 +1914,9 @@ lots.
     (Décidé par délégation du PO)
   - Premiers titulaires d'un lot corrigés (FR-043) : seules la personne remplacée et la bonne personne sont
     prévenues, à la confirmation. (Décidé par délégation du PO)
+  - Titulaires inscrits par Sofia sur un lot né d'une correction, avant le premier titre de syndic (FR-012),
+    ou titulaires oubliés, inscrits après lui (FR-013) : tous les copropriétaires sont prévenus. L'annonce
+    dit le lot et le jour, sans nommer personne. (Décidé par délégation du PO)
   - Inscription de l'ACP remplacée (FR-001), acte de base corrigé pour erreur de saisie (FR-012), budget
     antérieur remplacé (FR-030) : tous les copropriétaires sont prévenus. (Décidé par délégation du PO)
   - Convocation, PV et appel de fonds ont aussi leur annonce. Elle mène au document, sans second
@@ -1924,10 +2022,10 @@ lots.
     commande reçoit l'identifiant de la pièce et en efface le contenu. Restent son empreinte, sa date et la
     trace. L'acte qu'elle prouvait reste et cite une pièce retirée. Une nouvelle pièce peut être déposée
     (FR-040). Les ACP concernées sont prévenues, sans le motif (FR-046). (À confirmer par un juriste)
-  - **Corriger l'orthographe d'un nom.** Après la même vérification, et avec un motif, la commande corrige
-    le nom sur la fiche. Rien d'autre n'y change. Les actes validés et les PV gardent le nom d'alors. La
-    personne et ses ACP sont prévenues. Changer de personne reste un constat (FR-043) ou un autre titre
-    (FR-004), jamais cette commande.
+  - **Corriger l'orthographe d'un nom.** Après la même vérification, sur pièce et avec un motif, la commande
+    corrige l'orthographe du nom sur la fiche, et elle seule. Rien d'autre n'y change. Les
+    actes validés et les PV gardent le nom d'alors. La personne et ses ACP sont prévenues. Changer de
+    personne reste un constat (FR-043) ou un autre titre (FR-004), jamais cette commande.
   - Ces deux gestes se refont avant la réouverture, après une restauration (FR-045).
   - KoproGo conseille d'avoir deux administratrices, sans l'imposer. La commande le rappelle quand elle
     crée la première, et quand elle retire le second facteur de l'unique administratrice.
@@ -1960,8 +2058,8 @@ lots.
     personne, refusée et rien ne change ; ajout sans motif, même quand il n'en reste aucune ; ajout alors
     qu'aucune n'a jamais été créée, refusé et rien ne change ; fermeture sans adresse postale ; courriel
     de la nouvelle administratrice déjà sur la fiche d'une autre personne, refusé ; effacement ou nom
-    corrigé sans motif, pièce ou personne inconnue, nom vide, refusé et rien n'est annoncé ; pièce déjà
-    effacée, refusé et rien n'est annoncé.
+    corrigé sans motif, nom corrigé sans pièce, pièce ou personne inconnue, nom vide, refusé et rien n'est
+    annoncé ; pièce déjà effacée, refusé et rien n'est annoncé.
   - `@edge` : lien d'activation expiré, Sofia en demande un autre par « mot de passe oublié » et y
     arrive ; commande lancée deux fois en même temps, une seule administratrice existe ; relais de
     courriel en panne, la fiche existe et le lien se redemande ; Bruno est syndic de deux ACP, chacune a
@@ -2185,8 +2283,8 @@ met à jour ni ne se supprime en SQL.
   ne se refait pas (FR-043, C8).
 - Un acte appris après la clôture : l'acheteur est titulaire au jour de l'acte, l'exercice clos ne change
   pas, et vendeur et acheteur règlent cette partie entre eux (FR-043, C8).
-- Sans syndic en fonction, une vente attend d'être constatée, et vaut quand même au jour de l'acte
-  (FR-043, C8).
+- Sans syndic en fonction, puis pendant les quinze jours qui suivent l'annonce de son titre, une vente
+  attend d'être constatée, et vaut quand même au jour de l'acte (FR-004, FR-043, C8).
 - Les premiers titulaires d'un lot corrigés : les votes émis et les actes validés restent (FR-043, C8).
 - Une erreur de recopie de l'acte de base se corrige sur la même pièce, sans décision (FR-012, B2).
 - Le contenu d'une pièce déposée à tort s'efface, même si un acte validé la cite (FR-050, A1, S5).
