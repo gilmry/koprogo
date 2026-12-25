@@ -1392,7 +1392,8 @@ lots.
     vente. Elle se constate dès qu'un syndic, même provisoire, est désigné, et vaut au jour de l'acte.
     (Décidé par délégation du PO, à confirmer par un juriste)
   - **Limite de la 0.1.0** : un acte daté d'avant la reprise des comptes n'est pas géré. Son constat est
-    refusé. (Décidé par délégation du PO)
+    refusé. La confirmation revérifie toutes les dates : si la reprise a été corrigée et tombe désormais
+    après l'acte, même refus qu'au constat. (Décidé par délégation du PO)
   - La pièce peut être l'avis du notaire, ou l'acte avec le prix masqué. L'écran le conseille à
     Bruno avant le dépôt.
   - Après l'acte : la part du lot A2 dans le roulement permanent de 3 000,00 €, soit 480,00 €, est

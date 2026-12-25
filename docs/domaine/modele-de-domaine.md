@@ -470,7 +470,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     date ou sur sa vraie période, même si elle est d'avant ce premier jour. (Décidé par délégation du PO,
     à confirmer par un comptable)
   - **Limite de la 0.1.0, un acte d'avant la reprise.** Un acte daté d'avant la reprise des comptes n'est
-    pas géré. (Décidé par délégation du PO)
+    pas géré. La confirmation revérifie toutes les dates : si la reprise a été corrigée et tombe désormais
+    après l'acte, même refus qu'au constat. (Décidé par délégation du PO)
   - **Mauvais acheteur ou mauvais droits, après la confirmation.** Le syndic constate un nouveau
     transfert sans compromis, avec l'acte rectificatif comme pièce, et l'administrateur le confirme.
     Il part des titulaires inscrits et prend effet au jour de cet acte rectificatif, comme tout
