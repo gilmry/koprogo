@@ -212,3 +212,19 @@
 - **Contrôles** : `bash harness/ci.sh` vert avant les commits.
 - **Pas fait** : le modèle ne dit pas qu'une administratrice peut ajouter un courriel (A5, G2). Le
   contrat, l'architecture et les stories suivent.
+
+## Passe 11 : une seule règle pour le courriel saisi, et fermer un accès
+
+- **Autorisé par** : la mission du coordinateur. Décidé par délégation du PO.
+- **Fait** :
+  - FR-002 porte la règle du courriel saisi par l'administratrice. FR-003, 004, 013, 021, 045 et 046 y
+    renvoient. FR-046 dit qui poste une annonce.
+  - FR-050 : la commande de création se relance tant que le compte n'est pas ouvert, et une commande
+    ferme un accès. Le test couvre tout ce que la fermeture retire.
+  - Modèle, S5 seulement : la règle « Fermer un accès ».
+- **Précisé par le PM, à relire** : fermer un accès est refusé si le compte n'est pas ouvert ; pour
+  l'unique administratrice, la commande de création se relance ensuite.
+- **Limites de la 0.1.0, écrites** : un courriel ne sert qu'à une personne ; une annonce à poster peut
+  attendre qu'un compte de syndic ou du conseil soit ouvert.
+- **Contrôles** : `bash harness/ci.sh` vert avant les commits.
+- **Pas fait** : le contrat, l'architecture, la sécurité, la matrice et les stories suivent.
