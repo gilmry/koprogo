@@ -84,8 +84,8 @@ const lisse = (t) => t.replace(/\s+/g, " ");
     const soumettre = async (cle) => {
       const f = p.locator(cle.includes(":") ? `main form[data-cle="${cle}"]` : `main form[data-cle="${cle}"], main form[data-cle^="${cle}:"]`).first();
       if (!(await f.count())) { defaut("geste absent : " + cle); return false; }
-      const d = f.locator("xpath=ancestor::details[1]");
-      if (await d.count() && !(await d.evaluate((e) => e.open))) await d.locator("> summary").click();
+      // Un repli peut en contenir un autre : on ouvre du plus large au plus proche.
+      for (const d = f.locator("xpath=ancestor::details[not(@open)]"); await d.count();) await d.first().locator("> summary").click();
       await f.locator("[type=submit]").click(); return true;
     };
     const image = async (nom) => { if (images && (!seule || scene.id === seule)) await p.screenshot({ path: path.join(images, `${largeur}-${nom}.png`), fullPage: true }); };

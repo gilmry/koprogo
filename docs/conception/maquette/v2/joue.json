@@ -1,5 +1,5 @@
 {
- "empreinte": "e60fd83d73fb08d82e66c02d235745348e9c77db76eaf8ad656a90a874afc553",
+ "empreinte": "c9af72acecd64306e4afcd7400c9b31b7e1ccf95f3cb2d3e876114ea7bfe6c26",
  "scenes": [
   {
    "id": "entree",
@@ -924,7 +924,6 @@
     }
    ],
    "etats": [
-    "titre_a_confirmer",
     "acp_sans_syndic"
    ],
    "hors_droit": [],
@@ -3267,7 +3266,6 @@
     }
    ],
    "etats": [
-    "titre_a_confirmer",
     "acp_sans_syndic"
    ],
    "hors_droit": [],
@@ -3300,7 +3298,6 @@
     }
    ],
    "etats": [
-    "titre_a_confirmer",
     "acp_sans_syndic"
    ],
    "hors_droit": [],
@@ -4804,8 +4801,8 @@
     }
    ],
    "etats": [
-    "ecart_bce",
     "aucune_echeance",
+    "ecart_bce",
     "annonce_preuve_manquante",
     "annonce_titre_clos",
     "annonce_titre_inscrit",
@@ -4853,8 +4850,8 @@
     }
    ],
    "etats": [
-    "ecart_bce",
     "aucune_echeance",
+    "ecart_bce",
     "annonce_preuve_manquante",
     "annonce_titre_clos",
     "annonce_titre_inscrit",
@@ -4902,9 +4899,9 @@
     }
    ],
    "etats": [
+    "aucune_echeance",
     "acp_sans_syndic",
     "ecart_bce",
-    "aucune_echeance",
     "annonce_titre_a_confirmer",
     "annonce_titre_inscrit",
     "aucun_depannage"
@@ -4951,8 +4948,8 @@
     }
    ],
    "etats": [
-    "titre_echu",
     "aucune_echeance",
+    "titre_echu",
     "annonce_mandat_echu",
     "aucun_depannage"
    ],
@@ -5190,8 +5187,8 @@
     }
    ],
    "etats": [
-    "ecart_bce",
     "aucune_echeance",
+    "ecart_bce",
     "annonce_courriel_modifie",
     "annonce_titre_inscrit",
     "aucun_depannage"
@@ -5240,8 +5237,8 @@
    "etats": [
     "aucune_echeance",
     "annonce_inscription_corrigee",
-    "aucun_depannage",
-    "inscription_remplacee"
+    "inscription_remplacee",
+    "aucun_depannage"
    ],
    "hors_droit": [],
    "defauts": []
@@ -5542,6 +5539,5160 @@
     "aucune_echeance",
     "annonce_titre_inscrit",
     "depannage_fini"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-ecrire",
+   "lot": "2",
+   "stories": [
+    "2.1"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette pièce n'a pas été déposée pour fonder un acte de base. | Déposez l'acte authentique en administratrice, sans choisir de titre, avec la nature « statuts ». Puis citez-le."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | L'acte modificatif ne cite pas ce qui le fonde. | Citez la décision ou le jugement."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "champ_invalide | Une erreur de saisie demande un motif. | Écrivez ce qui était mal recopié."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Une erreur de saisie se corrige sur la pièce de l'acte inscrit. | Citez la même pièce, ou la décision qui change l'acte."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Un constat du lot A2 attend sa confirmation : le lot ne se divise pas. | Faites d'abord confirmer ce constat, ou dites-le sans suite."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Les lots A1 et A2 n'ont pas les mêmes titulaires, avec les mêmes droits. | Inscrivez d'abord le transfert qui les réunit."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Un montant est inscrit au nom du lot G2 : il ne se retire plus. | Gardez ce lot dans l'acte."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Le lot G2 est retiré, et aucun lot ne le remplace. | Dites quels lots le remplacent, dans « issu_de »."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Les lots G1 et G2 n'ont pas les mêmes titulaires, avec les mêmes droits : G1 ne remplace pas G2. | Demandez d'abord au syndic de constater la correction des titulaires."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Le numéro A2 désigne déjà un lot de l'acte remplacé : il ne passe pas à un lot qui vient de B1. | Gardez ce numéro au même lot, ou donnez un numéro neuf à l'autre."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "titre_insuffisant | Aucun de vos titres dans cette ACP n'est en cours. | Demandez au syndic ce qu'il en est."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "acte_brouillon"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-ecrire",
+   "lot": "2",
+   "stories": [
+    "2.1"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-aucun",
+   "lot": "2",
+   "stories": [
+    "2.1"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-999",
+   "lot": "2",
+   "stories": [
+    "2.2"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": "regle_non_respectee | Il manque 1 quotité sur 1 000. | Corrigez les lots."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice fige un acte de base. | Demandez-lui de le figer."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": "code_recent_requis | Valider un acte de base demande de confirmer que c'est bien vous. L'acte reste un brouillon. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": "titre_insuffisant | Vous avez écrit ou corrigé ce brouillon : vous ne le validez pas. L'acte reste un brouillon. | Demandez à une autre administratrice de le valider. Si toutes y ont touché, écrivez-en un nouveau."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "acte_brouillon"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-999",
+   "lot": "2",
+   "stories": [
+    "2.2"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-corriger-brouillon",
+   "lot": "2",
+   "stories": [
+    "2.1",
+    "2.2"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "PUT /acps/{acp}/actes-de-base/{acte}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": "code_recent_requis | Valider un acte de base demande de confirmer que c'est bien vous. L'acte reste un brouillon. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /session",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "PUT /acps/{acp}/actes-de-base/{acte}",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "PUT /acps/{acp}/actes-de-base/{acte}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "PUT /acps/{acp}/actes-de-base/{acte}",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "PUT /acps/{acp}/actes-de-base/{acte}",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "PUT /acps/{acp}/actes-de-base/{acte}",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette pièce n'a pas été déposée pour fonder un acte de base. | Déposez l'acte authentique en administratrice, sans choisir de titre, avec la nature « statuts ». Puis citez-le."
+    },
+    {
+     "route": "PUT /acps/{acp}/actes-de-base/{acte}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "PUT /acps/{acp}/actes-de-base/{acte}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "acte_brouillon",
+    "acte_a_valider",
+    "code_ancien",
+    "acte_fige"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-corriger-brouillon",
+   "lot": "2",
+   "stories": [
+    "2.1",
+    "2.2"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "PUT /acps/{acp}/actes-de-base/{acte}",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [
+    "code_ancien"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-lu",
+   "lot": "2",
+   "stories": [
+    "2.2"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "acte_fige"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-division",
+   "lot": "2",
+   "stories": [
+    "2.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | L'acte modificatif ne cite pas ce qui le fonde. | Citez la décision ou le jugement."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "champ_invalide | Une erreur de saisie demande un motif. | Écrivez ce qui était mal recopié."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Une erreur de saisie se corrige sur la pièce de l'acte inscrit. | Citez la même pièce, ou la décision qui change l'acte."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Un constat du lot A2 attend sa confirmation : le lot ne se divise pas. | Faites d'abord confirmer ce constat, ou dites-le sans suite."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Les lots A1 et A2 n'ont pas les mêmes titulaires, avec les mêmes droits. | Inscrivez d'abord le transfert qui les réunit."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Un montant est inscrit au nom du lot G2 : il ne se retire plus. | Gardez ce lot dans l'acte."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Le lot G2 est retiré, et aucun lot ne le remplace. | Dites quels lots le remplacent, dans « issu_de »."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Les lots G1 et G2 n'ont pas les mêmes titulaires, avec les mêmes droits : G1 ne remplace pas G2. | Demandez d'abord au syndic de constater la correction des titulaires."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Le numéro A2 désigne déjà un lot de l'acte remplacé : il ne passe pas à un lot qui vient de B1. | Gardez ce numéro au même lot, ou donnez un numéro neuf à l'autre."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette pièce n'a pas été déposée pour fonder un acte de base. | Déposez l'acte authentique en administratrice, sans choisir de titre, avec la nature « statuts ». Puis citez-le."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "acte_brouillon",
+    "acte_a_valider",
+    "acte_fige"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-division",
+   "lot": "2",
+   "stories": [
+    "2.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-attend",
+   "lot": "2",
+   "stories": [
+    "2.10"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [
+    1,
+    12
+   ],
+   "branches": [
+    "1/acte-seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": "titre_insuffisant | Vous avez écrit ou corrigé ce brouillon : vous ne le validez pas. L'acte reste un brouillon. | Demandez à une autre administratrice de le valider. Si toutes y ont touché, écrivez-en un nouveau."
+    }
+   ],
+   "etats": [
+    "acte_brouillon",
+    "acte_a_valider",
+    "acte_fige"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-rosa",
+   "lot": "2",
+   "stories": [
+    "2.10"
+   ],
+   "qui": "rosa",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    1,
+    12
+   ],
+   "branches": [
+    "1/acte-seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "acte_brouillon",
+    "acte_a_valider",
+    "acte_fige"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-rosa",
+   "lot": "2",
+   "stories": [
+    "2.10"
+   ],
+   "qui": "rosa",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    1,
+    12
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-a-venir",
+   "lot": "2",
+   "stories": [
+    "2.3"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "acte_fige"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-reunion-refusee",
+   "lot": "2",
+   "stories": [
+    "2.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Les lots A1 et A2 n'ont pas les mêmes titulaires, avec les mêmes droits. | Inscrivez d'abord le transfert qui les réunit."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-reunion",
+   "lot": "2",
+   "stories": [
+    "2.3"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "acte_brouillon",
+    "acte_a_valider",
+    "acte_fige"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-remplace",
+   "lot": "2",
+   "stories": [
+    "2.3"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "acte_fige",
+    "acte_remplace"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-saisie",
+   "lot": "2",
+   "stories": [
+    "2.11"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [
+    1
+   ],
+   "branches": [
+    "1/acte-corrige"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "champ_invalide | Une erreur de saisie demande un motif. | Écrivez ce qui était mal recopié."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | L'acte modificatif ne cite pas ce qui le fonde. | Citez la décision ou le jugement."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Une erreur de saisie se corrige sur la pièce de l'acte inscrit. | Citez la même pièce, ou la décision qui change l'acte."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Un constat du lot A2 attend sa confirmation : le lot ne se divise pas. | Faites d'abord confirmer ce constat, ou dites-le sans suite."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Les lots A1 et A2 n'ont pas les mêmes titulaires, avec les mêmes droits. | Inscrivez d'abord le transfert qui les réunit."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Un montant est inscrit au nom du lot G2 : il ne se retire plus. | Gardez ce lot dans l'acte."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Le lot G2 est retiré, et aucun lot ne le remplace. | Dites quels lots le remplacent, dans « issu_de »."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Les lots G1 et G2 n'ont pas les mêmes titulaires, avec les mêmes droits : G1 ne remplace pas G2. | Demandez d'abord au syndic de constater la correction des titulaires."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Le numéro A2 désigne déjà un lot de l'acte remplacé : il ne passe pas à un lot qui vient de B1. | Gardez ce numéro au même lot, ou donnez un numéro neuf à l'autre."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "regle_non_respectee | Cette pièce n'a pas été déposée pour fonder un acte de base. | Déposez l'acte authentique en administratrice, sans choisir de titre, avec la nature « statuts ». Puis citez-le."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "champ_designe",
+    "acte_brouillon",
+    "acte_a_valider",
+    "acte_fige"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-saisie",
+   "lot": "2",
+   "stories": [
+    "2.11"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-saisie-rosa",
+   "lot": "2",
+   "stories": [
+    "2.11",
+    "2.10"
+   ],
+   "qui": "rosa",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    1
+   ],
+   "branches": [
+    "1/acte-corrige"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "acte_brouillon",
+    "acte_a_valider",
+    "acte_fige",
+    "acte_corrige",
+    "acte_remplace"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-renumerote",
+   "lot": "2",
+   "stories": [
+    "2.11"
+   ],
+   "qui": "rosa",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "acte_brouillon",
+    "acte_a_valider",
+    "acte_fige"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-lot-neuf",
+   "lot": "2",
+   "stories": [
+    "2.11"
+   ],
+   "qui": "rosa",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "acte_brouillon",
+    "acte_a_valider",
+    "acte_fige",
+    "acte_corrige",
+    "acte_remplace"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-acte",
+   "lot": "2",
+   "stories": [
+    "2.11"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_acte_de_base_corrige",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-nadia",
+   "lot": "2",
+   "stories": [
+    "2.4",
+    "2.7"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "lots",
+   "parcours": [
+    11
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/participants/demandes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/participants/demandes",
+     "vu": true,
+     "refus": "titre_insuffisant | Cette liste se donne aux copropriétaires, et au notaire pour une vente. | Demandez-la sous votre titre de copropriétaire, si vous en avez un."
+    },
+    {
+     "route": "POST /acps/{acp}/participants/demandes",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/participants/demandes",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/participants/demandes",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/participants/demandes",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-nadia",
+   "lot": "2",
+   "stories": [
+    "2.4",
+    "2.7"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "connexion",
+   "parcours": [
+    11
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/participants/demandes",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-paul",
+   "lot": "2",
+   "stories": [
+    "2.4"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-lin",
+   "lot": "2",
+   "stories": [
+    "2.4"
+   ],
+   "qui": "lin",
+   "role": "commissaire",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-bruno",
+   "lot": "2",
+   "stories": [
+    "2.4",
+    "2.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [
+    1,
+    9
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/participants/demandes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "titre_insuffisant | Seul le syndic tient le dossier d'une vente. | Demandez au syndic de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "indivision"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-bruno",
+   "lot": "2",
+   "stories": [
+    "2.4",
+    "2.7"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    1,
+    9
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-karim",
+   "lot": "2",
+   "stories": [
+    "2.4"
+   ],
+   "qui": "karim",
+   "role": "comptable",
+   "page": "lots",
+   "parcours": [
+    4,
+    10
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-anne",
+   "lot": "2",
+   "stories": [
+    "2.4"
+   ],
+   "qui": "anne",
+   "role": "delegue",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-depannage",
+   "lot": "2",
+   "stories": [
+    "2.4"
+   ],
+   "qui": "sofia",
+   "role": "depannage",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-vides",
+   "lot": "2",
+   "stories": [
+    "2.2"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "titulaires",
+   "lot": "2",
+   "stories": [
+    "2.4"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "code_recent_requis | Inscrire des titulaires ou confirmer une vente demande de confirmer que c'est bien vous. Rien n'est inscrit. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "titre_insuffisant | Vous avez inscrit un constat de ce dossier : vous ne le confirmez pas. | Demandez à une autre administratrice de le confirmer."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "etat_change | Le syndic a remplacé ce constat. Rien n'est confirmé. | Relisez la vente et sa pièce, puis confirmez le dernier constat."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Les parts ne font pas un entier. | Corrigez les parts."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "champ_invalide | Dites quel constat vous confirmez. | Relisez la vente, puis renvoyez son constat."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Ce lot a déjà un titulaire. | Demandez au syndic de constater la vente, le transfert, ou la correction des premiers titulaires."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | L'acte n'est pas après la reprise des comptes, le 1er juillet 2027. Rien n'est confirmé. | Demandez au syndic de vérifier la date de l'acte et celle de la reprise."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Le constat ne dit rien de l'assemblée du 20 mai 2027, tenue entre le compromis et l'acte. Rien n'est confirmé. | Demandez au syndic de remplacer son constat."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | La reprise des comptes n'est pas inscrite. Rien n'est confirmé. | Demandez au syndic d'inscrire la reprise, même à zéro, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Le lot A2 a changé de mains le 15 juin 2027, après l'acte à confirmer. Rien n'est confirmé. | Demandez au syndic de vérifier la date de l'acte."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Une correction des premiers titulaires du lot A2 attend sa confirmation. Rien n'est confirmé. | Confirmez d'abord la correction, ou demandez au syndic de la dire sans suite."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus. | Demandez au syndic de constater un transfert rectificatif."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Les personnes à inscrire ne sont pas celles du constat. Rien n'est confirmé. | Citez les personnes du constat, avec des fiches à leur nom et à leur courriel, ou sans courriel. Si le constat est faux, demandez au syndic de le remplacer."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Le lot G3 a été ajouté à l'acte de base après le premier titre de syndic. Rien n'est inscrit. | Demandez au syndic de constater ses titulaires."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "lot_sans_titulaire",
+    "indivision",
+    "participation_suspendue"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "titulaires",
+   "lot": "2",
+   "stories": [
+    "2.4"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "titulaires-parts",
+   "lot": "2",
+   "stories": [
+    "2.4"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Les parts ne font pas un entier. | Corrigez les parts."
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice cherche une personne inscrite. | Citez la personne par son nom dans votre acte."
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "lot_sans_titulaire"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "titulaires-parts",
+   "lot": "2",
+   "stories": [
+    "2.4"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "mandataire",
+   "lot": "2",
+   "stories": [
+    "2.5"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/mandataire",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/mandataire",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/mandataire",
+     "vu": true,
+     "refus": "code_recent_requis | Inscrire le mandataire d'un lot demande de confirmer que c'est bien vous. Rien n'est inscrit. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/mandataire",
+     "vu": true,
+     "refus": "titre_insuffisant | Vous ne vous inscrivez pas vous-même comme mandataire. Rien n'est inscrit. | Demandez à une autre administratrice de le faire, sur l'écrit des titulaires."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/mandataire",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/mandataire",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/mandataire",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/mandataire",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/mandataire",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "indivision",
+    "participation_suspendue"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "mandataire",
+   "lot": "2",
+   "stories": [
+    "2.5"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    1
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/mandataire",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-eve",
+   "lot": "2",
+   "stories": [
+    "2.5"
+   ],
+   "qui": "eve",
+   "role": "copro",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision",
+    "participation_suspendue"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-mandataire",
+   "lot": "2",
+   "stories": [
+    "2.5"
+   ],
+   "qui": "eve",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_mandataire_inscrit",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-titulaires",
+   "lot": "2",
+   "stories": [
+    "2.4"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_titulaires_inscrits",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-usufruit",
+   "lot": "2",
+   "stories": [
+    "2.4"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-date",
+   "lot": "2",
+   "stories": [
+    "6.6"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "date_passee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-date-avant",
+   "lot": "2",
+   "stories": [
+    "6.6"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "date_passee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "titres-date",
+   "lot": "2",
+   "stories": [
+    "6.6"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "titres",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/titres",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "titre_en_cours",
+    "preuves_manquantes",
+    "date_passee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-g3",
+   "lot": "2",
+   "stories": [
+    "6.24"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Le lot G3 a été ajouté à l'acte de base après le premier titre de syndic. Rien n'est inscrit. | Demandez au syndic de constater ses titulaires."
+    }
+   ],
+   "etats": [
+    "indivision",
+    "lot_sans_titulaire"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-ouvrir-bruno",
+   "lot": "2",
+   "stories": [
+    "6.4"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [
+    9
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision",
+    "vente_ouverte"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-ouvrir",
+   "lot": "2",
+   "stories": [
+    "6.4",
+    "6.5"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [
+    7
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "DELETE /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision",
+    "vente_ouverte",
+    "lien_du_notaire"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-completer",
+   "lot": "2",
+   "stories": [
+    "6.4"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "titre_insuffisant | Seul le syndic tient le dossier d'une vente. | Demandez au syndic de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "code_recent_requis | Remettre un lien de vente demande de confirmer que c'est bien vous. Aucun lien n'est créé. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "titre_insuffisant | Seul le syndic tient le dossier d'une vente. | Demandez au syndic de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "titre_insuffisant | Seul le syndic constate l'acte de vente. | Demandez au syndic de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre mandat est échu : vous ne constatez plus de vente. | Un syndic désigné, même provisoire, la constatera quinze jours après l'annonce de son titre."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre titre de syndic a été annoncé le 1er avril 2027 : vous ne constatez pas encore de transfert ni de correction. | Recommencez à partir du 16 avril 2027."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "code_recent_requis | Constater un transfert ou une correction, ou les dire sans suite, demande de confirmer que c'est bien vous. Rien n'est inscrit. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "etat_change | Cette vente est confirmée : son constat ne se remplace plus. | Relisez la vente."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | L'assemblée du 20 mai 2027 s'est tenue entre le compromis et l'acte. | Dites si l'acheteur y avait procuration."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Un constat sans suite demande un motif. | Écrivez pourquoi."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | Aucun constat de cette vente n'attend sa confirmation. | Relisez la vente."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | L'acte est daté du 1er janvier 2027, le jour de la reprise des comptes. | Vérifiez la date de l'acte. S'il est bien de ce jour-là ou d'avant, l'acheteur est le premier titulaire : corrigez les premiers titulaires du lot."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | Le lot A2 a changé de mains le 15 juin 2027 : un acte du 1er juin 2027 ne s'inscrit plus. | Vérifiez la date de l'acte. Un acte oublié se règle entre les personnes."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Une correction des titulaires demande un motif. | Écrivez pourquoi."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Une correction des titulaires demande une pièce. | Joignez ce qui prouve les bons titulaires."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | L'exercice 2027 est clos : les premiers titulaires du lot A2 ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": "titre_insuffisant | Ce dossier de vente ne concerne pas votre titre. | Demandez au syndic."
+    },
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "titre_insuffisant | Le comptable externe lit les décisions, pas les assemblées. | Lisez le registre des décisions."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "vente_ouverte"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-completer",
+   "lot": "2",
+   "stories": [
+    "6.4"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-retard",
+   "lot": "2",
+   "stories": [
+    "6.4"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vente_en_retard",
+    "vente_ouverte"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-releves",
+   "lot": "2",
+   "stories": [
+    "6.9",
+    "6.5"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [
+    7
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vente_ouverte",
+    "releves",
+    "lien_du_notaire"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-releves-retard",
+   "lot": "2",
+   "stories": [
+    "6.9"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vente_en_retard",
+    "vente_ouverte",
+    "releves"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lien-notaire",
+   "lot": "2",
+   "stories": [
+    "6.5"
+   ],
+   "qui": "notaire",
+   "role": "copro",
+   "page": "lien",
+   "parcours": [
+    7
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /liens/{jeton}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /liens/{jeton}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /liens/{jeton}",
+     "vu": true,
+     "refus": "trop_d_essais | Trop d'essais. | Attendez quelques minutes."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lien-releves",
+   "lot": "2",
+   "stories": [
+    "6.5",
+    "6.9"
+   ],
+   "qui": "notaire",
+   "role": "copro",
+   "page": "lien",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /liens/{jeton}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lien-fini",
+   "lot": "2",
+   "stories": [
+    "6.5"
+   ],
+   "qui": "notaire",
+   "role": "copro",
+   "page": "lien",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /liens/{jeton}",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "lien_retire"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-avec-lien",
+   "lot": "2",
+   "stories": [
+    "6.5"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "DELETE /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "titre_insuffisant | Seul le syndic tient le dossier d'une vente. | Demandez au syndic de le faire."
+    },
+    {
+     "route": "DELETE /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "DELETE /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "DELETE /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "DELETE /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "vente_ouverte"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-avec-lien",
+   "lot": "2",
+   "stories": [
+    "6.5"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "DELETE /acps/{acp}/ventes/{vente}/lien",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "constat",
+   "lot": "2",
+   "stories": [
+    "6.10"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [
+    7
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | L'assemblée du 20 mai 2027 s'est tenue entre le compromis et l'acte. | Dites si l'acheteur y avait procuration."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vente_ouverte"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "constat-bruno",
+   "lot": "2",
+   "stories": [
+    "6.10"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [
+    7,
+    9
+   ],
+   "branches": [
+    "7/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vente_ouverte"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "quinze-jours",
+   "lot": "2",
+   "stories": [
+    "6.22"
+   ],
+   "qui": "claire",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre titre de syndic a été annoncé le 1er avril 2027 : vous ne constatez pas encore de transfert ni de correction. | Recommencez à partir du 16 avril 2027."
+    }
+   ],
+   "etats": [
+    "vente_ouverte",
+    "attente_quinze_jours"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "procuration",
+   "lot": "2",
+   "stories": [
+    "6.27"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vente_ouverte",
+    "procuration_a_verifier"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-procuration",
+   "lot": "2",
+   "stories": [
+    "6.27"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "procuration_a_verifier",
+    "indivision"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "remplacer",
+   "lot": "2",
+   "stories": [
+    "6.15"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [
+    7
+   ],
+   "branches": [
+    "7/remplacement"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "titre_insuffisant | Seul le syndic constate l'acte de vente. | Demandez au syndic de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre mandat est échu : vous ne constatez plus de vente. | Un syndic désigné, même provisoire, la constatera quinze jours après l'annonce de son titre."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre titre de syndic a été annoncé le 1er avril 2027 : vous ne constatez pas encore de transfert ni de correction. | Recommencez à partir du 16 avril 2027."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "code_recent_requis | Constater un transfert ou une correction, ou les dire sans suite, demande de confirmer que c'est bien vous. Rien n'est inscrit. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "etat_change | Cette vente est confirmée : son constat ne se remplace plus. | Relisez la vente."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | L'assemblée du 20 mai 2027 s'est tenue entre le compromis et l'acte. | Dites si l'acheteur y avait procuration."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Un constat sans suite demande un motif. | Écrivez pourquoi."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | Aucun constat de cette vente n'attend sa confirmation. | Relisez la vente."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | L'acte est daté du 1er janvier 2027, le jour de la reprise des comptes. | Vérifiez la date de l'acte. S'il est bien de ce jour-là ou d'avant, l'acheteur est le premier titulaire : corrigez les premiers titulaires du lot."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | Le lot A2 a changé de mains le 15 juin 2027 : un acte du 1er juin 2027 ne s'inscrit plus. | Vérifiez la date de l'acte. Un acte oublié se règle entre les personnes."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Une correction des titulaires demande un motif. | Écrivez pourquoi."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Une correction des titulaires demande une pièce. | Joignez ce qui prouve les bons titulaires."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | L'exercice 2027 est clos : les premiers titulaires du lot A2 ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "vente_ouverte",
+    "constat_remplace"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "remplacer",
+   "lot": "2",
+   "stories": [
+    "6.15"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [
+    7
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "sans-suite",
+   "lot": "2",
+   "stories": [
+    "6.15"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [
+    7
+   ],
+   "branches": [
+    "7/sans-suite"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Un constat sans suite demande un motif. | Écrivez pourquoi."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "constat_remplace",
+    "vente_ouverte",
+    "champ_designe",
+    "vente_sans_suite"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-paul",
+   "lot": "2",
+   "stories": [
+    "6.10"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vente_ouverte"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "lots-constat-paul",
+   "lot": "2",
+   "stories": [
+    "6.10"
+   ],
+   "qui": "paul",
+   "role": "conseil",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-nadia",
+   "lot": "2",
+   "stories": [
+    "6.4"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vente_ouverte"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-apres-cloture",
+   "lot": "2",
+   "stories": [
+    "6.10"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vente_ouverte"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "rectificatif",
+   "lot": "2",
+   "stories": [
+    "6.14"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [
+    7
+   ],
+   "branches": [
+    "7/correction"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision",
+    "vente_ouverte"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "vente-transferee",
+   "lot": "2",
+   "stories": [
+    "6.14"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/assemblees",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vente_ouverte"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "corriger-titulaires",
+   "lot": "2",
+   "stories": [
+    "6.20"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [
+    7
+   ],
+   "branches": [
+    "7/correction"
+   ],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Une correction des titulaires demande un motif. | Écrivez pourquoi."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision",
+    "champ_designe",
+    "correction_en_attente"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "correction-remplacee",
+   "lot": "2",
+   "stories": [
+    "6.20"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "titre_insuffisant | Seul le syndic constate l'acte de vente. | Demandez au syndic de le faire."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre mandat est échu : vous ne constatez plus de vente. | Un syndic désigné, même provisoire, la constatera quinze jours après l'annonce de son titre."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre titre de syndic a été annoncé le 1er avril 2027 : vous ne constatez pas encore de transfert ni de correction. | Recommencez à partir du 16 avril 2027."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "code_recent_requis | Constater un transfert ou une correction, ou les dire sans suite, demande de confirmer que c'est bien vous. Rien n'est inscrit. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "etat_change | Cette vente est confirmée : son constat ne se remplace plus. | Relisez la vente."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Un champ est absent ou incorrect. | Corrigez le champ indiqué."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | L'assemblée du 20 mai 2027 s'est tenue entre le compromis et l'acte. | Dites si l'acheteur y avait procuration."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Un constat sans suite demande un motif. | Écrivez pourquoi."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | Aucun constat de cette vente n'attend sa confirmation. | Relisez la vente."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | L'acte est daté du 1er janvier 2027, le jour de la reprise des comptes. | Vérifiez la date de l'acte. S'il est bien de ce jour-là ou d'avant, l'acheteur est le premier titulaire : corrigez les premiers titulaires du lot."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | Le lot A2 a changé de mains le 15 juin 2027 : un acte du 1er juin 2027 ne s'inscrit plus. | Vérifiez la date de l'acte. Un acte oublié se règle entre les personnes."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Une correction des titulaires demande un motif. | Écrivez pourquoi."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "champ_invalide | Une correction des titulaires demande une pièce. | Joignez ce qui prouve les bons titulaires."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | L'exercice 2027 est clos : les premiers titulaires du lot A2 ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "correction_en_attente",
+    "constat_remplace"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "correction-remplacee",
+   "lot": "2",
+   "stories": [
+    "6.20"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "connexion",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "correction-sans-suite",
+   "lot": "2",
+   "stories": [
+    "6.20"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "correction_en_attente"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "correction-tardive",
+   "lot": "2",
+   "stories": [
+    "6.14",
+    "6.20"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": "regle_non_respectee | L'exercice 2027 est clos : les premiers titulaires du lot A2 ne se corrigent plus. | Constatez un transfert rectificatif. L'argent d'avant se règle entre les personnes."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "constat-g3",
+   "lot": "2",
+   "stories": [
+    "6.24"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "lots",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/ventes/{vente}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/ventes/{vente}/transfert",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "indivision",
+    "lot_sans_titulaire",
+    "correction_en_attente"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "confirmer-vente",
+   "lot": "2",
+   "stories": [
+    "6.12",
+    "6.23",
+    "6.28"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    7,
+    9
+   ],
+   "branches": [
+    "7/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "titre_insuffisant | Votre délégation ne permet pas de lire les comptes. | Demandez au syndic d'élargir la délégation."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "vente_a_confirmer",
+    "personnes_du_constat",
+    "fiche_proposee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "confirmer-vente",
+   "lot": "2",
+   "stories": [
+    "6.12",
+    "6.23",
+    "6.28"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    7,
+    9
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "constat-change",
+   "lot": "2",
+   "stories": [
+    "6.12"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    7
+   ],
+   "branches": [
+    "7/remplacement"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "etat_change | Le syndic a remplacé ce constat. Rien n'est confirmé. | Relisez la vente et sa pièce, puis confirmez le dernier constat."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "titre_insuffisant | Seule l'administratrice peut faire cette inscription. | Demandez-lui de l'inscrire."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "code_recent_requis | Inscrire des titulaires ou confirmer une vente demande de confirmer que c'est bien vous. Rien n'est inscrit. | Reconnectez-vous avec votre code, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "titre_insuffisant | Vous avez inscrit un constat de ce dossier : vous ne le confirmez pas. | Demandez à une autre administratrice de le confirmer."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "introuvable | Rien de tel dans vos ACP. | Vérifiez l'adresse."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "etat_change | Cet élément a changé depuis votre lecture. | Relisez-le, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Les parts ne font pas un entier. | Corrigez les parts."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "champ_invalide | Dites quel constat vous confirmez. | Relisez la vente, puis renvoyez son constat."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Ce lot a déjà un titulaire. | Demandez au syndic de constater la vente, le transfert, ou la correction des premiers titulaires."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | L'acte n'est pas après la reprise des comptes, le 1er juillet 2027. Rien n'est confirmé. | Demandez au syndic de vérifier la date de l'acte et celle de la reprise."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Le constat ne dit rien de l'assemblée du 20 mai 2027, tenue entre le compromis et l'acte. Rien n'est confirmé. | Demandez au syndic de remplacer son constat."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | La reprise des comptes n'est pas inscrite. Rien n'est confirmé. | Demandez au syndic d'inscrire la reprise, même à zéro, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Le lot A2 a changé de mains le 15 juin 2027, après l'acte à confirmer. Rien n'est confirmé. | Demandez au syndic de vérifier la date de l'acte."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Une correction des premiers titulaires du lot A2 attend sa confirmation. Rien n'est confirmé. | Confirmez d'abord la correction, ou demandez au syndic de la dire sans suite."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus. | Demandez au syndic de constater un transfert rectificatif."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Les personnes à inscrire ne sont pas celles du constat. Rien n'est confirmé. | Citez les personnes du constat, avec des fiches à leur nom et à leur courriel, ou sans courriel. Si le constat est faux, demandez au syndic de le remplacer."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Le lot G3 a été ajouté à l'acte de base après le premier titre de syndic. Rien n'est inscrit. | Demandez au syndic de constater ses titulaires."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "trop_de_demandes | Vous avez envoyé trop de demandes en une minute. | Attendez une minute, puis recommencez."
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "trop_de_demandes | Cette ACP reçoit trop de demandes en ce moment. | Attendez une minute, puis recommencez."
+    }
+   ],
+   "etats": [
+    "vente_a_confirmer",
+    "personnes_du_constat",
+    "fiche_proposee",
+    "constat_change"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "constat-change",
+   "lot": "2",
+   "stories": [
+    "6.12"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "connexion",
+   "parcours": [
+    7
+   ],
+   "branches": [],
+   "appels": [
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "non_connecte | Connectez-vous pour continuer. | Se connecter."
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "confirmer-soi",
+   "lot": "2",
+   "stories": [
+    "6.12"
+   ],
+   "qui": "rosa",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    7
+   ],
+   "branches": [
+    "7/seconde-personne"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "titre_insuffisant | Vous avez inscrit un constat de ce dossier : vous ne le confirmez pas. | Demandez à une autre administratrice de le confirmer."
+    }
+   ],
+   "etats": [
+    "vente_a_confirmer",
+    "personnes_du_constat",
+    "fiche_proposee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "confirmer-assemblee",
+   "lot": "2",
+   "stories": [
+    "6.16"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Le constat ne dit rien de l'assemblée du 20 mai 2027, tenue entre le compromis et l'acte. Rien n'est confirmé. | Demandez au syndic de remplacer son constat."
+    }
+   ],
+   "etats": [
+    "vente_a_confirmer",
+    "personnes_du_constat",
+    "fiche_proposee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "confirmer-reprise",
+   "lot": "2",
+   "stories": [
+    "6.16"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | La reprise des comptes n'est pas inscrite. Rien n'est confirmé. | Demandez au syndic d'inscrire la reprise, même à zéro, puis recommencez."
+    }
+   ],
+   "etats": [
+    "vente_a_confirmer",
+    "personnes_du_constat",
+    "fiche_proposee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "confirmer-autre",
+   "lot": "2",
+   "stories": [
+    "6.23"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": "regle_non_respectee | Les personnes à inscrire ne sont pas celles du constat. Rien n'est confirmé. | Citez les personnes du constat, avec des fiches à leur nom et à leur courriel, ou sans courriel. Si le constat est faux, demandez au syndic de le remplacer."
+    }
+   ],
+   "etats": [
+    "vente_a_confirmer",
+    "personnes_du_constat",
+    "fiche_proposee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "coordonnees-effacees",
+   "lot": "2",
+   "stories": [
+    "6.28"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vente_a_confirmer",
+    "personnes_du_constat",
+    "coordonnees_effacees"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "confirmer-procuration",
+   "lot": "2",
+   "stories": [
+    "6.27"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "vente_a_confirmer",
+    "procuration_a_verifier",
+    "personnes_du_constat",
+    "fiche_proposee"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "confirmer-correction",
+   "lot": "2",
+   "stories": [
+    "6.20"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [
+    7,
+    9
+   ],
+   "branches": [
+    "7/correction"
+   ],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "correction_en_attente",
+    "personnes_du_constat"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "confirmer-g3",
+   "lot": "2",
+   "stories": [
+    "6.24"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /personnes",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/lots/{lot}/detentions",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "correction_en_attente",
+    "personnes_du_constat"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "rien-a-confirmer",
+   "lot": "2",
+   "stories": [
+    "6.12"
+   ],
+   "qui": "sofia",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "acte-rien",
+   "lot": "2",
+   "stories": [
+    "2.10"
+   ],
+   "qui": "rosa",
+   "role": "admin",
+   "page": "administration",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/actes-de-base",
+     "vu": true,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "acte_fige"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-corriges",
+   "lot": "2",
+   "stories": [
+    "6.20"
+   ],
+   "qui": "nadia",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_titulaires_corriges",
+    "aucun_depannage"
+   ],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "annonce-vente",
+   "lot": "2",
+   "stories": [
+    "6.12"
+   ],
+   "qui": "ida",
+   "role": "copro",
+   "page": "accueil",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/depannages",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /moi/echeances",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/annonces",
+     "vu": false,
+     "refus": null
+    }
+   ],
+   "etats": [
+    "aucune_echeance",
+    "annonce_titre_inscrit",
+    "aucun_depannage"
    ],
    "hors_droit": [],
    "defauts": []

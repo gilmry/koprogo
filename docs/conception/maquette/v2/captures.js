@@ -17,8 +17,9 @@ const [site, dossier, ...demande] = process.argv.slice(2);
     const attente = gestes[0] === "attente";
     if (!attente) await p.evaluate(() => calme());
     for (const g of attente ? [] : gestes) {
-      const f = p.locator(g.includes(":") ? `main form[data-cle="${g}"]` : `main form[data-cle="${g}"], main form[data-cle^="${g}:"]`).first(), t = f.locator("xpath=ancestor::details[1]");
-      if (await t.count() && !(await t.evaluate((e) => e.open))) await t.locator("> summary").click();
+      const f = p.locator(g.includes(":") ? `main form[data-cle="${g}"]` : `main form[data-cle="${g}"], main form[data-cle^="${g}:"]`).first();
+      // Un repli peut en contenir un autre : on ouvre du plus large au plus proche.
+      for (const d = f.locator("xpath=ancestor::details[not(@open)]"); await d.count();) await d.first().locator("> summary").click();
       await f.locator("[type=submit]").click(); await p.evaluate(() => calme());
     }
     await p.evaluate(() => { document.documentElement.classList.add("sans-guide"); document.activeElement?.blur(); });

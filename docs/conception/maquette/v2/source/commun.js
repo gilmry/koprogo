@@ -3,9 +3,9 @@
 const PAGES_ACP = {
   accueil: { lire: "get_acps_acp" }, titres: { lire: "get_acps_acp_titres" },
   assemblee: { lire: "get_acps_acp_assemblees_assemblee", lot: 3 }, "ma-part": { lire: "get_acps_acp_ma_part", lot: 4 }, comptes: { lire: "get_acps_acp_exercices_exercice", lot: 4 },
-  registre: { lire: "get_acps_acp_decisions", lot: 3 }, lots: { lire: "get_acps_acp_lots", lot: 2 }, dossier: { lire: "get_acps_acp_pieces", lot: 5 },
+  registre: { lire: "get_acps_acp_decisions", lot: 3 }, lots: { lire: "get_acps_acp_lots" }, dossier: { lire: "get_acps_acp_pieces", lot: 5 },
 };
-const LOTS = { 2: "Acte de base, lots, ventes et corrections", 3: "Assemblée", 4: "Comptes, appels et clôture", 5: "Dossier, annonces, passation et mes données" };
+const LOTS = { 3: "Assemblée", 4: "Comptes, appels et clôture", 5: "Dossier, annonces, passation et mes données" };
 
 // --- Dates : celles du serveur, écrites en clair ---
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -38,15 +38,31 @@ function fichier(cle, libelle, exemple, nom = "piece") {
   return h`<div class="champ"><label class="fichier" for="${id}"><input type="checkbox" id="${id}" name="fichier:${nom}" ${c ? "checked" : ""}><span>${libelle}<small>Fichier d'exemple : ${exemple}</small></span></label></div>`;
 }
 function formulaire(cle, op, bouton, ...contenu) {
+  // Un refus qui ne vise aucun champ ne se lève pas ici : l'étape suivante est dans le refus, plus dans ce bouton.
+  const refuse = refusDe(cle)?.corps, sansIssue = refuse && !refuse.champ;
   const envoi = etat.envoi === cle, lent = envoi && etat.scene.gestes?.[cle.split(":")[0]]?.lent;
   return h`<form class="saisie" data-cle="${cle}" data-op="${op}" novalidate>${boiteRefus(cle)}${contenu}
     ${lent && h`<div data-etat="envoi_en_cours" role="status"><p>Envoi du fichier. Gardez cette page ouverte.</p><div class="jauge"><i></i></div></div>`}
-    <button type="submit" class="bouton fort" ${envoi ? "disabled" : ""}>${envoi ? "Envoi en cours" : bouton}</button></form>`;
+    <button type="submit" class="bouton ${sansIssue ? "" : "fort"}" ${envoi ? "disabled" : ""}>${envoi ? "Envoi en cours" : bouton}</button></form>`;
 }
+/** Les gestes qu'on fait rarement, repliés ensemble. Le tout reste ouvert tant que l'un d'eux l'est. */
+function gerer(cle, ...gestes) {
+  const t = plat(gestes); if (!t) return null;
+  return h`<details class="gerer" data-garde="gerer:${cle}" ${t.includes(" data-ouvert ") ? "open" : ""}><summary>Gérer</summary><div>${new Brut(t)}</div></details>`;
+}
+/** Ce que la conception n'a pas encore écrit. La maquette le montre, elle ne l'invente pas. */
+const aEcrire = (titre, texte) => h`<div class="plus-tard"><p><b>${titre}</b></p><p>${texte}</p><p class="petit">Note de maquette : règle à écrire.</p></div>`;
 /** Un geste rangé derrière son nom. Il reste ouvert tant qu'il est refusé ou en cours. */
-const ranger = (cle, nom, contenu) => h`<details class="ouvrir" data-garde="${cle}" ${refusDe(cle) || etat.envoi === cle || etat.saisie[cle] || (etat.scene.ouvre === cle.split(":")[0] && !Object.keys(etat.recu).length) ? "open" : ""}><summary>${nom}</summary>${contenu}</details>`;
+const ranger = (cle, nom, contenu) => h`<details class="ouvrir" data-garde="${cle}" ${refusDe(cle) || etat.envoi === cle || etat.saisie[cle] || (etat.scene.ouvre === cle.split(":")[0] && !Object.keys(etat.recu).length) ? "open data-ouvert " : ""}><summary>${nom}</summary>${contenu}</details>`;
 
 // --- Les refus : le texte du serveur, puis de quoi continuer ---
+// Le contrat n'a pas de code propre pour ces refus : l'écran les reconnaît à leur texte.
+const REFUS_CONNUS = [
+  ["Vous avez préparé ce titre", "titre_prepare_par_soi"], ["Vous avez écrit ou corrigé ce brouillon", "acte_a_valider"], ["Le syndic a remplacé ce constat", "constat_change"],
+  ["Votre titre de syndic a été annoncé", "attente_quinze_jours", () => h`<p>D'ici là, vous pouvez ouvrir le dossier d'une vente, répondre au notaire, et dire un constat sans suite.</p>`],
+  ["L'exercice 2027 est clos : les premiers", "", () => h`<a class="bouton fort" href="${lienVers("lots")}">Ouvrir un transfert rectificatif</a>`], ["Un transfert du lot A2 est confirmé : ses premiers titulaires ne se corrigent plus", "", () => peut("post_acps_acp_ventes") && h`<a class="bouton fort" href="${lienVers("lots")}">Ouvrir un transfert rectificatif</a>`],
+];
+const refusConnu = (c) => REFUS_CONNUS.find(([debut]) => c.message.startsWith(debut));
 const ETAT_DU_REFUS = { trop_d_essais: "attente_essais", trop_de_demandes: "trop_de_demandes", code_recent_requis: "code_ancien" };
 function suiteDuRefus(c, op) {
   if (c.code === "code_recent_requis") return h`<button type="button" class="bouton fort" data-faire="redonner">Redonner mon code</button>`;
@@ -61,8 +77,8 @@ function texteDuRefus(c) {
 function boiteRefus(cle) {
   const r = refusDe(cle); if (!r) return null;
   const connu = [...document.querySelectorAll(`[data-cle="${cle}"] [name]`)].some((e) => e.name === r.corps.champ);
-  return h`<div class="refus" role="alert" data-refus="${r.op}" data-etat="${ETAT_DU_REFUS[r.corps.code] ?? ""} ${r.corps.message.startsWith("Vous avez préparé ce titre") ? "titre_prepare_par_soi" : ""}">${texteDuRefus(r.corps)}
-    ${r.corps.champ && !connu && h`<p>Champ indiqué : ${MOTS.champ[r.corps.champ] ?? r.corps.champ}.</p>`}${suiteDuRefus(r.corps, r.op)}</div>`;
+  return h`<div class="refus" role="alert" data-refus="${r.op}" data-etat="${ETAT_DU_REFUS[r.corps.code] ?? ""} ${refusConnu(r.corps)?.[1] ?? ""}">${texteDuRefus(r.corps)}
+    ${r.corps.champ && !connu && h`<p>Champ indiqué : ${MOTS.champ[r.corps.champ] ?? r.corps.champ}.</p>`}${refusConnu(r.corps)?.[2]?.()}${suiteDuRefus(r.corps, r.op)}</div>`;
 }
 /** Une lecture refusée prend toute la page. */
 function pageRefusee(e) {
@@ -72,6 +88,7 @@ function pageRefusee(e) {
     etat.retour = { page: etat.page, vue: etat.vue }; va("connexion"); etat.avis = { op: e.op, ...e.reponse, etat: "session_finie" };
     return PAGES.connexion();
   }
+  if (e.op === "get_liens_jeton") return lienFini(c);
   if (c.code === "introuvable") return pageInconnue(e.op, c);
   const finie = e.op === "get_acps_acp" && c.code === "titre_insuffisant";
   return h`<h1>${finie || e.op === "get_acps" ? "Votre accès est terminé" : "Cette page ne s'ouvre pas"}</h1><div class="refus" role="alert" data-refus="${e.op}" data-etat="${finie ? "titre_fini_en_session" : ETAT_DU_REFUS[c.code] ?? ""}">${texteDuRefus(c)}</div>
@@ -91,6 +108,14 @@ const enAttente = () => h`<div class="bande"><span>Maquette, données fictives</
 const boiteFaite = () => etat.fait && h`<div class="fait" role="status" tabindex="-1" data-rendu="${etat.fait.op}">${etat.fait.texte}</div>`;
 
 // --- Le cadre ---
+// Un dessin par page, pour s'y retrouver sans lire. Décoratif : le nom de la page est toujours écrit dessous.
+const ICONES = {
+  accueil: "M3 11 12 4l9 7M6 9.5V20h12V9.5M10 20v-5h4v5", titres: "M4 5h16v14H4zM9 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4M6.5 16.5c.5-1.8 4.500-1.8 5 0M14.500 10H17M14.500 14H17",
+  assemblee: "M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5", "ma-part": "M12 3a9 9 0 1 0 9 9h-9zM15 3.500A9 9 0 0 1 20.500 9H15z", comptes: "M17.500 6.500a7 7 0 1 0 0 11M4 10.500h9M4 13.500h9",
+  registre: "M6 3h12v18H6zM9 8l1.500 1.500L13 7M9 14l1.500 1.500L13 13M15 8.500h1M15 14.500h1", lots: "M4 4h16v16H4zM12 4v16M4 12h16", dossier: "M3 6h7l2 2.500h9V19H3z",
+  administration: "M8 15.500a4 4 0 1 1 3.500-6H21v3h-2v2.500h-3V12.500h-4.500A4 4 0 0 1 8 15.500", moi: "M12 11.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M5 20c.500-7 13.500-7 14 0", plus: "M5 12h.01M12 12h.01M19 12h.01",
+};
+const icone = (p) => h`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONES[p]}"/></svg>`;
 function role() {
   if (etat.scene.depannage) return "depannage";
   const m = lis("get_moi");
@@ -106,13 +131,13 @@ function tete() {
 }
 function navigation() {
   const ici = (p) => p === etat.page ? h`aria-current="page"` : "", admin = lis("get_moi").administrateur;
-  const lien = (p, cl) => h`<a class="${cl}" href="${lienVers(p)}" ${ici(p)}>${MOTS.page[p] ?? "Plus"}</a>`;
+  const lien = (p, cl) => h`<a class="${cl}" href="${lienVers(p)}" ${ici(p)}>${icone(p)}${MOTS.page[p] ?? "Plus"}</a>`;
   if (!surACP(etat.page) && etat.page !== "plus") return admin ? h`<nav class="menu-bas" aria-label="Menu">${lien("administration")}${lien("moi")}</nav>` : null;
   const pages = pagesOuvertes(), direct = pages.slice(0, 4);
   return h`<nav class="menu-bas" aria-label="Menu">${pages.map((p) => lien(p, direct.includes(p) ? "" : "large"))}${admin && lien("administration", "large")}${lien("moi", "large")}${lien("plus", "plus")}</nav>`;
 }
 const pagesOuvertes = () => { const d = lis("get_acps_acp").droits; return Object.keys(PAGES_ACP).filter((p) => d.includes(PAGES_ACP[p].lire)); };
-const SANS_CADRE = ["connexion", "entree"];
+const SANS_CADRE = ["connexion", "entree", "lien"];
 
 function cadre(corps) {
   let page, entete = null, menuBas = null;
@@ -147,22 +172,22 @@ function menu() {
   const lien = (fil) => (s) => h`<a href="#/${fil}/${s.id}"><b>${s.titre}</b><small>${s.dit}</small></a>`;
   const bloc = (nom, fil) => { const l = SCENES.filter((s) => dansLeFil(s, fil)); return l.length ? h`<details><summary>${nom} (${l.length} écrans)</summary><div class="scenes">${l.map(lien(fil))}</div></details>` : null; };
   const stories = [...new Set(SCENES.flatMap((s) => s.stories))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
-  return h`<div class="bande"><span>Maquette, données fictives</span></div><div class="menu"><header><h1>KoproGo, maquette 2</h1><p>Lot 1 : se connecter, savoir qui peut agir, tenir le registre. Tout se touche, rien n'est enregistré.</p><p>Simulation sur les exemples du contrat, sans serveur.</p>${new Brut(DONNEES.facade)}</header>
+  return h`<div class="bande"><span>Maquette, données fictives</span></div><div class="menu"><header><h1>KoproGo, maquette 2</h1><p>Lots 1 et 2 : se connecter, savoir qui peut agir, tenir le registre, l'acte de base, les lots et les ventes. Tout se touche, rien n'est enregistré.</p><p>Simulation sur les exemples du contrat, sans serveur.</p>${new Brut(DONNEES.facade)}</header>
     <h2>Accueil de chaque rôle</h2><div class="scenes">${SCENES.filter((s) => s.accueilDe).map(lien("r"))}</div>
-    <h2>Les parcours</h2><p class="doux">Seules les étapes du lot 1 sont dessinées.</p>${Object.entries(PARCOURS).map(([n, nom]) => bloc(`${n}. ${nom}`, "p" + n))}
+    <h2>Les parcours</h2><p class="doux">Seules les étapes des lots 1 et 2 sont dessinées.</p>${Object.entries(PARCOURS).map(([n, nom]) => bloc(`${n}. ${nom}`, "p" + n))}
     <h2>Toutes les situations, par story</h2>${stories.map((n) => bloc(`Story ${n}${STORIES[n] ? " : " + STORIES[n] : ""}`, "s" + n))}
     <h2>Pas encore dessiné</h2><div class="plus-tard"><ul style="display:grid;gap:6px">${Object.entries(LOTS).map(([n, t]) => h`<li>Lot ${n} : ${t}</li>`)}</ul></div></div>`;
 }
 
 const FAIRE = {
   recommencer() { entre(etat.scene); LUS = new Set(); history.replaceState(null, "", `#/${etat.fil}/${etat.scene.id}`); charge(60); },
-  relire() { etat.force = {}; etat.refus = null; LUS = new Set(); charge(60); },
+  relire() { Object.assign(etat.lectures, etat.scene.relu); etat.force = {}; etat.refus = null; LUS = new Set(); charge(60); },
   reessayer() { etat.panne = false; charge(400); },
   redonner() { etat.avis = { ...etat.refus, etat: "code_ancien" }; etat.retour = { page: etat.page, vue: etat.vue }; etat.refus = null; va("connexion"); dessine(true); },
   piece(b) {
     const d = document.getElementById("boite");
     d.innerHTML = typographie(plat(h`<div><h2 id="boite-titre">${b.dataset.nom}</h2><div class="feuille" role="img" aria-label="Aperçu d'un document d'exemple"><b>${b.dataset.nom}</b><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" class="bouton" data-faire="fermer">Fermer</button></div>`));
-    note("get_acps_acp_pieces_piece", reponseDe("get_acps_acp_pieces_piece")); d.showModal();
+    const op = b.dataset.par ?? "get_acps_acp_pieces_piece"; note(op, reponseDe(op)); d.showModal();
   },
   fermer() { document.getElementById("boite").close(); },
 };

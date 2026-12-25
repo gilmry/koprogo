@@ -7,7 +7,7 @@ const lirePiece = (nom) => peut("get_acps_acp_pieces_piece") && h`<button type="
 const PAGES = {
   entree: () => h`<div data-etat="accueil_sans_donnee" style="display:grid;gap:20px"><p class="enseigne">KoproGo</p><h1>Votre immeuble, tenu à plusieurs</h1><p>Les décisions, les comptes et les pièces de votre association des copropriétaires, lisibles par ceux qui y ont droit.</p><div class="boutons"><a class="bouton fort" href="${lienVers("connexion")}">Me connecter</a></div></div>`,
   connexion: () => (CONNEXION[etat.vue] ?? CONNEXION[""])(),
-  moi, accueil, titres, administration,
+  moi, accueil, titres, administration, lots: (...a) => lots(...a), lien: () => lienDuNotaire(),
   refus: () => { const [op, ref] = etat.scene.refus, r = reponseDe(op, ref); LUS.add(op); note(op, r); throw new Refuse(op, r); },
   plus: () => h`<h1>Plus</h1><ul class="liste">${[...pagesOuvertes().slice(4), "moi", ...(lis("get_moi").administrateur ? ["administration"] : [])].map((p) => h`<li><a href="${lienVers(p)}">${MOTS.page[p]}</a></li>`)}</ul>`,
 };
@@ -76,16 +76,15 @@ function secondFacteur() {
 
 // --- L'accueil d'une ACP ---
 function accueil() {
-  const a = lis("get_acps_acp"), r = role(), pages = pagesOuvertes().filter((p) => p !== "accueil");
+  const a = lis("get_acps_acp"), r = role();
   const dep = peut("get_acps_acp_depannages") ? liste("get_acps_acp_depannages") : [];
-  return h`<div class="hero" data-lit="get_acps_acp"><h1>${a.nom_usuel}</h1><p>${a.nom_legal}</p><p>Numéro d'entreprise ${a.numero_entreprise}</p><p style="padding-bottom:16px">${ROLES[r]}</p></div>
-    ${(etat.scene.depannageOuvert ? dep.slice(0, 1) : []).map((d) => h`<div class="note" data-etat="depannage_ouvert"><b>Un dépannage est ouvert jusqu'à ${aHeure(d.fin)}.</b><p>${r === "depannage" ? "Vous lisez" : "L'administratrice lit"} cette ACP, sans pouvoir rien écrire. Motif : ${d.motif}</p></div>`)}
+  return h`<section><h1>Ce qui vous attend</h1>    ${(etat.scene.depannageOuvert ? dep.slice(0, 1) : []).map((d) => h`<div class="note" data-etat="depannage_ouvert"><b>Un dépannage est ouvert jusqu'à ${aHeure(d.fin)}.</b><p>${r === "depannage" ? "Vous lisez" : "L'administratrice lit"} cette ACP, sans pouvoir rien écrire. Motif : ${d.motif}</p></div>`)}
+    ${echeances(a.identifiant)}</section>
     <section><h2>Le syndic</h2>${mandat(a)}</section>
-    <section><h2>Ce qui vous attend</h2>${echeances(a.identifiant)}</section>
     ${peut("get_acps_acp_annonces") && h`<section><h2>Annonces</h2>${annonces()}</section>`}
-    <section><h2>Dépannages</h2>${depannagesLus(dep)}</section>
+    ${dep.length ? h`<section><h2>Dépannages</h2>${depannagesLus(dep)}</section>` : null}
     ${a.inscriptions_remplacees?.length && h`<section>${versions(a)}</section>`}
-    <section><h2>Dans cette ACP</h2><ul class="liste">${pages.map((p) => h`<li><a href="${lienVers(p)}">${MOTS.page[p]}</a></li>`)}</ul></section>`;
+    <section data-lit="get_acps_acp"><h2>Cette ACP</h2><p>${a.nom_legal}</p><p>Numéro d'entreprise ${a.numero_entreprise}</p><p class="petit doux">${ROLES[r]}</p>${!dep.length && depannagesLus(dep)}</section>`;
 }
 function mandat(a) {
   const faux = a.bce && !a.bce.conforme_au_titre;
@@ -95,18 +94,21 @@ function mandat(a) {
     <a href="${lienVers("titres")}">Voir qui peut agir</a></div>`;
 }
 const annonces = () => { const l = liste("get_acps_acp_annonces"); return l.length ? h`<ul class="liste">${l.map((x) => h`<li class="quand" data-etat="annonce_${x.nature}">${dateCourte(x.le)}<div><b>${MOTS.annonce[x.nature] ?? "Annonce"}</b><p>${x.texte}</p><span class="petit doux">${jourHeure(x.le)}, ${MOTS.courriel[x.courriel]}</span></div></li>`)}</ul>` : vide("Aucune annonce.", "Ce qui touche tous les copropriétaires s'affichera ici."); };
-const depannagesLus = (l) => montre("get_acps_acp_depannages", l.length ? h`<ul class="liste">${l.map((d) => h`<li data-etat="${d.lectures.length ? "depannage_fini" : ""}"><b>${jour(d.debut)}, de ${aHeure(d.debut)} à ${aHeure(d.fin)}</b><p>Motif : ${d.motif}</p>${d.lectures.length ? h`<p>Lu pendant le dépannage : ${d.lectures.join(", ")}.</p>` : h`<p class="doux">Aucune lecture pour le moment.</p>`}</li>`)}</ul>` : vide("Aucun dépannage.", "Si l'administratrice ouvre l'ACP pour dépanner, son motif et ses lectures se liront ici.", "aucun_depannage"));
+const depannagesLus = (l) => montre("get_acps_acp_depannages", l.length ? h`<ul class="liste">${l.map((d) => h`<li data-etat="${d.lectures.length ? "depannage_fini" : ""}"><b>${jour(d.debut)}, de ${aHeure(d.debut)} à ${aHeure(d.fin)}</b><p>Motif : ${d.motif}</p>${d.lectures.length ? h`<p>Lu pendant le dépannage : ${d.lectures.join(", ")}.</p>` : h`<p class="doux">Aucune lecture pour le moment.</p>`}</li>`)}</ul>` : h`<p class="petit doux" data-etat="aucun_depannage">Aucun dépannage.</p>`);
 const versions = (a) => h`<div data-etat="inscription_remplacee" style="display:grid;gap:10px"><h2>Inscriptions précédentes</h2>${a.inscriptions_remplacees.map((v) => h`<div class="carte close"><div class="rang"><b>${v.nom_usuel}</b>${marque("Remplacée")}</div><dl class="faits"><div><dt>Situation</dt><dd>${v.situation}</dd></div><div><dt>Numéro</dt><dd>${v.numero_entreprise}</dd></div><div><dt>Transcrits le</dt><dd>${jour(v.transcription_le)}</dd></div><div><dt>Remplacée le</dt><dd>${jourHeure(v.remplacee_le)}</dd></div><div><dt>Pourquoi</dt><dd>${v.motif}</dd></div></dl></div>`)}</div>`;
 
 // --- Qui peut agir ---
 const RANG = { a_confirmer: 0, en_cours: 1, a_venir: 2, echu: 3, clos: 4 };
 function titres() {
   const l = liste("get_acps_acp_titres"), admin = peut("post_acps_acp_titres"), groupe = (nom, ...etats) => { const x = l.filter((t) => etats.includes(t.etat)); return x.length ? h`<section><h2>${nom}</h2>${x.map((t) => carteTitre(t))}</section>` : null; };
+  const passe = etat.au.get_acps_acp_titres;
+  if (passe) return h`<div class="montre" data-lit="get_acps_acp_titres" style="display:grid;gap:12px"><h1>Qui pouvait agir</h1>${bandeauDate("get_acps_acp_titres")}${l.length ? l.map((t) => h`<article class="carte"><h3>${t.nom === "effacée" ? h`<i>Personne effacée</i>` : t.nom}</h3><p>${MOTS.titre[t.nature]}. ${periode(t)}.</p></article>`) : rienCeJour()}</div>`;
   return h`<div class="montre" data-lit="get_acps_acp_titres" style="display:grid;gap:6px"><h1>Qui peut agir</h1><p>Chaque titre, sa durée et sa pièce. Les copropriétaires se lisent avec les lots.</p></div>
     ${!l.length && vide("Aucun titre inscrit.", admin ? "Commencez par le conseil, le commissaire et le syndic que le dernier procès-verbal nomme." : "L'administratrice inscrit les titres, pièce à l'appui.")}
     ${groupe("À confirmer", "a_confirmer")}${groupe("En cours et à venir", "en_cours", "a_venir")}${groupe("Terminés", "echu", "clos")}
     ${admin && h`<section>${ranger("inscrire_titre", "Inscrire un titre", formulaireTitre())}</section>`}
-    ${peut("post_acps_acp_delegations") && h`<section>${ranger("deleguer", "Préparer une délégation", formulaireDelegation())}</section>`}`;
+    ${peut("post_acps_acp_delegations") && h`<section>${ranger("deleguer", "Préparer une délégation", formulaireDelegation())}</section>`}
+    <section>${lireAuneDate("au_titres", "get_acps_acp_titres")}</section>`;
 }
 function carteTitre(t) {
   const attend = t.etat === "a_confirmer", admin = peut("post_acps_acp_titres"), mien = peut("post_acps_acp_delegations");
@@ -118,7 +120,7 @@ function carteTitre(t) {
     ${attend && !admin && h`<p class="petit doux">L'administratrice le confirme.</p>`}
     ${syndic && !fini && !attend && preuves(t)}
     ${attend && admin && confirmation(t)}
-    ${!attend && !fini && admin && ranger("clore:" + t.identifiant, "Clore ce titre", formulaireCloture(t, "clore:" + t.identifiant))}
+    ${!attend && !fini && admin && gerer(t.identifiant, ranger("clore:" + t.identifiant, "Clore ce titre", formulaireCloture(t, "clore:" + t.identifiant)))}
     ${!attend && !fini && mien && t.nature === "delegue" && ranger("retirer:" + t.identifiant, "Retirer cette délégation", formulaire("retirer:" + t.identifiant, "post_acps_acp_titres_titre_cloture", "Retirer la délégation", h`<p>${t.nom} ne pourra plus rien faire dès cette date. Ses actes déjà faits restent.</p>`, champ("retirer:" + t.identifiant, "effet", "À partir du", { type: "date", defaut: "2027-03-12" })))}</article>`;
 }
 function preuves(t) {
@@ -136,7 +138,7 @@ function confirmation(t) {
   return h`<div style="display:grid;gap:12px">${delegation ? h`<p>Vous confirmez sur ce que montre ce titre.</p>` : lirePiece("le procès-verbal signé")}
     <h3>1. La fiche</h3>${f && h`<dl class="faits"><div><dt>Nom</dt><dd>${f.nom}</dd></div><div><dt>Adresse</dt><dd>${f.adresse}</dd></div><div><dt>Courriel</dt><dd>${f.courriel ?? "aucun, tout partira sur papier"}</dd></div></dl>`}
     ${montre("get_personnes", trouves.length ? h`<p data-etat="fiche_proposee"><b>${trouves[0].nom}</b> a déjà une fiche. Elle ne sera pas changée.</p>` : h`<p data-etat="personne_introuvable">Ce nom n'est pas encore dans le registre.</p>${f && formulaire("inscrire_fiche", "post_personnes", "Inscrire cette personne", h`<p>Un lien d'accès partira à ${f.courriel ?? "personne : cette fiche n'a pas de courriel"}.</p>`)}`)}
-    <h3>2. Le titre</h3>${trouves.length ? formulaire(cle, "post_acps_acp_titres", "Confirmer ce titre", h`<dl class="faits"><div><dt>Personne</dt><dd>${trouves[0].nom}</dd></div><div><dt>Titre</dt><dd>${MOTS.titre[t.nature]}</dd></div><div><dt>Durée</dt><dd>${periode(t)}</dd></div><div><dt>Source</dt><dd>${MOTS.source[source]}</dd></div></dl>`) : h`<p class="doux">Inscrivez d'abord la personne.</p>`}</div>`;
+    <h3>2. Le titre</h3>${refusDe(cle)?.corps.regle === "M1" ? h`${boiteRefus(cle)}${aEcrire("Ce titre ne se confirme pas tel quel.", "Il a été préparé avec cette durée, et vous ne pouvez pas la changer ici. Qui prépare le titre juste, et comment, reste à écrire.")}` : trouves.length ? formulaire(cle, "post_acps_acp_titres", "Confirmer ce titre", h`<dl class="faits"><div><dt>Personne</dt><dd>${trouves[0].nom}</dd></div><div><dt>Titre</dt><dd>${MOTS.titre[t.nature]}</dd></div><div><dt>Durée</dt><dd>${periode(t)}</dd></div><div><dt>Source</dt><dd>${MOTS.source[source]}</dd></div></dl>`) : h`<p class="doux">Inscrivez d'abord la personne.</p>`}</div>`;
 }
 function formulaireCloture(t, cle) {
   return formulaire(cle, "post_acps_acp_titres_titre_cloture", "Clore ce titre", h`<p>Les actes déjà faits sous ce titre restent.</p>`,
@@ -176,7 +178,7 @@ const ADMIN = {
   "": () => {
     const l = liste("get_acps");
     return h`<h1>Les ACP</h1>${montre("get_acps", l.length ? l.map((a) => h`<article class="carte ${a.confirmations_en_attente ? "travail" : ""}" ${a.etat_mandat === "absent" ? h`data-etat="acp_sans_syndic"` : ""}><div class="rang"><h2>${a.nom_usuel}</h2>${marque(MOTS.mandat[a.etat_mandat], a.etat_mandat === "en_cours" ? "bon" : "non")}</div>${FAITS_ACP(a)}
-      ${a.confirmations_en_attente ? h`<p data-etat="titre_a_confirmer"><b>${a.confirmations_en_attente === 1 ? "Un titre attend" : a.confirmations_en_attente + " titres attendent"} votre confirmation.</b></p>` : null}
+      ${a.confirmations_en_attente ? h`<p ><b>${a.confirmations_en_attente === 1 ? "Une confirmation vous attend." : a.confirmations_en_attente + " confirmations vous attendent."}</b></p>` : null}
       <div class="boutons"><a class="bouton ${a.confirmations_en_attente ? "fort" : ""}" href="${lienVers("administration", "acp")}">${a.confirmations_en_attente ? "Lire et confirmer" : "Ouvrir"}</a></div></article>`) : vide("Aucune ACP inscrite.", "Pour la première, il faut les statuts transcrits et le numéro d'entreprise.", "aucune_acp"))}
       <div class="boutons"><a class="bouton fort" href="${lienVers("administration", "inscrire")}">Inscrire une ACP</a></div>`;
   },
@@ -189,6 +191,7 @@ const ADMIN = {
     return h`<div class="montre" data-lit="get_acps_acp" style="display:grid;gap:6px"><h1>${a.nom_usuel}</h1><p>${a.nom_legal}</p></div>
       ${attend.length > 0 && h`<section data-lit="get_acps_acp_titres"><h2>À confirmer</h2>${attend.map(carteTitre)}</section>`}
       <section><h2>Titres</h2>${autres.length ? autres.map(carteTitre) : vide("Aucun titre inscrit.", "Inscrivez ceux que le dernier procès-verbal nomme.")}${ranger("inscrire_titre", "Inscrire un titre", formulaireTitre())}</section>
+      <section><h2>Acte de base, lots et ventes</h2><ul class="liste"><li><a href="${lienVers("administration", "ventes")}">Ventes et titulaires à confirmer</a></li><li><a href="${lienVers("administration", "acte")}">Acte de base à valider</a></li><li><a href="${lienVers("lots")}">Les lots</a></li></ul></section>
       <section><h2>Dépanner</h2>${depannage(dep)}</section>
       <section><h2>Inscription</h2>${FAITS_ACP(a)}<div class="boutons"><a class="bouton" href="${lienVers("administration", "corriger")}">Corriger l'inscription</a></div>${a.inscriptions_remplacees?.length && versions(a)}</section>`;
   },
@@ -233,7 +236,7 @@ const GESTES = {
   preparer: { rend: "200", fait: "Votre clé est prête. Rien n'est encore actif." },
   activer: { rend: "201", fait: "Votre second facteur est actif. Vos autres sessions sont fermées." },
   chercher: { fait: "Recherche faite." },
-  inscrire_fiche: { rend: "201", fait: (r) => `${r.nom} a maintenant une fiche. Le titre reste à confirmer.` },
+  inscrire_fiche: { rend: "201", fait: (r) => `${r.nom} a maintenant une fiche. Il reste à confirmer.` },
   inscrire: { rend: "201", fait: (r) => `${r.nom} a maintenant une fiche.${r.courriel_a_confirmer ? " Un lien d'accès vient de partir." : " Tout partira sur papier."}`, vers: ["administration", "personnes"] },
   courriel: { rend: "200/le_syndic_poste", fait: "Le courriel est inscrit. L'ancien lien ne sert plus, un nouveau vient de partir." },
   retrait: { rend: "200/a_poster", fait: "Le courriel est retiré." },

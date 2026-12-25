@@ -1,5 +1,5 @@
 // Le moteur : une scène, une personne, ce que le serveur répond. Tout vient des exemples du contrat, sans serveur.
-const etat = { fil: "t", scene: null, page: null, vue: "", acp: null, lectures: {}, force: {}, repond: {}, recu: {}, refus: null, fait: null, retour: null, avis: null, envoi: null, saisie: {}, cherche: null };
+const etat = { fil: "t", scene: null, page: null, vue: "", acp: null, lectures: {}, force: {}, repond: {}, recu: {}, refus: null, fait: null, retour: null, avis: null, envoi: null, saisie: {}, au: {}, avant: {}, nb: {} };
 const SCENES = [], JOURNAL = [];
 let occupe = 0, tour = 0, LUS = new Set();
 const calme = () => new Promise((ok) => { const v = () => occupe ? setTimeout(v, 5) : ok(); setTimeout(v, 0); });
@@ -39,7 +39,7 @@ const liste = (op) => lis(op).elements;
 const surACP = (page) => page in PAGES_ACP;
 /** Les gestes viennent des droits que le serveur rend avec l'ACP. Hors d'une ACP, l'administratrice a les siens. */
 function peut(op) {
-  if (/^(get|post|put)_(acps_acp)/.test(op)) return lis("get_acps_acp").droits.includes(op);
+  if (/^(get|post|put|delete)_(acps_acp)/.test(op)) return lis("get_acps_acp").droits.includes(op);
   return lis("get_moi").administrateur;
 }
 
@@ -48,7 +48,7 @@ const adresse = (page = etat.page, vue = etat.vue) => `#/${etat.fil}/${etat.scen
 const lienVers = (page, vue = "") => adresse(page, vue);
 function entre(s) {
   Object.assign(etat, { scene: s, page: s.page, vue: s.vue ?? "", lectures: { ...s.lectures }, force: {}, repond: Object.fromEntries(Object.entries(s.repond ?? {}).map(([k, v]) => [k, [...v]])),
-    recu: {}, refus: null, fait: null, retour: null, panne: !!s.panne, titre: s.sous ?? null, avis: s.avis ?? null, envoi: null, saisie: {}, cherche: null });
+    recu: {}, refus: null, fait: null, retour: null, panne: !!s.panne, titre: s.sous ?? null, avis: s.avis ?? null, envoi: null, saisie: {}, au: {}, avant: {}, nb: {} });
   if (s.session) etat.recu.post_session = reponseDe("post_session", s.session).corps;
 }
 async function lireAdresse() {
@@ -116,6 +116,7 @@ async function geste(cle, op, valeurs) {
     return dessine(false, ".refus");
   }
   etat.recu[op] = r.corps; delete etat.saisie[cle];
+  commun.avant?.(valeurs);
   Object.assign(etat.lectures, g.apres ?? {});
   if (op === "post_session") for (const k in etat.lectures) if (etat.lectures[k].startsWith("401")) delete etat.lectures[k];
   const dit = g.fait ?? commun.fait;

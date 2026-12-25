@@ -63,8 +63,8 @@ button.titre b { color: #fff; } button.titre b::after { content: "\00a0▾"; }
 .tete :focus-visible, .menu header :focus-visible { outline-color: var(--lampe); }
 nav.menu-bas { position: fixed; bottom: 0; left: 0; right: 0; z-index: 5; background: #fff; border-top: 1px solid var(--trait); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding-bottom: env(safe-area-inset-bottom); }
 nav.menu-bas a { color: var(--encre); text-decoration: none; font-size: .8125rem; font-weight: 550; text-align: center; padding: 9px 1px 11px; display: grid; justify-items: center; gap: 5px; letter-spacing: -.01em; }
-nav.menu-bas a::before { content: ""; width: 14px; height: 17px; border-radius: 3px 3px 0 0; border: 1.5px solid var(--encre2); background: #fff; }
-nav.menu-bas a[aria-current]::before { background: var(--lampe); border-color: var(--encre); } nav.menu-bas a[aria-current] { font-weight: 750; }
+nav.menu-bas svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--encre2); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } nav.menu-bas .plus svg { stroke-width: 3.4; }
+nav.menu-bas a[aria-current] svg { stroke: var(--marque); stroke-width: 2.3; } nav.menu-bas a[aria-current] { font-weight: 750; }
 nav.menu-bas .large { display: none; }
 main { padding: 8px 14px 104px; display: grid; gap: 26px; align-content: start; min-width: 0; }
 main > * { min-width: 0; } main section { display: grid; gap: 12px; min-width: 0; }
@@ -173,7 +173,7 @@ dialog form, dialog > div { display: grid; gap: 14px; } .feuille { border: 1px s
 .carte { background: #fff; border: 1px solid var(--trait); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
 .carte.close { background: transparent; } .carte > * { min-width: 0; }
 .carte.travail { border: 2px solid #c18a14; }
-.faits { display: grid; gap: 6px; } .faits > div { display: grid; grid-template-columns: minmax(4.5rem, max-content) 1fr; gap: 10px; } .faits dt { color: var(--encre2); font-size: .9375rem; } .faits dd { overflow-wrap: anywhere; }
+.faits { display: grid; gap: 6px; } .faits > div { display: grid; grid-template-columns: minmax(4.5rem, auto) minmax(52%, 1fr); gap: 10px; } .faits dt { color: var(--encre2); font-size: .9375rem; } .faits dd { overflow-wrap: anywhere; }
 details.ouvrir > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 48px; padding: 11px 18px; border-radius: 8px; border: 1.5px solid var(--marque); color: var(--marque); font-weight: 650; background: #fff; }
 details.ouvrir > summary::-webkit-details-marker { display: none; } details.ouvrir[open] > summary { margin-bottom: 12px; background: var(--vert-fond); }
 .champ [aria-invalid=true] { border: 2.5px solid var(--brique) !important; } .champ .faux { color: var(--brique); font-weight: 650; }
@@ -190,3 +190,11 @@ button[disabled] { opacity: 1; background: #dfe6e2 !important; color: var(--encr
 .sans-guide .guide { display: none; }
 @media (max-width: 999px) { .guide { margin-bottom: 92px; } .cadre:not(.nu) main { padding-bottom: 24px; } .cadre.nu .guide { margin-bottom: 24px; } .sans-guide .cadre:not(.nu) main { padding-bottom: 100px; } }
 @media (min-width: 1000px) { .sous-menu { margin-bottom: 4px; } .nue { max-width: 560px; margin: 0; } .guide { max-height: calc(100vh - 150px); overflow: auto; } }
+
+details.gerer > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 40px; color: var(--marque); text-decoration: underline; text-underline-offset: 3px; } details.gerer > summary::-webkit-details-marker { display: none; }
+details.gerer > div { display: grid; gap: 12px; padding: 8px 0 4px; }
+.lot-saisi { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 5rem; gap: 6px; padding: 10px 0; border-top: 1px solid var(--trait); } .lot-saisi .champ { gap: 2px; } .lot-saisi .champ > label { font-size: .875rem; font-weight: 550; }
+.lot-saisi .champ input, .lot-saisi .champ select { padding: 8px 6px !important; } .lot-saisi .vient { grid-column: 1 / -1; grid-template-columns: 5.5rem 1fr; align-items: center; }
+.element { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.carte table { margin: 0; } .carte .liste > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.liste > li > .marque { justify-self: start; }
