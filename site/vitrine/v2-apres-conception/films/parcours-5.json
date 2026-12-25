@@ -1,0 +1,76 @@
+{
+ "n": 5,
+ "titre": "Les Tilleuls changent de syndic",
+ "avec": "Sofia, Bruno et Claire",
+ "dit": "Bruno s'en va, Claire arrive. Les données restent à l'immeuble.",
+ "premiere": "confirmer-claire",
+ "scenes": [
+  "confirmer-claire",
+  "passation-bruno",
+  "passation-claire",
+  "passation-recue"
+ ],
+ "duree": 81,
+ "texte": [
+  {
+   "t": 3.4,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "L'assemblée a nommé Claire. Sofia lit d'abord le procès-verbal signé."
+  },
+  {
+   "t": 15.6,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Elle inscrit la fiche de Claire."
+  },
+  {
+   "t": 20.9,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Elle confirme le titre. Il vaudra à sa date de début."
+  },
+  {
+   "t": 30.9,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Puis elle clôt celui de Bruno, avec sa pièce."
+  },
+  {
+   "t": 34.5,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Bruno remet le dossier. Il joint les relevés, mais il ne dit rien des sinistres ni des litiges."
+  },
+  {
+   "t": 44.2,
+   "qui": "Bruno",
+   "refus": true,
+   "texte": "Refusé : ce qui manque est nommé."
+  },
+  {
+   "t": 53.4,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Il explique, pour chacun. La remise est faite."
+  },
+  {
+   "t": 57,
+   "qui": "Claire",
+   "refus": false,
+   "texte": "Claire suit ce qui arrive : douze éléments, presque tous déjà dans KoproGo."
+  },
+  {
+   "t": 64.9,
+   "qui": "Claire",
+   "refus": false,
+   "texte": "Elle ouvre un relevé."
+  },
+  {
+   "t": 68.6,
+   "qui": "Claire",
+   "refus": false,
+   "texte": "Le dossier est complet. Rien ne manque sans explication."
+  }
+ ]
+}

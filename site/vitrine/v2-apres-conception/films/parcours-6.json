@@ -1,0 +1,122 @@
+{
+ "n": 6,
+ "titre": "L'ACP n'a plus de syndic",
+ "avec": "Paul et Sofia",
+ "dit": "Plus personne pour convoquer. Le conseil de copropriété peut le faire, pour une seule chose.",
+ "premiere": "paul-prepare",
+ "scenes": [
+  "paul-prepare",
+  "paul-point",
+  "paul-convoque",
+  "paul-adresse",
+  "paul-ouvre",
+  "paul-vote",
+  "paul-pv",
+  "sofia-confirme-claire"
+ ],
+ "duree": 117,
+ "texte": [
+  {
+   "t": 3.4,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Le mandat est fini, sans successeur. Paul prépare une assemblée au nom du conseil."
+  },
+  {
+   "t": 12.3,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Il peut le faire pour un seul objet : nommer un syndic."
+  },
+  {
+   "t": 16.5,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Paul essaie un autre point."
+  },
+  {
+   "t": 23.2,
+   "qui": "Paul",
+   "refus": true,
+   "texte": "Refusé. Sans syndic, le conseil convoque pour nommer, et rien d'autre."
+  },
+  {
+   "t": 31.5,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Il propose Claire, avec les dates du mandat."
+  },
+  {
+   "t": 35,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Il regarde qui sera convoqué."
+  },
+  {
+   "t": 42.5,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Il relit la convocation."
+  },
+  {
+   "t": 48.9,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Elle est partie. Omar la reçoit par recommandé."
+  },
+  {
+   "t": 53.8,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Pour ce pli, Paul lit l'adresse d'Omar. Celle-là seulement, et jusqu'à la séance."
+  },
+  {
+   "t": 60.7,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Le soir venu, Nadia préside. Paul note qui est là."
+  },
+  {
+   "t": 67.7,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Le quorum est atteint."
+  },
+  {
+   "t": 71.1,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Lin a rejoint la séance. Un seul vote : nommer Claire."
+  },
+  {
+   "t": 78.4,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Plus de la moitié des voix : Claire est choisie."
+  },
+  {
+   "t": 82.1,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Paul rédige le procès-verbal."
+  },
+  {
+   "t": 90.3,
+   "qui": "Paul",
+   "refus": false,
+   "texte": "Signé et déposé. Le titre de Claire est prêt, il attend une confirmation."
+  },
+  {
+   "t": 95.5,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Sofia lit la pièce que Paul a déposée."
+  },
+  {
+   "t": 105.9,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Elle confirme : l'immeuble a de nouveau un syndic."
+  }
+ ]
+}

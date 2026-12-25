@@ -1,0 +1,110 @@
+{
+ "n": 9,
+ "titre": "Le syndic prépare l'année",
+ "avec": "Bruno et Nadia",
+ "dit": "Reprendre les comptes, fixer qui paie quoi, préparer le budget.",
+ "premiere": "reprise-dette",
+ "scenes": [
+  "reprise-dette",
+  "regles",
+  "contrat",
+  "budget",
+  "budget-repris",
+  "budget-corrige",
+  "deleguer",
+  "contrats-nadia"
+ ],
+ "duree": 116,
+ "texte": [
+  {
+   "t": 3.4,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "L'immeuble avait des comptes avant KoproGo. Bruno les recopie : ce que l'ACP a, puis à quoi c'est destiné."
+  },
+  {
+   "t": 14.8,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Les deux font 15 300 €. La situation de départ est juste."
+  },
+  {
+   "t": 20.3,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Qui paie l'ascenseur ? Pas les garages, dit le règlement."
+  },
+  {
+   "t": 29.5,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "La règle est inscrite, avec ses lots."
+  },
+  {
+   "t": 33.7,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Bruno inscrit le contrat de nettoyage. Il n'a qu'un devis, et il écrit pourquoi."
+  },
+  {
+   "t": 43.6,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Tout le monde pourra lire cette raison."
+  },
+  {
+   "t": 48,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Le budget de l'année : 12 000 € de dépenses, et 600 € de réserve."
+  },
+  {
+   "t": 57,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Il est proposé. C'est l'assemblée qui le votera."
+  },
+  {
+   "t": 60.7,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Et un budget déjà voté avant KoproGo ? Bruno le recopie, avec son procès-verbal."
+  },
+  {
+   "t": 70.6,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Il vaut tout de suite."
+  },
+  {
+   "t": 72.8,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Une ligne est fausse : 3 800 € au lieu de 4 800 €. Bruno corrige, et il dit pourquoi."
+  },
+  {
+   "t": 83.6,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Possible, car rien n'est encore appelé. Le motif est lu par tous."
+  },
+  {
+   "t": 88.4,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Anne va aider à encoder les factures. Bruno prépare sa délégation."
+  },
+  {
+   "t": 96.4,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Elle attend maintenant une confirmation."
+  },
+  {
+   "t": 99.6,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Nadia lit les contrats de l'immeuble. Un contrat lié au syndic est marqué."
+  }
+ ]
+}

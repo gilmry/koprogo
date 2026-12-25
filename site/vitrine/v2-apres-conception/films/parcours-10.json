@@ -1,0 +1,84 @@
+{
+ "n": 10,
+ "titre": "On contrôle, on corrige, on clôt",
+ "avec": "Karim, Bruno et Lin",
+ "dit": "L'argent se vérifie à plusieurs. Puis l'année se ferme.",
+ "premiere": "comptes-karim",
+ "scenes": [
+  "comptes-karim",
+  "rembourser",
+  "comptes-lin",
+  "rapport",
+  "cloture-retenue",
+  "cloture"
+ ],
+ "duree": 78,
+ "texte": [
+  {
+   "t": 3.4,
+   "qui": "Karim",
+   "refus": false,
+   "texte": "Karim tient les comptes. Il encode, et le syndic valide."
+  },
+  {
+   "t": 7.6,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Paul a versé 96 € de trop. Il demande par écrit qu'on les lui rende, sur un autre compte."
+  },
+  {
+   "t": 18,
+   "qui": "Bruno",
+   "refus": true,
+   "texte": "Il manque le jour où Bruno l'a confirmé avec Paul."
+  },
+  {
+   "t": 26.6,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "La date est écrite. Le remboursement est inscrit, et les 96 € quittent les comptes."
+  },
+  {
+   "t": 33.6,
+   "qui": "Lin",
+   "refus": false,
+   "texte": "L'année est finie. Lin contrôle les chiffres, puis chaque pièce. Sans rien modifier."
+  },
+  {
+   "t": 39.5,
+   "qui": "Lin",
+   "refus": false,
+   "texte": "Lin dépose son rapport : un avis, et un document."
+  },
+  {
+   "t": 46.8,
+   "qui": "Lin",
+   "refus": false,
+   "texte": "Tout le monde peut le lire."
+  },
+  {
+   "t": 49.3,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Bruno veut clore l'année 2027."
+  },
+  {
+   "t": 54.5,
+   "qui": "Bruno",
+   "refus": true,
+   "texte": "Une vente attend encore, et le lot est nommé. L'année ne peut pas se fermer."
+  },
+  {
+   "t": 59.9,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "La vente est confirmée. Bruno recommence."
+  },
+  {
+   "t": 65.7,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "L'année est close : 1 000 € reviennent aux copropriétaires."
+  }
+ ]
+}

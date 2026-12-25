@@ -1,0 +1,135 @@
+{
+ "n": 11,
+ "titre": "Les copropriétaires prennent la main",
+ "avec": "Nadia et Paul",
+ "dit": "Le syndic ne convoque pas. Un cinquième des parts peut l'exiger.",
+ "premiere": "lots-nadia",
+ "scenes": [
+  "lots-nadia",
+  "requete-refus",
+  "requete",
+  "nadia-prepare",
+  "nadia-point",
+  "nadia-convoque",
+  "nadia-ouvre",
+  "nadia-vote",
+  "nadia-pv"
+ ],
+ "duree": 116,
+ "texte": [
+  {
+   "t": 3.4,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Nadia veut une assemblée. Il lui faut d'autres signatures, donc la liste des copropriétaires."
+  },
+  {
+   "t": 12.3,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "La liste s'ouvre, et sa demande est inscrite."
+  },
+  {
+   "t": 17.1,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Elle signe seule."
+  },
+  {
+   "t": 22.2,
+   "qui": "Nadia",
+   "refus": true,
+   "texte": "Pas assez de parts. Le refus dit combien il en faut."
+  },
+  {
+   "t": 26.1,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Paul signe aussi."
+  },
+  {
+   "t": 33.6,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "La requête est faite. Le syndic a trente jours pour convoquer."
+  },
+  {
+   "t": 39.3,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Trente jours passent, et rien ne vient. Nadia peut convoquer."
+  },
+  {
+   "t": 47,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "La date est choisie."
+  },
+  {
+   "t": 49.1,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "L'ordre du jour est celui de la requête."
+  },
+  {
+   "t": 54.2,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Un seul point, et rien d'autre."
+  },
+  {
+   "t": 56.9,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Pour les recommandés, Nadia demande la liste des adresses."
+  },
+  {
+   "t": 66.8,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Elle vérifie qui reçoit quoi."
+  },
+  {
+   "t": 72,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "La convocation est partie."
+  },
+  {
+   "t": 74.4,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Le soir venu, Paul préside. Le même écran que pour un syndic."
+  },
+  {
+   "t": 82.1,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "L'assemblée peut décider."
+  },
+  {
+   "t": 85.7,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Faut-il révoquer le syndic ? Bruno vote, comme copropriétaire."
+  },
+  {
+   "t": 93.4,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Le résultat tombe : le mandat de Bruno est révoqué."
+  },
+  {
+   "t": 97.3,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Nadia va jusqu'au bout. Elle rédige le procès-verbal."
+  },
+  {
+   "t": 106.9,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Signé, déposé, envoyé."
+  }
+ ]
+}

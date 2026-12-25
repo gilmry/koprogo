@@ -1,0 +1,174 @@
+{
+ "n": 2,
+ "titre": "Une assemblée décide",
+ "avec": "Bruno et Nadia",
+ "dit": "De la convocation au procès-verbal. La toiture fuit : qui décide, et comment ?",
+ "premiere": "ag-preparer",
+ "scenes": [
+  "ag-preparer",
+  "ag-points",
+  "convoquer-tard",
+  "convoquer",
+  "ouvrir",
+  "seance",
+  "voter-toiture",
+  "arrivee",
+  "corriger-vote",
+  "pv-rediger",
+  "pv-signer",
+  "pv-lu"
+ ],
+ "duree": 176,
+ "texte": [
+  {
+   "t": 3.4,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Bruno prépare l'assemblée annuelle : une date, un lieu."
+  },
+  {
+   "t": 10.8,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Les points que la loi impose s'inscrivent seuls."
+  },
+  {
+   "t": 14.5,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Il ajoute la toiture. Il choisit la nature du point."
+  },
+  {
+   "t": 23.4,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "La majorité suit : deux tiers des voix. Personne ne peut la changer."
+  },
+  {
+   "t": 29.5,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Bruno veut convoquer quatorze jours avant."
+  },
+  {
+   "t": 36.1,
+   "qui": "Bruno",
+   "refus": true,
+   "texte": "Trop tard : il faut quinze jours. L'écran l'avait dit avant l'envoi."
+  },
+  {
+   "t": 41,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Cette fois, il est à temps. Il regarde d'abord qui reçoit quoi, et comment."
+  },
+  {
+   "t": 48.1,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Par courriel pour qui l'a accepté par écrit. Par recommandé pour les autres."
+  },
+  {
+   "t": 57.2,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "C'est parti. Il reste un pli à poster, et KoproGo dit lequel."
+  },
+  {
+   "t": 62.9,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Le soir venu, Bruno note qui est là. Rita porte la procuration d'Omar."
+  },
+  {
+   "t": 71.2,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Assez de personnes, assez de parts : l'assemblée peut décider."
+  },
+  {
+   "t": 76.9,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "La séance tient sur un écran : le quorum, les points, les présences."
+  },
+  {
+   "t": 83,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "La toiture. Omar vote contre, par procuration."
+  },
+  {
+   "t": 88.3,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Les autres lignes se remplissent d'un geste."
+  },
+  {
+   "t": 95.1,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Le calcul est fait : la toiture est votée."
+  },
+  {
+   "t": 99.6,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Lin arrive en cours de séance."
+  },
+  {
+   "t": 105.3,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Un geste. Lin vote à partir du point suivant."
+  },
+  {
+   "t": 108.9,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Et si un vote était mal noté ? Ici, la toiture paraît rejetée, par erreur. Bruno corrige, et il écrit pourquoi."
+  },
+  {
+   "t": 121.3,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Le résultat change. L'ancien reste inscrit, avec le motif."
+  },
+  {
+   "t": 126.8,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Tout est voté. Bruno clôt la séance."
+  },
+  {
+   "t": 132.3,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Le procès-verbal est déjà écrit, avec ce qui a été noté."
+  },
+  {
+   "t": 136.5,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Bruno le relit, puis le fait signer."
+  },
+  {
+   "t": 146.1,
+   "qui": "Bruno",
+   "refus": true,
+   "texte": "Sans le document signé, KoproGo refuse."
+  },
+  {
+   "t": 151.8,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Le procès-verbal part à tout le monde. Il reste un pli à poster."
+  },
+  {
+   "t": 157.7,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Chez Nadia : les décisions, et son propre vote. Personne d'autre ne le voit ici."
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "n": 1,
+ "titre": "Une ACP naît",
+ "avec": "Sofia, Rosa et Bruno",
+ "dit": "Huit lots, six propriétaires. L'immeuble entre dans KoproGo, puis reçoit son syndic.",
+ "premiere": "registre-vide",
+ "scenes": [
+  "registre-vide",
+  "acp-neuve",
+  "inscrire-bruno",
+  "acte-ecrire",
+  "acte-corriger-brouillon",
+  "inscrire-titre",
+  "titulaires",
+  "acte-attend",
+  "acte-rosa",
+  "accueil-bruno"
+ ],
+ "duree": 162,
+ "texte": [
+  {
+   "t": 3.4,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Sofia administre KoproGo. Les Tilleuls demandent à entrer."
+  },
+  {
+   "t": 10.9,
+   "qui": "Sofia",
+   "refus": true,
+   "texte": "Sans la preuve que l'acte est transcrit, c'est refusé. L'écran dit quoi joindre."
+  },
+  {
+   "t": 19.8,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Avec la preuve, l'immeuble est inscrit."
+  },
+  {
+   "t": 22.9,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Les Tilleuls ont leur page. Il manque un syndic, et l'écran le dit."
+  },
+  {
+   "t": 27.8,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Sofia inscrit une personne : son nom, son adresse, son courriel."
+  },
+  {
+   "t": 35.7,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Un lien d'accès part. Le courriel reste à confirmer jusqu'à son ouverture."
+  },
+  {
+   "t": 40.9,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "D'abord l'acte de base : la part de chaque lot, sur 1 000."
+  },
+  {
+   "t": 48.4,
+   "qui": "Sofia",
+   "refus": true,
+   "texte": "La pièce choisie n'est pas l'acte : refusé."
+  },
+  {
+   "t": 55.1,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Le brouillon s'enregistre. Il manque trente parts, et l'écran le montre."
+  },
+  {
+   "t": 60.2,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Sofia retrouve la part oubliée."
+  },
+  {
+   "t": 66.2,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Mille sur mille : l'acte peut être validé."
+  },
+  {
+   "t": 72.1,
+   "qui": "Sofia",
+   "refus": true,
+   "texte": "Ce geste ne se défait pas. KoproGo redemande un code récent."
+  },
+  {
+   "t": 83.6,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "L'acte est figé. Seul un nouvel acte pourra le changer."
+  },
+  {
+   "t": 87.8,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Le dernier procès-verbal nomme Bruno syndic. Sofia inscrit ce titre, avec la pièce qui le prouve."
+  },
+  {
+   "t": 97.6,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Bruno est syndic. Le titre dit d'où il vient, et quand il finit."
+  },
+  {
+   "t": 102.2,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Ève et Marc ont acheté le C2 ensemble. Sofia inscrit une moitié pour chaque personne."
+  },
+  {
+   "t": 114.1,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Un lot n'a qu'une voix. Il attend maintenant une ou un mandataire."
+  },
+  {
+   "t": 120.1,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Plus tard, un lot est divisé. Bruno est syndic, et la règle devient plus stricte."
+  },
+  {
+   "t": 128.3,
+   "qui": "Sofia",
+   "refus": true,
+   "texte": "Qui a écrit l'acte ne le valide pas."
+  },
+  {
+   "t": 131.3,
+   "qui": "Rosa",
+   "refus": false,
+   "texte": "Une seconde administratrice prend le relais. Rosa lit la pièce d'abord."
+  },
+  {
+   "t": 143.6,
+   "qui": "Rosa",
+   "refus": false,
+   "texte": "Deux personnes ont regardé. Le nouvel acte est validé, et il vaudra à sa date."
+  },
+  {
+   "t": 149.1,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Bruno entre dans son immeuble. Ses échéances sont là, la plus proche en tête."
+  }
+ ]
+}

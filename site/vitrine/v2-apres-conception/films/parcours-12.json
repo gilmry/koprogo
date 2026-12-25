@@ -1,0 +1,109 @@
+{
+ "n": 12,
+ "titre": "Sofia tient le registre",
+ "avec": "Sofia et Bruno",
+ "dit": "Les fiches, les titres, et le dépannage. Ce que l'administratrice peut, et ce qu'elle ne peut pas.",
+ "premiere": "connexion-sofia",
+ "scenes": [
+  "connexion-sofia",
+  "chercher",
+  "fiche-omar",
+  "registre",
+  "depanner",
+  "second-depannage",
+  "annonce-omar-courriel"
+ ],
+ "duree": 93,
+ "texte": [
+  {
+   "t": 3.4,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Sofia se connecte. Pour ce rôle, il faut aussi un code."
+  },
+  {
+   "t": 10.1,
+   "qui": "Sofia",
+   "refus": true,
+   "texte": "Le message ne dit pas ce qui est faux."
+  },
+  {
+   "t": 16.4,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Cette fois, tout est juste."
+  },
+  {
+   "t": 18.9,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Avant d'inscrire une personne, Sofia la cherche."
+  },
+  {
+   "t": 24.5,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Une fiche existe déjà : inutile d'en faire une seconde."
+  },
+  {
+   "t": 29.8,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Omar reçoit tout sur papier. Sofia ajoute son courriel, et écrit pourquoi."
+  },
+  {
+   "t": 38.7,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Bruno en sera prévenu."
+  },
+  {
+   "t": 45.1,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Une erreur ? Le courriel se retire de la même façon."
+  },
+  {
+   "t": 49.1,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Le registre dit ce qui attend Sofia, et où aller."
+  },
+  {
+   "t": 52.9,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Un syndic est bloqué. Sofia ouvre un dépannage : un motif, et une durée."
+  },
+  {
+   "t": 60.5,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Tout l'immeuble le voit."
+  },
+  {
+   "t": 65.4,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Fini plus tôt ? Sofia le ferme aussitôt."
+  },
+  {
+   "t": 68.6,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Pendant un dépannage, Sofia en demande un second."
+  },
+  {
+   "t": 74.9,
+   "qui": "Sofia",
+   "refus": true,
+   "texte": "Un seul à la fois. Le premier garde son heure de fin."
+  },
+  {
+   "t": 79,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Chez Bruno : la fiche d'Omar a changé. Le nouveau courriel, lui, n'est pas montré."
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "n": 3,
+ "titre": "Un quorum manqué",
+ "avec": "Bruno",
+ "dit": "Trois personnes sur six : rien ne se décide. Que fait-on ensuite ?",
+ "premiere": "ouvrir-manque",
+ "scenes": [
+  "ouvrir-manque",
+  "seconde-tot",
+  "seconde-preparer",
+  "seconde-convoquer",
+  "seconde-ouvrir"
+ ],
+ "duree": 66,
+ "texte": [
+  {
+   "t": 3.4,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Le soir de l'assemblée, trois personnes sur six sont là."
+  },
+  {
+   "t": 10.8,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Ce n'est pas assez. Rien ne se décide ce soir, et l'écran dit la suite."
+  },
+  {
+   "t": 17.1,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Bruno prépare une seconde séance, huit jours après."
+  },
+  {
+   "t": 24.2,
+   "qui": "Bruno",
+   "refus": true,
+   "texte": "Trop proche : il faut quinze jours entre les deux."
+  },
+  {
+   "t": 28,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Il choisit une date plus lointaine."
+  },
+  {
+   "t": 34.2,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "La seconde séance reprend le même ordre du jour."
+  },
+  {
+   "t": 37.9,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Elle se convoque aussi, quinze jours avant au moins."
+  },
+  {
+   "t": 44.4,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "La convocation est partie."
+  },
+  {
+   "t": 46.9,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Le 30 mars, les trois mêmes personnes reviennent."
+  },
+  {
+   "t": 53.9,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Cette fois, elles peuvent décider : une seconde séance n'exige plus de quorum."
+  }
+ ]
+}
