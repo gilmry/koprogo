@@ -1,0 +1,121 @@
+{
+ "n": 7,
+ "titre": "Un lot est vendu",
+ "avec": "Claire, le notaire, Rosa, Sofia et Ida",
+ "dit": "Un appartement change de mains. Le notaire a des questions, et deux personnes vérifient.",
+ "premiere": "vente-ouvrir",
+ "scenes": [
+  "vente-ouvrir",
+  "vente-completer",
+  "lien-notaire",
+  "constat",
+  "confirmer-soi",
+  "confirmer-vente",
+  "moi-ida"
+ ],
+ "duree": 120,
+ "texte": [
+  {
+   "t": 3.4,
+   "qui": "Claire",
+   "refus": false,
+   "texte": "Un appartement se vend. Claire ouvre le dossier de vente."
+  },
+  {
+   "t": 13.7,
+   "qui": "Claire",
+   "refus": false,
+   "texte": "Elle crée un lien pour le notaire."
+  },
+  {
+   "t": 21.5,
+   "qui": "Claire",
+   "refus": false,
+   "texte": "Le lien se montre une seule fois."
+  },
+  {
+   "t": 28.1,
+   "qui": "Claire",
+   "refus": false,
+   "texte": "Une erreur ? Claire le retire. Elle peut en créer un autre."
+  },
+  {
+   "t": 33.6,
+   "qui": "Claire",
+   "refus": false,
+   "texte": "KoproGo remplit ce qu'il sait. Le reste, Claire l'écrit."
+  },
+  {
+   "t": 42.8,
+   "qui": "Claire",
+   "refus": true,
+   "texte": "Il manque un élément : l'écran le nomme."
+  },
+  {
+   "t": 49.3,
+   "qui": "Claire",
+   "refus": false,
+   "texte": "Une explication suffit. Le dossier est complet."
+  },
+  {
+   "t": 52.9,
+   "qui": "Le notaire",
+   "refus": false,
+   "texte": "Le notaire ouvre son lien. Sans compte, et ce dossier seul."
+  },
+  {
+   "t": 57.3,
+   "qui": "Claire",
+   "refus": false,
+   "texte": "L'acte est signé. Claire inscrit le changement de propriétaire."
+  },
+  {
+   "t": 66.9,
+   "qui": "Claire",
+   "refus": true,
+   "texte": "Une assemblée a eu lieu entre le compromis et l'acte. Oubliée, elle est nommée."
+  },
+  {
+   "t": 75.6,
+   "qui": "Claire",
+   "refus": false,
+   "texte": "Claire l'ajoute. Une administratrice doit encore confirmer."
+  },
+  {
+   "t": 80,
+   "qui": "Rosa",
+   "refus": false,
+   "texte": "Dans un autre cas, Rosa était syndic provisoire, et elle a inscrit la vente."
+  },
+  {
+   "t": 87.9,
+   "qui": "Rosa",
+   "refus": true,
+   "texte": "Qui a inscrit une vente ne la confirme pas."
+  },
+  {
+   "t": 91.3,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Sofia lit la pièce."
+  },
+  {
+   "t": 99.9,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Elle inscrit la fiche d'Ida."
+  },
+  {
+   "t": 105,
+   "qui": "Sofia",
+   "refus": false,
+   "texte": "Puis elle confirme. Le lot change de mains."
+  },
+  {
+   "t": 108.4,
+   "qui": "Ida",
+   "refus": false,
+   "texte": "Ida ouvre son compte. Son titre a commencé le jour de l'acte."
+  }
+ ]
+}

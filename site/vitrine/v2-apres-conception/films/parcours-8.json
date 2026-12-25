@@ -1,0 +1,159 @@
+{
+ "n": 8,
+ "titre": "Mon compte et mes données",
+ "avec": "Nadia",
+ "dit": "Entrer, protéger son compte, lire ses données, et partir.",
+ "premiere": "activation-nadia",
+ "scenes": [
+  "activation-nadia",
+  "connexion-nadia",
+  "moi-nadia-facteur",
+  "accord-courriel",
+  "donnees-nadia",
+  "donnees-courriel",
+  "courriel-confirme",
+  "effacer-refuse",
+  "effacer-nadia"
+ ],
+ "duree": 146,
+ "texte": [
+  {
+   "t": 3.4,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Nadia a reçu un lien. Il vaut sept jours, et ne sert qu'une fois."
+  },
+  {
+   "t": 10,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Son mot de passe est choisi."
+  },
+  {
+   "t": 12.5,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Elle se connecte."
+  },
+  {
+   "t": 17,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "La voici chez elle, aux Tilleuls."
+  },
+  {
+   "t": 19.8,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Elle veut mieux protéger son compte. KoproGo prépare un second facteur."
+  },
+  {
+   "t": 27.4,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Une application du téléphone donne un code."
+  },
+  {
+   "t": 33.9,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "C'est actif : il faudra le mot de passe et le code."
+  },
+  {
+   "t": 41.5,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Et elle se déconnecte."
+  },
+  {
+   "t": 43.7,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Nadia préfère ses convocations par courriel."
+  },
+  {
+   "t": 50.9,
+   "qui": "Nadia",
+   "refus": true,
+   "texte": "Il faut son accord écrit. Sans lui, la poste reste la règle."
+  },
+  {
+   "t": 58.6,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "L'accord est joint. Les prochaines viendront par courriel."
+  },
+  {
+   "t": 64.1,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Voici ce que KoproGo sait de Nadia, et qui a lu son adresse."
+  },
+  {
+   "t": 72.3,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Elle corrige son adresse elle-même."
+  },
+  {
+   "t": 75.2,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Changer de courriel demande un peu plus."
+  },
+  {
+   "t": 81,
+   "qui": "Nadia",
+   "refus": true,
+   "texte": "KoproGo veut d'abord être sûr que c'est bien Nadia."
+  },
+  {
+   "t": 92,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Un lien part vers la nouvelle adresse. L'ancienne sert encore."
+  },
+  {
+   "t": 96.6,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Nadia ouvre ce lien."
+  },
+  {
+   "t": 100.5,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Le nouveau courriel sert dès maintenant."
+  },
+  {
+   "t": 103.7,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Peut-elle tout effacer ? Pas aujourd'hui."
+  },
+  {
+   "t": 110.3,
+   "qui": "Nadia",
+   "refus": true,
+   "texte": "Elle détient encore un lot. Son titre doit d'abord finir."
+  },
+  {
+   "t": 114.5,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Plus tard, Nadia a vendu. Elle demande l'effacement."
+  },
+  {
+   "t": 121.7,
+   "qui": "Nadia",
+   "refus": true,
+   "texte": "Ce geste ne se défait pas : KoproGo vérifie encore que c'est bien elle."
+  },
+  {
+   "t": 134.6,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Sa fiche est effacée. La dernière page dit ce qui reste, et pourquoi."
+  }
+ ]
+}

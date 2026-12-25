@@ -1,0 +1,116 @@
+{
+ "n": 4,
+ "titre": "Une charge devient ma part",
+ "avec": "Anne, Bruno, Karim et Nadia",
+ "dit": "Une facture arrive. Qui la paie, combien, et pourquoi ?",
+ "premiere": "facture-anne",
+ "scenes": [
+  "facture-anne",
+  "facture-a-valider",
+  "facture-payee",
+  "facture-iban",
+  "facture-iban-annulee",
+  "appeler",
+  "recevoir",
+  "part-nadia"
+ ],
+ "duree": 118,
+ "texte": [
+  {
+   "t": 3.4,
+   "qui": "Anne",
+   "refus": false,
+   "texte": "Anne aide le syndic : elle encode une facture, et joint la pièce."
+  },
+  {
+   "t": 13.1,
+   "qui": "Anne",
+   "refus": false,
+   "texte": "La part de chaque lot est calculée. Il reste à la faire valider."
+  },
+  {
+   "t": 17.7,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Bruno ouvre la facture avant de la valider."
+  },
+  {
+   "t": 29.4,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Validée. À partir de là, l'ACP doit cette somme."
+  },
+  {
+   "t": 33.2,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Le virement se fait à la banque. Ici, Bruno l'inscrit."
+  },
+  {
+   "t": 42.2,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "La facture est payée, et la date reste."
+  },
+  {
+   "t": 45.4,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Une autre fois, le compte à payer n'est pas celui de la facture."
+  },
+  {
+   "t": 55,
+   "qui": "Bruno",
+   "refus": true,
+   "texte": "KoproGo refuse. On ne change pas de compte en payant."
+  },
+  {
+   "t": 59,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "La facture était mal encodée. Bruno l'annule, et il écrit pourquoi."
+  },
+  {
+   "t": 68.1,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Annulée, pas effacée. Elle sera encodée à nouveau, avec le bon compte."
+  },
+  {
+   "t": 73.1,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Pour payer les charges, Bruno appelle les fonds du trimestre."
+  },
+  {
+   "t": 81.9,
+   "qui": "Bruno",
+   "refus": false,
+   "texte": "Un geste, un appel par lot. Chaque part vient de l'acte de base."
+  },
+  {
+   "t": 86.6,
+   "qui": "Karim",
+   "refus": false,
+   "texte": "Paul devait 504 €, et il a versé 600 €. Karim inscrit la somme reçue."
+  },
+  {
+   "t": 95.8,
+   "qui": "Karim",
+   "refus": false,
+   "texte": "L'appel est payé. Les 96 € de plus restent à Paul."
+  },
+  {
+   "t": 100.8,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Chez Nadia : son appel de 504 €, son paiement, et 25 € qui restent à payer. L'écran dit pourquoi."
+  },
+  {
+   "t": 107.4,
+   "qui": "Nadia",
+   "refus": false,
+   "texte": "Son paiement a d'abord réglé une dette plus ancienne."
+  }
+ ]
+}
