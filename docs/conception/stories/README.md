@@ -1,7 +1,7 @@
 # Epics et stories de la 0.1.0
 
-- **Statut** : reprises le 2026-12-24 après la validation FAIL. À revalider, puis à accepter par le PO, avant tout
-  code.
+- **Statut** : reprises le 2026-12-24 après la seconde validation, CONCERNS. À relire par le Validateur, puis à
+  accepter par le PO, avant tout code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
   [matrice des rôles](../matrice-des-roles.md), [contrat d'API](../../../openapi/koprogo.openapi.json),
   [sécurité](../securite.md), [parcours](../parcours.json).
@@ -9,16 +9,21 @@
 | Epic | Incrément | Stories | S | M | L |
 |---|---|---|---|---|---|
 | [0. Fondations](0-fondations.md) | avant 1 | 7 | 0 | 2 | 5 |
-| [1. Titres et accès](1-titres-et-acces.md) | 1 | 11 | 1 | 9 | 1 |
-| [2. Statuts et lots](2-statuts-et-lots.md) | 1 | 9 | 3 | 5 | 1 |
-| [3. Dossier](3-dossier.md) | 1 | 5 | 0 | 2 | 3 |
+| [1. Titres et accès](1-titres-et-acces.md) | 1 | 13 | 0 | 10 | 3 |
+| [2. Statuts et lots](2-statuts-et-lots.md) | 1 | 9 | 3 | 4 | 2 |
+| [3. Dossier](3-dossier.md) | 1 | 5 | 0 | 1 | 4 |
 | [4. Assemblée](4-assemblee.md) | 2 | 13 | 1 | 7 | 5 |
-| [5. Comptes](5-comptes.md) | 3 | 14 | 2 | 8 | 4 |
-| [6. L'ACP dure](6-l-acp-dure.md) | 4 | 11 | 0 | 8 | 3 |
-| **Total** | | **70** | 7 | 41 | 22 |
+| [5. Comptes](5-comptes.md) | 3 | 17 | 3 | 10 | 4 |
+| [6. L'ACP dure](6-l-acp-dure.md) | 4 | 14 | 0 | 8 | 6 |
+| **Total** | | **78** | 7 | 42 | 29 |
 
-Neuf stories sont nées d'une découpe : 2.9, 4.13, 5.12, 5.13, 5.14, 6.8, 6.9, 6.10 et 6.11. Elles prennent un numéro
-libre à la fin de leur epic : aucun autre numéro n'a bougé.
+Dix-sept stories se sont ajoutées aux 61 premières. Elles prennent un numéro libre à la fin de leur epic : aucun autre
+numéro n'a bougé.
+
+- Première reprise, neuf découpes : 2.9, 4.13, 5.12, 5.13, 5.14, 6.8, 6.9, 6.10 et 6.11.
+- Seconde reprise, huit stories : 1.12 (première administratrice), 1.13 (accès sans second facteur), 5.15 (clore des
+  travaux), 5.16 (réserve trop basse), 5.17 (première clôture après une reprise), 6.12 (confirmer la vente), 6.13
+  (frais extraordinaires) et 6.14 (corriger un acheteur ou des droits).
 
 ## Ordre de travail
 
@@ -30,7 +35,7 @@ Les numéros rangent les sujets, pas le travail. Voici un ordre où chaque story
 | 1. L'ACP existe | 1.12, 1.1, 1.2, 1.3, 1.4, 1.5, 3.1, 1.6, 1.8, 1.7, 2.1, 2.2, 2.4, 3.3, 1.9, 1.13, 1.10, 2.3, 2.5, 2.6, 1.11, 2.7, 2.8, 2.9, 3.2, 3.4, 3.5 |
 | 2. L'ACP décide | 4.1, 4.2, 4.4, 4.5, 4.7, 4.6, 4.8, 4.13, 4.9, 4.10, 4.11, 4.3, 4.12 |
 | 3. L'ACP compte | 5.1, 5.12, 5.2, 5.3, 5.4, 5.5, 5.16, 5.6, 5.7, 5.8, 5.10, 5.13, 5.14, 5.9, 5.15, 5.17, 5.11 |
-| 4. L'ACP dure | 6.1, 6.2, 6.3, 6.8, 6.4, 6.9, 6.5, 6.10, 6.11, 6.6, 6.7 |
+| 4. L'ACP dure | 6.1, 6.2, 6.3, 6.8, 6.4, 6.9, 6.5, 6.10, 6.12, 6.11, 6.13, 6.14, 6.6, 6.7 |
 
 L'annonce (3.3) vient avant les actes qui préviennent, et les comptes de l'ACP (2.6) avant le premier appel (5.6).
 
@@ -49,12 +54,12 @@ L'annonce (3.3) vient avant les actes qui préviennent, et les comptes de l'ACP 
 ## Estimation
 
 Ce n'est qu'une estimation : rien n'a encore été mesuré. Avec le gabarit de Foyer (S = 0,5 jour, M = 0,75 jour,
-L = 1 jour), les 70 stories font 56,25 jours, et 67,5 jours avec un cinquième de réserve. On corrigera après l'epic 0,
+L = 1 jour), les 78 stories font 64 jours, et 76,8 jours avec un cinquième de réserve. On corrigera après l'epic 0,
 avec les durées réelles.
 
 | Epic | 0 | 1 | 2 | 3 | 4 | 5 | 6 | Total |
 |---|---|---|---|---|---|---|---|---|
-| Jours, sans réserve | 6,5 | 8,25 | 6,25 | 4,5 | 10,75 | 11 | 9 | 56,25 |
+| Jours, sans réserve | 6,5 | 10,5 | 6,5 | 4,75 | 10,75 | 13 | 12 | 64 |
 
 ## Finie, pour toute story
 
@@ -79,13 +84,35 @@ avec les durées réelles.
 
 | Qui | Quoi | Stories |
 |---|---|---|
-| PO | cinq lectures à relire : noms à convoquer sans syndic, décompte de l'ancien copropriétaire, comptes pour qui encode, son propre vote, noms à prévenir sur papier | 6.2, 6.11, 1.9 et 5.1, 4.9, 3.3 et 4.9 |
-| Product Manager | trois questions : exercice clos avec `regularisations`, jour de jouissance, `Mouvement.titulaire` | 5.9, 6.10, 6.11 |
-| Juriste | son propre vote, deux tiers exactement, mandat échu, cinquième prouvé par requête, lot suspendu dans le quorum, dossier de vente, décompte de l'ancien copropriétaire, nom dans un PV | 4.9, 4.7, 6.1, 4.3, 4.5, 6.4, 6.11, 3.4 |
-| Comptable | égalité et dettes de la reprise, début d'exercice, TVA, ordre des dettes, renvoi, argent sans lot, avoir, écart de clôture, vente | 2.8, 2.9, 5.1, 5.3, 5.5, 5.7, 5.8, 5.9, 5.13, 5.14, 6.11 |
+| PO | noms à convoquer sans syndic | 6.2 |
+| PO | décompte de l'ancien copropriétaire | 6.11 |
+| PO | comptes, pour qui peut seulement encoder | 1.9, 5.1 |
+| PO | son propre vote | 4.9 |
+| PO | noms à prévenir sur papier, pour le conseil | 3.3, 4.9 |
+| PO | roulement permanent et frais extraordinaires, en totaux | 5.1, 5.15 |
+| PO | appels, paiements et écart d'un lot, pour chacun de ses titulaires | 5.6, 5.7, 5.8, 5.9 |
+| PO | dates et procurations retenues, pour le vendeur et l'acheteur | 6.11 |
+| PO | procuration à vérifier, pour le syndic et l'administratrice | 6.10 |
+| Juriste | mandat échu, deux tiers exactement, cinquième prouvé par requête, lot suspendu dans le quorum | 6.1, 4.7, 4.3, 4.5 |
+| Juriste | son propre vote, nom dans un PV | 4.9, 3.4 |
+| Juriste | appel au nom du mandataire ou du premier inscrit ; premier exercice où la réserve est due | 5.6, 5.16 |
+| Juriste | dossier de vente, décompte de l'ancien copropriétaire | 6.4, 6.11 |
+| Juriste | procuration déclarée ou inscrite, laquelle fait foi ; dates lues par les deux | 6.10, 6.11 |
+| Juriste | qui porte les frais extraordinaires, accord contraire | 6.13 |
+| Juriste | erreur vue après la confirmation, acte rectificatif | 6.12, 6.14 |
+| Comptable | égalité et dettes de la reprise, première clôture | 2.8, 2.9, 5.17 |
+| Comptable | début d'exercice, réserve minimum, TVA | 5.1, 5.16, 5.3 |
+| Comptable | ordre des dettes, renvoi, argent sans lot, avoir | 5.5, 5.7, 5.8, 5.13, 5.14 |
+| Comptable | écart de clôture, écart des travaux | 5.9, 5.15 |
+| Comptable | partage de la vente, appel passé, erreur après la confirmation | 6.11, 6.12, 6.13, 6.14 |
+
+Les neuf lectures, et ce que change un non, sont dans la
+[matrice des rôles](../matrice-des-roles.md#lectures-à-relire-par-le-po). Les questions complètes sont dans le
+[modèle](../../domaine/modele-de-domaine.md), § 13 pour le juriste et § 14 pour le comptable.
 
 ## Contrôle
 
 Le gate `conception` refuse une story incomplète, une exigence, un risque ou un point d'API sans story,
 un prérequis inconnu, en boucle ou d'un incrément suivant.
-L'ordre de travail, lui, a été vérifié par un script jetable, hors du gate.
+Il contrôle aussi l'ordre de travail, les routes créées par une seule story et les montants cités. Il ne voit pas un
+résultat attendu absent, ni un montant juste mis au mauvais endroit : cela se relit.

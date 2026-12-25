@@ -344,7 +344,7 @@ les deux fonds et les dettes.
     remettre : chercher le budget cité sans regarder l'ACP ; ignorer le champ inconnu.
 - **Note** : l'écart des travaux est décidé par délégation du PO, à confirmer par un comptable. Que tout
   copropriétaire lise ces totaux est décidé par délégation du PO, **à relire par le PO**. Un surplus revient à ceux
-  qui ont été appelés, un manque à qui porterait un appel ce jour-là : après une vente, cela se prouve en 6.11.
+  qui ont été appelés, un manque à qui porterait un appel ce jour-là : après une vente, cela se prouve en 6.13.
 
 ### 5.16 : Signaler une réserve trop basse
 - **En tant que** copropriétaire, **je veux** savoir si la réserve proposée est sous le minimum légal, **afin de**
