@@ -343,10 +343,12 @@ société (T8) et l'effacement (A5). Aucune règle et aucun droit ne s'ajoute.
    échoue, la transaction s'annule : 503, rien n'est effacé ni fermé. Rejoué après une restauration, un effacement n'est pas jugé
    de nouveau et ne parcourt rien.
 6. **Le représentant d'une société** n'a pas de titre à son nom : le titre de la société le nomme. Son nom est visible dans l'ACP si un titre
-   inscrit le nomme, ou l'a nommé, et se montre avec ce titre, à qui le lit. Ses coordonnées restent fermées.
-7. **Le parcours cherche un titre par deux côtés** : qui l'a, et qui y est nommé aujourd'hui comme représentant. L'effacement du représentant
-   est retenu, « titre_en_cours » : un titre est ce qui permet à une personne d'agir, et il agit par celui-là (T8). Lecture à confirmer
-   par un juriste, avec le reste de ce qui retient un effacement.
+   inscrit, même clos, le nomme, et se montre avec ce titre, à qui le lit. Ses coordonnées restent fermées. Un titre inscrit ne change pas de
+   représentant : il se clôt, puis un nouveau s'inscrit.
+7. **Le parcours cherche un titre par deux côtés** : qui l'a, et qui y est nommé comme représentant. L'effacement du représentant
+   est retenu, « titre_en_cours » : un titre est ce qui permet à une personne d'agir, et il agit par celui-là (T8, A5). Ce titre clos,
+   il passe. Ces titres comptent aussi pour annoncer un second facteur retiré, un accès fermé et un nom corrigé (S5) : cela précise le
+   point 2 du septième amendement. À confirmer par un juriste.
 
 | Chercher une personne dans toutes les ACP | Pour | Contre |
 |---|---|---|
@@ -362,11 +364,12 @@ société (T8) et l'effacement (A5). Aucune règle et aucun droit ne s'ajoute.
 | La même personne, ligne des coordonnées | aucune ligne, pour tout titre | ouvrir la fiche entière par la désignation |
 | Un copropriétaire d'un autre lot | le mandataire est absent de sa réponse | rendre tout nom que la base laisse lire |
 | La même personne se connecte et demande l'ACP | la réponse d'une ACP inconnue | ouvrir un accès par la désignation |
-| Représentant d'une société syndic, sans titre à son nom : titre en cours, puis clos, puis un autre représentant | un copropriétaire lit son nom avec ce titre | ne regarder que la personne qui a le titre |
+| Représentant d'une société syndic, sans titre à son nom : titre en cours, puis clos, puis un nouveau titre qui nomme une autre personne | un copropriétaire lit chaque nom avec son titre | ne regarder que la personne qui a le titre ; ne garder que les titres en cours |
 | Le même, ligne des coordonnées, puis son nom depuis une ACP dont aucun titre ne le nomme | aucune ligne | ouvrir la fiche entière ; oublier l'ACP dans la condition |
 | Représentant d'une société, titre à confirmer | son nom n'est lu que par l'administratrice | compter un titre préparé comme inscrit |
-| Effacement d'un représentant, titre de la société en cours, puis à venir | refusé, « titre_en_cours » ; remplacé par un autre, il passe | ne chercher que les titres à son nom ; compter un ancien représentant |
+| Effacement d'un représentant, titre de la société en cours, puis à venir | refusé, « titre_en_cours » ; ce titre clos et le nouveau nommant une autre personne, il passe, et celui de cette personne est refusé | ne chercher que les titres à son nom ; compter un titre clos |
 | Courriel changé du représentant d'une société syndic de deux ACP, compte pas ouvert | une annonce à tous dans chacune | ne chercher que les titres à son nom |
+| Second facteur retiré, accès fermé, nom corrigé : le même représentant, dans deux ACP | une annonce dans chacune ; ce titre clos dans l'une, l'autre seule est prévenue | ne chercher que les titres à son nom ; compter un titre clos |
 | Un acte de l'ACP cite une personne désignée mandataire, sans titre | refusé, comme une personne inconnue | ouvrir aussi `personnes` par la désignation |
 | Son nom, demandé depuis une ACP où elle n'est rien | aucune ligne | oublier l'ACP dans la condition |
 | Effacement, avec un titre puis une désignation dans la dernière de trois ACP | refusé, avec la raison, sans nommer l'ACP ni le lot | chercher sans ACP posée ; s'arrêter à la première ACP ; ne chercher que là où la personne a un titre |

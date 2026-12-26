@@ -190,3 +190,13 @@ Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` vert. `conception` 
 - **Déduit, pas écrit dans le modèle** : son effacement est retenu tant qu'un titre le nomme. Au Product Manager de l'écrire en A5.
 - Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` vert, `conception` rouge pour les seuls noms d'exemple de `securite.md`,
   `maquette` rouge pour la trace périmée et trois refus pas encore joués. Rien n'est poussé.
+
+# 2026-12-26 : un titre ne change pas de représentant
+
+- **Base** : `e5647ece`, règles du Product Manager (T8, A5, S5).
+- **Retiré** : le geste « changer le représentant d'une société syndic ». `architecture.md`, § 4, et ADR 0070 : dixième amendement, du jour,
+  corrigé sur place ; treizième amendement pour le septième, plus ancien.
+- **Annonces** d'un second facteur retiré, d'un accès fermé et d'un nom corrigé : les titres où la personne représente une société comptent.
+- « Remplacé » veut dire titre clos : `architecture.md`, § 4, et ADR 0065, quatorzième amendement, points 6 et 7, avec ses tests.
+- Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` vert, `conception` rouge pour les seuls noms d'exemple de `securite.md`,
+  `maquette` rouge pour la trace périmée et trois refus pas encore joués. Rien n'est poussé.

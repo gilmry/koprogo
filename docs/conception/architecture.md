@@ -357,7 +357,8 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
   des titulaires, selon la [matrice](matrice-des-roles.md). La personne désignée n'en reçoit aucun accès (T1).
   La politique de `personnes` ne change pas : être désignée ne rend pas une personne citable dans les actes de l'ACP.
 - **Le représentant d'une société** (T8) n'a pas de titre à son nom : le titre est à la société, et le nomme. Dans une ACP, la ligne de son
-  nom est visible si un titre inscrit le nomme, ou l'a nommé, comme représentant. Le cas d'usage le montre avec ce titre, à qui lit
+  nom est visible si un titre inscrit, même clos, le nomme comme représentant. Ce nom ne change jamais dans un titre : pour nommer une autre
+  personne, le titre se clôt, puis un nouveau s'inscrit. Le cas d'usage le montre avec ce titre, à qui lit
   ce titre. Ses coordonnées ne s'ouvrent pas ainsi. S'il inscrit un acte, son identifiant vient de l'accès, jamais de la demande.
 - **Identifiant d'une personne** : aléatoire (UUID version 4). Une version datée dirait à toutes les ACP quand la
   personne a été inscrite. Les autres objets gardent un identifiant daté. Aucun identifiant ne donne un droit
@@ -375,8 +376,7 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
 Constater une vente ou une correction des premiers titulaires, la dire sans suite, la confirmer, inscrire les titulaires d'un
 lot, écrire, corriger, valider ou remplacer un acte de base, clore un exercice, inscrire ou corriger la reprise, remplacer un budget antérieur ou
 l'inscription de l'ACP, inscrire une assemblée ou changer son jour, valider ou annuler une charge, inscrire une note de crédit,
-envoyer des appels, inscrire un paiement, signer un PV, inscrire, confirmer ou clore un titre, changer le représentant d'une
-société syndic, changer le courriel d'un syndic dont le compte n'est pas ouvert : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de
+envoyer des appels, inscrire un paiement, signer un PV, inscrire, confirmer ou clore un titre, changer le courriel d'un syndic dont le compte n'est pas ouvert : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de
 l'ACP.
 
 ```
@@ -394,13 +394,12 @@ l'ACP.
 | Geste | Fiches | ACP |
 |---|---|---|
 | Inscrire ou confirmer un titre (T10) | la personne, et le représentant d'une société, tels que la demande les nomme | celle du titre |
-| Changer le représentant d'une société syndic | le nouveau représentant | celle du titre |
 | Inscrire les premiers titulaires d'un lot, confirmer une vente, un autre transfert ou une correction (C8) | chaque titulaire que la demande nomme | celle du lot |
 | Inscrire le mandataire d'un lot (B3) | le mandataire | celle du lot |
 | Constater, préparer une délégation, signer un PV, valider un acte de base | aucune : aucun titre ne naît pour une personne qui n'en avait pas dans cette ACP | celle du geste |
 | Clore un titre | aucune | celle du titre |
 | Courriel ajouté, remplacé ou retiré, par la route ou par la commande | la fiche | pour un syndic ou le représentant d'une société syndic, chaque ACP où ce titre est inscrit |
-| Fermer un accès, corriger un nom (§ 9 bis) | la fiche | chaque ACP où il écrit |
+| Retirer un second facteur, fermer un accès, corriger un nom (§ 9 bis) | la fiche | chaque ACP où il écrit, titres où la personne représente une société compris |
 | Adresse corrigée, usage d'un lien, courriel jamais confirmé qui s'efface, effacement | la fiche | aucune |
 
 - **La liste des ACP se lit une fois la fiche verrouillée**, jamais avant. Aucun titre ne s'inscrit alors pour
@@ -413,9 +412,10 @@ l'ACP.
   fonction du port `Depots` parcourt donc toutes les ACP inscrites. Elle pose chacune à son tour, dans la transaction du geste, avec une
   portée qui n'ouvre que les titres, les détentions et les désignations. Aucun accès à une ACP n'est délivré
   ([ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#quatorzième-amendement-du-2026-12-26)).
-- **Un titre se cherche par deux côtés** : la personne qui l'a, et celle que ce titre nomme aujourd'hui comme représentant. L'effacement
+- **Un titre se cherche par deux côtés** : la personne qui l'a, et celle qu'il nomme comme représentant. L'effacement
   du représentant est donc retenu, « titre_en_cours », tant qu'un titre en cours ou à venir le nomme : c'est par ce titre qu'il agit (T8,
-  A5). Le courriel d'un représentant de société syndic s'annonce dans chacune de ces ACP. Remplacé, il ne compte plus.
+  A5). Le courriel d'un représentant de société syndic s'annonce dans chacune de ces ACP. Les annonces
+  d'un second facteur retiré, d'un accès fermé et d'un nom corrigé comptent aussi ces titres (S5). Un titre clos ne compte plus.
 - **Ce que ce parcours rend** : pour l'effacement, retenu ou non, et la raison. Pour la liste des ACP d'un courriel ou de la commande du
   serveur, les ACP où écrire, et rien de plus. Aucun lot, aucune date, aucun nom.
 - **Un parcours incomplet est une panne**, jamais un « rien trouvé ». Chaque ACP inscrite doit avoir répondu. S'il en manque une, la
@@ -941,7 +941,8 @@ La fiche reste, sans courriel. Les titres et les actes validés ne bougent pas. 
 courriel, comme au § 4. La commande attend que la ligne du journal soit sortie, et dit si elle ne l'est pas encore.
 
 **L'avis sur papier** : qui le poste, et où, est dans la [matrice](matrice-des-roles.md#qui-poste-une-annonce). Les ACP voient
-seulement l'annonce, dans les mêmes cas que pour un second facteur retiré.
+seulement l'annonce, dans les mêmes cas que pour un second facteur retiré. Un titre où la personne représente une société compte comme
+un titre à son nom, pour ces deux gestes et pour un nom corrigé (S5, T8).
 
 ### Retirer le contenu d'une pièce
 
@@ -969,7 +970,7 @@ Après une demande vérifiée hors du produit (A1, S5). À confirmer par un juri
 ### Corriger un nom
 
 Après la même vérification d'identité que pour un second facteur, sur pièce et avec un motif (A5, S5). L'orthographe seulement.
-En une transaction : le nom de la fiche, la trace, la ligne du journal, l'annonce dans chaque ACP où la personne a un titre, et l'avis à elle-même. Rien d'autre ne change dans la
+En une transaction : le nom de la fiche, la trace, la ligne du journal, l'annonce dans chaque ACP où la personne a un titre, ou représente une société, et l'avis à elle-même. Rien d'autre ne change dans la
 fiche : ni titre, ni lot, ni accès, ni courriel. Un document déjà produit et un acte validé gardent le nom d'alors ; le suivant
 porte le bon. La trace cite la pièce par son identifiant. Changer de personne n'est pas corriger un nom : c'est un constat,
 ou un autre titre.

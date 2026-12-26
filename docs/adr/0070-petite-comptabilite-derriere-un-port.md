@@ -4,7 +4,7 @@
   Les huit amendements, jusqu'au 2026-12-25, sont décidés par délégation, sauf le point 1 du premier (D6), décidé par le PO.
   Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les trois suivants, du même jour,
+  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les quatre suivants, du même jour,
   sont décidés par délégation du PO
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
@@ -278,7 +278,7 @@ Décidé **par délégation du PO**. Il complète le point 5 du septième amende
 change.
 
 1. **Inscrire ou confirmer un titre** prend d'abord le verrou de la fiche de la personne et, pour une société, de son représentant, puis
-   celui de l'ACP. Changer le représentant d'une société syndic prend d'abord la fiche du nouveau. Clore un titre ne prend que l'ACP.
+   celui de l'ACP. Clore un titre ne prend que l'ACP.
 2. **Un seul ordre** pour tout geste qui prend les deux : ses fiches, dans l'ordre de leurs identifiants, puis ses ACP, de même. Aucune
    fiche ne se verrouille après une ACP. La commande du serveur suit le même ordre.
 3. **Changer le courriel d'une fiche** lit la liste des ACP une fois la fiche verrouillée, puis relit chaque titre sous le verrou de son ACP.
@@ -352,3 +352,11 @@ C8), à confirmer par un juriste. Il précise le point 7 de la décision et le p
 | Constat confirmé qui finit une désignation, et effacement de ce mandataire, ensemble | l'un après l'autre, sans blocage ; l'effacement est refusé, puis passe une fois refait | verrouiller la fiche du mandataire après l'ACP |
 | Correction, puis correction qui remet les premiers titulaires | la désignation finie ne reprend pas | calculer sur les seules détentions en vigueur |
 | Correction qui remplace tous ceux qui ont donné la désignation | elle est finie | relire qui l'a donnée dans les détentions corrigées |
+
+## Treizième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il corrige le point 5 du septième amendement (T8).
+
+**Changer le représentant d'une société syndic n'est pas un geste.** Un titre inscrit garde le sien. Pour en nommer un autre, le titre se clôt,
+puis un nouveau s'inscrit : deux gestes, chacun sous les verrous déjà dits au dixième amendement. Le verrou de l'ACP vaut donc pour
+inscrire, confirmer ou clore un titre de syndic, et rien de plus.
