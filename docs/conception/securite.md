@@ -40,7 +40,7 @@
   § 5 et 6. Aucun numéro neuf, aucune règle ajoutée.
 - **Aligné le 2026-12-26 par l'architecte sécurité** sur le modèle, le contrat et l'architecture du même jour : ordre des verrous, fin de la
   désignation d'un mandataire, ce qui retient un effacement, nom et coordonnées, recherche dans toutes les ACP, représentant d'une société, aucun titre pour soi, mandat de syndic échu, ordre des
-  titulaires, fiche effacée. § 5 et 6. Aucun numéro neuf, aucune règle ajoutée ici.
+  titulaires, fiche effacée, sessions et liens relus sous le verrou, signature d'un PV, réponse d'un effacement, liste à refaire. § 4 à 6. Aucun numéro neuf, aucune règle ajoutée ici.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -134,6 +134,9 @@ par une personne, dans un texte, un fichier ou un en-tête.
 | Alertes | donne trois signaux : chaîne rompue, coffre injoignable, file de courriels bloquée | trois alertes, chacune reçue par une personne nommée, avec un essai daté de chacune |
 
 L'écart d'horloge admis et le délai de chaque alerte restent à fixer avec Sluis.
+
+**À convenir avec Sluis** : garder hors de la machine chaque ligne du journal des gestes et chaque ligne de la liste des clés détruites, dans un
+délai fixé et mesuré, et rendre les deux avant toute réouverture. Rien n'est encore convenu, ni prouvé.
 
 Comment on le prouve : KoproGo joue SEC-028 dans son gate `integration`, avec un voisin de trop que le serveur ne doit
 jamais appeler. Sluis prouve sa part en recette, avant la première donnée réelle.
@@ -351,8 +354,8 @@ l'[architecture, § 4](architecture.md#des-gestes-dune-même-acp-lun-après-laut
 
 ### La fiche d'abord, l'ACP ensuite (SEC-009, SEC-014, SEC-020)
 
-Règles : A5, B3, C8, T10, [ADR 0070](../adr/0070-petite-comptabilite-derriere-un-port.md), dixième au treizième et quinzième
-amendement. Un geste
+Règles : A5, B3, C8, T10, [ADR 0070](../adr/0070-petite-comptabilite-derriere-un-port.md), dixième au treizième, quinzième et
+seizième amendement. Un geste
 prend toutes ses fiches, dans l'ordre de leurs identifiants, puis toutes ses ACP, de même. Il relit tout une fois les verrous pris.
 Chaque test se joue sur PostgreSQL, à deux connexions, dans les deux ordres. Après un refus, rien n'est écrit.
 
@@ -369,8 +372,29 @@ Chaque test se joue sur PostgreSQL, à deux connexions, dans les deux ordres. Ap
 | Constat remplacé, et une fiche qu'il nomme effacée, avant la même confirmation : 422, « fiche_effacee ». De même pour une version dépassée sur une fiche effacée | contrôler la version d'abord |
 | Mandat de syndic échu : titre du successeur clos, et effacement du syndic échu, puis, un test chacun, second facteur retiré, accès fermé, nom corrigé. La clôture d'abord : l'effacement est refusé (422, « titre_en_cours »), et l'annonce part dans cette ACP. Le geste d'abord : il passe, sans annonce pour ce mandat, puis la clôture passe. Aucun blocage | lire les titres avant de verrouiller la fiche ; ajouter une ACP à la liste une fois un verrou d'ACP pris ; prendre à la clôture la fiche du syndic échu, après l'ACP |
 | Deux confirmations, dans deux ACP, nomment les deux mêmes personnes dans l'ordre inverse : les deux passent, sans blocage | verrouiller les fiches dans l'ordre de la demande |
+| PV signé, et effacement d'une personne à qui il donne un titre. L'effacement d'abord : la signature passe, ce titre n'est pas préparé, et la réponse le dit. La signature d'abord : le titre est préparé, l'effacement passe, puis la confirmation est refusée (422, « fiche_effacee ») | ne prendre que l'ACP ; lire la fiche avant son verrou |
+| PV signé, et vente confirmée dans la même ACP, avec les mêmes personnes : les deux passent, sans blocage | prendre l'ACP avant les fiches ; suivre l'ordre du PV |
+| PV rédigé de nouveau, avec une autre personne élue, pendant que la signature attend une fiche : 409 `etat_change` | ne pas relire le PV ; verrouiller la nouvelle fiche après l'ACP |
 
 Cet ordre n'est pas éprouvé : aucun code n'existe. Il l'est avec l'incrément qui l'introduit.
+
+### Ouvrir une session, créer un lien (SEC-004, SEC-005, SEC-006, SEC-018)
+
+Règles : FR-002, FR-003, FR-045, S5, [architecture, § 4](architecture.md#ouvrir-une-session-créer-un-lien),
+[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#quatorzième-amendement-du-2026-12-26). L'état du compte est relu sous le verrou de la
+fiche, dans la transaction qui écrit. Chaque paire se joue à deux connexions, dans les deux ordres. Après un refus, rien n'est écrit.
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Connexion, et mot de passe posé, second facteur activé, remplacé ou retiré, accès fermé ou effacement, un test chacun. Le geste d'abord : 401 `connexion_refusee`, la même réponse qu'une connexion ratée. La connexion d'abord : le geste ferme sa session | relire avant le verrou ; oublier un des états ; un geste sans le verrou |
+| Connexion pour un code récent, et les mêmes gestes : de même. L'ancienne session ne reçoit aucun moment de code | mettre à jour la session ouverte |
+| Mot de passe oublié, et courriel remplacé, accès fermé ou effacement, un test chacun. Le geste d'abord : 202, aucun lien. La demande d'abord : son lien est refusé, « lien_inutilisable » | créer le lien sans relire |
+| Mot de passe oublié pendant qu'un autre geste tient la fiche, pour ce courriel puis pour un inconnu : même réponse, même durée | attendre le verrou avant de répondre |
+| Usage d'un lien, et les mêmes gestes. Le geste d'abord : 422 `champ_invalide`, « lien_inutilisable », ni mot de passe, ni session | relire le lien, pas le compte |
+| Second facteur préparé, puis activé, ou nouveau courriel demandé, et accès fermé ou effacement. Le geste d'abord : 401 `non_connecte`, ni secret, ni lien | se fier à la session lue avant le verrou |
+| Même code de secours, même code de l'application ou même lien, envoyé deux fois ensemble : un seul passe | le marquer utilisé hors de la transaction |
+| Fiche tenue par un autre geste : le hachage est fini avant que la connexion attende | hacher sous le verrou |
+| Session ouverte depuis douze heures, utilisée sans arrêt : refusée | repousser la fin à chaque appel |
 
 ### Chercher une personne dans toutes les ACP (SEC-005, SEC-009, SEC-020, SEC-027)
 
@@ -400,7 +424,9 @@ Règles : A5, B3, C8, C19, G19, T8, S5, FR-045, [ADR 0069](../adr/0069-identite-
 | Ce que le test montre | Défaut à remettre |
 |---|---|
 | Sans le titre, ou sans code récent : 403, que la fiche soit effacée ou non. Une personne que l'appelant ne peut pas citer reste inconnue | regarder la fiche avant le titre ; dire « effacée » d'une personne d'une autre ACP |
-| Courriel, adresse, titre, lot, désignation de mandataire, délégation, procuration, personne mise sur une liste, un test chacun : refusé dès la préparation | ne vérifier qu'à la confirmation ; oublier un des gestes |
+| Courriel, adresse, titre, lot, désignation de mandataire, délégation, procuration, personne mise sur une liste, sauf celle des signataires d'un PV, un test chacun : refusé dès la préparation | ne vérifier qu'à la confirmation ; oublier un des gestes |
+| Signataire effacé entre la séance et la signature : cité, et le PV passe. Sa fiche ne change pas | appeler la fonction pour un signataire |
+| PV signé, qui donne un titre à une personne effacée, puis à une société dont le représentant l'est : 200, le PV et ses décisions sont validés. `titres_non_prepares` donne la nature du titre et le nom écrit dans le PV. Les autres titres sont préparés, et le syndic en place le reste | refuser la signature ; préparer quand même ; ne pas le dire ; ne préparer aucun titre ; clore le titre en place ; ne regarder que la personne |
 | Titre, délégation ou constat préparé, fiche effacée, puis confirmation : refusée. Le syndic remplace le constat | ne vérifier qu'à la préparation ; répondre `etat_change` |
 | Les deux mêmes tests pour le représentant d'une société | ne regarder que la personne qui a le titre |
 | Procuration durable, personne nommée effacée avant l'ouverture : ni au quorum, ni au vote. Le mandant en donne une autre | ne vérifier qu'au dépôt ; ne vérifier qu'au vote |
@@ -411,8 +437,17 @@ Règles : A5, B3, C8, C19, G19, T8, S5, FR-045, [ADR 0069](../adr/0069-identite-
 | Aucun geste ne crée de clé pour cette fiche. Chiffrer pour elle est une erreur | créer la clé qui manque |
 | Lien d'activation, lien de mot de passe oublié, lien d'un nouveau courriel, code de secours et session d'avant l'effacement, un test chacun : refusés. Aucun mot de passe et aucun second facteur ne se posent sur cette fiche | n'annuler que les sessions ; oublier le courriel en attente |
 | Sauvegarde d'avant l'effacement restaurée, puis journal rejoué : marque, clé, courriel et empreinte sont comme après l'effacement. Chaque refus de cette table tient encore | ne rejouer que la clé ; garder l'empreinte ; faire refuser le rejeu par la fonction |
-| Avoir rendu par virement : accepté. La fiche ne change pas, aucune clé ne naît pour elle, aucune annonce à cette personne. L'IBAN est chiffré avec la clé de la pièce, et jamais rendu | appeler la fonction ici ; recréer la clé ; écrire l'IBAN en clair |
-| Cette pièce est retirée ensuite : l'IBAN ne se lit plus | le chiffrer avec la clé de l'ACP |
+| Avoir rendu par virement : accepté. La fiche ne change pas, aucune clé ne naît pour elle, aucune annonce à cette personne. L'IBAN est chiffré avec la clé de la pièce du remboursement, et jamais rendu | appeler la fonction ici ; recréer la clé ; écrire l'IBAN en clair ; prendre la clé de la demande écrite |
+| La pièce du remboursement est retirée ensuite : l'IBAN ne se lit plus | le chiffrer avec la clé de l'ACP |
+
+**La réponse d'un effacement** (FR-045, [ADR 0071](../adr/0071-livraison-a-sluis.md#neuvième-amendement-du-2026-12-26)) attend que la ligne du
+journal soit sortie, et que la clé soit détruite et inscrite dans la liste des clés détruites. Dix secondes au plus.
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Sortie du journal retenue, puis libérée avant dix secondes : 201 après, jamais avant | répondre dès la transaction validée |
+| Sortie retenue plus longtemps, puis base des clés injoignable, un test chacun : 503 `service_indisponible`, « effacement_peut_etre_fait », sans ce qui reste. La fiche est effacée, les sessions sont fermées, la même demande reçoit 401. La ligne et la clé suivent, une seule fois | rendre le 503 commun ; annuler l'effacement ; répondre 201 ; laisser la clé en vie |
+| Un autre geste sur la même fiche pendant cette attente : il n'attend pas, « fiche_effacee » | attendre avec le verrou tenu |
 
 ### Nom et coordonnées dans une ACP (SEC-001, SEC-002, SEC-003, SEC-020)
 
@@ -744,6 +779,11 @@ l'[architecture](architecture.md#après-une-restauration).
 | La commande liste les fiches modifiées depuis la sauvegarde : identifiants, geste, moment. Aucune : elle le dit | lister sans regarder le moment de la sauvegarde |
 | La même liste porte une administratrice ajoutée, son adresse corrigée, une pièce retirée et un nom corrigé depuis la sauvegarde. L'exploitant les refait avant la réouverture ; d'ici là, le serveur ne répond pas « prêt » | ne lister que les fiches ; oublier l'un des quatre gestes ; retirer la marque dès la fin du rejeu |
 | Seule une fiche modifiée est dans la liste : le serveur répond « prêt », et Sofia refait le geste ensuite | attendre aussi les gestes sur les fiches |
+| Journal sans la ligne d'un effacement, clé de la personne dans la liste des clés détruites : la fiche est effacée, marque comprise. Courriel, sessions et liens refusés. Rejoué deux fois : même état | ne rendre que la fiche illisible |
+| Clé d'une pièce, puis clé d'une fiche que la sauvegarde ne connaît pas : aucune fiche ne change, le rejeu passe | tenir toute clé pour celle d'une personne ; échouer sur une fiche inconnue |
+| Administratrice ajoutée, adresse, nom et courriel corrigés, puis effacement de la même personne, tout après la sauvegarde : ces gestes sont signalés à part, et le service rouvre sans eux | les proposer à refaire ; retenir la marque ; faire la liste avant le rejeu |
+| Tant que la marque est là, une administratrice ne s'ajoute que pour une ligne à refaire. Pour une personne effacée, avec ou sans sa ligne : refusé, aucune fiche ne naît | ne pas chercher la ligne ; créer une fiche neuve |
+| Administratrice ajoutée et jamais effacée : à refaire, puis le service rouvre | tout signaler à part |
 | Un nom, un courriel, une adresse, un nom de fichier et un motif témoins ne sont ni dans le journal, ni dans la liste | écrire la fiche, ou la pièce, dans le journal |
 | Une ligne de trace se lit à cinq ans et n'existe plus le lendemain. Le compte de l'application ne peut pas la supprimer, même passé ce délai | donner la suppression au compte de l'application ; supprimer sans regarder l'âge |
 
@@ -785,22 +825,22 @@ première table de ce paragraphe, et dans les précisions.
 | SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 2.5, 4.3, 4.5, 4.7, 5.2, 5.15, 5.20, 6.10, 6.16 | rien |
 | SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 2.5, 2.8, 4.2, 4.3, 4.7, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.30 | 4.5 |
 | SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4 | rien |
-| SEC-005 | garder une session volée | 1.1, 1.2, 1.4, 1.13, 1.14, 1.17, 3.7 | rien |
+| SEC-005 | garder une session volée | 1.1, 1.2, 1.4, 1.13, 1.14, 1.17, 3.7 | 3.4 |
 | SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 3.4 | rien |
 | SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 2.2, 2.3, 2.9, 2.10, 2.11, 3.2, 3.7, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29 | rien |
 | SEC-008 | couper la fin de la chaîne | 0.7, 3.2 | rien |
-| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 2.2, 2.3, 2.4, 2.5, 2.10, 2.11, 3.7, 5.4, 5.9, 5.17, 5.18, 5.20, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30 | rien |
+| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 2.2, 2.3, 2.4, 2.5, 2.10, 2.11, 3.7, 5.4, 5.9, 5.17, 5.18, 5.20, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30 | 4.9 |
 | SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 5.3, 5.15, 5.16 | rien |
 | SEC-011 | changer l'IBAN d'un fournisseur | 5.3, 5.5, 5.14 | rien |
 | SEC-012 | déposer un fichier piégé | 1.5, 3.1, 3.6 | rien |
 | SEC-013 | deviner ou faire suivre un lien | 1.14, 6.4, 6.5 | rien |
-| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.26, 1.27, 1.28, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 3.1, 3.2, 3.6, 4.3, 4.9, 4.10, 4.11, 5.9, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.23, 6.24, 6.27 | rien |
+| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.26, 1.27, 1.28, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 3.1, 3.2, 3.6, 4.3, 4.9, 4.10, 4.11, 5.9, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.23, 6.24, 6.27 | 1.25 |
 | SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.20, 1.21, 1.22, 1.25, 1.27, 2.7, 2.9, 3.3, 3.4, 3.6, 3.7, 3.8, 4.4, 5.10, 5.14, 5.21, 6.2, 6.5, 6.7, 6.28, 6.29 | rien |
 | SEC-016 | faire agir une personne à son insu | 1.1 | rien |
 | SEC-017 | épuiser le serveur | 0.2, 0.7, 1.8, 3.1, 3.5, 4.12, 5.11, 6.7 | rien |
 | SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.24, 1.27, 1.28, 2.2, 2.4, 2.5, 2.6, 3.4, 3.7, 4.4, 5.6, 5.14, 6.2, 6.5, 6.10, 6.12, 6.14, 6.15, 6.20, 6.21, 6.24 | rien |
 | SEC-019 | changer le compte de l'ACP | 2.6, 5.6, 5.13, 5.22 | rien |
-| SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 0.3, 1.3, 1.6, 1.14, 1.16, 1.20, 1.26, 1.27, 2.4, 2.5, 3.4, 3.8, 4.3, 5.14, 5.19, 6.10, 6.12, 6.15, 6.20, 6.23, 6.24, 6.28 | 1.9, 1.13, 1.15, 1.22, 1.23, 3.7, 6.16 |
+| SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 0.3, 1.3, 1.6, 1.14, 1.16, 1.20, 1.26, 1.27, 2.4, 2.5, 3.4, 3.8, 4.3, 5.14, 5.19, 6.10, 6.12, 6.15, 6.20, 6.23, 6.24, 6.28 | 1.9, 1.13, 1.15, 1.22, 1.23, 3.7, 4.9, 6.16 |
 | SEC-021 | rejouer la demande d'un autre | 0.3 | rien |
 | SEC-022 | faire exécuter un texte | 0.2, 3.3, 4.1, 4.9, 5.9 | rien |
 | SEC-023 | falsifier un vote, ou lire celui d'un voisin | 1.10, 4.7, 4.9, 4.14 | rien |
@@ -831,6 +871,8 @@ n'existe.
 |---|---|---|
 | SEC-002, SEC-020, personnes citées | politique de lignes sur `personnes` et `fiches` ; la fiche en deux lignes, nom et coordonnées ; le nom seul visible par une désignation, ou par le titre qui nomme un représentant | fait : architecture § 4, ADR 0065 |
 | SEC-005, SEC-009, recherche dans toutes les ACP | les ACP une à une, sans accès délivré ; incomplète, 503 et rien ne change | fait : architecture § 4, ADR 0065. Pas éprouvé |
+| SEC-005, SEC-006, sessions et liens | l'état du compte est relu sous le verrou de la fiche ; aucune session ne se prolonge | fait : architecture § 4, ADR 0069. Pas éprouvé |
+| SEC-009, SEC-020, signature d'un PV | les fiches, puis l'ACP ; le titre d'une personne effacée n'est pas préparé, et la réponse le dit | fait : modèle T10, FR-024, contrat, architecture § 4, ADR 0070. Pas éprouvé |
 | SEC-004, longueur du mot de passe | quinze caractères, car le mot de passe est seul quand on le choisit [N1] | fait : contrat, ADR 0069 |
 | SEC-006, liste des titres | `Titre.personne` absente d'un titre à confirmer, sauf pour l'administratrice | fait : contrat |
 | SEC-008, fin de chaîne | flux : une copie quotidienne vers Sluis | exigence écrite : ADR 0071. À prouver par Sluis |
@@ -864,7 +906,7 @@ n'existe.
 | SEC-018, SEC-020, accès fermé | commande du serveur, annonce `acces_ferme`, aucune route | fait : PRD, contrat (nature de l'annonce), architecture § 9 bis, ADR 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |
 | SEC-021, 022, 025, 026 | rien | sans objet |
 | SEC-023 | chacun relit son propre vote (`mon_vote`) | fait : contrat, matrice |
-| SEC-024 | flux : liste des clés détruites et journal des gestes, gardés à part ; le rejeu porte aussi la fin d'un titre et les accès changés | exigence écrite : ADR 0069 et 0071. À prouver par Sluis |
+| SEC-024 | flux : liste des clés détruites et journal des gestes, gardés à part ; le rejeu porte aussi la fin d'un titre et les accès changés ; une clé de personne détruite vaut effacement | exigence écrite : ADR 0069 et 0071. Délai de garde à convenir avec Sluis ([§ 4](#4-segmentation-des-flux)), puis à prouver |
 | SEC-027 | geste sensible nommé en premier dans le courriel groupé | fait : PRD |
 | SEC-028 | flux de la commande, du journal et de l'horloge écrits au [§ 4](#4-segmentation-des-flux) | exigence écrite : architecture § 9, ADR 0071. À prouver par Sluis |
 

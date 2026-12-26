@@ -111,3 +111,12 @@ Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
 - **Tests** : une table neuve au § 5, avec ses défauts. Trois tests de plus pour la recherche dans toutes les ACP.
 - **Citations à ajouter** : SEC-003 en 4.5 ; SEC-020 en 1.9, 1.13, 1.15, 1.22, 1.23, 3.7 et 6.16.
 - Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.
+
+# 2026-12-26 : sessions et liens, PV signé, réponse d'un effacement
+
+- **Base** : `319aa74e`. **Demande** : relire quatre commits et aligner `securite.md` sur les ADR 0069, 0070 et 0071.
+- **Sessions et liens** : une table neuve au § 5, avec ses défauts. Une ligne précise « même réponse, même durée ».
+- **Signature d'un PV** : ordre des verrous, titre non préparé, signataire admis. Mêmes mots ajoutés dans l'architecture, § 4.
+- **Effacement et restauration** : réponse, rejeu par la liste des clés détruites, liste à refaire. Un délai de garde est à convenir avec Sluis.
+- **Citations à ajouter** en plus des précédentes : SEC-005 en 3.4, SEC-009 et SEC-020 en 4.9, SEC-014 en 1.25.
+- Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.

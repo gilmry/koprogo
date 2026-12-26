@@ -436,7 +436,8 @@ l'ACP.
   `etat_change`. Dans cet ordre : si les deux sont vrais, le refus dit la fiche effacée. Rien n'est écrit, et aucun autre verrou n'est pris. Une
   fiche qui a changé de nom ou de courriel se compare telle qu'elle est alors.
 - **Une fiche effacée ne sert plus** (A5, FR-045). Une seule fonction du domaine le vérifie. L'appelle tout geste qui donnerait à une personne un
-  courriel, une adresse, un nom, un lien, un titre, un lot ou une désignation, ou qui la mettrait sur une liste :
+  courriel, une adresse, un nom, un lien, un titre, un lot ou une désignation, ou qui la mettrait sur une liste, sauf celle
+  des signataires d'un PV :
   - à la préparation **et** à la confirmation, pour la personne et pour le représentant d'une société. La préparation ne prend pas le verrou de
     la fiche, sauf la signature d'un PV : la confirmation, qui le tient, vérifie de nouveau ;
   - par la route comme par la commande du serveur (§ 9 bis) ;
