@@ -96,9 +96,10 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
 - **T6.** Appartenir à un cabinet n'ouvre aucun droit. (Proposé)
 - **T7.** Le syndic n'est ni membre du conseil, ni commissaire aux comptes de la
   même ACP. (Loi, 3.89 § 9)
-- **T8.** Une société mandataire agit par une personne nommée dans le mandat, son
-  représentant. Les autres personnes du cabinet n'agissent que par délégation.
-  (Proposé)
+- **T8.** Une société mandataire agit par une personne nommée dans le mandat, son représentant. Les autres
+  personnes du cabinet n'agissent que par délégation. (Proposé) Un titre inscrit ne change pas de
+  représentant : il se clôt, puis un nouveau titre, avec sa pièce, nomme l'autre personne (A1, T10). (Décidé
+  par délégation du PO)
 - **T9.** Le comptable externe lit les pièces des comptes et les soldes de tous. Les autres pièces de
   gestion lui sont fermées. Il lit les décisions, pas les assemblées. (PO) Cette lecture comprend les
   relevés bancaires. (Gardé par le PO le 2026-12-26, à confirmer par un comptable et par un juriste) Une
@@ -324,8 +325,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   - **Ce qui retient un effacement** : un titre en cours. Être le mandataire désigné d'un lot (B3) le
     retient aussi, même sans en être titulaire. L'effacement passe une fois un autre mandataire désigné, ou
     la désignation finie (B3). Un titre ou une désignation dont le jour d'effet est à venir le retient comme
-    s'il était en cours. Le refus dit laquelle des deux causes joue. (Décidé par délégation du PO, à
-    confirmer par un juriste)
+    s'il était en cours. Représenter une société (T8) dans un titre en cours ou à venir le retient comme un
+    titre à son nom ; une fois ce titre fini, ou une autre personne nommée à sa place, il passe. Le refus
+    dit laquelle des deux causes joue. (Décidé par délégation du PO, à confirmer par un juriste)
   - **Ce qui reste après un effacement** : la réponse le dit, avec la raison. Le nom écrit dans un PV reste :
     le PV est un acte validé (A1), et la question est posée au juriste. (Décidé par délégation du PO, à
     confirmer par un juriste)
@@ -1187,8 +1189,11 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     administrateur a perdu le sien, celui qui exploite le serveur la vérifie et le dit dans le motif.
   - Le mot de passe ne change pas, et les sessions ouvertes se ferment. La personne n'agit de
     nouveau sous un titre qui exige le second facteur qu'après en avoir préparé un autre (T3).
-  - Il en reste une trace. Chaque ACP où elle a un tel titre est prévenue, et toutes les ACP s'il
-    s'agit d'un administrateur. L'annonce dit qui et quand, jamais le motif.
+  - Il en reste une trace. Chaque ACP où elle a un tel titre est prévenue, et toutes les ACP s'il s'agit
+    d'un administrateur. L'annonce dit qui et quand, jamais le motif.
+  - **Représentant d'une société** (T8) : pour les annonces d'un second facteur retiré, d'un accès fermé et
+    d'un nom corrigé, un titre où la personne représente une société compte comme un titre à son nom.
+    (Décidé par délégation du PO, à confirmer par un juriste)
   - Le produit conseille d'avoir deux administrateurs, sans l'imposer.
   - La commande crée aussi le premier administrateur, avec un courriel à confirmer (A5). Tant que son
     compte n'est pas ouvert, elle se relance avec un autre courriel : même fiche, ancien lien annulé,
@@ -1442,6 +1447,9 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
     B3 ? La procuration qu'il a donnée avant vaut-elle encore à l'assemblée ? (B3, G19)
 49. Le vendeur, ou le mandataire du lot, a voté entre le jour de l'acte et la confirmation de la vente. Ce vote
     est-il valable ? Le PV signé, lui, ne change pas. (A1, B3, C8)
+50. Une personne n'a pas de titre à son nom, mais représente une société dans un titre en cours ou à venir. Peut-on
+    refuser d'effacer ses données jusqu'à la fin de ce titre ? Les copropriétaires peuvent-ils être prévenus de son
+    accès fermé ou de son nom corrigé, comme pour un syndic en personne ? (A5, S5, T8)
 
 ## 14. Pour le comptable
 

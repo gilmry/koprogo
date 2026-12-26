@@ -390,7 +390,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     par délégation du PO, à confirmer par un juriste)
   - Un titre préparé se confirme tel quel, ou ne se confirme pas. Sofia n'en change rien. (Décidé par
     délégation du PO)
-  - Étant donné une société syndic, alors son mandat nomme son représentant.
+  - Étant donné une société syndic, alors son mandat nomme son représentant. Pour en changer, Sofia clôt ce
+    titre, puis inscrit le nouveau, avec sa pièce. (Décidé par délégation du PO)
   - Le mandat de Bruno est gratuit, celui de Claire est rémunéré : tous deux demandent
     preuve d'assurance et déclaration à la BCE. Claire joint son agréation.
   - Claire remplace Bruno, mais la fiche BCE des Tilleuls nomme encore Bruno : l'écart
@@ -2154,9 +2155,10 @@ lots.
     effacée et les actes gardent l'identifiant.
     - Être le mandataire désigné d'un lot (FR-013) le retient aussi, même sans en être titulaire.
       L'effacement passe une fois un autre mandataire désigné, ou la désignation finie (FR-013). Un titre ou
-      une désignation dont le jour d'effet est à venir le retient comme s'il était en cours. Le refus dit
-      laquelle des deux causes joue, et quoi faire. (Décidé par délégation du PO, à confirmer par un
-      juriste)
+      une désignation dont le jour d'effet est à venir le retient comme s'il était en cours. Représenter une
+      société dans un titre en cours ou à venir le retient comme un titre à son nom ; une fois ce titre
+      fini, ou une autre personne nommée à sa place, il passe (FR-004). Le refus dit laquelle des deux
+      causes joue, et quoi faire. (Décidé par délégation du PO, à confirmer par un juriste)
     - Le demander est un geste sensible (FR-003). (Décidé par délégation du PO)
     - Réussi, il ferme aussitôt toutes les sessions de la personne, sur tous ses appareils. Ses liens, ses
       codes et son second facteur ne servent plus. Tout se fait d'un seul coup, et la réponse est la
@@ -2212,7 +2214,10 @@ lots.
     sa fiche n'en a plus, Sofia en saisit un autre et le nouveau lien ouvre le compte ; courriel de Sofia
     changé depuis, la commande le ressaisit ; Ève désignée ensuite mandataire de C2 à la place de Nadia, la
     même demande d'effacement passe ; de même si Ève et Marc, qui avaient désigné Nadia, vendent C2 ; titre
-    inscrit, ou désignation, qui commence le mois suivant, l'effacement est refusé dès aujourd'hui.
+    inscrit, ou désignation, qui commence le mois suivant, l'effacement est refusé dès aujourd'hui ; Claire,
+    sans titre à son nom, représente la société syndic des Tilleuls : son effacement est refusé,
+    « titre_en_cours », de même si ce titre commence le mois suivant ; ce titre clos, et le nouveau nommant
+    une autre personne, l'effacement de Claire passe et celui de cette personne est refusé.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
     remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
     restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; un
@@ -2251,6 +2256,9 @@ lots.
     pourquoi. (Décidé par délégation du PO)
   - Nom corrigé (FR-050) : la personne et ses ACP sont prévenues. L'annonce ne redonne pas l'ancien nom.
     (Décidé par délégation du PO)
+  - Pour ces annonces, second facteur retiré, accès fermé et nom corrigé, un titre où la personne représente
+    une société compte comme un titre à son nom (FR-050). (Décidé par délégation du PO, à confirmer par un
+    juriste)
   - Premiers titulaires d'un lot corrigés (FR-043) : seules la personne remplacée et la bonne personne sont
     prévenues, à la confirmation. (Décidé par délégation du PO)
   - Mandataire d'un lot inscrit (FR-013) : chaque titulaire du lot est prévenu, à chaque inscription.
@@ -2413,6 +2421,9 @@ lots.
   - Chaque ACP où Bruno a un titre qui exige le second facteur en est prévenue, dans la même
     transaction. L'annonce dit qui et quand, jamais pourquoi. Pour une administratrice, toutes les
     ACP inscrites sont prévenues. Bruno reçoit aussi un courriel.
+  - **Représentant d'une société.** Claire n'a pas de titre à son nom, mais représente une société dans une
+    ACP : ce titre compte comme le sien pour prévenir cette ACP d'un second facteur retiré, d'un accès fermé
+    ou d'un nom corrigé. (Décidé par délégation du PO, à confirmer par un juriste)
   - Les textes de l'annonce et des courriels, leurs destinataires et le contenu du motif sont fixés dans
     [securite.md, § 5](securite.md#5-ce-que-chaque-test-doit-voir). Le motif nomme une fonction, jamais
     une personne.
@@ -2442,29 +2453,31 @@ lots.
     annoncé ; pièce déjà effacée, refusé et rien n'est annoncé ; adresse de Rosa corrigée sans motif, ou
     une fois son compte ouvert, refusé et rien ne change.
   - `@edge` : lien d'activation expiré, Sofia en demande un autre par « mot de passe oublié » et y arrive ;
-    commande lancée deux fois en même temps, une seule administratrice existe ; relais de courriel en
-    panne, la fiche existe et le lien se redemande ; Bruno est syndic de deux ACP, chacune a son annonce ;
-    Omar, simple copropriétaire, a un second facteur : il est retiré, et aucune ACP n'est prévenue ; Sofia,
-    unique administratrice, perd son second facteur : retiré avec un motif qui dit qui a vérifié son
-    identité, les deux ACP inscrites reçoivent l'annonce, sans le motif, la trace le garde, et la commande
-    conseille une seconde administratrice ; commande relancée avec un autre courriel, l'ancien lien est
-    refusé, le nouveau ouvre le compte, et une seule fiche existe ; courriel de Sofia effacé après
-    quatre-vingt-dix jours, commande relancée, Sofia active son compte ; accès de Bruno fermé, chacune de
-    ses deux ACP a son annonce et l'exploitant lui poste son avis ; accès d'Omar, simple copropriétaire,
-    fermé, aucune ACP n'est prévenue et l'exploitant lui poste son avis ; un PV signé par Bruno avant la
-    fermeture reste tel quel ; une administratrice sur deux part, son accès est fermé sans avertissement,
-    et, son compte rouvert, elle n'est plus administratrice ; la dernière part, la commande avertit et
-    ferme, puis la création relancée lui rend sa qualité sur la même fiche, ses autres titres inchangés ;
-    la dernière est partie, une autre personne est ajoutée avec un motif : elle active son accès, la trace
-    existe et aucun courriel de prévenance ne part ; création relancée après un ajout pas encore activé, le
-    courriel de la fiche visée est remplacé, l'ancien lien est refusé, et aucune autre fiche n'est créée ;
-    Nadia, copropriétaire, devient administratrice, sa fiche reste la seule ; Bruno avait confié une
-    délégation et changé le compte de l'ACP, la commande les liste, et les deux restent ; Bruno n'en a fait
-    aucun, la liste est vide et le dit ; pièce qui prouve un titre, effacée : le titre reste et cite une
-    pièce retirée, puis une nouvelle pièce se dépose ; nom d'Omar corrigé, le PV du 12 mars garde le nom
-    d'alors ; Omar n'a aucun titre, lui seul est prévenu ; trace présente à cinq ans, supprimée le
-    lendemain ; Rosa, compte ouvert, ne peut plus y entrer : accès fermé avec l'adresse vérifiée, puis
-    ajoutée de nouveau avec un autre courriel, sur la même fiche.
+    commande lancée deux fois en même temps, une seule administratrice existe ; relais de courriel en panne,
+    la fiche existe et le lien se redemande ; Bruno est syndic de deux ACP, chacune a son annonce ; Claire,
+    sans titre à son nom, représente la société syndic de deux ACP : second facteur retiré, accès fermé ou
+    nom corrigé, chacune a son annonce ; ce titre clos dans l'une, l'autre seule est prévenue ; Omar, simple
+    copropriétaire, a un second facteur : il est retiré, et aucune ACP n'est prévenue ; Sofia, unique
+    administratrice, perd son second facteur : retiré avec un motif qui dit qui a vérifié son identité, les
+    deux ACP inscrites reçoivent l'annonce, sans le motif, la trace le garde, et la commande conseille une
+    seconde administratrice ; commande relancée avec un autre courriel, l'ancien lien est refusé, le nouveau
+    ouvre le compte, et une seule fiche existe ; courriel de Sofia effacé après quatre-vingt-dix jours,
+    commande relancée, Sofia active son compte ; accès de Bruno fermé, chacune de ses deux ACP a son annonce
+    et l'exploitant lui poste son avis ; accès d'Omar, simple copropriétaire, fermé, aucune ACP n'est
+    prévenue et l'exploitant lui poste son avis ; un PV signé par Bruno avant la fermeture reste tel quel ;
+    une administratrice sur deux part, son accès est fermé sans avertissement, et, son compte rouvert, elle
+    n'est plus administratrice ; la dernière part, la commande avertit et ferme, puis la création relancée
+    lui rend sa qualité sur la même fiche, ses autres titres inchangés ; la dernière est partie, une autre
+    personne est ajoutée avec un motif : elle active son accès, la trace existe et aucun courriel de
+    prévenance ne part ; création relancée après un ajout pas encore activé, le courriel de la fiche visée
+    est remplacé, l'ancien lien est refusé, et aucune autre fiche n'est créée ; Nadia, copropriétaire,
+    devient administratrice, sa fiche reste la seule ; Bruno avait confié une délégation et changé le compte
+    de l'ACP, la commande les liste, et les deux restent ; Bruno n'en a fait aucun, la liste est vide et le
+    dit ; pièce qui prouve un titre, effacée : le titre reste et cite une pièce retirée, puis une nouvelle
+    pièce se dépose ; nom d'Omar corrigé, le PV du 12 mars garde le nom d'alors ; Omar n'a aucun titre, lui
+    seul est prévenu ; trace présente à cinq ans, supprimée le lendemain ; Rosa, compte ouvert, ne peut plus
+    y entrer : accès fermé avec l'adresse vérifiée, puis ajoutée de nouveau avec un autre courriel, sur la
+    même fiche.
   - `@security` : aucune route ne crée une administratrice, ni ne retire le second facteur d'une autre
     personne ; un serveur neuf refuse toute connexion ; Sofia ne peut pas agir avec le seul mot de passe ;
     les sessions ouvertes de Bruno sont refusées aussitôt ; la commande n'affiche ni mot de passe, ni
@@ -2702,6 +2715,8 @@ met à jour ni ne se supprime en SQL.
   question 46).
 - Être le mandataire désigné d'un lot retient l'effacement, même sans titre en cours (FR-045, A5, B3,
   question 47).
+- Représenter une société dans un titre retient l'effacement, et compte pour prévenir une ACP d'un second facteur
+  retiré, d'un accès fermé ou d'un nom corrigé (FR-045, FR-050, A5, S5, T8, question 50).
 - La désignation d'un mandataire finit d'elle-même dans trois cas, quand le lot change de mains (FR-013, B3,
   question 48).
 - La procuration donnée par un mandataire dont la désignation finit avant l'assemblée, et le vote donné entre

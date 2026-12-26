@@ -131,3 +131,25 @@ Base : `30c32457`. Tranché par la coordination, par délégation du PO. Le prem
 ## Pas fait
 
 - Architecture, sécurité, stories et maquette : aux personas suivants. Rien n'est poussé.
+
+# 2026-12-26 : Product Manager, représentant d'une société
+
+Base : `391ff1c0`. Décidé par délégation du PO. Effacement et annonces sont à confirmer par un juriste (question 50).
+
+## Fait
+
+- **A5, FR-045** : représenter une société dans un titre en cours ou à venir retient l'effacement, comme un titre à son nom. Un `@edge`.
+- **S5, FR-046, FR-050** : ces titres comptent pour un second facteur retiré, un accès fermé et un nom corrigé. Un `@edge`.
+- **T8, FR-004** : un titre inscrit ne change pas de représentant. Il se clôt, puis un nouveau titre nomme l'autre personne.
+
+## Comment c'est mesuré
+
+- Le contrat a été relu : `representant` se donne à l'inscription du titre, et aucune route ne le change ensuite. Le texte du refus « titre_en_cours »
+  reste vrai pour un représentant. Le contrat ne change pas.
+- `bash harness/ci.sh` : code 1. `secrets` vert. `conception` rouge sur `codes`, pour les seuls noms d'exemple de `securite.md`. `maquette`
+  rouge pour sa trace périmée et trois refus pas encore joués.
+
+## Pas fait
+
+- Aucun motif de clôture ne nomme le changement de représentant. Rien n'est ajouté : c'est signalé à la coordination.
+- `architecture.md`, ADR 0070, `securite.md`, stories et maquette : aux personas suivants. Rien n'est poussé.
