@@ -60,7 +60,7 @@ function venteEnBref(v) {
 function participants(caches) {
   const l = etat.recu.post_acps_acp_participants_demandes?.elements;
   return h`<section><h2>La liste des participants</h2>${l ? h`<ul class="liste">${l.map((p) => h`<li><b>${p.nom}</b><span>${p.adresse}</span><span class="petit">${p.lots.length > 1 ? "Lots" : "Lot"} ${p.lots.join(", ")}, ${nb(p.quotites)} quotités</span></li>`)}</ul>`
-    : h`${caches && h`<p>Vous voyez les titulaires de vos lots. Pour joindre les autres, demandez la liste.</p>`}<form class="saisie" data-cle="participants" data-op="post_acps_acp_participants_demandes">${boiteRefus("participants")}<p>Noms, adresses, quotités et lots. <b>Votre demande sera inscrite.</b></p><div class="boutons"><button type="submit" class="bouton">Demander la liste</button></div></form>`}</section>`;
+    : h`${caches && h`<p>Vous voyez les titulaires de vos lots. Pour joindre les autres, demandez la liste.</p>`}<form class="saisie" data-cle="participants" data-op="post_acps_acp_participants_demandes">${boiteRefus("participants")}<p>Noms, adresses, quotités et lots. <b>Votre demande est inscrite. Les personnes de la liste la verront.</b></p><div class="boutons"><button type="submit" class="bouton">Demander la liste</button></div></form>`}</section>`;
 }
 /** Une ligne par personne. « identite » : le syndic écrit ce que dit la pièce. Sinon, l'administratrice cite une fiche. */
 function lignesTitulaires(cle, identite, modele = [{}]) {
@@ -229,7 +229,7 @@ function lienDuNotaire() {
   return h`<div class="montre" data-lit="get_liens_jeton" style="display:grid;gap:20px"><div><p class="enseigne">KoproGo</p><h1>${d.acp}, lot ${d.lot}</h1><p>${MOTS.demande[d.etape]}, pour le notaire. Ce dossier est celui du jour où le lien a été créé.</p></div>
     <dl class="faits montants">${fait("Roulement de l'ACP", euros(d.roulement_centimes))}${fait("Réserve de l'ACP", euros(d.reserve_centimes))}${fait("Arriérés du lot", euros(d.arrieres_centimes))}</dl>
     <section><h2>${MOTS.demande[d.etape]}</h2><ul class="liste">${d.elements.map((e) => unElement(e, nomDes))}</ul></section>
-    ${d.litiges.length > 0 && h`<section><h2>Actions en justice</h2><ul class="liste">${d.litiges.map((x) => h`<li><b>${x.objet}</b><span>L'ACP est en ${x.role === "demandeur" ? "demande" : "défense"}, pour ${euros(x.montant_centimes)}.</span>${x.numero_de_role && h`<span class="petit">Rôle ${x.numero_de_role}</span>`}</li>`)}</ul></section>`}
+    ${d.litiges.length > 0 && h`<section><h2>Actions en justice</h2><ul class="liste">${d.litiges.map((x) => h`<li><b>${x.objet}</b><span>L'ACP est en ${x.role === "demandeur" ? "demande" : "défense"}, pour ${euros(x.montant_centimes)}.</span>${x.numero_de_role && h`<span class="petit">Rôle ${x.numero_de_role}</span>`}<span class="petit">${AVOCAT}</span></li>`)}</ul></section>`}
     ${d.participants && h`<section><h2>Les participants</h2><ul class="liste">${d.participants.map((p) => h`<li><b>${p.nom}</b><span>${p.adresse}</span><span class="petit">Lot ${p.lots.join(", ")}, ${nb(p.quotites)} quotités</span></li>`)}</ul></section>`}</div>`;
 }
 /** Lien fini, retiré ou inconnu : la même page, sans dire lequel. */

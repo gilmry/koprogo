@@ -56,6 +56,8 @@ const MOTS = {
     elements: "Informations", remplace: "Budget remplacé", exercice_debut: "Début de l'année", contrat: "Contrat", motif_urgence: "Pourquoi c'est urgent", cosignataires: "Signataires", numero_entreprise: "Numéro d'entreprise", budget: "Budget", donnees_le: "Donné le", associations_partielles: "Associations partielles",
     decision: "Décision", assemblees_avant_acte: "Assemblées avant l'acte", renvoie: "Appel à renvoyer", "fondement.motif": "Motif", "decision_anterieure.assemblee_le": "Date de l'assemblée", fin: "Fin", nature: "Nature", expire_le: "Valable jusqu'au", demande_le: "Demandé le", au: "Jusqu'au", bulletins: "Votes", procurations: "Procurations", date: "Date" },
 };
+// La même phrase sur chaque action en justice et pour chaque lecteur, qu'une telle correspondance existe ou non (C15).
+const AVOCAT = "La correspondance avec l'avocat n'est pas ouverte à la partie adverse.";
 // Ce que chaque rôle peut attendre de son accueil. Le reste vient des droits rendus par le serveur.
 const ROLES = {
   copro: "Vous lisez les charges, les pièces communes, les assemblées et votre part.",
