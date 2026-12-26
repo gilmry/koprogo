@@ -740,6 +740,14 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     inscription, comme de toute autre qui suit (FR-046). (Décidé par délégation du PO)
   - Sofia ne s'inscrit jamais comme mandataire d'un lot : une autre administratrice le fait. Inscrire un
     mandataire est un geste sensible (FR-003). (Décidé par délégation du PO)
+  - **Fin de la désignation.** Elle finit d'elle-même au jour d'effet d'un transfert ou d'une correction
+    (FR-043), dans trois cas : aucun de ceux qui l'ont donnée n'est encore titulaire ; un seul titulaire
+    reste, sans droit partagé ; le mandataire était titulaire du lot et ne l'est plus. Sinon, elle ne change
+    pas. Si le lot reste partagé, sa participation est suspendue jusqu'à une nouvelle désignation. (Décidé
+    par délégation du PO, à confirmer par un juriste)
+  - **Limites de la 0.1.0** : un mandataire sans titre dans l'ACP n'y a aucun accès, et un mandataire ne
+    renonce pas dans le produit. Les titulaires en désignent un autre. (Décidé par délégation du PO, à
+    confirmer par un juriste)
   - L'appel de C2 est au nom de la personne désignée. Sans désignation, il est au nom d'Ève, première
     titulaire inscrite. Il en va de même pour tout lot à plusieurs titulaires, usufruit compris. Cela
     dit à qui l'appel s'adresse, pas qui doit la somme. (Décidé par délégation du PO, à confirmer par
@@ -818,16 +826,25 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     constat, sans courriel, ou avec le même à une majuscule près, la vente se confirme ; fiche au nom du
     constat, à une apostrophe droite ou courbe près, elle se confirme ; constat sans courriel, fiche d'avant
     ce constat qui en porte un, elle se confirme ; mandataire remplacé, chaque titulaire est prévenu de
-    nouveau ; correction confirmée sans envoyer ce jour, acceptée ; avec le même jour, acceptée aussi.
+    nouveau ; correction confirmée sans envoyer ce jour, acceptée ; avec le même jour, acceptée aussi ; Ève,
+    mandataire de C2, et Marc vendent tout à Ida et Lin : la désignation est finie, C2 est suspendu et
+    l'appel suivant est au premier titulaire inscrit ; Marc rachète la part d'Ève, mandataire : il est seul
+    titulaire, vote sans désignation et l'appel suivant est à son nom ; Ève, mandataire, vend sa part à
+    Lin : la désignation est finie, C2 est suspendu et l'appel suivant est au nom de Marc ; Marc vend sa
+    part à Lin : Ève reste mandataire ; mandataire jamais titulaire, Marc seul vend sa part à Lin, il le
+    reste, puis Ève vend la sienne, la désignation est finie ; vente du 15 juin confirmée le 25, la
+    désignation est finie au 15 juin ; correction des premiers titulaires, Ève et Marc remplacés par Ida et
+    Lin, leur mandataire jamais titulaire ne l'est plus, et les votes déjà donnés restent.
   - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce ; Sofia ne lit aucune
-    autre pièce de la vente ; d'une correction, elle lit la pièce et les titulaires, jamais le motif ;
-    Sofia ne s'inscrit titulaire d'aucun lot ; avant la confirmation, Sofia lit l'adresse et le courriel
-    d'Ida, Bruno et Paul ne lisent que son nom et son droit ; après la confirmation, Sofia ne les lit plus
-    par la vente ; la personne qui a inscrit le constat ne le confirme pas, ni si elle n'en a inscrit
-    qu'une version remplacée, ni si elle n'est plus syndic, et chaque fois rien ne change ; avant la
-    confirmation, Bruno ne voit pas la fiche retenue ; avec un code de plus de quinze minutes, Sofia
-    n'inscrit ni ne confirme une détention, et n'inscrit aucun mandataire ; Sofia, titulaire de C2 avec
-    Ève, ne s'inscrit pas comme mandataire, et Rosa l'inscrit sur l'écrit des deux.
+    autre pièce de la vente ; d'une correction, elle lit la pièce et les titulaires, jamais le motif ; Sofia
+    ne s'inscrit titulaire d'aucun lot ; avant la confirmation, Sofia lit l'adresse et le courriel d'Ida,
+    Bruno et Paul ne lisent que son nom et son droit ; après la confirmation, Sofia ne les lit plus par la
+    vente ; la personne qui a inscrit le constat ne le confirme pas, ni si elle n'en a inscrit qu'une
+    version remplacée, ni si elle n'est plus syndic, et chaque fois rien ne change ; avant la confirmation,
+    Bruno ne voit pas la fiche retenue ; avec un code de plus de quinze minutes, Sofia n'inscrit ni ne
+    confirme une détention, et n'inscrit aucun mandataire ; Sofia, titulaire de C2 avec Ève, ne s'inscrit
+    pas comme mandataire, et Rosa l'inscrit sur l'écrit des deux ; une personne sans titre dans l'ACP,
+    désignée mandataire de C2, n'y lit rien et n'y fait rien.
 
 #### FR-014 : Inscrire les règles propres à l'ACP
 - **En tant que** syndic, **je veux** inscrire le ROI et les clés de répartition, **afin
@@ -1801,6 +1818,8 @@ lots.
     | Ida n'avait pas procuration | aucune | aucun | à Nadia |
   - Bruno constate l'acte avec sa pièce. Sofia lit cet acte, et lui seul, puis confirme le
     nouveau titulaire. Elle ne voit ni les six informations, ni les relevés.
+  - La confirmation peut finir la désignation du mandataire du lot, au jour d'effet du transfert et non au
+    jour de la confirmation (FR-013). (Décidé par délégation du PO, à confirmer par un juriste)
   - **Corriger avant la confirmation.** Bruno envoie un nouveau constat, qui remplace le précédent. Lui
     seul relit les anciens, sans adresse ni courriel : ces coordonnées s'effacent au remplacement.
     Sofia confirme le constat qu'elle a lu, avec les personnes qu'il nomme, si elle n'en a inscrit aucune
@@ -2070,14 +2089,16 @@ lots.
     correction et clôture envoyés en même temps, un seul passe : si c'est la clôture, le constat est refusé,
     si c'est le constat, la clôture est refusée, puis passe une fois la correction confirmée ; correction
     après une clôture d'avant l'inscription du lot, acceptée ; mandataire de C2 retiré des titulaires,
-    l'appel suivant est au premier titulaire inscrit ; correction trop tardive, transfert rectificatif sans
-    acte après la reprise, il vaut au jour du constat et 480,00 € de roulement changent de main ; facture
-    sans période du 30 juin et facture de l'année, chaque part montre sa date, et la seconde sa période ;
-    titre de Claire inscrit le 1er avril, constat de vente du même jour accepté ; constat de Bruno dit sans
-    suite par Claire, syndic après lui, accepté, et la clôture n'attend plus ; acte juste mais mauvaise
-    fiche retenue, transfert rectificatif sur la même pièce, il vaut au jour du constat et 480,00 € de
-    roulement changent de main ; lot sans titulaire, neuf ou né d'une correction, constaté après une
-    clôture, accepté ; seizième jour sans réponse complète, le retard se lit chez Bruno.
+    l'appel suivant est au premier titulaire inscrit ; Ève, mandataire de C2, vend sa part à Lin le 15 juin,
+    un appel ordinaire part à son nom le 20 et la vente est confirmée le 25 : cet appel passe à Marc,
+    premier titulaire inscrit ; correction trop tardive, transfert rectificatif sans acte après la reprise,
+    il vaut au jour du constat et 480,00 € de roulement changent de main ; facture sans période du 30 juin
+    et facture de l'année, chaque part montre sa date, et la seconde sa période ; titre de Claire inscrit le
+    1er avril, constat de vente du même jour accepté ; constat de Bruno dit sans suite par Claire, syndic
+    après lui, accepté, et la clôture n'attend plus ; acte juste mais mauvaise fiche retenue, transfert
+    rectificatif sur la même pièce, il vaut au jour du constat et 480,00 € de roulement changent de main ;
+    lot sans titulaire, neuf ou né d'une correction, constaté après une clôture, accepté ; seizième jour
+    sans réponse complète, le retard se lit chez Bruno.
   - `@security` : la personne qui a inscrit un constat, une version remplacée ou un constat sans suite de
     cette vente ne confirme pas, même si elle n'est plus syndic ; le lien donne ce dossier seul, expire, se
     révoque, et chaque ouverture est inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre
@@ -2129,7 +2150,7 @@ lots.
   - Un effacement est refusé tant qu'un titre est en cours. Refusé, il ne ferme rien. Ensuite, la fiche est
     effacée et les actes gardent l'identifiant.
     - Être le mandataire désigné d'un lot (FR-013) le retient aussi, même sans en être titulaire.
-      L'effacement passe une fois un autre mandataire désigné, ou la désignation finie (FR-043). Le refus
+      L'effacement passe une fois un autre mandataire désigné, ou la désignation finie (FR-013). Le refus
       dit laquelle des deux causes joue, et quoi faire. (Décidé par délégation du PO, à confirmer par un
       juriste)
     - Le demander est un geste sensible (FR-003). (Décidé par délégation du PO)
@@ -2186,7 +2207,7 @@ lots.
     facteur de Bruno retiré ou remplacé depuis, il en prépare un nouveau ; courriel de Nadia changé depuis,
     sa fiche n'en a plus, Sofia en saisit un autre et le nouveau lien ouvre le compte ; courriel de Sofia
     changé depuis, la commande le ressaisit ; Ève désignée ensuite mandataire de C2 à la place de Nadia, la
-    même demande d'effacement passe.
+    même demande d'effacement passe ; de même si Ève et Marc, qui avaient désigné Nadia, vendent C2.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
     remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
     restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; un
@@ -2676,6 +2697,11 @@ met à jour ni ne se supprime en SQL.
   question 46).
 - Être le mandataire désigné d'un lot retient l'effacement, même sans titre en cours (FR-045, A5, B3,
   question 47).
+- La désignation d'un mandataire finit d'elle-même dans trois cas, quand le lot change de mains (FR-013, B3,
+  question 48).
+- La procuration donnée par un mandataire dont la désignation finit avant l'assemblée, et le vote donné entre
+  l'acte et la confirmation d'une vente : aucune règle n'est encore écrite (FR-013, FR-043, questions 48 et
+  49).
 - Les délais se comptent en jours calendrier, à l'heure de Bruxelles.
 
 ### À confirmer par un comptable

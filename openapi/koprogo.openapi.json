@@ -5350,7 +5350,7 @@
             }
           }
         },
-        "description": "Sur l'écrit des titulaires. Chaque inscription est annoncée à chaque titulaire du lot (B3). L'administratrice ne s'inscrit jamais elle-même : une autre le fait (S3). Inscrire un mandataire est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5)."
+        "description": "Sur l'écrit des titulaires. Chaque inscription est annoncée à chaque titulaire du lot. La désignation finit d'elle-même au jour d'effet d'un transfert ou d'une correction, si aucun de ceux qui l'ont donnée n'est encore titulaire, si un seul titulaire reste sans droit partagé, ou si le mandataire était titulaire du lot et ne l'est plus. Être désigné n'ouvre aucun accès (B3). L'administratrice ne s'inscrit jamais elle-même : une autre le fait (S3). Inscrire un mandataire est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5)."
       }
     },
     "/api/v1/acps/{acp}/regles": {

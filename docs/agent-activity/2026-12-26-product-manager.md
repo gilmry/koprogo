@@ -86,3 +86,29 @@ titre en cours. À confirmer par un juriste.
 - La fin d'une désignation n'est écrite que pour deux cas : un autre mandataire désigné (B3), et un mandataire retiré des titulaires par
   une correction (C8). Rien ne dit ce qu'elle devient à la vente du lot, ni quand un seul titulaire reste. À trancher.
 - Stories, `architecture.md`, `securite.md`, maquette et site : aux personas suivants. Rien n'est poussé.
+
+# 2026-12-26 : Product Manager, fin de la désignation d'un mandataire de lot
+
+Base : `0e5ecee2`. Tranché par la coordination, par délégation du PO, à confirmer par un juriste.
+
+## Fait
+
+- **Règle** (B3, C8, FR-013, FR-043) : la désignation finit au jour d'effet d'un transfert ou d'une correction, dans trois cas : plus aucun
+  désignant titulaire, un seul titulaire sans droit partagé, mandataire qui était titulaire et ne l'est plus.
+- **PRD** : un `@edge` par cas, l'appel parti trop tard au nom d'un mandataire qui a vendu, un `@security` sur l'accès, et l'effacement
+  après la vente (FR-045).
+- **Limites de la 0.1.0** : être désigné n'ouvre aucun accès, et un mandataire ne renonce pas dans le produit.
+- **Juriste** : question 47 complétée, questions 48 (fin et procuration) et 49 (vote avant la confirmation).
+- **Contrat** : la description de la route du mandataire. Aucune route, aucun droit, aucune annonce nouvelle.
+
+## Comment c'est mesuré
+
+- La règle a été comparée aux appels, votes, procurations, paiements, divisions et corrections. Le cas du mandataire qui vend sa part
+  contredisait C8 : il a été tranché avant d'écrire.
+- `bash harness/ci.sh` : `secrets` et `conception` verts. `maquette` rouge pour sa trace périmée. Pas de nouveau contrôle : la règle se
+  prouve dans le code, pas dans la forme du contrat.
+
+## Pas fait
+
+- Aucune règle écrite ne dit comment un appel parvient à un mandataire sans titre dans l'ACP.
+- Stories, `architecture.md`, ADR, `securite.md`, maquette et site : aux personas suivants. Rien n'est poussé.

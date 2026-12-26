@@ -323,7 +323,7 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     sessions. (Décidé par délégation du PO)
   - **Ce qui retient un effacement** : un titre en cours. Être le mandataire désigné d'un lot (B3) le
     retient aussi, même sans en être titulaire. L'effacement passe une fois un autre mandataire désigné, ou
-    la désignation finie (C8). Le refus dit laquelle des deux causes joue. (Décidé par délégation du PO, à
+    la désignation finie (B3). Le refus dit laquelle des deux causes joue. (Décidé par délégation du PO, à
     confirmer par un juriste)
   - **Ce qui reste après un effacement** : la réponse le dit, avec la raison. Le nom écrit dans un PV reste :
     le PV est un acte validé (A1), et la question est posée au juriste. (Décidé par délégation du PO, à
@@ -448,6 +448,14 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Gardé par le PO 
   annoncée à chaque titulaire du lot. L'administrateur ne s'inscrit jamais lui-même comme mandataire : un
   autre le fait (S3). (Décidé par délégation du PO) Tant que cette désignation est en cours, les données du
   mandataire ne s'effacent pas (A5). (Décidé par délégation du PO, à confirmer par un juriste)
+  - **Fin de la désignation.** Elle finit d'elle-même au jour d'effet d'un transfert ou d'une correction,
+    dans trois cas : aucun de ceux qui l'ont donnée n'est encore titulaire ; un seul titulaire reste, sans
+    droit partagé ; le mandataire était titulaire du lot et ne l'est plus. Sinon, elle ne change pas. Si le
+    lot reste partagé, sa participation est suspendue jusqu'à une nouvelle désignation, et l'appel suit C5.
+    (Décidé par délégation du PO, à confirmer par un juriste)
+  - **Limites de la 0.1.0.** Un mandataire sans titre dans l'ACP n'y a aucun accès (T1) : être désigné n'en
+    ouvre pas. Un mandataire ne renonce pas dans le produit : les titulaires en désignent un autre. (Décidé
+    par délégation du PO, à confirmer par un juriste)
 - **B4.** En cas d'usufruit, les titulaires répondent ensemble des charges.
   (Loi, 3.86 § 3)
 - **B5.** Chaque lot dit s'il est une cave, un garage ou un parking : la loi ne les
@@ -689,6 +697,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     ajouté à l'acte de base, neuf ou né d'une correction, B2 dit quand il ne le peut plus. Dès que le lot en a, en ajouter,
     en ôter ou en changer un passe par un constat du syndic : vente, autre transfert, ou correction des
     premiers titulaires. (Décidé par délégation du PO)
+  - **Mandataire du lot.** Un transfert ou une correction peut finir sa désignation, au jour d'effet et non
+    au jour de la confirmation (B3). (Décidé par délégation du PO, à confirmer par un juriste)
   - **Titulaires oubliés.** Après le premier titre de syndic, l'administrateur inscrit encore seul les
     titulaires d'un lot qui n'en a jamais eu, s'il était déjà dans l'acte de base avant ce titre. Tous les
     copropriétaires en sont prévenus. (Décidé par délégation du PO)
@@ -1424,7 +1434,12 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
 46. Sans syndic, la personne qui convoque au nom du conseil, ou le président de la dernière assemblée, peut-elle
     lire l'adresse de ceux à qui poster un recommandé ? (M7, M21)
 47. Une personne n'a plus de titre, mais reste le mandataire désigné d'un lot. Peut-on refuser d'effacer ses
-    données tant que cette désignation dure ? Et si aucun autre mandataire n'est désigné ? (A5, B3)
+    données tant que cette désignation dure ? Et si aucun autre mandataire n'est désigné ? Peut-elle
+    renoncer seule, et comment ? (A5, B3)
+48. La désignation d'un mandataire finit-elle d'elle-même quand le lot change de mains, dans les trois cas de
+    B3 ? La procuration qu'il a donnée avant vaut-elle encore à l'assemblée ? (B3, G19)
+49. Le vendeur, ou le mandataire du lot, a voté entre le jour de l'acte et la confirmation de la vente. Ce vote
+    est-il valable ? Le PV signé, lui, ne change pas. (A1, B3, C8)
 
 ## 14. Pour le comptable
 
