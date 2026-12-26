@@ -40,11 +40,11 @@ kit-origine: —
 
 ## Position courante
 
-- **Phase / étape** : A, conception. Étape 5, validation croisée. La dernière écrite est PASS, 97 sur 100, sur `6c0693bb`,
-  sans réfutation. Les six remarques d'avant sont fermées. Sept nouvelles, aucune ne bloque.
-- **Fait depuis** : maquette v2 de tous les écrans, ajustée aux 120 stories et mise en ligne dans la vitrine. L'architecture, les
-  ADR, la sécurité et la matrice disent ce que l'accord du PO couvre, et ce qui reste à relire.
-- **Prochaine action attendue** : relire les points ouverts (PO). Aucun code avant son accord écrit.
+- **Phase / étape** : A, conception. Étape 5, validation croisée. La dernière écrite est PASS, 97 sur 100, sur `6c0693bb`.
+  La conception a changé depuis : elle est à rejouer.
+- **Fait depuis** : le PO a relu les points ouverts le 2026-12-26. Le délai de quinze jours d'un nouveau syndic est
+  supprimé, le reste est gardé. Modèle, PRD, contrat, matrice, architecture, ADR, sécurité et stories suivent.
+- **Prochaine action attendue** : validation croisée complète, puis accord écrit du PO avant tout code.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -52,20 +52,20 @@ kit-origine: —
 | Livrable | État |
 |---|---|
 | [Registre des normes](docs/domaine/normes.md) | rédigé, à relire par un juriste |
-| [Modèle de domaine](docs/domaine/modele-de-domaine.md) | signé le 2026-12-24. Complété après D1 à D14, puis par des règles décidées par délégation, à relire par le PO, un juriste et un comptable |
+| [Modèle de domaine](docs/domaine/modele-de-domaine.md) | signé le 2026-12-24. Complété après D1 à D14, puis par des règles décidées par délégation, acceptées par le PO comme base de travail le 2026-12-26, à relire par un juriste et un comptable |
 | [Product brief](docs/conception/product-brief.md) | version 2 validée le 2026-12-24 |
-| [PRD de la 0.1.0](docs/conception/prd.md) | validé le 2026-12-24. Complété après D1 à D14, puis par délégation, à relire par le PO |
-| [Contrat d'API](openapi/koprogo.openapi.json) | rédigé, 80 points d'API, suit le PRD, à relire par le PO avec lui |
+| [PRD de la 0.1.0](docs/conception/prd.md) | validé le 2026-12-24. Complété après D1 à D14, puis par délégation, accepté par le PO comme base de travail le 2026-12-26 |
+| [Contrat d'API](openapi/koprogo.openapi.json) | rédigé, 80 points d'API, suit le PRD, accepté par le PO comme base de travail le 2026-12-26 |
 | [ADR 0062, ACP souveraine](docs/adr/0062-acp-souveraine-acces-par-qualite-ou-mandat.md) | signé le 2026-12-24 |
 | [ADR 0063, reprise de l'ancien KoproGo](docs/adr/0063-reprise-de-l-ancien-koprogo.md) | signé le 2026-12-24 |
-| [Architecture](docs/conception/architecture.md) | texte du 2026-12-24 accepté, modifié depuis par délégation. [Sections à relire par le PO](docs/conception/architecture.md#ce-que-laccord-du-po-couvre) |
-| [Sécurité](docs/conception/securite.md) | proposée le 2026-12-24, complétée par délégation, 28 exigences, à relire par le PO |
+| [Architecture](docs/conception/architecture.md) | texte du 2026-12-24 accepté, modifié depuis par délégation. Modifications acceptées par le PO comme base de travail le 2026-12-26. [Ce que l'accord couvre](docs/conception/architecture.md#ce-que-laccord-du-po-couvre) |
+| [Sécurité](docs/conception/securite.md) | proposée le 2026-12-24, complétée par délégation, 28 exigences, acceptée par le PO comme base de travail le 2026-12-26 |
 | [Parcours](docs/conception/parcours.json) | douze, joués par le gate `conception` |
-| [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
+| [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067. Amendements acceptés comme base de travail le 2026-12-26 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures et cinq précisions à relire par le PO |
-| [Epics et stories](docs/conception/stories/README.md) | 120 stories, reprises le 2026-12-25, relues par le Validateur, à accepter par le PO |
-| [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 97 sur 100, sur `6c0693bb`. Sept remarques, aucune ne bloque |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures et cinq précisions gardées par le PO le 2026-12-26 |
+| [Epics et stories](docs/conception/stories/README.md) | 120 stories, reprises le 2026-12-26 après les réponses du PO, à revalider |
+| [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 97 sur 100, sur `6c0693bb`. À rejouer sur la conception reprise depuis |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine](https://doc.koprogo.com/vitrine/) | v1 en ligne le 2026-12-24 (PR #1177), v2 le 2026-12-26 (PR #1179) |
 
@@ -83,25 +83,11 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 
 ### 🔴 En attente
 
-- **Point** : vingt lectures ouvertes par délégation du PO, et
-  [cinq précisions](docs/conception/matrice-des-roles.md#précisions-de-lectures-gardées-par-le-po).
-  - **Question** : les garder ?
-    La [liste](docs/conception/matrice-des-roles.md#lectures-gardées-par-le-po) dit ce que
-    change un non.
-
-- **Point** : règles ajoutées par délégation au modèle, au PRD et au contrat depuis l'accord du 2026-12-24.
-  - **Question** : les accepter ? Dans le modèle et le PRD, elles portent « décidé par délégation du PO ». La
-    [validation](docs/conception/validation.md) dit lesquelles relire d'abord.
-
-- **Point** : architecture, sécurité et ADR 0064, 0065, 0066, 0068 à 0071, modifiés depuis l'accord du 2026-12-24.
-  - **Question** : accepter ces changements ? La
-    [liste](docs/conception/architecture.md#ce-que-laccord-du-po-couvre) les donne section par section.
-
 - **Point** : passer au code.
-  - **Question** : accord écrit, après la relecture demandée par la [validation](docs/conception/validation.md).
+  - **Question** : accord écrit, après la [validation](docs/conception/validation.md) rejouée.
 
-- **Point** : effacer une seule pièce. Une commande de l'exploitant le fait (story 1.21), décidée par délégation du PO.
-  - **Question** : à relire par le PO après l'avis du juriste, avant la première donnée réelle.
+- **Point** : relecture par un juriste et un comptable. Les questions sont dans les [stories](docs/conception/stories/README.md).
+  - **Question** : qui relit ? À faire avant toute donnée réelle.
 
 - **Point** : branches de l'ancien produit et publication du site.
   - **Question** : à montrer sur liste, accord séparé.
@@ -133,10 +119,20 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 | D1 à D14 | Toutes les recommandations de la [validation](docs/conception/validation.md) sont suivies | @gilmry | 2026-12-24 |
 | Trois droits | L'administratrice confirme une délégation, et lit l'acte de vente à confirmer. Un copropriétaire dépose sa requête signée | @gilmry | 2026-12-24 |
 | Modèle de domaine, architecture, ADR 0062 à 0071 | Signés. La TVA et les points de droit restent à confirmer par un comptable et un juriste | @gilmry | 2026-12-24 |
+| Qui prépare ne confirme pas (T10) | Gardé | @gilmry | 2026-12-26 |
+| Délai de quinze jours d'un nouveau syndic avant un constat (C8) | Supprimé. Les quinze jours de la loi restent | @gilmry | 2026-12-26 |
+| [Vingt lectures](docs/conception/matrice-des-roles.md#lectures-gardées-par-le-po) et [cinq précisions](docs/conception/matrice-des-roles.md#précisions-de-lectures-gardées-par-le-po) | Gardées. Quatre à confirmer par un juriste | @gilmry | 2026-12-26 |
+| Relevés bancaires lus par le conseil, le commissaire et le comptable externe | Gardé, à confirmer par un comptable et un juriste | @gilmry | 2026-12-26 |
+| Exercice clos jamais rouvert, reprise figée (C8, C19) | Gardé, à confirmer par un comptable | @gilmry | 2026-12-26 |
+| Remboursement d'un avoir (C19) | Gardé | @gilmry | 2026-12-26 |
+| Commande du serveur (S5), effacement d'une pièce compris | Gardée. L'effacement est à confirmer par un juriste | @gilmry | 2026-12-26 |
+| Prévenir le vendeur dès le constat d'une vente | Non. Il est prévenu à la confirmation | @gilmry | 2026-12-26 |
+| Autres choix faits par délégation | Acceptés comme base de travail, sous réserve du juriste et du comptable avant toute donnée réelle. Le code demande un accord séparé | @gilmry | 2026-12-26 |
 
 ### 🟡 Tranchés par délégation du PO
 
-Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir sur chacun.
+Le PO a délégué ces choix. Il les a acceptés comme base de travail le 2026-12-26, sans les valider un à un, sauf les
+lectures, qu'il a gardées. Les quatre derniers sont venus après. Il peut revenir sur chacun.
 
 | Point | Choix | À confirmer par |
 |---|---|---|
@@ -145,14 +141,18 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
 | Origine de chaque mouvement | gardée et exportée | — |
 | Dette de reprise, avoir, vendeur après l'acte, appel renvoyé | voir l'[ADR 0070](docs/adr/0070-petite-comptabilite-derriere-un-port.md) | un comptable |
 | Nouveau compte de l'ACP | sert après sept jours, sauf le premier ; annonce immédiate | — |
-| Convoquer sans syndic | lire les noms ; après l'envoi, l'adresse des seules personnes à qui poster un recommandé | le PO, le juriste |
-| Avoir rendu | pièce fermée, sauf à qui rembourse et à la personne ; annonce sans montant | le PO, un comptable |
-| Ancien copropriétaire | lire son seul décompte, arrêté à la vente | le PO |
-| Qui peut seulement encoder | lire les comptes | le PO |
-| Son propre vote après le PV | chacun relit le sien | le PO, le juriste |
-| Annonces à poster | vues aussi par le conseil | le PO |
+| Convoquer sans syndic | lire les noms ; après l'envoi, l'adresse des seules personnes à qui poster un recommandé | un juriste |
+| Avoir rendu | pièce fermée, sauf à qui rembourse et à la personne ; annonce sans montant | un comptable |
+| Ancien copropriétaire | lire son seul décompte, arrêté à la vente | — |
+| Qui peut seulement encoder | lire les comptes | — |
+| Son propre vote après le PV | chacun relit le sien | un juriste |
+| Annonces à poster | vues aussi par le conseil | — |
 | Brouillon, décision antérieure, point du conseil, fin de lecture d'une pièce | A2, A8, G23, S1 du modèle | — |
 | Sécurité | quinze caractères, code récent, une clé par pièce ([ADR 0069](docs/adr/0069-identite-et-donnees-personnelles.md)) | — |
+| Mandataire d'un lot (B3) | sa désignation retient l'effacement, et finit seule dans trois cas | un juriste |
+| Représenter une société dans un titre | retient l'effacement et compte pour les annonces (T8) | un juriste |
+| Mandat de syndic échu sans successeur | compte comme en cours pour l'effacement et les annonces (M2) | un juriste |
+| Titre pour soi (S3) | l'administratrice n'en inscrit ni n'en confirme aucun, même comme représentante d'une société | — |
 
 ## Journal
 
@@ -194,3 +194,6 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
   réfutation. Ses six remarques sont corrigées. Il reste leur relecture, puis celle du PO et son accord.
 - 2026-12-26 : validation croisée rejouée sur `6c0693bb` : PASS, 97 sur 100, aucune réfutation, sept remarques. Il reste la
   relecture du PO et son accord.
+- 2026-12-26 : le PO répond aux points ouverts. Le délai d'un nouveau syndic est supprimé, le reste est gardé. Modèle, PRD,
+  contrat, matrice, architecture, ADR, sécurité et stories repris : 6.22 retirée, 6.30 créée, 120 stories. Il reste la
+  maquette, la validation complète et l'accord du PO.

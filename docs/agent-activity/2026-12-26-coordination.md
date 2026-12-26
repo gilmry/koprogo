@@ -11,3 +11,6 @@
   contrat. Choix par délégation du PO : le modèle fait foi, le contrat le suit.
 - **Après la seconde validation** (PASS 97 sur `6c0693bb`, `4ca04c90`) : remarque 1 corrigée. `PROJET.md` et `ROADMAP.md` disent
   que le modèle, le PRD et le contrat portent des règles décidées par délégation, et les mettent en attente du PO.
+- **Réponses du PO** (formulaires du 2026-12-26) : inscrites dans les arbitrages tranchés de `PROJET.md`. Le délai d'un nouveau
+  syndic est supprimé, le reste est gardé ou accepté comme base de travail. Passe commune confiée aux personas, un à la fois.
+- **Décidé par délégation du PO** : quatre choix venus après ses réponses, notés comme tels dans `PROJET.md`. Le reste attend.
