@@ -326,8 +326,8 @@ Qui constate une vente ou une correction ne la confirme toujours pas (C8).
 
 ## Quatorzième amendement du 2026-12-26
 
-Décidé **par délégation du PO**. Il précise le point 4 de la décision, pour le mandataire d'un lot (B3, C5) et pour l'effacement (A5).
-Aucune règle et aucun droit ne s'ajoute.
+Décidé **par délégation du PO**. Il précise le point 4 de la décision, pour le mandataire d'un lot (B3, C5), le représentant d'une
+société (T8) et l'effacement (A5). Aucune règle et aucun droit ne s'ajoute.
 
 1. **Une fiche tient en deux lignes**, sous la même clé : le nom, et les coordonnées. Une politique filtre des lignes, pas des colonnes.
    Dans une ACP, le nom est visible si la personne y a, ou y a eu, un titre, ou si elle y est désignée mandataire d'un lot : désignation en
@@ -342,6 +342,11 @@ Aucune règle et aucun droit ne s'ajoute.
 5. **Un parcours incomplet est une panne.** Chaque ACP relit sa propre ligne et répond. S'il en manque une, ou si une lecture
    échoue, la transaction s'annule : 503, rien n'est effacé ni fermé. Rejoué après une restauration, un effacement n'est pas jugé
    de nouveau et ne parcourt rien.
+6. **Le représentant d'une société** n'a pas de titre à son nom : le titre de la société le nomme. Son nom est visible dans l'ACP si un titre
+   inscrit le nomme, ou l'a nommé, et se montre avec ce titre, à qui le lit. Ses coordonnées restent fermées.
+7. **Le parcours cherche un titre par deux côtés** : qui l'a, et qui y est nommé aujourd'hui comme représentant. L'effacement du représentant
+   est retenu, « titre_en_cours » : un titre est ce qui permet à une personne d'agir, et il agit par celui-là (T8). Lecture à confirmer
+   par un juriste, avec le reste de ce qui retient un effacement.
 
 | Chercher une personne dans toutes les ACP | Pour | Contre |
 |---|---|---|
@@ -357,7 +362,12 @@ Aucune règle et aucun droit ne s'ajoute.
 | La même personne, ligne des coordonnées | aucune ligne, pour tout titre | ouvrir la fiche entière par la désignation |
 | Un copropriétaire d'un autre lot | le mandataire est absent de sa réponse | rendre tout nom que la base laisse lire |
 | La même personne se connecte et demande l'ACP | la réponse d'une ACP inconnue | ouvrir un accès par la désignation |
-| Un acte de l'ACP cite cette personne, sans titre | refusé, comme une personne inconnue | ouvrir aussi `personnes` par la désignation |
+| Représentant d'une société syndic, sans titre à son nom : titre en cours, puis clos, puis un autre représentant | un copropriétaire lit son nom avec ce titre | ne regarder que la personne qui a le titre |
+| Le même, ligne des coordonnées, puis son nom depuis une ACP dont aucun titre ne le nomme | aucune ligne | ouvrir la fiche entière ; oublier l'ACP dans la condition |
+| Représentant d'une société, titre à confirmer | son nom n'est lu que par l'administratrice | compter un titre préparé comme inscrit |
+| Effacement d'un représentant, titre de la société en cours, puis à venir | refusé, « titre_en_cours » ; remplacé par un autre, il passe | ne chercher que les titres à son nom ; compter un ancien représentant |
+| Courriel changé du représentant d'une société syndic de deux ACP, compte pas ouvert | une annonce à tous dans chacune | ne chercher que les titres à son nom |
+| Un acte de l'ACP cite une personne désignée mandataire, sans titre | refusé, comme une personne inconnue | ouvrir aussi `personnes` par la désignation |
 | Son nom, demandé depuis une ACP où elle n'est rien | aucune ligne | oublier l'ACP dans la condition |
 | Effacement, avec un titre puis une désignation dans la dernière de trois ACP | refusé, avec la raison, sans nommer l'ACP ni le lot | chercher sans ACP posée ; s'arrêter à la première ACP ; ne chercher que là où la personne a un titre |
 | Une des ACP ne répond pas, ou la lecture y échoue | 503 ; la fiche, sa clé et les sessions restent | tenir zéro ligne pour « rien trouvé » ; passer à l'ACP suivante après une erreur |

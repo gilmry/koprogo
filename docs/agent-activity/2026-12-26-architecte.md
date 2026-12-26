@@ -180,3 +180,13 @@ Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` vert. `conception` 
 ## Pas fait
 
 - `securite.md` et stories : aux personas suivants. Rien n'est éprouvé : il n'y a pas de code. Rien n'est poussé.
+
+# 2026-12-26 : le représentant d'une société
+
+- **Base** : `c4bd58d6`. **Demande** : vérifier que « y a un titre inscrit » couvre le représentant d'une société.
+- Il n'était pas couvert : le titre est à la société. Le contrat montre pourtant son nom avec ce titre, et la matrice le donne à tous.
+- `architecture.md`, § 4, et quatorzième amendement de l'ADR 0065, écrit le même jour et pas encore poussé : nom visible, sans coordonnées ; le
+  parcours des ACP cherche aussi les titres qui le nomment. Tests et défauts ajoutés. Aucun accès de plus.
+- **Déduit, pas écrit dans le modèle** : son effacement est retenu tant qu'un titre le nomme. Au Product Manager de l'écrire en A5.
+- Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` vert, `conception` rouge pour les seuls noms d'exemple de `securite.md`,
+  `maquette` rouge pour la trace périmée et trois refus pas encore joués. Rien n'est poussé.

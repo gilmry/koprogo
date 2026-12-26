@@ -356,6 +356,9 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
   coordonnées reste au titre seul. La base permet de lire ce nom, elle ne dit pas à qui le montrer : le cas d'usage le rend comme celui
   des titulaires, selon la [matrice](matrice-des-roles.md). La personne désignée n'en reçoit aucun accès (T1).
   La politique de `personnes` ne change pas : être désignée ne rend pas une personne citable dans les actes de l'ACP.
+- **Le représentant d'une société** (T8) n'a pas de titre à son nom : le titre est à la société, et le nomme. Dans une ACP, la ligne de son
+  nom est visible si un titre inscrit le nomme, ou l'a nommé, comme représentant. Le cas d'usage le montre avec ce titre, à qui lit
+  ce titre. Ses coordonnées ne s'ouvrent pas ainsi. S'il inscrit un acte, son identifiant vient de l'accès, jamais de la demande.
 - **Identifiant d'une personne** : aléatoire (UUID version 4). Une version datée dirait à toutes les ACP quand la
   personne a été inscrite. Les autres objets gardent un identifiant daté. Aucun identifiant ne donne un droit
   ([RFC 9562](https://www.rfc-editor.org/rfc/rfc9562.html), § 8).
@@ -410,6 +413,9 @@ l'ACP.
   fonction du port `Depots` parcourt donc toutes les ACP inscrites. Elle pose chacune à son tour, dans la transaction du geste, avec une
   portée qui n'ouvre que les titres, les détentions et les désignations. Aucun accès à une ACP n'est délivré
   ([ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#quatorzième-amendement-du-2026-12-26)).
+- **Un titre se cherche par deux côtés** : la personne qui l'a, et celle que ce titre nomme aujourd'hui comme représentant. L'effacement
+  du représentant est donc retenu, « titre_en_cours », tant qu'un titre en cours ou à venir le nomme : c'est par ce titre qu'il agit (T8,
+  A5). Le courriel d'un représentant de société syndic s'annonce dans chacune de ces ACP. Remplacé, il ne compte plus.
 - **Ce que ce parcours rend** : pour l'effacement, retenu ou non, et la raison. Pour la liste des ACP d'un courriel ou de la commande du
   serveur, les ACP où écrire, et rien de plus. Aucun lot, aucune date, aucun nom.
 - **Un parcours incomplet est une panne**, jamais un « rien trouvé ». Chaque ACP inscrite doit avoir répondu. S'il en manque une, la
