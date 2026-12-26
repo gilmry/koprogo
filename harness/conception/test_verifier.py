@@ -807,13 +807,6 @@ class Conception(unittest.TestCase):
 
         self.vu(self.parcours(touche), refus)
 
-    def test_parcours_quinze_jours(self):
-        # C8 : un constat dit que le délai du titre est passé. « Sans suite » n'attend pas.
-        for numero in (7, 9):
-            with self.subTest(numero=numero):
-                self.vu(self.abime(numero, "/transfert", quand=None), "quinze jours")
-                self.vu(self.abime(numero, "/transfert", quand="le lendemain"), "quinze jours")
-
     def test_parcours_champ_absent_de_la_reponse(self):
         self.vu(
             self.abime(2, "/propositions", recoit={"numero": "proposition"}),
@@ -1298,17 +1291,6 @@ class Conception(unittest.TestCase):
         exemples["autre_correction"] = copy.deepcopy(exemples["correction"])
         self.vu(self.exemples(), "autre_correction : situation inconnue du gate")
 
-    def test_exemples_quinze_jours(self):
-        for nom in ("correction", "correction_avant_la_reprise", "correction_lot_sans_titulaire"):
-            with self.subTest(nom):
-                tot = {"constate_le": "2027-01-15T09:00:00+01:00"}
-                self.refuse(self.correction(nom), tot, "constat : 2027-01-15")
-                self.correction(nom)["constate_le"] = "2027-01-16T09:00:00+01:00"
-                self.assertEqual(self.exemples(), [])
-        op = self.api["paths"]["/api/v1/acps/{acp}/ventes/{vente}/transfert"]["post"]
-        refus = op["responses"]["403"]["content"]["application/json"]["examples"]["titre_recent"]
-        self.refuse(refus["value"], {"action": "Recommencez à partir du 15 avril 2027."}, "titre récent")
-
     def test_exemples_lots_d_une_erreur_de_saisie(self):
         # B2 : un lot ne se retire pas sans dire quel lot le remplace.
         demande = self.exemple("POST /acps/{acp}/actes-de-base", "demande", "lot_renumerote")
@@ -1696,17 +1678,17 @@ class Conception(unittest.TestCase):
             with self.subTest(avant):
                 self.vu(self.montants(avant, apres), "correction")
 
-    def test_lectures_a_relire(self):
+    def test_lectures_gardees(self):
         self.assertEqual(v.verifier_lectures(self.matrice_, self.archi), [])
-        for lecture in v.LECTURES_A_RELIRE:
+        for lecture in v.LECTURES_GARDEES:
             ligne = next(x for x in self.matrice_.splitlines() if x.startswith(f"| {lecture} |"))
-            for faux in (ligne.replace(", **à relire**", ""), ""):
+            for faux in (ligne.replace(", **gardée**", ""), ""):
                 texte = self.matrice_.replace(ligne, faux)
                 self.vu(v.verifier_lectures(texte, self.archi), f"« {lecture} »")
         ligne = next(x for x in self.matrice_.splitlines() if x.startswith("| Son propre vote |"))
         sans = self.matrice_.replace(ligne + "\n", "")
         self.vu(v.verifier_lectures(sans, self.archi), "expliquées")
-        n = v.NOMBRES[len(v.LECTURES_A_RELIRE)]
+        n = v.NOMBRES[len(v.LECTURES_GARDEES)]
         for matrice, archi in (
             (self.matrice_.replace(f"{n.capitalize()} lectures", "Douze lectures"), self.archi),
             (self.matrice_, self.archi.replace(f"{n} lectures", "douze lectures")),
@@ -1715,7 +1697,7 @@ class Conception(unittest.TestCase):
 
     def test_lectures_comptees_dans_les_autres_pages(self):
         pages = v.lire_comptes(RACINE)
-        n = v.NOMBRES[len(v.LECTURES_A_RELIRE)]
+        n = v.NOMBRES[len(v.LECTURES_GARDEES)]
         self.assertEqual(v.verifier_lectures(self.matrice_, self.archi, pages), [])
         for nom, texte in pages:
             with self.subTest(page=nom):

@@ -27,3 +27,37 @@ Aucune règle, aucun droit, aucune route ne change. Les tables de la matrice ne 
 - `PROJET.md` et `ROADMAP.md` citent les vingt lectures, pas les cinq précisions.
 - Les autres remarques : à d'autres personas.
 - Rien n'est poussé.
+
+# 2026-12-26 : Product Manager, les huit décisions du PO
+
+- **Base** : `a61da794`. **Demande** : porter les réponses de @gilmry du 2026-12-26 dans le modèle, le PRD, le contrat, la matrice
+  et les parcours.
+
+## Fait
+
+- **Délai supprimé.** Un nouveau titre de syndic n'attend plus avant son premier constat. Retiré du modèle (M5, M8, A5, C8, C20, S5,
+  table des corrections, question 38), du PRD (FR-002, 004, 008, 035, 043, 045, 046, 050 et listes de la fin), du contrat (textes,
+  refus `titre_recent`, champ `constate_des_le`), de la matrice et de `parcours.json` (« quand »).
+- **Gate `conception`** : le contrôle du délai part, avec `test_parcours_quinze_jours` et `test_exemples_quinze_jours`. Leur règle est
+  supprimée par le PO. Aucun autre test n'est retiré.
+- **B9** : l'écran dit « Votre demande sera inscrite. Les personnes de la liste la verront. », dans le modèle et le PRD. Le contrat ne
+  porte pas cette phrase.
+- **Statuts** : le modèle, le PRD et la matrice disent ce que le PO a gardé, ce qu'il accepte comme base de travail, les réserves du juriste et du
+  comptable, et que le passage au code n'est pas accordé. Les règles gardées portent « Gardé par le PO le 2026-12-26 ».
+- **Matrice** : les vingt lectures sont marquées « gardée », et non plus « à relire ». Le gate suit ce mot. Les titres des deux
+  sections ne changent pas, car d'autres pages y renvoient.
+
+## Comment c'est mesuré
+
+- Chaque « quinze jours » restant a été lu : convocation, seconde séance, période annuelle du ROI, informations avant une vente. Ils
+  viennent de la loi ou d'une autre règle.
+- Les dates `constate_le` des exemples restent valables : aucune n'avait à changer.
+- `bash harness/ci.sh` : `secrets` et `conception` verts. `maquette` rouge pour sa seule trace, périmée : elle porte encore
+  l'ancien texte du refus `mandat_echu`.
+
+## Pas fait
+
+- `architecture.md`, les ADR, `securite.md`, les stories (dont 6.22), la maquette et le site citent encore le délai. Les personas
+  suivants s'en chargent. La trace de la maquette n'est pas rejouée.
+- Un juriste et un comptable n'ont rien confirmé.
+- Rien n'est poussé.

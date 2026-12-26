@@ -9,14 +9,23 @@
     requête signée.
 
   L'accord porte sur ces décisions, pas sur le texte qui les écrit ici.
-- **Décidé par délégation du PO, à relire par le PO** : tous les autres changements. Le PO ne les a pas validés. Parmi eux :
-  - [Vingt lectures](#lectures-à-relire-par-le-po) ;
-  - [Cinq précisions](#précisions-de-lectures-à-relire-par-le-po) d'une lecture déjà ouverte, en plus des vingt :
+- **Décidé par le PO**, le 2026-12-26 :
+  - [Vingt lectures](#lectures-à-relire-par-le-po), gardées ;
+  - gardées aussi, [cinq précisions](#précisions-de-lectures-à-relire-par-le-po) d'une lecture déjà ouverte, en plus des vingt :
     1. le total dû par les lots, avoirs déduits (C16) ;
     2. le lot, à côté du nom, dans la liste à poster (S4) ;
     3. le type et la date de la première entrée touchée, si la preuve est rompue (A1) ;
     4. la pièce de son propre remboursement, et la demande écrite qui l'accompagne (C19) ;
     5. le jour de la première inscription, dans une correction des premiers titulaires (C8).
+  - gardé : la lecture des pièces des comptes, relevés bancaires compris, par le conseil, le commissaire et le comptable externe
+    (T9, M22), à confirmer par un comptable et par un juriste ;
+  - gardé : qui prépare un titre ne le confirme pas (T10) ; l'exercice clos jamais rouvert et la reprise figée (C8, C19), à
+    confirmer par un comptable ; le remboursement d'un avoir (C19) ; la commande du serveur (S5), dont l'effacement d'une pièce
+    reste à confirmer par un juriste ;
+  - supprimé : le délai imposé à un nouveau titre de syndic avant son premier constat (C8).
+- **Accepté comme base de travail**, le 2026-12-26 : tous les autres changements décidés par délégation. Le PO ne les a pas
+  validés un par un, et peut revenir sur chacun. Un juriste et un comptable relisent avant toute donnée réelle.
+- **Le passage au code n'est pas accordé.** Il demande un accord séparé.
 - **Source** : [modèle de domaine](../domaine/modele-de-domaine.md) (règles T, M, G, S),
   [PRD](prd.md), et la table courte de l'[architecture](architecture.md#qui-peut-quoi), qu'elle
   détaille. En cas d'écart, le modèle signé prime.
@@ -295,10 +304,10 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Lire une vente** : le nom des acquéreurs, jamais leur adresse ni leur courriel, pas même pour le syndic qui les a
   envoyés (S1). Il en va de même des personnes citées dans les points d'une requête. Les constats remplacés
   (`constats_remplaces`) ne se lisent que par le syndic : tout autre lecteur du dossier ne voit que le dernier (C8).
-- **Constater le transfert** : le syndic. Avant la confirmation, un nouveau constat remplace le précédent. Après, il est
-  refusé (C8). La réponse lui dit, assemblée par assemblée, quelle procuration est à vérifier (C13). Il peut aussi dire son
-  constat « sans suite », avec un motif que lui seul relit. Un syndic échu ne constate pas (M3). Un nouveau titre de
-  syndic ne constate que quinze jours après son annonce ; tout le reste lui est permis, « sans suite » compris (C8). Après la confirmation, le syndic voit la fiche retenue, pas avant.
+- **Constater le transfert** : le syndic. Avant la confirmation, un nouveau constat remplace le précédent. Après, il est refusé
+  (C8). La réponse lui dit, assemblée par assemblée, quelle procuration est à vérifier (C13). Il peut aussi dire son constat
+  « sans suite », avec un motif que lui seul relit. Un syndic échu ne constate pas (M3). Après la confirmation, le syndic voit
+  la fiche retenue, pas avant.
 - **Corriger les premiers titulaires** : la même route, le syndic seul, avec la pièce et un motif que lui seul relit. L'administratrice
   confirme. Refusé dès qu'un exercice est clos ou qu'un transfert de ce lot est confirmé, sauf pour un lot sans titulaire né d'une
   correction de l'acte de base (B2, C8).
@@ -416,23 +425,23 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la command
 | L'administratrice ne lit plus la pièce après sa confirmation | délégation du PO, S1 |
 | Une décision antérieure fonde un budget ou un contrat, et ne donne aucun pouvoir | délégation du PO, A8 |
 | Qui tient la séance relit les votes jusqu'au PV transmis | délégation du PO, G12 |
-| Qui convoque sans syndic lit les noms des personnes à convoquer, sans adresse | délégation du PO, M21, **à relire** |
-| L'ancien copropriétaire lit son décompte arrêté à la vente | délégation du PO, C8, **à relire** |
-| Qui peut seulement encoder lit les comptes | délégation du PO, T5, **à relire** |
-| Chacun relit son propre vote après le PV | délégation du PO, G12, **à relire** |
-| Le conseil voit aussi les noms des personnes à prévenir sur papier | délégation du PO, S4, **à relire** |
+| Qui convoque sans syndic lit les noms des personnes à convoquer, sans adresse | délégation du PO, M21, **gardée** |
+| L'ancien copropriétaire lit son décompte arrêté à la vente | délégation du PO, C8, **gardée** |
+| Qui peut seulement encoder lit les comptes | délégation du PO, T5, **gardée** |
+| Chacun relit son propre vote après le PV | délégation du PO, G12, **gardée** |
+| Le conseil voit aussi les noms des personnes à prévenir sur papier | délégation du PO, S4, **gardée** |
 | Un nouveau compte de l'ACP sert après sept jours | délégation du PO, C1 |
 | L'argent reçu pour autre chose qu'une part s'encode sans lot | délégation du PO, C16 |
 | Un avoir se rembourse avec le pouvoir de payer ; une dette de reprise se paie ; un appel se renvoie | délégation du PO, C3, C8, C19 |
 | La partie adverse est écartée sous tout autre titre | délégation du PO, C15 |
 | Les titres des autres copropriétaires ne se lisent pas dans la liste des titres | conséquence de B9 |
 | Un virement entre les deux comptes de l'ACP demande le pouvoir de payer | conséquence de T4 bis |
-| Tout copropriétaire lit le roulement permanent et les frais extraordinaires | délégation du PO, C8, C19, **à relire** |
-| Chaque titulaire d'un lot lit les appels, les paiements et l'écart de ce lot | délégation du PO, C5, C19, **à relire** |
+| Tout copropriétaire lit le roulement permanent et les frais extraordinaires | délégation du PO, C8, C19, **gardée** |
+| Chaque titulaire d'un lot lit les appels, les paiements et l'écart de ce lot | délégation du PO, C5, C19, **gardée** |
 | L'administratrice seule lit l'adresse et le courriel d'un acquéreur à inscrire | délégation du PO, S1 |
-| Vendeur et acheteur lisent les dates et les procurations retenues pour leur calcul | délégation du PO, C13, **à relire** |
-| Le syndic et l'administratrice lisent qu'une procuration est à vérifier | délégation du PO, C13, **à relire** |
-| L'administratrice lit le jour de l'assemblée qui bloque sa confirmation, et rien d'autre | délégation du PO, C8, C13, **à relire** |
+| Vendeur et acheteur lisent les dates et les procurations retenues pour leur calcul | délégation du PO, C13, **gardée** |
+| Le syndic et l'administratrice lisent qu'une procuration est à vérifier | délégation du PO, C13, **gardée** |
+| L'administratrice lit le jour de l'assemblée qui bloque sa confirmation, et rien d'autre | délégation du PO, C8, C13, **gardée** |
 | Le syndic remplace un constat avant la confirmation, et relit seul les anciens | délégation du PO, C8 |
 | L'administratrice confirme un constat désigné, et ne lit plus la pièce d'un constat remplacé | délégation du PO, C8, S1 |
 | Le syndic dit un constat sans suite, et relit seul le motif | délégation du PO, C8 |
@@ -440,8 +449,7 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la command
 | Qui a inscrit un constat ne le confirme pas ; une autre administratrice le fait | délégation du PO, C8 |
 | L'administratrice confirme exactement les personnes du constat | délégation du PO, C8 |
 | Le syndic voit la fiche retenue après la confirmation seulement | délégation du PO, C8 |
-| Un nouveau titre de syndic ne constate que quinze jours après son annonce | délégation du PO, C8 |
-| Qui a préparé un titre ne le confirme pas ; une autre administratrice le fait | délégation du PO, T10 |
+| Qui a préparé un titre ne le confirme pas ; une autre administratrice le fait | délégation du PO, T10, gardé par le PO |
 | Après le premier titre de syndic, qui a écrit ou corrigé un acte de base ne le valide pas | délégation du PO, B2 |
 | Une administratrice ne s'inscrit pas comme mandataire d'un lot ; chaque titulaire est prévenu | délégation du PO, B3, S3 |
 | Le courriel et l'adresse d'une administratrice changent par la commande du serveur, tant que son compte n'est pas ouvert | délégation du PO, A5, S5 |
@@ -451,26 +459,26 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la command
 | La commande du serveur corrige un nom sur pièce, orthographe seulement | délégation du PO, S5 |
 | La clôture attend les ventes et les corrections à confirmer, et demande une reprise ; la reprise ne se corrige plus après une clôture ou un transfert confirmé | délégation du PO, C8, C20 |
 | Le syndic constate une correction des premiers titulaires, et relit seul le motif ; l'administratrice la confirme | délégation du PO, C8 |
-| L'administratrice lit d'une correction la pièce et les titulaires, pas le motif | délégation du PO, C8, **à relire** |
-| La personne remplacée lit ses paiements et son avoir dans « toutes mes données » | délégation du PO, C8, **à relire** |
+| L'administratrice lit d'une correction la pièce et les titulaires, pas le motif | délégation du PO, C8, **gardée** |
+| La personne remplacée lit ses paiements et son avoir dans « toutes mes données » | délégation du PO, C8, **gardée** |
 | L'argent d'un fournisseur, pour une charge d'avant la reprise, s'encode sans lot | délégation du PO, C16 |
 | L'administratrice ajoute, remplace ou retire un courriel tant que le compte n'est pas ouvert | délégation du PO, A5 |
-| L'administratrice voit si un courriel est à confirmer, sans le lire | délégation du PO, A5, **à relire** |
-| L'administratrice lit l'annonce à poster née de son geste, si nul autre ne peut la voir | délégation du PO, S4, **à relire** |
+| L'administratrice voit si un courriel est à confirmer, sans le lire | délégation du PO, A5, **gardée** |
+| L'administratrice lit l'annonce à poster née de son geste, si nul autre ne peut la voir | délégation du PO, S4, **gardée** |
 | L'administratrice corrige l'adresse d'une fiche tant que le compte n'est pas ouvert, et poste elle-même l'annonce | délégation du PO, A5, S4 |
-| Le syndic et le conseil voient qu'une adresse a changé, sans la lire | délégation du PO, S4, **à relire** |
+| Le syndic et le conseil voient qu'une adresse a changé, sans la lire | délégation du PO, S4, **gardée** |
 | Inscrire un titre ou une détention demande un code récent, comme les confirmer | délégation du PO, A5 |
-| La commande du serveur ferme un accès, et relance la création de la première administratrice | délégation du PO, S5 |
-| La commande du serveur retire le contenu d'une pièce, et corrige l'orthographe d'un nom | délégation du PO, A1, A5, S5 |
-| Les copropriétaires lisent qu'une pièce a été retirée, sans motif | délégation du PO, S5, **à relire** |
-| La personne appelée à valider un acte de base lit sa pièce, le temps de l'attente | délégation du PO, S1, B2, **à relire** |
-| Qui convoque sans syndic pour le conseil, ou en ayant présidé, lit l'adresse des seules personnes à qui poster un recommandé | délégation du PO, M7, M21, **à relire** |
-| Sans successeur, la personne qui présidait lit les noms, les lots et les parts des participants | délégation du PO, M6, **à relire** |
-| L'administratrice lit la commune entre personnes du même nom | délégation du PO, A5, **à relire** |
+| La commande du serveur ferme un accès, et relance la création de la première administratrice | délégation du PO, S5, gardé par le PO |
+| La commande du serveur retire le contenu d'une pièce, et corrige l'orthographe d'un nom | délégation du PO, A1, A5, S5, gardé par le PO |
+| Les copropriétaires lisent qu'une pièce a été retirée, sans motif | délégation du PO, S5, **gardée** |
+| La personne appelée à valider un acte de base lit sa pièce, le temps de l'attente | délégation du PO, S1, B2, **gardée** |
+| Qui convoque sans syndic pour le conseil, ou en ayant présidé, lit l'adresse des seules personnes à qui poster un recommandé | délégation du PO, M7, M21, **gardée** |
+| Sans successeur, la personne qui présidait lit les noms, les lots et les parts des participants | délégation du PO, M6, **gardée** |
+| L'administratrice lit la commune entre personnes du même nom | délégation du PO, A5, **gardée** |
 | Demander l'effacement de ses données demande un code récent, et ferme toutes les sessions | délégation du PO, A5 |
-| Un avoir se rend au compte d'où l'argent est venu, ou à un autre sur demande confirmée | délégation du PO, C19 |
+| Un avoir se rend au compte d'où l'argent est venu, ou à un autre sur demande confirmée | délégation du PO, C19, gardé par le PO |
 | Une pièce de remboursement est fermée au conseil, au commissaire et au comptable externe, quel que soit le compte | délégation du PO, C19, T9 |
-| La personne à qui un avoir est rendu en est prévenue à chaque fois | délégation du PO, C19 |
+| La personne à qui un avoir est rendu en est prévenue à chaque fois | délégation du PO, C19, gardé par le PO |
 | Refuser ou retirer son accord au courriel se fait sans pièce | délégation du PO, G2 |
 | Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin, par une administratrice | délégation du PO, B2 |
 | La commande du serveur ajoute une autre administratrice ; fermer son accès met fin à cette qualité | délégation du PO, S3, S5 |
@@ -478,7 +486,8 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la command
 
 ### Lectures à relire par le PO
 
-Il y en a vingt. Elles sont décidées par délégation du PO. Le PO ne les a pas validées une à une.
+Il y en a vingt, d'abord décidées par délégation. **Le PO les a gardées toutes les vingt le 2026-12-26.** Quatre restent à confirmer
+par un juriste, et la table le dit. La dernière colonne dit ce qui changerait si le PO revenait sur une lecture.
 
 | Lecture | Pourquoi | Si le PO dit non |
 |---|---|---|
@@ -505,8 +514,8 @@ Il y en a vingt. Elles sont décidées par délégation du PO. Le PO ne les a pa
 
 ### Précisions de lectures, à relire par le PO
 
-Il y en a cinq. Elles précisent une lecture que la personne a déjà, et ne comptent pas dans les vingt. Elles sont décidées par
-délégation du PO. Le PO ne les a pas validées une à une.
+Il y en a cinq. Elles précisent une lecture que la personne a déjà, et ne comptent pas dans les vingt. D'abord décidées par
+délégation, elles sont **gardées par le PO le 2026-12-26**.
 
 | Précision | Qui la lit | Limite |
 |---|---|---|

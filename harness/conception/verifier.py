@@ -176,7 +176,6 @@ EXEMPLES_EXIGES = {
         "200 sans_suite": None,
         "403 titre": "titre_insuffisant",
         "403 mandat_echu": "titre_insuffisant",
-        "403 titre_recent": "titre_insuffisant",
         "409 deja_confirmee": "etat_change",
         "422 motif_absent": "champ_invalide",
         "422 aucun_constat": "regle_non_respectee",
@@ -221,9 +220,6 @@ ANNONCES = (
 )  # fmt: skip
 # L'écran dit : année, facture, situation de départ, numéro de compte. Un refus aussi (FR-046).
 MOTS_DE_COMPTABLE = re.compile(r"\b(?:exercices?|charges?|reprises?|IBAN|cl[oô]t\w*)\b", re.I)
-# C8 : un nouveau titre de syndic attend quinze jours avant son premier constat.
-DELAI_DU_SYNDIC = timedelta(days=15)
-APRES_LE_DELAI = "quinze jours après l'annonce du titre"
 # T10 : ces gestes tiennent la séance. Qui en fait un ne confirme pas le titre qui en naît.
 TENIR_LA_SEANCE = {"ouverture", "presences", "vote", "proces-verbal", "signature"}
 # C8, B2 : ce que chaque exemple de correction montre. Le contrat ne dit pas si la reprise est
@@ -1098,9 +1094,9 @@ CONSERVATION = {
 }
 
 
-# Les lectures décidées par délégation, que le PO doit relire. En ajouter une, ou en retirer une
-# parce que le PO a répondu, se fait ici et dans la matrice.
-LECTURES_A_RELIRE = {
+# Les lectures décidées par délégation, puis gardées par le PO le 2026-12-26. En ajouter une, ou en
+# retirer une, demande sa réponse, et se fait ici et dans la matrice.
+LECTURES_GARDEES = {
     "Qui convoque sans syndic lit les noms des personnes à convoquer, sans adresse",
     "L'ancien copropriétaire lit son décompte arrêté à la vente",
     "Qui peut seulement encoder lit les comptes",
@@ -1130,15 +1126,15 @@ NOMBRES = (
 
 
 def verifier_lectures(matrice, archi, autres=()):
-    """Les lectures à relire par le PO : une table fermée, expliquées une à une, et bien comptées."""
+    """Les lectures gardées par le PO : une table fermée, expliquées une à une, et bien comptées."""
     lues = {tuple(entetes): x for _, entetes, x in tables(matrice)}
-    marquees = {x[0] for x in lues.get(("Changement", "Origine"), ()) if "**à relire**" in x[1]}
-    ecarts = [f"« {x} » : à relire, pas marquée" for x in sorted(LECTURES_A_RELIRE - marquees)]
-    ecarts += [f"« {x} » : à relire, inconnue du gate" for x in sorted(marquees - LECTURES_A_RELIRE)]
-    attendu = len(LECTURES_A_RELIRE)
+    marquees = {x[0] for x in lues.get(("Changement", "Origine"), ()) if "**gardée**" in x[1]}
+    ecarts = [f"« {x} » : lecture gardée, pas marquée" for x in sorted(LECTURES_GARDEES - marquees)]
+    ecarts += [f"« {x} » : lecture gardée, inconnue du gate" for x in sorted(marquees - LECTURES_GARDEES)]
+    attendu = len(LECTURES_GARDEES)
     expliquees = len(lues.get(("Lecture", "Pourquoi", "Si le PO dit non"), ()))
     if expliquees != attendu:
-        ecarts.append(f"lectures à relire : {expliquees} expliquées, {attendu} attendues")
+        ecarts.append(f"lectures gardées : {expliquees} expliquées, {attendu} attendues")
     for nom, texte in (("matrice", matrice), ("architecture", archi), *autres):
         for mot in re.findall(rf"\b({'|'.join(NOMBRES)}) lectures\b", texte.lower()):
             if mot != NOMBRES[attendu]:
@@ -1381,8 +1377,6 @@ def verifier_parcours(doc, api, matrice, modele, prd):
                 personnes = {x for z in (*cites, etape.get("nomme", ())) for x in liste(z)}
                 if not personnes:
                     yield f"{ou} : le constat ne nomme personne"
-                if etape.get("quand") != APRES_LE_DELAI:
-                    yield f"{ou} : « quand » doit dire {APRES_LE_DELAI}"
             dossiers[numero][vente] = (auteurs | {qui}, personnes)
         if etape["appel"].endswith("/detentions"):
             lot, vente = etape.get("chemin", {}).get("lot"), envoie.get("vente")
@@ -2020,28 +2014,6 @@ def verifier_exemples(api, modele):
                         change.pop("issu_de")
                         egal(f"{ou} : {x['numero']}", change, avant[n])
 
-    def delai_du_syndic():
-        """C8 : aucun constat à moins de quinze jours d'un titre, ou des premiers titulaires."""
-        departs = [
-            z["debut"]
-            for z in exemple("GET /titres", "200")["elements"]
-            if z["nature"] in ("syndic", "syndic_provisoire", "administrateur_provisoire")
-        ]
-        departs.append(exemple("POST /reprise", "demande")["date"])
-        for ou, x in objets_des_exemples(api):
-            if "constate_le" in x:
-                jour_ = date.fromisoformat(x["constate_le"][:10])
-                for depart in map(date.fromisoformat, departs):
-                    if depart <= jour_ < depart + DELAI_DU_SYNDIC:
-                        tot = f"constat : {jour_}, à moins de quinze jours du {depart}"
-                        ecarts.append(f"{ou} : {tot}")
-        op = ops["POST /acps/{acp}/ventes/{vente}/transfert"]
-        refus = op["responses"]["403"]["content"]["application/json"]["examples"]
-        if "titre_recent" in refus:
-            x = refus["titre_recent"]["value"]
-            possible = jour(x["message"]) + DELAI_DU_SYNDIC
-            egal("titre récent : jour possible", jour(x["action"]), possible)
-
     def signale(x, demande, ou):
         # C13 : le signalement rend la déclaration du constat, assemblée par assemblée.
         lignes = x.get("procurations_a_verifier", ())
@@ -2236,7 +2208,6 @@ def verifier_exemples(api, modele):
         ("vente", vente),
         ("correction", correction),
         ("lots corrigés", lots_corriges),
-        ("délai du syndic", delai_du_syndic),
         ("ma part", ma_part),
         ("exercices clos", exercices_clos),
         ("vente des deux côtés", deux_cotes),
@@ -2815,7 +2786,7 @@ def lire_textes(racine):
 
 
 def lire_comptes(racine):
-    """Les autres pages qui disent combien de lectures le PO doit relire."""
+    """Les autres pages qui disent combien de lectures le PO a gardées."""
     pages = ("PROJET.md", "ROADMAP.md", "docs/conception/stories/README.md")
     return [(p, (racine / p).read_text(encoding="utf-8")) for p in pages]
 
