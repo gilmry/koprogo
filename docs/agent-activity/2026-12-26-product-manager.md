@@ -279,3 +279,21 @@ Base : `e9b256cc`. Décidé par délégation du PO.
 ## Pas fait
 
 - Architecture, sécurité, stories et maquette : aux personas suivants. Rien n'est poussé.
+
+# 2026-12-26 : Product Manager, signataire d'un PV effacé depuis
+
+Base : `02569ada`. Décidé par délégation du PO. Texte seul.
+
+## Fait
+
+- **A5, FR-024** : une personne effacée entre la séance et la signature du PV peut encore être citée comme signataire. Un `@edge`.
+- **A5, FR-045** : « mise sur une liste » excepte la liste des signataires d'un PV.
+
+## Comment c'est mesuré
+
+- Le contrat a été relu : aucun texte n'y devient faux. Il ne change pas.
+- Le gate `harness/ci.sh` est lancé sur ce commit. Son résultat est dans le compte rendu de la remise. `maquette` y est attendu rouge.
+
+## Pas fait
+
+- Architecture et sécurité : la même exception est à écrire. Rien n'est poussé.

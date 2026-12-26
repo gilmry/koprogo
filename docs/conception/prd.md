@@ -1130,6 +1130,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     valables. Seul le titre de cette personne n'est pas préparé, et la réponse le dit. Si c'est le syndic
     désigné, l'ACP reste dans l'état d'avant : sans syndic, ou avec le syndic en place. (Décidé par
     délégation du PO)
+  - Une personne effacée entre la séance et la signature du PV peut encore être citée comme signataire.
+    C'est un fait passé, et cela ne lui donne rien. (Décidé par délégation du PO)
   - Avant le PV transmis, Bruno, qui tient la séance, relit les votes notés pour corriger une
     erreur. Ensuite, chaque vote ne montre à tous que ses totaux et les noms que dit le PV.
     (Décidé par délégation du PO)
@@ -1141,7 +1143,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est signalé ; copropriétaire parti
     avant la fin, le PV se dépose sans sa signature ; Claire, élue syndic, est effacée avant la signature :
     le PV passe, la réponse dit que son titre n'est pas préparé, celui de Paul au conseil l'est, et Bruno
-    reste syndic.
+    reste syndic ; Nadia a signé en fin de séance, puis est effacée avant le dépôt : Bruno la cite comme
+    signataire, le PV passe, et sa fiche reste effacée.
   - `@security` : un PV validé ne se modifie pas, même par le syndic ; Nadia ne lit aucun vote
     nommé avant le PV transmis ; ensuite, personne ne lit qui d'autre a voté pour, ni le
     syndic, ni Sofia en dépannage.
@@ -2212,9 +2215,9 @@ lots.
       validé. (Décidé par délégation du PO, à confirmer par un juriste)
     - **Il est définitif.** La fiche effacée ne reçoit plus ni courriel, ni adresse, ni nom corrigé, ni
       lien, ni titre, ni lot, ni désignation : mandataire, délégation, représentant, procuration, personne
-      mise sur une liste. Cela vaut à la préparation comme à la confirmation. Un geste qui la vise ainsi est
-      refusé et rien ne change. La réponse dit que la fiche est effacée, et quoi faire. (Décidé par
-      délégation du PO)
+      mise sur une liste, sauf celle des signataires d'un PV (FR-024). Cela vaut à la préparation comme à la
+      confirmation. Un geste qui la vise ainsi est refusé et rien ne change. La réponse dit que la fiche est
+      effacée, et quoi faire. (Décidé par délégation du PO)
     - La personne qui revient est inscrite de nouveau : une fiche neuve, sans lien avec l'ancienne. La
       recherche ne rend jamais une fiche effacée. (Décidé par délégation du PO)
     - L'avoir déjà dû à une personne effacée se rembourse encore (FR-034). Une procuration encore valable

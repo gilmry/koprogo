@@ -343,8 +343,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     PO, à confirmer par un juriste)
   - **Un effacement est définitif.** Une fiche effacée ne reçoit plus ni courriel, ni adresse, ni nom
     corrigé, ni lien, ni titre, ni lot, ni désignation : mandataire, délégation, représentant, procuration,
-    personne mise sur une liste. Cela vaut à la préparation comme à la confirmation, et pour la commande du
-    serveur (S5). Les actes passés gardent son identifiant. (Décidé par délégation du PO)
+    personne mise sur une liste, sauf celle des signataires d'un PV. Cela vaut à la préparation comme à la
+    confirmation, et pour la commande du serveur (S5). Les actes passés gardent son identifiant. (Décidé par
+    délégation du PO)
     - **Refus** : un geste qui la vise ainsi est refusé et rien ne change. La réponse dit que la fiche est
       effacée, et quoi faire. (Décidé par délégation du PO)
     - **La personne revient** : elle est inscrite de nouveau. C'est une fiche neuve, sans lien avec
@@ -359,6 +360,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     - **PV signé qui nomme une personne effacée depuis le vote** : la signature passe, le PV et ses
       décisions restent valables. Seul le titre de cette personne n'est pas préparé, et la réponse le dit
       (T10). (Décidé par délégation du PO)
+    - **Signataire d'un PV** (G13) : une personne effacée entre la séance et la signature du PV peut encore
+      être citée comme signataire. C'est un fait passé, et cela ne lui donne rien. (Décidé par délégation du
+      PO)
 - **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
   authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
   (Proposé)
