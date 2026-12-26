@@ -415,7 +415,7 @@ connexions, dans les deux ordres. Après un refus, rien n'est écrit.
 |---|---|
 | Accès de qui agit fermé, et titre inscrit ou confirmé, titulaires ou transfert confirmés, délégation préparée, dépannage ouvert, `POST /personnes`, accord au courriel, un test chacun. La fermeture d'abord : 401 `non_connecte`. Le geste d'abord : il vaut ; l'accord prend fin et le dépannage ne sert plus à cette personne | oublier un des gestes ; se fier à la session lue avant les verrous |
 | Effacement de sa fiche, et accès fermé, puis mot de passe posé, un test chacun. Le geste d'abord : 401 `non_connecte`, rien n'est effacé. L'effacement d'abord : il vaut, et le geste est refusé | se fier à la session lue avant le verrou |
-| Constat qui en remplace un autre, et accès de qui agit fermé. La fermeture d'abord : 401 `non_connecte`, le constat et les coordonnées en attente restent. Le constat d'abord : il vaut | ne prendre que l'ACP ; se fier à la session lue avant les verrous |
+| Premier constat, constat qui en remplace un autre, constat « sans suite », un test chacun, et accès de qui agit fermé. La fermeture d'abord : 401 `non_connecte`, rien n'est écrit ; un constat déjà là et ses coordonnées en attente restent. Le constat d'abord : il vaut | ne prendre que l'ACP ; se fier à la session lue avant les verrous |
 | Deux confirmations, où la personne nommée et celle qui agit s'inversent : les deux finissent, sans blocage | verrouiller la fiche de qui agit à part, hors du tri |
 | Lien de vente créé, et accès fermé. La fermeture d'abord : 401, aucun lien. Le lien d'abord : il est retiré, 404 | ne prendre que l'ACP ; ne pas relire la session ; lister les liens avant le verrou de la fiche |
 | Lien de vente créé, et mot de passe posé. Le mot de passe d'abord : 401, aucun lien. Le lien d'abord : il sert encore | ne pas relire la session ; retirer le lien |
@@ -853,7 +853,7 @@ première table de ce paragraphe, et dans les précisions.
 | SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 2.5, 3.13, 4.3, 4.5, 4.7, 5.2, 5.15, 5.20, 6.10, 6.16 | rien |
 | SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 2.5, 2.8, 3.9, 4.2, 4.3, 4.5, 4.7, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.30 | rien |
 | SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4, 1.30 | rien |
-| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.23, 1.29, 1.30, 2.4, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 4.15, 6.5, 6.12, 6.15 | rien |
+| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.23, 1.29, 1.30, 2.4, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 4.15, 6.5, 6.10, 6.12, 6.15 | rien |
 | SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 1.30, 1.31, 3.4, 3.10 | rien |
 | SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 2.2, 2.3, 2.9, 2.10, 2.11, 3.2, 3.7, 3.12, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29, 6.31 | rien |
 | SEC-008 | couper la fin de la chaîne | 0.7, 3.2 | rien |

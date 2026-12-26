@@ -137,3 +137,10 @@ Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
 - **Citations** : relevées dans les 132 stories. La table du § 5 dit vrai, et il n'y a plus rien à ajouter.
 - **Historique** : les lignes du 2026-12-25 gardent « 120 », le compte de ce jour, et disent « 132 depuis ».
 - Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.
+
+# 2026-12-26 : premier constat et constat sans suite
+
+- **Base** : `b2a691b5`. **Demande** : deux lignes de `securite.md` à aligner sur 6.10, 6.15 et l'architecture, § 4.
+- **Test du constat et de l'accès fermé** : il couvre aussi le premier constat et « sans suite ».
+- **Citations** : 6.10 ajoutée à SEC-005. Relevé refait dans les 132 stories pour les 28 exigences : la table dit vrai.
+- Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.
