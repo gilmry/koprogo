@@ -110,3 +110,23 @@ Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` et `conception` ver
 - Les gestes du constat, de sa confirmation et de l'inscription des titulaires (C8) gardent le verrou de l'ACP seul : hors de cette étape.
 - Les stories 1.6 et 1.26 et `securite.md` ne citent pas encore ce test : aux personas suivants.
 - Aucun verrou n'est éprouvé : il n'y a pas de code. Rien n'est poussé.
+
+# 2026-12-26 : le même ordre pour les titulaires et le mandataire
+
+- **Base** : `c9a051cd`. **Demande** : étendre l'ordre « fiche, puis ACP » à tous les gestes qui font naître un titre.
+
+## Fait
+
+- `architecture.md`, § 4 : premiers titulaires, confirmation d'une vente, d'un transfert ou d'une correction, mandataire d'un lot, effacement.
+  La demande nomme déjà les fiches : rien n'est à lire dans le constat avant les verrous. Il se relit dessous.
+- **ADR 0070**, onzième amendement, décidé par délégation du PO, avec cinq tests de concurrence et leurs défauts.
+- Relus et laissés à l'ACP seule : constater, préparer une délégation, signer un PV, valider un acte de base.
+
+Aucune règle métier, aucun droit et aucune route ne change. Le PO n'a rien changé à C8 ni à S3.
+
+Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` et `conception` verts, `maquette` rouge pour la trace périmée et `mandat_echu`, déjà connus.
+
+## Pas fait
+
+- Les stories et `securite.md` ne citent pas encore ces tests : aux personas suivants. La liste est dans le rapport au coordinateur.
+- Aucun verrou n'est éprouvé : il n'y a pas de code. Rien n'est poussé.

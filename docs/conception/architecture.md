@@ -381,14 +381,21 @@ l'ACP.
 |---|---|---|
 | Inscrire ou confirmer un titre (T10) | la personne, et le représentant d'une société, tels que la demande les nomme | celle du titre |
 | Changer le représentant d'une société syndic | le nouveau représentant | celle du titre |
+| Inscrire les premiers titulaires d'un lot, confirmer une vente, un autre transfert ou une correction (C8) | chaque titulaire que la demande nomme | celle du lot |
+| Inscrire le mandataire d'un lot (B3) | le mandataire | celle du lot |
+| Constater, préparer une délégation, signer un PV, valider un acte de base | aucune : aucun titre ne naît pour une personne qui n'en avait pas dans cette ACP | celle du geste |
 | Clore un titre | aucune | celle du titre |
 | Courriel ajouté, remplacé ou retiré, par la route ou par la commande | la fiche | pour un syndic ou le représentant d'une société syndic, chaque ACP où ce titre est inscrit |
 | Fermer un accès, corriger un nom (§ 9 bis) | la fiche | chaque ACP où il écrit |
 | Adresse corrigée, usage d'un lien, courriel jamais confirmé qui s'efface, effacement | la fiche | aucune |
 
-- **La liste des ACP se lit une fois la fiche verrouillée**, jamais avant. Aucun titre de syndic ne s'inscrit alors pour
+- **La liste des ACP se lit une fois la fiche verrouillée**, jamais avant. Aucun titre ne s'inscrit alors pour
   cette personne : la liste ne peut que raccourcir. Chaque titre est relu sous le verrou de son ACP. Clos entre-temps, il ne compte
   plus.
+- **La demande nomme les fiches**, constat ou titre préparé compris : l'écran les a lues avant. Les verrous pris, le geste relit le
+  constat, le titre préparé et les fiches. Constat remplacé, ou fiche effacée entre-temps : 409 `etat_change`. Rien n'est écrit, et
+  aucun autre verrou n'est pris. Une fiche qui a changé de nom ou de courriel se compare telle qu'elle est alors.
+- **L'effacement** cherche un titre en cours une fois la fiche verrouillée.
 - **Citer une fiche n'attend pas son verrou.** Un acte écrit sous le verrou de l'ACP nomme souvent une personne. S'il attendait la
   fiche, l'ordre serait renversé sans qu'on le voie. Le moyen se choisit et s'éprouve avec l'incrément qui introduit ce verrou.
 - **Une transaction par geste.** Refusé, rien n'a changé. Aucun appel vers l'extérieur sous ce verrou, sauf la signature.
@@ -419,6 +426,11 @@ l'ACP.
 | Deux inscriptions de titulaires sur un lot | l'une | l'autre est refusée : le lot a déjà un titulaire (422) |
 | Titre de syndic inscrit ou confirmé, et courriel de la même fiche changé | le titre | le changement est annoncé à tous dans cette ACP aussi |
 | | le courriel | le titre lit la fiche d'après. Courriel retiré, il est refusé (A5). Remplacé, le titre s'inscrit, et le changement n'est pas annoncé à tous dans cette ACP |
+| Titulaires inscrits, ou constat confirmé, et courriel d'une de ces fiches changé | les titulaires | le changement est annoncé dans cette ACP aussi, à la personne |
+| | le courriel | la confirmation compare au nouveau courriel : autre que celui du constat, elle est refusée (422) |
+| Titre ou titulaire inscrit, et effacement de la même personne | le titre | l'effacement est refusé : un titre est en cours (A5) |
+| | l'effacement | le titre est refusé (409) |
+| Mandataire d'un lot inscrit et effacement de la même personne | l'effacement | l'inscription est refusée (409) |
 | Titre de syndic clos et constat | la clôture du titre | le constat est refusé : le titre ne le permet plus (403) |
 | | le constat | il est inscrit, et se confirme |
 | Constat remplacé et confirmation par la même personne | l'un ou l'autre | la confirmation est refusée : cette personne a inscrit un constat du dossier (403) |
@@ -508,7 +520,7 @@ lot et le jour, sans nommer personne (S4).
   dépôt et d'une délégation sont écrits avec eux, et ne se corrigent pas.
 
 **Inscrire le mandataire d'un lot** (B3) : le cas d'usage reçoit l'`AccesRegistre`, avec la personne connectée. Si elle est la
-mandataire à inscrire : 403. Sous le verrou, il relit les titulaires du lot. L'annonce `mandataire_inscrit` part à chacun d'eux.
+mandataire à inscrire : 403. Il verrouille la fiche du mandataire, puis l'ACP, et relit la fiche et les titulaires du lot. L'annonce `mandataire_inscrit` part à chacun d'eux.
 
 **Annoncer aux personnes concernées** : `decision_annulee` part à tous les copropriétaires, pour une décision annulée ou réformée par
 un jugement (A7). `paiement_contre_passe` part à la seule personne concernée, et le courriel n'a pas de montant (C16). Chacune est
@@ -596,7 +608,7 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 **Confirmer le nouveau titulaire** : un seul geste, une seule transaction. Tout passe, ou rien.
 
 ```
- verrou de l'ACP
+ verrou des fiches nommées ──► verrou de l'ACP
    0. la personne a-t-elle inscrit un constat de ce dossier, même remplacé ou « sans suite » ? 403 titre_insuffisant
       le constat envoyé est-il le dernier ? sinon 409 etat_change, et rien ne change
       les titulaires envoyés sont-ils ceux du constat ? sinon 422 regle_non_respectee
@@ -620,7 +632,7 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
   quelle personne diffère.
 - **Le courriel** : si le constat en donne un, la fiche rattachée porte le même, ou aucun. Les majuscules ne comptent pas. Un autre
   courriel : le même refus que pour une autre personne. Si le constat n'en donne pas, une fiche inscrite depuis ce constat n'en
-  porte pas à la confirmation. Il s'ajoute ensuite (A5). Fiche et constat se relisent sous le verrou.
+  porte pas à la confirmation. Il s'ajoute ensuite (A5). Fiche et constat se relisent sous les deux verrous.
 - **La fiche retenue** se lit par le syndic parmi les titulaires du lot, après la confirmation. Avant, aucune réponse ne la montre.
 - **Quels appels changent de mains** : un appel ordinaire parti au nom du vendeur le jour de l'acte ou après (C8), et un
   appel extraordinaire que C13 donne à l'acheteur. Un appel d'un exercice clos reste où il est. Un appel « passé »
@@ -639,10 +651,10 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
   un nouveau transfert. Il part des titulaires inscrits et prend effet au jour de l'acte rectificatif : ce qui a été voté ou
   appelé avant ne se refait pas (FR-043, C8).
 
-**Confirmer une correction des premiers titulaires** : la même route, le même verrou, une seule transaction (C8).
+**Confirmer une correction des premiers titulaires** : la même route, les mêmes verrous, une seule transaction (C8).
 
 ```
- verrou de l'ACP
+ verrou des fiches nommées ──► verrou de l'ACP
    0. même auteur ? 403 ; constat dépassé ? 409 ; autres titulaires que ceux du constat ? 422 : comme ci-dessus
       le lot a des titulaires, et un exercice clos depuis son inscription ou un transfert confirmé ? 422
    1. la bonne détention commence à la première inscription ; l'autre est close et citée

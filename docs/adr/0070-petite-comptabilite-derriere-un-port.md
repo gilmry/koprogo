@@ -4,7 +4,8 @@
   Les huit amendements, jusqu'au 2026-12-25, sont décidés par délégation, sauf le point 1 du premier (D6), décidé par le PO.
   Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Le dixième, du même jour, est décidé par délégation du PO
+  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Le dixième et le onzième, du même jour,
+  sont décidés par délégation du PO
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
 - **Related**: #1046, #1008, FR-030 à FR-036, règles C1 à C17
@@ -296,3 +297,29 @@ la fiche. Un second test croise les deux gestes sur deux ACP, avec un acte qui c
 remettre : prendre l'ACP avant la fiche ; faire attendre la fiche à l'acte qui la cite.
 
 **Limite de la 0.1.0** : cet ordre n'est pas éprouvé. Il l'est avec l'incrément qui l'introduit.
+
+## Onzième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il étend l'ordre du dixième amendement aux autres gestes qui font naître un titre (A5, B3, C8). Aucune
+règle métier ne change.
+
+1. **Inscrire les premiers titulaires** d'un lot, **confirmer** une vente, un autre transfert ou une correction : d'abord la fiche de
+   chaque titulaire que la demande nomme, dans l'ordre de leurs identifiants, puis l'ACP. **Inscrire le mandataire** d'un lot : sa fiche,
+   puis l'ACP. Une délégation et un syndic ou administrateur provisoire s'inscrivent comme tout titre : le dixième amendement les couvre.
+2. **Tout se relit sous les verrous** : le constat et les fiches. Constat remplacé, ou fiche effacée entre-temps : `etat_change`, sans
+   verrou de plus. Un nom ou un courriel changé se compare tel qu'il est alors, selon C8.
+3. **L'effacement** prend le verrou de la fiche, puis cherche un titre en cours.
+4. **Constater**, préparer une délégation, signer un PV ou valider un acte de base ne prend que l'ACP : aucun titre n'y naît pour une
+   personne qui n'en avait pas dans cette ACP. Un lot né d'une division garde les titulaires du lot divisé.
+
+**Tests à écrire** avec l'incrément, sur PostgreSQL, à deux connexions, chaque fois dans les deux ordres.
+
+| Envoyés ensemble | Attendu | Défaut à remettre |
+|---|---|---|
+| Constat confirmé, vente puis correction, et courriel de l'acheteur changé | l'un après l'autre : l'annonce part dans cette ACP aussi, ou la confirmation compare au nouveau courriel | ne prendre que l'ACP ; comparer une fiche lue avant son verrou |
+| Titulaire ou titre inscrit, et effacement de la même personne | un seul passe | ne prendre que l'ACP ; chercher un titre en cours avant de verrouiller la fiche |
+| Mandataire inscrit après l'effacement de sa fiche | refusé, `etat_change` | ne prendre que l'ACP ; ne pas relire la fiche |
+| Constat remplacé pendant que la confirmation attend une fiche | `etat_change`, rien n'est écrit | relire le constat avant les verrous ; verrouiller les fiches du nouveau constat après l'ACP |
+| Deux confirmations, dans deux ACP, qui nomment les deux mêmes personnes dans l'ordre inverse | les deux passent, sans blocage | verrouiller les fiches dans l'ordre de la demande |
+
+**Limite de la 0.1.0** : la même que pour le dixième amendement.
