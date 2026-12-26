@@ -2245,6 +2245,56 @@ class Conception(unittest.TestCase):
                 change()
                 self.vu(self.exemples(), attendu)
 
+    def test_remise_et_dossier_ouvert_se_contredisent(self):
+        route = "GET /acps/{acp}/passations/{passation}"
+        litiges = lambda: self.exemple(route, "200", "ouverte")  # noqa: E731
+
+        def un_seul_manque():
+            piece = {"piece": "0193f0a1-7c00-7000-8000-000000000077", "nom": "a.pdf", "nature": "autre"}
+            next(e for e in litiges()["elements"] if e["element"] == "litiges")["pieces"] = [piece]
+            litiges()["manquants"] = ["sinistres"]
+
+        for change, attendu in (
+            (un_seul_manque, "remise refusée : elle nomme"),
+            (lambda: self.exemple(f"{route}/remise".replace("GET", "POST"), "422")["elements"].pop(), "remise refusée"),
+            (
+                lambda: self.exemple(f"{route}/remise".replace("GET", "POST"), "demande")["elements"].pop(),
+                "remise acceptée : rien n'est dit de",
+            ),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
+    def test_geste_hors_mandat(self):
+        bruno = {"personne": "0193f0a1-7c00-7000-8000-000000000031", "nom": "Bruno Exemple", "titre": "syndic"}
+        depose = lambda: self.exemple("GET /acps/{acp}/pieces", "200", "remboursement")["elements"][0]  # noqa: E731
+        recus = lambda: self.api["paths"]["/api/v1/acps/{acp}/encaissements"]["post"]  # noqa: E731
+        rendu = lambda: recus()["responses"]["201"]["content"]["application/json"]["examples"]  # noqa: E731
+        for change, attendu in (
+            (lambda: depose().update(deposee_par=bruno), "Bruno Exemple agit comme syndic le 2027-05-04"),
+            (lambda: depose().update(deposee_le="2027-03-31T10:00:00+02:00"), "Claire Exemple agit comme syndic"),
+            (
+                lambda: rendu()["autre_compte"].update(summary="Autre cas : relu par Bruno"),
+                "encaissements : Bruno Exemple agit comme syndic le 2027-05-04",
+            ),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
+    def test_texte_d_annonce_different_de_la_securite(self):
+        textes = lambda: v.verifier_textes_des_annonces(self.api, self.securite())  # noqa: E731
+        self.assertEqual(textes(), [])
+        for nature in v.TEXTES_DE_SECURITE:
+            with self.subTest(nature):
+                self.setUp()
+                annonce = self.annonce(nature)
+                annonce["texte"] = annonce["texte"].replace("Si cela vous surprend", "Sinon")
+                self.vu(textes(), f"annonce {nature} : son texte n'est pas")
+
 
 if __name__ == "__main__":
     unittest.main()

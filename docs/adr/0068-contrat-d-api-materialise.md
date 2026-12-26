@@ -279,3 +279,22 @@ Décidé **par délégation du PO**. Toujours 80 points d'API, quatorze gestes s
 | pièces de remboursement | la nature manque au dépôt, à la lecture ou au filtre ; elle entre dans un dossier remis ; une telle pièce est commune, ou citée par un autre acte ; un avoir rendu montre à la fois la pièce et qu'elle est réservée, ou ni l'un ni l'autre |
 
 **Limites** : le gate lit des exemples. Qui ouvre une pièce se prouvera par les tests `@security`.
+
+## Treizième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API.
+
+**Le gate `maquette` est obligatoire.** Les écrans suivent la conception finale depuis le commit `b103d2de`, et `OBLIGATOIRE` est vrai
+dans `harness/maquette/gate.py`. Un trou de couverture ou une trace périmée arrête `harness/ci.sh`. Ce que le onzième amendement disait
+d'un gate rouge et facultatif ne vaut plus. Toute modification du contrat ou de la matrice demande donc de rejouer la maquette dans un
+navigateur, dans le même commit.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| exemples, mandat | un syndic qui dépose une pièce ou rend un avoir à une date hors de son mandat |
+| exemples, remise | un refus de remise qui ne nomme pas les éléments manquants du dossier ouvert ; une remise acceptée qui en tait un |
+| textes | second facteur retiré, accès fermé, courriel changé : le texte de l'exemple n'est pas celui de `securite.md`, aux dates près |
+| exemples exigés | un avoir rendu sur un autre compte sans demande ni confirmation : un seul refus, qui nomme les deux |
+
+**Limites** : une annonce ne nomme pas toujours qui agit, et un mouvement ne le dit jamais. Le contrôle du mandat ne lit donc que la
+personne qui dépose une pièce et celle que nomme le résumé d'un remboursement.

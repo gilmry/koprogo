@@ -1,5 +1,5 @@
 {
- "empreinte": "d69bae09b39a51020074892f468d878c2063477338c1bf088ff4b014541397fe",
+ "empreinte": "046dfba147eb68905a821c87cc162861920caf66d844b9ae76ce8d93471d48d7",
  "scenes": [
   {
    "id": "entree",
@@ -21707,6 +21707,11 @@
     {
      "route": "POST /acps/{acp}/encaissements",
      "vu": true,
+     "refus": "regle_non_respectee | Il manque deux preuves : la demande écrite de la personne, et le jour où vous l'avez confirmée avec elle. Rien n'est parti. | Joignez sa demande écrite, confirmez-la par un autre moyen, avec des coordonnées que vous aviez déjà, puis notez la date. Ou choisissez le compte d'où l'argent est venu."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
      "refus": "regle_non_respectee | Cette pièce ne peut pas prouver un remboursement. Rien n'est parti. | Déposez-la avec la nature « remboursement », puis recommencez."
     },
     {
@@ -22006,6 +22011,11 @@
      "route": "POST /acps/{acp}/encaissements",
      "vu": true,
      "refus": "regle_non_respectee | Vous n'avez pas dit quand vous avez confirmé cette demande avec la personne. Rien n'est parti. | Confirmez la demande par un autre moyen, avec des coordonnées que vous aviez déjà, puis notez la date."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "regle_non_respectee | Il manque deux preuves : la demande écrite de la personne, et le jour où vous l'avez confirmée avec elle. Rien n'est parti. | Joignez sa demande écrite, confirmez-la par un autre moyen, avec des coordonnées que vous aviez déjà, puis notez la date. Ou choisissez le compte d'où l'argent est venu."
     },
     {
      "route": "POST /acps/{acp}/encaissements",
@@ -22329,6 +22339,11 @@
     {
      "route": "POST /acps/{acp}/encaissements",
      "vu": true,
+     "refus": "regle_non_respectee | Il manque deux preuves : la demande écrite de la personne, et le jour où vous l'avez confirmée avec elle. Rien n'est parti. | Joignez sa demande écrite, confirmez-la par un autre moyen, avec des coordonnées que vous aviez déjà, puis notez la date. Ou choisissez le compte d'où l'argent est venu."
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
      "refus": "regle_non_respectee | Cette pièce ne peut pas prouver un remboursement. Rien n'est parti. | Déposez-la avec la nature « remboursement », puis recommencez."
     },
     {
@@ -22381,6 +22396,55 @@
     }
    ],
    "etats": [],
+   "hors_droit": [],
+   "defauts": []
+  },
+  {
+   "id": "rembourser-sans-preuve",
+   "lot": "4",
+   "stories": [
+    "5.14"
+   ],
+   "qui": "bruno",
+   "role": "syndic",
+   "page": "comptes",
+   "parcours": [],
+   "branches": [],
+   "appels": [
+    {
+     "route": "GET /acps/{acp}",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/exercices/{exercice}",
+     "vu": true,
+     "refus": null
+    },
+    {
+     "route": "GET /acps/{acp}/lots",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "GET /moi",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/pieces",
+     "vu": false,
+     "refus": null
+    },
+    {
+     "route": "POST /acps/{acp}/encaissements",
+     "vu": true,
+     "refus": "regle_non_respectee | Il manque deux preuves : la demande écrite de la personne, et le jour où vous l'avez confirmée avec elle. Rien n'est parti. | Joignez sa demande écrite, confirmez-la par un autre moyen, avec des coordonnées que vous aviez déjà, puis notez la date. Ou choisissez le compte d'où l'argent est venu."
+    }
+   ],
+   "etats": [
+    "champ_designe"
+   ],
    "hors_droit": [],
    "defauts": []
   },

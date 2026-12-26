@@ -88,6 +88,7 @@ EXEMPLES_EXIGES = {
         "422 compte_non_dit": "regle_non_respectee",
         "422 autre_compte_sans_demande": "regle_non_respectee",
         "422 autre_compte_sans_confirmation": "regle_non_respectee",
+        "422 autre_compte_sans_preuve": "regle_non_respectee",
         "422 piece_d_une_autre_nature": "regle_non_respectee",
     },
     "GET /acps/{acp}/pieces/{piece}": {"403 iban_reserve": "titre_insuffisant"},
@@ -537,6 +538,71 @@ def dossiers_mal_montres(api):
                 yield f"{ou} : vente {x['etat']} : {len(dits)} éléments donnés sur {attendus}"
             if "donnees_le" not in x:
                 yield f"{ou} : vente {x['etat']} : sans le jour"
+
+
+def remises_mal_montrees(api):
+    """Le dossier ouvert, son refus et sa remise racontent la même histoire (M6)."""
+    lire = api["paths"]["/api/v1/acps/{acp}/passations/{passation}"]["get"]["responses"]["200"]
+    ouverte = lire["content"]["application/json"]["examples"]["ouverte"]["value"]["manquants"]
+    remettre = api["paths"]["/api/v1/acps/{acp}/passations/{passation}/remise"]["post"]
+    for refus in valeurs(remettre["responses"]["422"]["content"]["application/json"]):
+        if refus.get("elements") != ouverte:
+            yield f"remise refusée : elle nomme {refus.get('elements')}, l'exemple « ouverte » {ouverte}"
+    for demande in valeurs(remettre["requestBody"]["content"]["application/json"]):
+        dits = {e["element"] for e in demande["elements"] if e["pieces"] or "explication" in e}
+        if set(ouverte) - dits:
+            yield f"remise acceptée : rien n'est dit de {sorted(set(ouverte) - dits)}"
+
+
+FIN_DE_MANDAT = re.compile(r"Le mandat de syndic de ([^.]+?) a pris fin le (\d+)(?:er)? (\w+) (\d{4})\.")
+
+
+def gestes_hors_mandat(api):
+    """Ce qu'un syndic fait dans un exemple tombe dans son mandat, clos plus tôt si une annonce le dit (M3, M5)."""
+    titres = api["paths"]["/api/v1/acps/{acp}/titres"]["get"]["responses"]["200"]["content"]
+    mandats = {
+        t["nom"]: (t["debut"], t["fin"])
+        for t in valeurs(titres["application/json"])[0]["elements"]
+        if t["nature"] == "syndic"
+    }
+    vus = list(objets_des_exemples(api))
+    for _, x in vus:
+        for nom, j, mois, an in FIN_DE_MANDAT.findall(x["texte"] if isinstance(x.get("texte"), str) else ""):
+            debut, fin = mandats[nom]
+            mandats[nom] = (debut, min(fin, f"{an}-{MOIS.index(mois) + 1:02}-{int(j):02}"))
+    gestes = [
+        (ou, x["deposee_par"]["nom"], x["deposee_le"][:10])
+        for ou, x in vus
+        if x.get("deposee_par", {}).get("titre") == "syndic"
+    ]
+    # Un mouvement ne dit pas qui l'inscrit : le résumé de l'exemple le nomme.
+    for ou, op in operations(api):
+        for noeud in (op.get("requestBody", {}), *op["responses"].values()):
+            for contenu in noeud.get("content", {}).values():
+                for e in contenu.get("examples", {}).values():
+                    x = e["value"]
+                    if x.get("sens") == "rembourse" or x.get("nature") == "remboursement_d_un_avoir":
+                        cites = [n for n in mandats if re.search(rf"\b{n.split()[0]}\b", e.get("summary", ""))]
+                        gestes += [(court(ou), n, x.get("recu_le") or x["date"]) for n in cites]
+    for ou, nom, jour in gestes:
+        debut, fin = mandats.get(nom, ("9", "0"))
+        if not debut <= jour <= fin:
+            yield f"{ou} : {nom} agit comme syndic le {jour}, hors de son mandat"
+
+
+DATE_ET_HEURE = re.compile(r"\d+(?:er)? \w+ \d{4}(?: à \d+ h(?: \d+)?)?")
+TEXTES_DE_SECURITE = ("second_facteur_retire", "acces_ferme", "courriel_modifie")
+
+
+def verifier_textes_des_annonces(api, securite):
+    """Le texte montré par le contrat est celui de securite.md, aux dates près."""
+    lisse = lambda t: DATE_ET_HEURE.sub("<date>", re.sub(r"\s+", " ", t))  # noqa: E731
+    dits = {lisse(t) for t in re.findall(r"« ([^»]+) »", securite)}
+    return [
+        f"{ou} : annonce {x['nature']} : son texte n'est pas dans securite.md"
+        for ou, x in objets_des_exemples(api)
+        if x.get("nature") in TEXTES_DE_SECURITE and "texte" in x and lisse(x["texte"]) not in dits
+    ]
 
 
 def remboursements_mal_montres(api):
@@ -2208,6 +2274,7 @@ def verifier_exemples(api, modele):
             ecarts.append(f"{ou} : annonce à poster : montre une adresse")
     ecarts += [*assemblees_mal_montrees(api), *comptes_mal_montres(api)]
     ecarts += [*dossiers_mal_montres(api), *remboursements_mal_montres(api)]
+    ecarts += [*remises_mal_montrees(api), *gestes_hors_mandat(api)]
     rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]
     if "annonce_a_poster" not in rendues.get("adresse_corrigee", {}).get("value", {}):
         ecarts.append("adresse corrigée : l'administratrice ne reçoit pas l'annonce à poster")
@@ -2783,6 +2850,7 @@ def main(racine):
         ("conservation", verifier_conservation(archi)),
         ("parcours", [] if openapi else verifier_parcours(parcours, api, matrice, modele, prd)),
         ("exemples", [] if openapi else verifier_exemples(api, modele)),
+        ("textes", [] if openapi else verifier_textes_des_annonces(api, textes[SECURITE])),
         ("montants", verifier_montants(prd, modele, stories)),
         ("liens", verifier_liens(racine, md)),
     ):

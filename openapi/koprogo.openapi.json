@@ -12206,7 +12206,7 @@
           "Comptes"
         ],
         "summary": "Constater un paiement reçu, un avoir remboursé, ou un virement entre les deux comptes",
-        "description": "Avec « lot » : le paiement de sa part par un copropriétaire. Avec « lot » et « sens » à « rembourse » : son avoir lui est rendu, et le mouvement est négatif. La personne remplacée par une correction des premiers titulaires est remboursée de même. Avant de rembourser, le syndic regarde de quel compte l'argent est venu : s'il venait de la bonne personne, il contre-passe le paiement et l'inscrit à son nom (C8, C19). Avec « payeur » et « nature » : l'argent reçu pour autre chose, qui ne change le solde d'aucun lot. Un fournisseur qui rend l'argent d'une charge d'avant la reprise paie ainsi, avec la nature « autre » : aucune charge n'est à citer (C16). Avec « virement_interne » : ni l'un, ni l'autre. Rembourser un avoir est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (C19). L'avoir se rend au compte d'où l'argent est venu. Vers un autre compte, il faut une demande écrite, et le syndic déclare quand il l'a confirmée. La personne remboursée est prévenue à chaque fois, quel que soit le compte dit, et en espèces aussi, sans montant ni IBAN. La pièce et la demande écrite sont de nature « remboursement » (C19). L'argent va à l'exercice du jour où il est reçu (C19). Seule exception : ce remboursement d'un fournisseur va au plus ancien exercice ouvert (C16). Un syndic échu n'encode rien ici : il n'a que l'urgent (M3).",
+        "description": "Avec « lot » : le paiement de sa part par un copropriétaire. Avec « lot » et « sens » à « rembourse » : son avoir lui est rendu, et le mouvement est négatif. La personne remplacée par une correction des premiers titulaires est remboursée de même. Avant de rembourser, le syndic regarde de quel compte l'argent est venu : s'il venait de la bonne personne, il contre-passe le paiement et l'inscrit à son nom (C8, C19). Avec « payeur » et « nature » : l'argent reçu pour autre chose, qui ne change le solde d'aucun lot. Un fournisseur qui rend l'argent d'une charge d'avant la reprise paie ainsi, avec la nature « autre » : aucune charge n'est à citer (C16). Avec « virement_interne » : ni l'un, ni l'autre. Rembourser un avoir est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (C19). L'avoir se rend au compte d'où l'argent est venu. Vers un autre compte, il faut une demande écrite, et le syndic déclare quand il l'a confirmée. Si les deux manquent, un seul refus les nomme. La personne remboursée est prévenue à chaque fois, quel que soit le compte dit, et en espèces aussi, sans montant ni IBAN. La pièce et la demande écrite sont de nature « remboursement » (C19). L'argent va à l'exercice du jour où il est reçu (C19). Seule exception : ce remboursement d'un fournisseur va au plus ancien exercice ouvert (C16). Un syndic échu n'encode rien ici : il n'a que l'urgent (M3).",
         "x-exigences": [
           "FR-034"
         ],
@@ -12294,7 +12294,7 @@
                     }
                   },
                   "autre_compte": {
-                    "summary": "Autre cas : la même somme, relue par Bruno",
+                    "summary": "Autre cas : l'avoir de Paul est rendu, relu par Claire, syndic depuis le 1er avril",
                     "value": {
                       "identifiant": "0193f0a1-7c00-7000-8000-0000000000f8",
                       "date": "2027-05-04",
@@ -12463,6 +12463,17 @@
                       "action": "Confirmez la demande par un autre moyen, avec des coordonnées que vous aviez déjà, puis notez la date.",
                       "regle": "C19",
                       "champ": "demande_confirmee_le"
+                    }
+                  },
+                  "autre_compte_sans_preuve": {
+                    "summary": "Vers un autre compte, sans demande écrite ni confirmation : un seul refus nomme les deux",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "autre_compte_sans_preuve",
+                      "message": "Il manque deux preuves : la demande écrite de la personne, et le jour où vous l'avez confirmée avec elle. Rien n'est parti.",
+                      "action": "Joignez sa demande écrite, confirmez-la par un autre moyen, avec des coordonnées que vous aviez déjà, puis notez la date. Ou choisissez le compte d'où l'argent est venu.",
+                      "regle": "C19",
+                      "champ": "demande_ecrite"
                     }
                   },
                   "piece_d_une_autre_nature": {
@@ -16001,7 +16012,7 @@
                     }
                   },
                   "remboursement": {
-                    "summary": "Autre cas : la pièce d'un remboursement, lue par Bruno, une fois l'avoir rendu à Paul",
+                    "summary": "Autre cas : la pièce d'un remboursement, lue par Claire, une fois l'avoir rendu à Paul",
                     "value": {
                       "elements": [
                         {
@@ -16013,14 +16024,14 @@
                           "visibilite": "privee",
                           "deposee_le": "2027-05-04T10:30:00+02:00",
                           "deposee_par": {
-                            "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                            "nom": "Bruno Exemple",
+                            "personne": "0193f0a1-7c00-7000-8000-000000000034",
+                            "nom": "Claire Exemple",
                             "titre": "syndic"
                           },
                           "lisible_par": [
                             {
-                              "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                              "nom": "Bruno Exemple"
+                              "personne": "0193f0a1-7c00-7000-8000-000000000034",
+                              "nom": "Claire Exemple"
                             },
                             {
                               "personne": "0193f0a1-7c00-7000-8000-000000000032",
@@ -16479,7 +16490,7 @@
                         {
                           "le": "2027-04-19T14:00:00+02:00",
                           "nature": "acces_ferme",
-                          "texte": "L'accès de Bruno Exemple à KoproGo a été fermé le 19 avril 2027 à 14 h, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP avant d'avoir activé un nouvel accès. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
+                          "texte": "L'accès de Bruno Exemple à KoproGo a été fermé le 19 avril 2027 à 14 h, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP dans KoproGo avant d'avoir ouvert un nouvel accès. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
                           "en_tete": false,
                           "courriel": "envoye",
                           "a_poster": [
@@ -16495,7 +16506,7 @@
                         {
                           "le": "2027-04-13T09:30:00+02:00",
                           "nature": "courriel_modifie",
-                          "texte": "Un courriel a été ajouté à la fiche KoproGo d'Omar Exemple le 13 avril 2027 à 9 h 30, par l'administratrice. Tout reste envoyé sur papier jusqu'à l'usage du lien d'activation. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
+                          "texte": "Un courriel a été inscrit sur votre fiche KoproGo le 13 avril 2027 à 9 h 30, par l'administratrice. Tant que vous n'avez pas ouvert votre compte, vous recevez tout sur papier. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
                           "en_tete": false,
                           "courriel": "papier",
                           "a_poster": [
@@ -16631,7 +16642,7 @@
                         {
                           "le": "2027-04-19T14:00:00+02:00",
                           "nature": "acces_ferme",
-                          "texte": "L'accès de Bruno Exemple à KoproGo a été fermé le 19 avril 2027 à 14 h, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP avant d'avoir activé un nouvel accès. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
+                          "texte": "L'accès de Bruno Exemple à KoproGo a été fermé le 19 avril 2027 à 14 h, par la personne qui tient le serveur. Bruno Exemple ne peut plus agir pour l'ACP dans KoproGo avant d'avoir ouvert un nouvel accès. Si cela vous surprend, demandez-lui, autrement que par KoproGo.",
                           "en_tete": false,
                           "courriel": "envoye"
                         },
@@ -16782,7 +16793,7 @@
                 },
                 "examples": {
                   "ouverte": {
-                    "summary": "Un élément manque",
+                    "summary": "Deux éléments manquent",
                     "value": {
                       "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
                       "sortant": {
@@ -16883,13 +16894,7 @@
                         },
                         {
                           "element": "litiges",
-                          "pieces": [
-                            {
-                              "piece": "0193f0a1-7c00-7000-8000-000000000077",
-                              "nom": "avocat-toiture.pdf",
-                              "nature": "correspondance_avocat"
-                            }
-                          ]
+                          "pieces": []
                         },
                         {
                           "element": "participants",
@@ -16913,7 +16918,8 @@
                         }
                       ],
                       "manquants": [
-                        "sinistres"
+                        "sinistres",
+                        "litiges"
                       ]
                     }
                   },
@@ -17021,13 +17027,8 @@
                         },
                         {
                           "element": "litiges",
-                          "pieces": [
-                            {
-                              "piece": "0193f0a1-7c00-7000-8000-000000000077",
-                              "nom": "avocat-toiture.pdf",
-                              "nature": "correspondance_avocat"
-                            }
-                          ]
+                          "pieces": [],
+                          "explication": "Aucun litige en cours."
                         },
                         {
                           "element": "participants",
@@ -17157,13 +17158,8 @@
                         },
                         {
                           "element": "litiges",
-                          "pieces": [
-                            {
-                              "piece": "0193f0a1-7c00-7000-8000-000000000077",
-                              "nom": "avocat-toiture.pdf",
-                              "nature": "correspondance_avocat"
-                            }
-                          ]
+                          "pieces": [],
+                          "explication": "Aucun litige en cours."
                         },
                         {
                           "element": "participants",
@@ -17591,13 +17587,8 @@
                     },
                     {
                       "element": "litiges",
-                      "pieces": [
-                        {
-                          "piece": "0193f0a1-7c00-7000-8000-000000000077",
-                          "nom": "avocat-toiture.pdf",
-                          "nature": "correspondance_avocat"
-                        }
-                      ]
+                      "pieces": [],
+                      "explication": "Aucun litige en cours."
                     },
                     {
                       "element": "participants",
@@ -17757,6 +17748,11 @@
                     "element": "sinistres",
                     "pieces": [],
                     "explication": "Jamais reçu du syndic précédent."
+                  },
+                  {
+                    "element": "litiges",
+                    "pieces": [],
+                    "explication": "Aucun litige en cours."
                   }
                 ]
               }
@@ -24933,7 +24929,7 @@
             "type": "string",
             "example": "2027-04-12",
             "format": "date",
-            "description": "Le jour où l'argent est reçu, ou rendu."
+            "description": "La date du mouvement : le jour où l'argent est reçu ou, avec « rembourse », rendu. Le nom du champ ne change pas."
           },
           "moyen": {
             "type": "string",

@@ -977,7 +977,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     - **Vers un autre compte**, il faut une demande écrite de la personne titulaire de l'avoir. Le syndic la
       confirme avec elle par un autre moyen que celui de la demande, et avec des coordonnées connues avant
       elle. La demande est la pièce du remboursement, ou est jointe à elle. Le syndic déclare avoir confirmé,
-      et quand. (Décidé par délégation du PO)
+      et quand. Si la demande et sa confirmation manquent toutes les deux, un seul refus nomme les deux.
+      (Décidé par délégation du PO)
     - **Qui le sait.** La personne à qui un avoir est rendu en est prévenue à chaque fois, même si elle n'a
       plus de lot. L'annonce dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en
       espèces, sans montant ni IBAN. (Décidé par délégation du PO, à relire par le PO) Le conseil voit le lot

@@ -1151,7 +1151,9 @@ P_CONTROLE = piece("e20", "rapport_de_controle", "rapport-de-controle-2026.pdf",
 P_ACCORD = piece("e21", "accord_courriel", "accord-courriel.pdf", "2027-01-09", 74000, visibilite="privee", deposee_par={**cite(NADIA, "Nadia"), "titre": "coproprietaire"}, lisible_par=[cite(NADIA, "Nadia"), cite(BRUNO, "Bruno")])
 P_AVOCAT = piece("e22", "correspondance_avocat", "lettre-avocat.pdf", "2027-05-03", 132000, visibilite="privee", litige=u("15"), lisible_par=[cite(BRUNO, "Bruno"), cite(PAUL, "Paul")])
 P_RETIREE = piece("e23", "facture", "pièce retirée", "2027-03-12", 91000, retiree_le="2027-04-12T10:15:00+02:00")
-P_REMBOURSEMENT = ex(LIRE_PIECES, nom="remboursement")["elements"][0]
+# Dans le contrat, Claire, syndic en mai, la dépose. Ici, Bruno l'a déposée pendant son mandat : Claire la retrouve ensuite.
+P_REMBOURSEMENT = avec(ex(LIRE_PIECES, nom="remboursement")["elements"][0], deposee_le="2027-03-16T10:30:00+01:00", deposee_par={**cite(BRUNO, "Bruno"), "titre": "syndic"},
+                       lisible_par=[cite(BRUNO, "Bruno"), cite(PAUL, "Paul")])
 P_SINISTRE = piece("e24", "sinistre", "declaration-sinistre.pdf", "2027-04-05", 180000)
 GESTION = [P_RELEVE_2, P_DEVIS, P_RELEVE, P_FACTURE, P_CONTRAT, P_ROI, P_ASSURANCE, P_STATUTS, P_PV26]
 A_CLAIRE = dict(syndic=T_CLAIRE["identifiant"], nom_syndic="Claire Exemple", mandat_fin="2030-03-31", bce=A_JOUR, passation=LA_PASSATION)
@@ -1159,7 +1161,7 @@ A_CLAIRE = dict(syndic=T_CLAIRE["identifiant"], nom_syndic="Claire Exemple", man
 PASSEE = ex(PASSER, nom="ouverte")
 
 
-def passation(vides=("sinistres",), expliques=None, **plus):
+def passation(vides=("sinistres", "litiges"), expliques=None, **plus):
     """Les douze éléments, dont ceux qui manquent. « manquants » suit, comme le serveur le rendrait."""
     expliques = expliques or {}
     elements = [{"element": e["element"], "pieces": [] if e["element"] in vides or e["element"] in expliques else e["pieces"],
@@ -1206,7 +1208,9 @@ SITUATIONS.update({
     "pieces_retiree": (LIRE_PIECES, "200", page(P_PV27, P_RETIREE, *GESTION)),
     "pieces_avocat": (LIRE_PIECES, "200", page(P_AVOCAT, P_PV27, *GESTION)),
     "pieces_deposee": (LIRE_PIECES, "200", page(P_AVOCAT, P_PV27, P_RELEVE_2, P_CONTROLE, P_DEVIS, P_RELEVE, P_FACTURE, P_ACCORD, P_CONTRAT, P_ROI, P_ASSURANCE, P_STATUTS, P_PV26)),
-    "pieces_remboursement": (LIRE_PIECES, "200", page(P_REMBOURSEMENT, P_PV27, *GESTION)), "depot_remboursement": (DEPOSER, "201", avec(P_REMBOURSEMENT, lisible_par=[cite(BRUNO, "Bruno")])),
+    "pieces_remboursement": (LIRE_PIECES, "200", page(P_REMBOURSEMENT, P_PV27, *GESTION)),
+    "pieces_remboursement_claire": (LIRE_PIECES, "200", page(avec(P_REMBOURSEMENT, lisible_par=[cite(CLAIRE, "Claire"), cite(PAUL, "Paul")]), P_PV27, *GESTION)),
+    "depot_remboursement": (DEPOSER, "201", avec(P_REMBOURSEMENT, lisible_par=[cite(BRUNO, "Bruno")])),
     "depot_avocat": (DEPOSER, "201", P_AVOCAT), "depot_facture": (DEPOSER, "201", P_FACTURE), "depot_controle": (DEPOSER, "201", P_CONTROLE),
 
     # La passation, de Bruno à Claire
@@ -1219,15 +1223,15 @@ SITUATIONS.update({
     "acp_lin_passation": ("get_acps_acp", "200", vue_passation("commissaire")),
     "passation_ouverte": (PASSER, "200", passation()),
     "passation_en_retard": (PASSER, "200", passation(en_retard=True)),
-    "passation_remise_tard": (PASSER, "200", passation((), {"sinistres": JAMAIS_RECU}, etat="remise", remise_le="2027-05-04T10:00:00+02:00", en_retard=True)),
+    "passation_remise_tard": (PASSER, "200", passation((), {"sinistres": JAMAIS_RECU, "litiges": "Aucun litige en cours."}, etat="remise", remise_le="2027-05-04T10:00:00+02:00", en_retard=True)),
     "acp_claire_mai": ("get_acps_acp", "200", vue_passation("syndic", "2027-05-05")),
     "passation_a_completer": (PASSER, "200", passation(("releves_bancaires", "sinistres", "litiges"))),
     "passation_sans_suivant": (PASSER, "200", passation(destinataire=CLOSE["president"])),
-    "passation_a_nadia": (PASSER, "200", passation((), {"sinistres": JAMAIS_RECU}, etat="remise", remise_le="2027-04-20T10:00:00+02:00", destinataire=CLOSE["president"], participants=ex(PASSER, nom="sans_syndic_suivant")["participants"])),
+    "passation_a_nadia": (PASSER, "200", passation((), {"sinistres": JAMAIS_RECU, "litiges": "Aucun litige en cours."}, etat="remise", remise_le="2027-04-20T10:00:00+02:00", destinataire=CLOSE["president"], participants=ex(PASSER, nom="sans_syndic_suivant")["participants"])),
     "acp_nadia_recoit": ("get_acps_acp", "200", avec(acp("copro", **{**SANS_SYNDIC, "lu_au": "2027-04-28"}, bce=ECART, passation=LA_PASSATION), droits=[*droits("copro"), PASSER])),
     "passation_remise": (PASSER, "200", passation((), {"sinistres": JAMAIS_RECU, "litiges": "Aucun litige en cours."}, etat="remise", remise_le="2027-04-20T10:00:00+02:00")),
     "remise_faite": (REMETTRE, "200", passation((), {"sinistres": JAMAIS_RECU, "litiges": "Aucun litige en cours."}, etat="remise", remise_le="2027-04-20T10:00:00+02:00")),
-    "passation_piece_retiree": (PASSER, "200", avec(passation(), elements=[{**e, "pieces": [{"piece": P_RETIREE["identifiant"], "nom": "pièce retirée", "nature": "contrat"}]} if e["element"] == "contrats" else e for e in passation()["elements"]], manquants=["contrats", "sinistres"])),
+    "passation_piece_retiree": (PASSER, "200", avec(passation(), elements=[{**e, "pieces": [{"piece": P_RETIREE["identifiant"], "nom": "pièce retirée", "nature": "contrat"}]} if e["element"] == "contrats" else e for e in passation()["elements"]], manquants=["contrats", "sinistres", "litiges"])),
     "pieces_contrat_retire": (LIRE_PIECES, "200", page(P_PV27, avec(P_RETIREE, nature="contrat"), *[p for p in GESTION if p is not P_CONTRAT])),
     "moi_bruno_remis": ("get_moi", "200", moi(BRUNO, "Bruno Exemple", avec(T_BRUNO, etat="clos", fin="2027-03-31", motif_de_fin="revocation"), T_BRUNO_COPRO)),
 

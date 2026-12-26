@@ -1428,7 +1428,8 @@ lots.
     PO)
   - **Vers un autre compte**, il faut une demande écrite de Paul. Bruno la confirme avec Paul par un autre
     moyen que celui de la demande, et avec des coordonnées connues avant elle. La demande est la pièce, ou
-    lui est jointe. Bruno déclare avoir confirmé, et quand. (Décidé par délégation du PO)
+    lui est jointe. Bruno déclare avoir confirmé, et quand. Si la demande et sa confirmation manquent toutes
+    les deux, un seul refus nomme les deux. (Décidé par délégation du PO)
     - Le conseil voit « autre compte » et le lot. (Décidé par délégation du PO)
     - Compte d'origine inconnu ou fermé, ou paiement en espèces : la même demande confirmée suffit. (Décidé
       par délégation du PO)
@@ -1466,7 +1467,8 @@ lots.
     son remboursement ; Nadia paie ses 25,00 € de départ avant tout appel, avec leur propre communication.
   - `@negative` : montant nul, date future ; argent sans lot, sans payeur ou sans nature ; lot et payeur
     ensemble ; remboursement sans pièce, sans IBAN pour un virement, ou d'un centime de plus que l'avoir ;
-    autre compte sans demande écrite, ou sans confirmation déclarée et datée, refusé et rien ne part ;
+    autre compte sans demande écrite, ou sans confirmation déclarée et datée, refusé et rien ne part ; sans
+    l'une ni l'autre, un seul refus nomme les deux ;
     paiement annulé sans motif, refusé ; remboursement ou demande écrite qui cite une facture, refusé et rien
     ne part ; facture encodée avec une pièce de remboursement, refusée comme avec une pièce inconnue.
   - `@edge` : même paiement encodé deux fois, signalé ; paiement mal attribué, corrigé par contre-passation,

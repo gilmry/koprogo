@@ -445,8 +445,9 @@ les deux fonds et les dettes.
   - `@negative` : remboursement sans pièce, sans IBAN pour un virement, ou de 96,01 € ; sans dire si le compte est
     celui d'où l'argent est venu (`regle_non_respectee`, exemple « compte_non_dit » du contrat) ; autre compte sans
     demande écrite (exemple « autre_compte_sans_demande »), sans le jour de la confirmation (exemple
-    « autre_compte_sans_confirmation »), ou avec un jour à venir : à chaque fois, c'est refusé, ni la trésorerie, ni
-    l'avoir de Paul ne changent, et personne n'est prévenu.
+    « autre_compte_sans_confirmation »), sans l'une ni l'autre (exemple « autre_compte_sans_preuve », un seul refus
+    nomme les deux), ou avec un jour à venir : à chaque fois, c'est refusé, ni la trésorerie, ni l'avoir de Paul ne
+    changent, et personne n'est prévenu.
   - `@edge` : avoir exact, remboursé ; appel envoyé entre-temps, l'avoir a baissé et le remboursement est refusé ;
     réserve de 24,00 € non payée, rien n'est à virer ; compte d'origine et demande écrite envoyés ensemble, refusé ;
     Paul sans courriel, l'annonce est à poster ; demande confirmée le jour même, accepté.
