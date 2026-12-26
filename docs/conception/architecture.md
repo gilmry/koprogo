@@ -428,8 +428,8 @@ l'ACP.
   Fermée : 401 `non_connecte`, rien n'est écrit. En plus des deux dernières lignes : inscrire ou confirmer un titre, les titulaires d'un lot ou un
   transfert, préparer une délégation, et `POST /personnes`. La commande du serveur n'a pas de session.
 - **Un geste sans retour suit la même règle.** Est sans retour ce qui détruit une clé ou une donnée. Par une session, il y en a quatre : l'effacement de sa
-  fiche ; remplacer ou retirer un courriel ; un constat qui en remplace un autre, car il efface les coordonnées en attente ; la confirmation, qui les efface
-  aussi. Retirer une pièce ne se fait que par la commande du serveur.
+  fiche ; remplacer ou retirer un courriel ; tout constat, le premier, « sans suite » et correction compris, car celui qui en remplace un autre efface les
+  coordonnées en attente ; la confirmation, qui les efface aussi. Retirer une pièce ne se fait que par la commande du serveur.
 
 - **La liste des ACP se lit une fois la fiche verrouillée**, jamais avant. Aucun titre ne s'inscrit alors pour
   cette personne. Chaque titre est relu sous le verrou de son ACP. Clos entre-temps, il ne compte plus.
@@ -765,8 +765,8 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 **Constater** une vente, un autre transfert ou une correction (C8) :
 
 ```
- titre de syndic en fonction ──► code récent ──► forme ──► verrou de l'ACP
-   0. le titre est relu : clos ou échu depuis ? 403
+ titre de syndic en fonction ──► code récent ──► forme ──► verrou de la fiche de qui agit ──► verrou de l'ACP
+   0. la session est relue : fermée ? 401 non_connecte ; puis le titre : clos ou échu depuis ? 403
    1. le dossier, le lot et les dates
    2. le constat, avec la personne qui agit ; preuve
 ```
@@ -813,7 +813,7 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 - **Un appel envoyé au même moment** prend le même verrou. Il part donc au bon nom, ou change de mains, jamais ni l'un ni
   l'autre.
 - **Confirmer deux fois** : la seconde demande reçoit un 409. Aucun appel ne passe deux fois.
-- **Remplacer un constat** prend le même verrou : les deux gestes passent l'un après l'autre. Le remplacement d'abord, la
+- **Remplacer un constat** prend le même verrou d'ACP : les deux gestes passent l'un après l'autre. Le remplacement d'abord, la
   confirmation de l'ancien est refusée. La confirmation d'abord, le nouveau constat est refusé. Le code est le même,
   `etat_change`. L'état se relit une fois le verrou obtenu, jamais avant.
 - **La pièce d'un constat remplacé** se ferme aussitôt à l'administratrice, sauf si le nouveau constat cite la même.

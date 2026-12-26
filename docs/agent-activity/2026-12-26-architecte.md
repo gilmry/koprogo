@@ -313,3 +313,17 @@ Base : `de19925e`. Texte seul. Décidé par délégation du PO.
 
 - Modèle, PRD, contrat, stories et maquette : non modifiés. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la remise. Rien n'est
   poussé.
+
+# 2026-12-26 : Architecte, tout constat relit la session
+
+Base : `639240ce`. Texte seul. Décidé par délégation du PO.
+
+## Fait
+
+- `architecture.md`, § 4 : la phrase sur les gestes sans retour dit « tout constat », comme l'ADR 0069, seizième amendement. La table des verrous le disait
+  déjà. Le compte reste de quatre.
+- Même section, le schéma « Constater » : fiche de qui agit, puis ACP, et session relue avant le titre.
+
+## Pas fait
+
+- Stories lues, non modifiées. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la remise. Rien n'est poussé.
