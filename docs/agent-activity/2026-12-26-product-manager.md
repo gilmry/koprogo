@@ -176,3 +176,25 @@ Base : `ae34f7e8`. Décidé par délégation du PO. Ce qui retient l'effacement 
 ## Pas fait
 
 - Architecture, sécurité, stories et maquette : aux personas suivants. Rien n'est poussé.
+
+# 2026-12-26 : Product Manager, remarques 1 et 7 de la validation
+
+Base : `1db3792c`. Texte seul. L'ordre des titulaires est décidé par délégation du PO.
+
+## Fait
+
+- **C5, FR-013** : l'ordre des titulaires inscrits est écrit. Trois exemples `@edge` nomment la personne à qui l'appel s'adresse. FR-033 renvoie
+  à FR-013.
+- **A5, FR-045** : la désignation d'un autre mandataire libère au jour où elle prend effet. Le refus dit laquelle des deux raisons joue, un titre
+  ou une désignation, et la phrase nomme ce que chacune couvre. Un `@edge` dit la veille et le jour.
+
+## Comment c'est mesuré
+
+- Le contrat a été relu : les titulaires s'envoient en liste, donc dans un ordre. Aucun texte ne dit que cet ordre est gardé. Aucun exemple ne
+  contredit la règle. Le contrat ne change pas.
+- Les cas de FR-043 qui citent le premier titulaire inscrit suivent déjà la règle.
+- Le gate `harness/ci.sh` est lancé sur ce commit. Son résultat est dans le compte rendu de la remise.
+
+## Pas fait
+
+- Architecture, stories et maquette : aux personas suivants. Rien n'est poussé.

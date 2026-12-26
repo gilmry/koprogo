@@ -323,13 +323,14 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     dernière rendue. Refusé, il ne ferme rien. Rejoué après une restauration (S5), il ferme aussi les
     sessions. (Décidé par délégation du PO)
   - **Ce qui retient un effacement** : un titre en cours. Être le mandataire désigné d'un lot (B3) le
-    retient aussi, même sans en être titulaire. L'effacement passe une fois un autre mandataire désigné, ou
-    la désignation finie (B3). Un titre ou une désignation dont le jour d'effet est à venir le retient comme
-    s'il était en cours. Représenter une société (T8) dans un titre en cours ou à venir le retient comme un
-    titre à son nom ; une fois ce titre fini, ou une autre personne nommée à sa place, il passe. Un mandat
-    de syndic échu compte comme un titre en cours tant que le syndic garde des pouvoirs (M2) ; clos, ou un
-    nouveau syndic en fonction, il ne compte plus. Le refus dit laquelle des deux causes joue. (Décidé par
-    délégation du PO, à confirmer par un juriste)
+    retient aussi, même sans en être titulaire. L'effacement passe au jour où la désignation d'un autre
+    mandataire prend effet, ou une fois la désignation finie (B3). Un titre ou une désignation dont le jour
+    d'effet est à venir le retient comme s'il était en cours. Représenter une société (T8) dans un titre en
+    cours ou à venir le retient comme un titre à son nom ; une fois ce titre fini, ou une autre personne
+    nommée à sa place, il passe. Un mandat de syndic échu compte comme un titre en cours tant que le syndic
+    garde des pouvoirs (M2) ; clos, ou un nouveau syndic en fonction, il ne compte plus. Le refus dit
+    laquelle des deux raisons joue : un titre, y compris de représentant ou de syndic échu, ou une
+    désignation comme mandataire d'un lot. (Décidé par délégation du PO, à confirmer par un juriste)
   - **Ce qui reste après un effacement** : la réponse le dit, avec la raison. Le nom écrit dans un PV reste :
     le PV est un acte validé (A1), et la question est posée au juriste. (Décidé par délégation du PO, à
     confirmer par un juriste)
@@ -647,11 +648,13 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   par un comptable)
 - **C4.** Une charge est répartie selon les quotités ou la clé de l'acte de base.
   La somme des parts égale la charge, au centime. (Proposé)
-- **C5.** On réclame à chacun sa part, jamais le total. (Proposé) Pour tout lot à plusieurs
-  titulaires, en indivision ou en usufruit par exemple, l'appel est au nom du mandataire (B3), à
-  défaut du premier titulaire inscrit. Cela dit à qui l'appel s'adresse, pas qui doit la somme : B4
-  ne change pas. (Décidé par délégation du PO, à
-  confirmer par un juriste)
+- **C5.** On réclame à chacun sa part, jamais le total. (Proposé) Pour tout lot à plusieurs titulaires, en
+  indivision ou en usufruit par exemple, l'appel est au nom du mandataire (B3), à défaut du premier
+  titulaire inscrit. Cela dit à qui l'appel s'adresse, pas qui doit la somme : B4 ne change pas. (Décidé par
+  délégation du PO, à confirmer par un juriste) L'ordre des titulaires inscrits est celui du jour depuis
+  lequel chacun est titulaire de ce lot sans interruption ; le même jour, l'ordre des noms dans
+  l'inscription. Qui reste titulaire garde donc son rang quand un autre vend ou que sa part change ; qui
+  vend tout puis rachète repart à la fin. (Décidé par délégation du PO)
 - **C6.** Tout contrat entre l'ACP et le syndic ou ses proches exige l'accord
   préalable de l'assemblée. (Loi, 3.89 § 5, 13°)
 - **C7.** Avant la vente d'un lot, six informations sont données sous quinze jours, sur

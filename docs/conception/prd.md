@@ -754,9 +754,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     renonce pas dans le produit. Les titulaires en désignent un autre. (Décidé par délégation du PO, à
     confirmer par un juriste)
   - L'appel de C2 est au nom de la personne désignée. Sans désignation, il est au nom d'Ève, première
-    titulaire inscrite. Il en va de même pour tout lot à plusieurs titulaires, usufruit compris. Cela
-    dit à qui l'appel s'adresse, pas qui doit la somme. (Décidé par délégation du PO, à confirmer par
-    un juriste)
+    titulaire inscrite. Il en va de même pour tout lot à plusieurs titulaires, usufruit compris. Cela dit à
+    qui l'appel s'adresse, pas qui doit la somme. (Décidé par délégation du PO, à confirmer par un juriste)
+    L'ordre des titulaires inscrits est celui du jour depuis lequel chacun est titulaire de ce lot sans
+    interruption ; le même jour, l'ordre des noms dans l'inscription. Qui reste titulaire garde donc son
+    rang quand un autre vend ou que sa part change ; qui vend tout puis rachète repart à la fin. (Décidé par
+    délégation du PO)
   - Un lot en usufruit : ses titulaires sont tous tenus de la charge entière.
   - Le lot A2 est vendu : Bruno constate l'acte. Sofia lit cet acte, et lui seul, puis
     confirme le nouveau titulaire.
@@ -833,15 +836,16 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     ce constat qui en porte un, elle se confirme ; mandataire remplacé, chaque titulaire est prévenu de
     nouveau ; correction confirmée sans envoyer ce jour, acceptée ; avec le même jour, acceptée aussi ; Ève,
     mandataire de C2, et Marc vendent tout à Ida et Lin : la désignation est finie, C2 est suspendu et
-    l'appel suivant est au premier titulaire inscrit ; Marc rachète la part d'Ève, mandataire : il est seul
-    titulaire, vote sans désignation et l'appel suivant est à son nom ; Ève, mandataire, vend sa part à
-    Lin : la désignation est finie, C2 est suspendu et l'appel suivant est au nom de Marc ; Marc vend sa
-    part à Lin : Ève reste mandataire ; mandataire jamais titulaire, Marc seul vend sa part à Lin, il le
-    reste, puis Ève vend la sienne, la désignation est finie ; vente du 15 juin confirmée le 25, la
-    désignation est finie au 15 juin ; correction des premiers titulaires, Ève et Marc remplacés par Ida et
-    Lin, leur mandataire jamais titulaire ne l'est plus, et les votes déjà donnés restent ; Ève, mandataire,
-    vend sa part à Lin puis la rachète : sa désignation ne reprend pas, et C2 reste suspendu jusqu'à une
-    nouvelle.
+    l'appel suivant est au nom d'Ida, nommée la première dans l'inscription ; Marc rachète la part d'Ève,
+    mandataire : il est seul titulaire, vote sans désignation et l'appel suivant est à son nom ; Ève,
+    mandataire, vend sa part à Lin : la désignation est finie, C2 est suspendu et l'appel suivant est au nom
+    de Marc, titulaire depuis plus longtemps que Lin ; Marc vend sa part à Lin : Ève reste mandataire ;
+    mandataire jamais titulaire, Marc seul vend sa part à Lin, il le reste, puis Ève vend la sienne, la
+    désignation est finie ; vente du 15 juin confirmée le 25, la désignation est finie au 15 juin ;
+    correction des premiers titulaires, Ève et Marc remplacés par Ida et Lin, leur mandataire jamais
+    titulaire ne l'est plus, et les votes déjà donnés restent ; Ève, mandataire, vend sa part à Lin puis la
+    rachète : sa désignation ne reprend pas, C2 reste suspendu jusqu'à une nouvelle, et l'appel suivant est
+    au nom de Marc : Ève repart à la fin.
   - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce ; Sofia ne lit aucune
     autre pièce de la vente ; d'une correction, elle lit la pièce et les titulaires, jamais le motif ; Sofia
     ne s'inscrit titulaire d'aucun lot ; avant la confirmation, Sofia lit l'adresse et le courriel d'Ida,
@@ -1355,11 +1359,10 @@ lots.
     exception : le budget a été voté par une assemblée tenue entre le compromis et l'acte, sans
     procuration de l'acheteur. L'appel est alors au nom du vendeur. Le tableau complet est dans
     FR-043. (Décidé par délégation du PO, à confirmer par un juriste)
-  - Un lot à plusieurs titulaires, en indivision ou en usufruit par exemple, reçoit un seul appel, au
-    nom de son mandataire, à défaut de son premier titulaire inscrit. C2 est à Ève et Marc, qui ont
-    désigné Ève : 472,50 € au nom d'Ève. Cela dit à qui l'appel s'adresse, pas qui doit la somme.
-    Chaque titulaire du lot le lit, Marc aussi. (Décidé par délégation du PO, à confirmer par un
-    juriste)
+  - Un lot à plusieurs titulaires, en indivision ou en usufruit par exemple, reçoit un seul appel, au nom de
+    son mandataire, à défaut de son premier titulaire inscrit (FR-013). C2 est à Ève et Marc, qui ont
+    désigné Ève : 472,50 € au nom d'Ève. Cela dit à qui l'appel s'adresse, pas qui doit la somme. Chaque
+    titulaire du lot le lit, Marc aussi. (Décidé par délégation du PO, à confirmer par un juriste)
   - Un appel ordinaire envoyé au nom du vendeur le jour de l'acte ou après, avant la confirmation, passe
     à l'acheteur à la confirmation, si son exercice est encore ouvert (FR-043).
   - Dès qu'un lot a changé de mains, ou a plusieurs titulaires, chacun de ses appels dit à qui il est
@@ -2157,13 +2160,15 @@ lots.
   - Un effacement est refusé tant qu'un titre est en cours. Refusé, il ne ferme rien. Ensuite, la fiche est
     effacée et les actes gardent l'identifiant.
     - Être le mandataire désigné d'un lot (FR-013) le retient aussi, même sans en être titulaire.
-      L'effacement passe une fois un autre mandataire désigné, ou la désignation finie (FR-013). Un titre ou
-      une désignation dont le jour d'effet est à venir le retient comme s'il était en cours. Représenter une
-      société dans un titre en cours ou à venir le retient comme un titre à son nom ; une fois ce titre
-      fini, ou une autre personne nommée à sa place, il passe (FR-004). Un mandat de syndic échu compte
-      comme un titre en cours tant que le syndic garde des pouvoirs (FR-008) ; clos, ou un nouveau syndic en
-      fonction, il ne compte plus. Le refus dit laquelle des deux causes joue, et quoi faire. (Décidé par
-      délégation du PO, à confirmer par un juriste)
+      L'effacement passe au jour où la désignation d'un autre mandataire prend effet, ou une fois la
+      désignation finie (FR-013). Un titre ou une désignation dont le jour d'effet est à venir le retient
+      comme s'il était en cours. Représenter une société dans un titre en cours ou à venir le retient comme
+      un titre à son nom ; une fois ce titre fini, ou une autre personne nommée à sa place, il passe
+      (FR-004). Un mandat de syndic échu compte comme un titre en cours tant que le syndic garde des
+      pouvoirs (FR-008) ; clos, ou un nouveau syndic en fonction, il ne compte plus. Le refus dit laquelle
+      des deux raisons joue : un titre, y compris de représentant ou de syndic échu, ou une désignation
+      comme mandataire d'un lot. Il dit aussi quoi faire. (Décidé par délégation du PO, à confirmer par un
+      juriste)
     - Le demander est un geste sensible (FR-003). (Décidé par délégation du PO)
     - Réussi, il ferme aussitôt toutes les sessions de la personne, sur tous ses appareils. Ses liens, ses
       codes et son second facteur ne servent plus. Tout se fait d'un seul coup, et la réponse est la
@@ -2217,14 +2222,15 @@ lots.
     un nouveau constat ; mot de passe de Paul changé depuis, il passe par « mot de passe oublié » ; second
     facteur de Bruno retiré ou remplacé depuis, il en prépare un nouveau ; courriel de Nadia changé depuis,
     sa fiche n'en a plus, Sofia en saisit un autre et le nouveau lien ouvre le compte ; courriel de Sofia
-    changé depuis, la commande le ressaisit ; Ève désignée ensuite mandataire de C2 à la place de Nadia, la
-    même demande d'effacement passe ; de même si Ève et Marc, qui avaient désigné Nadia, vendent C2 ; titre
-    inscrit, ou désignation, qui commence le mois suivant, l'effacement est refusé dès aujourd'hui ; Claire,
-    sans titre à son nom, représente la société syndic des Tilleuls : son effacement est refusé,
-    « titre_en_cours », de même si ce titre commence le mois suivant ; ce titre clos, et le nouveau nommant
-    une autre personne, l'effacement de Claire passe et celui de cette personne est refusé ; Bruno, sans
-    lot, a son mandat de syndic échu et sans successeur : son effacement est refusé, « titre_en_cours »,
-    puis passe une fois ce mandat clos ; de même une fois Claire en fonction.
+    changé depuis, la commande le ressaisit ; Ève désignée ensuite mandataire de C2 à la place de Nadia : la
+    même demande d'effacement passe au jour où cette désignation prend effet, et reste refusée la veille ;
+    de même si Ève et Marc, qui avaient désigné Nadia, vendent C2 ; titre inscrit, ou désignation, qui
+    commence le mois suivant, l'effacement est refusé dès aujourd'hui ; Claire, sans titre à son nom,
+    représente la société syndic des Tilleuls : son effacement est refusé, « titre_en_cours », de même si ce
+    titre commence le mois suivant ; ce titre clos, et le nouveau nommant une autre personne, l'effacement
+    de Claire passe et celui de cette personne est refusé ; Bruno, sans lot, a son mandat de syndic échu et
+    sans successeur : son effacement est refusé, « titre_en_cours », puis passe une fois ce mandat clos ; de
+    même une fois Claire en fonction.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
     remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
     restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; un
