@@ -412,6 +412,7 @@ connexions, dans les deux ordres. Après un refus, rien n'est écrit.
 | Ce que le test montre | Défaut à remettre |
 |---|---|
 | Accès de qui agit fermé, et titre inscrit ou confirmé, titulaires ou transfert confirmés, délégation préparée, dépannage ouvert, `POST /personnes`, accord au courriel, un test chacun. La fermeture d'abord : 401 `non_connecte`. Le geste d'abord : il vaut ; l'accord prend fin et le dépannage ne sert plus à cette personne | oublier un des gestes ; se fier à la session lue avant les verrous |
+| Effacement de sa fiche, et accès fermé, puis mot de passe posé, un test chacun. Le geste d'abord : 401 `non_connecte`, rien n'est effacé. L'effacement d'abord : il vaut, et le geste est refusé | se fier à la session lue avant le verrou |
 | Deux confirmations, où la personne nommée et celle qui agit s'inversent : les deux finissent, sans blocage | verrouiller la fiche de qui agit à part, hors du tri |
 | Lien de vente créé, et accès fermé. La fermeture d'abord : 401, aucun lien. Le lien d'abord : il est retiré, 404 | ne prendre que l'ACP ; ne pas relire la session ; lister les liens avant le verrou de la fiche |
 | Lien de vente créé, et mot de passe posé. Le mot de passe d'abord : 401, aucun lien. Le lien d'abord : il sert encore | ne pas relire la session ; retirer le lien |
@@ -819,6 +820,7 @@ Tout ce qui s'envoie est borné. Les chiffres sont des hypothèses, à revoir à
 | Une réponse composée par le serveur | 1 000 000 octets, avant compression, fichiers des pièces exclus | gate `mesure` rouge. La liste passe alors en pages dans le contrat : on ne relève pas le chiffre pour verdir | 3.5, puis 4.12, 5.11 et 6.7 |
 | Demandes d'une personne connectée | 300 par minute | refus 429, sans effet sur les autres personnes | 1.8 |
 | Demandes vers une même ACP | 1 200 par minute, toutes personnes ensemble | refus 429, sans effet sur les autres ACP | 1.8 |
+| Demandes de mot de passe oublié | 5 par quinze minutes pour un même courriel, inscrit ou non ; 30 pour une même origine ; non mesuré | refus 429, la même réponse, rien n'est gardé | 1.4 |
 | Pièces d'une ACP | 5 000 000 000 octets, soit 250 fichiers de la plus grande taille | dépôt refusé, rien n'est gardé, les pièces déjà là se lisent toujours | 3.1 |
 
 **Où `mesure` se construit** : dans la story 3.5, qui clôt l'incrément 1. Ses mesures y sont un critère. La base est celle du [PRD, § 7](prd.md#7-exigences-non-fonctionnelles) : 100 ACP de 19 lots,

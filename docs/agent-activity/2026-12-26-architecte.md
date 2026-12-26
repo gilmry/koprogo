@@ -298,3 +298,18 @@ Base : `1b6407b5`. Texte seul. Décidé par délégation du PO.
 
 - Modèle, PRD, contrat, sécurité, stories et maquette : non modifiés. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la
   remise. Rien n'est poussé.
+
+# 2026-12-26 : Architecte, gestes sans retour et limite du mot de passe oublié
+
+Base : `de19925e`. Texte seul. Décidé par délégation du PO.
+
+## Fait
+
+- **Geste sans retour** : session relue sous le verrou, pour l'effacement et pour tout constat. Table des verrous alignée, délégation comprise.
+- **Mot de passe oublié** : cinq demandes par quinze minutes pour un courriel, trente pour une origine. Non mesuré.
+- `architecture.md`, § 4 et données ; ADR 0069, seizième amendement ; `securite.md`, une ligne de test et une ligne de limite.
+
+## Pas fait
+
+- Modèle, PRD, contrat, stories et maquette : non modifiés. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la remise. Rien n'est
+  poussé.

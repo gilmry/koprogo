@@ -412,7 +412,8 @@ l'ACP.
 | Inscrire les premiers titulaires d'un lot, confirmer une vente, un autre transfert ou une correction (C8) | chaque titulaire que la demande nomme | celle du lot |
 | Inscrire le mandataire d'un lot (B3) | le mandataire | celle du lot |
 | Signer un PV (T10, FR-024) | chaque personne à qui le PV donne un titre, et le représentant d'une société | celle du geste |
-| Constater, préparer une délégation, valider un acte de base | aucune : aucun titre ne naît pour une personne qui n'en avait pas dans cette ACP | celle du geste |
+| Constater, « sans suite » et correction compris ; préparer une délégation | qui agit seulement : aucun titre ne naît pour une personne qui n'en avait pas dans cette ACP | celle du geste |
+| Valider un acte de base | aucune, pour la même raison | celle du geste |
 | Clore un titre | aucune | celle du titre |
 | Courriel ajouté, remplacé ou retiré, par la route ou par la commande | la fiche | pour un syndic ou le représentant d'une société syndic, chaque ACP où ce titre est inscrit |
 | Retirer un second facteur, fermer un accès, corriger un nom (§ 9 bis) | la fiche | chaque ACP où un titre de la personne compte, plus bas |
@@ -426,6 +427,9 @@ l'ACP.
 - **Un geste qui ouvre un accès durable, ou un accord, prend aussi la fiche de qui agit**, triée avec les autres, et relit sa session sous les verrous.
   Fermée : 401 `non_connecte`, rien n'est écrit. En plus des deux dernières lignes : inscrire ou confirmer un titre, les titulaires d'un lot ou un
   transfert, préparer une délégation, et `POST /personnes`. La commande du serveur n'a pas de session.
+- **Un geste sans retour suit la même règle.** Est sans retour ce qui détruit une clé ou une donnée. Par une session, il y en a quatre : l'effacement de sa
+  fiche ; remplacer ou retirer un courriel ; un constat qui en remplace un autre, car il efface les coordonnées en attente ; la confirmation, qui les efface
+  aussi. Retirer une pièce ne se fait que par la commande du serveur.
 
 - **La liste des ACP se lit une fois la fiche verrouillée**, jamais avant. Aucun titre ne s'inscrit alors pour
   cette personne. Chaque titre est relu sous le verrou de son ACP. Clos entre-temps, il ne compte plus.
@@ -665,9 +669,9 @@ confirmé. Une correction des premiers titulaires n'est pas un transfert : elle 
 | `POST /session` | la même réponse qu'une connexion ratée : 401 `connexion_refusee` |
 | `POST /activation`, avec un jeton | 422 `champ_invalide`, « lien_inutilisable » |
 | `POST /activation`, courriel seul | 202, déjà rendu avant tout verrou ; aucun lien n'est créé |
-| `POST /moi/second-facteur`, `PUT /moi/coordonnees` | la session est relue aussi. Fermée : 401 `non_connecte` |
+| `POST /moi/second-facteur`, `PUT /moi/coordonnees`, `POST /moi/effacement` | la session est relue aussi. Fermée : 401 `non_connecte` |
 
-Dans les quatre cas, rien n'est écrit : ni session, ni lien, ni secret, ni mot de passe.
+Dans les quatre cas, rien n'est écrit ni effacé : ni session, ni lien, ni secret, ni mot de passe, ni fiche.
 
 **Mot de passe oublié** : la réponse part avant toute recherche de la fiche et tout verrou.
 
@@ -676,6 +680,9 @@ Dans les quatre cas, rien n'est écrit : ni session, ni lien, ni secret, ni mot 
               422, 429          échec : 503                 fiche cherchée ──► verrou, état relu ──► lien et courriel en file, demande effacée
 ```
 
+- **Limite** : cinq demandes par quinze minutes pour un même courriel, trente pour une même origine. Au-delà : 429 `trop_d_essais`, la même réponse pour un
+  courriel inscrit et un inconnu, et rien n'est gardé. Une demande refusée ne compte pas ; une connexion ratée non plus. Chiffres décidés par délégation, non
+  mesurés.
 - **La demande gardée** est la même ligne dans tous les cas : l'empreinte du courriel et le moment. Jamais le courriel en clair.
 - **Pas de fiche, ou un état qui ne permet pas de lien** : la demande est effacée, sans lien.
 - **Si la suite échoue** : rien n'est écrit et la demande reste. Le travail de fond recommence, une heure au plus après la demande, puis l'efface. Un
@@ -924,6 +931,7 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Courriel saisi par l'administratrice, à confirmer | confidentiel | oui | base | oui, clé de la personne ; effacé au remplacement, au retrait, ou quatre-vingt-dix jours après sa saisie |
 | Empreinte d'un courriel | confidentiel | oui | base | empreinte avec une clé du coffre ; effacée avec le courriel |
 | Demande de mot de passe oublié : empreinte du courriel, moment | confidentiel | oui | base | même empreinte ; effacée une fois traitée, une heure au plus après la demande |
+| Compteur des demandes de mot de passe oublié : courriel, origine, moments | confidentiel | oui | base | empreintes avec une clé du coffre ; effacé après quinze minutes |
 | IBAN d'une personne remboursée d'un avoir | confidentiel, jamais rendu | oui | base | oui, clé de la personne ; fiche effacée : clé de la pièce du remboursement, pas de la demande écrite |
 | Mot de passe, session, codes de secours | confidentiel | oui | base | empreintes seulement |
 | Secret du second facteur | confidentiel | oui | base | oui, clé de la personne |

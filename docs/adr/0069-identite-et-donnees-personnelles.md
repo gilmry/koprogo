@@ -3,8 +3,8 @@
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
   Les onze amendements, jusqu'au 2026-12-25, sont décidés par délégation. Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Les treizième, quatorzième et quinzième, du 2026-12-26,
-  sont décidés par délégation
+  Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Les treizième, quatorzième, quinzième et
+  seizième, du 2026-12-26, sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : le format chiffré et la séparation des clés, dès la première donnée réelle
 - **Track**: Security / Legal-compliance
@@ -399,3 +399,22 @@ l'[ADR 0070](0070-petite-comptabilite-derriere-un-port.md#onzième-amendement-du
 | Suite en échec, puis serveur arrêté et relancé | un seul lien part, dans l'heure | garder la demande en mémoire ; effacer la demande avant de créer le lien |
 | Suite en échec pendant plus d'une heure | demande effacée, aucun lien ; une nouvelle demande marche | recommencer sans fin ; envoyer un lien après l'heure |
 | Contenu de la file, pour un courriel inscrit et un inconnu | la même forme, aucun courriel en clair | n'écrire que pour un courriel inscrit |
+
+## Seizième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il complète le quinzième amendement (A5, C8, FR-002, FR-045).
+
+1. **Un geste sans retour**, qui détruit une clé ou une donnée, prend aussi la fiche de qui agit et relit sa session sous le verrou. L'effacement de sa fiche, et tout
+   constat, rejoignent donc la règle ; remplacer un courriel et confirmer y étaient déjà. Session fermée : 401 `non_connecte`, rien n'est effacé.
+2. **Mot de passe oublié** : cinq demandes par quinze minutes pour un même courriel, trente pour une même origine, comme les connexions ratées se comptent par
+   compte et par origine. Même réponse pour un courriel inscrit et un inconnu : 429 `trop_d_essais`. Le seuil de cent échecs de suite ne change pas. Chiffres
+   **non mesurés**, à revoir à la première mesure.
+
+**Tests à écrire** avec l'incrément, à deux connexions et dans les deux ordres pour les deux premiers.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Effacement de sa fiche, et accès fermé, puis mot de passe posé | le geste d'abord : 401, rien n'est effacé. L'effacement d'abord : il vaut, et le geste est refusé | se fier à la session lue avant le verrou |
+| Constat qui en remplace un autre, et accès de qui agit fermé | la fermeture d'abord : 401, le constat et les coordonnées en attente restent. Le constat d'abord : il vaut | ne prendre que l'ACP ; se fier à la session lue avant les verrous |
+| Cinq demandes, puis une sixième, pour un courriel inscrit et pour un inconnu | cinq fois 202, puis 429, la même réponse. Quinze minutes après la première : 202 | ne compter que les inscrits ; compter les refus |
+| Trente demandes d'une même origine, pour trente courriels, puis une autre | la dernière reçoit 429, une autre origine reçoit 202 | ne compter que par courriel |
