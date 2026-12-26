@@ -884,7 +884,7 @@
           "Titres et accès"
         ],
         "summary": "Demander l'effacement de ma fiche",
-        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien. Un titre en cours ou à venir le retient, un mandat de syndic échu aussi tant que le syndic garde des pouvoirs (M2), comme une désignation de mandataire d'un lot, même sans en être titulaire (A5, B3).",
+        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien. « Réussi » se répond une fois l'effacement sûr de survivre à une panne. Si cette attente échoue : 503, avec sa propre phrase. Un titre en cours ou à venir le retient, un mandat de syndic échu aussi tant que le syndic garde des pouvoirs (M2), comme une désignation de mandataire d'un lot, même sans en être titulaire (A5, B3).",
         "x-exigences": [
           "FR-045"
         ],
@@ -986,7 +986,25 @@
             "$ref": "#/components/responses/TropDeDemandes"
           },
           "503": {
-            "$ref": "#/components/responses/Indisponible"
+            "description": "L'effacement est peut-être déjà fait : il n'est pas encore sûr de survivre à une panne, ou KoproGo ne répond pas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refus"
+                },
+                "examples": {
+                  "effacement_peut_etre_fait": {
+                    "summary": "L'effacement est peut-être déjà fait",
+                    "value": {
+                      "code": "service_indisponible",
+                      "message": "Votre effacement est peut-être déjà fait. Si vous ne pouvez plus vous connecter, il l'est.",
+                      "action": "Essayez de vous reconnecter dans quelques minutes.",
+                      "regle": "A5"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "requestBody": {
@@ -9303,29 +9321,61 @@
                 "schema": {
                   "$ref": "#/components/schemas/ProcesVerbal"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000014",
-                  "etat": "valide",
-                  "document": "0193f0a1-7c00-7000-8000-000000000024",
-                  "transmettre_avant_le": "2027-04-11",
-                  "piece": "0193f0a1-7c00-7000-8000-000000000025",
-                  "titres_a_confirmer": [
-                    {
-                      "titre": "0193f0a1-7c00-7000-8000-000000000039",
-                      "nature": "syndic",
-                      "nom": "Claire Exemple"
+                "examples": {
+                  "titre_prepare": {
+                    "summary": "Le titre du syndic désigné attend sa confirmation",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000014",
+                      "etat": "valide",
+                      "document": "0193f0a1-7c00-7000-8000-000000000024",
+                      "transmettre_avant_le": "2027-04-11",
+                      "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                      "titres_a_confirmer": [
+                        {
+                          "titre": "0193f0a1-7c00-7000-8000-000000000039",
+                          "nature": "syndic",
+                          "nom": "Claire Exemple"
+                        }
+                      ],
+                      "a_poster": [
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                          "nom": "Omar Exemple",
+                          "lots": [
+                            "C1"
+                          ]
+                        }
+                      ],
+                      "transmis_le": "2027-03-20T10:00:00+01:00"
                     }
-                  ],
-                  "a_poster": [
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000033",
-                      "nom": "Omar Exemple",
-                      "lots": [
-                        "C1"
-                      ]
+                  },
+                  "personne_effacee": {
+                    "summary": "Le syndic désigné est effacé depuis le vote : le PV vaut, son titre n'est pas préparé",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000014",
+                      "etat": "valide",
+                      "document": "0193f0a1-7c00-7000-8000-000000000024",
+                      "transmettre_avant_le": "2027-04-11",
+                      "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                      "titres_a_confirmer": [],
+                      "titres_non_prepares": [
+                        {
+                          "nature": "syndic",
+                          "nom": "Claire Exemple"
+                        }
+                      ],
+                      "a_poster": [
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                          "nom": "Omar Exemple",
+                          "lots": [
+                            "C1"
+                          ]
+                        }
+                      ],
+                      "transmis_le": "2027-03-20T10:00:00+01:00"
                     }
-                  ],
-                  "transmis_le": "2027-03-20T10:00:00+01:00"
+                  }
                 }
               }
             }
@@ -23530,6 +23580,39 @@
               "$ref": "#/components/schemas/TitrePrepare"
             },
             "description": "Les titres que ce PV prépare."
+          },
+          "titres_non_prepares": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "nature",
+                "nom"
+              ],
+              "properties": {
+                "nature": {
+                  "type": "string",
+                  "enum": [
+                    "coproprietaire",
+                    "membre_conseil",
+                    "commissaire_aux_comptes",
+                    "syndic",
+                    "syndic_provisoire",
+                    "administrateur_provisoire",
+                    "comptable_externe",
+                    "delegue"
+                  ],
+                  "example": "syndic"
+                },
+                "nom": {
+                  "type": "string",
+                  "example": "Claire Exemple",
+                  "description": "Le nom écrit dans le PV."
+                }
+              }
+            },
+            "description": "Les titres que ce PV donne et qui ne sont pas préparés : la fiche de la personne, ou de qui la représente, est effacée depuis le vote (A5, T10). Présent dans la seule réponse à la signature, s'il y en a."
           },
           "a_poster": {
             "type": "array",

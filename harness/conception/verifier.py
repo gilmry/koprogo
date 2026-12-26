@@ -73,6 +73,9 @@ INTERDITS = {
 }
 # La seule lecture qui rend une commune : entre homonymes, à l'administratrice (A5).
 COMMUNE = "GET /personnes"
+# La seule route dont le 503 a sa propre phrase. Son exemple est exigé ci-dessous.
+PANNE_A_PART = "POST /moi/effacement"
+
 # Ce que le contrat doit montrer par un exemple nommé, et le code du refus.
 EXEMPLES_EXIGES = {
     "POST /activation": {
@@ -175,6 +178,10 @@ EXEMPLES_EXIGES = {
     "POST /moi/effacement": {
         "422 titre_en_cours": "regle_non_respectee",
         "422 mandataire_de_lot": "regle_non_respectee",
+        "503 effacement_peut_etre_fait": "service_indisponible",
+    },
+    "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature": {
+        "200 personne_effacee": None,
     },
     "POST /acps/{acp}/ventes/{vente}/transfert": {
         "demande correction": None,
@@ -682,9 +689,9 @@ def comptes_mal_montres(api):
 
 
 def pannes_tues(api):
-    """Toute route dit la même chose quand le service ne répond pas."""
+    """Toute route dit la même chose quand le service ne répond pas, sauf l'effacement, qui a sa phrase (A5)."""
     for ou, op in operations(api):
-        if op["responses"].get("503") != {"$ref": "#/components/responses/Indisponible"}:
+        if court(ou) != PANNE_A_PART and op["responses"].get("503") != {"$ref": "#/components/responses/Indisponible"}:
             yield f"{ou} : pas de réponse 503 commune"
 
 

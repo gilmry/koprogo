@@ -257,3 +257,25 @@ Base : `3a8bb115`. Décidé par délégation du PO. Texte seul.
 ## Pas fait
 
 - Architecture, sécurité, stories et maquette : aux personas suivants. Rien n'est poussé.
+
+# 2026-12-26 : Product Manager, PV signé, restauration et effacement
+
+Base : `e9b256cc`. Décidé par délégation du PO.
+
+## Fait
+
+- **A5, T10, FR-024** : un PV signé nomme une personne effacée depuis le vote. Le PV vaut, seul le titre de cette personne n'est pas préparé.
+- **S5, FR-045, FR-050** : après une restauration, un geste qui vise une personne effacée depuis est signalé à part. Rien à refaire.
+- **A5, FR-045** : « Réussi » se répond une fois l'effacement sûr de survivre à une panne. Sinon 503, avec sa propre phrase. Ce qui reste ne se
+  dit que pour une réussite. La matrice le dit aussi.
+- **Contrat** : aucune route, aucun code nouveau. La réponse à la signature ne pouvait pas dire un titre non préparé : un champ facultatif,
+  `titres_non_prepares`, et un exemple. Le 503 de l'effacement a son exemple.
+- `harness/conception/verifier.py` exige ces deux exemples. Le 503 commun reste exigé de toutes les autres routes.
+
+## Comment c'est mesuré
+
+- Le gate `harness/ci.sh` est lancé sur ce commit. Son résultat est dans le compte rendu de la remise. `maquette` y est attendu rouge.
+
+## Pas fait
+
+- Architecture, sécurité, stories et maquette : aux personas suivants. Rien n'est poussé.

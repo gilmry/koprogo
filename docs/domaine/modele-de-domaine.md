@@ -124,6 +124,9 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
     confirme pas. Un mandat de syndic de plus de trois ans est refusé (M1) : le titre se prépare à nouveau, et
     le texte du refus le dit. (Décidé par délégation du PO) Si la pièce elle-même dit plus de trois ans, le
     titre se prépare pour trois ans. (Décidé par délégation du PO, à confirmer par un juriste)
+  - **Le PV nomme une personne effacée depuis le vote** (A5), ou représentée par elle : son titre n'est pas
+    préparé. Les autres titres du PV le sont. Si c'est le syndic désigné, l'ACP reste dans l'état d'avant :
+    sans syndic, ou avec le syndic en place. (Décidé par délégation du PO)
 
 Trois accès existent hors titre en cours, tous bornés : le **lien signé**, qui donne
 une seule pièce à un notaire ou à un prestataire, la **personne** qui consulte
@@ -323,6 +326,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     liens, ses codes et son second facteur ne servent plus. Tout se fait d'un seul coup, et la réponse est la
     dernière rendue. Refusé, il ne ferme rien. Rejoué après une restauration (S5), il ferme aussi les
     sessions. (Décidé par délégation du PO)
+  - **« Réussi »** : l'effacement le répond une fois sûr de survivre à une panne. Si cette attente échoue,
+    la réponse dit : « Votre effacement est peut-être déjà fait. Si vous ne pouvez plus vous connecter, il
+    l'est. » (Décidé par délégation du PO)
   - **Ce qui retient un effacement** : un titre en cours. Être le mandataire désigné d'un lot (B3) le
     retient aussi, même sans en être titulaire. L'effacement passe au jour où la désignation d'un autre
     mandataire prend effet, ou une fois la désignation finie (B3). Un titre ou une désignation dont le jour
@@ -332,9 +338,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     garde des pouvoirs (M2) ; clos, ou un nouveau syndic en fonction, il ne compte plus. Le refus dit
     laquelle des deux raisons joue : un titre, y compris de représentant ou de syndic échu, ou une
     désignation comme mandataire d'un lot. (Décidé par délégation du PO, à confirmer par un juriste)
-  - **Ce qui reste après un effacement** : la réponse le dit, avec la raison. Le nom écrit dans un PV reste :
-    le PV est un acte validé (A1), et la question est posée au juriste. (Décidé par délégation du PO, à
-    confirmer par un juriste)
+  - **Ce qui reste après un effacement** : réussi, la réponse le dit, avec la raison. Le nom écrit dans un
+    PV reste : le PV est un acte validé (A1), et la question est posée au juriste. (Décidé par délégation du
+    PO, à confirmer par un juriste)
   - **Un effacement est définitif.** Une fiche effacée ne reçoit plus ni courriel, ni adresse, ni nom
     corrigé, ni lien, ni titre, ni lot, ni désignation : mandataire, délégation, représentant, procuration,
     personne mise sur une liste. Cela vaut à la préparation comme à la confirmation, et pour la commande du
@@ -350,6 +356,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
       désignation. (Décidé par délégation du PO)
     - **Procuration encore valable** : elle ne sert plus si elle nomme une fiche effacée (G19). (Décidé par
       délégation du PO)
+    - **PV signé qui nomme une personne effacée depuis le vote** : la signature passe, le PV et ses
+      décisions restent valables. Seul le titre de cette personne n'est pas préparé, et la réponse le dit
+      (T10). (Décidé par délégation du PO)
 - **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
   authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
   (Proposé)
@@ -1276,12 +1285,12 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     - **Rouvrir l'accès** : mot de passe oublié, ou nouveau second facteur, comme d'ordinaire (T3). Une fiche
       dont le courriel avait changé n'en a plus, et son compte n'est plus ouvert : l'administrateur en saisit
       un autre (A5) ou, pour un administrateur, la commande. (Décidé par délégation du PO)
-  - **Après une restauration** : la commande liste à l'exploitant les fiches modifiées depuis la
-    sauvegarde (identifiants, geste, moment) ; il les transmet à l'administrateur, qui refait les gestes
-    utiles. Ces gestes sur les fiches peuvent se refaire après la réouverture. La même liste porte les
-    gestes de la commande qui ne se rejouent pas : un administrateur ajouté, son adresse corrigée, une pièce
-    effacée, un nom corrigé. L'exploitant les refait avant la réouverture. (Décidé par délégation du
-    PO)
+  - **Après une restauration** : la commande liste à l'exploitant les fiches modifiées depuis la sauvegarde
+    (identifiants, geste, moment) ; il les transmet à l'administrateur, qui refait les gestes utiles. Ces
+    gestes sur les fiches peuvent se refaire après la réouverture. La même liste porte les gestes de la
+    commande qui ne se rejouent pas : un administrateur ajouté, son adresse corrigée, une pièce effacée, un
+    nom corrigé. L'exploitant les refait avant la réouverture, sauf les gestes qui visent une personne
+    effacée depuis : la liste les signale à part, et il n'y a rien à refaire. (Décidé par délégation du PO)
 - **S6.** Il agit sans titre, puisqu'il n'en a pas. Cela ne vaut que pour ce qu'il
   inscrit, ou pendant un dépannage. Sans titre, toute autre personne est refusée. (PO)
 

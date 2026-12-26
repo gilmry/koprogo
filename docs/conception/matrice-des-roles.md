@@ -361,7 +361,7 @@ seule chose. Une fois le compte ouvert, la personne seule change son courriel et
 [sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir).
 
 **Demander l'effacement** : avec un code récent. Réussi, il ferme aussitôt toutes les sessions de la personne ; ses liens, ses
-codes et son second facteur ne servent plus. Refusé, il ne ferme rien. La réponse dit ce qui reste, et pourquoi (A5).
+codes et son second facteur ne servent plus. Refusé, il ne ferme rien. Réussi, la réponse dit ce qui reste, et pourquoi (A5).
 Représenter une société dans un titre (T8), ou garder des pouvoirs sous un mandat de syndic échu (M2), le retient comme un titre en cours.
 Être le mandataire désigné d'un lot (B3) le retient aussi, même sans titre en cours. (Décidé par délégation du PO, à confirmer par
 un juriste)

@@ -1126,6 +1126,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Le PV reprend présences, quorum, majorités et noms des opposants et des abstenus.
   - Il est imprimé, signé, puis déposé signé. Les décisions entrent au registre et
     partent à tous sous trente jours.
+  - **Personne effacée depuis le vote** (FR-045) : la signature passe, le PV et ses décisions restent
+    valables. Seul le titre de cette personne n'est pas préparé, et la réponse le dit. Si c'est le syndic
+    désigné, l'ACP reste dans l'état d'avant : sans syndic, ou avec le syndic en place. (Décidé par
+    délégation du PO)
   - Avant le PV transmis, Bruno, qui tient la séance, relit les votes notés pour corriger une
     erreur. Ensuite, chaque vote ne montre à tous que ses totaux et les noms que dit le PV.
     (Décidé par délégation du PO)
@@ -1134,8 +1138,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Tests** :
   - `@happy` : votes relus, puis PV complet, signé et transmis ; Nadia relit son vote « pour ».
   - `@negative` : validation sans la pièce signée.
-  - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est signalé ;
-    copropriétaire parti avant la fin, le PV se dépose sans sa signature.
+  - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est signalé ; copropriétaire parti
+    avant la fin, le PV se dépose sans sa signature ; Claire, élue syndic, est effacée avant la signature :
+    le PV passe, la réponse dit que son titre n'est pas préparé, celui de Paul au conseil l'est, et Bruno
+    reste syndic.
   - `@security` : un PV validé ne se modifie pas, même par le syndic ; Nadia ne lit aucun vote
     nommé avant le PV transmis ; ensuite, personne ne lit qui d'autre a voté pour, ni le
     syndic, ni Sofia en dépannage.
@@ -2199,8 +2205,11 @@ lots.
       codes et son second facteur ne servent plus. Tout se fait d'un seul coup, et la réponse est la
       dernière rendue. Rejoué après une restauration, il ferme aussi les sessions. (Décidé par délégation du
       PO)
-    - La réponse dit ce qui reste, et pourquoi. Le nom écrit dans un PV reste : le PV est un acte validé.
-      (Décidé par délégation du PO, à confirmer par un juriste)
+    - Il répond « Réussi » une fois sûr de survivre à une panne. Si cette attente échoue, la réponse est
+      503, avec sa propre phrase : « Votre effacement est peut-être déjà fait. Si vous ne pouvez plus vous
+      connecter, il l'est. » (Décidé par délégation du PO)
+    - Réussi, la réponse dit ce qui reste, et pourquoi. Le nom écrit dans un PV reste : le PV est un acte
+      validé. (Décidé par délégation du PO, à confirmer par un juriste)
     - **Il est définitif.** La fiche effacée ne reçoit plus ni courriel, ni adresse, ni nom corrigé, ni
       lien, ni titre, ni lot, ni désignation : mandataire, délégation, représentant, procuration, personne
       mise sur une liste. Cela vaut à la préparation comme à la confirmation. Un geste qui la vise ainsi est
@@ -2232,7 +2241,8 @@ lots.
     (identifiants, geste, moment) ; il les transmet à l'administratrice, qui refait les gestes utiles, au
     besoin après la réouverture. La même liste porte les gestes de la commande qui ne se rejouent pas
     (FR-050) : administratrice ajoutée, son adresse corrigée, pièce effacée, nom corrigé. L'exploitant les
-    refait **avant** la réouverture, et le confirme à la commande. (Décidé par délégation du PO)
+    refait **avant** la réouverture, et le confirme à la commande, sauf les gestes qui visent une personne
+    effacée depuis : la liste les signale à part, et il n'y a rien à refaire. (Décidé par délégation du PO)
   - Un nom mal écrit se corrige par la commande du serveur (FR-050), pas par la personne ni par Sofia. Les
     actes validés et les PV gardent le nom d'alors. (Décidé par délégation du PO)
 - **Tests** :
@@ -2250,22 +2260,25 @@ lots.
     service rouvre, puis Sofia refait le geste ; Rosa ajoutée comme administratrice et son adresse corrigée
     après la sauvegarde : les deux gestes sont dans la liste, l'exploitant les refait et les confirme, puis
     le service rouvre ; pièce effacée et nom d'Omar corrigé après la sauvegarde : même liste, même suite ;
-    rien depuis la sauvegarde, la liste est vide et le dit ; sauvegarde d'avant la clôture du titre de
-    Bruno, son titre est clos à la réouverture ; de même pour la délégation d'Anne ; titre de Claire inscrit
-    depuis, il s'inscrit de nouveau ; Nadia n'avait plus de lot, son accès à l'ACP est fermé, et A2 attend
-    un nouveau constat ; mot de passe de Paul changé depuis, il passe par « mot de passe oublié » ; second
-    facteur de Bruno retiré ou remplacé depuis, il en prépare un nouveau ; courriel de Nadia changé depuis,
-    sa fiche n'en a plus, Sofia en saisit un autre et le nouveau lien ouvre le compte ; courriel de Sofia
-    changé depuis, la commande le ressaisit ; Ève désignée ensuite mandataire de C2 à la place de Nadia : la
-    même demande d'effacement passe au jour où cette désignation prend effet, et reste refusée la veille ;
-    de même si Ève et Marc, qui avaient désigné Nadia, vendent C2 ; titre inscrit, ou désignation, qui
-    commence le mois suivant, l'effacement est refusé dès aujourd'hui ; Claire, sans titre à son nom,
-    représente la société syndic des Tilleuls : son effacement est refusé, « titre_en_cours », de même si ce
-    titre commence le mois suivant ; ce titre clos, et le nouveau nommant une autre personne, l'effacement
-    de Claire passe et celui de cette personne est refusé ; Bruno, sans lot, a son mandat de syndic échu et
-    sans successeur : son effacement est refusé, « titre_en_cours », puis passe une fois ce mandat clos ; de
-    même une fois Claire en fonction ; Nadia, effacée, achète un autre lot : Sofia l'inscrit de nouveau,
-    avec le même courriel, c'est accepté, et « toutes mes données » ne montre rien d'avant l'effacement.
+    Rosa ajoutée, puis effacée, après la sauvegarde : l'ajout est signalé à part, et le service rouvre sans
+    lui ; effacement de Nadia qui n'est pas encore sûr de survivre à une panne : 503, avec sa phrase, sans
+    dire ce qui reste ; rien depuis la sauvegarde, la liste est vide et le dit ; sauvegarde d'avant la
+    clôture du titre de Bruno, son titre est clos à la réouverture ; de même pour la délégation d'Anne ;
+    titre de Claire inscrit depuis, il s'inscrit de nouveau ; Nadia n'avait plus de lot, son accès à l'ACP
+    est fermé, et A2 attend un nouveau constat ; mot de passe de Paul changé depuis, il passe par « mot de
+    passe oublié » ; second facteur de Bruno retiré ou remplacé depuis, il en prépare un nouveau ; courriel
+    de Nadia changé depuis, sa fiche n'en a plus, Sofia en saisit un autre et le nouveau lien ouvre le
+    compte ; courriel de Sofia changé depuis, la commande le ressaisit ; Ève désignée ensuite mandataire de
+    C2 à la place de Nadia : la même demande d'effacement passe au jour où cette désignation prend effet, et
+    reste refusée la veille ; de même si Ève et Marc, qui avaient désigné Nadia, vendent C2 ; titre inscrit,
+    ou désignation, qui commence le mois suivant, l'effacement est refusé dès aujourd'hui ; Claire, sans
+    titre à son nom, représente la société syndic des Tilleuls : son effacement est refusé,
+    « titre_en_cours », de même si ce titre commence le mois suivant ; ce titre clos, et le nouveau nommant
+    une autre personne, l'effacement de Claire passe et celui de cette personne est refusé ; Bruno, sans
+    lot, a son mandat de syndic échu et sans successeur : son effacement est refusé, « titre_en_cours »,
+    puis passe une fois ce mandat clos ; de même une fois Claire en fonction ; Nadia, effacée, achète un
+    autre lot : Sofia l'inscrit de nouveau, avec le même courriel, c'est accepté, et « toutes mes données »
+    ne montre rien d'avant l'effacement.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
     remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
     restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; un
@@ -2463,7 +2476,8 @@ lots.
     personne reste un constat (FR-043) ou un autre titre (FR-004), jamais cette commande.
   - La commande refuse tout geste sur une fiche effacée, et le dit (FR-045). (Décidé par délégation du PO)
   - Après une restauration, l'exploitant refait ces deux gestes avant la réouverture, comme l'ajout d'une
-    administratrice et son adresse corrigée. Un second facteur retiré est rejoué (FR-045).
+    administratrice et son adresse corrigée, sauf les gestes qui visent une personne effacée depuis :
+    signalés à part, rien à refaire. Un second facteur retiré est rejoué (FR-045).
   - KoproGo conseille d'avoir deux administratrices, sans l'imposer. La commande le rappelle quand elle
     crée la première, et quand elle retire le second facteur de l'unique administratrice.
   - Bruno ne peut plus agir comme syndic tant qu'il n'a pas préparé un nouveau second facteur. Il lit
