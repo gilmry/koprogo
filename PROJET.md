@@ -40,12 +40,12 @@ kit-origine: —
 
 ## Position courante
 
-- **Phase / étape** : A, conception. Étape 5, validation croisée. PASS, 99 sur 100, sur `acbe7fef`, sans réfutation.
-  Dix remarques, aucune ne bloquait. **La conception a changé depuis** : une relecture ciblée reste à faire, son verdict remplacera celui-ci.
+- **Phase / étape** : A, conception. Étape 5, validation croisée. **CONCERNS, 96 sur 100**, sur `6d267a14`, une réfutation.
+  Ce verdict remplace le PASS 99 du même jour. La réfutation est en cours de correction, puis de relecture.
 - **Fait depuis** : le PO a relu les points ouverts le 2026-12-26. Le délai de quinze jours d'un nouveau syndic est
   supprimé, le reste est gardé. Modèle, PRD, contrat, matrice, architecture, ADR, sécurité, stories
   et maquette suivent. Puis : ordre des titulaires d'un lot, fiche effacée définitive, session relue sous les verrous.
-- **Prochaine action attendue** : ajuster la maquette, relire ce qui a changé (Validateur). Ensuite, relire les cinq choix venus après ses réponses, puis donner ou non l'accord écrit pour le code (PO).
+- **Prochaine action attendue** : corriger la réfutation, la faire relire (Validateur). Ensuite, relire les cinq choix venus après ses réponses, puis donner ou non l'accord écrit pour le code (PO).
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -66,7 +66,7 @@ kit-origine: —
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures et cinq précisions gardées par le PO le 2026-12-26 |
 | [Epics et stories](docs/conception/stories/README.md) | 132 stories. Les 120 premières ont été relues par le Validateur ; les reprises et les 12 neuves du 2026-12-26 sont à relire |
-| [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 99 sur 100, sur `acbe7fef`. À compléter par une relecture ciblée : la conception a changé depuis |
+| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-26, 96 sur 100, sur `6d267a14`. Une réfutation, à corriger puis à relire |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine](https://doc.koprogo.com/vitrine/) | v1 en ligne le 2026-12-24 (PR #1177), v2 le 2026-12-26 (PR #1179) |
 
@@ -137,7 +137,7 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 ### 🟡 Tranchés par délégation du PO
 
 Le PO a délégué ces choix. Il les a acceptés comme base de travail le 2026-12-26, sans les valider un à un, sauf les
-lectures, qu'il a gardées. Les quatre derniers sont venus après. Il peut revenir sur chacun.
+lectures, qu'il a gardées. Les cinq derniers sont venus après et attendent sa réponse. Il peut revenir sur chacun.
 
 | Point | Choix | À confirmer par |
 |---|---|---|
@@ -158,6 +158,7 @@ lectures, qu'il a gardées. Les quatre derniers sont venus après. Il peut reven
 | Représenter une société dans un titre | retient l'effacement et compte pour les annonces (T8) | un juriste |
 | Mandat de syndic échu sans successeur | compte comme en cours pour l'effacement et les annonces (M2) | un juriste |
 | Titre pour soi (S3) | l'administratrice n'en inscrit ni n'en confirme aucun, même comme représentante d'une société | — |
+| Fiche effacée (A5) | définitif : elle ne reçoit plus rien, et qui revient a une fiche neuve | un juriste |
 
 ## Journal
 
@@ -206,3 +207,5 @@ lectures, qu'il a gardées. Les quatre derniers sont venus après. Il peut reven
   remarques. Il reste la réponse du PO sur quatre choix et son accord.
 - 2026-12-26 : après cette validation, ordre des titulaires, fiche effacée et sessions sous verrou écrits par délégation.
   120 stories deviennent 132. Il reste la maquette, la relecture ciblée, la réponse du PO sur cinq choix et son accord.
+- 2026-12-26 : maquette ajustée. Relecture ciblée sur `6d267a14` : CONCERNS, 96 sur 100, une réfutation. L'architecture est
+  corrigée, et le gate contrôle les verrous de chaque route qui écrit. Il reste la sécurité, les stories et la relecture.

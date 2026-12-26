@@ -17,3 +17,5 @@
 - **Après la validation du soir** (PASS 99 sur `acbe7fef`, `607f8bbc`) : remarques 3 et 4 corrigées ici. Les huit autres vont aux personas.
 - **Après cette validation** : la conception a changé (ordre des titulaires, fiche effacée, sessions sous verrou). `PROJET.md` et
   `ROADMAP.md` le disent, avec 132 stories et un cinquième choix en attente du PO. La relecture ciblée reste à faire.
+- **Relecture ciblée** : CONCERNS 96 sur `6d267a14` (`d4aa8e77`), une réfutation. Remarques 1 et 2 corrigées ici : la maquette est dite
+  ajustée, et les cinq choix en attente ont chacun leur ligne. La réfutation et les autres remarques vont aux personas.
