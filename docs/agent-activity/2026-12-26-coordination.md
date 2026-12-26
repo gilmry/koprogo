@@ -9,3 +9,5 @@
 - **Rien de neuf validé par le PO** : aucune règle, aucun droit, aucune route ne change.
 - **Trouvé en route, par le Scrum Master** : la phrase du lien demandé a deux textes, un dans le modèle et le PRD, un dans le
   contrat. Choix par délégation du PO : le modèle fait foi, le contrat le suit.
+- **Après la seconde validation** (PASS 97 sur `6c0693bb`, `4ca04c90`) : remarque 1 corrigée. `PROJET.md` et `ROADMAP.md` disent
+  que le modèle, le PRD et le contrat portent des règles décidées par délégation, et les mettent en attente du PO.

@@ -40,12 +40,11 @@ kit-origine: —
 
 ## Position courante
 
-- **Phase / étape** : A, conception. Étape 5, validation croisée. La dernière écrite est PASS, 98 sur 100, sur `9fe26224`,
-  sans réfutation. Ses six remarques sont corrigées depuis : le Validateur ne les a pas encore relues.
+- **Phase / étape** : A, conception. Étape 5, validation croisée. La dernière écrite est PASS, 97 sur 100, sur `6c0693bb`,
+  sans réfutation. Les six remarques d'avant sont fermées. Sept nouvelles, aucune ne bloque.
 - **Fait depuis** : maquette v2 de tous les écrans, ajustée aux 120 stories et mise en ligne dans la vitrine. L'architecture, les
   ADR, la sécurité et la matrice disent ce que l'accord du PO couvre, et ce qui reste à relire.
-- **Prochaine action attendue** : relire les corrections (Validateur), puis relire les points ouverts (PO). Aucun code avant
-  l'accord écrit du PO.
+- **Prochaine action attendue** : relire les points ouverts (PO). Aucun code avant son accord écrit.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -53,10 +52,10 @@ kit-origine: —
 | Livrable | État |
 |---|---|
 | [Registre des normes](docs/domaine/normes.md) | rédigé, à relire par un juriste |
-| [Modèle de domaine](docs/domaine/modele-de-domaine.md) | signé le 2026-12-24, complété après D1 à D14, à relire par un juriste et un comptable |
+| [Modèle de domaine](docs/domaine/modele-de-domaine.md) | signé le 2026-12-24. Complété après D1 à D14, puis par des règles décidées par délégation, à relire par le PO, un juriste et un comptable |
 | [Product brief](docs/conception/product-brief.md) | version 2 validée le 2026-12-24 |
-| [PRD de la 0.1.0](docs/conception/prd.md) | validé le 2026-12-24, complété après D1 à D14 |
-| [Contrat d'API](openapi/koprogo.openapi.json) | rédigé, 80 points d'API, suit le PRD |
+| [PRD de la 0.1.0](docs/conception/prd.md) | validé le 2026-12-24. Complété après D1 à D14, puis par délégation, à relire par le PO |
+| [Contrat d'API](openapi/koprogo.openapi.json) | rédigé, 80 points d'API, suit le PRD, à relire par le PO avec lui |
 | [ADR 0062, ACP souveraine](docs/adr/0062-acp-souveraine-acces-par-qualite-ou-mandat.md) | signé le 2026-12-24 |
 | [ADR 0063, reprise de l'ancien KoproGo](docs/adr/0063-reprise-de-l-ancien-koprogo.md) | signé le 2026-12-24 |
 | [Architecture](docs/conception/architecture.md) | texte du 2026-12-24 accepté, modifié depuis par délégation. [Sections à relire par le PO](docs/conception/architecture.md#ce-que-laccord-du-po-couvre) |
@@ -66,7 +65,7 @@ kit-origine: —
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures et cinq précisions à relire par le PO |
 | [Epics et stories](docs/conception/stories/README.md) | 120 stories, reprises le 2026-12-25, relues par le Validateur, à accepter par le PO |
-| [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 98 sur 100, sur `9fe26224`. Six remarques corrigées depuis, à relire |
+| [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 97 sur 100, sur `6c0693bb`. Sept remarques, aucune ne bloque |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine](https://doc.koprogo.com/vitrine/) | v1 en ligne le 2026-12-24 (PR #1177), v2 le 2026-12-26 (PR #1179) |
 
@@ -90,7 +89,11 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
     La [liste](docs/conception/matrice-des-roles.md#lectures-à-relire-par-le-po) dit ce que
     change un non.
 
-- **Point** : architecture et ADR 0064, 0065, 0066, 0068 à 0071, modifiés depuis l'accord du 2026-12-24.
+- **Point** : règles ajoutées par délégation au modèle, au PRD et au contrat depuis l'accord du 2026-12-24.
+  - **Question** : les accepter ? Dans le modèle et le PRD, elles portent « décidé par délégation du PO ». La
+    [validation](docs/conception/validation.md) dit lesquelles relire d'abord.
+
+- **Point** : architecture, sécurité et ADR 0064, 0065, 0066, 0068 à 0071, modifiés depuis l'accord du 2026-12-24.
   - **Question** : accepter ces changements ? La
     [liste](docs/conception/architecture.md#ce-que-laccord-du-po-couvre) les donne section par section.
 
@@ -189,3 +192,5 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
   validation complète et l'accord du PO.
 - 2026-12-26 : maquette v2 ajustée et mise en ligne. Validation complète sur `9fe26224` : PASS, 98 sur 100, aucune
   réfutation. Ses six remarques sont corrigées. Il reste leur relecture, puis celle du PO et son accord.
+- 2026-12-26 : validation croisée rejouée sur `6c0693bb` : PASS, 97 sur 100, aucune réfutation, sept remarques. Il reste la
+  relecture du PO et son accord.
