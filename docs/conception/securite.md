@@ -1,7 +1,11 @@
 # Sécurité de la 0.1.0 : flux, exigences et tests
 
-- **Statut** : proposé le 2026-12-24. Les choix techniques sont pris **par délégation du PO**. Rien ici n'ajoute ni ne
-  retire un droit. Les questions qui en demandaient un sont au [§ 7](#7-trois-questions-tranchées).
+- **Statut** : proposé le 2026-12-24, complété jusqu'au 2026-12-25. Le PO n'a pas signé cette page. Ses choix sont décidés **par
+  délégation du PO, à relire par le PO**, sauf ceux que [`PROJET.md`](../../PROJET.md) inscrit à son nom. Des lectures ont été
+  ouvertes par délégation : elles sont dans la [liste à relire](matrice-des-roles.md#lectures-à-relire-par-le-po). Quatre questions
+  sont au [§ 7](#7-quatre-questions-tranchées).
+- **Comptes à jour** : quatorze gestes sensibles, 28 exigences, citations relevées dans les 120 stories
+  ([§ 5](#de-la-menace-à-la-story)). Les lignes qui suivent sont l'historique : chacune dit l'état de son jour.
 - **Corrigé le 2026-12-24 par l'Architecte** : les faits que le modèle, le PRD et le contrat ont changés depuis (§ 5, 6
   et 7). Aucune exigence n'est affaiblie.
 - **Repris le 2026-12-24 après la validation croisée, par l'architecte sécurité** : coordonnées à inscrire, titulaires
@@ -16,8 +20,8 @@
 - **Repris le 2026-12-25 par l'architecte sécurité (quatrième passe)** : constat, confirmation, délai d'un nouveau titre de syndic,
   titulaires et acte de base, nom corrigé sur pièce, flux de la commande. Le § 5 écrit par l'Architecte est relu. Aucun numéro neuf.
 - **Repris le 2026-12-25 par l'architecte sécurité (cinquième passe)** : titre préparé, acte de base, mandataire, fiche d'une
-  administratrice, courriel d'un syndic, annonces, treize gestes sensibles, flux et rejeu. § 2, 3 et 8 refaits. Aucun numéro
-  neuf, aucune exigence affaiblie. La table des stories n'est pas recomptée : les stories n'ont pas encore été reprises.
+  administratrice, courriel d'un syndic, annonces, gestes sensibles (treize alors, quatorze depuis), flux et rejeu. § 2, 3 et 8
+  refaits. Aucun numéro neuf, aucune exigence affaiblie. La table des stories a été relevée ensuite, sur les 120 stories.
 - **Complété le 2026-12-25 par l'architecte sécurité (sixième passe)** : la pièce d'un acte de base, qui la cite et qui la lit (§ 5).
   Lecture à relire par le PO. Aucun numéro neuf.
 - **Complété le 2026-12-25 par l'Architecte**, d'après les écrans de la maquette v2 et l'avis de l'architecte sécurité : ce qui
@@ -662,7 +666,7 @@ non par personne ; deux dépôts en même temps dépassent ensemble le quota.
 
 ### Séance sans syndic (SEC-003, SEC-018)
 
-Règles : M7, M21. La décision est au [§ 7, question D](#7-trois-questions-tranchées).
+Règles : M7, M21. La décision est au [§ 7, question D](#7-quatre-questions-tranchées).
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
@@ -740,7 +744,7 @@ n'existe.
 | SEC-027, jugement et paiement contre-passé | annonces `decision_annulee` et `paiement_contre_passe` | fait : modèle A7 et C16, PRD, contrat |
 | SEC-007, pièce retirée et nom corrigé | commande du serveur, aucune route ; flux de la commande vers le stockage | fait : PRD, contrat (natures d'annonce), architecture § 9 bis, ADR 0069. La table du § 4 est à jour |
 | SEC-016, un seul moyen | `porteur` retiré | fait : contrat |
-| SEC-017, bornes | tout ce qui s'envoie est borné, et les pages | fait : contrat. Trois chiffres fixés au [§ 5](#5-ce-que-chaque-test-doit-voir). Le refus 429 des routes et le refus de quota au dépôt y sont aussi |
+| SEC-017, bornes | tout ce qui s'envoie est borné, et les pages | fait : contrat. Quatre chiffres fixés au [§ 5](#5-ce-que-chaque-test-doit-voir). Le refus 429 des routes et le refus de quota au dépôt y sont aussi |
 | SEC-018, gestes sensibles | `second_facteur_requis`, `code_recent_requis` ; comptable externe compris ; changer son courriel et rembourser un avoir aussi | fait : contrat, sur les quatorze routes du [§ 5](#5-ce-que-chaque-test-doit-voir), et gate ; ADR 0069 |
 | SEC-020, écrans de la maquette v2 | adresse d'un recommandé sans syndic, liste sans syndic suivant, commune entre homonymes, `a_poster` avec les lots | fait : modèle M6, M21, A5 et S4, PRD, matrice, contrat, ADR 0065. À relire par le PO |
 | SEC-003, nom d'un acte à la preuve rompue | rendu selon la règle qui ouvre l'acte | fait : modèle A1, FR-041, contrat, ADR 0065 |
@@ -761,11 +765,11 @@ n'existe.
 | SEC-027 | geste sensible nommé en premier dans le courriel groupé | fait : PRD |
 | SEC-028 | flux de la commande, du journal et de l'horloge écrits au [§ 4](#4-segmentation-des-flux) | exigence écrite : architecture § 9, ADR 0071. À prouver par Sluis |
 
-## 7. Trois questions tranchées
+## 7. Quatre questions tranchées
 
 Tranchées le 2026-12-24 **par délégation du PO**, chaque fois pour l'option recommandée. Le PO ne les a pas validées une à
-une. B et C ouvrent une lecture : elles sont
-[à relire par le PO](matrice-des-roles.md#lectures-à-relire-par-le-po).
+une : les quatre sont à relire par le PO. B et C ouvrent une lecture, inscrite dans la
+[liste à relire](matrice-des-roles.md#lectures-à-relire-par-le-po).
 
 **A. Un délai avant d'utiliser un nouveau compte de l'ACP.** Il retarde un geste du syndic. Règle C1.
 
