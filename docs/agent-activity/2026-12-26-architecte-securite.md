@@ -120,3 +120,11 @@ Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
 - **Effacement et restauration** : réponse, rejeu par la liste des clés détruites, liste à refaire. Un délai de garde est à convenir avec Sluis.
 - **Citations à ajouter** en plus des précédentes : SEC-005 en 3.4, SEC-009 et SEC-020 en 4.9, SEC-014 en 1.25.
 - Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.
+
+# 2026-12-26 : session de qui agit, liens de vente, mot de passe oublié
+
+- **Base** : `9223dab0`. **Demande** : relire ce commit et aligner `securite.md` sur les ADR 0065 et 0069.
+- **Session de qui agit et liens de vente** : une table neuve au § 5, avec ses défauts.
+- **Mot de passe oublié** : réponse, limite, demande gardée, suite. Tests ajoutés à la table des sessions et des liens.
+- **Citations à ajouter** en plus des précédentes : SEC-005 en 1.3, 1.6, 1.9, 1.10, 1.16, 2.4, 4.15, 6.5 et 6.12 ; SEC-009 en 6.5.
+- Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.
