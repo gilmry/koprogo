@@ -93,3 +93,34 @@ Aucun écran n'est touché. Le compte de départ est celui de `4ca994d9`, qui ca
 - Les stories : au Scrum Master. Les écrans : au Chercheur UX.
 - Aucun code, donc aucune règle d'accès n'est prouvée. Ni juriste, ni comptable. Rien n'est poussé.
 - La section ajoutée au § 5 de la sécurité est à relire par l'architecte sécurité.
+
+# 2026-12-26 : sept défauts trouvés par les écrans
+
+- **Base** : `dd78c410`. **Demande** : les corriger avant la validation complète. Choix décidés par délégation du PO, à relire par le PO.
+
+## Fait
+
+| Défaut | Correction |
+|---|---|
+| Bruno déposait une pièce et rendait un avoir en mai, après la fin de son mandat | dans l'exemple, c'est Claire, syndic depuis le 1er avril. Aucune date, aucun montant, aucune règle ne change |
+| `recu_le` ambigu pour un remboursement | sa description dit : la date du mouvement, reçu ou rendu |
+| Le dossier ouvert et la remise refusée ne nommaient pas les mêmes manques | les deux nomment les sinistres et les litiges ; la remise acceptée explique les deux |
+| Accès fermé, courriel changé : textes différents de `securite.md` | ceux de `securite.md`, aux dates près |
+| Demande écrite et confirmation absentes ensemble | un seul refus, `autre_compte_sans_preuve`, nomme les deux : C19, FR-034, story 5.14, contrat |
+| Gate `maquette` encore dit facultatif | ADR 0068, treizième amendement ; architecture, `PROJET.md` et commentaires de `harness/` |
+
+- Trois contrôles de plus dans le gate `conception`, chacun avec son défaut planté : geste hors mandat, remise contredite, texte d'annonce.
+- La maquette v2 a une scène de plus, « Il manque deux preuves à la fois ». Claire y retrouve une pièce que Bruno a déposée en mars.
+
+## Prouvé
+
+- Avant correction, le gate était rouge sur six écarts nommés, plus l'exemple exigé absent. Après : 257 tests et tous les contrôles verts.
+- `jouer.js`, complet : 453 scènes, 2678 refus joués, 8846 écrans contrôlés à 360 et 1280 px, 0 défaut. `couverture.py` : 917 sur 917.
+- `navigation.js` : 451 scènes, 49 vues, 0 défaut.
+
+## Pas fait
+
+- Les films et `site/vitrine/v2-apres-conception` ne bougent pas : ils montrent encore les anciens exemples.
+- `champ` ne désigne qu'un champ. Le refus nomme les deux preuves dans son texte, et l'écran n'entoure que la demande écrite.
+- Dans la maquette, le parcours 10 se passe sans changement de syndic : Bruno, en mandat jusqu'en 2028, y rend l'avoir en mai.
+- Rien n'est poussé.

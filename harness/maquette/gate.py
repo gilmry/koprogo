@@ -30,8 +30,8 @@ def juger(resultats, obligatoire):
     if obligatoire:
         return ROUGE, f"maquette : ROUGE, {' et '.join(rouges)}"
     return INFORME, (
-        f"maquette : ROUGE, {' et '.join(rouges)}. PAS ENCORE OBLIGATOIRE : les écrans suivent un contrat plus ancien. "
-        "Ce gate le devient après la passe du Chercheur UX (ADR 0068, onzième amendement)."
+        f"maquette : ROUGE, {' et '.join(rouges)}. PAS ENCORE OBLIGATOIRE : OBLIGATOIRE a été remis à faux "
+        "dans harness/maquette/gate.py (ADR 0068, treizième amendement)."
     )
 
 

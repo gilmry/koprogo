@@ -649,7 +649,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 |---|---|---|
 | `secrets` | aucun secret dans le dépôt | déjà |
 | `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; codes de refus cités par les documents ; raison et champ de chaque refus ; un nom à côté de chaque personne, et rien de plus ; états montrés d'une assemblée, des comptes, d'une vente, d'une passation et de la preuve ; code récent sur chacun des quatorze gestes sensibles de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; douze parcours joués sur le contrat et la matrice, où qui prépare un titre ne le confirme pas et qui écrit un acte de base ne le valide pas ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
-| `maquette` | la maquette v2 montre chaque point d'API, refus, rôle, état et étape du contrat, sans navigateur. **Pas encore obligatoire** : il le devient après la passe du Chercheur UX ([ADR 0068](../adr/0068-contrat-d-api-materialise.md)) | déjà, il informe |
+| `maquette` | la maquette v2 montre chaque point d'API, refus, rôle, état et étape du contrat, sans navigateur. **Obligatoire** depuis que les écrans suivent la conception finale ([ADR 0068](../adr/0068-contrat-d-api-materialise.md#treizième-amendement-du-2026-12-25)) | déjà |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
 | `contrat`, `conformite` | code, écran et serveur suivent le contrat | squelette |

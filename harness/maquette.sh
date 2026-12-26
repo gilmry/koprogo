@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Gate `maquette` : ce que la maquette v2 a montré, comparé au contrat, à la matrice, aux parcours et aux stories.
 # Sans navigateur ni réseau : il lit la trace que `jouer.js` a enregistrée, et dit si elle est périmée.
-# Sortie 0 : vert. Sortie 3 : rouge, et pas encore obligatoire, voir harness/maquette/gate.py. Tout autre code : rouge.
+# Obligatoire. Sortie 0 : vert. Tout autre code : rouge. Le code 3 ne sort que si OBLIGATOIRE est remis à faux dans
+# harness/maquette/gate.py.
 set -euo pipefail
 racine="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 docker run --rm --memory 1g --network none -v "$racine":/depot:ro -w /depot/harness/maquette \

@@ -75,7 +75,7 @@ kit-origine: —
 
 Phase A : `bash harness/ci.sh` joue `secrets`, `conception` (contrat, traçabilité,
 stories, matrice des rôles, parcours, calculs des exemples, montants des documents, liens) et `maquette`
-(couverture de la maquette v2, affichée, pas encore obligatoire). Les gates du code arrivent avec le kit, en phase B.
+(couverture de la maquette v2). Les trois sont obligatoires. Les gates du code arrivent avec le kit, en phase B.
 
 ## Cible de déploiement
 
