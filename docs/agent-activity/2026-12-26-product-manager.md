@@ -112,3 +112,22 @@ Base : `0e5ecee2`. Tranché par la coordination, par délégation du PO, à conf
 
 - Aucune règle écrite ne dit comment un appel parvient à un mandataire sans titre dans l'ACP.
 - Stories, `architecture.md`, ADR, `securite.md`, maquette et site : aux personas suivants. Rien n'est poussé.
+
+# 2026-12-26 : Product Manager, titre à venir et désignation finie
+
+Base : `30c32457`. Tranché par la coordination, par délégation du PO. Le premier point est à confirmer par un juriste.
+
+## Fait
+
+- **A5, FR-045** : un titre ou une désignation dont le jour d'effet est à venir retient l'effacement. Un `@edge`.
+- **B3, FR-013** : une désignation finie ne reprend jamais. Un `@edge`.
+- **Contrat** : le refus `titre_en_cours` disait « encore en cours », faux pour un titre à venir. Il dit « Un titre est en cours, ou à venir. »
+
+## Comment c'est mesuré
+
+- Un titre à venir existe : le modèle (§ 4) et l'état `a_venir` du contrat. Pour une désignation, aucun texte ne refuse un jour à venir.
+- `bash harness/ci.sh` : `secrets` et `conception` verts. `maquette` rouge : trace périmée, et refus dont elle n'a pas encore le texte.
+
+## Pas fait
+
+- Architecture, sécurité, stories et maquette : aux personas suivants. Rien n'est poussé.

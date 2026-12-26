@@ -744,7 +744,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     (FR-043), dans trois cas : aucun de ceux qui l'ont donnée n'est encore titulaire ; un seul titulaire
     reste, sans droit partagé ; le mandataire était titulaire du lot et ne l'est plus. Sinon, elle ne change
     pas. Si le lot reste partagé, sa participation est suspendue jusqu'à une nouvelle désignation. (Décidé
-    par délégation du PO, à confirmer par un juriste)
+    par délégation du PO, à confirmer par un juriste) Une désignation finie ne reprend jamais, même si un
+    ancien titulaire revient : il en faut une nouvelle. (Décidé par délégation du PO)
   - **Limites de la 0.1.0** : un mandataire sans titre dans l'ACP n'y a aucun accès, et un mandataire ne
     renonce pas dans le produit. Les titulaires en désignent un autre. (Décidé par délégation du PO, à
     confirmer par un juriste)
@@ -834,7 +835,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     part à Lin : Ève reste mandataire ; mandataire jamais titulaire, Marc seul vend sa part à Lin, il le
     reste, puis Ève vend la sienne, la désignation est finie ; vente du 15 juin confirmée le 25, la
     désignation est finie au 15 juin ; correction des premiers titulaires, Ève et Marc remplacés par Ida et
-    Lin, leur mandataire jamais titulaire ne l'est plus, et les votes déjà donnés restent.
+    Lin, leur mandataire jamais titulaire ne l'est plus, et les votes déjà donnés restent ; Ève, mandataire,
+    vend sa part à Lin puis la rachète : sa désignation ne reprend pas, et C2 reste suspendu jusqu'à une
+    nouvelle.
   - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce ; Sofia ne lit aucune
     autre pièce de la vente ; d'une correction, elle lit la pièce et les titulaires, jamais le motif ; Sofia
     ne s'inscrit titulaire d'aucun lot ; avant la confirmation, Sofia lit l'adresse et le courriel d'Ida,
@@ -2150,8 +2153,9 @@ lots.
   - Un effacement est refusé tant qu'un titre est en cours. Refusé, il ne ferme rien. Ensuite, la fiche est
     effacée et les actes gardent l'identifiant.
     - Être le mandataire désigné d'un lot (FR-013) le retient aussi, même sans en être titulaire.
-      L'effacement passe une fois un autre mandataire désigné, ou la désignation finie (FR-013). Le refus
-      dit laquelle des deux causes joue, et quoi faire. (Décidé par délégation du PO, à confirmer par un
+      L'effacement passe une fois un autre mandataire désigné, ou la désignation finie (FR-013). Un titre ou
+      une désignation dont le jour d'effet est à venir le retient comme s'il était en cours. Le refus dit
+      laquelle des deux causes joue, et quoi faire. (Décidé par délégation du PO, à confirmer par un
       juriste)
     - Le demander est un geste sensible (FR-003). (Décidé par délégation du PO)
     - Réussi, il ferme aussitôt toutes les sessions de la personne, sur tous ses appareils. Ses liens, ses
@@ -2207,7 +2211,8 @@ lots.
     facteur de Bruno retiré ou remplacé depuis, il en prépare un nouveau ; courriel de Nadia changé depuis,
     sa fiche n'en a plus, Sofia en saisit un autre et le nouveau lien ouvre le compte ; courriel de Sofia
     changé depuis, la commande le ressaisit ; Ève désignée ensuite mandataire de C2 à la place de Nadia, la
-    même demande d'effacement passe ; de même si Ève et Marc, qui avaient désigné Nadia, vendent C2.
+    même demande d'effacement passe ; de même si Ève et Marc, qui avaient désigné Nadia, vendent C2 ; titre
+    inscrit, ou désignation, qui commence le mois suivant, l'effacement est refusé dès aujourd'hui.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
     remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
     restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; un

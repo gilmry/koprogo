@@ -884,7 +884,7 @@
           "Titres et accès"
         ],
         "summary": "Demander l'effacement de ma fiche",
-        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien. Un titre en cours le retient, comme la désignation en cours de mandataire d'un lot, même sans en être titulaire (A5, B3).",
+        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien. Un titre en cours ou à venir le retient, comme une désignation de mandataire d'un lot, même sans en être titulaire (A5, B3).",
         "x-exigences": [
           "FR-045"
         ],
@@ -951,7 +951,7 @@
             }
           },
           "422": {
-            "description": "Un titre, ou une désignation de mandataire d'un lot, est encore en cours.",
+            "description": "Un titre, ou une désignation de mandataire d'un lot, est en cours ou à venir.",
             "content": {
               "application/json": {
                 "schema": {
@@ -959,11 +959,11 @@
                 },
                 "examples": {
                   "titre_en_cours": {
-                    "summary": "Un titre est encore en cours",
+                    "summary": "Un titre est en cours, ou à venir",
                     "value": {
                       "code": "regle_non_respectee",
                       "raison": "titre_en_cours",
-                      "message": "Un titre est encore en cours.",
+                      "message": "Un titre est en cours, ou à venir.",
                       "action": "Attendez sa fin.",
                       "regle": "A5"
                     }

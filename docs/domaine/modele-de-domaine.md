@@ -323,7 +323,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     sessions. (Décidé par délégation du PO)
   - **Ce qui retient un effacement** : un titre en cours. Être le mandataire désigné d'un lot (B3) le
     retient aussi, même sans en être titulaire. L'effacement passe une fois un autre mandataire désigné, ou
-    la désignation finie (B3). Le refus dit laquelle des deux causes joue. (Décidé par délégation du PO, à
+    la désignation finie (B3). Un titre ou une désignation dont le jour d'effet est à venir le retient comme
+    s'il était en cours. Le refus dit laquelle des deux causes joue. (Décidé par délégation du PO, à
     confirmer par un juriste)
   - **Ce qui reste après un effacement** : la réponse le dit, avec la raison. Le nom écrit dans un PV reste :
     le PV est un acte validé (A1), et la question est posée au juriste. (Décidé par délégation du PO, à
@@ -452,7 +453,8 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Gardé par le PO 
     dans trois cas : aucun de ceux qui l'ont donnée n'est encore titulaire ; un seul titulaire reste, sans
     droit partagé ; le mandataire était titulaire du lot et ne l'est plus. Sinon, elle ne change pas. Si le
     lot reste partagé, sa participation est suspendue jusqu'à une nouvelle désignation, et l'appel suit C5.
-    (Décidé par délégation du PO, à confirmer par un juriste)
+    (Décidé par délégation du PO, à confirmer par un juriste) Une désignation finie ne reprend jamais, même
+    si un ancien titulaire revient : il en faut une nouvelle. (Décidé par délégation du PO)
   - **Limites de la 0.1.0.** Un mandataire sans titre dans l'ACP n'y a aucun accès (T1) : être désigné n'en
     ouvre pas. Un mandataire ne renonce pas dans le produit : les titulaires en désignent un autre. (Décidé
     par délégation du PO, à confirmer par un juriste)
