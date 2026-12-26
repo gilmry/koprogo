@@ -11,7 +11,7 @@
   - **accepté comme base de travail** : tout le reste. Le PO ne l'a pas validé un par un, et peut revenir sur chaque choix.
 - **Réserves** : un juriste et un comptable relisent avant toute donnée réelle. **Le passage au code n'est pas accordé** : il demande
   un accord séparé.
-- **Comptes à jour** : quatorze gestes sensibles, 28 exigences, citations relevées dans les 120 stories
+- **Comptes à jour** : quatorze gestes sensibles, 28 exigences, citations relevées dans les 132 stories
   ([§ 5](#de-la-menace-à-la-story)). Les lignes qui suivent sont l'historique : chacune dit l'état de son jour.
 - **Corrigé le 2026-12-24 par l'Architecte** : les faits que le modèle, le PRD et le contrat ont changés depuis (§ 5, 6
   et 7). Aucune exigence n'est affaiblie.
@@ -23,13 +23,13 @@
   administratrice, fermeture d'un accès, restauration, puis correction des premiers titulaires, pièce retirée et nom corrigé.
   Aucune exigence n'est affaiblie.
 - **Complété le 2026-12-25 par le Scrum Master**, au § 5 seulement : gestes de la commande refaits avant la réouverture, et
-  citations relevées dans les 120 stories, et ce que dit le refus d'une confirmation.
+  citations relevées dans les stories (120 alors, 132 depuis), et ce que dit le refus d'une confirmation.
 - **Repris le 2026-12-25 par l'architecte sécurité (quatrième passe)** : constat, confirmation, délai d'un nouveau titre de syndic
   (supprimé depuis par le PO), titulaires et acte de base, nom corrigé sur pièce, flux de la commande. Le § 5
   écrit par l'Architecte est relu. Aucun numéro neuf.
 - **Repris le 2026-12-25 par l'architecte sécurité (cinquième passe)** : titre préparé, acte de base, mandataire, fiche d'une
   administratrice, courriel d'un syndic, annonces, gestes sensibles (treize alors, quatorze depuis), flux et rejeu. § 2, 3 et 8
-  refaits. Aucun numéro neuf, aucune exigence affaiblie. La table des stories a été relevée ensuite, sur les 120 stories.
+  refaits. Aucun numéro neuf, aucune exigence affaiblie. La table des stories a été relevée ensuite, sur les 120 stories d'alors, 132 depuis.
 - **Complété le 2026-12-25 par l'architecte sécurité (sixième passe)** : la pièce d'un acte de base, qui la cite et qui la lit (§ 5).
   Lecture gardée depuis par le PO. Aucun numéro neuf.
 - **Complété le 2026-12-25 par l'Architecte**, d'après les écrans de la maquette v2 et l'avis de l'architecte sécurité : ce qui
@@ -390,7 +390,8 @@ fiche, dans la transaction qui écrit. Chaque paire se joue à deux connexions, 
 | Connexion pour un code récent, et les mêmes gestes : de même. L'ancienne session ne reçoit aucun moment de code | mettre à jour la session ouverte |
 | Mot de passe oublié, et courriel remplacé, accès fermé ou effacement, un test chacun. Le geste d'abord : 202, aucun lien. La demande d'abord : son lien est refusé, « lien_inutilisable » | créer le lien sans relire |
 | Mot de passe oublié pendant qu'un autre geste tient la fiche, pour ce courriel puis pour un inconnu : 202, même durée, avant tout verrou | chercher la fiche, ou attendre le verrou, avant de répondre |
-| Trop de demandes de mot de passe oublié : 429, la même réponse pour un courriel inscrit et pour un inconnu, et rien n'est gardé | compter les seuls courriels inscrits ; compter après avoir gardé la demande |
+| Cinq demandes de mot de passe oublié, puis une sixième, pour un courriel inscrit, puis pour un inconnu : cinq fois 202, puis 429 `trop_d_essais`, la même réponse, et rien n'est gardé. Quinze minutes après la première : 202 | ne compter que les courriels inscrits ; compter les refus ; compter après avoir gardé la demande |
+| Trente demandes d'une même origine, pour trente courriels, puis une autre : la dernière reçoit 429, une autre origine reçoit 202 | ne compter que par courriel |
 | Demande gardée, pour un courriel inscrit puis un inconnu : la même forme, l'empreinte et le moment, aucun courriel en clair | n'écrire que pour un courriel inscrit ; garder le courriel |
 | Demande qui ne peut pas être gardée : 503, pour un courriel inscrit comme pour un inconnu | répondre 202 sans rien garder |
 | Suite en échec, puis serveur arrêté et relancé : un seul lien part, dans l'heure | garder la demande en mémoire ; l'effacer avant de créer le lien |
@@ -404,15 +405,17 @@ fiche, dans la transaction qui écrit. Chaque paire se joue à deux connexions, 
 ### La session de qui agit, et les liens de vente (SEC-005, SEC-009, SEC-013)
 
 Règles : C7, G2, S2, S5, T10, FR-003, FR-043, [architecture, § 4](architecture.md#des-gestes-dune-même-acp-lun-après-lautre),
-[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#quinzième-amendement-du-2026-12-26) et
+[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#quinzième-amendement-du-2026-12-26), quinzième et seizième amendement, et
 [ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#seizième-amendement-du-2026-12-26). Un geste qui ouvre un accès durable, ou un accord,
-prend aussi la fiche de qui agit, triée avec les autres, et relit sa session sous les verrous. Les gestes envoyés ensemble se jouent à deux
+prend aussi la fiche de qui agit, triée avec les autres, et relit sa session sous les verrous. Un geste sans retour, qui détruit une clé ou une
+donnée, suit la même règle : l'effacement de sa fiche, un courriel remplacé ou retiré, tout constat, la confirmation. Les gestes envoyés ensemble se jouent à deux
 connexions, dans les deux ordres. Après un refus, rien n'est écrit.
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
 | Accès de qui agit fermé, et titre inscrit ou confirmé, titulaires ou transfert confirmés, délégation préparée, dépannage ouvert, `POST /personnes`, accord au courriel, un test chacun. La fermeture d'abord : 401 `non_connecte`. Le geste d'abord : il vaut ; l'accord prend fin et le dépannage ne sert plus à cette personne | oublier un des gestes ; se fier à la session lue avant les verrous |
 | Effacement de sa fiche, et accès fermé, puis mot de passe posé, un test chacun. Le geste d'abord : 401 `non_connecte`, rien n'est effacé. L'effacement d'abord : il vaut, et le geste est refusé | se fier à la session lue avant le verrou |
+| Constat qui en remplace un autre, et accès de qui agit fermé. La fermeture d'abord : 401 `non_connecte`, le constat et les coordonnées en attente restent. Le constat d'abord : il vaut | ne prendre que l'ACP ; se fier à la session lue avant les verrous |
 | Deux confirmations, où la personne nommée et celle qui agit s'inversent : les deux finissent, sans blocage | verrouiller la fiche de qui agit à part, hors du tri |
 | Lien de vente créé, et accès fermé. La fermeture d'abord : 401, aucun lien. Le lien d'abord : il est retiré, 404 | ne prendre que l'ACP ; ne pas relire la session ; lister les liens avant le verrou de la fiche |
 | Lien de vente créé, et mot de passe posé. Le mot de passe d'abord : 401, aucun lien. Le lien d'abord : il sert encore | ne pas relire la session ; retirer le lien |
@@ -900,8 +903,8 @@ n'existe.
 | SEC-002, SEC-020, personnes citées | politique de lignes sur `personnes` et `fiches` ; la fiche en deux lignes, nom et coordonnées ; le nom seul visible par une désignation, ou par le titre qui nomme un représentant | fait : architecture § 4, ADR 0065 |
 | SEC-005, SEC-009, recherche dans toutes les ACP | les ACP une à une, sans accès délivré ; incomplète, 503 et rien ne change | fait : architecture § 4, ADR 0065. Pas éprouvé |
 | SEC-005, SEC-006, sessions et liens | l'état du compte est relu sous le verrou de la fiche ; aucune session ne se prolonge | fait : architecture § 4, ADR 0069. Pas éprouvé |
-| SEC-005, SEC-013, session de qui agit et liens de vente | la session est relue sous les verrous pour tout geste qui ouvre un accès durable ou un accord ; un accès fermé retire ses liens de vente dans chaque ACP | fait : architecture § 4 et 9 bis, ADR 0065 et 0069. Pas éprouvé |
-| SEC-006, mot de passe oublié | réponse avant toute recherche ; demande gardée par l'empreinte du courriel, une heure au plus | fait : architecture § 4, ADR 0069. Pas éprouvé |
+| SEC-005, SEC-013, session de qui agit et liens de vente | la session est relue sous les verrous pour tout geste qui ouvre un accès durable ou un accord, ou qui est sans retour ; un accès fermé retire ses liens de vente dans chaque ACP | fait : architecture § 4 et 9 bis, ADR 0065 et 0069. Pas éprouvé |
+| SEC-006, mot de passe oublié | réponse avant toute recherche ; demande gardée par l'empreinte du courriel, une heure au plus ; cinq demandes par quinze minutes et par courriel, trente par origine, chiffres non mesurés | fait : architecture § 4, ADR 0069. Pas éprouvé |
 | SEC-009, SEC-020, signature d'un PV | les fiches, puis l'ACP ; le titre d'une personne effacée n'est pas préparé, et la réponse le dit | fait : modèle T10, FR-024, contrat, architecture § 4, ADR 0070. Pas éprouvé |
 | SEC-004, longueur du mot de passe | quinze caractères, car le mot de passe est seul quand on le choisit [N1] | fait : contrat, ADR 0069 |
 | SEC-006, liste des titres | `Titre.personne` absente d'un titre à confirmer, sauf pour l'administratrice | fait : contrat |

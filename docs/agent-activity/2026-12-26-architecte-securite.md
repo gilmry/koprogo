@@ -128,3 +128,12 @@ Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
 - **Mot de passe oublié** : réponse, limite, demande gardée, suite. Tests ajoutés à la table des sessions et des liens.
 - **Citations à ajouter** en plus des précédentes : SEC-005 en 1.3, 1.6, 1.9, 1.10, 1.16, 2.4, 4.15, 6.5 et 6.12 ; SEC-009 en 6.5.
 - Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.
+
+# 2026-12-26 : gestes sans retour, limites de demande, 132 stories
+
+- **Base** : `88aec7c1`. **Demande** : aligner `securite.md` sur le seizième amendement de l'ADR 0069 et sur les stories.
+- **Gestes sans retour** : dits au § 5 et au § 6. Le test du constat remplacé est ajouté, avec ses défauts.
+- **Mot de passe oublié** : les deux tests de limite portent maintenant leurs chiffres.
+- **Citations** : relevées dans les 132 stories. La table du § 5 dit vrai, et il n'y a plus rien à ajouter.
+- **Historique** : les lignes du 2026-12-25 gardent « 120 », le compte de ce jour, et disent « 132 depuis ».
+- Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.
