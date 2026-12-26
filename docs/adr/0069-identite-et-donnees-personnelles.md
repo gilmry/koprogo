@@ -3,8 +3,8 @@
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
   Les onze amendements, jusqu'au 2026-12-25, sont décidés par délégation. Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Le treizième, du 2026-12-26, est décidé
-  par délégation
+  Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Les treizième et quatorzième, du 2026-12-26,
+  sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : le format chiffré et la séparation des clés, dès la première donnée réelle
 - **Track**: Security / Legal-compliance
@@ -316,14 +316,15 @@ remboursée (A5, C19, S5).
 3. **La recherche** ne rend jamais une fiche effacée.
 4. **Un courriel identique** à celui d'une fiche effacée crée une fiche neuve : son empreinte est partie avec lui. Aucune réponse, aucune trace et
    aucune donnée ne relie les deux.
-5. **Un avoir déjà dû** se rembourse encore. La clé de la personne n'existe plus : l'IBAN du remboursement est chiffré avec la clé de sa pièce.
+5. **Un avoir déjà dû** se rembourse encore. La clé de la personne n'existe plus : l'IBAN est chiffré avec la clé de la pièce du
+   remboursement, pas avec celle de la demande écrite.
    Rien ne s'écrit sur la fiche.
 
 | L'IBAN rendu à une personne effacée | Pour | Contre |
 |---|---|---|
 | Une clé neuve pour la fiche | rien d'autre ne change | l'effacement n'est plus définitif |
 | La clé de l'ACP | simple | il ne s'efface plus seul |
-| **La clé de la pièce (retenu)** | la pièce porte déjà cet IBAN : ils s'effacent ensemble | un second cas dans le chiffrement |
+| **La clé de la pièce du remboursement (retenu)** | ce remboursement a toujours sa pièce ; retirer la pièce efface aussi l'IBAN | un second cas dans le chiffrement |
 
 **Tests à écrire** avec l'incrément.
 
@@ -334,3 +335,35 @@ remboursée (A5, C19, S5).
 | Recherche du nom d'une personne effacée | elle n'est pas rendue | rendre la fiche sans son nom |
 | Avoir rendu par virement à une personne effacée | accepté ; la fiche ne change pas, aucune clé, aucune annonce à cette personne ; syndic et conseil prévenus | appeler la fonction ici ; recréer la clé ; écrire l'annonce |
 | Restauration d'une sauvegarde d'avant l'effacement, puis rejeu | la fiche est de nouveau effacée, et refusée | ne rejouer que la clé, sans la marque |
+
+## Quatorzième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il complète le point 2 de la décision et le treizième amendement (FR-002, FR-003, FR-045, S5). La table des verrous
+est dans l'[architecture, § 4](../conception/architecture.md#ouvrir-une-session-créer-un-lien).
+
+1. **Ouvrir une session ou créer un lien prend le verrou de la fiche**, dans la transaction qui écrit, et relit l'état du compte : fiche effacée, accès
+   fermé, version du mot de passe, second facteur, courriel. Changé depuis la vérification : refus, comme une connexion ratée.
+2. **Tout geste qui ferme des sessions ou annule des liens prend ce même verrou** : mot de passe posé, second facteur activé, remplacé ou retiré,
+   accès fermé, effacement, courriel changé.
+3. **Le hachage du mot de passe se calcule avant le verrou**, jamais dessous.
+4. **Aucune session ne se prolonge.** Un code récent demande une nouvelle connexion, avec les mêmes relectures.
+5. **Préparer ou activer un second facteur, demander un nouveau courriel** : la session est relue sous le verrou. Fermée : 401.
+
+| Relire l'état du compte | Pour | Contre |
+|---|---|---|
+| Une transaction « Serializable » | aucune règle à écrire | des gestes à recommencer, et les relectures sous verrou des autres gestes à revoir |
+| Le hachage sous le verrou | une seule lecture | le verrou est tenu pendant un calcul long |
+| **Une version de l'accès, relue sous le verrou (retenu)** | un seul nombre à comparer, verrou bref | chaque geste qui change l'accès doit la faire avancer |
+
+**Tests à écrire** avec l'incrément. Chaque paire se joue à deux connexions, dans les deux ordres.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Connexion, et mot de passe posé, second facteur activé, remplacé ou retiré, accès fermé ou effacement : un test par geste | le geste d'abord : 401 `connexion_refusee`, aucune session. La connexion d'abord : sa session est fermée par le geste | relire avant le verrou ; ne pas relire ; oublier un des états ; un geste sans le verrou |
+| Connexion pour un code récent, et les mêmes gestes | de même ; l'ancienne session ne reçoit aucun moment de code | mettre à jour la session ouverte |
+| Mot de passe oublié, et courriel remplacé, accès fermé ou effacement | le geste d'abord : 202, aucun lien. La demande d'abord : son lien est refusé, « lien_inutilisable » | créer le lien sans relire |
+| Usage d'un lien, et les mêmes gestes | le geste d'abord : « lien_inutilisable », aucun mot de passe, aucune session | ne relire que le lien, pas le compte |
+| Nouveau courriel demandé, ou second facteur préparé puis activé, et accès fermé ou effacement | le geste d'abord : 401 `non_connecte`, aucun lien, aucun secret | se fier à la session lue avant le verrou |
+| Même code de secours, ou même lien, envoyé deux fois ensemble | un seul passe | le marquer utilisé hors de la transaction |
+| Verrou de la fiche tenu par un autre geste | le hachage est déjà fini quand la connexion attend | hacher après le verrou |
+| Session ouverte depuis douze heures, utilisée sans arrêt | refusée | repousser la fin à chaque appel |

@@ -247,3 +247,22 @@ Base : `aec1b64d`. Texte seul. Décidé par délégation du PO.
 
 - Sécurité, stories et maquette : aux personas suivants. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la remise. Rien
   n'est poussé.
+
+# 2026-12-26 : Architecte, sessions, liens, effacement et restauration
+
+Base : `3efcab12`. Texte seul. Décidé par délégation du PO.
+
+## Fait
+
+- **Sessions et liens** : verrou de la fiche, état du compte relu dans la transaction qui écrit. `architecture.md`, § 4 ; ADR 0069, quatorzième
+  amendement.
+- **Effacement** : la réponse attend la ligne du journal et la clé détruite ; au rejeu, une clé de personne détruite vaut effacement. § 4 et 9 bis ;
+  ADR 0071, neuvième amendement.
+- **IBAN d'un avoir, fiche effacée** : la clé est celle de la pièce du remboursement. ADR 0069, treizième amendement corrigé.
+- **« Saisir le courriel ou l'adresse d'une fiche »** : « fiche_effacee » passe avant la version.
+- **Liste à refaire** : les gestes qui visent une personne effacée depuis sont signalés à part. § 9 bis ; ADR 0071, neuvième.
+
+## Pas fait
+
+- Modèle, PRD, contrat, sécurité, stories et maquette : non modifiés. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la
+  remise. Rien n'est poussé.

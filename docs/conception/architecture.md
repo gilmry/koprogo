@@ -339,6 +339,12 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
   inconnue. Qui lit les comptes voit `piece_reservee` (C19, FR-035, FR-040).
 - **L'effacement** ferme, dans sa transaction, toutes les sessions de la personne, ses liens, ses codes et son second facteur.
   La réponse est la dernière rendue. Refusé, il ne ferme rien. Rejoué après une restauration, il les ferme aussi (A5).
+  - **Après la transaction**, sans verrou tenu : la clé de la personne est détruite et rejoint la liste des clés détruites. Un arrêt entre
+    les deux : le travail de fond finit.
+  - **La réponse attend** cette étape et la sortie de la ligne du journal, comme la commande (§ 9 bis), dix secondes au plus. Ensuite
+    seulement, elle dit « Réussi » (201).
+  - **Attente dépassée** : 503, « KoproGo ne répond pas pour le moment. », « Réessayez dans quelques minutes. » L'effacement est fait et ne
+    s'annule pas ; la ligne et la clé suivent par le travail de fond. Les sessions sont fermées : la même demande renvoyée reçoit 401.
 - **Un lien de vente** garde l'identifiant de la personne qui l'a créé : fermer son accès le retire.
 - **Courriel « à confirmer »** : la fiche garde son état et le moment de sa saisie. Il devient confirmé à l'usage du
   lien d'activation, dans la même transaction. Un renvoi du lien ne touche pas au moment de la saisie, un remplacement le
@@ -409,6 +415,9 @@ l'ACP.
 | Courriel ajouté, remplacé ou retiré, par la route ou par la commande | la fiche | pour un syndic ou le représentant d'une société syndic, chaque ACP où ce titre est inscrit |
 | Retirer un second facteur, fermer un accès, corriger un nom (§ 9 bis) | la fiche | chaque ACP où un titre de la personne compte, plus bas |
 | Adresse corrigée, usage d'un lien, courriel jamais confirmé qui s'efface, effacement | la fiche | aucune |
+| Ouvrir une session, y compris pour un code récent ; utiliser un code de secours | la fiche | aucune |
+| Créer un lien : premier accès, mot de passe oublié, courriel à confirmer | la fiche | aucune de plus que le geste qui le crée |
+| Préparer, activer ou remplacer son second facteur ; demander un nouveau courriel | la fiche | aucune |
 
 - **La liste des ACP se lit une fois la fiche verrouillée**, jamais avant. Aucun titre ne s'inscrit alors pour
   cette personne. Chaque titre est relu sous le verrou de son ACP. Clos entre-temps, il ne compte plus.
@@ -619,6 +628,43 @@ inscrit. Sans elle, aucun transfert ne se confirme et aucun exercice ne se clôt
 existe. **La corriger** suit la même règle de date. C'est refusé, en plus, dès qu'un exercice est clos ou qu'un transfert est
 confirmé. Une correction des premiers titulaires n'est pas un transfert : elle ne la fige pas (C8).
 
+### Ouvrir une session, créer un lien
+
+```
+ état lu, avec sa version ──► vérification ──► verrou de la fiche ──► état relu ──► écriture
+                              mot de passe,                          changé : refus
+                              code, sans verrou
+```
+
+- **Relu sous le verrou, dans la transaction qui écrit** : fiche effacée, accès fermé, version du mot de passe, second facteur, courriel. Un
+  numéro sur la fiche, la **version de l'accès**, avance à chaque changement de l'un d'eux. Un code de secours, un code de l'application et un
+  lien sont relus aussi : chacun ne sert qu'une fois.
+- **Le hachage ne se calcule jamais sous le verrou**, ni pour vérifier un mot de passe, ni pour en poser un. Pour un lien : lien vérifié, mot de
+  passe jugé puis haché, verrou pris, lien et état relus.
+
+| Geste | Si l'état a changé depuis la vérification |
+|---|---|
+| `POST /session` | la même réponse qu'une connexion ratée : 401 `connexion_refusee` |
+| `POST /activation`, avec un jeton | 422 `champ_invalide`, « lien_inutilisable » |
+| `POST /activation`, courriel seul | 202, comme toujours, avec la même durée ; aucun lien n'est créé |
+| `POST /moi/second-facteur`, `PUT /moi/coordonnees` | la session est relue aussi. Fermée : 401 `non_connecte` |
+
+Dans les quatre cas, rien n'est écrit : ni session, ni lien, ni secret, ni mot de passe.
+
+**Ce qui ferme des sessions**, et prend ce même verrou :
+
+| Geste | Ce qui se ferme |
+|---|---|
+| Mot de passe posé par un lien | toutes les sessions, tous les autres liens |
+| Second facteur activé ou remplacé | les autres sessions |
+| Second facteur retiré par la commande | toutes les sessions, les codes de secours |
+| Accès fermé, effacement | toutes les sessions, tous les liens, le mot de passe, le second facteur, les codes |
+
+- **Un courriel changé** ne ferme pas de session. Il annule les liens partis à l'ancien, sous le même verrou.
+- **Se déconnecter** ne ferme que sa propre session, sans ce verrou. **Le rejeu du journal** annule tout, service fermé.
+- **Aucune session ne se prolonge** : douze heures au plus, depuis son ouverture. Un code récent demande une nouvelle connexion, avec les mêmes
+  relectures. Aucune session ouverte ne reçoit un nouveau moment de code.
+
 ### Six chemins particuliers
 
 **Un geste sensible** (la liste est dans [sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir)) :
@@ -641,14 +687,14 @@ confirmation, rien ne change. La réponse ne dit jamais que l'adresse est déjà
 une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adresse postale : une seule chose à la fois.
 
 ```
- titre ──► code récent ──► forme et motif ──► verrou sur la fiche ──► règles ──► écriture
- 403        403             422                                       409, 422
+ titre ──► code récent ──► forme et motif ──► verrou sur la fiche ──► fiche effacée ? ──► version ──► règles ──► écriture
+ 403        403             422                                       422                 409         422
 ```
 
 - **L'ordre compte.** Le titre passe avant tout : une autre personne reçoit le même refus, que le courriel soit connu ou
   non. Dire qu'une fiche le porte déjà n'est permis qu'à l'administratrice, et seulement ici.
-- **Règles relues sous le verrou** : la version lue est-elle la bonne ? sinon `etat_change`. Le compte est-il encore
-  fermé ? Le courriel est-il libre ? C'est la contrainte de la base qui tranche, pas une lecture faite avant.
+- **Règles relues sous le verrou**, dans cet ordre : la fiche est-elle effacée ? alors 422 `regle_non_respectee`, « fiche_effacee ». La version
+  lue est-elle la bonne ? sinon 409 `etat_change`. Le compte est-il encore fermé ? Le courriel est-il libre ? C'est la contrainte de la base qui tranche, pas une lecture faite avant.
 - **Fiche d'une administratrice** : refusé (422), compte ouvert ou non. Le cas d'usage reçoit l'`AccesRegistre` et relit sous le verrou
   de la fiche si la personne visée est administratrice. La commande du serveur fait ce geste (§ 9 bis).
 - **Fiche d'un syndic**, ou du représentant d'une société syndic, compte pas ouvert : un courriel ajouté, remplacé ou retiré est annoncé
@@ -836,7 +882,7 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Nouveau courriel qu'une personne se choisit | confidentiel | oui | base | oui, clé de la personne ; effacé à la fin du lien |
 | Courriel saisi par l'administratrice, à confirmer | confidentiel | oui | base | oui, clé de la personne ; effacé au remplacement, au retrait, ou quatre-vingt-dix jours après sa saisie |
 | Empreinte d'un courriel | confidentiel | oui | base | empreinte avec une clé du coffre ; effacée avec le courriel |
-| IBAN d'une personne remboursée d'un avoir | confidentiel, jamais rendu | oui | base | oui, clé de la personne ; fiche effacée : clé de la pièce du remboursement |
+| IBAN d'une personne remboursée d'un avoir | confidentiel, jamais rendu | oui | base | oui, clé de la personne ; fiche effacée : clé de la pièce du remboursement, pas de la demande écrite |
 | Mot de passe, session, codes de secours | confidentiel | oui | base | empreintes seulement |
 | Secret du second facteur | confidentiel | oui | base | oui, clé de la personne |
 | Votes, présences, soldes, titres | confidentiel | oui, par identifiant | base | non : il faut les calculer |
@@ -1069,7 +1115,7 @@ Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé h
 
 | Ce que le journal note, par geste, identifiants et moment | Au rejeu |
 |---|---|
-| effacement, accès fermé | refait |
+| effacement, accès fermé | refait. Une clé de personne dans la liste des clés détruites vaut effacement, même sans ligne |
 | fin d'un titre ou d'une délégation | refaite. Un titre que la sauvegarde ne connaît pas s'inscrit de nouveau (FR-004). Pour un copropriétaire qui n'avait plus de lot, seul son accès à l'ACP se ferme |
 | mot de passe, second facteur, codes de secours changés ; code de secours utilisé | l'ancien ne sert plus. L'accès se rouvre par « mot de passe oublié » ou par un nouveau second facteur |
 | courriel changé | la fiche n'en a plus, et son compte n'est plus ouvert. L'administratrice en saisit un autre ; pour une administratrice, la commande |
@@ -1084,17 +1130,23 @@ changé se note, il ne se lit pas.
 1. **Marque** : la restauration la pose avant de démarrer le serveur. Tant qu'elle y est, il ne se dit pas « prêt ».
 2. **Lecture** : le journal reprend au rang qui suit le dernier de la base. Absent, illisible ou troué : tout s'arrête.
 3. **Rejeu** : la table ci-dessus, dans l'ordre des rangs, en une transaction, sans nouvelle annonce. Une ligne déjà dans la base est
-   passée : rejouer deux fois donne le même état. Sessions, liens et jetons de la sauvegarde sont annulés.
+   passée : rejouer deux fois donne le même état. La liste des clés détruites se rejoue dans la même étape : la fiche qui porte l'identifiant
+   d'une de ces clés est effacée comme par le geste, marque, courriel et empreinte compris. Sessions, liens et jetons de la sauvegarde sont annulés.
 4. **Liste rendue à l'exploitant**, avec le geste, les identifiants et le moment :
    - les gestes de la commande qui ne se rejouent pas : administratrice ajoutée, son adresse corrigée, pièce retirée,
      nom corrigé. L'exploitant les refait **avant** la réouverture. Le journal ne dit ni le nom, ni le motif : il les redonne ;
    - les fiches modifiées depuis la sauvegarde : il les transmet à l'administratrice, qui refait les gestes utiles, au
-     besoin après la réouverture.
-5. **Marque retirée** : aussitôt, si la liste ne porte aucun geste de la commande. Sinon, l'exploitant les refait, puis le
-   confirme à la commande, qui retire la marque.
+     besoin après la réouverture ;
+   - **à part, les gestes qui visent une personne effacée depuis** : « personne effacée, rien à refaire ». Ils ne sont proposés ni à
+     l'exploitant, ni à l'administratrice. La liste se fait après le rejeu, donc avec tous les effacements connus.
+5. **Marque retirée** : aussitôt, si la liste ne porte aucun geste de la commande à refaire. Sinon, l'exploitant les refait, puis le
+   confirme à la commande, qui retire la marque. Un geste signalé à part ne la retient pas.
+6. **Refaire un geste cite sa ligne dans la liste.** Tant que la marque est là, la commande n'ajoute une administratrice que pour une ligne à
+   refaire. Une ligne signalée à part est refusée, « fiche_effacee » : aucune fiche, neuve ou non, n'y reçoit cette qualité.
 
 Une fermeture rejouée efface l'accès et le téléphone. L'adresse vérifiée n'est pas dans le journal : la fiche est donc dans
-la liste. **Limite de la 0.1.0** : une ligne pas encore sortie au moment de la panne est perdue avec la machine. Chaque jour,
+la liste. **Limite de la 0.1.0** : une ligne pas encore sortie au moment de la panne est perdue avec la machine. Un effacement qui a répondu « Réussi » n'est
+pas dans ce cas. Chaque jour,
 le journal du serveur dit le dernier rang : une fin coupée se voit au jour près.
 
 ## 10. Menaces
