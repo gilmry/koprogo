@@ -144,3 +144,13 @@ Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
 - **Test du constat et de l'accès fermé** : il couvre aussi le premier constat et « sans suite ».
 - **Citations** : 6.10 ajoutée à SEC-005. Relevé refait dans les 132 stories pour les 28 exigences : la table dit vrai.
 - Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.
+
+# 2026-12-26 : liste à relire, comptes de l'ACP, assemblée et paiements
+
+- **Base** : `5900a96e`. **Demande** : porter dans `securite.md` les dix-septièmes amendements des ADR 0065, 0069 et 0070.
+- **Liste à relire** : toutes les ACP où la personne a fait un tel acte, titre clos ou non. Deux tests neufs.
+- **Session de qui agit et liens de vente** : compte de l'ACP et accès fermé ; lien dont l'auteur a effacé sa fiche.
+- **Assemblée et paiements** : une table neuve au § 5, à deux connexions.
+- **Table des routes de l'architecture, § 4** : relue route par route. Les remarques sont remises à l'Architecte.
+- **Citations à ajouter** : SEC-005 en 1.18 et 2.6 ; SEC-009 en 1.18, 2.6, 4.4, 4.6, 5.5 et 5.19.
+- Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.

@@ -40,7 +40,7 @@
   § 5 et 6. Aucun numéro neuf, aucune règle ajoutée.
 - **Aligné le 2026-12-26 par l'architecte sécurité** sur le modèle, le contrat et l'architecture du même jour : ordre des verrous, fin de la
   désignation d'un mandataire, ce qui retient un effacement, nom et coordonnées, recherche dans toutes les ACP, représentant d'une société, aucun titre pour soi, mandat de syndic échu, ordre des
-  titulaires, fiche effacée, sessions et liens relus sous le verrou, signature d'un PV, réponse d'un effacement, liste à refaire, session de qui agit, liens de vente, mot de passe oublié. § 4 à 6. Aucun numéro neuf, aucune règle ajoutée ici.
+  titulaires, fiche effacée, sessions et liens relus sous le verrou, signature d'un PV, réponse d'un effacement, liste à refaire, session de qui agit, liens de vente, mot de passe oublié, liste à relire, comptes de l'ACP, gestes de l'assemblée et paiements. § 4 à 6. Aucun numéro neuf, aucune règle ajoutée ici.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -378,6 +378,22 @@ Chaque test se joue sur PostgreSQL, à deux connexions, dans les deux ordres. Ap
 
 Cet ordre n'est pas éprouvé : aucun code n'existe. Il l'est avec l'incrément qui l'introduit.
 
+### L'assemblée et les paiements, sous le verrou de l'ACP (SEC-007, SEC-009)
+
+Règles : G17, C16, C19, FR-024, [architecture, § 4](architecture.md#des-gestes-dune-même-acp-lun-après-lautre),
+[ADR 0070](../adr/0070-petite-comptabilite-derriere-un-port.md#dix-septième-amendement-du-2026-12-26). Chaque paire se joue sur PostgreSQL, à deux
+connexions, dans les deux ordres. Après un refus, rien n'est écrit. Défaut à remettre partout : lire l'état avant le verrou.
+
+| Envoyés ensemble | Ce que le test montre |
+|---|---|
+| Point ajouté et convocation | la convocation d'abord : le point est refusé. Le point d'abord : elle le porte |
+| Présence corrigée, puis vote corrigé, un test chacun, et PV signé | la signature d'abord : la correction est refusée. La correction d'abord : la signature est refusée (409), et le PV se rédige de nouveau |
+| PV rédigé de nouveau et PV signé | la signature d'abord : la rédaction est refusée. La rédaction d'abord : la signature est refusée (409) |
+| Arrivée, puis départ noté, un test chacun, et vote | la majorité se calcule avec ceux qui étaient là au moment du vote, dans les deux ordres |
+| Charge payée et charge annulée | le paiement d'abord : l'annulation est refusée (422). L'annulation d'abord : le paiement est refusé (409) |
+| Deux paiements d'une même charge | un seul passe |
+| Deux contre-passations d'un même encaissement | une seule passe |
+
 ### Ouvrir une session, créer un lien (SEC-004, SEC-005, SEC-006, SEC-018)
 
 Règles : FR-002, FR-003, FR-045, S5, [architecture, § 4](architecture.md#ouvrir-une-session-créer-un-lien),
@@ -404,11 +420,12 @@ fiche, dans la transaction qui écrit. Chaque paire se joue à deux connexions, 
 
 ### La session de qui agit, et les liens de vente (SEC-005, SEC-009, SEC-013)
 
-Règles : C7, G2, S2, S5, T10, FR-003, FR-043, [architecture, § 4](architecture.md#des-gestes-dune-même-acp-lun-après-lautre),
-[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#quinzième-amendement-du-2026-12-26), quinzième et seizième amendement, et
-[ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#seizième-amendement-du-2026-12-26). Un geste qui ouvre un accès durable, ou un accord,
+Règles : C1, C7, G2, S2, S5, T10, FR-003, FR-043, FR-050, [architecture, § 4](architecture.md#des-gestes-dune-même-acp-lun-après-lautre),
+[ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#quinzième-amendement-du-2026-12-26), quinzième au dix-septième amendement, et
+[ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#seizième-amendement-du-2026-12-26), seizième et dix-septième. Un geste qui ouvre un accès durable, ou un accord,
 prend aussi la fiche de qui agit, triée avec les autres, et relit sa session sous les verrous. Un geste sans retour, qui détruit une clé ou une
-donnée, suit la même règle : l'effacement de sa fiche, un courriel remplacé ou retiré, tout constat, la confirmation. Les gestes envoyés ensemble se jouent à deux
+donnée, suit la même règle : l'effacement de sa fiche, un courriel remplacé ou retiré, tout constat, la confirmation. Un geste que la fermeture d'un accès
+liste à l'exploitant aussi : délégation préparée, compte de l'ACP inscrit ou changé. Les gestes envoyés ensemble se jouent à deux
 connexions, dans les deux ordres. Après un refus, rien n'est écrit.
 
 | Ce que le test montre | Défaut à remettre |
@@ -416,11 +433,13 @@ connexions, dans les deux ordres. Après un refus, rien n'est écrit.
 | Accès de qui agit fermé, et titre inscrit ou confirmé, titulaires ou transfert confirmés, délégation préparée, dépannage ouvert, `POST /personnes`, accord au courriel, un test chacun. La fermeture d'abord : 401 `non_connecte`. Le geste d'abord : il vaut ; l'accord prend fin et le dépannage ne sert plus à cette personne | oublier un des gestes ; se fier à la session lue avant les verrous |
 | Effacement de sa fiche, et accès fermé, puis mot de passe posé, un test chacun. Le geste d'abord : 401 `non_connecte`, rien n'est effacé. L'effacement d'abord : il vaut, et le geste est refusé | se fier à la session lue avant le verrou |
 | Premier constat, constat qui en remplace un autre, constat « sans suite », un test chacun, et accès de qui agit fermé. La fermeture d'abord : 401 `non_connecte`, rien n'est écrit ; un constat déjà là et ses coordonnées en attente restent. Le constat d'abord : il vaut | ne prendre que l'ACP ; se fier à la session lue avant les verrous |
+| Compte de l'ACP inscrit, puis changé, un test chacun, et accès de qui agit fermé. La fermeture d'abord : 401 `non_connecte`, le compte ne change pas, et la liste à relire ne le porte pas. Le changement d'abord : il vaut, et il est dans la liste | ne prendre que l'ACP ; se fier à la session lue avant les verrous ; lire la liste avant le verrou de la fiche |
 | Deux confirmations, où la personne nommée et celle qui agit s'inversent : les deux finissent, sans blocage | verrouiller la fiche de qui agit à part, hors du tri |
 | Lien de vente créé, et accès fermé. La fermeture d'abord : 401, aucun lien. Le lien d'abord : il est retiré, 404 | ne prendre que l'ACP ; ne pas relire la session ; lister les liens avant le verrou de la fiche |
 | Lien de vente créé, et mot de passe posé. Le mot de passe d'abord : 401, aucun lien. Le lien d'abord : il sert encore | ne pas relire la session ; retirer le lien |
 | Lien de vente créé, et titre clos. La clôture d'abord : 403 `titre_insuffisant`, aucun lien. Le lien d'abord : il sert jusqu'à sa fin ou son retrait | ne relire que la session ; retirer le lien |
 | Dossier de vente changé pendant que la création du lien attend : 409 `etat_change`, aucun lien | ne pas relire le dossier |
+| Lien de vente créé, puis fiche de son auteur effacée : le lien sert jusqu'à sa fin, et son retrait marche encore | le retirer à l'effacement ; perdre le lien vers son dossier |
 | Lien de vente créé, titre clos, puis accès fermé : le lien est refusé, sans annonce dans cette ACP | ne parcourir que les ACP où un titre compte |
 
 ### Chercher une personne dans toutes les ACP (SEC-005, SEC-009, SEC-020, SEC-027)
@@ -669,8 +688,10 @@ second facteur.
   la [matrice](matrice-des-roles.md#qui-poste-une-annonce). Les ACP voient seulement l'annonce. Rien ne part à l'ancien courriel.
 - **Adresse vérifiée** : la commande la reçoit avec le motif, l'inscrit dans la fiche et efface le téléphone. Sans elle, elle refuse.
 - **Liens de vente** : ceux qui ont été créés sous cet accès sont retirés, dans chaque ACP. Le syndic en remet un autre.
-- **Liste à relire** : les délégations et les changements de compte bancaire faits sous cet accès. L'ACP, l'identifiant de
-  l'acte et son moment ; ni IBAN, ni nom. Rien n'est annulé. Une liste vide se dit.
+- **Liste à relire** : les délégations préparées et les changements de compte de l'ACP faits sous cet accès, dans toutes les ACP où la
+  personne en a fait, titre clos ou non. L'ACP, l'identifiant de l'acte et son moment ; ni IBAN, ni nom. Rien n'est annulé. Une liste vide
+  se dit. Une ACP où aucun de ses titres ne compte n'est pas prévenue
+  ([ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#dix-septième-amendement-du-2026-12-26)).
 - **Fin de l'accord de convocation** : pas d'entrée de preuve, la trace du serveur suffit. Sans accord, la convocation part en
   recommandé, ce que la loi demande par défaut. Condition : la fin s'ajoute avec sa date, et l'accord déposé ne change pas.
 
@@ -696,6 +717,8 @@ Chaque élément retiré a son test, et son défaut est de l'oublier, lui seul.
 | Un lien de vente créé sous cet accès est refusé, dans chaque ACP. Celui d'une autre personne sert encore | oublier la seconde ACP ; retirer tous les liens de l'ACP |
 | L'adresse vérifiée est dans la fiche, le téléphone n'y est plus, l'avis porte cette adresse | garder le téléphone ; adresser l'avis à l'ancienne |
 | La liste cite la délégation et le changement de compte de Bruno, et aucun geste d'une autre personne. Les deux restent en vigueur | lister ceux de toute l'ACP ; les annuler |
+| Compte changé dans une ACP, délégation préparée dans une autre, les deux titres clos, puis accès fermé : les deux actes sont listés, sans annonce dans ces ACP | ne parcourir que les ACP où un titre compte, ou celles d'un lien ou d'un accord |
+| Les deux mêmes actes, faits par une autre personne, puis par Bruno avant l'ouverture de cet accès, un test chacun : absents de la liste | lister ceux de toute l'ACP ; oublier le moment où l'accès s'est ouvert |
 | La liste ne contient ni IBAN, ni nom. Vide, elle le dit | recopier l'acte ; ne rien afficher |
 | Les titres et les actes validés sont inchangés, et la chaîne se vérifie | clore les titres avec l'accès |
 | Sans motif, sans adresse, ou si le compte n'est pas ouvert : refusé, rien n'a changé | rendre l'un des deux facultatif ; accepter un compte jamais ouvert |
@@ -853,11 +876,11 @@ première table de ce paragraphe, et dans les précisions.
 | SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 2.5, 3.13, 4.3, 4.5, 4.7, 5.2, 5.15, 5.20, 6.10, 6.16 | rien |
 | SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 2.5, 2.8, 3.9, 4.2, 4.3, 4.5, 4.7, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.30 | rien |
 | SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4, 1.30 | rien |
-| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.23, 1.29, 1.30, 2.4, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 4.15, 6.5, 6.10, 6.12, 6.15 | rien |
+| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.23, 1.29, 1.30, 2.4, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 4.15, 6.5, 6.10, 6.12, 6.15 | 1.18, 2.6 |
 | SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 1.30, 1.31, 3.4, 3.10 | rien |
 | SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 2.2, 2.3, 2.9, 2.10, 2.11, 3.2, 3.7, 3.12, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29, 6.31 | rien |
 | SEC-008 | couper la fin de la chaîne | 0.7, 3.2 | rien |
-| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 1.29, 1.32, 1.33, 2.2, 2.3, 2.4, 2.5, 2.10, 2.11, 3.7, 3.10, 3.13, 4.9, 4.16, 5.4, 5.9, 5.17, 5.18, 5.20, 6.5, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30 | rien |
+| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 1.29, 1.32, 1.33, 2.2, 2.3, 2.4, 2.5, 2.10, 2.11, 3.7, 3.10, 3.13, 4.9, 4.16, 5.4, 5.9, 5.17, 5.18, 5.20, 6.5, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30 | 1.18, 2.6, 4.4, 4.6, 5.5, 5.19 |
 | SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 5.3, 5.15, 5.16 | rien |
 | SEC-011 | changer l'IBAN d'un fournisseur | 5.3, 5.5, 5.14 | rien |
 | SEC-012 | déposer un fichier piégé | 1.5, 3.1, 3.6 | rien |
@@ -903,7 +926,7 @@ n'existe.
 | SEC-002, SEC-020, personnes citées | politique de lignes sur `personnes` et `fiches` ; la fiche en deux lignes, nom et coordonnées ; le nom seul visible par une désignation, ou par le titre qui nomme un représentant | fait : architecture § 4, ADR 0065 |
 | SEC-005, SEC-009, recherche dans toutes les ACP | les ACP une à une, sans accès délivré ; incomplète, 503 et rien ne change | fait : architecture § 4, ADR 0065. Pas éprouvé |
 | SEC-005, SEC-006, sessions et liens | l'état du compte est relu sous le verrou de la fiche ; aucune session ne se prolonge | fait : architecture § 4, ADR 0069. Pas éprouvé |
-| SEC-005, SEC-013, session de qui agit et liens de vente | la session est relue sous les verrous pour tout geste qui ouvre un accès durable ou un accord, ou qui est sans retour ; un accès fermé retire ses liens de vente dans chaque ACP | fait : architecture § 4 et 9 bis, ADR 0065 et 0069. Pas éprouvé |
+| SEC-005, SEC-013, session de qui agit et liens de vente | la session est relue sous les verrous pour tout geste qui ouvre un accès durable ou un accord, qui est sans retour, ou que la fermeture d'un accès liste ; un accès fermé retire ses liens de vente dans chaque ACP | fait : architecture § 4 et 9 bis, ADR 0065 et 0069. Pas éprouvé |
 | SEC-006, mot de passe oublié | réponse avant toute recherche ; demande gardée par l'empreinte du courriel, une heure au plus ; cinq demandes par quinze minutes et par courriel, trente par origine, chiffres non mesurés | fait : architecture § 4, ADR 0069. Pas éprouvé |
 | SEC-009, SEC-020, signature d'un PV | les fiches, puis l'ACP ; le titre d'une personne effacée n'est pas préparé, et la réponse le dit | fait : modèle T10, FR-024, contrat, architecture § 4, ADR 0070. Pas éprouvé |
 | SEC-004, longueur du mot de passe | quinze caractères, car le mot de passe est seul quand on le choisit [N1] | fait : contrat, ADR 0069 |
@@ -916,7 +939,7 @@ n'existe.
 | SEC-014, acte de base corrigé | un lot garde ses titulaires et son numéro après le premier titre de syndic ; lot neuf par un constat ; qui écrit l'acte ne le valide pas ; pièce déposée à cette fin, lue par qui valide ; annonce `titulaires_inscrits` | fait : modèle B2 et S1, PRD, contrat, architecture § 4, ADR 0065 et 0070 |
 | SEC-014, titre préparé | qui a tenu la séance, déposé le PV ou la requête, ou préparé la délégation n'inscrit ni ne confirme le titre | fait : modèle T10, PRD, contrat, architecture § 4, ADR 0065 |
 | SEC-003, SEC-014, mandataire d'un lot | jamais pour soi ; annonce `mandataire_inscrit` à chaque titulaire ; aucun accès ouvert ; la désignation finit dans trois cas et ne reprend pas | fait : modèle B3 et C8, PRD, contrat, architecture § 2 et 4, ADR 0070. La fin est à confirmer par un juriste |
-| SEC-009, ordre des verrous | les fiches triées, puis les ACP triées | fait : architecture § 4 et 9 bis, ADR 0070. Pas éprouvé |
+| SEC-009, ordre des verrous | les fiches triées, puis les ACP triées ; les gestes de l'assemblée et les paiements sous le verrou de l'ACP | fait : architecture § 4 et 9 bis, ADR 0070. Pas éprouvé |
 | SEC-014, SEC-020, fiche d'une administratrice | courriel et adresse par la commande seule ; ses propres gestes restent | fait : modèle A5 et S5, PRD, contrat, architecture § 9 bis, ADR 0069 |
 | SEC-020, courriel d'un syndic | annoncé à tous sans être montré, même si un titre s'inscrit au même moment | fait : modèle A5, PRD, contrat, architecture § 4, ADR 0069 et 0070 |
 | SEC-027, jugement et paiement contre-passé | annonces `decision_annulee` et `paiement_contre_passe` | fait : modèle A7 et C16, PRD, contrat |
@@ -936,7 +959,7 @@ n'existe.
 | SEC-020, lecture | `a_inscrire` pour l'administratrice seule ; `PointDeRequete` sans coordonnées | fait : contrat, matrice |
 | SEC-020 | confirmation par l'ancienne route d'activation, et courriel à l'ancienne adresse | fait : contrat, architecture § 4. Le lien seul confirme : ni mot de passe, ni session ouverte |
 | SEC-018, SEC-020, courriel d'une fiche | à confirmer jusqu'au lien, code récent, motif, annonce `courriel_modifie`, effacement à quatre-vingt-dix jours | fait : modèle A5, PRD, contrat (`POST /personnes`), architecture § 4, ADR 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |
-| SEC-018, SEC-020, accès fermé | commande du serveur, annonce `acces_ferme`, aucune route | fait : PRD, contrat (nature de l'annonce), architecture § 9 bis, ADR 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |
+| SEC-018, SEC-020, accès fermé | commande du serveur, annonce `acces_ferme`, aucune route ; liste à relire dans toutes les ACP, titre clos ou non | fait : PRD, contrat (nature de l'annonce), architecture § 9 bis, ADR 0065 et 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |
 | SEC-021, 022, 025, 026 | rien | sans objet |
 | SEC-023 | chacun relit son propre vote (`mon_vote`) | fait : contrat, matrice |
 | SEC-024 | flux : liste des clés détruites et journal des gestes, gardés à part ; le rejeu porte aussi la fin d'un titre et les accès changés ; une clé de personne détruite vaut effacement | exigence écrite : ADR 0069 et 0071. Délai de garde à convenir avec Sluis ([§ 4](#4-segmentation-des-flux)), puis à prouver |
