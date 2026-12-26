@@ -59,7 +59,7 @@ Aucune règle, aucun droit, aucune route ne change. Aucune story n'est ajoutée 
 - **Tailles** : 1.13, 1.26, 2.5, 3.7 et 6.23 passent de M à L.
 - **Mots du PO** : « gardé par le PO » ou « accepté comme base de travail ». Plus rien n'est « à relire par le PO ».
 - `stories/README.md` : commit de départ, 120 stories, 102,5 jours, 123 avec la réserve, ordre de travail, questions 47 à 51.
-- `securite.md`, § 6 : citations relevées de nouveau, colonne « À ajouter » à « rien », phrase de date.
+- `securite.md`, § 5 : citations relevées de nouveau, colonne « À ajouter » à « rien », phrase de date.
 
 ## Vérifié
 
