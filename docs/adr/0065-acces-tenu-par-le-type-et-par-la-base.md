@@ -4,8 +4,8 @@
   avec la règle S6 ajoutée au § 2 le même jour. Les douze amendements, jusqu'au 2026-12-25, sont décidés par
   délégation, sauf les points 1 à 5 du premier, décidés par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Les quatorzième, quinzième et seizième, du 2026-12-26, sont
-  décidés par délégation
+  Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Les quatorzième, quinzième, seizième et dix-septième, du 2026-12-26,
+  sont décidés par délégation
 - **Date**: 2026-12-24
 - **Track**: Software / Security
 - **Related**: #1046, [ADR 0062](0062-acp-souveraine-acces-par-qualite-ou-mandat.md),
@@ -428,3 +428,19 @@ ACP, même là où son titre est clos. L'annonce ne part que là où un titre co
 
 **Test à écrire** : lien de vente créé, titre clos, puis accès fermé : le lien est refusé, sans annonce dans cette ACP. Défaut à remettre : ne parcourir
 que les ACP où un titre compte.
+
+## Dix-septième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il complète le seizième, pour la liste rendue à l'exploitant à la fermeture d'un accès (S5, FR-050).
+
+1. **La liste porte sur toutes les ACP** où la personne a changé un compte de l'ACP ou préparé une délégation sous cet accès, que son titre y soit clos ou non.
+   La portée du parcours ouvre donc aussi ces deux sortes d'actes, par leur auteur : l'ACP, l'identifiant et le moment. Ni IBAN, ni nom.
+2. **L'auteur d'un changement de compte** est gardé avec sa version, par personne, comme celui d'une délégation.
+3. Ces ACP ne reçoivent pas d'annonce si aucun titre de la personne n'y compte. Aucun acte n'est annulé.
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Compte changé dans une ACP, délégation préparée dans une autre, les deux titres clos, puis accès fermé | les deux actes sont listés, sans annonce dans ces ACP | ne parcourir que les ACP où un titre compte, ou celles d'un lien ou d'un accord |
+| Les mêmes actes faits par une autre personne, ou avant l'ouverture de cet accès | absents de la liste | lister ceux de toute l'ACP ; oublier le moment d'ouverture |

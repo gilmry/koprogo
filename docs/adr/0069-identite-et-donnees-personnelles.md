@@ -3,8 +3,8 @@
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
   Les onze amendements, jusqu'au 2026-12-25, sont décidés par délégation. Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Les treizième, quatorzième, quinzième et
-  seizième, du 2026-12-26, sont décidés par délégation
+  Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Les treizième, quatorzième, quinzième,
+  seizième et dix-septième, du 2026-12-26, sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : le format chiffré et la séparation des clés, dès la première donnée réelle
 - **Track**: Security / Legal-compliance
@@ -418,3 +418,25 @@ Décidé **par délégation du PO**. Il complète le quinzième amendement (A5, 
 | Constat qui en remplace un autre, et accès de qui agit fermé | la fermeture d'abord : 401, le constat et les coordonnées en attente restent. Le constat d'abord : il vaut | ne prendre que l'ACP ; se fier à la session lue avant les verrous |
 | Cinq demandes, puis une sixième, pour un courriel inscrit et pour un inconnu | cinq fois 202, puis 429, la même réponse. Quinze minutes après la première : 202 | ne compter que les inscrits ; compter les refus |
 | Trente demandes d'une même origine, pour trente courriels, puis une autre | la dernière reçoit 429, une autre origine reçoit 202 | ne compter que par courriel |
+
+## Dix-septième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il complète les quinzième et seizième amendements (C1, S5, FR-050).
+
+1. **Inscrire ou changer un compte de l'ACP** prend la fiche de qui agit, puis l'ACP, et relit la session sous les verrous. La fermeture d'un accès liste ces
+   changements : chacun est donc dans la liste, ou refusé, 401 `non_connecte`. La délégation suivait déjà cette règle.
+2. **Chaque route qui écrit a sa ligne** dans `architecture.md`, § 4 : fiches, ACP, session relue ou non, et pourquoi non. Le gate la compare au contrat.
+3. **Le mandataire d'un lot et la convocation** ne relisent pas la session : ils n'ouvrent aucun accès et ne détruisent rien.
+4. **Un lien de vente dont l'auteur est effacé** vit jusqu'à sa fin ou son retrait. C'est ce que donnent les règles actuelles : aucune ne le retire.
+
+| Qui garantit que chaque geste a ses verrous ? | Pour | Contre |
+|---|---|---|
+| Une table des seuls gestes à part | courte | un oubli ne se voit pas |
+| **Une ligne par route, comparée au contrat (retenu)** | une route neuve sans ligne fait échouer le gate | une table longue ; le gate voit l'absence, pas une raison fausse |
+
+**Tests à écrire** avec l'incrément, à deux connexions et dans les deux ordres pour le premier.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Compte de l'ACP changé, et accès de qui agit fermé | la fermeture d'abord : 401, le compte ne change pas. Le changement d'abord : il vaut, et il est dans la liste | ne prendre que l'ACP ; se fier à la session lue avant les verrous ; lire la liste avant le verrou de la fiche |
+| Lien de vente créé, puis fiche de son auteur effacée | le lien sert jusqu'à sa fin, et son retrait marche encore | le retirer à l'effacement ; perdre le lien vers son dossier |

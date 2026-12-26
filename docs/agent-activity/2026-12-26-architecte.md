@@ -327,3 +327,21 @@ Base : `639240ce`. Texte seul. Décidé par délégation du PO.
 ## Pas fait
 
 - Stories lues, non modifiées. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la remise. Rien n'est poussé.
+
+# 2026-12-26 : Architecte, liste à relire et verrous de chaque route
+
+Base : `d4aa8e77`. Décidé par délégation du PO. Aucun droit neuf.
+
+## Fait
+
+- **R8** : la liste rendue à la fermeture d'un accès porte sur toutes les ACP où la personne a changé un compte ou préparé une délégation sous cet accès,
+  titre clos ou non. Changer un compte prend la fiche de qui agit, puis l'ACP, session relue. § 4 et 9 bis ; ADR 0065 et 0069, dix-septièmes amendements.
+- **Une ligne de verrou par route qui écrit**, 53 routes. Seul le changement de compte manquait à la relecture de la session.
+- **Gate** : `verifier.py`, contrôle « verrous », vu rouge avant la table. Il voit une route absente ou une raison absente, pas une raison fausse.
+- **Remarques 3 à 6** : raison du mandataire et de la convocation ; gestes de l'assemblée sous le verrou de l'ACP ; ce qu'est inscrire un paiement ; lien de
+  vente quand son auteur est effacé. ADR 0070, dix-septième amendement.
+
+## Pas fait
+
+- Modèle, PRD, contrat, matrice, sécurité, stories et maquette : non modifiés. Le gate complet est lancé sur ce commit, son résultat est dans le compte
+  rendu de la remise. Rien n'est poussé.

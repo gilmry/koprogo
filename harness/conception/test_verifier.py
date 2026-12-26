@@ -446,6 +446,28 @@ class Conception(unittest.TestCase):
             sans = self.archi.replace(f"| `{table}` | cinq ans |\n", "")
             self.vu(v.verifier_conservation(sans), f"{table} : gardée")
 
+    def verrous(self, avant="", apres=""):
+        self.assertIn(avant, self.archi)
+        return v.verifier_verrous(self.archi.replace(avant, apres, 1), self.api)
+
+    def test_verrous_de_chaque_route_qui_ecrit(self):
+        self.assertEqual(self.verrous(), [])
+        regles = "`POST /acps/{acp}/regles`"
+        ligne = next(x for x in self.archi.splitlines(True) if x.startswith(f"| {regles} |"))
+        self.vu(self.verrous(ligne), "/regles : écrit, mais absente de la table")
+        self.vu(self.verrous(ligne, ligne * 2), "/regles : écrite deux fois")
+        self.vu(self.verrous(ligne, ligne.replace("POST", "GET")), "/regles : inconnue du contrat")
+        self.vu(self.verrous(ligne, ligne.replace("qui agit", "aucune")), "prendre la fiche de qui agit")
+        self.vu(self.verrous(ligne, f"| {regles} | qui agit | la sienne | non |\n"), "et la raison")
+        self.vu(self.verrous(ligne, f"| {regles} | qui agit | la sienne | non : sans objet |\n"), "prendre la fiche")
+        self.vu(self.verrous(ligne, f"| {regles} | qui agit | | oui |\n"), "quatre cases remplies")
+        self.vu(self.verrous("| Route | Fiches |", "| Route | Personnes |"), "verrous : table absente")
+
+    def test_verrous_route_neuve_du_contrat(self):
+        chemin = "/api/v1/acps/{acp}/regles"
+        self.api["paths"]["/api/v1/acps/{acp}/neuve"] = {"post": self.api["paths"][chemin]["post"]}
+        self.vu(v.verifier_verrous(self.archi, self.api), "/neuve : écrit, mais absente de la table")
+
     def test_matrice_case_en_moins(self):
         self.vu(self.matrice("| soi | non |", "| soi |"), "8 cases attendues")
 

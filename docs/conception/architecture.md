@@ -281,7 +281,7 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
   confirmé ne compte pas. Un titre ne s'efface jamais : la réponse ne repasse jamais à non (B2).
 - **L'auteur de chaque préparation** est gardé, par personne et non par titre : chaque envoi et chaque correction d'un brouillon
   d'acte de base ; chaque geste de la séance ; le dépôt du PV et celui de la requête ; la délégation. Ces lignes ne se corrigent
-  pas (B2, T10).
+  pas (B2, T10). **L'auteur d'un changement de compte de l'ACP** se garde de même, avec sa version (C1, S5).
 - **Un lot renuméroté** garde son identifiant : titulaires, montants et constats le suivent. Un numéro déjà dans l'acte remplacé
   désigne toujours le même lot. **Un lot ajouté**, neuf ou né d'une correction, se reconnaît dans la chaîne des actes de base :
   absent de l'acte remplacé, présent dans le nouveau. Le jour de validation de cet acte se compare au premier titre de syndic (B2).
@@ -390,9 +390,13 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
 
 Constater une vente ou une correction des premiers titulaires, la dire sans suite, la confirmer, inscrire les titulaires d'un
 lot, écrire, corriger, valider ou remplacer un acte de base, clore un exercice, inscrire ou corriger la reprise, remplacer un budget antérieur ou
-l'inscription de l'ACP, inscrire une assemblée ou changer son jour, valider ou annuler une charge, inscrire une note de crédit,
-envoyer des appels, inscrire un paiement, signer un PV, inscrire, confirmer ou clore un titre, changer le courriel d'un syndic dont le compte n'est pas ouvert : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de
+l'inscription de l'ACP, inscrire ou changer un compte de l'ACP, inscrire une assemblée ou changer son jour, ajouter un point, convoquer, ouvrir la séance, noter ou
+corriger une présence ou un vote, rédiger un PV, le signer, valider ou annuler une charge, inscrire une note de crédit,
+envoyer des appels, inscrire un paiement, inscrire, confirmer ou clore un titre, changer le courriel d'un syndic dont le compte n'est pas ouvert : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de
 l'ACP.
+
+**Inscrire un paiement**, c'est tout mouvement d'argent constaté (C16, C19) : un paiement reçu, un avoir remboursé, un virement entre les deux comptes, la
+contre-passation d'un encaissement, le paiement d'une charge ou d'une dette de la reprise.
 
 ```
  titre ──► code récent ──► forme ──► verrou de l'ACP ──► état relu ──► règles ──► écriture ──► preuve, annonce
@@ -423,13 +427,78 @@ l'ACP.
 | Préparer, activer ou remplacer son second facteur ; demander un nouveau courriel | la fiche | aucune |
 | Créer un lien de vente (C7, FR-043) ; donner, refuser ou retirer son accord au courriel (G2) | qui agit | celle du geste |
 | Ouvrir un dépannage (S2) | qui agit | celle du geste |
+| Inscrire ou changer un compte de l'ACP (C1, S5) | qui agit | celle du geste |
 
 - **Un geste qui ouvre un accès durable, ou un accord, prend aussi la fiche de qui agit**, triée avec les autres, et relit sa session sous les verrous.
-  Fermée : 401 `non_connecte`, rien n'est écrit. En plus des deux dernières lignes : inscrire ou confirmer un titre, les titulaires d'un lot ou un
+  Fermée : 401 `non_connecte`, rien n'est écrit. En plus du lien de vente, de l'accord et du dépannage : inscrire ou confirmer un titre, les titulaires d'un lot ou un
   transfert, préparer une délégation, et `POST /personnes`. La commande du serveur n'a pas de session.
 - **Un geste sans retour suit la même règle.** Est sans retour ce qui détruit une clé ou une donnée. Par une session, il y en a quatre : l'effacement de sa
   fiche ; remplacer ou retirer un courriel ; tout constat, le premier, « sans suite » et correction compris, car celui qui en remplace un autre efface les
   coordonnées en attente ; la confirmation, qui les efface aussi. Retirer une pièce ne se fait que par la commande du serveur.
+- **Un geste que la fermeture d'un accès liste à l'exploitant suit la même règle** (S5, FR-050) : préparer une délégation, inscrire ou changer un compte de
+  l'ACP. Passé avant la fermeture, il est dans la liste. Passé après, il est refusé, 401 `non_connecte`.
+- **Les autres gestes ne relisent pas la session**, et c'est voulu : ils n'ouvrent aucun accès et ne détruisent rien. Commencé avant la fermeture, un tel
+  geste vaut, et se corrige par sa voie ordinaire (S5). C'est le cas du mandataire d'un lot, que sa désignation ne laisse rien lire de plus (B3), et de
+  la convocation.
+
+**Chaque route qui écrit**, une à une. Le gate compare cette table au contrat : une route qui manque le fait échouer. « La sienne » : l'ACP de la
+route. La commande du serveur et le travail de fond n'ont pas de route : leurs verrous sont dans la table d'avant.
+
+| Route | Fiches | ACP | Session relue |
+|---|---|---|---|
+| `POST /activation` | celle du lien | aucune | non : pas encore de session. Le lien et l'état de la fiche sont relus. Mot de passe oublié : réponse avant tout verrou |
+| `POST /session` | celle du compte | aucune | non : il l'ouvre. L'état de la fiche est relu |
+| `DELETE /session` | aucune | aucune | non : il ne ferme que la sienne |
+| `POST /moi/second-facteur` | qui agit | aucune | oui |
+| `PUT /moi/coordonnees` | qui agit | aucune | oui |
+| `POST /moi/effacement` | qui agit | aucune | oui |
+| `POST /acps` | aucune | celle qui est inscrite ou corrigée | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /personnes` | la fiche visée et qui agit | pour le courriel d'un syndic : chaque ACP où ce titre est inscrit | oui |
+| `POST /acps/{acp}/titres` | la personne, le représentant d'une société, et qui agit | la sienne | oui |
+| `POST /acps/{acp}/titres/{titre}/cloture` | aucune | la sienne | non : il enlève un accès |
+| `PUT /acps/{acp}/preuves-du-syndic` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/delegations` | qui agit | la sienne | oui |
+| `POST /depannages` | qui agit | celle du dépannage | oui |
+| `POST /depannages/{depannage}/fin` | aucune | celle du dépannage | non : il enlève un accès |
+| `POST /acps/{acp}/actes-de-base` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `PUT /acps/{acp}/actes-de-base/{acte}` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/actes-de-base/{acte}/validation` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/lots/{lot}/detentions` | chaque titulaire nommé, et qui agit | la sienne | oui |
+| `POST /acps/{acp}/lots/{lot}/mandataire` | le mandataire | la sienne | non : être désigné n'ouvre aucun accès (B3), et rien n'est détruit |
+| `POST /acps/{acp}/regles` | avec « comptes » : qui agit. Sinon aucune | la sienne | oui, avec « comptes ». Sinon non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/participants/demandes` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/reprise` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/assemblees` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/assemblees/{assemblee}/points` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/propositions` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/requetes` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `PUT /acps/{acp}/accord-courriel` | qui agit | la sienne | oui |
+| `POST /acps/{acp}/assemblees/{assemblee}/convocation` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien. L'assemblée garde sa convocation |
+| `POST /acps/{acp}/assemblees/{assemblee}/ouverture` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/assemblees/{assemblee}/presences` | aucune | la sienne | non : n'ouvre aucun accès, et la valeur corrigée reste (G17) |
+| `POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote` | aucune | la sienne | non : n'ouvre aucun accès, et la valeur corrigée reste (G17) |
+| `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature` | chaque personne à qui le PV donne un titre, et le représentant d'une société | la sienne | non : un titre préparé n'ouvre rien avant sa confirmation, qui la relit (T10) |
+| `POST /acps/{acp}/jugements` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/litiges` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/budgets` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/contrats` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/contrats/{contrat}/evaluations` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/charges` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/charges/{charge}/validation` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/charges/{charge}/annulation` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/charges/{charge}/paiement` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/appels` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/encaissements` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/encaissements/{encaissement}/annulation` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/exercices/{exercice}/rapports` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/exercices/{exercice}/cloture` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/pieces` | aucune | la ligne de son total, qui tranche entre deux dépôts | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/passations/{passation}/remise` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/ventes` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/ventes/{vente}/lien` | qui agit | la sienne | oui |
+| `DELETE /acps/{acp}/ventes/{vente}/lien` | aucune | la sienne | non : il enlève un accès |
+| `POST /acps/{acp}/ventes/{vente}/transfert` | qui agit | la sienne | oui |
 
 - **La liste des ACP se lit une fois la fiche verrouillée**, jamais avant. Aucun titre ne s'inscrit alors pour
   cette personne. Chaque titre est relu sous le verrou de son ACP. Clos entre-temps, il ne compte plus.
@@ -469,7 +538,9 @@ l'ACP.
 - **Chercher une personne dans toutes les ACP.** Sans ACP posée, la base ne rend aucune ligne, et zéro ligne ne prouve rien. Une seule
   fonction du port `Depots` parcourt donc toutes les ACP inscrites. Elle pose chacune à son tour, dans la transaction du geste, avec une
   portée qui n'ouvre que les titres, les détentions et les désignations ; pour un accès à fermer, aussi les accords au courriel de cette personne et les
-  liens de vente qu'elle a créés. Aucun accès à une ACP n'est délivré
+  liens de vente qu'elle a créés, les changements de compte de l'ACP qu'elle a faits et les délégations qu'elle a préparées, titre clos ou non : l'ACP,
+  l'identifiant et le moment, ni IBAN, ni nom ([ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#dix-septième-amendement-du-2026-12-26)). Aucun
+  accès à une ACP n'est délivré
   ([ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#quatorzième-amendement-du-2026-12-26)).
 - **Un titre se cherche par deux côtés** : la personne qui l'a, et celle qu'il nomme comme représentant. L'effacement
   du représentant est donc retenu, « titre_en_cours », tant qu'un titre en cours ou à venir le nomme : c'est par ce titre qu'il agit (T8,
@@ -543,6 +614,18 @@ l'ACP.
 | Acte de base corrigé et constat sur un lot | l'acte | le constat est vérifié sur les lots du nouvel acte |
 | | le constat | le lot ne se divise pas (422). Renuméroté, il reste le même lot : le constat se confirme ensuite |
 | Deux corrections de l'acte de base | l'une | l'autre remplace un acte qui n'est plus le dernier : refusée (409) |
+| Point ajouté et convocation | la convocation | le point est refusé : elle est partie |
+| | le point | la convocation le porte |
+| Vote, et arrivée ou départ de la même séance | l'un ou l'autre | la majorité se calcule avec ceux qui étaient là au moment du vote, quel que soit l'ordre d'arrivée (G17) |
+| Présence ou vote corrigé, et PV signé | la signature | la correction est refusée : le PV signé est déposé (G17) |
+| | la correction | la signature relit le PV : il ne dit plus ce qui est inscrit. Refusée (409), il se rédige de nouveau (FR-024) |
+| PV rédigé de nouveau et PV signé | la signature | la rédaction est refusée : le PV est validé |
+| | la rédaction | la signature est refusée (409) |
+| Charge payée et charge annulée | le paiement | l'annulation est refusée : la charge est payée (422) |
+| | l'annulation | le paiement est refusé (409) |
+| Deux paiements d'une même charge, ou deux contre-passations d'un même encaissement | l'un | l'autre est refusé |
+| Compte de l'ACP changé et accès de qui agit fermé | le changement | il vaut, et la fermeture le liste |
+| | la fermeture | le changement est refusé (401), et la liste ne le porte pas |
 | Nom corrigé et confirmation | l'un ou l'autre | la confirmation compare au nom inscrit quand elle le lit. Refusée, elle se refait |
 
 **Inscrire des titulaires sans vente** : pour un lot sans titulaire, et lui seul. L'administratrice n'inscrit que les
@@ -698,6 +781,7 @@ dossier sont alors relus, dans cet ordre : 401 `non_connecte`, 403 `titre_insuff
 | Accès fermé | il les retire, dans chaque ACP, même là où son titre est clos (S5, FR-050) |
 | Mot de passe posé | rien : il ferme les sessions et annule les liens d'activation |
 | Titre clos | rien : le lien vit jusqu'à sa fin, trente jours au plus, ou son retrait |
+| Fiche effacée | rien de plus : aucune règle ne le retire. Le lien vit jusqu'à sa fin, trente jours au plus, ou son retrait |
 
 **Ce qui ferme des sessions**, et prend ce même verrou :
 
@@ -1014,7 +1098,8 @@ Le compte où payer figure sur chaque appel. Le changer est un geste sensible
   minutes. Personne d'autre ne confirme.
 - **Ce que le serveur vérifie** : la forme de l'IBAN et sa clé, deux comptes différents, la présence de la pièce.
   Il ne sait pas à qui est le compte.
-- **Ce qui reste** : chaque version est datée et signée. L'ancienne se lit toujours.
+- **Sous quels verrous** : la fiche de qui agit, puis l'ACP, et la session relue dessous (§ 4). Fermée : 401 `non_connecte`, rien n'est écrit.
+- **Ce qui reste** : chaque version est datée et signée, et garde la personne qui l'a inscrite. L'ancienne se lit toujours.
 - **Qui est prévenu** : tous les copropriétaires, dans la même transaction, dès la première inscription. Le courriel dit qu'un compte a
   changé, sans IBAN. L'IBAN se lit dans KoproGo.
 - **Délai** : sept jours entre l'inscription et le premier usage. D'ici là, l'ancien sert. Le premier compte d'un fonds
@@ -1125,7 +1210,8 @@ ou un autre titre.
   ne laisse aucune fiche. Pour un retrait, le second trouve un second facteur déjà retiré : refusé, rien n'est annoncé. Pour
   une fermeture, il trouve un compte qui n'est plus ouvert : de même.
 - **Dans plusieurs ACP** : la transaction prend le verrou de la fiche, puis lit la liste des ACP, par le parcours du § 4. Une fermeture y ajoute celles
-  où cette personne a encore un lien de vente ou un accord, sans annonce si aucun de ses titres n'y compte. Elle ouvre l'accès à une ACP, la
+  où cette personne a encore un lien de vente ou un accord, et celles où elle a changé un compte de l'ACP ou préparé une délégation sous cet accès, que son
+  titre soit clos ou non. Pas d'annonce là où aucun de ses titres ne compte. Elle ouvre l'accès à une ACP, la
   verrouille, y écrit, puis passe à la suivante, dans l'ordre de leurs identifiants (§ 4). Une fermeture y écrit
   trois choses, et rien d'autre : l'annonce, la fin de l'accord de convocation, le retrait des liens de vente. Elle n'y lit
   que ces liens et la liste à relire. Retirer une pièce n'ouvre que l'ACP de cette pièce, et n'y lit que son empreinte, sa taille et

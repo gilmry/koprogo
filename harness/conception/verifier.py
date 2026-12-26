@@ -1223,6 +1223,31 @@ def verifier_conservation(archi):
     ]
 
 
+def verifier_verrous(archi, api):
+    """Chaque route qui écrit dit ses verrous, et si elle relit la session de qui agit."""
+    lues = [x for _, entetes, x in tables(archi) if entetes == ["Route", "Fiches", "ACP", "Session relue"]]
+    if len(lues) != 1:
+        return ["verrous : table absente, ou écrite deux fois"]
+    ecarts, vues = [], set()
+    for ligne in lues[0]:
+        route = ligne[0].strip("`")
+        if len(ligne) != 4 or not all(ligne):
+            ecarts.append(f"verrous, {route} : quatre cases remplies attendues")
+            continue
+        if route in vues:
+            ecarts.append(f"verrous, {route} : écrite deux fois")
+        vues.add(route)
+        relue = ligne[3] == "oui" or ligne[3].startswith("oui, ")
+        if not relue and not re.match(r"non : \S", ligne[3]):
+            ecarts.append(f"verrous, {route} : session « oui », ou « non : » et la raison")
+        elif relue != ("qui agit" in ligne[1]):
+            ecarts.append(f"verrous, {route} : relire la session, c'est prendre la fiche de qui agit")
+    ecrivent = {court(route) for route, _ in operations(api) if not route.startswith("GET ")}
+    ecarts += [f"verrous, {route} : écrit, mais absente de la table" for route in sorted(ecrivent - vues)]
+    ecarts += [f"verrous, {route} : inconnue du contrat, ou n'écrit pas" for route in sorted(vues - ecrivent)]
+    return ecarts
+
+
 def droits_ecrits(route, cases):
     """Ce que la matrice donne, dans les mots d'ECRITURES et de LECTURES."""
     if "/acps/{acp}" not in route:
@@ -2877,6 +2902,7 @@ def main(racine):
             [] if openapi else verifier_matrice(matrice, api) + verifier_lectures(matrice, archi, lire_comptes(racine)),
         ),
         ("conservation", verifier_conservation(archi)),
+        ("verrous", [] if openapi else verifier_verrous(archi, api)),
         ("parcours", [] if openapi else verifier_parcours(parcours, api, matrice, modele, prd)),
         ("exemples", [] if openapi else verifier_exemples(api, modele)),
         ("textes", [] if openapi else verifier_textes_des_annonces(api, textes[SECURITE])),

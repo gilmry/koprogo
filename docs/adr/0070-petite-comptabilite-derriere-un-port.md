@@ -4,7 +4,7 @@
   Les huit amendements, jusqu'au 2026-12-25, sont décidés par délégation, sauf le point 1 du premier (D6), décidé par le PO.
   Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les sept suivants, du même jour,
+  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les huit suivants, du même jour,
   sont décidés par délégation du PO
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
@@ -442,3 +442,22 @@ Décidé **par délégation du PO**. Pour la signature d'un PV, il remplace le p
 | Signature et effacement de Claire ensemble | l'effacement d'abord : titre non préparé, et dit. La signature d'abord : titre préparé, l'effacement passe, puis la confirmation est refusée, « fiche_effacee » | ne prendre que l'ACP ; lire la fiche avant son verrou |
 | Signature, et confirmation d'une vente dans la même ACP qui nomme les mêmes personnes | les deux passent, sans blocage | prendre l'ACP avant les fiches ; suivre l'ordre du PV |
 | PV rédigé de nouveau, avec une autre personne élue, pendant que la signature attend une fiche | 409 `etat_change`, rien n'est écrit | ne pas relire le PV ; verrouiller la nouvelle fiche après l'ACP |
+
+## Dix-septième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il dit deux choses que la liste des gestes sous le verrou de l'ACP laissait à deviner (G17, C16, C19).
+
+1. **L'assemblée** : ajouter un point, convoquer, ouvrir la séance, noter ou corriger une présence ou un vote, rédiger un PV et le signer prennent tous le
+   verrou de l'ACP. La signature prend d'abord les fiches, comme au seizième amendement.
+2. **Inscrire un paiement** comprend l'avoir remboursé, le virement entre les deux comptes, la contre-passation et le paiement d'une charge ou d'une dette
+   de la reprise.
+
+**Tests à écrire** avec l'incrément, à deux connexions, dans les deux ordres. Défaut à remettre partout : lire l'état avant le verrou.
+
+| Cas | Attendu |
+|---|---|
+| Point ajouté et convocation | la convocation d'abord : point refusé. Le point d'abord : elle le porte |
+| Présence ou vote corrigé, et PV signé | la signature d'abord : correction refusée. La correction d'abord : 409, le PV se rédige de nouveau |
+| Départ noté et vote | la majorité se calcule avec ceux qui étaient là au moment du vote, dans les deux ordres |
+| Charge payée et charge annulée | le paiement d'abord : annulation refusée, 422. L'annulation d'abord : paiement refusé, 409 |
+| Deux paiements d'une charge ; deux contre-passations d'un encaissement | un seul passe |
