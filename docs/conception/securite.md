@@ -39,7 +39,7 @@
 - **Repris le 2026-12-26 par l'architecte sécurité** : décisions du PO du même jour. Le délai d'un nouveau titre de syndic est retiré des
   § 5 et 6. Aucun numéro neuf, aucune règle ajoutée.
 - **Aligné le 2026-12-26 par l'architecte sécurité** sur le modèle, le contrat et l'architecture du même jour : ordre des verrous, fin de la
-  désignation d'un mandataire, ce qui retient un effacement, nom et coordonnées, recherche dans toutes les ACP, représentant d'une société. § 5 et 6. Aucun numéro neuf, aucune règle ajoutée ici.
+  désignation d'un mandataire, ce qui retient un effacement, nom et coordonnées, recherche dans toutes les ACP, représentant d'une société, aucun titre pour soi, mandat de syndic échu. § 5 et 6. Aucun numéro neuf, aucune règle ajoutée ici.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -156,7 +156,7 @@ Un test `@security` compte seulement si, la protection retirée, il **échoue**.
 | **SEC-011** | un IBAN **jamais payé par cette ACP** est signalé (`iban_nouveau`), même pour un fournisseur dit nouveau ; un compte changé l'est aussi (`iban_change`), et le numéro d'entreprise compare mieux que le nom ; un paiement vers un autre compte que celui de la charge, ou de la dette de reprise, est refusé | reprendre un fournisseur connu avec une lettre de plus et un autre IBAN ; payer une dette de reprise sur un autre compte |
 | **SEC-012** | types admis : PDF, JPEG, PNG, lus dans le contenu ; nom de fichier neutralisé ; nature de pièce permise par le titre | une page HTML nommée `.pdf` ; un nom avec `../` |
 | **SEC-013** | trente jours au plus ; contenu figé à la création ; retrait possible par le syndic suivant ; jeton absent de tout journal et de l'en-tête `Referer` | lien sans fin ; jeton retrouvé dans un journal |
-| **SEC-014** | aucun titre pour soi par l'inscription, par la détention d'un lot ni par une vente ; qui a inscrit un constat ne le confirme pas ; seules les personnes du constat se confirment ; qui prépare un titre ne le confirme pas ; qui écrit un acte de base ne le valide pas, après le premier titre de syndic ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, et seul qui peut le valider la lit, le temps de l'attente ; aucun mandataire inscrit pour soi ; fiche d'une administratrice changée par la commande seule ; un seul dépannage ouvert par ACP ; pièce de litige fermée à la partie adverse, même en dépannage ; recherche de personnes tracée | s'inscrire titulaire d'un lot ; ouvrir deux dépannages. Le reste : voir plus bas |
+| **SEC-014** | aucun titre pour soi par l'inscription ou la confirmation, à son nom ou comme représentante d'une société, par la détention d'un lot ni par une vente ; qui a inscrit un constat ne le confirme pas ; seules les personnes du constat se confirment ; qui prépare un titre ne le confirme pas ; qui écrit un acte de base ne le valide pas, après le premier titre de syndic ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, et seul qui peut le valider la lit, le temps de l'attente ; aucun mandataire inscrit pour soi ; fiche d'une administratrice changée par la commande seule ; un seul dépannage ouvert par ACP ; pièce de litige fermée à la partie adverse, même en dépannage ; recherche de personnes tracée | s'inscrire titulaire d'un lot ; ouvrir deux dépannages. Le reste : voir plus bas |
 | **SEC-015** | noms, courriels, IBAN, jetons, paramètres d'adresse, messages d'erreur de la base | faire échouer une contrainte sur un courriel et chercher ce courriel |
 | **SEC-016** | cookie strict **et** origine vérifiée ; lire ne modifie jamais ; un seul moyen de s'identifier | envoyer un geste depuis une autre origine |
 | **SEC-017** | chaque texte, liste et nombre **envoyé** a une borne dans le contrat, et chaque page aussi ; ce que le serveur compose n'en a pas dans le contrat, mais sa taille est mesurée par `mesure` ; débit limité par personne et par ACP ; quota de pièces. Chiffres : voir plus bas | un texte de 10 Mo ; une page de 100 000 lignes ; tous les exercices dans une seule réponse |
@@ -379,6 +379,7 @@ syndic et la commande du serveur appellent la même fonction. Elle pose les ACP 
 | Un titre, puis une désignation, dans la dernière de trois ACP : l'effacement est refusé, avec la raison, sans nommer l'ACP ni le lot | chercher sans ACP posée ; s'arrêter à la première ACP |
 | Effacement, une ACP ne répond pas ou sa lecture échoue : 503. La fiche, sa clé et les sessions restent | tenir zéro ligne pour « rien trouvé » ; passer à l'ACP suivante après une erreur |
 | Courriel d'un syndic changé, une ACP ne répond pas : 503. Ni le courriel, ni les annonces ne changent. De même par la commande du serveur, pour chacun de ses gestes | annoncer aux seules ACP qui ont répondu |
+| Mandat de syndic échu, à son nom puis comme représentant, sans successeur : l'effacement est refusé, « titre_en_cours », et les trois annonces partent. Ce mandat clos ou, à part, un nouveau syndic en fonction : il ne retient plus rien, et aucune ne part pour lui | ne compter que les titres en cours ; compter tout mandat échu ; oublier le successeur ; une seconde règle dans un des quatre gestes |
 | Pendant le parcours, une pièce, un appel ou un vote est demandé : aucune ligne | poser la portée ordinaire de l'ACP |
 | Claire n'a pas de titre à son nom, mais représente la société syndic de deux ACP, compte pas ouvert. Son courriel est changé : une annonce à tous dans chacune | ne chercher que les titres à son nom |
 | Second facteur retiré, accès fermé, nom corrigé, un test chacun : une annonce dans chacune des deux ACP. Ce titre clos dans l'une : l'autre seule est prévenue | ne chercher que les titres à son nom ; compter un titre clos |
@@ -407,7 +408,8 @@ Règles : T10, S3, FR-004, FR-006. Refus : 403 `titre_insuffisant`, et rien ne c
 | Huit gestes, un test chacun : ouvrir la séance, noter une présence, noter un vote, produire le PV, le signer, le déposer, déposer la requête, préparer la délégation. Sofia en a fait un : elle n'inscrit ni ne confirme le titre qui en naît. Rosa le fait | oublier l'un des huit |
 | Sofia inscrit le titre sans citer celui qui est préparé, avec la même pièce : même refus | chercher par le titre cité seul |
 | Elle a fait le geste sous un autre titre, clos depuis : même refus | comparer les titres, et non les personnes |
-| La pièce est un jugement : une administratrice seule l'inscrit, avant comme après le premier titre de syndic | étendre la règle au jugement |
+| Aucun titre pour soi (S3, T8). Un titre est à son nom, puis la nomme représentante d'une société ; à l'inscription, puis à la confirmation : quatre cas, refusés, « titre_pour_soi », même sur un jugement. Rosa y arrive | ne comparer que la personne du titre ; ne vérifier qu'à l'inscription ; faire exception pour un jugement |
+| La pièce est un jugement, et le titre n'est pas pour elle : une administratrice seule l'inscrit, avant comme après le premier titre de syndic | étendre la règle au jugement |
 | PV d'avant l'inscription de l'ACP, ou ROI, qu'elle a déposé : accepté avant le premier titre de syndic, refusé après, même si ce titre est clos | une exception sans fin ; regarder le titre en cours seul |
 
 ### Titulaires et acte de base corrigé (SEC-009, SEC-014, SEC-027)
@@ -531,6 +533,8 @@ Règles : S3, S5, A5, FR-050.
 le second facteur ; de toutes les ACP inscrites, si elle est administratrice ; d'aucune ACP, si aucun titre ne l'exige. Omar
 est à prévenir sur papier, comme pour toute annonce (S4). La personne reçoit un courriel à part, dans tous les cas. Un titre où elle
 représente une société compte comme un titre à son nom (S5, T8), ici, pour `acces_ferme` et pour `nom_corrige`. À confirmer par un juriste.
+Pour ces trois annonces, un mandat de syndic échu compte comme un titre en cours tant que le syndic garde des pouvoirs (M2). Clos, ou un
+nouveau syndic en fonction, il ne compte plus. Une seule fonction du domaine le dit, pour elles et pour l'effacement.
 
 | Où | Texte |
 |---|---|
@@ -552,7 +556,7 @@ KoproGo. » Rien ne part à un courriel à confirmer.
 | Relance : la même fiche, l'ancien lien refusé, une ligne de trace. Compte d'administratrice ouvert : refusée, sauf pour une administratrice ajoutée qui n'a pas ouvert le sien | créer une seconde fiche ; ne pas regarder si un compte est ouvert |
 | Une seconde administratrice est ajoutée : motif, trace, et courriel à celles en place. Sans motif : refusé | oublier le courriel ; rendre le motif facultatif |
 | Il en existe une : créer la première est refusé, même en même temps qu'un ajout | laisser la création passer si aucun compte n'est ouvert, sur une autre fiche |
-| Nadia, copropriétaire, devient administratrice : une seule fiche, ses titres inchangés. Elle n'inscrit rien à son nom (S3) | créer une seconde fiche |
+| Nadia, copropriétaire, devient administratrice : une seule fiche, ses titres inchangés. Elle n'inscrit ni ne confirme aucun titre pour elle, représentante d'une société comprise (S3, T8) | créer une seconde fiche |
 | Le courriel donné est celui d'une autre fiche : refusé, rien n'est créé | créer la fiche avant de vérifier |
 | L'accès d'une administratrice sur deux est fermé : elle rouvre un compte, et n'est plus administratrice. Aucun avertissement | garder la qualité avec la fiche |
 | L'accès de la dernière est fermé : la commande avertit, et ferme. La création relancée la lui rend, sur la même fiche | refuser la fermeture ; créer une seconde fiche |
@@ -634,7 +638,7 @@ produit. Où la pièce se retrouve ensuite est dans l'[architecture](architectur
 d'abord, comme pour un second facteur.
 
 - **Destinataires de `nom_corrige`** : la personne, dans tous les cas, et tous les copropriétaires de chaque ACP où elle a un titre,
-  ou représente une société. L'ancien nom n'est jamais redonné.
+  ou représente une société, mandat de syndic échu compris, dans le cas dit plus haut. L'ancien nom n'est jamais redonné.
 
 | Où | Texte |
 |---|---|
@@ -681,7 +685,7 @@ juriste doit confirmer les deux premières. Le PO a aussi gardé le remboursemen
 | Activation avec un lien usé et un mot de passe trop court : le refus parle du lien seul | juger le mot de passe d'abord |
 | Avant le PV transmis, `vote`, avec `exclus` et `plafonnes`, se lit comme les présences | rendre le résultat à tout copropriétaire |
 | Un effacement réussi ferme toutes les sessions, liens et codes, celle qui a servi comprise. Refusé, il ne ferme rien. Rejoué, il ferme encore | ne fermer que la session en cours ; fermer avant de savoir si l'effacement passe |
-| Un titre ou une désignation de mandataire d'un lot, en cours ou à venir, retient l'effacement : 422 `regle_non_respectee`, et la raison dit lequel, « titre_en_cours » ou « mandataire_de_lot ». La fiche et les sessions restent | ne chercher que les titres ; ne chercher que ce qui a commencé ; donner la même raison aux deux |
+| Un titre ou une désignation de mandataire d'un lot, en cours ou à venir, retient l'effacement, un mandat de syndic échu aussi tant que le syndic garde des pouvoirs : 422 `regle_non_respectee`, et la raison dit lequel, « titre_en_cours » ou « mandataire_de_lot ». La fiche et les sessions restent | ne chercher que les titres ; ne chercher que ce qui a commencé ; donner la même raison aux deux |
 | Le lot est dans une ACP où la personne n'a aucun titre : l'effacement est refusé aussi | ne chercher que dans les ACP où elle a un titre ; tenir zéro ligne pour « rien trouvé » |
 | Claire représente une société dans un titre en cours, ou à venir : refusé, « titre_en_cours ». Ce titre clos, et le nouveau nommant une autre personne : le sien passe, celui de l'autre est refusé | ne chercher que les titres à son nom ; compter un titre clos |
 | Un autre mandataire est désigné, ou la désignation est finie : l'effacement passe | ignorer la fin d'une désignation |
@@ -755,7 +759,7 @@ première table de ce paragraphe, et dans les précisions.
 | SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 3.4 | rien |
 | SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 2.2, 2.3, 2.9, 2.10, 2.11, 3.2, 3.7, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29 | rien |
 | SEC-008 | couper la fin de la chaîne | 0.7, 3.2 | rien |
-| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.14, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 2.2, 2.3, 2.4, 2.5, 2.10, 2.11, 5.4, 5.9, 5.17, 5.18, 5.20, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24 | 1.6, 3.7 |
+| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.14, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 2.2, 2.3, 2.4, 2.5, 2.10, 2.11, 5.4, 5.9, 5.17, 5.18, 5.20, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24 | 1.6, 1.13, 3.7 |
 | SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 5.3, 5.15, 5.16 | rien |
 | SEC-011 | changer l'IBAN d'un fournisseur | 5.3, 5.5, 5.14 | rien |
 | SEC-012 | déposer un fichier piégé | 1.5, 3.1, 3.6 | rien |
@@ -802,7 +806,7 @@ n'existe.
 | SEC-008, fin de chaîne | flux : une copie quotidienne vers Sluis | exigence écrite : ADR 0071. À prouver par Sluis |
 | SEC-011, IBAN jamais payé | `iban_nouveau`, à côté de `iban_change` | fait : contrat |
 | SEC-013, lien | trente jours au plus ; jeton après `#` dans la page | fin bornée, adresse `/lien#jeton`, réponse jamais gardée en cache : fait, contrat. `GET /liens/{jeton}` porte encore le jeton : le serveur et l'entrée doivent le masquer dans leurs journaux. L'entrée dépend de Sluis (ADR 0071). Rien n'est prouvé |
-| SEC-014, trois chemins | une autre administratrice inscrit celle qui détient un lot (S3) | fait : contrat, matrice |
+| SEC-014, trois chemins | une autre administratrice inscrit celle qui détient un lot, ou qu'un titre nomme, représentante d'une société comprise (S3, T8) | fait : contrat, matrice |
 | SEC-014, constat et confirmation | la confirmation reçoit la personne connectée ; ni l'auteur d'un constat, ni une personne hors du constat | fait : modèle C8, PRD, contrat, architecture § 4 |
 | SEC-014, acte de base corrigé | un lot garde ses titulaires et son numéro après le premier titre de syndic ; lot neuf par un constat ; qui écrit l'acte ne le valide pas ; pièce déposée à cette fin, lue par qui valide ; annonce `titulaires_inscrits` | fait : modèle B2 et S1, PRD, contrat, architecture § 4, ADR 0065 et 0070 |
 | SEC-014, titre préparé | qui a tenu la séance, déposé le PV ou la requête, ou préparé la délégation n'inscrit ni ne confirme le titre | fait : modèle T10, PRD, contrat, architecture § 4, ADR 0065 |
@@ -820,7 +824,7 @@ n'existe.
 | SEC-011, avoir rendu | autre compte : demande écrite et confirmation datée ; annonce `avoir_rendu` à chaque fois | fait : modèle C19, FR-034 et FR-046, contrat. Gardé par le PO |
 | SEC-003, SEC-020, pièce d'un remboursement | nature « remboursement », toujours privée, fermée à qui contrôle les comptes | fait : modèle C19 et T9, FR-034, FR-035 et FR-040, matrice, contrat, gate. Accepté comme base de travail |
 | SEC-013, SEC-018, dossier de vente complété | pas un geste sensible : rien ne sort de KoproGo, aucun argent ni aucun lot ne bouge. Le lien, lui, demande un code récent, et son contenu ne change plus | fait : modèle C7, FR-043, contrat |
-| SEC-005, SEC-018, effacement | quatorzième geste sensible ; ferme toutes les sessions ; retenu par un titre, une société représentée ou une désignation, en cours ou à venir | fait : modèle A5, B3 et T8, FR-003 et FR-045, contrat, matrice, architecture § 4. À confirmer par un juriste |
+| SEC-005, SEC-018, effacement | quatorzième geste sensible ; ferme toutes les sessions ; retenu par un titre, une société représentée ou une désignation, en cours ou à venir, et par un mandat de syndic échu qui garde des pouvoirs | fait : modèle A5, B3, M2 et T8, FR-003 et FR-045, contrat, matrice, architecture § 4. À confirmer par un juriste |
 | SEC-019 | annonce dès la première inscription, sept jours, mentions sur l'appel | fait : contrat, C1 et C3 |
 | SEC-001, titulaires d'un même lot | la lecture suit le lot, coupée par la vente | fait : contrat, matrice, ADR 0065 |
 | SEC-018, second facteur perdu | commande du serveur, aucune route (FR-050) | fait : PRD, architecture § 9 bis, ADR 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |

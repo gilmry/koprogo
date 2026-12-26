@@ -86,3 +86,11 @@ Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
 ## Pas fait
 
 - Stories et maquette : aux personas suivants. Un juriste n'a rien confirmé. Aucun test n'est joué. Rien n'est poussé.
+
+# 2026-12-26 : aucun titre pour soi, et mandat de syndic échu
+
+- **Base** : `fb717098`. **Demande** : aligner `securite.md` sur S3, A5, S5 et M2.
+- **Aucun titre pour soi** : représentante d'une société comprise, à l'inscription et à la confirmation. Un test de quatre cas, avec ses défauts.
+- **Mandat de syndic échu** : compte tant que le syndic garde des pouvoirs, pour l'effacement et pour les trois annonces. Un test, avec ses défauts.
+- **Citation à ajouter** en plus des précédentes : SEC-009 en 1.13.
+- Aucune règle ne s'ajoute ici. Aucun test n'est joué. Un juriste n'a rien confirmé. Rien n'est poussé.
