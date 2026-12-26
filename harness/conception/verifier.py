@@ -128,6 +128,7 @@ EXEMPLES_EXIGES = {
         "422 compte_ouvert": "regle_non_respectee",
         "422 courriel_deja_pris": "regle_non_respectee",
         "422 fiche_d_une_administratrice": "regle_non_respectee",
+        "422 fiche_effacee": "regle_non_respectee",
     },
     "POST /acps/{acp}/lots/{lot}/detentions": {
         "409 constat_remplace": "etat_change",
@@ -145,6 +146,7 @@ EXEMPLES_EXIGES = {
         "422 lot_ne_d_une_correction": "regle_non_respectee",
         "403 lot_a_son_nom": "titre_insuffisant",
         "422 effet_different": "regle_non_respectee",
+        "422 fiche_effacee": "regle_non_respectee",
     },
     "POST /acps/{acp}/actes-de-base": {
         "demande lot_renumerote": None,
@@ -164,6 +166,8 @@ EXEMPLES_EXIGES = {
     "POST /acps/{acp}/titres": {
         "403 titre_prepare_par_la_meme_personne": "titre_insuffisant",
         "403 titre_pour_soi": "titre_insuffisant",
+        "422 plus_de_trois_ans": "regle_non_respectee",
+        "422 fiche_effacee": "regle_non_respectee",
     },
     "POST /acps/{acp}/lots/{lot}/mandataire": {
         "403 mandataire_pour_soi": "titre_insuffisant",

@@ -368,7 +368,8 @@ un juriste)
 
 **Chercher une personne** : entre plusieurs personnes du même nom, l'administratrice, et elle seule, lit la commune de chacune.
 Sans homonyme, la commune est absente. Ni rue, ni code postal, ni courriel, ni téléphone, ni date de naissance (A5). Un
-courriel déjà pris est refusé à l'inscription, sans dire à qui il est.
+courriel déjà pris est refusé à l'inscription, sans dire à qui il est. Une fiche effacée n'est jamais rendue, et aucun geste de cette
+table ne la complète, ne la nomme ni ne lui donne un titre (A5). (Décidé par délégation du PO)
 
 **Dossier de vente par lien** : un lien expiré, retiré ou inconnu donne la même réponse (FR-043).
 

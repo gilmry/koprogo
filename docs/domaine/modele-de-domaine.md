@@ -99,7 +99,8 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
 - **T8.** Une société mandataire agit par une personne nommée dans le mandat, son représentant. Les autres
   personnes du cabinet n'agissent que par délégation. (Proposé) Un titre inscrit ne change pas de
   représentant : il se clôt, puis un nouveau titre, avec sa pièce, nomme l'autre personne (A1, T10). (Décidé
-  par délégation du PO)
+  par délégation du PO) Une fiche effacée ne reçoit aucun titre et ne représente personne (A5). (Décidé par
+  délégation du PO)
 - **T9.** Le comptable externe lit les pièces des comptes et les soldes de tous. Les autres pièces de
   gestion lui sont fermées. Il lit les décisions, pas les assemblées. (PO) Cette lecture comprend les
   relevés bancaires. (Gardé par le PO le 2026-12-26, à confirmer par un comptable et par un juriste) Une
@@ -334,6 +335,17 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   - **Ce qui reste après un effacement** : la réponse le dit, avec la raison. Le nom écrit dans un PV reste :
     le PV est un acte validé (A1), et la question est posée au juriste. (Décidé par délégation du PO, à
     confirmer par un juriste)
+  - **Un effacement est définitif.** Une fiche effacée ne reçoit plus ni courriel, ni adresse, ni nom
+    corrigé, ni lien, ni titre, ni lot, ni désignation : mandataire, délégation, représentant, procuration,
+    personne mise sur une liste. Cela vaut à la préparation comme à la confirmation, et pour la commande du
+    serveur (S5). Les actes passés gardent son identifiant. (Décidé par délégation du PO)
+    - **Refus** : un geste qui la vise ainsi est refusé et rien ne change. La réponse dit que la fiche est
+      effacée, et quoi faire. (Décidé par délégation du PO)
+    - **La personne revient** : elle est inscrite de nouveau. C'est une fiche neuve, sans lien avec
+      l'ancienne. (Décidé par délégation du PO)
+    - **Recherche** : elle ne rend jamais une fiche effacée. (Décidé par délégation du PO)
+    - **Constat qui cite une fiche effacée depuis** (C8) : il ne se confirme pas. Le syndic le remplace, et
+      nomme la personne comme dans la pièce. (Décidé par délégation du PO)
 - **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
   authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
   (Proposé)
@@ -452,8 +464,9 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Gardé par le PO 
   l'écrit des titulaires. (PO) S'il change après la convocation, le nouveau vote et la convocation reste
   valable. (Décidé par délégation du PO, à confirmer par un juriste) Chaque inscription d'un mandataire est
   annoncée à chaque titulaire du lot. L'administrateur ne s'inscrit jamais lui-même comme mandataire : un
-  autre le fait (S3). (Décidé par délégation du PO) Tant que cette désignation est en cours, les données du
-  mandataire ne s'effacent pas (A5). (Décidé par délégation du PO, à confirmer par un juriste)
+  autre le fait (S3). (Décidé par délégation du PO) Une fiche effacée ne se désigne pas (A5). (Décidé par
+  délégation du PO) Tant que cette désignation est en cours, les données du mandataire ne s'effacent pas
+  (A5). (Décidé par délégation du PO, à confirmer par un juriste)
   - **Fin de la désignation.** Elle finit d'elle-même au jour d'effet d'un transfert ou d'une correction,
     dans trois cas : aucun de ceux qui l'ont donnée n'est encore titulaire ; un seul titulaire reste, sans
     droit partagé ; le mandataire était titulaire du lot et ne l'est plus. Sinon, elle ne change pas. Si le
@@ -735,6 +748,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       et S5)
     - **Mauvaise fiche retenue, alors que l'acte est juste** : un transfert rectificatif, avec la même pièce,
       prend effet au jour de son constat. Il suit les règles de tout constat. (Décidé par délégation du PO)
+    - **Fiche effacée** : elle ne se cite pas, ni au constat, ni à la confirmation (A5). (Décidé par
+      délégation du PO)
   - **Corriger les premiers titulaires.** Le syndic envoie un constat de cette nature, avec pièce et motif.
     L'administrateur le confirme, comme une vente. La correction vaut depuis la première inscription : la
     bonne personne prend la place de l'autre. Elle corrige aussi les droits et les parts. (Décidé par
@@ -1236,7 +1251,8 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     PO le 2026-12-26, à confirmer par un juriste)
   - **Corriger l'orthographe d'un nom**, après la même vérification d'identité, sur pièce, avec motif et
     trace : seul le nom de la fiche change (A5), et jamais pour désigner quelqu'un d'autre. La personne et
-    ses ACP sont prévenues. (Gardé par le PO le 2026-12-26)
+    ses ACP sont prévenues. (Gardé par le PO le 2026-12-26) La commande refuse tout geste sur une fiche
+    effacée (A5). (Décidé par délégation du PO)
   - **Garde des traces** : celles de la commande et des gestes sur les fiches se gardent cinq ans, à
     confirmer par un juriste. (Ces points : décidé par délégation du PO)
   - **Avant de rouvrir après une restauration**, les effacements et les accès fermés depuis la sauvegarde

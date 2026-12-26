@@ -287,6 +287,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     homonyme, la commune est absente. (Gardé par le PO le 2026-12-26)
   - Même nom et même commune : l'écran dit de vérifier avec le syndic, sur la pièce, hors de l'écran. (Gardé
     par le PO le 2026-12-26)
+  - Une fiche effacée ne se complète ni ne se corrige : c'est refusé. Sofia inscrit la personne de nouveau
+    (FR-045). (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : un humain, puis une société ; fiche d'Omar, sans courriel ni compte, complétée par Sofia : le
     lien part à la nouvelle adresse et ouvre un compte, et le reste de la fiche ne change pas ; courriel mal
@@ -300,7 +302,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     la fiche de Nadia : les deux fiches restent telles quelles et aucun lien ne part ; adresse corrigée sans
     motif, refusée ; adresse de Nadia, qui a un compte, refusée ; Sofia change le courriel ou l'adresse de
     Rosa, seconde administratrice, compte ouvert ou non, refusé et rien ne change ; courriel déjà pris à
-    l'inscription : refusé, le refus propose de chercher la fiche ou d'inscrire sans courriel.
+    l'inscription : refusé, le refus propose de chercher la fiche ou d'inscrire sans courriel ; courriel ou
+    adresse envoyés sur la fiche de Nadia, effacée : refusé, rien ne change, et le refus dit de l'inscrire
+    de nouveau.
   - `@edge` : lien d'activation expiré, ou déjà utilisé : refusé, et la personne en demande un nouveau ;
     après un remplacement ou un retrait, l'ancien lien est refusé ; courriel de Nadia saisi par erreur pour
     Omar, retiré, puis accepté pour Nadia ; lien renvoyé au quatre-vingtième jour, le courriel s'efface
@@ -394,6 +398,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     titre, puis inscrit le nouveau, avec sa pièce. (Décidé par délégation du PO)
   - Sofia n'inscrit ni ne confirme aucun titre pour elle : ni à son nom, ni quand il la nomme représentante
     d'une société. Une autre administratrice, Rosa par exemple, le fait. (Décidé par délégation du PO)
+  - Une fiche effacée ne reçoit aucun titre, ni comme représentante d'une société, ni par une délégation
+    (FR-045). (Décidé par délégation du PO)
   - Le mandat de Bruno est gratuit, celui de Claire est rémunéré : tous deux demandent
     preuve d'assurance et déclaration à la BCE. Claire joint son agréation.
   - Claire remplace Bruno, mais la fiche BCE des Tilleuls nomme encore Bruno : l'écart
@@ -430,7 +436,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@negative` : pièce absente, durée de plus de trois ans ; motif de clôture inconnu ; après le premier
     titre de syndic, Sofia dépose un PV antérieur et inscrit le conseiller qu'il nomme, refusé, puis Rosa
     l'inscrit ; titre préparé puis envoyé avec une autre date ou une autre durée, refusé et rien n'est
-    inscrit.
+    inscrit ; titre de conseillère inscrit pour Nadia, effacée, refusé ; de même si un titre préparé se
+    confirme sur sa fiche, ou si le titre d'une société la nomme représentante.
   - `@edge` : deux syndics titulaires à la même date, le second est refusé ; trois ans jour pour jour,
     accepté, un jour de plus, refusé ; un mandat judiciaire révoqué par l'assemblée est refusé ; un syndic
     nommé par le ROI cesse à la première assemblée ; ACP sans syndic alors que la BCE en nomme un, l'écart
@@ -807,6 +814,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     une correction. Le refus dit qu'une autre personne administratrice le fait, ajoutée au besoin par la
     commande du serveur (FR-050). (Décidé par délégation du PO)
   - Inscrire une détention, comme la confirmer, est un geste sensible (FR-003).
+  - Une fiche effacée ne devient ni titulaire, ni mandataire (FR-045). (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : premiers titulaires inscrits, un propriétaire unique sur un lot, une indivision avec
     mandataire sur un autre ; titulaire confirmé après lecture de l'acte de vente ; Sofia achète un lot, une
@@ -823,7 +831,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     Sofia sans constat, refusé ; fiche d'Ida avec un autre courriel que celui du constat, refusé et Nadia
     reste titulaire ; constat sans courriel, fiche neuve inscrite avec un courriel, refusé ; correction
     confirmée avec un autre jour que celui du constat, refusée et rien ne change ; première inscription de
-    Sofia sur un lot, par Sofia, refusée, et le refus dit qu'une autre personne administratrice le fait.
+    Sofia sur un lot, par Sofia, refusée, et le refus dit qu'une autre personne administratrice le fait ;
+    Nadia, effacée, inscrite titulaire ou mandataire d'un lot, refusé et rien ne change.
   - `@edge` : mandataire changé après la convocation, le nouveau vote et la convocation reste valable ; un
     même titulaire pour deux lots compte pour une tête, avec les quotités des deux ; Ève et Marc sans
     mandataire, l'appel de C2 est au nom d'Ève ; Marc désigné, le suivant est au nom de Marc ; lot en
@@ -2063,7 +2072,9 @@ lots.
     transfert confirmé de ce lot, refusée et rien ne change ; transfert de A2 confirmé pendant qu'une
     correction de A2 attend, refusé ; assemblée du 20 mai inscrite après le constat, confirmation refusée,
     le refus la nomme et Nadia reste titulaire ; information sans montant, ni pièce, ni explication : elle
-    reste à compléter.
+    reste à compléter ; constat qui cite la fiche de Nadia, effacée, refusé ; constat inscrit avant son
+    effacement, la confirmation est refusée, le refus dit que la fiche est effacée et le syndic remplace le
+    constat (FR-045).
   - `@edge` : les treize cas du tableau, chacun avec son résultat ; assemblée le jour même du compromis ou
     de l'acte, elle compte comme tenue entre les deux et le dossier la demande ; appel du 20 juin pour des
     travaux du 12 mars, acte confirmé le 25, les 800,00 € partis au nom de Nadia passent à Ida ; appel
@@ -2182,6 +2193,13 @@ lots.
       PO)
     - La réponse dit ce qui reste, et pourquoi. Le nom écrit dans un PV reste : le PV est un acte validé.
       (Décidé par délégation du PO, à confirmer par un juriste)
+    - **Il est définitif.** La fiche effacée ne reçoit plus ni courriel, ni adresse, ni nom corrigé, ni
+      lien, ni titre, ni lot, ni désignation : mandataire, délégation, représentant, procuration, personne
+      mise sur une liste. Cela vaut à la préparation comme à la confirmation. Un geste qui la vise ainsi est
+      refusé et rien ne change. La réponse dit que la fiche est effacée, et quoi faire. (Décidé par
+      délégation du PO)
+    - La personne qui revient est inscrite de nouveau : une fiche neuve, sans lien avec l'ancienne. La
+      recherche ne rend jamais une fiche effacée. (Décidé par délégation du PO)
   - **Avant de rouvrir le service** après une restauration, sont rejoués les effacements, les accès fermés
     (FR-050), la fin des titres et des délégations, et les changements de mot de passe, de second facteur,
     de codes de secours et de courriel. Ils viennent d'un journal gardé hors de la machine ([ADR
@@ -2236,7 +2254,8 @@ lots.
     titre commence le mois suivant ; ce titre clos, et le nouveau nommant une autre personne, l'effacement
     de Claire passe et celui de cette personne est refusé ; Bruno, sans lot, a son mandat de syndic échu et
     sans successeur : son effacement est refusé, « titre_en_cours », puis passe une fois ce mandat clos ; de
-    même une fois Claire en fonction.
+    même une fois Claire en fonction ; Nadia, effacée, achète un autre lot : Sofia l'inscrit de nouveau,
+    avec le même courriel, c'est accepté, et « toutes mes données » ne montre rien d'avant l'effacement.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
     remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
     restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; un
@@ -2245,7 +2264,8 @@ lots.
     sauvegarde ne s'ouvre pour personne à la réouverture ; le journal et la liste ne contiennent ni secret,
     ni nom, ni courriel, ni adresse, ni motif, ni contenu de pièce ; demander son effacement avec un code de
     plus de quinze minutes est refusé et rien ne change ; après un effacement, une seconde session, un
-    ancien lien et un ancien code sont refusés.
+    ancien lien et un ancien code sont refusés ; la recherche du nom de Nadia, effacée, ne rend pas sa
+    fiche.
 
 #### FR-046 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu de ce qui change qui peut
@@ -2431,6 +2451,7 @@ lots.
     corrige l'orthographe du nom sur la fiche, et elle seule. Rien d'autre n'y change. Les
     actes validés et les PV gardent le nom d'alors. La personne et ses ACP sont prévenues. Changer de
     personne reste un constat (FR-043) ou un autre titre (FR-004), jamais cette commande.
+  - La commande refuse tout geste sur une fiche effacée, et le dit (FR-045). (Décidé par délégation du PO)
   - Après une restauration, l'exploitant refait ces deux gestes avant la réouverture, comme l'ajout d'une
     administratrice et son adresse corrigée. Un second facteur retiré est rejoué (FR-045).
   - KoproGo conseille d'avoir deux administratrices, sans l'imposer. La commande le rappelle quand elle
@@ -2467,13 +2488,14 @@ lots.
     motif ; retrait pour une personne qui n'a pas de second facteur, refusé et rien n'est annoncé ;
     fermeture pour une personne dont le compte n'est pas ouvert, refusée et rien n'est annoncé : son
     courriel se remplace selon FR-002 ; créer une première administratrice alors qu'il en existe une autre,
-    refusé ; première création, ou relance, avec un courriel déjà sur la fiche d'une autre personne,
-    refusée et rien ne change ; ajout sans motif, même quand il n'en reste aucune ; ajout alors qu'aucune
-    n'a jamais été créée, refusé et rien ne change ; fermeture sans adresse postale ; courriel de la
-    nouvelle administratrice déjà sur la fiche d'une autre personne, refusé ; effacement ou nom corrigé
-    sans motif, nom corrigé sans pièce, pièce ou personne inconnue, nom vide, refusé et rien n'est
-    annoncé ; pièce déjà effacée, refusé et rien n'est annoncé ; adresse de Rosa corrigée sans motif, ou
-    une fois son compte ouvert, refusé et rien ne change.
+    refusé ; première création, ou relance, avec un courriel déjà sur la fiche d'une autre personne, refusée
+    et rien ne change ; ajout sans motif, même quand il n'en reste aucune ; ajout alors qu'aucune n'a jamais
+    été créée, refusé et rien ne change ; fermeture sans adresse postale ; courriel de la nouvelle
+    administratrice déjà sur la fiche d'une autre personne, refusé ; effacement ou nom corrigé sans motif,
+    nom corrigé sans pièce, pièce ou personne inconnue, nom vide, refusé et rien n'est annoncé ; pièce déjà
+    effacée, refusé et rien n'est annoncé ; adresse de Rosa corrigée sans motif, ou une fois son compte
+    ouvert, refusé et rien ne change ; nom corrigé, ou qualité d'administratrice donnée, sur la fiche
+    effacée de Nadia, refusé et rien ne change.
   - `@edge` : lien d'activation expiré, Sofia en demande un autre par « mot de passe oublié » et y arrive ;
     commande lancée deux fois en même temps, une seule administratrice existe ; relais de courriel en panne,
     la fiche existe et le lien se redemande ; Bruno est syndic de deux ACP, chacune a son annonce ; Claire,

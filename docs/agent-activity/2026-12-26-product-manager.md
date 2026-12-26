@@ -216,3 +216,25 @@ Base : `ab37b909`. Décidé par délégation du PO. Texte seul.
 ## Pas fait
 
 - Architecture, stories et maquette : aux personas suivants. Rien n'est poussé.
+
+# 2026-12-26 : Product Manager, une fiche effacée ne sert plus
+
+Base : `9b2277c1`. Décidé par délégation du PO.
+
+## Fait
+
+- **A5** : l'effacement est définitif. Ce que la fiche ne reçoit plus, le refus, la personne qui revient, la recherche, le constat qui cite une
+  fiche effacée depuis. T8, B3, C8 et S5 y renvoient.
+- **FR-045**, et un exemple par classe dans FR-002, FR-004, FR-013, FR-043 et FR-050. La matrice dit que la recherche ne rend pas cette fiche.
+- **Contrat** : aucune route, aucun code nouveau. Raison « fiche_effacee », sous `regle_non_respectee`, montrée par trois refus : personnes,
+  titres, titulaires d'un lot. Le refus d'un mandat trop long prend un nom, « plus_de_trois_ans », car cette route a maintenant deux causes.
+- `harness/conception/verifier.py` exige ces quatre exemples.
+
+## Comment c'est mesuré
+
+- Ce qui retient un effacement a été relu : un titre préparé ou un constat en attente n'y est pas. La confirmation vérifie donc la fiche.
+- Le gate `harness/ci.sh` est lancé sur ce commit. Son résultat est dans le compte rendu de la remise. `maquette` y est attendu rouge.
+
+## Pas fait
+
+- Architecture, sécurité, stories et maquette : aux personas suivants. Rien n'est poussé.

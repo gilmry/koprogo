@@ -1561,7 +1561,7 @@
           "Titres et accès"
         ],
         "summary": "Inscrire une personne, ou corriger son courriel ou son adresse tant que son compte n'est pas ouvert",
-        "description": "Cinq gestes, à l'administratrice seule. Sans « personne » : inscrire. Avec « personne » : ajouter ou remplacer le courriel de cette fiche, le retirer avec « retirer_courriel », ou corriger l'adresse postale avec « adresse ». Ces quatre gestes demandent un motif et une session de moins de quinze minutes, ouverte avec un code. L'inscription simple n'en demande pas. Un geste change une seule chose : le courriel et l'adresse ensemble, ou tout autre champ, sont refusés. Tout courriel saisi ici est « à confirmer » jusqu'à l'usage de son lien d'activation. D'ici là, seuls ce lien et son renvoi y partent, le reste part sur papier. Remplacer ou retirer annule aussitôt l'ancien lien et efface l'ancien courriel. Corriger l'adresse ne touche ni au courriel, ni à son lien. Jamais confirmé, un courriel s'efface quatre-vingt-dix jours après sa saisie. Un nouveau lien ne prolonge pas ce délai. Une fois le compte ouvert, seule la personne change son courriel et son adresse. L'annonce d'une adresse corrigée est toujours rendue ici : l'administratrice la poste elle-même, à l'ancienne et à la nouvelle adresse. Un courriel ne sert qu'à une fiche, confirmé ou non. Le titre et le code récent sont vérifiés avant tout le reste : toute autre personne reçoit le même refus, que le courriel soit connu ou non. Refusé, le geste ne change ni la fiche, ni le lien en cours (A5, S4). Fiche d'un syndic, ou du représentant d'une société syndic : le courriel ajouté, remplacé ou retiré est annoncé à tous les copropriétaires de chaque ACP où ce titre est inscrit, sans montrer le courriel (A5). Fiche d'une administratrice : aucune autre administratrice n'en change le courriel ni l'adresse, compte ouvert ou non. Seule la commande du serveur le fait (A5, S5).",
+        "description": "Cinq gestes, à l'administratrice seule. Sans « personne » : inscrire. Avec « personne » : ajouter ou remplacer le courriel de cette fiche, le retirer avec « retirer_courriel », ou corriger l'adresse postale avec « adresse ». Ces quatre gestes demandent un motif et une session de moins de quinze minutes, ouverte avec un code. L'inscription simple n'en demande pas. Un geste change une seule chose : le courriel et l'adresse ensemble, ou tout autre champ, sont refusés. Tout courriel saisi ici est « à confirmer » jusqu'à l'usage de son lien d'activation. D'ici là, seuls ce lien et son renvoi y partent, le reste part sur papier. Remplacer ou retirer annule aussitôt l'ancien lien et efface l'ancien courriel. Corriger l'adresse ne touche ni au courriel, ni à son lien. Jamais confirmé, un courriel s'efface quatre-vingt-dix jours après sa saisie. Un nouveau lien ne prolonge pas ce délai. Une fois le compte ouvert, seule la personne change son courriel et son adresse. L'annonce d'une adresse corrigée est toujours rendue ici : l'administratrice la poste elle-même, à l'ancienne et à la nouvelle adresse. Un courriel ne sert qu'à une fiche, confirmé ou non. Le titre et le code récent sont vérifiés avant tout le reste : toute autre personne reçoit le même refus, que le courriel soit connu ou non. Refusé, le geste ne change ni la fiche, ni le lien en cours (A5, S4). Fiche d'un syndic, ou du représentant d'une société syndic : le courriel ajouté, remplacé ou retiré est annoncé à tous les copropriétaires de chaque ACP où ce titre est inscrit, sans montrer le courriel (A5). Fiche d'une administratrice : aucune autre administratrice n'en change le courriel ni l'adresse, compte ouvert ou non. Seule la commande du serveur le fait (A5, S5). Fiche effacée : elle ne reçoit plus rien, et ce refus passe avant celui de la version. La personne qui revient s'inscrit de nouveau, sans « personne » : une fiche neuve, sans lien avec l'ancienne (A5).",
         "x-exigences": [
           "FR-002"
         ],
@@ -1787,6 +1787,17 @@
                       "action": "Demandez à la personne qui tient le serveur de le faire.",
                       "regle": "A5"
                     }
+                  },
+                  "fiche_effacee": {
+                    "summary": "La fiche visée est effacée",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "fiche_effacee",
+                      "message": "Cette fiche est effacée : elle ne sert plus. Rien n'est modifié.",
+                      "action": "Inscrivez cette personne de nouveau : elle aura une fiche neuve.",
+                      "regle": "A5",
+                      "champ": "personne"
+                    }
                   }
                 }
               }
@@ -2007,7 +2018,7 @@
             "$ref": "#/components/parameters/Limite"
           }
         ],
-        "description": "À l'administratrice seule. Entre plusieurs personnes du même nom, chacune est rendue avec sa commune, et rien d'autre ne les distingue (A5)."
+        "description": "À l'administratrice seule. Entre plusieurs personnes du même nom, chacune est rendue avec sa commune, et rien d'autre ne les distingue (A5). Une fiche effacée n'est jamais rendue (A5)."
       }
     },
     "/api/v1/acps/{acp}/titres": {
@@ -2017,7 +2028,7 @@
           "Titres et accès"
         ],
         "summary": "Inscrire un titre sur pièce, ou confirmer un titre préparé",
-        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot. L'administratrice n'inscrit ni ne confirme aucun titre pour elle : ni à son propre nom, même pour un lot qu'elle détient, ni quand « representant » la nomme (S3, T8). Inscrire un titre, comme le confirmer, délégation comprise, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Qui a tenu la séance, déposé son PV ou la requête de convocation, ou préparé la délégation n'inscrit ni ne confirme le titre qui en naît, avec ou sans « a_confirmer » : une autre administratrice le fait (T10). Déposer un jugement n'est pas préparer un titre. Déposer un PV d'avant l'inscription de l'ACP, ou le ROI, ne l'est pas non plus jusqu'au premier titre de syndic ; ensuite, qui l'a déposé ne confirme pas (T10). Un titre préparé ne se retouche pas : l'administratrice le confirme tel quel, ou ne le confirme pas, et il se prépare à nouveau. Un mandat voté pour plus de trois ans est préparé pour trois ans, et « fin_votee » dit ce que l'assemblée avait voté (T10, M1).",
+        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot. L'administratrice n'inscrit ni ne confirme aucun titre pour elle : ni à son propre nom, même pour un lot qu'elle détient, ni quand « representant » la nomme (S3, T8). Inscrire un titre, comme le confirmer, délégation comprise, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Qui a tenu la séance, déposé son PV ou la requête de convocation, ou préparé la délégation n'inscrit ni ne confirme le titre qui en naît, avec ou sans « a_confirmer » : une autre administratrice le fait (T10). Déposer un jugement n'est pas préparer un titre. Déposer un PV d'avant l'inscription de l'ACP, ou le ROI, ne l'est pas non plus jusqu'au premier titre de syndic ; ensuite, qui l'a déposé ne confirme pas (T10). Un titre préparé ne se retouche pas : l'administratrice le confirme tel quel, ou ne le confirme pas, et il se prépare à nouveau. Un mandat voté pour plus de trois ans est préparé pour trois ans, et « fin_votee » dit ce que l'assemblée avait voté (T10, M1). Une fiche effacée ne reçoit aucun titre, préparé ou non, et ne représente aucune société : « personne » et « representant » sont vérifiés (A5).",
         "x-exigences": [
           "FR-004",
           "FR-006",
@@ -2136,19 +2147,36 @@
             }
           },
           "422": {
-            "description": "Le mandat dépasse trois ans.",
+            "description": "Le mandat dépasse trois ans, ou la fiche citée est effacée.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "Le mandat dépasse trois ans.",
-                  "action": "Le titre se prépare à nouveau, pour trois ans au plus.",
-                  "regle": "M1",
-                  "article": "3.89 § 1er",
-                  "champ": "fin"
+                "examples": {
+                  "plus_de_trois_ans": {
+                    "summary": "Un mandat de plus de trois ans",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "plus_de_trois_ans",
+                      "message": "Le mandat dépasse trois ans.",
+                      "action": "Le titre se prépare à nouveau, pour trois ans au plus.",
+                      "regle": "M1",
+                      "article": "3.89 § 1er",
+                      "champ": "fin"
+                    }
+                  },
+                  "fiche_effacee": {
+                    "summary": "La personne ou le représentant a une fiche effacée",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "fiche_effacee",
+                      "message": "Cette fiche est effacée : elle ne sert plus. Rien n'est inscrit.",
+                      "action": "Inscrivez cette personne de nouveau, puis choisissez sa fiche neuve.",
+                      "regle": "A5",
+                      "champ": "personne"
+                    }
+                  }
                 }
               }
             }
@@ -4828,7 +4856,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire les titulaires d'un lot, ou confirmer une vente ou une correction",
-        "description": "Sans « vente » : inscrit les premiers titulaires d'un lot. Refusé si le lot en a déjà : tout changement passe par un constat du syndic (C8). Les premiers titulaires portent tout depuis la reprise, quelle que soit « effet ». Les lots nés d'une division ont déjà les leurs : ceux du lot divisé (B2, C8). Un lot ajouté à l'acte de base après le premier titre de syndic, neuf ou né d'une correction, n'est pas inscrit ici : ses titulaires viennent de son lot d'origine ou d'un constat de correction (B2). Un lot qui n'a jamais eu de titulaire, et qui était déjà dans l'acte de base avant ce titre, reçoit encore les siens ici, et tous les copropriétaires en sont prévenus. Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). La personne qui a inscrit un constat de ce dossier, même remplacé ou sans suite, ne confirme pas, quels que soient ses titres ce jour-là : une autre administratrice le fait (C8). Les personnes inscrites sont celles du constat, ni plus, ni moins. Pour un nom sans fiche citée, la fiche porte ce nom ; majuscules, accents, espaces, traits d'union et apostrophes ne comptent pas (C8). La fiche porte le courriel du constat, ou aucun, sans compter les majuscules. Si le constat n'en donne pas, une fiche inscrite depuis ce constat n'en porte pas. Sinon, le refus est « autre_personne » (C8). Toutes les dates sont revérifiées : si la reprise a été corrigée et tombe désormais le jour de l'acte ou après, le refus est le même qu'au constat (C8). Une assemblée tenue entre le compromis et l'acte, et inscrite depuis le constat, fait aussi refuser : le refus dit son jour, et le syndic remplace le constat (C8, C13). Sans reprise inscrite, aucun transfert ne se confirme : le refus dit de l'inscrire, même à zéro (C8). « vente » cite aussi un dossier de correction des premiers titulaires. Le jour est celui de leur première inscription, que la liste des lots donne à l'administratrice, et la confirmation est possible avant la reprise. Le solde de départ, les appels et les charges passent à la bonne personne. Rien n'est rendu ni appelé au titre du roulement, et ce qu'une personne a payé ou reçu reste à son nom (C8). Les deux personnes sont prévenues. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Seuls passent les appels d'un exercice encore ouvert. Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte, sauf dans un exercice clos, qui ne change jamais : le partage commence alors au premier jour du plus ancien exercice ouvert, ou à la jouissance si elle vient après, et le roulement change de main dans cet exercice (C8). L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite, si elle porte le nom du constat (A5, C8). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5).",
+        "description": "Sans « vente » : inscrit les premiers titulaires d'un lot. Refusé si le lot en a déjà : tout changement passe par un constat du syndic (C8). Les premiers titulaires portent tout depuis la reprise, quelle que soit « effet ». Les lots nés d'une division ont déjà les leurs : ceux du lot divisé (B2, C8). Un lot ajouté à l'acte de base après le premier titre de syndic, neuf ou né d'une correction, n'est pas inscrit ici : ses titulaires viennent de son lot d'origine ou d'un constat de correction (B2). Un lot qui n'a jamais eu de titulaire, et qui était déjà dans l'acte de base avant ce titre, reçoit encore les siens ici, et tous les copropriétaires en sont prévenus. Avec « vente » : confirme l'acte constaté par le syndic, et lui seul : « constat » dit lequel. Un constat remplacé est refusé (C8). La personne qui a inscrit un constat de ce dossier, même remplacé ou sans suite, ne confirme pas, quels que soient ses titres ce jour-là : une autre administratrice le fait (C8). Les personnes inscrites sont celles du constat, ni plus, ni moins. Pour un nom sans fiche citée, la fiche porte ce nom ; majuscules, accents, espaces, traits d'union et apostrophes ne comptent pas (C8). La fiche porte le courriel du constat, ou aucun, sans compter les majuscules. Si le constat n'en donne pas, une fiche inscrite depuis ce constat n'en porte pas. Sinon, le refus est « autre_personne » (C8). Toutes les dates sont revérifiées : si la reprise a été corrigée et tombe désormais le jour de l'acte ou après, le refus est le même qu'au constat (C8). Une assemblée tenue entre le compromis et l'acte, et inscrite depuis le constat, fait aussi refuser : le refus dit son jour, et le syndic remplace le constat (C8, C13). Sans reprise inscrite, aucun transfert ne se confirme : le refus dit de l'inscrire, même à zéro (C8). « vente » cite aussi un dossier de correction des premiers titulaires. Le jour est celui de leur première inscription, que la liste des lots donne à l'administratrice, et la confirmation est possible avant la reprise. Le solde de départ, les appels et les charges passent à la bonne personne. Rien n'est rendu ni appelé au titre du roulement, et ce qu'une personne a payé ou reçu reste à son nom (C8). Les deux personnes sont prévenues. Le titre du vendeur est clos s'il n'a plus de lot, celui de l'acheteur naît, et le roulement change de main (C8). L'administratrice ne s'y inscrit pas : une autre personne administratrice le fait (S3). Passent à l'acheteur, dans la même transaction, les frais extraordinaires déjà appelés au vendeur, s'ils sont décidés par une assemblée où l'acheteur avait procuration, ou appelés le jour de l'acte ou après alors qu'ils sont à l'acheteur (C13). Passent aussi les appels ordinaires envoyés au vendeur le jour de l'acte ou après (C8). Seuls passent les appels d'un exercice encore ouvert. Ce que le vendeur avait payé devient son avoir. Tous ces effets sont datés de l'acte, sauf dans un exercice clos, qui ne change jamais : le partage commence alors au premier jour du plus ancien exercice ouvert, ou à la jouissance si elle vient après, et le roulement change de main dans cet exercice (C8). L'acheteur est cité par sa fiche. Si son courriel est déjà sur la fiche d'une autre personne, il est d'abord inscrit sans courriel, et la vente se confirme de même. S'il a déjà une fiche, on la cite, si elle porte le nom du constat (A5, C8). Inscrire une détention, comme confirmer une vente, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Une fiche effacée ne devient pas titulaire, même si le constat la cite : le syndic remplace alors ce constat (A5, C8).",
         "x-exigences": [
           "FR-013",
           "FR-043"
@@ -4962,7 +4990,7 @@
             }
           },
           "422": {
-            "description": "Les parts ne font pas un entier, le constat à confirmer manque, le lot a déjà un titulaire, la reprise n'est pas inscrite, une date ne convient pas, une correction attend ou vient trop tard, ou une assemblée manque au constat.",
+            "description": "Les parts ne font pas un entier, le constat à confirmer manque, le lot a déjà un titulaire, la reprise n'est pas inscrite, une date ne convient pas, une correction attend ou vient trop tard, une assemblée manque au constat, ou une fiche citée est effacée.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5093,6 +5121,17 @@
                       "regle": "C8",
                       "action": "Relisez la vente, puis confirmez sans ce jour.",
                       "champ": "effet"
+                    }
+                  },
+                  "fiche_effacee": {
+                    "summary": "Une des fiches citées est effacée",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "fiche_effacee",
+                      "message": "Une des fiches citées est effacée : elle ne sert plus. Rien n'est inscrit.",
+                      "action": "Inscrivez cette personne de nouveau et citez sa fiche neuve. Si c'est le constat qui cite l'ancienne, demandez au syndic de le remplacer.",
+                      "regle": "A5",
+                      "champ": "titulaires"
                     }
                   }
                 }
@@ -5360,7 +5399,7 @@
             }
           }
         },
-        "description": "Sur l'écrit des titulaires. Chaque inscription est annoncée à chaque titulaire du lot. La désignation finit d'elle-même au jour d'effet d'un transfert ou d'une correction, si aucun de ceux qui l'ont donnée n'est encore titulaire, si un seul titulaire reste sans droit partagé, ou si le mandataire était titulaire du lot et ne l'est plus. Être désigné n'ouvre aucun accès (B3). L'administratrice ne s'inscrit jamais elle-même : une autre le fait (S3). Inscrire un mandataire est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5)."
+        "description": "Sur l'écrit des titulaires. Chaque inscription est annoncée à chaque titulaire du lot. La désignation finit d'elle-même au jour d'effet d'un transfert ou d'une correction, si aucun de ceux qui l'ont donnée n'est encore titulaire, si un seul titulaire reste sans droit partagé, ou si le mandataire était titulaire du lot et ne l'est plus. Être désigné n'ouvre aucun accès (B3). L'administratrice ne s'inscrit jamais elle-même : une autre le fait (S3). Inscrire un mandataire est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Une fiche effacée ne se désigne pas : raison « fiche_effacee » (A5)."
       }
     },
     "/api/v1/acps/{acp}/regles": {
@@ -19590,7 +19629,7 @@
             }
           }
         },
-        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis, s'il y en a un, et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). La procuration déclarée est comparée à celles inscrites pour cette assemblée : un écart est signalé, sans rien bloquer. Vendre entre la fin d'un exercice et sa clôture est permis (C20). Tant que la vente n'est pas confirmée, un nouvel envoi remplace le constat précédent, qui reste dans la trace. Une fois confirmée, tout nouvel envoi est refusé (A1, C8). Avant, un constat « sans suite », avec un motif, remplace aussi le précédent : plus rien n'est à confirmer, les coordonnées envoyées s'effacent, la clôture n'attend plus et la vente reste ouverte (C8, C20). Un acte appris après la clôture de son exercice se constate aussi : cet exercice ne change pas, et « calcul » le dit (C8). Sans syndic en fonction, mandat échu compris, personne ne constate. Les personnes sont nommées par leur fiche, si elles sont déjà copropriétaires dans l'ACP, sinon par le nom et l'adresse lus dans la pièce : la confirmation reprend ces personnes (C8). Un transfert se constate avant la reprise des comptes, mais ne se confirme qu'après (C8). Un acte daté du jour de la reprise, ou d'avant, est refusé : l'acheteur est alors le premier titulaire. Un acte daté d'avant le début de la détention en cours est refusé aussi (C8). Avec « correction », dans un dossier ouvert pour cela : les bons premiers titulaires du lot, une pièce et un motif. La correction vaut depuis la première inscription. Elle se confirme, se remplace ou reste sans suite comme une vente. Elle peut précéder la reprise et ne la fige pas. Elle est refusée dès qu'un exercice est clos, ou qu'un transfert de ce lot est confirmé (C8). Pour un lot inscrit plus tard, seul compte un exercice clos depuis son inscription. Elle inscrit aussi les titulaires d'un lot ajouté à l'acte de base après le premier titre de syndic, neuf ou né d'une correction, et qui n'en a pas, même après une clôture (B2). Tant qu'elle attend, aucun exercice ne se clôt et aucun transfert de ce lot ne se confirme (C8, C20). Constater une vente, un autre transfert ou une correction, comme les dire sans suite, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5)."
+        "description": "Le syndic constate l'acte, avec sa pièce. Le titulaire ne change qu'à la confirmation de l'administratrice, par « /lots/{lot}/detentions ». Le dossier note le compromis, s'il y en a un, et, pour chaque assemblée tenue jusqu'à l'acte, si l'acheteur avait procuration : cela dit qui porte les frais extraordinaires qu'elle a décidés (C13). La procuration déclarée est comparée à celles inscrites pour cette assemblée : un écart est signalé, sans rien bloquer. Vendre entre la fin d'un exercice et sa clôture est permis (C20). Tant que la vente n'est pas confirmée, un nouvel envoi remplace le constat précédent, qui reste dans la trace. Une fois confirmée, tout nouvel envoi est refusé (A1, C8). Avant, un constat « sans suite », avec un motif, remplace aussi le précédent : plus rien n'est à confirmer, les coordonnées envoyées s'effacent, la clôture n'attend plus et la vente reste ouverte (C8, C20). Un acte appris après la clôture de son exercice se constate aussi : cet exercice ne change pas, et « calcul » le dit (C8). Sans syndic en fonction, mandat échu compris, personne ne constate. Les personnes sont nommées par leur fiche, si elles sont déjà copropriétaires dans l'ACP, sinon par le nom et l'adresse lus dans la pièce : la confirmation reprend ces personnes (C8). Un transfert se constate avant la reprise des comptes, mais ne se confirme qu'après (C8). Un acte daté du jour de la reprise, ou d'avant, est refusé : l'acheteur est alors le premier titulaire. Un acte daté d'avant le début de la détention en cours est refusé aussi (C8). Avec « correction », dans un dossier ouvert pour cela : les bons premiers titulaires du lot, une pièce et un motif. La correction vaut depuis la première inscription. Elle se confirme, se remplace ou reste sans suite comme une vente. Elle peut précéder la reprise et ne la fige pas. Elle est refusée dès qu'un exercice est clos, ou qu'un transfert de ce lot est confirmé (C8). Pour un lot inscrit plus tard, seul compte un exercice clos depuis son inscription. Elle inscrit aussi les titulaires d'un lot ajouté à l'acte de base après le premier titre de syndic, neuf ou né d'une correction, et qui n'en a pas, même après une clôture (B2). Tant qu'elle attend, aucun exercice ne se clôt et aucun transfert de ce lot ne se confirme (C8, C20). Constater une vente, un autre transfert ou une correction, comme les dire sans suite, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Une fiche effacée ne se cite pas : raison « fiche_effacee » (A5)."
       }
     },
     "/api/v1/liens/{jeton}": {
@@ -19853,7 +19892,7 @@
           "raison": {
             "type": "string",
             "example": "mandat_echu",
-            "description": "Laquelle des causes de ce refus. Un mot stable, présent dès qu'un même statut a plusieurs causes sur la route : l'écran s'y fie, jamais au texte du message. C'est le nom de l'exemple."
+            "description": "Laquelle des causes de ce refus. Un mot stable, présent dès qu'un même statut a plusieurs causes sur la route : l'écran s'y fie, jamais au texte du message. C'est le nom de l'exemple. « fiche_effacee » : partout où un geste donnerait un titre, un lot, une désignation ou une coordonnée à une personne dont la fiche est effacée (A5)."
           },
           "message": {
             "type": "string",
