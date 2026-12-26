@@ -654,7 +654,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   délégation du PO, à confirmer par un juriste) L'ordre des titulaires inscrits est celui du jour depuis
   lequel chacun est titulaire de ce lot sans interruption ; le même jour, l'ordre des noms dans
   l'inscription. Qui reste titulaire garde donc son rang quand un autre vend ou que sa part change ; qui
-  vend tout puis rachète repart à la fin. (Décidé par délégation du PO)
+  vend tout puis rachète repart à la fin. Si le constat et la confirmation donnent les noms dans un ordre
+  différent, celui de la confirmation compte ; les noms se comparent toujours comme un ensemble (C8). À la
+  correction des premiers titulaires, qui reste garde son rang et passe avant les nouveaux. Le serveur garde
+  cet ordre, et un lot rend ses titulaires dans cet ordre. (Décidé par délégation du PO)
 - **C6.** Tout contrat entre l'ACP et le syndic ou ses proches exige l'accord
   préalable de l'assemblée. (Loi, 3.89 § 5, 13°)
 - **C7.** Avant la vente d'un lot, six informations sont données sous quinze jours, sur

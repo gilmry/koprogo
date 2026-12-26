@@ -758,8 +758,11 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     qui l'appel s'adresse, pas qui doit la somme. (Décidé par délégation du PO, à confirmer par un juriste)
     L'ordre des titulaires inscrits est celui du jour depuis lequel chacun est titulaire de ce lot sans
     interruption ; le même jour, l'ordre des noms dans l'inscription. Qui reste titulaire garde donc son
-    rang quand un autre vend ou que sa part change ; qui vend tout puis rachète repart à la fin. (Décidé par
-    délégation du PO)
+    rang quand un autre vend ou que sa part change ; qui vend tout puis rachète repart à la fin. Si le
+    constat et la confirmation donnent les noms dans un ordre différent, celui de la confirmation compte ;
+    les noms se comparent toujours comme un ensemble. À la correction des premiers titulaires, qui reste
+    garde son rang et passe avant les nouveaux. Le serveur garde cet ordre, et un lot rend ses titulaires
+    dans cet ordre. (Décidé par délégation du PO)
   - Un lot en usufruit : ses titulaires sont tous tenus de la charge entière.
   - Le lot A2 est vendu : Bruno constate l'acte. Sofia lit cet acte, et lui seul, puis
     confirme le nouveau titulaire.
@@ -836,16 +839,19 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     ce constat qui en porte un, elle se confirme ; mandataire remplacé, chaque titulaire est prévenu de
     nouveau ; correction confirmée sans envoyer ce jour, acceptée ; avec le même jour, acceptée aussi ; Ève,
     mandataire de C2, et Marc vendent tout à Ida et Lin : la désignation est finie, C2 est suspendu et
-    l'appel suivant est au nom d'Ida, nommée la première dans l'inscription ; Marc rachète la part d'Ève,
-    mandataire : il est seul titulaire, vote sans désignation et l'appel suivant est à son nom ; Ève,
-    mandataire, vend sa part à Lin : la désignation est finie, C2 est suspendu et l'appel suivant est au nom
-    de Marc, titulaire depuis plus longtemps que Lin ; Marc vend sa part à Lin : Ève reste mandataire ;
-    mandataire jamais titulaire, Marc seul vend sa part à Lin, il le reste, puis Ève vend la sienne, la
-    désignation est finie ; vente du 15 juin confirmée le 25, la désignation est finie au 15 juin ;
-    correction des premiers titulaires, Ève et Marc remplacés par Ida et Lin, leur mandataire jamais
-    titulaire ne l'est plus, et les votes déjà donnés restent ; Ève, mandataire, vend sa part à Lin puis la
-    rachète : sa désignation ne reprend pas, C2 reste suspendu jusqu'à une nouvelle, et l'appel suivant est
-    au nom de Marc : Ève repart à la fin.
+    l'appel suivant est au nom d'Ida, nommée la première à la confirmation ; constat au nom d'Ida puis Lin,
+    confirmation au nom de Lin puis Ida : elle passe, le lot rend Lin puis Ida, et l'appel suivant est au
+    nom de Lin ; Marc rachète la part d'Ève, mandataire : il est seul titulaire, vote sans désignation et
+    l'appel suivant est à son nom ; Ève, mandataire, vend sa part à Lin : la désignation est finie, C2 est
+    suspendu et l'appel suivant est au nom de Marc, titulaire depuis plus longtemps que Lin ; Marc vend sa
+    part à Lin : Ève reste mandataire ; mandataire jamais titulaire, Marc seul vend sa part à Lin, il le
+    reste, puis Ève vend la sienne, la désignation est finie ; vente du 15 juin confirmée le 25, la
+    désignation est finie au 15 juin ; correction des premiers titulaires, Ève et Marc remplacés par Ida et
+    Lin, leur mandataire jamais titulaire ne l'est plus, et les votes déjà donnés restent ; C2 sans
+    mandataire, correction qui remplace Ève par Ida et garde Marc : le lot rend Marc puis Ida, et l'appel
+    suivant est au nom de Marc ; Ève, mandataire, vend sa part à Lin puis la rachète : sa désignation ne
+    reprend pas, C2 reste suspendu jusqu'à une nouvelle, et l'appel suivant est au nom de Marc : Ève repart
+    à la fin.
   - `@security` : un titulaire ne se désigne pas seul contre les autres sans pièce ; Sofia ne lit aucune
     autre pièce de la vente ; d'une correction, elle lit la pièce et les titulaires, jamais le motif ; Sofia
     ne s'inscrit titulaire d'aucun lot ; avant la confirmation, Sofia lit l'adresse et le courriel d'Ida,

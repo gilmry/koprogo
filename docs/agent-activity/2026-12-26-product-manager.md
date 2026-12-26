@@ -198,3 +198,21 @@ Base : `1db3792c`. Texte seul. L'ordre des titulaires est décidé par délégat
 ## Pas fait
 
 - Architecture, stories et maquette : aux personas suivants. Rien n'est poussé.
+
+# 2026-12-26 : Product Manager, ordre des titulaires, suite
+
+Base : `ab37b909`. Décidé par délégation du PO. Texte seul.
+
+## Fait
+
+- **C5, FR-013** : l'ordre des noms de la confirmation compte. À la correction des premiers titulaires, qui reste passe avant les nouveaux.
+  Le serveur garde l'ordre, et un lot rend ses titulaires dans cet ordre. Deux `@edge`.
+
+## Comment c'est mesuré
+
+- Les textes du contrat sur les titulaires et la confirmation ont été relus : aucun ne devient faux. Le contrat ne change pas.
+- Le gate `harness/ci.sh` est lancé sur ce commit. Son résultat est dans le compte rendu de la remise.
+
+## Pas fait
+
+- Architecture, stories et maquette : aux personas suivants. Rien n'est poussé.
