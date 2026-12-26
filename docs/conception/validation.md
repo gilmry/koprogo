@@ -1,16 +1,19 @@
 # Validation croisée de la 0.1.0
 
-- **Date** : 2026-12-26, sur le commit `acbe7fef`. Validation complète, après les réponses du PO du même jour
+- **Date** : 2026-12-26, sur le commit `6d267a14`. Relecture ciblée de tout ce qui a changé depuis `acbe7fef`
 - **Par** : un agent chargé de réfuter (persona 05 de Foyer). Il n'a rien écrit de ce qu'il relit
-- **Statut global** : **PASS**. Aucune réfutation ouverte. Ce n'est pas l'accord du PO
-- **Score de traçabilité** : 99 sur 100. Le seuil est 80
+- **Statut global** : **CONCERNS**. Une réfutation ouverte, R8. Ce n'est pas l'accord du PO
+- **Score de traçabilité** : 96 sur 100. Le seuil est 80, avec aucune réfutation
 - **Avant ce rapport** : FAIL sur `4b9c9277`, CONCERNS sur `3b30a7a2` (92), sur `5b1d113c` (96, rapport au commit `b4561dfa`)
-  et sur `b5d5b400` (97, rapport au commit `fa0bd361`), PASS sur `9fe26224` (98, rapport au commit `a3f2d596`) et sur `6c0693bb`
-  (97, rapport au commit `4ca04c90`). Celui-ci les remplace. L'historique git les garde
+  et sur `b5d5b400` (97, rapport au commit `fa0bd361`), PASS sur `9fe26224` (98, rapport au commit `a3f2d596`), sur `6c0693bb`
+  (97, rapport au commit `4ca04c90`) et sur `acbe7fef` (99, rapport au commit `607f8bbc`). Celui-ci les remplace.
+  L'historique git les garde
 
-**Peut-on coder la 0.1.0 sans rien inventer ? Oui, d'après cette lecture**, avec un ordre à préciser avant la story 5.6
-(remarque 1). Mais aucun code ne commence avant l'accord écrit du PO. Il accepte les choix faits par délégation comme base de
-travail, sans les avoir validés un à un.
+**Peut-on coder la 0.1.0 sans rien inventer ? Pas encore.** Un point est à accorder entre l'architecture et le PRD : R8. Il
+est court, et ne rouvre aucune décision du PO. Aucun code ne commence avant l'accord écrit du PO.
+
+Le PASS sur `acbe7fef` était trop favorable : il n'avait pas vu des cas de gestes simultanés, trouvés ensuite et corrigés
+depuis.
 
 Une réfutation est un défaut qui ferait construire un comportement faux, illégal, dangereux ou impossible. Le reste est une
 remarque.
@@ -20,41 +23,49 @@ remarque.
 | Passage | Compte | Points sur 25 |
 |---|---|---|
 | Brief vers PRD | 6 capacités sur 6 | 25 |
-| PRD vers architecture | les 39 FR et les 28 SEC y sont citées | 25 |
+| PRD vers architecture | les 39 FR et les 28 SEC y sont citées. FR-050 n'y est pas suivie en entier (R8) | 23 |
 | PRD vers stories | aucune des 39 FR et des 28 SEC sans story, aucune inconnue | 25 |
-| Quatre classes de tests | présentes dans les 120 stories, avec un défaut à remettre ; leur contenu n'est jugé que par lecture | 24 |
+| Quatre classes de tests | présentes dans les 132 stories, avec un défaut à remettre. Aucun test ne voit R8 | 23 |
 
 Les points retirés sont un jugement, pas une mesure. Le score mesure des liens, pas la justesse des règles.
 
 ## Réfutations
 
-Aucune. R1 à R7 restent fermées.
+| | Où | Constat | Persona |
+|---|---|---|---|
+| R8 | FR-050 et S5, face à `architecture.md`, § 4 et § 9 bis, et à l'ADR 0065 ; stories 1.18, 1.29 et 2.6 | À la fermeture d'un accès, la liste à relire n'a pas la même étendue dans le PRD et dans l'architecture. À accorder sur le PRD, puis à prouver par un test. Le détail est remis à l'agent qui conduit la phase A | Architecte, puis architecte sécurité et Scrum Master |
 
-## Les sept remarques d'avant
+R1 à R7 restent fermées.
 
-| | Sort | Vérifié |
-|---|---|---|
-| 1. Statuts de `PROJET.md` et `ROADMAP.md` | fermée | modèle, PRD, architecture et ADR y sont dits acceptés comme base de travail, par délégation |
-| 2. Exigences dans l'architecture | fermée | 39 FR sur 39, par script |
-| 3. Total de la story 5.7 dans `ma-part` | fermée | affiché sur les deux scènes ouvertes |
-| 4. « Votre demande sera inscrite » | fermée | modèle B9 et écran ouvert |
-| 5. « Transfert », pas « vente » | fermée | trois endroits de `lot4.js` |
-| 6. Commit cité par les stories | fermée | `41b86be7` contient le dernier changement du contrat, `6b1fdbf1` |
-| 7. Droits de lire dans le gate | fermée | une lecture ouverte en plus dans une copie : le gate la refuse |
+## Les dix remarques d'avant
+
+| | Sort |
+|---|---|
+| 1. Ordre des titulaires | fermée : C5, FR-013, architecture, story 6.31 et maquette disent la même règle |
+| 2. Page de la vitrine | fermée : les règles y sont dites acceptées comme base de travail, et cinq choix en attente |
+| 3. Statut de la maquette dans `PROJET.md` et `ROADMAP.md` | revient : elle y est encore à ajuster, alors que `6d267a14` l'ajuste (remarque 1) |
+| 4. Choix venus après la réponse du PO | fermée pour ce que le PO lit : `PROJET.md` les nomme, et dit que les autres documents ne les distinguent pas |
+| 5 et 6. ADR 0065 | fermées |
+| 7. Un autre mandataire désigné | fermée |
+| 8. Liste qui ne peut que raccourcir | fermée |
+| 9. Stories 3.7 et 1.6 | fermée |
+| 10. Date de la conception | fermée |
 
 ## Ce qui a changé depuis
 
-| Règle | Jugement |
+| Sujet | Jugement |
 |---|---|
-| Délai de quinze jours d'un nouveau syndic, supprimé | plus aucun effet. Il ne reste que dans l'historique des ADR 0068 et 0071, où il est dit annulé. Les quinze jours de la loi sont intacts (G1, G6, C7) |
-| Fin d'une désignation de mandataire (B3) | juste sur les cas déroulés : départ du mandataire, d'un autre indivisaire, de tous ; titulaire seul ; mandataire jamais titulaire ; rachat ; correction |
-| Effacement (A5), titres à venir, représentant d'une société (T8), mandat échu (M2) | mêmes causes de refus dans le modèle, le PRD, le contrat et les stories |
-| Titre pour soi (S3) | refusé à l'inscription et à la confirmation, partout |
-| Ordre des verrous | le même partout : les fiches, puis les ACP |
-| Recherche dans toutes les ACP | une ACP muette fait refuser le geste, partout |
-| Story 6.22 retirée | aucune preuve perdue : elles sont en 6.10 et 6.20. Le numéro n'est pas réutilisé |
-| Story 6.30 ajoutée | suffisante, avec 6.14, 6.20 et 6.21 pour les corrections. Elle vient après tout ce qu'elle attend |
-| Statuts | « gardé par le PO » et « accepté comme base de travail » conformes à `PROJET.md` |
+| Ordre des titulaires (C5, FR-013) | la même règle partout. Les cas de vente, de rachat et de correction donnent un seul premier titulaire |
+| Fiche effacée, définitive (A5, T8, B3, C8, S5, FR-045) | la même règle partout. Titre, lot, désignation, procuration, avoir et PV signé sont couverts |
+| Session relue sous les verrous | la même règle dans l'architecture, la sécurité et les stories. Tout constat est compris |
+| Mandataire (2.5) et convocation (4.4), hors de cette règle | justifié : ces gestes n'ouvrent aucun accès et ne détruisent rien. La raison n'est écrite nulle part (remarque 3) |
+| Lien de vente | retiré à la fermeture de l'accès de qui l'a créé, même son titre clos. Il reste borné dans les autres cas |
+| Effacement et 503 | une seule route a sa propre phrase, la même au contrat, à l'écran et dans la story 3.12 |
+| Restauration, mot de passe oublié | les mêmes règles de l'architecture aux stories |
+| Parcours de toutes les ACP | la même garantie partout, ACP par ACP. Voir R8 pour la liste à relire |
+| Ordre des verrous | les fiches triées, puis les ACP. Aucun blocage trouvé dans les paires déroulées |
+| Douze stories neuves | lues entières. Quatre classes, un défaut à remettre, un ordre tenable |
+| Statuts | aucun choix par délégation trouvé comme validé par le PO. Son refus de prévenir le vendeur dès le constat est respecté |
 
 ## Remarques
 
@@ -62,81 +73,77 @@ Aucune ne bloque l'accord du PO.
 
 | | Où | Constat | Persona |
 |---|---|---|---|
-| 1 | modèle C5, ligne 652 ; `architecture.md`, ligne 156 | « Premier titulaire inscrit » : aucun texte ne dit l'ordre entre deux personnes inscrites le même jour, ni si une personne restée titulaire garde son rang. L'exemple du PRD donne Marc, resté, avant Lin. La maquette affiche Lin avant Marc. Cela change à qui l'appel s'adresse, pas qui doit la somme. À écrire avant la story 5.6 | Analyste, puis Architecte |
-| 2 | `maquette/v2/vitrine.py`, ligne 140 | La page dit les règles « à relire par le PO ». Il les a acceptées comme base de travail. À corriger avant une mise en ligne | Chercheur UX |
-| 3 | `PROJET.md` et `ROADMAP.md`, ligne 17 et « Reste, dans l'ordre » | La maquette y est encore à ajuster. Elle l'est | agent qui conduit la phase A |
-| 4 | `PROJET.md`, ligne 135, face au modèle, au PRD et aux ADR | Quatre choix par délégation sont venus après l'acceptation du PO. Seul `PROJET.md` le dit | agent qui conduit la phase A |
-| 5 | ADR 0065, une dizaine d'endroits entre les lignes 124 et 298 | « À relire par le PO » pour des lectures qu'il a gardées | Architecte |
-| 6 | ADR 0065, ligne 330 | « Aucune règle et aucun droit ne s'ajoute », alors que l'amendement précise ce qui retient l'effacement | Architecte |
-| 7 | modèle, lignes 326 et 331 ; PRD, lignes 2160 et 2165 ; `architecture.md`, ligne 428 | « Une fois un autre mandataire désigné » : dire que c'est au jour où sa désignation prend effet. « Laquelle des deux causes » suit une liste plus longue | Analyste, Product Manager, Architecte |
-| 8 | `architecture.md`, ligne 406 | « La liste ne peut que raccourcir » : pas pour un mandat échu, si le titre du successeur est clos entre-temps | Architecte |
-| 9 | story 3.7, `@security`, et story 1.6 | 3.7 parle d'un appel et d'un vote, qui viennent aux incréments 2 et 3 : dire quand le test se rejoue. 1.6 demande un titre clos et un courriel retiré, à préparer en données d'essai | Scrum Master |
-| 10 | `maquette/README.md`, ligne 53 | « La conception du 25 décembre » : c'est celle du 26 | Chercheur UX |
+| 1 | `PROJET.md`, lignes 48 et 208 ; `ROADMAP.md`, ligne 20 | La maquette y est encore à ajuster. Elle l'est | agent qui conduit la phase A |
+| 2 | `PROJET.md`, ligne 140 | « Les quatre derniers sont venus après », alors que cinq choix attendent. Le cinquième, l'effacement définitif (A5), n'a pas sa ligne dans le tableau | agent qui conduit la phase A |
+| 3 | `architecture.md`, § 4 | Écrire pourquoi la désignation d'un mandataire et la convocation ne relisent pas la session | Architecte |
+| 4 | `architecture.md`, § 4 ; stories 4.1, 4.2, 4.4, 4.7 et 4.9 | La liste des gestes d'une même ACP ne nomme pas ceux de l'assemblée avant la signature du PV. À écrire, avec un test à deux connexions, avant l'epic 4 | Architecte, puis Scrum Master |
+| 5 | `architecture.md`, § 4 | La même liste ne dit pas si contre-passer un encaissement et payer une charge sont compris dans « inscrire un paiement » | Architecte |
+| 6 | table des liens de vente | Elle ne dit rien de l'effacement de qui a créé le lien. Le lien garde sa fin | Architecte |
 
 À traiter après :
 
-- `couverture.py` ne lit pas les états demandés par la ligne « Écran » des stories. La liste tenue à la main, `attendus.json`,
-  les remplace. Le refus d'un constat par un syndic au mandat échu peut quitter la trace sans que le gate le voie.
-- Une désignation qui finit ne crée pas d'annonce : les titulaires l'apprennent sur l'écran des lots.
-- 54 stories sont de taille L, contre 49 avant.
+- `navigation.js` ne lit pas comme une page fermée un refus qui porte l'état `effacement_peut_etre_fait`. L'exception tient
+  au nom de l'état, pas à la page. Un seul écran le porte aujourd'hui. Ce script ne fait pas partie du gate.
+- Le gate ne compare pas le total des stories écrit dans leur `README.md`, ni le sens de la phrase du 503, ni la liste des
+  gestes de la story 1.29.
+- `couverture.py` ne lit pas les états demandés par la ligne « Écran » des stories. `attendus.json`, tenu à la main, les
+  remplace.
+- 61 stories sont de taille L, contre 54 avant.
 
 ## Grille de la fiche
 
 | Section | Avis |
 |---|---|
-| 1. DDD | Glossaire et contextes stables. Invariants codables, un ordre à préciser (remarque 1) |
+| 1. DDD | Glossaire et contextes stables. L'ordre des titulaires est maintenant codable |
 | 2. SOLID | Rien à redire dans l'architecture |
-| 3. Traçabilité | Complète, du PRD à l'architecture, aux stories et au contrat |
+| 3. Traçabilité | Complète par les liens. Un écart de contenu, R8 |
 | 4. Hexagonale | Sens des modules tenu, serveur et écran |
 | 5. Glossaire vers code | Présent |
 | 6. BDD | Flux critiques couverts, douze parcours |
 | 7. TDD et 7 bis | Quatre classes par story, un défaut à remettre partout |
 | 7 ter. Contrat | 80 routes. Chacune a sa story, aucune story n'en appelle une autre |
 | 7 quater. Données et flux | Présents dans la sécurité. Rien d'éprouvé, faute de code |
-| 8. Readiness | 120 stories dans l'ordre, sans doublon. Aucune n'attend une plus tardive |
-| 9. Agent IA Ready | Oui. Tailles : 4 S, 62 M, 54 L. Les L sont à surveiller |
+| 8. Readiness | 132 stories dans l'ordre, sans doublon. Aucune n'attend une plus tardive |
+| 9. Agent IA Ready | Oui, sauf 1.18, 1.29 et 2.6 tant que R8 est ouverte. Tailles : 4 S, 67 M, 61 L |
 
 ## Ce qui a été rejoué
 
-- `bash harness/ci.sh` sur `acbe7fef` : code 0, dernière ligne « tous les gates : vert ».
-- Lu : tout le diff depuis `6c0693bb`, hors trace générée.
-- Refait par script, sur l'ensemble : routes et stories dans les deux sens, exigences, ordre, tailles, classes, table des
-  exigences de sécurité.
-- Maquette v2 construite, onze captures prises dans un navigateur, neuf regardées : lots, vente, titres, effacement,
-  `ma-part`. Textes conformes, et les soldes affichés se recalculent.
-- Treize défauts remis un par un dans une copie, supprimée depuis, témoin vert avant et après. Huit refusés : un droit de lire, un droit
-  d'écrire, une raison de refus, une classe de tests, un défaut à remettre, une exigence, un ordre, une scène changée sans être
-  rejouée. Cinq acceptés : deux de prose ou de statut, une exigence retirée de l'architecture, une route retirée d'une story
-  quand une autre la porte, une scène retirée de la trace.
+- `bash harness/ci.sh` sur `6d267a14` : code 0, dernière ligne « tous les gates : vert ».
+- Lu : le diff depuis `acbe7fef`, hors trace générée. Les douze stories neuves et les § 4 et 9 bis de l'architecture, en entier.
+- Refait par script, sur l'ensemble : routes et stories dans les deux sens, exigences, ordre, dépendances, tailles, 113,25 jours.
+- Maquette v2 construite. `navigation.js` : 473 scènes, 50 vues, aucun défaut. Trois captures regardées : effacement
+  incertain, PV signé avec une personne effacée, titre préparé sur une fiche effacée. Textes conformes.
+- Dix-huit défauts remis un par un dans une copie, supprimée depuis, témoin vert avant et après. Quinze refusés, trois
+  acceptés, dits plus haut.
+- Quatre défauts remis dans les écrans, pour `navigation.js` : page sans sortie, page jamais atteinte et état mal écrit sont vus.
+  L'état donné à une page fermée ordinaire ne l'est pas : c'est la limite dite plus haut.
 
 ## Non vérifié
 
-- Les documents inchangés depuis `6c0693bb` n'ont pas été relus en entier cette fois.
-- La loi n'a pas été relue à la source, seulement contre le registre des normes. Les questions au juriste et au comptable
-  restent ouvertes.
-- Les autres scènes de la maquette et les films n'ont pas été ouverts. La vitrine en ligne non plus.
-- Les réponses du PO sont vérifiées contre `PROJET.md` et l'historique git. Aucune question ne lui a été posée à nouveau.
+- Les documents inchangés depuis `acbe7fef` n'ont pas été relus en entier cette fois.
+- Les gestes simultanés sont déroulés à la lecture, paire par paire. Rien ne prouve que toutes les paires ont été vues.
+- La loi n'a pas été relue à la source. Rien n'est relu par un juriste ni par un comptable.
+- Les autres scènes de la maquette n'ont pas été regardées, ni les films, ni la vitrine en ligne.
 - Rien n'est éprouvé en marche : verrou, concurrence, délais, performance, restauration, courriels. Il n'y a pas de code.
 - Kongruenz et Sluis n'ont pas été relus.
 
 ## Ce que le PO relit avant tout code
 
-Déjà répondu le 2026-12-26, donc sorti de cette liste : les vingt lectures, les cinq précisions, qui prépare ne confirme pas
-(T10), l'exercice clos, l'avoir remboursé, la commande du serveur (S5), et le délai d'un nouveau syndic, supprimé.
-
-1. Les quatre choix venus après sa réponse, dans [`PROJET.md`](../../PROJET.md) : mandataire d'un lot (B3), représentant d'une
-   société (T8), mandat échu sans successeur (M2), titre pour soi (S3).
-2. L'effet de deux de ces règles : une ACP a souvent besoin de deux personnes administratrices (T10, S3), et un lot partagé peut
-   perdre son vote jusqu'à une nouvelle désignation (B3).
+1. Les cinq choix faits par délégation après ses réponses, dans [`PROJET.md`](../../PROJET.md) : mandataire d'un lot (B3),
+   représentant d'une société (T8), mandat échu sans successeur (M2), titre pour soi (S3), effacement définitif d'une fiche
+   (A5).
+2. Leur effet : une ACP a souvent besoin de deux personnes administratrices (T10, S3) ; un lot partagé peut perdre son vote
+   jusqu'à une nouvelle désignation (B3) ; une personne effacée qui revient a une fiche neuve, sans lien avec l'ancienne (A5).
 3. L'accord écrit pour passer au code. Il est séparé de l'acceptation comme base de travail.
 
 Avant toute donnée réelle, un juriste et un comptable relisent les points que `PROJET.md` leur confie.
 
 ## Recommandations
 
-1. Corriger les remarques 1 à 4 avant l'accord du PO : une touche une règle, trois touchent ce qu'il lit.
-2. Un « non » du PO rouvre les documents cités et cette validation.
-3. Commencer le code par le lot 0, dans l'ordre des stories, après l'accord écrit du PO.
+1. Fermer R8, puis relire ce seul point, avant de demander l'accord du PO.
+2. Corriger les remarques 1 et 2 en même temps : elles touchent ce que le PO lit.
+3. Écrire la remarque 4 avant l'epic 4.
+4. Un « non » du PO rouvre les documents cités et cette validation.
 
 ## Décisions du PO, D1 à D14
 

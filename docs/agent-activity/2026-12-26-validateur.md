@@ -65,3 +65,28 @@
 
 - Aucun autre document corrigé. `PROJET.md` et `ROADMAP.md` donnent encore le verdict d'avant.
 - Les documents inchangés n'ont pas été relus en entier. La loi n'a pas été relue à la source. `legacy` n'a pas été ouverte.
+
+# 2026-12-26 : relecture ciblée sur `6d267a14`
+
+- **Autorisé par** : l'agent qui conduit la phase A
+
+## Fait
+
+- Lu le diff depuis `acbe7fef`, et les douze stories neuves en entier. Des dix remarques, neuf sont fermées, une revient.
+- Déroulé les gestes simultanés du contrat, paire par paire, contre l'ordre des verrous.
+- Refait par script la traçabilité, l'ordre, les dépendances et les tailles des 132 stories.
+- Construit la maquette v2, joué `navigation.js`, regardé trois captures.
+- Remis dix-huit défauts dans une copie, supprimée depuis : quinze refusés, trois acceptés. Quatre autres pour
+  `navigation.js` : trois vus, un non.
+- Lancé `bash harness/ci.sh` sur `6d267a14` : code 0.
+- Remplacé le [rapport](../conception/validation.md), tableau D1 à D14 gardé. Verdict : CONCERNS, 96 sur 100, une réfutation
+  (R8), six remarques. Ce n'est pas l'accord du PO.
+
+## Erreur corrigée
+
+- Le PASS sur `acbe7fef` était trop favorable : il n'avait pas vu des cas de gestes simultanés, corrigés depuis.
+
+## Pas fait
+
+- Aucun autre document corrigé. Le détail de R8 est remis à l'agent qui conduit la phase A.
+- Les documents inchangés n'ont pas été relus en entier. La loi n'a pas été relue à la source. `legacy` n'a pas été ouverte.
