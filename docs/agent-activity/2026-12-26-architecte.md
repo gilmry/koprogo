@@ -130,3 +130,24 @@ Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` et `conception` ver
 
 - Les stories et `securite.md` ne citent pas encore ces tests : aux personas suivants. La liste est dans le rapport au coordinateur.
 - Aucun verrou n'est éprouvé : il n'y a pas de code. Rien n'est poussé.
+
+# 2026-12-26 : la désignation d'un mandataire, sa fin et l'effacement
+
+- **Base** : `3413e919`. **Demande** : aligner l'architecture sur les deux règles du Product Manager (`0e5ecee2`, `3413e919`).
+
+## Fait
+
+- `architecture.md`, § 2 et § 4 : appel, ce qui se garde, effacement, gestes envoyés ensemble, inscription et fin d'une désignation.
+- **Choix techniques, par délégation du PO** : qui a donné la désignation est écrit avec elle, sa fin se calcule. Aucun acte validé ne change.
+- **Verrous** : l'ordre tient. La confirmation ne prend pas la fiche du mandataire qu'elle fait finir.
+- **ADR 0070**, douzième amendement, avec ses tests et leurs défauts.
+
+Aucune règle métier, aucun droit et aucune route ne change ici.
+
+Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` et `conception` verts, `maquette` rouge pour la trace périmée, `mandat_echu`, et le
+refus neuf « mandataire_de_lot », pas encore joué.
+
+## Pas fait
+
+- Stories, `securite.md` et maquette : aux personas suivants.
+- Rien n'est éprouvé : il n'y a pas de code. Un juriste n'a rien confirmé. Rien n'est poussé.

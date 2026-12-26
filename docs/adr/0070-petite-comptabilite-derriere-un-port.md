@@ -4,7 +4,7 @@
   Les huit amendements, jusqu'au 2026-12-25, sont décidés par délégation, sauf le point 1 du premier (D6), décidé par le PO.
   Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Le dixième et le onzième, du même jour,
+  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les trois suivants, du même jour,
   sont décidés par délégation du PO
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
@@ -323,3 +323,31 @@ règle métier ne change.
 | Deux confirmations, dans deux ACP, qui nomment les deux mêmes personnes dans l'ordre inverse | les deux passent, sans blocage | verrouiller les fiches dans l'ordre de la demande |
 
 **Limite de la 0.1.0** : la même que pour le dixième amendement.
+
+## Douzième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il porte dans l'architecture la fin d'une désignation de mandataire et ce qui retient un effacement (A5, B3,
+C8), à confirmer par un juriste. Il précise le point 7 de la décision et le point 3 du onzième amendement.
+
+1. **Un appel s'adresse** au mandataire dont la désignation est en cours, à défaut au premier titulaire inscrit (C5).
+2. **Qui a donné la désignation** est écrit avec elle : les titulaires du lot à son jour d'effet. Une correction n'y touche pas.
+3. **La fin se calcule**, au jour d'effet du premier transfert ou de la première correction qui remplit un cas de B3. Finie, une désignation ne
+   reprend pas.
+4. **L'effacement** prend le verrou de la fiche, puis cherche un titre **ou une désignation** en cours : 422, avec la cause.
+5. **La confirmation ne prend pas la fiche du mandataire qu'elle fait finir.** Elle ne lui ajoute rien, et ne lit pas sa fiche. L'effacement ne
+   passe que s'il lit une fin déjà validée. La demande ne nomme pas cette personne : la verrouiller après l'ACP renverserait l'ordre.
+
+| La fin d'une désignation | Pour | Contre |
+|---|---|---|
+| Écrite par la confirmation | se lit sans calcul | un acte validé change, ou une seconde vérité à tenir ; une désignation inscrite après la confirmation y échappe |
+| **Calculée depuis les détentions (retenue)** | un seul fait, le jour d'effet est toujours le bon | relire les détentions du lot ; une seule fonction, à appeler partout |
+
+**Tests à écrire**, en plus de ceux du onzième amendement. Les trois premiers sur PostgreSQL, à deux connexions, dans les deux ordres.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Mandataire inscrit et effacement de la même personne, ensemble | inscrit d'abord, l'effacement est refusé, `regle_non_respectee`, raison « mandataire_de_lot » ; effacé d'abord, l'inscription est refusée, `etat_change` | ne chercher que les titres ; chercher avant de verrouiller la fiche |
+| Constat confirmé et mandataire du même lot inscrit, ensemble | qui a donné la désignation est juste dans les deux ordres, et la fin aussi | lire les titulaires avant le verrou de l'ACP |
+| Constat confirmé qui finit une désignation, et effacement de ce mandataire, ensemble | l'un après l'autre, sans blocage ; l'effacement est refusé, puis passe une fois refait | verrouiller la fiche du mandataire après l'ACP |
+| Correction, puis correction qui remet les premiers titulaires | la désignation finie ne reprend pas | calculer sur les seules détentions en vigueur |
+| Correction qui remplace tous ceux qui ont donné la désignation | elle est finie | relire qui l'a donnée dans les détentions corrigées |

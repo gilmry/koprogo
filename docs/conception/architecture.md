@@ -153,7 +153,7 @@ Quatre calculs n'existent qu'à un seul endroit : le **quorum** (FR-022), la **m
   jour-là.
 - **Les écarts de clôture se tiennent à part** : un pour l'exercice ordinaire, un par budget extraordinaire, décision ou
   charge isolée. Un appel passé à l'acheteur ne compte que dans l'écart de l'acheteur.
-- **À qui s'adresse un appel** : au mandataire du lot, à défaut au premier titulaire inscrit (C5). Un paiement et un
+- **À qui s'adresse un appel** : au mandataire dont la désignation est en cours (B3), à défaut au premier titulaire inscrit (C5). Un paiement et un
   remboursement suivent la même règle. Cela ne dit pas qui doit la somme.
 
 ### Qui peut quoi
@@ -287,6 +287,12 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
   absent de l'acte remplacé, présent dans le nouveau. Le jour de validation de cet acte se compare au premier titre de syndic (B2).
 - **Une détention corrigée** reste, close et citée par celle qui la corrige (`corrige`). Une lecture à une date passée montre la
   bonne personne, et dit qu'une correction a été faite depuis (FR-044).
+- **Une désignation de mandataire** garde la personne, le jour d'effet, la pièce, et **qui l'a donnée** : les titulaires du lot ce
+  jour-là, lus à l'inscription et écrits avec elle. Une correction des titulaires ne change pas cette liste (B3).
+- **La fin d'une désignation se calcule**, elle ne s'écrit pas : l'acte validé reste tel quel (A1). Une seule fonction du domaine la
+  donne, à partir de la désignation, de la suivante et de toutes les détentions du lot, closes et corrigées comprises. Le premier
+  transfert ou la première correction qui remplit un des trois cas de B3 la finit, à son jour d'effet. Finie, elle ne reprend jamais,
+  même si un ancien titulaire revient. Appel, vote, participation et effacement appellent la même fonction.
 - **Une saisie remplacée** (inscription de l'ACP, FR-001 ; acte de base ; budget antérieur ; reprise, FR-016) est une ligne de
   plus, qui cite l'ancienne (`remplace`). L'ACP garde son identifiant : elle a une version de plus, et ses anciennes inscriptions se relisent
   (`inscriptions_remplacees`).
@@ -395,7 +401,11 @@ l'ACP.
 - **La demande nomme les fiches**, constat ou titre préparé compris : l'écran les a lues avant. Les verrous pris, le geste relit le
   constat, le titre préparé et les fiches. Constat remplacé, ou fiche effacée entre-temps : 409 `etat_change`. Rien n'est écrit, et
   aucun autre verrou n'est pris. Une fiche qui a changé de nom ou de courriel se compare telle qu'elle est alors.
-- **L'effacement** cherche un titre en cours une fois la fiche verrouillée.
+- **L'effacement** cherche un titre ou une désignation de mandataire en cours, une fois la fiche verrouillée. S'il en trouve : 422
+  `regle_non_respectee`, et `raison` dit laquelle des deux causes joue, « titre_en_cours » ou « mandataire_de_lot » (A5).
+- **Finir une désignation ne prend pas la fiche du mandataire.** La confirmation ne lit ni n'écrit cette fiche, et elle ne fait que
+  libérer. L'effacement qui la croise voit la désignation encore en cours et il est refusé, ou finie et il passe. Une fiche ne se
+  verrouille que si le geste peut y ajouter un titre ou une désignation.
 - **Citer une fiche n'attend pas son verrou.** Un acte écrit sous le verrou de l'ACP nomme souvent une personne. S'il attendait la
   fiche, l'ordre serait renversé sans qu'on le voie. Le moyen se choisit et s'éprouve avec l'incrément qui introduit ce verrou.
 - **Une transaction par geste.** Refusé, rien n'a changé. Aucun appel vers l'extérieur sous ce verrou, sauf la signature.
@@ -430,7 +440,12 @@ l'ACP.
 | | le courriel | la confirmation compare au nouveau courriel : autre que celui du constat, elle est refusée (422) |
 | Titre ou titulaire inscrit, et effacement de la même personne | le titre | l'effacement est refusé : un titre est en cours (A5) |
 | | l'effacement | le titre est refusé (409) |
-| Mandataire d'un lot inscrit et effacement de la même personne | l'effacement | l'inscription est refusée (409) |
+| Mandataire d'un lot inscrit et effacement de la même personne | l'inscription | l'effacement est refusé, raison « mandataire_de_lot » (422) |
+| | l'effacement | l'inscription est refusée (409) |
+| Constat confirmé et mandataire du même lot inscrit | la confirmation | l'inscription relit les titulaires : ceux du jour d'effet de la désignation l'ont donnée |
+| | l'inscription | la confirmation en tient compte : la désignation finit, ou continue, selon B3 |
+| Constat confirmé qui finit une désignation, et effacement de ce mandataire | la confirmation | l'effacement passe, si rien d'autre ne le retient |
+| | l'effacement | il est refusé (422). Refait après la confirmation, il passe |
 | Titre de syndic clos et constat | la clôture du titre | le constat est refusé : le titre ne le permet plus (403) |
 | | le constat | il est inscrit, et se confirme |
 | Constat remplacé et confirmation par la même personne | l'un ou l'autre | la confirmation est refusée : cette personne a inscrit un constat du dossier (403) |
@@ -520,7 +535,12 @@ lot et le jour, sans nommer personne (S4).
   dépôt et d'une délégation sont écrits avec eux, et ne se corrigent pas.
 
 **Inscrire le mandataire d'un lot** (B3) : le cas d'usage reçoit l'`AccesRegistre`, avec la personne connectée. Si elle est la
-mandataire à inscrire : 403. Il verrouille la fiche du mandataire, puis l'ACP, et relit la fiche et les titulaires du lot. L'annonce `mandataire_inscrit` part à chacun d'eux.
+mandataire à inscrire : 403. Il verrouille la fiche du mandataire, puis l'ACP, et relit la fiche et les titulaires du lot. Ceux du
+jour d'effet sont écrits avec la désignation : ce sont eux qui l'ont donnée. L'annonce `mandataire_inscrit` part à chacun des titulaires.
+
+**Finir une désignation** (B3, C8) : aucun geste à part. La confirmation d'un transfert ou d'une correction écrit les détentions, et la
+fin s'en déduit dans la même transaction, au jour d'effet et non au jour de la confirmation. Un appel ordinaire parti au nom de ce
+mandataire depuis ce jour passe, dans cette transaction, à la personne que C5 désigne. Aucune annonce de plus.
 
 **Annoncer aux personnes concernées** : `decision_annulee` part à tous les copropriétaires, pour une décision annulée ou réformée par
 un jugement (A7). `paiement_contre_passe` part à la seule personne concernée, et le courriel n'a pas de montant (C16). Chacune est
