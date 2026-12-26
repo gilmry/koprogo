@@ -4,7 +4,7 @@
   Les huit amendements, jusqu'au 2026-12-25, sont décidés par délégation, sauf le point 1 du premier (D6), décidé par le PO.
   Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les cinq suivants, du même jour,
+  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les six suivants, du même jour,
   sont décidés par délégation du PO
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
@@ -306,8 +306,8 @@ règle métier ne change.
 1. **Inscrire les premiers titulaires** d'un lot, **confirmer** une vente, un autre transfert ou une correction : d'abord la fiche de
    chaque titulaire que la demande nomme, dans l'ordre de leurs identifiants, puis l'ACP. **Inscrire le mandataire** d'un lot : sa fiche,
    puis l'ACP. Une délégation et un syndic ou administrateur provisoire s'inscrivent comme tout titre : le dixième amendement les couvre.
-2. **Tout se relit sous les verrous** : le constat et les fiches. Constat remplacé, ou fiche effacée entre-temps : `etat_change`, sans
-   verrou de plus. Un nom ou un courriel changé se compare tel qu'il est alors, selon C8.
+2. **Tout se relit sous les verrous** : le constat et les fiches. Fiche effacée : « fiche_effacee ». Constat remplacé : `etat_change`. Sans
+   verrou de plus (quinzième amendement). Un nom ou un courriel changé se compare tel qu'il est alors, selon C8.
 3. **L'effacement** prend le verrou de la fiche, puis cherche un titre en cours.
 4. **Constater**, préparer une délégation, signer un PV ou valider un acte de base ne prend que l'ACP : aucun titre n'y naît pour une
    personne qui n'en avait pas dans cette ACP. Un lot né d'une division garde les titulaires du lot divisé.
@@ -318,7 +318,7 @@ règle métier ne change.
 |---|---|---|
 | Constat confirmé, vente puis correction, et courriel de l'acheteur changé | l'un après l'autre : l'annonce part dans cette ACP aussi, ou la confirmation compare au nouveau courriel | ne prendre que l'ACP ; comparer une fiche lue avant son verrou |
 | Titulaire ou titre inscrit, et effacement de la même personne | un seul passe | ne prendre que l'ACP ; chercher un titre en cours avant de verrouiller la fiche |
-| Mandataire inscrit après l'effacement de sa fiche | refusé, `etat_change` | ne prendre que l'ACP ; ne pas relire la fiche |
+| Mandataire inscrit après l'effacement de sa fiche | refusé, « fiche_effacee » | ne prendre que l'ACP ; ne pas relire la fiche |
 | Constat remplacé pendant que la confirmation attend une fiche | `etat_change`, rien n'est écrit | relire le constat avant les verrous ; verrouiller les fiches du nouveau constat après l'ACP |
 | Deux confirmations, dans deux ACP, qui nomment les deux mêmes personnes dans l'ordre inverse | les deux passent, sans blocage | verrouiller les fiches dans l'ordre de la demande |
 
@@ -351,7 +351,7 @@ C8), à confirmer par un juriste. Il précise le point 7 de la décision et le p
 
 | Cas | Attendu | Défaut à remettre |
 |---|---|---|
-| Mandataire inscrit et effacement de la même personne, ensemble | inscrit d'abord, l'effacement est refusé, `regle_non_respectee`, raison « mandataire_de_lot » ; effacé d'abord, l'inscription est refusée, `etat_change` | ne chercher que les titres ; ne chercher que ce qui a commencé ; chercher avant de verrouiller la fiche |
+| Mandataire inscrit et effacement de la même personne, ensemble | inscrit d'abord, l'effacement est refusé, `regle_non_respectee`, raison « mandataire_de_lot » ; effacé d'abord, l'inscription est refusée, raison « fiche_effacee » | ne chercher que les titres ; ne chercher que ce qui a commencé ; chercher avant de verrouiller la fiche |
 | Constat confirmé et mandataire du même lot inscrit, ensemble | qui a donné la désignation est juste dans les deux ordres, et la fin aussi | lire les titulaires avant le verrou de l'ACP ; prendre ceux du jour d'effet |
 | Constat confirmé qui finit une désignation, et effacement de ce mandataire, ensemble | l'un après l'autre, sans blocage ; l'effacement est refusé, puis passe une fois refait | verrouiller la fiche du mandataire après l'ACP |
 | Correction, puis correction qui remet les premiers titulaires | la désignation finie ne reprend pas | calculer sur les seules détentions en vigueur |
@@ -394,3 +394,25 @@ point 1 du douzième amendement. Le contrat ne change pas.
 | Correction qui remplace Ève par Ida et garde Marc, nommés Ida puis Marc | Marc puis Ida ; appel à Marc | faire passer un nouveau premier titulaire avant qui reste |
 | Ève et Marc inscrits, puis Marc rachète une partie de la part d'Ève | Ève puis Marc | trier par dernière inscription |
 | Le même lot, lu à une date d'avant la vente | l'ordre de ce jour-là | ne garder que l'ordre d'aujourd'hui |
+
+## Quinzième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il corrige le refus dit au point 2 du onzième amendement et porte ici la règle « une fiche effacée ne sert plus »
+(A5, C8, C19, G19). La fonction qui le dit est dans l'[ADR 0069](0069-identite-et-donnees-personnelles.md#treizième-amendement-du-2026-12-26).
+
+1. **Fiche effacée entre-temps** : 422, raison « fiche_effacee », et non plus 409. Relire ne sert à rien : il faut une autre fiche. Ce refus passe
+   avant celui de la version.
+2. **Vérifié deux fois** : à la préparation, sous le seul verrou de l'ACP, puis à la confirmation, sous celui de la fiche. L'ordre des verrous ne
+   change pas.
+3. **Une procuration** au nom d'une fiche effacée est vérifiée à l'ouverture de la séance et à chaque vote. Elle ne compte ni au quorum, ni au vote.
+4. **Un avoir** se rembourse encore, sans rien écrire sur la fiche et sans annonce à cette personne.
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Titre, délégation ou constat préparé sur une fiche effacée ; de même pour le représentant d'une société | refusé, « fiche_effacee », rien n'est écrit | ne vérifier qu'à la confirmation ; oublier le représentant |
+| Préparé, puis fiche effacée, puis confirmé | refusé, « fiche_effacee » ; pour un constat, le syndic le remplace | ne vérifier qu'à la préparation ; répondre `etat_change` |
+| Constat remplacé et fiche nommée effacée, à la même confirmation | « fiche_effacee » | contrôler la version d'abord |
+| Procuration durable, personne effacée avant l'ouverture | hors du quorum et du vote ; le mandant en donne une autre | ne vérifier qu'au dépôt ; ne vérifier qu'au vote |
+| La même, personne effacée entre l'ouverture et un vote | aucune voix par elle ; le quorum reste acquis | ne vérifier qu'à l'ouverture |

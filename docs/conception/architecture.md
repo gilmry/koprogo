@@ -331,7 +331,7 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
   la réponse ; chaque personne la voit dans ses données (M21, FR-008).
 - **Le remboursement d'un avoir** garde le compte dit par le syndic et, pour un autre compte, la demande écrite et le jour où il
   l'a confirmée. L'annonce à la personne remboursée s'écrit dans la même transaction, quel que soit le compte dit, et en espèces
-  aussi (C19, FR-034).
+  aussi, sauf si sa fiche est effacée (C19, FR-034).
 - **La pièce d'un remboursement** est de nature « remboursement ». La nature est gardée au dépôt et ne change plus. Une seule fonction
   dit qui l'ouvre, pour la lecture, la liste et les lecteurs montrés : qui peut rembourser un avoir et, une fois l'avoir rendu, la
   personne remboursée, tant qu'elle a un titre. « Commune » est refusé. Un remboursement qui cite une autre nature est refusé avec
@@ -414,11 +414,29 @@ l'ACP.
   cette personne. Chaque titre est relu sous le verrou de son ACP. Clos entre-temps, il ne compte plus.
 - **Un mandat échu peut recommencer à compter** pendant ce temps, si le titre du successeur est clos : clore un titre ne prend pas la fiche de
   l'ancien syndic. La liste lue ne s'allonge pas pour autant, et aucun verrou ne s'ajoute hors de l'ordre. Une clôture validée après la lecture
-  de cette ACP est traitée comme venue après le geste. L'effacement, qui ne prend aucune ACP, suit la même règle. Le résultat est celui des deux
-  gestes faits l'un après l'autre.
+  de cette ACP est traitée comme venue après le geste. L'effacement, qui ne prend aucune ACP, suit la même règle.
+- **Ce que le parcours garantit, et ce qu'il ne garantit pas.** Chaque ACP répond au moment où elle est lue, en **une seule requête** : le titre échu
+  et celui du successeur viennent ensemble. Deux ACP se lisent à deux moments : la garantie vaut ACP par ACP, pas pour toutes au même
+  instant. Le **jour** se lit une fois dans l'`Horloge` et sert pour tout le geste. La transaction reste en « Read Committed » : après un verrou,
+  la requête suivante voit ce qui vient d'être validé, et les relectures en dépendent
+  ([ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#quinzième-amendement-du-2026-12-26)).
 - **La demande nomme les fiches**, constat ou titre préparé compris : l'écran les a lues avant. Les verrous pris, le geste relit le
-  constat, le titre préparé et les fiches. Constat remplacé, ou fiche effacée entre-temps : 409 `etat_change`. Rien n'est écrit, et
-  aucun autre verrou n'est pris. Une fiche qui a changé de nom ou de courriel se compare telle qu'elle est alors.
+  constat, le titre préparé et les fiches. Fiche effacée : 422 `regle_non_respectee`, raison « fiche_effacee ». Puis constat remplacé : 409
+  `etat_change`. Dans cet ordre : si les deux sont vrais, le refus dit la fiche effacée. Rien n'est écrit, et aucun autre verrou n'est pris. Une
+  fiche qui a changé de nom ou de courriel se compare telle qu'elle est alors.
+- **Une fiche effacée ne sert plus** (A5, FR-045). Une seule fonction du domaine le vérifie. L'appelle tout geste qui donnerait à une personne un
+  courriel, une adresse, un nom, un lien, un titre, un lot ou une désignation, ou qui la mettrait sur une liste :
+  - à la préparation **et** à la confirmation, pour la personne et pour le représentant d'une société. La préparation ne prend pas le verrou de
+    la fiche : la confirmation, qui le tient, vérifie donc de nouveau ;
+  - par la route comme par la commande du serveur (§ 9 bis) ;
+  - après les contrôles de titre et de code récent (403), avant celui de la version. Une personne que l'appelant ne peut pas citer reste inconnue.
+- **La personne qui revient** a une fiche neuve, même avec un courriel identique : l'empreinte de l'ancien est partie avec lui. Rien ne
+  relie les deux fiches. La recherche ne rend jamais une fiche effacée
+  ([ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#treizième-amendement-du-2026-12-26)).
+- **Une procuration qui nomme une fiche effacée** ne sert plus (G19, FR-022). La même fonction le dit à l'ouverture de la séance, où elle ne compte
+  pas au quorum, et de nouveau à chaque vote, où elle ne porte aucune voix. Un quorum acquis à l'ouverture le reste.
+- **Un avoir déjà dû** à une personne effacée se rembourse (C19, FR-034). Ce geste n'appelle pas la fonction : il cite l'identifiant, n'écrit rien sur
+  la fiche et ne crée aucune annonce à cette personne. Celles du syndic et du conseil restent.
 - **Chercher une personne dans toutes les ACP.** Sans ACP posée, la base ne rend aucune ligne, et zéro ligne ne prouve rien. Une seule
   fonction du port `Depots` parcourt donc toutes les ACP inscrites. Elle pose chacune à son tour, dans la transaction du geste, avec une
   portée qui n'ouvre que les titres, les détentions et les désignations. Aucun accès à une ACP n'est délivré
@@ -475,9 +493,9 @@ l'ACP.
 | Titulaires inscrits, ou constat confirmé, et courriel d'une de ces fiches changé | les titulaires | le changement est annoncé dans cette ACP aussi, à la personne |
 | | le courriel | la confirmation compare au nouveau courriel : autre que celui du constat, elle est refusée (422) |
 | Titre ou titulaire inscrit, et effacement de la même personne | le titre | l'effacement est refusé : un titre compte, ou est à venir (A5) |
-| | l'effacement | le titre est refusé (409) |
+| | l'effacement | le titre est refusé, raison « fiche_effacee » (422) |
 | Mandataire d'un lot inscrit et effacement de la même personne | l'inscription | l'effacement est refusé, raison « mandataire_de_lot » (422) |
-| | l'effacement | l'inscription est refusée (409) |
+| | l'effacement | l'inscription est refusée, raison « fiche_effacee » (422) |
 | Constat confirmé et mandataire du même lot inscrit | la confirmation | l'inscription relit les titulaires : ceux d'après la confirmation ont donné la désignation |
 | | l'inscription | la confirmation en tient compte : la désignation finit, ou continue, selon B3 |
 | Constat confirmé qui finit une désignation, et effacement de ce mandataire | la confirmation | l'effacement passe, si rien d'autre ne le retient |
@@ -669,6 +687,7 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 ```
  verrou des fiches nommées ──► verrou de l'ACP
    0. la personne a-t-elle inscrit un constat de ce dossier, même remplacé ou « sans suite » ? 403 titre_insuffisant
+      une fiche nommée est-elle effacée ? 422 regle_non_respectee, « fiche_effacee ». Le syndic remplace le constat
       le constat envoyé est-il le dernier ? sinon 409 etat_change, et rien ne change
       les titulaires envoyés sont-ils ceux du constat ? sinon 422 regle_non_respectee
       la reprise est-elle inscrite ? une correction de ce lot attend-elle ? sinon, ou si oui, 422
@@ -714,7 +733,7 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 
 ```
  verrou des fiches nommées ──► verrou de l'ACP
-   0. même auteur ? 403 ; constat dépassé ? 409 ; autres titulaires que ceux du constat ? 422 : comme ci-dessus
+   0. même auteur ? 403 ; fiche effacée ? 422 ; constat dépassé ? 409 ; autres titulaires que ceux du constat ? 422 : comme ci-dessus
       le lot a des titulaires, et un exercice clos depuis son inscription ou un transfert confirmé ? 422
    1. la bonne détention commence à la première inscription ; l'autre est close et citée
       lot sans titulaire : elle commence à l'effet de l'acte qui le crée, et l'étape 2 est sans objet
@@ -817,7 +836,7 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Nouveau courriel qu'une personne se choisit | confidentiel | oui | base | oui, clé de la personne ; effacé à la fin du lien |
 | Courriel saisi par l'administratrice, à confirmer | confidentiel | oui | base | oui, clé de la personne ; effacé au remplacement, au retrait, ou quatre-vingt-dix jours après sa saisie |
 | Empreinte d'un courriel | confidentiel | oui | base | empreinte avec une clé du coffre ; effacée avec le courriel |
-| IBAN d'une personne remboursée d'un avoir | confidentiel, jamais rendu | oui | base | oui, clé de la personne |
+| IBAN d'une personne remboursée d'un avoir | confidentiel, jamais rendu | oui | base | oui, clé de la personne ; fiche effacée : clé de la pièce du remboursement |
 | Mot de passe, session, codes de secours | confidentiel | oui | base | empreintes seulement |
 | Secret du second facteur | confidentiel | oui | base | oui, clé de la personne |
 | Votes, présences, soldes, titres | confidentiel | oui, par identifiant | base | non : il faut les calculer |
@@ -930,6 +949,8 @@ Ces gestes n'ont pas de route (FR-050,
 | Corriger l'orthographe d'un nom, sur pièce | oui | la personne ou la pièce est inconnue ; la pièce est effacée ; la pièce manque ; le nom est vide |
 | Rejouer le journal après une restauration | non | le journal est absent, illisible, ou un rang manque |
 
+- **Fiche effacée** : tout geste de cette table qui vise une personne est refusé, et la commande dit pourquoi. C'est la fonction du § 4. Le rejeu
+  du journal ne l'appelle pas : il refait l'effacement.
 - **Relancer** : la même fiche, jamais une seconde, et la commande remplace le courriel de la fiche visée. L'ancien lien
   est annulé, un nouveau part. Cela vaut aussi quand le courriel a été effacé après quatre-vingt-dix jours, et pour
   l'unique administratrice dont l'accès a été fermé.

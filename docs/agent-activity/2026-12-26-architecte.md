@@ -230,3 +230,20 @@ Base : `bcc0eadc`. Texte seul. Les choix techniques sont décidés par délégat
 
 - Stories et maquette : aux personas suivants. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la remise. Rien n'est
   poussé.
+
+# 2026-12-26 : Architecte, une fiche effacée ne sert plus
+
+Base : `aec1b64d`. Texte seul. Décidé par délégation du PO.
+
+## Fait
+
+- **Fiche effacée** : 422 « fiche_effacee », avant le contrôle de version, par une seule fonction. `architecture.md`, § 4 et 9 bis ; ADR 0069,
+  treizième amendement ; ADR 0070, quinzième. Procuration et avoir y sont.
+- **IBAN d'un avoir rendu à une personne effacée** : chiffré avec la clé de la pièce, car celle de la personne n'existe plus.
+- **Parcours des ACP** : la garantie est dite ACP par ACP. Une image unique de la base casserait les relectures sous verrou. ADR 0065, quinzième
+  amendement, d'après la documentation de PostgreSQL.
+
+## Pas fait
+
+- Sécurité, stories et maquette : aux personas suivants. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la remise. Rien
+  n'est poussé.

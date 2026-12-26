@@ -3,7 +3,8 @@
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
   Les onze amendements, jusqu'au 2026-12-25, sont décidés par délégation. Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le douzième dit ce que le PO a gardé et ce qu'il a retiré
+  Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Le treizième, du 2026-12-26, est décidé
+  par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : le format chiffré et la séparation des clés, dès la première donnée réelle
 - **Track**: Security / Legal-compliance
@@ -302,3 +303,34 @@ Décidé **par le PO**.
 2. **Gardé** : la commande du serveur (S5). Elle retire un second facteur perdu, ferme un accès, efface une pièce déposée à tort et corrige
    l'orthographe d'un nom, toujours avec un motif, une trace et une annonce aux ACP concernées. L'effacement d'une pièce reste à confirmer par
    un juriste.
+
+## Treizième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il complète le point 8 de la décision et précise, pour une fiche effacée, le point qui chiffre l'IBAN d'une personne
+remboursée (A5, C19, S5).
+
+1. **L'effacement est définitif.** La fiche garde son identifiant et la marque « effacée ». Une clé naît avec sa fiche, jamais après : une clé détruite
+   n'est **jamais recréée** pour la même fiche. Chiffrer pour une fiche effacée est une erreur, pas une clé neuve.
+2. **Une seule fonction du domaine** dit si une fiche peut encore servir. La préparation, la confirmation et la commande du serveur l'appellent, pour
+   la personne et pour le représentant d'une société. Refus : `regle_non_respectee`, raison « fiche_effacee ».
+3. **La recherche** ne rend jamais une fiche effacée.
+4. **Un courriel identique** à celui d'une fiche effacée crée une fiche neuve : son empreinte est partie avec lui. Aucune réponse, aucune trace et
+   aucune donnée ne relie les deux.
+5. **Un avoir déjà dû** se rembourse encore. La clé de la personne n'existe plus : l'IBAN du remboursement est chiffré avec la clé de sa pièce.
+   Rien ne s'écrit sur la fiche.
+
+| L'IBAN rendu à une personne effacée | Pour | Contre |
+|---|---|---|
+| Une clé neuve pour la fiche | rien d'autre ne change | l'effacement n'est plus définitif |
+| La clé de l'ACP | simple | il ne s'efface plus seul |
+| **La clé de la pièce (retenu)** | la pièce porte déjà cet IBAN : ils s'effacent ensemble | un second cas dans le chiffrement |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Courriel, adresse ou nom envoyé sur une fiche effacée, par la route puis par la commande | refusé, « fiche_effacee », rien ne change, aucune clé ne naît | créer la clé qui manque ; oublier la commande |
+| Personne inscrite de nouveau, même nom et même courriel | une fiche neuve ; « toutes mes données » ne montre rien d'avant | retrouver l'ancienne fiche ; garder l'empreinte |
+| Recherche du nom d'une personne effacée | elle n'est pas rendue | rendre la fiche sans son nom |
+| Avoir rendu par virement à une personne effacée | accepté ; la fiche ne change pas, aucune clé, aucune annonce à cette personne ; syndic et conseil prévenus | appeler la fonction ici ; recréer la clé ; écrire l'annonce |
+| Restauration d'une sauvegarde d'avant l'effacement, puis rejeu | la fiche est de nouveau effacée, et refusée | ne rejouer que la clé, sans la marque |

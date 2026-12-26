@@ -4,7 +4,7 @@
   avec la règle S6 ajoutée au § 2 le même jour. Les douze amendements, jusqu'au 2026-12-25, sont décidés par
   délégation, sauf les points 1 à 5 du premier, décidés par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Le quatorzième, du 2026-12-26, est décidé par délégation
+  Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Les quatorzième et quinzième, du 2026-12-26, sont décidés par délégation
 - **Date**: 2026-12-24
 - **Track**: Software / Security
 - **Related**: #1046, [ADR 0062](0062-acp-souveraine-acces-par-qualite-ou-mandat.md),
@@ -389,3 +389,32 @@ désignation (B3), sont venus après l'acceptation du PO : ils attendent sa rép
 **Limite de la 0.1.0** : rien n'est éprouvé. Le temps du parcours se mesure avec l'incrément qui l'introduit.
 
 Source : [PostgreSQL, Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html).
+
+## Quinzième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il précise les points 3 et 7 du quatorzième amendement : ce que garantit le parcours de toutes les ACP.
+
+1. **La garantie vaut ACP par ACP.** Le parcours vient après le verrou de la fiche. Aucun titre ni aucune désignation ne s'ajoute donc pour cette
+   personne pendant qu'il lit. Mais deux ACP se lisent à deux moments : l'ensemble ne décrit pas forcément un même instant.
+2. **Dans une ACP, une seule requête** rend le titre échu et celui du successeur. Le même jour, lu une fois, sert pour tout le geste.
+3. **La transaction reste en « Read Committed »**, le niveau par défaut de PostgreSQL. Une requête y voit ce qui était validé quand elle
+   commence : la relecture faite après un verrou voit donc le geste qui le tenait.
+
+| Lire toutes les ACP | Pour | Contre |
+|---|---|---|
+| Sur une seule image de la base (« Repeatable Read ») | un même instant pour toutes | l'image se fige à la première requête : un verrou pris ensuite ne la rafraîchit pas, et les relectures sous le verrou d'une ACP verraient l'état d'avant |
+| Avec le verrou de toutes les ACP | un même instant, à jour | un geste rare arrête tout le serveur |
+| **Une à une, garantie dite ACP par ACP (retenu)** | l'ordre des verrous et les relectures ne changent pas | l'ensemble ne vaut pas pour un seul instant |
+
+**Tests à écrire**, sur PostgreSQL, à deux connexions.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Titre du successeur clos et nouveau successeur inscrit, en un va-et-vient, pendant qu'une ACP est lue | la réponse est celle d'un état qui a existé dans cette ACP | lire le titre échu et celui du successeur en deux requêtes |
+| Titre clos pendant que le geste attend le verrou de cette ACP | la relecture le voit clos : aucune annonce pour lui | passer la transaction en « Repeatable Read » ; se fier à la liste sans relire |
+| Geste commencé avant minuit et fini après, titre qui finit ce jour-là | un seul jour pour toutes les ACP | relire l'`Horloge` à chaque ACP |
+
+**Limite de la 0.1.0** : rien n'est éprouvé.
+
+Sources : PostgreSQL, [Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html) et
+[Data Consistency Checks](https://www.postgresql.org/docs/current/applevel-consistency.html).
