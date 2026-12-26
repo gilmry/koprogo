@@ -420,6 +420,12 @@ l'ACP.
 | Ouvrir une session, y compris pour un code récent ; utiliser un code de secours | la fiche | aucune |
 | Créer un lien : premier accès, mot de passe oublié, courriel à confirmer | la fiche | aucune de plus que le geste qui le crée |
 | Préparer, activer ou remplacer son second facteur ; demander un nouveau courriel | la fiche | aucune |
+| Créer un lien de vente (C7, FR-043) ; donner, refuser ou retirer son accord au courriel (G2) | qui agit | celle du geste |
+| Ouvrir un dépannage (S2) | qui agit | celle du geste |
+
+- **Un geste qui ouvre un accès durable, ou un accord, prend aussi la fiche de qui agit**, triée avec les autres, et relit sa session sous les verrous.
+  Fermée : 401 `non_connecte`, rien n'est écrit. En plus des deux dernières lignes : inscrire ou confirmer un titre, les titulaires d'un lot ou un
+  transfert, préparer une délégation, et `POST /personnes`. La commande du serveur n'a pas de session.
 
 - **La liste des ACP se lit une fois la fiche verrouillée**, jamais avant. Aucun titre ne s'inscrit alors pour
   cette personne. Chaque titre est relu sous le verrou de son ACP. Clos entre-temps, il ne compte plus.
@@ -458,7 +464,8 @@ l'ACP.
   la fiche et ne crée aucune annonce à cette personne. Celles du syndic et du conseil restent.
 - **Chercher une personne dans toutes les ACP.** Sans ACP posée, la base ne rend aucune ligne, et zéro ligne ne prouve rien. Une seule
   fonction du port `Depots` parcourt donc toutes les ACP inscrites. Elle pose chacune à son tour, dans la transaction du geste, avec une
-  portée qui n'ouvre que les titres, les détentions et les désignations. Aucun accès à une ACP n'est délivré
+  portée qui n'ouvre que les titres, les détentions et les désignations ; pour un accès à fermer, aussi les accords au courriel de cette personne et les
+  liens de vente qu'elle a créés. Aucun accès à une ACP n'est délivré
   ([ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#quatorzième-amendement-du-2026-12-26)).
 - **Un titre se cherche par deux côtés** : la personne qui l'a, et celle qu'il nomme comme représentant. L'effacement
   du représentant est donc retenu, « titre_en_cours », tant qu'un titre en cours ou à venir le nomme : c'est par ce titre qu'il agit (T8,
@@ -657,10 +664,33 @@ confirmé. Une correction des premiers titulaires n'est pas un transfert : elle 
 |---|---|
 | `POST /session` | la même réponse qu'une connexion ratée : 401 `connexion_refusee` |
 | `POST /activation`, avec un jeton | 422 `champ_invalide`, « lien_inutilisable » |
-| `POST /activation`, courriel seul | 202, comme toujours, avec la même durée ; aucun lien n'est créé |
+| `POST /activation`, courriel seul | 202, déjà rendu avant tout verrou ; aucun lien n'est créé |
 | `POST /moi/second-facteur`, `PUT /moi/coordonnees` | la session est relue aussi. Fermée : 401 `non_connecte` |
 
 Dans les quatre cas, rien n'est écrit : ni session, ni lien, ni secret, ni mot de passe.
+
+**Mot de passe oublié** : la réponse part avant toute recherche de la fiche et tout verrou.
+
+```
+ courriel ──► forme, limite ──► demande gardée ──► 202      puis, par le travail de fond :
+              422, 429          échec : 503                 fiche cherchée ──► verrou, état relu ──► lien et courriel en file, demande effacée
+```
+
+- **La demande gardée** est la même ligne dans tous les cas : l'empreinte du courriel et le moment. Jamais le courriel en clair.
+- **Pas de fiche, ou un état qui ne permet pas de lien** : la demande est effacée, sans lien.
+- **Si la suite échoue** : rien n'est écrit et la demande reste. Le travail de fond recommence, une heure au plus après la demande, puis l'efface. Un
+  arrêt du serveur ne la perd pas. Lien et effacement de la demande sont dans la même transaction : jamais deux liens pour une demande.
+- **Ce que la personne voit** : aucun courriel n'arrive, et elle demande de nouveau. Le journal du serveur compte les demandes abandonnées, sans dire
+  pour qui.
+
+**Créer un lien de vente** : session, titre et code récent, forme, puis verrou de la fiche de qui le crée, verrou de l'ACP. Session, titre et
+dossier sont alors relus, dans cet ordre : 401 `non_connecte`, 403 `titre_insuffisant`, 409 `etat_change`.
+
+| Geste | Ce qu'il fait des liens de vente déjà créés par cette personne |
+|---|---|
+| Accès fermé | il les retire, dans chaque ACP, même là où son titre est clos (S5, FR-050) |
+| Mot de passe posé | rien : il ferme les sessions et annule les liens d'activation |
+| Titre clos | rien : le lien vit jusqu'à sa fin, trente jours au plus, ou son retrait |
 
 **Ce qui ferme des sessions**, et prend ce même verrou :
 
@@ -669,7 +699,7 @@ Dans les quatre cas, rien n'est écrit : ni session, ni lien, ni secret, ni mot 
 | Mot de passe posé par un lien | toutes les sessions, tous les autres liens |
 | Second facteur activé ou remplacé | les autres sessions |
 | Second facteur retiré par la commande | toutes les sessions, les codes de secours |
-| Accès fermé, effacement | toutes les sessions, tous les liens, le mot de passe, le second facteur, les codes |
+| Accès fermé, effacement | toutes les sessions, tous les liens d'activation, le mot de passe, le second facteur, les codes |
 
 - **Un courriel changé** ne ferme pas de session. Il annule les liens partis à l'ancien, sous le même verrou.
 - **Se déconnecter** ne ferme que sa propre session, sans ce verrou. **Le rejeu du journal** annule tout, service fermé.
@@ -893,6 +923,7 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Nouveau courriel qu'une personne se choisit | confidentiel | oui | base | oui, clé de la personne ; effacé à la fin du lien |
 | Courriel saisi par l'administratrice, à confirmer | confidentiel | oui | base | oui, clé de la personne ; effacé au remplacement, au retrait, ou quatre-vingt-dix jours après sa saisie |
 | Empreinte d'un courriel | confidentiel | oui | base | empreinte avec une clé du coffre ; effacée avec le courriel |
+| Demande de mot de passe oublié : empreinte du courriel, moment | confidentiel | oui | base | même empreinte ; effacée une fois traitée, une heure au plus après la demande |
 | IBAN d'une personne remboursée d'un avoir | confidentiel, jamais rendu | oui | base | oui, clé de la personne ; fiche effacée : clé de la pièce du remboursement, pas de la demande écrite |
 | Mot de passe, session, codes de secours | confidentiel | oui | base | empreintes seulement |
 | Secret du second facteur | confidentiel | oui | base | oui, clé de la personne |
@@ -1085,7 +1116,8 @@ ou un autre titre.
 - **Deux lancements en même temps** : la base n'accepte qu'une seule « première administratrice ». Le second est refusé et
   ne laisse aucune fiche. Pour un retrait, le second trouve un second facteur déjà retiré : refusé, rien n'est annoncé. Pour
   une fermeture, il trouve un compte qui n'est plus ouvert : de même.
-- **Dans plusieurs ACP** : la transaction prend le verrou de la fiche, puis lit la liste des ACP, par le parcours du § 4. Elle ouvre l'accès à une ACP, la
+- **Dans plusieurs ACP** : la transaction prend le verrou de la fiche, puis lit la liste des ACP, par le parcours du § 4. Une fermeture y ajoute celles
+  où cette personne a encore un lien de vente ou un accord, sans annonce si aucun de ses titres n'y compte. Elle ouvre l'accès à une ACP, la
   verrouille, y écrit, puis passe à la suivante, dans l'ordre de leurs identifiants (§ 4). Une fermeture y écrit
   trois choses, et rien d'autre : l'annonce, la fin de l'accord de convocation, le retrait des liens de vente. Elle n'y lit
   que ces liens et la liste à relire. Retirer une pièce n'ouvre que l'ACP de cette pièce, et n'y lit que son empreinte, sa taille et
@@ -1156,9 +1188,10 @@ changé se note, il ne se lit pas.
    refaire. Une ligne signalée à part est refusée, « fiche_effacee » : aucune fiche, neuve ou non, n'y reçoit cette qualité.
 
 Une fermeture rejouée efface l'accès et le téléphone. L'adresse vérifiée n'est pas dans le journal : la fiche est donc dans
-la liste. **Limite de la 0.1.0** : une ligne pas encore sortie au moment de la panne est perdue avec la machine. Un effacement qui a répondu « Réussi » n'est
-pas dans ce cas. Chaque jour,
-le journal du serveur dit le dernier rang : une fin coupée se voit au jour près.
+la liste. **Limite de la 0.1.0** : une ligne pas encore sortie au moment de la panne est perdue avec la machine. Un effacement qui a répondu « Réussi »
+n'échappe à cette perte que si Sluis garde le journal et la liste des clés détruites hors de la machine, dans un délai convenu et mesuré. Ce délai n'est
+pas encore convenu ([ADR 0071](../adr/0071-livraison-a-sluis.md#neuvième-amendement-du-2026-12-26)). Chaque jour, le
+journal du serveur dit le dernier rang : une fin coupée se voit au jour près.
 
 ## 10. Menaces
 

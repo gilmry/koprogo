@@ -281,3 +281,20 @@ Base : `ab14aa04`. Texte seul. Décidé par délégation du PO.
 
 - Sécurité, stories et maquette : aux personas suivants. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la remise. Rien
   n'est poussé.
+
+# 2026-12-26 : Architecte, liens de vente, mot de passe oublié et garde hors de la machine
+
+Base : `1b6407b5`. Texte seul. Décidé par délégation du PO.
+
+## Fait
+
+- **Lien de vente** : fiche de qui le crée, puis ACP ; session, titre et dossier relus. Même règle pour tout geste qui ouvre un accès durable ou un accord.
+  `architecture.md`, § 4 ; ADR 0069, quinzième amendement.
+- **Fermer un accès** retire ses liens de vente même là où son titre est clos. § 4 et 9 bis ; ADR 0065, seizième amendement.
+- **Mot de passe oublié** : 202 avant tout verrou, demande gardée, suite par le travail de fond. § 4 et données ; ADR 0069, quinzième.
+- **Effacement « Réussi »** : sa survie à la perte de la machine dépend d'un délai à convenir avec Sluis. § 9 bis ; ADR 0071, neuvième.
+
+## Pas fait
+
+- Modèle, PRD, contrat, sécurité, stories et maquette : non modifiés. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la
+  remise. Rien n'est poussé.

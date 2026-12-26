@@ -4,7 +4,8 @@
   avec la règle S6 ajoutée au § 2 le même jour. Les douze amendements, jusqu'au 2026-12-25, sont décidés par
   délégation, sauf les points 1 à 5 du premier, décidés par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Les quatorzième et quinzième, du 2026-12-26, sont décidés par délégation
+  Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Les quatorzième, quinzième et seizième, du 2026-12-26, sont
+  décidés par délégation
 - **Date**: 2026-12-24
 - **Track**: Software / Security
 - **Related**: #1046, [ADR 0062](0062-acp-souveraine-acces-par-qualite-ou-mandat.md),
@@ -418,3 +419,12 @@ Décidé **par délégation du PO**. Il précise les points 3 et 7 du quatorziè
 
 Sources : PostgreSQL, [Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html) et
 [Data Consistency Checks](https://www.postgresql.org/docs/current/applevel-consistency.html).
+
+## Seizième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il complète le point 3 du quatorzième amendement, pour la fermeture d'un accès (S5, FR-050). La portée du parcours ouvre
+aussi les accords au courriel de cette personne et les liens de vente qu'elle a créés : l'ACP et l'identifiant, rien de plus. Ils se retirent dans chaque
+ACP, même là où son titre est clos. L'annonce ne part que là où un titre compte. Aucun `AccesAcp` n'est délivré.
+
+**Test à écrire** : lien de vente créé, titre clos, puis accès fermé : le lien est refusé, sans annonce dans cette ACP. Défaut à remettre : ne parcourir
+que les ACP où un titre compte.

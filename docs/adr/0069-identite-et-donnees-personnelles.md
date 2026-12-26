@@ -3,7 +3,7 @@
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
   Les onze amendements, jusqu'au 2026-12-25, sont décidés par délégation. Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Les treizième et quatorzième, du 2026-12-26,
+  Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Les treizième, quatorzième et quinzième, du 2026-12-26,
   sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : le format chiffré et la séparation des clés, dès la première donnée réelle
@@ -367,3 +367,35 @@ est dans l'[architecture, § 4](../conception/architecture.md#ouvrir-une-session
 | Même code de secours, ou même lien, envoyé deux fois ensemble | un seul passe | le marquer utilisé hors de la transaction |
 | Verrou de la fiche tenu par un autre geste | le hachage est déjà fini quand la connexion attend | hacher après le verrou |
 | Session ouverte depuis douze heures, utilisée sans arrêt | refusée | repousser la fin à chaque appel |
+
+## Quinzième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il complète le quatorzième amendement (C7, G2, S2, S5, T10, FR-003, FR-043). Il s'ajoute aux verrous de
+l'[ADR 0070](0070-petite-comptabilite-derriere-un-port.md#onzième-amendement-du-2026-12-26), sans en changer l'ordre.
+
+1. **Un geste qui ouvre un accès durable, ou un accord, prend aussi la fiche de qui agit** et relit sa session sous les verrous : lien de vente, titre, titulaires
+   et transfert, délégation, dépannage, lien de premier accès, accord au courriel. Session fermée : 401 `non_connecte`, rien n'est écrit.
+2. **Un lien de vente** relit aussi le titre et le dossier. Seule la fermeture de l'accès de qui l'a créé le retire. Un mot de passe posé ou un titre clos ne le
+   retirent pas : aucune règle ne le dit.
+3. **Mot de passe oublié** : 202 avant toute recherche et tout verrou. La demande est gardée par l'empreinte du courriel, la même ligne dans tous les cas. Le travail
+   de fond crée le lien, recommence une heure au plus en cas d'échec, puis l'abandonne : la personne demande de nouveau.
+
+| Faire suivre la demande | Pour | Contre |
+|---|---|---|
+| En mémoire, après la réponse | rien à garder | perdue si le serveur s'arrête |
+| Le courriel en clair, en file | simple | une donnée personnelle de plus, même pour qui n'est pas inscrit |
+| **L'empreinte, en file (retenu)** | survit à un arrêt, rien en clair | une table de plus, à vider |
+
+**Tests à écrire** avec l'incrément. Les gestes envoyés ensemble se jouent à deux connexions, dans les deux ordres.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Lien de vente créé, et accès fermé | la fermeture d'abord : 401, aucun lien. Le lien d'abord : retiré, 404 | ne prendre que l'ACP ; ne pas relire la session ; lister les liens avant le verrou de la fiche |
+| Lien de vente créé, et mot de passe posé | le mot de passe d'abord : 401, aucun lien. Le lien d'abord : il sert encore | ne pas relire la session ; retirer le lien |
+| Lien de vente créé, et titre clos | la clôture d'abord : 403, aucun lien. Le lien d'abord : il sert encore, jusqu'à sa fin | ne relire que la session ; retirer le lien |
+| Titre confirmé, titulaires ou transfert confirmés, délégation préparée, dépannage ouvert, courriel d'une fiche saisi, accord donné ; et accès de qui agit fermé : un test par geste | la fermeture d'abord : 401, rien n'est écrit. Le geste d'abord : il vaut, sauf l'accord et le dépannage, qui ne servent plus à cette personne | oublier un des gestes ; se fier à la session lue avant les verrous |
+| Deux confirmations, où la personne nommée et celle qui agit s'inversent | les deux se terminent, sans blocage | verrouiller la fiche de qui agit à part, hors du tri |
+| Mot de passe oublié, fiche tenue par un autre geste, puis courriel inconnu | 202, même durée, avant tout verrou | chercher la fiche avant de répondre |
+| Suite en échec, puis serveur arrêté et relancé | un seul lien part, dans l'heure | garder la demande en mémoire ; effacer la demande avant de créer le lien |
+| Suite en échec pendant plus d'une heure | demande effacée, aucun lien ; une nouvelle demande marche | recommencer sans fin ; envoyer un lien après l'heure |
+| Contenu de la file, pour un courriel inscrit et un inconnu | la même forme, aucun courriel en clair | n'écrire que pour un courriel inscrit |

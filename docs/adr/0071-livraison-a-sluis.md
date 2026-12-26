@@ -168,7 +168,7 @@ plus.
 
 ## Neuvième amendement du 2026-12-26
 
-Décidé **par délégation du PO**. Il complète les second, quatrième et sixième amendements (FR-045, FR-050). Ce que Sluis garantit ne change pas.
+Décidé **par délégation du PO**. Il complète les second, quatrième et sixième amendements (FR-045, FR-050). Il demande à Sluis un délai de garde, encore à convenir.
 
 1. **L'effacement attend avant de répondre** que sa ligne soit sortie et que la clé de la personne soit détruite et inscrite dans la liste des clés
    détruites, dix secondes au plus. Attente dépassée : 503 `service_indisponible`, avec la phrase propre à
@@ -181,12 +181,17 @@ Décidé **par délégation du PO**. Il complète les second, quatrième et sixi
    non, ne reçoit cette qualité pour une personne effacée.
 
 « Sortie » veut dire écrite sur la sortie standard, avec sa position gardée. La garder ensuite hors de la machine reste à Sluis.
+**Un effacement qui a répondu « Réussi » ne survit donc à la perte de la machine que si Sluis garde le journal et la liste des clés détruites hors
+de la machine, dans un délai convenu et mesuré.** Rien n'est encore convenu, ni prouvé. D'ici là, la limite du second amendement vaut aussi pour lui.
 
 | Attente dépassée : que répondre ? | Pour | Contre |
 |---|---|---|
 | « Réussi » quand même | la personne sait que c'est fait | la réponse promet plus que ce qui est gardé |
 | Attendre sans fin | une seule réponse | une requête bloquée tant que le journal l'est |
 | **503, avec sa phrase (retenu)** | ne promet rien, et dit comment savoir si c'est fait | une route dont le 503 n'est pas le 503 commun |
+
+**À prouver en recette, avec Sluis** : machine perdue une fois le délai convenu passé après un « Réussi », puis restauration : l'effacement est refait. Défaut
+à remettre : ne pas garder la liste des clés détruites.
 
 **Tests à écrire** avec l'incrément.
 
