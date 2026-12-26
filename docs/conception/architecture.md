@@ -343,8 +343,9 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
     les deux : le travail de fond finit.
   - **La réponse attend** cette étape et la sortie de la ligne du journal, comme la commande (§ 9 bis), dix secondes au plus. Ensuite
     seulement, elle dit « Réussi » (201).
-  - **Attente dépassée** : 503, « KoproGo ne répond pas pour le moment. », « Réessayez dans quelques minutes. » L'effacement est fait et ne
-    s'annule pas ; la ligne et la clé suivent par le travail de fond. Les sessions sont fermées : la même demande renvoyée reçoit 401.
+  - **Un seul 503 sur cette route**, avec sa propre phrase : `service_indisponible`, exemple « effacement_peut_etre_fait » du contrat. Il sert
+    à l'attente dépassée comme à toute panne, et ne dit pas ce qui reste.
+  - **Attente dépassée** : l'effacement est fait et ne s'annule pas ; la ligne et la clé suivent par le travail de fond. Les sessions sont fermées : la même demande renvoyée reçoit 401.
 - **Un lien de vente** garde l'identifiant de la personne qui l'a créé : fermer son accès le retire.
 - **Courriel « à confirmer »** : la fiche garde son état et le moment de sa saisie. Il devient confirmé à l'usage du
   lien d'activation, dans la même transaction. Un renvoi du lien ne touche pas au moment de la saisie, un remplacement le
@@ -410,7 +411,8 @@ l'ACP.
 | Inscrire ou confirmer un titre (T10) | la personne, et le représentant d'une société, tels que la demande les nomme | celle du titre |
 | Inscrire les premiers titulaires d'un lot, confirmer une vente, un autre transfert ou une correction (C8) | chaque titulaire que la demande nomme | celle du lot |
 | Inscrire le mandataire d'un lot (B3) | le mandataire | celle du lot |
-| Constater, préparer une délégation, signer un PV, valider un acte de base | aucune : aucun titre ne naît pour une personne qui n'en avait pas dans cette ACP | celle du geste |
+| Signer un PV (T10, FR-024) | chaque personne à qui le PV donne un titre, et le représentant d'une société | celle du geste |
+| Constater, préparer une délégation, valider un acte de base | aucune : aucun titre ne naît pour une personne qui n'en avait pas dans cette ACP | celle du geste |
 | Clore un titre | aucune | celle du titre |
 | Courriel ajouté, remplacé ou retiré, par la route ou par la commande | la fiche | pour un syndic ou le représentant d'une société syndic, chaque ACP où ce titre est inscrit |
 | Retirer un second facteur, fermer un accès, corriger un nom (§ 9 bis) | la fiche | chaque ACP où un titre de la personne compte, plus bas |
@@ -436,9 +438,16 @@ l'ACP.
 - **Une fiche effacée ne sert plus** (A5, FR-045). Une seule fonction du domaine le vérifie. L'appelle tout geste qui donnerait à une personne un
   courriel, une adresse, un nom, un lien, un titre, un lot ou une désignation, ou qui la mettrait sur une liste :
   - à la préparation **et** à la confirmation, pour la personne et pour le représentant d'une société. La préparation ne prend pas le verrou de
-    la fiche : la confirmation, qui le tient, vérifie donc de nouveau ;
+    la fiche, sauf la signature d'un PV : la confirmation, qui le tient, vérifie de nouveau ;
   - par la route comme par la commande du serveur (§ 9 bis) ;
   - après les contrôles de titre et de code récent (403), avant celui de la version. Une personne que l'appelant ne peut pas citer reste inconnue.
+- **La signature d'un PV appelle la même fonction, sans refuser** (A5, T10, FR-024). Elle lit dans le PV rédigé les personnes à qui il donne un titre,
+  représentants compris, verrouille leurs fiches, triées, puis l'ACP. Elle relit alors le PV et les fiches :
+  - le PV donne un titre à d'autres personnes que celles lues : 409 `etat_change`, rien n'est écrit et aucun autre verrou n'est pris ;
+  - une fiche est effacée, celle de la personne ou de qui la représente : le PV et ses décisions sont validés, ce titre n'est pas préparé, et
+    `titres_non_prepares` donne sa nature et le nom écrit dans le PV. Les autres titres se préparent, dans la même transaction. Aucun titre en
+    place ne change : le syndic en place le reste ;
+  - l'effacement passe après la signature : le titre préparé ne se confirme pas, « fiche_effacee ».
 - **La personne qui revient** a une fiche neuve, même avec un courriel identique : l'empreinte de l'ancien est partie avec lui. Rien ne
   relie les deux fiches. La recherche ne rend jamais une fiche effacée
   ([ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#treizième-amendement-du-2026-12-26)).
@@ -461,7 +470,8 @@ l'ACP.
 - **Ce que ce parcours rend** : pour l'effacement, retenu ou non, et la raison. Pour la liste des ACP d'un courriel ou de la commande du
   serveur, les ACP où écrire, et rien de plus. Aucun lot, aucune date, aucun nom.
 - **Un parcours incomplet est une panne**, jamais un « rien trouvé ». Chaque ACP inscrite doit avoir répondu. S'il en manque une, la
-  transaction s'annule et la réponse est 503 : rien n'est effacé, aucune session n'est fermée, rien n'est annoncé.
+  transaction s'annule et la réponse est 503, pour l'effacement avec la phrase de sa route : rien n'est effacé, aucune session n'est fermée,
+  rien n'est annoncé.
 - **L'effacement** cherche ainsi, dans toutes les ACP, un titre qui compte ou une désignation en cours, et ce qui est à venir, une fois la fiche verrouillée. S'il en trouve : 422
   `regle_non_respectee`, et `raison` dit laquelle des deux raisons joue : « titre_en_cours », pour un titre, y compris de représentant ou de
   syndic échu, ou « mandataire_de_lot », pour une désignation (A5). Un autre mandataire désigné ne libère qu'au jour où sa désignation prend

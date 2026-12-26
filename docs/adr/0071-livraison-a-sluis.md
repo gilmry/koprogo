@@ -171,7 +171,8 @@ plus.
 Décidé **par délégation du PO**. Il complète les second, quatrième et sixième amendements (FR-045, FR-050). Ce que Sluis garantit ne change pas.
 
 1. **L'effacement attend avant de répondre** que sa ligne soit sortie et que la clé de la personne soit détruite et inscrite dans la liste des clés
-   détruites, dix secondes au plus. Attente dépassée : 503 `service_indisponible`. L'effacement reste fait, et le travail de fond finit.
+   détruites, dix secondes au plus. Attente dépassée : 503 `service_indisponible`, avec la phrase propre à
+   cette route, exemple « effacement_peut_etre_fait » du contrat. C'est son seul 503. L'effacement reste fait, et le travail de fond finit.
 2. **Au rejeu, une clé de personne détruite vaut effacement**, même si la ligne du journal manque. La fiche garde l'identifiant de sa clé : la
    liste ne nomme donc toujours personne.
 3. **La liste à refaire se fait après le rejeu.** Elle signale à part les gestes qui visent une personne effacée depuis, et ne les propose pas à
@@ -185,14 +186,14 @@ Décidé **par délégation du PO**. Il complète les second, quatrième et sixi
 |---|---|---|
 | « Réussi » quand même | la personne sait que c'est fait | la réponse promet plus que ce qui est gardé |
 | Attendre sans fin | une seule réponse | une requête bloquée tant que le journal l'est |
-| **503 (retenu)** | déjà au contrat, ne promet rien | la phrase ne dit pas que l'effacement est fait |
+| **503, avec sa phrase (retenu)** | ne promet rien, et dit comment savoir si c'est fait | une route dont le 503 n'est pas le 503 commun |
 
 **Tests à écrire** avec l'incrément.
 
 | Cas | Attendu | Défaut à remettre |
 |---|---|---|
 | Effacement, sortie du journal retenue, puis libérée avant dix secondes | 201 après la sortie, jamais avant | répondre dès la transaction validée |
-| Effacement, sortie retenue plus de dix secondes, puis base des clés injoignable : un test chacun | 503 ; fiche effacée, sessions fermées, la même demande reçoit 401 ; la ligne et la clé suivent, une seule fois | annuler l'effacement ; répondre 201 ; laisser la clé en vie |
+| Effacement, sortie retenue plus de dix secondes, puis base des clés injoignable : un test chacun | 503, exemple « effacement_peut_etre_fait », sans ce qui reste ; fiche effacée, sessions fermées, la même demande reçoit 401 ; la ligne et la clé suivent, une seule fois | rendre le 503 commun ; annuler l'effacement ; répondre 201 ; laisser la clé en vie |
 | Attente en cours, autre geste sur la même fiche | il n'attend pas, et reçoit « fiche_effacee » | attendre avec le verrou tenu |
 | Sauvegarde d'avant l'effacement, journal sans sa ligne, clé dans la liste des clés détruites | fiche effacée, marque comprise ; courriel, sessions et liens refusés ; rejoué deux fois, même état | ne rendre que la fiche illisible |
 | Clé d'une pièce dans la liste, puis clé d'une fiche que la sauvegarde ne connaît pas | aucune fiche ne change ; le rejeu passe | tenir toute clé pour celle d'une personne ; échouer sur une fiche inconnue |

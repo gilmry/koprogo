@@ -4,7 +4,7 @@
   Les huit amendements, jusqu'au 2026-12-25, sont décidés par délégation, sauf le point 1 du premier (D6), décidé par le PO.
   Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les six suivants, du même jour,
+  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les sept suivants, du même jour,
   sont décidés par délégation du PO
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
@@ -309,7 +309,7 @@ règle métier ne change.
 2. **Tout se relit sous les verrous** : le constat et les fiches. Fiche effacée : « fiche_effacee ». Constat remplacé : `etat_change`. Sans
    verrou de plus (quinzième amendement). Un nom ou un courriel changé se compare tel qu'il est alors, selon C8.
 3. **L'effacement** prend le verrou de la fiche, puis cherche un titre en cours.
-4. **Constater**, préparer une délégation, signer un PV ou valider un acte de base ne prend que l'ACP : aucun titre n'y naît pour une
+4. **Constater**, préparer une délégation, signer un PV (remplacé par le seizième amendement) ou valider un acte de base ne prend que l'ACP : aucun titre n'y naît pour une
    personne qui n'en avait pas dans cette ACP. Un lot né d'une division garde les titulaires du lot divisé.
 
 **Tests à écrire** avec l'incrément, sur PostgreSQL, à deux connexions, chaque fois dans les deux ordres.
@@ -416,3 +416,29 @@ Décidé **par délégation du PO**. Il corrige le refus dit au point 2 du onzi�
 | Constat remplacé et fiche nommée effacée, à la même confirmation | « fiche_effacee » | contrôler la version d'abord |
 | Procuration durable, personne effacée avant l'ouverture | hors du quorum et du vote ; le mandant en donne une autre | ne vérifier qu'au dépôt ; ne vérifier qu'au vote |
 | La même, personne effacée entre l'ouverture et un vote | aucune voix par elle ; le quorum reste acquis | ne vérifier qu'à l'ouverture |
+
+## Seizième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Pour la signature d'un PV, il remplace le point 4 du onzième amendement et le point 2 du quinzième (A5, T10, FR-024).
+
+1. **Signer un PV** prend d'abord la fiche de chaque personne à qui le PV donne un titre, et celle du représentant d'une société, dans l'ordre de
+   leurs identifiants, puis l'ACP. La liste se lit dans le PV rédigé avant les verrous, et se relit dessous. Changée : `etat_change`, sans verrou de plus.
+2. **Une fiche effacée ne refuse pas la signature.** La même fonction le dit, mais seul ce titre n'est pas préparé, et `titres_non_prepares` le
+   dit. Le PV, ses décisions et les autres titres passent, dans la même transaction.
+3. **Un titre préparé juste avant l'effacement** ne se confirme pas : « fiche_effacee », comme au quinzième amendement.
+
+| Quels verrous à la signature ? | Pour | Contre |
+|---|---|---|
+| L'ACP seule | rien ne change | la réponse peut dire préparé le titre d'une personne déjà effacée |
+| L'ACP, puis les fiches | la liste ne peut plus changer | l'ordre inverse des autres gestes : deux gestes peuvent s'attendre |
+| **Les fiches, puis l'ACP (retenu)** | un seul ordre partout | une liste changée entre-temps fait recommencer |
+
+**Tests à écrire** avec l'incrément, sur PostgreSQL ; les gestes envoyés ensemble, à deux connexions, dans les deux ordres.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Claire élue syndic, Paul au conseil, Claire effacée avant la signature | 200 ; PV validé ; Claire dans `titres_non_prepares`, Paul dans `titres_a_confirmer` ; Bruno reste syndic | refuser la signature ; préparer quand même ; ne préparer aucun titre ; ne pas le dire ; clore le titre de Bruno |
+| Société élue syndic, son représentant effacé | de même, avec le nom de la société écrit dans le PV | ne relire que la personne |
+| Signature et effacement de Claire ensemble | l'effacement d'abord : titre non préparé, et dit. La signature d'abord : titre préparé, l'effacement passe, puis la confirmation est refusée, « fiche_effacee » | ne prendre que l'ACP ; lire la fiche avant son verrou |
+| Signature, et confirmation d'une vente dans la même ACP qui nomme les mêmes personnes | les deux passent, sans blocage | prendre l'ACP avant les fiches ; suivre l'ordre du PV |
+| PV rédigé de nouveau, avec une autre personne élue, pendant que la signature attend une fiche | 409 `etat_change`, rien n'est écrit | ne pas relire le PV ; verrouiller la nouvelle fiche après l'ACP |

@@ -266,3 +266,18 @@ Base : `3efcab12`. Texte seul. Décidé par délégation du PO.
 
 - Modèle, PRD, contrat, sécurité, stories et maquette : non modifiés. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la
   remise. Rien n'est poussé.
+
+# 2026-12-26 : Architecte, 503 de l'effacement et signature d'un PV
+
+Base : `ab14aa04`. Texte seul. Décidé par délégation du PO.
+
+## Fait
+
+- **Effacement** : son seul 503 est celui du contrat, « effacement_peut_etre_fait ». `architecture.md`, § 4 ; ADR 0071, neuvième amendement.
+- **Signature d'un PV** : fiches des personnes à qui il donne un titre, puis ACP ; une fiche effacée ne refuse pas, son titre n'est pas préparé.
+  `architecture.md`, § 4 ; ADR 0070, seizième amendement.
+
+## Pas fait
+
+- Sécurité, stories et maquette : aux personas suivants. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la remise. Rien
+  n'est poussé.
