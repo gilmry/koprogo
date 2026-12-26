@@ -80,8 +80,8 @@ Une personne peut avoir plusieurs titres. Elle agit sous un seul à la fois (T3)
   participants (B9). L'administratrice seule lit les coordonnées des personnes à inscrire, jusqu'à la
   confirmation du titre.
 - **Inscrire un titre** : l'administratrice inscrit, ou confirme un titre préparé par un PV ou par une
-  délégation (T10). Jamais à son propre nom, ni par un titre, ni par un lot, ni par une vente : une autre
-  personne administratrice le fait (S3).
+  délégation (T10). Jamais à son propre nom, ni par un titre, ni par un lot, ni par une vente, ni
+  quand le titre la nomme représentante d'une société (T8) : une autre personne administratrice le fait (S3).
 - **Délégué, « confié » et « décision »** : la délégation donne des pouvoirs. Encoder, valider, payer ou appeler
   donne aussi la lecture des comptes : statuts, lots, règles, contrats, charges, appels, exercices, pièces des
   comptes et preuve (T5). Lire les assemblées ou le dossier se confie à part.
@@ -143,7 +143,7 @@ ne le retape pas (C8).
 | Figer un acte de base, après le premier titre de syndic | qui a écrit ou corrigé son brouillon | B2 |
 | Confirmer un titulaire | qui a inscrit un constat du dossier | C8 |
 | Inscrire le mandataire d'un lot | la personne à inscrire | B3, S3 |
-| Inscrire un titre, un lot dès sa première inscription, une vente, une correction | la personne concernée | S3 |
+| Inscrire ou confirmer un titre ; inscrire un lot dès sa première inscription, une vente, une correction | la personne concernée ; pour un titre de société, aussi celle qu'il nomme représentante | S3, T8 |
 | Changer le courriel ou l'adresse d'une administratrice | toute administratrice ; la commande du serveur le fait | A5, S5 |
 
 La case « oui » de la matrice ne suffit pas : le serveur relit qui a agi, sous le verrou de l'ACP.
@@ -362,6 +362,7 @@ seule chose. Une fois le compte ouvert, la personne seule change son courriel et
 
 **Demander l'effacement** : avec un code récent. Réussi, il ferme aussitôt toutes les sessions de la personne ; ses liens, ses
 codes et son second facteur ne servent plus. Refusé, il ne ferme rien. La réponse dit ce qui reste, et pourquoi (A5).
+Représenter une société dans un titre (T8), ou garder des pouvoirs sous un mandat de syndic échu (M2), le retient comme un titre en cours.
 Être le mandataire désigné d'un lot (B3) le retient aussi, même sans titre en cours. (Décidé par délégation du PO, à confirmer par
 un juriste)
 

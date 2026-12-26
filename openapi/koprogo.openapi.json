@@ -884,7 +884,7 @@
           "Titres et accès"
         ],
         "summary": "Demander l'effacement de ma fiche",
-        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien. Un titre en cours ou à venir le retient, comme une désignation de mandataire d'un lot, même sans en être titulaire (A5, B3).",
+        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien. Un titre en cours ou à venir le retient, un mandat de syndic échu aussi tant que le syndic garde des pouvoirs (M2), comme une désignation de mandataire d'un lot, même sans en être titulaire (A5, B3).",
         "x-exigences": [
           "FR-045"
         ],
@@ -964,7 +964,7 @@
                       "code": "regle_non_respectee",
                       "raison": "titre_en_cours",
                       "message": "Un titre est en cours, ou à venir.",
-                      "action": "Attendez sa fin.",
+                      "action": "Attendez sa fin. Un mandat de syndic échu compte jusqu'à ce qu'il soit clos, ou qu'un nouveau syndic soit en fonction.",
                       "regle": "A5"
                     }
                   },
@@ -2017,7 +2017,7 @@
           "Titres et accès"
         ],
         "summary": "Inscrire un titre sur pièce, ou confirmer un titre préparé",
-        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot. L'administratrice n'inscrit aucun titre à son propre nom, même pour un lot qu'elle détient (S3). Inscrire un titre, comme le confirmer, délégation comprise, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Qui a tenu la séance, déposé son PV ou la requête de convocation, ou préparé la délégation n'inscrit ni ne confirme le titre qui en naît, avec ou sans « a_confirmer » : une autre administratrice le fait (T10). Déposer un jugement n'est pas préparer un titre. Déposer un PV d'avant l'inscription de l'ACP, ou le ROI, ne l'est pas non plus jusqu'au premier titre de syndic ; ensuite, qui l'a déposé ne confirme pas (T10). Un titre préparé ne se retouche pas : l'administratrice le confirme tel quel, ou ne le confirme pas, et il se prépare à nouveau. Un mandat voté pour plus de trois ans est préparé pour trois ans, et « fin_votee » dit ce que l'assemblée avait voté (T10, M1).",
+        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot. L'administratrice n'inscrit ni ne confirme aucun titre pour elle : ni à son propre nom, même pour un lot qu'elle détient, ni quand « representant » la nomme (S3, T8). Inscrire un titre, comme le confirmer, délégation comprise, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Qui a tenu la séance, déposé son PV ou la requête de convocation, ou préparé la délégation n'inscrit ni ne confirme le titre qui en naît, avec ou sans « a_confirmer » : une autre administratrice le fait (T10). Déposer un jugement n'est pas préparer un titre. Déposer un PV d'avant l'inscription de l'ACP, ou le ROI, ne l'est pas non plus jusqu'au premier titre de syndic ; ensuite, qui l'a déposé ne confirme pas (T10). Un titre préparé ne se retouche pas : l'administratrice le confirme tel quel, ou ne le confirme pas, et il se prépare à nouveau. Un mandat voté pour plus de trois ans est préparé pour trois ans, et « fin_votee » dit ce que l'assemblée avait voté (T10, M1).",
         "x-exigences": [
           "FR-004",
           "FR-006",
@@ -2089,6 +2089,16 @@
                       "message": "Vous avez préparé ce titre : vous ne l'inscrivez pas et ne le confirmez pas. Rien n'est inscrit.",
                       "action": "Demandez à une autre administratrice de le faire.",
                       "regle": "T10"
+                    }
+                  },
+                  "titre_pour_soi": {
+                    "summary": "Le titre est à son nom, ou la nomme représentante d'une société",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "raison": "titre_pour_soi",
+                      "message": "Ce titre est à votre nom, ou vous nomme pour représenter une société : vous ne l'inscrivez pas et ne le confirmez pas. Rien n'est inscrit.",
+                      "action": "Demandez à une autre administratrice de le faire.",
+                      "regle": "S3"
                     }
                   }
                 }

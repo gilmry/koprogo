@@ -326,8 +326,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     retient aussi, même sans en être titulaire. L'effacement passe une fois un autre mandataire désigné, ou
     la désignation finie (B3). Un titre ou une désignation dont le jour d'effet est à venir le retient comme
     s'il était en cours. Représenter une société (T8) dans un titre en cours ou à venir le retient comme un
-    titre à son nom ; une fois ce titre fini, ou une autre personne nommée à sa place, il passe. Le refus
-    dit laquelle des deux causes joue. (Décidé par délégation du PO, à confirmer par un juriste)
+    titre à son nom ; une fois ce titre fini, ou une autre personne nommée à sa place, il passe. Un mandat
+    de syndic échu compte comme un titre en cours tant que le syndic garde des pouvoirs (M2) ; clos, ou un
+    nouveau syndic en fonction, il ne compte plus. Le refus dit laquelle des deux causes joue. (Décidé par
+    délégation du PO, à confirmer par un juriste)
   - **Ce qui reste après un effacement** : la réponse le dit, avec la raison. Le nom écrit dans un PV reste :
     le PV est un acte validé (A1), et la question est posée au juriste. (Décidé par délégation du PO, à
     confirmer par un juriste)
@@ -1147,11 +1149,12 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
 - **S2.** Pour dépanner, il ouvre un accès motivé, limité dans le temps, visible de
   l'ACP et en lecture seule. (PO) Une ACP n'en a qu'un ouvert à la fois. (Décidé par
   délégation du PO)
-- **S3.** Il n'inscrit aucun titre à son propre nom. (Proposé) Cela vaut aussi pour un lot
-  qu'il détient et pour une vente qu'il devrait confirmer : une autre personne administratrice,
-  ajoutée selon S5, le fait. Il en va de même d'un constat qu'il a lui-même inscrit (C8), d'un titre qu'il
-  a préparé (T10), d'un acte de base qu'il a écrit (B2) et d'un lot dont il serait le mandataire (B3). (Décidé
-  par délégation du PO)
+- **S3.** Il n'inscrit ni ne confirme aucun titre pour lui-même : ni à son propre nom (Proposé), ni en étant
+  nommé représentant d'une société (T8). (Décidé par délégation du PO) Cela vaut aussi pour un lot qu'il
+  détient et pour une vente qu'il devrait confirmer : une autre personne administratrice, ajoutée selon S5,
+  le fait. Il en va de même d'un constat qu'il a lui-même inscrit (C8), d'un titre qu'il a préparé (T10),
+  d'un acte de base qu'il a écrit (B2) et d'un lot dont il serait le mandataire (B3). (Décidé par délégation
+  du PO)
   - **Administrateur qui part** : la fermeture de son accès met fin à sa qualité d'administrateur.
     Pour l'unique, la commande de création relancée la lui rend, sur la même fiche. Ses autres
     titres ne changent pas. S'il ne revient pas, la commande en ajoute un autre (S5). (Décidé par
@@ -1194,6 +1197,9 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   - **Représentant d'une société** (T8) : pour les annonces d'un second facteur retiré, d'un accès fermé et
     d'un nom corrigé, un titre où la personne représente une société compte comme un titre à son nom.
     (Décidé par délégation du PO, à confirmer par un juriste)
+  - **Mandat de syndic échu** : pour ces trois annonces, il compte comme un titre en cours tant que le
+    syndic garde des pouvoirs (M2). Clos, ou un nouveau syndic en fonction, il ne compte plus. (Décidé par
+    délégation du PO)
   - Le produit conseille d'avoir deux administrateurs, sans l'imposer.
   - La commande crée aussi le premier administrateur, avec un courriel à confirmer (A5). Tant que son
     compte n'est pas ouvert, elle se relance avec un autre courriel : même fiche, ancien lien annulé,
@@ -1450,6 +1456,8 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
 50. Une personne n'a pas de titre à son nom, mais représente une société dans un titre en cours ou à venir. Peut-on
     refuser d'effacer ses données jusqu'à la fin de ce titre ? Les copropriétaires peuvent-ils être prévenus de son
     accès fermé ou de son nom corrigé, comme pour un syndic en personne ? (A5, S5, T8)
+51. Un syndic dont le mandat est échu garde des pouvoirs tant qu'aucun successeur n'est en fonction. Peut-on refuser
+    d'effacer ses données pendant ce temps ? (A5, M2)
 
 ## 14. Pour le comptable
 

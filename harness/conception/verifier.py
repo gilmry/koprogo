@@ -163,6 +163,7 @@ EXEMPLES_EXIGES = {
     },
     "POST /acps/{acp}/titres": {
         "403 titre_prepare_par_la_meme_personne": "titre_insuffisant",
+        "403 titre_pour_soi": "titre_insuffisant",
     },
     "POST /acps/{acp}/lots/{lot}/mandataire": {
         "403 mandataire_pour_soi": "titre_insuffisant",

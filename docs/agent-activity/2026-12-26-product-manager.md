@@ -153,3 +153,26 @@ Base : `391ff1c0`. Décidé par délégation du PO. Effacement et annonces sont 
 
 - Aucun motif de clôture ne nomme le changement de représentant. Rien n'est ajouté : c'est signalé à la coordination.
 - `architecture.md`, ADR 0070, `securite.md`, stories et maquette : aux personas suivants. Rien n'est poussé.
+
+# 2026-12-26 : Product Manager, titre pour soi et mandat échu
+
+Base : `ae34f7e8`. Décidé par délégation du PO. Ce qui retient l'effacement est à confirmer par un juriste (question 51).
+
+## Fait
+
+- **S3, FR-004, matrice** : l'administratrice n'inscrit ni ne confirme aucun titre pour elle, ni à son nom, ni en étant nommée représentante
+  d'une société. Un `@security`.
+- **A5, S5, FR-045, FR-046, FR-050** : un mandat de syndic échu compte comme un titre en cours tant que le syndic garde des pouvoirs (M2).
+  Clos, ou un nouveau syndic en fonction, il ne compte plus. Deux `@edge`.
+- **Contrat** : aucune route, aucun code nouveau. Le refus `titre_insuffisant` gagne l'exemple « titre_pour_soi ». L'action du refus
+  « titre_en_cours » dit aussi le cas du mandat échu.
+
+## Comment c'est mesuré
+
+- M2 et la table du § 4 ont été relus : les pouvoirs d'un mandat échu durent tant qu'il n'y a pas de successeur. Pas de conflit.
+- `bash harness/ci.sh` : code 1, dernière ligne « ROUGE : maquette ». Trace périmée et quatre refus pas encore joués, dont « titre_pour_soi ».
+- L'exemple « titre_pour_soi » est exigé par `harness/conception/verifier.py`, comme ceux des autres refus de ce type.
+
+## Pas fait
+
+- Architecture, sécurité, stories et maquette : aux personas suivants. Rien n'est poussé.
