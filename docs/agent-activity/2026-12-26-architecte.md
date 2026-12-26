@@ -345,3 +345,19 @@ Base : `d4aa8e77`. Décidé par délégation du PO. Aucun droit neuf.
 
 - Modèle, PRD, contrat, matrice, sécurité, stories et maquette : non modifiés. Le gate complet est lancé sur ce commit, son résultat est dans le compte
   rendu de la remise. Rien n'est poussé.
+
+# 2026-12-26 : Architecte, clôture d'un titre et remboursement d'un avoir
+
+Base : `f88890a8`, après la relecture de l'architecte sécurité. Décidé par délégation du PO. Aucune règle neuve.
+
+## Fait
+
+- **Clore un titre** relit la session sous les verrous : la clôture peut rendre un accès à quelqu'un d'autre. Aucune autre route n'en rend ainsi hors de la règle.
+- **Rembourser un avoir** prend la fiche de la personne remboursée, puis l'ACP, et choisit la clé de l'IBAN sous les verrous.
+- **Table des routes** : raison plus exacte pour neuf routes, et ce que veut dire « ouvrir un accès ». Convocation alignée.
+- `architecture.md`, § 4 ; ADR 0069, dix-huitième amendement.
+
+## Pas fait
+
+- Modèle, PRD, contrat, matrice, sécurité, stories et maquette : non modifiés. Le gate complet est lancé sur ce commit, son résultat est dans le compte rendu
+  de la remise. Rien n'est poussé.

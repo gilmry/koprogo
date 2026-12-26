@@ -3,8 +3,8 @@
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
   Les onze amendements, jusqu'au 2026-12-25, sont décidés par délégation. Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Les treizième, quatorzième, quinzième,
-  seizième et dix-septième, du 2026-12-26, sont décidés par délégation
+  Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Du treizième au dix-huitième, du
+  2026-12-26, ils sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : le format chiffré et la séparation des clés, dès la première donnée réelle
 - **Track**: Security / Legal-compliance
@@ -440,3 +440,22 @@ Décidé **par délégation du PO**. Il complète les quinzième et seizième am
 |---|---|---|
 | Compte de l'ACP changé, et accès de qui agit fermé | la fermeture d'abord : 401, le compte ne change pas. Le changement d'abord : il vaut, et il est dans la liste | ne prendre que l'ACP ; se fier à la session lue avant les verrous ; lire la liste avant le verrou de la fiche |
 | Lien de vente créé, puis fiche de son auteur effacée | le lien sert jusqu'à sa fin, et son retrait marche encore | le retirer à l'effacement ; perdre le lien vers son dossier |
+
+## Dix-huitième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il complète les treizième et quinzième amendements, et précise le point 3 du dix-septième (M2, M6, A5, C19).
+
+1. **Clore un titre**, délégation retirée comprise, prend la fiche de qui agit, puis l'ACP, et relit la session sous les verrous. La clôture peut rendre un accès à
+   quelqu'un d'autre : l'ancien syndic échu (M2), ou qui présidait la dernière assemblée (M6). Leur fiche n'est pas prise.
+2. **Rembourser un avoir** prend la fiche de la personne remboursée, puis l'ACP, et relit sous les verrous si elle est effacée. Non : IBAN sous sa clé. Oui : sous la clé
+   de la pièce du remboursement, sans annonce à elle. Le remboursement n'est jamais refusé pour cette raison.
+3. **La convocation** ne relit toujours pas la session, pour une raison plus exacte : elle n'ouvre qu'une lecture bornée, ou à qui a déjà un titre, et ne détruit rien.
+   D'autres routes ont la même raison : `architecture.md`, § 4.
+
+**Tests à écrire** avec l'incrément, à deux connexions et dans les deux ordres.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Titre du successeur clos, et accès de qui agit fermé ; de même sans aucun autre syndic, puis pour une délégation retirée | la fermeture d'abord : 401, le titre reste, aucun accès n'est rendu. La clôture d'abord : elle vaut | ne prendre que l'ACP ; se fier à la session lue avant les verrous |
+| Clôture et geste qui prend la fiche de l'ancien syndic | les deux passent, sans blocage | prendre la fiche de l'ancien syndic après l'ACP |
+| Avoir remboursé par virement, et effacement de la même personne | l'effacement d'abord : IBAN sous la clé de la pièce, aucune annonce à elle, il se déchiffre encore. Le remboursement d'abord : IBAN sous la clé de la personne, elle est prévenue ; l'effacement passe ensuite et l'IBAN ne se lit plus | ne prendre que l'ACP ; lire l'état de la fiche avant son verrou ; refuser le remboursement |

@@ -418,7 +418,7 @@ contre-passation d'un encaissement, le paiement d'une charge ou d'une dette de l
 | Signer un PV (T10, FR-024) | chaque personne à qui le PV donne un titre, et le représentant d'une société | celle du geste |
 | Constater, « sans suite » et correction compris ; préparer une délégation | qui agit seulement : aucun titre ne naît pour une personne qui n'en avait pas dans cette ACP | celle du geste |
 | Valider un acte de base | aucune, pour la même raison | celle du geste |
-| Clore un titre | aucune | celle du titre |
+| Clore un titre | qui agit | celle du titre |
 | Courriel ajouté, remplacé ou retiré, par la route ou par la commande | la fiche | pour un syndic ou le représentant d'une société syndic, chaque ACP où ce titre est inscrit |
 | Retirer un second facteur, fermer un accès, corriger un nom (§ 9 bis) | la fiche | chaque ACP où un titre de la personne compte, plus bas |
 | Adresse corrigée, usage d'un lien, courriel jamais confirmé qui s'efface, effacement | la fiche | aucune |
@@ -428,18 +428,24 @@ contre-passation d'un encaissement, le paiement d'une charge ou d'une dette de l
 | Créer un lien de vente (C7, FR-043) ; donner, refuser ou retirer son accord au courriel (G2) | qui agit | celle du geste |
 | Ouvrir un dépannage (S2) | qui agit | celle du geste |
 | Inscrire ou changer un compte de l'ACP (C1, S5) | qui agit | celle du geste |
+| Rembourser un avoir (C19) | la personne remboursée | celle du geste |
 
 - **Un geste qui ouvre un accès durable, ou un accord, prend aussi la fiche de qui agit**, triée avec les autres, et relit sa session sous les verrous.
   Fermée : 401 `non_connecte`, rien n'est écrit. En plus du lien de vente, de l'accord et du dépannage : inscrire ou confirmer un titre, les titulaires d'un lot ou un
   transfert, préparer une délégation, et `POST /personnes`. La commande du serveur n'a pas de session.
+- **Clore un titre suit la même règle**, délégation retirée comprise : la clôture peut rendre un accès à quelqu'un d'autre. L'ancien syndic échu, quand son
+  successeur est clos (M2) ; qui présidait la dernière assemblée, quand il n'y a plus de syndic (M6). La fiche de ces personnes n'est pas prise.
 - **Un geste sans retour suit la même règle.** Est sans retour ce qui détruit une clé ou une donnée. Par une session, il y en a quatre : l'effacement de sa
   fiche ; remplacer ou retirer un courriel ; tout constat, le premier, « sans suite » et correction compris, car celui qui en remplace un autre efface les
   coordonnées en attente ; la confirmation, qui les efface aussi. Retirer une pièce ne se fait que par la commande du serveur.
 - **Un geste que la fermeture d'un accès liste à l'exploitant suit la même règle** (S5, FR-050) : préparer une délégation, inscrire ou changer un compte de
   l'ACP. Passé avant la fermeture, il est dans la liste. Passé après, il est refusé, 401 `non_connecte`.
-- **Les autres gestes ne relisent pas la session**, et c'est voulu : ils n'ouvrent aucun accès et ne détruisent rien. Commencé avant la fermeture, un tel
-  geste vaut, et se corrige par sa voie ordinaire (S5). C'est le cas du mandataire d'un lot, que sa désignation ne laisse rien lire de plus (B3), et de
-  la convocation.
+- **Les autres gestes ne relisent pas la session**, et c'est voulu : ils n'ouvrent aucun accès, ou seulement une lecture bornée, ou à qui a déjà un titre, et
+  ne détruisent rien. Commencé avant la fermeture, un tel geste vaut, et se corrige par sa voie ordinaire (S5). C'est le cas du mandataire d'un lot, que sa
+  désignation ne laisse rien lire de plus (B3), et de la convocation : elle s'ouvre à qui est convoqué et, sans syndic, elle montre l'adresse des seules
+  personnes à qui poster un recommandé, jusqu'à l'assemblée (M21).
+- **Ouvrir un accès**, ici, c'est donner ou rendre un titre, un lien, un dépannage ou un pouvoir à qui ne l'avait pas. Un acte que lisent, une fois inscrit,
+  ceux dont le titre lit déjà ces actes n'en ouvre pas.
 
 **Chaque route qui écrit**, une à une. Le gate compare cette table au contrat : une route qui manque le fait échouer. « La sienne » : l'ACP de la
 route. La commande du serveur et le travail de fond n'ont pas de route : leurs verrous sont dans la table d'avant.
@@ -455,26 +461,26 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 | `POST /acps` | aucune | celle qui est inscrite ou corrigée | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /personnes` | la fiche visée et qui agit | pour le courriel d'un syndic : chaque ACP où ce titre est inscrit | oui |
 | `POST /acps/{acp}/titres` | la personne, le représentant d'une société, et qui agit | la sienne | oui |
-| `POST /acps/{acp}/titres/{titre}/cloture` | aucune | la sienne | non : il enlève un accès |
+| `POST /acps/{acp}/titres/{titre}/cloture` | qui agit | la sienne | oui |
 | `PUT /acps/{acp}/preuves-du-syndic` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/delegations` | qui agit | la sienne | oui |
 | `POST /depannages` | qui agit | celle du dépannage | oui |
 | `POST /depannages/{depannage}/fin` | aucune | celle du dépannage | non : il enlève un accès |
-| `POST /acps/{acp}/actes-de-base` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
-| `PUT /acps/{acp}/actes-de-base/{acte}` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/actes-de-base` | aucune | la sienne | non : n'ouvre qu'une lecture bornée, ou à qui a déjà un titre ; ne détruit rien |
+| `PUT /acps/{acp}/actes-de-base/{acte}` | aucune | la sienne | non : n'ouvre qu'une lecture bornée, ou à qui a déjà un titre ; ne détruit rien |
 | `POST /acps/{acp}/actes-de-base/{acte}/validation` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/lots/{lot}/detentions` | chaque titulaire nommé, et qui agit | la sienne | oui |
 | `POST /acps/{acp}/lots/{lot}/mandataire` | le mandataire | la sienne | non : être désigné n'ouvre aucun accès (B3), et rien n'est détruit |
 | `POST /acps/{acp}/regles` | avec « comptes » : qui agit. Sinon aucune | la sienne | oui, avec « comptes ». Sinon non : n'ouvre aucun accès, ne détruit rien |
-| `POST /acps/{acp}/participants/demandes` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/participants/demandes` | aucune | la sienne | non : n'ouvre qu'une lecture bornée, ou à qui a déjà un titre ; ne détruit rien |
 | `POST /acps/{acp}/reprise` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
-| `POST /acps/{acp}/assemblees` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/assemblees` | aucune | la sienne | non : n'ouvre qu'un droit borné à cette assemblée, à qui peut déjà convoquer (M21) ; ne détruit rien |
 | `POST /acps/{acp}/assemblees/{assemblee}/points` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/propositions` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
-| `POST /acps/{acp}/requetes` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/requetes` | aucune | la sienne | non : n'ouvre le droit de convoquer qu'à qui a déjà un titre (M7, G3) ; ne détruit rien |
 | `PUT /acps/{acp}/accord-courriel` | qui agit | la sienne | oui |
-| `POST /acps/{acp}/assemblees/{assemblee}/convocation` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien. L'assemblée garde sa convocation |
-| `POST /acps/{acp}/assemblees/{assemblee}/ouverture` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/assemblees/{assemblee}/convocation` | aucune | la sienne | non : n'ouvre qu'une lecture bornée, ou à qui a déjà un titre ; ne détruit rien. L'assemblée garde sa convocation |
+| `POST /acps/{acp}/assemblees/{assemblee}/ouverture` | aucune | la sienne | non : n'ouvre qu'une lecture bornée, ou à qui a déjà un titre ; ne détruit rien |
 | `POST /acps/{acp}/assemblees/{assemblee}/presences` | aucune | la sienne | non : n'ouvre aucun accès, et la valeur corrigée reste (G17) |
 | `POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote` | aucune | la sienne | non : n'ouvre aucun accès, et la valeur corrigée reste (G17) |
 | `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
@@ -489,11 +495,11 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 | `POST /acps/{acp}/charges/{charge}/annulation` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/charges/{charge}/paiement` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/appels` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
-| `POST /acps/{acp}/encaissements` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/encaissements` | avoir remboursé : la personne remboursée. Sinon aucune | la sienne | non : n'ouvre qu'une lecture bornée, ou à qui a déjà un titre ; ne détruit rien |
 | `POST /acps/{acp}/encaissements/{encaissement}/annulation` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/exercices/{exercice}/rapports` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/exercices/{exercice}/cloture` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
-| `POST /acps/{acp}/pieces` | aucune | la ligne de son total, qui tranche entre deux dépôts | non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/pieces` | aucune | la ligne de son total, qui tranche entre deux dépôts | non : n'ouvre qu'une lecture bornée, ou à qui a déjà un titre ; ne détruit rien |
 | `POST /acps/{acp}/passations/{passation}/remise` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/ventes` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/ventes/{vente}/lien` | qui agit | la sienne | oui |
@@ -502,7 +508,7 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 
 - **La liste des ACP se lit une fois la fiche verrouillée**, jamais avant. Aucun titre ne s'inscrit alors pour
   cette personne. Chaque titre est relu sous le verrou de son ACP. Clos entre-temps, il ne compte plus.
-- **Un mandat échu peut recommencer à compter** pendant ce temps, si le titre du successeur est clos : clore un titre ne prend pas la fiche de
+- **Un mandat échu peut recommencer à compter** pendant ce temps, si le titre du successeur est clos : clore un titre prend la fiche de qui agit, pas celle de
   l'ancien syndic. La liste lue ne s'allonge pas pour autant, et aucun verrou ne s'ajoute hors de l'ordre. Une clôture validée après la lecture
   de cette ACP est traitée comme venue après le geste. L'effacement, qui ne prend aucune ACP, suit la même règle.
 - **Ce que le parcours garantit, et ce qu'il ne garantit pas.** Chaque ACP répond au moment où elle est lue, en **une seule requête** : le titre échu
@@ -535,6 +541,9 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
   pas au quorum, et de nouveau à chaque vote, où elle ne porte aucune voix. Un quorum acquis à l'ouverture le reste.
 - **Un avoir déjà dû** à une personne effacée se rembourse (C19, FR-034). Ce geste n'appelle pas la fonction : il cite l'identifiant, n'écrit rien sur
   la fiche et ne crée aucune annonce à cette personne. Celles du syndic et du conseil restent.
+- **Tout remboursement d'un avoir prend la fiche de la personne remboursée**, puis l'ACP, et relit sous les verrous si elle est effacée. Non : l'IBAN est chiffré
+  avec sa clé, et elle est prévenue. Oui : avec la clé de la pièce du remboursement, sans annonce à elle. Effacée ensuite, l'IBAN part avec sa clé, comme le
+  reste de sa fiche ([ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#dix-huitième-amendement-du-2026-12-26)).
 - **Chercher une personne dans toutes les ACP.** Sans ACP posée, la base ne rend aucune ligne, et zéro ligne ne prouve rien. Une seule
   fonction du port `Depots` parcourt donc toutes les ACP inscrites. Elle pose chacune à son tour, dans la transaction du geste, avec une
   portée qui n'ouvre que les titres, les détentions et les désignations ; pour un accès à fermer, aussi les accords au courriel de cette personne et les
@@ -626,6 +635,10 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 | Deux paiements d'une même charge, ou deux contre-passations d'un même encaissement | l'un | l'autre est refusé |
 | Compte de l'ACP changé et accès de qui agit fermé | le changement | il vaut, et la fermeture le liste |
 | | la fermeture | le changement est refusé (401), et la liste ne le porte pas |
+| Titre clos et accès de qui agit fermé | la clôture | elle vaut |
+| | la fermeture | la clôture est refusée (401) : le titre reste, et aucun accès n'est rendu à personne |
+| Avoir remboursé et effacement de la même personne | le remboursement | il passe, l'IBAN sous la clé de la personne. L'effacement passe ensuite, si rien ne le retient |
+| | l'effacement | le remboursement passe, l'IBAN sous la clé de la pièce, sans annonce à cette personne |
 | Nom corrigé et confirmation | l'un ou l'autre | la confirmation compare au nom inscrit quand elle le lit. Refusée, elle se refait |
 
 **Inscrire des titulaires sans vente** : pour un lot sans titulaire, et lui seul. L'administratrice n'inscrit que les
