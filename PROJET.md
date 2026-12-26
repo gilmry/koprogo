@@ -11,7 +11,7 @@
 - **Substrat d'exécution** : conteneur (Docker)
 - **Kit d'origine** : aucun pour l'instant. `kit-actix` proposé (ADR 0064), lu à `dc4aa91`, à poser en phase B
 - **Démarré le** : 2026-12-24
-- **Dernière mise à jour** : 2026-12-25 (par : agent, rôle Scrum Master)
+- **Dernière mise à jour** : 2026-12-26 (par : agent, coordination de la phase A)
 
 ## En-tête machine
 
@@ -40,13 +40,12 @@ kit-origine: —
 
 ## Position courante
 
-- **Phase / étape** : A, conception. Étape 5, validation croisée. La dernière écrite est CONCERNS, 97 sur 100, sur
-  `b5d5b400`. La réfutation qu'elle laissait ouverte, R7, est corrigée depuis, du modèle aux stories : le Validateur ne
-  l'a pas encore relu.
-- **Fait depuis** : maquette v2 de tous les écrans, retours portés dans le modèle, le PRD, le contrat, la matrice,
-  l'architecture et la sécurité, puis dans les 120 stories.
-- **Prochaine action attendue** : ajuster la maquette aux 120 stories, puis une validation complète. Aucun code avant un
-  PASS et l'accord du PO.
+- **Phase / étape** : A, conception. Étape 5, validation croisée. La dernière écrite est PASS, 98 sur 100, sur `9fe26224`,
+  sans réfutation. Ses six remarques sont corrigées depuis : le Validateur ne les a pas encore relues.
+- **Fait depuis** : maquette v2 de tous les écrans, ajustée aux 120 stories et mise en ligne dans la vitrine. L'architecture, les
+  ADR, la sécurité et la matrice disent ce que l'accord du PO couvre, et ce qui reste à relire.
+- **Prochaine action attendue** : relire les corrections (Validateur), puis relire les points ouverts (PO). Aucun code avant
+  l'accord écrit du PO.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -60,16 +59,16 @@ kit-origine: —
 | [Contrat d'API](openapi/koprogo.openapi.json) | rédigé, 80 points d'API, suit le PRD |
 | [ADR 0062, ACP souveraine](docs/adr/0062-acp-souveraine-acces-par-qualite-ou-mandat.md) | signé le 2026-12-24 |
 | [ADR 0063, reprise de l'ancien KoproGo](docs/adr/0063-reprise-de-l-ancien-koprogo.md) | signé le 2026-12-24 |
-| [Architecture](docs/conception/architecture.md) | acceptée le 2026-12-24, mise à jour le même jour |
-| [Sécurité](docs/conception/securite.md) | proposée le 2026-12-24, 28 exigences |
+| [Architecture](docs/conception/architecture.md) | texte du 2026-12-24 accepté, modifié depuis par délégation. [Sections à relire par le PO](docs/conception/architecture.md#ce-que-laccord-du-po-couvre) |
+| [Sécurité](docs/conception/securite.md) | proposée le 2026-12-24, complétée par délégation, 28 exigences, à relire par le PO |
 | [Parcours](docs/conception/parcours.json) | douze, joués par le gate `conception` |
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures à relire par le PO |
-| [Epics et stories](docs/conception/stories/README.md) | 120 stories, reprises le 2026-12-25 sur le modèle, le PRD et le contrat du jour, à relire |
-| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-25, 97 sur 100, sur `b5d5b400`. R7 corrigée depuis, à relire |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures et cinq précisions à relire par le PO |
+| [Epics et stories](docs/conception/stories/README.md) | 120 stories, reprises le 2026-12-25, relues par le Validateur, à accepter par le PO |
+| [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 98 sur 100, sur `9fe26224`. Six remarques corrigées depuis, à relire |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
-| [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne le 2026-12-24 (PR #1177) |
+| [Vitrine](https://doc.koprogo.com/vitrine/) | v1 en ligne le 2026-12-24 (PR #1177), v2 le 2026-12-26 (PR #1179) |
 
 ## Gates
 
@@ -85,10 +84,18 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 
 ### 🔴 En attente
 
-- **Point** : vingt lectures ouvertes par délégation du PO.
+- **Point** : vingt lectures ouvertes par délégation du PO, et
+  [cinq précisions](docs/conception/matrice-des-roles.md#précisions-de-lectures-à-relire-par-le-po).
   - **Question** : les garder ?
     La [liste](docs/conception/matrice-des-roles.md#lectures-à-relire-par-le-po) dit ce que
     change un non.
+
+- **Point** : architecture et ADR 0064, 0065, 0066, 0068 à 0071, modifiés depuis l'accord du 2026-12-24.
+  - **Question** : accepter ces changements ? La
+    [liste](docs/conception/architecture.md#ce-que-laccord-du-po-couvre) les donne section par section.
+
+- **Point** : passer au code.
+  - **Question** : accord écrit, après la relecture demandée par la [validation](docs/conception/validation.md).
 
 - **Point** : effacer une seule pièce. Une commande de l'exploitant le fait (story 1.21), décidée par délégation du PO.
   - **Question** : à relire par le PO après l'avis du juriste, avant la première donnée réelle.
@@ -180,3 +187,5 @@ Le PO a délégué ces choix. Il ne les a pas validés un à un, et peut revenir
 - 2026-12-25 : maquette v2 de tous les écrans, puis passe commune : retours des écrans portés dans le modèle, le PRD, le
   contrat, l'architecture et la sécurité, puis dans les stories, 112 devenues 120. Il reste à ajuster la maquette, puis la
   validation complète et l'accord du PO.
+- 2026-12-26 : maquette v2 ajustée et mise en ligne. Validation complète sur `9fe26224` : PASS, 98 sur 100, aucune
+  réfutation. Ses six remarques sont corrigées. Il reste leur relecture, puis celle du PO et son accord.

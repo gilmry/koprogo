@@ -9,15 +9,15 @@ Pas de date promise. Une étape est finie quand sa preuve existe. Le détail est
 |---|---|
 | Règles de la loi relues à la source | fait, à relire par un juriste |
 | Brief et PRD de la 0.1.0 | validés le 24 décembre 2026 |
-| Architecture et décisions | signées le 24 décembre 2026, complétées le même jour |
+| Architecture et décisions | signées le 24 décembre 2026, modifiées depuis par délégation, à relire par le PO |
 | [Sécurité](docs/conception/securite.md) | menaces et 28 exigences écrites, rien à éprouver avant le code |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 24 décembre 2026, mise à jour ensuite ; vingt lectures à relire par le PO |
-| [Stories](docs/conception/stories/README.md) | 120, reprises le 25 décembre 2026, à relire |
-| [Validation croisée](docs/conception/validation.md) | CONCERNS le 25 décembre 2026 (commit `b5d5b400`, 97 sur 100), corrections faites, à relire |
-| Maquette v2 | tous les écrans dessinés, à ajuster aux dernières stories |
-| [Vitrine v1](https://doc.koprogo.com/vitrine/) | en ligne, avec des données fictives |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 24 décembre 2026, mise à jour ensuite ; vingt lectures et cinq précisions à relire par le PO |
+| [Stories](docs/conception/stories/README.md) | 120, reprises le 25 décembre 2026, à accepter par le PO |
+| [Validation croisée](docs/conception/validation.md) | PASS le 26 décembre 2026 (commit `9fe26224`, 98 sur 100), six remarques corrigées depuis, à relire |
+| Maquette v2 | tous les écrans dessinés, ajustés aux 120 stories |
+| [Vitrine](https://doc.koprogo.com/vitrine/) | v1 et v2 en ligne, avec des données fictives |
 
-Reste, dans l'ordre : ajuster la maquette, une validation complète, relire les points ouverts, puis l'accord du PO.
+Reste, dans l'ordre : relire les six corrections, faire relire les points ouverts par le PO, puis son accord.
 Aucun code avant la fin de cette étape.
 
 ## 0.1.0 : les ACP de moins de vingt lots
