@@ -41,11 +41,11 @@ kit-origine: —
 ## Position courante
 
 - **Phase / étape** : A, conception. Étape 5, validation croisée. PASS, 99 sur 100, sur `acbe7fef`, sans réfutation.
-  Dix remarques, aucune ne bloque.
+  Dix remarques, aucune ne bloquait. **La conception a changé depuis** : une relecture ciblée reste à faire, son verdict remplacera celui-ci.
 - **Fait depuis** : le PO a relu les points ouverts le 2026-12-26. Le délai de quinze jours d'un nouveau syndic est
   supprimé, le reste est gardé. Modèle, PRD, contrat, matrice, architecture, ADR, sécurité, stories
-  et maquette suivent.
-- **Prochaine action attendue** : relire les quatre choix venus après ses réponses, puis donner ou non l'accord écrit pour le code (PO).
+  et maquette suivent. Puis : ordre des titulaires d'un lot, fiche effacée définitive, session relue sous les verrous.
+- **Prochaine action attendue** : ajuster la maquette, relire ce qui a changé (Validateur). Ensuite, relire les cinq choix venus après ses réponses, puis donner ou non l'accord écrit pour le code (PO).
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -65,8 +65,8 @@ kit-origine: —
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067. Amendements acceptés comme base de travail le 2026-12-26 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures et cinq précisions gardées par le PO le 2026-12-26 |
-| [Epics et stories](docs/conception/stories/README.md) | 120 stories, reprises le 2026-12-26 après les réponses du PO, relues par le Validateur |
-| [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 99 sur 100, sur `acbe7fef`. Dix remarques, aucune ne bloque |
+| [Epics et stories](docs/conception/stories/README.md) | 132 stories. Les 120 premières ont été relues par le Validateur ; les reprises et les 12 neuves du 2026-12-26 sont à relire |
+| [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 99 sur 100, sur `acbe7fef`. À compléter par une relecture ciblée : la conception a changé depuis |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine](https://doc.koprogo.com/vitrine/) | v1 en ligne le 2026-12-24 (PR #1177), v2 le 2026-12-26 (PR #1179) |
 
@@ -84,12 +84,12 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 
 ### 🔴 En attente
 
-- **Point** : quatre choix faits par délégation après les réponses du PO du 2026-12-26 : mandataire d'un lot (B3), représentant
-  d'une société (T8), mandat de syndic échu (M2), titre pour soi (S3). Le tableau « par délégation » les résume.
+- **Point** : cinq choix faits par délégation après les réponses du PO du 2026-12-26 : mandataire d'un lot (B3), représentant
+  d'une société (T8), mandat de syndic échu (M2), titre pour soi (S3), effacement d'une fiche définitif (A5). Le tableau « par délégation » les résume.
   - **Question** : les accepter comme base de travail ? Le modèle, le PRD et les ADR ne les distinguent pas des autres.
 
 - **Point** : passer au code.
-  - **Question** : accord écrit. La [validation](docs/conception/validation.md) est passée.
+  - **Question** : accord écrit, à demander après la relecture ciblée du Validateur.
 
 - **Point** : relecture par un juriste et un comptable. Les questions sont dans les [stories](docs/conception/stories/README.md).
   - **Question** : qui relit ? À faire avant toute donnée réelle.
@@ -204,3 +204,5 @@ lectures, qu'il a gardées. Les quatre derniers sont venus après. Il peut reven
   maquette, la validation complète et l'accord du PO.
 - 2026-12-26 : maquette ajustée, validation croisée complète sur `acbe7fef` : PASS, 99 sur 100, aucune réfutation, dix
   remarques. Il reste la réponse du PO sur quatre choix et son accord.
+- 2026-12-26 : après cette validation, ordre des titulaires, fiche effacée et sessions sous verrou écrits par délégation.
+  120 stories deviennent 132. Il reste la maquette, la relecture ciblée, la réponse du PO sur cinq choix et son accord.
