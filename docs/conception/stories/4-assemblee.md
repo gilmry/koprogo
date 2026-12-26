@@ -189,7 +189,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 ### 4.7 : Voter
 - **En tant que** copropriétaire, **je veux** que mon vote compte pour ma quote-part, **afin que** la décision
   soit juste.
-- **Exigences** : FR-023, SEC-002, SEC-010, SEC-023
+- **Exigences** : FR-023, SEC-002, SEC-003, SEC-010, SEC-023
 - **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote`
 - **Après** : 4.5
 - **Couches** : toutes · **Taille** : L
@@ -206,16 +206,20 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     ignorées ; aucune voix émise, refusé ; bulletin blanc ou nul, noté « S'abstient » ; Omar noté contre, puis les
     lignes vides mises à pour : Omar reste contre, et un lot suspendu reste vide ; envoi rejoué après une coupure,
     un seul vote ; même envoi avec d'autres votes, refusé (`etat_change`, exemple « cle_deja_servie » du contrat) ;
-    vote corrigé avant le PV signé, la trace reste.
+    vote corrigé avant le PV signé, la trace reste ; désignation du mandataire de C2 finie, le lot resté partagé est
+    suspendu ; C2 à un seul titulaire, sans droit partagé, il vote sans désignation.
   - `@security` : une majorité envoyée avec le vote est refusée ; Bruno ne vote pas sur son contrat de syndic ; un
     lot ne vote pas deux fois ; seule la personne qui tient la séance relit les bulletins et le nom des votants,
     jusqu'au PV transmis, ni Nadia, ni Paul au titre du conseil, ni Sofia en dépannage ; avant le PV transmis, le
     résultat d'un point se lit comme les présences, par les mêmes personnes ; la personne qui note chaque vote est
-    gardée avec lui, même si le vote est corrigé ensuite. Défauts à remettre : citer dans un vote une personne d'une
-    autre ACP et lire son nom en retour ; rendre les bulletins en dépannage ; les rendre au conseil ; rendre le
-    résultat à tout copropriétaire avant le PV transmis ; remplacer l'auteur d'un vote par celui de sa correction.
+    gardée avec lui, même si le vote est corrigé ensuite ; une fois sa désignation finie, l'ancien mandataire de C2
+    ne vote plus pour ce lot. Défauts à remettre : citer dans un vote une personne d'une autre ACP et lire son nom
+    en retour ; rendre les bulletins en dépannage ; les rendre au conseil ; rendre le résultat à tout copropriétaire
+    avant le PV transmis ; remplacer l'auteur d'un vote par celui de sa correction ; laisser voter l'ancien
+    mandataire ; suspendre aussi le lot d'un seul titulaire.
 - **Note** : deux tiers exactement suffisent, à confirmer par un juriste, comme le bulletin blanc ou nul compté en
-  abstention, décidé par délégation du PO.
+  abstention, décidé par délégation du PO. La désignation finie vient ici de données d'essai : sa fin se prouve en
+  6.30.
 
 ### 4.8 : Compter les votes particuliers
 - **En tant que** petit copropriétaire, **je veux** que la loi me protège du plus gros, **afin que** ma voix compte.
@@ -265,8 +269,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     page de séance restée ouverte. Défauts à remettre : laisser les bulletins ouverts après le PV ; rendre le
     `mon_vote` d'une autre personne ; ne regarder que le dépôt du PV ; ne chercher le lien que par le titre cité ;
     ne pas relire l'état de l'assemblée.
-- **Note** : relire son propre vote est décidé par délégation du PO, **à relire par le PO**, et à confirmer par un
-  juriste. Que le conseil voie à qui remettre le PV sur papier est décidé par délégation du PO, **à relire par le PO**.
+- **Note** : relire son propre vote est gardé par le PO le 2026-12-26, et à confirmer par un juriste. Que le conseil
+  voie à qui remettre le PV sur papier est gardé aussi.
 
 ### 4.10 : Tenir le registre et suivre un recours
 - **En tant que** copropriétaire, **je veux** lire les décisions et leur délai de recours, **afin d'**agir à temps.

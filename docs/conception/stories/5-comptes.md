@@ -31,8 +31,8 @@ les deux fonds et les dettes.
     geste des comptes, et plus rien le jour où elle finit ; Nadia lit les totaux, jamais ce que doit un autre. Défauts à
     remettre : garder l'état du titre d'Anne en mémoire ; rendre à Nadia le solde de chaque lot.
 - **Note** : que l'aide chargée d'encoder lise les comptes, et que tout copropriétaire lise le roulement permanent
-  et les frais extraordinaires, est décidé par délégation du PO, **à relire par le PO**. L'exercice commence à la
-  date du ROI (C20) : à confirmer par un comptable. La réserve minimum est dans 5.16.
+  et les frais extraordinaires, est gardé par le PO le 2026-12-26. L'exercice commence à la date du ROI (C20) : à
+  confirmer par un comptable. La réserve minimum est dans 5.16.
 
 ### 5.2 : Inscrire et évaluer un contrat
 - **En tant que** syndic, **je veux** inscrire les contrats, **afin de** rattacher les factures et de montrer les
@@ -176,7 +176,7 @@ les deux fonds et les dettes.
 
 ### 5.6 : Appeler les fonds
 - **En tant que** syndic, **je veux** envoyer à chacun sa part, **afin de** financer le budget voté.
-- **Exigences** : FR-033, FR-013, FR-046, FR-050, SEC-001, SEC-018, SEC-019
+- **Exigences** : FR-033, FR-013, FR-046, FR-050, SEC-001, SEC-003, SEC-018, SEC-019
 - **Points d'API** : `POST /acps/{acp}/appels`, `GET /acps/{acp}/appels`
 - **Après** : 5.1, 5.3, 2.6, 2.11, 3.3
 - **Couches** : toutes · **Taille** : L
@@ -195,19 +195,22 @@ les deux fonds et les dettes.
     titulaire est averti et le lit ; appel envoyé pendant les sept jours d'un nouveau compte, il porte l'ancien, et
     le garde même si l'ACP en change ; deux appels du même mois en même temps, un seul passe ; après ce premier
     appel, début d'exercice à changer, refusé (`regle_non_respectee`, exemple « exercice_commence ») ; lot retiré
-    par une correction de l'acte alors qu'il a été appelé, refusé (exemple « lot_deja_appele »).
+    par une correction de l'acte alors qu'il a été appelé, refusé (exemple « lot_deja_appele ») ; mandataire de C2
+    jamais titulaire, l'appel est à son nom, et chaque titulaire de C2 lit ce nom ; désignation finie, l'appel
+    suivant est au premier titulaire inscrit, ou au seul titulaire.
   - `@security` : Nadia ne voit pas l'appel d'Omar ; elle lit le compte de l'ACP, jamais l'IBAN d'un fournisseur ;
     Marc lit l'appel de C2 au nom d'Ève, mais rien de l'autre lot d'Ève, ni son adresse, ni son courriel, ni son
     compte bancaire ; un lot d'essai qui a changé de mains, chaque côté lit ses seuls appels ; Karim, sans décision,
     n'appelle pas ; après un retrait de son second facteur, Bruno n'appelle pas avec son seul mot de passe ; aucun
     appel ne part sans annonce, ni sans la date du compte. Défauts à remettre : lire selon la personne nommée sur
     l'appel ; étendre la lecture à tous les lots du cotitulaire ; lire selon le lot seul après une vente ; se servir
-    du nouveau compte le sixième jour ; composer l'appel sans `compte_inscrit_le`.
+    du nouveau compte le sixième jour ; composer l'appel sans `compte_inscrit_le` ; adresser l'appel à une
+    désignation finie ; une politique du nom au titre seul.
 - **Note** : l'appel unique par lot est décidé par délégation du PO, à confirmer par un juriste : il dit à qui
-  l'appel s'adresse, pas qui doit la somme. Que chaque titulaire du lot le lise est décidé par délégation du PO, **à
-  relire par le PO**. Le renvoi sur un nouveau compte est dans 5.13. À la confirmation d'une vente, un appel parti
-  trop tard passe à l'acheteur, si son exercice est encore ouvert : cela se prouve en 6.11, et en 6.19 après une
-  clôture.
+  l'appel s'adresse, pas qui doit la somme. Que chaque titulaire du lot le lise est gardé par le PO le 2026-12-26, à
+  confirmer par un juriste. Le renvoi sur un nouveau compte est dans 5.13. À la confirmation d'une vente, un appel
+  parti trop tard passe à l'acheteur, si son exercice est encore ouvert : cela se prouve en 6.11, et en 6.19 après
+  une clôture. La désignation finie vient ici de données d'essai : sa fin se prouve en 6.30.
 
 ### 5.7 : Constater les paiements reçus
 - **En tant que** comptable, **je veux** inscrire un paiement reçu, **afin que** les soldes soient à jour.
@@ -233,10 +236,9 @@ les deux fonds et les dettes.
     lots en dette. Défauts à remettre : laisser changer la ligne en base ; lire selon la personne nommée sur le
     paiement ; étendre la lecture à tous les lots du cotitulaire ; rendre le détail par lot.
 - **Note** : l'ordre des dettes et l'exercice de chaque mouvement sont décidés par délégation du PO, à confirmer par
-  un comptable. Que chaque titulaire d'un lot lise ses paiements est décidé par délégation du PO, **à relire par le
-  PO**. Un paiement mal attribué se corrige en 5.19. Le total est décidé par délégation du PO, **à relire par le
-  PO**. L'argent sans lot est en 5.21, le remboursement d'un avoir en 5.14. Le paiement qui arrive après une clôture
-  est en 5.9, celui d'un lot vendu en 6.11.
+  un comptable. Que chaque titulaire d'un lot lise ses paiements est gardé par le PO le 2026-12-26. Un paiement mal
+  attribué se corrige en 5.19. Le total est gardé aussi. L'argent sans lot est en 5.21, le remboursement d'un avoir
+  en 5.14. Le paiement qui arrive après une clôture est en 5.9, celui d'un lot vendu en 6.11.
 
 ### 5.19 : Corriger un paiement mal attribué
 - **En tant que** comptable, **je veux** contre-passer un paiement inscrit au mauvais nom, **afin que** le bon solde
@@ -286,10 +288,9 @@ les deux fonds et les dettes.
     ni `piece_reservee`, ni `autre_compte`. Défauts à remettre : prendre la personne dans l'adresse, pas dans la
     session ; lire selon la personne nommée ; lire selon le lot seul après une vente ; ne retirer que le lot.
 - **Note** : l'absence de compensation entre deux lots est à confirmer par un comptable. La lecture par chaque
-  titulaire d'un lot est décidée par délégation du PO, **à relire par le PO**. Un avoir rendu vient ici de données
-  d'essai : le vrai geste est en 5.14. L'écart d'un exercice clos s'ajoute au décompte en 5.9, celui des travaux en
-  5.15. Le décompte de l'ancien copropriétaire est dans 6.11, et l'exercice clos avec le jour où commence le partage
-  dans 6.19.
+  titulaire d'un lot est gardée par le PO le 2026-12-26. Un avoir rendu vient ici de données d'essai : le vrai geste
+  est en 5.14. L'écart d'un exercice clos s'ajoute au décompte en 5.9, celui des travaux en 5.15. Le décompte de
+  l'ancien copropriétaire est dans 6.11, et l'exercice clos avec le jour où commence le partage dans 6.19.
 
 ### 5.9 : Rendre les comptes
 - **En tant que** commissaire aux comptes, **je veux** un état simplifié complet, **afin de** contrôler avant
@@ -462,9 +463,9 @@ les deux fonds et les dettes.
     contrôler que `piece` ; rendre la date facultative ; ouvrir la pièce à tout copropriétaire remboursé ; dire que
     la personne n'existe pas ; garder une session d'une heure pour ce geste ; ouvrir le remboursement au pouvoir
     d'encoder.
-- **Note** : rembourser un avoir, l'annonce et la confirmation d'un autre compte sont décidés par délégation du PO,
-  **à relire par le PO**, et à confirmer par un comptable. L'argent sans lot est en 5.21. Le refus au syndic échu se
-  prouve en 6.1, l'avoir d'une personne remplacée en 6.21.
+- **Note** : rembourser un avoir, l'annonce et la confirmation d'un autre compte sont gardés par le PO le
+  2026-12-26, et à confirmer par un comptable. L'argent sans lot est en 5.21. Le refus au syndic échu se prouve en
+  6.1, l'avoir d'une personne remplacée en 6.21.
 
 ### 5.15 : Clore des travaux
 - **En tant que** syndic, **je veux** dire quels travaux sont terminés à la clôture, **afin que** ce qui reste
@@ -489,8 +490,8 @@ les deux fonds et les dettes.
     l'écran est refusé ; Nadia lit les frais extraordinaires de l'ACP en totaux, sans lot ni personne. Défauts à
     remettre : chercher le budget cité sans regarder l'ACP ; ignorer le champ inconnu.
 - **Note** : l'écart des travaux est décidé par délégation du PO, à confirmer par un comptable. Que tout
-  copropriétaire lise ces totaux est décidé par délégation du PO, **à relire par le PO**. Un surplus revient à ceux
-  qui ont été appelés, un manque à qui porterait un appel ce jour-là : après une vente, cela se prouve en 6.13.
+  copropriétaire lise ces totaux est gardé par le PO le 2026-12-26. Un surplus revient à ceux qui ont été appelés,
+  un manque à qui porterait un appel ce jour-là : après une vente, cela se prouve en 6.13.
 
 ### 5.16 : Signaler une réserve trop basse
 - **En tant que** copropriétaire, **je veux** savoir si la réserve proposée est sous le minimum légal, **afin de**

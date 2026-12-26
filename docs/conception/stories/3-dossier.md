@@ -186,36 +186,57 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Note** : KoproGo ne note pas qui a lu une annonce. La personne qui a convoqué sans syndic lit cette liste pour
   la convocation et le PV, jusqu'au PV transmis : cela se prouve en 6.29. Limite de la 0.1.0 : sans compte ouvert au
   syndic ni au conseil, ce qui est à poster attend. Décidé par délégation du PO. Que le conseil voie à qui poster,
-  avec le lot, est **à relire par le PO**.
+  avec le lot, est gardé par le PO le 2026-12-26.
 
 ### 3.7 : Faire effacer ses données
 - **En tant que** personne sans titre en cours, **je veux** faire effacer mes données, **afin que** KoproGo n'en
   garde que ce que la loi demande.
-- **Exigences** : FR-045, FR-003, SEC-005, SEC-007, SEC-015, SEC-018, SEC-024
+- **Exigences** : FR-045, FR-003, SEC-005, SEC-007, SEC-009, SEC-015, SEC-018, SEC-024
 - **Points d'API** : `POST /moi/effacement`
-- **Après** : 3.4, 1.9, 1.17
-- **Couches** : toutes · **Taille** : M
-- **Écran** : `/moi` : demander l'effacement, refusé tant qu'un titre est en cours ; code trop ancien ; la dernière
-  page : ce qui reste, et pourquoi.
+- **Après** : 3.4, 1.9, 1.17, 1.26, 2.5
+- **Couches** : toutes · **Taille** : L
+- **Écran** : `/moi` : demander l'effacement, refusé tant qu'un titre est en cours, ou à venir, ou que la personne
+  est le mandataire désigné d'un lot, avec quoi faire ; code trop ancien ; la dernière page : ce qui reste, et
+  pourquoi.
 - **Critère** : Étant donné Nadia, sans titre en cours, quand elle demande son effacement avec un code récent, alors
   sa fiche est effacée, toutes ses sessions se ferment, et la réponse, la dernière rendue, dit ce qui reste et
   pourquoi.
 - **Tests** :
   - `@happy` : fiche effacée, les actes restent valables et gardent l'identifiant ; Nadia, sans second facteur,
     redonne son mot de passe, puis demande son effacement.
-  - `@negative` : effacement par un copropriétaire en titre : c'est refusé, sa fiche ne change pas et ses sessions
-    restent ouvertes.
+  - `@negative` : effacement par un copropriétaire en titre : c'est refusé (`regle_non_respectee`, exemple
+    « titre_en_cours » du contrat) ; par le mandataire désigné d'un lot, sans aucun titre (exemple
+    « mandataire_de_lot ») ; une ACP ne répond pas, ou sa lecture échoue (503 `service_indisponible`) : à chaque
+    fois, c'est refusé, la fiche et sa clé ne changent pas, et les sessions restent ouvertes.
   - `@edge` : code de quatorze minutes, accepté ; nom présent dans un PV, l'effacement passe et la réponse dit que
     ce nom reste, car le PV est un acte validé ; sauvegarde d'avant l'effacement, le journal rejoué efface de
-    nouveau et ferme aussi les sessions.
+    nouveau et ferme aussi les sessions ; un autre mandataire désigné à sa place, l'effacement passe ; titre ou
+    désignation dont le jour est à venir, refusé dès aujourd'hui ; lot dans une ACP où la personne n'a aucun titre,
+    refusé aussi ; représentante d'une société, titre en cours ou à venir : refusé, « titre_en_cours » ; ce titre
+    clos et un nouveau qui nomme une autre personne : le sien passe, celui de l'autre est refusé ; mandat de syndic
+    échu, à son nom, puis comme représentant, sans successeur : refusé, « titre_en_cours » ; ce mandat clos ou, à
+    part, un nouveau syndic en fonction : il passe ; titre ou titulaire inscrit et effacement de la même personne
+    envoyés ensemble, à deux connexions, dans les deux ordres : un seul passe, l'effacement est refusé,
+    « titre_en_cours », ou l'inscription l'est (409 `etat_change`) ; de même pour le mandataire d'un lot, avec
+    « mandataire_de_lot ».
   - `@security` : réussi, il ferme d'un seul coup toutes les sessions, sur tous les appareils, les liens, les codes
     et le second facteur ; refusé, il ne ferme rien ; avec un code de plus de quinze minutes, c'est refusé
     (`code_recent_requis`, exemple « code_recent » du contrat) et rien n'est effacé ; personne ne demande
-    l'effacement d'une autre ; une sauvegarde restaurée ne rend ni la fiche, ni les sessions, ni les liens. Défauts
-    à remettre : ne fermer que la session en cours ; fermer avant de savoir si l'effacement passe ; oublier l'âge du
-    code ; restaurer sans rejouer les effacements.
+    l'effacement d'une autre ; une sauvegarde restaurée ne rend ni la fiche, ni les sessions, ni les liens ; un
+    titre, puis une désignation, dans la dernière de trois ACP : refusé, avec la raison, sans nommer l'ACP ni le
+    lot ; pendant cette recherche, une pièce, un appel ou un vote est demandé : aucune ligne ; sauvegarde qui montre
+    une désignation remplacée depuis : l'effacement est refait. Défauts à remettre : ne fermer que la session en
+    cours ; fermer avant de savoir si l'effacement passe ; oublier l'âge du code ; restaurer sans rejouer les
+    effacements ; ne chercher que les titres ; ne chercher que les titres à son nom ; ne chercher que dans les ACP
+    où la personne a un titre ; ne chercher que ce qui a commencé ; ignorer la fin d'une désignation ; compter un
+    titre clos, ou tout mandat échu ; oublier le successeur ; donner la même raison aux deux causes ; chercher sans
+    ACP posée ; s'arrêter à la première ACP ; tenir zéro ligne pour « rien trouvé » ; passer à l'ACP suivante après
+    une erreur ; poser la portée ordinaire de l'ACP ; ne prendre que l'ACP ; chercher avant de verrouiller la
+    fiche ; ne pas relire la fiche à l'inscription ; juger de nouveau l'effacement au rejeu.
 - **Note** : décidé par délégation du PO. Le nom gardé dans un PV, et ce qu'il faut en dire, sont à confirmer par un
-  juriste.
+  juriste, comme ce qui retient l'effacement : la désignation, la société représentée et le mandat échu. La
+  recherche dans toutes les ACP est celle de 1.26. Une désignation finie par une vente ne retient plus rien : cela
+  se prouve en 6.30, avec l'effacement et la confirmation envoyés ensemble.
 
 ### 3.6 : Garder une pièce de remboursement privée
 - **En tant que** personne à qui un avoir sera rendu, **je veux** que la pièce qui le prouve reste fermée, **afin
@@ -241,7 +262,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     aucune route ne change la nature d'une pièce. Défauts à remettre : garder la visibilité envoyée ; ne fermer que
     la pièce d'un autre compte ; fermer la lecture et pas la liste ; répondre que la pièce est réservée à qui ne lit
     pas les comptes ; lier la lecture à qui a déposé.
-- **Note** : décidé par délégation du PO, **à relire par le PO**. Que le commissaire et le comptable externe
+- **Note** : décidé par délégation du PO, accepté comme base de travail. Que le commissaire et le comptable externe
   contrôlent sans l'ouvrir est à confirmer par un comptable. Seul un remboursement cite ces pièces : le refus se
   prouve en 5.3 pour une charge, en 5.14 pour un avoir et en 6.4 pour un dossier de vente. La personne remboursée
   lit la sienne en 5.14.

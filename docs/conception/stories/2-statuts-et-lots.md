@@ -32,9 +32,9 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     test par route ; Bruno, syndic et administrateur, dépose les statuts comme syndic : refusé. Défauts à remettre :
     ouvrir la route au titre de syndic ; vérifier la pièce à l'envoi seulement ; regarder sa nature sans la qualité
     de qui l'a déposée ; dire que la pièce n'existe pas.
-- **Note** : décidé par délégation du PO, **à relire par le PO** : un brouillon ne cite qu'une pièce de nature
-  « statuts », déposée par une administratrice à ce titre. L'auteur de chaque envoi et de chaque correction est
-  gardé avec le brouillon : 2.10 s'en sert.
+- **Note** : décidé par délégation du PO, accepté comme base de travail : un brouillon ne cite qu'une pièce de
+  nature « statuts », déposée par une administratrice à ce titre. L'auteur de chaque envoi et de chaque correction
+  est gardé avec le brouillon : 2.10 s'en sert.
 
 ### 2.2 : Figer l'acte de base
 - **En tant qu'**administratrice, **je veux** valider l'acte, **afin que** plus personne ne le change en silence.
@@ -89,8 +89,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     auteur seul ; tenir une liste de champs ; vérifier à l'envoi seulement ; garder les auteurs de l'ancien
     brouillon ; lire les auteurs avant de prendre le verrou ; ouvrir la pièce sans regarder l'état de l'acte ;
     ouvrir toute pièce citée ; écrire la ligne après l'envoi du fichier.
-- **Note** : décidé par délégation du PO. La lecture de la pièce est **à relire par le PO**. Le même refus suit
-  celui qui a agi sous un autre titre : l'auteur gardé est une personne. ADR 0065, 0068 et 0071.
+- **Note** : décidé par délégation du PO. La lecture de la pièce est gardée par le PO le 2026-12-26. Le même refus
+  suit celui qui a agi sous un autre titre : l'auteur gardé est une personne. ADR 0065, 0068 et 0071.
 
 ### 2.3 : Remplacer l'acte de base
 - **En tant qu'**administratrice, **je veux** inscrire un acte modificatif, **afin de** suivre une division de lot.
@@ -198,14 +198,15 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   autres gestes le prennent ensuite. La confirmation après une vente passe par la même route, avec le constat que
   Sofia a lu : elle est dans 6.12. L'annonce à tous des titulaires oubliés est en 3.3, le refus pour un lot né d'une
   correction en 2.11. Ce que les premiers titulaires portent se prouve en 5.7. Le mandataire se désigne en 2.5. Ce
-  qui part sur papier se prouve en 3.3.
+  qui part sur papier se prouve en 3.3. Inscrire des titulaires prend leurs fiches, dans l'ordre des identifiants,
+  puis l'ACP : l'inscription et l'effacement envoyés ensemble se prouvent en 3.7.
 
 ### 2.5 : Désigner le mandataire d'un lot partagé
 - **En tant qu'**indivisaire, **je veux** que l'un de nous soit désigné, **afin que** notre lot participe.
-- **Exigences** : FR-013, FR-046, SEC-009, SEC-010, SEC-014, SEC-018, SEC-027
+- **Exigences** : FR-013, FR-046, SEC-001, SEC-002, SEC-003, SEC-009, SEC-010, SEC-014, SEC-018, SEC-020, SEC-027
 - **Points d'API** : `POST /acps/{acp}/lots/{lot}/mandataire`
 - **Après** : 2.4, 3.3
-- **Couches** : toutes · **Taille** : M
+- **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/lots` : participation suspendue et comment la rétablir ; mandataire inscrit, avec son nom ;
   refus pour soi. `/acp/:id` : l'annonce, pour les titulaires.
 - **Critère** : Étant donné Ève et Marc qui n'ont désigné personne, quand on lit le lot C2, alors sa participation est
@@ -218,14 +219,22 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     « mandataire_pour_soi » du contrat), et Rosa l'inscrit sur l'écrit des deux.
   - `@edge` : mandataire changé après la convocation, le nouveau vote et la convocation reste valable ; un même
     titulaire pour deux lots compte pour une tête, avec les quotités des deux ; mandataire remplacé, Ève et Marc
-    sont prévenus de nouveau ; code de quatorze minutes, accepté.
+    sont prévenus de nouveau ; code de quatorze minutes, accepté ; mandataire de C2 jamais titulaire, désignation en
+    cours, à venir, puis finie : un titulaire de C2 lit son nom.
   - `@security` : Ève ne se désigne pas elle-même : la route est fermée aux copropriétaires, avec ou sans pièce ;
     avec un code de plus de quinze minutes, Sofia n'inscrit aucun mandataire (`code_recent_requis`) ; Lin et Paul ne
     voient pas l'annonce, et le courriel ne nomme personne ; un copropriétaire lit le nom du mandataire de ses
-    propres lots, pas celui des autres. Défauts à remettre : ouvrir la route aux titulaires du lot ; laisser Sofia
-    s'inscrire ; oublier l'âge du code ; prévenir le premier titulaire seul ; annoncer à toute l'ACP ; rendre le
-    mandataire à tout copropriétaire.
+    propres lots, pas celui des autres : pour un autre lot, le mandataire est absent de sa réponse ; une personne
+    sans titre dans l'ACP, désignée mandataire de C2, n'y lit rien et n'y fait rien : la réponse est celle d'une ACP
+    inconnue ; un acte qui la cite est refusé, comme pour une personne inconnue. Défauts à remettre : ouvrir la
+    route aux titulaires du lot ; laisser Sofia s'inscrire ; oublier l'âge du code ; prévenir le premier titulaire
+    seul ; annoncer à toute l'ACP ; rendre le mandataire à tout copropriétaire ; rendre tout nom que la base laisse
+    lire ; ne regarder que la désignation en cours ; ouvrir un accès par la désignation ; ouvrir aussi `personnes`
+    par la désignation.
 - **Note** : le vote et la tête se rejouent en séance en 4.5 et en 4.7. Le nom porté par l'appel se prouve en 5.6.
+  Être désigné n'ouvre aucun accès, et un mandataire ne renonce pas dans le produit : les titulaires en désignent un
+  autre. Décidé par délégation du PO, à confirmer par un juriste. Ce qu'une désignation retient se prouve en 3.7, et
+  sa fin en 6.30.
 
 ### 2.6 : Inscrire les règles et les comptes de l'ACP
 - **En tant que** syndic, **je veux** inscrire le ROI, les clés de répartition et les deux comptes de l'ACP, **afin
@@ -264,7 +273,7 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Points d'API** : `POST /acps/{acp}/participants/demandes`
 - **Après** : 2.4
 - **Couches** : toutes · **Taille** : S
-- **Écran** : `/acp/:id/lots` : avant la demande : « Votre demande est inscrite. Les personnes de la liste la
+- **Écran** : `/acp/:id/lots` : avant la demande : « Votre demande sera inscrite. Les personnes de la liste la
   verront. » ; puis la liste.
 - **Critère** : Quand Nadia demande la liste, alors elle reçoit noms, adresses, quotités et lots, et sa demande
   est inscrite.

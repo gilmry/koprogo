@@ -47,7 +47,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 ### 0.3 : Exiger un accès, dans le code et dans la base
 - **En tant qu'**ACP, **je veux** que nul n'entre sans titre, **afin d'**être la seule maîtresse de mes
   données.
-- **Exigences** : FR-005, ADR 0065, SEC-001, SEC-002, SEC-003, SEC-021
+- **Exigences** : FR-005, ADR 0065, SEC-001, SEC-002, SEC-003, SEC-020, SEC-021
 - **Points d'API** : aucun
 - **Après** : 0.1
 - **Couches** : domain, application, adapter · **Taille** : L
@@ -63,14 +63,20 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   - `@edge` : deux demandes de deux ACP sur la même connexion réutilisée, chacune ne reçoit que ses lignes ; titre
     qui finit aujourd'hui, il vaut jusqu'à minuit, heure de Bruxelles, et plus rien ensuite ; titre clos par une
     vente, accès réduit à « ma part ».
-  - `@security` : fabriquer un accès hors de son service ne compile pas, ni appeler un geste sensible avec un
-    accès ordinaire ; citer l'objet d'une autre ACP échoue en base ; une demande rejouée avec la clé d'une
-    autre personne, ou avec la sienne une fois le titre clos, ne rend rien. Défauts à remettre : retirer la
-    politique de lignes d'une table d'ACP, puis celle de `personnes` ; garder l'état du titre en mémoire ;
-    rendre la réponse gardée avant de vérifier l'accès.
-- **Note** : la table « Qui peut quoi » de l'architecture est écrite ici, en entier. `personnes` et `fiches`
-  n'ont pas d'`acp_id` : elles ont leur propre politique. L'identifiant d'une personne est tiré au hasard
-  (v4).
+  - `@security` : fabriquer un accès hors de son service ne compile pas, ni appeler un geste sensible avec un accès
+    ordinaire ; citer l'objet d'une autre ACP échoue en base ; une demande rejouée avec la clé d'une autre personne,
+    ou avec la sienne une fois le titre clos, ne rend rien ; la fiche tient en deux lignes, le nom et les
+    coordonnées : pour un mandataire de lot jamais titulaire, désignation en cours, à venir ou finie, et pour le
+    représentant d'une société, titre en cours ou clos, la base laisse lire le nom dans l'ACP, et aucune ligne de
+    coordonnées, quel que soit le titre de qui lit ; ce même nom, depuis une ACP où rien ne nomme la personne,
+    aucune ligne. Défauts à remettre : retirer la politique de lignes d'une table d'ACP, puis celle de `personnes` ;
+    garder l'état du titre en mémoire ; rendre la réponse gardée avant de vérifier l'accès ; une politique du nom au
+    titre seul ; ne regarder que la désignation en cours ; ne garder que les titres en cours ; ouvrir la fiche
+    entière ; oublier l'ACP dans la condition.
+- **Note** : la table « Qui peut quoi » de l'architecture est écrite ici, en entier. `personnes` et `fiches` n'ont
+  pas d'`acp_id` : elles ont leur propre politique. L'identifiant d'une personne est tiré au hasard (v4). Les
+  désignations et les titres de société viennent ici de données d'essai : à qui chaque nom se montre se prouve en
+  1.6 et en 2.5.
 
 ### 0.4 : Rendre un acte immuable
 - **En tant que** copropriétaire, **je veux** qu'un acte validé ne bouge plus, **afin de** m'y fier.

@@ -55,10 +55,9 @@ Incrément 4. Les moments où tout se perd d'habitude.
     contrat). Défauts à remettre : laisser ouverte la lecture des noms après le PV transmis ; ouvrir le titre de
     Claire dès le dépôt du PV ; garder le droit de Paul jusqu'à la fin de sa session ; ne regarder que les gestes
     faits comme syndic.
-- **Note** : que la personne qui convoque lise ces noms est décidé par délégation du PO, **à relire par le PO**. Que
-  Paul n'ait pas besoin d'un second facteur est voulu : son droit ne vaut que pour cette séance. Claire constate une
-  vente quinze jours après l'annonce de son titre : cela se prouve en 6.22. L'adresse pour poster un recommandé se
-  lit en 6.29.
+- **Note** : que la personne qui convoque lise ces noms est gardé par le PO le 2026-12-26. Que Paul n'ait pas besoin
+  d'un second facteur est voulu : son droit ne vaut que pour cette séance. Claire constate une vente dès que son
+  titre est inscrit : cela se prouve en 6.10. L'adresse pour poster un recommandé se lit en 6.29.
 
 ### 6.3 : Ouvrir la passation
 - **En tant que** nouveau syndic, **je veux** trouver le dossier et ce qui lui manque, **afin que** rien ne se perde.
@@ -116,7 +115,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
     ne lit ni l'échéance, ni le retard. Défauts à remettre : rendre à Sofia la vente en cours avant l'acte ; relire
     le dossier à l'ouverture du lien ; ne contrôler que les charges ; rendre le retard à tout copropriétaire.
 - **Note** : le module `dossier` conduit la vente. Il demande les montants à `comptes`. Compléter sans lien et dire
-  le jour de la remise est décidé par délégation du PO, **à relire par le PO**. Le contenu du dossier est à
+  le jour de la remise est décidé par délégation du PO, accepté comme base de travail. Le contenu du dossier est à
   confirmer par un juriste. Le lien déjà créé se prouve avec 6.5.
 
 ### 6.5 : Ouvrir un dossier au notaire
@@ -237,7 +236,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **En tant que** syndic, **je veux** noter l'acte de vente et ses dates, **afin que** chacun puisse refaire son calcul.
 - **Exigences** : FR-043, FR-008, FR-012, SEC-002, SEC-003, SEC-014, SEC-018, SEC-020
 - **Points d'API** : `POST /acps/{acp}/ventes/{vente}/transfert`
-- **Après** : 6.9, 4.5, 2.3
+- **Après** : 6.9, 6.2, 4.5, 2.3, 1.24
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/lots` : constater l'acte, dates, procuration par assemblée, acheteurs ; conseil avant le
   dépôt ; assemblée oubliée, nommée ; acte trop ancien.
@@ -259,19 +258,21 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@edge` : assemblée tenue le jour du compromis ou de l'acte, le dossier la demande ; deux acquéreurs, leurs
     droits se notent ; acte daté du lendemain de la reprise, accepté ; acte daté du jour même où la détention en
     cours commence, accepté ; ACP sans reprise, l'acte se constate et l'écran dit que la confirmation attendra la
-    reprise ; un syndic provisoire est désigné après l'acte, il le constate à sa vraie date, ses quinze jours
-    passés ; vente apprise après la division de A2, elle se constate sur A2a et sur A2b, au plus tôt au jour de la
-    division.
+    reprise ; un syndic provisoire est désigné après l'acte, il le constate à sa vraie date ; titre de Claire
+    inscrit le 1er avril, elle constate le jour même, accepté ; constat et clôture du titre de qui constate, envoyés
+    ensemble, à deux connexions : l'un passe après l'autre, et la clôture d'abord, le constat est refusé ; vente
+    apprise après la division de A2, elle se constate sur A2a et sur A2b, au plus tôt au jour de la division.
   - `@security` : Bruno envoie l'adresse et le courriel d'Ida, puis ne relit que son nom et son droit, comme le
-    notaire par son lien ; avec un code de plus de quinze minutes, Bruno ne constate pas (`code_recent_requis`).
-    Défauts à remettre : rendre à Bruno l'adresse d'Ida ; accepter le constat d'un syndic échu ; oublier l'âge du
-    code sur cette route.
+    notaire par son lien ; avec un code de plus de quinze minutes, Bruno ne constate pas (`code_recent_requis`) ; un
+    jour envoyé par l'écran ne compte pas, le serveur lit son horloge. Défauts à remettre : garder une attente après
+    un nouveau titre de syndic ; croire le jour reçu ; lire le titre avant de prendre le verrou de l'ACP ; rendre à
+    Bruno l'adresse d'Ida ; accepter le constat d'un syndic échu ; oublier l'âge du code sur cette route.
 - **Note** : le module `dossier` conduit la vente. Comparer les procurations est en 6.27. Deux limites de la 0.1.0,
   décidées par délégation du PO : un acte daté du jour de la reprise ou d'avant n'est pas une vente à constater,
   l'acheteur est le premier titulaire (6.20) ; sans syndic en fonction, personne ne constate une vente, elle attend
-  qu'un syndic soit désigné, puis quinze jours après l'annonce de son titre (6.22), et vaut au jour de l'acte, à
-  confirmer par un juriste. Remplacer un constat est en 6.15, la confirmation en 6.12, ce que la procuration change
-  aux montants en 6.13.
+  qu'un syndic, même provisoire, soit désigné, et vaut au jour de l'acte, à confirmer par un juriste. Qu'un nouveau
+  syndic constate dès que son titre est inscrit est décidé par le PO. Remplacer un constat est en 6.15, la
+  confirmation en 6.12, ce que la procuration change aux montants en 6.13.
 
 ### 6.27 : Signaler une procuration à vérifier
 - **En tant que** copropriétaire, **je veux** que la procuration déclarée soit comparée à celles inscrites, **afin
@@ -296,8 +297,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     Défauts à remettre : refuser le constat en cas d'écart ; rendre le signalement à tout lecteur des lots ; rendre
     l'assemblée à Sofia.
 - **Note** : comparer les procurations et signaler l'écart sans bloquer sont décidés par délégation du PO, la
-  comparaison à confirmer par un juriste. Que Bruno et Sofia voient chacun leur part du signalement est décidé par
-  délégation du PO, **à relire par le PO**.
+  comparaison à confirmer par un juriste. Que Bruno et Sofia voient chacun leur part du signalement est gardé par le
+  PO le 2026-12-26.
 
 ### 6.15 : Remplacer un constat, ou le dire sans suite
 - **En tant que** syndic, **je veux** corriger ou retirer mon constat avant sa confirmation, **afin que**
@@ -362,7 +363,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
     l'autre ; rendre `remplace_par` à Nadia ; ouvrir à Ida l'appel cité dans `remplace`.
 - **Note** : les exemples du contrat `vendeur_appel_passe`, `acheteur_appel_passe` et `appel_ordinaire_tardif`
   servent de données de test. Le décompte de l'ancien copropriétaire, et la lecture par les deux des dates et des
-  procurations retenues, sont décidés par délégation du PO, **à relire par le PO** et à confirmer par un juriste. Le
+  procurations retenues, sont gardés par le PO le 2026-12-26. Le décompte est à confirmer par un juriste. Le
   roulement au jour de l'acte est à confirmer par un juriste. La base du roulement rendu, l'appel tardif et le
   départ à zéro sont à confirmer par un comptable. Les charges et les écarts sont dans 6.17, une vente apprise après
   une clôture dans 6.19, les frais extraordinaires dans 6.13, l'acte rectificatif dans 6.14.
@@ -410,7 +411,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Note** : que l'administratrice lise l'acte de vente est validé par le PO. Confirmer un constat précis, et ne
   plus rien corriger ensuite, est décidé par délégation du PO, la seconde règle à confirmer par un juriste et par un
   comptable. Le module `statuts` inscrit le titulaire. Les personnes confirmées sont celles du constat (6.23). Ce
-  que la confirmation revérifie est dans 6.16, les montants de chacune dans 6.11.
+  que la confirmation revérifie est dans 6.16, les montants de chacune dans 6.11. Ce que la vente fait à la
+  désignation d'un mandataire est en 6.30, et les gestes sur les fiches envoyés avec la confirmation en 6.23.
 
 ### 6.28 : Effacer les coordonnées de l'acheteur
 - **En tant qu'**acheteuse, **je veux** que mes coordonnées ne servent qu'à m'inscrire, **afin qu'**elles ne restent
@@ -434,47 +436,13 @@ Incrément 4. Les moments où tout se perd d'habitude.
     quatre-vingt-dix jours depuis l'ouverture de la vente ; écrire le courriel préparé dans la fiche existante.
 - **Note** : décidé par délégation du PO. Un constat remplacé ou dit sans suite les efface aussi (6.15).
 
-### 6.22 : Attendre quinze jours après un titre de syndic
-- **En tant que** copropriétaire, **je veux** qu'un nouveau syndic attende quinze jours avant de constater un
-  transfert, **afin que** l'annonce de son titre vienne d'abord.
-- **Exigences** : FR-004, FR-043, FR-008, FR-045, SEC-009, SEC-014
-- **Points d'API** : aucun nouveau, `POST /acps/{acp}/ventes/{vente}/transfert`
-- **Après** : 6.12, 6.2, 1.17, 1.24, 1.26
-- **Couches** : domain, application, écran · **Taille** : L
-- **Écran** : `/acp/:id/lots` : constat pas encore permis, le jour où il le sera, lisible avant tout essai, et ce
-  qui reste permis d'ici là.
-- **Critère** : Étant donné le titre de Claire annoncé le 1er avril, quand elle constate une vente le 15, alors
-  c'est refusé et le refus dit le 16 avril ; le 16, le même constat passe.
-- **Tests** :
-  - `@happy` : pendant ces quinze jours, Claire ouvre un dossier de vente, inscrit la reprise, appelle, paie, clôt
-    un exercice et dit sans suite un constat de Bruno ; Sofia confirme un constat déjà inscrit.
-  - `@negative` : constat de vente ou de donation le quinzième jour (`titre_insuffisant`, exemple « titre_recent »
-    de la route `transfert`) ; titre inscrit à la place d'un titre clos pour erreur, constat du lendemain ; mandat
-    renouvelé trois jours après son échéance, constat du même jour : à chaque fois, c'est refusé, aucun constat
-    n'est inscrit et Nadia reste titulaire.
-  - `@edge` : mandat renouvelé dès le lendemain de sa fin, aucun nouveau délai ; syndic provisoire depuis cinq
-    jours, puis élu, il en attend encore dix ; nouveau représentant d'une société, il attend, celui déjà en place
-    constate ; administrateur provisoire à la place du syndic, il attend ; lettre à poster à Omar, ou courriel en
-    échec, le délai court ; envoi pas encore essayé, il ne court pas ; ACP sans titulaire, il part à la première
-    inscription ; courriel de Claire remplacé le 10 avril, son compte pas ouvert, constat refusé le 24 et accepté le
-    25 ; titre réinscrit ou courriel ressaisi après une restauration, il repart ; exercice clos pendant ces jours,
-    la vente se constate ensuite et l'exercice clos ne change pas ; changement d'heure pendant le délai, le jour
-    permis ne bouge pas ; constat et clôture du titre envoyés ensemble, l'un passe après l'autre.
-  - `@security` : un jour envoyé par l'écran ne compte pas, le serveur lit son horloge ; un titre à une autre
-    personne de la même société ne fait pas passer Claire. Défauts à remettre : compter quatorze ou seize jours ;
-    compter des heures ; compter depuis l'inscription ou le début du mandat ; repartir à chaque renouvellement ;
-    oublier un jour d'interruption ; compter pour la société ; regarder la seule nature « syndic » ; oublier l'ajout
-    ou le retrait du courriel ; bloquer tous les gestes du syndic.
-- **Note** : décidé par délégation du PO. Le premier jour permis se calcule sous le verrou de l'ACP et ne se garde
-  pas. Un constat de correction suit la même règle : cela se prouve en 6.20.
-
 ### 6.23 : Confirmer les personnes du constat
 - **En tant que** copropriétaire, **je veux** que seules les personnes du constat deviennent titulaires, **afin
   que** la confirmation dise la même chose que l'acte.
 - **Exigences** : FR-013, FR-043, SEC-009, SEC-014, SEC-020
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/lots/{lot}/detentions`
 - **Après** : 6.28, 1.22
-- **Couches** : domain, application, écran · **Taille** : M
+- **Couches** : domain, application, écran · **Taille** : L
 - **Écran** : `/administration` : personnes du constat à confirmer, fiche neuve ou connue ; refus qui ne dit pas qui
   diffère et renvoie au syndic.
 - **Critère** : Étant donné un constat qui nomme Ida, avec son courriel, quand Sofia confirme une autre personne, un
@@ -489,15 +457,60 @@ Incrément 4. Les moments où tout se perd d'habitude.
     accepté, une lettre, refusé ; majuscules du courriel, acceptées ; courriel du constat déjà pris par une autre
     personne, fiche neuve sans courriel acceptée ; constat sans courriel, la fiche neuve n'en reçoit pas ; fiche
     déjà inscrite sans courriel, acceptée ; nom corrigé par la commande pendant la confirmation, l'un passe après
-    l'autre et la confirmation relit le nom.
+    l'autre et la confirmation relit le nom ; constat confirmé et courriel d'une personne nommée changé, à deux
+    connexions : la confirmation d'abord, la personne en est prévenue dans cette ACP aussi ; le courriel d'abord, la
+    confirmation compare au nouveau, et refuse s'il n'est pas celui du constat ; constat remplacé pendant que la
+    confirmation attend une fiche, refusé (409 `etat_change`) ; deux confirmations, dans deux ACP, nomment les deux
+    mêmes personnes dans l'ordre inverse : les deux passent, sans blocage.
   - `@security` : le refus ne dit pas quelle personne diffère ; Bruno ne lit pas la fiche retenue avant la
     confirmation, ni dans un refus ; Sofia parmi les personnes du constat, elle ne le confirme pas, même avec
     d'autres acheteurs. Défauts à remettre : comparer le nombre de personnes ; vérifier la première seule ; comparer
     les personnes sans leurs droits ni leurs parts ; accepter toute fiche au même nom ; comparer à la lettre près ;
     accepter un courriel envoyé à la confirmation ; nommer la personne dans le refus ; ne regarder que la première
-    personne pour savoir si le lot est à elle.
+    personne pour savoir si le lot est à elle ; ne prendre que l'ACP ; comparer une fiche lue avant son verrou ;
+    relire le constat avant les verrous ; verrouiller les fiches du nouveau constat après l'ACP ; verrouiller les
+    fiches dans l'ordre de la demande.
 - **Note** : décidé par délégation du PO. La même règle vaut pour un transfert rectificatif et pour une correction
   (6.14, 6.20). Le gate ne compare ni les droits, ni les parts, ni l'écriture d'un nom : ces tests le prouvent.
+  Après un refus, rien n'est écrit : chaque test à deux connexions se joue dans les deux ordres, sur PostgreSQL.
+
+### 6.30 : Finir la désignation d'un mandataire
+- **En tant qu'**indivisaire, **je veux** que la désignation de notre mandataire finisse quand le lot change de
+  mains, **afin que** le lot suive ses titulaires.
+- **Exigences** : FR-013, FR-043, FR-033, FR-045, SEC-003, SEC-009
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/lots/{lot}/detentions`
+- **Après** : 6.23, 3.7, 4.7, 5.6
+- **Couches** : domain, application, écran · **Taille** : L
+- **Écran** : `/acp/:id/lots` : participation de nouveau suspendue, et comment la rétablir ; titulaire seul, sans
+  mandataire.
+- **Critère** : Étant donné C2 détenu par Ève et Marc, avec Ève pour mandataire, quand Sofia confirme le 25 juin la
+  vente de la part d'Ève à Lin, faite le 15, alors la désignation est finie au 15 juin, et la participation de C2
+  est suspendue jusqu'à une nouvelle désignation.
+- **Tests** :
+  - `@happy` : Ève et Marc vendent tout C2 à Ida et Lin : la désignation est finie ; Marc rachète la part d'Ève :
+    elle est finie, et Marc, seul titulaire, vote sans désignation ; une nouvelle désignation s'inscrit ensuite pour
+    le lot resté partagé.
+  - `@negative` : la désignation d'Ève finie et C2 resté partagé, Ève vote pour ce lot, puis Marc sans être
+    désigné : à chaque fois, c'est refusé et aucune voix n'est notée.
+  - `@edge` : Marc vend sa part et Ève, mandataire, reste : la désignation continue ; mandataire jamais titulaire :
+    elle continue tant qu'un de ceux qui l'ont donnée reste titulaire d'un lot partagé, et finit avec le dernier ;
+    un appel ordinaire parti le 20 juin au nom d'Ève passe à Marc, premier titulaire inscrit, à la confirmation du
+    25 ; Ève vend sa part, puis la rachète : la désignation ne reprend pas ; constat confirmé et mandataire du même
+    lot inscrit, envoyés ensemble : ceux qui ont donné la désignation sont les titulaires au jour de l'inscription,
+    dans les deux ordres, et sa fin est juste ; constat confirmé qui finit une désignation, et effacement de ce
+    mandataire, envoyés ensemble : aucun blocage, l'effacement d'abord est refusé (exemple « mandataire_de_lot » du
+    contrat), et refait après la confirmation, il passe.
+  - `@security` : la vente confirmée, l'ancien mandataire ne vote plus et ne reçoit plus d'appel pour C2, même si
+    personne ne l'a remplacé. Défauts à remettre : oublier l'un des trois cas ; ne regarder que le mandataire ;
+    finir à tout transfert ; finir au jour de la confirmation ; laisser l'appel à une désignation finie ; calculer
+    sur les titulaires du jour ; ne lire que les détentions en vigueur ; prendre pour auteurs de la désignation les
+    titulaires du jour d'effet ; lire les titulaires avant le verrou de l'ACP ; verrouiller la fiche du mandataire
+    après l'ACP.
+- **Note** : décidé par délégation du PO, à confirmer par un juriste. Trois cas finissent une désignation : aucun de
+  ceux qui l'ont donnée n'est encore titulaire ; un seul titulaire reste, sans droit partagé ; le mandataire était
+  titulaire et ne l'est plus. Une seule fonction le calcule. Un vote émis entre l'acte et la confirmation, et une
+  procuration donnée par ce mandataire, sont des questions posées au juriste. La même fin après une correction se
+  prouve en 6.20 et en 6.21, après un acte rectificatif en 6.14.
 
 ### 6.16 : Revérifier un constat avant de le confirmer
 - **En tant qu'**administratrice, **je veux** que ma confirmation soit refusée si le constat ne tient plus, **afin
@@ -530,8 +543,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     et la séance lui reste fermée. Défauts à remettre : ne vérifier les dates et les assemblées qu'au constat ;
     confirmer sans reprise en comptant zéro ; relire la reprise avant de prendre le verrou de l'ACP ; rendre à Sofia
     l'assemblée entière dans le refus.
-- **Note** : décidé par délégation du PO. Que Sofia lise le jour de cette assemblée est **à relire par le PO**.
-  Qu'une reprise ne se corrige plus après une vente est à confirmer par un comptable.
+- **Note** : décidé par délégation du PO. Que Sofia lise le jour de cette assemblée est gardé par le PO le
+  2026-12-26. Qu'une reprise ne se corrige plus après une vente est gardé aussi, à confirmer par un comptable.
 
 ### 6.17 : Partager les charges au jour de la jouissance
 - **En tant qu'**ancien ou nouveau copropriétaire, **je veux** ne porter que les charges de mes jours, **afin que**
@@ -571,7 +584,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Exigences** : FR-043, FR-013, FR-046, SEC-003, SEC-007, SEC-009, SEC-014, SEC-018, SEC-020, SEC-027
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/ventes`, `POST /acps/{acp}/ventes/{vente}/transfert` et `POST
   /acps/{acp}/lots/{lot}/detentions`
-- **Après** : 6.22, 6.23, 2.8, 3.3
+- **Après** : 6.30, 2.8, 3.3
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/lots` : dossier de correction, motif, pièce, bons titulaires et parts ; en attente,
   remplacée, sans suite. `/administration` : correction à confirmer, avec le jour de la première inscription,
@@ -585,22 +598,26 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@negative` : sans pièce (`champ_invalide`, exemple « correction_sans_piece » de la route `transfert`) ; sans
     motif (exemple « correction_sans_motif ») ; une date d'acte ou un compromis en plus ; un autre jour d'effet
     envoyé à la confirmation (exemple « effet_different » de la route `detentions`) ; titulaires changés par Sofia
-    sans constat (`regle_non_respectee`, exemple « lot_deja_detenu » du contrat) ; constat de Claire pendant ses
-    quinze jours, ou de Bruno, son mandat échu : à chaque fois, c'est refusé, Ida reste titulaire et personne n'est
-    prévenu.
+    sans constat (`regle_non_respectee`, exemple « lot_deja_detenu » du contrat) ; constat de Bruno, son mandat
+    échu : à chaque fois, c'est refusé, Ida reste titulaire et personne n'est prévenu.
   - `@edge` : Ève et Marc, une demie chacun, deviennent trois quarts et un quart : aucun montant ne bouge et C2
     reste au nom d'Ève (cas f) ; mandataire de C2 retiré des titulaires, il perd ce rôle et l'appel suivant est au
-    premier titulaire inscrit ; correction refaite, la dernière compte ; le même jour d'effet envoyé, ou aucun,
-    accepté ; correction de A2 après sa division, A2a et A2b suivent ; A2b corrigé à part, puis A2 : A2a change, A2b
-    garde les siens ; remplacement et confirmation envoyés ensemble, un seul passe et l'autre reçoit `etat_change`.
+    premier titulaire inscrit ; mandataire jamais titulaire, tous ceux qui l'ont désigné remplacés, il perd ce rôle
+    aussi ; une seconde correction remet les premiers titulaires, la désignation ne reprend pas ; correction
+    refaite, la dernière compte ; le même jour d'effet envoyé, ou aucun, accepté ; correction de A2 après sa
+    division, A2a et A2b suivent ; A2b corrigé à part, puis A2 : A2a change, A2b garde les siens ; remplacement et
+    confirmation envoyés ensemble, un seul passe et l'autre reçoit `etat_change` ; correction confirmée et courriel
+    d'un titulaire nommé changé, à deux connexions, même résultat qu'en 6.23.
   - `@security` : Sofia lit la pièce et les bons titulaires jusqu'à sa confirmation, jamais le motif ; elle ne
     confirme ni une correction pour un lot à elle, ni celle qu'elle a constatée, ni avec un code de plus de quinze
     minutes ; ni Lin, ni Paul ne sont prévenus ; une écriture échoue au milieu, rien n'a changé. Défauts à
     remettre : regarder si le lot a changé de mains, au lieu de regarder s'il a un titulaire ; rendre à Sofia le
     constat entier ; prendre le jour envoyé ; laisser la pièce ouverte après ; ne vérifier le code que pour une
-    vente ; oublier de prévenir la personne remplacée ; une transaction par effet.
+    vente ; oublier de prévenir la personne remplacée ; une transaction par effet ; ne regarder que le mandataire ;
+    relire ceux qui l'ont désigné dans les détentions corrigées ; calculer la fin d'une désignation sur les seules
+    détentions en vigueur ; ne prendre que l'ACP à la confirmation.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Que Sofia lise la pièce et les titulaires
-  d'une correction est **à relire par le PO**. Une correction ne fige pas la reprise. Les montants d'après la
+  d'une correction est gardé par le PO le 2026-12-26. Une correction ne fige pas la reprise. Les montants d'après la
   reprise sont en 6.21.
 
 ### 6.21 : Corriger les premiers titulaires après la reprise
@@ -631,17 +648,19 @@ Incrément 4. Les moments où tout se perd d'habitude.
     avoir de départ de 200,00 € déjà remboursé à Ida : Nadia a 200,00 € et Ida doit rendre 200,00 € (cas e) ;
     transfert confirmé d'un autre lot, la correction de A2 passe ; clôture d'avant l'inscription du lot, la
     correction passe ; numéros G1 et G2 échangés, chacun a son constat ; les votes et les actes déjà validés
-    restent.
+    restent ; tous ceux qui ont désigné le mandataire de C2 remplacés, sa désignation est finie, même s'il n'a
+    jamais été titulaire, et les votes qu'il a donnés restent.
   - `@security` : dès la confirmation, la session ouverte d'Ida, sans autre titre, ne lit plus l'ACP ; Ida lit dans
     « toutes mes données » ses paiements et son avoir, ni appel, ni pièce, ni nom, ni paiement de Nadia ; Nadia ne
     lit pas ceux d'Ida ; Anne, qui encode, ne rembourse pas Ida ; Ida, remplacée puis remboursée, sans titre, est
     prévenue, et elle n'ouvre pas la pièce. Défauts à remettre : garder le titre d'Ida jusqu'à la prochaine
     connexion ; lire les paiements selon le lot ; faire passer les paiements avec les appels ; rendre ou réclamer du
-    roulement ; oublier l'un des effets hors de la transaction ; exiger un titre pour prévenir.
+    roulement ; oublier l'un des effets hors de la transaction ; exiger un titre pour prévenir ; ne regarder que le
+    mandataire pour finir une désignation.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Que la personne remplacée lise ses paiements
-  et son avoir est **à relire par le PO**. L'exemple « personne_remplacee » du contrat sert de donnée de test. Le
-  gate ne refait que le cas b : les cas a, c, d, e et f se prouvent ici et en 6.20. Trop tard pour corriger, on
-  passe par 6.14.
+  et son avoir est gardé par le PO le 2026-12-26. L'exemple « personne_remplacee » du contrat sert de donnée de
+  test. Le gate ne refait que le cas b : les cas a, c, d, e et f se prouvent ici et en 6.20. Trop tard pour
+  corriger, on passe par 6.14.
 
 ### 6.24 : Constater les titulaires d'un lot neuf
 - **En tant que** copropriétaire, **je veux** que les titulaires d'un lot ajouté passent par un constat, **afin
@@ -676,7 +695,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
   exercice sur un mauvais titulaire.
 - **Exigences** : FR-035, FR-043, SEC-001, SEC-009
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/exercices/{exercice}/cloture`
-- **Après** : 6.15, 6.16, 6.17, 6.21, 6.22
+- **Après** : 6.15, 6.16, 6.17, 6.21
 - **Couches** : domain, application, écran · **Taille** : M
 - **Écran** : `/acp/:id/comptes` : clôture retenue par une vente ou une correction, nommée, avec quoi faire.
 - **Critère** : Étant donné l'acte du 15 juin 2027 constaté et pas confirmé, quand Bruno clôt 2027 le 15 mars 2028,
@@ -695,8 +714,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
     confirmation d'abord, la clôture passe et partage l'exercice ; cent essais de chaque paire, aucun blocage et
     jamais un autre résultat ; correction confirmée, ou dite sans suite, la même clôture passe ; correction et
     clôture envoyées ensemble, une seule passe d'abord : la clôture, et le constat est refusé, ou le constat, et la
-    clôture est refusée ; Claire dans ses quinze jours clôt un exercice, accepté : seul un constat inscrit retient
-    la clôture.
+    clôture est refusée.
   - `@security` : une vente d'une autre ACP ne retient rien et n'est jamais nommée. Défauts à remettre : prendre un
     verrou sur la vente au lieu de l'ACP ; lire les constats avant de prendre le verrou ; ne regarder que le jour de
     l'acte ; chercher les ventes sans regarder l'ACP ; oublier les corrections dans ce qui retient la clôture.
@@ -823,7 +841,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
   refaire le passé.
 - **Exigences** : FR-043, FR-013, SEC-001, SEC-007, SEC-014, SEC-018
 - **Points d'API** : aucun nouveau, ceux de 6.4, 6.10 et 2.4
-- **Après** : 6.19, 6.21, 6.23
+- **Après** : 6.19, 6.21, 6.23, 6.30
 - **Couches** : domain, application, écran · **Taille** : L
 - **Écran** : `/acp/:id/lots` : transfert rectificatif, depuis la vente confirmée ou une correction trop tardive ;
   ce qui ne se corrige plus dans le produit.
@@ -843,14 +861,15 @@ Incrément 4. Les moments où tout se perd d'habitude.
     appelés pour le lot, au nom du mandataire ou du premier inscrit ; acte juste mais mauvaise fiche retenue : Bruno
     envoie la même pièce, le transfert vaut au jour de son constat et 480,00 € de roulement changent de main ;
     premiers titulaires faux, trop tard pour les corriger (6.21) : transfert rectificatif, au jour de son acte ou,
-    si cet acte n'est pas après la reprise, au jour du constat, et 480,00 € changent de main.
+    si cet acte n'est pas après la reprise, au jour du constat, et 480,00 € changent de main ; C2 change de
+    titulaires par un acte rectificatif : la désignation de son mandataire finit, ou continue, comme en 6.30.
   - `@security` : la vente confirmée ne se modifie pas en base ; Lin ne lit rien de ce qu'a payé Ida avant le 1er
     septembre ; Sofia ne lit que l'acte rectificatif, et ne le confirme ni si elle est l'acquéreuse, ni avec un code
     de plus de quinze minutes (`code_recent_requis`) ; qui a constaté cet acte ne le confirme pas ; une autre
     personne que celle du constat ne se confirme pas ; Bruno, avec un code de plus de quinze minutes, ne constate
     pas. Défauts à remettre : oublier l'âge du code quand la pièce est un acte rectificatif ; lire selon le lot sans
     regarder la date ; changer le titulaire dans la vente d'origine au lieu d'ajouter un transfert ; n'appliquer ces
-    règles qu'à la première vente.
+    règles qu'à la première vente ; n'appliquer la fin d'une désignation qu'à une vente.
 - **Note** : décidé par délégation du PO, à confirmer par un juriste. Qu'une erreur de date ou de procuration ne se
   corrige pas dans le produit est une limite de la 0.1.0, à confirmer par un juriste et par un comptable.
 
@@ -879,5 +898,5 @@ Incrément 4. Les moments où tout se perd d'habitude.
     une page restée ouverte ; la trace, l'annonce, la pièce de la convocation, l'export et les journaux ne la
     contiennent pas. Défauts à remettre : la rendre à tout le conseil ; ne pas relire l'état de l'assemblée ;
     recopier l'adresse dans la trace.
-- **Note** : décidé par délégation du PO, **à relire par le PO**, et à confirmer par un juriste. Qui convoque au
-  titre du cinquième, ou après une requête, passe par la liste des participants (2.7).
+- **Note** : décidé par délégation du PO, puis gardé par le PO le 2026-12-26, à confirmer par un juriste. Qui
+  convoque au titre du cinquième, ou après une requête, passe par la liste des participants (2.7).

@@ -41,3 +41,35 @@ Aucune règle, aucun droit, aucune route ne change. Aucune story n'est ajoutée 
 
 - Les 120 stories n'ont pas été relues une à une : seulement ce que les changements touchent.
 - La remarque 4 : à la coordination. Rien n'est poussé.
+
+# 2026-12-26 : Scrum Master, les règles du 26 décembre dans les stories
+
+- **Base** : `41b86be7`. **Demande** : porter dans les stories, en une passe, les règles changées ce jour.
+
+## Fait
+
+- **6.22 retirée** : le PO a supprimé le délai qu'elle prouvait. Son numéro ne resservira pas. Ses preuves encore vraies sont en
+  6.10 : constat et clôture d'un titre envoyés ensemble, constat le jour même de l'inscription, heure du serveur. Celles d'un
+  exercice clos (6.19) et d'une clôture retenue (6.18) y étaient déjà.
+- **6.30 ajoutée** : finir la désignation d'un mandataire, dans les trois cas de B3. Elle est à part de 6.12, déjà pleine.
+- **Représentant d'une société** : 0.3, 1.6, 1.13, 1.14, 1.22, 1.26, 3.7. **Titre pour soi** : 1.6, 1.23.
+- **Mandataire de lot** : 0.3, 2.5, 3.7, 4.7, 5.6, 6.30.
+- **La fiche d'abord, l'ACP ensuite** : 1.6, 1.26, 3.7, 6.23, 6.30, une note en 2.4, des renvois en 6.12 et 6.20.
+- **Chercher une personne dans toutes les ACP** : la fonction naît en 1.26. 1.13, 1.14, 1.22 et 3.7 s'en servent et viennent après.
+- **Tailles** : 1.13, 1.26, 2.5, 3.7 et 6.23 passent de M à L.
+- **Mots du PO** : « gardé par le PO » ou « accepté comme base de travail ». Plus rien n'est « à relire par le PO ».
+- `stories/README.md` : commit de départ, 120 stories, 102,5 jours, 123 avec la réserve, ordre de travail, questions 47 à 51.
+- `securite.md`, § 6 : citations relevées de nouveau, colonne « À ajouter » à « rien », phrase de date.
+
+## Vérifié
+
+- Par script, hors du dépôt : 120 stories dans l'ordre, aucun « Après » plus tardif, aucun cycle ; 111 citations d'exemples,
+  toutes au contrat.
+- Les quinze jours qui restent dans les stories sont ceux de la loi.
+
+## Pas fait
+
+- Les 120 stories n'ont pas été relues une à une : seulement ce que les règles touchent.
+- La maquette cite encore 6.22 et ne connaît pas 6.30 : au Chercheur UX.
+- Les comptes et les dates de `PROJET.md` et de `ROADMAP.md` : à la coordination.
+- Les stories changées sont à valider de nouveau. Rien n'est poussé.
