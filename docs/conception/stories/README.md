@@ -1,7 +1,7 @@
 # Epics et stories de la 0.1.0
 
 - **Statut** : reprises une huitième fois le 2026-12-26. Elles suivent les entrées ci-dessous et le modèle, dans leur texte du
-  commit `7266a661`. La dernière relecture par le [Validateur](../validation.md) porte sur `acbe7fef`, avant cette reprise : une
+  commit `7f47894a`. La dernière relecture par le [Validateur](../validation.md) porte sur `acbe7fef`, avant cette reprise : une
   autre reste à faire. Le PO accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
   [matrice des rôles](../matrice-des-roles.md), [contrat d'API](../../../openapi/koprogo.openapi.json),

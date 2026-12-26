@@ -243,7 +243,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 
 ### 6.10 : Constater l'acte de vente
 - **En tant que** syndic, **je veux** noter l'acte de vente et ses dates, **afin que** chacun puisse refaire son calcul.
-- **Exigences** : FR-043, FR-008, FR-012, SEC-002, SEC-003, SEC-014, SEC-018, SEC-020
+- **Exigences** : FR-043, FR-008, FR-012, SEC-002, SEC-003, SEC-005, SEC-014, SEC-018, SEC-020
 - **Points d'API** : `POST /acps/{acp}/ventes/{vente}/transfert`
 - **Après** : 6.9, 6.2, 4.5, 2.3, 1.24
 - **Couches** : toutes · **Taille** : L
@@ -274,16 +274,19 @@ Incrément 4. Les moments où tout se perd d'habitude.
     apprise après la division de A2, elle se constate sur A2a et sur A2b, au plus tôt au jour de la division.
   - `@security` : Bruno envoie l'adresse et le courriel d'Ida, puis ne relit que son nom et son droit, comme le
     notaire par son lien ; avec un code de plus de quinze minutes, Bruno ne constate pas (`code_recent_requis`) ; un
-    jour envoyé par l'écran ne compte pas, le serveur lit son horloge. Défauts à remettre : garder une attente après
-    un nouveau titre de syndic ; croire le jour reçu ; lire le titre avant de prendre le verrou de l'ACP ; rendre à
-    Bruno l'adresse d'Ida ; accepter le constat d'un syndic échu ; oublier l'âge du code sur cette route ; ne
-    regarder si une fiche est effacée qu'à la confirmation.
+    jour envoyé par l'écran ne compte pas, le serveur lit son horloge ; premier constat et accès de Bruno fermé, à
+    deux connexions, dans les deux ordres : la fermeture d'abord, 401 `non_connecte` et rien n'est écrit, le constat
+    d'abord, il vaut. Défauts à remettre : garder une attente après un nouveau titre de syndic ; croire le jour
+    reçu ; lire le titre avant de prendre le verrou de l'ACP ; rendre à Bruno l'adresse d'Ida ; accepter le constat d'un
+    syndic échu ; oublier l'âge du code sur cette route ; ne regarder si une fiche est effacée qu'à la
+    confirmation ; ne prendre que l'ACP ; se fier à la session lue avant les verrous.
 - **Note** : le module `dossier` conduit la vente. Comparer les procurations est en 6.27. Deux limites de la 0.1.0,
   décidées par délégation du PO : un acte daté du jour de la reprise ou d'avant n'est pas une vente à constater,
   l'acheteur est le premier titulaire (6.20) ; sans syndic en fonction, personne ne constate une vente, elle attend
   qu'un syndic, même provisoire, soit désigné, et vaut au jour de l'acte, à confirmer par un juriste. Qu'un nouveau
-  syndic constate dès que son titre est inscrit est décidé par le PO. Remplacer un constat est en 6.15, la
-  confirmation en 6.12, ce que la procuration change aux montants en 6.13.
+  syndic constate dès que son titre est inscrit est décidé par le PO. Tout constat relit la session de qui agit : la
+  règle est en 1.29. Remplacer un constat est en 6.15, la confirmation en 6.12, ce que la procuration change aux
+  montants en 6.13.
 
 ### 6.27 : Signaler une procuration à vérifier
 - **En tant que** copropriétaire, **je veux** que la procuration déclarée soit comparée à celles inscrites, **afin
@@ -335,12 +338,12 @@ Incrément 4. Les moments où tout se perd d'habitude.
     est fermée à Sofia ; Bruno seul relit les anciens constats et le motif, sans adresse ni courriel ; Sofia, Nadia
     et Paul ne voient pas qu'ils ont existé ; l'ancien constat ne se modifie pas en base ; avec un code de plus de
     quinze minutes, ni remplacement, ni constat sans suite ; l'auteur de chaque version est gardé, 6.12 s'en sert ;
-    second constat et accès de Bruno fermé, à deux connexions : la fermeture d'abord, 401 `non_connecte`, le premier
-    constat et ses coordonnées restent, le constat d'abord, il vaut. Défauts à remettre : garder les coordonnées du
-    constat remplacé ; montrer les constats remplacés, ou le motif, à tout lecteur de la vente ; laisser la pièce
-    ouverte à Sofia après un constat sans suite ; ne demander un code récent que pour le premier constat ; garder
-    l'auteur de la dernière version seule ; ne prendre que l'ACP pour un constat ; se fier à la session lue avant
-    les verrous.
+    second constat, puis constat sans suite, un test chacun, et accès de Bruno fermé, à deux connexions : la
+    fermeture d'abord, 401 `non_connecte`, le premier constat et ses coordonnées restent, le constat d'abord, il
+    vaut. Défauts à remettre : garder les coordonnées du constat remplacé ; montrer les constats remplacés, ou le
+    motif, à tout lecteur de la vente ; laisser la pièce ouverte à Sofia après un constat sans suite ; ne demander
+    un code récent que pour le premier constat ; garder l'auteur de la dernière version seule ; ne prendre que l'ACP
+    pour un constat ; se fier à la session lue avant les verrous.
 - **Note** : décidé par délégation du PO. Confirmer un constat remplacé se refuse en 6.12, la clôture qui n'attend
   plus se prouve en 6.18.
 
@@ -632,12 +635,13 @@ Incrément 4. Les moments où tout se perd d'habitude.
     d'un titulaire nommé changé, à deux connexions, même résultat qu'en 6.23.
   - `@security` : Sofia lit la pièce et les bons titulaires jusqu'à sa confirmation, jamais le motif ; elle ne
     confirme ni une correction pour un lot à elle, ni celle qu'elle a constatée, ni avec un code de plus de quinze
-    minutes ; ni Lin, ni Paul ne sont prévenus ; une écriture échoue au milieu, rien n'a changé. Défauts à
-    remettre : regarder si le lot a changé de mains, au lieu de regarder s'il a un titulaire ; rendre à Sofia le
-    constat entier ; prendre le jour envoyé ; laisser la pièce ouverte après ; ne vérifier le code que pour une
-    vente ; oublier de prévenir la personne remplacée ; une transaction par effet ; ne regarder que le mandataire ;
-    relire ceux qui l'ont désigné dans les détentions corrigées ; calculer la fin d'une désignation sur les seules
-    détentions en vigueur ; ne prendre que l'ACP à la confirmation.
+    minutes ; ni Lin, ni Paul ne sont prévenus ; une écriture échoue au milieu, rien n'a changé ; constat de
+    correction et accès de Bruno fermé, envoyés ensemble : comme en 6.10. Défauts à remettre : regarder si le lot a
+    changé de mains, au lieu de regarder s'il a un titulaire ; rendre à Sofia le constat entier ; prendre le jour
+    envoyé ; laisser la pièce ouverte après ; ne vérifier le code que pour une vente ; oublier de prévenir la
+    personne remplacée ; une transaction par effet ; ne regarder que le mandataire ; relire ceux qui l'ont désigné
+    dans les détentions corrigées ; calculer la fin d'une désignation sur les seules détentions en vigueur ; ne
+    prendre que l'ACP à la confirmation.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Que Sofia lise la pièce et les titulaires
   d'une correction est gardé par le PO le 2026-12-26. Une correction ne fige pas la reprise. Les montants d'après la
   reprise sont en 6.21. L'ordre des titulaires après une correction est en 6.31.
@@ -682,7 +686,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Que la personne remplacée lise ses paiements
   et son avoir est gardé par le PO le 2026-12-26. L'exemple « personne_remplacee » du contrat sert de donnée de
   test. Le gate ne refait que le cas b : les cas a, c, d, e et f se prouvent ici et en 6.20. Trop tard pour
-  corriger, on passe par 6.14.
+  corriger, on passe par 6.14. Le constat relit la session de qui agit, comme en 6.20.
 
 ### 6.24 : Constater les titulaires d'un lot neuf
 - **En tant que** copropriétaire, **je veux** que les titulaires d'un lot ajouté passent par un constat, **afin
@@ -710,7 +714,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
     constat et l'acte qui retire ce lot envoyés ensemble, l'un passe après l'autre. Défauts à remettre : regarder
     seulement si le lot a des titulaires ; refuser ce constat après une clôture ; lire le titre de syndic en cours
     seul.
-- **Note** : décidé par délégation du PO.
+- **Note** : décidé par délégation du PO. Ce constat relit la session de qui agit, comme tout constat : 6.10.
 
 ### 6.18 : Clore quand une vente attend
 - **En tant que** syndic, **je veux** que la clôture attende les ventes à confirmer, **afin de** ne pas fermer un
@@ -893,7 +897,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     regarder la date ; changer le titulaire dans la vente d'origine au lieu d'ajouter un transfert ; n'appliquer ces
     règles qu'à la première vente ; n'appliquer la fin d'une désignation qu'à une vente.
 - **Note** : décidé par délégation du PO, à confirmer par un juriste. Qu'une erreur de date ou de procuration ne se
-  corrige pas dans le produit est une limite de la 0.1.0, à confirmer par un juriste et par un comptable.
+  corrige pas dans le produit est une limite de la 0.1.0, à confirmer par un juriste et par un comptable. Le constat
+  de l'acte rectificatif relit la session de qui agit, comme tout constat : 6.10.
 
 ### 6.29 : Lire l'adresse pour un recommandé
 - **En tant que** membre du conseil qui convoque sans syndic, **je veux** l'adresse des personnes à qui poster un

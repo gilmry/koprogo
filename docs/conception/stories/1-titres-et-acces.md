@@ -932,15 +932,17 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   - `@edge` : les mêmes, le geste d'abord : il vaut, puis l'accès se ferme ; dépannage ouvert d'abord, il ne sert
     plus à cette personne, et l'ACP le lit encore dans sa liste ; Sofia confirme un titre de Rosa pendant que Rosa
     confirme un titre de Sofia : les deux finissent, sans blocage.
-  - `@security` : un geste qui ouvre un accès durable, ou qui efface une donnée, prend la fiche de qui agit, triée
-    avec les autres, et relit sa session sous les verrous. Défauts à remettre : oublier un des gestes de la liste ;
-    se fier à la session lue avant les verrous ; verrouiller la fiche de qui agit à part, hors du tri ; laisser
-    servir le dépannage après la fermeture.
+  - `@security` : un geste qui ouvre un accès durable, ou qui efface une donnée, tout constat compris, prend la
+    fiche de qui agit, triée avec les autres, et relit sa session sous les verrous. Défauts à remettre : oublier un
+    des gestes de la liste ; se fier à la session lue avant les verrous ; verrouiller la fiche de qui agit à part,
+    hors du tri ; laisser servir le dépannage après la fermeture.
 - **Note** : décidé par délégation du PO. La règle est dans l'[architecture,
-  § 4](../architecture.md#des-gestes-dune-même-acp-lun-après-lautre). Ces tests se jouent à deux connexions, dans
-  les deux ordres, sur PostgreSQL. Cette story tient le test commun et sa liste. Chaque geste d'une story plus
-  tardive joue le sien là où il naît : courriel demandé en 3.4, effacement en 3.10, accord au courriel en 4.15, lien
-  de vente en 6.5, confirmation d'une vente en 6.12, constat remplacé en 6.15.
+  § 4](../architecture.md#des-gestes-dune-même-acp-lun-après-lautre). Ces tests se jouent à deux connexions, dans les
+  deux ordres, sur PostgreSQL. Cette story tient le test commun et sa liste. Chaque geste d'une story plus tardive
+  joue le sien là où il naît : courriel demandé en 3.4, effacement en 3.10, accord au courriel en 4.15, lien de
+  vente en 6.5, confirmation d'une vente en 6.12, premier constat en 6.10, constat remplacé ou dit sans suite en
+  6.15. Tout constat suit la règle, correction, lot neuf et acte rectificatif compris : 6.14, 6.20, 6.21 et 6.24
+  renvoient à 6.10.
 
 ### 1.30 : Relire le compte avant d'ouvrir une session
 - **En tant que** personne inscrite, **je veux** que mon compte soit relu au moment d'ouvrir une session, **afin

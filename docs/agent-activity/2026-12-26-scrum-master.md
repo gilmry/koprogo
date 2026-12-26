@@ -107,3 +107,21 @@ Aucune règle, aucun droit, aucune route ne change. Aucune story n'est ajoutée 
 - La maquette ne connaît pas les douze stories neuves : au Chercheur UX.
 - Les comptes de `PROJET.md`, de `validation.md` et de l'en-tête de `securite.md` disent encore 120 : à leurs auteurs.
 - Les stories changées sont à valider de nouveau. Rien n'est poussé.
+
+# 2026-12-26 : Scrum Master, tout constat relit la session de qui agit
+
+- **Base** : `7f47894a`. **Demande** : suivre l'ADR 0069, seizième amendement, et l'architecture, § 4.
+
+## Fait
+
+- **1.29** : la règle dit « tout constat compris ». La note renvoie au premier constat (6.10) et au constat remplacé ou sans suite (6.15).
+- **6.10** : un test du premier constat et d'un accès fermé, dans les deux ordres, avec ses deux défauts à remettre. SEC-005 est ajoutée.
+- **6.15** : le même test vaut aussi pour « sans suite ».
+- **6.14, 6.20, 6.21, 6.24** : un renvoi, sans recopier le test. 6.27 passe par le constat de 6.10 : rien à changer.
+- `stories/README.md` : commit de départ `7f47894a`. Les limites du mot de passe oublié, changées depuis, étaient déjà en 1.4.
+
+Aucune story neuve, aucune règle neuve : 132 stories, mêmes tailles, même ordre.
+
+## Pas fait
+
+- `securite.md`, table « De la menace à la story » : 6.10 reste à ajouter à SEC-005. À l'architecte sécurité.
