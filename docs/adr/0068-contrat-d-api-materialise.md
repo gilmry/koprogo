@@ -1,6 +1,8 @@
 # ADR 0068 : le contrat d'API est écrit d'abord, le code le rejoint
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences »,
+  avec les deux derniers des « Quatre trous corrigés », ajoutés le même jour. Les treize amendements sont décidés par délégation,
+  **à relire par le PO**, sauf D11 et D13 dans le premier, décidées par le PO
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software

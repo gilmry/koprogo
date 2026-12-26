@@ -1,14 +1,55 @@
 # Architecture : KoproGo 0.1.0
 
-- **Statut** : acceptée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
-  trois droits validés par le PO et les choix faits par délégation, sécurité comprise, puis après la validation
-  croisée. Les ADR 0064 à 0066 et 0068 à 0071 portent chacune leurs amendements datés
+- **Statut** : texte du 2026-12-24 (`e2252b45`) accepté par @gilmry ce jour-là. Modifié depuis, surtout par délégation :
+  ces changements sont **à relire par le PO**. Voir [ce que l'accord couvre](#ce-que-laccord-du-po-couvre)
 - **Date** : 2026-12-24
 - **Vient de** : [PRD](prd.md), [modèle de domaine](../domaine/modele-de-domaine.md),
   [contrat d'API](../../openapi/koprogo.openapi.json)
 - **Archétype** : application complète (écran et serveur) qui garde un état
 - **Décisions** : ADR [0062](../adr/0062-acp-souveraine-acces-par-qualite-ou-mandat.md) à
   [0071](../adr/0071-livraison-a-sluis.md), résumées en section 13
+
+## Ce que l'accord du PO couvre
+
+**Accepté par le PO le 2026-12-24** :
+
+- le texte de cette page au commit `e2252b45`, le seul que le PO a signé ;
+- ensuite, des décisions, inscrites dans [`PROJET.md`](../../PROJET.md) : la matrice des rôles avec ses quatre droits et la règle
+  S6, D1 à D14, et trois droits (l'administratrice confirme une délégation, et lit l'acte de vente à confirmer ; un copropriétaire
+  dépose sa requête signée). L'accord porte sur ces décisions, pas sur le texte qui les écrit ici.
+
+**Tout le reste des changements est décidé par délégation, à relire par le PO.** Aucun accord n'est inscrit pour eux. Sections
+changées de `e2252b45` à `9fe26224` :
+
+| Section | Depuis l'accord | Commits |
+|---|---|---|
+| 2. Domaine | changée | `6e26b186`, `51479420` |
+| 2. Quand l'argent compte | nouvelle | `51479420`, `b281dd2c`, `fc63849d` |
+| 2. Qui peut quoi | changée ; porte aussi des décisions du PO | de `4b9c9277` à `346b8721` |
+| 3. Application | changée | de `6e26b186` à `b7e03cf2` |
+| 4. Infrastructure du serveur | changée | de `6e26b186` à `67d95f2f` |
+| 4. Des gestes d'une même ACP, l'un après l'autre | nouvelle | de `b281dd2c` à `bc79f12d` |
+| 4. Six chemins particuliers | nouvelle | de `56d3c648` à `03a0b4ca` |
+| 5. Écran | changée | `56d3c648`, `b7e03cf2` |
+| 6. Infrastructure d'exploitation | changée | `56d3c648`, `d8746038` |
+| 7. Intégration continue | changée | de `6e26b186` à `9fe26224` |
+| 8. Surveillance | changée | `f5fd2473` |
+| 9. Données gardées | changée | de `6e26b186` à `d8746038` |
+| 9. Flux internes | changée | `f5fd2473` |
+| 9. Flux externes | changée | `6e26b186`, `56d3c648`, `d8746038` |
+| 9. Frontières de confiance | nouvelle | `6e26b186` |
+| 9. Segmentation | nouvelle | `24d299f0` |
+| 9. Le compte de l'ACP : les faits | nouvelle | de `6e26b186` à `03a0b4ca` |
+| 9 bis. La commande du serveur, et ses six parties | nouvelle | de `51479420` à `bc79f12d` |
+| 10. Menaces | changée | de `24d299f0` à `bc79f12d` |
+| 11. Tests | changée | `4b9c9277`, `6e26b186` |
+| 12. Du mot au code | changée | de `6e26b186` à `fc63849d` |
+| 13. Décisions | changée | `6e26b186`, `56d3c648` |
+| 14. Ce que la suite demandera | nouvelle | `6e26b186`, `56d3c648` |
+| 15. Ce qui reste ouvert | changée ; c'était la section 14 | de `6e26b186` à `346b8721` |
+
+Seules la section 1 et l'introduction de la section 9 sont restées telles quelles. Pour relire :
+`git diff e2252b45 9fe26224 -- docs/conception/architecture.md`. Chaque ADR dit dans son en-tête ce que sa signature couvre.
 
 ## 1. Vue d'ensemble
 

@@ -1,6 +1,7 @@
 # ADR 0069 : identité propre, second facteur, une clé par personne
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
+  Les onze amendements, jusqu'au 2026-12-25, sont décidés par délégation, **à relire par le PO**
 - **Date**: 2026-12-24
 - **Irréversible** : le format chiffré et la séparation des clés, dès la première donnée réelle
 - **Track**: Security / Legal-compliance

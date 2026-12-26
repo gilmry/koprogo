@@ -1,6 +1,8 @@
 # ADR 0070 : une petite comptabilité en centimes, remplaçable
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
+  Les huit amendements, jusqu'au 2026-12-25, sont décidés par délégation, **à relire par le PO**, sauf le point 1 du premier (D6),
+  décidé par le PO
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
 - **Related**: #1046, #1008, FR-030 à FR-036, règles C1 à C17

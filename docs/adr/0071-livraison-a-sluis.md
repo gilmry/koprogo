@@ -1,6 +1,7 @@
 # ADR 0071 : KoproGo livre une image, Sluis l'exploite
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé jusqu'au 2026-12-25, voir en fin de page
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
+  Les sept amendements, jusqu'au 2026-12-25, sont décidés par délégation, **à relire par le PO**
 - **Date**: 2026-12-24
 - **Irréversible** : le lien entre branches et environnements, une fois un environnement réel ouvert
 - **Track**: Infrastructure

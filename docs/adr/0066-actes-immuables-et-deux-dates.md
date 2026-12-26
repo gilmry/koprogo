@@ -1,6 +1,8 @@
 # ADR 0066 : un acte validé est immuable, et porte deux dates
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
+  L'amendement du même jour est décidé par délégation, **à relire par le PO**, sauf la trace d'une erreur de séance (D11), décidée
+  par le PO
 - **Date**: 2026-12-24
 - **Irréversible** : oui, dès la première donnée réelle
 - **Track**: Software / Legal-compliance

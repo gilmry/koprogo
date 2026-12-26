@@ -1,6 +1,7 @@
 # ADR 0064 : un seul programme, sur le kit Rust de Foyer
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24. Amendé le même jour, voir en fin de page
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
+  L'amendement du même jour est décidé par délégation, **à relire par le PO**, sauf D4 et D13, acceptées par le PO
 - **Date**: 2026-12-24
 - **Track**: Software
 - **Related**: #1046, [architecture](../conception/architecture.md), [PRD](../conception/prd.md) § 5, § 7 et § 10
