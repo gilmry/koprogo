@@ -43,3 +43,23 @@ Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
 
 - Les stories, la maquette, `PROJET.md` et `ROADMAP.md` : aux personas suivants. La trace de la maquette n'est pas rejouée.
 - Un juriste et un comptable n'ont rien confirmé. Rien n'est poussé.
+
+# 2026-12-26 : verrous, désignation d'un mandataire et effacement
+
+- **Base** : `29ceb3df`. **Demande** : aligner `securite.md` sur les règles et l'architecture écrites depuis `82acfb58`.
+
+## Fait
+
+- **SEC-009** : les fiches triées, puis les ACP triées. Une table neuve au § 5 reprend les tests de concurrence de l'ADR 0070 et leurs défauts,
+  dont ceux du courriel (SEC-020).
+- **Mandataire d'un lot** : aucun accès ouvert, fin dans trois cas, plus de vote ni d'appel ensuite, jamais de reprise.
+- **Effacement** : retenu par un titre ou une désignation, en cours ou à venir. Au rejeu après une restauration, il est refait sans être jugé.
+- § 6 : trois lignes mises à jour, une ligne pour l'ordre des verrous.
+- Citations à ajouter par le Scrum Master, dites dans la table du § 5 : SEC-003 en 2.5, 4.7 et 5.6 ; SEC-009 en 1.6 et 3.7.
+
+Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
+
+## Pas fait
+
+- Stories et maquette : aux personas suivants. Un juriste n'a rien confirmé.
+- Aucun test n'est joué : il n'y a pas de code. Rien n'est poussé.
