@@ -4,7 +4,7 @@
   avec la règle S6 ajoutée au § 2 le même jour. Les douze amendements, jusqu'au 2026-12-25, sont décidés par
   délégation, sauf les points 1 à 5 du premier, décidés par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le treizième dit ce que le PO a gardé et ce qu'il a retiré
+  Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Le quatorzième, du 2026-12-26, est décidé par délégation
 - **Date**: 2026-12-24
 - **Track**: Software / Security
 - **Related**: #1046, [ADR 0062](0062-acp-souveraine-acces-par-qualite-ou-mandat.md),
@@ -323,3 +323,47 @@ Décidé **par le PO**.
    à confirmer par un comptable et par un juriste.
 
 Qui constate une vente ou une correction ne la confirme toujours pas (C8).
+
+## Quatorzième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il précise le point 4 de la décision, pour le mandataire d'un lot (B3, C5) et pour l'effacement (A5).
+Aucune règle et aucun droit ne s'ajoute.
+
+1. **Une fiche tient en deux lignes**, sous la même clé : le nom, et les coordonnées. Une politique filtre des lignes, pas des colonnes.
+   Dans une ACP, le nom est visible si la personne y a, ou y a eu, un titre, ou si elle y est désignée mandataire d'un lot : désignation en
+   cours, à venir ou finie. Les coordonnées restent au titre seul. La politique de `personnes` ne change pas.
+2. **Qui lit ce nom** ne change pas : le cas d'usage le rend à qui lit déjà les titulaires de ce lot, ou l'appel. La personne désignée
+   n'obtient aucun accès.
+3. **Chercher une personne dans toutes les ACP** : une seule fonction du port `Depots` les parcourt une à une, dans la transaction du geste.
+   La commande du serveur et « Toutes mes données » vont déjà d'une ACP à l'autre ainsi. La portée posée n'ouvre que les titres, les
+   détentions, qui disent si une désignation est finie, et les désignations. Aucun `AccesAcp` n'est délivré.
+4. **Elle rend le moins possible** : pour l'effacement, retenu ou non, et la raison. Pour le geste sur un courriel et pour la commande,
+   qui lisaient « la liste des ACP » sans dire comment, les ACP où écrire. Cette liste reste dans le serveur.
+5. **Un parcours incomplet est une panne.** Chaque ACP relit sa propre ligne et répond. S'il en manque une, ou si une lecture
+   échoue, la transaction s'annule : 503, rien n'est effacé ni fermé. Rejoué après une restauration, un effacement n'est pas jugé
+   de nouveau et ne parcourt rien.
+
+| Chercher une personne dans toutes les ACP | Pour | Contre |
+|---|---|---|
+| Une fonction de la base qui échappe aux politiques | une seule requête | un passage à côté des politiques, à surveiller pour toujours |
+| Une politique qui montre à chacun ses propres lignes | rapide | ne dit pas si une désignation est finie : il faut les détentions des autres ; zéro ligne reste muet |
+| **Les ACP une à une (retenu)** | aucune politique contournée ; un manque se voit | une lecture par ACP, à mesurer |
+
+**Tests à écrire** avec l'incrément, sur PostgreSQL, avec le compte de l'application.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Mandataire d'un lot jamais titulaire dans l'ACP : désignation en cours, à venir, puis finie | un titulaire du lot lit son nom | une politique au titre seul ; ne regarder que la désignation en cours |
+| La même personne, ligne des coordonnées | aucune ligne, pour tout titre | ouvrir la fiche entière par la désignation |
+| Un copropriétaire d'un autre lot | le mandataire est absent de sa réponse | rendre tout nom que la base laisse lire |
+| La même personne se connecte et demande l'ACP | la réponse d'une ACP inconnue | ouvrir un accès par la désignation |
+| Un acte de l'ACP cite cette personne, sans titre | refusé, comme une personne inconnue | ouvrir aussi `personnes` par la désignation |
+| Son nom, demandé depuis une ACP où elle n'est rien | aucune ligne | oublier l'ACP dans la condition |
+| Effacement, avec un titre puis une désignation dans la dernière de trois ACP | refusé, avec la raison, sans nommer l'ACP ni le lot | chercher sans ACP posée ; s'arrêter à la première ACP ; ne chercher que là où la personne a un titre |
+| Une des ACP ne répond pas, ou la lecture y échoue | 503 ; la fiche, sa clé et les sessions restent | tenir zéro ligne pour « rien trouvé » ; passer à l'ACP suivante après une erreur |
+| Pendant le parcours, une pièce, un appel ou un vote est demandé | aucune ligne | poser la portée ordinaire de l'ACP |
+| Courriel d'un syndic changé, une ACP ne répond pas | 503 ; ni le courriel ni les annonces ne changent | annoncer aux seules ACP qui ont répondu |
+
+**Limite de la 0.1.0** : rien n'est éprouvé. Le temps du parcours se mesure avec l'incrément qui l'introduit.
+
+Source : [PostgreSQL, Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html).

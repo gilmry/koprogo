@@ -160,3 +160,23 @@ refus neuf « mandataire_de_lot », pas encore joué.
   correction confirmé depuis peut la finir. Choix technique, par délégation du PO.
 - Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` et `conception` verts, `maquette` rouge pour la trace périmée et trois
   refus pas encore joués. Rien n'est poussé.
+
+# 2026-12-26 : le nom d'un mandataire, et chercher une personne dans toutes les ACP
+
+- **Base** : `f6ef063c`. **Demande** : deux endroits où l'architecture contredisait une règle écrite, signalés par l'architecte sécurité.
+
+## Fait
+
+- Les deux constats sont justes. `architecture.md`, § 4 et 9 bis, et quatorzième amendement de l'ADR 0065, avec tests et défauts.
+- **Nom d'un mandataire** : visible dans l'ACP par la désignation, sans ses coordonnées. La fiche tient pour cela en deux lignes.
+- **Effacement** : les ACP se parcourent une à une. La réponse est « retenu ou non, et la raison ». Un parcours incomplet est une panne.
+- Le geste sur le courriel et la commande lisaient « la liste des ACP » sans dire comment : ils prennent le même parcours.
+- Choix techniques, par délégation du PO. Aucune règle, aucun droit et aucune route ne change.
+
+Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` vert. `conception` **rouge**, pour une seule cause, déjà dans `f6ef063c` :
+`securite.md` écrit deux noms d'exemple, « mandataire_de_lot » et « titre_en_cours », comme des codes. Ses autres contrôles sont verts.
+`maquette` rouge pour la trace périmée et trois refus pas encore joués.
+
+## Pas fait
+
+- `securite.md` et stories : aux personas suivants. Rien n'est éprouvé : il n'y a pas de code. Rien n'est poussé.

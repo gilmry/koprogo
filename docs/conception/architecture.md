@@ -351,6 +351,11 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
 - **`personnes` et `fiches`** n'ont pas d'`acp_id`, mais ont leur politique de lignes. Dans une ACP, une ligne est
   visible si la personne y a, ou y a eu, un titre inscrit. Hors d'une ACP, chacun voit la sienne, et
   l'administratrice celles du registre. La connexion lit un compte par l'empreinte du courriel, jamais une fiche.
+- **Une fiche tient en deux lignes**, sous la même clé : le nom, et les coordonnées. Dans une ACP, la ligne du nom est visible aussi
+  si la personne y est désignée mandataire d'un lot, que la désignation soit en cours, à venir ou finie (B3, C5). Celle des
+  coordonnées reste au titre seul. La base permet de lire ce nom, elle ne dit pas à qui le montrer : le cas d'usage le rend comme celui
+  des titulaires, selon la [matrice](matrice-des-roles.md). La personne désignée n'en reçoit aucun accès (T1).
+  La politique de `personnes` ne change pas : être désignée ne rend pas une personne citable dans les actes de l'ACP.
 - **Identifiant d'une personne** : aléatoire (UUID version 4). Une version datée dirait à toutes les ACP quand la
   personne a été inscrite. Les autres objets gardent un identifiant daté. Aucun identifiant ne donne un droit
   ([RFC 9562](https://www.rfc-editor.org/rfc/rfc9562.html), § 8).
@@ -401,7 +406,15 @@ l'ACP.
 - **La demande nomme les fiches**, constat ou titre préparé compris : l'écran les a lues avant. Les verrous pris, le geste relit le
   constat, le titre préparé et les fiches. Constat remplacé, ou fiche effacée entre-temps : 409 `etat_change`. Rien n'est écrit, et
   aucun autre verrou n'est pris. Une fiche qui a changé de nom ou de courriel se compare telle qu'elle est alors.
-- **L'effacement** cherche un titre ou une désignation de mandataire en cours ou à venir, une fois la fiche verrouillée. S'il en trouve : 422
+- **Chercher une personne dans toutes les ACP.** Sans ACP posée, la base ne rend aucune ligne, et zéro ligne ne prouve rien. Une seule
+  fonction du port `Depots` parcourt donc toutes les ACP inscrites. Elle pose chacune à son tour, dans la transaction du geste, avec une
+  portée qui n'ouvre que les titres, les détentions et les désignations. Aucun accès à une ACP n'est délivré
+  ([ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#quatorzième-amendement-du-2026-12-26)).
+- **Ce que ce parcours rend** : pour l'effacement, retenu ou non, et la raison. Pour la liste des ACP d'un courriel ou de la commande du
+  serveur, les ACP où écrire, et rien de plus. Aucun lot, aucune date, aucun nom.
+- **Un parcours incomplet est une panne**, jamais un « rien trouvé ». Chaque ACP inscrite doit avoir répondu. S'il en manque une, la
+  transaction s'annule et la réponse est 503 : rien n'est effacé, aucune session n'est fermée, rien n'est annoncé.
+- **L'effacement** cherche ainsi, dans toutes les ACP, un titre ou une désignation de mandataire en cours ou à venir, une fois la fiche verrouillée. S'il en trouve : 422
   `regle_non_respectee`, et `raison` dit laquelle des deux causes joue, « titre_en_cours » ou « mandataire_de_lot » (A5).
 - **Finir une désignation ne prend pas la fiche du mandataire.** La confirmation ne lit ni n'écrit cette fiche, et elle ne fait que
   libérer. L'effacement qui la croise voit la désignation encore en cours et il est refusé, ou finie et il passe. Une fiche ne se
@@ -966,7 +979,7 @@ ou un autre titre.
 - **Deux lancements en même temps** : la base n'accepte qu'une seule « première administratrice ». Le second est refusé et
   ne laisse aucune fiche. Pour un retrait, le second trouve un second facteur déjà retiré : refusé, rien n'est annoncé. Pour
   une fermeture, il trouve un compte qui n'est plus ouvert : de même.
-- **Dans plusieurs ACP** : la transaction prend le verrou de la fiche, puis lit la liste des ACP. Elle ouvre l'accès à une ACP, la
+- **Dans plusieurs ACP** : la transaction prend le verrou de la fiche, puis lit la liste des ACP, par le parcours du § 4. Elle ouvre l'accès à une ACP, la
   verrouille, y écrit, puis passe à la suivante, dans l'ordre de leurs identifiants (§ 4). Une fermeture y écrit
   trois choses, et rien d'autre : l'annonce, la fin de l'accord de convocation, le retrait des liens de vente. Elle n'y lit
   que ces liens et la liste à relire. Retirer une pièce n'ouvre que l'ACP de cette pièce, et n'y lit que son empreinte, sa taille et
