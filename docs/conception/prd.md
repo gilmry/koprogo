@@ -2128,6 +2128,10 @@ lots.
     adresse afin de poster une convocation (FR-008). (Décidé par délégation du PO)
   - Un effacement est refusé tant qu'un titre est en cours. Refusé, il ne ferme rien. Ensuite, la fiche est
     effacée et les actes gardent l'identifiant.
+    - Être le mandataire désigné d'un lot (FR-013) le retient aussi, même sans en être titulaire.
+      L'effacement passe une fois un autre mandataire désigné, ou la désignation finie (FR-043). Le refus
+      dit laquelle des deux causes joue, et quoi faire. (Décidé par délégation du PO, à confirmer par un
+      juriste)
     - Le demander est un geste sensible (FR-003). (Décidé par délégation du PO)
     - Réussi, il ferme aussitôt toutes les sessions de la personne, sur tous ses appareils. Ses liens, ses
       codes et son second facteur ne servent plus. Tout se fait d'un seul coup, et la réponse est la
@@ -2167,7 +2171,8 @@ lots.
   - `@negative` : effacement par un copropriétaire en titre ; journal absent, illisible ou avec un rang
     manquant après une restauration, le rejeu échoue, le dit, et le service ne rouvre pas ; un geste de la
     commande est dans la liste et n'est pas confirmé : le service ne rouvre pas ; effacement refusé, les
-    sessions restent ouvertes.
+    sessions restent ouvertes ; Nadia, sans titre en cours mais mandataire désignée du lot C2, demande son
+    effacement : c'est refusé, et le refus dit qu'un autre mandataire est à désigner.
   - `@edge` : nom présent dans un PV, l'effacement passe et la réponse dit que ce nom reste, et pourquoi ;
     sauvegarde d'avant un effacement et d'avant une fermeture, les deux sont rejoués ; journal rejoué deux
     fois, même résultat ; adresse d'Omar corrigée après la sauvegarde, sa fiche est dans la liste, le
@@ -2180,7 +2185,8 @@ lots.
     un nouveau constat ; mot de passe de Paul changé depuis, il passe par « mot de passe oublié » ; second
     facteur de Bruno retiré ou remplacé depuis, il en prépare un nouveau ; courriel de Nadia changé depuis,
     sa fiche n'en a plus, Sofia en saisit un autre et le nouveau lien ouvre le compte ; courriel de Sofia
-    changé depuis, la commande le ressaisit.
+    changé depuis, la commande le ressaisit ; Ève désignée ensuite mandataire de C2 à la place de Nadia, la
+    même demande d'effacement passe.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
     remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
     restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; un
@@ -2668,6 +2674,8 @@ met à jour ni ne se supprime en SQL.
 - Le dossier remis ne contient pas les adresses des participants (FR-042, M6, question 45).
 - Sans syndic, qui convoque lit l'adresse des seules personnes à qui poster un recommandé (FR-008, M21,
   question 46).
+- Être le mandataire désigné d'un lot retient l'effacement, même sans titre en cours (FR-045, A5, B3,
+  question 47).
 - Les délais se comptent en jours calendrier, à l'heure de Bruxelles.
 
 ### À confirmer par un comptable

@@ -61,3 +61,28 @@ Aucune règle, aucun droit, aucune route ne change. Les tables de la matrice ne 
   suivants s'en chargent. La trace de la maquette n'est pas rejouée.
 - Un juriste et un comptable n'ont rien confirmé.
 - Rien n'est poussé.
+
+# 2026-12-26 : Product Manager, effacement et mandataire d'un lot
+
+Base : `6138553f`. Demande de la coordination, par délégation du PO : être le mandataire désigné d'un lot retient l'effacement, comme un
+titre en cours. À confirmer par un juriste.
+
+## Fait
+
+- **Modèle** : A5, B3 et question 47 au juriste. **PRD** : FR-045 (règle, un `@negative`, un `@edge`) et la liste à confirmer.
+- **Contrat** : le refus 422 de `POST /moi/effacement` a deux exemples nommés, `titre_en_cours` (texte inchangé) et `mandataire_de_lot`.
+  Aucune route, aucun droit nouveau.
+- **Gate `conception`** : ces deux exemples sont exigés. **Matrice** : le texte sous la table le dit.
+
+## Comment c'est mesuré
+
+- Ni le modèle ni le PRD ne disaient le contraire : chaque « mandataire » et chaque « effacement » ont été relus.
+- Le contrôle a été ajouté d'abord : rouge, deux exemples attendus. Puis le contrat.
+- `bash harness/ci.sh` : `secrets` et `conception` verts. `maquette` rouge pour sa trace périmée, qui ne connaît pas encore le nouveau
+  refus.
+
+## Pas fait
+
+- La fin d'une désignation n'est écrite que pour deux cas : un autre mandataire désigné (B3), et un mandataire retiré des titulaires par
+  une correction (C8). Rien ne dit ce qu'elle devient à la vente du lot, ni quand un seul titulaire reste. À trancher.
+- Stories, `architecture.md`, `securite.md`, maquette et site : aux personas suivants. Rien n'est poussé.

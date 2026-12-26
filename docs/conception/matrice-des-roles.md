@@ -362,6 +362,8 @@ seule chose. Une fois le compte ouvert, la personne seule change son courriel et
 
 **Demander l'effacement** : avec un code récent. Réussi, il ferme aussitôt toutes les sessions de la personne ; ses liens, ses
 codes et son second facteur ne servent plus. Refusé, il ne ferme rien. La réponse dit ce qui reste, et pourquoi (A5).
+Être le mandataire désigné d'un lot (B3) le retient aussi, même sans titre en cours. (Décidé par délégation du PO, à confirmer par
+un juriste)
 
 **Chercher une personne** : entre plusieurs personnes du même nom, l'administratrice, et elle seule, lit la commune de chacune.
 Sans homonyme, la commune est absente. Ni rue, ni code postal, ni courriel, ni téléphone, ni date de naissance (A5). Un

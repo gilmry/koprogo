@@ -884,7 +884,7 @@
           "Titres et accès"
         ],
         "summary": "Demander l'effacement de ma fiche",
-        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien (A5).",
+        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien. Un titre en cours le retient, comme la désignation en cours de mandataire d'un lot, même sans en être titulaire (A5, B3).",
         "x-exigences": [
           "FR-045"
         ],
@@ -951,17 +951,33 @@
             }
           },
           "422": {
-            "description": "Un titre est encore en cours.",
+            "description": "Un titre, ou une désignation de mandataire d'un lot, est encore en cours.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "Un titre est encore en cours.",
-                  "action": "Attendez sa fin.",
-                  "regle": "A5"
+                "examples": {
+                  "titre_en_cours": {
+                    "summary": "Un titre est encore en cours",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "titre_en_cours",
+                      "message": "Un titre est encore en cours.",
+                      "action": "Attendez sa fin.",
+                      "regle": "A5"
+                    }
+                  },
+                  "mandataire_de_lot": {
+                    "summary": "La personne est encore mandataire d'un lot",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "mandataire_de_lot",
+                      "message": "Vous êtes encore le mandataire désigné d'un lot. Rien n'est effacé.",
+                      "action": "Demandez aux titulaires de ce lot d'en désigner un autre par écrit. Recommencez quand l'administratrice l'a inscrit.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }

@@ -321,6 +321,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     liens, ses codes et son second facteur ne servent plus. Tout se fait d'un seul coup, et la réponse est la
     dernière rendue. Refusé, il ne ferme rien. Rejoué après une restauration (S5), il ferme aussi les
     sessions. (Décidé par délégation du PO)
+  - **Ce qui retient un effacement** : un titre en cours. Être le mandataire désigné d'un lot (B3) le
+    retient aussi, même sans en être titulaire. L'effacement passe une fois un autre mandataire désigné, ou
+    la désignation finie (C8). Le refus dit laquelle des deux causes joue. (Décidé par délégation du PO, à
+    confirmer par un juriste)
   - **Ce qui reste après un effacement** : la réponse le dit, avec la raison. Le nom écrit dans un PV reste :
     le PV est un acte validé (A1), et la question est posée au juriste. (Décidé par délégation du PO, à
     confirmer par un juriste)
@@ -437,13 +441,13 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Gardé par le PO 
       délégation du PO)
     - Un lot dont les titulaires ont été constatés à part les garde quand ceux de son lot d'origine sont
       corrigés. (Décidé par délégation du PO)
-- **B3.** Un lot en indivision ou démembré (usufruit, emphytéose, superficie, usage,
-  habitation) désigne un seul mandataire. Sinon sa participation est suspendue.
-  (Loi, 3.87 § 1er) L'administrateur l'inscrit, sur l'écrit des titulaires. (PO) S'il change
-  après la convocation, le nouveau vote et la convocation reste valable. (Décidé par délégation
-  du PO, à confirmer par un juriste) Chaque inscription d'un mandataire est annoncée à chaque titulaire du
-  lot. L'administrateur ne s'inscrit jamais lui-même comme mandataire : un autre le fait (S3). (Décidé par
-  délégation du PO)
+- **B3.** Un lot en indivision ou démembré (usufruit, emphytéose, superficie, usage, habitation) désigne un
+  seul mandataire. Sinon sa participation est suspendue. (Loi, 3.87 § 1er) L'administrateur l'inscrit, sur
+  l'écrit des titulaires. (PO) S'il change après la convocation, le nouveau vote et la convocation reste
+  valable. (Décidé par délégation du PO, à confirmer par un juriste) Chaque inscription d'un mandataire est
+  annoncée à chaque titulaire du lot. L'administrateur ne s'inscrit jamais lui-même comme mandataire : un
+  autre le fait (S3). (Décidé par délégation du PO) Tant que cette désignation est en cours, les données du
+  mandataire ne s'effacent pas (A5). (Décidé par délégation du PO, à confirmer par un juriste)
 - **B4.** En cas d'usufruit, les titulaires répondent ensemble des charges.
   (Loi, 3.86 § 3)
 - **B5.** Chaque lot dit s'il est une cave, un garage ou un parking : la loi ne les
@@ -1419,6 +1423,8 @@ La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
     participants ? La loi parle de l'ensemble du dossier de la gestion, sans citer cette liste. (M6)
 46. Sans syndic, la personne qui convoque au nom du conseil, ou le président de la dernière assemblée, peut-elle
     lire l'adresse de ceux à qui poster un recommandé ? (M7, M21)
+47. Une personne n'a plus de titre, mais reste le mandataire désigné d'un lot. Peut-on refuser d'effacer ses
+    données tant que cette désignation dure ? Et si aucun autre mandataire n'est désigné ? (A5, B3)
 
 ## 14. Pour le comptable
 

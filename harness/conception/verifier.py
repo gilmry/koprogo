@@ -167,6 +167,10 @@ EXEMPLES_EXIGES = {
     "POST /acps/{acp}/lots/{lot}/mandataire": {
         "403 mandataire_pour_soi": "titre_insuffisant",
     },
+    "POST /moi/effacement": {
+        "422 titre_en_cours": "regle_non_respectee",
+        "422 mandataire_de_lot": "regle_non_respectee",
+    },
     "POST /acps/{acp}/ventes/{vente}/transfert": {
         "demande correction": None,
         "201 correction": None,
