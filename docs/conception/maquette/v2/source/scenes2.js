@@ -45,7 +45,7 @@ SCENES.push(
   { id: "lots-bruno", lot: "2", stories: ["2.4", "2.7"], parcours: [1, 9], qui: "bruno", page: "lots", titre: "Bruno lit les lots", dit: "Les gestes du syndic sont rangés dans chaque lot. Il demande la liste des participants.", joue: ["participants"] },
   { id: "lots-karim", lot: "2", stories: ["2.4"], parcours: [4, 10], qui: "karim", page: "lots", titre: "Karim lit les lots", dit: "Les quotités partagent les charges." },
   { id: "lots-anne", lot: "2", stories: ["2.4"], qui: "anne", page: "lots", titre: "Anne lit les lots", dit: "Sa délégation permet de lire les comptes, donc les lots." },
-  { id: "lots-depannage", lot: "2", stories: ["2.4"], qui: "sofia", page: "lots", depannage: true, lectures: { get_acps_acp: "@acp_depannage" }, titre: "Les lots, pendant un dépannage", dit: "Tout se lit, rien ne s'écrit." },
+  { id: "lots-depannage", lot: "2", stories: ["2.4"], qui: "sofia", page: "lots", depannage: true, lectures: { get_acps_acp: "@acp_depannage" }, titre: "Les lots, pendant un dépannage", dit: "Les lots se lisent, rien ne s'écrit." },
   { id: "lots-vides", lot: "2", stories: ["2.2"], qui: "sofia", page: "lots", lectures: NEUVE, titre: "Aucun lot encore", dit: "L'acte de base n'est pas validé." },
   { id: "titulaires", lot: "2", stories: ["2.4"], parcours: [1], qui: "sofia", page: "lots", modele: MOITIES(2), lectures: { get_acps_acp_lots: "@lots_c2_sans", get_personnes: "@personnes_eve_marc" }, titre: "Sofia inscrit Ève et Marc", dit: "En indivision, une moitié chacun. Le lot attend ensuite une ou un mandataire.",
     gestes: { titulaires: { apres: { get_acps_acp_lots: "@lots_c2_suspendu" } } }, joue: ["titulaires"] },

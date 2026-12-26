@@ -118,7 +118,7 @@ function comptes() {
     ${e.frais_extraordinaires.length > 0 && h`<section><h2>Les travaux</h2>${e.frais_extraordinaires.map(travaux)}</section>`}
     ${e.etat === "clos" && e.regularisations && h`<section><h2>Rendu à la clôture</h2>${tableauLots(e.regularisations)}</section>`}
     ${!copro && e.soldes.length > 0 && h`<section>${ligneOuverte("Lot par lot", "", "Ce que chacun doit, ou a payé de trop", "", tableauLots(e.soldes))}</section>`}
-    <section><h2>Tout lire</h2><ul class="liste">${Object.entries(SOUS_PAGES).map(([v, [nom, dit]]) => h`<li><a href="${lienVers("comptes", v)}">${nom}</a><span class="petit">${dit}</span></li>`)}${peut("get_acps_acp_pieces") && h`<li><a href="${lienVers("dossier", "releve_bancaire")}">Relevés bancaires</a><span class="petit">Au dossier, tels que la banque les donne</span></li>`}</ul></section></div>`;
+    <section><h2>Lire les comptes</h2><ul class="liste">${Object.entries(SOUS_PAGES).map(([v, [nom, dit]]) => h`<li><a href="${lienVers("comptes", v)}">${nom}</a><span class="petit">${dit}</span></li>`)}${peut("get_acps_acp_pieces") && h`<li><a href="${lienVers("dossier", "releve_bancaire")}">Relevés bancaires</a><span class="petit">Au dossier, tels que la banque les donne</span></li>`}</ul></section></div>`;
 }
 /** Entre la fin d'une année et sa clôture, deux années sont ouvertes. L'écran dit toujours laquelle on lit. */
 function lesAnnees(a, e) {

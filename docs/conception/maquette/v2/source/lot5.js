@@ -22,7 +22,7 @@ function lesPieces() {
 FAIRE.suite = () => { etat.suite = true; note(PIECES, reponseDe(PIECES, etat.scene.suite)); dessine(); };
 const DIT_DU_DOSSIER = {
   conseil: "Le syndic sait quand vous ouvrez une pièce de gestion.",
-  comptable: "Vous voyez les pièces des comptes.",
+  comptable: "Vous voyez les pièces des comptes, sauf celles d'un remboursement.",
   admin: "Vous voyez les pièces que vous avez déposées, et celle d'un titre qui attend votre confirmation.",
 };
 const taille = (o) => o < 1e6 ? `${Math.max(1, Math.round(o / 1e3))} ko` : `${(o / 1e6).toFixed(1).replace(".", ",")} Mo`;

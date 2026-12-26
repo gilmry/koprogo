@@ -58,7 +58,7 @@ const MOTS = {
 };
 // Ce que chaque rôle peut attendre de son accueil. Le reste vient des droits rendus par le serveur.
 const ROLES = {
-  copro: "Vous lisez tout ce qui concerne l'immeuble, et votre part.",
+  copro: "Vous lisez les charges, les pièces communes, les assemblées et votre part.",
   conseil: "Vous suivez le travail du syndic, pièces à l'appui.",
   commissaire: "Vous contrôlez les comptes. Vous lisez, vous ne modifiez rien.",
   syndic: "Vous tenez l'immeuble : assemblée, comptes, dossier.",
