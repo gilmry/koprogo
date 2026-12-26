@@ -846,37 +846,40 @@ première table de ce paragraphe, et dans les précisions.
 
 | Exigence | Menace, en bref | Stories qui la citent | À ajouter |
 |---|---|---|---|
-| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.6, 1.8, 1.16, 1.20, 2.5, 2.10, 3.2, 3.3, 3.5, 3.6, 3.8, 4.12, 4.15, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.14, 5.17, 5.19, 5.22, 6.3, 6.4, 6.6, 6.7, 6.11, 6.13, 6.14, 6.17, 6.18, 6.19, 6.21, 6.25, 6.26, 6.27, 6.29 | rien |
-| SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 2.5, 4.3, 4.5, 4.7, 5.2, 5.15, 5.20, 6.10, 6.16 | rien |
-| SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 2.5, 2.8, 4.2, 4.3, 4.7, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.30 | 4.5 |
-| SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4 | rien |
-| SEC-005 | garder une session volée | 1.1, 1.2, 1.4, 1.13, 1.14, 1.17, 3.7 | 1.3, 1.6, 1.9, 1.10, 1.16, 2.4, 3.4, 4.15, 6.5, 6.12 |
-| SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 3.4 | rien |
-| SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 2.2, 2.3, 2.9, 2.10, 2.11, 3.2, 3.7, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29 | rien |
+| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.6, 1.8, 1.16, 1.20, 1.33, 2.5, 2.10, 3.2, 3.3, 3.5, 3.6, 3.8, 3.13, 4.12, 4.15, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.14, 5.17, 5.19, 5.22, 6.3, 6.4, 6.6, 6.7, 6.11, 6.13, 6.14, 6.17, 6.18, 6.19, 6.21, 6.25, 6.26, 6.27, 6.29 | rien |
+| SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 2.5, 3.13, 4.3, 4.5, 4.7, 5.2, 5.15, 5.20, 6.10, 6.16 | rien |
+| SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 2.5, 2.8, 3.9, 4.2, 4.3, 4.5, 4.7, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.30 | rien |
+| SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4, 1.30 | rien |
+| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.23, 1.29, 1.30, 2.4, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 4.15, 6.5, 6.12, 6.15 | rien |
+| SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 1.30, 1.31, 3.4, 3.10 | rien |
+| SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 2.2, 2.3, 2.9, 2.10, 2.11, 3.2, 3.7, 3.12, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29, 6.31 | rien |
 | SEC-008 | couper la fin de la chaîne | 0.7, 3.2 | rien |
-| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 2.2, 2.3, 2.4, 2.5, 2.10, 2.11, 3.7, 5.4, 5.9, 5.17, 5.18, 5.20, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30 | 4.9, 6.5 |
+| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 1.29, 1.32, 1.33, 2.2, 2.3, 2.4, 2.5, 2.10, 2.11, 3.7, 3.10, 3.13, 4.9, 4.16, 5.4, 5.9, 5.17, 5.18, 5.20, 6.5, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30 | rien |
 | SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 5.3, 5.15, 5.16 | rien |
 | SEC-011 | changer l'IBAN d'un fournisseur | 5.3, 5.5, 5.14 | rien |
 | SEC-012 | déposer un fichier piégé | 1.5, 3.1, 3.6 | rien |
 | SEC-013 | deviner ou faire suivre un lien | 1.14, 6.4, 6.5 | rien |
-| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.26, 1.27, 1.28, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 3.1, 3.2, 3.6, 4.3, 4.9, 4.10, 4.11, 5.9, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.23, 6.24, 6.27 | 1.25 |
-| SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.20, 1.21, 1.22, 1.25, 1.27, 2.7, 2.9, 3.3, 3.4, 3.6, 3.7, 3.8, 4.4, 5.10, 5.14, 5.21, 6.2, 6.5, 6.7, 6.28, 6.29 | rien |
+| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.33, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 3.1, 3.2, 3.6, 3.9, 4.3, 4.9, 4.10, 4.11, 5.9, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.23, 6.24, 6.27 | rien |
+| SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.20, 1.21, 1.22, 1.25, 1.27, 1.31, 2.7, 2.9, 3.3, 3.4, 3.6, 3.7, 3.8, 4.4, 5.10, 5.14, 5.21, 6.2, 6.5, 6.7, 6.28, 6.29 | rien |
 | SEC-016 | faire agir une personne à son insu | 1.1 | rien |
-| SEC-017 | épuiser le serveur | 0.2, 0.7, 1.8, 3.1, 3.5, 4.12, 5.11, 6.7 | rien |
-| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.24, 1.27, 1.28, 2.2, 2.4, 2.5, 2.6, 3.4, 3.7, 4.4, 5.6, 5.14, 6.2, 6.5, 6.10, 6.12, 6.14, 6.15, 6.20, 6.21, 6.24 | rien |
+| SEC-017 | épuiser le serveur | 0.2, 0.7, 1.8, 1.31, 3.1, 3.5, 4.12, 5.11, 6.7 | rien |
+| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.24, 1.27, 1.28, 1.30, 2.2, 2.4, 2.5, 2.6, 3.4, 3.7, 3.10, 4.4, 5.6, 5.14, 6.2, 6.5, 6.10, 6.12, 6.14, 6.15, 6.20, 6.21, 6.24 | rien |
 | SEC-019 | changer le compte de l'ACP | 2.6, 5.6, 5.13, 5.22 | rien |
-| SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 0.3, 1.3, 1.6, 1.14, 1.16, 1.20, 1.26, 1.27, 2.4, 2.5, 3.4, 3.8, 4.3, 5.14, 5.19, 6.10, 6.12, 6.15, 6.20, 6.23, 6.24, 6.28 | 1.9, 1.13, 1.15, 1.22, 1.23, 3.7, 4.9, 6.16 |
+| SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 0.3, 1.3, 1.6, 1.9, 1.13, 1.14, 1.15, 1.16, 1.20, 1.22, 1.23, 1.26, 1.27, 1.33, 2.4, 2.5, 3.4, 3.7, 3.8, 3.9, 3.11, 4.3, 4.9, 4.16, 5.14, 5.19, 6.10, 6.12, 6.15, 6.16, 6.20, 6.23, 6.24, 6.28 | rien |
 | SEC-021 | rejouer la demande d'un autre | 0.3 | rien |
 | SEC-022 | faire exécuter un texte | 0.2, 3.3, 4.1, 4.9, 5.9 | rien |
 | SEC-023 | falsifier un vote, ou lire celui d'un voisin | 1.10, 4.7, 4.9, 4.14 | rien |
-| SEC-024 | faire revenir ce qui était effacé | 0.6, 1.17, 1.25, 3.7, 6.7 | rien |
+| SEC-024 | faire revenir ce qui était effacé | 0.6, 1.17, 1.25, 3.7, 3.9, 3.11, 3.12, 6.7 | rien |
 | SEC-025 | obtenir un secret ou une clé | 0.5, 0.6, 0.7 | rien |
 | SEC-026 | entrer par une dépendance | 0.1, 0.7 | rien |
-| SEC-027 | taire ou noyer une annonce grave | 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.21, 1.22, 1.26, 1.28, 2.3, 2.5, 2.6, 2.11, 3.3, 3.8, 4.10, 5.12, 5.14, 5.19, 6.20 | rien |
+| SEC-027 | taire ou noyer une annonce grave | 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.21, 1.22, 1.26, 1.28, 1.32, 2.3, 2.5, 2.6, 2.11, 3.3, 3.8, 4.10, 5.12, 5.14, 5.19, 6.20 | rien |
 | SEC-028 | ouvrir un flux non prévu | 0.7 | rien |
 
-Citations relevées dans les 120 stories le 2026-12-26, après la septième passe du Scrum Master. La fin d'une désignation de
-mandataire est la story 6.30. La fermeture d'un accès
+Citations relevées dans les 132 stories le 2026-12-26, après la huitième reprise. La fin d'une désignation de
+mandataire est la story 6.30. La session de qui agit est la story 1.29, le compte relu à la connexion la 1.30, la demande de mot de passe
+gardée la 1.31, les titres relus sous chaque verrou la 1.32. Une fiche effacée est refusée en 3.9, l'effacement envoyé avec un autre geste
+est en 3.10, son retour après une restauration en 3.11, sa réponse en 3.12, ce qui le retient en 3.13. Un PV qui nomme une personne effacée
+est en 4.16, l'ordre des titulaires en 6.31. La fermeture d'un accès
 est la story 1.14, la clôture d'un titre la 1.24, la relecture de ce qu'un accès fermé a fait la 1.18, le départ d'une
 administratrice la 1.19 et sa fiche la 1.27. Le courriel d'une fiche est la story 1.16, son adresse la 1.20, son nom la 1.22, le
 courriel d'un syndic la 1.26. Une pièce s'efface en 1.21. Après une restauration, le journal se rejoue en 1.17 et les gestes de la

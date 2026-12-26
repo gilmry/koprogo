@@ -120,10 +120,10 @@ Incrément 4. Les moments où tout se perd d'habitude.
 
 ### 6.5 : Ouvrir un dossier au notaire
 - **En tant que** notaire, **je veux** un lien vers le dossier, **afin de** préparer l'acte sans compte.
-- **Exigences** : FR-043, FR-015, FR-050, SEC-013, SEC-015, SEC-018
+- **Exigences** : FR-043, FR-015, FR-050, SEC-005, SEC-009, SEC-013, SEC-015, SEC-018
 - **Points d'API** : `POST /acps/{acp}/ventes/{vente}/lien`, `DELETE /acps/{acp}/ventes/{vente}/lien`, `GET /liens/{jeton}`
 - **Après** : 6.9, 2.7, 1.14, 1.21
-- **Couches** : toutes · **Taille** : M
+- **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/lots` : créer, montrer une fois, retirer un lien. `/lien#jeton` : dossier du notaire ; lien
   fini, retiré ou inconnu, même page : « Ce lien ne s'ouvre pas, ou plus. Demandez un nouveau lien au syndic. » ;
   pièce retirée.
@@ -136,14 +136,21 @@ Incrément 4. Les moments où tout se perd d'habitude.
     il ne change pas.
   - `@edge` : lien demandé pour trente jours, accepté, pour trente et un, refusé ; nouveau lien, l'ancien s'éteint ;
     pièce ajoutée ou information complétée après la création, absente du dossier ; accès de Bruno fermé, les liens
-    créés sous cet accès sont refusés dans chacune de ses ACP, et celui de Claire sert encore.
+    créés sous cet accès sont refusés dans chacune de ses ACP, et celui de Claire sert encore ; lien créé et un
+    autre geste, à deux connexions, dans les deux ordres : accès de Bruno fermé d'abord, 401 `non_connecte` et aucun
+    lien, le lien d'abord, il est retiré et reçoit 404 ; mot de passe posé d'abord, 401, le lien d'abord, il sert
+    encore ; titre clos d'abord, 403 `titre_insuffisant`, le lien d'abord, il sert jusqu'à sa fin ou son retrait ;
+    dossier changé pendant que la création attend : 409 `etat_change`, et aucun lien.
   - `@security` : jeton deviné ou modifié ; pièce d'un autre dossier refusée ; sans demande du notaire, aucun nom de
     participant ; après une ouverture, puis une erreur, le jeton est cherché dans tous les journaux et n'y est pas ;
     un code de plus de quinze minutes ne crée aucun lien ; une pièce retirée par la commande (1.21) ne s'ouvre plus
-    par un lien créé avant. Défauts à remettre : écrire le chemin entier dans le journal des erreurs ; accepter un
-    lien sans fin ; distinguer un lien expiré, retiré ou inconnu ; créer un lien sans regarder l'âge du code ;
-    relire le dossier à l'ouverture ; ne retirer les liens d'un accès fermé que dans la première ACP ; retirer tous
-    les liens de l'ACP ; servir la pièce depuis le contenu figé.
+    par un lien créé avant ; lien créé, titre de Bruno clos, puis son accès fermé : le lien est refusé, sans annonce
+    dans cette ACP. Défauts à remettre : écrire le chemin entier dans le journal des erreurs ; accepter un lien sans
+    fin ; distinguer un lien expiré, retiré ou inconnu ; créer un lien sans regarder l'âge du code ; relire le
+    dossier à l'ouverture ; ne retirer les liens d'un accès fermé que dans la première ACP ; retirer tous les liens
+    de l'ACP ; servir la pièce depuis le contenu figé ; ne prendre que l'ACP ; ne pas relire la session, le titre,
+    puis le dossier ; lister les liens avant le verrou de la fiche ; retirer un lien pour un mot de passe posé ou un
+    titre clos ; ne parcourir que les ACP où un titre compte.
 - **Note** : la page lit le jeton après « # ». Le masquage par l'entrée dépend de Sluis (ADR 0071) : il se prouve en
   recette, pas ici.
 
@@ -152,7 +159,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
   décision ancienne.
 - **Exigences** : FR-044, SEC-001, SEC-003
 - **Points d'API** : aucun nouveau, les lectures acceptent une date
-- **Après** : 6.3, 6.21, 2.11
+- **Après** : 6.3, 6.21, 6.31, 2.11
 - **Couches** : application, adapter, écran · **Taille** : M
 - **Écran** : `/acp/:id/lots` et `/titres` : choisir une date, bandeau « état du », corrections signalées ; date
   d'avant l'inscription.
@@ -163,9 +170,11 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@negative` : date future : c'est refusé et aucun état n'est rendu ni changé.
   - `@edge` : date d'avant l'inscription, rien à montrer, et l'écran le dit ; jour d'un changement de syndic, les
     deux titres se lisent avec leurs dates ; premiers titulaires corrigés depuis, l'état du 12 mars montre la bonne
-    personne et signale la correction.
-  - `@security` : la lecture passée suit les droits d'aujourd'hui : Nadia, qui a vendu, ne lit pas l'ACP à une date où
-    elle détenait A2. Défaut à remettre : chercher le titre à la date demandée au lieu d'aujourd'hui.
+    personne et signale la correction ; lot lu à une date d'avant une vente, ses titulaires sont dans l'ordre de ce
+    jour-là.
+  - `@security` : la lecture passée suit les droits d'aujourd'hui : Nadia, qui a vendu, ne lit pas l'ACP à une date
+    où elle détenait A2. Défauts à remettre : chercher le titre à la date demandée au lieu d'aujourd'hui ; ne garder
+    que l'ordre d'aujourd'hui.
 
 ### 6.7 : Montrer que l'ACP dure
 - **En tant que** PO, **je veux** voir les flux 5, 6 et 7 en entier, **afin de** juger la 0.1.0.
@@ -254,7 +263,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     exemple « avant_la_reprise » de la même route) ; acte daté de la veille du début de la détention en cours
     (exemple « avant_la_detention ») ; A2 à diviser pendant que son constat attend (exemple « constat_en_attente »
     du contrat) ; constat envoyé par Bruno, son mandat échu (`titre_insuffisant`, exemple « mandat_echu », règle
-    M3) : à chaque fois, c'est refusé, aucun constat n'est inscrit et Nadia reste titulaire.
+    M3) : à chaque fois, c'est refusé, aucun constat n'est inscrit et Nadia reste titulaire ; constat qui cite une
+    fiche effacée (`regle_non_respectee`, « fiche_effacee ») : c'est refusé, et aucun constat n'est inscrit.
   - `@edge` : assemblée tenue le jour du compromis ou de l'acte, le dossier la demande ; deux acquéreurs, leurs
     droits se notent ; acte daté du lendemain de la reprise, accepté ; acte daté du jour même où la détention en
     cours commence, accepté ; ACP sans reprise, l'acte se constate et l'écran dit que la confirmation attendra la
@@ -266,7 +276,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     notaire par son lien ; avec un code de plus de quinze minutes, Bruno ne constate pas (`code_recent_requis`) ; un
     jour envoyé par l'écran ne compte pas, le serveur lit son horloge. Défauts à remettre : garder une attente après
     un nouveau titre de syndic ; croire le jour reçu ; lire le titre avant de prendre le verrou de l'ACP ; rendre à
-    Bruno l'adresse d'Ida ; accepter le constat d'un syndic échu ; oublier l'âge du code sur cette route.
+    Bruno l'adresse d'Ida ; accepter le constat d'un syndic échu ; oublier l'âge du code sur cette route ; ne
+    regarder si une fiche est effacée qu'à la confirmation.
 - **Note** : le module `dossier` conduit la vente. Comparer les procurations est en 6.27. Deux limites de la 0.1.0,
   décidées par délégation du PO : un acte daté du jour de la reprise ou d'avant n'est pas une vente à constater,
   l'acheteur est le premier titulaire (6.20) ; sans syndic en fonction, personne ne constate une vente, elle attend
@@ -303,7 +314,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 ### 6.15 : Remplacer un constat, ou le dire sans suite
 - **En tant que** syndic, **je veux** corriger ou retirer mon constat avant sa confirmation, **afin que**
   l'administratrice ne confirme que le bon.
-- **Exigences** : FR-043, SEC-007, SEC-009, SEC-014, SEC-018, SEC-020
+- **Exigences** : FR-043, SEC-005, SEC-007, SEC-009, SEC-014, SEC-018, SEC-020
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/ventes/{vente}/transfert`
 - **Après** : 6.10
 - **Couches** : toutes · **Taille** : M
@@ -323,10 +334,13 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@security` : le constat remplacé ou dit sans suite, les coordonnées d'Ida n'existent plus en base et sa pièce
     est fermée à Sofia ; Bruno seul relit les anciens constats et le motif, sans adresse ni courriel ; Sofia, Nadia
     et Paul ne voient pas qu'ils ont existé ; l'ancien constat ne se modifie pas en base ; avec un code de plus de
-    quinze minutes, ni remplacement, ni constat sans suite ; l'auteur de chaque version est gardé, 6.12 s'en sert.
-    Défauts à remettre : garder les coordonnées du constat remplacé ; montrer les constats remplacés, ou le motif, à
-    tout lecteur de la vente ; laisser la pièce ouverte à Sofia après un constat sans suite ; ne demander un code
-    récent que pour le premier constat ; garder l'auteur de la dernière version seule.
+    quinze minutes, ni remplacement, ni constat sans suite ; l'auteur de chaque version est gardé, 6.12 s'en sert ;
+    second constat et accès de Bruno fermé, à deux connexions : la fermeture d'abord, 401 `non_connecte`, le premier
+    constat et ses coordonnées restent, le constat d'abord, il vaut. Défauts à remettre : garder les coordonnées du
+    constat remplacé ; montrer les constats remplacés, ou le motif, à tout lecteur de la vente ; laisser la pièce
+    ouverte à Sofia après un constat sans suite ; ne demander un code récent que pour le premier constat ; garder
+    l'auteur de la dernière version seule ; ne prendre que l'ACP pour un constat ; se fier à la session lue avant
+    les verrous.
 - **Note** : décidé par délégation du PO. Confirmer un constat remplacé se refuse en 6.12, la clôture qui n'attend
   plus se prouve en 6.18.
 
@@ -371,7 +385,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 ### 6.12 : Confirmer la vente
 - **En tant qu'**administratrice, **je veux** confirmer l'acte que j'ai lu, **afin que** le lot change de mains une
   seule fois.
-- **Exigences** : FR-043, FR-013, FR-004, FR-033, SEC-003, SEC-009, SEC-014, SEC-018, SEC-020
+- **Exigences** : FR-043, FR-013, FR-004, FR-033, SEC-003, SEC-005, SEC-009, SEC-014, SEC-018, SEC-020
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/lots/{lot}/detentions`
 - **Après** : 6.15, 2.4, 1.6, 1.15, 5.7
 - **Couches** : toutes · **Taille** : L
@@ -402,17 +416,19 @@ Incrément 4. Les moments où tout se perd d'habitude.
     appel qui ne peut pas passer, rien n'est confirmé ; Ida ne voit rien avant ; Marc cède sa part de C2, sa session
     déjà ouverte ne lit plus les appels suivants ; qui a inscrit le constat, une version remplacée ou un constat
     sans suite de ce dossier ne le confirme pas (`titre_insuffisant`, exemple « constat_par_la_meme_personne » du
-    contrat), même son titre clos, même comme représentante d'une société : une autre administratrice le confirme.
-    Défauts à remettre : ne contrôler le lot à son nom qu'à la première inscription ; confirmer le dernier constat
-    sans comparer l'identifiant ; lire le dernier constat avant de prendre le verrou de l'ACP ; faire passer les
-    appels hors de la transaction ; garder l'état du titre en mémoire pendant la session ; laisser l'acte lisible
-    après la confirmation ; lire le dernier constat seul ; comparer les titres, et non les personnes ; comparer à la
-    société.
+    contrat), même son titre clos, même comme représentante d'une société : une autre administratrice le confirme ;
+    confirmation et accès de Sofia fermé, à deux connexions : la fermeture d'abord, 401 `non_connecte` et Nadia
+    reste titulaire, la confirmation d'abord, elle vaut. Défauts à remettre : ne contrôler le lot à son nom qu'à la
+    première inscription ; confirmer le dernier constat sans comparer l'identifiant ; lire le dernier constat avant
+    de prendre le verrou de l'ACP ; faire passer les appels hors de la transaction ; garder l'état du titre en
+    mémoire pendant la session ; laisser l'acte lisible après la confirmation ; lire le dernier constat seul ;
+    comparer les titres, et non les personnes ; comparer à la société ; se fier à la session lue avant les verrous.
 - **Note** : que l'administratrice lise l'acte de vente est validé par le PO. Confirmer un constat précis, et ne
   plus rien corriger ensuite, est décidé par délégation du PO, la seconde règle à confirmer par un juriste et par un
   comptable. Le module `statuts` inscrit le titulaire. Les personnes confirmées sont celles du constat (6.23). Ce
   que la confirmation revérifie est dans 6.16, les montants de chacune dans 6.11. Ce que la vente fait à la
   désignation d'un mandataire est en 6.30, et les gestes sur les fiches envoyés avec la confirmation en 6.23.
+  L'ordre des titulaires après une vente est en 6.31.
 
 ### 6.28 : Effacer les coordonnées de l'acheteur
 - **En tant qu'**acheteuse, **je veux** que mes coordonnées ne servent qu'à m'inscrire, **afin qu'**elles ne restent
@@ -461,7 +477,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     connexions : la confirmation d'abord, la personne en est prévenue dans cette ACP aussi ; le courriel d'abord, la
     confirmation compare au nouveau, et refuse s'il n'est pas celui du constat ; constat remplacé pendant que la
     confirmation attend une fiche, refusé (409 `etat_change`) ; deux confirmations, dans deux ACP, nomment les deux
-    mêmes personnes dans l'ordre inverse : les deux passent, sans blocage.
+    mêmes personnes dans l'ordre inverse : les deux passent, sans blocage ; vente confirmée et PV signé dans la même
+    ACP, avec les mêmes personnes : les deux passent, sans blocage.
   - `@security` : le refus ne dit pas quelle personne diffère ; Bruno ne lit pas la fiche retenue avant la
     confirmation, ni dans un refus ; Sofia parmi les personnes du constat, elle ne le confirme pas, même avec
     d'autres acheteurs. Défauts à remettre : comparer le nombre de personnes ; vérifier la première seule ; comparer
@@ -469,7 +486,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     accepter un courriel envoyé à la confirmation ; nommer la personne dans le refus ; ne regarder que la première
     personne pour savoir si le lot est à elle ; ne prendre que l'ACP ; comparer une fiche lue avant son verrou ;
     relire le constat avant les verrous ; verrouiller les fiches du nouveau constat après l'ACP ; verrouiller les
-    fiches dans l'ordre de la demande.
+    fiches dans l'ordre de la demande ; prendre l'ACP avant les fiches à la signature d'un PV ; y suivre l'ordre du
+    PV.
 - **Note** : décidé par délégation du PO. La même règle vaut pour un transfert rectificatif et pour une correction
   (6.14, 6.20). Le gate ne compare ni les droits, ni les parts, ni l'écriture d'un nom : ces tests le prouvent.
   Après un refus, rien n'est écrit : chaque test à deux connexions se joue dans les deux ordres, sur PostgreSQL.
@@ -479,7 +497,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
   mains, **afin que** le lot suive ses titulaires.
 - **Exigences** : FR-013, FR-043, FR-033, FR-045, SEC-003, SEC-009
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/lots/{lot}/detentions`
-- **Après** : 6.23, 3.7, 4.7, 5.6
+- **Après** : 6.23, 3.13, 4.7, 5.6
 - **Couches** : domain, application, écran · **Taille** : L
 - **Écran** : `/acp/:id/lots` : participation de nouveau suspendue, et comment la rétablir ; titulaire seul, sans
   mandataire.
@@ -510,12 +528,12 @@ Incrément 4. Les moments où tout se perd d'habitude.
   ceux qui l'ont donnée n'est encore titulaire ; un seul titulaire reste, sans droit partagé ; le mandataire était
   titulaire et ne l'est plus. Une seule fonction le calcule. Un vote émis entre l'acte et la confirmation, et une
   procuration donnée par ce mandataire, sont des questions posées au juriste. La même fin après une correction se
-  prouve en 6.20 et en 6.21, après un acte rectificatif en 6.14.
+  prouve en 6.20 et en 6.21, après un acte rectificatif en 6.14. L'ordre des titulaires est en 6.31.
 
 ### 6.16 : Revérifier un constat avant de le confirmer
 - **En tant qu'**administratrice, **je veux** que ma confirmation soit refusée si le constat ne tient plus, **afin
   de** ne pas inscrire un titulaire sur des faits dépassés.
-- **Exigences** : FR-043, FR-016, FR-013, SEC-002, SEC-009, SEC-014
+- **Exigences** : FR-043, FR-016, FR-013, SEC-002, SEC-009, SEC-014, SEC-020
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/lots/{lot}/detentions` et `POST /acps/{acp}/reprise`
 - **Après** : 6.12, 2.8, 2.9, 4.5
 - **Couches** : domain, application, écran · **Taille** : M
@@ -533,16 +551,20 @@ Incrément 4. Les moments où tout se perd d'habitude.
     sans reprise, le refus dit de l'inscrire, même à zéro (exemple « reprise_absente ») ; transfert daté d'avant la
     détention en cours, inscrite depuis le constat (exemple « avant_la_detention ») : à chaque fois, la confirmation
     est refusée et Nadia reste titulaire ; vente confirmée, puis reprise corrigée (`regle_non_respectee`, exemple
-    « vente_confirmee » du contrat) : c'est refusé, et ni la reprise, ni les soldes ne changent.
+    « vente_confirmee » du contrat) : c'est refusé, et ni la reprise, ni les soldes ne changent ; Ida, citée par le
+    constat, effacée depuis : la confirmation est refusée (`regle_non_respectee`, exemple « fiche_effacee » de la
+    route `detentions`), Nadia reste titulaire, et Bruno remplace le constat.
   - `@edge` : assemblée inscrite après le constat et tenue le jour même du compromis ou de l'acte, la confirmation
     est refusée ; tenue le 12 mars ou le 16 juin, la vente se confirme ; donation sans compromis, aucune assemblée
     ne la retient ; détention commencée le jour même de l'acte, la vente se confirme ; reprise corrigée et
     confirmation envoyées ensemble : la reprise d'abord, la confirmation relit les dates, la confirmation d'abord,
     la correction est refusée.
   - `@security` : le refus dit à Sofia le jour de l'assemblée, et rien d'autre : ni son contenu, ni une procuration,
-    et la séance lui reste fermée. Défauts à remettre : ne vérifier les dates et les assemblées qu'au constat ;
-    confirmer sans reprise en comptant zéro ; relire la reprise avant de prendre le verrou de l'ACP ; rendre à Sofia
-    l'assemblée entière dans le refus.
+    et la séance lui reste fermée ; constat remplacé et fiche d'Ida effacée avant la même confirmation : le refus
+    est « fiche_effacee ». Défauts à remettre : ne vérifier les dates et les assemblées qu'au constat ; confirmer
+    sans reprise en comptant zéro ; relire la reprise avant de prendre le verrou de l'ACP ; rendre à Sofia
+    l'assemblée entière dans le refus ; ne regarder la fiche qu'au constat ; répondre `etat_change` ; contrôler la
+    version d'abord.
 - **Note** : décidé par délégation du PO. Que Sofia lise le jour de cette assemblée est gardé par le PO le
   2026-12-26. Qu'une reprise ne se corrige plus après une vente est gardé aussi, à confirmer par un comptable.
 
@@ -618,7 +640,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
     détentions en vigueur ; ne prendre que l'ACP à la confirmation.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Que Sofia lise la pièce et les titulaires
   d'une correction est gardé par le PO le 2026-12-26. Une correction ne fige pas la reprise. Les montants d'après la
-  reprise sont en 6.21.
+  reprise sont en 6.21. L'ordre des titulaires après une correction est en 6.31.
 
 ### 6.21 : Corriger les premiers titulaires après la reprise
 - **En tant que** copropriétaire inscrite trop tard, **je veux** que le solde, les appels et les charges me
@@ -900,3 +922,28 @@ Incrément 4. Les moments où tout se perd d'habitude.
     recopier l'adresse dans la trace.
 - **Note** : décidé par délégation du PO, puis gardé par le PO le 2026-12-26, à confirmer par un juriste. Qui
   convoque au titre du cinquième, ou après une requête, passe par la liste des participants (2.7).
+
+### 6.31 : Garder l'ordre des titulaires
+- **En tant que** cotitulaire, **je veux** que l'ordre des titulaires de mon lot suive une règle écrite, **afin de**
+  savoir à qui l'appel s'adresse.
+- **Exigences** : FR-013, FR-033, FR-043, SEC-007
+- **Points d'API** : aucun
+- **Après** : 6.12, 6.21, 6.23, 6.30
+- **Couches** : domain, application, adapter · **Taille** : M
+- **Écran** : `/acp/:id/lots` : les titulaires, dans leur ordre ; `/acp/:id/comptes` : à qui l'appel s'adresse.
+- **Critère** : Étant donné C2 détenu par Ève et Marc, sans mandataire, quand Ève vend sa part à Lin, alors le lot
+  rend Marc, puis Lin, et l'appel suivant est à Marc.
+- **Tests** :
+  - `@happy` : vente à Ida et Lin, le constat nomme Ida puis Lin, la confirmation Lin puis Ida : elle passe, le lot
+    rend Lin puis Ida, et l'appel suivant est à Lin.
+  - `@negative` : la confirmation oublie Lin : c'est refusé, « autre_personne », et l'ordre du lot ne change pas.
+  - `@edge` : Marc, premier de deux, vend une partie de sa part : il reste premier ; Marc, second, rachète une
+    partie de la part d'Ève : Ève puis Marc ; Ève vend tout, puis rachète : Marc puis Ève, et l'appel est à Marc ;
+    correction, avant puis après la reprise, qui remplace Ève par Ida et garde Marc, nommés Ida puis Marc : Marc
+    puis Ida, et l'appel est à Marc.
+  - `@security` : le jour et le rang gardés avec une détention ne se modifient pas en base ; l'appel, le paiement et
+    l'avoir prennent le même premier titulaire. Défauts à remettre : trier par nom ; prendre l'ordre du constat ;
+    faire perdre son rang à qui change de part ; trier par dernière inscription ; rendre son ancien rang à qui
+    rachète ; faire passer un nouveau titulaire avant qui reste ; laisser changer le rang en base.
+- **Note** : décidé par délégation du PO, et à confirmer par un juriste pour la personne à qui l'appel s'adresse.
+  L'ordre à une date passée est en 6.6.

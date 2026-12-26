@@ -102,7 +102,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 
 ### 3.4 : Lire et corriger ses données personnelles
 - **En tant que** personne, **je veux** lire et corriger mes données, **afin d'**exercer mes droits.
-- **Exigences** : FR-045, SEC-006, SEC-015, SEC-018, SEC-020
+- **Exigences** : FR-045, SEC-005, SEC-006, SEC-015, SEC-018, SEC-020
 - **Points d'API** : `GET /moi/donnees`, `PUT /moi/coordonnees`
 - **Après** : 1.4, 1.14, 2.7
 - **Couches** : toutes · **Taille** : L
@@ -121,19 +121,21 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     titre reste à confirmer.
   - `@security` : personne n'agit sur la fiche d'un autre ; changer de courriel avec une session d'une heure est
     refusé (`code_recent_requis`) ; le lien de confirmation ne pose aucun mot de passe et n'ouvre aucune session ;
-    un courriel déjà pris donne la même réponse ; un accès fermé après la sauvegarde reste fermé. Défauts à
-    remettre : écrire le nouveau courriel avant sa confirmation ; oublier le courriel en attente à la fermeture d'un
-    accès.
+    un courriel déjà pris donne la même réponse ; un accès fermé après la sauvegarde reste fermé ; nouveau courriel
+    demandé et accès fermé, à deux connexions : la fermeture d'abord, 401 `non_connecte` et aucun lien ne part, la
+    demande d'abord, son lien est refusé. Défauts à remettre : écrire le nouveau courriel avant sa confirmation ;
+    oublier le courriel en attente à la fermeture d'un accès ; se fier à la session lue avant le verrou.
 - **Note** : le code récent pour changer de courriel est décidé par délégation du PO. Avant l'ouverture du compte,
   l'administratrice corrige la fiche (1.16 et 1.20). La restauration en entier est en 1.17 et en 1.25. Un nom mal
   écrit se corrige par la commande du serveur (1.22). L'effacement est en 3.7. Qui a lu son adresse pour poster un
-  recommandé se lit en 6.29. Ce que lit une personne remplacée par une correction se prouve en 6.21.
+  recommandé se lit en 6.29. Ce que lit une personne remplacée par une correction se prouve en 6.21. La même paire
+  avec un effacement se joue en 3.10.
 
 ### 3.5 : Montrer que l'ACP existe
 - **En tant que** PO, **je veux** voir le flux 1 en entier, **afin de** juger l'incrément 1.
 - **Exigences** : FR-001, FR-002, FR-003, FR-004, FR-005, FR-010, FR-011, FR-013, FR-050, SEC-001, SEC-017
 - **Points d'API** : aucun
-- **Après** : 1.7, 1.10, 1.11, 1.18, 1.25, 1.28, 2.6, 2.7, 2.9, 2.11, 3.2, 3.6, 3.7, 3.8
+- **Après** : 1.7, 1.10, 1.11, 1.18, 1.25, 1.28, 1.29, 1.31, 2.6, 2.7, 2.9, 2.11, 3.2, 3.6, 3.8, 3.10, 3.11, 3.12
 - **Couches** : écran, tests · **Taille** : L
 - **Écran** : tous ceux des epics 1 à 3, enchaînés, au clavier et à 360 px de large.
 - **Critère** : Étant donné un serveur neuf, quand Sofia, créée par la commande, inscrit Les Tilleuls, alors Nadia y
@@ -191,13 +193,12 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 ### 3.7 : Faire effacer ses données
 - **En tant que** personne sans titre en cours, **je veux** faire effacer mes données, **afin que** KoproGo n'en
   garde que ce que la loi demande.
-- **Exigences** : FR-045, FR-003, SEC-005, SEC-007, SEC-009, SEC-015, SEC-018, SEC-024
+- **Exigences** : FR-045, FR-003, SEC-005, SEC-007, SEC-009, SEC-015, SEC-018, SEC-020, SEC-024
 - **Points d'API** : `POST /moi/effacement`
-- **Après** : 3.4, 1.9, 1.17, 1.26, 2.5
+- **Après** : 3.4, 1.9, 1.17
 - **Couches** : toutes · **Taille** : L
-- **Écran** : `/moi` : demander l'effacement, refusé tant qu'un titre est en cours, ou à venir, ou que la personne
-  est le mandataire désigné d'un lot, avec quoi faire ; code trop ancien ; la dernière page : ce qui reste, et
-  pourquoi.
+- **Écran** : `/moi` : demander l'effacement, refusé tant qu'un titre est en cours, avec quoi faire ; code trop
+  ancien ; la dernière page : ce qui reste, et pourquoi.
 - **Critère** : Étant donné Nadia, sans titre en cours, quand elle demande son effacement avec un code récent, alors
   sa fiche est effacée, toutes ses sessions se ferment, et la réponse, la dernière rendue, dit ce qui reste et
   pourquoi.
@@ -205,38 +206,21 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   - `@happy` : fiche effacée, les actes restent valables et gardent l'identifiant ; Nadia, sans second facteur,
     redonne son mot de passe, puis demande son effacement.
   - `@negative` : effacement par un copropriétaire en titre : c'est refusé (`regle_non_respectee`, exemple
-    « titre_en_cours » du contrat) ; par le mandataire désigné d'un lot, sans aucun titre (exemple
-    « mandataire_de_lot ») ; une ACP ne répond pas, ou sa lecture échoue (503 `service_indisponible`) : à chaque
-    fois, c'est refusé, la fiche et sa clé ne changent pas, et les sessions restent ouvertes.
+    « titre_en_cours » du contrat), la fiche et sa clé ne changent pas, et les sessions restent ouvertes.
   - `@edge` : code de quatorze minutes, accepté ; nom présent dans un PV, l'effacement passe et la réponse dit que
     ce nom reste, car le PV est un acte validé ; sauvegarde d'avant l'effacement, le journal rejoué efface de
-    nouveau et ferme aussi les sessions ; un autre mandataire désigné à sa place, l'effacement passe ; titre ou
-    désignation dont le jour est à venir, refusé dès aujourd'hui ; lot dans une ACP où la personne n'a aucun titre,
-    refusé aussi ; représentante d'une société, titre en cours ou à venir : refusé, « titre_en_cours » ; ce titre
-    clos et un nouveau qui nomme une autre personne : le sien passe, celui de l'autre est refusé ; mandat de syndic
-    échu, à son nom, puis comme représentant, sans successeur : refusé, « titre_en_cours » ; ce mandat clos ou, à
-    part, un nouveau syndic en fonction : il passe ; titre ou titulaire inscrit et effacement de la même personne
-    envoyés ensemble, à deux connexions, dans les deux ordres : un seul passe, l'effacement est refusé,
-    « titre_en_cours », ou l'inscription l'est (409 `etat_change`) ; de même pour le mandataire d'un lot, avec
-    « mandataire_de_lot ».
+    nouveau et ferme aussi les sessions.
   - `@security` : réussi, il ferme d'un seul coup toutes les sessions, sur tous les appareils, les liens, les codes
     et le second facteur ; refusé, il ne ferme rien ; avec un code de plus de quinze minutes, c'est refusé
     (`code_recent_requis`, exemple « code_recent » du contrat) et rien n'est effacé ; personne ne demande
-    l'effacement d'une autre ; une sauvegarde restaurée ne rend ni la fiche, ni les sessions, ni les liens ; un
-    titre, puis une désignation, dans la dernière de trois ACP : refusé, avec la raison, sans nommer l'ACP ni le
-    lot ; pendant cette recherche, une pièce, un appel ou un vote est demandé : aucune ligne ; sauvegarde qui montre
-    une désignation remplacée depuis : l'effacement est refait. Défauts à remettre : ne fermer que la session en
-    cours ; fermer avant de savoir si l'effacement passe ; oublier l'âge du code ; restaurer sans rejouer les
-    effacements ; ne chercher que les titres ; ne chercher que les titres à son nom ; ne chercher que dans les ACP
-    où la personne a un titre ; ne chercher que ce qui a commencé ; ignorer la fin d'une désignation ; compter un
-    titre clos, ou tout mandat échu ; oublier le successeur ; donner la même raison aux deux causes ; chercher sans
-    ACP posée ; s'arrêter à la première ACP ; tenir zéro ligne pour « rien trouvé » ; passer à l'ACP suivante après
-    une erreur ; poser la portée ordinaire de l'ACP ; ne prendre que l'ACP ; chercher avant de verrouiller la
-    fiche ; ne pas relire la fiche à l'inscription ; juger de nouveau l'effacement au rejeu.
+    l'effacement d'une autre ; après l'effacement, la recherche du nom ou du courriel ne rend pas la fiche, à Sofia
+    non plus ; une sauvegarde restaurée ne rend ni la fiche, ni les sessions, ni les liens. Défauts à remettre : ne
+    fermer que la session en cours ; fermer avant de savoir si l'effacement passe ; oublier l'âge du code ; rendre
+    la fiche effacée sans son nom ; restaurer sans rejouer les effacements.
 - **Note** : décidé par délégation du PO. Le nom gardé dans un PV, et ce qu'il faut en dire, sont à confirmer par un
-  juriste, comme ce qui retient l'effacement : la désignation, la société représentée et le mandat échu. La
-  recherche dans toutes les ACP est celle de 1.26. Une désignation finie par une vente ne retient plus rien : cela
-  se prouve en 6.30, avec l'effacement et la confirmation envoyés ensemble.
+  juriste. Tout ce qui retient un effacement est en 3.13 : l'effacement ne s'ouvre à personne avant elle. Une fiche
+  effacée ne sert plus : 3.9. L'effacement envoyé avec un autre geste est en 3.10, la restauration en 3.11,
+  l'attente avant de répondre en 3.12.
 
 ### 3.6 : Garder une pièce de remboursement privée
 - **En tant que** personne à qui un avoir sera rendu, **je veux** que la pièce qui le prouve reste fermée, **afin
@@ -266,3 +250,156 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   contrôlent sans l'ouvrir est à confirmer par un comptable. Seul un remboursement cite ces pièces : le refus se
   prouve en 5.3 pour une charge, en 5.14 pour un avoir et en 6.4 pour un dossier de vente. La personne remboursée
   lit la sienne en 5.14.
+
+### 3.13 : Dire ce qui retient un effacement
+- **En tant que** copropriétaire, **je veux** que l'effacement attende la fin d'un titre ou d'une désignation,
+  **afin que** mon ACP ne perde pas qui agit pour elle.
+- **Exigences** : FR-045, SEC-001, SEC-002, SEC-009
+- **Points d'API** : aucun nouveau, `POST /moi/effacement`
+- **Après** : 3.7, 1.26, 1.33, 2.5
+- **Couches** : toutes · **Taille** : L
+- **Écran** : `/moi` : effacement refusé tant qu'un titre est en cours, ou à venir, ou que la personne est le
+  mandataire désigné d'un lot, avec quoi faire.
+- **Critère** : Étant donné une personne sans aucun titre, mandataire désignée du lot C2, quand elle demande son
+  effacement, alors c'est refusé, et l'écran dit qu'une désignation le retient et quoi faire.
+- **Tests** :
+  - `@happy` : dernier titre clos et désignation finie, dans toutes les ACP : l'effacement passe.
+  - `@negative` : mandataire désigné d'un lot, sans aucun titre (`regle_non_respectee`, exemple
+    « mandataire_de_lot » du contrat) ; représentante d'une société, titre en cours ou à venir (exemple
+    « titre_en_cours ») ; titre ou désignation dont le jour est à venir ; une ACP ne répond pas, ou sa lecture
+    échoue (503 `service_indisponible`, avec la phrase de cette route, « effacement_peut_etre_fait ») : à chaque
+    fois, c'est refusé, la fiche et sa clé ne changent pas, et les sessions restent ouvertes.
+  - `@edge` : un autre mandataire désigné à sa place, l'effacement passe au jour où cette désignation prend effet,
+    et reste refusé la veille, « mandataire_de_lot » ; lot dans une ACP où la personne n'a aucun titre, refusé
+    aussi ; titre de société clos et un nouveau qui nomme une autre personne : le sien passe, celui de l'autre est
+    refusé ; mandat de syndic échu, à son nom, puis comme représentant, sans successeur : refusé,
+    « titre_en_cours » ; ce mandat clos ou, à part, un nouveau syndic en fonction : il passe.
+  - `@security` : un titre, puis une désignation, dans la dernière de trois ACP : refusé, avec la raison, sans
+    nommer l'ACP ni le lot ; pendant cette recherche, une pièce est demandée : aucune ligne ; sauvegarde qui montre
+    une désignation remplacée depuis : l'effacement est refait. Défauts à remettre : ne chercher que les titres ; ne
+    chercher que les titres à son nom ; ne chercher que dans les ACP où la personne a un titre ; ne chercher que ce
+    qui a commencé ; ignorer la fin d'une désignation ; libérer l'ancien mandataire dès l'inscription du nouveau ;
+    compter un titre clos, ou tout mandat échu ; oublier le successeur ; donner la même raison aux deux causes ;
+    chercher sans ACP posée ; s'arrêter à la première ACP ; tenir zéro ligne pour « rien trouvé » ; passer à l'ACP
+    suivante après une erreur ; poser la portée ordinaire de l'ACP ; juger de nouveau l'effacement au rejeu.
+- **Note** : décidé par délégation du PO. Ce qui retient l'effacement est à confirmer par un juriste : la
+  désignation, la société représentée et le mandat échu. La recherche dans toutes les ACP est celle de 1.26. Sa
+  portée se rejoue avec un vote en 4.7, puis avec un appel en 5.6 : ils n'existent pas encore. Une désignation finie
+  par une vente ne retient plus rien : cela se prouve en 6.30, avec l'effacement et la confirmation envoyés
+  ensemble.
+
+### 3.9 : Refuser une fiche effacée
+- **En tant que** personne effacée, **je veux** que mon ancienne fiche ne serve plus jamais, **afin que**
+  l'effacement soit définitif.
+- **Exigences** : FR-002, FR-045, SEC-003, SEC-005, SEC-014, SEC-020, SEC-024
+- **Points d'API** : aucun
+- **Après** : 1.22, 1.27, 1.30, 3.13
+- **Couches** : toutes · **Taille** : L
+- **Écran** : `/administration` : fiche effacée, et quoi faire : inscrire la personne de nouveau. La recherche ne la
+  montre pas.
+- **Critère** : Étant donné Nadia, effacée, quand Sofia vise son ancienne fiche pour un nouveau titre, alors c'est
+  refusé, « fiche_effacee », et l'écran dit de l'inscrire de nouveau : elle aura une fiche neuve.
+- **Tests** :
+  - `@happy` : Nadia inscrite de nouveau, même nom et même courriel : une fiche neuve, un nouvel identifiant ;
+    « toutes mes données » ne montre rien d'avant.
+  - `@negative` : après un vrai effacement, un test par geste : adresse et courriel (`regle_non_respectee`, exemple
+    « fiche_effacee » de la route `personnes`), titre à son nom, puis comme représentante d'une société, titulaire
+    d'un lot, mandataire d'un lot, délégation : à chaque fois, c'est refusé dès la préparation, et rien ne change ;
+    titre, puis délégation préparés avant l'effacement, à son nom, puis comme représentante : la confirmation est
+    refusée, avec la même raison ; chaque geste de la commande qui vise une personne (1.12, 1.13, 1.14, 1.15, 1.22,
+    1.27) : refusé, et elle dit pourquoi.
+  - `@edge` : sans le titre, ou sans code récent : 403, que la fiche soit effacée ou non ; personne que l'appelant
+    ne peut pas citer : elle reste inconnue, effacée ou non ; version dépassée et fiche effacée ensemble :
+    « fiche_effacee ».
+  - `@security` : lien d'activation, lien de mot de passe oublié, lien d'un nouveau courriel, code de secours et
+    session d'avant l'effacement, un test chacun : refusés, et ni mot de passe, ni second facteur ne se pose sur
+    cette fiche ; aucun geste ne crée de clé pour elle, et chiffrer pour elle est une erreur ; ni une réponse, ni
+    une trace ne relie l'ancienne fiche à la neuve. Défauts à remettre : ne vérifier qu'à la confirmation, puis qu'à
+    la préparation ; oublier un des gestes, ou la commande ; ne regarder que la personne qui a le titre ; répondre
+    `etat_change` ; regarder la fiche avant le titre ; dire « effacée » d'une personne d'une autre ACP ; contrôler
+    la version d'abord ; garder l'empreinte du courriel ; retrouver l'ancienne fiche ; noter l'ancien identifiant ;
+    créer la clé qui manque ; n'annuler que les sessions ; oublier le courriel en attente.
+- **Note** : décidé par délégation du PO. Cette story tient le test commun, avec un vrai effacement, et la liste des
+  gestes. Chaque geste plus tardif ajoute le sien : procuration et présence en 4.5, vote en 4.7, PV en 4.9 et 4.16,
+  avoir en 5.14, constat en 6.10, sa confirmation en 6.16.
+
+### 3.10 : Effacer pendant qu'un autre geste avance
+- **En tant que** personne qui demande son effacement, **je veux** qu'il passe en entier ou pas du tout, **afin
+  qu'**aucun autre geste ne le défasse.
+- **Exigences** : FR-045, SEC-005, SEC-006, SEC-009, SEC-018
+- **Points d'API** : aucun
+- **Après** : 1.30, 1.32, 3.13
+- **Couches** : application, adapter · **Taille** : L
+- **Écran** : aucun à elle : `/moi` montre le refus et sa raison, ou renvoie à `/connexion`.
+- **Critère** : Étant donné Nadia qui demande son effacement pendant que Sofia lui inscrit un titre, quand les deux
+  gestes finissent, alors un seul est passé, et l'autre dit pourquoi.
+- **Tests** :
+  - `@happy` : effacement, puis inscription d'une autre personne : les deux passent.
+  - `@negative` : titre, puis titulaire d'un lot, inscrit et effacement de la même personne : l'effacement est
+    refusé (`regle_non_respectee`, « titre_en_cours »), ou l'inscription l'est (`regle_non_respectee`,
+    « fiche_effacee ») ; mandataire d'un lot inscrit : de même, avec « mandataire_de_lot » ; accès fermé, puis mot
+    de passe posé, un test chacun, et effacement : le geste d'abord, l'effacement est refusé (401 `non_connecte`) et
+    rien n'est effacé, l'effacement d'abord, il vaut et le geste est refusé.
+  - `@edge` : mandat de syndic de Bruno échu, titre de son successeur clos et effacement de Bruno : la clôture
+    d'abord, l'effacement est refusé, « titre_en_cours », l'effacement d'abord, il passe, puis la clôture passe,
+    sans blocage ; recherche commencée avant minuit et finie après : un seul jour pour toutes les ACP.
+  - `@security` : effacement d'abord, un test chacun : une connexion, puis une connexion pour un code récent, reçoit
+    401 `connexion_refusee` ; un mot de passe oublié reçoit 202 et aucun lien ne part ; l'usage d'un lien est
+    refusé, « lien_inutilisable » ; un second facteur préparé, puis activé, et un nouveau courriel demandé reçoivent
+    401 `non_connecte` ; l'autre geste d'abord : sa session se ferme et son lien est refusé. Défauts à remettre : ne
+    prendre que l'ACP ; chercher un titre avant de verrouiller la fiche ; ne pas relire la fiche à l'inscription ;
+    ne chercher que les titres ; ne chercher que ce qui a commencé ; se fier à la session lue avant le verrou ;
+    oublier l'effacement parmi les états relus à la connexion ; créer le lien sans relire ; relire l'horloge à
+    chaque ACP.
+- **Note** : décidé par délégation du PO. Chaque paire se joue à deux connexions, dans les deux ordres, sur
+  PostgreSQL. La fin d'une désignation et l'effacement envoyés ensemble se jouent en 6.30, la signature d'un PV en
+  4.16.
+
+### 3.11 : Garder une fiche effacée après une restauration
+- **En tant que** personne effacée, **je veux** qu'une sauvegarde ne rende pas ma fiche, **afin que** l'effacement
+  tienne.
+- **Exigences** : FR-045, FR-050, SEC-005, SEC-020, SEC-024
+- **Points d'API** : aucun, une commande sur le serveur
+- **Après** : 1.17, 1.25, 3.9
+- **Couches** : application, adapter, commande · **Taille** : M
+- **Écran** : aucun, une commande sur le serveur.
+- **Critère** : Étant donné une sauvegarde d'avant l'effacement de Nadia, quand l'exploitant rejoue le journal,
+  alors sa fiche est comme après l'effacement : la marque, la clé, le courriel et son empreinte.
+- **Tests** :
+  - `@happy` : sauvegarde restaurée, journal rejoué, fiche effacée ; son courriel est libre, et une autre fiche peut
+    le porter.
+  - `@negative` : après le rejeu, chaque geste de la liste de 3.9 est refusé, « fiche_effacee », et rien ne change.
+  - `@edge` : journal sans la ligne de l'effacement, clé de Nadia dans la liste des clés détruites : la fiche est
+    effacée, marque comprise ; rejoué deux fois, même état ; clé d'une pièce dans la liste, puis clé d'une fiche que
+    la sauvegarde ne connaît pas : aucune fiche ne change et le rejeu passe.
+  - `@security` : après chaque rejeu, avec la ligne, puis par la seule liste des clés : son courriel, ses sessions
+    et ses liens d'avant sont refusés. Défauts à remettre : ne rejouer que la clé, sans la marque ; garder
+    l'empreinte ; faire refuser le rejeu par la fonction qui refuse une fiche effacée ; ne rendre que la fiche
+    illisible ; tenir toute clé pour celle d'une personne ; échouer sur une fiche inconnue.
+- **Note** : décidé par délégation du PO. Les gestes à refaire pour une personne effacée sont en 1.25. Garder le
+  journal et la liste des clés détruites hors de la machine dépend de Sluis, dans un délai encore à convenir (ADR
+  0071) : cela se prouve en recette, pas ici.
+
+### 3.12 : Attendre avant de répondre à un effacement
+- **En tant que** personne qui demande son effacement, **je veux** une réponse qui ne promet que ce qui est fait,
+  **afin de** savoir où j'en suis.
+- **Exigences** : FR-045, SEC-005, SEC-007, SEC-024
+- **Points d'API** : aucun nouveau, `POST /moi/effacement`
+- **Après** : 3.9
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/moi`, dernière page : réponse attendue ; « Votre effacement est peut-être déjà fait. Si vous ne
+  pouvez plus vous connecter, il l'est. », sans ce qui reste.
+- **Critère** : Étant donné l'effacement de Nadia, dont la ligne du journal tarde, quand dix secondes passent, alors
+  la réponse dit qu'il est peut-être déjà fait, et comment le savoir.
+- **Tests** :
+  - `@happy` : ligne du journal sortie, clé détruite et inscrite dans la liste des clés détruites : 201, avec ce qui
+    reste et pourquoi.
+  - `@negative` : sortie du journal retenue plus de dix secondes, puis base des clés injoignable, un test chacun :
+    503 `service_indisponible` (exemple « effacement_peut_etre_fait » du contrat), sans ce qui reste ; la fiche est
+    effacée, les sessions sont fermées, et la même demande est refusée (401 `non_connecte`).
+  - `@edge` : sortie retenue, puis libérée avant dix secondes : 201 après, jamais avant ; après un 503, la ligne et
+    la clé suivent, une seule fois.
+  - `@security` : un autre geste sur la même fiche pendant cette attente n'attend pas, et reçoit « fiche_effacee ».
+    Défauts à remettre : répondre dès la transaction validée ; rendre le 503 commun ; annuler l'effacement ;
+    répondre 201 sans attendre la clé ; laisser la clé en vie ; attendre avec le verrou tenu.
+- **Note** : décidé par délégation du PO. Les dix secondes sont à revoir à la première mesure.

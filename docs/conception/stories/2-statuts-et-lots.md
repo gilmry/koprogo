@@ -162,7 +162,7 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 
 ### 2.4 : Inscrire les premiers titulaires d'un lot
 - **En tant qu'**administratrice, **je veux** inscrire qui détient un lot, **afin de** savoir qui vote et qui paie.
-- **Exigences** : FR-013, SEC-002, SEC-009, SEC-014, SEC-018, SEC-020
+- **Exigences** : FR-013, SEC-002, SEC-005, SEC-009, SEC-014, SEC-018, SEC-020
 - **Points d'API** : `GET /acps/{acp}/lots`, `POST /acps/{acp}/lots/{lot}/detentions`
 - **Après** : 2.2, 1.6, 1.15
 - **Couches** : toutes · **Taille** : L
@@ -184,22 +184,27 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     avant sa date ; titulaire dont le courriel est à confirmer, son titre est inscrit et ne lui ouvre rien avant
     l'usage de son lien ; détention inscrite avec un code de quatorze minutes, acceptée ; lot du premier acte resté
     sans titulaire, inscrit par Sofia après le titre de Bruno, accepté ; date d'effet saisie au 1er mars, Nadia
-    porte quand même tout depuis la reprise, et l'écran le dit.
+    porte quand même tout depuis la reprise, et l'écran le dit ; Marc puis Ève nommés dans cet ordre : le lot rend
+    Marc, puis Ève.
   - `@security` : le titre naît de la détention, jamais d'une demande directe ; Sofia ne s'inscrit titulaire d'aucun
     lot, seule ou avec d'autres, dès la première inscription, et une autre administratrice, ajoutée en 1.15, le
     fait ; avec un code de plus de quinze minutes, elle n'inscrit aucune détention (`code_recent_requis`) ; Nadia ne
     voit pas les titulaires des lots des autres ; pour une personne encore à inscrire, Bruno, Paul, le commissaire
-    et Nadia lisent au plus le nom et le droit, jamais l'adresse ni le courriel, que Sofia seule lit. Défauts à
-    remettre : ne contrôler le lot à son nom qu'à la vente ; oublier l'âge du code sur cette route ; lire les
-    titulaires du lot avant de prendre le verrou de l'ACP ; accepter l'inscription sur un lot qui a un titulaire ;
-    rendre `a_inscrire` à tout lecteur des lots.
+    et Nadia lisent au plus le nom et le droit, jamais l'adresse ni le courriel, que Sofia seule lit ; la session de
+    Sofia se ferme pendant que le geste attend un verrou : 401 `non_connecte`, et rien n'est écrit ; un titulaire à
+    la fiche effacée, donnée d'essai : c'est refusé (`regle_non_respectee`, exemple « fiche_effacee » de la route
+    `detentions`), et le lot reste sans titulaire. Défauts à remettre : ne contrôler le lot à son nom qu'à la
+    vente ; oublier l'âge du code sur cette route ; lire les titulaires du lot avant de prendre le verrou de l'ACP ;
+    accepter l'inscription sur un lot qui a un titulaire ; rendre `a_inscrire` à tout lecteur des lots ; se fier à
+    la session lue avant les verrous ; ne regarder que la fiche du premier titulaire ; trier les titulaires par nom.
 - **Note** : que l'administratrice n'inscrive seule que les premiers titulaires est décidé par délégation du PO. Le
   verrou de l'ACP naît ici ([architecture, § 4](../architecture.md#des-gestes-dune-même-acp-lun-après-lautre)), les
   autres gestes le prennent ensuite. La confirmation après une vente passe par la même route, avec le constat que
   Sofia a lu : elle est dans 6.12. L'annonce à tous des titulaires oubliés est en 3.3, le refus pour un lot né d'une
   correction en 2.11. Ce que les premiers titulaires portent se prouve en 5.7. Le mandataire se désigne en 2.5. Ce
   qui part sur papier se prouve en 3.3. Inscrire des titulaires prend leurs fiches, dans l'ordre des identifiants,
-  puis l'ACP : l'inscription et l'effacement envoyés ensemble se prouvent en 3.7.
+  puis l'ACP : envoyée avec un accès fermé, l'inscription se prouve en 1.29, avec un effacement en 3.10. L'ordre des
+  titulaires après un acte est en 6.31.
 
 ### 2.5 : Désigner le mandataire d'un lot partagé
 - **En tant qu'**indivisaire, **je veux** que l'un de nous soit désigné, **afin que** notre lot participe.
@@ -226,15 +231,16 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     voient pas l'annonce, et le courriel ne nomme personne ; un copropriétaire lit le nom du mandataire de ses
     propres lots, pas celui des autres : pour un autre lot, le mandataire est absent de sa réponse ; une personne
     sans titre dans l'ACP, désignée mandataire de C2, n'y lit rien et n'y fait rien : la réponse est celle d'une ACP
-    inconnue ; un acte qui la cite est refusé, comme pour une personne inconnue. Défauts à remettre : ouvrir la
-    route aux titulaires du lot ; laisser Sofia s'inscrire ; oublier l'âge du code ; prévenir le premier titulaire
-    seul ; annoncer à toute l'ACP ; rendre le mandataire à tout copropriétaire ; rendre tout nom que la base laisse
-    lire ; ne regarder que la désignation en cours ; ouvrir un accès par la désignation ; ouvrir aussi `personnes`
-    par la désignation.
+    inconnue ; un acte qui la cite est refusé, comme pour une personne inconnue ; fiche effacée, donnée d'essai, à
+    désigner : c'est refusé, « fiche_effacee », et rien ne change. Défauts à remettre : ouvrir la route aux
+    titulaires du lot ; laisser Sofia s'inscrire ; oublier l'âge du code ; prévenir le premier titulaire seul ;
+    annoncer à toute l'ACP ; rendre le mandataire à tout copropriétaire ; rendre tout nom que la base laisse lire ;
+    ne regarder que la désignation en cours ; ouvrir un accès par la désignation ; ouvrir aussi `personnes` par la
+    désignation ; oublier la désignation parmi les gestes qui demandent une fiche en état.
 - **Note** : le vote et la tête se rejouent en séance en 4.5 et en 4.7. Le nom porté par l'appel se prouve en 5.6.
   Être désigné n'ouvre aucun accès, et un mandataire ne renonce pas dans le produit : les titulaires en désignent un
-  autre. Décidé par délégation du PO, à confirmer par un juriste. Ce qu'une désignation retient se prouve en 3.7, et
-  sa fin en 6.30.
+  autre. Décidé par délégation du PO, à confirmer par un juriste. Ce qu'une désignation retient se prouve en 3.13,
+  et sa fin en 6.30.
 
 ### 2.6 : Inscrire les règles et les comptes de l'ACP
 - **En tant que** syndic, **je veux** inscrire le ROI, les clés de répartition et les deux comptes de l'ACP, **afin

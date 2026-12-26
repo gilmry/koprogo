@@ -197,20 +197,24 @@ les deux fonds et les dettes.
     appel, début d'exercice à changer, refusé (`regle_non_respectee`, exemple « exercice_commence ») ; lot retiré
     par une correction de l'acte alors qu'il a été appelé, refusé (exemple « lot_deja_appele ») ; mandataire de C2
     jamais titulaire, l'appel est à son nom, et chaque titulaire de C2 lit ce nom ; désignation finie, l'appel
-    suivant est au premier titulaire inscrit, ou au seul titulaire.
+    suivant est au premier titulaire inscrit, ou au seul titulaire ; lots d'essai déjà changés de mains : Ève a
+    vendu sa part à Lin, ou l'a rachetée ensuite, l'appel est à Marc, resté titulaire ; Lin et Ida inscrits le même
+    jour, nommés Lin puis Ida, il est à Lin.
   - `@security` : Nadia ne voit pas l'appel d'Omar ; elle lit le compte de l'ACP, jamais l'IBAN d'un fournisseur ;
     Marc lit l'appel de C2 au nom d'Ève, mais rien de l'autre lot d'Ève, ni son adresse, ni son courriel, ni son
     compte bancaire ; un lot d'essai qui a changé de mains, chaque côté lit ses seuls appels ; Karim, sans décision,
     n'appelle pas ; après un retrait de son second facteur, Bruno n'appelle pas avec son seul mot de passe ; aucun
-    appel ne part sans annonce, ni sans la date du compte. Défauts à remettre : lire selon la personne nommée sur
-    l'appel ; étendre la lecture à tous les lots du cotitulaire ; lire selon le lot seul après une vente ; se servir
-    du nouveau compte le sixième jour ; composer l'appel sans `compte_inscrit_le` ; adresser l'appel à une
-    désignation finie ; une politique du nom au titre seul.
+    appel ne part sans annonce, ni sans la date du compte ; pendant la recherche d'un effacement (3.13), un appel
+    est demandé : aucune ligne. Défauts à remettre : lire selon la personne nommée sur l'appel ; étendre la lecture
+    à tous les lots du cotitulaire ; lire selon le lot seul après une vente ; se servir du nouveau compte le sixième
+    jour ; composer l'appel sans `compte_inscrit_le` ; adresser l'appel à une désignation finie ; une politique du
+    nom au titre seul ; trier les titulaires par nom ; ouvrir les appels à la portée de cette recherche.
 - **Note** : l'appel unique par lot est décidé par délégation du PO, à confirmer par un juriste : il dit à qui
   l'appel s'adresse, pas qui doit la somme. Que chaque titulaire du lot le lise est gardé par le PO le 2026-12-26, à
   confirmer par un juriste. Le renvoi sur un nouveau compte est dans 5.13. À la confirmation d'une vente, un appel
   parti trop tard passe à l'acheteur, si son exercice est encore ouvert : cela se prouve en 6.11, et en 6.19 après
-  une clôture. La désignation finie vient ici de données d'essai : sa fin se prouve en 6.30.
+  une clôture. La désignation finie vient ici de données d'essai : sa fin se prouve en 6.30. L'ordre des titulaires
+  se rejoue après de vrais actes en 6.31.
 
 ### 5.7 : Constater les paiements reçus
 - **En tant que** comptable, **je veux** inscrire un paiement reçu, **afin que** les soldes soient à jour.
@@ -451,7 +455,9 @@ les deux fonds et les dettes.
     changent, et personne n'est prévenu.
   - `@edge` : avoir exact, remboursé ; appel envoyé entre-temps, l'avoir a baissé et le remboursement est refusé ;
     réserve de 24,00 € non payée, rien n'est à virer ; compte d'origine et demande écrite envoyés ensemble, refusé ;
-    Paul sans courriel, l'annonce est à poster ; demande confirmée le jour même, accepté.
+    Paul sans courriel, l'annonce est à poster ; demande confirmée le jour même, accepté ; avoir de Paul, effacé
+    depuis, rendu par virement : accepté, le syndic et le conseil sont prévenus, aucune annonce ne s'adresse à Paul,
+    et sa fiche ne change pas.
   - `@security` : Paul est prévenu les trois fois, avec le syndic et le conseil, sans montant ni IBAN dans
     l'annonce, et ni Nadia, ni Lin ne le sont ; l'annonce échoue, rien n'est remboursé ; `piece`, puis
     `demande_ecrite`, d'une autre nature que « remboursement » sont refusées (exemple
@@ -459,10 +465,13 @@ les deux fonds et les dettes.
     autre personne ; Paul, au titre du conseil, voit le mouvement et ne l'ouvre pas ; un `titulaire` jamais inscrit
     sur ce lot et un inconnu reçoivent le même refus ; avec un code de plus de quinze minutes, aucun remboursement ;
     Anne, qui encode, ne rembourse pas ; sans syndic, personne ; l'IBAN de Paul ne sort ni à l'écran d'un autre, ni
-    dans une erreur. Défauts à remettre : n'annoncer que l'autre compte ; annoncer hors de la transaction ; ne
-    contrôler que `piece` ; rendre la date facultative ; ouvrir la pièce à tout copropriétaire remboursé ; dire que
-    la personne n'existe pas ; garder une session d'une heure pour ce geste ; ouvrir le remboursement au pouvoir
-    d'encoder.
+    dans une erreur ; pour une personne effacée, l'IBAN est chiffré avec la clé de la pièce du remboursement, et
+    jamais rendu ; aucune clé ne naît pour sa fiche ; la pièce retirée ensuite (1.21), l'IBAN ne se lit plus.
+    Défauts à remettre : n'annoncer que l'autre compte ; annoncer hors de la transaction ; ne contrôler que
+    `piece` ; rendre la date facultative ; ouvrir la pièce à tout copropriétaire remboursé ; dire que la personne
+    n'existe pas ; garder une session d'une heure pour ce geste ; ouvrir le remboursement au pouvoir d'encoder ;
+    refuser cet avoir comme un geste sur la fiche ; recréer sa clé ; garder l'IBAN en clair ; le chiffrer avec la
+    clé de l'ACP, ou de la demande écrite ; écrire l'annonce à la personne effacée.
 - **Note** : rembourser un avoir, l'annonce et la confirmation d'un autre compte sont gardés par le PO le
   2026-12-26, et à confirmer par un comptable. L'argent sans lot est en 5.21. Le refus au syndic échu se prouve en
   6.1, l'avoir d'une personne remplacée en 6.21.

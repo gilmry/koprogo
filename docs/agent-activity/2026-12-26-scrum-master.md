@@ -73,3 +73,37 @@ Aucune règle, aucun droit, aucune route ne change. Aucune story n'est ajoutée 
 - La maquette cite encore 6.22 et ne connaît pas 6.30 : au Chercheur UX.
 - Les comptes et les dates de `PROJET.md` et de `ROADMAP.md` : à la coordination.
 - Les stories changées sont à valider de nouveau. Rien n'est poussé.
+
+# 2026-12-26 : Scrum Master, fiches, sessions et ordre des titulaires dans les stories
+
+- **Base** : `7266a661`. **Demande** : porter dans les stories, en une passe, les règles et l'architecture corrigées depuis `d17ac1ce`.
+
+## Fait
+
+- **Douze stories ajoutées**, 132 en tout, sans renuméroter :
+  - 1.29 agir avec un accès toujours ouvert ; 1.30 relire le compte avant d'ouvrir une session ; 1.31 garder une demande de mot de
+    passe oublié ; 1.32 relire les titres sous chaque verrou ; 1.33 titre d'une société, sortie de 1.6 ;
+  - 3.9 refuser une fiche effacée ; 3.10 effacer pendant qu'un autre geste avance ; 3.11 fiche effacée après une restauration ;
+    3.12 attendre avant de répondre à un effacement ; 3.13 ce qui retient un effacement, sortie de 3.7 ;
+  - 4.16 PV qui nomme une personne effacée ; 6.31 ordre des titulaires.
+- **Tests communs** : 1.29, 1.32 et 3.9 portent le test et la liste des gestes. Une story plus tardive ajoute son seul geste.
+- **3.7** : une fiche effacée répond 422, « fiche_effacee », plus jamais 409.
+- **Remarque 9 de la validation** : la recherche de 3.13 se rejoue avec un vote en 4.7, avec un appel en 5.6. 1.6 ne demande plus ni
+  titre clos, ni courriel retiré en données d'essai.
+- **Lien de vente** (6.5), **avoir d'une personne effacée** (5.14), **liste des gestes à refaire** (1.25), **deux limites du mot de
+  passe oublié** (1.4) : dans leur story.
+- **Tailles** : 1.25 et 6.5 passent de M à L.
+- `stories/README.md` : commit de départ, ordre de travail, 113,25 jours, 135,9 avec la réserve, questions à un juriste.
+- `securite.md`, § 5 : citations relevées de nouveau, colonne « À ajouter » à « rien », phrase de date.
+
+## Vérifié
+
+- Par script, hors du dépôt : 132 stories dans l'ordre, aucun « Après » plus tardif, aucun cycle ; 121 citations d'exemples, toutes au
+  contrat ; les 59 lignes de test ajoutées à `securite.md` depuis `d17ac1ce` ont chacune leur story, retrouvée par mots clés.
+
+## Pas fait
+
+- Les 132 stories n'ont pas été relues une à une : seulement ce que les règles touchent.
+- La maquette ne connaît pas les douze stories neuves : au Chercheur UX.
+- Les comptes de `PROJET.md`, de `validation.md` et de l'en-tête de `securite.md` disent encore 120 : à leurs auteurs.
+- Les stories changées sont à valider de nouveau. Rien n'est poussé.

@@ -76,7 +76,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Note** : la table « Qui peut quoi » de l'architecture est écrite ici, en entier. `personnes` et `fiches` n'ont
   pas d'`acp_id` : elles ont leur propre politique. L'identifiant d'une personne est tiré au hasard (v4). Les
   désignations et les titres de société viennent ici de données d'essai : à qui chaque nom se montre se prouve en
-  1.6 et en 2.5.
+  1.33 et en 2.5.
 
 ### 0.4 : Rendre un acte immuable
 - **En tant que** copropriétaire, **je veux** qu'un acte validé ne bouge plus, **afin de** m'y fier.
