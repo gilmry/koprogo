@@ -373,9 +373,24 @@ l'ACP.
 - **Un seul verrou, pris avant de lire l'état.** Un verrou par vente ne suffit pas : une clôture regarde toutes les ventes,
   et deux verrous pris dans un ordre différent se bloqueraient. La fin de la chaîne de preuve se tient déjà ACP par ACP
   ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md)) : ces gestes passaient déjà l'un après l'autre à la fin.
-- **Un geste sur une fiche prend d'abord le verrou de la fiche.** Pour un syndic, ou le représentant d'une société syndic, il
-  prend ensuite celui de chaque ACP où ce titre est inscrit, dans l'ordre de leurs identifiants. Aucun geste ne les prend dans
-  l'autre sens.
+- **La fiche d'abord, l'ACP ensuite.** Un geste qui prend les deux verrous suit toujours cet ordre : toutes ses fiches, dans l'ordre
+  de leurs identifiants, puis toutes ses ACP, de même. Une fois un verrou d'ACP obtenu, il n'en demande plus sur une fiche. Aucun
+  geste ne les prend dans l'autre sens : aucun n'attend donc un geste qui l'attend.
+
+| Geste | Fiches | ACP |
+|---|---|---|
+| Inscrire ou confirmer un titre (T10) | la personne, et le représentant d'une société, tels que la demande les nomme | celle du titre |
+| Changer le représentant d'une société syndic | le nouveau représentant | celle du titre |
+| Clore un titre | aucune | celle du titre |
+| Courriel ajouté, remplacé ou retiré, par la route ou par la commande | la fiche | pour un syndic ou le représentant d'une société syndic, chaque ACP où ce titre est inscrit |
+| Fermer un accès, corriger un nom (§ 9 bis) | la fiche | chaque ACP où il écrit |
+| Adresse corrigée, usage d'un lien, courriel jamais confirmé qui s'efface, effacement | la fiche | aucune |
+
+- **La liste des ACP se lit une fois la fiche verrouillée**, jamais avant. Aucun titre de syndic ne s'inscrit alors pour
+  cette personne : la liste ne peut que raccourcir. Chaque titre est relu sous le verrou de son ACP. Clos entre-temps, il ne compte
+  plus.
+- **Citer une fiche n'attend pas son verrou.** Un acte écrit sous le verrou de l'ACP nomme souvent une personne. S'il attendait la
+  fiche, l'ordre serait renversé sans qu'on le voie. Le moyen se choisit et s'éprouve avec l'incrément qui introduit ce verrou.
 - **Une transaction par geste.** Refusé, rien n'a changé. Aucun appel vers l'extérieur sous ce verrou, sauf la signature.
 
 | Envoyés ensemble | Qui passe d'abord | Ce qui arrive |
@@ -402,6 +417,8 @@ l'ACP.
 | Lot retiré de l'acte de base et premier montant à son nom | l'acte de base | le montant est refusé : le lot n'y est plus |
 | | le montant | le lot ne se retire plus (422) |
 | Deux inscriptions de titulaires sur un lot | l'une | l'autre est refusée : le lot a déjà un titulaire (422) |
+| Titre de syndic inscrit ou confirmé, et courriel de la même fiche changé | le titre | le changement est annoncé à tous dans cette ACP aussi |
+| | le courriel | le titre lit la fiche d'après. Courriel retiré, il est refusé (A5). Remplacé, le titre s'inscrit, et le changement n'est pas annoncé à tous dans cette ACP |
 | Titre de syndic clos et constat | la clôture du titre | le constat est refusé : le titre ne le permet plus (403) |
 | | le constat | il est inscrit, et se confirme |
 | Constat remplacé et confirmation par la même personne | l'un ou l'autre | la confirmation est refusée : cette personne a inscrit un constat du dossier (403) |
@@ -465,9 +482,10 @@ lot et le jour, sans nommer personne (S4).
 **Inscrire ou confirmer un titre** (T10) :
 
 ```
- administratrice ──► code récent ──► forme ──► verrou de l'ACP
+ administratrice ──► code récent ──► forme ──► verrou des fiches nommées ──► verrou de l'ACP
    0. est-ce un titre pour elle-même ? 403
       a-t-elle préparé ce titre ? 403 titre_insuffisant
+      un syndic a-t-il encore un courriel, même à confirmer ? sinon refusé (A5)
    1. le titre, sa pièce ; preuve
    2. annonce
 ```
@@ -481,7 +499,9 @@ lot et le jour, sans nommer personne (S4).
 
 - **Ouvrir la séance, noter une présence, un vote, produire le PV ou le signer** : chacun de ces gestes, c'est tenir la séance.
 - **Ce que le cas d'usage reçoit** : l'`AccesRegistre`, avec la personne connectée, la pièce, et le titre préparé s'il est cité.
-- **Ce qu'il relit sous le verrou** : le titre préparé, l'assemblée ou la délégation dont il vient, la pièce et sa nature, les
+- **Les fiches à verrouiller** sont celles de la demande : la personne et, pour une société, son représentant. Si le titre préparé en
+  nomme d'autres, le geste est refusé, sans prendre un verrou de plus : un titre préparé se confirme tel quel (T10).
+- **Ce qu'il relit sous les deux verrous** : les fiches, le titre préparé, l'assemblée ou la délégation dont il vient, la pièce et sa nature, les
   auteurs de chacun, et l'existence d'un premier titre de syndic. Le lien se cherche par le titre cité **et** par la pièce : ne pas
   citer le titre préparé ne change rien.
 - **L'auteur est une personne**, gardée avec le geste. Le titre sous lequel elle a agi ne compte pas. Les auteurs d'une séance, d'un
@@ -544,7 +564,7 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
   de la fiche si la personne visée est administratrice. La commande du serveur fait ce geste (§ 9 bis).
 - **Fiche d'un syndic**, ou du représentant d'une société syndic, compte pas ouvert : un courriel ajouté, remplacé ou retiré est annoncé
   à tous les copropriétaires de chaque ACP où ce titre est inscrit, sans montrer le courriel (A5). La première
-  inscription n'est pas un ajout.
+  inscription n'est pas un ajout. Ces ACP se lisent sous le verrou de la fiche, puis se verrouillent dans l'ordre dit plus haut.
 - **Écriture** : courriel, ancien lien annulé, nouveau lien, trace, annonces et courriel en file, en une transaction.
   Refusé, rien n'a changé : ni la fiche, ni l'ancien lien, ni la trace.
 - **L'usage du lien prend le même verrou.** Le lien d'abord, le compte est ouvert et le geste est refusé. Le geste d'abord,
@@ -914,7 +934,8 @@ ou un autre titre.
 - **Deux lancements en même temps** : la base n'accepte qu'une seule « première administratrice ». Le second est refusé et
   ne laisse aucune fiche. Pour un retrait, le second trouve un second facteur déjà retiré : refusé, rien n'est annoncé. Pour
   une fermeture, il trouve un compte qui n'est plus ouvert : de même.
-- **Dans plusieurs ACP** : la transaction ouvre l'accès à une ACP, y écrit, puis passe à la suivante. Une fermeture y écrit
+- **Dans plusieurs ACP** : la transaction prend le verrou de la fiche, puis lit la liste des ACP. Elle ouvre l'accès à une ACP, la
+  verrouille, y écrit, puis passe à la suivante, dans l'ordre de leurs identifiants (§ 4). Une fermeture y écrit
   trois choses, et rien d'autre : l'annonce, la fin de l'accord de convocation, le retrait des liens de vente. Elle n'y lit
   que ces liens et la liste à relire. Retirer une pièce n'ouvre que l'ACP de cette pièce, et n'y lit que son empreinte, sa taille et
   celles qui lui sont égales. Les autres gestes n'y écrivent que l'annonce, et n'y lisent rien.

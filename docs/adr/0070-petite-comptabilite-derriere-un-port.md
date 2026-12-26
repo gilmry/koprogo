@@ -4,7 +4,7 @@
   Les huit amendements, jusqu'au 2026-12-25, sont décidés par délégation, sauf le point 1 du premier (D6), décidé par le PO.
   Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré
+  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Le dixième, du même jour, est décidé par délégation du PO
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
 - **Related**: #1046, #1008, FR-030 à FR-036, règles C1 à C17
@@ -270,3 +270,29 @@ Décidé **par le PO**.
    confirmer par un comptable.
 3. **Gardé** : le remboursement d'un avoir, par le syndic, avec une pièce et un code récent (C19). Vers un autre compte que celui d'origine,
    une demande écrite et confirmée. La personne est prévenue à chaque fois, après le paiement.
+
+## Dixième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il complète le point 5 du septième amendement et le point 4 du huitième (A5, T10). Aucune règle métier ne
+change.
+
+1. **Inscrire ou confirmer un titre** prend d'abord le verrou de la fiche de la personne et, pour une société, de son représentant, puis
+   celui de l'ACP. Changer le représentant d'une société syndic prend d'abord la fiche du nouveau. Clore un titre ne prend que l'ACP.
+2. **Un seul ordre** pour tout geste qui prend les deux : ses fiches, dans l'ordre de leurs identifiants, puis ses ACP, de même. Aucune
+   fiche ne se verrouille après une ACP. La commande du serveur suit le même ordre.
+3. **Changer le courriel d'une fiche** lit la liste des ACP une fois la fiche verrouillée, puis relit chaque titre sous le verrou de son ACP.
+4. **Citer une fiche** dans un acte n'attend pas son verrou.
+
+| Tenir ensemble un titre et le courriel de sa fiche | Pour | Contre |
+|---|---|---|
+| Le verrou de l'ACP seul | rien à ajouter | un titre qui s'inscrit n'est pas dans la liste des ACP que lit l'autre geste |
+| Verrouiller toutes les ACP pour changer un courriel | un seul genre de verrou | un geste rare arrête tout le serveur |
+| **La fiche, puis l'ACP (retenue)** | les deux gestes passent l'un après l'autre, sans attente croisée | deux titres d'une même personne, dans deux ACP, s'attendent |
+
+**Test à écrire** avec l'incrément, sur PostgreSQL, à deux connexions. Un titre de syndic s'inscrit, puis se confirme, pendant que le courriel
+de la même fiche est remplacé, puis retiré, dans les deux ordres. Attendu : le titre d'abord, l'annonce part dans cette ACP ; le courriel
+d'abord, le titre lit la fiche d'après. Défauts à remettre : ne prendre que l'ACP pour le titre ; lire la liste des ACP avant de verrouiller
+la fiche. Un second test croise les deux gestes sur deux ACP, avec un acte qui cite la fiche : tous finissent, sans blocage. Défauts à
+remettre : prendre l'ACP avant la fiche ; faire attendre la fiche à l'acte qui la cite.
+
+**Limite de la 0.1.0** : cet ordre n'est pas éprouvé. Il l'est avec l'incrément qui l'introduit.

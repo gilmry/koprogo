@@ -89,3 +89,24 @@ inscrit à ce moment-là.
 - La trace de la maquette n'est pas rejouée.
 - Un juriste et un comptable n'ont rien confirmé.
 - Rien n'est poussé.
+
+# 2026-12-26 : l'ordre des verrous, fiche puis ACP
+
+- **Base** : `82acfb58`. **Demande** : vérifier un constat de l'Architecte sécurité sur `architecture.md`, § 4, et le corriger s'il est juste.
+
+## Fait
+
+- **Constat juste.** Inscrire un titre ne prenait que le verrou de l'ACP. Changer un courriel prenait la fiche, puis les ACP où le titre est
+  déjà inscrit. Les deux gestes ne s'attendaient donc pas toujours.
+- **Corrigé** dans `architecture.md`, § 4 et § 9 bis : un ordre unique, une table des gestes, une ligne de plus dans « Envoyés ensemble ».
+- **ADR 0070**, dixième amendement, décidé par délégation du PO. Le test à écrire et ses défauts y sont.
+
+Aucune règle métier, aucun droit et aucune route ne change.
+
+Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` et `conception` verts, `maquette` rouge pour la trace périmée et `mandat_echu`, déjà connus.
+
+## Pas fait
+
+- Les gestes du constat, de sa confirmation et de l'inscription des titulaires (C8) gardent le verrou de l'ACP seul : hors de cette étape.
+- Les stories 1.6 et 1.26 et `securite.md` ne citent pas encore ce test : aux personas suivants.
+- Aucun verrou n'est éprouvé : il n'y a pas de code. Rien n'est poussé.
