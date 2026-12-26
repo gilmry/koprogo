@@ -1069,16 +1069,20 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Une présence, une heure ou un vote corrigé garde l'ancienne valeur, le motif, le jour et l'auteur. Bruno
     les relit jusqu'au PV transmis. (Décidé par délégation du PO)
   - La personne qui tient la séance dépose les procurations. Le nom du mandataire suffit.
+  - Une procuration encore valable qui nomme une fiche effacée ne sert plus : personne ne vote par elle, et
+    le mandant en donne une autre (FR-045). (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : les trois cas ci-dessus ; présence corrigée : l'effet est montré, puis confirmé.
   - `@negative` : quatrième procuration au-delà de 10 % des voix ; le syndic reçoit une procuration ;
     correction sans motif, refusée.
   - `@edge` : exactement la moitié des têtes, le quorum est manqué ; aux Bornes, exactement 750 quotités
     avec quatre têtes sur onze, manqué, car il en faut plus des trois quarts ; une procuration vaut aussi
-    pour la seconde séance ; une procuration notariée durable vaut pour l'assemblée suivante ; départ après
-    l'ouverture, le quorum reste acquis ; une correction qui fait perdre le quorum annule les votes ; effet
-    montré, puis abandonné, rien ne change ; seconde correction qui ramène le quorum, les votes reviennent
-    avec leurs bulletins ; départ de Lin avancé avant un vote, son bulletin n'y compte plus.
+    pour la seconde séance ; une procuration notariée durable vaut pour l'assemblée suivante ; si la
+    personne qu'elle nomme a été effacée entre-temps, elle ne compte ni au quorum, ni au vote, et le mandant
+    en donne une autre ; départ après l'ouverture, le quorum reste acquis ; une correction qui fait perdre
+    le quorum annule les votes ; effet montré, puis abandonné, rien ne change ; seconde correction qui
+    ramène le quorum, les votes reviennent avec leurs bulletins ; départ de Lin avancé avant un vote, son
+    bulletin n'y compte plus.
   - `@security` : une présence ne change plus après l'ouverture sans mouvement tracé, ni
     après le PV signé.
 
@@ -1467,6 +1471,9 @@ lots.
     rendu. Ni le conseil, ni le commissaire, ni le comptable externe ne l'ouvrent : ils voient qu'elle
     existe (FR-035, FR-040). (Décidé par délégation du PO) Sa lecture par Paul est gardée par le PO le
     2026-12-26.
+  - **Personne effacée** : son avoir se rembourse encore, aux mêmes conditions. Le remboursement garde son
+    identifiant et rien ne s'écrit sur sa fiche (FR-045). (Décidé par délégation du PO) Sans adresse ni
+    courriel, l'annonce ne lui part pas. (Déduit de A5)
   - **Somme due sans appel.** Un solde de départ, un écart de clôture ou le roulement appelé à l'acheteur se
     paie tout de suite. La part montre le compte de roulement de l'ACP et une communication propre au lot et
     à son titulaire. Aucune date limite n'est inventée. Pas payée avant, elle apparaît à part dans l'appel
@@ -1501,11 +1508,12 @@ lots.
     qui refait l'ordre des dettes éteintes ; un avoir s'impute sur l'appel suivant ; l'avoir exact est
     remboursé ; après la vente du 15 juin, le paiement de Nadia du 12 avril porte son nom ; un paiement du
     10 juin encodé le 20, sans titulaire, est à Nadia ; un appel envoyé entre-temps réduit l'avoir, le
-    remboursement est refusé ; Ida, remplacée sur A2 par une correction, est remboursée de ses 529,00 €, pas
-    d'un centime de plus ; paiement de Nadia contre-passé après la vente de son seul lot, elle en est
-    prévenue ; indemnité de l'assureur, qui n'a pas de fiche, contre-passée : personne n'est prévenu ;
-    paiement d'origine en espèces, la demande confirmée suffit ; 25,00 € de départ pas payés, l'appel
-    suivant montre 504,00 € et, à part, 25,00 € ; payés avant, il ne les montre plus.
+    remboursement est refusé ; Nadia, effacée, avait un avoir : Bruno le rembourse, et sa fiche reste
+    effacée ; Ida, remplacée sur A2 par une correction, est remboursée de ses 529,00 €, pas d'un centime de
+    plus ; paiement de Nadia contre-passé après la vente de son seul lot, elle en est prévenue ; indemnité
+    de l'assureur, qui n'a pas de fiche, contre-passée : personne n'est prévenu ; paiement d'origine en
+    espèces, la demande confirmée suffit ; 25,00 € de départ pas payés, l'appel suivant montre 504,00 € et,
+    à part, 25,00 € ; payés avant, il ne les montre plus.
   - `@security` : le solde d'un autre reste caché, sauf aux titres qui tiennent ou contrôlent les comptes ;
     Anne, qui encode, ne rembourse pas ; sans syndic, aucun remboursement ; avec un code de plus de quinze
     minutes, non plus ; l'IBAN de Paul ne sort ni à l'écran d'un autre, ni dans l'export ; le courriel d'un
@@ -2200,6 +2208,8 @@ lots.
       délégation du PO)
     - La personne qui revient est inscrite de nouveau : une fiche neuve, sans lien avec l'ancienne. La
       recherche ne rend jamais une fiche effacée. (Décidé par délégation du PO)
+    - L'avoir déjà dû à une personne effacée se rembourse encore (FR-034). Une procuration encore valable
+      qui nomme une fiche effacée ne sert plus (FR-022). (Décidé par délégation du PO)
   - **Avant de rouvrir le service** après une restauration, sont rejoués les effacements, les accès fermés
     (FR-050), la fin des titres et des délégations, et les changements de mot de passe, de second facteur,
     de codes de secours et de courriel. Ils viennent d'un journal gardé hors de la machine ([ADR

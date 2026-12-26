@@ -346,6 +346,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     - **Recherche** : elle ne rend jamais une fiche effacée. (Décidé par délégation du PO)
     - **Constat qui cite une fiche effacée depuis** (C8) : il ne se confirme pas. Le syndic le remplace, et
       nomme la personne comme dans la pièce. (Décidé par délégation du PO)
+    - **Avoir déjà dû** : il se rembourse encore (C19). C'est une dette passée, pas un titre ni une
+      désignation. (Décidé par délégation du PO)
+    - **Procuration encore valable** : elle ne sert plus si elle nomme une fiche effacée (G19). (Décidé par
+      délégation du PO)
 - **A6.** Un acte cite ce qui le fonde : une décision de l'assemblée, un acte
   authentique, un jugement, un contrat, ou un pouvoir que la loi donne au syndic.
   (Proposé)
@@ -590,10 +594,11 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Gardé par le PO 
     jusqu'au PV transmis. Ensuite, chacun lit ce que dit le PV (G12). (Décidé par délégation du PO)
 - **G18.** L'assemblée est présidée par un copropriétaire. Le secrétaire est désigné à
   l'ouverture. (Loi, 3.87 §§ 5 et 10)
-- **G19.** Une procuration nomme son mandataire et vaut pour une assemblée, et pour la
-  seconde si le quorum manque. Une procuration notariée peut durer. (Loi, 3.87 § 7) Le nom
-  du mandataire suffit : il n'a pas besoin de compte. La personne qui tient la séance
-  dépose les procurations et le PV signé. (PO)
+- **G19.** Une procuration nomme son mandataire et vaut pour une assemblée, et pour la seconde si le quorum
+  manque. Une procuration notariée peut durer. (Loi, 3.87 § 7) Le nom du mandataire suffit : il n'a pas
+  besoin de compte. La personne qui tient la séance dépose les procurations et le PV signé. (PO) Une
+  procuration encore valable qui nomme une fiche effacée (A5) ne sert plus : personne ne vote par elle, et
+  le mandant en donne une autre. (Décidé par délégation du PO)
 - **G20.** Les membres peuvent tout décider par écrit, à l'unanimité, sauf ce qui
   demande un acte authentique. Le syndic en dresse le PV. (Loi, 3.87 § 11)
 - **G21.** Le syndic fait connaître par affichage la date de l'assemblée aux occupants
@@ -1032,6 +1037,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       délégation du PO, à confirmer par un comptable)
     - **Compte d'origine inconnu ou fermé, ou paiement en espèces** : la même demande confirmée suffit.
       (Décidé par délégation du PO)
+    - **Personne effacée** (A5) : son avoir se rend encore, aux mêmes conditions. Le remboursement garde son
+      identifiant et rien ne s'écrit sur sa fiche. (Décidé par délégation du PO) Sans adresse ni courriel,
+      l'annonce ne lui part pas. (Déduit de A5)
 - **C20.** Un exercice dure douze mois. Le ROI fixe son début, sinon c'est le 1er janvier.
   Le suivant s'ouvre seul quand le précédent finit, sauf si l'ACP a atteint vingt lots
   (C17). Seule la clôture demande un acte. (Décidé par délégation du PO, à confirmer par un

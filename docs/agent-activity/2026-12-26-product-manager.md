@@ -238,3 +238,22 @@ Base : `9b2277c1`. Décidé par délégation du PO.
 ## Pas fait
 
 - Architecture, sécurité, stories et maquette : aux personas suivants. Rien n'est poussé.
+
+# 2026-12-26 : Product Manager, fiche effacée, avoir et procuration
+
+Base : `3a8bb115`. Décidé par délégation du PO. Texte seul.
+
+## Fait
+
+- **C19, FR-034** : l'avoir déjà dû à une personne effacée se rembourse encore. Un `@edge`.
+- **G19, FR-022** : une procuration encore valable qui nomme une fiche effacée ne sert plus. Un `@edge`. A5 et FR-045 renvoient aux deux.
+
+## Comment c'est mesuré
+
+- C19 et le contrat ont été relus : le remboursement cite la personne par son identifiant et porte l'IBAN lui-même. Rien ne s'écrit sur la fiche.
+- Le modèle ne disait rien d'une procuration déjà donnée. Le contrat ne change pas.
+- Le gate `harness/ci.sh` est lancé sur ce commit. Son résultat est dans le compte rendu de la remise. `maquette` y est attendu rouge.
+
+## Pas fait
+
+- Architecture, sécurité, stories et maquette : aux personas suivants. Rien n'est poussé.
