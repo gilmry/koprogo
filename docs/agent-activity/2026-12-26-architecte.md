@@ -151,3 +151,12 @@ refus neuf « mandataire_de_lot », pas encore joué.
 
 - Stories, `securite.md` et maquette : aux personas suivants.
 - Rien n'est éprouvé : il n'y a pas de code. Un juriste n'a rien confirmé. Rien n'est poussé.
+
+# 2026-12-26 : ce qui est à venir, et qui donne une désignation
+
+- **Base** : `9088eddd`. `architecture.md` et le douzième amendement de l'ADR 0070, écrit le même jour et pas encore poussé, sont alignés.
+- L'effacement cherche un titre ou une désignation en cours **ou à venir** (A5).
+- Ceux qui ont donné une désignation sont les titulaires au jour de l'**inscription**, lus sous le verrou de l'ACP. Seul un transfert ou une
+  correction confirmé depuis peut la finir. Choix technique, par délégation du PO.
+- Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` et `conception` verts, `maquette` rouge pour la trace périmée et trois
+  refus pas encore joués. Rien n'est poussé.

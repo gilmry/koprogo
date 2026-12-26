@@ -287,11 +287,11 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
   absent de l'acte remplacé, présent dans le nouveau. Le jour de validation de cet acte se compare au premier titre de syndic (B2).
 - **Une détention corrigée** reste, close et citée par celle qui la corrige (`corrige`). Une lecture à une date passée montre la
   bonne personne, et dit qu'une correction a été faite depuis (FR-044).
-- **Une désignation de mandataire** garde la personne, le jour d'effet, la pièce, et **qui l'a donnée** : les titulaires du lot ce
-  jour-là, lus à l'inscription et écrits avec elle. Une correction des titulaires ne change pas cette liste (B3).
+- **Une désignation de mandataire** garde la personne, le jour d'effet, la pièce, et **qui l'a donnée** : les titulaires du lot
+  au jour de l'inscription, lus sous le verrou de l'ACP et écrits avec elle. Ce sont eux qui ont signé l'écrit. Une correction des titulaires ne change pas cette liste (B3).
 - **La fin d'une désignation se calcule**, elle ne s'écrit pas : l'acte validé reste tel quel (A1). Une seule fonction du domaine la
   donne, à partir de la désignation, de la suivante et de toutes les détentions du lot, closes et corrigées comprises. Le premier
-  transfert ou la première correction qui remplit un des trois cas de B3 la finit, à son jour d'effet. Finie, elle ne reprend jamais,
+  transfert ou la première correction confirmé depuis l'inscription, et qui remplit un des trois cas de B3, la finit, à son jour d'effet. Finie, elle ne reprend jamais,
   même si un ancien titulaire revient. Appel, vote, participation et effacement appellent la même fonction.
 - **Une saisie remplacée** (inscription de l'ACP, FR-001 ; acte de base ; budget antérieur ; reprise, FR-016) est une ligne de
   plus, qui cite l'ancienne (`remplace`). L'ACP garde son identifiant : elle a une version de plus, et ses anciennes inscriptions se relisent
@@ -401,7 +401,7 @@ l'ACP.
 - **La demande nomme les fiches**, constat ou titre préparé compris : l'écran les a lues avant. Les verrous pris, le geste relit le
   constat, le titre préparé et les fiches. Constat remplacé, ou fiche effacée entre-temps : 409 `etat_change`. Rien n'est écrit, et
   aucun autre verrou n'est pris. Une fiche qui a changé de nom ou de courriel se compare telle qu'elle est alors.
-- **L'effacement** cherche un titre ou une désignation de mandataire en cours, une fois la fiche verrouillée. S'il en trouve : 422
+- **L'effacement** cherche un titre ou une désignation de mandataire en cours ou à venir, une fois la fiche verrouillée. S'il en trouve : 422
   `regle_non_respectee`, et `raison` dit laquelle des deux causes joue, « titre_en_cours » ou « mandataire_de_lot » (A5).
 - **Finir une désignation ne prend pas la fiche du mandataire.** La confirmation ne lit ni n'écrit cette fiche, et elle ne fait que
   libérer. L'effacement qui la croise voit la désignation encore en cours et il est refusé, ou finie et il passe. Une fiche ne se
@@ -438,11 +438,11 @@ l'ACP.
 | | le courriel | le titre lit la fiche d'après. Courriel retiré, il est refusé (A5). Remplacé, le titre s'inscrit, et le changement n'est pas annoncé à tous dans cette ACP |
 | Titulaires inscrits, ou constat confirmé, et courriel d'une de ces fiches changé | les titulaires | le changement est annoncé dans cette ACP aussi, à la personne |
 | | le courriel | la confirmation compare au nouveau courriel : autre que celui du constat, elle est refusée (422) |
-| Titre ou titulaire inscrit, et effacement de la même personne | le titre | l'effacement est refusé : un titre est en cours (A5) |
+| Titre ou titulaire inscrit, et effacement de la même personne | le titre | l'effacement est refusé : un titre est en cours, ou à venir (A5) |
 | | l'effacement | le titre est refusé (409) |
 | Mandataire d'un lot inscrit et effacement de la même personne | l'inscription | l'effacement est refusé, raison « mandataire_de_lot » (422) |
 | | l'effacement | l'inscription est refusée (409) |
-| Constat confirmé et mandataire du même lot inscrit | la confirmation | l'inscription relit les titulaires : ceux du jour d'effet de la désignation l'ont donnée |
+| Constat confirmé et mandataire du même lot inscrit | la confirmation | l'inscription relit les titulaires : ceux d'après la confirmation ont donné la désignation |
 | | l'inscription | la confirmation en tient compte : la désignation finit, ou continue, selon B3 |
 | Constat confirmé qui finit une désignation, et effacement de ce mandataire | la confirmation | l'effacement passe, si rien d'autre ne le retient |
 | | l'effacement | il est refusé (422). Refait après la confirmation, il passe |
@@ -535,8 +535,8 @@ lot et le jour, sans nommer personne (S4).
   dépôt et d'une délégation sont écrits avec eux, et ne se corrigent pas.
 
 **Inscrire le mandataire d'un lot** (B3) : le cas d'usage reçoit l'`AccesRegistre`, avec la personne connectée. Si elle est la
-mandataire à inscrire : 403. Il verrouille la fiche du mandataire, puis l'ACP, et relit la fiche et les titulaires du lot. Ceux du
-jour d'effet sont écrits avec la désignation : ce sont eux qui l'ont donnée. L'annonce `mandataire_inscrit` part à chacun des titulaires.
+mandataire à inscrire : 403. Il verrouille la fiche du mandataire, puis l'ACP, et relit la fiche et les titulaires du lot. Ils sont
+écrits avec la désignation, quel que soit son jour d'effet : ce sont eux qui l'ont donnée. L'annonce `mandataire_inscrit` part à chacun des titulaires.
 
 **Finir une désignation** (B3, C8) : aucun geste à part. La confirmation d'un transfert ou d'une correction écrit les détentions, et la
 fin s'en déduit dans la même transaction, au jour d'effet et non au jour de la confirmation. Un appel ordinaire parti au nom de ce
