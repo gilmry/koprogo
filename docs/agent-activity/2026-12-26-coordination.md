@@ -19,3 +19,5 @@
   `ROADMAP.md` le disent, avec 132 stories et un cinquième choix en attente du PO. La relecture ciblée reste à faire.
 - **Relecture ciblée** : CONCERNS 96 sur `6d267a14` (`d4aa8e77`), une réfutation. Remarques 1 et 2 corrigées ici : la maquette est dite
   ajustée, et les cinq choix en attente ont chacun leur ligne. La réfutation et les autres remarques vont aux personas.
+- **Dernière relecture** : PASS 98 sur `fd08707e` (`86103c7f`), aucune réfutation. `PROJET.md`, `ROADMAP.md` et l'en-tête des stories le
+  disent. Restent les cinq choix en attente et l'accord pour le code, que seul le PO donne.

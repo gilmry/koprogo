@@ -40,12 +40,13 @@ kit-origine: —
 
 ## Position courante
 
-- **Phase / étape** : A, conception. Étape 5, validation croisée. **CONCERNS, 96 sur 100**, sur `6d267a14`, une réfutation.
-  Ce verdict remplace le PASS 99 du même jour. La réfutation est en cours de correction, puis de relecture.
+- **Phase / étape** : A, conception. Étape 5, validation croisée. **PASS, 98 sur 100**, sur `fd08707e`, sans réfutation.
+  Trois remarques, aucune ne bloque. Deux restent à faire : définir l'ouverture d'un accès avant la story 1.18, et écrire
+  avant la 4.9 qu'un PV corrigé se rédige et se signe de nouveau.
 - **Fait depuis** : le PO a relu les points ouverts le 2026-12-26. Le délai de quinze jours d'un nouveau syndic est
   supprimé, le reste est gardé. Modèle, PRD, contrat, matrice, architecture, ADR, sécurité, stories
   et maquette suivent. Puis : ordre des titulaires d'un lot, fiche effacée définitive, session relue sous les verrous.
-- **Prochaine action attendue** : corriger la réfutation, la faire relire (Validateur). Ensuite, relire les cinq choix venus après ses réponses, puis donner ou non l'accord écrit pour le code (PO).
+- **Prochaine action attendue** : relire les cinq choix venus après ses réponses, puis donner ou non l'accord écrit pour le code (PO).
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -65,8 +66,8 @@ kit-origine: —
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067. Amendements acceptés comme base de travail le 2026-12-26 |
 | Plan de gestion des vulnérabilités | à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures et cinq précisions gardées par le PO le 2026-12-26 |
-| [Epics et stories](docs/conception/stories/README.md) | 132 stories. Les 120 premières ont été relues par le Validateur ; les reprises et les 12 neuves du 2026-12-26 sont à relire |
-| [Validation croisée](docs/conception/validation.md) | CONCERNS le 2026-12-26, 96 sur 100, sur `6d267a14`. Une réfutation, à corriger puis à relire |
+| [Epics et stories](docs/conception/stories/README.md) | 132 stories, reprises le 2026-12-26, relues par le Validateur |
+| [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 98 sur 100, sur `fd08707e`. Trois remarques, aucune ne bloque |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine](https://doc.koprogo.com/vitrine/) | v1 en ligne le 2026-12-24 (PR #1177), v2 le 2026-12-26 (PR #1179) |
 
@@ -89,7 +90,7 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
   - **Question** : les accepter comme base de travail ? Le modèle, le PRD et les ADR ne les distinguent pas des autres.
 
 - **Point** : passer au code.
-  - **Question** : accord écrit, à demander après la relecture ciblée du Validateur.
+  - **Question** : accord écrit. La [validation](docs/conception/validation.md) est passée.
 
 - **Point** : relecture par un juriste et un comptable. Les questions sont dans les [stories](docs/conception/stories/README.md).
   - **Question** : qui relit ? À faire avant toute donnée réelle.
@@ -209,3 +210,5 @@ lectures, qu'il a gardées. Les cinq derniers sont venus après et attendent sa 
   120 stories deviennent 132. Il reste la maquette, la relecture ciblée, la réponse du PO sur cinq choix et son accord.
 - 2026-12-26 : maquette ajustée. Relecture ciblée sur `6d267a14` : CONCERNS, 96 sur 100, une réfutation. L'architecture est
   corrigée, et le gate contrôle les verrous de chaque route qui écrit. Il reste la sécurité, les stories et la relecture.
+- 2026-12-26 : réfutation fermée. Relecture ciblée sur `fd08707e` : PASS, 98 sur 100, aucune réfutation. Il reste la réponse
+  du PO sur cinq choix et son accord.
