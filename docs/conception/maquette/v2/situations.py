@@ -187,6 +187,10 @@ def lots(*nouveaux, siens=None, **change):
     return page(*(x if siens is None or x["numero"] in siens else avec(x, sans=("titulaires", "mandataire")) for x in rendu))
 
 
+# C2 après la vente de la part d'Ève à Lin : le mandataire était titulaire et ne l'est plus, sa désignation est finie (B3).
+C2_APRES = [tit(LIN, "Lin", "indivision", 1, 2), tit(MARC, "Marc", "indivision", 1, 2)]
+C2_FINI = {"titulaires": C2_APRES, "participation_suspendue": True, "mandataire": None}
+
 CONSTAT_ADMIN = ex("get_acps_acp_lots", nom="administratrice")["elements"][0]["vente"]
 CONSTAT_SYNDIC = avec(CONSTAT_ADMIN, sans=("a_inscrire",))
 OUVERTE = {"identifiant": VENTE, "etat": "informations_a_donner"}
@@ -473,7 +477,6 @@ SITUATIONS = {
     "titres_admin_deux": ("get_acps_acp_titres", "200", page(T_CLAIRE, avec(T_BRUNO, etat="clos", fin="2027-03-31", motif_de_fin="revocation"), T_PAUL, T_LIN, T_KARIM)),
     "titres_claire_a_venir": ("get_acps_acp_titres", "200", page(avec(T_CLAIRE, etat="a_venir"), T_BRUNO, T_PAUL, T_LIN, T_KARIM)),
     "titres_ecart": ("get_acps_acp_titres", "200", page(T_CLAIRE, T_PAUL, T_LIN, T_KARIM)),
-    "titres_claire_recente": ("get_acps_acp_titres", "200", page(avec(T_CLAIRE, constate_des_le="2027-04-16"), T_PAUL, T_LIN, T_KARIM)),
     "titres_claire_a_jour": ("get_acps_acp_titres", "200", page(avec(T_CLAIRE, preuves_manquantes=["agreation"]), T_PAUL, T_LIN, T_KARIM)),
     "titres_bruno_sans_anne": ("get_acps_acp_titres", "200", page(T_BRUNO, T_PAUL, T_LIN, T_KARIM)),
     "titres_bruno_attend": ("get_acps_acp_titres", "200", page(T_ANNE_PREPARE, T_BRUNO, T_PAUL, T_LIN, T_KARIM)),
@@ -554,6 +557,12 @@ SITUATIONS = {
     "lots_aucun": (L, "200", page()),
     "lots_c2_sans": (L, "200", lots(C2={"titulaires": [], "mandataire": None})),
     "lots_c2_suspendu": (L, "200", lots(C2={"participation_suspendue": True, "mandataire": None})),
+    "lots_c2_constat": (L, "200", lots(C2={"vente": {"identifiant": u("e30"), "etat": "acte_constate", "constat": u("e31"), "acte_le": "2027-06-15", "acquereurs": [{k: v for k, v in t.items()} for t in C2_APRES], "piece": u("56"), "procuration_a_verifier": False}})),
+    "lots_c2_fini": (L, "200", lots(C2=C2_FINI)), "lots_c2_fini_marc": (L, "200", lots(siens=("C2",), C2=C2_FINI)),
+    "lots_c2_marc_mandataire": (L, "200", lots(C2={"titulaires": C2_APRES, "mandataire": cite(MARC, "Marc")})),
+    "lots_c2_marc_seul": (L, "200", lots(siens=("C2",), C2={"titulaires": [tit(MARC, "Marc")], "mandataire": None})),
+    "personnes_lin_marc": ("get_personnes", "200", page(fiche(LIN, "Lin Exemple", activee=True), fiche(MARC, "Marc Exemple", activee=True))),
+    "acp_admin_juin": ("get_acps_acp", "200", acp("admin", **{**CHEZ_CLAIRE, "lu_au": "2027-06-25"}, bce=A_JOUR)),
     "lots_usufruit": (L, "200", lots(C1={"titulaires": [tit(OMAR, "Omar", "usufruit"), tit(ZOE, "Zoé", "nue_propriete")], "mandataire": cite(OMAR, "Omar")})),
     "lots_vente_ouverte": (L, "200", lots(A2={"vente": OUVERTE})),
     "lots_nadia_vente": (L, "200", lots(siens=("A2",), A2={"vente": OUVERTE})),
@@ -909,6 +918,29 @@ def lue_par(e, lot_=None):
     return {**e, "mouvements": pour_tous, **plus, **rep}
 
 
+# Ce que lit chacun à côté de sa part : le total des lots doit coller à son solde (C16).
+def nouveaux_soldes(e, *autres, sauf=("A2",), **ecart):
+    return comptes(e, soldes=[s for s in e["soldes"] if s["numero"] not in sauf] + [{"lot": ID_LOT.get(n, i), "numero": n, "centimes": c, **({"ancien_titulaire": q} if q else {})} for n, c, i, q in autres], **ecart)
+
+
+E_DEPART_PAYE = comptes(E_VOTE, soldes_de={"A2": 0}, compte_roulement_centimes=2500, recettes_centimes=2500)
+E_RIEN_PAYE = comptes(E_AVRIL, retire=(u("42"),), soldes_de={"A2": -52900}, compte_roulement_centimes=-50400, recettes_centimes=-50400)
+E_BRUNO_PAYE = comptes(E_AVRIL, soldes_de={"A1": 0, "G1": 0}, compte_roulement_centimes=59850, recettes_centimes=59850)
+# En juillet, le deuxième appel est parti : le premier est payé par tous, et Paul a 96 € d'avance.
+E_ETE = comptes(E_PAUL, soldes=soldes(A1=-50400, A2=-50400, B1=-40800, B2=-50400, C1=-47250, C2=-47250, G1=-9450, G2=-9450), compte_roulement_centimes=216700, recettes_centimes=216700, roulement_centimes=300000, reserve_centimes=15000)
+E_DIVISE = nouveaux_soldes(E_ETE, ("A2a", -31500, u("d9e"), None), ("A2b", -18900, u("d9f"), None))
+E_JUILLET_CLOS = comptes(E_JUILLET, etat="clos", soldes=soldes(A1=14400, A2=14400, B1=14400, B2=14400, C1=13500, C2=13500, G1=2700, G2=2700), compte_roulement_centimes=50000, roulement_centimes=-40000, recettes_centimes=600000, depenses_centimes=550000)
+E_TRAVAUX_PASSES = comptes(E_VENTE_RENDU, soldes_de={"A2": -128000}, compte_roulement_centimes=420000, roulement_centimes=500000, recettes_centimes=420000)
+E_CLOS_VENTE = nouveaux_soldes(E_CLOS_LU, ("A2", -438, None, None), ("A2", 16438, None, NADIA))
+E_APPRIS = nouveaux_soldes(E_2028, ("A2", -98400, None, None), ("A2", 114400, None, NADIA))
+VUS_DE_MA_PART = {
+    "nadia_zero": lue_par(E_VIDE, "A2"), "nadia_depart_paye": lue_par(E_DEPART_PAYE, "A2"), "nadia_rien_paye": lue_par(E_RIEN_PAYE, "A2"), "bruno_paye": avec(E_BRUNO_PAYE, soldes=[s for s in E_BRUNO_PAYE["soldes"] if s["numero"] in ("A1", "G1")]),
+    "paul_avoir": lue_par(E_PAUL, "B1"), "paul_ete": lue_par(E_ETE, "B1"), "paul_rendu": lue_par(E_RENDU_AUTRE, "B1"), "nadia_faux": lue_par(E_FAUX, "A2"), "nadia_defait": lue_par(E_DEFAIT, "A2"),
+    "nadia_juillet": lue_par(E_JUILLET_CLOS, "A2"), "nadia_2028_neuf": lue_par(E_2028_NEUF, "A2"), "ida_entree": lue_par(E_VENTE_RENDU, "A2"), "ida_travaux": lue_par(E_TRAVAUX_PASSES, "A2"), "ida_clos": lue_par(E_CLOS_VENTE, "A2"),
+    "ida_appris": lue_par(E_APPRIS, "A2"), "nadia_divise": avec(E_DIVISE, soldes=[s for s in E_DIVISE["soldes"] if s["numero"] in ("A2a", "A2b")]), "nadia_retablie": lue_par(E_IDA, "A2"),
+}
+
+
 # --- Factures ---
 F = ex(CH)["elements"][0] if "example" in next(iter(OPS[CH][2]["responses"]["200"]["content"].values())) else ex(ENCODER, "201")
 
@@ -1086,7 +1118,7 @@ SITUATIONS.update({
         "2028": E_2028, "2028_neuf": E_2028_NEUF, "2028_budget": {**E_2028_NEUF, "budgets": [B28]}, "2028_bas": {**E_2028_NEUF, "budgets": [B28_BAS]}, "2028_note": E_2028_NOTE, "2028_recue": E_2028_RECUE, "echu_du": E_ECHU_DU, "echu_paye": E_ECHU_PAYE,
         "ida": E_IDA, "ida_rendu": E_IDA_RENDU, "vente": E_VENTE, "vente_rendue": E_VENTE_RENDU,
         "sans_rapport": {**E_600_DUE, "rapports": []}, "nadia_avril": lue_par(E_AVRIL, "A2"), "autres_avril": lue_par(E_AVRIL), "nadia_vote": lue_par(E_VOTE, "A2"), "autres_vote": lue_par(E_VOTE), "paul_faux": lue_par(E_REFAIT, "B1"), "nadia_clos": lue_par(E_CLOS_LU, "A2"), "nadia_2028": lue_par(E_2028, "A2"), "nadia_echu": lue_par(E_ECHU_PAYE, "A2"),
-        "nadia_toit": lue_par({**E_TOIT_CLOS, "budgets": [VOTE_TOIT_B]}, "A2")}.items()},
+        "nadia_toit": lue_par({**E_TOIT_CLOS, "budgets": [VOTE_TOIT_B]}, "A2"), **VUS_DE_MA_PART}.items()},
     **{f"ma_part_{n}": (MP, "200", v) for n, v in MA_PART.items()},
     "charges_nettoyage": (CH, "200", page(F)), "charges_validee": (CH, "200", page(F_VALIDE)), "charges_payee": (CH, "200", page(F_PAYEE)), "charges_annulee": (CH, "200", page(F_ANNULEE)), "charges_change": (CH, "200", page(F_CHANGE)),
     "charges_avril": (CH, "200", page(F_SYNDIC, F_PAYEE)), "charges_karim": (CH, "200", page(F_ANNE, F_AUTRE)), "charges_karim_sans": (CH, "200", page(F_AUTRE, avec(F_ANNE, etat="annulee"))), "charges_nadia_mars": (CH, "200", page(pour_lot(F_PAYEE, "A2"))), "charges_nadia": (CH, "200", page(pour_lot(F_SYNDIC, "A2"), pour_lot(F_PAYEE, "A2"))),

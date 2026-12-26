@@ -212,7 +212,7 @@ const PAGES = {
         : h`<p>Même si quelqu'un devine votre mot de passe, il lui manquera le code de votre téléphone.</p>${bouton("demander_secret", "Activer le code", {}, !libre())}`}</section>` : ""}
       ${peut("accorder") && copro ? h`<section><h2>Vos convocations</h2>${forme("accorder", libre() ? "Les recevoir par courriel" : "", h`<p>Par courriel, plutôt que par recommandé. La loi demande votre accord écrit.</p>${fichier("accorder", "piece", "Joindre votre accord signé", "accord-courriel-nadia.pdf")}`, "Accepter le courriel")}</section>` : ""}
       <section><h2>Qui a consulté vos données</h2>${d.consultations.length ? h`<ul class="liste">${d.consultations.map((c) => h`<li><p><b>${nomPar(c.par)}</b> a demandé ${MOTS.objet[c.objet] ?? c.objet}.</p><p class="doux">${jour(c.le)}, ${heure(c.le)}</p></li>`)}</ul>` : vide("Personne.", "Chaque consultation de vos coordonnées s'écrit ici.")}</section>
-      ${forme("effacer", "Effacer vos données", h`<p>Possible quand tous vos titres sont finis. Ce que la loi oblige à garder reste dans les archives de l'immeuble.</p>${champ("effacer", "motif", "Pourquoi ?", { defaut: "Je déménage" })}`, "Demander l'effacement")}
+      ${forme("effacer", "Effacer vos données", h`<p>Possible quand tous vos titres sont finis et que vous n'êtes plus le mandataire désigné d'un lot. Tant qu'un titre est en cours, ou à venir, c'est refusé. Ce que la loi oblige à garder reste dans les archives de l'immeuble.</p>${champ("effacer", "motif", "Pourquoi ?", { defaut: "Je déménage" })}`, "Demander l'effacement")}
       ${bouton("deconnecter", "Se déconnecter", {}, false)}`;
   },
 

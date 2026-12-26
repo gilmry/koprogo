@@ -137,7 +137,6 @@ function carteTitre(t) {
     <p>${MOTS.titre[t.nature]}. ${periode(t)}.</p>${t.remuneration && h`<p class="petit">${MOTS.remuneration[t.remuneration]}.</p>`}${t.pouvoirs?.length && h`<p class="petit">Peut ${t.pouvoirs.map((p) => MOTS.pouvoir[p]).join(", ")}.</p>`}
     ${attend && h`<p>Préparé le ${jour(t.prepare_le)}. Ce titre n'ouvre rien tant qu'il n'est pas confirmé.</p>`}
     ${t.motif_de_fin && h`<p class="petit">Pourquoi : ${MOTS.motif[t.motif_de_fin].toLowerCase()}.</p>`}
-    ${t.constate_des_le && h`<p class="petit" data-etat="attente_quinze_jours">Peut constater une vente à partir du ${jour(t.constate_des_le)}, quinze jours après l'annonce de son titre.</p>`}
     ${attend && !admin && h`<p class="petit doux">L'administratrice le confirme.</p>`}
     ${syndic && !fini && !attend && preuves(t)}
     ${attend && admin && confirmation(t)}

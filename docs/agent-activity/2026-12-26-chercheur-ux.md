@@ -73,3 +73,40 @@ Aucune règle, aucun droit, aucune route ne change.
   remplacée. Leur texte vient du serveur.
 - La maquette v1 et la vitrine v2 sont figées. Les films ne sont pas rejoués et gardent les anciens textes.
 - Aucun essai avec de vraies personnes, ni vrai téléphone, ni lecteur d'écran. Rien n'est poussé.
+
+# 2026-12-26 : maquette v2 ajustée aux règles du 26 décembre
+
+- **Base** : `a515ec04`. **Demande** : remarques 3 à 5 de la [validation](../conception/validation.md), règles du 26 décembre, puis un seul
+  rejeu complet.
+
+## Fait
+
+| Où | Avant | Après |
+|---|---|---|
+| Ma part, sous le solde (story 5.7) | rien | « Dû par les lots, avoirs déduits », pour toute l'ACP. Absent après un départ, quand le compte est arrêté |
+| Demander la liste des participants | Votre demande est inscrite. | Votre demande sera inscrite. |
+| Situation de départ, lots | « vente » | « transfert » |
+| Titre et constat d'un nouveau syndic | quinze jours à attendre | plus rien : le délai est supprimé, avec sa scène |
+| Mes données, effacement (v1 et v2) | un titre en cours refuse | un titre en cours ou à venir refuse, et être le mandataire désigné d'un lot aussi |
+| Lot dont le mandataire a fini (story 6.30) | rien | participation suspendue, avec les deux causes et ce qui la rétablit |
+| Inscrire le mandataire d'un lot | les seuls titulaires | aussi une personne qui n'est pas titulaire, comme le modèle le permet |
+
+- Story 6.30 au lot 2, avec quatre scènes : la part vendue, le lot suspendu, le nouveau mandataire, le lot revenu à une seule personne.
+  Story 6.22 ôtée.
+- Trois scènes neuves pour les refus : un titre à son propre nom, un constat avec un mandat échu, l'effacement d'un mandataire de lot.
+- Pourquoi « mandat échu » manquait : le refus était bien joué, mais avec l'ancien texte d'action. La couverture compare le texte entier du
+  contrat, qui avait changé.
+
+Aucune règle, aucun droit, aucune route ne change.
+
+## Prouvé
+
+- `jouer.js`, en un seul passage complet : 459 scènes, 2676 refus joués, 8858 écrans contrôlés à 360 et 1280 px, 0 défaut.
+- `navigation.js` : 457 scènes, 49 vues, 0 défaut. `couverture.py` : 13 + 228 + 172 + 159 + 225 + 121, soit 918 sur 918.
+- Défaut remis : chacun des quatre refus, ôté à son tour d'une copie de la trace, donne un trou à son nom et le code 1.
+
+## Pas fait
+
+- La vitrine de la version 2 est figée : sa maquette et ses films gardent les anciens textes, dont le délai supprimé.
+- La couverture ne lit toujours pas la ligne « Écran » des stories. Le total de la story 5.7 y est entré à la main, dans `attendus.json`.
+- Aucun essai avec de vraies personnes, ni vrai téléphone, ni lecteur d'écran. Rien n'est poussé.
