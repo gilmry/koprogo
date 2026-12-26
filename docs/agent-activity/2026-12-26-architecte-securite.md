@@ -103,3 +103,11 @@ Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
 - **Mandat échu** : un test neuf dans la table des verrous, titre du successeur clos en même temps qu'un des quatre gestes, avec ses défauts.
 - **Citations à ajouter** : aucune.
 - Aucune règle ne s'ajoute ici. Aucun test n'est joué. Un juriste n'a rien confirmé. Rien n'est poussé.
+
+# 2026-12-26 : une fiche effacée ne sert plus
+
+- **Base** : `404d90c6`. **Demande** : aligner `securite.md` sur A5, FR-045 et les ADR 0065, 0069 et 0070.
+- **Refus** : 422 « fiche_effacee » à la place de 409, après les 403 et avant le contrôle de version.
+- **Tests** : une table neuve au § 5, avec ses défauts. Trois tests de plus pour la recherche dans toutes les ACP.
+- **Citations à ajouter** : SEC-003 en 4.5 ; SEC-020 en 1.9, 1.13, 1.15, 1.22, 1.23, 3.7 et 6.16.
+- Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.
