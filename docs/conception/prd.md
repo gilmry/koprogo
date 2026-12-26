@@ -12,6 +12,10 @@
   les écrans, d'autres choix sont décidés par délégation du PO : FR-002 à 004, 008, 010, 011, 013, 015, 016,
   021 à 023, 025, 027, 034, 040 à 043, 045 et 046. Trois ouvrent une lecture, que le PO doit relire :
   FR-002, 008 et 042.
+- **À relire par le PO, en tout** : [vingt lectures](matrice-des-roles.md#lectures-à-relire-par-le-po), et
+  [cinq précisions](matrice-des-roles.md#précisions-de-lectures-à-relire-par-le-po) d'une lecture déjà ouverte
+  (FR-013, FR-034 pour deux, FR-041 et FR-046). La matrice en tient la liste et le compte. Les cinq précisions
+  comptables citées plus haut sont un autre compte.
 - **Date** : 2026-12-24
 - **Vient de** : [product-brief.md](product-brief.md), version 2
 - **S'appuie sur** : [modele-de-domaine.md](../domaine/modele-de-domaine.md) (règles

@@ -1,10 +1,22 @@
 # Matrice des rôles
 
-- **Statut** : validée par @gilmry le 2026-12-24. Mise à jour le même jour après les décisions D1 à D14, les
-  trois droits validés par le PO et les choix faits par délégation, puis le 2026-12-25. Chaque changement est tracé
-  [en fin de page](#mise-à-jour-du-2026-12-24). Vingt lectures décidées par délégation du PO sont
-  [à relire par le PO](#lectures-à-relire-par-le-po), avec
-  [quatre précisions](#précisions-de-lectures-à-relire-par-le-po).
+- **Statut** : validée par @gilmry le 2026-12-24, dans le texte de `4b9c9277`. Modifiée depuis. Chaque changement et son origine
+  sont [en fin de page](#mise-à-jour-du-2026-12-24).
+- **Validé par le PO**, le 2026-12-24 :
+  - la matrice de ce jour-là, avec [deux corrections du contrat et quatre droits](#ce-que-la-matrice-a-fait-corriger) ;
+  - D1 à D14 ;
+  - trois droits : l'administratrice confirme une délégation, et lit l'acte de vente à confirmer ; un copropriétaire dépose sa
+    requête signée.
+
+  L'accord porte sur ces décisions, pas sur le texte qui les écrit ici.
+- **Décidé par délégation du PO, à relire par le PO** : tous les autres changements. Le PO ne les a pas validés. Parmi eux :
+  - [Vingt lectures](#lectures-à-relire-par-le-po) ;
+  - [Cinq précisions](#précisions-de-lectures-à-relire-par-le-po) d'une lecture déjà ouverte, en plus des vingt :
+    1. le total dû par les lots, avoirs déduits (C16) ;
+    2. le lot, à côté du nom, dans la liste à poster (S4) ;
+    3. le type et la date de la première entrée touchée, si la preuve est rompue (A1) ;
+    4. la pièce de son propre remboursement, et la demande écrite qui l'accompagne (C19) ;
+    5. le jour de la première inscription, dans une correction des premiers titulaires (C8).
 - **Source** : [modèle de domaine](../domaine/modele-de-domaine.md) (règles T, M, G, S),
   [PRD](prd.md), et la table courte de l'[architecture](architecture.md#qui-peut-quoi), qu'elle
   détaille. En cas d'écart, le modèle signé prime.
@@ -493,8 +505,8 @@ Il y en a vingt. Elles sont décidées par délégation du PO. Le PO ne les a pa
 
 ### Précisions de lectures, à relire par le PO
 
-Elles précisent une lecture que la personne a déjà. Elles n'ont pas de numéro et ne s'ajoutent pas aux vingt. Elles sont décidées
-par délégation du PO.
+Il y en a cinq. Elles précisent une lecture que la personne a déjà, et ne comptent pas dans les vingt. Elles sont décidées par
+délégation du PO. Le PO ne les a pas validées une à une.
 
 | Précision | Qui la lit | Limite |
 |---|---|---|
