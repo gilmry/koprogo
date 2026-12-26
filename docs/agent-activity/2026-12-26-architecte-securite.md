@@ -94,3 +94,12 @@ Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
 - **Mandat de syndic échu** : compte tant que le syndic garde des pouvoirs, pour l'effacement et pour les trois annonces. Un test, avec ses défauts.
 - **Citation à ajouter** en plus des précédentes : SEC-009 en 1.13.
 - Aucune règle ne s'ajoute ici. Aucun test n'est joué. Un juriste n'a rien confirmé. Rien n'est poussé.
+
+# 2026-12-26 : ordre des titulaires, jour d'effet, titre du successeur clos
+
+- **Base** : `3ce2a9cf`. **Demande** : aligner `securite.md` sur C5, FR-013, A5 et l'architecture, § 4.
+- **Ordre des titulaires** : l'appel qui suit une désignation finie s'adresse selon l'ordre écrit en C5 et FR-013.
+- **Effacement** : un autre mandataire désigné libère au jour d'effet, pas la veille. La ligne sur les deux raisons était déjà juste.
+- **Mandat échu** : un test neuf dans la table des verrous, titre du successeur clos en même temps qu'un des quatre gestes, avec ses défauts.
+- **Citations à ajouter** : aucune.
+- Aucune règle ne s'ajoute ici. Aucun test n'est joué. Un juriste n'a rien confirmé. Rien n'est poussé.

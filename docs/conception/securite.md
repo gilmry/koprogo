@@ -39,7 +39,8 @@
 - **Repris le 2026-12-26 par l'architecte sécurité** : décisions du PO du même jour. Le délai d'un nouveau titre de syndic est retiré des
   § 5 et 6. Aucun numéro neuf, aucune règle ajoutée.
 - **Aligné le 2026-12-26 par l'architecte sécurité** sur le modèle, le contrat et l'architecture du même jour : ordre des verrous, fin de la
-  désignation d'un mandataire, ce qui retient un effacement, nom et coordonnées, recherche dans toutes les ACP, représentant d'une société, aucun titre pour soi, mandat de syndic échu. § 5 et 6. Aucun numéro neuf, aucune règle ajoutée ici.
+  désignation d'un mandataire, ce qui retient un effacement, nom et coordonnées, recherche dans toutes les ACP, représentant d'une société, aucun titre pour soi, mandat de syndic échu, ordre des
+  titulaires. § 5 et 6. Aucun numéro neuf, aucune règle ajoutée ici.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -364,6 +365,7 @@ Chaque test se joue sur PostgreSQL, à deux connexions, dans les deux ordres. Ap
 | Constat confirmé, et mandataire du même lot inscrit : ceux qui ont donné la désignation sont les bons dans les deux ordres, et sa fin aussi | lire les titulaires avant le verrou de l'ACP ; prendre ceux du jour d'effet |
 | Constat confirmé qui finit une désignation, et effacement de ce mandataire : aucun blocage. L'effacement d'abord est refusé ; refait après la confirmation, il passe | verrouiller la fiche du mandataire après l'ACP |
 | Constat remplacé pendant que la confirmation attend une fiche : 409 `etat_change` | relire le constat avant les verrous ; verrouiller les fiches du nouveau constat après l'ACP |
+| Mandat de syndic échu : titre du successeur clos, et effacement du syndic échu, puis, un test chacun, second facteur retiré, accès fermé, nom corrigé. La clôture d'abord : l'effacement est refusé (422, « titre_en_cours »), et l'annonce part dans cette ACP. Le geste d'abord : il passe, sans annonce pour ce mandat, puis la clôture passe. Aucun blocage | lire les titres avant de verrouiller la fiche ; ajouter une ACP à la liste une fois un verrou d'ACP pris ; prendre à la clôture la fiche du syndic échu, après l'ACP |
 | Deux confirmations, dans deux ACP, nomment les deux mêmes personnes dans l'ordre inverse : les deux passent, sans blocage | verrouiller les fiches dans l'ordre de la demande |
 
 Cet ordre n'est pas éprouvé : aucun code n'existe. Il l'est avec l'incrément qui l'introduit.
@@ -472,7 +474,7 @@ d'une correction, dans les trois cas de B3, et une seule fonction le dit. Un jur
 | Trois cas, un test chacun : aucun de ceux qui l'ont donnée n'est encore titulaire ; un seul titulaire reste, sans droit partagé ; le mandataire était titulaire et ne l'est plus. La désignation est finie | oublier l'un des trois ; ne regarder que le mandataire |
 | Un autre transfert partiel : la désignation continue | finir à tout transfert |
 | Finie, elle ne donne plus de vote : le lot resté partagé est suspendu, et le titulaire seul vote sans désignation | laisser voter l'ancien mandataire ; suspendre aussi le lot d'un seul titulaire |
-| Finie, elle ne reçoit plus d'appel : l'appel suivant est au premier titulaire inscrit, ou au seul | adresser l'appel à une désignation finie |
+| Finie, elle ne reçoit plus d'appel : l'appel suivant est au premier titulaire inscrit, dans l'ordre écrit en C5 et FR-013, ou au seul. Qui reste titulaire passe avant qui arrive | adresser l'appel à une désignation finie ; trier les titulaires par nom |
 | Vente du 15 juin confirmée le 25 : elle est finie au 15. Un appel ordinaire parti le 20 au nom du mandataire passe à la personne que C5 désigne | finir au jour de la confirmation ; laisser l'appel |
 | Ève vend sa part, puis la rachète, ou une correction remet les premiers titulaires : la désignation ne reprend pas | calculer sur les titulaires du jour ; ne lire que les détentions en vigueur |
 | Une correction remplace tous ceux qui ont donné la désignation : elle est finie, et les votes déjà donnés restent | relire qui l'a donnée dans les détentions corrigées |
@@ -688,7 +690,7 @@ juriste doit confirmer les deux premières. Le PO a aussi gardé le remboursemen
 | Un titre ou une désignation de mandataire d'un lot, en cours ou à venir, retient l'effacement, un mandat de syndic échu aussi tant que le syndic garde des pouvoirs : 422 `regle_non_respectee`, et la raison dit lequel, « titre_en_cours » ou « mandataire_de_lot ». La fiche et les sessions restent | ne chercher que les titres ; ne chercher que ce qui a commencé ; donner la même raison aux deux |
 | Le lot est dans une ACP où la personne n'a aucun titre : l'effacement est refusé aussi | ne chercher que dans les ACP où elle a un titre ; tenir zéro ligne pour « rien trouvé » |
 | Claire représente une société dans un titre en cours, ou à venir : refusé, « titre_en_cours ». Ce titre clos, et le nouveau nommant une autre personne : le sien passe, celui de l'autre est refusé | ne chercher que les titres à son nom ; compter un titre clos |
-| Un autre mandataire est désigné, ou la désignation est finie : l'effacement passe | ignorer la fin d'une désignation |
+| Un autre mandataire est désigné : l'effacement passe au jour où sa désignation prend effet, et reste refusé la veille, « mandataire_de_lot ». Désignation finie : il passe | libérer dès l'inscription du nouveau mandataire ; ignorer la fin d'une désignation |
 | Correction confirmée : le jour de la première inscription vient du constat. Un autre jour envoyé est refusé. Le motif reste au syndic | prendre le jour envoyé |
 | Sofia, titulaire d'un lot à inscrire, est refusée, pour une première inscription, une vente et une correction | ne le contrôler qu'à la première inscription |
 | Cosignataires d'une requête : une personne inconnue et une personne d'une autre ACP reçoivent le même refus | dire laquelle des deux raisons |
