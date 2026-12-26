@@ -16,11 +16,11 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[3]
 V1, V2 = "v1-apres-prd", "v2-apres-conception"
-DATE = "25 décembre 2026"
+DATE = "26 décembre 2026"
 AVIS = """<div class="avis"><b>C'est une maquette.</b> Les personnes et les chiffres sont inventés. Rien n'est programmé, et rien n'est enregistré. Ni juriste ni comptable n'ont encore relu ces règles.</div>"""
 PEUT_CHANGER = [
     "Les règles : un juriste et un comptable doivent encore les relire.",
-    "Les choix marqués « décidé par délégation du PO » : le PO doit encore les relire.",
+    "Les choix marqués « décidé par délégation du PO » : le PO les accepte comme base de travail, sous réserve du juriste et du comptable. Cinq choix attendent encore sa réponse.",
     "Les mots et l'ordre des écrans : aucune personne extérieure ne les a essayés.",
 ]
 JS = """<script>
@@ -137,7 +137,7 @@ def page_difference(films, avant, ordre, ecrans, evolution):
 <main>{AVIS}<section><h2>En chiffres</h2><dl class="chiffres">{''.join(f'<div><dt>{m}</dt><dd>{v}</dd></div>' for v, m in chiffres)}</dl>
 <p class="doux">Les deux premiers nombres ne se comptent pas pareil : une étape de la version 1 pouvait passer par plusieurs écrans.</p>
 <ul class="puces"><li><a href="#regles">Les règles</a></li><li><a href="#ecrans">Les écrans</a></li><li><a href="#contrat">Le contrat</a></li></ul></section>
-<section id="regles"><h2>Les règles</h2><p>{len(REGLES)} règles neuves ou plus précises. Elles sont décidées par délégation du PO, et restent à relire par le PO, un juriste et un comptable.</p>{regles}</section>
+<section id="regles"><h2>Les règles</h2><p>{len(REGLES)} règles neuves ou plus précises. Elles sont décidées par délégation du PO. Le 26 décembre 2026, le PO les a acceptées comme base de travail, sous réserve du juriste et du comptable.</p>{regles}</section>
 <section id="ecrans"><h2>Les écrans</h2><p>Les mêmes douze parcours, redessinés à partir du contrat.</p>{lignes}</section>
 <section id="contrat"><h2>Le contrat</h2><p>Le contrat décrit ce que les écrans demandent au serveur, en OpenAPI. Le nombre de points d'API n'a pas bougé. Leur contenu, oui : {g.get('champ_ajoute', 0)} champs ajoutés, {g.get('champ_retire', 0)} retirés, {g.get('forme_ajoutee', 0)} formes de données en plus.</p>
 <details><summary>Les {len(evolution['themes'])} raisons, en une ligne</summary><ul class="puces">{themes}</ul></details>

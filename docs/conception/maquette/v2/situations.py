@@ -93,6 +93,13 @@ T_ANNE = titre("45", ANNE, "Anne Exemple", "delegue", "2027-01-01", fin="2027-12
 T_CLAIRE = titre("39", CLAIRE, "Claire Exemple", "syndic", "2027-04-01", fin="2030-03-31", remuneration="forfait", decision=u("64"), piece=PV,
                  preuves_manquantes=["assurance", "bce", "agreation"])
 FICHE_ANNE = {"nature": "humain", "nom": "Anne Exemple", "adresse": "Rue Haute 4, 1000 Bruxelles", "courriel": "anne@exemple.invalid"}
+# Une société syndic, et la personne qui agit pour elle (T8).
+SOCIETE = "Gestion Exemple"
+PAR_CLAIRE = {"personne": CLAIRE, "nom": "Claire Exemple"}
+T_SOCIETE = titre("b30", AMIR, SOCIETE, "syndic", "2027-04-01", fin="2030-03-31", remuneration="forfait", decision=u("64"), piece=PV, representant=PAR_CLAIRE, preuves_manquantes=["assurance", "bce", "agreation"])
+T_SOCIETE_PREPARE = avec(T_CLAIRE_PREPARE, nom=SOCIETE, representant={"nom": "Claire Exemple"}, a_inscrire=[
+    {"nature": "societe", "nom": SOCIETE, "adresse": "Rue du Marché 5, 1000 Bruxelles", "courriel": "gestion@exemple.invalid", "numero_entreprise": "0999.999.922"}, *T_CLAIRE_PREPARE["a_inscrire"]])
+BRUNO_CLOS = avec(T_BRUNO, etat="clos", fin="2027-03-31", motif_de_fin="revocation")
 T_ANNE_PREPARE = avec(T_ANNE, sans=("personne",), etat="a_confirmer", source="delegation", prepare_le="2027-03-10T09:00:00+01:00")
 
 
@@ -188,7 +195,8 @@ def lots(*nouveaux, siens=None, **change):
 
 
 # C2 après la vente de la part d'Ève à Lin : le mandataire était titulaire et ne l'est plus, sa désignation est finie (B3).
-C2_APRES = [tit(LIN, "Lin", "indivision", 1, 2), tit(MARC, "Marc", "indivision", 1, 2)]
+# L'ordre : le jour depuis lequel chacun est titulaire sans interruption. Marc garde son rang, Lin arrive après lui (C5).
+C2_APRES = [tit(MARC, "Marc", "indivision", 1, 2), tit(LIN, "Lin", "indivision", 1, 2)]
 C2_FINI = {"titulaires": C2_APRES, "participation_suspendue": True, "mandataire": None}
 
 CONSTAT_ADMIN = ex("get_acps_acp_lots", nom="administratrice")["elements"][0]["vente"]
@@ -401,6 +409,7 @@ SITUATIONS = {
     "moi_lin": ("get_moi", "200", moi(LIN, "Lin Exemple", T_LIN)),
     "moi_karim": ("get_moi", "200", moi(KARIM, "Karim Exemple", T_KARIM)),
     "moi_anne": ("get_moi", "200", moi(ANNE, "Anne Exemple", T_ANNE)),
+    "moi_claire_represente": ("get_moi", "200", moi(CLAIRE, "Claire Exemple", T_SOCIETE)),
     "moi_claire": ("get_moi", "200", moi(CLAIRE, "Claire Exemple", T_CLAIRE)),
     "moi_claire_trois": ("get_moi", "200", moi(CLAIRE, "Claire Exemple", avec(T_CLAIRE, preuves_manquantes=[]),
                                                titre("b10", CLAIRE, "Claire Exemple", "syndic", "2025-01-01", acp=PARC, fin="2027-12-31"),
@@ -460,6 +469,7 @@ SITUATIONS = {
         "nom_legal": "Association des copropriétaires, avenue du Parc 2, 1000 Bruxelles"}, bce=A_JOUR)),
     "acp_chenes": ("get_acps_acp", "200", acp("syndic", **CHEZ_CLAIRE | {"identifiant": CHENES, "nom_usuel": "Les Chênes", "mandat_fin": "2029-05-31", "numero_entreprise": "0555.123.421",
         "nom_legal": "Association des copropriétaires, rue des Chênes 9, 1000 Bruxelles"}, bce=A_JOUR)),
+    "acp_copro_societe": ("get_acps_acp", "200", acp("copro", **{**CHEZ_CLAIRE, "syndic": T_SOCIETE["identifiant"], "nom_syndic": SOCIETE}, sans=("bce",))),
     "acp_copro_ecart": ("get_acps_acp", "200", acp("copro", **CHEZ_CLAIRE, bce=ECART)),
     "acp_copro_sans_syndic": ("get_acps_acp", "200", acp("copro", **SANS_SYNDIC, bce=ECART)),
     "acp_admin_sans_syndic": ("get_acps_acp", "200", acp("admin", **SANS_SYNDIC, bce=ECART)),
@@ -508,7 +518,15 @@ SITUATIONS = {
     "personnes_omar": ("get_personnes", "200", page(OMAR_NEUF)),
     "personnes_rosa": ("get_personnes", "200", page(fiche(ROSA, "Rosa Exemple", activee=True, version=2, administrateur=True))),
     "personnes_paul": ("get_personnes", "200", page(fiche(PAUL, "Paul Exemple", activee=True, version=3))),
-    "personnes_societe": ("get_personnes", "200", page(fiche(AMIR, "Gestion Exemple", a_confirmer=True, nature="societe"))),
+    "personnes_societe": ("get_personnes", "200", page(fiche(AMIR, SOCIETE, a_confirmer=True, nature="societe"))),
+    "personnes_societe_claire": ("get_personnes", "200", page(fiche(AMIR, SOCIETE, a_confirmer=True, nature="societe"), fiche(CLAIRE, "Claire Exemple", activee=True, version=2))),
+    "personnes_societe_sofia": ("get_personnes", "200", page(fiche(AMIR, SOCIETE, a_confirmer=True, nature="societe"), fiche(SOFIA, "Sofia Exemple", activee=True, version=2, administrateur=True))),
+    "personnes_nadia": ("get_personnes", "200", page(fiche(NADIA, "Nadia Exemple", activee=True, version=2))),
+    "titres_societe_preparee": ("get_acps_acp_titres", "200", page(T_SOCIETE_PREPARE, T_BRUNO, T_PAUL, T_LIN, T_KARIM)),
+    "titres_societe": ("get_acps_acp_titres", "200", page(T_SOCIETE, BRUNO_CLOS, T_PAUL, T_LIN, T_KARIM)),
+    "titres_societe_lus": ("get_acps_acp_titres", "200", page(avec(T_SOCIETE, sans=("personne",), representant={"nom": "Claire Exemple"}), avec(BRUNO_CLOS, sans=("personne",)), *(avec(t, sans=("personne",)) for t in (T_PAUL, T_LIN, T_KARIM)))),
+    # Le contrat n'a pas d'exemple propre à ce refus sur cette route : le texte est celui du champ absent.
+    "representant_absent": ("post_acps_acp_titres", "422", {**ex("post_personnes", "422", "champ_invalide"), "champ": "representant"}),
     "personnes_omar_courriel": ("get_personnes", "200", page(fiche(OMAR, "Omar Exemple", a_confirmer=True, version=2))),
     "personnes_ida": ("get_personnes", "200", page(fiche(IDA, "Ida Exemple", a_confirmer=True))),
     "fiche_ida": ("post_personnes", "201", fiche(IDA, "Ida Exemple", a_confirmer=True)),
@@ -561,12 +579,13 @@ SITUATIONS = {
     "lots_c2_fini": (L, "200", lots(C2=C2_FINI)), "lots_c2_fini_marc": (L, "200", lots(siens=("C2",), C2=C2_FINI)),
     "lots_c2_marc_mandataire": (L, "200", lots(C2={"titulaires": C2_APRES, "mandataire": cite(MARC, "Marc")})),
     "lots_c2_marc_seul": (L, "200", lots(siens=("C2",), C2={"titulaires": [tit(MARC, "Marc")], "mandataire": None})),
-    "personnes_lin_marc": ("get_personnes", "200", page(fiche(LIN, "Lin Exemple", activee=True), fiche(MARC, "Marc Exemple", activee=True))),
+    "personnes_lin_marc": ("get_personnes", "200", page(fiche(MARC, "Marc Exemple", activee=True), fiche(LIN, "Lin Exemple", activee=True))),
     "acp_admin_juin": ("get_acps_acp", "200", acp("admin", **{**CHEZ_CLAIRE, "lu_au": "2027-06-25"}, bce=A_JOUR)),
     "lots_usufruit": (L, "200", lots(C1={"titulaires": [tit(OMAR, "Omar", "usufruit"), tit(ZOE, "Zoé", "nue_propriete")], "mandataire": cite(OMAR, "Omar")})),
     "lots_vente_ouverte": (L, "200", lots(A2={"vente": OUVERTE})),
     "lots_nadia_vente": (L, "200", lots(siens=("A2",), A2={"vente": OUVERTE})),
     "lots_constat_admin": (L, "200", lots(A2={"vente": CONSTAT_ADMIN})),
+    "lots_constat_fiche_effacee": (L, "200", lots(A2={"vente": avec(CONSTAT_ADMIN, sans=("a_inscrire",), acquereurs=[T_IDA_A2])})),
     "lots_constat_syndic": (L, "200", lots(A2={"vente": CONSTAT_SYNDIC})),
     "lots_constat_lu": (L, "200", lots(A2={"vente": avec(CONSTAT_SYNDIC, sans=("constat", "procuration_a_verifier"))})),
     "lots_constat_change": (L, "200", lots(A2={"vente": avec(CONSTAT_ADMIN, constat=u("e3"), acte_le="2027-06-16")})),
@@ -699,6 +718,7 @@ SITUATIONS = {
     "as_votes_finis": (UNE, "200", seance("ouverte", VOTES_FINIS, **AVEC_LIN)),
     "as_pv_brouillon": (UNE, "200", seance("close", VOTES_FINIS, **FINIE, proces_verbal=BROUILLON)),
     "as_pv_brouillon_lu": (UNE, "200", seance("close", [avec(p, sans=("vote",)) for p in VOTES_FINIS], **SANS_NOMS(FINIE), proces_verbal=BROUILLON)),
+    "as_pv_sans_titre": (UNE, "200", avec(CLOSE, proces_verbal={**PV_VALIDE, "titres_a_confirmer": [], "a_poster": [OMAR_C1]})),
     "as_pv_transmis": (UNE, "200", avec(CLOSE, proces_verbal={**PV_VALIDE, "a_poster": [OMAR_C1]})),
     "as_nadia_vide": (UNE, "200", seance("en_preparation", [], **CHEZ_NADIA)),
     "as_nadia_prep": (UNE, "200", seance("en_preparation", [REVOQUER], **CHEZ_NADIA)),
@@ -992,6 +1012,8 @@ def appel(bout, numero, reste=None, etat="envoye", **plus):
 
 
 A_PAUL, A_OMAR, A_C2 = appel("d61", "B1"), appel("d62", "C1"), ex(AP)["elements"][1]
+# L'appel suivant de C2, après la vente d'Ève à Lin : au nom de Marc, titulaire depuis plus longtemps (C5).
+A_C2_MARC = avec(A_C2, identifiant=u("b31"), titulaire=MARC, periode_debut="2027-07-01", periode_fin="2027-09-30", echeance="2027-07-15", communication="+++000/0003/14141+++")
 TOUS_APPELS = [appel("d60", "A1"), A_NADIA, A_PAUL, appel("d63", "B2"), A_OMAR, A_C2, appel("d64", "G1"), appel("d65", "G2")]
 VIEUX_NADIA, VIEUX_OMAR = avec(A_NADIA, etat="renvoye", reste_centimes=0, reste_reserve_centimes=0, annule_centimes=2500, remplace_par=u("d66")), avec(A_OMAR, etat="renvoye", reste_centimes=0, reste_reserve_centimes=0, annule_centimes=47250, remplace_par=u("d67"))
 NEUF_NADIA = {**avec(A_NADIA, etat="envoye", centimes=2500, dont_reserve_centimes=2400, reste_centimes=2500, remplace=A_NADIA["identifiant"], identifiant=u("d66"), communication="+++000/0000/04747+++", calcul="Ce qui restait dû sur l'appel d'avril à juin : 25,00 €"), **COMPTE_NEUF}
@@ -1127,7 +1149,7 @@ SITUATIONS.update({
     "charges_urgente_brouillon": (CH, "200", page(URGENT_ENCODE)), "charges_urgente_due": (CH, "200", page(avec(URGENT_ENCODE, etat="valide"))),
     "charge_anne": (ENCODER, "201", F_ANNE), "charge_note": (ENCODER, "201", F_NOTE),
     "paye_600": (PAYER, "201", P_600), "paye_dette": (PAYER, "201", E_DETTE_PAYEE["mouvements"][-1]), "paye_urgent": (PAYER, "201", P_URGENT), "paye_note": (PAYER, "201", P_NOTE),
-    "appels_aucun": (AP, "200", page()), "appels_nadia": (AP, "200", page(A_NADIA)), "appels_nadia_a_part": (AP, "200", page(A_NADIA_SEUL)), "appels_partis": (AP, "200", page(*(avec(a, etat="envoye", reste_centimes=a["centimes"], reste_reserve_centimes=a["dont_reserve_centimes"]) for a in TOUS_APPELS))), "appels_c2": (AP, "200", page(A_C2)),
+    "appels_aucun": (AP, "200", page()), "appels_nadia": (AP, "200", page(A_NADIA)), "appels_nadia_a_part": (AP, "200", page(A_NADIA_SEUL)), "appels_partis": (AP, "200", page(*(avec(a, etat="envoye", reste_centimes=a["centimes"], reste_reserve_centimes=a["dont_reserve_centimes"]) for a in TOUS_APPELS))), "appels_c2": (AP, "200", page(A_C2)), "appels_c2_marc": (AP, "200", page(A_C2_MARC)),
     "appels_vieux": (AP, "200", page(A_NADIA, A_OMAR, *PAYES)), "appels_renvoyes": (AP, "200", page(NEUF_NADIA, NEUF_OMAR, VIEUX_NADIA, VIEUX_OMAR, *PAYES)), "appels_nadia_renvoi": (AP, "200", page(NEUF_NADIA, VIEUX_NADIA)),
     "appels_ida": (AP, "200", page(ex(MP, nom="acheteur_appel_passe")["appels"][0])),
     "recu_paul": (RECEVOIR, "201", P_PAUL), "recu_refait": (RECEVOIR, "201", P_REINSCRIT), "recu_assurance": (RECEVOIR, "201", P_ASSURANCE), "recu_virement": (RECEVOIR, "201", P_VIREMENT), "recu_rendu": (RECEVOIR, "201", P_RENDU), "recu_rendu_especes": (RECEVOIR, "201", P_RENDU_ESPECES), "recu_interet": (RECEVOIR, "201", P_INTERET), "recu_vente": (RECEVOIR, "201", P_VENTE),
@@ -1287,7 +1309,7 @@ SITUATIONS.update({
     "donnees_sofia": donnees("moi_sofia", "Rue du Registre 1, 1000 Bruxelles"), "donnees_rosa": donnees("moi_rosa", "Rue du Registre 2, 1000 Bruxelles"),
     "donnees_paul": donnees("moi_paul", TILLEULS), "donnees_lin": donnees("moi_lin", TILLEULS, consultations=LUE_PAR_PAUL),
     "donnees_bruno": donnees("moi_bruno", TILLEULS, "+32 2 000 00 01", consultations=LUE_PAR_PAUL), "donnees_karim": donnees("moi_karim", "Rue des Comptes 5, 1000 Bruxelles"),
-    "donnees_anne": donnees("moi_anne", FICHE_ANNE["adresse"]), "donnees_claire": donnees("moi_claire", "Avenue du Parc 2, 1000 Bruxelles"),
+    "donnees_anne": donnees("moi_anne", FICHE_ANNE["adresse"]), "donnees_claire_represente": donnees("moi_claire_represente", "Avenue du Parc 2, 1000 Bruxelles"), "donnees_claire": donnees("moi_claire", "Avenue du Parc 2, 1000 Bruxelles"),
     "donnees_marc": donnees("moi_marc_aucun", TILLEULS), "donnees_ida": donnees("moi_ida", "Rue Neuve 3, 1000 Bruxelles"),
     "donnees_eve": donnees("moi_eve", TILLEULS, consultations=LUE_PAR_PAUL), "donnees_omar": donnees("moi_omar", TILLEULS, consultations=[*LUE_PAR_PAUL, *ex(MES_DONNEES, nom="adresse_lue")["consultations"]]),
     "donnees_nadia_attente": (MES_DONNEES, "200", avec(ex(MES_DONNEES, nom="nadia"), coordonnees=ex("put_moi_coordonnees", "200", "courriel_en_attente"))),

@@ -113,6 +113,8 @@ async function geste(cle, op, valeurs) {
   note(op, r);
   if (r.statut >= "400") {
     if (r.corps.code === "non_connecte") { etat.retour = { page: etat.page, vue: etat.vue }; va("connexion"); etat.avis = { ...r, etat: "session_finie" }; return dessine(true); }
+    const ailleurs = refusConnu({ op, ...r }).page;
+    if (ailleurs) { va(...ailleurs); return dessine(true); }
     etat.refus = { cle, op, ...r };
     return dessine(false, ".refus");
   }

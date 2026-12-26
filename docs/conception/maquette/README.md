@@ -50,7 +50,7 @@ La version 2 a ses propres outils, dans `v2/`. Seul `evolution.py` sert aux deux
 Elle est dans [`v2/`](v2/), et repart du contrat, pas des écrans de la version 1. La version 1 en ligne ne bouge pas.
 Le socle et les cinq lots sont faits : accès, titres et administratrices ; acte de base, lots, vente et
 correction ; assemblée, votes, procès-verbal et décisions ; ma part et comptes ; dossier, annonces, passation et mes données.
-Les écrans suivent la conception du 25 décembre 2026.
+Les écrans suivent la conception du 26 décembre 2026.
 
 | Commande, dans `v2/` | Ce qu'elle fait |
 |---|---|
@@ -61,7 +61,7 @@ Les écrans suivent la conception du 25 décembre 2026.
 | `python3 -B -m unittest test_couverture` | retire une chose à la fois et vérifie que le contrôle rougit |
 | `node captures.js <site> <dossier> 360 <scène>…` | prend l'écran entier, sans la consigne de la maquette ; `<scène>+@<geste>` ouvre un formulaire, `<scène>+<geste>` l'envoie, `<scène>+!<bouton>` clique un bouton, `<scène>+=<geste>\|<champ>\|<valeur>` corrige un champ |
 | `bash filmer.sh <site> <dossier> [parcours…]` | joue un parcours, et s'arrête au premier défaut ; écrit le film, son image et son commentaire (environ une minute et demie par film) |
-| `python3 -B vitrine.py <site> <dossier vitrine> 918/918` | écrit les pages de la version 2, l'évolution du contrat (`../evolution-v2.json`), et la fiche de l'accueil |
+| `python3 -B vitrine.py <site> <dossier vitrine> 940/940` | écrit les pages de la version 2, l'évolution du contrat (`../evolution-v2.json`), et la fiche de l'accueil |
 | `node pages.js <site assemblé> [captures]` | va de lien en lien à 360 et 1280 px, lit les douze films, essaie les douze boutons ; `--defaut lien`, `large` ou `film` doit le faire rougir |
 
 Les mots des films sont dans `films.js`. Une phrase au plus par geste, un refus quand le parcours en a un, une variante au plus.

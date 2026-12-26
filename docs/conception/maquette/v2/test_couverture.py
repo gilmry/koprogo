@@ -75,6 +75,13 @@ class Couverture(unittest.TestCase):
                     finally:
                         c.vu = avant
 
+    def test_les_reponses_rares_sont_reclamees(self):
+        """La couverture ne distingue pas les exemples d'une réussite : ceux qui changent l'écran se réclament comme états."""
+        etats = c.attendu(SOURCES)[0]["états"]
+        for lot, etat in (("1", "titre_de_societe"), ("3", "titre_non_prepare"), ("5", "effacement_peut_etre_fait"), ("5", "fiche_effacee_refusee")):
+            with self.subTest(etat=etat):
+                self.assertEqual(etats.get(etat, ("absent",))[0], lot)
+
     def test_un_ecran_retire_fait_rougir(self):
         t = copy.deepcopy(self.trace)
         t["scenes"] = [s for s in t["scenes"] if not (s["role"] == "syndic" and s["page"] == "titres")]

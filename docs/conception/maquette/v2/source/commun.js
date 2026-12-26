@@ -68,6 +68,12 @@ const SUITES = {
   correction_exercice_clos: RECTIFIER, correction_transfert_confirme: RECTIFIER, correction_trop_tard: RECTIFIER,
   exercice_clos: { etat: "reprise_figee" }, vente_confirmee: { etat: "reprise_figee" },
   "post_moi_effacement/titre_en_cours": { etat: "effacement_refuse" }, "post_moi_effacement/mandataire_de_lot": { etat: "effacement_refuse" },
+  // Une fiche effacée ne resservira pas : on inscrit la personne de nouveau (A5).
+  fiche_effacee: { etat: "fiche_effacee_refusee", sansIssue: true, suite: () => h`<a class="bouton fort" href="${lienVers("administration", "nouvelle")}">Inscrire cette personne de nouveau</a>` },
+  // Ici, c'est le constat qui cite l'ancienne fiche : le syndic le remplace (C8).
+  "post_acps_acp_lots_lot_detentions/fiche_effacee": { etat: "fiche_effacee_refusee", sansIssue: true },
+  // La réponse est incertaine : une page à elle, sans rien promettre.
+  "post_moi_effacement/503": { page: ["connexion", "peut_etre"] },
   titre_pour_soi: { sansIssue: true }, "post_acps_acp_ventes_vente_transfert/mandat_echu": { sansIssue: true },
   [CLOTURE + "brouillon"]: { etat: RETENUE, suite: () => h`<a class="bouton fort" href="${lienVers("comptes", "factures")}">Voir les factures</a>` },
   [CLOTURE + "dans_l_ordre"]: { etat: RETENUE }, [CLOTURE + "vente_a_confirmer"]: { etat: RETENUE, suite: versLots("Voir les lots") }, [CLOTURE + "correction_a_confirmer"]: { etat: RETENUE, suite: versLots("Voir les lots") },
@@ -89,7 +95,7 @@ function boiteRefus(cle) {
   const r = refusDe(cle); if (!r) return null;
   const connu = [...document.querySelectorAll(`[data-cle="${cle}"] [name]`)].some((e) => e.name === r.corps.champ || e.name === "fichier:" + r.corps.champ || (r.corps.champ === "fichier" && e.name === "fichier:piece"));
   return h`<div class="refus" role="alert" data-refus="${r.op}" data-etat="${ETAT_DU_REFUS[r.corps.code] ?? ""} ${refusConnu(r).etat ?? ""}">${texteDuRefus(r.corps)}
-    ${r.corps.champ && !connu && h`<p>Champ indiqué : ${MOTS.champ[r.corps.champ] ?? r.corps.champ}.</p>`}${refusConnu(r).suite?.()}${suiteDuRefus(r.corps, r.op)}</div>`;
+    ${r.corps.champ && !connu && !refusConnu(r).sansIssue && h`<p>Champ indiqué : ${MOTS.champ[r.corps.champ] ?? r.corps.champ}.</p>`}${refusConnu(r).suite?.()}${suiteDuRefus(r.corps, r.op)}</div>`;
 }
 /** Une lecture refusée prend toute la page. */
 function pageRefusee(e) {

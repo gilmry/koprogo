@@ -13,10 +13,13 @@ const TOUR = async (id) => {
   /** Dessine un écran et rend ses sorties : liens, choix d'un tri, et ce qu'un formulaire ouvre quand il réussit. */
   const sorties = (page, vue) => {
     Object.assign(etat, { page, vue, refus: null, fait: null, avis: null }); LUS = new Set(); dessine(true);
-    const app = document.getElementById("app"), dehors = (e) => !e.closest(".guide, .bande"), nonce = app.querySelector("main [data-etat~=page_inconnue], main > .refus[data-refus]");
+    const app = document.getElementById("app"), dehors = (e) => !e.closest(".guide, .bande"), nonce = app.querySelector("main [data-etat~=page_inconnue], main > .refus[data-refus]:not([data-etat=effacement_peut_etre_fait])");
+    // Un encadré de refus seul dans la page dit une page fermée. Une exception, nommée : l'écran écrit pour dire ce refus-là.
     const l = [...app.querySelectorAll('a[href^="#/"]')].filter(dehors).map((a) => a.getAttribute("href").split("/").slice(3)).map(([p, v]) => [p, v ?? ""]);
     for (const x of app.querySelectorAll("select[data-tri]")) for (const o of x.options) l.push([page, o.value]);
-    for (const f of [...app.querySelectorAll("form[data-cle]")].filter(dehors)) { const n = f.dataset.cle.split(":")[0], v = s.gestes?.[n]?.vers ?? GESTES[n]?.vers; if (Array.isArray(v)) l.push([v[0], v[1] ?? ""]); }
+    for (const f of [...app.querySelectorAll("form[data-cle]")].filter(dehors)) { const n = f.dataset.cle.split(":")[0], v = s.gestes?.[n]?.vers ?? GESTES[n]?.vers; if (Array.isArray(v)) l.push([v[0], v[1] ?? ""]);
+      // Le refus joué par la scène peut, lui aussi, ouvrir un écran : c'est le même choix que dans `geste()`.
+      for (const x of s.repond?.[n] ?? []) { const r = reponseDe(f.dataset.op, x), w = r.statut >= "400" && refusConnu({ op: f.dataset.op, ...r }).page; if (w) l.push(w); } }
     return { l, nonce: !!nonce, entrees: [...app.querySelectorAll('[data-faire="entrer"]')].map((b) => ({ ...b.dataset })) };
   };
   const suivre = (departs) => {

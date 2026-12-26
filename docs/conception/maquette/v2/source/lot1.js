@@ -31,6 +31,8 @@ const CONNEXION = {
     champ("lien", "courriel", "Courriel", { type: "email", auto: "username", defaut: `${etat.scene.qui}@exemple.invalid` }))}<a href="${lienVers("connexion")}">Retour à la connexion</a>`,
   envoye: () => h`${enseigne("Regardez vos courriels")}<div data-etat="lien_envoye" style="display:grid;gap:12px"><p>Pour un mot de passe oublié, le lien vaut une heure. Pour un premier accès, sept jours. Il ne sert qu'une fois, et un nouveau lien annule le précédent.</p><p class="doux">Rien reçu ? Regardez les indésirables, puis demandez à la personne qui vous a inscrit quel courriel elle a noté.</p></div><a href="${lienVers("connexion", "oublie")}">Demander un autre lien</a><a href="${lienVers("connexion")}">Retour à la connexion</a>`,
   efface: () => { const r = etat.recu.post_moi_effacement ?? reponseDe("post_moi_effacement").corps; return h`${enseigne("Votre fiche est effacée")}<div data-etat="fiche_effacee" style="display:grid;gap:14px"><p>Toutes vos sessions sont fermées, sur tous vos appareils. Gardez cette page si vous voulez : elle ne reviendra pas.</p><h2>Ce qui reste, et pourquoi</h2><ul class="liste">${r.reste.map((x) => h`<li><b>${x.quoi}</b><span>${x.pourquoi}</span></li>`)}</ul></div><a href="${lienVers("entree")}">Quitter KoproGo</a>`; },
+  // Ni « ce qui reste », ni « rien n'est perdu », ni « réessayer » : on ne sait pas encore, et le texte est celui du contrat.
+  peut_etre: () => h`${enseigne("Votre effacement est à vérifier")}<div class="refus" role="alert" data-refus="post_moi_effacement" data-etat="effacement_peut_etre_fait">${texteDuRefus(reponseDe("post_moi_effacement", "503/effacement_peut_etre_fait").corps)}</div><div class="boutons"><a class="bouton fort" href="${lienVers("connexion")}">Me connecter</a></div>`,
   lien: () => {
     if (etat.scene.usage === "courriel_a_confirmer" && refusDe("confirmer_courriel")?.corps.champ !== "jeton") return h`${enseigne("Confirmer votre courriel")}<p>Vous avez demandé que KoproGo vous écrive à cette adresse. Elle servira dès que vous l'aurez confirmée. D'ici là, l'ancienne sert encore.</p>${formulaire("confirmer_courriel", "post_activation", "Confirmer ce courriel")}`;
     const oubli = etat.scene.usage === "mot_de_passe_oublie", mort = [refusDe("poser"), refusDe("confirmer_courriel")].some((r) => r?.corps.champ === "jeton");
@@ -57,7 +59,7 @@ function moi() {
 }
 function monTitre(t) {
   const ouvre = t.etat === "en_cours" || (t.etat === "echu" && t.nature === "syndic");
-  const dedans = h`<span class="rang"><b>${MOTS.titre[t.nature]}</b>${marque(MOTS.etatTitre[t.etat], PUCES[t.etat])}</span><span>${nomDe(t.acp)}</span><span class="petit doux">${periode(t)}</span>`;
+  const dedans = h`<span class="rang"><b>${MOTS.titre[t.nature]}</b>${marque(MOTS.etatTitre[t.etat], PUCES[t.etat])}</span><span>${nomDe(t.acp)}</span>${t.representant && h`<span class="petit">Pour la société ${t.nom}</span>`}<span class="petit doux">${periode(t)}</span>`;
   const attend = t.etat === "a_venir" ? h`<span class="petit">Vous pourrez agir à partir du ${jour(t.debut)}.</span>` : null;
   return h`<li data-etat="titre_${t.etat}">${ouvre ? h`<button type="button" class="option" data-faire="entrer" data-titre="${t.identifiant}">${dedans}</button>` : h`<div class="option">${dedans}${attend}</div>`}${t.etat === "clos" && t.passation && h`<div class="note" style="margin-top:8px"><b>Il vous reste un dossier à remettre.</b><p>Le syndic suivant en a besoin pour travailler.</p><div class="boutons"><button type="button" class="bouton fort" data-faire="entrer" data-titre="${t.identifiant}" data-vue="passation">Remettre le dossier</button></div></div>`}</li>`;
 }
@@ -134,7 +136,7 @@ function carteTitre(t) {
   const syndic = ["syndic", "syndic_provisoire", "administrateur_provisoire"].includes(t.nature), fini = ["clos", "echu"].includes(t.etat);
   const etats = ["titre_" + t.etat, t.personne_effacee && "personne_effacee", t.motif_de_fin === "erreur_de_saisie" && "titre_corrige", attend && t.nature === "delegue" && (t.a_inscrire ? "delegation_avec_fiche" : "delegation_en_attente"), t.nature === "delegue" && t.etat === "clos" && "delegation_retiree"].filter(Boolean).join(" ");
   return h`<article class="carte ${attend ? "travail" : fini ? "close" : ""}" data-etat="${etats}"><div class="rang"><h3>${nomDuTitre(t)}</h3>${marque(MOTS.etatTitre[t.etat], PUCES[t.etat])}</div>
-    <p>${MOTS.titre[t.nature]}. ${periode(t)}.</p>${t.remuneration && h`<p class="petit">${MOTS.remuneration[t.remuneration]}.</p>`}${t.pouvoirs?.length && h`<p class="petit">Peut ${t.pouvoirs.map((p) => MOTS.pouvoir[p]).join(", ")}.</p>`}
+    <p>${MOTS.titre[t.nature]}. ${periode(t)}.</p>${t.representant && h`<p data-etat="titre_de_societe">Société représentée par <b>${t.representant.nom}</b>.</p>`}${t.remuneration && h`<p class="petit">${MOTS.remuneration[t.remuneration]}.</p>`}${t.pouvoirs?.length && h`<p class="petit">Peut ${t.pouvoirs.map((p) => MOTS.pouvoir[p]).join(", ")}.</p>`}
     ${attend && h`<p>Préparé le ${jour(t.prepare_le)}. Ce titre n'ouvre rien tant qu'il n'est pas confirmé.</p>`}
     ${t.motif_de_fin && h`<p class="petit">Pourquoi : ${MOTS.motif[t.motif_de_fin].toLowerCase()}.</p>`}
     ${attend && !admin && h`<p class="petit doux">L'administratrice le confirme.</p>`}
@@ -156,11 +158,20 @@ function confirmation(t) {
   const cle = "confirmer:" + t.identifiant, f = t.a_inscrire?.[0], delegation = t.nature === "delegue";
   if (t.prepare_par_moi) return h`<div class="note" data-etat="titre_prepare_par_soi"><b>Vous avez préparé ce titre.</b><p>Une autre administratrice le confirme.</p></div>`;
   const trouves = liste("get_personnes");
+  if (t.a_inscrire?.length > 1) return confirmationDeSociete(t, cle, trouves);
   return h`<div style="display:grid;gap:12px">${delegation ? h`<p>Vous confirmez sur ce que montre ce titre.</p>` : lirePiece("le procès-verbal signé")}
     ${t.fin_votee && h`<div class="note" data-etat="mandat_ramene"><b>L'assemblée a voté jusqu'au ${jour(t.fin_votee)}.</b><p>Un mandat dure trois ans au plus. Vous confirmez donc jusqu'au ${jour(t.fin)}. Ensuite, l'assemblée peut le renouveler.</p><p class="article">Code civil, article 3.89 § 1er</p></div>`}
     <h3>1. La fiche</h3>${f && h`<dl class="faits"><div><dt>Nom</dt><dd>${f.nom}</dd></div><div><dt>Adresse</dt><dd>${f.adresse}</dd></div><div><dt>Courriel</dt><dd>${f.courriel ?? "aucun, tout partira sur papier"}</dd></div></dl>`}
     ${montre("get_personnes", trouves.length ? h`<p data-etat="fiche_proposee"><b>${trouves[0].nom}</b> a déjà une fiche. Elle ne sera pas changée.</p>` : h`<p data-etat="personne_introuvable">Ce nom n'est pas encore dans le registre.</p>${f && formulaire("inscrire_fiche", "post_personnes", "Inscrire cette personne", h`<p>${f.courriel ? `Un lien d'accès partira à ${f.courriel}.` : "Aucun lien ne partira : cette fiche n'a pas de courriel."}</p>`)}`)}
     <h3>2. Le titre</h3>${trouves.length ? formulaire(cle, "post_acps_acp_titres", "Confirmer ce titre", h`<dl class="faits"><div><dt>Personne</dt><dd>${trouves[0].nom}</dd></div><div><dt>Titre</dt><dd>${MOTS.titre[t.nature]}</dd></div><div><dt>Durée</dt><dd>${periode(t)}</dd></div><div><dt>Source</dt><dd>${MOTS.source[t.source]}</dd></div></dl>`) : h`<p class="doux">Inscrivez d'abord la personne.</p>`}</div>`;
+}
+/** Deux fiches : la société, et la personne qui la représente. Le titre attend les deux. */
+function confirmationDeSociete(t, cle, trouves) {
+  const [societe, qui] = t.a_inscrire, a = (f) => trouves.some((p) => p.nom === f.nom);
+  const une = (f, i) => h`<dl class="faits"><div><dt>${i ? "Représentant" : "Société"}</dt><dd>${f.nom}</dd></div><div><dt>Adresse</dt><dd>${f.adresse}</dd></div><div><dt>Courriel</dt><dd>${f.courriel ?? "aucun, tout partira sur papier"}</dd></div></dl>
+    ${a(f) ? h`<p data-etat="fiche_proposee"><b>${f.nom}</b> a déjà une fiche. Elle ne sera pas changée.</p>` : h`<p data-etat="personne_introuvable">Ce nom n'est pas encore dans le registre.</p>${formulaire("inscrire_fiche:" + i, "post_personnes", i ? "Inscrire cette personne" : "Inscrire cette société")}`}`;
+  return h`<div style="display:grid;gap:12px">${lirePiece("le procès-verbal signé")}<h3>1. Les deux fiches</h3>${montre("get_personnes", [societe, qui].map(une))}
+    <h3>2. Le titre</h3>${a(societe) && a(qui) ? formulaire(cle, "post_acps_acp_titres", "Confirmer ce titre", h`<dl class="faits"><div><dt>Société</dt><dd>${societe.nom}</dd></div><div><dt>Représentant</dt><dd>${qui.nom}</dd></div><div><dt>Titre</dt><dd>${MOTS.titre[t.nature]}</dd></div><div><dt>Durée</dt><dd>${periode(t)}</dd></div><div><dt>Source</dt><dd>${MOTS.source[t.source]}</dd></div></dl>`) : h`<p class="doux">Il faut d'abord les deux fiches.</p>`}</div>`;
 }
 function formulaireCloture(t, cle) {
   return formulaire(cle, "post_acps_acp_titres_titre_cloture", "Clore ce titre", h`<p>Les actes déjà faits sous ce titre restent.</p>`,
@@ -177,7 +188,7 @@ function formulaireTitre() {
     champ(c, "debut", "Début", { type: "date", defaut: "2026-03-15" }), champ(c, "fin", "Fin", { type: "date", aide: "Laissez vide pour le conseil : son titre dure jusqu'à la prochaine assemblée ordinaire." }),
     champ(c, "source", "D'où vient ce titre", { choix: MOTS.source, defaut: "decision" }), fichier(c, "Joindre la pièce qui le prouve", "pv-2026.pdf"),
     champ(c, "remuneration", "Rémunération, pour un syndic", { choix: { "": "Sans objet", ...MOTS.remuneration } }),
-    champ(c, "representant", "Représentant, pour une société", {}), champ(c, "mission_texte", "Mission, si un juge l'a fixée", { long: true }));
+    champ(c, "representant", "Représentant, pour une société", { choix: { "": "Sans objet", ...Object.fromEntries(liste("get_personnes").filter((p) => p.nature === "humain").map((p) => [p.identifiant, p.nom])) }, aide: "La personne qui agit pour la société. Il lui faut une fiche." }), champ(c, "mission_texte", "Mission, si un juge l'a fixée", { long: true }));
 }
 function formulaireDelegation() {
   const c = "deleguer";
