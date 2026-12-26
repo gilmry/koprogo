@@ -334,7 +334,9 @@ C8), à confirmer par un juriste. Il précise le point 7 de la décision et le p
    sont eux qui ont signé l'écrit. Une correction n'y touche pas.
 3. **La fin se calcule**, au jour d'effet du premier transfert ou de la première correction confirmé depuis l'inscription, et
    qui remplit un cas de B3. Finie, une désignation ne reprend pas.
-4. **L'effacement** prend le verrou de la fiche, puis cherche un titre **ou une désignation**, en cours ou à venir : 422, avec la cause.
+4. **L'effacement** prend le verrou de la fiche, puis cherche un titre **ou une désignation**, en cours ou à venir : 422, avec la cause. Un mandat de
+   syndic échu compte tant que le syndic garde des pouvoirs (M2) : la règle est dans l'[ADR 0065](0065-acces-tenu-par-le-type-et-par-la-base.md),
+   quatorzième amendement, point 7.
 5. **La confirmation ne prend pas la fiche du mandataire qu'elle fait finir.** Elle ne lui ajoute rien, et ne lit pas sa fiche. L'effacement ne
    passe que s'il lit une fin déjà validée. La demande ne nomme pas cette personne : la verrouiller après l'ACP renverserait l'ordre.
 

@@ -349,6 +349,10 @@ société (T8) et l'effacement (A5). Aucune règle et aucun droit ne s'ajoute.
    est retenu, « titre_en_cours » : un titre est ce qui permet à une personne d'agir, et il agit par celui-là (T8, A5). Ce titre clos,
    il passe. Ces titres comptent aussi pour annoncer un second facteur retiré, un accès fermé et un nom corrigé (S5) : cela précise le
    point 2 du septième amendement. À confirmer par un juriste.
+   **Une seule fonction du domaine** dit si un titre compte, pour l'effacement et pour ces trois annonces. Un mandat de syndic échu compte
+   comme un titre en cours tant que le syndic garde des pouvoirs (M2) ; clos, ou un nouveau syndic en fonction, il ne compte plus.
+8. **Aucun titre pour soi** (S3, T8) : complète le point 1 du neuvième amendement. Le cas d'usage qui inscrit et confirme un titre compare
+   la personne de l'`AccesRegistre` à celle du titre et à son représentant. L'une des deux : refusé, rien n'est écrit.
 
 | Chercher une personne dans toutes les ACP | Pour | Contre |
 |---|---|---|
@@ -370,6 +374,8 @@ société (T8) et l'effacement (A5). Aucune règle et aucun droit ne s'ajoute.
 | Effacement d'un représentant, titre de la société en cours, puis à venir | refusé, « titre_en_cours » ; ce titre clos et le nouveau nommant une autre personne, il passe, et celui de cette personne est refusé | ne chercher que les titres à son nom ; compter un titre clos |
 | Courriel changé du représentant d'une société syndic de deux ACP, compte pas ouvert | une annonce à tous dans chacune | ne chercher que les titres à son nom |
 | Second facteur retiré, accès fermé, nom corrigé : le même représentant, dans deux ACP | une annonce dans chacune ; ce titre clos dans l'une, l'autre seule est prévenue | ne chercher que les titres à son nom ; compter un titre clos |
+| Mandat de syndic échu, à son nom puis comme représentant, sans successeur ; puis clos ; puis, à part, un nouveau syndic en fonction | effacement refusé, « titre_en_cours », et les trois annonces partent ; dans les deux autres cas, il passe et aucune ne part | ne compter que les titres en cours ; compter tout mandat échu ; oublier le successeur ; une seconde règle dans un des quatre gestes |
+| L'administratrice est nommée par un titre, à son nom puis comme représentante d'une société ; à l'inscription, puis à la confirmation | 403, « titre_pour_soi », dans les quatre cas ; rien n'est inscrit, et une autre administratrice y arrive | ne comparer que la personne du titre ; ne vérifier qu'à l'inscription |
 | Un acte de l'ACP cite une personne désignée mandataire, sans titre | refusé, comme une personne inconnue | ouvrir aussi `personnes` par la désignation |
 | Son nom, demandé depuis une ACP où elle n'est rien | aucune ligne | oublier l'ACP dans la condition |
 | Effacement, avec un titre puis une désignation dans la dernière de trois ACP | refusé, avec la raison, sans nommer l'ACP ni le lot | chercher sans ACP posée ; s'arrêter à la première ACP ; ne chercher que là où la personne a un titre |

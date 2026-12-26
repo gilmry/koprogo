@@ -200,3 +200,13 @@ Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` vert. `conception` 
 - « Remplacé » veut dire titre clos : `architecture.md`, § 4, et ADR 0065, quatorzième amendement, points 6 et 7, avec ses tests.
 - Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` vert, `conception` rouge pour les seuls noms d'exemple de `securite.md`,
   `maquette` rouge pour la trace périmée et trois refus pas encore joués. Rien n'est poussé.
+
+# 2026-12-26 : mandat de syndic échu, et aucun titre pour soi
+
+- **Base** : `6b1fdbf1`, règles du Product Manager (A5, S5, S3, M2).
+- **Mandat échu** : une seule fonction du domaine dit si un titre compte, pour l'effacement et les trois annonces. `architecture.md`, § 4 et
+  9 bis ; ADR 0065, quatorzième amendement, point 7 ; ADR 0070, douzième, point 4.
+- **Aucun titre pour soi** : vérifié dans le cas d'usage qui inscrit et confirme, pas par le type d'accès seul. ADR 0065, point 8. Tests et
+  défauts ajoutés.
+- Gate, `bash harness/ci.sh`, avant commit : code 1, dernière ligne « ROUGE : maquette ». Trace périmée et quatre refus
+  pas encore joués. Rien n'est poussé.

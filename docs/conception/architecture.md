@@ -399,7 +399,7 @@ l'ACP.
 | Constater, préparer une délégation, signer un PV, valider un acte de base | aucune : aucun titre ne naît pour une personne qui n'en avait pas dans cette ACP | celle du geste |
 | Clore un titre | aucune | celle du titre |
 | Courriel ajouté, remplacé ou retiré, par la route ou par la commande | la fiche | pour un syndic ou le représentant d'une société syndic, chaque ACP où ce titre est inscrit |
-| Retirer un second facteur, fermer un accès, corriger un nom (§ 9 bis) | la fiche | chaque ACP où il écrit, titres où la personne représente une société compris |
+| Retirer un second facteur, fermer un accès, corriger un nom (§ 9 bis) | la fiche | chaque ACP où un titre de la personne compte, plus bas |
 | Adresse corrigée, usage d'un lien, courriel jamais confirmé qui s'efface, effacement | la fiche | aucune |
 
 - **La liste des ACP se lit une fois la fiche verrouillée**, jamais avant. Aucun titre ne s'inscrit alors pour
@@ -416,11 +416,15 @@ l'ACP.
   du représentant est donc retenu, « titre_en_cours », tant qu'un titre en cours ou à venir le nomme : c'est par ce titre qu'il agit (T8,
   A5). Le courriel d'un représentant de société syndic s'annonce dans chacune de ces ACP. Les annonces
   d'un second facteur retiré, d'un accès fermé et d'un nom corrigé comptent aussi ces titres (S5). Un titre clos ne compte plus.
+- **« Ce titre compte-t-il ? »** : une seule fonction du domaine le dit, à partir du titre, des titres de syndic de la même ACP et du jour. Un
+  titre en cours compte. Un mandat de syndic échu compte aussi, tant que le syndic garde des pouvoirs (M2) : clos, ou un nouveau syndic en
+  fonction, il ne compte plus. L'effacement et ces trois annonces l'appellent ; l'effacement y ajoute les titres à venir (A5, S5). Le
+  service d'accès lit au même endroit si un syndic échu garde des pouvoirs. Rien n'est stocké.
 - **Ce que ce parcours rend** : pour l'effacement, retenu ou non, et la raison. Pour la liste des ACP d'un courriel ou de la commande du
   serveur, les ACP où écrire, et rien de plus. Aucun lot, aucune date, aucun nom.
 - **Un parcours incomplet est une panne**, jamais un « rien trouvé ». Chaque ACP inscrite doit avoir répondu. S'il en manque une, la
   transaction s'annule et la réponse est 503 : rien n'est effacé, aucune session n'est fermée, rien n'est annoncé.
-- **L'effacement** cherche ainsi, dans toutes les ACP, un titre ou une désignation de mandataire en cours ou à venir, une fois la fiche verrouillée. S'il en trouve : 422
+- **L'effacement** cherche ainsi, dans toutes les ACP, un titre qui compte ou une désignation en cours, et ce qui est à venir, une fois la fiche verrouillée. S'il en trouve : 422
   `regle_non_respectee`, et `raison` dit laquelle des deux causes joue, « titre_en_cours » ou « mandataire_de_lot » (A5).
 - **Finir une désignation ne prend pas la fiche du mandataire.** La confirmation ne lit ni n'écrit cette fiche, et elle ne fait que
   libérer. L'effacement qui la croise voit la désignation encore en cours et il est refusé, ou finie et il passe. Une fiche ne se
@@ -457,7 +461,7 @@ l'ACP.
 | | le courriel | le titre lit la fiche d'après. Courriel retiré, il est refusé (A5). Remplacé, le titre s'inscrit, et le changement n'est pas annoncé à tous dans cette ACP |
 | Titulaires inscrits, ou constat confirmé, et courriel d'une de ces fiches changé | les titulaires | le changement est annoncé dans cette ACP aussi, à la personne |
 | | le courriel | la confirmation compare au nouveau courriel : autre que celui du constat, elle est refusée (422) |
-| Titre ou titulaire inscrit, et effacement de la même personne | le titre | l'effacement est refusé : un titre est en cours, ou à venir (A5) |
+| Titre ou titulaire inscrit, et effacement de la même personne | le titre | l'effacement est refusé : un titre compte, ou est à venir (A5) |
 | | l'effacement | le titre est refusé (409) |
 | Mandataire d'un lot inscrit et effacement de la même personne | l'inscription | l'effacement est refusé, raison « mandataire_de_lot » (422) |
 | | l'effacement | l'inscription est refusée (409) |
@@ -529,7 +533,7 @@ lot et le jour, sans nommer personne (S4).
 
 ```
  administratrice ──► code récent ──► forme ──► verrou des fiches nommées ──► verrou de l'ACP
-   0. est-ce un titre pour elle-même ? 403
+   0. est-ce un titre pour elle-même, à son nom ou comme représentante ? 403 titre_insuffisant
       a-t-elle préparé ce titre ? 403 titre_insuffisant
       un syndic a-t-il encore un courriel, même à confirmer ? sinon refusé (A5)
    1. le titre, sa pièce ; preuve
@@ -545,6 +549,9 @@ lot et le jour, sans nommer personne (S4).
 
 - **Ouvrir la séance, noter une présence, un vote, produire le PV ou le signer** : chacun de ces gestes, c'est tenir la séance.
 - **Ce que le cas d'usage reçoit** : l'`AccesRegistre`, avec la personne connectée, la pièce, et le titre préparé s'il est cité.
+- **Aucun titre pour soi** (S3, T8) : l'`AccesRegistre` dit qui est connecté, il ne tient pas cette règle à lui seul. Le cas d'usage, le même
+  pour inscrire et pour confirmer, compare cette personne à celle du titre **et** à son représentant, dans la demande et dans le titre
+  préparé. L'une des deux : 403, raison « titre_pour_soi », rien n'est écrit. Un jugement ne fait pas exception.
 - **Les fiches à verrouiller** sont celles de la demande : la personne et, pour une société, son représentant. Si le titre préparé en
   nomme d'autres, le geste est refusé, sans prendre un verrou de plus : un titre préparé se confirme tel quel (T10).
 - **Ce qu'il relit sous les deux verrous** : les fiches, le titre préparé, l'assemblée ou la délégation dont il vient, la pièce et sa nature, les
@@ -941,8 +948,9 @@ La fiche reste, sans courriel. Les titres et les actes validés ne bougent pas. 
 courriel, comme au § 4. La commande attend que la ligne du journal soit sortie, et dit si elle ne l'est pas encore.
 
 **L'avis sur papier** : qui le poste, et où, est dans la [matrice](matrice-des-roles.md#qui-poste-une-annonce). Les ACP voient
-seulement l'annonce, dans les mêmes cas que pour un second facteur retiré. Un titre où la personne représente une société compte comme
-un titre à son nom, pour ces deux gestes et pour un nom corrigé (S5, T8).
+seulement l'annonce, dans les mêmes cas que pour un second facteur retiré. Pour ces deux gestes et pour un nom corrigé,
+la fonction du § 4 dit quels titres comptent : ceux où la personne représente une société, et un mandat de syndic échu qui garde des
+pouvoirs, compris (S5, T8, M2).
 
 ### Retirer le contenu d'une pièce
 
@@ -970,7 +978,7 @@ Après une demande vérifiée hors du produit (A1, S5). À confirmer par un juri
 ### Corriger un nom
 
 Après la même vérification d'identité que pour un second facteur, sur pièce et avec un motif (A5, S5). L'orthographe seulement.
-En une transaction : le nom de la fiche, la trace, la ligne du journal, l'annonce dans chaque ACP où la personne a un titre, ou représente une société, et l'avis à elle-même. Rien d'autre ne change dans la
+En une transaction : le nom de la fiche, la trace, la ligne du journal, l'annonce dans chaque ACP où un titre de la personne compte (§ 4), et l'avis à elle-même. Rien d'autre ne change dans la
 fiche : ni titre, ni lot, ni accès, ni courriel. Un document déjà produit et un acte validé gardent le nom d'alors ; le suivant
 porte le bon. La trace cite la pièce par son identifiant. Changer de personne n'est pas corriger un nom : c'est un constat,
 ou un autre titre.
