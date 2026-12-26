@@ -214,7 +214,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 ### 1.24 : Clore un titre
 - **En tant qu'**administratrice, **je veux** clore un titre, même mal saisi, **afin que** l'ACP n'ait que des
   titres justes.
-- **Exigences** : FR-004, FR-003, SEC-003, SEC-009, SEC-014, SEC-018
+- **Exigences** : FR-004, FR-003, SEC-003, SEC-005, SEC-009, SEC-014, SEC-018
 - **Points d'API** : `POST /acps/{acp}/titres/{titre}/cloture`
 - **Après** : 1.6
 - **Couches** : toutes · **Taille** : M
@@ -231,11 +231,15 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     minutes, accepté ; deux clôtures en même temps, une seule passe ; clôture et nouveau titre envoyés ensemble, à
     deux connexions : l'un après l'autre, jamais deux syndics titulaires à la même date.
   - `@security` : avec un code de plus de quinze minutes, c'est refusé (`code_recent_requis`) et rien ne change ; le
-    titre clos, le geste suivant de cette personne est refusé, même dans une session ouverte. Défauts à remettre :
+    titre clos, le geste suivant de cette personne est refusé, même dans une session ouverte ; la session de Sofia
+    se ferme pendant que la clôture attend un verrou : 401 `non_connecte`, et le titre reste. Défauts à remettre :
     oublier l'âge du code sur cette route ; annuler les actes faits sous ce titre ; garder l'état du titre en
-    mémoire ; lire les titres avant de prendre le verrou.
+    mémoire ; lire les titres avant de prendre le verrou ; ne prendre que l'ACP ; se fier à la session lue avant les
+    verrous.
 - **Note** : décidé par délégation du PO. Une clôture pour « erreur de saisie » n'ouvre aucune passation : cela se
-  prouve en 6.3. Le constat et la clôture d'un titre envoyés ensemble se prouvent en 6.10.
+  prouve en 6.3. Le constat et la clôture d'un titre envoyés ensemble se prouvent en 6.10. Clore un titre prend la
+  fiche de qui agit, puis l'ACP, car une clôture peut rendre un accès à quelqu'un d'autre. La clôture envoyée avec
+  la fermeture d'un accès se prouve en 1.29, le retour de l'ancien syndic en 6.1, et de qui présidait en 6.3.
 
 ### 1.23 : Faire confirmer un titre par une autre
 - **En tant que** copropriétaire, **je veux** que la personne qui prépare un titre ne le confirme pas, **afin que**
@@ -684,10 +688,10 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 ### 1.18 : Relire ce qu'un accès fermé a fait
 - **En tant que** personne qui tient le serveur, **je veux** la liste des gestes graves faits sous l'accès que je
   ferme, **afin que** les ACP les relisent.
-- **Exigences** : FR-050, SEC-007, SEC-015
+- **Exigences** : FR-050, SEC-005, SEC-007, SEC-009, SEC-015
 - **Points d'API** : aucun, une commande sur le serveur
-- **Après** : 1.14, 1.9, 2.6
-- **Couches** : domain, application, commande · **Taille** : S
+- **Après** : 1.14, 1.24, 1.9, 2.6
+- **Couches** : domain, application, adapter, commande · **Taille** : M
 - **Écran** : aucun, une liste rendue par la commande.
 - **Critère** : Étant donné Bruno, qui a choisi une déléguée et changé un compte de l'ACP, quand l'exploitant ferme
   son accès, alors la commande liste ces deux gestes, et les deux restent.
@@ -696,11 +700,17 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     moment ; la déléguée agit encore, et le nouveau compte sert toujours à sa date.
   - `@negative` : fermeture refusée, faute de motif : aucune liste n'est donnée et aucun geste ne change.
   - `@edge` : Bruno n'a ni délégué, ni changé de compte, la liste est vide et le dit ; Bruno est syndic de deux ACP,
-    les gestes des deux y sont.
-  - `@security` : la liste ne montre ni IBAN, ni nom, ni geste d'une autre personne, et rien d'elle n'est dans le
-    journal. Défauts à remettre : lister les gestes de toute l'ACP ; recopier l'acte dans la liste ; annuler les
-    gestes listés.
-- **Note** : décidé par délégation du PO. Chaque geste se corrige ensuite par sa voie ordinaire.
+    les gestes des deux y sont ; compte changé dans une ACP, délégation préparée dans une autre, les deux titres de
+    Bruno clos, puis son accès fermé : les deux gestes sont listés, sans annonce dans ces ACP ; compte changé et
+    accès de Bruno fermé, à deux connexions, dans les deux ordres : le changement d'abord, il est dans la liste, la
+    fermeture d'abord, il est refusé et la liste ne le porte pas.
+  - `@security` : la liste ne montre ni IBAN, ni nom, et rien d'elle n'est dans le journal ; les deux mêmes gestes,
+    faits par une autre personne, puis par Bruno avant l'ouverture de cet accès, un test chacun : absents de la
+    liste. Défauts à remettre : lister les gestes de toute l'ACP ; recopier l'acte dans la liste ; annuler les
+    gestes listés ; ne parcourir que les ACP où un titre compte, ou celles d'un lien ou d'un accord ; oublier le
+    moment où l'accès s'est ouvert ; lire la liste avant le verrou de la fiche.
+- **Note** : décidé par délégation du PO. Chaque geste se corrige ensuite par sa voie ordinaire. L'auteur d'un
+  changement de compte est gardé en 2.6.
 
 ### 1.19 : Faire partir une administratrice
 - **En tant que** personne qui tient le serveur, **je veux** fermer l'accès d'une administratrice, **afin que** sa
@@ -917,7 +927,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   fermé le soit vraiment.
 - **Exigences** : FR-003, FR-050, SEC-005, SEC-009, SEC-014
 - **Points d'API** : aucun
-- **Après** : 1.9, 1.10, 1.14, 1.16, 1.19, 1.23, 2.4
+- **Après** : 1.9, 1.10, 1.14, 1.16, 1.19, 1.23, 1.24, 2.4
 - **Couches** : application, adapter · **Taille** : L
 - **Écran** : aucun à elle : le geste refusé renvoie à `/connexion`, session finie.
 - **Critère** : Étant donné Sofia qui confirme le titre de Paul, quand son accès est fermé pendant que la
@@ -927,22 +937,23 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     vaut encore.
   - `@negative` : un test par geste, la fermeture d'abord : c'est refusé (401 `non_connecte`) et rien n'est écrit.
     La liste : inscrire une personne (1.3) ; ajouter, remplacer, puis retirer un courriel (1.16) ; inscrire, puis
-    confirmer un titre (1.6, 1.23) ; préparer une délégation (1.9) ; ouvrir un dépannage (1.10) ; inscrire les
-    premiers titulaires d'un lot (2.4).
+    confirmer un titre (1.6, 1.23) ; préparer une délégation, puis la retirer (1.9) ; clore un titre (1.24) ; ouvrir
+    un dépannage (1.10) ; inscrire les premiers titulaires d'un lot (2.4).
   - `@edge` : les mêmes, le geste d'abord : il vaut, puis l'accès se ferme ; dépannage ouvert d'abord, il ne sert
     plus à cette personne, et l'ACP le lit encore dans sa liste ; Sofia confirme un titre de Rosa pendant que Rosa
     confirme un titre de Sofia : les deux finissent, sans blocage.
-  - `@security` : un geste qui ouvre un accès durable, ou qui efface une donnée, tout constat compris, prend la
-    fiche de qui agit, triée avec les autres, et relit sa session sous les verrous. Défauts à remettre : oublier un
-    des gestes de la liste ; se fier à la session lue avant les verrous ; verrouiller la fiche de qui agit à part,
-    hors du tri ; laisser servir le dépannage après la fermeture.
+  - `@security` : un geste qui ouvre un accès durable, ou qui efface une donnée, tout constat compris, clore un
+    titre, et un geste que la fermeture d'un accès liste (1.18) : chacun prend la fiche de qui agit, triée avec les
+    autres, et relit sa session sous les verrous. Défauts à remettre : oublier un des gestes de la liste ; se fier à
+    la session lue avant les verrous ; verrouiller la fiche de qui agit à part, hors du tri ; laisser servir le
+    dépannage après la fermeture.
 - **Note** : décidé par délégation du PO. La règle est dans l'[architecture,
-  § 4](../architecture.md#des-gestes-dune-même-acp-lun-après-lautre). Ces tests se jouent à deux connexions, dans les
-  deux ordres, sur PostgreSQL. Cette story tient le test commun et sa liste. Chaque geste d'une story plus tardive
-  joue le sien là où il naît : courriel demandé en 3.4, effacement en 3.10, accord au courriel en 4.15, lien de
-  vente en 6.5, confirmation d'une vente en 6.12, premier constat en 6.10, constat remplacé ou dit sans suite en
-  6.15. Tout constat suit la règle, correction, lot neuf et acte rectificatif compris : 6.14, 6.20, 6.21 et 6.24
-  renvoient à 6.10.
+  § 4](../architecture.md#des-gestes-dune-même-acp-lun-après-lautre). Ces tests se jouent à deux connexions, dans
+  les deux ordres, sur PostgreSQL. Cette story tient le test commun et sa liste. Chaque geste d'une story plus
+  tardive joue le sien là où il naît : compte de l'ACP inscrit ou changé en 2.6, courriel demandé en 3.4, effacement
+  en 3.10, accord au courriel en 4.15, lien de vente en 6.5, confirmation d'une vente en 6.12, premier constat en
+  6.10, constat remplacé ou dit sans suite en 6.15. Tout constat suit la règle, correction, lot neuf et acte
+  rectificatif compris : 6.14, 6.20, 6.21 et 6.24 renvoient à 6.10.
 
 ### 1.30 : Relire le compte avant d'ouvrir une session
 - **En tant que** personne inscrite, **je veux** que mon compte soit relu au moment d'ouvrir une session, **afin

@@ -1,8 +1,8 @@
 # Epics et stories de la 0.1.0
 
 - **Statut** : reprises une huitième fois le 2026-12-26. Elles suivent les entrées ci-dessous et le modèle, dans leur texte du
-  commit `7f47894a`. La dernière relecture par le [Validateur](../validation.md) porte sur `acbe7fef`, avant cette reprise : une
-  autre reste à faire. Le PO accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
+  commit `97f1af31`. La dernière relecture par le [Validateur](../validation.md) porte sur `6d267a14`, avant les corrections de
+  R8 : une autre reste à faire. Le PO accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
   [matrice des rôles](../matrice-des-roles.md), [contrat d'API](../../../openapi/koprogo.openapi.json),
   [sécurité](../securite.md), [parcours](../parcours.json).
@@ -10,13 +10,13 @@
 | Epic | Incrément | Stories | S | M | L |
 |---|---|---|---|---|---|
 | [0. Fondations](0-fondations.md) | avant 1 | 7 | 0 | 2 | 5 |
-| [1. Titres et accès](1-titres-et-acces.md) | 1 | 33 | 1 | 18 | 14 |
+| [1. Titres et accès](1-titres-et-acces.md) | 1 | 33 | 0 | 19 | 14 |
 | [2. Statuts et lots](2-statuts-et-lots.md) | 1 | 11 | 1 | 3 | 7 |
 | [3. Dossier](3-dossier.md) | 1 | 13 | 0 | 5 | 8 |
 | [4. Assemblée](4-assemblee.md) | 2 | 16 | 1 | 9 | 6 |
 | [5. Comptes](5-comptes.md) | 3 | 22 | 1 | 16 | 5 |
 | [6. L'ACP dure](6-l-acp-dure.md) | 4 | 30 | 0 | 14 | 16 |
-| **Total** | | **132** | 4 | 67 | 61 |
+| **Total** | | **132** | 3 | 68 | 61 |
 
 Soixante-douze stories se sont ajoutées aux 61 premières, et une, la 6.22, est retirée. Elles prennent un numéro libre à la fin de
 leur epic : aucun autre numéro n'a bougé.
@@ -91,12 +91,12 @@ convoquer (4.4).
 ## Estimation
 
 Ce n'est qu'une estimation : rien n'a encore été mesuré. Avec le gabarit de Foyer (S = 0,5 jour, M = 0,75 jour,
-L = 1 jour), les 132 stories font 113,25 jours, et 135,9 jours avec un cinquième de réserve. On corrigera après l'epic 0,
+L = 1 jour), les 132 stories font 113,5 jours, et 136,2 jours avec un cinquième de réserve. On corrigera après l'epic 0,
 avec les durées réelles.
 
 | Epic | 0 | 1 | 2 | 3 | 4 | 5 | 6 | Total |
 |---|---|---|---|---|---|---|---|---|
-| Jours, sans réserve | 6,5 | 28 | 9,75 | 11,75 | 13,25 | 17,5 | 26,5 | 113,25 |
+| Jours, sans réserve | 6,5 | 28,25 | 9,75 | 11,75 | 13,25 | 17,5 | 26,5 | 113,5 |
 
 ## Finie, pour toute story
 

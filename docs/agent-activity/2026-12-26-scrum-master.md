@@ -125,3 +125,30 @@ Aucune story neuve, aucune règle neuve : 132 stories, mêmes tailles, même ord
 ## Pas fait
 
 - `securite.md`, table « De la menace à la story » : 6.10 reste à ajouter à SEC-005. À l'architecte sécurité.
+
+# 2026-12-26 : Scrum Master, liste à relire, clôture d'un titre, assemblée et paiements
+
+- **Base** : `97f1af31`. **Demande** : porter dans les stories les corrections de R8 : ADR 0065, 0069 et 0070, dix-septièmes amendements,
+  ADR 0069, dix-huitième, et l'architecture, § 4 et 9 bis.
+
+## Fait
+
+- **Liste à relire** (1.18) : toutes les ACP où la personne a agi, titre clos ou non, sous cet accès seulement.
+- **Session relue** : clore un titre (1.24) et retirer une délégation (1.9) entrent dans la liste de 1.29. Un compte de l'ACP joue le sien
+  en 2.6, qui vient après. L'ancien syndic est en 6.1, qui présidait en 6.3.
+- **Session non relue** : la raison est écrite en 2.5, 2.6 et 4.4.
+- **Gestes envoyés ensemble** : point et convocation en 4.4 ; mouvement et vote en 4.6 ; présence ou vote corrigé, PV rédigé de nouveau, et
+  PV signé en 4.9, avec un renvoi en 4.7 et 4.14 ; charge payée et annulée en 5.5, avec un renvoi en 5.4 ; deux contre-passations en 5.19.
+- **Avoir et effacement** (5.14), avec un renvoi en 3.10. **Lien de vente dont l'auteur est effacé** (6.5).
+- **Taille** : 1.18 passe de S à M. Aucune story neuve : 132, soit 113,5 jours, 136,2 avec la réserve.
+- `stories/README.md` : commits cités, tailles, jours.
+
+## Vérifié
+
+- Par script, hors du dépôt : les douze lignes de test des quatre amendements ont chacune leur story, avec leurs défauts à remettre ; ordre,
+  « Après » et exemples cités.
+
+## Pas fait
+
+- `securite.md`, table « De la menace à la story » : les listes de SEC-005 et de SEC-009 sont à reprendre. À l'architecte sécurité.
+- Les stories changées sont à valider de nouveau. Rien n'est poussé.

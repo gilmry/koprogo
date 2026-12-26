@@ -5,9 +5,9 @@ Incrément 4. Les moments où tout se perd d'habitude.
 ### 6.1 : Vivre avec un mandat échu
 - **En tant que** copropriétaire, **je veux** qu'un syndic échu garde le strict nécessaire, **afin que** l'ACP
   continue sans le laisser s'installer.
-- **Exigences** : FR-008, FR-032, FR-033, FR-034, FR-035, SEC-003
+- **Exigences** : FR-008, FR-032, FR-033, FR-034, FR-035, SEC-003, SEC-005, SEC-009
 - **Points d'API** : aucun nouveau
-- **Après** : 5.11
+- **Après** : 5.11, 1.29
 - **Couches** : domain, application, écran · **Taille** : M
 - **Écran** : `/acp/:id` et `/acp/:id/comptes` : mandat échu, ce qui reste permis, motif d'urgence visible ; chaque
   refus dit la règle.
@@ -23,7 +23,11 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@edge` : dernier jour du mandat, tout passe, le lendemain, non ; échéance pendant une séance ouverte, Bruno la
     termine, car l'assemblée lui reste permise ; mandat échu dès la reprise, mode restreint aussitôt.
   - `@security` : la délégation d'Anne s'éteint le même jour, même si sa session est ouverte ; Bruno, sous son titre
-    échu, n'encode rien d'ordinaire. Défaut à remettre : garder l'état du titre en mémoire pendant la session.
+    échu, n'encode rien d'ordinaire ; mandat de Bruno échu, titre de Claire, qui lui succède, clos par Sofia et
+    accès de Sofia fermé, à deux connexions, dans les deux ordres : la fermeture d'abord, 401 `non_connecte`, Claire
+    reste syndic et Bruno ne retrouve rien, la clôture d'abord, elle vaut. Défauts à remettre : garder l'état du
+    titre en mémoire pendant la session ; ne prendre que l'ACP pour clore ; se fier à la session lue avant les
+    verrous.
 - **Note** : l'étendue de ce que garde un syndic échu est à confirmer par un juriste. Il ne constate ni vente, ni
   correction de titulaires, non plus : cela se prouve en 6.10 et en 6.20.
 
@@ -61,9 +65,9 @@ Incrément 4. Les moments où tout se perd d'habitude.
 
 ### 6.3 : Ouvrir la passation
 - **En tant que** nouveau syndic, **je veux** trouver le dossier et ce qui lui manque, **afin que** rien ne se perde.
-- **Exigences** : FR-042, SEC-001, SEC-003
+- **Exigences** : FR-042, SEC-001, SEC-003, SEC-005, SEC-009
 - **Points d'API** : `GET /acps/{acp}/passations/{passation}`
-- **Après** : 6.1, 1.21, 1.24
+- **Après** : 6.1, 1.21, 1.24, 1.29
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/dossier` : passation ouverte, douze éléments, présents avec le nom de leurs pièces,
   manquants, pièce retirée ; sans syndic suivant, noms, lots et parts, et comment obtenir les adresses ; jours
@@ -83,9 +87,12 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@security` : Bruno, comme syndic sortant, ne lit rien de ce qui suit son départ ; comme copropriétaire, il
     garde tous ses droits ; une pièce retirée ne s'ouvre pas depuis la passation ; sans syndic suivant, qui
     présidait lit les noms, les lots et les parts, sans adresse, ni courriel, ni téléphone ; Claire en fonction,
-    plus rien ; Claire ouvre la pièce de remboursement déposée par Bruno, et Bruno, sorti, ne l'ouvre plus. Défauts
-    à remettre : filtrer sur la personne au lieu du titre présenté ; garder dans la passation une copie de la
-    pièce ; rendre la fiche entière ; lier la lecture à qui a déposé.
+    plus rien ; Claire ouvre la pièce de remboursement déposée par Bruno, et Bruno, sorti, ne l'ouvre plus ; titre
+    du dernier syndic clos par Sofia et accès de Sofia fermé, à deux connexions, dans les deux ordres : la fermeture
+    d'abord, 401 `non_connecte`, le titre reste, aucune passation ne s'ouvre et Nadia, qui présidait, n'en lit rien,
+    la clôture d'abord, elle vaut et la passation s'ouvre. Défauts à remettre : filtrer sur la personne au lieu du
+    titre présenté ; garder dans la passation une copie de la pièce ; rendre la fiche entière ; lier la lecture à
+    qui a déposé ; ne prendre que l'ACP pour clore ; se fier à la session lue avant les verrous.
 
 ### 6.4 : Répondre avant la vente
 - **En tant que** syndic, **je veux** donner les six informations dans les délais, **afin que** la vente se passe bien.
@@ -122,7 +129,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **En tant que** notaire, **je veux** un lien vers le dossier, **afin de** préparer l'acte sans compte.
 - **Exigences** : FR-043, FR-015, FR-050, SEC-005, SEC-009, SEC-013, SEC-015, SEC-018
 - **Points d'API** : `POST /acps/{acp}/ventes/{vente}/lien`, `DELETE /acps/{acp}/ventes/{vente}/lien`, `GET /liens/{jeton}`
-- **Après** : 6.9, 2.7, 1.14, 1.21
+- **Après** : 6.9, 2.7, 1.14, 1.21, 3.10
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/lots` : créer, montrer une fois, retirer un lien. `/lien#jeton` : dossier du notaire ; lien
   fini, retiré ou inconnu, même page : « Ce lien ne s'ouvre pas, ou plus. Demandez un nouveau lien au syndic. » ;
@@ -140,7 +147,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     autre geste, à deux connexions, dans les deux ordres : accès de Bruno fermé d'abord, 401 `non_connecte` et aucun
     lien, le lien d'abord, il est retiré et reçoit 404 ; mot de passe posé d'abord, 401, le lien d'abord, il sert
     encore ; titre clos d'abord, 403 `titre_insuffisant`, le lien d'abord, il sert jusqu'à sa fin ou son retrait ;
-    dossier changé pendant que la création attend : 409 `etat_change`, et aucun lien.
+    dossier changé pendant que la création attend : 409 `etat_change`, et aucun lien ; lien créé, titre de Bruno
+    clos, puis sa fiche effacée : le lien sert jusqu'à sa fin, et Claire peut encore le retirer.
   - `@security` : jeton deviné ou modifié ; pièce d'un autre dossier refusée ; sans demande du notaire, aucun nom de
     participant ; après une ouverture, puis une erreur, le jeton est cherché dans tous les journaux et n'y est pas ;
     un code de plus de quinze minutes ne crée aucun lien ; une pièce retirée par la commande (1.21) ne s'ouvre plus
@@ -150,7 +158,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     dossier à l'ouverture ; ne retirer les liens d'un accès fermé que dans la première ACP ; retirer tous les liens
     de l'ACP ; servir la pièce depuis le contenu figé ; ne prendre que l'ACP ; ne pas relire la session, le titre,
     puis le dossier ; lister les liens avant le verrou de la fiche ; retirer un lien pour un mot de passe posé ou un
-    titre clos ; ne parcourir que les ACP où un titre compte.
+    titre clos ; ne parcourir que les ACP où un titre compte ; retirer un lien à l'effacement de son auteur ; perdre
+    alors le lien vers son dossier.
 - **Note** : la page lit le jeton après « # ». Le masquage par l'entrée dépend de Sluis (ADR 0071) : il se prouve en
   recette, pas ici.
 

@@ -111,7 +111,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 
 ### 4.4 : Convoquer
 - **En tant que** syndic, **je veux** convoquer dans les formes, **afin que** l'assemblée soit valable.
-- **Exigences** : FR-021, FR-046, FR-050, SEC-015, SEC-018
+- **Exigences** : FR-021, FR-046, FR-050, SEC-009, SEC-015, SEC-018
 - **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/convocation`
 - **Après** : 4.1, 4.15, 1.14
 - **Couches** : toutes · **Taille** : L
@@ -132,14 +132,18 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     recommandé ; accord déposé, la suivante part par courriel ; accord retiré après l'envoi, la convocation partie
     reste valable ; délai respecté, aucun motif n'est demandé ; accès de Nadia fermé puis rouvert avec un nouveau
     courriel confirmé, elle est convoquée en recommandé dans chacune de ses ACP, jusqu'à un nouvel accord dans
-    chacune.
+    chacune ; point ajouté et convocation, à deux connexions, dans les deux ordres : la convocation d'abord, le
+    point est refusé, le point d'abord, elle le porte.
   - `@security` : Karim ne convoque pas ; après un retrait de son second facteur, Bruno ne convoque pas avec son
     seul mot de passe, puis convoque une fois le nouveau préparé ; aucune adresse d'une autre personne n'est
     visible. Défauts à remettre : rendre l'adresse dans la liste des destinataires de l'aperçu ; traiter « pas de
     second facteur » comme « second facteur passé » ; garder l'accord après une fermeture, ou ne le finir que dans
-    la première ACP ; tenir un courriel confirmé pour un accord.
-- **Note** : donner ou retirer son accord est en 4.15. Les noms à convoquer, lus par qui convoque sans syndic, se
-  prouvent en 6.2, et l'adresse pour un recommandé en 6.29.
+    la première ACP ; tenir un courriel confirmé pour un accord ; lire l'ordre du jour, ou l'état de l'assemblée,
+    avant le verrou.
+- **Note** : convoquer et ajouter un point prennent le verrou de l'ACP. La convocation ne relit pas la session de
+  qui agit : elle n'ouvre qu'une lecture bornée, ou à qui a déjà un titre, et ne détruit rien. Donner ou retirer son
+  accord est en 4.15. Les noms à convoquer, lus par qui convoque sans syndic, se prouvent en 6.2, et l'adresse pour
+  un recommandé en 6.29.
 
 ### 4.5 : Ouvrir la séance
 - **En tant que** secrétaire de séance, **je veux** que présents et procurations soient notés, **afin de** savoir
@@ -174,7 +178,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 ### 4.6 : Noter une arrivée ou un départ
 - **En tant que** secrétaire de séance, **je veux** noter qui arrive et qui part, **afin que** la majorité reste
   juste.
-- **Exigences** : FR-022, FR-023, SEC-007
+- **Exigences** : FR-022, FR-023, SEC-007, SEC-009
 - **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/presences`
 - **Après** : 4.5, 4.7
 - **Couches** : toutes · **Taille** : M
@@ -186,10 +190,12 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@negative` : arrivée d'une personne déjà là ; départ d'une personne absente ; mouvement après le PV signé : à
     chaque fois, c'est refusé et les présences ne changent pas.
   - `@edge` : départ du mandataire de trois absents, le quorum reste acquis et les votes suivants se calculent sans
-    leurs voix ; arrivée avec une procuration, les voix de l'absent comptent dès le vote suivant.
+    leurs voix ; arrivée avec une procuration, les voix de l'absent comptent dès le vote suivant ; arrivée, puis
+    départ noté, un test chacun, et vote, à deux connexions, dans les deux ordres : la majorité se calcule avec ceux
+    qui étaient là au moment du vote.
   - `@security` : une présence ne change jamais sans mouvement tracé, même en base ; la personne qui note chaque
     mouvement est gardée avec lui. Défauts à remettre : remplacer la ligne de présence au lieu d'ajouter un
-    mouvement ; garder le dernier auteur seul.
+    mouvement ; garder le dernier auteur seul ; lire les présences avant le verrou de l'ACP.
 - **Note** : une présence ou une heure mal notée se corrige en 4.14.
 
 ### 4.7 : Voter
@@ -228,7 +234,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     portée de cette recherche.
 - **Note** : deux tiers exactement suffisent, à confirmer par un juriste, comme le bulletin blanc ou nul compté en
   abstention, décidé par délégation du PO. La désignation finie vient ici de données d'essai : sa fin se prouve en
-  6.30.
+  6.30. Un vote et un mouvement envoyés ensemble sont en 4.6, un vote corrigé et le PV signé en 4.9.
 
 ### 4.8 : Compter les votes particuliers
 - **En tant que** petit copropriétaire, **je veux** que la loi me protège du plus gros, **afin que** ma voix compte.
@@ -269,7 +275,11 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     fin, le PV se dépose sans sa signature ; Nadia relit le vote donné par son mandataire ; une nomination votée
     prépare le titre, que Sofia confirme en lisant ce seul PV ; Sofia a déposé le PV, Rosa confirme le titre ; nom
     d'Omar corrigé après la signature (1.22), le PV garde le nom d'alors ; PV rédigé de nouveau, avec une autre
-    personne élue, pendant que la signature attend une fiche : 409 `etat_change`, et rien n'est signé.
+    personne élue, pendant que la signature attend une fiche : 409 `etat_change`, et rien n'est signé ; présence
+    corrigée, puis vote corrigé, un test chacun, et PV signé, à deux connexions, dans les deux ordres : la signature
+    d'abord, la correction est refusée, la correction d'abord, la signature est refusée (409 `etat_change`) et le PV
+    se rédige de nouveau ; PV rédigé de nouveau et PV signé, de même : la signature d'abord, la rédaction est
+    refusée, la rédaction d'abord, la signature l'est (409 `etat_change`).
   - `@security` : un PV validé ne se modifie pas, même par le syndic ; avant le PV transmis, Nadia ne lit aucun vote
     nommé ; ensuite, ni Bruno, ni Sofia en dépannage ne lisent qui d'autre a voté pour ; une balise dans un point ne
     change pas le document imprimé et n'appelle rien ; qui a ouvert la séance, noté une présence ou un vote, produit
@@ -280,7 +290,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     sa fiche ne change pas. Défauts à remettre : laisser les bulletins ouverts après le PV ; rendre le `mon_vote`
     d'une autre personne ; ne regarder que le dépôt du PV ; ne chercher le lien que par le titre cité ; ne pas
     relire l'état de l'assemblée ; refuser un signataire effacé ; ne pas relire le PV sous les verrous ; verrouiller
-    la nouvelle fiche après l'ACP.
+    la nouvelle fiche après l'ACP ; lire l'état du PV avant le verrou, pour une correction, puis pour une rédaction.
 - **Note** : relire son propre vote est gardé par le PO le 2026-12-26, et à confirmer par un juriste. Que le conseil
   voie à qui remettre le PV sur papier est gardé aussi. Signer prend les fiches de qui reçoit un titre, puis l'ACP.
   Une personne élue puis effacée est en 4.16.
@@ -399,6 +409,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     inscrire dès la demande de l'effet ; remplacer l'ancienne heure ; effacer les bulletins des votes tombés ;
     rendre l'ancienne valeur à tout copropriétaire.
 - **Note** : décidé par délégation du PO. Que les votes reviennent avec le quorum est à confirmer par un juriste.
+  Une présence corrigée et le PV signé, envoyés ensemble, sont en 4.9.
 
 ### 4.16 : Signer un PV qui nomme une personne effacée
 - **En tant que** secrétaire de séance, **je veux** signer le PV même si une personne élue est effacée depuis,

@@ -118,7 +118,8 @@ les deux fonds et les dettes.
     personne ; une charge validée ne se modifie pas en base. Défauts à remettre : accepter qu'Anne annule tout
     brouillon ; retirer le déclencheur de la table des charges.
 - **Note** : qu'une charge compte dès sa validation est décidé par délégation du PO, à confirmer par un comptable.
-  Des travaux payés par un budget extraordinaire citent ce budget, pas la décision qui le vote.
+  Des travaux payés par un budget extraordinaire citent ce budget, pas la décision qui le vote. Une charge payée et
+  annulée, envoyées ensemble, sont en 5.5.
 
 ### 5.20 : Encoder une note de crédit
 - **En tant que** comptable, **je veux** encoder une note de crédit, **afin que** chacun retrouve sa part.
@@ -149,7 +150,7 @@ les deux fonds et les dettes.
 
 ### 5.5 : Préparer et constater un paiement
 - **En tant que** syndic, **je veux** préparer un virement, **afin de** payer depuis le bon compte.
-- **Exigences** : FR-032, FR-016, FR-026, SEC-003, SEC-011
+- **Exigences** : FR-032, FR-016, FR-026, SEC-003, SEC-009, SEC-011
 - **Points d'API** : `POST /acps/{acp}/charges/{charge}/paiement`
 - **Après** : 5.4, 2.6, 2.9, 4.10
 - **Couches** : toutes · **Taille** : M
@@ -166,11 +167,15 @@ les deux fonds et les dettes.
     les dettes ne changent.
   - `@edge` : IBAN du fournisseur changé depuis la validation, refusé : on annule la charge et on en encode une
     nouvelle ; paiement constaté à une date passée, il porte cette date ; deux paiements en même temps de la même
-    dette, un seul passe ; reprise corrigée après ce paiement, la dette payée le reste.
+    charge, puis de la même dette, un seul passe ; charge payée et charge annulée, à deux connexions, dans les deux
+    ordres : le paiement d'abord, l'annulation est refusée (« deja_payee »), l'annulation d'abord, le paiement est
+    refusé (409 `etat_change`) et la trésorerie ne bouge pas ; reprise corrigée après ce paiement, la dette payée le
+    reste.
   - `@security` : une dette de reprise ne se paie ni sur un autre IBAN que celui de sa ligne, ni sans le pouvoir de
     payer ; sans syndic, rien ne se paie ; une décision annulée ne permet plus aucun paiement ; avant la validation,
-    l'IBAN changé ou jamais payé est signalé. Défauts à remettre : comparer l'IBAN des charges et pas celui des dettes de
-    reprise ; reprendre un fournisseur connu avec une lettre de plus et un autre IBAN.
+    l'IBAN changé ou jamais payé est signalé. Défauts à remettre : comparer l'IBAN des charges et pas celui des
+    dettes de reprise ; reprendre un fournisseur connu avec une lettre de plus et un autre IBAN ; lire l'état de la
+    charge, ou de la dette, avant le verrou de l'ACP.
 - **Note** : payer une dette de reprise sans charge, et corriger une charge payée par une note de crédit, sont
   décidés par délégation du PO, à confirmer par un comptable. Le paiement après la clôture se prouve en 5.9.
 
@@ -247,7 +252,7 @@ les deux fonds et les dettes.
 ### 5.19 : Corriger un paiement mal attribué
 - **En tant que** comptable, **je veux** contre-passer un paiement inscrit au mauvais nom, **afin que** le bon solde
   bouge et que la personne le sache.
-- **Exigences** : FR-034, FR-046, SEC-001, SEC-007, SEC-020, SEC-027
+- **Exigences** : FR-034, FR-046, SEC-001, SEC-007, SEC-009, SEC-020, SEC-027
 - **Points d'API** : `POST /acps/{acp}/encaissements/{encaissement}/annulation`
 - **Après** : 5.7, 3.3
 - **Couches** : toutes · **Taille** : M
@@ -260,13 +265,14 @@ les deux fonds et les dettes.
     pas le montant.
   - `@negative` : sans motif ; paiement déjà contre-passé ; paiement inconnu : à chaque fois, c'est refusé, aucun
     solde ne change et personne n'est prévenu.
-  - `@edge` : l'ordre des dettes éteintes se refait ; deux contre-passations ensemble, une seule passe ; personne
-    sans courriel, l'annonce est à poster ; un payeur sans fiche, un assureur par exemple, n'est pas prévenu ; Ève
-    et Marc, titulaires de C2, la personne nommée sur le paiement est prévenue.
+  - `@edge` : l'ordre des dettes éteintes se refait ; deux contre-passations du même paiement, à deux connexions,
+    une seule passe ; personne sans courriel, l'annonce est à poster ; un payeur sans fiche, un assureur par
+    exemple, n'est pas prévenu ; Ève et Marc, titulaires de C2, la personne nommée sur le paiement est prévenue.
   - `@security` : ni Lin, ni Ida n'en sont prévenues ; le paiement d'une autre ACP répond comme un paiement
     inconnu ; l'annonce échoue, alors rien n'est contre-passé ; Anne, si sa délégation ne porte pas l'encodage, ne
     contre-passe rien. Défauts à remettre : corriger la ligne au lieu d'ajouter le mouvement contraire ; écrire le
-    montant dans le courriel ; annoncer à toute l'ACP ; écrire l'annonce après la transaction.
+    montant dans le courriel ; annoncer à toute l'ACP ; écrire l'annonce après la transaction ; lire l'état du
+    paiement avant le verrou de l'ACP.
 - **Note** : décidé par délégation du PO. La personne qui n'a plus de lot est prévenue aussi : cela se prouve en
   6.11.
 
@@ -435,9 +441,9 @@ les deux fonds et les dettes.
 ### 5.14 : Rembourser un avoir
 - **En tant que** syndic, **je veux** rendre un avoir sur pièce, **afin que** la personne retrouve son argent et le
   sache.
-- **Exigences** : FR-034, FR-040, FR-046, SEC-001, SEC-003, SEC-011, SEC-015, SEC-018, SEC-020, SEC-027
+- **Exigences** : FR-034, FR-040, FR-046, SEC-001, SEC-003, SEC-009, SEC-011, SEC-015, SEC-018, SEC-020, SEC-027
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/encaissements`
-- **Après** : 5.7, 5.10, 3.6, 3.3
+- **Après** : 5.7, 5.10, 3.6, 3.3, 3.10
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/comptes` : rembourser un avoir, montant permis ; le compte d'où l'argent est venu, un autre,
   ou des espèces ; demande écrite et jour de sa confirmation ; code trop ancien ; avoir baissé entre-temps.
@@ -457,7 +463,9 @@ les deux fonds et les dettes.
     réserve de 24,00 € non payée, rien n'est à virer ; compte d'origine et demande écrite envoyés ensemble, refusé ;
     Paul sans courriel, l'annonce est à poster ; demande confirmée le jour même, accepté ; avoir de Paul, effacé
     depuis, rendu par virement : accepté, le syndic et le conseil sont prévenus, aucune annonce ne s'adresse à Paul,
-    et sa fiche ne change pas.
+    et sa fiche ne change pas ; avoir rendu, par virement, puis en espèces, un test chacun, et effacement de Paul, à
+    deux connexions, dans les deux ordres : l'effacement d'abord, le remboursement passe, sans annonce à Paul, le
+    remboursement d'abord, Paul est prévenu, puis l'effacement passe.
   - `@security` : Paul est prévenu les trois fois, avec le syndic et le conseil, sans montant ni IBAN dans
     l'annonce, et ni Nadia, ni Lin ne le sont ; l'annonce échoue, rien n'est remboursé ; `piece`, puis
     `demande_ecrite`, d'une autre nature que « remboursement » sont refusées (exemple
@@ -466,15 +474,18 @@ les deux fonds et les dettes.
     sur ce lot et un inconnu reçoivent le même refus ; avec un code de plus de quinze minutes, aucun remboursement ;
     Anne, qui encode, ne rembourse pas ; sans syndic, personne ; l'IBAN de Paul ne sort ni à l'écran d'un autre, ni
     dans une erreur ; pour une personne effacée, l'IBAN est chiffré avec la clé de la pièce du remboursement, et
-    jamais rendu ; aucune clé ne naît pour sa fiche ; la pièce retirée ensuite (1.21), l'IBAN ne se lit plus.
-    Défauts à remettre : n'annoncer que l'autre compte ; annoncer hors de la transaction ; ne contrôler que
-    `piece` ; rendre la date facultative ; ouvrir la pièce à tout copropriétaire remboursé ; dire que la personne
-    n'existe pas ; garder une session d'une heure pour ce geste ; ouvrir le remboursement au pouvoir d'encoder ;
-    refuser cet avoir comme un geste sur la fiche ; recréer sa clé ; garder l'IBAN en clair ; le chiffrer avec la
-    clé de l'ACP, ou de la demande écrite ; écrire l'annonce à la personne effacée.
+    jamais rendu ; aucune clé ne naît pour sa fiche ; la pièce retirée ensuite (1.21), l'IBAN ne se lit plus ; par
+    virement, l'effacement d'abord, l'IBAN se déchiffre encore avec la clé de la pièce, le remboursement d'abord, il
+    est sous la clé de Paul et ne se lit plus après l'effacement. Défauts à remettre : n'annoncer que l'autre
+    compte ; annoncer hors de la transaction ; ne contrôler que `piece` ; rendre la date facultative ; ouvrir la
+    pièce à tout copropriétaire remboursé ; dire que la personne n'existe pas ; garder une session d'une heure pour
+    ce geste ; ouvrir le remboursement au pouvoir d'encoder ; refuser cet avoir comme un geste sur la fiche ;
+    recréer sa clé ; garder l'IBAN en clair ; le chiffrer avec la clé de l'ACP, ou de la demande écrite ; écrire
+    l'annonce à la personne effacée ; ne prendre que l'ACP ; lire l'état de la fiche avant son verrou.
 - **Note** : rembourser un avoir, l'annonce et la confirmation d'un autre compte sont gardés par le PO le
-  2026-12-26, et à confirmer par un comptable. L'argent sans lot est en 5.21. Le refus au syndic échu se prouve en
-  6.1, l'avoir d'une personne remplacée en 6.21.
+  2026-12-26, et à confirmer par un comptable. Rembourser un avoir est un paiement inscrit : il prend la fiche de la
+  personne remboursée, puis l'ACP. L'argent sans lot est en 5.21. Le refus au syndic échu se prouve en 6.1, l'avoir
+  d'une personne remplacée en 6.21.
 
 ### 5.15 : Clore des travaux
 - **En tant que** syndic, **je veux** dire quels travaux sont terminés à la clôture, **afin que** ce qui reste

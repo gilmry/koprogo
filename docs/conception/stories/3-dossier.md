@@ -353,7 +353,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     chaque ACP.
 - **Note** : décidé par délégation du PO. Chaque paire se joue à deux connexions, dans les deux ordres, sur
   PostgreSQL. La fin d'une désignation et l'effacement envoyés ensemble se jouent en 6.30, la signature d'un PV en
-  4.16.
+  4.16, un avoir remboursé en 5.14.
 
 ### 3.11 : Garder une fiche effacée après une restauration
 - **En tant que** personne effacée, **je veux** qu'une sauvegarde ne rende pas ma fiche, **afin que** l'effacement

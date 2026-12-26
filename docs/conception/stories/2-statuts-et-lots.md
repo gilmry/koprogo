@@ -239,15 +239,16 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     désignation ; oublier la désignation parmi les gestes qui demandent une fiche en état.
 - **Note** : le vote et la tête se rejouent en séance en 4.5 et en 4.7. Le nom porté par l'appel se prouve en 5.6.
   Être désigné n'ouvre aucun accès, et un mandataire ne renonce pas dans le produit : les titulaires en désignent un
-  autre. Décidé par délégation du PO, à confirmer par un juriste. Ce qu'une désignation retient se prouve en 3.13,
-  et sa fin en 6.30.
+  autre. Inscrire un mandataire prend sa fiche, puis l'ACP, sans relire la session de qui agit : sa désignation ne
+  laisse rien lire de plus, et rien n'est détruit. Décidé par délégation du PO, à confirmer par un juriste. Ce
+  qu'une désignation retient se prouve en 3.13, et sa fin en 6.30.
 
 ### 2.6 : Inscrire les règles et les comptes de l'ACP
 - **En tant que** syndic, **je veux** inscrire le ROI, les clés de répartition et les deux comptes de l'ACP, **afin
   que** le produit les applique.
-- **Exigences** : FR-014, FR-046, SEC-018, SEC-019, SEC-027
+- **Exigences** : FR-014, FR-046, SEC-005, SEC-009, SEC-018, SEC-019, SEC-027
 - **Points d'API** : `POST /acps/{acp}/regles`, `GET /acps/{acp}/regles`
-- **Après** : 2.2, 1.8, 3.3
+- **Après** : 2.2, 1.8, 3.3, 1.29
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/comptes` : règles, clés, comptes ; nouveau compte et le jour où il servira ; début
   d'exercice figé.
@@ -264,14 +265,21 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     compte, septième, le nouveau ; un second changement pendant l'attente repart pour sept jours ; clause de seconde
     assemblée à 25 % de présence, non appliquée, l'article 3.87 § 5 est affiché ; sans date au ROI, l'exercice
     commence le 1er janvier ; premier compte remplacé le lendemain, le nouveau sert au septième jour ; début
-    d'exercice changé par de nouvelles règles, avant tout appel et toute charge, accepté.
-  - `@security` : Karim ne change ni une clé, ni un compte ; une date d'effet passée ne raccourcit pas les sept jours ;
-    changer le compte avec un code de plus de quinze minutes est refusé ; aucun compte n'entre sans son annonce.
-    Défauts à remettre : servir le nouveau compte à sa date d'effet ; garder une session d'une heure pour ce geste.
+    d'exercice changé par de nouvelles règles, avant tout appel et toute charge, accepté ; clé changée seule, sans
+    « comptes », et accès de Bruno fermé pendant qu'elle attend l'ACP : elle vaut.
+  - `@security` : Karim ne change ni une clé, ni un compte ; une date d'effet passée ne raccourcit pas les sept
+    jours ; changer le compte avec un code de plus de quinze minutes est refusé ; aucun compte n'entre sans son
+    annonce ; compte inscrit, puis changé, un test chacun, et accès de Bruno fermé, à deux connexions, dans les deux
+    ordres : la fermeture d'abord, 401 `non_connecte` et le compte ne change pas, le changement d'abord, il vaut ;
+    la personne qui a inscrit chaque version d'un compte est gardée avec elle. Défauts à remettre : servir le
+    nouveau compte à sa date d'effet ; garder une session d'une heure pour ce geste ; ne prendre que l'ACP ; se fier
+    à la session lue avant les verrous ; garder l'auteur de la dernière version seule.
 - **Note** : les sept jours sont décidés par délégation du PO. L'écran conseille de ne rien appeler pendant ces
   jours. Après le premier appel ou la première charge, le début de l'exercice ne change plus : cela se prouve en 5.3
   et en 5.6. Le compte d'un appel se prouve en 5.6, celui d'un virement en 5.5. Un seuil fixé par une décision prise
-  dans KoproGo se prouve en 5.2.
+  dans KoproGo se prouve en 5.2. Avec « comptes », le geste prend la fiche de qui agit, puis l'ACP, et relit la
+  session. Sans « comptes », il ne prend que l'ACP et ne la relit pas : il n'ouvre aucun accès et ne détruit rien.
+  La liste rendue à la fermeture d'un accès est en 1.18.
 
 ### 2.7 : Donner la liste des participants
 - **En tant que** copropriétaire, **je veux** la liste des autres copropriétaires, **afin de** les joindre.
