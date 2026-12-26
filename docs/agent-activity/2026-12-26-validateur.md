@@ -45,3 +45,23 @@
 
 - Aucun autre document corrigé. `PROJET.md` et `ROADMAP.md` donnent encore le verdict d'avant.
 - Les documents inchangés n'ont pas été relus en entier. Ni navigateur, ni loi relue à la source.
+
+# 2026-12-26 : validation complète sur `acbe7fef`
+
+- **Autorisé par** : l'agent qui conduit la phase A, après les réponses du PO
+
+## Fait
+
+- Lu tout le diff depuis `6c0693bb`. Les sept remarques sont fermées. Le délai d'un nouveau syndic n'a plus d'effet.
+- Déroulé les règles neuves sur des cas concrets, du modèle aux stories.
+- Refait par script la traçabilité, l'ordre et les tailles des stories.
+- Construit la maquette v2 et regardé neuf captures.
+- Remis treize défauts dans une copie, supprimée depuis : huit refusés, cinq acceptés.
+- Lancé `bash harness/ci.sh` sur `acbe7fef` : code 0.
+- Remplacé le [rapport](../conception/validation.md), tableau D1 à D14 gardé. Verdict : PASS, 99 sur 100, aucune réfutation, dix
+  remarques. Ce n'est pas l'accord du PO.
+
+## Pas fait
+
+- Aucun autre document corrigé. `PROJET.md` et `ROADMAP.md` donnent encore le verdict d'avant.
+- Les documents inchangés n'ont pas été relus en entier. La loi n'a pas été relue à la source. `legacy` n'a pas été ouverte.
