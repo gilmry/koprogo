@@ -1,7 +1,9 @@
 # ADR 0069 : identité propre, second facteur, une clé par personne
 
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
-  Les onze amendements, jusqu'au 2026-12-25, sont décidés par délégation, **à relire par le PO**
+  Les onze amendements, jusqu'au 2026-12-25, sont décidés par délégation. Le PO les a acceptés le
+  2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
+  Le douzième dit ce que le PO a gardé et ce qu'il a retiré
 - **Date**: 2026-12-24
 - **Irréversible** : le format chiffré et la séparation des clés, dès la première donnée réelle
 - **Track**: Security / Legal-compliance
@@ -290,3 +292,13 @@ Décidé **par délégation du PO**. Il complète le dixième amendement, et rem
    ([ADR 0071](0071-livraison-a-sluis.md#sixième-amendement-du-2026-12-25)).
 6. **Un mot de passe, un second facteur, des codes de secours ou un courriel changés depuis la sauvegarde** : l'ancien ne sert plus. L'accès se
    rouvre par les voies ordinaires.
+
+## Douzième amendement du 2026-12-26
+
+Décidé **par le PO**.
+
+1. **Retiré** : le délai imposé à un nouveau titre de syndic avant son premier constat est supprimé (C8). Dans le point 2 du
+   onzième amendement, plus aucun délai ne repart quand le courriel d'un syndic change. L'annonce à tous les copropriétaires reste.
+2. **Gardé** : la commande du serveur (S5). Elle retire un second facteur perdu, ferme un accès, efface une pièce déposée à tort et corrige
+   l'orthographe d'un nom, toujours avec un motif, une trace et une annonce aux ACP concernées. L'effacement d'une pièce reste à confirmer par
+   un juriste.

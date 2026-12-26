@@ -10,8 +10,8 @@
 
   L'accord porte sur ces décisions, pas sur le texte qui les écrit ici.
 - **Décidé par le PO**, le 2026-12-26 :
-  - [Vingt lectures](#lectures-à-relire-par-le-po), gardées ;
-  - gardées aussi, [cinq précisions](#précisions-de-lectures-à-relire-par-le-po) d'une lecture déjà ouverte, en plus des vingt :
+  - [Vingt lectures](#lectures-gardées-par-le-po), gardées ;
+  - gardées aussi, [cinq précisions](#précisions-de-lectures-gardées-par-le-po) d'une lecture déjà ouverte, en plus des vingt :
     1. le total dû par les lots, avoirs déduits (C16) ;
     2. le lot, à côté du nom, dans la liste à poster (S4) ;
     3. le type et la date de la première entrée touchée, si la preuve est rompue (A1) ;
@@ -484,7 +484,7 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la command
 | La commande du serveur ajoute une autre administratrice ; fermer son accès met fin à cette qualité | délégation du PO, S3, S5 |
 | Déclaration à la BCE, assurance et agréation sur une seule route, renommée | conséquence de M12, M19, M20 |
 
-### Lectures à relire par le PO
+### Lectures gardées par le PO
 
 Il y en a vingt, d'abord décidées par délégation. **Le PO les a gardées toutes les vingt le 2026-12-26.** Quatre restent à confirmer
 par un juriste, et la table le dit. La dernière colonne dit ce qui changerait si le PO revenait sur une lecture.
@@ -512,7 +512,7 @@ par un juriste, et la table le dit. La dernière colonne dit ce qui changerait s
 | Noms, lots et parts des participants, pour la personne qui présidait, sans successeur | elle reçoit le dossier et doit savoir qui compose l'ACP. Aucune coordonnée, et rien une fois un syndic en fonction. À confirmer par le juriste | elle ne lit que le reste du dossier ; M6, FR-042 et le contrat changent |
 | Commune, pour l'administratrice, entre personnes du même nom | elle choisit la bonne fiche sans lire d'autre donnée | elle vérifie avec le syndic, sur la pièce, hors de l'écran ; A5, FR-002 et le contrat changent |
 
-### Précisions de lectures, à relire par le PO
+### Précisions de lectures, gardées par le PO
 
 Il y en a cinq. Elles précisent une lecture que la personne a déjà, et ne comptent pas dans les vingt. D'abord décidées par
 délégation, elles sont **gardées par le PO le 2026-12-26**.

@@ -1,8 +1,10 @@
 # ADR 0065 : l'accès est tenu par le type, puis par la base
 
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences »,
-  avec la règle S6 ajoutée au § 2 le même jour. Les douze amendements, jusqu'au 2026-12-25, sont décidés par délégation, **à relire
-  par le PO**, sauf les points 1 à 5 du premier, décidés par le PO
+  avec la règle S6 ajoutée au § 2 le même jour. Les douze amendements, jusqu'au 2026-12-25, sont décidés par
+  délégation, sauf les points 1 à 5 du premier, décidés par le PO. Le PO les a acceptés le
+  2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
+  Le treizième dit ce que le PO a gardé et ce qu'il a retiré
 - **Date**: 2026-12-24
 - **Track**: Software / Security
 - **Related**: #1046, [ADR 0062](0062-acp-souveraine-acces-par-qualite-ou-mandat.md),
@@ -119,7 +121,7 @@ Le texte signé reste tel quel au-dessus. Il est complété ainsi.
 ## Second amendement du 2026-12-24
 
 Après la revue de sécurité. Tout est décidé **par délégation du PO**. Les points 1 à 5 ouvrent une lecture : ils sont à
-[relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+[relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 1. **Convoquer sans syndic** : la personne lit les noms des personnes à convoquer, sans adresse, jusqu'au PV transmis. Cet
    accès vient de l'assemblée qu'elle tient (§ 5), pas de son titre.
@@ -141,7 +143,7 @@ Après la revue de sécurité. Tout est décidé **par délégation du PO**. Les
 ## Troisième amendement du 2026-12-24
 
 Décidé **par délégation du PO**. Le point 1 ouvre une lecture : elle est à
-[relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+[relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 1. **La portée d'un copropriétaire est son lot, pas son nom.** Il lit les appels, les paiements et l'écart de ses lots
    actuels, même au nom d'un autre titulaire (C5, C19). La requête part des détentions de la personne connectée. Les
@@ -154,7 +156,7 @@ Décidé **par délégation du PO**. Le point 1 ouvre une lecture : elle est à
 ## Quatrième amendement du 2026-12-24
 
 Décidé **par délégation du PO**. Les points 1 et 2 ouvrent chacun une lecture, à
-[relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+[relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 1. **Vendeur et acheteur lisent les mêmes dates et les mêmes procurations**, chacun dans son décompte : ce que le calcul a
    retenu (C13). Aucun montant de l'autre. Le reste de la coupure du troisième amendement ne bouge pas.
@@ -177,7 +179,7 @@ Décidé **par délégation du PO**. Il remplace le point 3 du troisième amende
 | Le geste de l'administratrice sur le courriel d'une fiche | l'annonce | par oui ou non : une autre personne, au syndic ou au conseil, a-t-elle un compte ouvert ? |
 
 2. **`AccesRegistre` n'ouvre pas les annonces d'une ACP.** La réponse au geste rend celle qui en naît, et aucune autre. Cette
-   lecture est à [relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+   lecture est à [relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 ## Sixième amendement du 2026-12-25
 
@@ -191,7 +193,7 @@ Décidé **par délégation du PO**. Il remplace la table du cinquième amendeme
 
 1. **La liste à relire va à l'exploitant**, à l'écran de la commande, sans IBAN ni nom. Aucune route ne la rend.
 2. **Le syndic et le conseil voient qu'une adresse a changé**, sans la lire. Cette lecture est à
-   [relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+   [relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 3. **Geste sensible** : la liste est celle de FR-003. Le contrat porte le refus sur chacune de ses neuf routes.
 
 ## Septième amendement du 2026-12-25
@@ -205,7 +207,7 @@ change pas.
 2. **Corriger un nom** écrit l'annonce dans chaque ACP où la personne a un titre, et n'y lit rien.
 3. **La personne remplacée par une correction** des premiers titulaires n'a plus de titre pour ce lot. « Toutes mes données » lui
    rend ses paiements et son avoir par un seul cas d'usage, ACP par ACP, borné aux mouvements à son nom. Aucun accès à l'ACP n'est
-   délivré. Cette lecture est à [relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+   délivré. Cette lecture est à [relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 ## Huitième amendement du 2026-12-25
 
@@ -252,7 +254,7 @@ Décidé **par délégation du PO**, à relire par le PO. Il complète le neuvi�
 1. **Lire la pièce d'un acte de base à valider** reçoit l'`AccesRegistre` avec la personne connectée. Le cas d'usage la rend si, à la
    fois, une administratrice l'a déposée pour fonder un acte de base, cette personne n'a ni envoyé ni corrigé le brouillon, et l'acte
    attend encore sa validation. Cette lecture est à
-   [relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+   [relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 2. **Chaque lecture laisse une trace** dans le journal des gestes, écrite avant de rendre le fichier. Au rejeu, il n'y a rien à refaire.
 3. **Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin** : nature « statuts », déposée par une administratrice
    agissant comme telle.
@@ -283,7 +285,7 @@ l'avis de l'architecte sécurité. Les lectures à relire sont maintenant vingt.
    FR-003. Le contrat porte le refus sur chacune de ses quatorze routes.
 
 Les trois premières sont des lectures nouvelles, à
-[relire par le PO](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po).
+[relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 | Nommer l'acte d'une preuve rompue | Pour | Contre |
 |---|---|---|
@@ -307,3 +309,17 @@ Décidé **par délégation du PO**, à relire par le PO. Il remplace le point 5
 | Une case à cocher au dépôt | rien à ajouter aux natures | un choix de plus à faire |
 | Selon le compte dit au remboursement | moins de pièces fermées | deux règles pour un même geste |
 | **La nature de la pièce (retenu)** | une règle, vraie dès le dépôt | une nature de plus ; qui contrôle demande la pièce au syndic |
+
+## Treizième amendement du 2026-12-26
+
+Décidé **par le PO**.
+
+1. **Retiré** : le délai imposé à un nouveau titre de syndic avant son premier constat est supprimé (C8). Dans le point 2 du
+   huitième amendement, le premier jour permis n'existe plus. Constater reçoit toujours un `AccesAcp`, et le jour vient toujours de
+   l'`Horloge`. Un syndic en fonction constate dès que son titre est inscrit.
+2. **Gardé** : qui prépare un titre ne le confirme pas (T10) ; les vingt lectures et les cinq précisions de la
+   [matrice](../conception/matrice-des-roles.md#lectures-gardées-par-le-po). Quatre de ces lectures restent à confirmer par un juriste.
+3. **Gardé** : les pièces des comptes, relevés bancaires compris, lues par le conseil, le commissaire et le comptable externe (T9, M22),
+   à confirmer par un comptable et par un juriste.
+
+Qui constate une vente ou une correction ne la confirme toujours pas (C8).

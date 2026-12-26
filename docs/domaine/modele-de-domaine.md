@@ -25,7 +25,7 @@ Chaque règle porte sa source :
 **Décidé par le PO le 2026-12-26** :
 
 - **Gardé** : qui prépare un titre ne le confirme pas (T10) ; vingt lectures et cinq précisions, dont la
-  [matrice des rôles](../conception/matrice-des-roles.md#lectures-à-relire-par-le-po) tient la liste ; la
+  [matrice des rôles](../conception/matrice-des-roles.md#lectures-gardées-par-le-po) tient la liste ; la
   lecture des pièces des comptes, relevés bancaires compris, par le conseil, le commissaire et le comptable
   externe (T9, M22) ; un exercice clos ne se rouvre jamais, et la reprise se fige après une première clôture
   ou une vente confirmée (C8, C19) ; le remboursement d'un avoir (C19) ; la commande du serveur (S5).

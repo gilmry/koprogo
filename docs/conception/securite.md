@@ -2,7 +2,7 @@
 
 - **Statut** : proposé le 2026-12-24, complété jusqu'au 2026-12-25. Le PO n'a pas signé cette page. Ses choix sont décidés **par
   délégation du PO, à relire par le PO**, sauf ceux que [`PROJET.md`](../../PROJET.md) inscrit à son nom. Des lectures ont été
-  ouvertes par délégation : elles sont dans la [liste à relire](matrice-des-roles.md#lectures-à-relire-par-le-po). Quatre questions
+  ouvertes par délégation : elles sont dans la [liste à relire](matrice-des-roles.md#lectures-gardées-par-le-po). Quatre questions
   sont au [§ 7](#7-quatre-questions-tranchées).
 - **Comptes à jour** : quatorze gestes sensibles, 28 exigences, citations relevées dans les 120 stories
   ([§ 5](#de-la-menace-à-la-story)). Les lignes qui suivent sont l'historique : chacune dit l'état de son jour.
@@ -594,7 +594,7 @@ d'abord, comme pour un second facteur.
 ### Ce que les écrans montrent, et à qui (SEC-001, SEC-003, SEC-011, SEC-014, SEC-018, SEC-020)
 
 Décidé par délégation du PO, à relire par le PO. Trois lectures sont nouvelles : l'adresse d'un recommandé, la liste sans
-syndic suivant, la commune. Elles sont dans la [liste à relire](matrice-des-roles.md#lectures-à-relire-par-le-po).
+syndic suivant, la commune. Elles sont dans la [liste à relire](matrice-des-roles.md#lectures-gardées-par-le-po).
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
@@ -769,7 +769,7 @@ n'existe.
 
 Tranchées le 2026-12-24 **par délégation du PO**, chaque fois pour l'option recommandée. Le PO ne les a pas validées une à
 une : les quatre sont à relire par le PO. B et C ouvrent une lecture, inscrite dans la
-[liste à relire](matrice-des-roles.md#lectures-à-relire-par-le-po).
+[liste à relire](matrice-des-roles.md#lectures-gardées-par-le-po).
 
 **A. Un délai avant d'utiliser un nouveau compte de l'ACP.** Il retarde un geste du syndic. Règle C1.
 

@@ -12,8 +12,8 @@
   015, 016, 021 à 023, 025, 027, 034, 040 à 043, 045 et 046. Trois ouvrent une lecture : FR-002, 008 et 042.
 - **Décidé par le PO le 2026-12-26** :
   - **Gardé** : qui prépare un titre ne le confirme pas (FR-004) ;
-    [vingt lectures](matrice-des-roles.md#lectures-à-relire-par-le-po) et
-    [cinq précisions](matrice-des-roles.md#précisions-de-lectures-à-relire-par-le-po), dont la matrice tient la
+    [vingt lectures](matrice-des-roles.md#lectures-gardées-par-le-po) et
+    [cinq précisions](matrice-des-roles.md#précisions-de-lectures-gardées-par-le-po), dont la matrice tient la
     liste ; la lecture des pièces des comptes, relevés bancaires compris, par le conseil, le commissaire et le
     comptable externe (FR-035) ; un exercice clos ne se rouvre jamais (FR-035), et la reprise se fige après une
     première clôture ou une vente confirmée (FR-016) ; le remboursement d'un avoir (FR-034) ; la commande du

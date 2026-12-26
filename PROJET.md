@@ -84,9 +84,9 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 ### 🔴 En attente
 
 - **Point** : vingt lectures ouvertes par délégation du PO, et
-  [cinq précisions](docs/conception/matrice-des-roles.md#précisions-de-lectures-à-relire-par-le-po).
+  [cinq précisions](docs/conception/matrice-des-roles.md#précisions-de-lectures-gardées-par-le-po).
   - **Question** : les garder ?
-    La [liste](docs/conception/matrice-des-roles.md#lectures-à-relire-par-le-po) dit ce que
+    La [liste](docs/conception/matrice-des-roles.md#lectures-gardées-par-le-po) dit ce que
     change un non.
 
 - **Point** : règles ajoutées par délégation au modèle, au PRD et au contrat depuis l'accord du 2026-12-24.

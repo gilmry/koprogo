@@ -162,7 +162,7 @@ avec les durées réelles.
 | Comptable | avoir rendu contrôlé sans ouvrir sa pièce (question 16) | 3.6, 5.9, 5.14 |
 
 Les vingt lectures, et ce que change un non, sont dans la
-[matrice des rôles](../matrice-des-roles.md#lectures-à-relire-par-le-po). Les questions complètes sont dans le
+[matrice des rôles](../matrice-des-roles.md#lectures-gardées-par-le-po). Les questions complètes sont dans le
 [modèle](../../domaine/modele-de-domaine.md), § 13 pour le juriste et § 14 pour le comptable.
 
 ## Contrôle

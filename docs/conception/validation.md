@@ -105,8 +105,8 @@ Aucune ne bloque. La première est à corriger avant la relecture du PO.
 
 ## Ce que le PO relit avant tout code
 
-1. Les [vingt lectures](matrice-des-roles.md#lectures-à-relire-par-le-po) et les
-   [cinq précisions](matrice-des-roles.md#précisions-de-lectures-à-relire-par-le-po).
+1. Les [vingt lectures](matrice-des-roles.md#lectures-gardées-par-le-po) et les
+   [cinq précisions](matrice-des-roles.md#précisions-de-lectures-gardées-par-le-po).
 2. Le modèle et le PRD, pour ce qui est marqué « décidé par délégation du PO » : ces règles commandent tout le reste.
 3. Qui prépare ou constate ne confirme pas, et le délai de quinze jours (T10, B2, C8). Une ACP a donc souvent besoin de deux
    personnes administratrices.

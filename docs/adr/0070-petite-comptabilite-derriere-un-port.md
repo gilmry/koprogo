@@ -1,8 +1,10 @@
 # ADR 0070 : une petite comptabilité en centimes, remplaçable
 
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
-  Les huit amendements, jusqu'au 2026-12-25, sont décidés par délégation, **à relire par le PO**, sauf le point 1 du premier (D6),
-  décidé par le PO
+  Les huit amendements, jusqu'au 2026-12-25, sont décidés par délégation, sauf le point 1 du premier (D6), décidé par le PO.
+  Le PO les a acceptés le
+  2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
+  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
 - **Related**: #1046, #1008, FR-030 à FR-036, règles C1 à C17
@@ -256,3 +258,15 @@ Décidé **par délégation du PO**. Il complète le septième amendement (B2, C
    puis celui de chaque ACP, dans l'ordre de leurs identifiants.
 
 **Limite de la 0.1.0** : ces verrous ne sont pas éprouvés. Ils le sont avec l'incrément qui les introduit.
+
+## Neuvième amendement du 2026-12-26
+
+Décidé **par le PO**.
+
+1. **Retiré** : le délai imposé à un nouveau titre de syndic avant son premier constat est supprimé (C8). Le point 4 du septième
+   amendement et sa table, « Le premier jour où un syndic constate », n'ont plus d'objet. Reste la règle de C20 : seul un constat inscrit
+   retient la clôture.
+2. **Gardé** : un exercice clos ne se rouvre jamais, et la reprise se fige après une première clôture ou une vente confirmée (C8, C19). À
+   confirmer par un comptable.
+3. **Gardé** : le remboursement d'un avoir, par le syndic, avec une pièce et un code récent (C19). Vers un autre compte que celui d'origine,
+   une demande écrite et confirmée. La personne est prévenue à chaque fois, après le paiement.

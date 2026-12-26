@@ -1,8 +1,10 @@
 # ADR 0068 : le contrat d'API est écrit d'abord, le code le rejoint
 
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences »,
-  avec les deux derniers des « Quatre trous corrigés », ajoutés le même jour. Les treize amendements sont décidés par délégation,
-  **à relire par le PO**, sauf D11 et D13 dans le premier, décidées par le PO
+  avec les deux derniers des « Quatre trous corrigés », ajoutés le même jour. Les treize premiers amendements sont décidés par
+  délégation, sauf D11 et D13 dans le premier, décidées par le PO. Le PO les a acceptés le
+  2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
+  Le quatorzième dit ce que le PO a retiré
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -300,3 +302,24 @@ navigateur, dans le même commit.
 
 **Limites** : une annonce ne nomme pas toujours qui agit, et un mouvement ne le dit jamais. Le contrôle du mandat ne lit donc que la
 personne qui dépose une pièce et celle que nomme le résumé d'un remboursement.
+
+## Quatorzième amendement du 2026-12-26
+
+Décidé **par le PO** pour le premier point. Toujours 80 points d'API et quatorze gestes sensibles.
+
+1. **Retiré** : le délai imposé à un nouveau titre de syndic avant son premier constat est supprimé (C8). Avec lui partent, du huitième
+   amendement :
+   - le refus « titre de syndic trop récent » parmi les exemples exigés. Cinq refus de cette ligne restent exigés ;
+   - la ligne « quinze jours » de la table des contrôles ;
+   - dans la ligne « parcours », le constat qui devait dire que les quinze jours sont passés, et le champ `quand` d'une étape. Le champ
+     `nomme` reste.
+2. **Un contrôle de plus**, qui n'ouvre et ne ferme aucun droit :
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| droits de lire | une case ouverte ou fermée dans la matrice, pour une route qui lit, sans la même décision dans le gate ; une route qui lit, inconnue du gate |
+
+Les « lectures à relire » des amendements précédents sont les vingt lectures que le PO a gardées le 2026-12-26.
+
+**Limites** : ce contrôle compare des cases. Il ne lit pas ce que « partiel » recouvre, et ne prouve pas que le serveur applique la matrice :
+les tests `@security` le feront.

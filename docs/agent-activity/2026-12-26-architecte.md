@@ -54,3 +54,38 @@ Aucune règle, aucun droit, aucune route ne change. Le texte des amendements ne 
   seulement « Votre demande sera inscrite. »
 - La maquette v1 et les vitrines gardent les anciennes phrases : elles sont figées. Les films ne sont pas rejoués.
 - Rien n'est poussé.
+
+# 2026-12-26 : les décisions du PO dans l'architecture et les ADR
+
+- **Base** : `f887944e`. **Demande** : porter les huit décisions de @gilmry, et corriger les remarques 2 et 7 de la
+  [validation](../conception/validation.md).
+
+## Fait
+
+- **Délai d'un nouveau titre de syndic, supprimé.** Retiré d'`architecture.md` : ce qui se garde, gestes simultanés, clôture, courriel d'un
+  syndic, constat, commande du serveur, restauration, SEC-014. Un amendement du 2026-12-26 le dit dans les ADR 0065, 0068, 0069, 0070 et
+  0071. Les amendements d'avant ne sont pas réécrits.
+- **Statuts** : `architecture.md` et les ADR 0064, 0065, 0066, 0068 à 0071 disent « accepté comme base de travail », les réserves du juriste et du
+  comptable, et que le passage au code n'est pas accordé. Ce que le PO a gardé est nommé.
+- **Remarque 2** : FR-001, 009, 010, 015, 016, 022, 026, 027 et 030 sont citées là où l'architecture les porte. FR-009 ne l'était nulle part : une
+  ligne dit que les échéances se calculent à la lecture, ACP par ACP.
+- **Remarque 7** : le gate compare aussi les droits de lire de la matrice à une liste décidée, `LECTURES`, pour ses 27 routes qui lisent.
+- **Matrice** : les deux titres « à relire par le PO » deviennent « gardées par le PO ». Tous les liens suivent. Rien d'autre n'y change.
+
+Le verrou pris pour changer le courriel d'un syndic reste : il ne tient pas au délai. L'annonce doit partir dans chaque ACP où le titre est
+inscrit à ce moment-là.
+
+## Prouvé
+
+- Par script : les 39 FR du PRD et les 28 SEC sont dans `architecture.md`.
+- Tests d'abord : deux tests neufs, rouges avec l'ancien contrôle, verts avec le nouveau.
+- Défaut remis dans une copie, supprimée depuis : la matrice ouvre le registre des décisions à l'administratrice. L'ancien contrôle l'accepte, le
+  nouveau le refuse.
+
+## Pas fait
+
+- `securite.md`, les stories (dont 6.22), la maquette, `PROJET.md` et `ROADMAP.md` citent encore le délai ou « à relire ». Les personas
+  suivants s'en chargent. Seules leurs ancres ont changé ici.
+- La trace de la maquette n'est pas rejouée.
+- Un juriste et un comptable n'ont rien confirmé.
+- Rien n'est poussé.

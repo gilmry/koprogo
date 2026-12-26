@@ -1,7 +1,8 @@
 # Architecture : KoproGo 0.1.0
 
-- **Statut** : texte du 2026-12-24 (`e2252b45`) accepté par @gilmry ce jour-là. Modifié depuis, surtout par délégation :
-  ces changements sont **à relire par le PO**. Voir [ce que l'accord couvre](#ce-que-laccord-du-po-couvre)
+- **Statut** : texte du 2026-12-24 (`e2252b45`) signé par @gilmry ce jour-là. Modifié depuis, surtout par délégation. Le
+  2026-12-26, @gilmry a accepté ces changements **comme base de travail**, sous réserve d'un juriste et d'un comptable. Le
+  passage au code n'est pas accordé. Voir [ce que l'accord couvre](#ce-que-laccord-du-po-couvre)
 - **Date** : 2026-12-24
 - **Vient de** : [PRD](prd.md), [modèle de domaine](../domaine/modele-de-domaine.md),
   [contrat d'API](../../openapi/koprogo.openapi.json)
@@ -18,8 +19,22 @@
   S6, D1 à D14, et trois droits (l'administratrice confirme une délégation, et lit l'acte de vente à confirmer ; un copropriétaire
   dépose sa requête signée). L'accord porte sur ces décisions, pas sur le texte qui les écrit ici.
 
-**Tout le reste des changements est décidé par délégation, à relire par le PO.** Aucun accord n'est inscrit pour eux. Sections
-changées de `e2252b45` à `9fe26224` :
+**Décidé par le PO le 2026-12-26** :
+
+- **gardé** : qui prépare un titre ne le confirme pas (T10) ; les
+  [vingt lectures](matrice-des-roles.md#lectures-gardées-par-le-po) et les
+  [cinq précisions](matrice-des-roles.md#précisions-de-lectures-gardées-par-le-po) ; les pièces des comptes, relevés bancaires
+  compris, lues par le conseil, le commissaire et le comptable externe (T9, M22) ; l'exercice clos jamais rouvert et la reprise
+  figée (C8, C19) ; le remboursement d'un avoir (C19) ; la commande du serveur (S5) ;
+- **supprimé** : le délai imposé à un nouveau titre de syndic avant son premier constat (C8). Un syndic en fonction constate dès que
+  son titre est inscrit ;
+- **accepté comme base de travail** : tout le reste des changements décidés par délégation, dans cette page et dans les ADR. Le PO ne
+  les a pas validés un par un, et peut revenir sur chacun.
+
+**Réserves** : un juriste et un comptable relisent avant toute donnée réelle. Leurs points sont au
+[§ 15](#15-ce-qui-reste-ouvert). **Le passage au code n'est pas accordé** : il demande un accord séparé.
+
+Sections changées par délégation, de `e2252b45` à `9fe26224` :
 
 | Section | Depuis l'accord | Commits |
 |---|---|---|
@@ -48,8 +63,9 @@ changées de `e2252b45` à `9fe26224` :
 | 14. Ce que la suite demandera | nouvelle | `6e26b186`, `56d3c648` |
 | 15. Ce qui reste ouvert | changée ; c'était la section 14 | de `6e26b186` à `346b8721` |
 
-Seules la section 1 et l'introduction de la section 9 sont restées telles quelles. Pour relire :
-`git diff e2252b45 9fe26224 -- docs/conception/architecture.md`. Chaque ADR dit dans son en-tête ce que sa signature couvre.
+Seules la section 1 et l'introduction de la section 9 sont restées telles quelles. Pour les voir :
+`git diff e2252b45 9fe26224 -- docs/conception/architecture.md`. Le retrait du délai et les renvois aux exigences sont venus
+après. Chaque ADR dit dans son en-tête ce que sa signature couvre.
 
 ## 1. Vue d'ensemble
 
@@ -98,8 +114,8 @@ Le sens des dépendances ([ADR 0064](../adr/0064-socle-et-decoupage-du-noyau.md)
  dossier ──► les quatre autres
 ```
 
-- **Le litige est dans `assemblee`.** Un jugement y produit les effets d'une décision (A7). `comptes` y lit
-  l'issue du procès et les personnes dispensées des frais (C14) ; `dossier` y lit la partie adverse, à qui il
+- **Le litige est dans `assemblee`.** Un jugement y produit les effets d'une décision (A7, FR-026). `comptes` y lit
+  l'issue du procès et les personnes dispensées des frais (C14, FR-027) ; `dossier` y lit la partie adverse, à qui il
   cache la correspondance (C15).
 - **Une vente se joue dans `dossier`**, qui demande deux actes : à `comptes` le décompte (C8, C13) et les appels qui
   changent de mains, à `statuts` le nouveau titulaire, une fois l'acte confirmé. Chaque module écrit ses propres actes. Aucun
@@ -107,8 +123,8 @@ Le sens des dépendances ([ADR 0064](../adr/0064-socle-et-decoupage-du-noyau.md)
 - **Une décision antérieure** (A8) se reconnaît à une seule chose : la date de son assemblée, comparée à celle
   de l'inscription de l'ACP. Le type qui fonde un pouvoir ou une délégation ne peut pas en contenir une.
 
-Quatre calculs n'existent qu'à un seul endroit : le **quorum**, la **majorité**, la **répartition
-au centime** et **qui porte des frais extraordinaires** (C13).
+Quatre calculs n'existent qu'à un seul endroit : le **quorum** (FR-022), la **majorité** (FR-023), la
+**répartition au centime** (FR-031) et **qui porte des frais extraordinaires** (C13).
 
 ### Quand l'argent compte
 
@@ -152,7 +168,7 @@ d'API par point d'API.
 | Lire toutes les pièces de gestion | non | oui | oui | oui | celles des comptes | selon délégation |
 | Lire sa propre part, relire son propre vote après le PV | oui | non | non | non | non | non |
 | Lire les soldes de tous | non | oui | oui | oui | oui | selon délégation |
-| Demander la liste des participants | oui | non | non | oui | non | non |
+| Demander la liste des participants (FR-015) | oui | non | non | oui | non | non |
 | Proposer un point | oui | au nom du conseil | non | non | non | non |
 | Signer et déposer une requête | oui | non | non | non | non | non |
 | Composer, convoquer, tenir la séance, déposer le PV | s'il convoque | s'il convoque | non | oui | non | non |
@@ -194,9 +210,9 @@ d'API par point d'API.
 
 Le PO a décidé ce que lit un comptable externe (T9), qui signe une requête (G23), qui dépose un rapport de
 contrôle (M22). Est décidé **par délégation du PO** : que le conseil propose un point en son nom (G23), que chacun
-annule son propre brouillon (A2), et vingt lectures que le PO doit
-[relire](matrice-des-roles.md#lectures-à-relire-par-le-po). La [matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit
-l'origine de chaque changement.
+annule son propre brouillon (A2). Décidées ainsi elles aussi, vingt lectures sont
+[gardées par le PO](matrice-des-roles.md#lectures-gardées-par-le-po) depuis le 2026-12-26. La
+[matrice](matrice-des-roles.md#mise-à-jour-du-2026-12-24) dit l'origine de chaque changement.
 
 La liste `droits` d'une réponse vient de cette table, par le même code que l'autorisation. Elle aide l'écran à
 cacher un geste. Le serveur ne la relit jamais : chaque appel est contrôlé de nouveau.
@@ -245,7 +261,10 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
 - **Calculé, jamais saisi ni stocké** : le jour où un compte de l'ACP devient utilisable, tiré de `inscrits_le` ; la
   dette qu'un paiement éteint ; un solde, par lot et par titulaire, l'ancien à part du nouveau ; le roulement
   permanent, tiré de la reprise et des clôtures ; ce qu'un budget extraordinaire a appelé, dépensé et laissé ; la
-  réserve minimum et sa base.
+  réserve minimum et sa base (FR-030) ; la somme des quotités d'un brouillon d'acte de base, et ce qui manque au total
+  (FR-010) ; la fin du délai de recours d'une décision (FR-026).
+- **Mes échéances** (FR-009) : calculées à la lecture, jamais stockées. Un seul cas d'usage les rend, pour la personne connectée, ACP
+  par ACP, à partir de ses titres de syndic du jour. Un titre clos n'en donne plus aucune.
 - **Gardé avec la clôture** : les travaux que le syndic dit terminés. Leur écart se fait ce jour-là, une seule fois.
 - **`constats_de_vente`** : une ligne par constat, avec son rang dans la vente, ses dates, ses acquéreurs et sa pièce.
   Ajout seul. Un constat est « remplacé » dès qu'un autre le suit : cela se déduit, rien n'est modifié. Le moment du
@@ -258,8 +277,6 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
   (`corrections_remplacees`).
 - **L'auteur d'un constat** est gardé sur sa ligne, « sans suite » compris : la personne qui a agi, avec le titre employé. Pour
   une société, c'est son représentant. Cette personne ne confirme pas (C8).
-- **L'annonce d'un titre de syndic**, ou d'un nouveau représentant, garde le jour où elle paraît et où ses courriels partent. Le
-  premier jour où ce titre permet un constat **ne se stocke pas** : il se calcule (« Constater », plus bas).
 - **« Un premier titre de syndic a été inscrit »** se déduit des titres de l'ACP, même clos. Un titre préparé et pas encore
   confirmé ne compte pas. Un titre ne s'efface jamais : la réponse ne repasse jamais à non (B2).
 - **L'auteur de chaque préparation** est gardé, par personne et non par titre : chaque envoi et chaque correction d'un brouillon
@@ -270,8 +287,8 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
   absent de l'acte remplacé, présent dans le nouveau. Le jour de validation de cet acte se compare au premier titre de syndic (B2).
 - **Une détention corrigée** reste, close et citée par celle qui la corrige (`corrige`). Une lecture à une date passée montre la
   bonne personne, et dit qu'une correction a été faite depuis (FR-044).
-- **Une saisie remplacée** (inscription de l'ACP, acte de base, budget antérieur, reprise) est une ligne de plus, qui cite
-  l'ancienne (`remplace`). L'ACP garde son identifiant : elle a une version de plus, et ses anciennes inscriptions se relisent
+- **Une saisie remplacée** (inscription de l'ACP, FR-001 ; acte de base ; budget antérieur ; reprise, FR-016) est une ligne de
+  plus, qui cite l'ancienne (`remplace`). L'ACP garde son identifiant : elle a une version de plus, et ses anciennes inscriptions se relisent
   (`inscriptions_remplacees`).
 - **Les exercices clos à la confirmation** ne se stockent pas. Ils se déduisent de l'ordre des clôtures et de la
   confirmation, que le verrou de l'ACP rend certain. Vendeur et acheteur lisent la même liste.
@@ -394,8 +411,6 @@ l'ACP.
 | | la correction | la validation est refusée : le brouillon a changé (409). Relu, il se valide par une personne qui n'y a pas touché |
 | Premier titre de syndic et titulaires d'un lot déjà dans l'acte | le titre | l'inscription passe, et tous sont prévenus |
 | | l'inscription | elle passe. Le titre s'inscrit ensuite |
-| Courriel d'un syndic changé et constat | le courriel | le délai est reparti : le constat est refusé (403) |
-| | le constat | il est inscrit, et se confirme |
 | Acte de base corrigé et constat sur un lot | l'acte | le constat est vérifié sur les lots du nouvel acte |
 | | le constat | le lot ne se divise pas (422). Renuméroté, il reste le même lot : le constat se confirme ensuite |
 | Deux corrections de l'acte de base | l'une | l'autre remplace un acte qui n'est plus le dernier : refusée (409) |
@@ -479,8 +494,8 @@ mandataire à inscrire : 403. Sous le verrou, il relit les titulaires du lot. L'
 un jugement (A7). `paiement_contre_passe` part à la seule personne concernée, et le courriel n'a pas de montant (C16). Chacune est
 écrite dans la transaction du geste.
 
-**Clore un exercice**, sous ce verrou, dans l'ordre ci-dessous. Un constat inscrit retient la clôture, jamais le délai d'un nouveau
-syndic (C20) :
+**Clore un exercice**, sous ce verrou, dans l'ordre ci-dessous. Un constat inscrit retient la clôture. Une vente pas encore
+constatée ne la retient pas (C20) :
 
 1. un exercice plus ancien est ouvert : refusé (C20) ;
 2. aucune reprise n'est inscrite : refusé (C8). Elle s'inscrit, même à zéro ;
@@ -490,7 +505,7 @@ syndic (C20) :
    clôture : refusé, et la vente est nommée (C20). Un constat « sans suite » ne retient rien ;
 6. l'écart de chaque titulaire, puis le roulement permanent ; les parts de chaque charge sont gardées ; preuve et annonce.
 
-**La première reprise** s'inscrit à tout moment, si sa date n'est pas après celle d'un appel, d'une charge ou d'un paiement déjà
+**La première reprise** (FR-016) s'inscrit à tout moment, si sa date n'est pas après celle d'un appel, d'une charge ou d'un paiement déjà
 inscrit. Sans elle, aucun transfert ne se confirme et aucun exercice ne se clôt : rien ne peut donc la figer avant qu'elle
 existe. **La corriger** suit la même règle de date. C'est refusé, en plus, dès qu'un exercice est clos ou qu'un transfert est
 confirmé. Une correction des premiers titulaires n'est pas un transfert : elle ne la fige pas (C8).
@@ -528,8 +543,8 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 - **Fiche d'une administratrice** : refusé (422), compte ouvert ou non. Le cas d'usage reçoit l'`AccesRegistre` et relit sous le verrou
   de la fiche si la personne visée est administratrice. La commande du serveur fait ce geste (§ 9 bis).
 - **Fiche d'un syndic**, ou du représentant d'une société syndic, compte pas ouvert : un courriel ajouté, remplacé ou retiré est annoncé
-  à tous les copropriétaires de chaque ACP où ce titre est inscrit, sans montrer le courriel. Le délai du syndic repart de
-  cette annonce (A5, C8). La première inscription n'est pas un ajout.
+  à tous les copropriétaires de chaque ACP où ce titre est inscrit, sans montrer le courriel (A5). La première
+  inscription n'est pas un ajout.
 - **Écriture** : courriel, ancien lien annulé, nouveau lien, trace, annonces et courriel en file, en une transaction.
   Refusé, rien n'a changé : ni la fiche, ni l'ancien lien, ni la trace.
 - **L'usage du lien prend le même verrou.** Le lien d'abord, le compte est ouvert et le geste est refusé. Le geste d'abord,
@@ -549,25 +564,14 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 ```
  titre de syndic en fonction ──► code récent ──► forme ──► verrou de l'ACP
    0. le titre est relu : clos ou échu depuis ? 403
-      le premier jour permis est-il atteint ? sinon 403 titre_insuffisant, et ce jour est dit
    1. le dossier, le lot et les dates
    2. le constat, avec la personne qui agit ; preuve
 ```
 
 - **Ce que le cas d'usage reçoit** : un `AccesAcp`, qui porte la personne, son titre et la société représentée, et le `Jour` de
-  l'`Horloge`. Jamais un jour envoyé par l'écran. Le domaine calcule le premier jour permis, à partir des titres et des annonces
-  relus sous le verrou. L'accès dit qui agit, il ne dit pas que le délai est passé.
-- **Le calcul** : quinze jours après le plus tardif de deux jours, celui de l'annonce et celui où l'ACP a son premier titulaire.
-  L'annonce est celle du titre, ou celle du dernier courriel changé avant l'ouverture du compte. Après une restauration, un titre
-  inscrit de nouveau ou un courriel ressaisi fait repartir le délai, sans exception.
-  Jours du calendrier, heure de Bruxelles. Annonce le 1er avril : possible dès le 16.
-- **Une suite de mandats sans interruption** compte comme un seul titre : le suivant commence au plus tard le lendemain de la fin
-  du précédent, pour la même personne. Un délai en cours continue. Un titre clos pour erreur n'ouvre aucune suite. Le représentant
-  d'une société a son propre jour, celui de l'annonce de son inscription.
-- **Les courriels** : le délai part avec leur envoi. Un courriel en échec et une lettre à poster ne le retardent pas. Tant que le
-  travail de fond n'a pas essayé de les envoyer, le délai n'est pas parti, et le constat est refusé.
-- **« Sans suite »** passe par la même route, sans ce contrôle : il ne nomme personne. Ouvrir un dossier, inscrire la reprise,
-  appeler, payer et clore n'ont pas ce contrôle non plus.
+  l'`Horloge`. Jamais un jour envoyé par l'écran.
+- **Aucune attente** : un syndic en fonction constate dès que son titre est inscrit (C8).
+- **« Sans suite »** passe par la même route. Il ne nomme personne.
 
 **Confirmer le nouveau titulaire** : un seul geste, une seule transaction. Tout passe, ou rien.
 
@@ -689,7 +693,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | Gate | Prouve | Quand |
 |---|---|---|
 | `secrets` | aucun secret dans le dépôt | déjà |
-| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; codes de refus cités par les documents ; raison et champ de chaque refus ; un nom à côté de chaque personne, et rien de plus ; états montrés d'une assemblée, des comptes, d'une vente, d'une passation et de la preuve ; code récent sur chacun des quatorze gestes sensibles de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; douze parcours joués sur le contrat et la matrice, où qui prépare un titre ne le confirme pas et qui écrit un acte de base ne le valide pas ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
+| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; droits de lire et d'écrire de la matrice comparés à une liste décidée ; codes de refus cités par les documents ; raison et champ de chaque refus ; un nom à côté de chaque personne, et rien de plus ; états montrés d'une assemblée, des comptes, d'une vente, d'une passation et de la preuve ; code récent sur chacun des quatorze gestes sensibles de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; douze parcours joués sur le contrat et la matrice, où qui prépare un titre ne le confirme pas et qui écrit un acte de base ne le valide pas ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
 | `maquette` | la maquette v2 montre chaque point d'API, refus, rôle, état et étape du contrat, sans navigateur. **Obligatoire** depuis que les écrans suivent la conception finale ([ADR 0068](../adr/0068-contrat-d-api-materialise.md#treizième-amendement-du-2026-12-25)) | déjà |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
@@ -845,7 +849,7 @@ Ces gestes n'ont pas de route (FR-050,
   la création relancée. L'adresse, par son propre geste : l'exploitant poste l'avis à l'ancienne et à la nouvelle. Compte
   ouvert, la personne les change elle-même. Si elle ne le peut plus, son accès se ferme, puis la commande lui rend sa qualité avec un
   autre courriel (A5, S5).
-- **Courriel d'un syndic au compte pas ouvert**, changé par la commande : même annonce et même délai que par la route (§ 4).
+- **Courriel d'un syndic au compte pas ouvert**, changé par la commande : même annonce que par la route (§ 4).
 - **Administratrice qui part** : la fermeture de son accès met fin à sa qualité d'administratrice. Ses autres titres ne
   changent pas. Si c'est la dernière, la commande avertit, et ferme. La création se relance alors, et rend la qualité sur
   la même fiche. Si elle ne revient pas, une autre personne s'ajoute. Ajouter la remplaçante avant de fermer est conseillé,
@@ -974,8 +978,6 @@ changé se note, il ne se lit pas.
 5. **Marque retirée** : aussitôt, si la liste ne porte aucun geste de la commande. Sinon, l'exploitant les refait, puis le
    confirme à la commande, qui retire la marque.
 
-**Quinze jours** : le délai repart pour un syndic dont le titre est inscrit de nouveau, ou dont le courriel est ressaisi (C8).
-
 Une fermeture rejouée efface l'accès et le téléphone. L'adresse vérifiée n'est pas dans le journal : la fiche est donc dans
 la liste. **Limite de la 0.1.0** : une ligne pas encore sortie au moment de la panne est perdue avec la machine. Chaque jour,
 le journal du serveur dit le dernier rang : une fin coupée se voit au jour près.
@@ -1004,7 +1006,7 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-011** | Détourner un paiement en changeant l'IBAN d'un fournisseur (T) | nouvelle validation, montrée au conseil ; tout IBAN jamais payé est signalé | FR-032 |
 | **SEC-012** | Déposer un fichier piégé (T, E) | types admis lus dans le contenu, nom neutralisé, téléchargement seul | FR-040 |
 | **SEC-013** | Deviner, retrouver ou faire suivre un lien de notaire (S, I) | 256 bits de hasard, empreinte gardée, trente jours au plus, retrait, trace, jeton absent des journaux | FR-043 |
-| **SEC-014** | Abuser du rôle d'administratrice (E, I) | aucun titre pour soi, par aucun chemin ; un dépannage à la fois, motivé et annoncé ; première administratrice par la commande seule ; les premiers titulaires se corrigent par un constat du syndic ; qui constate ne confirme pas ; seules les personnes du constat se confirment ; quinze jours avant le premier constat d'un nouveau titre de syndic ; un lot garde ses titulaires quand l'acte de base est corrigé ; qui prépare un titre ne le confirme pas ; après le premier titre de syndic, qui écrit un acte de base ne le valide pas ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, lue le temps de l'attente et avec une trace ; aucun mandataire inscrit pour soi ; fiche d'une administratrice par la commande seule | FR-002, FR-004, FR-006, FR-007, FR-011, FR-012, FR-013, FR-043, FR-050 |
+| **SEC-014** | Abuser du rôle d'administratrice (E, I) | aucun titre pour soi, par aucun chemin ; un dépannage à la fois, motivé et annoncé ; première administratrice par la commande seule ; les premiers titulaires se corrigent par un constat du syndic ; qui constate ne confirme pas ; seules les personnes du constat se confirment ; un lot garde ses titulaires quand l'acte de base est corrigé ; qui prépare un titre ne le confirme pas ; après le premier titre de syndic, qui écrit un acte de base ne le valide pas ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, lue le temps de l'attente et avec une trace ; aucun mandataire inscrit pour soi ; fiche d'une administratrice par la commande seule | FR-002, FR-004, FR-006, FR-007, FR-011, FR-012, FR-013, FR-043, FR-050 |
 | **SEC-015** | Trouver un nom, un IBAN ou un jeton dans un journal ou une erreur (I) | identifiants seulement, contrôle automatique | FR-041, FR-045, FR-050 |
 | **SEC-016** | Faire agir une personne connectée à son insu (T) | cookie `SameSite=Strict`, origine vérifiée, un seul moyen de s'identifier | FR-003 |
 | **SEC-017** | Épuiser le serveur (D) | tailles, listes et nombres bornés, délais, débit et volume limités. Chiffres : [sécurité, § 5](securite.md#taille-débit-et-quota-sec-017) | contrat, FR-040, `mesure` |
@@ -1105,7 +1107,10 @@ module, ni table, ni champ. Deux manques à traiter avec la première brique, pa
 | TVA comprise dans la charge | un comptable | l'incrément 3 |
 | Ordre des dettes éteintes, avoir, dette de reprise, vendeur après l'acte, appel renvoyé, dette née à la validation, roulement permanent, écart des frais extraordinaires | un comptable | l'incrément 3 |
 | Qui porte des frais extraordinaires après une vente ; correction par un nouveau transfert ; à qui s'adresse l'appel d'un lot à plusieurs titulaires | un juriste | l'incrément 3 |
-| Vingt lectures décidées par délégation | PO | la validation des stories |
+| Le passage au code | PO | la première ligne de code |
+| Quatre des vingt lectures : son propre vote, les appels d'un lot, l'adresse pour un recommandé, les participants sans successeur | un juriste | la première donnée réelle |
+| Lecture des pièces des comptes, relevés bancaires compris | un comptable et un juriste | la première donnée réelle |
+| Exercice clos jamais rouvert, reprise figée | un comptable | la première donnée réelle |
 | Effacer le contenu d'une pièce : une demande vérifiée suffit-elle, et peut-on garder l'empreinte, la date et la trace ? | un juriste | la première donnée réelle |
 | Questions de droit du modèle, § 13 | un juriste | la fin de l'incrément 2 |
 | Mémoire, latence, trente ACP pour un syndic | mesure | la fin de l'incrément 1 |

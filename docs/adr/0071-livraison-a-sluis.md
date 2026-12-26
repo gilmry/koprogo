@@ -1,7 +1,9 @@
 # ADR 0071 : KoproGo livre une image, Sluis l'exploite
 
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
-  Les sept amendements, jusqu'au 2026-12-25, sont décidés par délégation, **à relire par le PO**
+  Les sept amendements, jusqu'au 2026-12-25, sont décidés par délégation. Le PO les a acceptés le
+  2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
+  Le huitième dit ce que le PO a retiré
 - **Date**: 2026-12-24
 - **Irréversible** : le lien entre branches et environnements, une fois un environnement réel ouvert
 - **Track**: Infrastructure
@@ -157,3 +159,9 @@ L'écart d'horloge admis et le délai de chaque alerte restent à fixer avec Slu
 Décidé **par délégation du PO**. Il complète le sixième amendement. Le journal hors de la machine porte aussi chaque lecture de la pièce
 d'un acte de base à valider : rang, personne, pièce, acte, moment, jamais le contenu. Au rejeu, il n'y a rien à refaire. Ce que Sluis
 garantit ne change pas.
+
+## Huitième amendement du 2026-12-26
+
+Décidé **par le PO**. Le délai imposé à un nouveau titre de syndic avant son premier constat est supprimé (C8). Le point 4 du
+sixième amendement est retiré : après une restauration, aucun délai ne repart. Le reste du rejeu ne change pas, et ce que Sluis garantit non
+plus.
