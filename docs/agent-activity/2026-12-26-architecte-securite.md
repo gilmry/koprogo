@@ -154,3 +154,12 @@ Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
 - **Table des routes de l'architecture, § 4** : relue route par route. Les remarques sont remises à l'Architecte.
 - **Citations à ajouter** : SEC-005 en 1.18 et 2.6 ; SEC-009 en 1.18, 2.6, 4.4, 4.6, 5.5 et 5.19.
 - Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.
+
+# 2026-12-26 : titre clos, avoir rendu et effacement, citations
+
+- **Base** : `80a77038`. **Demande** : porter dans `securite.md` le dix-huitième amendement de l'ADR 0069, et réaligner les citations.
+- **Session de qui agit** : clore un titre et retirer une délégation, dans la règle et dans trois tests.
+- **Avoir rendu et effacement de la même personne** : deux tests, virement et espèces, dans les deux ordres.
+- **Citations** : relevées par script dans les 132 stories pour les 28 exigences. La table dit vrai, « À ajouter » vaut « rien ».
+- **Table des routes de l'architecture, § 4** : raisons corrigées relues.
+- Aucune règle ne s'ajoute ici. Aucun test n'est joué. Rien n'est poussé.
