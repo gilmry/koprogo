@@ -153,8 +153,8 @@ Quatre calculs n'existent qu'à un seul endroit : le **quorum** (FR-022), la **m
   jour-là.
 - **Les écarts de clôture se tiennent à part** : un pour l'exercice ordinaire, un par budget extraordinaire, décision ou
   charge isolée. Un appel passé à l'acheteur ne compte que dans l'écart de l'acheteur.
-- **À qui s'adresse un appel** : au mandataire dont la désignation est en cours (B3), à défaut au premier titulaire inscrit (C5). Un paiement et un
-  remboursement suivent la même règle. Cela ne dit pas qui doit la somme.
+- **À qui s'adresse un appel** : au mandataire dont la désignation est en cours (B3), à défaut au premier titulaire inscrit (C5), dans
+  l'ordre du § 4. Un paiement et un remboursement suivent la même règle. Cela ne dit pas qui doit la somme.
 
 ### Qui peut quoi
 
@@ -287,6 +287,14 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
   absent de l'acte remplacé, présent dans le nouveau. Le jour de validation de cet acte se compare au premier titre de syndic (B2).
 - **Une détention corrigée** reste, close et citée par celle qui la corrige (`corrige`). Une lecture à une date passée montre la
   bonne personne, et dit qu'une correction a été faite depuis (FR-044).
+- **L'ordre des titulaires d'un lot** (C5, FR-013) se garde sur chaque détention, en deux valeurs écrites avec elle et jamais modifiées :
+  le jour depuis lequel la personne est titulaire de ce lot **sans interruption**, et son **rang**. Le geste les écrit sous le verrou de l'ACP :
+  - la personne était titulaire juste avant l'acte et le reste : sa nouvelle détention reprend les deux valeurs de l'ancienne, même si sa
+    part change ;
+  - sinon, c'est le jour d'effet de l'acte, et un rang qui suit celui de tous ceux qui restent, dans l'ordre des noms de l'inscription ou de la
+    **confirmation**. Celui du constat ne sert pas. Qui a tout vendu puis rachète est dans ce cas.
+- **Une seule fonction du domaine** trie les détentions en vigueur au jour demandé, par ce jour puis par ce rang. `Lot.titulaires` est rendu dans
+  cet ordre, et le premier titulaire inscrit est le premier de cette liste. Le contrat ne change pas.
 - **Une désignation de mandataire** garde la personne, le jour d'effet, la pièce, et **qui l'a donnée** : les titulaires du lot
   au jour de l'inscription, lus sous le verrou de l'ACP et écrits avec elle. Ce sont eux qui ont signé l'écrit. Une correction des titulaires ne change pas cette liste (B3).
 - **La fin d'une désignation se calcule**, elle ne s'écrit pas : l'acte validé reste tel quel (A1). Une seule fonction du domaine la
@@ -403,8 +411,11 @@ l'ACP.
 | Adresse corrigée, usage d'un lien, courriel jamais confirmé qui s'efface, effacement | la fiche | aucune |
 
 - **La liste des ACP se lit une fois la fiche verrouillée**, jamais avant. Aucun titre ne s'inscrit alors pour
-  cette personne : la liste ne peut que raccourcir. Chaque titre est relu sous le verrou de son ACP. Clos entre-temps, il ne compte
-  plus.
+  cette personne. Chaque titre est relu sous le verrou de son ACP. Clos entre-temps, il ne compte plus.
+- **Un mandat échu peut recommencer à compter** pendant ce temps, si le titre du successeur est clos : clore un titre ne prend pas la fiche de
+  l'ancien syndic. La liste lue ne s'allonge pas pour autant, et aucun verrou ne s'ajoute hors de l'ordre. Une clôture validée après la lecture
+  de cette ACP est traitée comme venue après le geste. L'effacement, qui ne prend aucune ACP, suit la même règle. Le résultat est celui des deux
+  gestes faits l'un après l'autre.
 - **La demande nomme les fiches**, constat ou titre préparé compris : l'écran les a lues avant. Les verrous pris, le geste relit le
   constat, le titre préparé et les fiches. Constat remplacé, ou fiche effacée entre-temps : 409 `etat_change`. Rien n'est écrit, et
   aucun autre verrou n'est pris. Une fiche qui a changé de nom ou de courriel se compare telle qu'elle est alors.
@@ -425,7 +436,9 @@ l'ACP.
 - **Un parcours incomplet est une panne**, jamais un « rien trouvé ». Chaque ACP inscrite doit avoir répondu. S'il en manque une, la
   transaction s'annule et la réponse est 503 : rien n'est effacé, aucune session n'est fermée, rien n'est annoncé.
 - **L'effacement** cherche ainsi, dans toutes les ACP, un titre qui compte ou une désignation en cours, et ce qui est à venir, une fois la fiche verrouillée. S'il en trouve : 422
-  `regle_non_respectee`, et `raison` dit laquelle des deux causes joue, « titre_en_cours » ou « mandataire_de_lot » (A5).
+  `regle_non_respectee`, et `raison` dit laquelle des deux raisons joue : « titre_en_cours », pour un titre, y compris de représentant ou de
+  syndic échu, ou « mandataire_de_lot », pour une désignation (A5). Un autre mandataire désigné ne libère qu'au jour où sa désignation prend
+  effet : la veille, l'effacement est encore refusé.
 - **Finir une désignation ne prend pas la fiche du mandataire.** La confirmation ne lit ni n'écrit cette fiche, et elle ne fait que
   libérer. L'effacement qui la croise voit la désignation encore en cours et il est refusé, ou finie et il passe. Une fiche ne se
   verrouille que si le geste peut y ajouter un titre ou une désignation.

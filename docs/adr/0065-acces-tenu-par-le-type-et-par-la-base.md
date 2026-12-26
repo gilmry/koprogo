@@ -120,8 +120,8 @@ Le texte signé reste tel quel au-dessus. Il est complété ainsi.
 
 ## Second amendement du 2026-12-24
 
-Après la revue de sécurité. Tout est décidé **par délégation du PO**. Les points 1 à 5 ouvrent une lecture : ils sont à
-[relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
+Après la revue de sécurité. Tout est décidé **par délégation du PO**. Les points 1 à 5 ouvrent une lecture :
+[gardées par le PO le 2026-12-26](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 1. **Convoquer sans syndic** : la personne lit les noms des personnes à convoquer, sans adresse, jusqu'au PV transmis. Cet
    accès vient de l'assemblée qu'elle tient (§ 5), pas de son titre.
@@ -142,8 +142,8 @@ Après la revue de sécurité. Tout est décidé **par délégation du PO**. Les
 
 ## Troisième amendement du 2026-12-24
 
-Décidé **par délégation du PO**. Le point 1 ouvre une lecture : elle est à
-[relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
+Décidé **par délégation du PO**. Le point 1 ouvre une lecture,
+[gardée par le PO le 2026-12-26](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 1. **La portée d'un copropriétaire est son lot, pas son nom.** Il lit les appels, les paiements et l'écart de ses lots
    actuels, même au nom d'un autre titulaire (C5, C19). La requête part des détentions de la personne connectée. Les
@@ -155,8 +155,8 @@ Décidé **par délégation du PO**. Le point 1 ouvre une lecture : elle est à
 
 ## Quatrième amendement du 2026-12-24
 
-Décidé **par délégation du PO**. Les points 1 et 2 ouvrent chacun une lecture, à
-[relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
+Décidé **par délégation du PO**. Les points 1 et 2 ouvrent chacun une lecture,
+[gardée par le PO le 2026-12-26](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 1. **Vendeur et acheteur lisent les mêmes dates et les mêmes procurations**, chacun dans son décompte : ce que le calcul a
    retenu (C13). Aucun montant de l'autre. Le reste de la coupure du troisième amendement ne bouge pas.
@@ -179,7 +179,7 @@ Décidé **par délégation du PO**. Il remplace le point 3 du troisième amende
 | Le geste de l'administratrice sur le courriel d'une fiche | l'annonce | par oui ou non : une autre personne, au syndic ou au conseil, a-t-elle un compte ouvert ? |
 
 2. **`AccesRegistre` n'ouvre pas les annonces d'une ACP.** La réponse au geste rend celle qui en naît, et aucune autre. Cette
-   lecture est à [relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
+   lecture est [gardée par le PO le 2026-12-26](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 ## Sixième amendement du 2026-12-25
 
@@ -192,8 +192,8 @@ Décidé **par délégation du PO**. Il remplace la table du cinquième amendeme
 | Le geste de l'administratrice sur une fiche | l'annonce | pour un courriel, par oui ou non : une autre personne, au syndic ou au conseil, a-t-elle un compte ouvert ? Pour une adresse, rien |
 
 1. **La liste à relire va à l'exploitant**, à l'écran de la commande, sans IBAN ni nom. Aucune route ne la rend.
-2. **Le syndic et le conseil voient qu'une adresse a changé**, sans la lire. Cette lecture est à
-   [relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
+2. **Le syndic et le conseil voient qu'une adresse a changé**, sans la lire. Cette lecture est
+   [gardée par le PO le 2026-12-26](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 3. **Geste sensible** : la liste est celle de FR-003. Le contrat porte le refus sur chacune de ses neuf routes.
 
 ## Septième amendement du 2026-12-25
@@ -207,7 +207,7 @@ change pas.
 2. **Corriger un nom** écrit l'annonce dans chaque ACP où la personne a un titre, et n'y lit rien.
 3. **La personne remplacée par une correction** des premiers titulaires n'a plus de titre pour ce lot. « Toutes mes données » lui
    rend ses paiements et son avoir par un seul cas d'usage, ACP par ACP, borné aux mouvements à son nom. Aucun accès à l'ACP n'est
-   délivré. Cette lecture est à [relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
+   délivré. Cette lecture est [gardée par le PO le 2026-12-26](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 ## Huitième amendement du 2026-12-25
 
@@ -249,12 +249,12 @@ L'auteur gardé est une personne, jamais un titre ni une société.
 
 ## Dixième amendement du 2026-12-25
 
-Décidé **par délégation du PO**, à relire par le PO. Il complète le neuvième amendement (B2, S1).
+Décidé **par délégation du PO**, accepté le 2026-12-26 comme base de travail. Il complète le neuvième amendement (B2, S1).
 
 1. **Lire la pièce d'un acte de base à valider** reçoit l'`AccesRegistre` avec la personne connectée. Le cas d'usage la rend si, à la
    fois, une administratrice l'a déposée pour fonder un acte de base, cette personne n'a ni envoyé ni corrigé le brouillon, et l'acte
-   attend encore sa validation. Cette lecture est à
-   [relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
+   attend encore sa validation. Cette lecture est
+   [gardée par le PO le 2026-12-26](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 2. **Chaque lecture laisse une trace** dans le journal des gestes, écrite avant de rendre le fichier. Au rejeu, il n'y a rien à refaire.
 3. **Un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin** : nature « statuts », déposée par une administratrice
    agissant comme telle.
@@ -266,8 +266,8 @@ Décidé **par délégation du PO**, à relire par le PO. Il complète le neuvi�
 
 ## Onzième amendement du 2026-12-25
 
-Décidé **par délégation du PO**, à relire par le PO. Il complète le dixième amendement, d'après les écrans de la maquette v2 et
-l'avis de l'architecte sécurité. Les lectures à relire sont maintenant vingt.
+Décidé **par délégation du PO**, accepté le 2026-12-26 comme base de travail. Il complète le dixième amendement, d'après les écrans de la maquette v2 et
+l'avis de l'architecte sécurité. Les lectures ouvertes sont alors vingt : le PO les a gardées le 2026-12-26.
 
 1. **L'adresse pour un recommandé, sans syndic** (M21). Le cas d'usage reçoit l'accès de l'ACP avec la personne connectée. Il la rend
    si cette personne a convoqué au nom du conseil, ou après avoir présidé la dernière assemblée, si la convocation est partie, si
@@ -284,8 +284,8 @@ l'avis de l'architecte sécurité. Les lectures à relire sont maintenant vingt.
 6. **L'effacement réussi ferme les accès** de la personne dans la même transaction. **Geste sensible** : la liste est celle de
    FR-003. Le contrat porte le refus sur chacune de ses quatorze routes.
 
-Les trois premières sont des lectures nouvelles, à
-[relire par le PO](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
+Les trois premières sont des lectures nouvelles,
+[gardées par le PO le 2026-12-26](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 | Nommer l'acte d'une preuve rompue | Pour | Contre |
 |---|---|---|
@@ -295,7 +295,7 @@ Les trois premières sont des lectures nouvelles, à
 
 ## Douzième amendement du 2026-12-25
 
-Décidé **par délégation du PO**, à relire par le PO. Il remplace le point 5 du onzième amendement (C19, T9).
+Décidé **par délégation du PO**, accepté le 2026-12-26 comme base de travail. Il remplace le point 5 du onzième amendement (C19, T9).
 
 1. **La pièce d'un remboursement a sa nature**, « remboursement », choisie au dépôt et jamais changée. Elle est toujours privée. La
    lisent qui peut rembourser un avoir et, une fois l'avoir rendu, la personne remboursée, tant qu'elle a un titre. Une seule
@@ -327,7 +327,9 @@ Qui constate une vente ou une correction ne la confirme toujours pas (C8).
 ## Quatorzième amendement du 2026-12-26
 
 Décidé **par délégation du PO**. Il précise le point 4 de la décision, pour le mandataire d'un lot (B3, C5), le représentant d'une
-société (T8) et l'effacement (A5). Aucune règle et aucun droit ne s'ajoute.
+société (T8) et l'effacement (A5). Il porte ici des règles du modèle qui sont nouvelles : ce qui retient un effacement (A5), représentant et
+mandat échu compris (T8, M2), et aucun titre pour soi (S3). Aucun droit de lire ou d'agir ne s'ajoute. Ces choix, avec la fin d'une
+désignation (B3), sont venus après l'acceptation du PO : ils attendent sa réponse.
 
 1. **Une fiche tient en deux lignes**, sous la même clé : le nom, et les coordonnées. Une politique filtre des lignes, pas des colonnes.
    Dans une ACP, le nom est visible si la personne y a, ou y a eu, un titre, ou si elle y est désignée mandataire d'un lot : désignation en
@@ -372,6 +374,7 @@ société (T8) et l'effacement (A5). Aucune règle et aucun droit ne s'ajoute.
 | Le même, ligne des coordonnées, puis son nom depuis une ACP dont aucun titre ne le nomme | aucune ligne | ouvrir la fiche entière ; oublier l'ACP dans la condition |
 | Représentant d'une société, titre à confirmer | son nom n'est lu que par l'administratrice | compter un titre préparé comme inscrit |
 | Effacement d'un représentant, titre de la société en cours, puis à venir | refusé, « titre_en_cours » ; ce titre clos et le nouveau nommant une autre personne, il passe, et celui de cette personne est refusé | ne chercher que les titres à son nom ; compter un titre clos |
+| Mandat de syndic échu, titre du successeur clos pendant l'effacement de la personne, ou pendant qu'un second facteur lui est retiré, dans les deux ordres | chacun finit, sans blocage, comme si l'un était passé après l'autre. Clôture validée avant la lecture : effacement refusé, « titre_en_cours », ou annonce dans cette ACP | lire les titres avant de verrouiller la fiche ; ajouter une ACP à la liste une fois un verrou d'ACP pris |
 | Courriel changé du représentant d'une société syndic de deux ACP, compte pas ouvert | une annonce à tous dans chacune | ne chercher que les titres à son nom |
 | Second facteur retiré, accès fermé, nom corrigé : le même représentant, dans deux ACP | une annonce dans chacune ; ce titre clos dans l'une, l'autre seule est prévenue | ne chercher que les titres à son nom ; compter un titre clos |
 | Mandat de syndic échu, à son nom puis comme représentant, sans successeur ; puis clos ; puis, à part, un nouveau syndic en fonction | effacement refusé, « titre_en_cours », et les trois annonces partent ; dans les deux autres cas, il passe et aucune ne part | ne compter que les titres en cours ; compter tout mandat échu ; oublier le successeur ; une seconde règle dans un des quatre gestes |

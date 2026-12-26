@@ -210,3 +210,23 @@ Gate, `bash harness/ci.sh`, avant commit : code 1. `secrets` vert. `conception` 
   défauts ajoutés.
 - Gate, `bash harness/ci.sh`, avant commit : code 1, dernière ligne « ROUGE : maquette ». Trace périmée et quatre refus
   pas encore joués. Rien n'est poussé.
+
+# 2026-12-26 : Architecte, remarques 1, 5, 6, 7 et 8 de la validation
+
+Base : `bcc0eadc`. Texte seul. Les choix techniques sont décidés par délégation du PO.
+
+## Fait
+
+- **1, ordre des titulaires** (C5, FR-013) : le jour sans interruption et le rang se gardent sur chaque détention. Une seule fonction trie, et le
+  lot rend ses titulaires dans cet ordre. `architecture.md`, § 4 ; ADR 0070, quatorzième amendement, avec ses tests et ses défauts. Le contrat
+  ne change pas.
+- **5** : l'ADR 0065 dit gardées les lectures que le PO a gardées, et acceptés comme base de travail les amendements qu'il a acceptés.
+- **6** : le quatorzième amendement de l'ADR 0065 dit quelles règles sont nouvelles, et que B3, T8, M2 et S3 attendent la réponse du PO.
+- **7** : l'effacement est libéré au jour d'effet, et le refus dit laquelle des deux raisons joue.
+- **8** : la phrase fausse est retirée. L'ordre des verrous tient sans elle ; le cas du mandat échu qui recommence à compter est écrit, avec
+  son test dans l'ADR 0065.
+
+## Pas fait
+
+- Stories et maquette : aux personas suivants. Le gate est lancé sur ce commit, son résultat est dans le compte rendu de la remise. Rien n'est
+  poussé.

@@ -4,7 +4,7 @@
   Les huit amendements, jusqu'au 2026-12-25, sont décidés par délégation, sauf le point 1 du premier (D6), décidé par le PO.
   Le PO les a acceptés le
   2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
-  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les quatre suivants, du même jour,
+  Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les cinq suivants, du même jour,
   sont décidés par délégation du PO
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
@@ -122,8 +122,8 @@ juriste pour les points 5 à 7.
 6. **Des appels changent de mains à la confirmation**, dans la même transaction qu'elle. L'appel du vendeur devient
    « passé » et compte pour zéro. Un appel neuf, du même montant, naît chez l'acheteur et cite l'ancien. Les paiements ne
    bougent pas.
-7. **Un appel s'adresse à une personne** : le mandataire du lot, à défaut le premier titulaire inscrit (C5). Un seul appel
-   par lot. Paiements et remboursements suivent la même règle.
+7. **Un appel s'adresse à une personne** : le mandataire du lot, à défaut le premier titulaire inscrit (C5), dans l'ordre
+   du quatorzième amendement. Un seul appel par lot. Paiements et remboursements suivent la même règle.
 
 ### Pourquoi remplacer l'appel, et pas changer son nom
 
@@ -329,12 +329,14 @@ règle métier ne change.
 Décidé **par délégation du PO**. Il porte dans l'architecture la fin d'une désignation de mandataire et ce qui retient un effacement (A5, B3,
 C8), à confirmer par un juriste. Il précise le point 7 de la décision et le point 3 du onzième amendement.
 
-1. **Un appel s'adresse** au mandataire dont la désignation est en cours, à défaut au premier titulaire inscrit (C5).
+1. **Un appel s'adresse** au mandataire dont la désignation est en cours, à défaut au premier titulaire inscrit (C5), dans l'ordre du
+   quatorzième amendement.
 2. **Qui a donné la désignation** est écrit avec elle : les titulaires du lot au jour de l'inscription, lus sous le verrou de l'ACP. Ce
    sont eux qui ont signé l'écrit. Une correction n'y touche pas.
 3. **La fin se calcule**, au jour d'effet du premier transfert ou de la première correction confirmé depuis l'inscription, et
    qui remplit un cas de B3. Finie, une désignation ne reprend pas.
-4. **L'effacement** prend le verrou de la fiche, puis cherche un titre **ou une désignation**, en cours ou à venir : 422, avec la cause. Un mandat de
+4. **L'effacement** prend le verrou de la fiche, puis cherche un titre **ou une désignation**, en cours ou à venir : 422, avec la raison. Un autre
+   mandataire désigné ne libère qu'au jour où sa désignation prend effet. Un mandat de
    syndic échu compte tant que le syndic garde des pouvoirs (M2) : la règle est dans l'[ADR 0065](0065-acces-tenu-par-le-type-et-par-la-base.md),
    quatorzième amendement, point 7.
 5. **La confirmation ne prend pas la fiche du mandataire qu'elle fait finir.** Elle ne lui ajoute rien, et ne lit pas sa fiche. L'effacement ne
@@ -362,3 +364,33 @@ Décidé **par délégation du PO**. Il corrige le point 5 du septième amendeme
 **Changer le représentant d'une société syndic n'est pas un geste.** Un titre inscrit garde le sien. Pour en nommer un autre, le titre se clôt,
 puis un nouveau s'inscrit : deux gestes, chacun sous les verrous déjà dits au dixième amendement. Le verrou de l'ACP vaut donc pour
 inscrire, confirmer ou clore un titre de syndic, et rien de plus.
+
+## Quatorzième amendement du 2026-12-26
+
+Décidé **par délégation du PO**. Il dit qui est « le premier titulaire inscrit » (C5, FR-013), et précise le point 7 de la décision et le
+point 1 du douzième amendement. Le contrat ne change pas.
+
+1. **Chaque détention garde deux valeurs**, écrites avec elle et jamais modifiées : le jour depuis lequel la personne est titulaire de ce lot
+   sans interruption, et son rang.
+2. **Qui reste titulaire** après un acte garde les deux, même si sa part change. **Qui arrive**, ou revient après avoir tout vendu, prend le
+   jour d'effet de l'acte, et un rang après tous ceux qui restent, dans l'ordre des noms de l'inscription ou de la confirmation. L'ordre du
+   constat ne sert pas : les noms s'y comparent comme un ensemble (C8).
+3. **Une seule fonction du domaine** trie par ce jour, puis par ce rang. Le lot rend ses titulaires dans cet ordre. Appel, paiement et
+   remboursement prennent le premier, s'il n'y a pas de mandataire.
+
+| L'ordre des titulaires | Pour | Contre |
+|---|---|---|
+| Calculé depuis la suite des détentions | rien à garder de plus que le rang | deux actes du même jour ne disent pas s'il y a eu interruption |
+| **Gardé sur chaque détention (retenu)** | se lit sans calcul, juste aussi à une date passée | deux valeurs à recopier à chaque acte, à tenir par un test |
+
+**Tests à écrire** avec l'incrément. Sans mandataire, sauf mention.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Vente à Ida et Lin. Constat : Ida puis Lin. Confirmation : Lin puis Ida | elle passe ; le lot rend Lin puis Ida ; appel à Lin | trier par nom ; prendre l'ordre du constat |
+| C2 à Ève et Marc, Ève vend sa part à Lin | Marc puis Lin ; appel à Marc | trier par nom |
+| Marc, premier de deux, vend une partie de sa part à Lin | Marc reste premier | faire perdre son rang à qui change de part |
+| Ève, première, vend tout à Lin, puis rachète | Marc, puis Ève ; appel à Marc | rendre son ancien rang à qui rachète |
+| Correction qui remplace Ève par Ida et garde Marc, nommés Ida puis Marc | Marc puis Ida ; appel à Marc | faire passer un nouveau premier titulaire avant qui reste |
+| Ève et Marc inscrits, puis Marc rachète une partie de la part d'Ève | Ève puis Marc | trier par dernière inscription |
+| Le même lot, lu à une date d'avant la vente | l'ordre de ce jour-là | ne garder que l'ordre d'aujourd'hui |
