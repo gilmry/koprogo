@@ -23,3 +23,34 @@ Aucune règle, aucun droit, aucune route ne change. Le texte des amendements ne 
 - Le PO n'a pas relu ces changements. Ce qui est dit « décidé par le PO » vient de `PROJET.md` et des amendements, pas d'une question
   posée à nouveau.
 - Rien n'est poussé.
+
+# 2026-12-26 : deux phrases du contrat reprises du modèle
+
+- **Base** : `5b4a032a`. **Demande** : un écart de texte trouvé par le Scrum Master. Décidé par délégation du PO : le modèle fait foi.
+
+## Fait
+
+| Où, dans le contrat | Avant | Après |
+|---|---|---|
+| Nouveau lien demandé, exemple de la réponse et du schéma | Si ce courriel est inscrit, un lien vient d'y être envoyé. | Si ce courriel peut servir, un lien part. |
+| Annonce d'une décision annulée, exemple `conseil` | …, point 6 de l'assemblée du 12 mars 2027, a été annulée… | …, prise le 12 mars 2027, a été annulée… |
+
+- Maquette v2 : aucune source ne portait ces deux phrases. L'écran prend la première au contrat. Pour la seconde, la situation avait déjà
+  le texte du modèle. `joue.json` est rejoué.
+- Aucune règle, aucun droit, aucune route ne change.
+
+## Prouvé
+
+- `jouer.js`, en un seul passage complet : 453 scènes, 2678 refus joués, 8846 écrans contrôlés à 360 et 1280 px, 0 défaut. Il ne sait pas
+  écrire une trace à partir de lots joués à part. Dans `joue.json`, seule l'empreinte change.
+- Par script, hors du dépôt : les 134 citations entre guillemets du modèle (75) et du PRD (59), cherchées mot pour mot dans le contrat. Les
+  absentes sont lues une à une : annonces que le contrat ne montre pas en exemple, titres, noms, textes d'écran. Le refus du lien de notaire
+  est au contrat en deux champs, `message` et `action`. L'avoir rendu ne diffère que par la date de l'exemple.
+
+## Pas fait
+
+- Deux textes d'écran imposés par le modèle manquent à la maquette v2, au Chercheur UX : « La correspondance avec l'avocat n'est pas ouverte
+  à la partie adverse. », absent des actions en justice ; « Votre demande est inscrite. Les personnes de la liste la verront. », où l'écran dit
+  seulement « Votre demande sera inscrite. »
+- La maquette v1 et les vitrines gardent les anciennes phrases : elles sont figées. Les films ne sont pas rejoués.
+- Rien n'est poussé.

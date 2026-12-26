@@ -87,7 +87,7 @@
                   "$ref": "#/components/schemas/NouveauLienRecu"
                 },
                 "example": {
-                  "message": "Si ce courriel est inscrit, un lien vient d'y être envoyé."
+                  "message": "Si ce courriel peut servir, un lien part."
                 }
               }
             }
@@ -16467,7 +16467,7 @@
                         {
                           "le": "2027-09-10T10:00:00+02:00",
                           "nature": "decision_annulee",
-                          "texte": "La décision « Refaire la toiture », point 6 de l'assemblée du 12 mars 2027, a été annulée par un jugement du 1er septembre 2027.",
+                          "texte": "La décision « Refaire la toiture », prise le 12 mars 2027, a été annulée par un jugement du 1er septembre 2027.",
                           "en_tete": false,
                           "courriel": "envoye",
                           "a_poster": [
@@ -27084,7 +27084,7 @@
         "properties": {
           "message": {
             "type": "string",
-            "example": "Si ce courriel est inscrit, un lien vient d'y être envoyé."
+            "example": "Si ce courriel peut servir, un lien part."
           }
         }
       },
