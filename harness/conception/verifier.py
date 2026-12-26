@@ -1076,6 +1076,49 @@ ECRITURES = {
     "POST /depannages": "l'administratrice",
     "POST /depannages/{depannage}/fin": "l'administratrice",
 }
+# Qui lit, par route, dans les mots d'ECRITURES : la matrice telle que le PO l'a acceptée le
+# 2026-12-26. En ouvrir ou en fermer une demande sa réponse, et se fait ici et dans la matrice.
+LECTURES = {
+    "GET /acps/{acp}": "copro conseil commissaire syndic comptable delegue admin depannage",
+    "GET /acps/{acp}/titres": (
+        "copro:partiel conseil commissaire syndic comptable:partiel delegue:partiel admin depannage"
+    ),
+    "GET /acps/{acp}/depannages": "copro conseil commissaire syndic comptable delegue admin depannage",
+    "GET /acps/{acp}/actes-de-base": (
+        "copro conseil commissaire syndic comptable delegue:confié admin depannage"
+    ),
+    "GET /acps/{acp}/lots": (
+        "copro:partiel conseil commissaire syndic comptable delegue:confié admin depannage"
+    ),
+    "GET /acps/{acp}/regles": "copro conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/assemblees": "copro conseil commissaire syndic delegue:confié depannage",
+    "GET /acps/{acp}/assemblees/{assemblee}": "copro conseil commissaire syndic delegue:confié depannage",
+    "GET /acps/{acp}/decisions": "copro conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/litiges": "copro:partiel conseil commissaire syndic depannage",
+    "GET /acps/{acp}/contrats": "copro conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/charges": "copro:partiel conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/appels": "copro:soi conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/ma-part": "copro:soi",
+    "GET /acps/{acp}/exercices/{exercice}": (
+        "copro:partiel conseil commissaire syndic comptable delegue:confié depannage"
+    ),
+    "GET /acps/{acp}/pieces": (
+        "copro:partiel conseil commissaire syndic comptable:partiel delegue:confié admin:partiel depannage"
+    ),
+    "GET /acps/{acp}/pieces/{piece}": (
+        "copro:partiel conseil commissaire syndic comptable:partiel delegue:confié admin:partiel depannage"
+    ),
+    "GET /acps/{acp}/preuve": "copro conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/annonces": "copro conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/passations/{passation}": "copro:partiel conseil commissaire syndic depannage",
+    "GET /acps/{acp}/ventes/{vente}": "copro:soi conseil commissaire syndic depannage",
+    "GET /moi": "soi",
+    "GET /moi/echeances": "soi, comme syndic",
+    "GET /moi/donnees": "soi",
+    "GET /acps": "soi, ses ACP ; l'administratrice, celles du registre",
+    "GET /personnes": "l'administratrice",
+    "GET /liens/{jeton}": "le porteur du lien",
+}
 # S4 : qui poste une annonce sur papier, et où.
 QUI_POSTE = {
     "adresse_modifiee": ("l'administratrice", "l'ancienne et la nouvelle"),
@@ -1164,8 +1207,8 @@ def verifier_conservation(archi):
     ]
 
 
-def droit_d_ecrire(route, cases):
-    """Ce que la matrice donne, dans les mots de ECRITURES."""
+def droits_ecrits(route, cases):
+    """Ce que la matrice donne, dans les mots d'ECRITURES et de LECTURES."""
     if "/acps/{acp}" not in route:
         return cases[2]
     dits = zip(COLONNES, cases[2:], strict=False)
@@ -1192,14 +1235,13 @@ def verifier_matrice(texte, api):
         if not route:
             continue
         vues.append(route[1])
-        if not route[1].startswith("GET "):
-            if route[1] not in ECRITURES:
-                ecarts.append(f"{route[1]} : droit d'écrire inconnu du gate")
-            elif droit_d_ecrire(route[1], cases) != ECRITURES[route[1]]:
-                ecarts.append(
-                    f"{route[1]} : droit d'écrire « {droit_d_ecrire(route[1], cases)} »,"
-                    f" « {ECRITURES[route[1]]} » décidé"
-                )
+        lit = route[1].startswith("GET ")
+        de, decides = ("de lire", LECTURES) if lit else ("d'écrire", ECRITURES)
+        ecrit = droits_ecrits(route[1], cases)
+        if route[1] not in decides:
+            ecarts.append(f"{route[1]} : droit {de} inconnu du gate")
+        elif ecrit != decides[route[1]]:
+            ecarts.append(f"{route[1]} : droit {de} « {ecrit} », « {decides[route[1]]} » décidé")
         if "/acps/{acp}" not in route[1]:
             continue
         if len(cases) != 10:

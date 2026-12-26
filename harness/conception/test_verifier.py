@@ -406,6 +406,26 @@ class Conception(unittest.TestCase):
             del v.ECRITURES[route]
             self.vu(self.matrice(), f"{route} : droit d'écrire inconnu du gate")
 
+    def test_matrice_lecture_ouverte_ou_fermee(self):
+        # Une lecture ne s'ouvre ni ne se ferme dans la matrice seule : c'est une décision du PO.
+        for route, colonne, mot in (
+            ("GET /acps/{acp}/decisions", "admin", "oui"),
+            ("GET /acps/{acp}/charges", "admin", "partiel"),
+            ("GET /acps/{acp}/assemblees", "comptable", "oui"),
+            ("GET /acps/{acp}/pieces/{piece}", "copro", "oui"),
+            ("GET /acps/{acp}/exercices/{exercice}", "commissaire", "non"),
+        ):
+            with self.subTest(route=route, colonne=colonne):
+                self.vu(self.case(route, colonne, mot), f"{route} : droit de lire")
+        vus = self.matrice("`GET /personnes` | l'administratrice", "`GET /personnes` | soi")
+        self.vu(vus, "GET /personnes : droit de lire")
+
+    def test_matrice_lecture_sans_droit_dans_le_gate(self):
+        route = "GET /acps/{acp}/ventes/{vente}"
+        with mock.patch.dict(v.LECTURES):
+            del v.LECTURES[route]
+            self.vu(self.matrice(), f"{route} : droit de lire inconnu du gate")
+
     def test_matrice_qui_poste(self):
         self.vu(
             self.matrice("| `adresse_modifiee` | l'administratrice |", "| `adresse_modifiee` | le syndic |"),
