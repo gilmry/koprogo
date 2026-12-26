@@ -23,3 +23,23 @@ Aucune règle, aucun droit, aucune route ne change.
 - Les ADR 0065 et 0068 disent treize routes dans un amendement du 2026-12-25, puis quatorze dans un amendement suivant. Texte daté,
   laissé tel quel.
 - Les autres remarques : à d'autres personas. Le PO n'a rien relu. Rien n'est poussé.
+
+# 2026-12-26 : les décisions du PO dans la sécurité
+
+- **Base** : `f503dfa9`. **Demande** : porter dans `securite.md` les décisions de @gilmry du 2026-12-26.
+
+## Fait
+
+- **Délai d'un nouveau titre de syndic, supprimé.** Retiré de SEC-014, de sa table de tests au § 5, du rejeu après une restauration et des lignes du
+  § 6. Une table de deux lignes dit ce qui reste à prouver : le constat est accepté le jour même, et le serveur lit son horloge.
+- **Story 6.22** : plus citée. Le Scrum Master la retire à l'étape suivante.
+- **Statuts** : ce que le PO a gardé, supprimé, et accepté comme base de travail. Les réserves du juriste et du comptable y sont, et le
+  passage au code n'est pas accordé.
+- La « Liste à relire » d'un accès fermé est une sortie de la commande du serveur. Elle ne change pas.
+
+Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
+
+## Pas fait
+
+- Les stories, la maquette, `PROJET.md` et `ROADMAP.md` : aux personas suivants. La trace de la maquette n'est pas rejouée.
+- Un juriste et un comptable n'ont rien confirmé. Rien n'est poussé.

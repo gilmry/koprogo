@@ -1,9 +1,16 @@
 # Sécurité de la 0.1.0 : flux, exigences et tests
 
-- **Statut** : proposé le 2026-12-24, complété jusqu'au 2026-12-25. Le PO n'a pas signé cette page. Ses choix sont décidés **par
-  délégation du PO, à relire par le PO**, sauf ceux que [`PROJET.md`](../../PROJET.md) inscrit à son nom. Des lectures ont été
-  ouvertes par délégation : elles sont dans la [liste à relire](matrice-des-roles.md#lectures-gardées-par-le-po). Quatre questions
-  sont au [§ 7](#7-quatre-questions-tranchées).
+- **Statut** : proposé le 2026-12-24, complété jusqu'au 2026-12-26. Ses choix ont été pris par délégation du PO, sauf ceux que
+  [`PROJET.md`](../../PROJET.md) inscrit à son nom. Quatre questions sont au [§ 7](#7-quatre-questions-tranchées).
+- **Décidé par le PO le 2026-12-26** :
+  - **gardé** : les [vingt lectures](matrice-des-roles.md#lectures-gardées-par-le-po) et les
+    [cinq précisions](matrice-des-roles.md#précisions-de-lectures-gardées-par-le-po) ; qui prépare un titre ne le confirme pas (T10) ;
+    les pièces des comptes, relevés bancaires compris, lues par le conseil, le commissaire et le comptable externe (T9, M22) ; le
+    remboursement d'un avoir (C19) ; la commande du serveur (S5) ;
+  - **supprimé** : le délai imposé à un nouveau titre de syndic avant son premier constat (C8) ;
+  - **accepté comme base de travail** : tout le reste. Le PO ne l'a pas validé un par un, et peut revenir sur chaque choix.
+- **Réserves** : un juriste et un comptable relisent avant toute donnée réelle. **Le passage au code n'est pas accordé** : il demande
+  un accord séparé.
 - **Comptes à jour** : quatorze gestes sensibles, 28 exigences, citations relevées dans les 120 stories
   ([§ 5](#de-la-menace-à-la-story)). Les lignes qui suivent sont l'historique : chacune dit l'état de son jour.
 - **Corrigé le 2026-12-24 par l'Architecte** : les faits que le modèle, le PRD et le contrat ont changés depuis (§ 5, 6
@@ -17,17 +24,20 @@
   Aucune exigence n'est affaiblie.
 - **Complété le 2026-12-25 par le Scrum Master**, au § 5 seulement : gestes de la commande refaits avant la réouverture, et
   citations relevées dans les 120 stories, et ce que dit le refus d'une confirmation.
-- **Repris le 2026-12-25 par l'architecte sécurité (quatrième passe)** : constat, confirmation, délai d'un nouveau titre de syndic,
-  titulaires et acte de base, nom corrigé sur pièce, flux de la commande. Le § 5 écrit par l'Architecte est relu. Aucun numéro neuf.
+- **Repris le 2026-12-25 par l'architecte sécurité (quatrième passe)** : constat, confirmation, délai d'un nouveau titre de syndic
+  (supprimé depuis par le PO), titulaires et acte de base, nom corrigé sur pièce, flux de la commande. Le § 5
+  écrit par l'Architecte est relu. Aucun numéro neuf.
 - **Repris le 2026-12-25 par l'architecte sécurité (cinquième passe)** : titre préparé, acte de base, mandataire, fiche d'une
   administratrice, courriel d'un syndic, annonces, gestes sensibles (treize alors, quatorze depuis), flux et rejeu. § 2, 3 et 8
   refaits. Aucun numéro neuf, aucune exigence affaiblie. La table des stories a été relevée ensuite, sur les 120 stories.
 - **Complété le 2026-12-25 par l'architecte sécurité (sixième passe)** : la pièce d'un acte de base, qui la cite et qui la lit (§ 5).
-  Lecture à relire par le PO. Aucun numéro neuf.
+  Lecture gardée depuis par le PO. Aucun numéro neuf.
 - **Complété le 2026-12-25 par l'Architecte**, d'après les écrans de la maquette v2 et l'avis de l'architecte sécurité : ce qui
   se lit et ne se lit pas, § 5 et 6. Quatorze gestes sensibles. Aucun numéro neuf, aucune exigence affaiblie.
 - **Relu et complété le 2026-12-25 par l'architecte sécurité (septième passe)** : la section de l'Architecte au § 5, pièce d'un
   remboursement, annonce de tout avoir rendu, dossier de vente complété. Toujours quatorze gestes sensibles, aucun numéro neuf.
+- **Repris le 2026-12-26 par l'architecte sécurité** : décisions du PO du même jour. Le délai d'un nouveau titre de syndic est retiré des
+  § 5 et 6. Aucun numéro neuf, aucune règle ajoutée.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -144,7 +154,7 @@ Un test `@security` compte seulement si, la protection retirée, il **échoue**.
 | **SEC-011** | un IBAN **jamais payé par cette ACP** est signalé (`iban_nouveau`), même pour un fournisseur dit nouveau ; un compte changé l'est aussi (`iban_change`), et le numéro d'entreprise compare mieux que le nom ; un paiement vers un autre compte que celui de la charge, ou de la dette de reprise, est refusé | reprendre un fournisseur connu avec une lettre de plus et un autre IBAN ; payer une dette de reprise sur un autre compte |
 | **SEC-012** | types admis : PDF, JPEG, PNG, lus dans le contenu ; nom de fichier neutralisé ; nature de pièce permise par le titre | une page HTML nommée `.pdf` ; un nom avec `../` |
 | **SEC-013** | trente jours au plus ; contenu figé à la création ; retrait possible par le syndic suivant ; jeton absent de tout journal et de l'en-tête `Referer` | lien sans fin ; jeton retrouvé dans un journal |
-| **SEC-014** | aucun titre pour soi par l'inscription, par la détention d'un lot ni par une vente ; qui a inscrit un constat ne le confirme pas ; seules les personnes du constat se confirment ; quinze jours avant le premier constat d'un nouveau titre de syndic ; qui prépare un titre ne le confirme pas ; qui écrit un acte de base ne le valide pas, après le premier titre de syndic ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, et seul qui peut le valider la lit, le temps de l'attente ; aucun mandataire inscrit pour soi ; fiche d'une administratrice changée par la commande seule ; un seul dépannage ouvert par ACP ; pièce de litige fermée à la partie adverse, même en dépannage ; recherche de personnes tracée | s'inscrire titulaire d'un lot ; ouvrir deux dépannages. Le reste : voir plus bas |
+| **SEC-014** | aucun titre pour soi par l'inscription, par la détention d'un lot ni par une vente ; qui a inscrit un constat ne le confirme pas ; seules les personnes du constat se confirment ; qui prépare un titre ne le confirme pas ; qui écrit un acte de base ne le valide pas, après le premier titre de syndic ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, et seul qui peut le valider la lit, le temps de l'attente ; aucun mandataire inscrit pour soi ; fiche d'une administratrice changée par la commande seule ; un seul dépannage ouvert par ACP ; pièce de litige fermée à la partie adverse, même en dépannage ; recherche de personnes tracée | s'inscrire titulaire d'un lot ; ouvrir deux dépannages. Le reste : voir plus bas |
 | **SEC-015** | noms, courriels, IBAN, jetons, paramètres d'adresse, messages d'erreur de la base | faire échouer une contrainte sur un courriel et chercher ce courriel |
 | **SEC-016** | cookie strict **et** origine vérifiée ; lire ne modifie jamais ; un seul moyen de s'identifier | envoyer un geste depuis une autre origine |
 | **SEC-017** | chaque texte, liste et nombre **envoyé** a une borne dans le contrat, et chaque page aussi ; ce que le serveur compose n'en a pas dans le contrat, mais sa taille est mesurée par `mesure` ; débit limité par personne et par ACP ; quota de pièces. Chiffres : voir plus bas | un texte de 10 Mo ; une page de 100 000 lignes ; tous les exercices dans une seule réponse |
@@ -326,21 +336,11 @@ n'a changé et rien n'est annoncé.
 | Le refus est le même dans tous ces cas, et ne nomme personne | dire quelle personne diffère |
 | Bruno voit la fiche retenue après la confirmation, jamais avant ni dans un refus | la rendre dans le dossier en attente |
 
-**Quinze jours pour un nouveau titre de syndic.** Refus : 403 `titre_insuffisant`, avec le premier jour permis.
+**Un nouveau titre de syndic n'attend pas.** Décidé par le PO le 2026-12-26 (C8).
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
-| Annonce le 1er avril : constat refusé le 15, accepté le 16 | compter quatorze ou seize jours ; compter depuis le début du mandat |
-| Un changement d'heure tombe dans le délai : le jour permis ne bouge pas | compter des heures |
-| L'envoi des courriels n'a pas encore été essayé : le délai n'est pas parti. Un courriel en échec ou une lettre à poster ne le retardent pas | compter depuis l'inscription ; attendre que tout soit reçu |
-| L'ACP n'a aucun titulaire : il part le jour où elle en a un | compter depuis l'annonce seule |
-| Même personne, sans interruption, provisoire élu compris : pas de nouveau délai, et un délai en cours continue. Un jour d'interruption : nouveau délai | repartir à chaque titre ; oublier l'interruption |
-| Un titre clos pour erreur, puis inscrit de nouveau : nouveau délai | y voir un renouvellement |
-| Nouveau représentant d'une société : son propre délai. Celui déjà en place constate | compter pour la société |
-| Administrateur provisoire à la place du syndic : même délai | regarder la seule nature « syndic » |
-| Pendant le délai : « sans suite », confirmation d'un constat antérieur, reprise, appel et clôture passent | bloquer tous les gestes du syndic |
-| Le courriel d'un syndic au compte pas ouvert est ajouté, remplacé ou retiré : le délai repart de l'annonce | oublier l'un des trois |
-| Après une restauration, le titre est inscrit de nouveau, ou le courriel ressaisi : le délai repart | reprendre l'ancienne date |
+| Le titre de Claire est inscrit : elle constate le jour même, et c'est accepté | garder une attente |
 | Le jour envoyé par l'écran ne compte pas : le serveur lit son horloge | croire le jour reçu |
 
 Les gestes d'une même ACP passent l'un après l'autre. Chaque ligne de la table de
@@ -387,9 +387,9 @@ titre à confirmer ne compte pas.
 | Toutes ont touché au brouillon : l'une en écrit un nouveau, une autre le valide | garder les auteurs de l'ancien brouillon |
 | Le brouillon est corrigé pendant la validation : un seul des deux gestes passe | lire les auteurs avant de prendre le verrou |
 
-**La pièce d'un acte de base** (B2, S1, FR-011, FR-012). Décidé par délégation du PO, à relire par le PO. Un brouillon qui cite une
-autre pièce est refusé : 422 `regle_non_respectee`, et rien ne change. Le reste est dans
-l'[architecture, § 4](architecture.md#des-gestes-dune-même-acp-lun-après-lautre).
+**La pièce d'un acte de base** (B2, S1, FR-011, FR-012). Décidé par délégation du PO. La lecture est gardée par le PO le
+2026-12-26, le reste accepté comme base de travail. Un brouillon qui cite une autre pièce est refusé :
+422 `regle_non_respectee`, et rien ne change. Le reste est dans l'[architecture, § 4](architecture.md#des-gestes-dune-même-acp-lun-après-lautre).
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
@@ -593,8 +593,9 @@ d'abord, comme pour un second facteur.
 
 ### Ce que les écrans montrent, et à qui (SEC-001, SEC-003, SEC-011, SEC-014, SEC-018, SEC-020)
 
-Décidé par délégation du PO, à relire par le PO. Trois lectures sont nouvelles : l'adresse d'un recommandé, la liste sans
-syndic suivant, la commune. Elles sont dans la [liste à relire](matrice-des-roles.md#lectures-gardées-par-le-po).
+Décidé par délégation du PO, puis accepté par le PO comme base de travail le 2026-12-26. Trois lectures y sont entrées : l'adresse d'un
+recommandé, la liste sans syndic suivant, la commune. Le PO les a [gardées](matrice-des-roles.md#lectures-gardées-par-le-po). Un
+juriste doit confirmer les deux premières. Le PO a aussi gardé le remboursement d'un avoir (C19).
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
@@ -638,7 +639,6 @@ l'[architecture](architecture.md#après-une-restauration).
 | Mot de passe, second facteur ou codes changés, ou un code utilisé, depuis la sauvegarde : l'ancien ne sert plus. Un test par élément | oublier l'un des quatre |
 | Courriel changé depuis la sauvegarde : la fiche n'en a plus, son compte n'est plus ouvert, et rien ne part à l'ancien | garder l'ancien courriel |
 | Second facteur retiré par la commande depuis la sauvegarde : retiré de nouveau par le rejeu | l'attendre de l'exploitant |
-| Titre de syndic inscrit de nouveau, ou courriel d'un syndic ressaisi : les quinze jours repartent | reprendre l'ancienne date |
 | Journal rejoué deux fois : même état, aucune annonce de plus | annoncer à chaque rejeu |
 | La commande liste les fiches modifiées depuis la sauvegarde : identifiants, geste, moment. Aucune : elle le dit | lister sans regarder le moment de la sauvegarde |
 | La même liste porte une administratrice ajoutée, son adresse corrigée, une pièce retirée et un nom corrigé depuis la sauvegarde. L'exploitant les refait avant la réouverture ; d'ici là, le serveur ne répond pas « prêt » | ne lister que les fiches ; oublier l'un des quatre gestes ; retirer la marque dès la fin du rejeu |
@@ -688,12 +688,12 @@ première table de ce paragraphe, et dans les précisions.
 | SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 3.4 | rien |
 | SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 2.2, 2.3, 2.9, 2.10, 2.11, 3.2, 3.7, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29 | rien |
 | SEC-008 | couper la fin de la chaîne | 0.7, 3.2 | rien |
-| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.14, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 2.2, 2.3, 2.4, 2.5, 2.10, 2.11, 5.4, 5.9, 5.17, 5.18, 5.20, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.22, 6.23, 6.24 | rien |
+| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.14, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 2.2, 2.3, 2.4, 2.5, 2.10, 2.11, 5.4, 5.9, 5.17, 5.18, 5.20, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24 | rien |
 | SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 5.3, 5.15, 5.16 | rien |
 | SEC-011 | changer l'IBAN d'un fournisseur | 5.3, 5.5, 5.14 | rien |
 | SEC-012 | déposer un fichier piégé | 1.5, 3.1, 3.6 | rien |
 | SEC-013 | deviner ou faire suivre un lien | 1.14, 6.4, 6.5 | rien |
-| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.26, 1.27, 1.28, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 3.1, 3.2, 3.6, 4.3, 4.9, 4.10, 4.11, 5.9, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.22, 6.23, 6.24, 6.27 | rien |
+| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.26, 1.27, 1.28, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 3.1, 3.2, 3.6, 4.3, 4.9, 4.10, 4.11, 5.9, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.23, 6.24, 6.27 | rien |
 | SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.20, 1.21, 1.22, 1.25, 1.27, 2.7, 2.9, 3.3, 3.4, 3.6, 3.7, 3.8, 4.4, 5.10, 5.14, 5.21, 6.2, 6.5, 6.7, 6.28, 6.29 | rien |
 | SEC-016 | faire agir une personne à son insu | 1.1 | rien |
 | SEC-017 | épuiser le serveur | 0.2, 0.7, 1.8, 3.1, 3.5, 4.12, 5.11, 6.7 | rien |
@@ -709,12 +709,13 @@ première table de ce paragraphe, et dans les précisions.
 | SEC-027 | taire ou noyer une annonce grave | 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.21, 1.22, 1.26, 1.28, 2.3, 2.5, 2.6, 2.11, 3.3, 3.8, 4.10, 5.12, 5.14, 5.19, 6.20 | rien |
 | SEC-028 | ouvrir un flux non prévu | 0.7 | rien |
 
-Citations relevées dans les 120 stories le 2026-12-25, après la sixième passe du Scrum Master. La fermeture d'un accès
+Citations relevées dans les 120 stories le 2026-12-25, après la sixième passe du Scrum Master. La story 6.22, qui prouvait le délai
+supprimé, n'est plus citée depuis le 2026-12-26. La fermeture d'un accès
 est la story 1.14, la clôture d'un titre la 1.24, la relecture de ce qu'un accès fermé a fait la 1.18, le départ d'une
 administratrice la 1.19 et sa fiche la 1.27. Le courriel d'une fiche est la story 1.16, son adresse la 1.20, son nom la 1.22, le
 courriel d'un syndic la 1.26. Une pièce s'efface en 1.21. Après une restauration, le journal se rejoue en 1.17 et les gestes de la
 commande se refont en 1.25. Qui prépare un titre ne le confirme pas : 1.23, 4.3, 4.9 et 6.2. L'acte de base est validé par une
-autre en 2.10, le constat confirmé par une autre en 6.12, et les quinze jours sont en 6.22.
+autre en 2.10, et le constat confirmé par une autre en 6.12.
 Une pièce de remboursement est en 3.6, l'avoir rendu en 5.14, l'effacement des données en 3.7, l'adresse pour un
 recommandé en 6.29.
 
@@ -735,21 +736,20 @@ n'existe.
 | SEC-013, lien | trente jours au plus ; jeton après `#` dans la page | fin bornée, adresse `/lien#jeton`, réponse jamais gardée en cache : fait, contrat. `GET /liens/{jeton}` porte encore le jeton : le serveur et l'entrée doivent le masquer dans leurs journaux. L'entrée dépend de Sluis (ADR 0071). Rien n'est prouvé |
 | SEC-014, trois chemins | une autre administratrice inscrit celle qui détient un lot (S3) | fait : contrat, matrice |
 | SEC-014, constat et confirmation | la confirmation reçoit la personne connectée ; ni l'auteur d'un constat, ni une personne hors du constat | fait : modèle C8, PRD, contrat, architecture § 4 |
-| SEC-014, nouveau titre de syndic | quinze jours avant un constat, comptés par le serveur | fait : modèle C8, PRD, contrat, architecture § 4 |
 | SEC-014, acte de base corrigé | un lot garde ses titulaires et son numéro après le premier titre de syndic ; lot neuf par un constat ; qui écrit l'acte ne le valide pas ; pièce déposée à cette fin, lue par qui valide ; annonce `titulaires_inscrits` | fait : modèle B2 et S1, PRD, contrat, architecture § 4, ADR 0065 et 0070 |
 | SEC-014, titre préparé | qui a tenu la séance, déposé le PV ou la requête, ou préparé la délégation n'inscrit ni ne confirme le titre | fait : modèle T10, PRD, contrat, architecture § 4, ADR 0065 |
 | SEC-014, mandataire d'un lot | jamais pour soi ; annonce `mandataire_inscrit` à chaque titulaire | fait : modèle B3, PRD, contrat, matrice |
 | SEC-014, SEC-020, fiche d'une administratrice | courriel et adresse par la commande seule ; ses propres gestes restent | fait : modèle A5 et S5, PRD, contrat, architecture § 9 bis, ADR 0069 |
-| SEC-020, courriel d'un syndic | annoncé à tous sans être montré, et le délai repart | fait : modèle A5 et C8, PRD, contrat, ADR 0069 |
+| SEC-020, courriel d'un syndic | annoncé à tous sans être montré | fait : modèle A5, PRD, contrat, ADR 0069 |
 | SEC-027, jugement et paiement contre-passé | annonces `decision_annulee` et `paiement_contre_passe` | fait : modèle A7 et C16, PRD, contrat |
 | SEC-007, pièce retirée et nom corrigé | commande du serveur, aucune route ; flux de la commande vers le stockage | fait : PRD, contrat (natures d'annonce), architecture § 9 bis, ADR 0069. La table du § 4 est à jour |
 | SEC-016, un seul moyen | `porteur` retiré | fait : contrat |
 | SEC-017, bornes | tout ce qui s'envoie est borné, et les pages | fait : contrat. Quatre chiffres fixés au [§ 5](#5-ce-que-chaque-test-doit-voir). Le refus 429 des routes et le refus de quota au dépôt y sont aussi |
 | SEC-018, gestes sensibles | `second_facteur_requis`, `code_recent_requis` ; comptable externe compris ; changer son courriel et rembourser un avoir aussi | fait : contrat, sur les quatorze routes du [§ 5](#5-ce-que-chaque-test-doit-voir), et gate ; ADR 0069 |
-| SEC-020, écrans de la maquette v2 | adresse d'un recommandé sans syndic, liste sans syndic suivant, commune entre homonymes, `a_poster` avec les lots | fait : modèle M6, M21, A5 et S4, PRD, matrice, contrat, ADR 0065. À relire par le PO |
+| SEC-020, écrans de la maquette v2 | adresse d'un recommandé sans syndic, liste sans syndic suivant, commune entre homonymes, `a_poster` avec les lots | fait : modèle M6, M21, A5 et S4, PRD, matrice, contrat, ADR 0065. Lectures gardées par le PO |
 | SEC-003, nom d'un acte à la preuve rompue | rendu selon la règle qui ouvre l'acte | fait : modèle A1, FR-041, contrat, ADR 0065 |
-| SEC-011, avoir rendu | autre compte : demande écrite et confirmation datée ; annonce `avoir_rendu` à chaque fois | fait : modèle C19, FR-034 et FR-046, contrat. À relire par le PO |
-| SEC-003, SEC-020, pièce d'un remboursement | nature « remboursement », toujours privée, fermée à qui contrôle les comptes | fait : modèle C19 et T9, FR-034, FR-035 et FR-040, matrice, contrat, gate. À relire par le PO |
+| SEC-011, avoir rendu | autre compte : demande écrite et confirmation datée ; annonce `avoir_rendu` à chaque fois | fait : modèle C19, FR-034 et FR-046, contrat. Gardé par le PO |
+| SEC-003, SEC-020, pièce d'un remboursement | nature « remboursement », toujours privée, fermée à qui contrôle les comptes | fait : modèle C19 et T9, FR-034, FR-035 et FR-040, matrice, contrat, gate. Accepté comme base de travail |
 | SEC-013, SEC-018, dossier de vente complété | pas un geste sensible : rien ne sort de KoproGo, aucun argent ni aucun lot ne bouge. Le lien, lui, demande un code récent, et son contenu ne change plus | fait : modèle C7, FR-043, contrat |
 | SEC-005, SEC-018, effacement | quatorzième geste sensible ; ferme toutes les sessions | fait : modèle A5, FR-003 et FR-045, contrat |
 | SEC-019 | annonce dès la première inscription, sept jours, mentions sur l'appel | fait : contrat, C1 et C3 |
@@ -767,9 +767,9 @@ n'existe.
 
 ## 7. Quatre questions tranchées
 
-Tranchées le 2026-12-24 **par délégation du PO**, chaque fois pour l'option recommandée. Le PO ne les a pas validées une à
-une : les quatre sont à relire par le PO. B et C ouvrent une lecture, inscrite dans la
-[liste à relire](matrice-des-roles.md#lectures-gardées-par-le-po).
+Tranchées le 2026-12-24 **par délégation du PO**, chaque fois pour l'option recommandée. Le 2026-12-26, le PO a gardé les deux
+[lectures](matrice-des-roles.md#lectures-gardées-par-le-po) ouvertes par B et C. Il a accepté A et D comme base de travail, sans les
+valider une à une.
 
 **A. Un délai avant d'utiliser un nouveau compte de l'ACP.** Il retarde un geste du syndic. Règle C1.
 
