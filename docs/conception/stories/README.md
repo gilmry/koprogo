@@ -1,7 +1,8 @@
 # Epics et stories de la 0.1.0
 
-- **Statut** : reprises une sixième fois le 2026-12-25, à partir du commit `2cd18f54`, sur le modèle, le PRD et le
-  contrat de ce jour. À relire par le Validateur, puis à accepter par le PO, avant tout code.
+- **Statut** : reprises une sixième fois le 2026-12-25. Elles suivent les entrées ci-dessous et le modèle, dans leur texte du
+  commit `d1452b67`, vérifié le 2026-12-26. Relues par le [Validateur](../validation.md) sur `9fe26224` : PASS. À accepter par
+  le PO, avant tout code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
   [matrice des rôles](../matrice-des-roles.md), [contrat d'API](../../../openapi/koprogo.openapi.json),
   [sécurité](../securite.md), [parcours](../parcours.json).

@@ -282,8 +282,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@happy` : registre imprimé avec l'empreinte ; jugement inscrit par Bruno, puis un autre par Sofia, qui désigne
     la décision par la date de l'assemblée et son rang au PV ; décision réformée, tous sont prévenus de même ;
     décision qui fonde un acte de base modificatif, écrit par Sofia et validé par Rosa.
-  - `@negative` : jugement sans pièce ; décision visée inconnue : à chaque fois, c'est refusé le registre ne change
-    pas et rien n'est annoncé.
+  - `@negative` : jugement sans pièce ; décision visée inconnue : à chaque fois, c'est refusé, le registre ne
+    change pas et rien n'est annoncé.
   - `@edge` : assemblée du 31 octobre, le délai finit le 28 février, ou le 29 une année bissextile ; un même
     jugement qui vise deux décisions, les deux sont marquées annulées ; jugement qui rejette la demande, aucune
     annonce d'annulation ; Sofia dépose un jugement qui nomme un syndic, puis inscrit ce titre, accepté.
