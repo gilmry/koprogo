@@ -14,3 +14,4 @@
 - **Réponses du PO** (formulaires du 2026-12-26) : inscrites dans les arbitrages tranchés de `PROJET.md`. Le délai d'un nouveau
   syndic est supprimé, le reste est gardé ou accepté comme base de travail. Passe commune confiée aux personas, un à la fois.
 - **Décidé par délégation du PO** : quatre choix venus après ses réponses, notés comme tels dans `PROJET.md`. Le reste attend.
+- **Après la validation du soir** (PASS 99 sur `acbe7fef`, `607f8bbc`) : remarques 3 et 4 corrigées ici. Les huit autres vont aux personas.
