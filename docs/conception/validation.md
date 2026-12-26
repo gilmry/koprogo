@@ -1,19 +1,16 @@
 # Validation croisée de la 0.1.0
 
-- **Date** : 2026-12-26, sur le commit `6d267a14`. Relecture ciblée de tout ce qui a changé depuis `acbe7fef`
+- **Date** : 2026-12-26, sur le commit `fd08707e`. Relecture ciblée de R8 et de tout ce qui a changé depuis `6d267a14`
 - **Par** : un agent chargé de réfuter (persona 05 de Foyer). Il n'a rien écrit de ce qu'il relit
-- **Statut global** : **CONCERNS**. Une réfutation ouverte, R8. Ce n'est pas l'accord du PO
-- **Score de traçabilité** : 96 sur 100. Le seuil est 80, avec aucune réfutation
+- **Statut global** : **PASS**. Aucune réfutation ouverte. Ce n'est pas l'accord du PO
+- **Score de traçabilité** : 98 sur 100. Le seuil est 80, avec aucune réfutation
 - **Avant ce rapport** : FAIL sur `4b9c9277`, CONCERNS sur `3b30a7a2` (92), sur `5b1d113c` (96, rapport au commit `b4561dfa`)
   et sur `b5d5b400` (97, rapport au commit `fa0bd361`), PASS sur `9fe26224` (98, rapport au commit `a3f2d596`), sur `6c0693bb`
-  (97, rapport au commit `4ca04c90`) et sur `acbe7fef` (99, rapport au commit `607f8bbc`). Celui-ci les remplace.
-  L'historique git les garde
+  (97, rapport au commit `4ca04c90`) et sur `acbe7fef` (99, rapport au commit `607f8bbc`), CONCERNS sur `6d267a14` (96, rapport
+  au commit `d4aa8e77`). Celui-ci les remplace. L'historique git les garde
 
-**Peut-on coder la 0.1.0 sans rien inventer ? Pas encore.** Un point est à accorder entre l'architecture et le PRD : R8. Il
-est court, et ne rouvre aucune décision du PO. Aucun code ne commence avant l'accord écrit du PO.
-
-Le PASS sur `acbe7fef` était trop favorable : il n'avait pas vu des cas de gestes simultanés, trouvés ensuite et corrigés
-depuis.
+**Peut-on coder la 0.1.0 sans rien inventer ? Oui, avec deux précisions à écrire avant les stories concernées** (remarques 1
+et 2). Aucun code ne commence avant l'accord écrit du PO.
 
 Une réfutation est un défaut qui ferait construire un comportement faux, illégal, dangereux ou impossible. Le reste est une
 remarque.
@@ -23,49 +20,41 @@ remarque.
 | Passage | Compte | Points sur 25 |
 |---|---|---|
 | Brief vers PRD | 6 capacités sur 6 | 25 |
-| PRD vers architecture | les 39 FR et les 28 SEC y sont citées. FR-050 n'y est pas suivie en entier (R8) | 23 |
+| PRD vers architecture | les 39 FR et les 28 SEC y sont citées. Le début d'un accès n'est pas défini (remarque 1) | 24 |
 | PRD vers stories | aucune des 39 FR et des 28 SEC sans story, aucune inconnue | 25 |
-| Quatre classes de tests | présentes dans les 132 stories, avec un défaut à remettre. Aucun test ne voit R8 | 23 |
+| Quatre classes de tests | présentes dans les 132 stories, avec un défaut à remettre. Un refus testé en 4.9 n'est pas écrit au PRD (remarque 2) | 24 |
 
 Les points retirés sont un jugement, pas une mesure. Le score mesure des liens, pas la justesse des règles.
 
 ## Réfutations
 
-| | Où | Constat | Persona |
-|---|---|---|---|
-| R8 | FR-050 et S5, face à `architecture.md`, § 4 et § 9 bis, et à l'ADR 0065 ; stories 1.18, 1.29 et 2.6 | À la fermeture d'un accès, la liste à relire n'a pas la même étendue dans le PRD et dans l'architecture. À accorder sur le PRD, puis à prouver par un test. Le détail est remis à l'agent qui conduit la phase A | Architecte, puis architecte sécurité et Scrum Master |
-
-R1 à R7 restent fermées.
-
-## Les dix remarques d'avant
+Aucune. R1 à R7 restent fermées.
 
 | | Sort |
 |---|---|
-| 1. Ordre des titulaires | fermée : C5, FR-013, architecture, story 6.31 et maquette disent la même règle |
-| 2. Page de la vitrine | fermée : les règles y sont dites acceptées comme base de travail, et cinq choix en attente |
-| 3. Statut de la maquette dans `PROJET.md` et `ROADMAP.md` | revient : elle y est encore à ajuster, alors que `6d267a14` l'ajuste (remarque 1) |
-| 4. Choix venus après la réponse du PO | fermée pour ce que le PO lit : `PROJET.md` les nomme, et dit que les autres documents ne les distinguent pas |
-| 5 et 6. ADR 0065 | fermées |
-| 7. Un autre mandataire désigné | fermée |
-| 8. Liste qui ne peut que raccourcir | fermée |
-| 9. Stories 3.7 et 1.6 | fermée |
-| 10. Date de la conception | fermée |
+| R8 | fermée. L'architecture (§ 4 et 9 bis), l'ADR 0065, la sécurité (§ 5) et les stories 1.18 et 2.6 suivent FR-050 et S5, qui n'ont pas changé : la liste porte sur toutes les ACP où la personne a agi sous cet accès, titre clos ou non |
+
+## Les six remarques d'avant
+
+| | Sort |
+|---|---|
+| 1. Statut de la maquette | fermée |
+| 2. Cinq choix en attente | fermée : l'effacement définitif (A5) a sa ligne dans `PROJET.md` |
+| 3. Mandataire et convocation | fermée : la raison est dans l'architecture, l'ADR 0069 et les stories 2.5 et 4.4 |
+| 4. Gestes de l'assemblée | fermée : sous le verrou de l'ACP, avec leurs tests en 4.4, 4.6 et 4.9 |
+| 5. « Inscrire un paiement » | fermée : l'architecture dit ce que ces mots couvrent |
+| 6. Lien de vente dont l'auteur est effacé | fermée : le lien vit jusqu'à sa fin ou son retrait, prouvé en 6.5 |
 
 ## Ce qui a changé depuis
 
 | Sujet | Jugement |
 |---|---|
-| Ordre des titulaires (C5, FR-013) | la même règle partout. Les cas de vente, de rachat et de correction donnent un seul premier titulaire |
-| Fiche effacée, définitive (A5, T8, B3, C8, S5, FR-045) | la même règle partout. Titre, lot, désignation, procuration, avoir et PV signé sont couverts |
-| Session relue sous les verrous | la même règle dans l'architecture, la sécurité et les stories. Tout constat est compris |
-| Mandataire (2.5) et convocation (4.4), hors de cette règle | justifié : ces gestes n'ouvrent aucun accès et ne détruisent rien. La raison n'est écrite nulle part (remarque 3) |
-| Lien de vente | retiré à la fermeture de l'accès de qui l'a créé, même son titre clos. Il reste borné dans les autres cas |
-| Effacement et 503 | une seule route a sa propre phrase, la même au contrat, à l'écran et dans la story 3.12 |
-| Restauration, mot de passe oublié | les mêmes règles de l'architecture aux stories |
-| Parcours de toutes les ACP | la même garantie partout, ACP par ACP. Voir R8 pour la liste à relire |
-| Ordre des verrous | les fiches triées, puis les ACP. Aucun blocage trouvé dans les paires déroulées |
-| Douze stories neuves | lues entières. Quatre classes, un défaut à remettre, un ordre tenable |
-| Statuts | aucun choix par délégation trouvé comme validé par le PO. Son refus de prévenir le vendeur dès le constat est respecté |
+| Une ligne de verrou par route qui écrit | chaque « non » et sa raison repris un à un, contre le modèle, la matrice, le PRD et le contrat. Aucune raison fausse trouvée |
+| Clore un titre | la fiche de qui agit, puis l'ACP, session relue. Prouvé en 1.24, 1.29, 6.1 et 6.3. Aucun blocage croisé trouvé |
+| Rembourser un avoir | la fiche de la personne remboursée, puis l'ACP. Prouvé en 5.14, par virement et en espèces, dans les deux ordres |
+| Présence ou vote corrigé après la rédaction du PV | la signature est refusée, 409 `etat_change`. Cela découle de G17 et de FR-024, sans droit neuf. Mais aucun des deux ne le dit (remarque 2) |
+| Contrôle « verrous » du gate | il voit une route ou une raison absente, une ligne double, une route inconnue, une fiche qui manque. Il ne voit pas une raison fausse, et l'ADR 0069 le dit |
+| Statuts | les choix neufs sont dits par délégation. Aucun n'est dit validé par le PO. Cinq choix attendent sa réponse |
 
 ## Remarques
 
@@ -73,59 +62,53 @@ Aucune ne bloque l'accord du PO.
 
 | | Où | Constat | Persona |
 |---|---|---|---|
-| 1 | `PROJET.md`, lignes 48 et 208 ; `ROADMAP.md`, ligne 20 | La maquette y est encore à ajuster. Elle l'est | agent qui conduit la phase A |
-| 2 | `PROJET.md`, ligne 140 | « Les quatre derniers sont venus après », alors que cinq choix attendent. Le cinquième, l'effacement définitif (A5), n'a pas sa ligne dans le tableau | agent qui conduit la phase A |
-| 3 | `architecture.md`, § 4 | Écrire pourquoi la désignation d'un mandataire et la convocation ne relisent pas la session | Architecte |
-| 4 | `architecture.md`, § 4 ; stories 4.1, 4.2, 4.4, 4.7 et 4.9 | La liste des gestes d'une même ACP ne nomme pas ceux de l'assemblée avant la signature du PV. À écrire, avec un test à deux connexions, avant l'epic 4 | Architecte, puis Scrum Master |
-| 5 | `architecture.md`, § 4 | La même liste ne dit pas si contre-passer un encaissement et payer une charge sont compris dans « inscrire un paiement » | Architecte |
-| 6 | table des liens de vente | Elle ne dit rien de l'effacement de qui a créé le lien. Le lien garde sa fin | Architecte |
+| 1 | `architecture.md`, § 4 et 9 bis ; story 1.18 | La liste part de « l'ouverture de cet accès ». Définir ce moment, dire où il se garde, et quels gestes ne le changent pas. À écrire avant la story 1.18 | Architecte, puis Scrum Master |
+| 2 | FR-024 et G17 | Écrire qu'un PV rédigé avant une correction se rédige et se signe de nouveau. Que faire si des signataires sont partis est à confirmer par un juriste. À écrire avant la story 4.9 | Product Manager, avec l'expert du domaine |
+| 3 | `PROJET.md`, `ROADMAP.md` et `stories/README.md` | Ils donnent encore le verdict d'avant, et R8 à corriger | agent qui conduit la phase A |
 
 À traiter après :
 
-- `navigation.js` ne lit pas comme une page fermée un refus qui porte l'état `effacement_peut_etre_fait`. L'exception tient
-  au nom de l'état, pas à la page. Un seul écran le porte aujourd'hui. Ce script ne fait pas partie du gate.
-- Le gate ne compare pas le total des stories écrit dans leur `README.md`, ni le sens de la phrase du 503, ni la liste des
-  gestes de la story 1.29.
+- Le contrôle « verrous » accepte « oui, » suivi de n'importe quoi. Une raison se relit à chaque changement de la table.
+- Le gate ne compare ni les tailles ni le total écrits dans le `README.md` des stories, ni la liste des gestes de la 1.29, et ne
+  voit pas un défaut à remettre retiré d'une story qui en garde d'autres.
+- `navigation.js` ne lit pas comme une page fermée un refus qui porte l'état `effacement_peut_etre_fait`. Ce script ne fait
+  pas partie du gate.
 - `couverture.py` ne lit pas les états demandés par la ligne « Écran » des stories. `attendus.json`, tenu à la main, les
   remplace.
-- 61 stories sont de taille L, contre 54 avant.
+- 61 stories sont de taille L.
 
 ## Grille de la fiche
 
 | Section | Avis |
 |---|---|
-| 1. DDD | Glossaire et contextes stables. L'ordre des titulaires est maintenant codable |
+| 1. DDD | Glossaire et contextes stables |
 | 2. SOLID | Rien à redire dans l'architecture |
-| 3. Traçabilité | Complète par les liens. Un écart de contenu, R8 |
+| 3. Traçabilité | Complète. Deux précisions à écrire |
 | 4. Hexagonale | Sens des modules tenu, serveur et écran |
 | 5. Glossaire vers code | Présent |
 | 6. BDD | Flux critiques couverts, douze parcours |
 | 7. TDD et 7 bis | Quatre classes par story, un défaut à remettre partout |
-| 7 ter. Contrat | 80 routes. Chacune a sa story, aucune story n'en appelle une autre |
+| 7 ter. Contrat | 80 routes, inchangées. Chacune a sa story. Les 53 qui écrivent ont leur ligne de verrou |
 | 7 quater. Données et flux | Présents dans la sécurité. Rien d'éprouvé, faute de code |
 | 8. Readiness | 132 stories dans l'ordre, sans doublon. Aucune n'attend une plus tardive |
-| 9. Agent IA Ready | Oui, sauf 1.18, 1.29 et 2.6 tant que R8 est ouverte. Tailles : 4 S, 67 M, 61 L |
+| 9. Agent IA Ready | Oui. 1.18 et 4.9 après les remarques 1 et 2. Tailles : 3 S, 68 M, 61 L |
 
 ## Ce qui a été rejoué
 
-- `bash harness/ci.sh` sur `6d267a14` : code 0, dernière ligne « tous les gates : vert ».
-- Lu : le diff depuis `acbe7fef`, hors trace générée. Les douze stories neuves et les § 4 et 9 bis de l'architecture, en entier.
-- Refait par script, sur l'ensemble : routes et stories dans les deux sens, exigences, ordre, dépendances, tailles, 113,25 jours.
-- Maquette v2 construite. `navigation.js` : 473 scènes, 50 vues, aucun défaut. Trois captures regardées : effacement
-  incertain, PV signé avec une personne effacée, titre préparé sur une fiche effacée. Textes conformes.
-- Dix-huit défauts remis un par un dans une copie, supprimée depuis, témoin vert avant et après. Quinze refusés, trois
-  acceptés, dits plus haut.
-- Quatre défauts remis dans les écrans, pour `navigation.js` : page sans sortie, page jamais atteinte et état mal écrit sont vus.
-  L'état donné à une page fermée ordinaire ne l'est pas : c'est la limite dite plus haut.
+- `bash harness/ci.sh` sur `fd08707e` : code 0, dernière ligne « tous les gates : vert ».
+- Lu : tout le diff depuis `6d267a14`, et les stories 1.18, 1.24, 1.29, 2.6, 4.9, 4.14, 5.14, 6.1 et 6.3 en entier.
+- Refait par script, sur l'ensemble : routes, exigences, ordre, dépendances, tailles, 113,5 jours, 136,2 avec la réserve.
+- Dix-sept défauts remis un par un dans une copie, supprimée depuis, témoin vert avant et après. Douze refusés. Cinq acceptés :
+  une raison fausse sur deux routes, « oui, » suivi d'un mot, un défaut à remettre retiré, une taille changée.
 
 ## Non vérifié
 
-- Les documents inchangés depuis `acbe7fef` n'ont pas été relus en entier cette fois.
+- Les documents inchangés depuis `6d267a14` n'ont pas été relus en entier cette fois. La maquette n'a pas changé : ses scènes
+  n'ont pas été rejouées à la main, seul le gate l'a contrôlée.
 - Les gestes simultanés sont déroulés à la lecture, paire par paire. Rien ne prouve que toutes les paires ont été vues.
 - La loi n'a pas été relue à la source. Rien n'est relu par un juriste ni par un comptable.
-- Les autres scènes de la maquette n'ont pas été regardées, ni les films, ni la vitrine en ligne.
 - Rien n'est éprouvé en marche : verrou, concurrence, délais, performance, restauration, courriels. Il n'y a pas de code.
-- Kongruenz et Sluis n'ont pas été relus.
+- La vitrine en ligne, Kongruenz et Sluis n'ont pas été relus.
 
 ## Ce que le PO relit avant tout code
 
@@ -140,10 +123,9 @@ Avant toute donnée réelle, un juriste et un comptable relisent les points que 
 
 ## Recommandations
 
-1. Fermer R8, puis relire ce seul point, avant de demander l'accord du PO.
-2. Corriger les remarques 1 et 2 en même temps : elles touchent ce que le PO lit.
-3. Écrire la remarque 4 avant l'epic 4.
-4. Un « non » du PO rouvre les documents cités et cette validation.
+1. Corriger la remarque 3 avant de demander l'accord du PO : c'est ce que le PO lit.
+2. Écrire la remarque 1 avant la story 1.18, et la remarque 2 avant la 4.9.
+3. Un « non » du PO rouvre les documents cités et cette validation.
 
 ## Décisions du PO, D1 à D14
 

@@ -90,3 +90,23 @@
 
 - Aucun autre document corrigé. Le détail de R8 est remis à l'agent qui conduit la phase A.
 - Les documents inchangés n'ont pas été relus en entier. La loi n'a pas été relue à la source. `legacy` n'a pas été ouverte.
+
+# 2026-12-26 : relecture ciblée sur `fd08707e`
+
+- **Autorisé par** : l'agent qui conduit la phase A
+
+## Fait
+
+- Lu le diff depuis `6d267a14`. R8 est fermée. Les six remarques sont fermées.
+- Repris une à une les raisons de la table des routes. Aucune fausse trouvée.
+- Déroulé la clôture d'un titre, l'avoir remboursé et la signature du PV avec les gestes qu'ils croisent.
+- Refait par script la traçabilité, l'ordre, les dépendances et les tailles des 132 stories.
+- Remis dix-sept défauts dans une copie, supprimée depuis : douze refusés, cinq acceptés.
+- Lancé `bash harness/ci.sh` sur `fd08707e` : code 0.
+- Remplacé le [rapport](../conception/validation.md), tableau D1 à D14 gardé. Verdict : PASS, 98 sur 100, aucune réfutation,
+  trois remarques. Ce n'est pas l'accord du PO.
+
+## Pas fait
+
+- Aucun autre document corrigé. `PROJET.md` et `ROADMAP.md` donnent encore le verdict d'avant.
+- Les documents inchangés n'ont pas été relus en entier. La loi n'a pas été relue à la source. `legacy` n'a pas été ouverte.
