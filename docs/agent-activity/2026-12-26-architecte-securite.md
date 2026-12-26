@@ -63,3 +63,26 @@ Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
 
 - Stories et maquette : aux personas suivants. Un juriste n'a rien confirmé.
 - Aucun test n'est joué : il n'y a pas de code. Rien n'est poussé.
+
+# 2026-12-26 : contrôle `codes` réparé, nom, représentant et recherche dans toutes les ACP
+
+- **Base** : `e4428818`. **Demande** : réparer `conception`, rouge depuis `f6ef063c`, et aligner `securite.md` sur l'ADR 0065.
+
+## Erreur de l'étape précédente
+
+`conception` était rouge au moment du commit `f6ef063c`, contrôle `codes`. Le message de ce commit le dit vert : c'est faux. Le gate le
+disait, et l'architecte sécurité a lu sa sortie à travers un filtre qui cachait cette ligne. Rien n'a été changé après le gate.
+
+## Fait
+
+- « titre_en_cours » et « mandataire_de_lot » : noms d'exemple, entre guillemets.
+- § 5, deux tables neuves : chercher une personne dans toutes les ACP, une panne n'est jamais un « rien trouvé » ; nom et coordonnées dans une ACP.
+- Représentant d'une société : effacement retenu, et destinataires d'un second facteur retiré, d'un accès fermé et d'un nom corrigé.
+- § 6 : deux lignes mises à jour, une ligne neuve.
+- Citations à ajouter par le Scrum Master, en plus des précédentes : SEC-001 en 1.6 et 2.5, SEC-002 en 2.5, SEC-020 en 0.3 et 2.5.
+
+Aucune règle, aucun droit et aucun contrôle ne s'ajoute.
+
+## Pas fait
+
+- Stories et maquette : aux personas suivants. Un juriste n'a rien confirmé. Aucun test n'est joué. Rien n'est poussé.
