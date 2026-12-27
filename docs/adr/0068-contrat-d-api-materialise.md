@@ -5,7 +5,7 @@
   délégation, sauf D11 et D13 dans le premier, décidées par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
-  Le quatorzième dit ce que le PO a retiré. Du quinzième au dix-huitième, du 2026-12-27, ils sont décidés
+  Le quatorzième dit ce que le PO a retiré. Du quinzième au dix-neuvième, du 2026-12-27, ils sont décidés
   par délégation ; le dix-septième suit deux décisions du PO
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
@@ -454,3 +454,41 @@ Décidé **par délégation du PO**. Il complète les points 1 et 2 du dix-septi
 | Dernier élément expliqué, puis relu | remise complète, puis 403 | garder la lecture ouverte |
 | Élément déjà expliqué, envoyé de nouveau | 409 `etat_change`, l'explication d'avant reste | remplacer l'explication |
 | Quotités corrigées, une année close | la phrase, sans année, ni réserve, ni montant | nommer l'année |
+
+## Dix-neuvième amendement du 2026-12-27
+
+Décidé **par délégation du PO**. Il complète le point 4 du dix-huitième. Toujours **80 points d'API**, aucune route ajoutée ni retirée, aucun droit de plus.
+
+1. **Une réponse rejouée ne rend jamais plus que ce que la personne peut lire au moment du rejeu.** Le résultat reste le même : code et identifiant de l'acte. Le
+   corps se compose de nouveau, par la lecture ordinaire. Le serveur ne garde pas le corps. L'adresse d'un lien de vente se rend une seule fois, à la création.
+2. **Une assemblée se remplace avant l'envoi de sa convocation**, par `remplace` dans `POST /acps/{acp}/assemblees`, par la personne qui la tient. Les points suivent.
+   L'ancienne reste lisible, « remplacee », avec `remplace_par`. Détail : [architecture, « Qui peut quoi »](../conception/architecture.md#qui-peut-quoi).
+3. **Une décision prise hors de KoproGo dit son jour.** `seuil_piece` va avec `seuil_assemblee_le`. Un acte modificatif la cite par `decision_anterieure`, avec le PV, le
+   jour et le rang. Après l'inscription de l'ACP, les deux portent « assemblée tenue hors de KoproGo » et s'annoncent à tous, sans avertissement (A8).
+
+| Que garder avec la clé ? | Pour | Contre |
+|---|---|---|
+| Le corps rendu la première fois | identique au premier | une seconde copie des données, à filtrer et à effacer |
+| Rien : refuser le rejeu | court | une réponse perdue laisse la personne sans savoir si l'acte est inscrit |
+| **Le résultat seul, le corps composé de nouveau (retenu)** | une seule règle de lecture, aucune copie | le corps rejoué peut être plus court |
+
+| Changer le jour d'une assemblée préparée | Pour | Contre |
+|---|---|---|
+| La laisser, en préparer une autre | rien à écrire | tous les points à ressaisir, deux assemblées « en préparation » |
+| Une route pour la modifier | direct | dépasse le plafond de 80 |
+| **La remplacer (retenu)** | suit A2, les points suivent, l'historique se lit | un état et deux champs de plus |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Geste rejoué, mêmes droits | même code, même identifiant, un seul acte | inscrire deux fois |
+| Remise déclarée incomplète, puis le même envoi rejoué | la forme réduite | rendre le corps de la première réponse |
+| Geste rejoué, titre fini entre-temps | le refus ordinaire | chercher la clé avant de vérifier l'accès |
+| Lien de vente créé, puis rejoué | 201, sans l'adresse | garder l'adresse avec la clé |
+| Séance reportée avant l'envoi | une neuve avec les mêmes points, l'ancienne « remplacee », rien d'envoyé | perdre les points ; les doubler ; effacer l'ancienne |
+| Remplacer une assemblée convoquée, ou déjà remplacée | 409 `etat_change`, rien d'écrit | ne pas relire l'état |
+| Remplacer et convoquer au même moment | un seul des deux passe | lire l'état hors du verrou |
+| Remplacer l'assemblée qu'une autre personne tient | 403 `titre_insuffisant` | ne vérifier que le droit de convoquer |
+| Seuil avec son PV, sans jour ; puis avec un jour d'après l'inscription | 422 `champ_invalide` ; puis inscrit sans avertissement, marqué, annoncé à tous | oublier la marque ; avertir |
+| Acte modificatif, assemblée hors de KoproGo après l'inscription | validé sans cet avertissement, marqué, annoncé à tous | n'annoncer que les décisions d'avant l'inscription |

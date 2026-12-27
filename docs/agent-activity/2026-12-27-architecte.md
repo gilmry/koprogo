@@ -114,3 +114,14 @@
   l'administratrice.
 - **Pas tranché** : P-6. **À accorder** : FR-012 donne encore l'année close dans l'avertissement ; le modèle, A5, dit encore « remise déclarée ».
 - **Pas fait** : stories et maquette. Rien n'est poussé.
+
+## Septième passe : dernières retouches avant le Scrum Master
+
+- **Autorisé par** : la session principale. Base : `7f879b27`
+- **Décision prise hors de KoproGo** : le seuil dit le jour de l'assemblée, l'acte modificatif la cite aussi après l'inscription, la marque se lit sur l'acte.
+- **Réponse rejouée** : elle ne rend jamais plus que ce que la personne peut lire au moment du rejeu. Règle, test et défaut à remettre écrits (ADR 0068).
+- **SEC-029** : FR-008 et FR-031 ajoutés. **Raison d'une seconde séance** : G6 et G14.
+- **Assemblée préparée** : elle se remplace avant l'envoi, par la route qui la prépare. Toujours 80 points d'API, aucun droit de plus.
+- **Gate `conception`** : deux contrôles de plus, éprouvés d'abord rouges : assemblée remplacée, décision prise hors de KoproGo.
+- **Pas couvert** : reporter ou annuler une assemblée déjà convoquée ; retirer un point.
+- **Pas fait** : stories, `securite.md`, catalogue et maquette. Rien n'est poussé.

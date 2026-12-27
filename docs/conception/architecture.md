@@ -215,6 +215,16 @@ d'API par point d'API.
   S'il a un lot, son titre de copropriétaire ne change pas (T3).
 - **Assemblée et fin du mandat** (M2) : une assemblée que le syndic a convoquée et qui tombe après son dernier jour n'est pas tenue par lui.
   Un autre syndic en fonction ce jour-là la tient, avec son propre titre ; sans syndic en fonction, personne. Convoquée sans syndic (M7) ou par un juge (M8), elle reste valable. Règle de contrôle au § 4.
+- **Assemblée dont la date ne convient plus** (A2, G6, G14). Avant l'envoi de la convocation, la personne qui la tient en prépare une autre, avec
+  `remplace`, par la même route. (Décidé par délégation du PO)
+  - Les points suivent, dans le même ordre ; ceux que la loi demande chaque année ne sont pas doublés. La nature, le lieu, la première séance et la requête se
+    redonnent. Rien n'est envoyé : aucun avertissement, aucune annonce.
+  - L'ancienne passe à « remplacee », avec `remplace_par`. Elle reste dans la liste, lisible comme avant, sans aucun bouton. Tout geste sur elle rend
+    409 `etat_change`. Elle n'ouvre plus aucun droit à qui la tenait.
+  - Sous le verrou de l'ACP : une assemblée est envoyée ou remplacée, jamais les deux. Déjà convoquée : 409 `etat_change`, « deja_convoquee ». Tenue par une
+    autre personne : 403 `titre_insuffisant` (M21).
+  - **Limites de la 0.1.0.** Un point ne se retire pas : pour s'en passer, on prépare une assemblée neuve, sans `remplace`, et l'ancienne reste « en
+    préparation », sans effet. Une assemblée déjà convoquée ne se reporte ni ne s'annule dans KoproGo : on en convoque une autre, et les deux restent lisibles.
 - **Sans syndic** : le conseil convoque pour en nommer un. À défaut, le président de la dernière
   assemblée, puis des copropriétaires ayant un cinquième des quotités. La personne qui a convoqué tient
   la séance, pour cette assemblée seulement (M21). Elle écrit un seul point, nommer un syndic, et dépose
@@ -429,7 +439,7 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
 
 Constater une vente ou une correction des premiers titulaires, la dire sans suite, la confirmer, inscrire les titulaires d'un
 lot, écrire, corriger, valider ou remplacer un acte de base, clore un exercice, inscrire ou corriger la reprise, remplacer un budget antérieur ou
-l'inscription de l'ACP, inscrire ou changer un compte de l'ACP, inscrire une assemblée ou changer son jour, ajouter un point, convoquer, ouvrir la séance, noter ou
+l'inscription de l'ACP, inscrire ou changer un compte de l'ACP, inscrire une assemblée ou la remplacer, ajouter un point, convoquer, ouvrir la séance, noter ou
 corriger une présence ou un vote, rédiger un PV, le signer, valider ou annuler une charge, inscrire une note de crédit,
 envoyer des appels, inscrire un paiement, inscrire, confirmer ou clore un titre, changer le courriel d'un syndic dont le compte n'est pas ouvert : chacun lit ce qu'un autre écrit. Ils prennent donc tous le même verrou, celui de
 l'ACP.
@@ -1072,7 +1082,11 @@ qu'elle existe. Une fois connecté, on compte par personne et par ACP, jamais pa
 - **Un refus se lit en trois champs** : `code`, puis `raison`, un mot fixe, et `champ`, l'endroit de la demande. L'écran place
   le message et choisit sa suite par ces mots, jamais en lisant la phrase.
 - **`Idempotency-Key`** : l'écran tire une clé par geste et la garde jusqu'à la réponse. Un envoi repris, vote compris, porte la
-  même clé : même demande, même réponse, et rien de plus. La clé reste dans l'en-tête, elle n'est pas dans le corps.
+  même clé : même demande, même résultat, et rien d'inscrit de plus. La clé reste dans l'en-tête, elle n'est pas dans le corps.
+- **Une réponse rejouée ne rend jamais plus que ce que la personne peut lire au moment du rejeu.** (Décidé par délégation du PO) Avec la clé, le serveur garde
+  l'empreinte de la demande, le code et l'identifiant de l'acte, jamais le corps. Au rejeu : session, titre et accès d'abord, puis la clé, puis le corps est composé
+  de nouveau par la lecture ordinaire, avec les droits du moment. Il peut donc être plus court que le premier. Lecture fermée : le refus de cette lecture.
+  Une valeur montrée une seule fois, comme l'adresse d'un lien de vente, ne revient pas : on en demande une neuve.
 - **Un avertissement a une seule forme**, pour les vingt et un actes du modèle ([« Les avertissements »](../domaine/modele-de-domaine.md#les-avertissements)),
   sur vingt-cinq routes. Un seul par acte : il regroupe toutes les situations, la plus grave en premier.
   1. **Premier envoi, sans accusé.** Le serveur vérifie dans cet ordre : session, origine, titre, code récent, forme, règles, état dépassé. Un refus
@@ -1087,13 +1101,14 @@ qu'elle existe. Une fois connecté, on compte par personne et par ACP, jamais pa
        ont la forme du contrat ; un texte n'est pas retouché. Puis SHA-256.
      - **Seulement ce qui est montré** : un fait tu parce que le titre ne l'ouvre pas n'entre pas dans le calcul. Il peut changer sans changer l'empreinte.
   4. **Clé d'idempotence** : tant que rien n'est inscrit, la clé n'est pas usée. Les deux envois portent la même. Une fois l'acte inscrit, le même
-     envoi rend la même réponse ; un autre contenu rend « cle_deja_servie ». Les contenus se comparent sous la forme du point 3, `avertissement_lu` mis à
+     envoi rend le même résultat, selon la règle du rejeu ci-dessus ; un autre contenu rend « cle_deja_servie ». Les contenus se comparent sous la forme du point 3, `avertissement_lu` mis à
      part : renvoyer la demande avec ou sans lui, c'est la même demande.
   5. **État dépassé** : 409 `etat_change` passe avant l'avertissement. La personne relit l'acte, puis renvoie.
-  6. **Deux envois simultanés** : le verrou les range. Le second recalcule : même clé, il reçoit la réponse du premier ; autre clé, il est jugé sur
+  6. **Deux envois simultanés** : le verrou les range. Le second recalcule : même clé, il reçoit le résultat du premier ; autre clé, il est jugé sur
      l'état neuf, avec un refus ou un avertissement à relire.
   7. **Jamais plus que le titre n'ouvre** : une situation qui tient à un fait fermé à ce titre se dit sans ce fait, ou ne se dit pas.
-  8. **Un fait déjà lu** par la même personne sur le même objet ne revient pas, sauf s'il change. La trace le garde quand même.
+  8. **Un fait déjà lu** par la même personne sur le même objet ne revient pas, sauf s'il change. La trace le garde quand même. Ainsi, une unanimité avant
+     trente jours, lue à l'envoi de la convocation, ne revient pas au résultat ; qui ne l'a pas lue la lit là (G14).
   9. **La trace** est dans l'acte, `avertissements` : le cas, ce qui a été montré, le moment. Elle se lit par qui lit déjà l'acte. La personne qui a lu
      est gardée en base et montrée à personne. Le cas, ce qui a été montré et le moment entrent dans le contenu haché de l'acte. L'identifiant de la personne
      n'y entre pas ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#second-amendement-du-2026-12-27)). (Décidé par délégation du PO)
@@ -1497,7 +1512,7 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-018** | Contourner le second facteur, ou agir avec une session volée (S, E) | un nouveau lien ne le lève pas, le remplacer exige de l'avoir passé, un geste sensible exige un code récent, la commande seule le retire | FR-003, FR-050 |
 | **SEC-019** | Détourner les appels en changeant le compte de l'ACP (T) | pièce de la banque, second facteur récent, sept jours avant usage même avec une date passée, annonce à tous, compte neuf signalé sur l'appel | FR-014, FR-033, FR-046 |
 | **SEC-020** | Prendre l'identité d'une personne par ses coordonnées, ou les lire (S, I) | courriel confirmé depuis la nouvelle adresse, ancienne prévenue, fiche existante jamais modifiée par un titre préparé, coordonnées à inscrire lues par l'administratrice seule puis effacées | FR-002, FR-013, FR-025, FR-043, FR-045 |
-| **SEC-021** | Rejouer la demande d'un autre pour lire sa réponse (I, T) | clé liée à la personne, au titre et au contenu ; accès vérifié avant | FR-005, contrat |
+| **SEC-021** | Rejouer la demande d'un autre pour lire sa réponse (I, T) | clé liée à la personne, au titre et au contenu ; accès vérifié avant ; réponse composée avec les droits du moment, jamais gardée | FR-005, contrat |
 | **SEC-022** | Faire exécuter un texte : base, écran, document, tableur, courriel (T, E) | paramètres liés, texte échappé, politique de contenu, cellules neutralisées | FR-020, FR-035, FR-046 |
 | **SEC-023** | Falsifier un vote, ou lire celui d'un voisin (T, I) | bulletins relus avant le PV, fermés ensuite à tous, chacun relisant le sien seul, correction tracée, empreinte sur le PV imprimé | FR-023, FR-024 |
 | **SEC-024** | Faire revenir par une sauvegarde ce qui était effacé ou révoqué (I, E) | effacements, accès fermés, fins de titre et accès changés rejoués avant la réouverture, sessions et liens annulés, clés gardées à part et moins longtemps | FR-045, FR-050, A.8.13 |
@@ -1505,7 +1520,7 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-026** | Entrer par une dépendance ou une image modifiée (T, E) | versions figées, composants listés, empreinte, faille grave bloquante | `plancher` |
 | **SEC-027** | Taire ou noyer l'annonce d'un geste grave (R) | annonce écrite avec l'acte, geste sensible nommé en premier | FR-046, FR-050 |
 | **SEC-028** | Ouvrir un flux non prévu, entrant ou sortant (I, E) | cinq voisins, aucune adresse suivie, mesures fermées à l'entrée | `integration`, Sluis |
-| **SEC-029** | Passer un acte sans que son avertissement soit rendu, ou en fausser la trace (R, T) | les règles d'abord ; avertissement recalculé au serveur, sous le verrou, à chaque envoi ; trace dans la transaction de l'acte, en ajout seul | FR-004, FR-012, FR-013, FR-014, FR-016, FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-027, FR-030, FR-032, FR-033, FR-034, FR-035, FR-036, FR-042, FR-043 |
+| **SEC-029** | Passer un acte sans que son avertissement soit rendu, ou en fausser la trace (R, T) | les règles d'abord ; avertissement recalculé au serveur, sous le verrou, à chaque envoi ; trace dans la transaction de l'acte, en ajout seul | FR-004, FR-008, FR-012, FR-013, FR-014, FR-016, FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-027, FR-030, FR-031, FR-032, FR-033, FR-034, FR-035, FR-036, FR-042, FR-043 |
 | **SEC-030** | Se faire passer pour un voisin du serveur : base, coffre, stockage, relais (S, T, I) | chiffrement et identité vérifiés, sinon refus de démarrer hors développement | `integration`, squelette |
 
 **Limites utiles aux ACP** : celui qui administre le serveur peut lire ce qu'il affiche (S5). KoproGo vérifie la forme d'une
@@ -1538,7 +1553,7 @@ pièce, jamais le fond. La liste est dans [sécurité, § 8](securite.md#8-limit
 | 2. Chaque code déclaré a un test ; un code rendu et non déclaré est rouge | gate `contrat` : le client de test note chaque réponse reçue et la compare | story 0.2, puis chaque route |
 | 3. 429 et 503, puis 408, 413 et 415 | gate `contrat` : un test générique sur la liste des routes | story 0.2 |
 | 4. 401, 403 et 404, par route et par titre | gate `contrat` : un tableau tiré de la matrice. ACP inconnue et ACP d'autrui, même réponse | dès la première route d'une ACP |
-| 5. Clé rejouée ; accusé rejoué, changé, ou envoyé sans titre | gate `contrat`, sur PostgreSQL jetable | la première route qui l'exige |
+| 5. Clé rejouée, avec les mêmes droits puis avec une lecture réduite ; accusé rejoué, changé, ou envoyé sans titre | gate `contrat`, sur PostgreSQL jetable | la première route qui l'exige |
 | 6. Le client régénéré ne change pas | gate `conformite` | story 0.2 |
 | 7. Route servie hors du contrat, ou l'inverse | gate `conformite` | story 0.2 |
 

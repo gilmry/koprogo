@@ -789,6 +789,29 @@ def assemblees_mal_montrees(api):
                 yield f"{ou} : heure corrigée : l'heure notée et le motif vont avec"
 
 
+def assemblees_remplacees_mal_montrees(api):
+    """A2 : une assemblée remplacée avant l'envoi dit par laquelle, et n'a rien envoyé."""
+    for ou, x in objets_des_exemples(api):
+        if (x.get("etat") == "remplacee") != ("remplace_par" in x) and ("tenue_par" in x):
+            yield f"{ou} : assemblée : « remplacee » et « remplace_par » vont ensemble (A2)"
+        if x.get("etat") == "remplacee" and "convocation" in x:
+            yield f"{ou} : une assemblée remplacée a sa convocation : seule une assemblée pas encore envoyée se remplace"
+
+
+def decisions_d_ailleurs_mal_dites(api):
+    """A8 : une décision prise hors de KoproGo se dit avec son PV et son jour ; la marque ne va pas sans elle."""
+    for ou, x in objets_des_exemples(api):
+        if ("seuil_piece" in x) != ("seuil_assemblee_le" in x):
+            yield f"{ou} : le PV du seuil et le jour de l'assemblée vont ensemble (A8)"
+        fonde = x.get("fondement", {})
+        ailleurs = isinstance(fonde, dict) and fonde.get("nature") == "decision_anterieure"
+        mentions = x.get("mentions", ())
+        if ailleurs and not {"decision", "piece"} <= set(fonde) and "fondement_a_preciser" not in mentions:
+            yield f"{ou} : décision prise ailleurs : ni jour ni PV, et pas de « fondement à préciser » (A8, B2)"
+        if "assemblee_hors_de_koprogo" in mentions and not (ailleurs or {"seuil_piece", "decision_anterieure"} & set(x)):
+            yield f"{ou} : marqué hors de KoproGo, sans décision prise ailleurs (A8)"
+
+
 def titres_nes_mal_dits(api):
     """T10 : le jour de l'assemblée et qui l'a convoquée, à l'administratrice seule, avant de confirmer."""
     duo = {"assemblee_le", "convoquee_par"}
@@ -2769,6 +2792,7 @@ def verifier_exemples(api, modele):
         if ADRESSE.search(x.get("annonce_a_poster", {}).get("texte", "")):
             ecarts.append(f"{ou} : annonce à poster : montre une adresse")
     ecarts += [*assemblees_mal_montrees(api), *comptes_mal_montres(api)]
+    ecarts += [*assemblees_remplacees_mal_montrees(api), *decisions_d_ailleurs_mal_dites(api)]
     ecarts += [*dossiers_mal_montres(api), *remboursements_mal_montres(api)]
     ecarts += [*remises_mal_montrees(api), *gestes_hors_mandat(api)]
     rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]

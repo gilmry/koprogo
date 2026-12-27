@@ -2407,6 +2407,36 @@ class Conception(unittest.TestCase):
                 self.api["components"]["schemas"][schema]["properties"][champ] = nu
                 self.vu(v.verifier_contrat(self.api), f"{champ} : un identifiant sans nom")
 
+    def test_assemblee_remplacee_mal_montree(self):
+        ancienne = lambda x: x["etat"] == "remplacee"  # noqa: E731
+        for change, attendu in (
+            (lambda: self.lu("etat", ancienne).pop("remplace_par"), "« remplacee » et « remplace_par » vont ensemble"),
+            (lambda: self.lu("remplace_par", ancienne).update(etat="convoquee"), "« remplacee » et « remplace_par »"),
+            (lambda: self.lu("etat", ancienne).update(convocation={}), "une assemblée remplacée a sa convocation"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
+    def test_decision_hors_de_koprogo_mal_dite(self):
+        hors = lambda x: x["nature"] == "decision_anterieure" and "rang" in x.get("decision", {})  # noqa: E731
+        marque = lambda x: "assemblee_hors_de_koprogo" in x["mentions"]  # noqa: E731
+        for change, attendu in (
+            (lambda: self.lu("seuil_piece").pop("seuil_assemblee_le"), "le PV du seuil et le jour de l'assemblée"),
+            (lambda: self.lu("seuil_assemblee_le").pop("seuil_piece"), "le PV du seuil et le jour de l'assemblée"),
+            (lambda: self.lu("nature", hors).pop("decision"), "ni jour ni PV, et pas de « fondement à préciser »"),
+            (lambda: self.lu("nature", hors).pop("piece"), "ni jour ni PV, et pas de « fondement à préciser »"),
+            (
+                lambda: self.lu("mentions", lambda x: marque(x) and "fondement" in x).pop("fondement"),
+                "marqué hors de KoproGo, sans décision prise ailleurs",
+            ),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
     def test_assemblee_mal_montree(self):
         pose = {"bulletins": []}
         close = lambda x: x["bulletins_fermes"]  # noqa: E731

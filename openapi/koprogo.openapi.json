@@ -3,7 +3,7 @@
   "info": {
     "title": "KoproGo",
     "version": "0.1.0",
-    "description": "Contrat de la 0.1.0 : ACP de moins de vingt lots. Toutes les données sont fictives. Un objet absent et un objet d'une autre ACP donnent la même réponse 404. Tout champ inconnu est refusé. Tout ce qui s'envoie a une borne : textes, listes, nombres. Les réponses composées par le serveur n'en ont pas, sauf les pages, de cent éléments au plus ; leur taille est mesurée, 1 000 000 octets au plus avant compression, hors fichiers. Une demande qui écrit et qui vient d'une autre origine que KoproGo est refusée sur toutes les routes, 403 « origine_refusee », avant de lire la session. Une demande envoyée trop lentement reçoit 408, trop grande 413, dans un autre format que celui de la route 415. KoproGo avertit et exécute ; il ne refuse que dans les cinq cas de « x-cas-de-refus ». Un acte qui avertit répond d'abord 409 « avertissement_a_lire », et n'inscrit rien. La même demande, avec la même clé et « avertissement_lu », l'inscrit. Une demande changée entre les deux envois est à relire. Tant que rien n'est inscrit, la clé d'idempotence reste neuve. Aucune route ne reçoit une adresse où revenir après la connexion.",
+    "description": "Contrat de la 0.1.0 : ACP de moins de vingt lots. Toutes les données sont fictives. Un objet absent et un objet d'une autre ACP donnent la même réponse 404. Tout champ inconnu est refusé. Tout ce qui s'envoie a une borne : textes, listes, nombres. Les réponses composées par le serveur n'en ont pas, sauf les pages, de cent éléments au plus ; leur taille est mesurée, 1 000 000 octets au plus avant compression, hors fichiers. Une demande qui écrit et qui vient d'une autre origine que KoproGo est refusée sur toutes les routes, 403 « origine_refusee », avant de lire la session. Une demande envoyée trop lentement reçoit 408, trop grande 413, dans un autre format que celui de la route 415. KoproGo avertit et exécute ; il ne refuse que dans les cinq cas de « x-cas-de-refus ». Un acte qui avertit répond d'abord 409 « avertissement_a_lire », et n'inscrit rien. La même demande, avec la même clé et « avertissement_lu », l'inscrit. Une demande changée entre les deux envois est à relire. Tant que rien n'est inscrit, la clé d'idempotence reste neuve. Une réponse rejouée ne rend jamais plus que ce que la personne peut lire au moment du rejeu. Aucune route ne reçoit une adresse où revenir après la connexion.",
     "license": {
       "name": "AGPL-3.0-only",
       "identifier": "AGPL-3.0-only"
@@ -4865,6 +4865,139 @@
                         }
                       ]
                     }
+                  },
+                  "vote_hors_de_koprogo": {
+                    "summary": "Autre cas : l'acte modificatif cite une assemblée tenue hors de KoproGo, après l'arrivée de l'ACP",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000005",
+                          "etat": "valide",
+                          "version": 1,
+                          "total": 1000,
+                          "somme": 1000,
+                          "ecart": 0,
+                          "effet": "2015-06-01",
+                          "valide_le": "2026-12-28T10:00:00+01:00",
+                          "valide_par": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000049",
+                            "nom": "Rosa Exemple"
+                          },
+                          "lots": [
+                            {
+                              "numero": "A1",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "A2",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "B1",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "B2",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "C1",
+                              "nature": "appartement",
+                              "quotites": 150
+                            },
+                            {
+                              "numero": "C2",
+                              "nature": "appartement",
+                              "quotites": 150
+                            },
+                            {
+                              "numero": "G1",
+                              "nature": "garage",
+                              "quotites": 30
+                            },
+                            {
+                              "numero": "G2",
+                              "nature": "garage",
+                              "quotites": 30
+                            }
+                          ],
+                          "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                          "associations_partielles": false
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000fb",
+                          "etat": "a_venir",
+                          "version": 1,
+                          "total": 1000,
+                          "somme": 1000,
+                          "ecart": 0,
+                          "effet": "2027-04-01",
+                          "valide_le": "2027-03-01T10:00:00+01:00",
+                          "valide_par": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000049",
+                            "nom": "Rosa Exemple"
+                          },
+                          "lots": [
+                            {
+                              "numero": "A1",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "A2",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "B1",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "B2",
+                              "nature": "appartement",
+                              "quotites": 160
+                            },
+                            {
+                              "numero": "C1",
+                              "nature": "appartement",
+                              "quotites": 150
+                            },
+                            {
+                              "numero": "C2",
+                              "nature": "appartement",
+                              "quotites": 150
+                            },
+                            {
+                              "numero": "G1",
+                              "nature": "garage",
+                              "quotites": 60,
+                              "issu_de": [
+                                "G2"
+                              ]
+                            }
+                          ],
+                          "piece": "0193f0a1-7c00-7000-8000-0000000000fc",
+                          "associations_partielles": false,
+                          "remplace": "0193f0a1-7c00-7000-8000-000000000005",
+                          "fondement": {
+                            "nature": "decision_anterieure",
+                            "decision": {
+                              "assemblee_le": "2027-02-20",
+                              "rang": 3
+                            },
+                            "piece": "0193f0a1-7c00-7000-8000-000000000120"
+                          },
+                          "mentions": [
+                            "assemblee_hors_de_koprogo"
+                          ]
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -5230,7 +5363,7 @@
           "Statuts et lots"
         ],
         "summary": "Figer un acte de base",
-        "description": "Si l'acte modificatif cite une décision antérieure, tous les copropriétaires sont prévenus dans la même transaction (A8). Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2). Avant ce titre, une administratrice écrit et valide seule. Si toutes y ont touché, l'une en écrit un nouveau et une autre le valide (B2). Valider un acte de base est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Corriger une erreur de saisie qui change les quotités peut faire naître une écriture corrective : une par exercice clos touché, et une pour la part de réserve et les frais extraordinaires déjà appelés dans un exercice ouvert. Le serveur les calcule seul, et cette route ne rend aucun montant (B2, C19). L'avertissement ne dit ni l'année, ni la réserve, ni un montant : le titre qui valide n'ouvre pas les comptes.",
+        "description": "Si l'acte modificatif cite une décision prise hors de KoproGo, avant l'inscription de l'ACP ou après elle, tous les copropriétaires sont prévenus dans la même transaction (A8). Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2). Avant ce titre, une administratrice écrit et valide seule. Si toutes y ont touché, l'une en écrit un nouveau et une autre le valide (B2). Valider un acte de base est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Corriger une erreur de saisie qui change les quotités peut faire naître une écriture corrective : une par exercice clos touché, et une pour la part de réserve et les frais extraordinaires déjà appelés dans un exercice ouvert. Le serveur les calcule seul, et cette route ne rend aucun montant (B2, C19). L'avertissement ne dit ni l'année, ni la réserve, ni un montant : le titre qui valide n'ouvre pas les comptes.",
         "x-exigences": [
           "FR-011",
           "FR-012",
@@ -6391,7 +6524,7 @@
           "Statuts et lots"
         ],
         "summary": "Inscrire le ROI et les clés de répartition",
-        "description": "On y inscrit aussi les deux comptes bancaires de l'ACP. Si « seuil_piece » cite une décision antérieure, ou si un compte est inscrit ou changé, tous les copropriétaires sont prévenus dans la même transaction (A8, C1). Un nouveau compte sert sept jours après son inscription, le premier tout de suite (C1). Avec « comptes », c'est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis ». Sans « comptes », le ROI et les clés ne le demandent pas (A5). « exercice_debut » se corrige par de nouvelles règles, avant le premier appel ou la première charge. Ensuite, c'est refusé : limite de la 0.1.0 (C20).",
+        "description": "On y inscrit aussi les deux comptes bancaires de l'ACP. Si « seuil_piece » cite une décision prise hors de KoproGo, ou si un compte est inscrit ou changé, tous les copropriétaires sont prévenus dans la même transaction (A8, C1). Un nouveau compte sert sept jours après son inscription, le premier tout de suite (C1). Avec « comptes », c'est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis ». Sans « comptes », le ROI et les clés ne le demandent pas (A5). « exercice_debut » se corrige par de nouvelles règles, avant le premier appel ou la première charge. Ensuite, c'est refusé : limite de la 0.1.0 (C20).",
         "x-exigences": [
           "FR-014",
           "FR-046"
@@ -6591,55 +6724,103 @@
               "schema": {
                 "$ref": "#/components/schemas/RegleDemande"
               },
-              "example": {
-                "effet": "2027-01-01",
-                "piece": "0193f0a1-7c00-7000-8000-000000000057",
-                "periode_debut": "03-01",
-                "cles": [
-                  {
-                    "nom": "Ascenseur",
-                    "lots": [
+              "examples": {
+                "regles": {
+                  "summary": "Le ROI, les clés, le seuil et les comptes",
+                  "value": {
+                    "effet": "2027-01-01",
+                    "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                    "periode_debut": "03-01",
+                    "cles": [
                       {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000040",
-                        "poids": 160
-                      },
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000006",
-                        "poids": 160
-                      },
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000050",
-                        "poids": 160
-                      },
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000051",
-                        "poids": 160
-                      },
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000052",
-                        "poids": 150
-                      },
-                      {
-                        "lot": "0193f0a1-7c00-7000-8000-000000000053",
-                        "poids": 150
+                        "nom": "Ascenseur",
+                        "lots": [
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                            "poids": 160
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                            "poids": 160
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                            "poids": 160
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                            "poids": 160
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                            "poids": 150
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                            "poids": 150
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "seuil_concurrence_centimes": 250000,
+                    "seuil_decision": "0193f0a1-7c00-7000-8000-000000000062",
+                    "exercice_debut": "01-01",
+                    "clauses": [
+                      {
+                        "sujet": "quorum_seconde_seance",
+                        "valeur": "25 %",
+                        "texte": "La seconde assemblée exige 25 % de présence."
+                      }
+                    ],
+                    "comptes": {
+                      "roulement_iban": "BE71096123456769",
+                      "reserve_iban": "BE62510007547061",
+                      "piece": "0193f0a1-7c00-7000-8000-000000000097"
+                    }
                   }
-                ],
-                "seuil_concurrence_centimes": 250000,
-                "seuil_decision": "0193f0a1-7c00-7000-8000-000000000062",
-                "exercice_debut": "01-01",
-                "clauses": [
-                  {
-                    "sujet": "quorum_seconde_seance",
-                    "valeur": "25 %",
-                    "texte": "La seconde assemblée exige 25 % de présence."
+                },
+                "seuil_vote_hors_de_koprogo": {
+                  "summary": "Autre cas : le seuil vient d'une assemblée tenue hors de KoproGo, après l'arrivée de l'ACP",
+                  "value": {
+                    "effet": "2027-05-01",
+                    "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                    "periode_debut": "03-01",
+                    "cles": [
+                      {
+                        "nom": "Ascenseur",
+                        "lots": [
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                            "poids": 160
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                            "poids": 160
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                            "poids": 160
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                            "poids": 160
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                            "poids": 150
+                          },
+                          {
+                            "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                            "poids": 150
+                          }
+                        ]
+                      }
+                    ],
+                    "seuil_concurrence_centimes": 300000,
+                    "seuil_piece": "0193f0a1-7c00-7000-8000-000000000120",
+                    "seuil_assemblee_le": "2027-04-10",
+                    "exercice_debut": "01-01"
                   }
-                ],
-                "comptes": {
-                  "roulement_iban": "BE71096123456769",
-                  "reserve_iban": "BE62510007547061",
-                  "piece": "0193f0a1-7c00-7000-8000-000000000097"
                 }
               }
             }
@@ -6663,71 +6844,197 @@
                 "schema": {
                   "$ref": "#/components/schemas/PageRegle"
                 },
-                "example": {
-                  "elements": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000007",
-                      "effet": "2027-01-01",
-                      "periode_debut": "03-01",
-                      "periode_fin": "03-15",
-                      "cles": [
+                "examples": {
+                  "liste": {
+                    "summary": "Les règles en vigueur",
+                    "value": {
+                      "elements": [
                         {
-                          "nom": "Ascenseur",
-                          "lots": [
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000007",
+                          "effet": "2027-01-01",
+                          "periode_debut": "03-01",
+                          "periode_fin": "03-15",
+                          "cles": [
                             {
-                              "lot": "0193f0a1-7c00-7000-8000-000000000040",
-                              "poids": 160
-                            },
-                            {
-                              "lot": "0193f0a1-7c00-7000-8000-000000000006",
-                              "poids": 160
-                            },
-                            {
-                              "lot": "0193f0a1-7c00-7000-8000-000000000050",
-                              "poids": 160
-                            },
-                            {
-                              "lot": "0193f0a1-7c00-7000-8000-000000000051",
-                              "poids": 160
-                            },
-                            {
-                              "lot": "0193f0a1-7c00-7000-8000-000000000052",
-                              "poids": 150
-                            },
-                            {
-                              "lot": "0193f0a1-7c00-7000-8000-000000000053",
-                              "poids": 150
+                              "nom": "Ascenseur",
+                              "lots": [
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                                  "poids": 160
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                                  "poids": 160
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                                  "poids": 160
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                                  "poids": 160
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                                  "poids": 150
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                                  "poids": 150
+                                }
+                              ]
                             }
+                          ],
+                          "clauses_ecartees": [
+                            {
+                              "clause": "Seconde assemblée à 25 % de présence",
+                              "article": "3.87 § 5"
+                            }
+                          ],
+                          "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                          "seuil_concurrence_centimes": 250000,
+                          "seuil_decision": "0193f0a1-7c00-7000-8000-000000000062",
+                          "exercice_debut": "01-01",
+                          "clauses": [
+                            {
+                              "sujet": "quorum_seconde_seance",
+                              "valeur": "25 %",
+                              "texte": "La seconde assemblée exige 25 % de présence."
+                            }
+                          ],
+                          "comptes": {
+                            "roulement_iban": "BE71096123456769",
+                            "reserve_iban": "BE62510007547061",
+                            "piece": "0193f0a1-7c00-7000-8000-000000000097",
+                            "inscrits_le": "2027-01-05T10:00:00+01:00",
+                            "utilisables_le": "2027-01-05"
+                          }
+                        }
+                      ],
+                      "suivant": "curseur-opaque"
+                    }
+                  },
+                  "seuil_vote_hors_de_koprogo": {
+                    "summary": "Autre cas : un seuil voté hors de KoproGo, avec sa marque",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000007",
+                          "effet": "2027-01-01",
+                          "periode_debut": "03-01",
+                          "periode_fin": "03-15",
+                          "cles": [
+                            {
+                              "nom": "Ascenseur",
+                              "lots": [
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                                  "poids": 160
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                                  "poids": 160
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                                  "poids": 160
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                                  "poids": 160
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                                  "poids": 150
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                                  "poids": 150
+                                }
+                              ]
+                            }
+                          ],
+                          "clauses_ecartees": [
+                            {
+                              "clause": "Seconde assemblée à 25 % de présence",
+                              "article": "3.87 § 5"
+                            }
+                          ],
+                          "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                          "seuil_concurrence_centimes": 250000,
+                          "seuil_decision": "0193f0a1-7c00-7000-8000-000000000062",
+                          "exercice_debut": "01-01",
+                          "clauses": [
+                            {
+                              "sujet": "quorum_seconde_seance",
+                              "valeur": "25 %",
+                              "texte": "La seconde assemblée exige 25 % de présence."
+                            }
+                          ],
+                          "comptes": {
+                            "roulement_iban": "BE71096123456769",
+                            "reserve_iban": "BE62510007547061",
+                            "piece": "0193f0a1-7c00-7000-8000-000000000097",
+                            "inscrits_le": "2027-01-05T10:00:00+01:00",
+                            "utilisables_le": "2027-01-05"
+                          }
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000121",
+                          "effet": "2027-05-01",
+                          "periode_debut": "03-01",
+                          "periode_fin": "03-15",
+                          "cles": [
+                            {
+                              "nom": "Ascenseur",
+                              "lots": [
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000040",
+                                  "poids": 160
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000006",
+                                  "poids": 160
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000050",
+                                  "poids": 160
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000051",
+                                  "poids": 160
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000052",
+                                  "poids": 150
+                                },
+                                {
+                                  "lot": "0193f0a1-7c00-7000-8000-000000000053",
+                                  "poids": 150
+                                }
+                              ]
+                            }
+                          ],
+                          "clauses_ecartees": [],
+                          "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                          "seuil_concurrence_centimes": 300000,
+                          "seuil_piece": "0193f0a1-7c00-7000-8000-000000000120",
+                          "seuil_assemblee_le": "2027-04-10",
+                          "exercice_debut": "01-01",
+                          "comptes": {
+                            "roulement_iban": "BE71096123456769",
+                            "reserve_iban": "BE62510007547061",
+                            "piece": "0193f0a1-7c00-7000-8000-000000000097",
+                            "inscrits_le": "2027-01-05T10:00:00+01:00",
+                            "utilisables_le": "2027-01-05"
+                          },
+                          "mentions": [
+                            "assemblee_hors_de_koprogo"
                           ]
                         }
-                      ],
-                      "clauses_ecartees": [
-                        {
-                          "clause": "Seconde assemblée à 25 % de présence",
-                          "article": "3.87 § 5"
-                        }
-                      ],
-                      "piece": "0193f0a1-7c00-7000-8000-000000000057",
-                      "seuil_concurrence_centimes": 250000,
-                      "seuil_decision": "0193f0a1-7c00-7000-8000-000000000062",
-                      "exercice_debut": "01-01",
-                      "clauses": [
-                        {
-                          "sujet": "quorum_seconde_seance",
-                          "valeur": "25 %",
-                          "texte": "La seconde assemblée exige 25 % de présence."
-                        }
-                      ],
-                      "comptes": {
-                        "roulement_iban": "BE71096123456769",
-                        "reserve_iban": "BE62510007547061",
-                        "piece": "0193f0a1-7c00-7000-8000-000000000097",
-                        "inscrits_le": "2027-01-05T10:00:00+01:00",
-                        "utilisables_le": "2027-01-05"
-                      }
+                      ]
                     }
-                  ],
-                  "suivant": "curseur-opaque"
+                  }
                 }
               }
             }
@@ -7557,10 +7864,26 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "etat_change",
-                  "message": "Cet élément a changé depuis votre lecture.",
-                  "action": "Relisez-le, puis recommencez."
+                "examples": {
+                  "etat_change": {
+                    "summary": "Changé depuis la lecture",
+                    "value": {
+                      "code": "etat_change",
+                      "message": "Cet élément a changé depuis votre lecture.",
+                      "action": "Relisez-le, puis recommencez.",
+                      "raison": "etat_change"
+                    }
+                  },
+                  "deja_convoquee": {
+                    "summary": "L'assemblée à remplacer est déjà convoquée",
+                    "value": {
+                      "code": "etat_change",
+                      "raison": "deja_convoquee",
+                      "message": "La convocation de cette assemblée est déjà partie : elle ne se remplace plus.",
+                      "action": "Relisez l'assemblée.",
+                      "regle": "A2"
+                    }
+                  }
                 }
               }
             }
@@ -7625,18 +7948,36 @@
               "schema": {
                 "$ref": "#/components/schemas/AssembleeDemande"
               },
-              "example": {
-                "nature": "ordinaire",
-                "le": "2027-03-12T19:00:00+01:00",
-                "lieu": "Salle communale",
-                "lieu_distant": "https://reunion.exemple.invalid/tilleuls",
-                "urgence": false,
-                "demandeur": "syndic"
+              "examples": {
+                "ordinaire": {
+                  "summary": "L'assemblée ordinaire",
+                  "value": {
+                    "nature": "ordinaire",
+                    "le": "2027-03-12T19:00:00+01:00",
+                    "lieu": "Salle communale",
+                    "lieu_distant": "https://reunion.exemple.invalid/tilleuls",
+                    "urgence": false,
+                    "demandeur": "syndic"
+                  }
+                },
+                "autre_jour": {
+                  "summary": "Autre cas : la seconde séance était trop proche, elle est reportée avant l'envoi",
+                  "value": {
+                    "nature": "seconde_seance",
+                    "le": "2027-04-20T19:00:00+02:00",
+                    "lieu": "Salle communale",
+                    "urgence": false,
+                    "premiere_seance": "0193f0a1-7c00-7000-8000-000000000010",
+                    "demandeur": "syndic",
+                    "raison": "quorum_manque",
+                    "remplace": "0193f0a1-7c00-7000-8000-000000000122"
+                  }
+                }
               }
             }
           }
         },
-        "description": "Une assemblée ordinaire naît avec les points que la loi demande chaque année (G0, G22). Sans syndic, ou après une requête restée sans suite, la personne qui convoque la prépare, puis la tient (M21)."
+        "description": "Une assemblée ordinaire naît avec les points que la loi demande chaque année (G0, G22). Sans syndic, ou après une requête restée sans suite, la personne qui convoque la prépare, puis la tient (M21). Avant l'envoi de la convocation, un autre jour ou un autre lieu se donne par une nouvelle assemblée, avec « remplace » : les points suivent, l'ancienne reste lisible, « remplacee » (A2)."
       },
       "get": {
         "operationId": "get_acps_acp_assemblees",
@@ -7656,65 +7997,106 @@
                 "schema": {
                   "$ref": "#/components/schemas/PageAssemblee"
                 },
-                "example": {
-                  "elements": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000010",
-                      "nature": "ordinaire",
-                      "etat": "close",
-                      "le": "2027-03-12T19:00:00+01:00",
-                      "lieu": "Salle communale",
-                      "tenue_par": {
-                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                        "nom": "Bruno Exemple"
-                      },
-                      "par_moi": false,
-                      "nombre_de_points": 7,
-                      "pv_transmis_le": "2027-03-20T10:00:00+01:00"
-                    }
-                  ],
-                  "propositions": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000012",
-                      "intitule": "Installer un local à vélos",
-                      "motif": "Le hall est encombré.",
-                      "nature": "travaux_parties_communes",
-                      "recue_le": "2027-01-15T10:00:00+01:00",
-                      "au_nom_du_conseil": false,
-                      "inscrite_a": "prochaine_assemblee"
-                    }
-                  ],
-                  "requetes": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000013",
-                      "cosignataires": [
+                "examples": {
+                  "liste": {
+                    "summary": "Les assemblées, les points proposés et les requêtes",
+                    "value": {
+                      "elements": [
                         {
-                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
-                          "nom": "Nadia Exemple"
-                        },
-                        {
-                          "personne": "0193f0a1-7c00-7000-8000-000000000032",
-                          "nom": "Paul Exemple"
-                        }
-                      ],
-                      "points": [
-                        {
-                          "intitule": "Révoquer le syndic",
-                          "nature": "revocation_syndic",
-                          "personne_concernee": {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000010",
+                          "nature": "ordinaire",
+                          "etat": "close",
+                          "le": "2027-03-12T19:00:00+01:00",
+                          "lieu": "Salle communale",
+                          "tenue_par": {
                             "personne": "0193f0a1-7c00-7000-8000-000000000031",
                             "nom": "Bruno Exemple"
-                          }
+                          },
+                          "par_moi": false,
+                          "nombre_de_points": 7,
+                          "pv_transmis_le": "2027-03-20T10:00:00+01:00"
                         }
                       ],
-                      "quotites": 320,
-                      "seuil": 200,
-                      "recommande_recu_le": "2027-01-15",
-                      "convoquer_avant_le": "2027-02-14",
-                      "etat": "en_attente"
+                      "propositions": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000012",
+                          "intitule": "Installer un local à vélos",
+                          "motif": "Le hall est encombré.",
+                          "nature": "travaux_parties_communes",
+                          "recue_le": "2027-01-15T10:00:00+01:00",
+                          "au_nom_du_conseil": false,
+                          "inscrite_a": "prochaine_assemblee"
+                        }
+                      ],
+                      "requetes": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000013",
+                          "cosignataires": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                              "nom": "Nadia Exemple"
+                            },
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                              "nom": "Paul Exemple"
+                            }
+                          ],
+                          "points": [
+                            {
+                              "intitule": "Révoquer le syndic",
+                              "nature": "revocation_syndic",
+                              "personne_concernee": {
+                                "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                                "nom": "Bruno Exemple"
+                              }
+                            }
+                          ],
+                          "quotites": 320,
+                          "seuil": 200,
+                          "recommande_recu_le": "2027-01-15",
+                          "convoquer_avant_le": "2027-02-14",
+                          "etat": "en_attente"
+                        }
+                      ],
+                      "suivant": "curseur-opaque"
                     }
-                  ],
-                  "suivant": "curseur-opaque"
+                  },
+                  "remplacee_avant_l_envoi": {
+                    "summary": "Autre cas : une assemblée reportée avant l'envoi. L'ancienne reste lisible",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000123",
+                          "nature": "seconde_seance",
+                          "etat": "en_preparation",
+                          "le": "2027-04-20T19:00:00+02:00",
+                          "lieu": "Salle communale",
+                          "tenue_par": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                            "nom": "Bruno Exemple"
+                          },
+                          "par_moi": true,
+                          "nombre_de_points": 7
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000122",
+                          "nature": "seconde_seance",
+                          "etat": "remplacee",
+                          "le": "2027-03-20T19:00:00+01:00",
+                          "lieu": "Salle communale",
+                          "tenue_par": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                            "nom": "Bruno Exemple"
+                          },
+                          "par_moi": true,
+                          "remplace_par": "0193f0a1-7c00-7000-8000-000000000123",
+                          "nombre_de_points": 7
+                        }
+                      ],
+                      "propositions": [],
+                      "requetes": []
+                    }
+                  }
                 }
               }
             }
@@ -22778,7 +23160,7 @@
         "name": "Idempotency-Key",
         "in": "header",
         "required": true,
-        "description": "Une clé par geste, tirée par l'écran et gardée jusqu'à la réponse. Même clé, même demande : la même réponse, et rien de plus. Même clé, autre demande : refusée. « avertissement_lu » ne compte pas dans la comparaison, ni l'ordre des champs. Un avertissement à lire n'inscrit rien et n'use pas la clé.",
+        "description": "Une clé par geste, tirée par l'écran et gardée jusqu'à la réponse. Même clé, même demande : le même résultat, code et identifiant, et rien n'est inscrit de plus. Le serveur vérifie d'abord l'accès, puis compose la réponse avec ce que la personne peut lire à ce moment, jamais plus. Elle peut donc être plus courte que la première. Même clé, autre demande : refusée. « avertissement_lu » ne compte pas dans la comparaison, ni l'ordre des champs. Un avertissement à lire n'inscrit rien et n'use pas la clé.",
         "schema": {
           "type": "string",
           "format": "uuid"
@@ -22926,6 +23308,7 @@
             "correction_trop_tard",
             "deja_appele",
             "deja_confirmee",
+            "deja_convoquee",
             "deja_payee",
             "deja_remise",
             "exercice_clos",
@@ -24809,7 +25192,7 @@
             "items": {
               "$ref": "#/components/schemas/Mention"
             },
-            "description": "Ce que cet acte porte : « fondement à préciser », « motif non donné ». Lu par qui lit l'acte. Absent s'il n'y a rien à dire."
+            "description": "Ce que cet acte porte : « fondement à préciser », « motif non donné », « assemblée tenue hors de KoproGo ». Lu par qui lit l'acte. Absent s'il n'y a rien à dire."
           }
         }
       },
@@ -25090,7 +25473,13 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000020",
-            "description": "Le PV qui fixe le seuil, si la décision est antérieure à l'inscription de l'ACP."
+            "description": "Le PV qui fixe le seuil, si la décision est prise hors de KoproGo, avant l'inscription de l'ACP ou après elle (A8). Va avec « seuil_assemblee_le »."
+          },
+          "seuil_assemblee_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-03-13",
+            "description": "Le jour de l'assemblée de ce PV. Attendu avec « seuil_piece », refusé sans lui : « champ_invalide ». L'annonce à tous le dit. Après l'inscription de l'ACP : une ligne sous le champ le dit, sans avertissement, et la règle porte « assemblée tenue hors de KoproGo » (A8)."
           },
           "exercice_debut": {
             "type": "string",
@@ -25206,6 +25595,12 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000020"
+          },
+          "seuil_assemblee_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-03-13",
+            "description": "Le jour de l'assemblée qui a fixé le seuil hors de KoproGo. Présent avec « seuil_piece »."
           },
           "exercice_debut": {
             "type": "string",
@@ -25880,13 +26275,19 @@
               "unanimite_manquee"
             ],
             "example": "quorum_manque",
-            "description": "Attendue d'une seconde séance. Trop proche de la première, elle s'inscrit, et l'avertissement se montre avant d'envoyer la convocation (G5)."
+            "description": "Attendue d'une seconde séance. Trop proche de la première, elle s'inscrit : la première date possible se lit à la préparation, comme une information. L'avertissement se montre avant d'envoyer la convocation (G6, G14)."
           },
           "requete": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000013",
             "description": "La requête restée sans suite. Si un signataire convoque, ses points sont l'ordre du jour, et un autre point avertit d'abord (G3). Exigée du cinquième des quotités qui convoque sans syndic (M7)."
+          },
+          "remplace": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000122",
+            "description": "Une assemblée encore en préparation, que je tiens, et que celle-ci remplace : autre jour, autre lieu (A2). Ses points suivent, dans le même ordre, sans doublon. Rien n'est envoyé. Une assemblée déjà convoquée, tenue ou remplacée : 409 « etat_change »."
           }
         }
       },
@@ -25927,9 +26328,11 @@
               "convoquee",
               "ouverte",
               "quorum_manque",
-              "close"
+              "close",
+              "remplacee"
             ],
-            "example": "en_preparation"
+            "example": "en_preparation",
+            "description": "« remplacee » : une autre l'a remplacée avant l'envoi de sa convocation. Elle se lit encore, et plus rien ne s'y fait (A2)."
           },
           "le": {
             "type": "string",
@@ -25957,6 +26360,12 @@
           "par_moi": {
             "type": "boolean",
             "description": "Vrai si c'est moi qui la tiens."
+          },
+          "remplace_par": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000123",
+            "description": "L'assemblée qui remplace celle-ci. Présent si l'état est « remplacee », et alors seulement."
           },
           "urgence": {
             "type": "boolean",
@@ -27541,7 +27950,7 @@
                 "$ref": "#/components/schemas/DecisionAnterieure"
               }
             ],
-            "description": "Présente : le budget a été voté avant l'inscription de l'ACP."
+            "description": "Présente : le budget a été voté hors de KoproGo, avant l'inscription de l'ACP ou après elle (A8)."
           },
           "decision": {
             "type": "string",
@@ -30082,7 +30491,6 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "adresse",
           "expire_le",
           "ouvertures"
         ],
@@ -30090,7 +30498,7 @@
           "adresse": {
             "type": "string",
             "example": "https://koprogo.exemple.invalid/lien#jeton-fictif",
-            "description": "L'adresse à remettre au notaire. Le jeton est après « # » : le navigateur ne l'envoie ni au serveur, ni dans l'en-tête « Referer »."
+            "description": "L'adresse à remettre au notaire. Le jeton est après « # » : le navigateur ne l'envoie ni au serveur, ni dans l'en-tête « Referer ». Rendue une seule fois, à la création : le serveur n'en garde que l'empreinte. Absente d'une réponse rejouée ; pour une adresse, on remet un nouveau lien."
           },
           "expire_le": {
             "type": "string",
@@ -30461,7 +30869,7 @@
               "comptes_corriges"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo (A8). « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit (A5). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « avoir_rendu » : à la seule personne à qui un avoir est rendu, à chaque fois, même sans lot. Le texte dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en espèces. Ni montant, ni IBAN (C19). « mandat_bientot_echu » : nonante jours avant la fin du mandat de syndic, ou à l'inscription d'un mandat plus court, en tête jusqu'au dernier jour. Jamais si le suivant est déjà inscrit (M2). « mandat_echu » : le lendemain de la fin, s'il n'y a pas de suivant, en tête jusqu'à ce qu'un syndic soit en fonction (M2). Leur courriel ne nomme personne. « comptes_corriges » : une écriture corrective, à chaque personne qui y a une ligne, et à elle seule, même sans lot (C19)."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo, ou d'une assemblée tenue hors de KoproGo (A8). Le texte dit le jour de l'assemblée. « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit (A5). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « avoir_rendu » : à la seule personne à qui un avoir est rendu, à chaque fois, même sans lot. Le texte dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en espèces. Ni montant, ni IBAN (C19). « mandat_bientot_echu » : nonante jours avant la fin du mandat de syndic, ou à l'inscription d'un mandat plus court, en tête jusqu'au dernier jour. Jamais si le suivant est déjà inscrit (M2). « mandat_echu » : le lendemain de la fin, s'il n'y a pas de suivant, en tête jusqu'à ce qu'un syndic soit en fonction (M2). Leur courriel ne nomme personne. « comptes_corriges » : une écriture corrective, à chaque personne qui y a une ligne, et à elle seule, même sans lot (C19)."
           },
           "texte": {
             "type": "string",
@@ -31120,7 +31528,7 @@
               "erreur_de_saisie"
             ],
             "example": "decision",
-            "description": "« decision » : prise dans KoproGo. « decision_anterieure » : prise avant l'inscription de l'ACP, prouvée par la pièce. « erreur_de_saisie » : l'acte inscrit ne dit pas ce que dit sa pièce. Même pièce, avec « motif », sans décision. L'effet est le premier jour du plus ancien exercice ouvert. Tous les copropriétaires sont prévenus (B2)."
+            "description": "« decision » : prise dans KoproGo. « decision_anterieure » : prise hors de KoproGo, avant l'inscription de l'ACP ou dans une assemblée tenue après elle. « piece » est son PV, « decision » dit le jour de l'assemblée et le rang de la décision dans ce PV. Sans l'un des deux : « fondement à préciser ». Assemblée tenue après l'inscription : une ligne sous le champ le dit, sans avertissement, et l'acte porte « assemblée tenue hors de KoproGo » (A8). Dans les deux cas, tous les copropriétaires sont prévenus quand l'acte est validé. « erreur_de_saisie » : l'acte inscrit ne dit pas ce que dit sa pièce. Même pièce, avec « motif », sans décision. L'effet est le premier jour du plus ancien exercice ouvert. Tous les copropriétaires sont prévenus (B2)."
           },
           "decision": {
             "$ref": "#/components/schemas/DecisionVisee"
@@ -31878,7 +32286,7 @@
       "DecisionAnterieure": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Une décision prise avant l'inscription de l'ACP, prouvée par son PV. Elle fonde un budget ou un contrat ; le seuil et l'acte modificatif la citent autrement. Elle ne fonde jamais une délégation ni un pouvoir (A8). L'écran la montre comme antérieure, et tous les copropriétaires en sont prévenus.",
+        "description": "Une décision prise hors de KoproGo, avant l'inscription de l'ACP ou dans une assemblée tenue après elle, prouvée par son PV. Elle fonde un budget ou un contrat ; le seuil et l'acte modificatif la citent autrement. Elle ne fonde jamais une délégation ni un pouvoir (A8). L'écran la montre comme antérieure, ou « assemblée tenue hors de KoproGo », et tous les copropriétaires en sont prévenus.",
         "required": [
           "assemblee_le",
           "intitule",
@@ -33716,9 +34124,11 @@
               "convoquee",
               "ouverte",
               "quorum_manque",
-              "close"
+              "close",
+              "remplacee"
             ],
-            "example": "en_preparation"
+            "example": "en_preparation",
+            "description": "« remplacee » : une autre l'a remplacée avant l'envoi de sa convocation. Elle se lit encore, et plus rien ne s'y fait (A2)."
           },
           "le": {
             "type": "string",
@@ -33736,6 +34146,12 @@
           "par_moi": {
             "type": "boolean",
             "description": "Vrai si c'est moi qui la tiens."
+          },
+          "remplace_par": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000123",
+            "description": "L'assemblée qui remplace celle-ci. Présent si l'état est « remplacee », et alors seulement."
           },
           "nombre_de_points": {
             "type": "integer",
