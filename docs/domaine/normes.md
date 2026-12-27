@@ -1,6 +1,7 @@
 # KoproGo, registre des normes
 
-- **Statut** : à relire par un juriste ou un syndic en exercice.
+- **Statut** : lu à la source. Aucun professionnel et aucun juriste ne l'a relu. Qui relit, et quand : le
+  [tri en trois groupes](modele-de-domaine.md#qui-répond-et-quand) du modèle.
 - **Date** : 2026-12-24
 - **Rôle** : la seule source légale du produit. Une règle qui n'est pas ici, ou
   qui n'y est pas « lue à la source », ne se code pas comme une obligation.

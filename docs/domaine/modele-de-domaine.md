@@ -2,8 +2,9 @@
 
 - **Statut** : signé par @gilmry le 2026-12-24, puis précisé le même jour par quatorze décisions du PO (D1 à
   D14, dans [validation.md](../conception/validation.md)) et par trois droits (T10, G3, S1). Le 2026-12-26,
-  @gilmry a relu huit points : voir « Décidé par le PO le 2026-12-26 », ci-dessous. La relecture par un
-  juriste et par un comptable reste à faire.
+  @gilmry a relu huit points : voir « Décidé par le PO le 2026-12-26 », ci-dessous. Le 2026-12-27, il a
+  décidé qui relit quoi, et quand : voir le [tri en trois groupes](#qui-répond-et-quand). Aucun
+  professionnel et aucun juriste n'a encore relu ces règles.
 - **Date** : 2026-12-24
 - **Objet** : le jumeau numérique d'une association de copropriétaires belge.
 
@@ -19,8 +20,11 @@ Chaque règle porte sa source :
   calculer. Acceptée par délégation du PO le 2026-12-24. Chacune dit qui doit encore la confirmer,
   un comptable ou un juriste.
 - **Loi** : lue dans le Code civil, Livre 3, version du 16 février 2026. Le détail
-  et les sources sont dans [normes.md](normes.md). À confirmer par un juriste ou un
-  syndic en exercice avant d'être codée.
+  et les sources sont dans [normes.md](normes.md). Lue ne veut pas dire relue : la
+  question 22 du § 13 reste posée.
+
+Partout dans ce modèle, « à confirmer par un juriste » ou « par un comptable » se lit selon le
+[tri en trois groupes](#qui-répond-et-quand) du § 13, qui dit qui répond et avant quel moment.
 
 **Décidé par le PO le 2026-12-26** :
 
@@ -33,9 +37,9 @@ Chaque règle porte sa source :
   fonction constate dès que son titre est inscrit.
 - **Le reste des choix décidés par délégation** est accepté comme base de travail. Le PO ne les a pas validés
   un par un, et peut revenir sur chacun.
-- **Réserves** : un juriste et un comptable relisent avant toute donnée réelle. Le juriste confirme quatre
-  lectures (son propre vote, les appels d'un lot, l'adresse pour un recommandé, les participants sans
-  successeur), la lecture des relevés bancaires et l'effacement d'une pièce. Le comptable confirme la lecture
+- **Réserves** : elles suivent depuis le 2026-12-27 le [tri en trois groupes](#qui-répond-et-quand). Points
+  réservés le 2026-12-26, pour le juriste : quatre lectures (son propre vote, les appels d'un lot, l'adresse
+  pour un recommandé, les participants sans successeur), la lecture des relevés bancaires et l'effacement d'une pièce ; pour le comptable : la lecture
   des relevés bancaires, l'exercice clos et la reprise figée.
 - **Le passage au code n'est pas accordé.** Il demande un accord séparé.
 
@@ -1399,140 +1403,234 @@ L'économie circulaire est modélisée à part, pour après la 0.1.0. La
 - **K4.** Retirer une brique ne change rien au noyau, et un test le prouve.
   (Proposé)
 
-## 13. Pour le juriste
+## 13. Questions de droit
+
+### Qui répond, et quand
+
+Le PO a remplacé le 2026-12-27 la relecture obligatoire par un juriste et un comptable par ce tri
+([PROJET.md](../../PROJET.md), « Avis sur les règles »).
+
+| Groupe | Ce qu'il contient | Qui répond | Avant quoi |
+|---|---|---|---|
+| **A** | Les usages du métier | Les utilisateurs, pendant le pilote | Rien ne bloque |
+| **B** | Ce qui peut faire annuler une assemblée ou un acte, ou fausser la dette d'une personne | Un syndic professionnel ou un comptable du pilote ; un juriste seulement s'il reste un doute | L'usage réel de la règle |
+| **C** | L'effacement, les durées de garde, l'hébergement, les données personnelles | L'ASBL | Toute donnée réelle |
+
+- **Dans le doute**, une question va au groupe le plus prudent : C avant B, B avant A. Si elle touche à deux
+  groupes, sa ligne le dit, et chaque part attend sa réponse.
+- **L'argent.** Une question qui change ce qu'une personne doit, ou à qui l'argent revient, n'est pas un simple
+  usage : elle est en B. La décision du PO ne nomme pas ce cas. C'est un choix de l'Analyste, que le PO peut
+  revoir.
+- **Aucune question numérotée n'est en A** : toutes touchent à un droit, à l'argent ou à des données
+  personnelles. Le groupe A reçoit ce que les utilisateurs remonteront.
+- **Une mention sans question** suit le groupe de son objet. La lecture des relevés bancaires (T9, M22) est
+  en C.
+- Être classée ne répond à aucune question. Elles sont toutes ouvertes.
+
+### Les questions
 
 La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
 
 1. Que peut faire un syndic dont le mandat est échu ? (M2, M3)
+   - **B.** Les actes faits après l'échéance, convocation comprise, en dépendent.
 2. L'encodage par un comptable du cabinet est-il une délégation au sens de
    l'article 3.89, § 6 ? (T4 bis)
+   - **B.** Un acte préparé sans l'accord requis pourrait être contesté.
 3. Que peut encore consulter un syndic sortant, et combien de temps ? (M5)
+   - **C.** C'est une durée d'accès à des données de personnes.
 4. Combien de temps garder dans un PV le nom de ceux qui ont voté contre, malgré une
    demande d'effacement ? Que faut-il en dire à la personne qui a demandé l'effacement ? (A5, G12)
+   - **C.** C'est un effacement et une durée de garde.
 5. Un lot dont la participation est suspendue compte-t-il dans le total du quorum ?
    Des indivisaires comptent-ils pour une tête ? (B3, G5)
+   - **B.** Le quorum en dépend.
 6. Le plafonnement des voix joue-t-il quand l'unanimité est requise ? (G7)
+   - **B.** Le résultat d'un vote en dépend.
 7. Un copropriétaire seul présent, avec plus de trois quarts des quotités, atteint le
    quorum. Mais nul autre n'est là : le plafonnement lui laisse zéro voix. Peut-on
    décider quelque chose ? (G5, G7)
+   - **B.** Le quorum et le résultat d'un vote en dépendent.
 8. « Majorité des deux tiers » : deux tiers exactement suffisent-ils ? (G9)
+   - **B.** La majorité atteinte ou non en dépend.
 9. Sans syndic, la personne qui a convoqué peut-elle noter la séance et transmettre le
    PV, même si elle est candidate ? (M21)
+   - **B.** La validité de la séance et du PV en dépend.
 10. Le dossier de vente contient-il les six informations et les quatre relevés attendus,
     et la liste des participants pour le notaire ? (C7, B9)
+    - **C.** La liste des participants donne des données personnelles. Le contenu du dossier est en B.
 11. L'administrateur lit l'acte de vente pour confirmer le titulaire. L'écran conseille de
     masquer le prix. Faut-il l'imposer, et l'avis du notaire suffit-il ? (S1)
+    - **C.** L'acte de vente porte des données personnelles. La preuve par l'avis du notaire est en B.
 12. Une proposition « du conseil » demande-t-elle une décision du conseil, ou un membre
     suffit-il ? (G23)
+    - **B.** Un point mal proposé peut fragiliser la décision prise.
 13. Une décision prise avant l'inscription, prouvée par son PV, suffit-elle pour appeler des
     fonds sur un budget ou signer un contrat ? (A8)
+    - **B.** Un appel de fonds ou un contrat reposerait sur cette décision.
 14. Le cinquième des quotités se prouve-t-il par une requête signée ? (M7)
+    - **B.** La convocation demandée par requête en dépend.
 15. Peut-on fermer à la partie adverse, même syndic ou commissaire, tout ce qui touche à son
     procès ? (C15)
+    - **C.** Les pièces d'un procès parlent de personnes. Le droit de les fermer à un syndic ou à un commissaire est
+      en B.
 16. Quand la présence à l'ouverture était fausse, les votes tombent-ils avec le quorum ? Une seconde
     correction peut-elle les faire revenir, avant le dépôt du PV signé ? (G17)
+    - **B.** Le quorum et les votes en dépendent.
 17. L'acte modificatif doit-il dire de quels lots viennent les nouveaux ? (B2)
+    - **B.** La validité de l'acte modificatif en dépend.
 18. Citer les copropriétaires par un identifiant suffit-il dans un acte ? (A5)
+    - **C.** Il s'agit de nommer ou non une personne dans un acte gardé. La validité de l'acte est en B.
 19. Peut-on garder et montrer à chacun le vote noté à son nom, après la transmission du PV ?
     Combien de temps ? (G12, A5)
+    - **C.** C'est une donnée personnelle, et une durée de garde.
 20. Un copropriétaire qui doit plusieurs sommes peut-il choisir celle que son paiement
     éteint ? Le modèle impose la plus ancienne. (C19)
+    - **B.** La dette éteinte change ce que la personne doit encore.
 21. L'ancien copropriétaire garde-t-il l'accès à son décompte, et jusqu'à quand ? (C8)
+    - **C.** C'est une durée d'accès à des données de personnes.
 22. Les règles marquées « Loi » sont-elles exactes et complètes ?
+    - **B.** Elle couvre surtout l'assemblée, les actes et l'argent. Une règle sur des données personnelles est en C.
 23. La « date certaine du transfert » est-elle celle du compromis ou celle de l'acte ? Le modèle
     prend l'acte. (C13)
+    - **B.** Qui vote et qui paie en dépend.
 24. Des travaux votés entre le compromis et l'acte, sans procuration de l'acheteur, sont-ils bien
     au vendeur ? L'appel peut-il partir au nom du vendeur après l'acte ? Avec procuration, peut-on faire passer à
     l'acheteur un appel déjà envoyé au vendeur ? (C13)
+    - **B.** Elle dit qui, du vendeur ou de l'acheteur, doit payer.
 25. L'ACP peut-elle ignorer l'accord contraire entre vendeur et acheteur ? Que peut-elle réclamer,
     et à qui, si l'un d'eux ne paie pas ? (C13)
+    - **B.** Elle dit à qui l'ACP peut réclamer.
 26. La part de réserve d'un appel ordinaire suit-elle celui qui a été appelé, même si le budget a
     été voté entre le compromis et l'acte ? (C13)
+    - **B.** Elle dit qui doit la part de réserve.
 27. La loi rend au vendeur la part de roulement de la période où il ne jouit plus du lot. Rendre
     toute sa part permanente à l'acte, puis partager les charges à la clôture, y répond-il ? (C8)
+    - **B.** Elle change le décompte du vendeur et de l'acheteur.
 28. Une assemblée tenue le jour du compromis ou de l'acte compte-t-elle comme tenue entre les deux,
     même si l'acte a été signé avant elle ce jour-là ? (C13)
+    - **B.** Elle dit qui paie ce que cette assemblée a voté.
 29. Le mandataire d'un lot change après la convocation. Le nouveau vote-t-il sans être convoqué
     lui-même ? (B3)
+    - **B.** La convocation et le vote en dépendent.
 30. Un appel au nom du seul mandataire, ou du premier titulaire inscrit, engage-t-il les autres
     titulaires, en indivision comme en usufruit ? (C5, B4)
+    - **B.** Elle dit qui est tenu de payer l'appel.
 31. Un appel envoyé le jour même de l'acte est-il à l'acheteur ? Un acte conservatoire du syndic ou un
     jugement, entre le compromis et l'acte, suit-il la seule date de la demande de paiement ? (C13)
+    - **B.** Elle dit qui, du vendeur ou de l'acheteur, doit payer.
 32. L'exercice qui contient le cinquième anniversaire de la réception provisoire est-il bien le premier
     où la réserve est due ? (C2)
+    - **B.** L'obligation de la réserve, et donc le montant appelé, en dépend.
 33. Une vente confirmée avec une erreur de date ou de procuration peut-elle se régler entre vendeur et
     acheteur seulement, ou l'ACP doit-elle corriger son décompte ? (C8)
+    - **B.** Elle change ce que vendeur et acheteur doivent.
 34. Vendeur et acheteur peuvent-ils lire tous deux les dates et les procurations retenues ? Quand la
     procuration déclarée diffère de celles inscrites, laquelle fait foi ? (C13)
+    - **C.** Chacun lirait des données de l'autre. La procuration qui fait foi est en B.
 35. Quand l'acheteur inscrit ou ses droits étaient faux, le transfert peut-il ne valoir qu'au jour de
     l'acte rectificatif ? Les votes et les appels d'avant restent-ils valables, et qui les doit ? (C8)
+    - **B.** Des votes et des dettes en dépendent.
 36. Garder cinq ans la trace des gestes de la commande du serveur et des gestes sur les fiches, est-ce la
     bonne durée ? (A5, S5)
+    - **C.** C'est une durée de garde.
 37. Une vente est apprise après la clôture. L'ACP peut-elle laisser l'exercice clos au vendeur, lui
     réclamer encore ses appels impayés, et laisser vendeur et acheteur régler cette partie entre eux ? (C8)
+    - **B.** Elle change ce que vendeur et acheteur doivent.
 38. Sans syndic en fonction, une vente attend d'être constatée. Qui convoquer entre-temps, et les votes émis
     avant ce constat restent-ils valables ? (C8)
+    - **B.** La convocation et les votes en dépendent.
 39. Les premiers titulaires d'un lot étaient mal inscrits. Les votes émis et les actes validés entre-temps
     restent-ils valables ? Après une clôture, peut-on laisser les personnes régler l'argent entre elles ?
     (C8)
+    - **B.** Des votes, des actes et des dettes en dépendent.
 40. Une erreur de recopie de l'acte de base peut-elle se corriger sur la même pièce, sans décision de
     l'assemblée ? (B2)
+    - **B.** La validité de l'acte de base et les parts de chacun en dépendent.
 41. Le contenu d'une pièce déposée à tort peut-il s'effacer, quand un acte validé la cite ? Suffit-il d'en
     garder l'empreinte, la date et la trace ? (A1, S5)
+    - **C.** C'est un effacement. La valeur de l'acte qui cite la pièce est en B.
 42. Un copropriétaire peut-il retirer sans écrit son accord pour être convoqué autrement que par recommandé ?
     Une convocation déjà partie reste-t-elle valable ? (G2)
+    - **B.** La validité de la convocation en dépend.
 43. Un bulletin blanc ou nul peut-il se noter comme une abstention, alors que le PV nomme ceux qui se sont
     abstenus ? Le PV doit-il les distinguer ? (G10, G12)
+    - **B.** Le contenu du PV en dépend.
 44. L'assemblée a voté un mandat de syndic de plus de trois ans. Le titre vaut-il pour trois ans, ou faut-il une
     nouvelle décision ? (M1, T10)
+    - **B.** Le mandat du syndic, et ce qu'il fait ensuite, en dépendent.
 45. Le dossier remis au successeur ou au président de la dernière assemblée doit-il contenir les adresses des
     participants ? La loi parle de l'ensemble du dossier de la gestion, sans citer cette liste. (M6)
+    - **C.** Les adresses sont des données personnelles.
 46. Sans syndic, la personne qui convoque au nom du conseil, ou le président de la dernière assemblée, peut-elle
     lire l'adresse de ceux à qui poster un recommandé ? (M7, M21)
+    - **C.** Les adresses sont des données personnelles. La convocation par recommandé est en B.
 47. Une personne n'a plus de titre, mais reste le mandataire désigné d'un lot. Peut-on refuser d'effacer ses
     données tant que cette désignation dure ? Et si aucun autre mandataire n'est désigné ? Peut-elle
     renoncer seule, et comment ? (A5, B3)
+    - **C.** C'est un refus d'effacement. La fin de la désignation est en B.
 48. La désignation d'un mandataire finit-elle d'elle-même quand le lot change de mains, dans les trois cas de
     B3 ? La procuration qu'il a donnée avant vaut-elle encore à l'assemblée ? (B3, G19)
+    - **B.** La convocation et la procuration en dépendent.
 49. Le vendeur, ou le mandataire du lot, a voté entre le jour de l'acte et la confirmation de la vente. Ce vote
     est-il valable ? Le PV signé, lui, ne change pas. (A1, B3, C8)
+    - **B.** La validité du vote en dépend.
 50. Une personne n'a pas de titre à son nom, mais représente une société dans un titre en cours ou à venir. Peut-on
     refuser d'effacer ses données jusqu'à la fin de ce titre ? Les copropriétaires peuvent-ils être prévenus de son
     accès fermé ou de son nom corrigé, comme pour un syndic en personne ? (A5, S5, T8)
+    - **C.** C'est un refus d'effacement, et une annonce sur une personne.
 51. Un syndic dont le mandat est échu garde des pouvoirs tant qu'aucun successeur n'est en fonction. Peut-on refuser
     d'effacer ses données pendant ce temps ? (A5, M2)
+    - **C.** C'est un refus d'effacement.
 
-## 14. Pour le comptable
+## 14. Questions de comptes
+
+Mêmes groupes qu'au § 13. Presque toutes changent ce qu'une personne doit : elles sont en B.
 
 1. Une charge compte-t-elle dès sa validation, et peut-on clore avec une charge impayée ? (C19)
+   - **B.** L'écart de clôture réclamé à chacun en dépend.
 2. Le roulement permanent est-il la bonne base à la vente ? Faut-il en exclure l'argent reçu sans
    lot depuis la dernière clôture ? (C8)
+   - **B.** Le montant rendu au vendeur et appelé à l'acheteur en dépend.
 3. À la reprise, où lire le roulement permanent, et à qui rendre l'écart d'avant ? Que faire des
    travaux déjà appelés et pas encore facturés ? (C8)
+   - **B.** Les montants rendus ou réclamés après la reprise en dépendent.
 4. L'écart des travaux peut-il attendre leur fin, sur plusieurs exercices ? Le surplus va-t-il à ceux
    qui ont été appelés, et le manque au titulaire du jour ? (C19)
+   - **B.** Elle dit qui reçoit le surplus et qui paie le manque.
 5. Une charge va-t-elle à l'exercice de sa date, ou à celui de la période qu'elle couvre ? (C19)
+   - **B.** L'exercice choisi change qui paie, surtout après une vente.
 6. Où passe la limite entre charge ordinaire et extraordinaire, surtout pour une réparation
    urgente ? (C13)
+   - **B.** La limite dit qui, du vendeur ou de l'acheteur, paie.
 7. Pour la réserve minimum, le repli sur le budget proposé convient-il, et que prendre quand
    l'exercice précédent n'est pas fini ? (C2)
+   - **B.** Le montant appelé pour la réserve en dépend.
 8. Les autres règles marquées « à confirmer par un comptable » sont-elles exactes ? (C3, C16, C19,
    C20)
+   - **B.** Ces règles tiennent les soldes. La lecture des pièces des comptes est en C.
 9. L'écart d'une charge née d'un acte conservatoire ou d'un jugement se fait-il à la clôture de son
    exercice ? Une charge payée se corrige-t-elle par une note de crédit, à la date de celle-ci ? (C19)
+   - **B.** L'écart réclamé à chacun en dépend.
 10. Une vente confirmée avec une erreur : les comptes de l'ACP peuvent-ils rester tels quels, ou
     faut-il une écriture de correction, et à quelle date ? (C8)
+    - **B.** Le décompte du vendeur et de l'acheteur en dépend.
 11. Une vente confirmée après une clôture peut-elle ne se partager qu'à partir du plus ancien exercice
     ouvert ? Faut-il la clôture bloquée tant qu'une vente attend, et une reprise figée dès la première
     clôture ou la première vente ? (C8, C20)
+    - **B.** Le partage entre vendeur et acheteur en dépend.
 12. Quand les premiers titulaires sont corrigés, le solde de départ, les appels et les charges peuvent-ils
     passer à la bonne personne, sans toucher au roulement ? (C8)
+    - **B.** Elle déplace des dettes d'une personne à une autre.
 13. Une note de crédit reçue après la clôture revient-elle bien à qui avait porté la charge, même s'il a
     vendu ? (C19)
+    - **B.** Elle dit à qui l'argent revient.
 14. Des quotités mal recopiées peuvent-elles ne se corriger que depuis le plus ancien exercice ouvert, sans
     reprendre la part de réserve déjà appelée ? (B2)
+    - **B.** La part de chacun en dépend.
 15. Une somme due sans appel, comme un solde de départ ou un écart de clôture, est-elle payable tout de suite,
     sans date limite ? Suffit-il de la montrer à part dans l'appel suivant ? (C19)
+    - **B.** Elle dit quand la dette est à payer. La façon de la montrer, seule, serait en A.
 16. Un avoir se rend-il au compte d'où l'argent est venu, et à un autre sur demande confirmée ? Que garder comme
     pièce ? Pour contrôler, suffit-il au commissaire et au comptable externe de lire le montant, la date, le
     libellé, qu'une pièce existe et, pour un autre compte, que la demande a été confirmée ? (C19, T9)
+    - **C.** La pièce porte un compte bancaire, donnée personnelle. Le compte où rendre l'avoir est en B.
