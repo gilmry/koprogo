@@ -156,3 +156,18 @@
 - **ADR 0067** : le statut dit que le troisième amendement attend la signature du PO.
 - **Gate** : un contrôle, `litiges_mal_dits`, écrit rouge d'abord, puis éprouvé par onze défauts remis.
 - **Pas fait** : ni modèle, ni PRD, ni story, ni maquette, ni fiche des données personnelles touchés. Rien n'est poussé.
+
+## Onzième passe : fin de mandat, litiges corrigés et effacement simple
+
+- **Autorisé par** : la session principale. Base : `b790bf34`. La fin du mandat par deux administratrices suit une décision du PO ; le reste est décidé par
+  délégation.
+- **Contrat** : la clôture d'un titre se prépare et se confirme ; un jugement dit à part l'issue et l'effet ; un litige se corrige et peut citer celui d'avant
+  ; la preuve
+  ne dit que rang, date et empreinte ([ADR 0068](../adr/0068-contrat-d-api-materialise.md#vingt-troisième-amendement-du-2026-12-27)). Toujours 80 points d'API.
+- **Retiré** : la décision attaquée, l'échéance liée aux litiges et sa table. Les observations s'effacent au PV transmis, au plus tard quatre mois après
+  l'assemblée. Une
+  ligne « PV transmis » au journal suffit ([ADR 0071](../adr/0071-livraison-a-sluis.md#dixième-amendement-du-2026-12-27)).
+- **Modèle** : une seule ligne ajoutée, dans la table des avertissements.
+- **ADR 0067**, troisième amendement : forme de ce qui est haché, version de la clé des empreintes, vérification par un expert ou un juge. **À signer par le PO.**
+- **Gate** : `litiges_mal_dits` et `dossiers_mal_montres` suivent la règle neuve, écrits rouges d'abord, puis éprouvés par des défauts remis.
+- **Pas fait** : PRD, `securite.md`, stories et maquette. Rien n'est poussé.

@@ -283,8 +283,8 @@ l'avis de l'architecte sécurité. Les lectures ouvertes sont alors vingt : le P
    la passation désigne. Elle se ferme dès qu'un syndic est en fonction.
 3. **La commune entre homonymes** (A5). Pour l'administratrice seule, et seulement si la recherche rend plusieurs personnes du même
    nom.
-4. **Le nom d'un acte dont la preuve est rompue** (A1). Le rang, le type et le jour vont à qui lit la preuve. Le nom passe par la
-   fonction qui ouvre l'acte lui-même, C15 comprise. Si elle refuse, le nom est absent.
+4. **Le nom d'un acte dont la preuve est rompue** (A1). **Remplacé** le 2026-12-27 : la preuve ne rend plus aucun nom,
+   seulement le rang et la date ([ADR 0068](0068-contrat-d-api-materialise.md#vingt-troisième-amendement-du-2026-12-27)).
 5. **La pièce d'un remboursement vers un autre compte** (C19). Elle montre un IBAN : ni le conseil, ni le commissaire ne l'ouvrent. Ils
    lisent qu'elle existe, et que le syndic dit avoir confirmé la demande.
 6. **L'effacement réussi ferme les accès** de la personne dans la même transaction. **Geste sensible** : la liste est celle de

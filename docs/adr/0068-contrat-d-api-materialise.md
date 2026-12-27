@@ -5,8 +5,8 @@
   délégation, sauf D11 et D13 dans le premier, décidées par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
-  Le quatorzième dit ce que le PO a retiré. Du quinzième au vingt-deuxième, du 2026-12-27, ils sont décidés
-  par délégation ; le dix-septième suit deux décisions du PO
+  Le quatorzième dit ce que le PO a retiré. Du quinzième au vingt-troisième, du 2026-12-27, ils sont décidés
+  par délégation ; le dix-septième suit deux décisions du PO, et le vingt-troisième une
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -526,9 +526,9 @@ Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD 
 1. **Ce qui se lit en tenant la séance** s'arrête au PV transmis, et suit la personne qui la tient au moment de la lecture : `observations_occupants`,
    `resultat_avec_ces_voix`, et la trace de quatre situations de « resultat_du_vote ». Rien dans la réponse n'explique leur absence (G11, G21, § 13).
 2. **Ces quatre situations sont une liste lue par la machine**, `x-tenue-de-seance` du schéma `AvertissementLu`. Le cas et la situation comptent ensemble.
-3. **`sans_droit` a sa forme**, `VoixSansDroit` : la personne ou le lot, les voix écartées, la règle. Aucun champ ne porte le sens d'un vote, quel qu'il soit. Un vote contre
+3. **`sans_droit` a sa forme**, `VoixSansDroit` : la personne ou le lot, les voix écartées, la règle. KoproGo n'y affiche pas le sens du vote. Un vote contre
    ou une abstention est dans `nommes`, comme les autres (G12).
-4. **Un litige peut citer la décision qu'il attaque**, `decision_attaquee`, facultatif. C'est ce qui dit qu'un procès est en cours pour une assemblée (G15, G21).
+4. **Retiré** : un litige ne cite pas la décision qu'il attaque. Le jugement la cite (A7, vingt-troisième amendement).
 5. **`GET /moi/donnees`** dit la base de chaque sorte, « (proposé) » tant qu'elle n'est pas validée. Il ajoute la sorte « avertissements », et la personne qui convoque sans
    syndic parmi les lecteurs de l'identité (FR-045).
 6. **`MonAvertissement`** est une forme à part : `situations` peut y manquer, ce que `AvertissementLu` interdit. Il reste alors l'acte, le cas et le moment.
@@ -538,12 +538,6 @@ Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD 
 |---|---|---|
 | Un champ facultatif dans `sans_droit` | tout au même endroit | deux règles pour un même vote |
 | **Dans `nommes` seulement (retenu)** | une seule règle pour tous (G12) | deux listes à lire |
-
-| Comment savoir qu'une décision est attaquée ? | Pour | Contre |
-|---|---|---|
-| Le jugement seul | aucun champ de plus | trop tard : il arrive à la fin du procès |
-| Tout litige en cours de l'ACP | aucun champ de plus | garde un texte pour un procès sans rapport |
-| **Le litige cite la décision (retenu)** | exact | la personne doit la choisir |
 
 **Tests à écrire** avec l'incrément.
 
@@ -556,11 +550,11 @@ Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD 
 | « procuration_en_trop » au quorum, après le PV | la trace, avec l'acte | filtrer sur la situation seule |
 | Vote sans droit : pour, contre, abstention, blanc | `sans_droit` de même forme les quatre fois ; `nommes` pour contre et abstention | ajouter le choix |
 | « Toutes mes données » de qui a tenu la séance, avant puis après le PV | phrases ; puis acte, cas et moment | rendre une liste vide ; garder la phrase |
-| Litige qui cite la décision d'une autre ACP | 404, comme tout objet d'une autre ACP | ne pas vérifier l'ACP |
 
 ## Vingt-deuxième amendement du 2026-12-27
 
-Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD sur la fin d'un litige (C15, G15, G21, FR-027). Toujours **80 points d'API**, aucun droit de plus.
+Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD sur la fin d'un litige (C15, G15, FR-027). Toujours **80 points d'API**, aucun
+droit de plus.
 
 1. **`POST /acps/{acp}/litiges` prend trois formes** : un litige, sa fin sans jugement (`FinDeLitigeDemande`), l'annulation d'une fin (`AnnulationDeFinDemande`). Une fin se
    corrige par une autre, avec `remplace` (A2). Seul le syndic inscrit, comme avant.
@@ -568,8 +562,9 @@ Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD 
 3. **Deux refus, cas 4** : jour à venir, 422 « jour_a_venir » ; litige déjà terminé, 409 `etat_change`, « litige_termine ». Une fin qui n'est plus en vigueur ne s'annule
    ni ne se remplace : 409 `etat_change`.
 4. **En lecture** : `issue` a une valeur de plus, « termine_sans_jugement ». `fins` et `jugements` montrent chaque acte, avec son jour, son dépôt, son état, et celui qui le remplace.
-5. **Un jugement** est toujours accepté sur un litige terminé sans jugement, et remplace sa fin. `remplace` corrige un jugement inscrit par erreur, sur la même
-   décision ou le même litige. L'administratrice ne cite ainsi qu'un jugement qu'elle a inscrit ; tout autre : 404. Sur un litige déjà jugé, sans `remplace` : 409 `etat_change`,
+5. **Un jugement** est toujours accepté sur un litige terminé sans jugement, et remplace sa fin. `remplace` corrige un jugement inscrit par erreur, même
+   sur une autre décision ou un autre litige. L'administratrice ne cite ainsi qu'un jugement qu'elle a inscrit ; tout autre : 404. Sur un litige déjà jugé,
+   sans `remplace` : 409 `etat_change`,
    la même réponse pour tous.
 6. **La partie adverse** ne reçoit ni `pieces`, ni `mentions`, ni `avertissements`, sur le litige, sa fin et ses jugements. La liste est lue par la machine, `x-partie-adverse`. La
    réponse a la même forme, que ces éléments existent ou non. Ils manquent toujours dans le dossier de vente.
@@ -599,7 +594,63 @@ Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD 
 | La même demande de l'administratrice, sur un litige en cours, puis terminé sans jugement | deux réponses de même forme, sans rien du litige | dire que la fin est remplacée |
 | `remplace` de l'administratrice sur un jugement du syndic, puis sur un identifiant inconnu | le même 404 | dire « ce n'est pas le vôtre » |
 | Litige et fin avec pièce, puis sans, lus par la partie adverse, copropriétaire puis membre du conseil | la même forme, sans aucun champ de `x-partie-adverse` | rendre une liste vide ; ne filtrer que le litige ; ne regarder que le titre |
-| La même personne : liste des pièces, ouverture d'une pièce de la fin déposée sans `litige`, dossier d'une passation, réponse rejouée | rien ; 404 ; rien ; rien | ne filtrer que `GET /litiges` ; ne suivre que le champ `litige` de la pièce |
+| La même personne : liste des pièces, ouverture d'une pièce privée de la fin déposée sans `litige`, dossier d'une passation, réponse rejouée | rien ; 404 ; rien ; rien | ne filtrer que `GET /litiges` ; ne suivre que le champ `litige` de la pièce |
 | Dossier d'une vente dont le vendeur est la partie adverse | ni partie adverse, ni pièce, ni marque, ni avertissement | rendre le litige tel que le syndic le lit |
 | Fin inscrite, annulée, remplacée | aucune annonce, et aucune part ne change | annoncer comme une action |
 | Fin inscrite par la copropriétaire, puis par l'administratrice ; litige d'une autre ACP | 403, 403, 404 | ne garder que la forme « litige » |
+
+## Vingt-troisième amendement du 2026-12-27
+
+La fin du mandat du syndic en place par deux administratrices suit une décision du PO (T10). Le reste, forme comprise, est décidé **par délégation du PO**. Il
+accorde
+le contrat au modèle sur les mandats, les litiges et la preuve. Toujours **80 points d'API**, aucun droit de plus.
+
+1. **Fin du mandat du syndic en place** : `POST /acps/{acp}/titres/{titre}/cloture`, avec `preparer`, puis `a_confirmer`. Le serveur cherche la décision qui
+   révoque. « Sans
+   quorum » ou « adoptée selon le PV » : ces deux gestes, sinon 403 « titre_par_une_seule_personne ». La fin préparée se lit dans `fin_a_confirmer`, par
+   l'administratrice.
+2. **Un avertissement de plus**, « fin_de_mandat », quatre situations. Vingt-deux actes, vingt-six routes.
+3. **Refus**, tous déjà connus : « seul_le_juge », « sans_decision », « pv_signe_absent », « refuse_selon_le_pv », « titre_pour_soi », «
+   titre_prepare_par_la_meme_personne »,
+   et 409 `etat_change` si le mandat a fini autrement.
+4. **Jugement** : `issue` va avec le litige, `effet` avec la décision, les deux ensemble si le juge fait les deux. Aucun ne se déduit de l'autre (A7, C15).
+5. **Litige corrigé** : `remplace` sur `POST /acps/{acp}/litiges`. En lecture, `etat` et `remplace_par`. Le premier n'a plus ni issue, ni fin, ni jugement, ni pièce.
+6. **Recours** : un litige de plus, avec `litige_d_avant`, facultatif. La dernière issue par jugement vaut pour les parts des deux (C14).
+7. **Écriture corrective** : une origine de plus, « issue_d_un_proces ». Une charge cite déjà son litige : c'est ce qui dit quels frais corriger (C14, C19).
+8. **Pièces** : une pièce faite pour un litige est privée. Une pièce déjà commune reste lisible par tous, et `litige` y est dans `x-partie-adverse`.
+9. **Preuve** : la première entrée touchée a un rang et une date ; la dernière, un rang, une date et une empreinte. Type, nom, auteur, version et acte sont
+   retirés (A1).
+10. **Annonces** : « fin_de_mandat_a_confirmer » et « decision_retablie ».
+
+| Où mettre fin au mandat ? | Pour | Contre |
+|---|---|---|
+| Une route neuve | un seul corps par route | dépasse les 80 points d'API |
+| La confirmation du titre du remplaçant | un geste de moins | le mandat peut finir sans remplaçant (M7) |
+| **La clôture du titre (retenu)** | la route qui clôt déjà un titre, et son annonce | deux gestes sur une même route |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Séance sans quorum du 12 mars 2027, fin préparée le 16, confirmée par une autre administratrice le 20 | syndic jusqu'au 20 compris ; dossier lu jusqu'au 18 juin | finir au jour voté ; finir à la préparation |
+| Jour voté : 31 mars ; confirmée le 20 | syndic jusqu'au 31 compris | prendre toujours le jour de la confirmation |
+| Confirmée par : qui a préparé ; qui a tenu la séance ; le syndic en place ; la personne élue ; le représentant de chacun : un test chacun | 403, le mandat continue | comparer le titre, et non la personne ; oublier le représentant |
+| Le syndic en place, administrateur, prépare sa propre fin | acceptée ; une autre personne confirme | la refuser |
+| Révocation sans quorum, envoyée sans `preparer` | 403 « titre_par_une_seule_personne », rien n'est clos | croire la demande |
+| Séance qui élit un autre syndic sans révoquer ; PV signé absent ; « refusé selon le PV » ; syndic nommé par un juge : un test chacun | 422, avec sa raison | chercher une élection ; ne pas lire le PV |
+| Confirmation et paiement du syndic en même temps, dans les deux ordres, le même jour | les deux s'inscrivent | clore avant la fin du jour |
+| Demande de paiement reçue le 20 à 23 h 59, verrou obtenu le 21, fin confirmée le 20 | 403 `titre_insuffisant`, « mandat_echu », rien n'est écrit | juger le titre avant le verrou |
+| Deux confirmations en même temps ; mandat fini par une démission avant la confirmation | une seule fin ; 409 `etat_change` | lire hors du verrou |
+| Titre du remplaçant préparé entre l'avertissement et la confirmation | l'avertissement revient, sans « sans_syndic_ensuite » | garder l'empreinte d'avant |
+| Fin préparée, personne ne confirme | le syndic paie encore ; après deux jours, une annonce à tous | suspendre ses pouvoirs ; annoncer chaque jour |
+| Jugement qui annule la décision et rejette la demande | décision sans effet, litige « non_fondee » ; les parts suivent l'issue | déduire l'issue de l'effet |
+| Jugement avec `issue` sans litige ; avec `effet` sans décision ; avec aucun des deux | 422 `champ_invalide` | accepter et ignorer |
+| Jugement corrigé, le premier citait une autre décision, puis un autre litige : un test chacun | la décision reprend son effet, annoncée ; le litige est de nouveau en cours, les parts sont corrigées | n'appliquer que le second jugement |
+| Litige corrigé : la partie adverse passe d'un nom libre à une copropriétaire, puis à une autre | ni pièce, ni marque, pour chaque personne citée, sur les deux litiges, à toute date de lecture | juger le droit à la date demandée ; ne regarder que le dernier litige |
+| Première issue, puis recours en cours, terminé sans jugement, ou jugé autrement : un test chacun | la première tient, deux fois ; puis la dernière vaut pour les parts des deux | suivre tout litige qui cite l'autre ; compter une fin comme une issue |
+| Issue connue après la clôture, charge qui cite le litige, charge voisine qui n'en cite aucun | une écriture à somme nulle, sur la première seule | corriger toutes les charges du jour |
+| Pièce commune citée par un litige, lue par la partie adverse ; pièce faite pour lui | lisible, sans `litige` ; 404 | fermer toute pièce citée ; laisser le lien |
+| Retrait de chacune des deux | annoncé à tous ; annoncé à tous sauf à la partie adverse | une seule règle pour les deux |
+| Pièce faite pour un litige, envoyée « commune » | 422 `champ_invalide` | la rendre commune |
+| Dossier de vente, lu par le notaire, le vendeur, l'acheteur | aucune pièce faite pour un litige, aucun champ `litige` | filtrer selon le lecteur |
+| Preuve rompue, lue par chacun de ses lecteurs | la même réponse : un rang et une date | ajouter le type ou le nom |

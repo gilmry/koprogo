@@ -14,7 +14,7 @@
   - gardées aussi, [cinq précisions](#précisions-de-lectures-gardées-par-le-po) d'une lecture déjà ouverte, en plus des vingt :
     1. le total dû par les lots, avoirs déduits (C16) ;
     2. le lot, à côté du nom, dans la liste à poster (S4) ;
-    3. le type et la date de la première entrée touchée, si la preuve est rompue (A1) ;
+    3. le rang et la date de la première entrée touchée, si la preuve est rompue (A1) ;
     4. la pièce de son propre remboursement, et la demande écrite qui l'accompagne (C19) ;
     5. le jour de la première inscription, dans une correction des premiers titulaires (C8).
   - gardé : la lecture des pièces des comptes, relevés bancaires compris, par le conseil, le commissaire et le comptable externe
@@ -95,6 +95,8 @@ Une personne peut avoir plusieurs titres. Elle agit sous un seul à la fois (T3)
 - **Délégué, « confié » et « décision »** : la délégation donne des pouvoirs. Encoder, valider, payer ou appeler
   donne aussi la lecture des comptes : statuts, lots, règles, contrats, charges, appels, exercices, pièces des
   comptes et preuve (T5). Lire les assemblées ou le dossier se confie à part.
+- **Mettre fin au mandat du syndic en place**, révoqué par une telle décision : de même, une administratrice prépare et une autre confirme, chacune après
+  l'avertissement, par la clôture de son titre. D'ici là, il garde tous ses pouvoirs. Un syndic nommé par un juge n'est jamais touché (T10, M8).
 - **Clore un titre** : le syndic ne retire que ses propres délégations.
 - **Inscrire les preuves du syndic** : déclaration à la BCE, assurance, agréation (M12, M19, M20).
 - **Second facteur** : exigé de l'administratrice, du syndic, et de tout titre qui valide, paie ou appelle. Sans
@@ -154,6 +156,7 @@ finit à la confirmation (C8, S1). (Décidé par délégation du PO)
 | Geste | Qui ne le fait pas | Règle |
 |---|---|---|
 | Inscrire ou confirmer un titre | qui a tenu la séance, déposé son PV ou la requête, ou préparé le titre ou la délégation. Exceptions : un jugement, toujours ; un PV d'avant l'inscription de l'ACP et le ROI, jusqu'au premier titre de syndic | T10 |
+| Confirmer la fin du mandat du syndic en place | qui l'a préparée, a tenu la séance, déposé le PV ou la requête ; le syndic en place, la personne élue à sa place, et le représentant de chacun. S'il est administrateur, le syndic en place peut la préparer | T10 |
 | Figer un acte de base, après le premier titre de syndic | qui a écrit ou corrigé son brouillon | B2 |
 | Confirmer un titulaire | qui a inscrit un constat du dossier | C8 |
 | Inscrire le mandataire d'un lot | la personne à inscrire | B3, S3 |
@@ -221,9 +224,12 @@ correction des premiers titulaires ne la fige pas (C8).
   personne qui a convoqué aussi, jusqu'au PV transmis, avec la même borne que les noms (S4, M21).
 - **Inscrire un jugement** : le syndic, ou l'administratrice. Elle désigne la décision par sa date et son
   rang, ou le litige par son numéro de rôle, sans lire ni l'un ni l'autre (A7). La réponse ne dit pas si le litige avait déjà une fin sans jugement (C15).
+  Elle ne corrige qu'un jugement qu'elle a inscrit.
+- **Inscrire un litige** : qui l'inscrit peut aussi le corriger, par un second qui le remplace, et inscrire un recours (C15).
 - **Partiel, pour les litiges** : tous savent qu'un litige existe. La correspondance avec l'avocat reste cachée à la partie
   adverse, même membre du conseil, et sous tout autre titre. L'écran le dit à tous par une même phrase. La partie adverse lit la fin du litige et son jour, mais
   ni pièce, ni marque « sans pièce », ni trace d'avertissement : la réponse ne dit pas qu'une pièce existe ou manque (C15).
+  Une pièce déjà commune reste ouverte à tous, sans son lien avec le litige. Le droit se juge au moment de la lecture, à toute date demandée.
 - Voter n'est pas une action de l'écran en 0.1.0. Le vote se donne en séance, et la personne qui la
   tient le note.
 
@@ -336,8 +342,8 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Avertissement** : il vient après la vérification du titre, n'ouvre aucun droit, et ne dit rien que ce titre ne lit déjà. Sa trace et les mentions
   se lisent avec l'acte, par qui le lit déjà, et par personne d'autre. L'administratrice qui valide des quotités corrigées apprend
   qu'une écriture suivra, sans année, ni réserve, ni montant : son titre n'ouvre pas les comptes. (Décidé par délégation du PO)
-- **Preuve rompue** : qui lit la preuve voit le rang, le type et la date de la première entrée touchée. Le nom de l'acte ne se
-  lit que si son titre ouvre cet acte aujourd'hui, C15 comprise. L'administratrice ne lit pas la preuve (A1).
+- **Preuve rompue** : qui lit la preuve voit le rang et la date de la première entrée touchée, les mêmes pour tous : ni type, ni nom.
+  L'administratrice ne lit pas la preuve (A1).
 - **Passation** : le syndic sortant remet, que son mandat soit échu, révoqué ou terminé par une démission (M3). Il lit le dossier,
   pièces et noms compris, jusqu'au quatre-vingt-dixième jour après son dernier jour (PO, 2026-12-27). Ensuite, et jusqu'à la
   remise, il ne lit que la sorte de chaque élément qui manque et la date limite passée. Il peut toujours expliquer, puis déclarer
@@ -569,6 +575,6 @@ délégation, elles sont **gardées par le PO le 2026-12-26**.
 |---|---|---|
 | Total dû par les lots, avoirs déduits (C16) | qui lit déjà les totaux de l'ACP | un seul montant ; ni combien de lots, ni lesquels, ni depuis quand |
 | Lot, à côté du nom, dans la liste à poster (S4) | qui lit déjà cette liste | ni adresse, ni courriel, ni téléphone, ni la raison du papier |
-| Type et date de la première entrée touchée, si la preuve est rompue (A1) | qui lit déjà la preuve | le nom de l'acte seulement si son titre ouvre cet acte |
+| Rang et date de la première entrée touchée, si la preuve est rompue (A1) | qui lit déjà la preuve | ni le type, ni le nom de l'acte |
 | Pièce de son propre remboursement, et la demande écrite qui l'accompagne (C19) | la personne remboursée, qui a un titre dans l'ACP | une fois l'avoir rendu ; jamais celle d'une autre personne |
 | Jour de la première inscription, dans une correction des premiers titulaires (C8) | l'administratrice qui confirme, avec la pièce et les titulaires | jusqu'à sa confirmation ; jamais le motif |
