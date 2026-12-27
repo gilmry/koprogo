@@ -737,13 +737,15 @@
                           "objet": "liste_des_participants"
                         }
                       ],
+                      "avertissements": [],
                       "usages": [
                         {
                           "sorte": "identite",
                           "titre": "Mon nom et mon adresse",
                           "usage": "Tenir la liste des copropriétaires, que la loi demande au syndic, et vous écrire.",
-                          "lecteurs": "Les personnes qui ont un titre dans votre ACP. Un copropriétaire peut demander la liste : vous voyez qui l'a fait. Le notaire, lors d'une vente.",
+                          "lecteurs": "Les personnes qui ont un titre dans votre ACP. Un copropriétaire peut demander la liste : vous voyez qui l'a fait. Le notaire, lors d'une vente. Sans syndic, la personne qui convoque l'assemblée : votre nom, et votre adresse si un recommandé vous est posté.",
                           "duree": "Tant qu'un titre existe. Ensuite, jusqu'à votre demande d'effacement.",
+                          "base": "La loi demande cette liste au syndic (Code civil, article 3.89, § 5, 14°). Un intérêt légitime : une seule fiche par personne. (proposé)",
                           "source": "De vous, de votre syndic ou d'un acte, comme un acte de vente."
                         },
                         {
@@ -752,6 +754,7 @@
                           "usage": "Vous connecter et vous prévenir.",
                           "lecteurs": "Vous. L'administratrice, pour ce qu'elle a saisi.",
                           "duree": "Jusqu'à ce que vous les changiez, ou à l'effacement. Un courriel jamais confirmé s'efface après 90 jours.",
+                          "base": "Un intérêt légitime : ouvrir et protéger votre compte. Pour convoquer par courriel : la loi, avec votre accord écrit (Code civil, article 3.87, § 3). (proposé)",
                           "source": "De vous, ou de l'administratrice qui vous a inscrit."
                         },
                         {
@@ -760,6 +763,7 @@
                           "usage": "Savoir qui possède un lot et qui peut agir pour l'ACP.",
                           "lecteurs": "Les personnes qui ont un titre dans votre ACP.",
                           "duree": "La vie de l'ACP : un acte cite toujours le titre qui l'a permis.",
+                          "base": "La loi (Code civil, article 3.89, § 5, 14°). (proposé)",
                           "source": "D'un acte, d'un procès-verbal ou d'un jugement."
                         },
                         {
@@ -768,6 +772,7 @@
                           "usage": "Tenir l'assemblée et rédiger son procès-verbal, comme la loi le demande.",
                           "lecteurs": "Les copropriétaires, et toute personne intéressée pour le registre des décisions.",
                           "duree": "Procès-verbal : la vie de l'ACP (proposé). Vote de chacun : pas encore fixé.",
+                          "base": "La loi (Code civil, article 3.87, §§ 10 et 12). Pour nommer un vote sans droit : un intérêt légitime, dire ce qui n'a pas compté. (proposé)",
                           "source": "De la personne qui tient la séance."
                         },
                         {
@@ -776,6 +781,7 @@
                           "usage": "Tenir les comptes de l'ACP et vous demander votre part.",
                           "lecteurs": "Vous pour votre part. Le syndic, le conseil, le commissaire et le comptable externe pour tous.",
                           "duree": "Sept ans, comme repère, à confirmer.",
+                          "base": "La loi (Code civil, article 3.89, § 5, 3° et 15°). (proposé)",
                           "source": "Des factures, des budgets et de la banque de l'ACP."
                         },
                         {
@@ -784,6 +790,7 @@
                           "usage": "Prouver un acte de l'ACP.",
                           "lecteurs": "Selon la pièce : ce que chaque titre permet de lire.",
                           "duree": "Comme l'acte qu'elles prouvent.",
+                          "base": "Celle de l'acte que la pièce prouve. (proposé)",
                           "source": "De la personne qui les a déposées."
                         },
                         {
@@ -792,6 +799,7 @@
                           "usage": "Défendre l'ACP et informer les copropriétaires.",
                           "lecteurs": "Les copropriétaires, sauf la partie adverse.",
                           "duree": "Jusqu'à la fin du litige, puis comme les pièces.",
+                          "base": "La loi, pour informer les copropriétaires (Code civil, article 3.92, § 1er). Un intérêt légitime : défendre l'ACP. (proposé)",
                           "source": "Du syndic, ou d'un jugement."
                         },
                         {
@@ -800,7 +808,17 @@
                           "usage": "Vous prévenir de ce qui change.",
                           "lecteurs": "Les personnes prévenues.",
                           "duree": "Pas encore fixée.",
+                          "base": "Un intérêt légitime : que chacun puisse réagir. La loi, quand elle demande d'informer. (proposé)",
                           "source": "De KoproGo, après un acte."
+                        },
+                        {
+                          "sorte": "avertissements",
+                          "titre": "Les avertissements que j'ai lus",
+                          "usage": "Garder la preuve que KoproGo a prévenu avant un acte.",
+                          "lecteurs": "Qui lit l'acte lit les phrases, jamais que c'est vous. Certaines phrases sur un vote ne se lisent plus après l'envoi du procès-verbal.",
+                          "duree": "Comme l'acte.",
+                          "base": "Un intérêt légitime : garder la preuve que l'avertissement a été montré. (proposé)",
+                          "source": "De KoproGo, quand vous continuez après la lecture."
                         },
                         {
                           "sorte": "consultations",
@@ -808,6 +826,7 @@
                           "usage": "Vous montrer qui l'a demandée, et quand.",
                           "lecteurs": "Vous.",
                           "duree": "Pas encore fixée.",
+                          "base": "Un intérêt légitime : vous montrer qui a lu votre adresse. (proposé)",
                           "source": "De KoproGo, à chaque lecture."
                         },
                         {
@@ -816,6 +835,7 @@
                           "usage": "Protéger votre compte.",
                           "lecteurs": "Personne ne lit votre mot de passe. La personne qui exploite le serveur peut fermer un accès.",
                           "duree": "Session : 12 heures. Lien de mot de passe oublié : 1 heure. Compteurs d'essais : 15 minutes.",
+                          "base": "Un intérêt légitime : donner accès à vos données de façon sûre. (proposé)",
                           "source": "De vous, et de votre appareil."
                         },
                         {
@@ -824,6 +844,7 @@
                           "usage": "Retrouver qui a fait quoi.",
                           "lecteurs": "La personne qui exploite le serveur.",
                           "duree": "Cinq ans, à confirmer par un juriste.",
+                          "base": "Un intérêt légitime : retrouver un geste. La loi, pour la sécurité (RGPD, article 32). (proposé)",
                           "source": "De KoproGo, à chaque geste."
                         },
                         {
@@ -832,6 +853,7 @@
                           "usage": "Remettre le service en route après une panne.",
                           "lecteurs": "La personne qui exploite le serveur.",
                           "duree": "Pas encore fixée.",
+                          "base": "La loi : pouvoir rétablir vos données après une panne (RGPD, article 32). (proposé)",
                           "source": "De KoproGo."
                         }
                       ],
@@ -875,6 +897,7 @@
                       },
                       "titres": [],
                       "consultations": [],
+                      "avertissements": [],
                       "apres_correction": [
                         {
                           "acp": "0193f0a1-7c00-7000-8000-000000000001",
@@ -901,8 +924,9 @@
                           "sorte": "identite",
                           "titre": "Mon nom et mon adresse",
                           "usage": "Tenir la liste des copropriétaires, que la loi demande au syndic, et vous écrire.",
-                          "lecteurs": "Les personnes qui ont un titre dans votre ACP. Un copropriétaire peut demander la liste : vous voyez qui l'a fait. Le notaire, lors d'une vente.",
+                          "lecteurs": "Les personnes qui ont un titre dans votre ACP. Un copropriétaire peut demander la liste : vous voyez qui l'a fait. Le notaire, lors d'une vente. Sans syndic, la personne qui convoque l'assemblée : votre nom, et votre adresse si un recommandé vous est posté.",
                           "duree": "Tant qu'un titre existe. Ensuite, jusqu'à votre demande d'effacement.",
+                          "base": "La loi demande cette liste au syndic (Code civil, article 3.89, § 5, 14°). Un intérêt légitime : une seule fiche par personne. (proposé)",
                           "source": "De vous, de votre syndic ou d'un acte, comme un acte de vente."
                         },
                         {
@@ -911,6 +935,7 @@
                           "usage": "Vous connecter et vous prévenir.",
                           "lecteurs": "Vous. L'administratrice, pour ce qu'elle a saisi.",
                           "duree": "Jusqu'à ce que vous les changiez, ou à l'effacement. Un courriel jamais confirmé s'efface après 90 jours.",
+                          "base": "Un intérêt légitime : ouvrir et protéger votre compte. Pour convoquer par courriel : la loi, avec votre accord écrit (Code civil, article 3.87, § 3). (proposé)",
                           "source": "De vous, ou de l'administratrice qui vous a inscrit."
                         },
                         {
@@ -919,6 +944,7 @@
                           "usage": "Savoir qui possède un lot et qui peut agir pour l'ACP.",
                           "lecteurs": "Les personnes qui ont un titre dans votre ACP.",
                           "duree": "La vie de l'ACP : un acte cite toujours le titre qui l'a permis.",
+                          "base": "La loi (Code civil, article 3.89, § 5, 14°). (proposé)",
                           "source": "D'un acte, d'un procès-verbal ou d'un jugement."
                         },
                         {
@@ -927,6 +953,7 @@
                           "usage": "Tenir l'assemblée et rédiger son procès-verbal, comme la loi le demande.",
                           "lecteurs": "Les copropriétaires, et toute personne intéressée pour le registre des décisions.",
                           "duree": "Procès-verbal : la vie de l'ACP (proposé). Vote de chacun : pas encore fixé.",
+                          "base": "La loi (Code civil, article 3.87, §§ 10 et 12). Pour nommer un vote sans droit : un intérêt légitime, dire ce qui n'a pas compté. (proposé)",
                           "source": "De la personne qui tient la séance."
                         },
                         {
@@ -935,6 +962,7 @@
                           "usage": "Tenir les comptes de l'ACP et vous demander votre part.",
                           "lecteurs": "Vous pour votre part. Le syndic, le conseil, le commissaire et le comptable externe pour tous.",
                           "duree": "Sept ans, comme repère, à confirmer.",
+                          "base": "La loi (Code civil, article 3.89, § 5, 3° et 15°). (proposé)",
                           "source": "Des factures, des budgets et de la banque de l'ACP."
                         },
                         {
@@ -943,6 +971,7 @@
                           "usage": "Prouver un acte de l'ACP.",
                           "lecteurs": "Selon la pièce : ce que chaque titre permet de lire.",
                           "duree": "Comme l'acte qu'elles prouvent.",
+                          "base": "Celle de l'acte que la pièce prouve. (proposé)",
                           "source": "De la personne qui les a déposées."
                         },
                         {
@@ -951,6 +980,7 @@
                           "usage": "Défendre l'ACP et informer les copropriétaires.",
                           "lecteurs": "Les copropriétaires, sauf la partie adverse.",
                           "duree": "Jusqu'à la fin du litige, puis comme les pièces.",
+                          "base": "La loi, pour informer les copropriétaires (Code civil, article 3.92, § 1er). Un intérêt légitime : défendre l'ACP. (proposé)",
                           "source": "Du syndic, ou d'un jugement."
                         },
                         {
@@ -959,7 +989,17 @@
                           "usage": "Vous prévenir de ce qui change.",
                           "lecteurs": "Les personnes prévenues.",
                           "duree": "Pas encore fixée.",
+                          "base": "Un intérêt légitime : que chacun puisse réagir. La loi, quand elle demande d'informer. (proposé)",
                           "source": "De KoproGo, après un acte."
+                        },
+                        {
+                          "sorte": "avertissements",
+                          "titre": "Les avertissements que j'ai lus",
+                          "usage": "Garder la preuve que KoproGo a prévenu avant un acte.",
+                          "lecteurs": "Qui lit l'acte lit les phrases, jamais que c'est vous. Certaines phrases sur un vote ne se lisent plus après l'envoi du procès-verbal.",
+                          "duree": "Comme l'acte.",
+                          "base": "Un intérêt légitime : garder la preuve que l'avertissement a été montré. (proposé)",
+                          "source": "De KoproGo, quand vous continuez après la lecture."
                         },
                         {
                           "sorte": "consultations",
@@ -967,6 +1007,7 @@
                           "usage": "Vous montrer qui l'a demandée, et quand.",
                           "lecteurs": "Vous.",
                           "duree": "Pas encore fixée.",
+                          "base": "Un intérêt légitime : vous montrer qui a lu votre adresse. (proposé)",
                           "source": "De KoproGo, à chaque lecture."
                         },
                         {
@@ -975,6 +1016,7 @@
                           "usage": "Protéger votre compte.",
                           "lecteurs": "Personne ne lit votre mot de passe. La personne qui exploite le serveur peut fermer un accès.",
                           "duree": "Session : 12 heures. Lien de mot de passe oublié : 1 heure. Compteurs d'essais : 15 minutes.",
+                          "base": "Un intérêt légitime : donner accès à vos données de façon sûre. (proposé)",
                           "source": "De vous, et de votre appareil."
                         },
                         {
@@ -983,6 +1025,7 @@
                           "usage": "Retrouver qui a fait quoi.",
                           "lecteurs": "La personne qui exploite le serveur.",
                           "duree": "Cinq ans, à confirmer par un juriste.",
+                          "base": "Un intérêt légitime : retrouver un geste. La loi, pour la sécurité (RGPD, article 32). (proposé)",
                           "source": "De KoproGo, à chaque geste."
                         },
                         {
@@ -991,6 +1034,7 @@
                           "usage": "Remettre le service en route après une panne.",
                           "lecteurs": "La personne qui exploite le serveur.",
                           "duree": "Pas encore fixée.",
+                          "base": "La loi : pouvoir rétablir vos données après une panne (RGPD, article 32). (proposé)",
                           "source": "De KoproGo."
                         }
                       ],
@@ -1042,13 +1086,15 @@
                           "assemblee_du": "2027-03-12"
                         }
                       ],
+                      "avertissements": [],
                       "usages": [
                         {
                           "sorte": "identite",
                           "titre": "Mon nom et mon adresse",
                           "usage": "Tenir la liste des copropriétaires, que la loi demande au syndic, et vous écrire.",
-                          "lecteurs": "Les personnes qui ont un titre dans votre ACP. Un copropriétaire peut demander la liste : vous voyez qui l'a fait. Le notaire, lors d'une vente.",
+                          "lecteurs": "Les personnes qui ont un titre dans votre ACP. Un copropriétaire peut demander la liste : vous voyez qui l'a fait. Le notaire, lors d'une vente. Sans syndic, la personne qui convoque l'assemblée : votre nom, et votre adresse si un recommandé vous est posté.",
                           "duree": "Tant qu'un titre existe. Ensuite, jusqu'à votre demande d'effacement.",
+                          "base": "La loi demande cette liste au syndic (Code civil, article 3.89, § 5, 14°). Un intérêt légitime : une seule fiche par personne. (proposé)",
                           "source": "De vous, de votre syndic ou d'un acte, comme un acte de vente."
                         },
                         {
@@ -1057,6 +1103,7 @@
                           "usage": "Vous connecter et vous prévenir.",
                           "lecteurs": "Vous. L'administratrice, pour ce qu'elle a saisi.",
                           "duree": "Jusqu'à ce que vous les changiez, ou à l'effacement. Un courriel jamais confirmé s'efface après 90 jours.",
+                          "base": "Un intérêt légitime : ouvrir et protéger votre compte. Pour convoquer par courriel : la loi, avec votre accord écrit (Code civil, article 3.87, § 3). (proposé)",
                           "source": "De vous, ou de l'administratrice qui vous a inscrit."
                         },
                         {
@@ -1065,6 +1112,7 @@
                           "usage": "Savoir qui possède un lot et qui peut agir pour l'ACP.",
                           "lecteurs": "Les personnes qui ont un titre dans votre ACP.",
                           "duree": "La vie de l'ACP : un acte cite toujours le titre qui l'a permis.",
+                          "base": "La loi (Code civil, article 3.89, § 5, 14°). (proposé)",
                           "source": "D'un acte, d'un procès-verbal ou d'un jugement."
                         },
                         {
@@ -1073,6 +1121,7 @@
                           "usage": "Tenir l'assemblée et rédiger son procès-verbal, comme la loi le demande.",
                           "lecteurs": "Les copropriétaires, et toute personne intéressée pour le registre des décisions.",
                           "duree": "Procès-verbal : la vie de l'ACP (proposé). Vote de chacun : pas encore fixé.",
+                          "base": "La loi (Code civil, article 3.87, §§ 10 et 12). Pour nommer un vote sans droit : un intérêt légitime, dire ce qui n'a pas compté. (proposé)",
                           "source": "De la personne qui tient la séance."
                         },
                         {
@@ -1081,6 +1130,7 @@
                           "usage": "Tenir les comptes de l'ACP et vous demander votre part.",
                           "lecteurs": "Vous pour votre part. Le syndic, le conseil, le commissaire et le comptable externe pour tous.",
                           "duree": "Sept ans, comme repère, à confirmer.",
+                          "base": "La loi (Code civil, article 3.89, § 5, 3° et 15°). (proposé)",
                           "source": "Des factures, des budgets et de la banque de l'ACP."
                         },
                         {
@@ -1089,6 +1139,7 @@
                           "usage": "Prouver un acte de l'ACP.",
                           "lecteurs": "Selon la pièce : ce que chaque titre permet de lire.",
                           "duree": "Comme l'acte qu'elles prouvent.",
+                          "base": "Celle de l'acte que la pièce prouve. (proposé)",
                           "source": "De la personne qui les a déposées."
                         },
                         {
@@ -1097,6 +1148,7 @@
                           "usage": "Défendre l'ACP et informer les copropriétaires.",
                           "lecteurs": "Les copropriétaires, sauf la partie adverse.",
                           "duree": "Jusqu'à la fin du litige, puis comme les pièces.",
+                          "base": "La loi, pour informer les copropriétaires (Code civil, article 3.92, § 1er). Un intérêt légitime : défendre l'ACP. (proposé)",
                           "source": "Du syndic, ou d'un jugement."
                         },
                         {
@@ -1105,7 +1157,17 @@
                           "usage": "Vous prévenir de ce qui change.",
                           "lecteurs": "Les personnes prévenues.",
                           "duree": "Pas encore fixée.",
+                          "base": "Un intérêt légitime : que chacun puisse réagir. La loi, quand elle demande d'informer. (proposé)",
                           "source": "De KoproGo, après un acte."
+                        },
+                        {
+                          "sorte": "avertissements",
+                          "titre": "Les avertissements que j'ai lus",
+                          "usage": "Garder la preuve que KoproGo a prévenu avant un acte.",
+                          "lecteurs": "Qui lit l'acte lit les phrases, jamais que c'est vous. Certaines phrases sur un vote ne se lisent plus après l'envoi du procès-verbal.",
+                          "duree": "Comme l'acte.",
+                          "base": "Un intérêt légitime : garder la preuve que l'avertissement a été montré. (proposé)",
+                          "source": "De KoproGo, quand vous continuez après la lecture."
                         },
                         {
                           "sorte": "consultations",
@@ -1113,6 +1175,7 @@
                           "usage": "Vous montrer qui l'a demandée, et quand.",
                           "lecteurs": "Vous.",
                           "duree": "Pas encore fixée.",
+                          "base": "Un intérêt légitime : vous montrer qui a lu votre adresse. (proposé)",
                           "source": "De KoproGo, à chaque lecture."
                         },
                         {
@@ -1121,6 +1184,7 @@
                           "usage": "Protéger votre compte.",
                           "lecteurs": "Personne ne lit votre mot de passe. La personne qui exploite le serveur peut fermer un accès.",
                           "duree": "Session : 12 heures. Lien de mot de passe oublié : 1 heure. Compteurs d'essais : 15 minutes.",
+                          "base": "Un intérêt légitime : donner accès à vos données de façon sûre. (proposé)",
                           "source": "De vous, et de votre appareil."
                         },
                         {
@@ -1129,6 +1193,7 @@
                           "usage": "Retrouver qui a fait quoi.",
                           "lecteurs": "La personne qui exploite le serveur.",
                           "duree": "Cinq ans, à confirmer par un juriste.",
+                          "base": "Un intérêt légitime : retrouver un geste. La loi, pour la sécurité (RGPD, article 32). (proposé)",
                           "source": "De KoproGo, à chaque geste."
                         },
                         {
@@ -1137,6 +1202,7 @@
                           "usage": "Remettre le service en route après une panne.",
                           "lecteurs": "La personne qui exploite le serveur.",
                           "duree": "Pas encore fixée.",
+                          "base": "La loi : pouvoir rétablir vos données après une panne (RGPD, article 32). (proposé)",
                           "source": "De KoproGo."
                         }
                       ],
@@ -1179,13 +1245,15 @@
                       },
                       "titres": [],
                       "consultations": [],
+                      "avertissements": [],
                       "usages": [
                         {
                           "sorte": "identite",
                           "titre": "Mon nom et mon adresse",
                           "usage": "Tenir la liste des copropriétaires, que la loi demande au syndic, et vous écrire.",
-                          "lecteurs": "Les personnes qui ont un titre dans votre ACP. Un copropriétaire peut demander la liste : vous voyez qui l'a fait. Le notaire, lors d'une vente.",
+                          "lecteurs": "Les personnes qui ont un titre dans votre ACP. Un copropriétaire peut demander la liste : vous voyez qui l'a fait. Le notaire, lors d'une vente. Sans syndic, la personne qui convoque l'assemblée : votre nom, et votre adresse si un recommandé vous est posté.",
                           "duree": "Tant qu'un titre existe. Ensuite, jusqu'à votre demande d'effacement.",
+                          "base": "La loi demande cette liste au syndic (Code civil, article 3.89, § 5, 14°). Un intérêt légitime : une seule fiche par personne. (proposé)",
                           "source": "De vous, de votre syndic ou d'un acte, comme un acte de vente."
                         },
                         {
@@ -1194,6 +1262,7 @@
                           "usage": "Vous connecter et vous prévenir.",
                           "lecteurs": "Vous. L'administratrice, pour ce qu'elle a saisi.",
                           "duree": "Jusqu'à ce que vous les changiez, ou à l'effacement. Un courriel jamais confirmé s'efface après 90 jours.",
+                          "base": "Un intérêt légitime : ouvrir et protéger votre compte. Pour convoquer par courriel : la loi, avec votre accord écrit (Code civil, article 3.87, § 3). (proposé)",
                           "source": "De vous, ou de l'administratrice qui vous a inscrit."
                         },
                         {
@@ -1202,6 +1271,7 @@
                           "usage": "Savoir qui possède un lot et qui peut agir pour l'ACP.",
                           "lecteurs": "Les personnes qui ont un titre dans votre ACP.",
                           "duree": "La vie de l'ACP : un acte cite toujours le titre qui l'a permis.",
+                          "base": "La loi (Code civil, article 3.89, § 5, 14°). (proposé)",
                           "source": "D'un acte, d'un procès-verbal ou d'un jugement."
                         },
                         {
@@ -1210,6 +1280,7 @@
                           "usage": "Tenir l'assemblée et rédiger son procès-verbal, comme la loi le demande.",
                           "lecteurs": "Les copropriétaires, et toute personne intéressée pour le registre des décisions.",
                           "duree": "Procès-verbal : la vie de l'ACP (proposé). Vote de chacun : pas encore fixé.",
+                          "base": "La loi (Code civil, article 3.87, §§ 10 et 12). Pour nommer un vote sans droit : un intérêt légitime, dire ce qui n'a pas compté. (proposé)",
                           "source": "De la personne qui tient la séance."
                         },
                         {
@@ -1218,6 +1289,7 @@
                           "usage": "Tenir les comptes de l'ACP et vous demander votre part.",
                           "lecteurs": "Vous pour votre part. Le syndic, le conseil, le commissaire et le comptable externe pour tous.",
                           "duree": "Sept ans, comme repère, à confirmer.",
+                          "base": "La loi (Code civil, article 3.89, § 5, 3° et 15°). (proposé)",
                           "source": "Des factures, des budgets et de la banque de l'ACP."
                         },
                         {
@@ -1226,6 +1298,7 @@
                           "usage": "Prouver un acte de l'ACP.",
                           "lecteurs": "Selon la pièce : ce que chaque titre permet de lire.",
                           "duree": "Comme l'acte qu'elles prouvent.",
+                          "base": "Celle de l'acte que la pièce prouve. (proposé)",
                           "source": "De la personne qui les a déposées."
                         },
                         {
@@ -1234,6 +1307,7 @@
                           "usage": "Défendre l'ACP et informer les copropriétaires.",
                           "lecteurs": "Les copropriétaires, sauf la partie adverse.",
                           "duree": "Jusqu'à la fin du litige, puis comme les pièces.",
+                          "base": "La loi, pour informer les copropriétaires (Code civil, article 3.92, § 1er). Un intérêt légitime : défendre l'ACP. (proposé)",
                           "source": "Du syndic, ou d'un jugement."
                         },
                         {
@@ -1242,7 +1316,17 @@
                           "usage": "Vous prévenir de ce qui change.",
                           "lecteurs": "Les personnes prévenues.",
                           "duree": "Pas encore fixée.",
+                          "base": "Un intérêt légitime : que chacun puisse réagir. La loi, quand elle demande d'informer. (proposé)",
                           "source": "De KoproGo, après un acte."
+                        },
+                        {
+                          "sorte": "avertissements",
+                          "titre": "Les avertissements que j'ai lus",
+                          "usage": "Garder la preuve que KoproGo a prévenu avant un acte.",
+                          "lecteurs": "Qui lit l'acte lit les phrases, jamais que c'est vous. Certaines phrases sur un vote ne se lisent plus après l'envoi du procès-verbal.",
+                          "duree": "Comme l'acte.",
+                          "base": "Un intérêt légitime : garder la preuve que l'avertissement a été montré. (proposé)",
+                          "source": "De KoproGo, quand vous continuez après la lecture."
                         },
                         {
                           "sorte": "consultations",
@@ -1250,6 +1334,7 @@
                           "usage": "Vous montrer qui l'a demandée, et quand.",
                           "lecteurs": "Vous.",
                           "duree": "Pas encore fixée.",
+                          "base": "Un intérêt légitime : vous montrer qui a lu votre adresse. (proposé)",
                           "source": "De KoproGo, à chaque lecture."
                         },
                         {
@@ -1258,6 +1343,7 @@
                           "usage": "Protéger votre compte.",
                           "lecteurs": "Personne ne lit votre mot de passe. La personne qui exploite le serveur peut fermer un accès.",
                           "duree": "Session : 12 heures. Lien de mot de passe oublié : 1 heure. Compteurs d'essais : 15 minutes.",
+                          "base": "Un intérêt légitime : donner accès à vos données de façon sûre. (proposé)",
                           "source": "De vous, et de votre appareil."
                         },
                         {
@@ -1266,6 +1352,7 @@
                           "usage": "Retrouver qui a fait quoi.",
                           "lecteurs": "La personne qui exploite le serveur.",
                           "duree": "Cinq ans, à confirmer par un juriste.",
+                          "base": "Un intérêt légitime : retrouver un geste. La loi, pour la sécurité (RGPD, article 32). (proposé)",
                           "source": "De KoproGo, à chaque geste."
                         },
                         {
@@ -1274,6 +1361,206 @@
                           "usage": "Remettre le service en route après une panne.",
                           "lecteurs": "La personne qui exploite le serveur.",
                           "duree": "Pas encore fixée.",
+                          "base": "La loi : pouvoir rétablir vos données après une panne (RGPD, article 32). (proposé)",
+                          "source": "De KoproGo."
+                        }
+                      ],
+                      "droits": [
+                        {
+                          "droit": "lire",
+                          "comment": "Lire vos données : elles sont sur cette page."
+                        },
+                        {
+                          "droit": "corriger",
+                          "comment": "Corriger votre adresse, votre courriel et votre téléphone vous-même. Pour le reste, écrivez à votre syndic."
+                        },
+                        {
+                          "droit": "effacer",
+                          "comment": "Demander l'effacement. S'il est refusé, l'écran dit pourquoi, quel événement y met fin et quoi faire."
+                        },
+                        {
+                          "droit": "ecrire",
+                          "comment": "Pour toute autre demande, dont limiter un usage ou vous y opposer, écrivez à votre syndic ou au contact de la page « À propos ». La réponse vient sous un mois."
+                        },
+                        {
+                          "droit": "se_plaindre",
+                          "comment": "Vous plaindre à l'Autorité de protection des données : autoriteprotectiondonnees.be."
+                        },
+                        {
+                          "droit": "saisir_le_juge",
+                          "comment": "Aller devant un juge."
+                        }
+                      ]
+                    }
+                  },
+                  "avertissements_lus": {
+                    "summary": "Autre cas : Bruno, syndic. Une facture sans pièce, et un vote dont le PV est transmis",
+                    "value": {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                      "nom": "Bruno Exemple",
+                      "coordonnees": {
+                        "adresse": "Rue des Tilleuls 1, 1000 Bruxelles",
+                        "courriel": "bruno@exemple.invalid"
+                      },
+                      "titres": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000038",
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "nom": "Bruno Exemple",
+                          "nature": "syndic",
+                          "etat": "en_cours",
+                          "debut": "2025-04-01",
+                          "fin": "2028-03-31",
+                          "remuneration": "gratuit",
+                          "piece": "0193f0a1-7c00-7000-8000-000000000082",
+                          "preuves_manquantes": [],
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "nom_acp": "Les Tilleuls"
+                        }
+                      ],
+                      "consultations": [],
+                      "avertissements": [
+                        {
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "nom_acp": "Les Tilleuls",
+                          "acte": "0193f0a1-7c00-7000-8000-000000000018",
+                          "type": "facture",
+                          "nom_acte": "Facture de nettoyage",
+                          "cas": "facture",
+                          "situations": [
+                            {
+                              "situation": "aucune_piece",
+                              "phrase": "Aucune pièce n'est jointe. Cet acte sera plus difficile à prouver."
+                            }
+                          ],
+                          "lu_le": "2027-02-01T10:05:00+01:00"
+                        },
+                        {
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "nom_acp": "Les Tilleuls",
+                          "acte": "0193f0a1-7c00-7000-8000-000000000008",
+                          "type": "vote",
+                          "nom_acte": "Refaire la toiture",
+                          "cas": "resultat_du_vote",
+                          "lu_le": "2027-03-12T20:40:00+01:00"
+                        }
+                      ],
+                      "usages": [
+                        {
+                          "sorte": "identite",
+                          "titre": "Mon nom et mon adresse",
+                          "usage": "Tenir la liste des copropriétaires, que la loi demande au syndic, et vous écrire.",
+                          "lecteurs": "Les personnes qui ont un titre dans votre ACP. Un copropriétaire peut demander la liste : vous voyez qui l'a fait. Le notaire, lors d'une vente. Sans syndic, la personne qui convoque l'assemblée : votre nom, et votre adresse si un recommandé vous est posté.",
+                          "duree": "Tant qu'un titre existe. Ensuite, jusqu'à votre demande d'effacement.",
+                          "base": "La loi demande cette liste au syndic (Code civil, article 3.89, § 5, 14°). Un intérêt légitime : une seule fiche par personne. (proposé)",
+                          "source": "De vous, de votre syndic ou d'un acte, comme un acte de vente."
+                        },
+                        {
+                          "sorte": "contact",
+                          "titre": "Mon courriel et mon téléphone",
+                          "usage": "Vous connecter et vous prévenir.",
+                          "lecteurs": "Vous. L'administratrice, pour ce qu'elle a saisi.",
+                          "duree": "Jusqu'à ce que vous les changiez, ou à l'effacement. Un courriel jamais confirmé s'efface après 90 jours.",
+                          "base": "Un intérêt légitime : ouvrir et protéger votre compte. Pour convoquer par courriel : la loi, avec votre accord écrit (Code civil, article 3.87, § 3). (proposé)",
+                          "source": "De vous, ou de l'administratrice qui vous a inscrit."
+                        },
+                        {
+                          "sorte": "titres",
+                          "titre": "Mes lots et mes titres",
+                          "usage": "Savoir qui possède un lot et qui peut agir pour l'ACP.",
+                          "lecteurs": "Les personnes qui ont un titre dans votre ACP.",
+                          "duree": "La vie de l'ACP : un acte cite toujours le titre qui l'a permis.",
+                          "base": "La loi (Code civil, article 3.89, § 5, 14°). (proposé)",
+                          "source": "D'un acte, d'un procès-verbal ou d'un jugement."
+                        },
+                        {
+                          "sorte": "assemblees",
+                          "titre": "Mes présences, mes procurations et mes votes",
+                          "usage": "Tenir l'assemblée et rédiger son procès-verbal, comme la loi le demande.",
+                          "lecteurs": "Les copropriétaires, et toute personne intéressée pour le registre des décisions.",
+                          "duree": "Procès-verbal : la vie de l'ACP (proposé). Vote de chacun : pas encore fixé.",
+                          "base": "La loi (Code civil, article 3.87, §§ 10 et 12). Pour nommer un vote sans droit : un intérêt légitime, dire ce qui n'a pas compté. (proposé)",
+                          "source": "De la personne qui tient la séance."
+                        },
+                        {
+                          "sorte": "comptes",
+                          "titre": "Mes parts, mes dettes et mes paiements",
+                          "usage": "Tenir les comptes de l'ACP et vous demander votre part.",
+                          "lecteurs": "Vous pour votre part. Le syndic, le conseil, le commissaire et le comptable externe pour tous.",
+                          "duree": "Sept ans, comme repère, à confirmer.",
+                          "base": "La loi (Code civil, article 3.89, § 5, 3° et 15°). (proposé)",
+                          "source": "Des factures, des budgets et de la banque de l'ACP."
+                        },
+                        {
+                          "sorte": "pieces",
+                          "titre": "Les pièces qui me citent",
+                          "usage": "Prouver un acte de l'ACP.",
+                          "lecteurs": "Selon la pièce : ce que chaque titre permet de lire.",
+                          "duree": "Comme l'acte qu'elles prouvent.",
+                          "base": "Celle de l'acte que la pièce prouve. (proposé)",
+                          "source": "De la personne qui les a déposées."
+                        },
+                        {
+                          "sorte": "litiges",
+                          "titre": "Un litige ou un jugement qui me concerne",
+                          "usage": "Défendre l'ACP et informer les copropriétaires.",
+                          "lecteurs": "Les copropriétaires, sauf la partie adverse.",
+                          "duree": "Jusqu'à la fin du litige, puis comme les pièces.",
+                          "base": "La loi, pour informer les copropriétaires (Code civil, article 3.92, § 1er). Un intérêt légitime : défendre l'ACP. (proposé)",
+                          "source": "Du syndic, ou d'un jugement."
+                        },
+                        {
+                          "sorte": "annonces",
+                          "titre": "Les annonces et les courriels envoyés",
+                          "usage": "Vous prévenir de ce qui change.",
+                          "lecteurs": "Les personnes prévenues.",
+                          "duree": "Pas encore fixée.",
+                          "base": "Un intérêt légitime : que chacun puisse réagir. La loi, quand elle demande d'informer. (proposé)",
+                          "source": "De KoproGo, après un acte."
+                        },
+                        {
+                          "sorte": "avertissements",
+                          "titre": "Les avertissements que j'ai lus",
+                          "usage": "Garder la preuve que KoproGo a prévenu avant un acte.",
+                          "lecteurs": "Qui lit l'acte lit les phrases, jamais que c'est vous. Certaines phrases sur un vote ne se lisent plus après l'envoi du procès-verbal.",
+                          "duree": "Comme l'acte.",
+                          "base": "Un intérêt légitime : garder la preuve que l'avertissement a été montré. (proposé)",
+                          "source": "De KoproGo, quand vous continuez après la lecture."
+                        },
+                        {
+                          "sorte": "consultations",
+                          "titre": "Qui a lu mon adresse",
+                          "usage": "Vous montrer qui l'a demandée, et quand.",
+                          "lecteurs": "Vous.",
+                          "duree": "Pas encore fixée.",
+                          "base": "Un intérêt légitime : vous montrer qui a lu votre adresse. (proposé)",
+                          "source": "De KoproGo, à chaque lecture."
+                        },
+                        {
+                          "sorte": "connexion",
+                          "titre": "Mon mot de passe, mon second facteur et mes sessions",
+                          "usage": "Protéger votre compte.",
+                          "lecteurs": "Personne ne lit votre mot de passe. La personne qui exploite le serveur peut fermer un accès.",
+                          "duree": "Session : 12 heures. Lien de mot de passe oublié : 1 heure. Compteurs d'essais : 15 minutes.",
+                          "base": "Un intérêt légitime : donner accès à vos données de façon sûre. (proposé)",
+                          "source": "De vous, et de votre appareil."
+                        },
+                        {
+                          "sorte": "traces",
+                          "titre": "Les gestes faits sur ma fiche et sur le serveur",
+                          "usage": "Retrouver qui a fait quoi.",
+                          "lecteurs": "La personne qui exploite le serveur.",
+                          "duree": "Cinq ans, à confirmer par un juriste.",
+                          "base": "Un intérêt légitime : retrouver un geste. La loi, pour la sécurité (RGPD, article 32). (proposé)",
+                          "source": "De KoproGo, à chaque geste."
+                        },
+                        {
+                          "sorte": "sauvegardes",
+                          "titre": "Les copies de secours",
+                          "usage": "Remettre le service en route après une panne.",
+                          "lecteurs": "La personne qui exploite le serveur.",
+                          "duree": "Pas encore fixée.",
+                          "base": "La loi : pouvoir rétablir vos données après une panne (RGPD, article 32). (proposé)",
                           "source": "De KoproGo."
                         }
                       ],
@@ -1334,7 +1621,7 @@
             "$ref": "#/components/responses/Indisponible"
           }
         },
-        "description": "La personne lit ses seules données, avec ou sans titre en cours. Si une correction des premiers titulaires l'a retirée d'un lot, « apres_correction » montre ce qu'elle a payé pour ce lot et son avoir (C8). « usages » dit, pour chaque sorte de données, à quoi elle sert, qui la lit, combien de temps elle est gardée et d'où elle vient. « droits » dit comment s'en servir et à qui se plaindre. Sans compte, on écrit au syndic, ou au contact de la page « À propos » (FR-045)."
+        "description": "La personne lit ses seules données, avec ou sans titre en cours. Si une correction des premiers titulaires l'a retirée d'un lot, « apres_correction » montre ce qu'elle a payé pour ce lot et son avoir (C8). « usages » dit, pour chaque sorte de données, à quoi elle sert, qui la lit, combien de temps elle est gardée, sur quelle base et d'où elle vient. « avertissements » montre ceux que la personne a lus avant de continuer. « droits » dit comment s'en servir et à qui se plaindre. Sans compte, on écrit au syndic, ou au contact de la page « À propos » (FR-045)."
       }
     },
     "/api/v1/moi/coordonnees": {
@@ -1489,7 +1776,7 @@
                   "reste": [
                     {
                       "quoi": "Votre nom, dans les procès-verbaux",
-                      "pourquoi": "Un procès-verbal est un acte validé : il ne se réécrit pas. La question est posée à un juriste."
+                      "pourquoi": "Un procès-verbal est un acte validé : il ne se réécrit pas. La question est posée à l'ASBL."
                     },
                     {
                       "quoi": "Les comptes de l'ACP",
@@ -8413,7 +8700,6 @@
                           "a": "2027-03-12T20:20:00+01:00"
                         }
                       ],
-                      "observations_occupants": "Le hall est mal éclairé.",
                       "proces_verbal": {
                         "identifiant": "0193f0a1-7c00-7000-8000-000000000014",
                         "etat": "valide",
@@ -9799,7 +10085,7 @@
           "Assemblée"
         ],
         "summary": "Convoquer",
-        "description": "Avec « apercu » : lire la convocation telle qu'elle partira, sans rien envoyer. Après l'envoi, l'assemblée garde sa convocation. Sans syndic, la personne qui convoque lit les noms, jusqu'au PV transmis ou, si la séance ne s'ouvre pas, au plus tard jusqu'au trentième jour après le jour prévu. Si elle convoque au nom du conseil, ou comme présidente de la dernière assemblée, elle lit aussi, après l'envoi, l'adresse postale des seules personnes à qui poster un recommandé, au plus tard jusqu'à la fin du jour prévu (M21). Toute autre personne qui convoque demande la liste des participants sous son titre de copropriétaire (B9).",
+        "description": "Avec « apercu » : lire la convocation telle qu'elle partira, sans rien envoyer. Après l'envoi, l'assemblée garde sa convocation. Sans syndic, la personne qui convoque lit les noms, jusqu'au PV transmis ou, si la séance ne s'ouvre pas, au plus tard jusqu'au trentième jour après le jour prévu. Si elle convoque au nom du conseil, ou comme présidente de la dernière assemblée, elle lit aussi, après l'envoi, l'adresse postale des seules personnes à qui poster un recommandé, au plus tard jusqu'à la fin du jour prévu (M21). Toute autre personne qui convoque demande la liste des participants sous son titre de copropriétaire (B9). Sans syndic, la lettre dit qui a convoqué. Si cette personne a lu l'adresse pour poster la lettre, au nom du conseil ou parce qu'elle présidait la dernière assemblée, la lettre le dit aussi. Elle ne nomme aucun autre destinataire. Convoquée par un syndic en fonction, la lettre n'a pas cette phrase (FR-008).",
         "x-exigences": [
           "FR-008",
           "FR-021",
@@ -10829,40 +11115,105 @@
                 "schema": {
                   "$ref": "#/components/schemas/ResultatVote"
                 },
-                "example": {
-                  "majorite": "deux_tiers",
-                  "pour": 510,
-                  "contre": 150,
-                  "abstentions": 0,
-                  "base_calcul": 660,
-                  "requis": 440,
-                  "plafonnes": [],
-                  "exclus": [],
-                  "resultat": "adopte",
-                  "decision": "0193f0a1-7c00-7000-8000-000000000008",
-                  "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour.",
-                  "bulletins": [
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                      "nom": "Bruno Exemple",
-                      "choix": "pour"
-                    },
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000002",
-                      "nom": "Nadia Exemple",
-                      "choix": "pour"
-                    },
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000032",
-                      "nom": "Paul Exemple",
-                      "choix": "pour"
-                    },
-                    {
-                      "personne": "0193f0a1-7c00-7000-8000-000000000033",
-                      "nom": "Omar Exemple",
-                      "choix": "contre"
+                "examples": {
+                  "toiture": {
+                    "summary": "Le toit, aux deux tiers",
+                    "value": {
+                      "majorite": "deux_tiers",
+                      "pour": 510,
+                      "contre": 150,
+                      "abstentions": 0,
+                      "base_calcul": 660,
+                      "requis": 440,
+                      "plafonnes": [],
+                      "exclus": [],
+                      "resultat": "adopte",
+                      "decision": "0193f0a1-7c00-7000-8000-000000000008",
+                      "explication": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour.",
+                      "bulletins": [
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "nom": "Bruno Exemple",
+                          "choix": "pour"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "nom": "Nadia Exemple",
+                          "choix": "pour"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                          "nom": "Paul Exemple",
+                          "choix": "pour"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                          "nom": "Omar Exemple",
+                          "choix": "contre"
+                        }
+                      ]
                     }
-                  ]
+                  },
+                  "voix_sans_droit": {
+                    "summary": "Autre cas : le contrat de Nadia, qui vote sans en avoir le droit. Bruno tient la séance",
+                    "value": {
+                      "majorite": "absolue",
+                      "pour": 190,
+                      "contre": 310,
+                      "abstentions": 0,
+                      "base_calcul": 500,
+                      "requis": 251,
+                      "plafonnes": [],
+                      "exclus": [],
+                      "resultat": "rejete",
+                      "explication": "Plus de la moitié des 500 voix émises font 251. Il y en a 190 pour.",
+                      "bulletins": [
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "nom": "Bruno Exemple",
+                          "choix": "pour"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                          "nom": "Nadia Exemple",
+                          "choix": "pour"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                          "nom": "Paul Exemple",
+                          "choix": "contre"
+                        },
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                          "nom": "Omar Exemple",
+                          "choix": "contre"
+                        }
+                      ],
+                      "avertissements": [
+                        {
+                          "cas": "resultat_du_vote",
+                          "situations": [
+                            {
+                              "situation": "voix_sans_droit",
+                              "phrase": "Une personne sans droit de vote a voté, et le résultat change selon qu'on compte ses voix ou non. KoproGo ne les compte pas, et la décision peut être contestée."
+                            }
+                          ],
+                          "lu_le": "2027-03-12T20:40:00+01:00"
+                        }
+                      ],
+                      "sans_droit": [
+                        {
+                          "personne": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                            "nom": "Nadia Exemple"
+                          },
+                          "voix": 160,
+                          "raison": "propre_mission"
+                        }
+                      ],
+                      "resultat_avec_ces_voix": "adopte"
+                    }
+                  }
                 }
               }
             }
@@ -19142,7 +19493,8 @@
           {
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
-        ]
+        ],
+        "description": "Le serveur vérifie chaque acte lui-même. Il rend « intacte », ou la première entrée touchée, de la même façon quelle que soit la partie de l'acte qui a changé. Il ne rend jamais le contenu vérifié, ni le sel de l'acte, et ne dit pas qu'un élément n'est pas montré (A1)."
       }
     },
     "/api/v1/acps/{acp}/annonces": {
@@ -24035,6 +24387,7 @@
           "coordonnees",
           "titres",
           "consultations",
+          "avertissements",
           "usages",
           "droits"
         ],
@@ -24063,6 +24416,13 @@
               "$ref": "#/components/schemas/Consultation"
             }
           },
+          "avertissements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonAvertissement"
+            },
+            "description": "Les avertissements que j'ai lus avant de continuer, du plus ancien au plus récent. Vide s'il n'y en a pas : l'écran le dit. Jamais ceux d'une autre personne."
+          },
           "apres_correction": {
             "type": "array",
             "items": {
@@ -24075,7 +24435,7 @@
             "items": {
               "$ref": "#/components/schemas/UsageDeMesDonnees"
             },
-            "description": "Chaque sorte de données : son usage, ses lecteurs, sa durée et sa source (RGPD, article 15)."
+            "description": "Chaque sorte de données : son usage, ses lecteurs, sa durée, sa base et sa source (RGPD, article 15)."
           },
           "droits": {
             "type": "array",
@@ -26456,7 +26816,7 @@
           },
           "par_moi": {
             "type": "boolean",
-            "description": "Vrai si c'est moi qui la tiens."
+            "description": "Vrai si c'est moi qui la tiens, au moment où je lis. Ce qui se montre à la personne qui tient la séance suit cette réponse."
           },
           "remplace_par": {
             "type": "string",
@@ -26506,7 +26866,8 @@
           },
           "observations_occupants": {
             "type": "string",
-            "example": "Le hall est mal éclairé."
+            "example": "Le hall est mal éclairé.",
+            "description": "Les demandes ou observations écrites des occupants, sur les parties communes, à lire à voix haute (G21). Montré à la seule personne qui tient la séance, au moment où elle lit, jusqu'au PV transmis. Absent ensuite pour tous, même en dépannage, et pour tout autre lecteur. Rien dans la réponse n'explique son absence. Effacé quatre mois après l'assemblée, ou à la fin du procès si une de ses décisions est attaquée. Jamais dans le PV, dans le contenu haché d'un acte, dans un journal ni dans un export."
           },
           "proces_verbal": {
             "$ref": "#/components/schemas/ProcesVerbal"
@@ -26920,7 +27281,7 @@
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000022"
             },
-            "description": "La convocation et l'ordre du jour, à lire comme une pièce."
+            "description": "La convocation et l'ordre du jour, à lire comme une pièce. Sans syndic, le recommandé à poster dit qui a convoqué et, si elle a lu l'adresse pour l'envoyer, que cette personne l'a lue (FR-008)."
           },
           "affiche": {
             "type": "string",
@@ -27067,7 +27428,7 @@
           "observations_occupants": {
             "type": "string",
             "example": "Le hall est mal éclairé.",
-            "description": "Lues à l'assemblée (G21).",
+            "description": "Les demandes ou observations écrites reçues des occupants, sur les parties communes (G21). Conseil sous le champ : « Écrivez le fait et l'endroit : « Le hall est mal éclairé. » Ne nommez ni l'occupant, ni un voisin. N'écrivez rien sur la santé, une dette ou une plainte. » C'est un conseil : il ne demande rien et n'arrête rien. Relu par la seule personne qui tient la séance, jusqu'au PV transmis, puis effacé.",
             "minLength": 1,
             "maxLength": 2000
           },
@@ -27323,7 +27684,8 @@
           },
           "explication": {
             "type": "string",
-            "example": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour."
+            "example": "Deux tiers des 660 voix émises font 440. Il y en a 510 pour.",
+            "description": "Le calcul qui compte, et lui seul."
           },
           "seconde_seance_apres": {
             "type": "string",
@@ -27361,14 +27723,14 @@
             "items": {
               "$ref": "#/components/schemas/AvertissementLu"
             },
-            "description": "Les avertissements lus avant cet acte, du plus ancien au plus récent. Absent s'il n'y en a pas."
+            "description": "Les avertissements lus avant cet acte, du plus ancien au plus récent. Absent s'il n'y en a pas à montrer. Pour « resultat_du_vote », quatre situations font exception : voir « AvertissementLu »."
           },
           "sans_droit": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PersonneCitee"
+              "$ref": "#/components/schemas/VoixSansDroit"
             },
-            "description": "Les personnes qui ont voté sans en avoir le droit sur ce point. Leur bulletin est noté, leurs voix ne comptent pas, et le PV les nomme à part (G11). Absent s'il n'y en a pas."
+            "description": "Les votes notés sans droit de vote sur ce point. Leurs voix ne comptent pas, et le PV les nomme à part (G11). Montré à la personne qui tient la séance, puis, à partir du PV transmis, à qui peut le lire. Absent s'il n'y en a pas."
           },
           "resultat_avec_ces_voix": {
             "type": "string",
@@ -27378,7 +27740,7 @@
               "seconde_seance"
             ],
             "example": "rejete",
-            "description": "Le résultat si les voix de « sans_droit » comptaient. Présent avec « sans_droit » (G11)."
+            "description": "Le résultat si les voix de « sans_droit » comptaient. Montré à la seule personne qui tient la séance, au moment où elle lit, jusqu'au PV transmis. Absent ensuite pour tous, même en dépannage, et pour tout autre lecteur. Rien dans la réponse n'explique son absence (G11)."
           }
         }
       },
@@ -27628,7 +27990,8 @@
           "litige": {
             "type": "string",
             "format": "uuid",
-            "example": "0193f0a1-7c00-7000-8000-000000000015"
+            "example": "0193f0a1-7c00-7000-8000-000000000015",
+            "description": "Le litige que ce jugement termine : son « issue » change (C14)."
           },
           "dispenses_des_frais": {
             "type": "array",
@@ -27736,6 +28099,12 @@
             "minLength": 1,
             "maxLength": 200
           },
+          "decision_attaquee": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000008",
+            "description": "La décision de l'assemblée que ce procès attaque, s'il y en a une (G15). Le procès est en cours tant que « issue » dit « en_cours » : un jugement déposé avec ce litige y met fin (A7)."
+          },
           "avertissement_lu": {
             "allOf": [
               {
@@ -27784,7 +28153,8 @@
               "partiellement_fondee",
               "non_fondee"
             ],
-            "example": "en_cours"
+            "example": "en_cours",
+            "description": "« en_cours » jusqu'au jugement déposé avec ce litige."
           },
           "dispenses_des_frais": {
             "type": "array",
@@ -27815,6 +28185,12 @@
               "example": "0193f0a1-7c00-7000-8000-000000000020"
             },
             "description": "Absentes pour la partie adverse, sous tous ses titres."
+          },
+          "decision_attaquee": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000008",
+            "description": "La décision de l'assemblée que ce procès attaque. Absent sinon."
           },
           "avertissements": {
             "type": "array",
@@ -30033,7 +30409,8 @@
           },
           "empreinte": {
             "type": "string",
-            "example": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            "example": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+            "description": "L'empreinte de l'entrée. Le contenu de l'acte y entre avec un sel tiré au hasard pour cet acte, que rien ne rend."
           }
         }
       },
@@ -33901,7 +34278,7 @@
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000022"
             },
-            "description": "La convocation et l'ordre du jour, à lire comme une pièce. Dans un aperçu : un brouillon, lisible de la seule personne qui convoque."
+            "description": "La convocation et l'ordre du jour, à lire comme une pièce. Dans un aperçu : un brouillon, lisible de la seule personne qui convoque. Sans syndic, la lettre y dit déjà qui convoque (FR-008)."
           },
           "affiche": {
             "type": "string",
@@ -35723,7 +36100,7 @@
       "AvertissementLu": {
         "type": "object",
         "additionalProperties": false,
-        "description": "La trace, gardée avec l'acte : le message a été montré, et la personne a continué. Elle ne se modifie ni ne se supprime. La lit qui a déjà le droit de lire l'acte, et personne d'autre. KoproGo garde aussi l'identifiant de la personne qui a confirmé. Aucune route ne la montre, à personne, et il n'entre pas dans ce qui est signé (A1).",
+        "description": "La trace, gardée avec l'acte : le message a été montré, et la personne a continué. Elle ne se modifie ni ne se supprime. La lit qui a déjà le droit de lire l'acte, et personne d'autre. KoproGo garde aussi l'identifiant de la personne qui a confirmé. Aucune route ne la montre à une autre personne, et il n'entre pas dans ce qui est signé (A1). Exception (§ 13, règle 7) : au cas « resultat_du_vote », les quatre situations de « x-tenue-de-seance » se lisent par la seule personne qui tient la séance, au moment où elle lit, jusqu'au PV transmis. Ensuite, personne, même en dépannage. Le cas et la situation comptent ensemble : la même situation, à un autre acte, se lit avec cet acte. D'un avertissement groupé, seules ces situations se retirent ; s'il n'en reste aucune, l'avertissement entier est absent. Rien dans la réponse ne le dit. Cela vaut pour chaque lecture, la preuve, un export, une annonce et un journal. Seule « GET /moi/donnees » a une autre forme : « MonAvertissement ».",
         "required": [
           "cas",
           "situations",
@@ -35739,13 +36116,22 @@
             "items": {
               "$ref": "#/components/schemas/SituationDite"
             },
-            "description": "Ce qui a été montré, avec les phrases lues ce jour-là."
+            "description": "Ce qui a été montré, avec les phrases lues ce jour-là, moins ce que l'exception retire."
           },
           "lu_le": {
             "type": "string",
             "format": "date-time",
             "example": "2027-03-12T19:05:00+01:00"
           }
+        },
+        "x-tenue-de-seance": {
+          "cas": "resultat_du_vote",
+          "situations": [
+            "plafonnement_a_l_unanimite",
+            "plafonnement_une_seule_personne",
+            "procuration_en_trop",
+            "voix_sans_droit"
+          ]
         }
       },
       "ValidationActeDemande": {
@@ -35815,7 +36201,7 @@
         "type": "string",
         "pattern": "^[0-9a-f]{64}$",
         "example": "c90a0dfcbdc0aa9033a41b68b15e90116ac35b6124dd815ae114e59d7e44580b",
-        "description": "L'empreinte de ce qui a été montré et de la demande, sans « avertissement_lu ». Elle couvre la route, l'ACP, l'objet, la personne, son titre, le cas, les phrases montrées et le contenu envoyé. Un fait que l'avertissement ne dit pas n'y entre pas. On la renvoie telle quelle dans « avertissement_lu ». Elle prouve une lecture : ni un droit, ni un secret."
+        "description": "L'empreinte de ce qui a été montré et de la demande, sans « avertissement_lu ». Elle couvre la route, l'ACP, l'objet, la personne, son titre, le cas, les phrases montrées et le contenu envoyé. Un fait que l'avertissement ne dit pas n'y entre pas. On la renvoie telle quelle dans « avertissement_lu ». Elle prouve une lecture : ni un droit, ni un secret. Elle n'est rendue qu'à qui envoie la demande. Elle n'est ni gardée avec l'acte, ni écrite dans un journal."
       },
       "Mention": {
         "type": "string",
@@ -35939,7 +36325,8 @@
           "usage",
           "lecteurs",
           "duree",
-          "source"
+          "source",
+          "base"
         ],
         "properties": {
           "sorte": {
@@ -35953,6 +36340,7 @@
               "pieces",
               "litiges",
               "annonces",
+              "avertissements",
               "consultations",
               "connexion",
               "traces",
@@ -35979,6 +36367,11 @@
             "type": "string",
             "example": "Tant qu'un titre existe. Ensuite, jusqu'à votre demande d'effacement.",
             "description": "Combien de temps elle est gardée, ou ce qui y met fin."
+          },
+          "base": {
+            "type": "string",
+            "example": "La loi demande cette liste au syndic (Code civil, article 3.89, § 5, 14°). (proposé)",
+            "description": "Ce qui permet de s'en servir (RGPD, article 6), en mots simples : la loi, ou un intérêt légitime et lequel. C'est la base du registre. Elle porte « (proposé) » tant qu'elle n'est pas validée."
           },
           "source": {
             "type": "string",
@@ -36011,6 +36404,107 @@
           "comment": {
             "type": "string",
             "example": "Lire vos données : elles sont sur cette page."
+          }
+        }
+      },
+      "VoixSansDroit": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Un vote noté sans droit de vote, tel que le PV le nomme : la personne ou le lot, les voix écartées et la règle (G11). Rien d'autre : le sens du vote n'y est jamais. Un vote contre ou une abstention se lit dans « nommes », comme les autres.",
+        "required": [
+          "voix",
+          "raison"
+        ],
+        "properties": {
+          "personne": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PersonneCitee"
+              }
+            ],
+            "description": "Présente si la personne se nomme. Sinon, « lot »."
+          },
+          "lot": {
+            "type": "string",
+            "example": "C2",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Le numéro du lot, si c'est lui que la règle vise."
+          },
+          "voix": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "example": 160,
+            "description": "Les voix écartées."
+          },
+          "raison": {
+            "type": "string",
+            "enum": [
+              "propre_mission",
+              "lot_sans_mandataire",
+              "procuration_au_syndic"
+            ],
+            "example": "propre_mission",
+            "description": "La règle. « propre_mission » : un prestataire ne vote pas sur sa propre mission (G11). « lot_sans_mandataire » : le vote de ce lot est suspendu (B3). « procuration_au_syndic » : le syndic ne vote pas par procuration (G8)."
+          }
+        }
+      },
+      "MonAvertissement": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Un avertissement que j'ai lu avant de continuer, gardé comme l'acte. Un geste abandonné n'y est pas. Montré à moi seul.",
+        "required": [
+          "acp",
+          "nom_acp",
+          "acte",
+          "type",
+          "cas",
+          "lu_le"
+        ],
+        "properties": {
+          "acp": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000001"
+          },
+          "nom_acp": {
+            "type": "string",
+            "example": "Les Tilleuls"
+          },
+          "acte": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000018"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TypeActe"
+              }
+            ],
+            "description": "Le type de l'acte."
+          },
+          "nom_acte": {
+            "type": "string",
+            "example": "Facture de nettoyage",
+            "description": "Le nom lisible de l'acte. Présent seulement si mon titre ouvre cet acte aujourd'hui, avec la même règle que pour l'ouvrir."
+          },
+          "cas": {
+            "$ref": "#/components/schemas/CasAvertissement"
+          },
+          "situations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/SituationDite"
+            },
+            "description": "Les phrases lues ce jour-là. Pour les quatre situations de « x-tenue-de-seance » (« AvertissementLu »), seulement tant que je tiens la séance et que le PV n'est pas transmis. Ensuite, elles se retirent ; s'il n'en reste aucune, ce champ est absent : il reste l'acte, le cas et le moment (FR-045)."
+          },
+          "lu_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-02-01T10:05:00+01:00"
           }
         }
       }

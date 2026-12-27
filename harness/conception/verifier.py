@@ -57,6 +57,16 @@ OBLIGATOIRES = {
 }
 # Dans une réponse, ces personnes et ces pièces se nomment : un identifiant seul ne se lit pas.
 NOMMES = {"a_poster", "a_recommander", "bulletins", "cosignataires", "exclus", "mandataire", "votants"}
+# La trace de ces situations se lit en tenant la séance, jusqu'au PV transmis (§ 13, règle 7).
+VOTE = "resultat_du_vote"
+VOTE_RESERVE = {
+    "plafonnement_a_l_unanimite",
+    "plafonnement_une_seule_personne",
+    "procuration_en_trop",
+    "voix_sans_droit",
+}
+# Ce que le PV dit d'un vote sans droit, et rien d'autre (G11).
+VOIX_SANS_DROIT = {"personne", "lot", "voix", "raison"}
 # Ce qu'une réponse ne montre jamais, même si un écran le demandait : schéma, champs, raison.
 INTERDITS = {
     "DestinataireApercu": ({"adresse"}, "rien n'est encore parti (M21)"),
@@ -787,6 +797,50 @@ def assemblees_mal_montrees(api):
         if str(x.get("mouvement", "")).startswith("correction_") and "present" not in x:
             if "heure_notee" not in x or "motif" not in x:
                 yield f"{ou} : heure corrigée : l'heure notée et le motif vont avec"
+
+
+def seance_mal_gardee(api):
+    """G11, G21, § 13 : ce qui se lit en tenant la séance s'arrête au PV transmis, et ne se dit pas."""
+    schemas = api["components"]["schemas"]
+    reservee = schemas["AvertissementLu"].get("x-tenue-de-seance", {})
+    if reservee != {"cas": VOTE, "situations": sorted(VOTE_RESERVE)}:
+        yield "schéma AvertissementLu : « x-tenue-de-seance » nomme le cas et ses quatre situations (§ 13)"
+    en_trop = set(schemas.get("VoixSansDroit", {"properties": {"absent": 0}})["properties"]) - VOIX_SANS_DROIT
+    if en_trop:
+        yield f"schéma VoixSansDroit : {', '.join(sorted(en_trop))} en trop, jamais le sens du vote (G11)"
+    vus = list(objets_des_exemples(api))
+    for ou, x in vus:
+        if "par_moi" not in x or "tenue_par" not in x:
+            continue
+        tenue, transmis = x["par_moi"], x.get("bulletins_fermes", False)
+        votes = [p["vote"] for p in x.get("points", ()) if "vote" in p]
+        if any("sans_droit" in y for y in votes) and not (tenue or transmis):
+            yield f"{ou} : assemblée : un vote nommé avant le PV transmis (G11)"
+        if tenue and not transmis:
+            continue
+        if "observations_occupants" in x:
+            yield f"{ou} : assemblée : les observations se lisent en tenant la séance, jusqu'au PV (G21)"
+        if any("resultat_avec_ces_voix" in y for y in votes):
+            yield f"{ou} : assemblée : le résultat avec ces voix, hors de la séance (G11)"
+        for lu in (a for y in votes for a in y.get("avertissements", ())):
+            if lu["cas"] == VOTE and VOTE_RESERVE & {s["situation"] for s in lu["situations"]}:
+                yield f"{ou} : assemblée : la trace d'un vote, hors de la séance (§ 13, règle 7)"
+
+
+def mes_donnees_mal_dites(api):
+    """FR-045 : chaque sorte de données y est, une fois. Un avertissement sans phrase : les votes seuls."""
+    sortes = api["components"]["schemas"]["UsageDeMesDonnees"]["properties"]["sorte"]["enum"]
+    for ou, x in objets_des_exemples(api):
+        if "usages" not in x:
+            continue
+        if [u["sorte"] for u in x["usages"]] != sortes or "avertissements" not in sortes:
+            yield f"{ou} : {x['nom']} : chaque sorte de données, une fois, dans l'ordre"
+        for u in x["usages"]:
+            if not u.get("base"):
+                yield f"{ou} : {x['nom']}, {u['sorte']} : sur quelle base ? (FR-045)"
+        for a in x.get("avertissements", ()):
+            if "situations" not in a and a["cas"] != VOTE:
+                yield f"{ou} : {x['nom']} : un avertissement sans ses phrases, hors des votes"
 
 
 def assemblees_remplacees_mal_montrees(api):
@@ -2435,10 +2489,22 @@ def verifier_exemples(api, modele):
         for ou, x in partout("base_calcul"):
             egal("vote : voix", x["pour"] + x["contre"], x["base_calcul"], ou)
             # Une autre majorité dans un exemple demande d'écrire ici son calcul.
-            egal("vote : nature", x["majorite"], "deux_tiers", ou)
-            egal("vote : majorité", x["requis"], -(-2 * x["base_calcul"] // 3), ou)
+            seuils = {"deux_tiers": lambda n: -(-2 * n // 3), "absolue": lambda n: n // 2 + 1}
+            if x["majorite"] not in seuils:
+                ecarts.append(f"vote : nature : {x['majorite']} : son calcul reste à écrire ici ({ou})")
+                continue
+            seuil = seuils[x["majorite"]]
+            egal("vote : majorité", x["requis"], seuil(x["base_calcul"]), ou)
             issue = "adopte" if x["pour"] >= x["requis"] else "rejete"
             egal("vote : résultat", x["resultat"], issue, ou)
+            # G11 : l'autre résultat se refait avec les voix écartées, selon les votes notés.
+            if "resultat_avec_ces_voix" in x:
+                choix = {b["personne"]: b["choix"] for b in x["bulletins"]}
+                ecartees = [(y["voix"], choix[y["personne"]["personne"]]) for y in x["sans_droit"]]
+                pour = x["pour"] + sum(n for n, c in ecartees if c == "pour")
+                emises = x["base_calcul"] + sum(n for n, c in ecartees if c in ("pour", "contre"))
+                issue = "adopte" if pour >= seuil(emises) else "rejete"
+                egal("vote : résultat avec ces voix", x["resultat_avec_ces_voix"], issue, ou)
 
     def vente():
         route = "POST /ventes/{vente}/transfert"
@@ -2794,6 +2860,7 @@ def verifier_exemples(api, modele):
     ecarts += [*assemblees_mal_montrees(api), *comptes_mal_montres(api)]
     ecarts += [*assemblees_remplacees_mal_montrees(api), *decisions_d_ailleurs_mal_dites(api)]
     ecarts += [*dossiers_mal_montres(api), *remboursements_mal_montres(api)]
+    ecarts += [*seance_mal_gardee(api), *mes_donnees_mal_dites(api)]
     ecarts += [*remises_mal_montrees(api), *gestes_hors_mandat(api)]
     rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]
     if "annonce_a_poster" not in rendues.get("adresse_corrigee", {}).get("value", {}):

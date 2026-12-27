@@ -2482,6 +2482,75 @@ class Conception(unittest.TestCase):
             lambda x: any("adresse" in q for q in x["convocation"].get("destinataires", ())),
         )["etat"] = "close"
 
+    def test_seance_mal_gardee(self):
+        """G11, G21, § 13 : après le PV transmis, ou sans tenir la séance, rien ne le montre."""
+        schemas = lambda: self.api["components"]["schemas"]  # noqa: E731
+        tenue = lambda x: x["par_moi"] and not x["bulletins_fermes"]  # noqa: E731
+        trace = {"cas": "resultat_du_vote", "situations": [{"situation": "voix_sans_droit"}]}
+        ailleurs = {"cas": "quorum", "situations": [{"situation": "procuration_en_trop"}]}
+        lue_avec_l_acte = {"cas": "resultat_du_vote", "situations": [{"situation": "deux_tiers_exactement"}]}
+
+        def assemblee(garde):
+            return self.lu("bulletins_fermes", lambda x: garde(x) and any("vote" in p for p in x["points"]))
+
+        def vote(garde, **champs):
+            next(p for p in assemblee(garde)["points"] if "vote" in p)["vote"].update(champs)
+
+        close = lambda x: x["bulletins_fermes"]  # noqa: E731
+        for change, attendu in (
+            (lambda: assemblee(close).update(observations_occupants="x"), "les observations se lisent"),
+            (lambda: assemblee(tenue).update(par_moi=False), "les observations se lisent"),
+            # Même la personne qui a tenu la séance : le PV transmis ferme la lecture.
+            (lambda: assemblee(close).update(par_moi=True, observations_occupants="x"), "les observations"),
+            (lambda: vote(close, resultat_avec_ces_voix="adopte"), "le résultat avec ces voix"),
+            (lambda: vote(close, avertissements=[trace]), "la trace d'un vote"),
+            (
+                lambda: (vote(tenue, sans_droit=[]), assemblee(tenue).update(par_moi=False)),
+                "un vote nommé avant le PV",
+            ),
+            (lambda: schemas()["AvertissementLu"].pop("x-tenue-de-seance"), "ses quatre situations"),
+            (
+                lambda: schemas()["VoixSansDroit"]["properties"].update(choix={"type": "string"}),
+                "jamais le sens du vote",
+            ),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+        for change, attendu in (
+            (lambda x: x["sans_droit"][0].update(voix=10), "vote : résultat avec ces voix"),
+            (lambda x: x.update(requis=250), "vote : majorité"),
+            (lambda x: x.update(majorite="unanimite_de_tous"), "son calcul reste à écrire"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change(self.lu("resultat_avec_ces_voix"))
+                self.vu(self.exemples(), attendu)
+        # Le cas ET la situation : ailleurs, la même situation se lit avec l'acte.
+        self.setUp()
+        vote(close, avertissements=[ailleurs, lue_avec_l_acte], sans_droit=[])
+        self.assertEqual([], list(v.seance_mal_gardee(self.api)))
+
+    def test_mes_donnees_mal_dites(self):
+        """FR-045 : une sorte oubliée, une base oubliée, des phrases tues sans raison."""
+        for change, attendu in (
+            (lambda: self.lu("usages")["usages"].pop(), "chaque sorte de données"),
+            (lambda: self.lu("usages")["usages"][0].pop("base"), "sur quelle base"),
+            (
+                lambda: next(
+                    a
+                    for a in self.lu("usages", lambda x: x["avertissements"])["avertissements"]
+                    if a["cas"] != "resultat_du_vote"
+                ).pop("situations"),
+                "sans ses phrases, hors des votes",
+            ),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
     def test_comptes_mal_montres(self):
         lu = self.lu
         for change, attendu in (
