@@ -17,8 +17,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   alors elle voit qu'elle administre et qu'elle n'a aucun titre.
 - **Tests** :
   - `@happy` : connexion, lecture de ses titres, déconnexion.
-  - `@negative` : mauvais mot de passe, courriel inconnu : la connexion est refusée et aucune session ne s'ouvre,
-    avec un seul message, qui invite à vérifier le courriel, le mot de passe et, si on en a un, le code.
+  - `@negative` : mauvais mot de passe, courriel inconnu : la connexion est refusée (cas 5) et aucune session ne
+    s'ouvre, avec un seul message, qui invite à vérifier le courriel, le mot de passe et, si on en a un, le code.
   - `@edge` : aucun titre en cours, la personne ne voit que ses propres données ; session ouverte depuis douze
     heures, même utilisée sans arrêt, refusée : il faut se reconnecter.
   - `@security` : même réponse et même durée pour un courriel inconnu ; essais ralentis par compte et par origine ;
@@ -47,8 +47,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   devient actif et ses codes de secours s'affichent une seule fois.
 - **Tests** :
   - `@happy` : secret, code, activation, codes de secours, puis connexion avec un code.
-  - `@negative` : code faux, code périmé, code absent : c'est refusé, avec le même message qu'en 1.1, et aucune
-    session ne s'ouvre.
+  - `@negative` : code faux, code périmé, code absent : c'est refusé (cas 5), avec le même message qu'en 1.1, et
+    aucune session ne s'ouvre.
   - `@edge` : secret redemandé, l'ancien ne marche plus ; code de secours utilisé deux fois, le second essai est
     refusé ; code de la période d'avant accepté, celui d'encore avant refusé ; avec un code de quatorze minutes, on
     remplace son second facteur ; de seize minutes, c'est refusé (`code_recent_requis`), puis accepté après une
@@ -83,8 +83,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     son compte est ouvert et son courriel confirmé ; deux personnes du même nom, Sofia lit la commune de chacune et
     choisit la bonne fiche.
   - `@negative` : courriel mal formé ; un syndic sans courriel ; courriel d'une autre fiche, confirmé ou encore à
-    confirmer : c'est refusé, aucune fiche ne naît et aucun lien ne part ; pour un courriel déjà pris, le refus
-    propose de chercher la fiche existante ou d'inscrire sans courriel.
+    confirmer : c'est refusé (cas 4), aucune fiche ne naît et aucun lien ne part ; pour un courriel déjà pris, le
+    refus propose de chercher la fiche existante ou d'inscrire sans courriel.
   - `@edge` : personne déjà inscrite, sa fiche est proposée et aucune seconde n'est créée ; Omar, sans courriel, est
     inscrit sans compte et recevra tout sur papier ; lien expiré ou déjà utilisé, refusé, et Claire en demande un
     nouveau ; courriel jamais confirmé, présent au quatre-vingt-dixième jour, effacé au quatre-vingt-onzième avec
@@ -129,7 +129,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   - `@negative` : lien expiré, déjà utilisé ou inconnu, le même refus (`champ_invalide`, exemple
     « lien_inutilisable » du contrat) ; nouveau mot de passe de quatorze caractères (exemple
     « mot_de_passe_trop_court »), ou trop connu (exemple « mot_de_passe_trop_connu ») : à chaque fois, c'est refusé
-    et l'ancien mot de passe sert encore.
+    (cas 5) et l'ancien mot de passe sert encore.
   - `@edge` : deux demandes de suite, le nouveau lien annule le précédent, qui est refusé ; lien de premier accès
     redemandé au quatre-vingtième jour, le courriel à confirmer s'efface quand même au quatre-vingt-onzième ; ce
     courriel effacé, aucun lien ne part et la réponse reste la même ; quatre-vingt-neuf échecs de suite, le bon mot
@@ -158,20 +158,22 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Points d'API** : `POST /acps`, `GET /acps`
 - **Après** : 1.2, 0.5
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/administration` : inscrire une ACP avec sa pièce ; envoi en cours ; numéro déjà inscrit ; liste
-  vide, puis une ACP sans syndic.
+- **Écran** : `/administration` : inscrire une ACP avec sa pièce ; envoi en cours ; numéro déjà inscrit ; preuve pas
+  jointe, une ligne sous le champ ; liste vide, puis une ACP sans syndic.
 - **Critère** : Étant donné les statuts transcrits, quand Sofia inscrit « Les Tilleuls », alors l'ACP existe,
   sans syndic, et sa première pièce est la preuve de transcription.
 - **Tests** :
-  - `@happy` : inscription complète ; le fichier joint devient la première pièce, commune.
-  - `@negative` : pièce absente, numéro d'entreprise invalide, statuts non transcrits ; pièce de 20 000 001 octets :
-    à chaque fois, c'est refusé et aucune ACP n'est inscrite.
+  - `@happy` : inscription complète ; le fichier joint devient la première pièce, commune ; la liste des ACP et la
+    réponse portent le nom légal et le numéro d'entreprise.
+  - `@negative` : numéro d'entreprise invalide (cas 4), statuts sans date de transcription (cas 4) ; pièce de 20 000
+    001 octets (cas 5) : à chaque fois, c'est refusé et aucune ACP n'est inscrite.
   - `@edge` : même numéro inscrit deux fois en même temps, une seule ACP créée ; pièce de 20 000 000 octets,
-    acceptée ; stockage injoignable, ni ACP ni pièce.
+    acceptée ; stockage injoignable, ni ACP ni pièce ; sans la preuve de transcription : l'ACP est inscrite, marquée
+    « preuve à joindre », sans avertissement, et la marque part quand le fichier est déposé.
   - `@security` : une personne non administratrice est refusée (`titre_insuffisant`) ; Sofia, connectée sans second
     facteur, l'est aussi (`second_facteur_requis`), et le refus demande son code ; une page HTML nommée `.pdf` est
     refusée. Défauts à remettre : traiter « pas de second facteur » comme « second facteur passé » ; croire
-    l'extension du fichier.
+    l'extension du fichier ; refuser l'ACP sans preuve ; taire « preuve à joindre ».
 - **Note** : la liste porte `confirmations_en_attente`, montré à la seule administratrice. Il vaut zéro ici et se
   prouve en 1.6. Cette story finit aussi la preuve de FR-050 : la première administratrice, née en 1.12, inscrit Les
   Tilleuls et n'y a aucun titre. Corriger une inscription est en 1.28.
@@ -179,42 +181,44 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 ### 1.6 : Inscrire et confirmer un titre
 - **En tant qu'**administratrice, **je veux** inscrire un titre sur pièce, **afin que** la personne agisse pour
   cette ACP, et pour elle seule.
-- **Exigences** : FR-004, SEC-001, SEC-003, SEC-005, SEC-006, SEC-009, SEC-014, SEC-018, SEC-020
+- **Exigences** : FR-004, SEC-001, SEC-003, SEC-005, SEC-006, SEC-009, SEC-014, SEC-018, SEC-020, SEC-029
 - **Points d'API** : `POST /acps/{acp}/titres`, `GET /acps/{acp}/titres`
 - **Après** : 1.5, 1.3, 1.15, 3.1
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/administration` et `/acp/:id/titres` : titre à confirmer et depuis quand, sa pièce, la confirmation,
-  chaque refus avec son article ; mandat voté pour plus de trois ans : la durée votée, la durée inscrite et
-  l'article, avant la confirmation.
+  chaque refus avec son article ; mandat voté pour plus de trois ans : la durée votée et la fin du pouvoir, avant la
+  confirmation.
 - **Critère** : Étant donné un titre de syndic préparé pour Bruno, quand Sofia lit le PV signé puis le confirme,
   alors le mandat commence à sa date. Avant cela, Bruno ne peut rien.
 - **Tests** :
   - `@happy` : syndic, membre du conseil, commissaire, comptable externe ; syndic provisoire sur jugement, avec sa
     mission ; titre préparé, montré avec sa date de préparation, compté dans la liste des ACP, puis confirmé.
-  - `@negative` : pièce absente ; mandat de plus de trois ans, avec l'article, et le refus dit de préparer le titre
-    à nouveau (`regle_non_respectee`, exemple « plus_de_trois_ans » du contrat) ; confirmation avec d'autres dates
-    ou d'autres pouvoirs que ceux préparés : à chaque fois, c'est refusé, aucun titre ne naît, et un titre préparé
-    reste à confirmer.
-  - `@edge` : trois ans jour pour jour, accepté, un jour de plus, refusé ; PV qui vote quatre ans, titre préparé
-    pour trois ans, l'écran l'annonce, puis Sofia confirme (exemple « mandat_ramene_a_trois_ans » du contrat) ; deux
-    syndics titulaires à la même date, le second est refusé ; syndic nommé par le ROI, son titre cesse à la première
-    assemblée ; mandat judiciaire révoqué par l'assemblée, refusé, car seul le juge le révoque ; conseil et
-    commissaire, leur titre cesse à l'assemblée ordinaire suivante, sauf nouvelle élection ; Claire, syndic, n'a pas
-    encore utilisé son lien : son titre est inscrit, elle ne peut rien faire ; titre inscrit avec un code de
-    quatorze minutes, accepté ; deux titres de syndic inscrits en même temps, à deux connexions : l'un passe,
-    l'autre est refusé.
+  - `@negative` : pièce absente (cas 1) ; un seul point qui nomme deux membres du conseil (cas 4) ; confirmation
+    avec d'autres dates ou d'autres pouvoirs que ceux préparés (cas 4) : à chaque fois, c'est refusé, aucun titre ne
+    naît, et un titre préparé reste à confirmer.
+  - `@edge` : trois ans jour pour jour, sans avertissement, un jour de plus, avec ; mandat de Bruno jusqu'au 31 mars
+    2028 : celui de Claire refusé le 31 mars, accepté le 1er avril ; deux syndics titulaires à la même date, le
+    second est refusé ; syndic nommé par le ROI, son titre cesse à la première assemblée ; mandat judiciaire clos
+    sur une décision d'assemblée, refusé (cas 1, exemple « seul_le_juge » du contrat) ; conseil et commissaire, leur
+    titre cesse à l'assemblée ordinaire suivante, sauf nouvelle élection ; Claire, syndic, n'a pas encore utilisé
+    son lien : son titre est inscrit, elle ne peut rien faire ; titre inscrit avec un code de quatorze minutes,
+    accepté ; deux titres de syndic inscrits en même temps, à deux connexions : l'un passe, l'autre est refusé.
   - `@security` : sans titre, seule l'administratrice passe, les autres reçoivent la réponse d'une ACP inconnue ; un
     titre au nom de Sofia, à l'inscription, puis à la confirmation : deux cas, refusés (`titre_insuffisant`, exemple
     « titre_pour_soi » du contrat), et Rosa, ajoutée en 1.15, y arrive ; elle lit la seule pièce à confirmer, et
     plus après la confirmation ; inscrire ou confirmer avec un code de plus de quinze minutes est refusé
     (`code_recent_requis`), et rien ne change ; un titre préparé avec un autre courriel ne change pas une fiche
-    existante ; un syndic n'entre ni au conseil, ni comme commissaire ; la session de Sofia se ferme pendant que le
-    geste attend un verrou : 401 `non_connecte`, et rien n'est écrit, à l'inscription, puis à la confirmation ;
-    titre pour une fiche effacée, donnée d'essai, à l'inscription, puis à la confirmation d'un titre préparé avant :
-    c'est refusé, « fiche_effacee », et rien ne change. Défauts à remettre : ne vérifier qu'à l'inscription ;
-    compter un titre préparé comme inscrit ; oublier l'âge du code sur cette route seule ; laisser la pièce lisible
-    après la confirmation ; écrire dans la fiche les coordonnées préparées ; prendre le verrou après avoir lu les
-    titres ; se fier à la session lue avant les verrous ; ne regarder la fiche qu'à la préparation.
+    existante ; Claire, syndic, inscrite au conseil ou comme commissaire : le titre naît après avertissement et
+    n'ouvre rien de plus que lui ; la session de Sofia se ferme pendant que le geste attend un verrou : 401
+    `non_connecte`, et rien n'est écrit, à l'inscription, puis à la confirmation ; titre pour une fiche effacée,
+    donnée d'essai, à l'inscription, puis à la confirmation d'un titre préparé avant : c'est refusé,
+    « fiche_effacee », et rien ne change ; mandat voté pour quatre ans le 12 avril 2028 : au premier envoi, 409
+    `avertissement_a_lire` et rien n'est écrit ; au second, avec l'empreinte, le titre et sa trace s'écrivent
+    ensemble ; la durée votée change entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts
+    à remettre : ne vérifier qu'à l'inscription ; compter un titre préparé comme inscrit ; oublier l'âge du code sur
+    cette route seule ; laisser la pièce lisible après la confirmation ; écrire dans la fiche les coordonnées
+    préparées ; prendre le verrou après avoir lu les titres ; se fier à la session lue avant les verrous ; ne
+    regarder la fiche qu'à la préparation ; inscrire dès le premier envoi ; croire une empreinte sans tout relire.
 - **Preuves** : `quatorze_gestes_code_recent`, `titre_prepare_ne_touche_pas_la_fiche`,
   `coordonnees_lues_par_une_seule`, `effacees_a_la_confirmation`, `aucun_titre_pour_soi`,
   `trois_ans_jour_pour_jour`, `un_seul_syndic_a_la_fois` ; mutants M-SEC-018-1, M-SEC-020-1, M-SEC-020-3,
@@ -222,12 +226,12 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Note** : le titre préparé vient ici des données d'essai. Il naît vraiment d'une délégation en 1.9 et d'un PV en
   4.9. Le clore est en 1.24, et qui prépare un titre ne le confirme pas (1.23). L'annonce aux copropriétaires, et
   celle d'un titre qui attend depuis deux jours, viennent en 3.3. Un mandat échu ne permet plus rien : la remise du
-  dossier, seule exception, est en 6.8, et tous les gestes se rejouent en 6.1. L'avertissement avant d'inscrire un
-  mandat voté pour plus de trois ans est en 1.35, ce qu'on déclare de l'assemblée en 1.36. Un titre préparé se
-  confirme tel quel, ou pas du tout. Inscrire pour trois ans un mandat voté pour plus est décidé par délégation du
-  PO, à confirmer par un juriste. Le titre d'une société est en 1.33. Le titre prend la fiche, puis l'ACP. Envoyés
-  ensemble, titre et courriel changé ou retiré se prouvent en 1.26, titre et accès fermé en 1.29, titre et
-  effacement en 3.10.
+  dossier, seule exception, est en 6.8, et tous les gestes se rejouent en 6.1. 1.6 et 1.35 se livrent ensemble :
+  1.35 apporte l'avertissement. Ce qu'on déclare de l'assemblée est en 1.36. Un titre préparé se confirme tel quel,
+  ou pas du tout. Le titre garde la durée votée, et le pouvoir s'arrête à trois ans (PO, 2026-12-27) : la fin du
+  pouvoir se prouve en 6.1. Un syndic élu « sans quorum » ou « selon le PV » est en 4.17 et 4.18. Le titre d'une
+  société est en 1.33. Le titre prend la fiche, puis l'ACP. Envoyés ensemble, titre et courriel changé ou retiré se
+  prouvent en 1.26, titre et accès fermé en 1.29, titre et effacement en 3.10.
 
 ### 1.24 : Clore un titre
 - **En tant qu'**administratrice, **je veux** clore un titre, même mal saisi, **afin que** l'ACP n'ait que des
@@ -243,8 +247,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Tests** :
   - `@happy` : titre clos à sa date, avec son motif ; titre de Paul clos pour « erreur de saisie », puis inscrit
     avec la bonne date.
-  - `@negative` : motif inconnu ; titre déjà clos ; Paul demande la clôture du titre de Bruno : à chaque fois, c'est
-    refusé et aucun titre ne change.
+  - `@negative` : motif inconnu (cas 4) ; titre déjà clos (cas 4) ; Paul demande la clôture du titre de Bruno (cas
+    1) : à chaque fois, c'est refusé et aucun titre ne change.
   - `@edge` : titre de Bruno clos pour « erreur de saisie », l'acte qu'il a déjà fait reste ; code de quatorze
     minutes, accepté ; deux clôtures en même temps, une seule passe ; clôture et nouveau titre envoyés ensemble, à
     deux connexions : l'un après l'autre, jamais deux syndics titulaires à la même date.
@@ -263,9 +267,9 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 ### 1.23 : Faire confirmer un titre par une autre
 - **En tant que** copropriétaire, **je veux** que la personne qui prépare un titre ne le confirme pas, **afin que**
   deux personnes l'aient regardé.
-- **Exigences** : FR-004, SEC-005, SEC-009, SEC-014, SEC-020
+- **Exigences** : FR-004, SEC-005, SEC-009, SEC-014, SEC-020, SEC-029
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/titres`
-- **Après** : 1.6, 1.15, 1.24, 1.33
+- **Après** : 1.6, 1.15, 1.24, 1.33, 1.35
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/administration` : titre que cette administratrice a préparé, avec le refus et ce qu'il faut faire :
   une autre le confirme.
@@ -276,8 +280,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     premier syndic ; Sofia, seule, inscrit un syndic sur un jugement qu'elle a déposé ; Rosa inscrit un titre que
     Sofia a préparé.
   - `@negative` : après le premier titre de syndic, Sofia inscrit ou confirme un titre né d'un PV antérieur ou du
-    ROI qu'elle a déposé : c'est refusé (`titre_insuffisant`, exemple « titre_prepare_par_la_meme_personne » du
-    contrat), et rien ne change.
+    ROI qu'elle a déposé : c'est refusé (cas 5, `titre_insuffisant`, exemple « titre_prepare_par_la_meme_personne »
+    du contrat), et rien ne change.
   - `@edge` : premier titre de syndic provisoire, ou clos depuis : la même règle vaut ; ce titre encore à
     confirmer : la règle d'avant vaut ; jugement déposé par Sofia après ce titre, accepté.
   - `@security` : Sofia inscrit le titre sans citer celui qui est préparé, avec la même pièce : même refus ; elle a
@@ -285,10 +289,14 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     Sofia ou la nomme représentante d'une société : elle ne l'inscrit pas et ne le confirme pas (exemple
     « titre_pour_soi »), et Rosa y arrive ; la session de Rosa se ferme pendant que le geste attend un verrou : 401
     `non_connecte`, et rien n'est écrit ; titre préparé, puis fiche effacée, donnée d'essai, avant la confirmation
-    de Rosa : c'est refusé, « fiche_effacee », et rien ne change. Défauts à remettre : chercher par le titre cité
-    seul ; comparer les titres, et non les personnes ; étendre la règle au jugement ; laisser l'exception du PV
-    antérieur sans fin ; lire le titre en cours seul ; faire exception à « aucun titre pour soi » pour un jugement ;
-    se fier à la session lue avant les verrous ; répondre `etat_change` pour une fiche effacée.
+    de Rosa : c'est refusé, « fiche_effacee », et rien ne change ; Rosa confirme le titre que Sofia a préparé, voté
+    pour quatre ans : au premier envoi, 409 `avertissement_a_lire` (exemple « titre_de_syndic » du contrat) et rien
+    n'est écrit ; au second, avec l'empreinte, le titre et sa trace s'écrivent ensemble ; un second fait s'ajoute,
+    Claire entre au conseil, entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à
+    remettre : chercher par le titre cité seul ; comparer les titres, et non les personnes ; étendre la règle au
+    jugement ; laisser l'exception du PV antérieur sans fin ; lire le titre en cours seul ; faire exception à
+    « aucun titre pour soi » pour un jugement ; se fier à la session lue avant les verrous ; répondre `etat_change`
+    pour une fiche effacée ; avertir à la préparation seule ; inscrire au premier envoi de la confirmation.
 - **Preuves** : `exception_du_pv_anterieur_finie` ; mutant M-R-T10-1.
 - **Note** : décidé par délégation du PO, puis gardé par le PO le 2026-12-26. Le titre préparé vient ici des données
   d'essai. Huit gestes préparent un titre, et chacun se prouve là où il naît : la délégation en 1.9, la requête en
@@ -308,14 +316,16 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Tests** :
   - `@happy` : Claire ajoute déclaration à la BCE, assurance et agréation, une par une, et plus rien ne
     manque ; dans une autre ACP, Sofia inscrit la déclaration.
-  - `@negative` : envoi sans aucune preuve ; déclaration ou assurance sans sa pièce : c'est refusé et les preuves
-    déjà inscrites ne changent pas.
+  - `@negative` : envoi sans aucune preuve ; déclaration ou assurance sans sa pièce : c'est refusé (cas 4) et les
+    preuves déjà inscrites ne changent pas.
   - `@edge` : ACP sans syndic alors que la BCE en nomme un, l'écart est affiché à tous ; mandat gratuit, mêmes
     preuves, sauf l'agréation, qui n'est pas demandée ; une preuve envoyée seule ne change pas les autres ; même
-    numéro d'entreprise, aucun écart, même si le nom s'écrit autrement ; sans numéro, le nom décide.
+    numéro d'entreprise, aucun écart, même si le nom s'écrit autrement ; sans numéro, le nom décide ; titre pris le
+    1er avril 2028, extrait à afficher au plus tard le 9 : à temps ce jour-là, en retard le 10, et l'écran le dit au
+    syndic.
   - `@security` : une preuve manquante n'empêche pas d'agir, mais personne ne peut masquer le signalement ; Nadia
     et Karim n'inscrivent aucune preuve. Défaut à remettre : croire un `conforme_au_titre` envoyé par l'écran.
-- **Note** : l'extrait à afficher sous huit jours est préparé ici, avec son échéance.
+- **Note** : l'extrait à afficher est prêt dès l'inscription du titre, avec son échéance.
 
 ### 1.8 : Entrer dans une ACP
 - **En tant que** titulaire d'un titre, **je veux** ouvrir mon ACP, **afin de** remplir mon rôle sans rien voir
@@ -331,8 +341,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Tests** :
   - `@happy` : lecture avec un titre en cours, avec `mandat_fin` ; Bruno, copropriétaire puis syndic, n'y lit pas
     les mêmes `droits`.
-  - `@negative` : titre à venir, titre clos, titre à confirmer : l'entrée est refusée, rien de l'ACP ne se lit et
-    rien ne change.
+  - `@negative` : titre à venir, titre clos, titre à confirmer : l'entrée est refusée (cas 1), rien de l'ACP ne se
+    lit et rien ne change.
   - `@edge` : titre qui se termine pendant la session, le geste suivant est refusé ; deux titres, on agit sous un
     seul à la fois et l'acte le dit ; ACP sans syndic, `mandat_fin` est absent ; trois centième demande en une
     minute acceptée, la suivante refusée (429 `trop_de_demandes`), et `Retry-After` dit quand revenir ; à partir de
@@ -365,7 +375,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   - `@happy` : délégation d'encodage préparée par Bruno, confirmée par Sofia, puis retirée par Bruno ; après deux
     jours d'attente, l'ACP est prévenue.
   - `@negative` : délégation de validation sans décision d'assemblée ; ou avec un PV d'avant l'inscription de l'ACP
-    (A8) : c'est refusé et aucune délégation ne naît.
+    (A8) ; délégation d'un pouvoir que Bruno n'a pas, celui de confirmer un titre : c'est refusé (cas 1) et aucune
+    délégation ne naît.
   - `@edge` : le mandat finit avant la délégation, qui s'éteint avec lui, et Karim, mandaté par l'ACP, garde son
     accès ; le mandat finit avant la confirmation, qui est refusée.
   - `@security` : Bruno ne confirme pas la délégation qu'il a préparée ; Sofia n'ouvre pas son document ; elle ne
@@ -379,7 +390,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     préparation ; oublier l'âge du code quand le titre est une délégation ; rendre `personne` à Bruno ; garder la
     délégation après la fin du mandat ; comparer les titres, et non les personnes ; oublier l'âge du code au
     retrait ; se fier à la session lue avant les verrous ; oublier la délégation parmi les gestes qui demandent une
-    fiche en état.
+    fiche en état ; laisser déléguer un pouvoir que le syndic n'a pas.
 - **Preuves** : `delegation_finit_avec_le_mandat`, `delegation_jamais_plus_large` ; mutants M-R-T5-1, M-R-T5-2.
 - **Note** : confirmer une délégation est un droit validé par le PO. Encoder, valider, payer ou appeler donne aussi
   la lecture des comptes (T5) : décidé par délégation du PO, puis gardé par le PO le 2026-12-26. Cette lecture se
@@ -399,8 +410,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   lecture est inscrite.
 - **Tests** :
   - `@happy` : ouverture, lecture d'une pièce, fin ; Nadia lit qui a lu quoi.
-  - `@negative` : motif vide ; plus de quatre heures ; second dépannage pendant le premier : à chaque fois, c'est
-    refusé, aucun dépannage ne s'ouvre, et celui en cours garde sa fin.
+  - `@negative` : motif vide, plus de quatre heures (cas 4) ; second dépannage pendant le premier (cas 5) : à chaque
+    fois, c'est refusé, aucun dépannage ne s'ouvre, et celui en cours garde sa fin.
   - `@edge` : quatre heures juste, acceptées ; expiration pendant une lecture, la lecture suivante est refusée ;
     deux ouvertures en même temps, une seule réussit, l'autre dit qu'un dépannage est déjà ouvert.
   - `@security` : toute écriture est refusée ; hors dépannage, ni compte, ni vote, ni pièce, sauf celles que S1 lui
@@ -424,7 +435,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   plus proche d'abord, avec la raison de chacune et un modèle prêt.
 - **Tests** :
   - `@happy` : Bruno, puis Claire avec trois ACP.
-  - `@negative` : demande sans session ouverte, refusée, et rien ne se lit ni ne change ; une échéance tenue
+  - `@negative` : demande sans session ouverte, refusée (cas 1), et rien ne se lit ni ne change ; une échéance tenue
     disparaît.
   - `@edge` : mandat qui finit avant la prochaine assemblée ordinaire, sa fin est affichée quatre-vingt-dix jours
     avant, pas quatre-vingt-onze, avec sa date, et l'étape proposée est de tenir l'assemblée avant ce jour ; trente
@@ -448,12 +459,12 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   - `@happy` : création, lien valable sept jours, premier accès avec l'usage `premier_acces`, session ouverte sans
     second facteur ; la commande conseille d'avoir deux administratrices, et n'en impose pas une seconde ; courriel
     mal saisi, création relancée avec un autre et un motif : même fiche, et le nouveau lien ouvre le compte.
-  - `@negative` : relancer alors que le compte de Sofia est ouvert ; relancer sans motif, ou avec des espaces ;
-    relancer avec un courriel déjà sur la fiche d'une autre personne ; créer une première administratrice avec un
-    tel courriel, ou alors qu'il en existe une autre ; courriel mal formé : à chaque fois, c'est refusé, et ni la
-    fiche, ni le lien en cours, ni la trace ne changent ; quatorze caractères (exemple « mot_de_passe_trop_court »
-    du contrat) ; mot de passe trop connu (exemple « mot_de_passe_trop_connu ») : c'est refusé et le compte reste à
-    ouvrir.
+  - `@negative` : relancer alors que le compte de Sofia est ouvert ; relancer sans motif, ou avec des espaces (cas
+    5) ; relancer avec un courriel déjà sur la fiche d'une autre personne ; créer une première administratrice avec
+    un tel courriel, ou alors qu'il en existe une autre (cas 4) ; courriel mal formé : à chaque fois, c'est refusé,
+    et ni la fiche, ni le lien en cours, ni la trace ne changent ; quatorze caractères (exemple
+    « mot_de_passe_trop_court » du contrat) ; mot de passe trop connu (exemple « mot_de_passe_trop_connu ») : c'est
+    refusé (cas 5) et le compte reste à ouvrir.
   - `@edge` : lien expiré ou déjà utilisé, refusé, et Sofia en obtient un autre avec son seul courriel ; après une
     relance, l'ancien lien est refusé et une seule fiche existe ; courriel de Sofia effacé après quatre-vingt-dix
     jours, création relancée, Sofia active son compte ; trente ouvertures de lien en quinze minutes depuis une
@@ -494,7 +505,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     son titre de copropriétaire, prépare un nouveau second facteur, puis agit de nouveau comme syndic : il prépare
     une délégation (1.9).
   - `@negative` : motif absent, ou fait d'espaces ; personne inconnue ; personne sans second facteur : à chaque
-    fois, c'est refusé, rien ne change et rien n'est annoncé.
+    fois, c'est refusé (cas 5), rien ne change et rien n'est annoncé.
   - `@edge` : Bruno est syndic de deux ACP, chacune a son annonce ; Omar, simple copropriétaire, a un second
     facteur : il est retiré, Omar reçoit son courriel et aucune ACP n'est prévenue ; Sofia, unique administratrice,
     perd le sien : le motif dit que l'exploitant a vérifié son identité, toutes les ACP inscrites reçoivent
@@ -537,7 +548,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   - `@happy` : accès de Bruno fermé, le téléphone effacé, l'avis prêt pour l'exploitant, qui le poste à l'adresse
     vérifiée ; Sofia saisit un nouveau courriel (1.16), et le nouveau lien ouvre le compte.
   - `@negative` : sans motif ; sans adresse postale ; personne inconnue ; compte pas encore ouvert, son courriel se
-    remplace alors en 1.16 : à chaque fois, c'est refusé, rien ne change et rien n'est annoncé.
+    remplace alors en 1.16 : à chaque fois, c'est refusé (cas 5), rien ne change et rien n'est annoncé.
   - `@edge` : Bruno est syndic de deux ACP, chacune a son annonce et l'exploitant poste un avis, que ni un syndic,
     ni le conseil, ni Sofia ne voient à poster ; Omar, simple copropriétaire au compte ouvert, aucune ACP n'est
     prévenue et l'exploitant lui poste son avis ; un PV signé avant la fermeture reste tel quel, les titres aussi,
@@ -579,10 +590,11 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Tests** :
   - `@happy` : ajout, trace, courriel à Sofia sans nom ; la nouvelle administratrice active son accès, prépare son
     second facteur et inscrit une personne.
-  - `@negative` : sans motif, ou avec des espaces, même quand il n'en reste aucune ; aucune n'a jamais été créée ;
-    courriel déjà sur la fiche d'une autre personne ; courriel mal formé : à chaque fois, c'est refusé, rien n'est
-    créé et personne n'est prévenu ; création relancée pour la personne ajoutée, mais sans motif, avec un courriel
-    déjà sur une autre fiche, ou une fois son compte ouvert : c'est refusé, et ni sa fiche, ni son lien ne changent.
+  - `@negative` : sans motif, ou avec des espaces, même quand il n'en reste aucune (cas 5) ; aucune n'a jamais été
+    créée ; courriel déjà sur la fiche d'une autre personne ; courriel mal formé (cas 4) : à chaque fois, c'est
+    refusé, rien n'est créé et personne n'est prévenu ; création relancée pour la personne ajoutée, mais sans motif,
+    avec un courriel déjà sur une autre fiche, ou une fois son compte ouvert : c'est refusé (cas 5), et ni sa fiche,
+    ni son lien ne changent.
   - `@edge` : Nadia, déjà inscrite, devient administratrice, sa fiche reste la seule ; courriel mal saisi à l'ajout,
     la création relancée avec un motif le remplace dans la fiche visée tant que ce compte n'est pas ouvert, même si
     celui de Sofia l'est : l'ancien lien est refusé, le nouveau ouvre le compte, et aucune autre fiche ne naît ; il
@@ -618,16 +630,17 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Tests** :
   - `@happy` : courriel ajouté, puis lien utilisé ; courriel mal saisi, remplacé avant l'usage du lien, le nouveau
     lien ouvre le compte.
-  - `@negative` : sans motif ; courriel de Nadia, dont le compte est ouvert ; courriel déjà sur la fiche de Nadia,
-    confirmé ou à confirmer ; un courriel et un autre nom : à chaque fois, c'est refusé, et ni la fiche, ni le lien
-    en cours, ni la trace ne changent.
+  - `@negative` : courriel de Nadia, dont le compte est ouvert (cas 3) ; courriel déjà sur la fiche de Nadia,
+    confirmé ou à confirmer ; un courriel et un autre nom (cas 4) : à chaque fois, c'est refusé, et ni la fiche, ni
+    le lien en cours, ni la trace ne changent.
   - `@edge` : remplacé ou retiré, l'ancien lien est refusé aussitôt ; courriel de Nadia saisi par erreur pour Omar,
     retiré, puis accepté pour Nadia ; remplacé, le délai de quatre-vingt-dix jours repart ; courriel effacé au
     quatre-vingt-onzième jour, Sofia en saisit un autre ; deux ajouts en même temps, un seul passe, un seul lien
     part, l'autre reçoit `etat_change` ; deux ajouts l'un après l'autre, le second remplace le premier ; le lien
     sert pendant que Sofia remplace le courriel, un seul des deux gestes passe ; Omar a un titre dans deux ACP,
     chaque syndic voit l'annonce du courriel à poster, pour la sienne ; Omar sans titre, ou nul autre avec un compte
-    ouvert au syndic ou au conseil, Sofia reçoit l'annonce ; code de quatorze minutes, accepté.
+    ouvert au syndic ou au conseil, Sofia reçoit l'annonce ; code de quatorze minutes, accepté ; sans motif, le
+    geste passe, une ligne s'affiche sous le champ et la trace dit « motif non donné ».
   - `@security` : Bruno, syndic, ne corrige pas la fiche d'Omar et reçoit le même refus pour un courriel connu ou
     inconnu ; avec un code de plus de quinze minutes, Sofia n'ajoute, ne remplace ni ne retire rien
     (`code_recent_requis`) ; l'annonce ne montre pas le courriel et ne va ni à Nadia, ni à Lin ; Sofia ne voit que
@@ -639,7 +652,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     annuler l'ancien lien avant de vérifier ; laisser vivre l'ancien lien ; lire la fiche avant de prendre le
     verrou ; oublier de regarder si le compte est ouvert ; rendre à Sofia toutes les annonces de l'ACP ; recopier le
     motif dans l'annonce ; se fier à la session lue avant les verrous ; contrôler la version avant de regarder la
-    fiche.
+    fiche ; refuser un geste sans motif ; taire « motif non donné » dans la trace.
 - **Note** : décidé par délégation du PO. Que Sofia lise l'annonce née de son geste est gardé par le PO le
   2026-12-26. Les textes sont fixés dans [sécurité, § 5](../securite.md#5-ce-que-chaque-test-doit-voir). Limite de
   la 0.1.0 : l'annonce n'est rendue qu'une fois. L'adresse postale se corrige en 1.20, le courriel d'un syndic en
@@ -697,7 +710,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     l'exploitant refait les quatre, le confirme à la commande, puis le serveur se dit « prêt ».
   - `@negative` : un des quatre gestes n'est pas confirmé : la réouverture est refusée, la commande le dit, et la
     marque reste ; tant que la marque est là, une administratrice ajoutée sans ligne à refaire dans la liste : c'est
-    refusé et aucune fiche ne naît.
+    refusé (cas 5) et aucune fiche ne naît.
   - `@edge` : liste avec une fiche modifiée et une pièce effacée, le service attend la pièce seule ; confirmer deux
     fois, même état ; administratrice ajoutée depuis la sauvegarde et jamais effacée : à refaire, en citant sa
     ligne, puis le service rouvre ; administratrice ajoutée, son adresse, son nom et son courriel corrigés, puis son
@@ -726,7 +739,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Tests** :
   - `@happy` : une délégation et un changement de compte listés, chacun avec son ACP, son identifiant et son
     moment ; la déléguée agit encore, et le nouveau compte sert toujours à sa date.
-  - `@negative` : fermeture refusée, faute de motif : aucune liste n'est donnée et aucun geste ne change.
+  - `@negative` : fermeture refusée, faute de motif (cas 5) : aucune liste n'est donnée et aucun geste ne change.
   - `@edge` : Bruno n'a ni délégué, ni changé de compte, la liste est vide et le dit ; Bruno est syndic de deux ACP,
     les gestes des deux y sont ; compte changé dans une ACP, délégation préparée dans une autre, les deux titres de
     Bruno clos, puis son accès fermé : les deux gestes sont listés, sans annonce dans ces ACP ; mot de passe reposé,
@@ -758,9 +771,9 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   - `@happy` : une administratrice sur deux part, sans avertissement, et l'autre continue ; la dernière part, la
     commande avertit, conseille d'ajouter d'abord la remplaçante, et ferme ; la création relancée, avec un motif,
     lui rend sa qualité sur la même fiche.
-  - `@negative` : fermeture sans motif ou sans adresse ; ajout d'une administratrice par celle qui est partie, son
-    compte rouvert ; inscription d'une personne par elle : à chaque fois, c'est refusé, et ni les accès, ni les
-    fiches ne changent.
+  - `@negative` : fermeture sans motif ou sans adresse (cas 5) ; ajout d'une administratrice par celle qui est
+    partie, son compte rouvert ; inscription d'une personne par elle (cas 1) : à chaque fois, c'est refusé, et ni
+    les accès, ni les fiches ne changent.
   - `@edge` : elle était aussi copropriétaire, ses autres titres ne changent pas, ni à la fermeture, ni à la
     relance ; il n'en reste aucune, l'ajout d'une autre personne marche (1.15) ; deux ACP inscrites, une annonce
     dans chacune ; Rosa, compte ouvert, ne peut plus y entrer : son accès est fermé avec l'adresse vérifiée, puis
@@ -784,19 +797,21 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Tests** :
   - `@happy` : adresse corrigée, trace écrite, annonce rendue à Sofia ; Bruno et Paul voient qu'une adresse a
     changé.
-  - `@negative` : sans motif ; adresse de Nadia, dont le compte est ouvert ; un courriel et une adresse ensemble ;
-    une adresse et un autre nom : à chaque fois, c'est refusé, et ni la fiche, ni le lien en cours, ni la trace ne
-    changent.
+  - `@negative` : adresse de Nadia, dont le compte est ouvert (cas 3) ; un courriel et une adresse ensemble ; une
+    adresse et un autre nom (cas 4) : à chaque fois, c'est refusé, et ni la fiche, ni le lien en cours, ni la trace
+    ne changent.
   - `@edge` : adresse corrigée pendant qu'un courriel est à confirmer, le lien envoyé reste bon ; Sofia reçoit
     toujours l'annonce, même si Bruno a un compte ouvert ; deux corrections en même temps, une seule passe, l'autre
-    reçoit `etat_change` ; code de quatorze minutes, accepté.
+    reçoit `etat_change` ; code de quatorze minutes, accepté ; sans motif, le geste passe, une ligne s'affiche sous
+    le champ et la trace dit « motif non donné ».
   - `@security` : avec un code de plus de quinze minutes, Sofia ne corrige rien (`code_recent_requis`) ; Bruno,
     syndic, ne corrige pas la fiche d'Omar ; l'annonce ne montre ni l'ancienne adresse, ni la nouvelle ; Bruno et
     Paul ne les lisent pas et n'ont rien à poster, et Nadia ne voit rien ; aucun courriel ne part ; un motif témoin
     n'est que dans la trace ; version dépassée et fiche effacée, donnée d'essai, ensemble : le refus est
     « fiche_effacee ». Défauts à remettre : oublier l'âge du code, ou le motif, pour l'adresse ; appliquer le
     courriel et taire l'adresse ; citer la nouvelle adresse dans le texte ; mettre Omar dans la liste à prévenir de
-    Bruno ; contrôler la version avant de regarder la fiche.
+    Bruno ; contrôler la version avant de regarder la fiche ; refuser un geste sans motif ; taire « motif non
+    donné » dans la trace.
 - **Note** : décidé par délégation du PO. Que Sofia lise l'annonce née de son geste, et que le syndic et le conseil
   voient qu'une adresse a changé, est gardé par le PO le 2026-12-26. Limites de la 0.1.0 : l'ancienne adresse n'est
   pas montrée à Sofia, et l'annonce n'est rendue qu'une fois. L'adresse d'une administratrice se corrige en 1.27.
@@ -816,8 +831,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Tests** :
   - `@happy` : pièce effacée ; la liste des pièces la montre « retirée », avec le jour ; l'acte qu'elle prouve reste
     et cite une pièce retirée ; une nouvelle pièce se dépose à côté.
-  - `@negative` : sans motif ; pièce inconnue ; pièce déjà effacée : à chaque fois, c'est refusé, rien ne change et
-    rien n'est annoncé.
+  - `@negative` : sans motif (cas 5) ; pièce inconnue ; pièce déjà effacée (cas 4) : à chaque fois, c'est refusé,
+    rien ne change et rien n'est annoncé.
   - `@edge` : acte signé qui cite la pièce : la chaîne se vérifie et l'acte garde son empreinte ; arrêt entre la
     base, la clé et le fichier : la pièce ne s'ouvre déjà plus, et la commande relancée finit, sans seconde trace ni
     seconde annonce ; même fichier déposé deux fois, la commande donne l'identifiant de l'autre pièce et n'y touche
@@ -846,8 +861,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Tests** :
   - `@happy` : nom corrigé, trace écrite ; Omar et tous les copropriétaires de ses ACP sont prévenus ; le document
     suivant porte le bon nom.
-  - `@negative` : sans motif ; sans pièce ; pièce inconnue ou effacée ; nom vide ou fait d'espaces ; personne
-    inconnue : à chaque fois, c'est refusé, le nom ne change pas et rien n'est annoncé.
+  - `@negative` : sans motif, sans pièce (cas 5) ; pièce inconnue ou effacée ; nom vide ou fait d'espaces ; personne
+    inconnue (cas 4) : à chaque fois, c'est refusé, le nom ne change pas et rien n'est annoncé.
   - `@edge` : un acte déjà validé garde le nom d'alors, et la chaîne se vérifie ; Omar a un titre dans deux ACP,
     chacune a son annonce ; il n'en a aucun, lui seul est prévenu ; il n'a pas de courriel, son avis est à poster ;
     Claire représente la société syndic de deux ACP, sans titre à son nom : une annonce dans chacune ; ce titre clos
@@ -881,16 +896,17 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Tests** :
   - `@happy` : courriel remplacé, une annonce dans chaque ACP ; de même quand il est ajouté, puis retiré ; de même
     pour Claire sans titre à son nom, qui représente la société syndic des deux ACP.
-  - `@negative` : sans motif ; compte de Claire ouvert : c'est refusé, rien ne change et rien n'est annoncé ; une
-    ACP ne répond pas (503 `service_indisponible`), par la route, puis par la commande : c'est refusé, et ni le
-    courriel, ni les annonces ne changent.
+  - `@negative` : par la commande, sans motif (cas 5) ; compte de Claire ouvert (cas 3) : c'est refusé, rien ne
+    change et rien n'est annoncé ; une ACP ne répond pas (503 `service_indisponible`), par la route, puis par la
+    commande : c'est refusé, et ni le courriel, ni les annonces ne changent.
   - `@edge` : première inscription de Claire avec un courriel, aucune annonce de courriel ; Rosa, syndic et
     administratrice au compte pas ouvert, voit son courriel remplacé par la commande : même annonce à tous ;
     courriel changé et titre clos en même temps, à deux connexions : l'un après l'autre ; titre de syndic inscrit,
     puis confirmé, et courriel de la même fiche remplacé, puis retiré, à deux connexions, dans les deux ordres : le
     titre d'abord, le changement est annoncé à tous dans cette ACP aussi ; le courriel d'abord, le titre lit la
     fiche d'après, et il est refusé si elle n'a plus de courriel ; les deux mêmes gestes sur deux ACP, avec un acte
-    qui cite la fiche : tous finissent, sans blocage.
+    qui cite la fiche : tous finissent, sans blocage ; par la route, sans motif : le geste passe, et la trace dit
+    « motif non donné ».
   - `@security` : l'annonce ne montre ni le courriel, ni le motif ; l'annonce de la seconde ACP échoue, alors rien
     n'a changé. Défauts à remettre : oublier l'ajout, le remplacement ou le retrait ; montrer le courriel ; ne
     prévenir que la personne ; ne traiter que la route et oublier la commande ; prendre le verrou de l'ACP avant
@@ -918,8 +934,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   - `@happy` : adresse de Rosa corrigée par la commande, rien d'autre ne change dans sa fiche ; l'avis est à poster
     aux deux adresses.
   - `@negative` : sans motif ; compte de Rosa ouvert ; Sofia change le courriel ou l'adresse de Rosa, compte ouvert
-    ou non : à chaque fois, c'est refusé (`regle_non_respectee`, exemple « fiche_d_une_administratrice » du contrat)
-    et rien ne change.
+    ou non : à chaque fois, c'est refusé (cas 5, `regle_non_respectee`, exemple « fiche_d_une_administratrice » du
+    contrat) et rien ne change.
   - `@edge` : Nadia, copropriétaire et administratrice : même refus pour Sofia ; Rosa n'est plus administratrice et
     son accès est fermé, Sofia saisit de nouveau son courriel.
   - `@security` : la trace et le journal ne contiennent pas l'adresse ; aucune route ne change le courriel ou
@@ -944,14 +960,16 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   lisent, et tous sont prévenus.
 - **Tests** :
   - `@happy` : nom corrigé, le document suivant porte le bon ; situation, numéro et dates corrigés de même.
-  - `@negative` : sans motif ; sans pièce ; numéro d'une autre ACP : c'est refusé (`champ_invalide`,
+  - `@negative` : numéro d'entreprise invalide ; numéro d'une autre ACP (cas 4) : c'est refusé (`champ_invalide`,
     `regle_non_respectee`), l'inscription d'avant reste et rien n'est annoncé.
   - `@edge` : inscription corrigée deux fois, la dernière compte et les trois se lisent ; deux corrections en même
-    temps, à deux connexions : une seule passe ; les documents déjà sortis restent.
+    temps, à deux connexions : une seule passe ; les documents déjà sortis gardent l'ancien numéro, les suivants
+    portent le nouveau ; sans motif, l'inscription passe et se lit « motif non donné ».
   - `@security` : Bruno, syndic, ne remplace pas une inscription (`titre_insuffisant`) ; Sofia sans second facteur
     non plus (`second_facteur_requis`) ; l'annonce échoue, alors rien ne change. Défauts à remettre : créer une
     seconde ACP ; vérifier le titre pour inscrire seulement ; écrire l'annonce après la transaction ; effacer
-    l'inscription d'avant.
+    l'inscription d'avant ; exiger un motif ; taire « motif non donné » ; relire l'ancien numéro pour un document
+    neuf.
 - **Note** : décidé par délégation du PO. Limite de la 0.1.0 : une ACP inscrite en trop reste, vide et sans syndic.
 
 ### 1.29 : Agir avec un accès toujours ouvert
@@ -967,10 +985,10 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Tests** :
   - `@happy` : chaque geste de la liste, seul, avec une session ouverte : il passe ; l'accès fermé juste après, il
     vaut encore.
-  - `@negative` : un test par geste, la fermeture d'abord : c'est refusé (401 `non_connecte`) et rien n'est écrit.
-    La liste : inscrire une personne (1.3) ; ajouter, remplacer, puis retirer un courriel (1.16) ; inscrire, puis
-    confirmer un titre (1.6, 1.23) ; préparer une délégation, puis la retirer (1.9) ; clore un titre (1.24) ; ouvrir
-    un dépannage (1.10) ; inscrire les premiers titulaires d'un lot (2.4).
+  - `@negative` : un test par geste, la fermeture d'abord : c'est refusé (cas 1, 401 `non_connecte`) et rien n'est
+    écrit. La liste : inscrire une personne (1.3) ; ajouter, remplacer, puis retirer un courriel (1.16) ; inscrire,
+    puis confirmer un titre (1.6, 1.23) ; préparer une délégation, puis la retirer (1.9) ; clore un titre (1.24) ;
+    ouvrir un dépannage (1.10) ; inscrire les premiers titulaires d'un lot (2.4).
   - `@edge` : les mêmes, le geste d'abord : il vaut, puis l'accès se ferme ; dépannage ouvert d'abord, il ne sert
     plus à cette personne, et l'ACP le lit encore dans sa liste ; Sofia confirme un titre de Rosa pendant que Rosa
     confirme un titre de Sofia : les deux finissent, sans blocage.
@@ -1001,12 +1019,12 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Tests** :
   - `@happy` : Bruno se connecte et rien n'a changé depuis la vérification : sa session s'ouvre ; il redonne son
     code sur une session ancienne : une nouvelle session s'ouvre, avec son moment de code.
-  - `@negative` : connexion, et l'autre geste d'abord, un test chacun : mot de passe posé, second facteur activé,
-    remplacé, retiré, accès fermé : c'est refusé, avec la même réponse qu'une connexion ratée, et aucune session ne
-    s'ouvre ; de même pour une connexion qui demande un code récent, et l'ancienne session n'en reçoit aucun
-    moment ; usage d'un lien, et les mêmes gestes ou un courriel remplacé d'abord : c'est refusé (`champ_invalide`,
-    exemple « lien_inutilisable » du contrat), ni mot de passe, ni session ; second facteur préparé, puis activé, et
-    accès fermé d'abord : 401 `non_connecte`, et aucun secret n'est rendu.
+  - `@negative` : connexion, et l'autre geste d'abord (cas 5), un test chacun : mot de passe posé, second facteur
+    activé, remplacé, retiré, accès fermé : c'est refusé, avec la même réponse qu'une connexion ratée, et aucune
+    session ne s'ouvre ; de même pour une connexion qui demande un code récent, et l'ancienne session n'en reçoit
+    aucun moment ; usage d'un lien, et les mêmes gestes ou un courriel remplacé d'abord : c'est refusé
+    (`champ_invalide`, exemple « lien_inutilisable » du contrat), ni mot de passe, ni session ; second facteur
+    préparé, puis activé, et accès fermé d'abord : 401 `non_connecte`, et aucun secret n'est rendu.
   - `@edge` : les mêmes paires, la connexion d'abord : sa session est fermée par l'autre geste ; mot de passe
     oublié, et courriel remplacé, puis accès fermé : le geste d'abord, la réponse reste 202 et aucun lien ne part,
     la demande d'abord, son lien est refusé ; même code de secours, même code de l'application, puis même lien,
@@ -1085,7 +1103,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   alors Claire agit pour elle, et chaque copropriétaire lit les deux noms.
 - **Tests** :
   - `@happy` : titre de société inscrit avec son représentant, puis préparé et confirmé ; Claire agit sous ce titre.
-  - `@negative` : société sans représentant : c'est refusé, et aucun titre ne naît.
+  - `@negative` : société sans représentant : c'est refusé (cas 4), et aucun titre ne naît.
   - `@edge` : titre en cours, puis clos (1.24), puis un nouveau titre, avec sa pièce, qui nomme une autre personne :
     un copropriétaire lit chaque nom avec son titre.
   - `@security` : un titre qui nomme Sofia représentante, à l'inscription, puis à la confirmation : deux cas,
@@ -1114,8 +1132,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   - `@happy` : connexion entière, second facteur compris : l'appareil est reconnu, et la connexion suivante demande
     encore le code.
   - `@negative` : au quatre-vingt-dixième échec, le bon mot de passe est refusé hors d'un appareil reconnu ; au
-    dixième échec sur les appareils reconnus, tous ensemble, plus aucun n'est reconnu : à chaque fois, aucune
-    session ne s'ouvre, et un nouveau lien rend l'accès.
+    dixième échec sur les appareils reconnus, tous ensemble, plus aucun n'est reconnu : à chaque fois (cas 5),
+    aucune session ne s'ouvre, et un nouveau lien rend l'accès.
   - `@edge` : quatre-vingt-dix-neuf échecs en tout, l'appareil reconnu passe encore, au centième, non ; appareil
     reconnu au quatre-vingt-dixième jour, plus au quatre-vingt-onzième ; réussir sur l'appareil reconnu ne lève pas
     la demande de nouveau lien ailleurs ; mot de passe changé, accès fermé, fiche effacée ou sauvegarde restaurée :
@@ -1133,69 +1151,138 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 ### 1.35 : Avertir avant un acte discuté
 - **En tant que** personne qui agit pour l'ACP, **je veux** être avertie quand la loi ne tranche pas, **afin de**
   décider en le sachant.
-- **Exigences** : FR-004, SEC-029, SEC-009, SEC-010, SEC-021
+- **Exigences** : FR-004, SEC-007, SEC-009, SEC-010, SEC-021, SEC-029
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/titres` et `GET /acps/{acp}/titres`
 - **Après** : 1.6
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/administration` : « Ce point n'est pas tranché, demandez l'avis d'un professionnel. », continuer ou
-  renoncer, deux boutons de même poids ; la trace, lue avec l'acte.
-- **Critère** : Étant donné un PV qui vote un mandat de quatre ans, quand Sofia prépare le titre pour trois ans,
-  alors l'avertissement se rend (`avertissement_a_lire`, exemple « titre_de_syndic » du contrat) et rien n'est
-  inscrit ; quand elle continue, le titre s'inscrit avec sa trace.
+- **Écran** : `/administration` : le fait et son risque, puis la phrase qui conseille l'avis d'un professionnel,
+  continuer ou renoncer, deux boutons de même poids ; la trace, lue avec l'acte.
+- **Critère** : Étant donné un PV qui vote un mandat de quatre ans, quand Sofia l'inscrit, alors l'avertissement se
+  rend (`avertissement_a_lire`, exemple « titre_de_syndic » du contrat) et rien n'est inscrit ; quand elle continue,
+  le titre s'inscrit avec sa trace : voté pour quatre ans, pouvoir de trois ans.
 - **Tests** :
-  - `@happy` : la même demande, renvoyée avec l'avertissement lu, passe ; la trace dit le cas, ses situations et le
-    moment ; Sofia renonce : rien n'a été inscrit.
-  - `@negative` : titre de plus de trois ans, avertissement dit lu : c'est refusé par la règle, sans avertissement,
-    et rien ne change ; avertissement dit lu avec une situation qui manque : il se rend de nouveau, et rien n'est
-    inscrit.
+  - `@happy` : quatre ans votés le 12 avril 2028 : premier envoi, 409, chaque situation est dite, avec une
+    empreinte, et rien n'est écrit ; second envoi, avec l'empreinte dans `avertissement_lu` : le titre dit « voté
+    jusqu'au 11 avril 2032 » et « pouvoir jusqu'au 11 avril 2031 » ; la trace dit le cas, ce qui a été montré et
+    l'heure du serveur ; Sofia renonce : rien n'a été inscrit.
+  - `@negative` : demande qu'une règle refuse et qui a aussi un fait à lire, un second syndic le même jour (cas 4) :
+    le refus seul, avec ou sans `avertissement_lu`, et rien n'est inscrit ; personne sans titre, ou titre clos entre
+    les deux envois (cas 1), empreinte juste : le refus ordinaire, sans aucune situation.
   - `@edge` : hors des cas de la liste du [modèle](../../domaine/modele-de-domaine.md#les-avertissements), aucun
-    avertissement ; la même clé d'envoi sert avant et après l'avertissement ; une situation de trop envoyée n'entre
-    pas dans la trace.
+    avertissement ; la même clé d'envoi sert avant et après l'avertissement ; deux situations ensemble : un seul
+    avertissement, la plus grave en premier ; un fait déjà lu par la même personne ne revient pas, et la trace le
+    garde.
   - `@security` : le serveur calcule les situations, l'écran ne les choisit pas ; l'acte ne s'écrit pas, la trace
-    non plus, et l'inverse ; la trace ne se modifie pas en base ; qui lit l'acte la lit, personne d'autre, et le nom
-    de qui l'a lu ne se montre pas. Défauts à remettre : inscrire l'acte sans rendre l'avertissement ; garder la
-    liste envoyée ; rendre l'avertissement avant de vérifier la règle ; écrire la trace hors de la transaction.
+    non plus, et l'inverse ; le compte de l'application ne modifie ni ne supprime la trace ; qui lit l'acte la lit,
+    personne d'autre, et la personne qui a lu l'avertissement n'est montrée à personne ; un mot témoin mis dans un
+    nom ou un motif n'est jamais dans la phrase rendue ; acte inscrit, puis même clé : même code, même identifiant,
+    et le corps selon les droits du moment ; même clé, autre demande : « cle_deja_servie ». Défauts à remettre :
+    inscrire l'acte au premier envoi ; user la clé avec l'avertissement ; garder la liste envoyée ; rendre
+    l'avertissement avant de vérifier la règle ou le titre ; écrire la trace hors de la transaction ; composer la
+    phrase avec un texte saisi ; garder le corps de la réponse ; ne tracer que ce qui vient d'être montré.
 - **Preuves** : `avertissement_rendu_d_abord`, `liste_calculee_par_le_serveur`, `refus_avant_avertissement`,
-  `trace_avec_l_acte` ; mutants M-SEC-029-1, M-SEC-029-2, M-SEC-029-3, M-SEC-029-4.
-- **Note** : l'avertissement et sa trace sont décidés par délégation du PO. Cette story porte la règle commune et la
-  liste. Chaque autre cas se prouve là où l'acte naît : quorum en 4.5 et 4.14, vote en 4.7, titre né d'un PV en 4.9,
-  appel en 5.6, vente en 6.10, titulaires en 6.20 et 6.14, quotités en 6.26, vente corrigée en 6.33.
+  `trace_avec_l_acte`, `rejeu_avec_les_droits_du_moment` ; mutants M-SEC-029-1, M-SEC-029-2, M-SEC-029-3,
+  M-SEC-029-4.
+- **Note** : l'avertissement et sa trace sont décidés par délégation du PO. Cette story porte la règle commune ; ce
+  que couvre l'empreinte est en 1.38. Vingt et un actes avertissent : chaque autre story y renvoie et ne prouve que
+  son cas, avec trois tests.
 
 
 ### 1.36 : Dire de quelle assemblée vient un titre
 - **En tant qu'**administratrice, **je veux** lire le jour de l'assemblée et qui l'a convoquée, **afin de** ne pas
   confirmer un titre sans fondement.
-- **Exigences** : FR-004, FR-008, SEC-003, SEC-009, SEC-014
+- **Exigences** : FR-004, FR-008, SEC-003, SEC-009, SEC-014, SEC-029
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/titres` et `GET /acps/{acp}/titres`
-- **Après** : 1.23, 1.24
+- **Après** : 1.23, 1.24, 1.35
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/administration` : jour de l'assemblée, qui l'a convoquée, à relire sur la pièce avant de confirmer ;
-  refus avec quoi faire.
+  avertissement avant d'inscrire et avant de confirmer ; une ligne sous un champ vide.
 - **Critère** : Étant donné une assemblée que Bruno a convoquée et qui s'est tenue après son dernier jour, sans
-  aucun syndic en fonction ce jour-là, quand Sofia inscrit le titre de Claire d'après ce PV, alors c'est refusé
-  (`regle_non_respectee`, exemple « assemblee_apres_le_mandat » du contrat), et aucun titre ne naît.
+  aucun syndic en fonction ce jour-là, quand Sofia inscrit le titre de Claire d'après ce PV, alors l'avertissement
+  se rend (`avertissement_a_lire`), dit que cette élection peut être contestée, et, une fois lu, le titre s'inscrit
+  avec sa trace.
 - **Tests** :
   - `@happy` : titre d'après un PV, avec le jour et le syndic qui a convoqué ; Rosa lit les deux, les renvoie tels
     quels, et confirme.
-  - `@negative` : jour ou convocateur absent (`champ_invalide`, exemple « assemblee_non_dite ») ; second titre pour
-    la même décision (exemple « titre_deja_inscrit ») ; jour ou convocateur changé à la confirmation
-    (`etat_change`) : à chaque fois, c'est refusé et aucun titre ne change.
-  - `@edge` : assemblée tenue le dernier jour du mandat, acceptée ; convoquée sans syndic par qui la loi le permet,
-    ou par une personne que le juge a nommée, acceptée ; tenue le lendemain du dernier jour de Bruno, qui l'avait
-    convoquée à temps, un syndic provisoire en fonction ce jour-là, acceptée ; aucun titre de syndic plus ancien,
-    rien à comparer, acceptée ; représentant d'une société à changer : son titre se clôt, puis un autre s'inscrit ;
-    titre sur jugement, ni jour, ni convocateur demandés.
+  - `@negative` : second titre pour la même décision (cas 4, exemple « titre_deja_inscrit ») ; jour ou convocateur
+    changé à la confirmation (cas 4, `etat_change`, avant tout avertissement) : à chaque fois, c'est refusé et aucun
+    titre ne change.
+  - `@edge` : sans avertissement, un test chacun : assemblée tenue le dernier jour du mandat ; convoquée sans syndic
+    par qui la loi le permet, ou par une personne que le juge a nommée ; tenue le lendemain du dernier jour de
+    Bruno, qui l'avait convoquée à temps, un syndic provisoire en fonction ce jour-là ; aucun titre de syndic plus
+    ancien. Convoquée par Bruno déjà échu, même avec un syndic provisoire ce jour-là : avec avertissement. Jour ou
+    convocateur absent : titre inscrit, « convocation non précisée », sans avertissement. Représentant d'une société
+    à changer : son titre se clôt, puis un autre s'inscrit. Titre sur jugement : ni jour, ni convocateur demandés.
   - `@security` : l'administratrice seule lit le jour et le convocateur ; Nadia, Paul et Karim lisent le titre sans
-    eux ; qui les a déclarés reste dans la trace. Défauts à remettre : ne comparer le jour qu'à l'inscription ;
-    accepter une assemblée tenue un jour sans syndic en fonction ; ne regarder que le mandat de qui l'a convoquée ;
-    ne plus les montrer à qui confirme ; les rendre à tout lecteur du titre.
-- **Preuves** : `titre_refuse_sans_syndic_ce_jour_la`, `syndic_provisoire_ce_jour_la`,
+    eux ; qui les a déclarés reste dans la trace ; mandat de Bruno fini le 31 mars 2028, assemblée du 12 avril : au
+    premier envoi, 409 `avertissement_a_lire` (exemple « titre_de_syndic » du contrat) et rien n'est écrit ; au
+    second, avec l'empreinte, le titre de Claire et sa trace s'écrivent ensemble ; le jour déclaré change entre les
+    deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : ne comparer le jour qu'à
+    l'inscription ; inscrire sans avertir une assemblée tenue un jour sans syndic en fonction ; ne regarder que le
+    mandat de qui l'a convoquée ; ne plus les montrer à qui confirme ; les rendre à tout lecteur du titre ; taire
+    « convocation non précisée » ; avertir à la préparation seule ; croire une empreinte sans tout relire.
+- **Preuves** : `assemblee_sans_syndic_avertit`, `syndic_provisoire_ce_jour_la`,
   `convoquee_sans_syndic_ou_par_un_juge`, `jour_et_convocateur_montres` ; mutants M-R-M2-1, M-R-M2-2, M-R-M2-3,
   M-R-T10-3.
-- **Note** : décidé par délégation du PO, à confirmer par un juriste. « Convoquée par un syndic » veut dire : en
-  fonction le jour de l'envoi. Un syndic échu ne convoque pas (M2). L'administratrice relit le jour et qui a
-  convoqué, et compare avec le PV. Dans KoproGo, un syndic échu n'envoie rien et n'ouvre pas la séance : 6.1.
+- **Note** : décidé par délégation du PO, à confirmer par un juriste. Un syndic échu n'a plus le droit de convoquer
+  (M2), mais l'assemblée tenue quand même donne son titre, après avertissement. L'administratrice relit le jour et
+  qui a convoqué, et compare avec le PV. Dans KoproGo, un syndic échu n'envoie rien et n'ouvre pas la séance : 6.1.
 
+### 1.38 : Ne valoir que pour ce qui a été lu
+- **En tant que** personne qui agit pour l'ACP, **je veux** relire l'avertissement dès qu'un fait change, **afin
+  de** ne jamais accepter ce que je n'ai pas vu.
+- **Exigences** : FR-004, SEC-003, SEC-009, SEC-018, SEC-021, SEC-029
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/titres`
+- **Après** : 1.35, 1.36
+- **Couches** : domain, application, adapter · **Taille** : M
+- **Écran** : `/administration` : l'avertissement revient avec ce qui a changé ; la saisie reste.
+- **Critère** : Étant donné l'avertissement que Sofia a lu, quand le jour de l'assemblée change avant le second
+  envoi, alors l'avertissement revient et rien n'est inscrit.
+- **Tests** :
+  - `@happy` : rien n'a changé entre les deux envois : l'acte passe ; la même demande, écrite avec ses champs dans
+    un autre ordre, passe aussi.
+  - `@negative` : deux seconds envois ensemble, avec deux clés : le premier passe, le second est jugé sur l'état
+    neuf et refusé (cas 4, `etat_change`) ; empreinte de forme invalide : c'est refusé (cas 4, `champ_invalide`), et
+    rien n'est inscrit.
+  - `@edge` : une situation part, une autre arrive, ou une valeur change, un test chacun : l'avertissement revient ;
+    la demande seule change : il est rendu pour la demande nouvelle ; deux seconds envois ensemble avec la même
+    clé : une seule écriture, le même résultat ; un fait que ce titre ne peut pas lire change : l'empreinte reste
+    bonne.
+  - `@security` : empreinte reçue par une autre personne, sous un autre titre, pour un autre objet, une autre route
+    ou une autre ACP, un test chacun : 409 `avertissement_a_lire`, et rien d'écrit ; code de plus de quinze minutes
+    au second envoi d'un geste sensible : 403 `code_recent_requis` (cas 5). Défauts à remettre : ne vérifier que la
+    présence du champ ; ne comparer que les situations ; oublier la personne, le titre, l'objet, la route ou l'ACP
+    dans l'empreinte ; calculer hors du verrou ; calculer l'empreinte sur ce qui est tu ; tenir le premier envoi
+    pour une preuve du code récent.
+- **Note** : à part de 1.35, déjà pleine. L'empreinte prouve une lecture. Ce n'est ni un droit, ni un secret. Elle
+  couvre la route, l'ACP, l'objet, la personne, le titre, le cas, les situations montrées et la demande.
+
+### 1.39 : Dire qui édite et quelle version tourne
+- **En tant que** visiteur, **je veux** savoir qui édite KoproGo, sous quelle licence et quelle version tourne,
+  **afin de** lire le code exact qui me sert.
+- **Exigences** : FR-003, SEC-015, SEC-025, SEC-026
+- **Points d'API** : aucun
+- **Après** : 0.12, 1.1
+- **Couches** : écran, CI · **Taille** : S
+- **Écran** : `/a-propos`, liée au bas de chaque page : éditeur et mentions légales, « à compléter » tant qu'il n'y
+  a rien à écrire ; contact ; licence `AGPL-3.0-only`, droits d'auteur, absence de garantie ; version et lien vers
+  le code ; licences tierces ; texte « aide, pas garantie ». Ce texte s'affiche aussi à la première connexion, sans
+  case à cocher.
+- **Critère** : Étant donné une image construite sur un commit, quand un visiteur sans compte ouvre `/a-propos`,
+  alors il lit la version, et le lien mène au code de ce commit exact.
+- **Tests** :
+  - `@happy` : page lue sans compte, depuis l'accueil puis depuis un écran d'ACP ; première connexion de Nadia, le
+    texte « aide, pas garantie » s'affiche et rien n'est à cocher.
+  - `@negative` : image construite sans commit : la construction échoue et dit pourquoi, et aucune image ne sort.
+  - `@edge` : mentions légales absentes, la page dit « à compléter » ; serveur arrêté, la page s'affiche quand
+    même ; seconde connexion de Nadia, le texte ne s'affiche plus d'office et reste sur la page ; 360 px et clavier.
+  - `@security` : la page n'appelle ni le serveur, ni un autre site ; le lien vers le code part sans `Referer` ; un
+    secret témoin mis dans l'environnement de construction n'est ni dans la page, ni dans l'image. Défauts à
+    remettre : mettre une valeur de repli au commit ; charger une ressource d'ailleurs ; laisser partir `Referer` ;
+    y écrire l'environnement.
+- **Preuves** : `page_publique_sans_reglage`.
+- **Note** : la page est décidée par délégation du PO. Le contenu des mentions légales vient de l'ASBL, avant toute
+  donnée réelle.
 
 ### 1.37 : Voir les homonymes avant d'inscrire
 - **En tant qu'**administratrice, **je veux** voir les personnes du même nom avant d'en inscrire une, **afin de** ne
@@ -1212,7 +1299,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   - `@happy` : Sofia prend la fiche existante, aucune ne naît ; Sofia dit que c'est une autre personne (exemple
     « une_autre_personne »), une fiche neuve naît.
   - `@negative` : choix qui ne nomme pas tous les homonymes montrés : ils se rendent de nouveau, et rien n'est
-    inscrit.
+    inscrit (cas 4).
   - `@edge` : majuscules, accents et espaces ne distinguent pas deux noms ; homonyme inscrit pendant que Sofia
     choisit : il est montré ; aucun homonyme, l'inscription passe d'un coup ; une fiche effacée ne se montre jamais.
   - `@security` : la commune seule distingue deux homonymes, sans rue, courriel, ni téléphone ; la trace garde les
