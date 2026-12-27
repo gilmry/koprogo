@@ -21,14 +21,24 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     évaluation des contrats ; puis la toiture et la nomination du syndic.
   - `@negative` : point sans nature (cas 4) ; point sans texte (cas 4) : à chaque fois, c'est refusé et l'ordre du
     jour ne change pas.
-  - `@edge` : chaque nature de la liste fermée donne sa majorité ; deux budgets annexés, l'ordinaire et
-    l'extraordinaire, chacun a son point ; l'évaluation des contrats est un point d'information, sans majorité, et
-    l'écran dit qu'il ne se vote pas ; période du ROI proche sans assemblée, le syndic est prévenu.
+  - `@edge` : un test par nature de la liste fermée du contrat, sa majorité écrite à la main dans le test : plus de
+    la moitié des voix pour les comptes, les deux budgets, nommer ou révoquer le syndic, nommer le conseil ou le
+    commissaire, le mandat du comptable, les travaux imposés ou conservatoires, le contrat lié au syndic, une
+    délégation du syndic, un engagement au-delà du mandat et toute autre décision ; deux tiers pour les statuts sur
+    la jouissance, les travaux aux parties communes, le seuil de mise en concurrence, les travaux aux parties
+    privatives et une mission du conseil ; quatre cinquièmes pour les autres statuts, la répartition des charges, la
+    destination, la reconstruction partielle, l'achat ou la vente d'un immeuble commun, la division ou la réunion de
+    lots, la démolition motivée et la renonciation à la réserve ; l'accord de tous pour les quotités, la démolition
+    sans motif légal et la dissolution ; deux budgets annexés, l'ordinaire et l'extraordinaire, chacun a son point ;
+    l'évaluation des contrats est un point d'information, sans majorité, et l'écran dit qu'il ne se vote pas ;
+    période du ROI proche sans assemblée : Bruno lit l'assemblée ordinaire à tenir, la fin de cette période et
+    l'étape proposée, puis, l'assemblée tenue, plus rien.
   - `@security` : une majorité envoyée par l'écran est refusée ; Karim ne compose rien ; un point nommé `=1+1`, puis
     un point avec une balise, s'affichent tels quels. Défauts à remettre : ignorer le champ inconnu ; afficher
-    l'intitulé sans l'échapper.
+    l'intitulé sans l'échapper ; ranger une nature dans une autre majorité.
 - **Note** : `convocation`, `president` et `secretaire` se lisent dans l'assemblée une fois écrits par 4.4 et 4.5.
-  Reporter une assemblée avant l'envoi, ou ajouter un point après, est en 4.19.
+  Reporter une assemblée avant l'envoi, ou ajouter un point après, est en 4.19. Le nombre de jours qui rend la
+  période « proche » n'est écrit nulle part : le Product manager le donne avant cette story.
 
 ### 4.2 : Proposer un point
 - **En tant que** copropriétaire ou membre du conseil, **je veux** proposer un point, **afin que** l'assemblée en parle.
@@ -216,17 +226,19 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     s'ouvre après avertissement, et ses décisions portent « sans quorum ».
   - `@negative` : personne notée présente et représentée (cas 4) ; même lot noté deux fois (cas 4) ; ouverture par
     Nadia, qui ne tient pas la séance (cas 1) : à chaque fois, c'est refusé et la séance n'est pas ouverte.
-  - `@edge` : exactement la moitié des têtes, avec 540 quotités, manqué ; aux Bornes, exactement 750 quotités et
-    quatre têtes sur onze, manqué, car il en faut plus des trois quarts ; après un acte modificatif, les quotités
-    sont celles du jour de la séance ; mandataire du lot C2 changé après la convocation, le nouveau est noté présent
-    et la convocation reste valable ; procuration notariée durable, elle vaut encore à l'assemblée suivante ;
-    mandataire d'un absent sans compte, son nom suffit ; quatrième procuration d'Omar : à 10 % exactement des voix,
-    aucun avertissement, au-delà, avertissement, et ses voix comptent ; trois procurations au-delà de 10 %, aucun ;
-    procuration donnée à Bruno, syndic : notée, ses voix ne comptent pas ; personne qui préside sans être
-    copropriétaire, avertissement ; lot suspendu, compté dans le quorum ; ce lot, ou une indivision, change le
-    quorum : l'avertissement se rend (`avertissement_a_lire`, exemple « quorum » du contrat), puis la séance s'ouvre
-    avec sa trace, et s'il n'y change rien, aucun ; procuration durable à une personne effacée avant l'ouverture :
-    elle ne compte pas au quorum, et le mandant en donne une autre, acceptée.
+  - `@edge` : exactement la moitié des têtes, avec 540 quotités, manqué ; aux Bornes, L4, L5 et L7 à L10, six têtes
+    sur onze et 500 quotités tout juste, atteint ; L1, L2, L4, L6 et L7 à L9, sept têtes et 499 quotités, manqué ;
+    aux Bornes, exactement 750 quotités et quatre têtes sur onze, manqué, car il en faut plus des trois quarts ;
+    après un acte modificatif, les quotités sont celles du jour de la séance ; mandataire du lot C2 changé après la
+    convocation, le nouveau est noté présent et la convocation reste valable ; procuration notariée durable, elle
+    vaut encore à l'assemblée suivante ; mandataire d'un absent sans compte, son nom suffit ; plus de trois
+    procurations, les voix du mandataire comprises : aux Bornes, L6 porte L2 et L7 à L11, 49, 1 et 50, soit 100 voix
+    sur 1 000, aucun avertissement ; L1 à 198 et L2 à 2, 101 voix, avertissement, et ces voix comptent ; trois
+    procurations au-delà de 10 %, aucun ; procuration donnée à Bruno, syndic : notée, ses voix ne comptent pas ;
+    personne qui préside sans être copropriétaire, avertissement ; lot suspendu, compté dans le quorum ; ce lot, ou
+    une indivision, change le quorum : l'avertissement se rend (`avertissement_a_lire`, exemple « quorum » du
+    contrat), puis la séance s'ouvre avec sa trace, et s'il n'y change rien, aucun ; procuration durable à une
+    personne effacée avant l'ouverture : elle ne compte pas au quorum, et le mandant en donne une autre, acceptée.
   - `@security` : une personne d'une autre ACP citée parmi les présents est refusée comme une personne inconnue ; un
     quorum envoyé par l'écran est refusé (cas 4) ; quorum manqué : au premier envoi, rien n'est écrit, au second,
     avec l'empreinte, la séance et sa trace s'écrivent ensemble, une présence changée entre les deux,
@@ -234,7 +246,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     sert ; procuration, puis présence notée, pour une fiche effacée : c'est refusé, « fiche_effacee », et rien ne
     change. Défauts à remettre : chercher la personne citée sans regarder l'ACP ; garder le titre employé sans la
     personne ; ne regarder la fiche qu'au dépôt de la procuration ; ne la regarder qu'au vote ; ouvrir sans la
-    mention « sans quorum » ; compter les voix portées par le syndic.
+    mention « sans quorum » ; compter les voix portées par le syndic ; oublier les voix du mandataire dans les dix
+    pour cent.
 - **Preuves** : `moitie_des_tetes_ne_suffit_pas`, `moitie_des_quotites_suffit`, `trois_quarts_exactement_manque`,
   `tetes_et_quotites_ensemble`, `quatrieme_procuration_au_dela_de_dix_pour_cent`, `dix_pour_cent_exactement_permis`,
   `syndic_sans_procuration` ; mutants M-R-G5-1, M-R-G5-2, M-R-G5-3, M-R-G5-4, M-R-G8-1, M-R-G8-2, M-R-G8-3.
@@ -279,15 +292,17 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Critère** : Étant donné la toiture, Bruno, Nadia et Paul pour, 510 voix, et Omar contre, 150, alors elle est
   adoptée, car deux tiers de 660 font 440.
 - **Tests** :
-  - `@happy` : majorité absolue, deux tiers, puis quatre cinquièmes aux Bornes, 800 contre 200.
+  - `@happy` : majorité absolue, deux tiers, puis quatre cinquièmes aux Bornes, 800 contre 200, adopté.
   - `@negative` : point absent de l'ordre du jour (cas 4) ; point d'information (cas 4, exemple
     « point_d_information » du contrat) ; vote d'une personne sans titre dans l'ACP (cas 1) ; vote d'une personne
     absente (cas 4) : à chaque fois, c'est refusé et aucune voix n'est notée.
-  - `@edge` : aux Bornes, égalité à 241, refusée ; 440 contre 220, adopté ; 439 contre 221, refusé ; abstentions
-    ignorées ; aucune voix émise, refusé ; bulletin « Blanc ou nul », noté à part et hors du calcul, comme une
-    abstention, et le résultat est le même ; deux tiers exactement, ou le plafonnement en décide (4.8) :
-    l'avertissement se rend (exemple « resultat_du_vote »), puis le résultat s'inscrit avec sa trace ; Omar noté
-    contre, puis les lignes vides mises à pour : Omar reste contre, et un lot suspendu reste vide ; contrat de
+  - `@edge` : aux Bornes, égalité à 241, refusée ; L3 pour, 241, et L5 contre, 240, adopté d'une voix ; 440 contre
+    220, adopté ; 439 contre 221, refusé ; L1 et L5 pour, 439, et L4 contre, 220, refusé, car deux tiers de 659 font
+    439,33 et il faut 440 ; quatre cinquièmes, L3 à L10 pour, 790, et L1 et L2 contre, 200, refusé, car il faut
+    792 ; abstentions ignorées ; aucune voix émise, refusé ; bulletin « Blanc ou nul », noté à part et hors du
+    calcul, comme une abstention, et le résultat est le même ; deux tiers exactement, ou le plafonnement en décide
+    (4.8) : l'avertissement se rend (exemple « resultat_du_vote »), puis le résultat s'inscrit avec sa trace ; Omar
+    noté contre, puis les lignes vides mises à pour : Omar reste contre, et un lot suspendu reste vide ; contrat de
     Nadia : 350 voix contre 310 avec elle, 190 contre 310 sans elle : « refusé », après avertissement, et les deux
     résultats se lisent ; vote de C2, suspendu : noté, ses 150 voix ne comptent pas, et aucun avertissement si le
     résultat reste le même ; 510 voix sur 660, aucun ; quatrième procuration : avertissement seulement si le
@@ -308,7 +323,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     le résultat à tout copropriétaire avant le PV transmis ; remplacer l'auteur d'un vote par celui de sa
     correction ; laisser voter l'ancien mandataire ; suspendre aussi le lot d'un seul titulaire ; ne regarder la
     fiche qu'à l'ouverture ; ouvrir les votes à la portée de cette recherche ; compter des voix sans droit parce que
-    l'avertissement est lu.
+    l'avertissement est lu ; arrondir un seuil vers le bas ; mettre trois quarts à la place de quatre cinquièmes.
 - **Preuves** : `resultat_vient_des_bulletins`, `depannage_sans_bulletins`, `correction_laisse_une_trace`,
   `lot_sans_mandataire_suspendu`, `egalite_refusee`, `deux_tiers_exactement_adoptes`, `deux_tiers_sans_arrondi`,
   `abstention_hors_du_calcul`, `prestataire_ecarte_de_sa_mission` ; mutants M-SEC-010-2, M-SEC-023-2, M-SEC-023-4,
@@ -328,15 +343,17 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   manquée.
 - **Critère** : Étant donné le promoteur du Parc, 800 voix contre 120 aux autres présents, alors il vote pour 120.
 - **Tests** :
-  - `@happy` : plafonnement ; vote réservé aux lots qui paient l'ascenseur, les garages n'y votent pas ; unanimité des
-    1 000 voix des Tilleuls.
+  - `@happy` : plafonnement ; vote réservé aux lots qui paient l'ascenseur : aux Tilleuls, G1 et G2 n'y votent pas,
+    et Bruno y compte pour 160 voix sur 940, pas 190 sur 1 000 ; unanimité des 1 000 voix des Tilleuls.
   - `@negative` : unanimité des seuls présents pour changer les quotités : le calcul dit « refusé » et les quotités
     ne changent pas ; voix plafonnées envoyées par l'écran (cas 4) : c'est refusé et rien n'est noté.
   - `@edge` : promoteur seul présent, zéro voix, rien n'est adopté, et l'avertissement de 4.7 se rend ; après un
     départ, le plafond du vote suivant se calcule avec ceux qui restent.
-  - `@security` : le plafond s'applique aussi aux voix reçues par procuration ; avant le PV transmis, `exclus` et
+  - `@security` : le plafond s'applique aussi aux voix reçues par procuration : au Parc, le promoteur, 800, porte un
+    absent de 20, six autres sont présents, 120, et il vote pour 120, pas 140 ; avant le PV transmis, `exclus` et
     `plafonnes` se lisent comme les présences, par les mêmes personnes. Défauts à remettre : plafonner avant
-    d'ajouter les procurations ; rendre les voix plafonnées à tout copropriétaire.
+    d'ajouter les procurations ; rendre les voix plafonnées à tout copropriétaire ; compter les garages dans le vote
+    de l'ascenseur.
 - **Preuves** : `plafond_apres_les_procurations`, `plafond_compte_les_autres_seuls`, `vote_reserve_a_qui_paie`,
   `unanimite_absents_compris` ; mutants M-R-G7-1, M-R-G7-2, M-R-G7-bis-1, M-R-G16-1.
 
@@ -493,7 +510,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@happy` : les parcours 2, 3 et 11 de [parcours.json](../parcours.json), sans le budget, avec un compte par rôle ;
     les flux 2 et 3 sont filmés.
   - `@negative` : Nadia, qui ne tient pas la séance, note un vote (cas 1) : c'est refusé et aucune voix n'est
-    notée ; chaque refus dit la règle et quoi faire.
+    notée ; la réponse et l'écran portent le code du contrat, `titre_insuffisant`, son message, et ce qu'elle peut
+    faire.
   - `@edge` : quorum manqué, la séance se tient après avertissement, chaque décision porte « sans quorum », puis une
     seconde séance se tient ; séance tenue sur un écran de 360 px, connexion coupée puis reprise sans vote perdu ni
     compté deux fois ; base de `mesure` complétée des assemblées et des votes, aucune réponse ne dépasse 1 000 000
@@ -519,7 +537,9 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@happy` : quorum manqué, puis seconde séance ; unanimité manquée par absence, puis seconde séance trente jours
     après, à l'unanimité des présents et représentés.
   - `@negative` : seconde séance sans dire laquelle est la première, ou sans sa raison (cas 4) : à chaque fois,
-    c'est refusé et aucune séance ne s'ouvre.
+    c'est refusé et aucune séance ne s'ouvre ; après une unanimité manquée par absence, 810 voix pour au
+    vingt-neuvième jour : la décision est refusée, faute des 1 000 voix ; après un quorum manqué, séance au
+    quatorzième jour : le quorum y est exigé, et non levé.
   - `@edge` : après un quorum manqué, quinze jours : ni avertissement, ni quorum exigé, quatorze : la séance se
     prépare sans avertissement, avec la première date possible, et le quorum y reste nécessaire ; après une
     unanimité manquée par absence, 810 voix pour : le trentième jour, adopté, le vingt-neuvième, refusé, sans second
