@@ -18,9 +18,9 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     autre administratrice ; brouillon à 999 sur 1 000, enregistré quand même, et l'écran montre qu'il manque 1
     (exemple « il_manque_une_quotite » du contrat).
   - `@negative` : quotité nulle, négative ou décimale ; numéro en double ; acte sans pièce : à chaque fois, c'est
-    refusé et l'acte en préparation ne change pas ; brouillon qui cite un PV, un jugement, des statuts déposés par
-    Bruno, une pièce inconnue ou une pièce d'une autre ACP : le même refus, qui dit quoi déposer
-    (`regle_non_respectee`, exemple « piece_pas_deposee_pour_un_acte » du contrat), et rien ne change.
+    refusé (cas 4) et l'acte en préparation ne change pas ; brouillon qui cite un PV, un jugement, des statuts
+    déposés par Bruno, une pièce inconnue ou une pièce d'une autre ACP : le même refus, qui dit quoi déposer
+    (`regle_non_respectee`, exemple « piece_pas_deposee_pour_un_acte » du contrat), et rien ne change (cas 4).
   - `@edge` : 19 appartements et 10 garages acceptés ; 20 appartements refusés, avec la raison ; 15 appartements et
     10 garages acceptés, sauf si l'acte crée des associations partielles ; associations partielles avec 19 lots en
     tout, refusées, et le refus cite la loi (`regle_non_respectee`, exemple
@@ -38,35 +38,41 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 
 ### 2.2 : Figer l'acte de base
 - **En tant qu'**administratrice, **je veux** valider l'acte, **afin que** plus personne ne le change en silence.
-- **Exigences** : FR-011, FR-003, SEC-007, SEC-009, SEC-018
+- **Exigences** : FR-011, FR-003, SEC-007, SEC-009, SEC-018, SEC-029
 - **Points d'API** : `POST /acps/{acp}/actes-de-base/{acte}/validation`
-- **Après** : 2.1
+- **Après** : 2.1, 1.35
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/acp/:id/lots` : valider, avec l'écart qui bloque ; acte figé, le jour et par qui ; brouillon changé
-  entre-temps ; code trop ancien.
+  entre-temps ; avertissement avant de figer ; code trop ancien.
 - **Critère** : Étant donné 999 quotités sur 1 000, quand Sofia valide, alors c'est refusé et il manque 1.
 - **Tests** :
   - `@happy` : 1 000 sur 1 000, l'acte se verrouille et la preuve est inscrite ; qui lit l'acte lit le jour de la
     validation et la personne qui l'a validé.
-  - `@negative` : 999, puis 1 001 : figer est refusé, l'écart est de -1, puis de 1, et l'acte reste en préparation.
-  - `@edge` : total de 10 000 accepté si les lots font 10 000, refusé s'ils font 9 999 ; deux validations en même
-    temps, une seule passe, l'autre dit que l'acte a changé ; code de quatorze minutes, accepté ; validation et
-    correction du brouillon envoyées ensemble, à deux connexions : l'une passe, l'autre reçoit `etat_change`.
+  - `@negative` : 999, puis 1 001 : figer est refusé (cas 4), l'écart est de -1, puis de 1, et l'acte reste en
+    préparation.
+  - `@edge` : premier acte de base, sans fondement à citer, aucun avertissement ; total de 10 000 accepté si les
+    lots font 10 000, refusé s'ils font 9 999 ; deux validations en même temps, une seule passe, l'autre dit que
+    l'acte a changé ; code de quatorze minutes, accepté ; validation et correction du brouillon envoyées ensemble, à
+    deux connexions : l'une passe, l'autre reçoit `etat_change`.
   - `@security` : une écriture directe en base sur un acte validé échoue ; signature en panne, rien n'est figé ;
-    avec un code de plus de quinze minutes, c'est refusé (`code_recent_requis`) et l'acte reste un brouillon.
-    Défauts à remettre : retirer le déclencheur de la table des lots ; oublier l'âge du code sur cette route ; lire
-    le brouillon avant de prendre le verrou.
+    avec un code de plus de quinze minutes, c'est refusé (`code_recent_requis`) et l'acte reste un brouillon ; acte
+    modificatif sans fondement, donnée d'essai : au premier envoi, 409 `avertissement_a_lire` (exemple
+    « quotites_corrigees » du contrat) et rien n'est écrit ; au second, avec l'empreinte, l'acte figé et sa trace
+    s'écrivent ensemble ; le brouillon change entre les deux envois : l'avertissement revient (règle commune :
+    1.35). Défauts à remettre : retirer le déclencheur de la table des lots ; oublier l'âge du code sur cette
+    route ; lire le brouillon avant de prendre le verrou ; écrire dès le premier envoi ; croire une empreinte sans
+    tout relire.
 - **Preuves** : `somme_des_quotites_exacte` ; mutant M-R-B1-1.
 - **Note** : avant le premier titre de syndic, Sofia écrit et valide seule. La règle d'après ce titre est en 2.10.
-  Décidé par délégation du PO.
+  Décidé par délégation du PO. Les situations qui avertissent naissent en 2.12, en 2.11, en 6.10 et en 6.26.
 
 ### 2.10 : Faire valider l'acte de base par une autre
 - **En tant que** copropriétaire, **je veux** que l'acte de base soit validé par une autre personne que celle qui
   l'écrit, **afin que** deux personnes l'aient lu.
-- **Exigences** : FR-011, FR-012, SEC-001, SEC-007, SEC-009, SEC-014
+- **Exigences** : FR-011, FR-012, SEC-001, SEC-007, SEC-009, SEC-014, SEC-029
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/actes-de-base/{acte}/validation` et `GET
   /acps/{acp}/pieces/{piece}`
-- **Après** : 2.2, 1.15, 1.23
+- **Après** : 2.2, 1.15, 1.23, 1.35
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/lots` et `/administration` : acte qui attend une autre personne, vu par Sofia ; pièce à lire
   et validation, vues par Rosa ; toutes ont touché au brouillon.
@@ -77,8 +83,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     l'acte, le moment ; le brouillon sans écart compte dans les confirmations en attente de Rosa, et Sofia, qui l'a
     écrit, lit qu'il attend une autre personne.
   - `@negative` : Sofia valide le brouillon qu'elle a envoyé, ou qu'elle a corrigé, même pour la seule date
-    d'effet : c'est refusé (`titre_insuffisant`, exemple « acte_par_la_meme_personne » du contrat), et l'acte reste
-    un brouillon.
+    d'effet : c'est refusé (cas 5, `titre_insuffisant`, exemple « acte_par_la_meme_personne » du contrat), et l'acte
+    reste un brouillon.
   - `@edge` : brouillon écrit avant le premier titre de syndic, validé après : la même règle vaut ; ce titre est
     provisoire, ou clos depuis : de même ; il est encore à confirmer : Sofia valide seule ; Rosa a corrigé le
     brouillon de Sofia : ni l'une, ni l'autre ne le valide, Sofia en écrit un nouveau et Rosa le valide ; brouillon
@@ -86,10 +92,14 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     connexions : l'un après l'autre.
   - `@security` : une fois l'acte validé, ou dès qu'elle a corrigé le brouillon, Rosa n'ouvre plus la pièce déposée
     par Sofia ; le jugement ou le PV cité comme fondement ne s'ouvre pas ; une pièce retirée répond 404 ; la ligne
-    de lecture ne s'écrit pas, alors rien n'est rendu. Défauts à remettre : oublier la règle ; garder le dernier
-    auteur seul ; tenir une liste de champs ; vérifier à l'envoi seulement ; garder les auteurs de l'ancien
-    brouillon ; lire les auteurs avant de prendre le verrou ; ouvrir la pièce sans regarder l'état de l'acte ;
-    ouvrir toute pièce citée ; écrire la ligne après l'envoi du fichier.
+    de lecture ne s'écrit pas, alors rien n'est rendu ; Rosa valide un acte modificatif sans fondement, donnée
+    d'essai : au premier envoi, 409 `avertissement_a_lire` (exemple « quotites_corrigees » du contrat) et rien n'est
+    écrit ; au second, avec l'empreinte, l'acte figé par Rosa et sa trace s'écrivent ensemble ; le brouillon change
+    entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : oublier la règle ;
+    garder le dernier auteur seul ; tenir une liste de champs ; vérifier à l'envoi seulement ; garder les auteurs de
+    l'ancien brouillon ; lire les auteurs avant de prendre le verrou ; ouvrir la pièce sans regarder l'état de
+    l'acte ; ouvrir toute pièce citée ; écrire la ligne après l'envoi du fichier ; garder la lecture de Sofia pour
+    celle de Rosa.
 - **Preuves** : `qui_ecrit_ne_valide_pas` ; mutant M-SEC-014-3.
 - **Note** : décidé par délégation du PO. La lecture de la pièce est gardée par le PO le 2026-12-26. Le même refus
   suit celui qui a agi sous un autre titre : l'auteur gardé est une personne. ADR 0065, 0068 et 0071.
@@ -105,63 +115,94 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Critère** : Quand le lot A2 est divisé, alors un nouvel acte remplace l'ancien à sa date d'effet, dit que A2a et
   A2b viennent de A2, Nadia est titulaire des deux sans autre saisie, et les deux actes restent lisibles.
 - **Tests** :
-  - `@happy` : division sur un jugement, avec sa pièce ; puis sur une décision antérieure à KoproGo : tous les
-    copropriétaires sont prévenus quand l'acte est figé ; Sofia écrit, Rosa valide ; A1 et A2, de mêmes titulaires
-    et de mêmes droits, réunis sous le numéro A1.
-  - `@negative` : pas de pièce ; pas de fondement ; total faux ; réunion de deux lots qui n'ont pas les mêmes
-    titulaires, avec les mêmes droits ; premiers titulaires inscrits sur A2a, qui en a déjà ; numéro A2 donné à un
-    lot qui vient de B1 (`regle_non_respectee`, exemple « numero_repris » du contrat) : à chaque fois, c'est refusé
-    et l'acte en vigueur reste le même.
+  - `@happy` : division sur un jugement, avec sa pièce : tous les copropriétaires sont prévenus quand l'acte est
+    figé ; Sofia écrit, Rosa valide ; A1 et A2, de mêmes titulaires et de mêmes droits, réunis sous le numéro A1.
+  - `@negative` : pas de pièce ; total faux ; réunion de deux lots qui n'ont pas les mêmes titulaires, avec les
+    mêmes droits ; premiers titulaires inscrits sur A2a, qui en a déjà ; numéro A2 donné à un lot qui vient de B1
+    (`regle_non_respectee`, exemple « numero_repris » du contrat) : à chaque fois, c'est refusé (cas 4) et l'acte en
+    vigueur reste le même.
   - `@edge` : acte validé le 1er mars avec effet au 1er avril, il est « validé, pas encore en effet », l'ancien vaut
     jusqu'au 31 mars, puis il est « remplacé » (exemple « pas_encore_en_effet » du contrat) ; effet déjà passé,
     l'ancien est remplacé dès la validation ; lot divisé en indivision, les nouveaux lots ont les mêmes droits et le
     même mandataire ; deux actes modificatifs écrits sur le même acte : l'un est validé, l'autre reçoit
     `etat_change`, et sa pièce ne s'ouvre plus à qui devait le valider.
-  - `@security` : l'ancien acte ne peut être ni supprimé, ni redaté ; une décision datée d'après l'inscription de
-    l'ACP n'est pas acceptée comme antérieure ; si l'annonce ne peut pas s'écrire, l'acte n'est pas figé ; deux lots
-    qui citent chacun le numéro de l'autre sont refusés. Défauts à remettre : écrire l'annonce après l'acte, hors de
-    sa transaction ; croire l'origine envoyée avant le numéro ; comparer les titulaires sans leurs droits ; regarder
-    l'état du brouillon sans celui de l'acte remplacé.
-- **Note** : décidé par délégation du PO. Une erreur de recopie se corrige en 2.11. Les comptes d'un lot divisé se
-  prouvent en 6.26, le constat qui bloque une division en 6.10, les titulaires d'un lot neuf en 6.24. Une décision
-  prise dans KoproGo comme fondement se prouve en 4.10, les quotités du jour de la séance en 4.5. Limite de la
-  0.1.0 : une vente apprise après la division se constate sur chaque lot né d'elle, au plus tôt au jour de la
-  division.
+  - `@security` : l'ancien acte ne peut être ni supprimé, ni redaté ; si l'annonce ne peut pas s'écrire, l'acte
+    n'est pas figé ; deux lots qui citent chacun le numéro de l'autre sont refusés. Défauts à remettre : écrire
+    l'annonce après l'acte, hors de sa transaction ; croire l'origine envoyée avant le numéro ; comparer les
+    titulaires sans leurs droits ; regarder l'état du brouillon sans celui de l'acte remplacé.
+- **Note** : décidé par délégation du PO. Ce qui fonde l'acte, et l'avertissement quand rien n'est cité, sont en
+  2.12. Une erreur de recopie se corrige en 2.11. Les comptes d'un lot divisé se prouvent en 6.26, la division d'un
+  lot qu'un constat attend en 6.10, les titulaires d'un lot neuf en 6.24. Une décision prise dans KoproGo comme
+  fondement se prouve en 4.10, les quotités du jour de la séance en 4.5. Limite de la 0.1.0 : une vente apprise
+  après la division se constate sur chaque lot né d'elle, au plus tôt au jour de la division.
 
 ### 2.11 : Corriger une erreur de saisie de l'acte de base
 - **En tant qu'**administratrice, **je veux** corriger ce qui a été mal recopié, **afin que** l'acte inscrit dise ce
   que dit sa pièce.
-- **Exigences** : FR-012, FR-013, FR-046, SEC-007, SEC-009, SEC-014, SEC-027
+- **Exigences** : FR-012, FR-013, FR-046, SEC-007, SEC-009, SEC-014, SEC-027, SEC-029
 - **Points d'API** : aucun nouveau, ceux de 2.1 et 2.2
-- **Après** : 2.3
+- **Après** : 2.3, 1.35
 - **Couches** : toutes · **Taille** : L
-- **Écran** : `/acp/:id/lots` : corriger une saisie, motif, lots renumérotés ; avertissement avant la validation :
-  ce lot attendra un constat du syndic.
+- **Écran** : `/acp/:id/lots` : corriger une saisie, motif demandé ou « motif non donné », lots renumérotés ;
+  avertissement avant la validation : ce lot attendra un constat du syndic.
 - **Critère** : Étant donné A2 saisi à 106 quotités au lieu de 160, quand Sofia écrit l'acte corrigé, sur la même
-  pièce et avec un motif, et que Rosa le valide, alors il vaut depuis le premier jour du plus ancien exercice
-  ouvert, et tous sont prévenus.
+  pièce, et que Rosa le valide, alors il vaut depuis le premier jour du plus ancien exercice ouvert, et tous sont
+  prévenus.
 - **Tests** :
-  - `@happy` : quotités corrigées sans décision, ni nouvel acte authentique ; A2 renuméroté A3 après le titre de
-    Bruno, Nadia en reste titulaire.
-  - `@negative` : sans motif ; avec une autre pièce ; après le premier titre de syndic, lot retiré sans dire lequel
-    le remplace, ou remplacé par un lot qui a d'autres titulaires ou d'autres droits (`regle_non_respectee`,
-    exemples « lot_sans_remplacant » et « remplacant_different » du contrat) : à chaque fois, c'est refusé et rien
-    ne change.
-  - `@edge` : lot remplacé par un lot déjà inscrit, de mêmes titulaires et de mêmes droits, accepté ; avant le
-    premier titre de syndic, Sofia écrit et valide seule, puis inscrit les titulaires du lot né de la correction, et
-    tous sont prévenus, avec le lot et le jour, sans nom ; numéros G1 et G2 échangés : nature et quotités corrigées,
-    les titulaires passent ensuite par un constat (6.21) ; brouillon écrit avant ce titre, validé après : la règle
-    d'après s'applique.
+  - `@happy` : quotités corrigées avec un motif, sans décision, ni nouvel acte authentique ; A2 renuméroté A3 après
+    le titre de Bruno, Nadia en reste titulaire.
+  - `@negative` : avec une autre pièce ; après le premier titre de syndic, lot retiré sans dire lequel le remplace,
+    ou remplacé par un lot qui a d'autres titulaires ou d'autres droits (`regle_non_respectee`, exemples
+    « lot_sans_remplacant » et « remplacant_different » du contrat) : à chaque fois, c'est refusé (cas 4) et rien ne
+    change.
+  - `@edge` : sans motif : l'acte passe, marqué « motif non donné », avec une ligne sous le champ et aucun
+    avertissement ; numéro de lot corrigé seul : aucun avertissement ; lot remplacé par un lot déjà inscrit, de
+    mêmes titulaires et de mêmes droits, accepté ; avant le premier titre de syndic, Sofia écrit et valide seule,
+    puis inscrit les titulaires du lot né de la correction, et tous sont prévenus, avec le lot et le jour, sans
+    nom ; numéros G1 et G2 échangés : nature et quotités corrigées, les titulaires passent ensuite par un constat
+    (6.21) ; brouillon écrit avant ce titre, validé après : la règle d'après s'applique.
   - `@security` : Bruno, syndic, n'inscrit pas une erreur de saisie ; après le premier titre de syndic, même clos
     depuis, Sofia n'inscrit pas sans constat les titulaires d'un lot neuf ou né de la correction
     (`regle_non_respectee`, exemple « lot_ne_d_une_correction » du contrat), et l'écran le dit avant la validation ;
-    l'annonce échoue, alors l'acte n'est pas validé. Défauts à remettre : créer un lot neuf pour un numéro neuf ;
-    perdre les titulaires d'un lot retiré ; comparer les personnes sans leurs droits ; exiger un nouveau dépôt de la
-    pièce ; lire le titre en cours seul ; compter un titre à confirmer ; écrire l'annonce après la transaction.
+    l'annonce échoue, alors l'acte n'est pas validé ; quotités corrigées, une part de réserve déjà appelée, donnée
+    d'essai : au premier envoi, 409 `avertissement_a_lire` (exemple « quotites_corrigees » du contrat) et rien n'est
+    écrit ; au second, avec l'empreinte, l'acte figé et sa trace s'écrivent ensemble ; une part de réserve de plus
+    est appelée entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : créer
+    un lot neuf pour un numéro neuf ; perdre les titulaires d'un lot retiré ; comparer les personnes sans leurs
+    droits ; exiger un nouveau dépôt de la pièce ; lire le titre en cours seul ; compter un titre à confirmer ;
+    écrire l'annonce après la transaction ; dire l'exercice, la réserve ou un montant dans la phrase ; écrire dès le
+    premier envoi.
 - **Note** : décidé par délégation du PO, à confirmer par un juriste. Un lot déjà appelé ne se retire plus : cela se
-  prouve en 5.6. L'effet sur les comptes, et l'avertissement quand un exercice est clos ou une part de réserve
-  appelée, se prouvent en 6.26 : aucun des deux n'existe encore ici. Limite de la 0.1.0 : un lot saisi en trop reste
-  dès qu'un montant est inscrit à son nom.
+  prouve en 5.6. L'effet sur les comptes se prouve en 6.26, avec un vrai exercice clos et une vraie part de réserve.
+  Limite de la 0.1.0 : un lot saisi en trop reste dès qu'un montant est inscrit à son nom.
+
+### 2.12 : Dire ce qui fonde un acte modificatif
+- **En tant que** copropriétaire, **je veux** savoir ce qui fonde un nouvel acte de base, **afin de** réagir si rien
+  ne le fonde.
+- **Exigences** : FR-012, FR-046, SEC-007, SEC-009, SEC-014, SEC-027, SEC-029
+- **Points d'API** : aucun nouveau, ceux de 2.1 et 2.2
+- **Après** : 2.3, 1.35, 1.38
+- **Couches** : domain, application, écran · **Taille** : S
+- **Écran** : `/acp/:id/lots` : fondement de l'acte, sa pièce, le jour et le rang de la décision ; avertissement
+  avant de valider ; « fondement à préciser » ; ligne sous le champ, « assemblée tenue hors de KoproGo ».
+- **Critère** : Étant donné un acte modificatif qui ne cite aucun fondement, quand Rosa continue après
+  l'avertissement, alors il est validé, et tous lisent « fondement à préciser ».
+- **Tests** :
+  - `@happy` : décision antérieure à KoproGo, avec son PV, le jour de l'assemblée et le rang ; acte sans fondement,
+    validé après avertissement : chaque fois, tous sont prévenus quand il est figé.
+  - `@negative` : décision antérieure sans PV, sans jour ou sans rang (cas 4, `champ_invalide`) ; motif envoyé avec
+    un jugement (cas 4) : c'est refusé, et le brouillon ne change pas.
+  - `@edge` : assemblée tenue hors de KoproGo après l'inscription de l'ACP (exemple « vote_hors_de_koprogo » du
+    contrat) : une ligne sous le champ, aucun avertissement, la marque et l'annonce à tous ; la veille de
+    l'inscription, ni ligne, ni marque ; acte avec son fondement, aucun avertissement.
+  - `@security` : la marque vient de la date comparée par le serveur, jamais de l'écran ; Rosa, qui valide, n'ouvre
+    pas la pièce du fondement ; aucun fondement cité : au premier envoi, 409 `avertissement_a_lire` (exemple
+    « quotites_corrigees » du contrat) et rien n'est écrit ; au second, avec l'empreinte, l'acte figé et sa trace
+    s'écrivent ensemble ; le brouillon change entre les deux envois : l'avertissement revient (règle commune :
+    1.35). Défauts à remettre : croire une marque envoyée ; taire la marque dans l'annonce ; écrire dès le premier
+    envoi ; croire une empreinte sans tout relire.
+- **Note** : décidé par délégation du PO, à part de 2.3, déjà pleine. Une décision prise dans KoproGo se prouve en
+  4.10.
 
 ### 2.4 : Inscrire les premiers titulaires d'un lot
 - **En tant qu'**administratrice, **je veux** inscrire qui détient un lot, **afin de** savoir qui vote et qui paie.
@@ -177,11 +218,12 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Tests** :
   - `@happy` : propriétaire unique sur A2 ; Ève et Marc en indivision sur C2 ; Bruno pour A1 et G1, un seul titre de
     copropriétaire.
-  - `@negative` : parts d'indivision qui ne font pas un entier ; détention sans pièce : c'est refusé et le lot reste
-    sans titulaire ; nouveaux titulaires inscrits sans vente sur A2, qui en a déjà (`regle_non_respectee`, exemple
-    « lot_deja_detenu » du contrat) : c'est refusé, Nadia reste titulaire et aucun titre ne naît ; Sofia parmi les
-    titulaires à inscrire (`titre_insuffisant`, exemple « lot_a_son_nom ») : c'est refusé, le lot reste sans
-    titulaire et le refus dit qu'une autre administratrice le fait.
+  - `@negative` : parts d'indivision qui ne font pas un entier ; détention sans pièce (`champ_invalide`), car elle
+    donne un titre : c'est refusé (cas 4, puis cas 1) et le lot reste sans titulaire ; nouveaux titulaires inscrits
+    sans vente sur A2, qui en a déjà (`regle_non_respectee`, exemple « lot_deja_detenu » du contrat) : c'est refusé
+    (cas 4), Nadia reste titulaire et aucun titre ne naît ; Sofia parmi les titulaires à inscrire
+    (`titre_insuffisant`, exemple « lot_a_son_nom ») : c'est refusé (cas 5), le lot reste sans titulaire et le refus
+    dit qu'une autre administratrice le fait.
   - `@edge` : usufruit et nue-propriété, tous tenus de la charge entière ; deux inscriptions envoyées ensemble pour
     un lot sans titulaire, une passe et l'autre est refusée ; détention à venir, elle s'inscrit et n'ouvre rien
     avant sa date ; titulaire dont le courriel est à confirmer, son titre est inscrit et ne lui ouvre rien avant
@@ -222,9 +264,9 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Tests** :
   - `@happy` : désignation d'Ève, inscrite par l'administratrice sur l'écrit des titulaires ; Ève et Marc sont
     prévenus, avec le lot, la personne désignée et le jour.
-  - `@negative` : désignation sans pièce : c'est refusé et le mandataire reste le même, ou le lot reste sans
-    mandataire ; Sofia, titulaire de C2 avec Ève, s'inscrit elle-même : c'est refusé (`titre_insuffisant`, exemple
-    « mandataire_pour_soi » du contrat), et Rosa l'inscrit sur l'écrit des deux.
+  - `@negative` : désignation sans pièce : c'est refusé (cas 4) et le mandataire reste le même, ou le lot reste sans
+    mandataire ; Sofia, titulaire de C2 avec Ève, s'inscrit elle-même : c'est refusé (cas 5, `titre_insuffisant`,
+    exemple « mandataire_pour_soi » du contrat), et Rosa l'inscrit sur l'écrit des deux.
   - `@edge` : mandataire changé après la convocation, le nouveau vote et la convocation reste valable ; un même
     titulaire pour deux lots compte pour une tête, avec les quotités des deux ; mandataire remplacé, Ève et Marc
     sont prévenus de nouveau ; code de quatorze minutes, accepté ; mandataire de C2 jamais titulaire, désignation en
@@ -259,12 +301,11 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 - **Critère** : Étant donné un nouveau compte de roulement inscrit le 3 mars, quand on lit les règles, alors l'ancien
   sert jusqu'au 9 mars et le nouveau à partir du 10. Tous sont prévenus dès le 3.
 - **Tests** :
-  - `@happy` : période annuelle et deux clés, dont « ascenseur » sans les garages ; les deux premiers comptes, avec un
-    document de la banque : ils servent tout de suite et sont annoncés ; seuil fixé par une décision antérieure, avec
-    son PV, annoncé à tous.
-  - `@negative` : clé sans aucun lot, ou lot inconnu ; seuil sans décision ; compte sans document de la banque, IBAN
-    invalide, même compte pour les deux fonds : à chaque fois, c'est refusé, et les règles et les comptes en vigueur
-    ne changent pas.
+  - `@happy` : période annuelle et deux clés, dont « ascenseur » sans les garages ; les deux premiers comptes, avec
+    un document de la banque : ils servent tout de suite et sont annoncés.
+  - `@negative` : clé sans aucun lot, ou lot inconnu (cas 4) ; IBAN invalide, même compte pour les deux fonds (cas
+    4) ; compte sans document de la banque (cas 5) : à chaque fois, c'est refusé, et les règles et les comptes en
+    vigueur ne changent pas.
   - `@edge` : règle remplacée en cours d'année, l'ancienne vaut pour les dates d'avant ; sixième jour, l'ancien
     compte, septième, le nouveau ; un second changement pendant l'attente repart pour sept jours ; clause de seconde
     assemblée à 25 % de présence, non appliquée, l'article 3.87 § 5 est affiché ; sans date au ROI, l'exercice
@@ -282,10 +323,38 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   M-SEC-019-1, M-SEC-019-2, M-SEC-019-3.
 - **Note** : les sept jours sont décidés par délégation du PO. L'écran conseille de ne rien appeler pendant ces
   jours. Après le premier appel ou la première charge, le début de l'exercice ne change plus : cela se prouve en 5.3
-  et en 5.6. Le compte d'un appel se prouve en 5.6, celui d'un virement en 5.5. Un seuil fixé par une décision prise
-  dans KoproGo se prouve en 5.2. Avec « comptes », le geste prend la fiche de qui agit, puis l'ACP, et relit la
-  session. Sans « comptes », il ne prend que l'ACP et ne la relit pas : il n'ouvre aucun accès et ne détruit rien.
-  La liste rendue à la fermeture d'un accès est en 1.18.
+  et en 5.6. Le compte d'un appel se prouve en 5.6, celui d'un virement en 5.5. Le seuil de mise en concurrence est
+  en 2.13. Avec « comptes », le geste prend la fiche de qui agit, puis l'ACP, et relit la session. Sans « comptes »,
+  il ne prend que l'ACP et ne la relit pas : il n'ouvre aucun accès et ne détruit rien. La liste rendue à la
+  fermeture d'un accès est en 1.18.
+
+### 2.13 : Inscrire le montant de mise en concurrence
+- **En tant que** syndic, **je veux** inscrire le montant à partir duquel il faut plusieurs devis, **afin d'**être
+  averti quand un contrat le dépasse.
+- **Exigences** : FR-014, FR-046, SEC-009, SEC-027, SEC-029
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/regles`
+- **Après** : 2.6, 1.35, 1.38
+- **Couches** : domain, application, écran · **Taille** : S
+- **Écran** : `/acp/:id/comptes` : le montant et la décision qui le fixe ; avertissement ; « décision à préciser » ;
+  ligne sous le champ, « assemblée tenue hors de KoproGo ».
+- **Critère** : Étant donné un montant sans décision citée, quand Bruno continue après l'avertissement, alors il
+  s'inscrit, et Nadia lit « décision à préciser ».
+- **Tests** :
+  - `@happy` : montant fixé par une décision antérieure à KoproGo, avec son PV et le jour de l'assemblée, annoncé à
+    tous ; montant sans décision, inscrit après avertissement.
+  - `@negative` : décision d'une autre ACP (cas 4) ; PV sans le jour de l'assemblée, ou le jour sans PV (cas 4,
+    `champ_invalide`) ; montant inscrit par Nadia (cas 1) : c'est refusé, et les règles en vigueur ne changent pas.
+  - `@edge` : montant avec sa décision, aucun avertissement ; décision d'une assemblée tenue hors de KoproGo après
+    l'inscription de l'ACP (exemple « seuil_vote_hors_de_koprogo » du contrat) : une ligne sous le champ, aucun
+    avertissement, la marque et l'annonce à tous ; règles sans aucun montant, aucun avertissement.
+  - `@security` : la marque vient de la date comparée par le serveur, jamais de l'écran ; sans l'annonce, le montant
+    n'est pas inscrit ; montant sans décision : au premier envoi, 409 `avertissement_a_lire` (exemple « seuil » du
+    contrat) et rien n'est écrit ; au second, avec l'empreinte, le montant et sa trace s'écrivent ensemble ; le
+    montant change entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre :
+    croire une marque envoyée ; écrire l'annonce après la transaction ; écrire dès le premier envoi ; croire une
+    empreinte sans tout relire.
+- **Note** : décidé par délégation du PO, à part de 2.6, déjà pleine. Le montant ne sert qu'à avertir, en 5.2. Une
+  décision prise dans KoproGo se cite de même, et se prouve en 5.2.
 
 ### 2.7 : Donner la liste des participants
 - **En tant que** copropriétaire, **je veux** la liste des autres copropriétaires, **afin de** les joindre.
@@ -299,8 +368,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   est inscrite.
 - **Tests** :
   - `@happy` : demande de Nadia ; demande de Bruno, syndic.
-  - `@negative` : demande d'un ancien copropriétaire : c'est refusé, aucun nom ne sort et aucune demande n'est
-    inscrite.
+  - `@negative` : demande d'un ancien copropriétaire : c'est refusé (cas 1), aucun nom ne sort et aucune demande
+    n'est inscrite.
   - `@edge` : ACP sans syndic, la liste reste disponible.
   - `@security` : ni courriel, ni téléphone ; Karim, Paul sous son titre de conseil et Sofia ne l'obtiennent pas ; elle
     ne se lit jamais sans demande inscrite. Défaut à remettre : rendre la liste avant d'inscrire la demande, puis
@@ -310,29 +379,35 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
 ### 2.8 : Reprendre une ACP déjà en vie
 - **En tant que** syndic, **je veux** inscrire la situation de départ, **afin de** ne pas attendre un dossier
   parfait.
-- **Exigences** : FR-016, SEC-003
+- **Exigences** : FR-016, SEC-003, SEC-029
 - **Points d'API** : `POST /acps/{acp}/reprise`
-- **Après** : 2.4, 1.6
+- **Après** : 2.4, 1.6, 1.35
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/comptes` : reprise en étapes, un champ par lot, les deux côtés et leur écart, ce qui
-  manque ; reprise à zéro ; aucune reprise encore.
+  manque ; « sans pièce » à côté des charges ; reprise à zéro ; aucune reprise encore.
 - **Critère** : Étant donné 14 975,00 € en banque et 25,00 € dus par Nadia, quand Bruno valide 3 000,00 € de
   roulement, tous permanents, et 12 000,00 € de réserve, alors la reprise est figée, car les deux côtés font
   15 000,00 €.
 - **Tests** :
   - `@happy` : reprise des Tilleuls au 1er janvier 2027, avec ses pièces, sans aucune dette, et les 12 000,00 € de
     charges ordinaires de 2026 ; autre cas, reprise au 1er juillet 2027, 3 400,00 € de roulement, dont 3 000,00 €
-    permanents, et les charges ordinaires de 2027 d'avant la reprise en plus de celles de 2026.
+    permanents, et les charges ordinaires de 2027 d'avant la reprise en plus de celles de 2026 ; les 12 000,00 € de
+    2026 sans pièce, inscrits après avertissement : marqués « sans pièce », ils servent de base à la réserve
+    minimum, et aucun solde ne change.
   - `@negative` : date à venir ; réserve de 11 999,99 € : l'écart d'un centime est montré ; roulement permanent
-    absent ou négatif ; charges ordinaires sans pièce, ou deux lignes pour le même exercice : à chaque fois, c'est
-    refusé et aucune reprise n'est inscrite.
-  - `@edge` : mandat de Bruno déjà échu, la reprise lui est refusée (`titre_insuffisant`, exemple « mandat_echu » de
-    la route `reprise`) et attend un syndic en fonction ; PV de 2023 introuvable, ou charges de 2026 absentes :
-    listés comme manquants, et la reprise passe ; roulement du jour de 2 800,00 € pour 3 000,00 € permanents,
-    accepté ; ACP neuve, reprise à zéro, acceptée ; une autre somme de 200,00 € due par un tiers entre dans
-    l'égalité.
+    absent ou négatif ; deux lignes de charges ordinaires pour le même exercice : à chaque fois, c'est refusé (cas
+    4) et aucune reprise n'est inscrite.
+  - `@edge` : mandat de Bruno déjà échu, la reprise lui est refusée (cas 1, `titre_insuffisant`, exemple
+    « mandat_echu » de la route `reprise`) et attend un syndic en fonction ; PV de 2023 introuvable, ou charges de
+    2026 absentes : listés comme manquants, et la reprise passe, sans avertissement ; roulement du jour de 2 800,00
+    € pour 3 000,00 € permanents, accepté ; ACP neuve, reprise à zéro, acceptée ; une autre somme de 200,00 € due
+    par un tiers entre dans l'égalité.
   - `@security` : Sofia ne fait pas la reprise et n'en voit rien ; sans syndic, personne ne la fait ; ni Karim, ni
-    un délégué. Défaut à remettre : traiter le mandat échu comme un mandat en cours pour cette route.
+    un délégué ; charges ordinaires de 2026 sans pièce : au premier envoi, 409 `avertissement_a_lire` (exemple
+    « reprise » du contrat) et rien n'est écrit ; au second, avec l'empreinte, la reprise et sa trace s'écrivent
+    ensemble ; le montant des charges change entre les deux envois : l'avertissement revient (règle commune : 1.35).
+    Défauts à remettre : traiter le mandat échu comme un mandat en cours pour cette route ; écrire dès le premier
+    envoi ; croire une empreinte sans tout relire.
 - **Note** : la saisie d'un grand nombre de lots attend la 0.2.0. L'écran dit deux limites avant la validation : le
   roulement permanent ne s'augmente pas en 0.1.0, et mieux vaut faire la reprise une fois facturés les travaux déjà
   appelés. Les deux montants du roulement, les charges d'avant et ces limites sont décidés par délégation du PO. Ils
@@ -357,9 +432,9 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   - `@happy` : reprise avec deux créanciers ; puis un solde corrigé par une nouvelle reprise, les deux restent
     lisibles.
   - `@negative` : dettes sans ligne ; somme des lignes fausse d'un centime ; ligne sans facture : à chaque fois,
-    c'est refusé et la reprise en vigueur ne change pas.
+    c'est refusé (cas 4) et la reprise en vigueur ne change pas.
   - `@edge` : la même reprise corrigée deux fois en même temps, une seule réussit ; corriger une reprise déjà
-    remplacée est refusé.
+    remplacée est refusé (cas 4).
   - `@security` : une reprise validée ne se modifie pas en base ; l'IBAN d'un créancier ne sort ni dans une erreur, ni
     dans un journal. Défaut à remettre : laisser l'erreur de la base citer la ligne refusée.
 - **Note** : une ligne par créancier est décidée par délégation du PO, à confirmer par un comptable. La reprise ne
