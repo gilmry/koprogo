@@ -166,3 +166,13 @@
   lisent par la seule personne qui tient la séance, jusqu'au PV transmis (G11, G9).
 - **FR-045** : ensuite, sa page dit l'acte et le moment, sans la phrase. À confirmer par l'ASBL. Le modèle ne le dit pas encore.
 - Modèle, contrat et stories ne changent pas. Rien n'est poussé.
+
+## Onzième passe : fin d'un litige, appel et vérification d'une preuve
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `b568d5b3`
+- **FR-021 et question 61** : trois mois après le dépôt du jugement ou de la fin sans jugement, appel compris, avec les dates du modèle (G21).
+- **FR-027** : décision attaquée, appel, fin sans jugement et sa correction (C15, G15). Un jugement déposé ensuite est toujours accepté : choix
+  neuf, que le modèle ne dit pas encore.
+- **FR-041** : le contenu d'un acte se vérifie dans KoproGo. La signature du troisième amendement de l'ADR 0067 est attendue du PO.
+- **FR-045** : le cas se lit encore après le PV transmis (§ 13, règle 7).
+- Modèle, contrat et stories ne changent pas. Rien n'est poussé.
