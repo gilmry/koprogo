@@ -125,3 +125,13 @@
 - **Question posée au PO** : mettre fin au mandat du syndic en place par une décision « adoptée selon le PV » ou « sans quorum ». Non admis d'ici
   là (FR-004). « Refusé selon le PV » ne prépare aucun titre.
 - Seul le PRD change. Rien n'est poussé.
+
+## Septième passe : quatre points du modèle
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `0b758597`
+- **FR-012** : une seule phrase d'avertissement à qui valide des quotités corrigées, sans année, réserve ni montant.
+- **FR-012, 014, 030, 036** : assemblée tenue hors de KoproGo. Avertissement pour un budget et un contrat, ligne sous le champ pour le seuil et
+  l'acte modificatif. Marque et annonce dans les quatre cas.
+- **FR-021, 022, 023** : séance trop proche. Elle s'inscrit, l'avertissement vient avant l'envoi de la convocation.
+- **FR-042, 045** : remise complète, explication qui ne se remplace pas, jour de la remise, sorte seule relue ensuite.
+- Le PRD ne cite pas SEC-029 : la liste reste dans l'architecture. Rien n'est poussé.

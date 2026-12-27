@@ -901,7 +901,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - L'acte modificatif cite la décision ou le jugement qui le fonde. Sans fondement cité, il s'inscrit et se
     valide après avertissement, marqué « fondement à préciser » : les nouvelles quotités peuvent être
     contestées. (Décidé par délégation du PO) Si la décision est antérieure à KoproGo, tous les
-    copropriétaires sont prévenus quand l'acte est figé.
+    copropriétaires sont prévenus quand l'acte est figé. Si l'assemblée s'est tenue hors de KoproGo après
+    l'inscription (FR-030), une ligne sous le champ le dit, sans avertissement ; l'acte en porte la marque
+    et tous en sont prévenus. (Décidé par délégation du PO)
   - **Lots nés d'une division** : leurs premiers titulaires sont ceux du lot divisé, avec les mêmes droits
     et le même mandataire. Personne ne les inscrit, et tout changement est un transfert (FR-043). Corriger
     les premiers titulaires du lot divisé corrige aussi les leurs, sauf ceux d'un lot dont les titulaires
@@ -956,8 +958,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     - **Limite de la 0.1.0** : le roulement rendu et appelé à une vente déjà confirmée ne se recalcule pas.
       (Décidé par délégation du PO, à confirmer par un comptable)
     - **Avertissement** à la personne qui valide, si les quotités changent et qu'un exercice est clos ou
-      qu'une part de réserve a déjà été appelée : « L'année 2027 est close et les quotités changent. Les
-      comptes seront corrigés par une écriture, qui peut être contestée. » (Décidé par délégation du PO)
+      qu'une part de réserve a déjà été appelée. Une seule phrase, la même dans tous ces cas : « Les
+      anciennes quotités ont déjà servi à des calculs. Une écriture les corrigera, et elle peut être
+      contestée. » Elle ne dit ni l'année, ni la réserve, ni un montant. Le syndic lit le détail dans
+      l'écriture corrective (FR-035). (Décidé par délégation du PO)
   - **Décision votée, en attente de l'acte.** L'assemblée a changé les quotités ou la répartition des
     charges, et l'acte modificatif n'est pas encore inscrit. KoproGo calcule sur l'acte inscrit, et montre
     la décision « votée, en attente de l'acte ». Un avertissement s'affiche avant l'envoi d'un appel
@@ -1009,21 +1013,25 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     A2a change, A2b garde les siens ; correction des quotités, l'exercice déjà clos ne change pas,
     l'écriture est dans l'exercice ouvert et ses lignes font zéro au centime ; erreur de saisie corrigée
     sans motif, « motif non donné », une ligne sous le champ et aucun avertissement ; A2 divisé sans constat
-    en attente, aucun avertissement ; numéro de lot corrigé seul, ni avertissement, ni écriture ; décision
-    votée le 12 mars, montrée « votée, en attente de l'acte », puis plus une fois l'acte en effet ; même
-    renumérotation avant le premier titre de syndic, Sofia inscrit les titulaires et tous sont prévenus ;
-    lot oublié, ajouté après ce titre, ses titulaires sont constatés par Bruno puis confirmés ; lot remplacé
-    par un lot déjà inscrit, de mêmes titulaires et de mêmes droits, accepté ; titre de Bruno clos depuis,
-    les mêmes règles valent ; avant ce titre, Sofia écrit et valide seule, et inscrit les titulaires d'un
-    lot neuf ; brouillon écrit avant ce titre, validé après : une autre personne le valide ; Sofia et Rosa
-    ont toutes deux touché au brouillon, Sofia en écrit un nouveau et Rosa le valide ; seule la date d'effet
-    change, Sofia l'a écrit, Rosa le valide ; numéros G1 et G2 échangés : nature et quotités corrigées, puis
-    les titulaires de chacun par un constat ; A1 et A2 réunis sous le numéro A1, accepté ; lot neuf constaté
-    après une clôture, accepté ; mandat de Bruno échu, le lot neuf attend le constat du syndic suivant.
+    en attente, aucun avertissement ; numéro de lot corrigé seul, ni avertissement, ni écriture ; quotités
+    corrigées sans exercice clos, une part de réserve déjà appelée : la même phrase que pour un exercice
+    clos ; ni l'un ni l'autre, aucun avertissement ; acte modificatif fondé sur une assemblée tenue hors de
+    KoproGo après l'inscription : une ligne sous le champ, aucun avertissement, la marque et l'annonce à
+    tous ; décision votée le 12 mars, montrée « votée, en attente de l'acte », puis plus une fois l'acte en
+    effet ; même renumérotation avant le premier titre de syndic, Sofia inscrit les titulaires et tous sont
+    prévenus ; lot oublié, ajouté après ce titre, ses titulaires sont constatés par Bruno puis confirmés ;
+    lot remplacé par un lot déjà inscrit, de mêmes titulaires et de mêmes droits, accepté ; titre de Bruno
+    clos depuis, les mêmes règles valent ; avant ce titre, Sofia écrit et valide seule, et inscrit les
+    titulaires d'un lot neuf ; brouillon écrit avant ce titre, validé après : une autre personne le valide ;
+    Sofia et Rosa ont toutes deux touché au brouillon, Sofia en écrit un nouveau et Rosa le valide ; seule
+    la date d'effet change, Sofia l'a écrit, Rosa le valide ; numéros G1 et G2 échangés : nature et quotités
+    corrigées, puis les titulaires de chacun par un constat ; A1 et A2 réunis sous le numéro A1, accepté ;
+    lot neuf constaté après une clôture, accepté ; mandat de Bruno échu, le lot neuf attend le constat du
+    syndic suivant.
   - `@security` : l'ancien acte ne peut être ni supprimé ni redaté ; un syndic n'inscrit pas une erreur de
     saisie ; elle n'entre jamais sans son annonce à tous ; qui a écrit un acte ne le valide pas, quels que
-    soient ses titres dans l'ACP ; Rosa, qui valide, ne lit aucun montant ; chacun lit sa seule ligne de
-    l'écriture.
+    soient ses titres dans l'ACP ; Rosa, qui valide, ne lit ni année, ni réserve, ni montant, dans
+    l'avertissement comme ailleurs ; chacun lit sa seule ligne de l'écriture.
 
 #### FR-013 : Suivre qui détient un lot
 - **En tant qu'**administratrice, **je veux** inscrire les titulaires d'un lot, **afin
@@ -1167,8 +1175,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - La clé « ascenseur » exclut les garages : seuls les lots concernés paient.
   - Le seuil de mise en concurrence cite la décision qui le fixe. Si elle est antérieure à KoproGo, son PV
     est joint et tous les copropriétaires sont prévenus. Sans décision citée, il s'inscrit après
-    avertissement, et tous lisent « décision à préciser ». Il ne sert qu'à avertir. (Décidé par délégation
-    du PO)
+    avertissement, et tous lisent « décision à préciser ». Il ne sert qu'à avertir. Si l'assemblée s'est
+    tenue hors de KoproGo après l'inscription (FR-030), une ligne sous le champ le dit, sans avertissement ;
+    le seuil en porte la marque et tous en sont prévenus. (Décidé par délégation du PO)
   - Bruno inscrit les deux comptes bancaires de l'ACP, avec un document de la banque. Tous les
     copropriétaires sont prévenus aussitôt, dès la première inscription.
   - Le premier compte sert tout de suite. Un nouveau compte inscrit le 3 mars sert à partir du
@@ -1187,11 +1196,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     autre ACP, refusé (cas 4) ; seuil inscrit par Nadia, refusé (cas 1) ; compte sans document de la banque,
     refusé (cas 5) ; IBAN invalide, ou même compte pour les deux fonds, refusé (cas 4) ; début d'exercice
     changé après le premier appel, refusé et rien ne change.
-  - `@edge` : seuil avec sa décision, aucun avertissement ; règle remplacée en cours d'année, chaque charge
-    suit celle de sa date ; nouveau compte au sixième jour, l'ancien sert, au septième, le nouveau ; un
-    second changement pendant l'attente repart pour sept jours ; premier compte remplacé le lendemain, le
-    nouveau sert au septième jour, comme les autres ; début d'exercice changé avant tout appel et toute
-    charge, accepté.
+  - `@edge` : seuil avec sa décision, aucun avertissement ; décision d'une assemblée tenue hors de KoproGo
+    après l'inscription : une ligne sous le champ, aucun avertissement, la marque et l'annonce à tous ;
+    règle remplacée en cours d'année, chaque charge suit celle de sa date ; nouveau compte au sixième jour,
+    l'ancien sert, au septième, le nouveau ; un second changement pendant l'attente repart pour sept jours ;
+    premier compte remplacé le lendemain, le nouveau sert au septième jour, comme les autres ; début
+    d'exercice changé avant tout appel et toute charge, accepté.
   - `@security` : un comptable ne change ni une clé, ni un compte de l'ACP ; un compte ne
     change jamais sans annonce ; une date d'effet passée ne raccourcit pas les sept jours.
 
@@ -1348,11 +1358,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     Bruno au nom de Nadia, refusé (cas 1).
   - `@edge` : exactement quinze jours, aucun avertissement, quatorze, l'avertissement ; urgence dite, elle
     est dans la convocation, non dite, la convocation part sans elle ; quatorze jours et un seul des deux
-    budgets, un seul avertissement dit les deux faits ; les deux budgets y sont, aucun avertissement ;
-    courriel refusé par le serveur, le document papier est proposé ; quinze jours juste, l'écran ne demande
-    pas pourquoi c'est urgent ; accord retiré le lendemain de l'envoi, la convocation partie reste valable ;
-    assemblée le dernier jour du mandat, rien ne s'affiche ; le lendemain de ce jour, la date de fin
-    s'affiche.
+    budgets, un seul avertissement dit les deux faits ; seconde séance quatorze jours après la première,
+    l'avertissement se montre à l'envoi, et si Bruno renonce, rien ne part et la séance reste préparée ; les
+    deux budgets y sont, aucun avertissement ; courriel refusé par le serveur, le document papier est
+    proposé ; quinze jours juste, l'écran ne demande pas pourquoi c'est urgent ; accord retiré le lendemain
+    de l'envoi, la convocation partie reste valable ; assemblée le dernier jour du mandat, rien ne
+    s'affiche ; le lendemain de ce jour, la date de fin s'affiche.
   - `@security` : un comptable ne convoque pas ; aucune adresse d'un autre n'est visible ; la date de fin du
     mandat n'est montrée qu'à qui prépare la convocation, pas dans le document envoyé.
 
@@ -1372,8 +1383,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     (PO, 2026-12-27) Ce que cette décision peut fonder comme titre se lit dans FR-004.
   - Au Parc, le promoteur est seul avec 800 quotités : il est atteint par trois quarts.
   - **Seconde séance.** KoproGo la propose dès que le quorum manque, et donne la première date possible,
-    quinze jours après au moins. Elle délibère sans quorum. Plus proche, elle s'inscrit après avertissement,
-    et le quorum y reste nécessaire. (Décidé par délégation du PO)
+    quinze jours après au moins. Elle délibère sans quorum. Plus proche, elle s'inscrit quand même, et le
+    quorum y reste nécessaire. À la préparation, la première date possible se lit comme une information. Le
+    seul avertissement vient avant l'envoi de la convocation (FR-021). (Décidé par délégation du PO)
   - Le résultat s'explique en une phrase, avec les nombres. L'assemblée garde le nom du
     président et du secrétaire.
   - Lin arrive à 20 h 20, après le vote de la toiture : son arrivée est notée, et Lin vote les
@@ -1418,15 +1430,16 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     voix : l'avertissement ; trois procurations au-delà de 10 %, aucun avertissement ; procuration donnée à
     Bruno, syndic : notée, ses voix ne comptent ni au vote, ni pour changer un résultat ; présidente non
     copropriétaire, séance ouverte après avertissement ; seconde séance le quinzième jour, sans
-    avertissement et sans quorum exigé, le quatorzième, après avertissement et le quorum y est nécessaire ;
-    une procuration vaut aussi pour la seconde séance ; une procuration notariée durable vaut pour
-    l'assemblée suivante ; si la personne qu'elle nomme a été effacée entre-temps, elle ne compte ni au
-    quorum, ni au vote, et le mandant en donne une autre ; départ après l'ouverture, le quorum reste
-    acquis ; correction sans motif, « motif non donné », une ligne sous le champ ; effet montré, puis
-    abandonné, rien ne change ; seconde correction qui ramène le quorum, la mention « sans quorum »
-    disparaît, et la trace la garde ; départ de Lin avancé avant un vote, son bulletin n'y compte plus ; lot
-    suspendu qui ne change pas le quorum, aucun avertissement, qui le change, l'avertissement ; correction
-    qui ne change pas le quorum, aucun avertissement.
+    avertissement et sans quorum exigé ; le quatorzième, elle se prépare sans avertissement, avec la
+    première date possible, sa convocation part après avertissement, et le quorum y est nécessaire ; une
+    procuration vaut aussi pour la seconde séance ; une procuration notariée durable vaut pour l'assemblée
+    suivante ; si la personne qu'elle nomme a été effacée entre-temps, elle ne compte ni au quorum, ni au
+    vote, et le mandant en donne une autre ; départ après l'ouverture, le quorum reste acquis ; correction
+    sans motif, « motif non donné », une ligne sous le champ ; effet montré, puis abandonné, rien ne
+    change ; seconde correction qui ramène le quorum, la mention « sans quorum » disparaît, et la trace la
+    garde ; départ de Lin avancé avant un vote, son bulletin n'y compte plus ; lot suspendu qui ne change
+    pas le quorum, aucun avertissement, qui le change, l'avertissement ; correction qui ne change pas le
+    quorum, aucun avertissement.
   - `@security` : une présence ne change plus après l'ouverture sans mouvement tracé, ni après le PV signé ;
     la trace de l'avertissement ne se modifie ni ne se supprime.
 
@@ -1459,11 +1472,14 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       refusé.
   - **Unanimité avant trente jours.** Une absence a fait manquer l'unanimité : une nouvelle assemblée,
     trente jours après au moins, décide à l'unanimité des présents et représentés. (Loi, 3.88 § 4) Plus
-    proche, elle s'inscrit après avertissement, et l'unanimité s'y compte encore sur tous. Aux Tilleuls,
-    tous sauf Lin font 810 voix : refusé avant trente jours, adopté ensuite. (Décidé par délégation du PO)
+    proche, elle s'inscrit quand même, et l'unanimité s'y compte encore sur tous. À la préparation, la
+    première date possible se lit comme une information. L'avertissement vient avant l'envoi de la
+    convocation (FR-021). Aux Tilleuls, tous sauf Lin font 810 voix : refusé avant trente jours, adopté
+    ensuite. (Décidé par délégation du PO)
   - **Avertissement** au moment d'inscrire un résultat, seulement si ce résultat en dépend : des voix sans
     droit ; une procuration en trop ; le plafonnement, à l'unanimité ou avec une seule personne présente ;
-    deux tiers exactement ; une unanimité avant trente jours. (Décidé par délégation du PO)
+    deux tiers exactement ; une unanimité avant trente jours, si la personne n'en a pas déjà été avertie à
+    l'envoi de la convocation. (Décidé par délégation du PO)
   - Un vote envoyé deux fois, après une coupure par exemple, ne compte qu'une fois. (Décidé par délégation
     du PO)
 - **Tests** :
@@ -1478,14 +1494,15 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - `@edge` : aux Bornes, égalité à 241, refusée ; 440 contre 220, adopté ; 439 contre 221, refusé ; 439
     contre 220, refusé, car il en faut 440 ; 800 contre 200, adopté aux quatre cinquièmes, 790 contre 200,
     refusé, car il faut 792 ; aucune voix émise, refusé ; unanimité manquée par l'absence de Lin, 810 voix
-    pour à la séance suivante : le trentième jour, adopté sans avertissement, le vingt-neuvième, refusé,
-    inscrit après avertissement ; vote de C2, suspendu, noté : ses 150 voix ne comptent pas, et aucun
-    avertissement si le résultat reste le même ; Omar porte 810 voix face aux 190 de Bruno : il vote pour
-    190, avec ou sans la quatrième procuration ; départ d'Omar entre deux votes, le second se calcule sans
-    son vote ; promoteur seul présent, zéro voix, rien n'est adopté ; ligne laissée vide, la personne n'a
-    pas voté et n'entre dans aucun compte ; même envoi rejoué, un seul vote ; Omar « Blanc ou nul » au lieu
-    de « S'abstient », le résultat est le même ; 510 voix sur 660, aucun avertissement ; promoteur seul
-    présent au Parc, l'avertissement s'affiche.
+    pour à la séance suivante : le trentième jour, adopté sans avertissement ; le vingt-neuvième, la séance
+    se prépare sans avertissement, avec la première date possible, Bruno envoie la convocation après
+    avertissement, puis le résultat, refusé, s'inscrit sans second avertissement ; vote de C2, suspendu,
+    noté : ses 150 voix ne comptent pas, et aucun avertissement si le résultat reste le même ; Omar porte
+    810 voix face aux 190 de Bruno : il vote pour 190, avec ou sans la quatrième procuration ; départ d'Omar
+    entre deux votes, le second se calcule sans son vote ; promoteur seul présent, zéro voix, rien n'est
+    adopté ; ligne laissée vide, la personne n'a pas voté et n'entre dans aucun compte ; même envoi rejoué,
+    un seul vote ; Omar « Blanc ou nul » au lieu de « S'abstient », le résultat est le même ; 510 voix sur
+    660, aucun avertissement ; promoteur seul présent au Parc, l'avertissement s'affiche.
   - `@security` : les voix de Bruno ne comptent jamais sur son contrat de syndic, même après avertissement ;
     un même lot ne vote pas deux fois ; un avertissement ne change jamais un calcul ; sa trace ne se modifie
     ni ne se supprime.
@@ -1667,8 +1684,10 @@ lots.
   - **Assemblée tenue hors de KoproGo après l'inscription.** Bruno peut citer sa décision, après
     avertissement : « Cette assemblée s'est tenue après l'arrivée de l'ACP. KoproGo n'a pas son vote. » Elle
     se marque « assemblée tenue hors de KoproGo », et tous en sont prévenus avec son PV (FR-046). Comme une
-    décision antérieure, elle ne fonde ni délégation, ni pouvoir de valider, de payer ou d'appeler. (Décidé
-    par délégation du PO)
+    décision antérieure, elle ne fonde ni délégation, ni pouvoir de valider, de payer ou d'appeler.
+    L'avertissement vaut pour un budget et pour un contrat (FR-036). Pour le seuil de mise en concurrence
+    (FR-014) et l'acte modificatif (FR-012), une ligne sous le champ suffit. La marque et l'annonce à tous
+    restent dans les quatre cas. (Décidé par délégation du PO)
   - Ce budget antérieur est mal recopié : avant son premier appel, Bruno en inscrit un autre, qui le
     remplace, avec le même PV. Sans motif, il se marque « motif non donné ». Tous sont prévenus. Après cet
     appel, c'est refusé : la clôture corrige l'écart (FR-035). (Décidé par délégation du PO)
@@ -2193,7 +2212,7 @@ lots.
     avertissement. (Décidé par délégation du PO)
   - Une décision d'avant l'inscription de l'ACP est acceptée avec son PV, et affichée comme antérieure. Tous
     les copropriétaires en sont prévenus. Une décision d'une assemblée tenue hors de KoproGo après
-    l'inscription se cite après avertissement (FR-030).
+    l'inscription se cite après avertissement, avec sa marque et l'annonce à tous (FR-030).
   - Tout copropriétaire lit les contrats.
   - Un contrat mal saisi se corrige par un nouveau, qui le remplace, avec sa pièce. Sans motif, « motif non
     donné ». L'ancien reste lisible. Une facture ne s'y inscrit plus qu'après avertissement (FR-032). Les
@@ -2201,8 +2220,10 @@ lots.
 - **Tests** :
   - `@happy` : contrat d'entretien d'un an ; contrat fondé sur une décision antérieure, annoncé à tous ;
     contrat remplacé, la charge suivante cite le nouveau ; contrat avec un proche de Bruno, sans décision,
-    inscrit après avertissement, « sans accord de l'assemblée » ; un seul devis au-dessus du seuil, sans
-    motif ni cahier des charges, inscrit après un seul avertissement, et Nadia lit les deux mentions.
+    inscrit après avertissement, « sans accord de l'assemblée » ; contrat fondé sur une assemblée tenue hors
+    de KoproGo après l'inscription, inscrit après avertissement, marqué et annoncé à tous ; un seul devis
+    au-dessus du seuil, sans motif ni cahier des charges, inscrit après un seul avertissement, et Nadia lit
+    les deux mentions.
   - `@negative` : contrat qui cite une décision d'une autre ACP, ou une décision annulée, refusé et rien
     n'est inscrit (cas 4) ; contrat inscrit par Paul, membre du conseil, refusé (cas 1) ; contrat déjà
     remplacé, remplacé une seconde fois, refusé (cas 2).
@@ -2319,8 +2340,12 @@ lots.
     expliquer, puis déclarer. Rien ne rouvre la lecture. (Décidé par délégation du PO)
   - **Remise incomplète**, avant ou après ce jour : elle s'inscrit après avertissement. Il nomme la sorte de
     chaque élément qui manque, sans aucun contenu, et propose de l'expliquer. La remise garde cette liste,
-    et la lecture se ferme comme pour toute remise. Seule reste la liste de ce qui manque : Bruno peut
+    et la lecture se ferme comme pour toute remise. Seule se relit la sorte de ce qui manque : Bruno peut
     encore l'expliquer, jusqu'à ce que plus rien ne manque. (Décidé par délégation du PO)
+  - **Remise complète** : une pièce ou une explication pour chaque élément. Une explication donnée ne se
+    remplace pas : l'élément ne manque plus (cas 4). Une remise incomplète devient complète avec la dernière
+    explication, sans nouvelle déclaration. Le jour de la remise reste celui de la déclaration. (Décidé par
+    délégation du PO)
   - **Prendre sa copie.** Pendant sa lecture, l'écran rappelle à Bruno de prendre une copie de ce qu'il doit
     garder, et lui donne son dernier jour de lecture. Un syndic agréé garde dix ans après sa décharge les
     pièces des décomptes et l'état du patrimoine. (AR du 20 juillet 2026, article 88) Le rappel dit que
@@ -2353,7 +2378,8 @@ lots.
     de copie, avec le 29 juin 2028 comme dernier jour ; Claire imprime l'inventaire.
   - `@negative` : Bruno, échu, ajoute une facture ou un paiement au dossier, refusé, règle M2 (cas 1) ; au
     jour 91, il désigne une pièce pour un élément, refusé et rien ne change (cas 1) ; remise déclarée par
-    Nadia, refusée (cas 1) ; remise complète déclarée une seconde fois, refusée (cas 4).
+    Nadia, refusée (cas 1) ; remise complète déclarée une seconde fois, refusée (cas 4) ; explication déjà
+    donnée pour les contrats, remplacée par une autre, refusé et la première reste (cas 4).
   - `@edge` : pas de successeur, le président de la dernière assemblée reçoit ; trente et unième jour, le
     retard est affiché ; titre de Bruno clos pour « erreur de saisie », aucune échéance de trente jours ;
     remise faite le trente-cinquième jour, le retard de cinq jours se lit encore après ; Claire en fonction
@@ -2362,15 +2388,17 @@ lots.
     éléments manquants, puis déclare la remise ; Bruno reconduit après l'échéance : sa passation se ferme,
     rien n'est à déclarer ; rien ne manque au jour 91 : la liste est vide, le dit, et la remise se déclare
     sans avertissement ; remise incomplète au jour 91, inscrite après avertissement, la lecture ne se rouvre
-    pas ; dernier élément expliqué après la remise, la liste disparaît ; quatre-vingt-dixième jour, le
-    rappel de copie se lit, le lendemain il n'y est plus ; inventaire imprimé avec un élément qui manque, il
-    porte son explication.
+    pas ; dernier élément expliqué après la remise, la liste disparaît ; remise incomplète déclarée le
+    dixième jour et complétée le quarantième : le jour de la remise reste le dixième, sans retard ;
+    quatre-vingt-dixième jour, le rappel de copie se lit, le lendemain il n'y est plus ; inventaire imprimé
+    avec un élément qui manque, il porte son explication.
   - `@security` : Bruno, comme syndic sortant, échu, révoqué ou démissionnaire, ne lit rien de ce qui suit
-    son départ, et ne lit plus la passation une fois la remise déclarée. À partir du jour 91, aucune pièce
-    du dossier ne s'ouvre pour lui, même par son lien direct, et ni la liste, ni l'avertissement n'en
-    donnent le nom ; il n'imprime plus l'inventaire. Comme copropriétaire, il garde tous ses droits ; la
-    liste lue sans successeur ne contient aucune coordonnée, et se ferme dès que Claire est en fonction ;
-    avec un successeur, la personne qui présidait ne la lit pas.
+    son départ, et ne lit plus la passation une fois la remise déclarée ; incomplète, il ne relit que la
+    sorte de ce qui manque, ni pièce, ni nom de pièce, ni explication déjà donnée. À partir du jour 91,
+    aucune pièce du dossier ne s'ouvre pour lui, même par son lien direct, et ni la liste, ni
+    l'avertissement n'en donnent le nom ; il n'imprime plus l'inventaire. Comme copropriétaire, il garde
+    tous ses droits ; la liste lue sans successeur ne contient aucune coordonnée, et se ferme dès que Claire
+    est en fonction ; avec un successeur, la personne qui présidait ne la lit pas.
 
 #### FR-043 : Vendre un lot
 - **En tant que** syndic, **je veux** répondre au notaire dans les délais, **afin que**
@@ -2904,8 +2932,9 @@ lots.
       fonction. (PO, 2026-12-27, à confirmer par l'ASBL avant toute donnée réelle) La fin de sa lecture,
       après 90 jours, ne le libère pas non plus. Un syndic reconduit n'a plus de dossier à remettre : son
       titre en cours retient l'effacement. (Décidé par délégation du PO) Le refus dit que l'effacement
-      passera une fois la remise complète. (Décidé par délégation du PO, à confirmer par un juriste) Pour
-      une société syndic, cela vaut pour la personne qui la représentait. (Déduit de T8)
+      passera une fois la remise complète, avec une pièce ou une explication pour chaque élément. (Décidé
+      par délégation du PO, à confirmer par un juriste) Pour une société syndic, cela vaut pour la personne
+      qui la représentait. (Déduit de T8)
     - Le demander est un geste sensible (FR-003). (Décidé par délégation du PO)
     - Réussi, il ferme aussitôt toutes les sessions de la personne, sur tous ses appareils. Ses liens, ses
       codes et son second facteur ne servent plus. Tout se fait d'un seul coup, et la réponse est la
@@ -2964,8 +2993,9 @@ lots.
     commande est dans la liste et n'est pas confirmé : le service ne rouvre pas ; effacement refusé, les
     sessions restent ouvertes ; Nadia, sans titre en cours mais mandataire désignée du lot C2, demande son
     effacement : c'est refusé, et le refus dit qu'un autre mandataire est à désigner ; Bruno, sans lot,
-    mandat échu, révoqué ou terminé par une démission, et dossier pas remis : c'est refusé, le refus nomme
-    le dossier à remettre, l'événement qui y met fin et les deux recours, et rien ne change.
+    mandat échu, révoqué ou terminé par une démission, et dossier pas remis, ou remis incomplet : c'est
+    refusé (cas 3), le refus nomme le dossier à remettre, l'événement qui y met fin et les deux recours, et
+    rien ne change.
   - `@edge` : nom présent dans un PV, l'effacement passe et la réponse dit que ce nom reste, et pourquoi ;
     sauvegarde d'avant un effacement et d'avant une fermeture, les deux sont rejoués ; journal rejoué deux
     fois, même résultat ; adresse d'Omar corrigée après la sauvegarde, sa fiche est dans la liste, le
