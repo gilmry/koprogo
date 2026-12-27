@@ -15,10 +15,10 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Tests** :
   - `@happy` : dépôt et lecture d'un devis ; liste filtrée sur les devis, avec le nom et le titre de qui a déposé ;
     traduction à côté de l'original ; le conseil lit une pièce de gestion et le syndic en est avisé.
-  - `@negative` : type refusé (`champ_invalide`, exemple « type_refuse » du contrat) ; 20 000 001 octets (exemple
-    « trop_lourd ») : le refus dit lequel, et ce qui est accepté ; correspondance d'avocat sans son litige ; dépôt
-    sous un mandat échu (`titre_insuffisant`, exemple « mandat_echu ») ; nature `convocation`, que seul KoproGo
-    produit : à chaque fois, c'est refusé et rien n'est gardé.
+  - `@negative` : type refusé (cas 5, `champ_invalide`, exemple « type_refuse » du contrat) ; 20 000 001 octets (cas
+    5, exemple « trop_lourd ») : le refus dit lequel, et ce qui est accepté ; correspondance d'avocat sans son
+    litige (cas 4) ; dépôt sous un mandat échu (cas 1, `titre_insuffisant`, exemple « mandat_echu ») ; nature
+    `convocation`, que seul KoproGo produit (cas 4) : à chaque fois, c'est refusé et rien n'est gardé.
   - `@edge` : 20 000 000 octets acceptés ; même fichier déposé deux fois, deux pièces de même empreinte ; stockage
     injoignable, aucune pièce inscrite ; dépôt qui amène l'ACP à 5 000 000 000 octets juste, accepté ; un octet de
     plus, refusé avec sa raison, rien n'est gardé et les pièces déjà là se lisent toujours ; nature sans aucune
@@ -55,8 +55,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   rang, le type, la date et le nom du premier acte où la preuve est rompue.
 - **Tests** :
   - `@happy` : chaîne intacte, dernière empreinte affichée et imprimée.
-  - `@negative` : une entrée changée, une entrée retirée au milieu : la chaîne est refusée à partir de cet acte, et
-    la vérification ne répare ni ne change rien.
+  - `@negative` : une entrée changée, une entrée retirée au milieu : la vérification échoue à partir de cet acte, et
+    elle ne répare ni ne change rien.
   - `@edge` : deux actes validés à la même seconde, deux entrées qui se suivent et la vérification passe ; ACP qui
     n'a que son inscription, une seule entrée et la vérification passe ; mille entrées, toutes vérifiées ; deux
     entrées touchées, la première seule est montrée.
@@ -84,9 +84,9 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     copropriétaires ; mandat échu, annoncé le lendemain de son dernier jour ; titre qui attend sa confirmation
     depuis deux jours ; preuve du syndic manquante ; titulaires oubliés d'un lot du premier acte, inscrits par Sofia
     après le titre de Bruno (2.4) : tous sont prévenus, avec le lot et le jour, sans nom.
-  - `@negative` : Sofia, administratrice, demande les annonces de l'ACP : c'est refusé et rien n'est lu ; courriel
-    en échec, l'annonce reste visible et inchangée ; second courriel pour une convocation, un PV ou un appel, aucun
-    ne part.
+  - `@negative` : Sofia, administratrice, demande les annonces de l'ACP : c'est refusé (cas 1) et rien n'est lu ;
+    courriel en échec, l'annonce reste visible et inchangée ; second courriel pour une convocation, un PV ou un
+    appel, aucun ne part.
   - `@edge` : dix annonces le même jour, un seul courriel ; courriel d'Omar à confirmer, rien ne lui part ; son lien
     utilisé, les suivantes partent par courriel ; un accès fermé, un second facteur retiré, un compte changé et un
     titre inscrit le même jour, un seul courriel, où les deux premiers viennent avant le compte, et le titre en
@@ -125,9 +125,9 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Tests** :
   - `@happy` : lecture, avec qui a demandé la liste, par son nom, et quand ; adresse corrigée par la personne, son
     compte ouvert ; courriel changé, son attente se relit à chaque visite, puis il est confirmé.
-  - `@negative` : lien de confirmation expiré ou déjà utilisé ; accès fermé pendant qu'un nouveau courriel attend :
-    ce lien est refusé et aucun courriel n'est remplacé ; Nadia demande à changer son nom : aucune route ne le fait,
-    et l'écran dit à qui s'adresser.
+  - `@negative` : lien de confirmation expiré ou déjà utilisé (cas 5) ; accès fermé pendant qu'un nouveau courriel
+    attend : ce lien est refusé (cas 5) et aucun courriel n'est remplacé ; Nadia demande à changer son nom : aucune
+    route ne le fait, et l'écran dit à qui s'adresser.
   - `@edge` : session de quatorze minutes acceptée pour changer de courriel, de seize refusée ; adresse et téléphone
     corrigés avec une session d'une heure ; coordonnées jamais confirmées effacées après quatre-vingt-dix jours, le
     titre reste à confirmer.
@@ -143,14 +143,42 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   l'administratrice corrige la fiche (1.16 et 1.20). La restauration en entier est en 1.17 et en 1.25. Un nom mal
   écrit se corrige par la commande du serveur (1.22). L'effacement est en 3.7. Qui a lu son adresse pour poster un
   recommandé se lit en 6.29. Ce que lit une personne remplacée par une correction se prouve en 6.21. La même paire
-  avec un effacement se joue en 3.10.
+  avec un effacement se joue en 3.10. Les textes qui disent l'usage, les lecteurs, la durée et la source sont en
+  3.15.
+
+### 3.15 : Savoir à quoi servent mes données
+- **En tant que** personne, **je veux** savoir à quoi sert chaque sorte de donnée, qui la lit et combien de temps,
+  **afin d'**exercer mes droits.
+- **Exigences** : FR-045, SEC-001, SEC-005, SEC-015, SEC-017, SEC-020
+- **Points d'API** : aucun nouveau, `GET /moi/donnees`
+- **Après** : 3.4, 1.39
+- **Couches** : application, http, écran · **Taille** : S
+- **Écran** : `/moi` : pour chaque sorte, son usage, ses lecteurs, sa durée et sa source ; « Pas encore fixée. »
+  quand la durée ne l'est pas ; mes droits et à qui me plaindre ; sans compte, à qui écrire.
+- **Critère** : Étant donné Nadia connectée, quand elle ouvre « toutes mes données », alors chaque sorte dit son
+  usage, ses lecteurs, sa durée et sa source, mot pour mot comme le contrat.
+- **Tests** :
+  - `@happy` : les textes de Nadia sont ceux de l'exemple « nadia » du contrat ; ses droits et l'Autorité de
+    protection des données sont dits.
+  - `@negative` : demande sans session : c'est refusé (cas 1, 401 `non_connecte`) et rien ne sort ; l'identifiant
+    d'une autre personne ajouté à la demande ne change rien : Nadia ne reçoit que ses données.
+  - `@edge` : personne sans titre, puis avec un titre clos : les mêmes textes, seules ses données changent ; aucune
+    donnée d'une sorte, le texte reste ; 360 px.
+  - `@security` : un mot témoin écrit dans la fiche d'une autre personne du même lot n'est pas dans la réponse ;
+    aucun nom d'ACP ni de personne n'est dans les textes ; une donnée personnelle ajoutée à la table de
+    l'architecture, sans sorte : le test est rouge ; la réponse, refus compris, n'est jamais gardée en cache ; sa
+    taille est bornée. Défauts à remettre : chercher par le lot, sans la personne ; ne rendre les textes qu'avec un
+    titre ; les composer d'après les titres ; ne pas comparer à la table.
+- **Preuves** : `donnees_de_soi_seulement`.
+- **Note** : décidé par délégation du PO, à part de 3.4, déjà pleine. Les durées et la personne qui répond sans
+  compte attendent l'ASBL, avant toute donnée réelle. L'écran affiche ces textes et n'en écrit aucun.
 
 ### 3.5 : Montrer que l'ACP existe
 - **En tant que** PO, **je veux** voir le flux 1 en entier, **afin de** juger l'incrément 1.
 - **Exigences** : FR-001, FR-002, FR-003, FR-004, FR-005, FR-010, FR-011, FR-013, FR-050, SEC-001, SEC-017
 - **Points d'API** : aucun
 - **Après** : 1.7, 1.10, 1.11, 1.18, 1.25, 1.28, 1.29, 1.31, 2.6, 2.7, 2.9, 2.11, 1.35, 1.36, 1.37, 1.34, 3.2, 3.6,
-  3.8, 3.10, 3.11, 3.12, 3.14
+  3.8, 3.10, 3.11, 3.12, 3.14, 1.38, 1.39, 2.12, 2.13, 3.15
 - **Couches** : écran, tests · **Taille** : L
 - **Écran** : tous ceux des epics 1 à 3, enchaînés, au clavier et à 360 px de large.
 - **Critère** : Étant donné un serveur neuf, quand Sofia, créée par la commande, inscrit Les Tilleuls, alors Nadia y
@@ -162,7 +190,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     avant Bruno, le 8 sans l'accord au courriel, puis la reprise, les règles, la délégation et la liste du 9, avec
     un compte par rôle ; le flux 1 est filmé.
   - `@negative` : chaque geste refusé pendant le parcours dit la règle, l'article quand la loi en a un, et quoi
-    faire, et rien n'a changé dans l'ACP.
+    faire, tient à l'un des cinq cas du modèle, et rien n'a changé dans l'ACP ; un avertissement où la personne
+    renonce n'écrit rien.
   - `@edge` : tout au clavier et à 360 px, le parcours se termine sans rien perdre ; application au repos sous 128
     Mo, pages sous 300 Ko hors pièces ; l'attente sous le verrou de l'ACP est mesurée et notée, aucun seuil n'est
     fixé.
@@ -191,8 +220,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   - `@happy` : convocation du 12 mars, en tête jusqu'à ce jour, puis à sa date parmi les autres ; Paul lit le nom et
     le lot d'Omar (exemple « conseil » du contrat), Nadia ses annonces sans cette liste (exemple
     « coproprietaire »).
-  - `@negative` : Karim, comptable externe, demande les annonces : c'est refusé, il ne lit ni annonce, ni liste, et
-    rien ne change.
+  - `@negative` : Karim, comptable externe, demande les annonces : c'est refusé (cas 1), il ne lit ni annonce, ni
+    liste, et rien ne change.
   - `@edge` : deux annonces importantes, la plus récente d'abord ; Omar sans lot, son nom seul est à poster ;
     courriel d'Omar à confirmer, ses annonces restent à poster, puis son lien utilisé, les suivantes ne le sont
     plus ; Claire, syndic, n'a pas utilisé son lien, ses annonces sont à poster ; Omar a un titre dans deux ACP,
@@ -221,7 +250,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Tests** :
   - `@happy` : fiche effacée, les actes restent valables et gardent l'identifiant ; Nadia, sans second facteur,
     redonne son mot de passe, puis demande son effacement.
-  - `@negative` : effacement par un copropriétaire en titre : c'est refusé (`regle_non_respectee`, exemple
+  - `@negative` : effacement par un copropriétaire en titre : c'est refusé (cas 3, `regle_non_respectee`, exemple
     « titre_en_cours » du contrat), la fiche et sa clé ne changent pas, et les sessions restent ouvertes.
   - `@edge` : code de quatorze minutes, accepté ; nom présent dans un PV, l'effacement passe et la réponse dit que
     ce nom reste, car le PV est un acte validé ; sauvegarde d'avant l'effacement, le journal rejoué efface de
@@ -253,8 +282,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Tests** :
   - `@happy` : pièce déposée par Bruno, privée sans qu'il le demande (exemple « remboursement » du contrat), puis
     relue par Bruno.
-  - `@negative` : pièce de remboursement déposée comme commune, ou avec des lecteurs choisis (`champ_invalide`,
-    exemple « remboursement_prive ») : à chaque fois, c'est refusé et rien n'est gardé.
+  - `@negative` : pièce de remboursement déposée comme commune, ou avec des lecteurs choisis (cas 3,
+    `champ_invalide`, exemple « remboursement_prive ») : à chaque fois, c'est refusé et rien n'est gardé.
   - `@edge` : Lin filtre sur « remboursement », la liste est vide, comme s'il n'y en avait aucune ; Claire, syndic
     suivante, ouvre la pièce déposée par Bruno, et Bruno, son titre clos, ne l'ouvre plus.
   - `@security` : Paul au titre du conseil, Lin, Karim, une personne déléguée sans le pouvoir de payer et un
@@ -276,32 +305,36 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Après** : 3.7, 1.26, 1.33, 2.5
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/moi` : effacement refusé tant qu'un titre est en cours, ou à venir, que la personne est le
-  mandataire désigné d'un lot, ou qu'elle a un dossier de syndic à remettre, avec quoi faire.
+  mandataire désigné d'un lot, ou qu'elle a un dossier de syndic à remettre, avec la raison, ce qui y met fin et les
+  deux recours.
 - **Critère** : Étant donné une personne sans aucun titre, mandataire désignée du lot C2, quand elle demande son
   effacement, alors c'est refusé, et l'écran dit qu'une désignation le retient et quoi faire.
 - **Tests** :
   - `@happy` : dernier titre clos et désignation finie, dans toutes les ACP : l'effacement passe.
-  - `@negative` : mandataire désigné d'un lot, sans aucun titre (`regle_non_respectee`, exemple
-    « mandataire_de_lot » du contrat) ; représentante d'une société, titre en cours ou à venir (exemple
-    « titre_en_cours ») ; titre ou désignation dont le jour est à venir ; une ACP ne répond pas, ou sa lecture
-    échoue (503 `service_indisponible`, avec la phrase de cette route, « effacement_peut_etre_fait ») : à chaque
-    fois, c'est refusé, la fiche et sa clé ne changent pas, et les sessions restent ouvertes.
+  - `@negative` : mandataire désigné d'un lot, sans aucun titre (cas 3, `regle_non_respectee`, exemple
+    « mandataire_de_lot » du contrat) ; représentante d'une société, titre en cours ou à venir (cas 3, exemple
+    « titre_en_cours ») ; titre ou désignation dont le jour est à venir (cas 3) ; remise déclarée, un élément sans
+    pièce ni explication (cas 3, exemple « dossier_a_remettre ») ; une ACP ne répond pas, ou sa lecture échoue (503
+    `service_indisponible`, avec la phrase de cette route, « effacement_peut_etre_fait ») : à chaque fois, c'est
+    refusé, la fiche et sa clé ne changent pas, et les sessions restent ouvertes.
   - `@edge` : un autre mandataire désigné à sa place, l'effacement passe au jour où cette désignation prend effet,
     et reste refusé la veille, « mandataire_de_lot » ; lot dans une ACP où la personne n'a aucun titre, refusé
     aussi ; titre de société clos et un nouveau qui nomme une autre personne : le sien passe, celui de l'autre est
     refusé ; mandat de syndic échu, révoqué ou fini par une démission, un test chacun, à son nom, puis comme
-    représentant, dossier pas remis : refusé (exemple « dossier_a_remettre »), avec ou sans successeur ; dossier
-    remis, ou titre clos pour « erreur de saisie » : il passe ; plusieurs raisons ensemble, une seule se dit : le
-    titre, puis la désignation, puis le dossier.
+    représentant, dossier pas remis : refusé (exemple « dossier_a_remettre »), avec ou sans successeur ; dernier
+    élément expliqué, dossier remis en entier, ou titre clos pour « erreur de saisie » : il passe ; plusieurs
+    raisons ensemble, une seule se dit : le titre, puis la désignation, puis le dossier.
   - `@security` : un titre, puis une désignation, dans la dernière de trois ACP : refusé, avec la raison, sans
-    nommer l'ACP ni le lot ; pendant cette recherche, une pièce est demandée : aucune ligne ; sauvegarde qui montre
-    une désignation remplacée depuis : l'effacement est refait. Défauts à remettre : ne chercher que les titres ; ne
-    chercher que les titres à son nom ; ne chercher que dans les ACP où la personne a un titre ; ne chercher que ce
-    qui a commencé ; ignorer la fin d'une désignation ; libérer l'ancien mandataire dès l'inscription du nouveau ;
-    compter un titre clos pour « erreur de saisie » ; tenir un mandat échu pour un titre en cours ; ne retenir que
-    le mandat échu ; donner la même raison aux trois causes ; chercher sans ACP posée ; s'arrêter à la première
-    ACP ; tenir zéro ligne pour « rien trouvé » ; passer à l'ACP suivante après une erreur ; poser la portée
-    ordinaire de l'ACP ; juger de nouveau l'effacement au rejeu.
+    nommer l'ACP ni le lot ; chacun des trois refus dit les deux recours, l'Autorité de protection des données et le
+    juge ; pendant cette recherche, une pièce est demandée : aucune ligne ; sauvegarde qui montre une désignation
+    remplacée depuis : l'effacement est refait. Défauts à remettre : ne chercher que les titres ; ne chercher que
+    les titres à son nom ; ne chercher que dans les ACP où la personne a un titre ; ne chercher que ce qui a
+    commencé ; ignorer la fin d'une désignation ; libérer l'ancien mandataire dès l'inscription du nouveau ; compter
+    un titre clos pour « erreur de saisie » ; tenir un mandat échu pour un titre en cours ; ne retenir que le mandat
+    échu ; donner la même raison aux trois causes ; omettre les recours ; libérer dès qu'une remise est déclarée ;
+    chercher sans ACP posée ; s'arrêter à la première ACP ; tenir zéro ligne pour « rien trouvé » ; passer à l'ACP
+    suivante après une erreur ; poser la portée ordinaire de l'ACP ; juger de nouveau l'effacement au rejeu.
+- **Preuves** : `remise_incomplete_retient`.
 - **Note** : décidé par délégation du PO. Ce qui retient l'effacement est à confirmer par un juriste : la
   désignation, la société représentée et le dossier à remettre. Le dossier et sa remise viennent ici de données
   d'essai : les vrais sont en 6.34. La recherche dans toutes les ACP est celle de 1.26. Sa portée se rejoue avec un
@@ -324,10 +357,10 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     « toutes mes données » ne montre rien d'avant.
   - `@negative` : après un vrai effacement, un test par geste : adresse et courriel (`regle_non_respectee`, exemple
     « fiche_effacee » de la route `personnes`), titre à son nom, puis comme représentante d'une société, titulaire
-    d'un lot, mandataire d'un lot, délégation : à chaque fois, c'est refusé dès la préparation, et rien ne change ;
-    titre, puis délégation préparés avant l'effacement, à son nom, puis comme représentante : la confirmation est
-    refusée, avec la même raison ; chaque geste de la commande qui vise une personne (1.12, 1.13, 1.14, 1.15, 1.22,
-    1.27) : refusé, et elle dit pourquoi.
+    d'un lot, mandataire d'un lot, délégation : à chaque fois, c'est refusé (cas 3) dès la préparation, et rien ne
+    change ; titre, puis délégation préparés avant l'effacement, à son nom, puis comme représentante : la
+    confirmation est refusée (cas 3), avec la même raison ; chaque geste de la commande qui vise une personne (1.12,
+    1.13, 1.14, 1.15, 1.22, 1.27) : refusé (cas 3), et elle dit pourquoi.
   - `@edge` : sans le titre, ou sans code récent : 403, que la fiche soit effacée ou non ; personne que l'appelant
     ne peut pas citer : elle reste inconnue, effacée ou non ; version dépassée et fiche effacée ensemble :
     « fiche_effacee ».
@@ -356,10 +389,10 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Tests** :
   - `@happy` : effacement, puis inscription d'une autre personne : les deux passent.
   - `@negative` : titre, puis titulaire d'un lot, inscrit et effacement de la même personne : l'effacement est
-    refusé (`regle_non_respectee`, « titre_en_cours »), ou l'inscription l'est (`regle_non_respectee`,
+    refusé (cas 3, `regle_non_respectee`, « titre_en_cours »), ou l'inscription l'est (cas 3, `regle_non_respectee`,
     « fiche_effacee ») ; mandataire d'un lot inscrit : de même, avec « mandataire_de_lot » ; accès fermé, puis mot
-    de passe posé, un test chacun, et effacement : le geste d'abord, l'effacement est refusé (401 `non_connecte`) et
-    rien n'est effacé, l'effacement d'abord, il vaut et le geste est refusé.
+    de passe posé, un test chacun, et effacement : le geste d'abord, l'effacement est refusé (cas 1, 401
+    `non_connecte`) et rien n'est effacé, l'effacement d'abord, il vaut et le geste est refusé (cas 1).
   - `@edge` : mandat de syndic de Bruno échu, dossier d'essai remis, titre de son successeur clos et effacement de
     Bruno : dans les deux ordres, les deux passent, sans blocage ; recherche commencée avant minuit et finie après :
     un seul jour pour toutes les ACP.
@@ -388,7 +421,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Tests** :
   - `@happy` : sauvegarde restaurée, journal rejoué, fiche effacée ; son courriel est libre, et une autre fiche peut
     le porter.
-  - `@negative` : après le rejeu, chaque geste de la liste de 3.9 est refusé, « fiche_effacee », et rien ne change.
+  - `@negative` : après le rejeu, chaque geste de la liste de 3.9 est refusé (cas 3), « fiche_effacee », et rien ne
+    change.
   - `@edge` : journal sans la ligne de l'effacement, clé de Nadia dans la liste des clés détruites : la fiche est
     effacée, marque comprise ; rejoué deux fois, même état ; clé d'une pièce dans la liste, puis clé d'une fiche que
     la sauvegarde ne connaît pas : aucune fiche ne change et le rejeu passe.
@@ -416,7 +450,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     reste et pourquoi.
   - `@negative` : sortie du journal retenue plus de dix secondes, puis base des clés injoignable, un test chacun :
     503 `service_indisponible` (exemple « effacement_peut_etre_fait » du contrat), sans ce qui reste ; la fiche est
-    effacée, les sessions sont fermées, et la même demande est refusée (401 `non_connecte`).
+    effacée, les sessions sont fermées, et la même demande est refusée (cas 1, 401 `non_connecte`).
   - `@edge` : sortie retenue, puis libérée avant dix secondes : 201 après, jamais avant ; après un 503, la ligne et
     la clé suivent, une seule fois.
   - `@security` : un autre geste sur la même fiche pendant cette attente n'attend pas, et reçoit « fiche_effacee ».
@@ -441,7 +475,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     déchiffrée, comparée à son empreinte, puis rendue.
   - `@negative` : un octet de plus que sa part (exemple « part ») ; à 4 000 000 000 octets déjà gardés, dépôt de
     Nadia (exemple « reserve ») ; un octet de plus que la limite de l'ACP, par le syndic (exemple « quota ») : à
-    chaque fois, c'est refusé, la raison est dite, et rien n'est gardé.
+    chaque fois, c'est refusé (cas 5), la raison est dite, et rien n'est gardé.
   - `@edge` : la part compte tous les titres de la personne dans l'ACP, et pas ceux d'une autre ACP ; qui tient une
     séance dépose encore dans la réserve ; deux dépôts ensemble, dont un seul tient, un seul passe.
   - `@security` : pièce changée d'un octet dans le stockage : 409 `piece_alteree`, aucun octet n'est rendu, le
