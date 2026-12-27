@@ -70,7 +70,7 @@ kit-origine: —
 | [Sécurité](docs/conception/securite.md) | proposée le 2026-12-24, complétée par délégation, acceptée par le PO comme base de travail le 2026-12-26. 30 exigences depuis le 2026-12-27 |
 | [Preuves de sécurité](docs/conception/preuves-securite.md) | AppSec, le 2026-12-27 : ce qui prouvera chacune des 30 exigences. Aucune n'est prouvée aujourd'hui |
 | [Tests d'intrusion](docs/conception/tests-intrusion.md) | Pentester, le 2026-12-27 : 55 scénarios, dont 33 avant toute donnée réelle et 22 avant la release. Aucun n'est joué |
-| [Catalogue de mutants](tests/mutants/catalogue.toml) | Veilleur mutants, le 2026-12-27 : 200 mutants, tous prévus, dont 26 sans story. Aucun n'est joué |
+| [Catalogue de mutants](tests/mutants/catalogue.toml) | Veilleur mutants, le 2026-12-27 : 206 mutants, tous prévus, chacun avec sa story. Aucun n'est joué |
 | [Parcours](docs/conception/parcours.json) | treize, joués par le gate `conception` |
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067. Amendements acceptés comme base de travail le 2026-12-26 |
 | [ADR 0072, mutants déclarés](docs/adr/0072-mutants-declares.md) | proposé le 2026-12-27, par délégation du PO. Le catalogue est écrit, pas le gate |

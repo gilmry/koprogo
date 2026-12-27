@@ -71,7 +71,7 @@ correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deu
 | Produit qui tourne : analyse dynamique | OWASP ZAP, depuis le contrat et les parcours. Il n'attaque que la cible jetable. À trier | chaque semaine, et avant une version | à convenir : pas encore dans `kit-actix` |
 | Produit qui tourne : essais d'une personne | les [55 scénarios](tests-intrusion.md#4-les-scénarios), sur une préproduction isolée à données fictives | 33 avant toute donnée réelle dans l'écran visé, 22 avant la release, 23 rejoués à chaque release | écrits, aucun joué |
 | Produit qui tourne : part de Sluis | flux, certificats, journaux, alertes, restauration (TI-46 à TI-55) | huit avant toute donnée réelle, deux avant la release, dont quatre rejoués à chaque release | à convenir avec Sluis |
-| Faiblesses connues (CWE) reliées aux exigences | [catalogue des mutants](../../tests/mutants/catalogue.toml), lu par `veille.py` de Foyer : CWE 4.21, CAPEC 3.9 [20] (§ 8) | à chaque mutant neuf, et avant une version | écrit : 180 mutants prévus, **aucun joué** |
+| Faiblesses connues (CWE) reliées aux exigences | [catalogue des mutants](../../tests/mutants/catalogue.toml), lu par `veille.py` de Foyer : CWE 4.21, CAPEC 3.9 [20] (§ 8) | à chaque mutant neuf, et avant une version | écrit : 206 mutants prévus, **aucun joué** |
 | Signalement d'une personne | [SECURITY.md](../../SECURITY.md) | à réception | **déjà** |
 
 - **Une analyse par semaine, même sans commit.** Une faille publiée ne prévient pas le dépôt.
@@ -239,26 +239,26 @@ et les personnes invitées, lisent un avis en brouillon [15]. Chaque avis porte 
 
 ## 8. Mutants et faiblesses connues
 
-*Rempli par le Veilleur mutants, relu et recompté par l'architecte sécurité. Tous les chiffres sont du 2026-12-27.*
+*Rempli par le Veilleur mutants, relu par l'architecte sécurité, puis complété de six mutants qui restent à relire. Tous les chiffres sont du 2026-12-27.*
 
-**Aucune exigence n'est couverte aujourd'hui.** Il n'y a pas de code : les 200 mutants du [catalogue](../../tests/mutants/catalogue.toml) sont « prévu ». Un mutant
+**Aucune exigence n'est couverte aujourd'hui.** Il n'y a pas de code : les 206 mutants du [catalogue](../../tests/mutants/catalogue.toml) sont « prévu ». Un mutant
 prévu, non joué ou survivant ne couvre rien ([ADR 0072](../adr/0072-mutants-declares.md)).
 
 ### Ce que le catalogue prévoit
 
 | Thème | Avant 1 | Incrément 1 | 2 | 3 | 4 | Total |
 |---|---|---|---|---|---|---|
-| Sécurité (SEC) | 40 | 60 | 6 | 6 | 10 | 122 |
+| Sécurité (SEC) | 40 | 61 | 6 | 6 | 10 | 123 |
 | Sécurité, portée par une exigence du produit | 1 | 8 | 0 | 1 | 1 | 11 |
-| Votes | 0 | 0 | 23 | 0 | 0 | 23 |
+| Votes | 0 | 0 | 24 | 0 | 0 | 24 |
 | Argent | 0 | 0 | 0 | 15 | 11 | 26 |
-| Titres, mandats, lots | 0 | 10 | 1 | 0 | 7 | 18 |
-| **Total** | **41** | **78** | **30** | **22** | **29** | **200** |
+| Titres, mandats, lots | 0 | 12 | 2 | 0 | 8 | 22 |
+| **Total** | **41** | **81** | **32** | **22** | **30** | **206** |
 
 - Comptés par un script jetable, hors du dépôt, sur le numéro d'epic de chaque story. `grep -c '^\[\[mutant\]\]' tests/mutants/catalogue.toml` redonne le total.
 - **Chaque mutant a sa story** : `grep -c '^story = "à placer"' tests/mutants/catalogue.toml` rend 0. Un mutant sans story ne se jouerait jamais.
 - **Durée du rejeu : à mesurer.** Rien n'a été compilé. Le total est le nombre de mutants multiplié par la durée d'un seul, puisqu'ils passent l'un
-  après l'autre. À titre de calcul, trois minutes chacun feraient dix heures. La story 0.3 en porte 15 : tenir les trente minutes d'une PR y demande deux minutes chacun.
+  après l'autre. À titre de calcul, trois minutes chacun feraient un peu plus de dix heures. La story 0.3 en porte 15 : tenir les trente minutes d'une PR y demande deux minutes chacun.
 
 ### Exigence, faiblesse, attaque, mutant
 
@@ -294,7 +294,7 @@ prévu, non joué ou survivant ne couvre rien ([ADR 0072](../adr/0072-mutants-de
 | SEC-026 | sans objet | sans objet | aucun : c'est un gate, pas une règle du code (ADR 0072) | sans objet |
 | SEC-027 | 200, 778, 863 | aucune | `M-SEC-027-1` à `-4` | 0 sur 4 |
 | SEC-028 | 200, 345, 918 | 664 | `M-SEC-028-1` à `-3` | 0 sur 3 |
-| SEC-029 | 345 | aucune | `M-SEC-029-1` à `-3` | 0 sur 3 |
+| SEC-029 | 345, 778 | aucune | `M-SEC-029-1` à `-4` | 0 sur 4 |
 | SEC-030 | aucune | aucune | `M-SEC-030-1` à `-4` | 0 sur 4 |
 
 Une exigence de sécurité qui a déjà ses cinq mutants fait porter le reste par l'exigence du produit qu'elle protège :
