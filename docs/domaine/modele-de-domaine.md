@@ -958,9 +958,10 @@ s'ajoute dans l'exercice ouvert (C19).
     à une date passée (A4), ni parce qu'un litige s'inscrit ensuite. (Décidé par délégation du PO, à confirmer par
     l'ASBL : question 61)
   - **Si une décision est attaquée** par un litige inscrit (G15), le texte s'efface trois mois après le dépôt du jugement
-    dans KoproGo, et jamais avant les quatre mois de l'assemblée. Un appel s'inscrit comme un litige qui cite la même
-    décision. Inscrit dans ces trois mois, il garde le texte jusqu'à trois mois après le dépôt du jugement suivant. À
-    plusieurs litiges, le dernier délai compte. (Décidé par délégation du PO, à confirmer par un juriste : question 61)
+    dans KoproGo, et jamais avant les quatre mois de l'assemblée. Une fin sans jugement (C15) compte comme un jugement,
+    du jour de son dépôt. Un appel s'inscrit comme un litige qui cite la même décision. Inscrit dans ces trois mois, il
+    garde le texte jusqu'à trois mois après le dépôt du jugement suivant. À plusieurs litiges, le dernier délai compte. (Décidé
+    par délégation du PO, à confirmer par un juriste : question 61)
   - **Pourquoi trois mois.** L'appel se fait dans le mois, compté de la signification du jugement, pas de son prononcé.
     ([Loi, Code judiciaire, 1051](https://www.ejustice.just.fgov.be/eli/loi/1967/10/10/1967101055/justel), lu à la
     source le 27/12/2026) Trois mois laissent le temps de signifier, puis d'inscrire l'appel. C'est un choix, pas un
@@ -1414,6 +1415,15 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
   - Sur chaque litige, l'écran dit à tous ses lecteurs, qu'il y ait ou non une telle correspondance : « La
     correspondance avec l'avocat n'est pas ouverte à la partie adverse. » La réponse ne dit ni qu'une pièce
     manque, ni combien, ni quand, ni de quelle nature. (Décidé par délégation du PO)
+  - **Fin sans jugement.** La personne qui peut inscrire un litige peut en inscrire la fin sans jugement : désistement
+    ou accord, et son jour. Un jour à venir est refusé (cas 4). Le litige d'origine ne change pas, la fin s'y ajoute.
+    Elle ne change la part de personne (C14). Les lecteurs du litige la lisent, dans les mêmes limites. (Décidé par
+    délégation du PO)
+    - **Sans pièce**, elle suit la règle de l'action en justice (A3) : même avertissement, même marque « sans pièce ».
+      (Décidé par délégation du PO)
+    - **Une seule fin.** Un litige déjà terminé, par jugement ou non, ne se termine pas une seconde fois (cas 4). Une fin
+      inscrite par erreur se corrige selon A2 : un second acte l'annule ou la remplace, et les deux restent visibles.
+      (Décidé par délégation du PO)
 - **C16.** La comptabilité simplifiée montre au moins : recettes et dépenses,
   trésorerie, mouvements en espèces et en compte, les deux fonds, créances et dettes
   de chacun. (Loi, 3.89 § 5, 15°) L'argent reçu d'un autre que d'un copropriétaire s'encaisse
@@ -2340,8 +2350,9 @@ personne qui
     - **C.** C'est une durée de garde.
     - **Aide.** Aucune durée légale trouvée. La fiche des données personnelles propose cinq ans au plus. Elle
       attend le PO (P-3) et l'ASBL (DPO-10). Pour les observations, quatre mois après l'assemblée ou, si une
-      décision est attaquée, trois mois après le dépôt du jugement : décidé par délégation du PO (G21). L'ASBL confirme
-      les durées, un juriste les trois mois : l'appel court de la signification, dont KoproGo ne connaît pas le jour.
+      décision est attaquée, trois mois après le dépôt du jugement ou de la fin sans jugement : décidé par délégation du
+      PO (G21). L'ASBL confirme les durées, un juriste les trois mois : l'appel court de la signification, dont KoproGo ne
+      connaît pas le jour.
 62. Que deviennent les données d'une ACP qui quitte KoproGo, qui se dissout, ou si le service s'arrête ? (B10)
     - **C.** Rendre et effacer les données est un devoir de qui les traite pour l'ACP.
     - **Aide.** Rendre ou effacer, au choix de l'ACP, sauf garde légale (RGPD, article 28, § 3, g). Livres d'une ACP
