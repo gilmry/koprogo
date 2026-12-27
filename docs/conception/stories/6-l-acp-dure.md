@@ -735,13 +735,14 @@ Incrément 4. Les moments où tout se perd d'habitude.
     une facture du 1er juillet ne va pas à Nadia.
   - `@edge` : jouissance le 1er juillet, Nadia porte 181 jours sur 365, 872,77 €, et Ida 887,23 €, le roulement
     restant dû au 15 juin ; la facture du 30 juin est entière à Nadia, celle du 1er juillet entière à Ida ; facture
-    de 100,07 € pour juin 2027, jouissance le 16 juin : la part de A2 est de 16,01 €, quinze jours chacune font
-    8,005 €, Nadia porte 8,01 € et Ida le reste, 8,00 €, jamais 8,01 € chacune ; vente le 15 février 2028, avant la
-    clôture de 2027, Nadia a 480,00 € puis 640,00 €, Ida reste à -480,00 € ; reprise en cours d'année, puis vente en
-    décembre, Nadia reçoit 480,00 € et non 544,00 €, et à la clôture les 64,00 € d'avant la reprise sont à Nadia. Au
-    hasard : la part du vendeur et celle de l'acheteur font toujours celle du lot ; ACP neuve, reprise à zéro (cas g
-    de FR-043) : à la clôture, Nadia reçoit 164,38 €, Ida doit 4,38 €, le roulement est à 0,00 € et la réserve à
-    600,00 €.
+    de 100,07 € pour juin 2027, jouissance le 16 juin : la part de A2 est de 16,01 €, quinze jours chacune, soit un
+    demi-centime à partager ; Nadia porte la moitié, le demi-centime arrondi au-dessus, Ida le reste, un centime de
+    moins, et les deux font 16,01 €, pas un centime de plus ; vente le 15 février 2028, avant la clôture de 2027,
+    Nadia a 480,00 € puis 640,00 €, Ida reste à -480,00 € ; reprise en cours d'année, puis vente en décembre, Nadia
+    reçoit 480,00 € et non 544,00 €, et à la clôture les 64,00 € d'avant la reprise sont à Nadia. Au hasard : la
+    part du vendeur et celle de l'acheteur font toujours celle du lot ; ACP neuve, reprise à zéro (cas g de
+    FR-043) : à la clôture, Nadia reçoit 164,38 €, Ida doit 4,38 €, le roulement est à 0,00 € et la réserve à 600,00
+    €.
   - `@security` : Ida ne lit pas l'écart de Nadia, ni Nadia celui d'Ida ; toutes deux lisent les mêmes dates.
     Défauts à remettre : rendre l'écart du lot entier aux deux ; partager au jour de l'acte au lieu du jour de la
     jouissance ; ignorer une part envoyée au lieu de la refuser ; arrondir les deux parts, chacune de son côté.

@@ -146,10 +146,11 @@
 
 ## À reprendre par d'autres
 
-- **Product manager** : combien de jours avant la fin de la période du ROI le syndic est prévenu (4.1) ; un critère pour les
+- **Product manager** : écrire dans FR-043 l'exemple du demi-centime avec ses deux parts, car une story ne porte que des montants du PRD ou
+  du modèle ; combien de jours avant la fin de la période du ROI le syndic est prévenu (4.1) ; un critère pour les
   observations des occupants (G21, 4.4) ; m3, m5 et l'état du 12 mars.
-- **Analyste** : quel trimestre porte le centime de reste d'un budget (5.6) ; un demi-centime va au vendeur (6.17), « au centime le plus
-  proche » ne le dit pas.
+- **Analyste** : quel trimestre porte le centime de reste d'un budget (5.6) ; un demi-centime s'arrondit au-dessus pour le vendeur (6.17), « au
+  centime le plus proche » ne le dit pas.
 - **Analyste ou architecte** : la majorité de chaque nature n'est dans aucune table du modèle ni du contrat. La 4.1 suit `normes.md` et la
   maquette. « delegation_du_syndic » n'est pas dans `normes.md` : la majorité absolue y est déduite.
 - **Veilleur mutants** : I10, les valeurs dans les notes, et les mutants neufs : trois quarts au lieu de quatre cinquièmes, nature mal
