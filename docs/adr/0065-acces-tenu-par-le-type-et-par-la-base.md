@@ -7,7 +7,7 @@
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Les quatorzième, quinzième, seizième et dix-septième, du 2026-12-26,
   sont décidés par délégation. Le dix-huitième, du 2026-12-27, suit deux décisions du PO.
-  Le dix-neuvième, du même jour, est décidé par délégation
+  Le dix-neuvième, du même jour, est décidé par délégation. Le vingtième suit deux autres décisions du PO, **à signer par lui**
 - **Date**: 2026-12-24
 - **Track**: Software / Security
 - **Related**: #1046, [ADR 0062](0062-acp-souveraine-acces-par-qualite-ou-mandat.md),
@@ -525,3 +525,35 @@ jusqu'à la remise » du dix-huitième. Déclarer la remise reste sans limite de
 | Jour ou convocateur changé entre la lecture et la confirmation | 409 `etat_change` | ne comparer que la personne |
 | Le même titre lu par le syndic, puis par l'administratrice | les deux champs pour elle seule | les rendre à tous |
 | Second titre depuis la même décision | 422, « titre_deja_inscrit » | comparer la pièce, et non la décision |
+
+## Vingtième amendement du 2026-12-27
+
+Le PO a décidé le 2026-12-27 que KoproGo obéit, et qu'un syndic élu « selon le PV » ou « sans quorum » reçoit son titre avec avertissement et second
+administrateur (T10). La forme est décidée **par délégation du PO**. La décision du § 2 ne change pas : aucun geste sans titre.
+
+1. **L'accès se vérifie avant l'avertissement.** Un `AccesAcp` se construit d'abord, à chaque envoi. L'accusé de lecture n'entre pas dans sa construction.
+2. **Le dix-huitième, point 4, est remplacé.** Une assemblée tenue sans syndic en fonction, ou convoquée par un syndic échu, n'est plus refusée : elle
+   avertit. Le syndic échu ne peut toujours pas convoquer : c'est son titre qui manque.
+3. **Le dix-neuvième, sur la remise, est remplacé** : ce qui manque sans explication avertit, puis s'inscrit comme manquant. La remise reste ouverte et
+   l'effacement attend, jusqu'à ce que rien ne manque (A5).
+4. **Préparer un titre de syndic** : la même route, avec `preparer`. Le titre préparé n'ouvre aucun `AccesAcp`. Il garde la personne qui l'a préparé.
+5. **Deux personnes différentes** : la confirmation compare des personnes, dans la transaction. Celle qui a préparé, tenu la séance ou déposé le PV est
+   refusée, quel que soit le titre sous lequel elle revient. La base porte la même règle : la personne qui confirme n'est pas celle qui a préparé.
+6. **Aucune lecture nouvelle.** Un autre titre qu'un titre de syndic, né d'une telle décision, est refusé.
+
+| Comment préparer sans route neuve ? | Pour | Contre |
+|---|---|---|
+| Une route « préparer un titre » | explicite | une route de plus, au plafond de 80 |
+| Préparer d'office à la signature du PV | rien à faire | un titre contesté naîtrait sans que personne l'ait demandé |
+| **Un champ sur l'inscription (retenu)** | même droit, même code récent, même trace | deux gestes sur une route, à distinguer dans les tests |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Décision « sans quorum », préparée par une administratrice, confirmée par une autre | deux avertissements, puis le titre en cours | ouvrir l'accès dès la préparation |
+| La même personne confirme, puis sous un autre titre | 403, « titre_prepare_par_la_meme_personne » | comparer le titre, et non la personne |
+| Le même titre, envoyé en une fois | refusé, « titre_par_une_seule_personne » | ne vérifier qu'à la confirmation |
+| Membre du conseil élu « sans quorum » | refusé, « decision_sans_titre » | admettre toute nature |
+| Accusé valable, titre clos entre les deux envois | 403, rien d'écrit | lire l'accusé avant le titre |
+| Assemblée tenue après la fin du mandat | avertissement, puis titre inscrit avec sa trace | remettre le refus |

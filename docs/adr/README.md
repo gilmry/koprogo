@@ -6,7 +6,7 @@
 | [0063 : reprise de l'ancien KoproGo](0063-reprise-de-l-ancien-koprogo.md) | acceptée le 2026-12-24 |
 | [0064 : un seul programme, sur le kit Rust de Foyer](0064-socle-et-decoupage-du-noyau.md) | acceptée, puis amendée jusqu'au 2026-12-27 |
 | [0065 : l'accès tenu par le type, puis par la base](0065-acces-tenu-par-le-type-et-par-la-base.md) | acceptée, puis amendée jusqu'au 2026-12-27 |
-| [0066 : actes immuables et deux dates](0066-actes-immuables-et-deux-dates.md) | acceptée, puis amendée le 2026-12-24 |
+| [0066 : actes immuables et deux dates](0066-actes-immuables-et-deux-dates.md) | acceptée, puis amendée jusqu'au 2026-12-27 |
 | [0067 : preuve signée par Kongruenz](0067-preuve-signee-par-kongruenz.md) | acceptée, puis amendée le 2026-12-27 |
 | [0068 : contrat d'API matérialisé](0068-contrat-d-api-materialise.md) | acceptée, puis amendée jusqu'au 2026-12-27 |
 | [0069 : identité et données personnelles](0069-identite-et-donnees-personnelles.md) | acceptée, puis amendée jusqu'au 2026-12-27 |

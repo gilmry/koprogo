@@ -4,7 +4,7 @@
   L'amendement du même jour est décidé par délégation, sauf D4 et D13, acceptées par le PO. Le PO l'a accepté le
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
-  Le second amendement, du 2026-12-27, est décidé par délégation
+  Le second et le troisième amendement, du 2026-12-27, sont décidés par délégation
 - **Date**: 2026-12-24
 - **Track**: Software
 - **Related**: #1046, [architecture](../conception/architecture.md), [PRD](../conception/prd.md) § 5, § 7 et § 10
@@ -109,3 +109,32 @@ Sources, lues le 2026-12-27 : [1] [niveaux de rustc](https://doc.rust-lang.org/r
 [3] [langages de CodeQL](https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/) ;
 [4] [`HttpServer` d'actix-web 4.11](https://docs.rs/actix-web/4.11.0/actix_web/struct.HttpServer.html).
 **Pas vérifié** : ce que le support de Rust par Opengrep couvre au juste ; si actix-web a un réglage pour le délai du corps.
+
+## Troisième amendement du 2026-12-27
+
+Décidé **par délégation du PO**. Il suit la [fiche de conformité](../conception/conformite.md), M2 et M7.
+
+1. **Licence** : `AGPL-3.0-only`, écrite ainsi dans le contrat, l'architecture et les ADR. Le choix de la version seule reste à confirmer par le PO (V-1).
+2. **Page « à propos »** : statique, construite avec l'écran, sans route d'API. Elle donne la version qui tourne et un lien vers le code de ce commit exact.
+   Sans commit connu, la construction de l'image échoue.
+3. **Licences tierces** : un fichier, textes compris, est livré dans l'image et lié à la page. `kit-actix` est sous MIT : sa mention y est.
+4. **Un gate `licences`** refuse une licence hors de la liste admise. Pour Rust, cargo-deny refuse par défaut ce qui n'est pas dans la liste [1], et cargo-about
+   écrit le fichier avec le texte de chaque licence [2]. Pour l'écran, l'outil se choisit et s'éprouve dans la story qui écrit le gate.
+
+| Comment donner la version qui tourne ? | Pour | Contre |
+|---|---|---|
+| Une route d'API | toujours celle du serveur | une route de plus, publique |
+| Un numéro écrit à la main | simple | faux dès le premier oubli |
+| **Le commit, posé à la construction de l'image (retenu)** | exact, aucune route | écran et serveur doivent sortir de la même image |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Image construite d'un commit | la page montre ce commit, et le lien mène à lui | un lien vers la branche |
+| Construction sans commit | échec | écrire « inconnu » |
+| Dépendance ajoutée sous une licence hors de la liste | `licences` rouge | tout admettre |
+| Dépendance ajoutée, fichier non refait | `licences` rouge | ne pas comparer |
+
+Sources, lues le 2026-12-27 : [1] [cargo-deny, `allow`](https://github.com/embarkstudios/cargo-deny/blob/main/docs/src/checks/licenses/cfg.md) ;
+[2] [cargo-about](https://github.com/embarkstudios/cargo-about/blob/main/docs/src/cli/generate/output.md).

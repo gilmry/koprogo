@@ -38,6 +38,8 @@
 
 **Changé le 2026-12-27**, après cet accord : fin des pouvoirs du syndic échu, écriture corrective, dette choisie, avertissements, effacement après la
 remise (§ 2, 4, 5, 7, 9 bis et 12). Les règles sont du PO, leur forme est décidée par délégation.
+Puis KoproGo obéit : avertissements groupés, mentions, cinq cas de refus, titre d'un syndic élu « sans quorum » ou « selon le PV » (§ 4, 5, 7 et 11). Le principe et
+ce titre sont du PO, la forme est décidée par délégation.
 Puis, par délégation : lecture du dossier fermée après quatre-vingt-dix jours, jour et convocateur relus, homonymes, PV périmé, appareil reconnu,
 origine, délais, parts et réserves, chiffrement des pièces, documents (§ 2, 4, 5, 7 à 10).
 
@@ -593,7 +595,7 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
   d'un second facteur retiré, d'un accès fermé et d'un nom corrigé comptent aussi ces titres (S5). Un titre clos ne compte plus.
 - **« Ce titre compte-t-il ? »** : une seule fonction du domaine le dit, à partir du titre, des titres de syndic de la même ACP et du jour. Un
   titre en cours compte. Un mandat de syndic échu ne compte plus (M2). L'effacement et ces trois annonces l'appellent ; l'effacement y ajoute les
-  titres à venir et les passations dont la remise n'est pas déclarée (A5, S5). Rien n'est stocké.
+  titres à venir et les passations dont la remise n'est pas complète (A5, S5). Rien n'est stocké.
 - **Une passation non remise retient l'effacement** (A5), que le mandat soit échu, révoqué ou terminé par une démission. Décidé par le PO le 2026-12-27, à
   confirmer par l'ASBL avant toute donnée réelle. Elle compte pour le syndic sortant et, pour une société, pour la personne qui la représentait à la fin du
   mandat. Un titre clos pour « erreur de saisie » n'ouvre pas de passation : rien ne retient. La remise reste toujours ouverte à qui est retenu, un élément
@@ -619,16 +621,28 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
   - **D'où vient une pièce** : tant qu'il lit, il peut désigner une pièce déjà dans l'ACP et qu'il a le droit de lire. Il n'en dépose aucune. Une pièce qui
     manque se dépose par une personne qui en a encore le droit, par la route ordinaire. Sinon, il explique.
   - Trente jours est le délai du devoir : passé ce jour, le retard s'affiche et rien ne se ferme.
-  - Un élément qui manque sans explication : 422 `regle_non_respectee`, « element_manquant », avec sa sorte. Rien n'est écrit, et la lecture ne se rouvre pas. Rien ne manque : la
-    liste envoyée est vide.
+  - Un élément qui manque sans pièce ni explication : l'avertissement « remise » le nomme par sa sorte (§ 5). La personne continue : la remise
+    s'inscrit incomplète, et nomme ce qui manque. Rien ne manque : la liste envoyée est vide.
+  - **Une remise incomplète ne libère pas l'effacement** (A5) : elle peut donc être complétée, avec une explication, jusqu'à ce que rien ne manque.
+    La lecture ne se rouvre pas pour autant.
   - Un successeur en fonction n'y change rien. **Reconduit**, l'ancien syndic retrouve son titre : la passation non remise passe à « fermée », dans la
     transaction qui confirme le titre. C'est alors ce titre qui retient l'effacement.
   - Aucune tâche de fond ne ferme la lecture : le serveur compare le jour à chaque appel.
-- **Un titre de syndic inscrit depuis un PV compare deux jours** (M2, M7, M8). Sans titre préparé, la demande dit le jour de l'assemblée et qui l'a
-  convoquée : le syndic, les personnes de la règle M7, ou un juge. Convoquée par un syndic en fonction le jour de l'envoi, elle s'est tenue un jour
-  où un syndic, même provisoire, était en fonction ; sinon 422, raison « assemblee_apres_le_mandat ». Un syndic échu ne convoque pas. Convoquée sans syndic ou par un juge, elle passe. Sans titre de syndic plus
-  ancien, il n'y a rien à comparer. Pour un titre préparé dans KoproGo, le serveur connaît déjà l'assemblée. Ces deux réponses se gardent dans la trace,
-  avec la personne qui les a données.
+- **Un titre de syndic inscrit depuis un PV compare deux jours** (M2, M7, M8). La demande dit le jour de l'assemblée et qui l'a
+  convoquée : le syndic, les personnes de la règle M7, ou un juge. Tenue un jour sans syndic en fonction, ou convoquée par un syndic échu : le titre
+  s'inscrit après l'avertissement « titre_de_syndic » (§ 5). Convoquée sans syndic ou par un juge, rien n'est à lire. Réponse absente : le titre
+  s'inscrit avec la mention « convocation non précisée ». Pour un titre préparé dans KoproGo, le serveur connaît déjà l'assemblée. Ces deux réponses
+  se gardent dans la trace, avec la personne qui les a données. Convoquer reste un droit du titre : un syndic échu ne l'a plus.
+- **Préparer le titre d'un syndic élu « sans quorum » ou « adopté selon le PV »** (T10 ; PO, 2026-12-27). Le PV signé est déposé. Une administratrice
+  envoie l'inscription du titre avec `preparer` : il naît « à confirmer » et n'ouvre rien. Une autre le confirme par la même route, avec
+  `a_confirmer`. Chacune lit l'avertissement.
+  - **Le serveur compare des personnes, pas des comptes ni des titres.** Celle qui a préparé, tenu la séance ou déposé le PV est refusée à la
+    confirmation : 403, « titre_prepare_par_la_meme_personne ». Un tel titre envoyé en une fois : « titre_par_une_seule_personne ».
+  - Seul le titre de **syndic** suit cette voie. Un conseil, un commissaire, une délégation ou une révocation nés d'une telle décision sont refusés,
+    « decision_sans_titre ».
+  - Une seule administratrice ne suffit donc pas : l'ACP en fait ajouter une seconde (S5).
+- **Un mandat de syndic voté pour plus de trois ans** se prépare avec la durée votée, `fin_votee`. `fin`, le dernier jour du pouvoir, reste à trois ans
+  au plus (M1). L'avertissement montre les deux jours.
 - **Relues par qui confirme** (T10) : `assemblee_le` et `convoquee_par` sont dans le titre à confirmer, pour l'administratrice seule. Elle les
   renvoie en confirmant. Changées depuis : 409 `etat_change`. Une décision ne donne qu'un titre : même personne, même nature, même jour d'assemblée.
 - **Un PV signé avant l'échéance, déposé après** (T10, S1, G19) : une administratrice le dépose, une autre inscrit le titre, le nouveau syndic
@@ -1042,6 +1056,9 @@ qu'elle existe. Une fois connecté, on compte par personne et par ACP, jamais pa
   route à part. La demande se compte avant de chercher le lien : la réponse est la même pour un lien connu ou inconnu.
 - **Une demande lente est coupée** : 408. Cinq secondes pour les en-têtes, trente pour un corps, trois cents pour une pièce [hypothèse à valider]. Le premier
   délai est un réglage d'actix-web, écrit en toutes lettres ; les deux autres s'écrivent dans la lecture du corps.
+- **Trois refus se disent avant de lire la demande**, et le contrat les déclare : 408 partout ; 413, corps plus grand que la limite de la route, et 415, corps
+  d'un autre format, sur chaque route qui reçoit un corps. Une fois la demande lue, un fichier trop lourd ou d'un type refusé reste un 422,
+  « trop_lourd » ou « type_refuse », avec la phrase de sa route.
 
 **La commande du serveur** : elle est au § 9 bis.
 
@@ -1054,10 +1071,33 @@ qu'elle existe. Une fois connecté, on compte par personne et par ACP, jamais pa
   le message et choisit sa suite par ces mots, jamais en lisant la phrase.
 - **`Idempotency-Key`** : l'écran tire une clé par geste et la garde jusqu'à la réponse. Un envoi repris, vote compris, porte la
   même clé : même demande, même réponse, et rien de plus. La clé reste dans l'en-tête, elle n'est pas dans le corps.
-- **Un avertissement a une seule forme**, pour les six du modèle (§ 1). Toutes les règles passent d'abord. Puis, si un point n'est pas tranché, le serveur
-  répond 409 `avertissement_a_lire`, avec le cas, les situations et la phrase. Rien n'est inscrit et la clé n'est pas usée. La personne confirme : l'écran
-  renvoie la même demande, avec `avertissement_lu`. Une situation apparue entre-temps ramène l'avertissement. La trace s'inscrit avec l'acte, dans la même transaction,
-  et se lit par qui a déjà le droit de lire l'acte (décidé par délégation du PO). Un avertissement ne fait jamais passer un acte refusé.
+- **Un avertissement a une seule forme**, pour les vingt et un actes du modèle ([« Les avertissements »](../domaine/modele-de-domaine.md#les-avertissements)),
+  sur vingt-cinq routes. Un seul par acte : il regroupe toutes les situations, la plus grave en premier.
+  1. **Premier envoi, sans accusé.** Le serveur vérifie dans cet ordre : session, origine, titre, code récent, forme, règles, état dépassé. Un refus
+     s'arrête là. Ensuite seulement, si un fait est à lire : 409 `avertissement_a_lire`, avec le cas, les situations et une empreinte. Rien n'est écrit.
+  2. **Second envoi, avec l'accusé.** La même demande revient avec `avertissement_lu`, l'empreinte reçue. Le serveur recalcule tout, dans la
+     transaction et sous le verrou de l'ACP. Même empreinte : l'acte et sa trace s'inscrivent ensemble. Autre empreinte : un fait a changé, le 409 revient.
+  3. **L'empreinte** couvre la route, l'ACP, l'objet, la personne et son titre, le cas, les situations et leurs valeurs. Elle accuse lecture. Elle
+     n'ouvre aucun droit et ne passe aucun refus : le titre se vérifie de nouveau à chaque envoi.
+  4. **Clé d'idempotence** : tant que rien n'est inscrit, la clé n'est pas usée. Les deux envois portent la même. Une fois l'acte inscrit, le même
+     envoi rend la même réponse ; un autre corps rend « cle_deja_servie ».
+  5. **État dépassé** : 409 `etat_change` passe avant l'avertissement. La personne relit l'acte, puis renvoie.
+  6. **Deux envois simultanés** : le verrou les range. Le second recalcule : même clé, il reçoit la réponse du premier ; autre clé, il est jugé sur
+     l'état neuf, avec un refus ou un avertissement à relire.
+  7. **Jamais plus que le titre n'ouvre** : une situation qui tient à un fait fermé à ce titre se dit sans ce fait, ou ne se dit pas.
+  8. **Un fait déjà lu** par la même personne sur le même objet ne revient pas, sauf s'il change. La trace le garde quand même.
+  9. **La trace** est dans l'acte, `avertissements` : le cas, ce qui a été montré, le moment. Elle se lit par qui lit déjà l'acte. La personne qui a lu
+     est gardée en base et montrée à personne. (Décidé par délégation du PO)
+- **Un oubli sans risque ne fait pas d'avertissement.** L'acte s'inscrit avec une **mention**, un mot d'une liste fermée de vingt : « sans pièce »,
+  « motif non donné », « à refaire »… L'écran la montre sous le champ et avec l'acte. Elle part quand ce qui manquait est donné.
+- **Chaque refus tient à l'un des cinq cas** du modèle (§ 1). Le contrat les classe dans `x-cas-de-refus`, et le gate refuse un code non classé.
+- **La page « à propos »**, `/a-propos`, est statique : aucun compte, aucun appel au serveur, aucune route d'API. Elle est construite avec l'écran, et un lien
+  y mène au bas de chaque page. Elle porte :
+  - l'éditeur et ses mentions légales, « à compléter » tant qu'il n'y a rien à écrire, et un contact ;
+  - la licence, `AGPL-3.0-only`, les droits d'auteur et l'absence de garantie ;
+  - **la version qui tourne et un lien vers le code de ce commit exact.** Les deux entrent à la construction de l'image. Sans commit, la construction échoue ;
+  - le fichier des licences tierces, et le texte « aide, pas garantie » du PRD.
+- **Vos données** : l'écran affiche les textes de `GET /moi/donnees`. Il n'en écrit aucun.
 - Le texte « La correspondance avec l'avocat n'est pas ouverte à la partie adverse » est une phrase fixe de l'écran, sur
   chaque litige. La réponse ne dit jamais qu'une pièce manque (C15).
 - Textes français dans des fichiers à part. Clavier, 360 px, WCAG 2.1 AA, page sous 300 Ko.
@@ -1092,7 +1132,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | Gate | Prouve | Quand |
 |---|---|---|
 | `secrets` | aucun secret dans le dépôt | déjà |
-| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; droits de lire et d'écrire de la matrice comparés à une liste décidée ; codes de refus cités par les documents ; raison et champ de chaque refus ; un nom à côté de chaque personne, et rien de plus ; états montrés d'une assemblée, des comptes, d'une vente, d'une passation et de la preuve ; code récent sur chacun des quatorze gestes sensibles de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; les six avertissements, sur leurs routes et nulle part ailleurs ; chaque écriture corrective refaite, à somme nulle ; treize parcours joués sur le contrat et la matrice, où qui prépare un titre ne le confirme pas et qui écrit un acte de base ne le valide pas ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
+| `conception` | contrat, règles, stories, matrice et liens tenus ensemble ; droits de lire et d'écrire de la matrice comparés à une liste décidée ; codes de refus cités par les documents ; raison et champ de chaque refus ; un nom à côté de chaque personne, et rien de plus ; états montrés d'une assemblée, des comptes, d'une vente, d'une passation et de la preuve ; code récent sur chacun des quatorze gestes sensibles de FR-003 ; bornes de tout ce qui s'envoie ; limite de demandes sur chaque route ; les avertissements du modèle, sur leurs vingt-cinq routes et nulle part ailleurs, avec leurs phrases, leur ordre et leur trace ; les mentions, liste fermée ; chaque refus classé dans l'un des cinq cas ; 408, 413 et 415 déclarés ; chaque écriture corrective refaite, à somme nulle ; treize parcours joués sur le contrat et la matrice, où qui prépare un titre ne le confirme pas et qui écrit un acte de base ne le valide pas ; calculs des exemples et des tables du PRD et du modèle refaits depuis les règles | déjà |
 | `maquette` | la maquette v2 montre chaque point d'API, refus, rôle, état et étape du contrat, sans navigateur. **Obligatoire** depuis que les écrans suivent la conception finale ([ADR 0068](../adr/0068-contrat-d-api-materialise.md#treizième-amendement-du-2026-12-25)) | déjà |
 | `architecture` | couches, sens des modules, aucun cas d'usage sans accès | squelette |
 | `unit` | domaine et cas d'usage | squelette |
@@ -1104,6 +1144,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | `opengrep` | les règles locales du dépôt, sans réseau, chacune avec son exemple refusé et son exemple admis. Bloque | squelette |
 | `codeql` | analyse du code Rust, sur `main`. Montre, ne bloque pas | squelette |
 | `plancher` | dépendances connues et sans faille grave non traitée | squelette |
+| `licences` | chaque dépendance, Rust et écran, a une licence de la liste admise avec `AGPL-3.0-only` ; toute autre est refusée. Le fichier des licences tierces, textes compris, est refait et comparé à celui de l'image. Bloque | squelette |
 | `scenarios` | les scénarios BDD passent par les cas d'usage | incrément 1 |
 | `e2e`, `visuel` | les flux du PRD, dans un vrai navigateur | incrément 1 |
 | `mesure` | latence, mémoire, poids des pages, taille de la plus grande réponse : 1 000 000 octets au plus avant compression, hors fichiers | incrément 1, story 3.5 |
@@ -1455,7 +1496,7 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-026** | Entrer par une dépendance ou une image modifiée (T, E) | versions figées, composants listés, empreinte, faille grave bloquante | `plancher` |
 | **SEC-027** | Taire ou noyer l'annonce d'un geste grave (R) | annonce écrite avec l'acte, geste sensible nommé en premier | FR-046, FR-050 |
 | **SEC-028** | Ouvrir un flux non prévu, entrant ou sortant (I, E) | cinq voisins, aucune adresse suivie, mesures fermées à l'entrée | `integration`, Sluis |
-| **SEC-029** | Passer un acte sans que son avertissement soit rendu, ou en fausser la trace (R, T) | les règles d'abord ; avertissement calculé au serveur ; trace dans la transaction de l'acte, en ajout seul | FR-004, FR-012, FR-022, FR-023, FR-033, FR-043 |
+| **SEC-029** | Passer un acte sans que son avertissement soit rendu, ou en fausser la trace (R, T) | les règles d'abord ; avertissement recalculé au serveur, sous le verrou, à chaque envoi ; trace dans la transaction de l'acte, en ajout seul | FR-004, FR-012, FR-022, FR-023, FR-033, FR-043 |
 | **SEC-030** | Se faire passer pour un voisin du serveur : base, coffre, stockage, relais (S, T, I) | chiffrement et identité vérifiés, sinon refus de démarrer hors développement | `integration`, squelette |
 
 **Limites utiles aux ACP** : celui qui administre le serveur peut lire ce qu'il affiche (S5). KoproGo vérifie la forme d'une
@@ -1478,6 +1519,21 @@ pièce, jamais le fond. La liste est dans [sécurité, § 8](securite.md#8-limit
 - Pas d'objectif de couverture en pour cent. La mesure est : règles du modèle prouvées, sur toutes celles que lit
   le gate `conception`, moins celles qui sont hors de la 0.1.0 (B10, G20, K1 à K4).
 - Un test compare la liste `droits` à la matrice, pour chaque rôle.
+
+**Les sept tests de contrat** de [pertinence des tests, § 5](pertinence-des-tests.md#5-tests-de-contrat) :
+
+| Test | Où il vit | Quand |
+|---|---|---|
+| 1. Chaque exemple suit son schéma | gate `conception` | déjà |
+| 1. Le serveur rend le même `code` et la même `regle` | gate `contrat` | la story de la route |
+| 2. Chaque code déclaré a un test ; un code rendu et non déclaré est rouge | gate `contrat` : le client de test note chaque réponse reçue et la compare | story 0.2, puis chaque route |
+| 3. 429 et 503, puis 408, 413 et 415 | gate `contrat` : un test générique sur la liste des routes | story 0.2 |
+| 4. 401, 403 et 404, par route et par titre | gate `contrat` : un tableau tiré de la matrice. ACP inconnue et ACP d'autrui, même réponse | dès la première route d'une ACP |
+| 5. Clé rejouée ; accusé rejoué, changé, ou envoyé sans titre | gate `contrat`, sur PostgreSQL jetable | la première route qui l'exige |
+| 6. Le client régénéré ne change pas | gate `conformite` | story 0.2 |
+| 7. Route servie hors du contrat, ou l'inverse | gate `conformite` | story 0.2 |
+
+Un exemple de réussite n'a pas à être cité par son nom dans un document : le test 1 les prend tous.
 
 ## 12. Du mot au code
 
@@ -1561,6 +1617,8 @@ des questions du modèle : « droit » pour le § 13, « comptes » pour le § 1
 | La valeur de l'acte qui cite une pièce effacée (droit 41) | groupe B | l'usage réel de la règle |
 | Les autres questions du modèle, § 13 et 14 | le groupe de chacune | l'usage réel de la règle en B, toute donnée réelle en C |
 | Lecture du dossier fermée au 91e jour (droit 3) | groupe C | toute donnée réelle |
+| Durées non fixées de `GET /moi/donnees`, page d'information, fin du refus d'effacer, effacement d'office, export et départ d'une ACP, limitation, motif de l'effacement ([P-1 à P-6](protection-des-donnees.md#à-décider-par-le-po)) | PO, puis l'ASBL | toute donnée réelle |
+| Mentions légales de la page « à propos » | l'ASBL | toute donnée réelle |
 | Délais d'une demande lente, parts, réserves, débit, seuils de l'appareil reconnu, réglage d'Argon2id au-dessus du minimum | mesure | la première recette |
 | Bibliothèques des documents : Typst et rust_xlsxwriter, à essayer | l'essai dans la story qui fait le premier document | cette story |
 | Mémoire, latence, trente ACP pour un syndic | mesure | la fin de l'incrément 1 |

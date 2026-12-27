@@ -90,6 +90,8 @@ Une personne peut avoir plusieurs titres. Elle agit sous un seul à la fois (T3)
   quand le titre la nomme représentante d'une société (T8) : une autre personne administratrice le fait (S3).
   Pour un syndic nommé par une assemblée, elle lit le jour de l'assemblée et qui l'a convoquée, avant d'inscrire ou de
   confirmer. Elle seule les lit avec le titre : pour tout autre lecteur, ils sont absents (T10). (Décidé par délégation du PO)
+  Syndic élu par une décision « sans quorum » ou « adoptée selon le PV » : une administratrice prépare le titre, une autre le confirme, chacune
+  après avertissement (T10 ; PO, 2026-12-27). Même route, même case. Titre de syndic seulement. Préparer n'ouvre aucune lecture de plus.
 - **Délégué, « confié » et « décision »** : la délégation donne des pouvoirs. Encoder, valider, payer ou appeler
   donne aussi la lecture des comptes : statuts, lots, règles, contrats, charges, appels, exercices, pièces des
   comptes et preuve (T5). Lire les assemblées ou le dossier se confie à part.
@@ -151,7 +153,7 @@ finit à la confirmation (C8, S1). (Décidé par délégation du PO)
 
 | Geste | Qui ne le fait pas | Règle |
 |---|---|---|
-| Inscrire ou confirmer un titre | qui a tenu la séance, déposé son PV ou la requête, ou préparé la délégation. Exceptions : un jugement, toujours ; un PV d'avant l'inscription de l'ACP et le ROI, jusqu'au premier titre de syndic | T10 |
+| Inscrire ou confirmer un titre | qui a tenu la séance, déposé son PV ou la requête, ou préparé le titre ou la délégation. Exceptions : un jugement, toujours ; un PV d'avant l'inscription de l'ACP et le ROI, jusqu'au premier titre de syndic | T10 |
 | Figer un acte de base, après le premier titre de syndic | qui a écrit ou corrigé son brouillon | B2 |
 | Confirmer un titulaire | qui a inscrit un constat du dossier | C8 |
 | Inscrire le mandataire d'un lot | la personne à inscrire | B3, S3 |
@@ -328,7 +330,8 @@ correction des premiers titulaires ne la fige pas (C8).
   correction de l'acte de base (B2, C8).
 - **Pièce retirée** : aucun rôle ne retire une pièce. Chacun la voit dans la liste s'il pouvait la lire, avec son empreinte et ses
   dates. Personne ne l'ouvre plus (A1, S5).
-- **Trace d'un avertissement** : elle se lit avec l'acte, par qui le lit déjà, et par personne d'autre. (Décidé par délégation du PO)
+- **Avertissement** : il vient après la vérification du titre, n'ouvre aucun droit, et ne dit rien que ce titre ne lit déjà. Sa trace et les mentions
+  se lisent avec l'acte, par qui le lit déjà, et par personne d'autre. (Décidé par délégation du PO)
 - **Preuve rompue** : qui lit la preuve voit le rang, le type et la date de la première entrée touchée. Le nom de l'acte ne se
   lit que si son titre ouvre cet acte aujourd'hui, C15 comprise. L'administratrice ne lit pas la preuve (A1).
 - **Passation** : le syndic sortant remet, que son mandat soit échu, révoqué ou terminé par une démission (M3). Il lit le dossier,
@@ -448,6 +451,7 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la command
 | Tout syndic sortant lit le dossier 90 jours, et peut toujours déclarer la remise | PO, 2026-12-27, M3 |
 | Au-delà, il ne lit que la liste de ce qui manque ; un syndic reconduit n'a rien à déclarer | délégation du PO, 2026-12-27, M3 |
 | L'administratrice lit le jour de l'assemblée et qui l'a convoquée, avant d'inscrire un syndic | délégation du PO, 2026-12-27, T10 |
+| Une administratrice prépare le titre d'un syndic élu « sans quorum » ou « selon le PV », une autre le confirme | PO, 2026-12-27, T10 |
 | Elle lit les homonymes avant d'inscrire une personne | délégation du PO, 2026-12-27, A5 |
 | Elle lit une vente corrigée sans aucun montant, jusqu'à sa confirmation | délégation du PO, 2026-12-27, C8, S1 |
 | Une vente confirmée se corrige : le syndic constate, l'administratrice confirme | PO, 2026-12-27, pour l'écriture corrective ; délégation du PO pour le chemin, C8, C19 |

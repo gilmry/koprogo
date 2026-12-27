@@ -89,3 +89,16 @@
   dit d'où vient une pièce. Toujours 80 points d'API.
 - **Relu** : les douze stories neuves, comparées à l'architecture et au contrat. Les écarts sont dans le compte rendu de la remise ; aucune story n'est modifiée.
 - **Pas fait** : la maquette. Rien n'est poussé.
+
+## Cinquième passe : KoproGo obéit
+
+- **Autorisé par** : la session principale. Base : `8989d5ab`
+- **Contrat** : un avertissement par acte, vingt et un cas sur vingt-cinq routes, avec une empreinte à renvoyer. Vingt mentions. Chaque refus classé dans l'un des cinq
+  cas. `preparer` et `fin_votee` pour un titre de syndic. 408, 413 et 415 déclarés. `GET /moi/donnees` dit usages et droits. Toujours 80 points d'API.
+- **Gate `conception`** : un contrôle de plus, « avertissements », éprouvé d'abord rouge sur l'ancien contrat, puis par les défauts remis dans les tests.
+- **Architecture** : § 4, 5, 7, 11 et 15. **Matrice** : le titre décidé par le PO, aucune lecture de plus. **ADR** amendés : 0064, 0065, 0066, 0068 et 0069. **ADR 0072**
+  complétée, toujours proposée.
+- **À signer par le PO** : l'ADR 0072 ; le vingtième amendement de l'ADR 0065.
+- **Pas tranché** : P-1 à P-6, les mentions légales, la licence « version 3 seulement ».
+- **Pas fait** : stories, `securite.md`, catalogue des mutants et maquette suivent encore les anciens refus. README et CONTRIBUTING disent « AGPL-3.0 ».
+  Le résultat de `harness/ci.sh` est dans le compte rendu de la remise. Rien n'est poussé.

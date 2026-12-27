@@ -3,7 +3,8 @@
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
   L'amendement du même jour est décidé par délégation, sauf la trace d'une erreur de séance (D11), décidée par le PO.
   Le PO l'a accepté le 2026-12-26 comme base de travail. Les avis attendus suivent le
-  [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé
+  [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
+  Le second amendement, du 2026-12-27, est décidé par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : oui, dès la première donnée réelle
 - **Track**: Software / Legal-compliance
@@ -57,3 +58,21 @@ Le texte signé reste tel quel au-dessus. Ces trois précisions sont décidées 
    l'acte et l'annonce restent.
 3. **Une erreur de séance** se corrige par une ligne de plus, avant le PV signé, jamais en modifiant la première. Le PO
    a décidé que la trace reste (D11, G17).
+
+## Second amendement du 2026-12-27
+
+Décidé **par délégation du PO**. La décision signée ne change pas : un acte validé ne se modifie pas, et c'est l'un des cinq refus gardés.
+
+1. **La trace d'un avertissement est dans l'acte**, écrite dans la même transaction, en ajout seul : le cas, ce qui a été montré, le moment, la personne.
+2. **Un avertissement lu ne rend pas un acte modifiable**, et n'ouvre pas un exercice clos.
+3. **Une mention se calcule.** Elle dit ce qui manque à l'acte, d'après les actes et pièces inscrits. Elle part quand ce qui manquait est ajouté, par un acte de
+   plus. L'acte d'origine ne change pas.
+4. **Un accusé refusé ou dépassé n'écrit rien** : ni acte, ni trace.
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Panne entre l'acte et sa trace | ni l'un ni l'autre | deux transactions |
+| Pièce ajoutée à un acte « sans pièce » | la mention part, l'acte garde son empreinte | effacer la mention dans la ligne de l'acte |
+| Accusé d'un fait qui a changé | 409, rien d'écrit | garder la trace du premier message |

@@ -55,6 +55,11 @@ Cet exemple montre la forme. Il ne fait pas partie du catalogue.
   dans le modèle : une règle inconnue est une erreur de forme.
 - **`test_prevu` remplace le commentaire** « # test : ». Le commentaire reste admis tant que le Veilleur mutants n'a pas repris le catalogue ; le gate écrit
   devra lire le champ, et refuser un prévu qui ne l'a pas.
+- **La valeur qui tue s'écrit dans `note`**, pour tout mutant de borne ou d'arrondi. La note dit la règle, puis la valeur et le résultat juste. Par exemple :
+  « Le quatorzième jour serait admis. Tue : 14 jours, refusé ; 15, admis. » Une valeur que le défaut traite comme la règle ne tue rien : elle se choisit là où les deux
+  résultats diffèrent. Le test ancré joue cette valeur.
+  Le champ reste celui de Foyer, aucun ne s'ajoute. Le gate refuse un mutant de borne ou d'arrondi dont la note n'a pas « Tue : » ; il le reconnaît au mot
+  « borne » ou « arrondi » dans `test_prevu`. Les autres restent à la relecture : le gate ne devine pas qu'un nom parle d'une borne.
 - **« À placer » se voit.** Le gate compte ces mutants et les nomme à chaque passage, sans bloquer une PR. Il est rouge avant une étiquette de version, et dès que le
   mutant est ancré.
 - **Un mutant peut viser une migration SQL** : politique de lignes, déclencheur, droit d'un compte. Ses tests sont ceux d'`integration`, sur un PostgreSQL jetable.
@@ -138,6 +143,7 @@ d'une règle réelle, dont un sur une migration SQL. Le format reste celui de Fo
 | `avant` absent, puis présent deux fois | orphelin, 2 |
 | « prévu » dont la story est faite | 4 |
 | « prévu » sans `test_prevu` ; règle inconnue du modèle ; ligne « Fait » mal formée | 4 |
+| `test_prevu` qui contient « borne », note sans « Tue : » | 4 |
 | « à placer » dans une PR, puis avant une étiquette, puis sur un mutant ancré | 0 et nommé, puis 4, puis 4 |
 | faiblesse sans objet qu'un mutant cite, ou sans `finit_si` | 4 |
 | test affaibli dans une PR, code inchangé | le mutant est rejoué, 1 |
@@ -171,6 +177,7 @@ La veille de Foyer compare le catalogue à une liste de faiblesses (CWE). Certai
 | Seulement avant une version | le moins cher | un test affaibli se découvre des semaines plus tard |
 | Tous les mutants dans un seul programme, choisis au lancement | une seule compilation | du code de défaut dans le programme livré, ou deux programmes à garder égaux |
 | « Story faite » lue sur GitHub | rien à écrire | le gate dépend du réseau et d'un état hors du dépôt |
+| La valeur qui tue dans un champ à part | plus facile à lire par un outil | un écart de plus au format de Foyer, vide pour la plupart des mutants |
 | **Mutants touchés en PR, tout chaque semaine et avant une version (retenu)** | bloque là où le risque change | un test partagé modifié n'est vu qu'au passage complet |
 
 ## Conséquences

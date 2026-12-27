@@ -6,7 +6,7 @@
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Du treizième au dix-huitième, du
   2026-12-26, ils sont décidés par délégation. Le dix-neuvième, du 2026-12-27, suit deux décisions du PO.
-  Le vingtième, du même jour, est décidé par délégation
+  Le vingtième et le vingt et unième, du même jour, sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : le format chiffré et la séparation des clés, dès la première donnée réelle
 - **Track**: Security / Legal-compliance
@@ -522,3 +522,22 @@ Les tests de l'appareil reconnu, des homonymes et de l'origine sont dans [sécur
 Sources, lues le 2026-12-27 : [1] [OWASP, garder un mot de passe](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) ;
 [2] [NIST SP 800-38D](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf), § 8.3 : 2^32 usages au plus par clé avec un nombre
 aléatoire. La forme de la clé et du nombre : [`aes-gcm`](https://docs.rs/aes-gcm).
+
+## Vingt et unième amendement du 2026-12-27
+
+Décidé **par délégation du PO**, d'après l'[analyse de protection des données](../conception/protection-des-donnees.md), § 8.
+
+1. **`GET /moi/donnees` informe**, en plus de rendre les données : douze sortes, chacune avec son usage, ses lecteurs, sa durée et sa source ; puis six droits,
+   dont ceux de se plaindre et de saisir un juge. Même réponse pour une personne sans titre.
+2. **Ces textes sont fixes**, dans le contrat, relus comme le reste. Aucun n'est composé d'après une ACP ou une autre personne.
+3. **Une durée non décidée se dit** : « Pas encore fixée. » Aucune n'est inventée.
+4. **Un refus d'effacement nomme les deux recours.**
+5. **Rien n'est tranché** des choix P-1 à P-6. Le motif de l'effacement reste exigé tant que le PO n'a pas répondu (P-6).
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Personne sans aucun titre | les douze sortes et les six droits | ne les rendre qu'avec un titre |
+| Une donnée personnelle ajoutée au § 9 de l'architecture | elle entre dans une sorte, ou le test est rouge | ne pas comparer |
+| Effacement refusé, pour chacune des trois raisons | la raison et les deux recours | les omettre |

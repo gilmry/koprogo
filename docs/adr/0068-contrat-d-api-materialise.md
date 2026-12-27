@@ -5,7 +5,8 @@
   délégation, sauf D11 et D13 dans le premier, décidées par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
-  Le quatorzième dit ce que le PO a retiré. Le quinzième et le seizième, du 2026-12-27, sont décidés par délégation
+  Le quatorzième dit ce que le PO a retiré. Du quinzième au dix-septième, du 2026-12-27, ils sont décidés
+  par délégation ; le dix-septième suit deux décisions du PO
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -376,3 +377,44 @@ Décidé **par délégation du PO**, pour suivre le modèle et la sécurité du 
 | refus de sécurité | une route de session sans refus d'origine ; une route de fichier sans refus d'une pièce altérée |
 
 **Limite** : comme avant, le contrôle prouve la forme des exemples, pas ce que fera le serveur.
+
+## Dix-septième amendement du 2026-12-27
+
+Le principe « KoproGo obéit » et le titre d'un syndic élu « sans quorum » ou « selon le PV » sont décidés **par le PO** le 2026-12-27. Le reste est décidé
+**par délégation du PO**. Toujours **80 points d'API**, aucune route ajoutée ni retirée, quatorze gestes sensibles. Il remplace le point 1 du quinzième.
+
+1. **Un mécanisme, étendu.** Le 409 `avertissement_a_lire` existait pour six cas. Il sert maintenant les vingt et un actes du modèle, sur vingt-cinq routes,
+   groupés par acte. Son déroulé est dans l'[architecture, § 5](../conception/architecture.md#5-écran).
+2. **`avertissement_lu` porte l'empreinte de ce qui a été montré**, et non plus un simple « oui ». Un fait changé ramène l'avertissement.
+3. **Vingt mentions**, liste fermée, pour ce qui manque sans risque légal.
+4. **Chaque refus est classé dans l'un des cinq cas**, dans `x-cas-de-refus`. Un refus sans cas est rouge.
+5. **Préparer un titre** : le champ `preparer` ([ADR 0065](0065-acces-tenu-par-le-type-et-par-la-base.md#vingtième-amendement-du-2026-12-27)).
+6. **408, 413 et 415** sont déclarés : le premier sur les 80 routes, les deux autres sur celles qui reçoivent un corps.
+7. **`GET /moi/donnees`** dit, pour chaque sorte de donnée, l'usage, les lecteurs, la durée et la source, puis les recours. Une durée non décidée se lit
+   « Pas encore fixée. »
+
+| Que renvoie la personne qui continue ? | Pour | Contre |
+|---|---|---|
+| « Oui » | simple | un fait apparu entre-temps passe sans être lu |
+| La liste des situations lues | lisible | une valeur changée, comme un montant ou un jour, ne se voit pas |
+| Un jeton gardé par le serveur | sûr | une table de plus, à purger, pour un message |
+| **L'empreinte des faits montrés (retenu)** | rien à garder ; toute valeur changée se voit | une définition exacte à tenir dans le code |
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| avertissements | une situation du modèle absente, une phrase changée, un ordre faux, un fait que la liste n'admet pas, une route sans moyen de continuer, une trace que l'acte ne rend pas |
+| avertissements, suite | une mention hors de la liste, un refus hors des cinq cas, un oubli redevenu un refus |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Premier envoi, un fait à lire | 409, rien d'écrit, clé non usée | user la clé au premier envoi |
+| Second envoi, même clé, bonne empreinte ; puis renvoyé | l'acte et sa trace ; puis la même réponse | écrire deux actes |
+| Un montant de l'avertissement change entre les deux | 409, la nouvelle phrase | ne comparer que les situations |
+| État dépassé et fait à lire ensemble | 409 `etat_change` | avertir d'abord |
+| Deux seconds envois ensemble, clés différentes | un seul inscrit, l'autre jugé sur l'état neuf | calculer hors du verrou |
+| Empreinte d'une autre personne, ou d'un autre objet | 409, à relire | ne pas y mettre la personne ou l'objet |
+| Personne sans titre, empreinte juste | le refus ordinaire, sans aucune situation | avertir avant de vérifier le titre |
+
+**Limite** : le gate prouve la forme du contrat et de ses exemples. Que le serveur suive ce déroulé se prouvera avec le code.
