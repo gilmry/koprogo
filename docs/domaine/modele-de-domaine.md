@@ -903,9 +903,6 @@ s'ajoute dans l'exercice ouvert (C19).
   affiche ce délai. (Loi, 3.92 § 3) Un jugement qui annule s'inscrit comme un acte,
   avec sa pièce. (Proposé) Ce délai vise les votes. Il ne rend pas exacte une dette mal calculée ou inscrite à
   la mauvaise personne. ([normes.md, § 7](normes.md#7-recherches-du-27-décembre-2026))
-  - **Litige qui attaque une décision.** Un litige (C15) peut citer la décision d'assemblée qu'il attaque. C'est
-    facultatif. Un procès que personne n'inscrit n'est pas connu de KoproGo : il ne retient rien (G21). (Décidé par
-    délégation du PO)
 
 - **G16.** L'unanimité se compte sur les voix de **tous** les copropriétaires, absents
   compris. Les autres majorités se comptent sur les voix émises. (Loi, 3.87 § 8 ;
@@ -954,22 +951,15 @@ s'ajoute dans l'exercice ouvert (C19).
     du PO)
   - **Qui les lit.** La personne qui tient la séance, jusqu'au PV transmis. Ensuite, personne. (Décidé par délégation du
     PO, à confirmer par l'ASBL)
-  - **Combien de temps.** Le texte s'efface quatre mois après l'assemblée. Effacé, il ne revient pas, ni dans une lecture
-    à une date passée (A4), ni parce qu'un litige s'inscrit ensuite. (Décidé par délégation du PO, à confirmer par
-    l'ASBL : question 61)
-  - **Si une décision est attaquée** par un litige inscrit (G15), le texte s'efface trois mois après le dépôt du jugement
-    dans KoproGo, et jamais avant les quatre mois de l'assemblée. Une fin sans jugement (C15) compte comme un jugement,
-    du jour de son dépôt. Corrigée, elle fait partir les trois mois du dépôt de la correction. Un texte déjà effacé ne
-    revient pas. Un appel s'inscrit comme un litige qui cite la même décision. Inscrit dans ces trois mois, il garde le
-    texte jusqu'à trois mois après le dépôt du jugement suivant. À plusieurs litiges, le dernier délai compte. (Décidé
-    par délégation du PO, à confirmer par un juriste : question 61)
-  - **Pourquoi trois mois.** L'appel se fait dans le mois, compté de la signification du jugement, pas de son prononcé.
-    ([Loi, Code judiciaire, 1051](https://www.ejustice.just.fgov.be/eli/loi/1967/10/10/1967101055/justel), lu à la
-    source le 27/12/2026) Trois mois laissent le temps de signifier, puis d'inscrire l'appel. C'est un choix, pas un
-    délai de la loi.
-  - **Exemple.** Assemblée du 12 mars 2027. Sans litige, le dernier jour est le 12 juillet 2027. Avec un litige et un
-    jugement déposé le 15 novembre 2027, c'est le 15 février 2028. Avec un appel inscrit le 10 janvier 2028 et son
-    jugement déposé le 2 octobre 2028, c'est le 2 janvier 2029. Le texte s'efface le lendemain du dernier jour.
+  - **Combien de temps.** Le texte s'efface dès que le PV est transmis. Si le PV ne l'est jamais, il s'efface au plus tard
+    quatre mois après l'assemblée. Un litige ne change rien à ces deux moments. (Décidé par délégation du PO, à confirmer
+    par l'ASBL et un juriste : question 61)
+  - **Pourquoi.** Après le PV, personne ne peut lire ce texte et aucune voie ne le donne à un juge : le garder ne servirait
+    à rien.
+  - **Effacé, il ne revient pas**, ni dans une lecture à une date passée (A4), ni si une autre pièce remplace le PV. Le
+    contenu du PV, lui, ne se corrige plus après le dépôt du PV signé (G17). (Décidé par délégation du PO)
+  - **Exemple.** Assemblée du 12 mars 2027. PV transmis le 2 avril : le texte s'efface le 2 avril. PV jamais transmis : le
+    texte se lit jusqu'au 12 juillet 2027 compris, et s'efface le 13.
   - **Hors de l'acte.** Il n'entre ni dans le PV, ni dans le contenu haché d'un acte : l'effacer ne change aucun acte
     validé (A1) et ne rompt aucune preuve. (Décidé par délégation du PO)
   - **Conseil sous le champ** : écrire le fait et l'endroit, ne nommer ni l'occupant, ni un voisin, et ne rien écrire
@@ -1426,12 +1416,29 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       inscrite par erreur se corrige selon A2 : un second acte l'annule ou la remplace, et les deux restent visibles.
       Annulée, elle remet le litige en cours. (Décidé par délégation du PO)
     - **Un jugement déposé ensuite est toujours accepté** sur un litige marqué « terminé sans jugement ». Il remplace
-      cette fin, et les deux restent visibles. Le délai de G21 part alors du dépôt du jugement. (Décidé par délégation
-      du PO)
+      cette fin, et les deux restent visibles. (Décidé par délégation du PO)
     - **Pas d'annonce.** La fin d'un litige ne s'annonce pas : elle se lit sur le litige. (Décidé par délégation du PO)
-  - **Second jugement sur un litige déjà jugé** : un appel est un autre litige (G21), une erreur se corrige selon A2.
-  - **Pour la partie adverse**, rien ne dit qu'une pièce existe ou manque, sur le litige comme sur sa fin : ni pièce, ni
-    marque « sans pièce », ni trace d'avertissement, par exception à la règle 7 du § 13. (Décidé par délégation du PO)
+  - **Jugement et issue.** Un jugement termine le litige qu'il cite. Il dit alors ce que le juge fait de la demande :
+    fondée, fondée en partie ou non fondée. C'est l'issue du litige, et C14 la suit. (Décidé par délégation du PO)
+    - **S'il annule ou réforme une décision**, il la cite et le dit à part (A7). KoproGo ne déduit pas l'issue de cette
+      annulation, ni l'inverse : le juge peut annuler une décision et rejeter le reste de la demande. (Décidé par
+      délégation du PO)
+    - **S'il ne cite que la décision**, il ne termine aucun litige. Un second jugement, qui cite aussi le litige, le
+      remplace. (Décidé par délégation du PO)
+    - **Jugement corrigé.** Un jugement mal inscrit, ou qui cite le mauvais litige ou la mauvaise décision, se remplace
+      par un second (A2). Les deux restent visibles, seul le second a un effet. La décision citée à tort reprend le
+      sien, et le litige cité à tort est de nouveau en cours. Les parts déjà faites se corrigent selon C19. (Décidé par
+      délégation du PO)
+  - **Appel, opposition et cassation** : chacun s'inscrit comme un nouveau litige. (Décidé par délégation du PO)
+  - **Qui est partie adverse.** La personne que le litige cite, et le représentant d'une société citée. Un cotitulaire ne
+    l'est que s'il est cité. (Décidé par délégation du PO)
+    - **La citer.** L'écran propose d'abord les participants connus de l'ACP. Un nom libre qui ressemble à l'un d'eux donne
+      une ligne sous le champ, sans avertissement à confirmer. (Décidé par délégation du PO)
+  - **Pièces d'un litige.** Une pièce faite pour un litige se dépose privée. Une pièce déjà commune, citée par un litige,
+    reste lisible par tous : seul son lien avec le litige est caché à la partie adverse. (Décidé par délégation du PO)
+  - **Pour la partie adverse**, rien ne dit que le litige ou sa fin a une pièce, ou qu'il en manque une : ni pièce liée, ni
+    marque « sans pièce », ni trace d'avertissement, par exception à la règle 7 du § 13. Cela vaut aussi pour ses
+    jugements. (Décidé par délégation du PO)
 - **C16.** La comptabilité simplifiée montre au moins : recettes et dépenses,
   trésorerie, mouvements en espèces et en compte, les deux fonds, créances et dettes
   de chacun. (Loi, 3.89 § 5, 15°) L'argent reçu d'un autre que d'un copropriétaire s'encaisse
@@ -2040,7 +2047,8 @@ Liste fermée. Sept règles : (Décidé par délégation du PO)
    en trop ou du plafonnement : la seule personne qui tient la séance la lit, jusqu'au PV transmis. Ensuite, personne,
    même en dépannage. Rien ne dit aux autres qu'elle existe. (Décidé par délégation du PO, à confirmer par un juriste :
    question 55) Une fois le PV transmis, « toutes mes données » de la personne qui a lu cet avertissement dit encore
-   l'acte, le cas et le moment, sans la phrase. (Décidé par délégation du PO, à confirmer par l'ASBL)
+   l'acte, le cas et le moment, sans la phrase. (Décidé par délégation du PO, à confirmer par l'ASBL) Autre exception :
+   la partie adverse d'un litige (C15).
 
 Un avertissement ne montre jamais plus que le titre n'ouvre (§ 1). Dans chaque ligne, le plus grave vient en premier.
 La table dit quand avertir, pas toujours ce qui se lit : pour les quotités corrigées, la phrase est celle de B2, sans
@@ -2357,10 +2365,9 @@ personne qui
     observations des occupants ? Les effacer d'office ? (A5, S4, B9, G21)
     - **C.** C'est une durée de garde.
     - **Aide.** Aucune durée légale trouvée. La fiche des données personnelles propose cinq ans au plus. Elle
-      attend le PO (P-3) et l'ASBL (DPO-10). Pour les observations, quatre mois après l'assemblée ou, si une
-      décision est attaquée, trois mois après le dépôt du jugement ou de la fin sans jugement : décidé par délégation du
-      PO (G21). L'ASBL confirme les durées, un juriste les trois mois : l'appel court de la signification, dont KoproGo ne
-      connaît pas le jour.
+      attend le PO (P-3) et l'ASBL (DPO-10). Pour les observations, l'effacement a lieu
+      quand le PV est transmis, ou au plus tard quatre mois après l'assemblée : décidé par délégation du PO (G21). Ces
+      deux moments conviennent-ils ? L'ASBL et un juriste répondent.
 62. Que deviennent les données d'une ACP qui quitte KoproGo, qui se dissout, ou si le service s'arrête ? (B10)
     - **C.** Rendre et effacer les données est un devoir de qui les traite pour l'ACP.
     - **Aide.** Rendre ou effacer, au choix de l'ACP, sauf garde légale (RGPD, article 28, § 3, g). Livres d'une ACP
