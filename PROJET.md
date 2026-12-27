@@ -75,6 +75,7 @@ kit-origine: —
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067. Amendements acceptés comme base de travail le 2026-12-26 |
 | [ADR 0072, mutants déclarés](docs/adr/0072-mutants-declares.md) | proposé le 2026-12-27, par délégation du PO. Le catalogue est écrit, pas le gate |
 | [Plan de gestion des vulnérabilités](docs/conception/plan-vulnerabilites.md) | proposé le 2026-12-27 : parts de l'architecte, de l'architecte sécurité, d'AppSec, du Pentester et du Veilleur mutants. Reste ce qui se convient avec Sluis et l'ASBL, avant la première recette |
+| [Protection des données](docs/conception/protection-des-donnees.md) | proposé le 2026-12-27 par le DPO : registre, responsables, projet d'analyse d'impact, information, droits, durées. À valider par un délégué qualifié. Treize questions à l'ASBL avant toute donnée réelle |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures et cinq précisions gardées par le PO le 2026-12-26. Reprise le 2026-12-27, deux fois |
 | [Epics et stories](docs/conception/stories/README.md) | 132 stories, reprises le 2026-12-26, relues par le Validateur. À reprendre d'après le PRD du 2026-12-27 |
 | [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 98 sur 100, sur `fd08707e`. Ne vaut plus : des règles ont changé depuis. À rejouer |
