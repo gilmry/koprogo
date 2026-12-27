@@ -11,6 +11,10 @@
 - Chaque ligne porte l'article et le paragraphe. Un scénario cite la même référence.
 - Le texte officiel fait foi, jamais ce résumé ni un site d'actualité.
 - Le registre est relu à chaque release, et à chaque loi qui touche le Livre 3.
+- **Toute question ouverte se cherche d'abord sur le web**, avec sa source, sa force et sa date, avant d'aller au PO ou
+  à un professionnel. (PO, 2026-12-27) Une recherche sans résultat se note aussi, avec son jour.
+- Une source lue par un commentaire ou un résumé le dit. Une décision de juge ou un avis éclaire une règle, et ne
+  devient pas la loi.
 - Une règle qui change garde ses deux versions, avec leurs dates d'effet : une
   assemblée passée se juge selon la loi de son jour.
 
@@ -18,9 +22,12 @@
 16 février 2026,
 <https://www.ejustice.just.fgov.be/eli/loi/2020/02/04/2020A20347/justel>.
 
-Les articles 3.86, 3.94 et 3.95 y ont été relus mot à mot le 2026-12-24, après la validation croisée.
+**Aussi lu**, le 2026-12-27 : Code civil, Livre 5 « Les obligations », articles 5.208 à 5.210,
+<https://www.ejustice.just.fgov.be/eli/loi/2022/04/28/2022A32058/justel>.
 
-Les articles 3.78 à 3.100 y sont identiques à ceux de la loi du 4 février 2020, à
+Les articles 3.86, 3.94 et 3.95 du Livre 3 ont été relus mot à mot le 2026-12-24, après la validation croisée.
+
+Dans la version lue du Livre 3, les articles 3.78 à 3.100 sont identiques à ceux de la loi du 4 février 2020, à
 une exception : l'article 3.89, § 4 est abrogé depuis le 7 juin 2024 (loi du
 15 mai 2024, art. 136).
 
@@ -140,6 +147,9 @@ moment du vote. L'unanimité se calcule sur les voix de tous, absents compris.
 | Les frais de transmission sont à charge du vendeur | 3.94 § 4 |
 | Le sortant est créancier de sa part de roulement pour la période où il ne jouit plus des parties communes. La part du lot lui est remboursée et elle est appelée auprès de l'entrant. Le syndic fait le décompte. La réserve reste à l'ACP | 3.94 § 5 |
 | Le notaire retient les arriérés | 3.95 |
+| Qui doit plusieurs sommes dit, en payant, laquelle il éteint, sauf si la loi ou le contrat s'y oppose | 5.208 |
+| Sans choix : les dettes échues, puis celle qu'il a le plus intérêt à éteindre, puis la plus ancienne, puis en proportion | 5.209 |
+| Un paiement partiel va d'abord aux intérêts, si la dette en porte | 5.210 |
 | L'acheteur porte les charges ordinaires dès le jour où il peut jouir des parties communes | 3.94 § 2 |
 | Il porte aussi les dépenses, appels, frais et dettes de litige d'avant la date certaine du transfert, dont le paiement est demandé après. Les parties peuvent convenir d'une autre contribution entre elles | 3.94 § 2 |
 | Il paie les charges extraordinaires et les appels décidés par une assemblée tenue entre le contrat et l'acte, s'il avait procuration pour y assister | 3.94 § 2 |
@@ -149,9 +159,10 @@ moment du vote. L'unanimité se calcule sur les voix de tous, absents compris.
 
 | Règle | Article |
 |---|---|
-| Un copropriétaire attaque une décision sous quatre mois après l'assemblée | 3.92 § 3 |
+| Un copropriétaire attaque une décision sous quatre mois après l'assemblée. Ce délai vise les votes, pas les dettes (§ 7) | 3.92 § 3 |
 | Un occupant sans droit de vote : deux mois après communication, quatre mois au plus après l'assemblée | 3.93 § 5 |
 | Le juge peut nommer un syndic ou un administrateur provisoire, corriger quotes-parts et répartition | 3.89 § 8 ; 3.92 §§ 2 et 7 |
+| Tout copropriétaire peut demander au juge de rectifier un calcul de quotes-parts ou de charges inexact. Le texte n'y met pas de délai | 3.92 § 7 |
 | Le juge peut ordonner une assemblée, autoriser des travaux, ou décider à la place de l'assemblée bloquée | 3.92 §§ 4, 5 et 8 |
 | Le syndic informe sans délai des actions en justice | 3.92 § 1 |
 | ROI et registre des décisions au siège, consultables sur place, sans frais, par tout intéressé | 3.93 §§ 3 et 4 |
@@ -229,6 +240,15 @@ l'[économie circulaire](economie-circulaire.md). Pas encore relues par un juris
   revenus depuis 2002, et le site du SPF Finances refuse la lecture automatique. Aucune règle du produit
   ne s'appuie dessus.
 
+### Durées de garde
+
+| Quoi | Durée | Source | Portée |
+|---|---|---|---|
+| Pièces et livres | Sept ans | AR du 12 juillet 2012, art. 4 et 6 | Obligatoire dès vingt lots, repère en dessous |
+| Pièces qui ne prouvent rien à l'égard de tiers | Trois ans | AR du 12 juillet 2012, art. 4 | La même |
+| Livres d'une ACP dissoute | Cinq ans au moins | Code civil, 3.98 § 4 | Toute ACP |
+| PV, traces des gestes, votes | Aucune durée légale trouvée | Cherché le 27/12/2026 | Questions 4, 19 et 36 du modèle |
+
 ## 5. À surveiller
 
 - **DOC 56 1152** (Chambre) : assemblées hybrides. Texte et état non vérifiés.
@@ -253,3 +273,34 @@ L'ancien KoproGo portait un registre légal recopié, jamais relu contre la sour
 | Quatre cinquièmes pour les travaux de plus de 50 000 € | Deux tiers, sans montant (3.88 § 1, 1° b) |
 | Majorité des trois quarts | Elle n'existe plus |
 | Dix-sept ou dix-huit missions du syndic | Seize (3.89 § 5) |
+
+## 7. Recherches du 27 décembre 2026
+
+Recherches sur le web pour les 67 questions du [modèle](modele-de-domaine.md#13-questions-de-droit), groupées par
+thème : une question sans résultat n'a pas toujours eu sa propre recherche. Aucun professionnel ne les a relues.
+La force va de la plus grande à la plus faible : loi, Cour de cassation, juge de paix, autorité et doctrine, pratique.
+« Document lié » veut dire : la recherche donne le lien, sans dire si le document a été lu en entier. À relire avant
+de s'appuyer dessus.
+
+| Sujet | Ce que dit la source | Force | Lu |
+|---|---|---|---|
+| Décision irrégulière | Elle reste valable si nul ne l'attaque dans les quatre mois | [Cass., 18 septembre 2017](https://juportal.be/content/ECLI:BE:CASS:2017:ARR.20170918.3/FR) | À la source |
+| Même sujet, pour des charges | La même règle | [Cass., 2 mai 2024](https://gillescarnoy.be/2024/12/22/charges-de-copropriete-pas-de-nullite-sans-annulation/) | Par commentaire |
+| Erreur de calcul | Elle peut se corriger après les quatre mois | [Doctrine, G. Carnoy, 22 décembre 2024](https://gillescarnoy.be/2024/12/22/charges-de-copropriete-pas-de-nullite-sans-annulation/) | Document lié |
+| Statuts modifiés sans acte de notaire | Le vote lie les copropriétaires du moment. À examiner avec B2 | [Cass., 12 janvier et 2 mai 2024](https://www.theoma.be/blog/statutenwijziging-zonder-notaris/) | Par commentaire |
+| Mandat de syndic échu | Le syndic ne peut plus agir. Une assemblée qu'il avait convoquée a été annulée | [Juges de paix, Etterbeek, 10 juin 2015, et Bruges, 16 janvier 2023](https://copropriete-ejuris.be/fin-du-mandat-rupture-revocation-demission/) | Par résumé |
+| Convocation, quorum et PV | Convocation par un candidat syndic non copropriétaire : irrégulière. Quorum absent du PV : annulable | [Juges de paix](https://copropriete-ejuris.be/assemblee-generale-des-coproprietaires/) | Par résumé |
+| Délai pour payer | Il vient des statuts ou de l'assemblée. Prescription : cinq ans | [Juge de paix, Molenbeek, 8 mai 2024](https://copropriete-ejuris.be/paiement-des-charges-communes/) | Par résumé |
+| Mandat de plus de trois ans | Trois ans au plus, renouvellement exprès | [Chambre de discipline des agents immobiliers, 2022](https://www.biv.be/discipline-verdict/13103) | Document lié |
+| Date d'une charge | Elle compte sans regarder le paiement, dans la période qu'elle couvre. Obligatoire dès vingt lots, repère en dessous | [Avis CNC 2012/14, 5 septembre 2012](https://www.cnc-cbn.be/fr/avis/exemple-chiffre-relatif-au-plan-comptable-minimum-normalise-pour-les-associations-de) | À la source |
+| Effacement et obligation légale | Le droit à l'effacement cède devant une obligation légale | [Autorité de protection des données, 143/2025](https://www.gegevensbeschermingsautoriteit.be/publications/zonder-gevolg-nr.-143-2025.pdf) | Par extraits |
+| Durée de garde d'une trace | Elle se justifie par son but. Exemples d'autres secteurs : sept et dix ans | Même autorité, avis [122/2025](https://www.gegevensbeschermingsautoriteit.be/publications/advies-nr.-122-2025.pdf) et [17/2024](https://gegevensbeschermingsautoriteit.be/publications/advies-nr.-17-2024.pdf) | Par extraits |
+| Vente d'un lot | Date certaine : le plus souvent l'acte. L'accord entre vendeur et acheteur ne s'impose pas à l'ACP. Travaux votés entre compromis et acte : à l'acheteur si le paiement est demandé après l'acte, ou avec procuration | [Doctrine, Van Molle, 2021](https://orbi.uliege.be/bitstream/2268/311729/1/Copropri%C3%A9t%C3%A9%20-%20transmission%20du%20lot%20RN%202021.pdf) | Document lié |
+| Choix de la dette payée | Le débiteur choisit. Sinon, l'ordre de la loi | [Doctrine, UNamur, date non relevée](https://pure.unamur.be/ws/files/101117660/D2211.pdf), sur les articles 5.208 à 5.210 | Document lié |
+| Indivision et charges | Pas tenus du tout sans clause. D'autres sources disent le contraire | [Pratique, présentation d'avocat, 2018](https://www.theoma.be/opleidingen/20181218%20-%20advocaten%20-%20presentatie%20mede-eigendom.pdf) | Document lié |
+| Roulement rendu à la vente | Le roulement permanent sert de base | [Pratique, guide comptable, date non relevée](https://www.guenette.be/download/ComptabiliteCoproprietes.pdf) | Document lié |
+
+**Cherché le 27/12/2026, rien trouvé qui tranche** :
+
+- droit : questions 3, 6, 7, 18, 19, 21, 28, 33, 34, 37, 41, 47 et 50 du modèle ;
+- comptes : questions 3, 4, 11, 12 et 13.

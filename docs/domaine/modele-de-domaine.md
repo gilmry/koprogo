@@ -43,6 +43,12 @@ Partout dans ce modèle, « à confirmer par un juriste » ou « par un comptabl
   des relevés bancaires, l'exercice clos et la reprise figée.
 - **Le passage au code n'est pas accordé.** Il demande un accord séparé.
 
+**Décidé par le PO le 2026-12-27** :
+
+- KoproGo aide à la conformité et ne la garantit pas. L'outil bloque, avertit ou aide : voir les
+  [trois niveaux](#une-aide-pas-une-garantie).
+- Un mandat de syndic échu ne donne plus aucun pouvoir, sauf remettre le dossier (M2, M3).
+
 ## 1. L'idée
 
 L'ACP est souveraine. Elle possède son acte de base, ses lots, ses assemblées,
@@ -50,6 +56,23 @@ ses comptes et ses contrats. Personne d'autre ne possède de donnée de
 copropriété. On n'y agit qu'à un titre reconnu, et chaque acte validé reste.
 
 KoproGo n'a ni organisation cliente, ni abonnement. (PO)
+
+### Une aide, pas une garantie
+
+KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité. (PO, 2026-12-27) Face à une
+règle, il fait une de ces trois choses :
+
+| Niveau | Quand | Ce que fait l'outil |
+|---|---|---|
+| **Bloquer** | La règle est claire et sourcée | Il l'applique, refuse l'acte si nécessaire et cite l'article |
+| **Avertir** | La règle est incertaine, et l'acte pourrait être annulé ou une dette faussée | Il affiche : « Ce point n'est pas tranché, demandez l'avis d'un professionnel. » La personne décide, et l'outil en garde la trace |
+| **Aide** | La règle est incertaine, sans conséquence grave | Une ligne dans l'aide, sans alerte |
+
+(PO, 2026-12-27) Trois limites :
+
+- Un avertissement ne remplace jamais une règle connue.
+- Les alertes restent peu nombreuses. Le § 13 en tient la [liste fermée](#les-avertissements).
+- Les obligations sur les données personnelles restent entières. Un avertissement ne les remplace pas.
 
 ## 2. Les mots
 
@@ -143,20 +166,32 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
 |---|---|
 | À venir | Rien |
 | En cours | Ce que prévoit la nature du mandat |
-| Échu, sans successeur | Convoquer l'assemblée, payer l'urgent, reprendre les comptes, transmettre le dossier |
-| Clos | Transmettre le dossier pendant la passation, puis rien |
+| Échu | Remettre le dossier (M3), rien d'autre |
+| Clos | Remettre le dossier pendant la passation (M3), puis rien |
 
 - **M1.** Le mandat de syndic dure trois ans au plus. (Loi, 3.89 § 1er)
-- **M2.** Un mandat échu passe en mode restreint et les copropriétaires sont
-  prévenus. (PO ; étendue à confirmer par un juriste) Le syndic échu peut encore faire la
-  reprise des comptes. (PO)
-- **M3.** L'urgent : factures des contrats déjà en cours et réparations
-  conservatoires. (Proposé) Une facture urgente nouvelle s'encode, se valide et se paie
-  pendant le mandat échu, avec un motif visible de tous les copropriétaires. (PO) Rien
-  d'autre ne s'y ajoute : le syndic échu n'encode pas un paiement reçu, n'appelle pas de
-  fonds, ne rembourse pas un avoir et ne clôt pas un exercice. Un paiement reçu entre-temps
-  s'inscrit plus tard, à sa vraie date, par une personne qui en a le pouvoir. (Déduit de M2
-  et M3, aucun droit nouveau)
+- **M2.** Un mandat de syndic échu ne donne plus aucun pouvoir, dès le lendemain de son dernier jour. Seule
+  exception : remettre le dossier (M3). (PO, 2026-12-27) L'ACP est alors sans syndic : M7 et ses lectures
+  s'appliquent. Aucun paiement ne part, même urgent, avant qu'un nouveau syndic, ou un syndic provisoire
+  désigné par le juge (M8), soit en fonction. (PO, 2026-12-27)
+  - **Ce qui s'arrête** : convoquer, tenir une séance, encoder, valider, payer, appeler, rembourser, clore,
+    constater une vente et faire la reprise des comptes. Les délégations finissent avec le mandat. Le mandat
+    direct d'un comptable externe continue (T4), sans aucun paiement (M7). (Déduit de M2, M7 et T4)
+  - **Ce qui attend** : un paiement reçu entre-temps s'inscrit à sa vraie date, par une personne qui en a le
+    pouvoir. Une ACP inscrite avec un mandat déjà échu attend un syndic pour sa reprise. (Déduit de M2)
+  - **Alerte avant l'échéance.** Le syndic et les copropriétaires sont prévenus avant la fin du mandat. (PO,
+    2026-12-27, pour l'alerte) Elle part 90 jours avant le dernier jour, ou à l'inscription d'un mandat
+    plus court. Elle ne part pas si le titre du syndic suivant est déjà inscrit. Le lendemain du dernier
+    jour, les copropriétaires sont prévenus que le mandat est échu. (Décidé par délégation du PO)
+  - **S'il a un lot**, il garde ses droits de copropriétaire (T3), et peut convoquer à ce titre selon M7.
+    (Déduit de T3 et M7)
+- **M3.** **Remettre le dossier** est un devoir, dans les trente jours de la fin du mandat. (Loi, 3.89 § 5,
+  7°) Pour un mandat échu comme pour un mandat clos, la passation s'ouvre à la fin du mandat. (Déduit de M6)
+  - **Ce que cela permet** : lire la passation, voir ce qui manque, dire pourquoi un élément manque, puis
+    déclarer la remise. Rien de ce qui suit la fin du mandat ne se lit. (Déduit de M6)
+  - **Combien de temps** : jusqu'à la remise. Les trente jours sont le délai du devoir : passés, le retard
+    s'affiche, et la remise reste possible (M6). La loi ne dit pas quand cet accès finit : question 3 du
+    § 13, toujours ouverte.
 - **M4.** Une ACP a au plus un syndic à la fois. (Proposé) L'assemblée peut lui
   adjoindre un syndic provisoire, pour une durée ou des fins déterminées. (Loi, 3.89
   § 7)
@@ -338,10 +373,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     mandataire prend effet, ou une fois la désignation finie (B3). Un titre ou une désignation dont le jour
     d'effet est à venir le retient comme s'il était en cours. Représenter une société (T8) dans un titre en
     cours ou à venir le retient comme un titre à son nom ; une fois ce titre fini, ou une autre personne
-    nommée à sa place, il passe. Un mandat de syndic échu compte comme un titre en cours tant que le syndic
-    garde des pouvoirs (M2) ; clos, ou un nouveau syndic en fonction, il ne compte plus. Le refus dit
-    laquelle des deux raisons joue : un titre, y compris de représentant ou de syndic échu, ou une
-    désignation comme mandataire d'un lot. (Décidé par délégation du PO, à confirmer par un juriste)
+    nommée à sa place, il passe. Un mandat de syndic échu n'est plus un titre en cours et ne
+    retient rien. (Déduit de M2) Le refus dit laquelle des deux raisons joue : un titre, y compris de
+    représentant, ou une désignation comme mandataire d'un lot. (Décidé par délégation du PO, à confirmer par un juriste)
   - **Ce qui reste après un effacement** : réussi, la réponse le dit, avec la raison. Le nom écrit dans un
     PV reste : le PV est un acte validé (A1), et la question est posée au juriste. (Décidé par délégation du
     PO, à confirmer par un juriste)
@@ -569,8 +603,10 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Gardé par le PO 
   (Loi, 3.88)
 - **G10.** Abstentions, blancs et nuls ne comptent pas. (Loi, 3.87 § 8)
   - La loi veut dans le PV le nom de ceux qui ont voté contre ou se sont abstenus. Elle n'y demande pas les
-    votes blancs et nuls. (Loi, 3.87 § 10) L'écran n'offre donc que « S'abstient » à côté de « Pour » et
-    « Contre ». Le résultat est le même. (Décidé par délégation du PO, à confirmer par un juriste)
+    votes blancs et nuls. (Loi, 3.87 § 10)
+  - Un bulletin blanc ou nul n'est pas une abstention : la loi distingue les trois. (Loi, 3.87 § 8) Il se note
+    donc à part, « Blanc ou nul », à côté de « Pour », « Contre » et « S'abstient ». Le PV ne nomme personne pour
+    cela, et le résultat est le même. (Décidé par délégation du PO)
 - **G11.** Un prestataire de l'ACP ne vote pas sur sa propre mission.
   (Loi, 3.87 § 9)
 - **G12.** Le PV dit les majorités et nomme ceux qui ont voté contre ou se sont
@@ -586,7 +622,8 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Gardé par le PO 
   moins, à l'unanimité des présents et représentés. (Loi, 3.88 § 4)
 - **G15.** Une décision se conteste en justice pendant quatre mois. Le produit
   affiche ce délai. (Loi, 3.92 § 3) Un jugement qui annule s'inscrit comme un acte,
-  avec sa pièce. (Proposé)
+  avec sa pièce. (Proposé) Ce délai vise les votes. Il ne rend pas exacte une dette mal calculée ou inscrite à
+  la mauvaise personne. ([normes.md, § 7](normes.md#7-recherches-du-27-décembre-2026))
 
 - **G16.** L'unanimité se compte sur les voix de **tous** les copropriétaires, absents
   compris. Les autres majorités se comptent sur les voix émises. (Loi, 3.87 § 8 ;
@@ -810,8 +847,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     d'avant elle, quelle que soit la date d'effet saisie. Pour un lot créé ensuite, c'est depuis l'effet
     de l'acte qui le crée (B2). Aucun appel ne part tant qu'un lot n'a pas de titulaire. (Décidé par
     délégation du PO)
-  - **Limite de la 0.1.0, sans syndic en fonction.** Personne ne constate une vente, pas même un syndic
-    échu. Elle se constate une fois un syndic, même provisoire, désigné. Elle vaut au jour de l'acte.
+  - **Limite de la 0.1.0, sans syndic en fonction.** Personne ne constate une vente. Elle se constate une
+    fois un syndic, même provisoire, en fonction. Elle vaut au jour de l'acte.
     (Décidé par délégation du PO, à confirmer par un juriste)
   - **Corriger un constat.** Avant cette confirmation, le syndic peut envoyer un nouveau constat, qui
     remplace le précédent. L'ancien reste dans la trace (A2). L'administrateur ne confirme que le
@@ -1012,9 +1049,18 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **À la vente**, la part de roulement rendue ou appelée entre aussi dans les soldes (C8). Vendeur
     et acheteur ont ensuite chacun leur écart : ses propres appels, moins sa propre part des
     charges (C13). (Décidé par délégation du PO, à confirmer par un comptable)
-  - **L'ordre des dettes.** Un paiement éteint d'abord la dette la plus ancienne du lot et, dans un
-    même appel, le roulement avant la réserve. Un solde de départ dû est la plus ancienne, et
-    compte comme du roulement. Un avoir s'impute de même sur l'appel suivant.
+  - **L'ordre des dettes.** En payant, la personne peut dire quelle dette elle éteint. Son choix est suivi,
+    sauf s'il est contraire à la loi ou à un contrat. (Loi, 5.208) Qui inscrit le paiement note ce choix en
+    même temps. La communication du lot, seule, n'est pas un choix. (Décidé par délégation du PO)
+    - **Sans choix**, la loi donne l'ordre : les dettes échues ; parmi elles, celle que la personne a le plus
+      intérêt à éteindre ; à intérêt égal, la plus ancienne ; toutes choses égales, chacune en proportion.
+      (Loi, 5.209) Le produit ne mesure pas cet intérêt : il éteint d'abord la dette échue la plus ancienne.
+      (Décidé par délégation du PO, à confirmer par un comptable)
+    - **Intérêts.** Si une dette en porte, un paiement partiel va d'abord aux intérêts. (Loi, 5.210) Le
+      produit n'en calcule aucun.
+    - Un appel est une seule dette : dans un même appel, le roulement passe avant la réserve. Un solde de
+      départ dû est la dette la plus ancienne, et compte comme du roulement. Un avoir s'impute sur l'appel
+      suivant, dans le même ordre. (Décidé par délégation du PO, à confirmer par un comptable)
   - **Une somme due sans appel** se paie tout de suite. C'est un solde de départ dû, un écart réclamé à la
     clôture, ou la part de roulement appelée à l'acheteur (C8). Sa part montre alors le compte de l'ACP pour
     le roulement, et une communication propre à ce lot et à ce titulaire. Aucune date limite n'est inventée.
@@ -1028,8 +1074,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     charge.
   - **Rembourser un avoir.** Le syndic peut le faire, sur pièce, avec le pouvoir de payer, et jamais plus
     que cet avoir. C'est un geste sensible, comme en A5, et le conseil le voit dans les comptes. (Gardé par
-    le PO le 2026-12-26) (L'ordre des dettes, l'argent reçu sans lot et les dettes de la reprise : décidé
-    par délégation du PO, à confirmer par un comptable)
+    le PO le 2026-12-26) (L'argent reçu sans lot et les dettes de la reprise : décidé par délégation du
+    PO, à confirmer par un comptable)
     - **Sur quel compte.** L'avoir se rend au compte d'où l'argent est venu. (Gardé par le PO le 2026-12-26,
       à confirmer par un comptable)
     - **Vers un autre compte**, il faut une demande écrite de la personne titulaire de l'avoir. Le syndic la
@@ -1243,9 +1289,8 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   - **Représentant d'une société** (T8) : pour les annonces d'un second facteur retiré, d'un accès fermé et
     d'un nom corrigé, un titre où la personne représente une société compte comme un titre à son nom.
     (Décidé par délégation du PO, à confirmer par un juriste)
-  - **Mandat de syndic échu** : pour ces trois annonces, il compte comme un titre en cours tant que le
-    syndic garde des pouvoirs (M2). Clos, ou un nouveau syndic en fonction, il ne compte plus. (Décidé par
-    délégation du PO)
+  - **Mandat de syndic échu** : ce n'est plus un titre en cours (M2). Il ne compte pas pour ces trois
+    annonces. (Déduit de M2)
   - Le produit conseille d'avoir deux administrateurs, sans l'imposer.
   - La commande crée aussi le premier administrateur, avec un courriel à confirmer (A5). Tant que son
     compte n'est pas ouvert, elle se relance avec un autre courriel : même fiche, ancien lien annulé,
@@ -1317,7 +1362,8 @@ chaque annonce est dans sa règle. Sans date dans la dernière colonne, l'annonc
 | Titre terminé, au vendeur | « Vous n'êtes plus titulaire du lot A2 depuis le 15 juin 2027. Votre décompte reste à lire. » | aucune |
 | Titre terminé | « Le mandat de syndic de Bruno Exemple a pris fin le 31 mars 2027. » | aucune |
 | Titre terminé, erreur de saisie | « Le titre de syndic de Bruno Exemple a été clos le 12 avril 2027 : il était mal saisi. Les actes faits sous ce titre restent. » | aucune |
-| Mandat échu | « Le mandat de syndic de Bruno Exemple s'est terminé le 31 mars 2028, sans successeur. » | l'entrée en fonction d'un syndic |
+| Mandat bientôt échu | « Le mandat de syndic de Bruno Exemple se termine le 31 mars 2028. Sans nouveau syndic, plus aucun paiement ne partira ensuite. L'assemblée doit en nommer un avant cette date. » | le dernier jour du mandat, ou l'inscription du syndic suivant |
+| Mandat échu | « Le mandat de syndic de Bruno Exemple s'est terminé le 31 mars 2028, sans successeur. Aucun paiement ne peut partir avant qu'un syndic soit en fonction. » | l'entrée en fonction d'un syndic |
 | Preuve manquante | « Il manque l'assurance de Claire Exemple, syndic. » | la preuve déposée |
 | Preuve manquante, Banque-Carrefour | « La Banque-Carrefour des Entreprises nomme encore Bruno Exemple. Le syndic en titre est Claire Exemple. » | la fin de l'écart (M20) |
 | Dépannage | « L'administratrice a ouvert un dépannage jusqu'à 20 h 05. Motif : le syndic ne voit plus un PV. » | la fin du dépannage |
@@ -1343,7 +1389,6 @@ chaque annonce est dans sa règle. Sans date dans la dernière colonne, l'annonc
 | Avoir rendu, compte d'où l'argent est venu | « Le syndic a inscrit le 26 avril 2027 que votre avoir vous est rendu, sur le compte d'où l'argent est venu. Si vous ne le recevez pas, prévenez le syndic et le conseil. » | aucune |
 | Avoir rendu, autre compte | « Votre avoir est rendu sur un autre compte que celui d'où l'argent est venu. Le syndic dit avoir confirmé votre demande avec vous le 3 mai 2027. Si vous n'avez rien demandé, prévenez tout de suite le syndic et le conseil. » | aucune |
 | Avoir rendu, en espèces | « Le syndic a inscrit le 26 avril 2027 que votre avoir vous est rendu en espèces. Si vous ne l'avez pas reçu, prévenez le syndic et le conseil. » | aucune |
-| Dépense urgente | « Une dépense urgente de 850,00 € a été validée après la fin du mandat. Motif : l'immeuble n'a plus de chauffage. » | aucune |
 
 Les textes sur un second facteur retiré, un accès fermé, un courriel ou une adresse changés, une pièce retirée et
 un nom corrigé sont dans [securite.md, § 5](../conception/securite.md#5-ce-que-chaque-test-doit-voir). Leurs titres
@@ -1425,212 +1470,333 @@ Le PO a remplacé le 2026-12-27 la relecture obligatoire par un juriste et un co
   personnelles. Le groupe A reçoit ce que les utilisateurs remonteront.
 - **Une mention sans question** suit le groupe de son objet. La lecture des relevés bancaires (T9, M22) est
   en C.
-- Être classée ne répond à aucune question. Elles sont toutes ouvertes.
+- Être classée ne répond à aucune question. Une question marquée **Répondue** a une source, sans relecture d'un
+  professionnel. Les autres sont ouvertes.
+
+### Ce que fait l'outil en attendant
+
+Le groupe dit qui répond. Le [niveau](#une-aide-pas-une-garantie), écrit sous chaque question ouverte, dit ce que
+fait l'outil. L'un ne remplace pas l'autre : une question en B attend toujours sa réponse avant l'usage réel de la
+règle, même au niveau « Aide ». (Classement décidé par délégation du PO)
+
+- **En groupe C**, « Aide » veut dire que l'outil n'alerte pas, rien de plus. L'obligation reste entière, et
+  l'ASBL répond avant toute donnée réelle.
+- **Les sources**, leur force et leur lien sont dans [normes.md, § 7](normes.md#7-recherches-du-27-décembre-2026).
+  « Rien trouvé » veut dire : cherché le 27/12/2026, par thème.
+
+### Les avertissements
+
+Liste fermée. Le message ne s'affiche que dans le cas dit, sur l'écran de l'acte, avant de confirmer. La trace, gardée
+avec l'acte, dit que le message a été montré et que la personne a continué. (Décidé par délégation du PO)
+
+| Acte où le message s'affiche | Seulement si | Questions |
+|---|---|---|
+| Constater le quorum, ou corriger la présence à l'ouverture | Un lot suspendu ou une indivision change le quorum, ou la correction fait tomber ou revenir des votes | § 13 : 5, 16 |
+| Inscrire le résultat d'un vote | Le plafonnement décide seul du résultat, à l'unanimité ou parce qu'une seule personne est présente, ou les voix font deux tiers exactement | § 13 : 6, 7, 8 |
+| Préparer un titre de syndic | La pièce dit plus de trois ans | § 13 : 44 |
+| Constater une vente ou une correction de titulaires | Une assemblée ou un appel tombe le jour même du compromis ou de l'acte ; une dépense extraordinaire a été votée entre les deux, sans procuration ; l'acte ou la jouissance tombe dans un exercice clos ; ou c'est un acte rectificatif ou une correction de titulaires | § 13 : 24, 28, 31, 35, 37, 39 ; § 14 : 11, 12 |
+| Valider la correction d'une erreur de saisie de l'acte de base | Les quotités changent et un exercice est clos | § 14 : 14 |
 
 ### Les questions
 
-La loi répond à qui convoque sans syndic (M7). Elle ne répond pas à ceci :
+La loi répond à qui convoque sans syndic (M7). Voici les autres questions, avec leur état :
 
 1. Que peut faire un syndic dont le mandat est échu ? (M2, M3)
    - **B.** Les actes faits après l'échéance, convocation comprise, en dépendent.
+   - **Répondue le 27/12/2026.** Rien, sauf remettre le dossier. (PO, 2026-12-27 ; juges de paix, lus par
+     résumés)
 2. L'encodage par un comptable du cabinet est-il une délégation au sens de
    l'article 3.89, § 6 ? (T4 bis)
    - **B.** Un acte préparé sans l'accord requis pourrait être contesté.
+   - **Aide.** Déléguer un pouvoir demande l'accord de l'assemblée (3.89 § 6). Rien ne dit que préparer une
+     écriture en soit un.
 3. Que peut encore consulter un syndic sortant, et combien de temps ? (M5)
    - **C.** C'est une durée d'accès à des données de personnes.
+   - **Aide.** La loi fixe la remise à trente jours (3.89 § 5, 7°), pas la fin de l'accès.
 4. Combien de temps garder dans un PV le nom de ceux qui ont voté contre, malgré une
    demande d'effacement ? Que faut-il en dire à la personne qui a demandé l'effacement ? (A5, G12)
    - **C.** C'est un effacement et une durée de garde.
+   - **Bloquer.** Le nom reste dans le PV, que la loi veut nominatif (3.87 § 10). La durée reste ouverte : rien
+     trouvé.
 5. Un lot dont la participation est suspendue compte-t-il dans le total du quorum ?
    Des indivisaires comptent-ils pour une tête ? (B3, G5)
    - **B.** Le quorum en dépend.
+   - **Avertir.** Pour le lot suspendu, une source de pratique seulement. Pour les indivisaires, rien trouvé.
 6. Le plafonnement des voix joue-t-il quand l'unanimité est requise ? (G7)
    - **B.** Le résultat d'un vote en dépend.
+   - **Avertir.** Le texte ne prévoit pas d'exception (3.87 § 7). Aucune décision trouvée.
 7. Un copropriétaire seul présent, avec plus de trois quarts des quotités, atteint le
    quorum. Mais nul autre n'est là : le plafonnement lui laisse zéro voix. Peut-on
    décider quelque chose ? (G5, G7)
    - **B.** Le quorum et le résultat d'un vote en dépendent.
+   - **Avertir.** Zéro voix se déduit du texte (3.87 §§ 5 et 7). Aucune décision trouvée.
 8. « Majorité des deux tiers » : deux tiers exactement suffisent-ils ? (G9)
    - **B.** La majorité atteinte ou non en dépend.
+   - **Avertir.** À la lettre, deux tiers suffisent (3.88 § 1er). Aucune source ne le dit expressément.
 9. Sans syndic, la personne qui a convoqué peut-elle noter la séance et transmettre le
    PV, même si elle est candidate ? (M21)
    - **B.** La validité de la séance et du PV en dépend.
+   - **Aide.** La loi confie le PV au syndic (3.87 § 10). Le cas sans syndic n'est pas écrit.
 10. Le dossier de vente contient-il les six informations et les quatre relevés attendus,
     et la liste des participants pour le notaire ? (C7, B9)
     - **C.** La liste des participants donne des données personnelles. Le contenu du dossier est en B.
+    - **Répondue le 27/12/2026.** Oui : six informations, quatre relevés, et la liste des participants si le
+      notaire la demande. (Loi, 3.94 §§ 1er et 2 ; 3.89 § 5, 14°)
 11. L'administrateur lit l'acte de vente pour confirmer le titulaire. L'écran conseille de
     masquer le prix. Faut-il l'imposer, et l'avis du notaire suffit-il ? (S1)
     - **C.** L'acte de vente porte des données personnelles. La preuve par l'avis du notaire est en B.
+    - **Aide.** L'avis du notaire donne la date, le lot et les personnes (3.94 § 3). Imposer le masquage : rien
+      trouvé.
 12. Une proposition « du conseil » demande-t-elle une décision du conseil, ou un membre
     suffit-il ? (G23)
     - **B.** Un point mal proposé peut fragiliser la décision prise.
+    - **Aide.** Un membre peut proposer en son propre nom (3.87 § 3). Aucune règle de vote interne au conseil
+      trouvée.
 13. Une décision prise avant l'inscription, prouvée par son PV, suffit-elle pour appeler des
     fonds sur un budget ou signer un contrat ? (A8)
     - **B.** Un appel de fonds ou un contrat reposerait sur cette décision.
+    - **Aide.** Une décision non annulée reste valable. Rien trouvé sur sa preuve dans un logiciel.
 14. Le cinquième des quotités se prouve-t-il par une requête signée ? (M7)
     - **B.** La convocation demandée par requête en dépend.
+    - **Aide.** Avec un syndic, la requête part par recommandé (3.87 § 2). Sans syndic, aucune forme n'est
+      écrite.
 15. Peut-on fermer à la partie adverse, même syndic ou commissaire, tout ce qui touche à son
     procès ? (C15)
     - **C.** Les pièces d'un procès parlent de personnes. Le droit de les fermer à un syndic ou à un commissaire est
       en B.
+    - **Aide.** La loi ouvre les documents « à caractère non privé » (3.89 § 5, 9°). Rien de sûr sur les lettres
+      d'avocat.
 16. Quand la présence à l'ouverture était fausse, les votes tombent-ils avec le quorum ? Une seconde
     correction peut-elle les faire revenir, avant le dépôt du PV signé ? (G17)
     - **B.** Le quorum et les votes en dépendent.
+    - **Avertir.** Sans jugement, les votes tiennent (3.92 § 3). Sur la seconde correction, rien trouvé.
 17. L'acte modificatif doit-il dire de quels lots viennent les nouveaux ? (B2)
     - **B.** La validité de l'acte modificatif en dépend.
+    - **Aide.** L'acte décrit les parties et fixe les quotes-parts (3.85 § 1er). L'origine des lots n'y est pas
+      citée.
 18. Citer les copropriétaires par un identifiant suffit-il dans un acte ? (A5)
     - **C.** Il s'agit de nommer ou non une personne dans un acte gardé. La validité de l'acte est en B.
+    - **Aide.** Rien trouvé. Le PV, lui, demande des noms (3.87 § 10).
 19. Peut-on garder et montrer à chacun le vote noté à son nom, après la transmission du PV ?
     Combien de temps ? (G12, A5)
     - **C.** C'est une donnée personnelle, et une durée de garde.
+    - **Aide.** La loi ne demande que les votes contre et les abstentions (3.87 § 10). Durée : rien trouvé.
 20. Un copropriétaire qui doit plusieurs sommes peut-il choisir celle que son paiement
-    éteint ? Le modèle impose la plus ancienne. (C19)
+    éteint ? (C19)
     - **B.** La dette éteinte change ce que la personne doit encore.
+    - **Répondue le 27/12/2026.** Oui. Sans choix, la loi donne l'ordre. (Loi, 5.208 à 5.210) C19 est corrigée.
 21. L'ancien copropriétaire garde-t-il l'accès à son décompte, et jusqu'à quand ? (C8)
     - **C.** C'est une durée d'accès à des données de personnes.
+    - **Aide.** Rien trouvé.
 22. Les règles marquées « Loi » sont-elles exactes et complètes ?
     - **B.** Elle couvre surtout l'assemblée, les actes et l'argent. Une règle sur des données personnelles est en C.
+    - **Aide.** Les articles 3.85 à 3.94 ont été relus pour ces questions, pas chaque règle du modèle.
 23. La « date certaine du transfert » est-elle celle du compromis ou celle de l'acte ? Le modèle
     prend l'acte. (C13)
     - **B.** Qui vote et qui paie en dépend.
+    - **Répondue le 27/12/2026.** Le plus souvent, celle de l'acte, comme le modèle. (Doctrine)
 24. Des travaux votés entre le compromis et l'acte, sans procuration de l'acheteur, sont-ils bien
     au vendeur ? L'appel peut-il partir au nom du vendeur après l'acte ? Avec procuration, peut-on faire passer à
     l'acheteur un appel déjà envoyé au vendeur ? (C13)
     - **B.** Elle dit qui, du vendeur ou de l'acheteur, doit payer.
+    - **Avertir.** Une source contredit C13. Selon elle, la dépense est à l'acheteur si le paiement est demandé
+      après l'acte, même sans procuration (3.94 § 2 ; doctrine). C13 la laisse au vendeur. C13 ne change pas
+      avant une décision du PO.
 25. L'ACP peut-elle ignorer l'accord contraire entre vendeur et acheteur ? Que peut-elle réclamer,
     et à qui, si l'un d'eux ne paie pas ? (C13)
     - **B.** Elle dit à qui l'ACP peut réclamer.
+    - **Répondue le 27/12/2026.** L'accord ne s'impose pas à l'ACP, comme dans le modèle. (Doctrine)
 26. La part de réserve d'un appel ordinaire suit-elle celui qui a été appelé, même si le budget a
     été voté entre le compromis et l'acte ? (C13)
     - **B.** Elle dit qui doit la part de réserve.
+    - **Aide.** Un appel approuvé avant l'acte et demandé après est à l'acheteur (3.94 § 2). Rien de propre à la
+      part de réserve.
 27. La loi rend au vendeur la part de roulement de la période où il ne jouit plus du lot. Rendre
     toute sa part permanente à l'acte, puis partager les charges à la clôture, y répond-il ? (C8)
     - **B.** Elle change le décompte du vendeur et de l'acheteur.
+    - **Répondue le 27/12/2026.** Oui : la part est remboursée au vendeur et appelée à l'acheteur. (Loi, 3.94 § 5
+      ; doctrine)
 28. Une assemblée tenue le jour du compromis ou de l'acte compte-t-elle comme tenue entre les deux,
     même si l'acte a été signé avant elle ce jour-là ? (C13)
     - **B.** Elle dit qui paie ce que cette assemblée a voté.
+    - **Avertir.** La loi dit « entre », sans plus (3.94 § 2).
 29. Le mandataire d'un lot change après la convocation. Le nouveau vote-t-il sans être convoqué
     lui-même ? (B3)
     - **B.** La convocation et le vote en dépendent.
+    - **Aide.** Une convocation à la dernière adresse connue est réputée régulière (3.87 § 3). Le changement de
+      mandataire n'est pas traité.
 30. Un appel au nom du seul mandataire, ou du premier titulaire inscrit, engage-t-il les autres
     titulaires, en indivision comme en usufruit ? (C5, B4)
     - **B.** Elle dit qui est tenu de payer l'appel.
+    - **Aide.** Usufruit : tous sont tenus du tout (3.86 § 3). Indivision : les sources se contredisent.
 31. Un appel envoyé le jour même de l'acte est-il à l'acheteur ? Un acte conservatoire du syndic ou un
     jugement, entre le compromis et l'acte, suit-il la seule date de la demande de paiement ? (C13)
     - **B.** Elle dit qui, du vendeur ou de l'acheteur, doit payer.
+    - **Avertir.** Urgence ou litige né avant, paiement demandé après : à l'acheteur (3.94 § 2). Le jour même :
+      rien trouvé.
 32. L'exercice qui contient le cinquième anniversaire de la réception provisoire est-il bien le premier
     où la réserve est due ? (C2)
     - **B.** L'obligation de la réserve, et donc le montant appelé, en dépend.
+    - **Aide.** « Au plus tard » cinq ans après (3.86 § 3). L'exercice précis n'est pas dit.
 33. Une vente confirmée avec une erreur de date ou de procuration peut-elle se régler entre vendeur et
     acheteur seulement, ou l'ACP doit-elle corriger son décompte ? (C8)
     - **B.** Elle change ce que vendeur et acheteur doivent.
+    - **Aide.** Rien trouvé. Le produit n'a pas d'acte pour ce cas.
 34. Vendeur et acheteur peuvent-ils lire tous deux les dates et les procurations retenues ? Quand la
     procuration déclarée diffère de celles inscrites, laquelle fait foi ? (C13)
     - **C.** Chacun lirait des données de l'autre. La procuration qui fait foi est en B.
+    - **Aide.** Rien trouvé.
 35. Quand l'acheteur inscrit ou ses droits étaient faux, le transfert peut-il ne valoir qu'au jour de
     l'acte rectificatif ? Les votes et les appels d'avant restent-ils valables, et qui les doit ? (C8)
     - **B.** Des votes et des dettes en dépendent.
+    - **Avertir.** Les votes suivent les quatre mois (3.92 § 3). Les dettes : rien trouvé.
 36. Garder cinq ans la trace des gestes de la commande du serveur et des gestes sur les fiches, est-ce la
     bonne durée ? (A5, S5)
     - **C.** C'est une durée de garde.
+    - **Aide.** Aucune durée légale trouvée. Elle se justifie par son but.
 37. Une vente est apprise après la clôture. L'ACP peut-elle laisser l'exercice clos au vendeur, lui
     réclamer encore ses appels impayés, et laisser vendeur et acheteur régler cette partie entre eux ? (C8)
     - **B.** Elle change ce que vendeur et acheteur doivent.
+    - **Avertir.** Rien trouvé.
 38. Sans syndic en fonction, une vente attend d'être constatée. Qui convoquer entre-temps, et les votes émis
     avant ce constat restent-ils valables ? (C8)
     - **B.** La convocation et les votes en dépendent.
+    - **Aide.** La dernière adresse connue suffit pour convoquer (3.87 § 3). Les votes suivent les quatre mois
+      (3.92 § 3).
 39. Les premiers titulaires d'un lot étaient mal inscrits. Les votes émis et les actes validés entre-temps
     restent-ils valables ? Après une clôture, peut-on laisser les personnes régler l'argent entre elles ?
     (C8)
     - **B.** Des votes, des actes et des dettes en dépendent.
+    - **Avertir.** Les votes suivent les quatre mois (3.92 § 3). L'argent : rien trouvé.
 40. Une erreur de recopie de l'acte de base peut-elle se corriger sur la même pièce, sans décision de
     l'assemblée ? (B2)
     - **B.** La validité de l'acte de base et les parts de chacun en dépendent.
+    - **Aide.** Changer les quotités demande l'unanimité ou le juge (3.88 § 3 ; 3.92 § 7). Revenir à ce que dit
+      l'acte ne les change pas : c'est une déduction.
 41. Le contenu d'une pièce déposée à tort peut-il s'effacer, quand un acte validé la cite ? Suffit-il d'en
     garder l'empreinte, la date et la trace ? (A1, S5)
     - **C.** C'est un effacement. La valeur de l'acte qui cite la pièce est en B.
+    - **Aide.** Rien trouvé.
 42. Un copropriétaire peut-il retirer sans écrit son accord pour être convoqué autrement que par recommandé ?
     Une convocation déjà partie reste-t-elle valable ? (G2)
     - **B.** La validité de la convocation en dépend.
+    - **Aide.** L'accord doit être écrit (3.87 § 3). La forme du retrait n'est pas dite.
 43. Un bulletin blanc ou nul peut-il se noter comme une abstention, alors que le PV nomme ceux qui se sont
     abstenus ? Le PV doit-il les distinguer ? (G10, G12)
     - **B.** Le contenu du PV en dépend.
+    - **Répondue le 27/12/2026.** Non : la loi distingue les trois, et le PV ne nomme que les votes contre et les
+      abstentions. (Loi, 3.87 §§ 8 et 10) G10 est corrigée.
 44. L'assemblée a voté un mandat de syndic de plus de trois ans. Le titre vaut-il pour trois ans, ou faut-il une
     nouvelle décision ? (M1, T10)
     - **B.** Le mandat du syndic, et ce qu'il fait ensuite, en dépendent.
+    - **Avertir.** Plus de trois ans est refusé (3.89 § 1er). Aucune source ne dit si le vote vaut alors pour
+      trois ans.
 45. Le dossier remis au successeur ou au président de la dernière assemblée doit-il contenir les adresses des
     participants ? La loi parle de l'ensemble du dossier de la gestion, sans citer cette liste. (M6)
     - **C.** Les adresses sont des données personnelles.
+    - **Aide.** « L'ensemble du dossier », et la liste est un devoir du syndic (3.89 § 5, 7° et 14°) : elle
+      semble en faire partie.
 46. Sans syndic, la personne qui convoque au nom du conseil, ou le président de la dernière assemblée, peut-elle
     lire l'adresse de ceux à qui poster un recommandé ? (M7, M21)
     - **C.** Les adresses sont des données personnelles. La convocation par recommandé est en B.
+    - **Aide.** Tout copropriétaire obtient cette liste du syndic (3.89 § 5, 14°). Le cas sans syndic n'est pas
+      écrit.
 47. Une personne n'a plus de titre, mais reste le mandataire désigné d'un lot. Peut-on refuser d'effacer ses
     données tant que cette désignation dure ? Et si aucun autre mandataire n'est désigné ? Peut-elle
     renoncer seule, et comment ? (A5, B3)
     - **C.** C'est un refus d'effacement. La fin de la désignation est en B.
+    - **Aide.** Rien trouvé, sauf le droit commun : un mandataire peut renoncer en prévenant.
 48. La désignation d'un mandataire finit-elle d'elle-même quand le lot change de mains, dans les trois cas de
     B3 ? La procuration qu'il a donnée avant vaut-elle encore à l'assemblée ? (B3, G19)
     - **B.** La convocation et la procuration en dépendent.
+    - **Aide.** À la vente, le notaire communique le mandataire désigné (3.94 § 3). La fin automatique n'est pas
+      écrite.
 49. Le vendeur, ou le mandataire du lot, a voté entre le jour de l'acte et la confirmation de la vente. Ce vote
     est-il valable ? Le PV signé, lui, ne change pas. (A1, B3, C8)
     - **B.** La validité du vote en dépend.
+    - **Aide.** Le vote suit les quatre mois (3.92 § 3).
 50. Une personne n'a pas de titre à son nom, mais représente une société dans un titre en cours ou à venir. Peut-on
     refuser d'effacer ses données jusqu'à la fin de ce titre ? Les copropriétaires peuvent-ils être prévenus de son
     accès fermé ou de son nom corrigé, comme pour un syndic en personne ? (A5, S5, T8)
     - **C.** C'est un refus d'effacement, et une annonce sur une personne.
-51. Un syndic dont le mandat est échu garde des pouvoirs tant qu'aucun successeur n'est en fonction. Peut-on refuser
-    d'effacer ses données pendant ce temps ? (A5, M2)
+    - **Aide.** Rien trouvé.
+51. Peut-on refuser d'effacer les données d'un syndic dont le mandat est échu, tant qu'aucun successeur n'est en
+    fonction ? (A5, M2)
     - **C.** C'est un refus d'effacement.
+    - **Sans objet depuis le 27/12/2026.** Ce mandat n'est plus un titre en cours (M2) et ne retient plus rien.
 
 ## 14. Questions de comptes
 
-Mêmes groupes qu'au § 13. Presque toutes changent ce qu'une personne doit : elles sont en B.
+Mêmes groupes et mêmes niveaux qu'au § 13. Presque toutes changent ce qu'une personne doit : elles sont en B.
 
 1. Une charge compte-t-elle dès sa validation, et peut-on clore avec une charge impayée ? (C19)
    - **B.** L'écart de clôture réclamé à chacun en dépend.
+   - **Répondue le 27/12/2026.** Oui : une charge compte sans regarder la date de paiement. (Avis CNC 2012/14,
+     repère sous vingt lots)
 2. Le roulement permanent est-il la bonne base à la vente ? Faut-il en exclure l'argent reçu sans
    lot depuis la dernière clôture ? (C8)
    - **B.** Le montant rendu au vendeur et appelé à l'acheteur en dépend.
+   - **Aide.** Oui pour la base (3.94 § 5 ; pratique). L'argent reçu sans lot : rien trouvé.
 3. À la reprise, où lire le roulement permanent, et à qui rendre l'écart d'avant ? Que faire des
    travaux déjà appelés et pas encore facturés ? (C8)
    - **B.** Les montants rendus ou réclamés après la reprise en dépendent.
+   - **Aide.** Rien trouvé.
 4. L'écart des travaux peut-il attendre leur fin, sur plusieurs exercices ? Le surplus va-t-il à ceux
    qui ont été appelés, et le manque au titulaire du jour ? (C19)
    - **B.** Elle dit qui reçoit le surplus et qui paie le manque.
+   - **Aide.** Rien trouvé de belge.
 5. Une charge va-t-elle à l'exercice de sa date, ou à celui de la période qu'elle couvre ? (C19)
    - **B.** L'exercice choisi change qui paie, surtout après une vente.
+   - **Aide.** L'avis CNC 2012/14 retient la période, pour vingt lots et plus. Le modèle prend la date, choix
+     gardé par le PO le 2026-12-26.
 6. Où passe la limite entre charge ordinaire et extraordinaire, surtout pour une réparation
    urgente ? (C13)
    - **B.** La limite dit qui, du vendeur ou de l'acheteur, paie.
+   - **Répondue le 27/12/2026.** Ordinaire : les dépenses périodiques. Extraordinaire : conservation, entretien,
+     réparation et réfection décidés par l'assemblée ou le syndic, et travaux urgents. (Loi, 3.94 § 2 ; doctrine)
 7. Pour la réserve minimum, le repli sur le budget proposé convient-il, et que prendre quand
    l'exercice précédent n'est pas fini ? (C2)
    - **B.** Le montant appelé pour la réserve en dépend.
+   - **Aide.** 5 % des charges ordinaires de l'exercice précédent (3.86 § 3). Aucun repli n'est prévu.
 8. Les autres règles marquées « à confirmer par un comptable » sont-elles exactes ? (C3, C16, C19,
    C20)
    - **B.** Ces règles tiennent les soldes. La lecture des pièces des comptes est en C.
+   - **Aide.** Le minimum sous vingt lots est dans la loi (3.89 § 5, 15°). Le reste n'est pas contrôlé.
 9. L'écart d'une charge née d'un acte conservatoire ou d'un jugement se fait-il à la clôture de son
    exercice ? Une charge payée se corrige-t-elle par une note de crédit, à la date de celle-ci ? (C19)
    - **B.** L'écart réclamé à chacun en dépend.
+   - **Aide.** Une écriture corrigée doit rester lisible (AR du 12 juillet 2012, art. 6). Le reste : rien trouvé.
 10. Une vente confirmée avec une erreur : les comptes de l'ACP peuvent-ils rester tels quels, ou
     faut-il une écriture de correction, et à quelle date ? (C8)
     - **B.** Le décompte du vendeur et de l'acheteur en dépend.
+    - **Aide.** Une erreur de calcul peut se corriger même après quatre mois (doctrine). La date de l'écriture :
+      rien trouvé.
 11. Une vente confirmée après une clôture peut-elle ne se partager qu'à partir du plus ancien exercice
     ouvert ? Faut-il la clôture bloquée tant qu'une vente attend, et une reprise figée dès la première
     clôture ou la première vente ? (C8, C20)
     - **B.** Le partage entre vendeur et acheteur en dépend.
+    - **Avertir.** Rien trouvé.
 12. Quand les premiers titulaires sont corrigés, le solde de départ, les appels et les charges peuvent-ils
     passer à la bonne personne, sans toucher au roulement ? (C8)
     - **B.** Elle déplace des dettes d'une personne à une autre.
+    - **Avertir.** Rien trouvé.
 13. Une note de crédit reçue après la clôture revient-elle bien à qui avait porté la charge, même s'il a
     vendu ? (C19)
     - **B.** Elle dit à qui l'argent revient.
+    - **Aide.** Rien trouvé.
 14. Des quotités mal recopiées peuvent-elles ne se corriger que depuis le plus ancien exercice ouvert, sans
     reprendre la part de réserve déjà appelée ? (B2)
     - **B.** La part de chacun en dépend.
+    - **Avertir.** Faire corriger un calcul n'est pas limité à quatre mois (3.92 § 7 ; doctrine). Ne corriger que
+      depuis l'exercice ouvert peut être contesté.
 15. Une somme due sans appel, comme un solde de départ ou un écart de clôture, est-elle payable tout de suite,
     sans date limite ? Suffit-il de la montrer à part dans l'appel suivant ? (C19)
     - **B.** Elle dit quand la dette est à payer. La façon de la montrer, seule, serait en A.
+    - **Aide.** Les délais viennent des statuts ou de l'assemblée. Prescription : cinq ans (juge de paix, lu par
+      résumé).
 16. Un avoir se rend-il au compte d'où l'argent est venu, et à un autre sur demande confirmée ? Que garder comme
     pièce ? Pour contrôler, suffit-il au commissaire et au comptable externe de lire le montant, la date, le
     libellé, qu'une pièce existe et, pour un autre compte, que la demande a été confirmée ? (C19, T9)
     - **C.** La pièce porte un compte bancaire, donnée personnelle. Le compte où rendre l'avoir est en B.
+    - **Aide.** La pièce se garde sept ans, repère sous vingt lots. Le compte à créditer et le contrôle : rien
+      trouvé.
