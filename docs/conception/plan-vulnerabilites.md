@@ -2,6 +2,7 @@
 
 - **Statut** : structure, parts de l'architecte, de l'architecte sécurité (§ 1, 3, 4 et 5), d'AppSec (« Code » au § 2, relecture du § 3, § 7)
   du Pentester (« Produit qui tourne » au § 2, § 6) et du Veilleur mutants (ligne CWE du § 2, § 8) écrites le 2026-12-27, proposées. Ce qui dépend de Sluis ou de l'ASBL est « à convenir »
+- **Repris le 2026-12-27 par l'architecte sécurité** : alerte et règlement européen au § 5, loi belge et niveau Essential au § 6
 - **Attendu avant** : la première recette
 - **Modèle** : `bmad/livrables/plan-vulnerabilites.template.md` du dépôt Foyer
 - **Voir aussi** : [architecture](architecture.md), [sécurité](securite.md), [SECURITY.md](../../SECURITY.md),
@@ -159,7 +160,7 @@ remplace la dépendance, ou on accepte par écrit avec une date.
 | La personne qui a signalé | aux délais de [SECURITY.md](../../SECURITY.md) | qui maintient KoproGo | reçu, confirmé ou non, corrigé |
 | Qui exploite : Sluis | dès qu'une faille haute ou critique est confirmée | qui maintient KoproGo, par un canal privé à convenir | la version touchée, ce qui protège en attendant, la date du correctif |
 | Les ACP | quand leurs données ou leurs gestes ont pu être touchés | à convenir avec l'ASBL | ce qui s'est passé, ce qui est touché, quoi faire. Une annonce dans KoproGo, et un papier pour qui n'a pas de courriel |
-| Tout le monde | une fois le correctif livré | qui maintient KoproGo | les notes de version et l'avis publié |
+| Tout le monde | une fois le correctif **en service** chez qui exploite, et pas seulement livré : la page « à propos » montre à tous le commit qui tourne | qui maintient KoproGo | les notes de version et l'avis publié |
 | Le projet | chaque revue | qui maintient KoproGo | le nombre de failles par gravité, les délais tenus ou non, les acceptations à revoir. Aucune faille ouverte n'est décrite |
 
 ### Une fuite de données personnelles (RGPD) [8]
@@ -176,13 +177,26 @@ remplace la dépendance, ou on accepte par écrit avec une date.
 notifie ; où se tient le registre ; un essai de l'alerte. L'état de l'ASBL est à vérifier. En Belgique, l'autorité est l'Autorité de protection des
 données : sa page de notification reste à relire.
 
+**La chaîne d'alerte**, proposée par l'[analyse de protection des données](protection-des-donnees.md#une-violation-de-données). À mettre au contrat, à essayer
+avant la première donnée réelle. Rien n'est tenu aujourd'hui.
+
+| De | Vers | Quand | Quoi |
+|---|---|---|---|
+| Sluis | l'ASBL | vingt-quatre heures au plus (proposé, à convenir) | le fait, sans juger du risque |
+| l'ASBL | chaque ACP touchée | vingt-quatre heures au plus (proposé, à convenir) | les faits, un projet de notification, qui appeler |
+| l'ACP, ou l'ASBL en son nom si le contrat le dit | l'Autorité de protection des données | 72 heures après l'avoir su (article 33) | sauf si le risque est peu probable |
+| l'ACP, avec l'ASBL | les personnes | meilleurs délais, si le risque est élevé (article 34) | ce qui s'est passé, quoi faire, par papier au besoin |
+
 ### Le règlement européen sur la cyberrésilience (CRA)
 
 - Un logiciel libre que son fabricant ne monétise pas est hors du règlement, selon la Commission [9].
 - Une personne morale qui soutient durablement un logiciel libre destiné à des activités commerciales peut être « intendant de logiciels ouverts », avec des devoirs plus
   légers (article 24) [10].
-- Les fabricants signalent les failles exploitées depuis le 11 septembre 2026 [11]. La date pour les intendants n'est pas la même selon les
-  commentaires lus : **non vérifiée**.
+- Les fabricants signalent les failles exploitées et les incidents graves depuis le 11 septembre 2026 : alerte sous 24 heures, détail sous 72 heures [11].
+- **Les intendants auront ces devoirs à partir du 11 décembre 2027**, avec le reste du règlement (articles 24 et 71 [21]). La Commission et l'ENISA le lisent
+  ainsi, d'après un cabinet [22]. D'autres commentaires donnent la date des fabricants : à reposer si un avis officiel change.
+- Aucune amende ne vise un intendant (article 64, § 10) [21].
+- **Proposé au PO, à confirmer (V-6)** : se conduire déjà comme un intendant. Ce plan, le canal privé et les délais en sont l'essentiel.
 - **Aujourd'hui** : rien n'est livré et rien n'est vendu, donc aucun de ces devoirs ne semble s'appliquer. À reposer avec l'ASBL avant la première
   version, et dès qu'un service payant s'ajoute autour de KoproGo.
 
@@ -196,13 +210,33 @@ données : sa page de notification reste à relire.
 | Autre canal | le courriel d'alerte est donné | envoyer un message d'essai et noter le jour. **Pas vérifié** |
 | Délais | clairs, et les mêmes qu'au § 4 | rien |
 | Recours | le Centre pour la cybersécurité Belgique (CCB) est nommé | rien |
-| Publication | « après le correctif, ou 90 jours d'un commun accord » | la loi belge demande aussi l'accord du CCB avant toute publication par qui cherche, selon un cabinet [19]. À dire dans `SECURITY.md` |
+| Publication | la loi demande à qui cherche une faille l'accord du CCB avant toute divulgation publique [24] | fait : écrit dans `SECURITY.md`, avec les délais de 24 et 72 heures |
 | Ce qu'on a le droit d'essayer | rien n'est à essayer aujourd'hui | avant la première release : dire la cible permise, ou qu'il n'y en a aucune, et qu'une personne de bonne foi qui suit ces règles ne sera pas poursuivie. **Au PO** |
 
-Selon la même source, qui cherche une faille agit sans intention de nuire, ne va pas plus loin que nécessaire, et prévient le CCB au plus vite et l'exploitant
-au plus tard au même moment. C'est l'avis d'un cabinet sur la loi de 2023. **Non vérifié** : le texte en vigueur, et la page du CCB, qui n'a pas pu être lue.
+**Ce que demande la loi du 26 avril 2024, articles 22 et 23**, lue à la source le 2026-12-27 [24]. Lecture de non-juriste. Qui cherche une faille :
+
+- agit sans intention frauduleuse ni volonté de nuire ;
+- signale en bref, sans délai et au plus tard **24 heures** après la découverte, au responsable du système **et** au CCB, le CSIRT national ;
+- donne le rapport complet au plus tard **72 heures** après la découverte ;
+- ne va pas au-delà du nécessaire et du proportionné ;
+- ne publie rien sans l'accord du CCB.
+
+Certains systèmes, comme ceux de la justice, demandent en plus un accord écrit d'avance. La page du CCB n'a pas pu être lue par l'outil : à relire par une personne.
 
 Un signalement confirmé suit la même suite qu'un constat d'essai : [règles d'engagement](tests-intrusion.md#après-pour-chaque-constat).
+
+### Pourquoi viser CyberFundamentals « Essential »
+
+Une **cible**, pas un acquis. Le PO la confirme (V-5). L'analyse complète est dans la [conformité](conformite.md#niveau-cyberfundamentals).
+
+- **Ce n'est pas une obligation.** Aucun acteur connu n'entre dans NIS2 à ce jour.
+- **La menace le justifie** : comptes bancaires, votes, dettes, adresses de voisins, plusieurs ACP sur un même service, preuves qui servent en justice. Une
+  attaque réussie toucherait l'argent de personnes qui n'ont pas choisi l'outil.
+- **Ce qui manque** : une seule personne maintient KoproGo. Essential porte aussi sur des personnes et des procédures. Le niveau ne s'annonce donc pas.
+- **Le chemin** : les mesures clés avant toute donnée réelle ; le reste avant la release, écart par écart, chacun avec sa raison écrite.
+- **Trois parts**, à convenir : Sluis pour la plateforme, le projet pour le produit, l'ASBL pour les personnes et les règles. Personne ne coche pour un autre.
+- L'autoévaluation remplie reste **hors du dépôt public**. On n'écrit jamais « conforme » ni « certifié ».
+- Partir de la version 2025 : celle de 2023 s'arrête le 18 avril 2027, d'après un organisme de certification [23].
 
 ## 7. Automatiser
 
@@ -355,5 +389,9 @@ Lues le 2026-12-27.
 16. CISA : [failles exploitées](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 17. GitHub : [copie privée temporaire](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/collaborating-in-a-temporary-private-fork-to-resolve-a-repository-security-vulnerability)
 18. GitHub : [signalement privé, et qui est prévenu](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository)
-19. DLA Piper : [recherche de failles et droit belge](https://www.dlapiper.com/en-br/insights/publications/2023/06/ethical-hacking-is-now-allowed-under-belgian-law), avis d'un cabinet, 2023
+19. Remplacée par la source 24. DLA Piper : [recherche de failles et droit belge](https://www.dlapiper.com/en-br/insights/publications/2023/06/ethical-hacking-is-now-allowed-under-belgian-law), avis d'un cabinet, 2023
 20. MITRE : [CWE](https://cwe.mitre.org/) et [CAPEC](https://capec.mitre.org/), par l'index de Foyer (`tools/cwe/donnees/index.json`)
+21. CRA, [règlement (UE) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj), articles 24, 64 et 71, d'après la [conformité](conformite.md)
+22. [Date des signalements pour les intendants](https://www.anwalt.de/rechtstipps/cyber-resilience-act-reporting-for-open-source-software-stewards-11-september-2026-or-11-december-2027-282162.html), avis d'un cabinet, lu par résumé
+23. Brand Compliance : [passage de CyberFundamentals 2023 à 2025](https://brandcompliance.com/en/docs/transition-cyberfundamentals-2023-2025/), lu par résumé
+24. Belgique : [loi du 26 avril 2024](https://www.ejustice.just.fgov.be/eli/loi/2024/04/26/2024202344/justel), articles 22 et 23, texte officiel

@@ -40,16 +40,31 @@ and a person in charge, in writing, and you are told all three.
 One person maintains KoproGo. If nobody answers within 5 working days, write to
 the other channel above, then to the
 [Centre for Cybersecurity Belgium](https://ccb.belgium.be/cert/vulnerability-reporting-ccb),
-the national coordinator. You do not have to wait for us to contact it: Belgian
-law sets conditions for researchers, described on that page, and reporting to the
-CCB is part of them.
+the national coordinator. Do not wait for us before you contact it: see below.
+
+### What Belgian law asks of you
+
+Belgian law protects people who look for vulnerabilities, under conditions
+([Act of 26 April 2024](https://www.ejustice.just.fgov.be/eli/loi/2024/04/26/2024202344/justel),
+articles 22 and 23). In short:
+
+- act without any intent to defraud or to harm;
+- send a short notice **without delay, and within 24 hours of the discovery**, to
+  us **and** to the CCB;
+- send the full report to both within **72 hours of the discovery**;
+- do nothing beyond what is necessary and proportionate to show the problem;
+- publish nothing without the agreement of the CCB.
+
+These delays are yours, not ours: a first notice may be incomplete. This is a
+summary, not legal advice. The text of the law prevails.
 
 ### Disclosure
 
-- Nothing is published before the fix: no detail in an issue, a commit message or
-  a CI log. Until then the public repository carries at most a reference number.
-- The details are published with the release notes after the fix, or 90 days after
-  your report if we both agree. You are credited if you want to be.
+- Nothing is published before the fix is in service: no detail in an issue, a
+  commit message or a CI log. Until then the public repository carries at most a reference number.
+- The details are published once the fix is in service. If it is not after 90 days,
+  we discuss a date with you. In both cases, you also need the agreement of the
+  CCB before you publish. You are credited if you want to be.
 - If personal data was exposed, the people concerned and the data protection
   authority are informed first, as the GDPR requires.
 
@@ -57,3 +72,7 @@ CCB is part of them.
 
 There is nothing to test on `main` yet. Do not test any public demonstration
 site, do not read or keep the data of others, and do not degrade a service.
+
+**To be confirmed** by the product owner before the first release: which target may
+be tested, if any, and a commitment not to take legal action against people who
+follow these rules in good faith. Until then, nothing here grants permission to test.
