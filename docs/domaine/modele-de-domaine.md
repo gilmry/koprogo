@@ -48,6 +48,9 @@ Partout dans ce modèle, « à confirmer par un juriste » ou « par un comptabl
 - KoproGo aide à la conformité et ne la garantit pas. L'outil bloque, avertit ou aide : voir les
   [trois niveaux](#une-aide-pas-une-garantie).
 - Un mandat de syndic échu ne donne plus aucun pouvoir, sauf remettre le dossier (M2, M3).
+- L'effacement d'un syndic échu attend la remise du dossier (A5).
+- Une erreur découverte après une clôture ne rouvre pas l'exercice : une écriture corrective s'ajoute dans
+  l'exercice ouvert (C19).
 
 ## 1. L'idée
 
@@ -183,6 +186,17 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
     2026-12-27, pour l'alerte) Elle part 90 jours avant le dernier jour, ou à l'inscription d'un mandat
     plus court. Elle ne part pas si le titre du syndic suivant est déjà inscrit. Le lendemain du dernier
     jour, les copropriétaires sont prévenus que le mandat est échu. (Décidé par délégation du PO)
+  - **Tenir l'assemblée avant le dernier jour.** Le mandat ne se prolonge pas jusqu'à l'assemblée suivante : il
+    faut un renouvellement exprès. (Loi, 3.89 § 1er) L'alerte dit donc de tenir l'assemblée avant le dernier jour.
+    Si le syndic prépare une assemblée qui tombe après, la préparation de la convocation montre la date de fin de
+    son mandat. C'est une information : elle ne bloque rien et n'est pas un des avertissements du § 13. (Décidé
+    par délégation du PO)
+  - **Limite de la 0.1.0, assemblée tombée après le dernier jour.** Le syndic échu ne la tient pas dans KoproGo,
+    et personne ne la tient à sa place. Une nouvelle assemblée se convoque selon M7, ou le juge désigne un syndic
+    provisoire (M8). (Décidé par délégation du PO)
+  - **Assemblée tenue avant, PV signé pas encore déposé.** Un administrateur dépose ce PV comme preuve du titre
+    qu'il donne, et un autre administrateur inscrit ce titre. Une fois en fonction, le nouveau syndic dépose le PV
+    dans l'assemblée. (Déduit de T10, S1 et G19)
   - **S'il a un lot**, il garde ses droits de copropriétaire (T3), et peut convoquer à ce titre selon M7.
     (Déduit de T3 et M7)
 - **M3.** **Remettre le dossier** est un devoir, dans les trente jours de la fin du mandat. (Loi, 3.89 § 5,
@@ -191,7 +205,8 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
     déclarer la remise. Rien de ce qui suit la fin du mandat ne se lit. (Déduit de M6)
   - **Combien de temps** : jusqu'à la remise. Les trente jours sont le délai du devoir : passés, le retard
     s'affiche, et la remise reste possible (M6). La loi ne dit pas quand cet accès finit : question 3 du
-    § 13, toujours ouverte.
+    § 13, toujours ouverte. Tant que la remise d'un mandat échu n'est pas déclarée, les données du syndic ne
+    s'effacent pas (A5).
 - **M4.** Une ACP a au plus un syndic à la fois. (Proposé) L'assemblée peut lui
   adjoindre un syndic provisoire, pour une durée ou des fins déterminées. (Loi, 3.89
   § 7)
@@ -373,9 +388,13 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     mandataire prend effet, ou une fois la désignation finie (B3). Un titre ou une désignation dont le jour
     d'effet est à venir le retient comme s'il était en cours. Représenter une société (T8) dans un titre en
     cours ou à venir le retient comme un titre à son nom ; une fois ce titre fini, ou une autre personne
-    nommée à sa place, il passe. Un mandat de syndic échu n'est plus un titre en cours et ne
-    retient rien. (Déduit de M2) Le refus dit laquelle des deux raisons joue : un titre, y compris de
-    représentant, ou une désignation comme mandataire d'un lot. (Décidé par délégation du PO, à confirmer par un juriste)
+    nommée à sa place, il passe. (Décidé par délégation du PO, à confirmer par un juriste)
+    - **Syndic échu** : son mandat n'est plus un titre en cours (M2), mais l'effacement attend qu'il ait déclaré la
+      remise du dossier (M3), même si un nouveau syndic est en fonction. (PO, 2026-12-27, à confirmer par l'ASBL
+      avant toute donnée réelle) Pour une société, cela vaut pour la personne qui la représentait. (Déduit de T8)
+    - **Le refus** dit laquelle des trois raisons joue : un titre, y compris de représentant ; une désignation
+      comme mandataire d'un lot ; un dossier à remettre. Pour la troisième, il dit aussi que l'effacement passera
+      une fois la remise déclarée. (Décidé par délégation du PO, à confirmer par un juriste)
   - **Ce qui reste après un effacement** : réussi, la réponse le dit, avec la raison. Le nom écrit dans un
     PV reste : le PV est un acte validé (A1), et la question est posée au juriste. (Décidé par délégation du
     PO, à confirmer par un juriste)
@@ -422,7 +441,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
 Toute saisie validée du démarrage a un chemin de correction ou une limite écrite. À défaut d'une règle
 propre, elle se corrige par une nouvelle inscription de même nature, qui cite celle qu'elle remplace, sa
 pièce et un motif (A2). Un exercice clos n'en change jamais. (Gardé par le PO le
-2026-12-26, à confirmer par un comptable)
+2026-12-26, à confirmer par un comptable) Pour les quotités et les titulaires, une écriture corrective
+s'ajoute dans l'exercice ouvert (C19).
 
 | Saisie | Chemin | Jusqu'à quand | Règle |
 |---|---|---|---|
@@ -431,8 +451,8 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Gardé par le PO 
 | Courriel ou adresse d'une personne | l'administrateur, puis la personne | avant, puis après l'ouverture du compte | A5 |
 | Nom d'une personne, mal écrit | la commande du serveur corrige l'orthographe sur la fiche | toujours ; les actes validés et les PV gardent le nom d'alors | A5, S5 |
 | Mauvaise personne, ou nature fausse | une autre fiche, puis son titre ou son lot corrigé | comme ce titre ou ce lot | A5, C8 |
-| Lot, nature, quotités, total, date d'effet | le brouillon se corrige ; validé, un autre acte de base, même pièce, qu'un autre administrateur valide après le premier titre de syndic ; les titulaires restent | toujours, depuis le plus ancien exercice ouvert | B2 |
-| Premiers titulaires, droits, parts | constat de correction | première clôture ou premier transfert du lot, puis transfert rectificatif | C8 |
+| Lot, nature, quotités, total, date d'effet | le brouillon se corrige ; validé, un autre acte de base, même pièce, qu'un autre administrateur valide après le premier titre de syndic ; les titulaires restent | toujours, depuis le plus ancien exercice ouvert ; avant, par une écriture corrective | B2, C19 |
+| Premiers titulaires, droits, parts | constat de correction | première clôture ou premier transfert du lot, puis transfert rectificatif et écriture corrective | C8, C19 |
 | Titulaires oubliés sur un lot | l'administrateur les inscrit, annoncé à tous après le premier titre de syndic ; pour un lot ajouté à l'acte de base depuis ce titre, un constat du syndic ; aucun appel ne part avant | toujours | B2, C8 |
 | Mandataire d'un lot | nouvelle désignation, sur l'écrit des titulaires, annoncée à chacun d'eux | toujours ; les appels déjà envoyés restent | B3 |
 | Titre d'un syndic, d'un conseiller, d'un commissaire ou d'un comptable | le clore pour « erreur de saisie », puis inscrire le bon | toujours ; les actes faits sous ce titre restent | A1, T10 |
@@ -493,9 +513,19 @@ pièce et un motif (A2). Un exercice clos n'en change jamais. (Gardé par le PO 
   - **Erreur de saisie** : si l'acte inscrit ne dit pas ce que dit sa pièce, l'administrateur en inscrit un
     autre, avec la même pièce et un motif, sans décision ni nouvel acte authentique. Tous les
     copropriétaires en sont prévenus. Il vaut depuis le premier jour du plus ancien exercice ouvert. Les
-    appels envoyés, les transferts confirmés et les votes restent : la clôture corrige la part ordinaire
-    hors réserve, pas la part de réserve. Un lot saisi en trop ne se retire plus dès qu'un montant est
-    inscrit à son nom. (Décidé par délégation du PO)
+    appels envoyés, les transferts confirmés et les votes restent. Un lot saisi en trop ne se retire plus dès
+    qu'un montant est inscrit à son nom. (Décidé par délégation du PO)
+    - **Exercices clos** : ils ne bougent pas. Si les quotités étaient mal recopiées, une écriture corrective
+      rend ou réclame à chacun la différence (C19). (PO, 2026-12-27, à confirmer par un comptable)
+    - **Exercices ouverts** : la clôture corrige la part ordinaire hors réserve. La part de réserve et les frais
+      extraordinaires déjà appelés se corrigent par la même écriture corrective. (Décidé par délégation du PO, à
+      confirmer par un comptable)
+    - **Roulement** rendu et appelé à une vente déjà confirmée : il ne se recalcule pas, limite de la 0.1.0.
+      (Décidé par délégation du PO, à confirmer par un comptable)
+  - **Décision votée, acte pas encore inscrit.** Quand l'assemblée change les quotités ou la répartition des
+    charges, le produit calcule sur l'acte de base inscrit. La décision se montre « votée, en attente de l'acte ».
+    Tant que l'acte modificatif manque, un avertissement s'affiche avant l'envoi d'un appel (§ 13). (Décidé par
+    délégation du PO, à confirmer par un juriste)
   - **États.** Un acte validé dit le jour de sa validation et la personne qui l'a validé, à qui lit cet acte
     (A3). Si sa date d'effet est à venir, il est « validé, pas encore en effet », et l'ancien acte vaut
     jusque-là. L'ancien devient « remplacé » le jour où le nouveau prend effet, ou à la validation si ce jour
@@ -831,8 +861,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       délégation du PO)
     - **Ensuite, limite de la 0.1.0.** Un transfert rectificatif, comme pour un mauvais acheteur, inscrit
       la bonne personne au jour de son acte ou, si cet acte n'est pas après la reprise, au jour du
-      constat. Le roulement change alors de main. (Décidé par délégation du PO) L'argent d'avant se règle
-      entre les personnes. (Décidé par délégation du PO, à confirmer par un comptable)
+      constat. Le roulement change alors de main. (Décidé par délégation du PO) Le solde de départ, les
+      charges et les appels d'avant passent à elle par une écriture corrective (C19). Si le lot a changé de
+      mains depuis la reprise, ils ne passent pas : ils se règlent entre les personnes. (Décidé par délégation du
+      PO, à confirmer par un comptable)
     - **Pendant l'attente.** Une correction à confirmer retient la clôture (C20) et tout transfert du même
       lot. (Décidé par délégation du PO)
     - **Ce que lit la personne remplacée.** Sans autre titre, elle n'a plus accès à l'ACP. Elle lit ses
@@ -859,14 +891,13 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     suite », avec un motif. Plus rien n'est à confirmer, et la clôture n'attend plus (C20). La vente reste
     ouverte : un nouveau constat reste possible. (Décidé par délégation du PO)
   - **Acte appris après une clôture.** Il se constate et se confirme quand même, et l'acheteur est
-    titulaire au jour de l'acte. Mais un exercice clos ne change jamais : ses charges, son écart et ses
-    appels, payés ou non, restent à celui qui était inscrit à la clôture. Le partage commence au premier
-    jour du plus ancien exercice ouvert, ou au jour de la jouissance s'il vient après. Seuls les appels
-    des exercices ouverts passent à l'acheteur. Le roulement permanent change de main une seule fois :
-    l'écriture va dans le plus ancien exercice ouvert et cite la date de l'acte. Vendeur et acheteur
-    règlent la partie close entre eux. Cela vaut aussi pour un acte rectificatif, et quand la jouissance
-    et l'acte tombent dans deux exercices. (Décidé par délégation du PO, à confirmer par un juriste et
-    par un comptable)
+    titulaire au jour de l'acte. (Décidé par délégation du PO) L'exercice clos ne change pas. Ce que
+    l'acheteur devait pour cet exercice, selon C13, passe du vendeur à lui par une écriture corrective
+    (C19). (PO, 2026-12-27, à confirmer par un comptable) Le vendeur et l'acheteur arrivent ainsi au même solde
+    que si la vente avait été connue à temps. Dans les exercices ouverts, les appels et le partage suivent C13.
+    Le roulement permanent change de main une seule fois : l'écriture va dans le plus ancien exercice ouvert
+    et cite la date de l'acte. Cela vaut aussi quand la jouissance et l'acte tombent dans deux exercices.
+    (Décidé par délégation du PO, à confirmer par un juriste et par un comptable)
   - **Charge datée d'un exercice clos, inscrite dans un exercice ouvert (C19).** Elle suit C13 à sa vraie
     date ou sur sa vraie période, même si elle est d'avant ce premier jour. Une note de crédit suit la
     charge qu'elle corrige (C19). (Décidé par délégation du PO, à confirmer par un comptable)
@@ -875,9 +906,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     été corrigée et tombe désormais ce jour-là ou après, même refus qu'au constat. (Décidé par délégation
     du PO)
   - **Dans l'ordre des actes.** Un transfert daté d'avant le début de la détention en cours est refusé.
-    (Décidé par délégation du PO) Un acte plus ancien, oublié, ne s'inscrit donc plus : limite de la
-    0.1.0, réglée entre les personnes. Pour les premiers titulaires, c'est la date de la reprise
-    qui compte ou, pour un lot créé ensuite, l'effet de l'acte qui le crée. (Décidé par délégation du PO)
+    (Décidé par délégation du PO) Un acte plus ancien, oublié, ne s'inscrit donc plus, même par une écriture
+    corrective : limite de la 0.1.0, réglée entre les personnes. Pour les premiers titulaires, c'est
+    la date de la reprise qui compte ou, pour un lot créé ensuite, l'effet de l'acte qui le crée. (Décidé par délégation du PO)
   - **Assemblée inscrite après le constat.** Si elle s'est tenue entre le compromis et l'acte (C13), le
     constat ne dit rien de la procuration pour elle. La confirmation est refusée et nomme l'assemblée par
     son jour. Le syndic remplace le constat. Toute autre assemblée ne bloque pas. (Décidé par délégation
@@ -885,12 +916,21 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Mauvais acheteur ou mauvais droits, après la confirmation.** Le syndic constate un nouveau
     transfert sans compromis, avec l'acte rectificatif comme pièce, et l'administrateur le confirme.
     Il part des titulaires inscrits et prend effet au jour de cet acte rectificatif, comme tout
-    transfert. Ce qui a été voté ou appelé avant ce jour ne se refait pas. (Décidé par délégation du
-    PO, à confirmer par un juriste)
-  - **Limite de la 0.1.0.** Après la confirmation, une erreur sur la date de l'acte, le compromis, la
-    jouissance ou la procuration ne se corrige pas dans le produit. Elle se règle entre les parties,
-    et les comptes de l'ACP ne changent pas. (Décidé par délégation du PO, à confirmer par un juriste
-    et par un comptable)
+    transfert. Les votes d'avant ce jour restent. (Décidé par délégation du PO, à confirmer par un juriste)
+    Les charges et les appels depuis l'acte d'origine passent à la bonne personne, par une écriture corrective
+    (C19). Si la personne à qui les appels s'adressent (C5) reste titulaire, aucun montant ne bouge. (Décidé par
+    délégation du PO, à confirmer par un juriste et par un comptable)
+  - **Vente confirmée avec une erreur** sur la date de l'acte, le compromis, la jouissance ou la procuration. Le
+    transfert confirmé ne se modifie pas (A1). Le syndic constate la correction, avec la pièce et un motif. Un
+    administrateur la confirme, avec les mêmes limites que pour tout constat. Les montants changent par une
+    écriture corrective (C19). (PO, 2026-12-27, pour l'écriture ; le chemin est décidé par délégation du PO, à
+    confirmer par un comptable)
+    - **Ce qui reste** : les titulaires, les votes et les actes déjà faits. La bonne date se lit à côté de
+      l'ancienne. (Décidé par délégation du PO, à confirmer par un juriste)
+    - **Dates admises** : après la reprise, après le transfert précédent du lot et avant le suivant. Sinon, la
+      correction est refusée. (Décidé par délégation du PO)
+    - **Pendant l'attente**, elle retient la clôture (C20) et tout transfert du même lot. (Décidé par délégation
+      du PO)
   - **Le vendeur** qui n'a plus de lot lit encore son seul décompte. Le reste de l'ACP lui est
     fermé. (Décidé par délégation du PO) Son solde reste le sien, à part de celui du nouveau
     titulaire. S'y ajoutent encore ses paiements, ses remboursements et, à la clôture, son écart
@@ -901,8 +941,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     délégation du PO, à confirmer par un comptable)
   - **Un appel ordinaire parti trop tard au nom du vendeur.** Envoyé le jour de l'acte ou après,
     parce que la vente n'était pas encore confirmée, il passe à l'acheteur à la confirmation, si son
-    exercice est encore ouvert. Si le vendeur l'avait payé, cela devient son avoir.
-    (Décidé par délégation du PO, à confirmer par un comptable) Pour des frais extraordinaires, voir C13.
+    exercice est encore ouvert. Sinon, l'écriture corrective en tient compte (C19). Si le
+    vendeur l'avait payé, cela devient son avoir. (Décidé par délégation du PO, à
+    confirmer par un comptable) Pour des frais extraordinaires, voir C13.
 - **C9.** Sous vingt lots, la comptabilité simplifiée suffit. À partir de vingt, le
   plan comptable normalisé est obligatoire. (Loi, 3.89 § 5, 15°)
 - **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
@@ -960,9 +1001,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     confirmer par un juriste)
   - **Ce que chacun lit.** Vendeur et acheteur lisent, chacun dans son décompte, les dates retenues
     pour leur calcul et, pour chaque assemblée tenue entre le compromis et l'acte, la procuration
-    retenue. Si un exercice était déjà clos à la confirmation, ils lisent aussi lequel, et le jour où le
-    partage commence (C8). Les deux lisent la même chose. Chaque part de charge porte la date de la
-    charge, et sa période si elle en a une. (Décidé par délégation du PO) Aucun ne lit ce que
+    retenue. Si un exercice était déjà clos à la confirmation, ils lisent aussi lequel, et chacun lit sa ligne
+    d'écriture corrective (C19). Pour les dates et les procurations, les deux lisent la même
+    chose. Chaque part de charge porte la date de la charge, et sa période si elle en a une. (Décidé par délégation du PO) Aucun ne lit ce que
     l'autre doit ou a payé. (Décidé par délégation du PO, à confirmer par un juriste)
   - **Procuration à vérifier.** Au constat, le produit compare la procuration déclarée à celles
     inscrites pour cette assemblée (G19). Un écart est signalé et ne bloque rien : le calcul suit la
@@ -1020,10 +1061,38 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Note de crédit ou charge tardive sur un exercice clos.** Elle s'inscrit dans le plus ancien exercice
     ouvert. La note cite la charge qu'elle corrige et en garde la date ou la période : elle revient à qui
     avait porté cette charge. (Décidé par délégation du PO, à confirmer par un comptable) Si cette charge
-    est dans un exercice clos, la note reprend donc ses parts telles que la clôture les a faites, même
-    quand une vente a été apprise après (C8). Une note sur une charge de la réserve remonte la réserve et
+    est dans un exercice clos, la note reprend donc ses parts telles que la clôture les a faites, ou telles
+    qu'une écriture corrective les a corrigées. Une note sur une charge de la réserve remonte la réserve et
     ne va à personne. Les notes d'une charge ne dépassent jamais son montant. (Décidé par délégation
     du PO)
+  - **Écriture corrective.** Une erreur découverte après une clôture ne rouvre pas l'exercice. Une écriture de
+    correction s'ajoute, personne par personne, dans le plus ancien exercice ouvert. Elle cite l'erreur
+    d'origine. (PO, 2026-12-27, à confirmer par un comptable)
+    - **Quand** : une vente apprise après une clôture, une vente confirmée avec une erreur (C8), des quotités mal
+      recopiées (B2). (PO, 2026-12-27) Aussi un mauvais acheteur, ou de mauvais premiers titulaires (C8). (Décidé
+      par délégation du PO)
+    - **Qui** : le produit calcule, personne ne saisit de montant. Pour une vente ou des titulaires, le syndic
+      prépare par son constat et un administrateur confirme (C8). Pour des quotités, un administrateur écrit l'acte
+      corrigé et un autre le valide (B2). L'écriture naît de cette confirmation. L'administrateur lit la pièce, les
+      personnes et les dates, jamais les montants (S1). (Décidé par délégation du PO)
+    - **Calcul** : pour chaque exercice clos, ce que chacun aurait porté avec les bonnes données (C4, C13), moins
+      ce que les comptes lui ont laissé. Cela couvre les charges, les frais extraordinaires et la part de réserve.
+      Pour une vente, le roulement rendu et appelé se recalcule aussi si sa date change. Rien ne remonte avant la
+      reprise. (Décidé par délégation du PO, à confirmer par un comptable)
+    - **Effet** : une ligne par personne et par lot, en plus ou en moins. Les lignes font zéro ensemble, au centime
+      (C4, C13). Seuls les soldes changent : ni la trésorerie, ni le roulement, ni la réserve. L'égalité tient.
+      Une ligne en moins est une somme due sans appel. Une ligne en plus se déduit de ce que la personne doit ; le
+      reste est un avoir. (Décidé par délégation du PO, à confirmer par un comptable)
+    - **Vendeur parti** : sa ligne entre dans son solde, à part de celui de l'acheteur, et il la lit dans son
+      décompte (C8). S'il lui revient de l'argent, il est remboursé comme pour tout avoir. S'il doit, l'ACP le lui
+      réclame, à lui. Une fiche effacée garde sa ligne, sous son identifiant (A5). (Décidé par délégation du PO, à
+      confirmer par un comptable)
+    - **Prévenir** : chaque personne qui a une ligne est prévenue. Elle lit l'exercice, l'erreur citée et sa ligne,
+      jamais celle d'une autre. (Décidé par délégation du PO)
+    - **Écriture elle-même fausse** : elle reste. Une nouvelle correction, par le même chemin, en ajoute une autre
+      qui la cite (A1). (Décidé par délégation du PO)
+    - **Ce qu'elle ne couvre pas** : une reprise figée et un acte plus ancien oublié (C8). L'accord contraire entre
+      vendeur et acheteur reste entre eux (C13). (Décidé par délégation du PO)
   - **Le solde d'un lot** est son solde de départ, plus ce qu'il a payé, moins ce qu'on lui a
     appelé. Il se tient par lot et par titulaire. (Décidé par délégation du PO, à confirmer par un
     comptable) Quand un lot a changé de mains, chacun de ses paiements et remboursements dit
@@ -1116,8 +1185,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - Un constat dont l'acte tombe après la fin de l'exercice, mais au plus tard le jour de la clôture, la
     retient aussi : un manque de travaux se demande au titulaire de ce jour-là (C19). (Décidé par
     délégation du PO, à confirmer par un comptable)
-  - Une correction des premiers titulaires qui attend sa confirmation la retient aussi : la clôture la
-    rendrait impossible (C8). Sans reprise inscrite, on ne clôt pas non plus (C8). (Décidé par délégation
+  - Une correction des premiers titulaires, ou d'une vente confirmée, qui attend sa confirmation la retient
+    aussi (C8). Sans reprise inscrite, on ne clôt pas non plus (C8). (Décidé par délégation
     du PO)
   - Seul un constat inscrit la retient. Une vente connue, mais pas encore constatée, ne la retient pas.
     (Déduit de C8)
@@ -1168,9 +1237,18 @@ décembre au nom de Nadia, qui l'a payé.
 | Clôture de 2027 | 160,00 | 0,00 |
 | Confirmation | 1 144,00 | -984,00 |
 
-Nadia garde les 160,00 € de 2027 et ses appels de cette année-là. Elle reçoit 480,00 € de roulement et
-504,00 € pour l'appel de 2028, qu'Ida doit à sa place. Confirmée le 10 mars, avant la clôture, la vente
-aurait donné 164,38 € à Nadia et 4,38 € à payer à Ida pour 2027 (C13).
+À la confirmation, Nadia reçoit 480,00 € de roulement et 504,00 € pour l'appel de 2028, qu'Ida doit à sa
+place. L'écriture corrective de 2027 (C19) s'ajoute aussitôt :
+
+| Écriture corrective, en € | Nadia | Ida |
+|---|---:|---:|
+| Deux appels de 2027 partis après l'acte, payés par Nadia | 1 008,00 | -1 008,00 |
+| Écart de charges de 2027 | 4,38 | -4,38 |
+| Solde après l'écriture | 2 156,38 | -1 996,38 |
+
+Ses lignes font zéro : trésorerie, lots, roulement et réserve ne bougent pas. Confirmée le 10 mars, avant la
+clôture, la vente aurait donné 164,38 € à Nadia et 4,38 € à payer à Ida pour 2027 (C13), et les mêmes soldes à
+la fin.
 
 **Les premiers titulaires corrigés (C8).** À la reprise, 14 975,00 € en banque et 25,00 € dus pour A2. Ida
 est inscrite par erreur à la place de Nadia. L'appel du premier trimestre est parti, et Ida a tout payé :
@@ -1362,7 +1440,7 @@ chaque annonce est dans sa règle. Sans date dans la dernière colonne, l'annonc
 | Titre terminé, au vendeur | « Vous n'êtes plus titulaire du lot A2 depuis le 15 juin 2027. Votre décompte reste à lire. » | aucune |
 | Titre terminé | « Le mandat de syndic de Bruno Exemple a pris fin le 31 mars 2027. » | aucune |
 | Titre terminé, erreur de saisie | « Le titre de syndic de Bruno Exemple a été clos le 12 avril 2027 : il était mal saisi. Les actes faits sous ce titre restent. » | aucune |
-| Mandat bientôt échu | « Le mandat de syndic de Bruno Exemple se termine le 31 mars 2028. Sans nouveau syndic, plus aucun paiement ne partira ensuite. L'assemblée doit en nommer un avant cette date. » | le dernier jour du mandat, ou l'inscription du syndic suivant |
+| Mandat bientôt échu | « Le mandat de syndic de Bruno Exemple se termine le 31 mars 2028. Sans nouveau syndic, plus aucun paiement ne partira ensuite. L'assemblée doit se tenir et en nommer un avant cette date. » | le dernier jour du mandat, ou l'inscription du syndic suivant |
 | Mandat échu | « Le mandat de syndic de Bruno Exemple s'est terminé le 31 mars 2028, sans successeur. Aucun paiement ne peut partir avant qu'un syndic soit en fonction. » | l'entrée en fonction d'un syndic |
 | Preuve manquante | « Il manque l'assurance de Claire Exemple, syndic. » | la preuve déposée |
 | Preuve manquante, Banque-Carrefour | « La Banque-Carrefour des Entreprises nomme encore Bruno Exemple. Le syndic en titre est Claire Exemple. » | la fin de l'écart (M20) |
@@ -1385,6 +1463,7 @@ chaque annonce est dans sa règle. Sans date dans la dernière colonne, l'annonc
 | Nouveau compte bancaire | « L'ACP change de compte bancaire. Le nouveau servira à partir du 10 mars 2027. D'ici là, rien ne change. Si vous avez un doute, demandez le document de la banque au syndic ou au conseil. » | le jour où le nouveau compte sert |
 | Appel de fonds | « Un appel de 504,00 € est parti pour le lot A2. À payer avant le 15 avril 2027. » | le dernier jour pour payer |
 | Appel renvoyé | « Votre appel du 1er avril 2027 a été annulé, puis renvoyé : l'ACP a changé de compte. Seul le nouveau est à payer. » | le dernier jour pour payer |
+| Écriture corrective | « Vos comptes ont été corrigés le 20 mars 2028 pour l'exercice 2027, déjà clos. Le détail se lit dans vos comptes. » | aucune |
 | Paiement corrigé | « Un paiement de 504,00 € inscrit à votre nom a été annulé. Le motif se lit dans vos comptes. » | aucune |
 | Avoir rendu, compte d'où l'argent est venu | « Le syndic a inscrit le 26 avril 2027 que votre avoir vous est rendu, sur le compte d'où l'argent est venu. Si vous ne le recevez pas, prévenez le syndic et le conseil. » | aucune |
 | Avoir rendu, autre compte | « Votre avoir est rendu sur un autre compte que celui d'où l'argent est venu. Le syndic dit avoir confirmé votre demande avec vous le 3 mai 2027. Si vous n'avez rien demandé, prévenez tout de suite le syndic et le conseil. » | aucune |
@@ -1494,8 +1573,9 @@ avec l'acte, dit que le message a été montré et que la personne a continué. 
 | Constater le quorum, ou corriger la présence à l'ouverture | Un lot suspendu ou une indivision change le quorum, ou la correction fait tomber ou revenir des votes | § 13 : 5, 16 |
 | Inscrire le résultat d'un vote | Le plafonnement décide seul du résultat, à l'unanimité ou parce qu'une seule personne est présente, ou les voix font deux tiers exactement | § 13 : 6, 7, 8 |
 | Préparer un titre de syndic | La pièce dit plus de trois ans | § 13 : 44 |
-| Constater une vente ou une correction de titulaires | Une assemblée ou un appel tombe le jour même du compromis ou de l'acte ; une dépense extraordinaire a été votée entre les deux, sans procuration ; l'acte ou la jouissance tombe dans un exercice clos ; ou c'est un acte rectificatif ou une correction de titulaires | § 13 : 24, 28, 31, 35, 37, 39 ; § 14 : 11, 12 |
-| Valider la correction d'une erreur de saisie de l'acte de base | Les quotités changent et un exercice est clos | § 14 : 14 |
+| Constater une vente ou une correction de titulaires | Une assemblée ou un appel tombe le jour même du compromis ou de l'acte ; une dépense extraordinaire a été votée entre les deux, sans procuration ; l'acte ou la jouissance tombe dans un exercice clos ; ou c'est un acte rectificatif, une correction de titulaires ou la correction d'une vente confirmée | § 13 : 24, 28, 31, 33, 35, 37, 39 ; § 14 : 10, 11, 12 |
+| Valider la correction d'une erreur de saisie de l'acte de base | Les quotités changent, et un exercice est clos ou une part de réserve a déjà été appelée | § 14 : 14 |
+| Envoyer un appel de fonds | Une décision votée change les quotités ou la répartition des charges, et l'acte modificatif n'est pas encore inscrit | § 13 : 52 |
 
 ### Les questions
 
@@ -1599,9 +1679,9 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     au vendeur ? L'appel peut-il partir au nom du vendeur après l'acte ? Avec procuration, peut-on faire passer à
     l'acheteur un appel déjà envoyé au vendeur ? (C13)
     - **B.** Elle dit qui, du vendeur ou de l'acheteur, doit payer.
-    - **Avertir.** Une source contredit C13. Selon elle, la dépense est à l'acheteur si le paiement est demandé
-      après l'acte, même sans procuration (3.94 § 2 ; doctrine). C13 la laisse au vendeur. C13 ne change pas
-      avant une décision du PO.
+    - **Avertir.** Une source soutient C13 : l'acheteur supporte ces charges seulement s'il avait une procuration
+      (3.94 § 2 ; doctrine). Elle laisse un doute : ailleurs, elle met à sa charge ce qui est décidé avant le
+      transfert et demandé après, sans réserver ce cas. C13 ne change pas.
 25. L'ACP peut-elle ignorer l'accord contraire entre vendeur et acheteur ? Que peut-elle réclamer,
     et à qui, si l'un d'eux ne paie pas ? (C13)
     - **B.** Elle dit à qui l'ACP peut réclamer.
@@ -1638,34 +1718,35 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     où la réserve est due ? (C2)
     - **B.** L'obligation de la réserve, et donc le montant appelé, en dépend.
     - **Aide.** « Au plus tard » cinq ans après (3.86 § 3). L'exercice précis n'est pas dit.
-33. Une vente confirmée avec une erreur de date ou de procuration peut-elle se régler entre vendeur et
-    acheteur seulement, ou l'ACP doit-elle corriger son décompte ? (C8)
+33. Une vente a été confirmée avec une erreur de date ou de procuration. L'ACP peut-elle corriger le décompte
+    du vendeur et de l'acheteur par une écriture corrective, sans toucher aux votes ? (C8, C19)
     - **B.** Elle change ce que vendeur et acheteur doivent.
-    - **Aide.** Rien trouvé. Le produit n'a pas d'acte pour ce cas.
+    - **Avertir.** L'écriture est décidée par le PO le 27/12/2026. Aucune source trouvée sur ce cas.
 34. Vendeur et acheteur peuvent-ils lire tous deux les dates et les procurations retenues ? Quand la
     procuration déclarée diffère de celles inscrites, laquelle fait foi ? (C13)
     - **C.** Chacun lirait des données de l'autre. La procuration qui fait foi est en B.
     - **Aide.** Rien trouvé.
 35. Quand l'acheteur inscrit ou ses droits étaient faux, le transfert peut-il ne valoir qu'au jour de
-    l'acte rectificatif ? Les votes et les appels d'avant restent-ils valables, et qui les doit ? (C8)
+    l'acte rectificatif ? Les votes d'avant restent-ils valables ? Les charges et les appels depuis l'acte
+    d'origine passent-ils à la bonne personne ? (C8, C19)
     - **B.** Des votes et des dettes en dépendent.
     - **Avertir.** Les votes suivent les quatre mois (3.92 § 3). Les dettes : rien trouvé.
 36. Garder cinq ans la trace des gestes de la commande du serveur et des gestes sur les fiches, est-ce la
     bonne durée ? (A5, S5)
     - **C.** C'est une durée de garde.
     - **Aide.** Aucune durée légale trouvée. Elle se justifie par son but.
-37. Une vente est apprise après la clôture. L'ACP peut-elle laisser l'exercice clos au vendeur, lui
-    réclamer encore ses appels impayés, et laisser vendeur et acheteur régler cette partie entre eux ? (C8)
+37. Une vente est apprise après la clôture. L'ACP peut-elle rendre au vendeur et réclamer à l'acheteur, dans
+    l'exercice ouvert, la part de l'exercice clos ? (C8, C19)
     - **B.** Elle change ce que vendeur et acheteur doivent.
-    - **Avertir.** Rien trouvé.
+    - **Avertir.** L'écriture corrective est décidée par le PO le 27/12/2026. Aucune source trouvée sur ce cas.
 38. Sans syndic en fonction, une vente attend d'être constatée. Qui convoquer entre-temps, et les votes émis
     avant ce constat restent-ils valables ? (C8)
     - **B.** La convocation et les votes en dépendent.
     - **Aide.** La dernière adresse connue suffit pour convoquer (3.87 § 3). Les votes suivent les quatre mois
       (3.92 § 3).
 39. Les premiers titulaires d'un lot étaient mal inscrits. Les votes émis et les actes validés entre-temps
-    restent-ils valables ? Après une clôture, peut-on laisser les personnes régler l'argent entre elles ?
-    (C8)
+    restent-ils valables ? Après une clôture, l'argent d'avant peut-il passer à la bonne personne par une
+    écriture corrective ? (C8, C19)
     - **B.** Des votes, des actes et des dettes en dépendent.
     - **Avertir.** Les votes suivent les quatre mois (3.92 § 3). L'argent : rien trouvé.
 40. Une erreur de recopie de l'acte de base peut-elle se corriger sur la même pièce, sans décision de
@@ -1723,7 +1804,14 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
 51. Peut-on refuser d'effacer les données d'un syndic dont le mandat est échu, tant qu'aucun successeur n'est en
     fonction ? (A5, M2)
     - **C.** C'est un refus d'effacement.
-    - **Sans objet depuis le 27/12/2026.** Ce mandat n'est plus un titre en cours (M2) et ne retient plus rien.
+    - **Aide.** Le PO a décidé le 27/12/2026 d'attendre la remise du dossier, et non un successeur. L'ASBL le
+      confirme avant toute donnée réelle. Une obligation légale peut limiter l'effacement (autorité de protection
+      des données) ; ce cas précis : rien trouvé.
+52. L'assemblée a voté un changement des quotités ou de la répartition des charges, et l'acte authentique manque
+    encore. Sur quoi appeler les fonds : l'acte inscrit, ou la décision ? (B2)
+    - **B.** Elle dit ce que chacun doit.
+    - **Avertir.** Le vote lierait déjà les copropriétaires du moment (Cour de cassation, lue par commentaire). Le
+      produit calcule sur l'acte inscrit.
 
 ## 14. Questions de comptes
 
@@ -1766,12 +1854,12 @@ Mêmes groupes et mêmes niveaux qu'au § 13. Presque toutes changent ce qu'une 
    exercice ? Une charge payée se corrige-t-elle par une note de crédit, à la date de celle-ci ? (C19)
    - **B.** L'écart réclamé à chacun en dépend.
    - **Aide.** Une écriture corrigée doit rester lisible (AR du 12 juillet 2012, art. 6). Le reste : rien trouvé.
-10. Une vente confirmée avec une erreur : les comptes de l'ACP peuvent-ils rester tels quels, ou
-    faut-il une écriture de correction, et à quelle date ? (C8)
+10. Une vente confirmée avec une erreur se corrige par une écriture dans le plus ancien exercice ouvert. Est-ce
+    la bonne date, et le bon calcul ? (C8, C19)
     - **B.** Le décompte du vendeur et de l'acheteur en dépend.
-    - **Aide.** Une erreur de calcul peut se corriger même après quatre mois (doctrine). La date de l'écriture :
-      rien trouvé.
-11. Une vente confirmée après une clôture peut-elle ne se partager qu'à partir du plus ancien exercice
+    - **Avertir.** Le PO a décidé l'écriture le 27/12/2026. Une erreur de calcul peut se corriger même après quatre
+      mois (doctrine). La date de l'écriture : rien trouvé.
+11. Une vente confirmée après une clôture peut-elle se corriger par une écriture dans le plus ancien exercice
     ouvert ? Faut-il la clôture bloquée tant qu'une vente attend, et une reprise figée dès la première
     clôture ou la première vente ? (C8, C20)
     - **B.** Le partage entre vendeur et acheteur en dépend.
@@ -1784,11 +1872,11 @@ Mêmes groupes et mêmes niveaux qu'au § 13. Presque toutes changent ce qu'une 
     vendu ? (C19)
     - **B.** Elle dit à qui l'argent revient.
     - **Aide.** Rien trouvé.
-14. Des quotités mal recopiées peuvent-elles ne se corriger que depuis le plus ancien exercice ouvert, sans
-    reprendre la part de réserve déjà appelée ? (B2)
+14. Des quotités mal recopiées peuvent-elles se corriger, pour les exercices clos et la part de réserve déjà
+    appelée, par une écriture dans le plus ancien exercice ouvert ? Jusqu'où remonter ? (B2, C19)
     - **B.** La part de chacun en dépend.
-    - **Avertir.** Faire corriger un calcul n'est pas limité à quatre mois (3.92 § 7 ; doctrine). Ne corriger que
-      depuis l'exercice ouvert peut être contesté.
+    - **Avertir.** Faire corriger un calcul n'est pas limité à quatre mois (3.92 § 7 ; doctrine). Le produit
+      remonte jusqu'à la reprise. La forme de l'écriture : rien trouvé.
 15. Une somme due sans appel, comme un solde de départ ou un écart de clôture, est-elle payable tout de suite,
     sans date limite ? Suffit-il de la montrer à part dans l'appel suivant ? (C19)
     - **B.** Elle dit quand la dette est à payer. La façon de la montrer, seule, serait en A.
