@@ -125,3 +125,37 @@
 
 - `pertinence-des-tests.md` et la coupe de l'incrément 1, qui fait 68 stories.
 - Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+# Cinquième passe : des tests qui prouvent, et l'incrément 1 en étapes
+
+- **Autorisé par** : la session principale. Base : `5e46013d`
+
+## Fait
+
+- [Pertinence des tests](../conception/pertinence-des-tests.md), relue contre le texte actuel. Chaque nombre est recalculé.
+  - Écrits : B1 à B5, I1, I3 à I6, I8, I9 (C16, en 5.9), m1 en partie, m2, m4, m6, et les tests de contrat du § 5 en 0.2 et 0.7.
+  - Déjà réglés avant cette passe : B6 (1.9), B7 (5.3), I2 (1.6), et I9 pour M11, M12, M14 et C14.
+  - I2 : la 6.3 suit maintenant la borne de M4, le mandat de Claire commence le lendemain de celui de Bruno.
+- La 0.2 passe de M à L. Totaux : 134 jours, 160,8 avec la réserve. Toujours 162 stories.
+- Ordre de l'incrément 1 refait, sans cycle ni attente d'une story plus tardive, vérifié par script.
+- README : le statut cite la dernière relecture, CONCERNS sur `169e4f1c`.
+
+## Décidé par délégation du PO
+
+- L'incrément 1 en huit étapes, chacune montrée à une personne. Le PO ne l'a pas validée.
+
+## À reprendre par d'autres
+
+- **Product manager** : combien de jours avant la fin de la période du ROI le syndic est prévenu (4.1) ; un critère pour les
+  observations des occupants (G21, 4.4) ; m3, m5 et l'état du 12 mars.
+- **Analyste** : quel trimestre porte le centime de reste d'un budget (5.6) ; un demi-centime va au vendeur (6.17), « au centime le plus
+  proche » ne le dit pas.
+- **Analyste ou architecte** : la majorité de chaque nature n'est dans aucune table du modèle ni du contrat. La 4.1 suit `normes.md` et la
+  maquette. « delegation_du_syndic » n'est pas dans `normes.md` : la majorité absolue y est déduite.
+- **Veilleur mutants** : I10, les valeurs dans les notes, et les mutants neufs : trois quarts au lieu de quatre cinquièmes, nature mal
+  rangée, reste au premier lot, deux parts arrondies.
+- **Architecte** : m7.
+
+## Pas fait
+
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
