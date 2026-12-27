@@ -1,16 +1,14 @@
 # Validation croisée de la 0.1.0
 
-- **Date** : 2026-12-26, sur le commit `fd08707e`. Relecture ciblée de R8 et de tout ce qui a changé depuis `6d267a14`
+- **Date** : 2026-12-27, sur le commit `169e4f1c`
 - **Par** : un agent chargé de réfuter (persona 05 de Foyer). Il n'a rien écrit de ce qu'il relit
-- **Statut global** : **PASS**. Aucune réfutation ouverte. Ce n'est pas l'accord du PO
-- **Score de traçabilité** : 98 sur 100. Le seuil est 80, avec aucune réfutation
-- **Avant ce rapport** : FAIL sur `4b9c9277`, CONCERNS sur `3b30a7a2` (92), sur `5b1d113c` (96, rapport au commit `b4561dfa`)
-  et sur `b5d5b400` (97, rapport au commit `fa0bd361`), PASS sur `9fe26224` (98, rapport au commit `a3f2d596`), sur `6c0693bb`
-  (97, rapport au commit `4ca04c90`) et sur `acbe7fef` (99, rapport au commit `607f8bbc`), CONCERNS sur `6d267a14` (96, rapport
-  au commit `d4aa8e77`). Celui-ci les remplace. L'historique git les garde
+- **Statut global** : **CONCERNS**. Une réfutation ouverte, R9. Trois rôles que Foyer demande avant le code n'ont pas rendu
+  leur livrable
+- **Score de traçabilité** : 100 sur 100. Il compte des liens. Il ne dit pas que les règles sont justes : le même score cache R9
+- **Remplace** le PASS du 2026-12-26 (98, sur `fd08707e`), qui ne vaut plus. L'historique git garde les rapports d'avant
 
-**Peut-on coder la 0.1.0 sans rien inventer ? Oui, avec deux précisions à écrire avant les stories concernées** (remarques 1
-et 2). Aucun code ne commence avant l'accord écrit du PO.
+**Peut-on coder la 0.1.0 sans rien inventer ? Presque.** Une règle ferait construire un refus que la loi ne porte pas (R9). Le
+reste se code. Aucun code ne commence avant un PASS, puis l'accord écrit du PO.
 
 Une réfutation est un défaut qui ferait construire un comportement faux, illégal, dangereux ou impossible. Le reste est une
 remarque.
@@ -20,112 +18,218 @@ remarque.
 | Passage | Compte | Points sur 25 |
 |---|---|---|
 | Brief vers PRD | 6 capacités sur 6 | 25 |
-| PRD vers architecture | les 39 FR et les 28 SEC y sont citées. Le début d'un accès n'est pas défini (remarque 1) | 24 |
-| PRD vers stories | aucune des 39 FR et des 28 SEC sans story, aucune inconnue | 25 |
-| Quatre classes de tests | présentes dans les 132 stories, avec un défaut à remettre. Un refus testé en 4.9 n'est pas écrit au PRD (remarque 2) | 24 |
+| PRD vers architecture | 39 FR sur 39, et 30 SEC sur 30 | 25 |
+| PRD vers stories | 39 FR sur 39, et 30 SEC sur 30 | 25 |
+| Quatre classes de tests | 156 sur 156 au PRD ; présentes dans les 145 stories | 25 |
 
-Les points retirés sont un jugement, pas une mesure. Le score mesure des liens, pas la justesse des règles.
+Aussi comptés, par un script jetable qui n'est pas dans le dépôt :
 
-## Réfutations
+- 145 stories dans l'ordre de travail, sans doublon ni manque. Aucune n'attend une plus tardive. Aucun cycle ;
+- 80 points d'API, chacun avec une story et une ligne dans la matrice. Aucune réponse JSON sans exemple ;
+- 206 mutants, tous « prévu ». Chacun est cité par sa story, avec son test. Cinq au plus par exigence. SEC-026 seule n'en a pas : un
+  gate la tient (0.8) ;
+- 107 règles au modèle. K2 et K3 ne sont pas citées seules au PRD, qui les met hors de la 0.1.0. 78 règles n'ont pas de mutant à leur
+  numéro : c'est une indication, un mutant FR ou SEC peut les toucher.
 
-Aucune. R1 à R7 restent fermées.
+## Réfutation
 
-| | Sort |
-|---|---|
-| R8 | fermée. L'architecture (§ 4 et 9 bis), l'ADR 0065, la sécurité (§ 5) et les stories 1.18 et 2.6 suivent FR-050 et S5, qui n'ont pas changé : la liste porte sur toutes les ACP où la personne a agi sous cet accès, titre clos ou non |
+### R9 : KoproGo refuse le syndic élu par une assemblée tombée après le mandat
 
-## Les six remarques d'avant
+**Où** : modèle, T10 (l. 178 à 185) et M2 (l. 222 à 225) ; PRD, FR-004 (l. 486 à 490 et 546) ; architecture (l. 629) ; sécurité
+(l. 1036) ; ADR 0065 (l. 460 à 464) ; contrat, `POST /acps/{acp}/titres`, exemple « assemblee_apres_le_mandat » (l. 2286) ; story 1.36.
 
-| | Sort |
-|---|---|
-| 1. Statut de la maquette | fermée |
-| 2. Cinq choix en attente | fermée : l'effacement définitif (A5) a sa ligne dans `PROJET.md` |
-| 3. Mandataire et convocation | fermée : la raison est dans l'architecture, l'ADR 0069 et les stories 2.5 et 4.4 |
-| 4. Gestes de l'assemblée | fermée : sous le verrou de l'ACP, avec leurs tests en 4.4, 4.6 et 4.9 |
-| 5. « Inscrire un paiement » | fermée : l'architecture dit ce que ces mots couvrent |
-| 6. Lien de vente dont l'auteur est effacé | fermée : le lien vit jusqu'à sa fin ou son retrait, prouvé en 6.5 |
+**Le cas.** Le mandat de Bruno finit le 31 mars 2028. Il a convoqué à temps, en fonction. L'assemblée se tient le 12 avril et élit
+Claire. Personne n'attaque. KoproGo refuse le titre de Claire. Il le refuse encore un an plus tard.
 
-## Ce qui a changé depuis
+**Pourquoi c'est un défaut :**
+
+1. **Le registre dit le contraire.** « Elle reste valable si nul ne l'attaque dans les quatre mois » : Cour de cassation, 18 septembre
+   2017 ([normes](../domaine/normes.md), l. 287). Même irrégulière, la décision vaut jusqu'à ce qu'un juge l'annule. G15 et les questions
+   16 et 49 du modèle suivent cette règle. Celle-ci, non.
+2. **La règle n'a pas de source.** Le modèle réserve « Bloquer » à une règle « claire et sourcée », et l'outil cite l'article (l. 72).
+   Ici, l'exemple du contrat ne cite aucun article. L'Analyste écrit n'avoir trouvé aucune source, ni pour, ni contre. Ma recherche du
+   27 décembre donne le même résultat. La loi interdit au syndic échu d'agir. Elle ne dit pas que l'assemblée ne peut plus siéger.
+3. **L'effet est grave.** Une ACP qui a élu son syndic reste sans syndic dans KoproGo : ni paiement, ni appel. Il lui faut une seconde
+   assemblée ou un juge.
+4. **Le refus pousse à une fausse déclaration.** Il suffit de dire que d'autres ont convoqué, et le titre passe.
+
+**La même question touche la phrase voisine** (T10, « Déduit de M2 ») : l'assemblée convoquée par un syndic déjà échu. Là, des juges
+de paix ont annulé, mais sur demande. Le doute est plus fort, la conséquence est la même : avertir, pas bloquer.
+
+**Ce choix n'est pas du PO.** Il a décidé que le syndic échu n'a plus de pouvoir. Le refus du titre est « décidé par délégation ». Aucune
+question du § 13 ne le porte, donc aucun professionnel ne le verra.
+
+**Correction proposée** : passer les deux cas au niveau « Avertir », dans le cas « titre_de_syndic » qui existe déjà, avec sa trace.
+Ajouter une question du groupe B. Le jour et le convocateur restent demandés et relus. La tenue de la séance dans KoproGo par un syndic
+échu reste refusée : cela suit la loi. **Le PO tranche.** Rôles : Analyste, puis Product Manager, Architecte, Architecte sécurité,
+Scrum Master, Veilleur mutants (M-R-M2-1 à 3).
+
+R1 à R8 restent fermées.
+
+## Rôles que Foyer prévoit
+
+Liste dressée depuis `Gouvernance-emboitee.md`, `personas/` et `bmad/`, sans suivre `PROJET.md`.
+
+### Demandés avant le code
+
+| Rôle (phase) | Livrable attendu | Fichier | État |
+|---|---|---|---|
+| Analyste (A) | brief | `product-brief.md`, modèle, normes | rendu |
+| Chercheur UX (A, B) | parcours, maquette, retours d'utilisateurs | maquette, `parcours.json` | **en partie** : aucun utilisateur réel vu. Trois entretiens sont prévus avant l'incrément 2 |
+| **DPO** (A, C) | registre des traitements ; analyse d'impact, ou la raison de ne pas en faire | aucun | **manque** |
+| **Veilleur réglementaire** (A) | fiche de conformité : textes applicables, niveau CyFun et pourquoi | aucun. `normes.md` couvre la copropriété seulement | **manque** |
+| Stratège produit-marché (A) | marché, test du besoin | brief, § 5 bis | sans objet si rien n'est vendu. **À écrire** : personne ne le dit |
+| Product Manager (B) | PRD | `prd.md` | rendu |
+| **Testing engineer** (B) | scénarios d'acceptation, vus par un autre que leur auteur | aucun, ni journal | **manque** : les quatre classes existent, écrites par le Product Manager et le Scrum Master |
+| Architecte (C, D) | architecture, contrat, ADR | `architecture.md`, OpenAPI, ADR 0062 à 0072 | rendu. L'ADR 0072 attend la signature du PO |
+| Architecte sécurité (C, D) | menaces, flux, exigences | `securite.md` | rendu |
+| Platform engineer (D) | objectif de service | aucun chiffre. L'ADR 0071 dit ce que Sluis garantit | **en partie** : chez Sluis, pas chiffré ici |
+| Scrum Master | stories | `stories/` | rendu |
+| Validateur (F) | ce rapport | `validation.md` | rendu |
+
+AppSec, Pentester et Veilleur mutants ont rendu leur plan, plus tôt que Foyer ne le demande. Le plan de vulnérabilités garde des points
+« à convenir » avec Sluis et l'ASBL.
+
+### Entre le PASS et le code (E, F)
+
+| Rôle | Livrable | État |
+|---|---|---|
+| Chef de projet | plan et jalons, validés par le PO | pas fait, attendu à ce moment |
+| Estimateur | coût et capacité | un budget d'avant les 145 stories (remarque 5) |
+| Juriste contrats | conditions, réversibilité, sous-traitance | pour un produit vendu. À trancher aussi pour un hébergement par l'ASBL, avant toute donnée réelle |
+
+### Plus tard (G, H)
+
+Lead developer, testeur exploratoire, mainteneur sécurité, support, growth, CSI. Nexus et RTE seulement avec plusieurs équipes.
+
+## Règles suivies de bout en bout
 
 | Sujet | Jugement |
 |---|---|
-| Une ligne de verrou par route qui écrit | chaque « non » et sa raison repris un à un, contre le modèle, la matrice, le PRD et le contrat. Aucune raison fausse trouvée |
-| Clore un titre | la fiche de qui agit, puis l'ACP, session relue. Prouvé en 1.24, 1.29, 6.1 et 6.3. Aucun blocage croisé trouvé |
-| Rembourser un avoir | la fiche de la personne remboursée, puis l'ACP. Prouvé en 5.14, par virement et en espèces, dans les deux ordres |
-| Présence ou vote corrigé après la rédaction du PV | la signature est refusée, 409 `etat_change`. Cela découle de G17 et de FR-024, sans droit neuf. Mais aucun des deux ne le dit (remarque 2) |
-| Contrôle « verrous » du gate | il voit une route ou une raison absente, une ligne double, une route inconnue, une fiche qui manque. Il ne voit pas une raison fausse, et l'ADR 0069 le dit |
-| Statuts | les choix neufs sont dits par délégation. Aucun n'est dit validé par le PO. Cinq choix attendent sa réponse |
+| Syndic échu, révoqué ou démissionnaire | concorde partout. Fin le 31/03/2028 : lecture jusqu'au 29/06, fermée le 30/06. Fin le 31/03/2027 : remise due le 30/04, lecture jusqu'au 29/06 |
+| Effacement retenu, reconduction | concorde. La personne peut toujours se libérer : elle explique ce qui manque |
+| Titre né d'une assemblée | les textes concordent entre eux. La règle est R9 |
+| PV corrigé | concorde : ancien texte refusé, 409 `etat_change`, « pv_perime » |
+| Trois niveaux | six avertissements, mêmes routes partout. R9 bloque sans source |
+| Écriture corrective | montants refaits, tous justes. Vente du 15/06/2027 apprise après la clôture : 1 012,38 € (1 008,00 et 4,38) |
+| Dette choisie | juste : 504,00 € payés sur l'appel, 25,00 € restent dus ; sans choix, 25,00 et 479,00 |
+| Vente corrigée | juste : jouissance au 1er juillet, 872,77 moins 795,62 font 77,15 € |
+| Homonymes, quota et débit, appareil reconnu | concordent dans ce qui a été lu. 90 et 10 échecs font bien 100 |
 
-## Remarques
+## Remarques, par rôle
 
-Aucune ne bloque l'accord du PO.
+**DPO, à faire tenir avant le PASS suivant**
 
-| | Où | Constat | Persona |
-|---|---|---|---|
-| 1 | `architecture.md`, § 4 et 9 bis ; story 1.18 | La liste part de « l'ouverture de cet accès ». Définir ce moment, dire où il se garde, et quels gestes ne le changent pas. À écrire avant la story 1.18 | Architecte, puis Scrum Master |
-| 2 | FR-024 et G17 | Écrire qu'un PV rédigé avant une correction se rédige et se signe de nouveau. Que faire si des signataires sont partis est à confirmer par un juriste. À écrire avant la story 4.9 | Product Manager, avec l'expert du domaine |
-| 3 | `PROJET.md`, `ROADMAP.md` et `stories/README.md` | Ils donnent encore le verdict d'avant, et R8 à corriger | agent qui conduit la phase A |
+1. Aucun texte ne dit la finalité, la base légale, le responsable du traitement ou s'il faut une analyse d'impact. Le PRD dit de sa règle
+   d'effacement « RGPD, à relire à la source » (l. 2551). Des morceaux existent : durées dans l'architecture, partage avec Sluis dans le
+   plan de vulnérabilités, qui laisse le responsable « à convenir ».
+2. **Aucune story, aucun écran n'informe la personne inscrite** : qui garde ses données, pourquoi, combien de temps, quels droits. Le RGPD
+   le demande (articles 13 et 14), et c'est l'administratrice qui inscrit les gens, pas eux. L'ACP peut le faire hors du produit : ce n'est
+   donc pas compté comme réfutation. Mais il faut le décider avant de figer les écrans.
 
-À traiter après :
+**Veilleur réglementaire**
 
-- Le contrôle « verrous » accepte « oui, » suivi de n'importe quoi. Une raison se relit à chaque changement de la table.
-- Le gate ne compare ni les tailles ni le total écrits dans le `README.md` des stories, ni la liste des gestes de la 1.29, et ne
-  voit pas un défaut à remettre retiré d'une story qui en garde d'autres.
-- `navigation.js` ne lit pas comme une page fermée un refus qui porte l'état `effacement_peut_etre_fait`. Ce script ne fait
-  pas partie du gate.
-- `couverture.py` ne lit pas les états demandés par la ligne « Écran » des stories. `attendus.json`, tenu à la main, les
-  remplace.
-- 61 stories sont de taille L.
+3. Écrire la fiche : RGPD, NIS2, Cyber Resilience Act, accessibilité, règlement sur l'IA. Dire pour chacun s'il s'applique, et pourquoi.
+   « Essential » est posé sans raison écrite.
+
+**Testing engineer**
+
+4. Relire les scénarios du PRD et les règles sans mutant à leur numéro. L'ADR 0072 compte déjà sur ce rôle.
+
+**Estimateur, puis PO**
+
+5. Le brief (l. 434 à 436) prévoit 38 à 75 jours, avec une alerte à 60. Les 145 stories font 124 jours, 148,8 avec la réserve. Les deux
+   mesures ne comptent peut-être pas la même chose (supervision, travail) : le dire. Si c'est la même, l'alerte est déjà dépassée.
+6. L'incrément 1 fait 62 stories. Une coupe plus petite, montrable plus tôt, est à proposer.
+
+**Agent qui conduit la phase A**
+
+7. `PROJET.md` est en retard : il dit les stories à reprendre, 132 stories, le contrat à reprendre, deux exigences sans story. C'est fait :
+   145 stories, SEC-029 et SEC-030 placées. `AGENTS.md` (l. 32) dit douze parcours, il y en a treize.
+8. Les rôles qui manquent ne sont nommés nulle part. Les ajouter à la liste des livrables, même « sans objet ».
+9. Chaque livrable doit porter une signature humaine : date, nom, rôle, version. Sécurité, preuves, essais et plan de vulnérabilités ne
+   l'ont pas encore.
+
+**Architecte**
+
+10. Changer le représentant d'une société syndic laisse l'ACP sans syndic entre deux gestes. La limite est écrite. Le PO doit savoir que,
+    pendant ce temps, rien ne se paie.
+11. Une seule administratrice ne suffit pas à sortir d'un PV signé et pas déposé au départ du syndic. C'est écrit. À dire à toute ACP
+    qui s'inscrit.
+
+**PO**
+
+12. Le groupe C attend les réponses de l'ASBL. Son état est « à vérifier ». Rien ne dit qui répond si elle n'existe pas encore.
+
+La maquette est en retard, c'est connu. Ses trous n'ont pas été relus un par un ici.
+
+## Droits et lectures que le PO n'a pas vus un par un
+
+Les textes distinguent bien « PO » et « délégation du PO ». Trois lectures lui seront déjà posées : jour et convocateur, homonymes, vente
+corrigée. Il reste, par délégation :
+
+| Quoi | Où |
+|---|---|
+| Le syndic sortant lit, après 90 jours, la sorte de ce qui manque ; pendant 90 jours, il désigne des pièces de l'ACP | M3 |
+| La trace d'un avertissement se lit par tout lecteur de l'acte | matrice, l. 331 |
+| Vendeur et acheteur lisent l'exercice clos corrigé, leur ligne, les anciennes et les bonnes dates | C8, C19 |
+| Ce que doivent les lots, avoirs déduits, à qui lit les totaux | FR-034 |
+| Le retard d'un dossier de vente, à qui en lit les dates | FR-043 |
+| Syndic en fonction et qui tient la séance : dépôt sans part, et réserve de place | FR-040 |
+| La liste donnée à la fermeture d'un accès part de l'ouverture de cet accès | S5 |
+
+Plus anciennes, acceptées comme base de travail mais pas marquées « gardée » dans la matrice : l'administratrice lit l'adresse et le
+courriel d'un acquéreur ; le syndic voit la fiche retenue après confirmation ; il relit seul les anciens constats et les motifs ; qui
+tient la séance relit les votes jusqu'au PV transmis.
+
+## Stories de l'incrément 0
+
+Prêtes, dans cet ordre : 0.1, 0.8, 0.11, 0.2, 0.3, 0.4, 0.9, 0.5, 0.6, 0.7, 0.10. Critères, dépendances et quatre classes sont là. Il
+manque à qui commence la 0.1 :
+
+1. un PASS, puis l'accord écrit du PO ;
+2. la signature de l'ADR 0072, dont 0.8, 0.9 et 0.11 dépendent ;
+3. la révision de `kit-actix` à figer : `PROJET.md` note `dc4aa91` comme « lu », pas comme choisi ;
+4. un essai des outils : aucun n'a tourné. Si Opengrep ne tient pas une règle en Rust, 0.8 change.
+
+Le format de preuve de Kongruenz n'est pas fixé. 0.5 peut commencer, mais aucune donnée réelle n'entre avant.
+
+## Ce que les textes disent de l'état
+
+Vrai : rien n'est codé, aucun test, essai ni mutant n'est joué, aucun professionnel n'a relu, l'accord pour le code n'est pas donné.
+Aucun texte trouvé ne dit l'ASBL fondée. Le mot « organisation » n'est ni dans le contrat, ni dans les stories, ni dans les parcours. Il
+ne sert ailleurs qu'à l'interdire.
 
 ## Grille de la fiche
 
 | Section | Avis |
 |---|---|
-| 1. DDD | Glossaire et contextes stables |
-| 2. SOLID | Rien à redire dans l'architecture |
-| 3. Traçabilité | Complète. Deux précisions à écrire |
+| 1. DDD | Glossaire et contextes stables. Une règle non sourcée bloque (R9) |
+| 2. SOLID | Rien à redire dans ce qui a été lu |
+| 3. Traçabilité | Complète |
 | 4. Hexagonale | Sens des modules tenu, serveur et écran |
-| 5. Glossaire vers code | Présent |
-| 6. BDD | Flux critiques couverts, douze parcours |
-| 7. TDD et 7 bis | Quatre classes par story, un défaut à remettre partout |
-| 7 ter. Contrat | 80 routes, inchangées. Chacune a sa story. Les 53 qui écrivent ont leur ligne de verrou |
-| 7 quater. Données et flux | Présents dans la sécurité. Rien d'éprouvé, faute de code |
-| 8. Readiness | 132 stories dans l'ordre, sans doublon. Aucune n'attend une plus tardive |
-| 9. Agent IA Ready | Oui. 1.18 et 4.9 après les remarques 1 et 2. Tailles : 3 S, 68 M, 61 L |
-
-## Ce qui a été rejoué
-
-- `bash harness/ci.sh` sur `fd08707e` : code 0, dernière ligne « tous les gates : vert ».
-- Lu : tout le diff depuis `6d267a14`, et les stories 1.18, 1.24, 1.29, 2.6, 4.9, 4.14, 5.14, 6.1 et 6.3 en entier.
-- Refait par script, sur l'ensemble : routes, exigences, ordre, dépendances, tailles, 113,5 jours, 136,2 avec la réserve.
-- Dix-sept défauts remis un par un dans une copie, supprimée depuis, témoin vert avant et après. Douze refusés. Cinq acceptés :
-  une raison fausse sur deux routes, « oui, » suivi d'un mot, un défaut à remettre retiré, une taille changée.
+| 5. Glossaire vers code | Présent, noms neufs compris |
+| 6. BDD | Treize parcours |
+| 7 et 7 bis. Tests | Quatre classes partout. Pas relues par un testing engineer |
+| 7 ter. Contrat | Écrit, 80 routes, exemples présents, jamais renvoyé à la génération |
+| 8. Readiness | Scrum : oui. Nexus et SAFe : sans objet. ITIL : objectif de service pas chiffré |
+| 9. Agent IA Ready | Oui, sauf 1.36, et ce qui en dépend, jusqu'à la réponse à R9 |
 
 ## Non vérifié
 
-- Les documents inchangés depuis `6d267a14` n'ont pas été relus en entier cette fois. La maquette n'a pas changé : ses scènes
-  n'ont pas été rejouées à la main, seul le gate l'a contrôlée.
-- Les gestes simultanés sont déroulés à la lecture, paire par paire. Rien ne prouve que toutes les paires ont été vues.
-- La loi n'a pas été relue à la source. Rien n'est relu par un juriste ni par un comptable.
-- Rien n'est éprouvé en marche : verrou, concurrence, délais, performance, restauration, courriels. Il n'y a pas de code.
-- La vitrine en ligne, Kongruenz et Sluis n'ont pas été relus.
+- Pas lus en entier : PRD (FR-010 à 033, 041, 046 et 050 par extraits), architecture et sécurité (parties changées et extraits),
+  preuves, tests d'intrusion, plan de vulnérabilités, ADR 0066 à 0070, la plupart des stories des epics 1 à 6.
+- `bash harness/ci.sh` n'a pas été lancé ici : la session principale le joue à part.
+- La loi n'est pas relue à la source, sauf la recherche faite pour R9. L'arrêt de 2017 est cité d'après le registre, pas relu. Les
+  articles 13 et 14 du RGPD sont cités de mémoire.
+- La maquette, la vitrine, Kongruenz et Sluis n'ont pas été relus. Rien n'est éprouvé en marche.
 
-## Ce que le PO relit avant tout code
+## Pour arriver au PASS
 
-1. Les cinq choix faits par délégation après ses réponses, dans [`PROJET.md`](../../PROJET.md) : mandataire d'un lot (B3),
-   représentant d'une société (T8), mandat échu sans successeur (M2), titre pour soi (S3), effacement définitif d'une fiche
-   (A5).
-2. Leur effet : une ACP a souvent besoin de deux personnes administratrices (T10, S3) ; un lot partagé peut perdre son vote
-   jusqu'à une nouvelle désignation (B3) ; une personne effacée qui revient a une fiche neuve, sans lien avec l'ancienne (A5).
-3. L'accord écrit pour passer au code. Il est séparé de l'acceptation comme base de travail.
-
-Avant toute donnée réelle, un juriste et un comptable relisent les points que `PROJET.md` leur confie.
-
-## Recommandations
-
-1. Corriger la remarque 3 avant de demander l'accord du PO : c'est ce que le PO lit.
-2. Écrire la remarque 1 avant la story 1.18, et la remarque 2 avant la 4.9.
-3. Un « non » du PO rouvre les documents cités et cette validation.
+1. Le PO tranche R9, puis les documents cités suivent.
+2. Le DPO, le veilleur réglementaire et le testing engineer rendent leur livrable. Le stratège est dit « sans objet », ou fait.
+3. `PROJET.md` dit l'état réel.
+4. Une relecture ciblée suffit ensuite. Viennent alors le plan, l'estimation et l'accord écrit du PO.
 
 ## Décisions du PO, D1 à D14
 
