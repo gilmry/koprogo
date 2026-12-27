@@ -771,6 +771,11 @@ s'ajoute dans l'exercice ouvert (C19).
 
 - **G0.** Une assemblée ordinaire se tient chaque année, dans la période du ROI. Une
   autre se tient en cas d'urgence. (Loi, 3.87 § 2)
+  - **Période du ROI proche.** Elle l'est 90 jours avant son premier jour, comme l'alerte de fin de mandat. Tant que
+    l'assemblée ordinaire n'est pas tenue, le syndic lit dans ses échéances l'assemblée à tenir, le dernier jour de la
+    période et l'étape proposée. C'est une information, pas un avertissement. Elle n'arrête rien. (Décidé par
+    délégation du PO)
+  - **Exemple.** Avec une période du 1er au 15 mars 2027, Bruno la lit dès le 1er décembre 2026.
 - **G1.** Convocation quinze jours avant au moins, sauf urgence. (Loi, 3.87 § 3) Plus tard, elle part après un
   avertissement, et l'urgence, si elle est dite, est notée. (Décidé par délégation du PO)
   - **Limite de la 0.1.0.** Une assemblée déjà convoquée ne se reporte pas et ne s'annule pas. On en convoque une
@@ -927,6 +932,10 @@ s'ajoute dans l'exercice ouvert (C19).
   demande un acte authentique. Le syndic en dresse le PV. (Loi, 3.87 § 11)
 - **G21.** Le syndic fait connaître par affichage la date de l'assemblée aux occupants
   sans droit de vote. Leurs observations sont lues à l'assemblée. (Loi, 3.89 § 5, 6°)
+  - **Observations notées.** La personne qui tient la séance note à l'ouverture celles qu'elle a reçues, et l'écran de la
+    séance les montre pour qu'elles soient lues. Une observation n'est ni un point, ni un vote : elle ne change ni
+    l'ordre du jour, ni le quorum, ni un résultat. Sans observation, la séance s'ouvre de même. (Décidé par délégation
+    du PO)
 - **G22.** À l'assemblée ordinaire, le syndic remet une évaluation des contrats
   réguliers, et le conseil, s'il existe, son rapport. (Loi, 3.89 § 5, 12° ; 3.90 § 4)
 
