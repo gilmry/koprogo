@@ -58,6 +58,7 @@ Partout dans ce modèle, « à confirmer par un juriste » ou « par un comptabl
   8. Sans accord de l'assemblée, le syndic ne délègue aucun pouvoir (T4 bis).
   9. Un mandat de plus de trois ans s'inscrit, et le pouvoir s'arrête à trois ans (M1).
   10. Un PV signé avant la dernière correction ne se dépose pas (G17).
+- Un syndic élu « selon le PV » ou « sans quorum » reçoit son titre, avec avertissement et second administrateur (T10).
 - Un mandat de syndic échu ne donne plus aucun pouvoir, sauf remettre le dossier (M2, M3).
 - Tout syndic sortant, échu, révoqué ou démissionnaire, lit le dossier pendant 90 jours après la fin de son
   mandat, pas au-delà. Déclarer la remise reste toujours possible (M3).
@@ -216,6 +217,23 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
     - **Une décision, un seul titre.** Un titre déjà inscrit d'après une décision n'est pas préparé une seconde fois
       quand le PV de cette assemblée est signé ou déposé ensuite : ce serait un doublon (cas 4). (Décidé par
       délégation du PO)
+  - **Syndic élu par une décision « adoptée selon le PV » (G9) ou « sans quorum » (G5).** Il reçoit son titre, avec
+    avertissement et second administrateur. (PO, 2026-12-27)
+    - **Gardes.** Le PV signé est déposé. Une administratrice prépare le titre, une autre le confirme. Aucune ne
+      l'inscrit seule, et la règle « qui prépare un titre ne le confirme pas » s'applique aussi. (PO, 2026-12-27)
+      Sans PV signé déposé, le refus est du cas 1. Inscrit par une seule personne, il est du cas 5. (Décidé par
+      délégation du PO)
+    - **Avertissement**, avant la préparation, puis avant la confirmation : « Cette décision est sans quorum. Cette
+      élection peut être contestée. » ou « Le PV dit cette décision adoptée, le calcul la dit refusée. Cette élection
+      peut être contestée. » Si les deux jouent, un seul avertissement dit les deux. La trace le garde, et les
+      copropriétaires sont avertis du titre comme de tout autre (S4). (PO, 2026-12-27 ; les phrases sont décidées par
+      délégation du PO)
+    - Le titre suit les autres règles, dont un seul syndic à la fois (M4). (Décidé par délégation du PO)
+    - **Le titre de syndic seulement.** Une telle décision n'ouvre ni délégation, ni siège au conseil, ni titre de
+      commissaire, et ne révoque personne : c'est refusé (cas 1). La réponse du PO ne vise que le titre de syndic.
+    - **Fin du mandat du syndic en place par une telle décision** : question posée au PO. D'ici là, elle n'est pas
+      admise : ce mandat court jusqu'à son dernier jour, et le nouveau commence au plus tôt le lendemain (M4).
+    - **« Refusé selon le PV »** : aucun titre ne se prépare. (Déduit de G9)
 
 Trois accès existent hors titre en cours, tous bornés : le **lien signé**, qui donne
 une seule pièce à un notaire ou à un prestataire, la **personne** qui consulte
@@ -430,6 +448,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   - **Pièce.** Une facture ou une correction de titulaires sans pièce passe, après un avertissement, et se marque « sans
     pièce ». La pièce peut s'ajouter ensuite. Un titre, un jugement et le PV signé d'une assemblée restent refusés
     sans pièce : elle les fonde (cas 1 et 4). (Décidé par délégation du PO)
+  - **Action en justice sans pièce** : elle s'inscrit après un avertissement, marquée « sans pièce ». Le syndic doit en
+    informer les copropriétaires sans délai (C15) : attendre la pièce les priverait de l'information. L'action ne
+    change la part de personne. Seul le jugement le fait (C14), et lui demande sa pièce. (Décidé par délégation du PO)
 - **A4.** On peut lire l'ACP telle qu'elle était connue à une date passée. Une
   correction postérieure est signalée. (Proposé)
 - **A5.** Un acte désigne une personne inscrite par un identifiant. Nom et adresse vivent
@@ -769,8 +790,8 @@ s'ajoute dans l'exercice ouvert (C19).
   des quotités, ou bien plus des trois quarts des quotités. Il se constate au début
   de la séance. Un seul calcul sert partout. (Loi, 3.87 § 5)
   - **Quorum manqué.** Le calcul ne change pas. La séance peut se tenir, après un avertissement. Le PV et chaque
-    décision portent « sans quorum ». (PO, 2026-12-27) KoproGo propose aussi la seconde séance (G6). (Décidé par
-    délégation du PO)
+    décision portent « sans quorum ». (PO, 2026-12-27) Ce qu'elle peut fonder comme titre se lit dans
+    T10. KoproGo propose aussi la seconde séance (G6). (Décidé par délégation du PO)
   - **Exemple.** Aux Tilleuls, Bruno, Lin et Nadia font 540 quotités, mais trois têtes sur six. Il en faut quatre, ou
     plus de 750 quotités. L'écran dit : « Le quorum manque. Ce que cette séance vote peut être contesté. »
 - **G6.** Quorum manqué : une seconde assemblée, quinze jours après au moins,
@@ -793,8 +814,7 @@ s'ajoute dans l'exercice ouvert (C19).
   (Loi, 3.88)
   - **Le calcul ne change jamais.** KoproGo l'inscrit, et personne ne le corrige à la main. (PO, 2026-12-27)
   - **Le PV signé dit autre chose.** Les deux se lisent : le calcul, et « adopté selon le PV » ou « refusé selon le
-    PV ».
-    (PO, 2026-12-27) La personne qui tient la séance le note en rédigeant le PV, d'après ce que le président a
+    PV ». (PO, 2026-12-27) La personne qui tient la séance le note en rédigeant le PV, d'après ce que le président a
     proclamé. L'avertissement s'affiche à ce moment et montre l'écart. Le PV porte les deux avant d'être signé : la
     signature couvre donc les deux, et le PV n'est pas périmé (G17). (Décidé par délégation du PO)
   - **Ce que suivent les comptes.** Une fois le PV signé déposé, les budgets, les travaux, les contrats et les appels
@@ -806,9 +826,7 @@ s'ajoute dans l'exercice ouvert (C19).
   - **Exemple.** Aux Bornes, 10 000,00 € de travaux demandent deux tiers. 439 voix pour, 221 contre : 660 émises, il en
     faut 440. Le calcul dit « refusé ». Le président proclame « adopté ». Le PV signé porte les deux. Déposé, l'appel
     peut partir, dont 100,00 € pour L11.
-  - **Aucun titre n'en naît.** Une décision « adoptée selon le PV », ou prise sans quorum (G5), ne prépare ni titre, ni
-    délégation, ni fin de mandat, et aucun ne s'inscrit sur elle. Ouvrir un accès sur une telle décision serait un
-    droit nouveau : le PO ne l'a pas tranché. D'ici là, une nouvelle séance ou un juge le donne (G6, M8).
+  - **Titres.** Ce qu'une telle décision peut fonder comme titre se lit dans T10, et nulle part ailleurs.
 - **G10.** Abstentions, blancs et nuls ne comptent pas. (Loi, 3.87 § 8)
   - La loi veut dans le PV le nom de ceux qui ont voté contre ou se sont abstenus. Elle n'y demande pas les
     votes blancs et nuls. (Loi, 3.87 § 10)
@@ -927,6 +945,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     (Décidé par délégation du PO, à confirmer par un comptable) Faite en cours d'exercice, elle
     demande aussi celles de l'exercice entamé, d'avant la reprise : le budget suivant en a besoin.
     (Proposé après la signature, accepté par délégation du PO, à confirmer par un comptable)
+    - **Montant sans pièce** : il s'inscrit après un avertissement, marqué « sans pièce », et sert de base. L'écran le
+      dit à côté du minimum. Il ne change aucun solde et ne fixe qu'un minimum, que l'assemblée lit avant de voter.
+      (Décidé par délégation du PO, à confirmer par un comptable)
   - **Repli.** Si ce montant n'existe pas, ou manque, le produit prend 5 % des charges ordinaires du
     budget proposé. L'écran dit que c'est un repère et non le minimum légal. (Décidé par
     délégation du PO, à confirmer par un comptable)
@@ -1196,9 +1217,15 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
 - **C12.** Au-dessus du montant fixé par l'assemblée, plusieurs devis sont présentés,
   sur un même cahier des charges. (Loi, 3.88 § 1er, 1° c ; 3.89 § 5, 11°) Le montant cite
   la décision qui le fixe. Un seul devis est accepté, avec un motif visible de
-  tous les copropriétaires. (PO) Sans motif, ou sans cahier des charges, le contrat s'inscrit après un avertissement,
-  et tous lisent « motif non donné » ou « sans cahier des charges ». (Décidé par délégation du PO, selon les cinq cas
-  du § 1)
+  tous les copropriétaires. (PO, D14)
+  - **Motif absent : règle adoucie, à confirmer par le PO.** Le PO avait décidé un « motif obligatoire » (D14). Depuis
+    les cinq cas du § 1, un devis unique sans motif s'inscrit après un avertissement, et tous lisent « motif non
+    donné ». Ce changement est décidé par délégation du PO. S'il ne le confirme pas, le motif redevient obligatoire.
+  - **Sans cahier des charges** : le contrat s'inscrit après un avertissement, et tous lisent « sans cahier des
+    charges ». (Décidé par délégation du PO)
+  - **Montant sans décision citée** : il s'inscrit après un avertissement, marqué « décision à préciser », et tous lisent
+    cette mention. L'assemblée fixe ce montant (Loi, 3.88 § 1er, 1° c) : il peut être contesté. Il n'ouvre aucun
+    pouvoir et ne sert qu'à avertir. (Décidé par délégation du PO)
 - **C13.** Lors d'une vente, une charge **ordinaire** se partage au jour où l'acheteur peut jouir
   des parties communes. Une charge **extraordinaire** ne se partage pas ainsi : elle suit la date
   de sa décision et celle de son appel. (Loi, 3.94 § 2)
@@ -1874,7 +1901,7 @@ Un avertissement ne montre jamais plus que le titre n'ouvre (§ 1). Dans chaque 
 
 | Acte | Ce que l'avertissement peut regrouper | Règles | Questions |
 |---|---|---|---|
-| Inscrire ou confirmer un titre | Assemblée tenue sans syndic en fonction, ou convoquée par un syndic échu ; mandat de syndic de plus de trois ans ; syndic aussi membre du conseil ou commissaire | T10, M1, T7 | § 13 : 44, 53, 65 |
+| Inscrire ou confirmer un titre | Assemblée tenue sans syndic en fonction, ou convoquée par un syndic échu ; mandat de syndic de plus de trois ans ; syndic élu par une décision « adoptée selon le PV » ou « sans quorum », avant la préparation et avant la confirmation ; syndic aussi membre du conseil ou commissaire | T10, G5, G9, M1, T7 | § 13 : 44, 53, 54, 57, 65 |
 | Transmettre une requête | Moins d'un cinquième des quotités | G3 | § 13 : 14 |
 | Choisir d'être convoqué par courriel | Aucun accord écrit joint | G2 | § 13 : 42 |
 | Envoyer une convocation | Moins de quinze jours ; autre point que nommer un syndic, sans syndic ; point hors de la requête ; seconde séance trop proche ; un seul des deux budgets | G1, M7, G3, G6, G14, C10 | § 13 : 57, 58 |
@@ -1887,6 +1914,9 @@ Un avertissement ne montre jamais plus que le titre n'ouvre (§ 1). Dans chaque 
 | Donner un dossier de vente | Une information manque | C7 | § 13 : 10 |
 | Valider un acte de base | Aucun fondement cité ; quotités corrigées alors qu'un exercice est clos ou qu'une part de réserve a été appelée ; vente ou correction en attente sur un lot divisé | B2 | § 14 : 14, 20 |
 | Inscrire un budget ou un contrat | Contrat lié au syndic, sans accord ; contrat plus long que le mandat, sans décision ; un seul devis sans motif, ou devis sans cahier des charges ; assemblée tenue hors de KoproGo après l'inscription | C6, M13, C12, A8 | § 13 : 13 |
+| Inscrire les règles de l'ACP | Montant de mise en concurrence sans décision citée | C12 | |
+| Inscrire la reprise | Charges ordinaires d'un exercice, sans pièce | C2 | |
+| Inscrire une action en justice | Aucune pièce jointe | A3, C15 | |
 | Valider une facture | Aucun fondement ; budget dépassé ; prestation absente du contrat du syndic ; déjà dans les dettes de la reprise ; contrat remplacé ; aucune pièce ; compte que l'ACP n'a jamais payé | C11, M12, A3 | § 14 : 17 |
 | Envoyer un appel de fonds | Budget non voté ; décision votée sur les quotités ou la répartition, acte modificatif pas encore inscrit ; lot sans titulaire | C10, B2, C8 | § 13 : 52, 59 |
 | Rembourser un avoir | Montant plus grand que l'avoir | C19 | § 14 : 18 |
@@ -2138,11 +2168,10 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     syndic déjà échu. Son titre vaut-il tant que personne n'attaque ? (T10, M2)
     - **B.** Le titre du syndic, et ses actes, en dépendent.
     - **Avertir.** Une décision irrégulière tient tant qu'un juge ne l'annule pas (3.92 § 3 ; Cour de cassation).
-      Des juges
-      de paix ont annulé une telle assemblée, sur demande, lus par résumé.
+      Des juges de paix ont annulé une telle assemblée, sur demande, lus par résumé.
 54. Le PV signé dit « adopté », et le calcul dit « refusé ». Les comptes peuvent-ils suivre le PV ? Le PV peut-il porter
-    les deux ? (G9)
-    - **B.** L'appel de fonds et le contrat en dépendent.
+    les deux ? Le syndic ainsi élu l'est-il tant que personne n'attaque ? (G9, T10)
+    - **B.** L'appel de fonds, le contrat et le titre du syndic en dépendent.
     - **Avertir.** Prise contre les règles de majorité, une décision lie tant qu'elle n'est pas annulée (Cour de
       cassation, 2 mai 2024, lue par commentaire). Un PV qui porte les deux résultats : rien trouvé.
 55. Une personne vote sans en avoir le droit : prestataire sur sa mission, lot suspendu, procuration donnée au syndic.
@@ -2153,7 +2182,8 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     - **B.** Le résultat du vote en dépend.
     - **Avertir.** Le texte fixe la limite (3.87 § 7), pas la suite. Aucune décision trouvée.
 57. Que valent les votes d'une séance sans quorum, d'une seconde séance tenue avant quinze jours, ou d'une séance
-    d'unanimité tenue avant trente jours ? (G5, G6, G14)
+    d'unanimité tenue avant trente jours ? Le syndic élu sans quorum l'est-il tant que personne n'attaque ? (G5, G6,
+    G14, T10)
     - **B.** Ces votes, et ce qu'ils fondent, en dépendent.
     - **Avertir.** L'assemblée « ne délibère valablement que si » le quorum est atteint (3.87 § 5). Sans jugement, la
       décision tient (3.92 § 3). Aucune décision trouvée sur les délais.
