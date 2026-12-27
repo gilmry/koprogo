@@ -62,7 +62,8 @@ Partout dans ce modèle, « à confirmer par un juriste » ou « par un comptabl
 - Un mandat de syndic échu ne donne plus aucun pouvoir, sauf remettre le dossier (M2, M3).
 - Tout syndic sortant, échu, révoqué ou démissionnaire, lit le dossier pendant 90 jours après la fin de son
   mandat, pas au-delà. Déclarer la remise reste toujours possible (M3).
-- L'effacement de ses données attend la remise du dossier (A5), à confirmer par l'ASBL avant toute donnée réelle.
+- L'effacement de ses données attend une remise complète du dossier (A5), à confirmer par l'ASBL avant toute donnée
+  réelle.
 - Une erreur découverte après une clôture ne rouvre pas l'exercice : une écriture corrective s'ajoute dans
   l'exercice ouvert (C19).
 
@@ -311,8 +312,9 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
     élément manque, puis déclarer la remise. (Décidé par délégation du PO)
   - **Remise incomplète**, avant ou après ce jour : elle s'inscrit, après un avertissement qui nomme la sorte de chaque
     élément qui manque et propose de l'expliquer. La remise garde cette liste. La lecture se ferme, comme pour toute
-    remise. Seule reste la liste de ce qui manque : il peut encore l'expliquer, jusqu'à ce que plus rien ne manque.
-    (Décidé par délégation du PO)
+    remise. Seule reste la liste de ce qui manque, par sorte : il peut encore l'expliquer, jusqu'à ce que plus rien ne
+    manque. Une explication donnée ne se remplace pas : l'élément ne manque plus (cas 4). Le jour de la remise reste
+    celui de la déclaration, même complétée plus tard. (Décidé par délégation du PO)
   - **Une fois la remise complète**, il ne voit plus rien à ce titre. S'il a un lot, il garde ses droits de
     copropriétaire (T3). (Déduit de M6 et T3)
   - **L'effacement** de ses données attend une remise complète (A5).
@@ -330,8 +332,7 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
 - **M6.** Le dossier complet est transmis sous trente jours au successeur ou, sans
   successeur, au président de la dernière assemblée. (Loi, 3.89 § 5, 7°)
   - **Remise.** Une remise incomplète s'inscrit et nomme chaque élément qui manque (M3). Les pièces d'un élément se
-    lisent avec
-    leur nom ; pour le syndic sortant, tant que sa lecture est ouverte (M3). Le jour de la remise est gardé, et
+    lisent avec leur nom ; pour le syndic sortant, tant que sa lecture est ouverte (M3). Le jour de la remise est gardé, et
     son retard se lit encore après. (Décidé par délégation du PO)
   - **Liste des participants, sans successeur.** La personne qui présidait la dernière assemblée, et qui
     reçoit le dossier, lit la liste des participants : noms, lots et parts. Ni adresse, ni courriel, ni
@@ -528,15 +529,16 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     cours ou à venir le retient comme un titre à son nom ; une fois ce titre fini, ou une autre personne
     nommée à sa place, il passe. (Décidé par délégation du PO, à confirmer par un juriste)
     - **Syndic sortant**, échu, révoqué ou démissionnaire : il n'a plus de titre en cours, mais l'effacement attend
-      qu'il ait déclaré la remise du dossier (M3). Ni un nouveau syndic en fonction, ni la fin de sa lecture au 90e
-      jour ne le libèrent. (PO, 2026-12-27, à confirmer par l'ASBL
-      avant toute donnée réelle) Pour une société, cela vaut pour la personne qui la représentait. (Déduit de T8)
-      Une remise incomplète ne le libère pas encore : chaque élément doit avoir une pièce ou une explication (M3).
-      (Décidé par délégation du PO, à confirmer par l'ASBL) Faut-il une fin à cette attente ? La question 51 reste
-      ouverte.
+      la remise du dossier (M3). Ni un nouveau syndic en fonction, ni la fin de sa lecture au 90e jour ne le
+      libèrent. (PO, 2026-12-27, à confirmer par l'ASBL avant toute donnée réelle) Pour une société, cela vaut pour
+      la personne qui la représentait. (Déduit de T8)
+      Cette remise est complète : une pièce ou une explication pour chaque élément. Une remise déclarée incomplète ne
+      le libère pas ; il la complète en expliquant ce qui manque (M3). (Décidé par délégation du PO, à
+      confirmer par l'ASBL) Faut-il une fin à cette attente ? La question 51 reste ouverte.
     - **Le refus** dit laquelle des trois raisons joue : un titre, y compris de représentant ; une désignation
       comme mandataire d'un lot ; un dossier à remettre. Pour la troisième, il dit aussi que l'effacement passera
-      une fois la remise déclarée. (Décidé par délégation du PO, à confirmer par un juriste)
+      une fois la remise complète, avec une pièce ou une explication pour chaque élément. (Décidé par
+      délégation du PO, à confirmer par un juriste)
   - **Ce qui reste après un effacement** : réussi, la réponse le dit, avec la raison. Le nom écrit dans un
     PV reste : le PV est un acte validé (A1), et la question est posée à l'ASBL (question 4). (Décidé par
     délégation du PO, à confirmer par l'ASBL avant toute donnée réelle)
@@ -580,6 +582,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   - **Assemblée tenue hors de KoproGo après l'inscription.** Sa décision se cite de la même façon, avec les mêmes
     limites et la même annonce, après un avertissement : « Cette assemblée s'est tenue après l'arrivée de l'ACP.
     KoproGo n'a pas son vote. » Elle se marque « assemblée tenue hors de KoproGo ». (Décidé par délégation du PO)
+    - **L'avertissement vaut pour un budget et un contrat**, qui engagent l'argent de l'ACP. Pour le montant de mise en
+      concurrence et pour l'acte modificatif, il n'y en a pas : une ligne sous le champ le dit. Ce montant ne sert qu'à
+      avertir (C12), et l'acte modificatif est un acte authentique (B2). La marque et l'annonce à tous restent, dans
+      les quatre cas. (Décidé par délégation du PO)
 
 ### Une saisie ratée au démarrage
 
@@ -671,6 +677,11 @@ s'ajoute dans l'exercice ouvert (C19).
     - **Exercices ouverts** : la clôture corrige la part ordinaire hors réserve. La part de réserve et les frais
       extraordinaires déjà appelés se corrigent par la même écriture corrective. (Décidé par délégation du PO, à
       confirmer par un comptable)
+    - **Avertissement à qui valide**, si les quotités changent alors qu'un exercice est clos ou qu'une part de réserve
+      a été appelée. Une seule phrase, la même dans tous ces cas : « Les anciennes quotités ont déjà servi à des
+      calculs. Une écriture les corrigera, et elle peut être contestée. » Elle ne dit ni l'exercice, ni la réserve, ni
+      un montant : le titre d'administrateur n'ouvre pas les comptes. Le syndic, lui, lit le détail dans l'écriture
+      corrective (C19). (Décidé par délégation du PO)
     - **Roulement** rendu et appelé à une vente déjà confirmée : il ne se recalcule pas, limite de la 0.1.0.
       (Décidé par délégation du PO, à confirmer par un comptable)
   - **Décision votée, acte pas encore inscrit.** Quand l'assemblée change les quotités ou la répartition des
@@ -795,8 +806,11 @@ s'ajoute dans l'exercice ouvert (C19).
   - **Exemple.** Aux Tilleuls, Bruno, Lin et Nadia font 540 quotités, mais trois têtes sur six. Il en faut quatre, ou
     plus de 750 quotités. L'écran dit : « Le quorum manque. Ce que cette séance vote peut être contesté. »
 - **G6.** Quorum manqué : une seconde assemblée, quinze jours après au moins,
-  délibère sans quorum. (Loi, 3.87 § 5) Plus proche, elle s'inscrit après un avertissement, et le quorum y reste
+  délibère sans quorum. (Loi, 3.87 § 5) Plus proche, elle s'inscrit quand même, et le quorum y reste
   nécessaire : elle suit alors G5. (Décidé par délégation du PO)
+  - **Un seul avertissement, avant l'envoi de la convocation.** À la préparation, KoproGo donne la première date
+    possible, comme une information : rien n'est encore parti, et une date plus lointaine peut se préparer. Cela vaut
+    aussi pour G14. (Décidé par délégation du PO)
 - **G7.** Les voix suivent les quotités. Nul ne vote pour plus de voix que tous les
   autres présents ou représentés réunis. (Loi, 3.87 §§ 6 et 7)
 - **G7 bis.** Si une charge ne concerne que certains copropriétaires, eux seuls
@@ -855,8 +869,9 @@ s'ajoute dans l'exercice ouvert (C19).
   copropriétaires encore présents, puis transmis à tous sous trente jours.
   (Loi, 3.87 §§ 10 et 12)
 - **G14.** Unanimité manquée par absence : nouvelle assemblée trente jours après au
-  moins, à l'unanimité des présents et représentés. (Loi, 3.88 § 4) Plus proche, elle s'inscrit après un
-  avertissement, et l'unanimité s'y compte encore sur tous (G16). Aux Tilleuls, tous votent pour sauf Lin, absent, soit
+  moins, à l'unanimité des présents et représentés. (Loi, 3.88 § 4) Plus proche, elle s'inscrit quand
+  même, l'avertissement vient avant l'envoi de la convocation (G6), et l'unanimité s'y compte encore sur tous (G16).
+  Aux Tilleuls, tous votent pour sauf Lin, absent, soit
   810 voix : refusé avant trente jours, adopté après. (Décidé par délégation du PO)
 - **G15.** Une décision se conteste en justice pendant quatre mois. Le produit
   affiche ce délai. (Loi, 3.92 § 3) Un jugement qui annule s'inscrit comme un acte,
@@ -1898,6 +1913,8 @@ Liste fermée. Sept règles : (Décidé par délégation du PO)
    déjà, et par personne d'autre.
 
 Un avertissement ne montre jamais plus que le titre n'ouvre (§ 1). Dans chaque ligne, le plus grave vient en premier.
+La table dit quand avertir, pas toujours ce qui se lit : pour les quotités corrigées, la phrase est celle de B2, sans
+exercice ni réserve. (Décidé par délégation du PO)
 
 | Acte | Ce que l'avertissement peut regrouper | Règles | Questions |
 |---|---|---|---|
@@ -2152,8 +2169,9 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     accès fermé ou de son nom corrigé, comme pour un syndic en personne ? (A5, S5, T8)
     - **C.** C'est un refus d'effacement, et une annonce sur une personne.
     - **Aide.** Rien trouvé.
-51. Peut-on refuser d'effacer les données d'un syndic sortant, échu, révoqué ou démissionnaire, tant qu'il n'a pas
-    déclaré la remise du dossier, et qu'il y manque un élément sans explication ? Faut-il une fin à ce refus ? (A5, M3)
+51. Peut-on refuser d'effacer les données d'un syndic sortant, échu, révoqué ou démissionnaire, tant que la remise
+    du dossier n'est pas complète, avec une pièce ou une explication pour chaque élément ? Faut-il une fin à ce
+    refus ? (A5, M3)
     - **C.** C'est un refus d'effacement.
     - **Refuser, cas 3.** La fiche des données personnelles propose une fin, un an renouvelable avec une raison écrite
       ([P-2](../conception/protection-des-donnees.md#à-décider-par-le-po)) : le PO n'a pas répondu. Le PO a décidé le 27/12/2026 d'attendre la remise du dossier, sans limite de temps. L'ASBL le
