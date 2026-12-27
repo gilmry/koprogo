@@ -265,18 +265,19 @@ les deux fonds et les dettes.
   - `@negative` : aucun compte inscrit pour l'ACP (cas 4) ; mois déjà appelé (cas 4, exemple « mois_deja_appeles »
     du contrat) ; période qui déborde de l'exercice (cas 4) ; appel envoyé par Nadia (cas 1) : à chaque fois, c'est
     refusé et aucun appel ne part.
-  - `@edge` : quatre trimestres font l'année au centime ; décision votée qui change les quotités, acte pas encore
-    inscrit : l'avertissement se rend (`avertissement_a_lire`, exemple « appel_avant_l_acte » du contrat), puis
-    l'appel part sur l'acte inscrit, avec sa trace ; C2 sans mandataire, un seul appel de 472,50 €, au nom d'Ève,
-    première inscrite ; Marc désigné, le suivant est au nom de Marc ; usufruit, un seul appel, et chaque titulaire
-    est averti et le lit ; appel envoyé pendant les sept jours d'un nouveau compte, il porte l'ancien, et le garde
-    même si l'ACP en change ; deux appels du même mois en même temps, un seul passe ; après ce premier appel, début
-    d'exercice à changer, refusé (`regle_non_respectee`, exemple « exercice_commence ») ; lot retiré par une
-    correction de l'acte alors qu'il a été appelé, refusé (exemple « lot_deja_appele ») ; mandataire de C2 jamais
-    titulaire, l'appel est à son nom, et chaque titulaire de C2 lit ce nom ; désignation finie, l'appel suivant est
-    au premier titulaire inscrit, ou au seul titulaire ; lots d'essai déjà changés de mains : Ève a vendu sa part à
-    Lin, ou l'a rachetée ensuite, l'appel est à Marc, resté titulaire ; Lin et Ida inscrits le même jour, nommés Lin
-    puis Ida, il est à Lin.
+  - `@edge` : quatre trimestres font l'année au centime : avec un budget de 12 000,01 € et 600,00 € de réserve, les
+    quatre appels font ensemble 12 000,01 € de roulement et 600,00 € de réserve, ni plus ni moins ; décision votée
+    qui change les quotités, acte pas encore inscrit : l'avertissement se rend (`avertissement_a_lire`, exemple
+    « appel_avant_l_acte » du contrat), puis l'appel part sur l'acte inscrit, avec sa trace ; C2 sans mandataire, un
+    seul appel de 472,50 €, au nom d'Ève, première inscrite ; Marc désigné, le suivant est au nom de Marc ;
+    usufruit, un seul appel, et chaque titulaire est averti et le lit ; appel envoyé pendant les sept jours d'un
+    nouveau compte, il porte l'ancien, et le garde même si l'ACP en change ; deux appels du même mois en même temps,
+    un seul passe ; après ce premier appel, début d'exercice à changer, refusé (`regle_non_respectee`, exemple
+    « exercice_commence ») ; lot retiré par une correction de l'acte alors qu'il a été appelé, refusé (exemple
+    « lot_deja_appele ») ; mandataire de C2 jamais titulaire, l'appel est à son nom, et chaque titulaire de C2 lit
+    ce nom ; désignation finie, l'appel suivant est au premier titulaire inscrit, ou au seul titulaire ; lots
+    d'essai déjà changés de mains : Ève a vendu sa part à Lin, ou l'a rachetée ensuite, l'appel est à Marc, resté
+    titulaire ; Lin et Ida inscrits le même jour, nommés Lin puis Ida, il est à Lin.
   - `@security` : Nadia ne voit pas l'appel d'Omar ; elle lit le compte de l'ACP, jamais l'IBAN d'un fournisseur ;
     Marc lit l'appel de C2 au nom d'Ève, mais rien de l'autre lot d'Ève, ni son adresse, ni son courriel, ni son
     compte bancaire ; un lot d'essai qui a changé de mains, chaque côté lit ses seuls appels ; Karim, sans décision,
@@ -292,7 +293,8 @@ les deux fonds et les dettes.
   confirmer par un juriste. Le renvoi sur un nouveau compte est dans 5.13. À la confirmation d'une vente, un appel
   parti trop tard passe à l'acheteur, si son exercice est encore ouvert : cela se prouve en 6.11, et en 6.19 après
   une clôture. La désignation finie vient ici de données d'essai : sa fin se prouve en 6.30. L'ordre des titulaires
-  se rejoue après de vrais actes en 6.31. Un budget pas encore voté, et un lot sans titulaire, sont en 5.25.
+  se rejoue après de vrais actes en 6.31. Un budget pas encore voté, et un lot sans titulaire, sont en 5.25. Quel
+  trimestre porte le centime de reste n'est écrit nulle part : l'Analyste le dit avant cette story.
 
 ### 5.25 : Appeler sans attendre
 - **En tant que** syndic, **je veux** appeler les fonds même si un vote ou un titulaire manque, **afin que** l'ACP
@@ -341,15 +343,17 @@ les deux fonds et les dettes.
   - `@negative` : montant nul ; date à venir ; lot inconnu (cas 4) : à chaque fois, c'est refusé et aucun solde ne
     change.
   - `@edge` : même lot, même date et même montant deux fois, le second est accepté et signalé ; dans un même appel,
-    le roulement s'éteint avant la réserve ; reprise inscrite avec une date d'après ce paiement, refusée
-    (`regle_non_respectee`, exemple « apres_un_mouvement » du contrat), au jour même, acceptée ; paiement du 5
-    janvier 2028 sur un appel de 2027, il va à l'exercice 2028 et l'appel reste sur 2027 ; paiement pour C2 sans
-    titulaire dit, il est au nom d'Ève, comme l'appel.
+    le roulement s'éteint avant la réserve : Nadia doit 25,00 € au départ, puis 480,00 € de roulement et 24,00 € de
+    réserve, et paie 504,00 € ; le départ est éteint, il reste 1,00 € de roulement et 24,00 € de réserve ; reprise
+    inscrite avec une date d'après ce paiement, refusée (`regle_non_respectee`, exemple « apres_un_mouvement » du
+    contrat), au jour même, acceptée ; paiement du 5 janvier 2028 sur un appel de 2027, il va à l'exercice 2028 et
+    l'appel reste sur 2027 ; paiement pour C2 sans titulaire dit, il est au nom d'Ève, comme l'appel.
   - `@security` : un encaissement ne se modifie pas en base ; Anne, si sa délégation ne porte pas l'encodage,
     n'encode pas ; Nadia ne lit pas ce qu'a payé Paul ; Marc lit les paiements de C2, et aucun de l'autre lot
     d'Ève ; Nadia lit le total dû par les lots, avoirs déduits, et son solde, ni un autre solde, ni le nombre de
     lots en dette. Défauts à remettre : laisser changer la ligne en base ; lire selon la personne nommée sur le
-    paiement ; étendre la lecture à tous les lots du cotitulaire ; rendre le détail par lot.
+    paiement ; étendre la lecture à tous les lots du cotitulaire ; rendre le détail par lot ; éteindre l'appel le
+    plus récent d'abord ; éteindre la réserve avant le roulement.
 - **Preuves** : `plus_ancienne_dette_d_abord`, `roulement_avant_reserve` ; mutants M-FR-034-1, M-FR-034-2.
 - **Note** : l'ordre des dettes et l'exercice de chaque mouvement sont décidés par délégation du PO, à confirmer par
   un comptable. Que chaque titulaire d'un lot lise ses paiements est gardé par le PO le 2026-12-26. Choisir la dette
@@ -398,7 +402,9 @@ les deux fonds et les dettes.
   une, la clé, le calcul et la pièce, et chaque appel dit ce qui en reste dû, dont la part de réserve.
 - **Tests** :
   - `@happy` : décompte de Nadia, refait à la main : départ, plus payé, moins appelé.
-  - `@negative` : personne sans lot dans l'ACP (cas 1) : c'est refusé, aucun montant ne sort et rien ne change.
+  - `@negative` : Karim, comptable externe, sans lot (cas 1) : 403 `titre_insuffisant` ; personne sans titre dans
+    l'ACP (cas 1) : 404 `introuvable`, comme pour une ACP inconnue ; à chaque fois, c'est refusé, aucun montant ne
+    sort et rien ne change.
   - `@edge` : Bruno, deux lots, un avoir sur l'un et une dette sur l'autre, aucune compensation automatique ; Ève et
     Marc lisent les mêmes appels, les mêmes paiements et le même solde pour C2 ; charge annulée, visible avec sa
     correction ; ACP sans aucune charge, le décompte montre le solde de départ et rien d'autre.
@@ -425,9 +431,12 @@ les deux fonds et les dettes.
   impayés, quand l'exercice approuvé se ferme, alors 1 000,00 € sont rendus aux lots, jamais 1 600,00 € : le
   roulement passe de 4 000,00 € à 3 000,00 €, la réserve reste à 12 600,00 € et la dette de 600,00 € reste due.
 - **Tests** :
-  - `@happy` : rapport du commissaire, lu avec les comptes : qui, quand, quel avis ; exercice approuvé puis fermé,
-    tout payé ; Nadia lit son écart et son calcul dans sa part, le jour de la clôture et pas avant ; export en CSV
-    et en JSON, chaque mouvement dit son origine : lot, charge, appel, nature, fondement.
+  - `@happy` : l'état, quand Paul a payé ses 600,00 € en espèces : 600,00 € en espèces et 15 378,99 € en compte,
+    soit 15 978,99 € de trésorerie ; 5 899,99 € de roulement et 12 150,00 € de réserve ; 2 167,00 € dus par les lots
+    et 96,00 € d'avoir pour Paul ; aucune dette ; Lin lit chacun de ces montants ; rapport du commissaire, lu avec
+    les comptes : qui, quand, quel avis ; exercice approuvé puis fermé, tout payé ; Nadia lit son écart et son
+    calcul dans sa part, le jour de la clôture et pas avant ; export en CSV et en JSON, chaque mouvement dit son
+    origine : lot, charge, appel, nature, fondement.
   - `@negative` : clôture sans la décision qui approuve les comptes (cas 1) ; clôture faite par Karim (cas 1) ;
     clôture de 2028 avant celle de 2027 (cas 4, `regle_non_respectee`, exemple « dans_l_ordre » du contrat) ; ACP
     sans reprise inscrite, le refus dit d'inscrire la reprise, même à zéro (cas 4, `regle_non_respectee`, exemple
@@ -451,7 +460,7 @@ les deux fonds et les dettes.
     envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : écrire les cellules sans les
     neutraliser ; ouvrir le dépôt d'un rapport au syndic ; lire les charges ou la reprise avant de prendre le verrou
     de l'ACP ; rendre l'écart de chaque lot à tout copropriétaire ; exporter toutes les pièces des comptes ; écrire
-    dès le premier envoi ; croire une empreinte sans tout relire.
+    dès le premier envoi ; croire une empreinte sans tout relire ; oublier une ligne de l'état.
 - **Preuves** : `cellule_neutralisee`, `ecart_sur_les_charges_validees`, `exercices_clos_dans_l_ordre` ; mutants
   M-SEC-022-1, M-R-C19-1, M-R-C20-1.
 - **Note** : l'écart à la clôture, et clore avec un impayé, sont décidés par délégation du PO, à confirmer par un
@@ -663,13 +672,15 @@ les deux fonds et les dettes.
 - **Tests** :
   - `@happy` : budget 2027, 12 000,00 € de charges de 2026 lus à la reprise, minimum de 600,00 € ; budget 2028
     proposé en novembre 2027, le minimum se calcule sur 2026, dernier exercice fini, et l'écran le dit.
-  - `@negative` : Karim, comptable externe, propose un budget (cas 1) : c'est refusé et aucun budget n'est inscrit ;
-    charges de 2026 inconnues : 600,00 € sont montrés comme un repère tiré du budget proposé, jamais comme le
-    minimum légal, et rien n'est signalé.
-  - `@edge` : réserve de 550,00 €, rien n'est signalé ; 10 000,10 € de charges, le minimum est de 500,01 € ;
-    réception provisoire le 31 décembre 2022, un budget 2027 à 0,00 € de réserve est signalé ; le 1er janvier 2023,
-    il ne l'est pas ; première année sans exercice précédent, le repère et aucun manquement ; renonciation votée aux
-    quatre cinquièmes, rien n'est signalé ; budget extraordinaire, aucun minimum.
+  - `@negative` : 11 000,00 € de charges et 549,99 € de réserve : signalée, un centime sous le minimum, et le budget
+    se propose quand même ; Karim, comptable externe, propose un budget (cas 1) : c'est refusé et aucun budget n'est
+    inscrit ; charges de 2026 inconnues : 600,00 € sont montrés comme un repère tiré du budget proposé, jamais comme
+    le minimum légal, et rien n'est signalé.
+  - `@edge` : réserve de 550,00 €, rien n'est signalé ; 10 000,05 € de charges, le minimum est de 500,01 €, pas
+    500,00 € : cinq pour cent font 500,0025 € ; réception provisoire le 31 décembre 2022, un budget 2027 à 0,00 € de
+    réserve est signalé ; le 1er janvier 2023, il ne l'est pas ; première année sans exercice précédent, le repère
+    et aucun manquement ; renonciation votée aux quatre cinquièmes, rien n'est signalé ; budget extraordinaire,
+    aucun minimum.
   - `@security` : un minimum ou une base envoyés par l'écran sont refusés ; la renonciation se lit dans la décision
     votée, jamais dans la demande. Défaut à remettre : ignorer le champ inconnu.
 - **Preuves** : `minimum_au_centime_du_dessus`, `minimum_sur_les_charges_validees` ; mutants M-R-C2-1, M-R-C2-2.
@@ -778,7 +789,9 @@ les deux fonds et les dettes.
 - **Tests** :
   - `@happy` : Nadia lit ses 25,00 € (exemple « avant_tout_appel » du contrat), les paie, Karim les inscrit, et la
     somme n'est plus montrée ; non payée, elle se lit à part à côté de l'appel suivant : 504,00 € et 25,00 €.
-  - `@negative` : Nadia demande la part d'Omar (cas 1) : c'est refusé, aucune somme n'en sort et rien ne change.
+  - `@negative` : Nadia demande la part d'Omar par une adresse que le contrat n'a pas (cas 1) : 404 `introuvable` ;
+    Karim, sans lot, demande une part (cas 1) : 403 `titre_insuffisant` ; à chaque fois, c'est refusé, aucune somme
+    n'en sort et rien ne change.
   - `@edge` : la somme n'est jamais fondue dans l'appel, ni comptée deux fois ; avoir au départ, rien n'est à
     payer ; paiement partiel de 1,00 €, il reste 24,00 € ; compte de l'ACP changé, la somme se paie sur le compte en
     service ce jour-là.
@@ -803,7 +816,8 @@ les deux fonds et les dettes.
   l'appel, alors l'appel est soldé et les 25,00 € restent dus.
 - **Tests** :
   - `@happy` : dette choisie, inscrite avec l'encaissement (exemple « dette_choisie » du contrat) ; sans choix, la
-    plus ancienne d'abord, et il reste 25,00 €.
+    plus ancienne d'abord : les 25,00 € de départ sont éteints, et il reste 1,00 € de roulement et 24,00 € de
+    réserve.
   - `@negative` : dette d'un autre lot ou d'une autre personne (cas 4, `regle_non_respectee`, exemple
     « dette_d_un_autre_lot ») ; dette déjà éteinte (cas 4, exemple « dette_deja_eteinte ») : à chaque fois, c'est
     refusé et aucun solde ne change.
