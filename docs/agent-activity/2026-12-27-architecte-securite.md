@@ -172,3 +172,25 @@
 
 - Stories, contrat, architecture, ADR, catalogue et plan : pas touchés. Les demandes aux autres rôles sont dans le compte rendu de la remise.
 - Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+## Huitième passe : observations, séance, preuve et litige
+
+- **Autorisé par** : la session principale. Base : `7db4125a`
+
+## Fait
+
+- [Sécurité](../conception/securite.md), § 5 : quatre parties neuves, une par sujet. Chacune dit le test et le défaut. Douze menaces de plus dans la table du 27 décembre.
+- Même page, § 4 : ce qu'il faut demander à Sluis pour les sauvegardes, le journal et l'étape de chaque jour. Rien n'est convenu.
+- Même page : une pièce de litige retirée n'est pas annoncée à la partie adverse, comme le veut C15. L'ancienne ligne disait autre chose.
+- Même page, table des stories : citations à ajouter, et deux sujets sans story.
+- [Preuves](../conception/preuves-securite.md) : quinze tests proposés, chacun avec son défaut. Aucune exigence neuve : 30.
+
+## Décidé par délégation du PO
+
+- Les tests et les défauts ci-dessus.
+
+## Pas fait
+
+- L'ADR 0067 attend la signature du PO. L'avis est dans le compte rendu de la remise.
+- Modèle, PRD, stories, contrat, architecture, ADR et catalogue : pas touchés. Les demandes aux autres rôles sont dans le même compte rendu.
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.

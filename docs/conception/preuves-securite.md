@@ -4,7 +4,7 @@
 - **Entrées** : [exigences](architecture.md#10-menaces), [ce que chaque test doit voir](securite.md#5-ce-que-chaque-test-doit-voir),
   [niveaux de test](architecture.md#11-tests), [ADR 0072](../adr/0072-mutants-declares.md)
 - **Repris le 2026-12-27 par l'architecte sécurité** : protections neuves, défauts qui ne prouvaient rien, faiblesses à arbitrer ; puis avertissement à
-  empreinte, titre préparé, remise incomplète, vos données et page « à propos »
+  empreinte, titre préparé, remise incomplète, vos données et page « à propos » ; puis observations, lecture de séance, preuve et partie adverse
 - **Suite** : le Veilleur mutants écrit le catalogue, le Scrum Master place les tests dans les stories, le Pentester essaie le reste
 
 **Pourquoi un fichier à part.** `securite.md` dit la règle et le cas à voir. Il dépasse déjà 1 200 lignes. Cette page dit où le test se joue, ce
@@ -291,6 +291,7 @@ La base se garde par une [règle de codage](#5-règles-de-codage-sûr), pas par 
 | `depannage_sans_bulletins` | C | dépannage ouvert : les autres lectures passent, les bulletins non | ajouter le dépannage à cette lecture |
 | `mon_vote_est_le_mien` | C | chacun lit le sien, deux titulaires d'un même lot compris | filtrer sur le lot |
 | `correction_laisse_une_trace` | I | l'ancien vote reste lisible dans la trace | remplacer la ligne |
+| `seance_lue_au_moment_de_lire` | I | la séance change de main : la nouvelle personne lit votes, observations et résultat avec ces voix, l'ancienne non ; après le PV, une lecture à une date d'avant ne rend rien | comparer à qui a ouvert la séance, ou à la date demandée |
 
 L'empreinte sur le PV imprimé se prouve avec SEC-008.
 
@@ -302,6 +303,7 @@ L'empreinte sur le PV imprimé se prouve avec SEC-008.
 | `effacement_rejoue` | I | ni clé, ni courriel, ni empreinte de courriel | ne rejouer que la clé |
 | `sessions_et_liens_annules` | I | cookie, lien et jeton d'avant : refusés | n'annuler que les sessions |
 | `fins_de_titre_rejouees` | I | un titre clos après la sauvegarde l'est encore | sauter ce type de geste |
+| `observations_effacees_apres_restauration` | I | sauvegarde d'avant l'effacement : texte témoin absent avant que le serveur se dise prêt ; sauvegarde d'avant un litige : le jour est refait d'après le journal | retirer la marque avant l'étape du jour |
 
 **Hors du code** : journal gardé hors de la machine, clés gardées à part, essai de restauration daté. Sluis, à convenir.
 
@@ -357,8 +359,9 @@ sur le sien. À convenir.
 | `liste_calculee_par_le_serveur` | CU | un montant montré change entre les deux envois, puis la personne, l'objet et la demande, un essai chacun : l'avertissement est rendu de nouveau, et la trace ne garde que ce que le serveur a calculé | accepter toute empreinte présente, sans la comparer |
 | `refus_avant_avertissement` | CU | acte refusé **et** à avertir, sans `avertissement_lu` : le refus, jamais l'avertissement. De même pour une personne sans titre | chercher l'avertissement avant les règles |
 | `trace_avec_l_acte` | I | la trace échoue : l'acte n'existe pas | l'écrire après la transaction |
+| `situation_retiree_avec_son_cas` | CU | « procuration_en_trop » : retirée de la trace du résultat, lisible avec un autre cas ; il ne reste rien : l'avertissement entier est absent | trier sur la situation, sans le cas |
 
-Les noms de ces quatre tests ne changent pas : la story 1.35 et le catalogue les citent. La liste des vingt-cinq routes se lit dans le contrat, pas dans le test.
+Les noms des quatre premiers tests ne changent pas : la story 1.35 et le catalogue les citent. La liste des vingt-cinq routes se lit dans le contrat, pas dans le test.
 Sur une route qui crée, `avertissement_rendu_d_abord` est joué deux fois par la même personne : la seconde demande, neuve, rend encore l'avertissement.
 Un fait déjà lu ne se tait que sur un objet qui existe, et la trace le garde.
 La trace est une table immuable de plus dans les tests de SEC-007. Détails : [§ 5](securite.md#un-avertissement-lu-et-sa-trace-sec-009-sec-010-sec-029).
@@ -405,6 +408,25 @@ SEC-001, 004, 014 et 017 ont déjà leurs cinq mutants. Ces défauts protègent 
 | `noms_fermes_apres_trente_jours` | R-M21 | I | séance jamais ouverte : noms et liste à poster lus le trentième jour, plus rien le trente et unième ; séance ouverte : lus jusqu'au PV transmis | n'attendre que le PV transmis |
 | `assemblee_remplacee_n_ouvre_rien` | R-M21 | I | sans syndic, assemblée remplacée avant l'envoi : plus aucun nom par l'ancienne | garder l'accès tiré de l'ancienne |
 | `homonymes_montres_d_abord` | R-A5 | C | nom déjà porté : rien d'inscrit, les homonymes sont rendus ; confirmé, c'est inscrit avec sa trace | inscrire sans le dire |
+| `observations_fermees_au_pv` | R-G21 | I | qui tient la séance lit le texte ; PV transmis, plus personne, dépannage compris ; le champ manque | retirer la condition sur l'état du PV |
+| `observations_effacees_a_leur_jour` | R-G21 | I | PV jamais transmis, étape du jour pas passée : lu à 23 h 59 le dernier jour, heure de Bruxelles, plus à minuit ; puis l'étape supprime la ligne | ne pas comparer le jour à la lecture |
+| `litige_retient_le_texte` | R-G21 | CU | dernier jour : trois mois après le dépôt de la fin en vigueur, jamais avant les quatre mois ; plusieurs litiges, le plus tardif ; litige d'une autre assemblée, sans effet | compter du jour de l'acte, et non de son dépôt |
+| `temoin_d_observation_absent` | R-G21 | C | mot témoin noté : absent des journaux, annonces, courriels, export, PV et dossier remis | joindre le texte à l'export |
+| `sel_propre_a_chaque_acte` | R-A1 | CU | deux actes identiques, puis un acte et sa correction : empreintes différentes ; hasard en échec : rien n'est inscrit | tirer le sel une fois par ACP |
+| `sel_jamais_rendu` | R-A1 | C | sel lu en base, cherché dans chaque réponse, document, export et journal : absent | l'ajouter à la réponse de la preuve |
+| `rupture_dite_de_la_meme_facon` | R-A1 | I | montant, puis trace fermée au lecteur, changés en base : même forme de réponse, à la bonne entrée | nommer la partie touchée |
+| `empreinte_de_demande_avec_cle` | FR-005 | I | même demande dans deux ACP : deux empreintes gardées, aucune égale à un SHA-256 simple, aucune rendue ; coffre muet : 503, rien d'écrit | calculer l'empreinte sans la clé |
+| `partie_adverse_meme_forme` | R-C15 | C | litige, fin et jugement, avec puis sans pièces : même forme, sans champ de `x-partie-adverse`, sous chaque titre ; un autre copropriétaire lit la marque | rendre une liste vide |
+| `piece_d_une_fin_fermee` | R-C15 | I | pièce citée par une fin, déposée sans `litige` : absente de la liste, 404 ; un lecteur permis l'ouvre | ne suivre que le champ `litige` de la pièce |
+| `partie_adverse_dans_chaque_sortie` | R-C15 | I | passation, remise, export, réponse rejouée, date passée : les mêmes champs manquent | composer l'export sans la fonction commune |
+| `fin_et_jugement_ensemble` | R-C15 | I | deux connexions, dans les deux ordres : le jugement est en vigueur ; deux fins : une seule passe | lire l'état avant le verrou de l'ACP |
+
+Pour les observations, la partie adverse et la séance, le cas permis se joue d'abord : une réponse vide pour tous passerait sinon. SEC-007, 015 et 021 ont déjà cinq
+lignes : le sel, le mot témoin et l'empreinte d'une demande protègent donc la règle ou l'exigence du produit. SEC-023, 024 et 029 en ont cinq maintenant.
+Détails : [séance](securite.md#ce-qui-se-lit-en-tenant-la-séance-sec-001-sec-003-sec-021-sec-023-sec-029), [observations](securite.md#les-observations-des-occupants-sec-007-sec-009-sec-015-sec-023-sec-024),
+[preuve](securite.md#la-preuve-sans-rendre-le-contenu-sec-007-sec-008-sec-015-sec-021), [litige](securite.md#un-litige-et-sa-partie-adverse-sec-001-sec-002-sec-009-sec-014-sec-021-sec-029).
+
+**Hors du code**, pour les observations : la durée des sauvegardes, le journal gardé au moins aussi longtemps, et l'alerte si l'étape du jour échoue. Sluis, à convenir.
 
 La marque annulée par un mot de passe changé, un accès fermé, un effacement ou une restauration a ses tests, sans mutant.
 
