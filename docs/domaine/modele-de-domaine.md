@@ -59,6 +59,8 @@ Partout dans ce modèle, « à confirmer par un juriste » ou « par un comptabl
   9. Un mandat de plus de trois ans s'inscrit, et le pouvoir s'arrête à trois ans (M1).
   10. Un PV signé avant la dernière correction ne se dépose pas (G17).
 - Un syndic élu « selon le PV » ou « sans quorum » reçoit son titre, avec avertissement et second administrateur (T10).
+- Une telle décision peut aussi mettre fin au mandat du syndic en place, aux mêmes conditions, avec une annonce à tous.
+  Un syndic nommé par un juge n'est jamais touché (T10, M8).
 - Un mandat de syndic échu ne donne plus aucun pouvoir, sauf remettre le dossier (M2, M3).
 - Tout syndic sortant, échu, révoqué ou démissionnaire, lit le dossier pendant 90 jours après la fin de son
   mandat, pas au-delà. Déclarer la remise reste toujours possible (M3).
@@ -230,11 +232,35 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
       copropriétaires sont avertis du titre comme de tout autre (S4). (PO, 2026-12-27 ; les phrases sont décidées par
       délégation du PO)
     - Le titre suit les autres règles, dont un seul syndic à la fois (M4). (Décidé par délégation du PO)
-    - **Le titre de syndic seulement.** Une telle décision n'ouvre ni délégation, ni siège au conseil, ni titre de
-      commissaire, et ne révoque personne : c'est refusé (cas 1). La réponse du PO ne vise que le titre de syndic.
-    - **Fin du mandat du syndic en place par une telle décision** : question posée au PO. D'ici là, elle n'est pas
-      admise : ce mandat court jusqu'à son dernier jour, et le nouveau commence au plus tôt le lendemain (M4).
-    - **« Refusé selon le PV »** : aucun titre ne se prépare. (Déduit de G9)
+    - **Le mandat de syndic seulement.** Une telle décision n'ouvre ni délégation, ni siège au conseil, ni titre de
+      commissaire : c'est refusé (cas 1). (Décidé par délégation du PO)
+    - **« Refusé selon le PV »** : aucun titre ne se prépare, aucun mandat ne finit. (Déduit de G9)
+  - **Syndic en place révoqué par une telle décision.** Elle met fin à son mandat aux mêmes conditions : PV signé déposé,
+    avertissement lu, accord d'un second administrateur, annonce à tous. Un syndic nommé par un juge n'est jamais touché
+    (M8, cas 1). (PO, 2026-12-27)
+    - **Il faut une décision qui révoque.** Élire un autre syndic ne suffit pas : le mandat en place court alors jusqu'à
+      son dernier jour, et le nouveau commence au plus tôt le lendemain (M4). (Décidé par délégation du PO)
+    - **Deux personnes.** Un administrateur prépare la fin du mandat, un autre la confirme. « Qui prépare ne confirme
+      pas » s'applique. Le syndic en place, ou son représentant, ne la confirme jamais, même administrateur. La personne
+      élue à sa place non plus, ni son représentant (cas 5). (PO, 2026-12-27, pour le second administrateur et le syndic
+      en place ; la personne élue est décidée par délégation du PO)
+    - **Avertissement**, avant la préparation, puis avant la confirmation : « Cette décision est sans quorum. » ou « Le PV
+      dit cette décision adoptée, le calcul la dit refusée. » Puis : « Elle met fin au mandat du syndic en place, et peut
+      être contestée. » Si aucun autre titre de syndic n'est prêt : « L'ACP sera sans syndic, et aucun paiement ne
+      partira. » C'est un seul avertissement, et la trace le garde. (Les phrases : décidé par délégation du PO)
+    - **Quand le mandat finit.** Pas avant la confirmation. Le jour de la confirmation est son dernier jour et compte en
+      entier, ou le jour voté s'il vient plus tard. Rien n'est rétroactif : d'ici là, le syndic garde tous ses pouvoirs.
+      (Décidé par délégation du PO, à confirmer par un juriste : questions 54 et 57)
+    - **Sans confirmation.** Si personne ne confirme, ou si le second administrateur renonce, le mandat continue. L'ACP
+      est prévenue de l'attente au bout de deux jours, comme pour un titre. Un autre administrateur peut confirmer. Si le
+      mandat finit autrement entre-temps, il n'y a plus rien à confirmer. (Décidé par délégation du PO)
+    - **Sans remplaçant.** Le mandat finit de même, et l'ACP est sans syndic : M7 s'applique. (Décidé par délégation du PO)
+    - **Ensuite**, c'est un syndic révoqué comme un autre : remise du dossier, lecture fermée après 90 jours (M3).
+      L'annonce est « Titre terminé », à tous les copropriétaires et à lui. (Décidé par délégation du PO)
+    - **Exemple.** Le mandat de Bruno court jusqu'au 31 mars 2028. Le 12 mars 2027, une séance sans quorum le révoque et
+      élit Claire. Le PV signé est déposé. Sofia prépare la fin du mandat le 16 mars, Rosa la confirme le 20. Bruno est
+      syndic jusqu'au 20 mars compris. Claire peut commencer le 21, une fois son propre titre confirmé. Bruno lit le
+      dossier jusqu'au 18 juin 2027.
 
 Trois accès existent hors titre en cours, tous bornés : le **lien signé**, qui donne
 une seule pièce à un notaire ou à un prestataire, la **personne** qui consulte
@@ -2326,7 +2352,8 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     - **Avertir.** Une décision irrégulière tient tant qu'un juge ne l'annule pas (3.92 § 3 ; Cour de cassation).
       Des juges de paix ont annulé une telle assemblée, sur demande, lus par résumé.
 54. Le PV signé dit « adopté », et le calcul dit « refusé ». Les comptes peuvent-ils suivre le PV ? Le PV peut-il porter
-    les deux ? Le syndic ainsi élu l'est-il tant que personne n'attaque ? (G9, T10)
+    les deux ? Le syndic ainsi élu l'est-il, et le syndic ainsi révoqué ne l'est-il plus, tant que personne n'attaque ?
+    (G9, T10)
     - **B.** L'appel de fonds, le contrat et le titre du syndic en dépendent.
     - **Avertir.** Prise contre les règles de majorité, une décision lie tant qu'elle n'est pas annulée (Cour de
       cassation, 2 mai 2024, lue par commentaire). Un PV qui porte les deux résultats : rien trouvé.
@@ -2341,8 +2368,8 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     - **B.** Le résultat du vote en dépend.
     - **Avertir.** Le texte fixe la limite (3.87 § 7), pas la suite. Aucune décision trouvée.
 57. Que valent les votes d'une séance sans quorum, d'une seconde séance tenue avant quinze jours, ou d'une séance
-    d'unanimité tenue avant trente jours ? Le syndic élu sans quorum l'est-il tant que personne n'attaque ? (G5, G6,
-    G14, T10)
+    d'unanimité tenue avant trente jours ? Le syndic élu sans quorum l'est-il, et le syndic ainsi
+    révoqué ne l'est-il plus, tant que personne n'attaque ? (G5, G6, G14, T10)
     - **B.** Ces votes, et ce qu'ils fondent, en dépendent.
     - **Avertir.** L'assemblée « ne délibère valablement que si » le quorum est atteint (3.87 § 5). Sans jugement, la
       décision tient (3.92 § 3). Aucune décision trouvée sur les délais.
