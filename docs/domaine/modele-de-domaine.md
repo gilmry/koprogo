@@ -473,11 +473,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   prouvait reste et cite une pièce retirée. Une nouvelle pièce peut être déposée. (Décidé par délégation
   du PO, à confirmer par un juriste)
   - **Preuve rompue.** Quand la vérification des actes trouve une rupture, qui lit déjà cette preuve voit le
-    rang, le type et la date de la première entrée touchée. Le type vient d'une liste fixe ; pour une pièce,
-    c'est « pièce », sans sa nature. Le nom de l'acte ne se lit que si le titre du lecteur ouvre cet acte
-    aujourd'hui, selon la même règle que pour l'ouvrir (C15 comprise). Sinon l'écran dit : « Votre titre
-    n'ouvre pas cet acte. » Ce nom n'entre jamais dans la preuve. L'administrateur ne lit pas la preuve.
-    (Décidé par délégation du PO)
+    rang et la date de la première entrée touchée, et rien d'autre : ni le type, ni le nom de l'acte. C'est la même
+    réponse pour tous ses lecteurs. L'administrateur ne lit pas la preuve. (Décidé par délégation du PO)
+  - **Dernière entrée.** La preuve en donne le rang, la date et l'empreinte à comparer. Ni le type, ni le nom, ni
+    l'auteur de l'acte. (Décidé par délégation du PO)
 - **A2.** On corrige par un second acte qui annule ou remplace. Les deux restent
   visibles. (PO) Un brouillon s'annule aussi, par la personne qui l'a encodé ou par le
   syndic. (Décidé par délégation du PO) Une charge payée se corrige par une note de crédit (C19).
@@ -1149,6 +1148,9 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     (Décidé par délégation du PO) Compléter le dossier ne
     change pas un lien déjà créé : le notaire reçoit le complément par un nouveau lien. Le dossier garde qui
     l'a complété et quand. (Décidé par délégation du PO)
+  - **Litige.** Le dossier d'une vente ne montre d'un litige ni la partie adverse, ni une pièce, ni la marque « sans
+    pièce », ni un avertissement. Cela vaut pour tous : notaire, vendeur, acheteur et tout autre lecteur (C15). (Décidé
+    par délégation du PO)
   - **Retard.** L'échéance s'affiche au syndic. Le retard se lit aussi chez qui lit déjà les dates de ce
     dossier, et chez personne d'autre. (Décidé par délégation du PO)
 - **C8.** À la vente, la part du lot dans le roulement est remboursée au vendeur et appelée
@@ -1482,6 +1484,8 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
   - **Pour la partie adverse**, rien ne dit que le litige ou sa fin a une pièce, ou qu'il en manque une : ni pièce liée, ni
     marque « sans pièce », ni trace d'avertissement, par exception à la règle 7 du § 13. Cela vaut aussi pour ses
     jugements. (Décidé par délégation du PO)
+    - **Pièce retirée.** Quand une pièce faite pour ce litige est retirée, la partie adverse n'en est pas prévenue, par
+      exception à S5. Une pièce déjà commune suit la règle ordinaire. (Décidé par délégation du PO)
 - **C16.** La comptabilité simplifiée montre au moins : recettes et dépenses,
   trésorerie, mouvements en espèces et en compte, les deux fonds, créances et dettes
   de chacun. (Loi, 3.89 § 5, 15°) L'argent reçu d'un autre que d'un copropriétaire s'encaisse
@@ -1903,7 +1907,8 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
       manque, la liste prend tout et le dit. (Décidé par délégation du PO)
   - **Effacer une pièce déposée à tort**, après une demande vérifiée hors du produit, avec motif et trace :
     la commande en efface le contenu (A1). Les ACP concernées sont prévenues, sans le motif. (Gardé par le
-    PO le 2026-12-26, à confirmer par un juriste)
+    PO le 2026-12-26, à confirmer par un juriste) Exception : la partie adverse d'un litige n'est pas prévenue du
+    retrait d'une pièce faite pour ce litige (C15). (Décidé par délégation du PO)
   - **Corriger l'orthographe d'un nom**, après la même vérification d'identité, sur pièce, avec motif et
     trace : seul le nom de la fiche change (A5), et jamais pour désigner quelqu'un d'autre. La personne et
     ses ACP sont prévenues. (Gardé par le PO le 2026-12-26) La commande refuse tout geste sur une fiche
@@ -1943,6 +1948,7 @@ chaque annonce est dans sa règle. Sans date dans la dernière colonne, l'annonc
 | Annonce | Texte | En tête jusqu'à |
 |---|---|---|
 | Un titre attend | « Le titre de syndic de Claire Exemple attend sa confirmation depuis deux jours. » | la confirmation du titre |
+| Une fin de mandat attend | « La fin du mandat de syndic de Bruno Exemple attend sa confirmation depuis deux jours. D'ici là, son mandat continue. » | la confirmation, l'abandon, ou la fin du mandat |
 | Titre inscrit | « Claire Exemple est syndic à partir du 1er avril 2027. » | aucune |
 | Titre inscrit, à l'acheteur | « Vous êtes titulaire du lot A2 depuis le 15 juin 2027. » | aucune |
 | Titre terminé, au vendeur | « Vous n'êtes plus titulaire du lot A2 depuis le 15 juin 2027. Votre décompte reste à lire. » | aucune |
@@ -1963,6 +1969,7 @@ chaque annonce est dans sa règle. Sans date dans la dernière colonne, l'annonc
 | Convocation | « L'assemblée se tient le 12 mars 2027 à 19 h, salle communale. » | le jour de l'assemblée |
 | Procès-verbal | « Le procès-verbal de l'assemblée du 12 mars 2027 est à lire. » | aucune |
 | Décision annulée | « La décision « Refaire la toiture », prise le 12 mars 2027, a été annulée par un jugement du 1er septembre 2027. » Ou : réformée | aucune |
+| Décision qui reprend son effet | « La décision « Refaire la toiture », prise le 12 mars 2027, reprend son effet, selon un jugement du 2 mars 2028. » | aucune |
 | Action en justice | « Une action en justice est introduite par l'ACP. Objet : une malfaçon en toiture. » Ou : contre l'ACP. Ni montant, ni nom | aucune |
 | Consultation du conseil, au syndic seul | « Paul Exemple, du conseil, a lu les pièces de la reprise. » | aucune |
 | Décision d'avant KoproGo | « Le syndic a inscrit le budget ordinaire 2027, voté le 10 décembre 2026, avant KoproGo. Le PV est joint. S'il est faux, dites-le au syndic et au conseil. » Le texte suit ce que la décision fonde : budget, contrat, montant de mise en concurrence ou acte modificatif | aucune |
