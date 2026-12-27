@@ -235,30 +235,57 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
     - **Le mandat de syndic seulement.** Une telle décision n'ouvre ni délégation, ni siège au conseil, ni titre de
       commissaire : c'est refusé (cas 1). (Décidé par délégation du PO)
     - **« Refusé selon le PV »** : aucun titre ne se prépare, aucun mandat ne finit. (Déduit de G9)
-  - **Syndic en place révoqué par une telle décision.** Elle met fin à son mandat aux mêmes conditions : PV signé déposé,
-    avertissement lu, accord d'un second administrateur, annonce à tous. Un syndic nommé par un juge n'est jamais touché
-    (M8, cas 1). (PO, 2026-12-27)
-    - **Il faut une décision qui révoque.** Élire un autre syndic ne suffit pas : le mandat en place court alors jusqu'à
-      son dernier jour, et le nouveau commence au plus tôt le lendemain (M4). (Décidé par délégation du PO)
-    - **Deux personnes.** Un administrateur prépare la fin du mandat, un autre la confirme. « Qui prépare ne confirme
-      pas » s'applique. Le syndic en place, ou son représentant, ne la confirme jamais, même administrateur. La personne
-      élue à sa place non plus, ni son représentant (cas 5). (PO, 2026-12-27, pour le second administrateur et le syndic
-      en place ; la personne élue est décidée par délégation du PO) S'il est administrateur, le syndic en place peut
-      préparer sa propre fin : un autre la confirme. (Décidé par délégation du PO)
-    - **Avertissement**, avant la préparation, puis avant la confirmation : « Cette décision est sans quorum. » ou « Le PV
-      dit cette décision adoptée, le calcul la dit refusée. » Puis : « Elle met fin au mandat du syndic en place, et peut
-      être contestée. » Si aucun autre titre de syndic n'est prêt : « L'ACP sera sans syndic, et aucun paiement ne
-      partira. » C'est un seul avertissement, et la trace le garde. (Les phrases : décidé par délégation du PO)
-    - **Quand le mandat finit.** Pas avant la confirmation. Le jour de la confirmation est son dernier jour et compte en
-      entier, ou le jour voté s'il vient plus tard. Rien n'est rétroactif : d'ici là, le syndic garde tous ses pouvoirs.
-      (Décidé par délégation du PO, à confirmer par un juriste : questions 54 et 57)
+  - **Fin d'un titre de syndic avant son dernier jour : à deux.** Elle s'inscrit par une seule voie, quel que soit le
+    motif : révocation, démission, décès, dissolution de la société syndic, erreur de saisie ou autre. Un administrateur
+    prépare la fin, un autre la confirme, comme pour l'ouverture d'un titre né d'un PV. Inscrite par une seule personne,
+    elle est refusée (cas 5). Un mandat qui arrive à son terme n'a rien à inscrire (M2). La fin des autres titres ne
+    change pas. (Décidé par délégation du PO)
+    - **Qui ne confirme pas** : qui a préparé la fin, tenu la séance, déposé son PV ou la requête ; le syndic en place,
+      même administrateur ; la personne élue à sa place ; le représentant de l'un ou de l'autre (cas 5). S'il est
+      administrateur, le syndic en place peut préparer sa propre fin : un autre la confirme. (PO, 2026-12-27, pour le
+      second administrateur et le syndic en place, après une décision « sans quorum » ou « adoptée selon le PV » ; le
+      reste est décidé par délégation du PO)
+    - **Ce que lit qui confirme** : le motif, le jour dit et la sorte de pièce. Le PV signé se lit selon S1. (Décidé par
+      délégation du PO)
+    - **Dernier jour.** C'est le jour de la confirmation, compté en entier, ou le jour dit par la pièce s'il vient plus
+      tard. Il ne dépasse jamais le terme du mandat. Rien n'est rétroactif : d'ici là, le titre et ses délégations
+      gardent leurs pouvoirs, et ce qui a été fait reste. Le jour dit par la pièce se garde à côté. (Décidé par
+      délégation du PO, à confirmer par un juriste : questions 54 et 57)
+
+      | Motif | Jour dit par la pièce |
+      |---|---|
+      | Révocation par l'assemblée, avec ou sans quorum | le jour voté |
+      | Révocation par un juge | le jour fixé par le jugement |
+      | Démission | le jour où elle prend effet, selon la lettre |
+      | Décès, dissolution | le jour du décès, de la dissolution |
+      | Erreur de saisie | aucun : le jour de la confirmation |
+    - **Titre pas encore commencé.** Sa fin confirmée avant son premier jour, il ne commence pas. (Décidé par délégation
+      du PO)
+    - **Décès.** Entre le décès et la confirmation, KoproGo ne change rien de lui-même : le titre reste inscrit, et
+      personne n'agit au nom de la personne décédée. (Décidé par délégation du PO)
+    - **Jugement.** Une seule personne l'inscrit, comme avant (A7). La fin du titre qu'il décide se prépare et se confirme
+      à deux. (Décidé par délégation du PO)
     - **Sans confirmation.** Si personne ne confirme, ou si le second administrateur renonce, le mandat continue. L'ACP
-      est prévenue de l'attente au bout de deux jours, comme pour un titre. Un autre administrateur peut confirmer. Si le
-      mandat finit autrement entre-temps, il n'y a plus rien à confirmer. (Décidé par délégation du PO)
-    - **Sans remplaçant.** Le mandat finit de même, et l'ACP est sans syndic : M7 s'applique. (Décidé par délégation du PO)
+      est prévenue de l'attente au bout de deux jours, comme pour un titre. Un autre administrateur peut confirmer. Une
+      fin préparée ne se retouche pas : une préparation neuve remplace celle qui attend. Si le mandat finit autrement
+      entre-temps, il n'y a plus rien à confirmer. (Décidé par délégation du PO)
+    - **Sans remplaçant.** Le mandat finit de même, et l'ACP est sans syndic : M7 s'applique. Si aucun autre titre de
+      syndic n'est prêt, l'avertissement le dit, quel que soit le motif, avant la préparation, puis avant la
+      confirmation : « L'ACP sera sans syndic, et aucun paiement ne partira. » (Décidé par délégation du PO)
     - **Avec un remplaçant.** La fin du mandat et le titre du remplaçant sont deux confirmations distinctes. L'écran
       propose la seconde juste après la première. Faites le même jour, elles ne laissent aucun vide : le mandat court
       encore ce jour-là, et le nouveau titre commence le lendemain. (Décidé par délégation du PO)
+    - **Fermer l'accès** d'une personne reste la voie de la commande du serveur (S5). Elle ne clôt pas le titre. (Déduit
+      de S5)
+  - **Syndic en place révoqué par une telle décision.** Elle met fin à son mandat aux mêmes conditions : PV signé déposé,
+    avertissement lu, accord d'un second administrateur, annonce à tous. Un syndic nommé par un juge n'est jamais touché
+    (M8, cas 1). (PO, 2026-12-27) Le reste suit la voie à deux, ci-dessus.
+    - **Il faut une décision qui révoque.** Élire un autre syndic ne suffit pas : le mandat en place court alors jusqu'à
+      son dernier jour, et le nouveau commence au plus tôt le lendemain (M4). (Décidé par délégation du PO)
+    - **Avertissement**, avant la préparation, puis avant la confirmation : « Cette décision est sans quorum. » ou « Le PV
+      dit cette décision adoptée, le calcul la dit refusée. » Puis : « Elle met fin au mandat du syndic en place, et peut
+      être contestée. » Cette phrase ne vaut que pour ces deux cas. Avec « L'ACP sera sans syndic », c'est un seul
+      avertissement, et la trace le garde. (Les phrases : décidé par délégation du PO)
     - **Révocation annulée ensuite par un juge.** Le titre revient par la voie du titre fondé sur un jugement, sans règle
       à part. (Décidé par délégation du PO, à confirmer par un juriste : question 54)
     - **Ensuite**, c'est un syndic révoqué comme un autre : remise du dossier, lecture fermée après 90 jours (M3).
@@ -356,8 +383,8 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
   - **La borne.** Le dernier jour d'un mandat compte en entier. Le mandat suivant commence au plus tôt le lendemain. Le
     même jour est refusé : il y aurait deux syndics (cas 4). Le syndic provisoire adjoint est à part. Le mandat de
     Bruno finit le 31 mars 2028 : Claire commence
-    le 31 mars, refusé ; le 1er avril, accepté. Un mandat clos par une révocation ou une démission suit la même
-    borne. (Décidé par délégation du PO)
+    le 31 mars, refusé ; le 1er avril, accepté. Un mandat clos avant son terme suit la même
+    borne, quel que soit le motif : son dernier jour se lit dans T10. (Décidé par délégation du PO)
   - **Les ventes ne changent pas** : l'acheteur est titulaire du lot le jour même de l'acte (C8). (Déduit de C8)
 - **M5.** Changer de syndic, c'est clore un mandat et en ouvrir un autre. Aucune donnée ne bouge. Le nouveau
   voit toute l'histoire. (PO)
@@ -650,7 +677,7 @@ s'ajoute dans l'exercice ouvert (C19).
 | Premiers titulaires, droits, parts | constat de correction | première clôture ou premier transfert du lot, puis transfert rectificatif et écriture corrective | C8, C19 |
 | Titulaires oubliés sur un lot | l'administrateur les inscrit, annoncé à tous après le premier titre de syndic ; pour un lot ajouté à l'acte de base depuis ce titre, un constat du syndic ; sa part reste « à appeler » d'ici là | toujours | B2, C8 |
 | Mandataire d'un lot | nouvelle désignation, sur l'écrit des titulaires, annoncée à chacun d'eux | toujours ; les appels déjà envoyés restent | B3 |
-| Titre d'un syndic, d'un conseiller, d'un commissaire ou d'un comptable | le clore pour « erreur de saisie », puis inscrire le bon | toujours ; les actes faits sous ce titre restent | A1, T10 |
+| Titre d'un syndic, d'un conseiller, d'un commissaire ou d'un comptable | le clore pour « erreur de saisie », à deux pour un syndic, puis inscrire le bon | toujours ; les actes faits sous ce titre restent | A1, T10 |
 | Preuve du syndic | nouvelle preuve | toujours | M12 |
 | Compte bancaire de l'ACP | nouveau compte, qui sert sept jours après | toujours | C1 |
 | Début d'exercice | nouvelles règles | avant le premier appel ou la première charge ; ensuite, limite de la 0.1.0 | C20 |
@@ -1437,6 +1464,7 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
   aucune part des honoraires et dépens. Les autres la portent. (Loi, 3.92 § 9)
   - **Avant le jugement**, il participe comme les autres aux provisions pour ces frais. (Loi, 3.92 § 9) Une charge du
     procès validée avant le jugement se corrige ensuite selon C19. (Décidé par délégation du PO)
+  - **Quelles charges ?** Celles qui citent le litige, et elles seules (C15). (Décidé par délégation du PO)
 - **C15.** Le syndic informe sans délai les copropriétaires des actions en justice, par
   ou contre l'ACP. (Loi, 3.92 § 1er) La partie adverse ne lit pas la correspondance avec
   l'avocat de l'ACP, ni comme copropriétaire, ni comme membre du conseil. (PO) Il en va de
@@ -1481,6 +1509,9 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       une ligne sous le champ, sans avertissement à confirmer. (Décidé par délégation du PO)
   - **Pièces d'un litige.** Une pièce faite pour un litige se dépose privée. Une pièce déjà commune, citée par un litige,
     reste lisible par tous : seul son lien avec le litige est caché à la partie adverse. (Décidé par délégation du PO)
+  - **Charge d'un procès.** Une charge peut citer le litige dont elle est un frais (C14). Ce lien est caché à la partie
+    adverse. La pièce de la charge, si elle est faite pour ce litige, est privée, comme ci-dessus. La partie adverse voit
+    toujours le montant de la charge et sa propre part, comme tout copropriétaire. (Décidé par délégation du PO)
   - **Pour la partie adverse**, rien ne dit que le litige ou sa fin a une pièce, ou qu'il en manque une : ni pièce liée, ni
     marque « sans pièce », ni trace d'avertissement, par exception à la règle 7 du § 13. Cela vaut aussi pour ses
     jugements. (Décidé par délégation du PO)
@@ -1948,7 +1979,7 @@ chaque annonce est dans sa règle. Sans date dans la dernière colonne, l'annonc
 | Annonce | Texte | En tête jusqu'à |
 |---|---|---|
 | Un titre attend | « Le titre de syndic de Claire Exemple attend sa confirmation depuis deux jours. » | la confirmation du titre |
-| Une fin de mandat attend | « La fin du mandat de syndic de Bruno Exemple attend sa confirmation depuis deux jours. D'ici là, son mandat continue. » | la confirmation, l'abandon, ou la fin du mandat |
+| Une fin de mandat attend | « La fin du mandat de syndic de Bruno Exemple attend sa confirmation depuis deux jours. D'ici là, son mandat continue. » | la confirmation, ou la fin du mandat |
 | Titre inscrit | « Claire Exemple est syndic à partir du 1er avril 2027. » | aucune |
 | Titre inscrit, à l'acheteur | « Vous êtes titulaire du lot A2 depuis le 15 juin 2027. » | aucune |
 | Titre terminé, au vendeur | « Vous n'êtes plus titulaire du lot A2 depuis le 15 juin 2027. Votre décompte reste à lire. » | aucune |
