@@ -1,7 +1,7 @@
 # Plan de gestion des vulnérabilités
 
 - **Statut** : structure, parts de l'architecte, de l'architecte sécurité (§ 1, 3, 4 et 5), d'AppSec (« Code » au § 2, relecture du § 3, § 7)
-  et du Pentester (« Produit qui tourne » au § 2, § 6) écrites le 2026-12-27, proposées. **Le reste est à remplir** : chaque partie nomme sa persona. Ce qui dépend de Sluis ou de l'ASBL est « à convenir »
+  du Pentester (« Produit qui tourne » au § 2, § 6) et du Veilleur mutants (ligne CWE du § 2, § 8) écrites le 2026-12-27, proposées. Ce qui dépend de Sluis ou de l'ASBL est « à convenir »
 - **Attendu avant** : la première recette
 - **Modèle** : `bmad/livrables/plan-vulnerabilites.template.md` du dépôt Foyer
 - **Voir aussi** : [architecture](architecture.md), [sécurité](securite.md), [SECURITY.md](../../SECURITY.md),
@@ -53,7 +53,7 @@ correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deu
 
 ## 2. Identifier
 
-*Dépendances, image et secrets : rempli par l'architecte. Code : par AppSec. Produit qui tourne : par le Pentester. Le reste est à remplir.*
+*Dépendances, image et secrets : rempli par l'architecte. Code : par AppSec. Produit qui tourne : par le Pentester. Faiblesses connues : par le Veilleur mutants.*
 
 | Source | Moyen | Quand | État |
 |---|---|---|---|
@@ -71,7 +71,7 @@ correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deu
 | Produit qui tourne : analyse dynamique | OWASP ZAP, depuis le contrat et les parcours. Il n'attaque que la cible jetable. À trier | chaque semaine, et avant une version | à convenir : pas encore dans `kit-actix` |
 | Produit qui tourne : essais d'une personne | les [55 scénarios](tests-intrusion.md#4-les-scénarios), sur une préproduction isolée à données fictives | 33 avant toute donnée réelle, 22 avant la release, 23 rejoués à chaque release | écrits, aucun joué |
 | Produit qui tourne : part de Sluis | flux, certificats, journaux, alertes, restauration (TI-46 à TI-55) | huit avant toute donnée réelle, deux avant la release, dont quatre rejoués à chaque release | à convenir avec Sluis |
-| Faiblesses connues (CWE) reliées aux exigences | *à remplir par le Veilleur mutants* | | |
+| Faiblesses connues (CWE) reliées aux exigences | [catalogue des mutants](../../tests/mutants/catalogue.toml), lu par `veille.py` de Foyer : CWE 4.21, CAPEC 3.9 [20] (§ 8) | à chaque mutant neuf, et avant une version | écrit : 180 mutants prévus, **aucun joué** |
 | Signalement d'une personne | [SECURITY.md](../../SECURITY.md) | à réception | **déjà** |
 
 - **Une analyse par semaine, même sans commit.** Une faille publiée ne prévient pas le dépôt.
@@ -239,7 +239,87 @@ et les personnes invitées, lisent un avis en brouillon [15]. Chaque avis porte 
 
 ## 8. Mutants et faiblesses connues
 
-*À remplir par le Veilleur mutants* : la couverture par exigence, une fois le catalogue écrit. Un mutant prévu, non joué ou survivant ne couvre rien.
+*Rempli par le Veilleur mutants. Tous les chiffres sont du 2026-12-27.*
+
+**Aucune exigence n'est couverte aujourd'hui.** Il n'y a pas de code : les 180 mutants du [catalogue](../../tests/mutants/catalogue.toml) sont « prévu ». Un mutant
+prévu, non joué ou survivant ne couvre rien ([ADR 0072](../adr/0072-mutants-declares.md)).
+
+### Ce que le catalogue prévoit
+
+| Thème | Avant 1 | Incrément 1 | 2 | 3 | 4 | Story à placer | Total |
+|---|---|---|---|---|---|---|---|
+| Sécurité (SEC) | 32 | 52 | 6 | 7 | 10 | 8 | 115 |
+| Votes | 0 | 0 | 22 | 0 | 0 | 1 | 23 |
+| Argent | 0 | 0 | 0 | 14 | 9 | 3 | 26 |
+| Titres, mandats, lots | 0 | 7 | 1 | 0 | 4 | 4 | 16 |
+| **Total** | **32** | **59** | **29** | **21** | **23** | **16** | **180** |
+
+- Comptés par un script jetable, hors du dépôt, sur le numéro d'epic de chaque story. `grep -c '^\[\[mutant\]\]' tests/mutants/catalogue.toml` redonne le total.
+- **« À placer »** : aucune story ne porte encore la règle. Un mutant sans story ne se joue jamais : le Scrum Master doit les placer.
+- **Durée du rejeu : à mesurer.** Rien n'a été compilé. Le total est le nombre de mutants multiplié par la durée d'un seul, puisqu'ils passent l'un
+  après l'autre. À titre de calcul, trois minutes chacun feraient neuf heures. La story 0.3 en porte 14 : tenir les trente minutes d'une PR y demande deux minutes chacun.
+
+### Exigence, faiblesse, attaque, mutant
+
+« Tués » compte les mutants tués sur les mutants prévus.
+
+| Exigence | CWE | CAPEC | Mutants | Tués |
+|---|---|---|---|---|
+| SEC-001 | 284, 639, 862, 863 | aucune | `M-SEC-001-1` à `-5` | 0 sur 5 |
+| SEC-002 | 204, 639 | aucune | `M-SEC-002-1` à `-2` | 0 sur 2 |
+| SEC-003 | 862, 863 | aucune | `M-SEC-003-1` à `-5` | 0 sur 5 |
+| SEC-004 | 307 | 49, 565 | `M-SEC-004-1` à `-5` | 0 sur 5 |
+| SEC-005 | 312, 362, 384, 1463, 1464 | 29, 37, 61 | `M-SEC-005-1` à `-5` | 0 sur 5 |
+| SEC-006 | 204, 208 | aucune | `M-SEC-006-1` à `-4` | 0 sur 4 |
+| SEC-007 | 284, 345 | aucune | `M-SEC-007-1` à `-4` | 0 sur 4 |
+| SEC-008 | 345, 778 | aucune | `M-SEC-008-1` à `-3` | 0 sur 3 |
+| SEC-009 | 362 | 29 | `M-SEC-009-1` à `-5` | 0 sur 5 |
+| SEC-010 | 20, 345 | aucune | `M-SEC-010-1` à `-2` | 0 sur 2 |
+| SEC-011 | aucune | aucune | `M-SEC-011-1` à `-4` | 0 sur 4 |
+| SEC-012 | 22, 79, 434, 862 | 126 | `M-SEC-012-1` à `-4` | 0 sur 4 |
+| SEC-013 | 200, 312, 532, 598, 863 | 37 | `M-SEC-013-1` à `-5` | 0 sur 5 |
+| SEC-014 | 362, 863 | 29 | `M-SEC-014-1` à `-5` | 0 sur 5 |
+| SEC-015 | 209, 532 | aucune | `M-SEC-015-1` à `-3` | 0 sur 3 |
+| SEC-016 | 352, 1275 | 62 | `M-SEC-016-1` à `-2` | 0 sur 2 |
+| SEC-017 | 20, 362, 770, 799 | 29, 125 | `M-SEC-017-1` à `-5` | 0 sur 5 |
+| SEC-018 | 306, 308, 640, 1463 | 50 | `M-SEC-018-1` à `-5` | 0 sur 5 |
+| SEC-019 | 778 | aucune | `M-SEC-019-1` à `-4` | 0 sur 4 |
+| SEC-020 | 200, 345, 863 | aucune | `M-SEC-020-1` à `-5` | 0 sur 5 |
+| SEC-021 | 362, 639, 863 | 29 | `M-SEC-021-1` à `-4` | 0 sur 4 |
+| SEC-022 | 79, 693, 1236 | 592 | `M-SEC-022-1` à `-4` | 0 sur 4 |
+| SEC-023 | 639, 778, 863 | aucune | `M-SEC-023-1` à `-4` | 0 sur 4 |
+| SEC-024 | 863, 1464 | aucune | `M-SEC-024-1` à `-4` | 0 sur 4 |
+| SEC-025 | 489, 1188 | aucune | `M-SEC-025-1` à `-3` | 0 sur 3 |
+| SEC-026 | sans objet | sans objet | aucun : c'est un gate, pas une règle du code (ADR 0072) | sans objet |
+| SEC-027 | 200, 778, 863 | aucune | `M-SEC-027-1` à `-4` | 0 sur 4 |
+| SEC-028 | 200, 345, 918 | 664 | `M-SEC-028-1` à `-3` | 0 sur 3 |
+| SEC-029 | 345 | aucune | `M-SEC-029-1` à `-3` | 0 sur 3 |
+| SEC-030 | aucune | aucune | `M-SEC-030-1` à `-4` | 0 sur 4 |
+
+Les votes, l'argent et une partie des titres n'ont pas de CWE : ce sont des règles métier. Chacun de ces mutants nomme sa règle du
+[modèle](../domaine/modele-de-domaine.md) ou son exigence du [PRD](prd.md).
+
+### Faiblesses connues
+
+`python3 -I tools/cwe/veille.py statut <KoproGo> --kit actix`, lancé depuis une copie de l'outil de Foyer : **0 faiblesse sur 55 couverte par un mutant tué**. 34 ont
+au moins un mutant prévu. Les 21 autres :
+
+| CWE | Pourquoi aucun mutant |
+|---|---|
+| 1427 | sans objet : aucun modèle d'IA dans KoproGo |
+| 94, 502 | sans objet tant qu'aucun code reçu ne s'exécute et que chaque corps se lit dans un type fermé |
+| 77, 78 | sans objet si aucun programme externe n'est lancé. L'outil de documents n'est pas choisi : à revoir avec lui |
+| 601 | sans objet si aucune adresse de retour n'est reçue après la connexion : à vérifier au squelette |
+| 89 | tenue par la compilation et une règle locale ([règles 1 et 2](preuves-securite.md#5-règles-de-codage-sûr)), pas par un essai |
+| 248 | tenue par clippy ([règle 11](preuves-securite.md#5-règles-de-codage-sûr)) |
+| 614, 1004 | candidats : `cookie_strict` lit déjà ces deux réglages, son mutant n'en ôte qu'un troisième |
+| 525 | candidat : la règle est au « Aussi » de SEC-001, qui a déjà ses cinq mutants |
+| 521 | candidat : la règle est au « Aussi » de SEC-004, qui a déjà ses cinq mutants |
+| 117, 155, 158, 328, 565, 645, 916, 1007, 1021 | candidats : AppSec dit pour chacune si elle est sans objet, ou quelle exigence la porte |
+
+- **L'outil ne lit pas « prévu »**. Il range ces mutants avec les « non joués » et compte toute faiblesse sans mutant tué comme orpheline. Les 34 et les 21 sont donc
+  comptés à part.
+- **24 mutants SEC n'ont pas de CWE.** Pour certains, la faiblesse existe chez MITRE, mais l'index de Foyer ne la suit pas : 93, 294, 295, 319, 833.
 
 ## Sources
 
@@ -264,3 +344,4 @@ Lues le 2026-12-27.
 17. GitHub : [copie privée temporaire](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/collaborating-in-a-temporary-private-fork-to-resolve-a-repository-security-vulnerability)
 18. GitHub : [signalement privé, et qui est prévenu](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository)
 19. DLA Piper : [recherche de failles et droit belge](https://www.dlapiper.com/en-br/insights/publications/2023/06/ethical-hacking-is-now-allowed-under-belgian-law), avis d'un cabinet, 2023
+20. MITRE : [CWE](https://cwe.mitre.org/) et [CAPEC](https://capec.mitre.org/), par l'index de Foyer (`tools/cwe/donnees/index.json`)
