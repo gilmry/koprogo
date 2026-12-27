@@ -848,7 +848,8 @@ s'ajoute dans l'exercice ouvert (C19).
   - **Le PV signé dit autre chose.** Les deux se lisent : le calcul, et « adopté selon le PV » ou « refusé selon le
     PV ». (PO, 2026-12-27) La personne qui tient la séance le note en rédigeant le PV, d'après ce que le président a
     proclamé. L'avertissement s'affiche à ce moment et montre l'écart. Le PV porte les deux avant d'être signé : la
-    signature couvre donc les deux, et le PV n'est pas périmé (G17). (Décidé par délégation du PO)
+    signature couvre donc les deux, et le PV n'est pas périmé (G17). Cet écart est celui du calcul et du PV, jamais
+    celui des deux résultats de G11. (Décidé par délégation du PO)
   - **Ce que suivent les comptes.** Une fois le PV signé déposé, les budgets, les travaux, les contrats et les appels
     suivent le PV. Chacun garde la mention « adopté selon le PV ». Avant ce dépôt, ils suivent le calcul. (Décidé par
     délégation du PO, à confirmer par un juriste : question 54)
@@ -873,6 +874,10 @@ s'ajoute dans l'exercice ouvert (C19).
     sans ces voix. (PO, 2026-12-27) Cela vaut pour un prestataire, pour un lot suspendu (B3) et pour une procuration
     donnée au syndic (G8). Le PV nomme ces votes à part. L'avertissement s'affiche seulement si les deux résultats
     diffèrent. (Décidé par délégation du PO, à confirmer par un juriste : question 55)
+  - **Qui lit le résultat avec ces voix.** La seule personne qui tient la séance, jusqu'au PV transmis. Ensuite, personne,
+    même en dépannage. La trace de cet avertissement suit la même règle, et rien ne dit aux autres qu'elle existe. Les
+    autres lisent le résultat calculé, qui seul compte, et ce que dit le PV. (Décidé par délégation du PO, à confirmer
+    par un juriste : question 55)
   - **Ce que le PV en dit.** Le nom ou le lot, les voix écartées et la règle. Jamais le sens du vote s'il est « pour ». Un
     vote contre ou une abstention se nomme comme les autres (G12). (Décidé par délégation du PO, à confirmer par un
     juriste : question 55)
@@ -1999,7 +2004,7 @@ Liste fermée. Sept règles : (Décidé par délégation du PO)
 5. Un oubli sans risque légal, comme un motif, donne une ligne sous le champ, pas un avertissement.
 6. Un vote n'avertit que si son résultat en dépend.
 7. La trace dit tout ce qui a été montré, et que la personne a continué. Elle se lit avec l'acte, par qui le lit
-   déjà, et par personne d'autre.
+   déjà, et par personne d'autre. Pour des voix sans droit, G11 dit qui la lit.
 
 Un avertissement ne montre jamais plus que le titre n'ouvre (§ 1). Dans chaque ligne, le plus grave vient en premier.
 La table dit quand avertir, pas toujours ce qui se lit : pour les quotités corrigées, la phrase est celle de B2, sans
@@ -2286,7 +2291,7 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     - **B.** Le résultat du vote en dépend.
     - **Avertir.** La loi interdit ce vote (3.87 §§ 1er, 7 et 9). Elle ne dit pas ce que deviennent les voix émises.
       Le PV peut-il nommer qui a voté sans droit ? La loi n'y fait nommer que les votes contre et les abstentions
-      (3.87 § 10).
+      (3.87 § 10). Le résultat avec ces voix peut-il rester à la seule personne qui tient la séance ?
 56. Une personne a plus de trois procurations et dépasse 10 % des voix. Laquelle écarter ? (G8)
     - **B.** Le résultat du vote en dépend.
     - **Avertir.** Le texte fixe la limite (3.87 § 7), pas la suite. Aucune décision trouvée.
