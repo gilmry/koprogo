@@ -2028,29 +2028,46 @@ class Conception(unittest.TestCase):
         lue["ecritures_correctives"] = {"type": "array", "items": {"type": "string"}}
         self.vu(v.verifier_contrat(self.api), "l'administratrice ne lit aucun montant (S1)")
 
+    def avertissement(self, route):
+        exemples = self.op(route)["responses"]["409"]["content"]["application/json"]["examples"]
+        return exemples[v.AVERTISSEMENTS[route][0]]["value"]
+
     def test_avertissements_sur_chaque_route(self):
-        self.assertEqual(len({cas for cas, _ in v.AVERTISSEMENTS.values()}), 6)
+        self.assertEqual(len(v.AVERTISSEMENTS), 25)
         for route, (cas, acte) in v.AVERTISSEMENTS.items():
             with self.subTest(route=route):
                 self.setUp()
-                exemples = self.op(route)["responses"]["409"]["content"]["application/json"]["examples"]
-                x = exemples[cas]["value"]
-                autre = next(c for c in v.SITUATIONS_AVERTIES if c != cas)
-                for champ, valeur, dit in (
-                    ("message", "Attention.", "sa phrase n'est pas celle du modèle"),
-                    ("raison", autre, "un 409, et sa raison"),
-                    ("code", "etat_change", "le code et le champ vont ensemble"),
+                x = self.avertissement(route)
+                a = x["avertissement"]
+                phrase = a["situations"][0]["phrase"]
+                autre = "reprise" if cas != "reprise" else "litige"
+                for objet, champ, valeur, dit in (
+                    (x, "message", "Attention.", "le message n'est pas celui de tous"),
+                    (x, "raison", autre, "un 409, et sa raison"),
+                    (x, "code", "etat_change", "le code et le champ vont ensemble"),
+                    (a, "empreinte", "abc", "rien à renvoyer pour dire ce qu'on a lu"),
+                    (a, "situations", [], "situations d'un autre cas"),
+                    (a, "situations", [{"situation": "autre", "phrase": phrase}], "situations d'un autre cas"),
+                    (a["situations"][0], "phrase", f"{phrase} Sûr ?", "changée"),
+                    (a, "situations", a["situations"] * 2, "le plus grave d'abord, une fois chacun"),
                 ):
-                    bon, x[champ] = x[champ], valeur
-                    self.vu(v.verifier_contrat(self.api), dit)
-                    x[champ] = bon
-                situations, x["avertissement"]["situations"] = x["avertissement"]["situations"], ["autre"]
-                self.vu(v.verifier_contrat(self.api), "situations d'un autre cas")
-                x["avertissement"]["situations"] = situations
-                del exemples[cas]
+                    bon, objet[champ] = objet[champ], valeur
+                    self.vu(list(v.avertissements_mal_dits(self.api)), dit)
+                    objet[champ] = bon
+                self.assertEqual(list(v.avertissements_mal_dits(self.api)), [])
+                del self.op(route)["responses"]["409"]["content"]["application/json"]["examples"][cas]
                 self.vu(v.verifier_contrat(self.api), f"{route} : avertissement {cas} attendu, aucun")
                 del self.api["components"]["schemas"][acte]["properties"]["avertissements"]
-                self.vu(v.verifier_contrat(self.api), f"sa trace ne se lit pas avec l'acte, {acte}")
+                self.vu(list(v.avertissements_mal_dits(self.api)), f"sa trace ne se lit pas avec l'acte, {acte}")
+
+    def test_le_plus_grave_d_abord(self):
+        x = next(
+            self.avertissement(r)["avertissement"]
+            for r in v.AVERTISSEMENTS
+            if len(self.avertissement(r)["avertissement"]["situations"]) > 1
+        )
+        x["situations"].reverse()
+        self.vu(v.verifier_contrat(self.api), "le plus grave d'abord")
 
     def test_avertissement_sans_moyen_de_continuer(self):
         for schema in self.api["components"]["schemas"].values():
@@ -2059,20 +2076,94 @@ class Conception(unittest.TestCase):
         for route, (cas, _) in v.AVERTISSEMENTS.items():
             self.vu(vus, f"{route} : avertissement {cas} : rien pour dire qu'il est lu")
 
-    def test_avertissement_hors_des_six(self):
-        x = self.op("POST /acps/{acp}/appels")["responses"]["409"]["content"]["application/json"]["examples"]
-        ailleurs = self.op("POST /acps/{acp}/charges")["responses"]["409"]["content"]["application/json"]
+    def test_avertissement_hors_de_la_liste(self):
+        x = self.avertissement("POST /acps/{acp}/appels")
+        ailleurs = self.op("POST /personnes")["responses"]["409"]["content"]["application/json"]
         ailleurs.pop("example", None)
-        ailleurs["examples"] = {"appel_avant_l_acte": x["appel_avant_l_acte"]}
-        self.vu(v.verifier_contrat(self.api), "POST /acps/{acp}/charges : avertissement hors des six")
+        ailleurs["examples"] = {x["raison"]: {"value": x}}
+        self.vu(v.verifier_contrat(self.api), "POST /personnes : avertissement hors de la liste du modèle")
 
     def test_liste_des_avertissements_fermee(self):
         schemas = self.api["components"]["schemas"]
         schemas["SituationAvertie"]["enum"].append("autre")
-        schemas["Avertissement"]["properties"]["cas"]["enum"].append("autre")
+        schemas["CasAvertissement"]["enum"].append("autre")
         vus = v.verifier_contrat(self.api)
-        self.vu(vus, "les situations du contrat ne sont pas celles du modèle")
-        self.vu(vus, "schéma Avertissement : la liste des avertissements est fermée")
+        self.vu(vus, "les situations du contrat ne sont pas celles de la liste")
+        self.vu(vus, "schéma CasAvertissement : la liste des avertissements est fermée")
+
+    def test_phrase_d_avertissement(self):
+        for ajout, dit in (
+            (" {montant}", "cite montant"),
+            (" {nom}", "cite nom"),
+            (" L'exercice est clos.", "n'est pas un mot de l'écran"),
+        ):
+            with self.subTest(ajout):
+                self.setUp()
+                cas = self.api["components"]["schemas"]["Avertissement"]["x-cas"]["remise"]
+                cas["situations"][0]["phrase"] += ajout
+                self.vu(v.verifier_contrat(self.api), dit)
+
+    def test_avertissements_du_modele(self):
+        self.assertEqual(v.verifier_avertissements(self.api, self.modele), [])
+        ligne = next(x for x in self.modele.splitlines() if x.startswith("| Déclarer la remise du dossier |"))
+        neuve = "| Peindre la façade | sans nuancier |"
+        self.vu(v.verifier_avertissements(self.api, self.modele.replace(ligne, f"{ligne}\n{neuve}")), "pas au contrat")
+        self.vu(v.verifier_avertissements(self.api, self.modele.replace(f"{ligne}\n", "")), "n'est pas au modèle")
+        self.vu(v.verifier_avertissements(self.api, ""), "table des avertissements illisible")
+        cas = self.api["components"]["schemas"]["Avertissement"]["x-cas"]["remise"]
+        cas["situations"][0]["modele"] = "autre chose"
+        self.vu(v.verifier_avertissements(self.api, self.modele), "au contrat, ")
+
+    def test_mentions_du_modele(self):
+        mots = self.api["components"]["schemas"]["Mention"]["x-mots"]
+        mots["sans_piece"] = "sans aucune preuve"
+        self.vu(v.verifier_avertissements(self.api, self.modele), "« sans aucune preuve » : absente du modèle")
+        mots["autre"] = "sans pièce"
+        self.vu(v.verifier_avertissements(self.api, self.modele), "chacune a son mot")
+
+    def test_refus_hors_des_cinq_cas(self):
+        def cas():
+            return self.api["components"]["schemas"]["Refus"]["x-cas-de-refus"]
+
+        def averti_et_refuse():
+            route = "POST /acps/{acp}/passations/{passation}/remise"
+            x = next(iter(self.op(route)["responses"]["422"]["content"]["application/json"]["examples"].values()))
+            x["value"]["raison"] = self.avertissement(route)["avertissement"]["situations"][0]["situation"]
+
+        for change, dit in (
+            (lambda: cas()["1"].remove("titre"), "refus « titre » hors des cinq cas"),
+            (lambda: cas()["2"].append("titre"), "dans deux cas à la fois, titre"),
+            (lambda: cas()["4"].append("couleur"), "que rien ne montre : couleur"),
+            (lambda: cas().update({"6": []}), "les cinq cas du modèle, et eux seuls"),
+            (lambda: self.refus("422")["compte_ouvert"]["value"].pop("raison"), "sans dire sa raison"),
+            (averti_et_refuse, "avertit, et refuse aussi"),
+        ):
+            with self.subTest(dit):
+                self.setUp()
+                change()
+                self.vu(v.verifier_contrat(self.api), dit)
+
+    def test_oubli_redevenu_un_refus(self):
+        for nom, champs in v.SANS_BLOQUER.items():
+            for champ in champs:
+                with self.subTest(schema=nom, champ=champ):
+                    self.setUp()
+                    self.api["components"]["schemas"][nom].setdefault("required", []).append(champ)
+                    self.vu(list(v.oublis_refuses(self.api)), f"schéma {nom} : sans « {champ} », l'acte serait refusé")
+        self.vu(v.verifier_contrat(self.api), "l'acte serait refusé (A2, A3)")
+
+    def test_envoi_trop_lent_trop_grand_ou_d_un_autre_format(self):
+        ecriture, lecture = "POST /acps/{acp}/charges", "GET /acps/{acp}/charges"
+        for statut in v.ENVOIS:
+            self.setUp()
+            del self.op(ecriture)["responses"][statut]
+            self.vu(v.verifier_contrat(self.api), f"{ecriture} : réponse {statut} commune attendue")
+        self.setUp()
+        self.op(lecture)["responses"]["413"] = {"$ref": "#/components/responses/DemandeTropLourde"}
+        del self.op(lecture)["responses"]["408"]
+        vus = v.verifier_contrat(self.api)
+        self.vu(vus, f"{lecture} : réponse 413 de trop")
+        self.vu(vus, f"{lecture} : réponse 408 commune attendue")
 
     def test_exemple_exige_avec_un_autre_code(self):
         self.refus("422")["compte_ouvert"]["value"]["code"] = "champ_invalide"
@@ -2137,9 +2228,9 @@ class Conception(unittest.TestCase):
             schema["properties"]["adresse"] = {"type": "string", "maxLength": 500}
             self.vu(v.verifier_contrat(self.api), f"schéma {nom} : adresse en trop")
 
-    def test_geste_sur_le_courriel_sans_motif(self):
+    def test_geste_sur_le_courriel_mal_forme(self):
         for nom in ("CourrielDeFiche", "RetraitDeCourriel"):
-            for champ in ("personne", "version", "motif"):
+            for champ in ("personne", "version"):
                 self.setUp()
                 self.api["components"]["schemas"][nom]["required"].remove(champ)
                 self.vu(v.verifier_contrat(self.api), f"schéma {nom} : {champ} doit être obligatoire")
@@ -2262,7 +2353,7 @@ class Conception(unittest.TestCase):
             "maxLength": 254,
         }
         self.vu(v.verifier_contrat(self.api), "schéma AdresseDeFiche : courriel en trop")
-        for champ in ("personne", "version", "adresse", "motif"):
+        for champ in ("personne", "version", "adresse"):
             self.setUp()
             self.api["components"]["schemas"]["AdresseDeFiche"]["required"].remove(champ)
             self.vu(v.verifier_contrat(self.api), f"schéma AdresseDeFiche : {champ} doit être")
@@ -2425,7 +2516,11 @@ class Conception(unittest.TestCase):
             (lambda: lu("remise_le").update(remise_le="2027-05-04T10:00:00+02:00"), "le retard se lit encore"),
             (
                 lambda: lu("manquants", remise)["elements"][8].pop("explication"),
-                "remise avec un élément vide",
+                "nomme les éléments vides",
+            ),
+            (
+                lambda: lu("manquants", remise).update(manquants=["litiges"]),
+                "remise avec un élément vide, sans avertissement lu",
             ),
             (lambda: lu("elements", lambda x: x.get("etat") == "releves_donnes")["elements"].pop(), "9 éléments"),
             (lambda: lu("donnees_le", lambda x: x.get("etat") == "releves_donnes").pop("donnees_le"), "sans le jour"),
@@ -2445,7 +2540,8 @@ class Conception(unittest.TestCase):
             (lambda: apres().update(explications=["Perdu."]), "explications en trop"),
             (lambda: apres().update(en_retard=False), "en retard, et remise si elle a son jour"),
             (lambda: apres(remise).pop("remise_le"), "en retard, et remise si elle a son jour"),
-            (lambda: apres(remise).update(manquants=["litiges"]), "une remise complète"),
+            (lambda: apres(remise).update(manquants=["litiges"]), "remise avec un élément vide, sans avertissement lu"),
+            (lambda: apres(remise).update(remise_le="2027-04-01T10:00:00+02:00"), "une remise après l'échéance"),
             (lambda: ouverte().update(lecture_jusqu_au="2027-06-30"), "la lecture finit 90 jours"),
             (lambda: ouverte().update(lecture_jusqu_au="2027-06-28"), "la lecture finit 90 jours"),
         ):
@@ -2510,11 +2606,11 @@ class Conception(unittest.TestCase):
             litiges()["manquants"] = ["sinistres"]
 
         for change, attendu in (
-            (un_seul_manque, "remise refusée : elle nomme"),
-            (lambda: self.exemple(f"{route}/remise".replace("GET", "POST"), "422")["elements"].pop(), "remise refusée"),
+            (un_seul_manque, "remise incomplète : elle nomme"),
+            (lambda: self.avertissement(f"{route}/remise".replace("GET", "POST"))["elements"].pop(), "remise incomplète"),
             (
                 lambda: self.exemple(f"{route}/remise".replace("GET", "POST"), "demande")["elements"].pop(),
-                "remise acceptée : rien n'est dit de",
+                "remise acceptée sans avertir : rien n'est dit de",
             ),
         ):
             with self.subTest(attendu):

@@ -45,7 +45,7 @@ SECURITE = "docs/conception/securite.md"
 SANS_ROUTE = {"FR-050": "commande du serveur, ADR 0069"}
 # Sans ces champs, un calcul de vente ou de clôture n'a pas de base (C2, C8, C13).
 OBLIGATOIRES = {
-    "TransfertDemande": {"acte_le", "jouissance_le", "acquereurs", "piece"},
+    "TransfertDemande": {"acte_le", "jouissance_le", "acquereurs"},
     "RepriseDemande": {"roulement_centimes", "roulement_permanent_centimes"},
     "Entree": {"le", "jouissance_le"},
     "Sortie": {"le", "jouissance_le"},
@@ -77,7 +77,7 @@ COMMUNE = "GET /personnes"
 # La seule route dont le 503 a sa propre phrase. Son exemple est exigé ci-dessous.
 PANNE_A_PART = "POST /moi/effacement"
 # M3 : ce que le syndic sortant lit encore après 90 jours, sans remise.
-APRES_LA_LECTURE = {"identifiant", "echeance", "en_retard", "etat", "remise_le", "manquants"}
+APRES_LA_LECTURE = {"identifiant", "echeance", "en_retard", "etat", "remise_le", "manquants", "avertissements"}
 # Ces trois routes n'ont pas d'autre 403 : elles montrent le refus d'une origine étrangère (SEC-016).
 SANS_SESSION_LUE = ("POST /activation", "POST /session", "DELETE /session")
 # Une pièce dont l'empreinte ne correspond plus ne s'ouvre pas (SEC-007).
@@ -128,15 +128,18 @@ EXEMPLES_EXIGES = {
     "POST /acps/{acp}/passations/{passation}/remise": {
         "200 apres_la_lecture": None,
         "409 passation_fermee": "etat_change",
-        "422 element_manquant": "regle_non_respectee",
-        "422 element_a_expliquer": "regle_non_respectee",
+        "demande incomplete": None,
+        "200 incomplete": None,
+        "409 deja_remise": "etat_change",
+        "422 piece_inconnue": "regle_non_respectee",
     },
+    "GET /moi/donnees": {"200 usages": None},
+    "POST /acps/{acp}/assemblees": {"403 requete_sous_le_seuil": "titre_insuffisant"},
     "GET /acps/{acp}/lots": {"200 correction_de_vente": None},
     "POST /acps/{acp}/ventes": {
         "demande correction_de_vente": None,
         "201 correction_de_vente": None,
         "422 vente_pas_confirmee": "regle_non_respectee",
-        "422 element_manquant": "regle_non_respectee",
         "422 par_lien": "regle_non_respectee",
     },
     "POST /acps/{acp}/pieces": {
@@ -161,7 +164,6 @@ EXEMPLES_EXIGES = {
         "403 titre_insuffisant": "titre_insuffisant",
         "403 code_recent": "code_recent_requis",
         "409 etat_change": "etat_change",
-        "422 motif_absent": "champ_invalide",
         "422 autre_champ": "champ_invalide",
         "422 deux_choses": "champ_invalide",
         "422 compte_ouvert": "regle_non_respectee",
@@ -178,10 +180,8 @@ EXEMPLES_EXIGES = {
         "422 constat_absent": "champ_invalide",
         "422 lot_deja_detenu": "regle_non_respectee",
         "422 avant_la_reprise": "regle_non_respectee",
-        "422 assemblee_oubliee": "regle_non_respectee",
         "422 reprise_absente": "regle_non_respectee",
         "422 avant_la_detention": "regle_non_respectee",
-        "422 correction_en_attente": "regle_non_respectee",
         "422 correction_trop_tard": "regle_non_respectee",
         "403 constat_par_la_meme_personne": "titre_insuffisant",
         "422 autre_personne": "regle_non_respectee",
@@ -189,6 +189,7 @@ EXEMPLES_EXIGES = {
         "403 lot_a_son_nom": "titre_insuffisant",
         "422 effet_different": "regle_non_respectee",
         "422 fiche_effacee": "regle_non_respectee",
+        "422 a_refaire": "regle_non_respectee",
     },
     "POST /acps/{acp}/actes-de-base": {
         "demande lot_renumerote": None,
@@ -208,12 +209,16 @@ EXEMPLES_EXIGES = {
     "POST /acps/{acp}/titres": {
         "403 titre_prepare_par_la_meme_personne": "titre_insuffisant",
         "403 titre_pour_soi": "titre_insuffisant",
-        "422 plus_de_trois_ans": "regle_non_respectee",
         "demande depuis_un_pv": None,
-        "422 assemblee_apres_le_mandat": "regle_non_respectee",
-        "422 assemblee_non_dite": "champ_invalide",
         "422 titre_deja_inscrit": "regle_non_respectee",
         "422 fiche_effacee": "regle_non_respectee",
+        "demande preparer": None,
+        "demande avertissement_lu": None,
+        "403 titre_par_une_seule_personne": "titre_insuffisant",
+        "422 pv_signe_absent": "regle_non_respectee",
+        "422 decision_sans_titre": "regle_non_respectee",
+        "422 refuse_selon_le_pv": "regle_non_respectee",
+        "422 deux_syndics": "regle_non_respectee",
     },
     "POST /acps/{acp}/lots/{lot}/mandataire": {
         "403 mandataire_pour_soi": "titre_insuffisant",
@@ -238,12 +243,9 @@ EXEMPLES_EXIGES = {
         "403 titre": "titre_insuffisant",
         "403 mandat_echu": "titre_insuffisant",
         "409 deja_confirmee": "etat_change",
-        "422 motif_absent": "champ_invalide",
         "422 aucun_constat": "regle_non_respectee",
         "422 avant_la_reprise": "regle_non_respectee",
         "422 avant_la_detention": "regle_non_respectee",
-        "422 correction_sans_motif": "champ_invalide",
-        "422 correction_sans_piece": "champ_invalide",
         "422 correction_exercice_clos": "regle_non_respectee",
         "422 correction_transfert_confirme": "regle_non_respectee",
         "demande correction_de_vente": None,
@@ -251,11 +253,7 @@ EXEMPLES_EXIGES = {
         "422 correction_hors_des_dates": "regle_non_respectee",
     },
     "POST /acps/{acp}/exercices/{exercice}/cloture": {
-        "422 brouillon": "regle_non_respectee",
         "422 dans_l_ordre": "regle_non_respectee",
-        "422 vente_a_confirmer": "regle_non_respectee",
-        "422 correction_a_confirmer": "regle_non_respectee",
-        "422 correction_de_vente_a_confirmer": "regle_non_respectee",
         "422 reprise_absente": "regle_non_respectee",
     },
     "POST /acps/{acp}/reprise": {
@@ -267,10 +265,8 @@ EXEMPLES_EXIGES = {
     "POST /acps/{acp}/charges": {
         "422 note_sans_charge": "champ_invalide",
         "422 note_trop_grande": "regle_non_respectee",
-        "422 dette_de_depart": "regle_non_respectee",
     },
     "POST /acps/{acp}/appels": {
-        "422 lot_sans_titulaire": "regle_non_respectee",
         "422 mois_deja_appeles": "regle_non_respectee",
         "422 ancien_compte_en_service": "regle_non_respectee",
     },
@@ -296,32 +292,41 @@ for _route in SYNDIC_EN_FONCTION:
 REMISE = "POST /acps/{acp}/passations/{passation}/remise"
 # M2, M7 : l'urgence ne sert plus qu'à convoquer.
 MOTIF_URGENCE = {"Assemblee", "ConvocationDemande"}
-# Modèle, § 1 : les six avertissements, leurs routes, l'acte qui garde la trace, et ce qui les fait
-# paraître. La liste est fermée.
-PHRASE_D_AVERTISSEMENT = "Ce point n'est pas tranché, demandez l'avis d'un professionnel."
+# Modèle, § 13 : une ligne de la table fermée, un avertissement. Ici : ses routes, et l'acte qui en garde
+# la trace. Les situations et leurs phrases sont dans le contrat, « x-cas », et se comparent au modèle.
+MESSAGE_D_AVERTISSEMENT = "Relisez avant de continuer. Rien n'est inscrit pour le moment."
+_SEANCE = "POST /acps/{acp}/assemblees/{assemblee}"
 AVERTISSEMENTS = {
-    "POST /acps/{acp}/assemblees/{assemblee}/ouverture": ("quorum", "Assemblee"),
-    "POST /acps/{acp}/assemblees/{assemblee}/presences": ("quorum", "Assemblee"),
-    "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote": ("resultat_du_vote", "ResultatVote"),
-    "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature": ("titre_de_syndic", "Titre"),
     "POST /acps/{acp}/titres": ("titre_de_syndic", "Titre"),
+    f"{_SEANCE}/proces-verbal/signature": ("titre_de_syndic", "Titre"),
+    "POST /acps/{acp}/requetes": ("requete", "Requete"),
+    "PUT /acps/{acp}/accord-courriel": ("accord_courriel", "AccordCourriel"),
+    f"{_SEANCE}/convocation": ("convocation", "Assemblee"),
+    f"{_SEANCE}/points": ("point_ajoute", "Point"),
+    f"{_SEANCE}/ouverture": ("quorum", "Assemblee"),
+    f"{_SEANCE}/presences": ("quorum", "Assemblee"),
+    f"{_SEANCE}/points/{{point}}/vote": ("resultat_du_vote", "ResultatVote"),
+    f"{_SEANCE}/proces-verbal": ("resultat_proclame", "ProcesVerbal"),
     "POST /acps/{acp}/ventes/{vente}/transfert": ("vente_ou_correction", "Vente"),
+    "POST /acps/{acp}/lots/{lot}/detentions": ("confirmation", "Vente"),
+    "POST /acps/{acp}/ventes": ("dossier_de_vente", "Vente"),
+    "POST /acps/{acp}/ventes/{vente}/lien": ("dossier_de_vente", "Vente"),
     "POST /acps/{acp}/actes-de-base/{acte}/validation": ("quotites_corrigees", "ActeDeBase"),
+    "POST /acps/{acp}/budgets": ("engagement", "Budget"),
+    "POST /acps/{acp}/contrats": ("engagement", "Contrat"),
+    "POST /acps/{acp}/regles": ("seuil", "Regle"),
+    "POST /acps/{acp}/reprise": ("reprise", "Reprise"),
+    "POST /acps/{acp}/litiges": ("action_en_justice", "Litige"),
+    "POST /acps/{acp}/charges/{charge}/validation": ("facture", "Charge"),
     "POST /acps/{acp}/appels": ("appel_avant_l_acte", "Appel"),
+    "POST /acps/{acp}/encaissements": ("avoir_depasse", "Mouvement"),
+    "POST /acps/{acp}/exercices/{exercice}/cloture": ("cloture", "EtatComptes"),
+    "POST /acps/{acp}/passations/{passation}/remise": ("remise", "Passation"),
 }
-SITUATIONS_AVERTIES = {
-    "quorum": {"lot_suspendu", "indivision", "votes_touches"},
-    "resultat_du_vote": {
-        "plafonnement_a_l_unanimite", "plafonnement_une_seule_personne", "deux_tiers_exactement",
-    },
-    "titre_de_syndic": {"plus_de_trois_ans"},
-    "vente_ou_correction": {
-        "assemblee_le_jour_meme", "appel_le_jour_meme", "depense_sans_procuration", "exercice_clos",
-        "acte_rectificatif", "correction_des_titulaires", "correction_d_une_vente",
-    },
-    "quotites_corrigees": {"exercice_clos", "reserve_deja_appelee"},
-    "appel_avant_l_acte": {"decision_en_attente_de_l_acte"},
-}  # fmt: skip
+# Ce qu'une phrase peut citer. Jamais un nom, un motif ni une coordonnée. Un montant : la facture seule,
+# où le lecteur de la trace lit déjà le budget.
+PARAMETRES = {"jour", "fin", "fin_votee", "lot", "annee", "nombre", "delai", "quotites", "seuil", "elements"}
+PARAMETRES_DE = {"facture": {"montant"}}
 # Ce que l'ACP ou la personne apprend toujours (A2, A7, A8, B2, B3, C8, C16, S4, S5).
 ANNONCES = (
     "adresse_modifiee", "courriel_modifie", "acces_ferme", "second_facteur_retire", "piece_retiree",
@@ -372,6 +377,15 @@ SEULS_CHAMPS = {
     "RetraitDeCourriel": GESTE_SUR_FICHE | {"retirer_courriel"},
     "AdresseDeFiche": GESTE_SUR_FICHE | {"adresse"},
 }
+# A2, A3 : ce qu'on peut oublier. L'effacement de ses données garde le sien : la question est posée au PO.
+SANS_BLOQUER = {
+    **{nom: {"motif"} for nom in (*SEULS_CHAMPS, "SansSuiteDemande", "SansSuite", "MotifFacultatif")},
+    **{nom: {"piece"} for nom in ("ChargeDemande", "Charge", "LitigeDemande", "ChargesOrdinaires", "TransfertDemande")},
+    **{f"Correction{suite}": {"motif", "piece"} for suite in ("", "Demande", "DeVente", "DeVenteDemande")},
+    "AcpDemande": {"fichier"},
+}
+# Les réponses communes d'une demande mal envoyée. 408 : partout. Les autres : là où un corps s'envoie.
+ENVOIS = {"408": "DemandeTropLente", "413": "DemandeTropLourde", "415": "FormatRefuse"}
 # Le seul endroit où l'administratrice lit une annonce, née de son geste (S4).
 A_POSTER = ("POST /personnes", "200")
 # Une adresse dans un texte : une rue, ou un code postal suivi d'une commune.
@@ -587,12 +601,16 @@ def atteints(api, noeud):
 
 
 def avertissements_mal_dits(api):
-    """Un point non tranché : une seule forme, sur les routes prévues et nulle part ailleurs."""
+    """Un seul avertissement par acte : les faits et leurs risques, de quoi continuer, et la trace."""
     ops = {court(ou): op for ou, op in operations(api)}
     # La trace se lit avec l'acte : son schéma la porte, et une lecture rend ce schéma.
     schemas = api["components"]["schemas"]
     lus = {r.split("/")[-1] for r in atteints(api, [op for ou, op in ops.items() if ou[:4] == "GET "])}
     lus = {n for n in lus if "avertissements" in schemas[n].get("properties", {})}
+    prevus = {
+        cas: {s["situation"]: s["phrase"] for s in x["situations"]}
+        for cas, x in schemas["Avertissement"].get("x-cas", {}).items()
+    }
     montres = {}
     for route, op in ops.items():
         for code, reponse in op["responses"].items():
@@ -606,13 +624,24 @@ def avertissements_mal_dits(api):
                 if not dit:
                     continue
                 a = x["avertissement"]
-                montres.setdefault(route, []).append(a["cas"])
-                if code != "409" or x.get("raison") != a["cas"]:
-                    yield f"{route} [{code}] : avertissement {a['cas']} : un 409, et sa raison"
-                if {a["phrase"], x["message"]} != {PHRASE_D_AVERTISSEMENT}:
-                    yield f"{route} : avertissement {a['cas']} : sa phrase n'est pas celle du modèle"
-                if not a["situations"] or set(a["situations"]) - SITUATIONS_AVERTIES.get(a["cas"], set()):
-                    yield f"{route} : avertissement {a['cas']} : situations d'un autre cas"
+                cas, dites = a["cas"], a["situations"]
+                montres.setdefault(route, []).append(cas)
+                if code != "409" or x.get("raison") != cas:
+                    yield f"{route} [{code}] : avertissement {cas} : un 409, et sa raison"
+                if x["message"] != MESSAGE_D_AVERTISSEMENT:
+                    yield f"{route} : avertissement {cas} : le message n'est pas celui de tous"
+                if not re.fullmatch(r"[0-9a-f]{64}", a.get("empreinte", "")):
+                    yield f"{route} : avertissement {cas} : rien à renvoyer pour dire ce qu'on a lu"
+                ordre = [s["situation"] for s in dites if isinstance(s, dict)]
+                if not ordre or set(ordre) - set(prevus.get(cas, {})):
+                    yield f"{route} : avertissement {cas} : situations d'un autre cas"
+                    continue
+                if ordre != [s for s in prevus[cas] if s in ordre]:
+                    yield f"{route} : avertissement {cas} : le plus grave d'abord, une fois chacun"
+                for s in dites:
+                    morceaux = re.split(r"\{\w+\}", prevus[cas][s["situation"]])
+                    if not re.fullmatch(".+?".join(map(re.escape, morceaux)), s["phrase"]):
+                        yield f"{route} : avertissement {cas} : phrase de « {s['situation']} » changée"
     for route, (cas, acte) in AVERTISSEMENTS.items():
         if montres.get(route) != [cas]:
             yield f"{route} : avertissement {cas} attendu, {montres.get(route, 'aucun')} montré"
@@ -622,13 +651,96 @@ def avertissements_mal_dits(api):
         if acte not in lus:
             yield f"{route} : avertissement {cas} : sa trace ne se lit pas avec l'acte, {acte}"
     for route in sorted(set(montres) - set(AVERTISSEMENTS)):
-        yield f"{route} : avertissement hors des six du modèle"
-    connues = set().union(*SITUATIONS_AVERTIES.values())
-    if set(schemas["SituationAvertie"]["enum"]) != connues:
-        yield "avertissement : les situations du contrat ne sont pas celles du modèle"
-    for nom in ("Avertissement", "AvertissementLu"):
-        if set(schemas[nom]["properties"]["cas"]["enum"]) != set(SITUATIONS_AVERTIES):
-            yield f"schéma {nom} : la liste des avertissements est fermée, à six"
+        yield f"{route} : avertissement hors de la liste du modèle"
+    if set(schemas["SituationAvertie"]["enum"]) != {s for x in prevus.values() for s in x}:
+        yield "avertissement : les situations du contrat ne sont pas celles de la liste"
+    if set(schemas.get("CasAvertissement", {}).get("enum", [])) != set(prevus):
+        yield "schéma CasAvertissement : la liste des avertissements est fermée"
+    for cas, phrases in prevus.items():
+        for situation, phrase in phrases.items():
+            en_trop = set(re.findall(r"\{(\w+)\}", phrase)) - PARAMETRES - PARAMETRES_DE.get(cas, set())
+            if en_trop:
+                yield f"avertissement {cas}, « {situation} » : cite {', '.join(sorted(en_trop))}"
+            if mot := MOTS_DE_COMPTABLE.search(re.sub(r"\{\w+\}", "", phrase)):
+                yield f"avertissement {cas}, « {situation} » : « {mot[0]} » n'est pas un mot de l'écran"
+
+
+def refus_hors_des_cinq_cas(api):
+    """Modèle, § 1 : un refus relève d'un des cinq cas. Un fait averti ne se refuse pas au même endroit."""
+    refus = api["components"]["schemas"]["Refus"].get("x-cas-de-refus", {})
+    if list(refus) != ["1", "2", "3", "4", "5"]:
+        yield "refus : les cinq cas du modèle, et eux seuls"
+    connus = [r for raisons in refus.values() for r in raisons]
+    if doubles := sorted({r for r in connus if connus.count(r) > 1}):
+        yield f"refus : dans deux cas à la fois, {', '.join(doubles)}"
+    prevus = api["components"]["schemas"]["Avertissement"].get("x-cas", {})
+    vus = set()
+    for ou, op in operations(api):
+        averties = {
+            s["situation"]
+            for s in prevus.get(AVERTISSEMENTS.get(court(ou), ("",))[0], {}).get("situations", ())
+        }
+        for statut, reponse in op["responses"].items():
+            if "$ref" in reponse:
+                reponse = api["components"]["responses"][reponse["$ref"].split("/")[-1]]
+            for contenu in reponse.get("content", {}).values() if statut[0] == "4" else ():
+                for x in valeurs(contenu):
+                    if x["code"] == "avertissement_a_lire":
+                        continue
+                    if x["code"] == "regle_non_respectee" and "raison" not in x:
+                        yield f"{court(ou)} [{statut}] : une règle refuse sans dire sa raison"
+                        continue
+                    dit = x.get("raison", x["code"])
+                    vus.add(dit)
+                    if dit not in connus:
+                        yield f"{court(ou)} [{statut}] : refus « {dit} » hors des cinq cas du modèle"
+                    if dit in averties:
+                        yield f"{court(ou)} [{statut}] : « {dit} » avertit, et refuse aussi"
+    if inutiles := sorted(set(connus) - vus):
+        yield f"refus classés que rien ne montre : {', '.join(inutiles)}"
+
+
+def oublis_refuses(api):
+    """A2, A3 : un motif oublié donne une mention, une pièce oubliée un avertissement. Jamais un refus."""
+    for nom, champs in SANS_BLOQUER.items():
+        requis = set(api["components"]["schemas"].get(nom, {}).get("required", []))
+        for c in sorted(champs & requis):
+            yield f"schéma {nom} : sans « {c} », l'acte serait refusé (A2, A3)"
+
+
+def envois_mal_bornes(api):
+    """Trop lent, trop lourd, mauvais format : trois réponses communes, là où elles peuvent venir."""
+    for ou, op in operations(api):
+        for statut, nom in ENVOIS.items():
+            attendue = {"$ref": f"#/components/responses/{nom}"} if statut == "408" or "requestBody" in op else None
+            if op["responses"].get(statut) != attendue:
+                yield f"{court(ou)} : réponse {statut} {'commune attendue' if attendue else 'de trop'}"
+
+
+def verifier_avertissements(api, modele):
+    """La table fermée du modèle et le contrat disent les mêmes actes et les mêmes situations."""
+    titre = "### Les avertissements"
+    partie = modele.partition(titre)[2].partition("\n### ")[0]
+    table = next((lignes for _, entetes, lignes in tables(partie) if entetes[0] == "Acte"), [])
+    attendus = {x[0]: x[1].split(" ; ") for x in table}
+    schemas = api["components"]["schemas"]
+    lus = {
+        x["acte"]: list(dict.fromkeys(s["modele"] for s in x["situations"]))
+        for x in schemas["Avertissement"].get("x-cas", {}).values()
+    }
+    ecarts = [] if attendus else ["modèle, § 13 : table des avertissements illisible"]
+    ecarts += [f"avertissement : « {a} » est au modèle, pas au contrat" for a in attendus if a not in lus]
+    ecarts += [f"avertissement : « {a} » n'est pas au modèle" for a in lus if a not in attendus]
+    for acte in attendus.keys() & lus.keys():
+        if attendus[acte] != lus[acte]:
+            ecarts.append(f"avertissement « {acte} » : {lus[acte]} au contrat, {attendus[acte]} au modèle")
+    # Une mention est un mot du modèle, et se lit sur un acte.
+    mentions = schemas.get("Mention", {}).get("x-mots", {})
+    if set(mentions) != set(schemas.get("Mention", {}).get("enum", [""])):
+        ecarts.append("mentions : chacune a son mot, et chaque mot sa mention")
+    texte = re.sub(r"\s+", " ", modele).lower()
+    ecarts += [f"mention « {m} » : absente du modèle" for m in mentions.values() if f"« {m.lower()} »" not in texte]
+    return ecarts
 
 
 def mandat_echu_mal_borne(api):
@@ -732,14 +844,17 @@ def dossiers_mal_montres(api):
         rangs = [not z["en_tete"] for z in x.get("elements", ()) if isinstance(z, dict) and "en_tete" in z]
         if rangs != sorted(rangs):
             yield f"{ou} : annonces : celles en tête viennent d'abord"
+        if "en_retard" in x and x.get("etat") == "remise" and x["manquants"]:
+            if "remise" not in {a["cas"] for a in x.get("avertissements", ())}:
+                yield f"{ou} : passation : remise avec un élément vide, sans avertissement lu"
         if "en_retard" in x and "manquants" in x and "elements" not in x:
             # Après 90 jours : la sorte de ce qui manque et la date limite, rien d'autre (M3).
             if set(x) - APRES_LA_LECTURE:
                 yield f"{ou} : passation après la lecture : {', '.join(sorted(set(x) - APRES_LA_LECTURE))} en trop"
             if not x["en_retard"] or (x["etat"] == "remise") != ("remise_le" in x):
                 yield f"{ou} : passation après la lecture : en retard, et remise si elle a son jour"
-            if "remise_le" in x and (x["manquants"] or x["remise_le"][:10] <= x["echeance"]):
-                yield f"{ou} : passation après la lecture : une remise complète, après l'échéance"
+            if "remise_le" in x and x["remise_le"][:10] <= x["echeance"]:
+                yield f"{ou} : passation après la lecture : une remise après l'échéance"
         if "sortant" in x and "manquants" in x and "elements" in x:
             if "lecture_jusqu_au" in x:
                 # Trente jours pour remettre, quatre-vingt-dix pour lire : soixante de plus.
@@ -751,8 +866,6 @@ def dossiers_mal_montres(api):
                 yield f"{ou} : passation : « manquants » nomme les éléments vides"
             if (x["etat"] == "remise") != ("remise_le" in x):
                 yield f"{ou} : passation : le jour de la remise va avec l'état « remise »"
-            if x["etat"] == "remise" and vides:
-                yield f"{ou} : passation : remise avec un élément vide"
             if "remise_le" in x and x["en_retard"] != (x["remise_le"][:10] > x["echeance"]):
                 yield f"{ou} : passation : le retard se lit encore après la remise"
         attendus = {"informations_donnees": 6, "releves_donnes": 10}.get(x.get("etat"))
@@ -769,13 +882,18 @@ def remises_mal_montrees(api):
     lire = api["paths"]["/api/v1/acps/{acp}/passations/{passation}"]["get"]["responses"]["200"]
     ouverte = lire["content"]["application/json"]["examples"]["ouverte"]["value"]["manquants"]
     remettre = api["paths"]["/api/v1/acps/{acp}/passations/{passation}/remise"]["post"]
-    for refus in valeurs(remettre["responses"]["422"]["content"]["application/json"]):
-        if refus.get("elements") != ouverte:
-            yield f"remise refusée : elle nomme {refus.get('elements')}, l'exemple « ouverte » {ouverte}"
+    avertis = [
+        x
+        for x in valeurs(remettre["responses"]["409"]["content"]["application/json"])
+        if x["code"] == "avertissement_a_lire"
+    ]
+    for x in avertis:
+        if x.get("elements") != ouverte:
+            yield f"remise incomplète : elle nomme {x.get('elements')}, l'exemple « ouverte » {ouverte}"
     for demande in valeurs(remettre["requestBody"]["content"]["application/json"]):
         dits = {e["element"] for e in demande["elements"] if e["pieces"] or "explication" in e}
-        if set(ouverte) - dits:
-            yield f"remise acceptée : rien n'est dit de {sorted(set(ouverte) - dits)}"
+        if set(ouverte) - dits and "avertissement_lu" not in demande:
+            yield f"remise acceptée sans avertir : rien n'est dit de {sorted(set(ouverte) - dits)}"
 
 
 FIN_DE_MANDAT = re.compile(r"Le mandat de syndic de ([^.]+?) a pris fin le (\d+)(?:er)? (\w+) (\d{4})\.")
@@ -981,6 +1099,7 @@ def verifier_contrat(api):
     ecarts += [*exemples_exiges(api, EXEMPLES_EXIGES), *courriels_reveles(api), *annonces_a_poster(api)]
     ecarts += [*refus_mal_dits(api), *lectures_mal_rendues(api), *pannes_tues(api)]
     ecarts += [*champs_interdits(api), *avertissements_mal_dits(api), *mandat_echu_mal_borne(api)]
+    ecarts += [*refus_hors_des_cinq_cas(api), *oublis_refuses(api), *envois_mal_bornes(api)]
     ecarts += [*titres_nes_mal_dits(api), *refus_de_securite_mal_dits(api)]
     if not any(court(ou) == A_POSTER[0] and A_POSTER[1] in op["responses"] for ou, op in ops):
         ecarts.append(f"{A_POSTER[0]} [{A_POSTER[1]}] : ne rend pas l'annonce à poster")
@@ -988,7 +1107,7 @@ def verifier_contrat(api):
         schema = api["components"]["schemas"].get(nom, {})
         en_trop = set(schema.get("properties", {})) - champs
         ecarts += [f"schéma {nom} : {c} en trop, la fiche changerait" for c in sorted(en_trop)]
-        manquants = champs - set(schema.get("required", []))
+        manquants = champs - {"motif"} - set(schema.get("required", []))
         ecarts += [f"schéma {nom} : {c} doit être obligatoire" for c in sorted(manquants)]
 
     contenus = [
@@ -3329,6 +3448,7 @@ def main(racine):
         ("pièce d'un brouillon", [] if openapi else verifier_piece_du_brouillon(api, modele, prd)),
         ("sensibles", [] if openapi else verifier_gestes_sensibles(api, prd, textes[SECURITE], matrice)),
         ("codes", [] if openapi else verifier_codes(api, textes)),
+        ("avertissements", [] if openapi else verifier_avertissements(api, modele)),
         ("stories", [] if openapi else verifier_stories(stories, readme, prd, archi, api)),
         (
             "matrice",
