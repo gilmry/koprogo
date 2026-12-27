@@ -175,10 +175,14 @@ règle, il fait une de ces trois choses :
     avant d'inscrire ou de confirmer. S'ils ont changé depuis sa lecture, rien ne s'inscrit et il relit. La trace
     les garde, avec la personne qui les a déclarés. Seul un administrateur les lit avec le titre. (Décidé par
     délégation du PO)
-    - **Refus.** L'assemblée convoquée par un syndic et tenue après le dernier jour de son mandat ne donne pas de
-      titre : « assemblee_apres_le_mandat ». Le dernier jour lui-même passe. L'assemblée convoquée selon M7, ou par
-      un juge ou la personne qu'il a nommée, passe aussi (M8). C'est le jour de l'assemblée qui compte, pas celui du
-      PV ni celui de son dépôt. (Déduit de M2, forme décidée par délégation du PO)
+    - **Refus.** L'assemblée convoquée par un syndic, et tenue un jour où aucun syndic n'était en fonction, ne donne
+      pas de titre : « assemblee_apres_le_mandat ». Le dernier jour du mandat passe. L'assemblée passe aussi si un
+      autre syndic, même provisoire, était en fonction ce jour-là. Convoquée selon M7, ou par un juge ou la personne
+      qu'il a nommée, elle passe (M8). C'est le jour de l'assemblée qui compte, pas celui du PV ni de son dépôt.
+      Sans titre de syndic plus ancien, il n'y a rien à comparer. (Décidé par délégation du PO)
+    - **« Convoquée par un syndic »** veut dire : par un syndic en fonction le jour de l'envoi. Un syndic échu ne
+      convoque pas (M2). Une assemblée qu'il convoque après son dernier jour ne donne pas de titre, même si un autre
+      syndic est en fonction le jour où elle se tient. (Déduit de M2)
     - **Une décision, un seul titre.** Un titre déjà inscrit d'après une décision n'est pas préparé une seconde fois
       quand le PV de cette assemblée est signé ou déposé ensuite. (Décidé par délégation du PO)
 
@@ -215,8 +219,9 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
     Si le syndic prépare une assemblée qui tombe après, la préparation de la convocation montre la date de fin de
     son mandat. C'est une information : elle ne bloque rien et n'est pas un des avertissements du § 13. (Décidé
     par délégation du PO)
-  - **Limite de la 0.1.0, assemblée tombée après le dernier jour.** Le syndic échu ne la tient pas dans KoproGo,
-    et personne ne la tient à sa place. Une nouvelle assemblée se convoque selon M7, ou le juge désigne un syndic
+  - **Limite de la 0.1.0, assemblée tombée après le dernier jour.** Le syndic échu ne la tient pas dans KoproGo.
+    Un autre syndic en fonction ce jour-là la tient, avec les pouvoirs de son propre titre (M5, M8). Sans syndic en
+    fonction, personne ne la tient, et elle ne donne pas de titre (T10). Une nouvelle assemblée se convoque selon M7, ou le juge désigne un syndic
     provisoire (M8). (Décidé par délégation du PO)
   - **Assemblée tenue avant, PV signé pas encore déposé.** Un administrateur dépose ce PV comme preuve du titre
     qu'il donne, et un autre administrateur inscrit ce titre. Une fois en fonction, le nouveau syndic dépose le PV
@@ -231,6 +236,10 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
     et n'a plus à être déclarée. (Décidé par délégation du PO)
   - **Ce que cela permet** : lire la passation, voir ce qui manque, dire pourquoi un élément manque, puis
     déclarer la remise. Rien de ce qui suit la fin du mandat ne se lit. (Déduit de M6)
+  - **Désigner une pièce, sans en déposer.** Pendant ses 90 jours, il peut désigner, pour un élément de sa remise,
+    une pièce déjà au dossier et qu'il a le droit de lire. Il n'en dépose aucune. Une pièce qui manque se dépose par
+    une personne qui en a encore le droit ; sinon, il explique. Après le 90e jour, il explique seulement. (Décidé par
+    délégation du PO)
   - **Lire, 90 jours.** La lecture du dossier se ferme 90 jours après la fin du mandat. (PO, 2026-12-27, à confirmer
     par l'ASBL avant toute donnée réelle : question 3 du § 13) Les jours se comptent depuis le dernier jour du
     mandat, à l'heure de Bruxelles : le 90e se lit, le 91e non. L'arrivée d'un successeur n'y change rien. La
