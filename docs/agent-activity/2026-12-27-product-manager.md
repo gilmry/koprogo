@@ -86,3 +86,32 @@
   fonction le jour de l'assemblée, et que « syndic » veut dire en fonction le jour de l'envoi.
 - **M3** : PRD (FR-042) et matrice disent que le syndic sortant désigne une pièce déjà au dossier, sans en déposer.
 - Aucun champ, aucune route, aucune case de la matrice ne change. Rien n'est poussé.
+
+## Cinquième passe : avertir et exécuter
+
+- **Autorisé par** : la session principale, sur décision du PO du 27 décembre. Base : `227b7e07`
+
+### Fait
+
+- [PRD](../conception/prd.md), sections 3, 4, 8, 12 et 13 : les cinq cas de refus, l'avertissement et sa preuve en quatre points. La liste des
+  avertissements reste au modèle, section 13.
+- Exigences reprises : FR-001 à 004, 006 à 009, 012, 013, 020 à 027, 030 à 036, 042 à 046 et 050. Chacune garde un vrai refus en `@negative`.
+- Pertinence des tests : bornes et montants recalculés (B1 à B7, C14, C16, M11, M12, M14).
+- Conformité : numéro d'entreprise (FR-001), page « à propos » et texte d'aide (FR-003), rappel de copie et inventaire de remise (FR-042).
+- Données personnelles : contenu de l'accès, recours, demande sans compte (FR-045). Les points P-1 à P-6 sont « en attente du PO ».
+
+### Décidé par le PO
+
+- KoproGo avertit, garde la trace et exécute. Il ne refuse que dans cinq cas. Les dix points de tête du modèle.
+- Un syndic élu par une décision « adoptée selon le PV » ou « sans quorum » reçoit son titre, avec avertissement et second administrateur.
+  Écrit en un seul endroit, FR-004. Le modèle, G9, dit encore le contraire : l'Analyste le corrige.
+
+### Décidé par délégation du PO
+
+- Le reste du classement, et la place des points de conformité dans des exigences existantes.
+
+### Pas fait
+
+- Délégation, siège au conseil, commissaire et révocation nés d'une telle décision : non admis, faute de décision du PO.
+- Modèle, contrat, matrice, architecture, sécurité, stories et maquette : aux rôles suivants. Le résultat du gate est dans le compte rendu.
+  Rien n'est poussé.
