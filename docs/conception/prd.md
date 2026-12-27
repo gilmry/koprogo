@@ -21,10 +21,13 @@
   - **Supprimé** : le délai imposé à un nouveau titre de syndic avant son premier constat (FR-004, FR-043).
   - **Le reste des choix décidés par délégation** est accepté comme base de travail. Le PO ne les a pas validés
     un par un, et peut revenir sur chacun.
-  - **Réserves** : un juriste et un comptable relisent avant toute donnée réelle. Le juriste confirme quatre
-    lectures (son propre vote, les appels d'un lot, l'adresse pour un recommandé, les participants sans
-    successeur), la lecture des relevés bancaires et l'effacement d'une pièce. Le comptable confirme la
-    lecture des relevés bancaires, l'exercice clos et la reprise figée.
+  - **Réserves** : elles suivent le [tri en trois
+    groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand), décidé par le PO le 2026-12-27, qui dit
+    qui répond et avant quel moment. Elles portent sur quatre lectures (son propre vote, les appels d'un
+    lot, l'adresse pour un recommandé, les participants sans successeur), la lecture des relevés bancaires,
+    l'effacement d'une pièce, l'exercice clos et la reprise figée.
+  - **Partout dans ce PRD**, « à confirmer par un juriste » ou « par un comptable » se lit selon ce tri. Les
+    questions sont rangées en section 12.
   - **Le passage au code n'est pas accordé.** Il demande un accord séparé.
 - **Date** : 2026-12-24
 - **Vient de** : [product-brief.md](product-brief.md), version 2
@@ -2735,124 +2738,156 @@ met à jour ni ne se supprime en SQL.
 | Le PV se signe sur papier, puis se dépose | La loi veut une signature en fin de séance, et le papier suffit | Un scan à faire |
 | Une administratrice qui ne l'a pas préparé confirme un titre né d'un PV ou une délégation | C'est elle qui affecte les personnes aux ACP | Un délai. S'il dépasse deux jours, l'ACP est prévenue |
 
-### À confirmer par un juriste
+### Questions de droit
 
-- Le contenu du dossier de vente (FR-043).
-- Les questions du [modèle de domaine](../domaine/modele-de-domaine.md), section 13.
-- En attendant : deux tiers exactement suffisent, et un lot suspendu compte dans le total
-  du quorum.
-- Relire son propre vote après le PV transmis (FR-024, G12), et l'accès de l'ancien
-  copropriétaire à son décompte (FR-043, C8).
-- Un copropriétaire peut-il choisir la dette que son paiement éteint ? En attendant, c'est la
-  plus ancienne (FR-034, C19).
-- Des travaux votés entre le compromis et l'acte, sans procuration de l'acheteur, sont au vendeur.
-  Une assemblée tenue le jour même du compromis ou de l'acte compte comme tenue entre les deux. Un
-  appel déjà envoyé au vendeur passe à l'acheteur s'il avait procuration (FR-043, C13).
-- Un appel envoyé le jour même de l'acte est à l'acheteur (FR-043, C13).
-- Un acte conservatoire ou un jugement entre le compromis et l'acte : la procuration ne joue pas, seul
-  compte le jour de l'appel (FR-043, C13).
-- Un transfert sans compromis : une décision prise au plus tard ce jour-là suit la règle « avant le
-  compromis » (FR-043, C13).
-- Le roulement et le solde changent au jour de l'acte, les charges ordinaires au jour de la jouissance
+Les numéros sont ceux du [modèle de domaine](../domaine/modele-de-domaine.md#13-questions-de-droit), section
+13. Le [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) dit qui répond et avant
+quel moment. « Sans question » : le modèle n'en pose pas, le point suit le groupe de son objet. Aucune
+question n'est en A : ce groupe reçoit ce que les utilisateurs remonteront pendant le pilote.
+
+**Groupe B, avant l'usage réel de la règle**
+
+- **Question 5** : en attendant, un lot suspendu compte dans le total du quorum (FR-022, B3, G5).
+- **Question 8** : en attendant, deux tiers exactement suffisent (FR-023, G9).
+- **Question 16** : une seconde correction de présence peut faire revenir les votes, avant le dépôt du PV
+  signé (FR-022, G17).
+- **Question 20** : un copropriétaire peut-il choisir la dette que son paiement éteint ? En attendant, c'est
+  la plus ancienne (FR-034, C19).
+- **Questions 24 et 28** : des travaux votés entre le compromis et l'acte, sans procuration de l'acheteur,
+  sont au vendeur. Une assemblée tenue le jour même du compromis ou de l'acte compte comme tenue entre les
+  deux. Un appel déjà envoyé au vendeur passe à l'acheteur s'il avait procuration (FR-043, C13).
+- **Question 25** : un accord contraire entre vendeur et acheteur ne change pas les comptes de l'ACP
+  (FR-043, C13).
+- **Question 27** : le roulement et le solde changent au jour de l'acte, les charges ordinaires au jour de
+  la jouissance (FR-043, C8).
+- **Question 30** : l'appel d'un lot à plusieurs titulaires, en indivision comme en usufruit, est au nom du
+  mandataire, à défaut du premier titulaire inscrit. Il ne dit pas qui doit la somme. Les paiements suivent
+  la même règle (FR-013, 033 et 034, C5, C19).
+- **Question 31** : un appel envoyé le jour même de l'acte est à l'acheteur. Pour un acte conservatoire ou
+  un jugement entre le compromis et l'acte, la procuration ne joue pas : seul compte le jour de l'appel
+  (FR-043, C13).
+- **Question 32** : le premier exercice où la réserve est due est celui qui contient le cinquième
+  anniversaire de la réception provisoire (FR-030, C2).
+- **Questions 33 et 35** : une erreur sur la date de l'acte, le compromis, la jouissance ou la procuration
+  d'une vente confirmée se règle entre les parties. Un mauvais acheteur ou de mauvais droits se corrigent
+  par un nouveau transfert, qui prend effet au jour de l'acte rectificatif. Ce qui a été voté ou appelé
+  avant ce jour ne se refait pas (FR-043, C8).
+- **Question 37** : un acte appris après la clôture : l'acheteur est titulaire au jour de l'acte, l'exercice
+  clos ne change pas, et vendeur et acheteur règlent cette partie entre eux (FR-043, C8).
+- **Question 38** : sans syndic en fonction, une vente attend d'être constatée, et vaut quand même au jour
+  de l'acte (FR-043, C8).
+- **Question 39** : les premiers titulaires d'un lot corrigés : les votes émis et les actes validés restent
   (FR-043, C8).
-- L'appel d'un lot à plusieurs titulaires, en indivision comme en usufruit, est au nom du mandataire,
-  à défaut du premier titulaire inscrit. Il ne dit pas qui doit la somme. Les paiements suivent la
-  même règle (FR-013, 033 et 034, C5, C19).
-- Une erreur sur la date de l'acte, le compromis, la jouissance ou la procuration d'une vente confirmée
-  se règle entre les parties. Un mauvais acheteur ou de mauvais droits se corrigent par un nouveau
-  transfert, qui prend effet au jour de l'acte rectificatif. Ce qui a été voté ou appelé avant ce jour
-  ne se refait pas (FR-043, C8).
-- Un acte appris après la clôture : l'acheteur est titulaire au jour de l'acte, l'exercice clos ne change
-  pas, et vendeur et acheteur règlent cette partie entre eux (FR-043, C8).
-- Sans syndic en fonction, une vente attend d'être constatée, et vaut quand même au jour de l'acte (FR-043,
+- **Question 40** : une erreur de recopie de l'acte de base se corrige sur la même pièce, sans décision
+  (FR-012, B2).
+- **Question 42** : l'accord au courriel se retire sans écrit, et la convocation déjà partie reste valable
+  (FR-021, G2).
+- **Question 43** : un bulletin blanc ou nul se note comme une abstention (FR-023, G10).
+- **Question 44** : un mandat voté pour plus de trois ans s'inscrit pour trois ans (FR-004, M1, T10).
+- **Question 48** : la désignation d'un mandataire finit d'elle-même dans trois cas, quand le lot change de
+  mains (FR-013, B3). La procuration qu'il a donnée avant l'assemblée : aucune règle n'est encore écrite.
+- **Question 49** : le vote donné entre l'acte et la confirmation d'une vente : aucune règle n'est encore
+  écrite (FR-043).
+- **Sans question** : un transfert sans compromis : une décision prise au plus tard ce jour-là suit la règle
+  « avant le compromis » (FR-043, C13).
+- **Sans question** : les délais se comptent en jours calendrier, à l'heure de Bruxelles.
+- **Les autres questions du groupe B** se lisent dans le modèle : 1, 2, 6, 7, 9, 12, 13, 14, 17, 22, 23, 26
+  et 29.
+
+**Groupe C, avant toute donnée réelle**
+
+- **Question 4** : ce qu'il faut dire à une personne dont le nom reste dans un PV après son effacement, et
+  combien de temps ce nom reste (FR-045, A5, G12).
+- **Question 10** : la liste des participants remise au notaire avec le dossier de vente (FR-043, C7, B9).
+  Le contenu du dossier est en B.
+- **Question 19** : relire son propre vote après le PV transmis (FR-024, G12).
+- **Question 21** : l'accès de l'ancien copropriétaire à son décompte (FR-043, C8).
+- **Question 36** : les traces de la commande du serveur et des gestes sur les fiches, et le journal des
+  gestes, se gardent cinq ans (FR-050, A5, S5).
+- **Question 41** : le contenu d'une pièce déposée à tort s'efface, même si un acte validé la cite (FR-050,
+  A1, S5). La valeur de cet acte est en B.
+- **Question 45** : le dossier remis ne contient pas les adresses des participants (FR-042, M6).
+- **Question 46** : sans syndic, qui convoque lit l'adresse des seules personnes à qui poster un recommandé
+  (FR-008, M21). La convocation par recommandé est en B.
+- **Question 47** : être le mandataire désigné d'un lot retient l'effacement, même sans titre en cours
+  (FR-045, A5, B3). La fin de la désignation est en B.
+- **Question 50** : représenter une société dans un titre retient l'effacement, et compte pour prévenir une
+  ACP d'un second facteur retiré, d'un accès fermé ou d'un nom corrigé (FR-045, FR-050, A5, S5, T8).
+- **Question 51** : un mandat de syndic échu, tant que le syndic garde des pouvoirs, retient l'effacement
+  (FR-045, A5, M2).
+- **Les autres questions du groupe C** se lisent dans le modèle : 3, 11, 15, 18 et 34.
+
+### Questions de comptes
+
+Les numéros sont ceux du [modèle de domaine](../domaine/modele-de-domaine.md#14-questions-de-comptes),
+section 14.
+
+**Groupe B, avant l'usage réel de la règle**
+
+- **Question 1** : une charge compte dès sa validation, et l'exercice se clôt avec un impayé (C19).
+- **Question 2** : la base du roulement rendu à la vente : le roulement permanent, sans l'écart d'un
+  exercice pas encore clos, ni avance de travaux, ni argent reçu sans lot (C8).
+- **Question 3** : la reprise en cours d'exercice : deux montants de roulement, et leur différence rendue à
+  la première clôture à qui avait le lot le jour de la reprise (C8). Que faire de travaux appelés avant la
+  reprise et pas encore facturés ? (section 3)
+- **Questions 4 et 9** : les frais extraordinaires ont leur propre écart, à la clôture où le syndic les dit
+  terminés. Ceux d'un acte conservatoire ou d'un jugement, à la clôture de leur exercice (C19).
+- **Questions 5 et 8** : l'exercice d'un appel, d'une charge ou d'un paiement : après une clôture, le plus
+  ancien encore ouvert (FR-034, C19).
+- **Question 6** : la nature d'une charge, ordinaire ou extraordinaire, lue dans son fondement (FR-032,
+  C13).
+- **Question 7** : la réserve minimum : sa base, son arrondi au centime du dessus, et le repère quand cette
+  base manque (C2).
+- **Question 8** : les autres règles des comptes :
+  - l'égalité de la reprise et de l'état des comptes, et le solde d'un lot (C19) ;
+  - l'ordre des dettes qu'un paiement éteint : la plus ancienne, puis le roulement avant la réserve (C19) ;
+  - l'argent reçu sans lot reste dans le fonds à la clôture, il n'est pas rendu aux lots (C19) ;
+  - la dette de reprise payée sans charge, l'avoir remboursé, le solde du vendeur tenu à part et l'appel
+    renvoyé pour son reste (C3, C8, C16, C19) ;
+  - l'écart de clôture entre dans le solde à la clôture. Vendeur et acheteur ont chacun le leur, et
+    l'acheteur part de zéro, moins le roulement appelé (C8, C19) ;
+  - l'avoir d'un lot se rembourse-t-il quand la même personne doit pour un autre lot ? (C19) ;
+  - l'exercice : douze mois, début fixé par le ROI, ouverture sans acte (C20).
+- **Question 9** : une charge payée ne s'annule pas, elle se corrige par une note de crédit (FR-032).
+- **Question 10** : une vente confirmée avec une erreur sur la date de l'acte, le compromis, la jouissance
+  ou la procuration : les comptes de l'ACP restent tels quels (FR-043, C8).
+- **Question 11** : un acte appris après la clôture : le partage commence au premier jour du plus ancien
+  exercice ouvert, et le roulement change de main dans cet exercice (FR-043, C8). La clôture attend toute
+  vente à confirmer dont l'acte ou la jouissance tombe au plus tard ce jour-là (FR-035, C20). La reprise ne
+  se corrige plus après une clôture ou un transfert confirmé (FR-016, C8).
+- **Question 12** : les premiers titulaires corrigés : solde de départ, appels et charges passent à la bonne
+  personne, sans toucher au roulement. Après une clôture, l'argent se règle entre les personnes (FR-043,
   C8).
-- Les premiers titulaires d'un lot corrigés : les votes émis et les actes validés restent (FR-043, C8).
-- Une erreur de recopie de l'acte de base se corrige sur la même pièce, sans décision (FR-012, B2).
-- Le contenu d'une pièce déposée à tort s'efface, même si un acte validé la cite (FR-050, A1, S5).
-- Un accord contraire entre vendeur et acheteur ne change pas les comptes de l'ACP (FR-043, C13).
-- Le cinquième anniversaire de la réception provisoire : le premier exercice où la réserve est due
-  est celui qui contient ce jour (FR-030, C2).
-- Les traces de la commande du serveur et des gestes sur les fiches, et le journal des gestes, se gardent
-  cinq ans (FR-050).
-- Ce qu'il faut dire à une personne dont le nom reste dans un PV après son effacement (FR-045, A5, question
-  4).
-- Une seconde correction de présence peut faire revenir les votes, avant le dépôt du PV signé (FR-022, G17,
-  question 16).
-- L'accord au courriel se retire sans écrit, et la convocation déjà partie reste valable (FR-021, G2,
-  question 42).
-- Un bulletin blanc ou nul se note comme une abstention (FR-023, G10, question 43).
-- Un mandat voté pour plus de trois ans s'inscrit pour trois ans (FR-004, M1, T10, question 44).
-- Le dossier remis ne contient pas les adresses des participants (FR-042, M6, question 45).
-- Sans syndic, qui convoque lit l'adresse des seules personnes à qui poster un recommandé (FR-008, M21,
-  question 46).
-- Être le mandataire désigné d'un lot retient l'effacement, même sans titre en cours (FR-045, A5, B3,
-  question 47).
-- Représenter une société dans un titre retient l'effacement, et compte pour prévenir une ACP d'un second facteur
-  retiré, d'un accès fermé ou d'un nom corrigé (FR-045, FR-050, A5, S5, T8, question 50).
-- Un mandat de syndic échu, tant que le syndic garde des pouvoirs, retient l'effacement (FR-045, A5, M2, question
-  51).
-- La désignation d'un mandataire finit d'elle-même dans trois cas, quand le lot change de mains (FR-013, B3,
-  question 48).
-- La procuration donnée par un mandataire dont la désignation finit avant l'assemblée, et le vote donné entre
-  l'acte et la confirmation d'une vente : aucune règle n'est encore écrite (FR-013, FR-043, questions 48 et
-  49).
-- Les délais se comptent en jours calendrier, à l'heure de Bruxelles.
+- **Question 13** : une note de crédit sur un exercice clos revient à qui avait porté la charge (FR-032,
+  C13, C19).
+- **Question 14** : des quotités mal recopiées ne se corrigent que depuis le plus ancien exercice ouvert, et
+  la part de réserve déjà appelée reste (FR-012, B2).
+- **Question 15** : une somme due sans appel est payable tout de suite, sans date limite, et se montre à
+  part dans l'appel suivant (FR-034, C19).
+- **Sans question** : le partage d'une charge ordinaire au jour de la jouissance, au centime, et une charge
+  sans période à sa date (C13).
+- **Sans question** : un appel ordinaire envoyé au vendeur le jour de l'acte ou après passe à l'acheteur, et
+  ce que le vendeur avait payé devient son avoir (FR-043, C8).
+- **Sans question** : une charge datée d'un exercice clos, inscrite dans un exercice ouvert, se partage à sa
+  vraie date (FR-043, C8, C13).
+- **Sans question** : la TVA sur les factures : la 0.1.0 encode des montants TVA comprise. (Groupe B :
+  décidé par délégation du PO)
 
-### À confirmer par un comptable
+**Groupe C, avant toute donnée réelle**
 
-- L'égalité de la reprise et de l'état des comptes, et le solde d'un lot (C19).
-- L'ordre des dettes qu'un paiement éteint : la plus ancienne, puis le roulement avant la
-  réserve (C19).
-- L'argent reçu sans lot reste dans le fonds à la clôture, il n'est pas rendu aux lots (C19).
-- La dette de reprise payée sans charge, l'avoir remboursé, le solde du vendeur tenu à part et
-  l'appel renvoyé pour son reste (C3, C8, C16, C19).
-- L'écart de clôture entre dans le solde à la clôture. Vendeur et acheteur ont chacun le leur, et
-  l'acheteur part de zéro, moins le roulement appelé (C8, C19).
-- L'avoir d'un lot se rembourse-t-il quand la même personne doit pour un autre lot ? (C19)
-- La base du roulement rendu à la vente : le roulement permanent, sans l'écart d'un exercice pas
-  encore clos, ni avance de travaux, ni argent reçu sans lot (C8).
-- Le partage d'une charge ordinaire au jour de la jouissance, au centime, et une charge sans période
-  à sa date (C13).
-- La reprise en cours d'exercice : deux montants de roulement, et leur différence rendue à la
-  première clôture à qui avait le lot le jour de la reprise (C8).
-- Que faire de travaux appelés avant la reprise et pas encore facturés ? (section 3)
-- La réserve minimum : sa base, son arrondi au centime du dessus, et le repère quand cette base
-  manque (C2).
-- Un appel ordinaire envoyé au vendeur le jour de l'acte ou après passe à l'acheteur, et ce que le
-  vendeur avait payé devient son avoir (FR-043, C8).
-- Une vente confirmée avec une erreur sur la date de l'acte, le compromis, la jouissance ou la
-  procuration : les comptes de l'ACP restent tels quels (FR-043, C8).
-- Un acte appris après la clôture : le partage commence au premier jour du plus ancien exercice ouvert, et
-  le roulement change de main dans cet exercice (FR-043, C8).
-- Une charge datée d'un exercice clos, inscrite dans un exercice ouvert, se partage à sa vraie date
-  (FR-043, C8, C13).
-- La clôture attend toute vente à confirmer dont l'acte ou la jouissance tombe au plus tard ce jour-là
-  (FR-035, C20).
-- La reprise ne se corrige plus après une clôture ou un transfert confirmé (FR-016, C8).
-- Les premiers titulaires corrigés : solde de départ, appels et charges passent à la bonne personne, sans
-  toucher au roulement. Après une clôture, l'argent se règle entre les personnes (FR-043, C8).
-- Une note de crédit sur un exercice clos revient à qui avait porté la charge (FR-032, C13, C19).
-- Des quotités mal recopiées ne se corrigent que depuis le plus ancien exercice ouvert, et la part de
-  réserve déjà appelée reste (FR-012, B2).
-- La nature d'une charge, ordinaire ou extraordinaire, lue dans son fondement (FR-032, C13).
-- L'exercice d'un appel, d'une charge ou d'un paiement : après une clôture, le plus ancien encore
-  ouvert (FR-034, C19).
-- Une charge compte dès sa validation, et l'exercice se clôt avec un impayé (C19).
-- Les frais extraordinaires ont leur propre écart, à la clôture où le syndic les dit terminés. Ceux
-  d'un acte conservatoire ou d'un jugement, à la clôture de leur exercice (C19).
-- Une charge payée ne s'annule pas, elle se corrige par une note de crédit (FR-032).
-- L'exercice : douze mois, début fixé par le ROI, ouverture sans acte (C20).
-- La TVA sur les factures : la 0.1.0 encode des montants TVA comprise.
-- Une somme due sans appel est payable tout de suite, sans date limite, et se montre à part dans l'appel
-  suivant (FR-034, C19, question 15).
-- Un avoir se rend au compte d'où l'argent est venu, et à un autre sur demande confirmée (FR-034, C19,
-  question 16).
+- **Question 16** : un avoir se rend au compte d'où l'argent est venu, et à un autre sur demande confirmée
+  (FR-034, C19). Le compte où rendre l'avoir est en B.
+- **Sans question** : la lecture des relevés bancaires par le conseil, le commissaire et le comptable
+  externe (FR-035, T9, M22).
 
 ### Encore ouvert
 
-- Aucun juriste, aucune ACP pilote, aucun des trois entretiens prévus.
-- L'avis d'un juriste est exigé avant de fermer l'incrément 2. L'ACP pilote, avant
-  d'ouvrir l'incrément 3.
+- Aucun professionnel n'est encore nommé pour le groupe B. Aucun juriste, aucune ACP pilote, aucun des trois
+  entretiens prévus.
+- Le groupe B est relu avant l'usage réel de chaque règle, par un syndic professionnel ou un comptable du
+  pilote. Un juriste ne répond que s'il reste un doute.
+- Le groupe C attend la réponse de l'ASBL, avant toute donnée réelle. L'état de l'ASBL est à vérifier.
+- L'ACP pilote est exigée avant d'ouvrir l'incrément 3.
 
 ## 13. Critères de succès
 
