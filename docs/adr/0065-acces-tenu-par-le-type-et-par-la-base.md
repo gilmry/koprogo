@@ -127,7 +127,8 @@ Après la revue de sécurité. Tout est décidé **par délégation du PO**. Les
 [gardées par le PO le 2026-12-26](../conception/matrice-des-roles.md#lectures-gardées-par-le-po).
 
 1. **Convoquer sans syndic** : la personne lit les noms des personnes à convoquer, sans adresse, jusqu'au PV transmis. Cet
-   accès vient de l'assemblée qu'elle tient (§ 5), pas de son titre.
+   accès vient de l'assemblée qu'elle tient (§ 5), pas de son titre. (Note du 2026-12-27 : si la séance ne s'ouvre pas, cette
+   lecture finit au plus tard le trentième jour après le jour prévu, modèle M21.)
 2. **L'ancien copropriétaire** : un titre clos par une vente délivre un accès à un seul cas d'usage, son décompte arrêté à
    l'acte (C8). Tout autre appel est refusé.
 3. **Encoder donne la lecture des comptes** (T5).
@@ -276,6 +277,8 @@ l'avis de l'architecte sécurité. Les lectures ouvertes sont alors vingt : le P
    si cette personne a convoqué au nom du conseil, ou après avoir présidé la dernière assemblée, si la convocation est partie, si
    l'assemblée n'est ni tenue ni annulée, et si aucun syndic n'est en fonction. Elle ne porte que sur les destinataires d'un
    recommandé de cette assemblée. Chaque lecture laisse une trace, écrite avant la réponse, sans l'adresse.
+   (Note du 2026-12-27 : cette lecture finit au plus tard à la fin du jour prévu, heure de Bruxelles, modèle M21. Une assemblée
+   convoquée ne s'annule pas dans la version 0.1.0 : « annulée » n'a plus d'objet.)
 2. **La liste des participants, sans syndic suivant** (M6). Noms, lots et parts, sans coordonnées, pour la personne qui présidait et que
    la passation désigne. Elle se ferme dès qu'un syndic est en fonction.
 3. **La commune entre homonymes** (A5). Pour l'administratrice seule, et seulement si la recherche rend plusieurs personnes du même

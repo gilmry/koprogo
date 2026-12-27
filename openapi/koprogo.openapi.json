@@ -9742,7 +9742,7 @@
           "Assemblée"
         ],
         "summary": "Convoquer",
-        "description": "Avec « apercu » : lire la convocation telle qu'elle partira, sans rien envoyer. Après l'envoi, l'assemblée garde sa convocation. Sans syndic, la personne qui convoque lit les noms, jusqu'au PV transmis. Si elle convoque au nom du conseil, ou comme présidente de la dernière assemblée, elle lit aussi, après l'envoi, l'adresse postale des seules personnes à qui poster un recommandé (M21). Toute autre personne qui convoque demande la liste des participants sous son titre de copropriétaire (B9).",
+        "description": "Avec « apercu » : lire la convocation telle qu'elle partira, sans rien envoyer. Après l'envoi, l'assemblée garde sa convocation. Sans syndic, la personne qui convoque lit les noms, jusqu'au PV transmis ou, si la séance ne s'ouvre pas, au plus tard jusqu'au trentième jour après le jour prévu. Si elle convoque au nom du conseil, ou comme présidente de la dernière assemblée, elle lit aussi, après l'envoi, l'adresse postale des seules personnes à qui poster un recommandé, au plus tard jusqu'à la fin du jour prévu (M21). Toute autre personne qui convoque demande la liste des participants sous son titre de copropriétaire (B9).",
         "x-exigences": [
           "FR-008",
           "FR-021",
@@ -30908,7 +30908,7 @@
             "items": {
               "$ref": "#/components/schemas/PersonneEtLots"
             },
-            "description": "Les personnes à prévenir sur papier : le nom et les lots, jamais l'adresse ni la raison. Montré au syndic et au conseil et, pour la convocation et le PV d'une assemblée sans syndic, à la personne qui a convoqué, jusqu'au PV transmis (M21). Absent, et non vide, pour tout autre lecteur, et quand quelqu'un d'autre poste : « adresse_modifiee » (S4)."
+            "description": "Les personnes à prévenir sur papier : le nom et les lots, jamais l'adresse ni la raison. Montré au syndic et au conseil et, pour la convocation et le PV d'une assemblée sans syndic, à la personne qui a convoqué, jusqu'au PV transmis ou, si la séance ne s'ouvre pas, au plus tard jusqu'au trentième jour après le jour prévu (M21). Absent, et non vide, pour tout autre lecteur, et quand quelqu'un d'autre poste : « adresse_modifiee » (S4)."
           }
         },
         "description": "Inscrite dans la même transaction que l'acte. Le courriel ne contient ni montant, ni IBAN, ni donnée d'une autre personne."
@@ -32549,7 +32549,7 @@
           },
           "adresse": {
             "type": "string",
-            "description": "L'adresse postale pour poster ce recommandé, et rien d'autre (M21). Sans syndic, montrée à la seule personne qui convoque au nom du conseil, ou qui présidait la dernière assemblée (M7). Canal « recommande » seulement, une fois la convocation envoyée, jamais dans un aperçu. Absente dès que l'assemblée est tenue ou annulée, ou qu'un syndic est en fonction. Chaque lecture laisse une trace, que la personne concernée voit. Elle n'est ni dans une annonce, ni dans la pièce de la convocation, ni dans l'export, ni dans un journal. Qui convoque au titre du cinquième des quotités, ou après une requête, demande la liste des participants (B9)."
+            "description": "L'adresse postale pour poster ce recommandé, et rien d'autre (M21). Sans syndic, montrée à la seule personne qui convoque au nom du conseil, ou qui présidait la dernière assemblée (M7). Canal « recommande » seulement, une fois la convocation envoyée, jamais dans un aperçu. Absente dès que l'assemblée est tenue ou qu'un syndic est en fonction, et au plus tard à la fin du jour prévu de l'assemblée, heure de Bruxelles. Chaque lecture laisse une trace, que la personne concernée voit. Elle n'est ni dans une annonce, ni dans la pièce de la convocation, ni dans l'export, ni dans un journal. Qui convoque au titre du cinquième des quotités, ou après une requête, demande la liste des participants (B9)."
           }
         }
       },
@@ -32583,7 +32583,7 @@
             "items": {
               "$ref": "#/components/schemas/DestinataireConvocation"
             },
-            "description": "Montré au syndic, ou à la personne qui convoque sans syndic, jusqu'au PV transmis (M21). Absent pour les autres."
+            "description": "Montré au syndic, ou à la personne qui convoque sans syndic : à elle, jusqu'au PV transmis ou, si la séance ne s'ouvre pas, au plus tard jusqu'au trentième jour après le jour prévu (M21). Absent pour les autres."
           }
         }
       },

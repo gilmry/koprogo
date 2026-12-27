@@ -130,3 +130,24 @@
 - La page du CCB n'a pas pu être lue. La date des intendants vient d'un cabinet, par résumé.
 - Au PO : niveau Essential, conduite d'intendant, cible d'essai et engagement de ne pas poursuivre.
 - Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+## Sixième passe : accord avec le contrat et le modèle
+
+- **Autorisé par** : la session principale. Base : `efe5816e`
+
+## Fait
+
+- [Sécurité](../conception/securite.md) : SEC-021 suit l'ADR 0068, la réponse est composée au rejeu avec les droits du moment. Un test et un défaut
+  pour chaque borne de M21. SEC-029 porte aussi FR-008 et FR-031, et trente-cinq stories restent à compléter. Remarque périmée retirée.
+- Même page : menaces de l'assemblée remplacée, du jour de l'assemblée du seuil et de la réponse rejouée. Aucune exigence neuve : 30.
+- [Preuves](../conception/preuves-securite.md) : quatre tests proposés, un pour SEC-021 et trois pour M21.
+- Bornes de M21 accordées, en descriptions seulement : contrat, architecture, et deux notes dans l'ADR 0065. Ni schéma, ni route, ni exemple changé.
+
+## Décidé par délégation du PO
+
+- Les tests et les défauts ci-dessus.
+
+## Pas fait
+
+- Modèle, PRD, stories, catalogue, essais et maquette : pas touchés. Les listes sont dans le compte rendu de la remise.
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.

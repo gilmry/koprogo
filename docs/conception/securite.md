@@ -234,7 +234,7 @@ Plusieurs lignes disent l'essai plutôt que le défaut. Le test, son niveau et l
 | **SEC-018** | tout titre qui valide, paie ou appelle demande le second facteur ; un **geste sensible** demande un code de moins de quinze minutes | garder une session d'une heure et changer le compte de l'ACP. Second facteur perdu : voir plus bas |
 | **SEC-019** | un nouveau compte ne sert que sept jours après son inscription, et une date d'effet passée n'y change rien ; première inscription annoncée aussi ; l'appel montre depuis quand le compte est inscrit, et le nom de l'ACP comme bénéficiaire | changer le compte et envoyer un appel sans annonce ni mention ; s'en servir le sixième jour, ou avec une date d'effet passée |
 | **SEC-020** | un courriel change une fois **confirmé depuis la nouvelle adresse** ; l'ancienne est prévenue ; des coordonnées préparées ne modifient jamais une fiche existante, et l'administratrice seule les lit, jusqu'à la confirmation, au remplacement du constat de vente, ou quatre-vingt-dix jours | préparer un titre pour une personne inscrite, avec un autre courriel. Lecture : voir plus bas |
-| **SEC-021** | clé liée à la personne, au titre, à la route et au contenu ; l'accès est vérifié **avant** de rendre la réponse gardée | rejouer la clé d'un autre ; rejouer la sienne une fois le titre clos |
+| **SEC-021** | clé liée à la personne, au titre, à la route et au contenu ; l'accès est vérifié **avant** la clé. Le serveur garde le code et l'identifiant de l'acte, jamais le corps : il le compose de nouveau au rejeu, avec les droits du moment ([ADR 0068](../adr/0068-contrat-d-api-materialise.md), dix-neuvième amendement) | rejouer la clé d'un autre ; rejouer la sienne une fois le titre clos ; rendre au rejeu le corps de la première réponse |
 | **SEC-022** | paramètres liés, texte échappé, politique de contenu ; dans une recherche, `%` et `_` sont des lettres comme les autres ; documents produits sans réseau ni fichier local ; cellules de CSV neutralisées [N4] | un point nommé `=1+1`, un motif avec une balise, un nom avec un retour à la ligne |
 | **SEC-023** | bulletins lisibles par qui tient la séance, jusqu'au PV transmis ; ensuite fermés à tous, dépannage compris, et chacun relit **son seul** vote ; le PV imprimé porte l'empreinte de la chaîne ; corriger un vote laisse une trace | lire les bulletins en dépannage ; les lire après le PV ; lire le `mon_vote` d'un autre |
 | **SEC-024** | avant la réouverture qui suit une restauration : effacements, accès fermés, fins de titre et accès changés rejoués, puis les autres gestes de la commande refaits ; sessions, liens et jetons annulés, fin de chaîne comparée ; empreinte du courriel effacée avec la fiche | restaurer une sauvegarde d'avant l'effacement et chercher la fiche |
@@ -890,7 +890,10 @@ deux premières sont en groupe C (modèle, § 13, questions 46 et 45). Le PO a a
 | Ce que le test montre | Défaut à remettre |
 |---|---|
 | Sans syndic, Paul a convoqué au nom du conseil : il lit l'adresse d'Omar, à prévenir par recommandé. Aucune adresse dans l'aperçu, ni pour qui reçoit un courriel, ni pour un autre membre du conseil | rendre l'adresse à tout le conseil ; la rendre pour chaque canal |
-| L'assemblée est tenue ou annulée, ou Claire est en fonction : plus aucune adresse | ne pas relire l'état à chaque lecture |
+| L'assemblée est tenue, ou Claire est en fonction : plus aucune adresse | ne pas relire l'état à chaque lecture |
+| La séance ne s'ouvre pas. Paul lit encore l'adresse à 23 h 59 le jour prévu, heure de Bruxelles. À minuit, plus aucune adresse | ne fermer que si l'assemblée est tenue ; compter en heure universelle |
+| La séance ne s'ouvre pas. Paul lit les noms et la liste à poster le trentième jour après le jour prévu. Le trente et unième, plus rien, ni l'un ni l'autre | n'attendre que le PV transmis ; oublier la liste à poster |
+| La séance s'est ouverte : les noms se lisent jusqu'au PV transmis, même après le trentième jour | fermer au trentième jour dans tous les cas |
 | Omar voit dans ses données qui a lu son adresse, et quand. La trace ne contient pas l'adresse | tracer après avoir rendu la réponse ; recopier l'adresse |
 | Bruno et Paul lisent `a_poster` : des noms et des lots. Nadia lit la même annonce sans ce champ, absent et non vide. Ni adresse, ni courriel, ni raison pour personne | rendre une liste vide ; dire pourquoi le papier est nécessaire |
 | Sans syndic suivant, qui présidait lit noms, lots et parts, sans coordonnées. Claire en fonction : plus rien | rendre la fiche entière ; garder la lecture après le nouveau titre |
@@ -995,8 +998,8 @@ Règles : M7, M21. La décision est au [§ 7, question D](#7-quatre-questions-tr
 ### Un avertissement lu, et sa trace (SEC-009, SEC-010, SEC-029)
 
 Règles : modèle § 1 et [« Les avertissements »](../domaine/modele-de-domaine.md#les-avertissements), déroulé dans
-l'[architecture, § 5](architecture.md#5-écran). Vingt et un actes, vingt-cinq routes, un seul avertissement par acte. Il touche FR-004, FR-012 à FR-014,
-FR-016, FR-020 à FR-025, FR-027, FR-030, FR-032 à FR-036, FR-042 et FR-043.
+l'[architecture, § 5](architecture.md#5-écran). Vingt et un actes, vingt-cinq routes, un seul avertissement par acte. Il touche FR-004, FR-008,
+FR-012 à FR-014, FR-016, FR-020 à FR-025, FR-027, FR-030 à FR-036, FR-042 et FR-043.
 
 **Une protection refuse, un avertissement informe.** Ce qui protège tient à l'un des cinq cas du modèle : sans titre, acte validé, données personnelles, saisie
 impossible, protection des comptes, de l'argent et du service. Aucune de ces protections n'est devenue un avertissement.
@@ -1014,7 +1017,7 @@ prouve une lecture. Ce n'est ni un droit, ni un secret.**
 | Un montant, un jour ou une situation change entre les deux : 409 de nouveau, rien d'inscrit | ne vérifier que la présence du champ ; ne comparer que les situations |
 | Empreinte reçue par une autre personne, sous un autre titre, pour un autre objet, une autre route ou une autre ACP, un test chacun : 409 | en oublier un dans l'empreinte |
 | La demande change entre les deux envois : l'avertissement est rendu pour la demande nouvelle | comparer sans la demande |
-| Deux seconds envois ensemble. Même clé : une seule écriture, la même réponse. Clés différentes : le second est jugé sur l'état neuf | calculer hors du verrou |
+| Deux seconds envois ensemble. Même clé : une seule écriture, le même résultat. Clés différentes : le second est jugé sur l'état neuf | calculer hors du verrou |
 | Acte inscrit, puis même clé avec une autre demande : « cle_deja_servie » | rendre la première réponse sans comparer |
 | Acte passé : la trace dit le cas, ce qui a été montré et l'heure du serveur, dans la même transaction. L'écriture de la trace échoue : pas d'acte | tracer après l'acte ; croire l'heure de l'écran |
 | Un fait déjà lu ne revient pas, et la trace le garde quand même | ne tracer que ce qui vient d'être montré |
@@ -1172,7 +1175,7 @@ d'essai, jamais une ACP réelle. Le plan des essais, avec qui, quand et la répo
 | **R** | cacher un geste grave parmi d'autres | geste sensible nommé en premier, liste à relire après une fermeture | 007, 027 |
 | **I** | lire une autre ACP, un autre lot, un vote, un litige | accès typé, politique de lignes, même réponse que pour un inconnu | 001, 002, 023 |
 | **I** | apprendre qu'une personne existe ou a un compte | même réponse, même travail avant de répondre | 002, 006 |
-| **I** | trouver une donnée dans un journal, une erreur, une réponse gardée ou une sauvegarde | identifiants seulement, clé liée à la demande, clés gardées à part | 015, 021, 024, 025 |
+| **I** | trouver une donnée dans un journal, une erreur, une réponse rejouée ou une sauvegarde | identifiants seulement, clé liée à la demande, clés gardées à part | 015, 021, 024, 025 |
 | **D** | épuiser le serveur, le stockage ou les courriels | tailles, débit et quota bornés | 017 |
 | **D** | bloquer une ACP par un geste laissé en attente | un constat se remplace ou se dit sans suite, un dépannage a une fin, l'effacement ne retient pas l'ACP | 009, 014 |
 | **E** | agir après la fin d'un titre, ou avant sa confirmation | état relu à chaque appel et sous le verrou | 003, 005 |
@@ -1190,7 +1193,7 @@ Toutes sont plausibles, aucune n'est avérée : il n'y a pas de code. Les tests 
 | Avertissement | E | faire passer un refus avec une empreinte juste | titre, code et règles jugés de nouveau à chaque envoi, avant elle | [voir](#un-avertissement-lu-et-sa-trace-sec-009-sec-010-sec-029) | 003, 018, 029 |
 | Avertissement | I | apprendre par le texte un fait que le titre n'ouvre pas | phrases fixes ; l'empreinte ne couvre que ce qui est montré | [voir](#un-avertissement-lu-et-sa-trace-sec-009-sec-010-sec-029) | 001, 015, 029 |
 | Avertissement | R | dire qu'on n'a rien lu | trace dans l'acte, en ajout seul ; personne gardée en base | [voir](#un-avertissement-lu-et-sa-trace-sec-009-sec-010-sec-029) | 007, 029 |
-| Avertissement | T, D | envoyer deux fois, ou ensemble | clé non usée tant que rien n'est inscrit, puis même réponse ; un verrou par ACP | [voir](#un-avertissement-lu-et-sa-trace-sec-009-sec-010-sec-029) | 009, 021 |
+| Avertissement | T, D | envoyer deux fois, ou ensemble | clé non usée tant que rien n'est inscrit, puis même résultat ; un verrou par ACP | [voir](#un-avertissement-lu-et-sa-trace-sec-009-sec-010-sec-029) | 009, 021 |
 | Avertissement | T | cacher un fait grave parmi d'autres | un seul message, le plus grave en premier, compte jamais payé compris | l'ordre des situations suit le modèle ; défaut : les rendre dans l'ordre où le code les trouve | 011, 029 |
 | Titre préparé | E | se donner un syndic seule, en deux gestes | deux personnes, comparées par le serveur et par la base | [voir](#un-titre-né-dun-procès-verbal-sec-003-sec-007-sec-009-sec-014) | 014, 018 |
 | Titre préparé | E | agir avant la confirmation | aucun accès tant qu'elle manque | [voir](#un-titre-né-dun-procès-verbal-sec-003-sec-007-sec-009-sec-014) | 003 |
@@ -1202,6 +1205,12 @@ Toutes sont plausibles, aucune n'est avérée : il n'y a pas de code. Les tests 
 | `GET /moi/donnees` | I | lire les données d'une autre personne, ou apprendre qui siège dans une ACP | la personne connectée seule ; « qui la lit » dit des rôles, jamais des noms | aucun identifiant accepté dans la demande, mot témoin d'un autre absent ; défaut : prendre la personne dans la demande | 001, 020 |
 | `GET /moi/donnees` | I | retrouver la réponse sur un poste partagé | réponse jamais gardée en cache, session courte | l'en-tête est là, refus compris ; défaut : l'oublier sur cette route | 001, 005 |
 | `GET /moi/donnees` | D | demander en boucle la plus grosse réponse d'une personne | taille et débit bornés | la borne, puis un de plus ; défaut : rendre tout d'un coup | 017 |
+| Assemblée remplacée avant l'envoi | E | remplacer l'assemblée qu'une autre personne tient | la personne qui la tient, seule | une autre personne : 403 `titre_insuffisant`, rien d'écrit ; défaut : ne regarder que le titre dans l'ACP | 003 |
+| Assemblée remplacée avant l'envoi | T | la remplacer et la convoquer ensemble | un verrou par ACP, état relu dessous | les deux gestes ensemble : envoyée ou remplacée, jamais les deux ; défaut : lire l'état avant le verrou | 009 |
+| Assemblée remplacée avant l'envoi | T, R | perdre un point, ou faire disparaître l'ancienne | les points suivent une fois, l'ancienne reste lisible avec `remplace_par` | mêmes points, même ordre, les deux assemblées dans la liste ; défaut : effacer l'ancienne | 009 |
+| Assemblée remplacée avant l'envoi | I | lire encore les noms par l'ancienne | elle n'ouvre plus aucun droit | sans syndic, l'ancienne ne rend plus aucun nom ; défaut : garder l'accès tiré d'elle | 003, 020 |
+| Jour de l'assemblée du seuil | T, R | donner un faux jour à la décision qui fixe le seuil | la marque est calculée par le serveur ; le jour et le PV sont annoncés à tous et restent lisibles ; ce montant ne sert qu'à avertir | après l'inscription de l'ACP : la marque et l'annonce ; PV sans jour : 422 `champ_invalide` ; défaut : inscrire sans annoncer | 007, 027 |
+| Réponse rejouée | I | relire par une vieille clé ce que le titre n'ouvre plus | corps composé de nouveau, avec les droits du moment ; le lien de vente n'est rendu qu'une fois | droits réduits, même clé : même code, même identifiant, corps réduit ; lien rejoué sans son adresse ; défaut : garder le corps | 003, 013, 021 |
 | Page « à propos » | I | y lire un secret, une adresse interne ou un réglage | page statique ; elle porte la version, le commit et des textes publics | un secret témoin mis dans l'environnement de construction n'est pas dans l'image ; défaut : y écrire l'environnement | 015, 025 |
 | Page « à propos » | I | comparer la version en service aux correctifs publics | correctif **en service** avant de publier l'avis ([plan, § 5](plan-vulnerabilites.md#5-communiquer)) | la date de mise en service est dans l'avis avant sa publication ; un contrôle humain, pas un test | 026 |
 | Page « à propos » | T | montrer un autre commit que celui qui tourne | commit posé à la construction ; sans commit, elle échoue ; image nommée par son empreinte | construire sans commit : échec ; défaut : mettre une valeur de repli | 026 |
@@ -1254,7 +1263,7 @@ première table de ce paragraphe, et dans les précisions.
 | SEC-026 | entrer par une dépendance | 0.1, 0.7, 0.8, 0.9, 0.11 | rien |
 | SEC-027 | taire ou noyer une annonce grave | 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.21, 1.22, 1.26, 1.28, 1.32, 2.3, 2.5, 2.6, 2.11, 3.3, 3.8, 4.10, 5.12, 5.14, 5.19, 6.20 | rien |
 | SEC-028 | ouvrir un flux non prévu | 0.7 | rien |
-| SEC-029 | sauter un avertissement, ou en fausser la trace | 1.35, 4.5, 4.7, 4.9, 4.14, 5.6, 6.10, 6.14, 6.20, 6.26, 6.33 | 1.6, 1.23, 1.36, 2.2, 2.6, 2.8, 2.10, 4.1, 4.3, 4.4, 4.11, 4.15, 5.1, 5.2, 5.4, 5.9, 5.12, 5.14, 5.17, 6.4, 6.5, 6.8, 6.12, 6.18, 6.34 : ces actes avertissent depuis le 27 décembre, au Scrum Master |
+| SEC-029 | sauter un avertissement, ou en fausser la trace | 1.35, 4.5, 4.7, 4.9, 4.14, 5.6, 6.10, 6.14, 6.20, 6.26, 6.33 | 1.6, 1.23, 1.36, 2.2, 2.3, 2.6, 2.8, 2.10, 2.11, 4.1, 4.3, 4.4, 4.11, 4.13, 4.15, 5.1, 5.2, 5.3, 5.4, 5.9, 5.12, 5.14, 5.17, 6.2, 6.4, 6.5, 6.8, 6.9, 6.12, 6.16, 6.18, 6.21, 6.24, 6.27, 6.34 : ces actes avertissent depuis le 27 décembre, au Scrum Master |
 | SEC-030 | se faire passer pour un voisin du serveur | 0.10 | rien |
 
 Les règles du 27 décembre ont leur story : appareil reconnu en 1.34, avertissements en 1.35, assemblée dont vient un titre en 1.36, homonymes
@@ -1314,7 +1323,7 @@ n'existe.
 | SEC-003, SEC-020, pièce d'un remboursement | nature « remboursement », toujours privée, fermée à qui contrôle les comptes | fait : modèle C19 et T9, FR-034, FR-035 et FR-040, matrice, contrat, gate. Accepté comme base de travail |
 | SEC-013, SEC-018, dossier de vente complété | pas un geste sensible : rien ne sort de KoproGo, aucun argent ni aucun lot ne bouge. Le lien, lui, demande un code récent, et son contenu ne change plus | fait : modèle C7, FR-043, contrat |
 | SEC-005, SEC-018, effacement | quatorzième geste sensible ; ferme toutes les sessions ; retenu par un titre, une société représentée ou une désignation, en cours ou à venir, et, pour tout syndic sortant, par une passation dont la remise n'est pas complète (décidé par le PO le 2026-12-27) ; définitif, la fiche ne sert plus | fait : modèle A5, B3, M2 et T8, FR-003 et FR-045, contrat, matrice, architecture § 4. Groupe C (modèle, § 13, questions 47, 50 et 51) |
-| SEC-029, avertissement | 409 `avertissement_a_lire`, empreinte renvoyée dans `avertissement_lu`, trace dans l'acte | fait : modèle, PRD, contrat, architecture § 5, ADR 0066 et 0068, story 1.35. Vingt et un actes, vingt-cinq routes. L'architecture § 10 cite encore les seules exigences des six premiers cas, et des stories restent à compléter ([§ 5](#de-la-menace-à-la-story)). Pas éprouvé |
+| SEC-029, avertissement | 409 `avertissement_a_lire`, empreinte renvoyée dans `avertissement_lu`, trace dans l'acte | fait : modèle, PRD, contrat, architecture § 5, ADR 0066 et 0068, story 1.35. Vingt et un actes, vingt-cinq routes. Des stories restent à compléter ([§ 5](#de-la-menace-à-la-story)). Pas éprouvé |
 | SEC-030, voisins | aucun flux neuf : ceux du [§ 4](#4-segmentation-des-flux) sont chiffrés et vérifiés | fait : architecture § 9 (flux internes) et § 10, story 0.10. Pas éprouvé. Certificats à convenir avec Sluis : l'ADR 0071 ne les nomme pas encore |
 | SEC-007, fichier d'une pièce | aucun flux neuf : l'empreinte gardée est comparée à chaque lecture | fait : 409 `piece_alteree`, contrat, architecture § 4, ADR 0067, story 3.14. Pas éprouvé |
 | SEC-003, SEC-014, titre né d'un PV | le jour de l'assemblée et qui l'a convoquée, gardés dans la trace ; un avertissement, et non un refus | fait : modèle M2 et T10, FR-004, contrat, ADR 0065. Story 1.36 à reprendre. Pas éprouvé |

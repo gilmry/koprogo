@@ -229,8 +229,9 @@ d'API par point d'API.
   assemblée, puis des copropriétaires ayant un cinquième des quotités. La personne qui a convoqué tient
   la séance, pour cette assemblée seulement (M21). Elle écrit un seul point, nommer un syndic, et dépose
   procurations et PV. Aucun paiement.
-  Avant l'envoi et jusqu'au PV transmis, elle lit les noms des personnes à convoquer, sans adresse. Le service
-  d'accès le tire de l'assemblée qu'elle tient, pas d'un titre.
+  Avant l'envoi et jusqu'au PV transmis, elle lit les noms des personnes à convoquer, sans adresse. Si la séance ne
+  s'ouvre pas, cette lecture finit au plus tard le trentième jour après le jour prévu. L'adresse pour un recommandé finit au
+  plus tard avec le jour prévu, heure de Bruxelles. Le service d'accès tire ce droit de l'assemblée qu'elle tient, pas d'un titre.
 - **Copropriétaire qui a vendu** : son titre est clos. Il n'ouvre plus qu'une lecture, son décompte arrêté à l'acte
   (C8). Le service d'accès délivre un accès réduit à ce seul cas d'usage.
 - **Personne remplacée par une correction des premiers titulaires** : elle n'a plus de titre pour ce lot, donc aucun accès par
@@ -282,8 +283,9 @@ Deux serveurs peuvent tourner sans envoyer deux fois.
 courriel en échec n'annule ni l'acte, ni l'annonce : elle reste à lire dans KoproGo, et la liste des personnes
 à prévenir sur papier est donnée au syndic et au conseil : courriel absent, ou encore à confirmer. Elle donne
 le nom et les lots de chacun, jamais l'adresse ni la raison (S4). Pour la convocation et le PV d'une assemblée sans
-syndic, la personne qui a convoqué la lit aussi, jusqu'au PV transmis (M21). Pour tout autre lecteur, le champ est
-absent, pas vide. Le serveur dit aussi si l'annonce est en tête, et jusqu'à quel jour : l'écran ne le calcule pas.
+syndic, la personne qui a convoqué la lit aussi, jusqu'au PV transmis ou, si la séance ne s'ouvre pas, au plus tard
+jusqu'au trentième jour après le jour prévu (M21). Pour tout autre lecteur, le champ est absent, pas vide. Le serveur
+dit aussi si l'annonce est en tête, et jusqu'à quel jour : l'écran ne le calcule pas.
 
 **Un nom, seulement si le titre l'ouvre** : le cas d'usage rend un nom à côté de chaque identifiant qu'il montre. Il le
 lit au moment de la réponse. Pour une preuve rompue, il rend le rang, le type et le jour de la première entrée touchée ;

@@ -261,10 +261,11 @@ L'exercice seul, les liens et les parts du quota sont [plus bas](#portées-par-u
 
 | Test | Niveau | Réussite | Défaut |
 |---|---|---|---|
-| `acces_avant_la_reponse_gardee` | I | titre clos, puis même clé : 403, jamais la réponse gardée | chercher la clé avant de vérifier l'accès |
+| `acces_avant_la_reponse_gardee` | I | titre clos, puis même clé : 403, rien du premier résultat | chercher la clé avant de vérifier l'accès |
 | `cle_d_une_autre_personne` | I | même clé, autre personne : elle ne reçoit rien de la première | retirer la personne de la clé d'unicité |
 | `meme_cle_autre_contenu` | C | refusée, rien d'écrit | ne pas comparer le contenu |
-| `meme_cle_deux_fois_ensemble` | I | un geste d'essai que rien d'autre n'empêche de se faire deux fois : un seul acte, la même réponse | chercher puis inscrire, sans contrainte unique |
+| `meme_cle_deux_fois_ensemble` | I | un geste d'essai que rien d'autre n'empêche de se faire deux fois : un seul acte, le même résultat | chercher puis inscrire, sans contrainte unique |
+| `rejeu_avec_les_droits_du_moment` | I | droits réduits entre les deux envois : même code, même identifiant, corps réduit ; lien de vente rejoué sans son adresse | garder le corps de la première réponse, et le rendre |
 
 ### SEC-022 : un texte qui s'exécute
 
@@ -395,6 +396,9 @@ SEC-001, 004, 014 et 017 ont déjà leurs cinq mutants. Ces défauts protègent 
 | `remise_incomplete_sans_relecture` | R-M3 | I | remise incomplète : ni pièce, ni nom de pièce ; la sorte de ce qui manque seulement | rouvrir la passation tant qu'elle est incomplète |
 | `donnees_de_soi_seulement` | FR-045 | I | mot témoin d'une autre personne absent de la réponse ; textes mot pour mot ceux du contrat, avec ou sans titre | chercher par le lot, sans la personne |
 | `page_publique_sans_reglage` | SEC-015 | C | secret témoin dans l'environnement de construction : absent de la page ; sans commit, la construction échoue | valeur de repli pour le commit |
+| `adresse_fermee_apres_le_jour_prevu` | R-M21 | I | séance jamais ouverte : l'adresse se lit à 23 h 59 le jour prévu, heure de Bruxelles, plus à minuit | ne fermer que si l'assemblée est tenue |
+| `noms_fermes_apres_trente_jours` | R-M21 | I | séance jamais ouverte : noms et liste à poster lus le trentième jour, plus rien le trente et unième ; séance ouverte : lus jusqu'au PV transmis | n'attendre que le PV transmis |
+| `assemblee_remplacee_n_ouvre_rien` | R-M21 | I | sans syndic, assemblée remplacée avant l'envoi : plus aucun nom par l'ancienne | garder l'accès tiré de l'ancienne |
 | `homonymes_montres_d_abord` | R-A5 | C | nom déjà porté : rien d'inscrit, les homonymes sont rendus ; confirmé, c'est inscrit avec sa trace | inscrire sans le dire |
 
 La marque annulée par un mot de passe changé, un accès fermé, un effacement ou une restauration a ses tests, sans mutant.
