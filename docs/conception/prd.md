@@ -773,6 +773,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     personnes à qui poster un recommandé pour cette assemblée. Ni leur courriel, ni leur téléphone, ni
     l'adresse des autres. La personne qui présidait la dernière assemblée a la même lecture, quand c'est
     elle qui convoque. (Gardé par le PO le 2026-12-26, à confirmer par un juriste)
+    - **Sur le papier.** Sans syndic, la convocation postée dit qui a convoqué, et que cette personne a lu
+      l'adresse pour l'envoyer. Une personne sans compte l'apprend ainsi. (Décidé par délégation du PO)
     - L'adresse n'est ni dans l'aperçu, ni dans le brouillon. Elle disparaît quand l'assemblée est tenue,
       ou dès qu'un syndic est en fonction. Une nouvelle convocation la rouvre pour ses seuls
       destinataires. (Gardé par le PO le 2026-12-26) Si rien ne l'a fermée avant, elle finit à la fin du jour
@@ -796,7 +798,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     le PV qui nomme Claire ; Paul ajoute un second point, inscrit après avertissement ; assemblée convoquée
     par Bruno et tenue hors de KoproGo après l'échéance : Sofia dépose le PV signé, et Rosa inscrit le titre
     de Claire après avertissement ; convocation envoyée par Paul, l'adresse d'Omar, convoqué par recommandé,
-    se lit.
+    se lit ; sa lettre dit que Paul a convoqué, au nom du conseil, et a lu son adresse pour l'envoyer.
   - `@negative` : le lendemain du dernier jour, Bruno convoque, tient une séance, encode, valide, paie la
     réparation urgente de la chaudière, appelle, rembourse, clôt, constate une vente ou fait la reprise :
     chaque geste est refusé, règle M2, et rien ne change ; Anne, sous une délégation de Bruno, encode :
@@ -810,16 +812,18 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     convoquent ; L1 seul, à 199, est refusé ; Claire inscrit en mai un paiement reçu en avril, le mouvement
     est daté d'avril ; première assemblée jamais tenue, puis une seconde convoquée : l'adresse d'Omar se
     ferme, puis se rouvre s'il est encore à convoquer par recommandé ; le jour prévu à 23 h 59 à Bruxelles,
-    l'adresse se lit encore.
+    l'adresse se lit encore ; Claire en fonction, convocation postée par elle : la phrase sur la lecture de
+    l'adresse n'y est pas.
   - `@security` : une session de Bruno ouverte avant l'échéance ne permet plus rien le lendemain, sauf la
     remise ; ni Paul, ni la personne qui présidait ne reçoit un pouvoir de Bruno ; Karim ne paie rien ; le
     conseil ne reçoit aucun pouvoir du syndic par défaut ; Paul ne tient pas une autre assemblée, et plus
     rien une fois le PV transmis ; avant l'envoi, Paul ne voit aucune adresse ; après, celle d'Omar seule,
     jamais celle de Nadia, convoquée par courriel ; un autre membre du conseil n'en voit aucune ; Paul ne
     lit plus l'adresse une fois l'assemblée tenue, ou Claire en fonction, puis plus aucun nom une fois le PV
-    transmis ; assemblée jamais tenue, sans syndic : le lendemain du jour prévu, l'adresse ne se lit plus, et
-    le trente et unième jour, aucun nom ; Omar voit qui a lu son adresse, et quand ; aux Bornes, qui convoque au titre du cinquième ne
-    lit aucune adresse par la convocation ; Sofia, copropriétaire, a signé et déposé la requête aux Bornes :
+    transmis ; assemblée jamais tenue, sans syndic : le lendemain du jour prévu, l'adresse ne se lit plus,
+    et le trente et unième jour, aucun nom ; Omar voit qui a lu son adresse, et quand ; la lettre d'Omar ne
+    nomme aucun autre destinataire du recommandé ; aux Bornes, qui convoque au titre du cinquième ne lit
+    aucune adresse par la convocation ; Sofia, copropriétaire, a signé et déposé la requête aux Bornes :
     elle ne confirme pas le syndic nommé, Rosa le confirme.
 
 #### FR-009 : Savoir ce qui m'attend
@@ -1346,7 +1350,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-021 : Convoquer
 - **En tant que** syndic, **je veux** convoquer dans les formes, **afin que**
   l'assemblée soit valable.
-- **Règles** : G1, G2, G21, M2. **Loi** : 3.87 §§ 1 et 3, 3.89 § 5, 6°. **Brief** : capacité 4.
+- **Règles** : A1, A4, G1, G2, G15, G21, M2, M21. **Loi** : 3.87 §§ 1 et 3, 3.89 § 5, 6°. **Brief** :
+  capacité 4.
 - **Critères** :
   - Nadia a déposé elle-même son accord écrit : elle est convoquée par courriel. Omar n'en a pas donné : son
     document est prêt pour le recommandé. Un accord sans son écrit s'inscrit après avertissement, marqué
@@ -1355,10 +1360,21 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     (FR-050).
   - L'affiche pour les occupants sans droit de vote est prête, avec la date de l'assemblée. Le syndic la
     pose lui-même. (Loi, 3.89 § 5, 6°)
-  - **Observations des occupants.** La personne qui tient la séance note à l'ouverture celles qu'elle a
-    reçues, et l'écran de la séance les montre pour qu'elles soient lues. (Loi, 3.89 § 5, 6°) Une
-    observation n'est ni un point, ni un vote : elle ne change ni l'ordre du jour, ni le quorum, ni un
-    résultat. Sans observation, la séance s'ouvre de même. (Décidé par délégation du PO)
+  - **Observations des occupants.** Ce sont des demandes ou observations écrites, sur les parties communes.
+    (Loi, 3.89 § 5, 6°) La personne qui tient la séance note à l'ouverture celles qu'elle a reçues. L'écran
+    les montre à elle seule, et elle les lit à voix haute. Une observation n'est ni un point, ni un vote :
+    elle ne change ni l'ordre du jour, ni le quorum, ni un résultat. Sans observation, la séance s'ouvre de
+    même. (Décidé par délégation du PO)
+    - **Qui les lit dans KoproGo.** La personne qui tient la séance, jusqu'au PV transmis. Ensuite,
+      personne, même en dépannage. (Décidé par délégation du PO, à confirmer par l'ASBL)
+    - **Combien de temps.** Le texte s'efface quatre mois après l'assemblée. Si une décision de cette
+      assemblée est attaquée, il s'efface à la fin du procès. Effacé, il ne revient pas dans une lecture à
+      une date passée (FR-044). (Décidé par délégation du PO, à confirmer par l'ASBL)
+    - **Hors de l'acte.** Le texte n'est ni dans le PV, ni dans le contenu haché d'un acte. L'effacer ne
+      change aucun acte validé et ne rompt aucune preuve (FR-041). (Décidé par délégation du PO)
+    - **Conseil sous le champ** : « Écrivez le fait et l'endroit : « Le hall est mal éclairé. » Ne nommez ni
+      l'occupant, ni un voisin. N'écrivez rien sur la santé, une dette ou une plainte. » C'est un conseil,
+      pas un avertissement : il ne demande rien et n'arrête rien. (Décidé par délégation du PO)
   - La convocation dit si l'on peut participer à distance.
   - Avant l'envoi, Bruno lit la convocation telle qu'elle partira, et qui la recevra par
     courriel ou par recommandé. Rien ne part à ce moment.
@@ -1380,10 +1396,11 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     confirmer par un juriste)
 - **Tests** :
   - `@happy` : aperçu, puis envoi vingt jours avant ; affiche prête, avec le 12 mars 2027 ; observation « Le
-    hall est mal éclairé. » notée à l'ouverture, elle se lit pendant la séance ; accord de Nadia retiré, sa
-    convocation suivante part en recommandé ; assemblée le 12 avril, mandat jusqu'au 31 mars : la
-    préparation montre le 31 mars, et l'envoi passe ; envoi quatorze jours avant : la convocation part après
-    avertissement ; accord de Lin inscrit sans écrit, après avertissement, « accord écrit à joindre ».
+    hall est mal éclairé. » notée à l'ouverture par Bruno, qui tient la séance : il la lit à l'écran, le
+    conseil est sous le champ, et le PV ne la contient pas ; accord de Nadia retiré, sa convocation suivante
+    part en recommandé ; assemblée le 12 avril, mandat jusqu'au 31 mars : la préparation montre le 31 mars,
+    et l'envoi passe ; envoi quatorze jours avant : la convocation part après avertissement ; accord de Lin
+    inscrit sans écrit, après avertissement, « accord écrit à joindre ».
   - `@negative` : envoi par Bruno le lendemain de la fin de son mandat, refusé et rien ne part (cas 1) ;
     seconde convocation de la même assemblée déjà partie, refusée (cas 4) ; accord au courriel déposé par
     Bruno au nom de Nadia, refusé (cas 1).
@@ -1393,14 +1410,22 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     l'avertissement se montre à l'envoi, et si Bruno renonce, rien ne part et la séance reste préparée ; les
     deux budgets y sont, aucun avertissement ; aucune observation d'occupant, la séance s'ouvre sans
     avertissement ; une observation notée, le quorum et l'ordre du jour sont les mêmes que sans elle ;
+    assemblée du 12 mars 2027, PV jamais transmis : Bruno lit encore l'observation le 12 juillet 2027,
+    dernier jour, et le 13 elle est effacée ; PV transmis le 5 avril : elle ne se lit plus dès ce moment, et
+    s'efface le même 13 juillet ; décision de cette assemblée attaquée, procès encore en cours le 13
+    juillet : le texte est gardé, sans lecteur de plus, puis effacé à la fin du procès ; texte effacé,
+    l'état du 12 mars ne le montre pas, et la preuve de chaque acte de l'assemblée se vérifie comme avant ;
     courriel refusé par le serveur, le document papier est proposé ; quinze jours juste, l'écran ne demande
     pas pourquoi c'est urgent ; accord retiré le lendemain de l'envoi, la convocation partie reste valable ;
     assemblée le dernier jour du mandat, rien ne s'affiche ; le lendemain de ce jour, la date de fin
     s'affiche.
   - `@security` : un comptable ne convoque pas ; Omar, qui ne tient pas la séance, n'y note aucune
-    observation ; une observation avec une balise s'affiche telle quelle ; aucune adresse d'un autre n'est
-    visible ; la date de fin du mandat n'est montrée qu'à qui prépare la convocation, pas dans le document
-    envoyé.
+    observation ; Nadia, copropriétaire, ouvre l'assemblée avant, puis après le PV transmis : la réponse ne
+    contient ni l'observation, ni qu'il en existe une ; de même pour Paul au conseil, et pour Sofia en
+    dépannage ; après le PV transmis, Bruno non plus ne la reçoit ; le PV, l'export et les journaux ne la
+    contiennent pas ; une observation avec une balise s'affiche telle quelle ; aucune adresse d'un autre
+    n'est visible ; la date de fin du mandat n'est montrée qu'à qui prépare la convocation, pas dans le
+    document envoyé.
 
 #### FR-022 : Constater les présences et le quorum
 - **En tant que** secrétaire de séance, **je veux** noter présents et procurations,
@@ -1500,8 +1525,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     Le PV ne nomme personne pour lui (FR-024). (Décidé par délégation du PO)
   - **Vote sans droit.** Le bulletin d'un prestataire sur sa propre mission, d'un lot suspendu ou d'une
     procuration donnée au syndic se note, et ses voix ne comptent pas. KoproGo montre les deux résultats,
-    avec et sans ces voix. (PO, 2026-12-27) Le PV nomme ces votes à part. (Décidé par délégation du PO, à
-    confirmer par un juriste)
+    avec et sans ces voix. (PO, 2026-12-27) Le PV nomme ces votes à part, sans dire « pour » (FR-024).
+    (Décidé par délégation du PO, à confirmer par un juriste)
     - Exemple, aux Tilleuls : le contrat de Nadia, à la majorité absolue. Bruno, 190, et Nadia, 160, votent
       pour. Paul, 160, et Omar, 150, votent contre. Avec Nadia, 350 contre 310. Sans elle, 190 contre 310 :
       refusé.
@@ -1540,15 +1565,21 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     660, aucun avertissement ; promoteur seul présent au Parc, l'avertissement s'affiche.
   - `@security` : les voix de Bruno ne comptent jamais sur son contrat de syndic, même après avertissement ;
     un même lot ne vote pas deux fois ; un avertissement ne change jamais un calcul ; sa trace ne se modifie
-    ni ne se supprime.
+    ni ne se supprime ; bulletin sans droit de Nadia, « pour » : aucune réponse faite à un autre
+    copropriétaire ne porte le sens de son bulletin.
 
 #### FR-024 : Rédiger et transmettre le PV
 - **En tant que** syndic, **je veux** un PV tiré des votes, **afin qu'**il soit exact.
-- **Règles** : G12, G13, G17, A1, A3. **Loi** : 3.87 §§ 10 et 12. **Brief** : capacités 3 et 4.
+- **Règles** : G11, G12, G13, G17, A1, A3. **Loi** : 3.87 §§ 10 et 12. **Brief** : capacités 3 et 4.
 - **Critères** :
   - Le PV reprend présences, quorum, la mention « sans quorum », majorités et noms des opposants et des
     abstenus. (Loi, 3.87 § 10) Il ne nomme personne pour un bulletin blanc ou nul (FR-023). (Décidé par
     délégation du PO)
+  - **Vote sans droit.** Le PV dit le nom ou le lot, les voix écartées et la règle. Il ne dit jamais le sens
+    du vote s'il est « pour ». Un vote contre ou une abstention se nomme comme les autres. (Décidé par
+    délégation du PO, à confirmer par un juriste)
+    - Exemple, aux Tilleuls : Nadia vote « pour » sur son propre contrat. Le PV dit « Nadia, 160 voix
+      écartées : un prestataire ne vote pas sur sa propre mission », et rien de plus.
   - **Le président a proclamé autre chose que le calcul.** Bruno le note en rédigeant le PV, après
     avertissement, qui montre l'écart. Le calcul ne change jamais. Le PV porte les deux avant d'être signé :
     le calcul, et « adopté selon le PV » ou « refusé selon le PV ». (PO, 2026-12-27, pour les deux ; le
@@ -1579,25 +1610,29 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     délégation du PO, à confirmer par un juriste)
 - **Tests** :
   - `@happy` : votes relus, puis PV complet, signé et transmis ; Nadia relit son vote « pour » ; Omar contre
-    et Lin « Blanc ou nul » : le PV nomme Omar, pas Lin ; vote d'Omar corrigé après la rédaction, le PV est
-    rédigé de nouveau, signé, puis déposé ; aux Bornes, 439 contre 221 proclamé « adopté » : noté après
-    avertissement, le PV signé porte le calcul et « adopté selon le PV », puis l'appel de 10 000,00 € part,
-    dont 100,00 € pour L11.
+    et Lin « Blanc ou nul » : le PV nomme Omar, pas Lin ; contrat de Nadia, qui vote « pour » : le PV dit
+    son nom, 160 voix écartées et la règle, sans le mot « pour » à côté de son nom ; vote d'Omar corrigé
+    après la rédaction, le PV est rédigé de nouveau, signé, puis déposé ; aux Bornes, 439 contre 221
+    proclamé « adopté » : noté après avertissement, le PV signé porte le calcul et « adopté selon le PV »,
+    puis l'appel de 10 000,00 € part, dont 100,00 € pour L11.
   - `@negative` : validation sans la pièce signée, refusée ; aux Bornes, appel de travaux avant le dépôt du
     PV signé, alors que le calcul dit « refusé », refusé ; PV signé sur le texte d'avant la correction,
     refusé et rien n'est déposé ; vote corrigé après le dépôt du PV signé, refusé.
-  - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est signalé ; copropriétaire parti
-    avant la fin, le PV se dépose sans sa signature ; Claire, élue syndic, est effacée avant la signature :
-    le PV passe, la réponse dit que son titre n'est pas préparé, celui de Paul au conseil l'est, et Bruno
-    reste syndic ; Nadia a signé en fin de séance, puis est effacée avant le dépôt : Bruno la cite comme
-    signataire, le PV passe, et sa fiche reste effacée ; deux corrections de suite, seul le dernier texte
-    rédigé se signe ; aucune correction, le premier texte se signe ; résultat proclamé égal au calcul, aucun
-    avertissement ni mention ; « refusé selon le PV » alors que le calcul dit « adopté » : aucun appel ne
-    part sur cette décision ; décision « adoptée selon le PV » le 12 mars 2027 : le délai pour l'attaquer se
-    lit, jusqu'au 12 juillet 2027.
+  - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est signalé ; Nadia vote contre son
+    propre contrat, ou s'abstient : le PV la nomme parmi les votes contre, ou les abstentions, et dit ses
+    voix écartées ; lot C2 suspendu qui vote « pour » : le PV peut dire le lot au lieu du nom ;
+    copropriétaire parti avant la fin, le PV se dépose sans sa signature ; Claire, élue syndic, est effacée
+    avant la signature : le PV passe, la réponse dit que son titre n'est pas préparé, celui de Paul au
+    conseil l'est, et Bruno reste syndic ; Nadia a signé en fin de séance, puis est effacée avant le dépôt :
+    Bruno la cite comme signataire, le PV passe, et sa fiche reste effacée ; deux corrections de suite, seul
+    le dernier texte rédigé se signe ; aucune correction, le premier texte se signe ; résultat proclamé égal
+    au calcul, aucun avertissement ni mention ; « refusé selon le PV » alors que le calcul dit « adopté » :
+    aucun appel ne part sur cette décision ; décision « adoptée selon le PV » le 12 mars 2027 : le délai
+    pour l'attaquer se lit, jusqu'au 12 juillet 2027.
   - `@security` : un PV validé ne se modifie pas, même par le syndic ; aucune signature ne passe d'un ancien
-    texte au nouveau ; Nadia ne lit aucun vote nommé avant le PV transmis ; ensuite, personne ne lit qui
-    d'autre a voté pour, ni le syndic, ni Sofia en dépannage.
+    texte au nouveau ; Nadia ne lit aucun vote nommé avant le PV transmis ; ni le PV, ni sa lecture par
+    l'API ne disent qu'un vote sans droit était « pour » ; ensuite, personne ne lit qui d'autre a voté pour,
+    ni le syndic, ni Sofia en dépannage.
 
 #### FR-025 : Demander une assemblée
 - **En tant que** copropriétaire, **je veux** demander une assemblée avec d'autres,
@@ -2959,9 +2994,17 @@ lots.
 - **Critères** :
   - Corriger mon adresse ne change aucun acte.
   - **Toutes mes données** donne mes données, et dit pour chaque sorte : à quoi elle sert, qui la lit,
-    combien de temps elle est gardée, et d'où elle vient si je ne l'ai pas donnée. La page dit aussi mes
-    droits, et comment se plaindre à l'Autorité de protection des données. (RGPD, article 15 ; la forme est
-    décidée par délégation du PO)
+    combien de temps elle est gardée, sur quelle base, et d'où elle vient si je ne l'ai pas donnée. La page
+    dit aussi mes droits, et comment se plaindre à l'Autorité de protection des données. (RGPD, articles 13
+    à 15 ; la forme est décidée par délégation du PO)
+    - **La base de chaque sorte** est celle du
+      [registre](protection-des-donnees.md#1-registre-des-traitements). Elle y est proposée : elle se valide
+      avant toute donnée réelle. (Décidé par délégation du PO, à confirmer par l'ASBL)
+    - **Avertissements.** Une sorte à part : ceux que j'ai lus avant de continuer, avec leurs phrases,
+      l'acte et le moment. Ils sont gardés comme l'acte. Qui lit l'acte lit ces phrases, jamais que c'est
+      moi. (Décidé par délégation du PO)
+    - **Lecteurs de mon identité.** La personne qui convoque sans syndic en fait partie : mon nom, et mon
+      adresse si un recommandé m'est posté (FR-008). (Décidé par délégation du PO)
   - **Sans compte**, je m'adresse par écrit à mon syndic, ou au contact de la page « à propos » (section 8).
     La réponse vient sous un mois. (RGPD, article 12) Qui répond, au nom de qui, attend l'ASBL.
   - Un nouveau courriel sert une fois confirmé par le lien qu'il a reçu, sans mot de passe à
@@ -3044,7 +3087,9 @@ lots.
     son compte ouvert ; sauvegarde restaurée, journal rejoué, puis service rouvert ; Nadia, sans titre en
     cours, demande son effacement : la réponse s'affiche, et c'est la dernière ; Bruno, sans lot, mandat
     échu, révoqué ou terminé par une démission, et remise complète, demande le sien : il passe ; Nadia ouvre
-    « toutes mes données » : chaque sorte dit son usage, ses lecteurs, sa durée et sa source.
+    « toutes mes données » : chaque sorte dit son usage, ses lecteurs, sa durée, sa base et sa source ;
+    Bruno y lit l'avertissement « aucune pièce » lu avant de valider une facture, avec son moment ; Omar y
+    lit, parmi les lecteurs de son identité, la personne qui convoque sans syndic.
   - `@negative` : effacement par un copropriétaire en titre ; journal absent, illisible ou avec un rang
     manquant après une restauration, le rejeu échoue, le dit, et le service ne rouvre pas ; un geste de la
     commande est dans la liste et n'est pas confirmé : le service ne rouvre pas ; effacement refusé, les
@@ -3053,45 +3098,48 @@ lots.
     mandat échu, révoqué ou terminé par une démission, et dossier pas remis, ou remis incomplet : c'est
     refusé (cas 3), le refus nomme le dossier à remettre, l'événement qui y met fin et les deux recours, et
     rien ne change.
-  - `@edge` : nom présent dans un PV, l'effacement passe et la réponse dit que ce nom reste, et pourquoi ;
-    sauvegarde d'avant un effacement et d'avant une fermeture, les deux sont rejoués ; journal rejoué deux
-    fois, même résultat ; adresse d'Omar corrigée après la sauvegarde, sa fiche est dans la liste, le
-    service rouvre, puis Sofia refait le geste ; Rosa ajoutée comme administratrice et son adresse corrigée
-    après la sauvegarde : les deux gestes sont dans la liste, l'exploitant les refait et les confirme, puis
-    le service rouvre ; pièce effacée et nom d'Omar corrigé après la sauvegarde : même liste, même suite ;
-    Rosa ajoutée, puis effacée, après la sauvegarde : l'ajout est signalé à part, et le service rouvre sans
-    lui ; effacement de Nadia qui n'est pas encore sûr de survivre à une panne : 503, avec sa phrase, sans
-    dire ce qui reste ; rien depuis la sauvegarde, la liste est vide et le dit ; sauvegarde d'avant la
-    clôture du titre de Bruno, son titre est clos à la réouverture ; de même pour la délégation d'Anne ;
-    titre de Claire inscrit depuis, il s'inscrit de nouveau ; Nadia n'avait plus de lot, son accès à l'ACP
-    est fermé, et A2 attend un nouveau constat ; mot de passe de Paul changé depuis, il passe par « mot de
-    passe oublié » ; second facteur de Bruno retiré ou remplacé depuis, il en prépare un nouveau ; courriel
-    de Nadia changé depuis, sa fiche n'en a plus, Sofia en saisit un autre et le nouveau lien ouvre le
-    compte ; courriel de Sofia changé depuis, la commande le ressaisit ; Ève désignée ensuite mandataire de
-    C2 à la place de Nadia : la même demande d'effacement passe au jour où cette désignation prend effet, et
-    reste refusée la veille ; de même si Ève et Marc, qui avaient désigné Nadia, vendent C2 ; titre inscrit,
-    ou désignation, qui commence le mois suivant, l'effacement est refusé dès aujourd'hui ; Claire, sans
-    titre à son nom, représente la société syndic des Tilleuls : son effacement est refusé,
-    « titre_en_cours », de même si ce titre commence le mois suivant ; ce titre clos, et le nouveau nommant
-    une autre personne, l'effacement de Claire passe et celui de cette personne est refusé ; Bruno, sans
-    lot, a son mandat de syndic échu : son effacement est refusé, même une fois Claire en fonction, puis
-    passe dès la remise complète, au trente-cinquième jour comme au dixième ; remise incomplète déclarée, il
-    est encore refusé, et passe une fois le dernier élément expliqué ; au quatre-vingt-onzième jour sans
-    remise, il est encore refusé ; Bruno reconduit, le refus nomme le titre en cours ; Claire représentait
-    la société dont le mandat est échu : même refus, jusqu'à la remise ; Nadia, effacée, achète un autre
-    lot : Sofia l'inscrit de nouveau, avec le même courriel, c'est accepté, et « toutes mes données » ne
-    montre rien d'avant l'effacement.
-  - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
-    remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
-    restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; un
-    ancien mot de passe, un ancien second facteur, un code de secours déjà utilisé et un ancien lien sont
-    refusés ; un ancien courriel ne reçoit rien ; un titre clos n'ouvre rien ; une pièce effacée après la
-    sauvegarde ne s'ouvre pour personne à la réouverture ; le journal et la liste ne contiennent ni secret,
-    ni nom, ni courriel, ni adresse, ni motif, ni contenu de pièce ; demander son effacement avec un code de
-    plus de quinze minutes est refusé et rien ne change ; après un effacement, une seconde session, un
-    ancien lien et un ancien code sont refusés ; la recherche du nom de Nadia, effacée, ne rend pas sa
-    fiche ; le refus fait à Bruno ne dit rien du contenu du dossier, au jour 91 comme avant, ni rien de
-    postérieur à la fin de son mandat.
+  - `@edge` : avertissement montré, puis geste abandonné : rien n'est inscrit et la sorte « avertissements »
+    ne le montre pas ; aucun avertissement lu, la sorte est vide et le dit ; nom présent dans un PV,
+    l'effacement passe et la réponse dit que ce nom reste, et pourquoi ; sauvegarde d'avant un effacement et
+    d'avant une fermeture, les deux sont rejoués ; journal rejoué deux fois, même résultat ; adresse d'Omar
+    corrigée après la sauvegarde, sa fiche est dans la liste, le service rouvre, puis Sofia refait le
+    geste ; Rosa ajoutée comme administratrice et son adresse corrigée après la sauvegarde : les deux gestes
+    sont dans la liste, l'exploitant les refait et les confirme, puis le service rouvre ; pièce effacée et
+    nom d'Omar corrigé après la sauvegarde : même liste, même suite ; Rosa ajoutée, puis effacée, après la
+    sauvegarde : l'ajout est signalé à part, et le service rouvre sans lui ; effacement de Nadia qui n'est
+    pas encore sûr de survivre à une panne : 503, avec sa phrase, sans dire ce qui reste ; rien depuis la
+    sauvegarde, la liste est vide et le dit ; sauvegarde d'avant la clôture du titre de Bruno, son titre est
+    clos à la réouverture ; de même pour la délégation d'Anne ; titre de Claire inscrit depuis, il s'inscrit
+    de nouveau ; Nadia n'avait plus de lot, son accès à l'ACP est fermé, et A2 attend un nouveau constat ;
+    mot de passe de Paul changé depuis, il passe par « mot de passe oublié » ; second facteur de Bruno
+    retiré ou remplacé depuis, il en prépare un nouveau ; courriel de Nadia changé depuis, sa fiche n'en a
+    plus, Sofia en saisit un autre et le nouveau lien ouvre le compte ; courriel de Sofia changé depuis, la
+    commande le ressaisit ; Ève désignée ensuite mandataire de C2 à la place de Nadia : la même demande
+    d'effacement passe au jour où cette désignation prend effet, et reste refusée la veille ; de même si Ève
+    et Marc, qui avaient désigné Nadia, vendent C2 ; titre inscrit, ou désignation, qui commence le mois
+    suivant, l'effacement est refusé dès aujourd'hui ; Claire, sans titre à son nom, représente la société
+    syndic des Tilleuls : son effacement est refusé, « titre_en_cours », de même si ce titre commence le
+    mois suivant ; ce titre clos, et le nouveau nommant une autre personne, l'effacement de Claire passe et
+    celui de cette personne est refusé ; Bruno, sans lot, a son mandat de syndic échu : son effacement est
+    refusé, même une fois Claire en fonction, puis passe dès la remise complète, au trente-cinquième jour
+    comme au dixième ; remise incomplète déclarée, il est encore refusé, et passe une fois le dernier
+    élément expliqué ; au quatre-vingt-onzième jour sans remise, il est encore refusé ; Bruno reconduit, le
+    refus nomme le titre en cours ; Claire représentait la société dont le mandat est échu : même refus,
+    jusqu'à la remise ; Nadia, effacée, achète un autre lot : Sofia l'inscrit de nouveau, avec le même
+    courriel, c'est accepté, et « toutes mes données » ne montre rien d'avant l'effacement.
+  - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; Nadia, qui lit la facture,
+    lit les phrases de son avertissement, sans savoir qui les a lues avant de continuer ; « toutes mes
+    données » de Nadia ne montre aucun avertissement lu par Bruno ; un courriel non confirmé ne remplace pas
+    l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une restauration, un
+    accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; un ancien mot de passe,
+    un ancien second facteur, un code de secours déjà utilisé et un ancien lien sont refusés ; un ancien
+    courriel ne reçoit rien ; un titre clos n'ouvre rien ; une pièce effacée après la sauvegarde ne s'ouvre
+    pour personne à la réouverture ; le journal et la liste ne contiennent ni secret, ni nom, ni courriel,
+    ni adresse, ni motif, ni contenu de pièce ; demander son effacement avec un code de plus de quinze
+    minutes est refusé et rien ne change ; après un effacement, une seconde session, un ancien lien et un
+    ancien code sont refusés ; la recherche du nom de Nadia, effacée, ne rend pas sa fiche ; le refus fait à
+    Bruno ne dit rien du contenu du dossier, au jour 91 comme avant, ni rien de postérieur à la fin de son
+    mandat.
 
 #### FR-046 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu de ce qui change qui peut
@@ -3637,7 +3685,8 @@ dans le modèle, sans relecture d'un professionnel. Les autres restent ouvertes.
   après avertissement (FR-004, T10, M2). Avertir.
 - **Question 54** : le PV signé dit autre chose que le calcul : il porte les deux, et les comptes suivent le
   PV (FR-024, G9). Avertir.
-- **Question 55** : un vote donné sans droit se note, et ses voix ne comptent pas (FR-023, G11, B3, G8).
+- **Question 55** : un vote donné sans droit se note, et ses voix ne comptent pas (FR-023, G11, B3, G8). Le PV
+  le nomme sans dire « pour » (FR-024).
   Avertir.
 - **Question 56** : une procuration au-delà de la limite s'inscrit, et ses voix comptent (FR-022, G8).
   Avertir.
@@ -3757,20 +3806,24 @@ section 14.
 
 - **Question 16** : un avoir se rend au compte d'où l'argent est venu, et à un autre sur demande confirmée
   (FR-034, C19). Le compte où rendre l'avoir est en B.
+- **Question 61**, pour les observations des occupants seulement : le texte s'efface quatre mois après
+  l'assemblée, ou à la fin du procès (FR-021, G21). Le reste de la question attend le PO (P-3) et l'ASBL.
 - **Sans question** : la lecture des relevés bancaires par le conseil, le commissaire et le comptable
   externe (FR-035, T9, M22).
 
 ### En attente du PO
 
-La [fiche des données personnelles](protection-des-donnees.md#à-décider-par-le-po) pose six points. Aucun n'a de
-réponse, et ce PRD ne tranche rien :
+La [fiche des données personnelles](protection-des-donnees.md#à-décider-par-le-po) pose six points. Le PO n'a répondu
+à aucun, et ce PRD ne tranche rien. Aucun ne bloque la conception. Chacun bloque l'entrée d'une donnée réelle :
 
-- P-1 : en attente ;
-- P-2 : en attente ;
-- P-3 : en attente ;
-- P-4 : en attente ;
-- P-5 : en attente ;
-- P-6 : en attente.
+| Point | Question ouverte | Ce qui manque avant une donnée réelle |
+|---|---|---|
+| P-1 | Comment informer une personne, avec ou sans compte | le moyen de l'informer |
+| P-2 | Le refus d'effacer un syndic sortant qui ne complète jamais sa remise a-t-il une fin | la réponse, avec l'avis de l'ASBL |
+| P-3 | Que devient la fiche d'une personne qui n'a plus de titre | la durée de garde, à dire à la personne |
+| P-4 | Comment une ACP part avec ses données | la procédure de départ, écrite et essayée |
+| P-5 | Comment traiter une demande de limitation | la procédure, écrite |
+| P-6 | Le motif reste-t-il exigé pour demander un effacement | la réponse |
 
 ### Encore ouvert
 

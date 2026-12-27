@@ -148,3 +148,13 @@
 - **FR-035** : l'état simplifié a un test qui en lit les montants (I9, C16). Les lignes B1 à B7, m1, m3 et m5, et le reste de I9, étaient déjà
   réglées par la cinquième passe. Chaque calcul est refait.
 - Modèle, contrat, stories, architecture et sécurité ne changent pas. Rien n'est poussé.
+
+## Neuvième passe : trois précisions du modèle et la fiche des données
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `518247a3`
+- **FR-021** : observations des occupants lues par la seule personne qui tient la séance, effacées à terme, hors du PV et de la preuve (G21).
+- **FR-023, FR-024** : le PV nomme un vote sans droit sans dire « pour » (G11, G12).
+- **FR-008** : sans syndic, la convocation postée dit qui a convoqué et a lu l'adresse (M21).
+- **FR-045** : base de chaque sorte, sorte « avertissements », personne qui convoque sans syndic parmi les lecteurs.
+- **P-1 à P-6** : ouverts, le PO n'a pas répondu. La section 12 dit ce que chacun bloque : une donnée réelle, pas la conception.
+- Le reste ne change pas. Rien n'est poussé.
