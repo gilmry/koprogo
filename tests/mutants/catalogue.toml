@@ -5,8 +5,7 @@
 #
 # Tous sont « prévu » : il n'y a pas encore de code. Aucun n'est joué, aucun n'est tué, aucun ne couvre une exigence.
 #
-# - La ligne « # test : » nomme le test qui doit le tuer. Pour SEC, il est décrit dans docs/conception/preuves-securite.md,
-#   sauf un nom proposé ici : session_relue_sous_les_verrous.
+# - La ligne « # test : » nomme le test qui doit le tuer. Pour SEC, il est décrit dans docs/conception/preuves-securite.md.
 #   Pour les autres règles, tous les noms sont proposés. À l'ancrage, le nom passe dans le champ `tests`.
 # - `story = "à placer"` : aucune story ne porte encore cette règle. Le Scrum Master la place.
 # - Sans `cwe` : règle métier, ou faiblesse que Foyer ne suit pas encore pour ce kit.
@@ -110,7 +109,7 @@ id = "M-SEC-003-4"
 protege = "SEC-003"
 attendu = "prévu"
 story = "0.3"
-note = "L'état du titre serait gardé dans la session au lieu d'être relu."
+note = "Un titre clos pendant la session ouvrirait encore des droits."
 cwe = ["CWE-863"]
 # test : titre_clos_pendant_la_session
 
@@ -139,10 +138,10 @@ id = "M-SEC-004-2"
 protege = "SEC-004"
 attendu = "prévu"
 story = "1.4"
-note = "Le nouveau lien ne serait exigé qu'au cent unième échec de suite."
+note = "Hors d'un appareil reconnu, le nouveau lien ne serait exigé qu'au quatre-vingt-onzième échec de suite."
 cwe = ["CWE-307"]
 capec = ["CAPEC-49"]
-# test : centieme_echec
+# test : dernier_echec_ailleurs
 
 [[mutant]]
 id = "M-SEC-004-3"
@@ -170,7 +169,6 @@ protege = "SEC-004"
 attendu = "prévu"
 story = "1.2"
 note = "Un code serait accepté avec deux périodes de décalage au lieu d'une."
-cwe = ["CWE-307"]
 # test : decalage_du_code
 
 [[mutant]]
@@ -386,6 +384,15 @@ cwe = ["CWE-284"]
 # test : declencheur_refuse_au_proprietaire
 
 [[mutant]]
+id = "M-SEC-007-5"
+protege = "SEC-007"
+attendu = "prévu"
+story = "0.4"
+note = "L'empreinte d'un acte se calculerait avec une fonction plus faible."
+cwe = ["CWE-328"]
+# test : empreinte_d_une_valeur_connue
+
+[[mutant]]
 id = "M-SEC-008-1"
 protege = "SEC-008"
 attendu = "prévu"
@@ -470,9 +477,18 @@ id = "M-SEC-010-2"
 protege = "SEC-010"
 attendu = "prévu"
 story = "4.7"
-note = "Le résultat d'un vote viendrait de la demande, et non des bulletins."
-cwe = ["CWE-345"]
+note = "La correction d'un bulletin ne ferait pas recalculer le résultat du vote."
 # test : resultat_vient_des_bulletins
+
+[[mutant]]
+id = "M-SEC-010-3"
+protege = "SEC-010"
+attendu = "prévu"
+story = "0.2"
+note = "Un octet nul dans un texte ne serait plus refusé avant la base."
+cwe = ["CWE-158"]
+capec = ["CAPEC-52"]
+# test : octet_nul_refuse
 
 [[mutant]]
 id = "M-SEC-021-1"
@@ -532,7 +548,7 @@ id = "M-SEC-029-3"
 protege = "SEC-029"
 attendu = "prévu"
 story = "à placer"
-note = "L'avertissement serait jugé avant les règles."
+note = "Un acte interdit recevrait un avertissement au lieu du refus de la règle."
 # test : refus_avant_avertissement
 
 
@@ -635,7 +651,7 @@ id = "M-SEC-014-4"
 protege = "SEC-014"
 attendu = "prévu"
 story = "1.10"
-note = "Rien en base n'empêcherait deux dépannages ouverts sur une ACP."
+note = "Le dépannage ouvert serait cherché avant de prendre le verrou de l'ACP."
 cwe = ["CWE-362"]
 capec = ["CAPEC-29"]
 # test : un_seul_depannage
@@ -645,7 +661,7 @@ id = "M-SEC-014-5"
 protege = "SEC-014"
 attendu = "prévu"
 story = "1.27"
-note = "La fiche d'une administratrice changerait par la route ordinaire si son compte est fermé."
+note = "La fiche d'une administratrice changerait par la route ordinaire tant que son compte n'est pas ouvert."
 cwe = ["CWE-863"]
 # test : fiche_d_administratrice_par_la_commande
 
@@ -834,6 +850,16 @@ cwe = ["CWE-532"]
 # test : secret_masque_a_l_affichage
 
 [[mutant]]
+id = "M-SEC-015-4"
+protege = "SEC-015"
+attendu = "prévu"
+story = "0.6"
+note = "Une valeur reçue pourrait commencer une ligne de journal."
+cwe = ["CWE-117"]
+capec = ["CAPEC-93"]
+# test : une_valeur_une_ligne
+
+[[mutant]]
 id = "M-SEC-016-1"
 protege = "SEC-016"
 attendu = "prévu"
@@ -852,6 +878,35 @@ note = "Le cookie de session ne serait plus strict."
 cwe = ["CWE-1275"]
 capec = ["CAPEC-62"]
 # test : cookie_strict
+
+[[mutant]]
+id = "M-SEC-016-3"
+protege = "SEC-016"
+attendu = "prévu"
+story = "1.1"
+note = "Le cookie de session partirait aussi sans chiffrement."
+cwe = ["CWE-614"]
+capec = ["CAPEC-102"]
+# test : cookie_strict
+
+[[mutant]]
+id = "M-SEC-016-4"
+protege = "SEC-016"
+attendu = "prévu"
+story = "1.1"
+note = "Un script de la page pourrait lire le cookie de session."
+cwe = ["CWE-1004"]
+# test : cookie_strict
+
+[[mutant]]
+id = "M-SEC-016-5"
+protege = "SEC-016"
+attendu = "prévu"
+story = "0.2"
+note = "Une page de KoproGo s'afficherait dans le cadre d'un autre site."
+cwe = ["CWE-1021"]
+capec = ["CAPEC-103"]
+# test : jamais_dans_un_cadre
 
 [[mutant]]
 id = "M-SEC-022-1"
@@ -888,6 +943,15 @@ story = "0.2"
 note = "La politique de contenu admettrait un script écrit dans la page."
 cwe = ["CWE-79", "CWE-693"]
 # test : politique_de_contenu
+
+[[mutant]]
+id = "M-SEC-022-5"
+protege = "SEC-022"
+attendu = "prévu"
+story = "1.3"
+note = "Un caractère joker garderait son sens dans la recherche d'une personne."
+cwe = ["CWE-155"]
+# test : joker_pris_comme_une_lettre
 
 
 # ---- Sécurité : charge, secrets, voisins, restauration
@@ -932,13 +996,14 @@ capec = ["CAPEC-29"]
 # test : quota_tranche_par_la_base
 
 [[mutant]]
-id = "M-SEC-017-5"
+id = "M-SEC-017-6"
 protege = "SEC-017"
 attendu = "prévu"
-story = "5.11"
-note = "Une réponse porterait tous les exercices au lieu d'un seul."
-cwe = ["CWE-770"]
-# test : un_seul_exercice
+story = "à placer"
+note = "La réserve du débit d'une ACP servirait à qui a déjà pris sa part."
+cwe = ["CWE-770", "CWE-799"]
+capec = ["CAPEC-125"]
+# test : reserve_du_debit
 
 [[mutant]]
 id = "M-SEC-024-1"
@@ -1060,6 +1125,120 @@ attendu = "prévu"
 story = "à placer"
 note = "Un courriel partirait en clair si le relais n'offre pas le chiffrement."
 # test : relais_sans_chiffrement
+
+
+# ---- Sécurité, portée par une exigence du produit
+#
+# Ces protections viennent de SEC-001, 004 et 017, qui ont déjà leurs cinq mutants.
+# M-SEC-017-5 est retiré : la même règle est gardée par M-FR-035-1. Son identifiant ne resservira pas.
+
+[[mutant]]
+id = "M-FR-003-1"
+protege = "FR-003"
+attendu = "prévu"
+story = "à placer"
+note = "Les échecs venus d'ailleurs fermeraient aussi l'appareil reconnu."
+cwe = ["CWE-645"]
+capec = ["CAPEC-2"]
+# test : appareil_reconnu_garde_son_acces
+
+[[mutant]]
+id = "M-FR-003-2"
+protege = "FR-003"
+attendu = "prévu"
+story = "à placer"
+note = "La marque d'un appareil vaudrait pour une autre personne."
+cwe = ["CWE-565"]
+capec = ["CAPEC-39"]
+# test : marque_liee_a_sa_personne
+
+[[mutant]]
+id = "M-FR-003-3"
+protege = "FR-003"
+attendu = "prévu"
+story = "à placer"
+note = "Un appareil reconnu se passerait du second facteur."
+cwe = ["CWE-308"]
+# test : appareil_reconnu_demande_le_code
+
+[[mutant]]
+id = "M-FR-003-4"
+protege = "FR-003"
+attendu = "prévu"
+story = "1.4"
+note = "Un mot de passe trop connu serait accepté."
+cwe = ["CWE-521"]
+capec = ["CAPEC-16"]
+# test : mot_de_passe_connu_refuse
+
+[[mutant]]
+id = "M-FR-003-5"
+protege = "FR-003"
+attendu = "prévu"
+story = "1.1"
+note = "Le mot de passe serait gardé avec un calcul trop court."
+cwe = ["CWE-916"]
+capec = ["CAPEC-55"]
+# test : mot_de_passe_bien_garde
+
+[[mutant]]
+id = "M-FR-002-1"
+protege = "FR-002"
+attendu = "prévu"
+story = "à placer"
+note = "L'usage d'un lien d'activation ne serait plus limité par origine."
+cwe = ["CWE-770", "CWE-799"]
+capec = ["CAPEC-125"]
+# test : activation_limitee_par_origine
+
+[[mutant]]
+id = "M-FR-043-1"
+protege = "FR-043"
+attendu = "prévu"
+story = "à placer"
+note = "L'ouverture d'un lien de vente ne serait plus limitée par origine."
+cwe = ["CWE-770", "CWE-799"]
+capec = ["CAPEC-125"]
+# test : lien_de_vente_limite_par_origine
+
+[[mutant]]
+id = "M-FR-040-1"
+protege = "FR-040"
+attendu = "prévu"
+story = "à placer"
+note = "La part d'une personne dans le quota de pièces ne serait plus tenue."
+cwe = ["CWE-770"]
+capec = ["CAPEC-130"]
+# test : part_d_une_personne
+
+[[mutant]]
+id = "M-FR-040-2"
+protege = "FR-040"
+attendu = "prévu"
+story = "à placer"
+note = "La réserve du quota de pièces servirait à tous."
+cwe = ["CWE-770"]
+capec = ["CAPEC-130"]
+# test : reserve_du_quota
+
+[[mutant]]
+id = "M-FR-035-1"
+protege = "FR-035"
+attendu = "prévu"
+story = "5.11"
+note = "Une réponse porterait tous les exercices au lieu d'un seul."
+cwe = ["CWE-770"]
+# test : un_seul_exercice
+
+[[mutant]]
+id = "M-FR-005-1"
+protege = "FR-005"
+attendu = "prévu"
+story = "0.3"
+note = "Une réponse pourrait rester dans le cache du navigateur."
+cwe = ["CWE-525"]
+capec = ["CAPEC-37"]
+# test : rien_en_cache
 
 
 # ---- Votes
@@ -1542,6 +1721,14 @@ note = "L'effacement d'un syndic sortant passerait dès la lecture du dossier fe
 # test : effacement_retenu_sans_delai
 
 [[mutant]]
+id = "M-R-A5-3"
+protege = "R-A5"
+attendu = "prévu"
+story = "à placer"
+note = "Une fiche s'inscrirait sans montrer d'abord ses homonymes."
+# test : homonymes_montres_d_abord
+
+[[mutant]]
 id = "M-R-B1-1"
 protege = "R-B1"
 attendu = "prévu"
@@ -1602,3 +1789,11 @@ story = "4.9"
 note = "Seule la personne qui a tenu la séance serait écartée, pas celle qui a déposé le PV."
 cwe = ["CWE-863"]
 # test : deposer_le_pv_c_est_preparer
+
+[[mutant]]
+id = "M-R-T10-3"
+protege = "R-T10"
+attendu = "prévu"
+story = "à placer"
+note = "Le jour de l'assemblée et qui l'a convoquée ne seraient plus montrés à qui confirme le titre."
+# test : jour_et_convocateur_montres

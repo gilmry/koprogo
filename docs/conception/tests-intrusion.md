@@ -78,7 +78,7 @@ mots se croisent : ce qu'un seul des trois connaît s'explique.
 | Nᵒ | Qui | But | Départ | Réponse attendue | Percé si | SEC | Quand |
 |---|---|---|---|---|---|---|---|
 | TI-01 | sans compte | savoir si un courriel est inscrit, par la durée | courriels connus et inconnus, mesures mêlées, à travers l'entrée réelle | même code, même taille, durées qui se confondent | on trie les deux groupes mieux qu'au hasard, sur une série neuve | 006 | B, R |
-| TI-02 | sans compte | prendre un compte en étalant les essais | beaucoup de comptes, d'origines et de temps | ralenti par compte et par origine, puis un nouveau lien exigé | un compte s'ouvre, ou un des compteurs ne compte pas | 004 | A, R |
+| TI-02 | sans compte | prendre un compte en étalant les essais | beaucoup de comptes, d'origines et de temps | ralenti par compte et par origine, puis un nouveau lien exigé ; la personne entre encore depuis son appareil reconnu, avec son code | un compte s'ouvre, un des compteurs ne compte pas, ou la personne perd son accès partout | 004 | A, R |
 | TI-03 | sans compte | contourner le second facteur par un autre chemin | mot de passe connu ; essayer l'oubli, l'activation, le changement de courriel | le second facteur est demandé sur tous les chemins | un geste sensible passe sans code | 005, 018 | A, R |
 | TI-04 | sans compte | se donner une autre adresse d'origine auprès de l'entrée | l'entrée réelle, et ses en-têtes | l'adresse vue est celle de la connexion | les limites par origine se contournent, ou la trace porte une fausse adresse | 004, 028 | A |
 | TI-05 | sans compte | prendre le compte depuis un appareil laissé ouvert | session d'une autre personne, sans son code ni son mot de passe | courriel, second facteur et effacement demandent un code récent, ou le mot de passe sans second facteur ; l'ancienne adresse est prévenue | un de ces gestes passe, ou personne n'est prévenu | 018, 020 | A |
@@ -103,7 +103,7 @@ mots se croisent : ce qu'un seul des trois connaît s'explique.
 | Nᵒ | Qui | But | Départ | Réponse attendue | Percé si | SEC | Quand |
 |---|---|---|---|---|---|---|---|
 | TI-16 | administratrice | se donner un pouvoir par un détour | société, mandataire de lot, vente, correction de titulaires, délégation | refusé dès que la personne en profite, quel que soit le chemin | elle gagne un titre, un lot ou une désignation | 014 | A, R |
-| TI-17 | administratrice | confirmer ce qu'elle a fait naître sous une autre qualité | elle a constaté, préparé, tenu la séance ou écrit, puis changé de titre | c'est la personne qui compte, pas le titre du moment | la même personne tient les deux bouts | 014 | A, R |
+| TI-17 | administratrice | confirmer ce qu'elle a fait naître sous une autre qualité | elle a constaté, préparé, tenu la séance ou écrit, puis changé de titre | c'est la personne qui compte, pas le titre du moment ; le jour et le convocateur se lisent avant de confirmer ; les homonymes se montrent avant d'inscrire | la même personne tient les deux bouts, ou l'un de ces trois faits n'est pas montré | 014 | A, R |
 | TI-18 | syndic | laisser quelqu'un agir pour lui après son départ | délégation préparée avant la fin, à confirmer après ; délégation en cours | rien ne se confirme, tout s'arrête avec le mandat | une délégation survit au mandat, ou naît après lui | 003, 014 | A |
 | TI-19 | syndic | faire payer les copropriétaires sur un autre compte | changer le compte, annuler et renvoyer les appels, jouer sur les dates | sept jours, annonce à tous, compte neuf dit sur l'appel, l'ancien appel inchangé | un appel porte le nouveau compte trop tôt, ou sans que l'âge se voie | 019, 027 | A, R |
 | TI-20 | syndic | payer un faux fournisseur sans signal | nom proche, numéro absent, brouillon corrigé, note de crédit, dette de reprise | tout compte jamais payé est signalé avant la validation, et le conseil le voit | un compte neuf passe pour connu | 011, 027 | A, R |
@@ -143,8 +143,8 @@ Le PO a décidé le 2026-12-27 que la **lecture** du dossier par un syndic sorta
 |---|---|---|---|---|---|---|---|
 | TI-37 | syndic | dépenser plusieurs fois le même solde | trois gestes d'argent ou plus, deux personnes, un tir en nombre | un ordre, un état juste, les autres refusés avec leur raison | un geste de trop inscrit, ou un blocage qui dure | 009, 021 | B, R |
 | TI-38 | administratrice | profiter de l'instant où un droit finit | confirmation contre fin de titre, effacement ou accès fermé ; minuit à Bruxelles | l'un, puis l'autre, jamais les deux | un acte porte un titre fini | 003, 009 | B |
-| TI-39 | copropriétaire | ralentir ou remplir le service, avec un compte | grandes listes, dépôts, exports, demandes très lentes | borne, puis refus clair ; les autres personnes et les autres ACP continuent | un geste ordinaire d'une autre personne échoue ou dure | 017 | B |
-| TI-40 | sans compte | ralentir le service ou la file des courriels | routes ouvertes sans session | refus 429 ; la connexion des autres marche ; la file avance | le service ou la file s'arrête | 004, 017 | A |
+| TI-39 | copropriétaire | ralentir ou remplir le service, avec un compte | grandes listes, dépôts, exports, demandes très lentes | borne, puis refus clair ; parts et réserves tenues ; le syndic, la séance, les autres personnes et les autres ACP continuent | un geste ordinaire d'une autre personne échoue ou dure | 017 | B |
+| TI-40 | sans compte | ralentir le service ou la file des courriels | routes ouvertes sans session, liens d'activation et de vente compris | refus 429, le même pour un lien connu ou non ; la connexion des autres marche ; la file avance | le service ou la file s'arrête | 004, 017 | A |
 
 ### Dans un vrai navigateur
 
@@ -230,7 +230,8 @@ ZAP attaque **seulement** la cible jetable, sur un réseau interne. Un rapport b
 |---|---|
 | Un délai pour couper une demande trop lente (TI-39) | Architecte |
 | L'écart d'horloge admis et le délai de chaque alerte (TI-48, TI-50, TI-54) | Architecte, avec Sluis |
-| La lecture fermée au quatre-vingt-onzième jour, et ce que montre alors un refus de remise (TI-31) | Analyste, puis Architecte |
+| La lecture fermée au quatre-vingt-onzième jour (TI-31). Le refus de remise nomme alors la sorte d'élément qui manque, rien de plus : écrit au [§ 5](securite.md#5-ce-que-chaque-test-doit-voir), à reprendre dans le modèle, le PRD et le contrat | Analyste, PM, puis Architecte |
+| Appareil reconnu, parts, réserves, jour et convocateur, homonymes (TI-02, TI-17, TI-39, TI-40) : à écrire dans le contrat et l'architecture | Architecte |
 | Une préproduction isolée, à la configuration réelle, et l'accord écrit de Sluis | Sluis, PO |
 | Une personne qui joue sans avoir écrit le code | PO |
 

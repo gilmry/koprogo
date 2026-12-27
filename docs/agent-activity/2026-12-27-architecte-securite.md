@@ -46,3 +46,33 @@
 - § 2, 6, 7 et 8 du plan : AppSec, Pentester et Veilleur mutants.
 - Sluis et l'ASBL n'ont rien confirmé. La date du CRA pour les intendants n'est pas vérifiée.
 - Le gate `harness/ci.sh` est lancé sur ce commit. Son résultat est dans le compte rendu de la remise. Rien n'est poussé.
+
+## Troisième passe : corrections groupées
+
+- **Autorisé par** : la session principale. Base : `d6675869`
+
+## Fait
+
+- [Sécurité](../conception/securite.md), § 5 : appareil reconnu ; limite par origine pour l'activation et le lien de vente ; part et réserve du quota de
+  pièces et du débit ; jour et convocateur d'une assemblée lus avant de confirmer ; homonymes montrés avant d'inscrire. Aucune exigence neuve.
+- Syndic sortant : § 2, 5 et 6 alignés sur les quatre-vingt-dix jours de lecture et la remise sans limite de temps.
+- SEC-006 demande le même travail avant de répondre. SEC-014 garde son numéro, et chaque règle a son test.
+- [Catalogue](../../tests/mutants/catalogue.toml) : 115 mutants SEC relus. Six notes corrigées, un mutant déplacé sous FR-035, vingt ajoutés : 200 en tout.
+  Trois tests corrigés sans changer leur mutant, dans [les preuves](../conception/preuves-securite.md).
+- Treize faiblesses arbitrées : une sans objet, douze portées par une exigence ([plan, § 8](../conception/plan-vulnerabilites.md)).
+- [Tests d'intrusion](../conception/tests-intrusion.md) : TI-02, 17, 39 et 40 précisés. Toujours 55 scénarios.
+
+## Décidé par le PO
+
+- Lecture du dossier par tout syndic sortant fermée quatre-vingt-dix jours après la fin du mandat, remise toujours ouverte, effacement retenu jusqu'à la
+  remise (2026-12-27).
+
+## Décidé par délégation du PO
+
+- Les protections ci-dessus et leurs chiffres. Ce sont des hypothèses, aucune n'est mesurée.
+
+## Pas fait
+
+- Modèle, PRD, matrice, contrat, architecture, ADR, stories et maquette : pas touchés. Ce que chacun doit reprendre est au § 6 de `securite.md`.
+- 26 mutants n'ont pas de story. Aucun n'est joué : il n'y a pas de code.
+- Le gate `harness/ci.sh` est lancé sur ce commit. Son résultat est dans le compte rendu de la remise. Rien n'est poussé.

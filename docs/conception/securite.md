@@ -52,6 +52,9 @@
   [preuves-securite.md](preuves-securite.md). Les défauts de la table du § 5 y sont relus, et les faibles remplacés. Aucune exigence ne change.
 - **Complété le 2026-12-27 par le Pentester** : les scénarios d'abus du § 5 deviennent 55 essais, avec leur moment et leurs règles, dans
   [tests-intrusion.md](tests-intrusion.md). Aucune exigence ne change.
+- **Repris le 2026-12-27 par l'architecte sécurité (passe groupée)** : appareil reconnu, demandes sans session, parts et réserves du quota et du débit,
+  jour et convocateur d'une assemblée montrés avant de confirmer, homonymes montrés avant d'inscrire, lecture du dossier fermée après
+  quatre-vingt-dix jours ; SEC-006 et SEC-014 rendues mesurables. Aucune exigence neuve, aucune affaiblie.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -79,7 +82,7 @@
 | Personne qui a un lien de notaire | un dossier de vente, le temps du lien |
 | Copropriétaire | la vie de l'ACP, et sa part |
 | Syndic | presque tous les gestes de l'ACP, le temps de son mandat |
-| Syndic sortant : mandat échu, révoqué ou terminé par une démission | la passation seule, dès le lendemain de son dernier jour et jusqu'à la remise déclarée, et ses droits de copropriétaire s'il a un lot |
+| Syndic sortant : mandat échu, révoqué ou terminé par une démission | la passation seule, dès le lendemain de son dernier jour : la lire, quatre-vingt-dix jours au plus et pas après la remise ; déclarer la remise, sans limite de temps. Et ses droits de copropriétaire s'il a un lot |
 | Délégué, comptable externe | une part des gestes du syndic |
 | Administratrice | l'inscription des ACP, des personnes et des titres, le dépannage |
 | Celui qui administre le serveur | ce que le serveur affiche (S5), et la commande du serveur (FR-050) |
@@ -202,25 +205,25 @@ Plusieurs lignes disent l'essai plutôt que le défaut. Le test, son niveau et l
 | **SEC-001** | même réponse et même forme qu'une ACP inconnue ; `Titre-Id` d'une autre personne refusé pareil ; réponses jamais gardées en cache | retirer la politique de lignes ; accepter un titre sans regarder à qui il est. Entre titulaires, et gestes qui écrivent dans plusieurs ACP : voir plus bas |
 | **SEC-002** | vaut aussi pour les **personnes**, qui n'ont pas d'ACP : un identifiant est accepté seulement si la personne a ou a eu un titre ici. Sinon, même réponse que pour un inconnu | citer dans un vote une personne d'une autre ACP et lire son nom en retour |
 | **SEC-003** | mandat fini pendant la session, délégation dont le mandat est fini, titre à confirmer. Mandat échu : dès le lendemain du dernier jour, à l'heure du serveur, 403, « mandat_echu », pour tout sauf la remise, même un paiement urgent | garder l'état du titre en mémoire ; garder un geste urgent au syndic échu ; croire la date de l'écran |
-| **SEC-004** | ralentissement par compte et par origine ; au centième échec de suite, un nouveau lien est demandé [N1] ; mots de passe trop connus refusés, sur une liste locale ; un code sert une fois, une période de décalage au plus [N3] | rejouer un code ; répartir les essais entre deux adresses |
+| **SEC-004** | ralentissement par compte et par origine ; cent échecs de suite au plus, puis un nouveau lien est demandé [N1]. Les dix derniers sont gardés aux [appareils reconnus](#un-appareil-reconnu-sec-004-sec-005-sec-018) ; mot de passe gardé par une fonction lente, réglée au minimum de [N12] ; mots de passe trop connus refusés, sur une liste locale ; un code sert une fois, une période de décalage au plus [N3] | rejouer un code ; ne compter que par compte, puis que par origine ; laisser les échecs venus d'ailleurs fermer l'appareil reconnu |
 | **SEC-005** | douze heures au plus ; nouvel identifiant à la connexion ; changer de mot de passe ou de facteur ferme les autres sessions | garder l'ancienne session après le changement |
-| **SEC-006** | connexion, activation, délégation, liste des titres, changement de courriel : rien ne dit qu'une personne avait un compte. Seule exception : le refus d'un courriel déjà pris, à l'administratrice, après la vérification de son titre | répondre « déjà utilisé » ; vérifier le courriel avant le titre ; envoyer le courriel avant de répondre |
-| **SEC-007** | le compte de l'application ne peut ni modifier, ni supprimer un acte, une ligne de `gestes_du_serveur` ou de `gestes_sur_les_fiches`, ni lever le déclencheur. Le fichier d'une pièce est comparé à l'empreinte gardée en base avant d'être rendu : s'il diffère, aucun octet n'est rendu | modifier une ligne avec le compte propriétaire : la vérification doit le dire ; remplacer un fichier dans le stockage, puis ouvrir la pièce |
+| **SEC-006** | connexion, activation, délégation, liste des titres, changement de courriel : rien ne dit qu'une personne avait un compte. Même réponse, à l'octet près, et **le même travail avant de répondre** : les mêmes appels, dans le même ordre. La durée elle-même se mesure et se montre, sans seuil : elle dépend de la machine. Seule exception : le refus d'un courriel déjà pris, à l'administratrice, après la vérification de son titre | répondre « déjà utilisé » ; vérifier le courriel avant le titre ; chercher la fiche avant de répondre |
+| **SEC-007** | le compte de l'application ne peut ni modifier, ni supprimer un acte, une ligne de `gestes_du_serveur` ou de `gestes_sur_les_fiches`, ni lever le déclencheur. Le fichier d'une pièce est comparé à l'empreinte gardée en base avant d'être rendu : s'il diffère, aucun octet n'est rendu. La fonction d'empreinte est fixée, SHA-256 ou plus forte, et vérifiée sur une valeur connue | modifier une ligne avec le compte propriétaire : la vérification doit le dire ; remplacer un fichier dans le stockage, puis ouvrir la pièce |
 | **SEC-008** | la fin de la chaîne est comparée à une copie gardée hors de la base, et aux documents remis | supprimer la dernière entrée |
 | **SEC-009** | coffre lent ou absent : rien n'est écrit. Un constat de vente remplacé et confirmé en même temps : un seul geste passe, l'autre est refusé. Deux gestes de la table de l'[architecture, § 4](architecture.md#des-gestes-dune-même-acp-lun-après-lautre), envoyés ensemble : l'un après l'autre. Les verrous se prennent dans un seul ordre : les fiches triées, puis les ACP triées. Chaque ligne a son test PostgreSQL, à deux connexions : [plus bas](#la-fiche-dabord-lacp-ensuite-sec-009-sec-014-sec-020) | valider l'acte avant la signature ; lire le dernier constat avant de prendre le verrou, ou confirmer sans comparer l'identifiant ; verrouiller la vente au lieu de l'ACP ; prendre l'ACP avant la fiche |
-| **SEC-010** | champ inconnu refusé, jamais ignoré | envoyer une majorité dans le vote |
+| **SEC-010** | champ inconnu refusé, jamais ignoré ; octet nul refusé dans tout texte, avant la base ; un résultat se recalcule à chaque correction | envoyer une majorité dans le vote |
 | **SEC-011** | un IBAN **jamais payé par cette ACP** est signalé (`iban_nouveau`), même pour un fournisseur dit nouveau ; un compte changé l'est aussi (`iban_change`), et le numéro d'entreprise compare mieux que le nom ; un paiement vers un autre compte que celui de la charge, ou de la dette de reprise, est refusé | reprendre un fournisseur connu avec une lettre de plus et un autre IBAN ; payer une dette de reprise sur un autre compte |
 | **SEC-012** | types admis : PDF, JPEG, PNG, lus dans le contenu ; nom de fichier neutralisé ; nature de pièce permise par le titre | une page HTML nommée `.pdf` ; un nom avec `../` |
 | **SEC-013** | trente jours au plus ; contenu figé à la création ; retrait possible par le syndic suivant ; jeton absent de tout journal et de l'en-tête `Referer` | lien sans fin ; jeton retrouvé dans un journal |
-| **SEC-014** | aucun titre pour soi par l'inscription ou la confirmation, à son nom ou comme représentante d'une société, par la détention d'un lot ni par une vente ; qui a inscrit un constat ne le confirme pas ; seules les personnes du constat se confirment ; qui prépare un titre ne le confirme pas ; qui écrit un acte de base ne le valide pas, après le premier titre de syndic ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, et seul qui peut le valider la lit, le temps de l'attente ; aucun mandataire inscrit pour soi ; fiche d'une administratrice changée par la commande seule ; un seul dépannage ouvert par ACP ; pièce de litige fermée à la partie adverse, même en dépannage ; recherche de personnes tracée | s'inscrire titulaire d'un lot ; ouvrir deux dépannages. Le reste : voir plus bas |
-| **SEC-015** | noms, courriels, IBAN, jetons, paramètres d'adresse, messages d'erreur de la base | faire échouer une contrainte sur un courriel et chercher ce courriel |
-| **SEC-016** | cookie strict **et** origine vérifiée ; lire ne modifie jamais ; un seul moyen de s'identifier | envoyer un geste depuis une autre origine |
-| **SEC-017** | chaque texte, liste et nombre **envoyé** a une borne dans le contrat, et chaque page aussi ; ce que le serveur compose n'en a pas dans le contrat, mais sa taille est mesurée par `mesure` ; débit limité par personne et par ACP ; quota de pièces. Chiffres : voir plus bas | un texte de 10 Mo ; une page de 100 000 lignes ; tous les exercices dans une seule réponse |
+| **SEC-014** | aucun titre pour soi par l'inscription ou la confirmation, à son nom ou comme représentante d'une société, par la détention d'un lot ni par une vente ; qui a inscrit un constat ne le confirme pas ; seules les personnes du constat se confirment ; qui prépare un titre ne le confirme pas ; qui écrit un acte de base ne le valide pas, après le premier titre de syndic ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, et seul qui peut le valider la lit, le temps de l'attente ; aucun mandataire inscrit pour soi ; avant d'inscrire ou de confirmer un titre né d'une assemblée, l'administratrice lit son jour et qui l'a convoquée ; une fiche ne s'inscrit pas sans montrer d'abord ses homonymes ; fiche d'une administratrice changée par la commande seule ; un seul dépannage ouvert par ACP ; pièce de litige fermée à la partie adverse, même en dépannage ; recherche de personnes tracée | s'inscrire titulaire d'un lot ; ouvrir deux dépannages. Le reste : voir plus bas |
+| **SEC-015** | noms, courriels, IBAN, jetons, paramètres d'adresse, messages d'erreur de la base ; une valeur reçue ne commence jamais une ligne de journal | faire échouer une contrainte sur un courriel et chercher ce courriel |
+| **SEC-016** | cookie strict, `Secure` et `HttpOnly`, **et** origine vérifiée ; aucune page ne s'affiche dans le cadre d'un autre site ; lire ne modifie jamais ; un seul moyen de s'identifier | envoyer un geste depuis une autre origine |
+| **SEC-017** | chaque texte, liste et nombre **envoyé** a une borne dans le contrat, et chaque page aussi ; ce que le serveur compose n'en a pas dans le contrat, mais sa taille est mesurée par `mesure` ; débit limité par personne, par ACP, et par origine pour les routes sans session ; quota de pièces ; une part par personne et une réserve, pour l'un et l'autre. Chiffres : voir plus bas | un texte de 10 Mo ; une page de 100 000 lignes ; tous les exercices dans une seule réponse |
 | **SEC-018** | tout titre qui valide, paie ou appelle demande le second facteur ; un **geste sensible** demande un code de moins de quinze minutes | garder une session d'une heure et changer le compte de l'ACP. Second facteur perdu : voir plus bas |
 | **SEC-019** | un nouveau compte ne sert que sept jours après son inscription, et une date d'effet passée n'y change rien ; première inscription annoncée aussi ; l'appel montre depuis quand le compte est inscrit, et le nom de l'ACP comme bénéficiaire | changer le compte et envoyer un appel sans annonce ni mention ; s'en servir le sixième jour, ou avec une date d'effet passée |
 | **SEC-020** | un courriel change une fois **confirmé depuis la nouvelle adresse** ; l'ancienne est prévenue ; des coordonnées préparées ne modifient jamais une fiche existante, et l'administratrice seule les lit, jusqu'à la confirmation, au remplacement du constat de vente, ou quatre-vingt-dix jours | préparer un titre pour une personne inscrite, avec un autre courriel. Lecture : voir plus bas |
 | **SEC-021** | clé liée à la personne, au titre, à la route et au contenu ; l'accès est vérifié **avant** de rendre la réponse gardée | rejouer la clé d'un autre ; rejouer la sienne une fois le titre clos |
-| **SEC-022** | paramètres liés, texte échappé, politique de contenu ; documents produits sans réseau ni fichier local ; cellules de CSV neutralisées [N4] | un point nommé `=1+1`, un motif avec une balise, un nom avec un retour à la ligne |
+| **SEC-022** | paramètres liés, texte échappé, politique de contenu ; dans une recherche, `%` et `_` sont des lettres comme les autres ; documents produits sans réseau ni fichier local ; cellules de CSV neutralisées [N4] | un point nommé `=1+1`, un motif avec une balise, un nom avec un retour à la ligne |
 | **SEC-023** | bulletins lisibles par qui tient la séance, jusqu'au PV transmis ; ensuite fermés à tous, dépannage compris, et chacun relit **son seul** vote ; le PV imprimé porte l'empreinte de la chaîne ; corriger un vote laisse une trace | lire les bulletins en dépannage ; les lire après le PV ; lire le `mon_vote` d'un autre |
 | **SEC-024** | avant la réouverture qui suit une restauration : effacements, accès fermés, fins de titre et accès changés rejoués, puis les autres gestes de la commande refaits ; sessions, liens et jetons annulés, fin de chaîne comparée ; empreinte du courriel effacée avec la fiche | restaurer une sauvegarde d'avant l'effacement et chercher la fiche |
 | **SEC-025** | un secret par usage ; aucun par défaut ; clé locale refusée hors développement ; clés du coffre non exportables [N5] | démarrer sans secret, ou avec celui de l'essai |
@@ -229,6 +232,9 @@ Plusieurs lignes disent l'essai plutôt que le défaut. Le test, son niveau et l
 | **SEC-028** | cinq voisins et aucun autre ; port des mesures fermé à l'entrée ; en-tête d'adresse cru seulement d'une entrée déclarée | mettre une adresse dans un document produit et attendre un appel |
 | **SEC-029** | un avertissement ne remplace jamais un refus, et ne se saute pas : le serveur le calcule, le rend, puis attend `avertissement_lu` ; la trace naît avec l'acte et ne se retouche pas. Voir [plus bas](#un-avertissement-lu-et-sa-trace-sec-009-sec-010-sec-029) | inscrire l'acte sans le rendre ; croire la liste envoyée par l'écran |
 | **SEC-030** | hors développement, chaque voisin prouve son identité avant tout échange : les deux bases, le coffre, le stockage, le relais. Voir [plus bas](#un-voisin-qui-prouve-qui-il-est-sec-030) | accepter tout certificat ; repasser en clair |
+
+**SEC-014 porte plusieurs règles sous un seul numéro.** Le numéro reste. Chaque règle a son test et son défaut, qui citent la règle du modèle qu'ils
+gardent : S3, T8, T10, B2, B3, A5… L'exigence est tenue quand toutes le sont, et non quand un seul test passe.
 
 **Gestes sensibles.** La liste est celle de FR-003. Le gate `conception` la compare à cette table et au contrat.
 
@@ -461,7 +467,7 @@ fiche, dans la transaction qui écrit. Chaque paire se joue à deux connexions, 
 | Connexion, et mot de passe posé, second facteur activé, remplacé ou retiré, accès fermé ou effacement, un test chacun. Le geste d'abord : 401 `connexion_refusee`, la même réponse qu'une connexion ratée. La connexion d'abord : le geste ferme sa session | relire avant le verrou ; oublier un des états ; un geste sans le verrou |
 | Connexion pour un code récent, et les mêmes gestes : de même. L'ancienne session ne reçoit aucun moment de code | mettre à jour la session ouverte |
 | Mot de passe oublié, et courriel remplacé, accès fermé ou effacement, un test chacun. Le geste d'abord : 202, aucun lien. La demande d'abord : son lien est refusé, « lien_inutilisable » | créer le lien sans relire |
-| Mot de passe oublié pendant qu'un autre geste tient la fiche, pour ce courriel puis pour un inconnu : 202, même durée, avant tout verrou | chercher la fiche, ou attendre le verrou, avant de répondre |
+| Mot de passe oublié pendant qu'un autre geste tient la fiche, pour ce courriel puis pour un inconnu : 202, après les mêmes appels, avant tout verrou | chercher la fiche, ou attendre le verrou, avant de répondre |
 | Cinq demandes de mot de passe oublié, puis une sixième, pour un courriel inscrit, puis pour un inconnu : cinq fois 202, puis 429 `trop_d_essais`, la même réponse, et rien n'est gardé. Quinze minutes après la première : 202 | ne compter que les courriels inscrits ; compter les refus ; compter après avoir gardé la demande |
 | Trente demandes d'une même origine, pour trente courriels, puis une autre : la dernière reçoit 429, une autre origine reçoit 202 | ne compter que par courriel |
 | Demande gardée, pour un courriel inscrit puis un inconnu : la même forme, l'empreinte et le moment, aucun courriel en clair | n'écrire que pour un courriel inscrit ; garder le courriel |
@@ -473,6 +479,30 @@ fiche, dans la transaction qui écrit. Chaque paire se joue à deux connexions, 
 | Même code de secours, même code de l'application ou même lien, envoyé deux fois ensemble : un seul passe | le marquer utilisé hors de la transaction |
 | Fiche tenue par un autre geste : le hachage est fini avant que la connexion attende | hacher sous le verrou |
 | Session ouverte depuis douze heures, utilisée sans arrêt : refusée | repousser la fin à chaque appel |
+
+### Un appareil reconnu (SEC-004, SEC-005, SEC-018)
+
+Règles : FR-003, [N1], [N13]. Décidé par délégation du PO. **But** : les échecs venus d'ailleurs ne privent pas une personne de son accès.
+
+- **Reconnu** : un appareil où la personne a réussi une connexion entière, second facteur compris si elle en a un. Il garde une marque : une valeur tirée au
+  hasard, dans un cookie à part, `HttpOnly`, `Secure` et `SameSite=Strict`. Le serveur n'en garde que l'empreinte, liée à la personne.
+- **Cent échecs de suite au plus, en tout.** Au quatre-vingt-dixième hors d'un appareil reconnu, le mot de passe n'y suffit plus : il faut un nouveau lien. Les
+  dix restants sont gardés aux appareils reconnus, tous ensemble. Dix échecs de suite chez eux annulent leurs marques.
+- **La marque n'est pas un accès.** Elle n'ouvre rien seule et ne remplace ni le mot de passe, ni le second facteur. Elle ne vaut que pour sa personne.
+- **Elle finit** quatre-vingt-dix jours après la dernière connexion entière, et tout de suite si le mot de passe change, si l'accès est fermé, si la fiche est
+  effacée ou après une restauration.
+- Les chiffres quatre-vingt-dix et dix sont des hypothèses. Leur somme ne dépasse jamais cent.
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Quatre-vingt-dix échecs ailleurs : le bon mot de passe est refusé ailleurs, et accepté sur l'appareil reconnu | un seul compteur pour tous les appareils |
+| Quatre-vingt-neuf échecs ailleurs : le bon mot de passe passe encore, ralenti | `>=` devient `>` |
+| Dix échecs sur un appareil reconnu, puis le bon mot de passe : traité comme un appareil inconnu | ne pas les compter ; un compteur par marque |
+| Connexion sur l'appareil reconnu alors que le mot de passe ne suffit plus ailleurs : ailleurs, le nouveau lien reste demandé | remettre tous les compteurs à zéro |
+| Marque d'une autre personne, inventée ou finie : traitée comme absente, sans le dire | chercher la marque sans la personne |
+| Appareil reconnu, second facteur actif : le code est demandé | s'en passer sur un appareil reconnu |
+| Mot de passe changé, accès fermé, effacement, restauration, un test chacun : la marque ne vaut plus | n'annuler que les sessions |
+| Compte inscrit ou inconnu, avec ou sans marque : la même réponse | dire que l'appareil est reconnu, ou que l'accès est limité |
 
 ### La session de qui agit, et les liens de vente (SEC-005, SEC-009, SEC-013)
 
@@ -909,10 +939,14 @@ Tout ce qui s'envoie est borné. Les chiffres sont des hypothèses, à revoir à
 | Limite | Chiffre | Au-delà | Se prouve dans |
 |---|---|---|---|
 | Une réponse composée par le serveur | 1 000 000 octets, avant compression, fichiers des pièces exclus | gate `mesure` rouge. La liste passe alors en pages dans le contrat : on ne relève pas le chiffre pour verdir | 3.5, puis 4.12, 5.11 et 6.7 |
+| Usage d'un lien d'activation, et ouverture d'un lien de vente | 30 par quinze minutes pour une même origine, chaque route à part ; non mesuré | refus 429 `trop_d_essais`, le même pour un lien valable ou inconnu, sans effet sur les autres origines | 1.4 et 6.5, à y écrire |
 | Demandes d'une personne connectée | 300 par minute | refus 429, sans effet sur les autres personnes | 1.8 |
 | Demandes vers une même ACP | 1 200 par minute, toutes personnes ensemble | refus 429, sans effet sur les autres ACP | 1.8 |
+| Réserve de ce débit | dès 960 dans la minute, seules passent les personnes qui en ont fait moins de 60 vers cette ACP | refus 429 aux autres | 1.8, à y écrire |
 | Demandes de mot de passe oublié | 5 par quinze minutes pour un même courriel, inscrit ou non ; 30 pour une même origine ; non mesuré | refus 429, la même réponse, rien n'est gardé | 1.4 |
 | Pièces d'une ACP | 5 000 000 000 octets, soit 250 fichiers de la plus grande taille | dépôt refusé, rien n'est gardé, les pièces déjà là se lisent toujours | 3.1 |
+| Part d'une personne dans ces pièces | 500 000 000 octets par ACP, sauf pour le syndic en fonction et pour qui tient une séance | dépôt refusé, `quota_atteint` | 3.1, à y écrire |
+| Réserve de ce quota | les 1 000 000 000 derniers octets servent au syndic en fonction et à qui tient une séance | dépôt refusé aux autres, `quota_atteint` | 3.1, à y écrire |
 
 **Où `mesure` se construit** : dans la story 3.5, qui clôt l'incrément 1. Ses mesures y sont un critère. La base est celle du [PRD, § 7](prd.md#7-exigences-non-fonctionnelles) : 100 ACP de 19 lots,
 cinq ans d'histoire. À 3.5, elle ne contient que ce qui existe. Les votes s'ajoutent en 4.12, les comptes en 5.11, la vente
@@ -920,6 +954,19 @@ en 6.7. Le gate lit chaque lecture du contrat avec chaque titre et garde la plus
 
 Défauts à remettre : rendre tous les exercices quand un seul est demandé ; compter les demandes par adresse du client et
 non par personne ; deux dépôts en même temps dépassent ensemble le quota.
+
+**Parts et réserves.** Décidées par délégation du PO. Elles gardent les gestes utiles possibles quand une limite est proche.
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Lien d'activation, puis lien de vente : la demande de trop d'une origine reçoit 429, une autre origine est servie. Elle se compte avant de chercher le lien | ne compter que les liens connus ; compter pour toutes les origines ensemble |
+| ACP à 960 demandes dans la minute : qui en a fait 60 est refusé, qui n'en a fait aucune est servi, jusqu'à 1 200 | servir dans l'ordre d'arrivée |
+| Une personne à sa part juste : acceptée ; un octet de plus : refusée, et une autre dépose encore | ne compter que le total de l'ACP |
+| La part se compte par personne, sous tous ses titres dans l'ACP | la compter par titre |
+| ACP à 4 000 000 000 octets : le syndic, puis qui tient la séance, déposent encore ; les autres non | ouvrir la réserve à tous |
+| Deux dépôts ensemble d'une même personne, au bord de sa part : un seul passe | lire la part avant d'écrire |
+
+Le total, la part et la réserve se jugent dans la même transaction, par la base. Un refus dit « quota atteint », jamais qui a déposé quoi.
 
 ### Séance sans syndic (SEC-003, SEC-018)
 
@@ -984,14 +1031,27 @@ Règles : M2, M7, M8, T10, FR-004, [ADR 0065](../adr/0065-acces-tenu-par-le-type
 | Convoquée par le syndic et tenue après son dernier jour : 422, « assemblee_apres_le_mandat ». Le dernier jour lui-même : elle passe | comparer à la date du PV, ou au jour de la demande |
 | Convoquée sans syndic, ou par un juge : elle passe | refuser toute assemblée tenue après le mandat |
 | Le jour, qui a convoqué, et la personne qui l'a déclaré sont dans la trace de l'inscription | ne garder que le titre |
+| Rosa lit le jour de l'assemblée et qui l'a convoquée avant d'inscrire ou de confirmer. S'ils changent entre-temps : 409 `etat_change` | ne montrer que le nom et le droit ; confirmer sans comparer ce qui a été lu |
+| Seule une administratrice les reçoit avec le titre : ni le syndic, ni le conseil, ni la personne nommée | les rendre à tout lecteur du titre |
 | Sofia dépose le PV signé avant l'échéance : elle n'inscrit pas le titre. Rosa le fait | ne comparer que qui a tenu la séance |
 | Le même PV est signé ensuite dans KoproGo : le titre déjà inscrit d'après cette décision n'est pas préparé une seconde fois | préparer un titre par signature |
 
+### Inscrire une personne qui a un homonyme (SEC-014, SEC-020)
+
+Règles : A5, FR-002. Décidé par délégation du PO. Une personne a une seule fiche.
+
+| Ce que le test montre | Défaut à remettre |
+|---|---|
+| Une fiche porte déjà ce nom, sans tenir compte des majuscules, des accents ni des espaces : rien n'est inscrit. L'administratrice reçoit d'abord les homonymes et leur commune, comme dans la recherche | inscrire sans le dire ; comparer les noms lettre à lettre |
+| Elle confirme que c'est une autre personne : la fiche est inscrite. La trace garde les identifiants montrés, sans aucun nom | ne garder que l'inscription |
+| Un homonyme inscrit entre-temps : montré à son tour | croire la liste envoyée par l'écran |
+| Une fiche effacée n'est jamais montrée | chercher dans les fiches effacées |
+
 ### Le syndic sortant, et la remise du dossier (SEC-001, SEC-002, SEC-003, SEC-009, SEC-014, SEC-022)
 
-Règles : A5, C15, M2, M3, M6, FR-042, FR-045. Échu, révoqué ou démissionnaire : la même règle, décidée par le PO le 2026-12-27. L'accès à la
-passation dure jusqu'à la remise déclarée, sans délai (M3). La loi ne dit pas quand il finit : groupe C (modèle, § 13,
-question 3).
+Règles : A5, C15, M2, M3, M6, FR-042, FR-045. Échu, révoqué ou démissionnaire : la même règle, décidée par le PO le 2026-12-27.
+**Lire** la passation est possible quatre-vingt-dix jours après la fin du mandat, et pas au-delà de la remise. **Déclarer la remise** reste possible sans
+limite de temps. L'effacement de ses données attend cette remise. La loi ne dit pas quand la lecture finit : groupe C (modèle, § 13, question 3).
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
@@ -1004,6 +1064,9 @@ question 3).
 | L'explication d'un élément absent contient une balise : elle s'affiche comme du texte | l'afficher telle quelle |
 | Deux remises envoyées ensemble : une seule passe. La trace dit qui, et quand | ne pas relire l'état sous le verrou de l'ACP |
 | Trente et un jours après la fin : la remise passe, et le retard se lit | la fermer au trentième jour |
+| Quatre-vingt-dixième jour, à l'heure de Bruxelles : la passation se lit. Au suivant : 403, par la passation, une pièce ou un export, même sur une page déjà ouverte. Un test chacun pour les trois fins de mandat | ne fermer que pour le mandat échu ; compter depuis l'arrivée du successeur ; se fier à la page ouverte |
+| Au quatre-vingt-onzième jour, la remise se déclare encore. S'il manque un élément, le refus nomme sa sorte, sans rouvrir la lecture ni donner un contenu | fermer la remise avec la lecture ; rendre la passation dans le refus |
+| Au quatre-vingt-onzième jour, sans remise : l'effacement est toujours refusé, « dossier_a_remettre » | le libérer avec la fin de la lecture |
 
 ### Le moment où un accès s'ouvre (SEC-005, SEC-007)
 
@@ -1047,7 +1110,7 @@ d'essai, jamais une ACP réelle. Le plan des essais, avec qui, quand et la répo
 | **R** | nier un geste, ou dire qu'on n'a pas été averti | trace née avec l'acte, annonce, preuve qui se vérifie | 007, 027, 029 |
 | **R** | cacher un geste grave parmi d'autres | geste sensible nommé en premier, liste à relire après une fermeture | 007, 027 |
 | **I** | lire une autre ACP, un autre lot, un vote, un litige | accès typé, politique de lignes, même réponse que pour un inconnu | 001, 002, 023 |
-| **I** | apprendre qu'une personne existe ou a un compte | même réponse, même durée | 002, 006 |
+| **I** | apprendre qu'une personne existe ou a un compte | même réponse, même travail avant de répondre | 002, 006 |
 | **I** | trouver une donnée dans un journal, une erreur, une réponse gardée ou une sauvegarde | identifiants seulement, clé liée à la demande, clés gardées à part | 015, 021, 024, 025 |
 | **D** | épuiser le serveur, le stockage ou les courriels | tailles, débit et quota bornés | 017 |
 | **D** | bloquer une ACP par un geste laissé en attente | un constat se remplace ou se dit sans suite, un dépannage a une fin, l'effacement ne retient pas l'ACP | 009, 014 |
@@ -1065,7 +1128,7 @@ première table de ce paragraphe, et dans les précisions.
 | SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.6, 1.8, 1.16, 1.20, 1.33, 2.5, 2.10, 3.2, 3.3, 3.5, 3.6, 3.8, 3.13, 4.12, 4.15, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.14, 5.17, 5.19, 5.22, 6.3, 6.4, 6.6, 6.7, 6.11, 6.13, 6.14, 6.17, 6.18, 6.19, 6.21, 6.25, 6.26, 6.27, 6.29 | rien |
 | SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 2.5, 3.13, 4.3, 4.5, 4.7, 5.2, 5.15, 5.20, 6.10, 6.16 | rien |
 | SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 2.5, 2.8, 3.9, 4.2, 4.3, 4.5, 4.7, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.30 | rien |
-| SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4, 1.30 | rien |
+| SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4, 1.30 | l'appareil reconnu, au Scrum Master |
 | SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.18, 1.23, 1.24, 1.29, 1.30, 2.4, 2.6, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 4.15, 6.1, 6.3, 6.5, 6.10, 6.12, 6.15 | rien |
 | SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 1.30, 1.31, 3.4, 3.10 | rien |
 | SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 2.2, 2.3, 2.9, 2.10, 2.11, 3.2, 3.7, 3.12, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29, 6.31 | rien |
@@ -1077,8 +1140,8 @@ première table de ce paragraphe, et dans les précisions.
 | SEC-013 | deviner ou faire suivre un lien | 1.14, 6.4, 6.5 | rien |
 | SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.33, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 3.1, 3.2, 3.6, 3.9, 4.3, 4.9, 4.10, 4.11, 5.9, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.23, 6.24, 6.27 | rien |
 | SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.20, 1.21, 1.22, 1.25, 1.27, 1.31, 2.7, 2.9, 3.3, 3.4, 3.6, 3.7, 3.8, 4.4, 5.10, 5.14, 5.21, 6.2, 6.5, 6.7, 6.28, 6.29 | rien |
-| SEC-016 | faire agir une personne à son insu | 1.1 | rien |
-| SEC-017 | épuiser le serveur | 0.2, 0.7, 1.8, 1.31, 3.1, 3.5, 4.12, 5.11, 6.7 | rien |
+| SEC-016 | faire agir une personne à son insu | 1.1 | 0.2, pour le cadre d'un autre site |
+| SEC-017 | épuiser le serveur | 0.2, 0.7, 1.8, 1.31, 3.1, 3.5, 4.12, 5.11, 6.7 | 1.4 et 6.5 pour les liens ; parts et réserves en 1.8 et 3.1 |
 | SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.24, 1.27, 1.28, 1.30, 2.2, 2.4, 2.5, 2.6, 3.4, 3.7, 3.10, 4.4, 5.6, 5.14, 6.2, 6.5, 6.10, 6.12, 6.14, 6.15, 6.20, 6.21, 6.24 | rien |
 | SEC-019 | changer le compte de l'ACP | 2.6, 5.6, 5.13, 5.22 | rien |
 | SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 0.3, 1.3, 1.6, 1.9, 1.13, 1.14, 1.15, 1.16, 1.20, 1.22, 1.23, 1.26, 1.27, 1.33, 2.4, 2.5, 3.4, 3.7, 3.8, 3.9, 3.11, 4.3, 4.9, 4.16, 5.14, 5.19, 6.10, 6.12, 6.15, 6.16, 6.20, 6.23, 6.24, 6.28 | rien |
@@ -1093,7 +1156,8 @@ première table de ce paragraphe, et dans les précisions.
 | SEC-029 | sauter un avertissement, ou en fausser la trace | aucune | 1.24, 2.10, 4.1, 5.6 et 6.12, ou des stories neuves : au Scrum Master |
 | SEC-030 | se faire passer pour un voisin du serveur | aucune | 0.7 |
 
-Les règles du 27 décembre ne sont pas encore dans les stories. Le Scrum Master place aussi le mandat échu, la remise, l'écriture corrective, la vente
+Les règles du 27 décembre ne sont pas encore dans les stories. S'y ajoutent la lecture du dossier fermée après quatre-vingt-dix jours, le jour et le convocateur
+montrés avant de confirmer, et les homonymes montrés avant d'inscrire. Le Scrum Master place aussi le mandat échu, la remise, l'écriture corrective, la vente
 corrigée, la dette choisie, l'ouverture d'un accès et l'empreinte d'une pièce, avec les tables de ce paragraphe.
 
 Citations relevées dans les 132 stories le 2026-12-26, après les corrections de R8. La fin d'une désignation de
@@ -1152,7 +1216,13 @@ n'existe.
 | SEC-030, voisins | aucun flux neuf : ceux du [§ 4](#4-segmentation-des-flux) sont chiffrés et vérifiés | exigence écrite. Certificats à convenir avec Sluis |
 | SEC-007, fichier d'une pièce | aucun flux neuf : l'empreinte gardée est comparée à chaque lecture | exigence écrite. Le refus reste à nommer dans le contrat |
 | SEC-003, SEC-014, titre né d'un PV | le jour de l'assemblée et qui l'a convoquée, gardés dans la trace | fait : modèle M2, FR-004, contrat, ADR 0065. Pas éprouvé |
-| SEC-003, syndic sortant | la passation seule, jusqu'à la remise ; l'effacement attend la remise | décidé par le PO le 2026-12-27 : architecture § 4, contrat, ADR 0065. Le modèle, le PRD et la matrice doivent encore nommer le syndic révoqué et le démissionnaire. Groupe C (modèle, § 13, question 3) |
+| SEC-003, syndic sortant | la passation seule : lue quatre-vingt-dix jours au plus, remise sans limite de temps ; l'effacement attend la remise | décidé par le PO le 2026-12-27. L'architecture § 4, le contrat et l'ADR 0065 disent encore « jusqu'à la remise » : à reprendre. Le modèle, le PRD et la matrice doivent aussi nommer le syndic révoqué et le démissionnaire. Groupe C (modèle, § 13, question 3) |
+| SEC-004, appareil reconnu | une marque et son empreinte ; quatre-vingt-dix échecs ailleurs, dix sur les appareils reconnus | exigence écrite. À reprendre dans l'architecture § 4 et 10, l'ADR 0069 et la story 1.4 |
+| SEC-004, réglage du mot de passe | minimum d'Argon2id [N12] | exigence écrite. À reprendre dans l'ADR 0069, puis à mesurer sur la machine |
+| SEC-017, parts et réserves | limite par origine pour deux routes sans session ; part et réserve du quota et du débit | exigence écrite. À reprendre dans le PRD (FR-040 et § 7), l'architecture § 4 et le contrat |
+| SEC-014, jour et convocateur | rendus avec le titre, à l'administratrice seule | exigence écrite. À reprendre dans le contrat (`Titre`), la matrice et l'ADR 0065 |
+| SEC-014, homonymes | un avertissement avant d'inscrire, puis une trace | exigence écrite. À reprendre dans le modèle A5, FR-002 et le contrat (`POST /personnes`) |
+| SEC-007, fonction d'empreinte | SHA-256 ou plus forte | exigence écrite. À nommer dans l'ADR 0067 |
 | SEC-009, SEC-014, écriture corrective et vente corrigée | calcul au serveur, dans l'exercice ouvert ; l'administratrice lit les dates et la pièce, aucun montant | fait : modèle C8 et C19, PRD, contrat, ADR 0070. Pas éprouvé |
 | SEC-019 | annonce dès la première inscription, sept jours, mentions sur l'appel | fait : contrat, C1 et C3 |
 | SEC-001, titulaires d'un même lot | la lecture suit le lot, coupée par la vente | fait : contrat, matrice, ADR 0065 |
@@ -1223,7 +1293,7 @@ Celui qui a déjà un second facteur doit toujours le passer.
 
 ## 9. Sources
 
-Lues le 2026-12-24.
+Lues le 2026-12-24. N12 et N13 le 2026-12-27.
 
 | Repère | Source | Ce qu'elle dit |
 |---|---|---|
@@ -1238,3 +1308,5 @@ Lues le 2026-12-24.
 | N9 | [PostgreSQL, Row Security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) | clés étrangères et unicité ignorent les politiques de lignes, et peuvent révéler une ligne cachée. Fonde SEC-002 et SEC-006 |
 | N10 | [OWASP, Forgot Password](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) | même réponse, même durée, jeton à usage unique, adresse du lien jamais tirée de l'en-tête `Host`, `no-referrer`. Fonde SEC-006 et SEC-013 |
 | N11 | [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562.html), § 8 | un UUID n'est jamais un droit d'accès. Le jeton d'un lien n'en est donc pas un |
+| N12 | [OWASP, Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) | Argon2id : 19 Mio de mémoire, deux passages et un fil au moins, ou un réglage équivalent |
+| N13 | [OWASP, Device Cookies](https://community.owasp.org/Slow_Down_Online_Guessing_Attacks_with_Device_Cookies) | compter à part les échecs des appareils déjà connectés ; une marque qui échoue trop est traitée comme absente. Notre règle est plus stricte : cent échecs en tout |
