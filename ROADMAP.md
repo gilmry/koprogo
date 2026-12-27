@@ -17,7 +17,7 @@ Pas de date promise. Une étape est finie quand sa preuve existe. Le détail est
 | Maquette v2 | tous les écrans dessinés, ajustés aux règles du 26 décembre |
 | [Vitrine](https://doc.koprogo.com/vitrine/) | v1 et v2 en ligne, avec des données fictives |
 
-Reste, dans l'ordre : la réponse du PO sur cinq choix, puis son accord pour le code.
+Reste l'accord du PO pour le code.
 Aucun code avant la fin de cette étape.
 
 ## 0.1.0 : les ACP de moins de vingt lots

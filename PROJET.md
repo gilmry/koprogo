@@ -46,7 +46,7 @@ kit-origine: —
 - **Fait depuis** : le PO a relu les points ouverts le 2026-12-26. Le délai de quinze jours d'un nouveau syndic est
   supprimé, le reste est gardé. Modèle, PRD, contrat, matrice, architecture, ADR, sécurité, stories
   et maquette suivent. Puis : ordre des titulaires d'un lot, fiche effacée définitive, session relue sous les verrous.
-- **Prochaine action attendue** : relire les cinq choix venus après ses réponses, puis donner ou non l'accord écrit pour le code (PO).
+- **Prochaine action attendue** : donner ou non l'accord écrit pour le code (PO).
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -84,10 +84,6 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 ## Arbitrages
 
 ### 🔴 En attente
-
-- **Point** : cinq choix faits par délégation après les réponses du PO du 2026-12-26 : mandataire d'un lot (B3), représentant
-  d'une société (T8), mandat de syndic échu (M2), titre pour soi (S3), effacement d'une fiche définitif (A5). Le tableau « par délégation » les résume.
-  - **Question** : les accepter comme base de travail ? Le modèle, le PRD et les ADR ne les distinguent pas des autres.
 
 - **Point** : passer au code.
   - **Question** : accord écrit. La [validation](docs/conception/validation.md) est passée.
@@ -134,11 +130,12 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 | Commande du serveur (S5), effacement d'une pièce compris | Gardée. L'effacement est à confirmer par un juriste | @gilmry | 2026-12-26 |
 | Prévenir le vendeur dès le constat d'une vente | Non. Il est prévenu à la confirmation | @gilmry | 2026-12-26 |
 | Autres choix faits par délégation | Acceptés comme base de travail, sous réserve du juriste et du comptable avant toute donnée réelle. Le code demande un accord séparé | @gilmry | 2026-12-26 |
+| Cinq choix venus ensuite : mandataire d'un lot (B3), représentant d'une société (T8), mandat de syndic échu (M2), titre pour soi (S3), fiche effacée définitive (A5) | Acceptés comme base de travail, sous réserve du juriste | @gilmry | 2026-12-27 |
 
 ### 🟡 Tranchés par délégation du PO
 
 Le PO a délégué ces choix. Il les a acceptés comme base de travail le 2026-12-26, sans les valider un à un, sauf les
-lectures, qu'il a gardées. Les cinq derniers sont venus après et attendent sa réponse. Il peut revenir sur chacun.
+lectures, qu'il a gardées. Les cinq derniers sont venus après : il les a acceptés de même le 2026-12-27. Il peut revenir sur chacun.
 
 | Point | Choix | À confirmer par |
 |---|---|---|
@@ -212,3 +209,4 @@ lectures, qu'il a gardées. Les cinq derniers sont venus après et attendent sa 
   corrigée, et le gate contrôle les verrous de chaque route qui écrit. Il reste la sécurité, les stories et la relecture.
 - 2026-12-26 : réfutation fermée. Relecture ciblée sur `fd08707e` : PASS, 98 sur 100, aucune réfutation. Il reste la réponse
   du PO sur cinq choix et son accord.
+- 2026-12-27 : le PO accepte les cinq choix comme base de travail, sous réserve du juriste. Il reste son accord pour le code.
