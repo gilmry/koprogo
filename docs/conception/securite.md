@@ -1,6 +1,6 @@
 # Sécurité de la 0.1.0 : flux, exigences et tests
 
-- **Statut** : proposé le 2026-12-24, complété jusqu'au 2026-12-26. Ses choix ont été pris par délégation du PO, sauf ceux que
+- **Statut** : proposé le 2026-12-24, complété jusqu'au 2026-12-27. Ses choix ont été pris par délégation du PO, sauf ceux que
   [`PROJET.md`](../../PROJET.md) inscrit à son nom. Quatre questions sont au [§ 7](#7-quatre-questions-tranchées).
 - **Décidé par le PO le 2026-12-26** :
   - **gardé** : les [vingt lectures](matrice-des-roles.md#lectures-gardées-par-le-po) et les
@@ -9,8 +9,9 @@
     remboursement d'un avoir (C19) ; la commande du serveur (S5) ;
   - **supprimé** : le délai imposé à un nouveau titre de syndic avant son premier constat (C8) ;
   - **accepté comme base de travail** : tout le reste. Le PO ne l'a pas validé un par un, et peut revenir sur chaque choix.
-- **Réserves** : un juriste et un comptable relisent avant toute donnée réelle. **Le passage au code n'est pas accordé** : il demande
-  un accord séparé.
+- **Réserves** : elles suivent le [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand), décidé par le PO le
+  2026-12-27, qui dit qui répond et avant quel moment. Les numéros cités ici sont ceux des questions du modèle, § 13. Aucune n'a encore
+  de réponse. **Le passage au code n'est pas accordé** : il demande un accord séparé.
 - **Comptes à jour** : quatorze gestes sensibles, 28 exigences, citations relevées dans les 132 stories
   ([§ 5](#de-la-menace-à-la-story)). Les lignes qui suivent sont l'historique : chacune dit l'état de son jour.
 - **Corrigé le 2026-12-24 par l'Architecte** : les faits que le modèle, le PRD et le contrat ont changés depuis (§ 5, 6
@@ -41,6 +42,8 @@
 - **Aligné le 2026-12-26 par l'architecte sécurité** sur le modèle, le contrat et l'architecture du même jour : ordre des verrous, fin de la
   désignation d'un mandataire, ce qui retient un effacement, nom et coordonnées, recherche dans toutes les ACP, représentant d'une société, aucun titre pour soi, mandat de syndic échu, ordre des
   titulaires, fiche effacée, sessions et liens relus sous le verrou, signature d'un PV, réponse d'un effacement, liste à refaire, session de qui agit, liens de vente, mot de passe oublié, liste à relire, comptes de l'ACP, gestes de l'assemblée et paiements, titre clos, avoir rendu et effacement. § 4 à 6. Aucun numéro neuf, aucune règle ajoutée ici.
+- **Aligné le 2026-12-27 par l'architecte sécurité** sur le tri du même jour : chaque avis attendu porte son groupe et son numéro de
+  question. Aucune règle, menace, mesure ni exigence ne change.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -230,7 +233,7 @@ Règles : A5, FR-002,
 - **Motif libre, non chiffré : il convient.** La table est hors de toute ACP, aucune route ne la rend, et l'exploitant seul la
   lit. La même règle vaut pour `gestes_du_serveur`.
 - **Garde des deux tables** : cinq ans, puis suppression par le compte propriétaire, jamais par celui de l'application
-  ([architecture, § 9 bis](architecture.md#garder-les-traces-cinq-ans)). Durée à confirmer par un juriste.
+  ([architecture, § 9 bis](architecture.md#garder-les-traces-cinq-ans)). Durée en groupe C (modèle, § 13, question 36).
 - **Un seul refus dit qu'un courriel est pris** : le 422 `regle_non_respectee` de `POST /personnes`, à l'administratrice, après
   son titre. `PUT /moi/coordonnees` ne le dit pas : le lien du nouveau courriel est alors refusé comme un lien expiré.
 - **Deux cas d'usage écrivent dans plusieurs ACP, et aucun autre** : la commande du serveur, qui n'y lit, à une
@@ -580,7 +583,8 @@ titre à confirmer ne compte pas.
 ### Mandataire d'un lot (SEC-003, SEC-014, SEC-018, SEC-027)
 
 Règles : B3, S3, T1, C5, C8, FR-013, FR-043. Être désigné n'ouvre aucun accès. La désignation finit au jour d'effet d'un transfert ou
-d'une correction, dans les trois cas de B3, et une seule fonction le dit. Un juriste doit confirmer cette fin.
+d'une correction, dans les trois cas de B3, et une seule fonction le dit. Cette fin est
+en groupe B (modèle, § 13, question 48).
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
@@ -650,7 +654,8 @@ Règles : S3, S5, A5, FR-050.
 **Destinataires de `second_facteur_retire`** : tous les copropriétaires de chaque ACP où la personne a un titre qui exige
 le second facteur ; de toutes les ACP inscrites, si elle est administratrice ; d'aucune ACP, si aucun titre ne l'exige. Omar
 est à prévenir sur papier, comme pour toute annonce (S4). La personne reçoit un courriel à part, dans tous les cas. Un titre où elle
-représente une société compte comme un titre à son nom (S5, T8), ici, pour `acces_ferme` et pour `nom_corrige`. À confirmer par un juriste.
+représente une société compte comme un titre à son nom (S5, T8), ici, pour `acces_ferme` et pour `nom_corrige`. Groupe C (modèle, § 13,
+question 50).
 Pour ces trois annonces, un mandat de syndic échu compte comme un titre en cours tant que le syndic garde des pouvoirs (M2). Clos, ou un
 nouveau syndic en fonction, il ne compte plus. Une seule fonction du domaine le dit, pour elles et pour l'effacement.
 
@@ -782,8 +787,8 @@ d'abord, comme pour un second facteur.
 ### Ce que les écrans montrent, et à qui (SEC-001, SEC-003, SEC-011, SEC-014, SEC-018, SEC-020)
 
 Décidé par délégation du PO, puis accepté par le PO comme base de travail le 2026-12-26. Trois lectures y sont entrées : l'adresse d'un
-recommandé, la liste sans syndic suivant, la commune. Le PO les a [gardées](matrice-des-roles.md#lectures-gardées-par-le-po). Un
-juriste doit confirmer les deux premières. Le PO a aussi gardé le remboursement d'un avoir (C19).
+recommandé, la liste sans syndic suivant, la commune. Le PO les a [gardées](matrice-des-roles.md#lectures-gardées-par-le-po). Les
+deux premières sont en groupe C (modèle, § 13, questions 46 et 45). Le PO a aussi gardé le remboursement d'un avoir (C19).
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
@@ -945,7 +950,7 @@ n'existe.
 | SEC-014, constat et confirmation | la confirmation reçoit la personne connectée ; ni l'auteur d'un constat, ni une personne hors du constat | fait : modèle C8, PRD, contrat, architecture § 4 |
 | SEC-014, acte de base corrigé | un lot garde ses titulaires et son numéro après le premier titre de syndic ; lot neuf par un constat ; qui écrit l'acte ne le valide pas ; pièce déposée à cette fin, lue par qui valide ; annonce `titulaires_inscrits` | fait : modèle B2 et S1, PRD, contrat, architecture § 4, ADR 0065 et 0070 |
 | SEC-014, titre préparé | qui a tenu la séance, déposé le PV ou la requête, ou préparé la délégation n'inscrit ni ne confirme le titre | fait : modèle T10, PRD, contrat, architecture § 4, ADR 0065 |
-| SEC-003, SEC-014, mandataire d'un lot | jamais pour soi ; annonce `mandataire_inscrit` à chaque titulaire ; aucun accès ouvert ; la désignation finit dans trois cas et ne reprend pas | fait : modèle B3 et C8, PRD, contrat, architecture § 2 et 4, ADR 0070. La fin est à confirmer par un juriste |
+| SEC-003, SEC-014, mandataire d'un lot | jamais pour soi ; annonce `mandataire_inscrit` à chaque titulaire ; aucun accès ouvert ; la désignation finit dans trois cas et ne reprend pas | fait : modèle B3 et C8, PRD, contrat, architecture § 2 et 4, ADR 0070. La fin est en groupe B (modèle, § 13, question 48) |
 | SEC-009, ordre des verrous | les fiches triées, puis les ACP triées ; les gestes de l'assemblée et les paiements sous le verrou de l'ACP ; un avoir rendu prend d'abord la fiche de la personne | fait : architecture § 4 et 9 bis, ADR 0069 et 0070. Pas éprouvé |
 | SEC-014, SEC-020, fiche d'une administratrice | courriel et adresse par la commande seule ; ses propres gestes restent | fait : modèle A5 et S5, PRD, contrat, architecture § 9 bis, ADR 0069 |
 | SEC-020, courriel d'un syndic | annoncé à tous sans être montré, même si un titre s'inscrit au même moment | fait : modèle A5, PRD, contrat, architecture § 4, ADR 0069 et 0070 |
@@ -959,7 +964,7 @@ n'existe.
 | SEC-011, avoir rendu | autre compte : demande écrite et confirmation datée ; annonce `avoir_rendu` à chaque fois | fait : modèle C19, FR-034 et FR-046, contrat. Gardé par le PO |
 | SEC-003, SEC-020, pièce d'un remboursement | nature « remboursement », toujours privée, fermée à qui contrôle les comptes | fait : modèle C19 et T9, FR-034, FR-035 et FR-040, matrice, contrat, gate. Accepté comme base de travail |
 | SEC-013, SEC-018, dossier de vente complété | pas un geste sensible : rien ne sort de KoproGo, aucun argent ni aucun lot ne bouge. Le lien, lui, demande un code récent, et son contenu ne change plus | fait : modèle C7, FR-043, contrat |
-| SEC-005, SEC-018, effacement | quatorzième geste sensible ; ferme toutes les sessions ; retenu par un titre, une société représentée ou une désignation, en cours ou à venir, et par un mandat de syndic échu qui garde des pouvoirs ; définitif, la fiche ne sert plus | fait : modèle A5, B3, M2 et T8, FR-003 et FR-045, contrat, matrice, architecture § 4. À confirmer par un juriste |
+| SEC-005, SEC-018, effacement | quatorzième geste sensible ; ferme toutes les sessions ; retenu par un titre, une société représentée ou une désignation, en cours ou à venir, et par un mandat de syndic échu qui garde des pouvoirs ; définitif, la fiche ne sert plus | fait : modèle A5, B3, M2 et T8, FR-003 et FR-045, contrat, matrice, architecture § 4. Groupe C (modèle, § 13, questions 47, 50 et 51) |
 | SEC-019 | annonce dès la première inscription, sept jours, mentions sur l'appel | fait : contrat, C1 et C3 |
 | SEC-001, titulaires d'un même lot | la lecture suit le lot, coupée par la vente | fait : contrat, matrice, ADR 0065 |
 | SEC-018, second facteur perdu | commande du serveur, aucune route (FR-050) | fait : PRD, architecture § 9 bis, ADR 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |
@@ -987,8 +992,8 @@ valider une à une.
 | **Sept jours, compte annoncé tout de suite (retenu)** | le temps de réagir. Un vrai changement de banque se prépare une semaine avant. Le premier compte n'attend pas |
 | Une seconde personne confirme | plus sûr, mais un droit nouveau, et souvent personne dans une petite ACP |
 
-**B. Chacun relit son propre vote après le PV.** C'est un droit nouveau. Règle G12, à confirmer par
-le juriste.
+**B. Chacun relit son propre vote après le PV.** C'est un droit nouveau. Règle G12, en groupe C
+(modèle, § 13, question 19).
 
 | Option | Conséquence |
 |---|---|
@@ -1038,7 +1043,7 @@ Lues le 2026-12-24.
 | N3 | [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238), § 5.2 | un code accepté ne l'est pas deux fois ; une période de décalage au plus |
 | N4 | [OWASP, CSV Injection](https://community.owasp.org/attacks/CSV_Injection) | caractères qui lancent une formule. Aucune parade n'est sûre partout : une cellule neutralisée peut redevenir active une fois réenregistrée |
 | N5 | [OpenBao, API Transit](https://github.com/openbao/openbao/blob/main/website/content/docs/api/secret/transit.mdx) | `exportable` et `allow_plaintext_backup` valent faux par défaut, et ne se retirent plus une fois posés |
-| N6 | [RGPD](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679), articles 15 et 17 | accès, copie et effacement. L'application au vote est notre lecture, à confirmer par le juriste |
+| N6 | [RGPD](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679), articles 15 et 17 | accès, copie et effacement. L'application au vote est notre lecture, en groupe C (modèle, § 13, question 19) |
 | N7 | [Règlement (UE) 2024/886](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R0886), article 5 quater | vérification du bénéficiaire, due dans la zone euro depuis le 9 octobre 2025 |
 | N8 | [RGPD](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679), considérant 26 | une donnée pseudonymisée reste une information sur une personne identifiable |
 | N9 | [PostgreSQL, Row Security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) | clés étrangères et unicité ignorent les politiques de lignes, et peuvent révéler une ligne cachée. Fonde SEC-002 et SEC-006 |
