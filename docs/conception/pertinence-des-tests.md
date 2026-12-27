@@ -37,7 +37,7 @@ avant le code de leur story. Aucun ne remet une règle en cause.
 | I5 | 5:244-250, 5:683, M-FR-034-1 à 3 | « Il reste 25,00 € » est vrai dans tous les ordres de paiement. Seul le PRD donne le détail (prd:1661) | 1,00 € de roulement, 24,00 € de réserve, départ éteint | Scrum master |
 | I6 | 5:204 | « Quatre trimestres font l'année au centime », sans budget qui force un reste | Budget de 12 000,01 € : la somme des quatre appels fait 12 000,01 € | Scrum master |
 | I7 | 0:188, contrat | Le 408 est promis dans la description, mais aucune route ne le déclare. Trop gros et mauvais type de fichier n'ont pas de code (413 et 415 absents) | Déclarer les codes, ou dire lequel les remplace | Architecte |
-| I8 | 6:1083-1101, contrat | `vente_pas_confirmee` : corriger une vente pas confirmée. Aucun test ne l'exerce | Un @negative en 6.33 | Scrum master |
+| I8 | 6:1083-1101, contrat | Exemple « vente_pas_confirmee » (`regle_non_respectee`) : corriger une vente pas confirmée. Aucun test ne l'exerce | Un @negative en 6.33 | Scrum master |
 | I9 | prd:511, 5:50, prd:1769, prd:1415, 1:200 | Cinq règles ont un critère, sans test qui le lise : extrait sous huit jours (M11), prestation absente du contrat (M12), conseil élu un par un (M14), contenu de l'état simplifié (C16), frais du procès gagné (C14) | Un test par règle, avec une valeur | Product manager, puis Scrum master |
 | I10 | `tests/mutants/catalogue.toml` | Un `test_prevu` est un nom. Rien ne le lie à la valeur qui tue le mutant : c'est la cause de B1 à B3 et B5 | Écrire la valeur dans la note des mutants de borne et d'arrondi | Veilleur mutants, architecte pour l'ADR 0072 |
 
@@ -302,7 +302,7 @@ Le contrat a 80 opérations. La story 0.2 (0:27-45) prouve déjà un champ en tr
 
 Réponses qu'aucun scénario n'exerce :
 
-- `vente_pas_confirmee` (I8). C'est la seule parmi les 130 exemples de refus. 17 autres ne sont pas nommés, mais un
+- L'exemple « vente_pas_confirmee » (I8). C'est la seule parmi les 130 exemples de refus. 17 autres ne sont pas nommés, mais un
   scénario les joue en toutes lettres.
 - 408, 413 et 415 (I7).
 - 204, sur la fermeture de session et le retrait d'un lien de vente : le geste est testé, le code n'est pas nommé.
