@@ -1,6 +1,7 @@
 # Epic 5 : Comptes
 
-Incrément 3. Avant de l'ouvrir : une ACP pilote, et l'avis d'un comptable sur la TVA.
+Incrément 3. Avant de l'ouvrir : une ACP pilote. La TVA se relit avant l'usage réel des charges : voir le
+[README](README.md#avant-de-commencer).
 
 Des tables du PRD servent de données de test : celles de FR-032 pour la dette, celle de FR-034 pour l'égalité,
 celles de FR-035 pour la clôture. Une story qui change un montant refait l'égalité : trésorerie et sommes dues font
@@ -383,7 +384,8 @@ les deux fonds et les dettes.
   - `@security` : Omar cherche la part de Nadia par chaque page et chaque route des comptes, et ne trouve rien.
     Défauts à remettre : retirer la politique de lignes de la table des appels ; rendre tous les exercices quand un
     seul est demandé.
-- **Attention** : un professionnel relit le décompte avant de fermer l'incrément.
+- **Attention** : le décompte est dans le groupe B. Un syndic professionnel ou un comptable du pilote le relit avant son
+  usage réel. L'incrément se ferme sans attendre cette relecture.
 
 ### 5.12 : Reprendre un budget déjà voté
 - **En tant que** syndic, **je veux** inscrire le budget voté avant l'arrivée de l'ACP, **afin d'**appeler sans attendre

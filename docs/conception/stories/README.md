@@ -2,7 +2,7 @@
 
 - **Statut** : reprises une huitième fois le 2026-12-26. Elles suivent les entrées ci-dessous et le modèle, dans leur texte du
   commit `97f1af31`. La dernière relecture par le [Validateur](../validation.md) porte sur `fd08707e` : PASS,
-  98 sur 100. Le PO accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
+  98 sur 100. Le tri des avis en trois groupes est suivi depuis, dans le texte du commit `7d980fc8`. Le PO accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
   [matrice des rôles](../matrice-des-roles.md), [contrat d'API](../../../openapi/koprogo.openapi.json),
   [sécurité](../securite.md), [parcours](../parcours.json).
@@ -112,54 +112,84 @@ avec les durées réelles.
 
 | Quand | Il faut |
 |---|---|
-| Première donnée réelle | le format de preuve fixé chez Kongruenz |
+| Première donnée réelle | le format de preuve fixé chez Kongruenz, et les réponses de l'ASBL aux questions du groupe C |
+| Usage réel d'une règle du groupe B, TVA comprise | la relecture d'un syndic professionnel ou d'un comptable du pilote ; un juriste seulement si un doute reste |
 | Ouvrir l'incrément 2 | trois entretiens |
-| Fermer l'incrément 2 | l'avis écrit d'un juriste |
-| Ouvrir l'incrément 3 | une ACP pilote, et l'avis d'un comptable sur la TVA |
+| Ouvrir l'incrément 3 | une ACP pilote |
 
 ## Ce qui attend une personne
 
-| Qui | Quoi | Stories |
-|---|---|---|
-| Juriste | mandat échu, deux tiers exactement, cinquième prouvé par requête, lot suspendu dans le quorum | 6.1, 4.7, 4.3, 4.5 |
-| Juriste | son propre vote, nom dans un PV | 4.9, 3.7 |
-| Juriste | appel au nom du mandataire ou du premier inscrit ; premier exercice où la réserve est due | 5.6, 5.16, 6.31 |
-| Juriste | dossier de vente, décompte de l'ancien copropriétaire | 6.4, 6.11 |
-| Juriste | procuration déclarée ou inscrite, laquelle fait foi ; dates lues par les deux | 6.27, 6.11 |
-| Juriste | qui porte les frais extraordinaires, accord contraire | 6.13 |
-| Juriste | erreur vue après la confirmation, acte rectificatif | 6.12, 6.14 |
-| Juriste | acte appris après une clôture ; vente sans syndic en fonction | 6.19, 6.10 |
-| Juriste | charges partagées au jour de la jouissance | 6.17 |
-| Juriste | traces gardées cinq ans (question 36) | 1.15 |
-| Juriste | vente qui attend, sans syndic en fonction (question 38) | 6.10 |
-| Juriste | premiers titulaires corrigés, votes et actes d'entre-temps (question 39) | 6.20, 6.21 |
-| Juriste | erreur de recopie de l'acte de base, sur la même pièce (question 40) | 2.11 |
-| Juriste | pièce effacée alors qu'un acte la cite (question 41) | 1.21 |
-| Juriste | votes recalculés après une correction (question 16) | 4.14 |
-| Juriste | accord au courriel retiré sans écrit (question 42) ; bulletin blanc ou nul (question 43) | 4.15, 4.7 |
-| Juriste | mandat voté pour plus de trois ans (question 44) | 1.6 |
-| Juriste | liste sans coordonnées, sans syndic suivant (question 45) ; adresse pour un recommandé (question 46) | 6.3, 6.29 |
-| Juriste | effacement retenu par une désignation de mandataire, et renonciation (question 47) | 3.13, 2.5 |
-| Juriste | fin de cette désignation, et procuration déjà donnée (question 48) | 6.30, 2.5, 6.14, 6.20, 6.21 |
-| Juriste | vote entre l'acte et la confirmation (question 49) | 6.12, 6.30 |
-| Juriste | représentant d'une société, son effacement et ses annonces (question 50) | 3.13, 1.13, 1.14, 1.22, 1.33 |
-| Juriste | effacement retenu par un mandat de syndic échu (question 51) | 3.13 |
-| Comptable | égalité et dettes de la reprise, première clôture | 2.8, 2.9, 5.17 |
-| Comptable | début d'exercice, réserve minimum, TVA | 5.1, 5.16, 5.3 |
-| Comptable | ordre des dettes, renvoi, argent sans lot, avoir | 5.5, 5.7, 5.8, 5.13, 5.14, 5.21 |
-| Comptable | écart de clôture, écart des travaux | 5.9, 5.15 |
-| Comptable | partage de la vente, appel passé, erreur après la confirmation | 6.11, 6.12, 6.13, 6.14, 6.17 |
-| Comptable | acte appris après une clôture, charge à sa vraie date | 6.19 |
-| Comptable | clôture qui attend une vente ; reprise figée après une clôture ou une vente | 6.18, 2.9, 5.17, 6.16 |
-| Comptable | premiers titulaires corrigés, sans toucher au roulement (question 12) | 6.20, 6.21 |
-| Comptable | note de crédit, avant et après une clôture (question 13) | 5.20, 5.18, 6.25 |
-| Comptable | quotités mal recopiées, depuis l'exercice ouvert (question 14) | 6.26 |
-| Comptable | somme due payée sans appel (question 15) | 5.22 |
-| Comptable | avoir rendu contrôlé sans ouvrir sa pièce (question 16) | 3.6, 5.9, 5.14 |
+Le PO a trié les avis en trois groupes le 2026-12-27. Le [modèle](../../domaine/modele-de-domaine.md#qui-répond-et-quand) dit le
+groupe de chaque question, qui répond et avant quoi. Aucune question numérotée n'est dans le groupe A.
+
+- **Groupe B** : un syndic professionnel ou un comptable du pilote, avant l'usage réel de la règle. Un juriste
+  seulement si un doute reste.
+- **Groupe C** : l'ASBL, avant toute donnée réelle.
+- **Dans une story**, « à confirmer par un juriste » ou « par un comptable » se lit selon ce tri. Une question à cheval
+  sur deux groupes a une ligne dans chacun.
+- Aucune question n'a encore de réponse, et personne n'est encore nommé pour le groupe B.
+
+### Questions de droit
+
+Numéros du [modèle](../../domaine/modele-de-domaine.md#13-questions-de-droit), § 13.
+
+| Groupe | Question | Quoi | Stories |
+|---|---|---|---|
+| B | 1, 8, 14, 5 | mandat échu, deux tiers exactement, cinquième prouvé par requête, lot suspendu dans le quorum | 6.1, 4.7, 4.3, 4.5 |
+| C | 19, 4 | son propre vote, nom dans un PV | 4.9, 3.7 |
+| B | 30, 32 | appel au nom du mandataire ou du premier inscrit ; premier exercice où la réserve est due | 5.6, 5.16, 6.31 |
+| B | 10 | contenu du dossier de vente | 6.4 |
+| C | 10 | liste des participants remise au notaire | 6.5 |
+| C | 21 | décompte de l'ancien copropriétaire | 6.11 |
+| C | 34 | dates et procurations lues par le vendeur et par l'acheteur | 6.11 |
+| B | 34 | procuration déclarée ou inscrite, laquelle fait foi | 6.27 |
+| B | 24, 25 | qui porte les frais extraordinaires, accord contraire | 6.13 |
+| B | 33, 35 | erreur vue après la confirmation, acte rectificatif | 6.12, 6.14 |
+| B | 37 | acte appris après une clôture | 6.19 |
+| B | 38 | vente qui attend, sans syndic en fonction | 6.10 |
+| B | 27 | roulement à l'acte, charges partagées au jour de la jouissance | 6.11, 6.17 |
+| C | 36 | traces gardées cinq ans | 1.15 |
+| B | 39 | premiers titulaires corrigés, votes et actes d'entre-temps | 6.20, 6.21 |
+| B | 40 | erreur de recopie de l'acte de base, sur la même pièce | 2.11 |
+| C | 41 | pièce effacée alors qu'un acte la cite | 1.21 |
+| B | 41 | valeur de l'acte qui cite la pièce effacée | 1.21 |
+| B | 16 | votes recalculés après une correction | 4.14 |
+| B | 42, 43 | accord au courriel retiré sans écrit ; bulletin blanc ou nul | 4.15, 4.7 |
+| B | 44 | mandat voté pour plus de trois ans | 1.6 |
+| C | 45, 46 | liste sans coordonnées, sans syndic suivant ; adresse pour un recommandé | 6.3, 6.29 |
+| B | 46 | convocation par recommandé, sans syndic | 6.29 |
+| C | 47 | effacement retenu par une désignation de mandataire | 3.13 |
+| B | 47, 48 | fin de cette désignation, renonciation comprise, et procuration déjà donnée | 6.30, 2.5, 6.14, 6.20, 6.21 |
+| B | 49 | vote entre l'acte et la confirmation | 6.12, 6.30 |
+| C | 50 | représentant d'une société, son effacement et ses annonces | 3.13, 1.13, 1.14, 1.22, 1.33 |
+| C | 51 | effacement retenu par un mandat de syndic échu | 3.13 |
+
+Sans ligne ici, à lire dans le modèle : 2, 6, 7, 9, 12, 13, 17, 20, 22, 23, 26, 28, 29 et 31 en B ; 3, 11, 15 et 18 en C.
+
+### Questions de comptes
+
+Numéros du [modèle](../../domaine/modele-de-domaine.md#14-questions-de-comptes), § 14.
+
+| Groupe | Question | Quoi | Stories |
+|---|---|---|---|
+| B | 3, 8 | égalité et dettes de la reprise, première clôture | 2.8, 2.9, 5.17 |
+| B | 7, 8, TVA sans question | début d'exercice, réserve minimum, TVA | 5.1, 5.16, 5.3 |
+| B | 8 | ordre des dettes, renvoi, argent sans lot, avoir | 5.5, 5.7, 5.8, 5.13, 5.14, 5.21 |
+| B | 4, 8, 9 | écart de clôture, écart des travaux | 5.9, 5.15 |
+| B | 2, 8, 10 | partage de la vente, appel passé, erreur après la confirmation | 6.11, 6.12, 6.13, 6.14, 6.17 |
+| B | 11 | acte appris après une clôture, charge à sa vraie date | 6.19 |
+| B | 11 | clôture qui attend une vente ; reprise figée après une clôture ou une vente | 6.18, 2.9, 5.17, 6.16 |
+| B | 12 | premiers titulaires corrigés, sans toucher au roulement | 6.20, 6.21 |
+| B | 9, 13 | note de crédit, avant et après une clôture | 5.20, 5.18, 6.25 |
+| B | 14 | quotités mal recopiées, depuis l'exercice ouvert | 6.26 |
+| B | 15 | somme due payée sans appel | 5.22 |
+| C | 16 | pièce d'un avoir rendu, contrôlée sans l'ouvrir | 3.6, 5.9, 5.14 |
+| B | 16 | compte où rendre l'avoir | 5.14 |
+
+Sans ligne ici, à lire dans le modèle : 1, 5 et 6 en B. La lecture des relevés bancaires, sans numéro, est en C.
 
 Le PO a gardé les vingt lectures et les cinq précisions le 2026-12-26 : aucune ne l'attend plus. Leur liste est dans la
-[matrice des rôles](../matrice-des-roles.md#lectures-gardées-par-le-po). Les questions complètes sont dans le
-[modèle](../../domaine/modele-de-domaine.md), § 13 pour le juriste et § 14 pour le comptable.
+[matrice des rôles](../matrice-des-roles.md#lectures-gardées-par-le-po).
 
 ## Contrôle
 

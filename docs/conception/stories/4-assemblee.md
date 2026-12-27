@@ -1,6 +1,7 @@
 # Epic 4 : Assemblée
 
-Incrément 2. Avant de l'ouvrir : trois entretiens. Avant de le fermer : l'avis d'un juriste.
+Incrément 2. Avant de l'ouvrir : trois entretiens. Le quorum, les majorités et le PV se relisent avant leur
+usage réel : voir le [README](README.md#avant-de-commencer).
 
 Le module `assemblee` porte aussi les jugements et les litiges.
 
@@ -360,7 +361,9 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     fois ; base de `mesure` complétée des assemblées et des votes, aucune réponse ne dépasse 1 000 000 octets.
   - `@security` : Karim, comptable externe, n'atteint aucune page de séance. Défauts à remettre : cacher le lien de
     l'écran sans refuser l'appel ; rendre toutes les assemblées avec leurs votes dans une seule réponse.
-- **Attention** : l'incrément se ferme avec l'avis écrit d'un juriste sur le quorum, les majorités et le PV.
+- **Attention** : le quorum, les majorités et le PV sont dans le groupe B. Un syndic professionnel ou un
+  comptable du pilote les relit avant leur usage réel. L'incrément se ferme sans attendre cette relecture. Le nom d'une
+  personne dans un PV est dans le groupe C.
 
 ### 4.13 : Tenir une seconde séance
 - **En tant que** copropriétaire présent, **je veux** qu'une seconde séance puisse décider, **afin que** les absents ne

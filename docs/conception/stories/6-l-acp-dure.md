@@ -539,7 +539,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Note** : décidé par délégation du PO, à confirmer par un juriste. Trois cas finissent une désignation : aucun de
   ceux qui l'ont donnée n'est encore titulaire ; un seul titulaire reste, sans droit partagé ; le mandataire était
   titulaire et ne l'est plus. Une seule fonction le calcule. Un vote émis entre l'acte et la confirmation, et une
-  procuration donnée par ce mandataire, sont des questions posées au juriste. La même fin après une correction se
+  procuration donnée par ce mandataire, sont deux questions ouvertes du groupe B. La même fin après une correction se
   prouve en 6.20 et en 6.21, après un acte rectificatif en 6.14. L'ordre des titulaires est en 6.31.
 
 ### 6.16 : Revérifier un constat avant de le confirmer
