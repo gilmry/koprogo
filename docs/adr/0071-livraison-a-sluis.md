@@ -210,20 +210,43 @@ de la machine, dans un délai convenu et mesuré.** Rien n'est encore convenu, n
 
 ## Dixième amendement du 2026-12-27
 
-Décidé **par délégation du PO, à confirmer par l'ASBL** pour la durée. Il ajoute l'effacement des observations des occupants (G21, FR-021).
+Décidé **par délégation du PO**. L'ASBL confirme les durées, un juriste les trois mois (question 61). Il ajoute l'effacement des observations des occupants (G21, FR-021).
 
 1. **L'étape que Sluis lance chaque jour** pour les traces efface aussi ces textes, à leur jour ([architecture, § 9](../conception/architecture.md#effacer-les-observations-des-occupants)).
 2. **Le journal hors de la machine** porte une ligne par assemblée arrivée à ce jour, avec ou sans observation : l'assemblée et le moment.
 3. **Après une restauration**, ces lignes se rejouent, puis l'étape du jour passe. Ensuite seulement, la marque est retirée. Un texte effacé ne se lit donc plus.
-4. **Les sauvegardes elles-mêmes** gardent le texte, chiffré, jusqu'à leur propre fin. Leur durée reste à fixer.
+4. **Le jour vient de la plus tardive des échéances** : quatre mois après l'assemblée ; trois mois après le dépôt de l'acte de fin en vigueur, pour chaque litige qui
+   attaque une de ses décisions. Un litige en cours, ou remis en cours, retient le texte, sauf s'il est déjà effacé.
+5. **Le journal porte aussi** l'inscription d'un tel litige, le dépôt de sa fin ou de son jugement, l'annulation et la correction : les identifiants de l'assemblée, du litige et
+   de l'acte, la sorte de ligne et le moment. Ni partie, ni objet, ni pièce, ni jour de l'acte.
+6. **Au rejeu, ces lignes refont l'échéance**, même quand l'acte manque dans la base. Cet acte est signalé à l'exploitant, à part, pour que le syndic l'inscrive de nouveau. Il
+   reprend alors sa ligne, et le premier dépôt compte. Tant qu'il manque, l'étape du jour le redit.
+7. **Limite** : une ligne pas encore sortie au moment de la panne est perdue, comme dans le second amendement. La commande demande donc, après toute restauration, que le syndic relise ses litiges.
+8. **Les sauvegardes elles-mêmes** gardent le texte, chiffré, jusqu'à leur propre fin. Leur durée reste à fixer.
+
+| Sauvegarde d'avant l'appel : comment retenir le texte ? | Pour | Contre |
+|---|---|---|
+| Garder tous les textes jusqu'à la relecture du syndic | rien ne s'efface à tort | des textes dont le délai est passé restent, sans limite |
+| Recréer le litige | la base est complète | le journal devrait porter les parties et l'objet |
+| **Rejouer des identifiants et des moments (retenu)** | le bon délai, sans contenu au journal | le syndic inscrit l'acte de nouveau |
 
 **Tests à écrire** avec l'incrément.
 
 | Cas | Attendu | Défaut à remettre |
 |---|---|---|
 | Assemblée du 12 mars 2027, lue par qui tient la séance le 12 juillet, puis le 13 avant l'étape du jour | le texte ; puis absent | n'effacer qu'à l'étape, sans comparer à la lecture |
-| Litige « en_cours » qui attaque une décision de cette assemblée, puis jugement déposé en août | gardé le 13 juillet ; effacé à l'étape qui suit | ne pas lire `decision_attaquee` ; compter depuis l'assemblée après le jugement |
+| Litige en cours qui attaque une décision de cette assemblée, puis jugement déposé le 15 novembre 2027 | gardé le 13 juillet ; gardé le 15 février 2028 ; effacé le 16 | ne pas lire `decision_attaquee` ; effacer à l'étape qui suit le jugement |
+| À la place du jugement, désistement du 3 novembre déposé le 15 | les mêmes jours | compter depuis le jour du désistement |
+| Jugement déposé le 1er avril, puis le 1er juin 2027 : un test chacun | dernier jour le 12 juillet ; le 1er septembre | oublier les quatre mois ; prendre la première échéance |
+| Appel inscrit le 10 janvier 2028, son jugement déposé le 2 octobre | gardé le 2 janvier 2029 ; effacé le 3 | ne regarder que le premier litige |
+| Appel inscrit le 15, puis le 16 février 2028, avant l'étape du jour : un test chacun | retenu ; puis effacé quand même | ne comparer qu'à l'étape |
+| Fin corrigée le 1er décembre 2027 ; fin annulée avant, puis après l'effacement | dernier jour le 1er mars 2028 ; retenu ; ne revient pas | garder le premier dépôt ; ne pas retenir un litige remis en cours |
+| Jugement déposé le 30 novembre 2027 | dernier jour le 29 février 2028 | déborder sur mars |
 | Litige contre une décision d'une autre assemblée | effacé le 13 juillet | retenir pour tout litige de l'ACP |
-| Sauvegarde d'avant l'effacement, puis d'avant le jugement, restaurées | effacé avant la réouverture, les deux fois | n'appliquer que la date ; retirer la marque avant l'étape |
+| Sauvegarde d'avant l'effacement, restaurée après | effacé avant la réouverture | n'appliquer que la date ; retirer la marque avant l'étape |
+| Sauvegarde d'avant l'appel, restaurée après le premier délai | texte gardé, appel signalé pour le syndic ; inscrit de nouveau, il reprend sa ligne | n'écrire au journal que l'effacement ; ajouter une seconde ligne qui retient toujours |
+| Sauvegarde d'avant la fin, puis d'avant sa correction, puis d'avant son annulation | délai du premier dépôt ; de la correction ; retenu ; l'acte manquant est signalé chaque fois | repartir du nouveau dépôt ; suivre la base seule |
+| Acte manquant, jamais inscrit de nouveau | redit chaque jour, par ses identifiants, sans nom ni objet | ne le dire qu'une fois |
+| Le même journal rejoué deux fois | les mêmes échéances | ajouter les lignes sans les comparer |
 | Assemblée sans observation arrivée à ce jour | la même ligne au journal | n'écrire que s'il y avait un texte |
 | Texte effacé, lecture au 12 mars | absent, sans le dire | garder un historique de la table |

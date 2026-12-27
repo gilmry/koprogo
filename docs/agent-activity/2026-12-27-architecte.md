@@ -145,3 +145,14 @@
 - **Observations** : effacées par l'étape du jour, et de nouveau après une restauration ([ADR 0071](../adr/0071-livraison-a-sluis.md#dixième-amendement-du-2026-12-27)).
 - **Gate** : deux contrôles, `seance_mal_gardee` et `mes_donnees_mal_dites`, écrits rouges d'abord. Le calcul d'un vote couvre aussi la majorité absolue.
 - **Pas fait** : le PO n'a pas répondu à P-1 à P-6. Ni modèle, ni PRD, ni story, ni maquette touchés. Rien n'est poussé.
+
+## Dixième passe : la fin d'un litige et le délai de trois mois
+
+- **Autorisé par** : la session principale. Base : `c99168f6`. Choix décidés par délégation du PO.
+- **Contrat** : la fin sans jugement s'inscrit, se remplace et s'annule par la route des litiges. Un jugement remplace une fin, et se corrige avec `remplace`. `fins` et
+  `jugements` se lisent avec le litige ([ADR 0068](../adr/0068-contrat-d-api-materialise.md#vingt-deuxième-amendement-du-2026-12-27)). Toujours 80 points d'API, aucun droit de plus.
+- **Partie adverse** : ni pièce, ni marque, ni avertissement, dans toutes les sorties. Le dossier de vente ne les montre à personne.
+- **Observations** : la plus tardive des échéances, et le bon délai après une restauration ([ADR 0071](../adr/0071-livraison-a-sluis.md#dixième-amendement-du-2026-12-27)).
+- **ADR 0067** : le statut dit que le troisième amendement attend la signature du PO.
+- **Gate** : un contrôle, `litiges_mal_dits`, écrit rouge d'abord, puis éprouvé par onze défauts remis.
+- **Pas fait** : ni modèle, ni PRD, ni story, ni maquette, ni fiche des données personnelles touchés. Rien n'est poussé.

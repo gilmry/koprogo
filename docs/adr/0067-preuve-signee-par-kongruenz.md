@@ -1,7 +1,7 @@
 # ADR 0067 : la preuve est signée avec Kongruenz, dans la même transaction
 
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ». Les trois amendements du
-  2026-12-27 sont décidés par délégation
+  2026-12-27 sont décidés par délégation. Le troisième attend encore la signature du PO
 - **Date**: 2026-12-24
 - **Irréversible** : oui, le format de la chaîne, dès la première donnée réelle
 - **Track**: Software / Security

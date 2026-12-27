@@ -5,7 +5,7 @@
   délégation, sauf D11 et D13 dans le premier, décidées par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
-  Le quatorzième dit ce que le PO a retiré. Du quinzième au vingt et unième, du 2026-12-27, ils sont décidés
+  Le quatorzième dit ce que le PO a retiré. Du quinzième au vingt-deuxième, du 2026-12-27, ils sont décidés
   par délégation ; le dix-septième suit deux décisions du PO
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
@@ -557,3 +557,49 @@ Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD 
 | Vote sans droit : pour, contre, abstention, blanc | `sans_droit` de même forme les quatre fois ; `nommes` pour contre et abstention | ajouter le choix |
 | « Toutes mes données » de qui a tenu la séance, avant puis après le PV | phrases ; puis acte, cas et moment | rendre une liste vide ; garder la phrase |
 | Litige qui cite la décision d'une autre ACP | 404, comme tout objet d'une autre ACP | ne pas vérifier l'ACP |
+
+## Vingt-deuxième amendement du 2026-12-27
+
+Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD sur la fin d'un litige (C15, G15, G21, FR-027). Toujours **80 points d'API**, aucun droit de plus.
+
+1. **`POST /acps/{acp}/litiges` prend trois formes** : un litige, sa fin sans jugement (`FinDeLitigeDemande`), l'annulation d'une fin (`AnnulationDeFinDemande`). Une fin se
+   corrige par une autre, avec `remplace` (A2). Seul le syndic inscrit, comme avant.
+2. **Sans pièce** : le même avertissement, « action_en_justice », « aucune_piece », et la marque « sans pièce ».
+3. **Deux refus, cas 4** : jour à venir, 422 « jour_a_venir » ; litige déjà terminé, 409 `etat_change`, « litige_termine ». Une fin qui n'est plus en vigueur ne s'annule
+   ni ne se remplace : 409 `etat_change`.
+4. **En lecture** : `issue` a une valeur de plus, « termine_sans_jugement ». `fins` et `jugements` montrent chaque acte, avec son jour, son dépôt, son état, et celui qui le remplace.
+5. **Un jugement** est toujours accepté sur un litige terminé sans jugement, et remplace sa fin. `remplace` corrige un jugement inscrit par erreur, sur la même
+   décision ou le même litige. L'administratrice ne cite ainsi qu'un jugement qu'elle a inscrit ; tout autre : 404. Sur un litige déjà jugé, sans `remplace` : 409 `etat_change`,
+   la même réponse pour tous.
+6. **La partie adverse** ne reçoit ni `pieces`, ni `mentions`, ni `avertissements`, sur le litige, sa fin et ses jugements. La liste est lue par la machine, `x-partie-adverse`. La
+   réponse a la même forme, que ces éléments existent ou non. Ils manquent toujours dans le dossier de vente.
+
+| Où écrire la fin d'un litige ? | Pour | Contre |
+|---|---|---|
+| Une route neuve | un seul corps par route | dépasse les 80 points d'API |
+| `POST /acps/{acp}/jugements` | tout ce qui finit un litige au même endroit | ouverte à l'administratrice, et exige une pièce |
+| **`POST /acps/{acp}/litiges` (retenu)** | mêmes personnes, même avertissement, même acte de départ | trois formes à distinguer |
+
+| Que rendre à la partie adverse ? | Pour | Contre |
+|---|---|---|
+| Une phrase « élément non montré » | clair | dit qu'il y a quelque chose |
+| Des listes vides | forme fixe | fausses, si une pièce existe |
+| **Les champs absents, toujours (retenu)** | la même forme dans tous les cas | l'écran ne peut pas dire pourquoi |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Désistement daté d'hier, d'aujourd'hui, de demain, à 0 h 30 heure de Bruxelles | accepté, accepté, 422 « jour_a_venir » | comparer en temps universel ; ne pas comparer |
+| Seconde fin ; fin après un jugement | 409, « litige_termine » ; le litige ne change pas | ne regarder que les fins ; ne regarder que les jugements |
+| Fin annulée, puis nouvelle fin | « en_cours », puis « termine_sans_jugement » ; les deux se lisent | effacer la fin annulée ; garder le litige terminé |
+| Annuler ou remplacer une fin déjà annulée, remplacée, ou remplacée par un jugement | 409 `etat_change` | ne pas relire l'état dans la transaction |
+| Deux fins envoyées en même temps ; une fin et un jugement en même temps | une seule fin en vigueur ; le jugement en vigueur dans les deux ordres | lire hors du verrou |
+| Jugement déposé par le syndic, puis par l'administratrice, sur un litige terminé sans jugement | accepté ; la fin est remplacée ; les parts suivent le jugement | refuser ; laisser la fin en vigueur |
+| La même demande de l'administratrice, sur un litige en cours, puis terminé sans jugement | deux réponses de même forme, sans rien du litige | dire que la fin est remplacée |
+| `remplace` de l'administratrice sur un jugement du syndic, puis sur un identifiant inconnu | le même 404 | dire « ce n'est pas le vôtre » |
+| Litige et fin avec pièce, puis sans, lus par la partie adverse, copropriétaire puis membre du conseil | la même forme, sans aucun champ de `x-partie-adverse` | rendre une liste vide ; ne filtrer que le litige ; ne regarder que le titre |
+| La même personne : liste des pièces, ouverture d'une pièce de la fin déposée sans `litige`, dossier d'une passation, réponse rejouée | rien ; 404 ; rien ; rien | ne filtrer que `GET /litiges` ; ne suivre que le champ `litige` de la pièce |
+| Dossier d'une vente dont le vendeur est la partie adverse | ni partie adverse, ni pièce, ni marque, ni avertissement | rendre le litige tel que le syndic le lit |
+| Fin inscrite, annulée, remplacée | aucune annonce, et aucune part ne change | annoncer comme une action |
+| Fin inscrite par la copropriétaire, puis par l'administratrice ; litige d'une autre ACP | 403, 403, 404 | ne garder que la forme « litige » |

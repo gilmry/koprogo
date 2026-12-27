@@ -189,7 +189,7 @@ correction des premiers titulaires ne la fige pas (C8).
 | Lire le registre des décisions | `GET /acps/{acp}/decisions` | oui | oui | oui | oui | oui | confié | non | oui |
 | Inscrire un jugement | `POST /acps/{acp}/jugements` | non | non | non | oui | non | non | oui | non |
 | Lire les litiges | `GET /acps/{acp}/litiges` | partiel | oui | oui | oui | non | non | non | oui |
-| Inscrire un litige | `POST /acps/{acp}/litiges` | non | non | non | oui | non | non | non | non |
+| Inscrire un litige, ou sa fin sans jugement | `POST /acps/{acp}/litiges` | non | non | non | oui | non | non | non | non |
 
 - **Partiel, pour préparer, convoquer et tenir la séance** : sans syndic, le conseil, à défaut le
   président de la dernière assemblée, à défaut un cinquième des quotités. La personne qui a convoqué
@@ -220,10 +220,10 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Savoir à qui remettre le PV sur papier** : le syndic et le conseil voient le nom et le lot, sans adresse. Sans syndic, la
   personne qui a convoqué aussi, jusqu'au PV transmis, avec la même borne que les noms (S4, M21).
 - **Inscrire un jugement** : le syndic, ou l'administratrice. Elle désigne la décision par sa date et son
-  rang, ou le litige par son numéro de rôle, sans lire ni l'un ni l'autre (A7).
+  rang, ou le litige par son numéro de rôle, sans lire ni l'un ni l'autre (A7). La réponse ne dit pas si le litige avait déjà une fin sans jugement (C15).
 - **Partiel, pour les litiges** : tous savent qu'un litige existe. La correspondance avec l'avocat reste cachée à la partie
-  adverse, même membre du conseil, et sous tout autre titre. L'écran le dit à tous par une même phrase ; la réponse ne dit pas
-  qu'une pièce manque (C15).
+  adverse, même membre du conseil, et sous tout autre titre. L'écran le dit à tous par une même phrase. La partie adverse lit la fin du litige et son jour, mais
+  ni pièce, ni marque « sans pièce », ni trace d'avertissement : la réponse ne dit pas qu'une pièce existe ou manque (C15).
 - Voter n'est pas une action de l'écran en 0.1.0. Le vote se donne en séance, et la personne qui la
   tient le note.
 

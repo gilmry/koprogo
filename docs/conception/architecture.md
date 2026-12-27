@@ -126,6 +126,9 @@ Le sens des dépendances ([ADR 0064](../adr/0064-socle-et-decoupage-du-noyau.md)
 - **Le litige est dans `assemblee`.** Un jugement y produit les effets d'une décision (A7, FR-026). `comptes` y lit
   l'issue du procès et les personnes dispensées des frais (C14, FR-027) ; `dossier` y lit la partie adverse, à qui il
   cache la correspondance (C15).
+  - **Ce qui met fin à un litige** : un jugement, ou une fin sans jugement, désistement ou accord. Un seul acte en vigueur au plus. `issue` s'en
+    déduit et ne s'écrit jamais à part. Un acte annulé ou remplacé reste lisible (A2).
+  - **Une fin sans jugement** ne change la part de personne : `comptes` ne suit que le jugement (C14).
 - **Une vente se joue dans `dossier`**, qui demande deux actes : à `comptes` le décompte (C8, C13) et les appels qui
   changent de mains, à `statuts` le nouveau titulaire, une fois l'acte confirmé. Chaque module écrit ses propres actes. Aucun
   ne connaît la vente.
@@ -242,6 +245,15 @@ d'API par point d'API.
   - **Une seule fonction** compose ces éléments, pour toutes les sorties : lecture, lecture à une date passée, réponse rejouée, dossier remis, export.
     Ils n'entrent dans aucune annonce, aucun journal, aucun document.
   - **Absent, sans le dire** : le champ manque, comme s'il n'y avait rien. Ni marque, ni compte, ni phrase.
+- **Ce que la partie adverse d'un litige ne lit pas** (C15, § 13, règle 7 du modèle). (Décidé par délégation du PO)
+  - Les pièces, la marque « sans pièce » et la trace d'avertissement, sur le litige, sa fin et ses jugements. La liste est `x-partie-adverse` du contrat.
+  - **Qui** : la personne, sous tous ses titres, même si elle a inscrit l'acte. Une pièce citée par le litige, sa fin ou son jugement est une pièce du litige.
+  - **Une seule fonction** compose un litige, pour toutes les sorties : lecture, lecture à une date passée, réponse rejouée, dossier remis, export. La liste
+    des pièces et l'ouverture d'une pièce suivent la même règle : absente de la liste, et 404.
+  - **Dossier de vente** : ces champs et `partie_adverse` y manquent toujours, car le dossier va au vendeur et à l'acheteur.
+  - **Preuve** : le rang, le type et la date, comme pour tout acte fermé au lecteur. Une fin a le type « action_en_justice ».
+  - **« Toutes mes données »** : chacun y lit les avertissements que lui-même a lus, et aucun autre (FR-045).
+  - **Annonces** : aucune ne dit si une pièce existe. La fin d'un litige ne s'annonce pas.
 - **Copropriétaire qui a vendu** : son titre est clos. Il n'ouvre plus qu'une lecture, son décompte arrêté à l'acte
   (C8). Le service d'accès délivre un accès réduit à ce seul cas d'usage.
 - **Personne remplacée par une correction des premiers titulaires** : elle n'a plus de titre pour ce lot, donc aucun accès par
@@ -1123,7 +1135,7 @@ qu'elle existe. Une fois connecté, on compte par personne et par ACP, jamais pa
      trente jours, lue à l'envoi de la convocation, ne revient pas au résultat ; qui ne l'a pas lue la lit là (G14).
      **Sur une route qui crée**, l'objet n'existe pas encore : l'avertissement est toujours rendu. (Décidé par délégation du PO)
   9. **La trace** est dans l'acte, `avertissements` : le cas, ce qui a été montré, le moment. Elle se lit par qui lit déjà l'acte, sauf quatre
-     situations du résultat d'un vote ([« Qui peut quoi »](#qui-peut-quoi)). D'un avertissement groupé, elles seules se retirent ; s'il n'en reste
+     situations du résultat d'un vote, et sauf la partie adverse d'un litige ([« Qui peut quoi »](#qui-peut-quoi)). D'un avertissement groupé, elles seules se retirent ; s'il n'en reste
      aucune, l'avertissement entier est absent. La personne qui a lu est gardée en base et montrée à personne d'autre qu'elle,
      dans « toutes mes données ». Le cas, ce qui a été montré et le moment entrent dans le contenu haché de l'acte. L'identifiant de la personne
      n'y entre pas ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#second-amendement-du-2026-12-27)). (Décidé par délégation du PO)
@@ -1141,7 +1153,8 @@ qu'elle existe. Une fois connecté, on compte par personne et par ACP, jamais pa
   - le fichier des licences tierces, et le texte « aide, pas garantie » du PRD.
 - **Vos données** : l'écran affiche les textes de `GET /moi/donnees`. Il n'en écrit aucun.
 - Le texte « La correspondance avec l'avocat n'est pas ouverte à la partie adverse » est une phrase fixe de l'écran, sur
-  chaque litige. La réponse ne dit jamais qu'une pièce manque (C15).
+  chaque litige. La réponse ne dit jamais qu'une pièce existe ou manque : ni pièce, ni marque, ni avertissement, fin et jugements compris (C15).
+  L'écran n'ajoute rien quand ces champs manquent.
 - Textes français dans des fichiers à part. Clavier, 360 px, WCAG 2.1 AA, page sous 300 Ko.
 - Le jeton d'un lien (activation, vente) est après `#` dans l'adresse de la page : le navigateur ne l'envoie ni au
   serveur, ni dans `Referer`. Le contrat le porte encore dans `GET /liens/{jeton}` : le serveur et l'entrée le masquent
@@ -1230,11 +1243,12 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Coordonnées à inscrire, d'un titre ou d'une vente à confirmer | confidentiel | oui | base | oui, clé de l'ACP ; effacées à la confirmation, au remplacement du constat, ou après quatre-vingt-dix jours |
 | Noms cités sans compte : fournisseur, mandataire d'un jour, partie adverse | interne à l'ACP | oui | base | oui, clé de l'ACP |
 | Bulletins notés en séance | confidentiel | oui, par identifiant | base | non ; montrés à qui tient la séance jusqu'au PV transmis, puis à chacun le sien |
-| Observations des occupants (`observations_des_occupants`) | confidentiel, à qui tient la séance jusqu'au PV transmis | possible : texte libre | base, table à part, sans historique | oui, clé de l'ACP ; effacées quatre mois après l'assemblée, ou à la fin du procès |
+| Observations des occupants (`observations_des_occupants`) | confidentiel, à qui tient la séance jusqu'au PV transmis | possible : texte libre | base, table à part, sans historique | oui, clé de l'ACP ; effacées quatre mois après l'assemblée ou, si une décision est attaquée, trois mois après le dépôt de ce qui met fin au litige, si c'est plus tard |
+| Litiges qui attaquent une décision (`litiges_et_observations`) | interne : aucune route ne la montre | non : des identifiants et des moments | base | non ; suit la vie du litige |
 | Résultat avec les voix sans droit | confidentiel, à qui tient la séance jusqu'au PV transmis | non | calculé, jamais gardé | sans objet |
 | Annonces | interne à l'ACP | identifiants | base | non |
 | Écritures correctives et leurs lignes (`ecritures_correctives`, `lignes_correctives`) | confidentiel | oui, par identifiant | base | non : il faut les calculer |
-| Avertissements lus (`avertissements_lus`) | comme l'acte qui les porte, sauf quatre situations d'un vote ; l'identifiant n'est montré à personne d'autre | un identifiant, hors de la preuve | base | non |
+| Avertissements lus (`avertissements_lus`) | comme l'acte qui les porte, sauf quatre situations d'un vote et la partie adverse d'un litige ; l'identifiant n'est montré à personne d'autre | un identifiant, hors de la preuve | base | non |
 | Moment d'ouverture d'un accès (`acces_ouvert_le`) | interne à l'exploitation | oui | base | non |
 | Trace de la commande du serveur (`gestes_du_serveur`) | interne à l'exploitation | un identifiant ; motif libre | base | non ; lue par l'exploitant seul |
 | Trace des gestes sur une fiche (`gestes_sur_les_fiches`) | interne à l'exploitation | deux identifiants, et ceux des homonymes montrés ; motif libre | base | non ; lue par l'exploitant seul |
@@ -1461,9 +1475,21 @@ G21, FR-021. (Décidé par délégation du PO, à confirmer par l'ASBL)
 - **Qui efface** : l'étape que Sluis lance chaque jour, celle des traces. Personne ne le demande, et aucune route ne le fait.
 - **Quand** : le lendemain du jour, quatre mois après l'assemblée, où le texte se lit encore. Assemblée du 12 mars 2027 : lisible le 12 juillet, effacé le 13,
   à l'heure de Bruxelles. La lecture compare aussi le jour : elle n'attend pas l'étape.
-- **Un procès retient l'effacement** : un litige de l'ACP dont `decision_attaquee` est une décision de cette assemblée, et dont `issue` est « en_cours ». Le
-  procès finit par le jugement déposé avec ce litige (`POST /acps/{acp}/jugements`). À plusieurs litiges, le dernier compte. L'étape suivante efface.
-  Un procès que personne n'inscrit ne retient rien. Un texte effacé ne revient pas, même si un litige s'inscrit ensuite.
+- **Si une décision est attaquée** : chaque litige dont `decision_attaquee` est une décision de cette assemblée donne sa propre échéance. La plus tardive
+  compte, et jamais avant les quatre mois. (Décidé par délégation du PO, à confirmer par un juriste : question 61)
+
+  | Le litige | Ce qu'il donne |
+  |---|---|
+  | en cours, ou remis en cours par une fin annulée | le texte est retenu, sans date |
+  | terminé, avec ou sans jugement | trois mois après le **dépôt** de l'acte en vigueur, correction comprise, à l'heure de Bruxelles. Pas après le jour de l'acte |
+  | inscrit, ou remis en cours, après le dernier jour | rien : le texte est perdu, même si l'étape du jour n'est pas encore passée |
+
+  Un mois plus court finit à son dernier jour : déposé le 30 novembre 2027, dernier jour le 29 février 2028. Un appel est un litige de plus, qui cite la même
+  décision. Un procès que personne n'inscrit ne retient rien.
+- **Exemples**, pour l'assemblée du 12 mars 2027 : jugement ou désistement déposé le 15 novembre 2027, dernier jour le 15 février 2028. Appel inscrit le 10
+  janvier 2028, jugement déposé le 2 octobre, dernier jour le 2 janvier 2029. Jugement déposé le 1er avril 2027, dernier jour le 12 juillet 2027.
+- **D'où vient l'échéance** : de `litiges_et_observations`, une ligne par litige qui cite une décision : l'assemblée, le litige, le moment de son inscription, le
+  moment du dépôt de l'acte en vigueur s'il y en a un. Elle s'écrit dans la transaction de l'acte. L'étape du jour et la lecture ne regardent qu'elle.
 - **Ce qui part** : la ligne entière. Elle n'est dans aucun acte, aucun PV, aucun contenu haché : aucune preuve ne change.
 - **La trace** : une ligne au journal des gestes pour chaque assemblée arrivée à ce jour, qu'elle ait eu une observation ou non. L'assemblée et le moment, rien d'autre.
 
@@ -1486,6 +1512,7 @@ Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé h
 | courriel changé | la fiche n'en a plus, et son compte n'est plus ouvert. L'administratrice en saisit un autre ; pour une administratrice, la commande |
 | second facteur retiré par la commande | refait |
 | observations d'une assemblée effacées | effacées de nouveau. L'étape du jour passe aussi avant que la marque soit retirée |
+| litige qui attaque une décision : inscrit, terminé, fin annulée ou remplacée | l'échéance du texte est refaite, avec les moments du journal. L'acte absent de la base est dans la liste, à part, pour le syndic |
 | administratrice ajoutée, son adresse corrigée, pièce retirée, nom corrigé | dans la liste de l'exploitant |
 | geste sur une fiche | dans la liste, pour l'administratrice |
 | lecture de la pièce d'un acte de base à valider | rien à refaire : la ligne reste |
@@ -1504,16 +1531,28 @@ changé se note, il ne se lit pas.
    - les fiches modifiées depuis la sauvegarde : il les transmet à l'administratrice, qui refait les gestes utiles, au
      besoin après la réouverture ;
    - **à part, les gestes qui visent une personne effacée depuis** : « personne effacée, rien à refaire ». Ils ne sont proposés ni à
-     l'exploitant, ni à l'administratrice. La liste se fait après le rejeu, donc avec tous les effacements connus.
+     l'exploitant, ni à l'administratrice. La liste se fait après le rejeu, donc avec tous les effacements connus ;
+   - **à part aussi, les litiges, fins, jugements et corrections que la base ne connaît pas**, par identifiants et moments. L'exploitant les transmet au syndic,
+     qui les inscrit de nouveau, au besoin après la réouverture. Ils ne retiennent pas la marque.
 5. **Marque retirée** : aussitôt, si la liste ne porte aucun geste de la commande à refaire. Sinon, l'exploitant les refait, puis le
    confirme à la commande, qui retire la marque. Un geste signalé à part ne la retient pas.
 6. **Refaire un geste cite sa ligne dans la liste.** Tant que la marque est là, la commande n'ajoute une administratrice que pour une ligne à
    refaire. Une ligne signalée à part est refusée, « fiche_effacee » : aucune fiche, neuve ou non, n'y reçoit cette qualité.
 
+**Le bon délai des observations après une restauration** (G21) :
+
+- Sauvegarde d'avant l'appel : sa ligne retient le texte, même si le litige n'est pas encore inscrit de nouveau.
+- Sauvegarde d'avant une fin ou un jugement : les trois mois partent du premier dépôt, écrit au journal. L'inscrire de nouveau ne les allonge pas.
+- Sauvegarde d'avant une fin annulée ou corrigée : le texte est retenu, ou suit le dépôt de la correction.
+- Un acte inscrit de nouveau reprend la ligne laissée sans acte : même décision pour un litige, même litige pour une fin ou un jugement, la plus ancienne d'abord.
+- Une ligne sans acte ne s'oublie pas : l'étape du jour la redit au journal du serveur, par ses identifiants, tant que l'acte manque ou que le texte existe.
+- Un texte effacé avant la panne se réefface par sa propre ligne, dans l'ordre des rangs. Un litige inscrit ensuite ne le rend pas.
+
 Une fermeture rejouée efface l'accès et le téléphone. L'adresse vérifiée n'est pas dans le journal : la fiche est donc dans
 la liste. **Limite de la 0.1.0** : une ligne pas encore sortie au moment de la panne est perdue avec la machine. Un effacement qui a répondu « Réussi »
 n'échappe à cette perte que si Sluis garde le journal et la liste des clés détruites hors de la machine, dans un délai convenu et mesuré. Ce délai n'est
-pas encore convenu ([ADR 0071](../adr/0071-livraison-a-sluis.md#neuvième-amendement-du-2026-12-26)). Chaque jour, le
+pas encore convenu ([ADR 0071](../adr/0071-livraison-a-sluis.md#neuvième-amendement-du-2026-12-26)). Un litige ou une fin dont la ligne est perdue ne peut
+pas être signalé : le syndic relit ses litiges après toute restauration, et la commande le demande à l'exploitant. Chaque jour, le
 journal du serveur dit le dernier rang : une fin coupée se voit au jour près.
 
 ## 10. Menaces
@@ -1605,7 +1644,7 @@ Le code parle la langue du [modèle](../domaine/modele-de-domaine.md), en franç
 | Acte de base, lot, quotité | `ActeDeBase`, `Lot`, `Quotite` | `actes_de_base`, `lots` |
 | Détention | `Detention` | `detentions` |
 | Assemblée, point, décision | `Assemblee`, `Point`, `Decision` | `assemblees`, `points`, `decisions` |
-| Jugement, litige | `Jugement`, `Litige` | `decisions`, `litiges` |
+| Jugement, litige, fin sans jugement | `Jugement`, `Litige`, `FinDeLitige` | `decisions`, `litiges` |
 | Compte de l'ACP | `CompteAcp` | `comptes_acp` |
 | Roulement permanent, frais extraordinaires | `RoulementPermanent`, `FraisExtraordinaires` | calculés |
 | Constat de vente, ou de correction des premiers titulaires | `ConstatDeVente`, `ConstatDeCorrection` | `constats_de_vente` |
@@ -1683,7 +1722,7 @@ des questions du modèle : « droit » pour le § 13, « comptes » pour le § 1
 | P-5 : comment traiter une demande de limitation. Manque : la procédure, écrite | PO, puis l'ASBL | toute donnée réelle |
 | P-6 : le motif reste-t-il exigé pour demander un effacement ? Manque : la réponse. Il est exigé d'ici là | PO, puis l'ASBL | toute donnée réelle |
 | Les autres durées non fixées de `GET /moi/donnees`, la base de chaque sorte, la durée des observations des occupants | l'ASBL | toute donnée réelle |
-| Le procès continue en appel, après un premier jugement : l'observation se garde-t-elle ? (G15, G21) | groupe C | toute donnée réelle |
+| Observations, décision attaquée : trois mois après le dépôt suffisent-ils pour qu'un appel s'inscrive ? (G21, question 61). Trois mois d'ici là, par délégation du PO | un juriste | toute donnée réelle |
 | Mentions légales de la page « à propos » | l'ASBL | toute donnée réelle |
 | Délais d'une demande lente, parts, réserves, débit, seuils de l'appareil reconnu, réglage d'Argon2id au-dessus du minimum | mesure | la première recette |
 | Bibliothèques des documents : Typst et rust_xlsxwriter, à essayer | l'essai dans la story qui fait le premier document | cette story |
