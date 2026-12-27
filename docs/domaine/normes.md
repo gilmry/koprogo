@@ -177,10 +177,10 @@ Aucune ne se code comme obligation avant lecture du texte officiel.
 |---|---|---|
 | Arrêtés du 12 juillet 2012 et du 18 avril 2013 | Plan comptable des ACP | Lus à la source le 2026-12-24 : voir le § 4 |
 | AR du 15 mars 2017 | Inscription du syndic, bénévole compris, sur la fiche de l'ACP à la Banque-Carrefour | Sources secondaires concordantes ([Homegrade](https://homegrade.brussels/fiches-infos/copropriete-enregistrement-association-souscription-assurances), [Partena](https://www.partena-professional.be/fr/node/22376)). Dérogations et sanctions à vérifier |
-| Agréation du syndic professionnel, et dispense du copropriétaire bénévole | Qui doit être agréé, à quelles conditions | Sources secondaires seulement ([ARAG](https://www.arag.be/medien/pdf/votre_brochure_copropriété_arag.pdf)) |
-| AR du 29 juin 2018 | Déontologie de l'agent immobilier : conservation, transmission, comptes | À lire |
+| Agréation du syndic professionnel, et dispense du copropriétaire bénévole | Qui doit être agréé, à quelles conditions | Loi du 11 février 2013, article 5, §§ 1 et 3, lue le 2026-12-27 dans la [copie de l'IPI](https://www.ipi.be/media/1778/download?inline=1), version de février 2024 |
+| [AR du 20 juillet 2026](https://www.ejustice.just.fgov.be/eli/arrete/2026/07/20/2026006656/moniteur) | Déontologie de l'agent immobilier : conservation, transmission, comptes | Lu à la source le 2026-12-27, articles 10, 44, 80 à 89 et 95. Il abroge l'AR du 29 juin 2018 depuis le 1er octobre 2026. Le syndic agréé garde les pièces dix ans après sa décharge (88) : voir la [fiche de conformité](../conception/conformite.md) |
 | Règlement (UE) 2016/679 (RGPD) | Droits des personnes, registre, sous-traitance, violation | Articles 2, 5, 6, 7, 9 et 17 lus le 2026-12-24 pour l'économie circulaire (§ 4). Le reste : à relire article par article avec la conception |
-| Loi du 18 septembre 2017 | Anti-blanchiment, pour les syndics professionnels | À lire, sans doute hors noyau |
+| [Loi du 18 septembre 2017](https://www.ejustice.just.fgov.be/eli/loi/2017/09/18/2017013368/justel) | Anti-blanchiment | Article 5, § 1, 30° lu à la source le 2026-12-27 : il vise l'intermédiaire et le régisseur, pas le syndic |
 | Taux d'intérêt légal | Retards de paiement | À relire chaque année, à inscrire avec sa date |
 
 ## 4. Normes lues pour après la 0.1.0
