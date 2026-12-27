@@ -187,3 +187,14 @@
 - **FR-040, FR-043, FR-046, section 3** : ce que la partie adverse et le dossier de vente ne montrent pas (C15).
 - **FR-041** : ce que « intacte » prouve, et ce que la preuve dit de la dernière entrée.
 - Modèle, contrat et stories ne changent pas. Rien n'est poussé.
+
+## Treizième passe : fin d'un titre de syndic à deux, charge d'un procès
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `d8ac53d9`
+- **FR-004, FR-006, FR-045, FR-046** : toute fin d'un titre de syndic avant son terme se prépare et se confirme à deux, quel que soit le motif (T10).
+  Une société syndic qui change de représentant suit la même voie (T8).
+- **FR-027, FR-032, FR-040** : une charge peut citer son litige. Elle seule suit le jugement (C14, C15).
+- **FR-041** : une preuve rompue donne le rang et la date, à tous ses lecteurs.
+- **FR-046** : exception au retrait d'une pièce, pour une pièce faite pour ce litige.
+- **pertinence-des-tests.md** : C14 reste un trou, plus étroit.
+- Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.

@@ -559,31 +559,60 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       titre de commissaire : c'est refusé (cas 1). (Décidé par délégation du PO)
     - Une décision « refusée selon le PV » ne prépare aucun titre, et ne met fin à aucun mandat. (Déduit du
       modèle, G9)
+  - **Fin d'un titre de syndic avant son dernier jour : à deux.** Une seule voie, quel que soit le motif :
+    révocation avec ou sans quorum, jugement, démission, décès, dissolution de la société syndic, erreur de
+    saisie ou autre. Une administratrice prépare la fin, une autre la confirme. Inscrite par une seule
+    personne, elle est refusée (cas 5). Un mandat qui arrive à son terme n'a rien à inscrire (FR-008). La
+    fin des autres titres ne change pas : Sofia les clôt seule. (Décidé par délégation du PO)
+    - **Qui ne confirme pas** (cas 5) : qui a préparé la fin, tenu la séance, déposé son PV ou la requête ;
+      le syndic en place, même administrateur ; la personne élue à sa place ; le représentant de l'un ou de
+      l'autre. Le syndic en place, s'il est administrateur, peut préparer sa propre fin : une autre personne
+      la confirme. (PO, 2026-12-27, pour le second administrateur et le syndic en place, après une décision
+      « sans quorum » ou « adoptée selon le PV » ; le reste est décidé par délégation du PO)
+    - **Ce que lit qui confirme** : le motif, le jour dit et la sorte de pièce. Le PV signé se lit comme
+      pour un titre. (Décidé par délégation du PO)
+    - **Dernier jour** : celui de la confirmation, compté en entier, ou le jour dit par la pièce s'il vient
+      plus tard. Jamais après le terme du mandat. Rien n'est rétroactif : d'ici là, le titre et ses
+      délégations gardent leurs pouvoirs, et ce qui a été fait reste. Le jour dit par la pièce se garde à
+      côté. (Décidé par délégation du PO, à confirmer par un juriste : questions 54 et 57)
+    - **Jour dit par la pièce**, selon le motif. Révocation par l'assemblée, avec ou sans quorum : le jour
+      voté. Révocation par un juge : le jour fixé par le jugement. Démission : le jour où elle prend effet,
+      selon la lettre. Décès, dissolution : le jour du décès, de la dissolution. Erreur de saisie : aucun,
+      c'est le jour de la confirmation. (Décidé par délégation du PO, à confirmer par un juriste)
+    - **Titre pas encore commencé** : si sa fin est confirmée avant son premier jour, il ne commence pas.
+      (Décidé par délégation du PO)
+    - **Décès.** Jusqu'à la confirmation, KoproGo ne change rien de lui-même : le titre reste inscrit, et
+      personne n'agit au nom de la personne décédée. (Décidé par délégation du PO)
+    - **Jugement.** Une seule personne l'inscrit (FR-026). La fin du titre qu'il décide se prépare et se
+      confirme à deux. (Décidé par délégation du PO)
+    - **Sans confirmation**, le mandat continue. L'ACP est prévenue de l'attente au bout de deux jours,
+      comme pour un titre. Une autre administratrice peut confirmer. Une fin préparée ne se retouche pas :
+      une préparation neuve remplace celle qui attend. Si le mandat finit autrement entre-temps, il n'y a
+      plus rien à confirmer. (Décidé par délégation du PO)
+    - **Sans remplaçant**, le mandat finit de même, et l'ACP est sans syndic (FR-008). Si aucun autre titre
+      de syndic n'est prêt, un avertissement le dit, quel que soit le motif, avant la préparation, puis
+      avant la confirmation : « L'ACP sera sans syndic, et aucun paiement ne partira. » (Décidé par
+      délégation du PO)
+    - **Avec un remplaçant**, la fin du mandat et le nouveau titre sont deux confirmations distinctes.
+      L'écran propose la seconde juste après la première. Faites le même jour, elles ne laissent aucun
+      vide : le nouveau titre commence le lendemain. (Décidé par délégation du PO)
+    - Fermer l'accès d'une personne reste la voie de la commande du serveur (FR-050), et ne clôt pas son
+      titre. (Déduit du modèle, S5)
+    - Exemple : le mandat de Bruno court jusqu'au 31 mars 2028. Sa lettre de démission prend effet le 30
+      juin 2027. Sofia prépare la fin le 5 mai, Rosa la confirme le 7 : Bruno est syndic jusqu'au 30 juin
+      compris. Confirmée le 2 juillet, elle vaudrait jusqu'au 2 juillet compris.
   - **Syndic en place révoqué par une telle décision.** Elle peut mettre fin à son mandat aux mêmes
     conditions : PV signé déposé, avertissement lu, second administrateur, annonce à tous. Jamais un syndic
-    nommé par un juge (cas 1). (PO, 2026-12-27)
+    nommé par un juge (cas 1). (PO, 2026-12-27) Le reste suit la voie à deux, ci-dessus. (Décidé par
+    délégation du PO)
     - **Il faut une décision qui révoque.** Élire un autre syndic ne suffit pas : le mandat en place court
       alors jusqu'à son dernier jour, et le nouveau commence au plus tôt le lendemain. (Décidé par
       délégation du PO)
-    - **Deux personnes.** Une administratrice prépare la fin du mandat, une autre la confirme. Le syndic en
-      place, ou son représentant, ne la confirme jamais, même administrateur (cas 5). (PO, 2026-12-27) La
-      personne élue à sa place non plus, ni son représentant (cas 5). S'il est administrateur, le syndic en
-      place peut préparer sa propre fin : une autre personne la confirme. (Décidé par délégation du PO)
     - **Avertissement**, avant la préparation, puis avant la confirmation : « Cette décision est sans
       quorum. » ou « Le PV dit cette décision adoptée, le calcul la dit refusée. » Puis : « Elle met fin au
-      mandat du syndic en place, et peut être contestée. » Si aucun autre titre de syndic n'est prêt :
-      « L'ACP sera sans syndic, et aucun paiement ne partira. » C'est un seul avertissement, et la trace le
-      garde. (Les phrases sont décidées par délégation du PO)
-    - **Quand le mandat finit.** Pas avant la confirmation. Son dernier jour est celui de la confirmation,
-      compté en entier, ou le jour voté s'il vient plus tard. Rien n'est rétroactif : d'ici là, Bruno garde
-      tous ses pouvoirs. (Décidé par délégation du PO, à confirmer par un juriste)
-    - **Sans confirmation**, le mandat continue. L'ACP est prévenue de l'attente au bout de deux jours,
-      comme pour un titre. Une autre administratrice peut confirmer. Si le mandat finit autrement
-      entre-temps, il n'y a plus rien à confirmer. (Décidé par délégation du PO)
-    - **Sans remplaçant**, le mandat finit de même, et l'ACP est sans syndic (FR-008). **Avec un
-      remplaçant**, la fin du mandat et le nouveau titre sont deux confirmations distinctes. L'écran propose
-      la seconde juste après la première. Faites le même jour, elles ne laissent aucun vide : le nouveau
-      titre commence le lendemain. (Décidé par délégation du PO)
+      mandat du syndic en place, et peut être contestée. » Cette phrase ne vaut que pour ces deux cas. Avec
+      « L'ACP sera sans syndic », c'est un seul avertissement, et la trace le garde. (Les phrases sont
+      décidées par délégation du PO)
     - **Révocation annulée ensuite par un juge** : le titre revient comme tout titre fondé sur un jugement,
       sans règle à part. (Décidé par délégation du PO, à confirmer par un juriste)
     - **Ensuite**, Bruno est un syndic révoqué comme un autre : il remet le dossier, et le lit encore 90
@@ -595,11 +624,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       propre titre confirmé. Bruno lit le dossier jusqu'au 18 juin 2027.
   - Un titre préparé se confirme tel quel, ou ne se confirme pas. Sofia n'en change rien. (Décidé par
     délégation du PO)
-  - Étant donné une société syndic, alors son mandat nomme son représentant. Pour en changer, Sofia clôt ce
-    titre, avec une pièce, puis en inscrit un autre, avec la sienne. Il peut prendre effet dès le lendemain.
-    Entre les deux, l'ACP est sans syndic (FR-008). La remise du dossier et l'effacement retenu portent sur
-    la personne partie (FR-042, FR-045). Limite de la 0.1.0 : aucun geste ne change le représentant d'un
-    titre. (Décidé par délégation du PO)
+  - Étant donné une société syndic, alors son mandat nomme son représentant. Pour en changer, ce titre se
+    clôt à deux, avec une pièce, comme toute fin d'un titre de syndic avant son terme : Sofia prépare, Rosa
+    confirme. Un autre titre, avec sa pièce, nomme la nouvelle personne. Il peut prendre effet dès le
+    lendemain. Entre les deux, l'ACP est sans syndic (FR-008). La remise du dossier et l'effacement retenu
+    portent sur la personne partie (FR-042, FR-045). Limite de la 0.1.0 : aucun geste ne change le
+    représentant d'un titre. (Décidé par délégation du PO)
   - Sofia n'inscrit ni ne confirme aucun titre pour elle : ni à son nom, ni quand il la nomme représentante
     d'une société. Une autre administratrice, Rosa par exemple, le fait. (Décidé par délégation du PO)
   - Une fiche effacée ne reçoit aucun titre, ni comme représentante d'une société, ni par une délégation
@@ -634,8 +664,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       antérieur. (Décidé par délégation du PO)
   - Clore un titre est un geste sensible, retirer une délégation aussi (FR-003). (Décidé par délégation du
     PO)
-  - Un titre mal saisi se clôt pour « erreur de saisie », puis Sofia inscrit le bon. Les actes faits sous
-    ce titre restent. Cette clôture ne lance pas la passation (FR-042). (Décidé par délégation du PO)
+  - Un titre mal saisi se clôt pour « erreur de saisie », à deux pour un syndic, puis Sofia inscrit le bon.
+    Les actes faits sous ce titre restent. Cette clôture ne lance pas la passation (FR-042). (Décidé par
+    délégation du PO)
 - **Tests** :
   - `@happy` : mandat issu d'un PV, puis syndic provisoire sur jugement ; titre de Paul clos pour « erreur
     de saisie », puis inscrit avec la bonne date ; Sofia, seule, inscrit un syndic sur un jugement qu'elle a
@@ -644,14 +675,18 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     assemblée convoquée par Bruno et tenue le 12 avril 2028, après son dernier jour, sans syndic en
     fonction : titre de Claire inscrit après avertissement ; conseil de deux membres, deux votes, deux
     titres ; extrait de la nomination de Claire prêt, avec son échéance ; Sofia lit le jour de l'assemblée
-    et qui l'a convoquée, puis confirme le titre de Claire ; représentante d'une société partie, titre clos,
-    puis un autre inscrit au nom d'une nouvelle personne ; ACP sans syndic, Claire élue « sans quorum », PV
-    signé déposé par Paul : Sofia prépare après avertissement, Rosa confirme après avertissement, le titre
-    est inscrit, la trace garde les deux et les copropriétaires en sont avertis ; de même pour une élection
-    « adoptée selon le PV » ; Bruno révoqué et Claire élue « sans quorum » le 12 mars 2027 : Sofia prépare
-    la fin du mandat le 16, Rosa la confirme le 20, puis confirme le titre de Claire ; chaque avertissement
-    est lu et gardé, Bruno paie encore le 20, Claire est syndic le 21, et tous les copropriétaires et Bruno
-    sont prévenus ; de même pour une révocation « adoptée selon le PV ».
+    et qui l'a convoquée, puis confirme le titre de Claire ; représentante d'une société syndic partie :
+    Sofia prépare la fin du titre, Rosa la confirme, puis un autre titre s'inscrit au nom d'une nouvelle
+    personne, dès le lendemain ; ACP sans syndic, Claire élue « sans quorum », PV signé déposé par Paul :
+    Sofia prépare après avertissement, Rosa confirme après avertissement, le titre est inscrit, la trace
+    garde les deux et les copropriétaires en sont avertis ; de même pour une élection « adoptée selon le
+    PV » ; Bruno révoqué et Claire élue « sans quorum » le 12 mars 2027 : Sofia prépare la fin du mandat le
+    16, Rosa la confirme le 20, puis confirme le titre de Claire ; chaque avertissement est lu et gardé,
+    Bruno paie encore le 20, Claire est syndic le 21, et tous les copropriétaires et Bruno sont prévenus ;
+    de même pour une révocation « adoptée selon le PV » ; démission de Bruno au 30 juin 2027, préparée par
+    Sofia le 5 mai, confirmée par Rosa le 7 : dernier jour le 30 juin, et tous sont prévenus ; de même, à
+    deux, pour une révocation votée avec le quorum, un jugement que Sofia a inscrit seule, un décès, une
+    dissolution et une erreur de saisie ; titre de Paul, conseiller : Sofia le clôt seule, comme avant.
   - `@negative` : titre sans pièce, refusé (cas 1) ; motif de clôture inconnu ; après le premier titre de
     syndic, Sofia dépose un PV antérieur et inscrit le conseiller qu'il nomme, refusé, puis Rosa l'inscrit ;
     titre préparé puis envoyé avec une autre date ou une autre durée, refusé et rien n'est inscrit ; titre
@@ -667,37 +702,50 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     (cas 1) ; révocation « refusée selon le PV », rien ne se prépare, et clore le mandat est refusé (cas
     1) ; syndic nommé par un juge, révoqué « sans quorum » ou « adopté selon le PV », refusé et son titre ne
     change pas (cas 1) ; Claire élue « sans quorum », sans décision qui révoque Bruno : mettre fin à son
-    mandat est refusé (cas 1) ; fin du mandat inscrite par Sofia seule, sans préparation, refusée (cas 5).
+    mandat est refusé (cas 1) ; fin du mandat inscrite par Sofia seule, sans préparation, refusée (cas 5),
+    et de même pour chaque motif : révocation avec ou sans quorum, jugement, démission, décès, dissolution,
+    erreur de saisie, représentante d'une société partie ; à chaque fois, le titre ne change pas ; fin
+    préparée, puis envoyée avec un autre motif ou un autre jour, refusée et rien ne change.
   - `@edge` : mandat de Bruno fini le 31 mars 2028, celui de Claire refusé le 31 mars, accepté le 1er
     avril ; trois ans jour pour jour, sans avertissement, un jour de plus, inscrit après avertissement, et
     le pouvoir s'arrête à trois ans ; mandat de quatre ans voté le 12 avril 2028 : alerte le 11 janvier
     2031, pas la veille, Claire paie encore le 11 avril 2031, et plus rien le 12 ; un syndic nommé par le
     ROI cesse à la première assemblée ; ACP sans syndic alors que la BCE en nomme un, l'écart est affiché à
     tous ; Claire, syndic, n'a pas encore utilisé son lien : son titre est inscrit, elle ne peut rien faire,
-    et ses annonces sont à poster ; titre de Bruno clos pour « erreur de saisie » : aucune passation ne
-    s'ouvre, et la charge qu'il a validée reste ; assemblée convoquée par Bruno et tenue son dernier jour,
-    sans avertissement, même si le PV se dépose après ; même assemblée, tenue le lendemain, un syndic
-    provisoire en fonction ce jour-là : sans avertissement ; convoquée par Bruno déjà échu, un syndic
-    provisoire en fonction le jour de l'assemblée : après avertissement ; titre sans le jour de l'assemblée,
-    ou sans qui l'a convoquée : inscrit, « convocation non précisée », une ligne sous le champ et aucun
-    avertissement ; extrait affiché le huitième jour, à temps, le neuvième, en retard ; tenue après ce jour,
-    mais convoquée par Paul sans syndic, ou par une personne nommée par le juge, sans avertissement ; jour
-    ou convocateur changé pendant la lecture, rien n'est inscrit et Sofia relit ; titre de Claire inscrit
-    sur le PV, puis Claire dépose ce PV dans l'assemblée : aucun second titre n'est préparé ; élection sans
-    quorum, Sofia renonce devant l'avertissement : aucun titre n'est préparé ; Rosa renonce à son tour : le
-    titre reste préparé, et Claire ne peut rien ; élection à la fois « sans quorum » et « adoptée selon le
-    PV » : un seul avertissement ; seconde séance tenue au quinzième jour : sa décision ne porte pas la
-    mention, et Claire est inscrite sans cet avertissement ; révocation de Bruno préparée, pas confirmée :
-    il convoque et paie encore, et au bout de deux jours l'ACP est prévenue de l'attente ; Rosa renonce
-    devant l'avertissement : le mandat continue, et une autre administratrice peut confirmer ; fin votée
-    pour le 30 juin 2027, confirmée le 20 mars : dernier jour le 30 juin ; fin votée pour le 12 mars,
-    confirmée le 20 : dernier jour le 20, et ce que Bruno a fait entre les deux reste ; mandat fini
-    autrement avant la confirmation, il n'y a plus rien à confirmer ; aucun autre titre de syndic prêt : le
-    même avertissement dit que l'ACP sera sans syndic et qu'aucun paiement ne partira, puis le lendemain
-    rien ne part ; titre de Claire prêt : cette phrase n'y est pas ; décision à la fois « sans quorum » et
-    « adoptée selon le PV » : un seul avertissement ; Claire élue sans décision qui révoque Bruno : elle
-    commence le 1er avril 2028 ; Bruno lit le dossier le 18 juin 2027, plus le 19 ; révocation annulée par
-    un juge : le titre de Bruno s'inscrit de nouveau sur ce jugement.
+    et ses annonces sont à poster ; titre de Bruno clos à deux pour « erreur de saisie », le jour de la
+    confirmation compté en entier : aucune passation ne s'ouvre, et la charge qu'il a validée reste ;
+    assemblée convoquée par Bruno et tenue son dernier jour, sans avertissement, même si le PV se dépose
+    après ; même assemblée, tenue le lendemain, un syndic provisoire en fonction ce jour-là : sans
+    avertissement ; convoquée par Bruno déjà échu, un syndic provisoire en fonction le jour de l'assemblée :
+    après avertissement ; titre sans le jour de l'assemblée, ou sans qui l'a convoquée : inscrit,
+    « convocation non précisée », une ligne sous le champ et aucun avertissement ; extrait affiché le
+    huitième jour, à temps, le neuvième, en retard ; tenue après ce jour, mais convoquée par Paul sans
+    syndic, ou par une personne nommée par le juge, sans avertissement ; jour ou convocateur changé pendant
+    la lecture, rien n'est inscrit et Sofia relit ; titre de Claire inscrit sur le PV, puis Claire dépose ce
+    PV dans l'assemblée : aucun second titre n'est préparé ; élection sans quorum, Sofia renonce devant
+    l'avertissement : aucun titre n'est préparé ; Rosa renonce à son tour : le titre reste préparé, et
+    Claire ne peut rien ; élection à la fois « sans quorum » et « adoptée selon le PV » : un seul
+    avertissement ; seconde séance tenue au quinzième jour : sa décision ne porte pas la mention, et Claire
+    est inscrite sans cet avertissement ; révocation de Bruno préparée, pas confirmée : il convoque et paie
+    encore, et au bout de deux jours l'ACP est prévenue de l'attente ; Rosa renonce devant l'avertissement :
+    le mandat continue, et une autre administratrice peut confirmer ; fin votée pour le 30 juin 2027,
+    confirmée le 20 mars : dernier jour le 30 juin ; fin votée pour le 12 mars, confirmée le 20 : dernier
+    jour le 20, et ce que Bruno a fait entre les deux reste ; mandat fini autrement avant la confirmation,
+    il n'y a plus rien à confirmer ; aucun autre titre de syndic prêt : le même avertissement dit que l'ACP
+    sera sans syndic et qu'aucun paiement ne partira, puis le lendemain rien ne part ; titre de Claire
+    prêt : cette phrase n'y est pas ; décision à la fois « sans quorum » et « adoptée selon le PV » : un
+    seul avertissement ; Claire élue sans décision qui révoque Bruno : elle commence le 1er avril 2028 ;
+    Bruno lit le dossier le 18 juin 2027, plus le 19 ; révocation annulée par un juge : le titre de Bruno
+    s'inscrit de nouveau sur ce jugement ; démission au 30 juin 2027, confirmée le 2 juillet : dernier jour
+    le 2 juillet, et le 30 juin se garde à côté ; jugement qui fixe le 15 mai 2027, confirmé le 12 : dernier
+    jour le 15 ; décès le 10 mai 2027, confirmé le 14 : dernier jour le 14, rien ne change entre les deux,
+    et le 10 se garde à côté ; jour dit après le 31 mars 2028, terme du mandat : dernier jour le 31 mars
+    2028 ; titre de Claire qui commence le 1er avril 2028, sa fin confirmée le 31 mars : il ne commence
+    pas ; démission préparée pour le 30 juin, puis préparée de nouveau pour le 31 juillet : seule la seconde
+    se confirme ; mandat arrivé à son terme : rien à inscrire ; démission, décès ou erreur de saisie sans
+    autre titre de syndic prêt : le même avertissement dit que l'ACP sera sans syndic, sans dire que la
+    décision peut être contestée ; accès de Bruno fermé par la commande du serveur : son titre reste
+    inscrit.
   - `@security` : sans titre, une personne non administratrice reçoit la même réponse que pour une ACP
     inconnue ; l'administratrice ne s'inscrit aucun titre ; un titre de société syndic qui nomme Sofia comme
     représentante : elle ne l'inscrit pas, ni ne le confirme s'il est préparé, le refus le dit, rien n'est
@@ -709,10 +757,14 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     révocation « sans quorum » de Bruno : la personne qui l'a préparée ne la confirme pas ; Bruno,
     administrateur, ne la confirme pas, ni le représentant d'une société syndic en place ; Claire, élue à sa
     place et administratrice, ne la confirme pas, ni le représentant d'une société élue ; Bruno,
-    administrateur, prépare sa propre fin, et Rosa la confirme ; à chaque refus, le mandat ne change pas ;
-    clore un titre avec un code de plus de quinze minutes est refusé ; la trace d'un avertissement ne se
-    modifie ni ne se supprime, et ne se lit que par qui lit l'acte ; Nadia, Paul et Karim lisent le titre de
-    Claire sans le jour de l'assemblée ni qui l'a convoquée.
+    administrateur, prépare sa propre fin, et Rosa la confirme ; de même quand la fin vient d'une révocation
+    avec quorum, d'un jugement, d'une démission, d'un décès, d'une dissolution ou d'une erreur de saisie ;
+    Sofia a tenu la séance qui révoque Bruno, déposé son PV ou la requête, et Rosa a préparé la fin : Sofia
+    ne la confirme pas ; Rosa, qui confirme une démission, lit le motif, le jour dit et la sorte de pièce,
+    pas la lettre ; à chaque refus, le mandat ne change pas ; clore un titre avec un code de plus de quinze
+    minutes est refusé ; la trace d'un avertissement ne se modifie ni ne se supprime, et ne se lit que par
+    qui lit l'acte ; Nadia, Paul et Karim lisent le titre de Claire sans le jour de l'assemblée ni qui l'a
+    convoquée.
 
 #### FR-005 : Accéder à une ACP
 - **En tant que** titulaire d'un titre, **je veux** agir dans mon ACP, **afin de**
@@ -756,18 +808,25 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - La décision qui nomme Karim dit ses pouvoirs : encoder, valider, payer, appeler. Une décision « adoptée
     selon le PV » ou « sans quorum » n'ouvre aucune délégation (FR-004).
   - Karim, mandaté par l'ACP, garde son accès au départ de Bruno. Anne perd le sien.
+  - Si le mandat de Bruno finit avant son terme, la délégation d'Anne garde ses pouvoirs jusqu'au dernier
+    jour de ce mandat, compté en entier, et s'éteint avec lui. Une fin préparée et pas confirmée n'y change
+    rien (FR-004). (Décidé par délégation du PO)
 - **Tests** :
-  - `@happy` : délégation d'encodage préparée par Bruno, confirmée par Sofia ; puis de
-    validation, avec la décision citée ; Anne lit l'état des comptes.
+  - `@happy` : délégation d'encodage préparée par Bruno, confirmée par Sofia ; puis de validation, avec la
+    décision citée ; Anne lit l'état des comptes ; démission de Bruno confirmée le 7 mai pour le 30 juin :
+    Anne encode encore le 30 juin.
   - `@negative` : délégation de validation sans décision, ou avec un PV d'avant l'inscription de l'ACP
     (A8) : refusée, aucune délégation ne naît, et Anne qui valide ensuite une facture est refusée ;
     délégation d'un pouvoir que Bruno n'a pas, celui de confirmer un titre : refusée, aucune délégation ne
-    naît, et Anne qui tente de confirmer ce titre est refusée ; Anne encode avant la confirmation, refusé.
-  - `@edge` : le mandat du syndic finit avant la délégation, qui s'éteint avec lui ; il finit
-    avant la confirmation, qui est alors refusée.
+    naît, et Anne qui tente de confirmer ce titre est refusée ; Anne encode avant la confirmation, refusé ;
+    Anne encode le lendemain du dernier jour de Bruno, refusé (cas 1).
+  - `@edge` : le mandat du syndic finit avant la délégation, qui s'éteint avec lui ; il finit avant la
+    confirmation, qui est alors refusée ; fin du mandat de Bruno préparée, pas confirmée : Anne encode
+    encore ; ce qu'elle a encodé avant le dernier jour reste.
   - `@security` : redéléguer est refusé ; appartenir au cabinet n'ouvre rien ; Bruno ne confirme pas la
     délégation qu'il a préparée, même s'il est aussi administrateur, et Sofia la confirme ; avec un code de
-    plus de quinze minutes, il ne la retire pas ; Sofia n'ouvre pas son document.
+    plus de quinze minutes, il ne la retire pas ; Sofia n'ouvre pas son document ; Sofia prépare la fin du
+    mandat de Bruno, puis la confirme elle-même : refusé (cas 5), et la délégation d'Anne ne change pas.
 
 #### FR-007 : Dépanner une ACP
 - **En tant qu'**administratrice, **je veux** un accès court et motivé, **afin d'**aider
@@ -1787,12 +1846,17 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     autres quotités portent tout : A1, B1 et B2 190,48 € chacun, C1 et C2 178,57 €, G1 et G2 35,71 €. Le
     total fait 1 000,00 €. (Loi, 3.92 § 9)
   - **Avant le jugement**, Nadia participe aux provisions pour ces frais comme les autres. (Loi, 3.92 § 9)
-    Une charge du procès validée avant le jugement se corrige ensuite : les comptes ouverts se recalculent,
-    et un exercice clos reçoit une écriture corrective (FR-035). (Décidé par délégation du PO)
+    Une charge qui cite le litige, validée avant le jugement, se corrige ensuite : les comptes ouverts se
+    recalculent, et un exercice clos reçoit une écriture corrective (FR-035). (Décidé par délégation du PO)
     - Exemple : les mêmes 1 000,00 €, validés en 2027 avant le jugement. A2, A1, B1 et B2 portent 160,00 €
       chacun, C1 et C2 150,00 €, G1 et G2 30,00 €. Nadia gagne entièrement après la clôture de 2027.
       L'écriture rend 160,00 € à A2, et demande 30,48 € à A1, B1 et B2, 28,57 € à C1 et C2, 5,71 € à G1 et
-      G2. Les lignes font zéro ensemble.
+      G2. Les lignes font zéro ensemble. Ces 1 000,00 € citent le litige.
+  - **Charge d'un procès.** Une charge peut citer le litige dont elle est un frais (FR-032). Celles qui le
+    citent, et elles seules, suivent le jugement. (Décidé par délégation du PO)
+    - Ce lien est caché à la partie adverse. La pièce de la charge, si elle est faite pour ce litige, est
+      privée (FR-040). La partie adverse voit toujours le montant de la charge et sa propre part, comme tout
+      copropriétaire. (Décidé par délégation du PO)
   - Sur chaque litige, l'écran dit à tous ses lecteurs, qu'il y ait ou non une telle correspondance : « La
     correspondance avec l'avocat n'est pas ouverte à la partie adverse. » (Décidé par délégation du PO)
   - **Jugement et issue.** Un jugement termine le litige qu'il cite. Il dit ce que le juge fait de la
@@ -1839,35 +1903,37 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     0,00 € et A1 190,48 € ; action inscrite sans pièce, après avertissement, « sans pièce » : les
     copropriétaires sont prévenus, et aucune part ne change ; désistement du 3 novembre 2027 inscrit par
     Bruno avec sa pièce : le litige se lit « terminé sans jugement », avec ce jour, aucune part ne change et
-    rien ne s'annonce ; charge de 1 000,00 € validée en 2027 avant le jugement, puis Nadia gagne entièrement
-    après la clôture de 2027 : l'écriture de 2028 rend 160,00 € à A2, demande 30,48 € à A1, B1 et B2,
-    28,57 € à C1 et C2, 5,71 € à G1 et G2, et chacun est prévenu de sa ligne ; appel qui cite ce litige,
-    jugé « non fondée » pour Nadia : une seconde écriture demande 160,00 € à A2 et rend 30,48 €, 28,57 € et
-    5,71 € aux mêmes lots.
+    rien ne s'annonce ; charge de 1 000,00 € qui cite le litige, validée en 2027 avant le jugement, puis
+    Nadia gagne entièrement après la clôture de 2027 : l'écriture de 2028 rend 160,00 € à A2, demande
+    30,48 € à A1, B1 et B2, 28,57 € à C1 et C2, 5,71 € à G1 et G2, et chacun est prévenu de sa ligne ; appel
+    qui cite ce litige, jugé « non fondée » pour Nadia : une seconde écriture demande 160,00 € à A2 et rend
+    30,48 €, 28,57 € et 5,71 € aux mêmes lots.
   - `@negative` : Nadia inscrit elle-même le jugement, refusé et aucune part ne change (cas 1) ; montant des
     parts envoyé par l'écran, refusé (cas 4) ; jugement sans pièce, refusé (cas 4) ; désistement daté de
     demain, refusé (cas 4) ; seconde fin sans jugement, ou fin sans jugement après un jugement, refusée (cas
     4) ; fin inscrite par Nadia, copropriétaire, ou par Sofia, administratrice, refusée (cas 1) ; litige
     corrigé par Nadia ou par Sofia, refusé (cas 1) ; écriture corrective du procès envoyée à la main,
-    refusée (cas 5). À chaque refus, le litige ne change pas.
+    refusée (cas 5) ; charge qui cite le litige, encodée par Nadia, refusée (cas 1). À chaque refus, le
+    litige ne change pas.
   - `@edge` : Nadia gagne en partie, elle participe : A2 porte 160,00 € des mêmes 1 000,00 €, et une charge
     validée avant ne bouge pas ; la même charge et le jugement gagné dans un exercice encore ouvert :
-    A2 0,00 € et A1 190,48 €, sans écriture corrective ; désistement daté d'aujourd'hui, accepté ; accord
-    sans pièce, un avertissement, puis « sans pièce » ; si Bruno renonce, rien n'est inscrit ; fin annulée
-    par un second acte, le litige est de nouveau en cours, les deux actes se lisent, et une nouvelle fin est
-    acceptée ; jour du désistement corrigé, les deux se lisent ; jugement déposé par Sofia sur un litige
-    « terminé sans jugement » : accepté, il remplace cette fin, les deux se lisent, et les parts suivent le
-    jugement ; jugement qui annule une décision et dit la demande « non fondée » : la décision est annulée,
-    et A2 garde ses 160,00 € ; jugement qui ne cite que la décision : le litige reste en cours et aucune
-    part ne change, puis un second le remplace, cite aussi le litige, et le termine ; jugement qui cite le
-    mauvais litige, puis corrigé : ce litige est de nouveau en cours, les parts faites pour lui sont
-    défaites, et les deux jugements se lisent ; jugement qui cite la mauvaise décision, puis corrigé : elle
-    reprend son effet, et tous en sont prévenus ; appel en cours, ou terminé par un désistement : la
-    première issue tient ; appel qui ne cite pas le litige d'avant : inscrit sans avertissement pour cela,
-    et chacun garde son issue ; mauvaise partie adverse, litige remplacé : les deux se lisent, et la fin,
-    les jugements et les pièces du premier se lisent avec lui ; nom libre proche de celui de Nadia, une
-    ligne sous le champ et aucun avertissement ; Ève citée, et non Marc, l'autre titulaire de C2 : elle
-    seule est partie adverse.
+    A2 0,00 € et A1 190,48 €, sans écriture corrective ; deux charges de 1 000,00 €, dont une seule cite le
+    litige, puis Nadia gagne entièrement : A2 porte 0,00 € de celle-ci et garde ses 160,00 € de l'autre ;
+    désistement daté d'aujourd'hui, accepté ; accord sans pièce, un avertissement, puis « sans pièce » ; si
+    Bruno renonce, rien n'est inscrit ; fin annulée par un second acte, le litige est de nouveau en cours,
+    les deux actes se lisent, et une nouvelle fin est acceptée ; jour du désistement corrigé, les deux se
+    lisent ; jugement déposé par Sofia sur un litige « terminé sans jugement » : accepté, il remplace cette
+    fin, les deux se lisent, et les parts suivent le jugement ; jugement qui annule une décision et dit la
+    demande « non fondée » : la décision est annulée, et A2 garde ses 160,00 € ; jugement qui ne cite que la
+    décision : le litige reste en cours et aucune part ne change, puis un second le remplace, cite aussi le
+    litige, et le termine ; jugement qui cite le mauvais litige, puis corrigé : ce litige est de nouveau en
+    cours, les parts faites pour lui sont défaites, et les deux jugements se lisent ; jugement qui cite la
+    mauvaise décision, puis corrigé : elle reprend son effet, et tous en sont prévenus ; appel en cours, ou
+    terminé par un désistement : la première issue tient ; appel qui ne cite pas le litige d'avant : inscrit
+    sans avertissement pour cela, et chacun garde son issue ; mauvaise partie adverse, litige remplacé : les
+    deux se lisent, et la fin, les jugements et les pièces du premier se lisent avec lui ; nom libre proche
+    de celui de Nadia, une ligne sous le champ et aucun avertissement ; Ève citée, et non Marc, l'autre
+    titulaire de C2 : elle seule est partie adverse.
   - `@security` : la correspondance avec l'avocat reste cachée à la partie adverse, même copropriétaire, et
     même membre du conseil ; la phrase est la même pour tous, et la réponse ne dit ni qu'une pièce manque,
     ni combien, ni quand, ni de quelle nature ; Nadia, partie adverse, lit la fin sans jugement et son jour,
@@ -1875,9 +1941,11 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     réponse à Nadia a la même forme, sans pièce liée, ni marque « sans pièce », ni trace d'avertissement, y
     compris à une date passée et sous chacun de ses titres ; de même pour le représentant d'une société
     citée ; litige corrigé qui cite Nadia à la place d'une autre personne : Nadia ne lit plus aucune de ces
-    choses, sur l'un comme sur l'autre ; Sofia inscrit le jugement sans lire aucun montant ; jugement, ou
-    recours, qui cite une décision ou un litige d'une autre ACP, refusé comme un inconnu, et la réponse ne
-    dit pas qu'il existe.
+    choses, sur l'un comme sur l'autre ; Nadia lit la charge qui cite ce litige : 1 000,00 € et sa part de
+    160,00 €, comme pour toute charge, sans le lien, et la pièce faite pour ce litige lui est fermée ; de
+    même si elle est membre du conseil ; Sofia inscrit le jugement sans lire aucun montant ; charge,
+    jugement, ou recours, qui cite une décision ou un litige d'une autre ACP, refusé comme un inconnu, et la
+    réponse ne dit pas qu'il existe.
 
 ### Module : Comptes
 
@@ -1980,6 +2048,7 @@ lots.
   - Bruno valide la facture. Le produit prépare le virement depuis le bon compte.
   - La charge cite son fondement, un parmi cinq : budget, contrat régulier, décision, acte conservatoire ou
     jugement. Sans aucun, elle se valide après avertissement. (PO, 2026-12-27)
+  - Une charge peut aussi citer le litige dont elle est un frais (FR-027). (Décidé par délégation du PO)
   - **Sans fondement.** La charge porte cette mention et compte comme extraordinaire. Elle a sa propre
     ligne, et son écart se fait à la clôture (FR-035). Une décision prise ensuite se note à côté, sans
     changer le calcul. (Décidé par délégation du PO, à confirmer par un comptable)
@@ -2498,8 +2567,8 @@ lots.
 - **Critères** :
   - Une pièce est soit commune, soit privée. Une pièce privée dit qui peut la lire.
   - **Pièce d'un litige** (FR-027). Faite pour un litige, elle se dépose privée. Déjà commune et citée par
-    un litige, elle reste lisible par tous : seul son lien avec le litige est caché à la partie adverse.
-    (Décidé par délégation du PO)
+    un litige, elle reste lisible par tous : seul son lien avec le litige est caché à la partie adverse. La
+    pièce d'une charge suit la même règle. (Décidé par délégation du PO)
   - Le conseil lit les pièces de gestion ; le syndic en est avisé. Deux pièces lui restent fermées : celle
     d'un remboursement, quel que soit le compte (FR-034) et, pour un membre qui est partie adverse, la
     correspondance avec l'avocat (FR-027).
@@ -2548,7 +2617,8 @@ lots.
     n'en font passer qu'un ; un refus faute de place ne nomme personne et ne donne la part de personne
     d'autre ; Lin filtre sur « remboursement » : la liste est vide ; Nadia, partie adverse, ouvre le devis
     commun : rien ne dit qu'un litige le cite, ni sur la pièce, ni dans la liste, ni sur le litige ; pièce
-    faite pour ce litige : absente de sa liste, et le lien direct répond comme pour une pièce inconnue.
+    faite pour ce litige : absente de sa liste, et le lien direct répond comme pour une pièce inconnue ; de
+    même pour la facture d'une charge, faite pour ce litige.
 
 #### FR-041 : Prouver l'histoire
 - **En tant que** copropriétaire, **je veux** vérifier que rien n'a été retouché,
@@ -2565,16 +2635,15 @@ lots.
     amendement de l'[ADR
     0067](../adr/0067-preuve-signee-par-kongruenz.md#troisième-amendement-du-2026-12-27) est attendue du PO)
   - Le registre des décisions s'imprime pour être consulté au siège.
-  - **Preuve rompue.** Qui lit la preuve voit le rang, le type et la date de la première entrée touchée. Le
-    type vient d'une liste fixe ; pour une pièce, c'est « pièce », sans sa nature. Le nom de l'acte ne se
-    lit que si le titre du lecteur ouvre cet acte aujourd'hui. Sinon, l'écran dit : « Votre titre n'ouvre
-    pas cet acte. » (Décidé par délégation du PO)
+  - **Preuve rompue.** Qui lit la preuve voit le rang et la date de la première entrée touchée, et rien
+    d'autre : ni le type, ni le nom de l'acte. C'est la même réponse pour tous ses lecteurs. (Décidé par
+    délégation du PO)
   - **Dernière entrée.** La preuve en donne le rang, la date et l'empreinte à comparer. Ni le type, ni le
     nom, ni l'auteur de l'acte. (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : chaîne vérifiée après un exercice complet, KoproGo répond « intacte » ; chaîne, signatures et
     dernière empreinte imprimée vérifiées hors de KoproGo ; preuve rompue sur une charge, Paul, du conseil,
-    lit le rang, le type, la date et le nom de l'acte.
+    lit le rang et la date de l'entrée, et rien d'autre.
   - `@negative` : signature indisponible : l'acte n'est pas validé.
   - `@edge` : deux actes validés à la même seconde, deux entrées qui se suivent dans la chaîne, et la
     vérification passe ; pièce retirée (FR-050), la vérification passe encore ; deux entrées touchées, la
@@ -2583,11 +2652,11 @@ lots.
     signatures intactes : KoproGo montre l'entrée touchée, et la vérification faite hors de KoproGo ne la
     voit pas.
   - `@security` : une ligne changée en base est détectée, à la bonne entrée ; aucun nom ni texte libre dans
-    la chaîne ; Karim, comptable externe, et la partie adverse lisent rang, type et date, sans nom, pour un
-    acte qui leur est fermé ; le nom n'entre jamais dans la chaîne ; la dernière entrée ne dit à personne,
-    partie adverse comprise, ni type, ni nom, ni auteur ; Sofia ne lit pas la preuve ; la réponse ne
-    contient jamais le contenu vérifié, et une entrée touchée se dit de la même façon quelle que soit la
-    partie changée.
+    la chaîne ; preuve rompue : Karim, comptable externe, la partie adverse et Paul, dont le titre ouvre
+    l'acte, reçoivent la même réponse, rang et date, sans type ni nom, quel que soit l'acte touché ; le nom
+    n'entre jamais dans la chaîne ; la dernière entrée ne dit à personne, partie adverse comprise, ni type,
+    ni nom, ni auteur ; Sofia ne lit pas la preuve ; la réponse ne contient jamais le contenu vérifié, et
+    une entrée touchée se dit de la même façon quelle que soit la partie changée.
 
 #### FR-042 : Changer de syndic
 - **En tant qu'**ACP, **je veux** que le nouveau syndic trouve tout, **afin que** rien
@@ -3319,14 +3388,14 @@ lots.
     avaient désigné Nadia, vendent C2 ; titre inscrit, ou désignation, qui commence le mois suivant,
     l'effacement est refusé dès aujourd'hui ; Claire, sans titre à son nom, représente la société syndic des
     Tilleuls : son effacement est refusé, « titre_en_cours », de même si ce titre commence le mois suivant ;
-    ce titre clos, et le nouveau nommant une autre personne, l'effacement de Claire passe et celui de cette
-    personne est refusé ; Bruno, sans lot, a son mandat de syndic échu : son effacement est refusé, même une
-    fois Claire en fonction, puis passe dès la remise complète, au trente-cinquième jour comme au dixième ;
-    remise incomplète déclarée, il est encore refusé, et passe une fois le dernier élément expliqué ; au
-    quatre-vingt-onzième jour sans remise, il est encore refusé ; Bruno reconduit, le refus nomme le titre
-    en cours ; Claire représentait la société dont le mandat est échu : même refus, jusqu'à la remise ;
-    Nadia, effacée, achète un autre lot : Sofia l'inscrit de nouveau, avec le même courriel, c'est accepté,
-    et « toutes mes données » ne montre rien d'avant l'effacement.
+    ce titre clos à deux (FR-004), et le nouveau nommant une autre personne, l'effacement de Claire passe et
+    celui de cette personne est refusé ; Bruno, sans lot, a son mandat de syndic échu : son effacement est
+    refusé, même une fois Claire en fonction, puis passe dès la remise complète, au trente-cinquième jour
+    comme au dixième ; remise incomplète déclarée, il est encore refusé, et passe une fois le dernier
+    élément expliqué ; au quatre-vingt-onzième jour sans remise, il est encore refusé ; Bruno reconduit, le
+    refus nomme le titre en cours ; Claire représentait la société dont le mandat est échu : même refus,
+    jusqu'à la remise ; Nadia, effacée, achète un autre lot : Sofia l'inscrit de nouveau, avec le même
+    courriel, c'est accepté, et « toutes mes données » ne montre rien d'avant l'effacement.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; Nadia, qui lit la facture,
     lit les phrases de son avertissement, sans savoir qui les a lues avant de continuer ; « toutes mes
     données » de Nadia ne montre aucun avertissement lu par Bruno ; après le PV transmis, aucune réponse,
@@ -3379,8 +3448,8 @@ lots.
     qui et quand, jamais pourquoi. Le texte se fixe dans
     [securite.md, § 5](securite.md#5-ce-que-chaque-test-doit-voir). (Décidé par délégation du PO)
   - Pièce retirée (FR-050) : les ACP concernées sont prévenues. L'annonce dit quelle pièce et quand, jamais
-    pourquoi. Exception : la partie adverse d'un litige n'est pas prévenue du retrait d'une pièce de ce
-    litige (FR-027). (Décidé par délégation du PO)
+    pourquoi. Exception : la partie adverse d'un litige n'est pas prévenue du retrait d'une pièce faite pour
+    ce litige (FR-027). Une pièce déjà commune suit la règle ordinaire. (Décidé par délégation du PO)
   - Nom corrigé (FR-050) : la personne et ses ACP sont prévenues. L'annonce ne redonne pas l'ancien nom.
     (Décidé par délégation du PO)
   - Pour ces annonces, second facteur retiré, accès fermé et nom corrigé, un titre où la personne représente
@@ -3437,14 +3506,16 @@ lots.
     doit lui poster l'annonce, et le syndic et le conseil voient seulement qu'une adresse a changé ;
     mandataire de C2 inscrit, Ève et Marc sont prévenus ; décision annulée, tous le sont ; cette décision
     reprend son effet, tous le sont encore ; mandat de Bruno fini par une révocation « sans quorum », tous
-    le sont, et lui aussi ; paiement de Nadia contre-passé, elle l'est ; courriel de Claire, syndic au
-    compte pas ouvert, remplacé, tous le sont ; avoir de Paul rendu, sur le compte d'où l'argent est venu,
-    sur un autre ou en espèces, Paul est prévenu ; chaque annonce porte le texte du modèle ; décision d'une
-    assemblée tenue hors de KoproGo, tous sont prévenus ; ACP corrigée sans motif, l'annonce dit « Motif non
-    donné ».
+    le sont, et lui aussi ; de même par une révocation avec quorum, un jugement ou une démission ; fin de ce
+    mandat préparée et pas confirmée depuis deux jours, l'ACP est prévenue, quel que soit le motif ;
+    paiement de Nadia contre-passé, elle l'est ; courriel de Claire, syndic au compte pas ouvert, remplacé,
+    tous le sont ; avoir de Paul rendu, sur le compte d'où l'argent est venu, sur un autre ou en espèces,
+    Paul est prévenu ; chaque annonce porte le texte du modèle ; décision d'une assemblée tenue hors de
+    KoproGo, tous sont prévenus ; ACP corrigée sans motif, l'annonce dit « Motif non donné ».
   - `@negative` : annonce écrite ou retirée par Bruno, refusée : KoproGo seul les fait naître (cas 4) ;
     mandataire refusé, ou contre-passation refusée, rien n'est annoncé ; remboursement refusé, rien n'est
-    annoncé ; correction abandonnée ou refusée, aucune écriture n'est annoncée.
+    annoncé ; correction abandonnée ou refusée, aucune écriture n'est annoncée ; fin du mandat de Bruno
+    inscrite par une seule personne, refusée (cas 5), et rien n'est annoncé.
   - `@edge` : dix annonces le même jour, un seul courriel ; courriel en échec, l'annonce reste visible ;
     adresse d'Omar corrigée, aucun courriel ne part ; Omar, sans courriel, est à prévenir sur papier ; un
     même PV cité par deux budgets donne deux annonces ; le même jour, un second facteur retiré, un compte
@@ -3460,7 +3531,9 @@ lots.
     tous sont prévenus ; convocation du 12 mars, en tête jusqu'à ce jour, puis à sa date parmi les autres ;
     Omar sans lot, son nom seul est à poster ; syndic suivant inscrit 40 jours avant l'échéance, l'alerte
     quitte la tête et l'annonce de mandat échu ne part pas ; Nadia n'a plus de lot, et reçoit l'annonce de
-    l'écriture corrective.
+    l'écriture corrective ; fin de mandat en attente, confirmée ou mandat fini autrement : l'annonce
+    d'attente quitte la tête ; devis commun cité par un litige contre Nadia, puis retiré : Nadia est
+    prévenue comme les autres, et rien ne lui dit qu'un litige le citait.
   - `@security` : le courriel ne contient ni montant, ni IBAN, ni donnée d'un autre ; une décision
     antérieure n'entre jamais sans son annonce, même si le courriel échoue ; une annonce ne mène qu'à ce que
     la personne peut lire ; Nadia ne voit pas à qui poster ; le courriel sur le second facteur de Bruno ne
@@ -3468,14 +3541,14 @@ lots.
     courriel ; dans une ACP où nul autre n'a de compte ouvert, Sofia ne voit que l'annonce née de son
     geste ; l'annonce d'une adresse corrigée ne montre ni l'ancienne, ni la nouvelle ; Bruno et Paul voient
     qu'une adresse a changé, sans la lire, et Nadia ne voit rien ; l'annonce d'une pièce retirée ne dit ni
-    le motif, ni son contenu ; pièce d'un litige contre Nadia retirée : Nadia n'a ni annonce, ni courriel,
-    et rien ne change pour elle sur le litige ni dans sa liste ; une correction de titulaires n'est annoncée
-    ni à Lin, ni à Paul ; l'annonce d'un mandataire de C2 ne va qu'à Ève et Marc ; le courriel d'un paiement
-    contre-passé ne dit aucun montant ; l'annonce sur le courriel d'un syndic ne le montre pas ; la liste à
-    poster est absente pour Nadia, et ne donne à Paul ni adresse, ni courriel, ni raison ; sans syndic, qui
-    a convoqué ne la lit plus une fois le PV transmis ; aucun lecteur n'apprend qui a lu une annonce ;
-    l'annonce d'une écriture corrective ne dit aucun montant et ne va ni à Lin, ni à Paul ; le courriel sur
-    le mandat de Bruno ne contient pas son nom.
+    le motif, ni son contenu ; pièce faite pour un litige contre Nadia, retirée : Nadia n'a ni annonce, ni
+    courriel, et rien ne change pour elle sur le litige ni dans sa liste ; une correction de titulaires
+    n'est annoncée ni à Lin, ni à Paul ; l'annonce d'un mandataire de C2 ne va qu'à Ève et Marc ; le
+    courriel d'un paiement contre-passé ne dit aucun montant ; l'annonce sur le courriel d'un syndic ne le
+    montre pas ; la liste à poster est absente pour Nadia, et ne donne à Paul ni adresse, ni courriel, ni
+    raison ; sans syndic, qui a convoqué ne la lit plus une fois le PV transmis ; aucun lecteur n'apprend
+    qui a lu une annonce ; l'annonce d'une écriture corrective ne dit aucun montant et ne va ni à Lin, ni à
+    Paul ; le courriel sur le mandat de Bruno ne contient pas son nom.
 
 ### Module : Serveur
 
