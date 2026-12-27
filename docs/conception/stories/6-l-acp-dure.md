@@ -101,12 +101,12 @@ Incrément 4. Les moments où tout se perd d'habitude.
     « fermee » du contrat).
   - `@negative` : Karim, comptable externe, demande la passation (cas 1) : c'est refusé et rien n'en est lu ;
     passation demandée pour une ACP dont le mandat est en cours, refusée comme un objet inconnu (cas 1), et aucune
-    ne s'ouvre.
-  - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est affiché ; mandat clos le jour où
-    l'autre commence, une seule passation s'ouvre ; élément vide, listé comme manquant ; titre de Bruno clos pour
-    « erreur de saisie », aucune passation ne s'ouvre et aucune échéance ne s'affiche ; pièce obligatoire retirée
-    par la commande (1.21), elle est listée comme manquante ; aucun syndic ne suit, Nadia, qui présidait la dernière
-    assemblée, lit la passation (exemple « sans_syndic_suivant » du contrat).
+    ne s'ouvre ; titre de Bruno clos pour « erreur de saisie » : aucune passation ne s'ouvre et aucune échéance ne
+    s'affiche.
+  - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est affiché ; mandat de Bruno fini le 31
+    mars 2028 et celui de Claire commencé le 1er avril, une seule passation s'ouvre ; élément vide, listé comme
+    manquant ; pièce obligatoire retirée par la commande (1.21), elle est listée comme manquante ; aucun syndic ne
+    suit, Nadia, qui présidait la dernière assemblée, lit la passation (exemple « sans_syndic_suivant » du contrat).
   - `@security` : Bruno, comme syndic sortant, ne lit rien de ce qui suit son départ, et lit le reste tant que sa
     lecture dure (6.34) ; comme copropriétaire, il garde tous ses droits ; une pièce retirée ne s'ouvre pas depuis
     la passation ; sans syndic suivant, qui présidait lit les noms, les lots et les parts, sans adresse, ni
@@ -142,15 +142,16 @@ Incrément 4. Les moments où tout se perd d'habitude.
     donné à l'intermédiaire sans le procès en cours, après avertissement : il part et nomme ce qui manque ; tout est
     donné, aucun avertissement ; vente sans aucun arriéré, le dossier dit 0,00 € ; lot sans procès en cours, le
     dossier le dit.
-  - `@security` : Omar ne lit pas la vente de Nadia ; Sofia ne voit ni la vente, ni les six informations ; la
-    correspondance d'avocat n'entre jamais dans le dossier ; chaque complément garde qui et quand, et un lien déjà
-    créé ne change pas ; un élément qui cite une pièce de remboursement reçoit le refus d'une pièce inconnue ; Lin
-    ne lit ni l'échéance, ni le retard ; dossier dit remis alors que le dernier bilan manque : au premier envoi, 409
-    `avertissement_a_lire` (exemple « dossier_de_vente » du contrat) et rien n'est écrit ; au second, avec
-    l'empreinte, la remise à Nadia et sa trace s'écrivent ensemble ; une autre information devenue manquante entre
-    les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : rendre à Sofia la vente
-    en cours avant l'acte ; relire le dossier à l'ouverture du lien ; ne contrôler que les charges ; rendre le
-    retard à tout copropriétaire ; écrire dès le premier envoi ; croire une empreinte sans tout relire.
+  - `@security` : Omar, copropriétaire, ne lit pas la vente de Nadia : 403 `titre_insuffisant` ; Sofia, sans titre
+    dans l'ACP, ne voit ni la vente, ni les six informations : 404 `introuvable` ; la correspondance d'avocat
+    n'entre jamais dans le dossier ; chaque complément garde qui et quand, et un lien déjà créé ne change pas ; un
+    élément qui cite une pièce de remboursement reçoit le refus d'une pièce inconnue ; Lin ne lit ni l'échéance, ni
+    le retard ; dossier dit remis alors que le dernier bilan manque : au premier envoi, 409 `avertissement_a_lire`
+    (exemple « dossier_de_vente » du contrat) et rien n'est écrit ; au second, avec l'empreinte, la remise à Nadia
+    et sa trace s'écrivent ensemble ; une autre information devenue manquante entre les deux envois :
+    l'avertissement revient (règle commune : 1.35). Défauts à remettre : rendre à Sofia la vente en cours avant
+    l'acte ; relire le dossier à l'ouverture du lien ; ne contrôler que les charges ; rendre le retard à tout
+    copropriétaire ; écrire dès le premier envoi ; croire une empreinte sans tout relire.
 - **Note** : le module `dossier` conduit la vente. Il demande les montants à `comptes`. Compléter sans lien et dire
   le jour de la remise est décidé par délégation du PO, accepté comme base de travail. Le contenu du dossier est à
   confirmer par un juriste. Le lien déjà créé se prouve avec 6.5.
@@ -730,17 +731,20 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@happy` : les deux lignes « après la clôture » de la table de FR-043 ; chacune lit dans sa part les dates, la
     période et le calcul de chaque charge.
   - `@negative` : part de vendeur ou d'acheteur envoyée par l'écran (cas 4, `champ_invalide`) : c'est refusé et le
-    partage calculé ne change pas.
+    partage calculé ne change pas ; jouissance le 1er juillet : une facture sans période du 30 juin ne va pas à Ida,
+    une facture du 1er juillet ne va pas à Nadia.
   - `@edge` : jouissance le 1er juillet, Nadia porte 181 jours sur 365, 872,77 €, et Ida 887,23 €, le roulement
-    restant dû au 15 juin ; facture sans période du 30 juin, à Nadia, du 1er juillet, à Ida ; vente le 15 février
-    2028, avant la clôture de 2027, Nadia a 480,00 € puis 640,00 €, Ida reste à -480,00 € ; reprise en cours
-    d'année, puis vente en décembre, Nadia reçoit 480,00 € et non 544,00 €, et à la clôture les 64,00 € d'avant la
-    reprise sont à Nadia. Au hasard : la part du vendeur et celle de l'acheteur font toujours celle du lot ; ACP
-    neuve, reprise à zéro (cas g de FR-043) : à la clôture, Nadia reçoit 164,38 €, Ida doit 4,38 €, le roulement est
-    à 0,00 € et la réserve à 600,00 €.
+    restant dû au 15 juin ; la facture du 30 juin est entière à Nadia, celle du 1er juillet entière à Ida ; facture
+    de 100,07 € pour juin 2027, jouissance le 16 juin : la part de A2 est de 16,01 €, quinze jours chacune font
+    8,005 €, Nadia porte 8,01 € et Ida le reste, 8,00 €, jamais 8,01 € chacune ; vente le 15 février 2028, avant la
+    clôture de 2027, Nadia a 480,00 € puis 640,00 €, Ida reste à -480,00 € ; reprise en cours d'année, puis vente en
+    décembre, Nadia reçoit 480,00 € et non 544,00 €, et à la clôture les 64,00 € d'avant la reprise sont à Nadia. Au
+    hasard : la part du vendeur et celle de l'acheteur font toujours celle du lot ; ACP neuve, reprise à zéro (cas g
+    de FR-043) : à la clôture, Nadia reçoit 164,38 €, Ida doit 4,38 €, le roulement est à 0,00 € et la réserve à
+    600,00 €.
   - `@security` : Ida ne lit pas l'écart de Nadia, ni Nadia celui d'Ida ; toutes deux lisent les mêmes dates.
     Défauts à remettre : rendre l'écart du lot entier aux deux ; partager au jour de l'acte au lieu du jour de la
-    jouissance ; ignorer une part envoyée au lieu de la refuser.
+    jouissance ; ignorer une part envoyée au lieu de la refuser ; arrondir les deux parts, chacune de son côté.
 - **Preuves** : `jour_de_jouissance_compris`, `partage_au_jour_de_la_jouissance`, `acheteur_a_le_reste` ; mutants
   M-R-C13-1, M-R-C13-2, M-R-C13-3.
 - **Note** : les exemples du contrat `vendeur_apres_cloture`, `acheteur_apres_cloture`,
@@ -930,9 +934,10 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@happy` : l'exemple chiffré de FR-043, ses deux colonnes et ses totaux : confirmée le 10 mars, 1 512,00 €
     d'appels passent et aucune écriture ne naît ; confirmée le 20, 504,00 € passent et l'écriture fait le reste ;
     les soldes sont les mêmes, et les totaux de l'ACP restent à 18 750,00 € des deux côtés.
-  - `@negative` : confirmation du 20 mars qui citerait un partage ou un exercice choisi par l'écran (cas 4,
-    `champ_invalide`) : c'est refusé, Nadia reste titulaire et 2027 ne change pas ; après la confirmation, nouvelle
-    clôture de 2027, refusée (cas 2), et son écart reste le même.
+  - `@negative` : facture de 500,00 € sans période, datée du 10 décembre 2027 et inscrite en 2028 : ses 80,00 € ne
+    vont pas à Nadia, et datée du 14 juin 2027, pas à Ida ; confirmation du 20 mars qui citerait un partage ou un
+    exercice choisi par l'écran (cas 4, `champ_invalide`) : c'est refusé, Nadia reste titulaire et 2027 ne change
+    pas ; après la confirmation, nouvelle clôture de 2027, refusée (cas 2), et son écart reste le même.
   - `@edge` : les cas 1, 2, 3a, 3b et 5 du tableau de FR-043, avec 11 000,00 € de charges : écarts, lignes
     d'écriture, soldes juste après la confirmation et après la clôture qui suit ; les mêmes avec 12 500,00 €, leurs
     écarts : cas 1, Nadia 55,89 € et Ida -135,89 €, cas 2, 3a et 5, Nadia -80,00 €, cas 3b, Nadia 89,86 € et Ida
@@ -1231,9 +1236,11 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@happy` : date de l'acte, compromis, jouissance, puis procuration, une correction chacun ; Ida n'avait pas
     procuration, vu après la clôture : les 800,00 € de travaux reviennent d'Ida à Nadia, qui les doit ; correction
     remplacée, puis dite sans suite : plus rien n'attend.
-  - `@negative` : une autre personne, un autre lot ou une autre part (cas 4, `champ_invalide`) ; date hors des dates
-    admises (cas 4, `regle_non_respectee`, exemple « correction_hors_des_dates » de la route `transfert`) : à chaque
-    fois, c'est refusé, et ni la vente, ni un solde ne changent.
+  - `@negative` : vente du 15 juin pas encore confirmée (cas 4, `regle_non_respectee`, exemple
+    « vente_pas_confirmee » du contrat), et le refus dit de remplacer son constat ; une autre personne, un autre lot
+    ou une autre part (cas 4, `champ_invalide`) ; date hors des dates admises (cas 4, `regle_non_respectee`, exemple
+    « correction_hors_des_dates » de la route `transfert`) : à chaque fois, c'est refusé, et ni la vente, ni un
+    solde ne changent.
   - `@edge` : aucun exercice clos touché, les comptes ouverts se recalculent et aucune écriture ne naît ; bonne date
     le lendemain du transfert précédent, acceptée, la veille du suivant aussi ; sans pièce ni motif : inscrite après
     avertissement, « sans pièce » et « motif non donné » ; clôture, puis vente suivante de A2 confirmée pendant que
