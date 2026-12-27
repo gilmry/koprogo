@@ -253,8 +253,8 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
     - **Dernier jour.** C'est le jour de la confirmation, compté en entier, ou le jour dit par la pièce s'il vient plus
       tard. Si la pièce ne dit aucun jour, jugement et lettre compris, c'est celui de la confirmation. (Décidé par
       délégation du PO) Il ne dépasse jamais le terme du mandat. Rien n'est rétroactif : d'ici là, le titre et ses
-      délégations gardent leurs pouvoirs, et ce qui a été fait reste. Le jour dit par la pièce se garde à côté. (Décidé par
-      délégation du PO, à confirmer par un juriste : questions 54 et 57)
+      délégations gardent leurs pouvoirs, et ce qui a été fait reste. Le jour dit par la pièce se garde à côté. (Décidé
+      par délégation du PO, à confirmer par un juriste : questions 54 et 57)
 
       | Motif | Jour dit par la pièce |
       |---|---|
@@ -533,6 +533,7 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   - **Action en justice sans pièce** : elle s'inscrit après un avertissement, marquée « sans pièce ». Le syndic doit en
     informer les copropriétaires sans délai (C15) : attendre la pièce les priverait de l'information. L'action ne
     change la part de personne. Seul le jugement le fait (C14), et lui demande sa pièce. (Décidé par délégation du PO)
+    Une charge liée à un litige déjà jugé suit ce jugement, qui a sa pièce. (Déduit de C14)
 - **A4.** On peut lire l'ACP telle qu'elle était connue à une date passée. Une
   correction postérieure est signalée. (Proposé)
 - **A5.** Un acte désigne une personne inscrite par un identifiant. Nom et adresse vivent
@@ -1477,16 +1478,25 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     juriste)
 - **C14.** Un copropriétaire qui gagne entièrement son procès contre l'ACP ne paie
   aucune part des honoraires et dépens. Les autres la portent. (Loi, 3.92 § 9)
-  - **Avant le jugement**, il participe comme les autres aux provisions pour ces frais. (Loi, 3.92 § 9) Une charge du
-    procès validée avant le jugement se corrige ensuite selon C19. (Décidé par délégation du PO)
-  - **Quelles charges ?** Celles qui citent le litige, et elles seules (C15). (Décidé par délégation du PO)
-  - **Quand le citer ?** À l'encodage de la charge. Une fois validée, le lien ne s'ajoute pas (A1). (Décidé par
-    délégation du PO)
-    - **Litige inscrit après une charge pas encore payée.** Elle s'annule, puis s'inscrit de nouveau en citant le
-      litige (A2). Si son exercice est clos, une note de crédit du même montant la corrige, puis une nouvelle charge
-      cite le litige, dans le plus ancien exercice ouvert (C19). (Déduit de A2 et C19, à confirmer par un
-      comptable)
-    - **Charge déjà payée.** Elle ne s'annule pas (C19). Aucune voie n'ajoute le lien dans ce cas : point ouvert.
+  - **Avant le jugement**, il participe comme les autres aux provisions pour ces frais. (Loi, 3.92 § 9) La part
+    d'une charge du procès validée avant le jugement se corrige ensuite selon C19. (Décidé par délégation du PO)
+  - **Quelles charges ?** Celles qui sont liées au litige, et elles seules (C15). (Décidé par délégation du PO)
+  - **Deux façons de les lier**, avec le même effet : la part suit l'issue du litige, et C19 s'applique pour un exercice
+    clos. (Décidé par délégation du PO, à confirmer par un comptable)
+    - **Charge encodée après le litige** : elle le cite elle-même, à l'encodage. Une fois validée, sa citation ne change
+      plus (A1).
+    - **Charge validée avant le litige** : c'est le litige qui la cite, à son inscription. Elle peut être payée ou non,
+      dans un exercice ouvert ou clos. Ni la charge, ni son montant, ni son paiement ne changent (A1, A2).
+    - **Ajouter ou retirer une charge ensuite** : le litige se remplace par un second, comme un litige mal cité (C15). Le
+      second reprend toutes les charges liées au premier, d'une façon ou de l'autre, sauf celles qu'on retire. Une
+      charge retirée reste telle qu'elle a été validée, mais ne suit plus ce litige.
+    - **Jugement déjà inscrit** quand un lien naît ou disparaît : les parts se corrigent à ce moment. Les comptes ouverts
+      se recalculent, et un exercice clos reçoit une écriture corrective (C19).
+  - **Un seul litige à la fois.** Une charge déjà liée à un litige ne se lie pas à un autre, sauf à un recours qui cite
+    le premier (C15). Un brouillon, une charge annulée, inconnue ou d'une autre ACP ne se cite pas non plus. Dans tous
+    ces cas, le litige est refusé et rien ne change (cas 4). Une charge d'une autre ACP reçoit la réponse d'une charge
+    inconnue. (Décidé par délégation du PO)
+    - **Note de crédit.** Elle suit la charge qu'elle corrige, sans se citer à part. (Déduit de C19)
 - **C15.** Le syndic informe sans délai les copropriétaires des actions en justice, par
   ou contre l'ACP. (Loi, 3.92 § 1er) La partie adverse ne lit pas la correspondance avec
   l'avocat de l'ACP, ni comme copropriétaire, ni comme membre du conseil. (PO) Il en va de
@@ -1523,7 +1533,8 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       Une fin sans jugement n'est pas une issue. (Décidé par délégation du PO, à confirmer par un juriste)
   - **Litige mal cité.** Un litige inscrit avec une erreur, sur la partie adverse par exemple, se corrige selon A2 : un
     second le remplace, et les deux restent visibles, dans les limites de cette règle. Seul le second a un effet. La
-    fin, les jugements et les pièces du premier se lisent avec lui. Qui peut inscrire un litige peut le corriger.
+    fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces jugements vaut pour lui.
+    Qui peut inscrire un litige peut le corriger.
     (Décidé par délégation du PO)
   - **Qui est partie adverse.** La personne que le litige cite, et le représentant d'une société citée. Un cotitulaire ne
     l'est que s'il est cité. (Décidé par délégation du PO)
@@ -1531,9 +1542,10 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       une ligne sous le champ, sans avertissement à confirmer. (Décidé par délégation du PO)
   - **Pièces d'un litige.** Une pièce faite pour un litige se dépose privée. Une pièce déjà commune, citée par un litige,
     reste lisible par tous : seul son lien avec le litige est caché à la partie adverse. (Décidé par délégation du PO)
-  - **Charge d'un procès.** Une charge peut citer le litige dont elle est un frais (C14). Ce lien est caché à la partie
-    adverse. La pièce de la charge, si elle est faite pour ce litige, est privée, comme ci-dessus. La partie adverse voit
-    toujours le montant de la charge et sa propre part, comme tout copropriétaire. (Décidé par délégation du PO) Après
+  - **Charge d'un procès.** Une charge peut citer le litige dont elle est un frais, ou être citée par lui (C14). Dans les
+    deux sens, ce lien est caché à la partie adverse et au comptable externe (T9). Rien ne leur dit combien de charges
+    sont liées, ni qu'un lien a changé. La pièce de la charge, si elle est faite pour ce litige, est privée, comme
+    ci-dessus. La partie adverse voit toujours le montant de la charge et sa propre part, comme tout copropriétaire. (Décidé par délégation du PO) Après
     un procès gagné, cette part peut tomber à 0,00 € (C14) : elle se lit telle quelle. (Loi, 3.92 § 9)
     - **Pièce privée d'une charge.** Qui n'a pas de titre pour l'ouvrir reçoit la même réponse, avec les mêmes mots,
       quelle que soit la raison pour laquelle elle est privée. La réponse ne dit pas cette raison. Chacun garde le droit
@@ -1590,12 +1602,13 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     d'origine. (PO, 2026-12-27, à confirmer par un comptable)
     - **Quand** : une vente apprise après une clôture, une vente confirmée avec une erreur (C8), des quotités mal
       recopiées (B2). (PO, 2026-12-27) Aussi un mauvais acheteur, ou de mauvais premiers titulaires (C8). Aussi l'issue
-      d'un procès, connue ou corrigée après la clôture (C14, C15). (Décidé par délégation du PO)
+      d'un procès, connue ou corrigée après la clôture, ou une charge liée à un litige déjà jugé, ou qui ne l'est plus
+      (C14, C15). (Décidé par délégation du PO)
     - **Qui** : le produit calcule, personne ne saisit de montant. Pour une vente ou des titulaires, le syndic
       prépare par son constat et un administrateur confirme (C8). Pour des quotités, un administrateur écrit l'acte
       corrigé et un autre le valide (B2). L'écriture naît de cette confirmation. Pour l'issue d'un procès, elle naît de
-      l'inscription du jugement, ou de celui qui le corrige. L'administrateur lit la pièce, les
-      personnes et les dates, jamais les montants (S1). (Décidé par délégation du PO)
+      l'inscription du jugement, de celui qui le corrige, ou du litige qui lie ou retire une charge.
+      L'administrateur lit la pièce, les personnes et les dates, jamais les montants (S1). (Décidé par délégation du PO)
     - **Calcul** : pour chaque exercice clos, ce que chacun aurait porté avec les bonnes données (C4, C13), moins
       ce que les comptes lui ont laissé. Cela couvre les charges, les frais extraordinaires et la part de réserve.
       Pour une vente, le roulement rendu et appelé se recalcule aussi si sa date change. Rien ne remonte avant la
@@ -1609,7 +1622,8 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       réclame, à lui. Une fiche effacée garde sa ligne, sous son identifiant (A5). (Décidé par délégation du PO, à
       confirmer par un comptable)
     - **Prévenir** : chaque personne qui a une ligne est prévenue. Elle lit l'exercice, l'erreur citée et sa ligne,
-      jamais celle d'une autre. (Décidé par délégation du PO)
+      jamais celle d'une autre. (Décidé par délégation du PO) Pour un procès, l'écriture ne montre pas la charge liée à
+      qui ne peut pas lire ce lien. (Déduit de C15)
     - **Écriture elle-même fausse** : elle reste. Une nouvelle correction, par le même chemin, en ajoute une autre
       qui la cite (A1). (Décidé par délégation du PO)
     - **Ce qu'elle ne couvre pas** : une reprise figée et un acte plus ancien oublié (C8). L'accord contraire entre
@@ -1798,6 +1812,20 @@ de Nadia, le paiement passe à son nom et personne ne verse plus rien.
 
 **Une note de crédit sur l'année close (C19).** En 2028, l'assureur rend 500,00 € sur une prime qui couvre
 2027, soit 80,00 € pour A2. Nadia vend le 15 juin 2028. À la clôture de 2028, les 80,00 € sont à elle.
+
+**Une charge payée avant le litige (C14, C19).** En 2027, 1 000,00 € d'honoraires sont validés, puis payés. A2 porte
+160,00 €. L'exercice est clos. En 2028, le litige de Nadia s'inscrit et cite cette charge : rien ne bouge. Puis le
+juge donne entièrement raison à Nadia. Ses 160,00 € passent aux autres lots.
+
+| Écriture corrective, en € | Part de 2027 | Bonne part | Solde du lot |
+|---|---:|---:|---:|
+| A2 | 160,00 | 0,00 | 160,00 |
+| A1, B1 et B2, chacun | 160,00 | 190,48 | -30,48 |
+| C1 et C2, chacun | 150,00 | 178,57 | -28,57 |
+| G1 et G2, chacun | 30,00 | 35,71 | -5,71 |
+
+Les lignes font zéro : 160,00 € d'un côté, 91,44 €, 57,14 € et 11,42 € de l'autre. La charge reste payée, et la
+trésorerie, le roulement et la réserve ne bougent pas.
 
 **Un lot divisé, puis vendu (B2).** Le 1er juillet 2027, A2 devient A2a, 100 quotités, et A2b, 60. Nadia
 vend A2b à Ida le 15 septembre. Le roulement rendu à Nadia et appelé à Ida est de 180,00 €. À la clôture,
@@ -2425,6 +2453,8 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
       ([P-2](../conception/protection-des-donnees.md#à-décider-par-le-po)) : le PO n'a pas répondu. Le PO a décidé le 27/12/2026 d'attendre la remise du dossier, sans limite de temps. L'ASBL le
       confirme avant toute donnée réelle. Une obligation légale peut limiter l'effacement (autorité de protection
       des données) ; ce cas précis : rien trouvé.
+    - **Cas à trancher aussi** : un syndic déjà sortant décède avant la remise, ou la société est dissoute avant elle.
+      Aucun geste ne l'inscrit : la remise reste attendue. Pour la société, l'effacement de qui la représentait aussi.
 52. L'assemblée a voté un changement des quotités ou de la répartition des charges, et l'acte authentique manque
     encore. Sur quoi appeler les fonds : l'acte inscrit, ou la décision ? (B2)
     - **B.** Elle dit ce que chacun doit.
@@ -2538,8 +2568,8 @@ Mêmes groupes et mêmes mots qu'au § 13. Presque toutes changent ce qu'une per
    l'exercice précédent n'est pas fini ? (C2)
    - **B.** Le montant appelé pour la réserve en dépend.
    - **Aide.** 5 % des charges ordinaires de l'exercice précédent (3.86 § 3). Aucun repli n'est prévu.
-8. Les autres règles marquées « à confirmer par un comptable » sont-elles exactes ? (C3, C16, C19,
-   C20)
+8. Les autres règles marquées « à confirmer par un comptable » sont-elles exactes ? (C3, C14, C16,
+   C19, C20)
    - **B.** Ces règles tiennent les soldes. La lecture des pièces des comptes est en C.
    - **Aide.** Le minimum sous vingt lots est dans la loi (3.89 § 5, 15°). Le reste n'est pas contrôlé.
 9. L'écart d'une charge née d'un acte conservatoire ou d'un jugement se fait-il à la clôture de son
