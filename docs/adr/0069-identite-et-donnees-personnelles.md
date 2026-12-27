@@ -5,7 +5,7 @@
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Du treizième au dix-huitième, du
-  2026-12-26, ils sont décidés par délégation
+  2026-12-26, ils sont décidés par délégation. Le dix-neuvième, du 2026-12-27, suit deux décisions du PO
 - **Date**: 2026-12-24
 - **Irréversible** : le format chiffré et la séparation des clés, dès la première donnée réelle
 - **Track**: Security / Legal-compliance
@@ -460,3 +460,26 @@ Décidé **par délégation du PO**. Il complète les treizième et quinzième a
 | Titre du successeur clos, et accès de qui agit fermé ; de même sans aucun autre syndic, puis pour une délégation retirée | la fermeture d'abord : 401, le titre reste, aucun accès n'est rendu. La clôture d'abord : elle vaut | ne prendre que l'ACP ; se fier à la session lue avant les verrous |
 | Clôture et geste qui prend la fiche de l'ancien syndic | les deux passent, sans blocage | prendre la fiche de l'ancien syndic après l'ACP |
 | Avoir remboursé par virement, et effacement de la même personne | l'effacement d'abord : IBAN sous la clé de la pièce, aucune annonce à elle, il se déchiffre encore. Le remboursement d'abord : IBAN sous la clé de la personne, elle est prévenue ; l'effacement passe ensuite et l'IBAN ne se lit plus | ne prendre que l'ACP ; lire l'état de la fiche avant son verrou ; refuser le remboursement |
+
+## Dix-neuvième amendement du 2026-12-27
+
+Les deux premiers points sont décidés **par le PO** le 2026-12-27, d'abord pour le mandat échu, puis pour « le syndic révoqué ou démissionnaire ». **À confirmer
+par l'ASBL avant toute donnée réelle.** Le reste est décidé **par délégation du PO** (A5, M3).
+
+1. **L'effacement attend la remise du dossier**, pour tout syndic sortant : mandat échu, révoqué ou terminé par une démission.
+2. **Il n'attend que cela** : la remise déclarée, l'effacement passe, si rien d'autre ne le retient.
+3. **Trois raisons de refus**, dans cet ordre : « titre_en_cours », « mandataire_de_lot », « dossier_a_remettre ». Le refus est général : ni l'ACP, ni
+   ce qui manque au dossier.
+4. **Personne n'est retenu sans pouvoir y mettre fin** : la remise reste ouverte au syndic sortant dans les trois cas, sans limite de temps. Un
+   élément sans pièce se remet avec une explication. Un titre clos pour « erreur de saisie » n'a pas de passation : il ne retient pas.
+5. Pour une société, la passation retient la personne qui la représentait à la fin du mandat.
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Mandat échu, révoqué, puis terminé par une démission, dossier non remis, un test chacun | 422, « dossier_a_remettre » | ne retenir que le mandat échu |
+| Le même, remise déclarée, puis effacement | 201 | retenir encore ; demander une pièce pour chaque élément |
+| Titre encore en cours et passation non remise ailleurs | « titre_en_cours » | dire la raison suivante, ou les deux |
+| Titre de syndic clos pour « erreur de saisie » | 201 | ouvrir une passation pour ce titre |
+| Dossier non remis dans deux ACP, remis dans une | 422, sans nommer d'ACP | s'arrêter à la première ACP |

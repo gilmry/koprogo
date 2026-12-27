@@ -11,7 +11,7 @@
 - **Substrat d'exécution** : conteneur (Docker)
 - **Kit d'origine** : aucun pour l'instant. `kit-actix` proposé (ADR 0064), lu à `dc4aa91`, à poser en phase B
 - **Démarré le** : 2026-12-24
-- **Dernière mise à jour** : 2026-12-27 (par : agent, product manager)
+- **Dernière mise à jour** : 2026-12-27 (par : agent, architecte)
 
 ## En-tête machine
 
@@ -41,18 +41,18 @@ kit-origine: —
 ## Position courante
 
 - **Phase / étape** : A, conception. Étape 5, validation croisée. **PASS, 98 sur 100**, sur `fd08707e`, sans réfutation.
-  Trois remarques, aucune ne bloque. Deux restent à faire : définir l'ouverture d'un accès avant la story 1.18, et écrire
+  Trois remarques, aucune ne bloque. L'ouverture d'un accès est définie depuis (architecture, § 9 bis). Reste à écrire
   avant la 4.9 qu'un PV corrigé se rédige et se signe de nouveau.
 - **Cette note ne couvre pas le texte d'aujourd'hui.** Elle portait sur `fd08707e`. Des règles ont changé le 2026-12-27 : trois
   niveaux, mandat échu, écriture corrective, dette choisie, bulletin blanc ou nul. La validation est à rejouer.
 - **La passe sécurité de Foyer reste à compléter** : AppSec, Pentester et Veilleur mutants.
-- **En cours** : modèle, PRD, brief et matrice suivent les décisions du 2026-12-27. Contrat, architecture, ADR, sécurité, maquette
+- **En cours** : modèle, PRD, brief, matrice, contrat, architecture et ADR suivent les décisions du 2026-12-27. Sécurité, maquette
   et stories disent encore les anciennes règles.
 - **Gates rouges, attendus** : `conception`, deux montants des stories 6.26 et 6.14 à reprendre ; `maquette`, sa trace est à rejouer.
 - **Fait depuis** : le PO a relu les points ouverts le 2026-12-26. Le délai de quinze jours d'un nouveau syndic est
   supprimé, le reste est gardé. Modèle, PRD, contrat, matrice, architecture, ADR, sécurité, stories
   et maquette suivent. Puis : ordre des titulaires d'un lot, fiche effacée définitive, session relue sous les verrous.
-- **Prochaine action attendue** : reprendre le contrat, l'architecture et les ADR (Architecte), puis la sécurité, la maquette et les
+- **Prochaine action attendue** : reprendre la sécurité, avec AppSec, Pentester et Veilleur mutants, puis la maquette et les
   stories, et rejouer la validation. L'accord écrit pour le code (PO) vient après.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
@@ -64,14 +64,15 @@ kit-origine: —
 | [Modèle de domaine](docs/domaine/modele-de-domaine.md) | signé le 2026-12-24. Complété après D1 à D14, puis par des règles décidées par délégation, acceptées par le PO comme base de travail le 2026-12-26. Modifié le 2026-12-27 sur ses décisions |
 | [Product brief](docs/conception/product-brief.md) | version 2 validée le 2026-12-24 |
 | [PRD de la 0.1.0](docs/conception/prd.md) | validé le 2026-12-24. Complété après D1 à D14, puis par délégation, accepté par le PO comme base de travail le 2026-12-26. Repris le 2026-12-27 d'après le modèle |
-| [Contrat d'API](openapi/koprogo.openapi.json) | rédigé, 80 points d'API, accepté par le PO comme base de travail le 2026-12-26. À reprendre d'après le PRD du 2026-12-27 |
+| [Contrat d'API](openapi/koprogo.openapi.json) | rédigé, 80 points d'API, accepté par le PO comme base de travail le 2026-12-26. Repris le 2026-12-27 d'après le PRD |
 | [ADR 0062, ACP souveraine](docs/adr/0062-acp-souveraine-acces-par-qualite-ou-mandat.md) | signé le 2026-12-24 |
 | [ADR 0063, reprise de l'ancien KoproGo](docs/adr/0063-reprise-de-l-ancien-koprogo.md) | signé le 2026-12-24 |
 | [Architecture](docs/conception/architecture.md) | texte du 2026-12-24 accepté, modifié depuis par délégation. Modifications acceptées par le PO comme base de travail le 2026-12-26. [Ce que l'accord couvre](docs/conception/architecture.md#ce-que-laccord-du-po-couvre) |
 | [Sécurité](docs/conception/securite.md) | proposée le 2026-12-24, complétée par délégation, 28 exigences, acceptée par le PO comme base de travail le 2026-12-26 |
-| [Parcours](docs/conception/parcours.json) | douze, joués par le gate `conception` |
+| [Parcours](docs/conception/parcours.json) | treize, joués par le gate `conception` |
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067. Amendements acceptés comme base de travail le 2026-12-26 |
-| Plan de gestion des vulnérabilités | à faire avant la première recette |
+| [ADR 0072, mutants déclarés](docs/adr/0072-mutants-declares.md) | proposé le 2026-12-27, par délégation du PO. Ni gate, ni catalogue encore |
+| [Plan de gestion des vulnérabilités](docs/conception/plan-vulnerabilites.md) | structure et part de l'architecte le 2026-12-27. Le reste est à faire avant la première recette |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures et cinq précisions gardées par le PO le 2026-12-26. Reprise le 2026-12-27 |
 | [Epics et stories](docs/conception/stories/README.md) | 132 stories, reprises le 2026-12-26, relues par le Validateur. À reprendre d'après le PRD du 2026-12-27 |
 | [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 98 sur 100, sur `fd08707e`. Trois remarques, aucune ne bloque. À rejouer : des règles ont changé depuis |
@@ -144,7 +145,7 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 | Mandat de syndic échu (M2, M3) | Plus aucun pouvoir, sauf remettre le dossier. Une alerte part avant. Aucun paiement, même urgent. Remplace D10 et une partie de D5 | @gilmry | 2026-12-27 |
 | Assemblée qui tombe après l'échéance | Aucun droit nouveau | @gilmry | 2026-12-27 |
 | Erreur sur un exercice clos (C8, C19, B2) | Écriture corrective dans l'exercice ouvert. L'exercice clos ne se rouvre pas | @gilmry | 2026-12-27 |
-| Effacement demandé par un syndic échu (A5) | Attend la remise du dossier. À confirmer par l'ASBL avant toute donnée réelle | @gilmry | 2026-12-27 |
+| Effacement demandé par un syndic sortant : mandat échu, révoqué ou démissionnaire (A5) | Attend la remise du dossier. À confirmer par l'ASBL avant toute donnée réelle | @gilmry | 2026-12-27 |
 
 ### 🟡 Tranchés par délégation du PO
 

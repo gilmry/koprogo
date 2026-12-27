@@ -150,13 +150,12 @@
    {"qui": "karim", "titre": "t_karim", "appel": "GET /acps/{acp}/exercices/{exercice}", "chemin": {"exercice": "exercice_2027"}}
   ]},
   {"numero": 6, "nom": "L'ACP n'a plus de syndic", "apres": [1], "etapes": [
-   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "facture_urgente"}},
-   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/charges", "envoie": {"piece": "facture_urgente"}, "recoit": {"identifiant": "charge_urgente"}},
-   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/charges/{charge}/validation", "chemin": {"charge": "charge_urgente"}},
-   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/charges/{charge}/paiement", "chemin": {"charge": "charge_urgente"}},
    {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/annonces"},
    {"qui": "sofia", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "demission"}, "selon": "S1, S4"},
    {"qui": "sofia", "appel": "POST /acps/{acp}/titres/{titre}/cloture", "chemin": {"titre": "t_bruno"}, "envoie": {"piece": "demission"}},
+   {"qui": "bruno", "appel": "GET /moi", "recoit": {"titres.passation": "passation"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "GET /acps/{acp}/passations/{passation}", "chemin": {"passation": "passation"}, "recoit": {"elements.pieces.piece": "releves"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/passations/{passation}/remise", "chemin": {"passation": "passation"}, "envoie": {"elements.pieces": "releves"}, "selon": "M6"},
    {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees", "recoit": {"identifiant": "ag"}, "selon": "M7"},
    {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees/{assemblee}/points", "chemin": {"assemblee": "ag"}, "recoit": {"identifiant": "point_syndic"}, "selon": "M7"},
    {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees/{assemblee}/convocation", "chemin": {"assemblee": "ag"}, "recoit": {"documents": "convocation", "destinataires.personne": ["nadia", "paul", "lin", "eve", "omar"]}, "selon": "M7"},
@@ -314,6 +313,27 @@
    {"qui": "rosa", "appel": "POST /acps/{acp}/actes-de-base/{acte}/validation", "chemin": {"acte": "base_2"}},
    {"qui": "sofia", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "jugement"}, "selon": "S1, S4"},
    {"qui": "sofia", "appel": "POST /acps/{acp}/jugements", "envoie": {"piece": "jugement"}}
+  ]},
+  {"numero": 13, "nom": "Un PV signé avant la fin du mandat, déposé après", "maquette": true, "apres": [1], "etapes": [
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/assemblees", "recoit": {"identifiant": "ag"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/assemblees/{assemblee}/points", "chemin": {"assemblee": "ag"}, "recoit": {"identifiant": "point_syndic"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/assemblees/{assemblee}/convocation", "chemin": {"assemblee": "ag"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/assemblees/{assemblee}/ouverture", "chemin": {"assemblee": "ag"}, "envoie": {"president": "nadia", "secretaire.personne": "bruno", "presents": ["bruno", "nadia", "paul", "lin"]}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote", "chemin": {"assemblee": "ag", "point": "point_syndic"}, "envoie": {"bulletins.coproprietaire": ["bruno", "nadia", "paul", "lin"]}, "recoit": {"decision": "decision_syndic"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal", "chemin": {"assemblee": "ag"}, "recoit": {"document": "pv_a_signer"}},
+   {"qui": "sofia", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "pv_signe"}, "selon": "S1, S4"},
+   {"qui": "sofia", "appel": "POST /personnes", "recoit": {"identifiant": "claire"}},
+   {"qui": "sofia", "transmet": ["pv_signe", "claire", "acp"], "a": "rosa"},
+   {"qui": "rosa", "appel": "GET /acps/{acp}/pieces/{piece}", "chemin": {"piece": "pv_signe"}, "selon": "S1"},
+   {"qui": "rosa", "appel": "POST /acps/{acp}/titres", "envoie": {"personne": "claire", "piece": "pv_signe"}, "recoit": {"identifiant": "t_claire"}},
+   {"qui": "claire", "appel": "GET /moi", "recoit": {"personne": "claire", "titres.identifiant": "t_claire", "titres.acp": "acp"}},
+   {"qui": "claire", "titre": "t_claire", "appel": "GET /acps/{acp}/assemblees", "recoit": {"elements.identifiant": "ag"}},
+   {"qui": "claire", "titre": "t_claire", "appel": "GET /acps/{acp}/assemblees/{assemblee}", "chemin": {"assemblee": "ag"}, "recoit": {"president": "nadia", "secretaire": "bruno"}},
+   {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "pv"}},
+   {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature", "chemin": {"assemblee": "ag"}, "envoie": {"piece": "pv", "signataires.personne": ["nadia", "bruno"]}},
+   {"qui": "bruno", "appel": "GET /moi", "recoit": {"titres.passation": "passation"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "GET /acps/{acp}/passations/{passation}", "chemin": {"passation": "passation"}, "recoit": {"elements.pieces.piece": "releves"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/passations/{passation}/remise", "chemin": {"passation": "passation"}, "envoie": {"elements.pieces": "releves"}, "selon": "M6"}
   ]}
  ]
 }

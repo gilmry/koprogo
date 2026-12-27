@@ -6,7 +6,7 @@
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Les quatorzième, quinzième, seizième et dix-septième, du 2026-12-26,
-  sont décidés par délégation
+  sont décidés par délégation. Le dix-huitième, du 2026-12-27, suit deux décisions du PO
 - **Date**: 2026-12-24
 - **Track**: Software / Security
 - **Related**: #1046, [ADR 0062](0062-acp-souveraine-acces-par-qualite-ou-mandat.md),
@@ -446,3 +446,41 @@ Décidé **par délégation du PO**. Il complète le seizième, pour la liste re
 |---|---|---|
 | Compte changé dans une ACP, délégation préparée dans une autre, les deux titres clos, puis accès fermé | les deux actes sont listés, sans annonce dans ces ACP | ne parcourir que les ACP où un titre compte, ou celles d'un lien ou d'un accord |
 | Les mêmes actes faits par une autre personne, ou avant l'ouverture de cet accès | absents de la liste | lister ceux de toute l'ACP ; oublier le moment d'ouverture |
+
+## Dix-huitième amendement du 2026-12-27
+
+La fin des pouvoirs du syndic échu et l'effacement qui attend la remise sont décidés **par le PO** le 2026-12-27 (M2, M3, A5). Leur forme, et le
+reste, sont décidés **par délégation du PO**. Ce qui suit remplace, dans les amendements d'avant, tout ce qu'un syndic échu gardait encore.
+
+1. **Mandat échu** : dès le lendemain du dernier jour, `AccesAcp` ne porte plus qu'un droit, remettre le dossier. Tout autre geste est
+   refusé, 403 « mandat_echu », même urgent. Le droit de remettre dure jusqu'à la remise.
+2. **Il ne revient jamais.** Clore le titre du successeur ne rend plus rien à l'ancien syndic. L'ordre des verrous reste le même : clore un titre
+   peut encore rendre un accès à qui présidait la dernière assemblée (M6).
+3. **La portée du parcours des ACP** ouvre aussi les passations non remises, pour l'effacement seulement : l'ACP, l'identifiant, l'état.
+4. **Assemblée et fin du mandat.** Inscrire un titre de syndic depuis un PV compare deux jours : celui de l'assemblée et la fin du dernier mandat.
+   Convoquée par le syndic et tenue après son dernier jour : 422, raison « assemblee_apres_le_mandat ». Convoquée sans syndic (M7) ou par
+   un juge (M8) : elle passe. La demande dit donc le jour de l'assemblée et qui l'a convoquée ; la trace le garde.
+5. **PV signé avant la fin du mandat, déposé après** : une administratrice dépose la pièce, une autre confirme le titre. Aucun droit nouveau. Un titre déjà
+   inscrit d'après la même décision n'est pas préparé une seconde fois à la signature.
+6. **Ouverture d'un accès** : le moment où le lien d'activation sert et où le compte s'ouvre. Il s'inscrit une fois. Un mot de passe reposé, un
+   second facteur refait, un courriel changé ou une session ouverte ne le changent pas. Seule la fermeture de l'accès y met fin. La liste du
+   dix-septième amendement part de ce moment.
+
+| Quel contrôle entre l'assemblée et la fin du mandat ? | Pour | Contre |
+|---|---|---|
+| Aucun | rien à saisir | une règle du modèle que rien ne tient |
+| Refuser toute assemblée tenue après la fin du mandat | simple | bloque M7 et M8, qui servent à sortir de là |
+| **Comparer les jours, selon qui a convoqué (retenu)** | tient M2 sans bloquer M7 ni M8 | deux champs de plus ; la réponse est une déclaration, relue par la seconde administratrice |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Chaque route d'écriture, le dernier jour, puis le lendemain | permise, puis 403 « mandat_echu », sauf la remise | garder un geste urgent ; compter le dernier jour comme fini |
+| Remise déclarée trente et un jours après la fin | permise ; ensuite plus rien | borner la remise à trente jours |
+| Titre du successeur clos | l'ancien syndic n'a que la remise, si elle reste à faire | faire recompter le mandat échu |
+| Assemblée convoquée par le syndic, tenue le dernier jour, puis le lendemain | titre préparé, puis 422 | comparer avec le jour du dépôt ; se tromper d'un jour |
+| Même assemblée, convoquée selon M7, puis par un juge | titre préparé | refuser sans regarder qui convoque |
+| Assemblée tenue sous un syndic provisoire | titre préparé | ne regarder que le dernier titre |
+| PV déposé après l'échéance, titre confirmé, puis PV signé dans KoproGo | un seul titre | en préparer un second |
+| Second facteur refait, puis accès fermé | la liste part de l'ouverture de l'accès | prendre le dernier changement du compte |

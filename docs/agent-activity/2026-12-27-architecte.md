@@ -22,3 +22,31 @@
 - Aucune règle, aucun droit, aucun choix technique n'a changé. Aucune question n'a reçu de réponse.
 - `securite.md` : à l'architecte sécurité. Contrat, matrice et modèle : pas touchés. `validation.md` est un historique, laissé.
 - Le gate `harness/ci.sh` est lancé sur ce commit. Son résultat est dans le compte rendu de la remise. Rien n'est poussé.
+
+## Seconde passe : les règles du jour, et les mutants déclarés
+
+- **Autorisé par** : la session principale. Base : `d48e9630`. Le modèle et le PRD font foi
+
+### Fait
+
+- **Contrat** : 80 points d'API. Mandat échu sans pouvoir sauf la remise, dette choisie, écriture corrective, correction d'une vente confirmée,
+  une seule forme pour les six avertissements, « blanc ou nul », alerte à 90 jours, effacement à trois raisons.
+- **Gate `conception`** : quatre contrôles de plus, et leurs défauts posés dans les tests. Un treizième parcours : un PV signé avant la fin du mandat, déposé après.
+- **Architecture et ADR** : 0065, 0068, 0069 et 0070 amendés. [ADR 0072](../adr/0072-mutants-declares.md) proposée, pour les mutants déclarés.
+- **[Plan de gestion des vulnérabilités](../conception/plan-vulnerabilites.md)** : la structure, les composants et les dépendances.
+
+### Décidé par le PO
+
+- L'effacement attend la remise du dossier pour tout syndic sortant : échu, révoqué ou démissionnaire. À confirmer par l'ASBL avant toute donnée réelle.
+
+### Décidé par délégation du PO
+
+- Aucun exercice clos touché : pas d'écriture corrective. Mauvais droits corrigés : aucun montant ne bouge. Trace d'un avertissement : lue par qui lit déjà l'acte.
+- « Mettre les lignes encore vides à » : trois choix, sans « Blanc ou nul ».
+- Le jour de l'assemblée se compare à la fin du mandat selon qui l'a convoquée. L'ouverture d'un accès est définie, et ne change pas avec un mot de passe reposé.
+
+### Pas fait
+
+- Le modèle, le PRD et la matrice ne disent pas encore ces points. La sécurité, la maquette et les stories suivent les anciennes règles.
+- Le gate `mutants` est décidé, pas écrit. Le catalogue n'existe pas.
+- Le résultat de `harness/ci.sh` sur ce commit est dans le compte rendu de la remise. Rien n'est poussé.

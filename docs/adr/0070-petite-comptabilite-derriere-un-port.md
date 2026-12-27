@@ -6,7 +6,7 @@
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les huit suivants, du même jour,
-  sont décidés par délégation du PO
+  sont décidés par délégation du PO. Le dix-huitième, du 2026-12-27, suit une décision du PO
 - **Date**: 2026-12-24
 - **Track**: Software / Legal-compliance
 - **Related**: #1046, #1008, FR-030 à FR-036, règles C1 à C17
@@ -464,3 +464,40 @@ Décidé **par délégation du PO**. Il dit deux choses que la liste des gestes 
 | Départ noté et vote | la majorité se calcule avec ceux qui étaient là au moment du vote, dans les deux ordres |
 | Charge payée et charge annulée | le paiement d'abord : annulation refusée, 422. L'annulation d'abord : paiement refusé, 409 |
 | Deux paiements d'une charge ; deux contre-passations d'un encaissement | un seul passe |
+
+## Dix-huitième amendement du 2026-12-27
+
+L'écriture corrective est décidée **par le PO** le 2026-12-27 : un exercice clos ne se rouvre pas, la différence s'inscrit dans l'exercice ouvert (C8,
+C19, B2). Sa forme et le reste sont décidés **par délégation du PO**. Ce qui suit remplace ce que les amendements d'avant disaient d'une vente apprise après
+une clôture.
+
+1. **Une fonction pure la calcule** : ce que l'exercice clos a laissé à chacun, moins ce qu'il aurait porté avec les bonnes données. Une ligne par
+   personne et par lot, somme nulle au centime, renvoi à l'erreur d'origine. Personne ne saisit de montant.
+2. **Elle naît avec l'acte qui corrige**, dans sa transaction et sous le verrou de l'ACP. Le constat en montre l'aperçu ; la confirmation recalcule.
+3. **Seuls les soldes changent.** Ni la trésorerie, ni le roulement, ni la réserve ne bougent. Une ligne réclamée est une dette sans appel. Une
+   ligne rendue éteint d'abord les dettes de la personne.
+4. **Aucun exercice clos touché : pas d'écriture.** L'appel passe à la bonne personne.
+5. **Une correction de mauvais droits** ne bouge aucun montant.
+6. **Corriger une vente confirmée** ne porte que sur une date ou une procuration. Le transfert, les titulaires et les votes restent. L'administratrice
+   qui confirme lit les dates et la pièce, aucun montant.
+7. **Dette choisie** : la personne qui paie peut dire laquelle elle éteint. Sans choix, et pour ce qui dépasse, l'ordre reste celui de C19. Une dette éteinte ou
+   d'un autre lot est refusée.
+
+| Comment corriger un exercice clos ? | Pour | Contre |
+|---|---|---|
+| Le rouvrir | les vieux comptes deviennent justes | écarté par le PO : des comptes approuvés changeraient |
+| Laisser saisir un montant au syndic | souple | un montant sans preuve |
+| **Calculer la différence dans l'exercice ouvert (retenu)** | refait depuis les données, vérifiable | il faut garder ce que l'exercice clos avait calculé |
+
+**Tests à écrire** avec l'incrément. Défaut à remettre partout, en plus : une somme qui n'est pas nulle.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Vente apprise après la clôture, puis confirmée | une écriture, dans le plus ancien exercice ouvert | toucher l'exercice clos ; ne rien inscrire |
+| Vente dont tout tombe dans un exercice ouvert | aucune écriture, l'appel change de personne | en inscrire une, vide |
+| Deux exercices clos touchés | deux écritures | une seule, qui les mêle |
+| Seconde correction de la même vente | une écriture neuve, qui cite la première | modifier la première |
+| Montant envoyé avec la demande | refusé, comme tout champ inconnu | l'accepter |
+| Mauvais droits corrigés, titulaire à qui l'appel s'adresse inchangé | aucun montant ne bouge | refaire le partage |
+| Clôture et confirmation envoyées ensemble, dans les deux ordres | l'écriture suit l'état des exercices sous le verrou | garder l'aperçu du constat |
+| Dette choisie éteinte par un paiement concurrent | un seul passe | lire la dette avant le verrou |

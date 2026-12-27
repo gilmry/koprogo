@@ -1345,7 +1345,10 @@ class Conception(unittest.TestCase):
         # Reconnaître une correction ne dispense aucune vente du calcul.
         op = self.api["paths"]["/api/v1/acps/{acp}/ventes/{vente}/transfert"]["post"]
         exemples = op["responses"]["201"]["content"]["application/json"]["examples"]
-        ventes = [nom for nom, e in exemples.items() if "titulaires" not in e["value"]]
+        # Corriger une vente confirmée est un constat à part, refait par `corrections_de_vente`. Un seul exemple a cette forme.
+        corrigees = [nom for nom, e in exemples.items() if "acte_le" in e["value"].get("avant", {})]
+        self.assertEqual(corrigees, ["correction_de_vente"])
+        ventes = [nom for nom, e in exemples.items() if "titulaires" not in e["value"] and nom not in corrigees]
         self.assertGreater(len(ventes), 4)
         for nom in ventes:
             with self.subTest(nom):
@@ -1437,10 +1440,13 @@ class Conception(unittest.TestCase):
 
     def test_exercice_ouvert_se_partage_encore(self):
         # C13 : la même vente, sans exercice clos. La part entière au vendeur devient fausse.
-        _, _, vendu, achete = self.acte_appris()
+        nadia, ida, vendu, achete = self.acte_appris()
         for z in (vendu, achete):
-            del z["exercices_clos"], z["partage_le"]
-        self.vu(self.exemples(), "charge : partage de A2 : 176000 écrit, 79562 attendu")
+            del z["exercices_clos"]
+        vus = self.exemples()
+        self.vu(vus, "charge : partage de A2 : 176000 écrit, 79562 attendu")
+        # C19 : sans exercice clos, il n'y a pas d'écriture corrective.
+        self.vu(vus, "écriture corrective : exercices clos")
 
     def test_exercice_clos_rien_a_l_acheteur(self):
         nadia, ida, _, _ = self.acte_appris()
@@ -1456,40 +1462,112 @@ class Conception(unittest.TestCase):
         # « exercices_clos » ne vaut que pour ses années : 2027 reste ouvert ici, 2026 est clos.
         _, _, vendu, achete = self.acte_appris()
         for z in (vendu, achete):
-            z["exercices_clos"], z["partage_le"] = [2026], "2027-06-15"
-        self.vu(self.exemples(), "charge : partage de A2 : 176000 écrit, 79562 attendu")
-
-    def test_jour_de_partage(self):
-        # C8 : premier jour du plus ancien exercice ouvert, ou jouissance si elle vient après.
-        def les_deux(**champs):
-            self.setUp()
-            _, _, vendu, achete = self.acte_appris()
-            for z in (vendu, achete):
-                z.update(champs)
-            return self.exemples()
-
-        self.vu(les_deux(partage_le="2027-06-15"), "partage de A2, premier jour")
-        self.vu(les_deux(partage_le="2028-01-02"), "partage de A2, premier jour")
-        self.assertEqual(les_deux(jouissance_le="2028-02-01", partage_le="2028-02-01"), [])
-        self.vu(les_deux(jouissance_le="2028-02-01"), "partage de A2, premier jour")
-        self.vu(les_deux(exercices_clos=[]), "exercices clos de A2")
-        self.vu(les_deux(exercices_clos=[2028], partage_le="2029-01-01"), "exercices clos de A2")
-        vus = les_deux(exercices_clos=[2027, 2029], partage_le="2030-01-01")
+            z["exercices_clos"] = [2026]
+        vus = self.exemples()
+        self.vu(vus, "charge : partage de A2 : 176000 écrit, 79562 attendu")
         self.vu(vus, "exercices clos de A2")
 
-    def test_exercices_clos_et_jour_de_partage_ensemble(self):
-        for champ in ("exercices_clos", "partage_le"):
-            self.setUp()
-            _, _, vendu, achete = self.acte_appris()
-            del vendu[champ], achete[champ]
-            self.vu(self.exemples(), "« exercices_clos » et « partage_le » vont ensemble")
+    def les_deux(self, **champs):
+        """La vente apprise après la clôture, les mêmes champs changés chez les deux."""
+        self.setUp()
+        _, _, vendu, achete = self.acte_appris()
+        for z in (vendu, achete):
+            z.update(champs)
+        return self.exemples()
+
+    def test_exercices_clos_se_suivent(self):
+        for clos in ([], [2028], [2027, 2029]):
+            with self.subTest(clos):
+                self.vu(self.les_deux(exercices_clos=clos), "exercices clos de A2")
+
+    def test_ecriture_corrective_au_centime(self):
+        # C19 : le montant se refait depuis l'acte, la jouissance et la confirmation.
+        self.assertEqual(self.les_deux(), [])
+        vus = self.les_deux(jouissance_le="2027-07-01")
+        self.vu(vus, "écriture corrective de 2027, le vendeur : 101238 écrit")
+        self.vu(vus, "écriture corrective de 2027, l'acheteur : -101238 écrit")
+        self.vu(self.les_deux(le="2027-10-01"), "écriture corrective de 2027, le vendeur")
+
+    def test_exercice_clos_sans_son_ecriture(self):
+        for rang, champ in ((0, "vendeur"), (1, "acheteur")):
+            with self.subTest(champ):
+                self.setUp()
+                del self.acte_appris()[rang]["ecritures_correctives"]
+                vus = self.exemples()
+                self.vu(vus, "écriture corrective : exercices clos")
+                self.vu(vus, "ma part : solde")
+                self.vu(vus, "vente des deux côtés : écritures correctives")
+
+    def test_ecriture_corrective_opposee_des_deux_cotes(self):
+        for champ, valeur in (("exercice", 2026), ("erreur", "vente_corrigee"), ("origine", "autre")):
+            with self.subTest(champ):
+                self.setUp()
+                self.acte_appris()[1]["ecritures_correctives"][0][champ] = valeur
+                self.vu(self.exemples(), "vente des deux côtés : écritures correctives")
+
+    def test_ecriture_corrective_reclamee_se_paie(self):
+        _, ida, _, _ = self.acte_appris()
+        ida["sommes_sans_appel"][0]["centimes"] -= 1
+        self.vu(self.exemples(), "somme à payer : 101237 écrit, 101238 attendu")
+        self.setUp()
+        del self.acte_appris()[1]["sommes_sans_appel"]
+        self.vu(self.exemples(), "somme à payer : None écrit, 101238 attendu")
+
+    def corrigee(self):
+        """La vente dont la jouissance est corrigée, une fois confirmée."""
+        return self.exemple("GET /acps/{acp}/ventes/{vente}", "200", "correction_de_vente")
+
+    def test_ecriture_corrective_a_somme_nulle(self):
+        lignes = self.corrigee()["ecritures_correctives"][0]["lignes"]
+        lignes[0]["centimes"] += 1
+        vus = self.exemples()
+        self.vu(vus, "écriture corrective de 2027 : somme des lignes : 1 écrit, 0 attendu")
+        self.vu(vus, "écriture corrective de 2027 : calcul")
+        lignes[0].update(centimes=0)
+        self.vu(self.exemples(), "une ligne à zéro")
+
+    def test_ecriture_corrective_une_ligne_et_un_exercice(self):
+        x = self.corrigee()
+        x["ecritures_correctives"][0]["lignes"][1]["personne"] = x["ecritures_correctives"][0]["lignes"][0][
+            "personne"
+        ]
+        self.vu(self.exemples(), "une ligne par personne et par lot")
+        self.setUp()
+        x = self.corrigee()
+        x["ecritures_correctives"] *= 2
+        self.vu(self.exemples(), "écriture corrective : une par exercice")
+
+    def test_ecriture_corrective_dans_un_exercice_ouvert(self):
+        self.corrigee()["ecritures_correctives"][0]["inscrite_dans"] = 2027
+        self.vu(self.exemples(), "inscrite dans un exercice clos")
+
+    def test_correction_de_vente_refaite(self):
+        x = self.transfert("correction_de_vente")
+        x["jouissance_le"] = "2027-07-02"
+        vus = self.exemples()
+        self.vu(vus, "correction de vente : lignes de 2027")
+        self.vu(vus, "absent du calcul")
+        self.setUp()
+        self.transfert("correction_de_vente")["acquereurs"] = []
+        self.vu(self.exemples(), "correction de vente : acheteur")
+
+    def test_dates_corrigees(self):
+        # C8 : la bonne date partage un exercice encore ouvert. Clos avant elle, il ne bouge pas.
+        dates = {"acte_le": "2027-06-15", "jouissance_le": "2027-07-01", "confirmee_le": "2028-02-01"}
+        x, y = self.vendeur(), self.acheteur()
+        x["sorties"][0]["dates_corrigees"] = y["entrees"][0]["dates_corrigees"] = dates
+        self.vu(self.exemples(), "charge : partage de A2 : 79562 écrit, 87277 attendu")
+        del y["entrees"][0]["dates_corrigees"]
+        self.vu(self.exemples(), "vente des deux côtés : dates_corrigees")
+        ecriture = {"exercice": 2027, "erreur": "vente_corrigee", "identifiant": "i", "origine": "o"}
+        x["ecritures_correctives"] = [{**ecriture, "lignes": []}]
+        self.assertFalse([e for e in self.exemples() if "79562 écrit" in e])
 
     def test_exercice_clos_lu_des_deux_cotes(self):
-        for champ in ("exercices_clos", "partage_le"):
-            for rang in (2, 3):
-                self.setUp()
-                del self.acte_appris()[rang][champ]
-                self.vu(self.exemples(), f"vente des deux côtés : {champ}")
+        for rang in (2, 3):
+            self.setUp()
+            del self.acte_appris()[rang]["exercices_clos"]
+            self.vu(self.exemples(), "vente des deux côtés : exercices_clos")
 
     def test_appel_d_un_exercice_clos_ne_passe_pas(self):
         nadia, ida, _, _ = self.acte_appris()
@@ -1929,6 +2007,72 @@ class Conception(unittest.TestCase):
                     )  # fmt: skip
                     del noeud["content"]["application/json"]["examples"][nom]
                     self.vu(v.verifier_contrat(self.api), f"{route} : exemple « {nom} » attendu")
+
+    # Règles du 27/12/2026 : le mandat échu et les points non tranchés
+
+    def test_urgence_seulement_pour_convoquer(self):
+        for nom in ("ChargeDemande", "Charge", "PaiementDemande", "ValidationDemande"):
+            with self.subTest(nom):
+                self.setUp()
+                self.api["components"]["schemas"][nom]["properties"]["motif_urgence"] = {"type": "string"}
+                self.vu(v.verifier_contrat(self.api), f"schéma {nom} : « motif_urgence »")
+
+    def test_remise_ouverte_au_syndic_sortant(self):
+        refus = self.op(v.REMISE)["responses"]["403"]["content"]["application/json"]
+        x = refus.pop("example", None) or next(iter(refus["examples"].values()))["value"]
+        refus["examples"] = {"mandat_echu": {"value": {**x, "raison": "mandat_echu"}}}
+        self.vu(v.verifier_contrat(self.api), "la remise reste ouverte au syndic sortant (M3)")
+
+    def test_vente_du_lot_sans_montant(self):
+        lue = self.api["components"]["schemas"]["VenteDuLot"]["properties"]
+        lue["ecritures_correctives"] = {"type": "array", "items": {"type": "string"}}
+        self.vu(v.verifier_contrat(self.api), "l'administratrice ne lit aucun montant (S1)")
+
+    def test_avertissements_sur_chaque_route(self):
+        self.assertEqual(len({cas for cas, _ in v.AVERTISSEMENTS.values()}), 6)
+        for route, (cas, acte) in v.AVERTISSEMENTS.items():
+            with self.subTest(route=route):
+                self.setUp()
+                exemples = self.op(route)["responses"]["409"]["content"]["application/json"]["examples"]
+                x = exemples[cas]["value"]
+                autre = next(c for c in v.SITUATIONS_AVERTIES if c != cas)
+                for champ, valeur, dit in (
+                    ("message", "Attention.", "sa phrase n'est pas celle du modèle"),
+                    ("raison", autre, "un 409, et sa raison"),
+                    ("code", "etat_change", "le code et le champ vont ensemble"),
+                ):
+                    bon, x[champ] = x[champ], valeur
+                    self.vu(v.verifier_contrat(self.api), dit)
+                    x[champ] = bon
+                situations, x["avertissement"]["situations"] = x["avertissement"]["situations"], ["autre"]
+                self.vu(v.verifier_contrat(self.api), "situations d'un autre cas")
+                x["avertissement"]["situations"] = situations
+                del exemples[cas]
+                self.vu(v.verifier_contrat(self.api), f"{route} : avertissement {cas} attendu, aucun")
+                del self.api["components"]["schemas"][acte]["properties"]["avertissements"]
+                self.vu(v.verifier_contrat(self.api), f"sa trace ne se lit pas avec l'acte, {acte}")
+
+    def test_avertissement_sans_moyen_de_continuer(self):
+        for schema in self.api["components"]["schemas"].values():
+            schema.get("properties", {}).pop("avertissement_lu", None)
+        vus = v.verifier_contrat(self.api)
+        for route, (cas, _) in v.AVERTISSEMENTS.items():
+            self.vu(vus, f"{route} : avertissement {cas} : rien pour dire qu'il est lu")
+
+    def test_avertissement_hors_des_six(self):
+        x = self.op("POST /acps/{acp}/appels")["responses"]["409"]["content"]["application/json"]["examples"]
+        ailleurs = self.op("POST /acps/{acp}/charges")["responses"]["409"]["content"]["application/json"]
+        ailleurs.pop("example", None)
+        ailleurs["examples"] = {"appel_avant_l_acte": x["appel_avant_l_acte"]}
+        self.vu(v.verifier_contrat(self.api), "POST /acps/{acp}/charges : avertissement hors des six")
+
+    def test_liste_des_avertissements_fermee(self):
+        schemas = self.api["components"]["schemas"]
+        schemas["SituationAvertie"]["enum"].append("autre")
+        schemas["Avertissement"]["properties"]["cas"]["enum"].append("autre")
+        vus = v.verifier_contrat(self.api)
+        self.vu(vus, "les situations du contrat ne sont pas celles du modèle")
+        self.vu(vus, "schéma Avertissement : la liste des avertissements est fermée")
 
     def test_exemple_exige_avec_un_autre_code(self):
         self.refus("422")["compte_ouvert"]["value"]["code"] = "champ_invalide"

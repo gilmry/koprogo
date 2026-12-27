@@ -69,6 +69,7 @@ INTERDITS = {
     "Mouvement": ({"iban"}, "aucun IBAN n'est rendu (C19)"),
     "AutreCompte": ({"iban"}, "aucun IBAN n'est rendu (C19)"),
     "PremiereRupture": ({"acte", "auteur", "nature"}, "le rang, le type et la date (A1)"),
+    "VenteDuLot": ({"ecritures_correctives", "calcul", "motif"}, "l'administratrice ne lit aucun montant (S1)"),
     "ParticipantSansCoordonnees": ({"adresse", "courriel", "telephone"}, "aucune coordonnée (M6)"),
 }
 # La seule lecture qui rend une commune : entre homonymes, à l'administratrice (A5).
@@ -93,6 +94,10 @@ EXEMPLES_EXIGES = {
         "422 autre_compte_sans_confirmation": "regle_non_respectee",
         "422 autre_compte_sans_preuve": "regle_non_respectee",
         "422 piece_d_une_autre_nature": "regle_non_respectee",
+        "demande dette_choisie": None,
+        "201 dette_choisie": None,
+        "422 dette_deja_eteinte": "regle_non_respectee",
+        "422 dette_d_un_autre_lot": "regle_non_respectee",
     },
     "GET /acps/{acp}/pieces/{piece}": {"403 iban_reserve": "titre_insuffisant"},
     "GET /acps/{acp}/pieces": {"200 vide": None, "200 remboursement": None},
@@ -102,9 +107,13 @@ EXEMPLES_EXIGES = {
         "200 coproprietaire": None,
         "200 remboursement": None,
         "200 remboursement_compte_d_origine": None,
+        "200 mandat_fini": None,
     },
     "GET /acps/{acp}/passations/{passation}": {"200 remise_en_retard": None, "200 sans_syndic_suivant": None},
     "POST /acps/{acp}/ventes": {
+        "demande correction_de_vente": None,
+        "201 correction_de_vente": None,
+        "422 vente_pas_confirmee": "regle_non_respectee",
         "422 element_manquant": "regle_non_respectee",
         "422 par_lien": "regle_non_respectee",
     },
@@ -133,7 +142,10 @@ EXEMPLES_EXIGES = {
         "422 fiche_d_une_administratrice": "regle_non_respectee",
         "422 fiche_effacee": "regle_non_respectee",
     },
+    "GET /acps/{acp}/ventes/{vente}": {"200 correction_de_vente": None},
+    "POST /acps/{acp}/assemblees/{assemblee}/convocation": {"200 apres_le_mandat": None},
     "POST /acps/{acp}/lots/{lot}/detentions": {
+        "demande correction_de_vente": None,
         "409 constat_remplace": "etat_change",
         "422 parts": "regle_non_respectee",
         "422 constat_absent": "champ_invalide",
@@ -170,6 +182,8 @@ EXEMPLES_EXIGES = {
         "403 titre_prepare_par_la_meme_personne": "titre_insuffisant",
         "403 titre_pour_soi": "titre_insuffisant",
         "422 plus_de_trois_ans": "regle_non_respectee",
+        "demande depuis_un_pv": None,
+        "422 assemblee_apres_le_mandat": "regle_non_respectee",
         "422 fiche_effacee": "regle_non_respectee",
     },
     "POST /acps/{acp}/lots/{lot}/mandataire": {
@@ -178,6 +192,7 @@ EXEMPLES_EXIGES = {
     "POST /moi/effacement": {
         "422 titre_en_cours": "regle_non_respectee",
         "422 mandataire_de_lot": "regle_non_respectee",
+        "422 dossier_a_remettre": "regle_non_respectee",
         "503 effacement_peut_etre_fait": "service_indisponible",
     },
     "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature": {
@@ -201,12 +216,16 @@ EXEMPLES_EXIGES = {
         "422 correction_sans_piece": "champ_invalide",
         "422 correction_exercice_clos": "regle_non_respectee",
         "422 correction_transfert_confirme": "regle_non_respectee",
+        "demande correction_de_vente": None,
+        "201 correction_de_vente": None,
+        "422 correction_hors_des_dates": "regle_non_respectee",
     },
     "POST /acps/{acp}/exercices/{exercice}/cloture": {
         "422 brouillon": "regle_non_respectee",
         "422 dans_l_ordre": "regle_non_respectee",
         "422 vente_a_confirmer": "regle_non_respectee",
         "422 correction_a_confirmer": "regle_non_respectee",
+        "422 correction_de_vente_a_confirmer": "regle_non_respectee",
         "422 reprise_absente": "regle_non_respectee",
     },
     "POST /acps/{acp}/reprise": {
@@ -218,7 +237,6 @@ EXEMPLES_EXIGES = {
     "POST /acps/{acp}/charges": {
         "422 note_sans_charge": "champ_invalide",
         "422 note_trop_grande": "regle_non_respectee",
-        "422 mandat_echu_sans_motif": "champ_invalide",
         "422 dette_de_depart": "regle_non_respectee",
     },
     "POST /acps/{acp}/appels": {
@@ -227,12 +245,59 @@ EXEMPLES_EXIGES = {
         "422 ancien_compte_en_service": "regle_non_respectee",
     },
 }
+# M2 : tout geste qui demande un syndic en fonction se refuse au syndic échu, qui apprend pourquoi.
+SYNDIC_EN_FONCTION = (
+    "POST /acps/{acp}/charges",
+    "POST /acps/{acp}/charges/{charge}/validation",
+    "POST /acps/{acp}/charges/{charge}/paiement",
+    "POST /acps/{acp}/appels",
+    "POST /acps/{acp}/encaissements",
+    "POST /acps/{acp}/assemblees",
+    "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+    "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+    "POST /acps/{acp}/exercices/{exercice}/cloture",
+    "POST /acps/{acp}/reprise",
+    "POST /acps/{acp}/ventes",
+    "POST /acps/{acp}/ventes/{vente}/transfert",
+)
+for _route in SYNDIC_EN_FONCTION:
+    EXEMPLES_EXIGES.setdefault(_route, {})["403 mandat_echu"] = "titre_insuffisant"
+# M3 : la seule chose qui reste ouverte au syndic sortant.
+REMISE = "POST /acps/{acp}/passations/{passation}/remise"
+# M2, M7 : l'urgence ne sert plus qu'à convoquer.
+MOTIF_URGENCE = {"Assemblee", "ConvocationDemande"}
+# Modèle, § 1 : les six avertissements, leurs routes, l'acte qui garde la trace, et ce qui les fait
+# paraître. La liste est fermée.
+PHRASE_D_AVERTISSEMENT = "Ce point n'est pas tranché, demandez l'avis d'un professionnel."
+AVERTISSEMENTS = {
+    "POST /acps/{acp}/assemblees/{assemblee}/ouverture": ("quorum", "Assemblee"),
+    "POST /acps/{acp}/assemblees/{assemblee}/presences": ("quorum", "Assemblee"),
+    "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote": ("resultat_du_vote", "ResultatVote"),
+    "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature": ("titre_de_syndic", "Titre"),
+    "POST /acps/{acp}/titres": ("titre_de_syndic", "Titre"),
+    "POST /acps/{acp}/ventes/{vente}/transfert": ("vente_ou_correction", "Vente"),
+    "POST /acps/{acp}/actes-de-base/{acte}/validation": ("quotites_corrigees", "ActeDeBase"),
+    "POST /acps/{acp}/appels": ("appel_avant_l_acte", "Appel"),
+}
+SITUATIONS_AVERTIES = {
+    "quorum": {"lot_suspendu", "indivision", "votes_touches"},
+    "resultat_du_vote": {
+        "plafonnement_a_l_unanimite", "plafonnement_une_seule_personne", "deux_tiers_exactement",
+    },
+    "titre_de_syndic": {"plus_de_trois_ans"},
+    "vente_ou_correction": {
+        "assemblee_le_jour_meme", "appel_le_jour_meme", "depense_sans_procuration", "exercice_clos",
+        "acte_rectificatif", "correction_des_titulaires", "correction_d_une_vente",
+    },
+    "quotites_corrigees": {"exercice_clos", "reserve_deja_appelee"},
+    "appel_avant_l_acte": {"decision_en_attente_de_l_acte"},
+}  # fmt: skip
 # Ce que l'ACP ou la personne apprend toujours (A2, A7, A8, B2, B3, C8, C16, S4, S5).
 ANNONCES = (
     "adresse_modifiee", "courriel_modifie", "acces_ferme", "second_facteur_retire", "piece_retiree",
     "nom_corrige", "titulaires_corriges", "inscription_corrigee", "acte_de_base_corrige",
     "budget_corrige", "titulaires_inscrits", "mandataire_inscrit", "decision_annulee",
-    "paiement_contre_passe", "avoir_rendu",
+    "paiement_contre_passe", "avoir_rendu", "mandat_bientot_echu", "mandat_echu", "comptes_corriges",
 )  # fmt: skip
 # L'écran dit : année, facture, situation de départ, numéro de compte. Un refus aussi (FR-046).
 MOTS_DE_COMPTABLE = re.compile(r"\b(?:exercices?|charges?|reprises?|IBAN|cl[oô]t\w*)\b", re.I)
@@ -477,6 +542,73 @@ def champs_interdits(api):
             continue
         for c in sorted(champs & set(schema.get("properties", {}))):
             yield f"schéma {nom} : « {c} » en trop, {raison}"
+
+
+def atteints(api, noeud):
+    """Les références d'un morceau du contrat, et celles qu'elles entraînent."""
+    vus, reste = set(), set(references(noeud))
+    while reste:
+        ref = reste.pop()
+        vus.add(ref)
+        if ref.startswith("#/components/schemas/"):
+            schema = api["components"]["schemas"].get(ref.split("/")[-1], {})
+            reste |= set(references(schema)) - vus
+    return {r for r in vus if r.startswith("#/components/schemas/")}
+
+
+def avertissements_mal_dits(api):
+    """Un point non tranché : une seule forme, sur les routes prévues et nulle part ailleurs."""
+    ops = {court(ou): op for ou, op in operations(api)}
+    # La trace se lit avec l'acte : son schéma la porte, et une lecture rend ce schéma.
+    schemas = api["components"]["schemas"]
+    lus = {r.split("/")[-1] for r in atteints(api, [op for ou, op in ops.items() if ou[:4] == "GET "])}
+    lus = {n for n in lus if "avertissements" in schemas[n].get("properties", {})}
+    montres = {}
+    for route, op in ops.items():
+        for code, reponse in op["responses"].items():
+            for x in valeurs(reponse.get("content", {}).get("application/json", {})):
+                if not isinstance(x, dict) or "code" not in x:
+                    continue
+                dit = x["code"] == "avertissement_a_lire"
+                if dit != ("avertissement" in x):
+                    yield f"{route} [{code}] : avertissement : le code et le champ vont ensemble"
+                    continue
+                if not dit:
+                    continue
+                a = x["avertissement"]
+                montres.setdefault(route, []).append(a["cas"])
+                if code != "409" or x.get("raison") != a["cas"]:
+                    yield f"{route} [{code}] : avertissement {a['cas']} : un 409, et sa raison"
+                if {a["phrase"], x["message"]} != {PHRASE_D_AVERTISSEMENT}:
+                    yield f"{route} : avertissement {a['cas']} : sa phrase n'est pas celle du modèle"
+                if not a["situations"] or set(a["situations"]) - SITUATIONS_AVERTIES.get(a["cas"], set()):
+                    yield f"{route} : avertissement {a['cas']} : situations d'un autre cas"
+    for route, (cas, acte) in AVERTISSEMENTS.items():
+        if montres.get(route) != [cas]:
+            yield f"{route} : avertissement {cas} attendu, {montres.get(route, 'aucun')} montré"
+        corps = ops[route].get("requestBody", {}).get("content", {}).values()
+        if not any(a_le_champ(api, c["schema"], ["avertissement_lu"]) for c in corps):
+            yield f"{route} : avertissement {cas} : rien pour dire qu'il est lu"
+        if acte not in lus:
+            yield f"{route} : avertissement {cas} : sa trace ne se lit pas avec l'acte, {acte}"
+    for route in sorted(set(montres) - set(AVERTISSEMENTS)):
+        yield f"{route} : avertissement hors des six du modèle"
+    connues = set().union(*SITUATIONS_AVERTIES.values())
+    if set(schemas["SituationAvertie"]["enum"]) != connues:
+        yield "avertissement : les situations du contrat ne sont pas celles du modèle"
+    for nom in ("Avertissement", "AvertissementLu"):
+        if set(schemas[nom]["properties"]["cas"]["enum"]) != set(SITUATIONS_AVERTIES):
+            yield f"schéma {nom} : la liste des avertissements est fermée, à six"
+
+
+def mandat_echu_mal_borne(api):
+    """M2, M3 : plus aucun pouvoir après la fin du mandat, sauf remettre le dossier."""
+    for nom, schema in api["components"]["schemas"].items():
+        if "motif_urgence" in schema.get("properties", {}) and nom not in MOTIF_URGENCE:
+            yield f"schéma {nom} : « motif_urgence » ne sert plus qu'à convoquer (M2)"
+    remise = next(op for ou, op in operations(api) if court(ou) == REMISE)
+    if "mandat_echu" in json.dumps(remise["responses"]):
+        yield f"{REMISE} : la remise reste ouverte au syndic sortant (M3)"
 
 
 def assemblees_mal_montrees(api):
@@ -768,7 +900,7 @@ def verifier_contrat(api):
     ecarts += list(limites_de_demandes(api))
     ecarts += [*exemples_exiges(api, EXEMPLES_EXIGES), *courriels_reveles(api), *annonces_a_poster(api)]
     ecarts += [*refus_mal_dits(api), *lectures_mal_rendues(api), *pannes_tues(api)]
-    ecarts += champs_interdits(api)
+    ecarts += [*champs_interdits(api), *avertissements_mal_dits(api), *mandat_echu_mal_borne(api)]
     if not any(court(ou) == A_POSTER[0] and A_POSTER[1] in op["responses"] for ou, op in ops):
         ecarts.append(f"{A_POSTER[0]} [{A_POSTER[1]}] : ne rend pas l'annonce à poster")
     for nom, champs in SEULS_CHAMPS.items():
@@ -1791,7 +1923,15 @@ def verifier_exemples(api, modele):
             # C8, C20 : clos à la confirmation, l'exercice reste entier à qui était inscrit.
             if annees[0] in z.get("exercices_clos", ()):
                 return entiere
-            return part_du_vendeur(entiere, debut, fin, date.fromisoformat(z["jouissance_le"]))
+            # C8 : la bonne date, sauf dans un exercice clos avant la correction. C19 y ajoute une
+            # écriture corrective, sans toucher la part.
+            corrigee = {
+                e["exercice"]
+                for e in montre.get("ecritures_correctives", ())
+                if e["erreur"] == "vente_corrigee"
+            }
+            dates = z if annees[0] in corrigee else z.get("dates_corrigees", z)
+            return part_du_vendeur(entiere, debut, fin, date.fromisoformat(dates["jouissance_le"]))
 
         vendus, achetes = (
             [au_vendeur(z) for z in montre.get(sens, ()) if z["lot"] == lot]
@@ -1801,24 +1941,39 @@ def verifier_exemples(api, modele):
         egal(f"charge : partage de {lot}", p["centimes"], attendu, ou)
 
     def exercices_clos():
-        """C8 : un exercice clos à la confirmation ne change pas, et le partage commence après."""
+        """C8, C19 : un exercice clos à la confirmation ne change pas, une écriture corrective suit."""
         for ou, x in partout("depart_centimes"):
+            apprises = {
+                (n["lot"], e["exercice"]): (n["centimes"], date.fromisoformat(e["le"][:10]))
+                for e in x.get("ecritures_correctives", ())
+                if e["erreur"] == "vente_apprise_apres_la_cloture"
+                for n in e["lignes"]
+            }
+            touches = {
+                (z["lot"], an)
+                for sens in ("sorties", "entrees")
+                for z in x.get(sens, ())
+                for an in z.get("exercices_clos", ())
+            }
+            egal("écriture corrective : exercices clos", sorted(apprises), sorted(touches), ou)
             for cote, sens in (("le vendeur", "sorties"), ("l'acheteur", "entrees")):
                 for z in x.get(sens, ()):
                     lot, clos = z["lot"], z.get("exercices_clos")
-                    if ("exercices_clos" in z) != ("partage_le" in z):
-                        ecarts.append(
-                            f"{lot} : « exercices_clos » et « partage_le » vont ensemble dans {ou}"
-                        )
-                        continue
                     if clos is None:
                         continue
-                    jouissance = date.fromisoformat(z["jouissance_le"])
-                    premier = min(date.fromisoformat(z["le"]).year, jouissance.year)
+                    acte, jouissance = (date.fromisoformat(z[c]) for c in ("le", "jouissance_le"))
+                    premier = min(acte.year, jouissance.year)
                     suite = [premier + i for i in range(max(len(clos), 1))]
                     egal(f"exercices clos de {lot}", clos, suite, ou)
-                    debut = max(jouissance, date(suite[-1] + 1, 1, 1)).isoformat()
-                    egal(f"partage de {lot}, premier jour", z["partage_le"], debut, ou)
+                    for an in clos:
+                        if (lot, an) not in apprises:
+                            continue
+                        # Le même calcul que celui des tables du PRD et du modèle.
+                        lu, le = apprises[lot, an]
+                        vente_ = Transfert("Nadia", "Ida", acte, jouissance, le)
+                        juste = simule([vente_], CHARGES, le)["corrections"].get(an, {})
+                        qui = "Nadia" if sens == "sorties" else "Ida"
+                        egal(f"écriture corrective de {an}, {cote}", lu, juste.get(qui), ou)
                     for a in x["appels"]:
                         annee = date.fromisoformat(a["periode_debut"]).year
                         bouge = a["etat"] == "passe" or "remplace" in a
@@ -1833,6 +1988,57 @@ def verifier_exemples(api, modele):
                                 f"exercice clos : écart de {e['exercice']} chez l'acheteur de {lot}"
                                 f" dans {ou}"
                             )
+
+    def ecritures_correctives():
+        """C19 : une ligne par personne et par lot, somme nulle, l'erreur citée, jamais un autre montant."""
+        for ou, x in partout("ecritures_correctives"):
+            annees = [e["exercice"] for e in x["ecritures_correctives"]]
+            egal("écriture corrective : une par exercice", annees, sorted(set(annees)), ou)
+            for e in x["ecritures_correctives"]:
+                lignes, nom = e["lignes"], f"écriture corrective de {e['exercice']}"
+                qui = [(n["personne"], n["lot"]) for n in lignes]
+                egal(f"{nom} : une ligne par personne et par lot", len(qui), len(set(qui)), ou)
+                for n in lignes:
+                    dit = montants(n["calcul"])[-1]
+                    egal(f"{nom} : calcul", dit, n["centimes"], ou)
+                    if not n["centimes"]:
+                        ecarts.append(f"{nom} : une ligne à zéro dans {ou}")
+                # Chaque copropriétaire ne lit que ses lignes : l'autre côté se compare ailleurs.
+                if "depart_centimes" in x:
+                    dues = {z["ecriture"]: z for z in x.get("sommes_sans_appel", ()) if "ecriture" in z}
+                    reclame = -sum(n["centimes"] for n in lignes)
+                    lu = dues.get(e["identifiant"], {}).get("centimes")
+                    egal(f"{nom} : somme à payer", lu, reclame if reclame > 0 else None, ou)
+                else:
+                    egal(f"{nom} : somme des lignes", sum(n["centimes"] for n in lignes), 0, ou)
+                if "inscrite_dans" in e and e["inscrite_dans"] <= e["exercice"]:
+                    ecarts.append(f"{nom} : inscrite dans un exercice clos dans {ou}")
+
+    def corrections_de_vente():
+        """C8 : la correction d'une vente confirmée change l'argent, jamais les titulaires."""
+        for ou, x in partout("avant"):
+            if "acte_le" not in x["avant"]:
+                continue
+            entiere = int(part(CHARGES, "A2"))
+            for an in {date.fromisoformat(y["jouissance_le"]).year for y in (x, x["avant"])}:
+                bornes = (date(an, 1, 1), date(an, 12, 31))
+                sien, dit = (
+                    part_du_vendeur(entiere, *bornes, date.fromisoformat(y["jouissance_le"]))
+                    for y in (x, x["avant"])
+                )
+                lignes = [
+                    n["centimes"]
+                    for e in x.get("ecritures_correctives", ())
+                    if e["exercice"] == an
+                    for n in e["lignes"]
+                ]
+                if lignes:
+                    # Ce que la personne qui a vendu doit en moins, elle le reçoit ; l'autre le doit.
+                    egal(f"correction de vente : lignes de {an}", lignes, [dit - sien, sien - dit], ou)
+                for m in (sien, dit):
+                    if m not in montants(x["calcul"]):
+                        ecarts.append(f"correction de vente : {m} absent du calcul dans {ou}")
+            egal("correction de vente : acheteur", "acquereurs" in x or "titulaires" in x, False, ou)
 
     def charges_validees(x):
         """C19 : une charge compte à sa validation. Payées, plus celles que l'ACP doit encore."""
@@ -2002,8 +2208,8 @@ def verifier_exemples(api, modele):
         trimestre = Fraction(ordinaire["total_centimes"] + ordinaire["reserve_centimes"], 4)
         rendu = part(permanent(), "A2")
         for nom, x in nommes(route, "201").items():
-            if "titulaires" in x:
-                continue  # Une correction n'est pas une vente : voir `correction`.
+            if "titulaires" in x or "avant" in x:
+                continue  # Une correction n'est pas une vente : voir `correction` et `corrections_de_vente`.
             demande, ou = demandes.get(nom), f"{route}, {nom}"
             if demande:
                 for champ in ("acte_le", "jouissance_le"):
@@ -2115,11 +2321,13 @@ def verifier_exemples(api, modele):
     def deux_cotes():
         # C13 : vendeur et acheteur lisent la même vente. Les exemples vont par paire, « vendeur_x »
         # et « acheteur_x ». Seul un exemple avec procuration ne peut pas rester sans l'autre côté.
-        cotes = {}
+        cotes, ecritures = {}, {}
         for nom, x in nommes("GET /ma-part", "200").items():
             for cote, sens in (("vendeur", "sorties"), ("acheteur", "entrees")):
                 if nom.startswith(f"{cote}_"):
-                    cotes.setdefault(nom.removeprefix(f"{cote}_"), {})[cote] = x.get(sens, [])
+                    cas = nom.removeprefix(f"{cote}_")
+                    cotes.setdefault(cas, {})[cote] = x.get(sens, [])
+                    ecritures[cas, cote] = x.get("ecritures_correctives", ())
         montrees = False
         for cas, lus in cotes.items():
             avec = any("procurations" in z for lignes in lus.values() for z in lignes)
@@ -2133,10 +2341,20 @@ def verifier_exemples(api, modele):
             for lot in set(vendus) & set(achetes):
                 for champ in (
                     "le", "jouissance_le", "compromis_le", "procurations", "exercices_clos",
-                    "partage_le",
+                    "dates_corrigees",
                 ):  # fmt: skip
                     lu, attendu = achetes[lot].get(champ), vendus[lot].get(champ)
                     egal(f"vente des deux côtés : {champ}", lu, attendu, cas)
+            # C19 : ce qui est rendu à l'un est réclamé à l'autre, pour la même erreur.
+            tenues = [
+                {
+                    (e["identifiant"], e["exercice"], e["erreur"], e["origine"], n["lot"]): signe * n["centimes"]
+                    for e in ecritures.get((cas, cote), ())
+                    for n in e["lignes"]
+                }
+                for cote, signe in (("acheteur", -1), ("vendeur", 1))
+            ]
+            egal("vente des deux côtés : écritures correctives", *tenues, cas)
         if not montrees:
             ecarts.append("vente des deux côtés : aucune procuration montrée")
 
@@ -2156,6 +2374,9 @@ def verifier_exemples(api, modele):
             attendu += sum(z["centimes"] for z in sorties) - sum(z["centimes"] for z in entrees)
             # C19 : à la clôture, l'écart est rendu s'il est positif, réclamé s'il est négatif.
             attendu += sum(z["centimes"] for z in ecarts_lus)
+            # C19 : mes lignes d'écriture corrective, rendues ou réclamées.
+            corrige = x.get("ecritures_correctives", ())
+            attendu += sum(n["centimes"] for e in corrige for n in e["lignes"])
             egal("ma part : solde", x["solde_centimes"], attendu, ou)
             for champ, lignes in (
                 ("roulement_rendu_centimes", sorties),
@@ -2293,6 +2514,8 @@ def verifier_exemples(api, modele):
         ("lots corrigés", lots_corriges),
         ("ma part", ma_part),
         ("exercices clos", exercices_clos),
+        ("écritures correctives", ecritures_correctives),
+        ("corrections de vente", corrections_de_vente),
         ("vente des deux côtés", deux_cotes),
         ("convocation", convocation),
         ("droits", droits),

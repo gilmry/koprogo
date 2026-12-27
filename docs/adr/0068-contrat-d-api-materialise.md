@@ -5,7 +5,7 @@
   délégation, sauf D11 et D13 dans le premier, décidées par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
-  Le quatorzième dit ce que le PO a retiré
+  Le quatorzième dit ce que le PO a retiré. Le quinzième, du 2026-12-27, est décidé par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -324,3 +324,28 @@ Les « lectures à relire » des amendements précédents sont les vingt lecture
 
 **Limites** : ce contrôle compare des cases. Il ne lit pas ce que « partiel » recouvre, et ne prouve pas que le serveur applique la matrice :
 les tests `@security` le feront.
+
+## Quinzième amendement du 2026-12-27
+
+Décidé **par délégation du PO**, pour suivre les règles du modèle du même jour. Toujours 80 points d'API et quatorze gestes sensibles.
+
+1. **Une seule forme pour les six avertissements** du modèle. Les règles passent d'abord. Ensuite, 409 `avertissement_a_lire`, avec le cas, les
+   situations et la phrase. La personne confirme : la même demande revient avec `avertissement_lu`. La trace est dans l'acte, `avertissements`.
+2. **Aucune route neuve.** Corriger une vente confirmée passe par les routes de constat. Aucune route ne crée une écriture corrective, et
+   aucun montant ne s'envoie.
+3. **Un treizième parcours** : un PV signé avant la fin du mandat, déposé après.
+
+| Où dire qu'un avertissement est à lire ? | Pour | Contre |
+|---|---|---|
+| Une route « vérifier avant » par acte | l'écran prévient tôt | six routes, au-delà de 80 ; la situation peut changer entre les deux appels |
+| Un champ dans la réponse, après l'acte | simple | l'acte est déjà inscrit |
+| **Un 409, puis la même demande confirmée (retenu)** | rien n'est inscrit avant la lecture ; une seule forme pour l'écran | un aller-retour de plus |
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| avertissements | une route sans son cas, un cas ailleurs que sur sa route, une liste ouverte, une trace absente de l'acte ou qu'aucune lecture ne rend |
+| mandat échu | un geste permis à un syndic échu, sauf la remise ; un reste de l'ancien motif d'urgence |
+| écritures correctives | une somme qui n'est pas nulle, une ligne fausse, un exercice clos mal nommé, un montant montré à l'administratrice |
+| corrections de vente | un partage ou un transfert qui ne suit pas les dates corrigées |
+
+**Limite** : le contrôle prouve la forme et les calculs des exemples. Que le serveur les suive se prouvera avec le code.
