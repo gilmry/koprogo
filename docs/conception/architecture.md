@@ -1361,13 +1361,13 @@ au moins un test `@security`, qui échoue quand la protection manque.
 |---|---|---|---|
 | **SEC-001** | Lire une autre ACP en changeant un identifiant, ou avec le titre d'un autre (I) | accès typé, titre lié à la personne, politique de lignes, 404 | FR-005, chaque route |
 | **SEC-002** | Citer l'objet ou la personne d'une autre ACP dans un corps (T, I) | clé étrangère composée ; une personne n'est citée que si elle a ou a eu un titre ici | FR-005, FR-036 |
-| **SEC-003** | Agir avec un titre clos, échu, à confirmer ou insuffisant (E) | état calculé à chaque appel, table unique | FR-004, FR-006, FR-008 |
+| **SEC-003** | Agir avec un titre clos, échu, à confirmer ou insuffisant (E) | état calculé à chaque appel, table unique ; mandat échu, révoqué ou terminé par une démission : la remise du dossier seule | FR-004, FR-006, FR-008, FR-042 |
 | **SEC-004** | Prendre un compte par essais ou vol de mot de passe (S) | ralentissement, mots de passe connus refusés, second facteur, code à usage unique | FR-003 |
 | **SEC-005** | Garder une session volée (S) | révocation immédiate, cookie strict, douze heures au plus | FR-003 |
 | **SEC-006** | Savoir si une personne a un compte (I) | même réponse, même durée, sur toutes les routes | FR-002, FR-003, FR-006 |
-| **SEC-007** | Retoucher ou supprimer un acte en base (T, R) | déclencheur, puis chaîne signée ; traces des gestes en ajout seul, gardées cinq ans | FR-011, FR-041, FR-050 |
+| **SEC-007** | Retoucher ou supprimer un acte en base, ou remplacer le fichier d'une pièce (T, R) | déclencheur, puis chaîne signée ; traces des gestes en ajout seul, gardées cinq ans ; fichier comparé à l'empreinte gardée avant d'être rendu | FR-011, FR-040, FR-041, FR-050 |
 | **SEC-008** | Couper la fin de la chaîne (T, R) | dernière empreinte imprimée sur les documents remis, et gardée hors de la base | FR-041 |
-| **SEC-009** | Valider un acte sans preuve, à moitié, ou sur un constat remplacé (R, T) | une seule transaction, un seul verrou par ACP | FR-041, FR-043 |
+| **SEC-009** | Valider un acte sans preuve, à moitié, ou sur un constat remplacé (R, T) | une seule transaction, un seul verrou par ACP ; écriture corrective et dette choisie calculées dessous | FR-034, FR-041, FR-043 |
 | **SEC-010** | Envoyer une majorité, une part ou une ACP depuis l'écran (T) | champ inconnu refusé, calcul au serveur | FR-020, FR-031 |
 | **SEC-011** | Détourner un paiement en changeant l'IBAN d'un fournisseur (T) | nouvelle validation, montrée au conseil ; tout IBAN jamais payé est signalé | FR-032 |
 | **SEC-012** | Déposer un fichier piégé (T, E) | types admis lus dans le contenu, nom neutralisé, téléchargement seul | FR-040 |
@@ -1387,6 +1387,8 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-026** | Entrer par une dépendance ou une image modifiée (T, E) | versions figées, composants listés, empreinte, faille grave bloquante | `plancher` |
 | **SEC-027** | Taire ou noyer l'annonce d'un geste grave (R) | annonce écrite avec l'acte, geste sensible nommé en premier | FR-046, FR-050 |
 | **SEC-028** | Ouvrir un flux non prévu, entrant ou sortant (I, E) | cinq voisins, aucune adresse suivie, mesures fermées à l'entrée | `integration`, Sluis |
+| **SEC-029** | Passer un acte sans que son avertissement soit rendu, ou en fausser la trace (R, T) | les règles d'abord ; avertissement calculé au serveur ; trace dans la transaction de l'acte, en ajout seul | FR-004, FR-012, FR-022, FR-023, FR-033, FR-043 |
+| **SEC-030** | Se faire passer pour un voisin du serveur : base, coffre, stockage, relais (S, T, I) | chiffrement et identité vérifiés, sinon refus de démarrer hors développement | `integration`, squelette |
 
 **Limites utiles aux ACP** : celui qui administre le serveur peut lire ce qu'il affiche (S5). KoproGo vérifie la forme d'une
 pièce, jamais le fond. La liste est dans [sécurité, § 8](securite.md#8-limites-utiles-aux-acp).

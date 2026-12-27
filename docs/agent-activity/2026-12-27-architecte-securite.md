@@ -16,3 +16,33 @@
 - Aucune règle, menace, mesure ni exigence SEC n'a changé. Aucune question n'a reçu de réponse.
 - Contrat, matrice, modèle et `validation.md` : pas touchés.
 - Le gate `harness/ci.sh` est lancé sur ce commit. Son résultat est dans le compte rendu de la remise. Rien n'est poussé.
+
+## Seconde passe : la boucle des menaces, flux par flux
+
+- **Autorisé par** : la session principale. Base : `3b1bfc8d`
+
+## Fait
+
+- [Sécurité](../conception/securite.md), § 4 : 22 flux passés aux six familles de menaces, 132 cases. 15 sont sans objet, avec leur raison ; 9 ne
+  tiennent que par Sluis, à convenir.
+- § 5 : avertissement, écriture corrective, dette choisie, vente confirmée corrigée, titre né d'un PV, remise du dossier, ouverture d'un accès, voisins
+  du serveur ; scénarios d'abus par famille, pour le Pentester.
+- Mandat échu : § 2, 3, 5 et 6 relus. Clore le titre du successeur ne rend plus aucun pouvoir.
+- [Architecture](../conception/architecture.md), § 10 seulement : SEC-029 et SEC-030 neuves ; SEC-003, SEC-007 et SEC-009 précisées. Aucune affaiblie.
+- [Plan de gestion des vulnérabilités](../conception/plan-vulnerabilites.md) : § 1 (suppléance), 3, 4 et 5.
+
+## Décidé par le PO
+
+- L'effacement attend la remise pour tout syndic sortant, révoqué et démissionnaire compris (2026-12-27).
+
+## Décidé par délégation du PO
+
+- L'administratrice qui confirme la correction d'une vente lit les dates et la pièce, sans montant.
+- Les deux exigences neuves, l'échelle de gravité et les règles du § 4 du plan. À relire par AppSec.
+
+## Pas fait
+
+- Modèle, PRD, contrat, matrice, ADR et stories : pas touchés. SEC-029 et SEC-030 n'ont pas encore de story.
+- § 2, 6, 7 et 8 du plan : AppSec, Pentester et Veilleur mutants.
+- Sluis et l'ASBL n'ont rien confirmé. La date du CRA pour les intendants n'est pas vérifiée.
+- Le gate `harness/ci.sh` est lancé sur ce commit. Son résultat est dans le compte rendu de la remise. Rien n'est poussé.

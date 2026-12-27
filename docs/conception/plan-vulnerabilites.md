@@ -1,6 +1,7 @@
 # Plan de gestion des vulnérabilités
 
-- **Statut** : structure et part de l'architecte écrites le 2026-12-27. **Le reste est à remplir** : chaque partie nomme sa persona
+- **Statut** : structure, part de l'architecte et part de l'architecte sécurité (§ 1, 3, 4 et 5) écrites le 2026-12-27, proposées. **Le reste est à
+  remplir** : chaque partie nomme sa persona. Ce qui dépend de Sluis ou de l'ASBL est « à convenir »
 - **Attendu avant** : la première recette
 - **Modèle** : `bmad/livrables/plan-vulnerabilites.template.md` du dépôt Foyer
 - **Voir aussi** : [architecture](architecture.md), [sécurité](securite.md), [SECURITY.md](../../SECURITY.md),
@@ -38,7 +39,16 @@ KoproGo dit à Sluis quelles versions il a éprouvées. Une faille chez un voisi
 
 **Hors périmètre** : la branche `legacy`, archivée et jamais corrigée ([SECURITY.md](../../SECURITY.md)) ; les postes des utilisateurs.
 
-**Responsable** : la personne qui maintient KoproGo. Elle est seule. **À remplir par l'architecte sécurité** : la personne qui la remplace, ou ce qui compense.
+**Responsable** : la personne qui maintient KoproGo. Elle est seule, et personne n'est nommé pour la remplacer.
+
+Ce qui compense aujourd'hui, *par l'architecte sécurité* :
+
+- les gates et les alertes tournent sans elle ;
+- un signalement sans réponse a un recours, dit dans [SECURITY.md](../../SECURITY.md) ;
+- rien n'est livré, et seules des données fictives sont permises.
+
+Cela ne suffit plus avec une donnée réelle. **À convenir avant** : une seconde personne, nommée par le PO, qui reçoit les signalements et peut publier un
+correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deux ne répond.
 
 ## 2. Identifier
 
@@ -72,21 +82,92 @@ KoproGo dit à Sluis quelles versions il a éprouvées. Une faille chez un voisi
 
 ## 3. Analyser et évaluer
 
-*À remplir par l'architecte sécurité, avec AppSec.* Trois questions, dans cet ordre : le code en cause est-il appelé ici ? D'où peut-on l'atteindre ? Est-ce déjà exploité ?
+*Rempli par l'architecte sécurité. À relire par AppSec.*
 
-Attendu : l'échelle retenue, ce qui monte d'un cran, où la décision s'écrit sans décrire une faille ouverte.
+**Point de départ : CVSS version 4** [6]. La note de l'avis publié, ou la nôtre si la faille est dans KoproGo.
+
+| Gravité | Note |
+|---|---|
+| Critique | 9,0 à 10,0 |
+| Haute | 7,0 à 8,9 |
+| Moyenne | 4,0 à 6,9 |
+| Basse | 0,1 à 3,9 |
+
+La note mesure la gravité, pas le risque ici. Trois questions la corrigent, dans cet ordre.
+
+| Question | Ce qu'on regarde | Effet |
+|---|---|---|
+| Le code en cause est-il appelé ici ? | la fonction visée, dans le produit livré | jamais appelé : la gravité peut baisser |
+| D'où peut-on l'atteindre ? | sans compte, avec un titre, depuis un voisin, depuis la machine | sans compte : jamais de baisse |
+| Est-ce déjà exploité ? | d'abord la liste des failles exploitées de la CISA (KEV), puis EPSS | dans la liste : la gravité monte |
+
+EPSS est une probabilité d'exploitation dans les trente jours [7]. Ce n'est pas un risque : on ne la multiplie pas par la note CVSS.
+Elle sert à choisir par quoi commencer, à gravité égale.
+
+**Monte d'un cran**, un seul : une exploitation connue ; une donnée d'une autre ACP, d'un autre lot ou d'un vote ; l'argent, un titre, la preuve ou
+une clé.
+
+**Baisse d'un cran** seulement par écrit, avec la preuve que le code n'est pas atteint. Dans le doute, la gravité ne baisse pas.
+
+**Où la décision s'écrit** :
+
+- faille ouverte : dans un avis de sécurité privé du dépôt GitHub. Dans une issue, une PR ou un commit, au plus son numéro ;
+- faille corrigée : l'avis est publié, avec la version corrigée ;
+- faille acceptée : un ADR daté qui dit la décision, sa raison et la date de revue, sans décrire la faille.
 
 ## 4. Atténuer
 
-*À remplir par l'architecte sécurité.* [SECURITY.md](../../SECURITY.md) promet déjà des délais : critique, 7 jours ; haute, 30 ; moyenne, 90 ; basse, à la revue suivante.
+*Rempli par l'architecte sécurité et l'architecte.* [SECURITY.md](../../SECURITY.md) promet déjà des délais : critique, 7 jours ; haute, 30 ; moyenne, 90 ; basse, à la revue suivante.
 Ce plan ne peut pas être moins strict.
+
+- **Le délai part** du jour où la faille est confirmée. Il finit quand le correctif est **livré**, pas quand il est écrit.
+- **Quatre réponses** : corriger ; mitiger, en fermant la fonction ou le flux en attendant ; éviter, en retirant ce qui est en cause ; accepter.
+- **Accepter** revient au PO. L'ADR porte une date de revue. Proposé au PO, pas encore décidé : six mois au plus, et jamais pour une faille
+  déjà exploitée.
+- **Délai dépassé** : on le dit à qui a signalé et à qui exploite, avec une nouvelle date et ce qui protège en attendant.
+- **Un correctif** commence par un test `@security` qui échoue. Son défaut est proposé au Veilleur mutants pour le catalogue ([ADR 0072](../adr/0072-mutants-declares.md)).
+- **À convenir avec Sluis** : le temps entre une image corrigée et sa mise en service, et qui la décide la nuit ou un jour férié.
 
 Part de l'architecte : une dépendance se corrige par son verrou, une image par une nouvelle construction. Si l'auteur n'a rien publié, on retire la fonction, on
 remplace la dépendance, ou on accepte par écrit avec une date.
 
 ## 5. Communiquer
 
-*À remplir par l'architecte sécurité* : les ACP et l'exploitant à prévenir, par qui, et les obligations légales, avec l'ASBL.
+*Rempli par l'architecte sécurité. Lecture de non-juriste : l'ASBL la fait confirmer avant la première donnée réelle.*
+
+### Qui prévenir
+
+| Qui | Quand | Par qui | Quoi |
+|---|---|---|---|
+| La personne qui a signalé | aux délais de [SECURITY.md](../../SECURITY.md) | qui maintient KoproGo | reçu, confirmé ou non, corrigé |
+| Qui exploite : Sluis | dès qu'une faille haute ou critique est confirmée | qui maintient KoproGo, par un canal privé à convenir | la version touchée, ce qui protège en attendant, la date du correctif |
+| Les ACP | quand leurs données ou leurs gestes ont pu être touchés | à convenir avec l'ASBL | ce qui s'est passé, ce qui est touché, quoi faire. Une annonce dans KoproGo, et un papier pour qui n'a pas de courriel |
+| Tout le monde | une fois le correctif livré | qui maintient KoproGo | les notes de version et l'avis publié |
+| Le projet | chaque revue | qui maintient KoproGo | le nombre de failles par gravité, les délais tenus ou non, les acceptations à revoir. Aucune faille ouverte n'est décrite |
+
+### Une fuite de données personnelles (RGPD) [8]
+
+| Devoir | Texte |
+|---|---|
+| Le responsable du traitement prévient l'autorité, si possible dans les 72 heures après en avoir pris connaissance, sauf si la fuite ne crée probablement pas de risque pour les personnes | article 33, § 1 |
+| Le sous-traitant prévient le responsable dans les meilleurs délais | article 33, § 2 |
+| Le responsable garde une trace de chaque fuite, même sans la notifier | article 33, § 5 |
+| Le responsable prévient les personnes, si le risque pour elles est élevé | article 34, § 1 |
+| Le sous-traitant aide le responsable à tenir ces devoirs | article 28, § 3, f |
+
+**À convenir avec l'ASBL, avant la première donnée réelle** : qui est responsable du traitement et qui est sous-traitant, entre chaque ACP, l'ASBL et Sluis ; qui
+notifie ; où se tient le registre ; un essai de l'alerte. L'état de l'ASBL est à vérifier. En Belgique, l'autorité est l'Autorité de protection des
+données : sa page de notification reste à relire.
+
+### Le règlement européen sur la cyberrésilience (CRA)
+
+- Un logiciel libre que son fabricant ne monétise pas est hors du règlement, selon la Commission [9].
+- Une personne morale qui soutient durablement un logiciel libre destiné à des activités commerciales peut être « intendant de logiciels ouverts », avec des devoirs plus
+  légers (article 24) [10].
+- Les fabricants signalent les failles exploitées depuis le 11 septembre 2026 [11]. La date pour les intendants n'est pas la même selon les
+  commentaires lus : **non vérifiée**.
+- **Aujourd'hui** : rien n'est livré et rien n'est vendu, donc aucun de ces devoirs ne semble s'appliquer. À reposer avec l'ASBL avant la première
+  version, et dès qu'un service payant s'ajoute autour de KoproGo.
 
 ## 6. Divulgation coordonnée
 
@@ -109,3 +190,9 @@ Lues le 2026-12-27.
 3. cargo-deny : [les contrôles](https://embarkstudios.github.io/cargo-deny/checks/index.html)
 4. GitHub : [ce que Dependabot sait lire](https://docs.github.com/en/code-security/dependabot/ecosystems-supported-by-dependabot/supported-ecosystems-and-repositories)
 5. Trivy : [sources des failles](https://trivy.dev/docs/latest/guide/scanner/vulnerability/)
+6. FIRST : [CVSS version 4.0](https://www.first.org/cvss/v4.0/specification-document)
+7. FIRST : [questions sur EPSS](https://www.first.org/epss/faq)
+8. RGPD, articles 28, 33 et 34 : [chapitre IV, copie de la CNIL](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre4)
+9. Commission européenne : [CRA et logiciel libre](https://digital-strategy.ec.europa.eu/en/policies/cra-open-source), mise à jour du 30 novembre 2026
+10. CRA, [article 24](https://www.european-cyber-resilience-act.com/Cyber_Resilience_Act_Article_24.html) : copie du texte, pas la source officielle
+11. Travers Smith : [signalements du CRA](https://www.traverssmith.com/knowledge/knowledge-container/the-eu-cyber-resilience-acts-vulnerability-and-incident-reporting-requirements-are-now-live/), avis d'un cabinet
