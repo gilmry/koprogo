@@ -4,6 +4,8 @@
 - **Version 2** : deux publics successifs, moins de vingt lots en 0.1.0, vingt et plus en
   0.2.0. Syndics bénévoles et professionnels. Changent les
   sections 1, 5bis, 6, 10, 11, 12, 13, 15, 17, 18 et 19.
+- **Aligné le 2026-12-27** sur la décision du PO qui remplace l'avis obligatoire d'un juriste par un
+  [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) : sections 2, 15 et 19.
 - **Date** : 2026-12-24
 - **Porte Foyer** : `nouveau`
 - **Accompagné de** : [normes.md](../domaine/normes.md) (la loi, article par
@@ -36,7 +38,8 @@ chose. Ils n'ont ni le même temps, ni le même métier.
 | Comptable | Travaille pour le syndic, ou pour l'ACP directement |
 | Notaire | Demande et reçoit des pièces lors d'une vente |
 | @gilmry | PO, signe les règles et tranche |
-| Juriste ou syndic en exercice | Valide le droit. **Personne n'est encore nommé** |
+| Syndic professionnel ou comptable du pilote | Relit, avant leur usage réel, les règles du groupe B du [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand). **Personne n'est encore nommé** |
+| Juriste | Répond seulement s'il reste un doute |
 
 ## 3. Ce qui pousse le projet
 
@@ -266,6 +269,10 @@ grandes ACP, pour que la suite s'ajoute sans rien refaire.
 | **0.2.0** | Vingt lots et plus | Module comptable normalisé, conseil obligatoire, associations partielles |
 | Suivantes | Les deux | Confort du noyau, puis briques, une à la fois |
 
+Deux modèles sont écrits d'avance, sans rien ajouter à la 0.1.0 : la
+[comptabilité complète](../domaine/comptabilite-complete.md) pour la 0.2.0, et
+[l'économie circulaire](../domaine/economie-circulaire.md) pour une brique.
+
 ### Ce qui change à vingt lots
 
 | Sujet | Moins de vingt | Vingt et plus | Article |
@@ -299,7 +306,7 @@ partielles. Si elle en a, elle attend la 0.2.0.
 | Brique | Contenu |
 |---|---|
 | Travaux | Chantiers, prestataires, tickets |
-| Économie circulaire | Échanges, prêt d'objets, compétences, annonces |
+| [Économie circulaire](../domaine/economie-circulaire.md) | Échanges, prêt d'objets, compétences, annonces |
 | Énergie | Achats groupés, relevés |
 | Objets connectés | Capteurs, compteurs |
 
@@ -324,7 +331,7 @@ Rien ne se copie sans repasser par le modèle et ses règles.
 | Contextes | 5 |
 | Entités | environ 41 |
 | Points d'API | 80, comptés dans le contrat (55 estimés en version 1) |
-| Stories | environ 75, soit deux par exigence du PRD (60 estimées en version 1) |
+| Stories | comptées dans le [plan des stories](stories/README.md), qui fait foi (60 estimées en version 1) |
 | Catégorie | Petit par ses 5 contextes, chargé par son contenu |
 
 Repère : au-delà de 80 points d'API pour la 0.1.0, on s'arrête et on revoit le
@@ -374,7 +381,7 @@ vit dans la base de KoproGo, qui fonctionne sans service Kongruenz joignable.
 | Risque | Probabilité | Impact | Réponse |
 |---|---|---|---|
 | Refaire la même erreur : coder avant d'avoir signé | Moyenne | Fort | Pas de code avant la validation du modèle, du brief et des stories |
-| Une règle de droit mal lue | Moyenne | Fort | Source officielle citée, juriste nommé avant toute ACP réelle |
+| Une règle de droit mal lue | Moyenne | Fort | Source officielle citée, règles relues selon le [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) |
 | Aucune ACP pilote | Forte | Fort | Trois entretiens avant l'incrément 2. Pas d'incrément 3 sans pilote identifié |
 | La loi change (assemblées hybrides, travaux énergétiques) | Moyenne | Moyen | Règles datées, veille à chaque release |
 | Sluis n'a encore déployé aucune application en production | Forte | Moyen | Tout se démontre en local. L'ouverture réelle attend Sluis |
@@ -431,5 +438,5 @@ Le coût réel est celui du temps humain. L'hébergement est compté chez Sluis.
 | Commencer par la comptabilité simplifiée ? | **Validé** : oui | C'est le premier utilisateur visé, et la loi la permet sous vingt lots |
 | Et les ACP de vingt lots et plus ? | **Décidé** : en 0.2.0, avec un module comptable à elles | Le même noyau sert aux deux |
 | Que peut faire le comptable du cabinet ? | **Validé** : encoder librement. Valider ou payer seulement si l'assemblée l'a accepté | L'article 3.89, § 6 interdit au syndic de déléguer ses pouvoirs sans cet accord |
-| Qui valide le droit ? | Un juriste ou un syndic en exercice, nommé avant l'incrément 2 | Les règles de vote sont les plus exposées |
+| Qui relit le droit ? | **Décidé** le 2026-12-27 : selon le [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) | Les règles de vote sont les plus exposées : un professionnel du pilote les relit avant leur usage réel |
 | Qui est l'ACP pilote ? | Une ACP de moins de vingt lots, à syndic bénévole | Sans elle, le besoin reste une hypothèse |

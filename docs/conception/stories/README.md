@@ -1,0 +1,169 @@
+# Epics et stories de la 0.1.0
+
+- **Statut** : reprises une huitième fois le 2026-12-26. Elles suivent les entrées ci-dessous et le modèle, dans leur texte du
+  commit `97f1af31`. La dernière relecture par le [Validateur](../validation.md) porte sur `fd08707e` : PASS,
+  98 sur 100. Le PO accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
+- **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
+  [matrice des rôles](../matrice-des-roles.md), [contrat d'API](../../../openapi/koprogo.openapi.json),
+  [sécurité](../securite.md), [parcours](../parcours.json).
+
+| Epic | Incrément | Stories | S | M | L |
+|---|---|---|---|---|---|
+| [0. Fondations](0-fondations.md) | avant 1 | 7 | 0 | 2 | 5 |
+| [1. Titres et accès](1-titres-et-acces.md) | 1 | 33 | 0 | 19 | 14 |
+| [2. Statuts et lots](2-statuts-et-lots.md) | 1 | 11 | 1 | 3 | 7 |
+| [3. Dossier](3-dossier.md) | 1 | 13 | 0 | 5 | 8 |
+| [4. Assemblée](4-assemblee.md) | 2 | 16 | 1 | 9 | 6 |
+| [5. Comptes](5-comptes.md) | 3 | 22 | 1 | 16 | 5 |
+| [6. L'ACP dure](6-l-acp-dure.md) | 4 | 30 | 0 | 14 | 16 |
+| **Total** | | **132** | 3 | 68 | 61 |
+
+Soixante-douze stories se sont ajoutées aux 61 premières, et une, la 6.22, est retirée. Elles prennent un numéro libre à la fin de
+leur epic : aucun autre numéro n'a bougé.
+
+- Première reprise, neuf découpes : 2.9, 4.13, 5.12, 5.13, 5.14, 6.8, 6.9, 6.10 et 6.11.
+- Seconde reprise, huit stories : 1.12 (première administratrice), 1.13 (accès sans second facteur), 5.15 (clore des
+  travaux), 5.16 (réserve trop basse), 5.17 (première clôture après une reprise), 6.12 (confirmer la vente), 6.13
+  (frais extraordinaires) et 6.14 (corriger un acheteur ou des droits).
+- Troisième reprise, quatre stories : 1.14 (fermer un accès), 1.15 (ajouter une administratrice), 1.16 (corriger le
+  courriel d'une personne sans compte) et 1.17 (rouvrir après une restauration).
+- Quatrième reprise, huit stories : 1.18 (relire ce qu'un accès fermé a fait), 1.19 (faire partir une administratrice),
+  1.20 (corriger l'adresse d'une personne sans compte), 6.15 (remplacer un constat, ou le dire sans suite), 6.16
+  (revérifier un constat), 6.17 (partager les charges au jour de la jouissance), 6.18 (clore quand une vente attend) et
+  6.19 (confirmer un acte appris après une clôture).
+- Cinquième reprise, vingt-deux stories, dont vingt et une restent : 1.21 (effacer une pièce), 1.22 (corriger un nom), 1.23
+  (faire confirmer un titre par une autre), 1.24 (clore un titre), 1.25 (refaire les gestes de la commande), 1.26 (courriel
+  d'un syndic sans compte), 1.27 (fiche d'une administratrice), 1.28 (corriger l'inscription d'une ACP), 2.10 (faire valider
+  l'acte de base par une autre), 2.11 (erreur de saisie de l'acte de base), 5.18 (note ou facture d'un exercice clos), 5.19
+  (paiement mal attribué), 5.20 (note de crédit), 6.20 et 6.21 (corriger les premiers titulaires, avant puis après la
+  reprise), 6.23 (personnes du constat), 6.24 (titulaires d'un lot neuf), 6.25 (note tardive après une vente), 6.26 (comptes
+  d'un lot divisé ou corrigé), 6.27 (procuration à vérifier) et 6.28 (coordonnées de l'acheteur).
+- Sixième reprise, huit stories : 3.6 (pièce de remboursement privée), 3.7 (faire effacer ses données), 3.8 (l'essentiel
+  d'abord, et à qui poster), 4.14 (corriger une présence ou une heure), 4.15 (accord au courriel), 5.21 (encaisser sans
+  lot), 5.22 (payer une somme due sans appel) et 6.29 (adresse pour un recommandé).
+- Septième reprise, une story : 6.30 (finir la désignation d'un mandataire), à part de 6.12, déjà pleine. La 6.22 est retirée,
+  car le PO a supprimé le délai qu'elle prouvait. Son numéro ne resservira pas.
+- Huitième reprise, douze stories : 1.29 (agir avec un accès toujours ouvert), 1.30 (relire le compte avant d'ouvrir une
+  session), 1.31 (garder une demande de mot de passe oublié), 1.32 (relire les titres sous chaque verrou), 1.33 (titre d'une
+  société, à part de 1.6), 3.9 (refuser une fiche effacée), 3.10 (effacer pendant qu'un autre geste avance), 3.11 (fiche effacée
+  après une restauration), 3.12 (attendre avant de répondre à un effacement), 3.13 (ce qui retient un effacement, à part de 3.7),
+  4.16 (PV qui nomme une personne effacée) et 6.31 (ordre des titulaires).
+
+Trois de ces stories portent un test commun et la liste des gestes qu'il couvre : 1.29, 1.32 et 3.9.
+Une story plus tardive y ajoute son geste, chez elle, en une ligne.
+
+## Ordre de travail
+
+Les numéros rangent les sujets, pas le travail. Voici un ordre où chaque story vient après toutes celles qu'elle attend.
+
+| Incrément | Ordre |
+|---|---|
+| Avant 1 | 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7 |
+| 1. L'ACP existe | 1.12, 1.1, 1.2, 1.3, 1.15, 1.4, 1.31, 1.5, 3.1, 1.6, 1.24, 1.33, 1.23, 1.8, 1.7, 2.1, 2.2, 2.10, 2.4, 3.3, 3.8, 1.28, 1.16, 1.20, 1.26, 1.27, 1.9, 1.13, 1.14, 1.30, 1.19, 1.10, 1.29, 3.6, 2.5, 2.3, 2.11, 2.6, 1.18, 3.2, 1.21, 1.22, 1.32, 1.17, 1.25, 1.11, 2.7, 2.8, 2.9, 3.4, 3.7, 3.13, 3.9, 3.10, 3.11, 3.12, 3.5 |
+| 2. L'ACP décide | 4.1, 4.2, 4.15, 4.4, 4.5, 4.7, 4.6, 4.14, 4.8, 4.13, 4.9, 4.16, 4.10, 4.11, 4.3, 4.12 |
+| 3. L'ACP compte | 5.1, 5.12, 5.2, 5.3, 5.4, 5.20, 5.5, 5.16, 5.6, 5.7, 5.19, 5.8, 5.10, 5.21, 5.22, 5.13, 5.14, 5.9, 5.15, 5.17, 5.18, 5.11 |
+| 4. L'ACP dure | 6.1, 6.2, 6.29, 6.3, 6.8, 6.4, 6.9, 6.5, 6.10, 6.27, 6.15, 6.12, 6.28, 6.23, 6.30, 6.16, 6.11, 6.17, 6.20, 6.21, 6.31, 6.24, 6.18, 6.19, 6.25, 6.26, 6.13, 6.14, 6.6, 6.7 |
+
+L'annonce (3.3) vient avant les actes qui préviennent, et les comptes de l'ACP (2.6) avant le premier appel (5.6). La
+relecture de ce qu'un accès fermé a fait (1.18) vient après les actes qu'elle liste (1.9 et 2.6).
+Clore un titre (1.24) vient avant d'en confirmer un autre (1.23). Les gestes de la commande se refont (1.25) après la
+dernière story qui en ajoute un. Une correction de titulaires (6.20) suit le constat, sa confirmation et la fin d'une
+désignation de mandataire (6.30). Chercher une personne dans toutes les ACP naît en 1.26 : 1.13, 1.14, 1.22 et 3.13 s'en servent.
+L'effacement (3.7) ne s'ouvre à personne avant 3.13, qui dit ce qui le retient.
+La pièce de remboursement (3.6) vient bien avant l'avoir rendu (5.14), et l'accord au courriel (4.15) avant de
+convoquer (4.4).
+
+## Ce que dit une story
+
+- **Exigences** : les `FR` du PRD et les `SEC` de l'architecture qu'elle sert.
+- **Points d'API** : ceux qu'elle crée. Chacun est créé par une seule story.
+- **Après** : les stories à finir avant. Elles sont du même incrément ou d'un précédent, et toujours avant elle dans
+  l'ordre de travail. Leur numéro peut être plus grand.
+- **Écran** : la page du PRD, § 8, où la story se voit, puis les états, les refus et les attentes à montrer. La maquette
+  part de cette ligne.
+- **Taille** : une story tient en une session de travail. S, M ou L, jamais plus.
+- **`@security`** : la protection visée, puis le **défaut à remettre**. Le défaut remis, ce test doit échouer, sinon il
+  ne compte pas ([sécurité, § 5](../securite.md)).
+- **Note** : qui a décidé et qui doit relire. « Validé par le PO » vaut pour D1 à D14 et trois droits. « Gardé par le PO » vaut
+  pour ce qu'il a relu le 2026-12-26 : le modèle en tient la liste, en tête. Le reste est « décidé par délégation du PO ». Il
+  l'accepte comme base de travail, et peut revenir sur chaque choix.
+
+## Estimation
+
+Ce n'est qu'une estimation : rien n'a encore été mesuré. Avec le gabarit de Foyer (S = 0,5 jour, M = 0,75 jour,
+L = 1 jour), les 132 stories font 113,5 jours, et 136,2 jours avec un cinquième de réserve. On corrigera après l'epic 0,
+avec les durées réelles.
+
+| Epic | 0 | 1 | 2 | 3 | 4 | 5 | 6 | Total |
+|---|---|---|---|---|---|---|---|---|
+| Jours, sans réserve | 6,5 | 28,25 | 9,75 | 11,75 | 13,25 | 17,5 | 26,5 | 113,5 |
+
+## Finie, pour toute story
+
+1. Les tests des quatre classes ont d'abord échoué, puis passent.
+2. Le défaut remis fait échouer le test.
+3. Les droits suivent la matrice des rôles, avec un refus prouvé pour chaque « non ».
+4. `bash harness/ci.sh` est vert, sur un commit nommé.
+5. Le contrat, le code et l'écran concordent.
+6. La documentation touchée est à jour.
+7. Une personne a relu.
+
+## Avant de commencer
+
+| Quand | Il faut |
+|---|---|
+| Première donnée réelle | le format de preuve fixé chez Kongruenz |
+| Ouvrir l'incrément 2 | trois entretiens |
+| Fermer l'incrément 2 | l'avis écrit d'un juriste |
+| Ouvrir l'incrément 3 | une ACP pilote, et l'avis d'un comptable sur la TVA |
+
+## Ce qui attend une personne
+
+| Qui | Quoi | Stories |
+|---|---|---|
+| Juriste | mandat échu, deux tiers exactement, cinquième prouvé par requête, lot suspendu dans le quorum | 6.1, 4.7, 4.3, 4.5 |
+| Juriste | son propre vote, nom dans un PV | 4.9, 3.7 |
+| Juriste | appel au nom du mandataire ou du premier inscrit ; premier exercice où la réserve est due | 5.6, 5.16, 6.31 |
+| Juriste | dossier de vente, décompte de l'ancien copropriétaire | 6.4, 6.11 |
+| Juriste | procuration déclarée ou inscrite, laquelle fait foi ; dates lues par les deux | 6.27, 6.11 |
+| Juriste | qui porte les frais extraordinaires, accord contraire | 6.13 |
+| Juriste | erreur vue après la confirmation, acte rectificatif | 6.12, 6.14 |
+| Juriste | acte appris après une clôture ; vente sans syndic en fonction | 6.19, 6.10 |
+| Juriste | charges partagées au jour de la jouissance | 6.17 |
+| Juriste | traces gardées cinq ans (question 36) | 1.15 |
+| Juriste | vente qui attend, sans syndic en fonction (question 38) | 6.10 |
+| Juriste | premiers titulaires corrigés, votes et actes d'entre-temps (question 39) | 6.20, 6.21 |
+| Juriste | erreur de recopie de l'acte de base, sur la même pièce (question 40) | 2.11 |
+| Juriste | pièce effacée alors qu'un acte la cite (question 41) | 1.21 |
+| Juriste | votes recalculés après une correction (question 16) | 4.14 |
+| Juriste | accord au courriel retiré sans écrit (question 42) ; bulletin blanc ou nul (question 43) | 4.15, 4.7 |
+| Juriste | mandat voté pour plus de trois ans (question 44) | 1.6 |
+| Juriste | liste sans coordonnées, sans syndic suivant (question 45) ; adresse pour un recommandé (question 46) | 6.3, 6.29 |
+| Juriste | effacement retenu par une désignation de mandataire, et renonciation (question 47) | 3.13, 2.5 |
+| Juriste | fin de cette désignation, et procuration déjà donnée (question 48) | 6.30, 2.5, 6.14, 6.20, 6.21 |
+| Juriste | vote entre l'acte et la confirmation (question 49) | 6.12, 6.30 |
+| Juriste | représentant d'une société, son effacement et ses annonces (question 50) | 3.13, 1.13, 1.14, 1.22, 1.33 |
+| Juriste | effacement retenu par un mandat de syndic échu (question 51) | 3.13 |
+| Comptable | égalité et dettes de la reprise, première clôture | 2.8, 2.9, 5.17 |
+| Comptable | début d'exercice, réserve minimum, TVA | 5.1, 5.16, 5.3 |
+| Comptable | ordre des dettes, renvoi, argent sans lot, avoir | 5.5, 5.7, 5.8, 5.13, 5.14, 5.21 |
+| Comptable | écart de clôture, écart des travaux | 5.9, 5.15 |
+| Comptable | partage de la vente, appel passé, erreur après la confirmation | 6.11, 6.12, 6.13, 6.14, 6.17 |
+| Comptable | acte appris après une clôture, charge à sa vraie date | 6.19 |
+| Comptable | clôture qui attend une vente ; reprise figée après une clôture ou une vente | 6.18, 2.9, 5.17, 6.16 |
+| Comptable | premiers titulaires corrigés, sans toucher au roulement (question 12) | 6.20, 6.21 |
+| Comptable | note de crédit, avant et après une clôture (question 13) | 5.20, 5.18, 6.25 |
+| Comptable | quotités mal recopiées, depuis l'exercice ouvert (question 14) | 6.26 |
+| Comptable | somme due payée sans appel (question 15) | 5.22 |
+| Comptable | avoir rendu contrôlé sans ouvrir sa pièce (question 16) | 3.6, 5.9, 5.14 |
+
+Le PO a gardé les vingt lectures et les cinq précisions le 2026-12-26 : aucune ne l'attend plus. Leur liste est dans la
+[matrice des rôles](../matrice-des-roles.md#lectures-gardées-par-le-po). Les questions complètes sont dans le
+[modèle](../../domaine/modele-de-domaine.md), § 13 pour le juriste et § 14 pour le comptable.
+
+## Contrôle
+
+Le gate `conception` refuse une story incomplète, une exigence, un risque ou un point d'API sans story,
+un prérequis inconnu, en boucle ou d'un incrément suivant.
+Il contrôle aussi l'ordre de travail, les routes créées par une seule story et les montants cités. Il ne voit pas un
+résultat attendu absent, ni un montant juste mis au mauvais endroit : cela se relit.

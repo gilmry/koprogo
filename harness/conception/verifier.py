@@ -1,4 +1,5 @@
-"""Contrôles des documents de conception : contrat d'API, traçabilité, liens.
+"""Contrôles des documents de conception : contrat d'API, traçabilité, stories, matrice,
+parcours, calculs des exemples, montants des documents, liens.
 
 Chaque fonction rend la liste des écarts. Liste vide : rien à signaler.
 `test_verifier.py` plante un défaut par contrôle et exige qu'il soit vu.
@@ -8,7 +9,10 @@ import json
 import re
 import sys
 import unicodedata
+from datetime import date, timedelta
+from fractions import Fraction
 from pathlib import Path
+from typing import NamedTuple
 
 from jsonschema import Draft202012Validator
 from openapi_spec_validator import OpenAPIV31SpecValidator
@@ -18,6 +22,268 @@ CLASSES = ("@happy", "@negative", "@edge", "@security")
 MAX_OPERATIONS = 80  # seuil du brief, § 13 : au-delà, on revoit le périmètre
 # Règles des vingt lots et plus : écrites dans le modèle, hors de la 0.1.0.
 HORS_0_1_0 = {"B10", "G20", "K1", "K2", "K3", "K4"}
+FORMATS_BORNES = {"uuid", "date", "date-time"}
+# Coordonnées qu'une autre personne que l'administratrice peut lire, et pourquoi.
+COORDONNEES = {
+    "POST /activation.courriel",  # le sien
+    "GET /moi/donnees.coordonnees.adresse",  # les siennes
+    "GET /moi/donnees.coordonnees.courriel",
+    "PUT /moi/coordonnees.adresse",
+    "PUT /moi/coordonnees.courriel",
+    "POST /acps/{acp}/participants/demandes.elements.adresse",  # liste demandée et inscrite (B9)
+    "GET /liens/{jeton}.participants.adresse",  # la même, pour le notaire
+    "GET /acps/{acp}/annonces.elements.courriel",  # un état d'envoi, pas une adresse
+    "POST /acps/{acp}/ventes/{vente}/lien.adresse",  # l'adresse du lien
+    # Pour poster un recommandé, à qui convoque, une fois la convocation envoyée (M21).
+    "GET /acps/{acp}/assemblees/{assemblee}.convocation.destinataires.adresse",
+    "POST /acps/{acp}/assemblees/{assemblee}/convocation.destinataires.adresse",
+}
+CHAMPS = ("En tant que", "Exigences", "Points d'API", "Après", "Couches", "Critère", "Tests")
+CASES = {"oui", "non", "soi", "confié", "décision", "partiel"}
+SECURITE = "docs/conception/securite.md"
+# Une exigence sans route, déclarée une à une avec sa décision. Elle garde critères, tests et story.
+SANS_ROUTE = {"FR-050": "commande du serveur, ADR 0069"}
+# Sans ces champs, un calcul de vente ou de clôture n'a pas de base (C2, C8, C13).
+OBLIGATOIRES = {
+    "TransfertDemande": {"acte_le", "jouissance_le", "acquereurs", "piece"},
+    "RepriseDemande": {"roulement_centimes", "roulement_permanent_centimes"},
+    "Entree": {"le", "jouissance_le"},
+    "Sortie": {"le", "jouissance_le"},
+    "Appel": {"nature"},
+    # Sans eux, un écran devine un état ou tait ce qui reste (A5, A7).
+    "Moi": {"second_facteur"},
+    "Depannage": {"etat"},
+    "Effacement": {"reste"},
+}
+# Dans une réponse, ces personnes et ces pièces se nomment : un identifiant seul ne se lit pas.
+NOMMES = {"a_poster", "a_recommander", "bulletins", "cosignataires", "exclus", "mandataire", "votants"}
+# Ce qu'une réponse ne montre jamais, même si un écran le demandait : schéma, champs, raison.
+INTERDITS = {
+    "DestinataireApercu": ({"adresse"}, "rien n'est encore parti (M21)"),
+    "PersonneEtLots": ({"adresse", "courriel", "telephone", "raison"}, "un nom et ses lots (S4)"),
+    "AssembleeResumee": (
+        {"points", "presences", "votants", "proces_verbal", "convocation"},
+        "la liste reste courte, le reste se lit dans l'assemblée",
+    ),
+    "SommeSansAppel": ({"echeance"}, "aucune date limite n'est inventée (C19)"),
+    "Mouvement": ({"iban"}, "aucun IBAN n'est rendu (C19)"),
+    "AutreCompte": ({"iban"}, "aucun IBAN n'est rendu (C19)"),
+    "PremiereRupture": ({"acte", "auteur", "nature"}, "le rang, le type et la date (A1)"),
+    "ParticipantSansCoordonnees": ({"adresse", "courriel", "telephone"}, "aucune coordonnée (M6)"),
+}
+# La seule lecture qui rend une commune : entre homonymes, à l'administratrice (A5).
+COMMUNE = "GET /personnes"
+# La seule route dont le 503 a sa propre phrase. Son exemple est exigé ci-dessous.
+PANNE_A_PART = "POST /moi/effacement"
+
+# Ce que le contrat doit montrer par un exemple nommé, et le code du refus.
+EXEMPLES_EXIGES = {
+    "POST /activation": {
+        "422 lien_inutilisable": "champ_invalide",
+        "422 mot_de_passe_trop_court": "champ_invalide",
+        "422 mot_de_passe_trop_connu": "champ_invalide",
+    },
+    "POST /acps/{acp}/requetes": {"422 cosignataire_refuse": "regle_non_respectee"},
+    "POST /acps/{acp}/charges/{charge}/annulation": {"422 deja_payee": "regle_non_respectee"},
+    "POST /acps/{acp}/encaissements": {
+        "demande autre_compte": None,
+        "201 autre_compte": None,
+        "422 compte_non_dit": "regle_non_respectee",
+        "422 autre_compte_sans_demande": "regle_non_respectee",
+        "422 autre_compte_sans_confirmation": "regle_non_respectee",
+        "422 autre_compte_sans_preuve": "regle_non_respectee",
+        "422 piece_d_une_autre_nature": "regle_non_respectee",
+    },
+    "GET /acps/{acp}/pieces/{piece}": {"403 iban_reserve": "titre_insuffisant"},
+    "GET /acps/{acp}/pieces": {"200 vide": None, "200 remboursement": None},
+    "GET /acps/{acp}/preuve": {"200 rompue": None, "200 rompue_sans_nom": None},
+    "GET /acps/{acp}/annonces": {
+        "200 conseil": None,
+        "200 coproprietaire": None,
+        "200 remboursement": None,
+        "200 remboursement_compte_d_origine": None,
+    },
+    "GET /acps/{acp}/passations/{passation}": {"200 remise_en_retard": None, "200 sans_syndic_suivant": None},
+    "POST /acps/{acp}/ventes": {
+        "422 element_manquant": "regle_non_respectee",
+        "422 par_lien": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/pieces": {
+        "422 type_refuse": "champ_invalide",
+        "422 trop_lourd": "champ_invalide",
+        "422 quota": "quota_atteint",
+        "422 remboursement_prive": "champ_invalide",
+    },
+    "POST /personnes": {
+        "demande inscrire": None,
+        "demande ajouter": None,
+        "demande remplacer": None,
+        "demande retirer": None,
+        "demande acheteur_sans_courriel": None,
+        "demande corriger_l_adresse": None,
+        "200 adresse_corrigee": None,
+        "403 titre_insuffisant": "titre_insuffisant",
+        "403 code_recent": "code_recent_requis",
+        "409 etat_change": "etat_change",
+        "422 motif_absent": "champ_invalide",
+        "422 autre_champ": "champ_invalide",
+        "422 deux_choses": "champ_invalide",
+        "422 compte_ouvert": "regle_non_respectee",
+        "422 courriel_deja_pris": "regle_non_respectee",
+        "422 fiche_d_une_administratrice": "regle_non_respectee",
+        "422 fiche_effacee": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/lots/{lot}/detentions": {
+        "409 constat_remplace": "etat_change",
+        "422 parts": "regle_non_respectee",
+        "422 constat_absent": "champ_invalide",
+        "422 lot_deja_detenu": "regle_non_respectee",
+        "422 avant_la_reprise": "regle_non_respectee",
+        "422 assemblee_oubliee": "regle_non_respectee",
+        "422 reprise_absente": "regle_non_respectee",
+        "422 avant_la_detention": "regle_non_respectee",
+        "422 correction_en_attente": "regle_non_respectee",
+        "422 correction_trop_tard": "regle_non_respectee",
+        "403 constat_par_la_meme_personne": "titre_insuffisant",
+        "422 autre_personne": "regle_non_respectee",
+        "422 lot_ne_d_une_correction": "regle_non_respectee",
+        "403 lot_a_son_nom": "titre_insuffisant",
+        "422 effet_different": "regle_non_respectee",
+        "422 fiche_effacee": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/actes-de-base": {
+        "demande lot_renumerote": None,
+        "422 associations_partielles_sous_vingt_lots": "regle_non_respectee",
+        "422 associations_partielles_pas_encore": "regle_non_respectee",
+        "422 lot_sans_remplacant": "regle_non_respectee",
+        "422 remplacant_different": "regle_non_respectee",
+        "422 numero_repris": "regle_non_respectee",
+        "422 piece_pas_deposee_pour_un_acte": "regle_non_respectee",
+    },
+    "PUT /acps/{acp}/actes-de-base/{acte}": {
+        "422 piece_pas_deposee_pour_un_acte": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/actes-de-base/{acte}/validation": {
+        "403 acte_par_la_meme_personne": "titre_insuffisant",
+    },
+    "POST /acps/{acp}/titres": {
+        "403 titre_prepare_par_la_meme_personne": "titre_insuffisant",
+        "403 titre_pour_soi": "titre_insuffisant",
+        "422 plus_de_trois_ans": "regle_non_respectee",
+        "422 fiche_effacee": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/lots/{lot}/mandataire": {
+        "403 mandataire_pour_soi": "titre_insuffisant",
+    },
+    "POST /moi/effacement": {
+        "422 titre_en_cours": "regle_non_respectee",
+        "422 mandataire_de_lot": "regle_non_respectee",
+        "503 effacement_peut_etre_fait": "service_indisponible",
+    },
+    "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature": {
+        "200 personne_effacee": None,
+    },
+    "POST /acps/{acp}/ventes/{vente}/transfert": {
+        "demande correction": None,
+        "201 correction": None,
+        "201 correction_avant_la_reprise": None,
+        "201 correction_lot_sans_titulaire": None,
+        "demande sans_suite": None,
+        "200 sans_suite": None,
+        "403 titre": "titre_insuffisant",
+        "403 mandat_echu": "titre_insuffisant",
+        "409 deja_confirmee": "etat_change",
+        "422 motif_absent": "champ_invalide",
+        "422 aucun_constat": "regle_non_respectee",
+        "422 avant_la_reprise": "regle_non_respectee",
+        "422 avant_la_detention": "regle_non_respectee",
+        "422 correction_sans_motif": "champ_invalide",
+        "422 correction_sans_piece": "champ_invalide",
+        "422 correction_exercice_clos": "regle_non_respectee",
+        "422 correction_transfert_confirme": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/exercices/{exercice}/cloture": {
+        "422 brouillon": "regle_non_respectee",
+        "422 dans_l_ordre": "regle_non_respectee",
+        "422 vente_a_confirmer": "regle_non_respectee",
+        "422 correction_a_confirmer": "regle_non_respectee",
+        "422 reprise_absente": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/reprise": {
+        "422 egalite": "regle_non_respectee",
+        "422 exercice_clos": "regle_non_respectee",
+        "422 vente_confirmee": "regle_non_respectee",
+        "422 apres_un_mouvement": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/charges": {
+        "422 note_sans_charge": "champ_invalide",
+        "422 note_trop_grande": "regle_non_respectee",
+        "422 mandat_echu_sans_motif": "champ_invalide",
+        "422 dette_de_depart": "regle_non_respectee",
+    },
+    "POST /acps/{acp}/appels": {
+        "422 lot_sans_titulaire": "regle_non_respectee",
+        "422 mois_deja_appeles": "regle_non_respectee",
+        "422 ancien_compte_en_service": "regle_non_respectee",
+    },
+}
+# Ce que l'ACP ou la personne apprend toujours (A2, A7, A8, B2, B3, C8, C16, S4, S5).
+ANNONCES = (
+    "adresse_modifiee", "courriel_modifie", "acces_ferme", "second_facteur_retire", "piece_retiree",
+    "nom_corrige", "titulaires_corriges", "inscription_corrigee", "acte_de_base_corrige",
+    "budget_corrige", "titulaires_inscrits", "mandataire_inscrit", "decision_annulee",
+    "paiement_contre_passe", "avoir_rendu",
+)  # fmt: skip
+# L'écran dit : année, facture, situation de départ, numéro de compte. Un refus aussi (FR-046).
+MOTS_DE_COMPTABLE = re.compile(r"\b(?:exercices?|charges?|reprises?|IBAN|cl[oô]t\w*)\b", re.I)
+# T10 : ces gestes tiennent la séance. Qui en fait un ne confirme pas le titre qui en naît.
+TENIR_LA_SEANCE = {"ouverture", "presences", "vote", "proces-verbal", "signature"}
+# C8, B2 : ce que chaque exemple de correction montre. Le contrat ne dit pas si la reprise est
+# inscrite : c'est ici que cela se lit, jamais dans le jour du constat.
+SITUATIONS_DE_CORRECTION = {
+    "correction": "reprise inscrite",
+    "correction_avant_la_reprise": "reprise pas encore inscrite",
+    "correction_lot_sans_titulaire": "lot sans titulaire",
+}
+# Les gestes sensibles, dans les mots de FR-003, et la route de chacun.
+GESTES_SENSIBLES = {
+    "inscrire ou confirmer un titre ou une détention": (
+        "POST /acps/{acp}/titres",
+        "POST /acps/{acp}/lots/{lot}/detentions",
+    ),
+    "confirmer une délégation ou une vente": (
+        "POST /acps/{acp}/titres",
+        "POST /acps/{acp}/lots/{lot}/detentions",
+    ),
+    "ouvrir un dépannage": ("POST /depannages",),
+    "changer le compte de l'ACP": ("POST /acps/{acp}/regles",),
+    "remettre un lien de vente": ("POST /acps/{acp}/ventes/{vente}/lien",),
+    "rembourser un avoir": ("POST /acps/{acp}/encaissements",),
+    "changer son courriel": ("PUT /moi/coordonnees",),
+    "remplacer son second facteur": ("POST /moi/second-facteur",),
+    "changer le courriel ou l'adresse d'une fiche": ("POST /personnes",),
+    "constater un transfert ou une correction ou les dire sans suite": (
+        "POST /acps/{acp}/ventes/{vente}/transfert",
+    ),
+    "clore un titre ou retirer une délégation": ("POST /acps/{acp}/titres/{titre}/cloture",),
+    "valider un acte de base": ("POST /acps/{acp}/actes-de-base/{acte}/validation",),
+    "inscrire le mandataire d'un lot": ("POST /acps/{acp}/lots/{lot}/mandataire",),
+    "demander l'effacement de ses données": ("POST /moi/effacement",),
+}
+# Un geste sur une fiche change le courriel ou l'adresse, et rien d'autre (A5).
+GESTE_SUR_FICHE = {"personne", "version", "motif"}
+SEULS_CHAMPS = {
+    "CourrielDeFiche": GESTE_SUR_FICHE | {"courriel"},
+    "RetraitDeCourriel": GESTE_SUR_FICHE | {"retirer_courriel"},
+    "AdresseDeFiche": GESTE_SUR_FICHE | {"adresse"},
+}
+# Le seul endroit où l'administratrice lit une annonce, née de son geste (S4).
+A_POSTER = ("POST /personnes", "200")
+# Une adresse dans un texte : une rue, ou un code postal suivi d'une commune.
+ADRESSE = re.compile(r"\b(?:[Rr]ue|[Aa]venue|[Cc]haussée|[Bb]oulevard|Place)\b|\b\d{4} [A-ZÉ]")
+# Le seul refus qui dit qu'un courriel est connu : à l'administratrice (SEC-006).
+COURRIEL_CONNU = ("POST /personnes", "422")
+INCREMENT = {"0": 0, "1": 1, "2": 1, "3": 1, "4": 2, "5": 3, "6": 4}  # par epic
 
 
 def operations(api):
@@ -25,6 +291,18 @@ def operations(api):
         for verbe in VERBES:
             if verbe in noeud:
                 yield f"{verbe.upper()} {chemin}", noeud[verbe]
+
+
+def court(route):
+    """Les documents écrivent les routes sans leur préfixe de version."""
+    return route.replace(" /api/v1/", " /")
+
+
+def valeurs(contenu):
+    """Les exemples d'un contenu, « example » ou « examples ». Le premier sert aux autres calculs."""
+    if "example" in contenu:
+        return [contenu["example"]]
+    return [e.get("value") for e in contenu.get("examples", {}).values()]
 
 
 def references(noeud):
@@ -58,6 +336,417 @@ def verifier_openapi(api):
         return [f"illisible, {type(e).__name__} : {e}"]
 
 
+def sans_borne(api):
+    """Ce qu'une personne envoie et dont la taille n'a pas de limite."""
+    vus = set()
+
+    def parcourt(schema, ou):
+        if "$ref" in schema:
+            nom = schema["$ref"].split("/")[-1]
+            if nom in vus:
+                return
+            vus.add(nom)
+            yield from parcourt(api["components"]["schemas"][nom], nom)
+            return
+        for mot in ("allOf", "oneOf", "anyOf"):
+            for morceau in schema.get(mot, []):
+                yield from parcourt(morceau, ou)
+        genre = schema.get("type")
+        ferme = {"enum", "const", "maxLength"} & set(schema)
+        if genre == "string" and not ferme and schema.get("format") not in FORMATS_BORNES:
+            motif = schema.get("pattern", "")
+            fini = motif.startswith("^") and motif.endswith("$")
+            if not fini or re.search(r"[*+]|,\}", motif):
+                yield f"{ou} : texte sans longueur maximale"
+        if genre in ("integer", "number") and not {"minimum", "maximum"} <= set(schema):
+            if not {"enum", "const"} & set(schema):
+                yield f"{ou} : nombre sans minimum et maximum"
+        if genre == "array":
+            if "maxItems" not in schema:
+                yield f"{ou} : liste sans nombre maximal"
+            yield from parcourt(schema["items"], f"{ou}[]")
+        for nom, champ in schema.get("properties", {}).items():
+            yield from parcourt(champ, f"{ou}.{nom}")
+
+    for ou, op in operations(api):
+        for contenu in op.get("requestBody", {}).get("content", {}).values():
+            yield from parcourt(contenu["schema"], court(ou))
+        for p in op.get("parameters", []):
+            if "$ref" in p:
+                p = api["components"]["parameters"][p["$ref"].split("/")[-1]]
+            yield from parcourt(p["schema"], f"paramètre {p['name']}")
+
+
+def coordonnees_montrees(api):
+    """Une adresse ou un courriel rendu : à soi, à la seule administratrice, ou une exception dite."""
+
+    def parcourt(schema, ou, reserve, vus):
+        if "$ref" in schema:
+            nom = schema["$ref"].split("/")[-1]
+            if nom not in vus:
+                yield from parcourt(api["components"]["schemas"][nom], ou, reserve, vus | {nom})
+        for mot in ("allOf", "oneOf", "anyOf"):
+            for morceau in schema.get(mot, []):
+                yield from parcourt(morceau, ou, reserve, vus)
+        if "items" in schema:
+            yield from parcourt(schema["items"], ou, reserve, vus)
+        for nom, champ in schema.get("properties", {}).items():
+            a_part = reserve or "la seule administratrice" in champ.get("description", "")
+            if nom in ("adresse", "courriel") and not a_part:
+                yield f"{ou}.{nom}"
+            yield from parcourt(champ, f"{ou}.{nom}", a_part, vus)
+
+    for ou, op in operations(api):
+        for code, reponse in op["responses"].items():
+            for contenu in reponse.get("content", {}).values() if code[0] == "2" else ():
+                yield from parcourt(contenu["schema"], court(ou), False, frozenset())
+
+
+def limites_de_demandes(api):
+    """SEC-017 : toute route a sa limite. Connectée, elle compte aussi les demandes d'une personne."""
+    for ou, op in operations(api):
+        reponse = op["responses"].get("429")
+        if reponse is None:
+            yield f"{ou} : pas de réponse 429"
+            continue
+        if "$ref" in reponse:
+            reponse = api["components"]["responses"][reponse["$ref"].split("/")[-1]]
+        if op.get("security") == []:
+            continue  # sans compte : la limite porte sur les essais
+        codes = {x.get("code") for c in reponse.get("content", {}).values() for x in valeurs(c)}
+        if "trop_de_demandes" not in codes:
+            yield f"{ou} : 429 sans « trop_de_demandes »"
+        if "Retry-After" not in reponse.get("headers", {}):
+            yield f"{ou} : 429 sans « Retry-After »"
+
+
+def exemples_exiges(api, exiges):
+    ops = {court(ou): op for ou, op in operations(api)}
+    for route, attendus in exiges.items():
+        for ou, code in attendus.items():
+            statut, nom = ou.split()
+            op = ops.get(route, {})
+            noeud = op.get("requestBody") if statut == "demande" else op.get("responses", {}).get(statut)
+            contenu = (noeud or {}).get("content", {}).get("application/json", {})
+            exemple = contenu.get("examples", {}).get(nom)
+            if exemple is None:
+                yield f"{route} : exemple « {nom} » attendu ({statut})"
+            elif code and exemple["value"].get("code") != code:
+                yield f"{route} : exemple « {nom} » : code {code} attendu"
+
+
+def champs_rendus(api):
+    """Chaque champ de chaque réponse réussie : sa route, son chemin, son nom et son schéma."""
+
+    def parcourt(schema, ou, vus):
+        if "$ref" in schema:
+            nom = schema["$ref"].split("/")[-1]
+            if nom not in vus:
+                yield from parcourt(api["components"]["schemas"][nom], ou, vus | {nom})
+        for mot in ("allOf", "oneOf", "anyOf"):
+            for morceau in schema.get(mot, []):
+                yield from parcourt(morceau, ou, vus)
+        if "items" in schema:
+            yield from parcourt(schema["items"], ou, vus)
+        for nom, champ in schema.get("properties", {}).items():
+            yield ou[0], f"{ou[1]}.{nom}", nom, champ
+            yield from parcourt(champ, (ou[0], f"{ou[1]}.{nom}"), vus)
+
+    for ou, op in operations(api):
+        for code, reponse in op["responses"].items():
+            for contenu in reponse.get("content", {}).values() if code[0] == "2" else ():
+                yield from parcourt(contenu["schema"], (court(ou), court(ou)), frozenset())
+
+
+def lectures_mal_rendues(api):
+    """Un nom à la place d'un identifiant nu, et la commune là seulement où le modèle l'ouvre."""
+    for route, ou, nom, champ in champs_rendus(api):
+        objet = champ.get("items", champ)
+        if nom in NOMMES and objet.get("format") == "uuid":
+            yield f"{ou} : un identifiant sans nom"
+        if nom == "commune" and route != COMMUNE:
+            yield f"{ou} : la commune ne se lit que dans « {COMMUNE} » (A5)"
+
+
+def champs_interdits(api):
+    """Ce qu'un schéma de réponse ne montre jamais : une adresse trop tôt, une raison de trop."""
+    for nom, (champs, raison) in INTERDITS.items():
+        schema = api["components"]["schemas"].get(nom)
+        if schema is None:
+            yield f"schéma {nom} : absent du contrat"
+            continue
+        for c in sorted(champs & set(schema.get("properties", {}))):
+            yield f"schéma {nom} : « {c} » en trop, {raison}"
+
+
+def assemblees_mal_montrees(api):
+    """Les états d'une assemblée se répondent, dans chaque exemple (G7, G17, G2, M21)."""
+    vus = list(objets_des_exemples(api))
+    lots = next((x["lots"] for _, x in vus if x.get("lots") and "quotites" in x["lots"][0]), ())
+    voix = {x["numero"]: x["quotites"] for x in lots}
+    for ou, x in vus:
+        # Les bulletins de chacun se ferment quand le PV est parti à tous, pas avant.
+        if "bulletins_fermes" in x:
+            parti = "transmis_le" in x.get("proces_verbal", {})
+            if x["bulletins_fermes"] != parti:
+                yield f"{ou} : assemblée : « bulletins_fermes » et le PV transmis se contredisent"
+            if parti and any("bulletins" in p.get("vote", {}) for p in x.get("points", ())):
+                yield f"{ou} : assemblée : des bulletins après le PV transmis"
+        # L'adresse sert à poster ce recommandé. Elle disparaît quand l'assemblée est tenue.
+        if "canal" in x and "adresse" in x and x["canal"] != "recommande":
+            yield f"{ou} : convocation : une adresse sans recommandé"
+        if x.get("etat") in ("ouverte", "quorum_manque", "close"):
+            if any("adresse" in q for q in x.get("convocation", {}).get("destinataires", ())):
+                yield f"{ou} : convocation : une adresse après la séance"
+        if "peut_voter" in x:
+            if x["peut_voter"] == ("raison" in x):
+                yield f"{ou} : votant {x['nom']} : une raison si, et seulement si, il ne vote pas"
+            if x["voix"] != sum(voix.get(n, 0) for n in x["lots"]):
+                yield f"{ou} : votant {x['nom']} : ses voix ne sont pas celles de ses lots"
+        if "accepte" in x and x["accepte"] != ("piece" in x):
+            yield f"{ou} : accord au courriel : une pièce pour accepter, aucune pour refuser"
+        if str(x.get("mouvement", "")).startswith("correction_") and "present" not in x:
+            if "heure_notee" not in x or "motif" not in x:
+                yield f"{ou} : heure corrigée : l'heure notée et le motif vont avec"
+
+
+def dossiers_mal_montres(api):
+    """La preuve, les annonces, la passation et la vente disent leur état sans se contredire."""
+    schemas = api["components"]["schemas"]
+    if "piece" not in schemas.get("TypeActe", {}).get("enum", ()):
+        yield "schéma TypeActe : une liste fixe, avec « piece » (A1)"
+    for nom in ("EntreePreuve", "PremiereRupture"):
+        if not schemas[nom]["properties"]["type"].get("$ref", "").endswith("/TypeActe"):
+            yield f"schéma {nom} : « type » vient de la liste fixe (A1)"
+    lues = api["paths"]["/api/v1/acps/{acp}/annonces"]["get"]["responses"]["200"]["content"]
+    for nom, exemple in lues["application/json"].get("examples", {}).items():
+        if nom != "conseil" and any("a_poster" in z for z in exemple["value"]["elements"]):
+            yield f"annonces, {nom} : « a_poster » est absent pour ce lecteur (S4)"
+    for ou, x in objets_des_exemples(api):
+        if "intacte" in x and x["intacte"] == ("premiere_rupture" in x):
+            yield f"{ou} : preuve : une rupture se montre si, et seulement si, elle existe"
+        if "en_tete_jusqu_au" in x and not x["en_tete"]:
+            yield f"{ou} : annonce {x['nature']} : une date en tête, sans être en tête"
+        if x.get("nature") == "avoir_rendu":
+            if MONTANT.search(x["texte"]) or re.search(r"\b[A-Z]{2}\d\d", x["texte"]):
+                yield f"{ou} : annonce {x['nature']} : ni montant, ni IBAN"
+        rangs = [not z["en_tete"] for z in x.get("elements", ()) if isinstance(z, dict) and "en_tete" in z]
+        if rangs != sorted(rangs):
+            yield f"{ou} : annonces : celles en tête viennent d'abord"
+        if "sortant" in x and "manquants" in x:
+            vides = [e["element"] for e in x["elements"] if not e["pieces"] and "explication" not in e]
+            if x["manquants"] != vides:
+                yield f"{ou} : passation : « manquants » nomme les éléments vides"
+            if (x["etat"] == "remise") != ("remise_le" in x):
+                yield f"{ou} : passation : le jour de la remise va avec l'état « remise »"
+            if x["etat"] == "remise" and vides:
+                yield f"{ou} : passation : remise avec un élément vide"
+            if "remise_le" in x and x["en_retard"] != (x["remise_le"][:10] > x["echeance"]):
+                yield f"{ou} : passation : le retard se lit encore après la remise"
+        attendus = {"informations_donnees": 6, "releves_donnes": 10}.get(x.get("etat"))
+        if attendus and "elements" in x:
+            dits = [e for e in x["elements"] if e["pieces"] or {"centimes", "explication"} & e.keys()]
+            if len(dits) != attendus:
+                yield f"{ou} : vente {x['etat']} : {len(dits)} éléments donnés sur {attendus}"
+            if "donnees_le" not in x:
+                yield f"{ou} : vente {x['etat']} : sans le jour"
+
+
+def remises_mal_montrees(api):
+    """Le dossier ouvert, son refus et sa remise racontent la même histoire (M6)."""
+    lire = api["paths"]["/api/v1/acps/{acp}/passations/{passation}"]["get"]["responses"]["200"]
+    ouverte = lire["content"]["application/json"]["examples"]["ouverte"]["value"]["manquants"]
+    remettre = api["paths"]["/api/v1/acps/{acp}/passations/{passation}/remise"]["post"]
+    for refus in valeurs(remettre["responses"]["422"]["content"]["application/json"]):
+        if refus.get("elements") != ouverte:
+            yield f"remise refusée : elle nomme {refus.get('elements')}, l'exemple « ouverte » {ouverte}"
+    for demande in valeurs(remettre["requestBody"]["content"]["application/json"]):
+        dits = {e["element"] for e in demande["elements"] if e["pieces"] or "explication" in e}
+        if set(ouverte) - dits:
+            yield f"remise acceptée : rien n'est dit de {sorted(set(ouverte) - dits)}"
+
+
+FIN_DE_MANDAT = re.compile(r"Le mandat de syndic de ([^.]+?) a pris fin le (\d+)(?:er)? (\w+) (\d{4})\.")
+
+
+def gestes_hors_mandat(api):
+    """Ce qu'un syndic fait dans un exemple tombe dans son mandat, clos plus tôt si une annonce le dit (M3, M5)."""
+    titres = api["paths"]["/api/v1/acps/{acp}/titres"]["get"]["responses"]["200"]["content"]
+    mandats = {
+        t["nom"]: (t["debut"], t["fin"])
+        for t in valeurs(titres["application/json"])[0]["elements"]
+        if t["nature"] == "syndic"
+    }
+    vus = list(objets_des_exemples(api))
+    for _, x in vus:
+        for nom, j, mois, an in FIN_DE_MANDAT.findall(x["texte"] if isinstance(x.get("texte"), str) else ""):
+            debut, fin = mandats[nom]
+            mandats[nom] = (debut, min(fin, f"{an}-{MOIS.index(mois) + 1:02}-{int(j):02}"))
+    gestes = [
+        (ou, x["deposee_par"]["nom"], x["deposee_le"][:10])
+        for ou, x in vus
+        if x.get("deposee_par", {}).get("titre") == "syndic"
+    ]
+    # Un mouvement ne dit pas qui l'inscrit : le résumé de l'exemple le nomme.
+    for ou, op in operations(api):
+        for noeud in (op.get("requestBody", {}), *op["responses"].values()):
+            for contenu in noeud.get("content", {}).values():
+                for e in contenu.get("examples", {}).values():
+                    x = e["value"]
+                    if x.get("sens") == "rembourse" or x.get("nature") == "remboursement_d_un_avoir":
+                        cites = [n for n in mandats if re.search(rf"\b{n.split()[0]}\b", e.get("summary", ""))]
+                        gestes += [(court(ou), n, x.get("recu_le") or x["date"]) for n in cites]
+    for ou, nom, jour in gestes:
+        debut, fin = mandats.get(nom, ("9", "0"))
+        if not debut <= jour <= fin:
+            yield f"{ou} : {nom} agit comme syndic le {jour}, hors de son mandat"
+
+
+DATE_ET_HEURE = re.compile(r"\d+(?:er)? \w+ \d{4}(?: à \d+ h(?: \d+)?)?")
+TEXTES_DE_SECURITE = ("second_facteur_retire", "acces_ferme", "courriel_modifie")
+
+
+def verifier_textes_des_annonces(api, securite):
+    """Le texte montré par le contrat est celui de securite.md, aux dates près."""
+    lisse = lambda t: DATE_ET_HEURE.sub("<date>", re.sub(r"\s+", " ", t))  # noqa: E731
+    dits = {lisse(t) for t in re.findall(r"« ([^»]+) »", securite)}
+    return [
+        f"{ou} : annonce {x['nature']} : son texte n'est pas dans securite.md"
+        for ou, x in objets_des_exemples(api)
+        if x.get("nature") in TEXTES_DE_SECURITE and "texte" in x and lisse(x["texte"]) not in dits
+    ]
+
+
+def remboursements_mal_montres(api):
+    """Une pièce de remboursement a sa nature, reste privée, et ne prouve rien d'autre (C19)."""
+    schemas = api["components"]["schemas"]
+    liste = next(op for ou, op in operations(api) if court(ou) == "GET /acps/{acp}/pieces")
+    filtre = next(p["schema"] for p in liste["parameters"] if p.get("name") == "nature")
+    for ou, champ in (
+        ("PieceDemande", schemas["PieceDemande"]["properties"]["nature"]),
+        ("Piece", schemas["Piece"]["properties"]["nature"]),
+        ("filtre des pièces", filtre),
+    ):
+        if "remboursement" not in champ["enum"]:
+            yield f"{ou} : la nature « remboursement » manque (C19)"
+    if "remboursement" in schemas["PieceDuDossier"]["properties"]["nature"]["enum"]:
+        yield "PieceDuDossier : une pièce de remboursement n'entre dans aucun dossier remis (C19)"
+    vus = list(objets_des_exemples(api))
+    rendus = [
+        x for _, x in vus
+        if x.get("sens") == "rembourse"
+        or (x.get("nature") == "remboursement_d_un_avoir" and "annule" not in x)
+    ]  # fmt: skip
+    demandes = [x["autre_compte"] for x in rendus if "autre_compte" in x]
+    prouvent = {x[c] for x in rendus + demandes for c in ("piece", "demande_ecrite") if c in x}
+    for ou, x in vus:
+        if x.get("nature") == "remboursement_d_un_avoir" and "annule" not in x:
+            if ("piece" in x) == ("piece_reservee" in x):
+                yield f"{ou} : avoir rendu : la pièce, ou qu'elle est réservée, jamais les deux"
+        if "visibilite" in x:
+            if x["nature"] == "remboursement" and x["visibilite"] != "privee":
+                yield f"{ou} : pièce de remboursement : toujours privée"
+            if x.get("identifiant") in prouvent and x["nature"] != "remboursement":
+                yield f"{ou} : pièce de remboursement : une autre nature"
+        citees = [x.get("piece"), *(x["pieces"] if isinstance(x.get("pieces"), list) else ())]
+        citees = [p.get("piece") if isinstance(p, dict) else p for p in citees]
+        if prouvent & {p for p in citees if isinstance(p, str)} and not any(x is r for r in rendus):
+            yield f"{ou} : pièce de remboursement : citée par un autre acte"
+
+
+def comptes_mal_montres(api):
+    """Une somme due se paie, une annulation cite ce qu'elle annule, un lot garde son numéro (C16, C19)."""
+    vus = list(objets_des_exemples(api))
+    numeros_, lignes = {}, {}
+    for ou, x in vus:
+        if {"lot", "numero", "centimes"} <= x.keys():
+            connu = numeros_.setdefault(x["lot"], x["numero"])
+            if connu != x["numero"]:
+                yield f"{ou} : solde : le lot {x['lot']} a deux numéros, {connu} et {x['numero']}"
+        if "annule" in x or "annule_par" in x:
+            lignes[ou, x["identifiant"]] = x
+        # Tout ce qu'un lot doit peut se payer : un appel, un roulement d'entrée, une somme sans appel.
+        if "depart_centimes" in x and x["solde_centimes"] < 0:
+            sommes = x.get("sommes_sans_appel", [])
+            du = sum(z["reste_centimes"] for z in x["appels"] + x.get("entrees", []) + sommes)
+            if du != -x["solde_centimes"]:
+                yield f"{ou} : ma part : {du} à payer pour {-x['solde_centimes']} dus"
+            lignes_dues = x["appels"] + x.get("entrees", []) + sommes
+            dites = [z["communication"] for z in lignes_dues if z.get("etat") != "renvoye"]
+            if len(set(dites)) != len(dites):
+                yield f"{ou} : ma part : deux sommes ont la même communication"
+        if x.get("compte_du_remboursement") == "autre_compte":
+            if "demande_ecrite" not in x or x.get("demande_confirmee_le", "9") > x["recu_le"]:
+                yield f"{ou} : autre compte : la demande écrite, confirmée avant de rendre l'argent"
+    for (ou, i), x in lignes.items():
+        autre = lignes.get((ou, x.get("annule") or x.get("annule_par")), {})
+        if i not in (autre.get("annule"), autre.get("annule_par")):
+            yield f"{ou} : paiement annulé : les deux lignes ne se citent pas"
+        elif x["centimes"] != -autre["centimes"]:
+            yield f"{ou} : paiement annulé : le montant n'est pas l'inverse"
+        if "annule" in x and "motif" not in x:
+            yield f"{ou} : paiement annulé : sans motif"
+
+
+def pannes_tues(api):
+    """Toute route dit la même chose quand le service ne répond pas, sauf l'effacement, qui a sa phrase (A5)."""
+    for ou, op in operations(api):
+        if court(ou) != PANNE_A_PART and op["responses"].get("503") != {"$ref": "#/components/responses/Indisponible"}:
+            yield f"{ou} : pas de réponse 503 commune"
+
+
+def refus_mal_dits(api):
+    """Un refus se reconnaît à sa raison, jamais à son texte, et parle les mots de l'écran."""
+    for ou, op in operations(api):
+        for statut, reponse in op["responses"].items():
+            if statut[0] != "4" or statut == "429" or "$ref" in reponse:
+                continue
+            for contenu in reponse.get("content", {}).values():
+                nommes = contenu.get("examples", {})
+                for nom, exemple in nommes.items() if len(nommes) > 1 else ():
+                    if exemple["value"].get("raison") != nom:
+                        yield f"{court(ou)} [{statut}] : la raison du refus « {nom} » manque ou diffère"
+                for x in valeurs(contenu):
+                    mot = MOTS_DE_COMPTABLE.search(f"{x.get('message', '')} {x.get('action', '')}")
+                    if mot:
+                        yield f"{court(ou)} [{statut}] : « {mot[0]} » n'est pas un mot de l'écran"
+
+
+def courriels_reveles(api):
+    """Un refus ne recopie aucun courriel, et un seul dit qu'une fiche le porte déjà (SEC-006)."""
+    for ou, op in operations(api):
+        for statut, reponse in op["responses"].items():
+            for contenu in reponse.get("content", {}).values() if statut[0] == "4" else ():
+                for x in valeurs(contenu):
+                    dit = f"{x.get('message', '')} {x.get('action', '')}"
+                    if "@" in dit:
+                        yield f"{court(ou)} [{statut}] : montre un courriel"
+                    connu = re.search(r"\bcourriel\b", dit) and re.search(
+                        r"\bdéjà\b|\bautre (?:fiche|personne)|\bconnu", dit
+                    )
+                    if connu and (court(ou), statut) != COURRIEL_CONNU:
+                        yield f"{court(ou)} [{statut}] : dit qu'un courriel est connu"
+
+
+def annonces_a_poster(api):
+    """L'administratrice ne lit que l'annonce née de son geste, dans la réponse à ce geste."""
+
+    def montre(noeud, vus=frozenset()):
+        for ref in set(references(noeud)) - vus:
+            nom = ref.split("/")[-1]
+            suite = api["components"]["schemas"].get(nom, {})
+            if nom == "AnnonceAPoster" or montre(suite, vus | {ref}):
+                return True
+        return False
+
+    for ou, op in operations(api):
+        for statut, reponse in op["responses"].items():
+            if montre(reponse) and (court(ou), statut) != A_POSTER:
+                yield f"{court(ou)} [{statut}] : montre l'annonce à poster"
+            if (court(ou), statut) == A_POSTER and not montre(reponse):
+                yield f"{court(ou)} [{statut}] : ne rend pas l'annonce à poster"
+
+
 def verifier_contrat(api):
     """Ce que KoproGo exige en plus d'un document OpenAPI valide."""
     ecarts = []
@@ -69,29 +758,161 @@ def verifier_contrat(api):
         if schema.get("type") == "object" and schema.get("additionalProperties") is not False:
             ecarts.append(f"schéma {nom} : un champ inconnu serait accepté")
 
+    ecarts += list(sans_borne(api))
+    montrees = set(coordonnees_montrees(api))
+    ecarts += [f"{x} : coordonnées montrées à d'autres (S1)" for x in sorted(montrees - COORDONNEES)]
+    for nom, champs in OBLIGATOIRES.items():
+        requis = set(deplie(api, api["components"]["schemas"].get(nom, {})).get("required", []))
+        ecarts += [f"schéma {nom} : {c} doit être obligatoire" for c in sorted(champs - requis)]
+
+    ecarts += list(limites_de_demandes(api))
+    ecarts += [*exemples_exiges(api, EXEMPLES_EXIGES), *courriels_reveles(api), *annonces_a_poster(api)]
+    ecarts += [*refus_mal_dits(api), *lectures_mal_rendues(api), *pannes_tues(api)]
+    ecarts += champs_interdits(api)
+    if not any(court(ou) == A_POSTER[0] and A_POSTER[1] in op["responses"] for ou, op in ops):
+        ecarts.append(f"{A_POSTER[0]} [{A_POSTER[1]}] : ne rend pas l'annonce à poster")
+    for nom, champs in SEULS_CHAMPS.items():
+        schema = api["components"]["schemas"].get(nom, {})
+        en_trop = set(schema.get("properties", {})) - champs
+        ecarts += [f"schéma {nom} : {c} en trop, la fiche changerait" for c in sorted(en_trop)]
+        manquants = champs - set(schema.get("required", []))
+        ecarts += [f"schéma {nom} : {c} doit être obligatoire" for c in sorted(manquants)]
+
+    contenus = [
+        (f"réponse {nom}", r.get("content", {}))
+        for nom, r in api["components"].get("responses", {}).items()
+    ]
     for ou, op in ops:
-        contenus = [("demande", op.get("requestBody", {}).get("content", {}))]
-        contenus += [(code, r.get("content", {})) for code, r in op["responses"].items()]
-        for code, contenu in contenus:
-            json_ = contenu.get("application/json")
-            if json_ is None:
-                continue
-            if "example" not in json_:
-                ecarts.append(f"{ou} [{code}] : pas d'exemple")
-                continue
-            schema = {**json_["schema"], "components": api["components"]}
-            for e in Draft202012Validator(schema).iter_errors(json_["example"]):
-                ecarts.append(f"{ou} [{code}] : exemple non conforme, {e.message[:120]}")
+        contenus.append((f"{ou} [demande]", op.get("requestBody", {}).get("content", {})))
+        contenus += [(f"{ou} [{c}]", r.get("content", {})) for c, r in op["responses"].items()]
+    for ou, contenu in contenus:
+        json_ = contenu.get("application/json")
+        if json_ is None:
+            continue
+        if not valeurs(json_):
+            ecarts.append(f"{ou} : pas d'exemple")
+            continue
+        if "example" in json_ and "examples" in json_:
+            ecarts.append(f"{ou} : « example » et « examples » s'excluent")
+        schema = {**json_["schema"], "components": api["components"]}
+        for x in valeurs(json_):
+            for e in Draft202012Validator(schema).iter_errors(x):
+                ecarts.append(f"{ou} : exemple non conforme, {e.message[:120]}")
 
     if re.search(r"organi[sz]ation", json.dumps(api, ensure_ascii=False), re.I):
         ecarts.append("le mot « organisation » est banni du contrat (ADR 0062)")
     return ecarts
 
 
+def verifier_gestes_sensibles(api, prd, securite, matrice):
+    """La liste de FR-003, le contrat et la table de securite.md nomment les mêmes gestes."""
+    ecarts = []
+    bloc = re.sub(r"\s+", " ", prd[prd.index("#### FR-003") :])
+    liste = re.search(r"Les gestes sensibles : (.*?)\. L'inscription simple", bloc)
+    if not liste:
+        return ["FR-003 : la liste des gestes sensibles est illisible"]
+    dits = re.sub(r" \(FR-\d+\)", "", liste.group(1)).split(", ")
+    dits = {d.removeprefix("et ") for d in dits}
+    ecarts += [f"FR-003 : « {g} » sans route connue" for g in sorted(dits - set(GESTES_SENSIBLES))]
+    ecarts += [f"FR-003 : « {g} » absent de la liste" for g in sorted(set(GESTES_SENSIBLES) - dits)]
+
+    routes = {r for rs in GESTES_SENSIBLES.values() for r in rs}
+    refus = {"403 code_recent": "code_recent_requis"}
+    ecarts += exemples_exiges(api, {r: refus for r in sorted(routes)})
+    for ou, op in operations(api):
+        exige = any(
+            x.get("code") == "code_recent_requis"
+            for reponse in op["responses"].values()
+            for x in valeurs(reponse.get("content", {}).get("application/json", {}))
+        )
+        if exige and court(ou) not in routes:
+            ecarts.append(f"{court(ou)} : code récent exigé, hors de la liste de FR-003")
+        if court(ou) in routes and "quinze minutes" not in op.get("description", ""):
+            ecarts.append(f"{court(ou)} : la description ne dit pas « quinze minutes »")
+
+    table = securite.partition("| Geste sensible | Route |")[2].partition("\n\n")[0]
+    dites = set(re.findall(r"`((?:POST|PUT|DELETE) /[^`]+)`", table))
+    ecarts += [f"securite.md : {r} absent des gestes sensibles" for r in sorted(routes - dites)]
+    ecarts += [f"securite.md : {r} en trop dans les gestes sensibles" for r in sorted(dites - routes)]
+
+    # Le nombre écrit suit la liste. L'en-tête de securite.md raconte les passes d'avant : il n'est pas lu.
+    exigence = "".join(x for x in securite.splitlines() if x.startswith("| SEC-018, gestes sensibles |"))
+    code = matrice.partition("**Code de moins de quinze minutes**")[2].partition("\n\n")[0]
+    for nom, texte in (("securite.md, § 6", exigence), ("matrice", code)):
+        nombres = re.findall(rf"\b({'|'.join(NOMBRES)})\s+routes\b", texte)
+        if nombres != [NOMBRES[len(routes)]]:
+            ecarts.append(f"{nom} : {nombres or 'aucun nombre de'} routes, {NOMBRES[len(routes)]} attendues")
+    return ecarts
+
+
+def verifier_validation(api, modele, prd):
+    """B2 : après le premier titre de syndic, tout acte de base est validé par une autre personne."""
+    base = "/acps/{acp}/actes-de-base"
+    titre = "**Qui écrit un acte ne le valide pas.**"
+    dits = {
+        ou: texte.partition(titre)[2].partition("\n  - **")[0]
+        for ou, texte in (("modèle, B2", modele), ("PRD, FR-012", prd))
+    }
+    for ou, op in operations(api):
+        if court(ou) in (f"POST {base}", f"PUT {base}/{{acte}}", f"POST {base}/{{acte}}/validation"):
+            dits[court(ou)] = op.get("description", "")
+    ecarts = []
+    for ou, texte in dits.items():
+        texte = re.sub(r"\s+", " ", texte)
+        phrase = re.search(r"[^.]*\btout acte de base est validé par une autre personne[^.]*\.", texte)
+        if not phrase:
+            ecarts.append(f"{ou} : ne dit pas que tout acte de base est validé par une autre personne")
+        elif re.search(r"(?<!même )\bsi\b", phrase[0]):
+            ecarts.append(f"{ou} : une condition de trop sur la validation d'un acte de base")
+    return ecarts
+
+
+def verifier_piece_du_brouillon(api, modele, prd):
+    """B2 : un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin. S1 : qui la lit."""
+    base, titre = "/acps/{acp}/actes-de-base", "**La pièce d'un brouillon.**"
+    lire = "GET /acps/{acp}/pieces/{piece}"
+    decrits = {court(ou): op.get("description", "") for ou, op in operations(api)}
+    dits = {
+        "modèle, B2": modele.partition(titre)[2].partition("\n  - **")[0],
+        "PRD, FR-012": prd.partition(titre)[2].partition("\n  - **")[0],
+        **{ou: decrits.get(ou, "") for ou in (f"POST {base}", f"PUT {base}/{{acte}}")},
+    }
+    regle = "un brouillon d'acte de base ne cite qu'une pièce déposée à cette fin"
+    ecarts = [
+        f"{ou} : ne dit pas qu'{regle}"
+        for ou, texte in dits.items()
+        if regle not in re.sub(r"\s+", " ", texte).lower()
+    ]
+    if "attend encore sa validation" not in decrits.get(lire, ""):
+        ecarts.append(f"{lire} : ne dit pas que la pièce se lit tant que l'acte attend encore sa validation")
+    return ecarts
+
+
+def verifier_codes(api, textes):
+    """Un code de refus cité par un document existe au contrat, avec ce statut (`409 etat_change`)."""
+    codes, noms = {}, set()
+    for _, op in operations(api):
+        for statut, reponse in op["responses"].items():
+            if "$ref" in reponse:
+                reponse = api["components"]["responses"][reponse["$ref"].split("/")[-1]]
+            for contenu in reponse.get("content", {}).values() if statut[0] == "4" else ():
+                noms |= set(contenu.get("examples", {}))
+                for x in valeurs(contenu):
+                    codes.setdefault(x.get("code"), set()).add(statut)
+    ecarts = []
+    for ou, texte in textes.items():
+        for statut, code in re.findall(r"\b(4\d\d)\s+`?([a-z]+(?:_[a-z]+)+)", texte):
+            if statut not in codes.get(code, ()):
+                ecarts.append(f"{ou} : {statut} {code} absent du contrat")
+        for nom in sorted(set(re.findall(r"`([a-z]+(?:_[a-z]+)+)`", texte)) & noms - set(codes)):
+            ecarts.append(f"{ou} : « {nom} » est un nom d'exemple, pas un code")
+    return ecarts
+
+
 def verifier_tracabilite(modele, prd, api):
     """Règle du modèle -> exigence du PRD -> tests et point d'API."""
     ecarts = []
-    regles = set(re.findall(r"^- \*\*([TMABGCSK]\d+(?: bis)?)\.\*\*", modele, re.M))
+    regles = regles_du_modele(modele)
     blocs = {b[:6]: b for b in re.split(r"^#### ", prd, flags=re.M)[1:]}
     if not regles or not blocs:
         return ["aucune règle ou aucune exigence lue : le format a changé"]
@@ -113,10 +934,1887 @@ def verifier_tracabilite(modele, prd, api):
             ecarts.append(f"règle {regle} absente de {fr}")
     for fr, bloc in blocs.items():
         ecarts += [f"{fr} : {c} attendu une fois" for c in CLASSES if bloc.count(f"`{c}`") != 1]
+        if not re.search(r"^- \*\*Critères\*\* :.*\n  - \S", bloc, re.M):
+            ecarts.append(f"{fr} : aucun critère")
 
     servies = {x for _, op in operations(api) for x in op["x-exigences"]}
-    ecarts += [f"{fr} sans point d'API" for fr in sorted(set(blocs) - servies)]
+    ecarts += [f"{fr} sans point d'API" for fr in sorted(set(blocs) - servies - set(SANS_ROUTE))]
+    ecarts += [f"{fr} déclarée sans route, mais servie" for fr in sorted(set(SANS_ROUTE) & servies)]
+    absentes = sorted(set(SANS_ROUTE) - set(blocs))
+    ecarts += [f"{fr} déclarée sans route, absente du PRD" for fr in absentes]
     ecarts += [f"{fr} servie mais absente du PRD" for fr in sorted(servies - set(blocs))]
+    return ecarts
+
+
+def lire_ordre(readme):
+    """La table « Ordre de travail » : les stories, dans l'ordre où elles se font."""
+    debut = readme.find("| Incrément | Ordre |")
+    ordre = []
+    for ligne in readme[debut:].splitlines() if debut >= 0 else ():
+        if not ligne.startswith("|"):
+            break
+        ordre += re.findall(r"\d+\.\d+", ligne.strip("|").split("|")[1])
+    return ordre
+
+
+def verifier_stories(texte, readme, prd, archi, api):
+    """Chaque exigence, risque et point d'API a sa story ; l'ordre est tenable."""
+    ecarts = []
+    morceaux = re.split(r"^### (\d+\.\d+) : ", texte, flags=re.M)[1:]
+    if not morceaux:
+        return ["aucune story lue : le format a changé"]
+    numeros, corps = morceaux[::2], morceaux[1::2]
+    ecarts += [f"{n} écrite deux fois" for n in sorted({n for n in numeros if numeros.count(n) > 1})]
+
+    routes = {court(ou): set(op["x-exigences"]) for ou, op in operations(api)}
+    creees, citees, apres = [], set(), {}
+    for n, bloc in zip(numeros, corps):
+        champs = dict(re.findall(r"^- \*\*([^*]+)\*\* ?:? ?(.*(?:\n  (?!- ).*)*)", bloc, re.M))
+        champs = {c.replace("qu'", "que"): texte_ for c, texte_ in champs.items()}
+        ecarts += [f"{n} : {c} absent" for c in CHAMPS if c not in champs]
+        ecarts += [
+            f"{n} : {c} attendu une fois"
+            for c in CLASSES
+            if len(re.findall(rf"^  - `{c}` : \S", bloc, re.M)) != 1
+        ]
+        securite = re.search(r"^  - `@security` : (.*(?:\n    .*)*)", bloc, re.M)
+        if securite and not re.search(r"[Dd]éfauts?\s+à\s+remettre\s*:\s*\S", securite[1]):
+            ecarts.append(f"{n} : @security sans défaut à remettre")
+        exigences = set(re.findall(r"(?:FR|SEC)-\d{3}", champs.get("Exigences", "")))
+        citees |= exigences
+        api_ = champs.get("Points d'API", "")
+        for route in [] if api_.startswith("aucun") else re.findall(r"`([^`]+)`", api_):
+            creees.append(route)
+            if route not in routes:
+                ecarts.append(f"{n} : {route} absente du contrat")
+            elif not routes[route] & exigences:
+                ecarts.append(f"{n} : {route} ne sert aucune exigence de la story")
+        apres[n] = re.findall(r"\d+\.\d+", champs.get("Après", ""))
+
+    voulues = set(re.findall(r"^#### (FR-\d{3})", prd, re.M))
+    voulues |= set(re.findall(r"^\| \*\*(SEC-\d{3})\*\*", archi, re.M))
+    ecarts += [f"{x} sans story" for x in sorted(voulues - citees)]
+    ecarts += [f"{x} inconnue" for x in sorted(citees - voulues)]
+    ecarts += [f"{r} sans story" for r in sorted(set(routes) - set(creees))]
+    ecarts += [f"{r} créée deux fois" for r in sorted({r for r in creees if creees.count(r) > 1})]
+
+    for n, avant in apres.items():
+        for a in avant:
+            if a not in apres:
+                ecarts.append(f"{n} : prérequis {a} inconnu")
+            elif INCREMENT[a[0]] > INCREMENT[n[0]]:
+                ecarts.append(f"{n} attend {a}, d'un incrément suivant")
+    faites, reste = set(), {n: set(a) & set(apres) for n, a in apres.items()}
+    while pretes := {n for n, a in reste.items() if a <= faites}:
+        faites |= pretes
+        reste = {n: a for n, a in reste.items() if n not in pretes}
+    if reste:
+        ecarts.append(f"prérequis en boucle : {', '.join(sorted(reste))}")
+
+    ordre = lire_ordre(readme)
+    ecarts += [f"{n} absente de l'ordre de travail" for n in sorted(set(apres) - set(ordre))]
+    ecarts += [f"{n} dans l'ordre de travail, sans story" for n in sorted(set(ordre) - set(apres))]
+    ecarts += [f"{n} deux fois dans l'ordre" for n in sorted({n for n in ordre if ordre.count(n) > 1})]
+    rang = {n: i for i, n in enumerate(ordre)}
+    for n, avant in apres.items():
+        for a in avant:
+            if n in rang and rang.get(a, -1) > rang[n]:
+                ecarts.append(f"{n} passe avant {a}, qu'elle attend")
+    return ecarts
+
+
+ECRITS_DU_COMMISSAIRE = {
+    "POST /acps/{acp}/pieces",
+    "POST /acps/{acp}/exercices/{exercice}/rapports",
+}
+
+
+# Qui écrit, par route : « oui » ne se dit pas, « non » se tait. Un droit change ici et dans la
+# matrice, jamais dans la matrice seule : c'est une décision du PO.
+ECRITURES = {
+    "POST /acps/{acp}/titres": "admin",
+    "POST /acps/{acp}/titres/{titre}/cloture": "syndic:partiel admin",
+    "PUT /acps/{acp}/preuves-du-syndic": "syndic admin",
+    "POST /acps/{acp}/delegations": "syndic:partiel",
+    "POST /acps/{acp}/actes-de-base": "admin",
+    "PUT /acps/{acp}/actes-de-base/{acte}": "admin",
+    "POST /acps/{acp}/actes-de-base/{acte}/validation": "admin",
+    "POST /acps/{acp}/lots/{lot}/detentions": "admin",
+    "POST /acps/{acp}/lots/{lot}/mandataire": "admin",
+    "POST /acps/{acp}/regles": "syndic",
+    "POST /acps/{acp}/participants/demandes": "copro syndic",
+    "POST /acps/{acp}/reprise": "syndic",
+    "POST /acps/{acp}/assemblees": "copro:partiel conseil:partiel syndic",
+    "POST /acps/{acp}/assemblees/{assemblee}/points": "copro:partiel conseil:partiel syndic",
+    "POST /acps/{acp}/propositions": "copro conseil",
+    "POST /acps/{acp}/requetes": "copro",
+    "PUT /acps/{acp}/accord-courriel": "copro:soi",
+    "POST /acps/{acp}/assemblees/{assemblee}/convocation": "copro:partiel conseil:partiel syndic",
+    "POST /acps/{acp}/assemblees/{assemblee}/ouverture": "copro:partiel conseil:partiel syndic",
+    "POST /acps/{acp}/assemblees/{assemblee}/presences": "copro:partiel conseil:partiel syndic",
+    "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote": (
+        "copro:partiel conseil:partiel syndic"
+    ),
+    "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal": "copro:partiel conseil:partiel syndic",
+    "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature": (
+        "copro:partiel conseil:partiel syndic"
+    ),
+    "POST /acps/{acp}/jugements": "syndic admin",
+    "POST /acps/{acp}/litiges": "syndic",
+    "POST /acps/{acp}/budgets": "syndic",
+    "POST /acps/{acp}/contrats": "syndic",
+    "POST /acps/{acp}/contrats/{contrat}/evaluations": "syndic",
+    "POST /acps/{acp}/charges": "syndic comptable delegue:confié",
+    "POST /acps/{acp}/charges/{charge}/validation": "syndic comptable:décision delegue:décision",
+    "POST /acps/{acp}/charges/{charge}/annulation": "syndic comptable:partiel delegue:partiel",
+    "POST /acps/{acp}/charges/{charge}/paiement": "syndic comptable:décision delegue:décision",
+    "POST /acps/{acp}/appels": "syndic comptable:décision delegue:décision",
+    "POST /acps/{acp}/encaissements": "syndic comptable delegue:confié",
+    "POST /acps/{acp}/encaissements/{encaissement}/annulation": "syndic comptable delegue:confié",
+    "POST /acps/{acp}/exercices/{exercice}/rapports": "conseil commissaire",
+    "POST /acps/{acp}/exercices/{exercice}/cloture": "syndic",
+    "POST /acps/{acp}/pieces": (
+        "copro:partiel conseil:partiel commissaire:partiel syndic comptable:partiel delegue:confié admin:partiel"
+    ),
+    "POST /acps/{acp}/passations/{passation}/remise": "syndic:partiel",
+    "POST /acps/{acp}/ventes": "syndic",
+    "POST /acps/{acp}/ventes/{vente}/lien": "syndic",
+    "DELETE /acps/{acp}/ventes/{vente}/lien": "syndic",
+    "POST /acps/{acp}/ventes/{vente}/transfert": "syndic",
+    "POST /activation": "toute personne qui a un lien",
+    "POST /session": "toute personne inscrite",
+    "DELETE /session": "soi",
+    "POST /moi/second-facteur": "soi",
+    "PUT /moi/coordonnees": "soi",
+    "POST /moi/effacement": "soi, sans titre en cours",
+    "POST /acps": "l'administratrice",
+    "POST /personnes": "l'administratrice",
+    "POST /depannages": "l'administratrice",
+    "POST /depannages/{depannage}/fin": "l'administratrice",
+}
+# Qui lit, par route, dans les mots d'ECRITURES : la matrice telle que le PO l'a acceptée le
+# 2026-12-26. En ouvrir ou en fermer une demande sa réponse, et se fait ici et dans la matrice.
+LECTURES = {
+    "GET /acps/{acp}": "copro conseil commissaire syndic comptable delegue admin depannage",
+    "GET /acps/{acp}/titres": (
+        "copro:partiel conseil commissaire syndic comptable:partiel delegue:partiel admin depannage"
+    ),
+    "GET /acps/{acp}/depannages": "copro conseil commissaire syndic comptable delegue admin depannage",
+    "GET /acps/{acp}/actes-de-base": (
+        "copro conseil commissaire syndic comptable delegue:confié admin depannage"
+    ),
+    "GET /acps/{acp}/lots": (
+        "copro:partiel conseil commissaire syndic comptable delegue:confié admin depannage"
+    ),
+    "GET /acps/{acp}/regles": "copro conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/assemblees": "copro conseil commissaire syndic delegue:confié depannage",
+    "GET /acps/{acp}/assemblees/{assemblee}": "copro conseil commissaire syndic delegue:confié depannage",
+    "GET /acps/{acp}/decisions": "copro conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/litiges": "copro:partiel conseil commissaire syndic depannage",
+    "GET /acps/{acp}/contrats": "copro conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/charges": "copro:partiel conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/appels": "copro:soi conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/ma-part": "copro:soi",
+    "GET /acps/{acp}/exercices/{exercice}": (
+        "copro:partiel conseil commissaire syndic comptable delegue:confié depannage"
+    ),
+    "GET /acps/{acp}/pieces": (
+        "copro:partiel conseil commissaire syndic comptable:partiel delegue:confié admin:partiel depannage"
+    ),
+    "GET /acps/{acp}/pieces/{piece}": (
+        "copro:partiel conseil commissaire syndic comptable:partiel delegue:confié admin:partiel depannage"
+    ),
+    "GET /acps/{acp}/preuve": "copro conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/annonces": "copro conseil commissaire syndic comptable delegue:confié depannage",
+    "GET /acps/{acp}/passations/{passation}": "copro:partiel conseil commissaire syndic depannage",
+    "GET /acps/{acp}/ventes/{vente}": "copro:soi conseil commissaire syndic depannage",
+    "GET /moi": "soi",
+    "GET /moi/echeances": "soi, comme syndic",
+    "GET /moi/donnees": "soi",
+    "GET /acps": "soi, ses ACP ; l'administratrice, celles du registre",
+    "GET /personnes": "l'administratrice",
+    "GET /liens/{jeton}": "le porteur du lien",
+}
+# S4 : qui poste une annonce sur papier, et où.
+QUI_POSTE = {
+    "adresse_modifiee": ("l'administratrice", "l'ancienne et la nouvelle"),
+    "acces_ferme": ("l'exploitant", "l'adresse vérifiée"),
+    "courriel_modifie": (
+        "le syndic et le conseil ; l'administratrice, si nul autre ne peut la voir",
+        "non montrée au syndic ni au conseil",
+    ),
+    "les autres": ("le syndic et le conseil", "non montrée"),
+}
+# Les traces, hors de toute ACP (SEC-027). Durée à confirmer par un juriste.
+CONSERVATION = {
+    "gestes_du_serveur": "cinq ans",
+    "gestes_sur_les_fiches": "cinq ans",
+    "journal_des_gestes": "cinq ans",
+}
+
+
+# Les lectures décidées par délégation, puis gardées par le PO le 2026-12-26. En ajouter une, ou en
+# retirer une, demande sa réponse, et se fait ici et dans la matrice.
+LECTURES_GARDEES = {
+    "Qui convoque sans syndic lit les noms des personnes à convoquer, sans adresse",
+    "L'ancien copropriétaire lit son décompte arrêté à la vente",
+    "Qui peut seulement encoder lit les comptes",
+    "Chacun relit son propre vote après le PV",
+    "Le conseil voit aussi les noms des personnes à prévenir sur papier",
+    "Tout copropriétaire lit le roulement permanent et les frais extraordinaires",
+    "Chaque titulaire d'un lot lit les appels, les paiements et l'écart de ce lot",
+    "Vendeur et acheteur lisent les dates et les procurations retenues pour leur calcul",
+    "Le syndic et l'administratrice lisent qu'une procuration est à vérifier",
+    "L'administratrice lit le jour de l'assemblée qui bloque sa confirmation, et rien d'autre",
+    "L'administratrice voit si un courriel est à confirmer, sans le lire",
+    "L'administratrice lit l'annonce à poster née de son geste, si nul autre ne peut la voir",
+    "Le syndic et le conseil voient qu'une adresse a changé, sans la lire",
+    "L'administratrice lit d'une correction la pièce et les titulaires, pas le motif",
+    "La personne remplacée lit ses paiements et son avoir dans « toutes mes données »",
+    "Les copropriétaires lisent qu'une pièce a été retirée, sans motif",
+    "La personne appelée à valider un acte de base lit sa pièce, le temps de l'attente",
+    "Qui convoque sans syndic pour le conseil, ou en ayant présidé,"
+    " lit l'adresse des seules personnes à qui poster un recommandé",
+    "Sans successeur, la personne qui présidait lit les noms, les lots et les parts des participants",
+    "L'administratrice lit la commune entre personnes du même nom",
+}
+NOMBRES = (
+    "zéro une deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize"
+    " dix-sept dix-huit dix-neuf vingt"
+).split()
+
+
+def verifier_lectures(matrice, archi, autres=()):
+    """Les lectures gardées par le PO : une table fermée, expliquées une à une, et bien comptées."""
+    lues = {tuple(entetes): x for _, entetes, x in tables(matrice)}
+    marquees = {x[0] for x in lues.get(("Changement", "Origine"), ()) if "**gardée**" in x[1]}
+    ecarts = [f"« {x} » : lecture gardée, pas marquée" for x in sorted(LECTURES_GARDEES - marquees)]
+    ecarts += [f"« {x} » : lecture gardée, inconnue du gate" for x in sorted(marquees - LECTURES_GARDEES)]
+    attendu = len(LECTURES_GARDEES)
+    expliquees = len(lues.get(("Lecture", "Pourquoi", "Si le PO dit non"), ()))
+    if expliquees != attendu:
+        ecarts.append(f"lectures gardées : {expliquees} expliquées, {attendu} attendues")
+    for nom, texte in (("matrice", matrice), ("architecture", archi), *autres):
+        for mot in re.findall(rf"\b({'|'.join(NOMBRES)}) lectures\b", texte.lower()):
+            if mot != NOMBRES[attendu]:
+                ecarts.append(f"{nom} : {mot} lectures écrites, {NOMBRES[attendu]} attendues")
+    return ecarts
+
+
+def verifier_qui_poste(texte):
+    lues = [x for _, entetes, x in tables(texte) if entetes[:2] == ["Annonce", "Qui la poste"]]
+    if len(lues) != 1:
+        return ["qui poste : table absente, ou écrite deux fois"]
+    ecrit = {x[0].strip("`"): tuple(x[1:]) for x in lues[0]}
+    return [
+        f"« {nom} » se poste autrement : {ecrit.get(nom)} écrit, {QUI_POSTE.get(nom)} décidé"
+        for nom in sorted(ecrit.keys() | QUI_POSTE.keys())
+        if ecrit.get(nom) != QUI_POSTE.get(nom)
+    ]
+
+
+def verifier_conservation(archi):
+    lues = [x for _, entetes, x in tables(archi) if entetes == ["Trace", "Gardée"]]
+    ecrit = {x[0].strip("`"): x[1] for x in lues[0]} if lues else {}
+    return [
+        f"{nom} : gardée « {ecrit.get(nom)} », « {CONSERVATION.get(nom)} » décidé"
+        for nom in sorted(ecrit.keys() | CONSERVATION.keys())
+        if ecrit.get(nom) != CONSERVATION.get(nom)
+    ]
+
+
+def verifier_verrous(archi, api):
+    """Chaque route qui écrit dit ses verrous, et si elle relit la session de qui agit."""
+    lues = [x for _, entetes, x in tables(archi) if entetes == ["Route", "Fiches", "ACP", "Session relue"]]
+    if len(lues) != 1:
+        return ["verrous : table absente, ou écrite deux fois"]
+    ecarts, vues = [], set()
+    for ligne in lues[0]:
+        route = ligne[0].strip("`")
+        if len(ligne) != 4 or not all(ligne):
+            ecarts.append(f"verrous, {route} : quatre cases remplies attendues")
+            continue
+        if route in vues:
+            ecarts.append(f"verrous, {route} : écrite deux fois")
+        vues.add(route)
+        relue = ligne[3] == "oui" or ligne[3].startswith("oui, ")
+        if not relue and not re.match(r"non : \S", ligne[3]):
+            ecarts.append(f"verrous, {route} : session « oui », ou « non : » et la raison")
+        elif relue != ("qui agit" in ligne[1]):
+            ecarts.append(f"verrous, {route} : relire la session, c'est prendre la fiche de qui agit")
+    ecrivent = {court(route) for route, _ in operations(api) if not route.startswith("GET ")}
+    ecarts += [f"verrous, {route} : écrit, mais absente de la table" for route in sorted(ecrivent - vues)]
+    ecarts += [f"verrous, {route} : inconnue du contrat, ou n'écrit pas" for route in sorted(vues - ecrivent)]
+    return ecarts
+
+
+def droits_ecrits(route, cases):
+    """Ce que la matrice donne, dans les mots d'ECRITURES et de LECTURES."""
+    if "/acps/{acp}" not in route:
+        return cases[2]
+    dits = zip(COLONNES, cases[2:], strict=False)
+    return " ".join(nom if c == "oui" else f"{nom}:{c}" for nom, c in dits if c != "non")
+
+
+def page_de(api, noeud, cherches):
+    """Une page rend une liste : on regarde ce que ses éléments sont."""
+    for ref in references(noeud):
+        page = api["components"]["schemas"].get(ref.split("/")[-1], {})
+        elements = page.get("properties", {}).get("elements", {})
+        if cherches & set(references(elements)):
+            return True
+    return False
+
+
+def verifier_matrice(texte, api):
+    """Chaque point d'API a sa ligne ; dans une ACP, chaque rôle a sa case."""
+    ecarts, vues = [], []
+    personnels = {f"#/components/schemas/{nom}" for nom in ("Appel", "MaPart", "Vente")}
+    for ligne in texte.splitlines():
+        cases = [c.strip() for c in ligne.strip().strip("|").split("|")]
+        route = len(cases) > 2 and re.fullmatch(r"`([A-Z]+ /\S*)`", cases[1])
+        if not route:
+            continue
+        vues.append(route[1])
+        lit = route[1].startswith("GET ")
+        de, decides = ("de lire", LECTURES) if lit else ("d'écrire", ECRITURES)
+        ecrit = droits_ecrits(route[1], cases)
+        if route[1] not in decides:
+            ecarts.append(f"{route[1]} : droit {de} inconnu du gate")
+        elif ecrit != decides[route[1]]:
+            ecarts.append(f"{route[1]} : droit {de} « {ecrit} », « {decides[route[1]]} » décidé")
+        if "/acps/{acp}" not in route[1]:
+            continue
+        if len(cases) != 10:
+            ecarts.append(f"{route[1]} : 8 cases attendues, {len(cases) - 2} lues")
+        ecarts += [f"{route[1]} : case illisible « {c} »" for c in cases[2:] if c not in CASES]
+        # Sans titre, seule l'administratrice passe : au registre ou en dépannage.
+        op = api["paths"].get(f"/api/v1{route[1].split()[1]}", {}).get(route[1].split()[0].lower())
+        if op and len(cases) == 10:
+            facultatif = {"$ref": "#/components/parameters/TitreIdFacultatif"} in op["parameters"]
+            exige = {"$ref": "#/components/parameters/TitreId"} in op["parameters"]
+            sans_titre = cases[8:] != ["non", "non"]
+            if sans_titre and not (facultatif and not exige):
+                ecarts.append(f"{route[1]} : titre exigé, mais l'administratrice y a droit")
+            elif not sans_titre and not (exige and not facultatif):
+                ecarts.append(f"{route[1]} : titre facultatif, mais l'administratrice n'y a pas droit")
+            # B4, C8 : l'appel, le décompte ou la vente d'une autre personne ne se lit pas.
+            reussites = [x for code, x in op["responses"].items() if code[0] == "2"]
+            if personnels & set(references(reussites)) or page_de(api, reussites, personnels):
+                if cases[2] not in ("soi", "non"):
+                    ecarts.append(f"{route[1]} : un copropriétaire ne lit que ce qui le concerne")
+            if not route[1].startswith("GET "):
+                if cases[9] != "non":
+                    ecarts.append(f"{route[1]} : un dépannage est en lecture seule (S2)")
+                if cases[4] != "non" and route[1] not in ECRITS_DU_COMMISSAIRE:
+                    ecarts.append(f"{route[1]} : le commissaire n'écrit que son rapport (M22)")
+    routes = {court(ou) for ou, _ in operations(api)}
+    ecarts += [f"{r} absente de la matrice" for r in sorted(routes - set(vues))]
+    ecarts += [f"{r} absente du contrat" for r in sorted(set(vues) - routes)]
+    ecarts += [f"{r} écrite {vues.count(r)} fois" for r in sorted(set(vues)) if vues.count(r) > 1]
+    return ecarts + verifier_qui_poste(texte)
+
+
+COLONNES = (
+    "copro", "conseil", "commissaire", "syndic", "comptable", "delegue", "admin", "depannage",
+)  # fmt: skip
+
+
+def deplie(api, schema):
+    """Suit les références et fond les morceaux d'un `allOf`."""
+    while "$ref" in schema:
+        nom = schema["$ref"].split("/")[-1]
+        schema = api["components"]["schemas"][nom]
+    if "allOf" in schema:
+        fondu = {k: x for k, x in schema.items() if k != "allOf"}
+        for morceau in map(lambda m: deplie(api, m), schema["allOf"]):
+            proprietes = {**morceau.get("properties", {}), **fondu.get("properties", {})}
+            requis = [*fondu.get("required", []), *morceau.get("required", [])]
+            fondu = {**morceau, **fondu, "properties": proprietes, "required": requis}
+        return fondu
+    return schema
+
+
+def a_le_champ(api, schema, chemin):
+    """`elements.piece` : les listes se traversent sans se dire."""
+    schema = deplie(api, schema)
+    choix = schema.get("oneOf") or schema.get("anyOf")
+    if choix:
+        return any(a_le_champ(api, s, chemin) for s in choix)
+    if not chemin:
+        return True
+    if schema.get("type") == "array":
+        return a_le_champ(api, schema["items"], chemin)
+    suite = schema.get("properties", {}).get(chemin[0])
+    return suite is not None and a_le_champ(api, suite, chemin[1:])
+
+
+def identifiants_lies(api, schema, avant=()):
+    """Un identifiant que le contrat exige avec un autre champ : le schéma, lui, le dit facultatif."""
+    schema = deplie(api, schema)
+    if "items" in schema:
+        yield from identifiants_lies(api, schema["items"], avant)
+    for nom, champ in schema.get("properties", {}).items():
+        dit = champ.get("description", "")
+        lien = re.search(r"Exigée? avec « (\w+) »(, refusée? sans)?", dit)
+        if lien and champ.get("format") == "uuid":
+            autre = ".".join((*avant, lien[1]))
+            yield ".".join((*avant, nom)), autre, bool(lien[2])
+        yield from identifiants_lies(api, champ, (*avant, nom))
+
+
+def identifiants_exiges(api, schema, avant=()):
+    schema = deplie(api, schema)
+    if schema.get("type") == "array":
+        if schema.get("minItems") or not avant:
+            yield from identifiants_exiges(api, schema["items"], avant)
+        return
+    if schema.get("format") == "uuid":
+        yield ".".join(avant)
+    for nom in schema.get("required", []):
+        if nom in schema.get("properties", {}):
+            yield from identifiants_exiges(api, schema["properties"][nom], (*avant, nom))
+
+
+def lignes_de_matrice(texte):
+    """Route -> cases des rôles dans une ACP, ou texte de la colonne « Qui » ailleurs."""
+    for ligne in texte.splitlines():
+        cases = [c.strip() for c in ligne.strip().strip("|").split("|")]
+        route = len(cases) > 2 and re.fullmatch(r"`([A-Z]+ /\S*)`", cases[1])
+        if route:
+            dans_acp = len(cases) == 10
+            yield route[1], dict(zip(COLONNES, cases[2:])) if dans_acp else cases[2]
+
+
+def liste(valeur):
+    return [valeur] if isinstance(valeur, str) else list(valeur)
+
+
+def regles_du_modele(modele):
+    return set(re.findall(r"^- \*\*([TMABGCSK]\d+(?: bis)?)\.\*\*", modele, re.M))
+
+
+def flux_du_prd(prd):
+    """Le tableau « Documentation vivante » : numéro -> nom et exigences."""
+    trouves = re.findall(r"^\| (\d+)\. ([^|]+?) \| (FR-[^|]+?) \| \d+ \|$", prd, re.M)
+    for numero, nom, texte in trouves:
+        exigences = set()
+        for debut, fin in re.findall(r"(\d{3})(?: à (\d{3}))?", texte):
+            exigences |= {f"FR-{n:03}" for n in range(int(debut), int(fin or debut) + 1)}
+        yield int(numero), nom, exigences
+
+
+def verifier_parcours(doc, api, matrice, modele, prd):
+    """Chaque appel est permis, et n'envoie que ce que cette personne a reçu."""
+    ecarts, joues = [], set()
+    ops = {court(ou): op for ou, op in operations(api)}
+    droits = dict(lignes_de_matrice(matrice))
+    regles = regles_du_modele(modele) | set(re.findall(r"^#### (FR-\d{3})", prd, re.M))
+    par_numero = {p["numero"]: p for p in doc["parcours"]}
+    servies = {n: set() for n in par_numero}
+    savoirs, en_cours = {}, set()
+    tenus = {}  # par parcours : les lots qui ont un titulaire
+    dossiers = {}  # par parcours et par vente : qui a constaté, et les personnes du dernier constat
+    traces = {}  # par parcours : qui a écrit ou préparé quoi (T10, B2)
+
+    def permis(ou, qui, etape, route):
+        """La case de la matrice, pour le titre annoncé ou pour l'administratrice."""
+        case = droits.get(route)
+        if case is None:
+            return [f"{ou} : absente de la matrice"]
+        if qui in doc["sans_compte"]:
+            return [] if "lien" in str(case) else [f"{ou} : {qui} n'a pas de compte"]
+        if isinstance(case, str):
+            if case == "l'administratrice" and qui not in doc["administratrices"]:
+                return [f"{ou} : réservé à l'administratrice"]
+            return []
+        if "titre" in etape:
+            titre = doc["titres"].get(etape["titre"], {})
+            if titre.get("personne") != qui:
+                return [f"{ou} : {etape['titre']} n'est pas à {qui}"]
+            role = titre["role"]
+        elif qui not in doc["administratrices"]:
+            return [f"{ou} : {qui} agit sans titre"]
+        else:
+            role = "depannage" if "depannage" in etape else "admin"
+        mot = case.get(role, "non")
+        if mot == "non":
+            return [f"{ou} : la matrice refuse ({role})"]
+        selon = [r.strip() for r in etape.get("selon", "").split(",") if r.strip()]
+        inconnues = [f"{ou} : règle {r} inconnue" for r in selon if r not in regles]
+        if mot in ("partiel", "confié", "décision") and not selon:
+            return [f"{ou} : la matrice demande une règle ({mot})"]
+        if mot in ("oui", "soi") and selon:
+            return [f"{ou} : règle citée pour rien ({mot})"]
+        return inconnues
+
+    def transferer(ou, etape, numero):
+        """C8 : qui constate ne confirme pas, et la confirmation porte les personnes du constat."""
+        envoie, qui = etape.get("envoie", {}), etape["qui"]
+        if etape["appel"].endswith("/transfert"):
+            vente = etape.get("chemin", {}).get("vente")
+            auteurs, _ = dossiers[numero].get(vente, (frozenset(), None))
+            personnes = None  # « sans suite », sans pièce : plus rien à confirmer.
+            if "piece" in envoie:
+                cites = [envoie.get(f"{x}.personne", ()) for x in ("titulaires", "acquereurs")]
+                personnes = {x for z in (*cites, etape.get("nomme", ())) for x in liste(z)}
+                if not personnes:
+                    yield f"{ou} : le constat ne nomme personne"
+            dossiers[numero][vente] = (auteurs | {qui}, personnes)
+        if etape["appel"].endswith("/detentions"):
+            lot, vente = etape.get("chemin", {}).get("lot"), envoie.get("vente")
+            if vente is None:
+                if lot in tenus[numero]:
+                    yield f"{ou} : {lot} a un titulaire, vente et constat attendus"
+            else:
+                auteurs, personnes = dossiers[numero].get(vente, (frozenset(), None))
+                if qui in auteurs:
+                    yield f"{ou} : {qui} a inscrit un constat de {vente}, et ne confirme pas"
+                if personnes is None:
+                    yield f"{ou} : aucun constat à confirmer pour {vente}"
+                elif set(liste(envoie.get("titulaires.personne", ()))) != personnes:
+                    yield f"{ou} : pas les personnes du constat, {', '.join(sorted(personnes))}"
+            tenus[numero].add(lot)
+
+    def separer(ou, etape, numero):
+        """T10, B2 : qui prépare un titre ne le confirme pas, qui écrit un acte ne le valide pas."""
+        qui, envoie, recoit = etape["qui"], etape.get("envoie", {}), etape.get("recoit", {})
+        chemin, trace = etape.get("chemin", {}), traces[numero]
+        auteurs, seances = trace["auteurs"], trace["seances"]
+        verbe, fin = etape["appel"].split(" ")[0], etape["appel"].rsplit("/", 1)[1]
+        neuf, piece = recoit.get("identifiant"), envoie.get("piece")
+        if verbe == "POST" and fin in ("pieces", "delegations", "actes-de-base", "requetes", "assemblees"):
+            for x in liste(neuf or ()):
+                # La requête et son écrit ont déjà un auteur. L'assemblée qui en vient les garde.
+                source = {"requetes": piece, "assemblees": envoie.get("requete")}.get(fin)
+                auteurs[x] = auteurs.get(source, set()) | ({qui} if fin != "assemblees" else set())
+                seances.pop(x, None)
+        elif fin == "{acte}" and verbe == "PUT":
+            auteurs.setdefault(chemin.get("acte"), set()).add(qui)
+        elif fin == "validation" and "acte" in chemin:
+            if trace["syndics"] and qui in auteurs.get(chemin["acte"], ()):
+                yield f"{ou} : {qui} a écrit ou corrigé {chemin['acte']}, et ne le valide pas"
+        elif fin in TENIR_LA_SEANCE and "assemblee" in chemin:
+            ag = chemin["assemblee"]
+            auteurs.setdefault(ag, set()).add(qui)
+            if fin == "signature":
+                auteurs[ag] |= auteurs.get(piece, set())
+                seances[piece] = ag
+            for titre in liste(recoit.get("titres_a_confirmer.titre", ())):
+                seances[titre] = ag
+        elif fin == "jugements":
+            trace["jugements"].add(piece)
+        elif etape["appel"] == "POST /acps/{acp}/titres":
+            prepare = envoie.get("a_confirmer")
+            for x in filter(None, (prepare, piece)):
+                # Un jugement, jamais. Une autre pièce déposée, dès le premier titre de syndic.
+                libre = x == piece and x not in seances
+                if libre and (x in trace["jugements"] or not trace["syndics"]):
+                    continue
+                if qui in auteurs.get(seances.get(x, x), ()):
+                    yield f"{ou} : {qui} a préparé ce titre, et ne le confirme pas ({x})"
+            trace["syndics"] |= {
+                x for x in (neuf, prepare) if doc["titres"].get(x, {}).get("role") == "syndic"
+            }
+
+    def citer(ou, etape, numero):
+        """B2, S1 : un brouillon cite la pièce d'une administratrice ; qui le valide la lit, et lui seul."""
+        qui, piece, trace = etape["qui"], etape.get("envoie", {}).get("piece"), traces[numero]
+        neuf, chemin = etape.get("recoit", {}).get("identifiant"), etape.get("chemin", {})
+        verbe, fin = etape["appel"].split(" ")[0], etape["appel"].rsplit("/", 1)[1]
+        admin = "titre" not in etape and "depannage" not in etape and qui in doc["administratrices"]
+        deposees, actes = trace["deposees"], trace["actes"]
+        if verbe == "POST" and fin == "pieces":
+            deposees[neuf] = qui if admin else None
+        elif verbe != "GET" and fin in ("actes-de-base", "{acte}"):
+            if deposees.get(piece) is None:
+                yield f"{ou} : {piece} n'a pas été déposée par une administratrice"
+            actes[neuf if fin == "actes-de-base" else chemin.get("acte")] = piece
+        elif verbe == "POST" and fin == "validation":
+            trace["valides"].add(chemin.get("acte"))
+        elif verbe == "GET" and fin == "{piece}" and admin:
+            lue = chemin.get("piece")
+            citants = {x for x, cite in actes.items() if cite == lue}
+            attendus = {x for x in citants - trace["valides"] if qui not in trace["auteurs"].get(x, ())}
+            if citants and not attendus and deposees.get(lue) != qui:
+                yield f"{ou} : {qui} n'a pas à lire {lue}"
+
+    def jouer(numero):
+        if numero in savoirs:
+            return savoirs[numero]
+        if numero in en_cours:
+            ecarts.append(f"parcours {numero} en boucle")
+            return {}
+        en_cours.add(numero)
+        parcours, sait = par_numero[numero], {}
+        tenus[numero], dossiers[numero] = set(), {}
+        traces[numero] = {
+            "auteurs": {}, "seances": {}, "jugements": set(), "syndics": set(),
+            "deposees": {}, "actes": {}, "valides": set(),
+        }  # fmt: skip
+        for avant in parcours["apres"]:
+            if avant not in par_numero:
+                ecarts.append(f"parcours {numero} : parcours {avant} inconnu")
+                continue
+            for qui, noms in jouer(avant).items():
+                sait.setdefault(qui, set()).update(noms)
+            tenus[numero] |= tenus[avant]
+            dossiers[numero].update(dossiers[avant])
+            for x, auteurs in traces[avant]["auteurs"].items():
+                traces[numero]["auteurs"].setdefault(x, set()).update(auteurs)
+            for quoi in ("seances", "jugements", "syndics", "deposees", "actes", "valides"):
+                traces[numero][quoi].update(traces[avant][quoi])
+
+        for rang, etape in enumerate(parcours["etapes"], 1):
+            qui = etape["qui"]
+            connus = sait.setdefault(qui, set())
+            ou = f"parcours {numero}, étape {rang}"
+            if "transmet" in etape:
+                ignores = [x for x in etape["transmet"] if x not in connus]
+                ecarts.extend(f"{ou} : {qui} ne connaît pas {x} (transmis)" for x in ignores)
+                sait.setdefault(etape["a"], set()).update(etape["transmet"])
+                continue
+            route = etape["appel"]
+            ou += f", {route}"
+            op = ops.get(route)
+            if op is None:
+                ecarts.append(f"{ou} : absente du contrat")
+                continue
+            joues.add(route)
+            servies[numero] |= set(op["x-exigences"])
+            ecarts.extend(permis(ou, qui, etape, route))
+            ecarts.extend(transferer(ou, etape, numero))
+            ecarts.extend(separer(ou, etape, numero))
+            ecarts.extend(citer(ou, etape, numero))
+
+            chemin = {"acp": "acp", **etape.get("chemin", {})}
+            utilises = []
+            for nom in re.findall(r"\{(\w+)\}", route):
+                if nom in chemin:
+                    utilises.append((chemin[nom], f"chemin {nom}"))
+                else:
+                    ecarts.append(f"{ou} : chemin {nom} non fourni")
+            if doc["titres"].get(etape.get("titre"), {}).get("personne") == qui:
+                utilises.append((etape["titre"], "Titre-Id"))
+            if "depannage" in etape:
+                utilises.append((etape["depannage"], "dépannage ouvert"))
+
+            corps = op.get("requestBody", {}).get("content", {})
+            demande = next((c["schema"] for c in corps.values()), None)
+            envoie = etape.get("envoie", {})
+            for champ, valeur in envoie.items():
+                if demande is None or not a_le_champ(api, demande, champ.split(".")):
+                    ecarts.append(f"{ou} : champ {champ} absent de la demande")
+                utilises += [(x, champ) for x in liste(valeur)]
+            if demande is not None:
+                manquants = set(identifiants_exiges(api, demande)) - set(envoie)
+                ecarts.extend(f"{ou} : {c} obligatoire non fourni" for c in sorted(manquants))
+                for champ, autre, seul_refuse in identifiants_lies(api, demande):
+                    avec = any(c == autre or c.startswith(f"{autre}.") for c in envoie)
+                    if avec and champ not in envoie:
+                        ecarts.append(f"{ou} : {champ} exigé avec {autre}, non fourni")
+                    if seul_refuse and champ in envoie and not avec:
+                        ecarts.append(f"{ou} : {champ} refusé sans {autre}")
+            ecarts.extend(
+                f"{ou} : {qui} ne connaît pas {x} ({champ})" for x, champ in utilises if x not in connus
+            )
+
+            rendus = [
+                contenu["schema"]
+                for code, reponse in op["responses"].items()
+                if code.startswith("2")
+                for contenu in reponse.get("content", {}).values()
+            ]
+            for champ, valeur in etape.get("recoit", {}).items():
+                if not any(a_le_champ(api, s, champ.split(".")) for s in rendus):
+                    ecarts.append(f"{ou} : champ {champ} absent de la réponse")
+                    continue
+                connus.update(liste(valeur))
+            if route == "POST /depannages/{depannage}/fin":
+                connus.discard(chemin.get("depannage"))
+        en_cours.discard(numero)
+        savoirs[numero] = sait
+        return sait
+
+    for numero in par_numero:
+        jouer(numero)
+
+    attendus = list(flux_du_prd(prd))
+    if not attendus:
+        ecarts.append("aucun flux lu dans le PRD : le format a changé")
+    for numero, nom, exigences in attendus:
+        if par_numero.get(numero, {}).get("nom") != nom:
+            ecarts.append(f"flux {numero} du PRD absent : {nom}")
+            continue
+        manquantes = sorted(exigences - servies[numero])
+        ecarts += [f"parcours {numero} : {fr} jamais servie" for fr in manquantes]
+    ecarts += [f"{r} : aucun parcours ne la joue" for r in sorted(set(ops) - joues)]
+    return ecarts
+
+
+def modulo_97(texte):
+    return int("".join(str(int(c, 36)) for c in texte)) % 97
+
+
+def objets_des_exemples(api):
+    """Chaque objet de chaque exemple, demandes et réponses, avec la route qui le montre."""
+
+    def parcourt(ou, x):
+        if isinstance(x, dict):
+            yield ou, x
+        for valeur in x.values() if isinstance(x, dict) else x if isinstance(x, list) else ():
+            yield from parcourt(ou, valeur)
+
+    for ou, op in operations(api):
+        contenus = [("demande", op.get("requestBody", {})), *op["responses"].items()]
+        for code, noeud in contenus:
+            for contenu in noeud.get("content", {}).values():
+                yield from parcourt(f"{court(ou)} [{code}]", valeurs(contenu))
+
+
+def verifier_exemples(api, modele):
+    """Refait chaque calcul montré par les exemples, d'un point d'API à l'autre."""
+    ecarts = []
+    ops = {court(ou): op for ou, op in operations(api)}
+
+    def exemple(route, code):
+        op = ops[route.replace(" /", " /acps/{acp}/", 1).rstrip("/")]
+        noeud = op["requestBody"] if code == "demande" else op["responses"][code]
+        return valeurs(next(iter(noeud["content"].values())))[0]
+
+    def egal(quoi, lu, attendu, ou=""):
+        if lu != attendu:
+            ecarts.append(f"{quoi} : {lu} écrit, {attendu} attendu{ou and f' dans {ou}'}")
+
+    def partout(champ):
+        # Un même calcul se montre sur plusieurs routes : toutes doivent être justes.
+        trouves = [(ou, x) for ou, x in objets_des_exemples(api) if champ in x]
+        if not trouves:
+            raise KeyError(champ)
+        return trouves
+
+    def nommes(route, code):
+        op = ops[route.replace(" /", " /acps/{acp}/", 1)]
+        noeud = op["requestBody"] if code == "demande" else op["responses"][code]
+        contenu = next(iter(noeud["content"].values()))
+        return {n: e["value"] for n, e in contenu.get("examples", {}).items()}
+
+    def quotites():
+        lots = exemple("POST /actes-de-base", "demande")["lots"]
+        return {x["numero"]: x["quotites"] for x in lots}
+
+    # Un exemple à part (« autre cas ») part d'un montant que le modèle donne, jamais d'un inconnu.
+    donnes = set(montants(modele[modele.find("### Exemples chiffrés") :]))
+
+    def base(calcul):
+        """Le montant dont part un calcul. Il doit être donné ailleurs que dans l'exemple."""
+        lu = montants(calcul)[0]
+        return lu if lu in donnes else None
+
+    def part(montant, lot):
+        lots = quotites()
+        return Fraction(montant) * lots[lot] / sum(lots.values())
+
+    def permanent():
+        return exemple("POST /reprise", "demande")["roulement_permanent_centimes"]
+
+    def equilibre(quoi, x, ou):
+        # C19 : ce que l'ACP a et ce qu'on lui doit = ses deux fonds et ce qu'elle doit.
+        avoir = sum(x[f"{c}_centimes"] for c in ("compte_roulement", "compte_reserve", "especes"))
+        avoir += x.get("autres_creances_centimes", 0) - sum(s["centimes"] for s in x["soldes"])
+        fonds = x["roulement_centimes"] + x["reserve_centimes"] + x["dettes_centimes"]
+        egal(f"{quoi} : égalité C19", avoir, fonds, ou)
+
+    def charge():
+        x, lots = exemple("POST /charges", "201"), quotites()
+        parts = {p["lot"]: p["centimes"] for p in x["parts"]}
+        egal("charge : somme des parts", sum(parts.values()), x["centimes"])
+        # C4 : au centime. Le plus grand reste d'abord, puis l'ordre des lots.
+        total = sum(lots.values())
+        attendues = {n: x["centimes"] * q // total for n, q in lots.items()}
+        ordre = sorted(lots, key=lambda n: -(x["centimes"] * lots[n] % total))
+        for n in ordre[: x["centimes"] - sum(attendues.values())]:
+            attendues[n] += 1
+        egal("charge : lots", sorted(parts), sorted(lots))
+        for n, attendu in attendues.items():
+            egal(f"charge : part de {n}", parts.get(n), attendu)
+        for ou, montre in partout("parts"):
+            egal("charge : lots", {p["lot"] for p in montre["parts"]} - set(lots), set(), ou)
+            for p in montre["parts"]:
+                if p["charge"] == x["identifiant"]:
+                    attendu = attendues.get(p["lot"])
+                    egal(f"charge : part de {p['lot']}", p["centimes"], attendu, ou)
+                else:
+                    a_part(montre, p, ou)
+
+    def dates_des_parts():
+        """C13 : une part montre la date et la période de sa charge, partout les mêmes."""
+        champs = ("date", "periode_debut", "periode_fin")
+        vus = list(objets_des_exemples(api))
+        entiere = {"identifiant", "parts", "date"}
+        charges = [(x["identifiant"], ou, x) for ou, x in vus if entiere <= x.keys()]
+        parts = [(x["charge"], ou, x) for ou, x in vus if {"charge", "cle", "calcul"} <= x.keys()]
+        dites = {}  # la charge d'abord ; à défaut, la première part qui la cite
+        for qui, ou, x in charges + parts:
+            lues = tuple(x.get(c) for c in champs)
+            if (lues[1] is None) != (lues[2] is None):
+                ecarts.append(
+                    f"charge : « periode_debut » et « periode_fin » vont ensemble dans {ou}"
+                )
+            egal(f"charge : date et période de {qui}", lues, dites.setdefault(qui, lues), ou)
+
+    def a_part(montre, p, ou):
+        """La part d'une charge que le contrat ne montre pas : elle se refait, ou se refuse."""
+        lot, total = p["lot"], base(p["calcul"])
+        sans = f"charge : {p['charge']}, part de {lot} sans calcul possible"
+        if total is None or part(total, lot).denominator != 1:
+            ecarts.append(sans)
+            return
+        entiere = int(part(total, lot))
+        if p["nature"] == "extraordinaire":
+            # C13 : jamais au jour près. Elle est à qui porte l'appel, et tout entière.
+            appels = [z for z in montre["appels"] if z["lot"] == lot and z["nature"] == p["nature"]]
+            if not any(z["etat"] != "passe" for z in appels):
+                ecarts.append(sans)
+                return
+            egal(f"charge : part extraordinaire de {lot}", p["centimes"], entiere, ou)
+            return
+        annees = [e["exercice"] for e in montre.get("ecarts", ()) if e["nature"] == "ordinaire"]
+        if len(annees) != 1:
+            ecarts.append(sans)
+            return
+        # C13 : au jour de la jouissance, pas à celui de l'acte.
+        # Sur la période de la charge ; sans période, à sa date.
+        debut, fin = (date.fromisoformat(p.get(c, p["date"])) for c in ("periode_debut", "periode_fin"))
+
+        def au_vendeur(z):
+            # C8, C20 : clos à la confirmation, l'exercice reste entier à qui était inscrit.
+            if annees[0] in z.get("exercices_clos", ()):
+                return entiere
+            return part_du_vendeur(entiere, debut, fin, date.fromisoformat(z["jouissance_le"]))
+
+        vendus, achetes = (
+            [au_vendeur(z) for z in montre.get(sens, ()) if z["lot"] == lot]
+            for sens in ("sorties", "entrees")
+        )
+        attendu = max(min(vendus, default=entiere) - max(achetes, default=0), 0)
+        egal(f"charge : partage de {lot}", p["centimes"], attendu, ou)
+
+    def exercices_clos():
+        """C8 : un exercice clos à la confirmation ne change pas, et le partage commence après."""
+        for ou, x in partout("depart_centimes"):
+            for cote, sens in (("le vendeur", "sorties"), ("l'acheteur", "entrees")):
+                for z in x.get(sens, ()):
+                    lot, clos = z["lot"], z.get("exercices_clos")
+                    if ("exercices_clos" in z) != ("partage_le" in z):
+                        ecarts.append(
+                            f"{lot} : « exercices_clos » et « partage_le » vont ensemble dans {ou}"
+                        )
+                        continue
+                    if clos is None:
+                        continue
+                    jouissance = date.fromisoformat(z["jouissance_le"])
+                    premier = min(date.fromisoformat(z["le"]).year, jouissance.year)
+                    suite = [premier + i for i in range(max(len(clos), 1))]
+                    egal(f"exercices clos de {lot}", clos, suite, ou)
+                    debut = max(jouissance, date(suite[-1] + 1, 1, 1)).isoformat()
+                    egal(f"partage de {lot}, premier jour", z["partage_le"], debut, ou)
+                    for a in x["appels"]:
+                        annee = date.fromisoformat(a["periode_debut"]).year
+                        bouge = a["etat"] == "passe" or "remplace" in a
+                        if a["lot"] == lot and annee in clos and bouge:
+                            ecarts.append(
+                                f"exercice clos : appel de {annee} qui change de mains, chez {cote}"
+                                f" de {lot} dans {ou}"
+                            )
+                    for e in x.get("ecarts", ()):
+                        if sens == "entrees" and e["lot"] == lot and e.get("exercice") in clos:
+                            ecarts.append(
+                                f"exercice clos : écart de {e['exercice']} chez l'acheteur de {lot}"
+                                f" dans {ou}"
+                            )
+
+    def charges_validees(x):
+        """C19 : une charge compte à sa validation. Payées, plus celles que l'ACP doit encore."""
+        payees = -sum(m["centimes"] for m in x["mouvements"] if "charge" in m)
+        return payees + x["dettes_centimes"] - x["reprise"]["dettes_centimes"]
+
+    def charges_ordinaires_connues():
+        reprise = exemple("POST /reprise", "demande")
+        connues = {z["exercice"]: z["centimes"] for z in reprise["charges_ordinaires"]}
+        for x in nommes("GET /exercices/{exercice}", "200").values():
+            if x["etat"] == "clos":
+                connues[x["exercice"]] = charges_validees(x)
+        return connues
+
+    def budget():
+        connues = charges_ordinaires_connues()
+        fiche = next(iter(ops["POST /acps"]["requestBody"]["content"].values()))
+        reception = date.fromisoformat(valeurs(fiche)[0]["reception_provisoire_le"])
+        for ou, x in partout("total_centimes"):
+            total = sum(z["centimes"] for z in x["lignes"])
+            egal("budget : total", x["total_centimes"], total, ou)
+            champs = sorted(c for c in x if c.startswith(("reserve_minimum", "reserve_insuf")))
+            if x["nature"] == "extraordinaire":
+                egal("budget extraordinaire : réserve minimum", champs, [], ou)
+                continue
+            origine, de = x["reserve_minimum_origine"], x.get("reserve_minimum_exercice")
+            if origine == "budget_propose":
+                egal("budget : exercice de la base", de, None, ou)
+                attendue = total
+            else:
+                egal("budget : origine", de == x["exercice"] - 1, origine == "exercice_precedent", ou)
+                attendue = connues.get(de)
+            egal("budget : base de la réserve", x["reserve_minimum_base_centimes"], attendue, ou)
+            if attendue is None:
+                continue
+            minimum = reserve_minimum(attendue)
+            egal("budget : réserve minimum", x["reserve_minimum_centimes"], minimum, ou)
+            # C2 : l'exercice qui contient le cinquième anniversaire est le premier signalé.
+            due = x["exercice"] >= reception.year + 5 and origine != "budget_propose"
+            manque = due and x["reserve_centimes"] < minimum
+            egal("budget : réserve insuffisante", x["reserve_insuffisante"], manque, ou)
+
+    def mois(appel):
+        debut, fin = (date.fromisoformat(appel[f"periode_{b}"]) for b in ("debut", "fin"))
+        return (fin.year - debut.year) * 12 + fin.month - debut.month + 1
+
+    def budgets():
+        """Nature et exercice -> total et réserve de chaque budget montré."""
+        connus = {}
+        for _, x in partout("total_centimes"):
+            montre = (x["total_centimes"], x["reserve_centimes"])
+            connus.setdefault((x["nature"], x["exercice"]), set()).add(montre)
+        return connus
+
+    def appel():
+        connus = budgets()
+        montres = partout("dont_reserve_centimes")
+        annules = {}
+        for ou, x in montres:
+            if "annule_centimes" in x:
+                annules[x["identifiant"]] = x["annule_centimes"]
+            if x["etat"] == "passe":
+                # C8, C13 : il passe en entier, même déjà payé.
+                egal("appel passé : montant", x["annule_centimes"], x["centimes"], ou)
+        for ou, x in montres:
+            if "remplace" in x:
+                # C3 : un appel renvoyé ne redemande que ce qui restait dû.
+                egal("appel renvoyé : montant", x["centimes"], annules.get(x["remplace"]), ou)
+                continue
+            annee = date.fromisoformat(x["periode_debut"]).year
+            choix = connus.get((x["nature"], annee), set())
+            if x["nature"] == "extraordinaire":
+                # Plusieurs budgets la même année : le calcul dit lequel, il doit être connu.
+                lu = montants(x["calcul"])[0]
+                choix = {b for b in choix if b[0] == lu} or {(b, 0) for b in [base(x["calcul"])] if b}
+            if len(choix) != 1:
+                ecarts.append(f"appel : {x['identifiant']} sans budget connu dans {ou}")
+                continue
+            total, reserve = next(iter(choix))
+            n = Fraction(mois(x), 12)
+            egal("appel : montant", x["centimes"], part((total + reserve) * n, x["lot"]), ou)
+            egal("appel : réserve", x["dont_reserve_centimes"], part(reserve * n, x["lot"]), ou)
+
+    def fonds():
+        for ou, x in partout("compte_roulement_centimes"):
+            equilibre("comptes" if "tresorerie_centimes" in x else "reprise", x, ou)
+
+    def comptes():
+        exercices = nommes("GET /exercices/{exercice}", "200")
+        trimestre = mois(exemple("GET /appels", "200")["elements"][0])
+        connues = donnes | {exemple("POST /charges", "201")["centimes"], 0}
+        lots = {z["identifiant"]: n for n, z in identites().items()}
+        for nom, x in exercices.items():
+            ou, depart = f"GET /exercices, {nom}", x["reprise"]
+            clos = x["etat"] == "clos"
+            # Un exercice clos a tout appelé, un exercice ouvert un trimestre.
+            n = Fraction(12 if clos else trimestre, 12)
+            hors_reserve = reserve = 0
+            for b in x["budgets"]:
+                n_ = n if b["nature"] == "ordinaire" else 1
+                hors_reserve += b["total_centimes"] * n_
+                reserve += b["reserve_centimes"] * n_
+            externes = [m for m in x["mouvements"] if m["nature"] != "virement_interne"]
+            egal("comptes : recettes", x["recettes_centimes"], somme(externes, 1), ou)
+            egal("comptes : dépenses", x["depenses_centimes"], -somme(externes, -1), ou)
+            caisses = ("compte_roulement_centimes", "compte_reserve_centimes", "especes_centimes")
+            tresorerie = sum(x[k] for k in caisses)
+            egal("comptes : trésorerie", x["tresorerie_centimes"], tresorerie, ou)
+            attendue = sum(depart[k] for k in caisses) + sum(m["centimes"] for m in externes)
+            egal("comptes : trésorerie, mouvements", tresorerie, attendue, ou)
+
+            # C19 : la charge baisse son fonds à la validation, le paiement éteint la dette.
+            valide = charges_validees(x)
+            if valide not in connues:
+                ecarts.append(f"comptes : roulement, charges validées de {valide} inconnues dans {ou}")
+            frais = x["frais_extraordinaires"]
+            for f in frais:
+                reste = f["appele_centimes"] - f["valide_centimes"]
+                egal("comptes : frais extraordinaires", f["reste_centimes"], reste, ou)
+            avances = sum(f["reste_centimes"] for f in frais if not f["termine"])
+            ecart = hors_reserve - valide - avances if clos else 0
+            roulement = depart["roulement_centimes"] + hors_reserve - valide - ecart
+            egal("comptes : roulement", x["roulement_centimes"], roulement, ou)
+            egal("comptes : réserve", x["reserve_centimes"], depart["reserve_centimes"] + reserve, ou)
+            fixe = roulement - avances if clos else depart["roulement_permanent_centimes"]
+            egal("comptes : roulement permanent", x["roulement_permanent_centimes"], fixe, ou)
+
+            rendus = {z["lot"]: z["centimes"] for z in x.get("regularisations", ())}
+            if clos:
+                egal("comptes : écarts", rendus, {i: part(ecart, m) for i, m in lots.items()}, ou)
+            for z in depart["soldes"]:
+                lot, lignes = lots[z["lot"]], [s for s in x["soldes"] if s["lot"] == z["lot"]]
+                payes = sum(m["centimes"] for m in x["mouvements"] if m.get("lot") == lot)
+                solde = z["centimes"] - part(hors_reserve + reserve, lot) + payes
+                solde += part(ecart, lot) if clos else 0
+                # C8 : le vendeur a sa ligne, avec son roulement rendu ; l'acheteur doit le sien.
+                attendus, rendu = [(False, solde)], part(permanent(), lot)
+                if any("ancien_titulaire" in s for s in lignes):
+                    attendus = [(False, -rendu), (True, solde + rendu)]
+                lus = sorted(("ancien_titulaire" in s, s["centimes"]) for s in lignes)
+                egal(f"comptes : solde de {lot}", lus, attendus, ou)
+
+    def somme(mouvements, signe):
+        return sum(m["centimes"] for m in mouvements if m["centimes"] * signe > 0)
+
+    def identites():
+        """Le numéro d'un lot et son identifiant, dans l'ordre de l'acte et de la reprise."""
+        soldes = exemple("POST /reprise", "demande")["soldes"]
+        return {n: {"identifiant": s["lot"]} for n, s in zip(quotites(), soldes, strict=True)}
+
+    def vote():
+        for ou, x in partout("base_calcul"):
+            egal("vote : voix", x["pour"] + x["contre"], x["base_calcul"], ou)
+            # Une autre majorité dans un exemple demande d'écrire ici son calcul.
+            egal("vote : nature", x["majorite"], "deux_tiers", ou)
+            egal("vote : majorité", x["requis"], -(-2 * x["base_calcul"] // 3), ou)
+            issue = "adopte" if x["pour"] >= x["requis"] else "rejete"
+            egal("vote : résultat", x["resultat"], issue, ou)
+
+    def vente():
+        route = "POST /ventes/{vente}/transfert"
+        demandes = nommes(route, "demande")
+        charge = exemple("POST /charges", "201")
+        nettoyage = next(p["centimes"] for p in charge["parts"] if p["lot"] == "A2")
+        ordinaire = exemple("POST /budgets", "201")
+        assurance = int(part(ordinaire["lignes"][0]["centimes"], "A2"))
+        trimestre = Fraction(ordinaire["total_centimes"] + ordinaire["reserve_centimes"], 4)
+        rendu = part(permanent(), "A2")
+        for nom, x in nommes(route, "201").items():
+            if "titulaires" in x:
+                continue  # Une correction n'est pas une vente : voir `correction`.
+            demande, ou = demandes.get(nom), f"{route}, {nom}"
+            if demande:
+                for champ in ("acte_le", "jouissance_le"):
+                    egal(f"vente : {champ}", x[champ], demande[champ], ou)
+            jouissance = date.fromisoformat(x["jouissance_le"])
+            sortant = entrant = 0
+            if jouissance.year == charge["exercice"]:
+                periodes = (
+                    (nettoyage, charge["periode_debut"], charge["periode_fin"]),
+                    (assurance, f"{jouissance.year}-01-01", f"{jouissance.year}-12-31"),
+                )
+                for montant, debut, fin in periodes:
+                    bornes = (date.fromisoformat(debut), date.fromisoformat(fin))
+                    sien = part_du_vendeur(montant, *bornes, jouissance)
+                    sortant, entrant = sortant + sien, entrant + montant - sien
+            egal("vente : part du sortant", x["charges_sortant_centimes"], sortant, ou)
+            egal("vente : part de l'entrant", x["charges_entrant_centimes"], entrant, ou)
+            egal("vente : roulement remboursé", x["roulement_rembourse_centimes"], rendu, ou)
+            egal("vente : roulement appelé", x["roulement_appele_centimes"], rendu, ou)
+            # C13 : avec procuration, les travaux déjà appelés passent. C8 : sans demande montrée,
+            # c'est l'appel ordinaire parti après l'acte.
+            passe = part(trimestre, "A2")
+            if demande:
+                assemblees = demande.get("assemblees_avant_acte", ())
+                votes = [base(m[0]) for m in TRAVAUX.finditer(x["calcul"])]
+                avec = any(a["acheteur_avait_procuration"] for a in assemblees)
+                passe = sum(part(v or 0, "A2") for v in votes) if avec else 0
+                if avec and None in votes or avec != bool(votes):
+                    ecarts.append(f"vente : travaux sans montant connu dans {ou}")
+            egal("vente : appels passés", x["appels_passes_centimes"], passe, ou)
+            signale(x, demande, ou)
+        if not any("procurations_a_verifier" in x for x in nommes(route, "201").values()):
+            ecarts.append("vente : aucun signalement montré")
+
+    def correction():
+        """C8 : le solde de départ et les appels passent, ce qui est payé reste, le roulement aussi."""
+        route = "POST /ventes/{vente}/transfert"
+        reprise, demande = exemple("POST /reprise", "demande"), nommes(route, "demande")["correction"]
+        departs = {s["lot"]: s["centimes"] for s in reprise["soldes"]}
+        depart = departs[identites()["A2"]["identifiant"]]
+        ordinaire = exemple("POST /budgets", "201")
+        trimestre = Fraction(ordinaire["total_centimes"] + ordinaire["reserve_centimes"], 4)
+        # Ce que la personne remplacée avait payé : son départ et l'appel, tous deux partis.
+        passe = part(trimestre, "A2")
+        champs = ("personne", "droit", "numerateur", "denominateur")
+
+        def qui(titulaires):
+            return [tuple(z[c] for c in champs) for z in titulaires]
+
+        for nom, x in nommes(route, "201").items():
+            if "titulaires" not in x:
+                continue
+            ou, situation = f"{route}, {nom}", SITUATIONS_DE_CORRECTION.get(nom)
+            if situation is None:
+                ecarts.append(f"correction : {nom} : situation inconnue du gate")
+                continue
+            apres = situation == "reprise inscrite"
+            attendus = [depart, passe, passe - depart] if apres else [0, 0]
+            egal("correction : premier jour", x["effet"], reprise["date"], ou)
+            egal("correction : titulaires", qui(x["titulaires"]), qui(demande["titulaires"]), ou)
+            egal("correction : pièce", x["piece"], demande["piece"], ou)
+            if situation != "lot sans titulaire":  # Un autre lot, donc un autre motif.
+                egal("correction : motif", x["motif"], demande["motif"], ou)
+            egal("correction : départ", x["solde_de_depart_centimes"], attendus[0], ou)
+            egal("correction : appels passés", x["appels_passes_centimes"], attendus[1], ou)
+            egal("correction : calcul", montants(x["calcul"]), attendus if apres else [], ou)
+
+        lus = ops["GET /moi/donnees"]["responses"]["200"]["content"]["application/json"]["examples"]
+        for z in lus["personne_remplacee"]["value"]["apres_correction"]:
+            total = sum(m["centimes"] for m in z["paiements"])
+            egal("mes données : avoir", z["avoir_centimes"], total)
+            egal("mes données : avoir d'après la correction", z["avoir_centimes"], passe - depart)
+
+    def lots_corriges():
+        """B2 : dans une erreur de saisie, un lot reste, ou un autre dit qu'il le remplace."""
+        route = "POST /actes-de-base"
+        avant = {x["numero"]: x for x in exemple(route, "demande")["lots"]}
+        for nom, acte in nommes(route, "demande").items():
+            if acte.get("fondement", {}).get("nature") != "erreur_de_saisie":
+                continue
+            ou, numeros = f"acte de base, {nom}", {x["numero"] for x in acte["lots"]}
+            egal(f"{ou} : total", sum(x["quotites"] for x in acte["lots"]), acte["total"])
+            cites = [n for x in acte["lots"] for n in x.get("issu_de", ())]
+            ecarts.extend(f"{ou} : {n} cité, inconnu" for n in cites if n not in avant)
+            for n in sorted(set(avant) - numeros - set(cites)):
+                ecarts.append(f"{ou} : {n} retiré sans remplaçant")
+            for x in acte["lots"] if nom == "lot_renumerote" else ():
+                for n in x.get("issu_de", ()):
+                    if n in avant:
+                        change = {**x, "numero": n}
+                        change.pop("issu_de")
+                        egal(f"{ou} : {x['numero']}", change, avant[n])
+
+    def signale(x, demande, ou):
+        # C13 : le signalement rend la déclaration du constat, assemblée par assemblée.
+        lignes = x.get("procurations_a_verifier", ())
+        if lignes and not demande:
+            ecarts.append(f"vente : signalement sans la demande dans {ou}")
+            return
+        for z in lignes:
+            declare = {
+                a["assemblee"]: a["acheteur_avait_procuration"]
+                for a in demande.get("assemblees_avant_acte", ())
+            }.get(z["assemblee"], "aucune déclaration")
+            egal("vente : procuration à vérifier", z["acheteur_avait_procuration"], declare, ou)
+            if not demande["compromis_le"] <= z["tenue_le"] <= demande["acte_le"]:
+                ecarts.append(f"vente : assemblée à vérifier hors de la période dans {ou}")
+
+    def deux_cotes():
+        # C13 : vendeur et acheteur lisent la même vente. Les exemples vont par paire, « vendeur_x »
+        # et « acheteur_x ». Seul un exemple avec procuration ne peut pas rester sans l'autre côté.
+        cotes = {}
+        for nom, x in nommes("GET /ma-part", "200").items():
+            for cote, sens in (("vendeur", "sorties"), ("acheteur", "entrees")):
+                if nom.startswith(f"{cote}_"):
+                    cotes.setdefault(nom.removeprefix(f"{cote}_"), {})[cote] = x.get(sens, [])
+        montrees = False
+        for cas, lus in cotes.items():
+            avec = any("procurations" in z for lignes in lus.values() for z in lignes)
+            montrees = montrees or avec
+            if len(lus) < 2:
+                if avec:
+                    ecarts.append(f"vente des deux côtés : {cas} n'a qu'un côté")
+                continue
+            vendus, achetes = ({z["lot"]: z for z in lus[c]} for c in ("vendeur", "acheteur"))
+            egal("vente des deux côtés : lots", sorted(achetes), sorted(vendus), cas)
+            for lot in set(vendus) & set(achetes):
+                for champ in (
+                    "le", "jouissance_le", "compromis_le", "procurations", "exercices_clos",
+                    "partage_le",
+                ):  # fmt: skip
+                    lu, attendu = achetes[lot].get(champ), vendus[lot].get(champ)
+                    egal(f"vente des deux côtés : {champ}", lu, attendu, cas)
+        if not montrees:
+            ecarts.append("vente des deux côtés : aucune procuration montrée")
+
+    def ma_part():
+        lots = identites()
+        reprise = exemple("POST /reprise", "demande")
+        departs = {s["lot"]: s["centimes"] for s in reprise["soldes"]}
+        avant = reprise["roulement_centimes"] - permanent()
+        for ou, x in partout("depart_centimes"):
+            entrees, sorties = x.get("entrees", []), x.get("sorties", [])
+            appels, ecarts_lus = x["appels"], x.get("ecarts", [])
+            # C3, C8 : un appel renvoyé compte pour ce qui en est payé, un appel passé pour zéro.
+            du = {z["identifiant"]: z["centimes"] - z.get("annule_centimes", 0) for z in appels}
+            paye = sum(z["centimes"] for z in x["paiements"])
+            attendu = x["depart_centimes"] - sum(du.values()) + paye
+            # C8 : la part du roulement est appelée à l'acheteur, et rendue au vendeur.
+            attendu += sum(z["centimes"] for z in sorties) - sum(z["centimes"] for z in entrees)
+            # C19 : à la clôture, l'écart est rendu s'il est positif, réclamé s'il est négatif.
+            attendu += sum(z["centimes"] for z in ecarts_lus)
+            egal("ma part : solde", x["solde_centimes"], attendu, ou)
+            for champ, lignes in (
+                ("roulement_rendu_centimes", sorties),
+                ("regularisation_centimes", ecarts_lus),
+            ):
+                total = sum(z["centimes"] for z in lignes) if lignes else None
+                egal(f"ma part : {champ}", x.get(champ), total, ou)
+            jour_de_sortie = max((z["le"] for z in sorties), default=None)
+            egal("ma part : jour de l'acte", x.get("arrete_le"), jour_de_sortie, ou)
+
+            for z in x["paiements"]:
+                if "affectations" in z:
+                    somme_ = sum(a["centimes"] for a in z["affectations"])
+                    egal("ma part : affectations", somme_, z["centimes"], ou)
+            eteint = [(z.get("lot"), a) for z in x["paiements"] for a in z.get("affectations", ())]
+            for z in appels:
+                i = z["identifiant"]
+                reste = du[i] - sum(a["centimes"] for _, a in eteint if a.get("appel") == i)
+                egal(f"ma part : reste de l'appel {i}", z["reste_centimes"], reste, ou)
+
+            for z in sorties:
+                egal("ma part : roulement rendu", z["centimes"], part(permanent(), z["lot"]), ou)
+            for z in entrees:
+                n = z["lot"]
+                egal("ma part : roulement appelé", z["centimes"], part(permanent(), n), ou)
+                regle = [a for lot, a in eteint if lot == n and a["dette"] == "roulement_d_entree"]
+                reste = z["centimes"] - sum(a["centimes"] for a in regle)
+                egal("ma part : reste du roulement", z["reste_centimes"], reste, ou)
+
+            # C8 : un lot acheté ensuite part de zéro, le jour de l'acte. Les autres, de la reprise.
+            achetes = {z["lot"] for z in entrees}
+            anciens = [lots[n]["identifiant"] for n in x["lots"] if n not in achetes]
+            depart = sum(departs[i] for i in anciens)
+            jour_ = reprise["date"] if anciens else min(z["le"] for z in entrees)
+            pieces = reprise["pieces"] if anciens else []
+            egal("ma part : départ", x["depart_centimes"], depart, ou)
+            egal("ma part : jour du départ", x["depart_le"], jour_, ou)
+            egal("ma part : pièces du départ", x["depart_pieces"], pieces, ou)
+
+            for e in ecarts_lus:
+                # C19 : mes appels hors réserve de cet exercice, moins ma part des charges validées
+                # prises sur le roulement, payées ou non. Une nature à la fois.
+                def du_lot(z, e=e):
+                    return z["lot"] == e["lot"] and z["nature"] == e["nature"]
+
+                if e["nature"] == "avant_reprise":
+                    egal("ma part : écart d'avant la reprise", e["centimes"], part(avant, e["lot"]), ou)
+                    continue
+                # La réserve d'un appel renvoyé est déjà dans celle de l'appel d'origine.
+                hors_reserve = 0
+                for z in appels:
+                    if du_lot(z) and z["periode_debut"][:4] == str(e["exercice"]):
+                        hors_reserve += du[z["identifiant"]]
+                        if z["etat"] != "passe" and z.get("remplace") not in du:
+                            hors_reserve -= z["dont_reserve_centimes"]
+                charges = [p for p in x["parts"] if du_lot(p) and p["fonds"] == "roulement"]
+                ecart = hors_reserve - sum(p["centimes"] for p in charges)
+                egal("ma part : écart de clôture", e["centimes"], ecart, ou)
+
+        # Le premier exemple se lit au même moment que les comptes de l'exercice en cours.
+        x = exemple("GET /ma-part", "200")
+        soldes = [
+            s["centimes"]
+            for s in exemple("GET /exercices/{exercice}", "200")["soldes"]
+            if s["lot"] == lots[x["lots"][0]]["identifiant"]
+            and ("ancien_titulaire" in s) == ("arrete_le" in x)
+        ]
+        egal("ma part : solde du lot", [x["solde_centimes"]], soldes)
+
+    def convocation():
+        x = exemple("POST /assemblees/{assemblee}/convocation", "201")
+        par_canal = [(z["canal"] == "courriel", z["personne"]) for z in x["destinataires"]]
+        courriels = sum(c for c, _ in par_canal)
+        egal("convocation : courriels", x["envoyees_par_courriel"], courriels)
+        egal("convocation : papier", [z["personne"] for z in x["a_recommander"]], [p for c, p in par_canal if not c])
+
+    def droits():
+        connus = {op["operationId"] for op in ops.values()}
+        for d in exemple("GET /", "200")["droits"]:
+            if d not in connus:
+                ecarts.append(f"acp : droit {d} absent du contrat")
+
+    def refus():
+        regles = regles_du_modele(modele)
+        for route, op in ops.items():
+            for code, reponse in op["responses"].items():
+                for x in valeurs(reponse.get("content", {}).get("application/json", {})):
+                    if not isinstance(x, dict):
+                        continue
+                    # Le second facteur protège un compte : ce refus-là ne cite pas de règle.
+                    if code == "403" and x.get("code") != "second_facteur_requis":
+                        if x.get("regle") not in regles:
+                            ecarts.append(f"{route} [403] : règle {x.get('regle')} inconnue")
+                    champ = x.get("champ")
+                    if champ is None and x.get("code") == "champ_invalide":
+                        ecarts.append(f"{route} [{code}] : champ_invalide sans son champ")
+                    if champ is not None:
+                        corps = [c["schema"] for c in op.get("requestBody", {}).get("content", {}).values()]
+                        connu = any(a_le_champ(api, c, champ.split(".")) for c in corps)
+                        if not connu and champ not in {q.get("name") for q in op.get("parameters", [])}:
+                            ecarts.append(f"{route} [{code}] : champ {champ} absent de la demande")
+
+    def calculs():
+        for ou, x in objets_des_exemples(api):
+            for champ in ("calcul", "explication", "message"):
+                for faux in egalites_fausses(x.get(champ) or ""):
+                    ecarts.append(f"calcul faux, {faux} dans {ou}")
+        for ou, op in ops.items():
+            for noeud in (op.get("requestBody", {}), *op["responses"].values()):
+                for contenu in noeud.get("content", {}).values():
+                    for nom, e in contenu.get("examples", {}).items():
+                        for faux in egalites_fausses(e.get("description", "")):
+                            ecarts.append(f"calcul faux, {faux} dans {ou}, {nom}")
+
+    def numeros():
+        texte = json.dumps(api, ensure_ascii=False)
+        for i in sorted(set(re.findall(r"\bBE\d{14}\b", texte))):
+            if modulo_97(i[4:] + i[:4]) != 1:
+                ecarts.append(f"IBAN {i} : clé fausse")
+        for c in sorted(set(re.findall(r"\+\+\+\d{3}/\d{4}/\d{5}\+\+\+", texte))):
+            chiffres = re.sub(r"\D", "", c)
+            if (int(chiffres[:10]) % 97 or 97) != int(chiffres[10:]):
+                ecarts.append(f"communication {c} : clé fausse")
+
+    for nom, calcul in (
+        ("charge", charge),
+        ("dates des parts", dates_des_parts),
+        ("budget", budget),
+        ("appel", appel),
+        ("fonds", fonds),
+        ("comptes", comptes),
+        ("vote", vote),
+        ("vente", vente),
+        ("correction", correction),
+        ("lots corrigés", lots_corriges),
+        ("ma part", ma_part),
+        ("exercices clos", exercices_clos),
+        ("vente des deux côtés", deux_cotes),
+        ("convocation", convocation),
+        ("droits", droits),
+        ("refus", refus),
+        ("calculs", calculs),
+        ("numéros", numeros),
+    ):
+        try:
+            calcul()
+        except (KeyError, IndexError, TypeError, ValueError, StopIteration) as e:
+            ecarts.append(f"{nom} : illisible, {type(e).__name__} {e}")
+    # S4, S5 : ce que la commande du serveur ou un geste sur un courriel annonce.
+    natures = api["components"]["schemas"]["Annonce"]["properties"]["nature"]["enum"]
+    for nature in ANNONCES:
+        if nature not in natures:
+            ecarts.append(f"annonce {nature} : absente du contrat")
+    for ou, x in objets_des_exemples(api):
+        if x.get("nature") in natures and "@" in x.get("texte", ""):
+            ecarts.append(f"{ou} : annonce {x['nature']} : montre un courriel")
+        if x.get("nature") == "courriel_modifie" and "a_poster" in x:
+            if x["courriel"] != "papier":
+                ecarts.append(f"{ou} : annonce courriel_modifie : se poste")
+            if len(x["a_poster"]) != 1:
+                ecarts.append(f"{ou} : annonce courriel_modifie : une seule personne")
+        if x.get("nature") == "adresse_modifiee":
+            if x["courriel"] != "papier":
+                ecarts.append(f"{ou} : annonce adresse_modifiee : se poste")
+            if "a_poster" in x:
+                ecarts.append(f"{ou} : annonce adresse_modifiee : l'administratrice la poste elle-même")
+            if ADRESSE.search(x["texte"]):
+                ecarts.append(f"{ou} : annonce adresse_modifiee : montre une adresse")
+        if ADRESSE.search(x.get("annonce_a_poster", {}).get("texte", "")):
+            ecarts.append(f"{ou} : annonce à poster : montre une adresse")
+    ecarts += [*assemblees_mal_montrees(api), *comptes_mal_montres(api)]
+    ecarts += [*dossiers_mal_montres(api), *remboursements_mal_montres(api)]
+    ecarts += [*remises_mal_montrees(api), *gestes_hors_mandat(api)]
+    rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]
+    if "annonce_a_poster" not in rendues.get("adresse_corrigee", {}).get("value", {}):
+        ecarts.append("adresse corrigée : l'administratrice ne reçoit pas l'annonce à poster")
+    return ecarts
+
+
+MONTANT = re.compile(r"(?<![\d,])-?\d{1,3}(?: \d{3})*,\d\d(?!\d)")
+NOMBRE = r"\d{1,3}(?: \d{3})*(?:,\d+)?"
+TERME = rf"\(?-?{NOMBRE}\)?(?: €\)?)?(?: (?!et |ou )[a-zàéèêç']+)*"
+SOMME = rf"{TERME}(?: [×/+-] {TERME})*"
+TRAVAUX = re.compile(rf"Travaux votés [^:]*: {NOMBRE} €")
+# Les Tilleuls, lot A2 : la donnée d'essai du PRD, en centimes. Le reste s'en déduit.
+A2, TOTAL = 160, 1000
+PERMANENT, BUDGET, RESERVE, CHARGES = 300000, 1200000, 60000, 1100000
+DEPART = -2500  # le solde de départ de A2
+MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+
+
+def centimes(texte):
+    return int(re.sub(r"[ ,]", "", texte))
+
+
+def montants(texte):
+    return [centimes(x) for x in MONTANT.findall(texte)]
+
+
+def arrondi(fraction):
+    """Au centime le plus proche (C13)."""
+    return int(fraction + Fraction(1, 2))
+
+
+def part_du_vendeur(part, debut, fin, jouissance):
+    """C13 : une charge ordinaire se partage au jour près, le jour de jouissance à l'acheteur."""
+    jours = (fin - debut).days + 1
+    siens = min(max((jouissance - debut).days, 0), jours)
+    return arrondi(Fraction(part * siens, jours))
+
+
+def reserve_minimum(base):
+    """C2 : 5 % de la base, au centime du dessus."""
+    return -(-base * 5 // 100)
+
+
+def egalites_fausses(texte):
+    """« 3 000,00 € × 160 / 1 000 = 480,00 € » : les deux côtés se recalculent."""
+
+    def valeur(cote):
+        net = re.sub(r"[a-zàéèêç'€ ]+", "", cote).replace(",", ".").replace("×", "*")
+        if net.count("(") != net.count(")"):
+            raise SyntaxError(cote)
+        # Que des nombres, + - * / et des parenthèses : le motif n'en laisse pas passer d'autres.
+        return eval(re.sub(r"[\d.]+", r"F('\g<0>')", net), {"F": Fraction, "__builtins__": {}})
+
+    texte = re.sub(r"\s+", " ", texte)
+    for signe in re.finditer(r" = ", texte):
+        gauche = re.search(rf"({SOMME})$", texte[max(0, signe.start() - 160) : signe.start()])
+        droite = re.match(SOMME, texte[signe.end() : signe.end() + 160])
+        if gauche and droite and MONTANT.search(gauche[1] + " " + droite[0]):
+            try:
+                juste = valeur(gauche[1]) == valeur(droite[0])
+            except (SyntaxError, ZeroDivisionError):
+                continue
+            if not juste:
+                yield f"{gauche[1]} = {droite[0]}"
+
+
+def tables(texte):
+    """Chaque table : numéro de sa première ligne, en-têtes, lignes."""
+    for bloc in re.finditer(r"(?:^ *\|.*\n)+", texte + "\n", re.M):
+        lignes = [[c.strip() for c in x.strip().strip("|").split("|")] for x in bloc[0].splitlines()]
+        if len(lignes) > 2:
+            yield texte[: bloc.start()].count("\n") + 1, lignes[0], lignes[2:]
+
+
+def jour(texte, annee=2027):
+    trouve = re.search(rf"(\d+)(?:er)? ({'|'.join(MOIS)})(?: (\d{{4}}))?", texte)
+    return date(int(trouve[3] or annee), MOIS.index(trouve[2]) + 1, int(trouve[1]))
+
+
+def a_l_acheteur(genre, decide, appele, acte, compromis, procuration):
+    """C13 : qui porte des frais extraordinaires quand le lot change de mains."""
+    if decide > acte:
+        return True
+    if genre == "assemblée" and compromis and compromis <= decide:
+        return procuration
+    return appele >= acte
+
+
+def verifier_table(entetes, lignes):
+    """Recalcule une table de montants, reconnue à ses en-têtes. Les autres sont laissées."""
+
+    def colonne(debut):
+        return next((i for i, e in enumerate(entetes) if e.startswith(debut)), None)
+
+    def lu(ligne, i):
+        return centimes(ligne[i])
+
+    lots = colonne("Dû par les lots") if colonne("Lots") is None else colonne("Lots")
+    if None not in (colonne("Trésorerie"), lots, colonne("Égalité")):
+        t, rlt, res = colonne("Trésorerie"), colonne("Roulement"), colonne("Réserve")
+        dettes, nadia, ida = colonne("Dettes"), colonne("Nadia"), colonne("Ida")
+        avant, quotite = None, None
+        for x in lignes:
+            du = lu(x, dettes) if dettes is not None else 0
+            cotes = {lu(x, t) + lu(x, lots), lu(x, rlt) + lu(x, res) + du, lu(x, colonne("Égalité"))}
+            if len(cotes) > 1:
+                yield f"« {x[0]} » : l'égalité C19 ne tient pas"
+            geste = re.search(rf"\b(?:paie|verse|rembourse)\b.*?({MONTANT.pattern})", x[0])
+            if avant and geste and abs(lu(x, t) - lu(avant, t)) != centimes(geste[1]):
+                yield f"« {x[0]} » : la trésorerie bouge d'un autre montant"
+            if avant and nadia is not None:
+                n, i = lu(x, nadia) - lu(avant, nadia), lu(x, ida) - lu(avant, ida)
+                vente = re.search(rf"({NOMBRE}) × ({NOMBRE}) / ({NOMBRE})", x[0])
+                if vente:
+                    if centimes(vente[1]) != PERMANENT:
+                        yield f"« {x[0]} » : base de la vente fausse (C8)"
+                    quotite = Fraction(centimes(vente[2]), centimes(vente[3]))
+                    attendu = (quotite * centimes(vente[1]),) * 2
+                    juste = (n, -i) == attendu
+                else:
+                    rendu = lu(avant, lots) - lu(x, lots)
+                    juste = quotite is not None and (n, i) == (rendu * quotite, 0)
+                if not juste:
+                    yield f"« {x[0]} » : soldes de la vente faux (C8)"
+            avant = x
+    elif None not in (colonne("Départ"), colonne("Appelé"), colonne("Solde")):
+        appele = BUDGET * 6 // 12 * A2 // TOTAL
+        charges = CHARGES * A2 // TOTAL
+        nadia = part_du_vendeur(charges, date(2027, 1, 1), date(2027, 12, 31), date(2027, 6, 15))
+        ecarts = {"Nadia": appele - nadia, "Ida": appele - (charges - nadia)}
+        for x in lignes:
+            depart, appels, paye, rlt, ecart, solde = map(centimes, x[1:7])
+            if solde != depart - appels + paye + rlt + ecart:
+                yield f"« {x[0]} » : solde faux (C19)"
+            if abs(rlt) != PERMANENT * A2 // TOTAL:
+                yield f"« {x[0]} » : part du roulement permanent fausse (C8)"
+            if ecart and ecart != ecarts[x[0].split(",")[0]]:
+                yield f"« {x[0]} » : écart de clôture faux (C13, C19)"
+    elif None not in (colonne("Base"), colonne("Minimum")):
+        for x in lignes:
+            if montants(x[colonne("Minimum")]) != [reserve_minimum(montants(x[colonne("Base")])[0])]:
+                yield f"« {x[0]} » : réserve minimum fausse (C2)"
+    elif None not in (colonne("Ancien appel"), colonne("Nouvel appel")):
+        for x in lignes:
+            ancien, paye, neuf, reserve = map(centimes, x[1:5])
+            # Le roulement s'éteint avant la réserve : ce qui reste est d'abord de la réserve.
+            if neuf != ancien - paye or reserve != min(neuf, ancien * RESERVE // (BUDGET + RESERVE)):
+                yield f"« {x[0]} » : renvoi faux (C3)"
+    elif colonne("Nadia, avant la confirmation") is not None:
+        appel = (BUDGET + RESERVE) * 3 // 12 * A2 // TOTAL
+        rendu = PERMANENT * A2 // TOTAL
+        for x in lignes:
+            avant, apres, ida = map(centimes, x[1:4])
+            impaye = "n'a pas payé" in x[0]
+            if (avant, apres, ida) != (-appel * impaye, avant + appel + rendu, -appel - rendu):
+                yield f"« {x[0]} » : appel passé faux (C8)"
+    elif colonne("Les travaux coûtent") is not None:
+        appele = 1000000 * A2 // TOTAL
+        for x in lignes:
+            part = montants(x[0])[0] * A2 // TOTAL
+            attendu = [abs(appele - part)] if part != appele else []
+            sens = "reçoit" if part < appele else "doit" if part > appele else "rien"
+            if montants(x[1]) != [part] or montants(x[2]) != attendu or sens not in x[2]:
+                yield f"« {x[0]} » : écart des travaux faux (C19)"
+    elif entetes == ["Cas", "Décidé", "Appelé", "Résultat"]:
+        for x in lignes:
+            decide = re.split(r", compromis|, acte", x[1])[0]
+            compromis = re.search(r"compromis le ([^,]+)", x[1])
+            acte = re.search(r"acte le ([^,]+)", x[1])
+            compromis = jour(compromis[1]) if compromis else date(2027, 4, 10)
+            genre = "assemblée" if "assemblée" in decide else "autre"
+            a_ida = a_l_acheteur(
+                genre,
+                jour(decide),
+                jour(x[2]),
+                jour(acte[1]) if acte else date(2027, 6, 15),
+                None if "donation" in decide else compromis,
+                "avec procuration" in decide,
+            )
+            montant = (500000 if genre == "assemblée" else 50000) * A2 // TOTAL
+            porte = re.search(r"passent à (\w+)", x[3]) or re.match(r"(\w+) doit", x[3])
+            if montants(x[3]) != [montant] or not porte or (porte[1] == "Ida") != a_ida:
+                yield f"« cas {x[0]} » : frais extraordinaires mal attribués (C13)"
+
+
+class Transfert(NamedTuple):
+    de: str
+    a: str
+    acte: date
+    jouissance: date
+    confirmation: date
+
+
+def cloture_de(annee):
+    return date(annee + 1, 3, 15)
+
+
+def porteurs(ventes, part, annee):
+    """C13 : ce que chacun porte d'une charge de l'année, au jour près, d'après les ventes connues."""
+    siens, avant, qui = {}, 0, "Nadia"
+    for z in ventes:
+        jusque = part_du_vendeur(part, date(annee, 1, 1), date(annee, 12, 31), z.jouissance)
+        siens[qui] = siens.get(qui, 0) + jusque - avant
+        avant, qui = jusque, z.a
+    siens[qui] = siens.get(qui, 0) + part - avant
+    return siens
+
+
+def simule(ventes, charges, fin, permanent=PERMANENT):
+    """Le lot A2 jusqu'au soir de `fin` (C8, C13, C19, C20). Un appel part le 20 du mois qui précède
+    son trimestre, et la personne appelée le paie. Un exercice se clôt le 15 mars suivant."""
+    hors_reserve = BUDGET // 4 * A2 // TOTAL
+    un_appel = (BUDGET + RESERVE) // 4 * A2 // TOTAL
+    rendu, part = permanent * A2 // TOTAL, charges * A2 // TOTAL
+    gestes = [(z.confirmation, 1, z) for z in ventes]
+    for an in range(2027, fin.year + 2):
+        gestes.append((cloture_de(an), 0, an))
+        departs = (date(an - 1, 12, 20), date(an, 3, 20), date(an, 6, 20), date(an, 9, 20))
+        gestes += [(le, 2, an) for le in departs]
+    soldes, ecarts, appels, confirmees, passes = {"Nadia": 0}, {}, [], [], 0
+    # Le même jour : la clôture, puis la confirmation, puis l'appel.
+    for le, genre, quoi in sorted(gestes, key=lambda g: g[:2]):
+        if le > fin:
+            break
+        if genre == 2:
+            inscrit = confirmees[-1].a if confirmees else "Nadia"
+            appels.append({"le": le, "annee": quoi, "a": inscrit})
+        elif genre == 1:
+            # C8 : le roulement change de main une fois. Un exercice clos garde ses appels.
+            confirmees.append(quoi)
+            soldes[quoi.de] += rendu
+            soldes[quoi.a] = soldes.get(quoi.a, 0) - rendu
+            for z in appels:
+                if z["a"] == quoi.de and z["le"] >= quoi.acte and z["annee"] not in ecarts:
+                    z["a"], passes = quoi.a, passes + 1
+                    soldes[quoi.de] += un_appel
+                    soldes[quoi.a] -= un_appel
+        else:
+            # C19 : les appels hors réserve de l'année, moins les charges au jour près.
+            siens = porteurs(confirmees, part, quoi)
+            ecarts[quoi] = {
+                nom: hors_reserve * sum(z["a"] == nom and z["annee"] == quoi for z in appels)
+                - siens.get(nom, 0)
+                for nom in soldes
+            }
+            for nom, ecart in ecarts[quoi].items():
+                soldes[nom] += ecart
+    return {"soldes": soldes, "ecarts": ecarts, "passes": passes * un_appel, "rendu": rendu}
+
+
+def par_personne(texte):
+    """« Nadia 164,38 ; Ida -4,38 ; Lin rien » : chaque nom et son montant."""
+    lus = re.findall(rf"([A-Z][a-z]+) (rien|{MONTANT.pattern})", texte)
+    return {nom: 0 if m == "rien" else centimes(m) for nom, m in lus}
+
+
+def sans_zero(montants_):
+    return {nom: m for nom, m in montants_.items() if m}
+
+
+def table_d_une_vente(entetes, lignes):
+    """Les tables de l'acte appris après une clôture, reconnues à leurs en-têtes."""
+    if entetes[0].startswith("En €, le soir du"):
+        return "soir"
+    if entetes[:3] == ["Cas", "Acte", "Jouissance"]:
+        return "cas"
+    if entetes[0] == "Cas" and entetes[1].startswith("Écart de 2027"):
+        return "resultats"
+    if entetes[0] == "Solde, en €":
+        return "soldes"
+    if "Égalité" in entetes and lignes[-1][0].startswith("Confirmation"):
+        return "egalite"
+    return None
+
+
+# Où chaque table se lit. Absente, elle ne se vérifierait plus.
+TABLES_D_UNE_VENTE = {"prd": {"soir", "cas", "resultats", "egalite"}, "modele": {"soldes", "egalite"}}
+
+
+def lire_cas(ligne):
+    """Une ligne de la table des cas : ses ventes, dans l'ordre, et les exercices dits clos."""
+    acte, jouissance, dit = ligne[1:4]
+    confirmation = jour(dit)
+    ventes, de, a = [], "Nadia", "Ida"
+    entre = re.search(r"d'(\w+) à (\w+)", acte)
+    if entre:
+        de, a = entre.groups()
+        avant = re.search(r"(\w+) avait vendu à (\w+) le ([^,]+), vente confirmée le (\d+)", dit)
+        le = jour(avant[3])
+        ventes.append(Transfert(avant[1], avant[2], le, le, le.replace(day=int(avant[4]))))
+    ventes.append(Transfert(de, a, jour(acte), jour(jouissance), confirmation))
+    clos = re.search(r"((?:\d{4}(?: et )?)+) clos", dit)
+    return ventes, [int(x) for x in re.findall(r"\d{4}", clos[1])] if clos else []
+
+
+def ventes_fausses(nom, texte):
+    """L'acte du 15 juin 2027 appris avant ou après la clôture, refait geste par geste."""
+    ecarts, lues = [], {}
+    for ligne, entetes, lignes in tables(texte):
+        genre = table_d_une_vente(entetes, lignes)
+        if genre:
+            lues[genre] = (entetes, lignes)
+    manquent = TABLES_D_UNE_VENTE[nom] - lues.keys()
+    if manquent:
+        return [f"{nom} : table d'un acte appris absente, {', '.join(sorted(manquent))}"]
+
+    def egal(quoi, lu, attendu):
+        if lu != attendu:
+            ecarts.append(f"{nom} : {quoi} : {lu} écrit, {attendu} attendu (C8)")
+
+    def le_15_juin(confirmation):
+        return [Transfert("Nadia", "Ida", date(2027, 6, 15), date(2027, 6, 15), confirmation)]
+
+    # Toute l'ACP : cinq appels payés, une année de charges payée, puis l'écart rendu.
+    roulement, reserve = PERMANENT + BUDGET * 5 // 4 - CHARGES, BUDGET + RESERVE * 5 // 4
+    ecart, tresorerie = BUDGET - CHARGES, roulement + reserve
+    apres = [tresorerie, -ecart, roulement - ecart, reserve, tresorerie - ecart]
+    lignes = lues["egalite"][1]
+    lu = [[centimes(c) for c in x[1:]] for x in lignes]
+    egal("totaux de l'ACP", lu, [[tresorerie, 0, roulement, reserve, tresorerie], apres, apres])
+
+    if nom == "modele":
+        for x in lues["soldes"][1]:
+            fin = date(2028, 3, 15 if x[0].startswith("Clôture") else 20)
+            soldes = simule(le_15_juin(date(2028, 3, 20)), CHARGES, fin)["soldes"]
+            attendu = [soldes.get(qui, 0) for qui in lues["soldes"][0][1:]]
+            egal(f"solde, {x[0]}", [centimes(c) for c in x[1:]], attendu)
+        return ecarts
+
+    entetes, lignes = lues["soir"]
+    for i, titre in enumerate(entetes[1:], 1):
+        x = simule(le_15_juin(jour(titre, 2028)), CHARGES, jour(entetes[0]))
+        attendu = {
+            "Écart de 2027, Nadia": x["ecarts"][2027]["Nadia"],
+            "Écart de 2027, Ida": x["ecarts"][2027].get("Ida", 0),
+            "Roulement rendu à Nadia et appelé à Ida": x["rendu"],
+            "Appels qui passent de Nadia à Ida": x["passes"],
+            "Solde de Nadia": x["soldes"]["Nadia"],
+            "Solde d'Ida": x["soldes"]["Ida"],
+        }
+        egal(titre, {z[0]: centimes(z[i]) for z in lignes}, attendu)
+
+    cas = {x[0]: lire_cas(x) for x in lues["cas"][1]}
+    resultats = {x[0]: x[1:] for x in lues["resultats"][1]}
+    egal("cas montrés", sorted(resultats), sorted(cas))
+    for numero, (ventes, clos) in cas.items():
+        confirmation = ventes[-1].confirmation
+        x = simule(ventes, CHARGES, confirmation)
+        egal(f"cas {numero}, exercices clos", clos, sorted(x["ecarts"]))
+        dits, juste, suite = resultats[numero]
+        # « Nadia 160,00, puis 160,00 pour 2028 »
+        puis = re.search(rf"(\w+) {MONTANT.pattern}, puis ({MONTANT.pattern}) pour (\d{{4}})", dits)
+        lu = {2027: sans_zero(par_personne(dits))}
+        if puis:
+            lu[int(puis[3])] = {puis[1]: centimes(puis[2])}
+        jusque = simule(ventes, CHARGES, max(confirmation, date(2028, 3, 15)))["ecarts"]
+        egal(f"cas {numero}, écart", lu, {an: sans_zero(e) for an, e in jusque.items()})
+        egal(f"cas {numero}, soldes", sans_zero(par_personne(juste)), sans_zero(x["soldes"]))
+        annees = re.split(r"(\d{4}) : ", suite)[1:]
+        premiere = max(x["ecarts"], default=2026) + 1
+        egal(f"cas {numero}, clôture qui suit", annees[0:1], [str(premiere)])
+        for an, dit in zip(annees[::2], annees[1::2], strict=True):
+            soldes = simule(ventes, CHARGES, date(int(an) + 1, 3, 15))["soldes"]
+            egal(f"cas {numero}, soldes de {an}", sans_zero(par_personne(dit)), sans_zero(soldes))
+
+    phrase = re.search(
+        rf"Avec ({MONTANT.pattern}) € de charges, l'écart de 2027 devient : ([^.]*)\.",
+        re.sub(r"\s+", " ", texte),
+    )
+    if not phrase:
+        return [*ecarts, f"{nom} : écarts avec d'autres charges : phrase absente"]
+    vus = []
+    for bout in phrase[2].split(" ; "):
+        numeros, reste = re.fullmatch(r"cas ((?:\d[ab]?(?:, (?=\d)| et )?)+), (.*)", bout).groups()
+        for numero in re.findall(r"\d[ab]?", numeros):
+            vus.append(numero)
+            ventes = cas[numero][0]
+            jusque = max(ventes[-1].confirmation, date(2028, 3, 15))
+            e = simule(ventes, centimes(phrase[1]), jusque)["ecarts"][2027]
+            quoi = f"avec {phrase[1]} € de charges, cas {numero}"
+            egal(quoi, sans_zero(par_personne(reste)), sans_zero(e))
+    egal(f"cas montrés avec {phrase[1]} € de charges", sorted(vus), sorted(cas))
+    return ecarts
+
+
+def cas_de_correction_faux(prd):
+    """Les cas b, g, h, i et j de FR-043, refaits. Les autres ne sont pas recalculés ici."""
+    lues = [x for _, entetes, x in tables(prd) if entetes == ["Situation", "Montants attendus"]]
+    if len(lues) != 1:
+        yield "correction : table des cas absente, ou écrite deux fois"
+        return
+    cas = {x[0][0]: (x[0], x[1].replace("+", "")) for x in lues[0]}
+    if "".join(cas) != "abcdefghij":
+        yield f"correction : cas {', '.join(cas)} écrits, a à j attendus"
+        return
+
+    def vente(texte, confirmation=None):
+        acte = jour(texte)
+        return Transfert("Nadia", "Ida", acte, acte, confirmation or acte.replace(day=25))
+
+    def compare(nom, noms, attendus):
+        dits = cas[nom][1]
+        vont = re.search(r"vont à (\w+)", dits)
+        lus = {vont[1]: montants(dits)[0]} if vont else par_personne(dits)
+        if sans_zero(lus) != sans_zero(noms) or montants(dits) != attendus:
+            yield f"correction, cas {nom} : « {dits} » écrit, {noms} et {attendus} attendus (C8, C19)"
+
+    # b. Le départ et l'appel passent à Nadia. Ce qu'Ida a payé reste à elle.
+    appel = (BUDGET + RESERVE) // 4 * A2 // TOTAL
+    situation = montants(cas["b"][0])
+    if situation != [DEPART, appel, appel - DEPART]:
+        yield f"correction, cas b : situation {situation} écrite, autre que la donnée d'essai"
+    ida, nadia = situation[2], situation[0] - situation[1]
+    yield from compare(
+        "b", {"Ida": ida, "Nadia": nadia}, [ida, nadia, PERMANENT + BUDGET // 4]
+    )
+
+    # g. Une reprise à zéro : aucun roulement à rendre. La réserve ne vient que des appels.
+    x = simule([vente(cas["g"][0])], CHARGES, cloture_de(2027), permanent=0)
+    e = x["ecarts"][2027]
+    # C19 : la clôture rend tout l'écart. Le roulement revient au permanent, ici zéro.
+    yield from compare("g", e, [x["rendu"], e["Nadia"], e["Ida"], 0, RESERVE])
+
+    # h, i, j. La note reprend les parts faites à la clôture de sa charge, jamais un nouveau calcul.
+    note, exercice = montants(cas["h"][0])[0], int(re.search(r"prime de (\d{4})", cas["h"][0])[1])
+    clos, veille = cloture_de(exercice), timedelta(days=1)
+    ventes = {"h": vente(cas["h"][0])}
+    for nom in "ij":
+        dit = re.search(r"(avant|après) la clôture de (\d{4})", cas[nom][0])
+        confirmation = cloture_de(int(dit[2])) + (veille if dit[1] == "après" else -veille)
+        ventes[nom] = vente(cas["i"][0], confirmation)
+    for nom, z in ventes.items():
+        connues = [z] if z.confirmation <= clos else []
+        parts = porteurs(connues, note * A2 // TOTAL, exercice)
+        yield from compare(nom, parts, [m for m in parts.values() if m])
+
+
+def ecart_des_stories(stories):
+    """C19 : ce que la clôture rend est ce qui a été appelé, moins les charges validées."""
+    m = rf"({MONTANT.pattern}) €"
+    lus = re.findall(
+        rf"{m} appelés hors réserve et {m} de charges validées(?:(?!\*\*).)*?{m} sont rendus aux lots",
+        re.sub(r"\s+", " ", stories),
+    )
+    if not lus:
+        yield "stories : écart de clôture absent"
+    for trois in lus:
+        appele, valide, rendu = map(centimes, trois)
+        if rendu != appele - valide:
+            attendu = (appele - valide) / 100
+            yield f"stories : {rendu / 100:.2f} rendus, {attendu:.2f} attendus (C19)"
+
+
+def verifier_montants(prd, modele, stories):
+    """Les montants écrits dans les documents se recalculent, ou viennent du PRD."""
+    ecarts, vues = list(ecart_des_stories(stories)), 0
+    for nom, texte in (("prd", prd), ("modele", modele)):
+        try:
+            ecarts += ventes_fausses(nom, texte)
+        except (ValueError, IndexError, TypeError, KeyError, AttributeError) as e:
+            ecarts.append(f"{nom} : vente illisible, {type(e).__name__} {e}")
+    try:
+        ecarts += cas_de_correction_faux(prd)
+    except (ValueError, IndexError, TypeError, KeyError, AttributeError) as e:
+        ecarts.append(f"correction : cas illisible, {type(e).__name__} {e}")
+    for nom, texte in (("prd", prd), ("modele", modele), ("stories", stories)):
+        ecarts += [f"{nom} : calcul faux, {x}" for x in egalites_fausses(texte)]
+        for ligne, entetes, lignes in tables(texte):
+            try:
+                ecarts += [f"{nom}, table ligne {ligne} : {x}" for x in verifier_table(entetes, lignes)]
+            except (ValueError, IndexError, TypeError, KeyError) as e:
+                ecarts.append(f"{nom}, table ligne {ligne} : illisible, {type(e).__name__} {e}")
+            vues += "Égalité" in entetes
+        # Le budget et sa réserve se partagent par la même clé : le rapport ne change pas.
+        for total, reserve in re.findall(
+            rf"({NOMBRE}) €,? dont ({NOMBRE}) €? ?(?:de|pour la) réserve", re.sub(r"\s+", " ", texte)
+        ):
+            if centimes(total) * RESERVE != centimes(reserve) * (BUDGET + RESERVE):
+                ecarts.append(f"{nom} : {total} € dont {reserve} € de réserve, rapport faux")
+    if not vues:
+        ecarts.append("aucune table de comptes lue : le format a changé")
+    # Une story ne crée pas de montant. Un cas limite s'écarte d'un centime de celui du PRD.
+    connus = {abs(m) for m in montants(prd) + montants(modele)}
+    for m in sorted({abs(m) for m in montants(stories)}):
+        if not {m - 1, m, m + 1} & connus:
+            ecarts.append(f"stories : montant {m / 100:.2f} absent du PRD et du modèle")
     return ecarts
 
 
@@ -155,8 +2853,38 @@ def lire(racine):
     return api, modele, prd, md
 
 
+def lire_stories(racine):
+    archi = (racine / "docs/conception/architecture.md").read_text(encoding="utf-8")
+    epics = sorted((racine / "docs/conception/stories").glob("[0-9]-*.md"))
+    readme = (racine / "docs/conception/stories/README.md").read_text(encoding="utf-8")
+    return archi, readme, "\n".join(f.read_text(encoding="utf-8") for f in epics)
+
+
+def lire_textes(racine):
+    """Les documents qui citent un code de refus. Les journaux racontent le passé : ils n'y sont pas."""
+    docs = racine / "docs"
+    fichiers = [*(docs / "conception").glob("*.md"), *(docs / "adr").glob("*.md")]
+    fichiers += (docs / "conception/stories").glob("*.md")
+    return {str(f.relative_to(racine)): f.read_text(encoding="utf-8") for f in sorted(fichiers)}
+
+
+def lire_comptes(racine):
+    """Les autres pages qui disent combien de lectures le PO a gardées."""
+    pages = ("PROJET.md", "ROADMAP.md", "docs/conception/stories/README.md")
+    return [(p, (racine / p).read_text(encoding="utf-8")) for p in pages]
+
+
+def lire_parcours(racine):
+    dossier = racine / "docs/conception"
+    parcours = json.loads((dossier / "parcours.json").read_text(encoding="utf-8"))
+    return parcours, (dossier / "matrice-des-roles.md").read_text(encoding="utf-8")
+
+
 def main(racine):
     api, modele, prd, md = lire(racine)
+    archi, readme, stories = lire_stories(racine)
+    parcours, matrice = lire_parcours(racine)
+    textes = lire_textes(racine)
     openapi = verifier_openapi(api)
     rouge = False
     for nom, ecarts in (
@@ -164,6 +2892,21 @@ def main(racine):
         # Un document invalide ne se lit pas plus loin.
         ("contrat", [] if openapi else verifier_contrat(api)),
         ("tracabilite", [] if openapi else verifier_tracabilite(modele, prd, api)),
+        ("validation", [] if openapi else verifier_validation(api, modele, prd)),
+        ("pièce d'un brouillon", [] if openapi else verifier_piece_du_brouillon(api, modele, prd)),
+        ("sensibles", [] if openapi else verifier_gestes_sensibles(api, prd, textes[SECURITE], matrice)),
+        ("codes", [] if openapi else verifier_codes(api, textes)),
+        ("stories", [] if openapi else verifier_stories(stories, readme, prd, archi, api)),
+        (
+            "matrice",
+            [] if openapi else verifier_matrice(matrice, api) + verifier_lectures(matrice, archi, lire_comptes(racine)),
+        ),
+        ("conservation", verifier_conservation(archi)),
+        ("verrous", [] if openapi else verifier_verrous(archi, api)),
+        ("parcours", [] if openapi else verifier_parcours(parcours, api, matrice, modele, prd)),
+        ("exemples", [] if openapi else verifier_exemples(api, modele)),
+        ("textes", [] if openapi else verifier_textes_des_annonces(api, textes[SECURITE])),
+        ("montants", verifier_montants(prd, modele, stories)),
         ("liens", verifier_liens(racine, md)),
     ):
         print(f"{nom} : {'ROUGE' if ecarts else 'vert'}")

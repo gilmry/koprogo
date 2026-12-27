@@ -1,0 +1,2241 @@
+{
+ "contrat": "0.1.0",
+ "operations": 80,
+ "avec_ecran": 80,
+ "dans_un_parcours": 80,
+ "lignes": [
+  {
+   "operation": "POST /activation",
+   "nom": "post_activation",
+   "resume": "Activer son compte, ou demander un nouveau lien",
+   "ecrans": [
+    "Choisir un mot de passe",
+    "Se connecter"
+   ],
+   "parcours": [
+    8
+   ],
+   "visites": [],
+   "titres": [
+    "aucun"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /session",
+   "nom": "post_session",
+   "resume": "Se connecter",
+   "ecrans": [
+    "Se connecter"
+   ],
+   "parcours": [
+    1
+   ],
+   "visites": [],
+   "titres": [
+    "admin"
+   ],
+   "refus": [
+    "401"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "DELETE /session",
+   "nom": "delete_session",
+   "resume": "Se déconnecter",
+   "ecrans": [
+    "Mon compte"
+   ],
+   "parcours": [
+    8
+   ],
+   "visites": [],
+   "titres": [
+    "aucun"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /moi/second-facteur",
+   "nom": "post_moi_second_facteur",
+   "resume": "Préparer, puis activer le second facteur",
+   "ecrans": [
+    "Mon compte"
+   ],
+   "parcours": [
+    8
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "mars-sofia",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "admin",
+    "aucun"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /moi",
+   "nom": "get_moi",
+   "resume": "Lire mes ACP et mes titres",
+   "ecrans": [
+    "Accueil",
+    "Administration",
+    "Assemblées",
+    "Comptes",
+    "Dossier",
+    "Décisions",
+    "Lots",
+    "Ma part",
+    "Mon compte",
+    "Qui peut agir",
+    "Une assemblée",
+    "Une vente"
+   ],
+   "parcours": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "mars-sofia",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "admin",
+    "aucun",
+    "depannage"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /moi/echeances",
+   "nom": "get_moi_echeances",
+   "resume": "Lire mes échéances, toutes ACP confondues",
+   "ecrans": [
+    "Accueil"
+   ],
+   "parcours": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "visites": [
+    "avant-bruno",
+    "echu-bruno",
+    "mars-bruno",
+    "seance-bruno",
+    "vente-claire"
+   ],
+   "titres": [
+    "aucun"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /moi/donnees",
+   "nom": "get_moi_donnees",
+   "resume": "Lire toutes mes données",
+   "ecrans": [
+    "Mon compte"
+   ],
+   "parcours": [
+    1,
+    5,
+    8
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "mars-sofia",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "admin",
+    "aucun"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "PUT /moi/coordonnees",
+   "nom": "put_moi_coordonnees",
+   "resume": "Corriger mes coordonnées",
+   "ecrans": [
+    "Mon compte"
+   ],
+   "parcours": [
+    8
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "mars-sofia",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "admin",
+    "aucun"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /moi/effacement",
+   "nom": "post_moi_effacement",
+   "resume": "Demander l'effacement de ma fiche",
+   "ecrans": [
+    "Mon compte"
+   ],
+   "parcours": [
+    5
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "mars-sofia",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "admin",
+    "aucun"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps",
+   "nom": "post_acps",
+   "resume": "Inscrire une ACP",
+   "ecrans": [
+    "Administration"
+   ],
+   "parcours": [
+    1
+   ],
+   "visites": [],
+   "titres": [
+    "admin"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps",
+   "nom": "get_acps",
+   "resume": "Lister les ACP où j'ai un titre",
+   "ecrans": [
+    "Administration",
+    "Décisions",
+    "Lots",
+    "Mon compte",
+    "Page introuvable",
+    "Plus",
+    "Qui peut agir"
+   ],
+   "parcours": [
+    1,
+    5,
+    6,
+    7,
+    8,
+    12
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "mars-sofia",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "admin",
+    "aucun",
+    "depannage"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}",
+   "nom": "get_acps_acp",
+   "resume": "Lire une ACP, aujourd'hui ou à une date passée",
+   "ecrans": [
+    "Accueil",
+    "Assemblées",
+    "Comptes",
+    "Dossier",
+    "Décisions",
+    "Lots",
+    "Ma part",
+    "Plus",
+    "Qui peut agir",
+    "Une assemblée",
+    "Une vente"
+   ],
+   "parcours": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "mars-sofia",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "admin",
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "delegue",
+    "depannage",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [
+    "404"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /personnes",
+   "nom": "post_personnes",
+   "resume": "Inscrire une personne",
+   "ecrans": [
+    "Administration",
+    "Lots",
+    "Qui peut agir"
+   ],
+   "parcours": [
+    1,
+    5,
+    6,
+    7,
+    12
+   ],
+   "visites": [
+    "mars-sofia"
+   ],
+   "titres": [
+    "admin"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /personnes",
+   "nom": "get_personnes",
+   "resume": "Chercher une personne déjà inscrite",
+   "ecrans": [
+    "Administration",
+    "Qui peut agir"
+   ],
+   "parcours": [
+    1,
+    12
+   ],
+   "visites": [
+    "mars-sofia"
+   ],
+   "titres": [
+    "admin"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/titres",
+   "nom": "post_acps_acp_titres",
+   "resume": "Inscrire un titre sur pièce, ou confirmer un titre préparé",
+   "ecrans": [
+    "Qui peut agir"
+   ],
+   "parcours": [
+    1,
+    5,
+    6
+   ],
+   "visites": [],
+   "titres": [
+    "admin"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/titres",
+   "nom": "get_acps_acp_titres",
+   "resume": "Lire qui peut agir",
+   "ecrans": [
+    "Accueil",
+    "Comptes",
+    "Mon compte",
+    "Qui peut agir"
+   ],
+   "parcours": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "mars-sofia",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "admin",
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "delegue",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/titres/{titre}/cloture",
+   "nom": "post_acps_acp_titres_titre_cloture",
+   "resume": "Clore un titre",
+   "ecrans": [
+    "Qui peut agir"
+   ],
+   "parcours": [
+    5
+   ],
+   "visites": [
+    "avant-bruno",
+    "mars-bruno",
+    "mars-sofia",
+    "seance-bruno"
+   ],
+   "titres": [
+    "admin",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "PUT /acps/{acp}/preuves-du-syndic",
+   "nom": "put_acps_acp_preuves_du_syndic",
+   "resume": "Ajouter une preuve du syndic : BCE, assurance, agréation",
+   "ecrans": [
+    "Qui peut agir"
+   ],
+   "parcours": [
+    5
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": [
+    "admin"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/delegations",
+   "nom": "post_acps_acp_delegations",
+   "resume": "Préparer une délégation",
+   "ecrans": [
+    "Qui peut agir"
+   ],
+   "parcours": [
+    9
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /depannages",
+   "nom": "post_depannages",
+   "resume": "Ouvrir un dépannage motivé",
+   "ecrans": [
+    "Administration"
+   ],
+   "parcours": [
+    12
+   ],
+   "visites": [
+    "mars-sofia"
+   ],
+   "titres": [
+    "admin"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /depannages/{depannage}/fin",
+   "nom": "post_depannages_depannage_fin",
+   "resume": "Fermer un dépannage",
+   "ecrans": [
+    "Administration"
+   ],
+   "parcours": [
+    12
+   ],
+   "visites": [],
+   "titres": [
+    "admin"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/depannages",
+   "nom": "get_acps_acp_depannages",
+   "resume": "Lire les dépannages de l'ACP",
+   "ecrans": [
+    "Administration",
+    "Qui peut agir"
+   ],
+   "parcours": [
+    1,
+    5,
+    6,
+    9,
+    12
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "mars-sofia",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "admin",
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "delegue",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/actes-de-base",
+   "nom": "post_acps_acp_actes_de_base",
+   "resume": "Préparer un acte de base ou modificatif",
+   "ecrans": [
+    "Lots"
+   ],
+   "parcours": [
+    12
+   ],
+   "visites": [
+    "mars-sofia"
+   ],
+   "titres": [
+    "admin"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/actes-de-base",
+   "nom": "get_acps_acp_actes_de_base",
+   "resume": "Lire l'acte de base et ses versions",
+   "ecrans": [
+    "Lots"
+   ],
+   "parcours": [
+    1,
+    12
+   ],
+   "visites": [
+    "mars-sofia"
+   ],
+   "titres": [
+    "admin"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "commissaire",
+    "comptable",
+    "conseil",
+    "copro",
+    "depannage",
+    "syndic"
+   ]
+  },
+  {
+   "operation": "PUT /acps/{acp}/actes-de-base/{acte}",
+   "nom": "put_acps_acp_actes_de_base_acte",
+   "resume": "Corriger un acte en brouillon",
+   "ecrans": [
+    "Lots"
+   ],
+   "parcours": [
+    1,
+    12
+   ],
+   "visites": [],
+   "titres": [
+    "admin"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/actes-de-base/{acte}/validation",
+   "nom": "post_acps_acp_actes_de_base_acte_validation",
+   "resume": "Figer un acte de base",
+   "ecrans": [
+    "Lots"
+   ],
+   "parcours": [
+    1,
+    12
+   ],
+   "visites": [],
+   "titres": [
+    "admin"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/lots",
+   "nom": "get_acps_acp_lots",
+   "resume": "Lire les lots et leurs titulaires",
+   "ecrans": [
+    "Accueil",
+    "Comptes",
+    "Dossier",
+    "Lots",
+    "Ma part",
+    "Une assemblée"
+   ],
+   "parcours": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "mars-sofia",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "admin",
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "delegue",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/lots/{lot}/detentions",
+   "nom": "post_acps_acp_lots_lot_detentions",
+   "resume": "Inscrire les titulaires d'un lot, ou confirmer une vente",
+   "ecrans": [
+    "Lots"
+   ],
+   "parcours": [
+    1,
+    7
+   ],
+   "visites": [],
+   "titres": [
+    "admin"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/lots/{lot}/mandataire",
+   "nom": "post_acps_acp_lots_lot_mandataire",
+   "resume": "Désigner le mandataire d'un lot partagé",
+   "ecrans": [
+    "Lots"
+   ],
+   "parcours": [
+    1
+   ],
+   "visites": [],
+   "titres": [
+    "admin"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/regles",
+   "nom": "post_acps_acp_regles",
+   "resume": "Inscrire le ROI et les clés de répartition",
+   "ecrans": [
+    "Dossier"
+   ],
+   "parcours": [
+    9
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/regles",
+   "nom": "get_acps_acp_regles",
+   "resume": "Lire les règles propres à l'ACP",
+   "ecrans": [
+    "Dossier"
+   ],
+   "parcours": [
+    5,
+    7,
+    9
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/participants/demandes",
+   "nom": "post_acps_acp_participants_demandes",
+   "resume": "Demander la liste des participants",
+   "ecrans": [
+    "Lots"
+   ],
+   "parcours": [
+    9
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-nadia",
+    "mars-bruno",
+    "mars-nadia",
+    "sans-nadia",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "coproprietaire",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/reprise",
+   "nom": "post_acps_acp_reprise",
+   "resume": "Inscrire la situation de départ",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    9
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/assemblees",
+   "nom": "post_acps_acp_assemblees",
+   "resume": "Préparer une assemblée ou une seconde séance",
+   "ecrans": [
+    "Accueil",
+    "Assemblées",
+    "Une assemblée"
+   ],
+   "parcours": [
+    2,
+    3,
+    6
+   ],
+   "visites": [
+    "echu-bruno",
+    "mars-bruno",
+    "sans-nadia",
+    "sans-paul",
+    "vente-claire"
+   ],
+   "titres": [
+    "coproprietaire",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/assemblees",
+   "nom": "get_acps_acp_assemblees",
+   "resume": "Lister les assemblées",
+   "ecrans": [
+    "Accueil",
+    "Assemblées",
+    "Une assemblée"
+   ],
+   "parcours": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    11
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-bruno",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "commissaire_aux_comptes",
+    "coproprietaire",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "GET /acps/{acp}/assemblees/{assemblee}",
+   "nom": "get_acps_acp_assemblees_assemblee",
+   "resume": "Lire une assemblée",
+   "ecrans": [
+    "Une assemblée"
+   ],
+   "parcours": [
+    2,
+    3,
+    6
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "mars-bruno",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "commissaire_aux_comptes",
+    "coproprietaire",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/assemblees/{assemblee}/points",
+   "nom": "post_acps_acp_assemblees_assemblee_points",
+   "resume": "Ajouter un point à l'ordre du jour",
+   "ecrans": [
+    "Une assemblée"
+   ],
+   "parcours": [
+    2,
+    6
+   ],
+   "visites": [
+    "avant-bruno"
+   ],
+   "titres": [
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/propositions",
+   "nom": "post_acps_acp_propositions",
+   "resume": "Proposer un point",
+   "ecrans": [
+    "Assemblées"
+   ],
+   "parcours": [
+    11
+   ],
+   "visites": [
+    "avant-nadia",
+    "echu-nadia",
+    "mars-nadia",
+    "sans-nadia",
+    "vente-nadia"
+   ],
+   "titres": [
+    "coproprietaire"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/requetes",
+   "nom": "post_acps_acp_requetes",
+   "resume": "Exiger une assemblée",
+   "ecrans": [
+    "Assemblées"
+   ],
+   "parcours": [
+    11
+   ],
+   "visites": [],
+   "titres": [
+    "coproprietaire"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "PUT /acps/{acp}/accord-courriel",
+   "nom": "put_acps_acp_accord_courriel",
+   "resume": "Accepter ou refuser le courriel",
+   "ecrans": [
+    "Mon compte"
+   ],
+   "parcours": [
+    8
+   ],
+   "visites": [],
+   "titres": [
+    "coproprietaire"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/assemblees/{assemblee}/convocation",
+   "nom": "post_acps_acp_assemblees_assemblee_convocation",
+   "resume": "Convoquer",
+   "ecrans": [
+    "Une assemblée"
+   ],
+   "parcours": [
+    2,
+    3,
+    6
+   ],
+   "visites": [
+    "avant-bruno"
+   ],
+   "titres": [
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/assemblees/{assemblee}/ouverture",
+   "nom": "post_acps_acp_assemblees_assemblee_ouverture",
+   "resume": "Ouvrir la séance et constater le quorum",
+   "ecrans": [
+    "Une assemblée"
+   ],
+   "parcours": [
+    2,
+    3,
+    6
+   ],
+   "visites": [],
+   "titres": [
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/assemblees/{assemblee}/presences",
+   "nom": "post_acps_acp_assemblees_assemblee_presences",
+   "resume": "Noter une arrivée ou un départ, ou corriger l'ouverture",
+   "ecrans": [
+    "Une assemblée"
+   ],
+   "parcours": [
+    2
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote",
+   "nom": "post_acps_acp_assemblees_assemblee_points_point_vote",
+   "resume": "Inscrire les votes et lire le résultat",
+   "ecrans": [
+    "Une assemblée"
+   ],
+   "parcours": [
+    2,
+    6
+   ],
+   "visites": [],
+   "titres": [
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal",
+   "nom": "post_acps_acp_assemblees_assemblee_proces_verbal",
+   "resume": "Rédiger le PV depuis les votes",
+   "ecrans": [
+    "Une assemblée"
+   ],
+   "parcours": [
+    2
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature",
+   "nom": "post_acps_acp_assemblees_assemblee_proces_verbal_signature",
+   "resume": "Déposer le PV signé et le transmettre",
+   "ecrans": [
+    "Une assemblée"
+   ],
+   "parcours": [
+    2,
+    6
+   ],
+   "visites": [],
+   "titres": [
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/decisions",
+   "nom": "get_acps_acp_decisions",
+   "resume": "Lire le registre des décisions",
+   "ecrans": [
+    "Décisions"
+   ],
+   "parcours": [
+    2,
+    10,
+    12
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "depannage",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/jugements",
+   "nom": "post_acps_acp_jugements",
+   "resume": "Inscrire un jugement, sur une décision ou un litige",
+   "ecrans": [
+    "Décisions"
+   ],
+   "parcours": [
+    10
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": [
+    "admin"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/litiges",
+   "nom": "post_acps_acp_litiges",
+   "resume": "Inscrire une action en justice",
+   "ecrans": [
+    "Dossier"
+   ],
+   "parcours": [
+    9
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/litiges",
+   "nom": "get_acps_acp_litiges",
+   "resume": "Lire les litiges",
+   "ecrans": [
+    "Dossier"
+   ],
+   "parcours": [
+    5,
+    7,
+    9
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-bruno",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "commissaire_aux_comptes",
+    "coproprietaire",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/budgets",
+   "nom": "post_acps_acp_budgets",
+   "resume": "Proposer un budget",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    9
+   ],
+   "visites": [
+    "avant-bruno",
+    "mars-bruno",
+    "seance-bruno",
+    "vente-claire"
+   ],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/contrats",
+   "nom": "post_acps_acp_contrats",
+   "resume": "Inscrire un contrat",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    9
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/contrats",
+   "nom": "get_acps_acp_contrats",
+   "resume": "Lire les contrats",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/contrats/{contrat}/evaluations",
+   "nom": "post_acps_acp_contrats_contrat_evaluations",
+   "resume": "Évaluer un contrat régulier",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    10
+   ],
+   "visites": [
+    "avant-bruno",
+    "mars-bruno",
+    "seance-bruno",
+    "vente-claire"
+   ],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/charges",
+   "nom": "post_acps_acp_charges",
+   "resume": "Encoder une charge et voir sa répartition",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    4,
+    6
+   ],
+   "visites": [
+    "echu-bruno"
+   ],
+   "titres": [
+    "delegue",
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": [
+    "comptable"
+   ]
+  },
+  {
+   "operation": "GET /acps/{acp}/charges",
+   "nom": "get_acps_acp_charges",
+   "resume": "Lire les charges",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "delegue",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/charges/{charge}/validation",
+   "nom": "post_acps_acp_charges_charge_validation",
+   "resume": "Valider une charge",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    4,
+    6
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "403"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/charges/{charge}/annulation",
+   "nom": "post_acps_acp_charges_charge_annulation",
+   "resume": "Annuler une charge, même en brouillon",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    10
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/charges/{charge}/paiement",
+   "nom": "post_acps_acp_charges_charge_paiement",
+   "resume": "Constater le paiement d'une charge",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    4,
+    6
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/appels",
+   "nom": "post_acps_acp_appels",
+   "resume": "Appeler les fonds d'une période",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    4
+   ],
+   "visites": [
+    "avant-bruno",
+    "mars-bruno",
+    "seance-bruno",
+    "vente-claire"
+   ],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/appels",
+   "nom": "get_acps_acp_appels",
+   "resume": "Lire les appels de fonds",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/encaissements",
+   "nom": "post_acps_acp_encaissements",
+   "resume": "Constater un paiement reçu, ou un virement entre les deux comptes",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    4
+   ],
+   "visites": [
+    "avant-bruno",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "seance-bruno",
+    "vente-claire"
+   ],
+   "titres": [
+    "comptable_externe",
+    "delegue",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/encaissements/{encaissement}/annulation",
+   "nom": "post_acps_acp_encaissements_encaissement_annulation",
+   "resume": "Contre-passer un encaissement",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    10
+   ],
+   "visites": [
+    "vente-claire"
+   ],
+   "titres": [
+    "comptable_externe",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/ma-part",
+   "nom": "get_acps_acp_ma_part",
+   "resume": "Comprendre ce que je dois",
+   "ecrans": [
+    "Accueil",
+    "Ma part"
+   ],
+   "parcours": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "visites": [
+    "avant-nadia",
+    "echu-nadia",
+    "mars-nadia",
+    "sans-nadia",
+    "vente-nadia"
+   ],
+   "titres": [
+    "coproprietaire"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/exercices/{exercice}",
+   "nom": "get_acps_acp_exercices_exercice",
+   "resume": "Lire budgets et comptes, à l'écran ou en export (Accept: text/csv)",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/exercices/{exercice}/rapports",
+   "nom": "post_acps_acp_exercices_exercice_rapports",
+   "resume": "Déposer un rapport de contrôle",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    10
+   ],
+   "visites": [],
+   "titres": [
+    "commissaire_aux_comptes"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": [
+    "conseil"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/exercices/{exercice}/cloture",
+   "nom": "post_acps_acp_exercices_exercice_cloture",
+   "resume": "Clore l'exercice approuvé",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    10
+   ],
+   "visites": [
+    "avant-bruno",
+    "mars-bruno",
+    "seance-bruno",
+    "vente-claire"
+   ],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/pieces",
+   "nom": "post_acps_acp_pieces",
+   "resume": "Déposer une pièce",
+   "ecrans": [
+    "Assemblées",
+    "Comptes",
+    "Dossier",
+    "Décisions",
+    "Lots",
+    "Mon compte",
+    "Qui peut agir",
+    "Une assemblée",
+    "Une vente"
+   ],
+   "parcours": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "visites": [],
+   "titres": [
+    "admin",
+    "commissaire_aux_comptes",
+    "coproprietaire",
+    "delegue",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/pieces",
+   "nom": "get_acps_acp_pieces",
+   "resume": "Lister les pièces",
+   "ecrans": [
+    "Dossier",
+    "Qui peut agir"
+   ],
+   "parcours": [
+    5,
+    6,
+    7,
+    9,
+    12
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "mars-sofia",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "admin",
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "delegue",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "GET /acps/{acp}/pieces/{piece}",
+   "nom": "get_acps_acp_pieces_piece",
+   "resume": "Lire une pièce",
+   "ecrans": [
+    "Comptes"
+   ],
+   "parcours": [
+    4
+   ],
+   "visites": [],
+   "titres": [
+    "membre_conseil"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "commissaire",
+    "depannage",
+    "syndic"
+   ]
+  },
+  {
+   "operation": "GET /acps/{acp}/preuve",
+   "nom": "get_acps_acp_preuve",
+   "resume": "Vérifier la chaîne de preuve",
+   "ecrans": [
+    "Décisions"
+   ],
+   "parcours": [
+    2,
+    10,
+    12
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "depannage",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/annonces",
+   "nom": "get_acps_acp_annonces",
+   "resume": "Lire les annonces",
+   "ecrans": [
+    "Accueil"
+   ],
+   "parcours": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "visites": [
+    "avant-bruno",
+    "avant-nadia",
+    "echu-bruno",
+    "echu-nadia",
+    "echu-paul",
+    "mars-anne",
+    "mars-bruno",
+    "mars-karim",
+    "mars-lin",
+    "mars-nadia",
+    "mars-paul",
+    "sans-nadia",
+    "sans-paul",
+    "seance-bruno",
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "commissaire_aux_comptes",
+    "comptable_externe",
+    "coproprietaire",
+    "delegue",
+    "membre_conseil",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "depannage"
+   ]
+  },
+  {
+   "operation": "GET /acps/{acp}/passations/{passation}",
+   "nom": "get_acps_acp_passations_passation",
+   "resume": "Lire une passation et ce qui manque",
+   "ecrans": [
+    "Dossier"
+   ],
+   "parcours": [
+    5
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "commissaire",
+    "conseil",
+    "depannage"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/passations/{passation}/remise",
+   "nom": "post_acps_acp_passations_passation_remise",
+   "resume": "Remettre le dossier",
+   "ecrans": [
+    "Dossier"
+   ],
+   "parcours": [
+    5
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/ventes",
+   "nom": "post_acps_acp_ventes",
+   "resume": "Ouvrir ou compléter le dossier de vente d'un lot",
+   "ecrans": [
+    "Dossier"
+   ],
+   "parcours": [
+    7
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /acps/{acp}/ventes/{vente}",
+   "nom": "get_acps_acp_ventes_vente",
+   "resume": "Lire un dossier de vente",
+   "ecrans": [
+    "Accueil",
+    "Dossier",
+    "Une vente"
+   ],
+   "parcours": [
+    7
+   ],
+   "visites": [
+    "vente-claire",
+    "vente-nadia"
+   ],
+   "titres": [
+    "coproprietaire",
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": [
+    "commissaire",
+    "conseil",
+    "depannage"
+   ]
+  },
+  {
+   "operation": "POST /acps/{acp}/ventes/{vente}/lien",
+   "nom": "post_acps_acp_ventes_vente_lien",
+   "resume": "Remettre le dossier au notaire, par un lien signé",
+   "ecrans": [
+    "Une vente"
+   ],
+   "parcours": [
+    7
+   ],
+   "visites": [
+    "vente-claire"
+   ],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "DELETE /acps/{acp}/ventes/{vente}/lien",
+   "nom": "delete_acps_acp_ventes_vente_lien",
+   "resume": "Révoquer le lien",
+   "ecrans": [
+    "Une vente"
+   ],
+   "parcours": [
+    7
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "POST /acps/{acp}/ventes/{vente}/transfert",
+   "nom": "post_acps_acp_ventes_vente_transfert",
+   "resume": "Constater l'acte de vente",
+   "ecrans": [
+    "Une vente"
+   ],
+   "parcours": [
+    7
+   ],
+   "visites": [],
+   "titres": [
+    "syndic"
+   ],
+   "refus": [
+    "422"
+   ],
+   "titres_permis_non_joues": []
+  },
+  {
+   "operation": "GET /liens/{jeton}",
+   "nom": "get_liens_jeton",
+   "resume": "Lire un dossier par lien signé",
+   "ecrans": [
+    "Le lien du notaire"
+   ],
+   "parcours": [
+    7
+   ],
+   "visites": [],
+   "titres": [
+    "aucun"
+   ],
+   "refus": [],
+   "titres_permis_non_joues": []
+  }
+ ]
+}

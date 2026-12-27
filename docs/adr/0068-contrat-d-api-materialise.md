@@ -1,6 +1,10 @@
 # ADR 0068 : le contrat d'API est écrit d'abord, le code le rejoint
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences »,
+  avec les deux derniers des « Quatre trous corrigés », ajoutés le même jour. Les treize premiers amendements sont décidés par
+  délégation, sauf D11 et D13 dans le premier, décidées par le PO. Le PO les a acceptés le
+  2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
+  Le quatorzième dit ce que le PO a retiré
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -28,7 +32,7 @@ existe : 80 points d'API, le plafond fixé par le brief.
 4. **Aucun identifiant d'ACP, aucune majorité, aucune part dans un corps** de demande. Ils viennent
    du chemin, du titre ou du calcul.
 
-### Deux trous corrigés
+### Quatre trous corrigés
 
 Accord de @gilmry le 2026-12-24. Le contrat garde ses 80 points d'API.
 
@@ -36,8 +40,10 @@ Accord de @gilmry le 2026-12-24. Le contrat garde ses 80 points d'API.
 |---|---|
 | Rien ne donnait le secret du second facteur, ni les codes de secours | `POST /moi/second-facteur` sans code donne le secret, une seule fois. Avec le code, il active et donne huit codes de secours, une seule fois |
 | Aucun chemin pour un mot de passe oublié ou un lien expiré | `POST /activation` avec un courriel seul envoie un nouveau lien. La réponse est la même, que le courriel soit inscrit ou non |
+| L'administratrice n'a pas de titre, et le contrat en exigeait un partout dans une ACP | `Titre-Id` est facultatif sur les 29 routes que la [matrice des rôles](../conception/matrice-des-roles.md) lui ouvre. Un contrôle compare les deux fichiers |
+| Inscrire une ACP demandait une pièce, qui ne se dépose que dans une ACP | `POST /acps` reçoit le fichier. L'ACP et sa première pièce naissent ensemble |
 
-Deux protections vont avec :
+Deux protections vont avec les deux premiers :
 
 - un nouveau mot de passe ferme les sessions ouvertes et ne lève pas le second facteur ;
 - un second facteur actif ne se remplace que depuis une session qui l'a passé. Sinon, une
@@ -56,3 +62,264 @@ protection. Un syndic l'active donc avant son premier acte.
 
 - Ajouter un point d'API demande d'en retirer un, ou de revoir le périmètre avec le PO.
 - Changer le contrat se fait dans la même PR que le code, avec sa raison.
+
+## Amendement du 2026-12-24
+
+Le texte signé reste tel quel au-dessus. Le contrat a changé et garde ses 80 points d'API. Choix faits **par
+délégation du PO**, sauf mention.
+
+1. **`Titre-Id` est facultatif sur 30 routes**, et non plus 29 : `POST /jugements` s'ajoute, puisque l'administratrice
+   inscrit un jugement (D13, **décidé par le PO**).
+2. **Deux routes renommées** avant tout usage : `…/departs` devient `…/presences`, qui note aussi une arrivée et une
+   correction (D11, **décidé par le PO**) ; `…/declaration-bce` devient `…/preuves-du-syndic`.
+3. **Un refus dit sa règle** : 403 porte `regle`, et une forme refusée porte `champ`.
+4. **Deux contrôles de plus**, dès maintenant, dans le gate `conception` :
+
+   | Contrôle | Ce qu'il voit |
+   |---|---|
+   | [parcours](../conception/parcours.json) joués sur le contrat et la matrice | un identifiant que la personne n'a jamais reçu, un appel que son titre ne permet pas, une route que personne n'utilise |
+   | calculs des exemples | une somme, une part, une majorité ou un IBAN faux dans un exemple |
+
+**Limite** : le parcours ne joue ni l'état d'un mandat, ni les dates, ni les refus. Cela revient aux tests du code.
+
+## Second amendement du 2026-12-24
+
+Décidé **par délégation du PO**. Toujours 80 points d'API, et `Titre-Id` facultatif sur 30 routes.
+
+1. **Tout ce qui s'envoie a une borne** : textes, listes, nombres, pages. Ce que le serveur compose n'en a pas dans le
+   contrat : un plafond y serait faux. Sa taille est mesurée par le gate `mesure`.
+2. **Deux refus ont un code fixe** : `second_facteur_requis` et `code_recent_requis`. L'écran sait quoi proposer.
+3. **Cinq cas de plus passent par des routes existantes** : dette de reprise payée, argent reçu sans lot, avoir remboursé,
+   décompte après la vente, appel renvoyé.
+4. **Le calcul des exemples les connaît** : un solde retire la part d'un appel renvoyé, et ajoute le roulement rendu à
+   l'ancien titulaire.
+
+**Limite** : aucun exemple du contrat ne montre encore un appel renvoyé, ni le décompte d'un ancien titulaire. Ces calculs
+sont prouvés par les seuls tests du gate.
+
+## Troisième amendement du 2026-12-24
+
+Après la validation croisée. Décidé **par délégation du PO**. Toujours 80 points d'API.
+
+1. **Limite précédente, en partie levée** : le contrat montre maintenant le décompte de l'ancien titulaire, un appel passé
+   à l'acheteur, une vente entre deux exercices, des travaux et un exercice clos avec un impayé. Il ne montre toujours
+   aucun appel **renvoyé** : ce calcul-là reste prouvé par les seuls tests du gate.
+2. **Le gate calcule depuis la règle du modèle**, jamais depuis la valeur écrite dans l'exemple. Un montant de départ que
+   le contrat n'explique pas doit figurer dans les exemples chiffrés du modèle. Sinon, il est refusé.
+3. **Une exigence sans route se déclare**, une à une, avec sa décision. Il n'y en a qu'une : FR-050, la commande du serveur
+   ([ADR 0069](0069-identite-et-donnees-personnelles.md#troisième-amendement-du-2026-12-24)). Elle garde ses critères,
+   ses quatre classes de tests et sa story. Si une route la servait, le gate le refuserait.
+4. **Six contrôles de plus** :
+
+   | Contrôle | Ce qu'il voit |
+   |---|---|
+   | bornes | un texte, une liste ou un nombre envoyé sans limite |
+   | champs de calcul | jour de l'acte ou de la jouissance, roulement permanent, nature d'un appel rendus facultatifs |
+   | coordonnées | une adresse ou un courriel rendu à une autre personne que l'administratrice |
+   | lectures et écritures | un copropriétaire qui lit la part des autres, un commissaire ou un dépannage qui écrit |
+   | montants | une table du PRD ou du modèle qui ne se recalcule plus, un montant de story venu de nulle part |
+   | stories | une story placée avant celle qu'elle attend, un `@security` sans défaut à remettre |
+
+**Limites** : une règle écrite en phrase ne se contrôle pas ainsi, et un montant isolé dans une phrase non plus. Remplacer
+« à la clôture » par « à la fin de l'exercice » passe. Un contrôle sur les mots casserait à chaque reformulation : c'est le
+travail d'une relecture. Un montant de story remplacé par un autre montant du PRD passe aussi.
+
+## Quatrième amendement du 2026-12-24
+
+Décidé **par délégation du PO**. Toujours 80 points d'API. Quatre contrôles de plus dans le gate `conception` :
+
+| Contrôle | Ce qu'il voit |
+|---|---|
+| limite de demandes | une route sans réponse 429 ; une route connectée qui ne dit pas `trop_de_demandes`, ou combien attendre |
+| champ exigé avec un autre | un parcours qui envoie `vente` sans `constat`, ou l'inverse. Le gate lit « Exigé avec « … » » dans la description du champ |
+| vente lue des deux côtés | une date ou une procuration qui diffère entre l'exemple du vendeur et celui de l'acheteur |
+| procuration à vérifier | un signalement qui ne reprend pas la déclaration envoyée, ou une assemblée hors de la période |
+
+Pourquoi lire la description : `constat` est facultatif au schéma, car une détention inscrite sans vente n'en a pas. Un test échoue si
+la phrase disparaît du contrat.
+
+**Limites** : ce contrôle ne porte que sur les identifiants, seuls champs que les parcours suivent. Les exemples d'une vente
+se comparent par leur nom, `vendeur_x` et `acheteur_x`. Le gate ne voit pas si le serveur applique la limite : c'est la
+story 1.8.
+
+## Cinquième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API : `POST /personnes` porte aussi le courriel d'une fiche. FR-050 reste
+la seule exigence sans route. Cinq contrôles de plus dans le gate `conception` :
+
+| Contrôle | Ce qu'il voit |
+|---|---|
+| exemples exigés | un refus ou un envoi attendu sans exemple nommé, ou avec un autre code |
+| code cité | un document qui cite un code absent du contrat, sous un autre statut, ou un nom d'exemple pris pour un code |
+| courriel connu | un refus qui dit qu'un courriel est déjà pris, ailleurs qu'à l'administratrice ; un refus ou une annonce qui en montre un |
+| geste sur une fiche | un champ de plus que le courriel, ou un motif facultatif |
+| annonce à poster | l'annonce rendue par une autre route que celle du geste |
+
+**Limites** : le gate lit des textes d'exemple. Il ne voit ni l'ordre des vérifications dans le serveur, ni la durée d'une
+réponse. Il ne vérifie pas que le PRD et le contrat disent la même règle : cela se relit.
+
+## Sixième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API : `POST /personnes` corrige aussi l'adresse d'une fiche. Le gate
+`conception` a un contrôle de plus, `sensibles`, et trois contrôles étendus :
+
+| Contrôle | Ce qu'il voit |
+|---|---|
+| gestes sensibles | une route de la liste de FR-003 sans refus `code_recent_requis` en exemple, ou qui ne dit pas « quinze minutes » ; une route qui l'exige hors de la liste ; une liste différente dans le PRD ou dans `securite.md` |
+| exemples exigés | l'adresse corrigée, et l'envoi de deux choses à la fois |
+| geste sur une fiche | l'adresse avec un autre champ, ou sans motif ou version |
+| annonce à poster | une adresse corrigée annoncée par courriel, donnée à poster à une ACP, ou qui montre une adresse |
+
+**Limites** : la correspondance entre un geste et sa route est écrite dans le gate. Un geste neuf dans FR-003 le fait échouer
+tant qu'on ne lui donne pas sa route. Le gate ne voit pas si le serveur applique le délai : chaque story le prouve.
+
+## Septième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API.
+
+1. **Un constat créé répond 201**, qu'il s'agisse d'un transfert ou d'une correction des premiers titulaires. « Sans suite » répond
+   200 : il ne crée rien à confirmer. Le contrat ne s'adapte pas au gate : c'est le gate qui distingue les deux natures.
+2. **`GET /moi/donnees` rend `apres_correction`** : les paiements et l'avoir d'une personne remplacée, sans appel, ni pièce, ni nom
+   d'une autre personne.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| exemples exigés | les refus de la reprise, de la correction, de la clôture, des notes de crédit et d'un lot sans titulaire ; les deux constats de correction en 201. Deux exemples ne sont plus exigés : leur règle a été retirée (C8) |
+| calculs des exemples | une correction, et l'avoir de la personne remplacée |
+| montants du PRD | les cas b, g, h, i et j de la correction et des notes de crédit (FR-043) |
+| annonces | les dix natures qui ont une règle de lecture propre |
+| lectures à relire | la liste fermée des seize lectures, la même dans la table des changements et dans celle à relire, et le même nombre écrit dans la matrice et dans l'architecture |
+
+**Limites** : les cas a, c, d, e et f sont exigés, pas recalculés. Une règle dite en toutes lettres, sans exemple ni montant, n'est
+pas relue par le gate : une recherche de mots casserait à la première tournure.
+
+## Huitième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| exemples exigés | six refus : qui a constaté et confirme, autre personne que celles du constat, titulaires d'un lot né d'une correction, titre de syndic trop récent, lot sans remplaçant, remplaçant différent ; la demande qui renumérote un lot ; le constat d'un lot sans titulaire |
+| annonces | `titulaires_inscrits` |
+| corrections | la situation de chaque exemple, reprise inscrite ou non, lot sans titulaire, est dans une liste fermée du gate. Elle ne se déduit plus d'une date. Un exemple inconnu est refusé |
+| acte de base corrigé | un lot retiré sans remplaçant ; un ancien lot cité qui n'existe pas ; un lot renuméroté dont la nature ou les quotités changent |
+| quinze jours | un constat montré trop tôt après un titre de syndic ou après les premiers titulaires ; un refus qui ne dit pas le bon jour |
+| parcours | des titulaires inscrits sans vente sur un lot qui en a ; une confirmation sans constat, ou d'un constat dit « sans suite » ; la personne qui a constaté et qui confirme ; d'autres personnes que celles du constat ; un constat qui ne dit pas que les quinze jours sont passés |
+
+Une étape de parcours peut porter deux champs de plus : `nomme`, les personnes que le constat désigne sans fiche, et `quand`, le temps
+écoulé avant elle.
+
+**Limites** : le contrat n'a pas de champ qui dise si la reprise est inscrite. Le gate le lit dans le nom de l'exemple. Il ne compare
+ni les droits, ni les parts, ni l'écriture d'un nom. Dans un parcours, le délai est dit, pas mesuré.
+
+## Neuvième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| exemples exigés | cinq refus : titre inscrit ou confirmé par qui l'a préparé, acte de base validé par qui l'a écrit, numéro de lot repris par un autre, fiche d'une administratrice, mandataire inscrit pour soi |
+| annonces | `mandataire_inscrit`, `decision_annulee`, `paiement_contre_passe` |
+| gestes sensibles | treize routes |
+| validation | le modèle, le PRD et le contrat disent la même règle sur tout acte de base, sans condition de plus |
+| parcours | plusieurs administratrices ; qui a tenu la séance, déposé le PV ou la requête, ou préparé la délégation, et qui inscrit ou confirme ce titre ; qui a écrit ou corrigé un acte de base et le valide après le premier titre de syndic. Un jugement est libre ; toute autre pièce déposée l'est jusqu'à ce titre |
+
+**Limites** : un parcours ne dit pas la nature d'une pièce. Le gate prend pour jugement celle qu'un jugement inscrit cite. Le contrat ne
+rend pas l'auteur d'un brouillon d'acte : l'écran l'apprend par le refus.
+
+## Dixième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| exemples exigés | un refus, à l'envoi et à la correction : la pièce citée par un brouillon d'acte de base n'a pas été déposée à cette fin |
+| lectures à relire | dix-sept lectures |
+| pièce d'un brouillon | le modèle, le PRD, l'envoi et la correction disent la même règle ; la lecture d'une pièce dit jusqu'à quand elle s'ouvre |
+| parcours | un acte de base qui cite une pièce qu'aucune administratrice n'a déposée ; une administratrice qui lit la pièce d'un acte sans avoir à le valider |
+
+**Limites** : un parcours ne dit pas la nature d'une pièce. Le gate vérifie qui l'a déposée, pas qu'elle est de nature « statuts ».
+
+## Onzième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API. Le contrat a été relu d'après tous les écrans de la maquette v2.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| refus | chaque refus du domaine porte sa raison, un mot fixe, et le champ de la demande qu'il désigne |
+| noms | une personne rendue sans son nom ; un champ que l'avis de sécurité ferme et qui réapparaît |
+| assemblées | un point, une présence ou un vote dans un état qui contredit l'assemblée |
+| comptes | une somme due hors des sommes à payer, un avoir rendu sans le compte dit, une correction montrée sans ce qu'elle remplace |
+| dossiers | une preuve rompue sans sa première entrée, une passation ou une vente en retard qui ne le dit pas, un dossier remis sans son jour |
+| exemples exigés | les états que l'écran montre : preuve rompue, avec et sans nom ; remise refusée ; liste filtrée, liste vide |
+| annonces | `remboursement_autre_compte` |
+| gestes sensibles | quatorze routes, et ce nombre dans la sécurité et la matrice |
+| lectures à relire | vingt lectures, et ce nombre dans le projet, la feuille de route et le sommaire des stories |
+
+**Un gate de plus, `maquette`.** Il rejoue sans navigateur la couverture de la maquette v2 : ce que ses scènes ont montré, comparé au
+contrat, à la matrice, aux parcours et aux stories. Le contrat vient de changer et les écrans ne l'ont pas encore suivi : ce gate est
+rouge aujourd'hui.
+
+| Quand le rendre obligatoire | Pour | Contre |
+|---|---|---|
+| Tout de suite | rien ne passe | aucun commit de conception ne passe avant les écrans |
+| Plus tard, sans le lancer | rien à lire | le trou s'oublie |
+| **Lancé et affiché à chaque fois, obligatoire après la passe du Chercheur UX (retenu)** | l'écart se lit à chaque passage | une personne doit retirer la ligne qui le rend facultatif |
+
+Le gate dit « pas encore obligatoire » dans sa sortie et dans la dernière ligne de `harness/ci.sh`. Il ne dit jamais « vert » à la place
+d'un rouge. Le jour où il est vert, il devient rouge s'il est encore marqué facultatif : la marque ne peut pas rester.
+
+**Limites** : la couverture lit une trace enregistrée. Elle voit qu'elle est périmée, elle ne la rejoue pas : il y faut un navigateur.
+Le gate `conception` lit des exemples, pas un serveur : un nom rendu à qui n'y a pas droit se prouvera par les tests `@security`.
+
+## Douzième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API, quatorze gestes sensibles et vingt lectures à relire.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| annonces | `avoir_rendu` remplace `remboursement_autre_compte` : un avoir rendu s'annonce quel que soit le compte |
+| exemples exigés | une pièce d'une autre nature refusée au remboursement ; une pièce de remboursement refusée comme commune ; l'annonce pour les deux comptes |
+| pièces de remboursement | la nature manque au dépôt, à la lecture ou au filtre ; elle entre dans un dossier remis ; une telle pièce est commune, ou citée par un autre acte ; un avoir rendu montre à la fois la pièce et qu'elle est réservée, ou ni l'un ni l'autre |
+
+**Limites** : le gate lit des exemples. Qui ouvre une pièce se prouvera par les tests `@security`.
+
+## Treizième amendement du 2026-12-25
+
+Décidé **par délégation du PO**. Toujours 80 points d'API.
+
+**Le gate `maquette` est obligatoire.** Les écrans suivent la conception finale depuis le commit `b103d2de`, et `OBLIGATOIRE` est vrai
+dans `harness/maquette/gate.py`. Un trou de couverture ou une trace périmée arrête `harness/ci.sh`. Ce que le onzième amendement disait
+d'un gate rouge et facultatif ne vaut plus. Toute modification du contrat ou de la matrice demande donc de rejouer la maquette dans un
+navigateur, dans le même commit.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| exemples, mandat | un syndic qui dépose une pièce ou rend un avoir à une date hors de son mandat |
+| exemples, remise | un refus de remise qui ne nomme pas les éléments manquants du dossier ouvert ; une remise acceptée qui en tait un |
+| textes | second facteur retiré, accès fermé, courriel changé : le texte de l'exemple n'est pas celui de `securite.md`, aux dates près |
+| exemples exigés | un avoir rendu sur un autre compte sans demande ni confirmation : un seul refus, qui nomme les deux |
+
+**Limites** : une annonce ne nomme pas toujours qui agit, et un mouvement ne le dit jamais. Le contrôle du mandat ne lit donc que la
+personne qui dépose une pièce et celle que nomme le résumé d'un remboursement.
+
+## Quatorzième amendement du 2026-12-26
+
+Décidé **par le PO** pour le premier point. Toujours 80 points d'API et quatorze gestes sensibles.
+
+1. **Retiré** : le délai imposé à un nouveau titre de syndic avant son premier constat est supprimé (C8). Avec lui partent, du huitième
+   amendement :
+   - le refus « titre de syndic trop récent » parmi les exemples exigés. Cinq refus de cette ligne restent exigés ;
+   - la ligne « quinze jours » de la table des contrôles ;
+   - dans la ligne « parcours », le constat qui devait dire que les quinze jours sont passés, et le champ `quand` d'une étape. Le champ
+     `nomme` reste.
+2. **Un contrôle de plus**, qui n'ouvre et ne ferme aucun droit :
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| droits de lire | une case ouverte ou fermée dans la matrice, pour une route qui lit, sans la même décision dans le gate ; une route qui lit, inconnue du gate |
+
+Les « lectures à relire » des amendements précédents sont les vingt lectures que le PO a gardées le 2026-12-26.
+
+**Limites** : ce contrôle compare des cases. Il ne lit pas ce que « partiel » recouvre, et ne prouve pas que le serveur applique la matrice :
+les tests `@security` le feront.
