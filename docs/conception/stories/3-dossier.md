@@ -178,7 +178,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   mention voulue par la loi y soit sans que je la retape.
 - **Exigences** : FR-001, FR-021, FR-024, FR-046, SEC-022
 - **Points d'API** : aucun nouveau
-- **Après** : 1.5, 3.3, 3.5
+- **Après** : 1.5, 2.7, 3.3
 - **Couches** : domain, infrastructure, écran · **Taille** : S
 - **Écran** : haut de chaque document et pied de chaque courriel : nom légal et numéro ; « numéro à compléter » s'il
   manque encore.
@@ -204,7 +204,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Exigences** : FR-001, FR-002, FR-003, FR-004, FR-005, FR-010, FR-011, FR-013, FR-050, SEC-001, SEC-017
 - **Points d'API** : aucun
 - **Après** : 1.7, 1.10, 1.11, 1.18, 1.25, 1.28, 1.29, 1.31, 2.6, 2.7, 2.9, 2.11, 1.35, 1.36, 1.37, 1.34, 3.2, 3.6,
-  3.8, 3.10, 3.11, 3.12, 3.14, 1.38, 1.39, 2.12, 2.13, 3.15
+  3.8, 3.10, 3.11, 3.12, 3.14, 1.38, 1.39, 2.12, 2.13, 3.15, 3.16
 - **Couches** : écran, tests · **Taille** : L
 - **Écran** : tous ceux des epics 1 à 3, enchaînés, au clavier et à 360 px de large.
 - **Critère** : Étant donné un serveur neuf, quand Sofia, créée par la commande, inscrit Les Tilleuls, alors Nadia y

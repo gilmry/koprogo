@@ -86,3 +86,42 @@
 ## Pas fait
 
 - Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+# Quatrième passe : les stories suivent la règle « KoproGo obéit »
+
+- **Autorisé par** : la session principale. Base : `5861b634`
+
+## Fait
+
+- Les refus que le modèle ne garde plus deviennent un avertissement, une mention ou « motif non donné », dans les epics 1 à 6. Chaque
+  refus gardé cite un des cinq cas du modèle, § 1.
+- **SEC-029** : trois tests dans chaque story qui avertit (premier envoi, second envoi avec l'empreinte, fait changé). Le mécanisme commun
+  reste en 1.35 et 1.38.
+- SEC-003, SEC-009, SEC-016, SEC-020 et SEC-021 ajoutées là où `securite.md` les demande.
+- Règles neuves du PRD : remise complète ou incomplète (6.8, 6.34, 6.36), note de crédit sans pièce (5.20), textes sur mes données (3.15).
+- **Dix-sept stories neuves** : 0.12, 1.38, 1.39, 2.12, 2.13, 3.15, 3.16, 4.17 à 4.20, 5.24, 5.25, 6.35 à 6.38.
+- README : 162 stories, 133,75 jours, 160,5 avec la réserve ; ordre de travail ; questions de droit 53 à 65 et de comptes 17 à 20.
+
+## Décidé par délégation du PO
+
+- La découpe, la taille et la place des stories neuves.
+- 5.20 : une note de crédit sans pièce suit la règle de la facture. Le modèle et le PRD ne le disent pas encore.
+
+## À reprendre par d'autres
+
+- **Veilleur mutants** : deux preuves ont changé de nom, `titre_refuse_sans_syndic_ce_jour_la` devient `assemblee_sans_syndic_avertit`
+  (M-R-M2-1, 1.36) et `avoir_rendu_au_plus_a_son_montant` devient `avoir_depasse_avertit_puis_dette` (M-FR-034-4, 5.14). Notes à relire :
+  M-R-G1-1, M-R-G6-1, M-R-G8-1, M-R-G8-3, M-R-G11-1, M-R-G14-1, M-R-B3-1 et M-R-C20-2. Preuves neuves à placer :
+  `depassement_dit_au_centime`, `compte_dit_avec_le_reste`, `part_a_appeler_hors_des_soldes`, `budget_non_vote_se_lit_sur_l_appel`,
+  `numero_sur_chaque_document` et `calcul_garde_a_cote_du_pv`.
+- **Architecte sécurité** : la table « De la menace à la story » nomme 2.3, 2.6, 4.1, 5.3, 6.5 et 6.12. Les tests sont en 2.12, 2.13,
+  4.19, 5.4 et 5.24, 6.35 et 6.16.
+- **PM et architecte** : « deja_convoquee » et « deja_remise » n'ont pas le même cas au PRD (4) et au contrat (2). Les stories 4.4 et 6.8
+  suivent le PRD.
+- **PM** : aucun critère du PRD ne dit le numéro d'entreprise sur les documents (règle B7, 3.16).
+- **UX** : ranger les dix-sept stories neuves dans la maquette.
+
+## Pas fait
+
+- `pertinence-des-tests.md` et la coupe de l'incrément 1, qui fait 68 stories.
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
