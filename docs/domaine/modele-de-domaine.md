@@ -243,7 +243,8 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
     - **Deux personnes.** Un administrateur prépare la fin du mandat, un autre la confirme. « Qui prépare ne confirme
       pas » s'applique. Le syndic en place, ou son représentant, ne la confirme jamais, même administrateur. La personne
       élue à sa place non plus, ni son représentant (cas 5). (PO, 2026-12-27, pour le second administrateur et le syndic
-      en place ; la personne élue est décidée par délégation du PO)
+      en place ; la personne élue est décidée par délégation du PO) S'il est administrateur, le syndic en place peut
+      préparer sa propre fin : un autre la confirme. (Décidé par délégation du PO)
     - **Avertissement**, avant la préparation, puis avant la confirmation : « Cette décision est sans quorum. » ou « Le PV
       dit cette décision adoptée, le calcul la dit refusée. » Puis : « Elle met fin au mandat du syndic en place, et peut
       être contestée. » Si aucun autre titre de syndic n'est prêt : « L'ACP sera sans syndic, et aucun paiement ne
@@ -255,6 +256,11 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
       est prévenue de l'attente au bout de deux jours, comme pour un titre. Un autre administrateur peut confirmer. Si le
       mandat finit autrement entre-temps, il n'y a plus rien à confirmer. (Décidé par délégation du PO)
     - **Sans remplaçant.** Le mandat finit de même, et l'ACP est sans syndic : M7 s'applique. (Décidé par délégation du PO)
+    - **Avec un remplaçant.** La fin du mandat et le titre du remplaçant sont deux confirmations distinctes. L'écran
+      propose la seconde juste après la première. Faites le même jour, elles ne laissent aucun vide : le mandat court
+      encore ce jour-là, et le nouveau titre commence le lendemain. (Décidé par délégation du PO)
+    - **Révocation annulée ensuite par un juge.** Le titre revient par la voie du titre fondé sur un jugement, sans règle
+      à part. (Décidé par délégation du PO, à confirmer par un juriste : question 54)
     - **Ensuite**, c'est un syndic révoqué comme un autre : remise du dossier, lecture fermée après 90 jours (M3).
       L'annonce est « Titre terminé », à tous les copropriétaires et à lui. (Décidé par délégation du PO)
     - **Exemple.** Le mandat de Bruno court jusqu'au 31 mars 2028. Le 12 mars 2027, une séance sans quorum le révoque et
@@ -609,6 +615,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   l'administrateur l'inscrit : un syndic ne bloque pas le jugement qui l'écarte. (PO) Une décision annulée
   ou réformée par un jugement est annoncée à tous les copropriétaires. L'annonce dit la décision et le
   jour du jugement, sans ouvrir sa pièce à qui ne peut pas la lire (C15). (Décidé par délégation du PO)
+  Si cette décision reprend ensuite son effet, par un jugement corrigé ou un recours (C15), c'est annoncé à tous de la
+  même façon. (Décidé par délégation du PO)
 - **A8.** Une décision prise avant l'inscription de l'ACP se prouve par son PV, déposé comme
   pièce. Elle peut fonder un budget, un contrat, le montant de mise en concurrence (C12) ou un
   acte modificatif (B2), et se montre partout comme antérieure. Elle ne fonde ni une
@@ -1425,6 +1433,8 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     juriste)
 - **C14.** Un copropriétaire qui gagne entièrement son procès contre l'ACP ne paie
   aucune part des honoraires et dépens. Les autres la portent. (Loi, 3.92 § 9)
+  - **Avant le jugement**, il participe comme les autres aux provisions pour ces frais. (Loi, 3.92 § 9) Une charge du
+    procès validée avant le jugement se corrige ensuite selon C19. (Décidé par délégation du PO)
 - **C15.** Le syndic informe sans délai les copropriétaires des actions en justice, par
   ou contre l'ACP. (Loi, 3.92 § 1er) La partie adverse ne lit pas la correspondance avec
   l'avocat de l'ACP, ni comme copropriétaire, ni comme membre du conseil. (PO) Il en va de
@@ -1456,6 +1466,13 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       sien, et le litige cité à tort est de nouveau en cours. Les parts déjà faites se corrigent selon C19. (Décidé par
       délégation du PO)
   - **Appel, opposition et cassation** : chacun s'inscrit comme un nouveau litige. (Décidé par délégation du PO)
+    - **Citer le litige d'avant** est possible, jamais obligatoire. S'il est cité, la dernière issue vaut pour les deux
+      (C14), et les parts déjà faites se corrigent selon C19. Tant que le recours n'a pas d'issue, la première tient.
+      Une fin sans jugement n'est pas une issue. (Décidé par délégation du PO, à confirmer par un juriste)
+  - **Litige mal cité.** Un litige inscrit avec une erreur, sur la partie adverse par exemple, se corrige selon A2 : un
+    second le remplace, et les deux restent visibles, dans les limites de cette règle. Seul le second a un effet. La
+    fin, les jugements et les pièces du premier se lisent avec lui. Qui peut inscrire un litige peut le corriger.
+    (Décidé par délégation du PO)
   - **Qui est partie adverse.** La personne que le litige cite, et le représentant d'une société citée. Un cotitulaire ne
     l'est que s'il est cité. (Décidé par délégation du PO)
     - **La citer.** L'écran propose d'abord les participants connus de l'ACP. Un nom libre qui ressemble à l'un d'eux donne
@@ -1511,11 +1528,12 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     correction s'ajoute, personne par personne, dans le plus ancien exercice ouvert. Elle cite l'erreur
     d'origine. (PO, 2026-12-27, à confirmer par un comptable)
     - **Quand** : une vente apprise après une clôture, une vente confirmée avec une erreur (C8), des quotités mal
-      recopiées (B2). (PO, 2026-12-27) Aussi un mauvais acheteur, ou de mauvais premiers titulaires (C8). (Décidé
-      par délégation du PO)
+      recopiées (B2). (PO, 2026-12-27) Aussi un mauvais acheteur, ou de mauvais premiers titulaires (C8). Aussi l'issue
+      d'un procès, connue ou corrigée après la clôture (C14, C15). (Décidé par délégation du PO)
     - **Qui** : le produit calcule, personne ne saisit de montant. Pour une vente ou des titulaires, le syndic
       prépare par son constat et un administrateur confirme (C8). Pour des quotités, un administrateur écrit l'acte
-      corrigé et un autre le valide (B2). L'écriture naît de cette confirmation. L'administrateur lit la pièce, les
+      corrigé et un autre le valide (B2). L'écriture naît de cette confirmation. Pour l'issue d'un procès, elle naît de
+      l'inscription du jugement, ou de celui qui le corrige. L'administrateur lit la pièce, les
       personnes et les dates, jamais les montants (S1). (Décidé par délégation du PO)
     - **Calcul** : pour chaque exercice clos, ce que chacun aurait porté avec les bonnes données (C4, C13), moins
       ce que les comptes lui ont laissé. Cela couvre les charges, les frais extraordinaires et la part de réserve.
@@ -2353,7 +2371,8 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
       Des juges de paix ont annulé une telle assemblée, sur demande, lus par résumé.
 54. Le PV signé dit « adopté », et le calcul dit « refusé ». Les comptes peuvent-ils suivre le PV ? Le PV peut-il porter
     les deux ? Le syndic ainsi élu l'est-il, et le syndic ainsi révoqué ne l'est-il plus, tant que personne n'attaque ?
-    (G9, T10)
+    Si un juge annule la révocation, le titre du syndic révoqué revient-il, depuis quel jour, et que devient celui de son
+    remplaçant ? (G9, T10)
     - **B.** L'appel de fonds, le contrat et le titre du syndic en dépendent.
     - **Avertir.** Prise contre les règles de majorité, une décision lie tant qu'elle n'est pas annulée (Cour de
       cassation, 2 mai 2024, lue par commentaire). Un PV qui porte les deux résultats : rien trouvé.
