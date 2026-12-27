@@ -48,6 +48,8 @@
   27 décembre (avertissement, écriture corrective, vente confirmée corrigée, dette choisie, titre né d'un PV, remise du dossier, ouverture d'un
   accès) ; un mandat échu ne rend plus aucun pouvoir ; scénarios d'abus par famille (§ 5). Deux exigences neuves, SEC-029 et SEC-030. Aucune
   exigence affaiblie.
+- **Complété le 2026-12-27 par AppSec** : la preuve de chaque exigence, son niveau de test et la ligne de code à casser sont dans
+  [preuves-securite.md](preuves-securite.md). Les défauts de la table du § 5 y sont relus, et les faibles remplacés. Aucune exigence ne change.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -191,6 +193,7 @@ Un flux neuf ajoute sa ligne ici avant son code.
 ## 5. Ce que chaque test doit voir
 
 Un test `@security` compte seulement si, la protection retirée, il **échoue**. Voici le défaut à planter.
+Plusieurs lignes disent l'essai plutôt que le défaut. Le test, son niveau et le défaut dans le code : [preuves-securite.md](preuves-securite.md).
 
 | Exigence | Précision | Défaut à planter |
 |---|---|---|

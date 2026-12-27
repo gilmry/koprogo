@@ -1,11 +1,11 @@
 # Plan de gestion des vulnérabilités
 
-- **Statut** : structure, part de l'architecte et part de l'architecte sécurité (§ 1, 3, 4 et 5) écrites le 2026-12-27, proposées. **Le reste est à
-  remplir** : chaque partie nomme sa persona. Ce qui dépend de Sluis ou de l'ASBL est « à convenir »
+- **Statut** : structure, parts de l'architecte, de l'architecte sécurité (§ 1, 3, 4 et 5) et d'AppSec (« Code » au § 2, relecture du § 3, § 7)
+  écrites le 2026-12-27, proposées. **Le reste est à remplir** : chaque partie nomme sa persona. Ce qui dépend de Sluis ou de l'ASBL est « à convenir »
 - **Attendu avant** : la première recette
 - **Modèle** : `bmad/livrables/plan-vulnerabilites.template.md` du dépôt Foyer
 - **Voir aussi** : [architecture](architecture.md), [sécurité](securite.md), [SECURITY.md](../../SECURITY.md),
-  [ADR 0072](../adr/0072-mutants-declares.md)
+  [ADR 0072](../adr/0072-mutants-declares.md), [preuves de sécurité](preuves-securite.md)
 
 Les gates trouvent les failles. Ce plan dit qui décide, dans quel délai, et comment on le dit. **Le dépôt est public** : aucune faille ouverte ne se décrit ici.
 
@@ -52,7 +52,7 @@ correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deu
 
 ## 2. Identifier
 
-*Dépendances, image et secrets : rempli par l'architecte. Le reste est à remplir.*
+*Dépendances, image et secrets : rempli par l'architecte. Code : par AppSec. Le reste est à remplir.*
 
 | Source | Moyen | Quand | État |
 |---|---|---|---|
@@ -62,12 +62,18 @@ correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deu
 | Image livrée | Trivy sur l'image construite | chaque image, puis chaque semaine sur la dernière livrée | prévu, squelette |
 | Secrets | gate `secrets` | chaque PR | **déjà** |
 | Exigences dont la preuve manque | gate `mutants` ([ADR 0072](../adr/0072-mutants-declares.md)) | PR, semaine, version | décidé, à écrire |
-| Code | *à remplir par AppSec* | | |
+| Code : règles propres à KoproGo | clippy sur une liste courte, requêtes vérifiées à la compilation, motifs Opengrep de ce dépôt ([les dix-huit règles](preuves-securite.md#5-règles-de-codage-sûr)). Un écart bloque | chaque PR | prévu, squelette |
+| Code : défauts généraux | CodeQL pour Rust, qui connaît actix-web et sqlx [12] : base, journaux, TLS, chemins, appels sortants [13]. À trier, ne bloque pas | chaque semaine, et avant une version | prévu, squelette |
+| Code : exigences | un test par protection, et son défaut ([preuves](preuves-securite.md#2-les-preuves)) | chaque PR | prévu, avec chaque story |
+| Code : ce qu'aucun outil ne voit | relecture AppSec d'une PR qui touche un accès, un secret, l'argent, une politique de lignes ou un voisin | ces PR | à convenir : une seule personne maintient KoproGo |
 | Produit qui tourne | *à remplir par le Pentester* | | |
 | Faiblesses connues (CWE) reliées aux exigences | *à remplir par le Veilleur mutants* | | |
 | Signalement d'une personne | [SECURITY.md](../../SECURITY.md) | à réception | **déjà** |
 
 - **Une analyse par semaine, même sans commit.** Une faille publiée ne prévient pas le dépôt.
+- **CodeQL** : sa licence permet l'analyse automatique d'un code libre tenu sur GitHub [14]. Qui voit ses alertes sur un dépôt public n'est **pas
+  vérifié**. Jusque-là, il se lance sur le poste, et son rapport ne quitte pas le poste.
+- Un constat confirmé suit le § 3. Un faux positif s'écrit avec sa raison, à côté de la ligne.
 - Dependabot ne propose pas de PR **de sécurité** pour les images Docker, seulement de version [4]. L'image dépend donc du passage hebdomadaire de Trivy.
 - Pas de cargo-audit en plus : il ne lit que `Cargo.lock` et une base d'avis [2], ce que Trivy et cargo-deny font déjà. Pour Rust, Trivy lit la
   base OSV de crates.io [5].
@@ -82,7 +88,7 @@ correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deu
 
 ## 3. Analyser et évaluer
 
-*Rempli par l'architecte sécurité. À relire par AppSec.*
+*Rempli par l'architecte sécurité. Relu et complété par AppSec le 2026-12-27.*
 
 **Point de départ : CVSS version 4** [6]. La note de l'avis publié, ou la nôtre si la faille est dans KoproGo.
 
@@ -106,6 +112,13 @@ Elle sert à choisir par quoi commencer, à gravité égale.
 
 **Monte d'un cran**, un seul : une exploitation connue ; une donnée d'une autre ACP, d'un autre lot ou d'un vote ; l'argent, un titre, la preuve ou
 une clé.
+
+**Une faille déjà exploitée a sept jours, quelle que soit sa gravité.** [SECURITY.md](../../SECURITY.md) le promet. Monter d'un cran ne suffit pas : une
+moyenne deviendrait haute, avec trente jours.
+
+**Une faille de notre code** n'a pas de note publiée. On écrit le vecteur CVSS et sa raison dans l'avis privé, avant de choisir le délai.
+
+**Une protection manquante** se juge par ce qu'elle laisse faire. Une exigence sans test n'est pas une faille : c'est un manque de preuve, suivi au § 8.
 
 **Baisse d'un cran** seulement par écrit, avec la preuve que le code n'est pas atteint. Dans le doute, la gravité ne baisse pas.
 
@@ -175,7 +188,36 @@ La partie publique est [SECURITY.md](../../SECURITY.md). *À relire par le Pente
 
 ## 7. Automatiser
 
-*À remplir par AppSec* : le suivi des délais et des acceptations à revoir.
+*Rempli par AppSec le 2026-12-27. Rien n'est encore en place.*
+
+**Le registre est l'ensemble des avis de sécurité privés du dépôt.** Pas de tableau, pas d'issue : le dépôt est public. Seuls ses propriétaires et administrateurs,
+et les personnes invitées, lisent un avis en brouillon [15]. Chaque avis porte :
+
+| Champ | Contenu |
+|---|---|
+| Gravité | le vecteur, la note, et ce qui l'a fait monter ou baisser (§ 3) |
+| Confirmée le | le jour où le délai part (§ 4) |
+| Échéance | calculée : 7, 30 ou 90 jours ; 7 si la faille est exploitée |
+| Responsable | une personne, jamais un rôle |
+| Réponse | corriger, mitiger, éviter ou accepter |
+| Preuve | le test qui échouait, puis le commit livré |
+
+**Ce qui se fait seul**
+
+| Quand | Quoi | Ce qui sort en public |
+|---|---|---|
+| chaque semaine, sans commit | Trivy sur les verrous et sur la dernière image livrée ; la liste KEV, publiée en JSON par la CISA [16], croisée avec nos composants | rien. Une faille grave d'une dépendance rend le gate rouge, sans phrase sur ce qu'elle permet chez nous |
+| chaque semaine, sur le poste | un script lit les avis privés : échéance passée, échéance dans sept jours, champ vide | rien |
+| chaque PR | acceptations relues : un ADR d'acceptation dont la date de revue est passée rend le gate `plancher` rouge | le numéro de l'ADR |
+| chaque revue | comptes par gravité, délais tenus ou non (§ 5) | des nombres |
+
+- **Une acceptation a une fin.** Elle est une ligne dans la liste d'exceptions de l'outil, avec l'ADR et sa date. Sans ADR ou sans date, le gate est rouge.
+- **Le correctif se prépare en privé.** GitHub ne joue aucun contrôle sur la copie privée temporaire d'un avis [17]. On lance donc `bash harness/ci.sh` sur le
+  poste, on garde son code de sortie dans l'avis, et les gates passent une seconde fois à la fusion.
+- **Le silence n'est pas un vert.** Une analyse qui n'a pas pu lire sa base de failles est rouge. Un passage de la semaine manqué se voit à la revue, et bloque
+  l'étiquette de version.
+- **Peu d'alertes.** Ne prévient tout de suite que : une faille exploitée, une critique, une échéance passée. Le reste attend le passage de la semaine.
+- **À convenir** : qui reçoit ces alertes quand la personne qui maintient KoproGo est absente (§ 1), et par quel canal Sluis est prévenu.
 
 ## 8. Mutants et faiblesses connues
 
@@ -196,3 +238,9 @@ Lues le 2026-12-27.
 9. Commission européenne : [CRA et logiciel libre](https://digital-strategy.ec.europa.eu/en/policies/cra-open-source), mise à jour du 30 novembre 2026
 10. CRA, [article 24](https://www.european-cyber-resilience-act.com/Cyber_Resilience_Act_Article_24.html) : copie du texte, pas la source officielle
 11. Travers Smith : [signalements du CRA](https://www.traverssmith.com/knowledge/knowledge-container/the-eu-cyber-resilience-acts-vulnerability-and-incident-reporting-requirements-are-now-live/), avis d'un cabinet
+12. CodeQL : [langages et bibliothèques](https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/)
+13. CodeQL : [contrôles pour Rust](https://codeql.github.com/codeql-query-help/rust/)
+14. CodeQL : [licence](https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md)
+15. GitHub : [qui lit un avis privé](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/permission-levels-for-repository-security-advisories)
+16. CISA : [failles exploitées](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+17. GitHub : [copie privée temporaire](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/collaborating-in-a-temporary-private-fork-to-resolve-a-repository-security-vulnerability)

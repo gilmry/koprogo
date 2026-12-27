@@ -1,0 +1,463 @@
+# Preuves de sécurité : un test et un défaut par protection
+
+- **Statut** : proposé le 2026-12-27 par AppSec. Choix décidés par délégation du PO. Aucun code n'existe : **rien ici n'est prouvé**
+- **Entrées** : [exigences](architecture.md#10-menaces), [ce que chaque test doit voir](securite.md#5-ce-que-chaque-test-doit-voir),
+  [niveaux de test](architecture.md#11-tests), [ADR 0072](../adr/0072-mutants-declares.md)
+- **Suite** : le Veilleur mutants écrit le catalogue, le Scrum Master place les tests dans les stories, le Pentester essaie le reste
+
+**Pourquoi un fichier à part.** `securite.md` dit la règle et le cas à voir. Il dépasse déjà 1 200 lignes. Cette page dit où le test se joue, ce
+qu'il observe, et la ligne de code à casser. Elle renvoie aux précisions du § 5 et ne les recopie pas. En cas d'écart, `securite.md` a raison.
+
+## 1. Lire les tables
+
+- **Une ligne = un test, un défaut.** Le test qui doit rougir est celui de la ligne. S'il reste vert une fois le défaut posé, il ne prouve rien.
+- Les noms de tests sont proposés. Chaque test cite son exigence, pour le gate `trace-sec`.
+- **Cinq lignes au plus par exigence**, la limite du catalogue. La première est la plus utile si une seule est gardée.
+- **« Aussi »** : ce qui se teste sans entrer au catalogue.
+
+| Niveau | Où il se joue |
+|---|---|
+| **U** | unitaire : domaine, sans base ni réseau |
+| **CU** | cas d'usage : application, avec de faux voisins qui notent les appels |
+| **I** | intégration : vrai PostgreSQL jetable, avec les deux comptes |
+| **C** | contrat : serveur réel, par HTTP |
+| **E** | bout en bout : navigateur |
+
+Quatre règles pour que le défaut se voie :
+
+1. **Une couche à la fois.** La base et le code protègent souvent la même chose. Si l'un tombe, l'autre cache le défaut. Le test de la base parle
+   donc SQL, sans filtre. Celui du code observe le code.
+2. **La raison, pas seulement l'échec.** Le test compare le code de refus, ou le code d'erreur de PostgreSQL. Un refus venu d'ailleurs ne compte pas.
+3. **Le cas permis d'abord.** Chaque test de refus montre aussi le même geste accepté. Sinon, un serveur qui refuse tout passerait.
+4. **Une course se force.** La première connexion tient le verrou. Le test attend de voir la seconde bloquée, puis libère. Jamais de pause au hasard.
+
+## 2. Les preuves
+
+### SEC-001 : une autre ACP, ou le titre d'un autre
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `base_sans_filtre_une_seule_acp` | I | compte de l'application, portée posée sur A : lire chaque table sans condition ne rend que A | politique remplacée par `USING (true)` |
+| `titre_d_une_autre_personne` | C | sur chaque route d'une ACP, même statut et même corps que pour une ACP inconnue : 404 | retirer la comparaison entre la personne du titre et celle de la session |
+| `portee_finie_avec_la_transaction` | I | la même connexion, réutilisée sans portée, ne lit aucune ligne | portée posée pour la session : `set_config(…, false)` au lieu de `true` [1] |
+| `chaque_table_a_sa_politique` | I | toute table qui a une colonne `acp_id` a la politique activée **et** forcée [2] | retirer `FORCE ROW LEVEL SECURITY` d'une table |
+| `lecture_selon_le_cote_de_la_vente` | I | l'acquéreur ne lit aucun appel du vendeur | filtrer sur le lot seul |
+
+**Aussi** : `Cache-Control: no-store` sur chaque réponse ; accès typé qui ne se fabrique pas ailleurs. Ce second test est une compilation qui doit
+échouer : il se joue dans `unit`, sans mutant ([§ 4](#4-relecture-des-défauts-de-securitemd)).
+Détails : [titulaires](securite.md#titulaires-dun-même-lot-et-les-deux-côtés-dune-vente-sec-001-sec-003).
+
+### SEC-002 : citer l'objet ou la personne d'une autre ACP
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `cle_etrangere_composee` | I | inscrire dans A une ligne qui cite un objet de B : erreur 23503, pour chaque lien entre tables d'une ACP | clé étrangère sur `id` seul. La politique de lignes ne rattrape pas : PostgreSQL ne l'applique pas à ce contrôle [2] |
+| `personne_d_ailleurs_comme_inconnue` | C | une personne de B et un identifiant au hasard : même réponse, pour chaque champ qui cite une personne | retirer la condition « a ou a eu un titre ici » |
+
+**Aussi** : le test tire sa liste de champs du contrat. Un champ neuf sans cas est rouge.
+
+### SEC-003 : un titre clos, échu, à confirmer ou insuffisant
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `mandat_echu_des_le_lendemain` | U | dernier jour accepté, jour suivant refusé | fin de mandat comparée avec un jour de plus |
+| `jour_de_bruxelles` | U | à minuit et demi à Bruxelles, le jour a changé | prendre le jour en temps universel |
+| `echu_rien_que_la_remise` | C | paiement urgent : 403, « mandat_echu ». Remise du dossier : acceptée | ajouter le paiement urgent aux gestes permis |
+| `titre_clos_pendant_la_session` | I | même cookie, titre clos entre deux appels : le second est refusé | garder l'état du titre dans la session |
+| `titre_a_confirmer_sans_droit` | CU | table de tous les états et de tous les gestes, comparée à la matrice | traiter « à confirmer » comme « en cours » |
+
+### SEC-004 : un compte pris par essais
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `code_sert_une_fois` | I | le même code, deux fois : la seconde est refusée | ne pas garder la dernière période utilisée |
+| `centieme_echec` | CU | après 99 échecs, le bon mot de passe passe. Après 100, il faut un nouveau lien | `>= 100` devient `> 100` |
+| `ralenti_par_origine` | CU | trop d'échecs d'une même origine, sur des comptes différents : 429 | ne compter que par compte |
+| `ralenti_par_compte` | CU | trop d'échecs sur un compte, depuis des origines différentes : 429 | ne compter que par origine |
+| `decalage_du_code` | U | une période de décalage acceptée, deux refusées | élargir la fenêtre à deux |
+
+**Aussi** : un mot de passe de la liste locale est refusé, à l'activation et au changement.
+
+### SEC-005 : une session volée
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `autres_sessions_fermees` | I | mot de passe ou second facteur changé : les autres cookies reçoivent 401 | retirer la suppression des autres sessions |
+| `douze_heures_quoi_qu_il_arrive` | CU | session utilisée sans arrêt : refusée à douze heures | repousser la fin à chaque appel |
+| `identifiant_neuf_a_la_connexion` | C | le cookie présenté avant la connexion n'est jamais celui d'après | reprendre l'identifiant reçu |
+| `session_gardee_en_empreinte` | I | la valeur du cookie ne se trouve dans aucune table | garder le jeton lui-même |
+
+### SEC-006 : savoir si une personne a un compte
+
+La durée ne se prouve pas bien par un chronomètre. Le test regarde **l'ordre et la liste des appels** aux voisins.
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `oubli_repond_avant_de_chercher` | CU | courriel connu ou inconnu : les mêmes appels avant la réponse, aucun vers les fiches | chercher la fiche avant de répondre |
+| `connexion_inconnue_calcule_aussi` | CU | courriel inconnu : une vérification de mot de passe est faite quand même | répondre dès que le compte manque |
+| `courriel_pris_reste_tu` | C | changer son courriel pour un pris, puis un libre : réponses égales, à l'octet près | rendre un refus propre au doublon |
+| `titre_avant_courriel` | C | sans titre : même 403 pour un courriel connu ou non | inverser les deux contrôles |
+
+**Aussi** : l'écart de durée est mesuré et montré. Il ne bloque pas.
+
+### SEC-007 : un acte ou une pièce retouchés
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `verification_voit_la_retouche` | I | ligne changée avec le compte propriétaire, déclencheur levé : la vérification nomme son rang | vérifier les liens de la chaîne, sans recalculer l'empreinte du contenu |
+| `piece_comparee_avant_d_etre_rendue` | I | fichier remplacé dans le faux stockage : aucun octet rendu | retirer la comparaison des empreintes |
+| `application_sans_droit_de_retouche` | I | modifier, supprimer ou vider une table immuable : erreur 42501, table par table | donner `UPDATE` au compte de l'application |
+| `declencheur_refuse_au_proprietaire` | I | modifier, supprimer, vider : le refus du déclencheur | oublier `TRUNCATE`, qui a son propre déclencheur [3] |
+
+Le droit et le déclencheur se cachent l'un l'autre. Les deux derniers tests comparent donc le **code** de l'erreur.
+
+### SEC-008 : la fin de la chaîne coupée
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `fin_coupee_se_voit` | I | dernière entrée retirée : la comparaison avec la copie dit quel rang manque | ne vérifier que la suite des entrées présentes |
+| `document_porte_la_fin` | CU | le document remis porte le rang et l'empreinte du moment | imprimer l'empreinte précédente |
+| `fin_sortie_chaque_jour` | CU | une ligne par ACP et par jour, même sans acte neuf | ne sortir que les chaînes changées |
+
+**Hors du code** : la copie gardée hors de la machine. Sluis la prouve en recette. À convenir.
+
+### SEC-009 : un acte à moitié écrit, ou deux gestes ensemble
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `coffre_muet_rien_d_ecrit` | I | signature refusée, puis trop lente : 503, et aucune ligne neuve, ni acte, ni annonce, ni courriel | valider la transaction avant la signature |
+| `verrou_de_l_acp` | I | constat confirmé et mandataire du même lot : l'un après l'autre, dans les deux ordres | verrouiller la vente au lieu de l'ACP |
+| `etat_relu_sous_le_verrou` | I | constat remplacé pendant l'attente : 409 `etat_change` | lire le constat avant le verrou |
+| `fiches_triees` | I | deux confirmations, mêmes personnes, ordre inverse : les deux finissent | verrouiller dans l'ordre de la demande |
+| `fiche_avant_acp` | I | titre inscrit et courriel changé : aucun blocage, un état juste | prendre l'ACP avant la fiche |
+
+Toutes les paires sont au [§ 5](securite.md#la-fiche-dabord-lacp-ensuite-sec-009-sec-014-sec-020). Elles ont chacune leur test, sans mutant.
+
+### SEC-010 : un résultat envoyé par l'écran
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `champ_inconnu_refuse` | C | un champ de plus dans chaque corps du contrat : 422, rien d'écrit | retirer `deny_unknown_fields` d'un corps |
+| `resultat_vient_des_bulletins` | CU | la décision enregistrée est celle que donnent les bulletins | prendre une valeur de la demande |
+
+### SEC-011 : le compte d'un fournisseur
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `paiement_vers_le_compte_de_la_charge` | CU | autre compte : refusé, pour une charge puis une dette de reprise | retirer la comparaison |
+| `jamais_paye_est_signale` | I | un compte déjà encodé, mais jamais payé, est signalé `iban_nouveau` | chercher dans les charges, et non dans les paiements |
+| `nouveau_fournisseur_signale_aussi` | CU | fournisseur dit nouveau : `iban_nouveau` | ne signaler que pour un fournisseur connu |
+| `meme_entreprise_autre_compte` | CU | même numéro d'entreprise, nom écrit autrement : `iban_change` | comparer les noms |
+
+### SEC-012 : un fichier piégé
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `type_lu_dans_le_contenu` | C | contenu qui n'est pas du type annoncé : 422, rien dans le stockage | croire l'extension ou le type envoyé |
+| `nom_jamais_dans_le_chemin` | CU | la clé de stockage est un identifiant tiré par le serveur | y mettre le nom reçu |
+| `telechargement_seul` | C | `Content-Disposition: attachment` et `X-Content-Type-Options: nosniff` | rendre la pièce `inline` |
+| `nature_permise_par_le_titre` | CU | nature non permise : refusée | retirer ce contrôle |
+
+### SEC-013 : le lien de vente
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `lien_a_une_fin` | CU | accepté jusqu'à la fin, refusé juste après | retirer la condition de fin |
+| `jeton_garde_en_empreinte` | I | trente-deux octets demandés au hasard du système ; la base ne contient que l'empreinte | garder le jeton |
+| `lien_retire_ne_sert_plus` | I | retiré par le syndic suivant : même réponse qu'un lien inconnu | oublier l'état « retiré » dans la recherche |
+| `jeton_absent_des_journaux` | C | jeton témoin introuvable dans toute la sortie ; `Referrer-Policy: no-referrer` | journaliser l'adresse complète |
+| `contenu_fige` | I | une pièce ajoutée après la création n'y est pas | lire le dossier du jour |
+
+**Hors du code** : les journaux de l'entrée masquent l'adresse. Sluis, à convenir.
+
+### SEC-014 : le rôle d'administratrice
+
+Trop large pour cinq mutants : elle porte une douzaine de règles. **Une ligne par famille ici.** Les autres défauts du § 5 protègent la règle du
+modèle qu'ils cassent (S3, T8, T10…), comme l'ADR 0072 le permet. Aucun ne se perd, et chaque règle a ses propres mutants.
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `aucun_titre_pour_soi` | CU | refusé à l'inscription et à la confirmation, à son nom et comme représentante | ne comparer que la personne du titre |
+| `qui_constate_ne_confirme_pas` | I | même personne, sous un autre titre clos depuis : refusée. Une autre administratrice : acceptée | comparer les titres, et non les personnes |
+| `qui_ecrit_ne_valide_pas` | I | acte de base : tout auteur du brouillon est refusé | ne garder que le dernier auteur |
+| `un_seul_depannage` | I | deux ouvertures ensemble : une seule passe | retirer l'index unique sur les dépannages ouverts |
+| `fiche_d_administratrice_par_la_commande` | C | `POST /personnes` : 422, compte ouvert ou non | regarder l'état du compte avant la qualité |
+
+### SEC-015 : une donnée dans un journal ou une erreur
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `erreur_de_base_sans_detail` | I | contrainte violée sur une valeur témoin : absente de la réponse **et** du journal | journaliser l'erreur sqlx avec `{:?}`, qui écrit le détail de PostgreSQL [4] |
+| `temoins_absents_des_journaux` | C | tout le contrat joué au niveau de journal le plus bavard, avec un mot témoin par champ personnel : aucun n'en sort | journaliser le corps reçu |
+| `secret_masque_a_l_affichage` | U | `{:?}` d'un jeton, d'un mot de passe ou d'une clé ne montre pas la valeur | dériver `Debug` sur ce type |
+
+**Hors du code** : PostgreSQL écrit aussi son propre journal. **À convenir avec Sluis** : `log_error_verbosity = terse`, qui tait le détail, et
+`log_parameter_max_length_on_error` laissé à 0 [5]. Le gate `integration` prend les mêmes réglages.
+
+### SEC-016 : agir à l'insu d'une personne
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `origine_verifiee` | C | chaque route qui écrit : origine absente ou autre, avec un cookie valable, refusée | retirer le contrôle d'origine |
+| `cookie_strict` | C | `HttpOnly`, `Secure`, `SameSite=Strict` | `SameSite=Lax` |
+
+Deux tests, car un client de test envoie le cookie de toute façon : il ne voit jamais l'attribut. **Aussi** : après chaque `GET` du contrat, seules
+les tables de trace ont changé.
+
+### SEC-017 : épuiser le serveur
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `borne_exacte_du_contrat` | C | chaque texte, liste et nombre : la borne passe, **un de plus** est refusé | retirer une borne dans le code |
+| `debit_par_personne` | C | 300 demandes depuis deux adresses, la suivante : 429 | compter par adresse |
+| `debit_par_acp` | C | 1 200 demandes de plusieurs personnes, la suivante : 429, et l'autre ACP répond | retirer le compteur de l'ACP |
+| `quota_tranche_par_la_base` | I | deux dépôts ensemble au bord du quota : un seul passe | lire le total avant d'écrire |
+| `un_seul_exercice` | C | la réponse ne porte que l'exercice demandé | retirer le filtre sur l'exercice |
+
+Le gate `mesure` garde la taille des réponses. Son autotest lui donne une réponse trop grande.
+
+### SEC-018 : le second facteur
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `quatorze_gestes_code_recent` | C | la liste vient du contrat : à quinze minutes et une seconde, 403 `code_recent_requis` | retirer un geste de la liste du serveur |
+| `quinze_minutes` | U | juste avant : accepté. Juste après : refusé | la limite passe à une heure |
+| `second_facteur_exige_par_le_titre` | CU | un titre qui valide, paie ou appelle, sans second facteur : 403 `second_facteur_requis` | oublier un de ces titres |
+| `nouveau_lien_garde_le_second_facteur` | I | mot de passe refait : le second facteur est toujours demandé | l'effacer avec l'ancien mot de passe |
+| `remplacer_exige_l_ancien` | CU | sans l'avoir passé : refusé | ne vérifier que le mot de passe |
+
+### SEC-019 : le compte de l'ACP
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `sept_jours_depuis_l_inscription` | CU | date d'effet passée : refusé avant la fin des sept jours, accepté ensuite | compter depuis la date d'effet |
+| `borne_des_sept_jours` | U | dernier jour d'attente refusé, suivant accepté | six au lieu de sept |
+| `premier_compte_annonce_aussi` | I | une annonce par titre concerné, dans la même transaction | n'annoncer qu'un changement |
+| `appel_dit_l_age_du_compte` | CU | l'appel porte la date d'inscription et le nom de l'ACP | retirer la mention |
+
+### SEC-020 : les coordonnées d'une personne
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `titre_prepare_ne_touche_pas_la_fiche` | I | personne déjà inscrite, autre courriel : la fiche ne change pas | mettre la fiche à jour en cas de doublon |
+| `courriel_confirme_par_la_nouvelle_adresse` | I | l'ancien sert jusqu'à la confirmation, et il est prévenu | écrire le nouveau dès la demande |
+| `coordonnees_lues_par_une_seule` | C | chaque autre rôle a le nom et le droit, rien d'autre | rendre ces champs à tout lecteur |
+| `effacees_a_la_confirmation` | I | la ligne n'existe plus en base | garder la ligne |
+| `effacees_apres_quatre_vingt_dix_jours` | I | présente au quatre-vingt-dixième jour, absente au suivant | retirer la condition de date du travail de fond |
+
+### SEC-021 : la demande d'un autre, rejouée
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `acces_avant_la_reponse_gardee` | I | titre clos, puis même clé : 403, jamais la réponse gardée | chercher la clé avant de vérifier l'accès |
+| `cle_d_une_autre_personne` | I | même clé, autre personne : elle ne reçoit rien de la première | retirer la personne de la clé d'unicité |
+| `meme_cle_autre_contenu` | C | refusée, rien d'écrit | ne pas comparer le contenu |
+| `meme_cle_deux_fois_ensemble` | I | un seul acte, la même réponse | chercher puis inscrire, sans contrainte unique |
+
+### SEC-022 : un texte qui s'exécute
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `cellule_neutralisee` | U | chaque premier caractère de la liste N4 est neutralisé | retirer un caractère de la liste |
+| `document_echappe` | CU | une balise dans un motif reste du texte dans le document | insérer le texte sans l'échapper |
+| `entete_sur_une_ligne` | CU | un retour à la ligne dans un nom n'ajoute aucun en-tête au courriel | assembler l'en-tête à la main |
+| `politique_de_contenu` | C | l'en-tête est sur chaque page, sans `unsafe-inline` pour les scripts | l'ajouter |
+
+La base se garde par une [règle de codage](#5-règles-de-codage-sûr), pas par un essai : un test ne prouve pas l'absence d'une requête assemblée.
+**Aussi** : un essai dans le navigateur (E) montre que l'écran affiche le texte sans l'exécuter.
+
+### SEC-023 : le secret et la justesse d'un vote
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `bulletins_fermes_apres_le_pv` | I | qui tenait la séance les lit avant le PV transmis, plus après | retirer la condition sur l'état du PV |
+| `depannage_sans_bulletins` | C | dépannage ouvert : les autres lectures passent, les bulletins non | ajouter le dépannage à cette lecture |
+| `mon_vote_est_le_mien` | C | chacun lit le sien, deux titulaires d'un même lot compris | filtrer sur le lot |
+| `correction_laisse_une_trace` | I | l'ancien vote reste lisible dans la trace | remplacer la ligne |
+
+L'empreinte sur le PV imprimé se prouve avec SEC-008.
+
+### SEC-024 : ce qu'une sauvegarde ramène
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `pas_pret_avant_le_rejeu` | I | base restaurée : le serveur ne se dit pas prêt et refuse tout | ne pas lire la marque de restauration |
+| `effacement_rejoue` | I | ni clé, ni courriel, ni empreinte de courriel | ne rejouer que la clé |
+| `sessions_et_liens_annules` | I | cookie, lien et jeton d'avant : refusés | n'annuler que les sessions |
+| `fins_de_titre_rejouees` | I | un titre clos après la sauvegarde l'est encore | sauter ce type de geste |
+
+**Hors du code** : journal gardé hors de la machine, clés gardées à part, essai de restauration daté. Sluis, à convenir.
+
+### SEC-025 : un secret ou une clé
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `aucun_secret_par_defaut` | I | chaque secret retiré, un par un : refus de démarrer, qui nomme le réglage et jamais sa valeur | une valeur de repli |
+| `cle_locale_refusee` | I | hors développement : refus de démarrer | avertir et continuer |
+| `secret_d_essai_refuse` | I | hors développement : refus de démarrer | retirer la comparaison |
+
+**Hors du code** : clés maîtresses non exportables, et politique du coffre. Un essai sur un coffre jetable le montre pour nos réglages. Sluis le prouve
+sur le sien. À convenir.
+
+### SEC-026 : une dépendance ou une image modifiée
+
+**Aucun mutant** : il n'y a pas de code du produit à casser. La preuve est l'autotest du gate `plancher`, sur un petit projet d'essai.
+
+| Essai | Attendu |
+|---|---|
+| dépendance dont une faille grave est publiée | rouge |
+| verrou qui ne suit plus sa déclaration | rouge |
+| source hors de la liste permise | rouge |
+| image nommée par une étiquette, sans empreinte | rouge |
+| base de failles absente ou trop vieille | rouge, jamais vert par défaut |
+
+`trace-sec` demande alors une ligne motivée, ou un autotest qui cite l'exigence. Le second est préféré.
+
+### SEC-027 : une annonce tue ou noyée
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `annonce_avec_l_acte` | I | l'annonce échoue : l'acte n'existe pas | l'écrire après la transaction |
+| `geste_sensible_en_premier` | U | dix annonces dans tous les ordres : il est toujours la première ligne | trier par date seule |
+| `titre_relu_a_l_envoi` | I | titre clos entre l'acte et l'envoi : aucun courriel | garder la liste faite à l'acte |
+| `aucun_texte_libre` | CU | motif témoin absent du courriel | ajouter le motif |
+
+### SEC-028 : un flux non prévu
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `entree_non_declaree` | C | en-tête d'adresse venu d'ailleurs : ignoré, c'est l'adresse de la connexion qui compte | prendre `realip_remote_addr` sans regarder qui parle [6] |
+| `mesures_fermees_a_l_entree` | C | la route des mesures n'existe pas sur le port public : 404 | l'inscrire sur les deux ports |
+| `adresse_jamais_suivie` | I | adresse d'un témoin local dans un texte, un nom et un document : le témoin n'est jamais appelé | laisser l'outil de documents charger une ressource |
+
+**Hors du code** : le refus de tout autre flux sortant. Sluis, à convenir.
+
+### SEC-029 : un avertissement sauté
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `avertissement_rendu_d_abord` | C | sans `avertissement_lu` : l'avertissement, aucune ligne écrite | inscrire quand même |
+| `liste_calculee_par_le_serveur` | CU | une situation manque dans la liste : l'avertissement est rendu de nouveau. Une situation de trop n'entre pas dans la trace | croire la liste reçue |
+| `refus_avant_avertissement` | CU | acte interdit, avec `avertissement_lu` : toujours refusé | chercher l'avertissement avant les règles |
+| `trace_avec_l_acte` | I | la trace échoue : l'acte n'existe pas | l'écrire après la transaction |
+
+La trace est une table immuable de plus dans les tests de SEC-007. Détails : [§ 5](securite.md#un-avertissement-lu-et-sa-trace-sec-009-sec-010-sec-029).
+
+### SEC-030 : un faux voisin
+
+| Test | Niveau | Réussite | Défaut |
+|---|---|---|---|
+| `nom_du_voisin_verifie` | I | certificat d'une autorité connue, mais d'un autre nom : aucun échange, pour chacun des cinq | base : `VerifyFull` devient `VerifyCa` [7] |
+| `certificat_inconnu_refuse` | I | autorité inconnue, puis certificat périmé : aucun échange, aucun secret reçu par le faux voisin | accepter tout certificat |
+| `sans_chiffrement_refus_de_demarrer` | I | serveur et commande, hors développement : arrêt, qui nomme le voisin | base : garder `Prefer`, la valeur par défaut de sqlx, qui repasse en clair [7] |
+| `relais_sans_chiffrement` | I | aucun courriel ne part, la file attend | chiffrer seulement si le relais le propose |
+
+**Hors du code** : les certificats et leur renouvellement. Sluis, à convenir. **Aussi** : l'image livrée n'a pas l'option de développement.
+
+## 3. Le compte
+
+| Comment | Exigences | Nombre |
+|---|---|---|
+| par des tests seulement | 001 à 007, 009 à 012, 014, 016 à 023, 027, 029 | 22 |
+| par des tests, et par Sluis pour une part | 008, 013, 015, 024, 025, 028, 030 | 7 |
+| par l'autotest d'un gate | 026 | 1 |
+
+**Aucune n'est prouvée aujourd'hui.** Aucune n'est impossible à tester, mais des morceaux restent flous :
+
+| Exigence | Ce qui manque | Qui |
+|---|---|---|
+| SEC-006 | « même durée » : aucun écart admis. Proposé : le même travail avant la réponse, la durée comme indicateur | architecte sécurité |
+| SEC-014 | une douzaine de règles sous un numéro. Proposé : garder le numéro, et accrocher chaque défaut à sa règle du modèle | architecte sécurité |
+| SEC-017 | une demande « trop lente » est coupée : après combien de temps ? | Architecte |
+| SEC-024, SEC-028, SEC-030 | la part de Sluis n'a ni date, ni forme de preuve | Architecte, avec Sluis |
+
+**Liste pour le Pentester** : ce qu'aucun test ne voit tout à fait. Les durées (006), l'enchaînement de gestes permis (014), le navigateur réel (016,
+022), la part de Sluis (les sept exigences de la deuxième ligne).
+
+## 4. Relecture des défauts de `securite.md`
+
+La table du § 5 mêle deux choses : **l'essai**, ce qu'on envoie, et **le défaut**, ce qu'on casse. Un essai ne se plante pas dans le code. Il reste
+utile : c'est l'entrée du test. Le défaut à planter est celui du § 2 de cette page.
+
+| Exigence | Le défaut écrit | Pourquoi il est faible | Remplacé par |
+|---|---|---|---|
+| SEC-001 | retirer la politique de lignes | le filtre du code le cache si le test passe par une route | un test en SQL, sans filtre |
+| SEC-002, 008, 010 à 012, 015, 016, 020 à 023, 026, 028 | citer, envoyer, déposer, rejouer, lire… | un essai, pas un défaut | la ligne de code du § 2 |
+| SEC-004 | répartir entre deux adresses | un essai ; il ne dit pas quel compteur manque | un défaut par compteur |
+| SEC-006 | envoyer le courriel avant de répondre | un chronomètre le voit mal | l'ordre des appels |
+| SEC-007 | modifier avec le compte propriétaire | un essai ; et le droit cache le déclencheur | codes d'erreur comparés, empreinte recalculée |
+| SEC-009 | verrouiller la vente au lieu de l'ACP | deux gestes sur la même vente s'attendent quand même : le test reste vert | une paire qui ne partage que l'ACP |
+| SEC-013 | jeton retrouvé dans un journal | un constat | journaliser l'adresse complète |
+| SEC-017 | un texte de 10 Mo | actix-web refuse déjà un corps JSON de plus de 2 Mo [8] : le test reste vert sans notre borne | la borne exacte, et un de plus |
+| SEC-018 | garder une session d'une heure | un seul geste est essayé, sur quatorze | la liste du contrat, et la limite à la seconde |
+| SEC-019 | envoyer sans annonce ni mention | trois défauts en un : le premier vu cache les autres | un par test |
+| SEC-024, 025 | restaurer, démarrer sans secret | un essai | marque non lue, valeur de repli |
+| SEC-030 | accepter tout certificat | ne voit pas un contrôle qui oublie le nom | y ajouter `VerifyCa` |
+
+**Doublons** : l'annonce après la transaction (009, 027, 029) et la session relue trop tôt (003, 005, 009). On garde un mutant par **fonction
+commune**, et un test par geste.
+
+**Une compilation qui doit échouer** (accès typé, SEC-001 et SEC-003) ne porte pas de mutant : l'ADR 0072 dit « invalide » d'un code qui ne compile pas.
+trybuild la joue dans un test ordinaire, et rougit si le code interdit compile [9]. Il compare aussi le message du compilateur : une nouvelle
+version de Rust peut le changer. Un test de documentation ne convient pas : nextest ne le joue pas.
+
+## 5. Règles de codage sûr
+
+Une règle sans outil s'oublie. **Bloque** : un oui ou un non, sans jugement. **Montre** : à trier.
+
+| Nᵒ | Règle | Outil | Effet |
+|---|---|---|---|
+| 1 | Une requête SQL est un texte fixe, vérifié à la compilation contre le schéma : `query!` et sa famille [10] | compilation, puis `cargo sqlx prepare --check` en CI [10] | bloque |
+| 2 | Aucun SQL assemblé. `sqlx::query`, `raw_sql` et `QueryBuilder` hors de la liste permise sont refusés. À partir de sqlx 0.9, `AssertSqlSafe` aussi : il fait accepter un texte fabriqué, sans rien nettoyer [11] | clippy, `disallowed-methods` [12], et une règle locale | bloque |
+| 3 | Toute table qui a `acp_id` a sa politique, forcée, et ses clés composées | test `integration` sur `pg_class` : `relrowsecurity`, `relforcerowsecurity` [13] | bloque |
+| 4 | L'application ne se connecte ni en propriétaire, ni en superutilisateur, ni avec `BYPASSRLS` : tous passent outre [2] | test `integration` | bloque |
+| 5 | La portée se pose par une seule fonction, pour la transaction : `set_config(…, true)` [1] | règle locale | bloque |
+| 6 | Une politique qui lit une autre table peut voir un état ancien pendant une écriture [2]. Un geste qui écrit relit donc sous le verrou | relecture, et tests de SEC-009 | montre |
+| 7 | Une contrainte unique ou étrangère passe outre la politique [2]. Son erreur ne sort jamais telle quelle | test de SEC-015 | bloque |
+| 8 | Chaque corps reçu refuse un champ inconnu, sans `flatten` : serde ne permet pas les deux ensemble [14] | test de contrat, règle locale | bloque |
+| 9 | Une erreur sqlx ne s'écrit jamais avec `{:?}` : son affichage porte le détail de la ligne [4]. Le code et le nom de la contrainte suffisent | règle locale, test de SEC-015 | bloque |
+| 10 | Un secret vit dans un type qui se masque, comme ceux de `secrecy` [15], ou un type du kit fait de même | test unitaire, relecture | bloque |
+| 11 | Pas de `unwrap`, `expect` ni `panic!` hors des tests | clippy, `unwrap_used`, `expect_used`, `panic`, réglés dans `[lints]` de `Cargo.toml` [16] | bloque |
+| 12 | Pas de code `unsafe`. Le kit en a un, pour effacer une clé de la mémoire : le remplacer par `zeroize`, ou l'admettre seul, avec sa raison | `unsafe_code` dans `[lints]` [16] | bloque |
+| 13 | L'état d'un titre, un geste et un rôle se lisent par un `match` complet, sans `_` | clippy, `wildcard_enum_match_arm` (non vérifié) | bloque dans `domain` |
+| 14 | L'heure et le hasard passent par leurs ports | clippy, `disallowed-methods` sur `Utc::now`, `SystemTime::now` et le hasard direct [12] | bloque |
+| 15 | Un jeton se cherche par son empreinte. Une comparaison de secret se fait à durée constante, par la bibliothèque qui le calcule, ou par `subtle`, qui ne promet que son mieux [17] | relecture | montre |
+| 16 | Un montant est un nombre entier de centimes : ni `f32`, ni `f64` dans `domain` | règle locale | bloque |
+| 17 | sqlx est construit **avec** TLS, et la connexion vérifie le nom : `VerifyFull` [7] | cargo-deny sur les options (non vérifié), test de SEC-030 | bloque |
+| 18 | L'adresse du client vient d'une seule fonction, qui connaît les entrées déclarées [6] | clippy, `disallowed-methods` sur `realip_remote_addr` [12] | bloque |
+
+- **Règle locale** : un motif Opengrep, écrit dans ce dépôt. Il lit un dossier de règles sans réseau et sort en erreur s'il trouve [18]. Chaque règle a
+  un exemple qui la viole et un qui la respecte : l'autotest joue les deux.
+- **Une exception** s'écrit à côté de la ligne, avec sa raison. Le gate compte les exceptions et montre le nombre.
+- **clippy bloque** pour ces règles seulement. Le reste de clippy montre, comme dans le kit.
+- Ces outils sont **prévus**. Aucun n'a été essayé ici.
+
+## 6. Non vérifié
+
+- `panic` et `wildcard_enum_match_arm` de clippy, dans la version de Rust du projet ; que `disallowed-methods` voie aussi ce que les macros de sqlx écrivent.
+- La capacité de cargo-deny à exiger ou interdire une option de sqlx.
+- Ce que sqlx fait d'un `VerifyFull` quand il est construit sans TLS. Le test de SEC-030 le dira.
+- Le comportement des certificats pour le coffre, le stockage et le relais : leurs bibliothèques ne sont pas toutes choisies.
+
+## Sources
+
+Lues le 2026-12-27.
+
+1. PostgreSQL : [`set_config`](https://www.postgresql.org/docs/current/functions-admin.html)
+2. PostgreSQL : [politiques de lignes](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
+3. PostgreSQL : [déclencheurs](https://www.postgresql.org/docs/current/sql-createtrigger.html). `TRUNCATE` est un événement à part, par instruction
+4. sqlx : [affichage d'une erreur PostgreSQL](https://github.com/launchbadge/sqlx/blob/main/sqlx-postgres/src/error.rs), branche `main`
+5. PostgreSQL : [journal des erreurs](https://www.postgresql.org/docs/current/runtime-config-logging.html)
+6. actix-web : [`ConnectionInfo`](https://docs.rs/actix-web/latest/actix_web/dev/struct.ConnectionInfo.html)
+7. sqlx : [`PgSslMode`](https://docs.rs/sqlx/latest/sqlx/postgres/enum.PgSslMode.html)
+8. actix-web : [`JsonConfig`](https://docs.rs/actix-web/latest/actix_web/web/struct.JsonConfig.html)
+9. [trybuild](https://docs.rs/trybuild/latest/trybuild/)
+10. sqlx 0.9.1 : [`query!`](https://docs.rs/sqlx/latest/sqlx/macro.query.html)
+11. sqlx 0.9.1 : [`AssertSqlSafe`](https://docs.rs/sqlx/latest/sqlx/struct.AssertSqlSafe.html)
+12. clippy : [réglages](https://doc.rust-lang.org/clippy/lint_configuration.html)
+13. PostgreSQL : [`pg_class`](https://www.postgresql.org/docs/current/catalog-pg-class.html)
+14. serde : [`deny_unknown_fields`](https://serde.rs/container-attrs.html)
+15. [`secrecy` 0.10.3](https://docs.rs/secrecy/latest/src/secrecy/lib.rs.html)
+16. Cargo : [`[lints]`](https://doc.rust-lang.org/cargo/reference/manifest.html)
+17. [`subtle`](https://docs.rs/subtle/latest/subtle/)
+18. Opengrep : [options de `scan`](https://github.com/opengrep/opengrep/blob/main/src/osemgrep/cli_scan/Scan_CLI.ml) et [Rust](https://github.com/opengrep/opengrep/blob/main/OPENGREP.md)
