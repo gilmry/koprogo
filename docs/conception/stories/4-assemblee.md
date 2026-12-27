@@ -298,8 +298,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     absente (cas 4) : à chaque fois, c'est refusé et aucune voix n'est notée.
   - `@edge` : aux Bornes, égalité à 241, refusée ; L3 pour, 241, et L5 contre, 240, adopté d'une voix ; 440 contre
     220, adopté ; 439 contre 221, refusé ; L1 et L5 pour, 439, et L4 contre, 220, refusé, car deux tiers de 659 font
-    439,33 et il faut 440 ; quatre cinquièmes, L3 à L10 pour, 790, et L1 et L2 contre, 200, refusé, car il faut
-    792 ; abstentions ignorées ; aucune voix émise, refusé ; bulletin « Blanc ou nul », noté à part et hors du
+    439 et un tiers, et il faut 440 ; quatre cinquièmes, L3 à L10 pour, 790, et L1 et L2 contre, 200, refusé, car il
+    faut 792 ; abstentions ignorées ; aucune voix émise, refusé ; bulletin « Blanc ou nul », noté à part et hors du
     calcul, comme une abstention, et le résultat est le même ; deux tiers exactement, ou le plafonnement en décide
     (4.8) : l'avertissement se rend (exemple « resultat_du_vote »), puis le résultat s'inscrit avec sa trace ; Omar
     noté contre, puis les lignes vides mises à pour : Omar reste contre, et un lot suspendu reste vide ; contrat de
