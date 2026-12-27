@@ -1,11 +1,12 @@
 # Plan de gestion des vulnérabilités
 
-- **Statut** : structure, parts de l'architecte, de l'architecte sécurité (§ 1, 3, 4 et 5) et d'AppSec (« Code » au § 2, relecture du § 3, § 7)
-  écrites le 2026-12-27, proposées. **Le reste est à remplir** : chaque partie nomme sa persona. Ce qui dépend de Sluis ou de l'ASBL est « à convenir »
+- **Statut** : structure, parts de l'architecte, de l'architecte sécurité (§ 1, 3, 4 et 5), d'AppSec (« Code » au § 2, relecture du § 3, § 7)
+  et du Pentester (« Produit qui tourne » au § 2, § 6) écrites le 2026-12-27, proposées. **Le reste est à remplir** : chaque partie nomme sa persona. Ce qui dépend de Sluis ou de l'ASBL est « à convenir »
 - **Attendu avant** : la première recette
 - **Modèle** : `bmad/livrables/plan-vulnerabilites.template.md` du dépôt Foyer
 - **Voir aussi** : [architecture](architecture.md), [sécurité](securite.md), [SECURITY.md](../../SECURITY.md),
-  [ADR 0072](../adr/0072-mutants-declares.md), [preuves de sécurité](preuves-securite.md)
+  [ADR 0072](../adr/0072-mutants-declares.md), [preuves de sécurité](preuves-securite.md),
+  [tests d'intrusion](tests-intrusion.md)
 
 Les gates trouvent les failles. Ce plan dit qui décide, dans quel délai, et comment on le dit. **Le dépôt est public** : aucune faille ouverte ne se décrit ici.
 
@@ -52,7 +53,7 @@ correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deu
 
 ## 2. Identifier
 
-*Dépendances, image et secrets : rempli par l'architecte. Code : par AppSec. Le reste est à remplir.*
+*Dépendances, image et secrets : rempli par l'architecte. Code : par AppSec. Produit qui tourne : par le Pentester. Le reste est à remplir.*
 
 | Source | Moyen | Quand | État |
 |---|---|---|---|
@@ -66,7 +67,10 @@ correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deu
 | Code : défauts généraux | CodeQL pour Rust, qui connaît actix-web et sqlx [12] : base, journaux, TLS, chemins, appels sortants [13]. À trier, ne bloque pas | chaque semaine, et avant une version | prévu, squelette |
 | Code : exigences | un test par protection, et son défaut ([preuves](preuves-securite.md#2-les-preuves)) | chaque PR | prévu, avec chaque story |
 | Code : ce qu'aucun outil ne voit | relecture AppSec d'une PR qui touche un accès, un secret, l'argent, une politique de lignes ou un voisin | ces PR | à convenir : une seule personne maintient KoproGo |
-| Produit qui tourne | *à remplir par le Pentester* | | |
+| Produit qui tourne : contrat | gate `conformite` du kit : Schemathesis joue le contrat contre le serveur réel | sur le poste, puis sur `main` | prévu, squelette |
+| Produit qui tourne : analyse dynamique | OWASP ZAP, depuis le contrat et les parcours. Il n'attaque que la cible jetable. À trier | chaque semaine, et avant une version | à convenir : pas encore dans `kit-actix` |
+| Produit qui tourne : essais d'une personne | les [55 scénarios](tests-intrusion.md#4-les-scénarios), sur une préproduction isolée à données fictives | 33 avant toute donnée réelle, 22 avant la release, 23 rejoués à chaque release | écrits, aucun joué |
+| Produit qui tourne : part de Sluis | flux, certificats, journaux, alertes, restauration (TI-46 à TI-55) | huit avant toute donnée réelle, deux avant la release, dont quatre rejoués à chaque release | à convenir avec Sluis |
 | Faiblesses connues (CWE) reliées aux exigences | *à remplir par le Veilleur mutants* | | |
 | Signalement d'une personne | [SECURITY.md](../../SECURITY.md) | à réception | **déjà** |
 
@@ -184,7 +188,21 @@ données : sa page de notification reste à relire.
 
 ## 6. Divulgation coordonnée
 
-La partie publique est [SECURITY.md](../../SECURITY.md). *À relire par le Pentester* : canal, délais, recours.
+*Relu par le Pentester le 2026-12-27.* La partie publique est [SECURITY.md](../../SECURITY.md) : elle seule fait foi pour qui signale.
+
+| Point | Constat | À faire |
+|---|---|---|
+| Canal préféré | le signalement privé de GitHub est **ouvert** sur le dépôt, vérifié le 27/12/2026 | régler les notifications : GitHub ne prévient que qui suit le dépôt et a activé les alertes de sécurité [18] |
+| Autre canal | le courriel d'alerte est donné | envoyer un message d'essai et noter le jour. **Pas vérifié** |
+| Délais | clairs, et les mêmes qu'au § 4 | rien |
+| Recours | le Centre pour la cybersécurité Belgique (CCB) est nommé | rien |
+| Publication | « après le correctif, ou 90 jours d'un commun accord » | la loi belge demande aussi l'accord du CCB avant toute publication par qui cherche, selon un cabinet [19]. À dire dans `SECURITY.md` |
+| Ce qu'on a le droit d'essayer | rien n'est à essayer aujourd'hui | avant la première release : dire la cible permise, ou qu'il n'y en a aucune, et qu'une personne de bonne foi qui suit ces règles ne sera pas poursuivie. **Au PO** |
+
+Selon la même source, qui cherche une faille agit sans intention de nuire, ne va pas plus loin que nécessaire, et prévient le CCB au plus vite et l'exploitant
+au plus tard au même moment. C'est l'avis d'un cabinet sur la loi de 2023. **Non vérifié** : le texte en vigueur, et la page du CCB, qui n'a pas pu être lue.
+
+Un signalement confirmé suit la même suite qu'un constat d'essai : [règles d'engagement](tests-intrusion.md#après-pour-chaque-constat).
 
 ## 7. Automatiser
 
@@ -244,3 +262,5 @@ Lues le 2026-12-27.
 15. GitHub : [qui lit un avis privé](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/permission-levels-for-repository-security-advisories)
 16. CISA : [failles exploitées](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 17. GitHub : [copie privée temporaire](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/collaborating-in-a-temporary-private-fork-to-resolve-a-repository-security-vulnerability)
+18. GitHub : [signalement privé, et qui est prévenu](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository)
+19. DLA Piper : [recherche de failles et droit belge](https://www.dlapiper.com/en-br/insights/publications/2023/06/ethical-hacking-is-now-allowed-under-belgian-law), avis d'un cabinet, 2023

@@ -50,6 +50,8 @@
   exigence affaiblie.
 - **Complété le 2026-12-27 par AppSec** : la preuve de chaque exigence, son niveau de test et la ligne de code à casser sont dans
   [preuves-securite.md](preuves-securite.md). Les défauts de la table du § 5 y sont relus, et les faibles remplacés. Aucune exigence ne change.
+- **Complété le 2026-12-27 par le Pentester** : les scénarios d'abus du § 5 deviennent 55 essais, avec leur moment et leurs règles, dans
+  [tests-intrusion.md](tests-intrusion.md). Aucune exigence ne change.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -1029,7 +1031,7 @@ Joué dans le gate `integration`, avec un faux voisin. Les certificats sont chez
 ### Scénarios d'abus, par famille
 
 Pour le Pentester : ce qu'il faut essayer sur le produit qui tourne, et ce qui doit l'arrêter. Des buts, pas des modes d'emploi. Données fictives, serveur
-d'essai, jamais une ACP réelle.
+d'essai, jamais une ACP réelle. Le plan des essais, avec qui, quand et la réponse attendue : [tests d'intrusion](tests-intrusion.md).
 
 | Famille | Ce que la personne cherche | Ce qui doit l'arrêter | Exigences |
 |---|---|---|---|
