@@ -89,6 +89,8 @@ les deux fonds et les dettes.
     avec un autre IBAN, est signalé comme jamais payé ; Nadia ne lit pas l'IBAN du fournisseur ; une charge qui cite
     une pièce de remboursement reçoit le refus d'une pièce inconnue. Défauts à remettre : ignorer le champ inconnu ;
     ne comparer l'IBAN que si le nom est déjà connu ; ne contrôler la nature de la pièce que pour un remboursement.
+- **Preuves** : `jamais_paye_est_signale`, `nouveau_fournisseur_signale_aussi`, `meme_entreprise_autre_compte`,
+  `somme_des_parts_exacte` ; mutants M-SEC-011-2, M-SEC-011-3, M-SEC-011-4, M-R-C4-1.
 - **Note** : montants TVA comprise, à confirmer par un comptable. Qu'une charge soit ordinaire ou extraordinaire
   selon son fondement est décidé par délégation du PO, à confirmer par un comptable. Une note de crédit s'encode en
   5.20, une facture d'un exercice clos en 5.18. Une charge à cheval sur une vente se prouve en 6.17, et en 6.19 si
@@ -146,6 +148,7 @@ les deux fonds et les dettes.
     Défauts à remettre : comparer chaque note seule à la charge ; lire les notes déjà inscrites avant de prendre le
     verrou de l'ACP ; chercher la charge citée sans regarder l'ACP ; répartir entre les lots une note sur la
     réserve.
+- **Preuves** : `notes_jamais_au_dela_de_la_charge`, `note_sur_la_reserve` ; mutants M-R-C19-2, M-FR-032-2.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. La note sur un exercice clos est en 5.18,
   celle d'un lot vendu en 6.25.
 
@@ -177,17 +180,19 @@ les deux fonds et les dettes.
     l'IBAN changé ou jamais payé est signalé. Défauts à remettre : comparer l'IBAN des charges et pas celui des
     dettes de reprise ; reprendre un fournisseur connu avec une lettre de plus et un autre IBAN ; lire l'état de la
     charge, ou de la dette, avant le verrou de l'ACP.
+- **Preuves** : `paiement_vers_le_compte_de_la_charge`, `payer_ne_touche_aucun_fonds` ; mutants M-SEC-011-1,
+  M-FR-032-1.
 - **Note** : payer une dette de reprise sans charge, et corriger une charge payée par une note de crédit, sont
   décidés par délégation du PO, à confirmer par un comptable. Le paiement après la clôture se prouve en 5.9.
 
 ### 5.6 : Appeler les fonds
 - **En tant que** syndic, **je veux** envoyer à chacun sa part, **afin de** financer le budget voté.
-- **Exigences** : FR-033, FR-013, FR-046, FR-050, SEC-001, SEC-003, SEC-018, SEC-019
+- **Exigences** : FR-033, FR-013, FR-012, FR-046, FR-050, SEC-001, SEC-003, SEC-018, SEC-019, SEC-029
 - **Points d'API** : `POST /acps/{acp}/appels`, `GET /acps/{acp}/appels`
-- **Après** : 5.1, 5.3, 2.6, 2.11, 3.3
+- **Après** : 5.1, 5.3, 2.6, 2.11, 3.3, 4.10, 1.35
 - **Couches** : toutes · **Taille** : L
-- **Écran** : `/acp/:id/comptes` : préparer un appel, aperçu par lot ; lot sans titulaire, nommé ; mois déjà appelé.
-  `/acp/:id/ma-part` : l'appel reçu, son calcul, où payer.
+- **Écran** : `/acp/:id/comptes` : préparer un appel, aperçu par lot ; lot sans titulaire, nommé ; mois déjà
+  appelé ; avertissement avant l'envoi. `/acp/:id/ma-part` : l'appel reçu, son calcul, où payer.
 - **Critère** : Quand Bruno appelle le trimestre, alors Nadia lit 504,00 €, dont 24,00 € pour la réserve, et le calcul :
   (12 000,00 € + 600,00 €) × 3 / 12 × 160 / 1 000.
 - **Tests** :
@@ -196,16 +201,18 @@ les deux fonds et les dettes.
   - `@negative` : budget non voté ; lot A2 sans titulaire, le refus le nomme (`regle_non_respectee`, exemple
     « lot_sans_titulaire » du contrat) ; aucun compte inscrit pour l'ACP ; mois déjà appelé (exemple
     « mois_deja_appeles ») ; période qui déborde de l'exercice : à chaque fois, c'est refusé et aucun appel ne part.
-  - `@edge` : quatre trimestres font l'année au centime ; C2 sans mandataire, un seul appel de 472,50 €, au nom
-    d'Ève, première inscrite ; Marc désigné, le suivant est au nom de Marc ; usufruit, un seul appel, et chaque
-    titulaire est averti et le lit ; appel envoyé pendant les sept jours d'un nouveau compte, il porte l'ancien, et
-    le garde même si l'ACP en change ; deux appels du même mois en même temps, un seul passe ; après ce premier
-    appel, début d'exercice à changer, refusé (`regle_non_respectee`, exemple « exercice_commence ») ; lot retiré
-    par une correction de l'acte alors qu'il a été appelé, refusé (exemple « lot_deja_appele ») ; mandataire de C2
-    jamais titulaire, l'appel est à son nom, et chaque titulaire de C2 lit ce nom ; désignation finie, l'appel
-    suivant est au premier titulaire inscrit, ou au seul titulaire ; lots d'essai déjà changés de mains : Ève a
-    vendu sa part à Lin, ou l'a rachetée ensuite, l'appel est à Marc, resté titulaire ; Lin et Ida inscrits le même
-    jour, nommés Lin puis Ida, il est à Lin.
+  - `@edge` : quatre trimestres font l'année au centime ; décision votée qui change les quotités, acte pas encore
+    inscrit : l'avertissement se rend (`avertissement_a_lire`, exemple « appel_avant_l_acte » du contrat), puis
+    l'appel part sur l'acte inscrit, avec sa trace ; C2 sans mandataire, un seul appel de 472,50 €, au nom d'Ève,
+    première inscrite ; Marc désigné, le suivant est au nom de Marc ; usufruit, un seul appel, et chaque titulaire
+    est averti et le lit ; appel envoyé pendant les sept jours d'un nouveau compte, il porte l'ancien, et le garde
+    même si l'ACP en change ; deux appels du même mois en même temps, un seul passe ; après ce premier appel, début
+    d'exercice à changer, refusé (`regle_non_respectee`, exemple « exercice_commence ») ; lot retiré par une
+    correction de l'acte alors qu'il a été appelé, refusé (exemple « lot_deja_appele ») ; mandataire de C2 jamais
+    titulaire, l'appel est à son nom, et chaque titulaire de C2 lit ce nom ; désignation finie, l'appel suivant est
+    au premier titulaire inscrit, ou au seul titulaire ; lots d'essai déjà changés de mains : Ève a vendu sa part à
+    Lin, ou l'a rachetée ensuite, l'appel est à Marc, resté titulaire ; Lin et Ida inscrits le même jour, nommés Lin
+    puis Ida, il est à Lin.
   - `@security` : Nadia ne voit pas l'appel d'Omar ; elle lit le compte de l'ACP, jamais l'IBAN d'un fournisseur ;
     Marc lit l'appel de C2 au nom d'Ève, mais rien de l'autre lot d'Ève, ni son adresse, ni son courriel, ni son
     compte bancaire ; un lot d'essai qui a changé de mains, chaque côté lit ses seuls appels ; Karim, sans décision,
@@ -215,6 +222,7 @@ les deux fonds et les dettes.
     à tous les lots du cotitulaire ; lire selon le lot seul après une vente ; se servir du nouveau compte le sixième
     jour ; composer l'appel sans `compte_inscrit_le` ; adresser l'appel à une désignation finie ; une politique du
     nom au titre seul ; trier les titulaires par nom ; ouvrir les appels à la portée de cette recherche.
+- **Preuves** : `appel_dit_l_age_du_compte`, `mois_appele_une_seule_fois` ; mutants M-SEC-019-4, M-R-C3-1.
 - **Note** : l'appel unique par lot est décidé par délégation du PO, à confirmer par un juriste : il dit à qui
   l'appel s'adresse, pas qui doit la somme. Que chaque titulaire du lot le lise est gardé par le PO le 2026-12-26, à
   confirmer par un juriste. Le renvoi sur un nouveau compte est dans 5.13. À la confirmation d'une vente, un appel
@@ -245,10 +253,12 @@ les deux fonds et les dettes.
     d'Ève ; Nadia lit le total dû par les lots, avoirs déduits, et son solde, ni un autre solde, ni le nombre de
     lots en dette. Défauts à remettre : laisser changer la ligne en base ; lire selon la personne nommée sur le
     paiement ; étendre la lecture à tous les lots du cotitulaire ; rendre le détail par lot.
+- **Preuves** : `plus_ancienne_dette_d_abord`, `roulement_avant_reserve` ; mutants M-FR-034-1, M-FR-034-2.
 - **Note** : l'ordre des dettes et l'exercice de chaque mouvement sont décidés par délégation du PO, à confirmer par
-  un comptable. Que chaque titulaire d'un lot lise ses paiements est gardé par le PO le 2026-12-26. Un paiement mal
-  attribué se corrige en 5.19. Le total est gardé aussi. L'argent sans lot est en 5.21, le remboursement d'un avoir
-  en 5.14. Le paiement qui arrive après une clôture est en 5.9, celui d'un lot vendu en 6.11.
+  un comptable. Que chaque titulaire d'un lot lise ses paiements est gardé par le PO le 2026-12-26. Choisir la dette
+  que l'on paie est en 5.23. Un paiement mal attribué se corrige en 5.19. Le total est gardé aussi. L'argent sans
+  lot est en 5.21, le remboursement d'un avoir en 5.14. Le paiement qui arrive après une clôture est en 5.9, celui
+  d'un lot vendu en 6.11.
 
 ### 5.19 : Corriger un paiement mal attribué
 - **En tant que** comptable, **je veux** contre-passer un paiement inscrit au mauvais nom, **afin que** le bon solde
@@ -266,9 +276,10 @@ les deux fonds et les dettes.
     pas le montant.
   - `@negative` : sans motif ; paiement déjà contre-passé ; paiement inconnu : à chaque fois, c'est refusé, aucun
     solde ne change et personne n'est prévenu.
-  - `@edge` : l'ordre des dettes éteintes se refait ; deux contre-passations du même paiement, à deux connexions,
-    une seule passe ; personne sans courriel, l'annonce est à poster ; un payeur sans fiche, un assureur par
-    exemple, n'est pas prévenu ; Ève et Marc, titulaires de C2, la personne nommée sur le paiement est prévenue.
+  - `@edge` : l'ordre des dettes éteintes se refait ; dette choisie avec le premier paiement, elle se choisit de
+    nouveau en réinscrivant (5.23) ; deux contre-passations du même paiement, à deux connexions, une seule passe ;
+    personne sans courriel, l'annonce est à poster ; un payeur sans fiche, un assureur par exemple, n'est pas
+    prévenu ; Ève et Marc, titulaires de C2, la personne nommée sur le paiement est prévenue.
   - `@security` : ni Lin, ni Ida n'en sont prévenues ; le paiement d'une autre ACP répond comme un paiement
     inconnu ; l'annonce échoue, alors rien n'est contre-passé ; Anne, si sa délégation ne porte pas l'encodage, ne
     contre-passe rien. Défauts à remettre : corriger la ligne au lieu d'ajouter le mouvement contraire ; écrire le
@@ -339,11 +350,14 @@ les deux fonds et les dettes.
     cellules sans les neutraliser ; ouvrir le dépôt d'un rapport au syndic ; lire les charges ou la reprise avant de
     prendre le verrou de l'ACP ; rendre l'écart de chaque lot à tout copropriétaire ; exporter toutes les pièces des
     comptes.
+- **Preuves** : `cellule_neutralisee`, `ecart_sur_les_charges_validees`, `exercices_clos_dans_l_ordre` ; mutants
+  M-SEC-022-1, M-R-C19-1, M-R-C20-1.
 - **Note** : l'écart à la clôture, et clore avec un impayé, sont décidés par délégation du PO, à confirmer par un
   comptable. Les travaux terminés sont dans 5.15. La première clôture après une reprise, et la reprise qui ne change
   plus ensuite, sont dans 5.17. Une note ou une facture d'un exercice clos est en 5.18. Contrôler un avoir rendu
-  sans ouvrir sa pièce est décidé par délégation du PO, à confirmer par un comptable. L'écart du vendeur et de
-  l'acheteur est dans 6.17, la clôture qui attend une vente dans 6.18.
+  sans ouvrir sa pièce est décidé par délégation du PO, à confirmer par un comptable. Une vente ou une correction
+  qui attend retient aussi la clôture : 6.18. L'écart du vendeur et de l'acheteur est dans 6.17, la clôture qui
+  attend une vente dans 6.18.
 
 ### 5.10 : Repartir des soldes repris
 - **En tant que** copropriétaire, **je veux** voir mon solde de départ, **afin de** le contester s'il est faux.
@@ -368,7 +382,7 @@ les deux fonds et les dettes.
 - **En tant que** PO, **je veux** voir le flux 4 en entier, **afin de** juger l'incrément 3.
 - **Exigences** : FR-016, FR-030, FR-031, FR-032, FR-033, FR-034, FR-035, FR-036, SEC-001, SEC-017
 - **Points d'API** : aucun
-- **Après** : 5.15, 5.16, 5.17, 5.18, 5.19, 5.22
+- **Après** : 5.15, 5.16, 5.17, 5.18, 5.19, 5.22, 5.23
 - **Couches** : écran, tests · **Taille** : M
 - **Écran** : ceux de l'epic 5, enchaînés, à 360 px de large.
 - **Critère** : Quand Anne encode et que Bruno valide et appelle, alors la part de Nadia tombe juste au centime.
@@ -384,6 +398,7 @@ les deux fonds et les dettes.
   - `@security` : Omar cherche la part de Nadia par chaque page et chaque route des comptes, et ne trouve rien.
     Défauts à remettre : retirer la politique de lignes de la table des appels ; rendre tous les exercices quand un
     seul est demandé.
+- **Preuves** : `un_seul_exercice` ; mutant M-FR-035-1.
 - **Attention** : le décompte est dans le groupe B. Un syndic professionnel ou un comptable du pilote le relit avant son
   usage réel. L'incrément se ferme sans attendre cette relecture.
 
@@ -484,10 +499,11 @@ les deux fonds et les dettes.
     ce geste ; ouvrir le remboursement au pouvoir d'encoder ; refuser cet avoir comme un geste sur la fiche ;
     recréer sa clé ; garder l'IBAN en clair ; le chiffrer avec la clé de l'ACP, ou de la demande écrite ; écrire
     l'annonce à la personne effacée ; ne prendre que l'ACP ; lire l'état de la fiche avant son verrou.
+- **Preuves** : `avoir_rendu_au_plus_a_son_montant` ; mutant M-FR-034-4.
 - **Note** : rembourser un avoir, l'annonce et la confirmation d'un autre compte sont gardés par le PO le
   2026-12-26, et à confirmer par un comptable. Rembourser un avoir est un paiement inscrit : il prend la fiche de la
-  personne remboursée, puis l'ACP. L'argent sans lot est en 5.21. Le refus au syndic échu se prouve en 6.1, l'avoir
-  d'une personne remplacée en 6.21.
+  personne remboursée, puis l'ACP. L'argent sans lot est en 5.21. Un syndic échu ne rembourse rien : cela se prouve
+  en 6.1, l'avoir d'une personne remplacée en 6.21.
 
 ### 5.15 : Clore des travaux
 - **En tant que** syndic, **je veux** dire quels travaux sont terminés à la clôture, **afin que** ce qui reste
@@ -539,6 +555,7 @@ les deux fonds et les dettes.
     quatre cinquièmes, rien n'est signalé ; budget extraordinaire, aucun minimum.
   - `@security` : un minimum ou une base envoyés par l'écran sont refusés ; la renonciation se lit dans la décision
     votée, jamais dans la demande. Défaut à remettre : ignorer le champ inconnu.
+- **Preuves** : `minimum_au_centime_du_dessus`, `minimum_sur_les_charges_validees` ; mutants M-R-C2-1, M-R-C2-2.
 - **Note** : la base sur l'exercice précédent est la loi. L'arrondi au centime du dessus, le repère et le choix du
   dernier exercice fini sont décidés par délégation du PO, à confirmer par un comptable. Le premier exercice où un
   manquement est signalé est à confirmer par un juriste.
@@ -596,6 +613,7 @@ les deux fonds et les dettes.
   - `@security` : l'écart de 2027 ne se modifie pas en base ; Nadia lit sa part de la note, jamais celle d'Omar.
     Défauts à remettre : rouvrir l'exercice clos ; dater la note du jour où elle est inscrite ; la répartir sur les
     titulaires du jour.
+- **Preuves** : `plus_ancien_exercice_ouvert`, `note_garde_la_date_de_la_charge` ; mutants M-R-C19-3, M-FR-032-3.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Les mêmes après une vente sont en 6.25.
 
 ### 5.21 : Encaisser sans lot
@@ -646,4 +664,32 @@ les deux fonds et les dettes.
     l'autre lot d'Ève ; la communication ne contient ni nom, ni numéro de compte. Défauts à remettre : ajouter la
     somme au montant de l'appel ; donner la même communication à tous les titulaires ; lire selon la personne
     nommée.
+- **Note** : décidé par délégation du PO, à confirmer par un comptable. Une ligne d'écriture corrective se paie de
+  la même façon : 6.32.
+
+
+### 5.23 : Choisir la dette que l'on paie
+- **En tant que** copropriétaire, **je veux** dire quelle dette je paie, **afin que** mon paiement aille où je l'ai
+  décidé.
+- **Exigences** : FR-034, SEC-001, SEC-007, SEC-009
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/encaissements`
+- **Après** : 5.19, 5.22
+- **Couches** : domain, application, écran · **Taille** : M
+- **Écran** : `/acp/:id/comptes` : dettes du lot, la plus ancienne d'abord, et celle que la personne a choisie, avec
+  ce qu'elle en a dit. `/acp/:id/ma-part` : la dette choisie et ce qui reste.
+- **Critère** : Étant donné 25,00 € dus au départ et un appel de 504,00 €, quand Nadia paie 504,00 € et choisit
+  l'appel, alors l'appel est soldé et les 25,00 € restent dus.
+- **Tests** :
+  - `@happy` : dette choisie, inscrite avec l'encaissement (exemple « dette_choisie » du contrat) ; sans choix, la
+    plus ancienne d'abord, et il reste 25,00 €.
+  - `@negative` : dette d'un autre lot ou d'une autre personne (`regle_non_respectee`, exemple
+    « dette_d_un_autre_lot ») ; dette déjà éteinte (exemple « dette_deja_eteinte ») : à chaque fois, c'est refusé et
+    aucun solde ne change.
+  - `@edge` : paiement plus grand que la dette choisie, le reste suit l'ordre ordinaire ; communication d'un appel
+    sans choix exprimé, l'ordre ordinaire vaut ; paiement contre-passé puis réinscrit, le choix se note de nouveau ;
+    deux paiements ensemble qui choisissent la même dette, un seul passe, à deux connexions.
+  - `@security` : le choix ne se modifie pas en base ; Marc lit celui d'un paiement de C2, jamais celui de l'autre
+    lot d'Ève. Défauts à remettre : ignorer le choix ; deviner un choix dans la communication ; accepter la dette
+    d'un autre titulaire ; lire la dette avant le verrou de l'ACP.
+- **Preuves** : `dette_choisie_suivie` ; mutant M-FR-034-3.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable.

@@ -16,8 +16,9 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   - `@happy` : dépôt et lecture d'un devis ; liste filtrée sur les devis, avec le nom et le titre de qui a déposé ;
     traduction à côté de l'original ; le conseil lit une pièce de gestion et le syndic en est avisé.
   - `@negative` : type refusé (`champ_invalide`, exemple « type_refuse » du contrat) ; 20 000 001 octets (exemple
-    « trop_lourd ») : le refus dit lequel, et ce qui est accepté ; correspondance d'avocat sans son litige ; nature
-    `convocation`, que seul KoproGo produit : à chaque fois, c'est refusé et rien n'est gardé.
+    « trop_lourd ») : le refus dit lequel, et ce qui est accepté ; correspondance d'avocat sans son litige ; dépôt
+    sous un mandat échu (`titre_insuffisant`, exemple « mandat_echu ») ; nature `convocation`, que seul KoproGo
+    produit : à chaque fois, c'est refusé et rien n'est gardé.
   - `@edge` : 20 000 000 octets acceptés ; même fichier déposé deux fois, deux pièces de même empreinte ; stockage
     injoignable, aucune pièce inscrite ; dépôt qui amène l'ACP à 5 000 000 000 octets juste, accepté ; un octet de
     plus, refusé avec sa raison, rien n'est gardé et les pièces déjà là se lisent toujours ; nature sans aucune
@@ -31,12 +32,16 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     Défauts à remettre : croire l'extension ; accepter une facture déposée par Nadia ; lire le total des pièces,
     puis écrire, sans tenir les deux ensemble ; garder la personne sans la qualité employée ; rendre `lisible_par` à
     tout lecteur de la pièce ; dire que des pièces fermées existent.
+- **Preuves** : `type_lu_dans_le_contenu`, `nom_jamais_dans_le_chemin`, `telechargement_seul`,
+  `nature_permise_par_le_titre`, `quota_tranche_par_la_base` ; mutants M-SEC-012-1, M-SEC-012-2, M-SEC-012-3,
+  M-SEC-012-4, M-SEC-017-4.
 - **Note** : ce que chaque titre dépose, selon la matrice. Copropriétaire : accord au courriel, requête signée.
   Conseil et commissaire : leur rapport. Comptable externe : une facture. Administratrice : ce qui fonde un titre,
   un acte de base ou une détention, un jugement, les preuves du syndic. Qui tient une séance : procurations et PV de
   cette séance. Les titres n'existent pas encore : la règle s'écrit ici avec des accès d'essai, et se rejoue en 1.8.
   La pièce d'un remboursement est en 3.6. Une pièce déposée à tort s'efface en 1.21, par la commande du serveur. La
-  limite de 5 000 000 000 octets par ACP est décidée par délégation du PO.
+  limite de 5 000 000 000 octets par ACP est décidée par délégation du PO. La part de chaque personne, la réserve et
+  la pièce altérée sont en 3.14.
 
 ### 3.2 : Vérifier que rien n'a été retouché
 - **En tant que** copropriétaire, **je veux** vérifier la chaîne moi-même, **afin de** faire confiance aux actes.
@@ -60,6 +65,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     « rompue_sans_nom » du contrat) ; sur une pièce, le type est « pièce », jamais sa nature ; le nom n'entre jamais
     dans la chaîne ; Sofia, administratrice, ne lit pas la preuve. Défauts à remettre : ne vérifier que la suite des
     entrées, sans comparer la fin ; écrire pour le nom une règle à part de celle qui ouvre l'acte.
+- **Preuves** : `verification_voit_la_retouche`, `fin_coupee_se_voit`, `document_porte_la_fin` ; mutants
+  M-SEC-007-1, M-SEC-008-1, M-SEC-008-2.
 - **Note** : le registre des décisions, à imprimer pour le siège, vient en 4.10. La chaîne d'un exercice complet se
   vérifie en 5.11, et celle d'un acte dont la pièce est retirée en 1.21.
 
@@ -73,16 +80,19 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Critère** : Quand un titre est inscrit ou clos, alors une annonce est visible de tous les copropriétaires et
   part par courriel, sauf à Omar, sans courriel, à qui rien ne part.
 - **Tests** :
-  - `@happy` : mandat inscrit, puis échu ; titre qui attend sa confirmation depuis deux jours ; preuve du syndic
-    manquante ; titulaires oubliés d'un lot du premier acte, inscrits par Sofia après le titre de Bruno (2.4) : tous
-    sont prévenus, avec le lot et le jour, sans nom.
+  - `@happy` : mandat inscrit ; alerte quatre-vingt-dix jours avant sa fin, au syndic et à tous les
+    copropriétaires ; mandat échu, annoncé le lendemain de son dernier jour ; titre qui attend sa confirmation
+    depuis deux jours ; preuve du syndic manquante ; titulaires oubliés d'un lot du premier acte, inscrits par Sofia
+    après le titre de Bruno (2.4) : tous sont prévenus, avec le lot et le jour, sans nom.
   - `@negative` : Sofia, administratrice, demande les annonces de l'ACP : c'est refusé et rien n'est lu ; courriel
     en échec, l'annonce reste visible et inchangée ; second courriel pour une convocation, un PV ou un appel, aucun
     ne part.
   - `@edge` : dix annonces le même jour, un seul courriel ; courriel d'Omar à confirmer, rien ne lui part ; son lien
     utilisé, les suivantes partent par courriel ; un accès fermé, un second facteur retiré, un compte changé et un
     titre inscrit le même jour, un seul courriel, où les deux premiers viennent avant le compte, et le titre en
-    dernier ; titre qui attend depuis un jour, aucune annonce ; un même PV cité par deux actes donne deux annonces.
+    dernier ; titre qui attend depuis un jour, aucune annonce ; mandat plus court que quatre-vingt-dix jours,
+    l'alerte part à son inscription ; mandat suivant déjà inscrit, aucune alerte ; un même PV cité par deux actes
+    donne deux annonces.
   - `@security` : dans un courriel groupé de dix annonces, l'accès fermé et le second facteur retiré, puis le
     changement de compte, se lisent d'abord ; le courriel ne nomme personne, et l'annonce de ces deux gestes dit qui
     et quand, jamais pourquoi ; ni montant, ni IBAN, ni texte libre, ni donnée d'un autre ; un nom d'ACP avec un
@@ -91,14 +101,16 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     dit qui a lu une annonce ; l'annonce des titulaires oubliés échoue, alors ils ne sont pas inscrits. Défauts à
     remettre : ranger les annonces par heure seulement ; tenir un courriel à confirmer pour un courriel qui sert ;
     oublier cette annonce ; y nommer la personne.
+- **Preuves** : `annonce_avec_l_acte`, `geste_sensible_en_premier`, `titre_relu_a_l_envoi`, `aucun_texte_libre`,
+  `entete_sur_une_ligne` ; mutants M-SEC-027-1, M-SEC-027-2, M-SEC-027-3, M-SEC-027-4, M-SEC-022-3.
 - **Note** : cette story porte l'annonce de tous les titres de 1.6. Les actes qui préviennent (2.3, 2.6, 5.1 et la
   suite) viennent après elle et n'ajoutent que leur nature d'annonce. Le changement de compte, le second facteur
   retiré et l'accès fermé viennent ici de données d'essai : les vrais gestes sont en 2.6, en 1.13 et en 1.14. Les
   autres annonces naissent avec leur geste : courriel corrigé en 1.16, adresse en 1.20, courriel d'un syndic en
   1.26, inscription remplacée en 1.28, pièce retirée en 1.21, nom corrigé en 1.22, mandataire en 2.5, acte corrigé
   en 2.11, décision annulée en 4.10, budget remplacé en 5.12, paiement contre-passé en 5.19, titulaires corrigés en
-  6.20. Avoir rendu en 5.14. L'ordre des annonces et la liste à poster sont en 3.8. Chaque texte est celui du
-  [modèle](../../domaine/modele-de-domaine.md#ce-que-disent-les-annonces), mot pour mot.
+  6.20, écriture corrective en 6.32. Avoir rendu en 5.14. L'ordre des annonces et la liste à poster sont en 3.8.
+  Chaque texte est celui du [modèle](../../domaine/modele-de-domaine.md#ce-que-disent-les-annonces), mot pour mot.
 
 ### 3.4 : Lire et corriger ses données personnelles
 - **En tant que** personne, **je veux** lire et corriger mes données, **afin d'**exercer mes droits.
@@ -125,6 +137,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     demandé et accès fermé, à deux connexions : la fermeture d'abord, 401 `non_connecte` et aucun lien ne part, la
     demande d'abord, son lien est refusé. Défauts à remettre : écrire le nouveau courriel avant sa confirmation ;
     oublier le courriel en attente à la fermeture d'un accès ; se fier à la session lue avant le verrou.
+- **Preuves** : `courriel_pris_reste_tu`, `courriel_confirme_par_la_nouvelle_adresse`,
+  `effacees_apres_quatre_vingt_dix_jours` ; mutants M-SEC-006-3, M-SEC-020-2, M-SEC-020-5.
 - **Note** : le code récent pour changer de courriel est décidé par délégation du PO. Avant l'ouverture du compte,
   l'administratrice corrige la fiche (1.16 et 1.20). La restauration en entier est en 1.17 et en 1.25. Un nom mal
   écrit se corrige par la commande du serveur (1.22). L'effacement est en 3.7. Qui a lu son adresse pour poster un
@@ -135,7 +149,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **En tant que** PO, **je veux** voir le flux 1 en entier, **afin de** juger l'incrément 1.
 - **Exigences** : FR-001, FR-002, FR-003, FR-004, FR-005, FR-010, FR-011, FR-013, FR-050, SEC-001, SEC-017
 - **Points d'API** : aucun
-- **Après** : 1.7, 1.10, 1.11, 1.18, 1.25, 1.28, 1.29, 1.31, 2.6, 2.7, 2.9, 2.11, 3.2, 3.6, 3.8, 3.10, 3.11, 3.12
+- **Après** : 1.7, 1.10, 1.11, 1.18, 1.25, 1.28, 1.29, 1.31, 2.6, 2.7, 2.9, 2.11, 1.35, 1.36, 1.37, 1.34, 3.2, 3.6,
+  3.8, 3.10, 3.11, 3.12, 3.14
 - **Couches** : écran, tests · **Taille** : L
 - **Écran** : tous ceux des epics 1 à 3, enchaînés, au clavier et à 360 px de large.
 - **Critère** : Étant donné un serveur neuf, quand Sofia, créée par la commande, inscrit Les Tilleuls, alors Nadia y
@@ -156,9 +171,10 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     garde la plus grande réponse. Défauts à remettre : retirer la politique de lignes d'une table ; rendre une liste
     entière sans la couper en pages.
 - **Note** : cette story construit le gate `mesure` et sa base remplie, qui ne contient que ce qui existe à ce jour.
-  Les votes s'ajoutent en 4.12, les comptes en 5.11, la vente en 6.7. Si une réponse dépasse, sa liste passe en
-  pages dans le contrat, on ne relève pas le chiffre. Tous ces chiffres sont des hypothèses à revoir à la première
-  mesure.
+  La série A de [tests-intrusion.md](../tests-intrusion.md) se joue avant toute donnée réelle, et un scénario dont
+  l'écran n'existe pas encore, avant qu'une donnée réelle y entre. Les votes s'ajoutent en 4.12, les comptes en
+  5.11, la vente en 6.7. Si une réponse dépasse, sa liste passe en pages dans le contrat, on ne relève pas le
+  chiffre. Tous ces chiffres sont des hypothèses à revoir à la première mesure.
 
 ### 3.8 : Lire l'essentiel d'abord et savoir à qui poster
 - **En tant que** membre du conseil, **je veux** l'annonce importante en tête et la liste des personnes sans
@@ -217,6 +233,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     non plus ; une sauvegarde restaurée ne rend ni la fiche, ni les sessions, ni les liens. Défauts à remettre : ne
     fermer que la session en cours ; fermer avant de savoir si l'effacement passe ; oublier l'âge du code ; rendre
     la fiche effacée sans son nom ; restaurer sans rejouer les effacements.
+- **Preuves** : `effacement_rejoue` ; mutant M-SEC-024-2.
 - **Note** : décidé par délégation du PO. Le nom gardé dans un PV, et ce qu'il faut en dire, sont à confirmer par un
   juriste. Tout ce qui retient un effacement est en 3.13 : l'effacement ne s'ouvre à personne avant elle. Une fiche
   effacée ne sert plus : 3.9. L'effacement envoyé avec un autre geste est en 3.10, la restauration en 3.11,
@@ -258,8 +275,8 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Points d'API** : aucun nouveau, `POST /moi/effacement`
 - **Après** : 3.7, 1.26, 1.33, 2.5
 - **Couches** : toutes · **Taille** : L
-- **Écran** : `/moi` : effacement refusé tant qu'un titre est en cours, ou à venir, ou que la personne est le
-  mandataire désigné d'un lot, avec quoi faire.
+- **Écran** : `/moi` : effacement refusé tant qu'un titre est en cours, ou à venir, que la personne est le
+  mandataire désigné d'un lot, ou qu'elle a un dossier de syndic à remettre, avec quoi faire.
 - **Critère** : Étant donné une personne sans aucun titre, mandataire désignée du lot C2, quand elle demande son
   effacement, alors c'est refusé, et l'écran dit qu'une désignation le retient et quoi faire.
 - **Tests** :
@@ -272,21 +289,24 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   - `@edge` : un autre mandataire désigné à sa place, l'effacement passe au jour où cette désignation prend effet,
     et reste refusé la veille, « mandataire_de_lot » ; lot dans une ACP où la personne n'a aucun titre, refusé
     aussi ; titre de société clos et un nouveau qui nomme une autre personne : le sien passe, celui de l'autre est
-    refusé ; mandat de syndic échu, à son nom, puis comme représentant, sans successeur : refusé,
-    « titre_en_cours » ; ce mandat clos ou, à part, un nouveau syndic en fonction : il passe.
+    refusé ; mandat de syndic échu, révoqué ou fini par une démission, un test chacun, à son nom, puis comme
+    représentant, dossier pas remis : refusé (exemple « dossier_a_remettre »), avec ou sans successeur ; dossier
+    remis, ou titre clos pour « erreur de saisie » : il passe ; plusieurs raisons ensemble, une seule se dit : le
+    titre, puis la désignation, puis le dossier.
   - `@security` : un titre, puis une désignation, dans la dernière de trois ACP : refusé, avec la raison, sans
     nommer l'ACP ni le lot ; pendant cette recherche, une pièce est demandée : aucune ligne ; sauvegarde qui montre
     une désignation remplacée depuis : l'effacement est refait. Défauts à remettre : ne chercher que les titres ; ne
     chercher que les titres à son nom ; ne chercher que dans les ACP où la personne a un titre ; ne chercher que ce
     qui a commencé ; ignorer la fin d'une désignation ; libérer l'ancien mandataire dès l'inscription du nouveau ;
-    compter un titre clos, ou tout mandat échu ; oublier le successeur ; donner la même raison aux deux causes ;
-    chercher sans ACP posée ; s'arrêter à la première ACP ; tenir zéro ligne pour « rien trouvé » ; passer à l'ACP
-    suivante après une erreur ; poser la portée ordinaire de l'ACP ; juger de nouveau l'effacement au rejeu.
+    compter un titre clos pour « erreur de saisie » ; tenir un mandat échu pour un titre en cours ; ne retenir que
+    le mandat échu ; donner la même raison aux trois causes ; chercher sans ACP posée ; s'arrêter à la première
+    ACP ; tenir zéro ligne pour « rien trouvé » ; passer à l'ACP suivante après une erreur ; poser la portée
+    ordinaire de l'ACP ; juger de nouveau l'effacement au rejeu.
 - **Note** : décidé par délégation du PO. Ce qui retient l'effacement est à confirmer par un juriste : la
-  désignation, la société représentée et le mandat échu. La recherche dans toutes les ACP est celle de 1.26. Sa
-  portée se rejoue avec un vote en 4.7, puis avec un appel en 5.6 : ils n'existent pas encore. Une désignation finie
-  par une vente ne retient plus rien : cela se prouve en 6.30, avec l'effacement et la confirmation envoyés
-  ensemble.
+  désignation, la société représentée et le dossier à remettre. Le dossier et sa remise viennent ici de données
+  d'essai : les vrais sont en 6.34. La recherche dans toutes les ACP est celle de 1.26. Sa portée se rejoue avec un
+  vote en 4.7, puis avec un appel en 5.6 : ils n'existent pas encore. Une désignation finie par une vente ne retient
+  plus rien : cela se prouve en 6.30, avec l'effacement et la confirmation envoyés ensemble.
 
 ### 3.9 : Refuser une fiche effacée
 - **En tant que** personne effacée, **je veux** que mon ancienne fiche ne serve plus jamais, **afin que**
@@ -340,9 +360,9 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     « fiche_effacee ») ; mandataire d'un lot inscrit : de même, avec « mandataire_de_lot » ; accès fermé, puis mot
     de passe posé, un test chacun, et effacement : le geste d'abord, l'effacement est refusé (401 `non_connecte`) et
     rien n'est effacé, l'effacement d'abord, il vaut et le geste est refusé.
-  - `@edge` : mandat de syndic de Bruno échu, titre de son successeur clos et effacement de Bruno : la clôture
-    d'abord, l'effacement est refusé, « titre_en_cours », l'effacement d'abord, il passe, puis la clôture passe,
-    sans blocage ; recherche commencée avant minuit et finie après : un seul jour pour toutes les ACP.
+  - `@edge` : mandat de syndic de Bruno échu, dossier d'essai remis, titre de son successeur clos et effacement de
+    Bruno : dans les deux ordres, les deux passent, sans blocage ; recherche commencée avant minuit et finie après :
+    un seul jour pour toutes les ACP.
   - `@security` : effacement d'abord, un test chacun : une connexion, puis une connexion pour un code récent, reçoit
     401 `connexion_refusee` ; un mot de passe oublié reçoit 202 et aucun lien ne part ; l'usage d'un lien est
     refusé, « lien_inutilisable » ; un second facteur préparé, puis activé, et un nouveau courriel demandé reçoivent
@@ -353,7 +373,7 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     chaque ACP.
 - **Note** : décidé par délégation du PO. Chaque paire se joue à deux connexions, dans les deux ordres, sur
   PostgreSQL. La fin d'une désignation et l'effacement envoyés ensemble se jouent en 6.30, la signature d'un PV en
-  4.16, un avoir remboursé en 5.14.
+  4.16, un avoir remboursé en 5.14, la remise d'un dossier en 6.34.
 
 ### 3.11 : Garder une fiche effacée après une restauration
 - **En tant que** personne effacée, **je veux** qu'une sauvegarde ne rende pas ma fiche, **afin que** l'effacement
@@ -403,3 +423,32 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
     Défauts à remettre : répondre dès la transaction validée ; rendre le 503 commun ; annuler l'effacement ;
     répondre 201 sans attendre la clé ; laisser la clé en vie ; attendre avec le verrou tenu.
 - **Note** : décidé par délégation du PO. Les dix secondes sont à revoir à la première mesure.
+
+
+### 3.14 : Garder de la place et des pièces entières
+- **En tant que** copropriétaire, **je veux** qu'une personne ne remplisse pas l'espace de l'ACP, et qu'une pièce
+  altérée ne me soit jamais rendue, **afin de** me fier au dossier.
+- **Exigences** : FR-040, SEC-007, SEC-009, SEC-017
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/pieces` et `GET /acps/{acp}/pieces/{piece}`
+- **Après** : 3.1, 1.8
+- **Couches** : domain, application, adapter, écran · **Taille** : M
+- **Écran** : `/acp/:id/dossier` : ma part atteinte, réserve gardée au syndic, limite de l'ACP atteinte, trois
+  phrases ; pièce altérée : elle ne s'ouvre pas, l'exploitant est prévenu.
+- **Critère** : Étant donné Nadia, qui a déjà déposé 500 000 000 octets, quand elle dépose encore une pièce, alors
+  c'est refusé (`quota_atteint`, exemple « part » du contrat), et le syndic dépose toujours.
+- **Tests** :
+  - `@happy` : dépôts jusqu'à la part exacte d'une personne, puis jusqu'à la limite de l'ACP par le syndic ; pièce
+    déchiffrée, comparée à son empreinte, puis rendue.
+  - `@negative` : un octet de plus que sa part (exemple « part ») ; à 4 000 000 000 octets déjà gardés, dépôt de
+    Nadia (exemple « reserve ») ; un octet de plus que la limite de l'ACP, par le syndic (exemple « quota ») : à
+    chaque fois, c'est refusé, la raison est dite, et rien n'est gardé.
+  - `@edge` : la part compte tous les titres de la personne dans l'ACP, et pas ceux d'une autre ACP ; qui tient une
+    séance dépose encore dans la réserve ; deux dépôts ensemble, dont un seul tient, un seul passe.
+  - `@security` : pièce changée d'un octet dans le stockage : 409 `piece_alteree`, aucun octet n'est rendu, le
+    journal et l'alerte le disent, et une autre pièce s'ouvre toujours ; le refus d'un dépôt ne nomme personne.
+    Défauts à remettre : rendre la pièce sans comparer son empreinte ; ne plus tenir la part d'une personne ; ouvrir
+    la réserve à tous ; juger la part hors de la transaction.
+- **Preuves** : `piece_comparee_avant_d_etre_rendue`, `part_d_une_personne`, `reserve_du_quota` ; mutants
+  M-SEC-007-2, M-FR-040-1, M-FR-040-2.
+- **Note** : décidé par délégation du PO : 500 000 000 octets par personne, et la réserve dès 4 000 000 000, à
+  revoir à la première mesure.

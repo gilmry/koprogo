@@ -1,24 +1,26 @@
 # Epics et stories de la 0.1.0
 
-- **Statut** : reprises une huitième fois le 2026-12-26. Elles suivent les entrées ci-dessous et le modèle, dans leur texte du
-  commit `97f1af31`. La dernière relecture par le [Validateur](../validation.md) porte sur `fd08707e` : PASS,
-  98 sur 100. Le tri des avis en trois groupes est suivi depuis, dans le texte du commit `7d980fc8`. Le PO accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
+- **Statut** : reprises une neuvième fois le 2026-12-27. Elles suivent les entrées ci-dessous et le modèle, dans leur texte du
+  commit `3fbc6f39`. La dernière relecture par le [Validateur](../validation.md) porte sur `fd08707e` : PASS,
+  98 sur 100. Cette reprise n'est pas encore
+  relue. Le PO accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
   [matrice des rôles](../matrice-des-roles.md), [contrat d'API](../../../openapi/koprogo.openapi.json),
-  [sécurité](../securite.md), [parcours](../parcours.json).
+  [sécurité](../securite.md), [preuves](../preuves-securite.md), [tests d'intrusion](../tests-intrusion.md),
+  [mutants](../../../tests/mutants/catalogue.toml), [parcours](../parcours.json).
 
 | Epic | Incrément | Stories | S | M | L |
 |---|---|---|---|---|---|
-| [0. Fondations](0-fondations.md) | avant 1 | 7 | 0 | 2 | 5 |
-| [1. Titres et accès](1-titres-et-acces.md) | 1 | 33 | 0 | 19 | 14 |
+| [0. Fondations](0-fondations.md) | avant 1 | 10 | 0 | 4 | 6 |
+| [1. Titres et accès](1-titres-et-acces.md) | 1 | 37 | 0 | 23 | 14 |
 | [2. Statuts et lots](2-statuts-et-lots.md) | 1 | 11 | 1 | 3 | 7 |
-| [3. Dossier](3-dossier.md) | 1 | 13 | 0 | 5 | 8 |
+| [3. Dossier](3-dossier.md) | 1 | 14 | 0 | 6 | 8 |
 | [4. Assemblée](4-assemblee.md) | 2 | 16 | 1 | 9 | 6 |
-| [5. Comptes](5-comptes.md) | 3 | 22 | 1 | 16 | 5 |
-| [6. L'ACP dure](6-l-acp-dure.md) | 4 | 30 | 0 | 14 | 16 |
-| **Total** | | **132** | 3 | 68 | 61 |
+| [5. Comptes](5-comptes.md) | 3 | 23 | 1 | 17 | 5 |
+| [6. L'ACP dure](6-l-acp-dure.md) | 4 | 33 | 0 | 15 | 18 |
+| **Total** | | **144** | 3 | 77 | 64 |
 
-Soixante-douze stories se sont ajoutées aux 61 premières, et une, la 6.22, est retirée. Elles prennent un numéro libre à la fin de
+Quatre-vingt-quatre stories se sont ajoutées aux 61 premières, et une, la 6.22, est retirée. Elles prennent un numéro libre à la fin de
 leur epic : aucun autre numéro n'a bougé.
 
 - Première reprise, neuf découpes : 2.9, 4.13, 5.12, 5.13, 5.14, 6.8, 6.9, 6.10 et 6.11.
@@ -48,8 +50,12 @@ leur epic : aucun autre numéro n'a bougé.
   société, à part de 1.6), 3.9 (refuser une fiche effacée), 3.10 (effacer pendant qu'un autre geste avance), 3.11 (fiche effacée
   après une restauration), 3.12 (attendre avant de répondre à un effacement), 3.13 (ce qui retient un effacement, à part de 3.7),
   4.16 (PV qui nomme une personne effacée) et 6.31 (ordre des titulaires).
+- Neuvième reprise, douze stories : 0.8 (motifs interdits), 0.9 (mutants déclarés), 0.10 (voisins vérifiés), 1.34 (appareil
+  reconnu), 1.35 (avertissements), 1.36 (assemblée dont vient un titre), 1.37 (homonymes), 3.14 (quota et pièce altérée), 5.23
+  (dette choisie), 6.32 (écriture corrective), 6.33 (corriger une vente confirmée) et 6.34 (fin de lecture du syndic
+  sortant). La 6.1 dit maintenant qu'un syndic échu ne fait plus rien, sauf remettre le dossier.
 
-Trois de ces stories portent un test commun et la liste des gestes qu'il couvre : 1.29, 1.32 et 3.9.
+Quatre de ces stories portent un test commun et la liste des gestes ou des cas qu'il couvre : 1.29, 1.32, 1.35 et 3.9.
 Une story plus tardive y ajoute son geste, chez elle, en une ligne.
 
 ## Ordre de travail
@@ -58,11 +64,11 @@ Les numéros rangent les sujets, pas le travail. Voici un ordre où chaque story
 
 | Incrément | Ordre |
 |---|---|
-| Avant 1 | 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7 |
-| 1. L'ACP existe | 1.12, 1.1, 1.2, 1.3, 1.15, 1.4, 1.31, 1.5, 3.1, 1.6, 1.24, 1.33, 1.23, 1.8, 1.7, 2.1, 2.2, 2.10, 2.4, 3.3, 3.8, 1.28, 1.16, 1.20, 1.26, 1.27, 1.9, 1.13, 1.14, 1.30, 1.19, 1.10, 1.29, 3.6, 2.5, 2.3, 2.11, 2.6, 1.18, 3.2, 1.21, 1.22, 1.32, 1.17, 1.25, 1.11, 2.7, 2.8, 2.9, 3.4, 3.7, 3.13, 3.9, 3.10, 3.11, 3.12, 3.5 |
+| Avant 1 | 0.1, 0.8, 0.2, 0.3, 0.4, 0.9, 0.5, 0.6, 0.7, 0.10 |
+| 1. L'ACP existe | 1.12, 1.1, 1.2, 1.3, 1.37, 1.15, 1.4, 1.34, 1.31, 1.5, 3.1, 1.6, 1.35, 1.24, 1.33, 1.23, 1.36, 1.8, 3.14, 1.7, 2.1, 2.2, 2.10, 2.4, 3.3, 3.8, 1.28, 1.16, 1.20, 1.26, 1.27, 1.9, 1.13, 1.14, 1.30, 1.19, 1.10, 1.29, 3.6, 2.5, 2.3, 2.11, 2.6, 1.18, 3.2, 1.21, 1.22, 1.32, 1.17, 1.25, 1.11, 2.7, 2.8, 2.9, 3.4, 3.7, 3.13, 3.9, 3.10, 3.11, 3.12, 3.5 |
 | 2. L'ACP décide | 4.1, 4.2, 4.15, 4.4, 4.5, 4.7, 4.6, 4.14, 4.8, 4.13, 4.9, 4.16, 4.10, 4.11, 4.3, 4.12 |
-| 3. L'ACP compte | 5.1, 5.12, 5.2, 5.3, 5.4, 5.20, 5.5, 5.16, 5.6, 5.7, 5.19, 5.8, 5.10, 5.21, 5.22, 5.13, 5.14, 5.9, 5.15, 5.17, 5.18, 5.11 |
-| 4. L'ACP dure | 6.1, 6.2, 6.29, 6.3, 6.8, 6.4, 6.9, 6.5, 6.10, 6.27, 6.15, 6.12, 6.28, 6.23, 6.30, 6.16, 6.11, 6.17, 6.20, 6.21, 6.31, 6.24, 6.18, 6.19, 6.25, 6.26, 6.13, 6.14, 6.6, 6.7 |
+| 3. L'ACP compte | 5.1, 5.12, 5.2, 5.3, 5.4, 5.20, 5.5, 5.16, 5.6, 5.7, 5.19, 5.8, 5.10, 5.21, 5.22, 5.13, 5.14, 5.9, 5.15, 5.17, 5.18, 5.23, 5.11 |
+| 4. L'ACP dure | 6.1, 6.2, 6.29, 6.3, 6.8, 6.34, 6.4, 6.9, 6.5, 6.10, 6.27, 6.15, 6.12, 6.28, 6.23, 6.30, 6.16, 6.11, 6.17, 6.20, 6.21, 6.31, 6.24, 6.18, 6.32, 6.19, 6.25, 6.26, 6.13, 6.33, 6.14, 6.6, 6.7 |
 
 L'annonce (3.3) vient avant les actes qui préviennent, et les comptes de l'ACP (2.6) avant le premier appel (5.6). La
 relecture de ce qu'un accès fermé a fait (1.18) vient après les actes qu'elle liste (1.9 et 2.6).
@@ -70,7 +76,9 @@ Clore un titre (1.24) vient avant d'en confirmer un autre (1.23). Les gestes de 
 dernière story qui en ajoute un. Une correction de titulaires (6.20) suit le constat, sa confirmation et la fin d'une
 désignation de mandataire (6.30). Chercher une personne dans toutes les ACP naît en 1.26 : 1.13, 1.14, 1.22 et 3.13 s'en servent.
 L'effacement (3.7) ne s'ouvre à personne avant 3.13, qui dit ce qui le retient.
-La pièce de remboursement (3.6) vient bien avant l'avoir rendu (5.14), et l'accord au courriel (4.15) avant de
+Les gates de motifs interdits (0.8) et de mutants (0.9) viennent tôt : ils servent à toutes les stories suivantes.
+L'avertissement commun (1.35) vient avant chaque acte qui en rend un, et l'écriture corrective (6.32) avant les corrections qui
+s'en servent. La pièce de remboursement (3.6) vient bien avant l'avoir rendu (5.14), et l'accord au courriel (4.15) avant de
 convoquer (4.4).
 
 ## Ce que dit une story
@@ -84,6 +92,8 @@ convoquer (4.4).
 - **Taille** : une story tient en une session de travail. S, M ou L, jamais plus.
 - **`@security`** : la protection visée, puis le **défaut à remettre**. Le défaut remis, ce test doit échouer, sinon il
   ne compte pas ([sécurité, § 5](../securite.md)).
+- **Preuves** : les tests nommés dans [preuves-securite.md](../preuves-securite.md) et dans le
+  [catalogue](../../../tests/mutants/catalogue.toml), et leurs mutants. La story sans cette ligne n'a pas de mutant déclaré.
 - **Note** : qui a décidé et qui doit relire. « Validé par le PO » vaut pour D1 à D14 et trois droits. « Gardé par le PO » vaut
   pour ce qu'il a relu le 2026-12-26 : le modèle en tient la liste, en tête. Le reste est « décidé par délégation du PO ». Il
   l'accepte comme base de travail, et peut revenir sur chaque choix.
@@ -91,12 +101,16 @@ convoquer (4.4).
 ## Estimation
 
 Ce n'est qu'une estimation : rien n'a encore été mesuré. Avec le gabarit de Foyer (S = 0,5 jour, M = 0,75 jour,
-L = 1 jour), les 132 stories font 113,5 jours, et 136,2 jours avec un cinquième de réserve. On corrigera après l'epic 0,
+L = 1 jour), les 144 stories font 123,25 jours, et 147,9 jours avec un cinquième de réserve. On corrigera après l'epic 0,
 avec les durées réelles.
 
 | Epic | 0 | 1 | 2 | 3 | 4 | 5 | 6 | Total |
 |---|---|---|---|---|---|---|---|---|
-| Jours, sans réserve | 6,5 | 28,25 | 9,75 | 11,75 | 13,25 | 17,5 | 26,5 | 113,5 |
+| Jours, sans réserve | 9 | 31,25 | 9,75 | 12,5 | 13,25 | 18,25 | 29,25 | 123,25 |
+
+- **L'incrément 0 reste tenable** : dix stories et 9 jours, 10,8 avec la réserve. Il en faisait sept et 6,5. La plus incertaine est 0.9.
+- **L'incrément 1 est trop gros pour un seul lot** : soixante-deux stories et 53,5 jours, 64,2 avec la réserve. Il en faisait
+  cinquante-sept et 49,75. Il ne tient que coupé en étapes montrées une à une. Cette coupe n'est pas faite : elle revient au PO.
 
 ## Finie, pour toute story
 
@@ -107,12 +121,18 @@ avec les durées réelles.
 5. Le contrat, le code et l'écran concordent.
 6. La documentation touchée est à jour.
 7. Une personne a relu.
+8. Chaque mutant de la ligne « Preuves » est ancré dans la même PR, et tué ([ADR 0072](../../adr/0072-mutants-declares.md)). La
+   story porte alors une ligne « Fait », avec la date et le numéro de la PR.
+9. Les [règles de codage](../preuves-securite.md#5-règles-de-codage-sûr) sont suivies : 0.8 les pose, chaque story les garde.
 
 ## Avant de commencer
 
 | Quand | Il faut |
 |---|---|
 | Première donnée réelle | le format de preuve fixé chez Kongruenz, et les réponses de l'ASBL aux questions du groupe C |
+| Première donnée réelle | la série A des [tests d'intrusion](../tests-intrusion.md) : TI-02, 03, 04, 05, 08, 09, 10, 12, 13, 14, 16, 17, 18, 19, 20, 29, 30, 31, 32, 34, 35, 40, 41, 42, 43, 46, 47, 48, 49, 50, 51, 52 et 53 ; un scénario dont l'écran n'existe pas encore se joue avant qu'une donnée réelle y entre |
+| La release 0.1.0 | la série B : TI-01, 06, 07, 11, 15, 21, 22, 23, 24, 25, 26, 27, 28, 33, 36, 37, 38, 39, 44, 45, 54 et 55 ; et les scénarios de la série A à rejouer (6.7) |
+| Première recette | le [plan de gestion des vulnérabilités](../plan-vulnerabilites.md) appliqué |
 | Usage réel d'une règle du groupe B, TVA comprise | la relecture d'un syndic professionnel ou d'un comptable du pilote ; un juriste seulement si un doute reste |
 | Ouvrir l'incrément 2 | trois entretiens |
 | Ouvrir l'incrément 3 | une ACP pilote |
@@ -127,7 +147,10 @@ groupe de chaque question, qui répond et avant quoi. Aucune question numéroté
 - **Groupe C** : l'ASBL, avant toute donnée réelle.
 - **Dans une story**, « à confirmer par un juriste » ou « par un comptable » se lit selon ce tri. Une question à cheval
   sur deux groupes a une ligne dans chacun.
-- Aucune question n'a encore de réponse, et personne n'est encore nommé pour le groupe B.
+- Neuf questions ont une réponse depuis le 2026-12-27 : 1, 10, 20, 23, 25, 27 et 43 en droit, 1 et 6 en comptes. Aucun
+  professionnel ne les a relues. Les autres sont ouvertes, et personne n'est encore nommé pour le groupe B.
+- L'outil **avertit** pour quatorze questions de droit (5, 6, 7, 8, 16, 24, 28, 31, 33, 35, 37, 39, 44 et 52) et quatre de comptes
+  (10, 11, 12 et 14). La règle commune est en 1.35.
 
 ### Questions de droit
 
@@ -135,36 +158,37 @@ Numéros du [modèle](../../domaine/modele-de-domaine.md#13-questions-de-droit),
 
 | Groupe | Question | Quoi | Stories |
 |---|---|---|---|
-| B | 1, 8, 14, 5 | mandat échu, deux tiers exactement, cinquième prouvé par requête, lot suspendu dans le quorum | 6.1, 4.7, 4.3, 4.5 |
+| C | 3 | ce que lit un syndic sortant, et combien de temps | 6.3, 6.8, 6.34 |
+| B | 8, 14, 5 | deux tiers exactement, cinquième prouvé par requête, lot suspendu dans le quorum | 4.7, 4.3, 4.5 |
+| B | 6, 7 | plafonnement à l'unanimité ; une seule personne présente | 4.7, 4.8 |
 | C | 19, 4 | son propre vote, nom dans un PV | 4.9, 3.7 |
 | B | 30, 32 | appel au nom du mandataire ou du premier inscrit ; premier exercice où la réserve est due | 5.6, 5.16, 6.31 |
-| B | 10 | contenu du dossier de vente | 6.4 |
-| C | 10 | liste des participants remise au notaire | 6.5 |
 | C | 21 | décompte de l'ancien copropriétaire | 6.11 |
 | C | 34 | dates et procurations lues par le vendeur et par l'acheteur | 6.11 |
 | B | 34 | procuration déclarée ou inscrite, laquelle fait foi | 6.27 |
-| B | 24, 25 | qui porte les frais extraordinaires, accord contraire | 6.13 |
-| B | 33, 35 | erreur vue après la confirmation, acte rectificatif | 6.12, 6.14 |
-| B | 37 | acte appris après une clôture | 6.19 |
+| B | 24 | qui porte les frais extraordinaires | 6.13 |
+| B | 28, 31 | assemblée ou appel le jour même du compromis ou de l'acte | 6.10 |
+| B | 33, 35 | erreur vue après la confirmation, acte rectificatif | 6.12, 6.14, 6.33 |
+| B | 37 | acte appris après une clôture | 6.19, 6.32 |
 | B | 38 | vente qui attend, sans syndic en fonction | 6.10 |
-| B | 27 | roulement à l'acte, charges partagées au jour de la jouissance | 6.11, 6.17 |
 | C | 36 | traces gardées cinq ans | 1.15 |
 | B | 39 | premiers titulaires corrigés, votes et actes d'entre-temps | 6.20, 6.21 |
 | B | 40 | erreur de recopie de l'acte de base, sur la même pièce | 2.11 |
 | C | 41 | pièce effacée alors qu'un acte la cite | 1.21 |
 | B | 41 | valeur de l'acte qui cite la pièce effacée | 1.21 |
 | B | 16 | votes recalculés après une correction | 4.14 |
-| B | 42, 43 | accord au courriel retiré sans écrit ; bulletin blanc ou nul | 4.15, 4.7 |
-| B | 44 | mandat voté pour plus de trois ans | 1.6 |
+| B | 42 | accord au courriel retiré sans écrit | 4.15 |
+| B | 44 | mandat voté pour plus de trois ans | 1.6, 1.35, 4.9 |
 | C | 45, 46 | liste sans coordonnées, sans syndic suivant ; adresse pour un recommandé | 6.3, 6.29 |
 | B | 46 | convocation par recommandé, sans syndic | 6.29 |
 | C | 47 | effacement retenu par une désignation de mandataire | 3.13 |
 | B | 47, 48 | fin de cette désignation, renonciation comprise, et procuration déjà donnée | 6.30, 2.5, 6.14, 6.20, 6.21 |
 | B | 49 | vote entre l'acte et la confirmation | 6.12, 6.30 |
 | C | 50 | représentant d'une société, son effacement et ses annonces | 3.13, 1.13, 1.14, 1.22, 1.33 |
-| C | 51 | effacement retenu par un mandat de syndic échu | 3.13 |
+| C | 51 | effacement d'un syndic sortant retenu jusqu'à la remise | 3.13, 6.34 |
+| B | 52 | appel après une décision qui attend l'acte modificatif | 4.10, 5.6 |
 
-Sans ligne ici, à lire dans le modèle : 2, 6, 7, 9, 12, 13, 17, 20, 22, 23, 26, 28, 29 et 31 en B ; 3, 11, 15 et 18 en C.
+Sans ligne ici, à lire dans le modèle : 2, 9, 12, 13, 17, 22, 26 et 29 en B ; 11, 15 et 18 en C.
 
 ### Questions de comptes
 
@@ -174,10 +198,10 @@ Numéros du [modèle](../../domaine/modele-de-domaine.md#14-questions-de-comptes
 |---|---|---|---|
 | B | 3, 8 | égalité et dettes de la reprise, première clôture | 2.8, 2.9, 5.17 |
 | B | 7, 8, TVA sans question | début d'exercice, réserve minimum, TVA | 5.1, 5.16, 5.3 |
-| B | 8 | ordre des dettes, renvoi, argent sans lot, avoir | 5.5, 5.7, 5.8, 5.13, 5.14, 5.21 |
+| B | 8 | ordre des dettes, renvoi, argent sans lot, avoir | 5.5, 5.7, 5.8, 5.13, 5.14, 5.21, 5.23 |
 | B | 4, 8, 9 | écart de clôture, écart des travaux | 5.9, 5.15 |
-| B | 2, 8, 10 | partage de la vente, appel passé, erreur après la confirmation | 6.11, 6.12, 6.13, 6.14, 6.17 |
-| B | 11 | acte appris après une clôture, charge à sa vraie date | 6.19 |
+| B | 2, 8, 10 | partage de la vente, appel passé, erreur après la confirmation | 6.11, 6.12, 6.13, 6.14, 6.17, 6.33 |
+| B | 11 | acte appris après une clôture, charge à sa vraie date | 6.19, 6.32 |
 | B | 11 | clôture qui attend une vente ; reprise figée après une clôture ou une vente | 6.18, 2.9, 5.17, 6.16 |
 | B | 12 | premiers titulaires corrigés, sans toucher au roulement | 6.20, 6.21 |
 | B | 9, 13 | note de crédit, avant et après une clôture | 5.20, 5.18, 6.25 |
@@ -186,7 +210,7 @@ Numéros du [modèle](../../domaine/modele-de-domaine.md#14-questions-de-comptes
 | C | 16 | pièce d'un avoir rendu, contrôlée sans l'ouvrir | 3.6, 5.9, 5.14 |
 | B | 16 | compte où rendre l'avoir | 5.14 |
 
-Sans ligne ici, à lire dans le modèle : 1, 5 et 6 en B. La lecture des relevés bancaires, sans numéro, est en C.
+Sans ligne ici, à lire dans le modèle : 5 en B. La lecture des relevés bancaires, sans numéro, est en C.
 
 Le PO a gardé les vingt lectures et les cinq précisions le 2026-12-26 : aucune ne l'attend plus. Leur liste est dans la
 [matrice des rôles](../matrice-des-roles.md#lectures-gardées-par-le-po).

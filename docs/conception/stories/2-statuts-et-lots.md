@@ -56,6 +56,7 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     avec un code de plus de quinze minutes, c'est refusé (`code_recent_requis`) et l'acte reste un brouillon.
     Défauts à remettre : retirer le déclencheur de la table des lots ; oublier l'âge du code sur cette route ; lire
     le brouillon avant de prendre le verrou.
+- **Preuves** : `somme_des_quotites_exacte` ; mutant M-R-B1-1.
 - **Note** : avant le premier titre de syndic, Sofia écrit et valide seule. La règle d'après ce titre est en 2.10.
   Décidé par délégation du PO.
 
@@ -89,6 +90,7 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     auteur seul ; tenir une liste de champs ; vérifier à l'envoi seulement ; garder les auteurs de l'ancien
     brouillon ; lire les auteurs avant de prendre le verrou ; ouvrir la pièce sans regarder l'état de l'acte ;
     ouvrir toute pièce citée ; écrire la ligne après l'envoi du fichier.
+- **Preuves** : `qui_ecrit_ne_valide_pas` ; mutant M-SEC-014-3.
 - **Note** : décidé par délégation du PO. La lecture de la pièce est gardée par le PO le 2026-12-26. Le même refus
   suit celui qui a agi sous un autre titre : l'auteur gardé est une personne. ADR 0065, 0068 et 0071.
 
@@ -157,8 +159,9 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     perdre les titulaires d'un lot retiré ; comparer les personnes sans leurs droits ; exiger un nouveau dépôt de la
     pièce ; lire le titre en cours seul ; compter un titre à confirmer ; écrire l'annonce après la transaction.
 - **Note** : décidé par délégation du PO, à confirmer par un juriste. Un lot déjà appelé ne se retire plus : cela se
-  prouve en 5.6. L'effet sur les comptes se prouve en 6.26. Limite de la 0.1.0 : un lot saisi en trop reste dès
-  qu'un montant est inscrit à son nom.
+  prouve en 5.6. L'effet sur les comptes, et l'avertissement quand un exercice est clos ou une part de réserve
+  appelée, se prouvent en 6.26 : aucun des deux n'existe encore ici. Limite de la 0.1.0 : un lot saisi en trop reste
+  dès qu'un montant est inscrit à son nom.
 
 ### 2.4 : Inscrire les premiers titulaires d'un lot
 - **En tant qu'**administratrice, **je veux** inscrire qui détient un lot, **afin de** savoir qui vote et qui paie.
@@ -237,6 +240,7 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     annoncer à toute l'ACP ; rendre le mandataire à tout copropriétaire ; rendre tout nom que la base laisse lire ;
     ne regarder que la désignation en cours ; ouvrir un accès par la désignation ; ouvrir aussi `personnes` par la
     désignation ; oublier la désignation parmi les gestes qui demandent une fiche en état.
+- **Preuves** : `mandataire_jamais_soi_meme` ; mutant M-R-B3-2.
 - **Note** : le vote et la tête se rejouent en séance en 4.5 et en 4.7. Le nom porté par l'appel se prouve en 5.6.
   Être désigné n'ouvre aucun accès, et un mandataire ne renonce pas dans le produit : les titulaires en désignent un
   autre. Inscrire un mandataire prend sa fiche, puis l'ACP, sans relire la session de qui agit : sa désignation ne
@@ -274,6 +278,8 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     la personne qui a inscrit chaque version d'un compte est gardée avec elle. Défauts à remettre : servir le
     nouveau compte à sa date d'effet ; garder une session d'une heure pour ce geste ; ne prendre que l'ACP ; se fier
     à la session lue avant les verrous ; garder l'auteur de la dernière version seule.
+- **Preuves** : `sept_jours_depuis_l_inscription`, `borne_des_sept_jours`, `premier_compte_annonce_aussi` ; mutants
+  M-SEC-019-1, M-SEC-019-2, M-SEC-019-3.
 - **Note** : les sept jours sont décidés par délégation du PO. L'écran conseille de ne rien appeler pendant ces
   jours. Après le premier appel ou la première charge, le début de l'exercice ne change plus : cela se prouve en 5.3
   et en 5.6. Le compte d'un appel se prouve en 5.6, celui d'un virement en 5.5. Un seuil fixé par une décision prise
@@ -320,12 +326,13 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   - `@negative` : date à venir ; réserve de 11 999,99 € : l'écart d'un centime est montré ; roulement permanent
     absent ou négatif ; charges ordinaires sans pièce, ou deux lignes pour le même exercice : à chaque fois, c'est
     refusé et aucune reprise n'est inscrite.
-  - `@edge` : mandat de Bruno déjà échu, la reprise passe et le reste lui est refusé ; PV de 2023 introuvable, ou
-    charges de 2026 absentes : listés comme manquants, et la reprise passe ; roulement du jour de 2 800,00 € pour
-    3 000,00 € permanents, accepté ; ACP neuve, reprise à zéro, acceptée ; une autre somme de 200,00 € due par un
-    tiers entre dans l'égalité.
-  - `@security` : Sofia ne fait pas la reprise et n'en voit rien ; sans syndic, personne ne la fait ; ni Karim, ni un
-    délégué. Défaut à remettre : traiter le mandat échu comme un mandat en cours pour toutes les routes.
+  - `@edge` : mandat de Bruno déjà échu, la reprise lui est refusée (`titre_insuffisant`, exemple « mandat_echu » de
+    la route `reprise`) et attend un syndic en fonction ; PV de 2023 introuvable, ou charges de 2026 absentes :
+    listés comme manquants, et la reprise passe ; roulement du jour de 2 800,00 € pour 3 000,00 € permanents,
+    accepté ; ACP neuve, reprise à zéro, acceptée ; une autre somme de 200,00 € due par un tiers entre dans
+    l'égalité.
+  - `@security` : Sofia ne fait pas la reprise et n'en voit rien ; sans syndic, personne ne la fait ; ni Karim, ni
+    un délégué. Défaut à remettre : traiter le mandat échu comme un mandat en cours pour cette route.
 - **Note** : la saisie d'un grand nombre de lots attend la 0.2.0. L'écran dit deux limites avant la validation : le
   roulement permanent ne s'augmente pas en 0.1.0, et mieux vaut faire la reprise une fois facturés les travaux déjà
   appelés. Les deux montants du roulement, les charges d'avant et ces limites sont décidés par délégation du PO. Ils

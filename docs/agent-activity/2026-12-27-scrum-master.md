@@ -25,3 +25,36 @@
 - Note de 4.9 : laissée, la règle est d'abord à écrire dans G17, par l'Analyste.
 - Les mentions « à confirmer par un juriste » ou « par un comptable » restent dans les notes. Le README dit comment les lire.
 - Aucune règle, aucun test, aucune taille n'a changé. Aucune question n'a reçu de réponse. Rien n'est poussé.
+
+# Seconde passe : les stories suivent la reprise groupée
+
+- **Autorisé par** : la session principale. Base : `3fbc6f39`
+
+## Fait
+
+- **Douze stories neuves** : 0.8, 0.9, 0.10, 1.34, 1.35, 1.36, 1.37, 3.14, 5.23, 6.32, 6.33 et 6.34. Total : 144.
+- **Règles changées** : un syndic échu ne fait plus rien, sauf la remise (6.1, 2.8, 1.6, 4.4, 3.1) ; aucune annonce et aucun titre en
+  cours pour un mandat échu (1.13, 1.14, 1.22, 1.32, 3.10, 3.13) ; PV périmé et PV non déposé (4.9) ; blanc ou nul (4.7) ; ouverture d'un
+  accès (1.18) ; débit (1.8, 1.12, 6.5) ; délais (0.7).
+- **Montants** de 6.14, 6.19, 6.25 et 6.26 refaits d'après le modèle et le PRD.
+- **Preuves** : chaque story qui a un mutant déclaré nomme ses tests et ses mutants. Dans le catalogue, les 26 mutants « à placer » ont leur
+  story. Aucun défaut, aucun identifiant n'a changé.
+- README : ordre, tailles, totaux, questions répondues, deux séries de tests d'intrusion, deux points de plus à « Finie ».
+
+## Décidé par délégation du PO
+
+- La découpe et la taille des douze stories, et leur place dans l'ordre.
+- Un scénario de la série A dont l'écran n'existe pas encore se joue avant qu'une donnée réelle y entre.
+
+## À reprendre par d'autres
+
+- **UX** : ranger les stories neuves dans la maquette ; écrans changés en 6.1, 6.8, 6.14, 4.7 et 4.9.
+- **Veilleur mutants** : le test `assemblee_apres_le_mandat` porte le même nom qu'un exemple du contrat, à renommer ; un mutant manque pour
+  le PV périmé, la passation fermée par une reconduction, un seul titre par décision, et `trace_avec_l_acte`.
+- **Architecte sécurité** : la table des exigences de `securite.md` ne connaît pas encore les stories neuves.
+- **AppSec** : `preuves-securite.md`, § 3, dit encore que le délai d'une demande trop lente manque. L'architecture le fixe.
+
+## Pas fait
+
+- L'incrément 1 fait 62 stories. Sa coupe en étapes revient au PO.
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.

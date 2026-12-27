@@ -20,8 +20,9 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     pris, le lancement s'arrête et nomme le port.
   - `@security` : une dépendance dont une faille grave est publiée bloque les gates ; une version non figée
     aussi. Défaut à remettre : ajouter une telle dépendance.
-- **Note** : `kit-actix` à une révision fixe, domaine d'exemple retiré. Le gate `architecture` refuse un
-  module qui dépend dans le mauvais sens et un cas d'usage sans accès.
+- **Note** : `kit-actix` à une révision fixe, domaine d'exemple retiré. Le gate `architecture` refuse un module qui
+  dépend dans le mauvais sens et un cas d'usage sans accès. Son autotest pose un défaut de chaque sorte dans un
+  projet d'essai, et le voit. Les gates de motifs interdits sont en 0.8, celui des mutants en 0.9.
 
 ### 0.2 : Tenir le contrat d'API
 - **En tant que** développeur de l'écran, **je veux** que serveur, écran et fichier disent la même chose,
@@ -41,6 +42,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   - `@security` : le serveur refuse un champ inconnu, un texte de 10 Mo et une page de plus de cent éléments ; un
     texte avec une balise s'affiche tel quel, sans s'exécuter. Défauts à remettre : ignorer le champ inconnu ;
     retirer une borne ; afficher le texte sans l'échapper.
+- **Preuves** : `champ_inconnu_refuse`, `octet_nul_refuse`, `jamais_dans_un_cadre`, `politique_de_contenu`,
+  `borne_exacte_du_contrat` ; mutants M-SEC-010-1, M-SEC-010-3, M-SEC-016-5, M-SEC-022-4, M-SEC-017-1.
 - **Note** : une réponse que le serveur compose n'a pas de borne dans le contrat : sa taille est mesurée par le gate
   `mesure`, construit en 3.5.
 
@@ -73,6 +76,13 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     garder l'état du titre en mémoire ; rendre la réponse gardée avant de vérifier l'accès ; une politique du nom au
     titre seul ; ne regarder que la désignation en cours ; ne garder que les titres en cours ; ouvrir la fiche
     entière ; oublier l'ACP dans la condition.
+- **Preuves** : `base_sans_filtre_une_seule_acp`, `titre_d_une_autre_personne`, `portee_finie_avec_la_transaction`,
+  `chaque_table_a_sa_politique`, `cle_etrangere_composee`, `personne_d_ailleurs_comme_inconnue`,
+  `mandat_echu_des_le_lendemain`, `jour_de_bruxelles`, `titre_clos_pendant_la_session`,
+  `titre_a_confirmer_sans_droit`, `acces_avant_la_reponse_gardee`, `cle_d_une_autre_personne`,
+  `meme_cle_autre_contenu`, `meme_cle_deux_fois_ensemble`, `rien_en_cache` ; mutants M-SEC-001-1, M-SEC-001-2,
+  M-SEC-001-3, M-SEC-001-4, M-SEC-002-1, M-SEC-002-2, M-SEC-003-1, M-SEC-003-2, M-SEC-003-4, M-SEC-003-5,
+  M-SEC-021-1, M-SEC-021-2, M-SEC-021-3, M-SEC-021-4, M-FR-005-1.
 - **Note** : la table « Qui peut quoi » de l'architecture est écrite ici, en entier. `personnes` et `fiches` n'ont
   pas d'`acp_id` : elles ont leur propre politique. L'identifiant d'une personne est tiré au hasard (v4). Les
   désignations et les titres de société viennent ici de données d'essai : à qui chaque nom se montre se prouve en
@@ -94,6 +104,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   - `@edge` : deux validations en même temps, une seule réussit ; deux remplaçants, le second est refusé.
   - `@security` : le compte de l'application ne peut ni vider la table, ni retirer le déclencheur. Défaut à
     remettre : lui rendre le droit de modifier la table.
+- **Preuves** : `application_sans_droit_de_retouche`, `declencheur_refuse_au_proprietaire`,
+  `empreinte_d_une_valeur_connue` ; mutants M-SEC-007-3, M-SEC-007-4, M-SEC-007-5.
 - **Note** : deux types communs naissent ici, avec le premier acte : `PieceId`, la pièce que cite un acte, et
   `Avis`, l'annonce écrite dans la même transaction. La lecture et l'envoi des annonces viennent en 3.3.
 
@@ -115,6 +127,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     aucun nom, montant ni texte libre dans la chaîne ; la clé de signature ne s'exporte pas, et la clé locale
     est refusée hors développement. Défauts à remettre : valider l'acte avant la signature ; démarrer avec la
     clé de l'essai.
+- **Preuves** : `coffre_muet_rien_d_ecrit`, `cle_locale_refusee` ; mutants M-SEC-009-1, M-SEC-025-2.
 - **Attention** : le format doit être fixé chez Kongruenz avant toute donnée réelle.
 
 ### 0.6 : Protéger les fiches et les fichiers
@@ -128,22 +141,26 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Critère** : Étant donné la clé d'une personne détruite, quand on lit sa fiche, y compris dans une
   sauvegarde, alors elle est illisible.
 - **Tests** :
-  - `@happy` : écrire puis lire une fiche et un fichier ; chaque pièce a sa clé, enveloppée par celle de l'ACP ; un
-    effacement écrit sa ligne dans le journal des gestes : rang, geste, identifiants, moment ; une sauvegarde
-    restaurée est marquée, le journal est rejoué, l'effacement revient.
+  - `@happy` : écrire puis lire une fiche et un fichier ; chaque pièce a sa clé, enveloppée par celle de l'ACP ; le
+    même texte chiffré deux fois donne deux résultats (AES-256-GCM) ; un effacement écrit sa ligne dans le journal
+    des gestes : rang, geste, identifiants, moment ; une sauvegarde restaurée est marquée, le journal est rejoué,
+    l'effacement revient.
   - `@negative` : coffre injoignable, lire un nom est refusé, aucune fiche ne change, et les dates et les montants
     se lisent encore ; journal absent, illisible ou avec un rang manquant : le rejeu est refusé, le dit, ne change
     rien et laisse la marque.
   - `@edge` : deux personnes au même nom, deux fiches et deux clés : effacer l'une laisse l'autre lisible ; clé
     détruite pendant une lecture, la lecture suivante dit que la fiche est effacée ; journal rejoué deux fois, même
     résultat ; geste refusé, aucune ligne et aucun rang sauté.
-  - `@security` : une contrainte qui échoue sur un courriel ne l'écrit ni dans les journaux, ni dans l'erreur ; une
-    sauvegarde d'avant l'effacement est restaurée, la commande est jouée, la fiche et l'empreinte du courriel
-    restent introuvables ; un nom, un courriel, une adresse et un motif témoins ne sont pas dans le journal des
-    gestes ; le compte de l'application ajoute une ligne au journal, sans pouvoir la modifier ni la supprimer.
-    Défauts à remettre : laisser passer l'erreur brute de la base ; ne pas rejouer la liste des clés détruites ;
-    tenir un journal absent pour un journal vide ; écrire la fiche dans le journal ; donner à l'application le droit
-    de le modifier.
+  - `@security` : un fichier chiffré mis à la place d'un autre ne se déchiffre pas ; une contrainte qui échoue sur
+    un courriel ne l'écrit ni dans les journaux, ni dans l'erreur ; une sauvegarde d'avant l'effacement est
+    restaurée, la commande est jouée, la fiche et l'empreinte du courriel restent introuvables ; un nom, un
+    courriel, une adresse et un motif témoins ne sont pas dans le journal des gestes ; le compte de l'application
+    ajoute une ligne au journal, sans pouvoir la modifier ni la supprimer. Défauts à remettre : laisser passer
+    l'erreur brute de la base ; ne pas rejouer la liste des clés détruites ; tenir un journal absent pour un journal
+    vide ; écrire la fiche dans le journal ; donner à l'application le droit de le modifier.
+- **Preuves** : `erreur_de_base_sans_detail`, `temoins_absents_des_journaux`, `secret_masque_a_l_affichage`,
+  `une_valeur_une_ligne`, `pas_pret_avant_le_rejeu`, `sessions_et_liens_annules` ; mutants M-SEC-015-1, M-SEC-015-2,
+  M-SEC-015-3, M-SEC-015-4, M-SEC-024-1, M-SEC-024-3.
 - **Note** : les clés vivent dans leur propre base, avec la liste des clés détruites. Cette liste et le journal se
   rejouent ensemble. Leur garde hors du serveur dépend de Sluis (ADR 0071) : elle se prouve en recette, pas ici. La
   marque empêche le serveur de se dire « prêt » : cela se voit en 0.7. Les autres gestes, et la réouverture en
@@ -167,10 +184,98 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     refusé, le serveur ne se dit pas prêt et nomme ce qui manque, et la base ne change pas.
   - `@edge` : image précédente sur le nouveau schéma, elle marche ; deux serveurs, un seul courriel envoyé.
   - `@security` : aucun outil superflu ni secret dans l'image, désignée par son empreinte, avec la liste de ses
-    composants ; une demande trop grosse ou trop lente est coupée ; seuls les cinq voisins prévus sont appelés, et
-    les mesures ne répondent pas à l'entrée. Défauts à remettre : démarrer avec le secret de l'essai ; mettre une
+    composants ; une demande trop grosse est refusée ; trop lente, elle est coupée (408) : cinq secondes pour les
+    en-têtes, trente pour le corps, trois cents pour une pièce ; seuls les cinq voisins prévus sont appelés, et les
+    mesures ne répondent pas à l'entrée. Défauts à remettre : démarrer avec le secret de l'essai ; mettre une
     adresse dans un document produit et attendre un appel ; croire l'en-tête d'adresse d'une entrée non déclarée.
-- **Note** : la boucle qui envoie les courriels en file est écrite ici. Le plan de gestion des vulnérabilités aussi.
-  Ce que Sluis garantit est dans l'ADR 0071 et se prouve en recette, pas dans cette story. Les limites de demandes
-  par personne et par ACP viennent en 1.8, et la commande du serveur s'ajoute à cette image en 1.12. Aucune mise en
-  ligne.
+- **Preuves** : `fin_sortie_chaque_jour`, `aucun_secret_par_defaut`, `secret_d_essai_refuse`, `entree_non_declaree`,
+  `mesures_fermees_a_l_entree`, `adresse_jamais_suivie` ; mutants M-SEC-008-3, M-SEC-025-1, M-SEC-025-3,
+  M-SEC-028-1, M-SEC-028-2, M-SEC-028-3.
+- **Note** : la boucle qui envoie les courriels en file est écrite ici. Le [plan de gestion des
+  vulnérabilités](../plan-vulnerabilites.md) est un document à part, à appliquer avant la première recette. Le
+  chiffrement vers les cinq voisins est en 0.10. Ce que Sluis garantit est dans l'ADR 0071 et se prouve en recette,
+  pas dans cette story. Les limites de demandes par personne et par ACP viennent en 1.8, et la commande du serveur
+  s'ajoute à cette image en 1.12. Aucune mise en ligne.
+
+
+### 0.8 : Refuser les motifs interdits
+- **En tant que** développeur, **je veux** que les gates refusent une écriture dangereuse, **afin que** la règle ne
+  dépende pas de ma mémoire.
+- **Exigences** : ADR 0064, ADR 0072, SEC-026
+- **Points d'API** : aucun
+- **Après** : 0.1
+- **Couches** : CI, harness · **Taille** : M
+- **Écran** : aucun.
+- **Critère** : Étant donné une branche qui assemble une requête SQL à la main, quand les gates tournent, alors
+  `opengrep` est rouge et nomme la règle, le fichier et la ligne.
+- **Tests** :
+  - `@happy` : les gates `lint` et `opengrep` passent sur le squelette ; `codeql` se joue sur `main` et montre ses
+    résultats, sans bloquer.
+  - `@negative` : pour chacune des dix-huit règles de [preuves-securite.md,
+    § 5](../preuves-securite.md#5-règles-de-codage-sûr) qui bloque par un outil de ces gates, un exemple qui la
+    viole : le gate est rouge, et rien ne se fusionne.
+  - `@edge` : pour chaque règle locale, un exemple qui la respecte passe ; une exception écrite à côté de la ligne,
+    avec sa raison, passe et se compte, sans raison, elle est refusée ; les règles 6 et 15 montrent sans bloquer.
+  - `@security` : l'autotest joue les deux exemples de chaque règle avant le gate ; un outil absent ou qui échoue
+    rend le gate rouge, jamais vert. Défauts à remettre : retirer une règle locale ; lire un code d'erreur de
+    l'outil comme un succès ; accepter une exception sans raison.
+- **Note** : décidé par délégation du PO. Cette story porte les règles de codage de toutes les suivantes. Seules les
+  règles de cette liste bloquent : le reste de clippy montre. Les règles tenues par un test de la base ou du contrat
+  (3, 4, 7, 8, 10) se prouvent en 0.2, 0.3 et 0.6, et la règle 17 en 0.10. Les outils sont prévus, aucun n'a été
+  essayé.
+
+
+### 0.9 : Jouer les mutants déclarés
+- **En tant que** relecteur, **je veux** qu'un défaut posé exprès soit vu par un test, **afin de** savoir que les
+  tests regardent la règle.
+- **Exigences** : ADR 0072, SEC-026
+- **Points d'API** : aucun
+- **Après** : 0.4, 0.8
+- **Couches** : CI, harness · **Taille** : L
+- **Écran** : aucun, un rapport.
+- **Critère** : Étant donné un défaut du catalogue posé dans une copie du code, quand le gate `mutants` joue ses
+  tests, alors l'un d'eux échoue, le mutant est dit tué, et l'arbre de travail n'a pas changé.
+- **Tests** :
+  - `@happy` : les mutants de 0.3 et de 0.4 sont ancrés et tués, dont un sur une migration SQL ; le rapport donne le
+    commit et chaque verdict.
+  - `@negative` : survivant non déclaré (code 1) ; texte à remplacer absent, ou présent deux fois (2) ; mutant qui
+    ne compile pas, test inconnu ou déjà rouge (3) ; catalogue mal formé, ou « prévu » dont la story est faite (4) ;
+    Docker absent (5) : à chaque fois, le gate est rouge et nomme le mutant.
+  - `@edge` : « à placer » dans une PR, vert et nommé, avant une étiquette de version, rouge ; survivant déclaré,
+    mais tué, rouge ; PR qui ne touche aucun fichier du catalogue, sa forme seule est vérifiée ; plus de trente
+    minutes sur une PR, rouge, et les mutants non joués sont nommés.
+  - `@security` : un test affaibli dans une PR, code inchangé : son mutant est rejoué et survit, le gate est rouge.
+    Défauts à remettre : tenir un mutant qui ne compile pas pour tué ; laisser le défaut dans le fichier après le
+    passage ; sauter un mutant sans le dire.
+- **Note** : décidé par délégation du PO. L'autotest de l'[ADR 0072](../../adr/0072-mutants-declares.md) est écrit
+  ici, et joué avant le gate. Les mutants des stories 0.1 à 0.8 déjà faites s'ancrent avec elle. Chaque story
+  suivante ancre les siens dans sa propre PR. Les trente minutes sont une hypothèse : cette story en fait la
+  première mesure.
+
+
+### 0.10 : Parler à des voisins vérifiés
+- **En tant qu'**exploitant (Sluis), **je veux** que le serveur vérifie chaque voisin avant de lui parler, **afin
+  que** rien ne circule en clair entre eux.
+- **Exigences** : ADR 0071, SEC-030, SEC-025
+- **Points d'API** : aucun
+- **Après** : 0.7
+- **Couches** : adapter, CI, livraison · **Taille** : M
+- **Écran** : aucun, un refus de démarrer dans les journaux.
+- **Critère** : Étant donné une base jointe sans chiffrement, hors du développement, quand le serveur démarre, alors
+  il refuse, nomme ce voisin, et ne se dit pas prêt.
+- **Tests** :
+  - `@happy` : les cinq voisins, base, fichiers, coffre, relais de courriel et documents, sont joints chiffrés, et
+    le nom de chacun est vérifié.
+  - `@negative` : pour chaque voisin, certificat au nom d'un autre, d'une autorité inconnue, ou périmé : la liaison
+    est refusée et rien n'est envoyé ; un voisin réglé sans chiffrement : le serveur et la commande refusent de
+    démarrer, et nomment le voisin.
+  - `@edge` : relais qui n'offre pas le chiffrement : aucun courriel ne part, la file attend et l'alerte sort ; il
+    l'offre de nouveau, la file part ; certificat renouvelé, la liaison reprend sans nouvelle image ; en
+    développement, l'option déclarée laisse passer, et le journal le dit.
+  - `@security` : l'image livrée ne contient pas l'option de développement ; le message de refus ne montre ni
+    secret, ni adresse avec mot de passe. Défauts à remettre : accepter tout certificat ; vérifier l'autorité sans
+    le nom ; retomber sur une liaison en clair ; ne vérifier que la base.
+- **Preuves** : `nom_du_voisin_verifie`, `certificat_inconnu_refuse`, `sans_chiffrement_refus_de_demarrer`,
+  `relais_sans_chiffrement` ; mutants M-SEC-030-1, M-SEC-030-2, M-SEC-030-3, M-SEC-030-4.
+- **Note** : décidé par délégation du PO. Fournir et renouveler les certificats revient à Sluis (ADR 0071) : cela se
+  prouve en recette.

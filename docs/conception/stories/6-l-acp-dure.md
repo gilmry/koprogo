@@ -3,33 +3,39 @@
 Incrément 4. Les moments où tout se perd d'habitude.
 
 ### 6.1 : Vivre avec un mandat échu
-- **En tant que** copropriétaire, **je veux** qu'un syndic échu garde le strict nécessaire, **afin que** l'ACP
-  continue sans le laisser s'installer.
+- **En tant que** copropriétaire, **je veux** que le mandat de mon syndic s'arrête au jour dit, **afin que**
+  l'assemblée décide de la suite.
 - **Exigences** : FR-008, FR-032, FR-033, FR-034, FR-035, SEC-003, SEC-005, SEC-009
 - **Points d'API** : aucun nouveau
 - **Après** : 5.11, 1.29
 - **Couches** : domain, application, écran · **Taille** : M
-- **Écran** : `/acp/:id` et `/acp/:id/comptes` : mandat échu, ce qui reste permis, motif d'urgence visible ; chaque
-  refus dit la règle.
-- **Critère** : Étant donné le mandat de Bruno échu la veille, quand la chaudière casse, alors Bruno encode, valide et
-  paie la réparation, avec un motif visible de tous. Hors convocation, urgence, reprise et transmission, tout lui est
-  refusé.
+- **Écran** : `/acp/:id` et `/acp/:id/comptes` : mandat fini et depuis quand, plus aucun geste proposé à Bruno, qui
+  peut convoquer ; chaque refus dit la règle.
+- **Critère** : Étant donné le mandat de Bruno échu la veille, quand Bruno veut payer la réparation de la chaudière,
+  alors c'est refusé, même urgent, le refus dit que son mandat est fini, et aucun paiement ne part.
 - **Tests** :
-  - `@happy` : mode restreint, copropriétaires prévenus, facture d'un contrat en cours payée, puis renouvellement ;
-    pendant ce temps, Nadia paie son appel, et Karim, comptable externe, inscrit ce paiement à sa vraie date.
-  - `@negative` : paiement non urgent ; urgence sans motif (`champ_invalide`, exemple « mandat_echu_sans_motif » du
-    contrat) ; appel de fonds ; avoir à rembourser ; clôture d'un exercice ; paiement reçu de Nadia encodé par
-    Bruno : à chaque fois, c'est refusé, le refus cite la règle M3, et les comptes ne changent pas.
-  - `@edge` : dernier jour du mandat, tout passe, le lendemain, non ; échéance pendant une séance ouverte, Bruno la
-    termine, car l'assemblée lui reste permise ; mandat échu dès la reprise, mode restreint aussitôt.
-  - `@security` : la délégation d'Anne s'éteint le même jour, même si sa session est ouverte ; Bruno, sous son titre
-    échu, n'encode rien d'ordinaire ; mandat de Bruno échu, titre de Claire, qui lui succède, clos par Sofia et
-    accès de Sofia fermé, à deux connexions, dans les deux ordres : la fermeture d'abord, 401 `non_connecte`, Claire
-    reste syndic et Bruno ne retrouve rien, la clôture d'abord, elle vaut. Défauts à remettre : garder l'état du
-    titre en mémoire pendant la session ; ne prendre que l'ACP pour clore ; se fier à la session lue avant les
-    verrous.
-- **Note** : l'étendue de ce que garde un syndic échu est à confirmer par un juriste. Il ne constate ni vente, ni
-  correction de titulaires, non plus : cela se prouve en 6.10 et en 6.20.
+  - `@happy` : le lendemain du dernier jour, tous les copropriétaires sont prévenus que l'ACP n'a plus de syndic ;
+    Nadia paie son appel, et Karim, comptable au mandat direct, inscrit ce paiement à sa vraie date, sans rien
+    payer.
+  - `@negative` : Bruno, le lendemain, un test par geste : convoquer, tenir la séance, encoder, valider, payer, même
+    urgent, appeler, rembourser, clore, inscrire un encaissement, déposer une pièce : à chaque fois, c'est refusé
+    (`titre_insuffisant`, exemple « mandat_echu » du contrat, règle M2), et ni l'assemblée, ni les comptes, ni les
+    pièces ne changent.
+  - `@edge` : dernier jour du mandat, à Bruxelles, tout passe, le lendemain, non ; assemblée convoquée à temps et
+    tombée le lendemain : Bruno ne l'ouvre pas, elle demande une nouvelle convocation (6.2) ; ACP inscrite avec un
+    mandat déjà échu, rien ne s'ouvre à Bruno, reprise comprise ; alerte quatre-vingt-dix jours avant, pas
+    quatre-vingt-onze, et aucune si le mandat suivant est déjà inscrit.
+  - `@security` : la session de Bruno, ouverte avant l'échéance, ne permet plus rien ; la délégation d'Anne s'éteint
+    le même jour, même si sa session est ouverte ; ni Karim, ni le conseil ne reçoivent un pouvoir de Bruno ; mandat
+    de Bruno échu, titre de Claire, qui lui succède, clos par Sofia et accès de Sofia fermé, à deux connexions, dans
+    les deux ordres : la fermeture d'abord, 401 `non_connecte` et Claire reste syndic, la clôture d'abord, elle
+    vaut, et dans les deux cas Bruno ne retrouve rien. Défauts à remettre : garder l'état du titre en mémoire
+    pendant la session ; laisser passer un paiement urgent ; faire de nouveau compter le mandat échu quand le titre
+    suivant se clôt ; ne prendre que l'ACP pour clore ; se fier à la session lue avant les verrous.
+- **Preuves** : `echu_rien_que_la_remise` ; mutant M-SEC-003-3.
+- **Note** : qu'un syndic échu ne fasse plus rien, sauf remettre le dossier, est décidé par le PO le 2026-12-27, à
+  confirmer par un juriste. La remise est en 6.8. Il ne constate ni vente, ni correction de titulaires : cela se
+  prouve en 6.10 et en 6.20.
 
 ### 6.2 : Sortir d'une absence de syndic
 - **En tant que** copropriétaire, **je veux** que l'ACP nomme un syndic elle-même, **afin de** ne pas rester
@@ -44,13 +50,15 @@ Incrément 4. Les moments où tout se perd d'habitude.
   permis, tient la séance, puis dépose les procurations et le PV signé qui nomme Claire.
 - **Tests** :
   - `@happy` : Paul lit les noms à convoquer, convoque, tient la séance sans second facteur, dépose le PV ; Sofia
-    confirme Claire, avec un code récent ; Claire inscrit en mai un paiement reçu en avril, daté d'avril.
+    confirme Claire, avec un code récent ; Claire inscrit en mai un paiement reçu en avril, daté d'avril ; un syndic
+    provisoire nommé par le juge est inscrit de même, et les paiements repartent.
   - `@negative` : un second point ; un autre objet que la nomination ; Nadia, qui n'a pas convoqué, note un vote : à
     chaque fois, c'est refusé et rien n'est inscrit.
-  - `@edge` : pas de conseil, le président de la dernière assemblée convoque ; aux Bornes, ni conseil, ni président
-    connu, L1 et L2 ont 200 quotités et convoquent, L1 seul, à 199, est refusé ; quorum manqué, une seconde séance
-    se tient quinze jours après, pour ce seul point ; Sofia, copropriétaire, a tenu la séance, ou déposé le PV ou la
-    requête : Rosa confirme Claire.
+  - `@edge` : assemblée convoquée par Bruno à temps et tombée après son mandat : personne ne la tient, Paul la
+    convoque de nouveau ; pas de conseil, le président de la dernière assemblée convoque ; aux Bornes, ni conseil,
+    ni président connu, L1 et L2 ont 200 quotités et convoquent, L1 seul, à 199, est refusé ; quorum manqué, une
+    seconde séance se tient quinze jours après, pour ce seul point ; Sofia, copropriétaire, a tenu la séance, ou
+    déposé le PV ou la requête : Rosa confirme Claire.
   - `@security` : aucun paiement ne part ; le PV déposé, Claire n'a aucun droit tant que Sofia n'a pas confirmé ;
     avant l'envoi, Paul ne voit aucune adresse parmi les destinataires ; il ne voit plus aucun nom une fois le PV
     transmis, et ne note plus rien, même avec sa session encore ouverte ; il ne tient aucune autre assemblée ; le
@@ -70,13 +78,16 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Après** : 6.1, 1.21, 1.24, 1.29
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/dossier` : passation ouverte, douze éléments, présents avec le nom de leurs pièces,
-  manquants, pièce retirée ; sans syndic suivant, noms, lots et parts, et comment obtenir les adresses ; jours
-  restants, retard ; aucune passation.
-- **Critère** : Quand le mandat de Bruno est clos, alors une passation s'ouvre, Claire y lit les douze éléments déjà
-  remplis avec ce que KoproGo possède, ce qui manque, et l'échéance de trente jours.
+  manquants, pièce retirée ; pour Bruno, jusqu'à quel jour il lit ; sans syndic suivant, noms, lots et parts, et
+  comment obtenir les adresses ; jours restants, retard ; aucune passation.
+- **Critère** : Quand le mandat de Bruno est clos, alors une passation s'ouvre à son nom, Claire y lit les douze
+  éléments déjà remplis avec ce que KoproGo possède, ce qui manque, et l'échéance de trente jours.
 - **Tests** :
-  - `@happy` : de Bruno à Claire, sans qu'aucune donnée bouge : statuts, ROI, PV, registre, comptes, relevés bancaires,
-    contrats, assurances, sinistres, litiges, participants, affectation des sommes ; Karim garde son accès.
+  - `@happy` : de Bruno à Claire, sans qu'aucune donnée bouge : statuts, ROI, PV, registre, comptes, relevés
+    bancaires, contrats, assurances, sinistres, litiges, participants, affectation des sommes ; Karim garde son
+    accès ; mandat échu, révoqué ou fini par une démission, un test chacun : la même passation s'ouvre ; Bruno
+    reprend un titre de syndic avant la remise : la passation se ferme avec la confirmation de ce titre (exemple
+    « fermee » du contrat).
   - `@negative` : Karim, comptable externe, demande la passation : c'est refusé et rien n'en est lu ; passation
     demandée pour une ACP dont le mandat est en cours, refusée comme un objet inconnu, et aucune ne s'ouvre.
   - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est affiché ; mandat clos le jour où
@@ -84,15 +95,17 @@ Incrément 4. Les moments où tout se perd d'habitude.
     « erreur de saisie », aucune passation ne s'ouvre et aucune échéance ne s'affiche ; pièce obligatoire retirée
     par la commande (1.21), elle est listée comme manquante ; aucun syndic ne suit, Nadia, qui présidait la dernière
     assemblée, lit la passation (exemple « sans_syndic_suivant » du contrat).
-  - `@security` : Bruno, comme syndic sortant, ne lit rien de ce qui suit son départ ; comme copropriétaire, il
-    garde tous ses droits ; une pièce retirée ne s'ouvre pas depuis la passation ; sans syndic suivant, qui
-    présidait lit les noms, les lots et les parts, sans adresse, ni courriel, ni téléphone ; Claire en fonction,
-    plus rien ; Claire ouvre la pièce de remboursement déposée par Bruno, et Bruno, sorti, ne l'ouvre plus ; titre
-    du dernier syndic clos par Sofia et accès de Sofia fermé, à deux connexions, dans les deux ordres : la fermeture
-    d'abord, 401 `non_connecte`, le titre reste, aucune passation ne s'ouvre et Nadia, qui présidait, n'en lit rien,
-    la clôture d'abord, elle vaut et la passation s'ouvre. Défauts à remettre : filtrer sur la personne au lieu du
-    titre présenté ; garder dans la passation une copie de la pièce ; rendre la fiche entière ; lier la lecture à
-    qui a déposé ; ne prendre que l'ACP pour clore ; se fier à la session lue avant les verrous.
+  - `@security` : Bruno, comme syndic sortant, ne lit rien de ce qui suit son départ, et lit le reste tant que sa
+    lecture dure (6.34) ; comme copropriétaire, il garde tous ses droits ; une pièce retirée ne s'ouvre pas depuis
+    la passation ; sans syndic suivant, qui présidait lit les noms, les lots et les parts, sans adresse, ni
+    courriel, ni téléphone ; Claire en fonction, plus rien ; Claire ouvre la pièce de remboursement déposée par
+    Bruno, et Bruno, sorti, ne l'ouvre plus ; titre du dernier syndic clos par Sofia et accès de Sofia fermé, à deux
+    connexions, dans les deux ordres : la fermeture d'abord, 401 `non_connecte`, le titre reste, aucune passation ne
+    s'ouvre et Nadia, qui présidait, n'en lit rien, la clôture d'abord, elle vaut et la passation s'ouvre. Défauts à
+    remettre : filtrer sur la personne au lieu du titre présenté ; garder dans la passation une copie de la pièce ;
+    rendre la fiche entière ; lier la lecture à qui a déposé ; ne prendre que l'ACP pour clore ; se fier à la
+    session lue avant les verrous ; laisser ouverte la passation d'un syndic reconduit.
+- **Preuves** : `rien_apres_la_fin_du_mandat` ; mutant M-R-M3-1.
 
 ### 6.4 : Répondre avant la vente
 - **En tant que** syndic, **je veux** donner les six informations dans les délais, **afin que** la vente se passe bien.
@@ -127,7 +140,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 
 ### 6.5 : Ouvrir un dossier au notaire
 - **En tant que** notaire, **je veux** un lien vers le dossier, **afin de** préparer l'acte sans compte.
-- **Exigences** : FR-043, FR-015, FR-050, SEC-005, SEC-009, SEC-013, SEC-015, SEC-018
+- **Exigences** : FR-043, FR-015, FR-050, SEC-005, SEC-009, SEC-013, SEC-015, SEC-017, SEC-018
 - **Points d'API** : `POST /acps/{acp}/ventes/{vente}/lien`, `DELETE /acps/{acp}/ventes/{vente}/lien`, `GET /liens/{jeton}`
 - **Après** : 6.9, 2.7, 1.14, 1.21, 3.10
 - **Couches** : toutes · **Taille** : L
@@ -142,24 +155,30 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@negative` : lien expiré, retiré ou inconnu : c'est refusé, avec la même réponse, rien du dossier ne se lit et
     il ne change pas.
   - `@edge` : lien demandé pour trente jours, accepté, pour trente et un, refusé ; nouveau lien, l'ancien s'éteint ;
-    pièce ajoutée ou information complétée après la création, absente du dossier ; accès de Bruno fermé, les liens
-    créés sous cet accès sont refusés dans chacune de ses ACP, et celui de Claire sert encore ; lien créé et un
-    autre geste, à deux connexions, dans les deux ordres : accès de Bruno fermé d'abord, 401 `non_connecte` et aucun
-    lien, le lien d'abord, il est retiré et reçoit 404 ; mot de passe posé d'abord, 401, le lien d'abord, il sert
-    encore ; titre clos d'abord, 403 `titre_insuffisant`, le lien d'abord, il sert jusqu'à sa fin ou son retrait ;
-    dossier changé pendant que la création attend : 409 `etat_change`, et aucun lien ; lien créé, titre de Bruno
-    clos, puis sa fiche effacée : le lien sert jusqu'à sa fin, et Claire peut encore le retirer.
+    pièce ajoutée ou information complétée après la création, absente du dossier ; trente ouvertures en quinze
+    minutes depuis une origine passent, la trente et unième est refusée (429 `trop_d_essais`), une autre origine est
+    servie, et la réponse est la même que le lien existe ou non ; accès de Bruno fermé, les liens créés sous cet
+    accès sont refusés dans chacune de ses ACP, et celui de Claire sert encore ; lien créé et un autre geste, à deux
+    connexions, dans les deux ordres : accès de Bruno fermé d'abord, 401 `non_connecte` et aucun lien, le lien
+    d'abord, il est retiré et reçoit 404 ; mot de passe posé d'abord, 401, le lien d'abord, il sert encore ; titre
+    clos d'abord, 403 `titre_insuffisant`, le lien d'abord, il sert jusqu'à sa fin ou son retrait ; dossier changé
+    pendant que la création attend : 409 `etat_change`, et aucun lien ; lien créé, titre de Bruno clos, puis sa
+    fiche effacée : le lien sert jusqu'à sa fin, et Claire peut encore le retirer.
   - `@security` : jeton deviné ou modifié ; pièce d'un autre dossier refusée ; sans demande du notaire, aucun nom de
     participant ; après une ouverture, puis une erreur, le jeton est cherché dans tous les journaux et n'y est pas ;
     un code de plus de quinze minutes ne crée aucun lien ; une pièce retirée par la commande (1.21) ne s'ouvre plus
-    par un lien créé avant ; lien créé, titre de Bruno clos, puis son accès fermé : le lien est refusé, sans annonce
-    dans cette ACP. Défauts à remettre : écrire le chemin entier dans le journal des erreurs ; accepter un lien sans
-    fin ; distinguer un lien expiré, retiré ou inconnu ; créer un lien sans regarder l'âge du code ; relire le
-    dossier à l'ouverture ; ne retirer les liens d'un accès fermé que dans la première ACP ; retirer tous les liens
-    de l'ACP ; servir la pièce depuis le contenu figé ; ne prendre que l'ACP ; ne pas relire la session, le titre,
-    puis le dossier ; lister les liens avant le verrou de la fiche ; retirer un lien pour un mot de passe posé ou un
-    titre clos ; ne parcourir que les ACP où un titre compte ; retirer un lien à l'effacement de son auteur ; perdre
-    alors le lien vers son dossier.
+    par un lien créé avant ; une pièce altérée ne se rend pas, par un lien non plus (3.14) ; lien créé, titre de
+    Bruno clos, puis son accès fermé : le lien est refusé, sans annonce dans cette ACP. Défauts à remettre : écrire
+    le chemin entier dans le journal des erreurs ; accepter un lien sans fin ; distinguer un lien expiré, retiré ou
+    inconnu ; créer un lien sans regarder l'âge du code ; relire le dossier à l'ouverture ; ne retirer les liens
+    d'un accès fermé que dans la première ACP ; retirer tous les liens de l'ACP ; servir la pièce depuis le contenu
+    figé ; ne prendre que l'ACP ; ne pas relire la session, le titre, puis le dossier ; lister les liens avant le
+    verrou de la fiche ; retirer un lien pour un mot de passe posé ou un titre clos ; ne parcourir que les ACP où un
+    titre compte ; retirer un lien à l'effacement de son auteur ; perdre alors le lien vers son dossier ; compter
+    les ouvertures sans regarder l'origine.
+- **Preuves** : `lien_a_une_fin`, `jeton_garde_en_empreinte`, `lien_retire_ne_sert_plus`,
+  `jeton_absent_des_journaux`, `contenu_fige`, `lien_de_vente_limite_par_origine` ; mutants M-SEC-013-1,
+  M-SEC-013-2, M-SEC-013-3, M-SEC-013-4, M-SEC-013-5, M-FR-043-1.
 - **Note** : la page lit le jeton après « # ». Le masquage par l'entrée dépend de Sluis (ADR 0071) : il se prouve en
   recette, pas ici.
 
@@ -190,46 +209,52 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Exigences** : FR-004, FR-006, FR-008, FR-021, FR-042, FR-043, FR-045, FR-050, SEC-001, SEC-007, SEC-015,
   SEC-017, SEC-024
 - **Points d'API** : aucun
-- **Après** : 6.2, 6.5, 6.6, 6.8, 6.13, 6.14, 6.18, 6.24, 6.25, 6.26, 6.27, 6.28, 6.29
+- **Après** : 6.2, 6.5, 6.6, 6.8, 6.13, 6.14, 6.18, 6.24, 6.25, 6.26, 6.27, 6.28, 6.29, 6.33, 6.34
 - **Couches** : écran, tests · **Taille** : L
-- **Écran** : tous, avec les douze parcours, un compte par rôle, à 360 px de large.
+- **Écran** : tous, avec les treize parcours, un compte par rôle, à 360 px de large.
 - **Critère** : Les Tilleuls changent de syndic sans perdre une donnée, et les sept flux passent.
 - **Tests** :
-  - `@happy` : les douze parcours de [parcours.json](../parcours.json), avec un compte par rôle ; les flux 5, 6 et 7 sont
-    filmés.
+  - `@happy` : les treize parcours de [parcours.json](../parcours.json), avec un compte par rôle ; les flux 5, 6 et
+    7 sont filmés.
   - `@negative` : une règle du modèle visée par la 0.1.0 sans son test : la release est refusée et rien n'est
     publié ; journal absent après une restauration, ou geste de la commande listé que l'exploitant n'a pas confirmé
     avoir refait : la réouverture est refusée et la marque reste.
   - `@edge` : une sauvegarde des Tilleuls restaurée rend la même ACP et une chaîne intacte ; les effacements et les
     accès fermés depuis sont rejoués avant la réouverture ; un second facteur retiré et une administratrice ajoutée
     sont dans la liste, l'exploitant les refait avant de rouvrir ; une fiche modifiée est dans la même liste, le
-    service rouvre, puis Sofia refait le geste ; rien depuis la sauvegarde, la liste est vide et le dit ; base de
+    service rouvre, puis Sofia refait le geste ; rien depuis la sauvegarde, la liste est vide et le dit ; le
+    catalogue des mutants est joué en entier sur le commit de la release, et aucun n'est « à placer » ; base de
     `mesure` complétée des ventes et des passations, aucune réponse ne dépasse 1 000 000 octets.
-  - `@security` : les 28 exigences SEC ont leur test, et chacun échoue quand on remet son défaut (sécurité, § 5) ;
-    ni le journal, ni la liste ne contiennent un nom, un courriel, une adresse ou un motif ; revue par un agent
-    neuf, sans contexte. Défaut à remettre : retirer un seul de ces tests, la release est refusée.
+  - `@security` : les 30 exigences SEC ont leur test, et chacune a au moins un mutant tué (sécurité, § 5) ; la série
+    B des scénarios de [tests-intrusion.md](../tests-intrusion.md) est jouée, avec les scénarios de la série A à
+    rejouer ; ni le journal, ni la liste ne contiennent un nom, un courriel, une adresse ou un motif ; revue par un
+    agent neuf, sans contexte. Défaut à remettre : retirer un seul de ces tests, la release est refusée.
 - **Attention** : publier la 0.1.0 reste une décision du PO.
 
 ### 6.8 : Remettre le dossier
-- **En tant que** syndic sortant, **je veux** compléter et remettre le dossier, **afin de** finir mon mandat en règle.
+- **En tant que** syndic sortant, **je veux** remettre le dossier en disant ce qui manque, **afin de** finir mon
+  mandat en règle.
 - **Exigences** : FR-042, SEC-003, SEC-007
 - **Points d'API** : `POST /acps/{acp}/passations/{passation}/remise`
 - **Après** : 6.3, 4.9
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/acp/:id/dossier` : compléter, expliquer un manque, remettre ; remise refusée, chaque élément
-  manquant nommé ; dossier remis, dossier reçu, retard.
-- **Critère** : Étant donné le dossier des sinistres absent, quand Bruno remet sans pièce ni explication, alors c'est
-  refusé, et l'élément manquant est nommé.
+- **Écran** : `/acp/:id/dossier` : expliquer un manque, remettre ; remise refusée, chaque élément manquant nommé ;
+  dossier remis, dossier reçu, retard ; passation fermée.
+- **Critère** : Étant donné le dossier des sinistres absent, quand Bruno remet sans l'expliquer, alors c'est refusé,
+  et l'élément manquant est nommé.
 - **Tests** :
-  - `@happy` : Bruno ajoute les relevés bancaires, explique ce qu'il n'a jamais reçu, remet ; Claire lit tout.
-  - `@negative` : remise déclarée complète avec une pièce obligatoire absente ; seconde remise : à chaque fois,
-    c'est refusé et la passation ne change pas.
+  - `@happy` : Bruno explique ce qu'il n'a jamais reçu, puis remet ; Claire lit tout, explications comprises.
+  - `@negative` : remise sans expliquer un élément qui manque (exemple « element_a_expliquer » du contrat) ; seconde
+    remise ; remise d'une passation fermée par une reconduite (`etat_change`, exemple « passation_fermee ») ; pièce
+    déposée par Bruno (`titre_insuffisant`) : à chaque fois, c'est refusé et la passation ne change pas.
   - `@edge` : pas de successeur, le président de la dernière assemblée reçoit et lit ; remise faite le
     trente-cinquième jour, acceptée, et son retard de cinq jours se lit encore après ; deux éléments manquants, le
-    refus nomme les deux.
+    refus nomme les deux ; rien ne manque, la remise passe sans explication.
   - `@security` : une fois le dossier remis, Bruno ne peut plus rien sous ce titre ; Claire ne remet pas à la place
     de Bruno ; la remise ne se modifie pas en base ; le dossier remis ne contient aucune pièce de remboursement.
-    Défauts à remettre : laisser le titre clos agir après la remise ; joindre toutes les pièces des comptes.
+    Défauts à remettre : laisser le titre clos agir après la remise ; joindre toutes les pièces des comptes ;
+    refuser une remise tardive.
+- **Preuves** : `remise_sans_delai`, `plus_rien_apres_la_remise` ; mutants M-R-M3-3, M-R-M3-4.
 
 ### 6.9 : Donner les relevés à l'acte
 - **En tant que** syndic, **je veux** donner les quatre relevés au notaire, **afin que** l'acte partage bien les dettes.
@@ -252,19 +277,21 @@ Incrément 4. Les moments où tout se perd d'habitude.
 
 ### 6.10 : Constater l'acte de vente
 - **En tant que** syndic, **je veux** noter l'acte de vente et ses dates, **afin que** chacun puisse refaire son calcul.
-- **Exigences** : FR-043, FR-008, FR-012, SEC-002, SEC-003, SEC-005, SEC-014, SEC-018, SEC-020
+- **Exigences** : FR-043, FR-004, FR-008, FR-012, SEC-002, SEC-003, SEC-005, SEC-014, SEC-018, SEC-020, SEC-029
 - **Points d'API** : `POST /acps/{acp}/ventes/{vente}/transfert`
-- **Après** : 6.9, 6.2, 4.5, 2.3, 1.24
+- **Après** : 6.9, 6.2, 4.5, 2.3, 1.24, 1.35
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/lots` : constater l'acte, dates, procuration par assemblée, acheteurs ; conseil avant le
-  dépôt ; assemblée oubliée, nommée ; acte trop ancien.
+  dépôt ; avertissement avant l'envoi ; assemblée oubliée, nommée ; acte trop ancien.
 - **Critère** : Étant donné le compromis du 10 avril 2027 et l'assemblée du 20 mai, quand Bruno constate l'acte du
   15 juin et dit qu'Ida avait procuration, alors le dossier garde ces dates et cette procuration, et rien ne change
   encore : Nadia reste titulaire de A2.
 - **Tests** :
   - `@happy` : acte constaté avec sa pièce, le jour de la jouissance et un accord contraire noté ; l'écran conseille
-    à Bruno l'avis du notaire, ou l'acte avec le prix masqué, et lui dit qu'une erreur de date ou de procuration ne
-    se corrige plus une fois la vente confirmée, et que les comptes ne changeront pas pour elle.
+    à Bruno l'avis du notaire, ou l'acte avec le prix masqué, et lui dit qu'une fois la vente confirmée, une erreur
+    de date ou de procuration se corrige par un nouveau constat (6.33) ; acte dans un exercice clos :
+    l'avertissement se rend (`avertissement_a_lire`, exemple « vente_ou_correction » de la route `transfert`), Bruno
+    confirme, le constat est inscrit et la trace reste avec lui.
   - `@negative` : sans date d'acte, ou sans la pièce ; vente sans compromis, ou compromis daté d'après l'acte ;
     décès avec un compromis ; donation sans compromis, avec une assemblée « entre les deux » ; assemblée du 20 mai
     oubliée, le refus la nomme (`regle_non_respectee`, exemple « assemblee_oubliee » de la route `transfert`) ;
@@ -272,30 +299,33 @@ Incrément 4. Les moments où tout se perd d'habitude.
     exemple « avant_la_reprise » de la même route) ; acte daté de la veille du début de la détention en cours
     (exemple « avant_la_detention ») ; A2 à diviser pendant que son constat attend (exemple « constat_en_attente »
     du contrat) ; constat envoyé par Bruno, son mandat échu (`titre_insuffisant`, exemple « mandat_echu », règle
-    M3) : à chaque fois, c'est refusé, aucun constat n'est inscrit et Nadia reste titulaire ; constat qui cite une
+    M2) : à chaque fois, c'est refusé, aucun constat n'est inscrit et Nadia reste titulaire ; constat qui cite une
     fiche effacée (`regle_non_respectee`, « fiche_effacee ») : c'est refusé, et aucun constat n'est inscrit.
-  - `@edge` : assemblée tenue le jour du compromis ou de l'acte, le dossier la demande ; deux acquéreurs, leurs
-    droits se notent ; acte daté du lendemain de la reprise, accepté ; acte daté du jour même où la détention en
-    cours commence, accepté ; ACP sans reprise, l'acte se constate et l'écran dit que la confirmation attendra la
-    reprise ; un syndic provisoire est désigné après l'acte, il le constate à sa vraie date ; titre de Claire
-    inscrit le 1er avril, elle constate le jour même, accepté ; constat et clôture du titre de qui constate, envoyés
-    ensemble, à deux connexions : l'un passe après l'autre, et la clôture d'abord, le constat est refusé ; vente
-    apprise après la division de A2, elle se constate sur A2a et sur A2b, au plus tôt au jour de la division.
+  - `@edge` : assemblée tenue le jour du compromis ou de l'acte, le dossier la demande et l'avertissement se rend ;
+    dépense extraordinaire votée entre les deux, sans procuration, l'avertissement se rend ; avec procuration et
+    hors de tout exercice clos, aucun ; deux acquéreurs, leurs droits se notent ; acte daté du lendemain de la
+    reprise, accepté ; acte daté du jour même où la détention en cours commence, accepté ; ACP sans reprise, l'acte
+    se constate et l'écran dit que la confirmation attendra la reprise ; un syndic provisoire est désigné après
+    l'acte, il le constate à sa vraie date ; titre de Claire inscrit le 1er avril, elle constate le jour même,
+    accepté ; constat et clôture du titre de qui constate, envoyés ensemble, à deux connexions : l'un passe après
+    l'autre, et la clôture d'abord, le constat est refusé ; vente apprise après la division de A2, elle se constate
+    sur A2a et sur A2b, au plus tôt au jour de la division.
   - `@security` : Bruno envoie l'adresse et le courriel d'Ida, puis ne relit que son nom et son droit, comme le
     notaire par son lien ; avec un code de plus de quinze minutes, Bruno ne constate pas (`code_recent_requis`) ; un
-    jour envoyé par l'écran ne compte pas, le serveur lit son horloge ; premier constat et accès de Bruno fermé, à
-    deux connexions, dans les deux ordres : la fermeture d'abord, 401 `non_connecte` et rien n'est écrit, le constat
-    d'abord, il vaut. Défauts à remettre : garder une attente après un nouveau titre de syndic ; croire le jour
-    reçu ; lire le titre avant de prendre le verrou de l'ACP ; rendre à Bruno l'adresse d'Ida ; accepter le constat d'un
-    syndic échu ; oublier l'âge du code sur cette route ; ne regarder si une fiche est effacée qu'à la
-    confirmation ; ne prendre que l'ACP ; se fier à la session lue avant les verrous.
+    jour envoyé par l'écran ne compte pas, le serveur lit son horloge ; l'avertissement ne se montre pas à Sofia ;
+    premier constat et accès de Bruno fermé, à deux connexions, dans les deux ordres : la fermeture d'abord, 401
+    `non_connecte` et rien n'est écrit, le constat d'abord, il vaut. Défauts à remettre : garder une attente après
+    un nouveau titre de syndic ; croire le jour reçu ; lire le titre avant de prendre le verrou de l'ACP ; rendre à
+    Bruno l'adresse d'Ida ; accepter le constat d'un syndic échu ; oublier l'âge du code sur cette route ; ne
+    regarder si une fiche est effacée qu'à la confirmation ; ne prendre que l'ACP ; se fier à la session lue avant
+    les verrous.
 - **Note** : le module `dossier` conduit la vente. Comparer les procurations est en 6.27. Deux limites de la 0.1.0,
   décidées par délégation du PO : un acte daté du jour de la reprise ou d'avant n'est pas une vente à constater,
   l'acheteur est le premier titulaire (6.20) ; sans syndic en fonction, personne ne constate une vente, elle attend
   qu'un syndic, même provisoire, soit désigné, et vaut au jour de l'acte, à confirmer par un juriste. Qu'un nouveau
   syndic constate dès que son titre est inscrit est décidé par le PO. Tout constat relit la session de qui agit : la
   règle est en 1.29. Remplacer un constat est en 6.15, la confirmation en 6.12, ce que la procuration change aux
-  montants en 6.13.
+  montants en 6.13. La règle commune des avertissements est en 1.35.
 
 ### 6.27 : Signaler une procuration à vérifier
 - **En tant que** copropriétaire, **je veux** que la procuration déclarée soit comparée à celles inscrites, **afin
@@ -353,6 +383,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
     motif, à tout lecteur de la vente ; laisser la pièce ouverte à Sofia après un constat sans suite ; ne demander
     un code récent que pour le premier constat ; garder l'auteur de la dernière version seule ; ne prendre que l'ACP
     pour un constat ; se fier à la session lue avant les verrous.
+- **Preuves** : `auteur_d_une_version_remplacee` ; mutant M-R-C8-3.
 - **Note** : décidé par délégation du PO. Confirmer un constat remplacé se refuse en 6.12, la clôture qui n'attend
   plus se prouve en 6.18.
 
@@ -387,6 +418,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
     procurations, sans aucun montant de l'autre ; toute autre lecture sous le titre clos est refusée. Défauts à
     remettre : filtrer le décompte sur le lot et non sur la personne titulaire ; ajouter à ces dates un montant de
     l'autre ; rendre `remplace_par` à Nadia ; ouvrir à Ida l'appel cité dans `remplace`.
+- **Preuves** : `lecture_selon_le_cote_de_la_vente`, `roulement_permanent_seul` ; mutants M-SEC-001-5, M-R-C8-1.
 - **Note** : les exemples du contrat `vendeur_appel_passe`, `acheteur_appel_passe` et `appel_ordinaire_tardif`
   servent de données de test. Le décompte de l'ancien copropriétaire, et la lecture par les deux des dates et des
   procurations retenues, sont gardés par le PO le 2026-12-26. Le décompte est à confirmer par un juriste. Le
@@ -401,28 +433,25 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/lots/{lot}/detentions`
 - **Après** : 6.15, 2.4, 1.6, 1.15, 5.7
 - **Couches** : toutes · **Taille** : L
-- **Écran** : `/administration` : vente à confirmer, l'acte à lire, avertissement avant de confirmer ; constat
-  changé depuis la lecture ; refusé à qui a constaté ; lot pour soi ; code trop ancien. `/acp/:id` : l'annonce aux
-  deux.
+- **Écran** : `/administration` : vente à confirmer, l'acte à lire ; constat changé depuis la lecture ; refusé à qui
+  a constaté ; lot pour soi ; code trop ancien. `/acp/:id` : l'annonce aux deux.
 - **Critère** : Étant donné l'acte du 15 juin 2027 constaté par Bruno, quand Sofia le lit et confirme ce constat,
   alors Ida est titulaire de A2 à cette date, le titre de Nadia se clôt, et toutes deux sont prévenues.
 - **Tests** :
-  - `@happy` : acte lu puis confirmé, par la route de 2.4 ; l'écran dit à Sofia, avant sa confirmation, que les
-    dates et la procuration ne se corrigeront plus ; un appel ordinaire envoyé à Nadia après l'acte passe à Ida au
-    même instant.
+  - `@happy` : acte lu puis confirmé, par la route de 2.4 ; l'écran dit à Sofia, avant sa confirmation, qu'une
+    erreur vue plus tard demandera un nouveau constat du syndic ; un appel ordinaire envoyé à Nadia après l'acte
+    passe à Ida au même instant.
   - `@negative` : vente sans acte constaté ; vente sans dire quel constat est confirmé ; constat remplacé depuis la
     lecture, par un autre constat ou par un constat sans suite (`etat_change`) ; Sofia achète le lot
     (`titre_insuffisant`, exemple « lot_a_son_nom » de la route `detentions`) et reste seule administratrice : à
-    chaque fois, c'est refusé, rien n'est confirmé et Nadia reste titulaire ; nouveau constat de Bruno, ou constat
-    sans suite, après la confirmation (`etat_change`) : c'est refusé, Ida reste titulaire et les montants ne
-    changent pas.
-  - `@edge` : erreur sur la date de l'acte, du compromis ou de la jouissance, ou sur une procuration, vue après la
-    confirmation : les comptes ne changent pas, et pour ces erreurs seules ; Ida n'a pas utilisé son lien, ce qui
-    s'adresse à elle est à envoyer sur papier ; Sofia achète le lot, une autre administratrice, ajoutée en 1.15,
-    confirme ; décès, avec deux héritiers en indivision, les deux deviennent titulaires ; Nadia détient un autre
-    lot, elle garde son titre ; une procuration à vérifier est signalée, Sofia confirme quand même et les montants
-    suivent la déclaration ; deux confirmations en même temps, une seule passe ; remplacement et confirmation en
-    même temps, un seul passe et l'autre est refusé.
+    chaque fois, c'est refusé, rien n'est confirmé et Nadia reste titulaire ; nouveau constat de Bruno, autre qu'une
+    correction (6.33), ou constat sans suite, après la confirmation (`etat_change`) : c'est refusé, Ida reste
+    titulaire et les montants ne changent pas.
+  - `@edge` : Ida n'a pas utilisé son lien, ce qui s'adresse à elle est à envoyer sur papier ; Sofia achète le lot,
+    une autre administratrice, ajoutée en 1.15, confirme ; décès, avec deux héritiers en indivision, les deux
+    deviennent titulaires ; Nadia détient un autre lot, elle garde son titre ; une procuration à vérifier est
+    signalée, Sofia confirme quand même et les montants suivent la déclaration ; deux confirmations en même temps,
+    une seule passe ; remplacement et confirmation en même temps, un seul passe et l'autre est refusé.
   - `@security` : Sofia lit cet acte et lui seul, puis plus rien une fois la confirmation donnée ; elle ne confirme
     pas une vente dont elle est l'acquéreuse ; avec un code de plus de quinze minutes, elle ne confirme pas ; un
     appel qui ne peut pas passer, rien n'est confirmé ; Ida ne voit rien avant ; Marc cède sa part de C2, sa session
@@ -435,12 +464,14 @@ Incrément 4. Les moments où tout se perd d'habitude.
     de prendre le verrou de l'ACP ; faire passer les appels hors de la transaction ; garder l'état du titre en
     mémoire pendant la session ; laisser l'acte lisible après la confirmation ; lire le dernier constat seul ;
     comparer les titres, et non les personnes ; comparer à la société ; se fier à la session lue avant les verrous.
-- **Note** : que l'administratrice lise l'acte de vente est validé par le PO. Confirmer un constat précis, et ne
-  plus rien corriger ensuite, est décidé par délégation du PO, la seconde règle à confirmer par un juriste et par un
-  comptable. Le module `statuts` inscrit le titulaire. Les personnes confirmées sont celles du constat (6.23). Ce
-  que la confirmation revérifie est dans 6.16, les montants de chacune dans 6.11. Ce que la vente fait à la
-  désignation d'un mandataire est en 6.30, et les gestes sur les fiches envoyés avec la confirmation en 6.23.
-  L'ordre des titulaires après une vente est en 6.31.
+- **Preuves** : `verrou_de_l_acp`, `etat_relu_sous_le_verrou`, `qui_constate_ne_confirme_pas`,
+  `la_personne_et_non_la_societe` ; mutants M-SEC-009-2, M-SEC-009-3, M-SEC-014-2, M-R-T8-1.
+- **Note** : que l'administratrice lise l'acte de vente est validé par le PO. Confirmer un constat précis est décidé
+  par délégation du PO. Une erreur de date ou de procuration vue ensuite se corrige en 6.33, un mauvais acheteur en
+  6.14. Le module `statuts` inscrit le titulaire. Les personnes confirmées sont celles du constat (6.23). Ce que la
+  confirmation revérifie est dans 6.16, les montants de chacune dans 6.11. Ce que la vente fait à la désignation
+  d'un mandataire est en 6.30, et les gestes sur les fiches envoyés avec la confirmation en 6.23. L'ordre des
+  titulaires après une vente est en 6.31.
 
 ### 6.28 : Effacer les coordonnées de l'acheteur
 - **En tant qu'**acheteuse, **je veux** que mes coordonnées ne servent qu'à m'inscrire, **afin qu'**elles ne restent
@@ -607,6 +638,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@security` : Ida ne lit pas l'écart de Nadia, ni Nadia celui d'Ida ; toutes deux lisent les mêmes dates.
     Défauts à remettre : rendre l'écart du lot entier aux deux ; partager au jour de l'acte au lieu du jour de la
     jouissance ; ignorer une part envoyée au lieu de la refuser.
+- **Preuves** : `jour_de_jouissance_compris`, `partage_au_jour_de_la_jouissance`, `acheteur_a_le_reste` ; mutants
+  M-R-C13-1, M-R-C13-2, M-R-C13-3.
 - **Note** : les exemples du contrat `vendeur_apres_cloture`, `acheteur_apres_cloture`,
   `vendeur_vente_avant_cloture` et `acheteur_vente_avant_cloture` servent de données de test. Décidé par délégation
   du PO. Le jour de la jouissance est à confirmer par un juriste, l'arrondi du partage et les deux écarts par un
@@ -615,10 +648,11 @@ Incrément 4. Les moments où tout se perd d'habitude.
 ### 6.20 : Corriger les premiers titulaires avant la reprise
 - **En tant que** copropriétaire, **je veux** que le bon titulaire soit inscrit depuis le début, **afin que** la
   reprise se fasse à son nom.
-- **Exigences** : FR-043, FR-013, FR-046, SEC-003, SEC-007, SEC-009, SEC-014, SEC-018, SEC-020, SEC-027
+- **Exigences** : FR-043, FR-004, FR-013, FR-046, SEC-003, SEC-007, SEC-009, SEC-014, SEC-018, SEC-020, SEC-027,
+  SEC-029
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/ventes`, `POST /acps/{acp}/ventes/{vente}/transfert` et `POST
   /acps/{acp}/lots/{lot}/detentions`
-- **Après** : 6.30, 2.8, 3.3
+- **Après** : 6.30, 2.8, 3.3, 1.35
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/lots` : dossier de correction, motif, pièce, bons titulaires et parts ; en attente,
   remplacée, sans suite. `/administration` : correction à confirmer, avec le jour de la première inscription,
@@ -628,7 +662,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
   montant ne bouge, et toutes deux sont prévenues (cas a de FR-043).
 - **Tests** :
   - `@happy` : dossier de correction, sans compromis, ni acte, ni jouissance, ni procuration ; puis la reprise
-    inscrit -25,00 € à Nadia ; correction remplacée, dite sans suite, puis constatée de nouveau.
+    inscrit -25,00 € à Nadia ; l'avertissement se rend à Bruno (1.35), qui confirme ; correction remplacée, dite
+    sans suite, puis constatée de nouveau.
   - `@negative` : sans pièce (`champ_invalide`, exemple « correction_sans_piece » de la route `transfert`) ; sans
     motif (exemple « correction_sans_motif ») ; une date d'acte ou un compromis en plus ; un autre jour d'effet
     envoyé à la confirmation (exemple « effet_different » de la route `detentions`) ; titulaires changés par Sofia
@@ -695,7 +730,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Que la personne remplacée lise ses paiements
   et son avoir est gardé par le PO le 2026-12-26. L'exemple « personne_remplacee » du contrat sert de donnée de
   test. Le gate ne refait que le cas b : les cas a, c, d, e et f se prouvent ici et en 6.20. Trop tard pour
-  corriger, on passe par 6.14. Le constat relit la session de qui agit, comme en 6.20.
+  corriger, on passe par 6.14, et une écriture corrective fait suivre les montants. Le constat relit la session de
+  qui agit, comme en 6.20.
 
 ### 6.24 : Constater les titulaires d'un lot neuf
 - **En tant que** copropriétaire, **je veux** que les titulaires d'un lot ajouté passent par un constat, **afin
@@ -741,7 +777,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@negative` : clôture du 15 mars 2028 avec un constat à confirmer (`regle_non_respectee`, exemple
     « vente_a_confirmer » du contrat) : acte du 15 juin 2027 ; jouissance le 1er décembre 2027 et acte le 15 janvier
     2028 ; acte du 15 février 2028 ; correction des premiers titulaires de A2 à confirmer, le refus nomme le lot
-    (`regle_non_respectee`, exemple « correction_a_confirmer ») : à chaque fois, c'est refusé, l'exercice reste
+    (`regle_non_respectee`, exemple « correction_a_confirmer ») ; correction d'une vente confirmée à confirmer, avec
+    un constat d'essai (exemple « correction_de_vente_a_confirmer ») : à chaque fois, c'est refusé, l'exercice reste
     ouvert et aucun solde ne change.
   - `@edge` : vente ouverte sans aucun constat, la clôture passe ; clôture et constat envoyés ensemble : la clôture
     d'abord, elle passe, le constat est inscrit et 2027 ne change plus, le constat d'abord, la clôture est refusée ;
@@ -753,48 +790,55 @@ Incrément 4. Les moments où tout se perd d'habitude.
   - `@security` : une vente d'une autre ACP ne retient rien et n'est jamais nommée. Défauts à remettre : prendre un
     verrou sur la vente au lieu de l'ACP ; lire les constats avant de prendre le verrou ; ne regarder que le jour de
     l'acte ; chercher les ventes sans regarder l'ACP ; oublier les corrections dans ce qui retient la clôture.
+- **Preuves** : `cloture_attend_la_jouissance` ; mutant M-R-C20-2.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Les autres gestes envoyés ensemble se
   prouvent là où ils naissent : deux inscriptions en 2.4, reprise et clôture en 5.17, constat et confirmation en
-  6.12, reprise et confirmation en 6.16.
+  6.12, reprise et confirmation en 6.16. La correction d'une vente confirmée est en 6.33.
 
 ### 6.19 : Confirmer un acte appris après une clôture
-- **En tant qu'**ancien ou nouveau copropriétaire, **je veux** qu'une vente apprise tard ne refasse pas un exercice
-  clos, **afin que** des comptes approuvés le restent.
+- **En tant qu'**ancien ou nouveau copropriétaire, **je veux** qu'une vente apprise tard donne les mêmes soldes
+  qu'une vente connue à temps, **afin que** chacun porte sa part sans rouvrir un exercice clos.
 - **Exigences** : FR-043, FR-035, FR-033, SEC-001, SEC-007, SEC-009
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/lots/{lot}/detentions` et `GET /acps/{acp}/ma-part`
-- **Après** : 6.18
+- **Après** : 6.18, 6.32
 - **Couches** : domain, application, écran · **Taille** : L
 - **Écran** : `/acp/:id/ma-part` : exercice déjà clos, jour où le partage commence, les deux côtés.
 - **Critère** : Étant donné l'acte et la jouissance du 15 juin 2027, 11 000,00 € de charges et 2027 clos le 15 mars
   2028, quand Sofia confirme le 20 mars, alors Ida est titulaire au 15 juin 2027, l'écart de 2027 reste de 160,00 €
-  à Nadia, un seul appel de 504,00 € passe à Ida, Nadia a 1 144,00 € et Ida doit 984,00 €.
+  à Nadia, l'appel de 504,00 € de 2028 passe à Ida, et l'écriture corrective de 1 012,38 € s'ajoute : Nadia a
+  2 156,38 € et Ida doit 1 996,38 €.
 - **Tests** :
   - `@happy` : l'exemple chiffré de FR-043, ses deux colonnes et ses totaux : confirmée le 10 mars, 1 512,00 €
-    d'appels passent, Nadia a 2 156,38 € et Ida doit 1 996,38 € ; confirmée le 20, les totaux de l'ACP ne bougent
-    pas, 18 750,00 € des deux côtés.
+    d'appels passent et aucune écriture ne naît ; confirmée le 20, 504,00 € passent et l'écriture fait le reste ;
+    les soldes sont les mêmes, et les totaux de l'ACP restent à 18 750,00 € des deux côtés.
   - `@negative` : confirmation du 20 mars qui citerait un partage ou un exercice choisi par l'écran : c'est refusé,
     Nadia reste titulaire et 2027 ne change pas ; après la confirmation, nouvelle clôture de 2027, refusée, et son
     écart reste le même.
-  - `@edge` : les cas 1, 2, 3a, 3b et 5 du tableau de FR-043, avec 11 000,00 € de charges : écarts, soldes juste
-    après la confirmation et après la clôture qui suit ; les mêmes avec 12 500,00 €, leurs écarts : cas 1, Nadia
-    55,89 € et Ida -135,89 €, cas 2, 3a et 5, Nadia -80,00 €, cas 3b, Nadia 89,86 € et Ida -169,86 € ; dans chaque
-    cas, les 480,00 € de roulement changent de main une seule fois, dans le plus ancien exercice ouvert ; facture de
-    500,00 € sans période, inscrite en 2028 : datée du 10 décembre 2027, ses 80,00 € sont à Ida, datée du 14 juin
-    2027, à Nadia.
-  - `@security` : Nadia et Ida lisent toutes deux l'exercice déjà clos et le jour où le partage commence, sans aucun
-    montant de l'autre ; la clôture de 2027 et ses appels ne se modifient pas en base. Défauts à remettre : refaire
-    l'écart d'un exercice clos ; faire passer un appel d'un exercice clos ; rendre le roulement une fois par
-    exercice ; dater une charge du jour où elle est inscrite ; montrer à l'une l'écart de l'autre.
+  - `@edge` : les cas 1, 2, 3a, 3b et 5 du tableau de FR-043, avec 11 000,00 € de charges : écarts, lignes
+    d'écriture, soldes juste après la confirmation et après la clôture qui suit ; les mêmes avec 12 500,00 €, leurs
+    écarts : cas 1, Nadia 55,89 € et Ida -135,89 €, cas 2, 3a et 5, Nadia -80,00 €, cas 3b, Nadia 89,86 € et Ida
+    -169,86 €, et leurs lignes : 1 143,89 € au cas 2, 169,86 € au cas 3a, 1 143,89 € puis 2 096,00 € au cas 5 ; dans
+    chaque cas, les 480,00 € de roulement changent de main une seule fois, dans le plus ancien exercice ouvert ;
+    facture de 500,00 € sans période, inscrite en 2028 : datée du 10 décembre 2027, ses 80,00 € sont à Ida, datée du
+    14 juin 2027, à Nadia.
+  - `@security` : Nadia et Ida lisent toutes deux l'exercice déjà clos et le jour où le partage commence, et chacune
+    sa ligne d'écriture, sans aucun montant de l'autre ; la clôture de 2027 et ses appels ne se modifient pas en
+    base. Défauts à remettre : refaire l'écart d'un exercice clos ; faire passer un appel d'un exercice clos ;
+    rendre le roulement une fois par exercice ; dater une charge du jour où elle est inscrite ; montrer à l'une
+    l'écart ou la ligne de l'autre ; laisser à la vendeuse ce que l'acheteuse devait.
+- **Preuves** : `roulement_change_une_seule_fois` ; mutant M-R-C8-2.
 - **Note** : les exemples du contrat `vendeur_acte_appris` et `acheteur_acte_appris` servent de données de test. Les
-  tableaux entiers restent dans le PRD. Décidé par délégation du PO, à confirmer par un juriste et par un
-  comptable ; la charge à sa vraie date, par un comptable. Le cas 4 est en 6.14, les frais extraordinaires en 6.13.
+  tableaux entiers restent dans le PRD. Décidé par délégation du PO, à confirmer par un juriste et par un comptable,
+  sauf l'écriture corrective, décidée par le PO le 2026-12-27 et à confirmer par un comptable ; la charge à sa vraie
+  date, par un comptable. L'écriture elle-même est construite en 6.32. Le cas 4 est en 6.14, les frais
+  extraordinaires en 6.13.
 
 ### 6.25 : Rendre une note tardive à qui avait payé
 - **En tant qu'**ancien ou nouveau copropriétaire, **je veux** qu'une note de crédit revienne à qui a porté la
   charge, **afin que** la vente n'y change rien.
 - **Exigences** : FR-032, FR-043, FR-035, SEC-001, SEC-007
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/charges` et la clôture
-- **Après** : 5.18, 6.19
+- **Après** : 5.18, 6.19, 6.32
 - **Couches** : domain, application, écran · **Taille** : M
 - **Écran** : `/acp/:id/ma-part` : note tardive, sa charge d'origine, la part de chacune.
 - **Critère** : Étant donné une note de 500,00 € reçue en 2028 sur la prime de 2027, et A2 vendu le 15 juin 2028,
@@ -804,45 +848,56 @@ Incrément 4. Les moments où tout se perd d'habitude.
     i).
   - `@negative` : partage envoyé par l'écran ; note qui dépasse la charge de 2027 : à chaque fois, c'est refusé et
     aucun solde ne change.
-  - `@edge` : même vente, apprise après la clôture de 2027 : Nadia reçoit 80,00 € et Ida rien (cas j) ; note sur une
-    charge de la réserve, personne ne reçoit rien ; Nadia n'a plus de lot, son avoir se lit et se rembourse.
+  - `@edge` : même vente, apprise après la clôture de 2027 : l'écriture corrective a refait le partage, Nadia reçoit
+    36,16 € et Ida 43,84 € (cas j) ; note sur une charge de la réserve, personne ne reçoit rien ; Nadia n'a plus de
+    lot, son avoir se lit et se rembourse.
   - `@security` : Ida ne lit pas la part de Nadia, ni Nadia celle d'Ida ; l'écart de 2027 ne se modifie pas en base.
-    Défauts à remettre : rendre la note aux titulaires du jour ; refaire le partage de 2027 au lieu de lire celui de
-    sa clôture ; montrer à l'une la part de l'autre.
+    Défauts à remettre : rendre la note aux titulaires du jour ; lire le partage de la clôture sans l'écriture
+    corrective qui l'a suivie ; montrer à l'une la part de l'autre.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Une facture tardive suit sa vraie date :
   cela se prouve en 6.19.
 
 ### 6.26 : Suivre les comptes d'un lot divisé ou corrigé
 - **En tant que** copropriétaire d'un lot divisé, **je veux** que chaque nouveau lot porte sa part, **afin que** le
   total du lot d'origine reste juste.
-- **Exigences** : FR-012, FR-033, FR-035, FR-043, SEC-001, SEC-007
+- **Exigences** : FR-004, FR-012, FR-033, FR-035, FR-043, SEC-001, SEC-007, SEC-029
 - **Points d'API** : aucun nouveau, ceux de 2.1, 5.6, 5.8 et 5.9
-- **Après** : 6.17, 6.21, 2.11
+- **Après** : 6.17, 6.21, 6.32, 2.11, 1.35
 - **Couches** : domain, application, écran · **Taille** : L
 - **Écran** : `/acp/:id/ma-part` et `/acp/:id/lots` : lot d'origine et lots nés de lui, ce qui reste à l'un et
-  commence aux autres ; quotités corrigées.
+  commence aux autres ; quotités corrigées et ligne d'écriture. `/administration` : avertissement avant de valider
+  l'acte corrigé.
 - **Critère** : Étant donné A2 divisé le 1er juillet 2027 en A2a, 100 quotités, et A2b, 60, quand le trimestre
   suivant est appelé, alors A2a reçoit 315,00 € et A2b 189,00 €, et l'appel déjà parti reste à A2, au nom de Nadia.
 - **Tests** :
   - `@happy` : Nadia vend A2b à Ida le 15 septembre, 180,00 € de roulement changent de main ; à la clôture, 175,29 €
-    sont rendus à Nadia et 15,29 € réclamés à Ida, soit 160,00 € en tout.
+    sont rendus à Nadia et 15,29 € réclamés à Ida, soit 160,00 € en tout ; quotités de A2 corrigées après une
+    clôture : l'avertissement se rend (exemple « quotites_corrigees » du contrat), Rosa confirme, et la trace reste
+    avec l'acte.
   - `@negative` : constat de la vente de A2b daté d'avant la division ; correction des premiers titulaires de A2
-    après la vente de A2b : à chaque fois, c'est refusé et ni un titulaire, ni un solde ne changent.
-  - `@edge` : A2 saisi à 106 quotités au lieu de 160, corrigé après le premier appel de 2027 : à la clôture, A2
-    porte 1 760,00 € sur 11 000,00 €, et la réserve appelée sur l'année reste de 87,90 €, au lieu de 96,00 € ;
-    exercice déjà clos, il ne change pas ; A2 renuméroté A3, le solde de Nadia ne change pas ; les appels, les
-    transferts confirmés et les votes d'avant restent.
+    après la vente de A2b ; montant d'écriture envoyé par l'écran : à chaque fois, c'est refusé et ni un titulaire,
+    ni un solde ne changent.
+  - `@edge` : A2 saisi à 106 quotités au lieu de 160, corrigé après le premier appel de 2027, qui demandait 15,90 €
+    de réserve au lieu de 24,00 € : dès la validation, l'écriture corrective réclame 8,10 € à A2 et rend 8,10 € aux
+    lots saisis trop haut ; à la clôture, A2 porte 1 760,00 € sur 11 000,00 €, et 96,00 € de réserve sur l'année ;
+    la même erreur vue après la clôture de 2027 : A2 a porté 1 166,00 € et 63,60 €, l'écriture lui réclame 626,40 €
+    et les rend aux lots saisis trop haut, et l'exercice clos ne change pas ; numéro de lot corrigé seul : ni
+    avertissement, ni écriture ; A2 renuméroté A3, le solde de Nadia ne change pas ; les appels, les transferts
+    confirmés et les votes d'avant restent.
   - `@security` : Ida lit le décompte de A2b depuis son acte, et rien de A2, ni de A2a ; les appels d'avant ne se
     modifient pas en base. Défauts à remettre : partager l'année entière selon les nouvelles quotités ; faire passer
-    le solde de A2 aux nouveaux lots ; ouvrir A2 à qui détient un lot né de lui.
-- **Note** : décidé par délégation du PO. L'exemple de la saisie corrigée est à confirmer par un comptable.
+    le solde de A2 aux nouveaux lots ; ouvrir A2 à qui détient un lot né de lui ; laisser fausse la part de réserve
+    déjà appelée.
+- **Note** : décidé par délégation du PO. L'écriture après une clôture est décidée par le PO le 2026-12-27. Les deux
+  exemples de la saisie corrigée sont à confirmer par un comptable. Le roulement d'une vente déjà confirmée ne se
+  recalcule pas : c'est une limite de la 0.1.0.
 
 ### 6.13 : Partager les frais extraordinaires
 - **En tant qu'**ancien ou nouveau copropriétaire, **je veux** savoir qui porte les travaux votés autour de la
   vente, **afin de** ne payer que ma part.
 - **Exigences** : FR-043, FR-033, FR-035, SEC-001, SEC-009
 - **Points d'API** : aucun nouveau, ceux de 5.6, 5.8 et 5.9
-- **Après** : 6.19, 5.15
+- **Après** : 6.19, 6.32, 5.15
 - **Couches** : domain, application, écran · **Taille** : L
 - **Écran** : `/acp/:id/ma-part` : travaux votés autour de la vente, qui les porte et pourquoi. `/acp/:id/comptes` :
   l'appel qui a changé de personne.
@@ -861,53 +916,59 @@ Incrément 4. Les moments où tout se perd d'habitude.
     doit rien ; décès, travaux appelés la veille, ils restent à la succession, appelés le jour même, ils sont à
     l'héritier ; travaux appelés avant la vente et facturés après : à 9 500,00 €, Nadia reçoit 80,00 €, à
     10 500,00 €, Ida doit 80,00 €, et le roulement rendu reste de 480,00 € ; accord contraire noté, aucun montant ne
-    change ; cas 7 du tableau, vente confirmée après la clôture de 2027 : les 80,00 € restent à Nadia ; travaux de
-    800,00 € appelés en 2027 au nom de Nadia après l'acte, exercice clos, travaux pas terminés : l'appel reste à
-    Nadia, et à la clôture de 2028 un surplus est à Nadia, un manque est demandé à Ida.
+    change ; cas 7 du tableau, vente confirmée après la clôture de 2027 : l'écriture corrective fait passer les
+    80,00 € de Nadia à Ida ; travaux de 800,00 € appelés en 2027 au nom de Nadia après l'acte, exercice clos,
+    travaux pas terminés : l'écriture corrective le fait passer à Ida, et à la clôture de 2028 un surplus est à Ida,
+    un manque lui est demandé.
   - `@security` : après un appel passé de l'une à l'autre, Nadia lit le sien pour zéro et rien de ce que doit ou
     paie Ida ; Ida lit le sien, sans savoir si Nadia avait payé ; un des appels ne peut pas passer, aucun ne passe.
     Défauts à remettre : lire l'appel selon le lot seul ; faire passer les appels un par un, hors d'une transaction.
+- **Preuves** : `appel_du_jour_de_l_acte`, `procuration_de_l_acheteur` ; mutants M-R-C13-4, M-R-C13-5.
 - **Note** : les données `vendeur_travaux` et `avec_procuration` du contrat servent de base. Le partage selon la
   décision et l'appel est décidé par délégation du PO, à confirmer par un juriste ; la part demandée à la clôture,
   par un juriste et par un comptable. Les cas 7 à 9 se jouent à la clôture du 15 mars 2028.
 
 ### 6.14 : Corriger un acheteur ou des droits après la vente
-- **En tant que** syndic, **je veux** suivre un acte rectificatif, **afin que** le bon titulaire soit inscrit sans
-  refaire le passé.
-- **Exigences** : FR-043, FR-013, SEC-001, SEC-007, SEC-014, SEC-018
+- **En tant que** syndic, **je veux** suivre un acte rectificatif, **afin que** le bon titulaire soit inscrit et
+  porte ce qui lui revient.
+- **Exigences** : FR-043, FR-013, FR-035, SEC-001, SEC-007, SEC-014, SEC-018, SEC-029
 - **Points d'API** : aucun nouveau, ceux de 6.4, 6.10 et 2.4
-- **Après** : 6.19, 6.21, 6.23, 6.30
+- **Après** : 6.19, 6.21, 6.23, 6.30, 6.32, 1.35
 - **Couches** : domain, application, écran · **Taille** : L
 - **Écran** : `/acp/:id/lots` : transfert rectificatif, depuis la vente confirmée ou une correction trop tardive ;
-  ce qui ne se corrige plus dans le produit.
+  avertissement avant l'envoi. `/acp/:id/ma-part` : ce qui passe de l'une à l'autre, chacune sa ligne.
 - **Critère** : Étant donné Ida inscrite à la place de Lin, quand Bruno constate l'acte rectificatif du 1er
   septembre et que Sofia le confirme, alors Lin détient A2 à partir de ce jour, 480,00 € de roulement sont rendus à
-  Ida et 480,00 € sont dus par Lin.
+  Ida et 480,00 € sont dus par Lin, et les charges et les appels depuis l'acte d'origine passent à Lin.
 - **Tests** :
   - `@happy` : nouveau transfert sans compromis, avec l'acte rectificatif comme pièce ; la vente d'origine reste
-    lisible, inchangée ; Ida et Lin sont prévenues.
+    lisible, inchangée ; Ida et Lin sont prévenues ; l'avertissement « acte rectificatif » se rend à Bruno, qui
+    confirme.
   - `@negative` : acte rectificatif sans sa pièce ; nouveau constat envoyé sur la vente déjà confirmée
-    (`etat_change`) ; date de l'acte d'origine à changer, l'écran dit que cela se règle entre les parties : à chaque
-    fois, c'est refusé, Ida reste titulaire et la vente d'origine ne change pas.
-  - `@edge` : l'appel de 504,00 € envoyé le 20 juin reste à Ida ; cas 4 du tableau de FR-043, acte rectificatif du
+    (`etat_change`), hors correction de 6.33 ; montant d'écriture envoyé par l'écran : à chaque fois, c'est refusé,
+    Ida reste titulaire et la vente d'origine ne change pas.
+  - `@edge` : l'appel de 504,00 € envoyé le 20 juin passe à Lin ; cas 4 du tableau de FR-043, acte rectificatif du
     1er septembre 2027 confirmé le 20 mars 2028, 2027 clos : les écarts de 2027 restent de 164,38 € à Nadia et de
-    -4,38 € à Ida, Lin n'en a pas, Nadia a 1 148,38 €, Ida doit 4,38 € et Lin 984,00 €, puis 824,00 € après la
-    clôture de 2028 ; Ida n'avait que l'usufruit et Lin la nue-propriété, Ida reçoit 480,00 €, et 480,00 € sont
-    appelés pour le lot, au nom du mandataire ou du premier inscrit ; acte juste mais mauvaise fiche retenue : Bruno
-    envoie la même pièce, le transfert vaut au jour de son constat et 480,00 € de roulement changent de main ;
-    premiers titulaires faux, trop tard pour les corriger (6.21) : transfert rectificatif, au jour de son acte ou,
-    si cet acte n'est pas après la reprise, au jour du constat, et 480,00 € changent de main ; C2 change de
-    titulaires par un acte rectificatif : la désignation de son mandataire finit, ou continue, comme en 6.30.
-  - `@security` : la vente confirmée ne se modifie pas en base ; Lin ne lit rien de ce qu'a payé Ida avant le 1er
-    septembre ; Sofia ne lit que l'acte rectificatif, et ne le confirme ni si elle est l'acquéreuse, ni avec un code
-    de plus de quinze minutes (`code_recent_requis`) ; qui a constaté cet acte ne le confirme pas ; une autre
-    personne que celle du constat ne se confirme pas ; Bruno, avec un code de plus de quinze minutes, ne constate
-    pas. Défauts à remettre : oublier l'âge du code quand la pièce est un acte rectificatif ; lire selon le lot sans
-    regarder la date ; changer le titulaire dans la vente d'origine au lieu d'ajouter un transfert ; n'appliquer ces
-    règles qu'à la première vente ; n'appliquer la fin d'une désignation qu'à une vente.
-- **Note** : décidé par délégation du PO, à confirmer par un juriste. Qu'une erreur de date ou de procuration ne se
-  corrige pas dans le produit est une limite de la 0.1.0, à confirmer par un juriste et par un comptable. Le constat
-  de l'acte rectificatif relit la session de qui agit, comme tout constat : 6.10.
+    -4,38 € à Ida, Lin n'en a pas ; l'écriture corrective rend 1 012,38 € à Ida et les réclame à Lin ; Nadia a
+    1 148,38 €, Ida 1 008,00 € et Lin doit 1 996,38 €, puis 1 836,38 € après la clôture de 2028 ; Ida n'avait que
+    l'usufruit et Lin la nue-propriété, et les appels s'adressent toujours à Ida : aucun montant ne bouge ; acte
+    juste mais mauvaise fiche retenue : Bruno envoie la même pièce, le transfert vaut au jour de son constat et
+    480,00 € de roulement changent de main ; premiers titulaires faux, trop tard pour les corriger (6.21) :
+    transfert rectificatif, au jour de son acte ou, si cet acte n'est pas après la reprise, au jour du constat,
+    480,00 € changent de main, et le solde de départ, les charges et les appels d'avant suivent par l'écriture
+    corrective, sauf si le lot a été vendu depuis la reprise ; C2 change de titulaires par un acte rectificatif : la
+    désignation de son mandataire finit, ou continue, comme en 6.30.
+  - `@security` : la vente confirmée ne se modifie pas en base ; Lin ne lit rien de ce qu'a payé Ida ; chacune lit
+    sa ligne d'écriture, jamais celle de l'autre ; Sofia ne lit que l'acte rectificatif, et ne le confirme ni si
+    elle est l'acquéreuse, ni avec un code de plus de quinze minutes (`code_recent_requis`) ; qui a constaté cet
+    acte ne le confirme pas ; une autre personne que celle du constat ne se confirme pas ; Bruno, avec un code de
+    plus de quinze minutes, ne constate pas. Défauts à remettre : oublier l'âge du code quand la pièce est un acte
+    rectificatif ; lire selon le lot sans regarder la date ; changer le titulaire dans la vente d'origine au lieu
+    d'ajouter un transfert ; n'appliquer ces règles qu'à la première vente ; n'appliquer la fin d'une désignation
+    qu'à une vente.
+- **Note** : décidé par délégation du PO, à confirmer par un juriste. Le passage des charges et des appels par une
+  écriture corrective est à confirmer aussi par un comptable. Une erreur de date ou de procuration se corrige en
+  6.33. Le constat de l'acte rectificatif relit la session de qui agit, comme tout constat : 6.10.
 
 ### 6.29 : Lire l'adresse pour un recommandé
 - **En tant que** membre du conseil qui convoque sans syndic, **je veux** l'adresse des personnes à qui poster un
@@ -961,3 +1022,112 @@ Incrément 4. Les moments où tout se perd d'habitude.
     rachète ; faire passer un nouveau titulaire avant qui reste ; laisser changer le rang en base.
 - **Note** : décidé par délégation du PO, et à confirmer par un juriste pour la personne à qui l'appel s'adresse.
   L'ordre à une date passée est en 6.6.
+
+
+### 6.32 : Corriger un exercice clos par une écriture
+- **En tant que** copropriétaire, **je veux** qu'une erreur sur une année close soit corrigée dans l'année ouverte,
+  **afin que** je porte ma part et que les comptes approuvés restent.
+- **Exigences** : FR-035, FR-043, FR-034, FR-046, SEC-001, SEC-007, SEC-009
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/lots/{lot}/detentions`, `GET /acps/{acp}/exercices/{exercice}` et `GET /acps/{acp}/ma-part`
+- **Après** : 6.18, 5.22, 5.14
+- **Couches** : toutes · **Taille** : L
+- **Écran** : `/acp/:id/ma-part` : l'exercice corrigé, l'erreur citée, ma ligne et le compte où la payer.
+  `/acp/:id/comptes` : écritures correctives de l'exercice, aucune saisie. `/administration` : aucun montant.
+- **Critère** : Étant donné la vente de A2 du 15 juin 2027 apprise après la clôture de 2027, quand Sofia la confirme
+  le 20 mars 2028, alors une écriture naît en 2028 : 1 012,38 € rendus à Nadia et 1 012,38 € réclamés à Ida, et 2027
+  ne change pas (cas 2 de FR-043).
+- **Tests** :
+  - `@happy` : l'écriture compte deux appels, 1 008,00 €, et 4,38 € d'écart de charges ; Nadia et Ida sont
+    prévenues, sans montant, et chacune lit sa ligne ; Ida la paie sans appel ; celle de Nadia baisse ce qu'elle
+    doit, puis devient un avoir.
+  - `@negative` : montant d'écriture envoyé avec la confirmation, par Bruno ou par Karim : c'est refusé, la vente
+    n'est pas confirmée et aucun solde ne change ; demande de changer ou de supprimer une écriture : aucune route
+    n'existe.
+  - `@edge` : deux exercices clos touchés, une écriture pour chacun, toutes deux dans le plus ancien exercice
+    ouvert ; aucun exercice clos touché, aucune écriture ; écriture elle-même fausse, une seconde correction en
+    ajoute une autre qui la cite ; Nadia effacée, sa ligne reste sous son identifiant ; Nadia sans lot, son avoir se
+    rembourse comme en 5.14 ; après l'écriture, la trésorerie, le roulement et la réserve n'ont pas bougé ; clôture
+    et confirmation envoyées ensemble, dans les deux ordres : l'écriture suit l'état des exercices lu sous le
+    verrou.
+  - `@security` : une écriture échoue au milieu, ni la vente, ni une ligne ne sont inscrites ; une écriture ne se
+    modifie, ni ne se supprime en base ; Nadia ne lit pas la ligne d'Ida, ni Ida celle de Nadia ; Sofia ne lit aucun
+    montant. Défauts à remettre : inverser le sens des lignes ; arrondir chaque ligne à part, sans que le total
+    fasse zéro ; écrire dans l'exercice clos ; ajouter l'écriture hors de la transaction qui confirme ; accepter un
+    montant de l'écran ; montrer toutes les lignes à chacun.
+- **Preuves** : `ecriture_corrective_a_somme_nulle`, `ecriture_corrective_au_bon_signe` ; mutants M-R-C19-4,
+  M-R-C19-5.
+- **Note** : décidé par le PO le 2026-12-27, à confirmer par un comptable ; le calcul est décidé par délégation du
+  PO. Les autres cas du tableau sont en 6.19, les frais extraordinaires en 6.13, l'acheteur ou les titulaires en
+  6.14, les quotités en 6.26, une date ou une procuration en 6.33.
+
+
+### 6.33 : Corriger une vente déjà confirmée
+- **En tant que** syndic, **je veux** corriger une date ou une procuration d'une vente confirmée, **afin que**
+  chacun porte sa part sans toucher aux titulaires ni aux votes.
+- **Exigences** : FR-043, FR-004, FR-035, SEC-003, SEC-005, SEC-007, SEC-009, SEC-014, SEC-018, SEC-020, SEC-029
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/ventes`, `POST /acps/{acp}/ventes/{vente}/transfert` et `POST /acps/{acp}/lots/{lot}/detentions`
+- **Après** : 6.19, 6.13, 6.16, 1.35
+- **Couches** : toutes · **Taille** : L
+- **Écran** : `/acp/:id/lots` : corriger une vente confirmée, bonnes dates, procurations, motif, pièce,
+  avertissement ; l'ancienne date à côté de la bonne. `/administration` : dates inscrites, bonnes dates, procuration
+  changée ou non, sans montant ni motif.
+- **Critère** : Étant donné la vente du 15 juin 2027 confirmée avec une jouissance au 15 juin, et 2027 clos, quand
+  Bruno constate que la jouissance était au 1er juillet et que Sofia confirme, alors l'écriture corrective réclame
+  77,15 € à Nadia et rend 77,15 € à Ida.
+- **Tests** :
+  - `@happy` : date de l'acte, compromis, jouissance, puis procuration, une correction chacun ; Ida n'avait pas
+    procuration, vu après la clôture : les 800,00 € de travaux reviennent d'Ida à Nadia, qui les doit ; correction
+    remplacée, puis dite sans suite : plus rien n'attend.
+  - `@negative` : sans pièce, ou sans motif ; une autre personne, un autre lot ou une autre part ; date hors des
+    dates admises (`regle_non_respectee`, exemple « correction_hors_des_dates » de la route `transfert`) ; clôture,
+    puis nouvelle vente de A2 à confirmer, pendant que la correction attend : à chaque fois, c'est refusé, et ni la
+    vente, ni un solde ne changent.
+  - `@edge` : aucun exercice clos touché, les comptes ouverts se recalculent et aucune écriture ne naît ; bonne date
+    le lendemain du transfert précédent, acceptée, la veille du suivant aussi ; correction d'une correction, la
+    dernière compte et les deux se lisent ; l'avertissement se rend toujours à Bruno, qui confirme
+    (`avertissement_a_lire`).
+  - `@security` : titulaires, votes et actes déjà faits ne changent pas ; la vente confirmée ne se modifie pas en
+    base ; Sofia lit la pièce, les personnes et les dates, et si une procuration change, par oui ou non, puis plus
+    rien une fois la confirmation donnée ; ni elle, ni une autre ne confirme avec un code de plus de quinze minutes,
+    ou une correction qu'elle a constatée. Défauts à remettre : changer la vente d'origine ; rendre à Sofia le
+    motif, l'aperçu ou l'avertissement ; oublier la correction dans ce qui retient la clôture ou un transfert ;
+    laisser changer l'acheteur par ce chemin ; comparer les titres, et non les personnes.
+- **Note** : l'écriture est décidée par le PO le 2026-12-27, le chemin par délégation du PO, à confirmer par un
+  comptable et par un juriste. Un mauvais acheteur ou de mauvais droits sont en 6.14. Ce constat relit la session de
+  qui agit, comme tout constat : 6.10.
+
+
+### 6.34 : Finir la lecture du syndic sortant
+- **En tant que** copropriétaire, **je veux** que la lecture d'un syndic sortant ait une fin, et que ses données
+  attendent la remise, **afin que** le dossier passe en entier.
+- **Exigences** : FR-042, FR-045, SEC-003, SEC-007, SEC-024
+- **Points d'API** : aucun nouveau, `GET /acps/{acp}/passations/{passation}`, `POST /acps/{acp}/passations/{passation}/remise`, `GET /acps/{acp}/pieces/{piece}` et `POST /moi/effacement`
+- **Après** : 6.8, 3.13
+- **Couches** : domain, application, écran · **Taille** : M
+- **Écran** : `/acp/:id/dossier` : pour Bruno, jusqu'à quel jour il lit ; ensuite, ce qui manque encore et la
+  remise, rien d'autre. `/moi` : dossier à remettre avant l'effacement, et où aller.
+- **Critère** : Étant donné le mandat de Bruno fini le 31 mars 2028, quand Bruno ouvre le dossier le 29 juin à 23 h
+  59, alors il le lit, et le 30 juin il ne lit plus que les éléments manquants et la date limite.
+- **Tests** :
+  - `@happy` : mandat échu, révoqué, puis fini par une démission, un test chacun : lecture au quatre-vingt-dixième
+    jour, forme réduite au quatre-vingt-onzième (exemple « apres_la_lecture » du contrat) ; Bruno remet encore
+    après, avec ses explications, puis fait effacer ses données.
+  - `@negative` : au quatre-vingt-onzième jour, pièce demandée par Bruno (`titre_insuffisant`, exemple
+    « lecture_finie » du contrat, règle M3) : c'est refusé et rien ne s'ouvre ; effacement demandé avant la remise
+    (`regle_non_respectee`, exemple « dossier_a_remettre ») : c'est refusé, et la fiche ne change pas.
+  - `@edge` : Claire inscrite entre-temps, la lecture de Bruno garde la même fin ; remise faite avant, la lecture
+    finit aussitôt ; rien ne manque après la lecture, la liste est vide et la remise passe ; effacement encore
+    refusé au quatre-vingt-onzième jour, accepté dès la remise ; remise et effacement envoyés ensemble, à deux
+    connexions : l'effacement passe après la remise, ou il est refusé ; syndic qui est une société, la même règle
+    vaut pour la personne qui la représentait ; Bruno reconduit, ou titre clos pour « erreur de saisie » : il n'a
+    pas de dossier à remettre.
+  - `@security` : une pièce inconnue reçoit la même réponse qu'une pièce fermée ; remise incomplète après la
+    lecture, refusée, et la lecture ne se rouvre pas ; le refus d'effacement ne nomme ni l'ACP, ni ce qui manque.
+    Défauts à remettre : compter les jours sans l'heure de Bruxelles ; rendre la forme entière après la fin ; ne
+    retenir l'effacement que pour un mandat échu ; le laisser passer dès la fin de la lecture ; rouvrir la lecture à
+    un refus.
+- **Preuves** : `lecture_fermee_apres_quatre_vingt_dix_jours`, `effacement_attend_la_remise`,
+  `effacement_retenu_sans_delai` ; mutants M-R-M3-2, M-R-A5-1, M-R-A5-2.
+- **Note** : les quatre-vingt-dix jours de lecture, et la remise sans limite de temps, sont décidés par le PO le
+  2026-12-27, à confirmer par l'ASBL avant toute donnée réelle. Qu'un syndic sortant remette avant d'être effacé est
+  à confirmer par un juriste.

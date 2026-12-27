@@ -360,7 +360,7 @@ cwe = ["CWE-345"]
 id = "M-SEC-007-2"
 protege = "SEC-007"
 attendu = "prévu"
-story = "à placer"
+story = "3.14"
 note = "Une pièce serait rendue sans comparer son empreinte à celle gardée en base."
 cwe = ["CWE-345"]
 # test : piece_comparee_avant_d_etre_rendue
@@ -530,7 +530,7 @@ capec = ["CAPEC-29"]
 id = "M-SEC-029-1"
 protege = "SEC-029"
 attendu = "prévu"
-story = "à placer"
+story = "1.35"
 note = "Un acte serait inscrit sans rendre son avertissement."
 # test : avertissement_rendu_d_abord
 
@@ -538,7 +538,7 @@ note = "Un acte serait inscrit sans rendre son avertissement."
 id = "M-SEC-029-2"
 protege = "SEC-029"
 attendu = "prévu"
-story = "à placer"
+story = "1.35"
 note = "La trace garderait la liste envoyée au lieu de celle que calcule le serveur."
 cwe = ["CWE-345"]
 # test : liste_calculee_par_le_serveur
@@ -547,7 +547,7 @@ cwe = ["CWE-345"]
 id = "M-SEC-029-3"
 protege = "SEC-029"
 attendu = "prévu"
-story = "à placer"
+story = "1.35"
 note = "Un acte interdit recevrait un avertissement au lieu du refus de la règle."
 # test : refus_avant_avertissement
 
@@ -999,7 +999,7 @@ capec = ["CAPEC-29"]
 id = "M-SEC-017-6"
 protege = "SEC-017"
 attendu = "prévu"
-story = "à placer"
+story = "1.8"
 note = "La réserve du débit d'une ACP servirait à qui a déjà pris sa part."
 cwe = ["CWE-770", "CWE-799"]
 capec = ["CAPEC-125"]
@@ -1098,7 +1098,7 @@ capec = ["CAPEC-664"]
 id = "M-SEC-030-1"
 protege = "SEC-030"
 attendu = "prévu"
-story = "à placer"
+story = "0.10"
 note = "Le nom écrit dans le certificat d'un voisin ne serait plus vérifié."
 # test : nom_du_voisin_verifie
 
@@ -1106,7 +1106,7 @@ note = "Le nom écrit dans le certificat d'un voisin ne serait plus vérifié."
 id = "M-SEC-030-2"
 protege = "SEC-030"
 attendu = "prévu"
-story = "à placer"
+story = "0.10"
 note = "Le certificat d'un voisin serait accepté sans vérifier qui l'a signé."
 # test : certificat_inconnu_refuse
 
@@ -1114,7 +1114,7 @@ note = "Le certificat d'un voisin serait accepté sans vérifier qui l'a signé.
 id = "M-SEC-030-3"
 protege = "SEC-030"
 attendu = "prévu"
-story = "à placer"
+story = "0.10"
 note = "Le serveur démarrerait avec un voisin joint sans chiffrement."
 # test : sans_chiffrement_refus_de_demarrer
 
@@ -1122,7 +1122,7 @@ note = "Le serveur démarrerait avec un voisin joint sans chiffrement."
 id = "M-SEC-030-4"
 protege = "SEC-030"
 attendu = "prévu"
-story = "à placer"
+story = "0.10"
 note = "Un courriel partirait en clair si le relais n'offre pas le chiffrement."
 # test : relais_sans_chiffrement
 
@@ -1136,7 +1136,7 @@ note = "Un courriel partirait en clair si le relais n'offre pas le chiffrement."
 id = "M-FR-003-1"
 protege = "FR-003"
 attendu = "prévu"
-story = "à placer"
+story = "1.34"
 note = "Les échecs venus d'ailleurs fermeraient aussi l'appareil reconnu."
 cwe = ["CWE-645"]
 capec = ["CAPEC-2"]
@@ -1146,7 +1146,7 @@ capec = ["CAPEC-2"]
 id = "M-FR-003-2"
 protege = "FR-003"
 attendu = "prévu"
-story = "à placer"
+story = "1.34"
 note = "La marque d'un appareil vaudrait pour une autre personne."
 cwe = ["CWE-565"]
 capec = ["CAPEC-39"]
@@ -1156,7 +1156,7 @@ capec = ["CAPEC-39"]
 id = "M-FR-003-3"
 protege = "FR-003"
 attendu = "prévu"
-story = "à placer"
+story = "1.34"
 note = "Un appareil reconnu se passerait du second facteur."
 cwe = ["CWE-308"]
 # test : appareil_reconnu_demande_le_code
@@ -1185,7 +1185,7 @@ capec = ["CAPEC-55"]
 id = "M-FR-002-1"
 protege = "FR-002"
 attendu = "prévu"
-story = "à placer"
+story = "1.12"
 note = "L'usage d'un lien d'activation ne serait plus limité par origine."
 cwe = ["CWE-770", "CWE-799"]
 capec = ["CAPEC-125"]
@@ -1195,7 +1195,7 @@ capec = ["CAPEC-125"]
 id = "M-FR-043-1"
 protege = "FR-043"
 attendu = "prévu"
-story = "à placer"
+story = "6.5"
 note = "L'ouverture d'un lien de vente ne serait plus limitée par origine."
 cwe = ["CWE-770", "CWE-799"]
 capec = ["CAPEC-125"]
@@ -1205,7 +1205,7 @@ capec = ["CAPEC-125"]
 id = "M-FR-040-1"
 protege = "FR-040"
 attendu = "prévu"
-story = "à placer"
+story = "3.14"
 note = "La part d'une personne dans le quota de pièces ne serait plus tenue."
 cwe = ["CWE-770"]
 capec = ["CAPEC-130"]
@@ -1215,7 +1215,7 @@ capec = ["CAPEC-130"]
 id = "M-FR-040-2"
 protege = "FR-040"
 attendu = "prévu"
-story = "à placer"
+story = "3.14"
 note = "La réserve du quota de pièces servirait à tous."
 cwe = ["CWE-770"]
 capec = ["CAPEC-130"]
@@ -1383,7 +1383,7 @@ note = "Une abstention, un blanc ou un nul entrerait dans le total des voix."
 id = "M-R-G10-2"
 protege = "R-G10"
 attendu = "prévu"
-story = "à placer"
+story = "4.9"
 note = "Le PV nommerait, parmi les abstentions, une personne qui a voté blanc ou nul."
 # test : blanc_nomme_personne
 
@@ -1555,7 +1555,7 @@ note = "Ce qui arrive après une clôture irait à l'exercice du jour, et non au
 id = "M-R-C19-4"
 protege = "R-C19"
 attendu = "prévu"
-story = "à placer"
+story = "6.32"
 note = "Les lignes d'une écriture corrective ne feraient plus zéro ensemble."
 # test : ecriture_corrective_a_somme_nulle
 
@@ -1563,7 +1563,7 @@ note = "Les lignes d'une écriture corrective ne feraient plus zéro ensemble."
 id = "M-R-C19-5"
 protege = "R-C19"
 attendu = "prévu"
-story = "à placer"
+story = "6.32"
 note = "Une écriture corrective réclamerait à qui elle doit rendre."
 # test : ecriture_corrective_au_bon_signe
 
@@ -1627,7 +1627,7 @@ note = "Dans un même appel, un paiement éteindrait la réserve avant le roulem
 id = "M-FR-034-3"
 protege = "FR-034"
 attendu = "prévu"
-story = "à placer"
+story = "5.23"
 note = "La dette choisie par la personne qui paie serait ignorée."
 # test : dette_choisie_suivie
 
@@ -1654,7 +1654,7 @@ note = "Un mandat de syndic de trois ans et un jour serait accepté."
 id = "M-R-M2-1"
 protege = "R-M2"
 attendu = "prévu"
-story = "à placer"
+story = "1.36"
 note = "Un titre serait inscrit d'après une assemblée que le syndic a convoquée et qui s'est tenue après son dernier jour."
 # test : assemblee_apres_le_mandat
 
@@ -1671,7 +1671,7 @@ cwe = ["CWE-863"]
 id = "M-R-M3-2"
 protege = "R-M3"
 attendu = "prévu"
-story = "à placer"
+story = "6.34"
 note = "Un syndic sortant lirait encore le dossier plus de quatre-vingt-dix jours après la fin de son mandat."
 cwe = ["CWE-863"]
 # Décision du PO du 2026-12-27, inscrite dans le modèle.
@@ -1706,7 +1706,7 @@ note = "Deux syndics titulaires auraient un jour en commun."
 id = "M-R-A5-1"
 protege = "R-A5"
 attendu = "prévu"
-story = "à placer"
+story = "6.34"
 note = "L'effacement n'attendrait la remise que pour un syndic échu, pas pour un syndic révoqué ou démissionnaire."
 # Décision du PO du 2026-12-27, inscrite dans le modèle.
 # test : effacement_attend_la_remise
@@ -1715,7 +1715,7 @@ note = "L'effacement n'attendrait la remise que pour un syndic échu, pas pour u
 id = "M-R-A5-2"
 protege = "R-A5"
 attendu = "prévu"
-story = "à placer"
+story = "6.34"
 note = "L'effacement d'un syndic sortant passerait dès la lecture du dossier fermée, sans attendre la remise."
 # Décision du PO du 2026-12-27, inscrite dans le modèle.
 # test : effacement_retenu_sans_delai
@@ -1724,7 +1724,7 @@ note = "L'effacement d'un syndic sortant passerait dès la lecture du dossier fe
 id = "M-R-A5-3"
 protege = "R-A5"
 attendu = "prévu"
-story = "à placer"
+story = "1.37"
 note = "Une fiche s'inscrirait sans montrer d'abord ses homonymes."
 # test : homonymes_montres_d_abord
 
@@ -1794,6 +1794,6 @@ cwe = ["CWE-863"]
 id = "M-R-T10-3"
 protege = "R-T10"
 attendu = "prévu"
-story = "à placer"
+story = "1.36"
 note = "Le jour de l'assemblée et qui l'a convoquée ne seraient plus montrés à qui confirme le titre."
 # test : jour_et_convocateur_montres
