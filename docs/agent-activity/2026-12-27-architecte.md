@@ -125,3 +125,13 @@
 - **Gate `conception`** : deux contrôles de plus, éprouvés d'abord rouges : assemblée remplacée, décision prise hors de KoproGo.
 - **Pas couvert** : reporter ou annuler une assemblée déjà convoquée ; retirer un point.
 - **Pas fait** : stories, `securite.md`, catalogue et maquette. Rien n'est poussé.
+
+## Huitième passe : contrat accordé au modèle et au PRD
+
+- **Autorisé par** : la session principale. Base : `cf3c98dd`
+- **Contrat** : reste d'un budget, nature du point qui change les quotités, échéance des 90 jours, note de crédit sans pièce, jour d'assemblée à venir, fait déjà lu,
+  constat en attente. Détail : ADR 0068, vingtième amendement. Toujours 80 points d'API, aucun droit de plus.
+- **Classement** : « deja_remise » passe au cas 4, « deja_convoquee » reste au cas 2.
+- **Gate `conception`** : `arrondi()` traite un montant négatif comme le positif (C13). Test vu rouge, puis vert ; défaut remis, rouge de nouveau.
+- **Déjà réglé** : la règle des exemples de réussite cités par leur nom (architecture, § 11) et la note « Tue : » (ADR 0072).
+- **Pas fait** : modèle, PRD, stories, `securite.md`, catalogue et maquette. Rien n'est poussé.

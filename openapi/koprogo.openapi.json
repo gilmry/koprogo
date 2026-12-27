@@ -629,6 +629,15 @@
                     {
                       "acp": "0193f0a1-7c00-7000-8000-000000000001",
                       "nom_acp": "Les Tilleuls",
+                      "quoi": "Tenir l'assemblée ordinaire",
+                      "pourquoi": "Le règlement la place du 1er au 15 mars. Prochaine étape : préparer l'ordre du jour.",
+                      "article": "3.87 § 2",
+                      "avant_le": "2027-03-15",
+                      "en_retard": false
+                    },
+                    {
+                      "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                      "nom_acp": "Les Tilleuls",
                       "quoi": "Tenir l'assemblée qui nomme un syndic",
                       "pourquoi": "Le mandat de syndic se termine ce jour-là. Ensuite, plus aucun paiement ne part.",
                       "article": "3.89 § 1er",
@@ -675,7 +684,7 @@
             "$ref": "#/components/parameters/Limite"
           }
         ],
-        "description": "Avant la fin d'un mandat de syndic, l'échéance dit de tenir l'assemblée avant ce jour, jusqu'à l'inscription du syndic suivant (M2)."
+        "description": "Avant la fin d'un mandat de syndic, l'échéance dit de tenir l'assemblée avant ce jour, jusqu'à l'inscription du syndic suivant (M2). Si le règlement donne la période de l'assemblée ordinaire, son échéance se lit dès 90 jours avant le premier jour de cette période, tant que cette assemblée n'est pas tenue. « avant_le » est le dernier jour de la période. Pour une période du 1er au 15 mars 2027 : dès le 1er décembre 2026. C'est une information, elle n'arrête rien (G0)."
       }
     },
     "/api/v1/moi/donnees": {
@@ -5478,12 +5487,12 @@
                     }
                   },
                   "quotites_corrigees": {
-                    "summary": "L'acte ne cite aucun fondement, et les anciennes quotités ont déjà servi",
+                    "summary": "L'acte ne cite aucun fondement, les anciennes quotités ont déjà servi, et un constat attend sur un lot divisé",
                     "value": {
                       "code": "avertissement_a_lire",
                       "raison": "quotites_corrigees",
                       "message": "Relisez avant de continuer. Rien n'est inscrit pour le moment.",
-                      "action": "Citez ce qui fonde l'acte, ou validez-le ainsi.",
+                      "action": "Faites d'abord confirmer le constat et citez ce qui fonde l'acte, ou validez-le ainsi.",
                       "regle": "B2",
                       "avertissement": {
                         "cas": "quotites_corrigees",
@@ -5495,6 +5504,10 @@
                           {
                             "situation": "quotites_deja_utilisees",
                             "phrase": "Les anciennes quotités ont déjà servi à des calculs. Une écriture les corrigera, et elle peut être contestée."
+                          },
+                          {
+                            "situation": "constat_en_attente",
+                            "phrase": "Un constat attend sa confirmation sur le lot A2, que cet acte divise. Il sera à refaire."
                           }
                         ],
                         "empreinte": "113424ff403e10a03a745cb74012a868863fbee429797ba5eb04954013bf67e8"
@@ -6658,7 +6671,7 @@
             "$ref": "#/components/responses/FormatRefuse"
           },
           "422": {
-            "description": "La clé ne contient aucun lot.",
+            "description": "La clé ne contient aucun lot, un jour ne convient pas, ou l'année comptable a commencé.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6686,6 +6699,17 @@
                       "action": "Gardez le début d'année inscrit.",
                       "regle": "C20",
                       "champ": "exercice_debut"
+                    }
+                  },
+                  "jour_a_venir": {
+                    "summary": "Le jour de l'assemblée est à venir",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "jour_a_venir",
+                      "message": "Cette assemblée n'a pas encore eu lieu.",
+                      "action": "Corrigez le jour de l'assemblée.",
+                      "regle": "A8",
+                      "champ": "seuil_assemblee_le"
                     }
                   }
                 }
@@ -12322,7 +12346,7 @@
             "$ref": "#/components/responses/FormatRefuse"
           },
           "422": {
-            "description": "Cette assemblée est postérieure à l'inscription de l'ACP.",
+            "description": "Un champ de l'envoi ne convient pas, ou le budget à corriger ne se remplace plus.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12359,6 +12383,17 @@
                       "message": "Une ligne n'a pas de montant.",
                       "action": "Complétez-la, ou retirez-la.",
                       "champ": "lignes"
+                    }
+                  },
+                  "jour_a_venir": {
+                    "summary": "Le jour de l'assemblée est à venir",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "jour_a_venir",
+                      "message": "Cette assemblée n'a pas encore eu lieu.",
+                      "action": "Corrigez le jour de l'assemblée.",
+                      "regle": "A8",
+                      "champ": "decision_anterieure.assemblee_le"
                     }
                   }
                 }
@@ -12597,6 +12632,17 @@
                       "message": "Le contrat finit avant de commencer.",
                       "action": "Corrigez les dates.",
                       "champ": "fin"
+                    }
+                  },
+                  "jour_a_venir": {
+                    "summary": "Le jour de l'assemblée est à venir",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "jour_a_venir",
+                      "message": "Cette assemblée n'a pas encore eu lieu.",
+                      "action": "Corrigez le jour de l'assemblée.",
+                      "regle": "A8",
+                      "champ": "decision_anterieure.assemblee_le"
                     }
                   }
                 }
@@ -13775,7 +13821,7 @@
             }
           }
         },
-        "description": "La charge compte dès cet instant : son fonds diminue et l'ACP doit cette somme, dans la même transaction (C19). L'exercice est celui de sa date ou, s'il est clos, le plus ancien exercice encore ouvert."
+        "description": "La charge compte dès cet instant : son fonds diminue et l'ACP doit cette somme, dans la même transaction (C19). L'exercice est celui de sa date ou, s'il est clos, le plus ancien exercice encore ouvert. Une note de crédit se valide ici aussi. Sans pièce, elle donne le même avertissement qu'une facture, « aucune_piece », et porte la mention « sans pièce » (A3, C19)."
       }
     },
     "/api/v1/acps/{acp}/charges/{charge}/annulation": {
@@ -14156,7 +14202,7 @@
           "Comptes"
         ],
         "summary": "Appeler les fonds d'une période",
-        "description": "Des mois entiers du même exercice, chacun appelé une seule fois par budget (C3). Refusé tant que les comptes de l'ACP ne sont pas inscrits. Une annonce prévient chaque personne concernée. Avec « renvoie » : l'ACP a changé de compte, les appels non soldés repartent avec le nouveau. L'annonce le dit. Pour un budget extraordinaire, le serveur lit le dossier de vente pour savoir qui est appelé, du vendeur ou de l'acheteur (C13). À une personne sans courriel, ou dont le courriel est à confirmer, l'appel est à poster (A5). Un lot sans titulaire n'est pas appelé : un avertissement le dit, et les autres lots le sont (C8). Un budget pas encore voté avertit aussi (C10).",
+        "description": "Des mois entiers du même exercice, chacun appelé une seule fois par budget (C3). Refusé tant que les comptes de l'ACP ne sont pas inscrits. Une annonce prévient chaque personne concernée. Avec « renvoie » : l'ACP a changé de compte, les appels non soldés repartent avec le nouveau. L'annonce le dit. Pour un budget extraordinaire, le serveur lit le dossier de vente pour savoir qui est appelé, du vendeur ou de l'acheteur (C13). À une personne sans courriel, ou dont le courriel est à confirmer, l'appel est à poster (A5). Un lot sans titulaire n'est pas appelé : un avertissement le dit, et les autres lots le sont (C8). Un budget pas encore voté avertit aussi (C10). Le roulement et la réserve se comptent à part. Pour chacun, la part d'un appel est celle de ses mois, sans la fraction de centime. L'appel qui prend les derniers mois encore à appeler porte le reste : les appels d'un budget font ce budget au centime. Un budget de 12 000,01 € et 600,00 € de réserve, en quatre trimestres, donne trois fois 3 000,00 €, puis 3 000,01 €, et quatre fois 150,00 €. Chaque appel se répartit ensuite entre les lots (C3, C4).",
         "x-exigences": [
           "FR-033",
           "FR-046"
@@ -23310,7 +23356,6 @@
             "deja_confirmee",
             "deja_convoquee",
             "deja_payee",
-            "deja_remise",
             "exercice_clos",
             "exercice_commence",
             "lot_deja_appele",
@@ -23347,6 +23392,7 @@
             "correction_hors_des_dates",
             "courriel_deja_pris",
             "dans_l_ordre",
+            "deja_remise",
             "dette_d_un_autre_lot",
             "dette_deja_eteinte",
             "deux_choses",
@@ -23359,6 +23405,7 @@
             "format_refuse",
             "homonymes",
             "jamais_inscrite",
+            "jour_a_venir",
             "lot_deja_detenu",
             "lot_ne_d_une_correction",
             "lot_sans_remplacant",
@@ -25479,7 +25526,7 @@
             "type": "string",
             "format": "date",
             "example": "2026-03-13",
-            "description": "Le jour de l'assemblée de ce PV. Attendu avec « seuil_piece », refusé sans lui : « champ_invalide ». L'annonce à tous le dit. Après l'inscription de l'ACP : une ligne sous le champ le dit, sans avertissement, et la règle porte « assemblée tenue hors de KoproGo » (A8)."
+            "description": "Le jour de l'assemblée de ce PV. Attendu avec « seuil_piece », refusé sans lui : « champ_invalide ». L'annonce à tous le dit. Après l'inscription de l'ACP : une ligne sous le champ le dit, sans avertissement, et la règle porte « assemblée tenue hors de KoproGo » (A8). Un jour après aujourd'hui, à l'heure de Bruxelles, est refusé : « champ_invalide », raison « jour_a_venir ». Aujourd'hui passe."
           },
           "exercice_debut": {
             "type": "string",
@@ -25902,7 +25949,7 @@
               "autre"
             ],
             "example": "travaux_parties_communes",
-            "description": "« information » : un point qui ne se vote pas (G4)."
+            "description": "« information » : un point qui ne se vote pas (G4). « quotites » : le changement voté pour lui-même, à l'unanimité. Si des travaux, une division, une réunion ou une disposition l'exigent, le point prend la nature de cette décision, et sa majorité suffit (3.88 § 3)."
           },
           "personne_concernee": {
             "allOf": [
@@ -26105,7 +26152,7 @@
               "autre"
             ],
             "example": "travaux_parties_communes",
-            "description": "« information » : un point qui ne se vote pas (G4)."
+            "description": "« information » : un point qui ne se vote pas (G4). « quotites » : le changement voté pour lui-même, à l'unanimité. Si des travaux, une division, une réunion ou une disposition l'exigent, le point prend la nature de cette décision, et sa majorité suffit (3.88 § 3)."
           },
           "personne_concernee": {
             "allOf": [
@@ -28378,7 +28425,8 @@
           "piece": {
             "type": "string",
             "format": "uuid",
-            "example": "0193f0a1-7c00-7000-8000-000000000058"
+            "example": "0193f0a1-7c00-7000-8000-000000000058",
+            "description": "La facture ou la note de crédit. Absente : la charge s'inscrit, « sans pièce », et sa validation avertit, pour l'une comme pour l'autre (A3, C19)."
           },
           "corrige": {
             "type": "string",
@@ -32296,7 +32344,8 @@
           "assemblee_le": {
             "type": "string",
             "example": "2026-03-13",
-            "format": "date"
+            "format": "date",
+            "description": "Le jour de l'assemblée de ce PV. Un jour après aujourd'hui, à l'heure de Bruxelles, est refusé : « champ_invalide », raison « jour_a_venir ». Aujourd'hui passe."
           },
           "intitule": {
             "type": "string",
@@ -35156,7 +35205,7 @@
             "items": {
               "$ref": "#/components/schemas/SituationDite"
             },
-            "description": "Les faits, dans l'ordre à montrer. Un fait que la même personne a déjà lu sur le même objet ne revient pas, sauf s'il a changé."
+            "description": "Les faits, dans l'ordre à montrer. Un fait que la même personne a déjà lu sur le même objet ne revient pas, sauf s'il a changé. Sur une route qui crée, l'objet n'existe pas encore : l'avertissement est toujours rendu."
           },
           "empreinte": {
             "$ref": "#/components/schemas/Empreinte"

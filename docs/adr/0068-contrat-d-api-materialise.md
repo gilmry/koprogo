@@ -5,7 +5,7 @@
   délégation, sauf D11 et D13 dans le premier, décidées par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
-  Le quatorzième dit ce que le PO a retiré. Du quinzième au dix-neuvième, du 2026-12-27, ils sont décidés
+  Le quatorzième dit ce que le PO a retiré. Du quinzième au vingtième, du 2026-12-27, ils sont décidés
   par délégation ; le dix-septième suit deux décisions du PO
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
@@ -492,3 +492,28 @@ Décidé **par délégation du PO**. Il complète le point 4 du dix-huitième. T
 | Remplacer l'assemblée qu'une autre personne tient | 403 `titre_insuffisant` | ne vérifier que le droit de convoquer |
 | Seuil avec son PV, sans jour ; puis avec un jour d'après l'inscription | 422 `champ_invalide` ; puis inscrit sans avertissement, marqué, annoncé à tous | oublier la marque ; avertir |
 | Acte modificatif, assemblée hors de KoproGo après l'inscription | validé sans cet avertissement, marqué, annoncé à tous | n'annoncer que les décisions d'avant l'inscription |
+
+## Vingtième amendement du 2026-12-27
+
+Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD. Toujours **80 points d'API**, aucun droit de plus.
+
+1. **L'appel qui prend les derniers mois d'un budget porte le reste.** Roulement et réserve se comptent à part (C3).
+2. **Le point qui change les quotités** prend la nature de la décision qui l'exige, s'il y en a une. « quotites » reste pour le changement voté pour lui-même.
+3. **La période de l'assemblée ordinaire se lit 90 jours avant**, dans les échéances. Le schéma ne change pas : `avant_le` est le dernier jour de la période (G0).
+4. **Une note de crédit sans pièce avertit comme une facture**, à la validation, par la même situation (A3, C19).
+5. **« deja_remise » est un doublon** : cas 4 du modèle. « deja_convoquee » reste au cas 2, comme un appel déjà parti.
+6. **Un jour d'assemblée à venir est refusé** pour le seuil et pour une décision antérieure : 422 `champ_invalide`, « jour_a_venir », cas 4.
+7. **Sur une route qui crée, l'avertissement est toujours rendu.** Un fait déjà lu ne se tait que sur un objet qui existe.
+8. **Un constat en attente sur un lot divisé** se montre dans l'exemple « quotites_corrigees », seul avertissement de cette route.
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Budget de 12 000,01 € et 600,00 € de réserve, quatre trimestres | trois fois 3 000,00 €, puis 3 000,01 € ; quatre fois 150,00 € | tronquer aussi le dernier appel ; ranger le reste dans la réserve |
+| Période du 1er au 15 mars 2027, lue le 30 novembre, puis le 1er décembre 2026 | rien, puis l'échéance au 15 mars | compter depuis le dernier jour de la période |
+| Assemblée ordinaire tenue | l'échéance n'est plus rendue | ne pas relire l'assemblée |
+| Note de crédit sans pièce, validée | 409 `avertissement_a_lire`, « aucune_piece » ; puis inscrite, « sans pièce » | n'avertir que si le montant est positif |
+| Seuil, budget et contrat : assemblée demain, puis aujourd'hui, à 0 h 30 heure de Bruxelles | 422 `champ_invalide` ; puis accepté | comparer en temps universel ; refuser le jour même |
+| Même personne, deux créations avec le même fait | l'avertissement les deux fois | chercher le fait lu sur l'ACP |
+| Division d'un lot qu'un constat attend | 409 `avertissement_a_lire`, le lot est dit ; puis constat « à refaire » | diviser sans avertir |

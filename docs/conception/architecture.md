@@ -1111,6 +1111,7 @@ qu'elle existe. Une fois connecté, on compte par personne et par ACP, jamais pa
   7. **Jamais plus que le titre n'ouvre** : une situation qui tient à un fait fermé à ce titre se dit sans ce fait, ou ne se dit pas.
   8. **Un fait déjà lu** par la même personne sur le même objet ne revient pas, sauf s'il change. La trace le garde quand même. Ainsi, une unanimité avant
      trente jours, lue à l'envoi de la convocation, ne revient pas au résultat ; qui ne l'a pas lue la lit là (G14).
+     **Sur une route qui crée**, l'objet n'existe pas encore : l'avertissement est toujours rendu. (Décidé par délégation du PO)
   9. **La trace** est dans l'acte, `avertissements` : le cas, ce qui a été montré, le moment. Elle se lit par qui lit déjà l'acte. La personne qui a lu
      est gardée en base et montrée à personne. Le cas, ce qui a été montré et le moment entrent dans le contenu haché de l'acte. L'identifiant de la personne
      n'y entre pas ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#second-amendement-du-2026-12-27)). (Décidé par délégation du PO)
