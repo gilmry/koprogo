@@ -3,7 +3,8 @@
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
   Les huit amendements, jusqu'au 2026-12-25, sont décidés par délégation, sauf le point 1 du premier (D6), décidé par le PO.
   Le PO les a acceptés le
-  2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
+  2026-12-26 comme base de travail. Les avis attendus suivent le
+  [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le neuvième dit ce que le PO a gardé et ce qu'il a retiré. Les huit suivants, du même jour,
   sont décidés par délégation du PO
 - **Date**: 2026-12-24
@@ -33,7 +34,7 @@ Le PRD ne parle pas de TVA. L'issue #1008 l'avait signalée.
    constate le paiement.
 6. **Export complet** en CSV et JSON, pour changer d'outil.
 
-### TVA (proposé, à confirmer par un comptable)
+### TVA (proposé, groupe B, sans question au modèle)
 
 7. **On répartit ce que l'ACP doit payer, TVA comprise.** L'ACP doit au fournisseur le total de la
    facture. Si elle ne récupère pas la TVA, ce total est sa charge.
@@ -59,9 +60,9 @@ pas une règle lue dans la loi.
 
 ## Amendement du 2026-12-24
 
-Le texte signé reste tel quel au-dessus. Les règles vont maintenant de C1 à C20.
+Le texte signé reste tel quel au-dessus, sauf la mention de l'avis attendu dans le titre sur la TVA, changée le 2026-12-27. Les règles vont maintenant de C1 à C20.
 
-**Décidé par le PO, à confirmer par un comptable**
+**Décidé par le PO** (groupe B : modèle, § 14, question 8)
 
 1. **Une égalité tient à tout moment** (D6, C19) : trésorerie + ce qu'on doit à l'ACP = roulement + réserve + ce que
    l'ACP doit. Le domaine la vérifie à la reprise et après chaque mouvement. Un écart est une erreur, jamais une
@@ -81,7 +82,8 @@ l'[architecture](../conception/architecture.md#14-ce-que-la-suite-demandera). Ri
 
 ## Second amendement du 2026-12-24
 
-Décidé **par délégation du PO**, à confirmer par un comptable avant l'incrément 3.
+Décidé **par délégation du PO**. Groupe B, avant l'usage réel de ces règles : modèle, § 13, question 20, et § 14, questions 8
+et 16. La pièce d'un avoir est en groupe C (§ 14, question 16).
 
 1. **L'argent reçu pour autre chose qu'une part** s'encode sans lot, avec le payeur et la nature. Il ne change le solde
    d'aucun lot (C16).
@@ -100,12 +102,12 @@ Décidé **par délégation du PO**, à confirmer par un comptable avant l'incr�
    de l'ancien dans l'ordre des dettes. Rien n'est dû deux fois.
 
 **Ouvert** : la même personne a un avoir sur un lot et une dette sur un autre. Aucune compensation automatique. La question
-est au comptable.
+est en groupe B (modèle, § 14, question 8).
 
 ## Troisième amendement du 2026-12-24
 
-Après la validation croisée. Décidé **par délégation du PO**, à confirmer par un comptable avant l'incrément 3, et par un
-juriste pour les points 5 à 7.
+Après la validation croisée. Décidé **par délégation du PO**. Groupe B, avant l'usage réel de ces
+règles : modèle, § 14, questions 1 à 4, 7 et 9 ; pour les points 5 à 7, § 13, questions 23, 24, 25, 28, 30 et 31.
 
 1. **Une dette naît à la validation d'une charge**, pas à son paiement (C19). Valider écrit deux effets en une transaction :
    le fonds baisse, ce que l'ACP doit monte. Payer éteint la dette et baisse la trésorerie. On peut donc clore avec un
@@ -159,11 +161,11 @@ la confirmation (C8).
 
 **Limite de la 0.1.0** : après la confirmation, une erreur sur la date de l'acte, le compromis, la jouissance ou la procuration
 se règle hors du produit. Un mauvais acheteur ou de mauvais droits se corrigent par un nouveau transfert, au jour de l'acte
-rectificatif. À confirmer par un juriste.
+rectificatif. Groupe B (modèle, § 13, questions 33 et 35, et § 14, question 10).
 
 ## Cinquième amendement du 2026-12-25
 
-Décidé **par délégation du PO**, à confirmer par un juriste et par un comptable. Il complète les points 5 et 6 du troisième
+Décidé **par délégation du PO**. Groupe B (modèle, § 13, question 37, et § 14, questions 5 et 11). Il complète les points 5 et 6 du troisième
 amendement, et remplace le verrou sur la vente du quatrième par un verrou sur l'ACP (C8, C13, C20).
 
 1. **La clôture attend les ventes.** Elle est refusée tant qu'un constat est à confirmer et que son acte ou sa jouissance
@@ -197,7 +199,7 @@ amendement, et remplace le verrou sur la vente du quatrième par un verrou sur l
 
 ## Sixième amendement du 2026-12-25
 
-Décidé **par délégation du PO**, à confirmer par un comptable. Il remplace le point 7 du cinquième amendement et complète son
+Décidé **par délégation du PO**. Groupe B (modèle, § 14, questions 8, 11, 12 et 13). Il remplace le point 7 du cinquième amendement et complète son
 point 1 (C8, C16, C19, C20, B2).
 
 1. **Seule la correction de la reprise se fige**, dès qu'un exercice est clos ou qu'un transfert est confirmé. La première reprise
@@ -267,8 +269,8 @@ Décidé **par le PO**.
 1. **Retiré** : le délai imposé à un nouveau titre de syndic avant son premier constat est supprimé (C8). Le point 4 du septième
    amendement et sa table, « Le premier jour où un syndic constate », n'ont plus d'objet. Reste la règle de C20 : seul un constat inscrit
    retient la clôture.
-2. **Gardé** : un exercice clos ne se rouvre jamais, et la reprise se fige après une première clôture ou une vente confirmée (C8, C19). À
-   confirmer par un comptable.
+2. **Gardé** : un exercice clos ne se rouvre jamais, et la reprise se fige après une première clôture ou une vente confirmée (C8, C19).
+   Groupe B (modèle, § 13, question 37, et § 14, question 11).
 3. **Gardé** : le remboursement d'un avoir, par le syndic, avec une pièce et un code récent (C19). Vers un autre compte que celui d'origine,
    une demande écrite et confirmée. La personne est prévenue à chaque fois, après le paiement.
 
@@ -327,7 +329,8 @@ règle métier ne change.
 ## Douzième amendement du 2026-12-26
 
 Décidé **par délégation du PO**. Il porte dans l'architecture la fin d'une désignation de mandataire et ce qui retient un effacement (A5, B3,
-C8), à confirmer par un juriste. Il précise le point 7 de la décision et le point 3 du onzième amendement.
+C8). Retenir l'effacement est en groupe C, la fin d'une désignation en groupe B (modèle, § 13, questions 47 et 48).
+Il précise le point 7 de la décision et le point 3 du onzième amendement.
 
 1. **Un appel s'adresse** au mandataire dont la désignation est en cours, à défaut au premier titulaire inscrit (C5), dans l'ordre du
    quatorzième amendement.

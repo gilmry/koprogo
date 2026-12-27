@@ -2,7 +2,8 @@
 
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
   Les onze amendements, jusqu'au 2026-12-25, sont décidés par délégation. Le PO les a acceptés le
-  2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
+  2026-12-26 comme base de travail. Les avis attendus suivent le
+  [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Du treizième au dix-huitième, du
   2026-12-26, ils sont décidés par délégation
 - **Date**: 2026-12-24
@@ -57,7 +58,7 @@ Le kit a les comptes, les sessions et le chiffrement par personne. Il n'a pas le
   puis la commande du serveur retire le second facteur. L'ACP en est prévenue.
 - Coffre indisponible : les noms ne s'affichent plus, les chiffres et les dates oui.
 - **Limites** : le serveur voit en clair ce qu'il affiche. Un PV signé et numérisé contient des noms
-  qu'on ne peut pas effacer un par un : la question est chez le juriste (modèle, § 13, point 4).
+  qu'on ne peut pas effacer un par un : la question est ouverte, en groupe C (modèle, § 13, question 4).
 
 ## Amendement du 2026-12-24
 
@@ -114,7 +115,7 @@ Après la revue de sécurité. Tout est décidé **par délégation du PO**.
   qu'une pièce a existé, on ne la lit plus.
 - **Ce que cela ne fait pas** : effacer un seul nom dans un PV numérisé. C'est toute la pièce, ou rien.
 - **Aucun geste ne le permet en 0.1.0.** L'ouvrir créerait un droit nouveau, et une pièce peut devoir être gardée. C'est au
-  PO, après l'avis du juriste.
+  PO, après la réponse de l'ASBL (groupe C : modèle, § 13, question 41).
 
 ## Troisième amendement du 2026-12-24
 
@@ -205,8 +206,8 @@ Décidé **par délégation du PO**. Il complète les points 2, 5, 6 et 8 du cin
    création relancée la lui rend, sur la même fiche. Ses autres titres ne changent pas.
 5. **Qui est prévenu d'une fermeture** : ses ACP comme pour un second facteur retiré, et la personne sur papier. L'exploitant
    poste cet avis, à l'adresse vérifiée. L'annonce ne dit pas le motif.
-6. **Garde des traces** : cinq ans, à confirmer par un juriste. Le compte propriétaire supprime ensuite, par une étape
-   quotidienne à côté de `migrate`. La base refuse la suppression d'une ligne plus jeune.
+6. **Garde des traces** : cinq ans, en groupe C (modèle, § 13, question 36). Le compte propriétaire supprime ensuite, par
+   une étape quotidienne à côté de `migrate`. La base refuse la suppression d'une ligne plus jeune.
 
 | Qui supprime les traces | Pour | Contre |
 |---|---|---|
@@ -242,7 +243,7 @@ Décidé **par délégation du PO**. Il complète le point 7 du cinquième amend
 ## Neuvième amendement du 2026-12-25
 
 Décidé **par délégation du PO**. Il ouvre, par la commande du serveur seule, ce que le second amendement laissait fermé : effacer
-une pièce. À confirmer par un juriste avant la première donnée réelle.
+une pièce. Groupe C (modèle, § 13, question 41) : l'ASBL répond avant toute donnée réelle.
 
 1. **Retirer le contenu d'une pièce déposée à tort**, même citée par un acte validé (A1, S5). Demande vérifiée hors du produit,
    motif, trace, journal hors de la machine, annonce à l'ACP sans le motif. Restent l'empreinte et les dates. Le nom du fichier,
@@ -301,8 +302,8 @@ Décidé **par le PO**.
 1. **Retiré** : le délai imposé à un nouveau titre de syndic avant son premier constat est supprimé (C8). Dans le point 2 du
    onzième amendement, plus aucun délai ne repart quand le courriel d'un syndic change. L'annonce à tous les copropriétaires reste.
 2. **Gardé** : la commande du serveur (S5). Elle retire un second facteur perdu, ferme un accès, efface une pièce déposée à tort et corrige
-   l'orthographe d'un nom, toujours avec un motif, une trace et une annonce aux ACP concernées. L'effacement d'une pièce reste à confirmer par
-   un juriste.
+   l'orthographe d'un nom, toujours avec un motif, une trace et une annonce aux ACP concernées. L'effacement d'une pièce est en groupe C
+   (modèle, § 13, question 41).
 
 ## Treizième amendement du 2026-12-26
 

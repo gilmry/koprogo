@@ -1,8 +1,9 @@
 # Architecture : KoproGo 0.1.0
 
 - **Statut** : texte du 2026-12-24 (`e2252b45`) signé par @gilmry ce jour-là. Modifié depuis, surtout par délégation. Le
-  2026-12-26, @gilmry a accepté ces changements **comme base de travail**, sous réserve d'un juriste et d'un comptable. Le
-  passage au code n'est pas accordé. Voir [ce que l'accord couvre](#ce-que-laccord-du-po-couvre)
+  2026-12-26, @gilmry a accepté ces changements **comme base de travail**. Les avis attendus
+  suivent le [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas
+  accordé. Voir [ce que l'accord couvre](#ce-que-laccord-du-po-couvre)
 - **Date** : 2026-12-24
 - **Vient de** : [PRD](prd.md), [modèle de domaine](../domaine/modele-de-domaine.md),
   [contrat d'API](../../openapi/koprogo.openapi.json)
@@ -31,8 +32,9 @@
 - **accepté comme base de travail** : tout le reste des changements décidés par délégation, dans cette page et dans les ADR. Le PO ne
   les a pas validés un par un, et peut revenir sur chacun.
 
-**Réserves** : un juriste et un comptable relisent avant toute donnée réelle. Leurs points sont au
-[§ 15](#15-ce-qui-reste-ouvert). **Le passage au code n'est pas accordé** : il demande un accord séparé.
+**Réserves** : elles suivent le [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand), décidé par le PO le
+2026-12-27, qui dit qui répond et avant quel moment. Les points sont au [§ 15](#15-ce-qui-reste-ouvert).
+**Le passage au code n'est pas accordé** : il demande un accord séparé.
 
 Sections changées par délégation, de `e2252b45` à `9fe26224` :
 
@@ -1182,7 +1184,7 @@ pouvoirs, compris (S5, T8, M2).
 
 ### Retirer le contenu d'une pièce
 
-Après une demande vérifiée hors du produit (A1, S5). À confirmer par un juriste.
+Après une demande vérifiée hors du produit (A1, S5). Groupe C (modèle, § 13, question 41).
 
 1. **Dans la base**, en une transaction : le jour du retrait, le total de l'ACP baissé de la taille du fichier, la trace, la ligne
    du journal, l'annonce. Dès cet instant, la pièce répond 404 à tous.
@@ -1239,7 +1241,7 @@ ou un autre titre.
 
 ### Garder les traces cinq ans
 
-Durées à confirmer par un juriste. Une ligne se lit encore le jour où sa durée finit, et disparaît le lendemain.
+Durées en groupe C (modèle, § 13, question 36). Une ligne se lit encore le jour où sa durée finit, et disparaît le lendemain.
 
 | Trace | Gardée |
 |---|---|
@@ -1419,17 +1421,23 @@ module, ni table, ni champ. Deux manques à traiter avec la première brique, pa
 
 ## 15. Ce qui reste ouvert
 
+Les groupes sont ceux du [tri](../domaine/modele-de-domaine.md#qui-répond-et-quand) décidé par le PO le 2026-12-27. **B** : un syndic
+professionnel ou un comptable du pilote relit, un juriste seulement s'il reste un doute. **C** : l'ASBL répond. Les numéros sont ceux
+des questions du modèle : « droit » pour le § 13, « comptes » pour le § 14. Aucune n'a encore de réponse.
+
 | Point | Qui | Avant |
 |---|---|---|
 | Format de preuve, schéma et registre des clés chez Kongruenz | PO | la première donnée réelle |
-| TVA comprise dans la charge | un comptable | l'incrément 3 |
-| Ordre des dettes éteintes, avoir, dette de reprise, vendeur après l'acte, appel renvoyé, dette née à la validation, roulement permanent, écart des frais extraordinaires | un comptable | l'incrément 3 |
-| Qui porte des frais extraordinaires après une vente ; correction par un nouveau transfert ; à qui s'adresse l'appel d'un lot à plusieurs titulaires | un juriste | l'incrément 3 |
+| TVA comprise dans la charge (sans question au modèle) | groupe B | l'usage réel de la règle |
+| Ordre des dettes éteintes, avoir, dette de reprise, vendeur après l'acte, appel renvoyé, dette née à la validation, roulement permanent, écart des frais extraordinaires (droit 20 ; comptes 1 à 4, 8, 9 et 16) | groupe B | l'usage réel de la règle |
+| La pièce d'un avoir, et ce qu'en lisent le commissaire et le comptable externe (comptes 16) | groupe C | toute donnée réelle |
+| Qui porte des frais extraordinaires après une vente ; correction par un nouveau transfert ; à qui s'adresse l'appel d'un lot à plusieurs titulaires (droit 23, 24, 25, 28, 30, 31 et 35) | groupe B | l'usage réel de la règle |
 | Le passage au code | PO | la première ligne de code |
-| Quatre des vingt lectures : son propre vote, les appels d'un lot, l'adresse pour un recommandé, les participants sans successeur | un juriste | la première donnée réelle |
-| Lecture des pièces des comptes, relevés bancaires compris | un comptable et un juriste | la première donnée réelle |
-| Exercice clos jamais rouvert, reprise figée | un comptable | la première donnée réelle |
-| Effacer le contenu d'une pièce : une demande vérifiée suffit-elle, et peut-on garder l'empreinte, la date et la trace ? | un juriste | la première donnée réelle |
-| Questions de droit du modèle, § 13 | un juriste | la fin de l'incrément 2 |
+| Quatre des vingt lectures : son propre vote (droit 19), les appels d'un lot (sans question), l'adresse pour un recommandé (droit 46), les participants sans successeur (droit 45) | groupe C | toute donnée réelle |
+| Lecture des pièces des comptes, relevés bancaires compris (sans question) | groupe C | toute donnée réelle |
+| Exercice clos jamais rouvert, reprise figée (droit 37 ; comptes 11) | groupe B | l'usage réel de la règle |
+| Effacer le contenu d'une pièce : une demande vérifiée suffit-elle, et peut-on garder l'empreinte, la date et la trace ? (droit 41) | groupe C | toute donnée réelle |
+| La valeur de l'acte qui cite une pièce effacée (droit 41) | groupe B | l'usage réel de la règle |
+| Les autres questions du modèle, § 13 et 14 | le groupe de chacune | l'usage réel de la règle en B, toute donnée réelle en C |
 | Mémoire, latence, trente ACP pour un syndic | mesure | la fin de l'incrément 1 |
 | Plan de gestion des vulnérabilités | agent, puis PO | la première recette |

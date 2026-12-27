@@ -3,7 +3,8 @@
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences »,
   avec la règle S6 ajoutée au § 2 le même jour. Les douze amendements, jusqu'au 2026-12-25, sont décidés par
   délégation, sauf les points 1 à 5 du premier, décidés par le PO. Le PO les a acceptés le
-  2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
+  2026-12-26 comme base de travail. Les avis attendus suivent le
+  [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Les quatorzième, quinzième, seizième et dix-septième, du 2026-12-26,
   sont décidés par délégation
 - **Date**: 2026-12-24
@@ -319,9 +320,10 @@ Décidé **par le PO**.
    huitième amendement, le premier jour permis n'existe plus. Constater reçoit toujours un `AccesAcp`, et le jour vient toujours de
    l'`Horloge`. Un syndic en fonction constate dès que son titre est inscrit.
 2. **Gardé** : qui prépare un titre ne le confirme pas (T10) ; les vingt lectures et les cinq précisions de la
-   [matrice](../conception/matrice-des-roles.md#lectures-gardées-par-le-po). Quatre de ces lectures restent à confirmer par un juriste.
+   [matrice](../conception/matrice-des-roles.md#lectures-gardées-par-le-po). Quatre de ces lectures
+   attendent la réponse de l'ASBL (groupe C : modèle, § 13, questions 19, 45 et 46 ; les appels d'un lot, sans question).
 3. **Gardé** : les pièces des comptes, relevés bancaires compris, lues par le conseil, le commissaire et le comptable externe (T9, M22),
-   à confirmer par un comptable et par un juriste.
+   en groupe C, sans question au modèle.
 
 Qui constate une vente ou une correction ne la confirme toujours pas (C8).
 
@@ -351,7 +353,7 @@ désignation (B3), sont venus après l'acceptation du PO : ils attendent sa rép
 7. **Le parcours cherche un titre par deux côtés** : qui l'a, et qui y est nommé comme représentant. L'effacement du représentant
    est retenu, « titre_en_cours » : un titre est ce qui permet à une personne d'agir, et il agit par celui-là (T8, A5). Ce titre clos,
    il passe. Ces titres comptent aussi pour annoncer un second facteur retiré, un accès fermé et un nom corrigé (S5) : cela précise le
-   point 2 du septième amendement. À confirmer par un juriste.
+   point 2 du septième amendement. Groupe C (modèle, § 13, question 50).
    **Une seule fonction du domaine** dit si un titre compte, pour l'effacement et pour ces trois annonces. Un mandat de syndic échu compte
    comme un titre en cours tant que le syndic garde des pouvoirs (M2) ; clos, ou un nouveau syndic en fonction, il ne compte plus.
 8. **Aucun titre pour soi** (S3, T8) : complète le point 1 du neuvième amendement. Le cas d'usage qui inscrit et confirme un titre compare

@@ -3,7 +3,8 @@
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences »,
   avec les deux derniers des « Quatre trous corrigés », ajoutés le même jour. Les treize premiers amendements sont décidés par
   délégation, sauf D11 et D13 dans le premier, décidées par le PO. Le PO les a acceptés le
-  2026-12-26 comme base de travail, sous réserve d'un juriste et d'un comptable. Le passage au code n'est pas accordé.
+  2026-12-26 comme base de travail. Les avis attendus suivent le
+  [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le quatorzième dit ce que le PO a retiré
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
