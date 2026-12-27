@@ -959,8 +959,9 @@ s'ajoute dans l'exercice ouvert (C19).
     l'ASBL : question 61)
   - **Si une décision est attaquée** par un litige inscrit (G15), le texte s'efface trois mois après le dépôt du jugement
     dans KoproGo, et jamais avant les quatre mois de l'assemblée. Une fin sans jugement (C15) compte comme un jugement,
-    du jour de son dépôt. Un appel s'inscrit comme un litige qui cite la même décision. Inscrit dans ces trois mois, il
-    garde le texte jusqu'à trois mois après le dépôt du jugement suivant. À plusieurs litiges, le dernier délai compte. (Décidé
+    du jour de son dépôt. Corrigée, elle fait partir les trois mois du dépôt de la correction. Un texte déjà effacé ne
+    revient pas. Un appel s'inscrit comme un litige qui cite la même décision. Inscrit dans ces trois mois, il garde le
+    texte jusqu'à trois mois après le dépôt du jugement suivant. À plusieurs litiges, le dernier délai compte. (Décidé
     par délégation du PO, à confirmer par un juriste : question 61)
   - **Pourquoi trois mois.** L'appel se fait dans le mois, compté de la signification du jugement, pas de son prononcé.
     ([Loi, Code judiciaire, 1051](https://www.ejustice.just.fgov.be/eli/loi/1967/10/10/1967101055/justel), lu à la
@@ -1421,9 +1422,16 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     délégation du PO)
     - **Sans pièce**, elle suit la règle de l'action en justice (A3) : même avertissement, même marque « sans pièce ».
       (Décidé par délégation du PO)
-    - **Une seule fin.** Un litige déjà terminé, par jugement ou non, ne se termine pas une seconde fois (cas 4). Une fin
+    - **Une seule fin sans jugement.** Un litige déjà terminé, par jugement ou non, n'en reçoit pas (cas 4). Une fin
       inscrite par erreur se corrige selon A2 : un second acte l'annule ou la remplace, et les deux restent visibles.
-      (Décidé par délégation du PO)
+      Annulée, elle remet le litige en cours. (Décidé par délégation du PO)
+    - **Un jugement déposé ensuite est toujours accepté** sur un litige marqué « terminé sans jugement ». Il remplace
+      cette fin, et les deux restent visibles. Le délai de G21 part alors du dépôt du jugement. (Décidé par délégation
+      du PO)
+    - **Pas d'annonce.** La fin d'un litige ne s'annonce pas : elle se lit sur le litige. (Décidé par délégation du PO)
+  - **Second jugement sur un litige déjà jugé** : un appel est un autre litige (G21), une erreur se corrige selon A2.
+  - **Pour la partie adverse**, rien ne dit qu'une pièce existe ou manque, sur le litige comme sur sa fin : ni pièce, ni
+    marque « sans pièce », ni trace d'avertissement, par exception à la règle 7 du § 13. (Décidé par délégation du PO)
 - **C16.** La comptabilité simplifiée montre au moins : recettes et dépenses,
   trésorerie, mouvements en espèces et en compte, les deux fonds, créances et dettes
   de chacun. (Loi, 3.89 § 5, 15°) L'argent reçu d'un autre que d'un copropriétaire s'encaisse
