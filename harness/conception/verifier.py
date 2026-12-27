@@ -2822,8 +2822,9 @@ def montants(texte):
 
 
 def arrondi(fraction):
-    """Au centime le plus proche (C13)."""
-    return int(fraction + Fraction(1, 2))
+    """Au centime le plus proche ; un montant négatif s'arrondit comme le positif (C13)."""
+    entier = int(abs(fraction) + Fraction(1, 2))
+    return entier if fraction >= 0 else -entier
 
 
 def part_du_vendeur(part, debut, fin, jouissance):

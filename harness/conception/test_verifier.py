@@ -1375,6 +1375,17 @@ class Conception(unittest.TestCase):
         del self.transfert("procuration_a_verifier")["procurations_a_verifier"]
         self.vu(self.exemples(), "vente : aucun signalement montré")
 
+    def test_part_du_vendeur_note_de_credit(self):
+        """C13 : même partage que le montant positif, signe inversé."""
+
+        def vendeur(part):  # Quatre jours, dont deux au vendeur : la moitié.
+            return v.part_du_vendeur(part, date(2027, 1, 1), date(2027, 1, 4), date(2027, 1, 3))
+
+        self.assertEqual((vendeur(1601), 1601 - vendeur(1601)), (801, 800))
+        self.assertEqual((vendeur(-1601), -1601 - vendeur(-1601)), (-801, -800))
+        for part in (0, 1, 2, 3, 1600, 1603):
+            self.assertEqual(vendeur(-part), -vendeur(part))
+
     def test_reserve_minimum(self):
         cas = {1200000: 60000, 1100000: 55000, 1000010: 50001, 0: 0}
         self.assertEqual({b: v.reserve_minimum(b) for b in cas}, cas)
