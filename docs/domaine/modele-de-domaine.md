@@ -454,6 +454,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   - **Pièce.** Une facture ou une correction de titulaires sans pièce passe, après un avertissement, et se marque « sans
     pièce ». La pièce peut s'ajouter ensuite. Un titre, un jugement et le PV signé d'une assemblée restent refusés
     sans pièce : elle les fonde (cas 1 et 4). (Décidé par délégation du PO)
+  - **Note de crédit sans pièce** : même règle que la facture. Elle se valide par le même acte : c'est l'avertissement
+    « aucune pièce » de la facture, jamais un second. (Décidé par délégation du PO)
   - **Action en justice sans pièce** : elle s'inscrit après un avertissement, marquée « sans pièce ». Le syndic doit en
     informer les copropriétaires sans délai (C15) : attendre la pièce les priverait de l'information. L'action ne
     change la part de personne. Seul le jugement le fait (C14), et lui demande sa pièce. (Décidé par délégation du PO)
@@ -945,6 +947,52 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
 | Absolue | Toute autre décision |
 | Aucune | Point d'information : il ne se vote pas (G4) |
 
+**Une ligne par nature du contrat.** Trois degrés de certitude. **Loi** : le texte dit la majorité pour cette décision.
+**Règle générale** : la loi confie la décision à l'assemblée sans dire la majorité ; 3.87 § 8 donne alors la majorité
+absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'applique, à confirmer par un juriste.
+
+| Nature | Majorité | Article | Certitude |
+|---|---|---|---|
+| `comptes` | Absolue | 3.87 § 8 | Règle générale |
+| `budget_ordinaire` | Absolue | 3.87 § 8 ; 3.89 § 5, 16° | Règle générale |
+| `budget_extraordinaire` | Absolue | 3.87 § 8 ; 3.89 § 5, 16° | Règle générale |
+| `nomination_syndic` | Absolue | 3.87 § 8 ; 3.89 § 1er | Règle générale |
+| `revocation_syndic` | Absolue | 3.87 § 8 ; 3.89 § 7 | Règle générale |
+| `nomination_conseil` | Absolue, membre par membre | 3.90 § 3 | Loi |
+| `nomination_commissaire` | Absolue | 3.87 § 8 ; 3.91 | Règle générale |
+| `mandat_comptable` | Absolue | 3.87 § 8 | Déduit |
+| `travaux_imposes_ou_conservatoires` | Absolue | 3.88 § 1er, 1°, b | Loi |
+| `contrat_lie_au_syndic` | Absolue | 3.87 § 8 ; 3.89 § 5, 13° | Règle générale |
+| `delegation_du_syndic` | Absolue | 3.87 § 8 ; 3.89 § 6 | Règle générale, à confirmer par un juriste |
+| `engagement_au_dela_du_mandat` | Absolue | 3.87 § 8 ; 3.89 § 1er | Règle générale |
+| `statuts_jouissance` | Deux tiers | 3.88 § 1er, 1°, a | Loi |
+| `travaux_parties_communes` | Deux tiers | 3.88 § 1er, 1°, b | Loi |
+| `seuil_concurrence` | Deux tiers | 3.88 § 1er, 1°, c | Loi |
+| `travaux_parties_privatives` | Deux tiers | 3.88 § 1er, 1°, d | Loi |
+| `mission_conseil` | Deux tiers | 3.90 § 4 | Loi |
+| `statuts_autres` | Quatre cinquièmes | 3.88 § 1er, 2°, a et f | Loi |
+| `repartition_charges` | Quatre cinquièmes | 3.88 § 1er, 2°, a | Loi |
+| `destination` | Quatre cinquièmes | 3.88 § 1er, 2°, b | Loi |
+| `reconstruction_partielle` | Quatre cinquièmes | 3.88 § 1er, 2°, c | Loi |
+| `acquisition_immeuble_commun` | Quatre cinquièmes | 3.88 § 1er, 2°, d | Loi |
+| `disposition_immeuble_commun` | Quatre cinquièmes | 3.88 § 1er, 2°, e | Loi |
+| `division_ou_reunion_lots` | Quatre cinquièmes | 3.88 § 1er, 2°, g | Loi |
+| `demolition_motivee` | Quatre cinquièmes | 3.88 § 1er, 2°, h | Loi |
+| `renonciation_reserve` | Quatre cinquièmes | 3.86 § 3 | Loi |
+| `quotites` | Unanimité de tous | 3.88 § 3 | Loi, sauf l'exception ci-dessous |
+| `demolition_sans_motif_legal` | Unanimité de tous | 3.88 § 3 | Loi |
+| `dissolution` | Unanimité de tous | 3.97 | Loi |
+| `information` | Aucune | Aucun : rien ne se décide (G4) | Choix du produit |
+| `autre` | Absolue | 3.87 § 8 | Loi |
+
+- **Déléguer un pouvoir du syndic.** La loi exige l'accord de l'assemblée, sans dire sa majorité (3.89 § 6). KoproGo
+  retient la majorité absolue. (Décidé par délégation du PO, à confirmer par un juriste ;
+  [source](normes.md#7-recherches-du-27-décembre-2026))
+- **Quotités changées par une autre décision.** Si des travaux, une division, une réunion ou une disposition l'exigent,
+  la majorité de cette décision suffit. (Loi, 3.88 § 3) La nature `quotites` ne porte que l'unanimité. Le point suit
+  alors la nature de la décision qui l'exige. (Décidé par délégation du PO, à confirmer par un juriste)
+- **Unanimité manquée par absence** : les trois natures à l'unanimité suivent G14 à la séance suivante.
+
 ## 8. Les charges et les comptes
 
 - **C1.** Fonds de roulement et fonds de réserve ont chacun leur compte, au nom de
@@ -989,6 +1037,13 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   utilisable. L'appel d'origine ne change pas. Le nouvel appel ne demande que ce qui reste dû et
   garde le rang de l'ancien. L'annonce dit pourquoi. (Décidé par délégation du PO, à confirmer
   par un comptable)
+  - **Le reste d'un budget.** Roulement et réserve se comptent à part. La part d'un appel se tronque au centime. L'appel
+    qui prend les derniers mois encore à appeler porte le reste : les appels d'un budget font donc ce budget, au
+    centime. Chaque appel se répartit ensuite entre les lots selon C4. (Décidé par délégation du PO, à confirmer par
+    un comptable)
+  - **Exemple.** Aux Tilleuls, 12 000,01 € de budget et 600,00 € de réserve, en quatre trimestres : trois appels de
+    3 000,00 €, puis un de 3 000,01 €, et quatre fois 150,00 € de réserve. Au quatrième, A1, A2, B1 et B2 ont le même
+    reste : l'ordre de l'acte donne le centime à A1, 480,01 €. A2 reste à 480,00 €, et 24,00 € de réserve.
 - **C4.** Une charge est répartie selon les quotités ou la clé de l'acte de base.
   La somme des parts égale la charge, au centime. (Proposé)
   - **Le reste.** Chaque part se tronque au centime. Les centimes qui manquent vont un par un aux lots dont la partie
@@ -1260,9 +1315,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     § 2) Une charge qui couvre une période se partage au jour près sur cette période. Une charge
     sans période va à celui qui jouissait du lot à sa date. (Proposé après la signature,
     accepté par délégation du PO, à confirmer par un comptable) La part du vendeur s'arrondit au
-    centime le plus proche, l'acheteur a le reste. (Décidé par délégation du PO, à confirmer par un
-    comptable) Une note de crédit garde la date ou la période de la charge qu'elle corrige, jamais la
-    sienne (C19). (Décidé par délégation du PO, à confirmer par un comptable)
+    centime le plus proche, l'acheteur a le reste. Un demi-centime juste s'arrondit au-dessus pour le vendeur :
+    16,01 € partagés par moitié font 8,01 € au vendeur et 8,00 € à l'acheteur. Une note de crédit se partage de
+    même, avec le signe inversé (C4). (Décidé par délégation du PO, à confirmer par un comptable) Une note de
+    crédit garde la date ou la période de la charge qu'elle corrige, jamais la sienne (C19). (Décidé par délégation du PO, à confirmer par un comptable)
   - **Extraordinaire, décidée avant le compromis.** Appelée avant le jour de l'acte, elle reste au
     vendeur. Appelée ce jour-là ou après, elle est à l'acheteur. (Loi, 3.94 § 2, 1° à 4° ; le premier
     cas s'en déduit. « Avant le compromis » : décidé par délégation du PO. Le jour même :
@@ -1343,8 +1399,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     au même instant, une dette de l'ACP. La payer diminue la dette et la trésorerie, sans créer de
     charge ni toucher un fonds. L'annuler avant de la payer défait les deux. (Décidé par délégation
     du PO, à confirmer par un comptable) Une charge payée ne s'annule pas : une note de crédit la
-    corrige, avec sa pièce. (Décidé par délégation du PO, à confirmer par un comptable) Ce que l'ACP
-    doit est donc la somme des dettes de la reprise et des charges validées, pas encore payées.
+    corrige, avec sa pièce ou marquée « sans pièce » (A3). (Décidé par délégation du PO, à confirmer par un
+    comptable) Ce que l'ACP doit est donc la somme des dettes de la reprise et des charges validées, pas encore payées.
   - **À quel exercice ?** Un appel va à l'exercice de son budget, une charge à celui de sa date, un paiement
     à celui du jour où il est fait. Un exercice clos ne reçoit plus rien : ce qui arrive après va sur le
     plus ancien exercice encore ouvert. (Gardé par le PO le 2026-12-26, à confirmer par un comptable)
@@ -2237,8 +2293,14 @@ personne qui
     - **C.** Rendre et effacer les données est un devoir de qui les traite pour l'ACP.
     - **Aide.** Rendre ou effacer, au choix de l'ACP, sauf garde légale (RGPD, article 28, § 3, g). Livres d'une ACP
       dissoute : cinq ans au moins, à l'endroit que dit l'acte de clôture (3.98 § 4). Le moyen attend le PO (P-4)
-      et l'ASBL
-      (DPO-12).
+      et l'ASBL (DPO-12).
+    - **Déjà couvert.** Un changement de syndic : dossier complet, liste de ce qui manque, retard (M3, M6). L'ACP reste
+      alors dans KoproGo. L'export des comptes et la lecture des pièces, une par une, servent aussi à qui part.
+    - **Ce qui manque.** Un export complet : actes, PV, pièces, fiches et preuve. L'effacement de l'ACP, et sa confirmation
+      écrite. Le préavis si le service s'arrête.
+    - **À traiter après la 0.1.0, pour le produit.** Aucun écran n'est indispensable à la vie d'une ACP, et liquidation et
+      clôture n'y sont pas non plus (B10). Le devoir, lui, naît au premier départ : il faut une procédure écrite de
+      l'exploitant avant toute donnée réelle. Elle attend l'accord du PO (P-4). Aucun droit nouveau n'est inscrit ici.
 63. Faut-il un geste pour limiter l'usage des données d'une personne ? Peut-on lui demander pourquoi elle veut être
     effacée ? (A5)
     - **C.** Ce sont des droits de la personne.
