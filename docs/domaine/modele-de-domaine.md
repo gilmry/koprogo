@@ -875,9 +875,9 @@ s'ajoute dans l'exercice ouvert (C19).
     donnée au syndic (G8). Le PV nomme ces votes à part. L'avertissement s'affiche seulement si les deux résultats
     diffèrent. (Décidé par délégation du PO, à confirmer par un juriste : question 55)
   - **Qui lit le résultat avec ces voix.** La seule personne qui tient la séance, jusqu'au PV transmis. Ensuite, personne,
-    même en dépannage. La trace de cet avertissement suit la même règle, et rien ne dit aux autres qu'elle existe. Les
-    autres lisent le résultat calculé, qui seul compte, et ce que dit le PV. (Décidé par délégation du PO, à confirmer
-    par un juriste : question 55)
+    même en dépannage. Les autres lisent le résultat calculé, qui seul compte, et ce que dit le PV. La trace de
+    l'avertissement suit la [règle 7](#les-avertissements). (Décidé par délégation du PO, à confirmer par un juriste :
+    question 55)
   - **Ce que le PV en dit.** Le nom ou le lot, les voix écartées et la règle. Jamais le sens du vote s'il est « pour ». Un
     vote contre ou une abstention se nomme comme les autres (G12). (Décidé par délégation du PO, à confirmer par un
     juriste : question 55)
@@ -2004,7 +2004,10 @@ Liste fermée. Sept règles : (Décidé par délégation du PO)
 5. Un oubli sans risque légal, comme un motif, donne une ligne sous le champ, pas un avertissement.
 6. Un vote n'avertit que si son résultat en dépend.
 7. La trace dit tout ce qui a été montré, et que la personne a continué. Elle se lit avec l'acte, par qui le lit
-   déjà, et par personne d'autre. Pour des voix sans droit, G11 dit qui la lit.
+   déjà, et par personne d'autre. Exception, quand le résultat d'un vote dépend de voix sans droit, d'une procuration
+   en trop ou du plafonnement : la seule personne qui tient la séance la lit, jusqu'au PV transmis. Ensuite, personne,
+   même en dépannage. Rien ne dit aux autres qu'elle existe. (Décidé par délégation du PO, à confirmer par un juriste :
+   question 55)
 
 Un avertissement ne montre jamais plus que le titre n'ouvre (§ 1). Dans chaque ligne, le plus grave vient en premier.
 La table dit quand avertir, pas toujours ce qui se lit : pour les quotités corrigées, la phrase est celle de B2, sans
@@ -2291,7 +2294,8 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     - **B.** Le résultat du vote en dépend.
     - **Avertir.** La loi interdit ce vote (3.87 §§ 1er, 7 et 9). Elle ne dit pas ce que deviennent les voix émises.
       Le PV peut-il nommer qui a voté sans droit ? La loi n'y fait nommer que les votes contre et les abstentions
-      (3.87 § 10). Le résultat avec ces voix peut-il rester à la seule personne qui tient la séance ?
+      (3.87 § 10). Le résultat avec ces voix, et la trace de
+      l'avertissement, peuvent-ils rester à la seule personne qui tient la séance ? (§ 13, règle 7)
 56. Une personne a plus de trois procurations et dépasse 10 % des voix. Laquelle écarter ? (G8)
     - **B.** Le résultat du vote en dépend.
     - **Avertir.** Le texte fixe la limite (3.87 § 7), pas la suite. Aucune décision trouvée.
