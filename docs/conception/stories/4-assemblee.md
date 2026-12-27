@@ -422,7 +422,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     mention au registre ; croire une empreinte sans tout relire.
 - **Preuves** : `calcul_garde_a_cote_du_pv`.
 - **Note** : que le PV et le calcul se lisent tous les deux est décidé par le PO (2026-12-27). Que les comptes
-  suivent le PV déposé est décidé par délégation, à confirmer par un juriste : l'appel qui en part est en 5.6. Le
+  suivent le PV déposé est décidé par délégation, à confirmer par un juriste : l'appel qui en part est en 5.25. Le
   titre d'un syndic élu ainsi est en 4.17.
 
 ### 4.10 : Tenir le registre et suivre un recours
