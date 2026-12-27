@@ -36,7 +36,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   ils sont rouges et nomment le champ.
 - **Tests** :
   - `@happy` : serveur, client généré et fichier concordent.
-  - `@negative` : champ en trop, en moins, ou d'un autre type : la demande est refusée et rien ne change en base.
+  - `@negative` : champ en trop, en moins, ou d'un autre type : la demande est refusée (cas 4) et rien ne change en
+    base.
   - `@edge` : route « à venir » absente du serveur, acceptée ; la même, déjà servie mais encore dans la
     liste, refusée ; un refus désigne le champ, jamais sa valeur.
   - `@security` : le serveur refuse un champ inconnu, un texte de 10 Mo et une page de plus de cent éléments ; un
@@ -61,29 +62,30 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Tests** :
   - `@happy` : lecture et écriture avec l'accès de la bonne ACP ; pour chaque rôle, `droits` égale la
     matrice.
-  - `@negative` : aucun accès posé, aucune ligne n'est visible et toute écriture est refusée, sans rien changer ;
-    citer une personne qui n'a, et n'a eu, aucun titre dans l'ACP est refusé, avec la même réponse que pour une
-    personne inconnue, et rien ne s'écrit.
+  - `@negative` : aucun accès posé, aucune ligne n'est visible et toute écriture est refusée (cas 1), sans rien
+    changer ; citer une personne qui n'a, et n'a eu, aucun titre dans l'ACP est refusé (cas 1), avec la même réponse
+    que pour une personne inconnue, et rien ne s'écrit.
   - `@edge` : deux demandes de deux ACP sur la même connexion réutilisée, chacune ne reçoit que ses lignes ; titre
     qui finit aujourd'hui, il vaut jusqu'à minuit, heure de Bruxelles, et plus rien ensuite ; titre clos par une
     vente, accès réduit à « ma part ».
   - `@security` : fabriquer un accès hors de son service ne compile pas, ni appeler un geste sensible avec un accès
     ordinaire ; citer l'objet d'une autre ACP échoue en base ; une demande rejouée avec la clé d'une autre personne,
-    ou avec la sienne une fois le titre clos, ne rend rien ; la fiche tient en deux lignes, le nom et les
+    ou avec la sienne une fois le titre clos, ne rend rien ; un droit perdu entre les deux envois : même code, même
+    identifiant, et un corps recomposé, sans ce qui n'est plus permis ; la fiche tient en deux lignes, le nom et les
     coordonnées : pour un mandataire de lot jamais titulaire, désignation en cours, à venir ou finie, et pour le
     représentant d'une société, titre en cours ou clos, la base laisse lire le nom dans l'ACP, et aucune ligne de
     coordonnées, quel que soit le titre de qui lit ; ce même nom, depuis une ACP où rien ne nomme la personne,
     aucune ligne. Défauts à remettre : retirer la politique de lignes d'une table d'ACP, puis celle de `personnes` ;
-    garder l'état du titre en mémoire ; rendre la réponse gardée avant de vérifier l'accès ; une politique du nom au
-    titre seul ; ne regarder que la désignation en cours ; ne garder que les titres en cours ; ouvrir la fiche
-    entière ; oublier l'ACP dans la condition.
+    garder l'état du titre en mémoire ; rendre la réponse gardée avant de vérifier l'accès ; garder le corps de la
+    réponse ; une politique du nom au titre seul ; ne regarder que la désignation en cours ; ne garder que les
+    titres en cours ; ouvrir la fiche entière ; oublier l'ACP dans la condition.
 - **Preuves** : `base_sans_filtre_une_seule_acp`, `titre_d_une_autre_personne`, `portee_finie_avec_la_transaction`,
   `chaque_table_a_sa_politique`, `cle_etrangere_composee`, `personne_d_ailleurs_comme_inconnue`,
   `mandat_echu_des_le_lendemain`, `jour_de_bruxelles`, `titre_clos_pendant_la_session`,
   `titre_a_confirmer_sans_droit`, `acces_avant_la_reponse_gardee`, `cle_d_une_autre_personne`,
-  `meme_cle_autre_contenu`, `meme_cle_deux_fois_ensemble`, `rien_en_cache` ; mutants M-SEC-001-1, M-SEC-001-2,
-  M-SEC-001-3, M-SEC-001-4, M-SEC-002-1, M-SEC-002-2, M-SEC-003-1, M-SEC-003-2, M-SEC-003-4, M-SEC-003-5,
-  M-SEC-021-1, M-SEC-021-2, M-SEC-021-3, M-SEC-021-4, M-FR-005-1.
+  `meme_cle_autre_contenu`, `meme_cle_deux_fois_ensemble`, `rejeu_avec_les_droits_du_moment`, `rien_en_cache` ;
+  mutants M-SEC-001-1, M-SEC-001-2, M-SEC-001-3, M-SEC-001-4, M-SEC-002-1, M-SEC-002-2, M-SEC-003-1, M-SEC-003-2,
+  M-SEC-003-4, M-SEC-003-5, M-SEC-021-1, M-SEC-021-2, M-SEC-021-3, M-SEC-021-4, M-FR-005-1.
 - **Note** : la table « Qui peut quoi » de l'architecture est écrite ici, en entier. `personnes` et `fiches` n'ont
   pas d'`acp_id` : elles ont leur propre politique. L'identifiant d'une personne est tiré au hasard (v4). Les
   désignations et les titres de société viennent ici de données d'essai : à qui chaque nom se montre se prouve en
@@ -100,8 +102,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Tests** :
   - `@happy` : brouillon, validé, puis remplacé par un second acte ; l'acte et son annonce s'écrivent
     ensemble.
-  - `@negative` : modifier ou supprimer un acte validé ou l'une de ses lignes : c'est refusé, et l'acte et ses
-    lignes restent tels quels ; annonce impossible à écrire, l'acte est refusé et rien n'est écrit.
+  - `@negative` : modifier ou supprimer un acte validé ou l'une de ses lignes : c'est refusé (cas 2), et l'acte et
+    ses lignes restent tels quels ; annonce impossible à écrire, l'acte est refusé et rien n'est écrit.
   - `@edge` : deux validations en même temps, une seule réussit ; deux remplaçants, le second est refusé.
   - `@security` : le compte de l'application ne peut ni vider la table, ni retirer le déclencheur. Défaut à
     remettre : lui rendre le droit de modifier la table.
@@ -307,3 +309,26 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Note** : décidé par délégation du PO, à part de 0.9. L'autotest de la forme est écrit ici, et joué avant le
   gate. Le fichier des faiblesses sans objet n'est pas créé ici : l'[ADR 0072](../../adr/0072-mutants-declares.md)
   attend l'outil de Foyer, et ses cas se jouent dans le projet d'essai.
+
+### 0.12 : Refuser une licence qui ne convient pas
+- **En tant que** développeur, **je veux** qu'une licence hors de la liste soit refusée, **afin de** livrer KoproGo
+  sous sa licence, avec les mentions dues.
+- **Exigences** : ADR 0064, SEC-026
+- **Points d'API** : aucun
+- **Après** : 0.1, 0.8
+- **Couches** : CI, harness · **Taille** : S
+- **Écran** : aucun.
+- **Critère** : Étant donné une dépendance sous une licence hors de la liste admise, quand les gates tournent, alors
+  `licences` est rouge et nomme la dépendance et sa licence.
+- **Tests** :
+  - `@happy` : chaque dépendance du squelette, Rust et écran, a une licence admise ; le fichier des licences tierces
+    porte le texte de chacune, et la mention de `kit-actix`, sous MIT.
+  - `@negative` : dépendance d'essai sous une licence hors de la liste, puis sans licence, côté Rust puis côté
+    écran : le gate est rouge chaque fois, et rien ne se fusionne.
+  - `@edge` : dépendance sous deux licences au choix, dont une admise : elle passe ; dépendance ajoutée ou changée
+    de version, fichier non refait : rouge.
+  - `@security` : un outil absent ou qui échoue rend le gate rouge ; le fichier livré dans l'image est celui que le
+    gate vient de refaire. Défauts à remettre : tout admettre ; ne pas comparer le fichier ; lire un échec de
+    l'outil comme un succès.
+- **Note** : décidé par délégation du PO. Pour Rust, l'ADR 0064 nomme les outils. Pour l'écran, l'outil se choisit
+  et s'éprouve ici. Aucun n'a été essayé. La page qui mène au fichier est en 1.39.
