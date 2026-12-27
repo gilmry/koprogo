@@ -106,7 +106,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
     remettre : filtrer sur la personne au lieu du titre présenté ; garder dans la passation une copie de la pièce ;
     rendre la fiche entière ; lier la lecture à qui a déposé ; ne prendre que l'ACP pour clore ; se fier à la
     session lue avant les verrous ; laisser ouverte la passation d'un syndic reconduit.
-- **Preuves** : `rien_apres_la_fin_du_mandat` ; mutant M-R-M3-1.
+- **Preuves** : `rien_apres_la_fin_du_mandat`, `reconduction_ferme_la_passation` ; mutants M-R-M3-1, M-R-M3-5.
 
 ### 6.4 : Répondre avant la vente
 - **En tant que** syndic, **je veux** donner les six informations dans les délais, **afin que** la vente se passe bien.

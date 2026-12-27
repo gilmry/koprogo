@@ -69,7 +69,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 ### 1.3 : Inscrire une personne
 - **En tant qu'**administratrice, **je veux** inscrire une personne une seule fois, **afin qu'**elle retrouve
   toutes ses ACP avec un compte.
-- **Exigences** : FR-002, SEC-005, SEC-006, SEC-014, SEC-018, SEC-020
+- **Exigences** : FR-002, SEC-005, SEC-006, SEC-014, SEC-018, SEC-020, SEC-022
 - **Points d'API** : `POST /personnes`, `GET /personnes`
 - **Après** : 1.2, 0.7
 - **Couches** : toutes · **Taille** : L
@@ -89,9 +89,9 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     inscrit sans compte et recevra tout sur papier ; lien expiré ou déjà utilisé, refusé, et Claire en demande un
     nouveau ; courriel jamais confirmé, présent au quatre-vingt-dixième jour, effacé au quatre-vingt-onzième avec
     son empreinte : la fiche reste, et ce courriel redevient libre ; inscrire une personne avec un code de plus de
-    quinze minutes, accepté ; une seule personne trouvée, la commune est absente ; même nom et même commune, l'écran
-    dit de vérifier avec le syndic, sur la pièce, hors de l'écran, et rien de plus n'est montré ; courriel à
-    confirmer, le jour où il s'effacera est rendu.
+    quinze minutes, accepté ; une seule personne trouvée, la commune est absente ; chercher `%`, puis `_`, ne trouve
+    que les noms qui les contiennent ; même nom et même commune, l'écran dit de vérifier avec le syndic, sur la
+    pièce, hors de l'écran, et rien de plus n'est montré ; courriel à confirmer, le jour où il s'effacera est rendu.
   - `@security` : Sofia sans second facteur est refusée (`second_facteur_requis`) ; inscrire de nouveau Claire avec
     un autre courriel ne change pas sa fiche ; Bruno, qui n'est pas administrateur, envoie un courriel connu, puis
     un inconnu : le même refus (`titre_insuffisant`) ; la réponse à un lien refusé ne dit pas si le courriel est
@@ -1156,7 +1156,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     de qui l'a lu ne se montre pas. Défauts à remettre : inscrire l'acte sans rendre l'avertissement ; garder la
     liste envoyée ; rendre l'avertissement avant de vérifier la règle ; écrire la trace hors de la transaction.
 - **Preuves** : `avertissement_rendu_d_abord`, `liste_calculee_par_le_serveur`, `refus_avant_avertissement`,
-  `trace_avec_l_acte` ; mutants M-SEC-029-1, M-SEC-029-2, M-SEC-029-3.
+  `trace_avec_l_acte` ; mutants M-SEC-029-1, M-SEC-029-2, M-SEC-029-3, M-SEC-029-4.
 - **Note** : l'avertissement et sa trace sont décidés par délégation du PO. Cette story porte la règle commune et la
   liste. Chaque autre cas se prouve là où l'acte naît : quorum en 4.5 et 4.14, vote en 4.7, titre né d'un PV en 4.9,
   appel en 5.6, vente en 6.10, titulaires en 6.20 et 6.14, quotités en 6.26, vente corrigée en 6.33.
@@ -1189,11 +1189,12 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     eux ; qui les a déclarés reste dans la trace. Défauts à remettre : ne comparer le jour qu'à l'inscription ;
     accepter une assemblée tenue un jour sans syndic en fonction ; ne regarder que le mandat de qui l'a convoquée ;
     ne plus les montrer à qui confirme ; les rendre à tout lecteur du titre.
-- **Preuves** : « assemblee_apres_le_mandat », `jour_et_convocateur_montres` ; mutants M-R-M2-1, M-R-T10-3.
+- **Preuves** : `titre_refuse_sans_syndic_ce_jour_la`, `syndic_provisoire_ce_jour_la`,
+  `convoquee_sans_syndic_ou_par_un_juge`, `jour_et_convocateur_montres` ; mutants M-R-M2-1, M-R-M2-2, M-R-M2-3,
+  M-R-T10-3.
 - **Note** : décidé par délégation du PO, à confirmer par un juriste. « Convoquée par un syndic » veut dire : en
-  fonction le jour de l'envoi. Un syndic échu ne convoque pas (M2). Le contrat n'a pas le jour de l'envoi : une
-  convocation envoyée par un syndic échu se voit par l'administratrice, qui compare au PV, pas par la machine. Aucun
-  test ne dit le contraire. Dans KoproGo, un syndic échu n'envoie rien et n'ouvre pas la séance : 6.1.
+  fonction le jour de l'envoi. Un syndic échu ne convoque pas (M2). L'administratrice relit le jour et qui a
+  convoqué, et compare avec le PV. Dans KoproGo, un syndic échu n'envoie rien et n'ouvre pas la séance : 6.1.
 
 
 ### 1.37 : Voir les homonymes avant d'inscrire

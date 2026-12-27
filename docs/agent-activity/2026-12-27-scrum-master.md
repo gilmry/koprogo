@@ -67,10 +67,11 @@
 
 - 0.10 : les cinq voisins sont les deux bases, le coffre, le stockage et le relais de courriel.
 - 1.36, 6.1 et 6.2 : règle T10. Une assemblée tenue un jour sans syndic en fonction ne donne pas de titre. Avec un syndic provisoire ce
-  jour-là, elle est acceptée. 1.36 dit ce que la machine ne voit pas : le jour de l'envoi de la convocation.
+  jour-là, elle est acceptée. L'administratrice relit le titre avec le PV.
 - **0.11, neuve** : la forme du catalogue des mutants, coupée de 0.9, avec les quatre cas de l'ADR 0072 et les faiblesses sans objet.
 - 0.8 : la règle de codage 8 a aussi sa règle locale.
 - 6.8 et 6.34 : le jour de la remise est dit, et Bruno désigne une pièce déjà au dossier, sans en déposer.
+- Lignes « Preuves » accordées au catalogue de `feb57216`, 206 mutants, en 1.35, 1.36, 4.9 et 6.3. 0.2 cite SEC-016 et 1.3 cite SEC-022.
 - README : 145 stories, 124 jours, 148,8 avec la réserve.
 
 ## Décidé par délégation du PO
@@ -80,8 +81,7 @@
 ## À reprendre par d'autres
 
 - **UX** : ranger 0.11 avec les autres stories neuves.
-- **Veilleur mutants** : passer les commentaires « # test : » du catalogue dans `test_prevu`, avant 0.11.
-  La note de M-R-M2-1 dit encore l'ancienne règle.
+- **Veilleur mutants** : rien, les tests du catalogue sont passés dans `test_prevu` au commit `feb57216`.
 
 ## Pas fait
 

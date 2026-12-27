@@ -27,7 +27,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 ### 0.2 : Tenir le contrat d'API
 - **En tant que** développeur de l'écran, **je veux** que serveur, écran et fichier disent la même chose,
   **afin de** ne jamais coder contre un contrat périmé.
-- **Exigences** : ADR 0068, SEC-010, SEC-017, SEC-022
+- **Exigences** : ADR 0068, SEC-010, SEC-016, SEC-017, SEC-022
 - **Points d'API** : aucun
 - **Après** : 0.1
 - **Couches** : http, écran, CI · **Taille** : M
@@ -40,8 +40,9 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   - `@edge` : route « à venir » absente du serveur, acceptée ; la même, déjà servie mais encore dans la
     liste, refusée ; un refus désigne le champ, jamais sa valeur.
   - `@security` : le serveur refuse un champ inconnu, un texte de 10 Mo et une page de plus de cent éléments ; un
-    texte avec une balise s'affiche tel quel, sans s'exécuter. Défauts à remettre : ignorer le champ inconnu ;
-    retirer une borne ; afficher le texte sans l'échapper.
+    texte avec une balise s'affiche tel quel, sans s'exécuter ; aucune page ne s'affiche dans le cadre d'un autre
+    site. Défauts à remettre : retirer la règle du cadre ; ignorer le champ inconnu ; retirer une borne ; afficher
+    le texte sans l'échapper.
 - **Preuves** : `champ_inconnu_refuse`, `octet_nul_refuse`, `jamais_dans_un_cadre`, `politique_de_contenu`,
   `borne_exacte_du_contrat` ; mutants M-SEC-010-1, M-SEC-010-3, M-SEC-016-5, M-SEC-022-4, M-SEC-017-1.
 - **Note** : une réponse que le serveur compose n'a pas de borne dans le contrat : sa taille est mesurée par le gate
@@ -305,5 +306,4 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     story pas faite ; sauter une règle inconnue ; accepter une faiblesse sans objet qu'un mutant cite.
 - **Note** : décidé par délégation du PO, à part de 0.9. L'autotest de la forme est écrit ici, et joué avant le
   gate. Le fichier des faiblesses sans objet n'est pas créé ici : l'[ADR 0072](../../adr/0072-mutants-declares.md)
-  attend l'outil de Foyer, et ses cas se jouent dans le projet d'essai. Le Veilleur mutants passe d'abord les
-  commentaires « # test : » du catalogue dans `test_prevu`.
+  attend l'outil de Foyer, et ses cas se jouent dans le projet d'essai.

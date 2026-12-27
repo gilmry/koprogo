@@ -1,7 +1,7 @@
 # Epics et stories de la 0.1.0
 
 - **Statut** : reprises une neuvième fois le 2026-12-27. Elles suivent les entrées ci-dessous et le modèle, dans leur texte du
-  commit `771fb1b6`. La dernière relecture par le [Validateur](../validation.md) porte sur `fd08707e` : PASS,
+  commit `feb57216`. La dernière relecture par le [Validateur](../validation.md) porte sur `fd08707e` : PASS,
   98 sur 100. Cette reprise n'est pas encore
   relue. Le PO accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),

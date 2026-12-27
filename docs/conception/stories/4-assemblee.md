@@ -319,7 +319,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     la nouvelle fiche après l'ACP ; lire l'état du PV avant le verrou, pour une correction, puis pour une
     rédaction ; signer sans comparer le document ; nommer un blanc parmi les abstentions.
 - **Preuves** : `bulletins_fermes_apres_le_pv`, `mon_vote_est_le_mien`, `document_echappe`, `blanc_nomme_personne`,
-  `deposer_le_pv_c_est_preparer` ; mutants M-SEC-023-1, M-SEC-023-3, M-SEC-022-2, M-R-G10-2, M-R-T10-2.
+  `deposer_le_pv_c_est_preparer`, `ancien_texte_refuse_au_depot`, `un_seul_titre_par_decision` ; mutants
+  M-SEC-023-1, M-SEC-023-3, M-SEC-022-2, M-R-G10-2, M-R-G17-3, M-R-T10-2, M-R-T10-4.
 - **Note** : relire son propre vote est gardé par le PO le 2026-12-26, et à confirmer par un juriste. Que le conseil
   voie à qui remettre le PV sur papier est gardé aussi. Signer prend les fiches de qui reçoit un titre, puis l'ACP.
   Une personne élue puis effacée est en 4.16. La sortie d'un PV non déposé est le treizième parcours, rejoué en 6.7.
