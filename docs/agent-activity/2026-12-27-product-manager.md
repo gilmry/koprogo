@@ -135,3 +135,16 @@
 - **FR-021, 022, 023** : séance trop proche. Elle s'inscrit, l'avertissement vient avant l'envoi de la convocation.
 - **FR-042, 045** : remise complète, explication qui ne se remplace pas, jour de la remise, sorte seule relue ensuite.
 - Le PRD ne cite pas SEC-029 : la liste reste dans l'architecture. Rien n'est poussé.
+
+## Huitième passe : aligner le PRD sur le modèle
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `686ce4b1`
+- **FR-032** : note de crédit sans pièce, même avertissement que la facture (A3, C19).
+- **FR-033, FR-043** : reste d'un budget porté par le dernier appel (C3), demi-centime d'une vente et de sa note de crédit (C13).
+- **FR-020, FR-023** : renvoi à la table des natures, et quotités changées par une autre décision (3.88 § 3).
+- **FR-020** : la période du ROI est proche 90 jours avant son premier jour. Décidé par délégation du PO. Le modèle, G0, ne le dit pas encore.
+- **FR-021** : observations des occupants, notées à l'ouverture et lues en séance (G21).
+- **FR-001** : le critère du numéro d'entreprise existait. Seul « numéro à compléter » est ajouté (B7).
+- **FR-035** : l'état simplifié a un test qui en lit les montants (I9, C16). Les lignes B1 à B7, m1, m3 et m5, et le reste de I9, étaient déjà
+  réglées par la cinquième passe. Chaque calcul est refait.
+- Modèle, contrat, stories, architecture et sécurité ne changent pas. Rien n'est poussé.
