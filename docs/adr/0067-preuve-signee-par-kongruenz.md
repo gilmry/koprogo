@@ -93,19 +93,33 @@ Décidé **par délégation du PO**. Il dit ce qui est signé de la trace d'un a
 
 ## Troisième amendement du 2026-12-27
 
-Décidé **par délégation du PO**. Il précise le point 4 de la décision signée et le second amendement, sans changer le format de la chaîne (modèle, § 13, règle 7).
+Décidé **par délégation du PO**. Il précise le point 4 de la décision signée et le second amendement, et fixe la forme de ce qui est haché, avant toute donnée
+réelle (modèle, § 13, règle 7). **À signer par le PO.**
 
-1. **Un sel par acte**, tiré au hasard par la source du système, seize octets au moins. Jamais commun à deux actes, ni calculé depuis l'un d'eux. Une correction
+1. **Un sel par acte**, tiré au hasard par la source du système, seize octets, soit 128 bits, au moins. Jamais commun à deux actes, ni calculé depuis l'un
+   d'eux. Une correction
    est un acte neuf : elle a le sien.
 2. **Le sel ne sort pas.** Aucune route, aucun document, aucun export, aucun journal ne le porte.
-3. **La vérification se fait dans le serveur.** Il relit le contenu entier et le sel, refait l'empreinte, et rend « intacte » ou la première entrée touchée. Il ne
+3. **La vérification se fait dans le serveur.** Il relit le contenu entier et le sel, refait l'empreinte, et rend « intacte » ou le rang et la date de la
+   première entrée touchée. Il ne
    rend jamais le contenu vérifié. Cela remplace « montrer ce qui est haché », au point 3 du second amendement : rien n'est à montrer.
-4. **Une entrée touchée se dit de la même façon**, quelle que soit la partie de l'acte qui a changé. La réponse ne dit pas qu'un élément n'est pas montré.
-5. **Hors du serveur**, on vérifie la chaîne, les signatures et la dernière empreinte imprimée. Pas le contenu d'un acte.
+4. **Une entrée touchée se dit de la même façon**, quelle que soit la partie de l'acte qui a changé. La réponse ne dit pas qu'un élément n'est pas montré. C'est la
+   même pour tous ses lecteurs, sans type ni nom (A1).
+5. **Hors du serveur**, on vérifie la chaîne, les signatures et la dernière empreinte imprimée. Pas le contenu d'un acte. **Un expert ou un juge** le vérifie par une
+   procédure hors des routes, décidée par le PO : une copie de l'acte et son sel, remis pour ce seul acte. L'écran dit que c'est KoproGo qui vérifie.
+   Qui remet cette copie, à qui et avec quelle trace : à décider par le PO avant toute donnée réelle.
 6. **Aucune entrée propre à un avertissement.** Sa trace suit l'acte, dans la même entrée.
 7. **Deux autres empreintes suivent la même règle.** Celle du 409 n'est rendue qu'à qui envoie la demande, et n'est ni gardée avec l'acte, ni écrite dans un journal.
    Celle qui accompagne `Idempotency-Key` est calculée avec une clé du coffre, et rien ne la rend.
+   - **Version** : chaque empreinte garde la version de sa clé. Une clé remplacée reste au coffre le temps des rejeux, puis part. Une empreinte se compare
+     toujours avec la
+     clé de sa version.
+   - **Politique du coffre** : elle couvre cette clé. Le serveur peut demander un calcul avec elle, jamais la lire ni l'exporter.
+   - **Coffre muet** : 503, et rien n'est écrit. Jamais une empreinte sans clé.
 8. **Les observations des occupants n'entrent dans aucun contenu haché** (G21). Les effacer ne rompt rien.
+9. **Ce qui est haché se lit d'une seule façon.** Dans l'ordre : la version du format, le sel, puis chaque champ. Chacun est précédé de sa longueur en octets,
+   sur une taille
+   fixe. Un champ absent se distingue d'un champ vide. La version du format est écrite avec l'entrée : un format neuf ne change pas la lecture des anciennes.
 
 | Comment signer une trace que peu de personnes lisent ? | Pour | Contre |
 |---|---|---|
@@ -122,4 +136,9 @@ Décidé **par délégation du PO**. Il précise le point 4 de la décision sign
 | La trace, puis un montant, changés en base, chacun son tour | la même forme de réponse, à la bonne entrée | nommer la partie touchée |
 | Acte dont la trace n'est pas montrée au lecteur, preuve lue | « intacte », et rien d'autre | ajouter une marque ou un compte |
 | Même vote demandé dans deux ACP, avec `Idempotency-Key` | deux empreintes gardées différentes, aucune rendue | SHA-256 seul, sans clé ni ACP |
+| Deux contenus dont les champs, mis bout à bout, donnent les mêmes octets ; un champ vide, puis absent | des empreintes différentes | joindre les champs sans leur longueur |
+| Sel de quinze octets, puis source du hasard en panne | refusé ; rien n'est écrit | compléter par des zéros |
+| Une entrée au format d'avant, vérifiée après un format neuf | « intacte » | relire tout avec le dernier format |
+| Clé des empreintes remplacée, puis la même demande renvoyée avec sa clé d'idempotence | le même résultat, rien d'inscrit de plus | ne garder que la dernière version |
+| Coffre muet, demande avec `Idempotency-Key` | 503, rien d'écrit | inscrire sans empreinte ; calculer sans clé |
 | Observations effacées, puis preuve de chaque acte de l'assemblée | intacte | les hacher avec l'ouverture |
