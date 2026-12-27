@@ -132,7 +132,7 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     titulaires sans leurs droits ; regarder l'état du brouillon sans celui de l'acte remplacé.
 - **Note** : décidé par délégation du PO. Ce qui fonde l'acte, et l'avertissement quand rien n'est cité, sont en
   2.12. Une erreur de recopie se corrige en 2.11. Les comptes d'un lot divisé se prouvent en 6.26, la division d'un
-  lot qu'un constat attend en 6.10, les titulaires d'un lot neuf en 6.24. Une décision prise dans KoproGo comme
+  lot qu'un constat attend en 6.38, les titulaires d'un lot neuf en 6.24. Une décision prise dans KoproGo comme
   fondement se prouve en 4.10, les quotités du jour de la séance en 4.5. Limite de la 0.1.0 : une vente apprise
   après la division se constate sur chaque lot né d'elle, au plus tôt au jour de la division.
 
