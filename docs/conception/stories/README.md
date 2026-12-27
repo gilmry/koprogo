@@ -1,7 +1,7 @@
 # Epics et stories de la 0.1.0
 
 - **Statut** : reprises une neuvième fois le 2026-12-27. Elles suivent les entrées ci-dessous et le modèle, dans leur texte du
-  commit `3fbc6f39`. La dernière relecture par le [Validateur](../validation.md) porte sur `fd08707e` : PASS,
+  commit `771fb1b6`. La dernière relecture par le [Validateur](../validation.md) porte sur `fd08707e` : PASS,
   98 sur 100. Cette reprise n'est pas encore
   relue. Le PO accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
@@ -11,16 +11,16 @@
 
 | Epic | Incrément | Stories | S | M | L |
 |---|---|---|---|---|---|
-| [0. Fondations](0-fondations.md) | avant 1 | 10 | 0 | 4 | 6 |
+| [0. Fondations](0-fondations.md) | avant 1 | 11 | 0 | 5 | 6 |
 | [1. Titres et accès](1-titres-et-acces.md) | 1 | 37 | 0 | 23 | 14 |
 | [2. Statuts et lots](2-statuts-et-lots.md) | 1 | 11 | 1 | 3 | 7 |
 | [3. Dossier](3-dossier.md) | 1 | 14 | 0 | 6 | 8 |
 | [4. Assemblée](4-assemblee.md) | 2 | 16 | 1 | 9 | 6 |
 | [5. Comptes](5-comptes.md) | 3 | 23 | 1 | 17 | 5 |
 | [6. L'ACP dure](6-l-acp-dure.md) | 4 | 33 | 0 | 15 | 18 |
-| **Total** | | **144** | 3 | 77 | 64 |
+| **Total** | | **145** | 3 | 78 | 64 |
 
-Quatre-vingt-quatre stories se sont ajoutées aux 61 premières, et une, la 6.22, est retirée. Elles prennent un numéro libre à la fin de
+Quatre-vingt-cinq stories se sont ajoutées aux 61 premières, et une, la 6.22, est retirée. Elles prennent un numéro libre à la fin de
 leur epic : aucun autre numéro n'a bougé.
 
 - Première reprise, neuf découpes : 2.9, 4.13, 5.12, 5.13, 5.14, 6.8, 6.9, 6.10 et 6.11.
@@ -50,7 +50,8 @@ leur epic : aucun autre numéro n'a bougé.
   société, à part de 1.6), 3.9 (refuser une fiche effacée), 3.10 (effacer pendant qu'un autre geste avance), 3.11 (fiche effacée
   après une restauration), 3.12 (attendre avant de répondre à un effacement), 3.13 (ce qui retient un effacement, à part de 3.7),
   4.16 (PV qui nomme une personne effacée) et 6.31 (ordre des titulaires).
-- Neuvième reprise, douze stories : 0.8 (motifs interdits), 0.9 (mutants déclarés), 0.10 (voisins vérifiés), 1.34 (appareil
+- Neuvième reprise, treize stories : 0.8 (motifs interdits), 0.9 (mutants déclarés), 0.10 (voisins vérifiés), 0.11 (forme du
+  catalogue des mutants, à part de 0.9), 1.34 (appareil
   reconnu), 1.35 (avertissements), 1.36 (assemblée dont vient un titre), 1.37 (homonymes), 3.14 (quota et pièce altérée), 5.23
   (dette choisie), 6.32 (écriture corrective), 6.33 (corriger une vente confirmée) et 6.34 (fin de lecture du syndic
   sortant). La 6.1 dit maintenant qu'un syndic échu ne fait plus rien, sauf remettre le dossier.
@@ -64,7 +65,7 @@ Les numéros rangent les sujets, pas le travail. Voici un ordre où chaque story
 
 | Incrément | Ordre |
 |---|---|
-| Avant 1 | 0.1, 0.8, 0.2, 0.3, 0.4, 0.9, 0.5, 0.6, 0.7, 0.10 |
+| Avant 1 | 0.1, 0.8, 0.11, 0.2, 0.3, 0.4, 0.9, 0.5, 0.6, 0.7, 0.10 |
 | 1. L'ACP existe | 1.12, 1.1, 1.2, 1.3, 1.37, 1.15, 1.4, 1.34, 1.31, 1.5, 3.1, 1.6, 1.35, 1.24, 1.33, 1.23, 1.36, 1.8, 3.14, 1.7, 2.1, 2.2, 2.10, 2.4, 3.3, 3.8, 1.28, 1.16, 1.20, 1.26, 1.27, 1.9, 1.13, 1.14, 1.30, 1.19, 1.10, 1.29, 3.6, 2.5, 2.3, 2.11, 2.6, 1.18, 3.2, 1.21, 1.22, 1.32, 1.17, 1.25, 1.11, 2.7, 2.8, 2.9, 3.4, 3.7, 3.13, 3.9, 3.10, 3.11, 3.12, 3.5 |
 | 2. L'ACP décide | 4.1, 4.2, 4.15, 4.4, 4.5, 4.7, 4.6, 4.14, 4.8, 4.13, 4.9, 4.16, 4.10, 4.11, 4.3, 4.12 |
 | 3. L'ACP compte | 5.1, 5.12, 5.2, 5.3, 5.4, 5.20, 5.5, 5.16, 5.6, 5.7, 5.19, 5.8, 5.10, 5.21, 5.22, 5.13, 5.14, 5.9, 5.15, 5.17, 5.18, 5.23, 5.11 |
@@ -76,7 +77,7 @@ Clore un titre (1.24) vient avant d'en confirmer un autre (1.23). Les gestes de 
 dernière story qui en ajoute un. Une correction de titulaires (6.20) suit le constat, sa confirmation et la fin d'une
 désignation de mandataire (6.30). Chercher une personne dans toutes les ACP naît en 1.26 : 1.13, 1.14, 1.22 et 3.13 s'en servent.
 L'effacement (3.7) ne s'ouvre à personne avant 3.13, qui dit ce qui le retient.
-Les gates de motifs interdits (0.8) et de mutants (0.9) viennent tôt : ils servent à toutes les stories suivantes.
+Les gates de motifs interdits (0.8) et de mutants (0.11, puis 0.9) viennent tôt : ils servent à toutes les stories suivantes.
 L'avertissement commun (1.35) vient avant chaque acte qui en rend un, et l'écriture corrective (6.32) avant les corrections qui
 s'en servent. La pièce de remboursement (3.6) vient bien avant l'avoir rendu (5.14), et l'accord au courriel (4.15) avant de
 convoquer (4.4).
@@ -101,14 +102,14 @@ convoquer (4.4).
 ## Estimation
 
 Ce n'est qu'une estimation : rien n'a encore été mesuré. Avec le gabarit de Foyer (S = 0,5 jour, M = 0,75 jour,
-L = 1 jour), les 144 stories font 123,25 jours, et 147,9 jours avec un cinquième de réserve. On corrigera après l'epic 0,
+L = 1 jour), les 145 stories font 124 jours, et 148,8 jours avec un cinquième de réserve. On corrigera après l'epic 0,
 avec les durées réelles.
 
 | Epic | 0 | 1 | 2 | 3 | 4 | 5 | 6 | Total |
 |---|---|---|---|---|---|---|---|---|
-| Jours, sans réserve | 9 | 31,25 | 9,75 | 12,5 | 13,25 | 18,25 | 29,25 | 123,25 |
+| Jours, sans réserve | 9,75 | 31,25 | 9,75 | 12,5 | 13,25 | 18,25 | 29,25 | 124 |
 
-- **L'incrément 0 reste tenable** : dix stories et 9 jours, 10,8 avec la réserve. Il en faisait sept et 6,5. La plus incertaine est 0.9.
+- **L'incrément 0 reste tenable** : onze stories et 9,75 jours, 11,7 avec la réserve. Il en faisait sept et 6,5. La plus incertaine est 0.9.
 - **L'incrément 1 est trop gros pour un seul lot** : soixante-deux stories et 53,5 jours, 64,2 avec la réserve. Il en faisait
   cinquante-sept et 49,75. Il ne tient que coupé en étapes montrées une à une. Cette coupe n'est pas faite : elle revient au PO.
 

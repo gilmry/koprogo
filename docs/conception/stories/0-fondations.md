@@ -22,7 +22,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     aussi. Défaut à remettre : ajouter une telle dépendance.
 - **Note** : `kit-actix` à une révision fixe, domaine d'exemple retiré. Le gate `architecture` refuse un module qui
   dépend dans le mauvais sens et un cas d'usage sans accès. Son autotest pose un défaut de chaque sorte dans un
-  projet d'essai, et le voit. Les gates de motifs interdits sont en 0.8, celui des mutants en 0.9.
+  projet d'essai, et le voit. Les gates de motifs interdits sont en 0.8, ceux des mutants en 0.11 et en 0.9.
 
 ### 0.2 : Tenir le contrat d'API
 - **En tant que** développeur de l'écran, **je veux** que serveur, écran et fichier disent la même chose,
@@ -214,15 +214,16 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   - `@negative` : pour chacune des dix-huit règles de [preuves-securite.md,
     § 5](../preuves-securite.md#5-règles-de-codage-sûr) qui bloque par un outil de ces gates, un exemple qui la
     viole : le gate est rouge, et rien ne se fusionne.
-  - `@edge` : pour chaque règle locale, un exemple qui la respecte passe ; une exception écrite à côté de la ligne,
-    avec sa raison, passe et se compte, sans raison, elle est refusée ; les règles 6 et 15 montrent sans bloquer.
+  - `@edge` : pour chaque règle locale, un exemple qui la respecte passe ; la règle 8 a la sienne, un corps reçu qui
+    accepte un champ inconnu ou qui emploie `flatten` ; une exception écrite à côté de la ligne, avec sa raison,
+    passe et se compte, sans raison, elle est refusée ; les règles 6 et 15 montrent sans bloquer.
   - `@security` : l'autotest joue les deux exemples de chaque règle avant le gate ; un outil absent ou qui échoue
     rend le gate rouge, jamais vert. Défauts à remettre : retirer une règle locale ; lire un code d'erreur de
     l'outil comme un succès ; accepter une exception sans raison.
 - **Note** : décidé par délégation du PO. Cette story porte les règles de codage de toutes les suivantes. Seules les
   règles de cette liste bloquent : le reste de clippy montre. Les règles tenues par un test de la base ou du contrat
-  (3, 4, 7, 8, 10) se prouvent en 0.2, 0.3 et 0.6, et la règle 17 en 0.10. Les outils sont prévus, aucun n'a été
-  essayé.
+  (3, 4, 7, 10) se prouvent en 0.3 et 0.6, la règle 8 ici par sa règle locale et en 0.2 par le contrat, et la règle
+  17 en 0.10. Les outils sont prévus, aucun n'a été essayé.
 
 
 ### 0.9 : Jouer les mutants déclarés
@@ -230,7 +231,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   tests regardent la règle.
 - **Exigences** : ADR 0072, SEC-026
 - **Points d'API** : aucun
-- **Après** : 0.4, 0.8
+- **Après** : 0.4, 0.8, 0.11
 - **Couches** : CI, harness · **Taille** : L
 - **Écran** : aucun, un rapport.
 - **Critère** : Étant donné un défaut du catalogue posé dans une copie du code, quand le gate `mutants` joue ses
@@ -239,18 +240,18 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   - `@happy` : les mutants de 0.3 et de 0.4 sont ancrés et tués, dont un sur une migration SQL ; le rapport donne le
     commit et chaque verdict.
   - `@negative` : survivant non déclaré (code 1) ; texte à remplacer absent, ou présent deux fois (2) ; mutant qui
-    ne compile pas, test inconnu ou déjà rouge (3) ; catalogue mal formé, ou « prévu » dont la story est faite (4) ;
-    Docker absent (5) : à chaque fois, le gate est rouge et nomme le mutant.
-  - `@edge` : « à placer » dans une PR, vert et nommé, avant une étiquette de version, rouge ; survivant déclaré,
-    mais tué, rouge ; PR qui ne touche aucun fichier du catalogue, sa forme seule est vérifiée ; plus de trente
-    minutes sur une PR, rouge, et les mutants non joués sont nommés.
+    ne compile pas, test inconnu, déjà rouge ou sans fin (3) ; catalogue que 0.11 refuse, et alors rien ne se
+    compile (4) ; Docker absent (5) : à chaque fois, le gate est rouge et nomme le mutant.
+  - `@edge` : fichier remis après un mutant, les mêmes tests sont de nouveau verts ; survivant déclaré, mais tué,
+    rouge ; PR qui ne touche aucun fichier du catalogue, sa forme seule est vérifiée ; plus de trente minutes sur
+    une PR, rouge, et les mutants non joués sont nommés.
   - `@security` : un test affaibli dans une PR, code inchangé : son mutant est rejoué et survit, le gate est rouge.
     Défauts à remettre : tenir un mutant qui ne compile pas pour tué ; laisser le défaut dans le fichier après le
     passage ; sauter un mutant sans le dire.
-- **Note** : décidé par délégation du PO. L'autotest de l'[ADR 0072](../../adr/0072-mutants-declares.md) est écrit
-  ici, et joué avant le gate. Les mutants des stories 0.1 à 0.8 déjà faites s'ancrent avec elle. Chaque story
-  suivante ancre les siens dans sa propre PR. Les trente minutes sont une hypothèse : cette story en fait la
-  première mesure.
+- **Note** : décidé par délégation du PO. L'autotest de l'[ADR 0072](../../adr/0072-mutants-declares.md) est
+  complété ici, et joué avant le gate : la forme du catalogue est en 0.11. Les mutants des stories 0.1 à 0.8 déjà
+  faites s'ancrent avec elle. Chaque story suivante ancre les siens dans sa propre PR. Les trente minutes sont une
+  hypothèse : cette story en fait la première mesure.
 
 
 ### 0.10 : Parler à des voisins vérifiés
@@ -264,8 +265,8 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Critère** : Étant donné une base jointe sans chiffrement, hors du développement, quand le serveur démarre, alors
   il refuse, nomme ce voisin, et ne se dit pas prêt.
 - **Tests** :
-  - `@happy` : les cinq voisins, base, fichiers, coffre, relais de courriel et documents, sont joints chiffrés, et
-    le nom de chacun est vérifié.
+  - `@happy` : les cinq voisins, base des données, base des clés, coffre, stockage et relais de courriel, sont
+    joints chiffrés, et le nom de chacun est vérifié.
   - `@negative` : pour chaque voisin, certificat au nom d'un autre, d'une autorité inconnue, ou périmé : la liaison
     est refusée et rien n'est envoyé ; un voisin réglé sans chiffrement : le serveur et la commande refusent de
     démarrer, et nomment le voisin.
@@ -274,8 +275,35 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     développement, l'option déclarée laisse passer, et le journal le dit.
   - `@security` : l'image livrée ne contient pas l'option de développement ; le message de refus ne montre ni
     secret, ni adresse avec mot de passe. Défauts à remettre : accepter tout certificat ; vérifier l'autorité sans
-    le nom ; retomber sur une liaison en clair ; ne vérifier que la base.
+    le nom ; retomber sur une liaison en clair ; ne vérifier qu'une des deux bases.
 - **Preuves** : `nom_du_voisin_verifie`, `certificat_inconnu_refuse`, `sans_chiffrement_refus_de_demarrer`,
   `relais_sans_chiffrement` ; mutants M-SEC-030-1, M-SEC-030-2, M-SEC-030-3, M-SEC-030-4.
-- **Note** : décidé par délégation du PO. Fournir et renouveler les certificats revient à Sluis (ADR 0071) : cela se
-  prouve en recette.
+- **Note** : décidé par délégation du PO. Les documents se fabriquent dans le serveur (ADR 0064) : ce n'est pas un
+  voisin. Fournir et renouveler les certificats revient à Sluis (ADR 0071) : cela se prouve en recette.
+
+
+### 0.11 : Vérifier la forme du catalogue des mutants
+- **En tant que** relecteur, **je veux** qu'un catalogue faux ou en retard soit refusé sans rien compiler, **afin
+  de** le savoir tout de suite.
+- **Exigences** : ADR 0072, SEC-026
+- **Points d'API** : aucun
+- **Après** : 0.1
+- **Couches** : CI, harness · **Taille** : M
+- **Écran** : aucun, un rapport.
+- **Critère** : Étant donné une story qui porte la ligne « Fait » et un de ses mutants encore « prévu », quand le
+  gate lit le catalogue, alors il est rouge (code 4) et nomme ce mutant.
+- **Tests** :
+  - `@happy` : le catalogue du dépôt passe ; les mutants non joués, et ceux « à placer », sont comptés et nommés.
+  - `@negative` : un cas chacun, dans un petit projet d'essai : « prévu » sans `test_prevu` ; règle inconnue du
+    modèle ; ligne « Fait » mal formée ; « à placer » sur un mutant ancré ; identifiant en double ; sixième mutant
+    d'une exigence : à chaque fois, le gate est rouge (4) et nomme la ligne.
+  - `@edge` : « à placer » dans une PR, vert et nommé, avant une étiquette de version, rouge (4) ; règle au nom
+    composé, comme G7 bis, reconnue ; aucun fichier des faiblesses sans objet, vert ; ce fichier présent et juste,
+    ses faiblesses se comptent à part, jamais comme couvertes.
+  - `@security` : dans `cwe-sans-objet.toml`, une faiblesse qu'un mutant cite, qu'une exigence `SEC` porte, ou sans
+    `finit_si` ni un autre champ, est refusée (4). Défauts à remettre : tenir une ligne « Fait » mal formée pour une
+    story pas faite ; sauter une règle inconnue ; accepter une faiblesse sans objet qu'un mutant cite.
+- **Note** : décidé par délégation du PO, à part de 0.9. L'autotest de la forme est écrit ici, et joué avant le
+  gate. Le fichier des faiblesses sans objet n'est pas créé ici : l'[ADR 0072](../../adr/0072-mutants-declares.md)
+  attend l'outil de Foyer, et ses cas se jouent dans le projet d'essai. Le Veilleur mutants passe d'abord les
+  commentaires « # test : » du catalogue dans `test_prevu`.

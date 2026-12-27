@@ -22,7 +22,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     (`titre_insuffisant`, exemple « mandat_echu » du contrat, règle M2), et ni l'assemblée, ni les comptes, ni les
     pièces ne changent.
   - `@edge` : dernier jour du mandat, à Bruxelles, tout passe, le lendemain, non ; assemblée convoquée à temps et
-    tombée le lendemain : Bruno ne l'ouvre pas, elle demande une nouvelle convocation (6.2) ; ACP inscrite avec un
+    tombée le lendemain : Bruno ne l'ouvre pas ; Claire, syndic en fonction ce jour-là, la tient avec son propre
+    titre ; sans syndic en fonction, personne ne la tient, et il en faut une nouvelle (6.2) ; ACP inscrite avec un
     mandat déjà échu, rien ne s'ouvre à Bruno, reprise comprise ; alerte quatre-vingt-dix jours avant, pas
     quatre-vingt-onze, et aucune si le mandat suivant est déjà inscrit.
   - `@security` : la session de Bruno, ouverte avant l'échéance, ne permet plus rien ; la délégation d'Anne s'éteint
@@ -54,11 +55,11 @@ Incrément 4. Les moments où tout se perd d'habitude.
     provisoire nommé par le juge est inscrit de même, et les paiements repartent.
   - `@negative` : un second point ; un autre objet que la nomination ; Nadia, qui n'a pas convoqué, note un vote : à
     chaque fois, c'est refusé et rien n'est inscrit.
-  - `@edge` : assemblée convoquée par Bruno à temps et tombée après son mandat : personne ne la tient, Paul la
-    convoque de nouveau ; pas de conseil, le président de la dernière assemblée convoque ; aux Bornes, ni conseil,
-    ni président connu, L1 et L2 ont 200 quotités et convoquent, L1 seul, à 199, est refusé ; quorum manqué, une
-    seconde séance se tient quinze jours après, pour ce seul point ; Sofia, copropriétaire, a tenu la séance, ou
-    déposé le PV ou la requête : Rosa confirme Claire.
+  - `@edge` : assemblée convoquée par Bruno à temps et tombée après son mandat, sans syndic en fonction ce jour-là :
+    personne ne la tient, elle ne donne pas de titre, et Paul en convoque une autre ; pas de conseil, le président
+    de la dernière assemblée convoque ; aux Bornes, ni conseil, ni président connu, L1 et L2 ont 200 quotités et
+    convoquent, L1 seul, à 199, est refusé ; quorum manqué, une seconde séance se tient quinze jours après, pour ce
+    seul point ; Sofia, copropriétaire, a tenu la séance, ou déposé le PV ou la requête : Rosa confirme Claire.
   - `@security` : aucun paiement ne part ; le PV déposé, Claire n'a aucun droit tant que Sofia n'a pas confirmé ;
     avant l'envoi, Paul ne voit aucune adresse parmi les destinataires ; il ne voit plus aucun nom une fois le PV
     transmis, et ne note plus rien, même avec sa session encore ouverte ; il ne tient aucune autre assemblée ; le
@@ -238,15 +239,19 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Points d'API** : `POST /acps/{acp}/passations/{passation}/remise`
 - **Après** : 6.3, 4.9
 - **Couches** : toutes · **Taille** : M
-- **Écran** : `/acp/:id/dossier` : expliquer un manque, remettre ; remise refusée, chaque élément manquant nommé ;
-  dossier remis, dossier reçu, retard ; passation fermée.
-- **Critère** : Étant donné le dossier des sinistres absent, quand Bruno remet sans l'expliquer, alors c'est refusé,
-  et l'élément manquant est nommé.
+- **Écran** : `/acp/:id/dossier` : expliquer un manque, ou choisir une pièce déjà au dossier, remettre ; remise
+  refusée, chaque élément manquant nommé ; dossier remis, dossier reçu, retard ; passation fermée.
+- **Critère** : Étant donné le dossier des sinistres absent, quand Bruno remet le vingtième jour sans l'expliquer,
+  alors c'est refusé, et l'élément manquant est nommé (`regle_non_respectee`, exemple « element_manquant » du
+  contrat).
 - **Tests** :
-  - `@happy` : Bruno explique ce qu'il n'a jamais reçu, puis remet ; Claire lit tout, explications comprises.
-  - `@negative` : remise sans expliquer un élément qui manque (exemple « element_a_expliquer » du contrat) ; seconde
-    remise ; remise d'une passation fermée par une reconduite (`etat_change`, exemple « passation_fermee ») ; pièce
-    déposée par Bruno (`titre_insuffisant`) : à chaque fois, c'est refusé et la passation ne change pas.
+  - `@happy` : Bruno explique ce qu'il n'a jamais reçu, désigne pour un autre élément une pièce déjà au dossier,
+    puis remet ; Claire lit tout, explications comprises.
+  - `@negative` : remise incomplète au quatre-vingt-dixième jour (exemple « element_manquant »), puis au
+    quatre-vingt-onzième (exemple « element_a_expliquer ») ; pièce désignée que Bruno ne peut pas lire, refusée
+    comme une pièce inconnue ; seconde remise ; remise d'une passation fermée par une reconduite (`etat_change`,
+    exemple « passation_fermee ») ; pièce déposée par Bruno (`titre_insuffisant`) : à chaque fois, c'est refusé et
+    la passation ne change pas.
   - `@edge` : pas de successeur, le président de la dernière assemblée reçoit et lit ; remise faite le
     trente-cinquième jour, acceptée, et son retard de cinq jours se lit encore après ; deux éléments manquants, le
     refus nomme les deux ; rien ne manque, la remise passe sans explication.
@@ -1116,18 +1121,19 @@ Incrément 4. Les moments où tout se perd d'habitude.
     « lecture_finie » du contrat, règle M3) : c'est refusé et rien ne s'ouvre ; effacement demandé avant la remise
     (`regle_non_respectee`, exemple « dossier_a_remettre ») : c'est refusé, et la fiche ne change pas.
   - `@edge` : Claire inscrite entre-temps, la lecture de Bruno garde la même fin ; remise faite avant, la lecture
-    finit aussitôt ; rien ne manque après la lecture, la liste est vide et la remise passe ; effacement encore
-    refusé au quatre-vingt-onzième jour, accepté dès la remise ; remise et effacement envoyés ensemble, à deux
-    connexions : l'effacement passe après la remise, ou il est refusé ; syndic qui est une société, la même règle
-    vaut pour la personne qui la représentait ; Bruno reconduit, ou titre clos pour « erreur de saisie » : il n'a
-    pas de dossier à remettre.
+    finit aussitôt ; rien ne manque après la lecture, la liste est vide et la remise passe ; pièce désignée pour un
+    élément au quatre-vingt-dixième jour, acceptée, au quatre-vingt-onzième, refusée comme une pièce inconnue, et
+    une explication suffit ; effacement encore refusé au quatre-vingt-onzième jour, accepté dès la remise ; remise
+    et effacement envoyés ensemble, à deux connexions : l'effacement passe après la remise, ou il est refusé ;
+    syndic qui est une société, la même règle vaut pour la personne qui la représentait ; Bruno reconduit, ou titre
+    clos pour « erreur de saisie » : il n'a pas de dossier à remettre.
   - `@security` : une pièce inconnue reçoit la même réponse qu'une pièce fermée ; remise incomplète après la
-    lecture, refusée, et la lecture ne se rouvre pas ; le refus d'effacement ne nomme ni l'ACP, ni ce qui manque.
-    Défauts à remettre : compter les jours sans l'heure de Bruxelles ; rendre la forme entière après la fin ; ne
-    retenir l'effacement que pour un mandat échu ; le laisser passer dès la fin de la lecture ; rouvrir la lecture à
-    un refus.
+    lecture, refusée (exemple « element_a_expliquer »), et la lecture ne se rouvre pas ; le refus d'effacement ne
+    nomme ni l'ACP, ni ce qui manque. Défauts à remettre : compter les jours sans l'heure de Bruxelles ; rendre la
+    forme entière après la fin ; ne retenir l'effacement que pour un mandat échu ; le laisser passer dès la fin de
+    la lecture ; rouvrir la lecture à un refus.
 - **Preuves** : `lecture_fermee_apres_quatre_vingt_dix_jours`, `effacement_attend_la_remise`,
   `effacement_retenu_sans_delai` ; mutants M-R-M3-2, M-R-A5-1, M-R-A5-2.
 - **Note** : les quatre-vingt-dix jours de lecture, et la remise sans limite de temps, sont décidés par le PO le
-  2026-12-27, à confirmer par l'ASBL avant toute donnée réelle. Qu'un syndic sortant remette avant d'être effacé est
-  à confirmer par un juriste.
+  2026-12-27, à confirmer par l'ASBL avant toute donnée réelle. Bruno désigne une pièce, il n'en dépose jamais :
+  décidé par délégation du PO. Qu'un syndic sortant remette avant d'être effacé est à confirmer par un juriste.

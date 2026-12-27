@@ -1171,9 +1171,9 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/administration` : jour de l'assemblée, qui l'a convoquée, à relire sur la pièce avant de confirmer ;
   refus avec quoi faire.
-- **Critère** : Étant donné une assemblée que Bruno a convoquée et qui s'est tenue après son dernier jour, quand
-  Sofia inscrit le titre de Claire d'après ce PV, alors c'est refusé (`regle_non_respectee`, exemple
-  « assemblee_apres_le_mandat » du contrat), et aucun titre ne naît.
+- **Critère** : Étant donné une assemblée que Bruno a convoquée et qui s'est tenue après son dernier jour, sans
+  aucun syndic en fonction ce jour-là, quand Sofia inscrit le titre de Claire d'après ce PV, alors c'est refusé
+  (`regle_non_respectee`, exemple « assemblee_apres_le_mandat » du contrat), et aucun titre ne naît.
 - **Tests** :
   - `@happy` : titre d'après un PV, avec le jour et le syndic qui a convoqué ; Rosa lit les deux, les renvoie tels
     quels, et confirme.
@@ -1181,16 +1181,19 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     la même décision (exemple « titre_deja_inscrit ») ; jour ou convocateur changé à la confirmation
     (`etat_change`) : à chaque fois, c'est refusé et aucun titre ne change.
   - `@edge` : assemblée tenue le dernier jour du mandat, acceptée ; convoquée sans syndic par qui la loi le permet,
-    ou par une personne que le juge a nommée, acceptée ; tenue pendant le mandat d'un syndic provisoire qui l'a
-    convoquée, acceptée ; représentant d'une société à changer : son titre se clôt, puis un autre s'inscrit ; titre
-    sur jugement, ni jour, ni convocateur demandés.
+    ou par une personne que le juge a nommée, acceptée ; tenue le lendemain du dernier jour de Bruno, qui l'avait
+    convoquée à temps, un syndic provisoire en fonction ce jour-là, acceptée ; aucun titre de syndic plus ancien,
+    rien à comparer, acceptée ; représentant d'une société à changer : son titre se clôt, puis un autre s'inscrit ;
+    titre sur jugement, ni jour, ni convocateur demandés.
   - `@security` : l'administratrice seule lit le jour et le convocateur ; Nadia, Paul et Karim lisent le titre sans
     eux ; qui les a déclarés reste dans la trace. Défauts à remettre : ne comparer le jour qu'à l'inscription ;
-    accepter une assemblée tenue après le mandat de qui l'a convoquée ; ne plus les montrer à qui confirme ; les
-    rendre à tout lecteur du titre.
+    accepter une assemblée tenue un jour sans syndic en fonction ; ne regarder que le mandat de qui l'a convoquée ;
+    ne plus les montrer à qui confirme ; les rendre à tout lecteur du titre.
 - **Preuves** : « assemblee_apres_le_mandat », `jour_et_convocateur_montres` ; mutants M-R-M2-1, M-R-T10-3.
-- **Note** : décidé par délégation du PO, à confirmer par un juriste. Le même refus avec une assemblée tenue dans
-  KoproGo se prouve en 4.9.
+- **Note** : décidé par délégation du PO, à confirmer par un juriste. « Convoquée par un syndic » veut dire : en
+  fonction le jour de l'envoi. Un syndic échu ne convoque pas (M2). Le contrat n'a pas le jour de l'envoi : une
+  convocation envoyée par un syndic échu se voit par l'administratrice, qui compare au PV, pas par la machine. Aucun
+  test ne dit le contraire. Dans KoproGo, un syndic échu n'envoie rien et n'ouvre pas la séance : 6.1.
 
 
 ### 1.37 : Voir les homonymes avant d'inscrire

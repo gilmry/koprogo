@@ -58,3 +58,31 @@
 
 - L'incrément 1 fait 62 stories. Sa coupe en étapes revient au PO.
 - Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+# Troisième passe : finition avant la validation
+
+- **Autorisé par** : la session principale. Base : `771fb1b6`
+
+## Fait
+
+- 0.10 : les cinq voisins sont les deux bases, le coffre, le stockage et le relais de courriel.
+- 1.36, 6.1 et 6.2 : règle T10. Une assemblée tenue un jour sans syndic en fonction ne donne pas de titre. Avec un syndic provisoire ce
+  jour-là, elle est acceptée. 1.36 dit ce que la machine ne voit pas : le jour de l'envoi de la convocation.
+- **0.11, neuve** : la forme du catalogue des mutants, coupée de 0.9, avec les quatre cas de l'ADR 0072 et les faiblesses sans objet.
+- 0.8 : la règle de codage 8 a aussi sa règle locale.
+- 6.8 et 6.34 : le jour de la remise est dit, et Bruno désigne une pièce déjà au dossier, sans en déposer.
+- README : 145 stories, 124 jours, 148,8 avec la réserve.
+
+## Décidé par délégation du PO
+
+- La coupe de 0.9, la taille de 0.11 et sa place, juste après 0.8.
+
+## À reprendre par d'autres
+
+- **UX** : ranger 0.11 avec les autres stories neuves.
+- **Veilleur mutants** : passer les commentaires « # test : » du catalogue dans `test_prevu`, avant 0.11.
+  La note de M-R-M2-1 dit encore l'ancienne règle.
+
+## Pas fait
+
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
