@@ -5,7 +5,7 @@
   délégation, sauf D11 et D13 dans le premier, décidées par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
-  Le quatorzième dit ce que le PO a retiré. Le quinzième, du 2026-12-27, est décidé par délégation
+  Le quatorzième dit ce que le PO a retiré. Le quinzième et le seizième, du 2026-12-27, sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -349,3 +349,30 @@ Décidé **par délégation du PO**, pour suivre les règles du modèle du même
 | corrections de vente | un partage ou un transfert qui ne suit pas les dates corrigées |
 
 **Limite** : le contrôle prouve la forme et les calculs des exemples. Que le serveur les suive se prouvera avec le code.
+
+## Seizième amendement du 2026-12-27
+
+Décidé **par délégation du PO**, pour suivre le modèle et la sécurité du même jour. Toujours **80 points d'API**, aucune route neuve, quatorze gestes sensibles.
+
+| Sujet | Ce que le contrat dit de plus |
+|---|---|
+| Titre né d'une décision | `assemblee_le` et `convoquee_par`, à l'administratrice seule ; comparés à la confirmation ; un seul titre par décision |
+| Homonymes | 409 `homonymes_a_voir` avec les fiches ; la même demande revient avec `homonymes_vus` |
+| PV | la signature nomme le document signé ; périmé : 409 `etat_change`, « pv_perime » |
+| Passation | état « fermée », `lecture_jusqu_au`, forme réduite après la lecture, deux refus d'une remise incomplète |
+| Pièces | 409 `piece_alteree` ; part et réserve dans les raisons de `quota_atteint` ; « lecture_finie » |
+| Vente corrigée à confirmer | personnes, pièce, dates, et si une procuration change ; aucun montant |
+| Toute route qui écrit | 403 `origine_refusee`, dit une fois dans l'introduction et montré sur les trois routes de session |
+| Débit | limites par origine sur les liens, réserve par ACP |
+
+**Un avertissement lu** : la personne qui l'a lu est gardée en base. L'API ne la montre **à personne**. Qui lit l'acte lit le cas et le moment.
+
+**L'ouverture d'un accès n'a aucune route** : seule la commande du serveur s'en sert.
+
+| Contrôle | Ce qu'il voit de plus |
+|---|---|
+| passation | une forme réduite qui montre une pièce ou un nom ; une fin de lecture mal comptée |
+| titres | un titre né d'une assemblée sans son jour, ou montré à un autre rôle |
+| refus de sécurité | une route de session sans refus d'origine ; une route de fichier sans refus d'une pièce altérée |
+
+**Limite** : comme avant, le contrôle prouve la forme des exemples, pas ce que fera le serveur.

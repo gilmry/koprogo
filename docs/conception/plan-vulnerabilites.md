@@ -320,8 +320,8 @@ au moins un mutant prévu. Les 9 autres :
 |---|---|
 | 1427 | sans objet : aucun modèle d'IA dans KoproGo |
 | 94, 502 | sans objet tant qu'aucun code reçu ne s'exécute et que chaque corps se lit dans un type fermé |
-| 77, 78 | sans objet si aucun programme externe n'est lancé. L'outil de documents n'est pas choisi : à revoir avec lui |
-| 601 | sans objet si aucune adresse de retour n'est reçue après la connexion : à vérifier au squelette |
+| 77, 78 | sans objet : aucun programme externe n'est lancé, les documents se fabriquent dans le serveur ([ADR 0064](../adr/0064-socle-et-decoupage-du-noyau.md#second-amendement-du-2026-12-27)) |
+| 601 | sans objet : aucune adresse de retour n'est reçue à la connexion ([ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#vingtième-amendement-du-2026-12-27)) |
 | 89 | tenue par la compilation et une règle locale ([règles 1 et 2](preuves-securite.md#5-règles-de-codage-sûr)), pas par un essai |
 | 248 | tenue par clippy ([règle 11](preuves-securite.md#5-règles-de-codage-sûr)) |
 | 1007 | sans objet : rien ne se reconnaît à la seule forme d'un nom. Un fournisseur se compare par son numéro et son compte (SEC-011), une personne par sa fiche, et KoproGo n'affiche aucune adresse web saisie par une personne comme un lien |

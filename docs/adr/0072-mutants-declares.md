@@ -29,12 +29,13 @@ Un fichier, `tests/mutants/catalogue.toml`, au format de Foyer, avec un état de
 | Champ | Prévu | À jouer | Contenu |
 |---|---|---|---|
 | `id` | oui | oui | `M-…`, unique, jamais réutilisé |
-| `protege` | oui | oui | une seule exigence : `SEC-012`, `FR-035`, `R-C19` pour une règle du modèle, `ADR-0072` |
+| `protege` | oui | oui | une seule exigence : `SEC-012`, `FR-035`, `ADR-0072`, ou `R-` et le nom d'une règle, tel que le modèle l'écrit : `R-C19`, `R-G7 bis` |
 | `note` | oui | oui | la règle que le défaut casse, en une phrase |
 | `attendu` | `"prévu"` | `"tué"` par défaut, ou `"survivant"` | ce que le gate doit constater |
-| `story` | oui | si survivant | la story qui l'ancre, ou qui comblera le trou |
+| `story` | oui | si survivant | la story qui l'ancre, ou qui comblera le trou ; `"à placer"` si aucune ne la porte encore, à l'état prévu seulement |
 | `fichier`, `avant`, `apres` | non | oui | le défaut : `avant` se trouve une seule fois dans `fichier` |
 | `tests` | non | oui | `chemin/du/fichier.rs#nom::complet::du_test`, un ou plusieurs |
+| `test_prevu` | oui | non | le nom du test attendu. À l'ancrage, il passe dans `tests` |
 | `cwe`, `capec` | facultatif | facultatif | lus par la veille de Foyer, pas par le gate |
 
 ```toml
@@ -44,11 +45,18 @@ protege = "R-C19"
 attendu = "prévu"
 story = "6.5"
 note = "Une écriture corrective dont la somme n'est pas nulle serait inscrite."
+test_prevu = "ecriture_corrective_somme_nulle"
 ```
 
 Cet exemple montre la forme. Il ne fait pas partie du catalogue.
 
 - **Cinq au plus par exigence**, comme chez Foyer.
+- **Dans un `id`, l'espace devient un tiret** : la règle G7 bis donne `protege = "R-G7 bis"` et `id = "M-R-G7-bis-1"`. Le gate lit la liste des règles
+  dans le modèle : une règle inconnue est une erreur de forme.
+- **`test_prevu` remplace le commentaire** « # test : ». Le commentaire reste admis tant que le Veilleur mutants n'a pas repris le catalogue ; le gate écrit
+  devra lire le champ, et refuser un prévu qui ne l'a pas.
+- **« À placer » se voit.** Le gate compte ces mutants et les nomme à chaque passage, sans bloquer une PR. Il est rouge avant une étiquette de version, et dès que le
+  mutant est ancré.
 - **Un mutant peut viser une migration SQL** : politique de lignes, déclencheur, droit d'un compte. Ses tests sont ceux d'`integration`, sur un PostgreSQL jetable.
 - **Qui écrit** : le Veilleur mutants propose, l'architecte sécurité ou AppSec relit pour `SEC`, l'ingénieur de test pour le reste. La story **ancre**
   seulement : `fichier`, `avant`, `apres` fidèle à la note, `tests`. Retirer un mutant ou changer son sens repasse par qui l'a relu.
@@ -67,6 +75,8 @@ Cet exemple montre la forme. Il ne fait pas partie du catalogue.
 
 - **Le gate compare avec la déclaration, dans les deux sens.** Un survivant non déclaré est rouge. Un survivant déclaré qui est tué est rouge aussi : la ligne est à mettre à jour.
 - **Un « prévu » dont la story est faite est rouge.** C'est ce qui empêche de l'oublier.
+- **Une story est faite** quand elle porte, sous son titre, la ligne `- **Fait** : 2027-02-03, #1234`, le jour et la PR. La PR qui la finit ajoute la ligne : le gate
+  juge donc cette PR avec elle. Le gate ne lit rien d'autre, ni GitHub, ni un tableau. Une ligne mal formée est une erreur de forme.
 - **Une exigence `SEC` est tenue** si un test la cite et si au moins un de ses mutants est tué. Le rapport donne le commit où il l'a été.
 - **Un délai dépassé n'est pas un mutant tué.** Il peut venir d'une machine lente.
 
@@ -127,8 +137,30 @@ d'une règle réelle, dont un sur une migration SQL. Le format reste celui de Fo
 | nom de test qui n'existe pas ; test déjà rouge ; test sans fin | invalide, 3 |
 | `avant` absent, puis présent deux fois | orphelin, 2 |
 | « prévu » dont la story est faite | 4 |
+| « prévu » sans `test_prevu` ; règle inconnue du modèle ; ligne « Fait » mal formée | 4 |
+| « à placer » dans une PR, puis avant une étiquette, puis sur un mutant ancré | 0 et nommé, puis 4, puis 4 |
+| faiblesse sans objet qu'un mutant cite, ou sans `finit_si` | 4 |
 | test affaibli dans une PR, code inchangé | le mutant est rejoué, 1 |
 | fichier remis après un mutant | la sélection est de nouveau verte |
+
+### 6. Une faiblesse sans objet pour le projet
+
+La veille de Foyer compare le catalogue à une liste de faiblesses (CWE). Certaines ne concernent pas KoproGo. Elles se disent dans
+`tests/mutants/cwe-sans-objet.toml`, une entrée par faiblesse :
+
+| Champ | Contenu |
+|---|---|
+| `cwe` | une seule, par exemple `CWE-601` |
+| `raison` | le choix qui la rend sans objet, avec un lien vers l'ADR ou la règle |
+| `decide_par`, `le` | le rôle et le jour |
+| `finit_si` | le fait qui remet la question : « un programme externe est lancé » |
+
+- **Sans objet ne veut pas dire couverte.** Le rapport la compte à part.
+- **Refusée** si une exigence `SEC` porte cette faiblesse, si un mutant la cite, ou si un champ manque.
+- **Relue** à chaque version, et par la PR qui rend vrai son `finit_si`.
+- Une faiblesse tenue autrement que par un essai, par clippy ou par la compilation, n'est pas sans objet : elle reste dans le
+  [plan, § 8](../conception/plan-vulnerabilites.md#8-mutants-et-faiblesses-connues).
+- L'outil de Foyer ne lit pas encore ce fichier. Le lui apprendre est une demande à Foyer. D'ici là, la table du plan fait foi, et le fichier n'est pas créé.
 
 ## Alternatives écartées
 
@@ -138,6 +170,7 @@ d'une règle réelle, dont un sur une migration SQL. Le format reste celui de Fo
 | Tout le catalogue à chaque PR | le plus sûr | une compilation par mutant : la PR attendrait trop |
 | Seulement avant une version | le moins cher | un test affaibli se découvre des semaines plus tard |
 | Tous les mutants dans un seul programme, choisis au lancement | une seule compilation | du code de défaut dans le programme livré, ou deux programmes à garder égaux |
+| « Story faite » lue sur GitHub | rien à écrire | le gate dépend du réseau et d'un état hors du dépôt |
 | **Mutants touchés en PR, tout chaque semaine et avant une version (retenu)** | bloque là où le risque change | un test partagé modifié n'est vu qu'au passage complet |
 
 ## Conséquences

@@ -3,7 +3,7 @@
   "info": {
     "title": "KoproGo",
     "version": "0.1.0",
-    "description": "Contrat de la 0.1.0 : ACP de moins de vingt lots. Toutes les données sont fictives. Un objet absent et un objet d'une autre ACP donnent la même réponse 404. Tout champ inconnu est refusé. Tout ce qui s'envoie a une borne : textes, listes, nombres. Les réponses composées par le serveur n'en ont pas, sauf les pages, de cent éléments au plus ; leur taille est mesurée, 1 000 000 octets au plus avant compression, hors fichiers.",
+    "description": "Contrat de la 0.1.0 : ACP de moins de vingt lots. Toutes les données sont fictives. Un objet absent et un objet d'une autre ACP donnent la même réponse 404. Tout champ inconnu est refusé. Tout ce qui s'envoie a une borne : textes, listes, nombres. Les réponses composées par le serveur n'en ont pas, sauf les pages, de cent éléments au plus ; leur taille est mesurée, 1 000 000 octets au plus avant compression, hors fichiers. Une demande qui écrit et qui vient d'une autre origine que KoproGo est refusée sur toutes les routes, 403 « origine_refusee », avant de lire la session. Une demande envoyée trop lentement reçoit 408, sans corps lu : 5 secondes pour les en-têtes, 30 pour un corps, 300 pour une pièce. Aucune route ne reçoit une adresse où revenir après la connexion.",
     "license": {
       "name": "AGPL-3.0",
       "identifier": "AGPL-3.0-only"
@@ -92,6 +92,9 @@
               }
             }
           },
+          "403": {
+            "$ref": "#/components/responses/OrigineRefusee"
+          },
           "422": {
             "description": "Le lien ne sert plus, ou le mot de passe est refusé.",
             "content": {
@@ -179,7 +182,7 @@
             }
           }
         },
-        "description": "Trois envois, trois effets. « jeton » et « mot_de_passe » : premier accès ou mot de passe oublié. Le mot de passe est posé, les sessions ouvertes et les autres liens de la personne sont révoqués. Un nouveau mot de passe ne lève jamais le second facteur. « jeton » et « courriel_a_confirmer » : le nouveau courriel remplace l'ancien. Aucun mot de passe n'est demandé ni posé, et aucune session n'est ouverte. « courriel » seul : un nouveau lien à usage unique est envoyé si la personne est inscrite. La réponse et sa durée sont les mêmes si elle ne l'est pas. Un jeton ne sert qu'à son usage, une seule fois. Inconnu, expiré, déjà utilisé ou envoyé pour autre chose : le refus est le même, « lien_inutilisable ». Le lien est vérifié d'abord : le mot de passe n'est jugé que si le lien est bon."
+        "description": "Trois envois, trois effets. « jeton » et « mot_de_passe » : premier accès ou mot de passe oublié. Le mot de passe est posé, les sessions ouvertes et les autres liens de la personne sont révoqués. Un nouveau mot de passe ne lève jamais le second facteur. « jeton » et « courriel_a_confirmer » : le nouveau courriel remplace l'ancien. Aucun mot de passe n'est demandé ni posé, et aucune session n'est ouverte. « courriel » seul : un nouveau lien à usage unique est envoyé si la personne est inscrite. La réponse et sa durée sont les mêmes si elle ne l'est pas. Un jeton ne sert qu'à son usage, une seule fois. Inconnu, expiré, déjà utilisé ou envoyé pour autre chose : le refus est le même, « lien_inutilisable ». Le lien est vérifié d'abord : le mot de passe n'est jugé que si le lien est bon. Trente ouvertures d'un lien par quinze minutes et par origine, comptées avant de chercher le lien : au-delà, la réponse est la même pour un lien valable ou inconnu, et une autre origine ouvre encore le sien. « courriel » seul : cinq demandes par quinze minutes et par courriel, trente par origine (SEC-017)."
       }
     },
     "/api/v1/session": {
@@ -222,6 +225,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/OrigineRefusee"
           },
           "422": {
             "description": "Un champ est absent ou incorrect.",
@@ -302,6 +308,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/OrigineRefusee"
           },
           "429": {
             "$ref": "#/components/responses/TropDeDemandes"
@@ -1600,7 +1609,7 @@
           "Titres et accès"
         ],
         "summary": "Inscrire une personne, ou corriger son courriel ou son adresse tant que son compte n'est pas ouvert",
-        "description": "Cinq gestes, à l'administratrice seule. Sans « personne » : inscrire. Avec « personne » : ajouter ou remplacer le courriel de cette fiche, le retirer avec « retirer_courriel », ou corriger l'adresse postale avec « adresse ». Ces quatre gestes demandent un motif et une session de moins de quinze minutes, ouverte avec un code. L'inscription simple n'en demande pas. Un geste change une seule chose : le courriel et l'adresse ensemble, ou tout autre champ, sont refusés. Tout courriel saisi ici est « à confirmer » jusqu'à l'usage de son lien d'activation. D'ici là, seuls ce lien et son renvoi y partent, le reste part sur papier. Remplacer ou retirer annule aussitôt l'ancien lien et efface l'ancien courriel. Corriger l'adresse ne touche ni au courriel, ni à son lien. Jamais confirmé, un courriel s'efface quatre-vingt-dix jours après sa saisie. Un nouveau lien ne prolonge pas ce délai. Une fois le compte ouvert, seule la personne change son courriel et son adresse. L'annonce d'une adresse corrigée est toujours rendue ici : l'administratrice la poste elle-même, à l'ancienne et à la nouvelle adresse. Un courriel ne sert qu'à une fiche, confirmé ou non. Le titre et le code récent sont vérifiés avant tout le reste : toute autre personne reçoit le même refus, que le courriel soit connu ou non. Refusé, le geste ne change ni la fiche, ni le lien en cours (A5, S4). Fiche d'un syndic, ou du représentant d'une société syndic : le courriel ajouté, remplacé ou retiré est annoncé à tous les copropriétaires de chaque ACP où ce titre est inscrit, sans montrer le courriel (A5). Fiche d'une administratrice : aucune autre administratrice n'en change le courriel ni l'adresse, compte ouvert ou non. Seule la commande du serveur le fait (A5, S5). Fiche effacée : elle ne reçoit plus rien, et ce refus passe avant celui de la version. La personne qui revient s'inscrit de nouveau, sans « personne » : une fiche neuve, sans lien avec l'ancienne (A5).",
+        "description": "Cinq gestes, à l'administratrice seule. Sans « personne » : inscrire. Avec « personne » : ajouter ou remplacer le courriel de cette fiche, le retirer avec « retirer_courriel », ou corriger l'adresse postale avec « adresse ». Ces quatre gestes demandent un motif et une session de moins de quinze minutes, ouverte avec un code. L'inscription simple n'en demande pas. Avant d'inscrire, le serveur cherche ce nom, sans compter majuscules, accents ni espaces. S'il existe, rien n'est inscrit et le refus montre ces fiches, comme la recherche, et rien de plus. L'administratrice prend la fiche existante, ou renvoie la demande avec « homonymes_vus ». La trace garde les identifiants montrés et sa confirmation, sans aucun nom. Un geste change une seule chose : le courriel et l'adresse ensemble, ou tout autre champ, sont refusés. Tout courriel saisi ici est « à confirmer » jusqu'à l'usage de son lien d'activation. D'ici là, seuls ce lien et son renvoi y partent, le reste part sur papier. Remplacer ou retirer annule aussitôt l'ancien lien et efface l'ancien courriel. Corriger l'adresse ne touche ni au courriel, ni à son lien. Jamais confirmé, un courriel s'efface quatre-vingt-dix jours après sa saisie. Un nouveau lien ne prolonge pas ce délai. Une fois le compte ouvert, seule la personne change son courriel et son adresse. L'annonce d'une adresse corrigée est toujours rendue ici : l'administratrice la poste elle-même, à l'ancienne et à la nouvelle adresse. Un courriel ne sert qu'à une fiche, confirmé ou non. Le titre et le code récent sont vérifiés avant tout le reste : toute autre personne reçoit le même refus, que le courriel soit connu ou non. Refusé, le geste ne change ni la fiche, ni le lien en cours (A5, S4). Fiche d'un syndic, ou du représentant d'une société syndic : le courriel ajouté, remplacé ou retiré est annoncé à tous les copropriétaires de chaque ACP où ce titre est inscrit, sans montrer le courriel (A5). Fiche d'une administratrice : aucune autre administratrice n'en change le courriel ni l'adresse, compte ouvert ou non. Seule la commande du serveur le fait (A5, S5). Fiche effacée : elle ne reçoit plus rien, et ce refus passe avant celui de la version. La personne qui revient s'inscrit de nouveau, sans « personne » : une fiche neuve, sans lien avec l'ancienne (A5).",
         "x-exigences": [
           "FR-002"
         ],
@@ -1726,7 +1735,7 @@
             }
           },
           "409": {
-            "description": "Cet élément a changé depuis votre lecture.",
+            "description": "Cet élément a changé depuis votre lecture, ou une fiche porte déjà ce nom.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1737,8 +1746,31 @@
                     "summary": "Deux gestes en même temps sur la même fiche : un seul passe, un seul lien part",
                     "value": {
                       "code": "etat_change",
+                      "raison": "etat_change",
                       "message": "Cette fiche a changé depuis votre lecture. Rien n'est modifié.",
                       "action": "Cherchez de nouveau la personne, puis recommencez."
+                    }
+                  },
+                  "homonymes": {
+                    "summary": "Une fiche porte déjà ce nom. Rien n'est inscrit",
+                    "value": {
+                      "code": "homonymes_a_voir",
+                      "raison": "homonymes",
+                      "message": "Une fiche porte déjà ce nom. Rien n'est inscrit.",
+                      "action": "Prenez cette fiche si c'est la même personne. Sinon, confirmez qu'il s'agit d'une autre personne.",
+                      "regle": "A5",
+                      "champ": "nom",
+                      "homonymes": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-0000000000aa",
+                          "nature": "humain",
+                          "nom": "Claire Exemple",
+                          "commune": "Namur",
+                          "activee": true,
+                          "courriel_a_confirmer": false,
+                          "version": 1
+                        }
+                      ]
                     }
                   }
                 }
@@ -1856,7 +1888,7 @@
               "schema": {
                 "oneOf": [
                   {
-                    "$ref": "#/components/schemas/PersonneDemande"
+                    "$ref": "#/components/schemas/InscriptionDePersonne"
                   },
                   {
                     "$ref": "#/components/schemas/CourrielDeFiche"
@@ -1877,6 +1909,18 @@
                     "nom": "Claire Exemple",
                     "adresse": "Avenue du Parc 2, 1000 Bruxelles",
                     "courriel": "claire@exemple.invalid"
+                  }
+                },
+                "une_autre_personne": {
+                  "summary": "Sofia a lu l'homonyme, et confirme une autre personne",
+                  "value": {
+                    "nature": "humain",
+                    "nom": "Claire Exemple",
+                    "adresse": "Avenue du Parc 2, 1000 Bruxelles",
+                    "courriel": "claire@exemple.invalid",
+                    "homonymes_vus": [
+                      "0193f0a1-7c00-7000-8000-0000000000aa"
+                    ]
                   }
                 },
                 "ajouter": {
@@ -2067,7 +2111,7 @@
           "Titres et accès"
         ],
         "summary": "Inscrire un titre sur pièce, ou confirmer un titre préparé",
-        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot. L'administratrice n'inscrit ni ne confirme aucun titre pour elle : ni à son propre nom, même pour un lot qu'elle détient, ni quand « representant » la nomme (S3, T8). Inscrire un titre, comme le confirmer, délégation comprise, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Qui a tenu la séance, déposé son PV ou la requête de convocation, ou préparé la délégation n'inscrit ni ne confirme le titre qui en naît, avec ou sans « a_confirmer » : une autre administratrice le fait (T10). Déposer un jugement n'est pas préparer un titre. Déposer un PV d'avant l'inscription de l'ACP, ou le ROI, ne l'est pas non plus jusqu'au premier titre de syndic ; ensuite, qui l'a déposé ne confirme pas (T10). Un titre préparé ne se retouche pas : l'administratrice le confirme tel quel, ou ne le confirme pas, et il se prépare à nouveau. Un mandat voté pour plus de trois ans est préparé pour trois ans, et « fin_votee » dit ce que l'assemblée avait voté (T10, M1). Une fiche effacée ne reçoit aucun titre, préparé ou non, et ne représente aucune société : « personne » et « representant » sont vérifiés (A5). Un titre de syndic inscrit depuis un PV, sans « a_confirmer », dit le jour de l'assemblée et qui l'a convoquée. Convoquée par le syndic, elle s'est tenue au plus tard le dernier jour de son mandat, ou un autre syndic était en fonction ce jour-là : sinon le titre est refusé. Convoquée sans syndic, ou par un juge, elle reste valable après cette date (M2, M7, M8). Sans titre de syndic plus ancien, il n'y a rien à comparer. Une administratrice dépose le PV signé, une autre inscrit le titre : le syndic nommé dépose ensuite ce PV dans l'assemblée (T10, S1, G19).",
+        "description": "L'administratrice inscrit un titre, ou confirme celui qu'un PV ou une délégation a préparé, avec « a_confirmer ». Pour cela, elle lit le PV signé, et lui seul (S1). Une délégation se confirme sur ce que le titre montre. Le titre d'un copropriétaire naît de l'inscription de son lot. L'administratrice n'inscrit ni ne confirme aucun titre pour elle : ni à son propre nom, même pour un lot qu'elle détient, ni quand « representant » la nomme (S3, T8). Inscrire un titre, comme le confirmer, délégation comprise, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Qui a tenu la séance, déposé son PV ou la requête de convocation, ou préparé la délégation n'inscrit ni ne confirme le titre qui en naît, avec ou sans « a_confirmer » : une autre administratrice le fait (T10). Déposer un jugement n'est pas préparer un titre. Déposer un PV d'avant l'inscription de l'ACP, ou le ROI, ne l'est pas non plus jusqu'au premier titre de syndic ; ensuite, qui l'a déposé ne confirme pas (T10). Un titre préparé ne se retouche pas : l'administratrice le confirme tel quel, ou ne le confirme pas, et il se prépare à nouveau. Un mandat voté pour plus de trois ans est préparé pour trois ans, et « fin_votee » dit ce que l'assemblée avait voté (T10, M1). Une fiche effacée ne reçoit aucun titre, préparé ou non, et ne représente aucune société : « personne » et « representant » sont vérifiés (A5). Un titre de syndic fondé sur une décision, préparé ou non, dit le jour de l'assemblée et qui l'a convoquée, que l'administratrice a lus. S'ils ont changé depuis, rien n'est inscrit et elle relit, « etat_change ». La trace les garde, avec la personne qui les a déclarés. Une décision donne un seul titre : même personne, même nature et même jour d'assemblée, il ne s'inscrit pas deux fois (T10). Convoquée par le syndic, elle s'est tenue au plus tard le dernier jour de son mandat, ou un autre syndic était en fonction ce jour-là : sinon le titre est refusé. Convoquée sans syndic, ou par un juge, elle reste valable après cette date (M2, M7, M8). Sans titre de syndic plus ancien, il n'y a rien à comparer. Une administratrice dépose le PV signé, une autre inscrit le titre : le syndic nommé dépose ensuite ce PV dans l'assemblée (T10, S1, G19).",
         "x-exigences": [
           "FR-004",
           "FR-006",
@@ -2209,7 +2253,7 @@
             }
           },
           "422": {
-            "description": "Le mandat dépasse trois ans, l'assemblée s'est tenue après la fin du mandat du syndic qui l'avait convoquée, ou la fiche citée est effacée.",
+            "description": "Le mandat dépasse trois ans, le jour de l'assemblée ou qui l'a convoquée manque, l'assemblée s'est tenue après la fin du mandat du syndic qui l'avait convoquée, le titre est déjà inscrit, ou la fiche citée est effacée.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2248,6 +2292,27 @@
                       "action": "Vérifiez le jour et qui a convoqué. Sinon, une nouvelle assemblée se convoque sans syndic, ou le juge en nomme un.",
                       "regle": "M2",
                       "champ": "assemblee_le"
+                    }
+                  },
+                  "assemblee_non_dite": {
+                    "summary": "Le jour de l'assemblée ou qui l'a convoquée manque",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "assemblee_non_dite",
+                      "message": "Dites le jour de l'assemblée et qui l'a convoquée. Rien n'est inscrit.",
+                      "action": "Lisez-les dans le PV, puis complétez.",
+                      "regle": "T10",
+                      "champ": "assemblee_le"
+                    }
+                  },
+                  "titre_deja_inscrit": {
+                    "summary": "Le titre né de cette décision est déjà inscrit",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "titre_deja_inscrit",
+                      "message": "Le titre né de cette décision est déjà inscrit. Rien n'est inscrit de plus.",
+                      "action": "Relisez la liste des titres.",
+                      "regle": "T10"
                     }
                   }
                 }
@@ -2297,7 +2362,9 @@
                     "source": "decision",
                     "a_confirmer": "0193f0a1-7c00-7000-8000-000000000039",
                     "piece": "0193f0a1-7c00-7000-8000-000000000025",
-                    "remuneration": "forfait"
+                    "remuneration": "forfait",
+                    "assemblee_le": "2027-03-12",
+                    "convoquee_par": "syndic"
                   }
                 },
                 "depuis_un_pv": {
@@ -2365,6 +2432,8 @@
                           "fin": "2030-03-31",
                           "remuneration": "forfait",
                           "decision": "0193f0a1-7c00-7000-8000-000000000064",
+                          "assemblee_le": "2027-03-12",
+                          "convoquee_par": "syndic",
                           "piece": "0193f0a1-7c00-7000-8000-000000000025",
                           "source": "decision",
                           "a_inscrire": [
@@ -2403,6 +2472,8 @@
                           "fin_votee": "2032-03-31",
                           "remuneration": "forfait",
                           "decision": "0193f0a1-7c00-7000-8000-000000000064",
+                          "assemblee_le": "2027-03-12",
+                          "convoquee_par": "syndic",
                           "piece": "0193f0a1-7c00-7000-8000-000000000025",
                           "source": "decision",
                           "a_inscrire": [
@@ -4868,6 +4939,52 @@
                           "titulaires": [],
                           "a_constater": true,
                           "participation_suspendue": false
+                        }
+                      ]
+                    }
+                  },
+                  "correction_de_vente": {
+                    "summary": "Autre cas : Sofia, avant de confirmer la correction d'une vente. Les dates et la pièce, aucun montant",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000006",
+                          "numero": "A2",
+                          "nature": "appartement",
+                          "quotites": 160,
+                          "titulaires": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000046",
+                              "nom": "Ida Exemple",
+                              "droit": "propriete",
+                              "numerateur": 1,
+                              "denominateur": 1
+                            }
+                          ],
+                          "participation_suspendue": false,
+                          "vente": {
+                            "identifiant": "0193f0a1-7c00-7000-8000-000000000029",
+                            "etat": "acte_constate",
+                            "constat": "0193f0a1-7c00-7000-8000-0000000000e2",
+                            "acte_le": "2027-06-15",
+                            "acquereurs": [
+                              {
+                                "nom": "Ida Exemple",
+                                "droit": "propriete",
+                                "numerateur": 1,
+                                "denominateur": 1
+                              }
+                            ],
+                            "piece": "0193f0a1-7c00-7000-8000-000000000056",
+                            "correction_de_vente": true,
+                            "dates_a_confirmer": {
+                              "acte_le": "2027-06-15",
+                              "jouissance_le": "2027-07-01",
+                              "acte_inscrit_le": "2027-06-15",
+                              "jouissance_inscrite_le": "2027-06-15",
+                              "procurations_changees": false
+                            }
+                          }
                         }
                       ]
                     }
@@ -9747,7 +9864,7 @@
             }
           },
           "409": {
-            "description": "Cet élément a changé depuis votre lecture, ou un avertissement est à lire.",
+            "description": "Cet élément a changé depuis votre lecture, le PV signé porte un texte périmé, ou un avertissement est à lire.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9761,6 +9878,17 @@
                       "raison": "etat_change",
                       "message": "Cet élément a changé depuis votre lecture.",
                       "action": "Relisez-le, puis recommencez."
+                    }
+                  },
+                  "pv_perime": {
+                    "summary": "Le PV signé porte le texte d'avant une correction",
+                    "value": {
+                      "code": "etat_change",
+                      "raison": "pv_perime",
+                      "message": "Ce PV a été signé avant la dernière correction. Rien n'est déposé.",
+                      "action": "Rédigez le PV de nouveau, faites-le signer, puis déposez-le.",
+                      "regle": "G17",
+                      "champ": "document"
                     }
                   },
                   "titre_de_syndic": {
@@ -9846,6 +9974,7 @@
               },
               "example": {
                 "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                "document": "0193f0a1-7c00-7000-8000-000000000024",
                 "signataires": [
                   {
                     "personne": "0193f0a1-7c00-7000-8000-000000000002",
@@ -9863,7 +9992,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Déposer le PV signé. « document » dit quel texte a été signé. Si une présence ou un vote a été corrigé depuis cette rédaction, ou si le PV a été rédigé de nouveau, le dépôt est refusé et rien n'est gardé : aucune signature ne passe d'un texte à l'autre. Une fois le PV signé déposé, aucune erreur de séance ne se corrige plus (G17)."
       }
     },
     "/api/v1/acps/{acp}/decisions": {
@@ -16503,11 +16633,27 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Un copropriétaire ne dépose que son accord au courriel et sa requête signée.",
-                  "action": "Remettez cette pièce au syndic.",
-                  "regle": "M7"
+                "examples": {
+                  "titre_insuffisant": {
+                    "summary": "Le titre ne permet pas ce dépôt",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "raison": "titre_insuffisant",
+                      "message": "Un copropriétaire ne dépose que son accord au courriel et sa requête signée.",
+                      "action": "Remettez cette pièce au syndic.",
+                      "regle": "M7"
+                    }
+                  },
+                  "mandat_echu": {
+                    "summary": "Le mandat du syndic est fini : il ne dépose plus rien, même pour sa remise",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "raison": "mandat_echu",
+                      "message": "Votre mandat est échu depuis le 31 mars 2028 : vous ne déposez plus de pièce.",
+                      "action": "Pour remettre le dossier, expliquez ce qui manque.",
+                      "regle": "M2"
+                    }
+                  }
                 }
               }
             }
@@ -16543,7 +16689,7 @@
             }
           },
           "422": {
-            "description": "Le fichier est refusé, ou l'ACP a atteint son quota de pièces.",
+            "description": "Le fichier est refusé, ou la place manque.",
             "content": {
               "application/json": {
                 "schema": {
@@ -16577,6 +16723,26 @@
                       "raison": "quota",
                       "message": "Avec ce fichier, les pièces de cette ACP dépasseraient 5 Go.",
                       "action": "Rien n'est gardé de ce dépôt. Les autres pièces se lisent toujours. Déposez un fichier plus petit, ou prévenez l'administratrice.",
+                      "champ": "fichier"
+                    }
+                  },
+                  "part": {
+                    "summary": "La personne dépasserait sa part",
+                    "value": {
+                      "code": "quota_atteint",
+                      "raison": "part",
+                      "message": "Avec ce fichier, vos pièces dans cette ACP dépasseraient 500 Mo.",
+                      "action": "Rien n'est gardé de ce dépôt. Déposez un fichier plus petit, ou remettez-le au syndic.",
+                      "champ": "fichier"
+                    }
+                  },
+                  "reserve": {
+                    "summary": "La place qui reste est gardée au syndic et à qui tient une séance",
+                    "value": {
+                      "code": "quota_atteint",
+                      "raison": "reserve",
+                      "message": "La place manque dans cette ACP pour ce fichier.",
+                      "action": "Rien n'est gardé de ce dépôt. Remettez-le au syndic.",
                       "champ": "fichier"
                     }
                   },
@@ -16635,7 +16801,7 @@
             }
           }
         },
-        "description": "Un copropriétaire dépose son accord au courriel et sa requête signée. La personne qui tient une séance dépose les procurations et le PV de cette séance. Une ACP garde 5 000 000 000 octets de pièces au plus. Au-delà, le dépôt est refusé, et deux dépôts en même temps ne dépassent pas ce total ensemble. La pièce d'un acte de base se dépose avec la nature « statuts », par une administratrice (B2). Une pièce de nature « remboursement » est toujours privée, et KoproGo fixe qui la lit. Seul qui peut rembourser un avoir la dépose. Tout acte autre qu'un remboursement qui la cite reçoit le refus d'une pièce inconnue (C19)."
+        "description": "Un copropriétaire dépose son accord au courriel et sa requête signée. La personne qui tient une séance dépose les procurations et le PV de cette séance. Une ACP garde 5 000 000 000 octets de pièces au plus. Au-delà, le dépôt est refusé, et deux dépôts en même temps ne dépassent pas ce total ensemble. Une personne en dépose 500 000 000 au plus par ACP, sous tous ses titres. À partir de 4 000 000 000, seuls déposent encore le syndic en fonction et la personne qui tient une séance, qui n'ont pas de part. Le total, la part et la réserve se jugent ensemble, dans la transaction du dépôt : juste à la borne, c'est accepté. Une personne sortante ne dépose rien, pas même pour sa remise (M3). La pièce d'un acte de base se dépose avec la nature « statuts », par une administratrice (B2). Une pièce de nature « remboursement » est toujours privée, et KoproGo fixe qui la lit. Seul qui peut rembourser un avoir la dépose. Tout acte autre qu'un remboursement qui la cite reçoit le refus d'une pièce inconnue (C19)."
       },
       "get": {
         "operationId": "get_acps_acp_pieces",
@@ -16931,6 +17097,16 @@
                       "action": "Demandez au syndic ce qu'il vous manque pour contrôler.",
                       "regle": "C19"
                     }
+                  },
+                  "lecture_finie": {
+                    "summary": "Bruno, syndic sortant, après le quatre-vingt-dixième jour ou après sa remise",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "raison": "lecture_finie",
+                      "message": "Votre lecture du dossier est finie.",
+                      "action": "S'il vous reste une remise à déclarer, elle reste possible.",
+                      "regle": "M3"
+                    }
                   }
                 }
               }
@@ -16947,6 +17123,22 @@
                   "code": "introuvable",
                   "message": "Rien de tel dans vos ACP.",
                   "action": "Vérifiez l'adresse."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Le fichier gardé n'est plus celui qui a été déposé. Aucun octet n'en est rendu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refus"
+                },
+                "example": {
+                  "code": "piece_alteree",
+                  "message": "Cette pièce ne peut pas s'ouvrir : le fichier gardé n'est plus celui qui a été déposé.",
+                  "action": "Prévenez la personne qui tient le serveur.",
+                  "regle": "A1"
                 }
               }
             }
@@ -16983,7 +17175,7 @@
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ],
-        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5). La personne appelée à valider un acte de base lit aussi sa pièce : celle qu'une administratrice a déposée à cette fin, si elle n'a ni envoyé ni corrigé ce brouillon, et tant que l'acte attend encore sa validation. Chaque lecture laisse une trace (S1, B2). Une pièce de nature « remboursement » s'ouvre pour qui peut rembourser un avoir et, une fois l'avoir rendu, pour la personne remboursée, tant qu'elle a un titre. Tout autre lecteur des comptes, conseil, commissaire et comptable externe compris, reçoit « iban_reserve », quel que soit le compte. Pour toute autre personne : 404, comme une pièce inconnue (C19, T9)."
+        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5). La personne appelée à valider un acte de base lit aussi sa pièce : celle qu'une administratrice a déposée à cette fin, si elle n'a ni envoyé ni corrigé ce brouillon, et tant que l'acte attend encore sa validation. Chaque lecture laisse une trace (S1, B2). Une pièce de nature « remboursement » s'ouvre pour qui peut rembourser un avoir et, une fois l'avoir rendu, pour la personne remboursée, tant qu'elle a un titre. Tout autre lecteur des comptes, conseil, commissaire et comptable externe compris, reçoit « iban_reserve », quel que soit le compte. Pour toute autre personne : 404, comme une pièce inconnue (C19, T9). Avant de rendre le fichier, le serveur compare son empreinte à celle gardée au dépôt : différente, il n'en rend rien (A1). Un syndic sortant ouvre les pièces de sa passation jusqu'au quatre-vingt-dixième jour, et aucune ensuite, même par un lien direct (M3)."
       }
     },
     "/api/v1/acps/{acp}/preuve": {
@@ -17515,11 +17707,18 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Passation"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Passation"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PassationApresLecture"
+                    }
+                  ]
                 },
                 "examples": {
                   "ouverte": {
-                    "summary": "Deux éléments manquent",
+                    "summary": "Bruno, syndic sortant : deux éléments manquent",
                     "value": {
                       "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
                       "sortant": {
@@ -17531,6 +17730,7 @@
                         "nom": "Claire Exemple"
                       },
                       "echeance": "2027-04-30",
+                      "lecture_jusqu_au": "2027-06-29",
                       "en_retard": false,
                       "etat": "ouverte",
                       "elements": [
@@ -18106,6 +18306,156 @@
                         }
                       ]
                     }
+                  },
+                  "apres_la_lecture": {
+                    "summary": "Autre cas : Bruno, au quatre-vingt-onzième jour, sans remise",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
+                      "echeance": "2027-04-30",
+                      "en_retard": true,
+                      "etat": "ouverte",
+                      "manquants": [
+                        "sinistres",
+                        "litiges"
+                      ]
+                    }
+                  },
+                  "apres_la_lecture_rien_ne_manque": {
+                    "summary": "Autre cas : au quatre-vingt-onzième jour, rien ne manque",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
+                      "echeance": "2027-04-30",
+                      "en_retard": true,
+                      "etat": "ouverte",
+                      "manquants": []
+                    }
+                  },
+                  "fermee": {
+                    "summary": "Autre cas : Bruno est reconduit, il n'y a plus rien à déclarer",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
+                      "sortant": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      "echeance": "2027-04-30",
+                      "en_retard": false,
+                      "etat": "fermee",
+                      "elements": [
+                        {
+                          "element": "statuts",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                              "nom": "acte-de-base.pdf",
+                              "nature": "statuts"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "reglement_ordre_interieur",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                              "nom": "reglement-interieur.pdf",
+                              "nature": "reglement_ordre_interieur"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "proces_verbaux",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                              "nom": "pv-2027-03-12.pdf",
+                              "nature": "proces_verbal"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "registre_des_decisions",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000086",
+                              "nom": "registre-des-decisions.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "comptes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "releves_bancaires",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000083",
+                              "nom": "releves-bancaires-2027.pdf",
+                              "nature": "releve_bancaire"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "contrats",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000073",
+                              "nom": "contrat-nettoyage.pdf",
+                              "nature": "contrat"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "assurances",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000088",
+                              "nom": "assurance-immeuble.pdf",
+                              "nature": "assurance"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "sinistres",
+                          "pieces": []
+                        },
+                        {
+                          "element": "litiges",
+                          "pieces": []
+                        },
+                        {
+                          "element": "participants",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000089",
+                              "nom": "liste-des-participants.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "affectation_des_sommes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        }
+                      ],
+                      "manquants": [
+                        "sinistres",
+                        "litiges"
+                      ]
+                    }
                   }
                 }
               }
@@ -18190,7 +18540,7 @@
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ],
-        "description": "L'identifiant se lit dans « /acps/{acp} » pour l'ACP, dans « /moi » pour le syndic sortant."
+        "description": "L'identifiant se lit dans « /acps/{acp} » pour l'ACP, dans « /moi » pour le syndic sortant. Le syndic sortant lit la passation entière jusqu'au quatre-vingt-dixième jour après son dernier jour, puis seulement la sorte de ce qui manque et la date limite. Un successeur n'y change rien. Une fois la remise déclarée, il ne lit plus rien à ce titre (T3, M3, M6)."
       }
     },
     "/api/v1/acps/{acp}/passations/{passation}/remise": {
@@ -18209,135 +18559,158 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Passation"
-                },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
-                  "sortant": {
-                    "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                    "nom": "Bruno Exemple"
-                  },
-                  "destinataire": {
-                    "personne": "0193f0a1-7c00-7000-8000-000000000034",
-                    "nom": "Claire Exemple"
-                  },
-                  "echeance": "2027-04-30",
-                  "remise_le": "2027-04-20T10:00:00+02:00",
-                  "en_retard": false,
-                  "etat": "remise",
-                  "elements": [
+                  "oneOf": [
                     {
-                      "element": "statuts",
-                      "pieces": [
-                        {
-                          "piece": "0193f0a1-7c00-7000-8000-000000000072",
-                          "nom": "acte-de-base.pdf",
-                          "nature": "statuts"
-                        }
-                      ]
+                      "$ref": "#/components/schemas/Passation"
                     },
                     {
-                      "element": "reglement_ordre_interieur",
-                      "pieces": [
-                        {
-                          "piece": "0193f0a1-7c00-7000-8000-000000000057",
-                          "nom": "reglement-interieur.pdf",
-                          "nature": "reglement_ordre_interieur"
-                        }
-                      ]
-                    },
-                    {
-                      "element": "proces_verbaux",
-                      "pieces": [
-                        {
-                          "piece": "0193f0a1-7c00-7000-8000-000000000025",
-                          "nom": "pv-2027-03-12.pdf",
-                          "nature": "proces_verbal"
-                        }
-                      ]
-                    },
-                    {
-                      "element": "registre_des_decisions",
-                      "pieces": [
-                        {
-                          "piece": "0193f0a1-7c00-7000-8000-000000000086",
-                          "nom": "registre-des-decisions.pdf",
-                          "nature": "autre"
-                        }
-                      ]
-                    },
-                    {
-                      "element": "comptes",
-                      "pieces": [
-                        {
-                          "piece": "0193f0a1-7c00-7000-8000-000000000087",
-                          "nom": "comptes-2027.pdf",
-                          "nature": "autre"
-                        }
-                      ]
-                    },
-                    {
-                      "element": "releves_bancaires",
-                      "pieces": [
-                        {
-                          "piece": "0193f0a1-7c00-7000-8000-000000000083",
-                          "nom": "releves-bancaires-2027.pdf",
-                          "nature": "releve_bancaire"
-                        }
-                      ]
-                    },
-                    {
-                      "element": "contrats",
-                      "pieces": [
-                        {
-                          "piece": "0193f0a1-7c00-7000-8000-000000000073",
-                          "nom": "contrat-nettoyage.pdf",
-                          "nature": "contrat"
-                        }
-                      ]
-                    },
-                    {
-                      "element": "assurances",
-                      "pieces": [
-                        {
-                          "piece": "0193f0a1-7c00-7000-8000-000000000088",
-                          "nom": "assurance-immeuble.pdf",
-                          "nature": "assurance"
-                        }
-                      ]
-                    },
-                    {
-                      "element": "sinistres",
-                      "pieces": [],
-                      "explication": "Jamais reçu du syndic précédent."
-                    },
-                    {
-                      "element": "litiges",
-                      "pieces": [],
-                      "explication": "Aucun litige en cours."
-                    },
-                    {
-                      "element": "participants",
-                      "pieces": [
-                        {
-                          "piece": "0193f0a1-7c00-7000-8000-000000000089",
-                          "nom": "liste-des-participants.pdf",
-                          "nature": "autre"
-                        }
-                      ]
-                    },
-                    {
-                      "element": "affectation_des_sommes",
-                      "pieces": [
-                        {
-                          "piece": "0193f0a1-7c00-7000-8000-000000000087",
-                          "nom": "comptes-2027.pdf",
-                          "nature": "autre"
-                        }
-                      ]
+                      "$ref": "#/components/schemas/PassationApresLecture"
                     }
-                  ],
-                  "manquants": []
+                  ]
+                },
+                "examples": {
+                  "remise": {
+                    "summary": "Le dossier est remis, dans les temps",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
+                      "sortant": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      "destinataire": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000034",
+                        "nom": "Claire Exemple"
+                      },
+                      "echeance": "2027-04-30",
+                      "remise_le": "2027-04-20T10:00:00+02:00",
+                      "en_retard": false,
+                      "etat": "remise",
+                      "elements": [
+                        {
+                          "element": "statuts",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                              "nom": "acte-de-base.pdf",
+                              "nature": "statuts"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "reglement_ordre_interieur",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                              "nom": "reglement-interieur.pdf",
+                              "nature": "reglement_ordre_interieur"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "proces_verbaux",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                              "nom": "pv-2027-03-12.pdf",
+                              "nature": "proces_verbal"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "registre_des_decisions",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000086",
+                              "nom": "registre-des-decisions.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "comptes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "releves_bancaires",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000083",
+                              "nom": "releves-bancaires-2027.pdf",
+                              "nature": "releve_bancaire"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "contrats",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000073",
+                              "nom": "contrat-nettoyage.pdf",
+                              "nature": "contrat"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "assurances",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000088",
+                              "nom": "assurance-immeuble.pdf",
+                              "nature": "assurance"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "sinistres",
+                          "pieces": [],
+                          "explication": "Jamais reçu du syndic précédent."
+                        },
+                        {
+                          "element": "litiges",
+                          "pieces": [],
+                          "explication": "Aucun litige en cours."
+                        },
+                        {
+                          "element": "participants",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000089",
+                              "nom": "liste-des-participants.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "affectation_des_sommes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        }
+                      ],
+                      "manquants": []
+                    }
+                  },
+                  "apres_la_lecture": {
+                    "summary": "Autre cas : remis au cent-vingtième jour, sans rien relire",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
+                      "echeance": "2027-04-30",
+                      "remise_le": "2027-07-29T10:00:00+02:00",
+                      "en_retard": true,
+                      "etat": "remise",
+                      "manquants": []
+                    }
+                  }
                 }
               }
             }
@@ -18390,38 +18763,76 @@
             }
           },
           "409": {
-            "description": "Cet élément a changé depuis votre lecture.",
+            "description": "Cet élément a changé depuis votre lecture, ou la passation est fermée.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "etat_change",
-                  "message": "Cet élément a changé depuis votre lecture.",
-                  "action": "Relisez-le, puis recommencez."
+                "examples": {
+                  "etat_change": {
+                    "summary": "Changé depuis la lecture",
+                    "value": {
+                      "code": "etat_change",
+                      "raison": "etat_change",
+                      "message": "Cet élément a changé depuis votre lecture.",
+                      "action": "Relisez-le, puis recommencez."
+                    }
+                  },
+                  "passation_fermee": {
+                    "summary": "La même personne a repris un titre de syndic",
+                    "value": {
+                      "code": "etat_change",
+                      "raison": "passation_fermee",
+                      "message": "Vous êtes de nouveau syndic de cette ACP : il n'y a plus de dossier à remettre.",
+                      "action": "Rien à faire.",
+                      "regle": "M6"
+                    }
+                  }
                 }
               }
             }
           },
           "422": {
-            "description": "Un élément au moins n'a ni pièce ni explication. Le refus les nomme tous.",
+            "description": "Un élément au moins n'a ni pièce ni explication. Rien n'est déclaré. Le refus dit la sorte de chacun, sans aucun contenu.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "regle_non_respectee",
-                  "message": "Il manque deux éléments, sans explication : les sinistres et les litiges.",
-                  "regle": "M6",
-                  "article": "3.89 § 5, 7°",
-                  "action": "Joignez une pièce, ou expliquez ce qui manque, pour chacun.",
-                  "champ": "elements",
-                  "elements": [
-                    "sinistres",
-                    "litiges"
-                  ]
+                "examples": {
+                  "element_manquant": {
+                    "summary": "Deux éléments n'ont ni pièce ni explication",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Il manque deux éléments, sans explication : les sinistres et les litiges.",
+                      "regle": "M6",
+                      "article": "3.89 § 5, 7°",
+                      "action": "Joignez une pièce, ou expliquez ce qui manque, pour chacun.",
+                      "champ": "elements",
+                      "elements": [
+                        "sinistres",
+                        "litiges"
+                      ],
+                      "raison": "element_manquant"
+                    }
+                  },
+                  "element_a_expliquer": {
+                    "summary": "Le même refus après le quatre-vingt-dixième jour : seule une explication est possible",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "message": "Il manque deux éléments, sans explication : les sinistres et les litiges.",
+                      "regle": "M6",
+                      "article": "3.89 § 5, 7°",
+                      "action": "Expliquez ce qui manque, pour chacun.",
+                      "champ": "elements",
+                      "elements": [
+                        "sinistres",
+                        "litiges"
+                      ],
+                      "raison": "element_a_expliquer"
+                    }
+                  }
                 }
               }
             }
@@ -18485,7 +18896,7 @@
             }
           }
         },
-        "description": "Refusée, elle nomme chaque élément qui n'a ni pièce ni explication, dans « elements », et rien n'est remis (M6). La remise reste ouverte au syndic sortant jusqu'à ce qu'il la déclare, même après trente jours et même si le suivant est en fonction, que son mandat soit échu, révoqué ou terminé par une démission (M3). Un élément sans pièce se remet avec une explication : la remise est donc toujours possible."
+        "description": "Refusée, elle nomme chaque élément qui n'a ni pièce ni explication, dans « elements », et rien n'est remis (M6). La remise reste ouverte au syndic sortant jusqu'à ce qu'il la déclare, même après trente jours et même si le suivant est en fonction, que son mandat soit échu, révoqué ou terminé par une démission (M3). Un élément sans pièce se remet avec une explication : la remise est donc toujours possible. Une personne sortante ne dépose aucune pièce : « pieces » ne cite que des pièces déjà dans l'ACP et qu'elle peut lire. Toute autre reçoit le refus d'une pièce inconnue. À partir du quatre-vingt-onzième jour, elle n'en lit plus aucune : elle explique, puis déclare. Le refus ne rouvre pas la lecture. Reconduite, elle n'a plus rien à déclarer, « passation_fermee » (M3, M6)."
       }
     },
     "/api/v1/acps/{acp}/ventes": {
@@ -20512,7 +20923,7 @@
           "Dossier"
         ],
         "summary": "Lire un dossier par lien signé",
-        "description": "Sans « piece » : le dossier. Avec : une pièce de ce dossier, et d'aucun autre. Chaque ouverture est inscrite. Le chemin porte le jeton : le serveur et l'entrée le masquent dans leurs journaux, erreurs comprises. La réponse n'est jamais gardée en cache. Un lien inconnu, expiré ou retiré donne la même réponse 404 (C7).",
+        "description": "Sans « piece » : le dossier. Avec : une pièce de ce dossier, et d'aucun autre. Chaque ouverture est inscrite. Le chemin porte le jeton : le serveur et l'entrée le masquent dans leurs journaux, erreurs comprises. La réponse n'est jamais gardée en cache. Un lien inconnu, expiré ou retiré donne la même réponse 404 (C7). L'empreinte de chaque pièce est comparée avant de la rendre. Trente ouvertures par quinze minutes et par origine, comptées avant de chercher le lien : au-delà, la réponse est la même pour un lien valable ou inconnu, et une autre origine ouvre encore le sien (SEC-017).",
         "x-exigences": [
           "FR-015",
           "FR-043"
@@ -20629,6 +21040,21 @@
                   "code": "introuvable",
                   "message": "Ce lien ne s'ouvre pas, ou plus.",
                   "action": "Demandez un nouveau lien au syndic."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Le fichier gardé n'est plus celui qui a été déposé. Aucun octet n'en est rendu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refus"
+                },
+                "example": {
+                  "code": "piece_alteree",
+                  "message": "Cette pièce ne peut pas s'ouvrir : le fichier gardé n'est plus celui qui a été déposé.",
+                  "action": "Prévenez la personne qui tient le serveur."
                 }
               }
             }
@@ -20760,12 +21186,12 @@
           "code": {
             "type": "string",
             "example": "titre_insuffisant",
-            "description": "« second_facteur_requis » : ce titre valide, paie ou appelle, ou la personne est syndic ou administratrice. « code_recent_requis » : geste sensible, et la connexion a plus de quinze minutes. On se reconnecte, avec son code, ou son mot de passe si on n'a pas de second facteur, puis on recommence. « trop_d_essais » : trop de mots de passe, de codes ou de liens essayés. « trop_de_demandes » : trop de demandes en une minute, pour la personne ou pour l'ACP. « quota_atteint » : les pièces de l'ACP dépasseraient leur total permis. « avertissement_a_lire » : l'acte est permis, mais un point n'est pas tranché. Rien n'est inscrit. L'écran montre « avertissement ». Pour continuer, on renvoie la même demande, avec la même clé d'idempotence et « avertissement_lu ». Pour renoncer, on ne renvoie rien."
+            "description": "« second_facteur_requis » : ce titre valide, paie ou appelle, ou la personne est syndic ou administratrice. « code_recent_requis » : geste sensible, et la connexion a plus de quinze minutes. On se reconnecte, avec son code, ou son mot de passe si on n'a pas de second facteur, puis on recommence. « trop_d_essais » : trop de mots de passe, de codes ou de liens essayés. « trop_de_demandes » : trop de demandes en une minute, pour la personne ou pour l'ACP. « quota_atteint » : la place manque pour cette pièce, dans l'ACP, dans la part de la personne ou avant la réserve ; « raison » dit laquelle, jamais qui a déposé quoi. « homonymes_a_voir » : une fiche porte déjà ce nom, rien n'est inscrit. « piece_alteree » : le fichier gardé n'est plus celui qui a été déposé, rien n'en est rendu. « origine_refusee » : la demande ne vient pas de KoproGo. « avertissement_a_lire » : l'acte est permis, mais un point n'est pas tranché. Rien n'est inscrit. L'écran montre « avertissement ». Pour continuer, on renvoie la même demande, avec la même clé d'idempotence et « avertissement_lu ». Pour renoncer, on ne renvoie rien."
           },
           "raison": {
             "type": "string",
             "example": "mandat_echu",
-            "description": "Laquelle des causes de ce refus. Un mot stable, présent dès qu'un même statut a plusieurs causes sur la route : l'écran s'y fie, jamais au texte du message. C'est le nom de l'exemple. « fiche_effacee » : partout où un geste donnerait un titre, un lot, une désignation ou une coordonnée à une personne dont la fiche est effacée (A5). « mandat_echu » : partout où un geste demande un syndic en fonction et que le mandat est fini. Le refus dit depuis quand. Seule la remise du dossier reste ouverte (M2, M3)."
+            "description": "Laquelle des causes de ce refus. Un mot stable, présent dès qu'un même statut a plusieurs causes sur la route : l'écran s'y fie, jamais au texte du message. C'est le nom de l'exemple. « fiche_effacee » : partout où un geste donnerait un titre, un lot, une désignation ou une coordonnée à une personne dont la fiche est effacée (A5). « mandat_echu » : partout où un geste demande un syndic en fonction et que le mandat est fini. Le refus dit depuis quand. Seule la remise du dossier reste ouverte (M2, M3). « lecture_finie » : le syndic sortant ne lit plus le dossier après 90 jours. Le refus est le même pour toute pièce, connue ou non (M3)."
           },
           "message": {
             "type": "string",
@@ -20820,7 +21246,7 @@
               ],
               "example": "sinistres"
             },
-            "description": "À la remise d'un dossier : chaque élément sans pièce ni explication, dans l'ordre de la liste (M6). Au dossier d'une vente, les informations ou les relevés qui manquent (C7)."
+            "description": "À la remise d'un dossier : chaque élément sans pièce ni explication, dans l'ordre de la liste (M6). Sa sorte seule, jamais un nom de pièce. Au dossier d'une vente, les informations ou les relevés qui manquent (C7)."
           },
           "avertissement": {
             "allOf": [
@@ -20829,9 +21255,16 @@
               }
             ],
             "description": "Présent avec le code « avertissement_a_lire », et lui seul."
+          },
+          "homonymes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonneTrouvee"
+            },
+            "description": "Présent avec le code « homonymes_a_voir », et lui seul. Les fiches qui portent déjà ce nom, telles que la recherche les rend à l'administratrice, avec leur commune. Une fiche effacée n'y est jamais (A5)."
           }
         },
-        "description": "Tout refus dit pourquoi et quoi faire. Un refus 403 cite toujours sa règle, sauf s'il ne demande qu'un second facteur ou un code récent. Un refus 404 ne dit jamais si l'objet existe."
+        "description": "Tout refus dit pourquoi et quoi faire. Un refus 403 cite toujours sa règle, sauf s'il ne demande qu'un second facteur ou un code récent, ou si l'origine est refusée. Un refus 404 ne dit jamais si l'objet existe."
       },
       "Cree": {
         "type": "object",
@@ -21129,6 +21562,22 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000008"
           },
+          "assemblee_le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-03-12",
+            "description": "Le jour de l'assemblée qui a décidé. Montré à la seule administratrice, pour un titre de syndic « à confirmer » fondé sur une décision, avant qu'elle confirme (T10)."
+          },
+          "convoquee_par": {
+            "type": "string",
+            "enum": [
+              "syndic",
+              "sans_syndic",
+              "juge"
+            ],
+            "example": "syndic",
+            "description": "Qui a convoqué cette assemblée : le syndic, les personnes que la règle M7 désigne, ou un juge. Montré à la seule administratrice, pour un titre de syndic « à confirmer » fondé sur une décision, avant qu'elle confirme (T10)."
+          },
           "piece": {
             "type": "string",
             "format": "uuid",
@@ -21169,7 +21618,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000028",
-            "description": "La passation que ce syndic doit remettre. Son titre clos reste visible dans « /moi » tant qu'elle est ouverte."
+            "description": "La passation que ce syndic doit remettre. Son titre clos reste visible dans « /moi » tant qu'elle est ouverte, sans limite de temps. Absente une fois la remise déclarée, ou si la même personne reprend un titre de syndic de l'ACP (M3, M6)."
           },
           "preuves_manquantes": {
             "type": "array",
@@ -21711,6 +22160,64 @@
           }
         }
       },
+      "InscriptionDePersonne": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nature",
+          "nom",
+          "adresse"
+        ],
+        "properties": {
+          "nature": {
+            "type": "string",
+            "enum": [
+              "humain",
+              "societe"
+            ],
+            "example": "humain"
+          },
+          "nom": {
+            "type": "string",
+            "example": "Claire Exemple",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "adresse": {
+            "type": "string",
+            "example": "Avenue du Parc 2, 1000 Bruxelles",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "courriel": {
+            "type": "string",
+            "example": "claire@exemple.invalid",
+            "format": "email",
+            "description": "Absent : la personne est inscrite sans compte et reçoit tout sur papier. Présent : il est « à confirmer » jusqu'à l'usage de son lien d'activation. Un syndic s'inscrit avec un courriel, même à confirmer ; ensuite, il peut ne plus en avoir (A5).",
+            "minLength": 1,
+            "maxLength": 254
+          },
+          "numero_entreprise": {
+            "type": "string",
+            "example": "0123.456.749",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "homonymes_vus": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-000000000002"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true,
+            "description": "Les fiches montrées par « homonymes_a_voir ». Les renvoyer confirme qu'il s'agit d'une autre personne. Un homonyme inscrit entre-temps est montré à son tour. Un identifiant qui n'est pas en cause est ignoré, et n'entre pas dans la trace."
+          }
+        },
+        "description": "Inscrire une personne. Si une fiche porte déjà ce nom, sans compter majuscules, accents ni espaces, rien n'est inscrit : « homonymes_a_voir » les montre (A5)."
+      },
       "CourrielDeFiche": {
         "type": "object",
         "additionalProperties": false,
@@ -22113,7 +22620,7 @@
             "type": "string",
             "format": "date",
             "example": "2027-03-12",
-            "description": "Le jour de l'assemblée, lu dans le PV. Exigé pour un titre de syndic fondé sur une décision, sans « a_confirmer »."
+            "description": "Le jour de l'assemblée, lu dans le PV ou avec le titre préparé. Exigé pour tout titre de syndic fondé sur une décision. Avec « a_confirmer », il est comparé à celui du titre préparé : s'il a changé, « etat_change »."
           },
           "convoquee_par": {
             "type": "string",
@@ -22123,7 +22630,7 @@
               "juge"
             ],
             "example": "syndic",
-            "description": "Qui a convoqué cette assemblée, lu dans le PV. « sans_syndic » : les personnes que la règle M7 désigne. « juge » : un juge, ou la personne qu'il a nommée. Exigé avec « assemblee_le »."
+            "description": "Qui a convoqué cette assemblée, lu dans le PV. « sans_syndic » : les personnes que la règle M7 désigne. « juge » : un juge, ou la personne qu'il a nommée. Exigé avec « assemblee_le », et comparé de même."
           }
         }
       },
@@ -24463,7 +24970,8 @@
           "document": {
             "type": "string",
             "format": "uuid",
-            "example": "0193f0a1-7c00-7000-8000-000000000024"
+            "example": "0193f0a1-7c00-7000-8000-000000000024",
+            "description": "Le texte rédigé, à signer. Une correction faite avant la signature le périme : le PV se rédige de nouveau, avec un autre identifiant (G17). À renvoyer avec le PV signé."
           },
           "transmettre_avant_le": {
             "type": "string",
@@ -24535,6 +25043,7 @@
         "additionalProperties": false,
         "required": [
           "piece",
+          "document",
           "signataires"
         ],
         "properties": {
@@ -24542,6 +25051,12 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000025"
+          },
+          "document": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000024",
+            "description": "Le texte que la pièce porte signé : « document » du PV rédigé. Une correction, puis une nouvelle rédaction, donnent un autre document : l'ancien est refusé, « pv_perime » (G17)."
           },
           "signataires": {
             "type": "array",
@@ -27006,6 +27521,12 @@
             "format": "date",
             "description": "Trente jours après la fin du mandat (M6)."
           },
+          "lecture_jusqu_au": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-06-29",
+            "description": "Le dernier jour où le syndic sortant lit ce dossier : quatre-vingt-dix jours après la fin de son mandat. Montré à lui seul, tant que la remise n'est pas déclarée (M3)."
+          },
           "remise_le": {
             "type": "string",
             "format": "date-time",
@@ -27014,16 +27535,18 @@
           },
           "en_retard": {
             "type": "boolean",
-            "description": "Vrai si l'échéance est passée sans remise, ou si la remise est venue après elle. Il se lit encore après la remise (M6).",
+            "description": "Vrai si l'échéance est passée sans remise, ou si la remise est venue après elle. Il se lit encore après la remise (M6). Toujours faux si « etat » vaut « fermee ».",
             "example": false
           },
           "etat": {
             "type": "string",
             "enum": [
               "ouverte",
-              "remise"
+              "remise",
+              "fermee"
             ],
-            "example": "ouverte"
+            "example": "ouverte",
+            "description": "« fermee » : la même personne a repris un titre de syndic de l'ACP avant la remise. Il n'y a plus rien à déclarer (M6)."
           },
           "elements": {
             "type": "array",
@@ -27060,6 +27583,73 @@
             },
             "description": "La liste des participants, sans coordonnées. Montrée à la seule personne qui présidait la dernière assemblée et qui reçoit le dossier, sans syndic suivant. Absente pour tout autre lecteur, et dès qu'un syndic est en fonction. Pour une adresse : la convocation à poster (M21), ou la demande de la liste, avec un lot (B9). (Décidé par délégation du PO, à relire par le PO)"
           }
+        },
+        "description": "La passation entière. Le syndic sortant la lit jusqu'au quatre-vingt-dixième jour après son dernier jour, à l'heure de Bruxelles, et plus une fois la remise déclarée. Ensuite, il ne reçoit que « PassationApresLecture » (M3, M6)."
+      },
+      "PassationApresLecture": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Ce que le syndic sortant lit à partir du quatre-vingt-onzième jour, sans remise, et la réponse à sa remise déclarée après ce jour. Ni pièce, ni nom de pièce, ni élément complet, ni explication déjà écrite, ni nom de personne (M3, M6).",
+        "required": [
+          "identifiant",
+          "echeance",
+          "en_retard",
+          "etat",
+          "manquants"
+        ],
+        "properties": {
+          "identifiant": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000028"
+          },
+          "echeance": {
+            "type": "string",
+            "example": "2027-04-30",
+            "format": "date",
+            "description": "Trente jours après la fin du mandat (M6)."
+          },
+          "en_retard": {
+            "type": "boolean",
+            "example": true,
+            "description": "Toujours vrai : l'échéance est passée."
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "ouverte",
+              "remise"
+            ],
+            "example": "ouverte"
+          },
+          "remise_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-07-29T10:00:00+02:00",
+            "description": "Le moment de la remise. Présent dans la seule réponse à la remise."
+          },
+          "manquants": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "statuts",
+                "reglement_ordre_interieur",
+                "proces_verbaux",
+                "registre_des_decisions",
+                "comptes",
+                "releves_bancaires",
+                "contrats",
+                "assurances",
+                "sinistres",
+                "litiges",
+                "participants",
+                "affectation_des_sommes"
+              ],
+              "example": "sinistres"
+            },
+            "description": "La sorte de chaque élément sans pièce ni explication. Vide si rien ne manque : la remise se déclare alors telle quelle."
+          }
         }
       },
       "RemiseDemande": {
@@ -27074,8 +27664,7 @@
             "items": {
               "$ref": "#/components/schemas/ElementDossier"
             },
-            "minItems": 1,
-            "description": "Ce que le sortant ajoute. Un élément attendu, sans pièce ni explication, bloque la remise.",
+            "description": "Ce que la personne sortante ajoute : une pièce déjà dans l'ACP, ou une explication. Un élément attendu, sans pièce ni explication, bloque la remise. Liste vide si rien ne manque.",
             "maxItems": 200
           }
         }
@@ -28695,12 +29284,13 @@
           "dates_a_confirmer": {
             "type": "object",
             "additionalProperties": false,
-            "description": "Pour la correction d'une vente confirmée, jusqu'à sa confirmation : les bonnes dates, et celles inscrites. Montré au syndic et à l'administratrice seuls (C8).",
+            "description": "Pour la correction d'une vente confirmée, jusqu'à sa confirmation : les bonnes dates, celles inscrites, et si une procuration change. Montré au syndic et à l'administratrice seuls. L'administratrice n'y lit ni montant, ni motif, ni aperçu du calcul, ni l'avertissement montré au syndic (C8, S1).",
             "required": [
               "acte_le",
               "jouissance_le",
               "acte_inscrit_le",
-              "jouissance_inscrite_le"
+              "jouissance_inscrite_le",
+              "procurations_changees"
             ],
             "properties": {
               "acte_le": {
@@ -30466,7 +31056,7 @@
           "commune": {
             "type": "string",
             "example": "Bruxelles",
-            "description": "La commune de son adresse, si la recherche rend plusieurs personnes du même nom. Absente sinon. Ni rue, ni code postal, ni aucune autre donnée. Même nom et même commune : on vérifie avec le syndic, sur la pièce (A5)."
+            "description": "La commune de son adresse, si la recherche rend plusieurs personnes du même nom, ou avant d'inscrire une personne qui porte ce nom. Absente sinon. Ni rue, ni code postal, ni aucune autre donnée. Même nom et même commune : on vérifie avec le syndic, sur la pièce (A5)."
           },
           "activee": {
             "type": "boolean",
@@ -31989,7 +32579,7 @@
       "AvertissementLu": {
         "type": "object",
         "additionalProperties": false,
-        "description": "La trace, gardée avec l'acte : le message a été montré, et la personne a continué. Elle ne se modifie ni ne se supprime. La lit qui a déjà le droit de lire l'acte, et personne d'autre.",
+        "description": "La trace, gardée avec l'acte : le message a été montré, et la personne a continué. Elle ne se modifie ni ne se supprime. La lit qui a déjà le droit de lire l'acte, et personne d'autre. KoproGo garde aussi l'identifiant de la personne qui a confirmé. Aucune route ne la montre, à personne.",
         "required": [
           "cas",
           "situations",
@@ -32043,7 +32633,7 @@
     },
     "responses": {
       "TropDeDemandes": {
-        "description": "Trop de demandes en une minute : 300 au plus par personne, 1 200 au plus pour une même ACP, toutes personnes ensemble. Rien n'est fait. Une personne sans accès à l'ACP reçoit toujours la réponse 404, jamais celle-ci à cause de cette ACP.",
+        "description": "Trop de demandes en une minute : 300 au plus par personne, 1 200 au plus pour une même ACP, toutes personnes ensemble. Rien n'est fait. Une personne sans accès à l'ACP reçoit toujours la réponse 404, jamais celle-ci à cause de cette ACP. À partir de 960 demandes en une minute pour une ACP, seules passent encore les personnes qui lui en ont fait moins de 60 dans cette minute.",
         "headers": {
           "Retry-After": {
             "description": "Le nombre de secondes à attendre.",
@@ -32092,6 +32682,21 @@
               "code": "service_indisponible",
               "message": "KoproGo ne répond pas pour le moment.",
               "action": "Réessayez dans quelques minutes."
+            }
+          }
+        }
+      },
+      "OrigineRefusee": {
+        "description": "La demande ne vient pas de KoproGo. Rien n'est lu ni fait.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Refus"
+            },
+            "example": {
+              "code": "origine_refusee",
+              "message": "Cette demande ne vient pas de KoproGo.",
+              "action": "Ouvrez KoproGo dans votre navigateur, puis recommencez."
             }
           }
         }

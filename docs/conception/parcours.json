@@ -84,7 +84,7 @@
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal", "chemin": {"assemblee": "ag"}, "recoit": {"document": "pv_a_signer", "titres_a_confirmer.titre": "t_claire"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "GET /acps/{acp}/pieces/{piece}", "chemin": {"piece": "pv_a_signer"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "pv"}},
-   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature", "chemin": {"assemblee": "ag"}, "envoie": {"piece": "pv", "signataires.personne": ["nadia", "bruno", "paul"]}, "recoit": {"a_poster.personne": "omar"}},
+   {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature", "chemin": {"assemblee": "ag"}, "envoie": {"piece": "pv", "document": "pv_a_signer", "signataires.personne": ["nadia", "bruno", "paul"]}, "recoit": {"a_poster.personne": "omar"}},
    {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/decisions", "recoit": {"elements.identifiant": "decision_toiture", "elements.piece": "pv"}},
    {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/pieces/{piece}", "chemin": {"piece": "pv"}, "selon": "M7"},
    {"qui": "nadia", "titre": "t_nadia", "appel": "GET /acps/{acp}/assemblees/{assemblee}", "chemin": {"assemblee": "ag"}, "recoit": {"points.identifiant": "point_toiture"}},
@@ -166,7 +166,7 @@
    {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote", "chemin": {"assemblee": "ag", "point": "point_syndic"}, "envoie": {"bulletins.coproprietaire": ["nadia", "paul", "lin", "omar"]}, "recoit": {"decision": "decision_syndic"}, "selon": "M21"},
    {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal", "chemin": {"assemblee": "ag"}, "recoit": {"document": "pv_a_signer"}, "selon": "M21"},
    {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "pv"}, "selon": "G19, M21"},
-   {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature", "chemin": {"assemblee": "ag"}, "envoie": {"piece": "pv", "signataires.personne": ["nadia", "paul"]}, "selon": "M21"},
+   {"qui": "paul", "titre": "t_paul_conseil", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature", "chemin": {"assemblee": "ag"}, "envoie": {"piece": "pv", "document": "pv_a_signer", "signataires.personne": ["nadia", "paul"]}, "selon": "M21"},
    {"qui": "sofia", "appel": "GET /acps"},
    {"qui": "sofia", "appel": "GET /acps/{acp}/titres", "recoit": {"elements.identifiant": "t_claire", "elements.piece": "pv"}},
    {"qui": "sofia", "appel": "GET /acps/{acp}/pieces/{piece}", "chemin": {"piece": "pv"}, "selon": "S1"},
@@ -289,7 +289,7 @@
    {"qui": "nadia", "titre": "t_nadia", "appel": "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote", "chemin": {"assemblee": "ag", "point": "point"}, "envoie": {"bulletins.coproprietaire": ["nadia", "paul", "omar"]}, "selon": "G3, M21"},
    {"qui": "nadia", "titre": "t_nadia", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal", "chemin": {"assemblee": "ag"}, "recoit": {"document": "pv_a_signer"}, "selon": "G3, M21"},
    {"qui": "nadia", "titre": "t_nadia", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "pv"}, "selon": "G19, M21"},
-   {"qui": "nadia", "titre": "t_nadia", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature", "chemin": {"assemblee": "ag"}, "envoie": {"piece": "pv", "signataires.personne": ["nadia", "paul"]}, "selon": "G3, M21"}
+   {"qui": "nadia", "titre": "t_nadia", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature", "chemin": {"assemblee": "ag"}, "envoie": {"piece": "pv", "document": "pv_a_signer", "signataires.personne": ["nadia", "paul"]}, "selon": "G3, M21"}
   ]},
   {"numero": 12, "nom": "Sofia tient le registre", "maquette": true, "apres": [2], "etapes": [
    {"qui": "sofia", "appel": "POST /depannages", "envoie": {"acp": "acp"}, "recoit": {"identifiant": "depannage"}},
@@ -328,9 +328,9 @@
    {"qui": "rosa", "appel": "POST /acps/{acp}/titres", "envoie": {"personne": "claire", "piece": "pv_signe"}, "recoit": {"identifiant": "t_claire"}},
    {"qui": "claire", "appel": "GET /moi", "recoit": {"personne": "claire", "titres.identifiant": "t_claire", "titres.acp": "acp"}},
    {"qui": "claire", "titre": "t_claire", "appel": "GET /acps/{acp}/assemblees", "recoit": {"elements.identifiant": "ag"}},
-   {"qui": "claire", "titre": "t_claire", "appel": "GET /acps/{acp}/assemblees/{assemblee}", "chemin": {"assemblee": "ag"}, "recoit": {"president": "nadia", "secretaire": "bruno"}},
+   {"qui": "claire", "titre": "t_claire", "appel": "GET /acps/{acp}/assemblees/{assemblee}", "chemin": {"assemblee": "ag"}, "recoit": {"president": "nadia", "secretaire": "bruno", "proces_verbal.document": "pv_a_signer"}},
    {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/pieces", "recoit": {"identifiant": "pv"}},
-   {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature", "chemin": {"assemblee": "ag"}, "envoie": {"piece": "pv", "signataires.personne": ["nadia", "bruno"]}},
+   {"qui": "claire", "titre": "t_claire", "appel": "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature", "chemin": {"assemblee": "ag"}, "envoie": {"piece": "pv", "document": "pv_a_signer", "signataires.personne": ["nadia", "bruno"]}},
    {"qui": "bruno", "appel": "GET /moi", "recoit": {"titres.passation": "passation"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "GET /acps/{acp}/passations/{passation}", "chemin": {"passation": "passation"}, "recoit": {"elements.pieces.piece": "releves"}},
    {"qui": "bruno", "titre": "t_bruno", "appel": "POST /acps/{acp}/passations/{passation}/remise", "chemin": {"passation": "passation"}, "envoie": {"elements.pieces": "releves"}, "selon": "M6"}

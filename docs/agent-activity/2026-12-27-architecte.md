@@ -50,3 +50,34 @@
 - Le modèle, le PRD et la matrice ne disent pas encore ces points. La sécurité, la maquette et les stories suivent les anciennes règles.
 - Le gate `mutants` est décidé, pas écrit. Le catalogue n'existe pas.
 - Le résultat de `harness/ci.sh` sur ce commit est dans le compte rendu de la remise. Rien n'est poussé.
+
+## Troisième passe : la sécurité portée dans le contrat, l'architecture et les ADR
+
+- **Autorisé par** : la session principale. Base : `63dbf07a`. Le modèle et le PRD font foi
+
+### Fait
+
+- **Contrat** : toujours 80 points d'API. Lecture du dossier fermée après quatre-vingt-dix jours et forme réduite, jour et convocateur relus, homonymes,
+  PV périmé, pièce altérée, part et réserve, origine, limites par origine.
+- **Gate `conception`** : trois contrôles de plus, et leurs défauts posés dans les tests. Le parcours du PV nomme le document signé.
+- **Architecture** : § 2, 4, 5, 7 à 10 et 15. **ADR** amendés : 0064, 0065, 0067, 0068 et 0069. **ADR 0072** complétée, toujours proposée.
+- **Feuille de route et `PROJET.md`** : 30 exigences, validation à rejouer. **Plan des vulnérabilités** : trois faiblesses sans objet, avec leur décision.
+
+### Décidé par délégation du PO
+
+- Une personne sortante ne dépose aucune pièce pour sa remise. La personne qui a lu un avertissement est gardée, et montrée à personne.
+- Aucune adresse de retour après la connexion. Documents fabriqués dans le serveur, sans programme externe.
+- AES-256-GCM pour les pièces, SHA-256 ou plus forte pour les empreintes, minimum d'OWASP pour Argon2id, quinze caractères.
+- `unsafe` interdit. clippy et Opengrep bloquent pour leurs règles, CodeQL montre.
+- ADR 0072 : `test_prevu`, « à placer » compté, ligne « Fait » dans la story, liste des faiblesses sans objet.
+
+### Pas vérifié
+
+- Ce que le support de Rust par Opengrep couvre au juste ; un réglage d'actix-web pour le délai du corps ; le rendu de Typst et de rust_xlsxwriter.
+- Les délais, parts, réserves et seuils sont des hypothèses : rien ne se mesure sans code.
+
+### Pas fait
+
+- Stories et maquette suivent encore les anciennes règles. Le tableau de `securite.md`, § 6, dit encore « à reprendre » : à l'architecte sécurité.
+- L'ADR 0072 attend la signature du PO. Le catalogue garde ses commentaires « # test : » : à reprendre par le Veilleur mutants.
+- Le résultat de `harness/ci.sh` sur ce commit est dans le compte rendu de la remise. Rien n'est poussé.

@@ -3,7 +3,8 @@
 - **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ».
   L'amendement du même jour est décidé par délégation, sauf D4 et D13, acceptées par le PO. Le PO l'a accepté le
   2026-12-26 comme base de travail. Les avis attendus suivent le
-  [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé
+  [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
+  Le second amendement, du 2026-12-27, est décidé par délégation
 - **Date**: 2026-12-24
 - **Track**: Software
 - **Related**: #1046, [architecture](../conception/architecture.md), [PRD](../conception/prd.md) § 5, § 7 et § 10
@@ -71,3 +72,40 @@ techniques.
 
 Le PO a décidé que l'administratrice inscrit un jugement (D13) et confirme le titulaire après une vente (D4). Ces
 deux décisions ont montré les points 1 et 2.
+
+## Second amendement du 2026-12-27
+
+Décidé **par délégation du PO**. Il ne change pas la décision signée.
+
+1. **Les documents se fabriquent dans le serveur**, par une bibliothèque Rust. Aucun programme externe n'est lancé, aucune commande n'est composée,
+   aucune ressource distante n'est lue. Candidats : [Typst](https://docs.rs/typst) pour le PDF, [rust_xlsxwriter](https://docs.rs/rust_xlsxwriter) pour le
+   tableur. La story qui fait le premier document les essaie, et note le choix ici.
+2. **Un texte reçu entre comme une donnée**, jamais comme du code du modèle de document, ni comme une formule.
+3. **`unsafe` est interdit** dans tout le code de KoproGo : `unsafe_code = "forbid"`, qu'aucun fichier ne peut lever [1]. Le code repris du kit suit la même
+   règle : effacer un secret de la mémoire passe par [zeroize](https://docs.rs/zeroize). Si une exception devient nécessaire, la règle passe à `deny`,
+   avec une seule exception, sa raison à côté, et un amendement ici.
+4. **Trois outils lisent le code.** clippy bloque pour les règles de [codage sûr](../conception/preuves-securite.md#5-règles-de-codage-sûr), le reste montre.
+   Opengrep joue les règles locales du dépôt et bloque : `--error` le fait sortir en erreur [2]. CodeQL lit le Rust [3] et montre, sans bloquer.
+5. **Une demande lente est coupée**, 408 : cinq secondes pour les en-têtes, trente pour un corps, trois cents pour une pièce [hypothèse à valider]. Le premier
+   délai est `client_request_timeout` d'actix-web, qui ne couvre que les en-têtes [4]. Il s'écrit en toutes lettres. Les deux autres s'écrivent
+   dans la lecture du corps.
+
+| Avec quoi fabriquer un document ? | Pour | Contre |
+|---|---|---|
+| Un programme externe lancé par le serveur | outils connus, rendu riche | une commande à composer, un programme de plus à surveiller et à livrer |
+| Un navigateur sans écran | le même rendu que l'écran | lourd en mémoire ; peut charger une adresse |
+| **Une bibliothèque Rust, dans le serveur (retenu)** | rien à lancer, une seule image | rendu à essayer ; dépendances de plus à suivre |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Un nom de fournisseur qui a la forme d'une formule, puis d'une instruction du modèle de document | le texte tel quel | écrire la cellule comme une formule ; coller le texte dans le modèle |
+| Un bloc `unsafe` dans un module | `lint` rouge | remettre `allow` |
+| En-têtes, puis corps, envoyés trop lentement | 408, et une autre demande est servie pendant ce temps | retirer le délai du corps |
+
+Sources, lues le 2026-12-27 : [1] [niveaux de rustc](https://doc.rust-lang.org/rustc/lints/levels.html) ;
+[2] [Opengrep](https://github.com/opengrep/opengrep) ;
+[3] [langages de CodeQL](https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/) ;
+[4] [`HttpServer` d'actix-web 4.11](https://docs.rs/actix-web/4.11.0/actix_web/struct.HttpServer.html).
+**Pas vérifié** : ce que le support de Rust par Opengrep couvre au juste ; si actix-web a un réglage pour le délai du corps.

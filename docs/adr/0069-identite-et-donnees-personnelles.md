@@ -5,7 +5,8 @@
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le douzième dit ce que le PO a gardé et ce qu'il a retiré. Du treizième au dix-huitième, du
-  2026-12-26, ils sont décidés par délégation. Le dix-neuvième, du 2026-12-27, suit deux décisions du PO
+  2026-12-26, ils sont décidés par délégation. Le dix-neuvième, du 2026-12-27, suit deux décisions du PO.
+  Le vingtième, du même jour, est décidé par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : le format chiffré et la séparation des clés, dès la première donnée réelle
 - **Track**: Security / Legal-compliance
@@ -483,3 +484,41 @@ par l'ASBL avant toute donnée réelle.** Le reste est décidé **par délégati
 | Titre encore en cours et passation non remise ailleurs | « titre_en_cours » | dire la raison suivante, ou les deux |
 | Titre de syndic clos pour « erreur de saisie » | 201 | ouvrir une passation pour ce titre |
 | Dossier non remis dans deux ACP, remis dans une | 422, sans nommer d'ACP | s'arrêter à la première ACP |
+
+## Vingtième amendement du 2026-12-27
+
+Décidé **par délégation du PO**. Il remplace « douze caractères au moins » dans la décision signée, § « Se connecter », point 1. Le reste la précise.
+
+1. **Quinze caractères au moins**, pour tous, avec ou sans second facteur.
+2. **Argon2id réglé au moins à** 19 456 Kio de mémoire, deux passes, un fil : le minimum d'OWASP [1]. Le réglage est gardé avec chaque empreinte. La
+   première story qui mesure la machine peut l'augmenter, jamais le baisser. Un mot de passe gardé avec un réglage plus faible est haché de
+   nouveau à la connexion suivante.
+3. **Appareil reconnu** : une marque tirée au hasard, dans un cookie à part, `HttpOnly`, `Secure`, `SameSite=Strict`. Le serveur n'en garde que l'empreinte, liée à
+   la personne. Cent échecs de suite au plus : quatre-vingt-dix ailleurs, dix gardés aux appareils reconnus, tous ensemble. La marque n'ouvre rien
+   seule. Règles et fin : [sécurité, § 5](../conception/securite.md#un-appareil-reconnu-sec-004-sec-005-sec-018).
+4. **Chaque pièce est chiffrée en AES-256-GCM**, avec sa propre clé de 256 bits et un nombre aléatoire de 96 bits, neuf à chaque chiffrement. L'identifiant de la pièce et
+   celui de l'ACP sont liés au chiffrement : un fichier mis à la place d'un autre ne s'ouvre pas. La norme limite le nombre d'usages d'une même
+   clé [2] : une clé par pièce en reste très loin.
+5. **Homonymes** (A5) : la trace garde les identifiants montrés et la confirmation, jamais un nom, cinq ans comme les autres gestes sur une fiche.
+6. **Origine** : toute route qui écrit refuse une autre origine, 403 `origine_refusee`, avant de lire la session. Le cookie strict reste : l'un ne remplace
+   pas l'autre.
+7. **Aucune adresse de retour** n'est reçue à la connexion.
+
+| Comment limiter les échecs sans fermer la porte à la personne ? | Pour | Contre |
+|---|---|---|
+| Un seul compteur | simple | des échecs venus d'ailleurs privent la personne de son accès |
+| Ralentir seulement | personne n'est bloqué | aucune borne au nombre d'essais |
+| **Dix essais gardés aux appareils reconnus (retenu)** | une borne, et un accès gardé | un cookie et deux compteurs de plus |
+
+Les tests de l'appareil reconnu, des homonymes et de l'origine sont dans [sécurité, § 5](../conception/securite.md). **À écrire en plus** avec l'incrément :
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Quatorze, puis quinze caractères, avec et sans second facteur | refusé, puis accepté | garder douze avec un second facteur |
+| L'empreinte d'un mot de passe neuf | elle porte au moins le réglage minimal | baisser la mémoire ou les passes |
+| Le fichier d'une pièce mis à la place d'une autre de la même ACP | 409 `piece_alteree` | ne pas lier l'identifiant |
+| Deux pièces au même contenu | deux fichiers chiffrés différents | une clé et un nombre fixes |
+
+Sources, lues le 2026-12-27 : [1] [OWASP, garder un mot de passe](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) ;
+[2] [NIST SP 800-38D](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf), § 8.3 : 2^32 usages au plus par clé avec un nombre
+aléatoire. La forme de la clé et du nombre : [`aes-gcm`](https://docs.rs/aes-gcm).

@@ -76,6 +76,12 @@ INTERDITS = {
 COMMUNE = "GET /personnes"
 # La seule route dont le 503 a sa propre phrase. Son exemple est exigé ci-dessous.
 PANNE_A_PART = "POST /moi/effacement"
+# M3 : ce que le syndic sortant lit encore après 90 jours, sans remise.
+APRES_LA_LECTURE = {"identifiant", "echeance", "en_retard", "etat", "remise_le", "manquants"}
+# Ces trois routes n'ont pas d'autre 403 : elles montrent le refus d'une origine étrangère (SEC-016).
+SANS_SESSION_LUE = ("POST /activation", "POST /session", "DELETE /session")
+# Une pièce dont l'empreinte ne correspond plus ne s'ouvre pas (SEC-007).
+PIECE_ALTEREE = ("GET /acps/{acp}/pieces/{piece}", "GET /liens/{jeton}")
 
 # Ce que le contrat doit montrer par un exemple nommé, et le code du refus.
 EXEMPLES_EXIGES = {
@@ -99,7 +105,10 @@ EXEMPLES_EXIGES = {
         "422 dette_deja_eteinte": "regle_non_respectee",
         "422 dette_d_un_autre_lot": "regle_non_respectee",
     },
-    "GET /acps/{acp}/pieces/{piece}": {"403 iban_reserve": "titre_insuffisant"},
+    "GET /acps/{acp}/pieces/{piece}": {
+        "403 iban_reserve": "titre_insuffisant",
+        "403 lecture_finie": "titre_insuffisant",
+    },
     "GET /acps/{acp}/pieces": {"200 vide": None, "200 remboursement": None},
     "GET /acps/{acp}/preuve": {"200 rompue": None, "200 rompue_sans_nom": None},
     "GET /acps/{acp}/annonces": {
@@ -109,7 +118,20 @@ EXEMPLES_EXIGES = {
         "200 remboursement_compte_d_origine": None,
         "200 mandat_fini": None,
     },
-    "GET /acps/{acp}/passations/{passation}": {"200 remise_en_retard": None, "200 sans_syndic_suivant": None},
+    "GET /acps/{acp}/passations/{passation}": {
+        "200 remise_en_retard": None,
+        "200 sans_syndic_suivant": None,
+        "200 apres_la_lecture": None,
+        "200 apres_la_lecture_rien_ne_manque": None,
+        "200 fermee": None,
+    },
+    "POST /acps/{acp}/passations/{passation}/remise": {
+        "200 apres_la_lecture": None,
+        "409 passation_fermee": "etat_change",
+        "422 element_manquant": "regle_non_respectee",
+        "422 element_a_expliquer": "regle_non_respectee",
+    },
+    "GET /acps/{acp}/lots": {"200 correction_de_vente": None},
     "POST /acps/{acp}/ventes": {
         "demande correction_de_vente": None,
         "201 correction_de_vente": None,
@@ -121,10 +143,15 @@ EXEMPLES_EXIGES = {
         "422 type_refuse": "champ_invalide",
         "422 trop_lourd": "champ_invalide",
         "422 quota": "quota_atteint",
+        "422 part": "quota_atteint",
+        "422 reserve": "quota_atteint",
+        "403 mandat_echu": "titre_insuffisant",
         "422 remboursement_prive": "champ_invalide",
     },
     "POST /personnes": {
         "demande inscrire": None,
+        "demande une_autre_personne": None,
+        "409 homonymes": "homonymes_a_voir",
         "demande ajouter": None,
         "demande remplacer": None,
         "demande retirer": None,
@@ -184,6 +211,8 @@ EXEMPLES_EXIGES = {
         "422 plus_de_trois_ans": "regle_non_respectee",
         "demande depuis_un_pv": None,
         "422 assemblee_apres_le_mandat": "regle_non_respectee",
+        "422 assemblee_non_dite": "champ_invalide",
+        "422 titre_deja_inscrit": "regle_non_respectee",
         "422 fiche_effacee": "regle_non_respectee",
     },
     "POST /acps/{acp}/lots/{lot}/mandataire": {
@@ -197,6 +226,7 @@ EXEMPLES_EXIGES = {
     },
     "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature": {
         "200 personne_effacee": None,
+        "409 pv_perime": "etat_change",
     },
     "POST /acps/{acp}/ventes/{vente}/transfert": {
         "demande correction": None,
@@ -642,6 +672,43 @@ def assemblees_mal_montrees(api):
                 yield f"{ou} : heure corrigée : l'heure notée et le motif vont avec"
 
 
+def titres_nes_mal_dits(api):
+    """T10 : le jour de l'assemblée et qui l'a convoquée, à l'administratrice seule, avant de confirmer."""
+    duo = {"assemblee_le", "convoquee_par"}
+    for ou, x in objets_des_exemples(api):
+        if x.get("nature") != "syndic" or x.get("source") != "decision":
+            continue
+        if ("a_confirmer" in x or x.get("etat") == "a_confirmer" or "personne" in x) and duo - set(x):
+            yield f"{ou} : titre de syndic : le jour de l'assemblée et qui l'a convoquée se disent (T10)"
+    for ou, op in operations(api):
+        if court(ou).startswith("GET /moi") and any(f'"{c}"' in json.dumps(op["responses"]) for c in duo):
+            yield f"{court(ou)} : le jour de l'assemblée se lit par l'administratrice seule (T10)"
+    if "document" not in api["components"]["schemas"]["PvSigne"]["required"]:
+        yield "schéma PvSigne : « document » dit quel texte est signé (G17)"
+
+
+def refus_de_securite_mal_dits(api):
+    """Homonymes, origine étrangère, pièce altérée : chaque refus à sa place, sans rien de plus."""
+    ops = {court(ou): op for ou, op in operations(api)}
+    for route, op in ops.items():
+        for statut, reponse in op["responses"].items():
+            for x in valeurs(reponse.get("content", {}).get("application/json", {})) if statut[0] == "4" else ():
+                if ("homonymes" in x) != (x.get("code") == "homonymes_a_voir"):
+                    yield f"{route} [{statut}] : homonymes : le code et la liste vont ensemble (A5)"
+                if "homonymes" in x and route != "POST /personnes":
+                    yield f"{route} [{statut}] : homonymes montrés ailleurs qu'à l'inscription (A5)"
+                for h in x.get("homonymes", ()):
+                    if "commune" not in h or h["nom"] == "Personne effacée":
+                        yield f"{route} [{statut}] : homonyme sans sa commune, ou effacé (A5)"
+    for route in SANS_SESSION_LUE:
+        if not ops[route]["responses"].get("403", {}).get("$ref", "").endswith("/OrigineRefusee"):
+            yield f"{route} : le refus d'une origine étrangère manque (SEC-016)"
+    for route in PIECE_ALTEREE:
+        dits = valeurs(ops[route]["responses"].get("409", {}).get("content", {}).get("application/json", {}))
+        if "piece_alteree" not in [x.get("code") for x in dits]:
+            yield f"{route} : le refus d'une pièce altérée manque (SEC-007)"
+
+
 def dossiers_mal_montres(api):
     """La preuve, les annonces, la passation et la vente disent leur état sans se contredire."""
     schemas = api["components"]["schemas"]
@@ -665,7 +732,20 @@ def dossiers_mal_montres(api):
         rangs = [not z["en_tete"] for z in x.get("elements", ()) if isinstance(z, dict) and "en_tete" in z]
         if rangs != sorted(rangs):
             yield f"{ou} : annonces : celles en tête viennent d'abord"
-        if "sortant" in x and "manquants" in x:
+        if "en_retard" in x and "manquants" in x and "elements" not in x:
+            # Après 90 jours : la sorte de ce qui manque et la date limite, rien d'autre (M3).
+            if set(x) - APRES_LA_LECTURE:
+                yield f"{ou} : passation après la lecture : {', '.join(sorted(set(x) - APRES_LA_LECTURE))} en trop"
+            if not x["en_retard"] or (x["etat"] == "remise") != ("remise_le" in x):
+                yield f"{ou} : passation après la lecture : en retard, et remise si elle a son jour"
+            if "remise_le" in x and (x["manquants"] or x["remise_le"][:10] <= x["echeance"]):
+                yield f"{ou} : passation après la lecture : une remise complète, après l'échéance"
+        if "sortant" in x and "manquants" in x and "elements" in x:
+            if "lecture_jusqu_au" in x:
+                # Trente jours pour remettre, quatre-vingt-dix pour lire : soixante de plus.
+                fin = date.fromisoformat(x["echeance"]) + timedelta(days=60)
+                if x["etat"] != "ouverte" or x["lecture_jusqu_au"] != fin.isoformat():
+                    yield f"{ou} : passation : la lecture finit 90 jours après le mandat (M3)"
             vides = [e["element"] for e in x["elements"] if not e["pieces"] and "explication" not in e]
             if x["manquants"] != vides:
                 yield f"{ou} : passation : « manquants » nomme les éléments vides"
@@ -901,6 +981,7 @@ def verifier_contrat(api):
     ecarts += [*exemples_exiges(api, EXEMPLES_EXIGES), *courriels_reveles(api), *annonces_a_poster(api)]
     ecarts += [*refus_mal_dits(api), *lectures_mal_rendues(api), *pannes_tues(api)]
     ecarts += [*champs_interdits(api), *avertissements_mal_dits(api), *mandat_echu_mal_borne(api)]
+    ecarts += [*titres_nes_mal_dits(api), *refus_de_securite_mal_dits(api)]
     if not any(court(ou) == A_POSTER[0] and A_POSTER[1] in op["responses"] for ou, op in ops):
         ecarts.append(f"{A_POSTER[0]} [{A_POSTER[1]}] : ne rend pas l'annonce à poster")
     for nom, champs in SEULS_CHAMPS.items():

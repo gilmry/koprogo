@@ -2435,6 +2435,71 @@ class Conception(unittest.TestCase):
                 change()
                 self.vu(self.exemples(), attendu)
 
+    def test_passation_apres_la_lecture(self):
+        route = "GET /acps/{acp}/passations/{passation}"
+        remise = route.replace("GET", "POST") + "/remise"
+        apres = lambda r=route: self.exemple(r, "200", "apres_la_lecture")  # noqa: E731
+        ouverte = lambda: self.exemple(route, "200", "ouverte")  # noqa: E731
+        for change, attendu in (
+            (lambda: apres().update(sortant={"nom": "Bruno Exemple"}), "sortant en trop"),
+            (lambda: apres().update(explications=["Perdu."]), "explications en trop"),
+            (lambda: apres().update(en_retard=False), "en retard, et remise si elle a son jour"),
+            (lambda: apres(remise).pop("remise_le"), "en retard, et remise si elle a son jour"),
+            (lambda: apres(remise).update(manquants=["litiges"]), "une remise complète"),
+            (lambda: ouverte().update(lecture_jusqu_au="2027-06-30"), "la lecture finit 90 jours"),
+            (lambda: ouverte().update(lecture_jusqu_au="2027-06-28"), "la lecture finit 90 jours"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
+    def test_titre_ne_d_une_assemblee(self):
+        lire, inscrire = "GET /acps/{acp}/titres", "POST /acps/{acp}/titres"
+        prepare = lambda: self.exemple(lire, "200", "liste")["elements"][1]  # noqa: E731
+        moi = lambda: next(iter(self.exemple("GET /moi", "200")["titres"]))  # noqa: E731
+        for change, attendu in (
+            (lambda: prepare().pop("assemblee_le"), "se disent (T10)"),
+            (lambda: prepare().pop("convoquee_par"), "se disent (T10)"),
+            (lambda: self.exemple(inscrire, "demande", "a_confirmer").pop("convoquee_par"), "se disent (T10)"),
+            (lambda: self.exemple(inscrire, "demande", "depuis_un_pv").pop("assemblee_le"), "se disent (T10)"),
+            (lambda: moi().update(assemblee_le="2027-03-12"), "par l'administratrice seule (T10)"),
+            (
+                lambda: self.api["components"]["schemas"]["PvSigne"]["required"].remove("document"),
+                "dit quel texte est signé (G17)",
+            ),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(v.verifier_contrat(self.api), attendu)
+
+    def test_refus_de_securite(self):
+        homonymes = lambda: self.exemple("POST /personnes", "409", "homonymes")  # noqa: E731
+        ailleurs = lambda: self.exemple("POST /acps/{acp}/titres", "422", "fiche_effacee")  # noqa: E731
+        for change, attendu in (
+            (lambda: homonymes().pop("homonymes"), "le code et la liste vont ensemble"),
+            (lambda: homonymes()["homonymes"][0].pop("commune"), "homonyme sans sa commune"),
+            (lambda: homonymes()["homonymes"][0].update(nom="Personne effacée"), "ou effacé"),
+            (
+                lambda: ailleurs().update(code="homonymes_a_voir", homonymes=homonymes()["homonymes"]),
+                "homonymes montrés ailleurs",
+            ),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(v.verifier_contrat(self.api), attendu)
+        for routes, statut, attendu in (
+            (v.SANS_SESSION_LUE, "403", "le refus d'une origine étrangère manque"),
+            (v.PIECE_ALTEREE, "409", "le refus d'une pièce altérée manque"),
+        ):
+            for route in routes:
+                with self.subTest(route=route):
+                    self.setUp()
+                    del self.op(route)["responses"][statut]
+                    self.vu(v.verifier_contrat(self.api), f"{route} : {attendu}")
+
     def test_remise_et_dossier_ouvert_se_contredisent(self):
         route = "GET /acps/{acp}/passations/{passation}"
         litiges = lambda: self.exemple(route, "200", "ouverte")  # noqa: E731

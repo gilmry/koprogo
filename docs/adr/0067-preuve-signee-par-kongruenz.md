@@ -1,6 +1,7 @@
 # ADR 0067 : la preuve est signée avec Kongruenz, dans la même transaction
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ». L'amendement du
+  2026-12-27 est décidé par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : oui, le format de la chaîne, dès la première donnée réelle
 - **Track**: Software / Security
@@ -50,3 +51,17 @@ entrée contient l'empreinte de la précédente et une signature Ed25519. Lu à 
 - Le format doit être tranché chez Kongruenz **avant la première donnée réelle**. Le développement,
   sur données fictives, n'attend pas.
 - La preuve montre qu'on n'a pas retouché. Elle ne dit pas que l'acte était juste.
+
+## Amendement du 2026-12-27
+
+Décidé **par délégation du PO**. Il précise la décision signée, sans la changer.
+
+1. **Toute empreinte qui prouve quelque chose est SHA-256 ou plus forte** : le contenu d'un acte, chaque entrée de la chaîne, le fichier d'une pièce. Kongruenz
+   emploie déjà SHA-256 pour sa chaîne (`crates/kongruenz-kernel/src/event_store.rs`, commit `3a8f54a`).
+2. **Le nom de la fonction est gardé avec l'empreinte.** En changer plus tard n'oblige pas à refaire les anciennes.
+3. **Elle se vérifie sur une valeur connue**, publiée avec la norme, et non sur ce que le programme calcule lui-même.
+
+| Cas, à écrire avec l'incrément | Attendu | Défaut à remettre |
+|---|---|---|
+| Un texte dont l'empreinte est publiée | la valeur publiée | une fonction plus faible, ou une empreinte coupée |
+| Le fichier d'une pièce changé d'un octet dans le stockage | 409 `piece_alteree`, aucun octet rendu | comparer la taille ; comparer après avoir commencé à rendre |

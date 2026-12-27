@@ -6,7 +6,8 @@
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Les quatorzième, quinzième, seizième et dix-septième, du 2026-12-26,
-  sont décidés par délégation. Le dix-huitième, du 2026-12-27, suit deux décisions du PO
+  sont décidés par délégation. Le dix-huitième, du 2026-12-27, suit deux décisions du PO.
+  Le dix-neuvième, du même jour, est décidé par délégation
 - **Date**: 2026-12-24
 - **Track**: Software / Security
 - **Related**: #1046, [ADR 0062](0062-acp-souveraine-acces-par-qualite-ou-mandat.md),
@@ -484,3 +485,42 @@ reste, sont décidés **par délégation du PO**. Ce qui suit remplace, dans les
 | Assemblée tenue sous un syndic provisoire | titre préparé | ne regarder que le dernier titre |
 | PV déposé après l'échéance, titre confirmé, puis PV signé dans KoproGo | un seul titre | en préparer un second |
 | Second facteur refait, puis accès fermé | la liste part de l'ouverture de l'accès | prendre le dernier changement du compte |
+
+## Dix-neuvième amendement du 2026-12-27
+
+Décidé **par délégation du PO**, pour suivre le modèle (M3, M6, T8, T10). Il remplace, **pour la lecture seulement**, « Le droit de remettre dure
+jusqu'à la remise » du dix-huitième. Déclarer la remise reste sans limite de temps.
+
+1. **Lecture du dossier : quatre-vingt-dix jours** après le dernier jour, à l'heure de Bruxelles, pour tout syndic sortant. Le quatre-vingt-dixième jour
+   compte encore. Un successeur en fonction n'y change rien. La remise déclarée ferme la lecture plus tôt.
+2. **Ensuite, une forme réduite** : la sorte de chaque élément manquant et la date limite. Ni pièce, ni nom de fichier, ni contenu. Une pièce demandée
+   directement : 403 `titre_insuffisant`, « lecture_finie », la même réponse qu'elle existe ou non.
+3. **Remise incomplète** : 422 `regle_non_respectee`, avec la sorte de chaque élément sans pièce ni explication. Rien n'est écrit. La lecture ne se rouvre pas.
+4. **Aucune pièce déposée par une personne sortante** pour sa remise. Elle explique ce qui manque.
+5. **Reconduit** : sa passation non remise passe à « fermée » avec la confirmation du titre. Rien ne reste à déclarer pour elle.
+6. **Une société** : la passation porte sur la personne qui la représentait. Aucun geste ne change le représentant d'un titre.
+7. **Jour et convocateur relus** (T10). Le titre à confirmer porte `assemblee_le` et `convoquee_par`, pour l'administratrice seule. Elle les renvoie en
+   confirmant. Changés depuis : 409 `etat_change`. La trace les garde, avec la personne qui les a donnés.
+8. **Un titre par décision** : même personne, même nature, même jour d'assemblée. Le second : 422, « titre_deja_inscrit ».
+
+| Que lit une personne sortante après quatre-vingt-dix jours ? | Pour | Contre |
+|---|---|---|
+| Tout, jusqu'à la remise | rien à calculer | une lecture sans fin |
+| Rien | simple | elle ne sait plus ce qu'il reste à expliquer, et l'effacement l'attend |
+| **La sorte de ce qui manque (retenu)** | elle peut toujours finir | une seconde forme de réponse à tenir |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Fin le 31 mars 2028 : lecture le 29 juin à 23 h 59, puis le 30 | le dossier, puis la forme réduite | compter depuis la remise attendue ; compter en heure universelle |
+| Mandat échu, révoqué, terminé par une démission, un test chacun | les mêmes quatre-vingt-dix jours | ne borner que le mandat échu |
+| Successeur en fonction au dixième jour | l'ancien lit encore son dossier | fermer avec le nouveau titre |
+| Forme réduite | aucune pièce, aucun nom, aucun texte | rendre la forme entière sans les fichiers |
+| Une pièce du dossier, le 91e jour, puis une pièce inconnue | la même réponse 403 | chercher la pièce d'abord |
+| Remise à qui manque une explication, avant puis après le 90e jour | 422, les sortes, rien d'écrit | accepter une remise partielle |
+| Rien ne manque, liste vide | remise déclarée | exiger un élément |
+| Ancien syndic reconduit, puis effacement demandé | passation fermée ; 422 « titre_en_cours » | laisser la passation ouverte |
+| Jour ou convocateur changé entre la lecture et la confirmation | 409 `etat_change` | ne comparer que la personne |
+| Le même titre lu par le syndic, puis par l'administratrice | les deux champs pour elle seule | les rendre à tous |
+| Second titre depuis la même décision | 422, « titre_deja_inscrit » | comparer la pièce, et non la décision |

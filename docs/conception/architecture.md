@@ -38,6 +38,8 @@
 
 **Changé le 2026-12-27**, après cet accord : fin des pouvoirs du syndic échu, écriture corrective, dette choisie, avertissements, effacement après la
 remise (§ 2, 4, 5, 7, 9 bis et 12). Les règles sont du PO, leur forme est décidée par délégation.
+Puis, par délégation : lecture du dossier fermée après quatre-vingt-dix jours, jour et convocateur relus, homonymes, PV périmé, appareil reconnu,
+origine, délais, parts et réserves, chiffrement des pièces, documents (§ 2, 4, 5, 7 à 10).
 
 Sections changées par délégation, de `e2252b45` à `9fe26224` :
 
@@ -206,7 +208,8 @@ d'API par point d'API.
   lui montre pas sa propre part.
 - **Syndic sortant**, mandat échu, révoqué ou terminé par une démission (M2, M3) : remettre le dossier, et rien d'autre. Dès le
   lendemain du dernier jour, aucun autre geste ne passe, même urgent. Il lit la passation, dit ce qui manque et déclare la
-  remise, sans rien lire de postérieur à son départ. Ce droit dure jusqu'à la remise. Ses délégations finissent avec le mandat.
+  remise, sans rien lire de postérieur à son départ. Il lit le dossier quatre-vingt-dix jours au plus, et déclare la remise sans
+  limite de temps (§ 4, « La remise du dossier »). Il ne dépose aucune pièce pour elle. Ses délégations finissent avec le mandat.
   S'il a un lot, son titre de copropriétaire ne change pas (T3).
 - **Assemblée et fin du mandat** (M2) : une assemblée que le syndic a convoquée et qui tombe après son dernier jour n'est tenue ni par lui, ni par
   personne à sa place. Convoquée sans syndic (M7) ou par un juge (M8), elle reste valable. Règle de contrôle au § 4.
@@ -344,6 +347,9 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
 - **Quota de pièces** : le total de chaque ACP est une ligne. Le dépôt l'augmente dans sa transaction, à condition de
   rester sous le quota. La base tranche entre deux dépôts simultanés, pas une lecture faite avant d'écrire. Refusé, le
   fichier déjà envoyé au stockage est effacé (SEC-017).
+- **Part d'une personne et réserve** : une ligne par personne et par ACP, à côté du total. Quota, part et réserve sont jugés ensemble, dans la même
+  transaction, par l'écriture de ces lignes. La part se compte par personne, sous tous ses titres. Le syndic en fonction et qui tient une séance n'ont pas
+  de part et vont seuls dans la réserve. Refus : 422 `quota_atteint`. Chiffres : [sécurité, § 5](securite.md#taille-débit-et-quota-sec-017).
 - **`gestes_du_serveur`** : le compte de l'application peut ajouter une ligne, jamais la modifier ni la supprimer.
 - **`journal_des_gestes`**, table technique qui s'ajoute à celles du PRD : une ligne par geste de la commande, par geste sur une fiche, par effacement et par lecture de la pièce d'un acte de base à valider (§ 4), écrite dans la
   transaction du geste. Un rang sans trou, le geste, les identifiants, le moment. Jamais le contenu, jamais le motif. En ajout
@@ -382,6 +388,10 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
 - **`gestes_sur_les_fiches`** : la trace d'un courriel ajouté, remplacé ou retiré, ou d'une adresse corrigée. Hors de toute ACP, en ajout seul comme
   `gestes_du_serveur`. Le geste, l'identifiant de la fiche, celui de l'administratrice, le moment, le motif. Ni nom, ni
   courriel, ni adresse. Aucune route ne la rend : l'exploitant seul la lit.
+- **Homonymes** (A5, FR-002) : `POST /personnes` cherche le nom sans majuscules, accents ni espaces. Trouvé : 409 `homonymes_a_voir`, avec les fiches,
+  montrées comme dans la recherche, et rien n'est inscrit. L'administratrice confirme : la même demande revient avec `homonymes_vus`. Un homonyme
+  apparu entre-temps ramène le 409. Une fiche effacée n'est jamais montrée. Les identifiants montrés et la confirmation vont dans
+  `gestes_sur_les_fiches`, dans la transaction de l'inscription, sans aucun nom.
 - **Une ligne par dette de reprise**, avec son créancier, sa pièce et son identifiant. La payer l'éteint, sans créer
   de charge.
 - **Renvoyer un appel** : l'ancien passe à « renvoyé », le nouveau naît et l'annonce part, en une transaction. Le
@@ -408,7 +418,10 @@ jamais une règle à part. Le nom n'entre jamais dans la chaîne.
   numéro à communiquer, et rien de l'intérieur.
 - **Fichiers** : type vérifié sur le contenu, 20 Mo au plus, chiffrés avant l'envoi, servis en
   téléchargement et jamais affichés par le serveur. **Une clé par pièce**, enveloppée par la clé de l'ACP
-  ([ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#second-amendement-du-2026-12-24)).
+  ([ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#second-amendement-du-2026-12-24)). Chiffrement : AES-256-GCM.
+- **Fichier comparé avant d'être rendu** (SEC-007) : le serveur déchiffre tout le fichier, calcule son empreinte et la compare à celle gardée en base. Si
+  elle diffère, ou si le déchiffrement échoue : 409 `piece_alteree`, aucun octet, une ligne au journal du serveur et une alerte (§ 8). Même règle par un
+  lien de vente. L'empreinte est SHA-256 ou plus forte ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#amendement-du-2026-12-27)).
 
 ### Des gestes d'une même ACP, l'un après l'autre
 
@@ -595,10 +608,27 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
   « mandataire_de_lot », pour une désignation ; « dossier_a_remettre », pour une passation non remise. Dans cet ordre si plusieurs jouent. Ni l'ACP, ni
   le contenu du dossier ne sont dits (A5). Un autre mandataire désigné ne libère qu'au jour où sa désignation prend
   effet : la veille, l'effacement est encore refusé.
+- **La remise du dossier** (M3, M6), pour tout syndic sortant. Les jours se comptent à l'heure de Bruxelles.
+
+  | Quand | Ce qu'il lit par `GET /acps/{acp}/passation` | Ce qu'il peut faire |
+  |---|---|---|
+  | jusqu'au 90e jour après son dernier jour, remise non déclarée | le dossier jusqu'à son départ | dire ce qui manque, déclarer la remise |
+  | dès le 91e jour, remise non déclarée | la forme réduite : la sorte de chaque élément manquant, et la date limite | expliquer chaque élément, déclarer la remise |
+  | remise déclarée | plus rien du dossier | rien |
+
+  - Trente jours est le délai du devoir : passé ce jour, le retard s'affiche et rien ne se ferme.
+  - Un élément qui manque sans explication : 422 `regle_non_respectee`, « element_manquant », avec sa sorte. Rien n'est écrit, et la lecture ne se rouvre pas. Rien ne manque : la
+    liste envoyée est vide.
+  - Un successeur en fonction n'y change rien. **Reconduit**, l'ancien syndic retrouve son titre : la passation non remise passe à « fermée », dans la
+    transaction qui confirme le titre. C'est alors ce titre qui retient l'effacement.
+  - Aucune tâche de fond ne ferme la lecture : le serveur compare le jour à chaque appel.
 - **Un titre de syndic inscrit depuis un PV compare deux jours** (M2, M7, M8). Sans titre préparé, la demande dit le jour de l'assemblée et qui l'a
   convoquée : le syndic, les personnes de la règle M7, ou un juge. Convoquée par le syndic, elle s'est tenue un jour où un syndic, même provisoire,
   était en fonction ; sinon 422, raison « assemblee_apres_le_mandat ». Convoquée sans syndic ou par un juge, elle passe. Sans titre de syndic plus
-  ancien, il n'y a rien à comparer. Pour un titre préparé dans KoproGo, le serveur connaît déjà l'assemblée. Ces deux réponses se gardent dans la trace.
+  ancien, il n'y a rien à comparer. Pour un titre préparé dans KoproGo, le serveur connaît déjà l'assemblée. Ces deux réponses se gardent dans la trace,
+  avec la personne qui les a données.
+- **Relues par qui confirme** (T10) : `assemblee_le` et `convoquee_par` sont dans le titre à confirmer, pour l'administratrice seule. Elle les
+  renvoie en confirmant. Changées depuis : 409 `etat_change`. Une décision ne donne qu'un titre : même personne, même nature, même jour d'assemblée.
 - **Un PV signé avant l'échéance, déposé après** (T10, S1, G19) : une administratrice le dépose, une autre inscrit le titre, le nouveau syndic
   dépose le PV dans l'assemblée. La signature ne prépare pas une seconde fois ce titre : même personne, même nature, même jour d'assemblée. Le parcours
   13 le joue.
@@ -662,6 +692,7 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 | Vote, et arrivée ou départ de la même séance | l'un ou l'autre | la majorité se calcule avec ceux qui étaient là au moment du vote, quel que soit l'ordre d'arrivée (G17) |
 | Présence ou vote corrigé, et PV signé | la signature | la correction est refusée : le PV signé est déposé (G17) |
 | | la correction | la signature relit le PV : il ne dit plus ce qui est inscrit. Refusée (409), il se rédige de nouveau (FR-024) |
+| Présence ou vote corrigé, et PV signé sur l'ancien texte | la correction | le PV rédigé est périmé. La signature nomme le document signé (`document`) : ce n'est plus le dernier, 409 `etat_change`, « pv_perime » |
 | PV rédigé de nouveau et PV signé | la signature | la rédaction est refusée : le PV est validé |
 | | la rédaction | la signature est refusée (409) |
 | Charge payée et charge annulée | le paiement | l'annulation est refusée : la charge est payée (422) |
@@ -802,6 +833,24 @@ confirmé. Une correction des premiers titulaires n'est pas un transfert : elle 
 | `POST /moi/second-facteur`, `PUT /moi/coordonnees`, `POST /moi/effacement` | la session est relue aussi. Fermée : 401 `non_connecte` |
 
 Dans les quatre cas, rien n'est écrit ni effacé : ni session, ni lien, ni secret, ni mot de passe, ni fiche.
+
+**Un appareil reconnu** (SEC-004, SEC-005, SEC-018) : règles et tests dans
+[sécurité, § 5](securite.md#un-appareil-reconnu-sec-004-sec-005-sec-018).
+
+- La marque est tirée au hasard et posée après une connexion entière, dans un cookie à part, `HttpOnly`, `Secure`, `SameSite=Strict`. La base n'en garde que l'empreinte, liée à la personne.
+- **Deux compteurs par personne**, écrits sous le verrou de sa fiche : les échecs hors d'un appareil reconnu, quatre-vingt-dix au plus, et ceux des
+  appareils reconnus ensemble, dix au plus. Le premier plein, un nouveau lien est demandé ailleurs. Le second plein, les marques sont annulées.
+- La marque n'ouvre rien seule : le mot de passe et le code restent demandés. Une réussite sur un appareil reconnu ne remet pas l'autre compteur à zéro.
+- Elle finit quatre-vingt-dix jours après la dernière connexion entière, et tout de suite avec un mot de passe posé, un accès fermé, une fiche effacée ou
+  une restauration, dans la transaction de ce geste.
+- La réponse est la même avec ou sans marque, courriel connu ou non. Le même travail se fait avant de répondre, hachage compris (SEC-006).
+
+**Réglage du mot de passe** : Argon2id, 19 456 Kio, deux passes, un fil, au moins. Quinze caractères au moins
+([ADR 0069](../adr/0069-identite-et-donnees-personnelles.md#vingtième-amendement-du-2026-12-27)).
+
+**L'origine d'une demande** (SEC-016) : toute route qui écrit compare l'en-tête `Origin` à l'adresse du produit, avant de lire la session. Autre origine, ou
+en-tête absent : 403 `origine_refusee`, et rien n'est écrit. Une route qui lit ne modifie jamais rien. **Aucune adresse de retour** n'est reçue à la
+connexion : l'écran ouvre toujours la même page.
 
 **Mot de passe oublié** : la réponse part avant toute recherche de la fiche et tout verrou.
 
@@ -984,7 +1033,13 @@ une fiche visée, il ajoute, remplace ou retire le courriel, ou corrige l'adress
 ```
 
 Une personne sans accès reçoit 404 et n'entame pas la limite de l'ACP : elle n'apprend pas
-qu'elle existe. Les compteurs sont par personne et par ACP, jamais par adresse du client.
+qu'elle existe. Une fois connecté, on compte par personne et par ACP, jamais par adresse du client.
+
+- **Réserve** : dès 960 demandes vers une ACP dans la minute, seules passent les personnes qui en ont fait moins de 60 vers elle, jusqu'à 1 200.
+- **Sans session**, on compte par origine : l'usage d'un lien d'activation et l'ouverture d'un lien de vente, trente par quinze minutes, chaque
+  route à part. La demande se compte avant de chercher le lien : la réponse est la même pour un lien connu ou inconnu.
+- **Une demande lente est coupée** : 408. Cinq secondes pour les en-têtes, trente pour un corps, trois cents pour une pièce [hypothèse à valider]. Le premier
+  délai est un réglage d'actix-web, écrit en toutes lettres ; les deux autres s'écrivent dans la lecture du corps.
 
 **La commande du serveur** : elle est au § 9 bis.
 
@@ -1008,7 +1063,10 @@ qu'elle existe. Les compteurs sont par personne et par ACP, jamais par adresse d
   serveur, ni dans `Referer`. Le contrat le porte encore dans `GET /liens/{jeton}` : le serveur et l'entrée le masquent
   dans leurs journaux.
 - Aucune ressource chargée d'un autre site : ni police, ni mesure d'audience.
-- Politique de contenu stricte, sans script en ligne non signé.
+- Politique de contenu stricte, sans script en ligne non signé, et `frame-ancestors 'none'` : aucune page ne s'affiche dans un autre site.
+- **Aucune adresse de retour après la connexion** : la page d'arrivée est fixe, et rien dans l'adresse ne la change.
+- **Les documents se fabriquent dans le serveur**, par une bibliothèque Rust. Aucun programme externe, aucune commande, aucune ressource distante
+  ([ADR 0064](../adr/0064-socle-et-decoupage-du-noyau.md#second-amendement-du-2026-12-27)).
 
 ## 6. Infrastructure d'exploitation
 
@@ -1040,6 +1098,9 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | `integration` | politiques de lignes, actes immuables, compte sans privilège | squelette |
 | `trace-sec` | chaque exigence de la section 10 a son test | squelette |
 | `mutants` | chaque défaut du catalogue `tests/mutants/catalogue.toml` est vu par ses tests ; en PR, ceux que la PR touche ; tout, chaque semaine et avant une version ([ADR 0072](../adr/0072-mutants-declares.md)) | squelette |
+| `lint` | clippy : les règles de [codage sûr](preuves-securite.md#5-règles-de-codage-sûr) bloquent, le reste montre ; `unsafe` interdit | squelette |
+| `opengrep` | les règles locales du dépôt, sans réseau, chacune avec son exemple refusé et son exemple admis. Bloque | squelette |
+| `codeql` | analyse du code Rust, sur `main`. Montre, ne bloque pas | squelette |
 | `plancher` | dépendances connues et sans faille grave non traitée | squelette |
 | `scenarios` | les scénarios BDD passent par les cas d'usage | incrément 1 |
 | `e2e`, `visuel` | les flux du PRD, dans un vrai navigateur | incrément 1 |
@@ -1052,7 +1113,7 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 - « Vivant » et « prêt », hors du contrat public.
 - Mesures sur un port interne : durée des réponses, refus par règle, courriels en attente, âge de la
   dernière preuve, résultat de la vérification quotidienne des chaînes.
-- Trois alertes à donner à Sluis : chaîne rompue, coffre injoignable, file de courriels bloquée. Chacune arrive à une personne
+- Quatre alertes à donner à Sluis : chaîne rompue, coffre injoignable, file de courriels bloquée, pièce altérée. Chacune arrive à une personne
   nommée ([ADR 0071](../adr/0071-livraison-a-sluis.md#sixième-amendement-du-2026-12-25)).
 - Le [plan de gestion des vulnérabilités](plan-vulnerabilites.md) est un livrable à part, à finir avant la première recette.
 
@@ -1068,6 +1129,10 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Empreinte d'un courriel | confidentiel | oui | base | empreinte avec une clé du coffre ; effacée avec le courriel |
 | Demande de mot de passe oublié : empreinte du courriel, moment | confidentiel | oui | base | même empreinte ; effacée une fois traitée, une heure au plus après la demande |
 | Compteur des demandes de mot de passe oublié : courriel, origine, moments | confidentiel | oui | base | empreintes avec une clé du coffre ; effacé après quinze minutes |
+| Marque d'un appareil reconnu, et son dernier usage | confidentiel | oui | base | empreinte seulement ; effacée quand elle finit |
+| Compteurs d'échecs de connexion | confidentiel | oui, par identifiant | base | non ; remis à zéro par une réussite ou un nouveau mot de passe, chacun selon sa règle (§ 4) |
+| Compteurs des liens, par origine | confidentiel | oui | base | empreinte avec une clé du coffre ; effacés après quinze minutes |
+| Part des pièces, par personne et par ACP | interne à l'ACP | un identifiant | base | non |
 | IBAN d'une personne remboursée d'un avoir | confidentiel, jamais rendu | oui | base | oui, clé de la personne ; fiche effacée : clé de la pièce du remboursement, pas de la demande écrite |
 | Mot de passe, session, codes de secours | confidentiel | oui | base | empreintes seulement |
 | Secret du second facteur | confidentiel | oui | base | oui, clé de la personne |
@@ -1085,7 +1150,7 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Avertissements lus (`avertissements_lus`) | comme l'acte qui les porte | un identifiant | base | non |
 | Moment d'ouverture d'un accès (`acces_ouvert_le`) | interne à l'exploitation | oui | base | non |
 | Trace de la commande du serveur (`gestes_du_serveur`) | interne à l'exploitation | un identifiant ; motif libre | base | non ; lue par l'exploitant seul |
-| Trace des gestes sur une fiche (`gestes_sur_les_fiches`) | interne à l'exploitation | deux identifiants ; motif libre | base | non ; lue par l'exploitant seul |
+| Trace des gestes sur une fiche (`gestes_sur_les_fiches`) | interne à l'exploitation | deux identifiants, et ceux des homonymes montrés ; motif libre | base | non ; lue par l'exploitant seul |
 | Journal des gestes (`journal_des_gestes`) | interne à l'exploitation | identifiants | base, et copie hors de la machine | non ; lu par l'exploitant seul |
 | Pièces | confidentiel | oui | stockage | oui, une clé par pièce, enveloppée par celle de l'ACP |
 | Preuve | interne à l'ACP | identifiants | base | non, signée |
@@ -1211,7 +1276,8 @@ En une transaction :
 2. **Accès** : sessions, liens, mot de passe, second facteur et codes de secours retirés.
 3. **Dans chaque ACP** : fin de l'accord de convocation, retrait des liens de vente que cette personne a créés, annonce.
 4. **Liste rendue à l'exploitant** : les délégations et les changements de compte bancaire faits depuis l'ouverture de cet
-   accès. L'ACP, l'identifiant de l'acte, son moment. Ni IBAN, ni nom. Rien n'est annulé. Une liste vide se dit.
+   accès. L'ACP, l'identifiant de l'acte, son moment. Ni IBAN, ni nom. Rien n'est annulé. Une liste vide se dit. Si le moment
+   d'ouverture manque, la liste prend tout, et le dit.
 5. **Trace et journal**.
 
 **L'ouverture d'un accès**, c'est le moment où le lien d'activation sert pour la première fois et où le compte s'ouvre. Il s'inscrit une fois, sur
@@ -1361,21 +1427,21 @@ au moins un test `@security`, qui échoue quand la protection manque.
 |---|---|---|---|
 | **SEC-001** | Lire une autre ACP en changeant un identifiant, ou avec le titre d'un autre (I) | accès typé, titre lié à la personne, politique de lignes, 404 | FR-005, chaque route |
 | **SEC-002** | Citer l'objet ou la personne d'une autre ACP dans un corps (T, I) | clé étrangère composée ; une personne n'est citée que si elle a ou a eu un titre ici | FR-005, FR-036 |
-| **SEC-003** | Agir avec un titre clos, échu, à confirmer ou insuffisant (E) | état calculé à chaque appel, table unique ; mandat échu, révoqué ou terminé par une démission : la remise du dossier seule | FR-004, FR-006, FR-008, FR-042 |
-| **SEC-004** | Prendre un compte par essais ou vol de mot de passe (S) | ralentissement, mots de passe connus refusés, second facteur, code à usage unique | FR-003 |
+| **SEC-003** | Agir avec un titre clos, échu, à confirmer ou insuffisant (E) | état calculé à chaque appel, table unique ; mandat échu, révoqué ou terminé par une démission : la remise du dossier seule, lue quatre-vingt-dix jours au plus, puis la liste de ce qui manque | FR-004, FR-006, FR-008, FR-042 |
+| **SEC-004** | Prendre un compte par essais ou vol de mot de passe (S) | Argon2id réglé au moins au minimum d'OWASP, quinze caractères, mots de passe connus refusés, ralentissement, cent échecs de suite au plus dont dix gardés aux appareils reconnus, second facteur, code à usage unique | FR-003 |
 | **SEC-005** | Garder une session volée (S) | révocation immédiate, cookie strict, douze heures au plus | FR-003 |
-| **SEC-006** | Savoir si une personne a un compte (I) | même réponse, même durée, sur toutes les routes | FR-002, FR-003, FR-006 |
-| **SEC-007** | Retoucher ou supprimer un acte en base, ou remplacer le fichier d'une pièce (T, R) | déclencheur, puis chaîne signée ; traces des gestes en ajout seul, gardées cinq ans ; fichier comparé à l'empreinte gardée avant d'être rendu | FR-011, FR-040, FR-041, FR-050 |
+| **SEC-006** | Savoir si une personne a un compte (I) | même réponse, mêmes appels et même travail avant de répondre, sur toutes les routes ; durée mesurée et montrée | FR-002, FR-003, FR-006 |
+| **SEC-007** | Retoucher ou supprimer un acte en base, ou remplacer le fichier d'une pièce (T, R) | déclencheur, puis chaîne signée ; traces des gestes en ajout seul, gardées cinq ans ; fichier comparé avant d'être rendu à l'empreinte gardée, SHA-256 ou plus forte, aucun octet si elle diffère | FR-011, FR-040, FR-041, FR-050 |
 | **SEC-008** | Couper la fin de la chaîne (T, R) | dernière empreinte imprimée sur les documents remis, et gardée hors de la base | FR-041 |
 | **SEC-009** | Valider un acte sans preuve, à moitié, ou sur un constat remplacé (R, T) | une seule transaction, un seul verrou par ACP ; écriture corrective et dette choisie calculées dessous | FR-034, FR-041, FR-043 |
 | **SEC-010** | Envoyer une majorité, une part ou une ACP depuis l'écran (T) | champ inconnu refusé, calcul au serveur | FR-020, FR-031 |
 | **SEC-011** | Détourner un paiement en changeant l'IBAN d'un fournisseur (T) | nouvelle validation, montrée au conseil ; tout IBAN jamais payé est signalé | FR-032 |
 | **SEC-012** | Déposer un fichier piégé (T, E) | types admis lus dans le contenu, nom neutralisé, téléchargement seul | FR-040 |
 | **SEC-013** | Deviner, retrouver ou faire suivre un lien de notaire (S, I) | 256 bits de hasard, empreinte gardée, trente jours au plus, retrait, trace, jeton absent des journaux | FR-043 |
-| **SEC-014** | Abuser du rôle d'administratrice (E, I) | aucun titre pour soi, par aucun chemin ; un dépannage à la fois, motivé et annoncé ; première administratrice par la commande seule ; les premiers titulaires se corrigent par un constat du syndic ; qui constate ne confirme pas ; seules les personnes du constat se confirment ; un lot garde ses titulaires quand l'acte de base est corrigé ; qui prépare un titre ne le confirme pas ; après le premier titre de syndic, qui écrit un acte de base ne le valide pas ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, lue le temps de l'attente et avec une trace ; aucun mandataire inscrit pour soi ; fiche d'une administratrice par la commande seule | FR-002, FR-004, FR-006, FR-007, FR-011, FR-012, FR-013, FR-043, FR-050 |
+| **SEC-014** | Abuser du rôle d'administratrice (E, I) | aucun titre pour soi, par aucun chemin ; un dépannage à la fois, motivé et annoncé ; première administratrice par la commande seule ; les premiers titulaires se corrigent par un constat du syndic ; qui constate ne confirme pas ; seules les personnes du constat se confirment ; un lot garde ses titulaires quand l'acte de base est corrigé ; qui prépare un titre ne le confirme pas ; jour et convocateur de l'assemblée relus avant de confirmer ; homonymes montrés avant d'inscrire une fiche ; après le premier titre de syndic, qui écrit un acte de base ne le valide pas ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, lue le temps de l'attente et avec une trace ; aucun mandataire inscrit pour soi ; fiche d'une administratrice par la commande seule | FR-002, FR-004, FR-006, FR-007, FR-011, FR-012, FR-013, FR-043, FR-050 |
 | **SEC-015** | Trouver un nom, un IBAN ou un jeton dans un journal ou une erreur (I) | identifiants seulement, contrôle automatique | FR-041, FR-045, FR-050 |
-| **SEC-016** | Faire agir une personne connectée à son insu (T) | cookie `SameSite=Strict`, origine vérifiée, un seul moyen de s'identifier | FR-003 |
-| **SEC-017** | Épuiser le serveur (D) | tailles, listes et nombres bornés, délais, débit et volume limités. Chiffres : [sécurité, § 5](securite.md#taille-débit-et-quota-sec-017) | contrat, FR-040, `mesure` |
+| **SEC-016** | Faire agir une personne connectée à son insu (T) | cookie `SameSite=Strict`, `Secure` et `HttpOnly`, et origine vérifiée avant la session ; aucune lecture ne modifie ; aucune page affichée dans un autre site ; un seul moyen de s'identifier | FR-003 |
+| **SEC-017** | Épuiser le serveur (D) | tailles, listes et nombres bornés ; délais ; débit par personne, par ACP et par origine ; quota, part par personne et réserves. Chiffres : [sécurité, § 5](securite.md#taille-débit-et-quota-sec-017) | contrat, FR-040, `mesure` |
 | **SEC-018** | Contourner le second facteur, ou agir avec une session volée (S, E) | un nouveau lien ne le lève pas, le remplacer exige de l'avoir passé, un geste sensible exige un code récent, la commande seule le retire | FR-003, FR-050 |
 | **SEC-019** | Détourner les appels en changeant le compte de l'ACP (T) | pièce de la banque, second facteur récent, sept jours avant usage même avec une date passée, annonce à tous, compte neuf signalé sur l'appel | FR-014, FR-033, FR-046 |
 | **SEC-020** | Prendre l'identité d'une personne par ses coordonnées, ou les lire (S, I) | courriel confirmé depuis la nouvelle adresse, ancienne prévenue, fiche existante jamais modifiée par un titre préparé, coordonnées à inscrire lues par l'administratrice seule puis effacées | FR-002, FR-013, FR-025, FR-043, FR-045 |
@@ -1492,6 +1558,9 @@ des questions du modèle : « droit » pour le § 13, « comptes » pour le § 1
 | Effacer le contenu d'une pièce : une demande vérifiée suffit-elle, et peut-on garder l'empreinte, la date et la trace ? (droit 41) | groupe C | toute donnée réelle |
 | La valeur de l'acte qui cite une pièce effacée (droit 41) | groupe B | l'usage réel de la règle |
 | Les autres questions du modèle, § 13 et 14 | le groupe de chacune | l'usage réel de la règle en B, toute donnée réelle en C |
+| Lecture du dossier fermée au 91e jour (droit 3) | groupe C | toute donnée réelle |
+| Délais d'une demande lente, parts, réserves, débit, seuils de l'appareil reconnu, réglage d'Argon2id au-dessus du minimum | mesure | la première recette |
+| Bibliothèques des documents : Typst et rust_xlsxwriter, à essayer | l'essai dans la story qui fait le premier document | cette story |
 | Mémoire, latence, trente ACP pour un syndic | mesure | la fin de l'incrément 1 |
 | [Plan de gestion des vulnérabilités](plan-vulnerabilites.md) : part de l'architecte sécurité, d'AppSec, du Pentester et du Veilleur mutants | ces personas, puis PO | la première recette |
 | L'effacement attend la remise du dossier, pour tout syndic sortant (décidé par le PO le 2026-12-27) | l'ASBL | toute donnée réelle |

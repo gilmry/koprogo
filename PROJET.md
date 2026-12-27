@@ -11,7 +11,7 @@
 - **Substrat d'exécution** : conteneur (Docker)
 - **Kit d'origine** : aucun pour l'instant. `kit-actix` proposé (ADR 0064), lu à `dc4aa91`, à poser en phase B
 - **Démarré le** : 2026-12-24
-- **Dernière mise à jour** : 2026-12-27 (par : agent, product manager)
+- **Dernière mise à jour** : 2026-12-27 (par : agent, architecte)
 
 ## En-tête machine
 
@@ -48,11 +48,11 @@ kit-origine: —
 - **La passe sécurité de Foyer est faite** : AppSec ([preuves](docs/conception/preuves-securite.md)), Pentester
   ([essais](docs/conception/tests-intrusion.md)) et Veilleur mutants ([catalogue](tests/mutants/catalogue.toml)), puis tri par
   l'Architecte sécurité ([sécurité, § 6](docs/conception/securite.md)). Rien n'est encore joué : il n'y a pas de code.
-- **En cours** : une passe groupée porte ce tri dans les documents. Faits : sécurité, modèle, puis PRD, matrice et registre des
-  normes. Reste l'Architecte : contrat, architecture et ADR.
+- **En cours** : une passe groupée porte ce tri dans les documents. Faits : sécurité, modèle, PRD, matrice, registre des
+  normes, puis contrat, architecture et ADR. Restent les stories et la maquette.
 - **Gates rouges, attendus** : `conception`, deux montants des stories 6.26 et 6.14 à reprendre, et deux exigences sans story,
   SEC-029 et SEC-030 ; `maquette`, sa trace est à rejouer.
-- **Prochaine action attendue** : l'Architecte, puis les stories, la maquette et la validation croisée.
+- **Prochaine action attendue** : les stories, puis la maquette et la validation croisée. L'ADR 0072 attend la signature du PO.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A

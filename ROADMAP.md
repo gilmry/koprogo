@@ -9,15 +9,15 @@ Pas de date promise. Une étape est finie quand sa preuve existe. Le détail est
 |---|---|
 | Règles de la loi relues à la source | fait ; les questions ouvertes sont triées en trois groupes ([`PROJET.md`](PROJET.md), « Avis sur les règles ») |
 | Brief et PRD de la 0.1.0 | validés le 24 décembre 2026 ; le PRD est complété depuis par délégation, accepté comme base de travail le 26 décembre |
-| Architecture et décisions | signées le 24 décembre 2026, modifiées depuis par délégation, acceptées comme base de travail le 26 décembre |
-| [Sécurité](docs/conception/securite.md) | menaces et 28 exigences écrites, rien à éprouver avant le code |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 24 décembre 2026, mise à jour ensuite ; vingt lectures et cinq précisions gardées par le PO le 26 décembre |
-| [Stories](docs/conception/stories/README.md) | 132, reprises le 26 décembre 2026, relues par le Validateur |
-| [Validation croisée](docs/conception/validation.md) | PASS le 26 décembre 2026 (commit `fd08707e`, 98 sur 100), trois remarques, aucune ne bloque |
-| Maquette v2 | tous les écrans dessinés, ajustés aux règles du 26 décembre |
+| Architecture et décisions | signées le 24 décembre 2026, acceptées comme base de travail le 26 décembre, modifiées depuis par délégation, dernière fois le 27 décembre |
+| [Sécurité](docs/conception/securite.md) | menaces et 30 exigences écrites, complétées le 27 décembre 2026 ; rien à éprouver avant le code |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 24 décembre 2026, mise à jour jusqu'au 27 décembre ; vingt lectures et cinq précisions gardées par le PO le 26 décembre |
+| [Stories](docs/conception/stories/README.md) | 132, reprises le 26 décembre 2026 ; à reprendre d'après les règles du 27 décembre |
+| [Validation croisée](docs/conception/validation.md) | à rejouer : le PASS du 26 décembre 2026 portait sur `fd08707e`, et des règles ont changé depuis |
+| Maquette v2 | tous les écrans dessinés, ajustés aux règles du 26 décembre ; à reprendre d'après le contrat du 27 décembre |
 | [Vitrine](https://doc.koprogo.com/vitrine/) | v1 et v2 en ligne, avec des données fictives |
 
-Reste l'accord du PO pour le code.
+Restent les stories, la maquette, la validation croisée, puis l'accord du PO pour le code.
 Aucun code avant la fin de cette étape.
 
 ## 0.1.0 : les ACP de moins de vingt lots
