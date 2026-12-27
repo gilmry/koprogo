@@ -151,3 +151,24 @@
 
 - Modèle, PRD, stories, catalogue, essais et maquette : pas touchés. Les listes sont dans le compte rendu de la remise.
 - Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+## Septième passe : accord avec les stories coupées
+
+- **Autorisé par** : la session principale. Base : `ed5697b3`
+
+## Fait
+
+- [Sécurité](../conception/securite.md), § 5 : la table « De la menace à la story » est refaite depuis le texte des 162 stories. Plus rien à ajouter.
+- Même page et [preuves](../conception/preuves-securite.md) : un fait déjà lu ne se tait que sur un objet qui existe. Une route qui crée avertit à
+  chaque fois.
+- Mêmes pages : les refus 408, 413, 415, 429 et 503 renvoient aux stories 0.2 et 0.7. Le jour d'assemblée à venir est cité une fois.
+- Aucune exigence, aucun nom de test ajoutés : 30 exigences.
+
+## Décidé par délégation du PO
+
+- Le défaut de la route qui crée : taire l'avertissement parce qu'il a déjà été lu.
+
+## Pas fait
+
+- Stories, contrat, architecture, ADR, catalogue et plan : pas touchés. Les demandes aux autres rôles sont dans le compte rendu de la remise.
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.

@@ -228,6 +228,9 @@ les tables de trace ont changé.
 
 L'exercice seul, les liens et les parts du quota sont [plus bas](#portées-par-une-exigence-du-produit-ou-une-règle). Le gate `mesure` garde la taille des réponses. Son autotest lui donne une réponse trop grande.
 
+Le test de la story 0.2 joue 408, 429 et 503 sur chaque route du contrat, 413 et 415 sur chaque route qui reçoit un corps. La story 0.7 prouve 408 et 413
+sur le serveur réel.
+
 ### SEC-018 : le second facteur
 
 | Test | Niveau | Réussite | Défaut |
@@ -356,6 +359,8 @@ sur le sien. À convenir.
 | `trace_avec_l_acte` | I | la trace échoue : l'acte n'existe pas | l'écrire après la transaction |
 
 Les noms de ces quatre tests ne changent pas : la story 1.35 et le catalogue les citent. La liste des vingt-cinq routes se lit dans le contrat, pas dans le test.
+Sur une route qui crée, `avertissement_rendu_d_abord` est joué deux fois par la même personne : la seconde demande, neuve, rend encore l'avertissement.
+Un fait déjà lu ne se tait que sur un objet qui existe, et la trace le garde.
 La trace est une table immuable de plus dans les tests de SEC-007. Détails : [§ 5](securite.md#un-avertissement-lu-et-sa-trace-sec-009-sec-010-sec-029).
 
 ### SEC-030 : un faux voisin

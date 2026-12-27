@@ -230,7 +230,7 @@ Plusieurs lignes disent l'essai plutôt que le défaut. Le test, son niveau et l
 | **SEC-014** | aucun titre pour soi par l'inscription ou la confirmation, à son nom ou comme représentante d'une société, par la détention d'un lot ni par une vente ; qui a inscrit un constat ne le confirme pas ; seules les personnes du constat se confirment ; qui prépare un titre ne le confirme pas ; qui écrit un acte de base ne le valide pas, après le premier titre de syndic ; un brouillon d'acte ne cite qu'une pièce déposée à cette fin, et seul qui peut le valider la lit, le temps de l'attente ; aucun mandataire inscrit pour soi ; avant d'inscrire ou de confirmer un titre né d'une assemblée, l'administratrice lit son jour et qui l'a convoquée ; une fiche ne s'inscrit pas sans montrer d'abord ses homonymes ; fiche d'une administratrice changée par la commande seule ; un seul dépannage ouvert par ACP ; pièce de litige fermée à la partie adverse, même en dépannage ; recherche de personnes tracée | s'inscrire titulaire d'un lot ; ouvrir deux dépannages. Le reste : voir plus bas |
 | **SEC-015** | noms, courriels, IBAN, jetons, paramètres d'adresse, messages d'erreur de la base ; une valeur reçue ne commence jamais une ligne de journal | faire échouer une contrainte sur un courriel et chercher ce courriel |
 | **SEC-016** | cookie strict, `Secure` et `HttpOnly`, **et** origine vérifiée ; aucune page ne s'affiche dans le cadre d'un autre site ; lire ne modifie jamais ; un seul moyen de s'identifier | envoyer un geste depuis une autre origine |
-| **SEC-017** | chaque texte, liste et nombre **envoyé** a une borne dans le contrat, et chaque page aussi ; ce que le serveur compose n'en a pas dans le contrat, mais sa taille est mesurée par `mesure` ; débit limité par personne, par ACP, et par origine pour les routes sans session ; quota de pièces ; une part par personne et une réserve, pour l'un et l'autre. Chiffres : voir plus bas | un texte de 10 Mo ; une page de 100 000 lignes ; tous les exercices dans une seule réponse |
+| **SEC-017** | chaque texte, liste et nombre **envoyé** a une borne dans le contrat, et chaque page aussi ; ce que le serveur compose n'en a pas dans le contrat, mais sa taille est mesurée par `mesure` ; débit limité par personne, par ACP, et par origine pour les routes sans session ; quota de pièces ; une part par personne et une réserve, pour l'un et l'autre. Les refus 408, 413, 415, 429 et 503 se jouent sur les routes qui les déclarent (stories 0.2 et 0.7). Chiffres : voir plus bas | un texte de 10 Mo ; une page de 100 000 lignes ; tous les exercices dans une seule réponse |
 | **SEC-018** | tout titre qui valide, paie ou appelle demande le second facteur ; un **geste sensible** demande un code de moins de quinze minutes | garder une session d'une heure et changer le compte de l'ACP. Second facteur perdu : voir plus bas |
 | **SEC-019** | un nouveau compte ne sert que sept jours après son inscription, et une date d'effet passée n'y change rien ; première inscription annoncée aussi ; l'appel montre depuis quand le compte est inscrit, et le nom de l'ACP comme bénéficiaire | changer le compte et envoyer un appel sans annonce ni mention ; s'en servir le sixième jour, ou avec une date d'effet passée |
 | **SEC-020** | un courriel change une fois **confirmé depuis la nouvelle adresse** ; l'ancienne est prévenue ; des coordonnées préparées ne modifient jamais une fiche existante, et l'administratrice seule les lit, jusqu'à la confirmation, au remplacement du constat de vente, ou quatre-vingt-dix jours | préparer un titre pour une personne inscrite, avec un autre courriel. Lecture : voir plus bas |
@@ -964,7 +964,7 @@ Tout ce qui s'envoie est borné. Les chiffres sont des hypothèses, à revoir à
 | Pièces d'une ACP | 5 000 000 000 octets, soit 250 fichiers de la plus grande taille | dépôt refusé, rien n'est gardé, les pièces déjà là se lisent toujours | 3.1 |
 | Part d'une personne dans ces pièces | 500 000 000 octets par ACP, sauf pour le syndic en fonction et pour qui tient une séance | dépôt refusé, `quota_atteint` | 3.14 |
 | Réserve de ce quota | les 1 000 000 000 derniers octets servent au syndic en fonction et à qui tient une séance | dépôt refusé aux autres, `quota_atteint` | 3.14 |
-| Une demande envoyée trop lentement | 5 secondes pour les en-têtes, 30 pour un corps, 300 pour une pièce ; non mesuré ([architecture, § 4](architecture.md#4-infrastructure-du-serveur)) | coupée, 408, et les autres demandes sont servies | 0.7 |
+| Une demande envoyée trop lentement | 5 secondes pour les en-têtes, 30 pour un corps, 300 pour une pièce ; non mesuré ([architecture, § 4](architecture.md#4-infrastructure-du-serveur)) | coupée, 408, et les autres demandes sont servies | 0.2, sur chaque route ; 0.7, sur le serveur réel |
 
 **Où `mesure` se construit** : dans la story 3.5, qui clôt l'incrément 1. Ses mesures y sont un critère. La base est celle du [PRD, § 7](prd.md#7-exigences-non-fonctionnelles) : 100 ACP de 19 lots,
 cinq ans d'histoire. À 3.5, elle ne contient que ce qui existe. Les votes s'ajoutent en 4.12, les comptes en 5.11, la vente
@@ -1020,7 +1020,8 @@ prouve une lecture. Ce n'est ni un droit, ni un secret.**
 | Deux seconds envois ensemble. Même clé : une seule écriture, le même résultat. Clés différentes : le second est jugé sur l'état neuf | calculer hors du verrou |
 | Acte inscrit, puis même clé avec une autre demande : « cle_deja_servie » | rendre la première réponse sans comparer |
 | Acte passé : la trace dit le cas, ce qui a été montré et l'heure du serveur, dans la même transaction. L'écriture de la trace échoue : pas d'acte | tracer après l'acte ; croire l'heure de l'écran |
-| Un fait déjà lu ne revient pas, et la trace le garde quand même | ne tracer que ce qui vient d'être montré |
+| Objet qui existe déjà : un fait déjà lu par la même personne ne revient pas, et la trace le garde quand même | ne tracer que ce qui vient d'être montré |
+| Route qui crée : l'avertissement est rendu à chaque nouvelle demande, même si la personne a déjà lu ce fait ailleurs ([ADR 0068](../adr/0068-contrat-d-api-materialise.md), vingtième amendement ; [architecture, § 5](architecture.md#5-écran)) | le taire parce qu'il a déjà été lu |
 | Le compte de l'application modifie, puis supprime la trace : refusé par la base | la garder dans une table ordinaire |
 | La trace se lit avec l'acte, par qui le lit déjà. Aucune réponse ne donne la personne qui a lu ; la base la garde | la rendre dans une route à part ; oublier de la garder |
 
@@ -1209,7 +1210,7 @@ Toutes sont plausibles, aucune n'est avérée : il n'y a pas de code. Les tests 
 | Assemblée remplacée avant l'envoi | T | la remplacer et la convoquer ensemble | un verrou par ACP, état relu dessous | les deux gestes ensemble : envoyée ou remplacée, jamais les deux ; défaut : lire l'état avant le verrou | 009 |
 | Assemblée remplacée avant l'envoi | T, R | perdre un point, ou faire disparaître l'ancienne | les points suivent une fois, l'ancienne reste lisible avec `remplace_par` | mêmes points, même ordre, les deux assemblées dans la liste ; défaut : effacer l'ancienne | 009 |
 | Assemblée remplacée avant l'envoi | I | lire encore les noms par l'ancienne | elle n'ouvre plus aucun droit | sans syndic, l'ancienne ne rend plus aucun nom ; défaut : garder l'accès tiré d'elle | 003, 020 |
-| Jour de l'assemblée du seuil | T, R | donner un faux jour à la décision qui fixe le seuil | la marque est calculée par le serveur ; le jour et le PV sont annoncés à tous et restent lisibles ; ce montant ne sert qu'à avertir | après l'inscription de l'ACP : la marque et l'annonce ; PV sans jour : 422 `champ_invalide` ; défaut : inscrire sans annoncer | 007, 027 |
+| Jour de l'assemblée du seuil | T, R | donner un faux jour à la décision qui fixe le seuil | la marque est calculée par le serveur ; le jour et le PV sont annoncés à tous et restent lisibles ; ce montant ne sert qu'à avertir | après l'inscription de l'ACP : la marque et l'annonce ; PV sans jour, ou jour à venir (« jour_a_venir ») : 422 `champ_invalide`, et le jour même passe ; défaut : inscrire sans annoncer | 007, 027 |
 | Réponse rejouée | I | relire par une vieille clé ce que le titre n'ouvre plus | corps composé de nouveau, avec les droits du moment ; le lien de vente n'est rendu qu'une fois | droits réduits, même clé : même code, même identifiant, corps réduit ; lien rejoué sans son adresse ; défaut : garder le corps | 003, 013, 021 |
 | Page « à propos » | I | y lire un secret, une adresse interne ou un réglage | page statique ; elle porte la version, le commit et des textes publics | un secret témoin mis dans l'environnement de construction n'est pas dans l'image ; défaut : y écrire l'environnement | 015, 025 |
 | Page « à propos » | I | comparer la version en service aux correctifs publics | correctif **en service** avant de publier l'avis ([plan, § 5](plan-vulnerabilites.md#5-communiquer)) | la date de mise en service est dans l'avis avant sa publication ; un contrôle humain, pas un test | 026 |
@@ -1235,40 +1236,42 @@ première table de ce paragraphe, et dans les précisions.
 
 | Exigence | Menace, en bref | Stories qui la citent | À ajouter |
 |---|---|---|---|
-| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.6, 1.8, 1.16, 1.20, 1.33, 2.5, 2.10, 3.2, 3.3, 3.5, 3.6, 3.8, 3.13, 4.12, 4.15, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.14, 5.17, 5.19, 5.22, 5.23, 6.3, 6.4, 6.6, 6.7, 6.11, 6.13, 6.14, 6.17, 6.18, 6.19, 6.21, 6.25, 6.26, 6.27, 6.29, 6.32 | rien |
+| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.6, 1.8, 1.16, 1.20, 1.33, 2.5, 2.10, 3.2, 3.3, 3.5, 3.6, 3.8, 3.13, 3.15, 4.12, 4.15, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.14, 5.17, 5.19, 5.22, 5.23, 5.25, 6.3, 6.4, 6.6, 6.7, 6.11, 6.13, 6.14, 6.17, 6.18, 6.19, 6.21, 6.25, 6.26, 6.27, 6.29, 6.32, 6.37 | rien |
 | SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 2.5, 3.13, 4.3, 4.5, 4.7, 5.2, 5.15, 5.20, 6.10, 6.16 | rien |
-| SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 1.36, 2.5, 2.8, 3.9, 4.2, 4.3, 4.5, 4.7, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.30, 6.33, 6.34 | 4.1, 6.29 : ce que l'assemblée ouvre, et quand cela finit, au Scrum Master |
+| SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 1.36, 1.38, 2.5, 2.8, 3.9, 4.2, 4.3, 4.5, 4.7, 4.17, 4.18, 4.19, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 5.24, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.29, 6.30, 6.33, 6.34, 6.36, 6.37 | rien |
 | SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4, 1.30, 1.34 | rien |
-| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.18, 1.23, 1.24, 1.29, 1.30, 1.34, 2.4, 2.6, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 4.15, 6.1, 6.3, 6.5, 6.10, 6.12, 6.15, 6.33 | rien |
+| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.18, 1.23, 1.24, 1.29, 1.30, 1.34, 2.4, 2.6, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 3.15, 4.15, 6.1, 6.3, 6.5, 6.10, 6.12, 6.15, 6.33 | rien |
 | SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 1.30, 1.31, 3.4, 3.10 | rien |
-| SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 1.37, 2.2, 2.3, 2.9, 2.10, 2.11, 3.2, 3.7, 3.12, 3.14, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 5.23, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29, 6.31, 6.32, 6.33, 6.34 | rien |
+| SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 1.35, 1.37, 2.2, 2.3, 2.9, 2.10, 2.11, 2.12, 3.2, 3.7, 3.12, 3.14, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 5.23, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29, 6.31, 6.32, 6.33, 6.34, 6.36 | rien |
 | SEC-008 | couper la fin de la chaîne | 0.7, 3.2 | rien |
-| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.18, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 1.29, 1.32, 1.33, 1.35, 1.36, 1.37, 2.2, 2.3, 2.4, 2.5, 2.6, 2.10, 2.11, 3.7, 3.10, 3.13, 3.14, 4.4, 4.6, 4.9, 4.16, 5.4, 5.5, 5.9, 5.14, 5.17, 5.18, 5.19, 5.20, 5.23, 6.1, 6.3, 6.5, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30, 6.32, 6.33 | 4.1 : remplacer et convoquer ensemble, au Scrum Master |
-| SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 1.35, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 5.3, 5.15, 5.16 | rien |
-| SEC-011 | changer l'IBAN d'un fournisseur | 5.3, 5.5, 5.14 | rien |
+| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.18, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 1.29, 1.32, 1.33, 1.35, 1.36, 1.37, 1.38, 2.2, 2.3, 2.4, 2.5, 2.6, 2.10, 2.11, 2.12, 2.13, 3.7, 3.10, 3.13, 3.14, 4.4, 4.6, 4.9, 4.16, 4.17, 4.19, 4.20, 5.4, 5.5, 5.9, 5.14, 5.17, 5.18, 5.19, 5.20, 5.23, 5.25, 6.1, 6.3, 6.5, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30, 6.32, 6.33, 6.38 | rien |
+| SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 1.35, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 4.20, 5.3, 5.15, 5.16 | rien |
+| SEC-011 | changer l'IBAN d'un fournisseur | 5.3, 5.5, 5.14, 5.24 | rien |
 | SEC-012 | déposer un fichier piégé | 1.5, 3.1, 3.6 | rien |
-| SEC-013 | deviner ou faire suivre un lien | 1.14, 6.4, 6.5 | rien |
-| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.33, 1.36, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 3.1, 3.2, 3.6, 3.9, 4.3, 4.9, 4.10, 4.11, 5.9, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.23, 6.24, 6.27, 6.33 | rien |
-| SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.20, 1.21, 1.22, 1.25, 1.27, 1.31, 1.37, 2.7, 2.9, 3.3, 3.4, 3.6, 3.7, 3.8, 4.4, 5.10, 5.14, 5.21, 6.2, 6.5, 6.7, 6.28, 6.29 | rien |
-| SEC-016 | faire agir une personne à son insu | 1.1, 1.34 | 0.2, qui en porte déjà un test et un mutant, au Scrum Master |
-| SEC-017 | épuiser le serveur | 0.2, 0.7, 1.4, 1.8, 1.12, 1.31, 3.1, 3.5, 3.14, 4.12, 5.11, 6.5, 6.7 | rien |
-| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.24, 1.27, 1.28, 1.30, 2.2, 2.4, 2.5, 2.6, 3.4, 3.7, 3.10, 4.4, 5.6, 5.14, 6.2, 6.5, 6.10, 6.12, 6.14, 6.15, 6.20, 6.21, 6.24, 6.33 | rien |
+| SEC-013 | deviner ou faire suivre un lien | 1.14, 6.4, 6.5, 6.35 | rien |
+| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.33, 1.36, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 2.12, 3.1, 3.2, 3.6, 3.9, 4.3, 4.9, 4.10, 4.11, 4.17, 4.18, 5.9, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.23, 6.24, 6.27, 6.33 | rien |
+| SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.20, 1.21, 1.22, 1.25, 1.27, 1.31, 1.37, 1.39, 2.7, 2.9, 3.3, 3.4, 3.6, 3.7, 3.8, 3.15, 4.4, 5.10, 5.14, 5.21, 6.2, 6.5, 6.7, 6.28, 6.29 | rien |
+| SEC-016 | faire agir une personne à son insu | 0.2, 1.1, 1.34 | rien |
+| SEC-017 | épuiser le serveur | 0.2, 0.7, 1.4, 1.8, 1.12, 1.31, 3.1, 3.5, 3.14, 3.15, 4.12, 5.11, 6.5, 6.7 | rien |
+| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.24, 1.27, 1.28, 1.30, 1.38, 2.2, 2.4, 2.5, 2.6, 3.4, 3.7, 3.10, 4.4, 4.17, 5.6, 5.14, 6.2, 6.5, 6.10, 6.12, 6.14, 6.15, 6.20, 6.21, 6.24, 6.33 | rien |
 | SEC-019 | changer le compte de l'ACP | 2.6, 5.6, 5.13, 5.22 | rien |
-| SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 0.3, 1.3, 1.6, 1.9, 1.13, 1.14, 1.15, 1.16, 1.20, 1.22, 1.23, 1.26, 1.27, 1.33, 1.37, 2.4, 2.5, 3.4, 3.7, 3.8, 3.9, 3.11, 4.3, 4.9, 4.16, 5.14, 5.19, 6.10, 6.12, 6.15, 6.16, 6.20, 6.23, 6.24, 6.28, 6.33 | 6.2, 6.29 : les bornes de M21, au Scrum Master |
-| SEC-021 | rejouer la demande d'un autre | 0.3, 1.35 | 6.5, 6.8 : le corps composé au rejeu, au Scrum Master |
-| SEC-022 | faire exécuter un texte | 0.2, 3.3, 4.1, 4.9, 5.9 | rien |
+| SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 0.3, 1.3, 1.6, 1.9, 1.13, 1.14, 1.15, 1.16, 1.20, 1.22, 1.23, 1.26, 1.27, 1.33, 1.37, 2.4, 2.5, 3.4, 3.7, 3.8, 3.9, 3.11, 3.15, 4.3, 4.9, 4.16, 4.19, 5.14, 5.19, 6.2, 6.10, 6.12, 6.15, 6.16, 6.20, 6.23, 6.24, 6.28, 6.29, 6.33 | rien |
+| SEC-021 | rejouer la demande d'un autre | 0.3, 1.35, 1.38, 6.8, 6.35 | rien |
+| SEC-022 | faire exécuter un texte | 0.2, 1.3, 3.3, 3.16, 4.1, 4.9, 5.9, 6.8 | rien |
 | SEC-023 | falsifier un vote, ou lire celui d'un voisin | 1.10, 4.7, 4.9, 4.14 | rien |
 | SEC-024 | faire revenir ce qui était effacé | 0.6, 1.17, 1.25, 3.7, 3.9, 3.11, 3.12, 6.7, 6.34 | rien |
-| SEC-025 | obtenir un secret ou une clé | 0.5, 0.6, 0.7, 0.10 | rien |
-| SEC-026 | entrer par une dépendance | 0.1, 0.7, 0.8, 0.9, 0.11 | rien |
-| SEC-027 | taire ou noyer une annonce grave | 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.21, 1.22, 1.26, 1.28, 1.32, 2.3, 2.5, 2.6, 2.11, 3.3, 3.8, 4.10, 5.12, 5.14, 5.19, 6.20 | rien |
+| SEC-025 | obtenir un secret ou une clé | 0.5, 0.6, 0.7, 0.10, 1.39 | rien |
+| SEC-026 | entrer par une dépendance | 0.1, 0.7, 0.8, 0.9, 0.11, 0.12, 1.39 | rien |
+| SEC-027 | taire ou noyer une annonce grave | 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.21, 1.22, 1.26, 1.28, 1.32, 2.3, 2.5, 2.6, 2.11, 2.12, 2.13, 3.3, 3.8, 4.10, 4.17, 5.12, 5.14, 5.19, 6.20 | rien |
 | SEC-028 | ouvrir un flux non prévu | 0.7 | rien |
-| SEC-029 | sauter un avertissement, ou en fausser la trace | 1.35, 4.5, 4.7, 4.9, 4.14, 5.6, 6.10, 6.14, 6.20, 6.26, 6.33 | 1.6, 1.23, 1.36, 2.2, 2.3, 2.6, 2.8, 2.10, 2.11, 4.1, 4.3, 4.4, 4.11, 4.13, 4.15, 5.1, 5.2, 5.3, 5.4, 5.9, 5.12, 5.14, 5.17, 6.2, 6.4, 6.5, 6.8, 6.9, 6.12, 6.16, 6.18, 6.21, 6.24, 6.27, 6.34 : ces actes avertissent depuis le 27 décembre, au Scrum Master |
+| SEC-029 | sauter un avertissement, ou en fausser la trace | 1.6, 1.23, 1.35, 1.36, 1.38, 2.2, 2.8, 2.10, 2.11, 2.12, 2.13, 4.3, 4.4, 4.5, 4.7, 4.9, 4.11, 4.13, 4.14, 4.15, 4.17, 4.19, 4.20, 5.1, 5.2, 5.4, 5.6, 5.9, 5.12, 5.14, 5.17, 5.20, 5.24, 5.25, 6.2, 6.4, 6.8, 6.9, 6.10, 6.14, 6.16, 6.18, 6.20, 6.21, 6.24, 6.26, 6.27, 6.33, 6.34, 6.35, 6.38 | rien |
 | SEC-030 | se faire passer pour un voisin du serveur | 0.10 | rien |
 
 Les règles du 27 décembre ont leur story : appareil reconnu en 1.34, avertissements en 1.35, assemblée dont vient un titre en 1.36, homonymes
 en 1.37, part, réserve et pièce comparée à son empreinte en 3.14, dette choisie en 5.23, mandat échu en 6.1, remise en 6.8, écriture corrective en
-6.32, vente confirmée corrigée en 6.33, fin de lecture du syndic sortant en 6.34. Les motifs interdits sont en 0.8, les mutants en 0.9 et 0.11, les
+6.32, vente confirmée corrigée en 6.33, fin de lecture du syndic sortant en 6.34. Les stories coupées
+ont pris leurs tests avec elles : acte modificatif en 2.12, montant de mise en concurrence en 2.13, décision sans quorum en 4.17 et 4.18, assemblée
+reportée en 4.19, facture à relire en 5.24, lien sans relevé en 6.35, remise incomplète en 6.36. Les motifs interdits sont en 0.8, les mutants en 0.9 et 0.11, les
 voisins vérifiés en 0.10. Une story citée n'est pas une preuve : aucun test n'existe encore.
 
 Citations relevées dans les 145 stories le 2026-12-27, sur la ligne « Exigences » de chacune. La fin d'une désignation de
@@ -1315,7 +1318,7 @@ n'existe.
 | SEC-027, jugement et paiement contre-passé | annonces `decision_annulee` et `paiement_contre_passe` | fait : modèle A7 et C16, PRD, contrat |
 | SEC-007, pièce retirée et nom corrigé | commande du serveur, aucune route ; flux de la commande vers le stockage | fait : PRD, contrat (natures d'annonce), architecture § 9 bis, ADR 0069. La table du § 4 est à jour |
 | SEC-016, un seul moyen | `porteur` retiré | fait : contrat |
-| SEC-017, bornes | tout ce qui s'envoie est borné, et les pages | fait : contrat. Quatre chiffres fixés au [§ 5](#5-ce-que-chaque-test-doit-voir). Le refus 429 des routes et le refus de quota au dépôt y sont aussi |
+| SEC-017, bornes | tout ce qui s'envoie est borné, et les pages | fait : contrat. Quatre chiffres fixés au [§ 5](#5-ce-que-chaque-test-doit-voir). Les refus 408, 413, 415, 429 et 503 des routes et le refus de quota au dépôt y sont aussi. Stories 0.2 et 0.7 |
 | SEC-018, gestes sensibles | `second_facteur_requis`, `code_recent_requis` ; comptable externe compris ; changer son courriel et rembourser un avoir aussi | fait : contrat, sur les quatorze routes du [§ 5](#5-ce-que-chaque-test-doit-voir), et gate ; ADR 0069 |
 | SEC-020, écrans de la maquette v2 | adresse d'un recommandé sans syndic, liste sans syndic suivant, commune entre homonymes, `a_poster` avec les lots | fait : modèle M6, M21, A5 et S4, PRD, matrice, contrat, ADR 0065. Lectures gardées par le PO |
 | SEC-003, nom d'un acte à la preuve rompue | rendu selon la règle qui ouvre l'acte | fait : modèle A1, FR-041, contrat, ADR 0065 |
@@ -1323,10 +1326,10 @@ n'existe.
 | SEC-003, SEC-020, pièce d'un remboursement | nature « remboursement », toujours privée, fermée à qui contrôle les comptes | fait : modèle C19 et T9, FR-034, FR-035 et FR-040, matrice, contrat, gate. Accepté comme base de travail |
 | SEC-013, SEC-018, dossier de vente complété | pas un geste sensible : rien ne sort de KoproGo, aucun argent ni aucun lot ne bouge. Le lien, lui, demande un code récent, et son contenu ne change plus | fait : modèle C7, FR-043, contrat |
 | SEC-005, SEC-018, effacement | quatorzième geste sensible ; ferme toutes les sessions ; retenu par un titre, une société représentée ou une désignation, en cours ou à venir, et, pour tout syndic sortant, par une passation dont la remise n'est pas complète (décidé par le PO le 2026-12-27) ; définitif, la fiche ne sert plus | fait : modèle A5, B3, M2 et T8, FR-003 et FR-045, contrat, matrice, architecture § 4. Groupe C (modèle, § 13, questions 47, 50 et 51) |
-| SEC-029, avertissement | 409 `avertissement_a_lire`, empreinte renvoyée dans `avertissement_lu`, trace dans l'acte | fait : modèle, PRD, contrat, architecture § 5, ADR 0066 et 0068, story 1.35. Vingt et un actes, vingt-cinq routes. Des stories restent à compléter ([§ 5](#de-la-menace-à-la-story)). Pas éprouvé |
+| SEC-029, avertissement | 409 `avertissement_a_lire`, empreinte renvoyée dans `avertissement_lu`, trace dans l'acte | fait : modèle, PRD, contrat, architecture § 5, ADR 0066 et 0068, story 1.35. Vingt et un actes, vingt-cinq routes. Les stories de ces actes citent l'exigence ([§ 5](#de-la-menace-à-la-story)). Pas éprouvé |
 | SEC-030, voisins | aucun flux neuf : ceux du [§ 4](#4-segmentation-des-flux) sont chiffrés et vérifiés | fait : architecture § 9 (flux internes) et § 10, story 0.10. Pas éprouvé. Certificats à convenir avec Sluis : l'ADR 0071 ne les nomme pas encore |
 | SEC-007, fichier d'une pièce | aucun flux neuf : l'empreinte gardée est comparée à chaque lecture | fait : 409 `piece_alteree`, contrat, architecture § 4, ADR 0067, story 3.14. Pas éprouvé |
-| SEC-003, SEC-014, titre né d'un PV | le jour de l'assemblée et qui l'a convoquée, gardés dans la trace ; un avertissement, et non un refus | fait : modèle M2 et T10, FR-004, contrat, ADR 0065. Story 1.36 à reprendre. Pas éprouvé |
+| SEC-003, SEC-014, titre né d'un PV | le jour de l'assemblée et qui l'a convoquée, gardés dans la trace ; un avertissement, et non un refus | fait : modèle M2 et T10, FR-004, contrat, ADR 0065, story 1.36. Pas éprouvé |
 | SEC-003, SEC-014, syndic élu sans quorum ou selon le PV | préparé par une administratrice, confirmé par une autre ; aucun droit avant | décidé par le PO le 2026-12-27. Fait : modèle T10, FR-004, matrice, contrat, architecture § 4, ADR 0065. Sans story. Pas éprouvé |
 | SEC-001, SEC-017, vos données | textes fixes sur l'usage, les lecteurs, la durée et la source ; recours nommés dans un refus | fait : contrat, ADR 0069. Pas éprouvé |
 | SEC-026, page « à propos » | statique, version et commit posés à la construction | fait : architecture § 5, ADR 0064. Pas éprouvé |
