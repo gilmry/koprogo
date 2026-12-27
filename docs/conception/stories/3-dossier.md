@@ -173,6 +173,32 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
 - **Note** : décidé par délégation du PO, à part de 3.4, déjà pleine. Les durées et la personne qui répond sans
   compte attendent l'ASBL, avant toute donnée réelle. L'écran affiche ces textes et n'en écrit aucun.
 
+### 3.16 : Porter le numéro de l'ACP sur chaque document
+- **En tant que** syndic, **je veux** que chaque document de l'ACP porte son numéro d'entreprise, **afin que** la
+  mention voulue par la loi y soit sans que je la retape.
+- **Exigences** : FR-001, FR-021, FR-024, FR-046, SEC-022
+- **Points d'API** : aucun nouveau
+- **Après** : 1.5, 3.3, 3.5
+- **Couches** : domain, infrastructure, écran · **Taille** : S
+- **Écran** : haut de chaque document et pied de chaque courriel : nom légal et numéro ; « numéro à compléter » s'il
+  manque encore.
+- **Critère** : Étant donné Les Tilleuls inscrits avec leur numéro, quand KoproGo produit un document ou un courriel
+  en leur nom, alors le nom légal et ce numéro s'y lisent.
+- **Tests** :
+  - `@happy` : la liste des participants et le courriel d'une annonce portent les deux.
+  - `@negative` : sorte de document ajoutée sans cet en-tête : le test, qui parcourt la liste fermée des sortes, est
+    rouge ; numéro envoyé avec la demande d'un document (cas 4, `champ_invalide`) : c'est refusé et rien n'est
+    produit.
+  - `@edge` : numéro absent de l'inscription : le document sort avec « numéro à compléter », sans avertissement ;
+    numéro corrigé : les documents suivants portent le nouveau, ceux déjà sortis ne changent pas.
+  - `@security` : deux ACP dans la même file d'envoi, chaque document porte le numéro de la sienne ; un nom légal
+    avec une balise s'imprime tel quel. Défauts à remettre : garder l'en-tête du document d'avant ; recomposer un
+    ancien document ; imprimer le nom sans l'échapper.
+- **Preuves** : `numero_sur_chaque_document`.
+- **Note** : décidé par délégation du PO, d'après la règle B7. Convocation, PV, appel, décompte, dossier de vente,
+  liste, export, lettre et courriel : chaque story qui en crée une sorte l'ajoute à la liste fermée, et ce test la
+  couvre alors.
+
 ### 3.5 : Montrer que l'ACP existe
 - **En tant que** PO, **je veux** voir le flux 1 en entier, **afin de** juger l'incrément 1.
 - **Exigences** : FR-001, FR-002, FR-003, FR-004, FR-005, FR-010, FR-011, FR-013, FR-050, SEC-001, SEC-017

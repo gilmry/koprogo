@@ -265,7 +265,7 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
   - `@happy` : désignation d'Ève, inscrite par l'administratrice sur l'écrit des titulaires ; Ève et Marc sont
     prévenus, avec le lot, la personne désignée et le jour.
   - `@negative` : désignation sans pièce : c'est refusé (cas 4) et le mandataire reste le même, ou le lot reste sans
-    mandataire ; Sofia, titulaire de C2 avec Ève, s'inscrit elle-même : c'est refusé (cas 5, `titre_insuffisant`,
+    mandataire ; Sofia, titulaire de C2 avec Ève, s'inscrit elle-même : c'est refusé (cas 1, `titre_insuffisant`,
     exemple « mandataire_pour_soi » du contrat), et Rosa l'inscrit sur l'écrit des deux.
   - `@edge` : mandataire changé après la convocation, le nouveau vote et la convocation reste valable ; un même
     titulaire pour deux lots compte pour une tête, avec les quotités des deux ; mandataire remplacé, Ève et Marc
