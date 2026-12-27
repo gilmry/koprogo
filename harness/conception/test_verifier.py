@@ -2551,6 +2551,48 @@ class Conception(unittest.TestCase):
                 change()
                 self.vu(self.exemples(), attendu)
 
+    def test_litiges_mal_dits(self):
+        """C15, A2 : une fin sans jugement, sa correction, et ce que la partie adverse ne lit pas."""
+        route = "/api/v1/acps/{acp}/litiges"
+
+        def litige(exemple, garde=lambda x: "fins" in x):
+            reponse = self.api["paths"][route]["get"]["responses"]["200"]["content"]["application/json"]
+            return next(x for x in reponse["examples"][exemple]["value"]["elements"] if garde(x))
+
+        def acte(sorte, etat):
+            return next(
+                a
+                for _, x in v.objets_des_exemples(self.api)
+                if "issue" in x
+                for a in x.get(sorte, ())
+                if a["etat"] == etat
+            )
+
+        schemas = lambda: self.api["components"]["schemas"]  # noqa: E731
+        lecture = lambda: self.api["paths"][route]["get"]["responses"]["200"]  # noqa: E731
+        for change, attendu in (
+            (lambda: litige("conseil").update(issue="en_cours"), "issue en_cours, termine_sans_jugement attendue"),
+            (lambda: acte("fins", "en_vigueur").update(etat="annule"), "l'acte annulé dit quand"),
+            (lambda: acte("fins", "annule").update(etat="en_vigueur"), "deux actes en vigueur"),
+            (lambda: acte("fins", "remplace").pop("remplace_par"), "se lisent tous les deux"),
+            (lambda: acte("fins", "remplace").update(depose_le="2099-01-01T10:00:00+01:00"), "après le premier"),
+            (lambda: litige("partie_adverse").update(pieces=[]), "lu par la partie adverse : pieces"),
+            (lambda: litige("partie_adverse").update(mentions=["sans_piece"]), "partie adverse : mentions"),
+            (lambda: litige("partie_adverse")["fins"][0].update(avertissements=[]), "adverse : avertissements"),
+            (lambda: lecture()["content"]["application/json"]["examples"].pop("partie_adverse"), "pas montrée"),
+            (lambda: litige("conseil")["fins"][0].pop("pieces"), "la marque « sans pièce »"),
+            (lambda: schemas()["FinDeLitige"].pop("x-partie-adverse"), "schéma FinDeLitige : « x-partie-adverse »"),
+            (lambda: schemas()["Litige"]["required"].append("pieces"), "son absence se verrait"),
+            (
+                lambda: schemas()["FinDeLitige"]["properties"].update(nombre_de_pieces={"type": "integer"}),
+                "nombre_de_pieces : une pièce hors",
+            ),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
     def test_comptes_mal_montres(self):
         lu = self.lu
         for change, attendu in (

@@ -399,6 +399,12 @@ SANS_BLOQUER = {
 }
 # Les réponses communes d'une demande mal envoyée. 408 : partout. Les autres : là où un corps s'envoie.
 ENVOIS = {"408": "DemandeTropLente", "413": "DemandeTropLourde", "415": "FormatRefuse"}
+# C15 : ce que la partie adverse ne reçoit jamais, sous aucun titre, et sans que rien le dise.
+CACHES_A_LA_PARTIE_ADVERSE = {
+    "Litige": ["avertissements", "mentions", "pieces"],
+    "FinDeLitige": ["avertissements", "mentions", "pieces"],
+    "JugementDeLitige": ["pieces"],
+}
 # Le seul endroit où l'administratrice lit une annonce, née de son geste (S4).
 A_POSTER = ("POST /personnes", "200")
 # Une adresse dans un texte : une rue, ou un code postal suivi d'une commune.
@@ -825,6 +831,52 @@ def seance_mal_gardee(api):
         for lu in (a for y in votes for a in y.get("avertissements", ())):
             if lu["cas"] == VOTE and VOTE_RESERVE & {s["situation"] for s in lu["situations"]}:
                 yield f"{ou} : assemblée : la trace d'un vote, hors de la séance (§ 13, règle 7)"
+
+
+def litiges_mal_dits(api):
+    """C15, A2 : la fin d'un litige se lit avec lui, et la partie adverse ne lit rien d'une pièce."""
+    schemas = api["components"]["schemas"]
+    for nom, caches in CACHES_A_LA_PARTIE_ADVERSE.items():
+        schema = schemas.get(nom, {"properties": {}})
+        if schema.get("x-partie-adverse") != caches:
+            yield f"schéma {nom} : « x-partie-adverse » nomme {', '.join(caches)} (C15)"
+        if exiges := sorted(set(caches) & set(schema.get("required", []))):
+            yield f"schéma {nom} : {', '.join(exiges)} exigé, son absence se verrait (C15)"
+        if autres := sorted(c for c in schema["properties"] if "piece" in c and c not in caches):
+            yield f"schéma {nom} : {', '.join(autres)} : une pièce hors de « x-partie-adverse » (C15)"
+    for ou, x in objets_des_exemples(api):
+        if not {"issue", "objet"} <= set(x):
+            continue
+        fins, jugements = x.get("fins", []), x.get("jugements", [])
+        actes = {a["identifiant"]: a for a in (*fins, *jugements)}
+        gardes = [a for a in actes.values() if a["etat"] == "en_vigueur"]
+        if len(gardes) > 1:
+            yield f"{ou} : litige : deux actes en vigueur y mettent fin (C15)"
+        attendue = gardes[0].get("issue", "termine_sans_jugement") if gardes else "en_cours"
+        if x["issue"] != attendue:
+            yield f"{ou} : litige : issue {x['issue']}, {attendue} attendue (C15)"
+        for a in actes.values():
+            remplacant = actes.get(a.get("remplace_par"))
+            if (a["etat"] == "remplace") != (remplacant is not None):
+                yield f"{ou} : litige : l'acte remplacé et celui qui le remplace se lisent tous les deux (A2)"
+            elif remplacant and remplacant["depose_le"] <= a["depose_le"]:
+                yield f"{ou} : litige : le second acte se dépose après le premier (A2)"
+            if (a["etat"] == "annule") != ("annule_le" in a):
+                yield f"{ou} : litige : l'acte annulé dit quand (A2)"
+    ops = {court(ou): op for ou, op in operations(api)}
+    lecture = ops["GET /acps/{acp}/litiges"]["responses"]["200"]["content"]["application/json"]
+    exemples = {n: e["value"]["elements"] for n, e in lecture.get("examples", {}).items()}
+    if "partie_adverse" not in exemples:
+        yield "GET /acps/{acp}/litiges : la lecture par la partie adverse n'est pas montrée (C15)"
+    for nom, elements in exemples.items():
+        for x in elements:
+            for objet in (x, *x.get("fins", []), *x.get("jugements", [])):
+                dits = sorted({"avertissements", "mentions", "pieces"} & set(objet))
+                if nom == "partie_adverse" and dits:
+                    yield f"litige lu par la partie adverse : {', '.join(dits)} (C15)"
+            for fin in x.get("fins", ()) if nom != "partie_adverse" else ():
+                if bool(fin.get("pieces")) == ("sans_piece" in fin.get("mentions", ())):
+                    yield "litige : une fin a sa pièce, ou la marque « sans pièce » (A3)"
 
 
 def mes_donnees_mal_dites(api):
@@ -2860,7 +2912,7 @@ def verifier_exemples(api, modele):
     ecarts += [*assemblees_mal_montrees(api), *comptes_mal_montres(api)]
     ecarts += [*assemblees_remplacees_mal_montrees(api), *decisions_d_ailleurs_mal_dites(api)]
     ecarts += [*dossiers_mal_montres(api), *remboursements_mal_montres(api)]
-    ecarts += [*seance_mal_gardee(api), *mes_donnees_mal_dites(api)]
+    ecarts += [*seance_mal_gardee(api), *mes_donnees_mal_dites(api), *litiges_mal_dits(api)]
     ecarts += [*remises_mal_montrees(api), *gestes_hors_mandat(api)]
     rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]
     if "annonce_a_poster" not in rendues.get("adresse_corrigee", {}).get("value", {}):

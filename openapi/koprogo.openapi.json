@@ -12199,17 +12199,43 @@
               "schema": {
                 "$ref": "#/components/schemas/JugementDemande"
               },
-              "example": {
-                "decision": "0193f0a1-7c00-7000-8000-000000000008",
-                "effet": "annule",
-                "le": "2027-09-01",
-                "piece": "0193f0a1-7c00-7000-8000-000000000059",
-                "texte": "La décision est annulée."
+              "examples": {
+                "decision": {
+                  "summary": "Une décision annulée",
+                  "value": {
+                    "decision": "0193f0a1-7c00-7000-8000-000000000008",
+                    "effet": "annule",
+                    "le": "2027-09-01",
+                    "piece": "0193f0a1-7c00-7000-8000-000000000059",
+                    "texte": "La décision est annulée."
+                  }
+                },
+                "litige": {
+                  "summary": "L'administratrice désigne le litige par son numéro de rôle",
+                  "value": {
+                    "numero_de_role": "27/2345/A",
+                    "effet": "demande_non_fondee",
+                    "le": "2027-11-22",
+                    "piece": "0193f0a1-7c00-7000-8000-000000013008",
+                    "texte": "La demande est rejetée."
+                  }
+                },
+                "remplacement": {
+                  "summary": "Le jour du premier dépôt était faux",
+                  "value": {
+                    "litige": "0193f0a1-7c00-7000-8000-000000013005",
+                    "remplace": "0193f0a1-7c00-7000-8000-000000013004",
+                    "effet": "demande_non_fondee",
+                    "le": "2027-11-22",
+                    "piece": "0193f0a1-7c00-7000-8000-000000013008",
+                    "texte": "La demande est rejetée."
+                  }
+                }
               }
             }
           }
         },
-        "description": "Le syndic, ou l'administratrice sans titre. Elle désigne la décision ou le litige sans le lire, avec « vise » ou « numero_de_role ». Une décision annulée ou réformée est annoncée à tous les copropriétaires, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7)."
+        "description": "Le syndic, ou l'administratrice sans titre. Elle désigne la décision ou le litige sans le lire, avec « vise » ou « numero_de_role ». Une décision annulée ou réformée est annoncée à tous les copropriétaires, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). Un jugement sur un litige terminé sans jugement est accepté, et remplace cette fin. La réponse est la même dans les deux cas, et ne dit rien du litige. Un litige déjà jugé : 409 « etat_change », la même pour tous ; un appel est un autre litige, une erreur se corrige avec « remplace » (A2, C15)."
       }
     },
     "/api/v1/acps/{acp}/litiges": {
@@ -12218,8 +12244,9 @@
         "tags": [
           "Assemblée"
         ],
-        "summary": "Inscrire une action en justice",
+        "summary": "Inscrire une action en justice, ou sa fin sans jugement",
         "x-exigences": [
+          "FR-021",
           "FR-027"
         ],
         "responses": {
@@ -12323,6 +12350,16 @@
                         "empreinte": "40b8ffae5ef308b3e12f6c47001123b90facd858d3b7bcf8d07c59db669dd188"
                       }
                     }
+                  },
+                  "litige_termine": {
+                    "summary": "Le litige est déjà terminé",
+                    "value": {
+                      "code": "etat_change",
+                      "raison": "litige_termine",
+                      "message": "Ce litige est déjà terminé.",
+                      "action": "Pour corriger sa fin, remplacez l'acte qui l'a terminé.",
+                      "regle": "C15"
+                    }
                   }
                 }
               }
@@ -12341,11 +12378,28 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "champ_invalide",
-                  "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué.",
-                  "champ": "montant_centimes"
+                "examples": {
+                  "champ": {
+                    "summary": "Un champ est absent ou incorrect",
+                    "value": {
+                      "code": "champ_invalide",
+                      "message": "Un champ est absent ou incorrect.",
+                      "action": "Corrigez le champ indiqué.",
+                      "champ": "montant_centimes",
+                      "raison": "champ"
+                    }
+                  },
+                  "jour_a_venir": {
+                    "summary": "Le jour de la fin est à venir",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "jour_a_venir",
+                      "message": "Ce jour n'est pas encore arrivé.",
+                      "action": "Corrigez le jour de la fin du litige.",
+                      "regle": "C15",
+                      "champ": "le"
+                    }
+                  }
                 }
               }
             }
@@ -12380,21 +12434,78 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/LitigeDemande"
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/LitigeDemande"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FinDeLitigeDemande"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AnnulationDeFinDemande"
+                  }
+                ]
               },
-              "example": {
-                "role": "demandeur",
-                "numero_de_role": "27/1234/A",
-                "partie_adverse": {
-                  "nom": "Entreprise Exemple"
+              "examples": {
+                "action": {
+                  "summary": "Une action en justice",
+                  "value": {
+                    "role": "demandeur",
+                    "numero_de_role": "27/1234/A",
+                    "partie_adverse": {
+                      "nom": "Entreprise Exemple"
+                    },
+                    "objet": "Malfaçon en toiture",
+                    "montant_centimes": 1500000,
+                    "piece": "0193f0a1-7c00-7000-8000-000000000077"
+                  }
                 },
-                "objet": "Malfaçon en toiture",
-                "montant_centimes": 1500000,
-                "piece": "0193f0a1-7c00-7000-8000-000000000077"
+                "decision_attaquee": {
+                  "summary": "Un litige qui attaque une décision de l'assemblée",
+                  "value": {
+                    "role": "defendeur",
+                    "numero_de_role": "27/2345/A",
+                    "partie_adverse": {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                      "nom": "Nadia Exemple"
+                    },
+                    "objet": "Annuler la décision « Refaire la toiture »",
+                    "montant_centimes": 0,
+                    "decision_attaquee": "0193f0a1-7c00-7000-8000-000000000008",
+                    "piece": "0193f0a1-7c00-7000-8000-000000000077"
+                  }
+                },
+                "desistement": {
+                  "summary": "Un désistement",
+                  "value": {
+                    "litige": "0193f0a1-7c00-7000-8000-000000013005",
+                    "sorte": "desistement",
+                    "le": "2027-11-03",
+                    "piece": "0193f0a1-7c00-7000-8000-000000013007"
+                  }
+                },
+                "fin_remplacee": {
+                  "summary": "Le jour était faux : une fin en remplace une autre",
+                  "value": {
+                    "litige": "0193f0a1-7c00-7000-8000-000000013005",
+                    "sorte": "desistement",
+                    "le": "2027-11-03",
+                    "piece": "0193f0a1-7c00-7000-8000-000000013007",
+                    "remplace": "0193f0a1-7c00-7000-8000-000000013001"
+                  }
+                },
+                "fin_annulee": {
+                  "summary": "La fin était une erreur : le litige est de nouveau en cours",
+                  "value": {
+                    "litige": "0193f0a1-7c00-7000-8000-000000013005",
+                    "fin_annulee": "0193f0a1-7c00-7000-8000-000000013001"
+                  }
+                }
               }
             }
           }
-        }
+        },
+        "description": "Le syndic seul. Trois formes : un litige, la fin sans jugement d'un litige, l'annulation d'une telle fin. Une fin se corrige par une nouvelle fin, avec « remplace » (A2). L'identifiant rendu est celui de l'acte inscrit ; pour une annulation, celui de la fin annulée. La fin d'un litige ne s'annonce pas. Un litige ou une décision d'une autre ACP : 404, comme inconnu (C15)."
       },
       "get": {
         "operationId": "get_acps_acp_litiges",
@@ -12414,25 +12525,184 @@
                 "schema": {
                   "$ref": "#/components/schemas/PageLitige"
                 },
-                "example": {
-                  "elements": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000015",
-                      "role": "demandeur",
-                      "objet": "Malfaçon en toiture",
-                      "montant_centimes": 1500000,
-                      "issue": "en_cours",
-                      "dispenses_des_frais": [],
-                      "numero_de_role": "27/1234/A",
-                      "partie_adverse": {
-                        "nom": "Entreprise Exemple"
-                      },
-                      "pieces": [
-                        "0193f0a1-7c00-7000-8000-000000000077"
+                "examples": {
+                  "conseil": {
+                    "summary": "Lu par Paul, du conseil",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000015",
+                          "role": "demandeur",
+                          "objet": "Malfaçon en toiture",
+                          "montant_centimes": 1500000,
+                          "issue": "en_cours",
+                          "dispenses_des_frais": [],
+                          "numero_de_role": "27/1234/A",
+                          "partie_adverse": {
+                            "nom": "Entreprise Exemple"
+                          },
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000077"
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000013005",
+                          "role": "defendeur",
+                          "objet": "Annuler la décision « Refaire la toiture »",
+                          "montant_centimes": 0,
+                          "issue": "termine_sans_jugement",
+                          "fins": [
+                            {
+                              "identifiant": "0193f0a1-7c00-7000-8000-000000013002",
+                              "sorte": "desistement",
+                              "le": "2027-11-03",
+                              "depose_le": "2027-11-15T10:00:00+01:00",
+                              "etat": "en_vigueur",
+                              "pieces": [
+                                "0193f0a1-7c00-7000-8000-000000013007"
+                              ]
+                            }
+                          ],
+                          "dispenses_des_frais": [],
+                          "numero_de_role": "27/2345/A",
+                          "partie_adverse": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                            "nom": "Nadia Exemple"
+                          },
+                          "decision_attaquee": "0193f0a1-7c00-7000-8000-000000000008",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000077"
+                          ]
+                        }
+                      ],
+                      "suivant": "curseur-opaque"
+                    }
+                  },
+                  "partie_adverse": {
+                    "summary": "Lu par Nadia, partie adverse",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000013005",
+                          "role": "defendeur",
+                          "objet": "Annuler la décision « Refaire la toiture »",
+                          "montant_centimes": 0,
+                          "issue": "termine_sans_jugement",
+                          "fins": [
+                            {
+                              "identifiant": "0193f0a1-7c00-7000-8000-000000013002",
+                              "sorte": "desistement",
+                              "le": "2027-11-03",
+                              "depose_le": "2027-11-15T10:00:00+01:00",
+                              "etat": "en_vigueur"
+                            }
+                          ],
+                          "dispenses_des_frais": [],
+                          "numero_de_role": "27/2345/A",
+                          "partie_adverse": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                            "nom": "Nadia Exemple"
+                          },
+                          "decision_attaquee": "0193f0a1-7c00-7000-8000-000000000008"
+                        }
                       ]
                     }
-                  ],
-                  "suivant": "curseur-opaque"
+                  },
+                  "fin_corrigee": {
+                    "summary": "Autre cas : une fin annulée, deux fins remplacées, puis un jugement",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000013006",
+                          "role": "defendeur",
+                          "objet": "Annuler la décision « Refaire la toiture »",
+                          "montant_centimes": 0,
+                          "issue": "non_fondee",
+                          "fins": [
+                            {
+                              "identifiant": "0193f0a1-7c00-7000-8000-000000013001",
+                              "sorte": "desistement",
+                              "le": "2027-11-02",
+                              "depose_le": "2027-11-08T10:00:00+01:00",
+                              "etat": "annule",
+                              "annule_le": "2027-11-09T09:00:00+01:00",
+                              "mentions": [
+                                "sans_piece"
+                              ],
+                              "avertissements": [
+                                {
+                                  "cas": "action_en_justice",
+                                  "situations": [
+                                    {
+                                      "situation": "aucune_piece",
+                                      "phrase": "Aucune pièce n'est jointe. Cet acte sera plus difficile à prouver."
+                                    }
+                                  ],
+                                  "lu_le": "2027-11-08T10:00:00+01:00"
+                                }
+                              ]
+                            },
+                            {
+                              "identifiant": "0193f0a1-7c00-7000-8000-000000013002",
+                              "sorte": "accord",
+                              "le": "2027-11-03",
+                              "depose_le": "2027-11-10T10:00:00+01:00",
+                              "etat": "remplace",
+                              "remplace_par": "0193f0a1-7c00-7000-8000-000000013003",
+                              "mentions": [
+                                "sans_piece"
+                              ],
+                              "avertissements": [
+                                {
+                                  "cas": "action_en_justice",
+                                  "situations": [
+                                    {
+                                      "situation": "aucune_piece",
+                                      "phrase": "Aucune pièce n'est jointe. Cet acte sera plus difficile à prouver."
+                                    }
+                                  ],
+                                  "lu_le": "2027-11-10T10:00:00+01:00"
+                                }
+                              ]
+                            },
+                            {
+                              "identifiant": "0193f0a1-7c00-7000-8000-000000013003",
+                              "sorte": "desistement",
+                              "le": "2027-11-03",
+                              "depose_le": "2027-11-15T10:00:00+01:00",
+                              "etat": "remplace",
+                              "remplace_par": "0193f0a1-7c00-7000-8000-000000013004",
+                              "pieces": [
+                                "0193f0a1-7c00-7000-8000-000000013007"
+                              ]
+                            }
+                          ],
+                          "jugements": [
+                            {
+                              "identifiant": "0193f0a1-7c00-7000-8000-000000013004",
+                              "issue": "non_fondee",
+                              "le": "2027-11-22",
+                              "depose_le": "2027-12-01T10:00:00+01:00",
+                              "etat": "en_vigueur",
+                              "pieces": [
+                                "0193f0a1-7c00-7000-8000-000000013008"
+                              ]
+                            }
+                          ],
+                          "dispenses_des_frais": [],
+                          "numero_de_role": "27/2345/A",
+                          "partie_adverse": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                            "nom": "Nadia Exemple"
+                          },
+                          "decision_attaquee": "0193f0a1-7c00-7000-8000-000000000008",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000077"
+                          ]
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -12513,7 +12783,8 @@
           {
             "$ref": "#/components/parameters/Limite"
           }
-        ]
+        ],
+        "description": "La partie adverse d'un litige ne reçoit ni pièce, ni marque « sans pièce », ni trace d'avertissement, sur le litige, sa fin ou son jugement. Sa réponse a la même forme, que ces éléments existent ou non (C15)."
       }
     },
     "/api/v1/acps/{acp}/budgets": {
@@ -19187,7 +19458,7 @@
             "$ref": "#/components/parameters/Limite"
           }
         ],
-        "description": "Une pièce retirée reste dans la liste, avec « retiree_le » (A1). « nature » filtre toute la liste, pas la page déjà lue. (Décidé par délégation du PO) Une pièce de nature « remboursement » n'est dans la liste que pour qui peut l'ouvrir (C19)."
+        "description": "Une pièce retirée reste dans la liste, avec « retiree_le » (A1). « nature » filtre toute la liste, pas la page déjà lue. (Décidé par délégation du PO) Une pièce de nature « remboursement » n'est dans la liste que pour qui peut l'ouvrir (C19). Une pièce d'un litige n'est pas dans la liste de sa partie adverse, sous aucun titre, et rien ne le dit (C15)."
       }
     },
     "/api/v1/acps/{acp}/pieces/{piece}": {
@@ -19338,7 +19609,7 @@
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ],
-        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5). La personne appelée à valider un acte de base lit aussi sa pièce : celle qu'une administratrice a déposée à cette fin, si elle n'a ni envoyé ni corrigé ce brouillon, et tant que l'acte attend encore sa validation. Chaque lecture laisse une trace (S1, B2). Une pièce de nature « remboursement » s'ouvre pour qui peut rembourser un avoir et, une fois l'avoir rendu, pour la personne remboursée, tant qu'elle a un titre. Tout autre lecteur des comptes, conseil, commissaire et comptable externe compris, reçoit « iban_reserve », quel que soit le compte. Pour toute autre personne : 404, comme une pièce inconnue (C19, T9). Avant de rendre le fichier, le serveur compare son empreinte à celle gardée au dépôt : différente, il n'en rend rien (A1). Un syndic sortant ouvre les pièces de sa passation jusqu'au quatre-vingt-dixième jour, et aucune ensuite, même par un lien direct (M3)."
+        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5). La personne appelée à valider un acte de base lit aussi sa pièce : celle qu'une administratrice a déposée à cette fin, si elle n'a ni envoyé ni corrigé ce brouillon, et tant que l'acte attend encore sa validation. Chaque lecture laisse une trace (S1, B2). Une pièce de nature « remboursement » s'ouvre pour qui peut rembourser un avoir et, une fois l'avoir rendu, pour la personne remboursée, tant qu'elle a un titre. Tout autre lecteur des comptes, conseil, commissaire et comptable externe compris, reçoit « iban_reserve », quel que soit le compte. Pour toute autre personne : 404, comme une pièce inconnue (C19, T9). Avant de rendre le fichier, le serveur compare son empreinte à celle gardée au dépôt : différente, il n'en rend rien (A1). Un syndic sortant ouvre les pièces de sa passation jusqu'au quatre-vingt-dixième jour, et aucune ensuite, même par un lien direct (M3). La pièce d'un litige, demandée par sa partie adverse : 404, comme une pièce inconnue (C15)."
       }
     },
     "/api/v1/acps/{acp}/preuve": {
@@ -23808,6 +24079,7 @@
             "homonymes",
             "jamais_inscrite",
             "jour_a_venir",
+            "litige_termine",
             "lot_deja_detenu",
             "lot_ne_d_une_correction",
             "lot_sans_remplacant",
@@ -26867,7 +27139,7 @@
           "observations_occupants": {
             "type": "string",
             "example": "Le hall est mal éclairé.",
-            "description": "Les demandes ou observations écrites des occupants, sur les parties communes, à lire à voix haute (G21). Montré à la seule personne qui tient la séance, au moment où elle lit, jusqu'au PV transmis. Absent ensuite pour tous, même en dépannage, et pour tout autre lecteur. Rien dans la réponse n'explique son absence. Effacé quatre mois après l'assemblée, ou à la fin du procès si une de ses décisions est attaquée. Jamais dans le PV, dans le contenu haché d'un acte, dans un journal ni dans un export."
+            "description": "Les demandes ou observations écrites des occupants, sur les parties communes, à lire à voix haute (G21). Montré à la seule personne qui tient la séance, au moment où elle lit, jusqu'au PV transmis. Absent ensuite pour tous, même en dépannage, et pour tout autre lecteur. Rien dans la réponse n'explique son absence. Effacé quatre mois après l'assemblée ou, si une de ses décisions est attaquée par un litige inscrit, trois mois après le dépôt de ce qui y met fin, jamais avant les quatre mois. Jamais dans le PV, dans le contenu haché d'un acte, dans un journal ni dans un export."
           },
           "proces_verbal": {
             "$ref": "#/components/schemas/ProcesVerbal"
@@ -27991,7 +28263,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000015",
-            "description": "Le litige que ce jugement termine : son « issue » change (C14)."
+            "description": "Le litige que ce jugement termine : son « issue » change (C14). Accepté aussi s'il était terminé sans jugement : le jugement remplace cette fin, et les deux restent visibles (C15)."
           },
           "dispenses_des_frais": {
             "type": "array",
@@ -28044,6 +28316,12 @@
             "description": "À la place de « litige », pour l'administratrice.",
             "minLength": 1,
             "maxLength": 200
+          },
+          "remplace": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000095",
+            "description": "Le jugement inscrit par erreur que celui-ci corrige, sur la même décision ou le même litige (A2). Les deux restent visibles. L'administratrice ne cite ici qu'un jugement qu'elle a inscrit : tout autre lui répond 404."
           }
         }
       },
@@ -28103,7 +28381,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000008",
-            "description": "La décision de l'assemblée que ce procès attaque, s'il y en a une (G15). Le procès est en cours tant que « issue » dit « en_cours » : un jugement déposé avec ce litige y met fin (A7)."
+            "description": "La décision de l'assemblée que ce procès attaque, s'il y en a une (G15). Un appel s'inscrit comme un litige de plus, qui cite la même décision. Une décision d'une autre ACP est refusée comme une décision inconnue : 404."
           },
           "avertissement_lu": {
             "allOf": [
@@ -28149,12 +28427,27 @@
             "type": "string",
             "enum": [
               "en_cours",
+              "termine_sans_jugement",
               "fondee",
               "partiellement_fondee",
               "non_fondee"
             ],
             "example": "en_cours",
-            "description": "« en_cours » jusqu'au jugement déposé avec ce litige."
+            "description": "Celle de l'acte en vigueur : un jugement, ou une fin sans jugement. « en_cours » s'il n'y en a pas, donc aussi après une fin annulée (C15)."
+          },
+          "fins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FinDeLitige"
+            },
+            "description": "Les fins sans jugement, de la plus ancienne à la plus récente, annulées et remplacées comprises (A2). Absent s'il n'y en a pas."
+          },
+          "jugements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JugementDeLitige"
+            },
+            "description": "Les jugements déposés avec ce litige, du plus ancien au plus récent, remplacés compris (A2). Absent s'il n'y en a pas."
           },
           "dispenses_des_frais": {
             "type": "array",
@@ -28184,7 +28477,7 @@
               "format": "uuid",
               "example": "0193f0a1-7c00-7000-8000-000000000020"
             },
-            "description": "Absentes pour la partie adverse, sous tous ses titres."
+            "description": "Celles de l'action, et la correspondance avec l'avocat. Absent pour la partie adverse, sous tous ses titres : la réponse a alors la même forme, qu'une pièce existe ou non, et rien ne le dit (C15)."
           },
           "decision_attaquee": {
             "type": "string",
@@ -28197,16 +28490,22 @@
             "items": {
               "$ref": "#/components/schemas/AvertissementLu"
             },
-            "description": "Les avertissements lus avant cet acte, du plus ancien au plus récent. Absent s'il n'y en a pas."
+            "description": "Les avertissements lus avant cet acte, du plus ancien au plus récent. Absent s'il n'y en a pas. Absent pour la partie adverse, sous tous ses titres : la réponse a alors la même forme, qu'une pièce existe ou non, et rien ne le dit (C15)."
           },
           "mentions": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Mention"
             },
-            "description": "Ce que cet acte porte : « sans pièce ». Lu par qui lit l'acte. Absent s'il n'y a rien à dire."
+            "description": "Ce que cet acte porte : « sans pièce ». Absent s'il n'y a rien à dire. Absent pour la partie adverse, sous tous ses titres : la réponse a alors la même forme, qu'une pièce existe ou non, et rien ne le dit (C15)."
           }
-        }
+        },
+        "x-partie-adverse": [
+          "avertissements",
+          "mentions",
+          "pieces"
+        ],
+        "description": "Un litige, sa fin et ses jugements. La partie adverse ne reçoit aucun des champs nommés par « x-partie-adverse », ici et dans « fins » et « jugements », même si elle a inscrit l'acte. Dans le dossier de vente, personne ne les reçoit."
       },
       "LigneBudget": {
         "type": "object",
@@ -30259,7 +30558,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000015",
-            "description": "Le litige que cette pièce concerne. Exigé d'une correspondance d'avocat. La partie adverse ne la lit pas (C15)."
+            "description": "Le litige que cette pièce concerne. Exigé d'une correspondance d'avocat. Une pièce que cite un litige, sa fin ou son jugement est aussi une pièce de ce litige, même déposée sans ce champ. La partie adverse ne la lit pas (C15)."
           }
         }
       },
@@ -31276,14 +31575,15 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Litige"
-            }
+            },
+            "description": "Sans « partie_adverse », « pieces », « mentions » ni « avertissements », fins et jugements compris : le vendeur ou l'acheteur peut être la partie adverse, et le dossier va aux deux (C15)."
           },
           "documents": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Piece"
             },
-            "description": "À télécharger par le même lien, avec « piece »."
+            "description": "À télécharger par le même lien, avec « piece ». Jamais une pièce d'un litige dont le vendeur ou l'acheteur est la partie adverse (C15)."
           },
           "participants": {
             "type": "array",
@@ -31344,7 +31644,7 @@
               "comptes_corriges"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo, ou d'une assemblée tenue hors de KoproGo (A8). Le texte dit le jour de l'assemblée. « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit (A5). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « avoir_rendu » : à la seule personne à qui un avoir est rendu, à chaque fois, même sans lot. Le texte dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en espèces. Ni montant, ni IBAN (C19). « mandat_bientot_echu » : nonante jours avant la fin du mandat de syndic, ou à l'inscription d'un mandat plus court, en tête jusqu'au dernier jour. Jamais si le suivant est déjà inscrit (M2). « mandat_echu » : le lendemain de la fin, s'il n'y a pas de suivant, en tête jusqu'à ce qu'un syndic soit en fonction (M2). Leur courriel ne nomme personne. « comptes_corriges » : une écriture corrective, à chaque personne qui y a une ligne, et à elle seule, même sans lot (C19)."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo, ou d'une assemblée tenue hors de KoproGo (A8). Le texte dit le jour de l'assemblée. « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit (A5). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « litige » : à tous les copropriétaires, à l'inscription de l'action. Le texte ne dit jamais si une pièce existe. La fin sans jugement ne s'annonce pas (C15). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « avoir_rendu » : à la seule personne à qui un avoir est rendu, à chaque fois, même sans lot. Le texte dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en espèces. Ni montant, ni IBAN (C19). « mandat_bientot_echu » : nonante jours avant la fin du mandat de syndic, ou à l'inscription d'un mandat plus court, en tête jusqu'au dernier jour. Jamais si le suivant est déjà inscrit (M2). « mandat_echu » : le lendemain de la fin, s'il n'y a pas de suivant, en tête jusqu'à ce qu'un syndic soit en fonction (M2). Leur courriel ne nomme personne. « comptes_corriges » : une écriture corrective, à chaque personne qui y a une ligne, et à elle seule, même sans lot (C19)."
           },
           "texte": {
             "type": "string",
@@ -34992,7 +35292,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PieceDuDossier"
-            }
+            },
+            "description": "Une pièce d'un litige n'y est pas pour la personne sortante qui en est la partie adverse, et rien ne le dit (C15)."
           },
           "explication": {
             "type": "string",
@@ -36100,7 +36401,7 @@
       "AvertissementLu": {
         "type": "object",
         "additionalProperties": false,
-        "description": "La trace, gardée avec l'acte : le message a été montré, et la personne a continué. Elle ne se modifie ni ne se supprime. La lit qui a déjà le droit de lire l'acte, et personne d'autre. KoproGo garde aussi l'identifiant de la personne qui a confirmé. Aucune route ne la montre à une autre personne, et il n'entre pas dans ce qui est signé (A1). Exception (§ 13, règle 7) : au cas « resultat_du_vote », les quatre situations de « x-tenue-de-seance » se lisent par la seule personne qui tient la séance, au moment où elle lit, jusqu'au PV transmis. Ensuite, personne, même en dépannage. Le cas et la situation comptent ensemble : la même situation, à un autre acte, se lit avec cet acte. D'un avertissement groupé, seules ces situations se retirent ; s'il n'en reste aucune, l'avertissement entier est absent. Rien dans la réponse ne le dit. Cela vaut pour chaque lecture, la preuve, un export, une annonce et un journal. Seule « GET /moi/donnees » a une autre forme : « MonAvertissement ».",
+        "description": "La trace, gardée avec l'acte : le message a été montré, et la personne a continué. Elle ne se modifie ni ne se supprime. La lit qui a déjà le droit de lire l'acte, et personne d'autre, sauf la partie adverse d'un litige, qui ne la reçoit jamais (C15). KoproGo garde aussi l'identifiant de la personne qui a confirmé. Aucune route ne la montre à une autre personne, et il n'entre pas dans ce qui est signé (A1). Exception (§ 13, règle 7) : au cas « resultat_du_vote », les quatre situations de « x-tenue-de-seance » se lisent par la seule personne qui tient la séance, au moment où elle lit, jusqu'au PV transmis. Ensuite, personne, même en dépannage. Le cas et la situation comptent ensemble : la même situation, à un autre acte, se lit avec cet acte. D'un avertissement groupé, seules ces situations se retirent ; s'il n'en reste aucune, l'avertissement entier est absent. Rien dans la réponse ne le dit. Cela vaut pour chaque lecture, la preuve, un export, une annonce et un journal. Seule « GET /moi/donnees » a une autre forme : « MonAvertissement ».",
         "required": [
           "cas",
           "situations",
@@ -36228,7 +36529,7 @@
           "assemblee_hors_de_koprogo"
         ],
         "example": "sans_quorum",
-        "description": "Ce qui manque à un acte inscrit quand même, ou ce qui le rend discutable. Le mot que l'écran montre est dans « x-mots ». Une mention n'ouvre ni ne ferme aucun droit. Elle part quand ce qui manquait est donné, et la trace la garde.",
+        "description": "Ce qui manque à un acte inscrit quand même, ou ce qui le rend discutable. Le mot que l'écran montre est dans « x-mots ». « sans pièce » ne se rend jamais à la partie adverse d'un litige (C15). Une mention n'ouvre ni ne ferme aucun droit. Elle part quand ce qui manquait est donné, et la trace la garde.",
         "x-mots": {
           "sans_quorum": "sans quorum",
           "adopte_selon_le_pv": "adopté selon le PV",
@@ -36505,6 +36806,237 @@
             "type": "string",
             "format": "date-time",
             "example": "2027-02-01T10:05:00+01:00"
+          }
+        }
+      },
+      "FinDeLitigeDemande": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "La fin d'un litige sans jugement. Le litige d'origine ne change pas, la fin s'y ajoute, et la part de personne ne bouge (C15).",
+        "required": [
+          "litige",
+          "sorte",
+          "le"
+        ],
+        "properties": {
+          "litige": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000015",
+            "description": "Le litige qui prend fin. Déjà terminé, par jugement ou non : 409 « etat_change », sauf pour remplacer sa fin en vigueur."
+          },
+          "sorte": {
+            "type": "string",
+            "enum": [
+              "desistement",
+              "accord"
+            ],
+            "example": "desistement"
+          },
+          "le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-11-03",
+            "description": "Le jour du désistement ou de l'accord, à l'heure de Bruxelles. Aujourd'hui est accepté. Un jour à venir : 422 « champ_invalide »."
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000020",
+            "description": "Facultative. Sans elle, l'avertissement « action_en_justice », puis la marque « sans pièce » (A3). Citée ici, elle devient une pièce de ce litige."
+          },
+          "remplace": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000013001",
+            "description": "La fin en vigueur que celle-ci corrige (A2). Les deux restent visibles. Une fin déjà annulée ou remplacée, même par un jugement : 409 « etat_change »."
+          },
+          "avertissement_lu": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Empreinte"
+              }
+            ],
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+          }
+        }
+      },
+      "AnnulationDeFinDemande": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Annuler une fin sans jugement inscrite par erreur (A2). Le litige est de nouveau en cours, et une nouvelle fin est acceptée. La fin annulée reste visible.",
+        "required": [
+          "litige",
+          "fin_annulee"
+        ],
+        "properties": {
+          "litige": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000015",
+            "description": "Le litige de cette fin."
+          },
+          "fin_annulee": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000013001",
+            "description": "La fin en vigueur à annuler. Déjà annulée ou remplacée, même par un jugement : 409 « etat_change »."
+          }
+        }
+      },
+      "FinDeLitige": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Une fin sans jugement. Lue par qui lit le litige, dans les mêmes limites. Elle ne s'annonce pas (C15).",
+        "required": [
+          "identifiant",
+          "sorte",
+          "le",
+          "depose_le",
+          "etat"
+        ],
+        "x-partie-adverse": [
+          "avertissements",
+          "mentions",
+          "pieces"
+        ],
+        "properties": {
+          "identifiant": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000013001"
+          },
+          "sorte": {
+            "type": "string",
+            "enum": [
+              "desistement",
+              "accord"
+            ],
+            "example": "desistement"
+          },
+          "le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-11-03",
+            "description": "Le jour du désistement ou de l'accord."
+          },
+          "depose_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-11-15T10:00:00+01:00",
+            "description": "Le moment du dépôt dans KoproGo. C'est de lui que partent les trois mois de G21, pas du jour de l'acte."
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "en_vigueur",
+              "annule",
+              "remplace"
+            ],
+            "example": "en_vigueur",
+            "description": "Un seul acte en vigueur au plus met fin à un litige (C15)."
+          },
+          "annule_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-11-20T09:00:00+01:00",
+            "description": "Présent si l'état est « annule », et alors seulement."
+          },
+          "remplace_par": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000013002",
+            "description": "La fin ou le jugement qui remplace celle-ci, dans le même litige. Présent si l'état est « remplace », et alors seulement."
+          },
+          "pieces": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-000000000020"
+            },
+            "description": "Absent pour la partie adverse, sous tous ses titres : la réponse a alors la même forme, qu'une pièce existe ou non, et rien ne le dit (C15)."
+          },
+          "mentions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mention"
+            },
+            "description": "Ce que cette fin porte : « sans pièce ». Absent s'il n'y a rien à dire. Absent pour la partie adverse, sous tous ses titres : la réponse a alors la même forme, qu'une pièce existe ou non, et rien ne le dit (C15)."
+          },
+          "avertissements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvertissementLu"
+            },
+            "description": "Les avertissements lus avant cette fin, du plus ancien au plus récent. Absent s'il n'y en a pas. Absent pour la partie adverse, sous tous ses titres : la réponse a alors la même forme, qu'une pièce existe ou non, et rien ne le dit (C15)."
+          }
+        }
+      },
+      "JugementDeLitige": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Un jugement déposé avec ce litige. Lu par qui lit le litige (A7, C15).",
+        "required": [
+          "identifiant",
+          "issue",
+          "le",
+          "depose_le",
+          "etat"
+        ],
+        "x-partie-adverse": [
+          "pieces"
+        ],
+        "properties": {
+          "identifiant": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000013004"
+          },
+          "issue": {
+            "type": "string",
+            "enum": [
+              "fondee",
+              "partiellement_fondee",
+              "non_fondee"
+            ],
+            "example": "non_fondee"
+          },
+          "le": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-11-10",
+            "description": "Le jour du jugement."
+          },
+          "depose_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-11-15T10:00:00+01:00",
+            "description": "Le moment du dépôt dans KoproGo. C'est de lui que partent les trois mois de G21, pas du jour de l'acte."
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "en_vigueur",
+              "remplace"
+            ],
+            "example": "en_vigueur",
+            "description": "Un seul acte en vigueur au plus met fin à un litige (C15)."
+          },
+          "remplace_par": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000095",
+            "description": "Le jugement qui corrige celui-ci. Présent si l'état est « remplace », et alors seulement."
+          },
+          "pieces": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-000000000020"
+            },
+            "description": "Absent pour la partie adverse, sous tous ses titres : la réponse a alors la même forme, qu'une pièce existe ou non, et rien ne le dit (C15)."
           }
         }
       }
