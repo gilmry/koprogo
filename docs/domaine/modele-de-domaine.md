@@ -48,7 +48,9 @@ Partout dans ce modèle, « à confirmer par un juriste » ou « par un comptabl
 - KoproGo aide à la conformité et ne la garantit pas. L'outil bloque, avertit ou aide : voir les
   [trois niveaux](#une-aide-pas-une-garantie).
 - Un mandat de syndic échu ne donne plus aucun pouvoir, sauf remettre le dossier (M2, M3).
-- L'effacement d'un syndic échu attend la remise du dossier (A5).
+- Tout syndic sortant, échu, révoqué ou démissionnaire, lit le dossier pendant 90 jours après la fin de son
+  mandat, pas au-delà. Déclarer la remise reste toujours possible (M3).
+- L'effacement de ses données attend la remise du dossier (A5), à confirmer par l'ASBL avant toute donnée réelle.
 - Une erreur découverte après une clôture ne rouvre pas l'exercice : une écriture corrective s'ajoute dans
   l'exercice ouvert (C19).
 
@@ -131,6 +133,17 @@ règle, il fait une de ces trois choses :
   représentant : il se clôt, puis un nouveau titre, avec sa pièce, nomme l'autre personne (A1, T10). (Décidé
   par délégation du PO) Une fiche effacée ne reçoit aucun titre et ne représente personne (A5). (Décidé par
   délégation du PO)
+  - **Quand le représentant part et que la société reste syndic**, la règle donne ceci. Son titre se clôt, avec une
+    pièce. Un autre titre, avec sa pièce, nomme la nouvelle personne ; il peut prendre effet dès le lendemain, et
+    l'ACP garde alors un syndic. Si ce titre manque, l'ACP est sans syndic en fonction dans KoproGo : M7
+    s'applique, et aucun paiement ne part. La passation, la lecture de 90 jours et l'effacement retenu portent sur
+    la personne partie (M3, A5). (Déduit de T8, M2, M4 et M6)
+  - **Ce que la règle ne dit pas** : quelle pièce suffit pour nommer un autre représentant sans nouvelle décision de
+    l'assemblée, et qui remet le dossier à la place de la personne partie. Pour la personne morale qui administre
+    une autre personne morale, le Code des sociétés et des associations veut un successeur désigné en même temps
+    ([article 2:55](https://ibr-ire.be/docs/default-source/fr/Documents/actualites/nouveau-CSA/Nouveau-CSA-compilation-textes.pdf),
+    loi, lue dans une compilation). Rien trouvé qui l'étende au syndic d'une ACP. Limite de la 0.1.0 : aucun geste
+    ne change le représentant d'un titre. (Décidé par délégation du PO)
 - **T9.** Le comptable externe lit les pièces des comptes et les soldes de tous. Les autres pièces de
   gestion lui sont fermées. Il lit les décisions, pas les assemblées. (PO) Cette lecture comprend les
   relevés bancaires. (Gardé par le PO le 2026-12-26, à confirmer par un comptable et par un juriste) Une
@@ -157,6 +170,17 @@ règle, il fait une de ces trois choses :
   - **Le PV nomme une personne effacée depuis le vote** (A5), ou représentée par elle : son titre n'est pas
     préparé. Les autres titres du PV le sont. Si c'est le syndic désigné, l'ACP reste dans l'état d'avant :
     sans syndic, ou avec le syndic en place. (Décidé par délégation du PO)
+  - **Titre de syndic né d'une assemblée : le jour, et qui a convoqué.** Qui l'inscrit d'après un PV dit le jour de
+    l'assemblée et qui l'a convoquée : le syndic, les personnes de M7, ou un juge. L'administrateur lit les deux
+    avant d'inscrire ou de confirmer. S'ils ont changé depuis sa lecture, rien ne s'inscrit et il relit. La trace
+    les garde, avec la personne qui les a déclarés. Seul un administrateur les lit avec le titre. (Décidé par
+    délégation du PO)
+    - **Refus.** L'assemblée convoquée par un syndic et tenue après le dernier jour de son mandat ne donne pas de
+      titre : « assemblee_apres_le_mandat ». Le dernier jour lui-même passe. L'assemblée convoquée selon M7, ou par
+      un juge ou la personne qu'il a nommée, passe aussi (M8). C'est le jour de l'assemblée qui compte, pas celui du
+      PV ni celui de son dépôt. (Déduit de M2, forme décidée par délégation du PO)
+    - **Une décision, un seul titre.** Un titre déjà inscrit d'après une décision n'est pas préparé une seconde fois
+      quand le PV de cette assemblée est signé ou déposé ensuite. (Décidé par délégation du PO)
 
 Trois accès existent hors titre en cours, tous bornés : le **lien signé**, qui donne
 une seule pièce à un notaire ou à un prestataire, la **personne** qui consulte
@@ -170,7 +194,7 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
 | À venir | Rien |
 | En cours | Ce que prévoit la nature du mandat |
 | Échu | Remettre le dossier (M3), rien d'autre |
-| Clos | Remettre le dossier pendant la passation (M3), puis rien |
+| Clos | Remettre le dossier (M3), rien d'autre |
 
 - **M1.** Le mandat de syndic dure trois ans au plus. (Loi, 3.89 § 1er)
 - **M2.** Un mandat de syndic échu ne donne plus aucun pouvoir, dès le lendemain de son dernier jour. Seule
@@ -196,17 +220,33 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
     provisoire (M8). (Décidé par délégation du PO)
   - **Assemblée tenue avant, PV signé pas encore déposé.** Un administrateur dépose ce PV comme preuve du titre
     qu'il donne, et un autre administrateur inscrit ce titre. Une fois en fonction, le nouveau syndic dépose le PV
-    dans l'assemblée. (Déduit de T10, S1 et G19)
+    dans l'assemblée, sans préparer un second titre (T10). (Déduit de T10, S1 et G19)
   - **S'il a un lot**, il garde ses droits de copropriétaire (T3), et peut convoquer à ce titre selon M7.
     (Déduit de T3 et M7)
 - **M3.** **Remettre le dossier** est un devoir, dans les trente jours de la fin du mandat. (Loi, 3.89 § 5,
   7°) Pour un mandat échu comme pour un mandat clos, la passation s'ouvre à la fin du mandat. (Déduit de M6)
+  - **Syndic sortant** : celui dont le mandat est échu, révoqué ou fini par démission. La même règle vaut pour les
+    trois. (PO, 2026-12-27) Un titre clos pour « erreur de saisie » n'ouvre aucune passation. Un syndic reconduit
+    n'est pas sortant : si la même personne reprend un titre de syndic de l'ACP, sa passation non remise se ferme,
+    et n'a plus à être déclarée. (Décidé par délégation du PO)
   - **Ce que cela permet** : lire la passation, voir ce qui manque, dire pourquoi un élément manque, puis
     déclarer la remise. Rien de ce qui suit la fin du mandat ne se lit. (Déduit de M6)
-  - **Combien de temps** : jusqu'à la remise. Les trente jours sont le délai du devoir : passés, le retard
-    s'affiche, et la remise reste possible (M6). La loi ne dit pas quand cet accès finit : question 3 du
-    § 13, toujours ouverte. Tant que la remise d'un mandat échu n'est pas déclarée, les données du syndic ne
-    s'effacent pas (A5).
+  - **Lire, 90 jours.** La lecture du dossier se ferme 90 jours après la fin du mandat. (PO, 2026-12-27, à confirmer
+    par l'ASBL avant toute donnée réelle : question 3 du § 13) Les jours se comptent depuis le dernier jour du
+    mandat, à l'heure de Bruxelles : le 90e se lit, le 91e non. L'arrivée d'un successeur n'y change rien. La
+    remise déclarée ferme la lecture plus tôt. (Décidé par délégation du PO)
+  - **Déclarer, sans limite.** La déclaration de remise reste toujours possible. (PO, 2026-12-27) Les trente jours
+    sont le délai du devoir : passés, le retard s'affiche (M6).
+  - **Après le 90e jour, avant la remise**, il voit la seule liste de ce qui manque : la sorte de chaque élément
+    encore sans pièce ni explication, comme « contrats » ou « assurances », et la date limite passée. Il ne voit ni
+    pièce, ni nom de pièce, ni élément déjà complet, ni explication déjà écrite. Il peut encore dire pourquoi un
+    élément manque, puis déclarer la remise. (Décidé par délégation du PO)
+  - **Remise incomplète après ce jour** : elle est refusée, et rien n'est déclaré. Le refus nomme la sorte de chaque
+    élément qui manque et dit quoi faire : l'expliquer. Il ne rend aucun contenu et ne rouvre pas la lecture.
+    (Décidé par délégation du PO)
+  - **Une fois la remise déclarée**, il ne voit plus rien à ce titre. S'il a un lot, il garde ses droits de
+    copropriétaire (T3). (Déduit de M6 et T3)
+  - **L'effacement** de ses données attend la remise (A5).
 - **M4.** Une ACP a au plus un syndic à la fois. (Proposé) L'assemblée peut lui
   adjoindre un syndic provisoire, pour une durée ou des fins déterminées. (Loi, 3.89
   § 7)
@@ -215,7 +255,8 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
 - **M6.** Le dossier complet est transmis sous trente jours au successeur ou, sans
   successeur, au président de la dernière assemblée. (Loi, 3.89 § 5, 7°)
   - **Remise.** Une remise refusée nomme chaque élément qui manque. Les pièces d'un élément se lisent avec
-    leur nom. Le jour de la remise est gardé, et son retard se lit encore après. (Décidé par délégation du PO)
+    leur nom ; pour le syndic sortant, tant que sa lecture est ouverte (M3). Le jour de la remise est gardé, et
+    son retard se lit encore après. (Décidé par délégation du PO)
   - **Liste des participants, sans successeur.** La personne qui présidait la dernière assemblée, et qui
     reçoit le dossier, lit la liste des participants : noms, lots et parts. Ni adresse, ni courriel, ni
     téléphone. Cette lecture s'ouvre avec la passation qui la désigne et se ferme dès qu'un syndic est en
@@ -376,6 +417,12 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     lit la commune de chacune. Sans homonyme, elle est absente. Ni rue, ni code postal, ni courriel, ni
     téléphone, ni date de naissance. Même nom et même commune : l'écran dit de vérifier avec le syndic, sur
     la pièce, hors de l'écran. (Gardé par le PO le 2026-12-26)
+    - **Avant d'inscrire une fiche.** Si une fiche porte déjà ce nom, sans tenir compte des majuscules, des accents
+      ni des espaces, rien n'est inscrit d'abord. L'administrateur voit ce que rend la recherche, rien de plus. Il
+      prend la fiche existante, ou confirme que c'est une autre personne. Un homonyme inscrit entre-temps est montré
+      à son tour. (Décidé par délégation du PO)
+    - **Trace.** Elle garde les identifiants montrés et la confirmation, sans aucun nom. (Décidé par délégation du
+      PO)
   - **Effacement** : réussi, il ferme aussitôt toutes les sessions de la personne, sur tous ses appareils. Ses
     liens, ses codes et son second facteur ne servent plus. Tout se fait d'un seul coup, et la réponse est la
     dernière rendue. Refusé, il ne ferme rien. Rejoué après une restauration (S5), il ferme aussi les
@@ -389,8 +436,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     d'effet est à venir le retient comme s'il était en cours. Représenter une société (T8) dans un titre en
     cours ou à venir le retient comme un titre à son nom ; une fois ce titre fini, ou une autre personne
     nommée à sa place, il passe. (Décidé par délégation du PO, à confirmer par un juriste)
-    - **Syndic échu** : son mandat n'est plus un titre en cours (M2), mais l'effacement attend qu'il ait déclaré la
-      remise du dossier (M3), même si un nouveau syndic est en fonction. (PO, 2026-12-27, à confirmer par l'ASBL
+    - **Syndic sortant**, échu, révoqué ou démissionnaire : il n'a plus de titre en cours, mais l'effacement attend
+      qu'il ait déclaré la remise du dossier (M3). Ni un nouveau syndic en fonction, ni la fin de sa lecture au 90e
+      jour ne le libèrent. (PO, 2026-12-27, à confirmer par l'ASBL
       avant toute donnée réelle) Pour une société, cela vaut pour la personne qui la représentait. (Déduit de T8)
     - **Le refus** dit laquelle des trois raisons joue : un titre, y compris de représentant ; une désignation
       comme mandataire d'un lot ; un dossier à remettre. Pour la troisième, il dit aussi que l'effacement passera
@@ -637,6 +685,8 @@ s'ajoute dans l'exercice ouvert (C19).
   - Un bulletin blanc ou nul n'est pas une abstention : la loi distingue les trois. (Loi, 3.87 § 8) Il se note
     donc à part, « Blanc ou nul », à côté de « Pour », « Contre » et « S'abstient ». Le PV ne nomme personne pour
     cela, et le résultat est le même. (Décidé par délégation du PO)
+  - Pour noter d'un coup les lignes encore vides, trois choix seulement : « Pour », « Contre » et « S'abstient ». « Blanc
+    ou nul » se note ligne par ligne. (Décidé par délégation du PO)
 - **G11.** Un prestataire de l'ACP ne vote pas sur sa propre mission.
   (Loi, 3.87 § 9)
 - **G12.** Le PV dit les majorités et nomme ceux qui ont voté contre ou se sont
@@ -676,6 +726,10 @@ s'ajoute dans l'exercice ouvert (C19).
   - **Ce qui reste.** Une présence, une heure ou un vote corrigé garde l'ancienne valeur, avec le motif, le
     jour et l'auteur. Pour un vote, c'est l'ancien résultat. La personne qui tient la séance les relit
     jusqu'au PV transmis. Ensuite, chacun lit ce que dit le PV (G12). (Décidé par délégation du PO)
+  - **PV déjà rédigé.** Une correction, avant la signature, périme le PV rédigé. Il se rédige de nouveau, puis se
+    signe : une signature donnée sur l'ancien texte ne compte pas pour le nouveau. Le PV signé
+    sur l'ancien texte est refusé au dépôt. Une fois le PV signé déposé, aucune erreur de séance ne se
+    corrige plus. (Décidé par délégation du PO, à confirmer par un juriste si un signataire est parti)
 - **G18.** L'assemblée est présidée par un copropriétaire. Le secrétaire est désigné à
   l'ouverture. (Loi, 3.87 §§ 5 et 10)
 - **G19.** Une procuration nomme son mandataire et vaut pour une assemblée, et pour la seconde si le quorum
@@ -931,6 +985,13 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       correction est refusée. (Décidé par délégation du PO)
     - **Pendant l'attente**, elle retient la clôture (C20) et tout transfert du même lot. (Décidé par délégation
       du PO)
+    - **Ce que lit l'administrateur** : les personnes, la pièce, les dates inscrites et les bonnes dates, et si une
+      procuration change, par oui ou non. Aucun montant, ni le motif, ni l'aperçu du calcul, ni un avertissement
+      affiché au syndic. Cette lecture finit à la confirmation (S1). (Décidé par délégation du PO)
+    - **Ce qu'elle ne change pas** : une personne, un lot ou une part. Un constat « sans suite » libère l'attente.
+      (Décidé par délégation du PO)
+    - **Aucun exercice clos touché** : pas d'écriture corrective. Les comptes ouverts se recalculent avec les bonnes
+      dates. (Décidé par délégation du PO, à confirmer par un comptable)
   - **Le vendeur** qui n'a plus de lot lit encore son seul décompte. Le reste de l'ACP lui est
     fermé. (Décidé par délégation du PO) Son solde reste le sien, à part de celui du nouveau
     titulaire. S'y ajoutent encore ses paiements, ses remboursements et, à la clôture, son écart
@@ -1093,6 +1154,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       qui la cite (A1). (Décidé par délégation du PO)
     - **Ce qu'elle ne couvre pas** : une reprise figée et un acte plus ancien oublié (C8). L'accord contraire entre
       vendeur et acheteur reste entre eux (C13). (Décidé par délégation du PO)
+    - **Quand elle ne naît pas** : si l'erreur ne touche aucun exercice clos, ou si seuls des droits étaient faux et
+      que la personne à qui les appels s'adressent (C5) reste titulaire (C8). Dans ce second cas, aucun montant ne bouge. (Décidé par délégation du PO)
   - **Le solde d'un lot** est son solde de départ, plus ce qu'il a payé, moins ce qu'on lui a
     appelé. Il se tient par lot et par titulaire. (Décidé par délégation du PO, à confirmer par un
     comptable) Quand un lot a changé de mains, chacun de ses paiements et remboursements dit
@@ -1121,6 +1184,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **L'ordre des dettes.** En payant, la personne peut dire quelle dette elle éteint. Son choix est suivi,
     sauf s'il est contraire à la loi ou à un contrat. (Loi, 5.208) Qui inscrit le paiement note ce choix en
     même temps. La communication du lot, seule, n'est pas un choix. (Décidé par délégation du PO)
+    - **Choix possible** : une dette encore due, de ce lot et de ce titulaire. Une dette éteinte ou d'un autre lot est
+      refusée. Si le paiement dépasse la dette choisie, le reste suit l'ordre sans choix. (Décidé par délégation du PO)
     - **Sans choix**, la loi donne l'ordre : les dettes échues ; parmi elles, celle que la personne a le plus
       intérêt à éteindre ; à intérêt égal, la plus ancienne ; toutes choses égales, chacune en proportion.
       (Loi, 5.209) Le produit ne mesure pas cet intérêt : il éteint d'abord la dette échue la plus ancienne.
@@ -1310,7 +1375,8 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   titre ou un titulaire, il lit la seule pièce qui le prouve : le PV signé qui nomme la
   personne, ou l'acte de vente du lot. La confirmation donnée, il ne la lit plus. (PO,
   puis décidé par délégation du PO pour la fin de lecture) Pour une vente, l'avis du notaire
-  suffit, ou l'acte avec le prix masqué : l'écran le conseille au syndic. Une délégation se
+  suffit, ou l'acte avec le prix masqué : l'écran le conseille au syndic. Pour corriger une vente
+  confirmée, il lit aussi les dates (C8). Une délégation se
   confirme sur ce que montre le titre, sans lire son document. (Décidé par délégation du PO)
   - **Pièce d'un acte de base à valider** : l'administrateur appelé à valider l'acte lit sa pièce si, à la
     fois, elle a été déposée par un administrateur pour fonder un acte de base (B2), il n'a ni envoyé ni
@@ -1394,6 +1460,11 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     La commande liste à l'exploitant les délégations et les changements de compte bancaire faits sous
     cet accès, à relire ; elle ne les annule pas. Les actes validés restent et se corrigent par leurs
     voies ordinaires.
+    - **D'où part cette liste** : de l'ouverture de l'accès. C'est le moment où le lien d'activation est utilisé et où
+      le compte s'ouvre. Il s'inscrit une seule fois. Ni un mot de passe reposé, ni un second facteur refait, ni un
+      courriel changé, ni un titre inscrit ne le changent. (Décidé par délégation du PO)
+    - **Accès fermé** : la liste est lue, puis ce moment s'efface. Un accès rouvert a un nouveau moment. Si le moment
+      manque, la liste prend tout et le dit. (Décidé par délégation du PO)
   - **Effacer une pièce déposée à tort**, après une demande vérifiée hors du produit, avec motif et trace :
     la commande en efface le contenu (A1). Les ACP concernées sont prévenues, sans le motif. (Gardé par le
     PO le 2026-12-26, à confirmer par un juriste)
@@ -1566,7 +1637,8 @@ règle, même au niveau « Aide ». (Classement décidé par délégation du PO)
 ### Les avertissements
 
 Liste fermée. Le message ne s'affiche que dans le cas dit, sur l'écran de l'acte, avant de confirmer. La trace, gardée
-avec l'acte, dit que le message a été montré et que la personne a continué. (Décidé par délégation du PO)
+avec l'acte, dit que le message a été montré et que la personne a continué. Elle se lit avec l'acte, par qui le lit
+déjà, et par personne d'autre. (Décidé par délégation du PO)
 
 | Acte où le message s'affiche | Seulement si | Questions |
 |---|---|---|
@@ -1590,9 +1662,11 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
    - **B.** Un acte préparé sans l'accord requis pourrait être contesté.
    - **Aide.** Déléguer un pouvoir demande l'accord de l'assemblée (3.89 § 6). Rien ne dit que préparer une
      écriture en soit un.
-3. Que peut encore consulter un syndic sortant, et combien de temps ? (M5)
+3. Que peut encore consulter un syndic sortant, et combien de temps ? (M3, M5)
    - **C.** C'est une durée d'accès à des données de personnes.
-   - **Aide.** La loi fixe la remise à trente jours (3.89 § 5, 7°), pas la fin de l'accès.
+   - **Aide.** La loi fixe la remise à trente jours (3.89 § 5, 7°), pas la fin de l'accès. Le PO a décidé le
+     27/12/2026 : lecture fermée 90 jours après la fin du mandat, remise toujours possible. L'ASBL le confirme avant
+     toute donnée réelle. Cherché de nouveau ce jour : aucune source belge sur cette durée.
 4. Combien de temps garder dans un PV le nom de ceux qui ont voté contre, malgré une
    demande d'effacement ? Que faut-il en dire à la personne qui a demandé l'effacement ? (A5, G12)
    - **C.** C'est un effacement et une durée de garde.
@@ -1801,10 +1875,10 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     accès fermé ou de son nom corrigé, comme pour un syndic en personne ? (A5, S5, T8)
     - **C.** C'est un refus d'effacement, et une annonce sur une personne.
     - **Aide.** Rien trouvé.
-51. Peut-on refuser d'effacer les données d'un syndic dont le mandat est échu, tant qu'aucun successeur n'est en
-    fonction ? (A5, M2)
+51. Peut-on refuser d'effacer les données d'un syndic sortant, échu, révoqué ou démissionnaire, tant qu'il n'a pas
+    déclaré la remise du dossier ? (A5, M3)
     - **C.** C'est un refus d'effacement.
-    - **Aide.** Le PO a décidé le 27/12/2026 d'attendre la remise du dossier, et non un successeur. L'ASBL le
+    - **Aide.** Le PO a décidé le 27/12/2026 d'attendre la remise du dossier, sans limite de temps. L'ASBL le
       confirme avant toute donnée réelle. Une obligation légale peut limiter l'effacement (autorité de protection
       des données) ; ce cas précis : rien trouvé.
 52. L'assemblée a voté un changement des quotités ou de la répartition des charges, et l'acte authentique manque

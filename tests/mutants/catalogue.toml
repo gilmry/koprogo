@@ -1674,7 +1674,7 @@ attendu = "prévu"
 story = "à placer"
 note = "Un syndic sortant lirait encore le dossier plus de quatre-vingt-dix jours après la fin de son mandat."
 cwe = ["CWE-863"]
-# Décision du PO du 2026-12-27, pas encore dans le modèle.
+# Décision du PO du 2026-12-27, inscrite dans le modèle.
 # test : lecture_fermee_apres_quatre_vingt_dix_jours
 
 [[mutant]]
@@ -1708,7 +1708,7 @@ protege = "R-A5"
 attendu = "prévu"
 story = "à placer"
 note = "L'effacement n'attendrait la remise que pour un syndic échu, pas pour un syndic révoqué ou démissionnaire."
-# Décision du PO du 2026-12-27, pas encore dans le modèle.
+# Décision du PO du 2026-12-27, inscrite dans le modèle.
 # test : effacement_attend_la_remise
 
 [[mutant]]
@@ -1717,7 +1717,7 @@ protege = "R-A5"
 attendu = "prévu"
 story = "à placer"
 note = "L'effacement d'un syndic sortant passerait dès la lecture du dossier fermée, sans attendre la remise."
-# Décision du PO du 2026-12-27, pas encore dans le modèle.
+# Décision du PO du 2026-12-27, inscrite dans le modèle.
 # test : effacement_retenu_sans_delai
 
 [[mutant]]
