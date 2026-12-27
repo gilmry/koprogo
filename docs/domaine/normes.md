@@ -73,7 +73,7 @@ de base dit autre chose, et le signale.
 | Voix égales à la quote-part. Vote réservé aux copropriétaires concernés si les charges leur sont propres | 3.87 § 6 |
 | Procuration nominative, valable pour une assemblée et celle qui suit un défaut de quorum | 3.87 § 7 |
 | Nul ne vote pour plus de voix que tous les autres présents ou représentés réunis | 3.87 § 7 |
-| Trois procurations au plus, sauf si le total ne dépasse pas 10 % des voix de la copropriété | 3.87 § 7 |
+| Trois procurations au plus, sauf si les voix du mandataire et celles de ses mandants, ensemble, ne dépassent pas 10 % du total des voix. Le texte compte donc ses propres voix | 3.87 § 7 |
 | Le syndic ne représente aucun copropriétaire | 3.87 § 7 |
 | Abstentions, votes nuls et blancs ne comptent pas | 3.87 § 8 |
 | Qui travaille pour l'ACP ne délibère ni ne vote sur sa propre mission | 3.87 § 9 |
@@ -247,6 +247,7 @@ l'[économie circulaire](economie-circulaire.md). Pas encore relues par un juris
 | Pièces et livres | Sept ans | AR du 12 juillet 2012, art. 4 et 6 | Obligatoire dès vingt lots, repère en dessous |
 | Pièces qui ne prouvent rien à l'égard de tiers | Trois ans | AR du 12 juillet 2012, art. 4 | La même |
 | Livres d'une ACP dissoute | Cinq ans au moins | Code civil, 3.98 § 4 | Toute ACP |
+| Pièces des décomptes et état du patrimoine, chez le syndic agréé | Dix ans après sa décharge | AR du 20 juillet 2026, art. 88 | Lie le syndic agréé, pas l'ACP ni un syndic bénévole |
 | PV, traces des gestes, votes | Aucune durée légale trouvée | Cherché le 27/12/2026 | Questions 4, 19 et 36 du modèle |
 
 ## 5. À surveiller
@@ -276,7 +277,7 @@ L'ancien KoproGo portait un registre légal recopié, jamais relu contre la sour
 
 ## 7. Recherches du 27 décembre 2026
 
-Recherches sur le web pour les 68 questions du [modèle](modele-de-domaine.md#13-questions-de-droit), 52 de droit et 16 de
+Recherches sur le web pour les 85 questions du [modèle](modele-de-domaine.md#13-questions-de-droit), 65 de droit et 20 de
 comptes, groupées par thème : une question sans résultat n'a pas toujours eu sa propre recherche. Aucun professionnel ne les a relues.
 La force va de la plus grande à la plus faible : loi, Cour de cassation, juge de paix, autorité et doctrine, pratique.
 « Document lié » veut dire : la recherche donne le lien, sans dire si le document a été lu en entier. À relire avant
@@ -286,6 +287,9 @@ de s'appuyer dessus.
 |---|---|---|---|
 | Décision irrégulière | Elle reste valable si nul ne l'attaque dans les quatre mois | [Cass., 18 septembre 2017](https://juportal.be/content/ECLI:BE:CASS:2017:ARR.20170918.3/FR) | À la source |
 | Même sujet, pour des charges | La même règle | [Cass., 2 mai 2024](https://gillescarnoy.be/2024/12/22/charges-de-copropriete-pas-de-nullite-sans-annulation/) | Par commentaire |
+| Décision prise contre les règles de majorité | Elle lie les copropriétaires tant qu'un juge ne l'annule pas (G9) | [Cass., 2 mai 2024, commentaire universitaire](https://research.dial.uclouvain.be/bitstreams/2d5c2ae1-4a8f-4eed-a98b-17c045df7a7d/download) | Par commentaire |
+| Convocation tardive, point hors de l'ordre du jour | La décision peut être annulée, sur demande dans les quatre mois (G1, G4) | Pratique, sans référence de jugement : [Syndic24](https://syndic24.be/nl/gids/beslissing-betwisten/), [Housing Service](https://www.housing-service.be/assemblee-generale-copropriete-belgique-2026/), [Justifit](https://www.justifit.be/b/litige-en-copropriete-contester-decision-assemblee-generale/) | Document lié |
+| Procurations au-delà de trois | Les 10 % comptent « le total des voix dont il dispose lui-même et de celles de ses mandants » (G8) | [Loi, Code civil, 3.87 § 7](https://www.ejustice.just.fgov.be/eli/loi/2020/02/04/2020020347/justel) | À la source |
 | Erreur de calcul | Elle peut se corriger après les quatre mois | [Doctrine, G. Carnoy, 22 décembre 2024](https://gillescarnoy.be/2024/12/22/charges-de-copropriete-pas-de-nullite-sans-annulation/) | Document lié |
 | Statuts modifiés sans acte de notaire | Le vote lie les copropriétaires du moment. Le produit calcule sur l'acte inscrit et avertit tant qu'il manque (B2, question 52) | [Cass., 12 janvier et 2 mai 2024](https://www.theoma.be/blog/statutenwijziging-zonder-notaris/) | Par commentaire |
 | Mandat de syndic échu | Le syndic ne peut plus agir. Une assemblée qu'il avait convoquée a été annulée | [Juges de paix, Etterbeek, 10 juin 2015, et Bruges, 16 janvier 2023](https://copropriete-ejuris.be/fin-du-mandat-rupture-revocation-demission/) | Par résumé |
@@ -305,4 +309,6 @@ de s'appuyer dessus.
 **Cherché le 27/12/2026, rien trouvé qui tranche** :
 
 - droit : questions 3 (fin de l'accès d'un syndic sortant, cherchée une seconde fois : aucune source belge), 6, 7, 18, 19, 21, 28, 33, 34, 37, 41, 47 et 50 du modèle ;
-- comptes : questions 3, 4, 11, 12 et 13.
+- droit, encore : 54 (un PV qui porte deux résultats), 55 (voix données sans droit), 56 (procuration à écarter), 57 (délais
+  entre deux séances), 59 (appel avant le vote du budget), 61 (durées) et 65 (syndic élu au conseil) ;
+- comptes : questions 3, 4, 11, 12, 13, et 17 à 20.

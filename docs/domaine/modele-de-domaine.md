@@ -45,8 +45,19 @@ Partout dans ce modèle, « à confirmer par un juriste » ou « par un comptabl
 
 **Décidé par le PO le 2026-12-27** :
 
-- KoproGo aide à la conformité et ne la garantit pas. L'outil bloque, avertit ou aide : voir les
-  [trois niveaux](#une-aide-pas-une-garantie).
+- KoproGo aide à la conformité et ne la garantit pas. Il obéit : il avertit, garde la trace, puis exécute. Il ne
+  refuse que dans [cinq cas](#une-aide-pas-une-garantie).
+- Dix points difficiles, tranchés avec ces cinq cas :
+  1. Les protections des comptes, de l'argent et du service restent des refus : c'est le cinquième cas.
+  2. Qui prépare ne confirme pas, et personne n'inscrit un titre pour soi (T10, B2, C8, S3).
+  3. Le calcul d'un vote ne change jamais. Si le PV signé dit autre chose, les deux se lisent (G9).
+  4. Un vote sans droit se note, et ses voix ne comptent pas (G11).
+  5. Une séance sans quorum peut se tenir, avec un avertissement et la mention au PV (G5, G17).
+  6. L'assemblée ne révoque pas un syndic nommé par un juge (M8).
+  7. Une dépense sans décision, ou au-delà du budget, donne un avertissement, puis s'inscrit (C11).
+  8. Sans accord de l'assemblée, le syndic ne délègue aucun pouvoir (T4 bis).
+  9. Un mandat de plus de trois ans s'inscrit, et le pouvoir s'arrête à trois ans (M1).
+  10. Un PV signé avant la dernière correction ne se dépose pas (G17).
 - Un mandat de syndic échu ne donne plus aucun pouvoir, sauf remettre le dossier (M2, M3).
 - Tout syndic sortant, échu, révoqué ou démissionnaire, lit le dossier pendant 90 jours après la fin de son
   mandat, pas au-delà. Déclarer la remise reste toujours possible (M3).
@@ -64,20 +75,29 @@ KoproGo n'a ni organisation cliente, ni abonnement. (PO)
 
 ### Une aide, pas une garantie
 
-KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité. (PO, 2026-12-27) Face à une
-règle, il fait une de ces trois choses :
+KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité. (PO, 2026-12-27)
 
-| Niveau | Quand | Ce que fait l'outil |
+**KoproGo obéit.** Il avertit, garde la trace, puis exécute. Il ne refuse que dans cinq cas : (PO, 2026-12-27)
+
+| Cas | Ce qui est refusé | Exemples |
 |---|---|---|
-| **Bloquer** | La règle est claire et sourcée | Il l'applique, refuse l'acte si nécessaire et cite l'article |
-| **Avertir** | La règle est incertaine, et l'acte pourrait être annulé ou une dette faussée | Il affiche : « Ce point n'est pas tranché, demandez l'avis d'un professionnel. » La personne décide, et l'outil en garde la trace |
-| **Aide** | La règle est incertaine, sans conséquence grave | Une ligne dans l'aide, sans alerte |
+| **1. Agir sans titre** | Un acte que le titre de la personne n'ouvre pas | Une autre ACP, un syndic échu, un pouvoir délégué sans accord |
+| **2. Modifier un acte validé** | Changer ce qui est validé. On ajoute un acte, on ne retouche pas | Un exercice clos, une vente confirmée, un appel parti |
+| **3. Enfreindre la loi sur les données personnelles** | Ce que cette loi interdit. Elle s'applique en entier | Lire l'adresse d'une personne sans raison, rouvrir une fiche effacée |
+| **4. Saisir l'impossible** | Un calcul faux, un doublon, un ordre impossible, une saisie faite sur un état dépassé | Des quotités qui ne font pas le total, deux syndics le même jour |
+| **5. Protéger les comptes, l'argent et le service** | Un geste sans la protection prévue | Mot de passe, second facteur, code récent, limites et quotas, sept jours d'un nouveau compte (C1), preuve d'un remboursement sur un autre compte (C19), qui prépare ne confirme pas (T10) |
 
-(PO, 2026-12-27) Trois limites :
-
-- Un avertissement ne remplace jamais une règle connue.
-- Les alertes restent peu nombreuses. Le § 13 en tient la [liste fermée](#les-avertissements).
-- Les obligations sur les données personnelles restent entières. Un avertissement ne les remplace pas.
+- **Tout le reste** donne un avertissement, une trace, puis l'acte. Une règle de ce modèle qui dit « refusé » relève
+  d'un des cinq cas. (PO, 2026-12-27) Le classement de chaque refus, hors des dix points ci-dessus, est décidé par
+  délégation du PO.
+- **Un avertissement ne rend pas l'acte valable.** Il dit le fait et le risque. La personne décide, et en répond.
+  (Décidé par délégation du PO)
+- **Un calcul ne cède pas à un avertissement** : quorum, majorité, voix et parts restent ce que la loi et l'acte
+  donnent (cas 4). (PO, 2026-12-27, pour les votes)
+- **Un avertissement ne montre jamais plus que le titre n'ouvre** : ni un montant, ni un motif, ni un nom que la
+  personne ne lit pas déjà. (Décidé par délégation du PO)
+- **Peu d'avertissements** : un seul par acte. Le § 13 en tient la [liste fermée](#les-avertissements).
+- **Aide** : une règle incertaine, sans conséquence grave, donne une ligne d'information, sans alerte. (PO, 2026-12-27)
 
 ## 2. Les mots
 
@@ -121,13 +141,16 @@ règle, il fait une de ces trois choses :
   le nomme dit ses pouvoirs. (Proposé)
 - **T4 bis.** Le syndic ne délègue un **pouvoir** qu'avec l'accord de l'assemblée,
   pour une durée ou des fins déterminées. (Loi, 3.89 § 6) Sans cet accord, son
-  comptable **prépare** : il encode, et le syndic valide. (PO)
+  comptable **prépare** : il encode, et le syndic valide. (PO) Une délégation de pouvoir sans cet accord est
+  refusée : la personne n'aurait pas de titre (cas 1). (PO, 2026-12-27)
 - **T5.** On ne délègue pas plus que ce qu'on a. Une délégation ne se redélègue
   pas. (Proposé) Qui peut encoder, valider, payer ou appeler peut aussi lire les comptes.
   (Décidé par délégation du PO)
 - **T6.** Appartenir à un cabinet n'ouvre aucun droit. (Proposé)
 - **T7.** Le syndic n'est ni membre du conseil, ni commissaire aux comptes de la
-  même ACP. (Loi, 3.89 § 9)
+  même ACP. (Loi, 3.89 § 9) Si l'assemblée l'a quand même élu, le titre s'inscrit après un avertissement. Il
+  n'ouvre rien de plus que ce titre, et le syndic ne dépose toujours pas le rapport de contrôle (M22). (Décidé par
+  délégation du PO)
 - **T8.** Une société mandataire agit par une personne nommée dans le mandat, son représentant. Les autres
   personnes du cabinet n'agissent que par délégation. (Proposé) Un titre inscrit ne change pas de
   représentant : il se clôt, puis un nouveau titre, avec sa pièce, nomme l'autre personne (A1, T10). (Décidé
@@ -155,7 +178,8 @@ règle, il fait une de ces trois choses :
   prévenue de l'attente. (PO)
   - **Qui prépare ne confirme pas.** La personne qui a tenu la séance, déposé son PV ou la requête de
     convocation (G3), ou préparé la délégation, n'inscrit ni ne confirme le titre qui en naît. Un autre
-    administrateur le fait ; au besoin, il est ajouté selon S5. (Gardé par le PO le 2026-12-26)
+    administrateur le fait ; au besoin, il est ajouté selon S5 (cas 5). (Gardé par le PO le 2026-12-26, puis le
+    2026-12-27)
   - Déposer un jugement comme pièce n'est pas préparer un titre : un administrateur seul peut l'inscrire.
     (Décidé par délégation du PO)
   - Il en va de même d'un PV d'avant l'inscription de l'ACP, jusqu'au premier titre de syndic (B2).
@@ -164,9 +188,8 @@ règle, il fait une de ces trois choses :
   - Le ROI n'ouvre pas de titre par lui-même. Un titre qu'il fonde (M10) s'inscrit comme tout titre, et
     qui a déposé le ROI suit la même limite que pour un PV antérieur. (Décidé par délégation du PO)
   - **Un titre préparé ne se retouche pas à la confirmation.** L'administrateur le confirme tel quel, ou ne le
-    confirme pas. Un mandat de syndic de plus de trois ans est refusé (M1) : le titre se prépare à nouveau, et
-    le texte du refus le dit. (Décidé par délégation du PO) Si la pièce elle-même dit plus de trois ans, le
-    titre se prépare pour trois ans. (Décidé par délégation du PO, à confirmer par un juriste)
+    confirme pas. (Décidé par délégation du PO) Un mandat de syndic de plus de trois ans se prépare avec la durée
+    votée, et avertit avant la confirmation (M1). (PO, 2026-12-27)
   - **Le PV nomme une personne effacée depuis le vote** (A5), ou représentée par elle : son titre n'est pas
     préparé. Les autres titres du PV le sont. Si c'est le syndic désigné, l'ACP reste dans l'état d'avant :
     sans syndic, ou avec le syndic en place. (Décidé par délégation du PO)
@@ -175,16 +198,24 @@ règle, il fait une de ces trois choses :
     avant d'inscrire ou de confirmer. S'ils ont changé depuis sa lecture, rien ne s'inscrit et il relit. La trace
     les garde, avec la personne qui les a déclarés. Seul un administrateur les lit avec le titre. (Décidé par
     délégation du PO)
-    - **Refus.** L'assemblée convoquée par un syndic, et tenue un jour où aucun syndic n'était en fonction, ne donne
-      pas de titre : « assemblee_apres_le_mandat ». Le dernier jour du mandat passe. L'assemblée passe aussi si un
-      autre syndic, même provisoire, était en fonction ce jour-là. Convoquée selon M7, ou par un juge ou la personne
-      qu'il a nommée, elle passe (M8). C'est le jour de l'assemblée qui compte, pas celui du PV ni de son dépôt.
-      Sans titre de syndic plus ancien, il n'y a rien à comparer. (Décidé par délégation du PO)
-    - **« Convoquée par un syndic »** veut dire : par un syndic en fonction le jour de l'envoi. Un syndic échu ne
-      convoque pas (M2). Une assemblée qu'il convoque après son dernier jour ne donne pas de titre, même si un autre
-      syndic est en fonction le jour où elle se tient. (Déduit de M2)
+    - **Assemblée contestable : avertir.** L'assemblée s'est tenue un jour où aucun syndic n'était en fonction, alors
+      qu'un syndic l'avait convoquée ; ou un syndic déjà échu l'a convoquée, même si un autre était en fonction le jour
+      où elle s'est tenue. Dans les deux cas, le titre s'inscrit. L'avertissement s'affiche avant l'inscription et
+      avant la confirmation, et la trace le garde. Une décision contestable vaut tant qu'un juge ne l'annule pas
+      (G15). (Décidé par délégation du PO, à confirmer par un juriste : question 53)
+    - **Exemple.** Le mandat de Bruno finit le 31 mars 2028. L'assemblée qu'il avait convoquée se tient le 12 avril et
+      élit Claire. L'écran dit : « Le mandat du syndic qui a convoqué a pris fin le 31 mars 2028, avant l'assemblée du
+      12 avril. Cette élection peut être contestée. » Le titre de Claire s'inscrit. Entre-temps, Bruno reste sans
+      pouvoir (M2).
+    - **Sans avertissement** : l'assemblée tenue le dernier jour du mandat ; celle où un autre syndic, même provisoire,
+      était en fonction, si le syndic qui l'a convoquée l'était le jour de l'envoi ; celle que d'autres ont convoquée
+      selon M7, ou un juge (M8). Le jour de l'assemblée compte, pas celui du PV ni de son dépôt. Sans titre de syndic
+      plus ancien, il n'y a rien à comparer. (Décidé par délégation du PO)
+    - **Jour ou personne non dits** : le titre s'inscrit, « convocation non précisée ». C'est une ligne sous le champ,
+      et la trace la garde. (Décidé par délégation du PO)
     - **Une décision, un seul titre.** Un titre déjà inscrit d'après une décision n'est pas préparé une seconde fois
-      quand le PV de cette assemblée est signé ou déposé ensuite. (Décidé par délégation du PO)
+      quand le PV de cette assemblée est signé ou déposé ensuite : ce serait un doublon (cas 4). (Décidé par
+      délégation du PO)
 
 Trois accès existent hors titre en cours, tous bornés : le **lien signé**, qui donne
 une seule pièce à un notaire ou à un prestataire, la **personne** qui consulte
@@ -201,6 +232,11 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
 | Clos | Remettre le dossier (M3), rien d'autre |
 
 - **M1.** Le mandat de syndic dure trois ans au plus. (Loi, 3.89 § 1er)
+  - **L'assemblée a voté plus.** Le titre s'inscrit avec la durée votée, après un avertissement. Le pouvoir s'arrête au
+    bout de trois ans, et M2 s'applique ensuite. (PO, 2026-12-27) L'écran montre les deux dates. L'alerte avant
+    l'échéance suit la fin du pouvoir. (Décidé par délégation du PO, à confirmer par un juriste : question 44)
+  - **Exemple.** Quatre ans votés le 12 avril 2028, avec effet ce jour. La durée votée court jusqu'au 11 avril 2032, le
+    pouvoir jusqu'au 11 avril 2031 compris. L'alerte part le 11 janvier 2031. Le 12 avril 2031, le syndic est échu.
 - **M2.** Un mandat de syndic échu ne donne plus aucun pouvoir, dès le lendemain de son dernier jour. Seule
   exception : remettre le dossier (M3). (PO, 2026-12-27) L'ACP est alors sans syndic : M7 et ses lectures
   s'appliquent. Aucun paiement ne part, même urgent, avant qu'un nouveau syndic, ou un syndic provisoire
@@ -217,12 +253,12 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
   - **Tenir l'assemblée avant le dernier jour.** Le mandat ne se prolonge pas jusqu'à l'assemblée suivante : il
     faut un renouvellement exprès. (Loi, 3.89 § 1er) L'alerte dit donc de tenir l'assemblée avant le dernier jour.
     Si le syndic prépare une assemblée qui tombe après, la préparation de la convocation montre la date de fin de
-    son mandat. C'est une information : elle ne bloque rien et n'est pas un des avertissements du § 13. (Décidé
-    par délégation du PO)
+    son mandat. C'est une ligne d'information, pas un des avertissements du § 13. (Décidé par délégation du PO)
   - **Limite de la 0.1.0, assemblée tombée après le dernier jour.** Le syndic échu ne la tient pas dans KoproGo.
     Un autre syndic en fonction ce jour-là la tient, avec les pouvoirs de son propre titre (M5, M8). Sans syndic en
-    fonction, personne ne la tient, et elle ne donne pas de titre (T10). Une nouvelle assemblée se convoque selon M7, ou le juge désigne un syndic
-    provisoire (M8). (Décidé par délégation du PO)
+    fonction, personne ne la tient dans KoproGo : le syndic échu reste sans pouvoir. Si elle s'est tenue quand même,
+    son PV signé prouve le titre qu'elle donne, comme ci-dessous, avec l'avertissement de T10. Ses autres décisions se
+    citent comme celles d'une assemblée tenue hors de KoproGo (A8). (Décidé par délégation du PO)
   - **Assemblée tenue avant, PV signé pas encore déposé.** Un administrateur dépose ce PV comme preuve du titre
     qu'il donne, et un autre administrateur inscrit ce titre. Une fois en fonction, le nouveau syndic dépose le PV
     dans l'assemblée, sans préparer un second titre (T10). (Déduit de T10, S1 et G19)
@@ -244,26 +280,39 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
     par l'ASBL avant toute donnée réelle : question 3 du § 13) Les jours se comptent depuis le dernier jour du
     mandat, à l'heure de Bruxelles : le 90e se lit, le 91e non. L'arrivée d'un successeur n'y change rien. La
     remise déclarée ferme la lecture plus tôt. (Décidé par délégation du PO)
+  - **Prendre sa copie.** Pendant sa lecture, l'écran rappelle au syndic sortant de prendre une copie de ce qu'il doit
+    garder. Un syndic agréé garde dix ans après sa décharge les pièces des décomptes et l'état du patrimoine. (AR du 20
+    juillet 2026, article 88) Le rappel dit que cette durée le lie, lui, et pas l'ACP, et que sa copie est sous sa
+    responsabilité. Il donne le dernier jour de lecture. Il n'ouvre rien de plus et n'allonge pas les 90 jours.
+    (Décidé par délégation du PO, à confirmer par l'ASBL avant toute donnée réelle : question 64)
   - **Déclarer, sans limite.** La déclaration de remise reste toujours possible. (PO, 2026-12-27) Les trente jours
     sont le délai du devoir : passés, le retard s'affiche (M6).
   - **Après le 90e jour, avant la remise**, il voit la seule liste de ce qui manque : la sorte de chaque élément
     encore sans pièce ni explication, comme « contrats » ou « assurances », et la date limite passée. Il ne voit ni
     pièce, ni nom de pièce, ni élément déjà complet, ni explication déjà écrite. Il peut encore dire pourquoi un
     élément manque, puis déclarer la remise. (Décidé par délégation du PO)
-  - **Remise incomplète après ce jour** : elle est refusée, et rien n'est déclaré. Le refus nomme la sorte de chaque
-    élément qui manque et dit quoi faire : l'expliquer. Il ne rend aucun contenu et ne rouvre pas la lecture.
+  - **Remise incomplète**, avant ou après ce jour : elle s'inscrit, après un avertissement qui nomme la sorte de chaque
+    élément qui manque et propose de l'expliquer. La remise garde cette liste. La lecture se ferme, comme pour toute
+    remise. Seule reste la liste de ce qui manque : il peut encore l'expliquer, jusqu'à ce que plus rien ne manque.
     (Décidé par délégation du PO)
-  - **Une fois la remise déclarée**, il ne voit plus rien à ce titre. S'il a un lot, il garde ses droits de
+  - **Une fois la remise complète**, il ne voit plus rien à ce titre. S'il a un lot, il garde ses droits de
     copropriétaire (T3). (Déduit de M6 et T3)
-  - **L'effacement** de ses données attend la remise (A5).
+  - **L'effacement** de ses données attend une remise complète (A5).
 - **M4.** Une ACP a au plus un syndic à la fois. (Proposé) L'assemblée peut lui
   adjoindre un syndic provisoire, pour une durée ou des fins déterminées. (Loi, 3.89
   § 7)
+  - **La borne.** Le dernier jour d'un mandat compte en entier. Le mandat suivant commence au plus tôt le lendemain. Le
+    même jour est refusé : il y aurait deux syndics (cas 4). Le syndic provisoire adjoint est à part. Le mandat de
+    Bruno finit le 31 mars 2028 : Claire commence
+    le 31 mars, refusé ; le 1er avril, accepté. Un mandat clos par une révocation ou une démission suit la même
+    borne. (Décidé par délégation du PO)
+  - **Les ventes ne changent pas** : l'acheteur est titulaire du lot le jour même de l'acte (C8). (Déduit de C8)
 - **M5.** Changer de syndic, c'est clore un mandat et en ouvrir un autre. Aucune donnée ne bouge. Le nouveau
   voit toute l'histoire. (PO)
 - **M6.** Le dossier complet est transmis sous trente jours au successeur ou, sans
   successeur, au président de la dernière assemblée. (Loi, 3.89 § 5, 7°)
-  - **Remise.** Une remise refusée nomme chaque élément qui manque. Les pièces d'un élément se lisent avec
+  - **Remise.** Une remise incomplète s'inscrit et nomme chaque élément qui manque (M3). Les pièces d'un élément se
+    lisent avec
     leur nom ; pour le syndic sortant, tant que sa lecture est ouverte (M3). Le jour de la remise est gardé, et
     son retard se lit encore après. (Décidé par délégation du PO)
   - **Liste des participants, sans successeur.** La personne qui présidait la dernière assemblée, et qui
@@ -279,9 +328,11 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
   l'immeuble. (Loi, 3.89 § 2)
 - **M12.** Son contrat est écrit. Il liste ce que couvre le forfait et ce qui se paie
   en plus. Une prestation absente ne se paie pas, sauf décision de l'assemblée. (Loi,
-  3.89 § 1er) La preuve de son assurance est au dossier. (Loi, 3.89 § 5, 8°)
+  3.89 § 1er) La preuve de son assurance est au dossier. (Loi, 3.89 § 5, 8°) Payer une prestation absente
+  donne un avertissement (C11). (Décidé par délégation du PO)
 - **M13.** Il n'engage pas l'ACP au-delà de son mandat, sauf décision expresse.
-  (Loi, 3.89 § 1er)
+  (Loi, 3.89 § 1er) Un contrat plus long, sans cette décision, s'inscrit après un avertissement. (Décidé par
+  délégation du PO)
 - **M14.** Les membres du conseil sont élus un par un, jusqu'à la prochaine assemblée
   ordinaire. Un commissaire aux comptes est désigné chaque année, même dans une
   petite ACP. (Loi, 3.90 § 3 ; 3.91)
@@ -304,8 +355,9 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
   correction. Le titre vient de la décision ou du jugement, pas de la BCE. (PO pour le
   suivi, Proposé pour l'effet) Le syndic ou l'administrateur inscrit cette déclaration.
   (PO)
-- **M19.** Un professionnel prouve en plus son agréation et suit sa déontologie. (À lire
-  à la source)
+- **M19.** Un professionnel prouve en plus son agréation et suit sa déontologie. (AR du 20 juillet 2026, lu à la source
+  par articles : [normes.md, § 3](normes.md#3-normes-repérées-pas-encore-lues-à-la-source)) Ces devoirs sont les
+  siens. KoproGo ne les contrôle pas, et lui rappelle de prendre sa copie (M3). (Décidé par délégation du PO)
 
 Un défraiement est une dépense comme une autre : il a une pièce et un fondement, et le
 syndic ne vote pas sur ce qui le concerne (G11, C11).
@@ -316,7 +368,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   syndic en assemblée. Aucun paiement n'est possible. (PO) Convoquent, dans cet
   ordre : le conseil, à défaut le président de la dernière assemblée, à défaut des
   copropriétaires ayant un cinquième des quotités. Le seul objet est de nommer un
-  syndic. (Loi, 3.87 § 2) La personne qui convoque écrit ce seul point. (PO) Le cinquième
+  syndic. (Loi, 3.87 § 2) KoproGo propose ce seul point. (PO) Un autre point s'ajoute après un avertissement : la
+  décision prise dessus peut être contestée. (Décidé par délégation du PO) Le cinquième
   se prouve par une requête signée (G3). (Décidé par délégation du PO)
 - **M21.** Sans syndic, la personne qui a convoqué (M7) tient la séance dans KoproGo :
   elle note présences et votes, puis dépose le PV signé. Ce droit vaut pour cette seule
@@ -340,7 +393,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   - Un copropriétaire qui convoque au titre du cinquième des quotités (M7), ou après une requête (G3), passe
     par la liste des participants (B9). (Décidé par délégation du PO)
 - **M8.** Un syndic provisoire désigné par un juge est inscrit sur présentation du jugement. (PO) Seul le
-  juge le révoque. (Loi, 3.89 § 7) Son titre dit sa mission. (Proposé)
+  juge le révoque. (Loi, 3.89 § 7) Révoqué par l'assemblée, il garde son titre : l'inscription est refusée (cas 1).
+  (PO, 2026-12-27) Son titre dit sa mission. (Proposé)
 - **M9.** Le conseil de copropriété contrôle, il ne remplace pas le syndic. (PO)
   L'assemblée peut lui confier, aux deux tiers, des actes déterminés, pour un an.
   (Loi, 3.90 § 4)
@@ -367,8 +421,15 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
 - **A2.** On corrige par un second acte qui annule ou remplace. Les deux restent
   visibles. (PO) Un brouillon s'annule aussi, par la personne qui l'a encodé ou par le
   syndic. (Décidé par délégation du PO) Une charge payée se corrige par une note de crédit (C19).
+  - **Motif.** L'écran demande pourquoi. Sans réponse, l'acte passe et se marque « motif non donné » : une ligne sous
+    le champ, pas un avertissement. Cela vaut pour la fiche d'une personne, l'inscription de l'ACP, un budget, un
+    contrat, l'acte de base, une facture annulée, un constat sans suite et une correction. Les gestes de la commande du
+    serveur gardent un motif obligatoire (S5, cas 5). (Décidé par délégation du PO)
 - **A3.** Un acte porte son auteur, son titre, sa date d'effet et sa date de
   validation. (Proposé)
+  - **Pièce.** Une facture ou une correction de titulaires sans pièce passe, après un avertissement, et se marque « sans
+    pièce ». La pièce peut s'ajouter ensuite. Un titre, un jugement et le PV signé d'une assemblée restent refusés
+    sans pièce : elle les fonde (cas 1 et 4). (Décidé par délégation du PO)
 - **A4.** On peut lire l'ACP telle qu'elle était connue à une date passée. Une
   correction postérieure est signalée. (Proposé)
 - **A5.** Un acte désigne une personne inscrite par un identifiant. Nom et adresse vivent
@@ -449,12 +510,15 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
       qu'il ait déclaré la remise du dossier (M3). Ni un nouveau syndic en fonction, ni la fin de sa lecture au 90e
       jour ne le libèrent. (PO, 2026-12-27, à confirmer par l'ASBL
       avant toute donnée réelle) Pour une société, cela vaut pour la personne qui la représentait. (Déduit de T8)
+      Une remise incomplète ne le libère pas encore : chaque élément doit avoir une pièce ou une explication (M3).
+      (Décidé par délégation du PO, à confirmer par l'ASBL) Faut-il une fin à cette attente ? La question 51 reste
+      ouverte.
     - **Le refus** dit laquelle des trois raisons joue : un titre, y compris de représentant ; une désignation
       comme mandataire d'un lot ; un dossier à remettre. Pour la troisième, il dit aussi que l'effacement passera
       une fois la remise déclarée. (Décidé par délégation du PO, à confirmer par un juriste)
   - **Ce qui reste après un effacement** : réussi, la réponse le dit, avec la raison. Le nom écrit dans un
-    PV reste : le PV est un acte validé (A1), et la question est posée au juriste. (Décidé par délégation du
-    PO, à confirmer par un juriste)
+    PV reste : le PV est un acte validé (A1), et la question est posée à l'ASBL (question 4). (Décidé par
+    délégation du PO, à confirmer par l'ASBL avant toute donnée réelle)
   - **Un effacement est définitif.** Une fiche effacée ne reçoit plus ni courriel, ni adresse, ni nom
     corrigé, ni lien, ni titre, ni lot, ni désignation : mandataire, délégation, représentant, procuration,
     personne mise sur une liste, sauf celle des signataires d'un PV. Cela vaut à la préparation comme à la
@@ -492,12 +556,15 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   prise dans KoproGo. Chaque inscription d'une telle décision est annoncée à tous les
   copropriétaires, avec ce qu'elle fonde et son PV : chacun peut réagir si elle est fausse.
   (Décidé par délégation du PO)
+  - **Assemblée tenue hors de KoproGo après l'inscription.** Sa décision se cite de la même façon, avec les mêmes
+    limites et la même annonce, après un avertissement : « Cette assemblée s'est tenue après l'arrivée de l'ACP.
+    KoproGo n'a pas son vote. » Elle se marque « assemblée tenue hors de KoproGo ». (Décidé par délégation du PO)
 
 ### Une saisie ratée au démarrage
 
 Toute saisie validée du démarrage a un chemin de correction ou une limite écrite. À défaut d'une règle
 propre, elle se corrige par une nouvelle inscription de même nature, qui cite celle qu'elle remplace, sa
-pièce et un motif (A2). Un exercice clos n'en change jamais. (Gardé par le PO le
+pièce et, s'il est donné, un motif (A2). Un exercice clos n'en change jamais. (Gardé par le PO le
 2026-12-26, à confirmer par un comptable) Pour les quotités et les titulaires, une écriture corrective
 s'ajoute dans l'exercice ouvert (C19).
 
@@ -510,7 +577,7 @@ s'ajoute dans l'exercice ouvert (C19).
 | Mauvaise personne, ou nature fausse | une autre fiche, puis son titre ou son lot corrigé | comme ce titre ou ce lot | A5, C8 |
 | Lot, nature, quotités, total, date d'effet | le brouillon se corrige ; validé, un autre acte de base, même pièce, qu'un autre administrateur valide après le premier titre de syndic ; les titulaires restent | toujours, depuis le plus ancien exercice ouvert ; avant, par une écriture corrective | B2, C19 |
 | Premiers titulaires, droits, parts | constat de correction | première clôture ou premier transfert du lot, puis transfert rectificatif et écriture corrective | C8, C19 |
-| Titulaires oubliés sur un lot | l'administrateur les inscrit, annoncé à tous après le premier titre de syndic ; pour un lot ajouté à l'acte de base depuis ce titre, un constat du syndic ; aucun appel ne part avant | toujours | B2, C8 |
+| Titulaires oubliés sur un lot | l'administrateur les inscrit, annoncé à tous après le premier titre de syndic ; pour un lot ajouté à l'acte de base depuis ce titre, un constat du syndic ; sa part reste « à appeler » d'ici là | toujours | B2, C8 |
 | Mandataire d'un lot | nouvelle désignation, sur l'écrit des titulaires, annoncée à chacun d'eux | toujours ; les appels déjà envoyés restent | B3 |
 | Titre d'un syndic, d'un conseiller, d'un commissaire ou d'un comptable | le clore pour « erreur de saisie », puis inscrire le bon | toujours ; les actes faits sous ce titre restent | A1, T10 |
 | Preuve du syndic | nouvelle preuve | toujours | M12 |
@@ -519,7 +586,7 @@ s'ajoute dans l'exercice ouvert (C19).
 | Clé, montant de mise en concurrence | nouvelles règles, à leur date | toujours ; une charge déjà validée suit C19 | C4, C12 |
 | Reprise : date, soldes, fonds, dettes | nouvelle reprise | première clôture ou premier transfert confirmé ; ensuite, limite de la 0.1.0 | C8 |
 | Budget antérieur | nouveau budget, même PV | avant son premier appel ; ensuite, la clôture corrige l'écart | A8, C19 |
-| Contrat | nouveau contrat ; l'ancien ne fonde plus de charge | toujours ; les charges validées restent | A8, C11 |
+| Contrat | nouveau contrat ; une charge sur l'ancien avertit | toujours ; les charges validées restent | A8, C11 |
 | Pièce déposée à tort | la commande du serveur en efface le contenu ; la bonne se dépose à côté | toujours ; l'acte reste et cite une pièce retirée | A1, S5 |
 
 (Ce tableau : décidé par délégation du PO)
@@ -537,6 +604,8 @@ s'ajoute dans l'exercice ouvert (C19).
   est authentique. Il suit une décision de l'assemblée, un jugement ou, avant la
   réception provisoire, le droit des premiers signataires. (Loi, 3.85 §§ 1er et 2) Il dit
   de quels lots viennent les lots nouveaux. (Décidé par délégation du PO)
+  - **Fondement non cité.** L'acte s'inscrit et se valide, marqué « fondement à préciser », après un avertissement :
+    les nouvelles quotités peuvent être contestées. (Décidé par délégation du PO)
   - **Lots nés d'une division** : leurs premiers titulaires sont ceux du lot divisé, avec les mêmes
     droits. Tout changement est un transfert. (Décidé par délégation du PO) Le mandataire reste le même.
     Corriger les premiers titulaires du lot divisé (C8) corrige aussi ceux des lots nés de lui. C'est refusé
@@ -544,9 +613,13 @@ s'ajoute dans l'exercice ouvert (C19).
   - **Leurs comptes** : le solde, les appels et les paiements d'avant restent à l'ancien lot, au nom de son
     titulaire. Les charges ordinaires se partagent au jour de l'effet, entre l'ancien lot et les nouveaux,
     selon leurs quotités. (Décidé par délégation du PO)
-  - **Attente et réunion** : un lot ne se divise pas tant qu'un constat l'attend. Apprise après la division,
+  - **Constat en attente.** Un lot se divise même si une vente ou une correction l'attend, après un avertissement qui
+    conseille de confirmer d'abord. Le constat ne se confirme plus tel quel : il vise un lot qui n'existe plus. Il se
+    marque « à refaire », et le syndic le refait sur chaque lot né de la division. (Décidé par délégation du PO)
+  - **Vente et réunion** : apprise ou refaite après la division,
     une vente se constate sur chaque lot né de lui, au plus tôt au jour de la division : limite de la
-    0.1.0. Des lots ne se réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits : sinon, un
+    0.1.0. Ce que l'acheteur devait entre l'acte et ce jour reste au vendeur, et se règle entre eux. Des lots ne se
+    réunissent que s'ils ont les mêmes titulaires, avec les mêmes droits : sinon, un
     transfert d'abord. (Décidé par délégation du PO)
   - **Lot neuf, qui ne vient d'aucun autre** : dès qu'un premier titre de syndic a été inscrit, ses premiers
     titulaires passent par un constat de correction du syndic, que l'administrateur confirme (C8). L'écran
@@ -568,7 +641,7 @@ s'ajoute dans l'exercice ouvert (C19).
     peut garder le sien. Si deux numéros étaient échangés, on corrige la nature et les quotités, puis les
     titulaires par un constat. (Décidé par délégation du PO)
   - **Erreur de saisie** : si l'acte inscrit ne dit pas ce que dit sa pièce, l'administrateur en inscrit un
-    autre, avec la même pièce et un motif, sans décision ni nouvel acte authentique. Tous les
+    autre, avec la même pièce et, s'il est donné, un motif (A2), sans décision ni nouvel acte authentique. Tous les
     copropriétaires en sont prévenus. Il vaut depuis le premier jour du plus ancien exercice ouvert. Les
     appels envoyés, les transferts confirmés et les votes restent. Un lot saisi en trop ne se retire plus dès
     qu'un montant est inscrit à son nom. (Décidé par délégation du PO)
@@ -636,6 +709,14 @@ s'ajoute dans l'exercice ouvert (C19).
 - **B7.** L'ACP naît quand un lot est cédé et que les statuts sont transcrits. Son nom
   est « association des copropriétaires », suivi de la situation de l'immeuble. Son
   siège est dans l'immeuble. (Loi, 3.86 § 1er)
+  - **Preuve de transcription absente** : l'ACP s'inscrit, marquée « preuve à joindre », avec une ligne sous le champ.
+    Sans transcription, elle ne peut pas opposer sa personnalité juridique aux tiers. (Loi, 3.86 § 2, pour l'effet ;
+    décidé par délégation du PO)
+  - **Numéro d'entreprise.** Tout document de l'ACP porte son numéro d'entreprise. (Loi, 3.86 § 1er) Cela vaut pour
+    chaque document que KoproGo produit en son nom : convocation, PV, appel de fonds, décompte, dossier de vente,
+    liste, export, lettre et courriel. Le numéro vient de l'inscription de l'ACP, personne ne le retape. S'il manque
+    encore, le document sort avec « numéro à compléter ». Corrigé, il vaut pour les documents suivants ; ceux déjà
+    sortis restent. (Décidé par délégation du PO)
 - **B8.** Le ROI fixe au moins la convocation et le fonctionnement de l'assemblée, la
   nomination du syndic, et la période annuelle de quinze jours. Le syndic le tient à
   jour, et tout intéressé peut le lire. (Loi, 3.85 § 3 ; 3.93 § 3)
@@ -651,20 +732,26 @@ s'ajoute dans l'exercice ouvert (C19).
 
 - **G0.** Une assemblée ordinaire se tient chaque année, dans la période du ROI. Une
   autre se tient en cas d'urgence. (Loi, 3.87 § 2)
-- **G1.** Convocation quinze jours avant au moins, sauf urgence. (Loi, 3.87 § 3)
+- **G1.** Convocation quinze jours avant au moins, sauf urgence. (Loi, 3.87 § 3) Plus tard, elle part après un
+  avertissement, et l'urgence, si elle est dite, est notée. (Décidé par délégation du PO)
 - **G2.** Par recommandé, sauf accord individuel, explicite et écrit. (Loi, 3.87 § 3)
   Le copropriétaire dépose lui-même son accord. Sans courriel, il est inscrit sans compte
   et reçoit tout sur papier. (PO) Un courriel à confirmer ne compte pas encore
   (A5). Confirmé, il ne vaut pas accord : tant que la personne n'a pas déposé le sien, sa
   convocation part par recommandé. (Décidé par délégation du PO)
   - **Refuser ou retirer son accord** se fait sans pièce. Le jour et l'auteur sont gardés. Cela vaut pour les
-    envois suivants ; une convocation déjà partie reste valable. L'accord, lui, garde sa preuve écrite.
+    envois suivants ; une convocation déjà partie reste valable. L'accord, lui, garde sa preuve écrite ; sans elle, il
+    s'inscrit après un avertissement, marqué « accord écrit à joindre ».
     (Décidé par délégation du PO ; la loi ne demande un écrit que pour accepter, 3.87 § 3, et ne dit rien du
     retrait : à confirmer par un juriste)
 - **G3.** Un cinquième des quotités peut exiger une assemblée. La requête va au syndic par
   recommandé. Il convoque sous trente jours, sinon un cosignataire convoque. (Loi, 3.87
   § 2) Un copropriétaire signataire dépose lui-même la requête signée. S'il convoque
-  ensuite, c'est sur les points de la requête, et sur eux seuls. (PO)
+  ensuite, c'est sur les points de la requête. (PO)
+  - **Sous un cinquième.** La requête est transmise au syndic, marquée « sous le seuil », après un avertissement. Avec
+    160 quotités sur les 200 demandées, le syndic n'est pas obligé d'y répondre, et aucun signataire ne peut convoquer
+    à sa place (cas 1). (Décidé par délégation du PO)
+  - **Point hors de la requête.** Il s'ajoute après un avertissement. (Décidé par délégation du PO)
   - **Trente jours** courent de la réception de la requête par le syndic. (Loi, 3.87 § 2) Le produit montre ce
     délai au syndic comme une échéance, et aux signataires le jour où l'un d'eux pourra convoquer. (Décidé par
     délégation du PO)
@@ -674,20 +761,54 @@ s'ajoute dans l'exercice ouvert (C19).
     (Décidé par délégation du PO)
 - **G4.** On ne vote que sur un point de l'ordre du jour. (Loi, 3.87 § 2) Un point
   d'information, comme l'évaluation des contrats ou un rapport (G22), ne se vote pas : il n'a
-  ni majorité, ni résultat. (Décidé par délégation du PO)
+  ni majorité, ni résultat : y voter est refusé (cas 4). (Décidé par délégation du PO)
+  - **Point ajouté après l'envoi**, même en séance : il s'ajoute après un avertissement, se marque « ajouté après
+    l'envoi » et peut se voter. Les copropriétaires ne l'ont pas reçu, et la décision peut être contestée. (Décidé par
+    délégation du PO)
 - **G5.** Quorum : plus de la moitié des copropriétaires **et** au moins la moitié
   des quotités, ou bien plus des trois quarts des quotités. Il se constate au début
   de la séance. Un seul calcul sert partout. (Loi, 3.87 § 5)
+  - **Quorum manqué.** Le calcul ne change pas. La séance peut se tenir, après un avertissement. Le PV et chaque
+    décision portent « sans quorum ». (PO, 2026-12-27) KoproGo propose aussi la seconde séance (G6). (Décidé par
+    délégation du PO)
+  - **Exemple.** Aux Tilleuls, Bruno, Lin et Nadia font 540 quotités, mais trois têtes sur six. Il en faut quatre, ou
+    plus de 750 quotités. L'écran dit : « Le quorum manque. Ce que cette séance vote peut être contesté. »
 - **G6.** Quorum manqué : une seconde assemblée, quinze jours après au moins,
-  délibère sans quorum. (Loi, 3.87 § 5)
+  délibère sans quorum. (Loi, 3.87 § 5) Plus proche, elle s'inscrit après un avertissement, et le quorum y reste
+  nécessaire : elle suit alors G5. (Décidé par délégation du PO)
 - **G7.** Les voix suivent les quotités. Nul ne vote pour plus de voix que tous les
   autres présents ou représentés réunis. (Loi, 3.87 §§ 6 et 7)
 - **G7 bis.** Si une charge ne concerne que certains copropriétaires, eux seuls
   votent, selon leur part dans cette charge. (Loi, 3.87 § 6)
-- **G8.** Trois procurations au plus, sauf si le total des voix ne dépasse pas
-  10 %. Le syndic n'en reçoit pas. (Loi, 3.87 § 7)
+- **G8.** Trois procurations au plus par mandataire, sauf si ses propres voix et celles de ses mandants ne dépassent pas
+  ensemble 10 % du total des voix. Le syndic n'en reçoit pas. (Loi, 3.87 § 7)
+  - **Les voix du mandataire comptent** dans ces 10 %, et 10 % exactement passent. (Loi, 3.87 § 7 : « le total des voix
+    dont il dispose lui-même et de celles de ses mandants ») Aux Bornes, L6 a 49 quotités et porte L2 et L7 à L11 : 49
+    + 1 + 50 = 100 sur 1 000, permis. Avec une voix de plus, 101, la limite de trois joue.
+  - **Procuration en trop.** Elle s'inscrit après un avertissement, et ses voix comptent : la loi ne dit pas laquelle
+    écarter. (Décidé par délégation du PO, à confirmer par un juriste : question 56) Aux Tilleuls, Omar porte Nadia,
+    Paul, Lin, puis Ève et Marc : 810 voix, face à Bruno, 190. G7 ramène Omar à 190, avec ou sans la quatrième.
+  - **Procuration donnée au syndic.** Elle se note, et ses voix ne comptent pas (G11). (Décidé par délégation du PO)
 - **G9.** La nature de la décision fixe la majorité. Personne ne la choisit.
   (Loi, 3.88)
+  - **Le calcul ne change jamais.** KoproGo l'inscrit, et personne ne le corrige à la main. (PO, 2026-12-27)
+  - **Le PV signé dit autre chose.** Les deux se lisent : le calcul, et « adopté selon le PV » ou « refusé selon le
+    PV ».
+    (PO, 2026-12-27) La personne qui tient la séance le note en rédigeant le PV, d'après ce que le président a
+    proclamé. L'avertissement s'affiche à ce moment et montre l'écart. Le PV porte les deux avant d'être signé : la
+    signature couvre donc les deux, et le PV n'est pas périmé (G17). (Décidé par délégation du PO)
+  - **Ce que suivent les comptes.** Une fois le PV signé déposé, les budgets, les travaux, les contrats et les appels
+    suivent le PV. Chacun garde la mention « adopté selon le PV ». Avant ce dépôt, ils suivent le calcul. (Décidé par
+    délégation du PO, à confirmer par un juriste : question 54)
+  - **Recours.** Une telle décision tient tant qu'un juge ne l'annule pas. Chacun peut l'attaquer dans les quatre mois
+    de l'assemblée, et l'écran montre ce délai à côté de l'écart (G15). Annulée, elle suit A7. (Loi, 3.92 § 3 ; Cour de
+    cassation : [normes.md, § 7](normes.md#7-recherches-du-27-décembre-2026))
+  - **Exemple.** Aux Bornes, 10 000,00 € de travaux demandent deux tiers. 439 voix pour, 221 contre : 660 émises, il en
+    faut 440. Le calcul dit « refusé ». Le président proclame « adopté ». Le PV signé porte les deux. Déposé, l'appel
+    peut partir, dont 100,00 € pour L11.
+  - **Aucun titre n'en naît.** Une décision « adoptée selon le PV », ou prise sans quorum (G5), ne prépare ni titre, ni
+    délégation, ni fin de mandat, et aucun ne s'inscrit sur elle. Ouvrir un accès sur une telle décision serait un
+    droit nouveau : le PO ne l'a pas tranché. D'ici là, une nouvelle séance ou un juge le donne (G6, M8).
 - **G10.** Abstentions, blancs et nuls ne comptent pas. (Loi, 3.87 § 8)
   - La loi veut dans le PV le nom de ceux qui ont voté contre ou se sont abstenus. Elle n'y demande pas les
     votes blancs et nuls. (Loi, 3.87 § 10)
@@ -698,6 +819,14 @@ s'ajoute dans l'exercice ouvert (C19).
     ou nul » se note ligne par ligne. (Décidé par délégation du PO)
 - **G11.** Un prestataire de l'ACP ne vote pas sur sa propre mission.
   (Loi, 3.87 § 9)
+  - **Vote sans droit.** Le bulletin se note, et ses voix ne comptent pas. KoproGo montre les deux résultats, avec et
+    sans ces voix. (PO, 2026-12-27) Cela vaut pour un prestataire, pour un lot suspendu (B3) et pour une procuration
+    donnée au syndic (G8). Le PV nomme ces votes à part. L'avertissement s'affiche seulement si les deux résultats
+    diffèrent. (Décidé par délégation du PO, à confirmer par un juriste : question 55)
+  - **Exemple.** Aux Tilleuls, le contrat de Nadia, à la majorité absolue. Bruno, 190, et Nadia, 160, votent pour. Paul,
+    160, et Omar, 150, votent contre. Avec Nadia, 350 contre 310. Sans elle, 190 contre 310 : le calcul dit « refusé ».
+    Si le PV signé dit « adopté », G9 s'applique.
+  - Une personne sans aucun titre dans l'ACP ne vote pas (cas 1). (Déduit de T1)
 - **G12.** Le PV dit les majorités et nomme ceux qui ont voté contre ou se sont
   abstenus. (Loi, 3.87 § 10) Pour corriger une erreur (G17), la personne qui tient la séance
   relit les votes qu'elle a notés, jusqu'au PV transmis. Ensuite, le produit montre à tous ce
@@ -708,7 +837,9 @@ s'ajoute dans l'exercice ouvert (C19).
   copropriétaires encore présents, puis transmis à tous sous trente jours.
   (Loi, 3.87 §§ 10 et 12)
 - **G14.** Unanimité manquée par absence : nouvelle assemblée trente jours après au
-  moins, à l'unanimité des présents et représentés. (Loi, 3.88 § 4)
+  moins, à l'unanimité des présents et représentés. (Loi, 3.88 § 4) Plus proche, elle s'inscrit après un
+  avertissement, et l'unanimité s'y compte encore sur tous (G16). Aux Tilleuls, tous votent pour sauf Lin, absent, soit
+  810 voix : refusé avant trente jours, adopté après. (Décidé par délégation du PO)
 - **G15.** Une décision se conteste en justice pendant quatre mois. Le produit
   affiche ce délai. (Loi, 3.92 § 3) Un jugement qui annule s'inscrit comme un acte,
   avec sa pièce. (Proposé) Ce délai vise les votes. Il ne rend pas exacte une dette mal calculée ou inscrite à
@@ -721,13 +852,15 @@ s'ajoute dans l'exercice ouvert (C19).
   ceux qui sont là **au moment du vote**. Un départ change donc la seconde, jamais le
   premier. (Loi, 3.87 §§ 5 et 8) L'arrivée d'un retardataire se note comme un départ. Une
   erreur de séance se corrige avant le PV signé, et la trace reste. Si la présence à
-  l'ouverture était fausse, le quorum est recalculé, et sans quorum les votes tombent.
-  (PO pour la correction ; l'effet est décidé par délégation du PO)
+  l'ouverture était fausse, le quorum est recalculé. Sans quorum, les votes ne tombent plus : ils gardent leur
+  résultat, marqué « sans quorum », comme en G5. (PO, 2026-12-27, pour la séance sans quorum ; l'effet sur les votes
+  est décidé par délégation du PO)
   - **Corriger la présence à l'ouverture.** Le produit montre d'abord l'effet, sans rien inscrire : le quorum
-    et les votes qui tombent. La personne qui tient la séance confirme ensuite. La présence se corrige à
+    et les votes qui prennent ou perdent la mention. La personne qui tient la séance confirme ensuite. La présence
+    se corrige à
     nouveau jusqu'au dépôt du PV signé. (Décidé par délégation du PO)
-  - **Si le quorum revient.** Les bulletins notés sont gardés, même quand les votes tombent. Le quorum revenu,
-    les votes se recalculent avec eux. (Décidé par délégation du PO, à confirmer par un juriste)
+  - **Si le quorum revient.** Les bulletins notés sont gardés dans tous les cas. Le quorum revenu, la mention
+    « sans quorum » disparaît, et la trace la garde. (Décidé par délégation du PO, à confirmer par un juriste)
   - **Corriger une heure** d'arrivée ou de départ suit le même chemin, avec un motif. Chaque vote se recalcule
     avec ceux qui étaient là à ce moment. Le bulletin d'une personne qui n'y était pas ne compte plus. Une
     personne qui y était, sans bulletin noté, n'a pas voté : son bulletin peut encore se noter. (Décidé par
@@ -737,10 +870,12 @@ s'ajoute dans l'exercice ouvert (C19).
     jusqu'au PV transmis. Ensuite, chacun lit ce que dit le PV (G12). (Décidé par délégation du PO)
   - **PV déjà rédigé.** Une correction, avant la signature, périme le PV rédigé. Il se rédige de nouveau, puis se
     signe : une signature donnée sur l'ancien texte ne compte pas pour le nouveau. Le PV signé
-    sur l'ancien texte est refusé au dépôt. Une fois le PV signé déposé, aucune erreur de séance ne se
+    sur l'ancien texte est refusé au dépôt, jusqu'à la signature du bon texte (cas 4). (PO, 2026-12-27) Une fois le
+    PV signé déposé, aucune erreur de séance ne se
     corrige plus. (Décidé par délégation du PO, à confirmer par un juriste si un signataire est parti)
 - **G18.** L'assemblée est présidée par un copropriétaire. Le secrétaire est désigné à
-  l'ouverture. (Loi, 3.87 §§ 5 et 10)
+  l'ouverture. (Loi, 3.87 §§ 5 et 10) Si la personne qui préside n'est pas copropriétaire, la séance s'ouvre après un
+  avertissement. (Décidé par délégation du PO)
 - **G19.** Une procuration nomme son mandataire et vaut pour une assemblée, et pour la seconde si le quorum
   manque. Une procuration notariée peut durer. (Loi, 3.87 § 7) Le nom du mandataire suffit : il n'a pas
   besoin de compte. La personne qui tient la séance dépose les procurations et le PV signé. (PO) Une
@@ -813,6 +948,13 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   par un comptable)
 - **C4.** Une charge est répartie selon les quotités ou la clé de l'acte de base.
   La somme des parts égale la charge, au centime. (Proposé)
+  - **Le reste.** Chaque part se tronque au centime. Les centimes qui manquent vont un par un aux lots dont la partie
+    tronquée est la plus grande. À égalité, l'ordre des lots dans l'acte de base départage. Une note de crédit suit le
+    même calcul, avec le signe inversé. (Décidé par délégation du PO, à confirmer par un comptable : § 14, question 19)
+  - **Exemple.** 100,07 € aux Tilleuls : A1, A2, B1 et B2, 16,0112 chacun ; C1 et C2, 15,0105 ; G1 et G2, 3,0021.
+    Tronquées,
+    les parts font 100,06 €. Le centime va à G1, 3,01 €, avant G2, 3,00 €. Il ne va pas au premier lot, A1, qui reste à
+    16,01 €.
 - **C5.** On réclame à chacun sa part, jamais le total. (Proposé) Pour tout lot à plusieurs titulaires, en
   indivision ou en usufruit par exemple, l'appel est au nom du mandataire (B3), à défaut du premier
   titulaire inscrit. Cela dit à qui l'appel s'adresse, pas qui doit la somme : B4 ne change pas. (Décidé par
@@ -824,7 +966,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   correction des premiers titulaires, qui reste garde son rang et passe avant les nouveaux. Le serveur garde
   cet ordre, et un lot rend ses titulaires dans cet ordre. (Décidé par délégation du PO)
 - **C6.** Tout contrat entre l'ACP et le syndic ou ses proches exige l'accord
-  préalable de l'assemblée. (Loi, 3.89 § 5, 13°)
+  préalable de l'assemblée. (Loi, 3.89 § 5, 13°) Sans lui, le contrat s'inscrit après un avertissement, marqué « sans
+  accord de l'assemblée ». (Décidé par délégation du PO)
 - **C7.** Avant la vente d'un lot, six informations sont données sous quinze jours, sur
   simple demande. À l'acte ou au décès, quatre relevés sont donnés au notaire sous trente
   jours. (Loi, 3.89 § 5, 5° ; 3.94 §§ 1er et 2) Le lien remis au notaire vit trente jours au
@@ -832,8 +975,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Élément à compléter.** Chaque information est donnée par un montant, une pièce ou une explication. Le
     syndic complète ce qui manque dans le dossier de la vente, que la demande vienne du notaire, d'un
     intermédiaire ou du copropriétaire. Il n'a pas à créer un lien de notaire pour cela. Remis sans lien, à
-    un intermédiaire ou au copropriétaire, le dossier est donné au jour que le syndic dit, une fois que rien
-    n'y manque. Au notaire, il se donne par le lien. (Décidé par délégation du PO) Compléter le dossier ne
+    un intermédiaire ou au copropriétaire, le dossier est donné au jour que le syndic dit. Au notaire, il se donne
+    par le lien. S'il manque une information, il part quand même, après un avertissement, et nomme ce qui manque.
+    (Décidé par délégation du PO) Compléter le dossier ne
     change pas un lien déjà créé : le notaire reçoit le complément par un nouveau lien. Le dossier garde qui
     l'a complété et quand. (Décidé par délégation du PO)
   - **Retard.** L'échéance s'affiche au syndic. Le retard se lit aussi chez qui lit déjà les dates de ce
@@ -902,7 +1046,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       prend effet au jour de son constat. Il suit les règles de tout constat. (Décidé par délégation du PO)
     - **Fiche effacée** : elle ne se cite pas, ni au constat, ni à la confirmation (A5). (Décidé par
       délégation du PO)
-  - **Corriger les premiers titulaires.** Le syndic envoie un constat de cette nature, avec pièce et motif.
+  - **Corriger les premiers titulaires.** Le syndic envoie un constat de cette nature. L'écran demande la pièce et le
+    motif ; sans eux, A2 et A3 s'appliquent.
     L'administrateur le confirme, comme une vente. La correction vaut depuis la première inscription : la
     bonne personne prend la place de l'autre. Elle corrige aussi les droits et les parts. (Décidé par
     délégation du PO, à confirmer par un comptable)
@@ -928,8 +1073,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       charges et les appels d'avant passent à elle par une écriture corrective (C19). Si le lot a changé de
       mains depuis la reprise, ils ne passent pas : ils se règlent entre les personnes. (Décidé par délégation du
       PO, à confirmer par un comptable)
-    - **Pendant l'attente.** Une correction à confirmer retient la clôture (C20) et tout transfert du même
-      lot. (Décidé par délégation du PO)
+    - **Pendant l'attente.** Clore l'exercice ou confirmer un transfert du même lot reste possible, après un
+      avertissement. Ensuite, la correction ne se confirme plus telle quelle : elle se marque « à refaire » et suit le
+      chemin « Ensuite » ci-dessus. (Décidé par délégation du PO)
     - **Ce que lit la personne remplacée.** Sans autre titre, elle n'a plus accès à l'ACP. Elle lit ses
       paiements et son avoir dans « toutes mes données », et rien d'autre. (Décidé par délégation du PO)
     - **Ce que lit l'administrateur.** La pièce et les bons titulaires, jusqu'à sa confirmation. Pas le
@@ -940,8 +1086,11 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       délégation du PO)
   - **Depuis quand.** Les premiers titulaires portent tout depuis la reprise, et les charges datées
     d'avant elle, quelle que soit la date d'effet saisie. Pour un lot créé ensuite, c'est depuis l'effet
-    de l'acte qui le crée (B2). Aucun appel ne part tant qu'un lot n'a pas de titulaire. (Décidé par
-    délégation du PO)
+    de l'acte qui le crée (B2). (Décidé par délégation du PO)
+  - **Lot sans titulaire.** L'appel part pour les autres lots, après un avertissement. La part de ce lot reste « à
+    appeler » : elle n'est ni due, ni comptée dans les soldes. Un titulaire inscrit, le syndic l'appelle, à la date de
+    cet envoi. Aux Tilleuls, si C2 n'a pas de titulaire, un trimestre de 3 150,00 € part pour 2 677,50 €, et 472,50 €
+    restent à appeler. (Décidé par délégation du PO)
   - **Limite de la 0.1.0, sans syndic en fonction.** Personne ne constate une vente. Elle se constate une
     fois un syndic, même provisoire, en fonction. Elle vaut au jour de l'acte.
     (Décidé par délégation du PO, à confirmer par un juriste)
@@ -951,7 +1100,7 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     confirmation. (Décidé par délégation du PO) Après elle, l'acte est validé et ne se modifie pas
     (A1).
   - **Constat sans suite.** Avant la confirmation, le syndic peut aussi le remplacer par un constat « sans
-    suite », avec un motif. Plus rien n'est à confirmer, et la clôture n'attend plus (C20). La vente reste
+    suite » ; sans motif, A2 s'applique. Plus rien n'est à confirmer (C20). La vente reste
     ouverte : un nouveau constat reste possible. (Décidé par délégation du PO)
   - **Acte appris après une clôture.** Il se constate et se confirme quand même, et l'acheteur est
     titulaire au jour de l'acte. (Décidé par délégation du PO) L'exercice clos ne change pas. Ce que
@@ -973,9 +1122,10 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     corrective : limite de la 0.1.0, réglée entre les personnes. Pour les premiers titulaires, c'est
     la date de la reprise qui compte ou, pour un lot créé ensuite, l'effet de l'acte qui le crée. (Décidé par délégation du PO)
   - **Assemblée inscrite après le constat.** Si elle s'est tenue entre le compromis et l'acte (C13), le
-    constat ne dit rien de la procuration pour elle. La confirmation est refusée et nomme l'assemblée par
-    son jour. Le syndic remplace le constat. Toute autre assemblée ne bloque pas. (Décidé par délégation
-    du PO)
+    constat ne dit rien de la procuration pour elle. L'avertissement nomme l'assemblée par son jour et conseille de
+    remplacer le constat. La vente peut se confirmer quand même, l'assemblée notée « non traitée ». Il en va de même
+    d'une assemblée que le constat oublie. Le calcul fait alors comme sans procuration : ce qu'elle a voté reste au
+    vendeur (C13). Une correction de la vente confirmée le change ensuite. (Décidé par délégation du PO)
   - **Mauvais acheteur ou mauvais droits, après la confirmation.** Le syndic constate un nouveau
     transfert sans compromis, avec l'acte rectificatif comme pièce, et l'administrateur le confirme.
     Il part des titulaires inscrits et prend effet au jour de cet acte rectificatif, comme tout
@@ -984,7 +1134,8 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     (C19). Si la personne à qui les appels s'adressent (C5) reste titulaire, aucun montant ne bouge. (Décidé par
     délégation du PO, à confirmer par un juriste et par un comptable)
   - **Vente confirmée avec une erreur** sur la date de l'acte, le compromis, la jouissance ou la procuration. Le
-    transfert confirmé ne se modifie pas (A1). Le syndic constate la correction, avec la pièce et un motif. Un
+    transfert confirmé ne se modifie pas (A1). Le syndic constate la correction ; sans pièce ou sans motif, A2 et A3
+    s'appliquent. Un
     administrateur la confirme, avec les mêmes limites que pour tout constat. Les montants changent par une
     écriture corrective (C19). (PO, 2026-12-27, pour l'écriture ; le chemin est décidé par délégation du PO, à
     confirmer par un comptable)
@@ -992,8 +1143,9 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
       l'ancienne. (Décidé par délégation du PO, à confirmer par un juriste)
     - **Dates admises** : après la reprise, après le transfert précédent du lot et avant le suivant. Sinon, la
       correction est refusée. (Décidé par délégation du PO)
-    - **Pendant l'attente**, elle retient la clôture (C20) et tout transfert du même lot. (Décidé par délégation
-      du PO)
+    - **Pendant l'attente**, clore l'exercice ou confirmer un transfert du même lot reste possible, après un
+      avertissement. La correction peut encore se confirmer ensuite, dans les dates admises. (Décidé par délégation du
+      PO)
     - **Ce que lit l'administrateur** : les personnes, la pièce, les dates inscrites et les bonnes dates, et si une
       procuration change, par oui ou non. Aucun montant, ni le motif, ni l'aperçu du calcul, ni un avertissement
       affiché au syndic. Cette lecture finit à la confirmation (S1). (Décidé par délégation du PO)
@@ -1017,23 +1169,42 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
 - **C9.** Sous vingt lots, la comptabilité simplifiée suffit. À partir de vingt, le
   plan comptable normalisé est obligatoire. (Loi, 3.89 § 5, 15°)
 - **C10.** Deux budgets sont votés chaque année : ordinaire et extraordinaire.
-  (Loi, 3.89 § 5, 16°)
+  (Loi, 3.89 § 5, 16°) Si un seul est à l'ordre du jour de l'assemblée ordinaire, la convocation part après un
+  avertissement. (Décidé par délégation du PO)
+  - **Appel sur un budget pas encore voté.** Il part après un avertissement. L'avis porte « budget non voté ». La
+    clôture corrige l'écart avec ce qui est voté ensuite. Aux Tilleuls, un trimestre appelé sur 12 000,00 € demande
+    480,00 € à A2. Le budget voté est de 11 400,00 €, soit 456,00 € : les 24,00 € de trop reviennent par l'écart de
+    clôture (C19). (Décidé par délégation du PO)
 - **C11.** Toute dépense dit ce qui la fonde : un budget voté, une décision, ou un acte
   conservatoire que le syndic peut faire seul. (Loi, 3.89 § 5, 1° à 3°) Un contrat régulier et un
   jugement la fondent aussi. Ces cinq fondements sont ceux de C13. (Décidé par délégation du PO) Un compte que l'ACP
   n'a jamais payé est signalé avant la validation, même pour un nouveau fournisseur. Un
   fournisseur se reconnaît à son numéro d'entreprise, à défaut à son nom. (Décidé par
   délégation du PO)
+  - **Aucun fondement, ou budget dépassé** : la facture se valide après un avertissement. Le syndic répond de sa
+    gestion. (PO, 2026-12-27 ; Loi, 3.89 § 6)
+  - **Sans fondement**, la charge se marque ainsi et compte comme extraordinaire (C13). Une décision prise ensuite se
+    note à côté, sans changer le calcul. (Décidé par délégation du PO, à confirmer par un comptable : § 14, question
+    17)
+  - **Budget dépassé** : l'avertissement part quand les charges validées sur un budget passent son montant. Il dit de
+    combien. Pour les factures suivantes, une ligne met le dépassement à jour. Un budget de 12 000,00 € et 12 600,00 €
+    de factures font 600,00 € de trop, dont 96,00 € pour A2, réclamés à la clôture (C19). (Décidé par délégation du PO)
+  - **Contrat remplacé** : la facture s'inscrit sur l'ancien contrat après un avertissement : est-elle encore due ?
+    (Décidé par délégation du PO)
+  - **Déjà dans les dettes de la reprise** : elle s'inscrit après un avertissement, avec un lien vers cette dette. La
+    même somme compte alors deux fois, jusqu'à son annulation. (Décidé par délégation du PO)
 - **C12.** Au-dessus du montant fixé par l'assemblée, plusieurs devis sont présentés,
   sur un même cahier des charges. (Loi, 3.88 § 1er, 1° c ; 3.89 § 5, 11°) Le montant cite
-  la décision qui le fixe. Un seul devis est accepté avec un motif obligatoire, visible de
-  tous les copropriétaires. (PO)
+  la décision qui le fixe. Un seul devis est accepté, avec un motif visible de
+  tous les copropriétaires. (PO) Sans motif, ou sans cahier des charges, le contrat s'inscrit après un avertissement,
+  et tous lisent « motif non donné » ou « sans cahier des charges ». (Décidé par délégation du PO, selon les cinq cas
+  du § 1)
 - **C13.** Lors d'une vente, une charge **ordinaire** se partage au jour où l'acheteur peut jouir
   des parties communes. Une charge **extraordinaire** ne se partage pas ainsi : elle suit la date
   de sa décision et celle de son appel. (Loi, 3.94 § 2)
   - **Laquelle ?** Une charge est ordinaire si elle se fonde sur le budget ordinaire ou sur un
     contrat régulier. Toute autre est extraordinaire : budget extraordinaire, décision, acte
-    conservatoire, jugement. Cela se lit dans son fondement (C11), personne ne le choisit.
+    conservatoire, jugement, ou aucun fondement (C11). Cela se lit dans son fondement (C11), personne ne le choisit.
     (Proposé après la signature, sur 3.89 § 5, 16°, accepté par délégation du PO, à confirmer par
     un comptable)
   - **Ordinaire.** L'acheteur la porte dès le jour de la jouissance, ce jour compris. (Loi, 3.94
@@ -1056,7 +1227,7 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     (Proposé après la signature, accepté par délégation du PO, à confirmer par un juriste) Une
     assemblée tenue le jour même du compromis ou de l'acte compte comme tenue entre les deux. (Décidé par
     délégation du PO, à confirmer par un juriste)
-  - **Extraordinaire, décidée sans assemblée**, par un acte conservatoire ou un jugement, du
+  - **Extraordinaire, décidée sans assemblée**, par un acte conservatoire ou un jugement, ou sans fondement, du
     compromis à l'acte, ces deux jours compris. La procuration ne joue pas : elle suit la même règle
     qu'avant le compromis. Sans appel, c'est la clôture qui la demande (C19). (Lu dans 3.94 § 2,
     décidé par délégation du PO, à confirmer par un juriste)
@@ -1176,15 +1347,16 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
     sur le roulement. Il entre dans son solde ce jour-là, pas avant, et le roulement bouge
     d'autant. (Décidé par délégation du PO, à confirmer par un comptable)
   - **Clore avec un impayé.** Une charge validée et impayée n'empêche pas la clôture : elle reste
-    une dette de l'ACP. Son paiement, l'année suivante, éteint cette dette. Un brouillon
-    empêche de clore, une vente à confirmer aussi (C20). (Décidé par délégation du PO, à
+    une dette de l'ACP. Son paiement, l'année suivante, éteint cette dette. Un brouillon ou une vente à
+    confirmer n'empêche pas de clore, après un avertissement (C20). (Décidé par délégation du PO, à
     confirmer par un comptable)
   - **Les frais extraordinaires** pris sur le roulement ont leur propre écart, par budget
     extraordinaire ou par décision. Il se fait à la clôture où le syndic les dit terminés. D'ici là,
     ce qui est appelé et pas dépensé reste dans le roulement, comme une avance. S'il en reste, le
     surplus d'un lot va à ceux qui ont été appelés, en proportion. S'il en manque, le reste est
     demandé à celui qui porterait un appel ce jour-là (C13). (Proposé après la signature,
-    accepté par délégation du PO, à confirmer par un comptable) Une charge fondée sur un acte conservatoire ou un jugement a son
+    accepté par délégation du PO, à confirmer par un comptable) Une charge fondée sur un acte conservatoire ou un
+    jugement, ou sans fondement (C11), a son
     propre écart. Il se fait à la clôture de l'exercice de cette charge, sans que le syndic la dise
     terminée. (Décidé par délégation du PO, à confirmer par un comptable)
   - **À la vente**, la part de roulement rendue ou appelée entre aussi dans les soldes (C8). Vendeur
@@ -1215,10 +1387,14 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   - **Les dettes de la reprise** gardent une ligne par créancier, avec sa pièce. En payer une
     l'éteint, sans créer de charge ni toucher un fonds : le paiement la cite à la place d'une
     charge.
-  - **Rembourser un avoir.** Le syndic peut le faire, sur pièce, avec le pouvoir de payer, et jamais plus
-    que cet avoir. C'est un geste sensible, comme en A5, et le conseil le voit dans les comptes. (Gardé par
+  - **Rembourser un avoir.** Le syndic peut le faire, sur pièce, avec le pouvoir de payer. C'est un geste sensible,
+    comme en A5, et le conseil le voit dans les comptes. (Gardé par
     le PO le 2026-12-26) (L'argent reçu sans lot et les dettes de la reprise : décidé par délégation du
     PO, à confirmer par un comptable)
+    - **Plus que l'avoir.** Le remboursement s'inscrit après un avertissement, et le surplus devient une dette de la
+      personne. Ida a un avoir de 529,00 €. Remboursée de 600,00 €, elle doit 71,00 €. La trésorerie baisse de 600,00 €
+      et ce que doivent les lots monte d'autant : l'égalité tient. (Décidé par délégation du PO, à confirmer par un
+      comptable : § 14, question 18)
     - **Sur quel compte.** L'avoir se rend au compte d'où l'argent est venu. (Gardé par le PO le 2026-12-26,
       à confirmer par un comptable)
     - **Vers un autre compte**, il faut une demande écrite de la personne titulaire de l'avoir. Le syndic la
@@ -1253,17 +1429,18 @@ Liste fermée. Une décision qui n'y est pas relève de la dernière ligne.
   l'écran dit dans lequel on est. Les exercices se closent dans l'ordre. (Décidé par délégation du
   PO, à confirmer par un comptable) Vendre un lot pendant ce temps est permis (C8). (Déduit de C8 et
   C19)
-  - **La clôture attend les ventes.** On ne clôt pas un exercice tant qu'un constat de vente attend sa
-    confirmation et que son acte ou sa jouissance tombe dans cet exercice ou avant. Le refus nomme la
-    vente. (Décidé par délégation du PO, à confirmer par un comptable)
-  - Un constat dont l'acte tombe après la fin de l'exercice, mais au plus tard le jour de la clôture, la
-    retient aussi : un manque de travaux se demande au titulaire de ce jour-là (C19). (Décidé par
-    délégation du PO, à confirmer par un comptable)
-  - Une correction des premiers titulaires, ou d'une vente confirmée, qui attend sa confirmation la retient
-    aussi (C8). Sans reprise inscrite, on ne clôt pas non plus (C8). (Décidé par délégation
-    du PO)
-  - Seul un constat inscrit la retient. Une vente connue, mais pas encore constatée, ne la retient pas.
-    (Déduit de C8)
+  - **Clore avec un acte en attente.** L'exercice se clôt après un avertissement, qui donne en une seule liste ce qui
+    attend :
+    - un brouillon de facture : validé ensuite, il va au plus ancien exercice ouvert (C19) ;
+    - une vente à confirmer, si son acte ou sa jouissance tombe dans cet exercice ou avant, ou si son acte tombe au plus
+      tard le jour de la clôture : elle suit « Acte appris après une clôture » (C8) ;
+    - une correction de titulaires ou de vente : elle suit C8.
+  - **Après cette clôture**, une écriture corrective remet chacun au solde qu'il aurait eu (C19). (Décidé par
+    délégation du PO, à confirmer par un comptable : § 14, question 11)
+  - **Sans reprise inscrite**, on ne clôt pas : elle ne pourrait plus s'inscrire ensuite (C8, cas 4). (Décidé par
+    délégation du PO)
+  - Seul un constat inscrit entre dans cette liste. KoproGo ne connaît pas une vente pas encore constatée. (Déduit de
+    C8)
 
 ### Exemples chiffrés
 
@@ -1375,9 +1552,31 @@ acte le 15 juin. L'assemblée vote 5 000,00 €, soit 800,00 € pour A2.
 | Le 1er juillet, après l'acte | Ida doit 800,00 € | Nadia doit 800,00 € |
 | Le 1er juin, avant l'acte | Nadia est appelée, puis les 800,00 € passent à Ida le jour de l'acte | Nadia doit 800,00 € |
 
+**Une facture sans fondement (C11, C13, C19).** Une facture de toiture de 8 000,00 €, que personne n'a votée, est
+validée
+le 20 mai 2027. Rien d'autre n'est montré.
+
+| En € | Trésorerie | Lots | Roulement | Réserve | Dettes | Égalité |
+|---|---:|---:|---:|---:|---:|---:|
+| Avant | 15 000,00 | 0,00 | 3 000,00 | 12 000,00 | 0,00 | 15 000,00 |
+| Facture validée, « sans fondement » | 15 000,00 | 0,00 | -5 000,00 | 12 000,00 | 8 000,00 | 15 000,00 |
+| Facture payée | 7 000,00 | 0,00 | -5 000,00 | 12 000,00 | 0,00 | 7 000,00 |
+| Clôture de 2027 | 7 000,00 | 8 000,00 | 3 000,00 | 12 000,00 | 0,00 | 15 000,00 |
+
+La clôture réclame 1 280,00 € pour A2. Si Nadia a vendu par un acte du 15 juin, après un compromis du 10 avril,
+c'est Ida
+qui les doit : aucun appel n'était parti avant l'acte (C13).
+
+**Un lot divisé alors qu'une vente attend (B2).** Nadia vend A2 à Ida, acte et jouissance le 15 juin 2027. Le constat
+attend encore quand la division prend effet le 1er juillet : A2a, 100 quotités, et A2b, 60. Le syndic refait un constat
+sur chaque lot, au 1er juillet. Le roulement rendu à Nadia et appelé à Ida est de 300,00 € et 180,00 €, soit 480,00 €,
+comme sans division. Mais les charges du 15 au 30 juin restent à Nadia : sur 11 000,00 € dans l'année, 77,15 €, à régler
+entre elles. Confirmer la vente avant de diviser évite cet écart.
+
 **La réserve minimum (C2).** Charges ordinaires de l'an passé : 12 000,00 €, donc 600,00 €. L'année
 d'après, avec 11 000,00 € de charges validées, dont 600,00 € impayés : 550,00 €. Sans année
 précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 €.
+
 ## 9. L'administrateur
 
 - **S1.** Il ne voit que ce qu'il inscrit : ACP, personnes, titres. (PO) Pour confirmer un
@@ -1399,7 +1598,7 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
   détient et pour une vente qu'il devrait confirmer : une autre personne administratrice, ajoutée selon S5,
   le fait. Il en va de même d'un constat qu'il a lui-même inscrit (C8), d'un titre qu'il a préparé (T10),
   d'un acte de base qu'il a écrit (B2) et d'un lot dont il serait le mandataire (B3). (Décidé par délégation
-  du PO)
+  du PO) Ces refus sont du cas 5. (PO, 2026-12-27)
   - **Administrateur qui part** : la fermeture de son accès met fin à sa qualité d'administrateur.
     Pour l'unique, la commande de création relancée la lui rend, sur la même fiche. Ses autres
     titres ne changent pas. S'il ne revient pas, la commande en ajoute un autre (S5). (Décidé par
@@ -1410,7 +1609,8 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
 - **S4.** Chaque inscription cite sa pièce et est annoncée aux copropriétaires.
   (Proposé) L'annonce faite à une personne sans courriel, ou dont le courriel est à confirmer
   (A5), se poste. Dans chaque ACP où elle a un titre, le syndic et le conseil voient à qui, sans son
-  adresse. Un courriel ajouté, remplacé ou retiré cite un motif à la place d'une pièce. Seule la
+  adresse. Un courriel ajouté, remplacé ou retiré cite un motif à la place d'une pièce ; non donné, la trace le dit
+  (A2). Seule la
   personne en est prévenue, sauf pour un syndic (A5), et l'annonce ne montre pas ce courriel. Si personne d'autre qu'elle, au
   syndic ou au conseil, n'a de compte ouvert dans l'ACP, ou si elle n'a de titre dans aucune ACP,
   l'administrateur voit qu'il faut poster cette annonce, née de son geste, et aucune autre (S1).
@@ -1425,6 +1625,14 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     le conseil la lisent. Pour la convocation et le PV d'une assemblée sans syndic, la personne qui a convoqué
     la lit aussi, jusqu'au PV transmis (M21). Pour tout autre lecteur, elle est absente. Elle n'est jamais
     dans le texte d'une annonce. (Décidé par délégation du PO)
+  - **Informer la personne inscrite.** Une personne inscrite par une autre doit savoir qui tient ses données,
+    lesquelles,
+    d'où elles viennent, pourquoi, combien de temps, et ses droits. Elle le sait au premier message qu'elle reçoit,
+    et un
+    mois au plus après son inscription. (Règlement (UE) 2016/679, article 14, § 3, lu dans la
+    [fiche des données personnelles](../conception/protection-des-donnees.md#4-informer-les-personnes)) Sans courriel,
+    ou courriel à confirmer, elle le reçoit sur papier. Le moyen, page et phrases, attend le PO, et les textes attendent
+    l'ASBL : question 60. Aucune donnée réelle n'entre avant.
   - **Lire une annonce.** KoproGo ne note pas qui a lu une annonce. Une annonce importante reste en tête tant
     que sa date utile n'est pas passée ; les autres suivent, la plus récente d'abord. (Décidé par délégation
     du PO ; la loi demande d'informer et de transmettre, 3.87 § 12 et 3.92 § 1er, pas de suivre la lecture)
@@ -1508,7 +1716,8 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
 ### Ce que disent les annonces
 
 Un texte par cas, avec les noms et les dates des exemples. Le motif cité est celui que la personne a écrit pour
-être lu de tous. Le courriel ne reprend ni montant, ni IBAN, ni nom, même quand l'annonce les dit. Qui reçoit
+être lu de tous ; sans motif, l'annonce dit « Motif non donné ». Le courriel ne reprend ni montant, ni IBAN, ni
+nom, même quand l'annonce les dit. Qui reçoit
 chaque annonce est dans sa règle. Sans date dans la dernière colonne, l'annonce ne reste pas en tête (S4).
 (Décidé par délégation du PO)
 
@@ -1634,9 +1843,14 @@ Le PO a remplacé le 2026-12-27 la relecture obligatoire par un juriste et un co
 
 ### Ce que fait l'outil en attendant
 
-Le groupe dit qui répond. Le [niveau](#une-aide-pas-une-garantie), écrit sous chaque question ouverte, dit ce que
-fait l'outil. L'un ne remplace pas l'autre : une question en B attend toujours sa réponse avant l'usage réel de la
-règle, même au niveau « Aide ». (Classement décidé par délégation du PO)
+Le groupe dit qui répond. Un mot, écrit sous chaque question ouverte, dit ce que fait l'outil :
+
+- **Avertir** : il affiche un des avertissements ci-dessous, garde la trace, puis exécute.
+- **Aide** : il donne une ligne d'information, sans alerte.
+- **Refuser** : l'acte relève d'un des [cinq cas](#une-aide-pas-une-garantie), et la ligne dit lequel.
+
+L'un ne remplace pas l'autre : une question en B attend toujours sa réponse avant l'usage réel de la règle, même avec
+« Aide ». (Classement décidé par délégation du PO)
 
 - **En groupe C**, « Aide » veut dire que l'outil n'alerte pas, rien de plus. L'obligation reste entière, et
   l'ASBL répond avant toute donnée réelle.
@@ -1645,18 +1859,41 @@ règle, même au niveau « Aide ». (Classement décidé par délégation du PO)
 
 ### Les avertissements
 
-Liste fermée. Le message ne s'affiche que dans le cas dit, sur l'écran de l'acte, avant de confirmer. La trace, gardée
-avec l'acte, dit que le message a été montré et que la personne a continué. Elle se lit avec l'acte, par qui le lit
-déjà, et par personne d'autre. (Décidé par délégation du PO)
+Liste fermée. Sept règles : (Décidé par délégation du PO)
 
-| Acte où le message s'affiche | Seulement si | Questions |
-|---|---|---|
-| Constater le quorum, ou corriger la présence à l'ouverture | Un lot suspendu ou une indivision change le quorum, ou la correction fait tomber ou revenir des votes | § 13 : 5, 16 |
-| Inscrire le résultat d'un vote | Le plafonnement décide seul du résultat, à l'unanimité ou parce qu'une seule personne est présente, ou les voix font deux tiers exactement | § 13 : 6, 7, 8 |
-| Préparer un titre de syndic | La pièce dit plus de trois ans | § 13 : 44 |
-| Constater une vente ou une correction de titulaires | Une assemblée ou un appel tombe le jour même du compromis ou de l'acte ; une dépense extraordinaire a été votée entre les deux, sans procuration ; l'acte ou la jouissance tombe dans un exercice clos ; ou c'est un acte rectificatif, une correction de titulaires ou la correction d'une vente confirmée | § 13 : 24, 28, 31, 33, 35, 37, 39 ; § 14 : 10, 11, 12 |
-| Valider la correction d'une erreur de saisie de l'acte de base | Les quotités changent, et un exercice est clos ou une part de réserve a déjà été appelée | § 14 : 14 |
-| Envoyer un appel de fonds | Une décision votée change les quotités ou la répartition des charges, et l'acte modificatif n'est pas encore inscrit | § 13 : 52 |
+1. **Un seul avertissement par acte**, juste avant de confirmer. Il regroupe tout, le plus grave en premier.
+2. Une phrase par situation : le fait, puis le risque.
+3. Deux boutons : corriger, ou continuer.
+4. Le même fait n'avertit pas deux fois la même personne. Il revient seulement s'il change.
+5. Un oubli sans risque légal, comme un motif, donne une ligne sous le champ, pas un avertissement.
+6. Un vote n'avertit que si son résultat en dépend.
+7. La trace dit tout ce qui a été montré, et que la personne a continué. Elle se lit avec l'acte, par qui le lit
+   déjà, et par personne d'autre.
+
+Un avertissement ne montre jamais plus que le titre n'ouvre (§ 1). Dans chaque ligne, le plus grave vient en premier.
+
+| Acte | Ce que l'avertissement peut regrouper | Règles | Questions |
+|---|---|---|---|
+| Inscrire ou confirmer un titre | Assemblée tenue sans syndic en fonction, ou convoquée par un syndic échu ; mandat de syndic de plus de trois ans ; syndic aussi membre du conseil ou commissaire | T10, M1, T7 | § 13 : 44, 53, 65 |
+| Transmettre une requête | Moins d'un cinquième des quotités | G3 | § 13 : 14 |
+| Choisir d'être convoqué par courriel | Aucun accord écrit joint | G2 | § 13 : 42 |
+| Envoyer une convocation | Moins de quinze jours ; autre point que nommer un syndic, sans syndic ; point hors de la requête ; seconde séance trop proche ; un seul des deux budgets | G1, M7, G3, G6, G14, C10 | § 13 : 57, 58 |
+| Ajouter un point après l'envoi | Les copropriétaires ne l'ont pas reçu | G4 | § 13 : 58 |
+| Ouvrir la séance, ou corriger la présence à l'ouverture | Quorum manqué, perdu ou revenu ; un lot suspendu ou une indivision change le quorum ; plus de trois procurations ; personne qui préside sans être copropriétaire | G5, G17, B3, G8, G18 | § 13 : 5, 16, 56, 57 |
+| Inscrire le résultat d'un vote | Seulement si le résultat en dépend : voix sans droit ; procuration en trop ; plafonnement, à l'unanimité ou avec une seule personne présente ; deux tiers exactement ; unanimité avant trente jours | G11, G8, G7, G9, G14 | § 13 : 6, 7, 8, 55, 56, 57 |
+| Rédiger le PV | Le résultat proclamé n'est pas le résultat calculé | G9 | § 13 : 54 |
+| Constater une vente ou une correction de titulaires | Assemblée oubliée entre le compromis et l'acte ; aucune pièce jointe ; assemblée ou appel le jour même du compromis ou de l'acte ; dépense extraordinaire votée entre les deux, sans procuration ; acte ou jouissance dans un exercice clos ; acte rectificatif, correction de titulaires ou d'une vente confirmée | C8, C13, A3 | § 13 : 24, 28, 31, 33, 35, 37, 39 ; § 14 : 10, 11, 12 |
+| Confirmer une vente ou une correction | Assemblée non traitée, dite par son seul jour ; une correction attend sur le même lot ; aucune pièce jointe | C8, A3 | § 13 : 24, 39 |
+| Donner un dossier de vente | Une information manque | C7 | § 13 : 10 |
+| Valider un acte de base | Aucun fondement cité ; quotités corrigées alors qu'un exercice est clos ou qu'une part de réserve a été appelée ; vente ou correction en attente sur un lot divisé | B2 | § 14 : 14, 20 |
+| Inscrire un budget ou un contrat | Contrat lié au syndic, sans accord ; contrat plus long que le mandat, sans décision ; un seul devis sans motif, ou devis sans cahier des charges ; assemblée tenue hors de KoproGo après l'inscription | C6, M13, C12, A8 | § 13 : 13 |
+| Valider une facture | Aucun fondement ; budget dépassé ; prestation absente du contrat du syndic ; déjà dans les dettes de la reprise ; contrat remplacé ; aucune pièce ; compte que l'ACP n'a jamais payé | C11, M12, A3 | § 14 : 17 |
+| Envoyer un appel de fonds | Budget non voté ; décision votée sur les quotités ou la répartition, acte modificatif pas encore inscrit ; lot sans titulaire | C10, B2, C8 | § 13 : 52, 59 |
+| Rembourser un avoir | Montant plus grand que l'avoir | C19 | § 14 : 18 |
+| Clore un exercice | Brouillon, vente ou correction en attente | C20 | § 14 : 11 |
+| Déclarer la remise du dossier | Éléments sans pièce ni explication | M3, M6 | § 13 : 51 |
+
+Le compte jamais payé s'affichait déjà à la validation d'une facture (C11) : il rejoint le même message.
 
 ### Les questions
 
@@ -1679,7 +1916,7 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
 4. Combien de temps garder dans un PV le nom de ceux qui ont voté contre, malgré une
    demande d'effacement ? Que faut-il en dire à la personne qui a demandé l'effacement ? (A5, G12)
    - **C.** C'est un effacement et une durée de garde.
-   - **Bloquer.** Le nom reste dans le PV, que la loi veut nominatif (3.87 § 10). La durée reste ouverte : rien
+   - **Refuser, cas 2.** Le nom reste dans le PV, que la loi veut nominatif (3.87 § 10). La durée reste ouverte : rien
      trouvé.
 5. Un lot dont la participation est suspendue compte-t-il dans le total du quorum ?
    Des indivisaires comptent-ils pour une tête ? (B3, G5)
@@ -1729,8 +1966,8 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
       en B.
     - **Aide.** La loi ouvre les documents « à caractère non privé » (3.89 § 5, 9°). Rien de sûr sur les lettres
       d'avocat.
-16. Quand la présence à l'ouverture était fausse, les votes tombent-ils avec le quorum ? Une seconde
-    correction peut-elle les faire revenir, avant le dépôt du PV signé ? (G17)
+16. Quand la présence à l'ouverture était fausse et que le quorum manque, les votes gardent-ils leur résultat, avec la
+    mention « sans quorum » ? Une seconde correction peut-elle retirer cette mention, avant le dépôt du PV signé ? (G17)
     - **B.** Le quorum et les votes en dépendent.
     - **Avertir.** Sans jugement, les votes tiennent (3.92 § 3). Sur la seconde correction, rien trouvé.
 17. L'acte modificatif doit-il dire de quels lots viennent les nouveaux ? (B2)
@@ -1853,7 +2090,8 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
 44. L'assemblée a voté un mandat de syndic de plus de trois ans. Le titre vaut-il pour trois ans, ou faut-il une
     nouvelle décision ? (M1, T10)
     - **B.** Le mandat du syndic, et ce qu'il fait ensuite, en dépendent.
-    - **Avertir.** Plus de trois ans est refusé (3.89 § 1er). Aucune source ne dit si le vote vaut alors pour
+    - **Avertir.** Le PO a décidé le 27/12/2026 d'inscrire la durée votée et d'arrêter le pouvoir à trois ans. La loi
+      dit trois ans au plus (3.89 § 1er). Aucune source ne dit si le vote vaut alors pour
       trois ans.
 45. Le dossier remis au successeur ou au président de la dernière assemblée doit-il contenir les adresses des
     participants ? La loi parle de l'ensemble du dossier de la gestion, sans citer cette liste. (M6)
@@ -1885,9 +2123,10 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     - **C.** C'est un refus d'effacement, et une annonce sur une personne.
     - **Aide.** Rien trouvé.
 51. Peut-on refuser d'effacer les données d'un syndic sortant, échu, révoqué ou démissionnaire, tant qu'il n'a pas
-    déclaré la remise du dossier ? (A5, M3)
+    déclaré la remise du dossier, et qu'il y manque un élément sans explication ? Faut-il une fin à ce refus ? (A5, M3)
     - **C.** C'est un refus d'effacement.
-    - **Aide.** Le PO a décidé le 27/12/2026 d'attendre la remise du dossier, sans limite de temps. L'ASBL le
+    - **Refuser, cas 3.** La fiche des données personnelles propose une fin, un an renouvelable avec une raison écrite
+      ([P-2](../conception/protection-des-donnees.md#à-décider-par-le-po)) : le PO n'a pas répondu. Le PO a décidé le 27/12/2026 d'attendre la remise du dossier, sans limite de temps. L'ASBL le
       confirme avant toute donnée réelle. Une obligation légale peut limiter l'effacement (autorité de protection
       des données) ; ce cas précis : rien trouvé.
 52. L'assemblée a voté un changement des quotités ou de la répartition des charges, et l'acte authentique manque
@@ -1895,10 +2134,72 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     - **B.** Elle dit ce que chacun doit.
     - **Avertir.** Le vote lierait déjà les copropriétaires du moment (Cour de cassation, lue par commentaire). Le
       produit calcule sur l'acte inscrit.
+53. Un syndic est élu par une assemblée tenue après la fin du mandat de celui qui l'a convoquée, ou convoquée par un
+    syndic déjà échu. Son titre vaut-il tant que personne n'attaque ? (T10, M2)
+    - **B.** Le titre du syndic, et ses actes, en dépendent.
+    - **Avertir.** Une décision irrégulière tient tant qu'un juge ne l'annule pas (3.92 § 3 ; Cour de cassation).
+      Des juges
+      de paix ont annulé une telle assemblée, sur demande, lus par résumé.
+54. Le PV signé dit « adopté », et le calcul dit « refusé ». Les comptes peuvent-ils suivre le PV ? Le PV peut-il porter
+    les deux ? (G9)
+    - **B.** L'appel de fonds et le contrat en dépendent.
+    - **Avertir.** Prise contre les règles de majorité, une décision lie tant qu'elle n'est pas annulée (Cour de
+      cassation, 2 mai 2024, lue par commentaire). Un PV qui porte les deux résultats : rien trouvé.
+55. Une personne vote sans en avoir le droit : prestataire sur sa mission, lot suspendu, procuration donnée au syndic.
+    Peut-on écarter ses voix du calcul, ou faut-il un juge ? (G11, B3, G8)
+    - **B.** Le résultat du vote en dépend.
+    - **Avertir.** La loi interdit ce vote (3.87 §§ 1er, 7 et 9). Elle ne dit pas ce que deviennent les voix émises.
+56. Une personne a plus de trois procurations et dépasse 10 % des voix. Laquelle écarter ? (G8)
+    - **B.** Le résultat du vote en dépend.
+    - **Avertir.** Le texte fixe la limite (3.87 § 7), pas la suite. Aucune décision trouvée.
+57. Que valent les votes d'une séance sans quorum, d'une seconde séance tenue avant quinze jours, ou d'une séance
+    d'unanimité tenue avant trente jours ? (G5, G6, G14)
+    - **B.** Ces votes, et ce qu'ils fondent, en dépendent.
+    - **Avertir.** L'assemblée « ne délibère valablement que si » le quorum est atteint (3.87 § 5). Sans jugement, la
+      décision tient (3.92 § 3). Aucune décision trouvée sur les délais.
+58. Convocation tardive, point ajouté après l'envoi ou hors de la requête, autre point que nommer un syndic,
+personne qui
+    préside sans être copropriétaire : la décision est-elle annulable dans chaque cas ? (G1, G3, G4, G18, M7)
+    - **B.** La validité des décisions en dépend.
+    - **Avertir.** Des sites pratiques disent oui pour le délai et l'ordre du jour, sans référence : force faible. Les
+      autres cas : rien trouvé.
+59. Un copropriétaire peut-il refuser de payer un appel parti avant le vote du budget ? (C10)
+    - **B.** La dette de chacun en dépend.
+    - **Avertir.** Le syndic soumet les budgets au vote chaque année (3.89 § 5, 16°). Sur l'appel d'avant le vote : rien
+      trouvé.
+60. Comment informer une personne inscrite par une autre : page fixe, phrases du premier courriel, feuille papier ? Qui
+    remet le papier ? (S4)
+    - **C.** C'est un devoir envers la personne.
+    - **Aide.** Délai : un mois au plus (RGPD, article 14, § 3). Le moyen attend le PO (P-1), les textes et la remise du
+      papier attendent l'ASBL (DPO-13).
+61. Combien de temps garder la fiche d'une personne qui n'a plus de titre, les annonces, et la trace des lectures ?
+    L'effacer d'office ? (A5, S4, B9)
+    - **C.** C'est une durée de garde.
+    - **Aide.** Aucune durée légale trouvée. La fiche des données personnelles propose cinq ans au plus. Elle
+      attend le PO
+      (P-3) et l'ASBL (DPO-10).
+62. Que deviennent les données d'une ACP qui quitte KoproGo, qui se dissout, ou si le service s'arrête ? (B10)
+    - **C.** Rendre et effacer les données est un devoir de qui les traite pour l'ACP.
+    - **Aide.** Rendre ou effacer, au choix de l'ACP, sauf garde légale (RGPD, article 28, § 3, g). Livres d'une ACP
+      dissoute : cinq ans au moins, à l'endroit que dit l'acte de clôture (3.98 § 4). Le moyen attend le PO (P-4)
+      et l'ASBL
+      (DPO-12).
+63. Faut-il un geste pour limiter l'usage des données d'une personne ? Peut-on lui demander pourquoi elle veut être
+    effacée ? (A5)
+    - **C.** Ce sont des droits de la personne.
+    - **Aide.** Le PO n'a pas répondu (P-5 et P-6). Rien ne change d'ici là.
+64. Le rappel fait au syndic agréé suffit-il ? Sous quelle responsabilité tient-il la copie qu'il emporte ? (M3, M19)
+    - **C.** Cette copie porte des données personnelles.
+    - **Aide.** Dix ans après sa décharge (AR du 20 juillet 2026, article 88). Cette durée lie le syndic agréé, pas
+      l'ACP.
+65. L'assemblée élit au conseil, ou comme commissaire, la personne qui est syndic. Sa nomination vaut-elle tant que
+    personne n'attaque ? (T7)
+    - **B.** Le contrôle des comptes en dépend.
+    - **Avertir.** La loi interdit ce cumul (3.89 § 9). Sur la suite : rien trouvé.
 
 ## 14. Questions de comptes
 
-Mêmes groupes et mêmes niveaux qu'au § 13. Presque toutes changent ce qu'une personne doit : elles sont en B.
+Mêmes groupes et mêmes mots qu'au § 13. Presque toutes changent ce qu'une personne doit : elles sont en B.
 
 1. Une charge compte-t-elle dès sa validation, et peut-on clore avec une charge impayée ? (C19)
    - **B.** L'écart de clôture réclamé à chacun en dépend.
@@ -1943,8 +2244,8 @@ Mêmes groupes et mêmes niveaux qu'au § 13. Presque toutes changent ce qu'une 
     - **Avertir.** Le PO a décidé l'écriture le 27/12/2026. Une erreur de calcul peut se corriger même après quatre
       mois (doctrine). La date de l'écriture : rien trouvé.
 11. Une vente confirmée après une clôture peut-elle se corriger par une écriture dans le plus ancien exercice
-    ouvert ? Faut-il la clôture bloquée tant qu'une vente attend, et une reprise figée dès la première
-    clôture ou la première vente ? (C8, C20)
+    ouvert ? Peut-on clore, avec un avertissement, alors qu'une vente, une correction ou un brouillon attend ? Faut-il
+    une reprise figée dès la première clôture ou la première vente ? (C8, C20)
     - **B.** Le partage entre vendeur et acheteur en dépend.
     - **Avertir.** Rien trouvé.
 12. Quand les premiers titulaires sont corrigés, le solde de départ, les appels et les charges peuvent-ils
@@ -1971,3 +2272,19 @@ Mêmes groupes et mêmes niveaux qu'au § 13. Presque toutes changent ce qu'une 
     - **C.** La pièce porte un compte bancaire, donnée personnelle. Le compte où rendre l'avoir est en B.
     - **Aide.** La pièce se garde sept ans, repère sous vingt lots. Le compte à créditer et le contrôle : rien
       trouvé.
+17. Une dépense sans décision, sans budget et sans contrat compte-t-elle comme extraordinaire, avec son écart à la
+clôture de
+    son exercice ? À qui la réclamer après une vente ? (C11, C13, C19)
+    - **B.** Elle dit qui paie.
+    - **Avertir.** Le syndic est seul responsable de sa gestion (3.89 § 6). Sur le sort de la dépense : rien trouvé.
+18. Un remboursement plus grand que l'avoir peut-il devenir une dette de la personne ? (C19)
+    - **B.** Elle dit ce que la personne doit.
+    - **Avertir.** Cherché le 27/12/2026 : rien trouvé.
+19. Les centimes restants d'une répartition peuvent-ils aller aux plus grands restes, puis suivre l'ordre des lots
+? (C4)
+    - **B.** La part de chacun en dépend, au centime.
+    - **Aide.** Cherché le 27/12/2026 : rien trouvé.
+20. Un lot est divisé alors qu'une vente attendait. L'acheteur ne devient titulaire, dans les comptes, qu'au jour de la
+    division. Le vendeur peut-il porter les charges entre l'acte et ce jour ? (B2, C8)
+    - **B.** Elle dit qui paie ces charges.
+    - **Avertir.** Cherché le 27/12/2026 : rien trouvé.
