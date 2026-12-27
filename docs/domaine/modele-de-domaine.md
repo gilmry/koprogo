@@ -176,6 +176,9 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
   relevés bancaires. (Gardé par le PO le 2026-12-26, à confirmer par un comptable et par un juriste) Une
   pièce de remboursement ne lui est pas ouverte (C19). (Décidé par délégation du PO, à confirmer par un
   comptable)
+  - **Facture d'un procès.** Il la lit, parce qu'elle est une pièce des comptes. Il ne lit ni le litige, ni le lien
+    entre les deux (C15). La correspondance avec l'avocat lui reste fermée. (Déduit de T9) S'il est lui-même la partie
+    adverse, C15 l'emporte. (Déduit de C15)
 - **T10.** Toute personne qui reçoit un accès est inscrite par l'administrateur. Un titre
   préparé par un PV attend sa confirmation, et n'ouvre rien avant elle. De même, le syndic
   prépare une délégation et l'administrateur la confirme. Au bout de deux jours, l'ACP est
@@ -248,8 +251,9 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
     - **Ce que lit qui confirme** : le motif, le jour dit et la sorte de pièce. Le PV signé se lit selon S1. (Décidé par
       délégation du PO)
     - **Dernier jour.** C'est le jour de la confirmation, compté en entier, ou le jour dit par la pièce s'il vient plus
-      tard. Il ne dépasse jamais le terme du mandat. Rien n'est rétroactif : d'ici là, le titre et ses délégations
-      gardent leurs pouvoirs, et ce qui a été fait reste. Le jour dit par la pièce se garde à côté. (Décidé par
+      tard. Si la pièce ne dit aucun jour, jugement et lettre compris, c'est celui de la confirmation. (Décidé par
+      délégation du PO) Il ne dépasse jamais le terme du mandat. Rien n'est rétroactif : d'ici là, le titre et ses
+      délégations gardent leurs pouvoirs, et ce qui a été fait reste. Le jour dit par la pièce se garde à côté. (Décidé par
       délégation du PO, à confirmer par un juriste : questions 54 et 57)
 
       | Motif | Jour dit par la pièce |
@@ -348,6 +352,14 @@ arrêté à la vente (C8). (Décidé par délégation du PO)
     trois. (PO, 2026-12-27) Un titre clos pour « erreur de saisie » n'ouvre aucune passation. Un syndic reconduit
     n'est pas sortant : si la même personne reprend un titre de syndic de l'ACP, sa passation non remise se ferme,
     et n'a plus à être déclarée. (Décidé par délégation du PO)
+  - **Représentant parti.** Quand le représentant d'une société quitte cette fonction, son titre se clôt, et une
+    passation s'ouvre pour lui, même si la société reste syndic (T8). (Déduit de T8)
+  - **Décès ou dissolution.** Au décès de la personne syndic, ou du représentant de la société, et à la dissolution
+    de la société, KoproGo n'attend de remise de personne et n'affiche aucun retard. La passation s'ouvre quand même :
+    qui reçoit le dossier lit ce qui s'y trouve (M6). Il n'y a pas de syndic sortant, donc ni lecture de 90 jours, ni
+    remise à déclarer. (Décidé par délégation du PO, à confirmer par un juriste)
+    - **Ce qui manque.** Limite de la 0.1.0 : aucun geste ne permet au nouveau syndic de le noter dans la passation. Il
+      dépose les pièces retrouvées comme toute pièce. (Déduit de M3 et M5)
   - **Ce que cela permet** : lire la passation, voir ce qui manque, dire pourquoi un élément manque, puis
     déclarer la remise. Rien de ce qui suit la fin du mandat ne se lit. (Déduit de M6)
   - **Désigner une pièce, sans en déposer.** Pendant ses 90 jours, il peut désigner, pour un élément de sa remise,
@@ -604,6 +616,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
       Cette remise est complète : une pièce ou une explication pour chaque élément. Une remise déclarée incomplète ne
       le libère pas ; il la complète en expliquant ce qui manque (M3). (Décidé par délégation du PO, à
       confirmer par l'ASBL) Faut-il une fin à cette attente ? La question 51 reste ouverte.
+    - **Titre fini par un décès ou une dissolution** : aucune remise n'est attendue (M3), donc aucune ne retient
+      l'effacement, y compris pour qui représentait la société dissoute. Les deux autres raisons gardent leur effet.
+      (Décidé par délégation du PO, à confirmer par l'ASBL)
     - **Le refus** dit laquelle des trois raisons joue : un titre, y compris de représentant ; une désignation
       comme mandataire d'un lot ; un dossier à remettre. Pour la troisième, il dit aussi que l'effacement passera
       une fois la remise complète, avec une pièce ou une explication pour chaque élément. (Décidé par
@@ -1465,6 +1480,13 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
   - **Avant le jugement**, il participe comme les autres aux provisions pour ces frais. (Loi, 3.92 § 9) Une charge du
     procès validée avant le jugement se corrige ensuite selon C19. (Décidé par délégation du PO)
   - **Quelles charges ?** Celles qui citent le litige, et elles seules (C15). (Décidé par délégation du PO)
+  - **Quand le citer ?** À l'encodage de la charge. Une fois validée, le lien ne s'ajoute pas (A1). (Décidé par
+    délégation du PO)
+    - **Litige inscrit après une charge pas encore payée.** Elle s'annule, puis s'inscrit de nouveau en citant le
+      litige (A2). Si son exercice est clos, une note de crédit du même montant la corrige, puis une nouvelle charge
+      cite le litige, dans le plus ancien exercice ouvert (C19). (Déduit de A2 et C19, à confirmer par un
+      comptable)
+    - **Charge déjà payée.** Elle ne s'annule pas (C19). Aucune voie n'ajoute le lien dans ce cas : point ouvert.
 - **C15.** Le syndic informe sans délai les copropriétaires des actions en justice, par
   ou contre l'ACP. (Loi, 3.92 § 1er) La partie adverse ne lit pas la correspondance avec
   l'avocat de l'ACP, ni comme copropriétaire, ni comme membre du conseil. (PO) Il en va de
@@ -1511,7 +1533,11 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     reste lisible par tous : seul son lien avec le litige est caché à la partie adverse. (Décidé par délégation du PO)
   - **Charge d'un procès.** Une charge peut citer le litige dont elle est un frais (C14). Ce lien est caché à la partie
     adverse. La pièce de la charge, si elle est faite pour ce litige, est privée, comme ci-dessus. La partie adverse voit
-    toujours le montant de la charge et sa propre part, comme tout copropriétaire. (Décidé par délégation du PO)
+    toujours le montant de la charge et sa propre part, comme tout copropriétaire. (Décidé par délégation du PO) Après
+    un procès gagné, cette part peut tomber à 0,00 € (C14) : elle se lit telle quelle. (Loi, 3.92 § 9)
+    - **Pièce privée d'une charge.** Qui n'a pas de titre pour l'ouvrir reçoit la même réponse, avec les mêmes mots,
+      quelle que soit la raison pour laquelle elle est privée. La réponse ne dit pas cette raison. Chacun garde le droit
+      de lire les pièces ordinaires. (Décidé par délégation du PO)
   - **Pour la partie adverse**, rien ne dit que le litige ou sa fin a une pièce, ou qu'il en manque une : ni pièce liée, ni
     marque « sans pièce », ni trace d'avertissement, par exception à la règle 7 du § 13. Cela vaut aussi pour ses
     jugements. (Décidé par délégation du PO)
@@ -2130,7 +2156,8 @@ Liste fermée. Sept règles : (Décidé par délégation du PO)
    même en dépannage. Rien ne dit aux autres qu'elle existe. (Décidé par délégation du PO, à confirmer par un juriste :
    question 55) Une fois le PV transmis, « toutes mes données » de la personne qui a lu cet avertissement dit encore
    l'acte, le cas et le moment, sans la phrase. (Décidé par délégation du PO, à confirmer par l'ASBL) Autre exception :
-   la partie adverse d'un litige (C15).
+   la partie adverse d'un litige (C15). Pour la pièce privée d'une charge, la trace ne dit rien de plus que la réponse
+   commune à tous ceux dont le titre ne l'ouvre pas (C15). (Décidé par délégation du PO)
 
 Un avertissement ne montre jamais plus que le titre n'ouvre (§ 1). Dans chaque ligne, le plus grave vient en premier.
 La table dit quand avertir, pas toujours ce qui se lit : pour les quotités corrigées, la phrase est celle de B2, sans
