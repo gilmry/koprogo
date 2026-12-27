@@ -2108,6 +2108,7 @@ exercice ni réserve. (Décidé par délégation du PO)
 | Acte | Ce que l'avertissement peut regrouper | Règles | Questions |
 |---|---|---|---|
 | Inscrire ou confirmer un titre | Assemblée tenue sans syndic en fonction, ou convoquée par un syndic échu ; mandat de syndic de plus de trois ans ; syndic élu par une décision « adoptée selon le PV » ou « sans quorum », avant la préparation et avant la confirmation ; syndic aussi membre du conseil ou commissaire | T10, G5, G9, M1, T7 | § 13 : 44, 53, 54, 57, 65 |
+| Mettre fin au mandat du syndic en place | décision « adoptée selon le PV » ou « sans quorum », avant la préparation et avant la confirmation ; fin du mandat, qui peut être contestée ; aucun autre titre de syndic prêt | T10, M7, M8, G5, G9 | § 13 : 54, 57 |
 | Transmettre une requête | Moins d'un cinquième des quotités | G3 | § 13 : 14 |
 | Choisir d'être convoqué par courriel | Aucun accord écrit joint | G2 | § 13 : 42 |
 | Envoyer une convocation | Moins de quinze jours ; autre point que nommer un syndic, sans syndic ; point hors de la requête ; seconde séance trop proche ; un seul des deux budgets | G1, M7, G3, G6, G14, C10 | § 13 : 57, 58 |

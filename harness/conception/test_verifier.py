@@ -2044,7 +2044,7 @@ class Conception(unittest.TestCase):
         return exemples[v.AVERTISSEMENTS[route][0]]["value"]
 
     def test_avertissements_sur_chaque_route(self):
-        self.assertEqual(len(v.AVERTISSEMENTS), 25)
+        self.assertEqual(len(v.AVERTISSEMENTS), 26)
         for route, (cas, acte) in v.AVERTISSEMENTS.items():
             with self.subTest(route=route):
                 self.setUp()
@@ -2568,6 +2568,12 @@ class Conception(unittest.TestCase):
                 if a["etat"] == etat
             )
 
+        def juge(exemple):
+            corps = self.op("POST /acps/{acp}/jugements")["requestBody"]["content"]["application/json"]
+            return corps["examples"][exemple]["value"]
+
+        corrige = lambda x: x["etat"] == "remplace"  # noqa: E731
+        recours = lambda x: "litige_d_avant" in x  # noqa: E731
         schemas = lambda: self.api["components"]["schemas"]  # noqa: E731
         lecture = lambda: self.api["paths"][route]["get"]["responses"]["200"]  # noqa: E731
         for change, attendu in (
@@ -2582,6 +2588,21 @@ class Conception(unittest.TestCase):
             (lambda: lecture()["content"]["application/json"]["examples"].pop("partie_adverse"), "pas montrée"),
             (lambda: litige("conseil")["fins"][0].pop("pieces"), "la marque « sans pièce »"),
             (lambda: schemas()["FinDeLitige"].pop("x-partie-adverse"), "schéma FinDeLitige : « x-partie-adverse »"),
+            (lambda: schemas()["Piece"].pop("x-partie-adverse"), "schéma Piece : « x-partie-adverse »"),
+            (lambda: litige("litige_corrige", corrige).pop("remplace_par"), "le litige corrigé et celui qui le corrige"),
+            (lambda: litige("litige_corrige", corrige).update(remplace_par="inconnu"), "le litige corrigé et celui"),
+            (lambda: litige("litige_corrige", corrige).update(issue="en_cours"), "corrigé n'a plus d'effet : issue"),
+            (lambda: litige("litige_corrige", corrige).update(pieces=[]), "corrigé n'a plus d'effet : pieces"),
+            (lambda: litige("conseil").pop("issue"), "un litige en vigueur dit son issue"),
+            (lambda: litige("recours", recours).update(litige_d_avant="inconnu"), "le recours cite un litige qui se lit"),
+            (lambda: juge("les_deux").pop("issue"), "l'issue va avec le litige cité"),
+            (lambda: juge("litige").pop("numero_de_role"), "l'issue va avec le litige cité"),
+            (lambda: juge("les_deux").pop("effet"), "l'effet va avec la décision citée"),
+            (lambda: juge("decision").pop("decision"), "l'effet va avec la décision citée"),
+            (
+                lambda: schemas()["JugementDemande"]["properties"]["effet"]["enum"].append("non_fondee"),
+                "l'issue du litige et l'effet sur la décision se disent à part",
+            ),
             (lambda: schemas()["Litige"]["required"].append("pieces"), "son absence se verrait"),
             (
                 lambda: schemas()["FinDeLitige"]["properties"].update(nombre_de_pieces={"type": "integer"}),
@@ -2653,7 +2674,15 @@ class Conception(unittest.TestCase):
             (lambda: types()["TypeActe"]["enum"].remove("piece"), "une liste fixe, avec « piece »"),
             (
                 lambda: types()["PremiereRupture"]["properties"].update(type={"type": "string"}),
-                "« type » vient de la liste fixe",
+                "schéma PremiereRupture : le, rang, et rien d'autre",
+            ),
+            (
+                lambda: types()["EntreePreuve"]["properties"].update(auteur={"type": "string"}),
+                "schéma EntreePreuve : empreinte, le, rang, et rien d'autre",
+            ),
+            (
+                lambda: types()["PremiereRupture"].update(additionalProperties=True),
+                "schéma PremiereRupture : le, rang, et rien d'autre",
             ),
             (lambda: lu("premiere_rupture").pop("premiere_rupture"), "si, et seulement si, elle existe"),
             (lambda: self.annonce("appel").update(a_poster=[omar]), "« a_poster » est absent"),

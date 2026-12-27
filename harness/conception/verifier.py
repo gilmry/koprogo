@@ -78,7 +78,8 @@ INTERDITS = {
     "SommeSansAppel": ({"echeance"}, "aucune date limite n'est inventée (C19)"),
     "Mouvement": ({"iban"}, "aucun IBAN n'est rendu (C19)"),
     "AutreCompte": ({"iban"}, "aucun IBAN n'est rendu (C19)"),
-    "PremiereRupture": ({"acte", "auteur", "nature"}, "le rang, le type et la date (A1)"),
+    "PremiereRupture": ({"acte", "auteur", "nature", "nom", "type", "version"}, "le rang et la date (A1)"),
+    "EntreePreuve": ({"acte", "auteur", "nature", "nom", "type", "version"}, "le rang, la date et l'empreinte (A1)"),
     "VenteDuLot": ({"ecritures_correctives", "calcul", "motif"}, "l'administratrice ne lit aucun montant (S1)"),
     "ParticipantSansCoordonnees": ({"adresse", "courriel", "telephone"}, "aucune coordonnée (M6)"),
 }
@@ -120,13 +121,34 @@ EXEMPLES_EXIGES = {
         "403 lecture_finie": "titre_insuffisant",
     },
     "GET /acps/{acp}/pieces": {"200 vide": None, "200 remboursement": None},
-    "GET /acps/{acp}/preuve": {"200 rompue": None, "200 rompue_sans_nom": None},
+    "GET /acps/{acp}/preuve": {"200 rompue": None},
+    # T10 : la fin du mandat en place, préparée puis confirmée.
+    "POST /acps/{acp}/titres/{titre}/cloture": {
+        "demande preparer": None,
+        "demande confirmer": None,
+        "200 a_confirmer": None,
+        "403 titre_prepare_par_la_meme_personne": "titre_insuffisant",
+        "403 titre_pour_soi": "titre_insuffisant",
+        "403 titre_par_une_seule_personne": "titre_insuffisant",
+        "409 etat_change": "etat_change",
+        "422 seul_le_juge": "regle_non_respectee",
+        "422 sans_decision": "regle_non_respectee",
+        "422 pv_signe_absent": "regle_non_respectee",
+        "422 refuse_selon_le_pv": "regle_non_respectee",
+    },
+    "GET /acps/{acp}/titres": {"200 fin_a_confirmer": None},
+    # C15 : l'issue et l'effet se disent à part, un litige se corrige, un recours cite le litige d'avant.
+    "POST /acps/{acp}/jugements": {"demande les_deux": None, "demande remplacement": None},
+    "POST /acps/{acp}/litiges": {"demande litige_corrige": None, "demande recours": None},
+    "GET /acps/{acp}/litiges": {"200 litige_corrige": None, "200 recours": None},
     "GET /acps/{acp}/annonces": {
         "200 conseil": None,
         "200 coproprietaire": None,
         "200 remboursement": None,
         "200 remboursement_compte_d_origine": None,
         "200 mandat_fini": None,
+        "200 fin_de_mandat": None,
+        "200 decision_retablie": None,
     },
     "GET /acps/{acp}/passations/{passation}": {
         "200 remise_en_retard": None,
@@ -309,6 +331,7 @@ _SEANCE = "POST /acps/{acp}/assemblees/{assemblee}"
 AVERTISSEMENTS = {
     "POST /acps/{acp}/titres": ("titre_de_syndic", "Titre"),
     f"{_SEANCE}/proces-verbal/signature": ("titre_de_syndic", "Titre"),
+    "POST /acps/{acp}/titres/{titre}/cloture": ("fin_de_mandat", "Titre"),
     "POST /acps/{acp}/requetes": ("requete", "Requete"),
     "PUT /acps/{acp}/accord-courriel": ("accord_courriel", "AccordCourriel"),
     f"{_SEANCE}/convocation": ("convocation", "Assemblee"),
@@ -346,6 +369,7 @@ ANNONCES = (
     "nom_corrige", "titulaires_corriges", "inscription_corrigee", "acte_de_base_corrige",
     "budget_corrige", "titulaires_inscrits", "mandataire_inscrit", "decision_annulee",
     "paiement_contre_passe", "avoir_rendu", "mandat_bientot_echu", "mandat_echu", "comptes_corriges",
+    "fin_de_mandat_a_confirmer", "decision_retablie",
 )  # fmt: skip
 # L'écran dit : année, facture, situation de départ, numéro de compte. Un refus aussi (FR-046).
 MOTS_DE_COMPTABLE = re.compile(r"\b(?:exercices?|charges?|reprises?|IBAN|cl[oô]t\w*)\b", re.I)
@@ -404,7 +428,14 @@ CACHES_A_LA_PARTIE_ADVERSE = {
     "Litige": ["avertissements", "mentions", "pieces"],
     "FinDeLitige": ["avertissements", "mentions", "pieces"],
     "JugementDeLitige": ["pieces"],
+    # Une pièce déjà commune reste lisible : seul son lien avec le litige se cache.
+    "Piece": ["litige"],
 }
+# Ce que la preuve montre d'une entrée, et rien d'autre (A1).
+ENTREES_DE_LA_PREUVE = {"EntreePreuve": {"rang", "le", "empreinte"}, "PremiereRupture": {"rang", "le"}}
+# C15 : ce que le juge fait de la demande, et ce qu'il fait d'une décision. L'un ne se déduit pas de l'autre.
+ISSUES = {"fondee", "partiellement_fondee", "non_fondee"}
+EFFETS = {"annule", "reforme", "decide"}
 # Le seul endroit où l'administratrice lit une annonce, née de son geste (S4).
 A_POSTER = ("POST /personnes", "200")
 # Une adresse dans un texte : une rue, ou un code postal suivi d'une commune.
@@ -844,7 +875,12 @@ def litiges_mal_dits(api):
             yield f"schéma {nom} : {', '.join(exiges)} exigé, son absence se verrait (C15)"
         if autres := sorted(c for c in schema["properties"] if "piece" in c and c not in caches):
             yield f"schéma {nom} : {', '.join(autres)} : une pièce hors de « x-partie-adverse » (C15)"
+    demande = schemas["JugementDemande"]["properties"]
+    if set(demande.get("issue", {}).get("enum", ())) != ISSUES or set(demande["effet"]["enum"]) != EFFETS:
+        yield "schéma JugementDemande : l'issue du litige et l'effet sur la décision se disent à part (C15)"
     for ou, x in objets_des_exemples(api):
+        if "montant_centimes" in x and x.get("etat") == "en_vigueur" and "issue" not in x:
+            yield f"{ou} : un litige en vigueur dit son issue (C15)"
         if not {"issue", "objet"} <= set(x):
             continue
         fins, jugements = x.get("fins", []), x.get("jugements", [])
@@ -864,12 +900,25 @@ def litiges_mal_dits(api):
             if (a["etat"] == "annule") != ("annule_le" in a):
                 yield f"{ou} : litige : l'acte annulé dit quand (A2)"
     ops = {court(ou): op for ou, op in operations(api)}
+    for x in valeurs(ops["POST /acps/{acp}/jugements"]["requestBody"]["content"]["application/json"]):
+        if ("issue" in x) != bool({"litige", "numero_de_role"} & set(x)):
+            yield "jugement : l'issue va avec le litige cité, et avec lui seul (C15)"
+        if ("effet" in x) != bool({"decision", "vise"} & set(x)):
+            yield "jugement : l'effet va avec la décision citée, et avec elle seule (A7)"
     lecture = ops["GET /acps/{acp}/litiges"]["responses"]["200"]["content"]["application/json"]
     exemples = {n: e["value"]["elements"] for n, e in lecture.get("examples", {}).items()}
     if "partie_adverse" not in exemples:
         yield "GET /acps/{acp}/litiges : la lecture par la partie adverse n'est pas montrée (C15)"
     for nom, elements in exemples.items():
+        connus = {x["identifiant"] for x in elements}
         for x in elements:
+            if (x["etat"] == "remplace") != (x.get("remplace_par") in connus):
+                yield f"litiges, {nom} : le litige corrigé et celui qui le corrige se lisent tous les deux (A2)"
+            en_trop = sorted({"issue", "fins", "jugements", "pieces"} & set(x))
+            if x["etat"] == "remplace" and en_trop:
+                yield f"litiges, {nom} : un litige corrigé n'a plus d'effet : {', '.join(en_trop)} (C15)"
+            if x.get("litige_d_avant", x["identifiant"]) not in connus:
+                yield f"litiges, {nom} : le recours cite un litige qui se lit (C15)"
             for objet in (x, *x.get("fins", []), *x.get("jugements", [])):
                 dits = sorted({"avertissements", "mentions", "pieces"} & set(objet))
                 if nom == "partie_adverse" and dits:
@@ -960,9 +1009,10 @@ def dossiers_mal_montres(api):
     schemas = api["components"]["schemas"]
     if "piece" not in schemas.get("TypeActe", {}).get("enum", ()):
         yield "schéma TypeActe : une liste fixe, avec « piece » (A1)"
-    for nom in ("EntreePreuve", "PremiereRupture"):
-        if not schemas[nom]["properties"]["type"].get("$ref", "").endswith("/TypeActe"):
-            yield f"schéma {nom} : « type » vient de la liste fixe (A1)"
+    for nom, champs in ENTREES_DE_LA_PREUVE.items():
+        schema = schemas[nom]
+        if set(schema["properties"]) != champs or schema.get("additionalProperties") is not False:
+            yield f"schéma {nom} : {', '.join(sorted(champs))}, et rien d'autre (A1)"
     lues = api["paths"]["/api/v1/acps/{acp}/annonces"]["get"]["responses"]["200"]["content"]
     for nom, exemple in lues["application/json"].get("examples", {}).items():
         if nom != "conseil" and any("a_poster" in z for z in exemple["value"]["elements"]):
