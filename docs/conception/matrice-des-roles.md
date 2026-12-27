@@ -26,7 +26,9 @@
 - **Décidé par le PO**, le 2026-12-27 :
   - un mandat de syndic échu ne donne plus aucun pouvoir, sauf remettre le dossier ; aucun paiement ne part, même urgent (M2, M3) ;
   - une erreur sur un exercice clos se corrige par une écriture corrective dans l'exercice ouvert (C19) ;
-  - l'effacement des données d'un syndic échu attend la remise du dossier (A5), à confirmer par l'ASBL avant toute donnée réelle.
+  - tout syndic sortant, échu, révoqué ou démissionnaire, lit le dossier pendant 90 jours après la fin de son mandat, pas au-delà ;
+    déclarer la remise reste toujours possible (M3) ;
+  - l'effacement de ses données attend cette remise (A5), à confirmer par l'ASBL avant toute donnée réelle.
 - **Accepté comme base de travail**, le 2026-12-26 : tous les autres changements décidés par délégation. Le PO ne les a pas
   validés un par un, et peut revenir sur chacun. Un juriste et un comptable relisent avant toute donnée réelle.
 - **Le passage au code n'est pas accordé.** Il demande un accord séparé.
@@ -86,6 +88,8 @@ Une personne peut avoir plusieurs titres. Elle agit sous un seul à la fois (T3)
 - **Inscrire un titre** : l'administratrice inscrit, ou confirme un titre préparé par un PV ou par une
   délégation (T10). Jamais à son propre nom, ni par un titre, ni par un lot, ni par une vente, ni
   quand le titre la nomme représentante d'une société (T8) : une autre personne administratrice le fait (S3).
+  Pour un syndic nommé par une assemblée, elle lit le jour de l'assemblée et qui l'a convoquée, avant d'inscrire ou de
+  confirmer. Elle seule les lit avec le titre : pour tout autre lecteur, ils sont absents (T10). (Décidé par délégation du PO)
 - **Délégué, « confié » et « décision »** : la délégation donne des pouvoirs. Encoder, valider, payer ou appeler
   donne aussi la lecture des comptes : statuts, lots, règles, contrats, charges, appels, exercices, pièces des
   comptes et preuve (T5). Lire les assemblées ou le dossier se confie à part.
@@ -128,6 +132,10 @@ confirme le dernier constat, celui qu'elle a lu. Remplacé entre temps, daté d'
 reprise inscrite, rien n'est confirmé. Une correction, elle, se confirme avant la reprise. Elle en lit la pièce, les bons
 titulaires et le jour de la première inscription, jusqu'à sa confirmation, jamais le motif. Le produit calcule ce jour, elle
 ne le retape pas (C8).
+
+Confirmer la correction d'une vente confirmée : elle lit les personnes, la pièce, les dates inscrites et les bonnes, et si une
+procuration change, par oui ou non. Ni montant, ni motif, ni aperçu du calcul, ni avertissement montré au syndic. Cette lecture
+finit à la confirmation (C8, S1). (Décidé par délégation du PO)
 
 - **Qui a inscrit un constat ne le confirme pas**, même remplacé ou « sans suite », quels que soient ses titres au moment de
   confirmer. Une autre administratrice confirme, ajoutée au besoin par la commande du serveur (C8, S5).
@@ -320,9 +328,13 @@ correction des premiers titulaires ne la fige pas (C8).
   correction de l'acte de base (B2, C8).
 - **Pièce retirée** : aucun rôle ne retire une pièce. Chacun la voit dans la liste s'il pouvait la lire, avec son empreinte et ses
   dates. Personne ne l'ouvre plus (A1, S5).
+- **Trace d'un avertissement** : elle se lit avec l'acte, par qui le lit déjà, et par personne d'autre. (Décidé par délégation du PO)
 - **Preuve rompue** : qui lit la preuve voit le rang, le type et la date de la première entrée touchée. Le nom de l'acte ne se
   lit que si son titre ouvre cet acte aujourd'hui, C15 comprise. L'administratrice ne lit pas la preuve (A1).
-- **Passation** : le syndic sortant remet, que son mandat soit clos ou échu (M3). Sans successeur, la personne qui présidait la dernière assemblée reçoit et lit.
+- **Passation** : le syndic sortant remet, que son mandat soit échu, révoqué ou terminé par une démission (M3). Il lit le dossier,
+  pièces et noms compris, jusqu'au quatre-vingt-dixième jour après son dernier jour (PO, 2026-12-27). Ensuite, et jusqu'à la
+  remise, il ne lit que la sorte de chaque élément qui manque et la date limite passée. Il peut toujours expliquer, puis déclarer
+  la remise, qui ferme tout. (Détail décidé par délégation du PO) Sans successeur, la personne qui présidait la dernière assemblée reçoit et lit.
   Elle lit aussi la liste des participants, noms, lots et parts, sans coordonnées, de la passation jusqu'à ce qu'un syndic
   soit en fonction (M6).
 
@@ -371,13 +383,17 @@ seule chose. Une fois le compte ouvert, la personne seule change son courriel et
 codes et son second facteur ne servent plus. Refusé, il ne ferme rien. Réussi, la réponse dit ce qui reste, et pourquoi (A5).
 Représenter une société dans un titre le retient comme un titre en cours (T8).
 Être le mandataire désigné d'un lot (B3) le retient aussi, même sans titre en cours. (Décidé par délégation du PO, à confirmer par
-un juriste) Un mandat de syndic échu n'est plus un titre en cours, mais l'effacement attend la remise du dossier, même si un nouveau
-syndic est en fonction (A5, M3). (PO, 2026-12-27, à confirmer par l'ASBL avant toute donnée réelle)
+un juriste) Un mandat de syndic échu, révoqué ou terminé par une démission n'est plus un titre en cours, mais l'effacement attend la
+remise du dossier, même si un nouveau syndic est en fonction (A5, M3). (PO, 2026-12-27, à confirmer par l'ASBL avant toute donnée
+réelle) La fin de la lecture, après 90 jours, ne le libère pas. (Décidé par délégation du PO)
 
 **Chercher une personne** : entre plusieurs personnes du même nom, l'administratrice, et elle seule, lit la commune de chacune.
 Sans homonyme, la commune est absente. Ni rue, ni code postal, ni courriel, ni téléphone, ni date de naissance (A5). Un
 courriel déjà pris est refusé à l'inscription, sans dire à qui il est. Une fiche effacée n'est jamais rendue, et aucun geste de cette
 table ne la complète, ne la nomme ni ne lui donne un titre (A5). (Décidé par délégation du PO)
+
+**Inscrire une personne dont le nom est déjà porté** : rien n'est inscrit d'abord. L'administratrice voit ce que rend la recherche,
+et rien de plus, puis prend la fiche existante ou confirme une autre personne (A5). (Décidé par délégation du PO)
 
 **Dossier de vente par lien** : un lien expiré, retiré ou inconnu donne la même réponse (FR-043).
 
@@ -395,7 +411,10 @@ Seule la personne qui exploite le serveur le fait, par une commande (FR-050,
 |---|---|
 | **Mandat à venir** | rien |
 | **Syndic échu** | remettre le dossier, rien d'autre (M2, M3). S'il a un lot, il garde tous ses droits de copropriétaire (T3). L'ACP est sans syndic |
-| **Syndic sortant** | transmettre le dossier, sans rien lire de postérieur à son départ. S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
+| **Syndic sortant**, échu, révoqué ou démissionnaire, jusqu'au jour 90 | lire le dossier, sans rien de postérieur à la fin de son mandat, dire pourquoi un élément manque, déclarer la remise (M3, M6). S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
+| **Syndic sortant**, à partir du jour 91, sans remise déclarée | lire la seule liste de ce qui manque, sans pièce ni nom de pièce, expliquer, puis déclarer la remise (M3). S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
+| **Syndic sortant**, remise déclarée | plus rien à ce titre (M3). S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
+| **Syndic reconduit** | ses droits de syndic. Sa passation non remise se ferme, il n'a rien à déclarer (M3) |
 | **ACP sans syndic** | lire, et nommer un syndic : c'est le seul point à l'ordre du jour. Aucun paiement (M7) |
 | **Syndic provisoire**, **administrateur provisoire** | les seules missions de la décision ou du jugement (M4, M15) |
 | **Copropriétaire qui a vendu son dernier lot** | lire son seul décompte, arrêté au jour de l'acte, et ses mouvements d'après (C8). Rien d'autre dans l'ACP |
@@ -425,7 +444,12 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la command
 | Qui convoque sans syndic, ou après une requête sans suite, écrit l'ordre du jour | PO, D3 |
 | L'administratrice confirme le nouveau titulaire après une vente | PO, D4 |
 | Le syndic échu ne garde que la remise du dossier. Cela remplace ce que D5 et D10 lui laissaient : la reprise, et l'urgent à encoder, valider et payer | PO, 2026-12-27, M2, M3 |
-| L'effacement attend la remise du dossier par le syndic échu | PO, 2026-12-27, A5 |
+| L'effacement attend la remise du dossier par tout syndic sortant | PO, 2026-12-27, A5 |
+| Tout syndic sortant lit le dossier 90 jours, et peut toujours déclarer la remise | PO, 2026-12-27, M3 |
+| Au-delà, il ne lit que la liste de ce qui manque ; un syndic reconduit n'a rien à déclarer | délégation du PO, 2026-12-27, M3 |
+| L'administratrice lit le jour de l'assemblée et qui l'a convoquée, avant d'inscrire un syndic | délégation du PO, 2026-12-27, T10 |
+| Elle lit les homonymes avant d'inscrire une personne | délégation du PO, 2026-12-27, A5 |
+| Elle lit une vente corrigée sans aucun montant, jusqu'à sa confirmation | délégation du PO, 2026-12-27, C8, S1 |
 | Une vente confirmée se corrige : le syndic constate, l'administratrice confirme | PO, 2026-12-27, pour l'écriture corrective ; délégation du PO pour le chemin, C8, C19 |
 | L'administratrice lit le PV signé qui nomme | PO, D7 |
 | La partie adverse ne lit rien de l'avocat, même membre du conseil | PO, D9 |

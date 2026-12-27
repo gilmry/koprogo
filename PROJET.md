@@ -11,7 +11,7 @@
 - **Substrat d'exécution** : conteneur (Docker)
 - **Kit d'origine** : aucun pour l'instant. `kit-actix` proposé (ADR 0064), lu à `dc4aa91`, à poser en phase B
 - **Démarré le** : 2026-12-24
-- **Dernière mise à jour** : 2026-12-27 (par : agent, architecte)
+- **Dernière mise à jour** : 2026-12-27 (par : agent, product manager)
 
 ## En-tête machine
 
@@ -40,20 +40,19 @@ kit-origine: —
 
 ## Position courante
 
-- **Phase / étape** : A, conception. Étape 5, validation croisée. **PASS, 98 sur 100**, sur `fd08707e`, sans réfutation.
-  Trois remarques, aucune ne bloque. L'ouverture d'un accès est définie depuis (architecture, § 9 bis). Reste à écrire
-  avant la 4.9 qu'un PV corrigé se rédige et se signe de nouveau.
-- **Cette note ne couvre pas le texte d'aujourd'hui.** Elle portait sur `fd08707e`. Des règles ont changé le 2026-12-27 : trois
-  niveaux, mandat échu, écriture corrective, dette choisie, bulletin blanc ou nul. La validation est à rejouer.
-- **La passe sécurité de Foyer reste à compléter** : AppSec, Pentester et Veilleur mutants.
-- **En cours** : modèle, PRD, brief, matrice, contrat, architecture et ADR suivent les décisions du 2026-12-27. Sécurité, maquette
-  et stories disent encore les anciennes règles.
-- **Gates rouges, attendus** : `conception`, deux montants des stories 6.26 et 6.14 à reprendre ; `maquette`, sa trace est à rejouer.
-- **Fait depuis** : le PO a relu les points ouverts le 2026-12-26. Le délai de quinze jours d'un nouveau syndic est
-  supprimé, le reste est gardé. Modèle, PRD, contrat, matrice, architecture, ADR, sécurité, stories
-  et maquette suivent. Puis : ordre des titulaires d'un lot, fiche effacée définitive, session relue sous les verrous.
-- **Prochaine action attendue** : reprendre la sécurité, avec AppSec, Pentester et Veilleur mutants, puis la maquette et les
-  stories, et rejouer la validation. L'accord écrit pour le code (PO) vient après.
+- **Phase / étape** : A, conception. Reprise des documents après la passe sécurité, avant de rejouer l'étape 5, validation
+  croisée.
+- **La validation est à rejouer.** Le PASS du 2026-12-26, 98 sur 100, portait sur `fd08707e`. Il ne vaut plus : des règles ont
+  changé le 2026-12-27, et la sécurité a été complétée.
+- **L'accord pour le code n'est pas donné.** Il demande un accord écrit du PO, après la validation.
+- **La passe sécurité de Foyer est faite** : AppSec ([preuves](docs/conception/preuves-securite.md)), Pentester
+  ([essais](docs/conception/tests-intrusion.md)) et Veilleur mutants ([catalogue](tests/mutants/catalogue.toml)), puis tri par
+  l'Architecte sécurité ([sécurité, § 6](docs/conception/securite.md)). Rien n'est encore joué : il n'y a pas de code.
+- **En cours** : une passe groupée porte ce tri dans les documents. Faits : sécurité, modèle, puis PRD, matrice et registre des
+  normes. Reste l'Architecte : contrat, architecture et ADR.
+- **Gates rouges, attendus** : `conception`, deux montants des stories 6.26 et 6.14 à reprendre, et deux exigences sans story,
+  SEC-029 et SEC-030 ; `maquette`, sa trace est à rejouer.
+- **Prochaine action attendue** : l'Architecte, puis les stories, la maquette et la validation croisée.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -61,21 +60,24 @@ kit-origine: —
 | Livrable | État |
 |---|---|
 | [Registre des normes](docs/domaine/normes.md) | rédigé, à relire par un juriste |
-| [Modèle de domaine](docs/domaine/modele-de-domaine.md) | signé le 2026-12-24. Complété après D1 à D14, puis par des règles décidées par délégation, acceptées par le PO comme base de travail le 2026-12-26. Modifié le 2026-12-27 sur ses décisions |
+| [Modèle de domaine](docs/domaine/modele-de-domaine.md) | signé le 2026-12-24. Complété après D1 à D14, puis par des règles décidées par délégation, acceptées par le PO comme base de travail le 2026-12-26. Modifié le 2026-12-27 sur ses décisions, puis après la passe sécurité |
 | [Product brief](docs/conception/product-brief.md) | version 2 validée le 2026-12-24 |
-| [PRD de la 0.1.0](docs/conception/prd.md) | validé le 2026-12-24. Complété après D1 à D14, puis par délégation, accepté par le PO comme base de travail le 2026-12-26. Repris le 2026-12-27 d'après le modèle |
-| [Contrat d'API](openapi/koprogo.openapi.json) | rédigé, 80 points d'API, accepté par le PO comme base de travail le 2026-12-26. Repris le 2026-12-27 d'après le PRD |
+| [PRD de la 0.1.0](docs/conception/prd.md) | validé le 2026-12-24. Complété après D1 à D14, puis par délégation, accepté par le PO comme base de travail le 2026-12-26. Repris le 2026-12-27 d'après le modèle, deux fois |
+| [Contrat d'API](openapi/koprogo.openapi.json) | rédigé, 80 points d'API, accepté par le PO comme base de travail le 2026-12-26. Repris le 2026-12-27 d'après le PRD. À reprendre encore, après la passe sécurité |
 | [ADR 0062, ACP souveraine](docs/adr/0062-acp-souveraine-acces-par-qualite-ou-mandat.md) | signé le 2026-12-24 |
 | [ADR 0063, reprise de l'ancien KoproGo](docs/adr/0063-reprise-de-l-ancien-koprogo.md) | signé le 2026-12-24 |
 | [Architecture](docs/conception/architecture.md) | texte du 2026-12-24 accepté, modifié depuis par délégation. Modifications acceptées par le PO comme base de travail le 2026-12-26. [Ce que l'accord couvre](docs/conception/architecture.md#ce-que-laccord-du-po-couvre) |
-| [Sécurité](docs/conception/securite.md) | proposée le 2026-12-24, complétée par délégation, 28 exigences, acceptée par le PO comme base de travail le 2026-12-26 |
+| [Sécurité](docs/conception/securite.md) | proposée le 2026-12-24, complétée par délégation, acceptée par le PO comme base de travail le 2026-12-26. 30 exigences depuis le 2026-12-27 |
+| [Preuves de sécurité](docs/conception/preuves-securite.md) | AppSec, le 2026-12-27 : ce qui prouvera chacune des 30 exigences. Aucune n'est prouvée aujourd'hui |
+| [Tests d'intrusion](docs/conception/tests-intrusion.md) | Pentester, le 2026-12-27 : 55 scénarios, dont 33 avant toute donnée réelle et 22 avant la release. Aucun n'est joué |
+| [Catalogue de mutants](tests/mutants/catalogue.toml) | Veilleur mutants, le 2026-12-27 : 200 mutants, tous prévus, dont 26 sans story. Aucun n'est joué |
 | [Parcours](docs/conception/parcours.json) | treize, joués par le gate `conception` |
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO, sauf 0067. Amendements acceptés comme base de travail le 2026-12-26 |
-| [ADR 0072, mutants déclarés](docs/adr/0072-mutants-declares.md) | proposé le 2026-12-27, par délégation du PO. Ni gate, ni catalogue encore |
-| [Plan de gestion des vulnérabilités](docs/conception/plan-vulnerabilites.md) | structure et part de l'architecte le 2026-12-27. Le reste est à faire avant la première recette |
-| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures et cinq précisions gardées par le PO le 2026-12-26. Reprise le 2026-12-27 |
+| [ADR 0072, mutants déclarés](docs/adr/0072-mutants-declares.md) | proposé le 2026-12-27, par délégation du PO. Le catalogue est écrit, pas le gate |
+| [Plan de gestion des vulnérabilités](docs/conception/plan-vulnerabilites.md) | proposé le 2026-12-27 : parts de l'architecte, de l'architecte sécurité, d'AppSec, du Pentester et du Veilleur mutants. Reste ce qui se convient avec Sluis et l'ASBL, avant la première recette |
+| [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures et cinq précisions gardées par le PO le 2026-12-26. Reprise le 2026-12-27, deux fois |
 | [Epics et stories](docs/conception/stories/README.md) | 132 stories, reprises le 2026-12-26, relues par le Validateur. À reprendre d'après le PRD du 2026-12-27 |
-| [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 98 sur 100, sur `fd08707e`. Trois remarques, aucune ne bloque. À rejouer : des règles ont changé depuis |
+| [Validation croisée](docs/conception/validation.md) | PASS le 2026-12-26, 98 sur 100, sur `fd08707e`. Ne vaut plus : des règles ont changé depuis. À rejouer |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine](https://doc.koprogo.com/vitrine/) | v1 en ligne le 2026-12-24 (PR #1177), v2 le 2026-12-26 (PR #1179) |
 
@@ -95,7 +97,10 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 
 - **Point** : passer au code.
   - **Question** : accord écrit. La [validation](docs/conception/validation.md) est passée sur `fd08707e`, mais des règles ont changé depuis :
-    elle est à rejouer, et la passe sécurité à compléter.
+    elle est à rejouer d'abord.
+
+- **Point** : [ADR 0072](docs/adr/0072-mutants-declares.md), mutants déclarés.
+  - **Question** : le signer, le changer ou le refuser. Il est proposé.
 
 - **Point** : qui relit les règles du deuxième groupe (voir « Avis sur les règles », plus bas).
   - **Question** : un syndic professionnel ou un comptable du pilote, à nommer. Avant l'usage réel de ces règles.
@@ -145,6 +150,7 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 | Mandat de syndic échu (M2, M3) | Plus aucun pouvoir, sauf remettre le dossier. Une alerte part avant. Aucun paiement, même urgent. Remplace D10 et une partie de D5 | @gilmry | 2026-12-27 |
 | Assemblée qui tombe après l'échéance | Aucun droit nouveau | @gilmry | 2026-12-27 |
 | Erreur sur un exercice clos (C8, C19, B2) | Écriture corrective dans l'exercice ouvert. L'exercice clos ne se rouvre pas | @gilmry | 2026-12-27 |
+| Lecture du dossier par un syndic sortant : échu, révoqué ou démissionnaire (M3) | 90 jours après la fin de son mandat, pas au-delà. Déclarer la remise reste toujours possible | @gilmry | 2026-12-27 |
 | Effacement demandé par un syndic sortant : mandat échu, révoqué ou démissionnaire (A5) | Attend la remise du dossier. À confirmer par l'ASBL avant toute donnée réelle | @gilmry | 2026-12-27 |
 
 ### 🟡 Tranchés par délégation du PO
@@ -176,6 +182,14 @@ lectures, qu'il a gardées. Cinq autres sont venus après, de « Mandataire d'un
 | Avertissements (27/12) | six actes, liste fermée, avec une trace gardée avec l'acte | — |
 | Écriture corrective (27/12) | qui la prépare et la confirme, son calcul, ses effets, la correction d'une vente confirmée (C8, C19, B2) | un comptable |
 | Bulletin blanc ou nul (27/12) | noté à part de l'abstention, et le PV ne nomme personne pour lui (G10) | — |
+| Syndic sortant, détail (27/12) | au-delà des 90 jours, la seule liste de ce qui manque ; un syndic reconduit n'a rien à remettre (M3) | — |
+| Syndic nommé par une assemblée (27/12) | son jour et qui l'a convoquée, dits et lus avant d'inscrire ; un seul titre par décision (T10) | — |
+| Homonymes (27/12) | montrés avant d'inscrire, avec une trace sans nom (A5) | — |
+| PV corrigé avant la signature (27/12) | rédigé et signé de nouveau (G17) | un juriste, si un signataire est parti |
+| Vente confirmée puis corrigée (27/12) | l'administratrice la lit sans aucun montant (C8, S1) | — |
+| Appareil reconnu, limites d'essais (27/12) | [sécurité, § 5](docs/conception/securite.md#5-ce-que-chaque-test-doit-voir) | — |
+| Place des pièces (27/12) | une part par personne, et une réserve pour le syndic en fonction et qui tient une séance | — |
+| Ouverture d'un accès (27/12) | le moment où le compte s'ouvre ; la liste donnée à une fermeture part de là (S5) | — |
 
 ## Journal
 
@@ -232,3 +246,6 @@ lectures, qu'il a gardées. Cinq autres sont venus après, de « Mandataire d'un
 - 2026-12-27 : le PO remplace la relecture par un juriste et un comptable par un tri des questions en trois groupes.
 - 2026-12-27 : le PO décide les trois niveaux, le blocage du syndic échu, l'écriture corrective et l'attente de la remise. Modèle,
   puis PRD, brief et matrice repris. Il reste les autres documents, la passe sécurité et la validation à rejouer.
+- 2026-12-27 : passe sécurité complétée par AppSec, le Pentester et le Veilleur mutants, puis triée : 30 exigences. Le PO décide que
+  tout syndic sortant lit le dossier 90 jours. Modèle, PRD, matrice et registre des normes repris. Il reste le contrat,
+  l'architecture, les stories, la maquette, la validation et l'accord pour le code.

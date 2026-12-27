@@ -34,9 +34,11 @@
   - Un mandat de syndic échu ne donne plus aucun pouvoir, sauf remettre le dossier. Une alerte part avant.
     Aucun paiement ne part, même urgent (FR-008, FR-042).
   - Une erreur sur un exercice clos se corrige par une écriture corrective dans l'exercice ouvert (FR-035).
-  - L'effacement des données d'un syndic échu attend la remise du dossier (FR-045).
+  - Tout syndic sortant, échu, révoqué ou démissionnaire, lit le dossier pendant 90 jours après la fin de
+    son mandat, pas au-delà. Déclarer la remise reste toujours possible (FR-042). L'effacement de ses
+    données attend cette remise (FR-045).
   - Une assemblée tombée après l'échéance n'ouvre aucun droit nouveau (FR-008).
-  - Ce qui complète ces cinq décisions est décidé par délégation du PO.
+  - Ce qui complète ces décisions est décidé par délégation du PO.
 - **Date** : 2026-12-24
 - **Vient de** : [product-brief.md](product-brief.md), version 2
 - **S'appuie sur** : [modele-de-domaine.md](../domaine/modele-de-domaine.md) (règles
@@ -115,7 +117,8 @@ entières. (PO, 2026-12-27)
 **Six avertissements**, et pas un de plus. La liste est fermée dans le
 [modèle](../domaine/modele-de-domaine.md#les-avertissements). Le message ne s'affiche que dans le cas dit, sur
 l'écran de l'acte, avant de confirmer. La trace, gardée avec l'acte, dit que le message a été montré et que
-la personne a continué. (Décidé par délégation du PO)
+la personne a continué. Elle se lit avec l'acte, par qui le lit déjà, et par personne d'autre. (Décidé par
+délégation du PO)
 
 | Acte | Seulement si | Exigence |
 |---|---|---|
@@ -196,6 +199,7 @@ Le glossaire du brief (section 8) est figé. S'y ajoutent :
 | **Présence** | Le fait d'être présent ou représenté, noté au début de la séance |
 | **Passation** | La remise du dossier d'un syndic sortant |
 | **Mandat échu** | Un mandat dont le dernier jour est passé. Il ne permet plus que de remettre le dossier |
+| **Syndic sortant** | Une personne dont le mandat de syndic est fini : échu, révoqué ou terminé par une démission. Un titre clos pour « erreur de saisie » ne rend personne sortant, un syndic reconduit non plus |
 | **Écriture corrective** | Des lignes ajoutées dans l'exercice ouvert, qui corrigent une erreur sur un exercice clos |
 | **Annonce** | L'avis d'un fait envoyé aux copropriétaires |
 
@@ -314,6 +318,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       confirmé, le courriel s'efface quatre-vingt-dix jours après sa saisie. Un renvoi du lien ne
       prolonge pas ce délai, un remplacement le recommence. La fiche reste, sans courriel, et Sofia peut
       en saisir un autre.
+    - **Essais limités** : trente ouvertures d'un lien d'activation par quinze minutes et par origine.
+      Ensuite, la réponse est « trop d'essais », la même pour un lien valable ou inconnu. Les autres
+      origines n'en souffrent pas. (Décidé par délégation du PO) `[hypothèse à valider]`
     - **Une autre fiche porte déjà ce courriel**, confirmé ou à confirmer : c'est refusé. Sofia remplace ou
       retire d'abord celui de la fiche fausse. Les deux fiches ne se fusionnent pas. Sofia ne l'apprend
       qu'en inscrivant une personne ou en changeant sa fiche, et le refus ne dit pas à qui est ce courriel.
@@ -329,6 +336,13 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     homonyme, la commune est absente. (Gardé par le PO le 2026-12-26)
   - Même nom et même commune : l'écran dit de vérifier avec le syndic, sur la pièce, hors de l'écran. (Gardé
     par le PO le 2026-12-26)
+  - **Avant d'inscrire.** Si une fiche porte déjà ce nom, sans compter majuscules, accents ni espaces, rien
+    n'est inscrit d'abord. Sofia voit ce que rend la recherche, et rien de plus. Elle prend la fiche
+    existante, ou confirme qu'il s'agit d'une autre personne. Un homonyme inscrit entre-temps lui est montré
+    à son tour. (Décidé par délégation du PO)
+    - Une trace garde les identifiants des fiches montrées et sa confirmation, sans aucun nom. (Décidé par
+      délégation du PO)
+    - Une fiche effacée n'est jamais montrée. (Décidé par délégation du PO)
   - Une fiche effacée ne se complète ni ne se corrige : c'est refusé. Sofia inscrit la personne de nouveau
     (FR-045). (Décidé par délégation du PO)
 - **Tests** :
@@ -337,7 +351,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     saisi à l'inscription, remplacé avant l'usage du lien, le nouveau lien ouvre le compte ; adresse d'Omar
     corrigée à sa demande, rien d'autre ne change dans sa fiche ; courriel de Claire, syndic au compte pas
     ouvert, remplacé : tous les copropriétaires de ses deux ACP sont prévenus ; deux personnes du même nom,
-    Sofia lit la commune de chacune et choisit la bonne fiche.
+    Sofia lit la commune de chacune et choisit la bonne fiche ; nom déjà porté par une fiche, Sofia confirme
+    une autre personne, elle est inscrite et la trace le dit.
   - `@negative` : courriel mal formé ; un syndic inscrit sans courriel ; courriel ajouté, remplacé ou retiré
     sans motif, refusé ; courriel saisi sur la fiche de Nadia, qui a un compte, refusé et rien ne change ;
     courriel de Nadia, confirmé, saisi pour Omar, refusé ; de même si ce courriel est encore à confirmer sur
@@ -346,7 +361,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     Rosa, seconde administratrice, compte ouvert ou non, refusé et rien ne change ; courriel déjà pris à
     l'inscription : refusé, le refus propose de chercher la fiche ou d'inscrire sans courriel ; courriel ou
     adresse envoyés sur la fiche de Nadia, effacée : refusé, rien ne change, et le refus dit de l'inscrire
-    de nouveau.
+    de nouveau ; nom déjà porté et envoyé sans confirmation : rien n'est inscrit, et les homonymes sont
+    montrés.
   - `@edge` : lien d'activation expiré, ou déjà utilisé : refusé, et la personne en demande un nouveau ;
     après un remplacement ou un retrait, l'ancien lien est refusé ; courriel de Nadia saisi par erreur pour
     Omar, retiré, puis accepté pour Nadia ; lien renvoyé au quatre-vingtième jour, le courriel s'efface
@@ -360,7 +376,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     courriel est à confirmer, le lien envoyé reste bon ; courriel de Claire ajouté, puis retiré, chaque
     geste a son annonce à tous ; première inscription de Claire avec un courriel, aucune annonce de
     courriel ; un seul résultat, la commune est absente ; même nom et même commune, l'écran dit de vérifier
-    avec le syndic, et rien de plus n'est montré.
+    avec le syndic, et rien de plus n'est montré ; le même nom écrit sans accent ou avec deux espaces est
+    reconnu ; un homonyme inscrit pendant que Sofia confirme : il lui est montré, et rien n'est encore
+    inscrit ; seule une fiche effacée portait ce nom, rien n'est montré ; trentième ouverture d'un lien en
+    quinze minutes, acceptée, la suivante refusée.
   - `@security` : l'activation ne révèle pas si un courriel est connu ; Bruno, syndic, ne complète pas la
     fiche d'Omar ; ajouter, remplacer ou retirer un courriel avec un code de plus de quinze minutes est
     refusé ; après l'ajout, Bruno et Paul voient qu'il faut poster l'annonce à Omar, sans lire ni son
@@ -368,7 +387,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     est refusé et rien ne change ; avec un code de plus de quinze minutes, Sofia ne corrige pas une adresse,
     mais inscrit encore une personne ; l'annonce à tous d'un courriel de syndic changé ne montre pas ce
     courriel ; seule Sofia, comme administratrice, reçoit la commune ; ni rue, ni code postal, ni courriel,
-    ni téléphone, ni date de naissance ne la suit ; le refus d'un courriel déjà pris ne nomme personne.
+    ni téléphone, ni date de naissance ne la suit ; le refus d'un courriel déjà pris ne nomme personne ; la
+    trace d'une confirmation d'homonyme ne contient aucun nom ; passé la limite d'ouvertures, la réponse ne
+    dit pas si le lien existe, et une autre origine ouvre encore le sien.
 
 #### FR-003 : Se connecter et choisir son titre
 - **En tant que** personne inscrite, **je veux** choisir l'ACP et le titre sous lequel
@@ -379,9 +400,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     son titre de syndic.
   - Étant donné une administratrice ou un syndic, alors le second facteur est exigé. Il l'est
     aussi de tout titre qui valide, paie ou appelle, comme Karim ou un délégué.
-  - Un mot de passe compte quinze caractères au moins. Un **geste sensible** demande un code
-    de moins de quinze minutes, ou le mot de passe pour qui n'a pas de second facteur. Sinon le refus
-    le dit : on se reconnecte, puis on recommence.
+  - Un mot de passe compte quinze caractères au moins. Un mot de passe trop connu est refusé, sur une liste
+    locale. Un **geste sensible** demande un code de moins de quinze minutes, ou le mot de passe pour qui
+    n'a pas de second facteur. Sinon le refus le dit : on se reconnecte, puis on recommence.
   - Les gestes sensibles : inscrire ou confirmer un titre ou une détention, confirmer une délégation ou une
     vente, ouvrir un dépannage, changer le compte de l'ACP, remettre un lien de vente, rembourser un avoir
     (FR-034), changer son courriel (FR-045), remplacer son second facteur, changer le courriel ou l'adresse
@@ -402,20 +423,41 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     n'ouvre pas de session. (Décidé par délégation du PO)
   - Une connexion refusée donne toujours le même message : vérifier le courriel, le mot de passe
     et, si on en a un, le code. Il ne dit pas lequel est faux.
+  - **Essais limités.** Les essais sont ralentis, par compte et par origine. Cent échecs de suite au plus,
+    en tout. Au quatre-vingt-dixième, le mot de passe ne suffit plus hors d'un appareil reconnu : il faut un
+    nouveau lien. Les dix derniers sont gardés aux appareils reconnus, tous ensemble. (Décidé par délégation
+    du PO) `[hypothèse à valider]`
+  - **Appareil reconnu** : un appareil où la personne a réussi une connexion entière, second facteur compris
+    si elle en a un. Il n'ouvre rien à lui seul, ne remplace ni le mot de passe, ni le second facteur, et ne
+    vaut que pour cette personne. (Décidé par délégation du PO)
+    - Il cesse de l'être 90 jours après sa dernière connexion entière, après dix échecs sur les appareils
+      reconnus, et aussitôt si le mot de passe change, si l'accès est fermé, si la fiche est effacée ou
+      après une restauration. (Décidé par délégation du PO) `[hypothèse à valider]`
+    - Une connexion réussie sur un appareil reconnu ne lève pas la demande de nouveau lien ailleurs. (Décidé
+      par délégation du PO)
 - **Tests** :
-  - `@happy` : connexion, puis choix d'un titre parmi deux ; second facteur préparé, puis
-    activé ; mot de passe oublié, puis changé.
-  - `@negative` : mauvais mot de passe, mauvais code, code absent.
+  - `@happy` : connexion, puis choix d'un titre parmi deux ; second facteur préparé, puis activé ; mot de
+    passe oublié, puis changé ; après quatre-vingt-dix échecs venus d'ailleurs, Bruno entre encore depuis
+    son appareil reconnu, avec son mot de passe et son code.
+  - `@negative` : mauvais mot de passe, mauvais code, code absent ; mot de passe trop connu, refusé ; après
+    quatre-vingt-dix échecs, le bon mot de passe est refusé hors d'un appareil reconnu, et un nouveau lien
+    rend l'accès.
   - `@edge` : aucun titre en cours, la personne ne voit que ses propres données ; un code de secours sert
     une fois, le second essai est refusé ; un nouveau lien annule le précédent ; code de quatorze minutes,
     le geste sensible passe ; de seize minutes, il est refusé, puis passe après une nouvelle connexion ;
-    sans second facteur, Nadia redonne son mot de passe, puis demande son effacement.
+    sans second facteur, Nadia redonne son mot de passe, puis demande son effacement ; après
+    quatre-vingt-neuf échecs, le bon mot de passe passe encore, ralenti ; dixième échec sur les appareils
+    reconnus, plus aucun n'est reconnu ; appareil reconnu au quatre-vingt-dixième jour, plus au
+    quatre-vingt-onzième.
   - `@security` : essais répétés ralentis, session révoquée inutilisable ; même réponse et même durée pour
     un courriel inconnu, un mot de passe faux ou un code absent ; envois limités ; après un nouveau mot de
-    passe, agir comme syndic ou remplacer le second facteur sans l'avoir passé est refusé ; Karim, qui
-    paie, est refusé sans second facteur ; un lien de confirmation d'un courriel ne pose aucun mot de
-    passe ; pour chaque geste sensible de la liste, un code de plus de quinze minutes est refusé, le refus
-    dit quoi faire, et rien ne change.
+    passe, agir comme syndic ou remplacer le second facteur sans l'avoir passé est refusé ; Karim, qui paie,
+    est refusé sans second facteur ; un lien de confirmation d'un courriel ne pose aucun mot de passe ; pour
+    chaque geste sensible de la liste, un code de plus de quinze minutes est refusé, le refus dit quoi
+    faire, et rien ne change ; sur un appareil reconnu, le code reste demandé ; une marque d'appareil finie,
+    inventée ou d'une autre personne compte comme absente ; la réponse est la même avec ou sans marque, pour
+    un courriel connu ou inconnu ; mot de passe changé, accès fermé ou fiche effacée : l'appareil n'est plus
+    reconnu.
 
 #### FR-004 : Inscrire et clore un titre
 - **En tant qu'**administratrice, **je veux** inscrire un titre sur pièce, **afin que**
@@ -436,10 +478,25 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     préparation du titre, KoproGo affiche aussi « Ce point n'est pas tranché, demandez l'avis d'un
     professionnel. » La trace reste avec le titre (section 3). (Décidé par délégation du PO, à confirmer par
     un juriste)
+  - **Syndic nommé par une assemblée.** Qui inscrit son titre d'après un PV dit le jour de l'assemblée et
+    qui l'a convoquée : un syndic, les personnes qui le peuvent sans syndic (FR-008), ou un juge. Sans l'un
+    des deux, c'est refusé. (Décidé par délégation du PO)
+    - L'administratrice lit les deux avant d'inscrire ou de confirmer. S'ils ont changé depuis, rien n'est
+      inscrit, et elle relit. Elle seule les lit avec le titre. La trace les garde, avec la personne qui les
+      a déclarés. (Décidé par délégation du PO)
+    - Convoquée par un syndic, l'assemblée s'est tenue au plus tard le dernier jour de son mandat. Sinon, le
+      titre est refusé, « assemblee_apres_le_mandat ». C'est le jour de l'assemblée qui compte, ni celui du
+      PV, ni celui du dépôt. Convoquée sans syndic, ou par un juge, elle est acceptée. (Déduit de M2, M7 et
+      M8 ; la forme est décidée par délégation du PO)
+    - Une décision donne un seul titre : déjà inscrit, il ne se prépare pas une seconde fois quand le PV est
+      signé ou déposé ensuite. (Décidé par délégation du PO)
   - Un titre préparé se confirme tel quel, ou ne se confirme pas. Sofia n'en change rien. (Décidé par
     délégation du PO)
   - Étant donné une société syndic, alors son mandat nomme son représentant. Pour en changer, Sofia clôt ce
-    titre, puis inscrit le nouveau, avec sa pièce. (Décidé par délégation du PO)
+    titre, avec une pièce, puis en inscrit un autre, avec la sienne. Il peut prendre effet dès le lendemain.
+    Entre les deux, l'ACP est sans syndic (FR-008). La remise du dossier et l'effacement retenu portent sur
+    la personne partie (FR-042, FR-045). Limite de la 0.1.0 : aucun geste ne change le représentant d'un
+    titre. (Décidé par délégation du PO)
   - Sofia n'inscrit ni ne confirme aucun titre pour elle : ni à son nom, ni quand il la nomme représentante
     d'une société. Une autre administratrice, Rosa par exemple, le fait. (Décidé par délégation du PO)
   - Une fiche effacée ne reçoit aucun titre, ni comme représentante d'une société, ni par une délégation
@@ -477,20 +534,27 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     de saisie », puis inscrit avec la bonne date ; Sofia, seule, inscrit un syndic sur un jugement qu'elle a
     déposé, et le premier syndic sur un PV antérieur qu'elle a déposé ; PV qui vote quatre ans, titre
     préparé pour trois ans : l'avertissement s'affiche, la personne continue, la trace le dit, puis Sofia
-    confirme.
+    confirme ; Sofia lit le jour de l'assemblée et qui l'a convoquée, puis confirme le titre de Claire ;
+    représentante d'une société partie, titre clos, puis un autre inscrit au nom d'une nouvelle personne.
   - `@negative` : pièce absente, durée de plus de trois ans ; motif de clôture inconnu ; après le premier
     titre de syndic, Sofia dépose un PV antérieur et inscrit le conseiller qu'il nomme, refusé, puis Rosa
     l'inscrit ; titre préparé puis envoyé avec une autre date ou une autre durée, refusé et rien n'est
     inscrit ; titre de conseillère inscrit pour Nadia, effacée, refusé ; de même si un titre préparé se
     confirme sur sa fiche, ou si le titre d'une société la nomme représentante ; avertissement affiché, puis
-    geste abandonné : aucun titre n'est préparé.
+    geste abandonné : aucun titre n'est préparé ; titre de syndic d'après un PV, sans le jour de l'assemblée
+    ou sans qui l'a convoquée, refusé ; assemblée convoquée par Bruno et tenue le lendemain de son dernier
+    jour, refusé, « assemblee_apres_le_mandat ».
   - `@edge` : deux syndics titulaires à la même date, le second est refusé ; trois ans jour pour jour,
     accepté, un jour de plus, refusé ; un mandat judiciaire révoqué par l'assemblée est refusé ; un syndic
     nommé par le ROI cesse à la première assemblée ; ACP sans syndic alors que la BCE en nomme un, l'écart
     est affiché à tous ; Claire, syndic, n'a pas encore utilisé son lien : son titre est inscrit, elle ne
     peut rien faire, et ses annonces sont à poster ; titre de Bruno clos pour « erreur de saisie » : aucune
     passation ne s'ouvre, et la charge qu'il a validée reste ; PV qui vote trois ans juste, aucun
-    avertissement.
+    avertissement ; assemblée convoquée par Bruno et tenue son dernier jour, acceptée, même si le PV se
+    dépose après ; tenue après ce jour, mais convoquée par Paul sans syndic, ou par une personne nommée par
+    le juge, acceptée ; jour ou convocateur changé pendant la lecture, rien n'est inscrit et Sofia relit ;
+    titre de Claire inscrit sur le PV, puis Claire dépose ce PV dans l'assemblée : aucun second titre n'est
+    préparé.
   - `@security` : sans titre, une personne non administratrice reçoit la même réponse que pour une ACP
     inconnue ; l'administratrice ne s'inscrit aucun titre ; un titre de société syndic qui nomme Sofia comme
     représentante : elle ne l'inscrit pas, ni ne le confirme s'il est préparé, le refus le dit, rien n'est
@@ -498,7 +562,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     ACP ; Sofia, copropriétaire, a tenu la séance sans syndic : elle ne confirme pas le titre de Claire, ni
     ne l'inscrit directement, et Rosa le confirme ; de même si Sofia a déposé le PV, ou la requête de
     convocation ; clore un titre avec un code de plus de quinze minutes est refusé ; la trace d'un
-    avertissement ne se modifie ni ne se supprime.
+    avertissement ne se modifie ni ne se supprime, et ne se lit que par qui lit l'acte ; Nadia, Paul et
+    Karim lisent le titre de Claire sans le jour de l'assemblée ni qui l'a convoquée.
 
 #### FR-005 : Accéder à une ACP
 - **En tant que** titulaire d'un titre, **je veux** agir dans mon ACP, **afin de**
@@ -592,7 +657,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     nouveau ; le reste est décidé par délégation du PO)
   - **Assemblée tenue avant, PV signé pas encore déposé** : une administratrice dépose ce PV comme preuve du
     titre de Claire, et une autre inscrit ce titre. Une fois en fonction, Claire dépose le PV dans
-    l'assemblée. (Déduit de T10, S1 et G19)
+    l'assemblée, sans préparer un second titre (FR-004). (Déduit de T10, S1 et G19)
   - Bruno a un lot : ses droits de copropriétaire restent, dont celui de convoquer avec un cinquième des
     quotités, comme ci-dessous. (Déduit de T3 et M7)
   - Sans syndic, aucun paiement ne part.
@@ -1213,7 +1278,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     présents.
   - Après les lignes, Bruno peut « Mettre les lignes encore vides à : Pour, Contre, S'abstient ». Les trois
     choix ont le même poids, et aucun n'est coché d'avance. Une ligne déjà notée ne change pas. Une personne
-    qui ne vote pas reste vide. (Décidé par délégation du PO)
+    qui ne vote pas reste vide. « Blanc ou nul » n'est pas parmi eux : il se note ligne par ligne. (Décidé
+    par délégation du PO)
   - Un bulletin blanc ou nul n'est pas une abstention. (Loi, 3.87 § 8) Il se note à part, « Blanc ou nul »,
     à côté de « Pour », « Contre » et « S'abstient ». Comme une abstention, il n'entre pas dans le calcul.
     Le PV ne nomme personne pour lui (FR-024). (Décidé par délégation du PO)
@@ -1242,7 +1308,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 
 #### FR-024 : Rédiger et transmettre le PV
 - **En tant que** syndic, **je veux** un PV tiré des votes, **afin qu'**il soit exact.
-- **Règles** : G12, G13, A1, A3. **Loi** : 3.87 §§ 10 et 12. **Brief** : capacités 3 et 4.
+- **Règles** : G12, G13, G17, A1, A3. **Loi** : 3.87 §§ 10 et 12. **Brief** : capacités 3 et 4.
 - **Critères** :
   - Le PV reprend présences, quorum, majorités et noms des opposants et des abstenus. (Loi, 3.87 § 10) Il ne
     nomme personne pour un bulletin blanc ou nul (FR-023). (Décidé par délégation du PO)
@@ -1254,23 +1320,31 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     délégation du PO)
   - Une personne effacée entre la séance et la signature du PV peut encore être citée comme signataire.
     C'est un fait passé, et cela ne lui donne rien. (Décidé par délégation du PO)
-  - Avant le PV transmis, Bruno, qui tient la séance, relit les votes notés pour corriger une
-    erreur. Ensuite, chaque vote ne montre à tous que ses totaux et les noms que dit le PV.
-    (Décidé par délégation du PO)
+  - Avant le PV transmis, Bruno, qui tient la séance, relit les votes notés pour corriger une erreur, tant
+    que le PV signé n'est pas déposé. Ensuite, chaque vote ne montre à tous que ses totaux et les noms que
+    dit le PV. (Décidé par délégation du PO)
+  - **PV corrigé.** Une correction faite avant la signature périme le PV déjà rédigé : il se rédige de
+    nouveau, puis se signe. Une signature sur l'ancien texte ne compte pas, et un PV signé sur l'ancien
+    texte est refusé au dépôt. (Décidé par délégation du PO, à confirmer par un juriste si un signataire est
+    parti)
+  - Une fois le PV signé déposé, aucune erreur de séance ne se corrige plus. (Décidé par délégation du PO)
   - Après le PV transmis, Nadia relit son propre vote à chaque point, et lui seul. (Décidé par
     délégation du PO, à confirmer par un juriste)
 - **Tests** :
   - `@happy` : votes relus, puis PV complet, signé et transmis ; Nadia relit son vote « pour » ; Omar contre
-    et Lin « Blanc ou nul » : le PV nomme Omar, pas Lin.
-  - `@negative` : validation sans la pièce signée.
+    et Lin « Blanc ou nul » : le PV nomme Omar, pas Lin ; vote d'Omar corrigé après la rédaction, le PV est
+    rédigé de nouveau, signé, puis déposé.
+  - `@negative` : validation sans la pièce signée ; PV signé sur le texte d'avant la correction, refusé et
+    rien n'est déposé ; vote corrigé après le dépôt du PV signé, refusé.
   - `@edge` : trentième jour, aucune alerte, trente et unième, le retard est signalé ; copropriétaire parti
     avant la fin, le PV se dépose sans sa signature ; Claire, élue syndic, est effacée avant la signature :
     le PV passe, la réponse dit que son titre n'est pas préparé, celui de Paul au conseil l'est, et Bruno
     reste syndic ; Nadia a signé en fin de séance, puis est effacée avant le dépôt : Bruno la cite comme
-    signataire, le PV passe, et sa fiche reste effacée.
-  - `@security` : un PV validé ne se modifie pas, même par le syndic ; Nadia ne lit aucun vote
-    nommé avant le PV transmis ; ensuite, personne ne lit qui d'autre a voté pour, ni le
-    syndic, ni Sofia en dépannage.
+    signataire, le PV passe, et sa fiche reste effacée ; deux corrections de suite, seul le dernier texte
+    rédigé se signe ; aucune correction, le premier texte se signe.
+  - `@security` : un PV validé ne se modifie pas, même par le syndic ; aucune signature ne passe d'un ancien
+    texte au nouveau ; Nadia ne lit aucun vote nommé avant le PV transmis ; ensuite, personne ne lit qui
+    d'autre a voté pour, ni le syndic, ni Sofia en dépannage.
 
 #### FR-025 : Demander une assemblée
 - **En tant que** copropriétaire, **je veux** demander une assemblée avec d'autres,
@@ -1562,7 +1636,9 @@ lots.
     ancien exercice encore ouvert. (Gardé par le PO le 2026-12-26, à confirmer par un comptable)
   - **La dette choisie.** En payant, Nadia peut dire quelle dette elle éteint. Son choix est suivi, sauf
     s'il est contraire à la loi ou à un contrat. (Loi, 5.208) Qui inscrit le paiement note ce choix en même
-    temps. La communication du lot, seule, n'est pas un choix. (Décidé par délégation du PO)
+    temps. La communication du lot, seule, n'est pas un choix. La dette choisie est encore due, de ce lot et
+    de ce titulaire : éteinte ou d'un autre lot, elle est refusée. Si le paiement la dépasse, le reste suit
+    l'ordre sans choix. (Décidé par délégation du PO)
   - **Sans choix**, l'ordre légal s'applique. (Loi, 5.209) KoproGo ne mesure pas l'intérêt à éteindre une
     dette : il éteint d'abord la dette échue la plus ancienne. Un appel est une seule dette, le roulement
     avant la réserve. Un solde de départ dû est la dette la plus ancienne. Un avoir s'impute dans le même
@@ -1763,6 +1839,9 @@ lots.
       citée et sa ligne, jamais celle d'une autre. (Décidé par délégation du PO)
     - **Écriture fausse** : elle reste. Une nouvelle correction, par le même chemin, en ajoute une autre qui
       la cite. (Décidé par délégation du PO)
+    - **Quand elle ne naît pas** : l'erreur ne touche aucun exercice clos, ou seuls des droits étaient faux
+      et la personne à qui les appels s'adressent reste titulaire. Dans ce second cas, aucun montant ne
+      bouge. (Décidé par délégation du PO)
   - Les frais extraordinaires pris sur le roulement ont leur propre écart, par budget extraordinaire
     ou par décision. À la clôture, Bruno cite ceux qui sont terminés. Les autres restent dans le
     roulement, comme une avance. Un surplus revient à ceux qui ont été appelés, en proportion. Un
@@ -1861,6 +1940,13 @@ lots.
   - Une ACP garde 5 Go de pièces au plus, soit 5 000 000 000 octets. Au-delà, le dépôt est refusé, rien
     n'en est gardé, et les pièces déjà là se lisent toujours. (Décidé par délégation du PO)
     `[hypothèse à valider]`
+  - **Part de chacun.** Une personne dépose 500 000 000 octets au plus par ACP, sous tous ses titres
+    ensemble. Le syndic en fonction et la personne qui tient une séance n'ont pas cette limite. (Décidé par
+    délégation du PO) `[hypothèse à valider]`
+  - **Réserve.** Le dernier milliard d'octets leur est gardé : à partir de 4 000 000 000 octets, eux seuls
+    déposent encore. (Décidé par délégation du PO) `[hypothèse à valider]`
+  - Le total, la part et la réserve se jugent ensemble, au moment du dépôt. Le refus dit que la place
+    manque, sans dire qui a déposé quoi. (Décidé par délégation du PO)
   - Le contenu d'une pièce déposée à tort s'efface par la seule commande du serveur (FR-050). La pièce est
     alors dite « retirée » : son empreinte et sa date se lisent encore, son contenu ne s'ouvre plus. L'acte
     qu'elle prouvait reste et la cite. Une nouvelle pièce peut être déposée à côté. (Décidé par délégation
@@ -1876,14 +1962,18 @@ lots.
     n'est gardé ; type de fichier refusé ; 20 000 001 octets, refusé ; chaque refus dit s'il s'agit du type
     ou de la taille.
   - `@edge` : même fichier déposé deux fois, deux pièces de même empreinte ; 20 Mo juste, soit 20 000 000
-    octets, accepté ; dépôt qui amène l'ACP à 5 000 000 000 octets juste, accepté, un octet de plus,
-    refusé ; deux dépôts en même temps, dont un seul tient, un accepté et l'autre refusé ; pièce retirée, la
-    liste la montre avec sa date de retrait, et l'ouvrir répond 404 ; nature sans aucune pièce, la liste est
-    vide et le dit.
+    octets, accepté ; dépôt de Bruno, syndic, qui amène l'ACP à 5 000 000 000 octets juste, accepté, un
+    octet de plus, refusé ; dépôt de Nadia qui amène sa part à 500 000 000 octets juste, accepté, un octet
+    de plus, refusé ; dépôt de Nadia qui amène l'ACP à 4 000 000 000 octets juste, accepté, un octet de
+    plus, refusé, et Bruno dépose encore ; deux dépôts en même temps, dont un seul tient, un accepté et
+    l'autre refusé ; pièce retirée, la liste la montre avec sa date de retrait, et l'ouvrir répond 404 ;
+    nature sans aucune pièce, la liste est vide et le dit.
   - `@security` : fichier déguisé refusé ; aucune route n'efface une pièce ; lien direct vers une pièce
     privée refusé ; Karim, comptable externe, ouvre une facture et lit les soldes, mais pas un litige ;
     Nadia filtre sur une nature qui lui est fermée : la réponse est la même que s'il n'y en avait aucune ;
-    Lin filtre sur « remboursement » : la liste est vide.
+    Nadia, avec deux titres dans l'ACP, n'a qu'une part, et deux dépôts en même temps au bord de cette part
+    n'en font passer qu'un ; un refus faute de place ne nomme personne et ne donne la part de personne
+    d'autre ; Lin filtre sur « remboursement » : la liste est vide.
 
 #### FR-041 : Prouver l'histoire
 - **En tant que** copropriétaire, **je veux** vérifier que rien n'a été retouché,
@@ -1914,15 +2004,29 @@ lots.
 - **Critères** :
   - Le scénario « Les Tilleuls changent de syndic sans perdre une donnée » passe en
     entier.
-  - **Mandat échu.** La passation s'ouvre à la fin du mandat, échu comme clos. (Déduit de M6) Remettre le
-    dossier est le seul pouvoir qui reste à Bruno. (PO, 2026-12-27) Bruno lit la passation, voit ce qui
-    manque, dit pourquoi un élément manque, puis déclare la remise. Rien de ce qui suit la fin du mandat ne
-    se lit. (Déduit de M6)
-  - Ce pouvoir dure jusqu'à la remise. Après trente jours, le retard s'affiche et la remise reste possible.
-    Tant qu'elle n'est pas déclarée, les données de Bruno ne s'effacent pas (FR-045).
+  - **Mandat fini.** La passation s'ouvre à la fin du mandat, échu, révoqué ou terminé par une démission.
+    (Déduit de M6) Remettre le dossier est le seul pouvoir qui reste à Bruno. (PO, 2026-12-27) Bruno lit la
+    passation, voit ce qui manque, dit pourquoi un élément manque, puis déclare la remise. Rien de ce qui
+    suit la fin du mandat ne se lit. (Déduit de M6)
+  - Déclarer la remise reste toujours possible. (PO, 2026-12-27) Trente jours sont le délai du devoir :
+    ensuite, le retard s'affiche. Tant qu'elle n'est pas déclarée, les données de Bruno ne s'effacent pas
+    (FR-045).
+  - **Lecture de 90 jours.** Tout syndic sortant lit le dossier pendant 90 jours après la fin de son mandat,
+    pas au-delà. (PO, 2026-12-27) Les jours se comptent depuis son dernier jour, à l'heure de Bruxelles : le
+    quatre-vingt-dixième se lit, le quatre-vingt-onzième non. Mandat fini le 31 mars 2028, le dossier se lit
+    jusqu'au 29 juin. Un successeur n'y change rien. La remise déclarée ferme cette lecture plus tôt.
+    (Décidé par délégation du PO)
+  - **À partir du jour 91, sans remise**, Bruno ne lit plus que la liste de ce qui manque : la sorte de
+    chaque élément sans pièce ni explication, comme « contrats » ou « assurances », et la date limite
+    passée. Ni pièce, ni nom de pièce, ni élément complet, ni explication déjà écrite. Il peut encore
+    expliquer, puis déclarer. Une remise incomplète est refusée : le refus nomme la sorte de chaque élément
+    et dit de l'expliquer, sans aucun contenu, et ne rouvre pas la lecture. (Décidé par délégation du PO)
+  - **Syndic reconduit.** Il n'est pas sortant. Si la même personne reprend un titre de syndic de l'ACP, sa
+    passation non remise se ferme et n'est plus à déclarer. (Décidé par délégation du PO)
   - Ce qui manque au dossier est listé. L'échéance de trente jours est affichée. Une remise refusée nomme
-    chaque élément manquant. Les pièces d'un élément se lisent avec leur nom. Le jour de la remise est
-    gardé, et son retard se lit encore après. (Décidé par délégation du PO)
+    chaque élément manquant. Les pièces d'un élément se lisent avec leur nom, tant que la lecture est
+    ouverte. Le jour de la remise est gardé, et son retard se lit encore après. (Décidé par délégation du
+    PO)
   - **Sans successeur**, la personne qui présidait la dernière assemblée reçoit le dossier et lit la liste
     des participants : noms, lots et parts. Ni adresse, ni courriel, ni téléphone. Cette lecture s'ouvre
     avec la passation et se ferme dès qu'un syndic est en fonction. Elle ne donne aucun autre pouvoir.
@@ -1933,17 +2037,25 @@ lots.
 - **Tests** :
   - `@happy` : de Bruno à Claire ; mandat de Bruno échu : la passation s'ouvre le lendemain, Bruno dit
     pourquoi un élément manque, puis déclare la remise ; sans successeur, la personne qui présidait lit
-    noms, lots et parts.
+    noms, lots et parts ; Bruno révoqué, puis Bruno démissionnaire : la même passation s'ouvre, et il la
+    remet.
   - `@negative` : remise déclarée complète avec une pièce obligatoire absente ; deux éléments absents, le
-    refus nomme les deux ; Bruno, échu, ajoute une facture ou un paiement au dossier : refusé, règle M2.
+    refus nomme les deux ; Bruno, échu, ajoute une facture ou un paiement au dossier : refusé, règle M2 ;
+    remise incomplète au jour 91 : refusée, rien n'est déclaré, et le refus nomme la sorte de chaque élément
+    à expliquer.
   - `@edge` : pas de successeur, le président de la dernière assemblée reçoit ; trente et unième jour, le
     retard est affiché ; titre de Bruno clos pour « erreur de saisie », aucune échéance de trente jours ;
     remise faite le trente-cinquième jour, le retard de cinq jours se lit encore après ; Claire en fonction
-    avant la remise, Bruno, échu, peut encore la déclarer.
-  - `@security` : Bruno, comme syndic sortant, échu ou clos, ne lit rien de ce qui suit son départ, et ne
-    lit plus la passation une fois la remise déclarée. Comme copropriétaire, il garde tous ses droits ; la
-    liste lue sans successeur ne contient aucune coordonnée, et se ferme dès que Claire est en fonction ;
-    avec un successeur, la personne qui présidait ne la lit pas.
+    avant la remise, Bruno, échu, peut encore la déclarer ; quatre-vingt-dixième jour à 23 h 59 à Bruxelles,
+    le dossier se lit, le lendemain, seule la liste de ce qui manque ; au jour 120, Bruno explique les
+    éléments manquants, puis déclare la remise ; Bruno reconduit après l'échéance : sa passation se ferme,
+    rien n'est à déclarer ; rien ne manque au jour 91 : la liste est vide, le dit, et la remise se déclare.
+  - `@security` : Bruno, comme syndic sortant, échu, révoqué ou démissionnaire, ne lit rien de ce qui suit
+    son départ, et ne lit plus la passation une fois la remise déclarée. À partir du jour 91, aucune pièce
+    du dossier ne s'ouvre pour lui, même par son lien direct, et ni la liste, ni un refus n'en donnent le
+    nom. Comme copropriétaire, il garde tous ses droits ; la liste lue sans successeur ne contient aucune
+    coordonnée, et se ferme dès que Claire est en fonction ; avec un successeur, la personne qui présidait
+    ne la lit pas.
 
 #### FR-043 : Vendre un lot
 - **En tant que** syndic, **je veux** répondre au notaire dans les délais, **afin que**
@@ -1962,6 +2074,9 @@ lots.
     notaire reçoit aussi la liste des participants s'il la demande. Un lien expiré, retiré ou inconnu donne
     le même texte, écrit pour le notaire : « Ce lien ne s'ouvre pas, ou plus. Demandez un nouveau lien au
     syndic. » (Décidé par délégation du PO)
+  - Trente ouvertures d'un lien par quinze minutes et par origine, au plus. Ensuite, la réponse est « trop
+    d'essais », la même pour un lien valable ou inconnu. Les autres origines n'en souffrent pas. (Décidé par
+    délégation du PO) `[hypothèse à valider]`
   - Deux jours comptent, et le décompte montre les deux. Au jour de l'acte : le roulement et le
     changement de solde. Au jour de la jouissance : les charges ordinaires. (Décidé par délégation
     du PO, à confirmer par un juriste)
@@ -2067,11 +2182,18 @@ lots.
     Ida sont prévenues à la confirmation, pas à chaque constat. (Décidé par délégation du PO)
   - **Vente confirmée avec une erreur** sur la date de l'acte, le compromis, la jouissance ou la
     procuration. Le transfert confirmé ne se modifie pas. Bruno constate la correction, avec la pièce et un
-    motif. Sofia la confirme, avec les mêmes limites que pour tout constat. Les montants changent par une
-    écriture corrective (FR-035). (PO, 2026-12-27, pour l'écriture ; le chemin est décidé par délégation du
-    PO, à confirmer par un comptable)
+    motif. Sofia la confirme, avec les mêmes limites que pour tout constat. Les montants d'un exercice clos
+    changent par une écriture corrective (FR-035). (PO, 2026-12-27, pour l'écriture ; le chemin est décidé
+    par délégation du PO, à confirmer par un comptable)
     - Les titulaires, les votes et les actes déjà faits restent. La bonne date se lit à côté de l'ancienne.
       (Décidé par délégation du PO, à confirmer par un juriste)
+    - **Ce que Sofia lit** : les personnes, la pièce, les dates inscrites et les bonnes, et si une
+      procuration change, par oui ou non. Ni montant, ni motif, ni aperçu du calcul, ni avertissement montré
+      au syndic. Cette lecture finit à la confirmation. (Décidé par délégation du PO)
+    - Elle ne change ni une personne, ni le lot, ni une part : une telle correction est refusée. Dite « sans
+      suite », elle n'attend plus rien. (Décidé par délégation du PO)
+    - Si aucun exercice clos n'est touché, il n'y a pas d'écriture corrective : les comptes ouverts se
+      recalculent. (Décidé par délégation du PO, à confirmer par un comptable)
     - Les bonnes dates tombent après la reprise, après le transfert précédent du lot et avant le suivant.
       Sinon, la correction est refusée. (Décidé par délégation du PO)
     - Tant qu'elle attend sa confirmation, aucun exercice ne se clôt et aucun transfert du même lot ne se
@@ -2375,7 +2497,9 @@ lots.
     accepté ; constat de Bruno dit sans suite par Claire, syndic après lui, accepté, et la clôture n'attend
     plus ; acte juste mais mauvaise fiche retenue, transfert rectificatif sur la même pièce, il vaut au jour
     du constat et 480,00 € de roulement changent de main ; lot sans titulaire, neuf ou né d'une correction,
-    constaté après une clôture, accepté ; seizième jour sans réponse complète, le retard se lit chez Bruno.
+    constaté après une clôture, accepté ; seizième jour sans réponse complète, le retard se lit chez Bruno ;
+    date corrigée alors que l'exercice est encore ouvert : aucune écriture corrective, les comptes ouverts
+    se recalculent ; trentième ouverture d'un lien en quinze minutes, acceptée, la suivante refusée.
   - `@security` : la personne qui a inscrit un constat, une version remplacée ou un constat sans suite de
     cette vente ne confirme pas, même si elle n'est plus syndic ; le lien donne ce dossier seul, expire, se
     révoque, et chaque ouverture est inscrite ; Sofia lit l'acte de vente, mais ni un relevé, ni une autre
@@ -2389,14 +2513,16 @@ lots.
     plus ni la pièce, ni les coordonnées de l'ancien constat, et Nadia et Paul ne voient pas qu'il a existé,
     constat sans suite et motif compris ; après une clôture, Nadia et Ida lisent le même exercice clos, et
     chacune sa seule ligne d'écriture ; Sofia ne confirme pas la correction d'une vente qu'elle a constatée,
-    ni n'en lit un montant ; la trace de l'avertissement ne se modifie ni ne se supprime ; le refus dit à
-    Sofia le jour de l'assemblée, sans son contenu ni aucune procuration ; Sofia ne corrige aucun titulaire
-    sans constat, ne confirme pas une correction pour un lot à elle, ni avec un code de plus de quinze
-    minutes ; après une correction, la personne remplacée n'ouvre plus l'ACP, ne lit que ses paiements et
-    son avoir dans « toutes mes données », et la bonne personne ne lit pas ces paiements ; avec un code de
-    plus de quinze minutes, Bruno ne constate ni vente, ni correction, d'une vente ou de titulaires, ni
-    « sans suite » ; lien expiré, retiré ou inconnu, la réponse est la même et ne nomme ni l'ACP, ni le lot,
-    ni une personne ; Lin ne voit pas le retard d'une vente.
+    ni n'en lit un montant, le motif, l'aperçu du calcul ou l'avertissement montré à Bruno, et ne relit plus
+    rien une fois la correction confirmée ; la trace de l'avertissement ne se modifie ni ne se supprime ; le
+    refus dit à Sofia le jour de l'assemblée, sans son contenu ni aucune procuration ; Sofia ne corrige
+    aucun titulaire sans constat, ne confirme pas une correction pour un lot à elle, ni avec un code de plus
+    de quinze minutes ; après une correction, la personne remplacée n'ouvre plus l'ACP, ne lit que ses
+    paiements et son avoir dans « toutes mes données », et la bonne personne ne lit pas ces paiements ; avec
+    un code de plus de quinze minutes, Bruno ne constate ni vente, ni correction, d'une vente ou de
+    titulaires, ni « sans suite » ; lien expiré, retiré ou inconnu, la réponse est la même et ne nomme ni
+    l'ACP, ni le lot, ni une personne ; Lin ne voit pas le retard d'une vente ; passé la limite
+    d'ouvertures, la réponse ne dit pas si le lien existe, et une autre origine ouvre encore le sien.
 
 #### FR-044 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,
@@ -2436,11 +2562,13 @@ lots.
       (FR-004). Le refus dit laquelle des trois raisons joue : un titre, y compris de représentant, une
       désignation comme mandataire d'un lot, ou un dossier à remettre. Il dit aussi quoi faire. (Décidé par
       délégation du PO, à confirmer par un juriste)
-    - **Dossier à remettre.** Un mandat de syndic échu n'est plus un titre en cours. Mais l'effacement
-      attend que Bruno déclare la remise du dossier (FR-042), même si Claire est déjà en fonction. (PO,
-      2026-12-27, à confirmer par l'ASBL avant toute donnée réelle) Le refus dit que l'effacement passera
-      une fois la remise déclarée. (Décidé par délégation du PO, à confirmer par un juriste) Pour une
-      société syndic, cela vaut pour la personne qui la représentait. (Déduit de T8)
+    - **Dossier à remettre.** Un mandat de syndic échu, révoqué ou terminé par une démission n'est plus un
+      titre en cours. Mais l'effacement attend que Bruno déclare la remise du dossier (FR-042), même si
+      Claire est déjà en fonction. (PO, 2026-12-27, à confirmer par l'ASBL avant toute donnée réelle) La fin
+      de sa lecture, après 90 jours, ne le libère pas non plus. Un syndic reconduit n'a plus de dossier à
+      remettre : son titre en cours retient l'effacement. (Décidé par délégation du PO) Le refus dit que
+      l'effacement passera une fois la remise déclarée. (Décidé par délégation du PO, à confirmer par un
+      juriste) Pour une société syndic, cela vaut pour la personne qui la représentait. (Déduit de T8)
     - Le demander est un geste sensible (FR-003). (Décidé par délégation du PO)
     - Réussi, il ferme aussitôt toutes les sessions de la personne, sur tous ses appareils. Ses liens, ses
       codes et son second facteur ne servent plus. Tout se fait d'un seul coup, et la réponse est la
@@ -2490,14 +2618,14 @@ lots.
   - `@happy` : lecture, correction ; nouveau courriel confirmé ; adresse corrigée par la personne, une fois
     son compte ouvert ; sauvegarde restaurée, journal rejoué, puis service rouvert ; Nadia, sans titre en
     cours, demande son effacement : la réponse s'affiche, et c'est la dernière ; Bruno, sans lot, mandat
-    échu et remise déclarée, demande le sien : il passe.
+    échu, révoqué ou terminé par une démission, et remise déclarée, demande le sien : il passe.
   - `@negative` : effacement par un copropriétaire en titre ; journal absent, illisible ou avec un rang
     manquant après une restauration, le rejeu échoue, le dit, et le service ne rouvre pas ; un geste de la
     commande est dans la liste et n'est pas confirmé : le service ne rouvre pas ; effacement refusé, les
     sessions restent ouvertes ; Nadia, sans titre en cours mais mandataire désignée du lot C2, demande son
     effacement : c'est refusé, et le refus dit qu'un autre mandataire est à désigner ; Bruno, sans lot,
-    mandat échu et dossier pas remis : c'est refusé, le refus nomme le dossier à remettre, et rien ne
-    change.
+    mandat échu, révoqué ou terminé par une démission, et dossier pas remis : c'est refusé, le refus nomme
+    le dossier à remettre, et rien ne change.
   - `@edge` : nom présent dans un PV, l'effacement passe et la réponse dit que ce nom reste, et pourquoi ;
     sauvegarde d'avant un effacement et d'avant une fermeture, les deux sont rejoués ; journal rejoué deux
     fois, même résultat ; adresse d'Omar corrigée après la sauvegarde, sa fiche est dans la liste, le
@@ -2520,10 +2648,11 @@ lots.
     « titre_en_cours », de même si ce titre commence le mois suivant ; ce titre clos, et le nouveau nommant
     une autre personne, l'effacement de Claire passe et celui de cette personne est refusé ; Bruno, sans
     lot, a son mandat de syndic échu : son effacement est refusé, même une fois Claire en fonction, puis
-    passe dès la remise déclarée, au trente-cinquième jour comme au dixième ; Claire représentait la société
-    dont le mandat est échu : même refus, jusqu'à la remise ; Nadia, effacée, achète un autre lot : Sofia
-    l'inscrit de nouveau, avec le même courriel, c'est accepté, et « toutes mes données » ne montre rien
-    d'avant l'effacement.
+    passe dès la remise déclarée, au trente-cinquième jour comme au dixième ; au quatre-vingt-onzième jour
+    sans remise, il est encore refusé ; Bruno reconduit, le refus nomme le titre en cours ; Claire
+    représentait la société dont le mandat est échu : même refus, jusqu'à la remise ; Nadia, effacée, achète
+    un autre lot : Sofia l'inscrit de nouveau, avec le même courriel, c'est accepté, et « toutes mes
+    données » ne montre rien d'avant l'effacement.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; un courriel non confirmé ne
     remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
     restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; un
@@ -2533,8 +2662,8 @@ lots.
     ni nom, ni courriel, ni adresse, ni motif, ni contenu de pièce ; demander son effacement avec un code de
     plus de quinze minutes est refusé et rien ne change ; après un effacement, une seconde session, un
     ancien lien et un ancien code sont refusés ; la recherche du nom de Nadia, effacée, ne rend pas sa
-    fiche ; le refus fait à Bruno ne dit rien du contenu du dossier, ni rien de postérieur à la fin de son
-    mandat.
+    fiche ; le refus fait à Bruno ne dit rien du contenu du dossier, au jour 91 comme avant, ni rien de
+    postérieur à la fin de son mandat.
 
 #### FR-046 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu de ce qui change qui peut
@@ -2720,8 +2849,12 @@ lots.
     - La commande reçoit l'adresse postale, vérifiée avec l'identité. Elle l'inscrit dans la fiche et
       efface le téléphone. L'exploitant poste lui-même l'avis sur papier, à cette adresse.
     - Les liens de vente créés sous cet accès sont retirés aussi (FR-043).
-    - Elle liste à l'exploitant les délégations et les changements de compte bancaire faits sous cet
-      accès, à relire. Elle ne les annule pas.
+    - Elle liste à l'exploitant les délégations et les changements de compte bancaire faits sous cet accès,
+      à relire. Elle ne les annule pas. La liste part de l'ouverture de l'accès.
+    - **Ouverture d'un accès** : le moment où le lien d'activation est utilisé et où le compte s'ouvre. Il
+      s'inscrit une seule fois. Mot de passe reposé, second facteur refait, courriel changé ou titre inscrit
+      ne le changent pas. L'accès fermé, la liste est donnée, puis ce moment s'efface. Un accès rouvert en a
+      un nouveau. S'il manque, la liste prend tout, et le dit. (Décidé par délégation du PO)
     - Après une restauration, la fermeture est rejouée (FR-045).
     - La fiche revient sans courriel. Sofia peut ensuite en saisir un autre (FR-002). Pour
       l'unique administratrice, la commande de création se relance, comme ci-dessus.
@@ -2802,23 +2935,25 @@ lots.
     prévenance ne part ; création relancée après un ajout pas encore activé, le courriel de la fiche visée
     est remplacé, l'ancien lien est refusé, et aucune autre fiche n'est créée ; Nadia, copropriétaire,
     devient administratrice, sa fiche reste la seule ; Bruno avait confié une délégation et changé le compte
-    de l'ACP, la commande les liste, et les deux restent ; Bruno n'en a fait aucun, la liste est vide et le
-    dit ; pièce qui prouve un titre, effacée : le titre reste et cite une pièce retirée, puis une nouvelle
-    pièce se dépose ; nom d'Omar corrigé, le PV du 12 mars garde le nom d'alors ; Omar n'a aucun titre, lui
-    seul est prévenu ; trace présente à cinq ans, supprimée le lendemain ; Rosa, compte ouvert, ne peut plus
-    y entrer : accès fermé avec l'adresse vérifiée, puis ajoutée de nouveau avec un autre courriel, sur la
-    même fiche.
+    de l'ACP, la commande les liste, et les deux restent ; mot de passe de Bruno reposé entre les deux, la
+    liste les porte encore ; accès de Bruno fermé, rouvert, puis fermé de nouveau, la seconde liste part de
+    la réouverture ; moment d'ouverture absent, la liste prend tout et le dit ; Bruno n'en a fait aucun, la
+    liste est vide et le dit ; pièce qui prouve un titre, effacée : le titre reste et cite une pièce
+    retirée, puis une nouvelle pièce se dépose ; nom d'Omar corrigé, le PV du 12 mars garde le nom d'alors ;
+    Omar n'a aucun titre, lui seul est prévenu ; trace présente à cinq ans, supprimée le lendemain ; Rosa,
+    compte ouvert, ne peut plus y entrer : accès fermé avec l'adresse vérifiée, puis ajoutée de nouveau avec
+    un autre courriel, sur la même fiche.
   - `@security` : aucune route ne crée une administratrice, ni ne retire le second facteur d'une autre
     personne ; un serveur neuf refuse toute connexion ; Sofia ne peut pas agir avec le seul mot de passe ;
-    les sessions ouvertes de Bruno sont refusées aussitôt ; la commande n'affiche ni mot de passe, ni
-    secret, et le journal ne contient ni nom, ni courriel, ni lien ; après une fermeture, les sessions, le
-    mot de passe, le second facteur, les codes de secours et les liens d'avant sont refusés ; l'accord
-    d'avant ne vaut plus, même une fois le nouveau courriel confirmé : la convocation suivante part en
-    recommandé ; aucune route ne ferme l'accès d'une autre personne ; la trace ne contient pas le
+    les sessions ouvertes de Bruno sont refusées dès la demande suivante ; la commande n'affiche ni mot de
+    passe, ni secret, et le journal ne contient ni nom, ni courriel, ni lien ; après une fermeture, les
+    sessions, le mot de passe, le second facteur, les codes de secours et les liens d'avant sont refusés ;
+    l'accord d'avant ne vaut plus, même une fois le nouveau courriel confirmé : la convocation suivante part
+    en recommandé ; aucune route ne ferme l'accès d'une autre personne ; la trace ne contient pas le
     courriel ; après une fermeture, un lien de vente créé par Bruno est refusé, celui de Claire sert
     encore ; la liste donnée à l'exploitant ne montre ni IBAN, ni nom ; ni la trace ni le journal ne
-    contiennent l'adresse, l'ancien nom ou le nouveau, ni le contenu d'une pièce ; aucune route n'efface
-    une pièce ni ne corrige un nom, ni ne change le courriel ou l'adresse d'une autre administratrice ; le
+    contiennent l'adresse, l'ancien nom ou le nouveau, ni le contenu d'une pièce ; aucune route n'efface une
+    pièce ni ne corrige un nom, ni ne change le courriel ou l'adresse d'une autre administratrice ; le
     contenu effacé ne s'ouvre plus, pour aucun titre ; corriger un nom ne change ni un titre, ni un lot, ni
     un solde.
 
@@ -2829,8 +2964,10 @@ lots.
 | Performance | 95 % des lectures sous 300 ms, pour 100 ACP de 19 lots et cinq ans d'histoire `[hypothèse à valider]` | Mesure sur base remplie |
 | Sobriété | Application sous 128 Mo de mémoire au repos. Page sous 300 Ko, hors pièces `[hypothèse à valider]` | Mesure en CI |
 | Taille des réponses | 1 000 000 octets au plus par réponse, avant compression, fichiers des pièces exclus. Au-delà, la liste passe en pages : on ne relève pas le chiffre pour verdir `[hypothèse à valider]` | Gate `mesure`, construit en 3.5, rejoué quand la base s'enrichit |
-| Débit | 300 demandes par minute et par personne, 1 200 par ACP. Au-delà, refus 429, sans effet sur les autres `[hypothèse à valider]` | Tests de sécurité |
-| Quota | 5 000 000 000 octets de pièces par ACP (FR-040) `[hypothèse à valider]` | Tests de sécurité |
+| Débit | 300 demandes par minute et par personne, 1 200 par ACP. Au-delà, refus 429, sans effet sur les autres. Dès 960 pour une ACP, seules passent les personnes qui lui ont fait moins de 60 demandes dans la minute `[hypothèse à valider]` | Tests de sécurité |
+| Essais par origine | Par quinze minutes : 30 ouvertures d'un lien d'activation, 30 ouvertures d'un lien de vente, chaque route à part (FR-002, FR-043) ; mot de passe oublié, 30 par origine et 5 par courriel. Au-delà, refus 429 `[hypothèse à valider]` | Tests de sécurité |
+| Quota | 5 000 000 000 octets de pièces par ACP, 500 000 000 par personne. Le dernier milliard est gardé au syndic en fonction et à qui tient une séance (FR-040) `[hypothèse à valider]` | Tests de sécurité |
+| Accès fermé | Aucun délai : toute session de la personne est refusée dès sa demande suivante (FR-050). De même après un effacement ou un nouveau mot de passe (FR-045, FR-003) | Tests de sécurité |
 | Séparation | Refus dans l'application **et** dans la base | Tests de sécurité sur chaque route |
 | Authentification | Second facteur pour administratrice, syndic et tout titre qui valide, paie ou appelle. Mot de passe de quinze caractères au moins. Session révocable | Tests du squelette, puis scénarios |
 | Confidentialité | Données d'une personne chiffrées par sa clé. Journaux sans donnée personnelle | Contrôle des journaux et de la base |
@@ -2840,7 +2977,7 @@ lots.
 | Exploitation par Sluis | Image unique, migrations séparées, point de santé, configuration par variables | Contrat de Sluis vérifié |
 | Transmission | Un développeur neuf lance tout avec une commande | Essai par une autre personne |
 
-Les chiffres de taille, de débit et de quota sont des chiffres de départ, décidés par délégation du PO. Ils
+Les chiffres de taille, de débit, d'essais et de quota sont des chiffres de départ, décidés par délégation du PO. Ils
 se revoient à la première mesure.
 
 ## 8. Écrans
@@ -2966,7 +3103,7 @@ Le fichier [koprogo.openapi.json](../../openapi/koprogo.openapi.json) fait foi. 
 | Annonce, Échéance | `annonces`, calculée | |
 | Reprise | `reprises` | Situation de départ, datée, avec les charges ordinaires connues |
 | Geste du serveur | `gestes_du_serveur` | Hors de toute ACP. Ajout seul, non signé : geste, identifiant de la personne ou de la pièce, moment, motif (FR-050) |
-| Geste sur une fiche | `gestes_sur_les_fiches` | Hors de toute ACP. Ajout seul : geste, identifiants, moment, motif (FR-002). Gardé cinq ans, comme `gestes_du_serveur` |
+| Geste sur une fiche | `gestes_sur_les_fiches` | Hors de toute ACP. Ajout seul : geste, identifiants, moment, motif, homonymes montrés avant une inscription (FR-002). Gardé cinq ans, comme `gestes_du_serveur` |
 | Journal des gestes | `journal_des_gestes` | Table technique, hors de toute ACP. Ajout seul : rang, geste, identifiants, moment, jamais le contenu ni le motif (FR-045, FR-050). Porte aussi chaque lecture de la pièce d'un acte de base à valider (FR-011). Copie gardée hors de la machine. Gardé cinq ans. [Architecture, § 9 bis](architecture.md#9-bis-la-commande-du-serveur), [ADR 0071](../adr/0071-livraison-a-sluis.md#second-amendement-du-2026-12-25) |
 | Entrée de preuve | `audit_entrees` | Forme donnée par Kongruenz |
 
@@ -3080,8 +3217,11 @@ dans le modèle, sans relecture d'un professionnel. Les autres restent ouvertes.
   (FR-045, A5, B3). La fin de la désignation est en B.
 - **Question 50** : représenter une société dans un titre retient l'effacement, et compte pour prévenir une
   ACP d'un second facteur retiré, d'un accès fermé ou d'un nom corrigé (FR-045, FR-050, A5, S5, T8).
-- **Question 51** : l'effacement des données d'un syndic échu attend la remise du dossier (FR-045, A5, M3).
-- **Les autres questions du groupe C** se lisent dans le modèle : 3, 11, 15, 18 et 34.
+- **Question 51** : l'effacement des données de tout syndic sortant attend la remise du dossier (FR-045, A5,
+  M3).
+- **Question 3** : tout syndic sortant lit le dossier 90 jours après la fin de son mandat, pas au-delà
+  (FR-042, M3).
+- **Les autres questions du groupe C** se lisent dans le modèle : 11, 15, 18 et 34.
 
 ### Questions de comptes
 

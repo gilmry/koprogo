@@ -51,3 +51,30 @@
 
 - FR-024 : le modèle, G17, ne dit toujours pas qu'un PV corrigé se rédige et se signe de nouveau. Rien n'est écrit, le point est signalé.
 - Contrat, architecture, ADR, sécurité, maquette et stories : aux rôles suivants. Le résultat du gate est dans le compte rendu. Rien n'est poussé.
+
+## Troisième passe : le modèle corrigé après la passe sécurité
+
+- **Autorisé par** : la session principale. Base : `fd9b8df1`
+
+### Fait
+
+- [PRD](../conception/prd.md) : FR-002, 003, 004, 008, 023, 024, 034, 035, 040, 042, 043, 045 et 050, avec leurs tests ; sections 3, 4, 7, 10
+  et 12. Chaque FR garde ses quatre classes de critères.
+- [Matrice](../conception/matrice-des-roles.md) : syndic sortant avant et après le jour 90, syndic reconduit, jour et convocateur, homonymes, vente
+  corrigée. Aucune case d'une table d'API ne change.
+- [Normes](../domaine/normes.md), section 7 : 68 questions, et les deux recherches de l'Analyste. `PROJET.md` : étape réelle, livrables, attentes.
+
+### Décidé par le PO, le 27 décembre
+
+- Tout syndic sortant lit le dossier 90 jours, peut toujours déclarer la remise, et son effacement l'attend.
+
+### Décidé par délégation du PO
+
+- Le reste vient du modèle et de `securite.md`, sans règle ajoutée. Une précision au PRD, section 7 : un accès fermé coupe les sessions dès la
+  demande suivante, sans délai.
+
+### Pas fait
+
+- Contrat, architecture, ADR, stories et maquette : aux rôles suivants. Le catalogue de mutants n'est pas touché.
+- `ROADMAP.md` dit encore 28 exigences et le PASS du 26 décembre. Hors de la demande, signalé.
+- Le résultat du gate est dans le compte rendu. Rien n'est poussé.

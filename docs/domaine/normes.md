@@ -276,8 +276,8 @@ L'ancien KoproGo portait un registre légal recopié, jamais relu contre la sour
 
 ## 7. Recherches du 27 décembre 2026
 
-Recherches sur le web pour les 67 questions du [modèle](modele-de-domaine.md#13-questions-de-droit), groupées par
-thème : une question sans résultat n'a pas toujours eu sa propre recherche. Aucun professionnel ne les a relues.
+Recherches sur le web pour les 68 questions du [modèle](modele-de-domaine.md#13-questions-de-droit), 52 de droit et 16 de
+comptes, groupées par thème : une question sans résultat n'a pas toujours eu sa propre recherche. Aucun professionnel ne les a relues.
 La force va de la plus grande à la plus faible : loi, Cour de cassation, juge de paix, autorité et doctrine, pratique.
 « Document lié » veut dire : la recherche donne le lien, sans dire si le document a été lu en entier. À relire avant
 de s'appuyer dessus.
@@ -289,6 +289,7 @@ de s'appuyer dessus.
 | Erreur de calcul | Elle peut se corriger après les quatre mois | [Doctrine, G. Carnoy, 22 décembre 2024](https://gillescarnoy.be/2024/12/22/charges-de-copropriete-pas-de-nullite-sans-annulation/) | Document lié |
 | Statuts modifiés sans acte de notaire | Le vote lie les copropriétaires du moment. Le produit calcule sur l'acte inscrit et avertit tant qu'il manque (B2, question 52) | [Cass., 12 janvier et 2 mai 2024](https://www.theoma.be/blog/statutenwijziging-zonder-notaris/) | Par commentaire |
 | Mandat de syndic échu | Le syndic ne peut plus agir. Une assemblée qu'il avait convoquée a été annulée | [Juges de paix, Etterbeek, 10 juin 2015, et Bruges, 16 janvier 2023](https://copropriete-ejuris.be/fin-du-mandat-rupture-revocation-demission/) | Par résumé |
+| Représentant d'une société | Une société membre d'un organe d'administration, ou chargée de la gestion journalière, nomme un représentant permanent. Il ne se révoque qu'en nommant son successeur en même temps. Rien trouvé qui l'étende au syndic d'une ACP | [Loi, Code des sociétés et des associations, article 2:55](https://ibr-ire.be/docs/default-source/fr/Documents/actualites/nouveau-CSA/Nouveau-CSA-compilation-textes.pdf) | Dans une compilation de l'IBR |
 | Convocation, quorum et PV | Convocation par un candidat syndic non copropriétaire : irrégulière. Quorum absent du PV : annulable | [Juges de paix](https://copropriete-ejuris.be/assemblee-generale-des-coproprietaires/) | Par résumé |
 | Délai pour payer | Il vient des statuts ou de l'assemblée. Prescription : cinq ans | [Juge de paix, Molenbeek, 8 mai 2024](https://copropriete-ejuris.be/paiement-des-charges-communes/) | Par résumé |
 | Mandat de plus de trois ans | Trois ans au plus, renouvellement exprès (3.89 § 1er). Le mandat ne se prolonge donc pas jusqu'à l'assemblée suivante | [Chambre de discipline des agents immobiliers, 2022](https://www.biv.be/discipline-verdict/13103) | Document lié |
@@ -303,5 +304,5 @@ de s'appuyer dessus.
 
 **Cherché le 27/12/2026, rien trouvé qui tranche** :
 
-- droit : questions 3, 6, 7, 18, 19, 21, 28, 33, 34, 37, 41, 47 et 50 du modèle ;
+- droit : questions 3 (fin de l'accès d'un syndic sortant, cherchée une seconde fois : aucune source belge), 6, 7, 18, 19, 21, 28, 33, 34, 37, 41, 47 et 50 du modèle ;
 - comptes : questions 3, 4, 11, 12 et 13.
