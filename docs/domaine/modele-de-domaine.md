@@ -416,6 +416,10 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     journal. (Gardé par le PO le 2026-12-26)
   - Un copropriétaire qui convoque au titre du cinquième des quotités (M7), ou après une requête (G3), passe
     par la liste des participants (B9). (Décidé par délégation du PO)
+  - **Sur le papier.** Sans syndic, la convocation postée dit qui a convoqué, et que cette personne a lu l'adresse pour
+    l'envoyer. Qui n'a pas de compte ne lirait pas la trace. (Décidé par délégation du PO)
+  - **Observations des occupants.** La personne qui a convoqué les note à l'ouverture, comme toute personne qui tient la
+    séance, et aux mêmes conditions (G21). (Décidé par délégation du PO)
 - **M8.** Un syndic provisoire désigné par un juge est inscrit sur présentation du jugement. (PO) Seul le
   juge le révoque. (Loi, 3.89 § 7) Révoqué par l'assemblée, il garde son titre : l'inscription est refusée (cas 1).
   (PO, 2026-12-27) Son titre dit sa mission. (Proposé)
@@ -869,6 +873,9 @@ s'ajoute dans l'exercice ouvert (C19).
     sans ces voix. (PO, 2026-12-27) Cela vaut pour un prestataire, pour un lot suspendu (B3) et pour une procuration
     donnée au syndic (G8). Le PV nomme ces votes à part. L'avertissement s'affiche seulement si les deux résultats
     diffèrent. (Décidé par délégation du PO, à confirmer par un juriste : question 55)
+  - **Ce que le PV en dit.** Le nom ou le lot, les voix écartées et la règle. Jamais le sens du vote s'il est « pour ». Un
+    vote contre ou une abstention se nomme comme les autres (G12). (Décidé par délégation du PO, à confirmer par un
+    juriste : question 55)
   - **Exemple.** Aux Tilleuls, le contrat de Nadia, à la majorité absolue. Bruno, 190, et Nadia, 160, votent pour. Paul,
     160, et Omar, 150, votent contre. Avec Nadia, 350 contre 310. Sans elle, 190 contre 310 : le calcul dit « refusé ».
     Si le PV signé dit « adopté », G9 s'applique.
@@ -932,10 +939,20 @@ s'ajoute dans l'exercice ouvert (C19).
   demande un acte authentique. Le syndic en dresse le PV. (Loi, 3.87 § 11)
 - **G21.** Le syndic fait connaître par affichage la date de l'assemblée aux occupants
   sans droit de vote. Leurs observations sont lues à l'assemblée. (Loi, 3.89 § 5, 6°)
+  - **Lesquelles.** Des demandes ou observations écrites, sur les parties communes. (Loi, 3.89 § 5, 6°)
   - **Observations notées.** La personne qui tient la séance note à l'ouverture celles qu'elle a reçues, et l'écran de la
-    séance les montre pour qu'elles soient lues. Une observation n'est ni un point, ni un vote : elle ne change ni
+    séance les lui montre pour qu'elles soient lues. Une observation n'est ni un point, ni un vote : elle ne change ni
     l'ordre du jour, ni le quorum, ni un résultat. Sans observation, la séance s'ouvre de même. (Décidé par délégation
     du PO)
+  - **Qui les lit.** La personne qui tient la séance, jusqu'au PV transmis. Ensuite, personne. (Décidé par délégation du
+    PO, à confirmer par l'ASBL)
+  - **Combien de temps.** Le texte s'efface quatre mois après l'assemblée, ou à la fin du procès si une de ses décisions
+    est attaquée (G15). Effacé, il ne revient pas dans une lecture à une date passée (A4). (Décidé par délégation du PO,
+    à confirmer par l'ASBL : question 61)
+  - **Hors de l'acte.** Il n'entre ni dans le PV, ni dans le contenu haché d'un acte : l'effacer ne change aucun acte
+    validé (A1) et ne rompt aucune preuve. (Décidé par délégation du PO)
+  - **Conseil sous le champ** : écrire le fait et l'endroit, ne nommer ni l'occupant, ni un voisin, et ne rien écrire
+    sur la santé, une dette ou une plainte. Ce n'est pas un avertissement. (Décidé par délégation du PO)
 - **G22.** À l'assemblée ordinaire, le syndic remet une évaluation des contrats
   réguliers, et le conseil, s'il existe, son rapport. (Loi, 3.89 § 5, 12° ; 3.90 § 4)
 
@@ -2268,6 +2285,8 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
     Peut-on écarter ses voix du calcul, ou faut-il un juge ? (G11, B3, G8)
     - **B.** Le résultat du vote en dépend.
     - **Avertir.** La loi interdit ce vote (3.87 §§ 1er, 7 et 9). Elle ne dit pas ce que deviennent les voix émises.
+      Le PV peut-il nommer qui a voté sans droit ? La loi n'y fait nommer que les votes contre et les abstentions
+      (3.87 § 10).
 56. Une personne a plus de trois procurations et dépasse 10 % des voix. Laquelle écarter ? (G8)
     - **B.** Le résultat du vote en dépend.
     - **Avertir.** Le texte fixe la limite (3.87 § 7), pas la suite. Aucune décision trouvée.
@@ -2292,12 +2311,12 @@ personne qui
     - **C.** C'est un devoir envers la personne.
     - **Aide.** Délai : un mois au plus (RGPD, article 14, § 3). Le moyen attend le PO (P-1), les textes et la remise du
       papier attendent l'ASBL (DPO-13).
-61. Combien de temps garder la fiche d'une personne qui n'a plus de titre, les annonces, et la trace des lectures ?
-    L'effacer d'office ? (A5, S4, B9)
+61. Combien de temps garder la fiche d'une personne qui n'a plus de titre, les annonces, la trace des lectures, et les
+    observations des occupants ? Les effacer d'office ? (A5, S4, B9, G21)
     - **C.** C'est une durée de garde.
     - **Aide.** Aucune durée légale trouvée. La fiche des données personnelles propose cinq ans au plus. Elle
-      attend le PO
-      (P-3) et l'ASBL (DPO-10).
+      attend le PO (P-3) et l'ASBL (DPO-10). Pour les observations, quatre mois après l'assemblée ou la fin du procès :
+      décidé par délégation du PO, l'ASBL le confirme (G21).
 62. Que deviennent les données d'une ACP qui quitte KoproGo, qui se dissout, ou si le service s'arrête ? (B10)
     - **C.** Rendre et effacer les données est un devoir de qui les traite pour l'ACP.
     - **Aide.** Rendre ou effacer, au choix de l'ACP, sauf garde légale (RGPD, article 28, § 3, g). Livres d'une ACP
