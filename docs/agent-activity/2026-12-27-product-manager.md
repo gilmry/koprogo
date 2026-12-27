@@ -176,3 +176,14 @@
 - **FR-041** : le contenu d'un acte se vérifie dans KoproGo. La signature du troisième amendement de l'ADR 0067 est attendue du PO.
 - **FR-045** : le cas se lit encore après le PV transmis (§ 13, règle 7).
 - Modèle, contrat et stories ne changent pas. Rien n'est poussé.
+
+## Douzième passe : révocation du syndic, litiges corrigés, observations
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `6259dc51`
+- **FR-004** : une décision « sans quorum » ou « adoptée selon le PV » peut mettre fin au mandat du syndic en place (PO, 2026-12-27) ; les détails
+  sont décidés par délégation (T10). FR-006, FR-022, FR-024 et questions 54 et 57 suivent.
+- **FR-021 et question 61** : observations effacées au PV transmis, au plus tard quatre mois après l'assemblée (G21).
+- **FR-026, FR-027, FR-035** : issue, jugement corrigé, recours, litige corrigé, charges d'avant le jugement (A7, C14, C15, C19).
+- **FR-040, FR-043, FR-046, section 3** : ce que la partie adverse et le dossier de vente ne montrent pas (C15).
+- **FR-041** : ce que « intacte » prouve, et ce que la preuve dit de la dernière entrée.
+- Modèle, contrat et stories ne changent pas. Rien n'est poussé.
