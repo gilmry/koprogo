@@ -3,7 +3,7 @@
   "info": {
     "title": "KoproGo",
     "version": "0.1.0",
-    "description": "Contrat de la 0.1.0 : ACP de moins de vingt lots. Toutes les données sont fictives. Un objet absent et un objet d'une autre ACP donnent la même réponse 404. Tout champ inconnu est refusé. Tout ce qui s'envoie a une borne : textes, listes, nombres. Les réponses composées par le serveur n'en ont pas, sauf les pages, de cent éléments au plus ; leur taille est mesurée, 1 000 000 octets au plus avant compression, hors fichiers. Une demande qui écrit et qui vient d'une autre origine que KoproGo est refusée sur toutes les routes, 403 « origine_refusee », avant de lire la session. Une demande envoyée trop lentement reçoit 408, trop grande 413, dans un autre format que celui de la route 415. KoproGo avertit et exécute ; il ne refuse que dans les cinq cas de « x-cas-de-refus ». Un acte qui avertit répond d'abord 409 « avertissement_a_lire », et n'inscrit rien. La même demande, avec la même clé et « avertissement_lu », l'inscrit. Tant que rien n'est inscrit, la clé d'idempotence reste neuve. Aucune route ne reçoit une adresse où revenir après la connexion.",
+    "description": "Contrat de la 0.1.0 : ACP de moins de vingt lots. Toutes les données sont fictives. Un objet absent et un objet d'une autre ACP donnent la même réponse 404. Tout champ inconnu est refusé. Tout ce qui s'envoie a une borne : textes, listes, nombres. Les réponses composées par le serveur n'en ont pas, sauf les pages, de cent éléments au plus ; leur taille est mesurée, 1 000 000 octets au plus avant compression, hors fichiers. Une demande qui écrit et qui vient d'une autre origine que KoproGo est refusée sur toutes les routes, 403 « origine_refusee », avant de lire la session. Une demande envoyée trop lentement reçoit 408, trop grande 413, dans un autre format que celui de la route 415. KoproGo avertit et exécute ; il ne refuse que dans les cinq cas de « x-cas-de-refus ». Un acte qui avertit répond d'abord 409 « avertissement_a_lire », et n'inscrit rien. La même demande, avec la même clé et « avertissement_lu », l'inscrit. Une demande changée entre les deux envois est à relire. Tant que rien n'est inscrit, la clé d'idempotence reste neuve. Aucune route ne reçoit une adresse où revenir après la connexion.",
     "license": {
       "name": "AGPL-3.0-only",
       "identifier": "AGPL-3.0-only"
@@ -1461,7 +1461,7 @@
           "Titres et accès"
         ],
         "summary": "Demander l'effacement de ma fiche",
-        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien. « Réussi » se répond une fois l'effacement sûr de survivre à une panne. Si cette attente échoue : 503, avec sa propre phrase. Un titre en cours ou à venir le retient, une fonction de représentant aussi, comme une désignation de mandataire d'un lot, même sans en être titulaire (A5, B3). Un mandat de syndic fini n'est plus un titre en cours, qu'il soit échu, révoqué ou terminé par une démission. Mais l'effacement attend alors que le syndic sortant ait remis le dossier de l'ACP, même si le suivant est en fonction : raison « dossier_a_remettre ». Pour une société, cela vaut pour la personne qui la représentait. Cette raison existe tant qu'une passation est ouverte au nom du sortant, donc tant que « /remise » lui est ouverte, et jamais autrement. Une fois la remise complète déclarée, l'effacement passe (A5, M6). Chaque refus dit la raison, l'événement qui y met fin, quoi faire, et les deux recours : l'Autorité de protection des données, et le juge.",
+        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien. « Réussi » se répond une fois l'effacement sûr de survivre à une panne. Si cette attente échoue : 503, avec sa propre phrase. Un titre en cours ou à venir le retient, une fonction de représentant aussi, comme une désignation de mandataire d'un lot, même sans en être titulaire (A5, B3). Un mandat de syndic fini n'est plus un titre en cours, qu'il soit échu, révoqué ou terminé par une démission. Mais l'effacement attend alors la remise complète du dossier de l'ACP par le syndic sortant : une pièce ou une explication pour chaque élément, même si le suivant est en fonction : raison « dossier_a_remettre ». Pour une société, cela vaut pour la personne qui la représentait. Cette raison existe tant que la remise du sortant n'est pas complète, donc tant que « /remise » lui est ouverte, et jamais autrement. Une fois la remise complète, l'effacement passe (A5, M6). Le motif reste exigé, en attente de la réponse du PO (P-6). Chaque refus dit la raison, l'événement qui y met fin, quoi faire, et les deux recours : l'Autorité de protection des données, et le juge.",
         "x-exigences": [
           "FR-045"
         ],
@@ -1565,12 +1565,12 @@
                     }
                   },
                   "dossier_a_remettre": {
-                    "summary": "Le mandat de syndic est fini, échu, révoqué ou démissionné, et le dossier n'est pas remis",
+                    "summary": "Le mandat de syndic est fini, échu, révoqué ou démissionné, et la remise du dossier n'est pas complète",
                     "value": {
                       "code": "regle_non_respectee",
                       "raison": "dossier_a_remettre",
-                      "message": "Un dossier reste à remettre pour une de vos ACP. Rien n'est effacé.",
-                      "action": "Déclarez la remise du dossier, puis recommencez : l'effacement passera. Vous pouvez aussi vous plaindre à l'Autorité de protection des données, ou saisir un juge.",
+                      "message": "La remise d'un dossier n'est pas complète pour une de vos ACP. Rien n'est effacé.",
+                      "action": "Remettez le dossier complet, avec une pièce ou une explication pour chaque élément, puis recommencez : l'effacement passera. Vous pouvez aussi vous plaindre à l'Autorité de protection des données, ou saisir un juge.",
                       "regle": "A5"
                     }
                   }
@@ -5230,7 +5230,7 @@
           "Statuts et lots"
         ],
         "summary": "Figer un acte de base",
-        "description": "Si l'acte modificatif cite une décision antérieure, tous les copropriétaires sont prévenus dans la même transaction (A8). Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2). Avant ce titre, une administratrice écrit et valide seule. Si toutes y ont touché, l'une en écrit un nouveau et une autre le valide (B2). Valider un acte de base est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Corriger une erreur de saisie qui change les quotités peut faire naître une écriture corrective : une par exercice clos touché, et une pour la part de réserve et les frais extraordinaires déjà appelés dans un exercice ouvert. Le serveur les calcule seul, et cette route ne rend aucun montant (B2, C19).",
+        "description": "Si l'acte modificatif cite une décision antérieure, tous les copropriétaires sont prévenus dans la même transaction (A8). Après le premier titre de syndic, tout acte de base est validé par une autre personne que celle qui a écrit ou corrigé son brouillon, même pour la seule date d'effet (B2). Avant ce titre, une administratrice écrit et valide seule. Si toutes y ont touché, l'une en écrit un nouveau et une autre le valide (B2). Valider un acte de base est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Corriger une erreur de saisie qui change les quotités peut faire naître une écriture corrective : une par exercice clos touché, et une pour la part de réserve et les frais extraordinaires déjà appelés dans un exercice ouvert. Le serveur les calcule seul, et cette route ne rend aucun montant (B2, C19). L'avertissement ne dit ni l'année, ni la réserve, ni un montant : le titre qui valide n'ouvre pas les comptes.",
         "x-exigences": [
           "FR-011",
           "FR-012",
@@ -5345,7 +5345,7 @@
                     }
                   },
                   "quotites_corrigees": {
-                    "summary": "L'acte ne cite aucun fondement, et une année est déjà fermée",
+                    "summary": "L'acte ne cite aucun fondement, et les anciennes quotités ont déjà servi",
                     "value": {
                       "code": "avertissement_a_lire",
                       "raison": "quotites_corrigees",
@@ -5360,8 +5360,8 @@
                             "phrase": "Rien ne dit ce qui fonde cet acte. Les nouvelles quotités peuvent être contestées."
                           },
                           {
-                            "situation": "exercice_clos",
-                            "phrase": "Une année est déjà fermée avec les anciennes quotités. Elle ne change pas, et la différence peut être contestée."
+                            "situation": "quotites_deja_utilisees",
+                            "phrase": "Les anciennes quotités ont déjà servi à des calculs. Une écriture les corrigera, et elle peut être contestée."
                           }
                         ],
                         "empreinte": "113424ff403e10a03a745cb74012a868863fbee429797ba5eb04954013bf67e8"
@@ -19796,6 +19796,31 @@
                         "litiges"
                       ]
                     }
+                  },
+                  "remise_incomplete": {
+                    "summary": "Autre cas : Bruno, après sa remise incomplète, relit ce qui manque encore",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
+                      "echeance": "2027-04-30",
+                      "remise_le": "2027-04-20T10:00:00+02:00",
+                      "en_retard": false,
+                      "etat": "remise",
+                      "manquants": [
+                        "litiges"
+                      ],
+                      "avertissements": [
+                        {
+                          "cas": "remise",
+                          "situations": [
+                            {
+                              "situation": "element_a_expliquer",
+                              "phrase": "Rien n'est joint ni expliqué pour : les litiges. Le syndic suivant peut vous les réclamer."
+                            }
+                          ],
+                          "lu_le": "2027-04-20T10:00:00+02:00"
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -19883,7 +19908,7 @@
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ],
-        "description": "L'identifiant se lit dans « /acps/{acp} » pour l'ACP, dans « /moi » pour le syndic sortant. Le syndic sortant lit la passation entière jusqu'au quatre-vingt-dixième jour après son dernier jour, puis seulement la sorte de ce qui manque et la date limite. Un successeur n'y change rien. Une fois la remise déclarée, il ne lit plus rien à ce titre (T3, M3, M6)."
+        "description": "L'identifiant se lit dans « /acps/{acp} » pour l'ACP, dans « /moi » pour le syndic sortant. Le syndic sortant lit la passation entière jusqu'au quatre-vingt-dixième jour après son dernier jour, puis seulement la sorte de ce qui manque et la date limite. Un successeur n'y change rien. La remise déclarée ferme la lecture du dossier. Incomplète, elle laisse lire la sorte de ce qui manque encore, jusqu'à la remise complète. Ensuite, il ne lit plus rien à ce titre (T3, M3, M6)."
       }
     },
     "/api/v1/acps/{acp}/passations/{passation}/remise": {
@@ -20197,6 +20222,29 @@
                         }
                       ]
                     }
+                  },
+                  "completee": {
+                    "summary": "Autre cas : la remise incomplète est complétée, et plus rien ne manque",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
+                      "echeance": "2027-04-30",
+                      "remise_le": "2027-04-20T10:00:00+02:00",
+                      "en_retard": false,
+                      "etat": "remise",
+                      "manquants": [],
+                      "avertissements": [
+                        {
+                          "cas": "remise",
+                          "situations": [
+                            {
+                              "situation": "element_a_expliquer",
+                              "phrase": "Rien n'est joint ni expliqué pour : les litiges. Le syndic suivant peut vous les réclamer."
+                            }
+                          ],
+                          "lu_le": "2027-04-20T10:00:00+02:00"
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -20418,12 +20466,24 @@
                     ],
                     "avertissement_lu": "dfd81759f26f2ad498b946627e1a6a2d103b406527350ca2b18e71a48e89fd5f"
                   }
+                },
+                "completee": {
+                  "summary": "Autre cas : Bruno explique ce qui manquait à sa remise",
+                  "value": {
+                    "elements": [
+                      {
+                        "element": "litiges",
+                        "pieces": [],
+                        "explication": "Aucun litige en cours."
+                      }
+                    ]
+                  }
                 }
               }
             }
           }
         },
-        "description": "Si un élément n'a ni pièce ni explication, un avertissement les nomme d'abord. La personne complète, ou déclare quand même : la remise garde la liste de ce qui manque, dans « manquants » (M6). La remise reste ouverte au syndic sortant jusqu'à ce qu'il la déclare, même après trente jours et même si le suivant est en fonction, que son mandat soit échu, révoqué ou terminé par une démission (M3). Un élément sans pièce se remet avec une explication : la remise est donc toujours possible. Une personne sortante ne dépose aucune pièce : « pieces » ne cite que des pièces déjà dans l'ACP et qu'elle peut lire. Toute autre reçoit le refus d'une pièce inconnue. À partir du quatre-vingt-onzième jour, elle n'en lit plus aucune : elle explique, puis déclare. L'avertissement ne rouvre pas la lecture. Reconduite, elle n'a plus rien à déclarer, « passation_fermee » (M3, M6)."
+        "description": "Si un élément n'a ni pièce ni explication, un avertissement les nomme d'abord. La personne complète, ou déclare quand même : la remise garde la liste de ce qui manque, dans « manquants » (M6). La remise reste ouverte au syndic sortant jusqu'à ce qu'elle soit complète, même après trente jours et même si le suivant est en fonction, que son mandat soit échu, révoqué ou terminé par une démission (M3). Un élément sans pièce se remet avec une explication : la remise est donc toujours possible. Une personne sortante ne dépose aucune pièce : « pieces » ne cite que des pièces déjà dans l'ACP et qu'elle peut lire. Toute autre reçoit le refus d'une pièce inconnue. À partir du quatre-vingt-onzième jour, elle n'en lit plus aucune : elle explique, puis déclare. Une remise incomplète se complète par cette même route : la lecture du dossier est fermée, il explique ce qui manque encore, et la remise garde le jour de sa déclaration. Une explication donnée ne se remplace pas : un élément qui ne manque plus est refusé, « etat_change », et rien n'est inscrit. Ni l'avertissement ni cet ajout ne rouvrent la lecture. Reconduite, elle n'a plus rien à déclarer, « passation_fermee » (M3, M6)."
       }
     },
     "/api/v1/acps/{acp}/ventes": {
@@ -22718,7 +22778,7 @@
         "name": "Idempotency-Key",
         "in": "header",
         "required": true,
-        "description": "Une clé par geste, tirée par l'écran et gardée jusqu'à la réponse. Même clé, même demande : la même réponse, et rien de plus. Même clé, autre demande : refusée. Un avertissement à lire n'inscrit rien et n'use pas la clé.",
+        "description": "Une clé par geste, tirée par l'écran et gardée jusqu'à la réponse. Même clé, même demande : la même réponse, et rien de plus. Même clé, autre demande : refusée. « avertissement_lu » ne compte pas dans la comparaison, ni l'ordre des champs. Un avertissement à lire n'inscrit rien et n'use pas la clé.",
         "schema": {
           "type": "string",
           "format": "uuid"
@@ -23325,7 +23385,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000028",
-            "description": "La passation que ce syndic doit remettre. Son titre clos reste visible dans « /moi » tant qu'elle est ouverte, sans limite de temps. Absente une fois la remise déclarée, ou si la même personne reprend un titre de syndic de l'ACP (M3, M6)."
+            "description": "La passation que ce syndic doit remettre. Son titre clos reste visible dans « /moi » tant que la remise n'est pas complète, sans limite de temps. Absente une fois la remise complète, ou si la même personne reprend un titre de syndic de l'ACP (M3, M6)."
           },
           "preuves_manquantes": {
             "type": "array",
@@ -24337,7 +24397,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           },
           "fin_votee": {
             "type": "string",
@@ -24904,7 +24964,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -25060,7 +25120,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -25392,7 +25452,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -25502,7 +25562,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -26207,7 +26267,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -26318,7 +26378,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -26511,7 +26571,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -26633,7 +26693,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -26951,7 +27011,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -27176,7 +27236,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -27371,7 +27431,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -27633,7 +27693,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -28265,7 +28325,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         },
         "description": "Le serveur choisit la personne appelée. À plusieurs titulaires : le mandataire du lot, à défaut le premier inscrit (C5). Budget ordinaire : le titulaire du lot. Parti au nom du vendeur le jour de l'acte ou après, avant la confirmation de la vente, l'appel passe à l'acheteur à cette confirmation, si son exercice est encore ouvert (C8). Budget extraordinaire, quand le lot change de mains (C13) : voté avant le compromis, ou sans compromis au plus tard le jour du transfert, l'appel est au vendeur s'il part avant le jour de l'acte, à l'acheteur s'il part ce jour-là ou après. Voté par une assemblée tenue du compromis à l'acte, ces deux jours compris : à l'acheteur s'il avait procuration, sinon au vendeur, quelle que soit la date de l'appel. Voté après le jour de l'acte : à l'acheteur. Un acte conservatoire ou un jugement n'a pas de budget, donc pas d'appel : la clôture demande sa part, selon la même règle (C19). À confirmer par un juriste."
@@ -28580,7 +28640,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -29205,7 +29265,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         },
         "description": "Une charge validée et impayée n'empêche pas de clore : elle reste une dette de l'ACP. Un brouillon avertit, et n'est pas compté (C19)."
@@ -29603,12 +29663,12 @@
             "description": "Les avertissements lus avant cet acte, du plus ancien au plus récent. Absent s'il n'y en a pas."
           }
         },
-        "description": "La passation entière. Le syndic sortant la lit jusqu'au quatre-vingt-dixième jour après son dernier jour, à l'heure de Bruxelles, et plus une fois la remise déclarée. Ensuite, il ne reçoit que « PassationApresLecture » (M3, M6)."
+        "description": "La passation entière. Le syndic sortant la lit jusqu'au quatre-vingt-dixième jour après son dernier jour, à l'heure de Bruxelles, et plus dès que la remise est déclarée, même incomplète. Ensuite, et jusqu'à la remise complète, il ne reçoit que « PassationApresLecture » (M3, M6)."
       },
       "PassationApresLecture": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Ce que le syndic sortant lit à partir du quatre-vingt-onzième jour, sans remise, et la réponse à sa remise déclarée après ce jour. Ni pièce, ni nom de pièce, ni élément complet, ni explication déjà écrite, ni nom de personne (M3, M6).",
+        "description": "Ce que le syndic sortant lit une fois sa lecture du dossier fermée : à partir du quatre-vingt-onzième jour sans remise, ou dès une remise incomplète, à tout moment. C'est aussi la réponse à une remise déclarée ou complétée après cette fermeture. Une fois la remise complète, il ne lit plus rien à ce titre. Ni pièce, ni nom de pièce, ni élément complet, ni explication déjà écrite, ni nom de personne (M3, M6).",
         "required": [
           "identifiant",
           "echeance",
@@ -29631,7 +29691,7 @@
           "en_retard": {
             "type": "boolean",
             "example": true,
-            "description": "Toujours vrai : l'échéance est passée."
+            "description": "Vrai si l'échéance est passée sans remise, ou si la remise a été déclarée après elle. Compléter la remise n'y change rien (M6)."
           },
           "etat": {
             "type": "string",
@@ -29645,7 +29705,7 @@
             "type": "string",
             "format": "date-time",
             "example": "2027-07-29T10:00:00+02:00",
-            "description": "Le moment de la remise. Présent dans la seule réponse à la remise."
+            "description": "Le moment où la remise a été déclarée. Présent si « etat » vaut « remise ». La compléter ne le change pas (M6)."
           },
           "manquants": {
             "type": "array",
@@ -29667,7 +29727,7 @@
               ],
               "example": "sinistres"
             },
-            "description": "La sorte de chaque élément sans pièce ni explication. Vide si rien ne manque : la remise se déclare alors telle quelle."
+            "description": "La sorte de chaque élément sans pièce ni explication. Vide si rien ne manque : la remise se déclare alors telle quelle, ou elle est complète."
           },
           "avertissements": {
             "type": "array",
@@ -29690,7 +29750,7 @@
             "items": {
               "$ref": "#/components/schemas/ElementDossier"
             },
-            "description": "Ce que la personne sortante ajoute : une pièce déjà dans l'ACP, ou une explication. Un élément attendu, sans pièce ni explication, avertit avant la remise. Liste vide si rien n'est à ajouter.",
+            "description": "Ce que la personne sortante ajoute : une pièce déjà dans l'ACP, ou une explication. Un élément attendu, sans pièce ni explication, avertit avant la remise. Liste vide si rien n'est à ajouter. Pour compléter une remise incomplète : une explication pour chaque élément qui manque encore.",
             "maxItems": 200
           },
           "avertissement_lu": {
@@ -29699,7 +29759,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -30014,7 +30074,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -30105,7 +30165,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         },
         "description": "Pour une vente (« motif » à « vente »), « compromis_le » est exigé. Pour un décès, il est refusé : seule la date du transfert compte (C13)."
@@ -31759,7 +31819,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -31922,7 +31982,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -32857,7 +32917,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -33714,7 +33774,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -34118,7 +34178,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         },
         "additionalProperties": false
@@ -34504,7 +34564,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -34634,7 +34694,7 @@
           "correction_en_attente",
           "element_manquant",
           "fondement_absent",
-          "reserve_deja_appelee",
+          "quotites_deja_utilisees",
           "constat_en_attente",
           "lie_au_syndic",
           "plus_long_que_le_mandat",
@@ -34966,14 +35026,9 @@
                 "phrase": "Rien ne dit ce qui fonde cet acte. Les nouvelles quotités peuvent être contestées."
               },
               {
-                "situation": "exercice_clos",
+                "situation": "quotites_deja_utilisees",
                 "modele": "quotités corrigées alors qu'un exercice est clos ou qu'une part de réserve a été appelée",
-                "phrase": "Une année est déjà fermée avec les anciennes quotités. Elle ne change pas, et la différence peut être contestée."
-              },
-              {
-                "situation": "reserve_deja_appelee",
-                "modele": "quotités corrigées alors qu'un exercice est clos ou qu'une part de réserve a été appelée",
-                "phrase": "Une part de la réserve a déjà été appelée avec les anciennes quotités. Qui doit la différence peut être contesté."
+                "phrase": "Les anciennes quotités ont déjà servi à des calculs. Une écriture les corrigera, et elle peut être contestée."
               },
               {
                 "situation": "constat_en_attente",
@@ -35152,7 +35207,7 @@
       "AvertissementLu": {
         "type": "object",
         "additionalProperties": false,
-        "description": "La trace, gardée avec l'acte : le message a été montré, et la personne a continué. Elle ne se modifie ni ne se supprime. La lit qui a déjà le droit de lire l'acte, et personne d'autre. KoproGo garde aussi l'identifiant de la personne qui a confirmé. Aucune route ne la montre, à personne.",
+        "description": "La trace, gardée avec l'acte : le message a été montré, et la personne a continué. Elle ne se modifie ni ne se supprime. La lit qui a déjà le droit de lire l'acte, et personne d'autre. KoproGo garde aussi l'identifiant de la personne qui a confirmé. Aucune route ne la montre, à personne, et il n'entre pas dans ce qui est signé (A1).",
         "required": [
           "cas",
           "situations",
@@ -35189,7 +35244,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },
@@ -35244,7 +35299,7 @@
         "type": "string",
         "pattern": "^[0-9a-f]{64}$",
         "example": "c90a0dfcbdc0aa9033a41b68b15e90116ac35b6124dd815ae114e59d7e44580b",
-        "description": "L'empreinte des faits montrés. On la renvoie telle quelle dans « avertissement_lu »."
+        "description": "L'empreinte de ce qui a été montré et de la demande, sans « avertissement_lu ». Elle couvre la route, l'ACP, l'objet, la personne, son titre, le cas, les phrases montrées et le contenu envoyé. Un fait que l'avertissement ne dit pas n'y entre pas. On la renvoie telle quelle dans « avertissement_lu ». Elle prouve une lecture : ni un droit, ni un secret."
       },
       "Mention": {
         "type": "string",
@@ -35316,7 +35371,7 @@
                 "$ref": "#/components/schemas/Empreinte"
               }
             ],
-            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
+            "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         }
       },

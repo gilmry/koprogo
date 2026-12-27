@@ -327,6 +327,9 @@ AVERTISSEMENTS = {
 # où le lecteur de la trace lit déjà le budget.
 PARAMETRES = {"jour", "fin", "fin_votee", "lot", "annee", "nombre", "delai", "quotites", "seuil", "elements"}
 PARAMETRES_DE = {"facture": {"montant"}}
+# Actes que l'administratrice valide seule : elle ne lit ni exercice, ni appel, ni réserve (matrice).
+CAS_DE_L_ADMINISTRATRICE = {"quotites_corrigees", "confirmation"}
+FERMES_A_L_ADMINISTRATRICE = re.compile(r"\b(?:ann[ée]es?|r[ée]serves?|appel\w*)\b", re.I)
 # Ce que l'ACP ou la personne apprend toujours (A2, A7, A8, B2, B3, C8, C16, S4, S5).
 ANNONCES = (
     "adresse_modifiee", "courriel_modifie", "acces_ferme", "second_facteur_retire", "piece_retiree",
@@ -661,6 +664,8 @@ def avertissements_mal_dits(api):
             en_trop = set(re.findall(r"\{(\w+)\}", phrase)) - PARAMETRES - PARAMETRES_DE.get(cas, set())
             if en_trop:
                 yield f"avertissement {cas}, « {situation} » : cite {', '.join(sorted(en_trop))}"
+            if cas in CAS_DE_L_ADMINISTRATRICE and FERMES_A_L_ADMINISTRATRICE.search(phrase):
+                yield f"avertissement {cas}, « {situation} » : un fait que l'administratrice ne lit pas"
             if mot := MOTS_DE_COMPTABLE.search(re.sub(r"\{\w+\}", "", phrase)):
                 yield f"avertissement {cas}, « {situation} » : « {mot[0]} » n'est pas un mot de l'écran"
 
@@ -851,10 +856,14 @@ def dossiers_mal_montres(api):
             # Après 90 jours : la sorte de ce qui manque et la date limite, rien d'autre (M3).
             if set(x) - APRES_LA_LECTURE:
                 yield f"{ou} : passation après la lecture : {', '.join(sorted(set(x) - APRES_LA_LECTURE))} en trop"
-            if not x["en_retard"] or (x["etat"] == "remise") != ("remise_le" in x):
+            remise = x["etat"] == "remise"
+            if not (remise or x["en_retard"]) or remise != ("remise_le" in x):
                 yield f"{ou} : passation après la lecture : en retard, et remise si elle a son jour"
-            if "remise_le" in x and x["remise_le"][:10] <= x["echeance"]:
-                yield f"{ou} : passation après la lecture : une remise après l'échéance"
+            avertie = "remise" in {a["cas"] for a in x.get("avertissements", ())}
+            if "remise_le" in x and x["remise_le"][:10] <= x["echeance"] and not avertie:
+                yield f"{ou} : passation après la lecture : une remise après l'échéance, ou d'abord incomplète"
+            if remise and "remise_le" in x and x["en_retard"] != (x["remise_le"][:10] > x["echeance"]):
+                yield f"{ou} : passation après la lecture : le retard se lit encore après la remise"
         if "sortant" in x and "manquants" in x and "elements" in x:
             if "lecture_jusqu_au" in x:
                 # Trente jours pour remettre, quatre-vingt-dix pour lire : soixante de plus.
@@ -880,7 +889,12 @@ def dossiers_mal_montres(api):
 def remises_mal_montrees(api):
     """Le dossier ouvert, son refus et sa remise racontent la même histoire (M6)."""
     lire = api["paths"]["/api/v1/acps/{acp}/passations/{passation}"]["get"]["responses"]["200"]
-    ouverte = lire["content"]["application/json"]["examples"]["ouverte"]["value"]["manquants"]
+    lus = lire["content"]["application/json"]["examples"]
+    ouverte = lus["ouverte"]["value"]["manquants"]
+    # La remise incomplète ferme la lecture du dossier. La sorte de ce qui manque se lit encore (M3).
+    reste = lus.get("remise_incomplete", {}).get("value", {})
+    if reste.get("etat") != "remise" or not reste.get("manquants") or "elements" in reste:
+        yield "passation : ce que le sortant relit d'une remise incomplète : la sorte de ce qui manque, seule"
     remettre = api["paths"]["/api/v1/acps/{acp}/passations/{passation}/remise"]["post"]
     avertis = [
         x
@@ -890,10 +904,15 @@ def remises_mal_montrees(api):
     for x in avertis:
         if x.get("elements") != ouverte:
             yield f"remise incomplète : elle nomme {x.get('elements')}, l'exemple « ouverte » {ouverte}"
-    for demande in valeurs(remettre["requestBody"]["content"]["application/json"]):
+    for nom, exemple in remettre["requestBody"]["content"]["application/json"]["examples"].items():
+        demande = exemple["value"]
+        # « completee » suit la remise incomplète : elle ne doit plus que ce qui y manque.
+        attendus = set(reste.get("manquants", ouverte)) if nom == "completee" else set(ouverte)
         dits = {e["element"] for e in demande["elements"] if e["pieces"] or "explication" in e}
-        if set(ouverte) - dits and "avertissement_lu" not in demande:
-            yield f"remise acceptée sans avertir : rien n'est dit de {sorted(set(ouverte) - dits)}"
+        if attendus - dits and "avertissement_lu" not in demande:
+            yield f"remise acceptée sans avertir : rien n'est dit de {sorted(attendus - dits)}"
+        if nom == "completee" and dits - attendus:
+            yield f"remise complétée : {', '.join(sorted(dits - attendus))} ne manquait plus, rien ne se remplace"
 
 
 FIN_DE_MANDAT = re.compile(r"Le mandat de syndic de ([^.]+?) a pris fin le (\d+)(?:er)? (\w+) (\d{4})\.")

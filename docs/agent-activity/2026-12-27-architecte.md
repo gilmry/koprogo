@@ -102,3 +102,15 @@
 - **Pas tranché** : P-1 à P-6, les mentions légales, la licence « version 3 seulement ».
 - **Pas fait** : stories, `securite.md`, catalogue des mutants et maquette suivent encore les anciens refus. README et CONTRIBUTING disent « AGPL-3.0 ».
   Le résultat de `harness/ci.sh` est dans le compte rendu de la remise. Rien n'est poussé.
+
+## Sixième passe : écarts relevés par la sécurité
+
+- **Autorisé par** : la session principale. Base : `61b0e1e5`
+- **Empreinte** : elle couvre aussi la demande, mise en forme, et seulement les faits montrés. La clé d'idempotence compare sous la même forme.
+- **Remise incomplète** : architecture, contrat et matrice disent la même chose. Elle se relit et se complète par les routes déjà là. Toujours 80 points d'API.
+- **Preuve** : la personne qui a lu un avertissement n'entre pas dans ce qui est signé (ADR 0067).
+- **Quotités corrigées** : une situation neutre pour l'administratrice, à la place de deux.
+- **Gate `conception`** : quatre contrôles précisés, éprouvés par des défauts remis : la remise incomplète relue, la remise complétée, son retard, et un fait fermé à
+  l'administratrice.
+- **Pas tranché** : P-6. **À accorder** : FR-012 donne encore l'année close dans l'avertissement ; le modèle, A5, dit encore « remise déclarée ».
+- **Pas fait** : stories et maquette. Rien n'est poussé.

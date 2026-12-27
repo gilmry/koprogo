@@ -2550,6 +2550,36 @@ class Conception(unittest.TestCase):
                 change()
                 self.vu(self.exemples(), attendu)
 
+    def test_remise_incomplete_relue(self):
+        route = "GET /acps/{acp}/passations/{passation}"
+        remise = route.replace("GET", "POST") + "/remise"
+        relue = lambda: self.exemple(route, "200", "remise_incomplete")  # noqa: E731
+        completee = lambda: self.exemple(remise, "200", "completee")  # noqa: E731
+        ajout = lambda: self.exemple(remise, "demande", "completee")["elements"]  # noqa: E731
+        for change, attendu in (
+            (lambda: relue().update(manquants=[]), "ce que le sortant relit d'une remise incomplète"),
+            (lambda: relue().update(elements=[]), "ce que le sortant relit d'une remise incomplète"),
+            (lambda: relue().pop("avertissements"), "remise avec un élément vide, sans avertissement lu"),
+            (lambda: relue().update(en_retard=True), "le retard se lit encore après la remise"),
+            (lambda: relue().pop("remise_le"), "en retard, et remise si elle a son jour"),
+            (lambda: completee().pop("avertissements"), "une remise après l'échéance"),
+            (lambda: ajout()[0].pop("explication"), "remise acceptée sans avertir : rien n'est dit de ['litiges']"),
+            (lambda: ajout()[0].update(element="sinistres"), "sinistres ne manquait plus, rien ne se remplace"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
+    def test_avertissement_et_fait_ferme_au_titre(self):
+        for cas in ("quotites_corrigees", "confirmation"):
+            for phrase in ("Une année est déjà fermée.", "Une part de la réserve a été appelée."):
+                with self.subTest(f"{cas} : {phrase}"):
+                    self.setUp()
+                    x = self.api["components"]["schemas"]["Avertissement"]["x-cas"][cas]
+                    x["situations"][0]["phrase"] = phrase
+                    self.vu(v.verifier_contrat(self.api), "un fait que l'administratrice ne lit pas")
+
     def test_titre_ne_d_une_assemblee(self):
         lire, inscrire = "GET /acps/{acp}/titres", "POST /acps/{acp}/titres"
         prepare = lambda: self.exemple(lire, "200", "liste")["elements"][1]  # noqa: E731

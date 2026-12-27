@@ -28,7 +28,7 @@
   - une erreur sur un exercice clos se corrige par une écriture corrective dans l'exercice ouvert (C19) ;
   - tout syndic sortant, échu, révoqué ou démissionnaire, lit le dossier pendant 90 jours après la fin de son mandat, pas au-delà ;
     déclarer la remise reste toujours possible (M3) ;
-  - l'effacement de ses données attend cette remise (A5), à confirmer par l'ASBL avant toute donnée réelle.
+  - l'effacement de ses données attend une remise complète (A5), à confirmer par l'ASBL avant toute donnée réelle.
 - **Accepté comme base de travail**, le 2026-12-26 : tous les autres changements décidés par délégation. Le PO ne les a pas
   validés un par un, et peut revenir sur chacun. Un juriste et un comptable relisent avant toute donnée réelle.
 - **Le passage au code n'est pas accordé.** Il demande un accord séparé.
@@ -331,13 +331,15 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Pièce retirée** : aucun rôle ne retire une pièce. Chacun la voit dans la liste s'il pouvait la lire, avec son empreinte et ses
   dates. Personne ne l'ouvre plus (A1, S5).
 - **Avertissement** : il vient après la vérification du titre, n'ouvre aucun droit, et ne dit rien que ce titre ne lit déjà. Sa trace et les mentions
-  se lisent avec l'acte, par qui le lit déjà, et par personne d'autre. (Décidé par délégation du PO)
+  se lisent avec l'acte, par qui le lit déjà, et par personne d'autre. L'administratrice qui valide des quotités corrigées apprend
+  qu'une écriture suivra, sans année, ni réserve, ni montant : son titre n'ouvre pas les comptes. (Décidé par délégation du PO)
 - **Preuve rompue** : qui lit la preuve voit le rang, le type et la date de la première entrée touchée. Le nom de l'acte ne se
   lit que si son titre ouvre cet acte aujourd'hui, C15 comprise. L'administratrice ne lit pas la preuve (A1).
 - **Passation** : le syndic sortant remet, que son mandat soit échu, révoqué ou terminé par une démission (M3). Il lit le dossier,
   pièces et noms compris, jusqu'au quatre-vingt-dixième jour après son dernier jour (PO, 2026-12-27). Ensuite, et jusqu'à la
   remise, il ne lit que la sorte de chaque élément qui manque et la date limite passée. Il peut toujours expliquer, puis déclarer
-  la remise, qui ferme tout. (Détail décidé par délégation du PO) Sans successeur, la personne qui présidait la dernière assemblée reçoit et lit.
+  la remise, qui ferme la lecture du dossier. Incomplète, elle laisse lire la sorte de ce qui manque encore, qu'il peut expliquer
+  jusqu'à la remise complète. Une explication donnée ne se remplace pas. (Détail décidé par délégation du PO) Sans successeur, la personne qui présidait la dernière assemblée reçoit et lit.
   Elle lit aussi la liste des participants, noms, lots et parts, sans coordonnées, de la passation jusqu'à ce qu'un syndic
   soit en fonction (M6).
 
@@ -387,7 +389,7 @@ codes et son second facteur ne servent plus. Refusé, il ne ferme rien. Réussi,
 Représenter une société dans un titre le retient comme un titre en cours (T8).
 Être le mandataire désigné d'un lot (B3) le retient aussi, même sans titre en cours. (Décidé par délégation du PO, à confirmer par
 un juriste) Un mandat de syndic échu, révoqué ou terminé par une démission n'est plus un titre en cours, mais l'effacement attend la
-remise du dossier, même si un nouveau syndic est en fonction (A5, M3). (PO, 2026-12-27, à confirmer par l'ASBL avant toute donnée
+remise complète du dossier, même si un nouveau syndic est en fonction (A5, M3). (PO, 2026-12-27, à confirmer par l'ASBL avant toute donnée
 réelle) La fin de la lecture, après 90 jours, ne le libère pas. (Décidé par délégation du PO)
 
 **Chercher une personne** : entre plusieurs personnes du même nom, l'administratrice, et elle seule, lit la commune de chacune.
@@ -416,7 +418,8 @@ Seule la personne qui exploite le serveur le fait, par une commande (FR-050,
 | **Syndic échu** | remettre le dossier, rien d'autre (M2, M3). S'il a un lot, il garde tous ses droits de copropriétaire (T3). L'ACP est sans syndic |
 | **Syndic sortant**, échu, révoqué ou démissionnaire, jusqu'au jour 90 | lire le dossier, sans rien de postérieur à la fin de son mandat, dire pourquoi un élément manque, désigner une pièce déjà au dossier et qu'il peut lire, sans en déposer, déclarer la remise (M3, M6). S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
 | **Syndic sortant**, à partir du jour 91, sans remise déclarée | lire la seule liste de ce qui manque, sans pièce ni nom de pièce, expliquer, puis déclarer la remise (M3). S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
-| **Syndic sortant**, remise déclarée | plus rien à ce titre (M3). S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
+| **Syndic sortant**, remise déclarée incomplète, à tout moment | lire la seule liste de ce qui manque encore, comme au jour 91, et l'expliquer, jusqu'à la remise complète (M3). S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
+| **Syndic sortant**, remise complète | plus rien à ce titre (M3). S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
 | **Syndic reconduit** | ses droits de syndic. Sa passation non remise se ferme, il n'a rien à déclarer (M3) |
 | **ACP sans syndic** | lire, et nommer un syndic : c'est le seul point à l'ordre du jour. Aucun paiement (M7) |
 | **Syndic provisoire**, **administrateur provisoire** | les seules missions de la décision ou du jugement (M4, M15) |

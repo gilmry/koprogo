@@ -497,6 +497,7 @@ jusqu'à la remise » du dix-huitième. Déclarer la remise reste sans limite de
 2. **Ensuite, une forme réduite** : la sorte de chaque élément manquant et la date limite. Ni pièce, ni nom de fichier, ni contenu. Une pièce demandée
    directement : 403 `titre_insuffisant`, « lecture_finie », la même réponse qu'elle existe ou non.
 3. **Remise incomplète** : 422 `regle_non_respectee`, avec la sorte de chaque élément sans pièce ni explication. Rien n'est écrit. La lecture ne se rouvre pas.
+   (Remplacé par le vingtième amendement, point 3 : elle avertit, puis s'inscrit incomplète. La lecture ne se rouvre toujours pas.)
 4. **Aucune pièce déposée par une personne sortante** pour sa remise. Elle explique ce qui manque.
 5. **Reconduit** : sa passation non remise passe à « fermée » avec la confirmation du titre. Rien ne reste à déclarer pour elle.
 6. **Une société** : la passation porte sur la personne qui la représentait. Aucun geste ne change le représentant d'un titre.
@@ -519,7 +520,7 @@ jusqu'à la remise » du dix-huitième. Déclarer la remise reste sans limite de
 | Successeur en fonction au dixième jour | l'ancien lit encore son dossier | fermer avec le nouveau titre |
 | Forme réduite | aucune pièce, aucun nom, aucun texte | rendre la forme entière sans les fichiers |
 | Une pièce du dossier, le 91e jour, puis une pièce inconnue | la même réponse 403 | chercher la pièce d'abord |
-| Remise à qui manque une explication, avant puis après le 90e jour | 422, les sortes, rien d'écrit | accepter une remise partielle |
+| Remise à qui manque une explication, avant puis après le 90e jour | 422, les sortes, rien d'écrit (remplacé par le vingtième, point 3) | accepter une remise partielle |
 | Rien ne manque, liste vide | remise déclarée | exiger un élément |
 | Ancien syndic reconduit, puis effacement demandé | passation fermée ; 422 « titre_en_cours » | laisser la passation ouverte |
 | Jour ou convocateur changé entre la lecture et la confirmation | 409 `etat_change` | ne comparer que la personne |

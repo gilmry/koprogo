@@ -1,7 +1,7 @@
 # ADR 0067 : la preuve est signée avec Kongruenz, dans la même transaction
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ». L'amendement du
-  2026-12-27 est décidé par délégation
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ». Les deux amendements du
+  2026-12-27 sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : oui, le format de la chaîne, dès la première donnée réelle
 - **Track**: Software / Security
@@ -65,3 +65,28 @@ Décidé **par délégation du PO**. Il précise la décision signée, sans la c
 |---|---|---|
 | Un texte dont l'empreinte est publiée | la valeur publiée | une fonction plus faible, ou une empreinte coupée |
 | Le fichier d'une pièce changé d'un octet dans le stockage | 409 `piece_alteree`, aucun octet rendu | comparer la taille ; comparer après avoir commencé à rendre |
+
+## Second amendement du 2026-12-27
+
+Décidé **par délégation du PO**. Il dit ce qui est signé de la trace d'un avertissement ([ADR 0066](0066-actes-immuables-et-deux-dates.md)).
+
+1. **Entrent dans le contenu haché de l'acte** : le cas, les situations montrées avec leurs phrases, et le moment. Une phrase ne cite jamais un nom.
+2. **N'y entre pas : l'identifiant de la personne qui a lu.** Il reste dans la ligne `avertissements_lus`, en ajout seul comme l'acte.
+3. **Pourquoi.** Vérifier la preuve demande de montrer ce qui est haché, et cet identifiant n'est montré à personne. L'entrée porte déjà le titre sous lequel
+   l'acte est fait. Et rien de ce qui désigne une personne n'est scellé sans nécessité, puisque la chaîne ne s'efface pas.
+4. **Ce que la preuve dit alors** : cet avertissement a été montré avant cet acte, fait sous ce titre. L'identifiant, lui, est gardé par la base seule.
+
+| Où garder l'identifiant de la personne qui a lu ? | Pour | Contre |
+|---|---|---|
+| Dans l'entrée signée | tout au même endroit | une personne de plus dans une chaîne qui ne s'efface pas |
+| Dans le contenu haché | un changement se verrait | à montrer pour vérifier, alors que personne ne le lit |
+| **En base seulement (retenu)** | rien à montrer, rien de scellé | la chaîne ne le prouve pas |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Phrase ou moment d'une trace changé en base | la preuve est rompue, à cet acte | laisser la trace hors du contenu haché |
+| Contenu rendu pour vérifier | la trace, sans identifiant de lecteur | l'y mettre |
+| Fiche effacée, puis preuve vérifiée | intacte, et aucun nom | hacher le nom ou le courriel |
+| Identifiant du lecteur changé par le compte de l'application | refusé par la base | n'interdire la modification que sur l'acte |

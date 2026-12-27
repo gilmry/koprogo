@@ -5,7 +5,7 @@
   délégation, sauf D11 et D13 dans le premier, décidées par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
-  Le quatorzième dit ce que le PO a retiré. Du quinzième au dix-septième, du 2026-12-27, ils sont décidés
+  Le quatorzième dit ce que le PO a retiré. Du quinzième au dix-huitième, du 2026-12-27, ils sont décidés
   par délégation ; le dix-septième suit deux décisions du PO
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
@@ -418,3 +418,39 @@ Le principe « KoproGo obéit » et le titre d'un syndic élu « sans quorum » 
 | Personne sans titre, empreinte juste | le refus ordinaire, sans aucune situation | avertir avant de vérifier le titre |
 
 **Limite** : le gate prouve la forme du contrat et de ses exemples. Que le serveur suive ce déroulé se prouvera avec le code.
+
+## Dix-huitième amendement du 2026-12-27
+
+Décidé **par délégation du PO**. Il complète les points 1 et 2 du dix-septième. Toujours **80 points d'API**, aucune route ajoutée ni retirée.
+
+1. **L'empreinte couvre aussi le contenu de la demande**, sans `avertissement_lu`. Ce qui s'inscrit est ce qui a été envoyé quand l'avertissement a été montré.
+2. **Elle ne couvre que les faits montrés.** Un fait tu n'entre pas dans le calcul.
+3. **Une seule mise en forme**, pour l'empreinte et pour la clé d'idempotence : la demande déjà lue selon le contrat, champs rangés par nom, sans espace, en
+   UTF-8, listes dans leur ordre. Le détail est dans l'[architecture, § 5](../conception/architecture.md#5-écran).
+4. **`avertissement_lu` ne compte pas** quand la clé compare deux demandes. Un autre contenu, avec la clé d'un acte inscrit, rend « cle_deja_servie ».
+5. **Une remise incomplète se relit et se complète** par les deux routes de la passation. La forme réduite sert aussi avant le quatre-vingt-onzième jour,
+   dès que la remise est déclarée incomplète. Un élément qui ne manque plus : 409 `etat_change`.
+6. **Quotités corrigées** : une seule situation, « quotites_deja_utilisees », remplace celles de l'exercice clos et de la réserve appelée. Elle ne dit ni l'année,
+   ni la réserve, ni un montant : le titre d'administratrice n'ouvre pas les comptes.
+
+| Sur quoi calculer l'empreinte de la demande ? | Pour | Contre |
+|---|---|---|
+| Les octets reçus | rien à définir | un champ déplacé ou un espace ramène l'avertissement |
+| Les champs jugés importants | court | une liste à tenir, par route, et un oubli ne se voit pas |
+| **Toute la demande, mise en forme (retenu)** | aucun champ oublié ; une seule règle pour les vingt-cinq routes | une forme exacte à tenir dans le code |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Contenu changé entre les deux envois, mêmes situations, un test sur chaque route | 409, pour la demande reçue ; rien d'écrit | comparer sans la demande |
+| Même demande, champs dans un autre ordre, avec des espaces | l'acte s'inscrit | calculer sur les octets reçus |
+| Deux lignes d'une liste échangées | 409, à relire | ranger aussi les listes |
+| Champ facultatif absent, puis envoyé | 409, à relire | oublier un champ dans la mise en forme |
+| Un fait tu change entre les deux envois | la même empreinte, l'acte s'inscrit | calculer sur le fait tu |
+| Acte inscrit, même clé, même demande, avec puis sans `avertissement_lu` | la même réponse, un seul acte | comparer aussi ce champ |
+| Acte inscrit, même clé, autre contenu | « cle_deja_servie » | ne comparer que la clé |
+| Remise incomplète au vingtième jour, puis relue | la forme réduite, avec ce qui manque | rendre le dossier entier ; ne plus rien rendre |
+| Dernier élément expliqué, puis relu | remise complète, puis 403 | garder la lecture ouverte |
+| Élément déjà expliqué, envoyé de nouveau | 409 `etat_change`, l'explication d'avant reste | remplacer l'explication |
+| Quotités corrigées, une année close | la phrase, sans année, ni réserve, ni montant | nommer l'année |

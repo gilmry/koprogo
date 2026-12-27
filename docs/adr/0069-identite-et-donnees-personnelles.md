@@ -532,7 +532,8 @@ Décidé **par délégation du PO**, d'après l'[analyse de protection des donn�
 2. **Ces textes sont fixes**, dans le contrat, relus comme le reste. Aucun n'est composé d'après une ACP ou une autre personne.
 3. **Une durée non décidée se dit** : « Pas encore fixée. » Aucune n'est inventée.
 4. **Un refus d'effacement nomme les deux recours.**
-5. **Rien n'est tranché** des choix P-1 à P-6. Le motif de l'effacement reste exigé tant que le PO n'a pas répondu (P-6).
+5. **Rien n'est tranché** des choix P-1 à P-6. **Le motif de l'effacement reste exigé, en attente du PO (P-6).** Ailleurs, un motif absent n'arrête plus
+   rien : l'acte porte « motif non donné ». L'effacement est la seule demande laissée à part, parce que ce choix est posé au PO et qu'il n'a pas répondu.
 
 **Tests à écrire** avec l'incrément.
 

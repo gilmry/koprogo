@@ -596,7 +596,7 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 - **« Ce titre compte-t-il ? »** : une seule fonction du domaine le dit, à partir du titre, des titres de syndic de la même ACP et du jour. Un
   titre en cours compte. Un mandat de syndic échu ne compte plus (M2). L'effacement et ces trois annonces l'appellent ; l'effacement y ajoute les
   titres à venir et les passations dont la remise n'est pas complète (A5, S5). Rien n'est stocké.
-- **Une passation non remise retient l'effacement** (A5), que le mandat soit échu, révoqué ou terminé par une démission. Décidé par le PO le 2026-12-27, à
+- **Une passation dont la remise n'est pas complète retient l'effacement** (A5), que le mandat soit échu, révoqué ou terminé par une démission. Décidé par le PO le 2026-12-27, à
   confirmer par l'ASBL avant toute donnée réelle. Elle compte pour le syndic sortant et, pour une société, pour la personne qui la représentait à la fin du
   mandat. Un titre clos pour « erreur de saisie » n'ouvre pas de passation : rien ne retient. La remise reste toujours ouverte à qui est retenu, un élément
   sans pièce se remettant avec une explication : personne n'est retenu sans pouvoir y mettre fin.
@@ -607,24 +607,26 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
   rien n'est annoncé.
 - **L'effacement** cherche ainsi, dans toutes les ACP, un titre qui compte ou une désignation en cours, et ce qui est à venir, une fois la fiche verrouillée. S'il en trouve : 422
   `regle_non_respectee`, et `raison` dit laquelle des trois raisons joue : « titre_en_cours », pour un titre, y compris de représentant ;
-  « mandataire_de_lot », pour une désignation ; « dossier_a_remettre », pour une passation non remise. Dans cet ordre si plusieurs jouent. Ni l'ACP, ni
+  « mandataire_de_lot », pour une désignation ; « dossier_a_remettre », pour une remise pas encore complète. Dans cet ordre si plusieurs jouent. Ni l'ACP, ni
   le contenu du dossier ne sont dits (A5). Un autre mandataire désigné ne libère qu'au jour où sa désignation prend
   effet : la veille, l'effacement est encore refusé.
 - **La remise du dossier** (M3, M6), pour tout syndic sortant. Les jours se comptent à l'heure de Bruxelles.
 
-  | Quand | Ce qu'il lit par `GET /acps/{acp}/passation` | Ce qu'il peut faire |
+  | Quand | Ce qu'il lit par `GET /acps/{acp}/passations/{passation}` | Ce qu'il peut faire |
   |---|---|---|
   | jusqu'au 90e jour après son dernier jour, remise non déclarée | le dossier jusqu'à son départ | dire ce qui manque, déclarer la remise |
   | dès le 91e jour, remise non déclarée | la forme réduite : la sorte de chaque élément manquant, et la date limite | expliquer chaque élément, déclarer la remise |
-  | remise déclarée | plus rien du dossier | rien |
+  | remise déclarée incomplète, à tout moment | la même forme réduite : la sorte de ce qui manque encore, et la date limite | expliquer ce qui manque encore |
+  | remise complète : une pièce ou une explication pour chaque élément | plus rien à ce titre | rien |
 
   - **D'où vient une pièce** : tant qu'il lit, il peut désigner une pièce déjà dans l'ACP et qu'il a le droit de lire. Il n'en dépose aucune. Une pièce qui
     manque se dépose par une personne qui en a encore le droit, par la route ordinaire. Sinon, il explique.
   - Trente jours est le délai du devoir : passé ce jour, le retard s'affiche et rien ne se ferme.
   - Un élément qui manque sans pièce ni explication : l'avertissement « remise » le nomme par sa sorte (§ 5). La personne continue : la remise
     s'inscrit incomplète, et nomme ce qui manque. Rien ne manque : la liste envoyée est vide.
-  - **Une remise incomplète ne libère pas l'effacement** (A5) : elle peut donc être complétée, avec une explication, jusqu'à ce que rien ne manque.
-    La lecture ne se rouvre pas pour autant.
+  - **Une remise incomplète ne libère pas l'effacement** (A5) : elle se complète par la même route, `POST /acps/{acp}/passations/{passation}/remise`,
+    avec une explication, jusqu'à ce que rien ne manque. La lecture ne se rouvre pas. Le jour de la remise reste celui de la déclaration.
+  - **Une explication donnée ne se remplace pas** : ajout seul. Un élément qui ne manque plus rend 409 `etat_change`, et rien n'est inscrit.
   - Un successeur en fonction n'y change rien. **Reconduit**, l'ancien syndic retrouve son titre : la passation non remise passe à « fermée », dans la
     transaction qui confirme le titre. C'est alors ce titre qui retient l'effacement.
   - Aucune tâche de fond ne ferme la lecture : le serveur compare le jour à chaque appel.
@@ -1076,18 +1078,25 @@ qu'elle existe. Une fois connecté, on compte par personne et par ACP, jamais pa
   1. **Premier envoi, sans accusé.** Le serveur vérifie dans cet ordre : session, origine, titre, code récent, forme, règles, état dépassé. Un refus
      s'arrête là. Ensuite seulement, si un fait est à lire : 409 `avertissement_a_lire`, avec le cas, les situations et une empreinte. Rien n'est écrit.
   2. **Second envoi, avec l'accusé.** La même demande revient avec `avertissement_lu`, l'empreinte reçue. Le serveur recalcule tout, dans la
-     transaction et sous le verrou de l'ACP. Même empreinte : l'acte et sa trace s'inscrivent ensemble. Autre empreinte : un fait a changé, le 409 revient.
-  3. **L'empreinte** couvre la route, l'ACP, l'objet, la personne et son titre, le cas, les situations et leurs valeurs. Elle accuse lecture. Elle
-     n'ouvre aucun droit et ne passe aucun refus : le titre se vérifie de nouveau à chaque envoi.
+     transaction et sous le verrou de l'ACP. Même empreinte : l'acte et sa trace s'inscrivent ensemble. Autre empreinte : un fait montré ou la demande a changé,
+     le 409 revient, pour la demande reçue.
+  3. **L'empreinte** couvre la route, l'ACP, l'objet, la personne et son titre, le cas, les situations montrées avec leurs valeurs, et **le contenu de la
+     demande, sans `avertissement_lu`**. Elle accuse lecture. Elle n'ouvre aucun droit et ne passe aucun refus : le titre se vérifie de nouveau à chaque envoi.
+     - **Mise en forme avant le calcul** : la demande déjà lue et acceptée selon le contrat, jamais les octets reçus. Le tout forme un seul objet JSON en
+       UTF-8, sans espace, champs rangés par nom, à chaque niveau. Une liste garde son ordre. Un champ absent reste absent. Montants, jours et identifiants
+       ont la forme du contrat ; un texte n'est pas retouché. Puis SHA-256.
+     - **Seulement ce qui est montré** : un fait tu parce que le titre ne l'ouvre pas n'entre pas dans le calcul. Il peut changer sans changer l'empreinte.
   4. **Clé d'idempotence** : tant que rien n'est inscrit, la clé n'est pas usée. Les deux envois portent la même. Une fois l'acte inscrit, le même
-     envoi rend la même réponse ; un autre corps rend « cle_deja_servie ».
+     envoi rend la même réponse ; un autre contenu rend « cle_deja_servie ». Les contenus se comparent sous la forme du point 3, `avertissement_lu` mis à
+     part : renvoyer la demande avec ou sans lui, c'est la même demande.
   5. **État dépassé** : 409 `etat_change` passe avant l'avertissement. La personne relit l'acte, puis renvoie.
   6. **Deux envois simultanés** : le verrou les range. Le second recalcule : même clé, il reçoit la réponse du premier ; autre clé, il est jugé sur
      l'état neuf, avec un refus ou un avertissement à relire.
   7. **Jamais plus que le titre n'ouvre** : une situation qui tient à un fait fermé à ce titre se dit sans ce fait, ou ne se dit pas.
   8. **Un fait déjà lu** par la même personne sur le même objet ne revient pas, sauf s'il change. La trace le garde quand même.
   9. **La trace** est dans l'acte, `avertissements` : le cas, ce qui a été montré, le moment. Elle se lit par qui lit déjà l'acte. La personne qui a lu
-     est gardée en base et montrée à personne. (Décidé par délégation du PO)
+     est gardée en base et montrée à personne. Le cas, ce qui a été montré et le moment entrent dans le contenu haché de l'acte. L'identifiant de la personne
+     n'y entre pas ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#second-amendement-du-2026-12-27)). (Décidé par délégation du PO)
 - **Un oubli sans risque ne fait pas d'avertissement.** L'acte s'inscrit avec une **mention**, un mot d'une liste fermée de vingt : « sans pièce »,
   « motif non donné », « à refaire »… L'écran la montre sous le champ et avec l'acte. Elle part quand ce qui manquait est donné.
 - **Chaque refus tient à l'un des cinq cas** du modèle (§ 1). Le contrat les classe dans `x-cas-de-refus`, et le gate refuse un code non classé.
@@ -1190,7 +1199,7 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Bulletins notés en séance | confidentiel | oui, par identifiant | base | non ; montrés à qui tient la séance jusqu'au PV transmis, puis à chacun le sien |
 | Annonces | interne à l'ACP | identifiants | base | non |
 | Écritures correctives et leurs lignes (`ecritures_correctives`, `lignes_correctives`) | confidentiel | oui, par identifiant | base | non : il faut les calculer |
-| Avertissements lus (`avertissements_lus`) | comme l'acte qui les porte | un identifiant | base | non |
+| Avertissements lus (`avertissements_lus`) | comme l'acte qui les porte ; l'identifiant n'est montré à personne | un identifiant, hors de la preuve | base | non |
 | Moment d'ouverture d'un accès (`acces_ouvert_le`) | interne à l'exploitation | oui | base | non |
 | Trace de la commande du serveur (`gestes_du_serveur`) | interne à l'exploitation | un identifiant ; motif libre | base | non ; lue par l'exploitant seul |
 | Trace des gestes sur une fiche (`gestes_sur_les_fiches`) | interne à l'exploitation | deux identifiants, et ceux des homonymes montrés ; motif libre | base | non ; lue par l'exploitant seul |
@@ -1496,7 +1505,7 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-026** | Entrer par une dépendance ou une image modifiée (T, E) | versions figées, composants listés, empreinte, faille grave bloquante | `plancher` |
 | **SEC-027** | Taire ou noyer l'annonce d'un geste grave (R) | annonce écrite avec l'acte, geste sensible nommé en premier | FR-046, FR-050 |
 | **SEC-028** | Ouvrir un flux non prévu, entrant ou sortant (I, E) | cinq voisins, aucune adresse suivie, mesures fermées à l'entrée | `integration`, Sluis |
-| **SEC-029** | Passer un acte sans que son avertissement soit rendu, ou en fausser la trace (R, T) | les règles d'abord ; avertissement recalculé au serveur, sous le verrou, à chaque envoi ; trace dans la transaction de l'acte, en ajout seul | FR-004, FR-012, FR-022, FR-023, FR-033, FR-043 |
+| **SEC-029** | Passer un acte sans que son avertissement soit rendu, ou en fausser la trace (R, T) | les règles d'abord ; avertissement recalculé au serveur, sous le verrou, à chaque envoi ; trace dans la transaction de l'acte, en ajout seul | FR-004, FR-012, FR-013, FR-014, FR-016, FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-027, FR-030, FR-032, FR-033, FR-034, FR-035, FR-036, FR-042, FR-043 |
 | **SEC-030** | Se faire passer pour un voisin du serveur : base, coffre, stockage, relais (S, T, I) | chiffrement et identité vérifiés, sinon refus de démarrer hors développement | `integration`, squelette |
 
 **Limites utiles aux ACP** : celui qui administre le serveur peut lire ce qu'il affiche (S5). KoproGo vérifie la forme d'une
