@@ -215,9 +215,9 @@ Incrément 1. Les pièces, la preuve, les annonces et les données personnelles.
   - `@happy` : le parcours 1 de [parcours.json](../parcours.json) en entier, où Sofia inscrit Paul, Lin et Karim
     avant Bruno, le 8 sans l'accord au courriel, puis la reprise, les règles, la délégation et la liste du 9, avec
     un compte par rôle ; le flux 1 est filmé.
-  - `@negative` : chaque geste refusé pendant le parcours dit la règle, l'article quand la loi en a un, et quoi
-    faire, tient à l'un des cinq cas du modèle, et rien n'a changé dans l'ACP ; un avertissement où la personne
-    renonce n'écrit rien.
+  - `@negative` : chaque geste refusé pendant le parcours rend le code, la règle et l'action que le contrat donne
+    pour ce refus, avec l'article quand la loi en a un ; l'écran les montre tous, et le refus tient à l'un des cinq
+    cas du modèle, et rien n'a changé dans l'ACP ; un avertissement où la personne renonce n'écrit rien.
   - `@edge` : tout au clavier et à 360 px, le parcours se termine sans rien perdre ; application au repos sous 128
     Mo, pages sous 300 Ko hors pièces ; l'attente sous le verrou de l'ACP est mesurée et notée, aucun seuil n'est
     fixé.
