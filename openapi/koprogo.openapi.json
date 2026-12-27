@@ -2916,6 +2916,17 @@
                       "article": "3.89 § 1er",
                       "champ": "debut"
                     }
+                  },
+                  "jour_a_venir": {
+                    "summary": "Le jour de l'assemblée est à venir",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "jour_a_venir",
+                      "message": "Cette assemblée n'a pas encore eu lieu.",
+                      "action": "Corrigez le jour de l'assemblée.",
+                      "regle": "T10",
+                      "champ": "assemblee_le"
+                    }
                   }
                 }
               }
@@ -4450,6 +4461,17 @@
                       "action": "Attendez une version qui les tient. Rien n'est inscrit.",
                       "champ": "associations_partielles"
                     }
+                  },
+                  "jour_a_venir": {
+                    "summary": "Le jour de l'assemblée est à venir",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "jour_a_venir",
+                      "message": "Cette assemblée n'a pas encore eu lieu.",
+                      "action": "Corrigez le jour de l'assemblée.",
+                      "regle": "A8",
+                      "champ": "fondement.decision.assemblee_le"
+                    }
                   }
                 }
               }
@@ -5263,6 +5285,17 @@
                       "action": "Déposez l'acte authentique en administratrice, sans choisir de titre, avec la nature « statuts ». Puis citez-le.",
                       "regle": "B2",
                       "champ": "piece"
+                    }
+                  },
+                  "jour_a_venir": {
+                    "summary": "Le jour de l'assemblée est à venir",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "jour_a_venir",
+                      "message": "Cette assemblée n'a pas encore eu lieu.",
+                      "action": "Corrigez le jour de l'assemblée.",
+                      "regle": "A8",
+                      "champ": "fondement.decision.assemblee_le"
                     }
                   }
                 }
@@ -11757,11 +11790,28 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "champ_invalide",
-                  "message": "Un champ est absent ou incorrect.",
-                  "action": "Corrigez le champ indiqué.",
-                  "champ": "le"
+                "examples": {
+                  "champ": {
+                    "summary": "Un champ est absent ou incorrect",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "champ",
+                      "message": "Un champ est absent ou incorrect.",
+                      "action": "Corrigez le champ indiqué.",
+                      "champ": "le"
+                    }
+                  },
+                  "jour_a_venir": {
+                    "summary": "Le jour de l'assemblée est à venir",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "jour_a_venir",
+                      "message": "Cette assemblée n'a pas encore eu lieu.",
+                      "action": "Corrigez le jour de l'assemblée.",
+                      "regle": "A7",
+                      "champ": "vise.assemblee_le"
+                    }
+                  }
                 }
               }
             }
@@ -24839,7 +24889,7 @@
             "type": "string",
             "format": "date",
             "example": "2027-03-12",
-            "description": "Le jour de l'assemblée, lu dans le PV ou avec le titre préparé. Attendu pour tout titre de syndic fondé sur une décision. Absent : le titre s'inscrit, « convocation non précisée ». Avec « a_confirmer », il est comparé à celui du titre préparé : s'il a changé, « etat_change »."
+            "description": "Le jour de l'assemblée, lu dans le PV ou avec le titre préparé. Attendu pour tout titre de syndic fondé sur une décision. Absent : le titre s'inscrit, « convocation non précisée ». Avec « a_confirmer », il est comparé à celui du titre préparé : s'il a changé, « etat_change ». Un jour après aujourd'hui, à l'heure de Bruxelles, est refusé : « champ_invalide », raison « jour_a_venir ». Aujourd'hui passe."
           },
           "convoquee_par": {
             "type": "string",
@@ -31547,7 +31597,8 @@
           "assemblee_le": {
             "type": "string",
             "example": "2027-03-12",
-            "format": "date"
+            "format": "date",
+            "description": "Le jour de l'assemblée qui a pris la décision. Un jour après aujourd'hui, à l'heure de Bruxelles, est refusé : « champ_invalide », raison « jour_a_venir ». Aujourd'hui passe."
           },
           "rang": {
             "type": "integer",

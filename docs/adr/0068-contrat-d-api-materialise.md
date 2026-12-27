@@ -502,7 +502,8 @@ Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD.
 3. **La période de l'assemblée ordinaire se lit 90 jours avant**, dans les échéances. Le schéma ne change pas : `avant_le` est le dernier jour de la période (G0).
 4. **Une note de crédit sans pièce avertit comme une facture**, à la validation, par la même situation (A3, C19).
 5. **« deja_remise » est un doublon** : cas 4 du modèle. « deja_convoquee » reste au cas 2, comme un appel déjà parti.
-6. **Un jour d'assemblée à venir est refusé** pour le seuil et pour une décision antérieure : 422 `champ_invalide`, « jour_a_venir », cas 4.
+6. **Un jour d'assemblée à venir est refusé** partout où un acte cite une assemblée déjà tenue : seuil, budget, contrat, acte modificatif,
+   titre de syndic, jugement qui vise une décision. 422 `champ_invalide`, « jour_a_venir », cas 4. Le jour même passe.
 7. **Sur une route qui crée, l'avertissement est toujours rendu.** Un fait déjà lu ne se tait que sur un objet qui existe.
 8. **Un constat en attente sur un lot divisé** se montre dans l'exemple « quotites_corrigees », seul avertissement de cette route.
 
@@ -514,6 +515,6 @@ Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD.
 | Période du 1er au 15 mars 2027, lue le 30 novembre, puis le 1er décembre 2026 | rien, puis l'échéance au 15 mars | compter depuis le dernier jour de la période |
 | Assemblée ordinaire tenue | l'échéance n'est plus rendue | ne pas relire l'assemblée |
 | Note de crédit sans pièce, validée | 409 `avertissement_a_lire`, « aucune_piece » ; puis inscrite, « sans pièce » | n'avertir que si le montant est positif |
-| Seuil, budget et contrat : assemblée demain, puis aujourd'hui, à 0 h 30 heure de Bruxelles | 422 `champ_invalide` ; puis accepté | comparer en temps universel ; refuser le jour même |
+| Seuil, budget, contrat, acte modificatif écrit ou corrigé, titre, jugement : assemblée demain, puis aujourd'hui, à 0 h 30 heure de Bruxelles | 422 `champ_invalide` ; puis accepté | comparer en temps universel ; refuser le jour même |
 | Même personne, deux créations avec le même fait | l'avertissement les deux fois | chercher le fait lu sur l'ACP |
 | Division d'un lot qu'un constat attend | 409 `avertissement_a_lire`, le lot est dit ; puis constat « à refaire » | diviser sans avertir |
