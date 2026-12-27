@@ -552,7 +552,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       les phrases sont décidées par délégation du PO)
     - Le titre suit les autres règles, dont un seul syndic à la fois. (Décidé par délégation du PO)
     - **Le titre de syndic seulement.** Une telle décision n'ouvre ni délégation, ni siège au conseil, ni
-      titre de commissaire, et ne révoque personne.
+      titre de commissaire, et ne révoque personne. Mettre fin par elle au mandat du syndic en place :
+      question posée au PO, non admis d'ici là. Ce mandat court jusqu'à son dernier jour, et le nouveau
+      commence au plus tôt le lendemain.
+    - Une décision « refusée selon le PV » ne prépare aucun titre. (Déduit du modèle, G9)
   - Un titre préparé se confirme tel quel, ou ne se confirme pas. Sofia n'en change rien. (Décidé par
     délégation du PO)
   - Étant donné une société syndic, alors son mandat nomme son représentant. Pour en changer, Sofia clôt ce
@@ -618,7 +621,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     conseil, refusé, et aucun titre n'est préparé ; séance sans quorum qui élit Claire syndic et Paul au
     conseil : le titre de Paul, refusé (cas 1) ; de même un commissaire, une délégation ou une révocation
     nés d'une décision « sans quorum » ou « adoptée selon le PV » ; titre de Claire né d'une telle décision,
-    PV signé pas encore déposé, refusé (cas 1) ; Sofia l'inscrit seule, sans préparation, refusé (cas 5).
+    PV signé pas encore déposé, refusé (cas 1) ; élection de Claire « refusée selon le PV », aucun titre
+    préparé, et l'inscrire est refusé (cas 1) ; mandat de Bruno jusqu'au 31 mars 2028, clos plus tôt sur une
+    décision « sans quorum », refusé (cas 1) ; Sofia l'inscrit seule, sans préparation, refusé (cas 5).
   - `@edge` : mandat de Bruno fini le 31 mars 2028, celui de Claire refusé le 31 mars, accepté le 1er
     avril ; trois ans jour pour jour, sans avertissement, un jour de plus, inscrit après avertissement, et
     le pouvoir s'arrête à trois ans ; mandat de quatre ans voté le 12 avril 2028 : alerte le 11 janvier
@@ -1160,8 +1165,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   **Brief** : capacité 1.
 - **Critères** :
   - La clé « ascenseur » exclut les garages : seuls les lots concernés paient.
-  - Le seuil de mise en concurrence cite la décision qui le fixe. Si elle est antérieure à
-    KoproGo, son PV est joint et tous les copropriétaires sont prévenus.
+  - Le seuil de mise en concurrence cite la décision qui le fixe. Si elle est antérieure à KoproGo, son PV
+    est joint et tous les copropriétaires sont prévenus. Sans décision citée, il s'inscrit après
+    avertissement, et tous lisent « décision à préciser ». Il ne sert qu'à avertir. (Décidé par délégation
+    du PO)
   - Bruno inscrit les deux comptes bancaires de l'ACP, avec un document de la banque. Tous les
     copropriétaires sont prévenus aussitôt, dès la première inscription.
   - Le premier compte sert tout de suite. Un nouveau compte inscrit le 3 mars sert à partir du
@@ -1174,14 +1181,17 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Une clause qui fixe la seconde assemblée à 25 % de présence n'est pas appliquée, et
     l'article 3.87 § 5 est affiché.
 - **Tests** :
-  - `@happy` : période annuelle et deux clés.
-  - `@negative` : clé sans aucun lot, ou lot inconnu ; seuil sans décision ; compte sans
-    document de la banque, IBAN invalide, ou même compte pour les deux fonds ; début d'exercice changé
-    après le premier appel, refusé et rien ne change.
-  - `@edge` : règle remplacée en cours d'année, chaque charge suit celle de sa date ; nouveau
-    compte au sixième jour, l'ancien sert, au septième, le nouveau ; un second changement
-    pendant l'attente repart pour sept jours ; premier compte remplacé le lendemain, le nouveau sert au
-    septième jour, comme les autres ; début d'exercice changé avant tout appel et toute charge, accepté.
+  - `@happy` : période annuelle et deux clés ; seuil sans décision, inscrit après avertissement, et Nadia
+    lit « décision à préciser ».
+  - `@negative` : clé sans aucun lot, ou lot inconnu, refusée (cas 4) ; seuil qui cite une décision d'une
+    autre ACP, refusé (cas 4) ; seuil inscrit par Nadia, refusé (cas 1) ; compte sans document de la banque,
+    refusé (cas 5) ; IBAN invalide, ou même compte pour les deux fonds, refusé (cas 4) ; début d'exercice
+    changé après le premier appel, refusé et rien ne change.
+  - `@edge` : seuil avec sa décision, aucun avertissement ; règle remplacée en cours d'année, chaque charge
+    suit celle de sa date ; nouveau compte au sixième jour, l'ancien sert, au septième, le nouveau ; un
+    second changement pendant l'attente repart pour sept jours ; premier compte remplacé le lendemain, le
+    nouveau sert au septième jour, comme les autres ; début d'exercice changé avant tout appel et toute
+    charge, accepté.
   - `@security` : un comptable ne change ni une clé, ni un compte de l'ACP ; un compte ne
     change jamais sans annonce ; une date d'effet passée ne raccourcit pas les sept jours.
 
@@ -1219,11 +1229,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     d'avant la reprise, à qui avait le lot le 1er juillet, donc Nadia, et 80,00 € d'après, selon les
     appels et les charges de chacune (FR-043). Le roulement revient à 3 000,00 €. (Décidé par
     délégation du PO, à confirmer par un comptable)
-  - La reprise demande les charges ordinaires de l'exercice précédent, avec leur pièce : 12 000,00 €
-    pour 2026. En cours d'exercice, elle demande aussi celles de l'exercice entamé, d'avant la
-    reprise. Elles fixent la réserve minimum des budgets suivants (FR-030). Si elles manquent, elles
-    sont listées comme manquantes et la reprise passe. (Décidé par délégation du PO, à confirmer par
-    un comptable)
+  - La reprise demande les charges ordinaires de l'exercice précédent, avec leur pièce : 12 000,00 € pour
+    2026. En cours d'exercice, elle demande aussi celles de l'exercice entamé, d'avant la reprise. Elles
+    fixent la réserve minimum des budgets suivants (FR-030). Un montant sans pièce s'inscrit après
+    avertissement, « sans pièce », et sert de base : l'écran le dit à côté du minimum. Il ne change aucun
+    solde. Si elles manquent, elles sont listées comme manquantes et la reprise passe. (Décidé par
+    délégation du PO, à confirmer par un comptable)
   - Sans syndic, ou avec un mandat déjà échu, la reprise attend : l'ACP nomme d'abord un syndic, qui la fait
     (FR-008). (Déduit de M2) Sofia ne voit jamais les comptes.
   - Ce que l'ACP doit s'inscrit créancier par créancier, avec sa facture. La somme des lignes
@@ -1244,11 +1255,13 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     sans lot, au nom du fournisseur (FR-034). Il va au plus ancien exercice ouvert. Aucun solde ne bouge.
     (Décidé par délégation du PO)
 - **Tests** :
-  - `@happy` : reprise des Tilleuls au 1er janvier ; puis un solde corrigé ; puis une reprise
-    avec deux créanciers ; ACP neuve, reprise à zéro.
+  - `@happy` : reprise des Tilleuls au 1er janvier ; puis un solde corrigé ; puis une reprise avec deux
+    créanciers ; ACP neuve, reprise à zéro ; 12 000,00 € de charges ordinaires de 2026 sans pièce, inscrites
+    après avertissement, « sans pièce » : le minimum de 2027 est de 600,00 €, la mention est à côté, et
+    aucun solde ne change.
   - `@negative` : trésorerie et sommes dues à l'ACP différentes des deux fonds et des dettes, l'écart est
     montré et bloque la validation ; dettes sans ligne, ou dont la somme est fausse ; roulement permanent
-    absent ou négatif ; charges ordinaires sans pièce, ou deux lignes pour le même exercice ; reprise
+    absent ou négatif ; deux lignes de charges ordinaires pour le même exercice, refusé (cas 4) ; reprise
     corrigée après une clôture, refusée ; après un transfert confirmé, refusée ; reprise datée du 1er avril
     alors qu'un paiement du 12 mars est inscrit, refusée et rien ne change ; reprise envoyée par Bruno sous
     un mandat échu, refusée.
@@ -1594,11 +1607,11 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-027 : Suivre un litige
 - **En tant que** copropriétaire, **je veux** savoir si l'ACP est en procès, **afin de**
   connaître le risque.
-- **Règles** : C14, C15. **Loi** : 3.92 §§ 1 et 9, 3.94 § 1, 4°. **Brief** : capacités 3
-  et 6.
+- **Règles** : A3, C14, C15. **Loi** : 3.92 §§ 1 et 9, 3.94 § 1, 4°. **Brief** : capacités 3 et 6.
 - **Critères** :
-  - Quand Bruno inscrit une action, avec son numéro de rôle, les copropriétaires sont
-    prévenus.
+  - Quand Bruno inscrit une action, avec son numéro de rôle, les copropriétaires sont prévenus. Sans pièce,
+    elle s'inscrit après avertissement, « sans pièce », et ils sont prévenus aussi. Elle ne change la part
+    de personne : seul un jugement le fait, avec sa pièce. (Décidé par délégation du PO)
   - Nadia gagne entièrement contre l'ACP : elle ne porte aucune part des frais.
   - Exemple, aux Tilleuls : 1 000,00 € d'honoraires et de dépens. A2, le lot de Nadia, porte 0,00 €. Les 840
     autres quotités portent tout : A1, B1 et B2 190,48 € chacun, C1 et C2 178,57 €, G1 et G2 35,71 €. Le
@@ -1607,7 +1620,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     correspondance avec l'avocat n'est pas ouverte à la partie adverse. » (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : action inscrite, puis jugement : Nadia gagne entièrement, 1 000,00 € de frais, A2 porte
-    0,00 € et A1 190,48 €.
+    0,00 € et A1 190,48 € ; action inscrite sans pièce, après avertissement, « sans pièce » : les
+    copropriétaires sont prévenus, et aucune part ne change.
   - `@negative` : Nadia inscrit elle-même le jugement, refusé et aucune part ne change (cas 1) ; montant des
     parts envoyé par l'écran, refusé (cas 4) ; jugement sans pièce, refusé (cas 4).
   - `@edge` : Nadia gagne en partie, elle participe : A2 porte 160,00 € des mêmes 1 000,00 €.
@@ -2168,7 +2182,8 @@ lots.
   - Au-dessus du seuil voté, le contrat cite plusieurs devis et leur cahier des charges. Avec un seul devis,
     l'écran demande pourquoi, et tous les copropriétaires le lisent. Sans motif, ou sans cahier des charges,
     le contrat s'inscrit après avertissement, et tous lisent « motif non donné » ou « sans cahier des
-    charges ». (Décidé par délégation du PO)
+    charges ». (Décidé par délégation du PO) Pour le motif, c'est la règle « motif obligatoire » du PO
+    (D14), adoucie par délégation, à confirmer par le PO.
   - Le contrat du syndic liste forfait et suppléments, avec la preuve de son assurance. Une prestation qui
     n'y est pas donne un avertissement à la validation de sa facture (FR-032).
   - Chaque contrat régulier reçoit une évaluation, jointe à l'assemblée ordinaire.

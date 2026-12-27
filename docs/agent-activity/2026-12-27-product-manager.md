@@ -115,3 +115,13 @@
 - Délégation, siège au conseil, commissaire et révocation nés d'une telle décision : non admis, faute de décision du PO.
 - Modèle, contrat, matrice, architecture, sécurité, stories et maquette : aux rôles suivants. Le résultat du gate est dans le compte rendu.
   Rien n'est poussé.
+
+## Sixième passe : quatre écarts avec le modèle
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `b9dfd177`
+- **Avertir au lieu de refuser** : seuil sans décision (FR-014), charges ordinaires de la reprise sans pièce (FR-016), action en justice sans
+  pièce (FR-027). Chaque `@negative` garde un vrai refus.
+- **À confirmer par le PO** : le motif d'un devis unique, adouci par délégation (FR-036).
+- **Question posée au PO** : mettre fin au mandat du syndic en place par une décision « adoptée selon le PV » ou « sans quorum ». Non admis d'ici
+  là (FR-004). « Refusé selon le PV » ne prépare aucun titre.
+- Seul le PRD change. Rien n'est poussé.
