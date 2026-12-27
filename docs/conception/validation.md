@@ -132,6 +132,9 @@ Avant toute donnée réelle, un juriste et un comptable relisent les points que 
 Reprises du premier rapport, car d'autres documents y renvoient. Le PO a suivi toutes ces recommandations le
 2026-12-24.
 
+**Remplacées depuis.** Le 2026-12-27, le PO a décidé qu'un mandat de syndic échu ne donne plus aucun pouvoir, sauf remettre
+le dossier (M2, M3). Cette décision remplace D10, et la première phrase de D5. La table garde le texte du 2026-12-24.
+
 | | Question | Recommandation suivie |
 |---|---|---|
 | D1 | Qui inscrit un fournisseur, un délégué, un acheteur ? | Fournisseur : écrit par qui encode, sans compte. Toute personne qui aura un accès : l'administratrice. Mandataire d'un vote : son nom suffit |

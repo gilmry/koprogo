@@ -1618,10 +1618,13 @@ class Conception(unittest.TestCase):
 
         # Cas 2 : 160,00 d'écart, 480,00 de roulement, 504,00 pour l'appel de 2028.
         x = v.simule([vente(date(2028, 3, 20))], v.CHARGES, date(2028, 3, 20))
-        self.assertEqual(x["soldes"], {"Nadia": 114400, "Ida": -98400})
+        # L'écriture corrective de 2027 : deux appels, 1 008,00, et 4,38 de charges.
+        self.assertEqual(x["corrections"], {2027: {"Nadia": 101238, "Ida": -101238}})
+        self.assertEqual(x["soldes"], {"Nadia": 215638, "Ida": -199638})
         # Cas 1 : 165 jours sur 365 des 1 760,00 sont à Nadia, et trois appels de 504,00 passent.
         x = v.simule([vente(date(2028, 3, 10))], v.CHARGES, date(2028, 3, 20))
         self.assertEqual(x["ecarts"][2027], {"Nadia": 16438, "Ida": -438})
+        self.assertEqual(x["corrections"], {})
         self.assertEqual(x["soldes"], {"Nadia": 215638, "Ida": -199638})
 
     def test_montants_tables_d_un_acte_appris(self):
@@ -1654,11 +1657,29 @@ class Conception(unittest.TestCase):
             (r"\| 3a \| 15 janvier 2028 \| 1er décembre 2027", "| 3a | 15 janvier 2028 | 1er janvier 2028"),
             (r"\| 5 \| (.*?) \| 20 mars 2029, 2027 et 2028 clos", r"| 5 | \1 | 20 mars 2028, 2027 clos"),
         ):
-            if "3a" in avant:
-                # 2027 est clos : la jouissance n'y change rien, seul 3b la suit.
-                self.assertEqual(self.montants(avant, apres), [])
-                avant, apres = avant.replace("3a", "3b"), apres.replace("3a", "3b")
-            self.assertNotEqual(self.montants(avant, apres), [], avant)
+            # 2027 est clos en 3a : son écriture corrective suit la jouissance, comme l'écart en 3b.
+            for x, y in {(avant, apres), (avant.replace("3a", "3b"), apres.replace("3a", "3b"))}:
+                self.vu(self.montants(x, y), "(C8)")
+
+    def test_montants_ecriture_corrective(self):
+        """C19 : chaque montant d'une écriture corrective écrit en phrase se recalcule."""
+        for juste, faux in (
+            (r"1 008,00 €, et 4,38 € d'écart", "1 008,00 €, et 4,83 € d'écart"),
+            (r"est de 1 144,00 € et", "est de 1 440,00 € et"),
+            (r"celui d'Ida de -984,00 €", "celui d'Ida de 984,00 €"),
+            (r"porter 872,77 €", "porter 872,07 €"),
+            (r"non\s+795,62 €", "non 795,26 €"),
+            (r"réclame 77,15 €", "réclame 77,51 €"),
+            (r"rend 77,15 €", "rend 77,51 €"),
+            (r"à 1 143,89 € dans les cas 2", "à 1 143,98 € dans les cas 2"),
+            (r"à 169,86 € dans le cas 3a", "à 168,96 € dans le cas 3a"),
+            (r"à 1 143,89 €\s+pour 2027", "à 1 143,98 € pour 2027"),
+            (r"2 096,00 € pour 2028", "2 069,00 € pour 2028"),
+        ):
+            with self.subTest(juste):
+                self.vu(self.montants(juste, faux), "écriture corrective")
+        self.vu(self.montants(r"Les lignes\s+passent alors", "Les lignes sont"), "phrase d'une écriture")
+        self.vu(self.montants(r"(\| 2 \| Nadia 160,00) \| [^|]*\|", r"\1 | aucune |"), "cas 2, lignes")
 
     def test_montants_ecarts_a_12500(self):
         for juste, faux in (("55,89", "55,90"), ("-135,89", "-135,80"), ("-80,00", "80,00"),
@@ -1670,9 +1691,10 @@ class Conception(unittest.TestCase):
             (r"\| En €, le soir du 20 mars 2028 \|", "prd"),
             (r"\| Cas \| Écart de 2027, en € \|", "prd"),
             (r"\| Cas \| Acte \|", "prd"),
-            (r"\| Confirmation le 20 mars \|", "prd"),
+            (r"\| Confirmation et écriture corrective le 20 mars \|", "prd"),
             (r"\| Confirmation \| 19 750,00 \|", "modele"),
             (r"\| Solde, en € \|", "modele"),
+            (r"\| Écriture corrective, en € \|", "modele"),
         ):
             self.vu(self.montants(avant, avant.replace("\\", "").replace("| ", "| Autre, ", 1), ou), "absente")
         self.vu(self.montants(r"Avec 12 500,00 € de charges", "Avec plus de charges"), "absente")

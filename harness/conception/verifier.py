@@ -2520,6 +2520,7 @@ class Transfert(NamedTuple):
     acte: date
     jouissance: date
     confirmation: date
+    rectifie: bool = False  # C8 : il corrige l'acheteur du transfert d'avant
 
 
 def cloture_de(annee):
@@ -2537,6 +2538,36 @@ def porteurs(ventes, part, annee):
     return siens
 
 
+def bonnes_ventes(confirmees):
+    """C8 : les ventes telles qu'elles auraient dû être. Un rectificatif vaut, pour l'argent, dès l'acte d'origine."""
+    bonnes = []
+    for z in confirmees:
+        if z.rectifie:
+            origine = bonnes.pop()
+            z = origine._replace(a=z.a)
+        bonnes.append(z)
+    return bonnes
+
+
+def ecriture_corrective(bonnes, appels, ecart, part, annee, noms):
+    """C19 : ce que l'exercice clos a laissé à chacun, moins ce qu'il aurait porté avec les bonnes données."""
+    un_appel = (BUDGET + RESERVE) // 4 * A2 // TOTAL
+    reserve = RESERVE // 4 * A2 // TOTAL
+    juste = porteurs(bonnes, part, annee)
+    lignes = {}
+    for nom in noms:
+        laisse, du = -ecart.get(nom, 0), juste.get(nom, 0)
+        for z in appels:
+            if z["annee"] == annee:
+                laisse += un_appel * (z["a"] == nom)
+                titulaire = next((b.a for b in reversed(bonnes) if b.acte <= z["le"]), "Nadia")
+                du += reserve * (titulaire == nom)
+        lignes[nom] = laisse - du
+    if sum(lignes.values()):
+        raise ValueError(f"écriture corrective de {annee} : ses lignes ne font pas zéro (C19)")
+    return lignes
+
+
 def simule(ventes, charges, fin, permanent=PERMANENT):
     """Le lot A2 jusqu'au soir de `fin` (C8, C13, C19, C20). Un appel part le 20 du mois qui précède
     son trimestre, et la personne appelée le paie. Un exercice se clôt le 15 mars suivant."""
@@ -2549,6 +2580,7 @@ def simule(ventes, charges, fin, permanent=PERMANENT):
         departs = (date(an - 1, 12, 20), date(an, 3, 20), date(an, 6, 20), date(an, 9, 20))
         gestes += [(le, 2, an) for le in departs]
     soldes, ecarts, appels, confirmees, passes = {"Nadia": 0}, {}, [], [], 0
+    corrections = {}
     # Le même jour : la clôture, puis la confirmation, puis l'appel.
     for le, genre, quoi in sorted(gestes, key=lambda g: g[:2]):
         if le > fin:
@@ -2561,14 +2593,22 @@ def simule(ventes, charges, fin, permanent=PERMANENT):
             confirmees.append(quoi)
             soldes[quoi.de] += rendu
             soldes[quoi.a] = soldes.get(quoi.a, 0) - rendu
+            bonnes = bonnes_ventes(confirmees)
             for z in appels:
-                if z["a"] == quoi.de and z["le"] >= quoi.acte and z["annee"] not in ecarts:
+                if z["a"] == quoi.de and z["le"] >= bonnes[-1].acte and z["annee"] not in ecarts:
                     z["a"], passes = quoi.a, passes + 1
                     soldes[quoi.de] += un_appel
                     soldes[quoi.a] -= un_appel
+            # C19 : chaque exercice clos garde ses comptes, une écriture corrective s'y ajoute.
+            for an, ecart in ecarts.items():
+                deja = corrections.setdefault(an, {})
+                lignes = ecriture_corrective(bonnes, appels, ecart, part, an, soldes)
+                for nom, ligne in lignes.items():
+                    soldes[nom] += ligne - deja.get(nom, 0)
+                    deja[nom] = ligne
         else:
             # C19 : les appels hors réserve de l'année, moins les charges au jour près.
-            siens = porteurs(confirmees, part, quoi)
+            siens = porteurs(bonnes_ventes(confirmees), part, quoi)
             ecarts[quoi] = {
                 nom: hors_reserve * sum(z["a"] == nom and z["annee"] == quoi for z in appels)
                 - siens.get(nom, 0)
@@ -2576,7 +2616,13 @@ def simule(ventes, charges, fin, permanent=PERMANENT):
             }
             for nom, ecart in ecarts[quoi].items():
                 soldes[nom] += ecart
-    return {"soldes": soldes, "ecarts": ecarts, "passes": passes * un_appel, "rendu": rendu}
+    return {
+        "soldes": soldes,
+        "ecarts": ecarts,
+        "corrections": corrections,
+        "passes": passes * un_appel,
+        "rendu": rendu,
+    }
 
 
 def par_personne(texte):
@@ -2599,13 +2645,18 @@ def table_d_une_vente(entetes, lignes):
         return "resultats"
     if entetes[0] == "Solde, en €":
         return "soldes"
+    if entetes[0] == "Écriture corrective, en €":
+        return "corrective"
     if "Égalité" in entetes and lignes[-1][0].startswith("Confirmation"):
         return "egalite"
     return None
 
 
 # Où chaque table se lit. Absente, elle ne se vérifierait plus.
-TABLES_D_UNE_VENTE = {"prd": {"soir", "cas", "resultats", "egalite"}, "modele": {"soldes", "egalite"}}
+TABLES_D_UNE_VENTE = {
+    "prd": {"soir", "cas", "resultats", "egalite"},
+    "modele": {"soldes", "corrective", "egalite"},
+}
 
 
 def lire_cas(ligne):
@@ -2619,9 +2670,70 @@ def lire_cas(ligne):
         avant = re.search(r"(\w+) avait vendu à (\w+) le ([^,]+), vente confirmée le (\d+)", dit)
         le = jour(avant[3])
         ventes.append(Transfert(avant[1], avant[2], le, le, le.replace(day=int(avant[4]))))
-    ventes.append(Transfert(de, a, jour(acte), jour(jouissance), confirmation))
+    ventes.append(
+        Transfert(de, a, jour(acte), jour(jouissance), confirmation, "rectificatif" in acte)
+    )
     clos = re.search(r"((?:\d{4}(?: et )?)+) clos", dit)
     return ventes, [int(x) for x in re.findall(r"\d{4}", clos[1])] if clos else []
+
+
+def lire_lignes(dit):
+    """« aucune », « Nadia 1,00 ; Ida -1,00 », ou une suite « 2027 : … . 2028 : … »."""
+    if dit == "aucune":
+        return {}
+    annees = re.split(r"(\d{4}) : ", dit)[1:] or ["2027", dit]
+    return {int(an): sans_zero(par_personne(x)) for an, x in zip(annees[::2], annees[1::2], strict=True)}
+
+
+def corrections_de(x):
+    return {an: sans_zero(e) for an, e in x["corrections"].items() if sans_zero(e)}
+
+
+def phrases_d_une_ecriture_fausses(texte, cas, autres):
+    """Les montants d'écriture corrective écrits en phrases dans FR-043, refaits."""
+    plat = re.sub(r"\s+", " ", texte)
+    m = rf"({MONTANT.pattern}) €"
+
+    def lignes(numero, charges):
+        ventes = cas[numero][0]
+        return corrections_de(simule(ventes, charges, ventes[-1].confirmation))
+
+    def de_nadia(corrigees, an):
+        return corrigees.get(an, {}).get("Nadia", 0)
+
+    deux, le_15_juin = cas["2"][0], date(2027, 6, 15)
+    x = simule(deux, CHARGES, deux[-1].confirmation)
+    ligne = {"Nadia": 0, "Ida": 0, **x["corrections"].get(2027, {})}
+    appels = 2 * ((BUDGET + RESERVE) // 4 * A2 // TOTAL)
+    part = CHARGES * A2 // TOTAL
+    bornes = (date(2027, 1, 1), date(2027, 12, 31))
+    dite, juste = (part_du_vendeur(part, *bornes, j) for j in (le_15_juin, date(2027, 7, 1)))
+    l2, l3, l4, l5 = (lignes(n, autres) for n in ("2", "3a", "4", "5"))
+    attendues = (
+        (
+            rf"deux appels de 2027 partis après l'acte, {m}, et {m} d'écart de charges\. "
+            rf"Avant elle, le solde de Nadia est de {m} et celui d'Ida de {m}",
+            [appels, ligne["Nadia"] - appels, *(x["soldes"][n] - ligne[n] for n in ("Nadia", "Ida"))],
+        ),
+        (
+            rf"C'était le 1er juillet\..*?devait porter {m} de charges, et non {m}\. "
+            rf"L'écriture corrective réclame {m} à Nadia et rend {m} à Ida",
+            [juste, dite, juste - dite, juste - dite],
+        ),
+        (
+            rf"Les lignes passent alors à {m} dans les cas 2 et 4, à {m} dans le cas 3a et, "
+            rf"dans le cas 5, à {m} pour 2027 et {m} pour 2028",
+            [de_nadia(x, an) for x, an in ((l2, 2027), (l3, 2027), (l5, 2027), (l5, 2028))],
+        ),
+    )
+    if l4.get(2027) != {"Ida": de_nadia(l2, 2027), "Lin": -de_nadia(l2, 2027)}:
+        yield "prd : écriture corrective, cas 2 et 4 : montants différents (C19)"
+    for motif, attendu in attendues:
+        lue = re.search(motif, plat)
+        if not lue:
+            yield "prd : phrase d'une écriture corrective absente"
+        elif [centimes(z) for z in lue.groups()] != attendu:
+            yield f"prd : écriture corrective : {lue[0][-90:]!r} écrit, {attendu} attendu (C19)"
 
 
 def ventes_fausses(nom, texte):
@@ -2653,9 +2765,20 @@ def ventes_fausses(nom, texte):
     if nom == "modele":
         for x in lues["soldes"][1]:
             fin = date(2028, 3, 15 if x[0].startswith("Clôture") else 20)
-            soldes = simule(le_15_juin(date(2028, 3, 20)), CHARGES, fin)["soldes"]
-            attendu = [soldes.get(qui, 0) for qui in lues["soldes"][0][1:]]
+            refait = simule(le_15_juin(date(2028, 3, 20)), CHARGES, fin)
+            # Cette table montre les soldes avant l'écriture corrective, qui a la sienne.
+            ligne = refait["corrections"].get(2027, {})
+            attendu = [refait["soldes"].get(n, 0) - ligne.get(n, 0) for n in lues["soldes"][0][1:]]
             egal(f"solde, {x[0]}", [centimes(c) for c in x[1:]], attendu)
+        noms = lues["corrective"][0][1:]
+        appels = 2 * ((BUDGET + RESERVE) // 4 * A2 // TOTAL)
+        sens = {"Nadia": appels, "Ida": -appels}
+        attendu = [
+            [sens[n] for n in noms],
+            [ligne[n] - sens[n] for n in noms],
+            [refait["soldes"][n] for n in noms],
+        ]
+        egal("écriture corrective", [[centimes(c) for c in x[1:]] for x in lues["corrective"][1]], attendu)
         return ecarts
 
     entetes, lignes = lues["soir"]
@@ -2666,10 +2789,12 @@ def ventes_fausses(nom, texte):
             "Écart de 2027, Ida": x["ecarts"][2027].get("Ida", 0),
             "Roulement rendu à Nadia et appelé à Ida": x["rendu"],
             "Appels qui passent de Nadia à Ida": x["passes"],
+            "Écriture corrective de 2027, Nadia": x["corrections"].get(2027, {}).get("Nadia", 0),
+            "Écriture corrective de 2027, Ida": x["corrections"].get(2027, {}).get("Ida", 0),
             "Solde de Nadia": x["soldes"]["Nadia"],
             "Solde d'Ida": x["soldes"]["Ida"],
         }
-        egal(titre, {z[0]: centimes(z[i]) for z in lignes}, attendu)
+        egal(titre, {z[0]: 0 if z[i] == "aucune" else centimes(z[i]) for z in lignes}, attendu)
 
     cas = {x[0]: lire_cas(x) for x in lues["cas"][1]}
     resultats = {x[0]: x[1:] for x in lues["resultats"][1]}
@@ -2678,7 +2803,8 @@ def ventes_fausses(nom, texte):
         confirmation = ventes[-1].confirmation
         x = simule(ventes, CHARGES, confirmation)
         egal(f"cas {numero}, exercices clos", clos, sorted(x["ecarts"]))
-        dits, juste, suite = resultats[numero]
+        dits, corrige, juste, suite = resultats[numero]
+        egal(f"cas {numero}, lignes", lire_lignes(corrige), corrections_de(x))
         # « Nadia 160,00, puis 160,00 pour 2028 »
         puis = re.search(rf"(\w+) {MONTANT.pattern}, puis ({MONTANT.pattern}) pour (\d{{4}})", dits)
         lu = {2027: sans_zero(par_personne(dits))}
@@ -2711,6 +2837,7 @@ def ventes_fausses(nom, texte):
             quoi = f"avec {phrase[1]} € de charges, cas {numero}"
             egal(quoi, sans_zero(par_personne(reste)), sans_zero(e))
     egal(f"cas montrés avec {phrase[1]} € de charges", sorted(vus), sorted(cas))
+    ecarts += phrases_d_une_ecriture_fausses(texte, cas, centimes(phrase[1]))
     return ecarts
 
 
@@ -2752,7 +2879,7 @@ def cas_de_correction_faux(prd):
     # C19 : la clôture rend tout l'écart. Le roulement revient au permanent, ici zéro.
     yield from compare("g", e, [x["rendu"], e["Nadia"], e["Ida"], 0, RESERVE])
 
-    # h, i, j. La note reprend les parts faites à la clôture de sa charge, jamais un nouveau calcul.
+    # h, i, j. La note reprend les parts de la clôture, ou celles qu'une écriture corrective a corrigées.
     note, exercice = montants(cas["h"][0])[0], int(re.search(r"prime de (\d{4})", cas["h"][0])[1])
     clos, veille = cloture_de(exercice), timedelta(days=1)
     ventes = {"h": vente(cas["h"][0])}
@@ -2761,8 +2888,10 @@ def cas_de_correction_faux(prd):
         confirmation = cloture_de(int(dit[2])) + (veille if dit[1] == "après" else -veille)
         ventes[nom] = vente(cas["i"][0], confirmation)
     for nom, z in ventes.items():
-        connues = [z] if z.confirmation <= clos else []
-        parts = porteurs(connues, note * A2 // TOTAL, exercice)
+        parts = porteurs([z], note * A2 // TOTAL, exercice)
+        corrige = z.confirmation > clos and len(sans_zero(parts)) > 1
+        if ("écriture corrective" in cas[nom][1]) != corrige:
+            yield f"correction, cas {nom} : écriture corrective {'non ' * corrige}dite (C19)"
         yield from compare(nom, parts, [m for m in parts.values() if m])
 
 

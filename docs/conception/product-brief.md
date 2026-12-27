@@ -5,7 +5,8 @@
   0.2.0. Syndics bénévoles et professionnels. Changent les
   sections 1, 5bis, 6, 10, 11, 12, 13, 15, 17, 18 et 19.
 - **Aligné le 2026-12-27** sur la décision du PO qui remplace l'avis obligatoire d'un juriste par un
-  [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) : sections 2, 15 et 19.
+  [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) : sections 2, 15 et 19. Puis sur deux autres décisions du PO, du
+  même jour : une aide à la conformité, sans garantie (section 5), et le mandat échu (section 10).
 - **Date** : 2026-12-24
 - **Porte Foyer** : `nouveau`
 - **Accompagné de** : [normes.md](../domaine/normes.md) (la loi, article par
@@ -85,6 +86,10 @@ dans les règles, que sa part est juste ou que le mandat du syndic court encore.
 - **L'ACP garde tout.** Changer de syndic ne déplace aucune donnée.
 - **La loi est dans l'outil.** Quorum, majorités, délais et incompatibilités sont
   calculés, expliqués et reliés à leur article.
+- **Une aide à la conformité, sans garantie.** KoproGo aide à respecter la loi. Il ne
+  garantit pas qu'un acte est conforme, et ne remplace ni un professionnel, ni un juge.
+  Quand la règle est claire, il bloque. Quand elle se discute, il avertit, et la personne
+  décide. Ailleurs, il aide.
 - **Rien ne s'efface en silence.** Un acte validé ne se modifie pas. On l'annule ou on
   le remplace, et les deux restent visibles.
 - **Personne n'agit sans titre.** Chaque acte dit qui l'a fait et à quel titre.
@@ -208,7 +213,8 @@ constructeurs :
 3. Un acte validé ne se modifie jamais.
 4. L'acte de base se valide si la somme des quotités égale son total.
 5. Une ACP a au plus un syndic titulaire. Son mandat dure trois ans au plus.
-6. Un mandat échu passe en mode restreint : convoquer, payer l'urgent, transmettre.
+6. Un mandat de syndic échu ne donne plus aucun pouvoir, sauf remettre le dossier. Une
+   alerte part avant.
 7. Sans syndic, aucun paiement. On peut lire et réunir une assemblée pour en nommer un.
 8. Le quorum se constate en début de séance, en têtes **et** en quotités, ou par plus
    des trois quarts des quotités.

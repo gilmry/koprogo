@@ -23,6 +23,10 @@
     confirmer par un comptable ; le remboursement d'un avoir (C19) ; la commande du serveur (S5), dont l'effacement d'une pièce
     reste à confirmer par un juriste ;
   - supprimé : le délai imposé à un nouveau titre de syndic avant son premier constat (C8).
+- **Décidé par le PO**, le 2026-12-27 :
+  - un mandat de syndic échu ne donne plus aucun pouvoir, sauf remettre le dossier ; aucun paiement ne part, même urgent (M2, M3) ;
+  - une erreur sur un exercice clos se corrige par une écriture corrective dans l'exercice ouvert (C19) ;
+  - l'effacement des données d'un syndic échu attend la remise du dossier (A5), à confirmer par l'ASBL avant toute donnée réelle.
 - **Accepté comme base de travail**, le 2026-12-26 : tous les autres changements décidés par délégation. Le PO ne les a pas
   validés un par un, et peut revenir sur chacun. Un juriste et un comptable relisent avant toute donnée réelle.
 - **Le passage au code n'est pas accordé.** Il demande un accord séparé.
@@ -151,7 +155,7 @@ La case « oui » de la matrice ne suffit pas : le serveur relit qui a agi, sous
 Inscrire les règles propres : le syndic y inscrit aussi les deux comptes de l'ACP. Un nouveau compte sert sept
 jours après son inscription, le premier tout de suite. Tous sont prévenus aussitôt (C1).
 
-Inscrire la situation de départ : le syndic, même échu (M2). Sans elle, aucun transfert ne se confirme et aucun exercice ne se
+Inscrire la situation de départ : le syndic en fonction. Avec un mandat déjà échu, l'ACP nomme d'abord un syndic (M2). Sans elle, aucun transfert ne se confirme et aucun exercice ne se
 clôt : elle s'inscrit, même à zéro. Elle ne se corrige plus dès qu'un exercice est clos ou qu'un transfert est confirmé. Une
 correction des premiers titulaires ne la fige pas (C8).
 
@@ -248,13 +252,16 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Appeler les fonds** : vaut aussi pour renvoyer un appel non soldé sur le nouveau compte de l'ACP (C3).
 - **Clore un exercice** : les exercices se closent dans l'ordre. La clôture attend toute vente à confirmer dont l'acte ou la
   jouissance tombe au plus tard ce jour-là, et toute correction des premiers titulaires à confirmer. Elle demande une reprise
-  inscrite (C8, C20).
+  inscrite (C8, C20). La correction d'une vente confirmée la retient aussi, tant qu'elle attend sa confirmation (C8).
+- **Écriture corrective** : personne ne la saisit. Elle naît d'une confirmation. Pour une vente ou des titulaires, le syndic constate
+  et l'administratrice confirme. Pour des quotités, une administratrice écrit l'acte corrigé, une autre le valide. L'administratrice
+  lit la pièce, les personnes et les dates, jamais les montants. Chaque personne lit sa ligne, jamais celle d'une autre (C8, C19, S1).
 - **Encoder un paiement reçu** : la part d'un copropriétaire, avec son lot ; ou l'argent reçu pour autre chose, d'un
   copropriétaire ou d'un tiers, sans lot, avec le payeur et la nature (C16). C'est aussi le cas d'un fournisseur qui rend l'argent
   d'une charge d'avant la reprise. Un virement entre les deux comptes de
   l'ACP demande le pouvoir de payer.
-- **Rembourser un avoir** : même point d'API, mais il demande le pouvoir de payer et une pièce. Impossible sans syndic (M7),
-  et refusé au syndic échu, car ce n'est pas urgent (M3). Vers un autre compte que celui d'où l'argent est venu, il faut une
+- **Rembourser un avoir** : même point d'API, mais il demande le pouvoir de payer et une pièce. Impossible sans syndic en
+  fonction, mandat échu compris (M2, M7). Vers un autre compte que celui d'où l'argent est venu, il faut une
   demande confirmée. Le conseil voit alors « autre compte » et le lot. La personne remboursée est prévenue à chaque fois (C19).
 - **Pièce de nature « remboursement »** : la lisent qui peut rembourser un avoir et, une fois l'avoir rendu, la personne remboursée,
   tant qu'elle a un titre. Le conseil, le commissaire, le comptable externe, un délégué sans le pouvoir de payer et un dépannage
@@ -304,9 +311,9 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Lire une vente** : le nom des acquéreurs, jamais leur adresse ni leur courriel, pas même pour le syndic qui les a
   envoyés (S1). Il en va de même des personnes citées dans les points d'une requête. Les constats remplacés
   (`constats_remplaces`) ne se lisent que par le syndic : tout autre lecteur du dossier ne voit que le dernier (C8).
-- **Constater le transfert** : le syndic. Avant la confirmation, un nouveau constat remplace le précédent. Après, il est refusé
-  (C8). La réponse lui dit, assemblée par assemblée, quelle procuration est à vérifier (C13). Il peut aussi dire son constat
-  « sans suite », avec un motif que lui seul relit. Un syndic échu ne constate pas (M3). Après la confirmation, le syndic voit
+- **Constater le transfert** : le syndic. Avant la confirmation, un nouveau constat remplace le précédent. Après, seule
+  la correction d'une vente confirmée passe : le syndic la constate, avec la pièce et un motif, et l'administratrice la confirme (C8). La réponse lui dit, assemblée par assemblée, quelle procuration est à vérifier (C13). Il peut aussi dire son constat
+  « sans suite », avec un motif que lui seul relit. Un syndic échu ne constate pas (M2). Après la confirmation, le syndic voit
   la fiche retenue, pas avant.
 - **Corriger les premiers titulaires** : la même route, le syndic seul, avec la pièce et un motif que lui seul relit. L'administratrice
   confirme. Refusé dès qu'un exercice est clos ou qu'un transfert de ce lot est confirmé, sauf pour un lot sans titulaire né d'une
@@ -315,7 +322,7 @@ correction des premiers titulaires ne la fige pas (C8).
   dates. Personne ne l'ouvre plus (A1, S5).
 - **Preuve rompue** : qui lit la preuve voit le rang, le type et la date de la première entrée touchée. Le nom de l'acte ne se
   lit que si son titre ouvre cet acte aujourd'hui, C15 comprise. L'administratrice ne lit pas la preuve (A1).
-- **Passation** : le syndic sortant remet. Sans successeur, la personne qui présidait la dernière assemblée reçoit et lit.
+- **Passation** : le syndic sortant remet, que son mandat soit clos ou échu (M3). Sans successeur, la personne qui présidait la dernière assemblée reçoit et lit.
   Elle lit aussi la liste des participants, noms, lots et parts, sans coordonnées, de la passation jusqu'à ce qu'un syndic
   soit en fonction (M6).
 
@@ -362,9 +369,10 @@ seule chose. Une fois le compte ouvert, la personne seule change son courriel et
 
 **Demander l'effacement** : avec un code récent. Réussi, il ferme aussitôt toutes les sessions de la personne ; ses liens, ses
 codes et son second facteur ne servent plus. Refusé, il ne ferme rien. Réussi, la réponse dit ce qui reste, et pourquoi (A5).
-Représenter une société dans un titre (T8), ou garder des pouvoirs sous un mandat de syndic échu (M2), le retient comme un titre en cours.
+Représenter une société dans un titre le retient comme un titre en cours (T8).
 Être le mandataire désigné d'un lot (B3) le retient aussi, même sans titre en cours. (Décidé par délégation du PO, à confirmer par
-un juriste)
+un juriste) Un mandat de syndic échu n'est plus un titre en cours, mais l'effacement attend la remise du dossier, même si un nouveau
+syndic est en fonction (A5, M3). (PO, 2026-12-27, à confirmer par l'ASBL avant toute donnée réelle)
 
 **Chercher une personne** : entre plusieurs personnes du même nom, l'administratrice, et elle seule, lit la commune de chacune.
 Sans homonyme, la commune est absente. Ni rue, ni code postal, ni courriel, ni téléphone, ni date de naissance (A5). Un
@@ -386,7 +394,7 @@ Seule la personne qui exploite le serveur le fait, par une commande (FR-050,
 | Situation | Ce qui reste permis |
 |---|---|
 | **Mandat à venir** | rien |
-| **Syndic échu**, sans successeur | convoquer et tenir l'assemblée, faire la reprise des comptes (M2), encoder, valider et payer l'urgent avec un motif visible de tous (M3), transmettre |
+| **Syndic échu** | remettre le dossier, rien d'autre (M2, M3). S'il a un lot, il garde tous ses droits de copropriétaire (T3). L'ACP est sans syndic |
 | **Syndic sortant** | transmettre le dossier, sans rien lire de postérieur à son départ. S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
 | **ACP sans syndic** | lire, et nommer un syndic : c'est le seul point à l'ordre du jour. Aucun paiement (M7) |
 | **Syndic provisoire**, **administrateur provisoire** | les seules missions de la décision ou du jugement (M4, M15) |
@@ -416,7 +424,9 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la command
 | Un copropriétaire dépose son accord au courriel ; qui tient la séance dépose procurations et PV | PO, D2 |
 | Qui convoque sans syndic, ou après une requête sans suite, écrit l'ordre du jour | PO, D3 |
 | L'administratrice confirme le nouveau titulaire après une vente | PO, D4 |
-| Le syndic échu fait la reprise, et encode, valide et paie l'urgent nouveau | PO, D5 et D10 |
+| Le syndic échu ne garde que la remise du dossier. Cela remplace ce que D5 et D10 lui laissaient : la reprise, et l'urgent à encoder, valider et payer | PO, 2026-12-27, M2, M3 |
+| L'effacement attend la remise du dossier par le syndic échu | PO, 2026-12-27, A5 |
+| Une vente confirmée se corrige : le syndic constate, l'administratrice confirme | PO, 2026-12-27, pour l'écriture corrective ; délégation du PO pour le chemin, C8, C19 |
 | L'administratrice lit le PV signé qui nomme | PO, D7 |
 | La partie adverse ne lit rien de l'avocat, même membre du conseil | PO, D9 |
 | Une arrivée et une correction se notent comme un départ : route renommée | PO, D11 |
