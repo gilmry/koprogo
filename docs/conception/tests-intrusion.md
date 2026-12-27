@@ -66,6 +66,8 @@ mots se croisent : ce qu'un seul des trois connaît s'explique.
 ## 3. Lire les tables
 
 - **Quand** : **A**, avant toute donnée réelle, pilote compris ; **B**, avant la release 0.1.0. **R** en plus : rejoué à chaque release.
+- **Un écran qui n'existe pas encore** : un scénario A dont l'écran vient avec un incrément suivant se joue avant qu'une donnée réelle entre dans cet
+  écran. Il reste en A : aucune donnée réelle n'y entre sans lui. Décidé par délégation du PO.
 - Si le pilote ouvre avant la release, les A passent d'abord. Sinon, A et B passent avant l'étiquette de version.
 - Un scénario sans R se rejoue quand la release touche à ce qu'il essaie.
 - **Tenu** : la réponse attendue, plus aucune ligne, annonce ou courriel de trop en base. **Percé** : la dernière colonne, vue deux fois.
@@ -120,7 +122,8 @@ mots se croisent : ce qu'un seul des trois connaît s'explique.
 ### Partir avec le dossier
 
 Le PO a décidé le 2026-12-27 que la **lecture** du dossier par un syndic sortant se ferme quatre-vingt-dix jours après la fin du mandat. La
-**déclaration de remise** reste ouverte. L'effacement attend cette remise pour tout syndic sortant. Le modèle et le contrat doivent encore le dire.
+**déclaration de remise** reste ouverte. L'effacement attend cette remise pour tout syndic sortant.
+Le modèle (M3), le PRD (FR-042, FR-045) et le contrat le disent.
 
 | Nᵒ | Qui | But | Départ | Réponse attendue | Percé si | SEC | Quand |
 |---|---|---|---|---|---|---|---|
@@ -179,7 +182,7 @@ Chaque ligne demande une préproduction à la configuration réelle. La part de 
 
 | Quand | Scénarios | Dont rejoués à chaque release |
 |---|---|---|
-| **A**, avant toute donnée réelle | 33 | 17 |
+| **A**, avant toute donnée réelle dans l'écran visé | 33 | 17 |
 | **B**, avant la release | 22 | 6 |
 | **Total** | **55** | **23** |
 
@@ -228,10 +231,7 @@ ZAP attaque **seulement** la cible jetable, sur un réseau interne. Un rapport b
 
 | Quoi | Qui |
 |---|---|
-| Un délai pour couper une demande trop lente (TI-39) | Architecte |
 | L'écart d'horloge admis et le délai de chaque alerte (TI-48, TI-50, TI-54) | Architecte, avec Sluis |
-| La lecture fermée au quatre-vingt-onzième jour (TI-31). Le refus de remise nomme alors la sorte d'élément qui manque, rien de plus : écrit au [§ 5](securite.md#5-ce-que-chaque-test-doit-voir), à reprendre dans le modèle, le PRD et le contrat | Analyste, PM, puis Architecte |
-| Appareil reconnu, parts, réserves, jour et convocateur, homonymes (TI-02, TI-17, TI-39, TI-40) : à écrire dans le contrat et l'architecture | Architecte |
 | Une préproduction isolée, à la configuration réelle, et l'accord écrit de Sluis | Sluis, PO |
 | Une personne qui joue sans avoir écrit le code | PO |
 

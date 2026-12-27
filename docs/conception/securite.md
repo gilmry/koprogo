@@ -12,7 +12,7 @@
 - **Réserves** : elles suivent le [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand), décidé par le PO le
   2026-12-27, qui dit qui répond et avant quel moment. Les numéros cités ici sont ceux des questions du modèle, § 13. Aucune n'a encore
   de réponse. **Le passage au code n'est pas accordé** : il demande un accord séparé.
-- **Comptes à jour** : quatorze gestes sensibles, 30 exigences, citations relevées dans les 132 stories
+- **Comptes à jour** : quatorze gestes sensibles, 30 exigences, citations relevées dans les 145 stories
   ([§ 5](#de-la-menace-à-la-story)). Les lignes qui suivent sont l'historique : chacune dit l'état de son jour.
 - **Corrigé le 2026-12-24 par l'Architecte** : les faits que le modèle, le PRD et le contrat ont changés depuis (§ 5, 6
   et 7). Aucune exigence n'est affaiblie.
@@ -55,6 +55,8 @@
 - **Repris le 2026-12-27 par l'architecte sécurité (passe groupée)** : appareil reconnu, demandes sans session, parts et réserves du quota et du débit,
   jour et convocateur d'une assemblée montrés avant de confirmer, homonymes montrés avant d'inscrire, lecture du dossier fermée après
   quatre-vingt-dix jours ; SEC-006 et SEC-014 rendues mesurables. Aucune exigence neuve, aucune affaiblie.
+- **Repris le 2026-12-27 par l'architecte sécurité (finition)** : table des stories sur les 145, titre né d'une assemblée selon T10, délais d'une
+  demande lente, § 6 vérifié fichier par fichier. Aucune exigence neuve, aucune affaiblie.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -939,14 +941,15 @@ Tout ce qui s'envoie est borné. Les chiffres sont des hypothèses, à revoir à
 | Limite | Chiffre | Au-delà | Se prouve dans |
 |---|---|---|---|
 | Une réponse composée par le serveur | 1 000 000 octets, avant compression, fichiers des pièces exclus | gate `mesure` rouge. La liste passe alors en pages dans le contrat : on ne relève pas le chiffre pour verdir | 3.5, puis 4.12, 5.11 et 6.7 |
-| Usage d'un lien d'activation, et ouverture d'un lien de vente | 30 par quinze minutes pour une même origine, chaque route à part ; non mesuré | refus 429 `trop_d_essais`, le même pour un lien valable ou inconnu, sans effet sur les autres origines | 1.4 et 6.5, à y écrire |
+| Usage d'un lien d'activation, et ouverture d'un lien de vente | 30 par quinze minutes pour une même origine, chaque route à part ; non mesuré | refus 429 `trop_d_essais`, le même pour un lien valable ou inconnu, sans effet sur les autres origines | 1.12 et 6.5 |
 | Demandes d'une personne connectée | 300 par minute | refus 429, sans effet sur les autres personnes | 1.8 |
 | Demandes vers une même ACP | 1 200 par minute, toutes personnes ensemble | refus 429, sans effet sur les autres ACP | 1.8 |
-| Réserve de ce débit | dès 960 dans la minute, seules passent les personnes qui en ont fait moins de 60 vers cette ACP | refus 429 aux autres | 1.8, à y écrire |
+| Réserve de ce débit | dès 960 dans la minute, seules passent les personnes qui en ont fait moins de 60 vers cette ACP | refus 429 aux autres | 1.8 |
 | Demandes de mot de passe oublié | 5 par quinze minutes pour un même courriel, inscrit ou non ; 30 pour une même origine ; non mesuré | refus 429, la même réponse, rien n'est gardé | 1.4 |
 | Pièces d'une ACP | 5 000 000 000 octets, soit 250 fichiers de la plus grande taille | dépôt refusé, rien n'est gardé, les pièces déjà là se lisent toujours | 3.1 |
-| Part d'une personne dans ces pièces | 500 000 000 octets par ACP, sauf pour le syndic en fonction et pour qui tient une séance | dépôt refusé, `quota_atteint` | 3.1, à y écrire |
-| Réserve de ce quota | les 1 000 000 000 derniers octets servent au syndic en fonction et à qui tient une séance | dépôt refusé aux autres, `quota_atteint` | 3.1, à y écrire |
+| Part d'une personne dans ces pièces | 500 000 000 octets par ACP, sauf pour le syndic en fonction et pour qui tient une séance | dépôt refusé, `quota_atteint` | 3.14 |
+| Réserve de ce quota | les 1 000 000 000 derniers octets servent au syndic en fonction et à qui tient une séance | dépôt refusé aux autres, `quota_atteint` | 3.14 |
+| Une demande envoyée trop lentement | 5 secondes pour les en-têtes, 30 pour un corps, 300 pour une pièce ; non mesuré ([architecture, § 4](architecture.md#4-infrastructure-du-serveur)) | coupée, 408, et les autres demandes sont servies | 0.7 |
 
 **Où `mesure` se construit** : dans la story 3.5, qui clôt l'incrément 1. Ses mesures y sont un critère. La base est celle du [PRD, § 7](prd.md#7-exigences-non-fonctionnelles) : 100 ACP de 19 lots,
 cinq ans d'histoire. À 3.5, elle ne contient que ce qui existe. Les votes s'ajoutent en 4.12, les comptes en 5.11, la vente
@@ -1024,11 +1027,15 @@ Règles : C8, FR-043. Même chemin que la vente : le syndic constate, l'administ
 ### Un titre né d'un procès-verbal (SEC-003, SEC-007, SEC-009, SEC-014)
 
 Règles : M2, M7, M8, T10, FR-004, [ADR 0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#dix-huitième-amendement-du-2026-12-27).
+« Convoquée par un syndic » veut dire : en fonction le jour de l'envoi. Un syndic échu ne convoque pas, et l'assemblée qu'il convoquerait ne donne pas de
+titre. Qui inscrit et qui confirme lisent donc sur le PV le jour, et qui a convoqué. Décidé par délégation du PO.
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
 | Sans le jour de l'assemblée, ou sans dire qui l'a convoquée : refusé | les rendre facultatifs |
-| Convoquée par le syndic et tenue après son dernier jour : 422, « assemblee_apres_le_mandat ». Le dernier jour lui-même : elle passe | comparer à la date du PV, ou au jour de la demande |
+| Convoquée par un syndic, et tenue un jour où aucun syndic n'était en fonction : 422, « assemblee_apres_le_mandat ». Le dernier jour du mandat : elle passe | comparer à la date du PV, à celle de son dépôt, ou au jour de la demande |
+| Tenue le lendemain du dernier jour de Bruno, qui l'avait convoquée à temps, un autre syndic, même provisoire, en fonction ce jour-là : elle passe | ne regarder que le mandat de qui l'a convoquée |
+| Aucun titre de syndic plus ancien : rien à comparer, elle passe | refuser faute de titre à comparer |
 | Convoquée sans syndic, ou par un juge : elle passe | refuser toute assemblée tenue après le mandat |
 | Le jour, qui a convoqué, et la personne qui l'a déclaré sont dans la trace de l'inscription | ne garder que le titre |
 | Rosa lit le jour de l'assemblée et qui l'a convoquée avant d'inscrire ou de confirmer. S'ils changent entre-temps : 409 `etat_change` | ne montrer que le nom et le droit ; confirmer sans comparer ce qui a été lu |
@@ -1060,6 +1067,7 @@ limite de temps. L'effacement de ses données attend cette remise. La loi ne dit
 | Remise déclarée : il ne lit plus rien, même avec sa session encore ouverte. Un lot à lui garde ses droits de copropriétaire, et eux seuls | garder l'accès jusqu'à la fin de la session |
 | Partie adverse dans un litige, sortant ou président de la dernière assemblée : la correspondance avec l'avocat n'est ni dans la passation, ni comptée comme cachée | copier le dossier sans repasser par la règle de lecture |
 | Aucune pièce de remboursement dans la passation, pour personne | la prendre avec les comptes |
+| Pendant ses quatre-vingt-dix jours, il désigne une pièce déjà au dossier et qu'il a le droit de lire. Il n'en dépose aucune : 403. Ensuite, il explique seulement | lui laisser le dépôt avec la remise |
 | La remise cite une pièce d'une autre ACP, puis une pièce qu'il ne peut pas lire : même refus que pour une pièce inconnue | la nommer dans le refus |
 | L'explication d'un élément absent contient une balise : elle s'affiche comme du texte | l'afficher telle quelle |
 | Deux remises envoyées ensemble : une seule passe. La trace dit qui, et quand | ne pas relire l'état sous le verrou de l'ACP |
@@ -1125,42 +1133,43 @@ première table de ce paragraphe, et dans les précisions.
 
 | Exigence | Menace, en bref | Stories qui la citent | À ajouter |
 |---|---|---|---|
-| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.6, 1.8, 1.16, 1.20, 1.33, 2.5, 2.10, 3.2, 3.3, 3.5, 3.6, 3.8, 3.13, 4.12, 4.15, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.14, 5.17, 5.19, 5.22, 6.3, 6.4, 6.6, 6.7, 6.11, 6.13, 6.14, 6.17, 6.18, 6.19, 6.21, 6.25, 6.26, 6.27, 6.29 | rien |
+| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.6, 1.8, 1.16, 1.20, 1.33, 2.5, 2.10, 3.2, 3.3, 3.5, 3.6, 3.8, 3.13, 4.12, 4.15, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.14, 5.17, 5.19, 5.22, 5.23, 6.3, 6.4, 6.6, 6.7, 6.11, 6.13, 6.14, 6.17, 6.18, 6.19, 6.21, 6.25, 6.26, 6.27, 6.29, 6.32 | rien |
 | SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 2.5, 3.13, 4.3, 4.5, 4.7, 5.2, 5.15, 5.20, 6.10, 6.16 | rien |
-| SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 2.5, 2.8, 3.9, 4.2, 4.3, 4.5, 4.7, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.30 | rien |
-| SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4, 1.30 | l'appareil reconnu, au Scrum Master |
-| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.18, 1.23, 1.24, 1.29, 1.30, 2.4, 2.6, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 4.15, 6.1, 6.3, 6.5, 6.10, 6.12, 6.15 | rien |
+| SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 1.36, 2.5, 2.8, 3.9, 4.2, 4.3, 4.5, 4.7, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.30, 6.33, 6.34 | rien |
+| SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4, 1.30, 1.34 | rien |
+| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.18, 1.23, 1.24, 1.29, 1.30, 1.34, 2.4, 2.6, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 4.15, 6.1, 6.3, 6.5, 6.10, 6.12, 6.15, 6.33 | rien |
 | SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 1.30, 1.31, 3.4, 3.10 | rien |
-| SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 2.2, 2.3, 2.9, 2.10, 2.11, 3.2, 3.7, 3.12, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29, 6.31 | rien |
+| SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 1.37, 2.2, 2.3, 2.9, 2.10, 2.11, 3.2, 3.7, 3.12, 3.14, 4.6, 4.9, 4.14, 4.15, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 5.23, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29, 6.31, 6.32, 6.33, 6.34 | rien |
 | SEC-008 | couper la fin de la chaîne | 0.7, 3.2 | rien |
-| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.18, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 1.29, 1.32, 1.33, 2.2, 2.3, 2.4, 2.5, 2.6, 2.10, 2.11, 3.7, 3.10, 3.13, 4.4, 4.6, 4.9, 4.16, 5.4, 5.5, 5.9, 5.14, 5.17, 5.18, 5.19, 5.20, 6.1, 6.3, 6.5, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30 | rien |
-| SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 5.3, 5.15, 5.16 | rien |
+| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.18, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 1.29, 1.32, 1.33, 1.35, 1.36, 1.37, 2.2, 2.3, 2.4, 2.5, 2.6, 2.10, 2.11, 3.7, 3.10, 3.13, 3.14, 4.4, 4.6, 4.9, 4.16, 5.4, 5.5, 5.9, 5.14, 5.17, 5.18, 5.19, 5.20, 5.23, 6.1, 6.3, 6.5, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30, 6.32, 6.33 | rien |
+| SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 1.35, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 5.3, 5.15, 5.16 | rien |
 | SEC-011 | changer l'IBAN d'un fournisseur | 5.3, 5.5, 5.14 | rien |
 | SEC-012 | déposer un fichier piégé | 1.5, 3.1, 3.6 | rien |
 | SEC-013 | deviner ou faire suivre un lien | 1.14, 6.4, 6.5 | rien |
-| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.33, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 3.1, 3.2, 3.6, 3.9, 4.3, 4.9, 4.10, 4.11, 5.9, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.23, 6.24, 6.27 | rien |
-| SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.20, 1.21, 1.22, 1.25, 1.27, 1.31, 2.7, 2.9, 3.3, 3.4, 3.6, 3.7, 3.8, 4.4, 5.10, 5.14, 5.21, 6.2, 6.5, 6.7, 6.28, 6.29 | rien |
-| SEC-016 | faire agir une personne à son insu | 1.1 | 0.2, pour le cadre d'un autre site |
-| SEC-017 | épuiser le serveur | 0.2, 0.7, 1.8, 1.31, 3.1, 3.5, 4.12, 5.11, 6.7 | 1.4 et 6.5 pour les liens ; parts et réserves en 1.8 et 3.1 |
-| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.24, 1.27, 1.28, 1.30, 2.2, 2.4, 2.5, 2.6, 3.4, 3.7, 3.10, 4.4, 5.6, 5.14, 6.2, 6.5, 6.10, 6.12, 6.14, 6.15, 6.20, 6.21, 6.24 | rien |
+| SEC-014 | abuser du rôle d'administratrice, ou l'obtenir | 1.3, 1.6, 1.9, 1.10, 1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.33, 1.36, 2.1, 2.3, 2.4, 2.5, 2.10, 2.11, 3.1, 3.2, 3.6, 3.9, 4.3, 4.9, 4.10, 4.11, 5.9, 6.2, 6.4, 6.9, 6.10, 6.12, 6.14, 6.15, 6.16, 6.20, 6.23, 6.24, 6.27, 6.33 | rien |
+| SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.20, 1.21, 1.22, 1.25, 1.27, 1.31, 1.37, 2.7, 2.9, 3.3, 3.4, 3.6, 3.7, 3.8, 4.4, 5.10, 5.14, 5.21, 6.2, 6.5, 6.7, 6.28, 6.29 | rien |
+| SEC-016 | faire agir une personne à son insu | 1.1, 1.34 | 0.2, qui en porte déjà un test et un mutant, au Scrum Master |
+| SEC-017 | épuiser le serveur | 0.2, 0.7, 1.4, 1.8, 1.12, 1.31, 3.1, 3.5, 3.14, 4.12, 5.11, 6.5, 6.7 | rien |
+| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.24, 1.27, 1.28, 1.30, 2.2, 2.4, 2.5, 2.6, 3.4, 3.7, 3.10, 4.4, 5.6, 5.14, 6.2, 6.5, 6.10, 6.12, 6.14, 6.15, 6.20, 6.21, 6.24, 6.33 | rien |
 | SEC-019 | changer le compte de l'ACP | 2.6, 5.6, 5.13, 5.22 | rien |
-| SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 0.3, 1.3, 1.6, 1.9, 1.13, 1.14, 1.15, 1.16, 1.20, 1.22, 1.23, 1.26, 1.27, 1.33, 2.4, 2.5, 3.4, 3.7, 3.8, 3.9, 3.11, 4.3, 4.9, 4.16, 5.14, 5.19, 6.10, 6.12, 6.15, 6.16, 6.20, 6.23, 6.24, 6.28 | rien |
-| SEC-021 | rejouer la demande d'un autre | 0.3 | rien |
+| SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 0.3, 1.3, 1.6, 1.9, 1.13, 1.14, 1.15, 1.16, 1.20, 1.22, 1.23, 1.26, 1.27, 1.33, 1.37, 2.4, 2.5, 3.4, 3.7, 3.8, 3.9, 3.11, 4.3, 4.9, 4.16, 5.14, 5.19, 6.10, 6.12, 6.15, 6.16, 6.20, 6.23, 6.24, 6.28, 6.33 | rien |
+| SEC-021 | rejouer la demande d'un autre | 0.3, 1.35 | rien |
 | SEC-022 | faire exécuter un texte | 0.2, 3.3, 4.1, 4.9, 5.9 | rien |
 | SEC-023 | falsifier un vote, ou lire celui d'un voisin | 1.10, 4.7, 4.9, 4.14 | rien |
-| SEC-024 | faire revenir ce qui était effacé | 0.6, 1.17, 1.25, 3.7, 3.9, 3.11, 3.12, 6.7 | rien |
-| SEC-025 | obtenir un secret ou une clé | 0.5, 0.6, 0.7 | rien |
-| SEC-026 | entrer par une dépendance | 0.1, 0.7 | rien |
+| SEC-024 | faire revenir ce qui était effacé | 0.6, 1.17, 1.25, 3.7, 3.9, 3.11, 3.12, 6.7, 6.34 | rien |
+| SEC-025 | obtenir un secret ou une clé | 0.5, 0.6, 0.7, 0.10 | rien |
+| SEC-026 | entrer par une dépendance | 0.1, 0.7, 0.8, 0.9, 0.11 | rien |
 | SEC-027 | taire ou noyer une annonce grave | 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.21, 1.22, 1.26, 1.28, 1.32, 2.3, 2.5, 2.6, 2.11, 3.3, 3.8, 4.10, 5.12, 5.14, 5.19, 6.20 | rien |
 | SEC-028 | ouvrir un flux non prévu | 0.7 | rien |
-| SEC-029 | sauter un avertissement, ou en fausser la trace | aucune | 1.24, 2.10, 4.1, 5.6 et 6.12, ou des stories neuves : au Scrum Master |
-| SEC-030 | se faire passer pour un voisin du serveur | aucune | 0.7 |
+| SEC-029 | sauter un avertissement, ou en fausser la trace | 1.35, 4.5, 4.7, 4.9, 4.14, 5.6, 6.10, 6.14, 6.20, 6.26, 6.33 | rien |
+| SEC-030 | se faire passer pour un voisin du serveur | 0.10 | rien |
 
-Les règles du 27 décembre ne sont pas encore dans les stories. S'y ajoutent la lecture du dossier fermée après quatre-vingt-dix jours, le jour et le convocateur
-montrés avant de confirmer, et les homonymes montrés avant d'inscrire. Le Scrum Master place aussi le mandat échu, la remise, l'écriture corrective, la vente
-corrigée, la dette choisie, l'ouverture d'un accès et l'empreinte d'une pièce, avec les tables de ce paragraphe.
+Les règles du 27 décembre ont leur story : appareil reconnu en 1.34, avertissements en 1.35, assemblée dont vient un titre en 1.36, homonymes
+en 1.37, part, réserve et pièce comparée à son empreinte en 3.14, dette choisie en 5.23, mandat échu en 6.1, remise en 6.8, écriture corrective en
+6.32, vente confirmée corrigée en 6.33, fin de lecture du syndic sortant en 6.34. Les motifs interdits sont en 0.8, les mutants en 0.9 et 0.11, les
+voisins vérifiés en 0.10. Une story citée n'est pas une preuve : aucun test n'existe encore.
 
-Citations relevées dans les 132 stories le 2026-12-26, après les corrections de R8. La fin d'une désignation de
+Citations relevées dans les 145 stories le 2026-12-27, sur la ligne « Exigences » de chacune. La fin d'une désignation de
 mandataire est la story 6.30. La session de qui agit est la story 1.29, le compte relu à la connexion la 1.30, la demande de mot de passe
 gardée la 1.31, les titres relus sous chaque verrou la 1.32. Une fiche effacée est refusée en 3.9, l'effacement envoyé avec un autre geste
 est en 3.10, son retour après une restauration en 3.11, sa réponse en 3.12, ce qui le retient en 3.13. Un PV qui nomme une personne effacée
@@ -1212,18 +1221,18 @@ n'existe.
 | SEC-003, SEC-020, pièce d'un remboursement | nature « remboursement », toujours privée, fermée à qui contrôle les comptes | fait : modèle C19 et T9, FR-034, FR-035 et FR-040, matrice, contrat, gate. Accepté comme base de travail |
 | SEC-013, SEC-018, dossier de vente complété | pas un geste sensible : rien ne sort de KoproGo, aucun argent ni aucun lot ne bouge. Le lien, lui, demande un code récent, et son contenu ne change plus | fait : modèle C7, FR-043, contrat |
 | SEC-005, SEC-018, effacement | quatorzième geste sensible ; ferme toutes les sessions ; retenu par un titre, une société représentée ou une désignation, en cours ou à venir, et, pour tout syndic sortant, par une passation dont la remise n'est pas déclarée (décidé par le PO le 2026-12-27) ; définitif, la fiche ne sert plus | fait : modèle A5, B3, M2 et T8, FR-003 et FR-045, contrat, matrice, architecture § 4. Groupe C (modèle, § 13, questions 47, 50 et 51) |
-| SEC-029, avertissement | 409 `avertissement_a_lire`, `avertissement_lu`, trace dans l'acte | fait : modèle, PRD, contrat, ADR. Pas éprouvé, sans story |
-| SEC-030, voisins | aucun flux neuf : ceux du [§ 4](#4-segmentation-des-flux) sont chiffrés et vérifiés | exigence écrite. Certificats à convenir avec Sluis |
-| SEC-007, fichier d'une pièce | aucun flux neuf : l'empreinte gardée est comparée à chaque lecture | exigence écrite. Le refus reste à nommer dans le contrat |
+| SEC-029, avertissement | 409 `avertissement_a_lire`, `avertissement_lu`, trace dans l'acte | fait : modèle, PRD, contrat, ADR, story 1.35. Pas éprouvé |
+| SEC-030, voisins | aucun flux neuf : ceux du [§ 4](#4-segmentation-des-flux) sont chiffrés et vérifiés | fait : architecture § 9 (flux internes) et § 10, story 0.10. Pas éprouvé. Certificats à convenir avec Sluis : l'ADR 0071 ne les nomme pas encore |
+| SEC-007, fichier d'une pièce | aucun flux neuf : l'empreinte gardée est comparée à chaque lecture | fait : 409 `piece_alteree`, contrat, architecture § 4, ADR 0067, story 3.14. Pas éprouvé |
 | SEC-003, SEC-014, titre né d'un PV | le jour de l'assemblée et qui l'a convoquée, gardés dans la trace | fait : modèle M2, FR-004, contrat, ADR 0065. Pas éprouvé |
-| SEC-003, syndic sortant | la passation seule : lue quatre-vingt-dix jours au plus, remise sans limite de temps ; l'effacement attend la remise | décidé par le PO le 2026-12-27. L'architecture § 4, le contrat et l'ADR 0065 disent encore « jusqu'à la remise » : à reprendre. Le modèle, le PRD et la matrice doivent aussi nommer le syndic révoqué et le démissionnaire. Groupe C (modèle, § 13, question 3) |
-| SEC-004, appareil reconnu | une marque et son empreinte ; quatre-vingt-dix échecs ailleurs, dix sur les appareils reconnus | exigence écrite. À reprendre dans l'architecture § 4 et 10, l'ADR 0069 et la story 1.4 |
-| SEC-004, réglage du mot de passe | minimum d'Argon2id [N12] | exigence écrite. À reprendre dans l'ADR 0069, puis à mesurer sur la machine |
-| SEC-017, parts et réserves | limite par origine pour deux routes sans session ; part et réserve du quota et du débit | exigence écrite. À reprendre dans le PRD (FR-040 et § 7), l'architecture § 4 et le contrat |
-| SEC-014, jour et convocateur | rendus avec le titre, à l'administratrice seule | exigence écrite. À reprendre dans le contrat (`Titre`), la matrice et l'ADR 0065 |
-| SEC-014, homonymes | un avertissement avant d'inscrire, puis une trace | exigence écrite. À reprendre dans le modèle A5, FR-002 et le contrat (`POST /personnes`) |
-| SEC-007, fonction d'empreinte | SHA-256 ou plus forte | exigence écrite. À nommer dans l'ADR 0067 |
-| SEC-009, SEC-014, écriture corrective et vente corrigée | calcul au serveur, dans l'exercice ouvert ; l'administratrice lit les dates et la pièce, aucun montant | fait : modèle C8 et C19, PRD, contrat, ADR 0070. Pas éprouvé |
+| SEC-003, syndic sortant | la passation seule : lue quatre-vingt-dix jours au plus, remise sans limite de temps ; l'effacement attend la remise | décidé par le PO le 2026-12-27. Fait : modèle M3, FR-042 et FR-045, matrice, contrat, architecture § 4, ADR 0065, story 6.34, pour les trois fins de mandat. Pas éprouvé. Groupe C (modèle, § 13, question 3) |
+| SEC-004, appareil reconnu | une marque et son empreinte ; quatre-vingt-dix échecs ailleurs, dix sur les appareils reconnus | fait : FR-003, architecture § 4 et 10, ADR 0069, story 1.34. Pas éprouvé |
+| SEC-004, réglage du mot de passe | minimum d'Argon2id [N12] | fait : architecture § 4, ADR 0069. À mesurer sur la machine |
+| SEC-017, parts et réserves | limite par origine pour deux routes sans session ; part et réserve du quota et du débit | fait : FR-002, FR-040, FR-043 et § 7 du PRD, architecture § 4, contrat, stories 1.8, 1.12, 3.14 et 6.5. Chiffres à mesurer |
+| SEC-014, jour et convocateur | rendus avec le titre, à l'administratrice seule | fait : contrat (`Titre`), matrice, architecture § 4, ADR 0065, story 1.36. Pas éprouvé |
+| SEC-014, homonymes | un avertissement avant d'inscrire, puis une trace | fait : modèle A5, FR-002, contrat (`POST /personnes`), story 1.37. Pas éprouvé |
+| SEC-007, fonction d'empreinte | SHA-256 ou plus forte | fait : ADR 0067, architecture § 4. Pas éprouvé |
+| SEC-009, SEC-014, écriture corrective et vente corrigée | calcul au serveur, dans l'exercice ouvert ; l'administratrice lit les dates et la pièce, aucun montant | fait : modèle C8 et C19, PRD, contrat, ADR 0070, stories 6.32 et 6.33. Pas éprouvé |
 | SEC-019 | annonce dès la première inscription, sept jours, mentions sur l'appel | fait : contrat, C1 et C3 |
 | SEC-001, titulaires d'un même lot | la lecture suit le lot, coupée par la vente | fait : contrat, matrice, ADR 0065 |
 | SEC-018, second facteur perdu | commande du serveur, aucune route (FR-050) | fait : PRD, architecture § 9 bis, ADR 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |

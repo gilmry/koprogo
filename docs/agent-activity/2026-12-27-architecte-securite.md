@@ -76,3 +76,27 @@
 - Modèle, PRD, matrice, contrat, architecture, ADR, stories et maquette : pas touchés. Ce que chacun doit reprendre est au § 6 de `securite.md`.
 - 26 mutants n'ont pas de story. Aucun n'est joué : il n'y a pas de code.
 - Le gate `harness/ci.sh` est lancé sur ce commit. Son résultat est dans le compte rendu de la remise. Rien n'est poussé.
+
+## Quatrième passe : finition avant la validation
+
+- **Autorisé par** : la session principale. Base : `5d3cd450`
+
+## Fait
+
+- [Sécurité](../conception/securite.md), § 5 : table des exigences relevée sur les 145 stories ; un titre né d'une assemblée suit T10 ; le syndic
+  sortant désigne une pièce, sans en déposer ; délais d'une demande lente.
+- § 6 : neuf lignes passées à « fait », chacune vérifiée dans le fichier visé. Ce qui revient à Sluis ou à une mesure reste ouvert.
+- [Preuves](../conception/preuves-securite.md), § 3 : le délai d'une demande trop lente n'est plus un flou.
+- [Tests d'intrusion](../conception/tests-intrusion.md) : § 7 allégé de trois lignes faites ; un scénario de la série A dont l'écran n'existe pas
+  encore se joue avant qu'une donnée réelle y entre, comme le disent les stories.
+- [Plan](../conception/plan-vulnerabilites.md), § 8 : mutants recomptés par incrément, plus aucun à placer. Toujours 200 mutants et 55 scénarios.
+
+## Décidé par délégation du PO
+
+- La règle de la série A. Aucune autre.
+
+## Pas fait
+
+- Story 0.2 : elle porte un test et un mutant de SEC-016 sans citer l'exigence. Au Scrum Master.
+- ADR 0071 : les certificats des voisins, à la charge de Sluis selon la story 0.10, n'y sont pas nommés. À l'Architecte.
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.

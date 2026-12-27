@@ -69,7 +69,7 @@ correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deu
 | Code : ce qu'aucun outil ne voit | relecture AppSec d'une PR qui touche un accès, un secret, l'argent, une politique de lignes ou un voisin | ces PR | à convenir : une seule personne maintient KoproGo |
 | Produit qui tourne : contrat | gate `conformite` du kit : Schemathesis joue le contrat contre le serveur réel | sur le poste, puis sur `main` | prévu, squelette |
 | Produit qui tourne : analyse dynamique | OWASP ZAP, depuis le contrat et les parcours. Il n'attaque que la cible jetable. À trier | chaque semaine, et avant une version | à convenir : pas encore dans `kit-actix` |
-| Produit qui tourne : essais d'une personne | les [55 scénarios](tests-intrusion.md#4-les-scénarios), sur une préproduction isolée à données fictives | 33 avant toute donnée réelle, 22 avant la release, 23 rejoués à chaque release | écrits, aucun joué |
+| Produit qui tourne : essais d'une personne | les [55 scénarios](tests-intrusion.md#4-les-scénarios), sur une préproduction isolée à données fictives | 33 avant toute donnée réelle dans l'écran visé, 22 avant la release, 23 rejoués à chaque release | écrits, aucun joué |
 | Produit qui tourne : part de Sluis | flux, certificats, journaux, alertes, restauration (TI-46 à TI-55) | huit avant toute donnée réelle, deux avant la release, dont quatre rejoués à chaque release | à convenir avec Sluis |
 | Faiblesses connues (CWE) reliées aux exigences | [catalogue des mutants](../../tests/mutants/catalogue.toml), lu par `veille.py` de Foyer : CWE 4.21, CAPEC 3.9 [20] (§ 8) | à chaque mutant neuf, et avant une version | écrit : 180 mutants prévus, **aucun joué** |
 | Signalement d'une personne | [SECURITY.md](../../SECURITY.md) | à réception | **déjà** |
@@ -246,17 +246,17 @@ prévu, non joué ou survivant ne couvre rien ([ADR 0072](../adr/0072-mutants-de
 
 ### Ce que le catalogue prévoit
 
-| Thème | Avant 1 | Incrément 1 | 2 | 3 | 4 | Story à placer | Total |
-|---|---|---|---|---|---|---|---|
-| Sécurité (SEC) | 36 | 55 | 6 | 6 | 10 | 9 | 122 |
-| Sécurité, portée par une exigence du produit | 1 | 2 | 0 | 1 | 0 | 7 | 11 |
-| Votes | 0 | 0 | 22 | 0 | 0 | 1 | 23 |
-| Argent | 0 | 0 | 0 | 14 | 9 | 3 | 26 |
-| Titres, mandats, lots | 0 | 7 | 1 | 0 | 4 | 6 | 18 |
-| **Total** | **37** | **64** | **29** | **21** | **23** | **26** | **200** |
+| Thème | Avant 1 | Incrément 1 | 2 | 3 | 4 | Total |
+|---|---|---|---|---|---|---|
+| Sécurité (SEC) | 40 | 60 | 6 | 6 | 10 | 122 |
+| Sécurité, portée par une exigence du produit | 1 | 8 | 0 | 1 | 1 | 11 |
+| Votes | 0 | 0 | 23 | 0 | 0 | 23 |
+| Argent | 0 | 0 | 0 | 15 | 11 | 26 |
+| Titres, mandats, lots | 0 | 10 | 1 | 0 | 7 | 18 |
+| **Total** | **41** | **78** | **30** | **22** | **29** | **200** |
 
 - Comptés par un script jetable, hors du dépôt, sur le numéro d'epic de chaque story. `grep -c '^\[\[mutant\]\]' tests/mutants/catalogue.toml` redonne le total.
-- **« À placer »** : aucune story ne porte encore la règle. Un mutant sans story ne se joue jamais : le Scrum Master doit les placer.
+- **Chaque mutant a sa story** : `grep -c '^story = "à placer"' tests/mutants/catalogue.toml` rend 0. Un mutant sans story ne se jouerait jamais.
 - **Durée du rejeu : à mesurer.** Rien n'a été compilé. Le total est le nombre de mutants multiplié par la durée d'un seul, puisqu'ils passent l'un
   après l'autre. À titre de calcul, trois minutes chacun feraient dix heures. La story 0.3 en porte 15 : tenir les trente minutes d'une PR y demande deux minutes chacun.
 

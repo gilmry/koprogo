@@ -400,10 +400,10 @@ La marque annulée par un mot de passe changé, un accès fermé, un effacement 
 
 | Exigence | Ce qui manque | Qui |
 |---|---|---|
-| SEC-017 | une demande « trop lente » est coupée : après combien de temps ? | Architecte |
 | SEC-024, SEC-028, SEC-030 | la part de Sluis n'a ni date, ni forme de preuve | Architecte, avec Sluis |
 
-Levés le 2026-12-27 : SEC-006 demande le même travail, et la durée n'est qu'un indicateur ; SEC-014 garde son numéro, et chaque défaut nomme sa règle.
+Levés le 2026-12-27 : SEC-017, une demande trop lente est coupée, 408, après cinq secondes pour les en-têtes, trente pour un corps, trois cents pour
+une pièce ([ADR 0064](../adr/0064-socle-et-decoupage-du-noyau.md)), chiffres à mesurer ; SEC-006 demande le même travail, et la durée n'est qu'un indicateur ; SEC-014 garde son numéro, et chaque défaut nomme sa règle.
 
 **Liste pour le Pentester** : ce qu'aucun test ne voit tout à fait. Les durées (006), l'enchaînement de gestes permis (014), le navigateur réel (016,
 022), la part de Sluis (les sept exigences de la deuxième ligne).
