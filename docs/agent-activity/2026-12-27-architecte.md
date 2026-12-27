@@ -81,3 +81,11 @@
 - Stories et maquette suivent encore les anciennes règles. Le tableau de `securite.md`, § 6, dit encore « à reprendre » : à l'architecte sécurité.
 - L'ADR 0072 attend la signature du PO. Le catalogue garde ses commentaires « # test : » : à reprendre par le Veilleur mutants.
 - Le résultat de `harness/ci.sh` sur ce commit est dans le compte rendu de la remise. Rien n'est poussé.
+
+## Quatrième passe : finition avant la validation
+
+- **Autorisé par** : la session principale. Base : `978c7e1f`
+- **Fait** : le refus d'une remise incomplète n'invite plus à joindre une pièce. Il dit d'expliquer, ou de choisir une pièce déjà au dossier. L'architecture, § 4,
+  dit d'où vient une pièce. Toujours 80 points d'API.
+- **Relu** : les douze stories neuves, comparées à l'architecture et au contrat. Les écarts sont dans le compte rendu de la remise ; aucune story n'est modifiée.
+- **Pas fait** : la maquette. Rien n'est poussé.

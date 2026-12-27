@@ -18808,7 +18808,7 @@
                       "message": "Il manque deux éléments, sans explication : les sinistres et les litiges.",
                       "regle": "M6",
                       "article": "3.89 § 5, 7°",
-                      "action": "Joignez une pièce, ou expliquez ce qui manque, pour chacun.",
+                      "action": "Expliquez ce qui manque, pour chacun, ou choisissez une pièce déjà au dossier.",
                       "champ": "elements",
                       "elements": [
                         "sinistres",

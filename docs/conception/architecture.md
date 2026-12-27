@@ -616,6 +616,8 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
   | dès le 91e jour, remise non déclarée | la forme réduite : la sorte de chaque élément manquant, et la date limite | expliquer chaque élément, déclarer la remise |
   | remise déclarée | plus rien du dossier | rien |
 
+  - **D'où vient une pièce** : tant qu'il lit, il peut désigner une pièce déjà dans l'ACP et qu'il a le droit de lire. Il n'en dépose aucune. Une pièce qui
+    manque se dépose par une personne qui en a encore le droit, par la route ordinaire. Sinon, il explique.
   - Trente jours est le délai du devoir : passé ce jour, le retard s'affiche et rien ne se ferme.
   - Un élément qui manque sans explication : 422 `regle_non_respectee`, « element_manquant », avec sa sorte. Rien n'est écrit, et la lecture ne se rouvre pas. Rien ne manque : la
     liste envoyée est vide.
