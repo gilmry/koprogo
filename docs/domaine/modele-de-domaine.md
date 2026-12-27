@@ -903,6 +903,9 @@ s'ajoute dans l'exercice ouvert (C19).
   affiche ce délai. (Loi, 3.92 § 3) Un jugement qui annule s'inscrit comme un acte,
   avec sa pièce. (Proposé) Ce délai vise les votes. Il ne rend pas exacte une dette mal calculée ou inscrite à
   la mauvaise personne. ([normes.md, § 7](normes.md#7-recherches-du-27-décembre-2026))
+  - **Litige qui attaque une décision.** Un litige (C15) peut citer la décision d'assemblée qu'il attaque. C'est
+    facultatif. Un procès que personne n'inscrit n'est pas connu de KoproGo : il ne retient rien (G21). (Décidé par
+    délégation du PO)
 
 - **G16.** L'unanimité se compte sur les voix de **tous** les copropriétaires, absents
   compris. Les autres majorités se comptent sur les voix émises. (Loi, 3.87 § 8 ;
@@ -951,9 +954,20 @@ s'ajoute dans l'exercice ouvert (C19).
     du PO)
   - **Qui les lit.** La personne qui tient la séance, jusqu'au PV transmis. Ensuite, personne. (Décidé par délégation du
     PO, à confirmer par l'ASBL)
-  - **Combien de temps.** Le texte s'efface quatre mois après l'assemblée, ou à la fin du procès si une de ses décisions
-    est attaquée (G15). Effacé, il ne revient pas dans une lecture à une date passée (A4). (Décidé par délégation du PO,
-    à confirmer par l'ASBL : question 61)
+  - **Combien de temps.** Le texte s'efface quatre mois après l'assemblée. Effacé, il ne revient pas, ni dans une lecture
+    à une date passée (A4), ni parce qu'un litige s'inscrit ensuite. (Décidé par délégation du PO, à confirmer par
+    l'ASBL : question 61)
+  - **Si une décision est attaquée** par un litige inscrit (G15), le texte s'efface trois mois après le dépôt du jugement
+    dans KoproGo, et jamais avant les quatre mois de l'assemblée. Un appel s'inscrit comme un litige qui cite la même
+    décision. Inscrit dans ces trois mois, il garde le texte jusqu'à trois mois après le dépôt du jugement suivant. À
+    plusieurs litiges, le dernier délai compte. (Décidé par délégation du PO, à confirmer par un juriste : question 61)
+  - **Pourquoi trois mois.** L'appel se fait dans le mois, compté de la signification du jugement, pas de son prononcé.
+    ([Loi, Code judiciaire, 1051](https://www.ejustice.just.fgov.be/eli/loi/1967/10/10/1967101055/justel), lu à la
+    source le 27/12/2026) Trois mois laissent le temps de signifier, puis d'inscrire l'appel. C'est un choix, pas un
+    délai de la loi.
+  - **Exemple.** Assemblée du 12 mars 2027. Sans litige, le dernier jour est le 12 juillet 2027. Avec un litige et un
+    jugement déposé le 15 novembre 2027, c'est le 15 février 2028. Avec un appel inscrit le 10 janvier 2028 et son
+    jugement déposé le 2 octobre 2028, c'est le 2 janvier 2029. Le texte s'efface le lendemain du dernier jour.
   - **Hors de l'acte.** Il n'entre ni dans le PV, ni dans le contenu haché d'un acte : l'effacer ne change aucun acte
     validé (A1) et ne rompt aucune preuve. (Décidé par délégation du PO)
   - **Conseil sous le champ** : écrire le fait et l'endroit, ne nommer ni l'occupant, ni un voisin, et ne rien écrire
@@ -2007,7 +2021,8 @@ Liste fermée. Sept règles : (Décidé par délégation du PO)
    déjà, et par personne d'autre. Exception, quand le résultat d'un vote dépend de voix sans droit, d'une procuration
    en trop ou du plafonnement : la seule personne qui tient la séance la lit, jusqu'au PV transmis. Ensuite, personne,
    même en dépannage. Rien ne dit aux autres qu'elle existe. (Décidé par délégation du PO, à confirmer par un juriste :
-   question 55)
+   question 55) Une fois le PV transmis, « toutes mes données » de la personne qui a lu cet avertissement dit encore
+   l'acte, le cas et le moment, sans la phrase. (Décidé par délégation du PO, à confirmer par l'ASBL)
 
 Un avertissement ne montre jamais plus que le titre n'ouvre (§ 1). Dans chaque ligne, le plus grave vient en premier.
 La table dit quand avertir, pas toujours ce qui se lit : pour les quotités corrigées, la phrase est celle de B2, sans
@@ -2324,8 +2339,9 @@ personne qui
     observations des occupants ? Les effacer d'office ? (A5, S4, B9, G21)
     - **C.** C'est une durée de garde.
     - **Aide.** Aucune durée légale trouvée. La fiche des données personnelles propose cinq ans au plus. Elle
-      attend le PO (P-3) et l'ASBL (DPO-10). Pour les observations, quatre mois après l'assemblée ou la fin du procès :
-      décidé par délégation du PO, l'ASBL le confirme (G21).
+      attend le PO (P-3) et l'ASBL (DPO-10). Pour les observations, quatre mois après l'assemblée ou, si une
+      décision est attaquée, trois mois après le dépôt du jugement : décidé par délégation du PO (G21). L'ASBL confirme
+      les durées, un juriste les trois mois : l'appel court de la signification, dont KoproGo ne connaît pas le jour.
 62. Que deviennent les données d'une ACP qui quitte KoproGo, qui se dissout, ou si le service s'arrête ? (B10)
     - **C.** Rendre et effacer les données est un devoir de qui les traite pour l'ACP.
     - **Aide.** Rendre ou effacer, au choix de l'ACP, sauf garde légale (RGPD, article 28, § 3, g). Livres d'une ACP
