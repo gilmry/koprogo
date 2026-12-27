@@ -78,3 +78,11 @@
 - Contrat, architecture, ADR, stories et maquette : aux rôles suivants. Le catalogue de mutants n'est pas touché.
 - `ROADMAP.md` dit encore 28 exigences et le PASS du 26 décembre. Hors de la demande, signalé.
 - Le résultat du gate est dans le compte rendu. Rien n'est poussé.
+
+## Quatrième passe : deux précisions du modèle
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `f1e59a26`
+- **T10, M2** : PRD (FR-004, FR-008), contrat (descriptions seules), architecture et ADR 0065 disent qu'un titre demande un syndic en
+  fonction le jour de l'assemblée, et que « syndic » veut dire en fonction le jour de l'envoi.
+- **M3** : PRD (FR-042) et matrice disent que le syndic sortant désigne une pièce déjà au dossier, sans en déposer.
+- Aucun champ, aucune route, aucune case de la matrice ne change. Rien n'est poussé.

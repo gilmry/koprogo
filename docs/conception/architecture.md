@@ -211,8 +211,8 @@ d'API par point d'API.
   remise, sans rien lire de postérieur à son départ. Il lit le dossier quatre-vingt-dix jours au plus, et déclare la remise sans
   limite de temps (§ 4, « La remise du dossier »). Il ne dépose aucune pièce pour elle. Ses délégations finissent avec le mandat.
   S'il a un lot, son titre de copropriétaire ne change pas (T3).
-- **Assemblée et fin du mandat** (M2) : une assemblée que le syndic a convoquée et qui tombe après son dernier jour n'est tenue ni par lui, ni par
-  personne à sa place. Convoquée sans syndic (M7) ou par un juge (M8), elle reste valable. Règle de contrôle au § 4.
+- **Assemblée et fin du mandat** (M2) : une assemblée que le syndic a convoquée et qui tombe après son dernier jour n'est pas tenue par lui.
+  Un autre syndic en fonction ce jour-là la tient, avec son propre titre ; sans syndic en fonction, personne. Convoquée sans syndic (M7) ou par un juge (M8), elle reste valable. Règle de contrôle au § 4.
 - **Sans syndic** : le conseil convoque pour en nommer un. À défaut, le président de la dernière
   assemblée, puis des copropriétaires ayant un cinquième des quotités. La personne qui a convoqué tient
   la séance, pour cette assemblée seulement (M21). Elle écrit un seul point, nommer un syndic, et dépose
@@ -625,8 +625,8 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
     transaction qui confirme le titre. C'est alors ce titre qui retient l'effacement.
   - Aucune tâche de fond ne ferme la lecture : le serveur compare le jour à chaque appel.
 - **Un titre de syndic inscrit depuis un PV compare deux jours** (M2, M7, M8). Sans titre préparé, la demande dit le jour de l'assemblée et qui l'a
-  convoquée : le syndic, les personnes de la règle M7, ou un juge. Convoquée par le syndic, elle s'est tenue un jour où un syndic, même provisoire,
-  était en fonction ; sinon 422, raison « assemblee_apres_le_mandat ». Convoquée sans syndic ou par un juge, elle passe. Sans titre de syndic plus
+  convoquée : le syndic, les personnes de la règle M7, ou un juge. Convoquée par un syndic en fonction le jour de l'envoi, elle s'est tenue un jour
+  où un syndic, même provisoire, était en fonction ; sinon 422, raison « assemblee_apres_le_mandat ». Un syndic échu ne convoque pas. Convoquée sans syndic ou par un juge, elle passe. Sans titre de syndic plus
   ancien, il n'y a rien à comparer. Pour un titre préparé dans KoproGo, le serveur connaît déjà l'assemblée. Ces deux réponses se gardent dans la trace,
   avec la personne qui les a données.
 - **Relues par qui confirme** (T10) : `assemblee_le` et `convoquee_par` sont dans le titre à confirmer, pour l'administratrice seule. Elle les

@@ -411,7 +411,7 @@ Seule la personne qui exploite le serveur le fait, par une commande (FR-050,
 |---|---|
 | **Mandat à venir** | rien |
 | **Syndic échu** | remettre le dossier, rien d'autre (M2, M3). S'il a un lot, il garde tous ses droits de copropriétaire (T3). L'ACP est sans syndic |
-| **Syndic sortant**, échu, révoqué ou démissionnaire, jusqu'au jour 90 | lire le dossier, sans rien de postérieur à la fin de son mandat, dire pourquoi un élément manque, déclarer la remise (M3, M6). S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
+| **Syndic sortant**, échu, révoqué ou démissionnaire, jusqu'au jour 90 | lire le dossier, sans rien de postérieur à la fin de son mandat, dire pourquoi un élément manque, désigner une pièce déjà au dossier et qu'il peut lire, sans en déposer, déclarer la remise (M3, M6). S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
 | **Syndic sortant**, à partir du jour 91, sans remise déclarée | lire la seule liste de ce qui manque, sans pièce ni nom de pièce, expliquer, puis déclarer la remise (M3). S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
 | **Syndic sortant**, remise déclarée | plus rien à ce titre (M3). S'il a un lot, il garde tous ses droits de copropriétaire (T3) |
 | **Syndic reconduit** | ses droits de syndic. Sa passation non remise se ferme, il n'a rien à déclarer (M3) |

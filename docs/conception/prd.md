@@ -484,10 +484,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     - L'administratrice lit les deux avant d'inscrire ou de confirmer. S'ils ont changé depuis, rien n'est
       inscrit, et elle relit. Elle seule les lit avec le titre. La trace les garde, avec la personne qui les
       a déclarés. (Décidé par délégation du PO)
-    - Convoquée par un syndic, l'assemblée s'est tenue au plus tard le dernier jour de son mandat. Sinon, le
-      titre est refusé, « assemblee_apres_le_mandat ». C'est le jour de l'assemblée qui compte, ni celui du
-      PV, ni celui du dépôt. Convoquée sans syndic, ou par un juge, elle est acceptée. (Déduit de M2, M7 et
-      M8 ; la forme est décidée par délégation du PO)
+    - Convoquée par un syndic en fonction le jour de l'envoi, l'assemblée s'est tenue un jour où un syndic,
+      même provisoire, était en fonction. Sinon, le titre est refusé, « assemblee_apres_le_mandat ». Un
+      syndic échu ne convoque pas. C'est le jour de l'assemblée qui compte, ni celui du PV, ni celui du
+      dépôt. Convoquée sans syndic, ou par un juge, elle est acceptée. (Décidé par délégation du PO)
     - Une décision donne un seul titre : déjà inscrit, il ne se prépare pas une seconde fois quand le PV est
       signé ou déposé ensuite. (Décidé par délégation du PO)
   - Un titre préparé se confirme tel quel, ou ne se confirme pas. Sofia n'en change rien. (Décidé par
@@ -543,7 +543,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     confirme sur sa fiche, ou si le titre d'une société la nomme représentante ; avertissement affiché, puis
     geste abandonné : aucun titre n'est préparé ; titre de syndic d'après un PV, sans le jour de l'assemblée
     ou sans qui l'a convoquée, refusé ; assemblée convoquée par Bruno et tenue le lendemain de son dernier
-    jour, refusé, « assemblee_apres_le_mandat ».
+    jour, sans aucun syndic en fonction, refusé, « assemblee_apres_le_mandat ».
   - `@edge` : deux syndics titulaires à la même date, le second est refusé ; trois ans jour pour jour,
     accepté, un jour de plus, refusé ; un mandat judiciaire révoqué par l'assemblée est refusé ; un syndic
     nommé par le ROI cesse à la première assemblée ; ACP sans syndic alors que la BCE en nomme un, l'écart
@@ -551,8 +551,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     peut rien faire, et ses annonces sont à poster ; titre de Bruno clos pour « erreur de saisie » : aucune
     passation ne s'ouvre, et la charge qu'il a validée reste ; PV qui vote trois ans juste, aucun
     avertissement ; assemblée convoquée par Bruno et tenue son dernier jour, acceptée, même si le PV se
-    dépose après ; tenue après ce jour, mais convoquée par Paul sans syndic, ou par une personne nommée par
-    le juge, acceptée ; jour ou convocateur changé pendant la lecture, rien n'est inscrit et Sofia relit ;
+    dépose après ; même assemblée, tenue le lendemain, un syndic provisoire en fonction ce jour-là :
+    acceptée ; tenue après ce jour, mais convoquée par Paul sans syndic, ou par une personne nommée par le
+    juge, acceptée ; jour ou convocateur changé pendant la lecture, rien n'est inscrit et Sofia relit ;
     titre de Claire inscrit sur le PV, puis Claire dépose ce PV dans l'assemblée : aucun second titre n'est
     préparé.
   - `@security` : sans titre, une personne non administratrice reçoit la même réponse que pour une ACP
@@ -651,10 +652,11 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     le dernier jour, ou à l'inscription d'un mandat plus court. L'alerte dit de tenir l'assemblée avant ce
     jour. Elle ne part pas si le titre du syndic suivant est déjà inscrit. Le lendemain du dernier jour, les
     copropriétaires sont prévenus que le mandat est échu (FR-046). (Décidé par délégation du PO)
-  - **Assemblée tombée après le dernier jour** : limite de la 0.1.0. Bruno ne la tient pas dans KoproGo, et
-    personne ne la tient à sa place. Une nouvelle assemblée se convoque comme sans syndic, ou le juge
-    désigne un syndic provisoire. Aucun droit nouveau ne s'ouvre. (PO, 2026-12-27, pour l'absence de droit
-    nouveau ; le reste est décidé par délégation du PO)
+  - **Assemblée tombée après le dernier jour** : limite de la 0.1.0. Bruno ne la tient pas dans KoproGo. Un
+    autre syndic en fonction ce jour-là la tient, avec les pouvoirs de son propre titre. Sans syndic en
+    fonction, personne ne la tient, et elle ne donne pas de titre (FR-004). Une nouvelle assemblée se
+    convoque comme sans syndic, ou le juge désigne un syndic provisoire. Aucun droit nouveau ne s'ouvre.
+    (PO, 2026-12-27, pour l'absence de droit nouveau ; le reste est décidé par délégation du PO)
   - **Assemblée tenue avant, PV signé pas encore déposé** : une administratrice dépose ce PV comme preuve du
     titre de Claire, et une autre inscrit ce titre. Une fois en fonction, Claire dépose le PV dans
     l'assemblée, sans préparer un second titre (FR-004). (Déduit de T10, S1 et G19)
@@ -693,7 +695,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     réparation urgente de la chaudière, appelle, rembourse, clôt, constate une vente ou fait la reprise :
     chaque geste est refusé, règle M2, et rien ne change ; Anne, sous une délégation de Bruno, encode :
     refusé ; un second point ajouté par Paul ; Nadia, qui n'a pas convoqué, ne note pas la séance ;
-    assemblée convoquée avant l'échéance et tombée après : ni Bruno, ni Paul ne la tient.
+    assemblée convoquée avant l'échéance et tombée après, sans syndic en fonction : ni Bruno, ni Paul ne la
+    tient ; Claire en fonction ce jour-là : elle la tient, avec son propre titre.
   - `@edge` : dernier jour du mandat, Bruno paie encore, le lendemain non ; mandat inscrit pour 60 jours,
     l'alerte part à l'inscription ; titre de Claire déjà inscrit pour le lendemain de l'échéance, aucune
     alerte ; syndic provisoire désigné par le juge, les paiements repartent ; Karim inscrit le paiement de
@@ -2016,6 +2019,10 @@ lots.
     quatre-vingt-dixième se lit, le quatre-vingt-onzième non. Mandat fini le 31 mars 2028, le dossier se lit
     jusqu'au 29 juin. Un successeur n'y change rien. La remise déclarée ferme cette lecture plus tôt.
     (Décidé par délégation du PO)
+  - **Pièce désignée.** Pendant ces 90 jours, Bruno peut désigner, pour un élément, une pièce déjà au
+    dossier et qu'il a le droit de lire. Il n'en dépose aucune : une pièce qui manque se dépose par une
+    personne qui en a encore le droit, sinon il explique. Ensuite, il explique seulement. (Décidé par
+    délégation du PO)
   - **À partir du jour 91, sans remise**, Bruno ne lit plus que la liste de ce qui manque : la sorte de
     chaque élément sans pièce ni explication, comme « contrats » ou « assurances », et la date limite
     passée. Ni pièce, ni nom de pièce, ni élément complet, ni explication déjà écrite. Il peut encore

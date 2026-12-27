@@ -459,7 +459,8 @@ reste, sont décidés **par délégation du PO**. Ce qui suit remplace, dans les
    peut encore rendre un accès à qui présidait la dernière assemblée (M6).
 3. **La portée du parcours des ACP** ouvre aussi les passations non remises, pour l'effacement seulement : l'ACP, l'identifiant, l'état.
 4. **Assemblée et fin du mandat.** Inscrire un titre de syndic depuis un PV compare deux jours : celui de l'assemblée et la fin du dernier mandat.
-   Convoquée par le syndic et tenue après son dernier jour : 422, raison « assemblee_apres_le_mandat ». Convoquée sans syndic (M7) ou par
+   Convoquée par un syndic en fonction le jour de l'envoi, elle s'est tenue un jour où un syndic, même provisoire, était en fonction ; sinon 422,
+   raison « assemblee_apres_le_mandat ». Un syndic échu ne convoque pas. Convoquée sans syndic (M7) ou par
    un juge (M8) : elle passe. La demande dit donc le jour de l'assemblée et qui l'a convoquée ; la trace le garde.
 5. **PV signé avant la fin du mandat, déposé après** : une administratrice dépose la pièce, une autre confirme le titre. Aucun droit nouveau. Un titre déjà
    inscrit d'après la même décision n'est pas préparé une seconde fois à la signature.
@@ -480,7 +481,7 @@ reste, sont décidés **par délégation du PO**. Ce qui suit remplace, dans les
 | Chaque route d'écriture, le dernier jour, puis le lendemain | permise, puis 403 « mandat_echu », sauf la remise | garder un geste urgent ; compter le dernier jour comme fini |
 | Remise déclarée trente et un jours après la fin | permise ; ensuite plus rien | borner la remise à trente jours |
 | Titre du successeur clos | l'ancien syndic n'a que la remise, si elle reste à faire | faire recompter le mandat échu |
-| Assemblée convoquée par le syndic, tenue le dernier jour, puis le lendemain | titre préparé, puis 422 | comparer avec le jour du dépôt ; se tromper d'un jour |
+| Assemblée convoquée par le syndic, tenue le dernier jour, puis le lendemain sans syndic en fonction | titre préparé, puis 422 | comparer avec le jour du dépôt ; se tromper d'un jour |
 | Même assemblée, convoquée selon M7, puis par un juge | titre préparé | refuser sans regarder qui convoque |
 | Assemblée tenue sous un syndic provisoire | titre préparé | ne regarder que le dernier titre |
 | PV déposé après l'échéance, titre confirmé, puis PV signé dans KoproGo | un seul titre | en préparer un second |
