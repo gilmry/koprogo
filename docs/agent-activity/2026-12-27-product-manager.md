@@ -158,3 +158,11 @@
 - **FR-045** : base de chaque sorte, sorte « avertissements », personne qui convoque sans syndic parmi les lecteurs.
 - **P-1 à P-6** : ouverts, le PO n'a pas répondu. La section 12 dit ce que chacun bloque : une donnée réelle, pas la conception.
 - Le reste ne change pas. Rien n'est poussé.
+
+## Dixième passe : lecteurs du second résultat d'un vote
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `b306c80c`
+- **FR-023, FR-024, section 3 et question 55** : le résultat avec les voix sans droit, et la trace des avertissements de vote de la règle 7, se
+  lisent par la seule personne qui tient la séance, jusqu'au PV transmis (G11, G9).
+- **FR-045** : ensuite, sa page dit l'acte et le moment, sans la phrase. À confirmer par l'ASBL. Le modèle ne le dit pas encore.
+- Modèle, contrat et stories ne changent pas. Rien n'est poussé.

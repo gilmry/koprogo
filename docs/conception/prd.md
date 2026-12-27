@@ -126,7 +126,8 @@ cas](../domaine/modele-de-domaine.md#une-aide-pas-une-garantie), que le modèle 
 - **Ce qu'il ne change pas** : l'acte ne devient pas valable pour autant, et un calcul reste ce qu'il est.
   (PO, 2026-12-27, pour les votes)
 - **Sa trace** dit tout ce qui a été montré, et que la personne a continué. Elle se lit avec l'acte, par qui
-  le lit déjà, et par personne d'autre. (Décidé par délégation du PO)
+  le lit déjà, et par personne d'autre. (Décidé par délégation du PO) Une exception, pour certains votes, est
+  dans FR-023.
 - **Le texte « aide, pas garantie »** s'affiche au premier usage, et reste sur la page « à propos » (section
   8). (Décidé par délégation du PO)
 
@@ -1525,8 +1526,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     Le PV ne nomme personne pour lui (FR-024). (Décidé par délégation du PO)
   - **Vote sans droit.** Le bulletin d'un prestataire sur sa propre mission, d'un lot suspendu ou d'une
     procuration donnée au syndic se note, et ses voix ne comptent pas. KoproGo montre les deux résultats,
-    avec et sans ces voix. (PO, 2026-12-27) Le PV nomme ces votes à part, sans dire « pour » (FR-024).
-    (Décidé par délégation du PO, à confirmer par un juriste)
+    avec et sans ces voix. (PO, 2026-12-27) Le résultat avec ces voix se montre à la seule personne qui
+    tient la séance, jusqu'au PV transmis. Ensuite, à personne, même en dépannage. Les autres lisent le
+    résultat calculé, qui seul compte, et ce que dit le PV. Le PV nomme ces votes à part, sans dire « pour »
+    (FR-024). (Décidé par délégation du PO, à confirmer par un juriste)
     - Exemple, aux Tilleuls : le contrat de Nadia, à la majorité absolue. Bruno, 190, et Nadia, 160, votent
       pour. Paul, 160, et Omar, 150, votent contre. Avec Nadia, 350 contre 310. Sans elle, 190 contre 310 :
       refusé.
@@ -1540,6 +1543,13 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     droit ; une procuration en trop ; le plafonnement, à l'unanimité ou avec une seule personne présente ;
     deux tiers exactement ; une unanimité avant trente jours, si la personne n'en a pas déjà été avertie à
     l'envoi de la convocation. (Décidé par délégation du PO)
+    - **Qui lit sa trace.** Pour des voix sans droit, une procuration en trop ou le plafonnement dans ces
+      deux situations : la seule personne qui tient la séance, jusqu'au PV transmis. Ensuite, personne, même
+      en dépannage. Rien ne dit aux autres qu'elle existe. (Décidé par délégation du PO, à confirmer par un
+      juriste)
+    - « Deux tiers exactement » et « unanimité avant trente jours » se lisent avec l'acte, par qui le lit
+      déjà. Si un avertissement regroupe les deux sortes, les autres ne lisent que ces phrases-ci. (Décidé
+      par délégation du PO)
   - Un vote envoyé deux fois, après une coupure par exemple, ne compte qu'une fois. (Décidé par délégation
     du PO)
 - **Tests** :
@@ -1547,7 +1557,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     contre, puis les lignes vides mises à « Pour » : Omar reste contre ; bulletin de Lin noté « Blanc ou
     nul », il se relit ainsi ; aux Bornes, 440 voix sur 660, résultat inscrit après avertissement ; contrat
     de Nadia, 350 contre 310 avec elle et 190 contre 310 sans elle : résultat « refusé » inscrit après
-    avertissement, les deux lignes se lisent.
+    avertissement, et Bruno, qui tient la séance, lit les deux lignes.
   - `@negative` : vote sur un point d'information, refusé et rien n'est noté (cas 4) ; vote sur un point qui
     n'est pas à l'ordre du jour, refusé ; vote noté pour une personne sans titre dans l'ACP, refusé (cas
     1) ; résultat envoyé par l'écran à la place du calcul, refusé (cas 4).
@@ -1562,15 +1572,22 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     entre deux votes, le second se calcule sans son vote ; promoteur seul présent, zéro voix, rien n'est
     adopté ; ligne laissée vide, la personne n'a pas voté et n'entre dans aucun compte ; même envoi rejoué,
     un seul vote ; Omar « Blanc ou nul » au lieu de « S'abstient », le résultat est le même ; 510 voix sur
-    660, aucun avertissement ; promoteur seul présent au Parc, l'avertissement s'affiche.
+    660, aucun avertissement ; promoteur seul présent au Parc, l'avertissement s'affiche ; contrat de
+    Nadia : la personne qui tient la séance relit le résultat avec ces voix et la trace de l'avertissement
+    juste avant le PV transmis, et ne les reçoit plus juste après ; aux Bornes, L3 et L1 pour, 440, L4
+    contre, 220, et L5, suspendu, contre, 240 : 440 sur 660, adopté, 440 sur 900 avec ces voix, refusé ; un
+    seul avertissement regroupe « voix sans droit » et « deux tiers exactement », et les autres ne lisent
+    que la seconde phrase.
   - `@security` : les voix de Bruno ne comptent jamais sur son contrat de syndic, même après avertissement ;
     un même lot ne vote pas deux fois ; un avertissement ne change jamais un calcul ; sa trace ne se modifie
     ni ne se supprime ; bulletin sans droit de Nadia, « pour » : aucune réponse faite à un autre
-    copropriétaire ne porte le sens de son bulletin.
+    copropriétaire ne porte le sens de son bulletin ; Omar, copropriétaire, et Sofia en dépannage, avant
+    comme après le PV transmis, ne reçoivent ni le résultat avec les voix sans droit, ni la trace d'un
+    avertissement pour voix sans droit, procuration en trop ou plafonnement, ni un signe qu'ils existent.
 
 #### FR-024 : Rédiger et transmettre le PV
 - **En tant que** syndic, **je veux** un PV tiré des votes, **afin qu'**il soit exact.
-- **Règles** : G11, G12, G13, G17, A1, A3. **Loi** : 3.87 §§ 10 et 12. **Brief** : capacités 3 et 4.
+- **Règles** : G9, G11, G12, G13, G17, A1, A3. **Loi** : 3.87 §§ 10 et 12. **Brief** : capacités 3 et 4.
 - **Critères** :
   - Le PV reprend présences, quorum, la mention « sans quorum », majorités et noms des opposants et des
     abstenus. (Loi, 3.87 § 10) Il ne nomme personne pour un bulletin blanc ou nul (FR-023). (Décidé par
@@ -1578,12 +1595,15 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - **Vote sans droit.** Le PV dit le nom ou le lot, les voix écartées et la règle. Il ne dit jamais le sens
     du vote s'il est « pour ». Un vote contre ou une abstention se nomme comme les autres. (Décidé par
     délégation du PO, à confirmer par un juriste)
+    - Ni le PV, ni sa lecture dans KoproGo ne portent le résultat avec ces voix, ni l'avertissement montré
+      pour elles (FR-023). (Décidé par délégation du PO, à confirmer par un juriste)
     - Exemple, aux Tilleuls : Nadia vote « pour » sur son propre contrat. Le PV dit « Nadia, 160 voix
       écartées : un prestataire ne vote pas sur sa propre mission », et rien de plus.
   - **Le président a proclamé autre chose que le calcul.** Bruno le note en rédigeant le PV, après
     avertissement, qui montre l'écart. Le calcul ne change jamais. Le PV porte les deux avant d'être signé :
     le calcul, et « adopté selon le PV » ou « refusé selon le PV ». (PO, 2026-12-27, pour les deux ; le
-    moment est décidé par délégation du PO)
+    moment est décidé par délégation du PO) Cet écart est celui du calcul et du PV, jamais celui du résultat
+    avec les voix sans droit. (Décidé par délégation du PO)
     - Une fois le PV signé déposé, budgets, travaux, contrats et appels suivent le PV, et gardent la
       mention. Avant ce dépôt, ils suivent le calcul. Le délai de quatre mois pour l'attaquer se lit à côté
       de l'écart (FR-026). (Décidé par délégation du PO, à confirmer par un juriste)
@@ -1631,8 +1651,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     pour l'attaquer se lit, jusqu'au 12 juillet 2027.
   - `@security` : un PV validé ne se modifie pas, même par le syndic ; aucune signature ne passe d'un ancien
     texte au nouveau ; Nadia ne lit aucun vote nommé avant le PV transmis ; ni le PV, ni sa lecture par
-    l'API ne disent qu'un vote sans droit était « pour » ; ensuite, personne ne lit qui d'autre a voté pour,
-    ni le syndic, ni Sofia en dépannage.
+    l'API ne disent qu'un vote sans droit était « pour », ni ne portent le résultat avec ces voix, ou un
+    signe qu'il existe ; ensuite, personne ne lit qui d'autre a voté pour, ni le syndic, ni Sofia en
+    dépannage.
 
 #### FR-025 : Demander une assemblée
 - **En tant que** copropriétaire, **je veux** demander une assemblée avec d'autres,
@@ -3002,7 +3023,10 @@ lots.
       avant toute donnée réelle. (Décidé par délégation du PO, à confirmer par l'ASBL)
     - **Avertissements.** Une sorte à part : ceux que j'ai lus avant de continuer, avec leurs phrases,
       l'acte et le moment. Ils sont gardés comme l'acte. Qui lit l'acte lit ces phrases, jamais que c'est
-      moi. (Décidé par délégation du PO)
+      moi, sauf l'exception des votes (FR-023). (Décidé par délégation du PO)
+      - **Exception des votes** (FR-023). J'ai tenu la séance et lu un tel avertissement : une fois le PV
+        transmis, ma page dit l'acte et le moment, sans la phrase. (Décidé par délégation du PO, à confirmer
+        par l'ASBL)
     - **Lecteurs de mon identité.** La personne qui convoque sans syndic en fait partie : mon nom, et mon
       adresse si un recommandé m'est posté (FR-008). (Décidé par délégation du PO)
   - **Sans compte**, je m'adresse par écrit à mon syndic, ou au contact de la page « à propos » (section 8).
@@ -3099,47 +3123,50 @@ lots.
     refusé (cas 3), le refus nomme le dossier à remettre, l'événement qui y met fin et les deux recours, et
     rien ne change.
   - `@edge` : avertissement montré, puis geste abandonné : rien n'est inscrit et la sorte « avertissements »
-    ne le montre pas ; aucun avertissement lu, la sorte est vide et le dit ; nom présent dans un PV,
-    l'effacement passe et la réponse dit que ce nom reste, et pourquoi ; sauvegarde d'avant un effacement et
-    d'avant une fermeture, les deux sont rejoués ; journal rejoué deux fois, même résultat ; adresse d'Omar
-    corrigée après la sauvegarde, sa fiche est dans la liste, le service rouvre, puis Sofia refait le
-    geste ; Rosa ajoutée comme administratrice et son adresse corrigée après la sauvegarde : les deux gestes
-    sont dans la liste, l'exploitant les refait et les confirme, puis le service rouvre ; pièce effacée et
-    nom d'Omar corrigé après la sauvegarde : même liste, même suite ; Rosa ajoutée, puis effacée, après la
-    sauvegarde : l'ajout est signalé à part, et le service rouvre sans lui ; effacement de Nadia qui n'est
-    pas encore sûr de survivre à une panne : 503, avec sa phrase, sans dire ce qui reste ; rien depuis la
-    sauvegarde, la liste est vide et le dit ; sauvegarde d'avant la clôture du titre de Bruno, son titre est
-    clos à la réouverture ; de même pour la délégation d'Anne ; titre de Claire inscrit depuis, il s'inscrit
-    de nouveau ; Nadia n'avait plus de lot, son accès à l'ACP est fermé, et A2 attend un nouveau constat ;
-    mot de passe de Paul changé depuis, il passe par « mot de passe oublié » ; second facteur de Bruno
-    retiré ou remplacé depuis, il en prépare un nouveau ; courriel de Nadia changé depuis, sa fiche n'en a
-    plus, Sofia en saisit un autre et le nouveau lien ouvre le compte ; courriel de Sofia changé depuis, la
-    commande le ressaisit ; Ève désignée ensuite mandataire de C2 à la place de Nadia : la même demande
-    d'effacement passe au jour où cette désignation prend effet, et reste refusée la veille ; de même si Ève
-    et Marc, qui avaient désigné Nadia, vendent C2 ; titre inscrit, ou désignation, qui commence le mois
-    suivant, l'effacement est refusé dès aujourd'hui ; Claire, sans titre à son nom, représente la société
-    syndic des Tilleuls : son effacement est refusé, « titre_en_cours », de même si ce titre commence le
-    mois suivant ; ce titre clos, et le nouveau nommant une autre personne, l'effacement de Claire passe et
-    celui de cette personne est refusé ; Bruno, sans lot, a son mandat de syndic échu : son effacement est
-    refusé, même une fois Claire en fonction, puis passe dès la remise complète, au trente-cinquième jour
-    comme au dixième ; remise incomplète déclarée, il est encore refusé, et passe une fois le dernier
-    élément expliqué ; au quatre-vingt-onzième jour sans remise, il est encore refusé ; Bruno reconduit, le
-    refus nomme le titre en cours ; Claire représentait la société dont le mandat est échu : même refus,
-    jusqu'à la remise ; Nadia, effacée, achète un autre lot : Sofia l'inscrit de nouveau, avec le même
-    courriel, c'est accepté, et « toutes mes données » ne montre rien d'avant l'effacement.
+    ne le montre pas ; aucun avertissement lu, la sorte est vide et le dit ; Bruno a lu l'avertissement
+    « voix sans droit » en tenant la séance : avant le PV transmis, sa page montre la phrase, l'acte et le
+    moment, après, l'acte et le moment seuls ; nom présent dans un PV, l'effacement passe et la réponse dit
+    que ce nom reste, et pourquoi ; sauvegarde d'avant un effacement et d'avant une fermeture, les deux sont
+    rejoués ; journal rejoué deux fois, même résultat ; adresse d'Omar corrigée après la sauvegarde, sa
+    fiche est dans la liste, le service rouvre, puis Sofia refait le geste ; Rosa ajoutée comme
+    administratrice et son adresse corrigée après la sauvegarde : les deux gestes sont dans la liste,
+    l'exploitant les refait et les confirme, puis le service rouvre ; pièce effacée et nom d'Omar corrigé
+    après la sauvegarde : même liste, même suite ; Rosa ajoutée, puis effacée, après la sauvegarde : l'ajout
+    est signalé à part, et le service rouvre sans lui ; effacement de Nadia qui n'est pas encore sûr de
+    survivre à une panne : 503, avec sa phrase, sans dire ce qui reste ; rien depuis la sauvegarde, la liste
+    est vide et le dit ; sauvegarde d'avant la clôture du titre de Bruno, son titre est clos à la
+    réouverture ; de même pour la délégation d'Anne ; titre de Claire inscrit depuis, il s'inscrit de
+    nouveau ; Nadia n'avait plus de lot, son accès à l'ACP est fermé, et A2 attend un nouveau constat ; mot
+    de passe de Paul changé depuis, il passe par « mot de passe oublié » ; second facteur de Bruno retiré ou
+    remplacé depuis, il en prépare un nouveau ; courriel de Nadia changé depuis, sa fiche n'en a plus, Sofia
+    en saisit un autre et le nouveau lien ouvre le compte ; courriel de Sofia changé depuis, la commande le
+    ressaisit ; Ève désignée ensuite mandataire de C2 à la place de Nadia : la même demande d'effacement
+    passe au jour où cette désignation prend effet, et reste refusée la veille ; de même si Ève et Marc, qui
+    avaient désigné Nadia, vendent C2 ; titre inscrit, ou désignation, qui commence le mois suivant,
+    l'effacement est refusé dès aujourd'hui ; Claire, sans titre à son nom, représente la société syndic des
+    Tilleuls : son effacement est refusé, « titre_en_cours », de même si ce titre commence le mois suivant ;
+    ce titre clos, et le nouveau nommant une autre personne, l'effacement de Claire passe et celui de cette
+    personne est refusé ; Bruno, sans lot, a son mandat de syndic échu : son effacement est refusé, même une
+    fois Claire en fonction, puis passe dès la remise complète, au trente-cinquième jour comme au dixième ;
+    remise incomplète déclarée, il est encore refusé, et passe une fois le dernier élément expliqué ; au
+    quatre-vingt-onzième jour sans remise, il est encore refusé ; Bruno reconduit, le refus nomme le titre
+    en cours ; Claire représentait la société dont le mandat est échu : même refus, jusqu'à la remise ;
+    Nadia, effacée, achète un autre lot : Sofia l'inscrit de nouveau, avec le même courriel, c'est accepté,
+    et « toutes mes données » ne montre rien d'avant l'effacement.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; Nadia, qui lit la facture,
     lit les phrases de son avertissement, sans savoir qui les a lues avant de continuer ; « toutes mes
-    données » de Nadia ne montre aucun avertissement lu par Bruno ; un courriel non confirmé ne remplace pas
-    l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une restauration, un
-    accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; un ancien mot de passe,
-    un ancien second facteur, un code de secours déjà utilisé et un ancien lien sont refusés ; un ancien
-    courriel ne reçoit rien ; un titre clos n'ouvre rien ; une pièce effacée après la sauvegarde ne s'ouvre
-    pour personne à la réouverture ; le journal et la liste ne contiennent ni secret, ni nom, ni courriel,
-    ni adresse, ni motif, ni contenu de pièce ; demander son effacement avec un code de plus de quinze
-    minutes est refusé et rien ne change ; après un effacement, une seconde session, un ancien lien et un
-    ancien code sont refusés ; la recherche du nom de Nadia, effacée, ne rend pas sa fiche ; le refus fait à
-    Bruno ne dit rien du contenu du dossier, au jour 91 comme avant, ni rien de postérieur à la fin de son
-    mandat.
+    données » de Nadia ne montre aucun avertissement lu par Bruno ; après le PV transmis, aucune réponse,
+    même à Bruno, ne porte la phrase d'un avertissement de l'exception des votes ; un courriel non confirmé
+    ne remplace pas l'ancien ; changer de courriel avec une session d'une heure est refusé ; après une
+    restauration, un accès fermé reste fermé : mot de passe, sessions et liens d'avant sont refusés ; un
+    ancien mot de passe, un ancien second facteur, un code de secours déjà utilisé et un ancien lien sont
+    refusés ; un ancien courriel ne reçoit rien ; un titre clos n'ouvre rien ; une pièce effacée après la
+    sauvegarde ne s'ouvre pour personne à la réouverture ; le journal et la liste ne contiennent ni secret,
+    ni nom, ni courriel, ni adresse, ni motif, ni contenu de pièce ; demander son effacement avec un code de
+    plus de quinze minutes est refusé et rien ne change ; après un effacement, une seconde session, un
+    ancien lien et un ancien code sont refusés ; la recherche du nom de Nadia, effacée, ne rend pas sa
+    fiche ; le refus fait à Bruno ne dit rien du contenu du dossier, au jour 91 comme avant, ni rien de
+    postérieur à la fin de son mandat.
 
 #### FR-046 : Prévenir les copropriétaires
 - **En tant que** copropriétaire, **je veux** être prévenu de ce qui change qui peut
@@ -3686,8 +3713,9 @@ dans le modèle, sans relecture d'un professionnel. Les autres restent ouvertes.
 - **Question 54** : le PV signé dit autre chose que le calcul : il porte les deux, et les comptes suivent le
   PV (FR-024, G9). Avertir.
 - **Question 55** : un vote donné sans droit se note, et ses voix ne comptent pas (FR-023, G11, B3, G8). Le PV
-  le nomme sans dire « pour » (FR-024).
-  Avertir.
+  le nomme sans dire « pour » (FR-024). Le résultat avec ces voix et la trace de l'avertissement restent à la
+  seule personne qui tient la séance, jusqu'au PV transmis. La même règle vaut pour la trace d'une procuration
+  en trop ou du plafonnement (FR-023). Avertir.
 - **Question 56** : une procuration au-delà de la limite s'inscrit, et ses voix comptent (FR-022, G8).
   Avertir.
 - **Question 57** : une séance sans quorum se tient et porte la mention ; une seconde séance trop proche
