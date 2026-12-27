@@ -30,20 +30,22 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Exigences** : ADR 0068, SEC-010, SEC-016, SEC-017, SEC-022
 - **Points d'API** : aucun
 - **Après** : 0.1
-- **Couches** : http, écran, CI · **Taille** : M
+- **Couches** : http, écran, CI · **Taille** : L
 - **Écran** : aucun à elle ; le client généré sert à tous. Un refus désigne le champ, à côté de lui.
 - **Critère** : Étant donné une route qui rend un champ absent du fichier, quand les gates tournent, alors
   ils sont rouges et nomment le champ.
 - **Tests** :
-  - `@happy` : serveur, client généré et fichier concordent.
-  - `@negative` : champ en trop, en moins, ou d'un autre type : la demande est refusée (cas 4) et rien ne change en
-    base.
-  - `@edge` : route « à venir » absente du serveur, acceptée ; la même, déjà servie mais encore dans la
-    liste, refusée ; un refus désigne le champ, jamais sa valeur.
+  - `@happy` : serveur, client généré et fichier concordent ; le client régénéré ne change pas.
+  - `@negative` : sur chaque route qui reçoit un corps, un corps d'un autre format : 415 `format_refuse`, sans être
+    lu ; champ en trop, en moins, ou d'un autre type : la demande est refusée (cas 4) et rien ne change en base.
+  - `@edge` : route « à venir » absente du serveur, acceptée ; la même, déjà servie mais encore dans la liste,
+    refusée ; route servie sans être au contrat, rouge ; code déclaré sans test, rouge ; code rendu sans être
+    déclaré, rouge ; un même test joue 408, 413, 415, 429 et 503 sur la liste des routes du contrat, chacune quand
+    elle est servie ; un refus désigne le champ, jamais sa valeur.
   - `@security` : le serveur refuse un champ inconnu, un texte de 10 Mo et une page de plus de cent éléments ; un
     texte avec une balise s'affiche tel quel, sans s'exécuter ; aucune page ne s'affiche dans le cadre d'un autre
     site. Défauts à remettre : retirer la règle du cadre ; ignorer le champ inconnu ; retirer une borne ; afficher
-    le texte sans l'échapper.
+    le texte sans l'échapper ; rendre un code que le contrat ne déclare pas ; servir une route absente du contrat.
 - **Preuves** : `champ_inconnu_refuse`, `octet_nul_refuse`, `jamais_dans_un_cadre`, `politique_de_contenu`,
   `borne_exacte_du_contrat` ; mutants M-SEC-010-1, M-SEC-010-3, M-SEC-016-5, M-SEC-022-4, M-SEC-017-1.
 - **Note** : une réponse que le serveur compose n'a pas de borne dans le contrat : sa taille est mesurée par le gate
@@ -187,10 +189,11 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     refusé, le serveur ne se dit pas prêt et nomme ce qui manque, et la base ne change pas.
   - `@edge` : image précédente sur le nouveau schéma, elle marche ; deux serveurs, un seul courriel envoyé.
   - `@security` : aucun outil superflu ni secret dans l'image, désignée par son empreinte, avec la liste de ses
-    composants ; une demande trop grosse est refusée ; trop lente, elle est coupée (408) : cinq secondes pour les
-    en-têtes, trente pour le corps, trois cents pour une pièce ; seuls les cinq voisins prévus sont appelés, et les
-    mesures ne répondent pas à l'entrée. Défauts à remettre : démarrer avec le secret de l'essai ; mettre une
-    adresse dans un document produit et attendre un appel ; croire l'en-tête d'adresse d'une entrée non déclarée.
+    composants ; une demande plus grosse que la limite de sa route est refusée (413 `demande_trop_lourde`), et la
+    lecture s'arrête à cette limite ; trop lente, elle est coupée (408) : cinq secondes pour les en-têtes, trente
+    pour le corps, trois cents pour une pièce ; seuls les cinq voisins prévus sont appelés, et les mesures ne
+    répondent pas à l'entrée. Défauts à remettre : démarrer avec le secret de l'essai ; mettre une adresse dans un
+    document produit et attendre un appel ; croire l'en-tête d'adresse d'une entrée non déclarée.
 - **Preuves** : `fin_sortie_chaque_jour`, `aucun_secret_par_defaut`, `secret_d_essai_refuse`, `entree_non_declaree`,
   `mesures_fermees_a_l_entree`, `adresse_jamais_suivie` ; mutants M-SEC-008-3, M-SEC-025-1, M-SEC-025-3,
   M-SEC-028-1, M-SEC-028-2, M-SEC-028-3.
