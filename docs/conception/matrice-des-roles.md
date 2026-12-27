@@ -211,6 +211,8 @@ correction des premiers titulaires ne la fige pas (C8).
   fin du jour prévu de l'assemblée. Chaque lecture
   laisse une trace, que la personne concernée voit (M21). Qui convoque au titre du cinquième des quotités, ou après une
   requête, passe par la liste des participants (B9).
+- **Lire en tenant la séance** : la personne qui la tient, au moment où elle lit, voit seule les observations des occupants, le résultat avec les voix
+  sans droit et la trace d'avertissement qui en dépend, jusqu'au PV transmis. Ensuite personne, même en dépannage, et rien ne le dit (G11, G21).
 - **Relire les votes** : la personne qui tient la séance relit les votes qu'elle a notés, jusqu'au PV
   transmis. Ensuite, chacun lit ce que dit le PV : qui a voté contre ou s'est abstenu. Chaque copropriétaire relit
   aussi son propre vote, même donné par son mandataire. Personne d'autre ne lit qui a voté pour, pas même en

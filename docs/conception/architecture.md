@@ -232,6 +232,16 @@ d'API par point d'API.
   Avant l'envoi et jusqu'au PV transmis, elle lit les noms des personnes à convoquer, sans adresse. Si la séance ne
   s'ouvre pas, cette lecture finit au plus tard le trentième jour après le jour prévu. L'adresse pour un recommandé finit au
   plus tard avec le jour prévu, heure de Bruxelles. Le service d'accès tire ce droit de l'assemblée qu'elle tient, pas d'un titre.
+  La lettre postée dit qui a convoqué, et que cette personne a lu l'adresse pour l'envoyer, si elle l'a lue à ce titre. Elle ne nomme aucun autre
+  destinataire. Convoquée par un syndic en fonction, la lettre n'a pas cette phrase (FR-008).
+- **Ce qui se lit en tenant la séance**, et par personne d'autre (G11, G21, § 13 du modèle). (Décidé par délégation du PO)
+  - Quatre éléments : les votes notés, les observations des occupants, le résultat avec les voix sans droit, et la trace des avertissements qui en
+    dépendent, listée par `x-tenue-de-seance` du contrat. Le cas et la situation y comptent ensemble.
+  - **Quand** : tant que le PV n'est pas transmis. Ensuite, personne, même en dépannage.
+  - **Qui** : la personne qui tient la séance **au moment de la lecture**, calculée comme `par_moi`. Qui ne la tient plus ne les lit plus.
+  - **Une seule fonction** compose ces éléments, pour toutes les sorties : lecture, lecture à une date passée, réponse rejouée, dossier remis, export.
+    Ils n'entrent dans aucune annonce, aucun journal, aucun document.
+  - **Absent, sans le dire** : le champ manque, comme s'il n'y avait rien. Ni marque, ni compte, ni phrase.
 - **Copropriétaire qui a vendu** : son titre est clos. Il n'ouvre plus qu'une lecture, son décompte arrêté à l'acte
   (C8). Le service d'accès délivre un accès réduit à ce seul cas d'usage.
 - **Personne remplacée par une correction des premiers titulaires** : elle n'a plus de titre pour ce lot, donc aucun accès par
@@ -1086,8 +1096,8 @@ qu'elle existe. Une fois connecté, on compte par personne et par ACP, jamais pa
 - **`Idempotency-Key`** : l'écran tire une clé par geste et la garde jusqu'à la réponse. Un envoi repris, vote compris, porte la
   même clé : même demande, même résultat, et rien d'inscrit de plus. La clé reste dans l'en-tête, elle n'est pas dans le corps.
 - **Une réponse rejouée ne rend jamais plus que ce que la personne peut lire au moment du rejeu.** (Décidé par délégation du PO) Avec la clé, le serveur garde
-  l'empreinte de la demande, le code et l'identifiant de l'acte, jamais le corps. Au rejeu : session, titre et accès d'abord, puis la clé, puis le corps est composé
-  de nouveau par la lecture ordinaire, avec les droits du moment. Il peut donc être plus court que le premier. Lecture fermée : le refus de cette lecture.
+  l'empreinte de la demande, le code et l'identifiant de l'acte, jamais le corps. Cette empreinte est calculée avec une
+  clé du coffre, et rien ne la rend. Au rejeu : session, titre et accès d'abord, puis la clé, puis le corps est composé de nouveau par la lecture ordinaire, avec les droits du moment. Il peut donc être plus court que le premier. Lecture fermée : le refus de cette lecture.
   Une valeur montrée une seule fois, comme l'adresse d'un lien de vente, ne revient pas : on en demande une neuve.
 - **Un avertissement a une seule forme**, pour les vingt et un actes du modèle ([« Les avertissements »](../domaine/modele-de-domaine.md#les-avertissements)),
   sur vingt-cinq routes. Un seul par acte : il regroupe toutes les situations, la plus grave en premier.
@@ -1112,9 +1122,14 @@ qu'elle existe. Une fois connecté, on compte par personne et par ACP, jamais pa
   8. **Un fait déjà lu** par la même personne sur le même objet ne revient pas, sauf s'il change. La trace le garde quand même. Ainsi, une unanimité avant
      trente jours, lue à l'envoi de la convocation, ne revient pas au résultat ; qui ne l'a pas lue la lit là (G14).
      **Sur une route qui crée**, l'objet n'existe pas encore : l'avertissement est toujours rendu. (Décidé par délégation du PO)
-  9. **La trace** est dans l'acte, `avertissements` : le cas, ce qui a été montré, le moment. Elle se lit par qui lit déjà l'acte. La personne qui a lu
-     est gardée en base et montrée à personne. Le cas, ce qui a été montré et le moment entrent dans le contenu haché de l'acte. L'identifiant de la personne
+  9. **La trace** est dans l'acte, `avertissements` : le cas, ce qui a été montré, le moment. Elle se lit par qui lit déjà l'acte, sauf quatre
+     situations du résultat d'un vote ([« Qui peut quoi »](#qui-peut-quoi)). D'un avertissement groupé, elles seules se retirent ; s'il n'en reste
+     aucune, l'avertissement entier est absent. La personne qui a lu est gardée en base et montrée à personne d'autre qu'elle,
+     dans « toutes mes données ». Le cas, ce qui a été montré et le moment entrent dans le contenu haché de l'acte. L'identifiant de la personne
      n'y entre pas ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#second-amendement-du-2026-12-27)). (Décidé par délégation du PO)
+  10. **La vérification se fait dans le serveur.** Il rend « intacte », ou la première entrée touchée. Il ne rend ni le contenu vérifié, ni le sel de
+      l'acte, et ne dit pas qu'un élément n'est pas montré. L'empreinte d'un 409 n'est ni gardée avec l'acte, ni écrite dans un journal
+      ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#troisième-amendement-du-2026-12-27)). (Décidé par délégation du PO)
 - **Un oubli sans risque ne fait pas d'avertissement.** L'acte s'inscrit avec une **mention**, un mot d'une liste fermée de vingt : « sans pièce »,
   « motif non donné », « à refaire »… L'écran la montre sous le champ et avec l'acte. Elle part quand ce qui manquait est donné.
 - **Chaque refus tient à l'un des cinq cas** du modèle (§ 1). Le contrat les classe dans `x-cas-de-refus`, et le gate refuse un code non classé.
@@ -1215,15 +1230,18 @@ En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, pu
 | Coordonnées à inscrire, d'un titre ou d'une vente à confirmer | confidentiel | oui | base | oui, clé de l'ACP ; effacées à la confirmation, au remplacement du constat, ou après quatre-vingt-dix jours |
 | Noms cités sans compte : fournisseur, mandataire d'un jour, partie adverse | interne à l'ACP | oui | base | oui, clé de l'ACP |
 | Bulletins notés en séance | confidentiel | oui, par identifiant | base | non ; montrés à qui tient la séance jusqu'au PV transmis, puis à chacun le sien |
+| Observations des occupants (`observations_des_occupants`) | confidentiel, à qui tient la séance jusqu'au PV transmis | possible : texte libre | base, table à part, sans historique | oui, clé de l'ACP ; effacées quatre mois après l'assemblée, ou à la fin du procès |
+| Résultat avec les voix sans droit | confidentiel, à qui tient la séance jusqu'au PV transmis | non | calculé, jamais gardé | sans objet |
 | Annonces | interne à l'ACP | identifiants | base | non |
 | Écritures correctives et leurs lignes (`ecritures_correctives`, `lignes_correctives`) | confidentiel | oui, par identifiant | base | non : il faut les calculer |
-| Avertissements lus (`avertissements_lus`) | comme l'acte qui les porte ; l'identifiant n'est montré à personne | un identifiant, hors de la preuve | base | non |
+| Avertissements lus (`avertissements_lus`) | comme l'acte qui les porte, sauf quatre situations d'un vote ; l'identifiant n'est montré à personne d'autre | un identifiant, hors de la preuve | base | non |
 | Moment d'ouverture d'un accès (`acces_ouvert_le`) | interne à l'exploitation | oui | base | non |
 | Trace de la commande du serveur (`gestes_du_serveur`) | interne à l'exploitation | un identifiant ; motif libre | base | non ; lue par l'exploitant seul |
 | Trace des gestes sur une fiche (`gestes_sur_les_fiches`) | interne à l'exploitation | deux identifiants, et ceux des homonymes montrés ; motif libre | base | non ; lue par l'exploitant seul |
 | Journal des gestes (`journal_des_gestes`) | interne à l'exploitation | identifiants | base, et copie hors de la machine | non ; lu par l'exploitant seul |
 | Pièces | confidentiel | oui | stockage | oui, une clé par pièce, enveloppée par celle de l'ACP |
 | Preuve | interne à l'ACP | identifiants | base | non, signée |
+| Sel de chaque acte | secret, jamais rendu ni journalisé | non | base, à côté du contenu | non |
 | Clés enveloppées | secret | non | base de clés | oui : clé maîtresse, ou clé de l'ACP pour une pièce |
 | Liste des clés détruites | interne | un identifiant de clé, sans personne | base de clés, et copie gardée à part | non |
 
@@ -1436,6 +1454,19 @@ Durées en groupe C (modèle, § 13, question 36). Une ligne se lit encore le jo
 - **Ce que la base tient** : un déclencheur refuse toute suppression d'une ligne avant la fin de sa durée, même à ce
   compte, et toute modification.
 
+### Effacer les observations des occupants
+
+G21, FR-021. (Décidé par délégation du PO, à confirmer par l'ASBL)
+
+- **Qui efface** : l'étape que Sluis lance chaque jour, celle des traces. Personne ne le demande, et aucune route ne le fait.
+- **Quand** : le lendemain du jour, quatre mois après l'assemblée, où le texte se lit encore. Assemblée du 12 mars 2027 : lisible le 12 juillet, effacé le 13,
+  à l'heure de Bruxelles. La lecture compare aussi le jour : elle n'attend pas l'étape.
+- **Un procès retient l'effacement** : un litige de l'ACP dont `decision_attaquee` est une décision de cette assemblée, et dont `issue` est « en_cours ». Le
+  procès finit par le jugement déposé avec ce litige (`POST /acps/{acp}/jugements`). À plusieurs litiges, le dernier compte. L'étape suivante efface.
+  Un procès que personne n'inscrit ne retient rien. Un texte effacé ne revient pas, même si un litige s'inscrit ensuite.
+- **Ce qui part** : la ligne entière. Elle n'est dans aucun acte, aucun PV, aucun contenu haché : aucune preuve ne change.
+- **La trace** : une ligne au journal des gestes pour chaque assemblée arrivée à ce jour, qu'elle ait eu une observation ou non. L'assemblée et le moment, rien d'autre.
+
 ### Après une restauration
 
 Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé hors de la machine
@@ -1454,6 +1485,7 @@ Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé h
 | mot de passe, second facteur, codes de secours changés ; code de secours utilisé | l'ancien ne sert plus. L'accès se rouvre par « mot de passe oublié » ou par un nouveau second facteur |
 | courriel changé | la fiche n'en a plus, et son compte n'est plus ouvert. L'administratrice en saisit un autre ; pour une administratrice, la commande |
 | second facteur retiré par la commande | refait |
+| observations d'une assemblée effacées | effacées de nouveau. L'étape du jour passe aussi avant que la marque soit retirée |
 | administratrice ajoutée, son adresse corrigée, pièce retirée, nom corrigé | dans la liste de l'exploitant |
 | geste sur une fiche | dans la liste, pour l'administratrice |
 | lecture de la pièce d'un acte de base à valider | rien à refaire : la ligne reste |
@@ -1517,7 +1549,7 @@ au moins un test `@security`, qui échoue quand la protection manque.
 | **SEC-020** | Prendre l'identité d'une personne par ses coordonnées, ou les lire (S, I) | courriel confirmé depuis la nouvelle adresse, ancienne prévenue, fiche existante jamais modifiée par un titre préparé, coordonnées à inscrire lues par l'administratrice seule puis effacées | FR-002, FR-013, FR-025, FR-043, FR-045 |
 | **SEC-021** | Rejouer la demande d'un autre pour lire sa réponse (I, T) | clé liée à la personne, au titre et au contenu ; accès vérifié avant ; réponse composée avec les droits du moment, jamais gardée | FR-005, contrat |
 | **SEC-022** | Faire exécuter un texte : base, écran, document, tableur, courriel (T, E) | paramètres liés, texte échappé, politique de contenu, cellules neutralisées | FR-020, FR-035, FR-046 |
-| **SEC-023** | Falsifier un vote, ou lire celui d'un voisin (T, I) | bulletins relus avant le PV, fermés ensuite à tous, chacun relisant le sien seul, correction tracée, empreinte sur le PV imprimé | FR-023, FR-024 |
+| **SEC-023** | Falsifier un vote, ou lire celui d'un voisin (T, I) | bulletins relus avant le PV, fermés ensuite à tous, chacun relisant le sien seul ; résultat avec les voix sans droit et sa trace à qui tient la séance, jusqu'au PV ; correction tracée, empreinte sur le PV imprimé | FR-023, FR-024 |
 | **SEC-024** | Faire revenir par une sauvegarde ce qui était effacé ou révoqué (I, E) | effacements, accès fermés, fins de titre et accès changés rejoués avant la réouverture, sessions et liens annulés, clés gardées à part et moins longtemps | FR-045, FR-050, A.8.13 |
 | **SEC-025** | Obtenir un secret ou une clé, ou signer à la place du produit (I, S) | un secret par usage, aucun par défaut, clés non exportables | FR-041, squelette |
 | **SEC-026** | Entrer par une dépendance ou une image modifiée (T, E) | versions figées, composants listés, empreinte, faille grave bloquante | `plancher` |
@@ -1644,7 +1676,14 @@ des questions du modèle : « droit » pour le § 13, « comptes » pour le § 1
 | La valeur de l'acte qui cite une pièce effacée (droit 41) | groupe B | l'usage réel de la règle |
 | Les autres questions du modèle, § 13 et 14 | le groupe de chacune | l'usage réel de la règle en B, toute donnée réelle en C |
 | Lecture du dossier fermée au 91e jour (droit 3) | groupe C | toute donnée réelle |
-| Durées non fixées de `GET /moi/donnees`, page d'information, fin du refus d'effacer, effacement d'office, export et départ d'une ACP, limitation, motif de l'effacement ([P-1 à P-6](protection-des-donnees.md#à-décider-par-le-po)) | PO, puis l'ASBL | toute donnée réelle |
+| [P-1](protection-des-donnees.md#à-décider-par-le-po) : comment informer une personne, avec ou sans compte. Manque : le moyen de l'informer | PO, puis l'ASBL | toute donnée réelle |
+| P-2 : le refus d'effacer un syndic sortant qui ne complète jamais sa remise a-t-il une fin ? Manque : la réponse, avec l'avis de l'ASBL | PO, puis l'ASBL | toute donnée réelle |
+| P-3 : que devient la fiche d'une personne qui n'a plus de titre ? Manque : la durée de garde, à dire dans `GET /moi/donnees` | PO, puis l'ASBL | toute donnée réelle |
+| P-4 : comment une ACP part avec ses données. Manque : la procédure de départ, écrite et essayée | PO, puis l'ASBL | toute donnée réelle |
+| P-5 : comment traiter une demande de limitation. Manque : la procédure, écrite | PO, puis l'ASBL | toute donnée réelle |
+| P-6 : le motif reste-t-il exigé pour demander un effacement ? Manque : la réponse. Il est exigé d'ici là | PO, puis l'ASBL | toute donnée réelle |
+| Les autres durées non fixées de `GET /moi/donnees`, la base de chaque sorte, la durée des observations des occupants | l'ASBL | toute donnée réelle |
+| Le procès continue en appel, après un premier jugement : l'observation se garde-t-elle ? (G15, G21) | groupe C | toute donnée réelle |
 | Mentions légales de la page « à propos » | l'ASBL | toute donnée réelle |
 | Délais d'une demande lente, parts, réserves, débit, seuils de l'appareil reconnu, réglage d'Argon2id au-dessus du minimum | mesure | la première recette |
 | Bibliothèques des documents : Typst et rust_xlsxwriter, à essayer | l'essai dans la story qui fait le premier document | cette story |

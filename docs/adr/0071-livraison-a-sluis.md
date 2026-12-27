@@ -4,7 +4,8 @@
   Les sept amendements, jusqu'au 2026-12-25, sont décidés par délégation. Le PO les a acceptés le
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
-  Le huitième dit ce que le PO a retiré. Le neuvième, du même jour, est décidé par délégation
+  Le huitième dit ce que le PO a retiré. Le neuvième, du même jour, est décidé par délégation.
+  Le dixième aussi, le 2026-12-27
 - **Date**: 2026-12-24
 - **Irréversible** : le lien entre branches et environnements, une fois un environnement réel ouvert
 - **Track**: Infrastructure
@@ -206,3 +207,23 @@ de la machine, dans un délai convenu et mesuré.** Rien n'est encore convenu, n
 | Administratrice ajoutée, adresse et nom corrigés, courriel d'une fiche changé, puis effacement de la même personne, tout après la sauvegarde | quatre gestes signalés à part ; le service rouvre sans eux | les proposer à refaire ; retenir la marque ; faire la liste avant le rejeu |
 | Le même ajout refait quand même, avec ou sans sa ligne, tant que la marque est là | refusé, aucune fiche ne naît | ne pas chercher la ligne ; créer une fiche neuve |
 | Administratrice ajoutée et jamais effacée | à refaire, puis le service rouvre | tout signaler à part |
+
+## Dixième amendement du 2026-12-27
+
+Décidé **par délégation du PO, à confirmer par l'ASBL** pour la durée. Il ajoute l'effacement des observations des occupants (G21, FR-021).
+
+1. **L'étape que Sluis lance chaque jour** pour les traces efface aussi ces textes, à leur jour ([architecture, § 9](../conception/architecture.md#effacer-les-observations-des-occupants)).
+2. **Le journal hors de la machine** porte une ligne par assemblée arrivée à ce jour, avec ou sans observation : l'assemblée et le moment.
+3. **Après une restauration**, ces lignes se rejouent, puis l'étape du jour passe. Ensuite seulement, la marque est retirée. Un texte effacé ne se lit donc plus.
+4. **Les sauvegardes elles-mêmes** gardent le texte, chiffré, jusqu'à leur propre fin. Leur durée reste à fixer.
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Assemblée du 12 mars 2027, lue par qui tient la séance le 12 juillet, puis le 13 avant l'étape du jour | le texte ; puis absent | n'effacer qu'à l'étape, sans comparer à la lecture |
+| Litige « en_cours » qui attaque une décision de cette assemblée, puis jugement déposé en août | gardé le 13 juillet ; effacé à l'étape qui suit | ne pas lire `decision_attaquee` ; compter depuis l'assemblée après le jugement |
+| Litige contre une décision d'une autre assemblée | effacé le 13 juillet | retenir pour tout litige de l'ACP |
+| Sauvegarde d'avant l'effacement, puis d'avant le jugement, restaurées | effacé avant la réouverture, les deux fois | n'appliquer que la date ; retirer la marque avant l'étape |
+| Assemblée sans observation arrivée à ce jour | la même ligne au journal | n'écrire que s'il y avait un texte |
+| Texte effacé, lecture au 12 mars | absent, sans le dire | garder un historique de la table |

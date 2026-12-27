@@ -1,6 +1,6 @@
 # ADR 0067 : la preuve est signée avec Kongruenz, dans la même transaction
 
-- **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ». Les deux amendements du
+- **Status**: Accepted, signé par @gilmry le 2026-12-24. L'accord couvre le texte jusqu'à « Conséquences ». Les trois amendements du
   2026-12-27 sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : oui, le format de la chaîne, dès la première donnée réelle
@@ -87,6 +87,39 @@ Décidé **par délégation du PO**. Il dit ce qui est signé de la trace d'un a
 | Cas | Attendu | Défaut à remettre |
 |---|---|---|
 | Phrase ou moment d'une trace changé en base | la preuve est rompue, à cet acte | laisser la trace hors du contenu haché |
-| Contenu rendu pour vérifier | la trace, sans identifiant de lecteur | l'y mettre |
+| Contenu haché | la trace, sans identifiant de lecteur | l'y mettre |
 | Fiche effacée, puis preuve vérifiée | intacte, et aucun nom | hacher le nom ou le courriel |
 | Identifiant du lecteur changé par le compte de l'application | refusé par la base | n'interdire la modification que sur l'acte |
+
+## Troisième amendement du 2026-12-27
+
+Décidé **par délégation du PO**. Il précise le point 4 de la décision signée et le second amendement, sans changer le format de la chaîne (modèle, § 13, règle 7).
+
+1. **Un sel par acte**, tiré au hasard par la source du système, seize octets au moins. Jamais commun à deux actes, ni calculé depuis l'un d'eux. Une correction
+   est un acte neuf : elle a le sien.
+2. **Le sel ne sort pas.** Aucune route, aucun document, aucun export, aucun journal ne le porte.
+3. **La vérification se fait dans le serveur.** Il relit le contenu entier et le sel, refait l'empreinte, et rend « intacte » ou la première entrée touchée. Il ne
+   rend jamais le contenu vérifié. Cela remplace « montrer ce qui est haché », au point 3 du second amendement : rien n'est à montrer.
+4. **Une entrée touchée se dit de la même façon**, quelle que soit la partie de l'acte qui a changé. La réponse ne dit pas qu'un élément n'est pas montré.
+5. **Hors du serveur**, on vérifie la chaîne, les signatures et la dernière empreinte imprimée. Pas le contenu d'un acte.
+6. **Aucune entrée propre à un avertissement.** Sa trace suit l'acte, dans la même entrée.
+7. **Deux autres empreintes suivent la même règle.** Celle du 409 n'est rendue qu'à qui envoie la demande, et n'est ni gardée avec l'acte, ni écrite dans un journal.
+   Celle qui accompagne `Idempotency-Key` est calculée avec une clé du coffre, et rien ne la rend.
+8. **Les observations des occupants n'entrent dans aucun contenu haché** (G21). Les effacer ne rompt rien.
+
+| Comment signer une trace que peu de personnes lisent ? | Pour | Contre |
+|---|---|---|
+| La sortir du contenu haché | rien à cacher | un changement ne se verrait plus |
+| Lui donner sa propre empreinte | chaque partie se vérifie seule | la réponse montrerait qu'une partie manque |
+| **Tout dans le contenu, un sel qui ne sort pas (retenu)** | un seul mécanisme, déjà signé ; rien ne le dit | un tiers ne vérifie pas le contenu sans le serveur |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Deux actes au contenu identique | deux empreintes différentes | un sel commun, ou aucun sel |
+| Toutes les réponses, les documents, l'export et le journal, cherchés pour le sel | absent partout | le rendre avec la preuve |
+| La trace, puis un montant, changés en base, chacun son tour | la même forme de réponse, à la bonne entrée | nommer la partie touchée |
+| Acte dont la trace n'est pas montrée au lecteur, preuve lue | « intacte », et rien d'autre | ajouter une marque ou un compte |
+| Même vote demandé dans deux ACP, avec `Idempotency-Key` | deux empreintes gardées différentes, aucune rendue | SHA-256 seul, sans clé ni ACP |
+| Observations effacées, puis preuve de chaque acte de l'assemblée | intacte | les hacher avec l'ouverture |

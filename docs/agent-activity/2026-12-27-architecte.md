@@ -135,3 +135,13 @@
 - **Gate `conception`** : `arrondi()` traite un montant négatif comme le positif (C13). Test vu rouge, puis vert ; défaut remis, rouge de nouveau.
 - **Déjà réglé** : la règle des exemples de réussite cités par leur nom (architecture, § 11) et la note « Tue : » (ADR 0072).
 - **Pas fait** : modèle, PRD, stories, `securite.md`, catalogue et maquette. Rien n'est poussé.
+
+## Neuvième passe : ce qui se lit en tenant la séance, et « toutes mes données »
+
+- **Autorisé par** : la session principale. Base : `351e27b6`. Choix décidés par délégation du PO.
+- **Contrat** : l'observation d'un occupant n'est plus dans l'exemple montré après le PV transmis. `VoixSansDroit`, `MonAvertissement`, `decision_attaquee` et la base de
+  chaque sorte de données sont neufs. Toujours 80 points d'API.
+- **Preuve** : un sel par acte, qui ne sort pas ; vérification dans le serveur ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#troisième-amendement-du-2026-12-27)).
+- **Observations** : effacées par l'étape du jour, et de nouveau après une restauration ([ADR 0071](../adr/0071-livraison-a-sluis.md#dixième-amendement-du-2026-12-27)).
+- **Gate** : deux contrôles, `seance_mal_gardee` et `mes_donnees_mal_dites`, écrits rouges d'abord. Le calcul d'un vote couvre aussi la majorité absolue.
+- **Pas fait** : le PO n'a pas répondu à P-1 à P-6. Ni modèle, ni PRD, ni story, ni maquette touchés. Rien n'est poussé.

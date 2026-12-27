@@ -5,7 +5,7 @@
   délégation, sauf D11 et D13 dans le premier, décidées par le PO. Le PO les a acceptés le
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
-  Le quatorzième dit ce que le PO a retiré. Du quinzième au vingtième, du 2026-12-27, ils sont décidés
+  Le quatorzième dit ce que le PO a retiré. Du quinzième au vingt et unième, du 2026-12-27, ils sont décidés
   par délégation ; le dix-septième suit deux décisions du PO
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
@@ -518,3 +518,42 @@ Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD.
 | Seuil, budget, contrat, acte modificatif écrit ou corrigé, titre, jugement : assemblée demain, puis aujourd'hui, à 0 h 30 heure de Bruxelles | 422 `champ_invalide` ; puis accepté | comparer en temps universel ; refuser le jour même |
 | Même personne, deux créations avec le même fait | l'avertissement les deux fois | chercher le fait lu sur l'ACP |
 | Division d'un lot qu'un constat attend | 409 `avertissement_a_lire`, le lot est dit ; puis constat « à refaire » | diviser sans avertir |
+
+## Vingt et unième amendement du 2026-12-27
+
+Décidé **par délégation du PO**. Il accorde le contrat au modèle et au PRD sur l'assemblée et « toutes mes données ». Toujours **80 points d'API**, aucun droit de plus.
+
+1. **Ce qui se lit en tenant la séance** s'arrête au PV transmis, et suit la personne qui la tient au moment de la lecture : `observations_occupants`,
+   `resultat_avec_ces_voix`, et la trace de quatre situations de « resultat_du_vote ». Rien dans la réponse n'explique leur absence (G11, G21, § 13).
+2. **Ces quatre situations sont une liste lue par la machine**, `x-tenue-de-seance` du schéma `AvertissementLu`. Le cas et la situation comptent ensemble.
+3. **`sans_droit` a sa forme**, `VoixSansDroit` : la personne ou le lot, les voix écartées, la règle. Aucun champ ne porte le sens d'un vote, quel qu'il soit. Un vote contre
+   ou une abstention est dans `nommes`, comme les autres (G12).
+4. **Un litige peut citer la décision qu'il attaque**, `decision_attaquee`, facultatif. C'est ce qui dit qu'un procès est en cours pour une assemblée (G15, G21).
+5. **`GET /moi/donnees`** dit la base de chaque sorte, « (proposé) » tant qu'elle n'est pas validée. Il ajoute la sorte « avertissements », et la personne qui convoque sans
+   syndic parmi les lecteurs de l'identité (FR-045).
+6. **`MonAvertissement`** est une forme à part : `situations` peut y manquer, ce que `AvertissementLu` interdit. Il reste alors l'acte, le cas et le moment.
+7. **La lettre d'une convocation sans syndic** dit qui a convoqué et, si c'est le cas, que cette personne a lu l'adresse (FR-008).
+
+| Dire le sens d'un vote sans droit, s'il est contre ou une abstention ? | Pour | Contre |
+|---|---|---|
+| Un champ facultatif dans `sans_droit` | tout au même endroit | deux règles pour un même vote |
+| **Dans `nommes` seulement (retenu)** | une seule règle pour tous (G12) | deux listes à lire |
+
+| Comment savoir qu'une décision est attaquée ? | Pour | Contre |
+|---|---|---|
+| Le jugement seul | aucun champ de plus | trop tard : il arrive à la fin du procès |
+| Tout litige en cours de l'ACP | aucun champ de plus | garde un texte pour un procès sans rapport |
+| **Le litige cite la décision (retenu)** | exact | la personne doit la choisir |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Assemblée lue par la copropriétaire, le conseil et l'administratrice en dépannage, avant et après le PV | aucun des éléments du point 1, et la même forme que s'ils n'existaient pas | rendre une valeur nulle ou une marque |
+| La même, lue par qui tient la séance, avant puis après le PV | présents ; puis absents | ne regarder que la personne |
+| La personne qui tenait la séance n'en a plus le droit, PV pas transmis | absents | comparer à qui l'a ouverte |
+| Avertissement groupé : « voix_sans_droit » et « deux_tiers_exactement », après le PV | la seconde seule | retirer l'avertissement entier ; tout laisser |
+| « procuration_en_trop » au quorum, après le PV | la trace, avec l'acte | filtrer sur la situation seule |
+| Vote sans droit : pour, contre, abstention, blanc | `sans_droit` de même forme les quatre fois ; `nommes` pour contre et abstention | ajouter le choix |
+| « Toutes mes données » de qui a tenu la séance, avant puis après le PV | phrases ; puis acte, cas et moment | rendre une liste vide ; garder la phrase |
+| Litige qui cite la décision d'une autre ACP | 404, comme tout objet d'une autre ACP | ne pas vérifier l'ACP |
