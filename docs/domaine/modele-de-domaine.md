@@ -397,14 +397,19 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   le PV signé fait foi. (Loi, 3.87 §§ 5 et 10) Cette personne lit aussi le nom des personnes
   à convoquer, pour cette seule assemblée et jusqu'au PV transmis. Si elle est aussi
   administratrice, elle ne confirme pas les titres nés de cette assemblée (T10). (Décidé par délégation du PO)
+  - **Noms, si la séance ne s'ouvre pas.** Une fois la séance ouverte, les noms se lisent jusqu'au PV transmis. Tant
+    qu'elle n'est pas ouverte, cette lecture, liste à poster comprise (S4), finit au plus tard trente jours après le
+    jour prévu, ce trentième jour compris. C'est le délai de la loi pour transmettre le PV (G13). (Décidé par
+    délégation du PO)
   - **Adresse pour un recommandé.** Sans syndic, la personne qui convoque au nom du conseil lit l'adresse
     postale des seules personnes à qui poster un recommandé pour cette assemblée. Le président de la
     dernière assemblée qui convoque selon M7 a la même lecture. Ni courriel, ni téléphone, ni adresse des
     autres destinataires. (Gardé par le PO le 2026-12-26, à confirmer par un juriste)
   - **Quand.** L'adresse apparaît une fois la convocation envoyée, jamais dans l'aperçu ni le brouillon.
-    Elle disparaît quand l'assemblée est tenue ou annulée, ou dès qu'un syndic est en fonction. Une nouvelle
+    Elle disparaît quand l'assemblée est tenue, ou dès qu'un syndic est en fonction. Une nouvelle
     convocation rouvre cette lecture pour ses propres destinataires, et pour eux seuls. (Gardé par le PO le
-    2026-12-26)
+    2026-12-26) Si rien ne l'a fermée avant, elle finit à la fin du jour prévu de l'assemblée, à l'heure de
+    Bruxelles. (Décidé par délégation du PO)
   - **Trace.** Chaque lecture en laisse une : qui, quand, pour quelle assemblée. Elle ne contient pas
     l'adresse. Chaque personne dont l'adresse a été lue le voit, comme pour la liste des participants (B9).
     L'adresse n'est ni dans une annonce, ni dans la pièce de la convocation, ni dans l'export, ni dans un
@@ -766,6 +771,8 @@ s'ajoute dans l'exercice ouvert (C19).
   autre se tient en cas d'urgence. (Loi, 3.87 § 2)
 - **G1.** Convocation quinze jours avant au moins, sauf urgence. (Loi, 3.87 § 3) Plus tard, elle part après un
   avertissement, et l'urgence, si elle est dite, est notée. (Décidé par délégation du PO)
+  - **Limite de la 0.1.0.** Une assemblée déjà convoquée ne se reporte pas et ne s'annule pas. On en convoque une
+    autre, et les deux restent lisibles. (Décidé par délégation du PO)
 - **G2.** Par recommandé, sauf accord individuel, explicite et écrit. (Loi, 3.87 § 3)
   Le copropriétaire dépose lui-même son accord. Sans courriel, il est inscrit sans compte
   et reçoit tout sur papier. (PO) Un courriel à confirmer ne compte pas encore

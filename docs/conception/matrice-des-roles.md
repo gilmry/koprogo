@@ -204,10 +204,11 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Exiger une assemblée** : pour nommer les cosignataires, la personne demande la liste des participants (B9). Aucune autre
   recherche ne lui est ouverte (G3).
 - **Lire les noms des personnes à convoquer** : sans syndic, la personne qui convoque les lit, pour cette seule assemblée et
-  jusqu'au PV transmis (M21).
+  jusqu'au PV transmis. Si la séance ne s'ouvre pas, au plus tard trente jours après le jour prévu (M21).
 - **Lire l'adresse pour un recommandé** : sans syndic, la personne qui convoque au nom du conseil, ou qui présidait la
   dernière assemblée, lit l'adresse postale des seules personnes à qui poster un recommandé pour cette assemblée. Une fois la
-  convocation envoyée, et jusqu'à ce que l'assemblée soit tenue ou annulée, ou qu'un syndic soit en fonction. Chaque lecture
+  convocation envoyée, et jusqu'à ce que l'assemblée soit tenue ou qu'un syndic soit en fonction, au plus tard à la
+  fin du jour prévu de l'assemblée. Chaque lecture
   laisse une trace, que la personne concernée voit (M21). Qui convoque au titre du cinquième des quotités, ou après une
   requête, passe par la liste des participants (B9).
 - **Relire les votes** : la personne qui tient la séance relit les votes qu'elle a notés, jusqu'au PV
@@ -215,7 +216,7 @@ correction des premiers titulaires ne la fige pas (C8).
   aussi son propre vote, même donné par son mandataire. Personne d'autre ne lit qui a voté pour, pas même en
   dépannage (G12, G17).
 - **Savoir à qui remettre le PV sur papier** : le syndic et le conseil voient le nom et le lot, sans adresse. Sans syndic, la
-  personne qui a convoqué aussi, jusqu'au PV transmis (S4, M21).
+  personne qui a convoqué aussi, jusqu'au PV transmis, avec la même borne que les noms (S4, M21).
 - **Inscrire un jugement** : le syndic, ou l'administratrice. Elle désigne la décision par sa date et son
   rang, ou le litige par son numéro de rôle, sans lire ni l'un ni l'autre (A7).
 - **Partiel, pour les litiges** : tous savent qu'un litige existe. La correspondance avec l'avocat reste cachée à la partie

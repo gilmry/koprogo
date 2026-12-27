@@ -765,14 +765,16 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     point s'ajoute après avertissement : la décision prise dessus peut être contestée. (Décidé par
     délégation du PO)
   - Avant l'envoi, Paul lit le nom des personnes à convoquer, sans leur adresse, pour cette seule assemblée.
-    (Décidé par délégation du PO)
+    Une fois la séance ouverte, il les lit jusqu'au PV transmis. Si elle ne s'ouvre pas, il ne les lit plus
+    après le trentième jour qui suit le jour prévu. (Décidé par délégation du PO)
   - **Adresse pour un recommandé.** Une fois la convocation envoyée, Paul lit l'adresse postale des seules
     personnes à qui poster un recommandé pour cette assemblée. Ni leur courriel, ni leur téléphone, ni
     l'adresse des autres. La personne qui présidait la dernière assemblée a la même lecture, quand c'est
     elle qui convoque. (Gardé par le PO le 2026-12-26, à confirmer par un juriste)
-    - L'adresse n'est ni dans l'aperçu, ni dans le brouillon. Elle disparaît quand l'assemblée est tenue ou
-      annulée, ou dès qu'un syndic est en fonction. Une nouvelle convocation la rouvre pour ses seuls
-      destinataires. (Gardé par le PO le 2026-12-26)
+    - L'adresse n'est ni dans l'aperçu, ni dans le brouillon. Elle disparaît quand l'assemblée est tenue,
+      ou dès qu'un syndic est en fonction. Une nouvelle convocation la rouvre pour ses seuls
+      destinataires. (Gardé par le PO le 2026-12-26) Si rien ne l'a fermée avant, elle finit à la fin du jour
+      prévu de l'assemblée, à l'heure de Bruxelles. (Décidé par délégation du PO)
     - Chaque lecture laisse une trace : qui, quand, pour quelle assemblée, sans l'adresse. Omar, dont
       l'adresse a été lue, le voit dans ses données (FR-045). L'adresse n'est ni dans une annonce, ni dans
       la pièce de la convocation, ni dans l'export, ni dans un journal. (Gardé par le PO le 2026-12-26)
@@ -804,15 +806,17 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     alerte ; syndic provisoire désigné par le juge, les paiements repartent ; Karim inscrit le paiement de
     Nadia à sa vraie date ; aux Bornes, sans conseil ni président connu, L1 et L2 ont 200 quotités et
     convoquent ; L1 seul, à 199, est refusé ; Claire inscrit en mai un paiement reçu en avril, le mouvement
-    est daté d'avril ; première convocation annulée, puis une seconde : l'adresse d'Omar se ferme, puis se
-    rouvre s'il est encore à convoquer par recommandé.
+    est daté d'avril ; première assemblée jamais tenue, puis une seconde convoquée : l'adresse d'Omar se
+    ferme, puis se rouvre s'il est encore à convoquer par recommandé ; le jour prévu à 23 h 59 à Bruxelles,
+    l'adresse se lit encore.
   - `@security` : une session de Bruno ouverte avant l'échéance ne permet plus rien le lendemain, sauf la
     remise ; ni Paul, ni la personne qui présidait ne reçoit un pouvoir de Bruno ; Karim ne paie rien ; le
     conseil ne reçoit aucun pouvoir du syndic par défaut ; Paul ne tient pas une autre assemblée, et plus
     rien une fois le PV transmis ; avant l'envoi, Paul ne voit aucune adresse ; après, celle d'Omar seule,
     jamais celle de Nadia, convoquée par courriel ; un autre membre du conseil n'en voit aucune ; Paul ne
     lit plus l'adresse une fois l'assemblée tenue, ou Claire en fonction, puis plus aucun nom une fois le PV
-    transmis ; Omar voit qui a lu son adresse, et quand ; aux Bornes, qui convoque au titre du cinquième ne
+    transmis ; assemblée jamais tenue, sans syndic : le lendemain du jour prévu, l'adresse ne se lit plus, et
+    le trente et unième jour, aucun nom ; Omar voit qui a lu son adresse, et quand ; aux Bornes, qui convoque au titre du cinquième ne
     lit aucune adresse par la convocation ; Sofia, copropriétaire, a signé et déposé la requête aux Bornes :
     elle ne confirme pas le syndic nommé, Rosa le confirme.
 
@@ -1338,6 +1342,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     fin du mandat, et dit que Bruno ne pourra plus la tenir. C'est une information. Elle n'arrête rien, et
     n'est pas un avertissement. (Décidé par délégation du PO)
   - Après l'envoi, l'assemblée garde sa convocation : chacun la retrouve, avec sa date.
+  - Limite de la 0.1.0 : une assemblée déjà convoquée ne se reporte pas et ne s'annule pas. On en convoque
+    une autre, et les deux restent lisibles. (Décidé par délégation du PO)
   - **Moins de quinze jours.** La convocation part après avertissement : ce que l'assemblée décide peut être
     contesté. « Pourquoi c'est urgent » n'apparaît que dans ce cas. Donnée, l'urgence est notée dans la
     convocation. Sans réponse, la convocation part quand même. (Décidé par délégation du PO)
@@ -3782,4 +3788,5 @@ réponse, et ce PRD ne tranche rien :
 | S2, S5 | FR-007 |
 | S3, S4, S6 | FR-004 |
 
-Hors de la 0.1.0 : B10 (liquidation), G20 (décision écrite), K1 à K4 (briques).
+Hors de la 0.1.0 : B10 (liquidation), G20 (décision écrite), K1 à K4 (briques), et reporter ou annuler une
+assemblée déjà convoquée (G1).
