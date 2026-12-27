@@ -100,3 +100,33 @@
 - Story 0.2 : elle porte un test et un mutant de SEC-016 sans citer l'exigence. Au Scrum Master.
 - ADR 0071 : les certificats des voisins, à la charge de Sluis selon la story 0.10, n'y sont pas nommés. À l'Architecte.
 - Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+## Cinquième passe : KoproGo obéit
+
+- **Autorisé par** : la session principale. Base : `f7026842`
+
+## Fait
+
+- [Sécurité](../conception/securite.md), § 5 : l'avertissement passe à l'empreinte, sur vingt et un actes et vingt-cinq routes. Les refus devenus
+  avertissements sont retirés : assemblée après le mandat, clôture, assemblée oubliée, remise, motif absent.
+- Même paragraphe : table des menaces neuves, avec protection, preuve et défaut, pour l'avertissement, le titre préparé, la remise incomplète,
+  `GET /moi/donnees` et la page « à propos ». Aucune exigence neuve : 30.
+- § 4 : données dans l'Union, durée des sauvegardes et des clés, alerte de Sluis, phrase au dépôt d'une pièce. Proposés, à convenir.
+- [Preuves](../conception/preuves-securite.md) : trois tests de SEC-029 précisés sans changer leur nom, neuf tests proposés.
+- [SECURITY.md](../../SECURITY.md) : ce que demande la loi belge du 26 avril 2024, lue à la source, et ce qui reste à confirmer.
+- [Plan](../conception/plan-vulnerabilites.md), § 5 et 6 : chaîne d'alerte, date des intendants, raison du niveau Essential, visé et non acquis.
+
+## Décidé par le PO
+
+- Les cinq cas de refus, et le titre d'un syndic élu « selon le PV » ou « sans quorum » (2026-12-27).
+
+## Décidé par délégation du PO
+
+- Les tests et les défauts ci-dessus. Un avis se publie quand le correctif est en service.
+
+## Pas fait
+
+- Modèle, PRD, contrat, architecture, ADR, stories, catalogue, essais et maquette : pas touchés. Les reprises sont dans le compte rendu de la remise.
+- La page du CCB n'a pas pu être lue. La date des intendants vient d'un cabinet, par résumé.
+- Au PO : niveau Essential, conduite d'intendant, cible d'essai et engagement de ne pas poursuivre.
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.

@@ -3,7 +3,8 @@
 - **Statut** : proposé le 2026-12-27 par AppSec. Choix décidés par délégation du PO. Aucun code n'existe : **rien ici n'est prouvé**
 - **Entrées** : [exigences](architecture.md#10-menaces), [ce que chaque test doit voir](securite.md#5-ce-que-chaque-test-doit-voir),
   [niveaux de test](architecture.md#11-tests), [ADR 0072](../adr/0072-mutants-declares.md)
-- **Repris le 2026-12-27 par l'architecte sécurité** : protections neuves, défauts qui ne prouvaient rien, faiblesses à arbitrer
+- **Repris le 2026-12-27 par l'architecte sécurité** : protections neuves, défauts qui ne prouvaient rien, faiblesses à arbitrer ; puis avertissement à
+  empreinte, titre préparé, remise incomplète, vos données et page « à propos »
 - **Suite** : le Veilleur mutants écrit le catalogue, le Scrum Master place les tests dans les stories, le Pentester essaie le reste
 
 **Pourquoi un fichier à part.** `securite.md` dit la règle et le cas à voir. Il dépasse déjà 1 200 lignes. Cette page dit où le test se joue, ce
@@ -348,11 +349,12 @@ sur le sien. À convenir.
 
 | Test | Niveau | Réussite | Défaut |
 |---|---|---|---|
-| `avertissement_rendu_d_abord` | C | sans `avertissement_lu` : l'avertissement, aucune ligne écrite | inscrire quand même |
-| `liste_calculee_par_le_serveur` | CU | une situation manque dans la liste : l'avertissement est rendu de nouveau. Une situation de trop n'entre pas dans la trace | croire la liste reçue |
-| `refus_avant_avertissement` | CU | acte interdit **et** à avertir, sans `avertissement_lu` : le refus de la règle, jamais l'avertissement | chercher l'avertissement avant les règles |
+| `avertissement_rendu_d_abord` | C | sans `avertissement_lu`, sur chacune des vingt-cinq routes : l'avertissement et son empreinte, aucune ligne écrite, clé non usée | inscrire quand même |
+| `liste_calculee_par_le_serveur` | CU | un montant montré change entre les deux envois, puis la personne, l'objet et la demande, un essai chacun : l'avertissement est rendu de nouveau, et la trace ne garde que ce que le serveur a calculé | accepter toute empreinte présente, sans la comparer |
+| `refus_avant_avertissement` | CU | acte refusé **et** à avertir, sans `avertissement_lu` : le refus, jamais l'avertissement. De même pour une personne sans titre | chercher l'avertissement avant les règles |
 | `trace_avec_l_acte` | I | la trace échoue : l'acte n'existe pas | l'écrire après la transaction |
 
+Les noms de ces quatre tests ne changent pas : la story 1.35 et le catalogue les citent. La liste des vingt-cinq routes se lit dans le contrat, pas dans le test.
 La trace est une table immuable de plus dans les tests de SEC-007. Détails : [§ 5](securite.md#un-avertissement-lu-et-sa-trace-sec-009-sec-010-sec-029).
 
 ### SEC-030 : un faux voisin
@@ -384,6 +386,15 @@ SEC-001, 004, 014 et 017 ont déjà leurs cinq mutants. Ces défauts protègent 
 | `un_seul_exercice` | FR-035 | C | la réponse ne porte que l'exercice demandé | retirer le filtre sur l'exercice |
 | `rien_en_cache` | FR-005 | C | `Cache-Control: no-store` sur chaque réponse, refus compris | retirer cet en-tête |
 | `jour_et_convocateur_montres` | R-T10 | C | la seconde administratrice les reçoit avec le titre à confirmer ; tout autre lecteur, non | les ôter de la réponse |
+| `assemblee_sans_syndic_avertit` | R-M2 | CU | tenue sans syndic en fonction, ou convoquée par un syndic échu : avertissement, puis le titre est inscrit | inscrire sans avertir |
+| `preparation_sans_acces` | R-T10 | I | titre préparé d'après une décision « sans quorum » : aucune ligne pour la personne nommée | ouvrir l'accès à la préparation |
+| `deux_personnes_pour_ce_titre` | R-T10 | I | qui a préparé ne confirme pas, sous un autre titre non plus ; la base refuse aussi | comparer les titres au lieu des personnes |
+| `autre_nature_sans_titre` | R-T10 | CU | conseil, commissaire, délégation, révocation nés d'une telle décision : refusés, un essai chacun | ne regarder que la mention, pas la nature |
+| `syndic_en_place_garde_son_mandat` | R-T10 | CU | nouveau titre confirmé : le mandat en cours finit à son dernier jour, pas avant | clore l'ancien titre à la confirmation |
+| `remise_incomplete_retient` | R-A5 | I | remise déclarée, un élément sans explication : l'effacement est refusé ; dernier élément expliqué, il passe | libérer dès qu'une remise est déclarée |
+| `remise_incomplete_sans_relecture` | R-M3 | I | remise incomplète : ni pièce, ni nom de pièce ; la sorte de ce qui manque seulement | rouvrir la passation tant qu'elle est incomplète |
+| `donnees_de_soi_seulement` | FR-045 | I | mot témoin d'une autre personne absent de la réponse ; textes mot pour mot ceux du contrat, avec ou sans titre | chercher par le lot, sans la personne |
+| `page_publique_sans_reglage` | SEC-015 | C | secret témoin dans l'environnement de construction : absent de la page ; sans commit, la construction échoue | valeur de repli pour le commit |
 | `homonymes_montres_d_abord` | R-A5 | C | nom déjà porté : rien d'inscrit, les homonymes sont rendus ; confirmé, c'est inscrit avec sa trace | inscrire sans le dire |
 
 La marque annulée par un mot de passe changé, un accès fermé, un effacement ou une restauration a ses tests, sans mutant.
