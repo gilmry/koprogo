@@ -7,7 +7,7 @@ Pas de date promise. Une étape est finie quand sa preuve existe. Le détail est
 
 | Étape | État |
 |---|---|
-| Règles de la loi relues à la source | fait, à relire par un juriste |
+| Règles de la loi relues à la source | fait ; les questions ouvertes sont triées en trois groupes ([`PROJET.md`](PROJET.md), « Avis sur les règles ») |
 | Brief et PRD de la 0.1.0 | validés le 24 décembre 2026 ; le PRD est complété depuis par délégation, accepté comme base de travail le 26 décembre |
 | Architecture et décisions | signées le 24 décembre 2026, modifiées depuis par délégation, acceptées comme base de travail le 26 décembre |
 | [Sécurité](docs/conception/securite.md) | menaces et 28 exigences écrites, rien à éprouver avant le code |
@@ -32,8 +32,8 @@ chacun montré seul sur une ACP fictive.
 | **3. L'ACP compte** | voter un budget, appeler les provisions, faire le décompte | chaque part se recalcule à la main et tombe juste au centime |
 | **4. L'ACP dure** | changer de syndic, vendre un lot, sortir d'une absence de syndic | l'ACP change de syndic sans perdre une donnée |
 
-Deux conditions extérieures : un juriste relit les règles avant la fin de l'incrément 2,
-et une vraie petite ACP pilote est trouvée avant l'incrément 3.
+Deux conditions extérieures : les règles qui peuvent faire annuler
+une assemblée ou un acte sont relues par un syndic professionnel ou un comptable du pilote avant leur usage réel, et une vraie petite ACP pilote est trouvée avant l'incrément 3.
 
 ## 0.2.0 : vingt lots et plus
 

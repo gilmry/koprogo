@@ -88,8 +88,8 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 - **Point** : passer au code.
   - **Question** : accord écrit. La [validation](docs/conception/validation.md) est passée.
 
-- **Point** : relecture par un juriste et un comptable. Les questions sont dans les [stories](docs/conception/stories/README.md).
-  - **Question** : qui relit ? À faire avant toute donnée réelle.
+- **Point** : qui relit les règles du deuxième groupe (voir « Avis sur les règles », plus bas).
+  - **Question** : un syndic professionnel ou un comptable du pilote, à nommer. Avant l'usage réel de ces règles.
 
 - **Point** : branches de l'ancien produit et publication du site.
   - **Question** : à montrer sur liste, accord séparé.
@@ -131,6 +131,7 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 | Prévenir le vendeur dès le constat d'une vente | Non. Il est prévenu à la confirmation | @gilmry | 2026-12-26 |
 | Autres choix faits par délégation | Acceptés comme base de travail, sous réserve du juriste et du comptable avant toute donnée réelle. Le code demande un accord séparé | @gilmry | 2026-12-26 |
 | Cinq choix venus ensuite : mandataire d'un lot (B3), représentant d'une société (T8), mandat de syndic échu (M2), titre pour soi (S3), fiche effacée définitive (A5) | Acceptés comme base de travail, sous réserve du juriste | @gilmry | 2026-12-27 |
+| Avis sur les règles | La relecture obligatoire par un juriste et un comptable avant toute donnée réelle est remplacée par un tri. **Usages du métier** : les utilisateurs les remontent pendant le pilote. **Ce qui peut faire annuler une assemblée ou un acte** : un syndic professionnel ou un comptable du pilote relit avant usage réel, un juriste seulement s'il reste un doute. **Effacement, durées de garde, hébergement** : l'ASBL, avant toute donnée réelle. Là où un document dit encore « à confirmer par un juriste » ou « par un comptable », ce tri s'applique | @gilmry | 2026-12-27 |
 
 ### 🟡 Tranchés par délégation du PO
 
@@ -210,3 +211,4 @@ lectures, qu'il a gardées. Les cinq derniers sont venus après : il les a accep
 - 2026-12-26 : réfutation fermée. Relecture ciblée sur `fd08707e` : PASS, 98 sur 100, aucune réfutation. Il reste la réponse
   du PO sur cinq choix et son accord.
 - 2026-12-27 : le PO accepte les cinq choix comme base de travail, sous réserve du juriste. Il reste son accord pour le code.
+- 2026-12-27 : le PO remplace la relecture par un juriste et un comptable par un tri des questions en trois groupes.
