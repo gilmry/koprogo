@@ -1501,7 +1501,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     - **Combien de temps.** Le texte s'efface dès que le PV est transmis. Si le PV ne l'est jamais, il
       s'efface au plus tard quatre mois après l'assemblée. Effacé, il ne revient pas, ni dans une lecture à
       une date passée (FR-044), ni si une autre pièce remplace le PV. (Décidé par délégation du PO, à
-      confirmer par l'ASBL et un juriste)
+      confirmer par l'ASBL)
     - **Hors de l'acte.** Le texte n'est ni dans le PV, ni dans le contenu haché d'un acte. L'effacer ne
       change aucun acte validé et ne rompt aucune preuve (FR-041). (Décidé par délégation du PO)
     - **Conseil sous le champ** : « Écrivez le fait et l'endroit : « Le hall est mal éclairé. » Ne nommez ni
@@ -1598,8 +1598,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     présentes à ce moment. (Décidé par délégation du PO)
   - Une présence, une heure ou un vote corrigé garde l'ancienne valeur, le motif, le jour et l'auteur. Bruno
     les relit jusqu'au PV transmis. (Décidé par délégation du PO) Ces valeurs font partie de la trace de
-    séance, et s'effacent avec les bulletins (FR-023). (Décidé par délégation du PO, à confirmer par l'ASBL
-    et un juriste)
+    séance, et s'effacent avec les bulletins (FR-023). (Décidé par délégation du PO, à confirmer par l'ASBL)
   - La personne qui tient la séance dépose les procurations. Le nom du mandataire suffit.
   - **Plus de trois procurations.** Permis sans avertissement si les voix du mandataire et de ses mandants
     ne dépassent pas ensemble 10 % du total. (Loi, 3.87 § 7) Aux Bornes, L6 porte L2 et L7 à L11 : 49 + 1 +
@@ -1692,32 +1691,43 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     au PV : heures d'arrivée et de départ, valeur d'avant une correction, motif, auteur. Les deux s'effacent
     cinq mois après l'assemblée. Si le PV est transmis plus tard, ils s'effacent à sa transmission. Sans PV
     transmis, ils s'effacent au plus tard douze mois après l'assemblée. Si le jour manque dans le mois
-    d'arrivée, c'est le dernier jour de ce mois. (Décidé par délégation du PO, à confirmer par l'ASBL et un
-    juriste)
+    d'arrivée, c'est le dernier jour de ce mois. (Décidé par délégation du PO, à confirmer par l'ASBL)
     - Une décision s'attaque pendant quatre mois. (Loi, 3.92 § 3) Le mois de plus et les douze mois sont des
-      choix, sans source. (Décidé par délégation du PO, à confirmer par l'ASBL et un juriste)
+      choix, sans source. (Décidé par délégation du PO, à confirmer par l'ASBL)
     - Exemples, assemblée du 12 mars 2027. PV transmis le 2 avril 2027 : gardés jusqu'au 12 août 2027
       compris, effacés le 13. PV transmis le 8 octobre 2027 : effacés ce jour-là. PV jamais transmis :
       gardés jusqu'au 12 mars 2028 compris, effacés le 13.
     - **Litige.** Un litige inscrit avant l'effacement, et qui attaque une décision de cette assemblée
       (FR-027), les retient jusqu'à sa fin, recours compris, même au-delà des douze mois. Un litige contre
       une autre assemblée, ou inscrit après, est sans effet : rien ne revient. (Décidé par délégation du PO,
-      à confirmer par l'ASBL et un juriste)
+      à confirmer par l'ASBL)
       - **Fin du litige.** Ils restent encore un mois après l'inscription du jugement ou de la fin sans
         jugement. Un recours inscrit pendant ce mois, qui cite ce litige ou la même décision, les retient à
         son tour. Le terme ordinaire vaut s'il est plus tard. Ce mois est un choix, sans source. (Décidé par
-        délégation du PO, à confirmer par l'ASBL et un juriste)
-      - **Litige corrigé.** Le second prend la place du premier, à la date du premier. S'il ne vise plus
-        cette assemblée, il ne retient plus rien : si le terme est passé, l'effacement a lieu le jour même,
-        et rien ne revient. S'il la vise pour la première fois, il compte à sa propre date. (Décidé par
-        délégation du PO, à confirmer par l'ASBL et un juriste)
+        délégation du PO, à confirmer par l'ASBL)
+      - **Litige corrigé.** Le second prend la place du premier, à la date du premier. S'il vise cette
+        assemblée pour la première fois, il compte à sa propre date. (Décidé par délégation du PO, à
+        confirmer par l'ASBL)
+      - **Litige corrigé qui ne vise plus cette assemblée.** Encore en cours, il compte, pour elle, comme
+        fini le jour du remplacement : les votes et la trace restent un mois après ce jour, ou jusqu'au
+        terme ordinaire s'il est plus tard. Un nouveau remplacement qui vise de nouveau l'assemblée pendant
+        ce mois les retient encore. Remplacer un litige n'efface donc jamais rien sur-le-champ. (Décidé par
+        délégation du PO, à confirmer par l'ASBL)
+        - Exemple, PV transmis le 2 avril 2027. Litige inscrit le 1er août, remplacé le 1er septembre par un
+          litige qui ne vise plus l'assemblée : gardés jusqu'au 1er octobre 2027 compris, effacés le 2.
+          Remplacé de nouveau le 20 septembre par un litige qui la vise : ils restent. Le 2 octobre : trop
+          tard, rien ne revient.
+      - **Litige déjà fini, puis corrigé.** Il garde la date d'inscription de sa fin, que le second vise
+        encore l'assemblée ou non. Le mois déjà ouvert court jusqu'au bout, et ne repart pas. (Décidé par
+        délégation du PO, à confirmer par l'ASBL)
+        - Exemple : fin inscrite le 10 janvier 2028, litige remplacé le 20 : gardés jusqu'au 10 février
+          compris, effacés le 11.
     - **Qui lit d'ici là** : personne de plus. La personne qui tient la séance, jusqu'au PV transmis.
-      Ensuite, chacun son seul vote (FR-024). (Décidé par délégation du PO, à confirmer par l'ASBL et un
-      juriste)
+      Ensuite, chacun son seul vote (FR-024). (Décidé par délégation du PO, à confirmer par l'ASBL)
     - **Ce qui reste** : le PV et le résultat de chaque vote. Sans bulletins, une erreur de séance ne se
       corrige plus. Les effacer ne change aucun acte validé et ne rompt aucune preuve (FR-041). Effacés, ils
       ne reviennent pas, ni dans une lecture à une date passée (FR-044). (Décidé par délégation du PO, à
-      confirmer par l'ASBL et un juriste)
+      confirmer par l'ASBL)
 - **Tests** :
   - `@happy` : une décision par majorité, absolue, deux tiers, quatre cinquièmes, unanimité ; Omar noté
     contre, puis les lignes vides mises à « Pour » : Omar reste contre ; bulletin de Lin noté « Blanc ou
@@ -1757,9 +1767,14 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     litige, ou la seule décision sur la toiture : ils restent jusqu'à sa fin, plus un mois ; inscrit le 11 :
     sans effet ; désistement inscrit le 1er juillet 2027 : le terme ordinaire vaut, effacés le 13 août ;
     litige du 1er août corrigé le 1er septembre, et le second attaque encore la toiture : ils restent ; il
-    ne vise plus cette assemblée : effacés le 1er septembre ; le premier ne la visait pas, le second la vise
-    le 10 août : ils restent ; le 1er septembre : rien ne revient ; PV jamais transmis, litige contre la
-    toiture inscrit le 12 mars 2028 : ils restent au-delà des douze mois.
+    ne vise plus cette assemblée : rien n'est effacé ce jour-là, gardés jusqu'au 1er octobre compris,
+    effacés le 2 ; remplacé de nouveau le 20 septembre par un litige qui la vise : ils restent ; le 2
+    octobre : rien ne revient ; litige du 1er juin contre la toiture, remplacé le 1er juillet par un litige
+    qui ne vise plus l'assemblée : le terme ordinaire vaut, effacés le 13 août ; fin inscrite le 10 janvier
+    2028, litige remplacé le 20, que le second vise encore l'assemblée ou non : gardés jusqu'au 10 février
+    compris, effacés le 11 ; litige du 1er août qui ne visait pas l'assemblée, remplacé le 10 août par un
+    litige qui la vise : ils restent ; remplacé le 1er septembre : rien ne revient ; PV jamais transmis,
+    litige contre la toiture inscrit le 12 mars 2028 : ils restent au-delà des douze mois.
   - `@security` : les voix de Bruno ne comptent jamais sur son contrat de syndic, même après avertissement ;
     un même lot ne vote pas deux fois ; un avertissement ne change jamais un calcul ; sa trace ne se modifie
     ni ne se supprime ; bulletin sans droit de Nadia, « pour » : aucune réponse faite à un autre
@@ -1816,18 +1831,25 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Après le PV transmis, Nadia relit son propre vote à chaque point, et lui seul. (Décidé par délégation du
     PO, à confirmer par l'ASBL) Cette lecture finit quand les bulletins s'effacent (FR-023). Si le PV part
     après cinq mois sans litige, personne ne relit son vote dans KoproGo. (Décidé par délégation du PO, à
-    confirmer par l'ASBL et un juriste)
+    confirmer par l'ASBL)
   - **PV pas transmis.** Un mois avant les douze mois, la personne qui tient la séance est prévenue, elle
     seule : « Le procès-verbal de l'assemblée du 12 mars 2027 n'est pas transmis. Les votes notés s'effacent
     le 13 mars 2028. Après, ce procès-verbal ne pourra plus se tirer des votes. » Ici, c'est le 12 février
-    2028. L'annonce reste en tête jusqu'à la transmission du PV, ou l'effacement. (Décidé par délégation du
-    PO, à confirmer par l'ASBL et un juriste)
+    2028. L'annonce reste en tête jusqu'à la transmission du PV, un litige qui retient les votes, ou
+    l'effacement. (Décidé par délégation du PO, à confirmer par l'ASBL)
     - Si cette personne n'a plus de titre ce jour-là, c'est le syndic en fonction qui la reçoit, à défaut
       l'administratrice. L'annonce ne dit aucun vote et n'ouvre aucune lecture. Rien n'est bloqué. Si un
-      litige retient les bulletins, elle ne part pas. (Décidé par délégation du PO, à confirmer par l'ASBL
-      et un juriste)
+      litige retient les votes, elle ne part pas. Inscrit après elle, ce litige la retire de la tête.
+      (Décidé par délégation du PO, à confirmer par l'ASBL)
+    - **Litige qui cesse de retenir les votes**, sans PV transmis : sa fin est inscrite, ou il est corrigé
+      et ne vise plus l'assemblée, et aucun autre litige ne les retient. S'il reste ce jour-là un mois ou
+      moins avant l'effacement, l'annonce part aussitôt, avec le nouveau jour. S'il reste plus d'un mois,
+      elle part un mois avant, comme ci-dessus. (Décidé par délégation du PO, à confirmer par l'ASBL)
+      - Exemples. Fin inscrite le 1er mars 2028 : gardés jusqu'au 1er avril compris, l'annonce part le 1er
+        mars et dit le 2 avril. Fin inscrite le 1er mai 2028 : gardés jusqu'au 1er juin compris, l'annonce
+        part le 1er mai et dit le 2 juin.
   - **Après l'effacement**, un PV ne se tire plus des votes : c'est refusé (cas 4). Le résultat de chaque
-    vote et la preuve restent (FR-041). (Décidé par délégation du PO, à confirmer par l'ASBL et un juriste)
+    vote et la preuve restent (FR-041). (Décidé par délégation du PO, à confirmer par l'ASBL)
 - **Tests** :
   - `@happy` : votes relus, puis PV complet, signé et transmis ; Nadia relit son vote « pour » ; Omar contre
     et Lin « Blanc ou nul » : le PV nomme Omar, pas Lin ; contrat de Nadia, qui vote « pour » : le PV dit
@@ -1855,8 +1877,13 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     pour l'attaquer se lit, jusqu'au 12 juillet 2027 ; PV transmis le 2 avril 2027 : Nadia relit son vote le
     12 août, plus le 13 ; transmis le 8 octobre, sans litige : Nadia ne le relit pas ; PV à tirer des votes
     le 12 mars 2028 : accepté ; PV pas transmis : aucune annonce le 11 février 2028, une le 12, aucune si le
-    PV est transmis avant, ou si un litige retient les bulletins ; Bruno n'a plus de titre ce jour-là :
-    Claire, syndic en fonction, la reçoit ; sans syndic, Sofia.
+    PV est transmis avant, ou si un litige retient les votes ; litige contre la toiture inscrit le 20
+    février 2028, après l'annonce : elle quitte la tête ; sa fin inscrite le 1er mars : l'annonce part ce
+    jour-là et dit le 2 avril ; fin inscrite le 1er mai : elle part ce jour-là et dit le 2 juin ; litige
+    corrigé le 1er mars, qui ne vise plus l'assemblée : comme une fin du 1er mars ; un autre litige les
+    retient encore : aucune annonce ; fin inscrite le 1er décembre 2027 : aucune annonce ce jour-là, une le
+    12 février 2028, qui dit le 13 mars ; Bruno n'a plus de titre ce jour-là : Claire, syndic en fonction,
+    la reçoit ; sans syndic, Sofia.
   - `@security` : un PV validé ne se modifie pas, même par le syndic ; aucune signature ne passe d'un ancien
     texte au nouveau ; Nadia ne lit aucun vote nommé avant le PV transmis ; ni le PV, ni sa lecture par
     l'API ne disent qu'un vote sans droit était « pour », ni ne portent le résultat avec ces voix, ou un
@@ -2004,9 +2031,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       minutes (FR-003), aussi quand on ajoute ou retire une charge. Inscrire un litige, sa fin ou un
       jugement ne demande rien de plus. (Décidé par délégation du PO)
     - **Effet sur les votes gardés.** Le second litige prend la place du premier, à la date du premier. S'il
-      ne vise plus une assemblée, il n'en retient plus les bulletins. S'il en vise une pour la première
-      fois, il compte à sa propre date (FR-023). (Décidé par délégation du PO, à confirmer par l'ASBL et un
-      juriste)
+      ne vise plus une assemblée, ses votes restent encore un mois, ou jusqu'au terme ordinaire s'il est
+      plus tard : rien ne s'efface le jour du remplacement. Si le premier était déjà fini, la date de sa fin
+      reste, et le mois ne repart pas. S'il vise une assemblée pour la première fois, il compte à sa propre
+      date (FR-023). (Décidé par délégation du PO, à confirmer par l'ASBL)
   - **Décision attaquée.** Un litige qui attaque une décision de l'assemblée la cite, ou les cite s'il y en
     a plusieurs. C'est facultatif : sans elle, une ligne sous le champ dit que les votes de cette assemblée
     ne seront pas retenus (FR-023). La citer n'annule rien : seul un jugement le fait (FR-026). (Déduit du
@@ -3542,7 +3570,7 @@ lots.
     - **Mes votes.** Une fois le PV transmis, la page donne mon vote noté à chaque point, et dit jusqu'à
       quand il est gardé : cinq mois après l'assemblée, ou la fin d'un litige qui attaque une de ses
       décisions, plus un mois (FR-023). Effacé, il n'est plus rendu. (Décidé par délégation du PO, à
-      confirmer par l'ASBL et un juriste)
+      confirmer par l'ASBL)
     - **Lecteurs de mon identité.** La personne qui convoque sans syndic en fait partie : mon nom, et mon
       adresse si un recommandé m'est posté (FR-008). (Décidé par délégation du PO)
   - **Sans compte**, je m'adresse par écrit à mon syndic, ou au contact de la page « à propos » (section 8).
@@ -4383,8 +4411,9 @@ section 14.
   quand le PV est transmis, ou au plus tard quatre mois après l'assemblée, même si un litige est ouvert
   (FR-021, G21). Les bulletins et la trace de séance s'effacent cinq mois après l'assemblée, ou quand le PV
   est transmis s'il l'est plus tard, et douze mois au plus après elle ; un litige qui attaque une de ses
-  décisions les retient jusqu'à sa fin, plus un mois (FR-023, G17). L'ASBL et un juriste disent si ces
-  moments conviennent. Le reste de la question attend le PO (P-3) et l'ASBL.
+  décisions les retient jusqu'à sa fin, plus un mois (FR-023, G17). L'ASBL dit si ces moments conviennent.
+  Limite connue : un litige dont la fin n'est jamais inscrite retient les votes sans borne. Aucune règle
+  n'est écrite, l'ASBL tranche. Le reste de la question attend le PO (P-3) et l'ASBL.
 - **Sans question** : la lecture des relevés bancaires par le conseil, le commissaire et le comptable
   externe (FR-035, T9, M22).
 

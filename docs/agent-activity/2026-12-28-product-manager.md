@@ -26,3 +26,21 @@
 - **Section 12** : questions 19, 51 et 61.
 - **Gate `conception`** : rouge sur le contrôle `sensibles`, tant que le contrôle et le contrat ne portent pas le code récent du remplacement d'un litige.
 - Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
+
+## Litige corrigé, annonce du PV pas transmis, qui confirme les durées
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `59ca5959`
+- **FR-023, FR-027** : remplacer un litige n'efface plus rien sur-le-champ. En cours, il compte comme fini ce jour-là. Déjà fini, il garde la date de sa fin (G17).
+- **FR-024** : l'annonce quitte la tête quand un litige retient les votes. Elle part aussitôt quand il cesse, s'il reste un mois ou moins.
+- **Essais de FR-023 et FR-024** (`@edge`). Un seul change : « effacés le 1er septembre » devient « gardés jusqu'au 1er octobre compris ». Les autres s'ajoutent.
+  Défauts à remettre :
+  - effacer le jour du remplacement ;
+  - faire repartir le mois d'un litige déjà fini ;
+  - oublier le terme ordinaire quand il est plus tard ;
+  - ignorer un second remplacement pendant le mois ;
+  - laisser l'annonce en tête sous un litige ;
+  - attendre la date d'un mois avant, déjà passée ;
+  - envoyer l'annonce le jour de la fin alors qu'il reste plus d'un mois ;
+  - oublier un autre litige qui retient encore.
+- **FR-021 à FR-024, FR-027, FR-045, question 61** : durées et données personnelles à confirmer par l'ASBL seule. La validité d'un acte reste au juriste.
+- Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
