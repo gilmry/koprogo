@@ -2094,9 +2094,13 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       rejeté, à une décision cassée ou à un recours irrecevable. Le litige est terminé, mais ce n'est pas
       une issue : la précédente tient, s'il y en a une, et aucune part ne change. Qui inscrit le jugement
       n'a pas à connaître l'issue d'avant. (Décidé par délégation du PO)
-      - **Sans issue d'avant** : il n'y a pas de recours, ou le litige d'avant n'est pas cité ou n'a pas
-        d'issue. Le litige se lit « terminé, sans issue », et personne n'est dispensé pour ses charges.
-        (Décidé par délégation du PO)
+      - **Ce qu'on lit** : le litige se lit toujours « terminé, sans issue », qu'il y ait ou non une issue
+        d'avant. Cet état n'apprend donc rien, à lui seul, sur le litige d'avant. L'issue qui tient se lit sur
+        le litige d'avant, qu'il cite, pour qui a un titre qui l'ouvre. Dans une suite de recours, c'est le
+        dernier litige qui a une issue. (Décidé par délégation du PO)
+      - **Avec une issue d'avant**, les parts la suivent. **Sans issue d'avant**, parce qu'il n'y a pas de
+        recours, ou que le litige d'avant n'est pas cité ou n'a pas d'issue, personne n'est dispensé pour ses
+        charges. (Décidé par délégation du PO)
       - **Elle vaut un jugement pour le reste.** Elle remplace une fin sans jugement. Elle se corrige par un
         second jugement, et une issue se corrige aussi par elle : les parts suivent alors l'issue qui tient.
         Les votes notés restent un mois après son inscription (FR-023). (Déduit du modèle, C15)
@@ -2252,7 +2256,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     réponse, « Ce jugement ne change rien à la demande de départ », « non fondée » tient, et A2 et A1
     gardent 160,00 € ; le nouveau procès, qui cite celui-ci, dit la demande de Nadia « fondée » : A2 0,00 €
     et A1 190,48 €, en une seule correction ; Nadia attaque et gagne, puis le pourvoi de l'ACP est rejeté,
-    quatrième réponse : « fondée » tient, A2 0,00 € et A1 190,48 € ; l'ACP attaque et gagne, puis l'appel de
+    quatrième réponse : le pourvoi se lit « terminé, sans issue », le litige d'avant garde « fondée »,
+    A2 0,00 € et A1 190,48 € ; l'ACP attaque et gagne, puis l'appel de
     Nadia est irrecevable, quatrième réponse : « fondée » tient, 160,00 € chacun ; l'ACP attaque et perd,
     puis son appel est irrecevable, quatrième réponse : « non fondée » tient, A2 garde 0,00 € ; quatrième
     réponse sur un premier litige : il se lit « terminé, sans issue », A2 et A1 portent 160,00 € chacun, et

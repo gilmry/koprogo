@@ -1661,9 +1661,13 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       décision cassée ou à un recours irrecevable. Le litige est terminé, mais ce n'est pas une issue : la précédente
       tient, s'il y en a une, et aucune part ne change. Qui inscrit le jugement n'a donc pas à connaître l'issue
       d'avant. (Décidé par délégation du PO)
-      - **Sans issue d'avant**, parce qu'il n'y a pas de recours, ou que le litige d'avant n'est pas cité ou n'a pas
-        d'issue : le litige se lit « terminé, sans issue », et personne n'est dispensé pour ses
-        charges. (Décidé par délégation du PO)
+      - **Ce qu'on lit** : le litige se lit toujours « terminé, sans issue », qu'il y ait ou non une issue d'avant. Cet
+        état n'apprend donc rien, à lui seul, sur le litige d'avant. L'issue qui tient se lit sur le litige d'avant, qu'il
+        cite, pour qui a un titre qui l'ouvre. Dans une suite de recours, c'est le dernier litige qui a une issue. (Décidé
+        par délégation du PO)
+      - **Avec une issue d'avant**, les parts la suivent. **Sans issue d'avant**, parce qu'il n'y a pas de recours, ou que
+        le litige d'avant n'est pas cité ou n'a pas d'issue, personne n'est dispensé pour ses charges. (Décidé par
+        délégation du PO)
       - **Elle vaut un jugement pour le reste.** Elle remplace une fin sans jugement. Elle se corrige par un second
         jugement, et une issue se corrige aussi par elle : les parts suivent alors l'issue qui tient (C19). Les votes
         notés restent un mois après son inscription (G17). (Déduit de A2, C19 et G17)
