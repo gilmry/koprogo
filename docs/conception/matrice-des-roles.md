@@ -197,7 +197,8 @@ correction des premiers titulaires ne la fige pas (C8).
 
 - **Partiel, pour préparer, convoquer et tenir la séance** : sans syndic, le conseil, à défaut le
   président de la dernière assemblée, à défaut un cinquième des quotités. La personne qui a convoqué
-  tient cette séance, et elle seule (M7, M21). Avec un syndic, un signataire d'une requête restée
+  tient cette séance, et elle seule (M7, M21). Un syndic qui arrive après l'envoi ne la reprend pas : son « oui » ne vaut pas
+  pour cette séance. (Décidé par délégation du PO) Avec un syndic, un signataire d'une requête restée
   trente jours sans suite peut convoquer (G3).
 - **Partiel, pour ajouter un point** : la même personne, et elle seule. Sans syndic, un seul point : nommer
   un syndic (M7). Après une requête sans suite, les points de la requête, et eux seuls (G3).

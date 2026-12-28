@@ -29953,7 +29953,7 @@
             "items": {
               "$ref": "#/components/schemas/VotesRetenus"
             },
-            "description": "Jusqu'à quand ce litige retient les votes notés, une ligne par assemblée qu'il vise, par lui-même ou par le litige qu'il poursuit. Ce litige seul : rien n'y dit qu'un autre les retient. « Le terme ordinaire vaut s'il est plus tard. » accompagne toujours ce champ à l'écran. Absent si ce litige ne retient aucun vote, et du dossier de vente. Un litige remplacé ne le donne que pour une assemblée que le second ne vise plus. La partie adverse le lit aussi, avec la même valeur (G17)."
+            "description": "Jusqu'à quand ce litige retient les votes notés, une ligne par assemblée qu'il vise, par lui-même ou par le litige qu'il poursuit. Ce litige seul. Le jour ne dépend d'aucun autre litige. « Le terme ordinaire vaut s'il est plus tard. » accompagne toujours ce champ à l'écran. Absent si ce litige ne retient aucun vote, et du dossier de vente. Un litige remplacé ne le donne que pour une assemblée que le second ne vise plus. La partie adverse le lit aussi, avec la même valeur (G17)."
           },
           "montant_centimes": {
             "type": "integer",

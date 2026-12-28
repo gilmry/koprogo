@@ -52,3 +52,10 @@
   mois. Toujours 80 points d'API, aucun droit de plus.
 - **Gate** : un contrôle neuf, `votes_retenus_mal_dits`, éprouvé par des défauts remis.
 - **Pas fait** : modèle, PRD, stories, `securite.md`, preuves et maquette. Rien n'est poussé.
+
+## Un syndic arrive après une convocation faite sans syndic
+
+- **Autorisé par** : la session principale. Base : `6ea8f2c0`. Choix décidé par délégation du PO.
+- **Architecture, § 2, et matrice** : le syndic ne reprend pas la séance. Le service d'accès le vérifie sur la convocation (M21, FR-008).
+- **Contrat** : une phrase de « votes_retenus ». Les refus des routes de séance disaient déjà la règle. Toujours 80 points d'API.
+- **Pas fait** : modèle, PRD, stories, `securite.md` et maquette. Rien n'est poussé.

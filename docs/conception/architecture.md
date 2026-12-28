@@ -212,7 +212,7 @@ d'API par point d'API.
 | Demander la liste des participants (FR-015) | oui | non | non | oui | non | non |
 | Proposer un point | oui | au nom du conseil | non | non | non | non |
 | Signer et déposer une requête | oui | non | non | non | non | non |
-| Composer, convoquer, tenir la séance, déposer le PV | s'il convoque | s'il convoque | non | oui | non | non |
+| Composer, convoquer, tenir la séance, déposer le PV | s'il convoque | s'il convoque | non | oui, sauf une séance convoquée sans syndic | non | non |
 | Inscrire règles, contrats, litiges, budgets, ventes | non | non | non | oui | non | non |
 | Encoder une charge ou un encaissement, annuler son propre brouillon | non | non | non | oui | oui | si confié |
 | Voir à qui remettre un papier : noms, sans adresse | s'il tient la séance | oui | non | oui | non | non |
@@ -250,6 +250,10 @@ d'API par point d'API.
   plus tard avec le jour prévu, heure de Bruxelles. Le service d'accès tire ce droit de l'assemblée qu'elle tient, pas d'un titre.
   La lettre postée dit qui a convoqué, et que cette personne a lu l'adresse pour l'envoyer, si elle l'a lue à ce titre. Elle ne nomme aucun autre
   destinataire. Convoquée par un syndic en fonction, la lettre n'a pas cette phrase (FR-008).
+  - **Un syndic arrive après l'envoi de cette convocation**, avant ou pendant la séance : il ne la reprend pas. La personne qui a convoqué la tient jusqu'au PV
+    transmis. Le syndic fait tous ses autres gestes et ne note rien dans cette séance. (Décidé par délégation du PO)
+  - **Où la règle se vérifie** : dans le service d'accès, à chaque appel. Il lit qui a convoqué sur la convocation validée, pas les titres de syndic du jour. Ouvrir,
+    noter une présence ou un vote, rédiger le PV, le déposer signé : le syndic reçoit 403 `titre_insuffisant` (M21), et rien n'est écrit.
 - **Ce qui se lit en tenant la séance**, et par personne d'autre (G11, G21, § 13 du modèle). (Décidé par délégation du PO)
   - Quatre éléments : les votes notés, les observations des occupants, le résultat avec les voix sans droit, et la trace des avertissements qui en
     dépendent, listée par `x-tenue-de-seance` du contrat. Le cas et la situation y comptent ensemble.
