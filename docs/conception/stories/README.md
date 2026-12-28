@@ -1,9 +1,9 @@
 # Epics et stories de la 0.1.0
 
-- **Statut** : reprises une treizième fois le 2026-12-28, pour les votes gardés pendant un litige et les preuves de
-  sécurité. Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `355f4172`. Cette reprise
-  n'est pas encore relue par le [Validateur](../validation.md), dont le dernier avis porte sur un texte plus ancien.
-  Le PO accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
+- **Statut** : reprises une quatorzième fois le 2026-12-28, pour les preuves demandées par les essais d'intrusion.
+  Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `67adc32c`. Cette reprise n'est pas
+  encore relue par le [Validateur](../validation.md), dont le dernier avis porte sur un texte plus ancien. Le PO
+  accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
   [matrice des rôles](../matrice-des-roles.md), [contrat d'API](../../../openapi/koprogo.openapi.json),
   [sécurité](../securite.md), [preuves](../preuves-securite.md), [tests d'intrusion](../tests-intrusion.md),
@@ -76,6 +76,9 @@ leur epic : aucun autre numéro n'a bougé.
 - Treizième reprise, trois stories, à part de 4.28 : 4.33 (votes gardés quand un litige est remplacé), 4.34 (quand
   une fin ou un jugement change) et 4.35 (jusqu'à quand un litige les retient). La 4.29 passe de S à M, la 4.27 et
   la 4.31 de M à L. Chaque preuve de sécurité du 28 décembre est nommée dans sa story.
+- Quatorzième reprise, aucune story neuve, aucune taille changée : quatre preuves demandées par les [essais
+  d'intrusion](../tests-intrusion.md) entrent en 1.39, 2.12, 2.13, 4.9 et 6.2, et trois se complètent en 1.41, 4.25
+  et 4.28.
 
 Quatre de ces stories portent un test commun et la liste des gestes ou des cas qu'il couvre : 1.29, 1.32, 1.35 et 3.9.
 Une story plus tardive y ajoute son geste, chez elle, en une ligne.
@@ -189,8 +192,8 @@ avec les durées réelles.
 |---|---|
 | Première donnée réelle | le format de preuve fixé chez Kongruenz, et les réponses de l'ASBL aux questions du groupe C |
 | Première donnée réelle | la réponse du PO, puis de l'ASBL, à P-1, P-4 et P-5 de la [protection des données](../protection-des-donnees.md#à-décider-par-le-po), puis 6.40, 6.41 et 6.42 : aucune n'est accordée à ce jour |
-| Première donnée réelle | la série A des [tests d'intrusion](../tests-intrusion.md) : TI-02, 03, 04, 05, 08, 09, 10, 12, 13, 14, 16, 17, 18, 19, 20, 29, 30, 31, 32, 34, 35, 40, 41, 42, 43, 46, 47, 48, 49, 50, 51, 52 et 53 ; un scénario dont l'écran n'existe pas encore se joue avant qu'une donnée réelle y entre |
-| La release 0.1.0 | la série B : TI-01, 06, 07, 11, 15, 21, 22, 23, 24, 25, 26, 27, 28, 33, 36, 37, 38, 39, 44, 45, 54 et 55 ; et les scénarios de la série A à rejouer (6.7) |
+| Première donnée réelle | la série A des [tests d'intrusion](../tests-intrusion.md) : TI-02, 03, 04, 05, 08, 09, 10, 12, 13, 14, 16, 17, 18, 19, 20, 29, 30, 31, 32, 34, 35, 40, 41, 42, 43, 46, 47, 48, 49, 50, 51, 52, 53, 56, 57, 58, 60 et 62, soit 38 ; un scénario dont l'écran n'existe pas encore se joue avant qu'une donnée réelle y entre |
+| La release 0.1.0 | la série B : TI-01, 06, 07, 11, 15, 21, 22, 23, 24, 25, 26, 27, 28, 33, 36, 37, 38, 39, 44, 45, 54, 55, 59, 61, 63, 64 et 65, soit 27 ; et les scénarios de la série A à rejouer (6.7) : 26 des 65 se rejouent à chaque release, dont 19 de la série A |
 | Première recette | le [plan de gestion des vulnérabilités](../plan-vulnerabilites.md) appliqué |
 | Usage réel d'une règle du groupe B, TVA comprise | la relecture d'un syndic professionnel ou d'un comptable du pilote ; un juriste seulement si un doute reste |
 | Ouvrir l'incrément 2 | trois entretiens |

@@ -248,19 +248,19 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     sert ; procuration, puis présence notée, pour une fiche effacée : c'est refusé, « fiche_effacee », et rien ne
     change ; avant le PV transmis, l'avertissement « procuration en trop » se relit comme l'acte, par qui lit déjà
     les présences ; le nom d'un mandataire ou d'une personne présente n'est ni dans un journal, ni dans un message
-    d'erreur ; la séance change de main : la nouvelle personne lit ce que cette lecture réserve à qui la tient,
-    l'ancienne ne le reçoit plus, même avec sa session ouverte. Défauts à remettre : chercher la personne citée sans
-    regarder l'ACP ; garder le titre employé sans la personne ; ne regarder la fiche qu'au dépôt de la procuration ;
-    ne la regarder qu'au vote ; ouvrir sans la mention « sans quorum » ; compter les voix portées par le syndic ;
-    oublier les voix du mandataire dans les dix pour cent ; garder le droit de qui a ouvert la séance ; écrire la
-    demande reçue dans un journal.
+    d'erreur ; séance convoquée par un syndic, qui change de main : la nouvelle personne lit ce que cette lecture
+    réserve à qui la tient, l'ancienne ne le reçoit plus, même avec sa session ouverte. Défauts à remettre :
+    chercher la personne citée sans regarder l'ACP ; garder le titre employé sans la personne ; ne regarder la fiche
+    qu'au dépôt de la procuration ; ne la regarder qu'au vote ; ouvrir sans la mention « sans quorum » ; compter les
+    voix portées par le syndic ; oublier les voix du mandataire dans les dix pour cent ; garder le droit de qui a
+    ouvert la séance ; écrire la demande reçue dans un journal.
 - **Preuves** : `moitie_des_tetes_ne_suffit_pas`, `moitie_des_quotites_suffit`, `trois_quarts_exactement_manque`,
   `tetes_et_quotites_ensemble`, `quatrieme_procuration_au_dela_de_dix_pour_cent`, `dix_pour_cent_exactement_permis`,
   `syndic_sans_procuration`, `seance_lue_au_moment_de_lire` ; mutants M-R-G5-1, M-R-G5-2, M-R-G5-3, M-R-G5-4,
   M-R-G8-1, M-R-G8-2, M-R-G8-3.
 - **Note** : le lot suspendu compté dans le quorum est à confirmer par un juriste. Ce qu'une décision « sans
   quorum » donne comme titre est en 4.17 et 4.18, et comme fin d'un mandat en 4.21. Les observations des occupants
-  se notent en 4.22.
+  se notent en 4.22. Une séance convoquée sans syndic ne change pas de main : 6.2.
 
 ### 4.6 : Noter une arrivée ou un départ
 - **En tant que** secrétaire de séance, **je veux** noter qui arrive et qui part, **afin que** la majorité reste
@@ -425,17 +425,20 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     ni ne portent le résultat avec ces voix, ou un signe qu'il existe ; le PV transmis, personne ne le lit plus,
     même en dépannage, à une date d'avant le PV, ou en rejouant une demande d'avant. PV transmis et accès de qui
     agit fermé, à deux connexions, dans les deux ordres : la fermeture d'abord, 401 `non_connecte` et le PV n'est
-    pas transmis, la transmission d'abord, elle vaut (règle commune : 1.29). Défauts à remettre : laisser les
-    bulletins ouverts après le PV ; rendre le `mon_vote` d'une autre personne ; ne regarder que le dépôt du PV ; ne
-    chercher le lien que par le titre cité ; ne pas relire l'état de l'assemblée ; refuser un signataire effacé ; ne
-    pas relire le PV sous les verrous ; verrouiller la nouvelle fiche après l'ACP ; lire l'état du PV avant le
-    verrou, pour une correction, puis pour une rédaction ; signer sans comparer le document ; nommer un blanc parmi
-    les abstentions ; composer le PV depuis la lecture de la séance ; juger le droit à la date demandée ; rendre le
-    premier corps au rejeu ; se fier à la session lue avant le verrou.
+    pas transmis, la transmission d'abord, elle vaut (règle commune : 1.29) ; contrat de Nadia, lot suspendu, puis
+    procuration au syndic, un test chacun, vote « pour » : le PV, la décision, le document et l'annonce disent au
+    plus le nom ou le lot, les voix écartées et la règle ; de même, vote contre ou abstention : nommé comme les
+    autres. Défauts à remettre : laisser les bulletins ouverts après le PV ; rendre le `mon_vote` d'une autre
+    personne ; ne regarder que le dépôt du PV ; ne chercher le lien que par le titre cité ; ne pas relire l'état de
+    l'assemblée ; refuser un signataire effacé ; ne pas relire le PV sous les verrous ; verrouiller la nouvelle
+    fiche après l'ACP ; lire l'état du PV avant le verrou, pour une correction, puis pour une rédaction ; signer
+    sans comparer le document ; nommer un blanc parmi les abstentions ; composer le PV depuis la lecture de la
+    séance ; juger le droit à la date demandée ; rendre le premier corps au rejeu ; se fier à la session lue avant
+    le verrou ; composer la phrase du PV avec le choix noté.
 - **Preuves** : `bulletins_fermes_apres_le_pv`, `mon_vote_est_le_mien`, `document_echappe`, `blanc_nomme_personne`,
   `deposer_le_pv_c_est_preparer`, `ancien_texte_refuse_au_depot`, `un_seul_titre_par_decision`,
-  `transmettre_un_pv_relit_la_session` ; mutants M-SEC-023-1, M-SEC-023-3, M-SEC-022-2, M-R-G10-2, M-R-G17-3,
-  M-R-T10-2, M-R-T10-4.
+  `transmettre_un_pv_relit_la_session`, `vote_sans_droit_nomme_sans_son_sens` ; mutants M-SEC-023-1, M-SEC-023-3,
+  M-SEC-022-2, M-R-G10-2, M-R-G17-3, M-R-T10-2, M-R-T10-4.
 - **Note** : relire son propre vote est gardé par le PO le 2026-12-26, et à confirmer par un juriste. Que le conseil
   voie à qui remettre le PV sur papier est gardé aussi. Signer prend les fiches de qui reçoit un titre, puis l'ACP.
   Une personne élue puis effacée est en 4.16. La sortie d'un PV non déposé est le treizième parcours, rejoué en 6.7.
@@ -768,8 +771,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@negative` : observation notée par Omar, qui ne tient pas la séance (cas 1, `titre_insuffisant`) ; observation
     envoyée une fois la séance ouverte (cas 4, `etat_change`) : à chaque fois, c'est refusé et rien n'est noté.
   - `@edge` : aucune observation : la séance s'ouvre, sans avertissement ; avec une observation, le quorum et
-    l'ordre du jour sont les mêmes que sans elle ; la séance change de main : la nouvelle personne la lit,
-    l'ancienne non.
+    l'ordre du jour sont les mêmes que sans elle ; séance convoquée par un syndic, qui change de main : la nouvelle
+    personne la lit, l'ancienne non.
   - `@security` : Nadia, copropriétaire, Paul, au conseil, et Sofia en dépannage ouvrent l'assemblée : la réponse ne
     contient ni l'observation, ni qu'il en existe une ; en base, le texte est chiffré par la clé de l'ACP, et ne se
     déchiffre pas avec celle d'une autre ; un mot témoin n'est dans aucun journal, erreur, annonce, courriel,
@@ -872,9 +875,13 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     accès de qui agit fermé, à deux connexions, dans les deux ordres : la fermeture d'abord, 401 `non_connecte`,
     rien n'est écrit et le premier litige reste en vigueur, le remplacement d'abord, il vaut (règle commune :
     1.29) ; la partie adverse du premier ou du second ne reçoit aucun champ réservé, sur l'un ni sur l'autre, à une
-    date passée non plus. Défauts à remettre : modifier le premier ; ne regarder que le litige que l'on lit ;
-    demander le code avant de juger la personne ; lire l'état avant le verrou ; juger le droit à la date demandée ;
-    se fier à la session lue avant le verrou ; faire de la ligne un avertissement à confirmer.
+    date passée non plus ; un mot témoin dans chaque champ réservé des deux litiges : après la correction, il n'est
+    ni dans les annonces, ni dans les courriels, ni dans « toutes mes données » de l'une ou de l'autre partie
+    adverse ; pièce faite pour l'un des deux, puis retirée : ni annonce, ni courriel pour elles, et les autres sont
+    prévenus. Défauts à remettre : modifier le premier ; ne regarder que le litige que l'on lit ; demander le code
+    avant de juger la personne ; lire l'état avant le verrou ; juger le droit à la date demandée ; se fier à la
+    session lue avant le verrou ; faire de la ligne un avertissement à confirmer ; choisir les destinataires d'après
+    le seul litige que la pièce cite.
 - **Preuves** : `litige_corrige_ferme_les_deux`, `remplacer_un_litige_relit_la_session`,
   `refus_d_un_litige_dans_l_ordre` (part du litige)
 - **Note** : décidé par délégation du PO. Les charges à lier ou à retirer sont en 5.27 et 5.28, l'effet sur les
@@ -1020,10 +1027,12 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@security` : votes retenus, PV transmis : Nadia ne lit que le sien, et ni Bruno, ni Sofia en dépannage, ni la
     partie adverse n'en lisent un autre ; litige inscrit le 13 août, étape du jour pas encore passée : rien ne
     redevient lisible ; un litige inscrit pendant l'étape du jour, à deux connexions, dans les deux ordres : l'un
-    attend l'autre, et les votes restent ou sont déjà effacés. Défauts à remettre : oublier le litige ; retenir pour
-    toute action en cours ; compter le mois depuis le jour du jugement, et non de son inscription ; oublier le terme
-    ordinaire quand il est plus tard ; ne regarder qu'un litige ; ouvrir les votes pendant le litige ; lire les
-    litiges avant le verrou.
+    attend l'autre, et les votes restent ou sont déjà effacés ; le dernier jour, l'étape du jour, la transmission du
+    PV et le litige ensemble, à trois connexions, dans les six ordres : tout reste, ou tout est effacé, et si le
+    litige passe le premier, tout reste. Défauts à remettre : oublier le litige ; retenir pour toute action en
+    cours ; compter le mois depuis le jour du jugement, et non de son inscription ; oublier le terme ordinaire quand
+    il est plus tard ; ne regarder qu'un litige ; ouvrir les votes pendant le litige ; lire les litiges avant le
+    verrou ; les lire avant le verrou, à la transmission du PV.
 - **Preuves** : `litige_a_temps_retient_les_votes`, `litige_d_ailleurs_ne_retient_rien`,
   `un_mois_apres_l_inscription`, `etape_et_litige_ensemble`, `votes_retenus_sans_lecteur_de_plus`
 - **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61). Le mois de plus est un choix,

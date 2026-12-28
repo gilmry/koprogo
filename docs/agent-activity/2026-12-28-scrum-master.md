@@ -66,3 +66,14 @@ Dans les [stories](../conception/stories/README.md) seulement. Vingt-sept storie
 ### Pas fait
 
 - Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+## Preuves demandées par les essais d'intrusion
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `67adc32c`
+- **Quatre preuves neuves** : 6.2, 4.9, 2.12 avec 2.13, 1.39. **Trois complétées** : 1.41, 4.25, 4.28.
+- **Séance convoquée sans syndic** (M21) : un syndic qui entre en fonction ne la reprend pas (6.2). En 4.5 et 4.22, la
+  séance qui change de main est maintenant dite convoquée par un syndic.
+- **README** : dix scénarios de plus, soit 38 en A et 27 en B, 65 en tout, dont 26 rejoués à chaque release.
+- **Tailles** relues, aucune ne change : 192 stories, 155,5 jours, 186,6 avec la réserve. 4.9 et 6.2 sont des L bien
+  pleines : une règle de plus demandera de les couper.
+- Aucun essai retiré. Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.

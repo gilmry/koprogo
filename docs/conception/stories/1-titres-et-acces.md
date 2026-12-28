@@ -1288,11 +1288,12 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
   - `@negative` : image construite sans commit : la construction échoue et dit pourquoi, et aucune image ne sort.
   - `@edge` : mentions légales absentes, la page dit « à compléter » ; serveur arrêté, la page s'affiche quand
     même ; seconde connexion de Nadia, le texte ne s'affiche plus d'office et reste sur la page ; 360 px et clavier.
-  - `@security` : la page n'appelle ni le serveur, ni un autre site ; le lien vers le code part sans `Referer` ; un
+  - `@security` : serveur en marche, puis arrêté, chaque demande du navigateur est relevée : les fichiers de la
+    page, aucune vers le serveur d'API, aucune vers un autre site ; le lien vers le code part sans `Referer` ; un
     secret témoin mis dans l'environnement de construction n'est ni dans la page, ni dans l'image. Défauts à
     remettre : mettre une valeur de repli au commit ; charger une ressource d'ailleurs ; laisser partir `Referer` ;
     y écrire l'environnement.
-- **Preuves** : `page_publique_sans_reglage`.
+- **Preuves** : `page_publique_sans_reglage`, `page_publique_sans_appel`
 - **Note** : la page est décidée par délégation du PO. Le contenu des mentions légales vient de l'ASBL, avant toute
   donnée réelle.
 
@@ -1389,15 +1390,17 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     Bruno fermé par la commande du serveur : son titre reste inscrit.
   - `@security` : la lettre de démission répond 404 à qui confirme, le PV signé s'ouvre ; la base refuse la
     confirmation par la personne qui a préparé, essayée avec le compte de l'application ; la même personne sous un
-    autre titre : même refus ; code de plus de quinze minutes : refusé (`code_recent_requis`) ; session fermée
-    pendant l'attente d'un verrou : 401 `non_connecte`, et le titre reste ; aucun autre titre de syndic prêt : au
-    premier envoi, 409 `avertissement_a_lire` (exemple « fin_de_mandat » du contrat) et rien n'est écrit ; au
-    second, avec l'empreinte, la fin confirmée et sa trace s'écrivent ensemble ; un remplaçant prêt est retiré entre
-    les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : comparer les titres, et
-    non les personnes ; n'exclure que qui a préparé ; oublier le représentant ; ne tenir la règle que dans le code ;
-    ouvrir toute pièce de la fin préparée ; prendre toujours le jour dit ; lire l'état avant le verrou ; ne demander
-    le code qu'à la préparation ; ne comparer que l'identifiant de la fin ; écrire dès le premier envoi ; croire une
-    empreinte sans tout relire.
+    autre titre : même refus ; Rosa prépare, puis Sofia prépare de nouveau sous un autre motif : Sofia ne confirme
+    pas, ni comme administratrice, ni comme copropriétaire, un test par motif, et une quatrième personne confirme ;
+    code de plus de quinze minutes : refusé (`code_recent_requis`) ; session fermée pendant l'attente d'un verrou :
+    401 `non_connecte`, et le titre reste ; aucun autre titre de syndic prêt : au premier envoi, 409
+    `avertissement_a_lire` (exemple « fin_de_mandat » du contrat) et rien n'est écrit ; au second, avec l'empreinte,
+    la fin confirmée et sa trace s'écrivent ensemble ; un remplaçant prêt est retiré entre les deux envois :
+    l'avertissement revient (règle commune : 1.35). Défauts à remettre : comparer les titres, et non les personnes ;
+    n'exclure que qui a préparé ; oublier le représentant ; ne tenir la règle que dans le code ; ouvrir toute pièce
+    de la fin préparée ; prendre toujours le jour dit ; lire l'état avant le verrou ; ne demander le code qu'à la
+    préparation ; ne comparer que l'identifiant de la fin ; écrire dès le premier envoi ; croire une empreinte sans
+    tout relire ; garder l'auteur de la première préparation.
 - **Preuves** : `fin_confirmee_par_une_autre`, `fin_confirmee_par_une_autre_en_base`,
   `syndic_en_place_et_elu_ne_confirment_pas`, `fin_remplacee_non_confirmable`
 - **Note** : décidé par délégation du PO, à confirmer par un juriste pour le dernier jour (questions 54 et 57). Le

@@ -74,15 +74,20 @@ Incrément 4. Les moments où tout se perd d'habitude.
     contrat) ; second point à côté de la nomination d'un syndic : au premier envoi, 409 `avertissement_a_lire`
     (exemple « convocation » du contrat) et rien n'est écrit ; au second, avec l'empreinte, la convocation et sa
     trace s'écrivent ensemble ; un autre point ajouté entre les deux envois : l'avertissement revient (règle
-    commune : 1.35). Défauts à remettre : laisser ouverte la lecture des noms après le PV transmis ; ouvrir le titre
-    de Claire dès le dépôt du PV ; garder le droit de Paul jusqu'à la fin de sa session ; ne regarder que les gestes
-    faits comme syndic ; fermer les noms à la seule transmission du PV ; écrire dès le premier envoi ; croire une
-    empreinte sans tout relire.
-- **Preuves** : `noms_fermes_apres_trente_jours`.
+    commune : 1.35) ; Paul a convoqué sans syndic et tient la séance, un syndic nommé par un juge entre alors en
+    fonction : Paul y note encore un vote et dépose le PV, sans convoquer d'autre assemblée ; ce syndic fait ses
+    propres gestes, mais une note de sa part dans cette séance est refusée (cas 1) ; le PV transmis, Paul n'a plus
+    ni nom, ni geste, session ouverte comprise. Défauts à remettre : laisser ouverte la lecture des noms après le PV
+    transmis ; ouvrir le titre de Claire dès le dépôt du PV ; garder le droit de Paul jusqu'à la fin de sa session ;
+    ne regarder que les gestes faits comme syndic ; fermer les noms à la seule transmission du PV ; écrire dès le
+    premier envoi ; croire une empreinte sans tout relire ; tirer le droit de tenir la séance du titre de syndic, et
+    non de qui a convoqué.
+- **Preuves** : `noms_fermes_apres_trente_jours`, `syndic_nomme_pendant_la_seance`
 - **Note** : que la personne qui convoque lise ces noms est gardé par le PO le 2026-12-26. Que Paul n'ait pas besoin
   d'un second facteur est voulu : son droit ne vaut que pour cette séance. Claire constate une vente dès que son
   titre est inscrit : cela se prouve en 6.10. L'adresse pour poster un recommandé se lit en 6.29. Un syndic élu sans
-  quorum ou selon le PV est en 4.17 et en 4.18.
+  quorum ou selon le PV est en 4.17 et en 4.18. Qu'un syndic entré en fonction pendant cette séance ne la reprenne
+  pas est décidé par délégation du PO.
 
 ### 6.3 : Ouvrir la passation
 - **En tant que** nouveau syndic, **je veux** trouver le dossier et ce qui lui manque, **afin que** rien ne se perde.

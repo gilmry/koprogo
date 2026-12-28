@@ -197,12 +197,14 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     contrat) : une ligne sous le champ, aucun avertissement, la marque et l'annonce à tous ; la veille de
     l'inscription, ni ligne, ni marque ; acte avec son fondement, aucun avertissement ; assemblée d'aujourd'hui,
     heure de Bruxelles : acceptée.
-  - `@security` : la marque vient de la date comparée par le serveur, jamais de l'écran ; Rosa, qui valide, n'ouvre
-    pas la pièce du fondement ; aucun fondement cité : au premier envoi, 409 `avertissement_a_lire` (exemple
-    « quotites_corrigees » du contrat) et rien n'est écrit ; au second, avec l'empreinte, l'acte figé et sa trace
-    s'écrivent ensemble ; le brouillon change entre les deux envois : l'avertissement revient (règle commune :
-    1.35). Défauts à remettre : croire une marque envoyée ; taire la marque dans l'annonce ; écrire dès le premier
-    envoi ; croire une empreinte sans tout relire.
+  - `@security` : la marque vient de la date comparée par le serveur, jamais de l'écran : envoyée par l'écran, elle
+    n'est pas gardée ; la marque, le jour et le PV se lisent par tous ; Rosa, qui valide, n'ouvre pas la pièce du
+    fondement ; aucun fondement cité : au premier envoi, 409 `avertissement_a_lire` (exemple « quotites_corrigees »
+    du contrat) et rien n'est écrit ; au second, avec l'empreinte, l'acte figé et sa trace s'écrivent ensemble ; le
+    brouillon change entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre :
+    croire une marque envoyée ; taire la marque dans l'annonce ; écrire dès le premier envoi ; croire une empreinte
+    sans tout relire.
+- **Preuves** : `jour_d_assemblee_juge_par_le_serveur` (part de l'acte modificatif)
 - **Note** : décidé par délégation du PO, à part de 2.3, déjà pleine. Une décision prise dans KoproGo se prouve en
   4.10.
 
@@ -349,14 +351,16 @@ Incrément 1. Ce que l'acte authentique dit de l'immeuble et de ses titulaires.
     montant inscrit par Nadia (cas 1) : c'est refusé, et les règles en vigueur ne changent pas.
   - `@edge` : montant avec sa décision, aucun avertissement ; décision d'une assemblée tenue hors de KoproGo après
     l'inscription de l'ACP (exemple « seuil_vote_hors_de_koprogo » du contrat) : une ligne sous le champ, aucun
-    avertissement, la marque et l'annonce à tous ; règles sans aucun montant, aucun avertissement ; assemblée
-    d'aujourd'hui, heure de Bruxelles : acceptée.
-  - `@security` : la marque vient de la date comparée par le serveur, jamais de l'écran ; sans l'annonce, le montant
-    n'est pas inscrit ; montant sans décision : au premier envoi, 409 `avertissement_a_lire` (exemple « seuil » du
-    contrat) et rien n'est écrit ; au second, avec l'empreinte, le montant et sa trace s'écrivent ensemble ; le
-    montant change entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre :
-    croire une marque envoyée ; écrire l'annonce après la transaction ; écrire dès le premier envoi ; croire une
-    empreinte sans tout relire.
+    avertissement, la marque et l'annonce à tous ; la veille de l'inscription, ni ligne, ni marque ; règles sans
+    aucun montant, aucun avertissement ; assemblée d'aujourd'hui, heure de Bruxelles : acceptée.
+  - `@security` : la marque vient de la date comparée par le serveur, jamais de l'écran : envoyée par l'écran, elle
+    n'est pas gardée ; la marque, le jour et le PV se lisent par tous ; sans l'annonce, le montant n'est pas
+    inscrit ; montant sans décision : au premier envoi, 409 `avertissement_a_lire` (exemple « seuil » du contrat) et
+    rien n'est écrit ; au second, avec l'empreinte, le montant et sa trace s'écrivent ensemble ; le montant change
+    entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : croire une marque
+    envoyée ; écrire l'annonce après la transaction ; écrire dès le premier envoi ; croire une empreinte sans tout
+    relire ; taire la marque dans l'annonce.
+- **Preuves** : `jour_d_assemblee_juge_par_le_serveur` (part du montant)
 - **Note** : décidé par délégation du PO, à part de 2.6, déjà pleine. Le montant ne sert qu'à avertir, en 5.2. Une
   décision prise dans KoproGo se cite de même, et se prouve en 5.2.
 
