@@ -3132,9 +3132,9 @@ test_prevu = "refus_d_un_litige_dans_l_ordre"
 id = "M-R-C15-13"
 protege = "R-C15"
 attendu = "prévu"
-story = "4.36"
+story = "4.11"
 note = "Un rôle qui manque serait rempli à la place de la personne. Tue : litige sans rôle et sans litige d'avant, refusé `champ_invalide`, et aucun litige ne naît."
-test_prevu = "recours_garde_le_role"
+test_prevu = "role_manquant_refuse"
 
 [[mutant]]
 id = "M-R-C15-14"
@@ -3174,7 +3174,7 @@ id = "M-R-C15-18"
 protege = "R-C15"
 attendu = "prévu"
 story = "4.36"
-note = "Le litige d'avant se lirait avant le verrou de l'ACP. Tue : rôle du premier corrigé et recours inscrit ensemble, dans les deux ordres, le recours a le rôle corrigé ou reçoit `etat_change`."
+note = "Le litige d'avant se lirait avant le verrou de l'ACP. Tue : rôle du premier corrigé d'abord, le recours reçoit `etat_change` et aucun recours ne naît ; recours d'abord, il est inscrit, puis il a le rôle corrigé."
 cwe = ["CWE-362"]
 test_prevu = "recours_garde_le_role"
 
@@ -3209,7 +3209,7 @@ protege = "R-C15"
 attendu = "prévu"
 story = "4.26"
 note = "La réponse « ne change rien » serait refusée après une fin sans jugement. Tue : fin sans jugement, puis cette réponse, acceptée, et elle remplace la fin."
-test_prevu = "fin_et_jugement_ensemble"
+test_prevu = "sans_changement_remplace_la_fin"
 
 [[mutant]]
 id = "M-R-C15-23"
@@ -3217,7 +3217,7 @@ protege = "R-C15"
 attendu = "prévu"
 story = "4.26"
 note = "La réponse « ne change rien » se lirait comme une fin sans jugement. Tue : fin sans jugement, puis cette réponse, `termine_sans_issue`, et non « terminé sans jugement »."
-test_prevu = "fin_et_jugement_ensemble"
+test_prevu = "sans_changement_remplace_la_fin"
 
 [[mutant]]
 id = "M-R-C15-24"
@@ -3234,6 +3234,30 @@ attendu = "prévu"
 story = "5.31"
 note = "L'autre cotitulaire d'un lot dispensé serait tenu pour partie adverse. Tue : Ève citée et gagnante, Marc lit les mêmes champs et les mêmes pièces qu'avant."
 test_prevu = "dispense_vaut_pour_tout_le_lot"
+
+[[mutant]]
+id = "M-R-C15-26"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.26"
+note = "Une demande dite « fondée » annulerait la décision attaquée, que le jugement ne cite pas. Tue : « fondée », litige cité sans la décision, la décision reste en vigueur."
+test_prevu = "issue_jamais_deduite_de_l_annulation"
+
+[[mutant]]
+id = "M-R-C15-27"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.26"
+note = "L'issue se déduirait de l'annulation d'une décision. Tue : décision annulée, reste de la demande rejeté, « fondée en partie » inscrit, l'issue lue est « fondée en partie », et non « fondée »."
+test_prevu = "issue_jamais_deduite_de_l_annulation"
+
+[[mutant]]
+id = "M-R-C15-28"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.26"
+note = "La ligne sous le champ de l'issue manquerait, ou dirait autre chose. Tue : « Répondez pour la demande de départ, celle du premier procès, et non pour l'appel. », lue mot pour mot."
+test_prevu = "ligne_demande_de_depart_lue"
 
 [[mutant]]
 id = "M-R-A7-1"
@@ -3331,7 +3355,7 @@ id = "M-R-C14-11"
 protege = "R-C14"
 attendu = "prévu"
 story = "5.30"
-note = "La réponse « ne change rien » dispenserait même sans issue d'avant. Tue : cette réponse sur un premier litige, A2 et A1 portent 160,00 € chacun."
+note = "La réponse « ne change rien » dispenserait même sans issue d'avant. Tue : l'ACP demande, cette réponse sur un premier litige, A2 et A1 portent 160,00 € chacun, et non 0,00 et 190,48."
 test_prevu = "parts_suivent_l_issue_qui_tient"
 
 [[mutant]]
@@ -3347,7 +3371,7 @@ id = "M-R-C14-13"
 protege = "R-C14"
 attendu = "prévu"
 story = "5.30"
-note = "La suite des litiges se lirait avant le verrou de l'ACP. Tue : jugement du recours et validation de la charge ensemble, dans les deux ordres, les mêmes parts."
+note = "La suite des litiges se lirait avant le verrou de l'ACP. Tue : Nadia avait gagné, jugement d'appel « non fondée » et validation de la charge ensemble, A2 porte 160,00 € dans les deux ordres."
 cwe = ["CWE-362"]
 test_prevu = "parts_suivent_l_issue_qui_tient"
 
@@ -3380,7 +3404,7 @@ id = "M-R-C14-17"
 protege = "R-C14"
 attendu = "prévu"
 story = "5.31"
-note = "La personne qui représente une société citée serait dispensée avec elle. Tue : société dispensée, ses lots portent 0,00 €, ceux de la personne qui la représente paient leur part."
+note = "La personne qui représente une société citée serait dispensée avec elle. Tue : société titulaire de C2, représentée par la personne titulaire de C1, citée et gagnante, C2 porte 0,00 €, C1 176,47 € et A1 188,24 €."
 test_prevu = "dispense_vaut_pour_tout_le_lot"
 
 [[mutant]]
@@ -3430,6 +3454,30 @@ attendu = "prévu"
 story = "5.31"
 note = "Un texte ou un avertissement dirait qu'une charge garde ses parts. Tue : jugement, puis validation, avec et sans autre payeur, la même réponse, sans aucun champ de plus."
 test_prevu = "charge_sans_autre_payeur_garde_ses_parts"
+
+[[mutant]]
+id = "M-R-C14-24"
+protege = "R-C14"
+attendu = "prévu"
+story = "5.30"
+note = "Un pourvoi qui ne change rien ferait perdre sa dispense au copropriétaire qui se défendait. Tue : l'ACP demande et perd, son pourvoi reçoit cette réponse, A2 garde 0,00 € et A1 190,48 €, et non 160,00 chacun."
+test_prevu = "parts_suivent_l_issue_qui_tient"
+
+[[mutant]]
+id = "M-R-C14-25"
+protege = "R-C14"
+attendu = "prévu"
+story = "5.30"
+note = "Le recalcul après un recours oublierait qu'une charge n'a aucun autre payeur. Tue : 200,00 € à la clé de A2 seul, l'ACP demande et gagne, puis Nadia gagne en appel, A2 porte 200,00 € avant et après."
+test_prevu = "parts_suivent_l_issue_qui_tient"
+
+[[mutant]]
+id = "M-R-C14-26"
+protege = "R-C14"
+attendu = "prévu"
+story = "6.45"
+note = "L'absence d'un autre payeur se jugerait par lot, sans compter l'acheteur. Tue : 200,00 € pour juin 2027 à la clé de A2 seul, jouissance le 16, Nadia gagne, Ida porte 200,00 € et Nadia 0,00, et non 100,00 chacune."
+test_prevu = "dispense_suit_la_personne_citee"
 
 [[mutant]]
 id = "M-R-T9-1"

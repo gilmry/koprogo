@@ -11,7 +11,7 @@ règle en cause. Ils se corrigent avant la relecture du Validateur, sinon des d�
 
 - **Aujourd'hui, d'abord** : 143 mutants neufs, sur les 349 d'alors. Les huit règles récrites, T9, T10, M3, A5, G17, C14, C15 et M21.
   Les tests de 61 stories sur les 192 d'alors.
-- **Aujourd'hui, ensuite** : les 57 mutants ajoutés depuis et deux notes changées. Le catalogue en compte 406, pour 197 stories. C13, C14,
+- **Aujourd'hui, ensuite** : les 57 mutants ajoutés depuis et deux notes changées. Le catalogue en comptait 406, pour 197 stories. C13, C14,
   C15 et C19, et les stories 4.26, 4.36, 5.26, 5.30, 5.31, 6.44 et 6.45.
 - **Le 27 décembre** : tous les tests d'alors, 156 lignes de test du PRD, 206 notes de mutants, dont 72 jugées à fond.
 - **Repères** : `4:318` veut dire ligne 318 du fichier de l'epic 4, dans [stories](stories/README.md). La colonne « modele » donne
@@ -310,6 +310,9 @@ n'ont pas été relues une à une.
 
 Avec M-R-C14-3 et M-R-C14-4, dont la note a changé, cela fait 59 lectures. Les 406 mutants ont chacun leur preuve nommée dans leur story,
 vérifié par script.
+
+*Repris ensuite par le Veilleur mutants : 412 mutants. Pas encore relus : les six neufs, M-R-C14-24 à M-R-C14-26 et M-R-C15-26 à M-R-C15-28,
+et les notes récrites de M-R-C14-11, M-R-C14-13, M-R-C14-17 et M-R-C15-18.*
 
 | Résultat | Nombre |
 |---|---|

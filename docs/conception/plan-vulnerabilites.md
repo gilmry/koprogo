@@ -72,7 +72,7 @@ correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deu
 | Produit qui tourne : analyse dynamique | OWASP ZAP, depuis le contrat et les parcours. Il n'attaque que la cible jetable. À trier | chaque semaine, et avant une version | à convenir : pas encore dans `kit-actix` |
 | Produit qui tourne : essais d'une personne | les [65 scénarios](tests-intrusion.md#4-les-scénarios), sur une préproduction isolée à données fictives | 38 avant toute donnée réelle dans l'écran visé, 27 avant la release, 26 rejoués à chaque release | écrits, aucun joué |
 | Produit qui tourne : part de Sluis | flux, certificats, journaux, alertes, restauration (TI-46 à TI-55) | huit avant toute donnée réelle, deux avant la release, dont quatre rejoués à chaque release | à convenir avec Sluis |
-| Faiblesses connues (CWE) reliées aux exigences | [catalogue des mutants](../../tests/mutants/catalogue.toml), lu par `veille.py` de Foyer : CWE 4.21, CAPEC 3.9 [20] (§ 8) | à chaque mutant neuf, et avant une version | écrit : 406 mutants prévus, **aucun joué** |
+| Faiblesses connues (CWE) reliées aux exigences | [catalogue des mutants](../../tests/mutants/catalogue.toml), lu par `veille.py` de Foyer : CWE 4.21, CAPEC 3.9 [20] (§ 8) | à chaque mutant neuf, et avant une version | écrit : 412 mutants prévus, **aucun joué** |
 | Signalement d'une personne | [SECURITY.md](../../SECURITY.md) | à réception | **déjà** |
 
 - **Une analyse par semaine, même sans commit.** Une faille publiée ne prévient pas le dépôt.
@@ -273,10 +273,11 @@ et les personnes invitées, lisent un avis en brouillon [15]. Chaque avis porte 
 
 ## 8. Mutants et faiblesses connues
 
-*Rempli par le Veilleur mutants. L'architecte sécurité a relu les 206 premiers, sauf six. Le Testing engineer a relu les 143 suivants
-([pertinence des tests, § 3.4](pertinence-des-tests.md)). Les cinquante-sept derniers restent à relire. Tous les chiffres sont du 2026-12-28.*
+*Rempli par le Veilleur mutants. L'architecte sécurité a relu les 206 premiers, sauf six. Le Testing engineer a relu les 143 suivants,
+puis 57 autres ([pertinence des tests, § 3.4 et § 3.7](pertinence-des-tests.md)). Les six derniers, et quatre notes récrites depuis, restent à
+relire. Tous les chiffres sont du 2026-12-28.*
 
-**Aucune exigence n'est couverte aujourd'hui.** Il n'y a pas de code : les 406 mutants du [catalogue](../../tests/mutants/catalogue.toml) sont « prévu ». Un mutant
+**Aucune exigence n'est couverte aujourd'hui.** Il n'y a pas de code : les 412 mutants du [catalogue](../../tests/mutants/catalogue.toml) sont « prévu ». Un mutant
 prévu, non joué ou survivant ne couvre rien ([ADR 0072](../adr/0072-mutants-declares.md)).
 
 ### Ce que le catalogue prévoit
@@ -290,10 +291,10 @@ prévu, non joué ou survivant ne couvre rien ([ADR 0072](../adr/0072-mutants-de
 | Titres et mandats | 0 | 30 | 8 | 0 | 10 | 48 |
 | Séance, observations et assemblée hors de KoproGo | 0 | 4 | 6 | 0 | 3 | 13 |
 | Votes notés et trace de séance : leur fin | 0 | 0 | 53 | 0 | 0 | 53 |
-| Litiges, partie adverse et pièces privées | 0 | 0 | 21 | 29 | 2 | 52 |
+| Litiges, partie adverse et pièces privées | 0 | 0 | 24 | 31 | 3 | 58 |
 | Preuve d'un acte | 2 | 2 | 0 | 0 | 0 | 4 |
 | Contrat d'API | 0 | 1 | 0 | 0 | 0 | 1 |
-| **Total** | **49** | **112** | **135** | **61** | **49** | **406** |
+| **Total** | **49** | **112** | **138** | **63** | **50** | **412** |
 
 - Comptés par un script jetable, hors du dépôt, sur le numéro d'epic de chaque story. `grep -c '^\[\[mutant\]\]' tests/mutants/catalogue.toml` redonne le total.
 - **Chaque mutant a sa story** : `grep -c '^story = "à placer"' tests/mutants/catalogue.toml` rend 0. Un mutant sans story ne se jouerait jamais.

@@ -59,6 +59,18 @@ Elle remplace, plus haut, le total de 349 et le test de M-R-G9-4 et M-R-G9-5.
 - Onze preuves neuves des stories manquent à `preuves-securite.md`. Ce fichier n'est pas touché.
 - Les 44 mutants neufs ne sont pas relus.
 
+## Cinquième passe, base `7e5605a0`
+
+Elle suit la relecture du Testing engineer ([pertinence des tests](../conception/pertinence-des-tests.md), § 3.7) et les stories corrigées.
+
+- 412 mutants, tous « prévu ». Six neufs : M-R-C14-24 à M-R-C14-26, M-R-C15-26 à M-R-C15-28. Aucun retiré, aucun identifiant changé.
+- Notes de M-R-C14-11, M-R-C14-13, M-R-C14-17 et M-R-C15-18 : la valeur du § 3.7.
+- M-R-C15-13 passe en 4.11 et attend `role_manquant_refuse`. M-R-C15-22 et M-R-C15-23 attendent `sans_changement_remplace_la_fin`.
+- M-R-C13-10 a maintenant sa valeur dans la 6.45.
+- M-R-C15-25 ne bouge pas : la 5.31 n'a pas de preuve à part pour ce que Marc lit.
+- Chaque test attendu est nommé dans les Preuves de sa story : vérifié par script pour les 412.
+- Les six neufs et les quatre notes récrites ne sont pas relus.
+
 ## Pas fait
 
 - Aucun mutant joué, aucune exigence couverte : il n'y a pas de code. Le gate `mutants` n'est pas écrit.
