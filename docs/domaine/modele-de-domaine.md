@@ -1041,14 +1041,19 @@ s'ajoute dans l'exercice ouvert (C19).
           20 septembre par un litige qui la vise : ils restent. Le 2 octobre : trop tard, rien ne revient.
       - **Litige déjà fini, puis corrigé.** Pour une assemblée que le premier visait, il garde la date d'inscription de sa
         fin, que le second la vise encore ou non. Le mois déjà ouvert court jusqu'au bout, et ne repart pas. Pour une
-        assemblée que le second vise pour la première fois, il ne retient rien : le terme ordinaire vaut.
+        assemblée que le second vise pour la première fois, il ne retient rien lui-même : le terme ordinaire vaut, sauf
+        si un recours en cours le cite, ci-dessous.
         - **Exemple.** Fin inscrite le 10 janvier 2028, litige remplacé le 20 : gardés jusqu'au 10 février compris,
           effacés le 11.
       - **Fin ou jugement corrigé** par un second, sur le même litige : le mois part de la première inscription. Une
         correction ne prolonge jamais la garde. Une fin annulée est autre chose : le litige est de nouveau en cours.
+        - **Jugement déposé après une fin sans jugement** (C15) : c'est un acte nouveau, pas une correction. Le mois part de
+          l'inscription du jugement, si les votes existent encore ce jour-là.
       - **Recours qui cite seulement ce litige**, quand ce litige est corrigé et ne vise plus l'assemblée : il suit le
         litige cité. Encore en cours, le recours compte, pour elle, comme fini le jour de ce remplacement. S'il cite
         aussi la décision, il retient par lui-même.
+        - **Litige cité corrigé, qui vise une assemblée pour la première fois** : le recours en cours la retient, à la date
+          de ce remplacement, si les votes existent encore ce jour-là.
     - **Un mois avant les douze mois**, sans PV transmis, la personne qui tient la séance est prévenue : ici, le 12
       février 2028, par l'annonce « Procès-verbal pas transmis » ([§ 9](#ce-que-disent-les-annonces)). Rien n'est bloqué.
       Si un litige les retient, il n'y a rien à prévenir. Inscrit après l'annonce, ce litige la retire de la tête.
