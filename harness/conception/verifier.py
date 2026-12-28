@@ -150,7 +150,14 @@ EXEMPLES_EXIGES = {
         "422 charge_pas_validee": "regle_non_respectee",
         "422 charge_deja_liee": "regle_non_respectee",
         "422 charge_pas_liee": "regle_non_respectee",
+        "403 syndic_partie_adverse": "titre_insuffisant",
+        "422 decision_inconnue": "regle_non_respectee",
     },
+    # G17 : les votes notés effacés, rien ne se corrige plus et aucun PV ne s'en tire.
+    "POST /acps/{acp}/assemblees/{assemblee}/presences": {"422 votes_effaces": "regle_non_respectee"},
+    "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote": {"422 votes_effaces": "regle_non_respectee"},
+    "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal": {"422 votes_effaces": "regle_non_respectee"},
+    "GET /acps/{acp}/annonces": {"200 pv_pas_transmis": None},
     # C15 : le lien entre une charge et un litige, et une pièce privée, selon qui lit.
     "GET /acps/{acp}/charges": {
         "200 litige_lie": None,
@@ -389,7 +396,7 @@ ANNONCES = (
     "nom_corrige", "titulaires_corriges", "inscription_corrigee", "acte_de_base_corrige",
     "budget_corrige", "titulaires_inscrits", "mandataire_inscrit", "decision_annulee",
     "paiement_contre_passe", "avoir_rendu", "mandat_bientot_echu", "mandat_echu", "comptes_corriges",
-    "fin_de_mandat_a_confirmer", "decision_retablie",
+    "fin_de_mandat_a_confirmer", "decision_retablie", "pv_pas_transmis",
 )  # fmt: skip
 # L'écran dit : année, facture, situation de départ, numéro de compte. Un refus aussi (FR-046).
 MOTS_DE_COMPTABLE = re.compile(r"\b(?:exercices?|charges?|reprises?|IBAN|cl[oô]t\w*)\b", re.I)
@@ -426,6 +433,20 @@ GESTES_SENSIBLES = {
     "valider un acte de base": ("POST /acps/{acp}/actes-de-base/{acte}/validation",),
     "inscrire le mandataire d'un lot": ("POST /acps/{acp}/lots/{lot}/mandataire",),
     "demander l'effacement de ses données": ("POST /moi/effacement",),
+    "remplacer un litige": ("POST /acps/{acp}/litiges",),
+}
+# A5 : une route qui ne demande un code que pour un de ses gestes. Lequel, et ce qui n'en demande pas.
+SENSIBLES_EN_PARTIE = {
+    "POST /acps/{acp}/litiges": (
+        "Remplacer un litige",
+        "Inscrire un litige, sa fin, ou corriger cette fin n'en demande pas",
+    ),
+}
+# C15 : la même phrase pour tous les gestes refusés au syndic partie adverse, et l'ordre des refus.
+PARTIE_ADVERSE = "Vous êtes partie adverse de ce litige. Un autre syndic en fonction peut faire ce geste."
+ORDRE_DES_REFUS = {
+    "POST /acps/{acp}/litiges": ("titre", "droit de lire", "partie adverse", "code récent", "charges"),
+    "POST /acps/{acp}/charges": ("titre", "droit de lire", "partie adverse", "reste"),
 }
 # Un geste sur une fiche change le courriel ou l'adresse, et rien d'autre (A5).
 GESTE_SUR_FICHE = {"personne", "version", "motif"}
@@ -972,6 +993,95 @@ def litiges_mal_dits(api):
                     yield "litige : une fin a sa pièce, ou la marque « sans pièce » (A3)"
 
 
+def partie_adverse_mal_refusee(api, modele):
+    """C14, C15 : le syndic partie adverse reçoit une seule phrase, avant toute lecture des charges."""
+    if PARTIE_ADVERSE not in " ".join(modele.split()):
+        yield "syndic partie adverse : la phrase n'est plus celle du modèle (C15)"
+    ops = {court(ou): op for ou, op in operations(api)}
+    for ou, ordre in ORDRE_DES_REFUS.items():
+        refus = [
+            x
+            for reponse in ops[ou]["responses"].values()
+            for x in valeurs(reponse.get("content", {}).get("application/json", {}))
+            if isinstance(x, dict) and x.get("raison") == "syndic_partie_adverse"
+        ]
+        if not refus or any(f"{x['message']} {x['action']}" != PARTIE_ADVERSE for x in refus):
+            yield f"{ou} : syndic partie adverse : « {PARTIE_ADVERSE} » (C15)"
+        if any({"champ", "article"} & set(x) for x in refus):
+            yield f"{ou} : syndic partie adverse : le refus ne nomme aucun champ, il dirait quelle charge (C15)"
+        dit = ops[ou].get("description", "").lower().partition("ordre")[2]
+        rangs = [dit.find(mot) for mot in ordre]
+        if -1 in rangs or rangs != sorted(rangs):
+            yield f"{ou} : l'ordre des refus : {', '.join(ordre)} (C14, C15)"
+
+
+def decisions_attaquees_mal_dites(api):
+    """C15, G17 : la décision attaquée, facultative et bornée, se lit sur le litige, partie adverse comprise."""
+    schemas = api["components"]["schemas"]
+    for nom in ("LitigeDemande", "Litige"):
+        champ = schemas[nom]["properties"].get("decisions_attaquees", {})
+        if not (champ.get("minItems") == 1 and "maxItems" in champ and champ.get("uniqueItems")):
+            yield f"schéma {nom} : « decisions_attaquees », une ou plusieurs, bornée, sans doublon (C15)"
+        if "decisions_attaquees" in schemas[nom].get("required", ()):
+            yield f"schéma {nom} : « decisions_attaquees » exigé : ne pas la citer n'empêche rien (C15)"
+    ops = {court(ou): op for ou, op in operations(api)}
+    lecture = ops["GET /acps/{acp}/litiges"]["responses"]["200"]["content"]["application/json"]["examples"]
+    lus = {
+        n: {x["identifiant"]: x.get("decisions_attaquees") for x in e["value"]["elements"]} for n, e in lecture.items()
+    }
+    vue, entiere = lus.get("partie_adverse", {}), lus.get("conseil", {})
+    if not any(vue.values()) or any(entiere.get(i, d) != d for i, d in vue.items()):
+        yield "litiges, partie_adverse : la décision attaquée se lit comme pour les autres (C15)"
+
+
+def mois_apres(jour, nombre):
+    """Le même jour, des mois plus tard ; s'il manque, le dernier du mois (G17)."""
+    an, rang = divmod(jour.year * 12 + jour.month - 1 + nombre, 12)
+    dernier = (date(an + rang // 11, (rang + 1) % 12 + 1, 1) - timedelta(days=1)).day
+    return date(an, rang + 1, min(jour.day, dernier))
+
+
+def fin_des_votes_mal_dite(api, modele):
+    """G17, § 9 : l'annonce avant l'effacement, à une personne, et mes votes avec leur fin."""
+    ligne = re.search(r"^\| Procès-verbal pas transmis,[^|]*\| « (.*?) » \|", modele, re.M)
+    if not ligne:
+        yield "modèle, § 9 : l'annonce « Procès-verbal pas transmis » est introuvable"
+        return
+    jour, mois, an = re.search(r"s'effacent le (\d+) (\w+) (\d{4})", ligne[1]).groups()
+    veille = date(int(an), MOIS.index(mois) + 1, int(jour)) - timedelta(days=1)
+    dit = api["components"]["schemas"]["Annonce"]["properties"]["nature"]["description"]
+    dit = dit.partition("« pv_pas_transmis »")[2]
+    rangs = [dit.find(x) for x in ("tient la séance", "le syndic en fonction", "l'administratrice")]
+    if -1 in rangs or rangs != sorted(rangs):
+        yield "annonce pv_pas_transmis : qui tient la séance, à défaut le syndic, à défaut l'administratrice (G17)"
+    for ou, x in objets_des_exemples(api):
+        if x.get("nature") == "pv_pas_transmis":
+            if x["texte"] != ligne[1]:
+                yield f"{ou} : annonce pv_pas_transmis : le texte n'est pas celui du modèle (§ 9)"
+            if "a_poster" in x:
+                yield f"{ou} : annonce pv_pas_transmis : à une seule personne, jamais à poster par d'autres (G17)"
+            if not x["en_tete"] or x.get("en_tete_jusqu_au") != str(veille):
+                yield f"{ou} : annonce pv_pas_transmis : en tête jusqu'à la veille de l'effacement (§ 9)"
+        for vote in x.get("mes_votes", ()) if "usages" in x else ():
+            if "garde_jusqu_au" in vote and "retenu_par_un_litige" not in vote:
+                if vote["garde_jusqu_au"] < str(mois_apres(date.fromisoformat(vote["assemblee_du"]), 5)):
+                    yield f"{ou} : {x['nom']} : un vote noté se garde cinq mois au moins (G17)"
+            elif "garde_jusqu_au" in vote or "retenu_par_un_litige" not in vote:
+                yield f"{ou} : {x['nom']} : un vote dit sa fin, ou le litige qui le retient (FR-045)"
+        for u in x.get("usages", ()):
+            dits = " ".join((u["lecteurs"], u["duree"]))
+            if u["sorte"] == "assemblees" and not (
+                all(f"{q} : " in u["lecteurs"] and f"{q} : " in u["duree"] for q in ("Procès-verbal", "départ"))
+                and "chacun son seul vote" in dits
+                and "cinq mois" in dits
+            ):
+                yield f"{ou} : {x['nom']} : le procès-verbal et les votes notés, lecteurs et durée à part (FR-045)"
+            if u["sorte"] == "litiges" and not re.search(
+                r"partie adverse lit le litige, sans ses pièces ni ses liens.*comptable externe ne le lit pas", dits
+            ):
+                yield f"{ou} : {x['nom']} : ce que la partie adverse et le comptable externe lisent d'un litige (C15)"
+
+
 def liens_et_pieces_mal_caches(api, modele):
     """C14, C15 : une charge et son litige, une pièce privée. Ce qui se cache ne se devine pas."""
     schemas = api["components"]["schemas"]
@@ -1493,6 +1603,17 @@ def verifier_gestes_sensibles(api, prd, securite, matrice):
             ecarts.append(f"{court(ou)} : code récent exigé, hors de la liste de FR-003")
         if court(ou) in routes and "quinze minutes" not in op.get("description", ""):
             ecarts.append(f"{court(ou)} : la description ne dit pas « quinze minutes »")
+        if court(ou) in SENSIBLES_EN_PARTIE:
+            geste, sans_code = SENSIBLES_EN_PARTIE[court(ou)]
+            phrases = re.split(r"(?<=\.) ", op.get("description", ""))
+            avec = [x for x in phrases if "quinze minutes" in x]
+            if len(avec) != 1 or not avec[0].startswith(f"{geste} est un geste sensible"):
+                ecarts.append(f"{court(ou)} : le code récent, pour « {geste} » et rien d'autre (A5)")
+            if not any(x.startswith(sans_code) for x in phrases):
+                ecarts.append(f"{court(ou)} : la description ne dit pas « {sans_code} » (A5)")
+            for x in valeurs(op["responses"]["403"]["content"]["application/json"]):
+                if x.get("raison") == "code_recent" and not x["message"].startswith(f"{geste} demande"):
+                    ecarts.append(f"{court(ou)} : le refus du code nomme « {geste} » (A5)")
 
     table = securite.partition("| Geste sensible | Route |")[2].partition("\n\n")[0]
     dites = set(re.findall(r"`((?:POST|PUT|DELETE) /[^`]+)`", table))
@@ -3106,6 +3227,8 @@ def verifier_exemples(api, modele):
     ecarts += [*seance_mal_gardee(api), *mes_donnees_mal_dites(api), *litiges_mal_dits(api)]
     ecarts += [*liens_et_pieces_mal_caches(api, modele), *fins_de_mandat_mal_dites(api)]
     ecarts += [*remises_mal_montrees(api), *gestes_hors_mandat(api)]
+    ecarts += [*partie_adverse_mal_refusee(api, modele), *decisions_attaquees_mal_dites(api)]
+    ecarts += [*fin_des_votes_mal_dite(api, modele)]
     rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]
     if "annonce_a_poster" not in rendues.get("adresse_corrigee", {}).get("value", {}):
         ecarts.append("adresse corrigée : l'administratrice ne reçoit pas l'annonce à poster")

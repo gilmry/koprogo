@@ -281,6 +281,7 @@ gardent : S3, T8, T10, B2, B3, A5… L'exigence est tenue quand toutes le sont, 
 | Valider un acte de base. En écrire ou en corriger le brouillon ne l'est pas | `POST /acps/{acp}/actes-de-base/{acte}/validation` |
 | Inscrire le mandataire d'un lot | `POST /acps/{acp}/lots/{lot}/mandataire` |
 | Demander l'effacement de ses données | `POST /moi/effacement` |
+| Remplacer un litige, pour ajouter ou retirer une charge aussi. En inscrire un, sa fin ou un jugement ne l'est pas | `POST /acps/{acp}/litiges` |
 
 Un code trop ancien donne un refus qui le dit : on se reconnecte, puis on recommence. Celui qui n'a pas de second facteur
 redonne son mot de passe. Corriger soi-même son adresse ou son téléphone n'est pas un geste sensible. Chaque ligne a son
@@ -1521,7 +1522,7 @@ n'existe.
 | SEC-007, pièce retirée et nom corrigé | commande du serveur, aucune route ; flux de la commande vers le stockage | fait : PRD, contrat (natures d'annonce), architecture § 9 bis, ADR 0069. La table du § 4 est à jour |
 | SEC-016, un seul moyen | `porteur` retiré | fait : contrat |
 | SEC-017, bornes | tout ce qui s'envoie est borné, et les pages | fait : contrat. Quatre chiffres fixés au [§ 5](#5-ce-que-chaque-test-doit-voir). Les refus 408, 413, 415, 429 et 503 des routes et le refus de quota au dépôt y sont aussi. Stories 0.2 et 0.7 |
-| SEC-018, gestes sensibles | `second_facteur_requis`, `code_recent_requis` ; comptable externe compris ; changer son courriel et rembourser un avoir aussi | fait : contrat, sur les quatorze routes du [§ 5](#5-ce-que-chaque-test-doit-voir), et gate ; ADR 0069 |
+| SEC-018, gestes sensibles | `second_facteur_requis`, `code_recent_requis` ; comptable externe compris ; changer son courriel et rembourser un avoir aussi | fait : contrat, sur les quinze routes du [§ 5](#5-ce-que-chaque-test-doit-voir), et gate ; ADR 0069 |
 | SEC-020, écrans de la maquette v2 | adresse d'un recommandé sans syndic, liste sans syndic suivant, commune entre homonymes, `a_poster` avec les lots | fait : modèle M6, M21, A5 et S4, PRD, matrice, contrat, ADR 0065. Lectures gardées par le PO |
 | SEC-001, SEC-007, preuve rompue | rang et date de l'entrée, ni type ni nom, la même réponse pour tous | fait : modèle A1, FR-041, contrat, ADR 0067. Pas éprouvé |
 | SEC-011, avoir rendu | autre compte : demande écrite et confirmation datée ; annonce `avoir_rendu` à chaque fois | fait : modèle C19, FR-034 et FR-046, contrat. Gardé par le PO |

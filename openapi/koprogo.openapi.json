@@ -738,6 +738,18 @@
                         }
                       ],
                       "avertissements": [],
+                      "mes_votes": [
+                        {
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "nom_acp": "Les Tilleuls",
+                          "assemblee": "0193f0a1-7c00-7000-8000-000000000010",
+                          "assemblee_du": "2027-03-12",
+                          "point": "0193f0a1-7c00-7000-8000-000000000011",
+                          "intitule": "Refaire la toiture",
+                          "choix": "pour",
+                          "garde_jusqu_au": "2027-08-12"
+                        }
+                      ],
                       "usages": [
                         {
                           "sorte": "identite",
@@ -770,8 +782,8 @@
                           "sorte": "assemblees",
                           "titre": "Mes présences, mes procurations et mes votes",
                           "usage": "Tenir l'assemblée et rédiger son procès-verbal, comme la loi le demande.",
-                          "lecteurs": "Les copropriétaires, et toute personne intéressée pour le registre des décisions.",
-                          "duree": "Procès-verbal : la vie de l'ACP (proposé). Vote de chacun : pas encore fixé.",
+                          "lecteurs": "Procès-verbal : les copropriétaires, et toute personne intéressée pour le registre des décisions. Votes notés, heures d'arrivée et de départ : la personne qui tient la séance, jusqu'au procès-verbal transmis. Ensuite, chacun son seul vote.",
+                          "duree": "Procès-verbal : la vie de l'ACP (proposé). Votes notés, heures d'arrivée et de départ : cinq mois après l'assemblée ; plus tard si le procès-verbal part plus tard, au plus douze mois. Si un litige attaque une décision de cette assemblée : jusqu'à un mois après sa fin.",
                           "base": "La loi (Code civil, article 3.87, §§ 10 et 12). Pour nommer un vote sans droit : un intérêt légitime, dire ce qui n'a pas compté. (proposé)",
                           "source": "De la personne qui tient la séance."
                         },
@@ -797,7 +809,7 @@
                           "sorte": "litiges",
                           "titre": "Un litige ou un jugement qui me concerne",
                           "usage": "Défendre l'ACP et informer les copropriétaires.",
-                          "lecteurs": "Les copropriétaires, sauf la partie adverse.",
+                          "lecteurs": "Les copropriétaires. La partie adverse lit le litige, sans ses pièces ni ses liens avec des factures. Le comptable externe ne le lit pas.",
                           "duree": "Jusqu'à la fin du litige, puis comme les pièces.",
                           "base": "La loi, pour informer les copropriétaires (Code civil, article 3.92, § 1er). Un intérêt légitime : défendre l'ACP. (proposé)",
                           "source": "Du syndic, ou d'un jugement."
@@ -898,6 +910,7 @@
                       "titres": [],
                       "consultations": [],
                       "avertissements": [],
+                      "mes_votes": [],
                       "apres_correction": [
                         {
                           "acp": "0193f0a1-7c00-7000-8000-000000000001",
@@ -951,8 +964,8 @@
                           "sorte": "assemblees",
                           "titre": "Mes présences, mes procurations et mes votes",
                           "usage": "Tenir l'assemblée et rédiger son procès-verbal, comme la loi le demande.",
-                          "lecteurs": "Les copropriétaires, et toute personne intéressée pour le registre des décisions.",
-                          "duree": "Procès-verbal : la vie de l'ACP (proposé). Vote de chacun : pas encore fixé.",
+                          "lecteurs": "Procès-verbal : les copropriétaires, et toute personne intéressée pour le registre des décisions. Votes notés, heures d'arrivée et de départ : la personne qui tient la séance, jusqu'au procès-verbal transmis. Ensuite, chacun son seul vote.",
+                          "duree": "Procès-verbal : la vie de l'ACP (proposé). Votes notés, heures d'arrivée et de départ : cinq mois après l'assemblée ; plus tard si le procès-verbal part plus tard, au plus douze mois. Si un litige attaque une décision de cette assemblée : jusqu'à un mois après sa fin.",
                           "base": "La loi (Code civil, article 3.87, §§ 10 et 12). Pour nommer un vote sans droit : un intérêt légitime, dire ce qui n'a pas compté. (proposé)",
                           "source": "De la personne qui tient la séance."
                         },
@@ -978,7 +991,7 @@
                           "sorte": "litiges",
                           "titre": "Un litige ou un jugement qui me concerne",
                           "usage": "Défendre l'ACP et informer les copropriétaires.",
-                          "lecteurs": "Les copropriétaires, sauf la partie adverse.",
+                          "lecteurs": "Les copropriétaires. La partie adverse lit le litige, sans ses pièces ni ses liens avec des factures. Le comptable externe ne le lit pas.",
                           "duree": "Jusqu'à la fin du litige, puis comme les pièces.",
                           "base": "La loi, pour informer les copropriétaires (Code civil, article 3.92, § 1er). Un intérêt légitime : défendre l'ACP. (proposé)",
                           "source": "Du syndic, ou d'un jugement."
@@ -1067,7 +1080,7 @@
                     }
                   },
                   "adresse_lue": {
-                    "summary": "Autre cas : Omar, dont l'adresse a servi à poster une convocation, sans syndic",
+                    "summary": "Autre cas : Omar, dont l'adresse a servi à poster une convocation, sans syndic. Un litige retient son vote",
                     "value": {
                       "personne": "0193f0a1-7c00-7000-8000-000000000033",
                       "nom": "Omar Exemple",
@@ -1087,6 +1100,17 @@
                         }
                       ],
                       "avertissements": [],
+                      "mes_votes": [
+                        {
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "nom_acp": "Les Tilleuls",
+                          "assemblee": "0193f0a1-7c00-7000-8000-000000000010",
+                          "assemblee_du": "2027-03-12",
+                          "point": "0193f0a1-7c00-7000-8000-000000000011",
+                          "choix": "contre",
+                          "retenu_par_un_litige": true
+                        }
+                      ],
                       "usages": [
                         {
                           "sorte": "identite",
@@ -1119,8 +1143,8 @@
                           "sorte": "assemblees",
                           "titre": "Mes présences, mes procurations et mes votes",
                           "usage": "Tenir l'assemblée et rédiger son procès-verbal, comme la loi le demande.",
-                          "lecteurs": "Les copropriétaires, et toute personne intéressée pour le registre des décisions.",
-                          "duree": "Procès-verbal : la vie de l'ACP (proposé). Vote de chacun : pas encore fixé.",
+                          "lecteurs": "Procès-verbal : les copropriétaires, et toute personne intéressée pour le registre des décisions. Votes notés, heures d'arrivée et de départ : la personne qui tient la séance, jusqu'au procès-verbal transmis. Ensuite, chacun son seul vote.",
+                          "duree": "Procès-verbal : la vie de l'ACP (proposé). Votes notés, heures d'arrivée et de départ : cinq mois après l'assemblée ; plus tard si le procès-verbal part plus tard, au plus douze mois. Si un litige attaque une décision de cette assemblée : jusqu'à un mois après sa fin.",
                           "base": "La loi (Code civil, article 3.87, §§ 10 et 12). Pour nommer un vote sans droit : un intérêt légitime, dire ce qui n'a pas compté. (proposé)",
                           "source": "De la personne qui tient la séance."
                         },
@@ -1146,7 +1170,7 @@
                           "sorte": "litiges",
                           "titre": "Un litige ou un jugement qui me concerne",
                           "usage": "Défendre l'ACP et informer les copropriétaires.",
-                          "lecteurs": "Les copropriétaires, sauf la partie adverse.",
+                          "lecteurs": "Les copropriétaires. La partie adverse lit le litige, sans ses pièces ni ses liens avec des factures. Le comptable externe ne le lit pas.",
                           "duree": "Jusqu'à la fin du litige, puis comme les pièces.",
                           "base": "La loi, pour informer les copropriétaires (Code civil, article 3.92, § 1er). Un intérêt légitime : défendre l'ACP. (proposé)",
                           "source": "Du syndic, ou d'un jugement."
@@ -1246,6 +1270,7 @@
                       "titres": [],
                       "consultations": [],
                       "avertissements": [],
+                      "mes_votes": [],
                       "usages": [
                         {
                           "sorte": "identite",
@@ -1278,8 +1303,8 @@
                           "sorte": "assemblees",
                           "titre": "Mes présences, mes procurations et mes votes",
                           "usage": "Tenir l'assemblée et rédiger son procès-verbal, comme la loi le demande.",
-                          "lecteurs": "Les copropriétaires, et toute personne intéressée pour le registre des décisions.",
-                          "duree": "Procès-verbal : la vie de l'ACP (proposé). Vote de chacun : pas encore fixé.",
+                          "lecteurs": "Procès-verbal : les copropriétaires, et toute personne intéressée pour le registre des décisions. Votes notés, heures d'arrivée et de départ : la personne qui tient la séance, jusqu'au procès-verbal transmis. Ensuite, chacun son seul vote.",
+                          "duree": "Procès-verbal : la vie de l'ACP (proposé). Votes notés, heures d'arrivée et de départ : cinq mois après l'assemblée ; plus tard si le procès-verbal part plus tard, au plus douze mois. Si un litige attaque une décision de cette assemblée : jusqu'à un mois après sa fin.",
                           "base": "La loi (Code civil, article 3.87, §§ 10 et 12). Pour nommer un vote sans droit : un intérêt légitime, dire ce qui n'a pas compté. (proposé)",
                           "source": "De la personne qui tient la séance."
                         },
@@ -1305,7 +1330,7 @@
                           "sorte": "litiges",
                           "titre": "Un litige ou un jugement qui me concerne",
                           "usage": "Défendre l'ACP et informer les copropriétaires.",
-                          "lecteurs": "Les copropriétaires, sauf la partie adverse.",
+                          "lecteurs": "Les copropriétaires. La partie adverse lit le litige, sans ses pièces ni ses liens avec des factures. Le comptable externe ne le lit pas.",
                           "duree": "Jusqu'à la fin du litige, puis comme les pièces.",
                           "base": "La loi, pour informer les copropriétaires (Code civil, article 3.92, § 1er). Un intérêt légitime : défendre l'ACP. (proposé)",
                           "source": "Du syndic, ou d'un jugement."
@@ -1445,6 +1470,18 @@
                           "lu_le": "2027-03-12T20:40:00+01:00"
                         }
                       ],
+                      "mes_votes": [
+                        {
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "nom_acp": "Les Tilleuls",
+                          "assemblee": "0193f0a1-7c00-7000-8000-000000000010",
+                          "assemblee_du": "2027-03-12",
+                          "point": "0193f0a1-7c00-7000-8000-000000000011",
+                          "intitule": "Refaire la toiture",
+                          "choix": "pour",
+                          "garde_jusqu_au": "2027-08-12"
+                        }
+                      ],
                       "usages": [
                         {
                           "sorte": "identite",
@@ -1477,8 +1514,8 @@
                           "sorte": "assemblees",
                           "titre": "Mes présences, mes procurations et mes votes",
                           "usage": "Tenir l'assemblée et rédiger son procès-verbal, comme la loi le demande.",
-                          "lecteurs": "Les copropriétaires, et toute personne intéressée pour le registre des décisions.",
-                          "duree": "Procès-verbal : la vie de l'ACP (proposé). Vote de chacun : pas encore fixé.",
+                          "lecteurs": "Procès-verbal : les copropriétaires, et toute personne intéressée pour le registre des décisions. Votes notés, heures d'arrivée et de départ : la personne qui tient la séance, jusqu'au procès-verbal transmis. Ensuite, chacun son seul vote.",
+                          "duree": "Procès-verbal : la vie de l'ACP (proposé). Votes notés, heures d'arrivée et de départ : cinq mois après l'assemblée ; plus tard si le procès-verbal part plus tard, au plus douze mois. Si un litige attaque une décision de cette assemblée : jusqu'à un mois après sa fin.",
                           "base": "La loi (Code civil, article 3.87, §§ 10 et 12). Pour nommer un vote sans droit : un intérêt légitime, dire ce qui n'a pas compté. (proposé)",
                           "source": "De la personne qui tient la séance."
                         },
@@ -1504,7 +1541,7 @@
                           "sorte": "litiges",
                           "titre": "Un litige ou un jugement qui me concerne",
                           "usage": "Défendre l'ACP et informer les copropriétaires.",
-                          "lecteurs": "Les copropriétaires, sauf la partie adverse.",
+                          "lecteurs": "Les copropriétaires. La partie adverse lit le litige, sans ses pièces ni ses liens avec des factures. Le comptable externe ne le lit pas.",
                           "duree": "Jusqu'à la fin du litige, puis comme les pièces.",
                           "base": "La loi, pour informer les copropriétaires (Code civil, article 3.92, § 1er). Un intérêt légitime : défendre l'ACP. (proposé)",
                           "source": "Du syndic, ou d'un jugement."
@@ -1621,7 +1658,7 @@
             "$ref": "#/components/responses/Indisponible"
           }
         },
-        "description": "La personne lit ses seules données, avec ou sans titre en cours. Si une correction des premiers titulaires l'a retirée d'un lot, « apres_correction » montre ce qu'elle a payé pour ce lot et son avoir (C8). « usages » dit, pour chaque sorte de données, à quoi elle sert, qui la lit, combien de temps elle est gardée, sur quelle base et d'où elle vient. « avertissements » montre ceux que la personne a lus avant de continuer. « droits » dit comment s'en servir et à qui se plaindre. Sans compte, on écrit au syndic, ou au contact de la page « À propos » (FR-045)."
+        "description": "La personne lit ses seules données, avec ou sans titre en cours. Si une correction des premiers titulaires l'a retirée d'un lot, « apres_correction » montre ce qu'elle a payé pour ce lot et son avoir (C8). « usages » dit, pour chaque sorte de données, à quoi elle sert, qui la lit, combien de temps elle est gardée, sur quelle base et d'où elle vient. « avertissements » montre ceux que la personne a lus avant de continuer. « mes_votes » montre son vote noté à chaque point, une fois le PV transmis, et jusqu'à quand il est gardé ; effacé, il n'est plus rendu (G17). « droits » dit comment s'en servir et à qui se plaindre. Sans compte, on écrit au syndic, ou au contact de la page « À propos » (FR-045)."
       }
     },
     "/api/v1/moi/coordonnees": {
@@ -11256,6 +11293,16 @@
                       "regle": "G17",
                       "champ": "heure_notee"
                     }
+                  },
+                  "votes_effaces": {
+                    "summary": "Les votes notés sont effacés",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "votes_effaces",
+                      "message": "Les votes notés de cette assemblée sont effacés depuis le 13 mars 2028.",
+                      "action": "Le résultat de chaque vote reste lisible. Il ne se corrige plus.",
+                      "regle": "G17"
+                    }
                   }
                 }
               }
@@ -11337,7 +11384,7 @@
             }
           }
         },
-        "description": "Avec « apercu » : lire l'effet d'une correction, le quorum et les votes touchés, sans rien inscrire. La même demande sans « apercu » l'inscrit. Une présence ou une heure se corrige à nouveau jusqu'au dépôt du PV signé (G17)."
+        "description": "Avec « apercu » : lire l'effet d'une correction, le quorum et les votes touchés, sans rien inscrire. La même demande sans « apercu » l'inscrit. Une présence ou une heure se corrige à nouveau jusqu'au dépôt du PV signé (G17). Les votes notés s'effacent cinq mois après l'assemblée, à la transmission du PV si elle vient plus tard, et au plus tard après douze mois sans PV transmis ; un litige qui attaque une décision de cette assemblée les retient. Ensuite, plus aucune présence ni aucune heure ne se note ou ne se corrige : « votes_effaces » (G17)."
       }
     },
     "/api/v1/acps/{acp}/assemblees/{assemblee}/points/{point}/vote": {
@@ -11347,7 +11394,7 @@
           "Assemblée"
         ],
         "summary": "Inscrire les votes et lire le résultat",
-        "description": "Un point d'information ne se vote pas : le vote est refusé (G4). Un envoi coupé se renvoie avec la même clé « Idempotency-Key » : les votes ne comptent qu'une fois, et la réponse est la même (FR-023).",
+        "description": "Un point d'information ne se vote pas : le vote est refusé (G4). Un envoi coupé se renvoie avec la même clé « Idempotency-Key » : les votes ne comptent qu'une fois, et la réponse est la même (FR-023). Les votes notés s'effacent cinq mois après l'assemblée, à la transmission du PV si elle vient plus tard, et au plus tard après douze mois sans PV transmis ; un litige qui attaque une décision de cette assemblée les retient. Ensuite, plus aucun vote ne se note ou ne se corrige : « votes_effaces » (G17).",
         "x-exigences": [
           "FR-008",
           "FR-023"
@@ -11586,6 +11633,16 @@
                       "regle": "G4",
                       "article": "3.87 § 2"
                     }
+                  },
+                  "votes_effaces": {
+                    "summary": "Les votes notés sont effacés",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "votes_effaces",
+                      "message": "Les votes notés de cette assemblée sont effacés depuis le 13 mars 2028.",
+                      "action": "Le résultat de chaque vote reste lisible. Il ne se corrige plus.",
+                      "regle": "G17"
+                    }
                   }
                 }
               }
@@ -11679,7 +11736,7 @@
           "FR-008",
           "FR-024"
         ],
-        "description": "La personne qui tient la séance rédige le PV, d'après les votes. Si le président a proclamé un autre résultat que le calcul, « proclames » le dit : les deux se lisent dans le PV et sur la décision, « adopté selon le PV » ou « refusé selon le PV ». Le calcul ne change pas. Une fois le PV signé déposé, les budgets, travaux, contrats et appels suivent le PV (G9).",
+        "description": "La personne qui tient la séance rédige le PV, d'après les votes. Si le président a proclamé un autre résultat que le calcul, « proclames » le dit : les deux se lisent dans le PV et sur la décision, « adopté selon le PV » ou « refusé selon le PV ». Le calcul ne change pas. Une fois le PV signé déposé, les budgets, travaux, contrats et appels suivent le PV (G9). Les votes notés s'effacent cinq mois après l'assemblée, à la transmission du PV si elle vient plus tard, et au plus tard après douze mois sans PV transmis ; un litige qui attaque une décision de cette assemblée les retient. Ensuite, aucun PV ne se tire plus des votes : « votes_effaces » (G17).",
         "requestBody": {
           "required": false,
           "content": {
@@ -11831,6 +11888,16 @@
                       "action": "Retirez-le.",
                       "regle": "G9",
                       "champ": "proclames"
+                    }
+                  },
+                  "votes_effaces": {
+                    "summary": "Les votes notés sont effacés",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "votes_effaces",
+                      "message": "Ce procès-verbal ne peut plus se tirer des votes : ils sont effacés depuis le 13 mars 2028.",
+                      "action": "Le résultat de chaque vote reste lisible dans l'assemblée.",
+                      "regle": "G17"
                     }
                   }
                 }
@@ -12148,7 +12215,7 @@
             }
           }
         },
-        "description": "Déposer le PV signé. « document » dit quel texte a été signé. Si une présence ou un vote a été corrigé depuis cette rédaction, ou si le PV a été rédigé de nouveau, le dépôt est refusé et rien n'est gardé : aucune signature ne passe d'un texte à l'autre. Une fois le PV signé déposé, aucune erreur de séance ne se corrige plus (G17)."
+        "description": "Déposer le PV signé. « document » dit quel texte a été signé. Si une présence ou un vote a été corrigé depuis cette rédaction, ou si le PV a été rédigé de nouveau, le dépôt est refusé et rien n'est gardé : aucune signature ne passe d'un texte à l'autre. Une fois le PV signé déposé, aucune erreur de séance ne se corrige plus (G17). Un PV rédigé avant l'effacement des votes notés se dépose encore après."
       }
     },
     "/api/v1/acps/{acp}/decisions": {
@@ -12536,18 +12603,44 @@
             }
           },
           "403": {
-            "description": "Le titre utilisé ne permet pas cette action.",
+            "description": "Le titre utilisé ne permet pas cette action, la personne est partie adverse, ou le code n'est pas assez récent pour remplacer un litige.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Seul le syndic inscrit une action en justice.",
-                  "action": "Demandez au syndic de le faire.",
-                  "regle": "C15",
-                  "article": "3.92 § 1er"
+                "examples": {
+                  "titre_insuffisant": {
+                    "summary": "Le titre ne permet pas cette action",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Seul le syndic inscrit une action en justice.",
+                      "action": "Demandez au syndic de le faire.",
+                      "regle": "C15",
+                      "article": "3.92 § 1er",
+                      "raison": "titre_insuffisant"
+                    }
+                  },
+                  "syndic_partie_adverse": {
+                    "summary": "Le syndic est partie adverse de ce litige, et y cite une charge ou le remplace",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "raison": "syndic_partie_adverse",
+                      "message": "Vous êtes partie adverse de ce litige.",
+                      "action": "Un autre syndic en fonction peut faire ce geste.",
+                      "regle": "C15"
+                    }
+                  },
+                  "code_recent": {
+                    "summary": "Un code de plus de quinze minutes, pour remplacer un litige",
+                    "value": {
+                      "code": "code_recent_requis",
+                      "raison": "code_recent",
+                      "message": "Remplacer un litige demande de confirmer que c'est bien vous. Rien n'est inscrit.",
+                      "action": "Reconnectez-vous avec votre code, puis recommencez.",
+                      "regle": "A5"
+                    }
+                  }
                 }
               }
             }
@@ -12699,6 +12792,17 @@
                       "regle": "C14",
                       "champ": "charges_retirees"
                     }
+                  },
+                  "decision_inconnue": {
+                    "summary": "Une décision inconnue, ou d'une autre ACP",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "decision_inconnue",
+                      "message": "Cette décision n'est pas dans cette ACP. Rien n'est inscrit.",
+                      "action": "Choisissez-la dans la liste.",
+                      "regle": "C15",
+                      "champ": "decisions_attaquees"
+                    }
                   }
                 }
               }
@@ -12796,6 +12900,9 @@
                       "nom": "Nadia Exemple"
                     },
                     "objet": "Annuler la décision « Refaire la toiture »",
+                    "decisions_attaquees": [
+                      "0193f0a1-7c00-7000-8000-000000000008"
+                    ],
                     "montant_centimes": 0,
                     "piece": "0193f0a1-7c00-7000-8000-000000000077"
                   }
@@ -12810,6 +12917,9 @@
                       "nom": "Nadia Exemple"
                     },
                     "objet": "Annuler la décision « Refaire la toiture »",
+                    "decisions_attaquees": [
+                      "0193f0a1-7c00-7000-8000-000000000008"
+                    ],
                     "montant_centimes": 0,
                     "piece": "0193f0a1-7c00-7000-8000-000000000077",
                     "remplace": "0193f0a1-7c00-7000-8000-000000014002"
@@ -12825,6 +12935,9 @@
                       "nom": "Nadia Exemple"
                     },
                     "objet": "Appel : annuler la décision « Refaire la toiture »",
+                    "decisions_attaquees": [
+                      "0193f0a1-7c00-7000-8000-000000000008"
+                    ],
                     "montant_centimes": 0,
                     "piece": "0193f0a1-7c00-7000-8000-000000000077",
                     "litige_d_avant": "0193f0a1-7c00-7000-8000-000000013006"
@@ -12840,6 +12953,9 @@
                       "nom": "Nadia Exemple"
                     },
                     "objet": "Annuler la décision « Refaire la toiture »",
+                    "decisions_attaquees": [
+                      "0193f0a1-7c00-7000-8000-000000000008"
+                    ],
                     "montant_centimes": 0,
                     "piece": "0193f0a1-7c00-7000-8000-000000000077",
                     "charges": [
@@ -12857,6 +12973,9 @@
                       "nom": "Nadia Exemple"
                     },
                     "objet": "Annuler la décision « Refaire la toiture »",
+                    "decisions_attaquees": [
+                      "0193f0a1-7c00-7000-8000-000000000008"
+                    ],
                     "montant_centimes": 0,
                     "piece": "0193f0a1-7c00-7000-8000-000000000077",
                     "remplace": "0193f0a1-7c00-7000-8000-000000014003",
@@ -12869,7 +12988,7 @@
             }
           }
         },
-        "description": "Le syndic seul. Trois formes : un litige, la fin sans jugement d'un litige, l'annulation d'une telle fin. Une fin se corrige par une nouvelle fin, avec « remplace » (A2). L'identifiant rendu est celui de l'acte inscrit ; pour une annulation, celui de la fin annulée. La fin d'un litige ne s'annonce pas. Un litige mal inscrit se corrige par un second, avec « remplace ». Un appel, une opposition ou un pourvoi est un nouveau litige, qui peut citer celui d'avant. Un litige d'une autre ACP : 404, comme inconnu (C15). Un litige cite les charges déjà validées qui en sont les frais, avec « charges », à l'inscription ou en remplaçant un premier. Une charge n'a qu'un litige à la fois, sauf un recours qui cite le premier ; deux gestes au même moment : le second est refusé. Si le litige est déjà jugé, les parts se corrigent aussitôt : les comptes ouverts se recalculent, et un exercice clos reçoit une écriture corrective (C14, C19). La réponse n'en dit rien."
+        "description": "Le syndic seul. Remplacer un litige est un geste sensible : il demande un code de moins de quinze minutes, aussi pour ajouter ou retirer une charge. Inscrire un litige, sa fin, ou corriger cette fin n'en demande pas (A5). Trois formes : un litige, la fin sans jugement d'un litige, l'annulation d'une telle fin. Une fin se corrige par une nouvelle fin, avec « remplace » (A2). L'identifiant rendu est celui de l'acte inscrit ; pour une annulation, celui de la fin annulée. La fin d'un litige ne s'annonce pas. Un litige mal inscrit se corrige par un second, avec « remplace ». Un appel, une opposition ou un pourvoi est un nouveau litige, qui peut citer celui d'avant. Un litige d'une autre ACP : 404, comme inconnu (C15). Un litige cite les charges déjà validées qui en sont les frais, avec « charges », à l'inscription ou en remplaçant un premier. Une charge n'a qu'un litige à la fois, sauf un recours qui cite le premier ; deux gestes au même moment : le second est refusé. Si le litige est déjà jugé, les parts se corrigent aussitôt : les comptes ouverts se recalculent, et un exercice clos reçoit une écriture corrective (C14, C19). La réponse n'en dit rien. Un syndic partie adverse, cité ou représentant d'une société citée, inscrit le litige sans charge, un recours sans charge et la fin sans jugement. Citer une charge ou remplacer ce litige lui est refusé, « syndic_partie_adverse », que le premier litige ou le second le cite. Les refus se jugent dans cet ordre : titre, droit de lire le litige, partie adverse, code récent, puis les charges. Aucune charge n'est lue avant (C15). Un litige qui attaque des décisions de l'assemblée les cite, avec « decisions_attaquees »."
       },
       "get": {
         "operationId": "get_acps_acp_litiges",
@@ -12914,6 +13033,9 @@
                           "identifiant": "0193f0a1-7c00-7000-8000-000000013005",
                           "role": "defendeur",
                           "objet": "Annuler la décision « Refaire la toiture »",
+                          "decisions_attaquees": [
+                            "0193f0a1-7c00-7000-8000-000000000008"
+                          ],
                           "montant_centimes": 0,
                           "issue": "termine_sans_jugement",
                           "fins": [
@@ -12951,6 +13073,9 @@
                           "identifiant": "0193f0a1-7c00-7000-8000-000000013005",
                           "role": "defendeur",
                           "objet": "Annuler la décision « Refaire la toiture »",
+                          "decisions_attaquees": [
+                            "0193f0a1-7c00-7000-8000-000000000008"
+                          ],
                           "montant_centimes": 0,
                           "issue": "termine_sans_jugement",
                           "fins": [
@@ -12981,6 +13106,9 @@
                           "identifiant": "0193f0a1-7c00-7000-8000-000000013006",
                           "role": "defendeur",
                           "objet": "Annuler la décision « Refaire la toiture »",
+                          "decisions_attaquees": [
+                            "0193f0a1-7c00-7000-8000-000000000008"
+                          ],
                           "montant_centimes": 0,
                           "issue": "non_fondee",
                           "fins": [
@@ -13076,6 +13204,9 @@
                           "identifiant": "0193f0a1-7c00-7000-8000-000000014002",
                           "role": "defendeur",
                           "objet": "Annuler la décision « Refaire la toiture »",
+                          "decisions_attaquees": [
+                            "0193f0a1-7c00-7000-8000-000000000008"
+                          ],
                           "montant_centimes": 0,
                           "etat": "remplace",
                           "dispenses_des_frais": [],
@@ -13089,6 +13220,9 @@
                           "identifiant": "0193f0a1-7c00-7000-8000-000000014003",
                           "role": "defendeur",
                           "objet": "Annuler la décision « Refaire la toiture »",
+                          "decisions_attaquees": [
+                            "0193f0a1-7c00-7000-8000-000000000008"
+                          ],
                           "montant_centimes": 0,
                           "etat": "en_vigueur",
                           "dispenses_des_frais": [],
@@ -13116,6 +13250,9 @@
                           "identifiant": "0193f0a1-7c00-7000-8000-000000013006",
                           "role": "defendeur",
                           "objet": "Annuler la décision « Refaire la toiture »",
+                          "decisions_attaquees": [
+                            "0193f0a1-7c00-7000-8000-000000000008"
+                          ],
                           "montant_centimes": 0,
                           "etat": "en_vigueur",
                           "dispenses_des_frais": [],
@@ -13145,6 +13282,9 @@
                           "identifiant": "0193f0a1-7c00-7000-8000-000000014004",
                           "role": "defendeur",
                           "objet": "Appel : annuler la décision « Refaire la toiture »",
+                          "decisions_attaquees": [
+                            "0193f0a1-7c00-7000-8000-000000000008"
+                          ],
                           "montant_centimes": 0,
                           "etat": "en_vigueur",
                           "dispenses_des_frais": [],
@@ -14329,6 +14469,16 @@
                       "action": "Un syndic en fonction, même provisoire, le fera. Il vous reste à remettre le dossier.",
                       "regle": "M2"
                     }
+                  },
+                  "syndic_partie_adverse": {
+                    "summary": "Le syndic est partie adverse du litige que cette facture cite",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "raison": "syndic_partie_adverse",
+                      "message": "Vous êtes partie adverse de ce litige.",
+                      "action": "Un autre syndic en fonction peut faire ce geste.",
+                      "regle": "C15"
+                    }
                   }
                 }
               }
@@ -14496,7 +14646,7 @@
             }
           }
         },
-        "description": "Une note de crédit a un montant négatif et cite la charge qu'elle corrige, dans « corrige ». Elle en garde la clé, la date et la période, et revient à qui avait porté cette charge, écriture corrective comprise, même si le lot est vendu ou l'exercice clos depuis (C13, C19). Sur un exercice clos, une note ou une charge tardive s'inscrit dans le plus ancien exercice ouvert. Une note sur une charge de la réserve remonte la réserve et ne va à personne. Un contrat remplacé ne fonde plus aucune charge (C11)."
+        "description": "Une note de crédit a un montant négatif et cite la charge qu'elle corrige, dans « corrige ». Elle en garde la clé, la date et la période, et revient à qui avait porté cette charge, écriture corrective comprise, même si le lot est vendu ou l'exercice clos depuis (C13, C19). Sur un exercice clos, une note ou une charge tardive s'inscrit dans le plus ancien exercice ouvert. Une note sur une charge de la réserve remonte la réserve et ne va à personne. Un contrat remplacé ne fonde plus aucune charge (C11). Une charge ne cite un litige que si le titre utilisé permet de le lire. Ordre des refus : le titre, puis le droit de lire le litige, « litige_inconnu », puis la partie adverse, « syndic_partie_adverse », puis le reste. Dans ces trois cas, aucun brouillon ne naît, et aucune autre charge n'est lue (C14, C15)."
       },
       "get": {
         "operationId": "get_acps_acp_charges",
@@ -20596,7 +20746,7 @@
           "Dossier"
         ],
         "summary": "Lire les annonces",
-        "description": "L'exemple est la lecture d'un membre du conseil. Une annonce à une seule personne, « courriel_modifie » par exemple, n'est rendue qu'à elle, et au syndic et au conseil, qui la postent. Chaque ACP où elle a un titre a la sienne (S4).",
+        "description": "L'exemple est la lecture d'un membre du conseil. Une annonce à une seule personne, « courriel_modifie » par exemple, n'est rendue qu'à elle, et au syndic et au conseil, qui la postent. Chaque ACP où elle a un titre a la sienne (S4). Exception : « pv_pas_transmis » n'est rendue qu'à la personne qu'elle prévient (G17).",
         "x-exigences": [
           "FR-046"
         ],
@@ -20894,6 +21044,22 @@
                           "texte": "La décision « Refaire la toiture », prise le 12 mars 2027, reprend son effet, selon un jugement du 2 mars 2028.",
                           "courriel": "envoye",
                           "en_tete": false
+                        }
+                      ]
+                    }
+                  },
+                  "pv_pas_transmis": {
+                    "summary": "Autre cas : lu par Bruno, qui a tenu la séance. Son PV n'est pas transmis",
+                    "value": {
+                      "elements": [
+                        {
+                          "le": "2028-02-12T00:05:00+01:00",
+                          "nature": "pv_pas_transmis",
+                          "texte": "Le procès-verbal de l'assemblée du 12 mars 2027 n'est pas transmis. Les votes notés s'effacent le 13 mars 2028. Après, ce procès-verbal ne pourra plus se tirer des votes.",
+                          "courriel": "envoye",
+                          "en_tete": true,
+                          "en_tete_jusqu_au": "2028-03-12",
+                          "objet": "0193f0a1-7c00-7000-8000-000000000010"
                         }
                       ]
                     }
@@ -24856,7 +25022,7 @@
         "name": "Idempotency-Key",
         "in": "header",
         "required": true,
-        "description": "Une clé par geste, tirée par l'écran et gardée jusqu'à la réponse. Même clé, même demande : le même résultat, code et identifiant, et rien n'est inscrit de plus. Le serveur vérifie d'abord l'accès, puis compose la réponse avec ce que la personne peut lire à ce moment, jamais plus. Elle peut donc être plus courte que la première. Même clé, autre demande : refusée. « avertissement_lu » ne compte pas dans la comparaison, ni l'ordre des champs. Un avertissement à lire n'inscrit rien et n'use pas la clé.",
+        "description": "Une clé par geste, tirée par l'écran et gardée jusqu'à la réponse. Même clé, même demande : le même résultat, code et identifiant, et rien n'est inscrit de plus. Le serveur vérifie d'abord l'accès, puis compose la réponse avec ce que la personne peut lire à ce moment, jamais plus. Elle peut donc être plus courte que la première. Même clé, autre demande : refusée. « avertissement_lu » ne compte pas dans la comparaison, ni l'ordre des champs. Un avertissement à lire n'inscrit rien et n'use pas la clé. Une clé se rejoue pendant trente jours. Ensuite, le serveur l'a oubliée : l'écran relit l'acte et tire une clé neuve.",
         "schema": {
           "type": "string",
           "format": "uuid"
@@ -25045,6 +25211,7 @@
             "correction_hors_des_dates",
             "courriel_deja_pris",
             "dans_l_ordre",
+            "decision_inconnue",
             "deja_remise",
             "dette_d_un_autre_lot",
             "dette_deja_eteinte",
@@ -25080,7 +25247,8 @@
             "reprise_absente",
             "titre_deja_inscrit",
             "titulaires_differents",
-            "vente_pas_confirmee"
+            "vente_pas_confirmee",
+            "votes_effaces"
           ],
           "5": [
             "acte_par_la_meme_personne",
@@ -25108,6 +25276,7 @@
             "quota",
             "reserve",
             "second_facteur_requis",
+            "syndic_partie_adverse",
             "titre_par_une_seule_personne",
             "titre_pour_soi",
             "titre_prepare_par_la_meme_personne",
@@ -25659,6 +25828,7 @@
           "titres",
           "consultations",
           "avertissements",
+          "mes_votes",
           "usages",
           "droits"
         ],
@@ -25693,6 +25863,13 @@
               "$ref": "#/components/schemas/MonAvertissement"
             },
             "description": "Les avertissements que j'ai lus avant de continuer, du plus ancien au plus récent. Vide s'il n'y en a pas : l'écran le dit. Jamais ceux d'une autre personne."
+          },
+          "mes_votes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonVote"
+            },
+            "description": "Mes votes notés, du plus ancien au plus récent, une fois le PV transmis. Vide s'il n'y en a pas, ou s'ils sont effacés : la page ne dit pas lequel des deux. Jamais le vote d'une autre personne."
           },
           "apres_correction": {
             "type": "array",
@@ -28026,7 +28203,7 @@
             "items": {
               "$ref": "#/components/schemas/AncienResultat"
             },
-            "description": "Les résultats corrigés, le plus récent d'abord. Montré à la personne qui tient la séance, jusqu'au PV transmis (G17). Absent ensuite, et pour tout autre lecteur."
+            "description": "Les résultats corrigés, le plus récent d'abord. Montré à la personne qui tient la séance, jusqu'au PV transmis (G17). Absent ensuite, et pour tout autre lecteur. Effacé avec les votes notés."
           },
           "avertissements": {
             "type": "array",
@@ -28243,7 +28420,7 @@
             "items": {
               "$ref": "#/components/schemas/PresenceNotee"
             },
-            "description": "Avant le PV transmis, montrées à qui tient la séance ou contrôle."
+            "description": "Avant le PV transmis, montrées à qui tient la séance ou contrôle. Les heures d'arrivée et de départ s'effacent avec les votes notés (G17)."
           },
           "bulletins_fermes": {
             "type": "boolean",
@@ -29083,14 +29260,14 @@
             "items": {
               "$ref": "#/components/schemas/BulletinNote"
             },
-            "description": "Les votes notés, montrés à la seule personne qui tient la séance, jusqu'au PV transmis, pour corriger une erreur (G17). Absents ensuite, pour tous : « bulletins_fermes » de l'assemblée le dit."
+            "description": "Les votes notés, montrés à la seule personne qui tient la séance, jusqu'au PV transmis, pour corriger une erreur (G17). Absents ensuite, pour tous : « bulletins_fermes » de l'assemblée le dit. Absents aussi une fois effacés, à toute date de lecture."
           },
           "nommes": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/VoixNommee"
             },
-            "description": "Qui a voté contre ou s'est abstenu, tel que le PV le dit (G12). Montré à partir du PV transmis, à qui peut le lire. Jamais qui a voté pour."
+            "description": "Qui a voté contre ou s'est abstenu, tel que le PV le dit (G12). Montré à partir du PV transmis, à qui peut le lire. Jamais qui a voté pour. Après le PV transmis, lu dans le PV : l'effacement des votes notés n'y change rien (G17)."
           },
           "mon_vote": {
             "type": "string",
@@ -29101,7 +29278,7 @@
               "blanc_ou_nul"
             ],
             "example": "pour",
-            "description": "Le vote noté à mon nom, même donné par mon mandataire. Montré à partir du PV transmis, à ce seul copropriétaire, jamais à un autre, ni pendant un dépannage (G12)."
+            "description": "Le vote noté à mon nom, même donné par mon mandataire. Montré à partir du PV transmis, à ce seul copropriétaire, jamais à un autre, ni pendant un dépannage (G12). Absent une fois les votes notés effacés, à toute date de lecture (G17)."
           },
           "avertissements": {
             "type": "array",
@@ -29115,7 +29292,7 @@
             "items": {
               "$ref": "#/components/schemas/VoixSansDroit"
             },
-            "description": "Les votes notés sans droit de vote sur ce point. Leurs voix ne comptent pas, et le PV les nomme à part (G11). Montré à la personne qui tient la séance, puis, à partir du PV transmis, à qui peut le lire. Absent s'il n'y en a pas."
+            "description": "Les votes notés sans droit de vote sur ce point. Leurs voix ne comptent pas, et le PV les nomme à part (G11). Montré à la personne qui tient la séance, puis, à partir du PV transmis, à qui peut le lire. Absent s'il n'y en a pas. Après le PV transmis, lu dans le PV, comme « nommes »."
           },
           "resultat_avec_ces_voix": {
             "type": "string",
@@ -29557,6 +29734,18 @@
             "minLength": 1,
             "maxLength": 200
           },
+          "decisions_attaquees": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 200,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-000000000008"
+            },
+            "description": "Facultatif : les décisions de l'assemblée que ce litige attaque, une ou plusieurs. Elles peuvent être d'assemblées différentes. Les citer n'annule rien : seul un jugement le fait (A7). Elles retiennent les votes notés de leur assemblée jusqu'à la fin du litige, plus un mois (G17). Absent : rien n'est refusé et aucun avertissement ne s'affiche ; l'écran montre une ligne sous le champ. Avec « remplace », la liste envoyée est entière : rien n'est repris du premier litige. Une décision inconnue ou d'une autre ACP : « decision_inconnue », avec les mêmes mots."
+          },
           "montant_centimes": {
             "type": "integer",
             "format": "int64",
@@ -29661,6 +29850,18 @@
           "objet": {
             "type": "string",
             "example": "Malfaçon en toiture"
+          },
+          "decisions_attaquees": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 200,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-000000000008"
+            },
+            "description": "Les décisions de l'assemblée que ce litige attaque. Absent s'il n'en cite pas. La partie adverse les lit aussi : elles sont au procès-verbal (C15)."
           },
           "montant_centimes": {
             "type": "integer",
@@ -32989,10 +33190,11 @@
               "avoir_rendu",
               "comptes_corriges",
               "fin_de_mandat_a_confirmer",
-              "decision_retablie"
+              "decision_retablie",
+              "pv_pas_transmis"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo, ou d'une assemblée tenue hors de KoproGo (A8). Le texte dit le jour de l'assemblée. « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit (A5). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. Exception : le retrait d'une pièce faite pour un litige n'est pas annoncé à sa partie adverse, et rien ne le dit ; celui d'une pièce commune l'est à tous (S5, C15). « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « litige » : à tous les copropriétaires, à l'inscription de l'action. Le texte ne dit jamais si une pièce existe. La fin sans jugement ne s'annonce pas (C15). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « avoir_rendu » : à la seule personne à qui un avoir est rendu, à chaque fois, même sans lot. Le texte dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en espèces. Ni montant, ni IBAN (C19). « mandat_bientot_echu » : nonante jours avant la fin du mandat de syndic, ou à l'inscription d'un mandat plus court, en tête jusqu'au dernier jour. Jamais si le suivant est déjà inscrit (M2). « mandat_echu » : le lendemain de la fin, s'il n'y a pas de suivant, en tête jusqu'à ce qu'un syndic soit en fonction (M2). Leur courriel ne nomme personne. « comptes_corriges » : une écriture corrective, à chaque personne qui y a une ligne, et à elle seule, même sans lot. Pour un procès, le texte ne dit jamais qu'une charge est liée à un litige, ni qu'elle l'était (C15, C19). « fin_de_mandat_a_confirmer » : à tous les copropriétaires, après deux jours d'attente, en tête jusqu'à la confirmation ou la fin du mandat (T10). « decision_retablie » : à tous les copropriétaires, quand une décision annulée ou réformée reprend son effet, par un jugement corrigé ou un recours. Jamais en tête (A7, C15)."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo, ou d'une assemblée tenue hors de KoproGo (A8). Le texte dit le jour de l'assemblée. « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit (A5). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. Exception : le retrait d'une pièce faite pour un litige n'est pas annoncé à sa partie adverse, et rien ne le dit ; celui d'une pièce commune l'est à tous (S5, C15). « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « litige » : à tous les copropriétaires, à l'inscription de l'action. Le texte ne dit jamais si une pièce existe. La fin sans jugement ne s'annonce pas (C15). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « avoir_rendu » : à la seule personne à qui un avoir est rendu, à chaque fois, même sans lot. Le texte dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en espèces. Ni montant, ni IBAN (C19). « mandat_bientot_echu » : nonante jours avant la fin du mandat de syndic, ou à l'inscription d'un mandat plus court, en tête jusqu'au dernier jour. Jamais si le suivant est déjà inscrit (M2). « mandat_echu » : le lendemain de la fin, s'il n'y a pas de suivant, en tête jusqu'à ce qu'un syndic soit en fonction (M2). Leur courriel ne nomme personne. « comptes_corriges » : une écriture corrective, à chaque personne qui y a une ligne, et à elle seule, même sans lot. Pour un procès, le texte ne dit jamais qu'une charge est liée à un litige, ni qu'elle l'était (C15, C19). « fin_de_mandat_a_confirmer » : à tous les copropriétaires, après deux jours d'attente, en tête jusqu'à la confirmation ou la fin du mandat (T10). « decision_retablie » : à tous les copropriétaires, quand une décision annulée ou réformée reprend son effet, par un jugement corrigé ou un recours. Jamais en tête (A7, C15). « pv_pas_transmis » : un mois avant l'effacement des votes notés, si le PV n'est pas transmis. À une seule personne : celle qui tient la séance ; si elle n'a plus de titre ce jour-là, le syndic en fonction ; à défaut, l'administratrice. Rendue à elle seule, ni au syndic ni au conseil, et sans « a_poster ». En tête jusqu'à la transmission du PV ou l'effacement. Aucune tant qu'un litige retient ces votes. Le texte ne dit aucun vote et n'ouvre aucune lecture (G17)."
           },
           "texte": {
             "type": "string",
@@ -34275,7 +34477,7 @@
             "items": {
               "$ref": "#/components/schemas/CorrectionNotee"
             },
-            "description": "Les valeurs corrigées, la plus récente d'abord. Montré à la personne qui tient la séance, jusqu'au PV transmis (G17). Absent ensuite, et pour tout autre lecteur."
+            "description": "Les valeurs corrigées, la plus récente d'abord. Montré à la personne qui tient la séance, jusqu'au PV transmis (G17). Absent ensuite, et pour tout autre lecteur. Effacé avec les votes notés."
           }
         }
       },
@@ -38521,6 +38723,84 @@
             "description": "« sans quorum », « adopté selon le PV », ou les deux. Absent s'il n'y a rien à dire."
           }
         }
+      },
+      "MonVote": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Mon vote noté à un point, même donné par mon mandataire. Montré à moi seul, une fois le PV transmis, tant qu'il est gardé (G12, G17). Soit « garde_jusqu_au », soit « retenu_par_un_litige », jamais les deux.",
+        "required": [
+          "acp",
+          "nom_acp",
+          "assemblee",
+          "assemblee_du",
+          "point",
+          "choix"
+        ],
+        "properties": {
+          "acp": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000001"
+          },
+          "nom_acp": {
+            "type": "string",
+            "example": "Les Tilleuls"
+          },
+          "assemblee": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000010"
+          },
+          "assemblee_du": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-03-12"
+          },
+          "point": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000000011"
+          },
+          "intitule": {
+            "type": "string",
+            "example": "Refaire la toiture",
+            "description": "Le nom du point. Présent seulement si mon titre ouvre cette assemblée aujourd'hui, avec la même règle que pour l'ouvrir."
+          },
+          "choix": {
+            "type": "string",
+            "enum": [
+              "pour",
+              "contre",
+              "abstention",
+              "blanc_ou_nul"
+            ],
+            "example": "pour"
+          },
+          "garde_jusqu_au": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-08-12",
+            "description": "Le dernier jour où ce vote est gardé, compris. Il s'efface le lendemain. Absent tant qu'un litige le retient."
+          },
+          "retenu_par_un_litige": {
+            "type": "boolean",
+            "const": true,
+            "example": true,
+            "description": "Un litige en cours attaque une décision de cette assemblée : ce vote reste jusqu'à un mois après sa fin. Toujours vrai. Absent sinon."
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "garde_jusqu_au"
+            ]
+          },
+          {
+            "required": [
+              "retenu_par_un_litige"
+            ]
+          }
+        ]
       }
     },
     "responses": {

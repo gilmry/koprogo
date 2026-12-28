@@ -2310,8 +2310,8 @@ class Conception(unittest.TestCase):
         ):
             for faux in ("treize routes", "des routes"):
                 with self.subTest(quoi=quoi, faux=faux):
-                    self.assertIn("quatorze routes", texte)
-                    vus = self.sensibles(**{quoi: texte.replace("quatorze routes", faux)})
+                    self.assertIn("quinze routes", texte)
+                    vus = self.sensibles(**{quoi: texte.replace("quinze routes", faux)})
                     self.vu(vus, f"{nom} : ")
 
     def op(self, route):
@@ -2319,13 +2319,129 @@ class Conception(unittest.TestCase):
 
     def test_geste_sensible_sans_son_refus(self):
         routes = sorted({r for rs in v.GESTES_SENSIBLES.values() for r in rs})
-        self.assertEqual(len(routes), 14)
+        self.assertEqual(len(routes), 15)
         for route in routes:
             with self.subTest(route=route):
                 self.setUp()
                 contenu = self.op(route)["responses"]["403"]["content"]["application/json"]
                 del contenu["examples"]["code_recent"]
                 self.vu(self.sensibles(), f"{route} : exemple « code_recent » attendu (403)")
+
+    def test_code_recent_pour_un_seul_geste(self):
+        """A5 : remplacer un litige demande un code. L'inscrire, ou inscrire sa fin, n'en demande pas."""
+        route = "POST /acps/{acp}/litiges"
+
+        def dite(ancien, neuf):
+            op = self.op(route)
+            self.assertIn(ancien, op["description"])
+            op["description"] = op["description"].replace(ancien, neuf)
+
+        def refus(message):
+            contenu = self.op(route)["responses"]["403"]["content"]["application/json"]
+            contenu["examples"]["code_recent"]["value"]["message"] = message
+
+        for change, attendu in (
+            (lambda: dite("Remplacer un litige est", "Inscrire ou remplacer un litige est"), "et rien d'autre"),
+            (lambda: dite("Le syndic seul.", "Le syndic seul, avec un code de moins de quinze minutes."), "et rien d'autre"),
+            (lambda: dite(" n'en demande pas (A5)", " en demande un (A5)"), "ne dit pas « Inscrire un litige"),
+            (lambda: dite("sa fin, ou", "ou"), "ne dit pas « Inscrire un litige"),
+            (lambda: refus("Inscrire un litige demande un code."), "le refus du code nomme « Remplacer un litige »"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                self.assertEqual(self.sensibles(), [])
+                change()
+                self.vu(self.sensibles(), attendu)
+
+    def test_partie_adverse_mal_refusee(self):
+        """C15 : la même phrase sur les deux routes, avant toute lecture des charges."""
+        for route, debut, milieu in (
+            ("POST /acps/{acp}/litiges", "titre, ", "partie adverse, code"),
+            ("POST /acps/{acp}/charges", "le titre, ", "puis la partie adverse"),
+        ):
+            refus = lambda r=route: self.exemple(r, "403", "syndic_partie_adverse")  # noqa: E731
+
+            def dite(ancien, neuf, r=route):
+                op = self.op(r)
+                self.assertIn(ancien, op["description"])
+                op["description"] = op["description"].replace(ancien, neuf)
+
+            for change, attendu in (
+                (lambda: refus().update(message="Vous êtes cité."), "« Vous êtes partie adverse"),
+                (lambda: refus().update(action="Retirez la facture."), "« Vous êtes partie adverse"),
+                (lambda: refus().update(champ="charges"), "le refus ne nomme aucun champ"),
+                (lambda: dite(milieu, "x"), "l'ordre des refus : "),
+                (lambda: dite(debut, ""), "l'ordre des refus : "),
+            ):
+                with self.subTest(route=route, attendu=attendu):
+                    self.setUp()
+                    change()
+                    self.vu(self.exemples(), attendu)
+        self.setUp()
+        autre = self.modele.replace("Vous êtes partie", "Vous êtes, partie")
+        self.vu(list(v.partie_adverse_mal_refusee(self.api, autre)), "la phrase n'est plus celle du modèle")
+
+    def test_decisions_attaquees_mal_dites(self):
+        """C15, G17 : facultative, bornée, lue par tous ceux qui lisent le litige."""
+        schemas = lambda nom: self.api["components"]["schemas"][nom]  # noqa: E731
+        lue = lambda: self.exemple("GET /acps/{acp}/litiges", "200", "partie_adverse")["elements"][0]  # noqa: E731
+        for change, attendu in (
+            (lambda: schemas("LitigeDemande")["properties"].pop("decisions_attaquees"), "schéma LitigeDemande : "),
+            (lambda: schemas("Litige")["properties"]["decisions_attaquees"].pop("maxItems"), "schéma Litige : "),
+            (lambda: schemas("LitigeDemande")["required"].append("decisions_attaquees"), "exigé : ne pas la citer"),
+            (lambda: lue().pop("decisions_attaquees"), "se lit comme pour les autres"),
+            (lambda: lue().update(decisions_attaquees=["autre"]), "se lit comme pour les autres"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                self.assertEqual([], list(v.decisions_attaquees_mal_dites(self.api)))
+                change()
+                self.vu(list(v.decisions_attaquees_mal_dites(self.api)), attendu)
+
+    def test_mois_apres(self):
+        """G17 : si le jour manque dans le mois d'arrivée, c'est le dernier jour de ce mois."""
+        for jour, nombre, attendu in (
+            ("2027-03-12", 5, "2027-08-12"),
+            ("2027-09-30", 5, "2028-02-29"),
+            ("2027-07-31", 5, "2027-12-31"),
+            ("2027-03-12", 12, "2028-03-12"),
+        ):
+            self.assertEqual(str(v.mois_apres(v.date.fromisoformat(jour), nombre)), attendu)
+
+    def test_fin_des_votes_mal_dite(self):
+        """G17, FR-045 : l'annonce du modèle, à une personne ; mes votes, avec leur fin."""
+        annonce = lambda: self.lu("nature", lambda x: x["nature"] == "pv_pas_transmis")  # noqa: E731
+        vote = lambda: self.lu("garde_jusqu_au")  # noqa: E731
+        retenu = lambda: self.lu("retenu_par_un_litige")  # noqa: E731
+        usage = lambda sorte: self.lu("sorte", lambda x: x["sorte"] == sorte)  # noqa: E731
+        nature = lambda: self.api["components"]["schemas"]["Annonce"]["properties"]["nature"]  # noqa: E731
+
+        def dite(ancien, neuf):
+            debut, marque, fin = nature()["description"].partition("« pv_pas_transmis »")
+            self.assertIn(ancien, fin)
+            nature()["description"] = debut + marque + fin.replace(ancien, neuf)
+
+        for change, attendu in (
+            (lambda: annonce().update(texte="Le PV manque."), "le texte n'est pas celui du modèle"),
+            (lambda: annonce().update(a_poster=[]), "jamais à poster par d'autres"),
+            (lambda: annonce().update(en_tete=False), "jusqu'à la veille de l'effacement"),
+            (lambda: annonce().update(en_tete_jusqu_au="2028-03-13"), "jusqu'à la veille de l'effacement"),
+            (lambda: dite("tient la séance", "préside"), "à défaut le syndic, à défaut l'administratrice"),
+            (lambda: dite("le syndic en fonction", "le conseil"), "à défaut le syndic, à défaut l'administratrice"),
+            (lambda: vote().update(garde_jusqu_au="2027-08-11"), "cinq mois au moins"),
+            (lambda: vote().pop("garde_jusqu_au"), "un vote dit sa fin, ou le litige"),
+            (lambda: retenu().update(garde_jusqu_au="2027-08-12"), "un vote dit sa fin, ou le litige"),
+            (lambda: usage("assemblees").update(duree="La vie de l'ACP."), "lecteurs et durée à part"),
+            (lambda: usage("assemblees").update(lecteurs="Les copropriétaires."), "lecteurs et durée à part"),
+            (lambda: usage("litiges").update(lecteurs="Les copropriétaires."), "lisent d'un litige"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                self.assertEqual([], list(v.fin_des_votes_mal_dite(self.api, self.modele)))
+                change()
+                self.vu(list(v.fin_des_votes_mal_dite(self.api, self.modele)), attendu)
+        self.setUp()
+        self.vu(list(v.fin_des_votes_mal_dite(self.api, "")), "est introuvable")
 
     def test_geste_sensible_avec_un_autre_code(self):
         contenu = self.op("POST /depannages")["responses"]["403"]["content"]["application/json"]
@@ -2733,6 +2849,11 @@ class Conception(unittest.TestCase):
             (litige, {**base, "charges": [un, un]}, False),
             (litige, {**base, "charges_retirees": [un]}, False),
             (litige, {**base, "charges_retirees": [un], "remplace": un}, True),
+            (litige, {k: x for k, x in base.items() if k != "decisions_attaquees"}, True),
+            (litige, {**base, "decisions_attaquees": [un, piece["piece"]]}, True),
+            (litige, {**base, "decisions_attaquees": []}, False),
+            (litige, {**base, "decisions_attaquees": [un, un]}, False),
+            (litige, {**base, "decisions_attaquees": [f"{un[:-3]}{n:03}" for n in range(201)]}, False),
         ):
             with self.subTest(demande=demande):
                 self.assertEqual(schema.is_valid(demande), bon)

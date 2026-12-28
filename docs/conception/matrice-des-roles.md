@@ -220,14 +220,17 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Relire les votes** : la personne qui tient la séance relit les votes qu'elle a notés, jusqu'au PV
   transmis. Ensuite, chacun lit ce que dit le PV : qui a voté contre ou s'est abstenu. Chaque copropriétaire relit
   aussi son propre vote, même donné par son mandataire. Personne d'autre ne lit qui a voté pour, pas même en
-  dépannage (G12, G17).
+  dépannage (G12, G17). Ces lectures finissent quand les votes notés s'effacent, en général cinq mois après l'assemblée. Le PV et les résultats restent.
 - **Savoir à qui remettre le PV sur papier** : le syndic et le conseil voient le nom et le lot, sans adresse. Sans syndic, la
   personne qui a convoqué aussi, jusqu'au PV transmis, avec la même borne que les noms (S4, M21).
 - **Inscrire un jugement** : le syndic, ou l'administratrice. Elle désigne la décision par sa date et son
   rang, ou le litige par son numéro de rôle, sans lire ni l'un ni l'autre (A7). La réponse ne dit pas si le litige avait déjà une fin sans jugement (C15).
   Elle ne corrige qu'un jugement qu'elle a inscrit.
 - **Inscrire un litige** : qui l'inscrit peut aussi le corriger, par un second qui le remplace, et inscrire un recours (C15). Il y cite les charges du procès, ou
-  en retire (C14). Même route, même case.
+  en retire (C14). Même route, même case. Remplacer un litige demande un code récent, l'inscrire n'en demande pas (A5).
+  **Syndic partie adverse**, cité ou représentant d'une société citée : il inscrit le litige, un recours, une fin et un jugement, sans citer de charge. Il ne remplace
+  pas ce litige, et une charge qu'il encode ne le cite pas. Un autre syndic en fonction fait ces gestes (C15).
+  **Citer un litige en encodant une charge** : seulement sous un titre qui lit les litiges. Un délégué et le comptable externe reçoivent la réponse d'un litige inconnu (C14).
 - **Partiel, pour les litiges** : tous savent qu'un litige existe. La correspondance avec l'avocat reste cachée à la partie
   adverse, même membre du conseil, et sous tout autre titre. L'écran le dit à tous par une même phrase. La partie adverse lit la fin du litige et son jour, mais
   ni pièce, ni marque « sans pièce », ni trace d'avertissement : la réponse ne dit pas qu'une pièce existe ou manque (C15).
@@ -395,7 +398,7 @@ seule à dire qui la poste ; les autres documents y renvoient, et le gate la rel
 **Courriel ou adresse d'une fiche** : ces gestes demandent un motif et un code de moins de quinze minutes. Un geste change une
 seule chose. Une fois le compte ouvert, la personne seule change son courriel et son adresse, par `PUT /moi/coordonnees` (A5).
 
-**Code de moins de quinze minutes** : le titre ne suffit pas pour un geste sensible. La liste et ses quatorze routes sont dans
+**Code de moins de quinze minutes** : le titre ne suffit pas pour un geste sensible. La liste et ses quinze routes sont dans
 [sécurité, § 5](securite.md#5-ce-que-chaque-test-doit-voir).
 
 **Demander l'effacement** : avec un code récent. Réussi, il ferme aussitôt toutes les sessions de la personne ; ses liens, ses
@@ -473,6 +476,9 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la command
 | Elle lit les homonymes avant d'inscrire une personne | délégation du PO, 2026-12-27, A5 |
 | Elle lit une vente corrigée sans aucun montant, jusqu'à sa confirmation | délégation du PO, 2026-12-27, C8, S1 |
 | Une vente confirmée se corrige : le syndic constate, l'administratrice confirme | PO, 2026-12-27, pour l'écriture corrective ; délégation du PO pour le chemin, C8, C19 |
+| Remplacer un litige demande un code récent | délégation du PO, 2026-12-28, A5 |
+| Un syndic partie adverse d'un litige n'y cite aucune charge et ne le remplace pas | délégation du PO, 2026-12-28, C15 |
+| Relire les votes notés, et son propre vote, finit quand ils s'effacent | délégation du PO, 2026-12-28, G17 |
 | L'administratrice lit le PV signé qui nomme | PO, D7 |
 | La partie adverse ne lit rien de l'avocat, même membre du conseil | PO, D9 |
 | Une arrivée et une correction se notent comme un départ : route renommée | PO, D11 |
