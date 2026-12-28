@@ -5,6 +5,8 @@
   [niveaux de test](architecture.md#11-tests), [ADR 0072](../adr/0072-mutants-declares.md)
 - **Repris le 2026-12-27 par l'architecte sécurité** : protections neuves, défauts qui ne prouvaient rien, faiblesses à arbitrer ; puis avertissement à
   empreinte, titre préparé, remise incomplète, vos données et page « à propos » ; puis observations, lecture de séance, preuve et partie adverse
+- **Repris le 2026-12-28 par l'architecte sécurité** : fin d'un titre de syndic à deux, charges d'un procès, syndic partie adverse, litige corrigé, observations
+  effacées avec le PV. Une preuve retirée, `litige_retient_le_texte` : le modèle ne garde plus les observations pour un litige
 - **Suite** : le Veilleur mutants écrit le catalogue, le Scrum Master place les tests dans les stories, le Pentester essaie le reste
 
 **Pourquoi un fichier à part.** `securite.md` dit la règle et le cas à voir. Il dépasse déjà 1 200 lignes. Cette page dit où le test se joue, ce
@@ -303,7 +305,7 @@ L'empreinte sur le PV imprimé se prouve avec SEC-008.
 | `effacement_rejoue` | I | ni clé, ni courriel, ni empreinte de courriel | ne rejouer que la clé |
 | `sessions_et_liens_annules` | I | cookie, lien et jeton d'avant : refusés | n'annuler que les sessions |
 | `fins_de_titre_rejouees` | I | un titre clos après la sauvegarde l'est encore | sauter ce type de geste |
-| `observations_effacees_apres_restauration` | I | sauvegarde d'avant l'effacement : texte témoin absent avant que le serveur se dise prêt ; sauvegarde d'avant un litige : le jour est refait d'après le journal | retirer la marque avant l'étape du jour |
+| `observations_effacees_apres_restauration` | I | sauvegarde d'avant le PV transmis : texte témoin absent avant que le serveur se dise prêt ; PV jamais transmis, quatre mois passés : de même, par l'étape du jour ; journal rejoué deux fois : même état | retirer la marque avant l'étape du jour |
 
 **Hors du code** : journal gardé hors de la machine, clés gardées à part, essai de restauration daté. Sluis, à convenir.
 
@@ -355,13 +357,13 @@ sur le sien. À convenir.
 
 | Test | Niveau | Réussite | Défaut |
 |---|---|---|---|
-| `avertissement_rendu_d_abord` | C | sans `avertissement_lu`, sur chacune des vingt-cinq routes : l'avertissement et son empreinte, aucune ligne écrite, clé non usée | inscrire quand même |
+| `avertissement_rendu_d_abord` | C | sans `avertissement_lu`, sur chacune des vingt-six routes : l'avertissement et son empreinte, aucune ligne écrite, clé non usée | inscrire quand même |
 | `liste_calculee_par_le_serveur` | CU | un montant montré change entre les deux envois, puis la personne, l'objet et la demande, un essai chacun : l'avertissement est rendu de nouveau, et la trace ne garde que ce que le serveur a calculé | accepter toute empreinte présente, sans la comparer |
 | `refus_avant_avertissement` | CU | acte refusé **et** à avertir, sans `avertissement_lu` : le refus, jamais l'avertissement. De même pour une personne sans titre | chercher l'avertissement avant les règles |
 | `trace_avec_l_acte` | I | la trace échoue : l'acte n'existe pas | l'écrire après la transaction |
 | `situation_retiree_avec_son_cas` | CU | « procuration_en_trop » : retirée de la trace du résultat, lisible avec un autre cas ; il ne reste rien : l'avertissement entier est absent | trier sur la situation, sans le cas |
 
-Les noms des quatre premiers tests ne changent pas : la story 1.35 et le catalogue les citent. La liste des vingt-cinq routes se lit dans le contrat, pas dans le test.
+Les noms des quatre premiers tests ne changent pas : la story 1.35 et le catalogue les citent. La liste des vingt-six routes se lit dans le contrat, pas dans le test.
 Sur une route qui crée, `avertissement_rendu_d_abord` est joué deux fois par la même personne : la seconde demande, neuve, rend encore l'avertissement.
 Un fait déjà lu ne se tait que sur un objet qui existe, et la trace le garde.
 La trace est une table immuable de plus dans les tests de SEC-007. Détails : [§ 5](securite.md#un-avertissement-lu-et-sa-trace-sec-009-sec-010-sec-029).
@@ -398,8 +400,8 @@ SEC-001, 004, 014 et 017 ont déjà leurs cinq mutants. Ces défauts protègent 
 | `assemblee_sans_syndic_avertit` | R-M2 | CU | tenue sans syndic en fonction, ou convoquée par un syndic échu : avertissement, puis le titre est inscrit | inscrire sans avertir |
 | `preparation_sans_acces` | R-T10 | I | titre préparé d'après une décision « sans quorum » : aucune ligne pour la personne nommée | ouvrir l'accès à la préparation |
 | `deux_personnes_pour_ce_titre` | R-T10 | I | qui a préparé ne confirme pas, sous un autre titre non plus ; la base refuse aussi | comparer les titres au lieu des personnes |
-| `autre_nature_sans_titre` | R-T10 | CU | conseil, commissaire, délégation, révocation nés d'une telle décision : refusés, un essai chacun | ne regarder que la mention, pas la nature |
-| `syndic_en_place_garde_son_mandat` | R-T10 | CU | nouveau titre confirmé : le mandat en cours finit à son dernier jour, pas avant | clore l'ancien titre à la confirmation |
+| `autre_nature_sans_titre` | R-T10 | CU | conseil, commissaire, délégation nés d'une telle décision : refusés, « decision_sans_titre », un essai chacun | ne regarder que la mention, pas la nature |
+| `syndic_en_place_garde_son_mandat` | R-T10 | CU | un autre est élu, aucune décision ne révoque : le mandat en cours finit à son dernier jour, pas avant ; y mettre fin par l'assemblée : refusé, « sans_decision » | clore l'ancien titre à la confirmation du nouveau |
 | `remise_incomplete_retient` | R-A5 | I | remise déclarée, un élément sans explication : l'effacement est refusé ; dernier élément expliqué, il passe | libérer dès qu'une remise est déclarée |
 | `remise_incomplete_sans_relecture` | R-M3 | I | remise incomplète : ni pièce, ni nom de pièce ; la sorte de ce qui manque seulement | rouvrir la passation tant qu'elle est incomplète |
 | `donnees_de_soi_seulement` | FR-045 | I | mot témoin d'une autre personne absent de la réponse ; textes mot pour mot ceux du contrat, avec ou sans titre | chercher par le lot, sans la personne |
@@ -408,23 +410,58 @@ SEC-001, 004, 014 et 017 ont déjà leurs cinq mutants. Ces défauts protègent 
 | `noms_fermes_apres_trente_jours` | R-M21 | I | séance jamais ouverte : noms et liste à poster lus le trentième jour, plus rien le trente et unième ; séance ouverte : lus jusqu'au PV transmis | n'attendre que le PV transmis |
 | `assemblee_remplacee_n_ouvre_rien` | R-M21 | I | sans syndic, assemblée remplacée avant l'envoi : plus aucun nom par l'ancienne | garder l'accès tiré de l'ancienne |
 | `homonymes_montres_d_abord` | R-A5 | C | nom déjà porté : rien d'inscrit, les homonymes sont rendus ; confirmé, c'est inscrit avec sa trace | inscrire sans le dire |
-| `observations_fermees_au_pv` | R-G21 | I | qui tient la séance lit le texte ; PV transmis, plus personne, dépannage compris ; le champ manque | retirer la condition sur l'état du PV |
-| `observations_effacees_a_leur_jour` | R-G21 | I | PV jamais transmis, étape du jour pas passée : lu à 23 h 59 le dernier jour, heure de Bruxelles, plus à minuit ; puis l'étape supprime la ligne | ne pas comparer le jour à la lecture |
-| `litige_retient_le_texte` | R-G21 | CU | dernier jour : trois mois après le dépôt de la fin en vigueur, jamais avant les quatre mois ; plusieurs litiges, le plus tardif ; litige d'une autre assemblée, sans effet | compter du jour de l'acte, et non de son dépôt |
+| `observations_fermees_au_pv` | R-G21 | I | qui tient la séance lit le texte ; PV transmis : la ligne n'existe plus, dès la fin de cette transaction ; transmission en échec : la ligne est là, le PV n'est pas transmis | effacer après la transaction |
+| `observations_effacees_a_leur_jour` | R-G21 | I | PV jamais transmis, étape du jour pas passée : lu à 23 h 59 le dernier jour, heure de Bruxelles, plus à minuit ; puis l'étape supprime la ligne ; un litige en cours n'y change rien | ne pas comparer le jour à la lecture |
 | `temoin_d_observation_absent` | R-G21 | C | mot témoin noté : absent des journaux, annonces, courriels, export, PV et dossier remis | joindre le texte à l'export |
 | `sel_propre_a_chaque_acte` | R-A1 | CU | deux actes identiques, puis un acte et sa correction : empreintes différentes ; hasard en échec : rien n'est inscrit | tirer le sel une fois par ACP |
 | `sel_jamais_rendu` | R-A1 | C | sel lu en base, cherché dans chaque réponse, document, export et journal : absent | l'ajouter à la réponse de la preuve |
-| `rupture_dite_de_la_meme_facon` | R-A1 | I | montant, puis trace fermée au lecteur, changés en base : même forme de réponse, à la bonne entrée | nommer la partie touchée |
+| `rupture_dite_de_la_meme_facon` | R-A1 (SEC-007) | I | montant, puis trace fermée au lecteur, changés en base : la même réponse pour tous, rang et date de la bonne entrée, ni type, ni nom | ajouter le type de l'acte |
 | `empreinte_de_demande_avec_cle` | FR-005 | I | même demande dans deux ACP : deux empreintes gardées, aucune égale à un SHA-256 simple, aucune rendue ; coffre muet : 503, rien d'écrit | calculer l'empreinte sans la clé |
 | `partie_adverse_meme_forme` | R-C15 | C | litige, fin et jugement, avec puis sans pièces : même forme, sans champ de `x-partie-adverse`, sous chaque titre ; un autre copropriétaire lit la marque | rendre une liste vide |
-| `piece_d_une_fin_fermee` | R-C15 | I | pièce citée par une fin, déposée sans `litige` : absente de la liste, 404 ; un lecteur permis l'ouvre | ne suivre que le champ `litige` de la pièce |
+| `piece_d_une_fin_fermee` | R-C15 | I | pièce privée citée par une fin, déposée sans `litige` : absente de la liste, 404 ; un lecteur permis l'ouvre ; une pièce déjà commune reste ouverte à tous, sans son lien | ne suivre que le champ `litige` de la pièce |
 | `partie_adverse_dans_chaque_sortie` | R-C15 | I | passation, remise, export, réponse rejouée, date passée : les mêmes champs manquent | composer l'export sans la fonction commune |
 | `fin_et_jugement_ensemble` | R-C15 | I | deux connexions, dans les deux ordres : le jugement est en vigueur ; deux fins : une seule passe | lire l'état avant le verrou de l'ACP |
+| `fin_en_un_geste_revocation_avec_quorum` | R-T10 (SEC-014) | C | révocation, vote avec quorum, en un seul geste : 403, « titre_par_une_seule_personne » ; ni titre clos, ni fin préparée. En deux gestes, par deux personnes : accepté | laisser ce motif hors de la règle à deux |
+| `fin_en_un_geste_revocation_sans_quorum` | R-T10 (SEC-014) | C | révocation, décision « sans quorum », puis « adoptée selon le PV », en un seul geste : 403, « titre_par_une_seule_personne » ; ni titre clos, ni fin préparée. En deux gestes, par deux personnes : accepté | laisser ce motif hors de la règle à deux |
+| `fin_en_un_geste_jugement` | R-T10 (SEC-014) | C | jugement, en un seul geste : 403, « titre_par_une_seule_personne » ; ni titre clos, ni fin préparée. En deux gestes, par deux personnes : accepté | laisser ce motif hors de la règle à deux |
+| `fin_en_un_geste_demission` | R-T10 (SEC-014) | C | démission, en un seul geste : 403, « titre_par_une_seule_personne » ; ni titre clos, ni fin préparée. En deux gestes, par deux personnes : accepté | laisser ce motif hors de la règle à deux |
+| `fin_en_un_geste_deces` | R-T10 (SEC-014) | C | décès, en un seul geste : 403, « titre_par_une_seule_personne » ; ni titre clos, ni fin préparée. En deux gestes, par deux personnes : accepté | laisser ce motif hors de la règle à deux |
+| `fin_en_un_geste_dissolution` | R-T10 (SEC-014) | C | dissolution de la société, en un seul geste : 403, « titre_par_une_seule_personne » ; ni titre clos, ni fin préparée. En deux gestes, par deux personnes : accepté | laisser ce motif hors de la règle à deux |
+| `fin_en_un_geste_representant_parti` | R-T10 (SEC-014) | C | représentant qui quitte cette fonction, la société reste syndic, en un seul geste : 403, « titre_par_une_seule_personne » ; ni titre clos, ni fin préparée. En deux gestes, par deux personnes : accepté | laisser ce motif hors de la règle à deux |
+| `fin_en_un_geste_erreur_de_saisie` | R-T10 (SEC-014) | C | erreur de saisie, en un seul geste : 403, « titre_par_une_seule_personne » ; ni titre clos, ni fin préparée. En deux gestes, par deux personnes : accepté | laisser ce motif hors de la règle à deux |
+| `fin_confirmee_par_une_autre` | R-T10 (SEC-014) | CU | qui a préparé, tenu la séance, déposé le PV ou la requête, sous un autre titre aussi, un essai chacun : « titre_prepare_par_la_meme_personne » ; une quatrième personne confirme | comparer les titres au lieu des personnes |
+| `fin_confirmee_par_une_autre_en_base` | R-T10 (SEC-014) | I | la même personne dans les deux colonnes, écrite par le compte de l'application : refusée par la base | retirer la contrainte |
+| `syndic_en_place_et_elu_ne_confirment_pas` | R-T10 (SEC-014) | CU | syndic en place, personne élue à sa place, représentant de chacun, quatre essais : « titre_pour_soi » ; le syndic en place prépare sa propre fin, une autre la confirme | ne comparer que la personne du titre, sans la personne élue ni le représentant |
+| `rien_avant_la_confirmation` | R-T10 (SEC-003) | I | fin préparée : le syndic et sa déléguée agissent encore ; confirmée : jusqu'au dernier jour compris, heure de Bruxelles, puis « mandat_echu » | clore le titre à la préparation |
+| `fin_remplacee_non_confirmable` | R-T10 (SEC-009) | I | seconde préparation, puis confirmation de la première : 409 `etat_change` ; deux confirmations ensemble : une seule passe | lire l'état avant le verrou de l'ACP |
+| `syndic_du_juge_intouche` | R-T10 (SEC-014) | CU | syndic nommé par un juge, révoqué par l'assemblée, avec puis sans quorum : « seul_le_juge », titre inchangé ; par un jugement, à deux : accepté | ne pas lire d'où vient le titre |
+| `acp_sans_syndic_dite` | R-T10 (SEC-029) | C | sans remplaçant prêt, avant la préparation puis la confirmation : l'avertissement le dit ; remplaçant retiré entre-temps : il revient | ne pas compter les autres titres dans l'empreinte |
+| `fin_annoncee_et_passation_ouverte` | R-M3 (SEC-027) | I | confirmation : annonce et passation naissent avec elle ; écriture de la passation en échec : rien n'est confirmé ; erreur de saisie : aucune passation | ouvrir la passation après la transaction |
+| `representant_parti_retient` | R-A5 (SEC-009) | I | représentant parti, société encore syndic, dossier pas remis : effacement refusé, « dossier_a_remettre » ; remis au complet, il passe | ne chercher que les passations de la société |
+| `deces_dissolution_ne_retiennent_pas` | R-A5 (SEC-009) | I | décès, puis dissolution : passation ouverte, `remise_attendue` faux, aucune lecture de quatre-vingt-dix jours, effacement accepté | retenir pour toute passation non remise |
+| `pv_transmis_rejoue` | R-G21 (SEC-024) | I | assemblée avec, puis sans observation : une ligne « PV transmis » au journal chacune, de même forme ; rejouée sur une base d'avant le PV, le texte part | n'écrire la ligne que s'il y avait un texte |
+| `champs_haches_sans_confusion` | R-A1 (SEC-007) | U | deux découpages d'un même texte, puis champ vide et champ absent : empreintes différentes ; une entrée d'un ancien format se vérifie | coller les champs sans leur longueur |
+| `cle_des_empreintes_remplacee` | FR-005 (SEC-021) | I | clé remplacée au coffre : la demande d'avant se rejoue, même résultat, un seul acte ; autre contenu, même clé d'idempotence : refusé | comparer avec la clé du jour, sans lire la version |
+| `cle_des_empreintes_au_coffre` | FR-005 (SEC-015) | I | avec le jeton du serveur, sur un vrai coffre jetable : calculer passe ; lire, exporter ou supprimer cette clé, refusé | élargir la politique du coffre |
+| `litige_corrige_ferme_les_deux` | R-C15 (SEC-001) | I | partie adverse du premier seul, puis du second seul : aucun champ réservé, sur les deux litiges, leurs fins, jugements et pièces, à une date passée aussi | ne juger que le litige que l'on lit |
+| `syndic_partie_adverse_sans_charge` | R-C15 (SEC-014) | CU | syndic cité, puis représentant d'une société citée : litige avec charge, remplacement, ajout, retrait, charge qui cite le litige, recours avec charge, un essai chacun, refusés ; litige sans charge et jugement : acceptés ; un autre syndic en fonction fait tout | ne contrôler que l'inscription du litige |
+| `syndic_partie_adverse_meme_refus` | R-C15 (SEC-002) | C | charge validée, brouillon, déjà liée, inconnue : quatre réponses égales, mot pour mot ; cité par le premier litige seul, puis par le second seul : de même | lire les charges avant de juger la personne |
+| `litige_inconnu_sous_ce_titre` | R-T9 (SEC-002) | C | comptable externe, partie adverse ou non, puis déléguée, puis déléguée d'un syndic partie adverse : vrai litige, litige d'une autre ACP, identifiant au hasard, trois réponses égales, « litige_inconnu » ; aucun brouillon ne naît ; le syndic, lui, cite ce litige | juger la personne, et non le titre utilisé |
+| `charge_d_une_autre_acp_inconnue` | R-C14 (SEC-002) | C | un litige cite une charge inconnue, puis celle d'une autre ACP : même réponse, « charge_inconnue » | rendre une raison à part |
+| `charge_liee_une_seule_fois` | R-C14 (SEC-009) | I | deux litiges citent la même charge, à deux connexions : un seul passe, l'autre « charge_deja_liee » | lire les liens avant le verrou de l'ACP |
+| `lien_charge_litige_cache` | R-C14 (SEC-001) | C | zéro, une, trois charges liées, puis un lien retiré : même forme sur charge, part, pièce, écriture corrective, litige et export, pour la partie adverse et le comptable externe ; un autre copropriétaire lit le lien | oublier l'écriture corrective |
+| `piece_faite_pour_un_litige_404` | R-C15 (SEC-001) | C | partie adverse, par le lien direct : même réponse que pour un identifiant au hasard ; pièce retirée : ni annonce, ni courriel pour elle ; pièce commune retirée : prévenue comme tous | répondre qu'elle est réservée |
+| `piece_privee_meme_texte` | R-T9 (SEC-001) | C | charge ordinaire, charge d'un procès, remboursement, pour qui ne les ouvre pas : « Cette pièce est privée. Votre titre ne l'ouvre pas. », trace égale ; lien direct : 404 | un texte par raison |
 
-Pour les observations, la partie adverse et la séance, le cas permis se joue d'abord : une réponse vide pour tous passerait sinon. SEC-007, 015 et 021 ont déjà cinq
+**`R-T10 (SEC-014)`** : la ligne protège la règle du modèle, et cette exigence tombe avec elle. L'exigence a déjà ses cinq lignes, ou en garde une place : elle n'est donc pas
+comptée une fois de plus. La règle à deux personnes a une ligne par motif, car un motif oublié ne se voit pas dans les autres.
+
+Pour les observations, la partie adverse, les charges d'un procès et la séance, le cas permis se joue d'abord : une réponse vide pour tous passerait sinon. SEC-007, 015 et 021 ont déjà cinq
 lignes : le sel, le mot témoin et l'empreinte d'une demande protègent donc la règle ou l'exigence du produit. SEC-023, 024 et 029 en ont cinq maintenant.
 Détails : [séance](securite.md#ce-qui-se-lit-en-tenant-la-séance-sec-001-sec-003-sec-021-sec-023-sec-029), [observations](securite.md#les-observations-des-occupants-sec-007-sec-009-sec-015-sec-023-sec-024),
-[preuve](securite.md#la-preuve-sans-rendre-le-contenu-sec-007-sec-008-sec-015-sec-021), [litige](securite.md#un-litige-et-sa-partie-adverse-sec-001-sec-002-sec-009-sec-014-sec-021-sec-029).
+[preuve](securite.md#la-preuve-sans-rendre-le-contenu-sec-007-sec-008-sec-015-sec-021), [litige](securite.md#un-litige-et-sa-partie-adverse-sec-001-sec-002-sec-009-sec-014-sec-021-sec-029),
+[charges d'un procès](securite.md#les-charges-dun-procès-et-le-syndic-partie-adverse-sec-001-sec-002-sec-009-sec-014),
+[fin d'un titre de syndic](securite.md#fin-dun-titre-de-syndic-avant-son-terme-à-deux-sec-003-sec-009-sec-014-sec-018-sec-027-sec-029).
 
 **Hors du code**, pour les observations : la durée des sauvegardes, le journal gardé au moins aussi longtemps, et l'alerte si l'étape du jour échoue. Sluis, à convenir.
 
