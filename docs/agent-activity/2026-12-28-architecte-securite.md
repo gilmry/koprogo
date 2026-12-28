@@ -32,3 +32,12 @@
 - **À traiter après** : une fin annulée, puis une nouvelle fin. Le modèle ne dit pas si le mois part de la première ou de la nouvelle.
 - **Reste à d'autres** : stories (Scrum Master) et catalogue (Veilleur mutants).
 - **Pas fait** : maquette pas rejouée. Rien n'est poussé, rien n'est éprouvé : aucun code n'existe.
+
+## Votes gardés : mauvais litige, nouvelle fin, jour lu sur le litige
+
+- **Autorisé par** : la session principale. Base : `16e93017`. D'après G17, l'ADR 0071, quatorzième amendement, et l'ADR 0068, vingt-septième. Décidé par délégation du PO.
+- **`securite.md`** : nouvelle fin, jugement qui citait le mauvais litige, une ligne au plus par geste et par assemblée, `votes_retenus` et ses lecteurs, ligne d'information
+  sans état. Une ligne de menace de plus. Aucune exigence neuve : 30. Le point « à traiter après » de la passe d'avant est tranché : le mois part de la nouvelle fin.
+- **`preuves-securite.md`** : neuves, `jour_des_votes_de_ce_litige_seul` et `ligne_avant_jugement_sans_etat` (4.28). Complétées, `fin_corrigee_ne_prolonge_pas` (4.28) et
+  `votes_retenus_apres_restauration` (4.31).
+- **Pas fait** : stories, catalogue et maquette. Rien n'est poussé, rien n'est éprouvé : aucun code n'existe.
