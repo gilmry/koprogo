@@ -41,16 +41,20 @@ kit-origine: —
 ## Position courante
 
 - **Phase / étape** : A, conception, étape 5 : validation croisée, à rejouer.
-- **Dernière validation** : CONCERNS, sur `169e4f1c`. Le PASS du 2026-12-26 portait sur `fd08707e` et ne vaut plus. Depuis, les
-  remarques sont reprises par chaque rôle, et la fin des votes notés, la fin d'un mandat et les litiges sont réécrits.
+- **En pause depuis le 2026-12-28**, sur décision du PO. La reprise se fait depuis une autre machine : tout est sur la branche
+  `story/1046-stories`.
+- **Dernière validation** : CONCERNS, sur `09915cfd`. Sa réfutation R10 est corrigée depuis, et cinq décisions du PO sont entrées :
+  ces textes ne sont pas relus par le Validateur.
 - **L'accord pour le code n'est pas donné.** Il demande un accord écrit du PO, après la validation.
 - **La passe sécurité de Foyer est faite** : AppSec ([preuves](docs/conception/preuves-securite.md)), Pentester
   ([essais](docs/conception/tests-intrusion.md)) et Veilleur mutants ([catalogue](tests/mutants/catalogue.toml)), puis tri par
-  l'Architecte sécurité. Rien n'est joué : il n'y a pas de code.
-- **Durée estimée** : 155,5 jours de travail, 186,6 avec une réserve de 20 %. Le brief disait 38 à 75. Le PO verra les coupes possibles
-  avec le résultat de la validation.
+  l'Architecte sécurité. Elle est à compléter pour les trois droits du 2026-12-28. Rien n'est joué : il n'y a pas de code.
+- **Durée estimée** : 162,75 jours de travail, 195,3 avec une réserve de 20 %. Le brief disait 38 à 75, avec une alerte à 60. Le PO garde
+  tout le périmètre et le livre en [quatre étapes](docs/conception/stories/README.md#estimation).
 - **Gate rouge, attendu** : `maquette`. Sa trace est à rejouer, car le contrat et la matrice ont changé.
-- **Prochaine action attendue** : la validation croisée, puis la maquette. L'ADR 0072 et des amendements attendent la signature du PO.
+- **Prochaine action attendue**, dans l'ordre : Architecte sécurité (trois droits neufs, preuves manquantes, comptes), Testing engineer
+  (mutants et stories du 28 décembre), preuves à nommer dans cinq stories, puis validation croisée et maquette. L'ADR 0072 et des
+  amendements attendent la signature du PO.
 - **Rôle à jouer** : `pilote/roles/conception-bmad.md`
 
 ## Livrables de la phase A
@@ -66,19 +70,19 @@ kit-origine: —
 | [ADR 0063, reprise de l'ancien KoproGo](docs/adr/0063-reprise-de-l-ancien-koprogo.md) | signé le 2026-12-24 |
 | [Architecture](docs/conception/architecture.md) | texte du 2026-12-24 accepté, modifié depuis par délégation. Modifications acceptées par le PO comme base de travail le 2026-12-26. [Ce que l'accord couvre](docs/conception/architecture.md#ce-que-laccord-du-po-couvre) |
 | [Sécurité](docs/conception/securite.md) | proposée le 2026-12-24, complétée par délégation, acceptée par le PO comme base de travail le 2026-12-26. 30 exigences depuis le 2026-12-27 |
-| [Preuves de sécurité](docs/conception/preuves-securite.md) | AppSec, repris le 2026-12-28 : 231 preuves nommées pour les 30 exigences, chacune citée par une story. Aucune n'est jouée |
+| [Preuves de sécurité](docs/conception/preuves-securite.md) | AppSec, repris le 2026-12-28 : 231 preuves nommées pour les 30 exigences, chacune citée par une story. Aucune n'est jouée. Celles des dernières stories restent à y ajouter |
 | [Tests d'intrusion](docs/conception/tests-intrusion.md) | Pentester, repris le 2026-12-28 : 65 scénarios, dont 38 avant toute donnée réelle et 27 avant la release. Aucun n'est joué |
-| [Catalogue de mutants](tests/mutants/catalogue.toml) | Veilleur mutants, repris le 2026-12-28 : 362 mutants, tous prévus, chacun avec sa story. Aucun n'est joué. Les 13 derniers ne sont pas relus par le Testing engineer |
+| [Catalogue de mutants](tests/mutants/catalogue.toml) | Veilleur mutants, repris le 2026-12-28 : 464 mutants, tous prévus, chacun avec sa story. Aucun n'est joué. Les 52 derniers ne sont pas relus par le Testing engineer |
 | [Parcours](docs/conception/parcours.json) | treize, joués par le gate `conception` |
 | [ADR 0064 à 0071](docs/adr/README.md) | signés le 2026-12-24, puis amendés par délégation du PO. Amendements acceptés comme base de travail le 2026-12-26. Ceux des 27 et 28 décembre ne le sont pas encore, dont le troisième de l'ADR 0067 et le vingtième de l'ADR 0065 |
 | [ADR 0072, mutants déclarés](docs/adr/0072-mutants-declares.md) | proposé le 2026-12-27, réécrit le 2026-12-28, par délégation du PO. À signer. Le catalogue est écrit, pas le gate |
 | [Plan de gestion des vulnérabilités](docs/conception/plan-vulnerabilites.md) | proposé le 2026-12-27 : parts de l'architecte, de l'architecte sécurité, d'AppSec, du Pentester et du Veilleur mutants. Reste ce qui se convient avec Sluis et l'ASBL, avant la première recette |
-| [Protection des données](docs/conception/protection-des-donnees.md) | proposé par le DPO, accordé au modèle le 2026-12-28 : registre, responsables, projet d'analyse d'impact, information, droits, durées. À valider par un délégué qualifié. Treize questions à l'ASBL avant toute donnée réelle |
+| [Protection des données](docs/conception/protection-des-donnees.md) | proposé par le DPO, accordé au modèle le 2026-12-28 : registre, responsables, projet d'analyse d'impact, information, droits, durées. À valider par un délégué qualifié. Quatorze questions à l'ASBL avant toute donnée réelle |
 | [Fiche de conformité](docs/conception/conformite.md) | proposée le 2026-12-27 par le Veilleur réglementaire : textes applicables et à qui, niveau CyFun et pourquoi, calendrier. À valider par un professionnel. Sept choix attendent le PO |
 | [Pertinence des tests](docs/conception/pertinence-des-tests.md) | relu le 2026-12-28 par le Testing engineer : CONCERNS, plus rien de bloquant. 88 règles prouvées sur 103, aucune sans test, 13 lues à l'œil, 2 hors de la 0.1.0 |
 | [Matrice des rôles](docs/conception/matrice-des-roles.md) | validée le 2026-12-24, mise à jour ensuite. Vingt lectures et cinq précisions gardées par le PO le 2026-12-26. Reprise les 27 et 28 décembre |
-| [Epics et stories](docs/conception/stories/README.md) | 192 stories, reprises le 2026-12-28. Pas encore relues par le Validateur |
-| [Validation croisée](docs/conception/validation.md) | CONCERNS sur `169e4f1c`. À rejouer sur les textes du 2026-12-28 |
+| [Epics et stories](docs/conception/stories/README.md) | 202 stories, reprises le 2026-12-28. Pas encore relues par le Validateur |
+| [Validation croisée](docs/conception/validation.md) | CONCERNS sur `09915cfd`. À rejouer sur les textes écrits ensuite |
 | [Économie circulaire](docs/domaine/economie-circulaire.md), [comptabilité complète](docs/domaine/comptabilite-complete.md) | modélisées pour la suite, hors de la 0.1.0 |
 | [Vitrine](https://doc.koprogo.com/vitrine/) | v1 en ligne le 2026-12-24 (PR #1177), v2 le 2026-12-26 (PR #1179) |
 
@@ -97,8 +101,8 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 ### 🔴 En attente
 
 - **Point** : passer au code.
-  - **Question** : accord écrit. La [validation](docs/conception/validation.md) est à rejouer d'abord. Avec elle viendront les coupes possibles, et
-    où compiler le code et jouer les mutants.
+  - **Question** : accord écrit. La [validation](docs/conception/validation.md) est à rejouer d'abord. Avec elle viendra où
+    compiler le code et jouer les mutants.
 
 - **Point** : [ADR 0072](docs/adr/0072-mutants-declares.md), mutants déclarés.
   - **Question** : le signer, le changer ou le refuser. Il est proposé.
@@ -155,6 +159,13 @@ stories, matrice des rôles, parcours, calculs des exemples, montants des docume
 | Effacement demandé par un syndic sortant : mandat échu, révoqué ou démissionnaire (A5) | Attend la remise du dossier. À confirmer par l'ASBL avant toute donnée réelle | @gilmry | 2026-12-27 |
 | KoproGo ne bloque rien, il obéit | Cinq cas de refus seulement : agir sans titre ; modifier un acte validé ; données personnelles ; saisie impossible ; protéger les comptes, l'argent et le service. Partout ailleurs, il avertit une fois, garde la trace et exécute. Remplace les trois niveaux | @gilmry | 2026-12-27 |
 | Syndic élu « selon le PV » ou sans quorum | Il reçoit son titre, avec avertissement et seconde administratrice. Une telle décision peut aussi mettre fin au mandat du syndic en place, jamais à celui d'un syndic nommé par un juge | @gilmry | 2026-12-27 |
+| Périmètre de la 0.1.0 | Tout est gardé, livré en quatre étapes. Ce n'est pas l'accord pour le code | @gilmry | 2026-12-28 |
+| Trace des corrections de séance (D11, G17) | S'efface en même temps que les votes notés | @gilmry | 2026-12-28 |
+| Lettre de démission et acte de décès (T10, S1) | La seconde administratrice lit cette pièce jusqu'à sa confirmation, avec trace | @gilmry | 2026-12-28 |
+| Plafond de dépannages | Non. Les règles du dépannage ne changent pas | @gilmry | 2026-12-28 |
+| Devis unique sans motif (C12) | S'inscrit après un avertissement, avec « motif non donné ». Remplace une partie de D14 | @gilmry | 2026-12-28 |
+| PV signé d'une séance convoquée sans syndic (M21) | Le syndic en fonction le dépose quand la personne qui a convoqué ne le peut plus, sans lire aucun vote | @gilmry | 2026-12-28 |
+| Jugement inscrit par un syndic partie au procès (C15) | Sans effet avant l'accord d'une administratrice qui lit ce jugement | @gilmry | 2026-12-28 |
 
 ### 🟡 Tranchés par délégation du PO
 
@@ -261,3 +272,6 @@ lectures, qu'il a gardées. Cinq autres sont venus après, de « Mandataire d'un
   `169e4f1c` : CONCERNS.
 - 2026-12-28 : remarques reprises par chaque rôle. Fin d'un mandat, litiges, fin des votes notés et séance sans syndic réécrits. 192 stories,
   231 preuves, 65 scénarios d'intrusion, 362 mutants. Il reste la validation, la maquette, puis l'accord du PO.
+- 2026-12-28 : validation croisée sur `09915cfd` : CONCERNS, réfutation R10, corrigée ensuite. Le PO garde tout le périmètre et rend cinq décisions
+  sur les règles. Modèle, PRD, matrice, contrat, stories, mutants et protection des données repris : 202 stories, 464 mutants. Travaux en
+  pause avant la passe de l'Architecte sécurité.
