@@ -1233,8 +1233,8 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     mandat de qui l'a convoquée ; ne plus les montrer à qui confirme ; les rendre à tout lecteur du titre ; taire
     « convocation non précisée » ; avertir à la préparation seule ; croire une empreinte sans tout relire.
 - **Preuves** : `assemblee_sans_syndic_avertit`, `syndic_provisoire_ce_jour_la`,
-  `convoquee_sans_syndic_ou_par_un_juge`, `jour_et_convocateur_montres` ; mutants M-R-M2-1, M-R-M2-2, M-R-M2-3,
-  M-R-T10-3.
+  `convoquee_sans_syndic_ou_par_un_juge`, `jour_et_convocateur_montres`, `chaque_exemple_du_contrat_joue` (0.2) ;
+  mutants M-R-M2-1, M-R-M2-2, M-R-M2-3, M-R-T10-3, M-ADR-0068-1.
 - **Note** : décidé par délégation du PO, à confirmer par un juriste. Un syndic échu n'a plus le droit de convoquer
   (M2), mais l'assemblée tenue quand même donne son titre, après avertissement. L'administratrice relit le jour et
   qui a convoqué, et compare avec le PV. Dans KoproGo, un syndic échu n'envoie rien et n'ouvre pas la séance : 6.1.

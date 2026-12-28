@@ -123,7 +123,7 @@ Codes du gate, ceux de Foyer : 0 vert ; 1 verdict contraire à la déclaration ;
 - **Une story est touchée** quand la PR change une ligne d'un de ses mutants, ou ajoute sa ligne « Fait ».
 - **Pourquoi une exception à la story touchée** : un test affaibli ne se voit pas autrement. Le code n'a pas changé, tous les tests sont verts, et le mutant d'une autre
   story survivrait jusqu'à la version. Un code changé, lui, garde ses tests, et un défaut qui ne s'y pose plus se voit sans compiler : orphelin.
-- **GitHub ne joue aucun mutant.** Les PR n'y ont que les gates rapides. Le catalogue compte 361 mutants. À trois minutes l'un, durée supposée et pas mesurée, tout
+- **GitHub ne joue aucun mutant.** Les PR n'y ont que les gates rapides. Le catalogue compte 362 mutants. À trois minutes l'un, durée supposée et pas mesurée, tout
   rejouer prend environ dix-huit heures. Un travail de GitHub s'arrête à six heures [6]. Le passage complet n'est donc pas planifié chaque semaine.
 - **Une mise à jour** de Rust, de `Cargo.lock` ou de l'image de PostgreSQL passe les gates ordinaires. Elle ne rejoue pas le catalogue : le passage d'avant la version le fait.
 - **Trente minutes au plus par passage sur une PR**, et rien n'est sauté en silence. Au-delà, le gate est rouge et nomme les mutants non joués. Relancé sur le même commit,

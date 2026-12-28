@@ -55,6 +55,9 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
   M-SEC-022-4, M-SEC-017-1.
 - **Note** : une réponse que le serveur compose n'a pas de borne dans le contrat : sa taille est mesurée par le gate
   `mesure`, construit en 3.5.
+  Aucun point d'API n'est servi ici : les trois mutants M-SEC-010-1, M-SEC-010-3 et M-SEC-017-1 se jouent sur une
+  route d'essai, présente dans les seuls tests, jamais dans l'image à livrer. Chaque story qui sert une route la fait
+  entrer dans les mêmes tests.
 
 ### 0.3 : Exiger un accès, dans le code et dans la base
 - **En tant qu'**ACP, **je veux** que nul n'entre sans titre, **afin d'**être la seule maîtresse de mes
