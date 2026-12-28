@@ -38,7 +38,7 @@ avant le code de leur story. Aucun ne remet une règle en cause.
 | I6 | 5:204 | « Quatre trimestres font l'année au centime », sans budget qui force un reste | Budget de 12 000,01 € : la somme des quatre appels fait 12 000,01 € | Scrum master |
 | I7 | 0:188, contrat | Le 408 est promis dans la description, mais aucune route ne le déclare. Trop gros et mauvais type de fichier n'ont pas de code (413 et 415 absents) | Déclarer les codes, ou dire lequel les remplace | Architecte |
 | I8 | 6:1083-1101, contrat | Exemple « vente_pas_confirmee » (`regle_non_respectee`) : corriger une vente pas confirmée. Aucun test ne l'exerce | Un @negative en 6.33 | Scrum master |
-| I9 | prd:511, 5:50, prd:1769, prd:1415, 1:200 | Cinq règles ont un critère, sans test qui le lise : extrait sous huit jours (M11), prestation absente du contrat (M12), conseil élu un par un (M14), contenu de l'état simplifié (C16), frais du procès gagné (C14) | Un test par règle, avec une valeur. C14 : les montants sont écrits (FR-027, 5.3) ; il reste la charge qui ne cite pas le litige, dans une story | Product manager, puis Scrum master |
+| I9 | prd:511, 5:50, prd:1769, prd:1415, 1:200 | Cinq règles ont un critère, sans test qui le lise : extrait sous huit jours (M11), prestation absente du contrat (M12), conseil élu un par un (M14), contenu de l'état simplifié (C16), frais du procès gagné (C14) | Un test par règle, avec une valeur. C14 : les montants sont écrits (FR-027, 5.3) ; il reste, dans une story, la charge qui n'est pas liée au litige et celle que le litige cite, payée avant lui | Product manager, puis Scrum master |
 | I10 | `tests/mutants/catalogue.toml` | Un `test_prevu` est un nom. Rien ne le lie à la valeur qui tue le mutant : c'est la cause de B1 à B3 et B5 | Écrire la valeur dans la note des mutants de borne et d'arrondi | Veilleur mutants, architecte pour l'ADR 0072 |
 
 ### Mineurs
@@ -158,7 +158,7 @@ règle citée.
 | C11 | 1021 | 032 036 043 | 5.3 (5:79) | Prouvée |  |
 | C12 | 1027 | 014 036 | 5.2 | Prouvée |  |
 | C13 | 1031 | 012 031 032 033 … | 6.17 (6:634) | Trou | Montants justes. Demi-centime : non. I1 |
-| C14 | 1087 | 027 | 5.3 (5:102) | Trou | Montants écrits. Aucune story ne teste une charge qui ne cite pas le litige. I9 |
+| C14 | 1087 | 027 | 5.3 (5:102) | Trou | Montants écrits. Aucune story ne teste une charge qui n'est pas liée au litige, ni une charge payée avant lui et citée par lui. I9 |
 | C15 | 1089 | 027 041 046 | 4.11 | Prouvée |  |
 | C16 | 1096 | 034 035 043 046 | 5.9 | Trou | Le contenu de l'état (espèces, compte) n'est lu par aucun test. I9 |
 | C17 | 1117 | 035 | 5.9 (5:338) | Lue | Un seul cas, vingt lots en cours d'exercice |

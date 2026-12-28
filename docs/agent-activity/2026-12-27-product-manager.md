@@ -198,3 +198,14 @@
 - **FR-046** : exception au retrait d'une pièce, pour une pièce faite pour ce litige.
 - **pertinence-des-tests.md** : C14 reste un trou, plus étroit.
 - Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
+
+## Quatorzième passe : charge et litige liés, décès ou dissolution du syndic
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `6a68bded`
+- **FR-004** : pièce sans jour dit, le dernier jour est celui de la confirmation (T10).
+- **FR-027, FR-032, FR-035** : deux façons de lier une charge à un litige, un seul litige à la fois, exemple d'une charge payée avant (C14, C15, C19).
+- **FR-040** : facture d'un procès, et réponse commune pour la pièce privée d'une charge (T9, C15).
+- **FR-042, FR-045 et question 51** : représentant parti, décès, dissolution (M3, A5). Un test de FR-045 laissait passer l'effacement du représentant
+  parti sans remise : il est accordé à T8.
+- **pertinence-des-tests.md** : C14 reste un trou.
+- Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.

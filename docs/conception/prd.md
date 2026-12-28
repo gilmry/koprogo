@@ -177,7 +177,8 @@ sert dans ces cas :
   (FR-043) ;
 - des quotités mal recopiées (FR-012) ;
 - un mauvais acheteur, ou de mauvais premiers titulaires (FR-043) (Décidé par délégation du PO) ;
-- l'issue d'un procès, connue ou corrigée après la clôture (FR-027). (Décidé par délégation du PO)
+- l'issue d'un procès, connue ou corrigée après la clôture, ou une charge liée à un litige déjà jugé, ou qui
+  ne l'est plus (FR-027). (Décidé par délégation du PO)
 
 Elle ne couvre ni une reprise figée, ni un acte plus ancien oublié, ni l'accord entre un vendeur et un acheteur.
 (Décidé par délégation du PO)
@@ -208,7 +209,7 @@ Le glossaire du brief (section 8) est figé. S'y ajoutent :
 | **Présence** | Le fait d'être présent ou représenté, noté au début de la séance |
 | **Passation** | La remise du dossier d'un syndic sortant |
 | **Mandat échu** | Un mandat dont le dernier jour est passé. Il ne permet plus que de remettre le dossier |
-| **Syndic sortant** | Une personne dont le mandat de syndic est fini : échu, révoqué ou terminé par une démission. Un titre clos pour « erreur de saisie » ne rend personne sortant, un syndic reconduit non plus |
+| **Syndic sortant** | Une personne dont le mandat de syndic est fini : échu, révoqué ou terminé par une démission. Un titre clos pour « erreur de saisie » ne rend personne sortant, un syndic reconduit non plus. Après un décès ou une dissolution, il n'y a pas de syndic sortant |
 | **Écriture corrective** | Des lignes ajoutées dans l'exercice ouvert, qui corrigent une erreur sur un exercice clos |
 | **Annonce** | L'avis d'un fait envoyé aux copropriétaires |
 | **Avertissement** | Un message, juste avant de confirmer un acte, qui dit un fait et son risque. La personne corrige ou continue |
@@ -572,9 +573,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     - **Ce que lit qui confirme** : le motif, le jour dit et la sorte de pièce. Le PV signé se lit comme
       pour un titre. (Décidé par délégation du PO)
     - **Dernier jour** : celui de la confirmation, compté en entier, ou le jour dit par la pièce s'il vient
-      plus tard. Jamais après le terme du mandat. Rien n'est rétroactif : d'ici là, le titre et ses
-      délégations gardent leurs pouvoirs, et ce qui a été fait reste. Le jour dit par la pièce se garde à
-      côté. (Décidé par délégation du PO, à confirmer par un juriste : questions 54 et 57)
+      plus tard. Si la pièce ne dit aucun jour, jugement et lettre compris, c'est celui de la confirmation.
+      (Décidé par délégation du PO) Jamais après le terme du mandat. Rien n'est rétroactif : d'ici là, le
+      titre et ses délégations gardent leurs pouvoirs, et ce qui a été fait reste. Le jour dit par la pièce
+      se garde à côté. (Décidé par délégation du PO, à confirmer par un juriste : questions 54 et 57)
     - **Jour dit par la pièce**, selon le motif. Révocation par l'assemblée, avec ou sans quorum : le jour
       voté. Révocation par un juge : le jour fixé par le jugement. Démission : le jour où elle prend effet,
       selon la lettre. Décès, dissolution : le jour du décès, de la dissolution. Erreur de saisie : aucun,
@@ -738,9 +740,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     Bruno lit le dossier le 18 juin 2027, plus le 19 ; révocation annulée par un juge : le titre de Bruno
     s'inscrit de nouveau sur ce jugement ; démission au 30 juin 2027, confirmée le 2 juillet : dernier jour
     le 2 juillet, et le 30 juin se garde à côté ; jugement qui fixe le 15 mai 2027, confirmé le 12 : dernier
-    jour le 15 ; décès le 10 mai 2027, confirmé le 14 : dernier jour le 14, rien ne change entre les deux,
-    et le 10 se garde à côté ; jour dit après le 31 mars 2028, terme du mandat : dernier jour le 31 mars
-    2028 ; titre de Claire qui commence le 1er avril 2028, sa fin confirmée le 31 mars : il ne commence
+    jour le 15 ; lettre de démission, ou jugement, qui ne dit aucun jour, fin confirmée le 12 mai 2027 :
+    dernier jour le 12 ; décès le 10 mai 2027, confirmé le 14 : dernier jour le 14, rien ne change entre les
+    deux, et le 10 se garde à côté ; jour dit après le 31 mars 2028, terme du mandat : dernier jour le 31
+    mars 2028 ; titre de Claire qui commence le 1er avril 2028, sa fin confirmée le 31 mars : il ne commence
     pas ; démission préparée pour le 30 juin, puis préparée de nouveau pour le 31 juillet : seule la seconde
     se confirme ; mandat arrivé à son terme : rien à inscrire ; démission, décès ou erreur de saisie sans
     autre titre de syndic prêt : le même avertissement dit que l'ACP sera sans syndic, sans dire que la
@@ -1840,23 +1843,50 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 - **Critères** :
   - Quand Bruno inscrit une action, avec son numéro de rôle, les copropriétaires sont prévenus. Sans pièce,
     elle s'inscrit après avertissement, « sans pièce », et ils sont prévenus aussi. Elle ne change la part
-    de personne : seul un jugement le fait, avec sa pièce. (Décidé par délégation du PO)
+    de personne : seul un jugement le fait, avec sa pièce. (Décidé par délégation du PO) Une charge liée à
+    un litige déjà jugé suit ce jugement. (Déduit du modèle, C14)
   - Nadia gagne entièrement contre l'ACP : elle ne porte aucune part des frais.
   - Exemple, aux Tilleuls : 1 000,00 € d'honoraires et de dépens. A2, le lot de Nadia, porte 0,00 €. Les 840
     autres quotités portent tout : A1, B1 et B2 190,48 € chacun, C1 et C2 178,57 €, G1 et G2 35,71 €. Le
     total fait 1 000,00 €. (Loi, 3.92 § 9)
   - **Avant le jugement**, Nadia participe aux provisions pour ces frais comme les autres. (Loi, 3.92 § 9)
-    Une charge qui cite le litige, validée avant le jugement, se corrige ensuite : les comptes ouverts se
-    recalculent, et un exercice clos reçoit une écriture corrective (FR-035). (Décidé par délégation du PO)
+    La part d'une charge liée au litige, validée avant le jugement, se corrige ensuite : les comptes ouverts
+    se recalculent, et un exercice clos reçoit une écriture corrective (FR-035). (Décidé par délégation du
+    PO)
     - Exemple : les mêmes 1 000,00 €, validés en 2027 avant le jugement. A2, A1, B1 et B2 portent 160,00 €
       chacun, C1 et C2 150,00 €, G1 et G2 30,00 €. Nadia gagne entièrement après la clôture de 2027.
       L'écriture rend 160,00 € à A2, et demande 30,48 € à A1, B1 et B2, 28,57 € à C1 et C2, 5,71 € à G1 et
-      G2. Les lignes font zéro ensemble. Ces 1 000,00 € citent le litige.
-  - **Charge d'un procès.** Une charge peut citer le litige dont elle est un frais (FR-032). Celles qui le
-    citent, et elles seules, suivent le jugement. (Décidé par délégation du PO)
-    - Ce lien est caché à la partie adverse. La pièce de la charge, si elle est faite pour ce litige, est
-      privée (FR-040). La partie adverse voit toujours le montant de la charge et sa propre part, comme tout
-      copropriétaire. (Décidé par délégation du PO)
+      G2. Les lignes font zéro ensemble. Ces 1 000,00 € sont liés au litige.
+  - **Charge d'un procès.** Seules les charges liées au litige suivent le jugement. Il y a deux façons de
+    les lier, avec le même effet. (Décidé par délégation du PO, à confirmer par un comptable)
+    - **Charge encodée après le litige** : elle le cite elle-même, à l'encodage (FR-032). Une fois validée,
+      sa citation ne change plus. (Décidé par délégation du PO, à confirmer par un comptable)
+    - **Charge validée avant le litige** : le litige la cite, à son inscription. Elle peut être payée ou
+      non, dans un exercice ouvert ou clos. Ni la charge, ni son montant, ni son paiement ne changent.
+      (Décidé par délégation du PO, à confirmer par un comptable)
+      - Exemple : en 2027, les 1 000,00 € sont validés, puis payés, et l'exercice est clos. En 2028, le
+        litige de Nadia s'inscrit et cite cette charge : rien ne bouge. Puis Nadia gagne entièrement. Les
+        lignes sont celles de l'exemple ci-dessus : 160,00 € d'un côté, 91,44 €, 57,14 € et 11,42 € de
+        l'autre. Elles font zéro. La charge reste payée ; la trésorerie, le roulement et la réserve ne
+        bougent pas.
+    - **Ajouter ou retirer une charge ensuite** : le litige se remplace par un second, comme un litige mal
+      cité. Le second reprend toutes les charges liées au premier, d'une façon ou de l'autre, sauf celles
+      qu'on retire. Une charge retirée reste telle qu'elle a été validée, mais ne suit plus ce litige.
+      (Décidé par délégation du PO, à confirmer par un comptable)
+    - **Jugement déjà inscrit** quand un lien naît ou disparaît : les parts se corrigent à ce moment. Les
+      comptes ouverts se recalculent, et un exercice clos reçoit une écriture corrective (FR-035). (Décidé
+      par délégation du PO, à confirmer par un comptable)
+    - **Un seul litige à la fois.** Une charge déjà liée à un litige ne se lie pas à un autre, sauf à un
+      recours qui cite le premier. Un brouillon, une charge annulée, inconnue ou d'une autre ACP ne se cite
+      pas non plus. Dans tous ces cas, le litige est refusé et rien ne change (cas 4). Une charge d'une
+      autre ACP reçoit la réponse d'une charge inconnue. (Décidé par délégation du PO)
+    - **Note de crédit** : elle suit la charge qu'elle corrige, sans se citer à part (FR-032). (Déduit du
+      modèle, C19)
+    - Dans les deux sens, ce lien est caché à la partie adverse et au comptable externe. Rien ne leur dit
+      combien de charges sont liées, ni qu'un lien a changé. La pièce de la charge, si elle est faite pour
+      ce litige, est privée (FR-040). La partie adverse voit toujours le montant de la charge et sa propre
+      part, comme tout copropriétaire. (Décidé par délégation du PO) Après un procès gagné, cette part peut
+      tomber à 0,00 € : elle se lit telle quelle. (Loi, 3.92 § 9)
   - Sur chaque litige, l'écran dit à tous ses lecteurs, qu'il y ait ou non une telle correspondance : « La
     correspondance avec l'avocat n'est pas ouverte à la partie adverse. » (Décidé par délégation du PO)
   - **Jugement et issue.** Un jugement termine le litige qu'il cite. Il dit ce que le juge fait de la
@@ -1877,8 +1907,8 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       issue. (Décidé par délégation du PO, à confirmer par un juriste)
   - **Litige mal cité.** Un litige inscrit avec une erreur, sur la partie adverse par exemple, est remplacé
     par un second. Les deux restent visibles, dans les limites de cette exigence, et seul le second a un
-    effet. La fin, les jugements et les pièces du premier se lisent avec lui. Qui peut inscrire un litige
-    peut le corriger. (Décidé par délégation du PO)
+    effet. La fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces jugements
+    vaut pour lui. Qui peut inscrire un litige peut le corriger. (Décidé par délégation du PO)
   - **Qui est partie adverse** : la personne que le litige cite, et le représentant d'une société citée. Un
     cotitulaire ne l'est que s'il est cité. (Décidé par délégation du PO)
     - L'écran propose d'abord les participants connus de l'ACP. Un nom libre qui ressemble à l'un d'eux
@@ -1905,35 +1935,48 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     Bruno avec sa pièce : le litige se lit « terminé sans jugement », avec ce jour, aucune part ne change et
     rien ne s'annonce ; charge de 1 000,00 € qui cite le litige, validée en 2027 avant le jugement, puis
     Nadia gagne entièrement après la clôture de 2027 : l'écriture de 2028 rend 160,00 € à A2, demande
-    30,48 € à A1, B1 et B2, 28,57 € à C1 et C2, 5,71 € à G1 et G2, et chacun est prévenu de sa ligne ; appel
-    qui cite ce litige, jugé « non fondée » pour Nadia : une seconde écriture demande 160,00 € à A2 et rend
-    30,48 €, 28,57 € et 5,71 € aux mêmes lots.
+    30,48 € à A1, B1 et B2, 28,57 € à C1 et C2, 5,71 € à G1 et G2, et chacun est prévenu de sa ligne ;
+    charge de 1 000,00 € validée et payée en 2027, exercice clos, puis litige inscrit en 2028 qui la cite :
+    aucune part ne bouge ; Nadia gagne entièrement : mêmes lignes, 160,00 € pour A2 et -30,48 € pour A1, la
+    charge reste payée et la trésorerie ne bouge pas ; appel qui cite le premier litige, jugé « non fondée »
+    pour Nadia : une seconde écriture demande 160,00 € à A2 et rend 30,48 €, 28,57 € et 5,71 € aux mêmes
+    lots.
   - `@negative` : Nadia inscrit elle-même le jugement, refusé et aucune part ne change (cas 1) ; montant des
     parts envoyé par l'écran, refusé (cas 4) ; jugement sans pièce, refusé (cas 4) ; désistement daté de
     demain, refusé (cas 4) ; seconde fin sans jugement, ou fin sans jugement après un jugement, refusée (cas
     4) ; fin inscrite par Nadia, copropriétaire, ou par Sofia, administratrice, refusée (cas 1) ; litige
     corrigé par Nadia ou par Sofia, refusé (cas 1) ; écriture corrective du procès envoyée à la main,
-    refusée (cas 5) ; charge qui cite le litige, encodée par Nadia, refusée (cas 1). À chaque refus, le
-    litige ne change pas.
+    refusée (cas 5) ; charge qui cite le litige, encodée par Nadia, refusée (cas 1) ; litige qui cite un
+    brouillon, une charge annulée, une charge inconnue, ou une charge déjà liée à un autre litige, refusé
+    (cas 4), et aucun lien ne naît ; citation d'une charge validée, changée ou retirée sur la charge,
+    refusée (cas 2). À chaque refus, le litige ne change pas.
   - `@edge` : Nadia gagne en partie, elle participe : A2 porte 160,00 € des mêmes 1 000,00 €, et une charge
     validée avant ne bouge pas ; la même charge et le jugement gagné dans un exercice encore ouvert :
-    A2 0,00 € et A1 190,48 €, sans écriture corrective ; deux charges de 1 000,00 €, dont une seule cite le
-    litige, puis Nadia gagne entièrement : A2 porte 0,00 € de celle-ci et garde ses 160,00 € de l'autre ;
-    désistement daté d'aujourd'hui, accepté ; accord sans pièce, un avertissement, puis « sans pièce » ; si
-    Bruno renonce, rien n'est inscrit ; fin annulée par un second acte, le litige est de nouveau en cours,
-    les deux actes se lisent, et une nouvelle fin est acceptée ; jour du désistement corrigé, les deux se
-    lisent ; jugement déposé par Sofia sur un litige « terminé sans jugement » : accepté, il remplace cette
-    fin, les deux se lisent, et les parts suivent le jugement ; jugement qui annule une décision et dit la
-    demande « non fondée » : la décision est annulée, et A2 garde ses 160,00 € ; jugement qui ne cite que la
-    décision : le litige reste en cours et aucune part ne change, puis un second le remplace, cite aussi le
-    litige, et le termine ; jugement qui cite le mauvais litige, puis corrigé : ce litige est de nouveau en
-    cours, les parts faites pour lui sont défaites, et les deux jugements se lisent ; jugement qui cite la
-    mauvaise décision, puis corrigé : elle reprend son effet, et tous en sont prévenus ; appel en cours, ou
-    terminé par un désistement : la première issue tient ; appel qui ne cite pas le litige d'avant : inscrit
-    sans avertissement pour cela, et chacun garde son issue ; mauvaise partie adverse, litige remplacé : les
-    deux se lisent, et la fin, les jugements et les pièces du premier se lisent avec lui ; nom libre proche
-    de celui de Nadia, une ligne sous le champ et aucun avertissement ; Ève citée, et non Marc, l'autre
-    titulaire de C2 : elle seule est partie adverse.
+    A2 0,00 € et A1 190,48 €, sans écriture corrective ; deux charges de 1 000,00 €, dont une seule est liée
+    au litige, puis Nadia gagne entièrement : A2 porte 0,00 € de celle-ci et garde ses 160,00 € de l'autre ;
+    charge validée avant le litige et pas encore payée, dans un exercice ouvert : le litige la cite, puis
+    Nadia gagne, A2 0,00 € et A1 190,48 €, sans écriture corrective ; litige déjà gagné, remplacé par un
+    second qui ajoute une charge de 1 000,00 € de 2027, exercice clos : l'écriture naît à ce moment,
+    160,00 € pour A2 ; ce second remplacé par un troisième qui retire cette charge : une autre écriture
+    demande 160,00 € à A2, et la charge reste telle que validée ; litige remplacé sans rien retirer : le
+    second garde les deux charges liées au premier, celle qui le citait et celle qu'il citait ; recours qui
+    cite le premier litige et la même charge : accepté ; note de crédit de 84,00 € sur la charge liée, après
+    le procès gagné : 0,00 € pour A2, 16,00 € pour A1, B1 et B2, 15,00 € pour C1 et C2, 3,00 € pour G1 et
+    G2 ; désistement daté d'aujourd'hui, accepté ; accord sans pièce, un avertissement, puis « sans
+    pièce » ; si Bruno renonce, rien n'est inscrit ; fin annulée par un second acte, le litige est de
+    nouveau en cours, les deux actes se lisent, et une nouvelle fin est acceptée ; jour du désistement
+    corrigé, les deux se lisent ; jugement déposé par Sofia sur un litige « terminé sans jugement » :
+    accepté, il remplace cette fin, les deux se lisent, et les parts suivent le jugement ; jugement qui
+    annule une décision et dit la demande « non fondée » : la décision est annulée, et A2 garde ses
+    160,00 € ; jugement qui ne cite que la décision : le litige reste en cours et aucune part ne change,
+    puis un second le remplace, cite aussi le litige, et le termine ; jugement qui cite le mauvais litige,
+    puis corrigé : ce litige est de nouveau en cours, les parts faites pour lui sont défaites, et les deux
+    jugements se lisent ; jugement qui cite la mauvaise décision, puis corrigé : elle reprend son effet, et
+    tous en sont prévenus ; appel en cours, ou terminé par un désistement : la première issue tient ; appel
+    qui ne cite pas le litige d'avant : inscrit sans avertissement pour cela, et chacun garde son issue ;
+    mauvaise partie adverse, litige remplacé : les deux se lisent, et la fin, les jugements et les pièces du
+    premier se lisent avec lui ; nom libre proche de celui de Nadia, une ligne sous le champ et aucun
+    avertissement ; Ève citée, et non Marc, l'autre titulaire de C2 : elle seule est partie adverse.
   - `@security` : la correspondance avec l'avocat reste cachée à la partie adverse, même copropriétaire, et
     même membre du conseil ; la phrase est la même pour tous, et la réponse ne dit ni qu'une pièce manque,
     ni combien, ni quand, ni de quelle nature ; Nadia, partie adverse, lit la fin sans jugement et son jour,
@@ -1942,10 +1985,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     compris à une date passée et sous chacun de ses titres ; de même pour le représentant d'une société
     citée ; litige corrigé qui cite Nadia à la place d'une autre personne : Nadia ne lit plus aucune de ces
     choses, sur l'un comme sur l'autre ; Nadia lit la charge qui cite ce litige : 1 000,00 € et sa part de
-    160,00 €, comme pour toute charge, sans le lien, et la pièce faite pour ce litige lui est fermée ; de
-    même si elle est membre du conseil ; Sofia inscrit le jugement sans lire aucun montant ; charge,
-    jugement, ou recours, qui cite une décision ou un litige d'une autre ACP, refusé comme un inconnu, et la
-    réponse ne dit pas qu'il existe.
+    160,00 €, comme pour toute charge, sans le lien, ni sur la charge, ni sur le litige, puis 0,00 € une
+    fois le procès gagné ; une charge liée ou trois, ou un lien retiré : la réponse a la même forme pour
+    Nadia et pour Karim, comptable externe ; la pièce faite pour ce litige est fermée à Nadia, même membre
+    du conseil ; Sofia inscrit le jugement sans lire aucun montant ; charge, jugement, ou recours, qui cite
+    une décision ou un litige d'une autre ACP, refusé comme un inconnu, et la réponse ne dit pas qu'il
+    existe ; de même un litige qui cite une charge d'une autre ACP.
 
 ### Module : Comptes
 
@@ -2048,7 +2093,9 @@ lots.
   - Bruno valide la facture. Le produit prépare le virement depuis le bon compte.
   - La charge cite son fondement, un parmi cinq : budget, contrat régulier, décision, acte conservatoire ou
     jugement. Sans aucun, elle se valide après avertissement. (PO, 2026-12-27)
-  - Une charge peut aussi citer le litige dont elle est un frais (FR-027). (Décidé par délégation du PO)
+  - Une charge encodée après l'inscription d'un litige peut le citer, si elle en est un frais. Une charge
+    validée avant est citée par le litige lui-même, et ne change pas (FR-027). (Décidé par délégation du PO,
+    à confirmer par un comptable)
   - **Sans fondement.** La charge porte cette mention et compte comme extraordinaire. Elle a sa propre
     ligne, et son écart se fait à la clôture (FR-035). Une décision prise ensuite se note à côté, sans
     changer le calcul. (Décidé par délégation du PO, à confirmer par un comptable)
@@ -2116,10 +2163,12 @@ lots.
     validée après avertissement qui dit 600,00 € de trop ; note de crédit de 50,00 € sans pièce, validée
     après avertissement, « sans pièce » ; contrat de Bruno, forfait et supplément « assemblée de plus » à
     150,00 € : ce supplément se paie sans avertissement, une prestation « suivi de chantier » à 90,00 €,
-    absente du contrat, après avertissement.
+    absente du contrat, après avertissement ; facture d'avocat de 1 000,00 €, encodée après le litige et qui
+    le cite : validée, A2 porte 160,00 € jusqu'au jugement.
   - `@negative` : dépense de réserve payée par le roulement, refusée et rien ne part (cas 5) ; dette de
     reprise déjà payée, refusée ; annulation d'une charge payée, refusée (cas 2) ; charge qui cite un budget
-    d'une autre ACP, refusée (cas 1).
+    d'une autre ACP, refusée (cas 1) ; citation du litige ajoutée à une charge validée, refusée et rien ne
+    change (cas 2).
   - `@edge` : validation le dernier jour du mandat, acceptée ; 12 000,00 € de charges sur un budget de
     12 000,00 €, aucun avertissement, un centime de plus, l'avertissement dit 0,01 € ; facture suivante sur
     le même budget, une ligne et aucun avertissement ; toiture sans fondement et A2 vendu, la clôture
@@ -2134,7 +2183,8 @@ lots.
     vendu le 15 juin 2028 : les 80,00 € de A2 vont à Nadia, à la clôture de 2028 ; note de 50,00 € sur une
     charge payée par la réserve : la réserve monte de 50,00 € et aucun solde ne change ; note de 500,00 €
     sur 2027, après une écriture corrective de 2027 : elle suit les parts corrigées, 36,16 € à Nadia et
-    43,84 € à Ida.
+    43,84 € à Ida ; charge payée, puis citée par un litige : montant, paiement et date inchangés, 0,00 € de
+    dette.
   - `@security` : Anne, sans décision d'assemblée, ne valide pas, n'annule ni une charge validée, ni le
     brouillon d'une autre personne ; sans syndic, ou le lendemain d'un mandat échu, rien ne se paie, même en
     urgence ; un IBAN de fournisseur changé demande une nouvelle validation ; un avertissement n'ouvre
@@ -2436,8 +2486,8 @@ lots.
     - **Qui** : KoproGo calcule, personne ne saisit de montant. Pour une vente ou des titulaires, Bruno
       constate et Sofia confirme (FR-043). Pour des quotités, Sofia écrit l'acte corrigé et Rosa le valide
       (FR-012). L'écriture naît de cette confirmation. Pour l'issue d'un procès, elle naît de l'inscription
-      du jugement, ou de celui qui le corrige (FR-027). Qui confirme lit la pièce, les personnes et les
-      dates, jamais les montants. (Décidé par délégation du PO)
+      du jugement, de celui qui le corrige, ou du litige qui lie ou retire une charge (FR-027). Qui confirme
+      lit la pièce, les personnes et les dates, jamais les montants. (Décidé par délégation du PO)
     - **Calcul** : pour chaque exercice clos, ce que chacun aurait porté avec les bonnes données, moins ce
       que les comptes lui ont laissé : charges, frais extraordinaires et part de réserve. Le roulement d'une
       vente se recalcule aussi si sa date change. Rien ne remonte avant la reprise. (Décidé par délégation
@@ -2450,7 +2500,8 @@ lots.
       on lui réclame, sans passer par Ida. Une fiche effacée garde sa ligne, sous son identifiant. (Décidé
       par délégation du PO, à confirmer par un comptable)
     - **Prévenir** : chaque personne qui a une ligne est prévenue (FR-046). Elle lit l'exercice, l'erreur
-      citée et sa ligne, jamais celle d'une autre. (Décidé par délégation du PO)
+      citée et sa ligne, jamais celle d'une autre. (Décidé par délégation du PO) Pour un procès, l'écriture
+      ne montre pas la charge liée à qui ne peut pas lire ce lien. (Déduit du modèle, C15)
     - **Écriture fausse** : elle reste. Une nouvelle correction, par le même chemin, en ajoute une autre qui
       la cite. (Décidé par délégation du PO)
     - **Quand elle ne naît pas** : l'erreur ne touche aucun exercice clos, ou seuls des droits étaient faux
@@ -2507,13 +2558,16 @@ lots.
     d'abord ; Nadia, effacée, a une ligne en plus : elle garde son identifiant et se rembourse ; correction
     sans effet sur un exercice clos, aucune ligne ; procès gagné par Nadia après la clôture de 2027 :
     l'écriture naît de l'inscription du jugement, et ses lignes font zéro ensemble (FR-027) ; ce jugement
-    corrigé, une seconde écriture la cite.
+    corrigé, une seconde écriture la cite ; charge de 2027 liée ensuite à un litige déjà gagné : l'écriture
+    naît du litige remplacé, 160,00 € pour A2, et ses lignes font zéro.
   - `@security` : le conseil et le commissaire lisent les pièces que leur titre ouvre (FR-034, FR-040) et
     n'écrivent que leur rapport ; le syndic n'en dépose pas ; Lin, commissaire, lit les 96,00 € rendus à
     Paul sur un autre compte et la demande confirmée le 3 mai, sans ouvrir la pièce ; il lit de même les
     529,00 € rendus à Ida sur le compte d'où l'argent est venu ; l'export ne contient aucune pièce de
     remboursement ; Ida ne lit pas la ligne de Nadia, ni Nadia celle d'Ida ; Sofia et Rosa, qui confirment,
-    ne lisent aucun montant ; une écriture corrective ne se modifie ni ne se supprime.
+    ne lisent aucun montant ; une écriture corrective ne se modifie ni ne se supprime ; écriture née du
+    procès gagné : Nadia lit l'exercice 2027, l'issue du procès et sa ligne de 160,00 €, sans la charge
+    liée, et Karim ne lit pas non plus cette charge.
 
 #### FR-036 : Inscrire un contrat
 - **En tant que** syndic, **je veux** inscrire les contrats de l'ACP, **afin de**
@@ -2568,7 +2622,15 @@ lots.
   - Une pièce est soit commune, soit privée. Une pièce privée dit qui peut la lire.
   - **Pièce d'un litige** (FR-027). Faite pour un litige, elle se dépose privée. Déjà commune et citée par
     un litige, elle reste lisible par tous : seul son lien avec le litige est caché à la partie adverse. La
-    pièce d'une charge suit la même règle. (Décidé par délégation du PO)
+    pièce d'une charge suit la même règle. Le lien entre une charge et un litige est caché dans les deux
+    sens, à la partie adverse et au comptable externe (FR-027). (Décidé par délégation du PO)
+  - **Facture d'un procès.** Le comptable externe la lit, parce qu'elle est une pièce des comptes. Il ne lit
+    ni le litige, ni le lien, ni la correspondance avec l'avocat. (Déduit du modèle, T9) S'il est lui-même
+    la partie adverse, elle lui est fermée. (Déduit du modèle, C15)
+  - **Pièce privée d'une charge.** Qui n'a pas de titre pour l'ouvrir reçoit la même réponse, avec les mêmes
+    mots, quelle que soit la raison pour laquelle elle est privée. La réponse ne dit pas cette raison, et la
+    trace n'en dit pas plus. Chacun garde le droit de lire les pièces ordinaires. (Décidé par délégation du
+    PO)
   - Le conseil lit les pièces de gestion ; le syndic en est avisé. Deux pièces lui restent fermées : celle
     d'un remboursement, quel que soit le compte (FR-034) et, pour un membre qui est partie adverse, la
     correspondance avec l'avocat (FR-027).
@@ -2598,7 +2660,8 @@ lots.
 - **Tests** :
   - `@happy` : dépôt et lecture d'un devis ; liste filtrée sur les devis, avec le nom et le titre de qui a
     déposé ; lettre à l'avocat déposée par Bruno pour un litige : elle est privée ; devis déjà commun, cité
-    par ce litige : Lin et Nadia, partie adverse, l'ouvrent toujours.
+    par ce litige : Lin et Nadia, partie adverse, l'ouvrent toujours ; facture d'avocat de 1 000,00 €, faite
+    pour ce litige : Karim, comptable externe, l'ouvre.
   - `@negative` : pièce de remboursement déposée comme commune, ou avec des lecteurs choisis, refusée et rien
     n'est gardé ; type de fichier refusé ; 20 000 001 octets, refusé ; chaque refus dit s'il s'agit du type
     ou de la taille.
@@ -2611,14 +2674,18 @@ lots.
     nature sans aucune pièce, la liste est vide et le dit ; pièce commune citée par un litige, puis ce
     litige corrigé : elle reste commune.
   - `@security` : fichier déguisé refusé ; aucune route n'efface une pièce ; lien direct vers une pièce
-    privée refusé ; Karim, comptable externe, ouvre une facture et lit les soldes, mais pas un litige ;
-    Nadia filtre sur une nature qui lui est fermée : la réponse est la même que s'il n'y en avait aucune ;
-    Nadia, avec deux titres dans l'ACP, n'a qu'une part, et deux dépôts en même temps au bord de cette part
-    n'en font passer qu'un ; un refus faute de place ne nomme personne et ne donne la part de personne
-    d'autre ; Lin filtre sur « remboursement » : la liste est vide ; Nadia, partie adverse, ouvre le devis
-    commun : rien ne dit qu'un litige le cite, ni sur la pièce, ni dans la liste, ni sur le litige ; pièce
-    faite pour ce litige : absente de sa liste, et le lien direct répond comme pour une pièce inconnue ; de
-    même pour la facture d'une charge, faite pour ce litige.
+    privée refusé ; Karim, comptable externe, ouvre une facture et lit les soldes, mais pas un litige ; il
+    ouvre la facture d'un procès, et rien ne lui dit qu'elle est liée à un litige, ni la lettre à l'avocat,
+    qui lui est fermée ; Karim, partie adverse de ce litige : la facture lui est fermée aussi ; Nadia filtre
+    sur une nature qui lui est fermée : la réponse est la même que s'il n'y en avait aucune ; Nadia, avec
+    deux titres dans l'ACP, n'a qu'une part, et deux dépôts en même temps au bord de cette part n'en font
+    passer qu'un ; un refus faute de place ne nomme personne et ne donne la part de personne d'autre ; Lin
+    filtre sur « remboursement » : la liste est vide ; Nadia, partie adverse, ouvre le devis commun : rien
+    ne dit qu'un litige le cite, ni sur la pièce, ni dans la liste, ni sur le litige ; pièce faite pour ce
+    litige : absente de sa liste, et le lien direct répond comme pour une pièce inconnue ; de même pour la
+    facture d'une charge, faite pour ce litige ; trois charges à pièce privée, dont une seule pour un
+    litige : Nadia, et Omar qui n'est pas partie adverse, reçoivent trois fois la même réponse, mot pour
+    mot, sans la raison, et la trace que chacun lit est la même.
 
 #### FR-041 : Prouver l'histoire
 - **En tant que** copropriétaire, **je veux** vérifier que rien n'a été retouché,
@@ -2669,6 +2736,15 @@ lots.
     (Déduit de M6) Remettre le dossier est le seul pouvoir qui reste à Bruno. (PO, 2026-12-27) Bruno lit la
     passation, voit ce qui manque, dit pourquoi un élément manque, puis déclare la remise. Rien de ce qui
     suit la fin du mandat ne se lit. (Déduit de M6)
+  - **Représentant parti.** Quand le représentant d'une société quitte cette fonction, une passation s'ouvre
+    pour lui, même si la société reste syndic. (Déduit de T8)
+  - **Décès ou dissolution.** Au décès de la personne syndic, ou du représentant de la société, et à la
+    dissolution de la société, la passation s'ouvre quand même : qui reçoit le dossier lit ce qui s'y
+    trouve. KoproGo n'attend de remise de personne et n'affiche aucun retard. Il n'y a pas de syndic
+    sortant, donc ni lecture de 90 jours, ni remise à déclarer. (Décidé par délégation du PO, à confirmer
+    par un juriste)
+    - Limite de la 0.1.0 : aucun geste ne permet au nouveau syndic de noter dans la passation ce qui manque.
+      Il dépose les pièces retrouvées comme toute pièce. (Déduit de M3 et M5)
   - Déclarer la remise reste toujours possible. (PO, 2026-12-27) Trente jours sont le délai du devoir :
     ensuite, le retard s'affiche. Tant qu'elle n'est pas complète, les données de Bruno ne s'effacent pas
     (FR-045).
@@ -2722,11 +2798,17 @@ lots.
     noms, lots et parts ; Bruno révoqué, puis Bruno démissionnaire : la même passation s'ouvre, et il la
     remet ; remise sans contrats ni assurances, inscrite après avertissement qui nomme les deux sortes : la
     lecture se ferme, la liste reste, Bruno explique les deux et plus rien ne manque ; Bruno lit le rappel
-    de copie, avec le 29 juin 2028 comme dernier jour ; Claire imprime l'inventaire.
+    de copie, avec le 29 juin 2028 comme dernier jour ; Claire imprime l'inventaire ; décès de Bruno, fin
+    confirmée le 14 mai 2027 : la passation s'ouvre, Claire, nouveau syndic, y lit les pièces qui s'y
+    trouvent et dépose un contrat retrouvé ; de même après la dissolution d'une société syndic ;
+    représentante partie le 20 mars 2027, la société reste syndic : sa passation s'ouvre, elle lit le
+    dossier jusqu'au 18 juin 2027 et déclare la remise.
   - `@negative` : Bruno, échu, ajoute une facture ou un paiement au dossier, refusé, règle M2 (cas 1) ; au
     jour 91, il désigne une pièce pour un élément, refusé et rien ne change (cas 1) ; remise déclarée par
     Nadia, refusée (cas 1) ; remise complète déclarée une seconde fois, refusée (cas 4) ; explication déjà
-    donnée pour les contrats, remplacée par une autre, refusé et la première reste (cas 4).
+    donnée pour les contrats, remplacée par une autre, refusé et la première reste (cas 4) ; après le décès
+    de Bruno, Claire explique dans la passation un contrat qui manque, ou déclare la remise : refusé et rien
+    ne change.
   - `@edge` : pas de successeur, le président de la dernière assemblée reçoit ; trente et unième jour, le
     retard est affiché ; titre de Bruno clos pour « erreur de saisie », aucune échéance de trente jours ;
     remise faite le trente-cinquième jour, le retard de cinq jours se lit encore après ; Claire en fonction
@@ -2738,14 +2820,18 @@ lots.
     pas ; dernier élément expliqué après la remise, la liste disparaît ; remise incomplète déclarée le
     dixième jour et complétée le quarantième : le jour de la remise reste le dixième, sans retard ;
     quatre-vingt-dixième jour, le rappel de copie se lit, le lendemain il n'y est plus ; inventaire imprimé
-    avec un élément qui manque, il porte son explication.
+    avec un élément qui manque, il porte son explication ; décès ou dissolution, trente et unième jour, puis
+    jour 91 : aucun retard affiché, aucune échéance, aucune remise attendue ; décès sans successeur : la
+    personne qui présidait lit ce qui se trouve au dossier.
   - `@security` : Bruno, comme syndic sortant, échu, révoqué ou démissionnaire, ne lit rien de ce qui suit
     son départ, et ne lit plus la passation une fois la remise déclarée ; incomplète, il ne relit que la
     sorte de ce qui manque, ni pièce, ni nom de pièce, ni explication déjà donnée. À partir du jour 91,
     aucune pièce du dossier ne s'ouvre pour lui, même par son lien direct, et ni la liste, ni
     l'avertissement n'en donnent le nom ; il n'imprime plus l'inventaire. Comme copropriétaire, il garde
     tous ses droits ; la liste lue sans successeur ne contient aucune coordonnée, et se ferme dès que Claire
-    est en fonction ; avec un successeur, la personne qui présidait ne la lit pas.
+    est en fonction ; avec un successeur, la personne qui présidait ne la lit pas ; société dissoute : la
+    personne qui la représentait n'a aucune lecture de 90 jours, dès le lendemain du dernier jour, même par
+    lien direct.
 
 #### FR-043 : Vendre un lot
 - **En tant que** syndic, **je veux** répondre au notaire dans les délais, **afin que**
@@ -3289,10 +3375,11 @@ lots.
       désignation finie (FR-013). Un titre ou une désignation dont le jour d'effet est à venir le retient
       comme s'il était en cours. Représenter une société dans un titre en cours ou à venir le retient comme
       un titre à son nom ; une fois ce titre fini, ou une autre personne nommée à sa place, il passe
-      (FR-004). Le refus dit laquelle des trois raisons joue : un titre, y compris de représentant, une
-      désignation comme mandataire d'un lot, ou un dossier à remettre. Il dit aussi quoi faire, quel
-      événement y met fin, et les deux recours : l'Autorité de protection des données, et le juge. (RGPD,
-      article 12, § 4) (Décidé par délégation du PO, à confirmer par un juriste)
+      (FR-004), sauf s'il reste un dossier à remettre, ci-dessous. Le refus dit laquelle des trois raisons
+      joue : un titre, y compris de représentant, une désignation comme mandataire d'un lot, ou un dossier à
+      remettre. Il dit aussi quoi faire, quel événement y met fin, et les deux recours : l'Autorité de
+      protection des données, et le juge. (RGPD, article 12, § 4) (Décidé par délégation du PO, à confirmer
+      par un juriste)
     - **Dossier à remettre.** Un mandat de syndic échu, révoqué ou terminé par une démission n'est plus un
       titre en cours. Mais l'effacement attend que Bruno ait remis un dossier complet : remise déclarée, et
       une pièce ou une explication pour chaque élément (FR-042). Il attend même si Claire est déjà en
@@ -3302,6 +3389,9 @@ lots.
       passera une fois la remise complète, avec une pièce ou une explication pour chaque élément. (Décidé
       par délégation du PO, à confirmer par un juriste) Pour une société syndic, cela vaut pour la personne
       qui la représentait. (Déduit de T8)
+    - **Titre fini par un décès ou une dissolution** : aucune remise n'est attendue (FR-042), donc aucune ne
+      retient l'effacement, y compris pour la personne qui représentait la société dissoute. Les deux autres
+      raisons gardent leur effet. (Décidé par délégation du PO, à confirmer par l'ASBL)
     - Le demander est un geste sensible (FR-003). (Décidé par délégation du PO)
     - Réussi, il ferme aussitôt toutes les sessions de la personne, sur tous ses appareils. Ses liens, ses
       codes et son second facteur ne servent plus. Tout se fait d'un seul coup, et la réponse est la
@@ -3353,10 +3443,11 @@ lots.
   - `@happy` : lecture, correction ; nouveau courriel confirmé ; adresse corrigée par la personne, une fois
     son compte ouvert ; sauvegarde restaurée, journal rejoué, puis service rouvert ; Nadia, sans titre en
     cours, demande son effacement : la réponse s'affiche, et c'est la dernière ; Bruno, sans lot, mandat
-    échu, révoqué ou terminé par une démission, et remise complète, demande le sien : il passe ; Nadia ouvre
-    « toutes mes données » : chaque sorte dit son usage, ses lecteurs, sa durée, sa base et sa source ;
-    Bruno y lit l'avertissement « aucune pièce » lu avant de valider une facture, avec son moment ; Omar y
-    lit, parmi les lecteurs de son identité, la personne qui convoque sans syndic.
+    échu, révoqué ou terminé par une démission, et remise complète, demande le sien : il passe ; société
+    syndic dissoute, aucune remise déclarée : Claire, qui la représentait, sans lot, demande le sien, il
+    passe ; Nadia ouvre « toutes mes données » : chaque sorte dit son usage, ses lecteurs, sa durée, sa base
+    et sa source ; Bruno y lit l'avertissement « aucune pièce » lu avant de valider une facture, avec son
+    moment ; Omar y lit, parmi les lecteurs de son identité, la personne qui convoque sans syndic.
   - `@negative` : effacement par un copropriétaire en titre ; journal absent, illisible ou avec un rang
     manquant après une restauration, le rejeu échoue, le dit, et le service ne rouvre pas ; un geste de la
     commande est dans la liste et n'est pas confirmé : le service ne rouvre pas ; effacement refusé, les
@@ -3364,7 +3455,8 @@ lots.
     effacement : c'est refusé, et le refus dit qu'un autre mandataire est à désigner ; Bruno, sans lot,
     mandat échu, révoqué ou terminé par une démission, et dossier pas remis, ou remis incomplet : c'est
     refusé (cas 3), le refus nomme le dossier à remettre, l'événement qui y met fin et les deux recours, et
-    rien ne change.
+    rien ne change ; Claire représentait la société dissoute et reste mandataire désignée du lot C2 : refusé
+    (cas 3), et le refus nomme cette désignation, sans aucun dossier à remettre.
   - `@edge` : avertissement montré, puis geste abandonné : rien n'est inscrit et la sorte « avertissements »
     ne le montre pas ; aucun avertissement lu, la sorte est vide et le dit ; Bruno a lu l'avertissement
     « voix sans droit » en tenant la séance : avant le PV transmis, sa page montre la phrase, l'acte, le cas
@@ -3388,14 +3480,16 @@ lots.
     avaient désigné Nadia, vendent C2 ; titre inscrit, ou désignation, qui commence le mois suivant,
     l'effacement est refusé dès aujourd'hui ; Claire, sans titre à son nom, représente la société syndic des
     Tilleuls : son effacement est refusé, « titre_en_cours », de même si ce titre commence le mois suivant ;
-    ce titre clos à deux (FR-004), et le nouveau nommant une autre personne, l'effacement de Claire passe et
-    celui de cette personne est refusé ; Bruno, sans lot, a son mandat de syndic échu : son effacement est
-    refusé, même une fois Claire en fonction, puis passe dès la remise complète, au trente-cinquième jour
-    comme au dixième ; remise incomplète déclarée, il est encore refusé, et passe une fois le dernier
-    élément expliqué ; au quatre-vingt-onzième jour sans remise, il est encore refusé ; Bruno reconduit, le
-    refus nomme le titre en cours ; Claire représentait la société dont le mandat est échu : même refus,
-    jusqu'à la remise ; Nadia, effacée, achète un autre lot : Sofia l'inscrit de nouveau, avec le même
-    courriel, c'est accepté, et « toutes mes données » ne montre rien d'avant l'effacement.
+    ce titre clos à deux (FR-004), et le nouveau nommant une autre personne, l'effacement de Claire attend
+    la remise complète de son dossier, puis passe, et celui de cette personne est refusé ; société dissoute
+    la veille, sans successeur : l'effacement de Claire passe, sans pièce ni explication demandée ; Bruno,
+    sans lot, a son mandat de syndic échu : son effacement est refusé, même une fois Claire en fonction,
+    puis passe dès la remise complète, au trente-cinquième jour comme au dixième ; remise incomplète
+    déclarée, il est encore refusé, et passe une fois le dernier élément expliqué ; au quatre-vingt-onzième
+    jour sans remise, il est encore refusé ; Bruno reconduit, le refus nomme le titre en cours ; Claire
+    représentait la société dont le mandat est échu : même refus, jusqu'à la remise ; Nadia, effacée, achète
+    un autre lot : Sofia l'inscrit de nouveau, avec le même courriel, c'est accepté, et « toutes mes
+    données » ne montre rien d'avant l'effacement.
   - `@security` : personne n'agit sur la fiche d'un autre sans y avoir droit ; Nadia, qui lit la facture,
     lit les phrases de son avertissement, sans savoir qui les a lues avant de continuer ; « toutes mes
     données » de Nadia ne montre aucun avertissement lu par Bruno ; après le PV transmis, aucune réponse,
@@ -4006,7 +4100,8 @@ dans le modèle, sans relecture d'un professionnel. Les autres restent ouvertes.
 - **Question 50** : représenter une société dans un titre retient l'effacement, et compte pour prévenir une
   ACP d'un second facteur retiré, d'un accès fermé ou d'un nom corrigé (FR-045, FR-050, A5, S5, T8).
 - **Question 51** : l'effacement des données de tout syndic sortant attend une remise complète du dossier
-  (FR-045, A5, M3). Refuser, cas 3.
+  (FR-045, A5, M3). Refuser, cas 3. Reste à trancher : un syndic déjà sortant décède avant la remise, ou sa
+  société est dissoute avant elle. Aucun geste ne l'inscrit, et la remise reste attendue.
 - **Question 3** : tout syndic sortant lit le dossier 90 jours après la fin de son mandat, pas au-delà
   (FR-042, M3).
 - **Questions 60 à 63** : informer une personne inscrite par une autre, durée de garde d'une fiche sans
