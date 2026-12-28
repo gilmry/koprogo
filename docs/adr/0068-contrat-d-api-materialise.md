@@ -7,7 +7,8 @@
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le quatorzième dit ce que le PO a retiré. Du quinzième au vingt-troisième, du 2026-12-27, ils sont décidés
   par délégation ; le dix-septième suit deux décisions du PO, et le vingt-troisième une.
-  Du vingt-quatrième au vingt-huitième, du 2026-12-28, ils sont décidés par délégation
+  Du vingt-quatrième au vingt-huitième, du 2026-12-28, ils sont décidés par délégation.
+  Le vingt-neuvième, du même jour, porte les décisions du PO, **à signer par lui**
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -822,3 +823,23 @@ garde sa part. « Première issue, puis recours » : la dernière issue vaut pou
 | Rôle du premier litige corrigé, un recours le cite, un exercice est clos | le recours a le nouveau rôle ; une écriture corrective à somme nulle | recopier le rôle sur le recours |
 
 Les autres cas de parts sont dans les stories 5.30, 5.31 et 6.45, qui font foi : quatrième réponse sur un premier litige, charge à la clé d'un seul lot, lot vendu.
+
+## Vingt-neuvième amendement du 2026-12-28
+
+**À signer par le PO.** Il porte au contrat ses décisions du 2026-12-28 (C15, T10, M21, S1). La forme est décidée par délégation du PO. Toujours 80 points d'API.
+
+1. **Accord sur un jugement** : `POST /acps/{acp}/jugements` avec `a_confirmer` et `empreinte`, et rien d'autre. La réponse à l'inscription est « a_confirmer » ou « valide ».
+   Refus : 403 « accord_d_un_autre_administrateur » et « jugement_pas_lu » ; 409 `etat_change`, « accord_a_relire ».
+2. **Ce qui se lit d'ici là** : `jugements_a_confirmer` avec l'ACP, pour qui peut donner l'accord ; `jugement_en_attente` sur le litige, pour tous ses lecteurs ; l'annonce
+   « jugement_a_confirmer » après deux jours. Le dossier de vente n'en dit rien.
+3. **Deux natures de pièce**, « lettre_de_demission » et « acte_de_deces », sans choix de lecteur. Déposées autrement que privées : 422 « piece_de_fin_privee ».
+4. **Fin préparée** : `piece` si elle s'ouvre, sinon `piece_reservee`, toujours l'une des deux. Un titre clos suit la même règle, avec `piece_de_fin`.
+5. **PV signé déposé par le syndic** : un avertissement de plus, « pv_a_la_place », avant celui du titre s'il y en a un. Refus : 409 « pv_deja_depose », 422 « pv_sans_texte ».
+6. **Devis unique** : le contrat le disait déjà. Sans motif, l'acte s'inscrit après l'avertissement, « motif non donné ».
+7. **Le gate** contrôle les deux natures et leur visibilité, la pièce ouverte par motif, ce que montre un jugement qui attend, et les deux avertissements du dépôt d'un PV.
+
+| Où poser l'accord ? | Pour | Contre |
+|---|---|---|
+| Une route de confirmation | explicite | une route de plus, au plafond de 80 |
+| Ouvrir le litige à l'administratrice | aucun schéma neuf | elle lirait plus que ce jugement (S1) |
+| **Un champ sur l'inscription, et une liste avec l'ACP (retenu)** | même forme qu'un titre ou une fin de mandat | deux gestes sur une route, à distinguer dans les tests |

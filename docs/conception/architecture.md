@@ -131,6 +131,8 @@ Le sens des dépendances ([ADR 0064](../adr/0064-socle-et-decoupage-du-noyau.md)
     déduit et ne s'écrit jamais à part. Un acte annulé ou remplacé reste lisible (A2).
   - **L'issue du litige et l'effet sur une décision se disent à part** (A7, C15). Aucun ne se déduit de l'autre. Un jugement qui ne cite que la décision
     ne termine aucun litige.
+  - **Un jugement inscrit par un syndic partie adverse attend** l'accord d'une administratrice (Décidé par le PO le 2026-12-28, C15). `assemblee` le garde « à confirmer » :
+    ni `issue`, ni une part, ni une décision, ni les votes retenus ne le lisent avant l'accord. Le détail est au § 4.
   - **Un litige mal inscrit se corrige par un second**, qui le remplace. Sa fin, ses jugements, ses pièces et ses frais se lisent avec le second.
   - **Le rôle et la réponse** (C15) : le rôle dit qui a fait la demande de départ, la réponse ce qu'elle devient. « sans_changement » termine le litige sans issue : il se
     lit toujours « termine_sans_issue », et la réponse à l'acte ne dit rien d'un litige d'avant.
@@ -257,7 +259,10 @@ d'API par point d'API.
   - **Un syndic arrive après l'envoi de cette convocation**, avant ou pendant la séance : il ne la reprend pas. La personne qui a convoqué la tient jusqu'au PV
     transmis. Le syndic fait tous ses autres gestes et ne note rien dans cette séance. (Décidé par délégation du PO)
   - **Où la règle se vérifie** : dans le service d'accès, à chaque appel. Il lit qui a convoqué sur la convocation validée, pas les titres de syndic du jour. Ouvrir,
-    noter une présence ou un vote, rédiger le PV, le déposer signé : le syndic reçoit 403 `titre_insuffisant` (M21), et rien n'est écrit.
+    noter une présence ou un vote, rédiger le PV : le syndic reçoit 403 `titre_insuffisant` (M21), et rien n'est écrit.
+  - **Une seule exception, le dépôt du PV signé** (Décidé par le PO le 2026-12-28, M21, FR-008) : si la personne qui a convoqué ne le peut plus, le syndic en fonction le
+    dépose, provisoire compris. L'ordre est fixe : son titre ; un PV déjà déposé, 409 ; un `document` qui n'est pas le dernier texte rédigé, 422, une seule réponse
+    pour les trois cas ; puis l'avertissement. Le cas d'usage ne lit aucun vote ni aucune observation pour lui répondre.
 - **Ce qui se lit en tenant la séance**, et par personne d'autre (G11, G21, § 13 du modèle). (Décidé par délégation du PO)
   - Quatre éléments : les votes notés, les observations des occupants, le résultat avec les voix sans droit, et la trace des avertissements qui en
     dépendent, listée par `x-tenue-de-seance` du contrat. Le cas et la situation y comptent ensemble.
@@ -420,7 +425,7 @@ entrée, le rang, la date et l'empreinte. Ni type, ni nom, ni auteur (A1). Le no
   transaction, par l'écriture de ces lignes. La part se compte par personne, sous tous ses titres. Le syndic en fonction et qui tient une séance n'ont pas
   de part et vont seuls dans la réserve. Refus : 422 `quota_atteint`. Chiffres : [sécurité, § 5](securite.md#taille-débit-et-quota-sec-017).
 - **`gestes_du_serveur`** : le compte de l'application peut ajouter une ligne, jamais la modifier ni la supprimer.
-- **`journal_des_gestes`**, table technique qui s'ajoute à celles du PRD : une ligne par geste de la commande, par geste sur une fiche, par effacement et par lecture de la pièce d'un acte de base à valider (§ 4), écrite dans la
+- **`journal_des_gestes`**, table technique qui s'ajoute à celles du PRD : une ligne par geste de la commande, par geste sur une fiche, par effacement, et par lecture de la pièce d'un acte de base à valider, d'une lettre de démission ou d'un acte de décès à confirmer (FR-004), ou d'un jugement qui attend un accord (FR-027) (§ 4), écrite dans la
   transaction du geste. Un rang sans trou, le geste, les identifiants, le moment. Jamais le contenu, jamais le motif. En ajout
   seul. Le travail de fond la sort sur la sortie standard, au moins une fois ; sa position est gardée à part (§ 9 bis).
 - **`effet` d'une correction** : le jour de la première inscription se calcule au constat et se rend avec lui. À la
@@ -734,8 +739,8 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 | Envoyés ensemble | Qui passe d'abord | Ce qui arrive |
 |---|---|---|
 | Clôture et constat | la clôture | elle passe. Le constat est inscrit, et l'exercice clos ne change pas |
-| | le constat | la clôture est refusée, et nomme la vente (422) |
-| Clôture et confirmation | la clôture | elle est refusée : la vente est à confirmer (422). La confirmation passe ensuite |
+| | le constat | la clôture avertit, et nomme la vente. Continuée, elle passe (C20) |
+| Clôture et confirmation | la clôture | elle avertit : la vente est à confirmer. Continuée, elle passe, et la confirmation donne ensuite une écriture corrective (C19, C20) |
 | | la confirmation | la clôture passe, et partage l'exercice |
 | Confirmation et constat, même « sans suite » | la confirmation | le constat est refusé (409) |
 | | le constat | la confirmation est refusée (409) |
@@ -746,7 +751,7 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 | Première reprise et confirmation d'un transfert | la reprise | la confirmation passe, si l'acte est après elle |
 | | la confirmation | elle est refusée : la reprise manque (422). La reprise s'inscrit ensuite |
 | Clôture et constat de correction | la clôture | elle passe. La correction est refusée : un exercice est clos (422) |
-| | le constat | la clôture est refusée : la correction est à confirmer (422) |
+| | le constat | la clôture avertit : la correction est à confirmer. Continuée, elle passe (C20) |
 | Correction et transfert du même lot, à confirmer | la correction | elle passe. Le transfert est vérifié ensuite, sur les bons titulaires |
 | | le transfert | il est refusé : la correction attend (422) |
 | Correction confirmée et appel envoyé | la correction | l'appel part au nom de la bonne personne |
@@ -787,11 +792,14 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 | Présence ou vote corrigé, et PV signé sur l'ancien texte | la correction | le PV rédigé est périmé. La signature nomme le document signé (`document`) : ce n'est plus le dernier, 409 `etat_change`, « pv_perime » |
 | PV rédigé de nouveau et PV signé | la signature | la rédaction est refusée : le PV est validé |
 | | la rédaction | la signature est refusée (409) |
+| Deux dépôts du même PV, par la personne qui a convoqué et par le syndic (M21) | l'un ou l'autre | le second est refusé, 409 « pv_deja_depose ». Une seule annonce, et les titres ne se préparent qu'une fois |
 | Charge payée et charge annulée | le paiement | l'annulation est refusée : la charge est payée (422) |
 | | l'annulation | le paiement est refusé (409) |
 | Deux litiges qui citent la même charge | l'un | l'autre est refusé : la charge est déjà liée (422), sauf un recours qui cite le premier |
 | Litige remplacé et jugement qui le cite | le remplacement | le jugement qui cite le premier est refusé (409) ; il se refait sur le second |
-| | le jugement | le second litige le reprend, et les parts suivent |
+| | le jugement | le second litige le reprend, et les parts suivent. Un jugement qui attend un accord aussi, sans effet d'ici là (C15) |
+| Accord sur un jugement, et jugement inscrit de nouveau | l'accord | le premier vaut. Le second le corrige, et attend à son tour s'il vient du même syndic |
+| | l'inscription | l'accord est refusé, 409 `etat_change` : elle relit |
 | Deux paiements d'une même charge, ou deux contre-passations d'un même encaissement | l'un | l'autre est refusé |
 | Compte de l'ACP changé et accès de qui agit fermé | le changement | il vaut, et la fermeture le liste |
 | | la fermeture | le changement est refusé (401), et la liste ne le porte pas |
@@ -887,11 +895,14 @@ décidé par délégation)
   un autre titre de syndic prêt. Pour une révocation par l'assemblée, aussi la décision qui révoque ce syndic et le PV signé.
 - **Qui ne confirme pas** : qui a préparé, tenu la séance, déposé le PV ou la requête, 403 « titre_prepare_par_la_meme_personne » ; le syndic en place, la
   personne élue, et leur représentant, 403 « titre_pour_soi ». Des personnes se comparent, jamais des titres.
-- **Ce que lit qui confirme** : `motif`, `effet`, le jour dit par la pièce, et `nature_de_la_piece`. La pièce elle-même ne s'ouvre pas, sauf le PV signé (S1).
+- **Ce que lit qui confirme** : `motif`, `effet`, le jour dit par la pièce, et `nature_de_la_piece`. S'ouvrent aussi : le PV signé d'une révocation, la lettre d'une
+  démission, l'acte de décès (Décidé par le PO le 2026-12-28, S1). Les deux dernières passent par la route qui lit une pièce, comme celle d'un acte de base : sous une même
+  transaction, le cas d'usage relit la nature, la fin préparée qui la cite et attend encore, et le droit de confirmer. La trace s'écrit d'abord. Lire n'est pas
+  obligatoire. Toute autre pièce est dite « réservée ».
 - **Une préparation ne se retouche pas** : une neuve remplace celle qui attend. Confirmer l'ancienne : 409 `etat_change`.
 - **Le jour se lit une fois**, dans l'`Horloge`, sous le verrou. Le dernier jour est celui de la confirmation, compté en entier, ou le jour dit s'il vient plus tard.
   Jamais après le terme. Le jour dit, facultatif, se garde à côté. Un titre pas encore commencé ne commence pas.
-- **Jugement** : une personne l'inscrit (A7). La fin du titre qu'il décide se prépare et se confirme comme les autres.
+- **Jugement** : une personne l'inscrit (A7), et un syndic partie adverse attend un accord (C15). La fin du titre qu'il décide se prépare et se confirme comme les autres.
 - **Un paiement du syndic part en même temps** : le verrou les range. Le jour de la confirmation, le paiement vaut dans les deux ordres, car le mandat court
   encore. Il relit le titre sous le verrou, et non au début de la demande : le lendemain, il est refusé, 403 `titre_insuffisant`, « mandat_echu », et rien
   n'est écrit.
@@ -900,6 +911,18 @@ décidé par délégation)
   « Sans syndic ensuite » se dit pour tous les motifs.
 - **Sans confirmation**, le mandat continue. Après deux jours, le travail de fond écrit « fin_de_mandat_a_confirmer », une seule fois par préparation.
 - **La passation s'ouvre dans la même transaction**, avec le dernier jour. Aucune pour une erreur de saisie.
+
+**Donner l'accord à un jugement** (Décidé par le PO le 2026-12-28, C15, FR-027). La forme est décidée par délégation du PO : la même route `POST /acps/{acp}/jugements`,
+avec `a_confirmer` et l'`empreinte` lue.
+
+- **Quand il attend** : à l'inscription, si la personne qui agit est syndic et partie adverse du litige cité, ou d'un litige qui attaque la décision citée. Le serveur le
+  juge une fois. Le titre perdu ensuite n'y change rien.
+- **Ce que lit l'administratrice** : `jugements_a_confirmer`, avec l'ACP, puis la pièce. Une seule fonction dit qui peut donner l'accord ; la liste, la pièce et
+  l'accord l'appellent. Pour les autres administratrices, la liste manque et la pièce répond comme une inconnue.
+- **La lecture se cherche dans `journal_des_gestes`** : même personne, même pièce, même jugement. Rien n'est cru de la demande. Aucune : 403 « jugement_pas_lu ».
+- **L'empreinte** porte tout ce qu'elle a lu, pièce comprise. Le serveur la recalcule sous le verrou de l'ACP. Différente : 409 `etat_change`.
+- **À l'accord**, dans une transaction : l'issue, la décision, les parts, l'écriture corrective et l'annonce, au jour de l'`Horloge`. Le jour du jugement se dit, il ne compte pas.
+- **Sans accord**, rien ne change. Après deux jours, le travail de fond écrit « jugement_a_confirmer », à tous les copropriétaires, une seule fois par inscription.
 
 **Lier des charges à un litige** (C14, C15, FR-027, FR-032) : `charges` et `charges_retirees`, à l'inscription du litige ou à son remplacement. (Décidé par délégation du PO)
 

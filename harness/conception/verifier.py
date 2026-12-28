@@ -119,7 +119,11 @@ EXEMPLES_EXIGES = {
     "GET /acps/{acp}/pieces/{piece}": {
         "403 lecture_finie": "titre_insuffisant",
     },
-    "GET /acps/{acp}/pieces": {"200 vide": None, "200 remboursement": None},
+    "GET /acps/{acp}/pieces": {
+        "200 vide": None,
+        "200 remboursement": None,
+        "200 lettre_de_demission": None,
+    },
     "GET /acps/{acp}/preuve": {"200 rompue": None},
     # T10 : la fin du mandat en place, préparée puis confirmée.
     "POST /acps/{acp}/titres/{titre}/cloture": {
@@ -138,13 +142,25 @@ EXEMPLES_EXIGES = {
         "422 pv_signe_absent": "regle_non_respectee",
         "422 refuse_selon_le_pv": "regle_non_respectee",
     },
-    "GET /acps/{acp}/titres": {"200 fin_a_confirmer": None, "200 demission_a_confirmer": None},
+    "GET /acps/{acp}/titres": {
+        "200 fin_a_confirmer": None,
+        "200 demission_a_confirmer": None,
+        "200 revocation_par_un_juge": None,
+    },
+    "GET /acps/{acp}": {"200 jugement_a_confirmer": None},
     # C15 : l'issue et l'effet se disent à part, un litige se corrige, un recours cite le litige d'avant.
     "POST /acps/{acp}/jugements": {
         "demande les_deux": None,
         "demande remplacement": None,
         "demande l_acp_perd": None,
         "demande sans_changement": None,
+        "demande syndic_partie_adverse": None,
+        "demande accord": None,
+        "201 en_attente": None,
+        "201 accord": None,
+        "403 accord_d_un_autre_administrateur": "titre_insuffisant",
+        "403 jugement_pas_lu": "titre_insuffisant",
+        "409 accord_a_relire": "etat_change",
     },
     "POST /acps/{acp}/litiges": {
         "demande l_acp_demande": None,
@@ -171,7 +187,12 @@ EXEMPLES_EXIGES = {
         "200 comptable_externe": None,
     },
     "GET /acps/{acp}/ma-part": {"200 partie_adverse": None, "200 litige_lie": None},
-    "GET /acps/{acp}/litiges": {"200 litige_corrige": None, "200 recours": None, "200 l_acp_perd": None},
+    "GET /acps/{acp}/litiges": {
+        "200 litige_corrige": None,
+        "200 recours": None,
+        "200 l_acp_perd": None,
+        "200 jugement_en_attente": None,
+    },
     "GET /acps/{acp}/annonces": {
         "200 pv_pas_transmis": None,
         "200 conseil": None,
@@ -181,6 +202,8 @@ EXEMPLES_EXIGES = {
         "200 mandat_fini": None,
         "200 fin_de_mandat": None,
         "200 decision_retablie": None,
+        "200 jugement_a_confirmer": None,
+        "200 pv_a_la_place": None,
     },
     "GET /acps/{acp}/passations/{passation}": {
         "200 remise_en_retard": None,
@@ -215,6 +238,7 @@ EXEMPLES_EXIGES = {
         "422 reserve": "quota_atteint",
         "403 mandat_echu": "titre_insuffisant",
         "422 remboursement_prive": "champ_invalide",
+        "422 piece_de_fin_privee": "champ_invalide",
     },
     "POST /personnes": {
         "demande inscrire": None,
@@ -297,6 +321,12 @@ EXEMPLES_EXIGES = {
     "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature": {
         "200 personne_effacee": None,
         "409 pv_perime": "etat_change",
+        "demande a_la_place": None,
+        "200 a_la_place": None,
+        "403 mandat_echu": "titre_insuffisant",
+        "409 pv_a_la_place": "avertissement_a_lire",
+        "409 pv_deja_depose": "etat_change",
+        "422 pv_sans_texte": "regle_non_respectee",
     },
     "POST /acps/{acp}/ventes/{vente}/transfert": {
         "demande correction": None,
@@ -390,10 +420,12 @@ AVERTISSEMENTS = {
     "POST /acps/{acp}/exercices/{exercice}/cloture": ("cloture", "EtatComptes"),
     "POST /acps/{acp}/passations/{passation}/remise": ("remise", "Passation"),
 }
-# Ce qu'une phrase peut citer. Jamais un nom, un motif ni une coordonnée. Un montant : la facture seule,
-# où le lecteur de la trace lit déjà le budget.
+# M21 : le même geste avertit deux fois, l'une après l'autre. D'abord le dépôt lui-même, puis le titre.
+AVERTISSEMENTS_D_ABORD = {f"{_SEANCE}/proces-verbal/signature": ("pv_a_la_place", "ProcesVerbal")}
+# Ce qu'une phrase peut citer. Jamais un motif ni une coordonnée. Un montant : la facture seule, où le
+# lecteur de la trace lit déjà le budget. Un nom : le PV signé seul, où qui a convoqué se lit déjà (M21).
 PARAMETRES = {"jour", "fin", "fin_votee", "lot", "annee", "nombre", "delai", "quotites", "seuil", "elements"}
-PARAMETRES_DE = {"facture": {"montant"}}
+PARAMETRES_DE = {"facture": {"montant"}, "pv_a_la_place": {"personne"}}
 # Actes que l'administratrice valide seule : elle ne lit ni exercice, ni appel, ni réserve (matrice).
 CAS_DE_L_ADMINISTRATRICE = {"quotites_corrigees", "confirmation"}
 FERMES_A_L_ADMINISTRATRICE = re.compile(r"\b(?:ann[ée]es?|r[ée]serves?|appel\w*)\b", re.I)
@@ -404,6 +436,7 @@ ANNONCES = (
     "budget_corrige", "titulaires_inscrits", "mandataire_inscrit", "decision_annulee",
     "paiement_contre_passe", "avoir_rendu", "mandat_bientot_echu", "mandat_echu", "comptes_corriges",
     "fin_de_mandat_a_confirmer", "decision_retablie", "pv_pas_transmis",
+    "jugement_a_confirmer",
 )  # fmt: skip
 # L'écran dit : année, facture, situation de départ, numéro de compte. Un refus aussi (FR-046).
 MOTS_DE_COMPTABLE = re.compile(r"\b(?:exercices?|charges?|reprises?|IBAN|cl[oô]t\w*)\b", re.I)
@@ -760,9 +793,11 @@ def avertissements_mal_dits(api):
                     morceaux = re.split(r"\{\w+\}", prevus[cas][s["situation"]])
                     if not re.fullmatch(".+?".join(map(re.escape, morceaux)), s["phrase"]):
                         yield f"{route} : avertissement {cas} : phrase de « {s['situation']} » changée"
-    for route, (cas, acte) in AVERTISSEMENTS.items():
-        if montres.get(route) != [cas]:
-            yield f"{route} : avertissement {cas} attendu, {montres.get(route, 'aucun')} montré"
+    for route, (cas, acte) in (*AVERTISSEMENTS_D_ABORD.items(), *AVERTISSEMENTS.items()):
+        attendus = [paire[route][0] for paire in (AVERTISSEMENTS_D_ABORD, AVERTISSEMENTS) if route in paire]
+        if sorted(montres.get(route, ())) != sorted(attendus):
+            lu = "aucun" if cas not in montres.get(route, ()) else montres[route]
+            yield f"{route} : avertissement {cas} attendu, {lu} montré"
         corps = ops[route].get("requestBody", {}).get("content", {}).values()
         if not any(a_le_champ(api, c["schema"], ["avertissement_lu"]) for c in corps):
             yield f"{route} : avertissement {cas} : rien pour dire qu'il est lu"
@@ -798,7 +833,8 @@ def refus_hors_des_cinq_cas(api):
     for ou, op in operations(api):
         averties = {
             s["situation"]
-            for s in prevus.get(AVERTISSEMENTS.get(court(ou), ("",))[0], {}).get("situations", ())
+            for paire in (AVERTISSEMENTS_D_ABORD, AVERTISSEMENTS)
+            for s in prevus.get(paire.get(court(ou), ("",))[0], {}).get("situations", ())
         }
         for statut, reponse in op["responses"].items():
             if "$ref" in reponse:
@@ -1224,6 +1260,75 @@ def liens_et_pieces_mal_caches(api, modele):
             yield "litige : une charge se retire en remplaçant le litige, jamais autrement (C14)"
 
 
+# S1, T10 : la seule sorte de pièce que chaque motif de fin ouvre à l'administratrice qui peut confirmer.
+PIECE_DE_FIN_OUVERTE = {
+    "revocation": "proces_verbal",
+    "demission": "lettre_de_demission",
+    "deces": "acte_de_deces",
+}
+PIECES_DE_FIN_PRIVEES = ("lettre_de_demission", "acte_de_deces")
+
+
+def pieces_de_fin_mal_montrees(api):
+    """T10, S1 : une lettre de démission et un acte de décès ont leur nature, et restent privés."""
+    schemas = api["components"]["schemas"]
+    liste = next(op for ou, op in operations(api) if court(ou) == "GET /acps/{acp}/pieces")
+    filtre = next(p["schema"] for p in liste["parameters"] if p.get("name") == "nature")
+    listes = [(n, schemas[n]["properties"]["nature"]) for n in ("PieceDemande", "Piece", "PieceDuDossier")]
+    listes += [("FinAConfirmer", schemas["FinAConfirmer"]["properties"]["nature_de_la_piece"])]
+    for ou, champ in (*listes, ("filtre des pièces", filtre)):
+        for nature in PIECES_DE_FIN_PRIVEES:
+            if nature not in champ["enum"]:
+                yield f"{ou} : la nature « {nature} » manque (T10)"
+    choix = schemas["PieceDemande"]["properties"]["lisible_par"].get("description", "")
+    for nature in PIECES_DE_FIN_PRIVEES:
+        if f"« {nature} »" not in choix:
+            yield f"PieceDemande : « lisible_par » ne dit pas qu'il est refusé avec « {nature} » (T10)"
+    vus = list(objets_des_exemples(api))
+    preparees = {
+        x["piece"]: PIECE_DE_FIN_OUVERTE[x["motif"]]
+        for _, x in vus
+        if x.get("motif") in {"demission", "deces"} and "piece" in x
+    }
+    for ou, x in vus:
+        if x.get("nature") in PIECES_DE_FIN_PRIVEES and x.get("visibilite", "privee") != "privee":
+            yield f"{ou} : {x['nature']} : toujours privée (T10)"
+        if "visibilite" in x and x["nature"] != preparees.get(x.get("identifiant"), x["nature"]):
+            yield f"{ou} : pièce d'une fin de mandat : une autre nature (T10)"
+
+
+# C15 : ce que lit qui donne l'accord. Rien d'autre du litige.
+JUGEMENT_LU = {
+    "identifiant", "inscrit_le", "numero_de_role", "role", "le", "texte", "issue", "decision", "effet",
+    "piece", "empreinte",
+}  # fmt: skip
+
+
+def accords_mal_dits(api):
+    """C15 : un jugement qui attend un accord. Ce que lit qui le donne, et ce que lisent les autres."""
+    schemas = api["components"]["schemas"]
+    lu = schemas.get("JugementAConfirmer", {"properties": {}})
+    if set(lu["properties"]) != JUGEMENT_LU or lu.get("additionalProperties") is not False:
+        yield f"schéma JugementAConfirmer : {', '.join(sorted(JUGEMENT_LU))}, et rien d'autre (C15)"
+    if absents := sorted({"role", "piece", "empreinte"} - set(lu.get("required", ()))):
+        yield f"schéma JugementAConfirmer : {', '.join(absents)} se lit toujours (C15)"
+    if "jugements_a_confirmer" in schemas["Acp"].get("required", ()):
+        yield "schéma Acp : « jugements_a_confirmer » exigé, son absence se verrait (C15)"
+    marque = schemas["Litige"]["properties"].get("jugement_en_attente", {})
+    if marque.get("const") is not True or "jugement_en_attente" in schemas["Litige"].get("required", ()):
+        yield "schéma Litige : « jugement_en_attente » : vrai ou absent (C15)"
+    if "jugement_en_attente" in schemas["Litige"].get("x-partie-adverse", ()):
+        yield "schéma Litige : la partie adverse lit aussi qu'un jugement attend (C15)"
+    for ou, x in objets_des_exemples(api):
+        for j in x.get("jugements_a_confirmer", ()):
+            if ("decision" in j) != ("effet" in j) or not {"issue", "decision"} & set(j):
+                yield f"{ou} : jugement à confirmer : l'issue, ou la décision et son effet (C15, A7)"
+            if j["identifiant"] in {a["identifiant"] for a in x.get("jugements", ())}:
+                yield f"{ou} : jugement à confirmer : il ne se lit pas encore avec les autres (C15)"
+        if "a_confirmer" in x and "empreinte" in x and set(x) != {"a_confirmer", "empreinte"}:
+            yield f"{ou} : accord sur un jugement : ce qui est inscrit ne se renvoie pas (C15)"
+
+
 def fins_de_mandat_mal_dites(api):
     """T10 : la fin d'un titre de syndic à deux, et ce que lit qui la confirme."""
     schemas = api["components"]["schemas"]
@@ -1238,8 +1343,12 @@ def fins_de_mandat_mal_dites(api):
     if "effet" in schemas["FinAConfirmer"]["required"] or "effet" in schemas["Cloture"].get("required", ()):
         yield "fin de mandat : la pièce peut ne dire aucun jour (T10)"
     for ou, x in objets_des_exemples(api):
-        if "nature_de_la_piece" in x and ("piece" in x) != (x["nature_de_la_piece"] == "proces_verbal"):
-            yield f"{ou} : fin à confirmer : seul un PV signé s'ouvre à qui confirme (S1, T10)"
+        if "nature_de_la_piece" in x:
+            ouverte = PIECE_DE_FIN_OUVERTE.get(x["motif"]) == x["nature_de_la_piece"]
+            if ("piece" in x) != ouverte or ("piece_reservee" in x) == ("piece" in x):
+                yield f"{ou} : fin à confirmer : la pièce de ce motif s'ouvre, toute autre est réservée (S1, T10)"
+        if "piece_de_fin" in x and "piece_de_fin_reservee" in x:
+            yield f"{ou} : titre clos : la pièce de sa fin, ou qu'elle est réservée, jamais les deux (T10)"
         fin = x.get("fin_a_confirmer")
         if fin and "sans_quorum" in fin.get("mentions", ()) and fin.get("motif") != "revocation":
             yield f"{ou} : fin à confirmer : une mention de vote, sans vote (T10)"
@@ -3312,6 +3421,7 @@ def verifier_exemples(api, modele):
     ecarts += [*dossiers_mal_montres(api), *remboursements_mal_montres(api)]
     ecarts += [*seance_mal_gardee(api), *mes_donnees_mal_dites(api), *litiges_mal_dits(api)]
     ecarts += [*liens_et_pieces_mal_caches(api, modele), *fins_de_mandat_mal_dites(api)]
+    ecarts += [*pieces_de_fin_mal_montrees(api), *accords_mal_dits(api)]
     ecarts += [*remises_mal_montrees(api), *gestes_hors_mandat(api)]
     ecarts += [*partie_adverse_mal_refusee(api, modele), *decisions_attaquees_mal_dites(api)]
     ecarts += [*fin_des_votes_mal_dite(api, modele), *votes_retenus_mal_dits(api)]

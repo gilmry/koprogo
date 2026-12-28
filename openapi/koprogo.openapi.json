@@ -2389,6 +2389,65 @@
                         "post_acps_acp_pieces"
                       ]
                     }
+                  },
+                  "jugement_a_confirmer": {
+                    "summary": "Autre cas : Rosa, administratrice, lit un jugement inscrit par un syndic partie au procès",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000001",
+                      "nom_legal": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles",
+                      "nom_usuel": "Les Tilleuls",
+                      "numero_entreprise": "0123.456.749",
+                      "total_quotites": 1000,
+                      "lots_comptes": 6,
+                      "lots_total": 8,
+                      "regime_comptable": "simplifie",
+                      "syndic": "0193f0a1-7c00-7000-8000-000000000038",
+                      "etat_mandat": "en_cours",
+                      "bce": {
+                        "syndic_declare": {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "nom": "Bruno Exemple"
+                        },
+                        "declare_le": "2025-04-02",
+                        "conforme_au_titre": true
+                      },
+                      "corrections_posterieures": false,
+                      "lu_au": "2028-03-20",
+                      "nom_syndic": "Bruno Exemple",
+                      "exercice": 2028,
+                      "reprise_inscrite": true,
+                      "inscription": {
+                        "situation": "Rue des Tilleuls 1, 1000 Bruxelles",
+                        "transcription_le": "2015-06-01",
+                        "reception_provisoire_le": "2015-05-01",
+                        "piece": "0193f0a1-7c00-7000-8000-000000000072"
+                      },
+                      "mandat_fin": "2028-03-31",
+                      "droits": [
+                        "get_acps_acp",
+                        "get_acps_acp_titres",
+                        "get_acps_acp_depannages",
+                        "get_acps_acp_actes_de_base",
+                        "get_acps_acp_lots",
+                        "post_acps_acp_titres",
+                        "post_acps_acp_actes_de_base",
+                        "post_acps_acp_pieces",
+                        "post_acps_acp_jugements"
+                      ],
+                      "jugements_a_confirmer": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000017001",
+                          "inscrit_le": "2028-03-10T10:00:00+01:00",
+                          "numero_de_role": "28/0017/A",
+                          "role": "defendeur",
+                          "le": "2028-03-06",
+                          "texte": "La demande est fondée.",
+                          "issue": "fondee",
+                          "piece": "0193f0a1-7c00-7000-8000-000000017002",
+                          "empreinte": "3f9a1c5e7b2d4860a1c3e5f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b"
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -3516,7 +3575,7 @@
                     }
                   },
                   "demission_a_confirmer": {
-                    "summary": "Autre cas : Bruno démissionne. Rosa lit le motif, le jour dit et la sorte de pièce",
+                    "summary": "Autre cas : Bruno démissionne. Rosa lit le motif, le jour dit et la lettre",
                     "value": {
                       "elements": [
                         {
@@ -3535,9 +3594,51 @@
                             "identifiant": "0193f0a1-7c00-7000-8000-000000015007",
                             "motif": "demission",
                             "effet": "2027-04-30",
-                            "nature_de_la_piece": "autre",
+                            "nature_de_la_piece": "lettre_de_demission",
                             "prepare_le": "2027-03-16T10:00:00+01:00",
-                            "prepare_par_moi": false
+                            "prepare_par_moi": false,
+                            "piece": "0193f0a1-7c00-7000-8000-000000015003"
+                          },
+                          "avertissements": [
+                            {
+                              "cas": "fin_de_mandat",
+                              "situations": [
+                                {
+                                  "situation": "sans_syndic_ensuite",
+                                  "phrase": "L'ACP sera sans syndic, et aucun paiement ne partira."
+                                }
+                              ],
+                              "lu_le": "2027-03-16T10:00:00+01:00"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "revocation_par_un_juge": {
+                    "summary": "Autre cas : un juge révoque Bruno. Rosa lit le motif et la sorte de pièce, qui ne s'ouvre pas",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000038",
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "nom": "Bruno Exemple",
+                          "nature": "syndic",
+                          "etat": "en_cours",
+                          "debut": "2025-04-01",
+                          "fin": "2028-03-31",
+                          "remuneration": "gratuit",
+                          "piece": "0193f0a1-7c00-7000-8000-000000000082",
+                          "preuves_manquantes": [],
+                          "fin_a_confirmer": {
+                            "identifiant": "0193f0a1-7c00-7000-8000-000000015008",
+                            "motif": "revocation",
+                            "effet": "2027-04-30",
+                            "nature_de_la_piece": "jugement",
+                            "prepare_le": "2027-03-16T10:00:00+01:00",
+                            "prepare_par_moi": false,
+                            "piece_reservee": true
                           },
                           "avertissements": [
                             {
@@ -3988,7 +4089,7 @@
                   "value": {
                     "motif": "deces",
                     "effet": "2027-03-10",
-                    "piece": "0193f0a1-7c00-7000-8000-000000015003",
+                    "piece": "0193f0a1-7c00-7000-8000-000000015013",
                     "preparer": true,
                     "avertissement_lu": "8c1f0a2b3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8"
                   }
@@ -3998,14 +4099,14 @@
                   "value": {
                     "motif": "fin_de_fonction",
                     "effet": "2027-03-31",
-                    "piece": "0193f0a1-7c00-7000-8000-000000015003"
+                    "piece": "0193f0a1-7c00-7000-8000-000000015014"
                   }
                 }
               }
             }
           }
         },
-        "description": "Le syndic ne retire que ses propres délégations. Clore un titre, comme retirer une délégation, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Un titre de syndic finit avant son dernier jour en deux gestes, quel que soit le motif : une administratrice le prépare avec « preparer », une autre le confirme avec « a_confirmer ». En un geste : « titre_par_une_seule_personne ». Un mandat arrivé à son terme n'a rien à inscrire. Tout autre titre se clôt en un geste. Si aucun autre titre de syndic n'est prêt, un avertissement le dit avant chacun des deux gestes. Une décision « sans quorum » ou « adoptée selon le PV » y ajoute ses phrases. Révocation par l'assemblée : le PV signé est déposé d'abord, et le serveur cherche lui-même la décision dans l'ACP. Il faut un point qui révoque ce syndic, en élire un autre ne suffit pas. Un syndic nommé par un juge n'est jamais révoqué par l'assemblée (M8). Révocation par un juge : une personne inscrit le jugement (A7), la fin du titre se fait ici, à deux. Ne confirment jamais : qui a préparé, tenu la séance, déposé le PV ou la requête ; le syndic en place, la personne élue à sa place, et le représentant de chacun. S'il est administrateur, le syndic en place peut préparer sa propre fin. Le dernier jour est celui de la confirmation, compté en entier, ou le jour dit par la pièce s'il vient plus tard, jamais après le terme. D'ici là, le titre et ses délégations gardent leurs pouvoirs, après un décès aussi. Un titre pas encore commencé, dont la fin est confirmée avant son premier jour, ne commence pas. Le titre de la personne élue se confirme à part, et commence au plus tôt le lendemain. Mandat fini autrement entre-temps : « etat_change », il n'y a plus rien à confirmer. Ensuite, la passation s'ouvre et l'annonce « titre_clos » part à tous et au syndic. Après un décès ou une dissolution, personne n'a de remise à déclarer (T10, M3, M4)."
+        "description": "Le syndic ne retire que ses propres délégations. Clore un titre, comme retirer une délégation, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Un titre de syndic finit avant son dernier jour en deux gestes, quel que soit le motif : une administratrice le prépare avec « preparer », une autre le confirme avec « a_confirmer ». En un geste : « titre_par_une_seule_personne ». Un mandat arrivé à son terme n'a rien à inscrire. Tout autre titre se clôt en un geste. Si aucun autre titre de syndic n'est prêt, un avertissement le dit avant chacun des deux gestes. Une décision « sans quorum » ou « adoptée selon le PV » y ajoute ses phrases. Révocation par l'assemblée : le PV signé est déposé d'abord, et le serveur cherche lui-même la décision dans l'ACP. Il faut un point qui révoque ce syndic, en élire un autre ne suffit pas. Un syndic nommé par un juge n'est jamais révoqué par l'assemblée (M8). Révocation par un juge : une personne inscrit le jugement (A7), la fin du titre se fait ici, à deux. Ne confirment jamais : qui a préparé, tenu la séance, déposé le PV ou la requête ; le syndic en place, la personne élue à sa place, et le représentant de chacun. S'il est administrateur, le syndic en place peut préparer sa propre fin. Le dernier jour est celui de la confirmation, compté en entier, ou le jour dit par la pièce s'il vient plus tard, jamais après le terme. Démission et décès : la pièce se dépose avec la nature « lettre_de_demission » ou « acte_de_deces », et qui peut confirmer la lit jusqu'à la première confirmation. Lire n'est pas obligatoire (T10, S1). D'ici là, le titre et ses délégations gardent leurs pouvoirs, après un décès aussi. Un titre pas encore commencé, dont la fin est confirmée avant son premier jour, ne commence pas. Le titre de la personne élue se confirme à part, et commence au plus tôt le lendemain. Mandat fini autrement entre-temps : « etat_change », il n'y a plus rien à confirmer. Ensuite, la passation s'ouvre et l'annonce « titre_clos » part à tous et au syndic. Après un décès ou une dissolution, personne n'a de remise à déclarer (T10, M3, M4)."
       }
     },
     "/api/v1/acps/{acp}/preuves-du-syndic": {
@@ -12015,6 +12116,39 @@
                       ],
                       "transmis_le": "2027-03-20T10:00:00+01:00"
                     }
+                  },
+                  "a_la_place": {
+                    "summary": "Autre cas : Claire, syndic en fonction, l'a déposé à la place de Paul",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000014",
+                      "etat": "valide",
+                      "document": "0193f0a1-7c00-7000-8000-000000000024",
+                      "transmettre_avant_le": "2027-04-11",
+                      "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                      "titres_a_confirmer": [],
+                      "a_poster": [
+                        {
+                          "personne": "0193f0a1-7c00-7000-8000-000000000033",
+                          "nom": "Omar Exemple",
+                          "lots": [
+                            "C1"
+                          ]
+                        }
+                      ],
+                      "transmis_le": "2027-03-24T10:00:00+01:00",
+                      "avertissements": [
+                        {
+                          "cas": "pv_a_la_place",
+                          "situations": [
+                            {
+                              "situation": "pv_a_la_place",
+                              "phrase": "Vous déclarez que Paul Exemple ne peut plus déposer ce PV, et vous le déposez à sa place. Ensuite, aucune erreur de séance ne se corrige plus."
+                            }
+                          ],
+                          "lu_le": "2027-03-24T10:00:00+01:00"
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -12042,12 +12176,28 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Seule la personne qui a convoqué dépose le PV de cette séance.",
-                  "action": "Remettez-lui le PV signé.",
-                  "regle": "M21",
-                  "article": "3.87 § 10"
+                "examples": {
+                  "titre": {
+                    "summary": "Ni la personne qui a convoqué, ni le syndic en fonction",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Seule la personne qui a convoqué, ou le syndic en fonction à sa place, dépose ce PV.",
+                      "action": "Remettez-lui le PV signé.",
+                      "regle": "M21",
+                      "article": "3.87 § 10",
+                      "raison": "titre"
+                    }
+                  },
+                  "mandat_echu": {
+                    "summary": "Le mandat du syndic est fini : il ne dépose plus ce PV",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "raison": "mandat_echu",
+                      "message": "Votre mandat est échu depuis le 31 mars 2028 : vous ne déposez plus un PV à la place de la personne qui a convoqué.",
+                      "action": "Le syndic en fonction, même provisoire, le fera.",
+                      "regle": "M21"
+                    }
+                  }
                 }
               }
             }
@@ -12117,6 +12267,36 @@
                         "empreinte": "5d6d83c9911e2e991e15bdf97a88e780b225230da39b0076915418c44661e0ba"
                       }
                     }
+                  },
+                  "pv_deja_depose": {
+                    "summary": "Un second dépôt, même avec un autre PV",
+                    "value": {
+                      "code": "etat_change",
+                      "raison": "pv_deja_depose",
+                      "message": "Le PV signé de cette assemblée est déjà déposé.",
+                      "action": "Lisez-le dans cette assemblée.",
+                      "regle": "M21"
+                    }
+                  },
+                  "pv_a_la_place": {
+                    "summary": "Le syndic en fonction dépose le PV à la place de Paul",
+                    "value": {
+                      "code": "avertissement_a_lire",
+                      "raison": "pv_a_la_place",
+                      "message": "Relisez avant de continuer. Rien n'est inscrit pour le moment.",
+                      "action": "Remettez le PV à la personne qui a convoqué, ou continuez : la trace garde ce que vous avez lu.",
+                      "regle": "M21",
+                      "avertissement": {
+                        "cas": "pv_a_la_place",
+                        "situations": [
+                          {
+                            "situation": "pv_a_la_place",
+                            "phrase": "Vous déclarez que Paul Exemple ne peut plus déposer ce PV, et vous le déposez à sa place. Ensuite, aucune erreur de séance ne se corrige plus."
+                          }
+                        ],
+                        "empreinte": "b7d1e90c4a5f6382917c0d2e4f6a8b1c3d5e7f90a1b2c3d4e5f60718293a4b5c"
+                      }
+                    }
                   }
                 }
               }
@@ -12146,6 +12326,17 @@
                       "regle": "G13",
                       "article": "3.87 § 10",
                       "champ": "piece"
+                    }
+                  },
+                  "pv_sans_texte": {
+                    "summary": "Le syndic : ce repère n'est pas celui du dernier texte rédigé, ou aucun n'est rédigé",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "pv_sans_texte",
+                      "message": "Ce PV signé ne porte pas un texte à déposer. Rien n'est déposé.",
+                      "action": "Vérifiez le repère imprimé sur le PV.",
+                      "regle": "M21",
+                      "champ": "document"
                     }
                   }
                 }
@@ -12194,28 +12385,55 @@
               "schema": {
                 "$ref": "#/components/schemas/PvSigne"
               },
-              "example": {
-                "piece": "0193f0a1-7c00-7000-8000-000000000025",
-                "document": "0193f0a1-7c00-7000-8000-000000000024",
-                "signataires": [
-                  {
-                    "personne": "0193f0a1-7c00-7000-8000-000000000002",
-                    "nom": "Nadia Exemple"
-                  },
-                  {
-                    "personne": "0193f0a1-7c00-7000-8000-000000000031",
-                    "nom": "Bruno Exemple"
-                  },
-                  {
-                    "personne": "0193f0a1-7c00-7000-8000-000000000032",
-                    "nom": "Paul Exemple"
+              "examples": {
+                "depot": {
+                  "summary": "La personne qui a convoqué dépose le PV signé",
+                  "value": {
+                    "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                    "document": "0193f0a1-7c00-7000-8000-000000000024",
+                    "signataires": [
+                      {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                        "nom": "Nadia Exemple"
+                      },
+                      {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                        "nom": "Paul Exemple"
+                      }
+                    ]
                   }
-                ]
+                },
+                "a_la_place": {
+                  "summary": "Claire, syndic en fonction, a lu l'avertissement et continue",
+                  "value": {
+                    "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                    "document": "0193f0a1-7c00-7000-8000-000000000024",
+                    "signataires": [
+                      {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                        "nom": "Nadia Exemple"
+                      },
+                      {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                        "nom": "Bruno Exemple"
+                      },
+                      {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                        "nom": "Paul Exemple"
+                      }
+                    ],
+                    "avertissement_lu": "b7d1e90c4a5f6382917c0d2e4f6a8b1c3d5e7f90a1b2c3d4e5f60718293a4b5c"
+                  }
+                }
               }
             }
           }
         },
-        "description": "Déposer le PV signé. « document » dit quel texte a été signé. Si une présence ou un vote a été corrigé depuis cette rédaction, ou si le PV a été rédigé de nouveau, le dépôt est refusé et rien n'est gardé : aucune signature ne passe d'un texte à l'autre. Une fois le PV signé déposé, aucune erreur de séance ne se corrige plus (G17). Un PV rédigé avant l'effacement des votes notés se dépose encore après."
+        "description": "Déposer le PV signé. « document » dit quel texte a été signé. Si une présence ou un vote a été corrigé depuis cette rédaction, ou si le PV a été rédigé de nouveau, le dépôt est refusé et rien n'est gardé : aucune signature ne passe d'un texte à l'autre. Une fois le PV signé déposé, aucune erreur de séance ne se corrige plus (G17). Un PV rédigé avant l'effacement des votes notés se dépose encore après. La personne qui a convoqué le dépose. Si elle ne le peut plus, le syndic en fonction le dépose à sa place, provisoire compris, dans sa mission : ni un délégué, ni un syndic échu, ni une administratrice. Il le déclare en continuant après l'avertissement « pv_a_la_place », sans raison ni preuve. Il fait ce seul dépôt : il ne tient pas la séance, ne rédige ni ne corrige rien, et aucun vote noté, aucune observation ni aucune trace de correction ne lui est montré, ni avant, ni après. Pour lui, les refus viennent dans cet ordre : le titre ; un PV déjà déposé ; un « document » qui n'est pas le dernier texte rédigé, corrigé depuis, rédigé de nouveau ou jamais rédigé, toujours « pv_sans_texte », sans dire lequel ; puis le reste. L'avertissement vient ensuite. Si le PV donne aussi un titre qui avertit, l'avertissement de ce titre vient après le premier, et son « empreinte » vaut pour les deux. KoproGo ne compare pas la pièce avec les votes. Un titre déjà inscrit d'après ce PV ne se prépare pas une seconde fois. L'annonce « proces_verbal » dit alors que le syndic l'a déposé. Le premier dépôt compte : un second est refusé à tous, « pv_deja_depose » (M21, G17)."
       }
     },
     "/api/v1/acps/{acp}/decisions": {
@@ -12354,7 +12572,7 @@
         "tags": [
           "Assemblée"
         ],
-        "summary": "Inscrire un jugement, sur une décision ou un litige",
+        "summary": "Inscrire un jugement, sur une décision ou un litige, ou donner l'accord à un jugement qui attend",
         "x-exigences": [
           "FR-026",
           "FR-027",
@@ -12368,10 +12586,31 @@
                 "schema": {
                   "$ref": "#/components/schemas/Etat"
                 },
-                "example": {
-                  "identifiant": "0193f0a1-7c00-7000-8000-000000000095",
-                  "etat": "valide",
-                  "valide_le": "2027-09-10T10:00:00+02:00"
+                "examples": {
+                  "inscrit": {
+                    "summary": "Le jugement est inscrit, et vaut aussitôt",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000095",
+                      "etat": "valide",
+                      "valide_le": "2027-09-10T10:00:00+02:00"
+                    }
+                  },
+                  "en_attente": {
+                    "summary": "Bruno, syndic et partie adverse, l'inscrit : rien ne change encore",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000017001",
+                      "etat": "a_confirmer",
+                      "valide_le": "2028-03-10T10:00:00+01:00"
+                    }
+                  },
+                  "accord": {
+                    "summary": "Rosa a lu le jugement et donne l'accord : il vaut dès ce jour",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000017001",
+                      "etat": "valide",
+                      "valide_le": "2028-03-24T10:00:00+01:00"
+                    }
+                  }
                 }
               }
             }
@@ -12398,11 +12637,37 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "titre_insuffisant",
-                  "message": "Seuls le syndic et l'administratrice inscrivent un jugement.",
-                  "action": "Remettez-leur le jugement.",
-                  "regle": "A7"
+                "examples": {
+                  "titre": {
+                    "summary": "Le titre n'inscrit pas de jugement",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "message": "Seuls le syndic et l'administratrice inscrivent un jugement.",
+                      "action": "Remettez-leur le jugement.",
+                      "regle": "A7",
+                      "raison": "titre"
+                    }
+                  },
+                  "accord_d_un_autre_administrateur": {
+                    "summary": "Qui l'a inscrit, une partie adverse ou un cotitulaire : la même réponse",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "raison": "accord_d_un_autre_administrateur",
+                      "message": "Un autre administrateur doit donner cet accord.",
+                      "action": "Demandez à un autre administrateur de lire ce jugement.",
+                      "regle": "C15"
+                    }
+                  },
+                  "jugement_pas_lu": {
+                    "summary": "L'administratrice n'a pas ouvert la pièce",
+                    "value": {
+                      "code": "titre_insuffisant",
+                      "raison": "jugement_pas_lu",
+                      "message": "Vous n'avez pas encore ouvert ce jugement.",
+                      "action": "Lisez la pièce, puis donnez l'accord.",
+                      "regle": "C15"
+                    }
+                  }
                 }
               }
             }
@@ -12432,10 +12697,26 @@
                 "schema": {
                   "$ref": "#/components/schemas/Refus"
                 },
-                "example": {
-                  "code": "etat_change",
-                  "message": "Cet élément a changé depuis votre lecture.",
-                  "action": "Relisez-le, puis recommencez."
+                "examples": {
+                  "accord_a_relire": {
+                    "summary": "Le jugement a changé depuis la lecture, ou il est déjà confirmé, ou remplacé",
+                    "value": {
+                      "code": "etat_change",
+                      "message": "Ce jugement a changé depuis que vous l'avez lu. Rien n'est confirmé.",
+                      "action": "Relisez l'ACP : s'il attend encore, lisez-le de nouveau.",
+                      "regle": "C15",
+                      "raison": "accord_a_relire"
+                    }
+                  },
+                  "etat_change": {
+                    "summary": "Le litige ou le jugement cité a changé",
+                    "value": {
+                      "code": "etat_change",
+                      "message": "Cet élément a changé depuis votre lecture.",
+                      "action": "Relisez-le, puis recommencez.",
+                      "raison": "etat_change"
+                    }
+                  }
                 }
               }
             }
@@ -12574,12 +12855,29 @@
                     "piece": "0193f0a1-7c00-7000-8000-000000014008",
                     "texte": "L'appel est irrecevable."
                   }
+                },
+                "syndic_partie_adverse": {
+                  "summary": "Bruno, syndic, a demandé contre l'ACP. Il inscrit le jugement, qui attend un accord",
+                  "value": {
+                    "litige": "0193f0a1-7c00-7000-8000-000000017003",
+                    "issue": "fondee",
+                    "le": "2028-03-06",
+                    "piece": "0193f0a1-7c00-7000-8000-000000017002",
+                    "texte": "La demande est fondée."
+                  }
+                },
+                "accord": {
+                  "summary": "Rosa, administratrice, a lu la pièce et donne l'accord",
+                  "value": {
+                    "a_confirmer": "0193f0a1-7c00-7000-8000-000000017001",
+                    "empreinte": "3f9a1c5e7b2d4860a1c3e5f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b"
+                  }
                 }
               }
             }
           }
         },
-        "description": "Le syndic, ou l'administratrice sans titre. Elle désigne la décision ou le litige sans le lire, avec « vise » ou « numero_de_role ». Une décision annulée ou réformée est annoncée à tous les copropriétaires, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). Un jugement dit à part l'issue du litige qu'il cite et l'effet sur la décision qu'il cite : l'une ne se déduit pas de l'autre. L'issue dit ce que devient la demande de départ, et non l'appel ; « sans_changement » termine le litige sans lui donner d'issue. S'il ne cite que la décision, il ne termine aucun litige : un second, qui cite aussi le litige, le remplace. Une décision qui reprend son effet, par un jugement corrigé ou un recours, est annoncée à tous de la même façon. Un jugement sur un litige terminé sans jugement est accepté, et remplace cette fin. La réponse est la même dans les deux cas, et ne dit rien du litige. Un litige déjà jugé : 409 « etat_change », la même pour tous ; un appel est un autre litige, une erreur se corrige avec « remplace » (A2, C15). Si l'issue change la part de quelqu'un dans un exercice clos, une écriture corrective naît avec le jugement (C19). La réponse n'en dit rien."
+        "description": "Le syndic, ou l'administratrice sans titre. Elle désigne la décision ou le litige sans le lire, avec « vise » ou « numero_de_role ». Une décision annulée ou réformée est annoncée à tous les copropriétaires, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). Un jugement dit à part l'issue du litige qu'il cite et l'effet sur la décision qu'il cite : l'une ne se déduit pas de l'autre. L'issue dit ce que devient la demande de départ, et non l'appel ; « sans_changement » termine le litige sans lui donner d'issue. S'il ne cite que la décision, il ne termine aucun litige : un second, qui cite aussi le litige, le remplace. Une décision qui reprend son effet, par un jugement corrigé ou un recours, est annoncée à tous de la même façon. Un jugement sur un litige terminé sans jugement est accepté, et remplace cette fin. La réponse est la même dans les deux cas, et ne dit rien du litige. Un litige déjà jugé : 409 « etat_change », la même pour tous ; un appel est un autre litige, une erreur se corrige avec « remplace » (A2, C15). Si l'issue change la part de quelqu'un dans un exercice clos, une écriture corrective naît avec le jugement (C19). La réponse n'en dit rien. Inscrit par un syndic partie adverse du litige cité, ou d'un litige qui attaque la décision citée, le jugement attend l'accord d'une autre administratrice : la réponse est « a_confirmer », et rien ne change d'ici là, ni part, ni décision, ni fin du litige, ni annonce de décision. Un jugement à corriger garde son effet. Cela vaut pour les quatre réponses, pour un jugement corrigé, et sous tout titre ; cela se juge à l'inscription, et reste vrai s'il perd ce titre. Une nouvelle inscription sur le même litige ou la même décision remplace celle qui attend. Inscrit par une autre personne qui n'est pas partie adverse, un jugement vaut aussitôt, et il n'y a plus rien à confirmer. L'administratrice donne l'accord avec « a_confirmer » et l'« empreinte » lue. Refus, dans cet ordre : jugement inconnu ; accord d'un autre administrateur, la même réponse pour qui l'a inscrit, pour une partie adverse et pour un cotitulaire d'un lot de la personne que le litige cite ; remplacé, déjà confirmé ou changé depuis la lecture, « etat_change » ; pièce pas encore lue. Sa lecture de la pièce se cherche dans la trace, jamais dans la demande. Le jour de l'accord compte pour les parts, l'écriture corrective, l'annonce d'une décision et les votes gardés, avec le jour du jugement là où il se dit. Une fin sans jugement inscrite pendant l'attente vaut tout de suite ; l'accord donné, le jugement la remplace (A7, C15, C19, G17)."
       }
     },
     "/api/v1/acps/{acp}/litiges": {
@@ -13532,6 +13830,27 @@
                           "pieces": [
                             "0193f0a1-7c00-7000-8000-000000000077"
                           ]
+                        }
+                      ]
+                    }
+                  },
+                  "jugement_en_attente": {
+                    "summary": "Autre cas : Bruno, syndic, a inscrit le jugement de son procès. Il attend un accord",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000017003",
+                          "role": "defendeur",
+                          "objet": "Rembourser des frais de réparation",
+                          "montant_centimes": 0,
+                          "issue": "en_cours",
+                          "jugement_en_attente": true,
+                          "numero_de_role": "28/0017/A",
+                          "partie_adverse": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                            "nom": "Bruno Exemple"
+                          },
+                          "etat": "en_vigueur"
                         }
                       ]
                     }
@@ -20430,6 +20749,17 @@
                       "regle": "C19",
                       "champ": "visibilite"
                     }
+                  },
+                  "piece_de_fin_privee": {
+                    "summary": "Une lettre de démission ou un acte de décès déposé comme commun, ou avec des lecteurs choisis",
+                    "value": {
+                      "code": "champ_invalide",
+                      "raison": "piece_de_fin_privee",
+                      "message": "Cette pièce est toujours privée, et KoproGo fixe qui la lit. Rien n'est gardé de ce dépôt.",
+                      "action": "Choisissez « privée », sans choisir de lecteur.",
+                      "regle": "T10",
+                      "champ": "visibilite"
+                    }
                   }
                 }
               }
@@ -20475,7 +20805,7 @@
             }
           }
         },
-        "description": "Un copropriétaire dépose son accord au courriel et sa requête signée. La personne qui tient une séance dépose les procurations et le PV de cette séance. Une ACP garde 5 000 000 000 octets de pièces au plus. Au-delà, le dépôt est refusé, et deux dépôts en même temps ne dépassent pas ce total ensemble. Une personne en dépose 500 000 000 au plus par ACP, sous tous ses titres. À partir de 4 000 000 000, seuls déposent encore le syndic en fonction et la personne qui tient une séance, qui n'ont pas de part. Le total, la part et la réserve se jugent ensemble, dans la transaction du dépôt : juste à la borne, c'est accepté. Une personne sortante ne dépose rien, pas même pour sa remise (M3). La pièce d'un acte de base se dépose avec la nature « statuts », par une administratrice (B2). Une pièce de nature « remboursement » est toujours privée, et KoproGo fixe qui la lit. Seul qui peut rembourser un avoir la dépose. Tout acte autre qu'un remboursement qui la cite reçoit le refus d'une pièce inconnue (C19)."
+        "description": "Un copropriétaire dépose son accord au courriel et sa requête signée. La personne qui tient une séance dépose les procurations et le PV de cette séance. Une ACP garde 5 000 000 000 octets de pièces au plus. Au-delà, le dépôt est refusé, et deux dépôts en même temps ne dépassent pas ce total ensemble. Une personne en dépose 500 000 000 au plus par ACP, sous tous ses titres. À partir de 4 000 000 000, seuls déposent encore le syndic en fonction et la personne qui tient une séance, qui n'ont pas de part. Le total, la part et la réserve se jugent ensemble, dans la transaction du dépôt : juste à la borne, c'est accepté. Une personne sortante ne dépose rien, pas même pour sa remise (M3). La pièce d'un acte de base se dépose avec la nature « statuts », par une administratrice (B2). Une pièce de nature « remboursement » est toujours privée, et KoproGo fixe qui la lit. Seul qui peut rembourser un avoir la dépose. Tout acte autre qu'un remboursement qui la cite reçoit le refus d'une pièce inconnue (C19). Une lettre de démission ou un acte de décès, d'un syndic, est aussi toujours privé, et KoproGo fixe qui le lit : déposé comme commun, ou avec des lecteurs choisis, il est refusé et rien n'est gardé (T10, S1)."
       },
       "get": {
         "operationId": "get_acps_acp_pieces",
@@ -20585,6 +20915,27 @@
                     "value": {
                       "elements": []
                     }
+                  },
+                  "lettre_de_demission": {
+                    "summary": "Autre cas : la lettre de démission de Bruno, lue par Claire, syndic suivant",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000015003",
+                          "nature": "lettre_de_demission",
+                          "nom": "lettre-demission.pdf",
+                          "octets": 64200,
+                          "empreinte": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+                          "visibilite": "privee",
+                          "deposee_le": "2027-03-16T09:50:00+01:00",
+                          "deposee_par": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000036",
+                            "nom": "Sofia Exemple",
+                            "titre": "administrateur"
+                          }
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -20690,6 +21041,8 @@
                 "acte_de_vente",
                 "releve_bancaire",
                 "remboursement",
+                "lettre_de_demission",
+                "acte_de_deces",
                 "traduction",
                 "convocation",
                 "autre"
@@ -20704,7 +21057,7 @@
             "$ref": "#/components/parameters/Limite"
           }
         ],
-        "description": "Une pièce retirée reste dans la liste, avec « retiree_le » (A1). « nature » filtre toute la liste, pas la page déjà lue. (Décidé par délégation du PO) Une pièce de nature « remboursement » n'est dans la liste que pour qui peut l'ouvrir (C19). Une pièce faite pour un litige n'est pas dans la liste de sa partie adverse, sous aucun titre, et rien ne le dit. Une pièce déjà commune y reste, sans son lien avec le litige (C15)."
+        "description": "Une pièce retirée reste dans la liste, avec « retiree_le » (A1). « nature » filtre toute la liste, pas la page déjà lue. (Décidé par délégation du PO) Une pièce de nature « remboursement » n'est dans la liste que pour qui peut l'ouvrir (C19). Une pièce faite pour un litige n'est pas dans la liste de sa partie adverse, sous aucun titre, et rien ne le dit. Une pièce déjà commune y reste, sans son lien avec le litige (C15). Une lettre de démission ou un acte de décès n'y est aussi que pour qui peut l'ouvrir (T10, S1). Le jugement qui attend un accord n'y est pas pour l'administratrice qui le lit : elle le trouve dans « jugements_a_confirmer » (C15)."
       }
     },
     "/api/v1/acps/{acp}/pieces/{piece}": {
@@ -20845,7 +21198,7 @@
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ],
-        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5). La personne appelée à valider un acte de base lit aussi sa pièce : celle qu'une administratrice a déposée à cette fin, si elle n'a ni envoyé ni corrigé ce brouillon, et tant que l'acte attend encore sa validation. Chaque lecture laisse une trace (S1, B2). Une pièce de nature « remboursement » s'ouvre pour qui peut rembourser un avoir et, une fois l'avoir rendu, pour la personne remboursée, tant qu'elle a un titre. Toute pièce privée que le titre n'ouvre pas : 404, comme une pièce inconnue, sans dire pourquoi, au conseil, au commissaire et au comptable externe aussi (C15, C19, T9). Un titre qui n'ouvre aucune pièce : 403, avant de chercher la pièce. Avant de rendre le fichier, le serveur compare son empreinte à celle gardée au dépôt : différente, il n'en rend rien (A1). Un syndic sortant ouvre les pièces de sa passation jusqu'au quatre-vingt-dixième jour, et aucune ensuite, même par un lien direct (M3). De même pour une pièce faite pour un litige, demandée par sa partie adverse. Le comptable externe ouvre la facture d'un procès, sauf s'il est cette partie adverse, jamais la correspondance avec l'avocat (T9). Une pièce déjà commune s'ouvre pour tous (C15)."
+        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé, acte de vente, lettre de démission ou acte de décès d'un syndic, jugement qui attend un accord (S1). Les trois dernières : si elle peut confirmer, de la préparation ou de l'inscription à la première confirmation, le droit se jugeant à chaque lecture. Chaque lecture en laisse une trace, écrite avant d'ouvrir ; si elle ne s'écrit pas, rien ne s'ouvre. Une préparation ou une inscription neuve ferme la pièce de l'ancienne, un mandat fini autrement aussi (T10, C15). Une lettre de démission ou un acte de décès fait pour un litige reste fermé : seul un jugement qui attend un accord s'ouvre ainsi (C15). Une lettre de démission ou un acte de décès ne s'ouvre qu'à : la personne qui l'a déposée ; la personne syndic, pour sa propre lettre ; l'administratrice qui peut confirmer cette fin, jusqu'à la première confirmation ; le syndic suivant, dès qu'il est en fonction ; qui reçoit le dossier sans successeur. Les deux premières, tant qu'un titre ou la lecture de 90 jours leur ouvre l'ACP. À tous les autres, conseil et dépannage compris : 404 (T10, S1, M3). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5). La personne appelée à valider un acte de base lit aussi sa pièce : celle qu'une administratrice a déposée à cette fin, si elle n'a ni envoyé ni corrigé ce brouillon, et tant que l'acte attend encore sa validation. Chaque lecture laisse une trace (S1, B2). Une pièce de nature « remboursement » s'ouvre pour qui peut rembourser un avoir et, une fois l'avoir rendu, pour la personne remboursée, tant qu'elle a un titre. Toute pièce privée que le titre n'ouvre pas : 404, comme une pièce inconnue, sans dire pourquoi, au conseil, au commissaire et au comptable externe aussi (C15, C19, T9). Un titre qui n'ouvre aucune pièce : 403, avant de chercher la pièce. Avant de rendre le fichier, le serveur compare son empreinte à celle gardée au dépôt : différente, il n'en rend rien (A1). Un syndic sortant ouvre les pièces de sa passation jusqu'au quatre-vingt-dixième jour, et aucune ensuite, même par un lien direct (M3). De même pour une pièce faite pour un litige, demandée par sa partie adverse. Le comptable externe ouvre la facture d'un procès, sauf s'il est cette partie adverse, jamais la correspondance avec l'avocat (T9). Une pièce déjà commune s'ouvre pour tous (C15)."
       }
     },
     "/api/v1/acps/{acp}/preuve": {
@@ -21293,6 +21646,35 @@
                           "courriel": "envoye",
                           "en_tete": true,
                           "en_tete_jusqu_au": "2028-03-12",
+                          "objet": "0193f0a1-7c00-7000-8000-000000000010"
+                        }
+                      ]
+                    }
+                  },
+                  "jugement_a_confirmer": {
+                    "summary": "Autre cas : un jugement attend un accord depuis deux jours",
+                    "value": {
+                      "elements": [
+                        {
+                          "le": "2028-03-12T10:00:00+01:00",
+                          "nature": "jugement_a_confirmer",
+                          "texte": "Un jugement inscrit par le syndic attend l'accord d'un administrateur depuis deux jours. D'ici là, il ne change rien.",
+                          "courriel": "envoye",
+                          "en_tete": true
+                        }
+                      ]
+                    }
+                  },
+                  "pv_a_la_place": {
+                    "summary": "Autre cas : le syndic a déposé le PV à la place de la personne qui a convoqué",
+                    "value": {
+                      "elements": [
+                        {
+                          "le": "2027-03-24T10:00:00+01:00",
+                          "nature": "proces_verbal",
+                          "texte": "Le procès-verbal de l'assemblée du 12 mars 2027 est à lire. Le syndic l'a déposé à la place de la personne qui a convoqué.",
+                          "courriel": "envoye",
+                          "en_tete": false,
                           "objet": "0193f0a1-7c00-7000-8000-000000000010"
                         }
                       ]
@@ -25397,6 +25779,7 @@
             "titre_insuffisant"
           ],
           "2": [
+            "accord_a_relire",
             "apres_un_mouvement",
             "correction_exercice_clos",
             "correction_transfert_confirme",
@@ -25409,6 +25792,7 @@
             "exercice_commence",
             "lot_deja_appele",
             "passation_fermee",
+            "pv_deja_depose",
             "pv_perime",
             "vente_confirmee",
             "vote_dans_koprogo"
@@ -25418,6 +25802,7 @@
             "dossier_a_remettre",
             "fiche_effacee",
             "mandataire_de_lot",
+            "piece_de_fin_privee",
             "remboursement_prive",
             "titre_en_cours"
           ],
@@ -25475,6 +25860,7 @@
             "piece_pas_deposee_pour_un_acte",
             "point_d_information",
             "pv_absent",
+            "pv_sans_texte",
             "quotites",
             "remplacant_different",
             "reprise_absente",
@@ -25485,6 +25871,7 @@
             "votes_effaces"
           ],
           "5": [
+            "accord_d_un_autre_administrateur",
             "acte_par_la_meme_personne",
             "ancien_compte_en_service",
             "autre_compte_sans_confirmation",
@@ -25499,6 +25886,7 @@
             "demande_trop_lente",
             "demande_trop_lourde",
             "fiche_d_une_administratrice",
+            "jugement_pas_lu",
             "lien_inutilisable",
             "lot_a_son_nom",
             "mot_de_passe_trop_connu",
@@ -25567,7 +25955,7 @@
               "a_confirmer"
             ],
             "example": "valide",
-            "description": "« a_confirmer » : la fin d'un titre de syndic, préparée. Rien n'est clos tant qu'une autre administratrice n'a pas confirmé (T10)."
+            "description": "« a_confirmer » : la fin d'un titre de syndic, préparée, ou un jugement inscrit par un syndic partie au procès. Rien ne change tant qu'une autre administratrice n'a pas confirmé (T10, C15)."
           },
           "valide_le": {
             "type": "string",
@@ -25933,6 +26321,18 @@
               }
             ],
             "description": "Montrée à la seule administratrice. Absente s'il n'y a rien à confirmer, ou si le mandat a fini autrement (T10)."
+          },
+          "piece_de_fin": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000015003",
+            "description": "Pour un titre de syndic clos avant son terme : la pièce de sa fin. Présente si ce titre l'ouvre. Sinon « piece_de_fin_reservee » (T10)."
+          },
+          "piece_de_fin_reservee": {
+            "type": "boolean",
+            "const": true,
+            "example": true,
+            "description": "Vrai si la pièce de cette fin ne s'ouvre pas à qui lit ce titre clos. L'écran dit : « Cette pièce est privée. Votre titre ne l'ouvre pas. » Absent sinon. Jamais avec « piece_de_fin » (T10, C15)."
           }
         }
       },
@@ -26413,7 +26813,7 @@
             "format": "int64",
             "minimum": 0,
             "example": 1,
-            "description": "Ce que cette administratrice peut confirmer : titres, délégations, ventes, corrections des titulaires, et brouillons d'acte de base sans écart qu'elle n'a pas écrits (B2, C8, T10). Montré à la seule administratrice, dans « GET /acps »."
+            "description": "Ce que cette administratrice peut confirmer : titres, délégations, ventes, corrections des titulaires, brouillons d'acte de base sans écart qu'elle n'a pas écrits, et jugements inscrits par un syndic partie au procès (B2, C8, C15, T10). Montré à la seule administratrice, dans « GET /acps »."
           },
           "inscriptions_remplacees": {
             "type": "array",
@@ -26421,6 +26821,14 @@
               "$ref": "#/components/schemas/InscriptionRemplacee"
             },
             "description": "Les inscriptions corrigées, de la plus ancienne à la plus récente. Présent dans « GET /acps/{acp} » seulement. Absent s'il n'y en a pas (A2)."
+          },
+          "jugements_a_confirmer": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/JugementAConfirmer"
+            },
+            "description": "Les jugements auxquels cette administratrice peut donner l'accord, du plus ancien au plus récent. Montré à elle seule, dans « GET /acps/{acp} » seulement. Absent s'il n'y en a pas, et pour une administratrice qui ne peut pas le donner : rien ne dit alors pourquoi (C15)."
           }
         }
       },
@@ -29659,7 +30067,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000024",
-            "description": "Le texte que la pièce porte signé : « document » du PV rédigé. Une correction, puis une nouvelle rédaction, donnent un autre document : l'ancien est refusé, « pv_perime » (G17)."
+            "description": "Le texte que la pièce porte signé : « document » du PV rédigé, et le repère imprimé sur ce PV. Le syndic qui dépose à la place de la personne qui a convoqué recopie ce repère (M21). Une correction, puis une nouvelle rédaction, donnent un autre document : l'ancien est refusé, « pv_perime » (G17)."
           },
           "signataires": {
             "type": "array",
@@ -29771,11 +30179,6 @@
       "JugementDemande": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "le",
-          "piece",
-          "texte"
-        ],
         "properties": {
           "decision": {
             "type": "string",
@@ -29845,71 +30248,42 @@
             ],
             "example": "non_fondee",
             "description": "Ce que devient la demande de départ après ce jugement. Une ligne sous le champ : « Répondez pour la demande de départ, celle du premier procès, et non pour l'appel. » Rejetée sans être examinée : « non_fondee ». Acceptée pour une part seulement : « partiellement_fondee ». « sans_changement » : « Ce jugement ne change rien à la demande de départ. » Pour un pourvoi rejeté, une décision cassée ou un recours irrecevable. Le litige est terminé, mais ce n'est pas une issue : la précédente tient, s'il y en a une, et aucune part ne change. Elle vaut un jugement pour le reste. Qui l'inscrit n'a pas à connaître l'issue d'avant, et la réponse n'en dit rien. « issue » va avec « litige » ou « numero_de_role », et avec eux seuls. KoproGo ne la déduit jamais de « effet », ni l'inverse (C15)."
+          },
+          "a_confirmer": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000017001",
+            "description": "Le jugement en attente auquel cette demande donne l'accord, lu dans « jugements_a_confirmer ». Avec « empreinte », et rien d'autre : le reste est déjà inscrit et ne se renvoie pas (C15)."
+          },
+          "empreinte": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "example": "3f9a1c5e7b2d4860a1c3e5f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b",
+            "description": "L'« empreinte » lue avec le jugement en attente. Le serveur la recalcule sous le verrou. Si le rôle, l'issue ou la pièce ont changé depuis, rien ne se confirme et l'administratrice relit : « etat_change » (C15). Va avec « a_confirmer », et avec lui seul."
           }
         },
-        "description": "Un jugement cite un litige, une décision, ou les deux. Il dit à part l'issue du litige et l'effet sur la décision (A7, C15).",
+        "description": "Inscrire un jugement, ou donner l'accord à un jugement qui attend, avec « a_confirmer ». Un jugement inscrit cite un litige, une décision, ou les deux. Il dit à part l'issue du litige et l'effet sur la décision (A7, C15).",
         "allOf": [
           {
             "if": {
-              "required": [
-                "issue"
-              ]
-            },
-            "then": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "required": [
-                    "litige"
+                    "a_confirmer"
                   ]
                 },
                 {
                   "required": [
-                    "numero_de_role"
+                    "empreinte"
                   ]
                 }
-              ]
-            },
-            "else": {
-              "not": {
-                "anyOf": [
-                  {
-                    "required": [
-                      "litige"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "numero_de_role"
-                    ]
-                  }
-                ]
-              },
-              "required": [
-                "effet"
-              ]
-            }
-          },
-          {
-            "if": {
-              "required": [
-                "effet"
               ]
             },
             "then": {
-              "oneOf": [
-                {
-                  "required": [
-                    "decision"
-                  ]
-                },
-                {
-                  "required": [
-                    "vise"
-                  ]
-                }
-              ]
-            },
-            "else": {
+              "required": [
+                "a_confirmer",
+                "empreinte"
+              ],
               "not": {
                 "anyOf": [
                   {
@@ -29919,11 +30293,137 @@
                   },
                   {
                     "required": [
+                      "litige"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "effet"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "le"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "piece"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "texte"
+                    ]
+                  },
+                  {
+                    "required": [
                       "vise"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "numero_de_role"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "remplace"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "issue"
                     ]
                   }
                 ]
               }
+            },
+            "else": {
+              "required": [
+                "le",
+                "piece",
+                "texte"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "issue"
+                    ]
+                  },
+                  "then": {
+                    "oneOf": [
+                      {
+                        "required": [
+                          "litige"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "numero_de_role"
+                        ]
+                      }
+                    ]
+                  },
+                  "else": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "litige"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "numero_de_role"
+                          ]
+                        }
+                      ]
+                    },
+                    "required": [
+                      "effet"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "effet"
+                    ]
+                  },
+                  "then": {
+                    "oneOf": [
+                      {
+                        "required": [
+                          "decision"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "vise"
+                        ]
+                      }
+                    ]
+                  },
+                  "else": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "decision"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "vise"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -30214,6 +30714,12 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000013006",
             "description": "Le litige que celui-ci poursuit : appel, opposition ou cassation. La dernière issue vaut pour toute la suite des recours (C14). Absent s'il n'est pas cité."
+          },
+          "jugement_en_attente": {
+            "type": "boolean",
+            "const": true,
+            "example": true,
+            "description": "Vrai si un jugement attend un accord. L'écran dit : « Un jugement attend l'accord d'un administrateur. » Ni l'issue, ni la pièce, ni qui l'a inscrit ne se disent. D'ici là, « issue », les parts, les décisions et les votes retenus ne changent pas. Lu par qui lit le litige, partie adverse comprise. Absent sinon, et du dossier de vente pour tous (C15)."
           }
         },
         "x-partie-adverse": [
@@ -30594,7 +31100,7 @@
           "motif_devis_unique": {
             "type": "string",
             "example": "Deux autres entreprises ont refusé de remettre un prix.",
-            "description": "Attendu au-dessus du seuil avec un seul devis. Visible de tous les copropriétaires (C12).",
+            "description": "Pourquoi un seul devis, au-dessus du seuil. Sans lui, le contrat s'inscrit après un avertissement, « motif non donné ». Visible de tous les copropriétaires (C12).",
             "minLength": 1,
             "maxLength": 2000
           },
@@ -30712,7 +31218,7 @@
           "motif_devis_unique": {
             "type": "string",
             "example": "Deux autres entreprises ont refusé de remettre un prix.",
-            "description": "Attendu au-dessus du seuil avec un seul devis. Visible de tous les copropriétaires (C12)."
+            "description": "Pourquoi un seul devis, au-dessus du seuil. Sans lui, le contrat s'inscrit après un avertissement, « motif non donné ». Visible de tous les copropriétaires (C12)."
           },
           "cahier_des_charges": {
             "type": "string",
@@ -32302,11 +32808,13 @@
               "acte_de_vente",
               "releve_bancaire",
               "remboursement",
+              "lettre_de_demission",
+              "acte_de_deces",
               "traduction",
               "autre"
             ],
             "example": "statuts",
-            "description": "« remboursement » : tout ce qui prouve un avoir à rendre, demande écrite comprise, quel que soit le compte, et en espèces aussi. Toujours privée. La nature ne change plus après le dépôt (C19)."
+            "description": "« remboursement » : tout ce qui prouve un avoir à rendre, demande écrite comprise, quel que soit le compte, et en espèces aussi. Toujours privée. La nature ne change plus après le dépôt (C19). « lettre_de_demission » et « acte_de_deces » : ceux d'un syndic. Toujours privées, sans choix de lecteur, et leur nature ne change plus non plus (T10, S1)."
           },
           "visibilite": {
             "type": "string",
@@ -32324,7 +32832,7 @@
               "example": "0193f0a1-7c00-7000-8000-000000000002"
             },
             "maxItems": 200,
-            "description": "Pour une pièce privée. Refusé avec la nature « remboursement » : KoproGo fixe qui la lit (C19)."
+            "description": "Pour une pièce privée. Refusé avec les natures « remboursement », « lettre_de_demission » et « acte_de_deces » : KoproGo fixe qui les lit (C19, T10)."
           },
           "traduction_de": {
             "type": "string",
@@ -32394,12 +32902,14 @@
               "acte_de_vente",
               "releve_bancaire",
               "remboursement",
+              "lettre_de_demission",
+              "acte_de_deces",
               "traduction",
               "convocation",
               "autre"
             ],
             "example": "devis",
-            "description": "« convocation » : produite par KoproGo, jamais déposée. « remboursement » : la lisent qui peut rembourser un avoir et, une fois l'avoir rendu, la personne remboursée (C19)."
+            "description": "« convocation » : produite par KoproGo, jamais déposée. « remboursement » : la lisent qui peut rembourser un avoir et, une fois l'avoir rendu, la personne remboursée (C19). « lettre_de_demission » et « acte_de_deces » : les lisent seulement la personne qui l'a déposée ; la personne syndic, pour sa propre lettre ; l'administratrice qui peut confirmer cette fin, jusqu'à la première confirmation ; le syndic suivant, dès qu'il est en fonction ; qui reçoit le dossier sans successeur (T10, S1, M5, M6)."
           },
           "nom": {
             "type": "string",
@@ -33408,7 +33918,7 @@
             "items": {
               "$ref": "#/components/schemas/Litige"
             },
-            "description": "Sans « partie_adverse », « pieces », « charges », « votes_retenus », « mentions » ni « avertissements », fins et jugements compris, pour tous : notaire, vendeur, acheteur (C7, C15)."
+            "description": "Sans « partie_adverse », « pieces », « charges », « votes_retenus », « jugement_en_attente », « mentions » ni « avertissements », fins et jugements compris, pour tous : notaire, vendeur, acheteur (C7, C15)."
           },
           "documents": {
             "type": "array",
@@ -33476,10 +33986,11 @@
               "comptes_corriges",
               "fin_de_mandat_a_confirmer",
               "decision_retablie",
-              "pv_pas_transmis"
+              "pv_pas_transmis",
+              "jugement_a_confirmer"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo, ou d'une assemblée tenue hors de KoproGo (A8). Le texte dit le jour de l'assemblée. « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit (A5). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. Exception : le retrait d'une pièce faite pour un litige n'est pas annoncé à sa partie adverse, et rien ne le dit ; celui d'une pièce commune l'est à tous (S5, C15). « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « litige » : à tous les copropriétaires, à l'inscription de l'action. Le texte ne dit jamais si une pièce existe. La fin sans jugement ne s'annonce pas (C15). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « avoir_rendu » : à la seule personne à qui un avoir est rendu, à chaque fois, même sans lot. Le texte dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en espèces. Ni montant, ni IBAN (C19). « mandat_bientot_echu » : nonante jours avant la fin du mandat de syndic, ou à l'inscription d'un mandat plus court, en tête jusqu'au dernier jour. Jamais si le suivant est déjà inscrit (M2). « mandat_echu » : le lendemain de la fin, s'il n'y a pas de suivant, en tête jusqu'à ce qu'un syndic soit en fonction (M2). Leur courriel ne nomme personne. « comptes_corriges » : une écriture corrective, à chaque personne qui y a une ligne, et à elle seule, même sans lot. Pour un procès, le texte ne dit jamais qu'une charge est liée à un litige, ni qu'elle l'était (C15, C19). « fin_de_mandat_a_confirmer » : à tous les copropriétaires, après deux jours d'attente, en tête jusqu'à la confirmation ou la fin du mandat (T10). « decision_retablie » : à tous les copropriétaires, quand une décision annulée ou réformée reprend son effet, par un jugement corrigé ou un recours. Jamais en tête (A7, C15). « pv_pas_transmis » : un mois avant l'effacement des votes notés, si le PV n'est pas transmis. À une seule personne : celle qui tient la séance ; si elle n'a plus de titre ce jour-là, le syndic en fonction ; à défaut, l'administratrice. Rendue à elle seule, ni au syndic ni au conseil, et sans « a_poster ». En tête jusqu'à la transmission du PV, un litige qui retient ces votes, ou l'effacement. Aucune tant qu'un litige les retient. Quand plus aucun ne les retient, par sa fin ou par un remplacement, et qu'il reste un mois ou moins avant l'effacement, elle part aussitôt, avec le nouveau jour. Le texte ne dit aucun vote et n'ouvre aucune lecture (G17)."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo, ou d'une assemblée tenue hors de KoproGo (A8). Le texte dit le jour de l'assemblée. « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « proces_verbal » : si le syndic a déposé le PV à la place de la personne qui a convoqué, le texte le dit, sans nommer cette personne ni donner de raison ; elle la reçoit aussi, même sans titre, tant que son compte est ouvert (M21). « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit (A5). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. Exception : le retrait d'une pièce faite pour un litige n'est pas annoncé à sa partie adverse, et rien ne le dit ; celui d'une pièce commune l'est à tous (S5, C15). « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « litige » : à tous les copropriétaires, à l'inscription de l'action. Le texte ne dit jamais si une pièce existe. La fin sans jugement ne s'annonce pas (C15). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « avoir_rendu » : à la seule personne à qui un avoir est rendu, à chaque fois, même sans lot. Le texte dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en espèces. Ni montant, ni IBAN (C19). « mandat_bientot_echu » : nonante jours avant la fin du mandat de syndic, ou à l'inscription d'un mandat plus court, en tête jusqu'au dernier jour. Jamais si le suivant est déjà inscrit (M2). « mandat_echu » : le lendemain de la fin, s'il n'y a pas de suivant, en tête jusqu'à ce qu'un syndic soit en fonction (M2). Leur courriel ne nomme personne. « comptes_corriges » : une écriture corrective, à chaque personne qui y a une ligne, et à elle seule, même sans lot. Pour un procès, le texte ne dit jamais qu'une charge est liée à un litige, ni qu'elle l'était (C15, C19). « fin_de_mandat_a_confirmer » : à tous les copropriétaires, après deux jours d'attente, en tête jusqu'à la confirmation ou la fin du mandat (T10). « decision_retablie » : à tous les copropriétaires, quand une décision annulée ou réformée reprend son effet, par un jugement corrigé ou un recours. Jamais en tête (A7, C15). « pv_pas_transmis » : un mois avant l'effacement des votes notés, si le PV n'est pas transmis. À une seule personne : celle qui tient la séance ; si elle n'a plus de titre ce jour-là, le syndic en fonction ; à défaut, l'administratrice. Rendue à elle seule, ni au syndic ni au conseil, et sans « a_poster ». En tête jusqu'à la transmission du PV, un litige qui retient ces votes, ou l'effacement. Aucune tant qu'un litige les retient. Quand plus aucun ne les retient, par sa fin ou par un remplacement, et qu'il reste un mois ou moins avant l'effacement, elle part aussitôt, avec le nouveau jour. Le texte ne dit aucun vote et n'ouvre aucune lecture (G17). « jugement_a_confirmer » : à tous les copropriétaires, après deux jours d'attente, en tête jusqu'à l'accord, ou jusqu'à un autre jugement qui le remplace. Le texte ne dit ni l'issue, ni le litige, ni qui est partie adverse (C15)."
           },
           "texte": {
             "type": "string",
@@ -37080,12 +37591,14 @@
               "correspondance_avocat",
               "acte_de_vente",
               "releve_bancaire",
+              "lettre_de_demission",
+              "acte_de_deces",
               "traduction",
               "convocation",
               "autre"
             ],
             "example": "devis",
-            "description": "« convocation » : produite par KoproGo, jamais déposée. Une pièce de nature « remboursement » n'entre dans aucun dossier remis (C19)."
+            "description": "« convocation » : produite par KoproGo, jamais déposée. Une pièce de nature « remboursement » n'entre dans aucun dossier remis (C19). « lettre_de_demission » et « acte_de_deces » : dans la liste pour qui peut les ouvrir, et pour personne d'autre (T10, M5, M6)."
           }
         },
         "additionalProperties": false
@@ -37725,6 +38238,7 @@
           "deux_tiers_exactement",
           "unanimite_avant_trente_jours",
           "resultat_proclame_different",
+          "pv_a_la_place",
           "assemblee_oubliee",
           "aucune_piece",
           "assemblee_le_jour_meme",
@@ -38002,6 +38516,16 @@
                 "situation": "resultat_proclame_different",
                 "modele": "Le résultat proclamé n'est pas le résultat calculé",
                 "phrase": "Pour {nombre} décisions, le résultat proclamé n'est pas le résultat calculé. Le PV montrera les deux, et ces décisions peuvent être contestées."
+              }
+            ]
+          },
+          "pv_a_la_place": {
+            "acte": "Déposer le PV signé à la place de la personne qui a convoqué",
+            "situations": [
+              {
+                "situation": "pv_a_la_place",
+                "modele": "La personne qui a convoqué ne peut plus le déposer, et aucune erreur de séance ne se corrige plus ensuite",
+                "phrase": "Vous déclarez que {personne} ne peut plus déposer ce PV, et vous le déposez à sa place. Ensuite, aucune erreur de séance ne se corrige plus."
               }
             ]
           },
@@ -38337,6 +38861,7 @@
           "quorum",
           "resultat_du_vote",
           "resultat_proclame",
+          "pv_a_la_place",
           "vente_ou_correction",
           "confirmation",
           "dossier_de_vente",
@@ -38920,7 +39445,7 @@
       "FinAConfirmer": {
         "type": "object",
         "additionalProperties": false,
-        "description": "La fin d'un titre de syndic, préparée par une administratrice, qui attend qu'une autre la confirme. Elle lit le motif, le jour dit et la sorte de pièce. D'ici là, le syndic garde tous ses pouvoirs (T10).",
+        "description": "La fin d'un titre de syndic, préparée par une administratrice, qui attend qu'une autre la confirme. Elle lit le motif, le jour dit, la sorte de pièce, et la pièce si elle s'ouvre. La lire n'est pas obligatoire. D'ici là, le syndic garde tous ses pouvoirs (T10).",
         "required": [
           "identifiant",
           "motif",
@@ -38979,6 +39504,8 @@
               "acte_de_vente",
               "releve_bancaire",
               "remboursement",
+              "lettre_de_demission",
+              "acte_de_deces",
               "traduction",
               "autre"
             ],
@@ -38989,7 +39516,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000025",
-            "description": "Le PV signé qui révoque ce syndic : l'administratrice le lit, et lui seul (S1). Absente pour toute autre sorte de pièce."
+            "description": "Présente si l'administratrice peut l'ouvrir pour confirmer : le PV signé d'une révocation, la lettre de démission pour une démission, l'acte de décès pour un décès (S1, T10). Chaque lecture des deux dernières laisse une trace. Sinon « piece_reservee »."
           },
           "prepare_le": {
             "type": "string",
@@ -39008,6 +39535,12 @@
               "$ref": "#/components/schemas/Mention"
             },
             "description": "« sans quorum », « adopté selon le PV », ou les deux. Absent s'il n'y a rien à dire."
+          },
+          "piece_reservee": {
+            "type": "boolean",
+            "const": true,
+            "example": true,
+            "description": "Vrai si cette pièce ne s'ouvre pas à qui lit, quelle que soit la raison. L'écran dit : « Cette pièce est privée. Votre titre ne l'ouvre pas. » Absent sinon. Jamais avec « piece » (T10, C15)."
           }
         }
       },
@@ -39088,6 +39621,99 @@
             ]
           }
         ]
+      },
+      "JugementAConfirmer": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Un jugement inscrit par un syndic partie au procès, qui attend l'accord d'une administratrice. L'écran dit d'abord : « Ce jugement est inscrit par un syndic partie au procès. » Elle lit la pièce, avec « GET /acps/{acp}/pieces/{piece} », puis donne l'accord ou ne fait rien. Rien d'autre du litige ne se lit : ni autre pièce, ni autre jugement, ni charge, ni montant, ni part, ni correspondance. Il ne se corrige pas ici : une nouvelle inscription remplace celle qui attend (C15).",
+        "required": [
+          "identifiant",
+          "inscrit_le",
+          "role",
+          "le",
+          "texte",
+          "piece",
+          "empreinte"
+        ],
+        "properties": {
+          "identifiant": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000017001",
+            "description": "À renvoyer dans « a_confirmer »."
+          },
+          "inscrit_le": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2028-03-10T10:00:00+01:00",
+            "description": "Le moment où il a été inscrit. Pour toute autre règle, le jour de l'accord compte (C15)."
+          },
+          "numero_de_role": {
+            "type": "string",
+            "example": "27/2345/A",
+            "description": "Celui du litige. Absent si le litige n'en a pas."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "demandeur",
+              "defendeur"
+            ],
+            "example": "defendeur",
+            "description": "Le rôle de l'ACP dans la demande de départ, celle du premier procès. L'écran le dit ainsi : qui a fait la demande de départ, l'ACP ou l'autre partie."
+          },
+          "le": {
+            "type": "string",
+            "format": "date",
+            "example": "2028-03-06",
+            "description": "Le jour du jugement."
+          },
+          "texte": {
+            "type": "string",
+            "example": "La demande est fondée."
+          },
+          "issue": {
+            "type": "string",
+            "enum": [
+              "fondee",
+              "partiellement_fondee",
+              "non_fondee",
+              "sans_changement"
+            ],
+            "example": "fondee",
+            "description": "La réponse inscrite pour la demande de départ. Absente si ce jugement ne cite que la décision que le litige attaque."
+          },
+          "decision": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DecisionVisee"
+              }
+            ],
+            "description": "La décision visée, par le jour de son assemblée et son rang. Absente si ce jugement n'en cite aucune."
+          },
+          "effet": {
+            "type": "string",
+            "enum": [
+              "annule",
+              "reforme",
+              "decide"
+            ],
+            "example": "annule",
+            "description": "Ce que ce jugement fait de la décision visée. Présent avec « decision », et alors seulement (A7)."
+          },
+          "piece": {
+            "type": "string",
+            "format": "uuid",
+            "example": "0193f0a1-7c00-7000-8000-000000017002",
+            "description": "Le jugement déposé. À ouvrir avant de donner l'accord : chaque lecture laisse une trace. Le jugement et sa pièce ne se lisent plus ici dès la première confirmation."
+          },
+          "empreinte": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "example": "3f9a1c5e7b2d4860a1c3e5f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b",
+            "description": "L'empreinte de tout ce qui se lit ici, pièce comprise. À renvoyer avec « a_confirmer ». Elle ne donne aucun droit."
+          }
+        }
       }
     },
     "responses": {

@@ -2043,16 +2043,17 @@ class Conception(unittest.TestCase):
         lue["ecritures_correctives"] = {"type": "array", "items": {"type": "string"}}
         self.vu(v.verifier_contrat(self.api), "l'administratrice ne lit aucun montant (S1)")
 
-    def avertissement(self, route):
+    def avertissement(self, route, cas=None):
         exemples = self.op(route)["responses"]["409"]["content"]["application/json"]["examples"]
-        return exemples[v.AVERTISSEMENTS[route][0]]["value"]
+        return exemples[cas or v.AVERTISSEMENTS[route][0]]["value"]
 
     def test_avertissements_sur_chaque_route(self):
         self.assertEqual(len(v.AVERTISSEMENTS), 26)
-        for route, (cas, acte) in v.AVERTISSEMENTS.items():
-            with self.subTest(route=route):
+        self.assertEqual(len(v.AVERTISSEMENTS_D_ABORD), 1)
+        for route, (cas, acte) in (*v.AVERTISSEMENTS_D_ABORD.items(), *v.AVERTISSEMENTS.items()):
+            with self.subTest(route=route, cas=cas):
                 self.setUp()
-                x = self.avertissement(route)
+                x = self.avertissement(route, cas)
                 a = x["avertissement"]
                 phrase = a["situations"][0]["phrase"]
                 autre = "reprise" if cas != "reprise" else "litige"
@@ -2088,7 +2089,7 @@ class Conception(unittest.TestCase):
         for schema in self.api["components"]["schemas"].values():
             schema.get("properties", {}).pop("avertissement_lu", None)
         vus = v.verifier_contrat(self.api)
-        for route, (cas, _) in v.AVERTISSEMENTS.items():
+        for route, (cas, _) in (*v.AVERTISSEMENTS_D_ABORD.items(), *v.AVERTISSEMENTS.items()):
             self.vu(vus, f"{route} : avertissement {cas} : rien pour dire qu'il est lu")
 
     def test_avertissement_hors_de_la_liste(self):
@@ -2905,8 +2906,12 @@ class Conception(unittest.TestCase):
             (lambda: schemas()["FinAConfirmer"]["required"].remove("motif"), "se lisent toujours"),
             (lambda: schemas()["FinAConfirmer"]["required"].remove("nature_de_la_piece"), "se lisent toujours"),
             (lambda: schemas()["Cloture"]["required"].append("effet"), "la pièce peut ne dire aucun jour"),
-            (lambda: lue("demission_a_confirmer").update(piece="x"), "seul un PV signé s'ouvre à qui confirme"),
-            (lambda: lue("fin_a_confirmer").pop("piece"), "seul un PV signé s'ouvre à qui confirme"),
+            (lambda: lue("demission_a_confirmer").pop("piece"), "la pièce de ce motif s'ouvre"),
+            (lambda: lue("demission_a_confirmer").update(piece_reservee=True), "la pièce de ce motif s'ouvre"),
+            (lambda: lue("demission_a_confirmer").update(nature_de_la_piece="courrier"), "toute autre est réservée"),
+            (lambda: lue("fin_a_confirmer").pop("piece"), "la pièce de ce motif s'ouvre"),
+            (lambda: lue("revocation_par_un_juge").update(piece="x"), "toute autre est réservée"),
+            (lambda: lue("revocation_par_un_juge").pop("piece_reservee"), "toute autre est réservée"),
             (lambda: lue("fin_a_confirmer").update(motif="demission"), "une mention de vote, sans vote"),
             (lambda: demande("confirmer").update(piece="x"), "confirmer une fin ne renvoie pas la pièce"),
             (lambda: demande("deces").update(motif="erreur_de_saisie"), "une erreur de saisie ne dit aucun jour"),
@@ -3006,6 +3011,56 @@ class Conception(unittest.TestCase):
             (lambda: deposee().update(nature="facture"), "une autre nature"),
             (lambda: lu("piece", lambda x: "charge" in x).update(piece=piece), "citée par un autre acte"),
             (lambda: lu("pieces", lambda x: "element" in x).update(pieces=[{"piece": piece}]), "citée par"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
+    def test_pieces_de_fin_mal_montrees(self):
+        """T10, S1 : la lettre de démission et l'acte de décès, leur nature et leur visibilité."""
+        champ = lambda nom, c="nature": self.api["components"]["schemas"][nom]["properties"][c]  # noqa: E731
+        liste = lambda: self.api["paths"]["/api/v1/acps/{acp}/pieces"]["get"]  # noqa: E731
+        filtre = lambda: next(p for p in liste()["parameters"] if p.get("name") == "nature")  # noqa: E731
+        lettre = lambda: self.exemple("GET /acps/{acp}/pieces", "200", "lettre_de_demission")["elements"][0]  # noqa: E731
+        for change, attendu in (
+            (lambda: champ("PieceDemande")["enum"].remove("acte_de_deces"), "PieceDemande : la nature"),
+            (lambda: champ("Piece")["enum"].remove("lettre_de_demission"), "Piece : la nature"),
+            (lambda: champ("PieceDuDossier")["enum"].remove("acte_de_deces"), "PieceDuDossier : la nature"),
+            (
+                lambda: champ("FinAConfirmer", "nature_de_la_piece")["enum"].remove("acte_de_deces"),
+                "FinAConfirmer : la nature",
+            ),
+            (lambda: filtre()["schema"]["enum"].remove("lettre_de_demission"), "filtre des pièces : la nature"),
+            (lambda: champ("PieceDemande", "lisible_par").update(description="Libre."), "ne dit pas qu'il est refusé"),
+            (lambda: lettre().update(visibilite="commune"), "lettre_de_demission : toujours privée"),
+            (lambda: lettre().update(nature="courrier"), "pièce d'une fin de mandat : une autre nature"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
+    def test_accords_mal_dits(self):
+        """C15 : ce que lit qui donne l'accord sur un jugement, et ce que lisent les autres."""
+        schemas = lambda: self.api["components"]["schemas"]  # noqa: E731
+        acp = lambda: self.exemple("GET /acps/{acp}", "200", "jugement_a_confirmer")  # noqa: E731
+        attend = lambda: acp()["jugements_a_confirmer"][0]  # noqa: E731
+        accord = lambda: self.exemple("POST /acps/{acp}/jugements", "demande", "accord")  # noqa: E731
+        for change, attendu in (
+            (
+                lambda: schemas()["JugementAConfirmer"]["properties"].update(partie_adverse={"type": "string"}),
+                "et rien d'autre (C15)",
+            ),
+            (lambda: schemas()["JugementAConfirmer"].pop("additionalProperties"), "et rien d'autre (C15)"),
+            (lambda: schemas()["JugementAConfirmer"]["required"].remove("piece"), "piece se lit toujours"),
+            (lambda: schemas()["Acp"].setdefault("required", []).append("jugements_a_confirmer"), "son absence se"),
+            (lambda: schemas()["Litige"]["required"].append("jugement_en_attente"), "vrai ou absent"),
+            (lambda: schemas()["Litige"]["x-partie-adverse"].append("jugement_en_attente"), "lit aussi qu'un jugement"),
+            (lambda: attend().update(effet="annule"), "l'issue, ou la décision et son effet"),
+            (lambda: attend().pop("issue"), "l'issue, ou la décision et son effet"),
+            (lambda: acp().update(jugements=[attend()]), "pas encore avec les autres"),
+            (lambda: accord().update(issue="fondee"), "ne se renvoie pas"),
         ):
             with self.subTest(attendu):
                 self.setUp()

@@ -86,3 +86,15 @@
   n'est dispensé. Les comptes suivent : 412 mutants, environ vingt heures et demie, durée supposée.
 - **[ADR 0068](../adr/0068-contrat-d-api-materialise.md)** : le vingt-huitième amendement renvoie aux stories 5.30, 5.31 et 6.45 pour les autres cas de parts.
 - **Pas fait** : stories, catalogue, relecture des tests. La suite complète du gate n'est pas lancée. Rien n'est poussé.
+
+## Cinq décisions du PO au contrat
+
+- **Autorisé par** : la session principale. Base : `fb51a3c8`. Décisions du PO du 2026-12-28 ; formes décidées par délégation du PO.
+- **Contrat** : accord sur un jugement, deux natures de pièce toujours privées, dépôt du PV signé par le syndic en fonction. Devis unique précisé. Toujours 80 points d'API.
+- **Modèle** : une seule ligne, à la table des avertissements (§ 13), que le gate compare au contrat.
+- **Gate** : contrôles neufs sur les pièces d'une fin de mandat et sur les jugements qui attendent ; le contrôle de la fin préparée et celui des avertissements suivent
+  la nouvelle règle. Éprouvés par des défauts remis.
+- **Architecture, matrice et ADR** : [0065](../adr/0065-acces-tenu-par-le-type-et-par-la-base.md#vingt-deuxième-amendement-du-2026-12-28),
+  [0068](../adr/0068-contrat-d-api-materialise.md#vingt-neuvième-amendement-du-2026-12-28) et
+  [0071](../adr/0071-livraison-a-sluis.md#quinzième-amendement-du-2026-12-28), à signer par le PO. La clôture avertit d'une vente à confirmer, elle ne l'attend plus.
+- **Pas fait** : reste du modèle, PRD, stories, catalogue de mutants, `securite.md` et maquette. La suite complète du gate n'est pas lancée. Rien n'est poussé.

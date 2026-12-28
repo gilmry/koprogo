@@ -243,7 +243,8 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Donner l'accord à un jugement** : inscrit par un syndic partie adverse de ce litige, il n'a d'effet qu'après l'accord d'une autre
   administratrice, qui le lit d'abord. (Décidé par le PO le 2026-12-28) Elle lit la pièce de ce jugement et ce qui est inscrit : rôle, jour, texte,
   qui a demandé, issue, décision visée et effet. Rien d'autre du litige. Cette lecture finit à la première confirmation, et chacune laisse une
-  trace. D'ici là, les lecteurs du litige lisent seulement qu'un jugement attend (C15). (Décidé par délégation du PO) Aucun point d'API ne porte encore cet accord.
+  trace. D'ici là, les lecteurs du litige lisent seulement qu'un jugement attend (C15). (Décidé par délégation du PO)
+  Même route que l'inscription, avec `a_confirmer`. La liste se lit avec l'ACP, `jugements_a_confirmer`.
 - **Inscrire un litige** : qui l'inscrit peut aussi le corriger, par un second qui le remplace, et inscrire un recours (C15). Il y cite les charges du procès, ou
   en retire (C14). Même route, même case. Remplacer un litige demande un code récent, l'inscrire n'en demande pas (A5).
   **Syndic partie adverse**, cité ou représentant d'une société citée : il inscrit le litige, un recours, une fin et un jugement, sans citer de charge. Son jugement
@@ -293,9 +294,9 @@ correction des premiers titulaires ne la fige pas (C8).
 - **Constater un paiement** : vaut aussi pour une dette inscrite à la reprise, avec les mêmes droits. Aucune charge
   n'est créée (C19).
 - **Appeler les fonds** : vaut aussi pour renvoyer un appel non soldé sur le nouveau compte de l'ACP (C3).
-- **Clore un exercice** : les exercices se closent dans l'ordre. La clôture attend toute vente à confirmer dont l'acte ou la
-  jouissance tombe au plus tard ce jour-là, et toute correction des premiers titulaires à confirmer. Elle demande une reprise
-  inscrite (C8, C20). La correction d'une vente confirmée la retient aussi, tant qu'elle attend sa confirmation (C8).
+- **Clore un exercice** : les exercices se closent dans l'ordre. Elle demande une reprise
+  inscrite. Une facture en brouillon, une vente ou une correction à confirmer avertissent, et n'empêchent pas de clore : la suite
+  s'inscrit dans le plus ancien exercice ouvert (FR-035, C19, C20).
 - **Écriture corrective** : personne ne la saisit. Elle naît d'une confirmation. Pour une vente ou des titulaires, le syndic constate
   et l'administratrice confirme. Pour des quotités, une administratrice écrit l'acte corrigé, une autre le valide. L'administratrice
   lit la pièce, les personnes et les dates, jamais les montants. Chaque personne lit sa ligne, jamais celle d'une autre (C8, C19, S1).
@@ -552,7 +553,7 @@ Les lignes sur le courriel ou l'adresse d'une fiche, le code récent, la command
 | Après le premier titre de syndic, un lot corrigé garde ses titulaires ou passe par un constat | délégation du PO, B2 |
 | Tous sont prévenus des titulaires inscrits sans constat sur un lot né d'une correction ou oublié | délégation du PO, S4 |
 | La commande du serveur corrige un nom sur pièce, orthographe seulement | délégation du PO, S5 |
-| La clôture attend les ventes et les corrections à confirmer, et demande une reprise ; la reprise ne se corrige plus après une clôture ou un transfert confirmé | délégation du PO, C8, C20 |
+| La clôture avertit d'une vente ou d'une correction à confirmer, sans l'attendre, et demande une reprise ; la reprise ne se corrige plus après une clôture ou un transfert confirmé | délégation du PO, C8, C20 |
 | Le syndic constate une correction des premiers titulaires, et relit seul le motif ; l'administratrice la confirme | délégation du PO, C8 |
 | L'administratrice lit d'une correction la pièce et les titulaires, pas le motif | délégation du PO, C8, **gardée** |
 | La personne remplacée lit ses paiements et son avoir dans « toutes mes données » | délégation du PO, C8, **gardée** |

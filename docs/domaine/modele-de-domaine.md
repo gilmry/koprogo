@@ -2596,6 +2596,7 @@ exercice ni réserve. (Décidé par délégation du PO)
 | Ouvrir la séance, ou corriger la présence à l'ouverture | Quorum manqué, perdu ou revenu ; un lot suspendu ou une indivision change le quorum ; plus de trois procurations ; personne qui préside sans être copropriétaire | G5, G17, B3, G8, G18 | § 13 : 5, 16, 56, 57 |
 | Inscrire le résultat d'un vote | Seulement si le résultat en dépend : voix sans droit ; procuration en trop ; plafonnement, à l'unanimité ou avec une seule personne présente ; deux tiers exactement ; unanimité avant trente jours | G11, G8, G7, G9, G14 | § 13 : 6, 7, 8, 55, 56, 57 |
 | Rédiger le PV | Le résultat proclamé n'est pas le résultat calculé | G9 | § 13 : 54 |
+| Déposer le PV signé à la place de la personne qui a convoqué | La personne qui a convoqué ne peut plus le déposer, et aucune erreur de séance ne se corrige plus ensuite | M21, G17 | |
 | Constater une vente ou une correction de titulaires | Assemblée oubliée entre le compromis et l'acte ; aucune pièce jointe ; assemblée ou appel le jour même du compromis ou de l'acte ; dépense extraordinaire votée entre les deux, sans procuration ; acte ou jouissance dans un exercice clos ; acte rectificatif, correction de titulaires ou d'une vente confirmée | C8, C13, A3 | § 13 : 24, 28, 31, 33, 35, 37, 39 ; § 14 : 10, 11, 12 |
 | Confirmer une vente ou une correction | Assemblée non traitée, dite par son seul jour ; une correction attend sur le même lot ; aucune pièce jointe | C8, A3 | § 13 : 24, 39 |
 | Donner un dossier de vente | Une information manque | C7 | § 13 : 10 |

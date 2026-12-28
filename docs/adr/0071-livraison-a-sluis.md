@@ -6,7 +6,8 @@
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le huitième dit ce que le PO a retiré. Le neuvième, du même jour, est décidé par délégation.
   Le dixième aussi, le 2026-12-27, et du onzième au quatorzième, le 2026-12-28.
-  Le douzième corrige le onzième : remplacer un litige n'efface rien. Les deux suivants complètent le douzième
+  Le douzième corrige le onzième : remplacer un litige n'efface rien. Les deux suivants complètent le douzième.
+  Le quinzième suit deux décisions du PO du même jour, **à signer par lui**
 - **Date**: 2026-12-24
 - **Irréversible** : le lien entre branches et environnements, une fois un environnement réel ouvert
 - **Track**: Infrastructure
@@ -337,3 +338,12 @@ litige visent la même assemblée, le premier la retient. La ligne est « retenu
 | `fin_corrigee_ne_prolonge_pas` | jugement du 10 janvier 2028 sur le litige A, corrigé le 20 : il visait le litige B, d'une autre assemblée | A : de nouveau retenus ; B : gardés jusqu'au 20 février | laisser A fini ; compter B depuis le premier jugement |
 | `votes_retenus_apres_restauration` | cas 6, 7 et 7 bis, sauvegarde d'avant leurs lignes | cas 6 et 7 bis : le même dernier jour ; cas 7 : gardés deux mois, puis selon le litige inscrit de nouveau | oublier la ligne « retenus » ; oublier « plus retenus » |
 | `votes_retenus_apres_restauration` | cas 7, A et B visent la même assemblée ; B était en cours, puis B était déjà fini | aucune ligne, la dernière est « retenus » ; une ligne « retenus » | écrire une ligne par litige, « plus retenus » en dernier |
+
+## Quinzième amendement du 2026-12-28
+
+**À signer par le PO.** Suite de ses décisions du 2026-12-28 (FR-004, FR-027). Forme décidée par délégation du PO.
+
+1. **Deux lectures de plus au journal des gestes** : une lettre de démission ou un acte de décès à confirmer, et un jugement qui attend un accord. Mêmes champs qu'avant :
+   le geste, les identifiants, le moment. Jamais le contenu, ni le motif.
+2. **Un jugement qui attend n'écrit aucune ligne « plus retenus ».** Elle s'écrit à l'accord, et le mois compte depuis ce jour (G17).
+3. **Après une restauration**, un accord perdu se redonne : la lecture tracée se rejoue avec le journal, et l'administratrice relit si le jugement a été inscrit de nouveau.

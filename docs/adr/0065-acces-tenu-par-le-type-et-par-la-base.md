@@ -8,7 +8,8 @@
   Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Les quatorzième, quinzième, seizième et dix-septième, du 2026-12-26,
   sont décidés par délégation. Le dix-huitième, du 2026-12-27, suit deux décisions du PO.
   Le dix-neuvième, du même jour, est décidé par délégation. Le vingtième suit deux autres décisions du PO, **à signer par lui**.
-  Le vingt et unième, du 2026-12-28, est décidé par délégation
+  Le vingt et unième, du 2026-12-28, est décidé par délégation.
+  Le vingt-deuxième, du même jour, porte trois décisions du PO, **à signer par lui**
 - **Date**: 2026-12-24
 - **Track**: Software / Security
 - **Related**: #1046, [ADR 0062](0062-acp-souveraine-acces-par-qualite-ou-mandat.md),
@@ -596,3 +597,33 @@ Décidé **par délégation du PO**, d'après le modèle (T9, T10, M3, A5, C14, 
 | Pièce privée, par le lien direct, pour chaque titre qui lit la charge sans l'ouvrir | 404, comme une pièce inconnue | répondre 403 |
 | Représentant d'une société dissoute, sans autre titre, demande l'effacement | il passe | compter toute passation non remise |
 | Représentant parti, société encore syndic, remise pas complète | refusé, « dossier_a_remettre » | ne regarder que le titre de la société |
+
+## Vingt-deuxième amendement du 2026-12-28
+
+**À signer par le PO.** Décidé par le PO le 2026-12-28 : la lettre de démission et l'acte de décès lus par qui confirme, l'accord sur un jugement, le dépôt du PV signé par le
+syndic (T10, S1, C15, M21). La forme est décidée par délégation du PO. La décision du § 2 ne change pas : aucun geste sans titre.
+
+1. **Le vingt et unième, point 2, est remplacé.** La fin préparée ouvre une pièce de plus : la lettre pour une démission, l'acte pour un décès. Elle s'ouvre à qui peut
+   confirmer, jusqu'à la première confirmation. Toute autre pièce reste fermée.
+2. **Un jugement qui attend un accord** s'ouvre de la même façon, avec sa pièce, à l'administratrice qui peut le donner. Rien d'autre du litige.
+3. **Le droit se juge à chaque lecture**, dans la transaction qui écrit la trace. Pas de trace, pas d'ouverture. Refusée, la pièce répond comme une inconnue, 404.
+4. **Donner l'accord** compare des personnes, comme au vingtième. Une seule réponse pour toutes celles qui ne le peuvent pas : elle ne dit pas pourquoi.
+5. **Le syndic en fonction dépose un PV signé** à la place de la personne qui a convoqué. Son `AccesAcp` ouvre ce seul geste, et aucune lecture de la séance.
+
+| Comment savoir que le jugement est lu ? | Pour | Contre |
+|---|---|---|
+| Une case à cocher dans la demande | rien à relire | la demande le dit, le serveur ne le sait pas |
+| **La trace de lecture, relue par le serveur (retenu)** | un fait, déjà écrit | l'accord dépend du journal des gestes |
+
+**Tests à écrire** avec l'incrément. Dans la table du vingt et unième, la ligne « Qui confirme ouvre la lettre de démission, puis le PV signé » est remplacée par la première.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Qui peut confirmer ouvre la lettre, l'acte de décès, puis le PV signé, avant et après la première confirmation | ouverts ; puis 404 pour les deux premiers | fermer à la seconde confirmation seulement |
+| Une autre pièce de cette fin ; la lettre d'une fin remplacée ; qui a préparé sans l'avoir déposée | trois fois 404 | ouvrir toute pièce de la fin préparée |
+| La trace ne s'écrit pas | la pièce ne s'ouvre pas | tracer après l'envoi |
+| Le syndic suivant, la veille de son titre, puis le premier jour | 404, puis ouverte | ouvrir dès la préparation de son titre |
+| Accord sans lecture ; lecture par une autre personne ; lecture d'avant une nouvelle inscription | refusé trois fois, rien n'est écrit | croire la demande ; ne pas comparer la personne |
+| Accord par qui a inscrit, par une partie adverse, par un cotitulaire de son lot | trois réponses égales | dire la raison |
+| Jugement en attente : part, décision, fin du litige, votes retenus | rien ne change ; tout suit le jour de l'accord | compter depuis l'inscription |
+| Le syndic dépose le PV, puis lit les votes, les observations et la trace des corrections | déposé ; trois lectures fermées | ouvrir la séance avec le dépôt |
