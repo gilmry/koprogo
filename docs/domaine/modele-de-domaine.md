@@ -145,8 +145,8 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
   le nomme dit ses pouvoirs. (Proposé)
 - **T4 bis.** Le syndic ne délègue un **pouvoir** qu'avec l'accord de l'assemblée,
   pour une durée ou des fins déterminées. (Loi, 3.89 § 6) Sans cet accord, son
-  comptable **prépare** : il encode, et le syndic valide. (PO) Une délégation de pouvoir sans cet accord est
-  refusée : la personne n'aurait pas de titre (cas 1). (PO, 2026-12-27)
+  comptable **prépare** : il encode, et le syndic valide. (PO) Pour la charge d'un procès, voir C14. Une
+  délégation de pouvoir sans cet accord est refusée : la personne n'aurait pas de titre (cas 1). (PO, 2026-12-27)
 - **T5.** On ne délègue pas plus que ce qu'on a. Une délégation ne se redélègue
   pas. (Proposé) Qui peut encoder, valider, payer ou appeler peut aussi lire les comptes.
   (Décidé par délégation du PO)
@@ -608,12 +608,14 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     retient aussi, même sans en être titulaire. L'effacement passe au jour où la désignation d'un autre
     mandataire prend effet, ou une fois la désignation finie (B3). Un titre ou une désignation dont le jour
     d'effet est à venir le retient comme s'il était en cours. Représenter une société (T8) dans un titre en
-    cours ou à venir le retient comme un titre à son nom ; une fois ce titre fini, ou une autre personne
-    nommée à sa place, il passe. (Décidé par délégation du PO, à confirmer par un juriste)
+    cours ou à venir le retient comme un titre à son nom ; une fois ce titre fini, il
+    passe, sauf pour une société syndic, ci-dessous. (Décidé par délégation du PO, à confirmer par un juriste)
     - **Syndic sortant**, échu, révoqué ou démissionnaire : il n'a plus de titre en cours, mais l'effacement attend
       la remise du dossier (M3). Ni un nouveau syndic en fonction, ni la fin de sa lecture au 90e jour ne le
       libèrent. (PO, 2026-12-27, à confirmer par l'ASBL avant toute donnée réelle) Pour une société, cela vaut pour
-      la personne qui la représentait. (Déduit de T8)
+      la personne qui la représentait, même si la société reste syndic et qu'une autre personne est nommée à sa place.
+      (Déduit de T8 et M3) Un titre clos pour « erreur de saisie » n'ouvre aucune passation : aucune remise ne retient. (Déduit
+      de M3)
       Cette remise est complète : une pièce ou une explication pour chaque élément. Une remise déclarée incomplète ne
       le libère pas ; il la complète en expliquant ce qui manque (M3). (Décidé par délégation du PO, à
       confirmer par l'ASBL) Faut-il une fin à cette attente ? La question 51 reste ouverte.
@@ -1485,7 +1487,13 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     clos. (Décidé par délégation du PO, à confirmer par un comptable)
     - **Charge encodée après le litige** : elle le cite elle-même, à l'encodage. Une fois validée, sa citation ne change
       plus (A1).
-    - **Charge validée avant le litige** : c'est le litige qui la cite, à son inscription. Elle peut être payée ou non,
+      - **Qui ne lit pas les litiges ne peut pas en citer un.** Le comptable externe encode donc sans citation (T4 bis,
+        T9). (Déduit de T9 et C15) Une fois la charge validée, le syndic la lie par le litige, comme ci-dessous. (Décidé
+        par délégation du PO)
+      - **Avant la validation**, aucun geste ne change un brouillon de charge. Le syndic peut l'annuler, puis encoder
+        lui-même la charge avec sa citation. (Déduit de A2)
+    - **Charge validée avant le litige, ou sans le citer** : c'est le litige qui la cite, à son inscription ou à son
+      remplacement. Elle peut être payée ou non,
       dans un exercice ouvert ou clos. Ni la charge, ni son montant, ni son paiement ne changent (A1, A2).
     - **Ajouter ou retirer une charge ensuite** : le litige se remplace par un second, comme un litige mal cité (C15). Le
       second reprend toutes les charges liées au premier, d'une façon ou de l'autre, sauf celles qu'on retire. Une
@@ -1551,6 +1559,10 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     - **Pièce privée d'une charge.** Qui n'a pas de titre pour l'ouvrir reçoit la même réponse, avec les mêmes mots,
       quelle que soit la raison pour laquelle elle est privée. La réponse ne dit pas cette raison. Chacun garde le droit
       de lire les pièces ordinaires. (Décidé par délégation du PO)
+      - **Texte**, là où la charge se lit : « Cette pièce est privée. Votre titre ne l'ouvre pas. » Le lien direct vers
+        la pièce répond comme pour une pièce inconnue. (Décidé par délégation du PO)
+      - **Pièce d'un remboursement** : même texte, là où le remboursement se lit, et même réponse au lien direct, pour
+        qui lit les comptes sans pouvoir l'ouvrir, conseil compris (C19). (Décidé par délégation du PO)
   - **Pour la partie adverse**, rien ne dit que le litige ou sa fin a une pièce, ou qu'il en manque une : ni pièce liée, ni
     marque « sans pièce », ni trace d'avertissement, par exception à la règle 7 du § 13. Cela vaut aussi pour ses
     jugements. (Décidé par délégation du PO)
@@ -1711,7 +1723,8 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       2026-12-26.
     - **Contrôler sans l'ouvrir.** Qui lit les comptes lit le montant, la date, le libellé et qu'une pièce
       existe. Pour un autre compte, il lit aussi que la demande écrite existe et a été confirmée. (Décidé par
-      délégation du PO, à confirmer par un comptable)
+      délégation du PO, à confirmer par un comptable) À la place de la pièce, il lit le texte de C15. (Décidé par
+      délégation du PO)
     - **Compte d'origine inconnu ou fermé, ou paiement en espèces** : la même demande confirmée suffit.
       (Décidé par délégation du PO)
     - **Personne effacée** (A5) : son avoir se rend encore, aux mêmes conditions. Le remboursement garde son
