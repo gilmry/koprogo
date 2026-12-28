@@ -1545,8 +1545,9 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
   - **Charge d'un procès.** Une charge peut citer le litige dont elle est un frais, ou être citée par lui (C14). Dans les
     deux sens, ce lien est caché à la partie adverse et au comptable externe (T9). Rien ne leur dit combien de charges
     sont liées, ni qu'un lien a changé. La pièce de la charge, si elle est faite pour ce litige, est privée, comme
-    ci-dessus. La partie adverse voit toujours le montant de la charge et sa propre part, comme tout copropriétaire. (Décidé par délégation du PO) Après
-    un procès gagné, cette part peut tomber à 0,00 € (C14) : elle se lit telle quelle. (Loi, 3.92 § 9)
+    ci-dessus. La partie adverse voit toujours le montant de la charge et sa propre part, comme tout
+    copropriétaire. (Décidé par délégation du PO) Après un procès gagné, cette part peut tomber à 0,00 € (C14) :
+    elle se lit telle quelle. (Loi, 3.92 § 9)
     - **Pièce privée d'une charge.** Qui n'a pas de titre pour l'ouvrir reçoit la même réponse, avec les mêmes mots,
       quelle que soit la raison pour laquelle elle est privée. La réponse ne dit pas cette raison. Chacun garde le droit
       de lire les pièces ordinaires. (Décidé par délégation du PO)
@@ -1817,7 +1818,7 @@ de Nadia, le paiement passe à son nom et personne ne verse plus rien.
 160,00 €. L'exercice est clos. En 2028, le litige de Nadia s'inscrit et cite cette charge : rien ne bouge. Puis le
 juge donne entièrement raison à Nadia. Ses 160,00 € passent aux autres lots.
 
-| Écriture corrective, en € | Part de 2027 | Bonne part | Solde du lot |
+| Issue du procès, en € | Part de 2027 | Bonne part | Effet sur le solde |
 |---|---:|---:|---:|
 | A2 | 160,00 | 0,00 | 160,00 |
 | A1, B1 et B2, chacun | 160,00 | 190,48 | -30,48 |
