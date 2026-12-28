@@ -1187,6 +1187,17 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
 - **Déléguer un pouvoir du syndic.** La loi exige l'accord de l'assemblée, sans dire sa majorité (3.89 § 6). KoproGo
   retient la majorité absolue. (Décidé par délégation du PO, à confirmer par un juriste ;
   [source](normes.md#7-recherches-du-27-décembre-2026))
+- **Démolition motivée.** Elle se vote et s'inscrit comme toute décision : KoproGo avertit et n'empêche rien.
+  - **Ce que dit la loi.** Sauf accord de tous ceux qui ont le droit de vote, l'ACP saisit le juge de paix dans les quatre
+    mois de l'assemblée, contre tous ceux qui n'ont pas approuvé. La décision est suspendue jusqu'au jugement définitif
+    qui la dit légale. (Loi, 3.92 § 1er) Les copropriétaires visés ne paient aucun frais de ce procès, provisions
+    comprises, quelle que soit son issue. (Loi, 3.92 § 9)
+  - **Une ligne sous le champ**, là où cette nature se choisit, sans avertissement à confirmer : « Sauf accord de tous,
+    l'ACP doit saisir le juge de paix dans les quatre mois de l'assemblée. D'ici le jugement définitif, la décision ne
+    s'exécute pas. Les copropriétaires visés ne paient aucun frais de ce procès : KoproGo ne le calcule pas. » (Décidé
+    par délégation du PO)
+  - **Limite de la 0.1.0.** KoproGo ne suit pas ce délai et ne calcule pas cette dispense : un litige y cite une seule
+    partie adverse, et le cas est rare. (Décidé par délégation du PO)
 - **Quotités changées par une autre décision.** Si des travaux, une division, une réunion ou une disposition l'exigent,
   la majorité de cette décision suffit. (Loi, 3.88 § 3) La nature `quotites` ne porte que l'unanimité. Le point suit
   alors la nature de la décision qui l'exige. (Décidé par délégation du PO, à confirmer par un juriste)
@@ -1564,10 +1575,30 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     juriste)
 - **C14.** Un copropriétaire qui gagne entièrement son procès contre l'ACP ne paie
   aucune part des honoraires et dépens. Les autres la portent. (Loi, 3.92 § 9)
+  - **Qui est dispensé.** Deux personnes, et elles seules. (Loi, 3.92 § 9)
+    - **Il demande** : la demande du copropriétaire est totalement fondée.
+    - **Il se défend** : la demande de l'ACP contre lui est totalement non fondée.
+  - **Fondée en partie** : le copropriétaire participe comme les autres, qu'il demande ou se défende. Le juge n'a rien à
+    décider sur ce point : la loi le règle. (Loi, 3.92 § 9)
+  - **Le calcul** prend deux données du litige : qui a fait la demande de départ, et ce qu'elle devient (C15). (Déduit de
+    3.92 § 9)
+
+    | Demande de départ | Fondée | Fondée en partie | Non fondée |
+    |---|---|---|---|
+    | Faite par le copropriétaire | dispensé | participe | participe |
+    | Faite par l'ACP | participe | participe | dispensé |
+
+  - **La dispense se calcule, elle ne se saisit pas.** Personne n'envoie de nom de personne dispensée. Aucune liste ne se
+    lit non plus : la part de chacun le montre déjà. (Décidé par délégation du PO)
+  - **Pour qui.** Le copropriétaire que le litige cite, pour tous ses lots. (Déduit de 3.92 § 9) Une société citée est
+    dispensée, pas la personne qui la représente. (Décidé par délégation du PO) Un seul cotitulaire cité : voir
+    [§ 13](#13-questions-de-droit), question 66.
+  - **Partie adverse qui n'est pas copropriétaire**, un fournisseur par exemple : l'issue ne change la part de personne.
+    (Déduit de 3.92 § 9)
   - **Avant le jugement**, il participe comme les autres aux provisions pour ces frais. (Loi, 3.92 § 9) La part
     d'une charge du procès validée avant le jugement se corrige ensuite selon C19. (Décidé par délégation du PO)
   - **Quelles charges ?** Celles qui sont liées au litige, et elles seules (C15). (Décidé par délégation du PO)
-  - **Deux façons de les lier**, avec le même effet : la part suit l'issue du litige, et C19 s'applique pour un exercice
+  - **Deux façons de les lier**, avec le même effet : la part suit la règle ci-dessus, et C19 s'applique pour un exercice
     clos. (Décidé par délégation du PO, à confirmer par un comptable)
     - **Charge encodée après le litige** : elle le cite elle-même, à l'encodage. Une fois validée, sa citation ne change
       plus (A1).
@@ -1615,8 +1646,22 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     - **Un jugement déposé ensuite est toujours accepté** sur un litige marqué « terminé sans jugement ». Il remplace
       cette fin, et les deux restent visibles. (Décidé par délégation du PO)
     - **Pas d'annonce.** La fin d'un litige ne s'annonce pas : elle se lit sur le litige. (Décidé par délégation du PO)
-  - **Jugement et issue.** Un jugement termine le litige qu'il cite. Il dit alors ce que le juge fait de la demande :
-    fondée, fondée en partie ou non fondée. C'est l'issue du litige, et C14 la suit. (Décidé par délégation du PO)
+  - **Qui a fait la demande de départ.** Chaque litige dit le rôle de l'ACP dans cette demande : elle demande, ou elle se
+    défend. L'écran pose la question ainsi : « Qui a fait la demande de départ ? L'ACP, ou l'autre partie ». Avec
+    l'issue, ce rôle dit qui est dispensé (C14). (Décidé par délégation du PO)
+    - **Il ne change pas en recours.** L'ACP qui se défendait, perd et fait appel garde le rôle de défenderesse. Un
+      recours qui cite le litige d'avant en a toujours le rôle, même si ce litige est corrigé ensuite. Un autre rôle
+      envoyé avec lui est refusé (cas 4). (Décidé par délégation du PO)
+    - **Rôle inscrit par erreur** : il se corrige comme un litige mal cité, ci-dessous, et les parts suivent (C19).
+      (Décidé par délégation du PO)
+  - **Jugement et issue.** Un jugement termine le litige qu'il cite. La personne qui l'inscrit dit alors ce que devient la
+    demande de départ après ce jugement : fondée, fondée en partie ou non fondée. C'est l'issue du litige. Avec le rôle
+    de l'ACP, elle dit les parts (C14). (Décidé par délégation du PO)
+    - **La demande de départ, jamais l'appel.** Une ligne sous le champ le dit : « Répondez pour la demande de départ,
+      celle du premier procès, et non pour l'appel. » KoproGo ne déduit rien du mot « appel fondé » ou « non fondé ».
+      (Décidé par délégation du PO)
+    - **Demande rejetée sans être examinée**, irrecevable par exemple : elle se dit « non fondée ». (Décidé par
+      délégation du PO, à confirmer par un juriste)
     - **S'il annule ou réforme une décision**, il la cite et le dit à part (A7). KoproGo ne déduit pas l'issue de cette
       annulation, ni l'inverse : le juge peut annuler une décision et rejeter le reste de la demande. (Décidé par
       délégation du PO)
@@ -1627,11 +1672,22 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       sien, et le litige cité à tort est de nouveau en cours. Les parts déjà faites se corrigent selon C19. (Décidé par
       délégation du PO)
   - **Appel, opposition et cassation** : chacun s'inscrit comme un nouveau litige. (Décidé par délégation du PO)
-    - **Citer le litige d'avant** est possible, jamais obligatoire. S'il est cité, la dernière issue vaut pour les deux
-      (C14), et les parts déjà faites se corrigent selon C19. Tant que le recours n'a pas d'issue, la première tient.
-      Une fin sans jugement n'est pas une issue. (Décidé par délégation du PO, à confirmer par un juriste)
-  - **Litige mal cité.** Un litige inscrit avec une erreur, sur la partie adverse par exemple, se corrige selon A2 : un
-    second le remplace, et les deux restent visibles, dans les limites de cette règle. Seul le second a un effet. La
+    - **Ce qui compte** : ce que devient la demande de départ à la fin, et non qui a fait le recours. Le juge d'appel
+      est saisi de l'affaire elle-même. (Loi, Code judiciaire, 1068) Voir les [exemples chiffrés](#exemples-chiffrés).
+    - **Citer le litige d'avant** est possible, jamais obligatoire. S'il est cité, la dernière issue vaut pour toute la
+      suite des recours (C14), et les parts déjà faites se corrigent selon C19. Tant que le recours n'a pas d'issue, la
+      précédente tient. Une fin sans jugement n'est pas une issue. (Décidé par délégation du PO, à confirmer par un
+      juriste)
+    - **S'il n'est pas cité**, chaque litige garde son issue, pour ses seules charges. (Déduit de C14)
+    - **Cassation.** La Cour ne juge pas la demande. Si elle casse, elle renvoie l'affaire, s'il y a lieu, à un autre
+      juge. (Loi, Code judiciaire, 1110) Pourvoi rejeté ou décision cassée, la personne qui inscrit l'arrêt redonne donc
+      l'issue qui valait avant lui, et aucune part ne change. Le nouveau procès s'inscrit comme un litige de plus, qui
+      cite celui-ci : son issue corrige alors les parts, une seule fois. (Décidé par délégation du PO, à confirmer par un
+      juriste)
+    - **Recours irrecevable** : de même, la personne redonne l'issue d'avant. (Décidé par délégation du PO, à confirmer
+      par un juriste)
+  - **Litige mal cité.** Un litige inscrit avec une erreur, sur la partie adverse ou le rôle de l'ACP, se corrige selon
+    A2 : un second le remplace, et les deux restent visibles, dans les limites de cette règle. Seul le second a un effet. La
     fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces jugements vaut pour lui. Ce que
     ce remplacement change aux votes gardés d'une assemblée est en G17. Qui peut inscrire un litige peut le corriger,
     sauf le syndic qui en est partie adverse, ci-dessous. (Décidé par délégation du PO)
@@ -1669,8 +1725,8 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     deux sens, ce lien est caché à la partie adverse et au comptable externe (T9). Rien ne leur dit combien de charges
     sont liées, ni qu'un lien a changé. La pièce de la charge, si elle est faite pour ce litige, est privée, comme
     ci-dessus. La partie adverse voit toujours le montant de la charge et sa propre part, comme tout
-    copropriétaire. (Décidé par délégation du PO) Après un procès gagné, cette part peut tomber à 0,00 € (C14) :
-    elle se lit telle quelle. (Loi, 3.92 § 9)
+    copropriétaire. (Décidé par délégation du PO) Après un procès gagné, qu'elle ait demandé ou se soit défendue, cette
+    part peut tomber à 0,00 € (C14) : elle se lit telle quelle. (Loi, 3.92 § 9)
     - **Pièce privée d'une charge.** Qui n'a pas de titre pour l'ouvrir reçoit la même réponse, avec les mêmes mots,
       quelle que soit la raison pour laquelle elle est privée. La réponse ne dit pas cette raison. Chacun garde le droit
       de lire les pièces ordinaires. (Décidé par délégation du PO)
@@ -1731,11 +1787,11 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     - **Quand** : une vente apprise après une clôture, une vente confirmée avec une erreur (C8), des quotités mal
       recopiées (B2). (PO, 2026-12-27) Aussi un mauvais acheteur, ou de mauvais premiers titulaires (C8). Aussi l'issue
       d'un procès, connue ou corrigée après la clôture, ou une charge liée à un litige déjà jugé, ou qui ne l'est plus
-      (C14, C15). (Décidé par délégation du PO)
+      (C14, C15). Aussi un litige corrigé, sur le rôle de l'ACP ou la partie adverse. (Décidé par délégation du PO)
     - **Qui** : le produit calcule, personne ne saisit de montant. Pour une vente ou des titulaires, le syndic
       prépare par son constat et un administrateur confirme (C8). Pour des quotités, un administrateur écrit l'acte
       corrigé et un autre le valide (B2). L'écriture naît de cette confirmation. Pour l'issue d'un procès, elle naît de
-      l'inscription du jugement, de celui qui le corrige, ou du litige qui lie ou retire une charge.
+      l'inscription du jugement, de celui qui le corrige, ou du litige qui en remplace un autre.
       L'administrateur lit la pièce, les personnes et les dates, jamais les montants (S1). (Décidé par délégation du PO)
     - **Calcul** : pour chaque exercice clos, ce que chacun aurait porté avec les bonnes données (C4, C13), moins
       ce que les comptes lui ont laissé. Cela couvre les charges, les frais extraordinaires et la part de réserve.
@@ -1955,6 +2011,28 @@ juge donne entièrement raison à Nadia. Ses 160,00 € passent aux autres lots.
 
 Les lignes font zéro : 160,00 € d'un côté, 91,44 €, 57,14 € et 11,42 € de l'autre. La charge reste payée, et la
 trésorerie, le roulement et la réserve ne bougent pas.
+
+**Qui a demandé, et qui gagne à la fin (C14, C15).** 1 000,00 € d'honoraires sont liés au procès entre l'ACP et Nadia. A2
+porte 160,00 € avant tout jugement. Chaque ligne donne les parts à la fin.
+
+| Demande de départ | Premier juge | Recours | Issue inscrite à la fin | A2 | A1 |
+|---|---|---|---|---:|---:|
+| L'ACP | l'ACP perd | aucun | non fondée | 0,00 | 190,48 |
+| L'ACP | l'ACP gagne | aucun | fondée | 160,00 | 160,00 |
+| L'ACP | l'ACP perd | l'ACP fait appel et perd | non fondée | 0,00 | 190,48 |
+| L'ACP | l'ACP perd | l'ACP fait appel et gagne | fondée | 160,00 | 160,00 |
+| L'ACP | l'ACP gagne | Nadia fait appel et perd | fondée | 160,00 | 160,00 |
+| L'ACP | l'ACP gagne | Nadia fait appel et gagne | non fondée | 0,00 | 190,48 |
+| Nadia | Nadia gagne | aucun | fondée | 0,00 | 190,48 |
+| Nadia | Nadia perd | aucun | non fondée | 160,00 | 160,00 |
+| Nadia | Nadia gagne | l'ACP fait appel et perd | fondée | 0,00 | 190,48 |
+| Nadia | Nadia gagne | l'ACP fait appel et gagne | non fondée | 160,00 | 160,00 |
+| Nadia | Nadia perd | Nadia fait appel et perd | non fondée | 160,00 | 160,00 |
+| Nadia | Nadia perd | Nadia fait appel et gagne | fondée | 0,00 | 190,48 |
+| L'une ou l'autre | fondée en partie | aucun | fondée en partie | 160,00 | 160,00 |
+
+L'opposition suit les mêmes lignes que l'appel. Après une cassation, les parts restent celles d'avant l'arrêt, jusqu'au
+nouveau jugement. Si l'autre partie est un fournisseur, A2 et A1 portent 160,00 € dans tous les cas.
 
 **Un lot divisé, puis vendu (B2).** Le 1er juillet 2027, A2 devient A2a, 100 quotités, et A2b, 60. Nadia
 vend A2b à Ida le 15 septembre. Le roulement rendu à Nadia et appelé à Ida est de 180,00 €. À la clôture,
@@ -2676,6 +2754,12 @@ personne qui
     personne n'attaque ? (T7)
     - **B.** Le contrôle des comptes en dépend.
     - **Avertir.** La loi interdit ce cumul (3.89 § 9). Sur la suite : rien trouvé.
+66. Un seul cotitulaire d'un lot est partie au procès contre l'ACP, et gagne. Tout le lot est-il dispensé des frais, ou
+    sa part seulement ? (C14)
+    - **B.** La part de chacun en dépend.
+    - **Aide.** La loi dispense « le copropriétaire » et fait payer « les autres copropriétaires » (3.92 § 9). Elle ne
+      parle pas des cotitulaires. Cherché le 28/12/2026 : rien trouvé.
+    - **Proposé** : tout le lot, parce que KoproGo compte par lot. Rien n'est tranché.
 
 ## 14. Questions de comptes
 

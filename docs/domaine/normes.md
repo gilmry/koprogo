@@ -25,6 +25,10 @@
 **Aussi lu**, le 2026-12-27 : Code civil, Livre 5 « Les obligations », articles 5.208 à 5.210,
 <https://www.ejustice.just.fgov.be/eli/loi/2022/04/28/2022A32058/justel>.
 
+**Aussi lu**, le 2026-12-28 : Code judiciaire, articles 1068, 1110 et 1118,
+<https://www.ejustice.just.fgov.be/eli/loi/1967/10/10/1967101055/justel>. Et de nouveau, dans le Livre 3, les articles
+3.88 § 1er et 3.92, §§ 1er et 9.
+
 Les articles 3.86, 3.94 et 3.95 du Livre 3 ont été relus mot à mot le 2026-12-24, après la validation croisée.
 
 Dans la version lue du Livre 3, les articles 3.78 à 3.100 sont identiques à ceux de la loi du 4 février 2020, à
@@ -153,7 +157,11 @@ moment du vote. L'unanimité se calcule sur les voix de tous, absents compris.
 | L'acheteur porte les charges ordinaires dès le jour où il peut jouir des parties communes | 3.94 § 2 |
 | Il porte aussi les dépenses, appels, frais et dettes de litige d'avant la date certaine du transfert, dont le paiement est demandé après. Les parties peuvent convenir d'une autre contribution entre elles | 3.94 § 2 |
 | Il paie les charges extraordinaires et les appels décidés par une assemblée tenue entre le contrat et l'acte, s'il avait procuration pour y assister | 3.94 § 2 |
-| Qui gagne entièrement son procès contre l'ACP ne paie aucune part des frais et honoraires | 3.92 § 9 |
+| Pendant un procès entre l'ACP et un copropriétaire, celui-ci participe aux provisions pour les frais, qu'il demande ou se défende, sauf la démolition motivée | 3.92 § 9 |
+| Il demande, et sa demande est totalement fondée : il est dispensé des honoraires et dépens, que les autres copropriétaires portent | 3.92 § 9 |
+| Il se défend, et la demande de l'ACP est totalement non fondée : il en est dispensé de même | 3.92 § 9 |
+| La demande est fondée en partie : il participe, qu'il demande ou se défende. Le texte ne laisse pas ce choix au juge | 3.92 § 9 |
+| Démolition motivée portée devant le juge : les copropriétaires visés ne paient aucun frais de ce procès, provisions comprises | 3.92 § 9 |
 
 ### Recours, publicité, fin
 
@@ -165,6 +173,7 @@ moment du vote. L'unanimité se calcule sur les voix de tous, absents compris.
 | Tout copropriétaire peut demander au juge de rectifier un calcul de quotes-parts ou de charges inexact. Le texte n'y met pas de délai | 3.92 § 7 |
 | Le juge peut ordonner une assemblée, autoriser des travaux, ou décider à la place de l'assemblée bloquée | 3.92 §§ 4, 5 et 8 |
 | Le syndic informe sans délai des actions en justice | 3.92 § 1 |
+| Démolition motivée, sans l'accord de tous ceux qui ont le droit de vote : l'ACP saisit le juge de paix dans les quatre mois de l'assemblée, contre tous ceux qui n'ont pas approuvé. La décision est suspendue jusqu'au jugement définitif | 3.88 § 1, 2° h ; 3.92 § 1 |
 | ROI et registre des décisions au siège, consultables sur place, sans frais, par tout intéressé | 3.93 §§ 3 et 4 |
 | Traduction d'un document à la demande, dans une langue de la région, aux frais de l'ACP | 3.96 |
 | Après dissolution, livres conservés cinq ans au moins | 3.98 § 4 |
@@ -313,3 +322,13 @@ de s'appuyer dessus.
 - droit, encore : 54 (un PV qui porte deux résultats), 55 (voix données sans droit), 56 (procuration à écarter), 57 (délais
   entre deux séances), 59 (appel avant le vote du budget), 61 (durées) et 65 (syndic élu au conseil) ;
 - comptes : questions 3, 4, 11, 12, 13, et 17 à 20.
+
+**Cherché le 28/12/2026**, pour les frais d'un procès (C14, C15) :
+
+| Sujet | Ce que dit la source | Force | Lu |
+|---|---|---|---|
+| Appel | Il « saisit du fond du litige le juge d'appel » | [Loi, Code judiciaire, 1068](https://www.ejustice.just.fgov.be/eli/loi/1967/10/10/1967101055/justel) | À la source |
+| Cassation | La Cour « renvoie la cause, s'il y a lieu », à un autre juge du même rang, ou au même tribunal autrement composé. Le pourvoi ne suspend rien, sauf les cas prévus par la loi | Même loi, 1110 et 1118 | À la source |
+| Après une cassation | Les parties se retrouvent dans l'état où elles étaient devant le juge dont la décision est cassée, dans les limites de la cassation | [Cour de cassation, rapport annuel, droit judiciaire](https://courdecassation.be/2022/Rapport_annuel/pdf/Judiciaire.pdf) | Par extraits |
+
+Rien trouvé sur l'effet d'un recours sur la dispense de 3.92 § 9, ni sur un seul cotitulaire qui gagne (question 66).

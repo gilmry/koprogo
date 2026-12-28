@@ -88,8 +88,9 @@ dans les règles, que sa part est juste ou que le mandat du syndic court encore.
   calculés, expliqués et reliés à leur article.
 - **Une aide à la conformité, sans garantie.** KoproGo aide à respecter la loi. Il ne
   garantit pas qu'un acte est conforme, et ne remplace ni un professionnel, ni un juge.
-  Quand la règle est claire, il bloque. Quand elle se discute, il avertit, et la personne
-  décide. Ailleurs, il aide.
+  Il avertit une fois, garde la trace, et la personne décide. Il ne refuse que dans cinq
+  cas : agir sans titre, modifier un acte validé, toucher aux données personnelles sans
+  droit, saisir l'impossible, mettre en danger les comptes ou l'argent. (PO, 2026-12-27)
 - **Rien ne s'efface en silence.** Un acte validé ne se modifie pas. On l'annule ou on
   le remplace, et les deux restent visibles.
 - **Personne n'agit sans titre.** Chaque acte dit qui l'a fait et à quel titre.
