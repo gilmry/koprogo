@@ -1628,15 +1628,17 @@ Incrément 4. Les moments où tout se perd d'habitude.
     corrections : refusé, un test chacun ; texte corrigé, rédigé de nouveau ou jamais rédigé : trois fois « Ce PV
     signé ne porte pas un texte à déposer. Rien n'est déposé. », mot pour mot, avant tout avertissement ; les refus
     se jugent dans l'ordre : titre, PV déjà déposé, texte ; au premier envoi, 409 `avertissement_a_lire` (exemple
-    « pv_a_la_place ») : « Vous déclarez que Paul Exemple ne peut plus déposer ce PV, et vous le déposez à sa place.
-    Ensuite, aucune erreur de séance ne se corrige plus. », et rien n'est écrit ; au second, avec l'empreinte, le PV
+    « pv_a_la_place ») : « Vous déclarez que la personne qui a convoqué ne peut plus déposer ce PV, et vous le
+    déposez à sa place. Ensuite, aucune erreur de séance ne se corrige plus. », mot pour mot, à l'écran comme dans la
+    trace, et rien n'est écrit ; au second, avec l'empreinte, le PV
     et la déclaration s'écrivent ensemble, et cette trace ne se modifie, ni ne se supprime ; PV rédigé de nouveau
     entre les deux envois : refusé, « pv_sans_texte » (règle commune : 1.35) ; l'annonce ne nomme pas Paul ; le PV
     transmis, Paul n'a plus ni nom, ni geste, session ouverte comprise ; dépôt et accès de Claire fermé ensemble,
     dans les deux ordres : la fermeture d'abord, 401 `non_connecte` et rien n'est déposé (règle commune : 1.29).
     Défauts à remettre : ouvrir la séance avec le dépôt ; dire lequel des trois cas joue ; avertir avant de
     refuser ; garder les droits de Paul sur la séance ; laisser une déléguée déposer ; préparer un second titre ;
-    écrire dès le premier envoi ; croire une empreinte sans tout relire.
+    écrire dès le premier envoi ; croire une empreinte sans tout relire ; nommer la personne dans la phrase (preuve
+    `depot_a_la_place_trace_et_annonce`).
 - **Preuves** : `syndic_depose_le_pv_sans_lire_la_seance`, `pv_sans_texte_meme_reponse`,
   `premier_depot_du_pv_compte`, `depot_a_la_place_trace_et_annonce`
 - **Note** : décidé par le PO le 2026-12-28 : le syndic en fonction dépose le PV signé, sans lire ni noter aucun

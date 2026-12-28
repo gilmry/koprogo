@@ -2107,6 +2107,24 @@ class Conception(unittest.TestCase):
         self.vu(vus, "les situations du contrat ne sont pas celles de la liste")
         self.vu(vus, "schéma CasAvertissement : la liste des avertissements est fermée")
 
+    def test_phrases_qui_nomment(self):
+        """§ 13, règle 7 : ni un paramètre de personne, ni un nom, à l'écran comme dans la trace."""
+        route = f"{v._SEANCE}/proces-verbal/signature"
+        modele = lambda: self.api["components"]["schemas"]["Avertissement"]["x-cas"]["pv_a_la_place"]  # noqa: E731
+        ecran = lambda: self.avertissement(route, "pv_a_la_place")["avertissement"]  # noqa: E731
+        trace = lambda: self.exemple(route, "200", "a_la_place")["avertissements"][0]  # noqa: E731
+        for lue, texte, attendu in (
+            (modele, "Vous déclarez que {personne} ne peut plus déposer ce PV.", "un paramètre nomme"),
+            (modele, "Vous déclarez que {nom_de_qui_a_convoque} ne peut plus.", "un paramètre nomme"),
+            (ecran, "Vous déclarez que Paul Exemple ne peut plus déposer ce PV.", "la phrase nomme"),
+            (trace, "Vous déclarez que Paul ne peut plus déposer ce PV.", "la phrase nomme"),
+        ):
+            with self.subTest(texte):
+                self.setUp()
+                self.assertEqual(list(v.phrases_qui_nomment(self.api)), [])
+                lue()["situations"][0]["phrase"] = texte
+                self.vu(self.exemples(), attendu)
+
     def test_phrase_d_avertissement(self):
         for ajout, dit in (
             (" {montant}", "cite montant"),

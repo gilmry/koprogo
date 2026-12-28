@@ -835,6 +835,8 @@ Les autres cas de parts sont dans les stories 5.30, 5.31 et 6.45, qui font foi :
 3. **Deux natures de pièce**, « lettre_de_demission » et « acte_de_deces », sans choix de lecteur. Déposées autrement que privées : 422 « piece_de_fin_privee ».
 4. **Fin préparée** : `piece` si elle s'ouvre, sinon `piece_reservee`, toujours l'une des deux. Un titre clos suit la même règle, avec `piece_de_fin`.
 5. **PV signé déposé par le syndic** : un avertissement de plus, « pv_a_la_place », avant celui du titre s'il y en a un. Refus : 409 « pv_deja_depose », 422 « pv_sans_texte ».
+   Sa phrase dit « la personne qui a convoqué », jamais un nom : elle est scellée avec l'acte ([ADR 0067](0067-preuve-signee-par-kongruenz.md#second-amendement-du-2026-12-27)).
+   Le gate refuse un nom, ou un paramètre qui en porte un, dans toute phrase d'avertissement.
 6. **Devis unique** : le contrat le disait déjà. Sans motif, l'acte s'inscrit après l'avertissement, « motif non donné ».
 7. **Le gate** contrôle les deux natures et leur visibilité, la pièce ouverte par motif, ce que montre un jugement qui attend, et les deux avertissements du dépôt d'un PV.
 

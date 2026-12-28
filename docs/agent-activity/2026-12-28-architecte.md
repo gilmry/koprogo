@@ -98,3 +98,13 @@
   [0068](../adr/0068-contrat-d-api-materialise.md#vingt-neuvième-amendement-du-2026-12-28) et
   [0071](../adr/0071-livraison-a-sluis.md#quinzième-amendement-du-2026-12-28), à signer par le PO. La clôture avertit d'une vente à confirmer, elle ne l'attend plus.
 - **Pas fait** : reste du modèle, PRD, stories, catalogue de mutants, `securite.md` et maquette. La suite complète du gate n'est pas lancée. Rien n'est poussé.
+
+## Aucun nom dans la phrase d'un avertissement
+
+- **Autorisé par** : la session principale. Base : `379dfc89`. Choix décidés par délégation du PO.
+- **Modèle, PRD, contrat, story 6.46** : l'avertissement du PV déposé par le syndic dit « la personne qui a convoqué ». Note dans l'[ADR 0068](../adr/0068-contrat-d-api-materialise.md).
+- **Gate** : un contrôle neuf, `phrases_qui_nomment`, vu rouge avant la correction et éprouvé par des défauts remis.
+- **Contrat** : « Mes données » dit que la durée des pièces d'un titre n'est pas encore fixée (question 61).
+- **Durée des traces** : à confirmer par l'ASBL (question 36), dans le modèle, le PRD et la story 1.15.
+- **[ADR 0072](../adr/0072-mutants-declares.md)**, toujours proposé : 464 mutants, durée supposée. Un mutant qui mêle un test d'écran et un test du serveur : code 4. La story 1.43 suit.
+- **Pas fait** : catalogue, `securite.md`, preuves, fiche des données personnelles et maquette. La suite complète du gate n'est pas lancée. Rien n'est poussé.

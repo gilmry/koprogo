@@ -801,7 +801,7 @@
                           "titre": "Les pièces qui me citent",
                           "usage": "Prouver un acte de l'ACP.",
                           "lecteurs": "Selon la pièce : ce que chaque titre permet de lire.",
-                          "duree": "Comme l'acte qu'elles prouvent.",
+                          "duree": "Pour les pièces d'un titre : pas encore fixée. Pour les autres : comme l'acte qu'elles prouvent.",
                           "base": "Celle de l'acte que la pièce prouve. (proposé)",
                           "source": "De la personne qui les a déposées."
                         },
@@ -983,7 +983,7 @@
                           "titre": "Les pièces qui me citent",
                           "usage": "Prouver un acte de l'ACP.",
                           "lecteurs": "Selon la pièce : ce que chaque titre permet de lire.",
-                          "duree": "Comme l'acte qu'elles prouvent.",
+                          "duree": "Pour les pièces d'un titre : pas encore fixée. Pour les autres : comme l'acte qu'elles prouvent.",
                           "base": "Celle de l'acte que la pièce prouve. (proposé)",
                           "source": "De la personne qui les a déposées."
                         },
@@ -1162,7 +1162,7 @@
                           "titre": "Les pièces qui me citent",
                           "usage": "Prouver un acte de l'ACP.",
                           "lecteurs": "Selon la pièce : ce que chaque titre permet de lire.",
-                          "duree": "Comme l'acte qu'elles prouvent.",
+                          "duree": "Pour les pièces d'un titre : pas encore fixée. Pour les autres : comme l'acte qu'elles prouvent.",
                           "base": "Celle de l'acte que la pièce prouve. (proposé)",
                           "source": "De la personne qui les a déposées."
                         },
@@ -1322,7 +1322,7 @@
                           "titre": "Les pièces qui me citent",
                           "usage": "Prouver un acte de l'ACP.",
                           "lecteurs": "Selon la pièce : ce que chaque titre permet de lire.",
-                          "duree": "Comme l'acte qu'elles prouvent.",
+                          "duree": "Pour les pièces d'un titre : pas encore fixée. Pour les autres : comme l'acte qu'elles prouvent.",
                           "base": "Celle de l'acte que la pièce prouve. (proposé)",
                           "source": "De la personne qui les a déposées."
                         },
@@ -1533,7 +1533,7 @@
                           "titre": "Les pièces qui me citent",
                           "usage": "Prouver un acte de l'ACP.",
                           "lecteurs": "Selon la pièce : ce que chaque titre permet de lire.",
-                          "duree": "Comme l'acte qu'elles prouvent.",
+                          "duree": "Pour les pièces d'un titre : pas encore fixée. Pour les autres : comme l'acte qu'elles prouvent.",
                           "base": "Celle de l'acte que la pièce prouve. (proposé)",
                           "source": "De la personne qui les a déposées."
                         },
@@ -12142,7 +12142,7 @@
                           "situations": [
                             {
                               "situation": "pv_a_la_place",
-                              "phrase": "Vous déclarez que Paul Exemple ne peut plus déposer ce PV, et vous le déposez à sa place. Ensuite, aucune erreur de séance ne se corrige plus."
+                              "phrase": "Vous déclarez que la personne qui a convoqué ne peut plus déposer ce PV, et vous le déposez à sa place. Ensuite, aucune erreur de séance ne se corrige plus."
                             }
                           ],
                           "lu_le": "2027-03-24T10:00:00+01:00"
@@ -12291,7 +12291,7 @@
                         "situations": [
                           {
                             "situation": "pv_a_la_place",
-                            "phrase": "Vous déclarez que Paul Exemple ne peut plus déposer ce PV, et vous le déposez à sa place. Ensuite, aucune erreur de séance ne se corrige plus."
+                            "phrase": "Vous déclarez que la personne qui a convoqué ne peut plus déposer ce PV, et vous le déposez à sa place. Ensuite, aucune erreur de séance ne se corrige plus."
                           }
                         ],
                         "empreinte": "b7d1e90c4a5f6382917c0d2e4f6a8b1c3d5e7f90a1b2c3d4e5f60718293a4b5c"
@@ -38525,7 +38525,7 @@
               {
                 "situation": "pv_a_la_place",
                 "modele": "La personne qui a convoqué ne peut plus le déposer, et aucune erreur de séance ne se corrige plus ensuite",
-                "phrase": "Vous déclarez que {personne} ne peut plus déposer ce PV, et vous le déposez à sa place. Ensuite, aucune erreur de séance ne se corrige plus."
+                "phrase": "Vous déclarez que la personne qui a convoqué ne peut plus déposer ce PV, et vous le déposez à sa place. Ensuite, aucune erreur de séance ne se corrige plus."
               }
             ]
           },

@@ -422,10 +422,10 @@ AVERTISSEMENTS = {
 }
 # M21 : le même geste avertit deux fois, l'une après l'autre. D'abord le dépôt lui-même, puis le titre.
 AVERTISSEMENTS_D_ABORD = {f"{_SEANCE}/proces-verbal/signature": ("pv_a_la_place", "ProcesVerbal")}
-# Ce qu'une phrase peut citer. Jamais un motif ni une coordonnée. Un montant : la facture seule, où le
-# lecteur de la trace lit déjà le budget. Un nom : le PV signé seul, où qui a convoqué se lit déjà (M21).
+# Ce qu'une phrase peut citer. Jamais un nom, un motif ni une coordonnée. Un montant : la facture seule,
+# où le lecteur de la trace lit déjà le budget. La phrase est scellée avec l'acte (ADR 0067).
 PARAMETRES = {"jour", "fin", "fin_votee", "lot", "annee", "nombre", "delai", "quotites", "seuil", "elements"}
-PARAMETRES_DE = {"facture": {"montant"}, "pv_a_la_place": {"personne"}}
+PARAMETRES_DE = {"facture": {"montant"}}
 # Actes que l'administratrice valide seule : elle ne lit ni exercice, ni appel, ni réserve (matrice).
 CAS_DE_L_ADMINISTRATRICE = {"quotites_corrigees", "confirmation"}
 FERMES_A_L_ADMINISTRATRICE = re.compile(r"\b(?:ann[ée]es?|r[ée]serves?|appel\w*)\b", re.I)
@@ -818,6 +818,20 @@ def avertissements_mal_dits(api):
                 yield f"avertissement {cas}, « {situation} » : un fait que l'administratrice ne lit pas"
             if mot := MOTS_DE_COMPTABLE.search(re.sub(r"\{\w+\}", "", phrase)):
                 yield f"avertissement {cas}, « {situation} » : « {mot[0]} » n'est pas un mot de l'écran"
+
+
+def phrases_qui_nomment(api):
+    """§ 13, règle 7, ADR 0067 : la phrase d'un avertissement est scellée avec l'acte. Aucun nom n'y entre."""
+    for cas, x in api["components"]["schemas"]["Avertissement"].get("x-cas", {}).items():
+        for s in x["situations"]:
+            if re.search(r"\{[^}]*(?:personne|nom(?!bre))[^}]*\}", s["phrase"]):
+                yield f"avertissement {cas}, « {s['situation']} » : un paramètre nomme une personne (ADR 0067)"
+    vus = list(objets_des_exemples(api))
+    noms = {x["nom"] for _, x in vus if "personne" in x and isinstance(x.get("nom"), str)}
+    cherche = re.compile(rf"\b(?:{'|'.join(sorted({re.escape(m) for n in noms for m in n.split()}))})\b")
+    for ou, x in vus:
+        if "situation" in x and cherche.search(x.get("phrase", "")):
+            yield f"{ou} : avertissement, « {x['situation']} » : la phrase nomme une personne (ADR 0067)"
 
 
 def refus_hors_des_cinq_cas(api):
@@ -3421,7 +3435,7 @@ def verifier_exemples(api, modele):
     ecarts += [*dossiers_mal_montres(api), *remboursements_mal_montres(api)]
     ecarts += [*seance_mal_gardee(api), *mes_donnees_mal_dites(api), *litiges_mal_dits(api)]
     ecarts += [*liens_et_pieces_mal_caches(api, modele), *fins_de_mandat_mal_dites(api)]
-    ecarts += [*pieces_de_fin_mal_montrees(api), *accords_mal_dits(api)]
+    ecarts += [*pieces_de_fin_mal_montrees(api), *accords_mal_dits(api), *phrases_qui_nomment(api)]
     ecarts += [*remises_mal_montrees(api), *gestes_hors_mandat(api)]
     ecarts += [*partie_adverse_mal_refusee(api, modele), *decisions_attaquees_mal_dites(api)]
     ecarts += [*fin_des_votes_mal_dite(api, modele), *votes_retenus_mal_dits(api)]

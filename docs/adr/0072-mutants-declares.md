@@ -113,7 +113,7 @@ Les mutants passent **l'un après l'autre** : ils partagent le dossier de compil
 Un test se choisit par son nom exact, `test(=nom)` [4]. nextest ne joue pas les tests de documentation [5] : aucun mutant ne s'y appuie.
 
 **Les tests d'écran se lancent par Playwright**, celui du gate `e2e`, avec les mêmes pages et le même serveur. L'extension du fichier de test choisit le lanceur, et tous
-les tests d'un mutant passent par le même. Le mutant se pose dans le code de l'écran, puis les pages se construisent. Un échec de Playwright ne dit pas lequel par son
+les tests d'un mutant passent par le même : un mutant qui désigne un test d'écran et un test du serveur est une erreur de forme, code 4, vue sans compiler. Le mutant se pose dans le code de l'écran, puis les pages se construisent. Un échec de Playwright ne dit pas lequel par son
 code : une sélection vide rend 1 aussi [7]. Le gate lit donc son rapport JSON, qui donne l'état de chaque test [8] :
 
 | Constat | Verdict |
@@ -138,8 +138,8 @@ Codes du gate, ceux de Foyer : 0 vert ; 1 verdict contraire à la déclaration ;
 - **Une story est touchée** quand la PR change une ligne d'un de ses mutants, ou ajoute sa ligne « Fait ».
 - **Pourquoi une exception à la story touchée** : un test affaibli ne se voit pas autrement. Le code n'a pas changé, tous les tests sont verts, et le mutant d'une autre
   story survivrait jusqu'à la version. Un code changé, lui, garde ses tests, et un défaut qui ne s'y pose plus se voit sans compiler : orphelin.
-- **GitHub ne joue aucun mutant.** Les PR n'y ont que les gates rapides. Le catalogue compte 412 mutants. À trois minutes l'un, durée supposée et pas mesurée, tout
-  rejouer prend environ vingt heures et demie. Un travail de GitHub s'arrête à six heures [6]. Le passage complet n'est donc pas planifié chaque semaine.
+- **GitHub ne joue aucun mutant.** Les PR n'y ont que les gates rapides. Le catalogue compte 464 mutants. À trois minutes l'un, durée supposée et pas mesurée, tout
+  rejouer prend environ vingt-trois heures et quart. Un travail de GitHub s'arrête à six heures [6]. Le passage complet n'est donc pas planifié chaque semaine.
 - **Une mise à jour** de Rust, de `Cargo.lock` ou de l'image de PostgreSQL passe les gates ordinaires. Elle ne rejoue pas le catalogue : le passage d'avant la version le fait.
 - **Trente minutes au plus par passage sur une PR**, et rien n'est sauté en silence. Au-delà, le gate est rouge et nomme les mutants non joués. Relancé sur le même commit,
   il reprend où il s'est arrêté. Il n'est vert que quand tous sont joués. À trois minutes l'un, un passage en joue dix : une story qui en porte plus demande deux passages.
@@ -165,6 +165,7 @@ d'une règle réelle, dont un sur une migration SQL. Le format reste celui de Fo
 | « prévu » dont la story est faite | 4 |
 | « prévu » sans `test_prevu` ; règle inconnue du modèle ; ligne « Fait » mal formée | 4 |
 | note sans « Tue : », puis « Tue : » sans valeur | 4 |
+| un test d'écran et un test du serveur pour le même mutant | 4 |
 | six mutants pour une règle `R-` ; six pour une exigence `SEC`, une exigence `FR` ou un ADR | 0 ; 4 |
 | passage arrêté puis relancé, sur le même commit, puis sur un autre | il reprend ; il recommence |
 | « à placer » dans une PR, puis avant une étiquette, puis sur un mutant ancré | 0 et nommé, puis 4, puis 4 |
@@ -196,8 +197,8 @@ La veille de Foyer compare le catalogue à une liste de faiblesses (CWE). Certai
 | Option | Pour | Contre |
 |---|---|---|
 | cargo-mutants comme gate | rien à écrire ; sait se limiter à un diff [1] | ses défauts sont généraux : il ne dit pas quelle règle est tenue. Il reste un indicateur possible, jamais bloquant |
-| Tout le catalogue à chaque PR | le plus sûr | une compilation par mutant : environ vingt heures et demie, supposées |
-| Tout le catalogue chaque semaine | un écart se voit entre deux versions | les mêmes vingt heures et demie chaque semaine, plus qu'un travail de GitHub ne permet |
+| Tout le catalogue à chaque PR | le plus sûr | une compilation par mutant : environ vingt-trois heures et quart, supposées |
+| Tout le catalogue chaque semaine | un écart se voit entre deux versions | les mêmes vingt-trois heures et quart chaque semaine, plus qu'un travail de GitHub ne permet |
 | Seulement avant une version | le moins cher | un test affaibli se découvre des semaines plus tard |
 | Tous les mutants dans un seul programme, choisis au lancement | une seule compilation | du code de défaut dans le programme livré, ou deux programmes à garder égaux |
 | « Story faite » lue sur GitHub | rien à écrire | le gate dépend du réseau et d'un état hors du dépôt |

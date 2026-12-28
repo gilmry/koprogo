@@ -983,9 +983,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     - **Quoi** : le PV signé de cette assemblée, tant qu'il n'est pas déposé, et ce seul dépôt. Il ne tient
       pas la séance, ne corrige rien et ne rédige pas le PV. Aucun vote noté, aucune observation, aucune
       trace de correction ne lui est montré, ni avant, ni après.
-    - **Avertissement** : « Vous déclarez que Paul Exemple ne peut plus déposer ce PV, et vous le déposez à
-      sa place. Ensuite, aucune erreur de séance ne se corrige plus. » Il ne donne ni raison, ni preuve. La
-      trace garde sa déclaration.
+    - **Avertissement** : « Vous déclarez que la personne qui a convoqué ne peut plus déposer ce PV, et vous
+      le déposez à sa place. Ensuite, aucune erreur de séance ne se corrige plus. » La phrase ne nomme
+      personne. Il ne donne ni raison, ni preuve. La trace garde sa déclaration.
     - **Le bon texte** : le PV signé porte le dernier texte rédigé (FR-024), et le syndic recopie le repère
       imprimé dessus. Texte corrigé depuis, rédigé de nouveau ou jamais rédigé, la réponse est la même :
       « Ce PV signé ne porte pas un texte à déposer. Rien n'est déposé. » (cas 4) Elle vient avant
@@ -4427,8 +4427,8 @@ lots.
   - Chaque usage de la commande laisse une trace : quel geste, sur quel identifiant de personne ou de
     pièce, quand, et le motif donné. Ni nom, ni courriel, ni adresse, ni secret, ni lien n'y figurent. La
     trace s'ajoute, et l'application ne peut ni la modifier, ni la supprimer. Cette trace, celle des
-    gestes sur les fiches (FR-002) et le journal (FR-045) se gardent cinq ans. (Durée à confirmer par un
-    juriste)
+    gestes sur les fiches (FR-002) et le journal (FR-045) se gardent cinq ans. (Durée à confirmer par
+    l'ASBL, question 36)
 - **Tests** :
   - `@happy` : serveur neuf, Sofia est créée, active son accès, puis inscrit Les Tilleuls ; second facteur
     de Bruno retiré, Bruno en prépare un autre et convoque ; accès de Bruno fermé, Sofia saisit un

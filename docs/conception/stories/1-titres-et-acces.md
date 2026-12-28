@@ -617,7 +617,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     compte de l'application ; supprimer sans regarder l'âge ; oublier la commande du serveur.
 - **Note** : décidé par délégation du PO. L'état « il n'en reste aucune » vient ici de données d'essai : le vrai
   départ est en 1.19. La suppression des traces est une étape à part, que Sluis lance chaque jour (ADR 0071). La
-  durée de cinq ans est à confirmer par un juriste.
+  durée de cinq ans est à confirmer par l'ASBL (question 36).
 
 ### 1.16 : Corriger le courriel d'une personne sans compte
 - **En tant que** personne sans compte ouvert, **je veux** faire corriger mon courriel, **afin de** recevoir ce qui
@@ -1461,7 +1461,7 @@ L'ordre de travail est dans le [README](README.md#ordre-de-travail) : il mêle l
     test qui n'existe pas, test sans fin, un test chacun : invalide (code 3) : à chaque fois, le gate est rouge et
     nomme le mutant.
   - `@edge` : un mutant désigne un test par son fichier `.spec.ts` et son titre exact : l'extension choisit le
-    lanceur ; un mutant qui désigne un test d'écran et un test du serveur : refusé, tous passent par le même ; deux
+    lanceur ; un mutant qui désigne un test d'écran et un test du serveur : refusé (code 4), tous passent par le même ; deux
     tests désignés, un seul « failed », l'autre « passed » : tué ; un « failed » et un « timedOut » : invalide ;
     texte absent : « failed », et non « timedOut » ; rapport absent, puis illisible : invalide ; passage sans mutant
     d'écran : aucune page construite, aucun navigateur ouvert ; fichier remis après un mutant, pages construites de

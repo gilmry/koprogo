@@ -533,9 +533,9 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
       séance : il ne la tient pas, ne corrige rien et ne rédige pas le PV. Aucun vote noté, aucune observation, aucune
       trace de correction ne lui est montré, ni avant, ni après.
     - **« Ne peut plus ».** Il le déclare, et rien d'autre : ni raison, ni preuve. L'avertissement dit d'abord : « Vous
-      déclarez que Paul Exemple ne peut plus déposer ce PV, et vous le déposez à sa place. Ensuite, aucune erreur de
-      séance ne se corrige plus. » La trace garde la déclaration. La ligne de la
-      [liste fermée](#les-avertissements) s'ajoute avec le contrat.
+      déclarez que la personne qui a convoqué ne peut plus déposer ce PV, et vous le déposez à sa place. Ensuite,
+      aucune erreur de séance ne se corrige plus. » La phrase ne nomme personne. La trace garde la déclaration. La
+      ligne de la [liste fermée](#les-avertissements) s'ajoute avec le contrat.
     - **Tous sont prévenus**, par l'annonce « Procès-verbal », qui dit que le syndic l'a déposé. La personne qui a
       convoqué la reçoit aussi, tant que son compte est ouvert, même sans titre. Chacun peut lire le PV et le contester
       (G15).
@@ -2389,7 +2389,7 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     ses ACP sont prévenues. (Gardé par le PO le 2026-12-26) La commande refuse tout geste sur une fiche
     effacée (A5). (Décidé par délégation du PO)
   - **Garde des traces** : celles de la commande et des gestes sur les fiches se gardent cinq ans, à
-    confirmer par un juriste. (Ces points : décidé par délégation du PO)
+    confirmer par l'ASBL (question 36). (Ces points : décidé par délégation du PO)
   - **Avant de rouvrir après une restauration**, les effacements et les accès fermés depuis la sauvegarde
     sont rejoués. Si le journal des gestes manque ou n'est pas complet, le service ne rouvre
     pas. (Décidé par délégation du PO)
