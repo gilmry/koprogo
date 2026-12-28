@@ -562,9 +562,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       modèle, G9)
   - **Fin d'un titre de syndic avant son dernier jour : à deux.** Une seule voie, quel que soit le motif :
     révocation avec ou sans quorum, jugement, démission, décès, dissolution de la société syndic, erreur de
-    saisie ou autre. Une administratrice prépare la fin, une autre la confirme. Inscrite par une seule
-    personne, elle est refusée (cas 5). Un mandat qui arrive à son terme n'a rien à inscrire (FR-008). La
-    fin des autres titres ne change pas : Sofia les clôt seule. (Décidé par délégation du PO)
+    saisie ou autre. « Dissolution » se choisit comme un motif à part. Une administratrice prépare la fin,
+    une autre la confirme. Inscrite par une seule personne, ou envoyée en un seul geste, elle est refusée
+    (cas 5). Un mandat qui arrive à son terme n'a rien à inscrire (FR-008). La fin des autres titres ne
+    change pas : Sofia les clôt seule. (Décidé par délégation du PO)
     - **Qui ne confirme pas** (cas 5) : qui a préparé la fin, tenu la séance, déposé son PV ou la requête ;
       le syndic en place, même administrateur ; la personne élue à sa place ; le représentant de l'un ou de
       l'autre. Le syndic en place, s'il est administrateur, peut préparer sa propre fin : une autre personne
@@ -704,10 +705,11 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     (cas 1) ; révocation « refusée selon le PV », rien ne se prépare, et clore le mandat est refusé (cas
     1) ; syndic nommé par un juge, révoqué « sans quorum » ou « adopté selon le PV », refusé et son titre ne
     change pas (cas 1) ; Claire élue « sans quorum », sans décision qui révoque Bruno : mettre fin à son
-    mandat est refusé (cas 1) ; fin du mandat inscrite par Sofia seule, sans préparation, refusée (cas 5),
-    et de même pour chaque motif : révocation avec ou sans quorum, jugement, démission, décès, dissolution,
-    erreur de saisie, représentante d'une société partie ; à chaque fois, le titre ne change pas ; fin
-    préparée, puis envoyée avec un autre motif ou un autre jour, refusée et rien ne change.
+    mandat est refusé (cas 1) ; fin du mandat envoyée en un seul geste par Sofia, sans préparation, refusée
+    (cas 5), « titre_par_une_seule_personne », et de même pour chaque motif, un test chacun : révocation
+    avec ou sans quorum, jugement, démission, décès, dissolution, erreur de saisie, représentante d'une
+    société partie ; à chaque fois, le titre ne change pas et aucune fin n'est préparée ; fin préparée, puis
+    envoyée avec un autre motif ou un autre jour, refusée et rien ne change.
   - `@edge` : mandat de Bruno fini le 31 mars 2028, celui de Claire refusé le 31 mars, accepté le 1er
     avril ; trois ans jour pour jour, sans avertissement, un jour de plus, inscrit après avertissement, et
     le pouvoir s'arrête à trois ans ; mandat de quatre ans voté le 12 avril 2028 : alerte le 11 janvier
@@ -790,7 +792,7 @@ Dans les lignes de vote, les autres présents s'abstiennent.
 #### FR-006 : Déléguer
 - **En tant que** syndic, **je veux** confier une part de mon travail à mon comptable,
   **afin qu'**il encode sans partager mon compte.
-- **Règles** : T4, T4 bis, T5, T6, T10. **Loi** : 3.89 § 6. **Brief** : capacité 2.
+- **Règles** : C14, C15, T4, T4 bis, T5, T6, T10. **Loi** : 3.89 § 6. **Brief** : capacité 2.
 - **Critères** :
   - Sans décision d'assemblée, Anne encode une facture mais ne la valide pas. Une délégation de pouvoir sans
     cette décision est refusée : la personne n'aurait pas de titre (cas 1). (PO, 2026-12-27)
@@ -808,6 +810,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - Bruno ne sait jamais si Anne avait déjà un compte. Dans la liste des titres, une délégation
     à confirmer ne montre pas à quelle fiche elle mène. Seule Sofia le voit.
   - Anne, qui peut seulement encoder, lit aussi les comptes. (Décidé par délégation du PO)
+  - Anne ne lit pas les litiges. Elle encode donc la charge d'un procès sans le citer, et Bruno la lie
+    ensuite par le litige (FR-027, FR-032). (Décidé par délégation du PO)
+  - Si Bruno est lui-même partie adverse d'un litige, ses délégués ne le citent pas non plus (FR-027).
+    (Déduit du modèle, T5)
   - La décision qui nomme Karim dit ses pouvoirs : encoder, valider, payer, appeler. Une décision « adoptée
     selon le PV » ou « sans quorum » n'ouvre aucune délégation (FR-004).
   - Karim, mandaté par l'ACP, garde son accès au départ de Bruno. Anne perd le sien.
@@ -816,20 +822,24 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     rien (FR-004). (Décidé par délégation du PO)
 - **Tests** :
   - `@happy` : délégation d'encodage préparée par Bruno, confirmée par Sofia ; puis de validation, avec la
-    décision citée ; Anne lit l'état des comptes ; démission de Bruno confirmée le 7 mai pour le 30 juin :
-    Anne encode encore le 30 juin.
+    décision citée ; Anne lit l'état des comptes ; elle encode une facture d'avocat de 1 000,00 € sans citer
+    de litige : acceptée ; démission de Bruno confirmée le 7 mai pour le 30 juin : Anne encode encore le 30
+    juin.
   - `@negative` : délégation de validation sans décision, ou avec un PV d'avant l'inscription de l'ACP
     (A8) : refusée, aucune délégation ne naît, et Anne qui valide ensuite une facture est refusée ;
     délégation d'un pouvoir que Bruno n'a pas, celui de confirmer un titre : refusée, aucune délégation ne
     naît, et Anne qui tente de confirmer ce titre est refusée ; Anne encode avant la confirmation, refusé ;
-    Anne encode le lendemain du dernier jour de Bruno, refusé (cas 1).
+    Anne encode le lendemain du dernier jour de Bruno, refusé (cas 1) ; Anne encode une charge qui cite un
+    litige de l'ACP : refusée, « litige_inconnu », et aucun brouillon ne naît.
   - `@edge` : le mandat du syndic finit avant la délégation, qui s'éteint avec lui ; il finit avant la
     confirmation, qui est alors refusée ; fin du mandat de Bruno préparée, pas confirmée : Anne encode
     encore ; ce qu'elle a encodé avant le dernier jour reste.
   - `@security` : redéléguer est refusé ; appartenir au cabinet n'ouvre rien ; Bruno ne confirme pas la
     délégation qu'il a préparée, même s'il est aussi administrateur, et Sofia la confirme ; avec un code de
     plus de quinze minutes, il ne la retire pas ; Sofia n'ouvre pas son document ; Sofia prépare la fin du
-    mandat de Bruno, puis la confirme elle-même : refusé (cas 5), et la délégation d'Anne ne change pas.
+    mandat de Bruno, puis la confirme elle-même : refusé (cas 5), et la délégation d'Anne ne change pas ;
+    Anne cite un vrai litige, puis un litige qui n'existe pas : deux réponses égales, mot pour mot, que
+    Bruno soit partie adverse ou non.
 
 #### FR-007 : Dépanner une ACP
 - **En tant qu'**administratrice, **je veux** un accès court et motivé, **afin d'**aider
@@ -1861,9 +1871,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     les lier, avec le même effet. (Décidé par délégation du PO, à confirmer par un comptable)
     - **Charge encodée après le litige** : elle le cite elle-même, à l'encodage (FR-032). Une fois validée,
       sa citation ne change plus. (Décidé par délégation du PO, à confirmer par un comptable)
-    - **Charge validée avant le litige** : le litige la cite, à son inscription. Elle peut être payée ou
-      non, dans un exercice ouvert ou clos. Ni la charge, ni son montant, ni son paiement ne changent.
-      (Décidé par délégation du PO, à confirmer par un comptable)
+    - **Charge validée avant le litige, ou sans le citer** : le litige la cite, à son inscription ou à son
+      remplacement. Elle peut être payée ou non, dans un exercice ouvert ou clos. Ni la charge, ni son
+      montant, ni son paiement ne changent. (Décidé par délégation du PO, à confirmer par un comptable)
       - Exemple : en 2027, les 1 000,00 € sont validés, puis payés, et l'exercice est clos. En 2028, le
         litige de Nadia s'inscrit et cite cette charge : rien ne bouge. Puis Nadia gagne entièrement. Les
         lignes sont celles de l'exemple ci-dessus : 160,00 € d'un côté, 91,44 €, 57,14 € et 11,42 € de
@@ -1878,8 +1888,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
       par délégation du PO, à confirmer par un comptable)
     - **Un seul litige à la fois.** Une charge déjà liée à un litige ne se lie pas à un autre, sauf à un
       recours qui cite le premier. Un brouillon, une charge annulée, inconnue ou d'une autre ACP ne se cite
-      pas non plus. Dans tous ces cas, le litige est refusé et rien ne change (cas 4). Une charge d'une
-      autre ACP reçoit la réponse d'une charge inconnue. (Décidé par délégation du PO)
+      pas non plus. Dans tous ces cas, le litige est refusé et rien ne change (cas 4). Le refus dit laquelle
+      de ces raisons joue : charge inconnue, pas validée, ou déjà liée. Une charge d'une autre ACP reçoit la
+      réponse d'une charge inconnue. (Décidé par délégation du PO)
     - **Note de crédit** : elle suit la charge qu'elle corrige, sans se citer à part (FR-032). (Déduit du
       modèle, C19)
     - Dans les deux sens, ce lien est caché à la partie adverse et au comptable externe. Rien ne leur dit
@@ -1908,11 +1919,31 @@ Dans les lignes de vote, les autres présents s'abstiennent.
   - **Litige mal cité.** Un litige inscrit avec une erreur, sur la partie adverse par exemple, est remplacé
     par un second. Les deux restent visibles, dans les limites de cette exigence, et seul le second a un
     effet. La fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces jugements
-    vaut pour lui. Qui peut inscrire un litige peut le corriger. (Décidé par délégation du PO)
+    vaut pour lui. Qui peut inscrire un litige peut le corriger, sauf le syndic qui en est partie adverse,
+    ci-dessous. (Décidé par délégation du PO)
   - **Qui est partie adverse** : la personne que le litige cite, et le représentant d'une société citée. Un
     cotitulaire ne l'est que s'il est cité. (Décidé par délégation du PO)
     - L'écran propose d'abord les participants connus de l'ACP. Un nom libre qui ressemble à l'un d'eux
       donne une ligne sous le champ, sans avertissement. (Décidé par délégation du PO)
+  - **Syndic lui-même partie adverse**, cité ou représentant d'une société citée. Il inscrit le litige, car
+    l'ACP doit en être informée sans délai, mais sans y citer de charge. Il ne remplace pas ce litige, n'y
+    lie et n'en retire aucune charge, et une charge qu'il encode ne le cite pas (FR-032). (Décidé par
+    délégation du PO)
+    - **Refus** (cas 5), avant toute lecture des charges, avec la même phrase pour tous ces gestes : « Vous
+      êtes partie adverse de ce litige. Un autre syndic en fonction peut faire ce geste. » (Décidé par
+      délégation du PO)
+    - **Qui fait ces gestes** : un autre syndic en fonction, provisoire adjoint compris, ou nommé par un
+      juge, dans sa mission. (Décidé par délégation du PO)
+    - **Litige corrigé.** Le refus vaut si le premier litige ou le second le cite. Pour informer l'ACP d'un
+      procès qui le cite, il inscrit un nouveau litige, sans charge. Si un autre syndic corrige un litige et
+      l'y cite, les liens déjà faits restent, et la règle vaut pour ses gestes suivants. (Décidé par
+      délégation du PO)
+    - **Ce qui ne change pas** : le jugement s'inscrit comme avant. Il peut inscrire un recours, sans y
+      citer de charge, et la fin sans jugement. (Déduit du modèle, A7 et C15)
+    - **Limite de la 0.1.0.** S'il est le seul syndic en fonction, personne ne lie de charge à ce litige.
+      L'assemblée peut lui adjoindre un syndic provisoire. Un syndic suivant peut aussi le faire plus tard :
+      les parts se corrigent alors. Sans syndic, personne n'inscrit de litige. Aucun autre titre ne reçoit
+      ce droit. (Déduit du modèle, M4, M7 et C15)
   - **Ce que la partie adverse ne lit pas.** Rien ne lui dit qu'une pièce existe, ou qu'il en manque une :
     ni pièce liée, ni marque « sans pièce », ni trace d'avertissement. Cela vaut pour le litige, sa fin et
     ses jugements, sous tous ses titres. Les pièces d'un litige suivent FR-040. (Décidé par délégation du
@@ -1940,16 +1971,26 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     aucune part ne bouge ; Nadia gagne entièrement : mêmes lignes, 160,00 € pour A2 et -30,48 € pour A1, la
     charge reste payée et la trésorerie ne bouge pas ; appel qui cite le premier litige, jugé « non fondée »
     pour Nadia : une seconde écriture demande 160,00 € à A2 et rend 30,48 €, 28,57 € et 5,71 € aux mêmes
-    lots.
+    lots ; facture d'avocat de 1 000,00 € encodée par Karim, comptable externe, sans citer de litige,
+    validée par Bruno, qui remplace ensuite le litige et l'y lie : Nadia gagne entièrement dans le même
+    exercice, A2 0,00 € et A1 190,48 € ; Nadia, élue syndic et partie adverse, inscrit le litige sans
+    charge : il est inscrit et les copropriétaires sont prévenus ; Claire, syndic provisoire adjointe, le
+    remplace et y lie la charge de 1 000,00 € : le lien naît.
   - `@negative` : Nadia inscrit elle-même le jugement, refusé et aucune part ne change (cas 1) ; montant des
     parts envoyé par l'écran, refusé (cas 4) ; jugement sans pièce, refusé (cas 4) ; désistement daté de
     demain, refusé (cas 4) ; seconde fin sans jugement, ou fin sans jugement après un jugement, refusée (cas
     4) ; fin inscrite par Nadia, copropriétaire, ou par Sofia, administratrice, refusée (cas 1) ; litige
     corrigé par Nadia ou par Sofia, refusé (cas 1) ; écriture corrective du procès envoyée à la main,
     refusée (cas 5) ; charge qui cite le litige, encodée par Nadia, refusée (cas 1) ; litige qui cite un
-    brouillon, une charge annulée, une charge inconnue, ou une charge déjà liée à un autre litige, refusé
-    (cas 4), et aucun lien ne naît ; citation d'une charge validée, changée ou retirée sur la charge,
-    refusée (cas 2). À chaque refus, le litige ne change pas.
+    brouillon ou une charge annulée, « charge_pas_validee », une charge inconnue, « charge_inconnue », ou
+    une charge déjà liée à un autre litige, « charge_deja_liee », refusé à chaque fois (cas 4), et aucun
+    lien ne naît ; litige remplacé qui retire une charge que le premier ne liait pas, refusé,
+    « charge_pas_liee » (cas 4) ; Nadia, syndic et partie adverse, inscrit le litige avec une charge, le
+    remplace, y ajoute une charge, en retire une, encode une charge qui le cite, ou inscrit un recours avec
+    une charge : refusé à chaque fois (cas 5), avec la phrase « Vous êtes partie adverse de ce litige. Un
+    autre syndic en fonction peut faire ce geste. », et aucun lien ne change ; elle remplace un litige
+    contre Omar par un litige qui la cite : même refus ; citation d'une charge validée, changée ou retirée
+    sur la charge, refusée (cas 2). À chaque refus, le litige ne change pas.
   - `@edge` : Nadia gagne en partie, elle participe : A2 porte 160,00 € des mêmes 1 000,00 €, et une charge
     validée avant ne bouge pas ; la même charge et le jugement gagné dans un exercice encore ouvert :
     A2 0,00 € et A1 190,48 €, sans écriture corrective ; deux charges de 1 000,00 €, dont une seule est liée
@@ -1976,7 +2017,13 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     qui ne cite pas le litige d'avant : inscrit sans avertissement pour cela, et chacun garde son issue ;
     mauvaise partie adverse, litige remplacé : les deux se lisent, et la fin, les jugements et les pièces du
     premier se lisent avec lui ; nom libre proche de celui de Nadia, une ligne sous le champ et aucun
-    avertissement ; Ève citée, et non Marc, l'autre titulaire de C2 : elle seule est partie adverse.
+    avertissement ; Ève citée, et non Marc, l'autre titulaire de C2 : elle seule est partie adverse ; Nadia,
+    seul syndic et partie adverse, gagne entièrement : la charge de 1 000,00 € de 2027, pas liée, laisse
+    160,00 € à A2 ; 2027 clos, Claire, syndic suivante, remplace le litige et y lie cette charge :
+    l'écriture rend 160,00 € à A2 et demande 30,48 € à A1 ; Claire, syndic provisoire adjointe, corrige un
+    litige et y cite Nadia, syndic : les charges déjà liées le restent, puis Nadia en retire une, refusé
+    (cas 5) ; Nadia, syndic, inscrit ensuite un recours sans charge, puis le désistement de ce recours :
+    acceptés, et aucune part ne change.
   - `@security` : la correspondance avec l'avocat reste cachée à la partie adverse, même copropriétaire, et
     même membre du conseil ; la phrase est la même pour tous, et la réponse ne dit ni qu'une pièce manque,
     ni combien, ni quand, ni de quelle nature ; Nadia, partie adverse, lit la fin sans jugement et son jour,
@@ -1990,7 +2037,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     Nadia et pour Karim, comptable externe ; la pièce faite pour ce litige est fermée à Nadia, même membre
     du conseil ; Sofia inscrit le jugement sans lire aucun montant ; charge, jugement, ou recours, qui cite
     une décision ou un litige d'une autre ACP, refusé comme un inconnu, et la réponse ne dit pas qu'il
-    existe ; de même un litige qui cite une charge d'une autre ACP.
+    existe ; de même un litige qui cite une charge d'une autre ACP ; Nadia, syndic et partie adverse, lie
+    une charge validée, un brouillon, une charge déjà liée, puis une charge inconnue : quatre fois la même
+    réponse, mot pour mot ; de même pour le syndic qui représente une société citée.
 
 ### Module : Comptes
 
@@ -2087,8 +2136,8 @@ lots.
 #### FR-032 : Valider et payer
 - **En tant que** syndic, **je veux** valider puis faire payer, **afin qu'**aucune
   dépense ne parte sans titre.
-- **Règles** : A1, A2, A3, A5, A6, C1, C11, C13, C19, M2, M7, M17, T4 bis. **Loi** : 3.86 § 3, 3.89 § 5, 1°
-  à 3°. **Brief** : capacité 5.
+- **Règles** : A1, A2, A3, A5, A6, C1, C11, C13, C14, C15, C19, M2, M7, M17, T4 bis. **Loi** : 3.86 § 3,
+  3.89 § 5, 1° à 3°. **Brief** : capacité 5.
 - **Critères** :
   - Bruno valide la facture. Le produit prépare le virement depuis le bon compte.
   - La charge cite son fondement, un parmi cinq : budget, contrat régulier, décision, acte conservatoire ou
@@ -2096,6 +2145,18 @@ lots.
   - Une charge encodée après l'inscription d'un litige peut le citer, si elle en est un frais. Une charge
     validée avant est citée par le litige lui-même, et ne change pas (FR-027). (Décidé par délégation du PO,
     à confirmer par un comptable)
+    - **Qui ne lit pas les litiges** n'en cite pas. Karim, comptable externe, encode donc sans citation.
+      (Déduit du modèle, T9 et C15) S'il en cite un, il reçoit la réponse d'un litige inconnu. Une fois la
+      charge validée, Bruno la lie par le litige (FR-027). (Décidé par délégation du PO)
+    - **Avant la validation**, aucun geste ne change un brouillon de charge. Bruno peut l'annuler, puis
+      encoder lui-même la charge avec sa citation. (Déduit du modèle, A2)
+    - **Qui est partie adverse d'un litige ne le cite pas** en encodant, quel que soit son titre, délégation
+      comprise. Cela vaut pour le représentant d'une société citée, et pour les délégués d'un syndic partie
+      adverse. C'est refusé (cas 5). La charge s'encode sans citation, et un syndic en fonction qui n'est
+      pas partie adverse la lie ensuite par le litige. (Décidé par délégation du PO)
+      - Le syndic lit la phrase de FR-027. Toute autre personne lit : « Vous ne pouvez pas citer ce litige.
+        Un syndic en fonction peut lier la charge ensuite. » Qui ne lit pas les litiges reçoit toujours la
+        réponse d'un litige inconnu, même partie adverse. (Décidé par délégation du PO)
   - **Sans fondement.** La charge porte cette mention et compte comme extraordinaire. Elle a sa propre
     ligne, et son écart se fait à la clôture (FR-035). Une décision prise ensuite se note à côté, sans
     changer le calcul. (Décidé par délégation du PO, à confirmer par un comptable)
@@ -2163,12 +2224,16 @@ lots.
     validée après avertissement qui dit 600,00 € de trop ; note de crédit de 50,00 € sans pièce, validée
     après avertissement, « sans pièce » ; contrat de Bruno, forfait et supplément « assemblée de plus » à
     150,00 € : ce supplément se paie sans avertissement, une prestation « suivi de chantier » à 90,00 €,
-    absente du contrat, après avertissement ; facture d'avocat de 1 000,00 €, encodée après le litige et qui
-    le cite : validée, A2 porte 160,00 € jusqu'au jugement.
+    absente du contrat, après avertissement ; facture d'avocat de 1 000,00 €, encodée par Bruno après le
+    litige et qui le cite : validée, A2 porte 160,00 € jusqu'au jugement ; la même encodée par Karim sans
+    citation, validée, puis liée par Bruno au litige remplacé : A2 porte aussi 160,00 € jusqu'au jugement.
   - `@negative` : dépense de réserve payée par le roulement, refusée et rien ne part (cas 5) ; dette de
     reprise déjà payée, refusée ; annulation d'une charge payée, refusée (cas 2) ; charge qui cite un budget
     d'une autre ACP, refusée (cas 1) ; citation du litige ajoutée à une charge validée, refusée et rien ne
-    change (cas 2).
+    change (cas 2) ; charge de Karim qui cite un litige : refusée, « litige_inconnu », et aucun brouillon ne
+    naît ; charge qui cite un litige, encodée par qui en est partie adverse et lit les litiges, sans être
+    syndic : refusée (cas 5), avec la phrase « Vous ne pouvez pas citer ce litige. Un syndic en fonction
+    peut lier la charge ensuite. », et la même sans citation est acceptée.
   - `@edge` : validation le dernier jour du mandat, acceptée ; 12 000,00 € de charges sur un budget de
     12 000,00 €, aucun avertissement, un centime de plus, l'avertissement dit 0,01 € ; facture suivante sur
     le même budget, une ligne et aucun avertissement ; toiture sans fondement et A2 vendu, la clôture
@@ -2184,13 +2249,16 @@ lots.
     charge payée par la réserve : la réserve monte de 50,00 € et aucun solde ne change ; note de 500,00 €
     sur 2027, après une écriture corrective de 2027 : elle suit les parts corrigées, 36,16 € à Nadia et
     43,84 € à Ida ; charge payée, puis citée par un litige : montant, paiement et date inchangés, 0,00 € de
-    dette.
+    dette ; brouillon de Karim sans citation, annulé par Bruno, qui encode la même charge en citant le
+    litige : un seul brouillon reste, il cite le litige, et aucune dette n'est née.
   - `@security` : Anne, sans décision d'assemblée, ne valide pas, n'annule ni une charge validée, ni le
     brouillon d'une autre personne ; sans syndic, ou le lendemain d'un mandat échu, rien ne se paie, même en
     urgence ; un IBAN de fournisseur changé demande une nouvelle validation ; un avertissement n'ouvre
     jamais le pouvoir de valider ou de payer ; « Ascenseurs Dupond » au lieu de « Ascenseurs Dupont » est
     signalé comme jamais payé ; une dette de reprise ne se paie pas sur un autre IBAN que celui de sa ligne,
-    ni sans le pouvoir de payer.
+    ni sans le pouvoir de payer ; Karim cite un vrai litige, un litige d'une autre ACP, puis un litige qui
+    n'existe pas : trois réponses égales, mot pour mot, et de même s'il est lui-même partie adverse du
+    premier.
 
 #### FR-033 : Appeler les fonds
 - **En tant que** syndic, **je veux** envoyer à chacun sa part, **afin de** financer le
@@ -2278,7 +2346,7 @@ lots.
 #### FR-034 : Constater les paiements reçus
 - **En tant que** comptable, **je veux** inscrire un paiement reçu, **afin que** les
   soldes soient à jour.
-- **Règles** : C1, C16, C19, A2. **Loi** : 3.89 § 5, 15°, 5.208 à 5.210. **Brief** : capacité 5.
+- **Règles** : C1, C15, C16, C19, A2. **Loi** : 3.89 § 5, 15°, 5.208 à 5.210. **Brief** : capacité 5.
 - **Critères** :
   - Un paiement partiel laisse un solde exact. Un trop-perçu devient un avoir.
   - Deux paiements de même lot, même date et même montant : le second est accepté et signalé.
@@ -2351,9 +2419,10 @@ lots.
   - **La pièce de remboursement.** Bruno la dépose avec la nature « remboursement », quel que soit le compte
     dit, et en espèces aussi. La demande écrite de Paul a la même nature. Un remboursement ne cite que des
     pièces de cette nature, et aucun autre acte n'en cite une. Bruno la lit, puis Paul une fois l'avoir
-    rendu. Ni le conseil, ni le commissaire, ni le comptable externe ne l'ouvrent : ils voient qu'elle
-    existe (FR-035, FR-040). (Décidé par délégation du PO) Sa lecture par Paul est gardée par le PO le
-    2026-12-26.
+    rendu. Ni le conseil, ni le commissaire, ni le comptable externe ne l'ouvrent. Là où le remboursement se
+    lit, ils lisent à sa place « Cette pièce est privée. Votre titre ne l'ouvre pas. » Le lien direct leur
+    répond comme pour une pièce inconnue (FR-035, FR-040). (Décidé par délégation du PO) Sa lecture par Paul
+    est gardée par le PO le 2026-12-26.
   - **Personne effacée** : son avoir se rembourse encore, aux mêmes conditions. Le remboursement garde son
     identifiant et rien ne s'écrit sur sa fiche (FR-045). (Décidé par délégation du PO) Sans adresse ni
     courriel, l'annonce ne lui part pas. (Déduit de A5)
@@ -2409,10 +2478,13 @@ lots.
     minutes, non plus ; l'IBAN de Paul ne sort ni à l'écran d'un autre, ni dans l'export ; le courriel d'un
     paiement contre-passé ne dit aucun montant, et ni Lin ni Ida n'en sont prévenues ; le conseil lit
     « autre compte » et le lot ; Lin, commissaire, et Karim, comptable externe, n'ouvrent aucune pièce de
-    remboursement, compte d'origine, autre compte ou espèces, ni par la liste, ni par un lien direct ; Paul
-    n'ouvre pas celle d'un autre, même comme membre du conseil ; Claire, syndic suivante, l'ouvre ;
-    l'annonce à Paul ne dit ni montant, ni IBAN ; Nadia lit le total dû par les lots et son propre solde,
-    aucun autre ; le choix de Nadia ne se lit que chez Nadia et chez qui tient ou contrôle les comptes.
+    remboursement, compte d'origine, autre compte ou espèces, ni par la liste, ni par un lien direct, qui
+    répond comme pour une pièce inconnue ; sur ce remboursement, chacun des deux lit « Cette pièce est
+    privée. Votre titre ne l'ouvre pas. » ; Paul n'ouvre pas celle d'un autre, même comme membre du
+    conseil : il lit le même texte, mot pour mot, et le lien direct lui répond de même ; Claire, syndic
+    suivante, l'ouvre ; l'annonce à Paul ne dit ni montant, ni IBAN ; Nadia lit le total dû par les lots et
+    son propre solde, aucun autre ; le choix de Nadia ne se lit que chez Nadia et chez qui tient ou contrôle
+    les comptes.
 
 #### FR-035 : Rendre les comptes
 - **En tant que** commissaire aux comptes, **je veux** un état simplifié complet,
@@ -2432,7 +2504,9 @@ lots.
     compris. (Gardé par le PO le 2026-12-26, à confirmer par un comptable et par un juriste) Celles de
     nature « remboursement » leur sont fermées (FR-034). Le commissaire et le comptable externe en lisent le
     montant, la date, le libellé et qu'une pièce existe. Pour un autre compte, ils lisent aussi que la
-    demande écrite a été confirmée. (Décidé par délégation du PO, à confirmer par un comptable)
+    demande écrite a été confirmée. (Décidé par délégation du PO, à confirmer par un comptable) À la place
+    de la pièce, tous trois lisent « Cette pièce est privée. Votre titre ne l'ouvre pas. » (FR-040). (Décidé
+    par délégation du PO)
   - L'export dit qu'une pièce de remboursement existe, sans son contenu. (Décidé par délégation du PO)
   - Trésorerie et sommes dues à l'ACP égalent les deux fonds et les dettes, à toute date. Les dettes
     sont celles de la reprise et les charges validées, pas encore payées.
@@ -2562,12 +2636,13 @@ lots.
     naît du litige remplacé, 160,00 € pour A2, et ses lignes font zéro.
   - `@security` : le conseil et le commissaire lisent les pièces que leur titre ouvre (FR-034, FR-040) et
     n'écrivent que leur rapport ; le syndic n'en dépose pas ; Lin, commissaire, lit les 96,00 € rendus à
-    Paul sur un autre compte et la demande confirmée le 3 mai, sans ouvrir la pièce ; il lit de même les
-    529,00 € rendus à Ida sur le compte d'où l'argent est venu ; l'export ne contient aucune pièce de
-    remboursement ; Ida ne lit pas la ligne de Nadia, ni Nadia celle d'Ida ; Sofia et Rosa, qui confirment,
-    ne lisent aucun montant ; une écriture corrective ne se modifie ni ne se supprime ; écriture née du
-    procès gagné : Nadia lit l'exercice 2027, l'issue du procès et sa ligne de 160,00 €, sans la charge
-    liée, et Karim ne lit pas non plus cette charge.
+    Paul sur un autre compte et la demande confirmée le 3 mai, sans ouvrir la pièce ; à sa place, il lit
+    « Cette pièce est privée. Votre titre ne l'ouvre pas. » ; il lit de même les 529,00 € rendus à Ida sur
+    le compte d'où l'argent est venu ; l'export ne contient aucune pièce de remboursement ; Ida ne lit pas
+    la ligne de Nadia, ni Nadia celle d'Ida ; Sofia et Rosa, qui confirment, ne lisent aucun montant ; une
+    écriture corrective ne se modifie ni ne se supprime ; écriture née du procès gagné : Nadia lit
+    l'exercice 2027, l'issue du procès et sa ligne de 160,00 €, sans la charge liée, et Karim ne lit pas non
+    plus cette charge.
 
 #### FR-036 : Inscrire un contrat
 - **En tant que** syndic, **je veux** inscrire les contrats de l'ACP, **afin de**
@@ -2627,10 +2702,14 @@ lots.
   - **Facture d'un procès.** Le comptable externe la lit, parce qu'elle est une pièce des comptes. Il ne lit
     ni le litige, ni le lien, ni la correspondance avec l'avocat. (Déduit du modèle, T9) S'il est lui-même
     la partie adverse, elle lui est fermée. (Déduit du modèle, C15)
-  - **Pièce privée d'une charge.** Qui n'a pas de titre pour l'ouvrir reçoit la même réponse, avec les mêmes
-    mots, quelle que soit la raison pour laquelle elle est privée. La réponse ne dit pas cette raison, et la
-    trace n'en dit pas plus. Chacun garde le droit de lire les pièces ordinaires. (Décidé par délégation du
-    PO)
+  - **Pièce privée d'une charge.** Là où la charge se lit, qui n'a pas de titre pour ouvrir sa pièce lit
+    toujours « Cette pièce est privée. Votre titre ne l'ouvre pas. » Le lien direct vers la pièce répond
+    comme pour une pièce inconnue. Les mots sont les mêmes, quelle que soit la raison pour laquelle elle est
+    privée. Ils ne disent pas cette raison, et la trace n'en dit pas plus. Chacun garde le droit de lire les
+    pièces ordinaires. (Décidé par délégation du PO)
+    - **Pièce d'un remboursement** : même texte, là où le remboursement se lit, et même réponse au lien
+      direct, pour qui lit les comptes sans pouvoir l'ouvrir, conseil compris (FR-034). (Décidé par
+      délégation du PO)
   - Le conseil lit les pièces de gestion ; le syndic en est avisé. Deux pièces lui restent fermées : celle
     d'un remboursement, quel que soit le compte (FR-034) et, pour un membre qui est partie adverse, la
     correspondance avec l'avocat (FR-027).
@@ -2674,18 +2753,21 @@ lots.
     nature sans aucune pièce, la liste est vide et le dit ; pièce commune citée par un litige, puis ce
     litige corrigé : elle reste commune.
   - `@security` : fichier déguisé refusé ; aucune route n'efface une pièce ; lien direct vers une pièce
-    privée refusé ; Karim, comptable externe, ouvre une facture et lit les soldes, mais pas un litige ; il
-    ouvre la facture d'un procès, et rien ne lui dit qu'elle est liée à un litige, ni la lettre à l'avocat,
-    qui lui est fermée ; Karim, partie adverse de ce litige : la facture lui est fermée aussi ; Nadia filtre
-    sur une nature qui lui est fermée : la réponse est la même que s'il n'y en avait aucune ; Nadia, avec
-    deux titres dans l'ACP, n'a qu'une part, et deux dépôts en même temps au bord de cette part n'en font
-    passer qu'un ; un refus faute de place ne nomme personne et ne donne la part de personne d'autre ; Lin
-    filtre sur « remboursement » : la liste est vide ; Nadia, partie adverse, ouvre le devis commun : rien
-    ne dit qu'un litige le cite, ni sur la pièce, ni dans la liste, ni sur le litige ; pièce faite pour ce
-    litige : absente de sa liste, et le lien direct répond comme pour une pièce inconnue ; de même pour la
-    facture d'une charge, faite pour ce litige ; trois charges à pièce privée, dont une seule pour un
-    litige : Nadia, et Omar qui n'est pas partie adverse, reçoivent trois fois la même réponse, mot pour
-    mot, sans la raison, et la trace que chacun lit est la même.
+    privée : rien ne s'ouvre, et la réponse est celle d'une pièce inconnue, mot pour mot ; Karim, comptable
+    externe, ouvre une facture et lit les soldes, mais pas un litige ; il ouvre la facture d'un procès, et
+    rien ne lui dit qu'elle est liée à un litige, ni la lettre à l'avocat, qui lui est fermée ; Karim,
+    partie adverse de ce litige : la facture lui est fermée aussi ; Nadia filtre sur une nature qui lui est
+    fermée : la réponse est la même que s'il n'y en avait aucune ; Nadia, avec deux titres dans l'ACP, n'a
+    qu'une part, et deux dépôts en même temps au bord de cette part n'en font passer qu'un ; un refus faute
+    de place ne nomme personne et ne donne la part de personne d'autre ; Lin filtre sur « remboursement » :
+    la liste est vide ; Nadia, partie adverse, ouvre le devis commun : rien ne dit qu'un litige le cite, ni
+    sur la pièce, ni dans la liste, ni sur le litige ; pièce faite pour ce litige : absente de sa liste, et
+    le lien direct répond comme pour une pièce inconnue ; de même pour la facture d'une charge, faite pour
+    ce litige ; trois charges à pièce privée, dont une seule pour un litige : Nadia, et Omar qui n'est pas
+    partie adverse, lisent trois fois « Cette pièce est privée. Votre titre ne l'ouvre pas. », mot pour mot,
+    sans la raison, le lien direct répond trois fois comme pour une pièce inconnue, et la trace que chacun
+    lit est la même ; pièce d'un remboursement : un membre du conseil, Lin et Karim lisent ce même texte sur
+    le remboursement, et le lien direct leur répond comme pour une pièce inconnue.
 
 #### FR-041 : Prouver l'histoire
 - **En tant que** copropriétaire, **je veux** vérifier que rien n'a été retouché,
@@ -3374,12 +3456,11 @@ lots.
       L'effacement passe au jour où la désignation d'un autre mandataire prend effet, ou une fois la
       désignation finie (FR-013). Un titre ou une désignation dont le jour d'effet est à venir le retient
       comme s'il était en cours. Représenter une société dans un titre en cours ou à venir le retient comme
-      un titre à son nom ; une fois ce titre fini, ou une autre personne nommée à sa place, il passe
-      (FR-004), sauf s'il reste un dossier à remettre, ci-dessous. Le refus dit laquelle des trois raisons
-      joue : un titre, y compris de représentant, une désignation comme mandataire d'un lot, ou un dossier à
-      remettre. Il dit aussi quoi faire, quel événement y met fin, et les deux recours : l'Autorité de
-      protection des données, et le juge. (RGPD, article 12, § 4) (Décidé par délégation du PO, à confirmer
-      par un juriste)
+      un titre à son nom ; une fois ce titre fini, il passe (FR-004), sauf pour une société syndic,
+      ci-dessous. Le refus dit laquelle des trois raisons joue : un titre, y compris de représentant, une
+      désignation comme mandataire d'un lot, ou un dossier à remettre. Il dit aussi quoi faire, quel
+      événement y met fin, et les deux recours : l'Autorité de protection des données, et le juge. (RGPD,
+      article 12, § 4) (Décidé par délégation du PO, à confirmer par un juriste)
     - **Dossier à remettre.** Un mandat de syndic échu, révoqué ou terminé par une démission n'est plus un
       titre en cours. Mais l'effacement attend que Bruno ait remis un dossier complet : remise déclarée, et
       une pièce ou une explication pour chaque élément (FR-042). Il attend même si Claire est déjà en
@@ -3388,7 +3469,9 @@ lots.
       titre en cours retient l'effacement. (Décidé par délégation du PO) Le refus dit que l'effacement
       passera une fois la remise complète, avec une pièce ou une explication pour chaque élément. (Décidé
       par délégation du PO, à confirmer par un juriste) Pour une société syndic, cela vaut pour la personne
-      qui la représentait. (Déduit de T8)
+      qui la représentait, même si la société reste syndic et qu'une autre personne est nommée à sa place.
+      (Déduit du modèle, T8 et M3) Un titre clos pour « erreur de saisie » n'ouvre aucune passation : aucune
+      remise ne retient l'effacement. (Déduit du modèle, M3)
     - **Titre fini par un décès ou une dissolution** : aucune remise n'est attendue (FR-042), donc aucune ne
       retient l'effacement, y compris pour la personne qui représentait la société dissoute. Les deux autres
       raisons gardent leur effet. (Décidé par délégation du PO, à confirmer par l'ASBL)
@@ -3445,9 +3528,10 @@ lots.
     cours, demande son effacement : la réponse s'affiche, et c'est la dernière ; Bruno, sans lot, mandat
     échu, révoqué ou terminé par une démission, et remise complète, demande le sien : il passe ; société
     syndic dissoute, aucune remise déclarée : Claire, qui la représentait, sans lot, demande le sien, il
-    passe ; Nadia ouvre « toutes mes données » : chaque sorte dit son usage, ses lecteurs, sa durée, sa base
-    et sa source ; Bruno y lit l'avertissement « aucune pièce » lu avant de valider une facture, avec son
-    moment ; Omar y lit, parmi les lecteurs de son identité, la personne qui convoque sans syndic.
+    passe ; titre de Bruno, sans lot, clos pour « erreur de saisie » : le sien passe, sans remise ; Nadia
+    ouvre « toutes mes données » : chaque sorte dit son usage, ses lecteurs, sa durée, sa base et sa
+    source ; Bruno y lit l'avertissement « aucune pièce » lu avant de valider une facture, avec son moment ;
+    Omar y lit, parmi les lecteurs de son identité, la personne qui convoque sans syndic.
   - `@negative` : effacement par un copropriétaire en titre ; journal absent, illisible ou avec un rang
     manquant après une restauration, le rejeu échoue, le dit, et le service ne rouvre pas ; un geste de la
     commande est dans la liste et n'est pas confirmé : le service ne rouvre pas ; effacement refusé, les
@@ -3455,8 +3539,10 @@ lots.
     effacement : c'est refusé, et le refus dit qu'un autre mandataire est à désigner ; Bruno, sans lot,
     mandat échu, révoqué ou terminé par une démission, et dossier pas remis, ou remis incomplet : c'est
     refusé (cas 3), le refus nomme le dossier à remettre, l'événement qui y met fin et les deux recours, et
-    rien ne change ; Claire représentait la société dissoute et reste mandataire désignée du lot C2 : refusé
-    (cas 3), et le refus nomme cette désignation, sans aucun dossier à remettre.
+    rien ne change ; Claire ne représente plus la société, qui reste syndic avec une autre personne, et son
+    dossier n'est pas remis, ou l'est incomplet : même refus (cas 3), qui nomme le dossier à remettre ;
+    Claire représentait la société dissoute et reste mandataire désignée du lot C2 : refusé (cas 3), et le
+    refus nomme cette désignation, sans aucun dossier à remettre.
   - `@edge` : avertissement montré, puis geste abandonné : rien n'est inscrit et la sorte « avertissements »
     ne le montre pas ; aucun avertissement lu, la sorte est vide et le dit ; Bruno a lu l'avertissement
     « voix sans droit » en tenant la séance : avant le PV transmis, sa page montre la phrase, l'acte, le cas
