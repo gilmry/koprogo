@@ -6,7 +6,8 @@
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le quatorzième dit ce que le PO a retiré. Du quinzième au vingt-troisième, du 2026-12-27, ils sont décidés
-  par délégation ; le dix-septième suit deux décisions du PO, et le vingt-troisième une
+  par délégation ; le dix-septième suit deux décisions du PO, et le vingt-troisième une.
+  Le vingt-quatrième, du 2026-12-28, est décidé par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -654,3 +655,43 @@ le contrat au modèle sur les mandats, les litiges et la preuve. Toujours **80 p
 | Pièce faite pour un litige, envoyée « commune » | 422 `champ_invalide` | la rendre commune |
 | Dossier de vente, lu par le notaire, le vendeur, l'acheteur | aucune pièce faite pour un litige, aucun champ `litige` | filtrer selon le lecteur |
 | Preuve rompue, lue par chacun de ses lecteurs | la même réponse : un rang et une date | ajouter le type ou le nom |
+
+## Vingt-quatrième amendement du 2026-12-28
+
+Décidé **par délégation du PO**, d'après le modèle (T9, T10, M3, C14, C15, C19). Toujours **80 points d'API**, aucun droit de plus.
+
+1. **Le vingt-troisième, point 1, s'élargit** : tout titre de syndic qui finit avant son terme passe par `preparer`, puis `a_confirmer`, quel que soit le motif.
+   Envoyé en un geste : 403 « titre_par_une_seule_personne ». L'exemple d'une révocation « votée avec le quorum » en un geste était faux : il est refait.
+2. **`effet` est le jour dit par la pièce**, facultatif pour un syndic, gardé à côté du dernier jour. Celui-ci n'est jamais avant la confirmation, ni après le terme.
+3. **Un motif de plus**, « dissolution ». « fin_de_fonction » dit le départ du représentant d'une société.
+4. **`fin_a_confirmer`** montre `motif`, `effet` et `nature_de_la_piece`. `piece` n'y est que pour le PV signé.
+5. **`charges` et `charges_retirees`** sur `POST /acps/{acp}/litiges`, 200 au plus. Le second litige reprend les charges du premier, sauf les retirées.
+6. **Quatre raisons de plus**, au cas 4, en 422 : « charge_inconnue », « charge_pas_validee », « charge_deja_liee », « charge_pas_liee ».
+7. **`x-comptable-externe`** s'ajoute à `x-partie-adverse`. Le lien d'une charge et d'un litige est dans les deux listes, écriture corrective comprise.
+8. **`piece_reservee`** sur la charge, la part et le mouvement, avec un seul texte. Le lien direct rend 404. « iban_reserve » est retiré.
+9. **`remise_attendue`**, faux après un décès ou une dissolution : ni personne sortante, ni échéance, ni retard.
+
+| Comment lier une charge déjà validée ? | Pour | Contre |
+|---|---|---|
+| Une route sur la charge | un geste par lien | dépasse les 80 points d'API ; change un acte validé (A1) |
+| Annuler et refaire la charge | aucun champ de plus | impossible une fois payée ou l'exercice clos |
+| **Une liste sur le litige (retenu)** | la charge ne change pas, un seul acte à relire | il faut remplacer le litige pour en changer |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Démission au 31 mars, préparée le 16, confirmée le 20 ; puis confirmée le 5 avril | dernier jour le 31 mars ; le 5 avril | prendre toujours le jour dit ; toujours la confirmation |
+| Jour dit après le terme du mandat | dernier jour : le terme | garder le jour dit |
+| Lettre sans jour ; erreur de saisie | dernier jour : la confirmation | exiger `effet` |
+| Titre à venir, fin confirmée avant son premier jour | il ne commence pas | écrire une fin avant le début |
+| Seconde préparation, puis confirmation de la première | 409 `etat_change` | garder les deux |
+| Aucun autre syndic prêt, pour chaque motif | l'avertissement dit « sans syndic » | ne le dire que pour une révocation |
+| Charge de 1 000,00 € payée en 2027, exercice clos, liée en 2028, procès gagné ensuite | rien au lien ; au jugement, 160,00 € rendus à A2, somme nulle | corriger dès le lien ; toucher la trésorerie |
+| La même charge, liée après le jugement, puis retirée | une écriture, puis une autre qui l'inverse | ne corriger qu'à l'inscription du jugement |
+| Deux litiges citent la même charge en même temps | un seul passe, l'autre 422 « charge_deja_liee » | lire les liens hors du verrou |
+| Recours qui cite le premier litige et sa charge | accepté | refuser tout second lien |
+| Brouillon ; charge annulée ; inconnue ; d'une autre ACP : un test chacun | 422, rien d'inscrit ; les deux dernières, même réponse | dire que la charge est ailleurs |
+| Litige remplacé, une charge liée par la charge, une par le litige, une retirée | les deux premières suivent, la troisième non | ne reprendre que la liste du premier |
+| Note de crédit sur une charge liée | elle suit le même procès | la laisser à part |
+| Décès du syndic | passation lisible par qui reçoit, jamais en retard | compter trente jours |

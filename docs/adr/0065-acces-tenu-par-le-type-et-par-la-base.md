@@ -7,7 +7,8 @@
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le treizième dit ce que le PO a gardé et ce qu'il a retiré. Les quatorzième, quinzième, seizième et dix-septième, du 2026-12-26,
   sont décidés par délégation. Le dix-huitième, du 2026-12-27, suit deux décisions du PO.
-  Le dix-neuvième, du même jour, est décidé par délégation. Le vingtième suit deux autres décisions du PO, **à signer par lui**
+  Le dix-neuvième, du même jour, est décidé par délégation. Le vingtième suit deux autres décisions du PO, **à signer par lui**.
+  Le vingt et unième, du 2026-12-28, est décidé par délégation
 - **Date**: 2026-12-24
 - **Track**: Software / Security
 - **Related**: #1046, [ADR 0062](0062-acp-souveraine-acces-par-qualite-ou-mandat.md),
@@ -561,3 +562,34 @@ administrateur (T10). La forme est décidée **par délégation du PO**. La déc
 | Membre du conseil élu « sans quorum » | refusé, « decision_sans_titre » | admettre toute nature |
 | Accusé valable, titre clos entre les deux envois | 403, rien d'écrit | lire l'accusé avant le titre |
 | Assemblée tenue après la fin du mandat | avertissement, puis titre inscrit avec sa trace | remettre le refus |
+
+## Vingt et unième amendement du 2026-12-28
+
+Décidé **par délégation du PO**, d'après le modèle (T9, T10, M3, A5, C14, C15). La décision du § 2 ne change pas : aucun geste sans titre. **Aucun droit nouveau.**
+
+1. **La fin d'un titre de syndic avant son terme** se fait à deux, pour tout motif. L'`AccesRegistre` ne suffit pas à la confirmer : le cas d'usage compare aussi
+   des personnes, dans la transaction, comme au vingtième. La base porte la règle : qui confirme n'est pas qui a préparé.
+2. **La fin préparée n'ouvre aucune pièce.** Qui confirme lit le motif, le jour dit et la sorte de pièce. Le PV signé s'ouvre comme avant (S1).
+3. **Le lien d'une charge et d'un litige** n'est rendu ni à la partie adverse, ni au comptable externe, dans aucune sortie. L'accès le retire avant de composer
+   la réponse : le cas d'usage ne le reçoit pas. Citer un litige qu'on ne lit pas : la réponse d'un litige inconnu.
+4. **Une pièce que le titre n'ouvre pas** répond comme une pièce inconnue, 404. L'acte dit seulement qu'elle est privée, par un texte unique.
+5. **Décès et dissolution** : aucun accès réduit de syndic sortant ne naît. L'effacement ne cherche que les passations dont la remise est attendue.
+
+| Où cacher le lien ? | Pour | Contre |
+|---|---|---|
+| Dans l'écran | rien à changer au serveur | la réponse le porte encore |
+| Par un message « lien réservé » | dit pourquoi | dit que le lien existe |
+| **Dans l'accès, le champ manque (retenu)** | une seule fonction, toutes les sorties | un test par sortie |
+
+**Tests à écrire** avec l'incrément.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Démission, décès, dissolution, représentant parti, erreur de saisie, en un geste : un test chacun | 403, « titre_par_une_seule_personne », rien n'est clos | ne tester que la révocation |
+| La même personne prépare et confirme, sous deux titres | 403, « titre_prepare_par_la_meme_personne » | comparer le titre, et non la personne |
+| Qui confirme ouvre la lettre de démission, puis le PV signé | 404 ; ouvert | ouvrir toute pièce de la fin préparée |
+| Charge liée, lue par la partie adverse et par le comptable externe : charge, part, écriture corrective, export | le lien manque, la réponse a la même forme qu'une charge sans lien | rendre le champ vide ; oublier une sortie |
+| Le comptable externe cite un vrai litige, puis un identifiant au hasard | deux réponses égales | répondre 403 au premier |
+| Pièce privée, par le lien direct, pour chaque titre qui lit la charge sans l'ouvrir | 404, comme une pièce inconnue | répondre 403 |
+| Représentant d'une société dissoute, sans autre titre, demande l'effacement | il passe | compter toute passation non remise |
+| Représentant parti, société encore syndic, remise pas complète | refusé, « dossier_a_remettre » | ne regarder que le titre de la société |
