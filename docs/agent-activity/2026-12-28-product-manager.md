@@ -63,3 +63,11 @@
 - **FR-043** : le dossier d'une vente ne donne pas ce jour. La règle est là, et non en FR-040, car c'est là que vit déjà « Un litige dans le dossier de vente ».
 - **Essais** : ajoutés en FR-023, FR-024, FR-027 et FR-043, avec les dates des ADR 0068 et 0071. Aucun n'est retiré ni affaibli.
 - Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
+
+## Syndic arrivé après une convocation faite sans syndic
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `7542e939`
+- **FR-008** : le syndic qui arrive après l'envoi ne reprend pas la séance. Qui a convoqué la tient jusqu'au PV transmis (M21).
+- **Essai** : ajouté en `@security`, cohérent avec la preuve `syndic_nomme_pendant_la_seance` et la story 6.2. Aucun n'est retiré ni affaibli.
+- **Autres exigences** : relues sur la séance, les votes et le PV. Aucune ne dit que le syndic tient toute séance, rien à corriger.
+- Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.

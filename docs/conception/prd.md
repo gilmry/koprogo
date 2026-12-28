@@ -920,6 +920,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     ne convoque ainsi : c'est refusé (cas 1).
   - Paul tient cette séance : il note présences et votes, puis dépose le PV signé. Le PV
     transmis, ce droit s'éteint.
+  - **Un syndic arrive après l'envoi de cette convocation**, avant ou pendant la séance : il ne la reprend
+    pas. Paul la tient jusqu'au PV transmis. Le syndic fait tous ses autres gestes, et ne note rien dans
+    cette séance : c'est refusé (cas 1). (Décidé par délégation du PO)
   - Qui a tenu cette séance, déposé son PV ou la requête ne confirme pas le titre du syndic nommé, même
     administratrice (FR-004). (Décidé par délégation du PO)
 - **Tests** :
@@ -946,16 +949,20 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     l'adresse se lit encore ; Claire en fonction, convocation postée par elle : la phrase sur la lecture de
     l'adresse n'y est pas.
   - `@security` : une session de Bruno ouverte avant l'échéance ne permet plus rien le lendemain, sauf la
-    remise ; ni Paul, ni la personne qui présidait ne reçoit un pouvoir de Bruno ; Karim ne paie rien ; le
-    conseil ne reçoit aucun pouvoir du syndic par défaut ; Paul ne tient pas une autre assemblée, et plus
-    rien une fois le PV transmis ; avant l'envoi, Paul ne voit aucune adresse ; après, celle d'Omar seule,
-    jamais celle de Nadia, convoquée par courriel ; un autre membre du conseil n'en voit aucune ; Paul ne
-    lit plus l'adresse une fois l'assemblée tenue, ou Claire en fonction, puis plus aucun nom une fois le PV
-    transmis ; assemblée jamais tenue, sans syndic : le lendemain du jour prévu, l'adresse ne se lit plus,
-    et le trente et unième jour, aucun nom ; Omar voit qui a lu son adresse, et quand ; la lettre d'Omar ne
-    nomme aucun autre destinataire du recommandé ; aux Bornes, qui convoque au titre du cinquième ne lit
-    aucune adresse par la convocation ; Sofia, copropriétaire, a signé et déposé la requête aux Bornes :
-    elle ne confirme pas le syndic nommé, Rosa le confirme.
+    remise ; ni Paul, ni la personne qui présidait ne reçoit un pouvoir de Bruno ; Paul a convoqué sans
+    syndic, puis un juge nomme Claire, avant la séance ou pendant : Paul note encore présences et votes et
+    dépose le PV, sans convoquer d'autre assemblée ; Claire encode et paie, mais une note de sa part dans
+    cette séance est refusée (cas 1), et rien n'est inscrit ; le PV transmis, Paul n'a plus ni nom, ni
+    geste, même avec sa session encore ouverte ; Karim ne paie rien ; le conseil ne reçoit aucun pouvoir du
+    syndic par défaut ; Paul ne tient pas une autre assemblée, et plus rien une fois le PV transmis ; avant
+    l'envoi, Paul ne voit aucune adresse ; après, celle d'Omar seule, jamais celle de Nadia, convoquée par
+    courriel ; un autre membre du conseil n'en voit aucune ; Paul ne lit plus l'adresse une fois l'assemblée
+    tenue, ou Claire en fonction, puis plus aucun nom une fois le PV transmis ; assemblée jamais tenue, sans
+    syndic : le lendemain du jour prévu, l'adresse ne se lit plus, et le trente et unième jour, aucun nom ;
+    Omar voit qui a lu son adresse, et quand ; la lettre d'Omar ne nomme aucun autre destinataire du
+    recommandé ; aux Bornes, qui convoque au titre du cinquième ne lit aucune adresse par la convocation ;
+    Sofia, copropriétaire, a signé et déposé la requête aux Bornes : elle ne confirme pas le syndic nommé,
+    Rosa le confirme.
 
 #### FR-009 : Savoir ce qui m'attend
 - **En tant que** syndic, **je veux** voir mes prochaines échéances légales, **afin de**
