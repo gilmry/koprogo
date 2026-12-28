@@ -20,3 +20,14 @@
 
 - Aucune règle, story ni note de mutant n'a changé : les rôles nommés reprennent.
 - 131 stories et les 231 preuves de sécurité n'ont pas été relues. Rien n'est poussé.
+
+## Seconde relecture, sur `e4e9ac63` : les frais d'un procès
+
+- **Autorisé par** : la session principale.
+- **59 mutants relus**, les 57 ajoutés et deux notes changées : 52 meurent, 3 sont ambigus, 3 n'ont pas la bonne story ou la bonne preuve, 1 n'a pas
+  de montant. Les 406 preuves nommées existent dans leur story, vérifié par script.
+- **C14 n'est plus « Prouvée » mais « À compléter »** : la quatrième réponse n'est pas jouée quand l'ACP demande. C13, C15 et C19 restent prouvées.
+- **Quatre cas à écrire**, en 5.30, 6.45 et 4.26. Montants refaits par script, 92,22 € compris : aucune erreur.
+- Repères de lignes remis à jour. Listes au § 7 du [document](../conception/pertinence-des-tests.md).
+- **Verdict** : CONCERNS, décidé par délégation du PO. Aucune règle en cause. À corriger avant la relecture du Validateur.
+- **Pas fait** : aucune story, note ni ADR changé. Rien n'est poussé.

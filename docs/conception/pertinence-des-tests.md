@@ -1,29 +1,31 @@
 # Pertinence des tests de la 0.1.0
 
-Relu le 2026-12-28 par le Testing engineer, sur `52f0a364`. Première lecture le 2026-12-27, sur `5d77126f`.
+Relu le 2026-12-28 par le Testing engineer, sur `52f0a364`, puis sur `e4e9ac63` pour les frais d'un procès. Première lecture le 2026-12-27, sur `5d77126f`.
 Proposé, décidé par délégation du PO. Aucun code produit n'existe : on juge ici le texte des tests, pas leur résultat.
 
 ## 1. Verdict : CONCERNS, plus rien de bloquant
 
 Les sept trous bloquants et les dix trous importants du 27 décembre sont fermés dans les textes. Tous les calculs refaits
-sont justes. Il restait trois cas de story à préciser, un test à écrire, cinq notes de mutants à corriger et deux noms de test
-à changer. Aucun ne remettait une règle en cause. Côté mutants, c'est fait le même jour (§ 7).
+sont justes. La relecture des frais d'un procès trouve sept mutants à reprendre et quatre cas à écrire (§ 3.7). Aucun ne remet une
+règle en cause. Ils se corrigent avant la relecture du Validateur, sinon des défauts déclarés passeraient.
 
-- **Aujourd'hui** : les 143 mutants neufs, un par un, sur les 349 d'alors. Les huit règles récrites, T9, T10, M3, A5, G17, C14, C15 et M21.
-  Les tests de 61 stories sur 192.
+- **Aujourd'hui, d'abord** : 143 mutants neufs, sur les 349 d'alors. Les huit règles récrites, T9, T10, M3, A5, G17, C14, C15 et M21.
+  Les tests de 61 stories sur les 192 d'alors.
+- **Aujourd'hui, ensuite** : les 57 mutants ajoutés depuis et deux notes changées. Le catalogue en compte 406, pour 197 stories. C13, C14,
+  C15 et C19, et les stories 4.26, 4.36, 5.26, 5.30, 5.31, 6.44 et 6.45.
 - **Le 27 décembre** : tous les tests d'alors, 156 lignes de test du PRD, 206 notes de mutants, dont 72 jugées à fond.
-- **Repères** : `4:308` veut dire ligne 308 du fichier de l'epic 4, dans [stories](stories/README.md). La colonne « modele » donne
-  la ligne du [modèle](../domaine/modele-de-domaine.md). Tous valent sur `52f0a364`.
+- **Repères** : `4:318` veut dire ligne 318 du fichier de l'epic 4, dans [stories](stories/README.md). La colonne « modele » donne
+  la ligne du [modèle](../domaine/modele-de-domaine.md). Tous valent sur `e4e9ac63`.
 
 ### Remarques bloquantes du 27 décembre : toutes fermées
 
 | N° | Trou d'alors | Fermé par |
 |---|---|---|
-| B1 | Deux tiers arrondis vers le bas | 4.7 (4:308) : 439 contre 220, refusé, il en faut 440 |
-| B2 | Quorum sans cas à 500 quotités | 4.5 (4:231) : 500 et six têtes, atteint ; 499 et sept têtes, manqué |
-| B3 | Procurations sans cas à dix pour cent | 4.5 (4:236) : 100 voix, sans avertissement ; 101, avec. G8 dit que les voix du mandataire comptent |
-| B4 | Quatre cinquièmes sans cas manqué | 4.7 (4:309) : 790 contre 200, refusé, il en faut 792 |
-| B5 | Réserve : les deux arrondis se valaient | 5.16 (5:695) : 10 000,05 € donne 500,01 € |
+| B1 | Deux tiers arrondis vers le bas | 4.7 (4:318) : 439 contre 220, refusé, il en faut 440 |
+| B2 | Quorum sans cas à 500 quotités | 4.5 (4:241) : 500 et six têtes, atteint ; 499 et sept têtes, manqué |
+| B3 | Procurations sans cas à dix pour cent | 4.5 (4:246) : 100 voix, sans avertissement ; 101, avec. G8 dit que les voix du mandataire comptent |
+| B4 | Quatre cinquièmes sans cas manqué | 4.7 (4:319) : 790 contre 200, refusé, il en faut 792 |
+| B5 | Réserve : les deux arrondis se valaient | 5.16 (5:698) : 10 000,05 € donne 500,01 € |
 | B6 | Déléguer un pouvoir que le syndic n'a pas | 1.9 (1:381) : refusé, aucune délégation ne naît |
 | B7 | Reste d'une répartition au premier lot | 5.3 (5:101) : 100,07 €, le centime va à G1 |
 
@@ -33,28 +35,29 @@ sont justes. Il restait trois cas de story à préciser, un test à écrire, cin
 |---|---|---|
 | I1 | Demi-centime d'une vente | 6.17 (6:764) : 8,01 € et 8,00 €, note de crédit comprise |
 | I2 | Deux syndics, borne non dite | 1.6 (1:199) : 31 mars refusé, 1er avril accepté. M4 dit la borne |
-| I3 | Table des natures absente | 4.1 (4:24) : un test par nature, majorité écrite à la main |
-| I4 | Votes particuliers sans nombre | 4.8 (4:364, 4:370), 4.7 (4:313) |
-| I5 | Ordre des dettes éteintes | 5.7 (5:356) : 1,00 € de roulement, 24,00 € de réserve |
-| I6 | Quatre trimestres sans reste | 5.6 (5:276) : 12 000,01 €, le quatrième appel fait 3 000,01 € |
-| I7 | 408, 413 et 415 non déclarés | Contrat : 408 sur les 80 opérations, 413 et 415 sur 49. Joués en 0.2 (0:39, 0:43) et 0.7 (0:200) |
-| I8 | Exemple « vente_pas_confirmee » | 6.33 (6:1266) |
-| I9 | Cinq règles sans test | M11 : 1.7 (1:326). M12 : 5.24 (5:174). M14 : 1.6 (1:196). C16 : 5.9 (5:444). C14 : charge pas liée en 5.3 (5:104), payée avant en 5.27 (5:896) et 6.39 (6:1364) |
+| I3 | Table des natures absente | 4.1 (4:26) : un test par nature, majorité écrite à la main |
+| I4 | Votes particuliers sans nombre | 4.8 (4:375, 4:381), 4.7 (4:323) |
+| I5 | Ordre des dettes éteintes | 5.7 (5:359) : 1,00 € de roulement, 24,00 € de réserve |
+| I6 | Quatre trimestres sans reste | 5.6 (5:278) : 12 000,01 €, le quatrième appel fait 3 000,01 € |
+| I7 | 408, 413 et 415 non déclarés | Contrat : 408 sur les 80 opérations, 413 et 415 sur 49. Joués en 0.2 (0:42, 0:46) et 0.7 (0:209) |
+| I8 | Exemple « vente_pas_confirmee » | 6.33 (6:1267) |
+| I9 | Cinq règles sans test | M11 : 1.7 (1:326). M12 : 5.24 (5:175). M14 : 1.6 (1:196). C16 : 5.9 (5:447). C14 : charge pas liée en 5.3 (5:104), payée avant en 5.27 (5:908) et 6.39 (6:1365) |
 | I10 | Rien ne liait un test à sa valeur | ADR 0072 (ligne 59) : la note finit par « Tue : » |
 
 ### Mineures
 
-- **Fermées** : m1 (période en 4:34, observations en 4.22, 4.23), m2 et m4 (chaque refus donne son cas), m3 (la phrase est passée au
-  @edge, prd:981), m5 (jugement du 20 décembre 2027, 80,00 € à Nadia, 6.13), m6 (241 contre 240, 4:307).
+- **Fermées** : m1 (période en 4:39, observations en 4.22, 4.23), m2 et m4 (chaque refus donne son cas), m3 (la phrase est passée au
+  @edge, prd:982), m5 (jugement du 20 décembre 2027, 80,00 € à Nadia, 6.13), m6 (241 contre 240, 4:317).
 - **Fermée, m7** : 42 exemples de réussite du contrat, sur 117, et 13 exemples de refus, sur 144, n'étaient cités par leur nom nulle part.
-  Le test générique de 0.2 joue maintenant chaque exemple (0:38-41, « chaque_exemple_du_contrat_joue »), et compte ceux des routes « à venir ».
+  Le test générique de 0.2 joue maintenant chaque exemple (0:38-44, « chaque_exemple_du_contrat_joue »), et compte ceux des routes « à venir ».
 
 ## 2. Couverture du domaine
 
 103 règles jugées. Les quatre règles des briques, K1 à K4, sont hors de la 0.1.0 et de la table.
 
-- **Prouvée**, 88 : un cas échoue si la règle est retirée.
+- **Prouvée**, 87 : un cas échoue si la règle est retirée.
 - **Trou**, 0. Il y en avait 15.
+- **À compléter**, 1, C14 : des cas la prouvent, mais un défaut déclaré peut encore passer (§ 3.7).
 - **Lue**, 13 : un scénario existe, sa force n'a pas été jugée à fond.
 - Deux règles sont hors de la 0.1.0.
 
@@ -72,7 +75,7 @@ date du 27 décembre.
 | T6 | 153 | 003 006 | 1.9 | Prouvée |  |
 | T7 | 154 | 004 | 1.6 | Prouvée |  |
 | T8 | 158 | 004 045 | 0.3, 1.23 | Prouvée |  |
-| T9 | 174 | 040 | 3.1, 5.26 (5:871), 5.29 | Prouvée | Trois réponses égales, mot pour mot |
+| T9 | 174 | 040 | 3.1, 5.26 (5:878), 5.29 | Prouvée | Trois réponses égales, mot pour mot |
 | T10 | 182 | 004 006 008 046 | 1.40, 1.41, 4.17, 4.18, 4.21 | Prouvée | Dernier jour compris, puis le lendemain |
 | M1 | 316 | 004 | 1.6 | Prouvée | Trois ans, puis un jour de plus |
 | M2 | 322 | 008 009 016 021 … | 6.1, 1.36 | Prouvée |  |
@@ -82,7 +85,7 @@ date du 27 décembre.
 | M6 | 403 | 042 | 6.8 | Prouvée | 30 et 31 jours |
 | M10 | 415 | 004 | 1.6 | Prouvée |  |
 | M11 | 417 | 004 | 1.7 (1:326) | Prouvée | Le 9 à temps, le 10 en retard |
-| M12 | 419 | 036 | 5.24 (5:174) | Prouvée | Prestation absente : avertissement, puis payée |
+| M12 | 419 | 036 | 5.24 (5:175) | Prouvée | Prestation absente : avertissement, puis payée |
 | M13 | 423 | 036 | 5.2 | Prouvée | Dernier jour, puis le lendemain |
 | M14 | 426 | 004 | 1.6 (1:196) | Prouvée | Un point qui nomme deux membres : refusé |
 | M15 | 429 | 004 | 1.6 | Lue |  |
@@ -115,57 +118,57 @@ date du 27 décembre.
 | B8 | 846 | 014 | 2.6 | Lue |  |
 | B9 | 849 | 015 025 042 043 | 3.3, 4.3 | Prouvée |  |
 | B10 | 854 | - | - | Hors 0.1.0 | prd:87 |
-| G0 | 859 | 020 | 4.1 (4:34) | Prouvée | 30 novembre, 1er décembre, 16 mars |
+| G0 | 859 | 020 | 4.1 (4:39) | Prouvée | 30 novembre, 1er décembre, 16 mars |
 | G1 | 866 | 012 021 031 | 4.4 | Prouvée | 14 et 15 jours |
 | G2 | 870 | 002 012 021 031 | 4.4 | Prouvée |  |
 | G3 | 880 | 008 025 | 4.3 | Prouvée | 200, 199 ; 30e, 31e jour |
 | G4 | 895 | 020 | 4.7 | Prouvée |  |
-| G5 | 901 | 022 | 4.5 (4:231) | Prouvée | 500 et six têtes, 499 et sept têtes |
+| G5 | 901 | 022 | 4.5 (4:241) | Prouvée | 500 et six têtes, 499 et sept têtes |
 | G6 | 909 | 022 | 4.13 | Prouvée | 14 et 15 jours |
-| G7 | 915 | 023 | 4.8 (4:370) | Prouvée | 120, et non 140, avec procuration |
-| G7 bis | 917 | 023 | 4.8 (4:364) | Prouvée | 160 sur 940 |
-| G8 | 919 | 022 | 4.5 (4:236) | Prouvée | 100 voix, puis 101 |
-| G9 | 928 | 020 023 | 4.7 (4:308), 4.1 (4:24) | Prouvée | 439 et 440, 790 et 792, chaque nature |
+| G7 | 915 | 023 | 4.8 (4:381) | Prouvée | 120, et non 140, avec procuration |
+| G7 bis | 917 | 023 | 4.8 (4:375) | Prouvée | 160 sur 940 |
+| G8 | 919 | 022 | 4.5 (4:246) | Prouvée | 100 voix, puis 101 |
+| G9 | 928 | 020 023 | 4.7 (4:318), 4.1 (4:26) | Prouvée | 439 et 440, 790 et 792, chaque nature |
 | G10 | 946 | 023 | 4.7 | Prouvée |  |
-| G11 | 954 | 023 | 4.7 (4:313) | Prouvée | Syndic, puis autre prestataire |
+| G11 | 954 | 023 | 4.7 (4:323) | Prouvée | Syndic, puis autre prestataire |
 | G12 | 971 | 024 | 4.9 | Prouvée |  |
 | G13 | 978 | 024 | 4.9 | Prouvée |  |
 | G14 | 981 | 023 | 4.13 | Prouvée | 29 et 30 jours |
-| G15 | 986 | 026 | 4.10 (4:498) | Prouvée | 31 octobre. Ce jour ne distingue pas quatre mois de 120 jours, sauf année bissextile : § 3.5 |
+| G15 | 986 | 026 | 4.10 (4:509) | Prouvée | 12 juillet, et non le 10. Le cas du 31 octobre seul ne suffisait pas |
 | G16 | 991 | 023 | 4.8 | Prouvée |  |
-| G17 | 994 | 022 023 024 | 4.5, 4.6, 4.27 à 4.34 | Prouvée | Dates refaites, justes. Trois cas à préciser : § 3.4 |
+| G17 | 994 | 022 023 024 | 4.5, 4.6, 4.27 à 4.34 | Prouvée | Dates refaites, justes. Les trois cas du § 3.4 sont précisés |
 | G18 | 1097 | 022 | 4.5 | Prouvée |  |
 | G19 | 1100 | 008 022 | 4.5 | Prouvée |  |
 | G20 | 1105 | - | - | Hors 0.1.0 | prd:87 |
 | G21 | 1107 | 021 | 4.4, 4.22, 4.23 | Prouvée | 12 et 13 juillet |
 | G22 | 1129 | 020 036 | 4.1, 5.2 | Lue |  |
 | G23 | 1132 | 020 025 | 4.2 | Prouvée | Trois semaines, un jour de moins |
-| C1 | 1197 | 014 031 032 033 … | 5.5 | Lue |  |
-| C2 | 1206 | 013 016 030 031 … | 5.16 (5:695) | Prouvée | 10 000,05 € donne 500,01 € |
-| C3 | 1230 | 033 | 5.6 | Prouvée | 24,00 € sur 504,00 € |
-| C4 | 1246 | 031 | 5.3 (5:101) | Prouvée | 100,07 € : le centime va à G1 |
-| C5 | 1255 | 013 031 033 043 | 5.6 | Prouvée | 472,50 €, un seul appel |
-| C6 | 1265 | 036 | 5.2 | Prouvée |  |
-| C7 | 1268 | 043 | 6.4 | Prouvée | 15 et 16 jours |
-| C8 | 1285 | 013 016 035 043 … | 6.13, 6.19, 5.18 | Prouvée |  |
-| C9 | 1469 | 030 035 | 2.1, 5.9 | Lue |  |
-| C10 | 1471 | 030 | 5.1, 5.16 | Prouvée |  |
-| C11 | 1478 | 032 036 043 | 5.3 | Prouvée |  |
-| C12 | 1496 | 014 036 | 5.2 | Prouvée |  |
-| C13 | 1508 | 012 031 032 033 … | 6.17 (6:764) | Prouvée | 8,01 € et 8,00 € |
-| C14 | 1565 | 027 | 5.3 (5:104), 5.26 à 5.29, 6.39 | Prouvée | Charge liée, pas liée, payée avant, exercice clos |
-| C15 | 1599 | 027 041 046 | 4.11, 4.24 à 4.26, 4.32, 5.28 | Prouvée | Jugement qui ne cite rien : aucun test, § 3.5 |
-| C16 | 1686 | 034 035 043 046 | 5.9 (5:444) | Prouvée | 600,00 € en espèces, 15 378,99 € en compte |
-| C17 | 1707 | 035 | 5.9 | Lue | Un seul cas, vingt lots en cours d'exercice |
-| C18 | 1709 | 036 | 5.2, 3.1 | Lue |  |
-| C19 | 1710 | 012 016 031 032 … | 5.18, 5.20, 6.32 | Prouvée |  |
-| C20 | 1848 | 014 016 035 043 | 5.1, 5.9 | Prouvée |  |
-| S1 | 2019 | 001 002 004 007 … | 1.8, 1.10 | Prouvée |  |
-| S2 | 2030 | 007 046 | 1.10 | Prouvée | Quatre heures |
-| S3 | 2033 | 004 043 050 | 1.6, 1.23 | Prouvée |  |
-| S4 | 2046 | 001 002 004 046 | 1.6, 1.13 | Prouvée |  |
-| S5 | 2076 | 007 045 046 050 | 1.17, 1.21 | Lue |  |
-| S6 | 2151 | 004 | 1.8 | Lue |  |
+| C1 | 1208 | 014 031 032 033 … | 5.5 | Lue |  |
+| C2 | 1217 | 013 016 030 031 … | 5.16 (5:698) | Prouvée | 10 000,05 € donne 500,01 € |
+| C3 | 1241 | 033 | 5.6 | Prouvée | 24,00 € sur 504,00 € |
+| C4 | 1257 | 031 | 5.3 (5:101) | Prouvée | 100,07 € : le centime va à G1 |
+| C5 | 1266 | 013 031 033 043 | 5.6 | Prouvée | 472,50 €, un seul appel |
+| C6 | 1276 | 036 | 5.2 | Prouvée |  |
+| C7 | 1279 | 043 | 6.4 | Prouvée | 15 et 16 jours |
+| C8 | 1296 | 013 016 035 043 … | 6.13, 6.19, 5.18 | Prouvée |  |
+| C9 | 1480 | 030 035 | 2.1, 5.9 | Lue |  |
+| C10 | 1482 | 030 | 5.1, 5.16 | Prouvée |  |
+| C11 | 1489 | 032 036 043 | 5.3 | Prouvée |  |
+| C12 | 1507 | 014 036 | 5.2 | Prouvée |  |
+| C13 | 1519 | 012 031 032 033 … | 6.45, 6.17 (6:764) | Prouvée | 8,01 € et 8,00 € ; dispense d'une seule des deux personnes, 6.45 |
+| C14 | 1579 | 027 | 5.26 à 5.31, 6.39, 6.44, 6.45 | À compléter | Trois issues prouvées dans les deux rôles. Quatrième réponse : rôle non dit, § 3.7 |
+| C15 | 1658 | 027 041 046 | 4.11, 4.24 à 4.26, 4.32, 4.36, 5.28 | Prouvée | Des preuves à renommer ou à préciser, § 3.7 |
+| C16 | 1785 | 034 035 043 046 | 5.9 (5:447) | Prouvée | 600,00 € en espèces, 15 378,99 € en compte |
+| C17 | 1806 | 035 | 5.9 | Lue | Un seul cas, vingt lots en cours d'exercice |
+| C18 | 1808 | 036 | 5.2, 3.1 | Lue |  |
+| C19 | 1809 | 012 016 031 032 … | 5.18, 5.20, 6.32, 6.39, 6.44 | Prouvée | Recours, rôle corrigé : 160,00 € dans les deux sens |
+| C20 | 1947 | 014 016 035 043 | 5.1, 5.9 | Prouvée |  |
+| S1 | 2142 | 001 002 004 007 … | 1.8, 1.10 | Prouvée |  |
+| S2 | 2153 | 007 046 | 1.10 | Prouvée | Quatre heures |
+| S3 | 2156 | 004 043 050 | 1.6, 1.23 | Prouvée |  |
+| S4 | 2169 | 001 002 004 046 | 1.6, 1.13 | Prouvée |  |
+| S5 | 2199 | 007 045 046 050 | 1.17, 1.21 | Lue |  |
+| S6 | 2274 | 004 | 1.8 | Lue |  |
 
 Bornes bien tenues, des deux côtés : convocation, seconde séance, unanimité reportée, cinquième des quotités, mandat
 de trois ans, remise du dossier, dossier de vente, réserve de 550,00 € et 549,99 €, avoir de 96,00 € et 96,01 €,
@@ -175,14 +178,14 @@ note de 100,01 € et 100,02 €, votes gardés jusqu'au 12 août et effacés le
 
 | Règle | Jugement | Preuve |
 |---|---|---|
-| T9 | Prouvée | Vrai litige, litige d'une autre ACP, identifiant au hasard : même réponse, pour quatre personnes (5:871) |
+| T9 | Prouvée | Vrai litige, litige d'une autre ACP, identifiant au hasard : même réponse, pour quatre personnes (5:878) |
 | T10 | Prouvée | Sans jour dit, confirmée le 20 mars : syndic jusqu'au 20 compris. Révocation : lecture jusqu'au 18 juin 2027, plus le 19 (90 jours après le 20 mars) |
-| M3 | Prouvée | Mandat fini le 31 mars 2028 : lecture jusqu'au 29 juin compris, plus le 30 (6:1296) |
+| M3 | Prouvée | Mandat fini le 31 mars 2028 : lecture jusqu'au 29 juin compris, plus le 30 (6:1297) |
 | M21 | Prouvée | Un seul point, PV signé, puis confirmation. Qui a convoqué garde la séance, un test par geste (6:77) |
 | A5 | Prouvée | Titre, désignation, dossier à remettre : un test par raison, et le représentant parti (3:260) |
-| G17 | Prouvée | Dates ci-dessous. Trois cas à préciser, § 3.4 |
-| C14 | Prouvée | 190,48 €, 178,57 € et 35,71 € pour 1 000,00 € sans A2. Exercice clos : 160,00 € rendus, 30,48 €, 28,57 € et 5,71 € demandés, total zéro |
-| C15 | Prouvée | Issue et effet jamais déduits l'un de l'autre (4:907). Un jugement qui ne cite rien : § 3.5 |
+| G17 | Prouvée | Dates ci-dessous. Les trois cas à préciser le sont, § 3.4 |
+| C14 | À compléter | 190,48 €, 178,57 € et 35,71 € pour 1 000,00 € sans A2. Exercice clos : 160,00 € rendus, 30,48 €, 28,57 € et 5,71 € demandés, total zéro. Quatrième réponse : § 3.7 |
+| C15 | Prouvée | Issue et effet dits à part (4:919). Un jugement qui ne cite rien est refusé (4:930) |
 
 **Dates de G17, refaites**, assemblée du 12 mars 2027. Toutes justes, et les stories disent la même chose que la règle.
 
@@ -250,9 +253,8 @@ Les 22 mutants du 27 décembre meurent. T5 et M4 ont leur valeur en 1.9 et 1.6.
 
 ### 3.4 Les 143 mutants neufs
 
-*Repris le 28 décembre par le Veilleur mutants : les cinq notes ambiguës portent la valeur ci-dessous, et le catalogue compte 406 mutants.
-Les douze de cette reprise, M-ADR-0068-1 et les 44 des frais d'un procès, ajoutés ensuite, ne sont pas relus. Les notes de M-R-C14-3 et
-M-R-C14-4 ont changé depuis.*
+*Repris le 28 décembre par le Veilleur mutants et le Scrum master : les cinq notes ambiguës et leurs stories portent la valeur ci-dessous.
+Les 57 mutants ajoutés ensuite sont au § 3.7.*
 
 | Résultat | Nombre |
 |---|---|
@@ -268,31 +270,33 @@ Les dates et les montants des notes sont refaits. Aucune erreur. Les cinq ambigu
 | M-R-G17-29 (4.33) | Si le litige remplacé est encore en cours, le second retient les votes lui-même | Litige déjà fini, recours en cours qui ne cite que lui, remplacé le 1er août 2027 par un litige qui vise l'assemblée : gardés le 13 août. Avec le défaut, effacés |
 | M-R-G17-46 (4.31) | Aucune date. Transmis de nouveau avant le 12 août, le terme est le même | Sauvegarde du 1er août 2027, PV transmis le 5, restauration le 10, PV transmis de nouveau le 20 : effacés le 13. Avec le défaut, le 20 |
 | M-R-A1-1 (0.5) | Dans deux ACP, les empreintes diffèrent même avec un sel par ACP. Et deux entrées de la chaîne diffèrent toujours | Deux actes identiques **dans la même ACP** : comparer l'empreinte du contenu, pas celle de l'entrée |
-| M-R-C14-3 (5.29) | Le défaut est dans l'écriture corrective, la valeur ne la cite pas | 2027 clos, procès gagné : la partie adverse lit 160,00 €, l'exercice et l'issue, sans la charge ; le comptable externe, champ absent. Ce cas est en 6.39 (6:1383) |
+| M-R-C14-3 (5.29) | Le défaut est dans l'écriture corrective, la valeur ne la cite pas | 2027 clos, procès gagné : la partie adverse lit 160,00 €, l'exercice et l'issue, sans la charge ; le comptable externe, champ absent. Ce cas est en 6.39 (6:1387) |
 
 Deux noms de test n'allaient pas : M-R-G9-4 et M-R-G9-5 attendaient « deux_tiers_sans_arrondi », qui dit autre chose. Ils attendent
 maintenant les deux premiers noms du § 3.5.
 
 ### 3.5 Tests sans nom
 
+*Fait le 28 décembre : les treize noms sont dans leur story, et le treizième test est écrit.*
+
 Sans nom, un test ne peut pas porter de mutant. Douze cas sur treize existent déjà dans une story : il manque leur nom. Un seul est à
 écrire. « Faux » dit ce que rend le défaut.
 
 | Sujet | Existe ? | Nom proposé | Story, classe | Juste | Faux |
 |---|---|---|---|---|---|
-| Quatre cinquièmes | Oui, 4:309 | « quatre_cinquiemes_pas_trois_quarts » | 4.7 @edge | 790 contre 200, refusé : il en faut 792 | Adopté : trois quarts font 742,5 |
-| Nature de décision | Oui, 4:24 | « nature_donne_sa_majorite » | 4.1 @edge | Travaux aux parties communes, 439 contre 220 : refusé | Adopté à la majorité absolue |
-| Reste du budget au dernier appel | Oui, 5:276 | « quatre_trimestres_font_l_annee » | 5.6 @edge | 12 000,01 € : trois appels de 3 000,00 €, puis 3 000,01 € | 12 000,00 €, un centime perdu |
-| Note de crédit sans pièce | Oui, 5:211 et 5:217 | « note_sans_piece_avertit » | 5.20 @security | -50,00 € sans pièce : 409, rien d'écrit ; puis validée « sans pièce » | Validée au premier envoi, ou refusée |
-| Trop-perçu rendu deux fois | Oui, 5:725 | « ecart_d_avant_la_reprise_rendu_une_fois » | 5.17 @edge | A2 reçoit 144,00 € en 2027, puis 0,00 € en 2028 si l'écart est nul | 64,00 € de nouveau en 2028 |
-| Un cinquième exactement | Oui, 4:84 | « un_cinquieme_exactement_suffit » | 4.3 @edge | 200 sur 1 000 : aucun avertissement ; 199 : avertissement | 200 avertit |
-| Recours en mois | Oui, 4:498, mais la valeur est faible | « recours_en_mois_pas_en_jours » | 4.10 @edge | Assemblée du 12 mars 2027 : fin le 12 juillet | 120 jours : le 10 juillet |
-| Échéance de l'assemblée ordinaire | Oui, 4:34 | « echeance_de_l_assemblee_ordinaire » | 4.1 @edge | Période du 1er au 15 mars 2027 : rien le 30 novembre, lue le 1er décembre, en retard le 16 mars | En retard le 15 mars, ou lue le 30 novembre |
-| Charge liée après la clôture | Oui, 6:1370 et 6:1376 | « lien_tardif_ecrit_la_correction » | 6.39 @edge | Charge de 1 000,00 € de 2027 liée en 2028, procès gagné : 160,00 € rendus à A2 | Aucune écriture, A2 garde ses 160,00 € |
-| Jugement sans litige ni décision | **Non** | « jugement_sans_objet_refuse » | 4.26 @negative | Jour, pièce et texte seuls : refusé (cas 4, `champ_invalide`), rien n'est annoncé | Inscrit, sans effet sur rien |
-| Fin annulée puis refaite | Oui, 4:1102 | « fin_annulee_puis_refaite » | 4.34 @edge | Fin du 10 janvier 2028 annulée le 20, nouvelle le 1er février : gardés jusqu'au 1er mars | Jusqu'au 10 février |
-| Nouveau jour de l'annonce « PV pas transmis » | Oui, 4:1178 | « annonce_dit_le_nouveau_jour » | 4.29 @edge | Fin du 1er mars 2028, jugement du 20 : l'annonce dit le 21 avril | Elle dit encore le 2 avril |
-| Phrase d'un avertissement après le PV | Oui, 4:1209 | « phrase_absente_apres_le_pv » | 4.30 @security | PV transmis : « toutes mes données » ne rend plus la phrase | La phrase y est encore |
+| Quatre cinquièmes | Oui, 4:319 | « quatre_cinquiemes_pas_trois_quarts » | 4.7 @edge | 790 contre 200, refusé : il en faut 792 | Adopté : trois quarts font 742,5 |
+| Nature de décision | Oui, 4:26 | « nature_donne_sa_majorite » | 4.1 @edge | Travaux aux parties communes, 439 contre 220 : refusé | Adopté à la majorité absolue |
+| Reste du budget au dernier appel | Oui, 5:278 | « quatre_trimestres_font_l_annee » | 5.6 @edge | 12 000,01 € : trois appels de 3 000,00 €, puis 3 000,01 € | 12 000,00 €, un centime perdu |
+| Note de crédit sans pièce | Oui, 5:212 et 5:218 | « note_sans_piece_avertit » | 5.20 @security | -50,00 € sans pièce : 409, rien d'écrit ; puis validée « sans pièce » | Validée au premier envoi, ou refusée |
+| Trop-perçu rendu deux fois | Oui, 5:728 | « ecart_d_avant_la_reprise_rendu_une_fois » | 5.17 @edge | A2 reçoit 144,00 € en 2027, puis 0,00 € en 2028 si l'écart est nul | 64,00 € de nouveau en 2028 |
+| Un cinquième exactement | Oui, 4:92 | « un_cinquieme_exactement_suffit » | 4.3 @edge | 200 sur 1 000 : aucun avertissement ; 199 : avertissement | 200 avertit |
+| Recours en mois | Oui, 4:509, mais la valeur est faible | « recours_en_mois_pas_en_jours » | 4.10 @edge | Assemblée du 12 mars 2027 : fin le 12 juillet | 120 jours : le 10 juillet |
+| Échéance de l'assemblée ordinaire | Oui, 4:39 | « echeance_de_l_assemblee_ordinaire » | 4.1 @edge | Période du 1er au 15 mars 2027 : rien le 30 novembre, lue le 1er décembre, en retard le 16 mars | En retard le 15 mars, ou lue le 30 novembre |
+| Charge liée après la clôture | Oui, 6:1377 et 6:1379 | « lien_tardif_ecrit_la_correction » | 6.39 @edge | Charge de 1 000,00 € de 2027 liée en 2028, procès gagné : 160,00 € rendus à A2 | Aucune écriture, A2 garde ses 160,00 € |
+| Jugement sans litige ni décision | Écrit depuis, 4:930 | « jugement_sans_objet_refuse » | 4.26 @negative | Jour, pièce et texte seuls : refusé (cas 4, `champ_invalide`), rien n'est annoncé | Inscrit, sans effet sur rien |
+| Fin annulée puis refaite | Oui, 4:1134 | « fin_annulee_puis_refaite » | 4.34 @edge | Fin du 10 janvier 2028 annulée le 20, nouvelle le 1er février : gardés jusqu'au 1er mars | Jusqu'au 10 février |
+| Nouveau jour de l'annonce « PV pas transmis » | Oui, 4:1210 | « annonce_dit_le_nouveau_jour » | 4.29 @edge | Fin du 1er mars 2028, jugement du 20 : l'annonce dit le 21 avril | Elle dit encore le 2 avril |
+| Phrase d'un avertissement après le PV | Oui, 4:1242 | « phrase_absente_apres_le_pv » | 4.30 @security | PV transmis : « toutes mes données » ne rend plus la phrase | La phrase y est encore |
 
 Pour le recours : du 31 octobre, 120 jours mènent aussi au 28 février. Les deux calculs ne se séparent qu'une année bissextile. Le cas
 du 12 mars les sépare toujours.
@@ -301,6 +305,60 @@ du 12 mars les sépare toujours.
 
 Des 206 mutants du 27 décembre, 134 ont eu leur note et leur nom de test lus, sans juger leur force. Leurs notes ont changé depuis : elles
 n'ont pas été relues une à une.
+
+### 3.7 Les 57 mutants ajoutés ensuite
+
+Avec M-R-C14-3 et M-R-C14-4, dont la note a changé, cela fait 59 lectures. Les 406 mutants ont chacun leur preuve nommée dans leur story,
+vérifié par script.
+
+| Résultat | Nombre |
+|---|---|
+| Meurt avec la valeur écrite, dans la bonne story | 52 |
+| Ambigu : le défaut peut passer | 3 |
+| La valeur est bonne, mais la story ou la preuve nommée ne joue pas ce cas | 3 |
+| Le résultat juste n'a pas de montant | 1 |
+
+| Mutant | Pourquoi | Ce qui le corrige |
+|---|---|---|
+| M-R-C14-11 (5.30) | Le rôle n'est pas dit. Si l'autre partie demande et que la réponse se lit « non fondée », chacun porte aussi 160,00 € | Jouer les deux rôles. L'ACP demande, « ne change rien », sans litige d'avant : 160,00 € chacun. Avec le défaut, A2 0,00 € et A1 190,48 € |
+| M-R-C14-13 (5.30) | Si l'appel confirme l'issue, les parts sont les mêmes avec le défaut | L'appel change l'issue : Nadia avait gagné, « non fondée » en appel, A2 160,00 € dans les deux ordres. Avec le défaut, 0,00 € dans l'un |
+| M-R-C15-18 (4.36) | « Le rôle corrigé, ou `etat_change` » vaut pour les deux ordres. Le rôle se lit par la suite : un recours accepté à tort l'aurait aussi | Dire chaque ordre. Correction d'abord : `etat_change`, aucun recours ne naît. Recours d'abord : inscrit, puis il a le rôle corrigé |
+| M-R-C15-13 (4.36) | Le cas est en 4.11 @negative (4:541), pas en 4.36 | Le ranger en 4.11, avec une preuve « role_manquant_refuse » |
+| M-R-C15-22, M-R-C15-23 (4.26) | La preuve nommée joue une fin et un jugement ensemble. Le cas est en @edge (4:936), sans nom | Une preuve « sans_changement_remplace_la_fin » |
+| M-R-C14-17 (5.31) | « Paient leur part » n'est pas un montant | Société titulaire de C2, représentée par une personne titulaire de C1 : C2 0,00 €, C1 176,47 €, A1 188,24 € |
+
+**C14, rôle par rôle.** Charge de 1 000,00 €, part de A2, puis de A1 :
+
+| Demande de départ | Fondée | En partie | Non fondée | Ne change rien, sans issue d'avant | Ne change rien, après un procès gagné |
+|---|---|---|---|---|---|
+| Par Nadia | 0,00 et 190,48 | 160,00 chacun | 160,00 chacun | 160,00 chacun | 0,00 et 190,48 |
+| Par l'ACP | 160,00 chacun | 160,00 chacun | 0,00 et 190,48 | 160,00 chacun, **rôle non dit** | 0,00 et 190,48, **aucun cas ne le dit** |
+
+Les six premières cases sont jouées en 5.26. Les deux dernières de la ligne « Par l'ACP » manquent en 5.30.
+
+**Cas à écrire.**
+
+| Story | Cas | Juste | Faux |
+|---|---|---|---|
+| 5.30 @edge | L'ACP demande et perd, puis son pourvoi « ne change rien » | A2 0,00 €, A1 190,48 € | 160,00 € chacun |
+| 5.30 @edge | 200,00 € dont la clé ne vise que A2. L'ACP demande et gagne, puis Nadia fait appel et gagne | A2 porte 200,00 € avant et après | 0,00 €, ou une division par zéro |
+| 6.45 @edge | 200,00 € pour juin 2027, dont la clé ne vise que A2. Jouissance le 16, Nadia gagne : Ida reste pour payer | Nadia 0,00 €, Ida 200,00 € | 100,00 € chacune, si l'on juge par lot |
+| 4.26 @edge | « Fondée », jugement qui cite le litige mais pas la décision attaquée | La décision reste en vigueur | Elle est annulée, déduite de l'issue |
+
+**Recalcul après un recours, M-R-C14-21.** La règle est la même, mais l'essai de 5.31 ne joue que le premier jugement. En 5.30, le recours va
+de la dispense vers 160,00 €, sens où le défaut ne se voit pas. Seul le rôle corrigé va dans l'autre sens. Il faut le deuxième cas de la table, et un
+mutant de plus en 5.30 : ce défaut y est déclaré sans mutant.
+
+**Onze mutants en 5.31.** L'ADR 0072 l'admet : une règle du modèle n'a pas de limite, et chaque mutant y répond à un défaut écrit. À trois minutes
+l'un, durée supposée, la story demande deux passages. M-R-C15-25 porte sur ce que Marc lit, et non sur une part : une preuve à part serait plus claire.
+
+**M-R-C13-10, refait.** Jouissance le 15 : quatorze jours à Nadia, seize à Ida, soit 85,333 quotités sur 925,333. Ida 92,22 €, A1, B1 et B2
+172,91 €, C1 162,11 €, C2 162,10 €, G1 et G2 32,42 €, total 1 000,00 €. Arrondi à 85 sur 925 : 91,89 €. La note est juste.
+
+**4.26, deux défauts déclarés sans preuve.** « Ôter la ligne sous le champ » n'a aucun test. « Déduire l'issue de l'annulation » a son cas, au
+Critère et en 5.26 (5:876), mais aucun nom. L'inverse n'a pas de cas : c'est le dernier de la table.
+
+**Table du 28e amendement de l'ADR 0068.** Ses neuf lignes sont dans les stories, avec les mêmes montants. Elle ne dit rien de 5.31 ni de 6.45.
 
 ## 4. Scénarios d'acceptation
 
@@ -339,7 +397,7 @@ Non repris : le parcours 9, préparer l'année, et le 12, tenir le registre. Leu
 
 ## 5. Tests de contrat
 
-Le contrat a 80 opérations. La story 0.2 (0:37-48) prouve maintenant : champ en trop, en moins ou d'un autre type ; code déclaré sans
+Le contrat a 80 opérations. La story 0.2 (0:37-51) prouve maintenant : champ en trop, en moins ou d'un autre type ; code déclaré sans
 test ; code rendu sans être déclaré ; 408, 413, 415, 429 et 503 joués sur la liste des routes ; route servie sans être au contrat ; client
 régénéré sans changement. Il reste à dire :
 
@@ -364,18 +422,27 @@ Une borne reste une borne : au quatorzième jour l'avertissement se montre, au q
 
 ## 7. À reprendre
 
+### Première liste : faite le 28 décembre
+
+Les cas de 4.10, 4.26, 4.28, 4.31, 4.33 et 0.5, et les treize noms du § 3.5, sont dans les stories.
+
 ### À écrire par le Scrum master
 
-1. **4.28**, Critère : « quand le jugement rendu le 20 décembre 2027 s'inscrit le 10 janvier 2028 ».
-2. **4.33** @edge : « litige **déjà fini** contre une autre assemblée, avec un recours en cours qui ne cite que lui, remplacé le 1er août 2027
-   par un litige qui vise celle-ci : ils restent ».
-3. **4.31** @edge : « sauvegarde du 1er août 2027, PV transmis le 5, restauration le 10, PV transmis de nouveau le 20 : effacés le 13 ».
-4. **4.26** @negative, seul test à écrire : « jugement qui ne cite ni litige, ni décision (cas 4, `champ_invalide`) ».
-5. **4.10** @edge, à ajouter : « assemblée du 12 mars 2027, le délai finit le 12 juillet, pas le 10 ».
-6. **0.5** @security : « deux actes identiques **dans la même ACP** : l'empreinte de leur contenu diffère ».
-7. **Preuves** : inscrire les treize noms du § 3.5, chacun dans sa story.
+1. **5.30** : les deux rôles pour la quatrième réponse, un appel qui change l'issue pour les deux connexions, et les deux cas du § 3.7.
+2. **4.36** @security : dire le résultat de chaque ordre.
+3. **4.11** : la preuve « role_manquant_refuse ».
+4. **4.26** : les preuves « sans_changement_remplace_la_fin », « issue_jamais_deduite_de_l_annulation » et « ligne_demande_de_depart_lue ». Pour
+   la dernière, le test aussi : la ligne se lit sous le champ, mot pour mot. Et le cas de la décision qui reste en vigueur.
+5. **5.31** @edge : le montant de la société.
+6. **6.45** @edge : 92,22 € pour une jouissance le 15, et la clé qui ne vise que A2.
 
-### À corriger par le Veilleur mutants : fait le 28 décembre
+### À corriger ensuite par le Veilleur mutants
+
+1. Notes de M-R-C14-11, M-R-C14-13, M-R-C14-17 et M-R-C15-18 : la valeur du § 3.7.
+2. M-R-C15-13 passe en 4.11. M-R-C15-22 et M-R-C15-23 attendent la nouvelle preuve de 4.26.
+3. Un mutant pour chacun des quatre cas du § 3.7, un pour la ligne sous le champ et un pour l'issue déduite de l'annulation.
+
+### Première liste du Veilleur mutants : faite le 28 décembre
 
 1. Notes de M-R-G17-19, M-R-G17-29, M-R-G17-46, M-R-A1-1 et M-R-C14-3 : la valeur du § 3.4. M-R-C14-3 passe en 6.39.
 2. `test_prevu` de M-R-G9-4 et de M-R-G9-5 : les deux premiers noms du § 3.5. M-R-G9-5 passe en 4.1.
@@ -384,7 +451,7 @@ Une borne reste une borne : au quatorzième jour l'avertissement se montre, au q
 
 ## 8. Pas lu, ou lu en partie
 
-- Le 28 décembre : 131 stories n'ont pas été relues. Leurs lignes de la table § 2 gardent le jugement du 27 décembre.
+- Le 28 décembre : 131 stories n'ont pas été relues, sur les 192 d'alors. Des cinq ajoutées, 4.36, 5.30, 5.31, 6.44 et 6.45, toutes l'ont été. Leurs lignes de la table § 2 gardent le jugement du 27 décembre.
 - Les 231 preuves de sécurité : cherchées par nom, leur texte n'est pas jugé.
 - La matrice des rôles, les tests d'intrusion, la fiche de conformité, la protection des données : cherchés par mot.
 - PRD : tests lus le 27 décembre. Le 28, cherché par valeur seulement.
