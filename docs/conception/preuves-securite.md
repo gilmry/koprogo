@@ -472,7 +472,7 @@ La marque annulée par un mot de passe changé, un accès fermé, un effacement 
 ### Votes notés, litige remplacé, clé d'envoi : preuves du 28 décembre, avec leur story
 
 Même lecture que la table d'avant : la règle ou l'exigence du produit d'abord, puis l'exigence de sécurité qui tombe avec elle. La règle est dans `securite.md` :
-[votes notés](securite.md(#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024), [restauration](securite.md#après-une-restauration-sec-005-sec-007-sec-014-sec-015-sec-024),
+[votes notés](securite.md#la-fin-des-votes-notés-et-de-la-trace-de-séance-sec-001-sec-007-sec-009-sec-015-sec-023-sec-024), [restauration](securite.md#après-une-restauration-sec-005-sec-007-sec-014-sec-015-sec-024),
 [session](securite.md#la-session-de-qui-agit-et-les-liens-de-vente-sec-005-sec-009-sec-013), [litige](securite.md#un-litige-et-sa-partie-adverse-sec-001-sec-002-sec-009-sec-014-sec-021-sec-029).
 
 | Test | Protège | Story | Niveau | Réussite | Défaut |
