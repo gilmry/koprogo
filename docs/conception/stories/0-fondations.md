@@ -135,10 +135,11 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     nom, montant ni texte libre dans la chaîne ; la clé de signature ne s'exporte pas, et la clé locale est refusée
     hors développement ; deux contenus découpés autrement donnent deux empreintes ; le compte du serveur au coffre a
     quatre droits, signer, envelopper, ouvrir et calculer l'empreinte d'une demande ; lire, créer, exporter ou
-    supprimer une clé : refusé, un test chacun ; une clé ne sert qu'à son usage ; deux actes identiques, puis un
-    acte et sa correction, ont des empreintes différentes ; hasard en échec : rien n'est inscrit. Défauts à
-    remettre : valider l'acte avant la signature ; démarrer avec la clé de l'essai ; élargir la politique du
-    coffre ; une seule clé pour tout ; coller les champs sans leur longueur ; tirer le sel une fois par ACP.
+    supprimer une clé : refusé, un test chacun ; une clé ne sert qu'à son usage ; deux actes identiques dans la même
+    ACP, puis un acte et sa correction : à chaque fois, les empreintes de leur contenu diffèrent ; hasard en échec :
+    rien n'est inscrit. Défauts à remettre : valider l'acte avant la signature ; démarrer avec la clé de l'essai ;
+    élargir la politique du coffre ; une seule clé pour tout ; coller les champs sans leur longueur ; tirer le sel
+    une fois par ACP.
 - **Preuves** : `coffre_muet_rien_d_ecrit`, `cle_locale_refusee`, `champs_haches_sans_confusion`,
   `sel_propre_a_chaque_acte` ; mutants M-SEC-009-1, M-SEC-025-2.
 - **Attention** : le format doit être fixé chez Kongruenz avant toute donnée réelle.
@@ -303,19 +304,24 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 - **Critère** : Étant donné une story qui porte la ligne « Fait » et un de ses mutants encore « prévu », quand le
   gate lit le catalogue, alors il est rouge (code 4) et nomme ce mutant.
 - **Tests** :
-  - `@happy` : le catalogue du dépôt passe ; les mutants non joués, et ceux « à placer », sont comptés et nommés.
+  - `@happy` : le catalogue du dépôt passe ; les mutants non joués, et ceux « à placer », sont comptés et nommés ;
+    dans le projet d'essai, six mutants pour une règle `R-` du modèle, un par défaut écrit : vert.
   - `@negative` : un cas chacun, dans un petit projet d'essai : « prévu » sans `test_prevu` ; règle inconnue du
     modèle ; ligne « Fait » mal formée ; « à placer » sur un mutant ancré ; identifiant en double ; sixième mutant
-    d'une exigence : à chaque fois, le gate est rouge (4) et nomme la ligne.
+    d'une exigence `SEC`, d'une exigence `FR`, puis d'un ADR ; note qui ne finit pas par « Tue : » et sa valeur : à
+    chaque fois, le gate est rouge (4) et nomme la ligne.
   - `@edge` : « à placer » dans une PR, vert et nommé, avant une étiquette de version, rouge (4) ; règle au nom
     composé, comme G7 bis, reconnue ; aucun fichier des faiblesses sans objet, vert ; ce fichier présent et juste,
     ses faiblesses se comptent à part, jamais comme couvertes.
   - `@security` : dans `cwe-sans-objet.toml`, une faiblesse qu'un mutant cite, qu'une exigence `SEC` porte, ou sans
     `finit_si` ni un autre champ, est refusée (4). Défauts à remettre : tenir une ligne « Fait » mal formée pour une
-    story pas faite ; sauter une règle inconnue ; accepter une faiblesse sans objet qu'un mutant cite.
+    story pas faite ; sauter une règle inconnue ; accepter une faiblesse sans objet qu'un mutant cite ; compter la
+    limite de cinq pour une règle `R-` ; ne plus la compter pour une exigence `SEC` ; accepter une note sans
+    « Tue : », ou « Tue : » sans valeur.
 - **Note** : décidé par délégation du PO, à part de 0.9. L'autotest de la forme est écrit ici, et joué avant le
   gate. Le fichier des faiblesses sans objet n'est pas créé ici : l'[ADR 0072](../../adr/0072-mutants-declares.md)
-  attend l'outil de Foyer, et ses cas se jouent dans le projet d'essai.
+  attend l'outil de Foyer, et ses cas se jouent dans le projet d'essai. La limite de cinq mutants vaut pour les
+  exigences `SEC` et `FR` et pour les ADR, pas pour une règle du modèle : l'ADR 0072 sera aligné par l'architecte.
 
 ### 0.12 : Refuser une licence qui ne convient pas
 - **En tant que** développeur, **je veux** qu'une licence hors de la liste soit refusée, **afin de** livrer KoproGo

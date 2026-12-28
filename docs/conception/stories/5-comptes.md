@@ -214,13 +214,14 @@ les deux fonds et les dettes.
     aucun solde ne change.
   - `@security` : une note ne cite pas la charge d'une autre ACP, et la réponse est celle d'une charge inconnue ;
     une clé, une date ou une part envoyées avec la note sont refusées ; Anne, sans décision, ne valide pas la note ;
-    note de crédit sans pièce : au premier envoi, 409 `avertissement_a_lire` (exemple « facture » du contrat) et
-    rien n'est écrit ; au second, avec l'empreinte, la note validée et sa trace s'écrivent ensemble ; une autre note
-    validée sur la même charge entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à
-    remettre : comparer chaque note seule à la charge ; lire les notes déjà inscrites avant de prendre le verrou de
-    l'ACP ; chercher la charge citée sans regarder l'ACP ; répartir entre les lots une note sur la réserve ; écrire
-    dès le premier envoi ; croire une empreinte sans tout relire.
-- **Preuves** : `notes_jamais_au_dela_de_la_charge`, `note_sur_la_reserve` ; mutants M-R-C19-2, M-FR-032-2.
+    note de crédit de -50,00 € sans pièce : au premier envoi, 409 `avertissement_a_lire` (exemple « facture » du
+    contrat) et rien n'est écrit ; au second, avec l'empreinte, la note validée « sans pièce » et sa trace
+    s'écrivent ensemble ; une autre note validée sur la même charge entre les deux envois : l'avertissement revient
+    (règle commune : 1.35). Défauts à remettre : comparer chaque note seule à la charge ; lire les notes déjà
+    inscrites avant de prendre le verrou de l'ACP ; chercher la charge citée sans regarder l'ACP ; répartir entre
+    les lots une note sur la réserve ; écrire dès le premier envoi ; croire une empreinte sans tout relire.
+- **Preuves** : `notes_jamais_au_dela_de_la_charge`, `note_sur_la_reserve`, `note_sans_piece_avertit` ; mutants
+  M-R-C19-2, M-FR-032-2.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. La note sur un exercice clos est en 5.18,
   celle d'un lot vendu en 6.25.
 
@@ -297,7 +298,8 @@ les deux fonds et les dettes.
     à tous les lots du cotitulaire ; lire selon le lot seul après une vente ; se servir du nouveau compte le sixième
     jour ; composer l'appel sans `compte_inscrit_le` ; adresser l'appel à une désignation finie ; une politique du
     nom au titre seul ; trier les titulaires par nom ; ouvrir les appels à la portée de cette recherche.
-- **Preuves** : `appel_dit_l_age_du_compte`, `mois_appele_une_seule_fois` ; mutants M-SEC-019-4, M-R-C3-1.
+- **Preuves** : `appel_dit_l_age_du_compte`, `mois_appele_une_seule_fois`, `quatre_trimestres_font_l_annee` ;
+  mutants M-SEC-019-4, M-R-C3-1.
 - **Note** : l'appel unique par lot est décidé par délégation du PO, à confirmer par un juriste : il dit à qui
   l'appel s'adresse, pas qui doit la somme. Que chaque titulaire du lot le lise est gardé par le PO le 2026-12-26, à
   confirmer par un juriste. Le renvoi sur un nouveau compte est dans 5.13. À la confirmation d'une vente, un appel
@@ -722,18 +724,20 @@ les deux fonds et les dettes.
   - `@negative` : seconde clôture du même exercice (cas 2) ; reprise corrigée une fois 2027 clos (cas 2,
     `regle_non_respectee`, exemple « exercice_clos » du contrat) : à chaque fois, c'est refusé, et ni la reprise, ni
     les fonds, ni un solde ne changent.
-  - `@edge` : clôture de l'année suivante, les 400,00 € d'avant la reprise ne sont pas rendus une seconde fois ;
-    roulement du jour de 2 800,00 € pour 3 000,00 € permanents, la première clôture réclame 200,00 €, dont 32,00 €
-    pour A2 ; reprise faite juste après une clôture, les deux montants sont égaux et aucune ligne d'avant la reprise
-    n'apparaît ; reprise corrigée et clôture envoyées ensemble : la reprise d'abord, la clôture compte depuis elle,
-    la clôture d'abord, la correction est refusée.
+  - `@edge` : clôture de l'année suivante, les 400,00 € d'avant la reprise ne sont pas rendus une seconde fois : A2
+    a reçu 144,00 € pour 2027, et reçoit 0,00 € pour 2028 si l'écart de 2028 est nul ; roulement du jour de
+    2 800,00 € pour 3 000,00 € permanents, la première clôture réclame 200,00 €, dont 32,00 € pour A2 ;
+    reprise faite juste après une clôture, les deux montants sont égaux et aucune ligne d'avant la reprise
+    n'apparaît ; reprise corrigée et clôture envoyées ensemble : la reprise d'abord, la clôture compte depuis elle, la clôture d'abord, la
+    correction est refusée.
   - `@security` : Nadia lit sa ligne d'avant la reprise, jamais celle d'Omar ; la reprise ne se modifie pas en base
     pour changer cet écart ; reprise corrigée avant la clôture, sans pièce pour les charges de 2026 : au premier
     envoi, 409 `avertissement_a_lire` (exemple « reprise » du contrat) et rien n'est écrit ; au second, avec
     l'empreinte, la reprise corrigée et sa trace s'écrivent ensemble ; le montant de ces charges entre les deux
     envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : rendre les lignes de tous les
     lots ; relire l'état des exercices avant de prendre le verrou de l'ACP ; écrire dès le premier envoi ; croire
-    une empreinte sans tout relire.
+    une empreinte sans tout relire ; rendre de nouveau l'écart d'avant la reprise l'année suivante.
+- **Preuves** : `ecart_d_avant_la_reprise_rendu_une_fois`
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Quand le lot a été vendu entre-temps, les
   64,00 € vont à qui l'avait le jour de la reprise : cela se prouve en 6.17. Le refus après une vente confirmée est
   en 6.16.

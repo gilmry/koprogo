@@ -1367,17 +1367,18 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Tests** :
   - `@happy` : les lignes font zéro ensemble : 160,00 € d'un côté, 91,44 €, 57,14 € et 11,42 € de l'autre ; la
     charge reste payée, et la trésorerie, le roulement et la réserve ne bougent pas ; chacun est prévenu, sans
-    montant, et lit sa ligne ; Claire, syndic suivante, lie la charge en 2028 à un litige que Nadia, seule syndic,
-    avait inscrit et gagné : l'écriture naît à ce moment.
+    montant, et lit sa ligne.
   - `@negative` : écriture envoyée à la main par Bruno ou par Karim (cas 5) ; montant envoyé avec le jugement (cas
     4, `champ_invalide`) : à chaque fois, c'est refusé, ni jugement, ni écriture ne s'inscrivent, et aucun solde ne
     change.
   - `@edge` : charge d'un exercice encore ouvert : les parts se recalculent et aucune écriture ne naît ; Nadia gagne
-    en partie : aucune écriture ; litige déjà gagné, remplacé par un second qui ajoute une charge de 1 000,00 € de
-    2027 : l'écriture naît à ce moment, 160,00 € pour A2 ; ce second, remplacé par un troisième qui retire la
-    charge : une autre écriture demande 160,00 € à A2, et la charge reste telle que validée ; appel qui dit la
-    demande de Nadia « non fondée », puis jugement corrigé, un test chacun : une seconde écriture défait la première
-    et la cite ; Nadia, seule syndic, gagne et la charge n'est pas liée : A2 garde ses 160,00 €.
+    en partie : aucune écriture ; charge de 1 000,00 € de 2027, pas liée à la clôture : Claire, syndic suivante, lie
+    la charge en 2028 à un litige que Nadia, seule syndic, avait inscrit et gagné : l'écriture naît à ce moment, et
+    rend 160,00 € à A2 ; litige déjà gagné, remplacé par un second qui ajoute une charge de 1 000,00 € de 2027 :
+    l'écriture naît à ce moment, 160,00 € pour A2 ; ce second, remplacé par un troisième qui retire la charge : une
+    autre écriture demande 160,00 € à A2, et la charge reste telle que validée ; appel qui dit la demande de Nadia
+    « non fondée », puis jugement corrigé, un test chacun : une seconde écriture défait la première et la cite ;
+    Nadia, seule syndic, gagne et la charge n'est pas liée : A2 garde ses 160,00 €.
   - `@security` : jugement, jugement corrigé et litige remplacé, un test chacun : l'écriture échoue au milieu, et ni
     l'acte, ni une ligne ne s'inscrivent ; jugement et clôture envoyés ensemble, dans les deux ordres : l'écriture
     suit l'état des exercices lu sous le verrou ; Nadia lit l'exercice 2027, l'issue du procès et sa ligne de
@@ -1385,7 +1386,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
     dépose le jugement, ne lit aucun montant ; l'écriture ne se modifie, ni ne se supprime en base. Défauts à
     remettre : écrire hors de la transaction du jugement ; écrire dans l'exercice clos ; nommer la charge dans
     l'écriture ; arrondir sans que le total fasse zéro ; changer la première écriture au lieu d'en ajouter une.
-- **Preuves** : `lien_charge_litige_cache` (part de l'écriture corrective)
+- **Preuves** : `lien_charge_litige_cache` (part de l'écriture corrective), `lien_tardif_ecrit_la_correction`
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Le calcul commun des écritures est en 6.32.
   Une charge d'un exercice ouvert est en 5.3 et en 5.27.
 

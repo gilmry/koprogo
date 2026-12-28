@@ -1,7 +1,7 @@
 # Epics et stories de la 0.1.0
 
-- **Statut** : reprises une quatorzième fois le 2026-12-28, pour les preuves demandées par les essais d'intrusion.
-  Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `6415fa37`. Cette reprise n'est pas
+- **Statut** : reprises une quinzième fois le 2026-12-28, après la [revue des tests](../pertinence-des-tests.md).
+  Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `c2086abb`. Cette reprise n'est pas
   encore relue par le [Validateur](../validation.md), dont le dernier avis porte sur un texte plus ancien. Le PO
   accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
@@ -79,6 +79,8 @@ leur epic : aucun autre numéro n'a bougé.
 - Quatorzième reprise, aucune story neuve, aucune taille changée : quatre preuves demandées par les [essais
   d'intrusion](../tests-intrusion.md) entrent en 1.39, 2.12, 2.13, 4.9 et 6.2, et trois se complètent en 1.41, 4.25
   et 4.28.
+- Quinzième reprise, aucune story neuve, aucune taille changée : six textes précisés (0.5, 4.10, 4.26, 4.28, 4.31 et 4.33),
+  treize tests nommés, et la limite de cinq mutants dite en 0.11.
 
 Quatre de ces stories portent un test commun et la liste des gestes ou des cas qu'il couvre : 1.29, 1.32, 1.35 et 3.9.
 Une story plus tardive y ajoute son geste, chez elle, en une ligne.
@@ -151,7 +153,10 @@ Toutes les démonstrations se font avec des données fictives.
 - **`@security`** : la protection visée, puis le **défaut à remettre**. Le défaut remis, ce test doit échouer, sinon il
   ne compte pas ([sécurité, § 5](../securite.md)).
 - **Preuves** : les tests nommés dans [preuves-securite.md](../preuves-securite.md) et dans le
-  [catalogue](../../../tests/mutants/catalogue.toml), et leurs mutants. La story sans cette ligne n'a pas de mutant déclaré.
+  [catalogue](../../../tests/mutants/catalogue.toml), et des mutants.
+- **Mutants** : le catalogue fait foi, son champ `story` dit la story de chaque mutant, et les stories ne recopient pas les
+  identifiants neufs. Ceux d'une story, ici la 4.7, se lisent ainsi :
+  `grep -B3 '^story = "4.7"$' tests/mutants/catalogue.toml | grep '^id'`.
 - **Note** : qui a décidé et qui doit relire. « Validé par le PO » vaut pour D1 à D14 et trois droits. « Gardé par le PO » vaut
   pour ce qu'il a relu le 2026-12-26 : le modèle en tient la liste, en tête. Le reste est « décidé par délégation du PO ». Il
   l'accepte comme base de travail, et peut revenir sur chaque choix.
@@ -182,7 +187,7 @@ avec les durées réelles.
 5. Le contrat, le code et l'écran concordent.
 6. La documentation touchée est à jour.
 7. Une personne a relu.
-8. Chaque mutant de la ligne « Preuves » est ancré dans la même PR, et tué ([ADR 0072](../../adr/0072-mutants-declares.md)). La
+8. Chaque mutant que le catalogue donne à la story est ancré dans la même PR, et tué ([ADR 0072](../../adr/0072-mutants-declares.md)). La
    story porte alors une ligne « Fait », avec la date et le numéro de la PR.
 9. Les [règles de codage](../preuves-securite.md#5-règles-de-codage-sûr) sont suivies : 0.8 les pose, chaque story les garde.
 

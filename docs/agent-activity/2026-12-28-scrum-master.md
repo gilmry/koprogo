@@ -79,3 +79,20 @@ Dans les [stories](../conception/stories/README.md) seulement. Vingt-sept storie
 - Aucun essai retiré. Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
 - **Retouche de 6.2**, base `6415fa37` : le syndic entré en fonction après l'envoi et avant l'ouverture. Paul ouvre et tient
   la séance ; chaque geste de ce syndic dans la séance est refusé. La 6.2 reste L : même règle, aucun total ne change.
+
+## Reprise d'après la revue des tests
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `c2086abb`
+- **Source** : la [pertinence des tests](../conception/pertinence-des-tests.md), § 3.4, § 3.5 et « à écrire par le Scrum master ».
+- **Six textes précisés** : 0.5, 4.10, 4.26, 4.28, 4.31, 4.33. Leurs dates sont refaites avec le modèle (G17) : aucun écart.
+- **Treize tests nommés** : 4.1 (deux), 4.3, 4.7, 4.10, 4.26, 4.29, 4.30, 4.34, 5.6, 5.17, 5.20, 6.39. Le texte porte la valeur.
+- **Déplacé** en 6.39, de `@happy` à `@edge` : la charge liée après la clôture, avec ses 160,00 €.
+- **Mutants** : le catalogue dit la story de chacun et fait foi. Le README donne la commande. Les 206 déjà cités existent encore.
+- **0.11** : cinq mutants au plus pour une exigence `SEC` ou `FR` et pour un ADR, pas pour une règle `R-` ; chaque note finit
+  par « Tue : » et sa valeur.
+- **Tailles** : 192 stories, 155,5 jours, 186,6 avec la réserve. Rien ne change, aucune L n'est coupée.
+- Aucun essai retiré ni affaibli. Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+### À reprendre par d'autres
+
+- **Architecte** : la limite de 0.11 dans l'ADR 0072. **Veilleur mutants** : les treize noms ne sont pas encore au catalogue.

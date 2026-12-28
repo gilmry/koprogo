@@ -29,14 +29,17 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     privatives et une mission du conseil ; quatre cinquièmes pour les autres statuts, la répartition des charges, la
     destination, la reconstruction partielle, l'achat ou la vente d'un immeuble commun, la division ou la réunion de
     lots, la démolition motivée et la renonciation à la réserve ; l'accord de tous pour les quotités, la démolition
-    sans motif légal et la dissolution ; deux budgets annexés, l'ordinaire et l'extraordinaire, chacun a son point ;
-    l'évaluation des contrats est un point d'information, sans majorité, et l'écran dit qu'il ne se vote pas ;
-    période du ROI du 1er au 15 mars 2027 : rien le 30 novembre 2026 ; le 1er décembre, Bruno lit l'assemblée
-    ordinaire à tenir, la fin de cette période et l'étape proposée ; encore le 12 mars avant la séance, plus rien
-    une fois l'assemblée tenue ; sans assemblée, l'échéance reste, en retard dès le 16 mars.
+    sans motif légal et la dissolution ; travaux aux parties communes, 439 voix contre 220, comptées avec la
+    majorité de cette nature : refusé, alors que la majorité absolue l'adopterait ; deux budgets annexés,
+    l'ordinaire et l'extraordinaire, chacun a son point ; l'évaluation des contrats est un point d'information, sans
+    majorité, et l'écran dit qu'il ne se vote pas ; période du ROI du 1er au 15 mars 2027 : rien le 30 novembre
+    2026 ; le 1er décembre, Bruno lit l'assemblée ordinaire à tenir, la fin de cette période et l'étape proposée ;
+    encore le 12 mars avant la séance, plus rien une fois l'assemblée tenue ; sans assemblée, l'échéance reste, en
+    retard dès le 16 mars.
   - `@security` : une majorité envoyée par l'écran est refusée ; Karim ne compose rien ; un point nommé `=1+1`, puis
     un point avec une balise, s'affichent tels quels. Défauts à remettre : ignorer le champ inconnu ; afficher
     l'intitulé sans l'échapper ; ranger une nature dans une autre majorité.
+- **Preuves** : `nature_donne_sa_majorite`, `echeance_de_l_assemblee_ordinaire`
 - **Note** : `convocation`, `president` et `secretaire` se lisent dans l'assemblée une fois écrits par 4.4 et 4.5.
   Reporter une assemblée avant l'envoi, ou ajouter un point après, est en 4.19. La période du ROI est proche
   quatre-vingt-dix jours avant son premier jour : c'est une information, elle n'arrête rien (décidé par délégation
@@ -81,11 +84,11 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@negative` : requête sans sa pièce signée (cas 4) ; requête à 160 quotités, trente et un jours passés : Nadia
     convoque (cas 1, exemple « requete_sous_le_seuil » du contrat) : à chaque fois, c'est refusé, aucune requête
     n'est inscrite et rien ne part.
-  - `@edge` : aux Bornes, L1 et L2 à 200 juste, sans avertissement, puis L1 à 199, avec, et « sous le seuil » ;
-    trentième jour, Nadia ne convoque pas encore, trente et unième, Nadia convoque ; titre voté à cette assemblée et
-    préparé pour confirmation : Sofia a déposé la requête, Rosa le confirme ; recommandé reçu par Bruno le 1er
-    avril, requête déposée le 5 : les trente jours courent depuis le 1er ; liste des participants déjà demandée pour
-    cette requête, elle n'est pas demandée une seconde fois.
+  - `@edge` : aux Bornes, L1 et L2 à 200 juste sur 1 000, sans avertissement, puis L1 à 199, avec, et « sous le
+    seuil » ; trentième jour, Nadia ne convoque pas encore, trente et unième, Nadia convoque ; titre voté à cette
+    assemblée et préparé pour confirmation : Sofia a déposé la requête, Rosa le confirme ; recommandé reçu par Bruno
+    le 1er avril, requête déposée le 5 : les trente jours courent depuis le 1er ; liste des participants déjà
+    demandée pour cette requête, elle n'est pas demandée une seconde fois.
   - `@security` : une personne qui n'a pas signé ne dépose pas la requête et ne convoque pas ; la requête déposée ne
     se modifie pas ; la requête nomme Claire comme syndic, avec son adresse et son courriel : Paul et Bruno relisent
     la requête et l'assemblée sans eux ; Nadia ne lit pas les noms à convoquer, mais demande la liste des
@@ -99,6 +102,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     remettre : laisser convoquer tout copropriétaire dès le trente et unième jour ; rendre le point tel qu'il a été
     envoyé ; ne pas garder qui a déposé la requête ; dire laquelle des deux raisons ; rendre ces dates à tout
     copropriétaire ; écrire dès le premier envoi ; croire une empreinte sans tout relire.
+- **Preuves** : `un_cinquieme_exactement_suffit`
 - **Note** : que la personne qui a signé dépose elle-même la requête est validé par le PO. La preuve du cinquième
   par la requête signée est à confirmer par un juriste. Un point hors de la requête, ajouté par qui convoque,
   avertit à l'envoi : 6.2.
@@ -343,8 +347,9 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     sans le cas.
 - **Preuves** : `resultat_vient_des_bulletins`, `depannage_sans_bulletins`, `correction_laisse_une_trace`,
   `lot_sans_mandataire_suspendu`, `egalite_refusee`, `deux_tiers_exactement_adoptes`, `deux_tiers_sans_arrondi`,
-  `abstention_hors_du_calcul`, `prestataire_ecarte_de_sa_mission`, `situation_retiree_avec_son_cas` ; mutants
-  M-SEC-010-2, M-SEC-023-2, M-SEC-023-4, M-R-B3-1, M-R-G9-1, M-R-G9-2, M-R-G9-3, M-R-G10-1, M-R-G11-1.
+  `quatre_cinquiemes_pas_trois_quarts`, `abstention_hors_du_calcul`, `prestataire_ecarte_de_sa_mission`,
+  `situation_retiree_avec_son_cas` ; mutants M-SEC-010-2, M-SEC-023-2, M-SEC-023-4, M-R-B3-1, M-R-G9-1, M-R-G9-2,
+  M-R-G9-3, M-R-G10-1, M-R-G11-1.
 - **Note** : deux tiers exactement suffisent, à confirmer par un juriste. Noter à part le blanc ou nul est décidé
   par délégation du PO. La désignation finie vient ici de données d'essai : sa fin se prouve en 6.30. Un vote et un
   mouvement envoyés ensemble sont en 4.6, un vote corrigé et le PV signé en 4.9. Un vote sans droit se note et ne
@@ -495,15 +500,18 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@negative` : jugement sans pièce (cas 4) ; décision visée inconnue (cas 4) : à chaque fois, c'est refusé, le
     registre ne change pas et rien n'est annoncé ; jugement qui vise une assemblée du lendemain (cas 4,
     `champ_invalide`, exemple « jour_a_venir » du contrat).
-  - `@edge` : assemblée du 31 octobre, le délai finit le 28 février, ou le 29 une année bissextile ; décision qui
-    change les quotités ou la répartition, sans acte modificatif inscrit : elle se lit « votée, en attente de
-    l'acte », et plus une fois l'acte validé ; un même jugement qui vise deux décisions, les deux sont marquées
-    annulées ; jugement qui rejette la demande, aucune annonce d'annulation ; Sofia dépose un jugement qui nomme un
-    syndic, puis inscrit ce titre, accepté ; jugement sur une assemblée d'aujourd'hui, accepté.
+  - `@edge` : assemblée du 31 octobre, le délai finit le 28 février, ou le 29 une année bissextile ; assemblée du 12
+    mars 2027, il finit le 12 juillet, pas le 10 ; décision qui change les quotités ou la répartition, sans acte
+    modificatif inscrit : elle se lit « votée, en attente de l'acte », et plus une fois l'acte validé ; un même
+    jugement qui vise deux décisions, les deux sont marquées annulées ; jugement qui rejette la demande, aucune
+    annonce d'annulation ; Sofia dépose un jugement qui nomme un syndic, puis inscrit ce titre, accepté ; jugement
+    sur une assemblée d'aujourd'hui, accepté.
   - `@security` : une décision annulée ne fonde plus aucun acte nouveau ; Sofia inscrit le jugement sans que la
     réponse lui montre la décision ; l'annonce n'ouvre pas la pièce du jugement à qui ne peut pas la lire ; si
     l'annonce ne peut pas s'écrire, le jugement n'est pas inscrit. Défauts à remettre : rendre à Sofia le texte de
-    la décision visée ; annoncer un jugement qui rejette ; écrire l'annonce hors de la transaction.
+    la décision visée ; annoncer un jugement qui rejette ; écrire l'annonce hors de la transaction ; compter cent
+    vingt jours au lieu de quatre mois.
+- **Preuves** : `recours_en_mois_pas_en_jours`
 - **Note** : l'effet d'une annulation sur un paiement se prouve en 5.5. L'avertissement avant un appel, tant que
   l'acte manque, est en 5.6. L'issue d'un litige, un jugement corrigé et un recours sont en 4.26.
 
@@ -903,7 +911,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     `annonces`) ; appel qui cite le premier litige : sa dernière issue vaut pour les deux.
   - `@negative` : jugement sans pièce (cas 4, `champ_invalide`) ; numéro de rôle inconnu (cas 4) ; jugement inscrit
     par Nadia, copropriétaire (cas 1) ; second jugement sur un litige déjà jugé, sans le remplacer (cas 4,
-    `etat_change`) : à chaque fois, c'est refusé, aucun litige ne change et rien n'est annoncé.
+    `etat_change`) ; jugement qui ne cite ni litige, ni décision, avec son jour, sa pièce et son texte seuls (cas 4,
+    `champ_invalide`) : à chaque fois, c'est refusé, aucun litige ne change et rien n'est annoncé.
   - `@edge` : issue « fondée en partie », elle est gardée ; litige terminé, il reste lisible ; jugement qui ne cite
     que la décision : le litige reste en cours, puis un second le remplace, cite aussi le litige, et le termine ;
     jugement qui cite le mauvais litige, puis corrigé : ce litige est de nouveau en cours, et les deux jugements se
@@ -916,8 +925,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     réponse faite à Sofia ne dit rien du litige, même s'il était terminé ; un jugement ou un recours qui cite un
     litige d'une autre ACP : refusé comme un inconnu. Défauts à remettre : déduire l'issue de l'annulation, puis
     l'inverse ; dire « ce n'est pas le vôtre » ; tenir une fin sans jugement pour une issue ; oublier d'annoncer la
-    décision rétablie ; lire l'état avant le verrou.
-- **Preuves** : `fin_et_jugement_ensemble`
+    décision rétablie ; lire l'état avant le verrou ; inscrire un jugement sans objet.
+- **Preuves** : `fin_et_jugement_ensemble`, `jugement_sans_objet_refuse`
 - **Note** : décidé par délégation du PO. Que la dernière issue vaille pour les deux litiges est à confirmer par un
   juriste. L'effet sur les parts est en 5.3 et 6.39. L'effet d'un jugement corrigé ou tardif sur les votes gardés
   est en 4.34, la ligne d'information avant de l'inscrire en 4.35.
@@ -1012,8 +1021,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Écran** : `/acp/:id/assemblees/:id` : votes gardés pour un litige, sans dire à la partie adverse plus qu'aux
   autres.
 - **Critère** : Étant donné l'assemblée du 12 mars 2027, son PV transmis le 2 avril, et un litige contre la toiture
-  inscrit le 1er août, quand le jugement s'inscrit le 10 janvier 2028, alors les votes restent jusqu'au 10 février
-  compris, et s'effacent le 11.
+  inscrit le 1er août, quand le jugement rendu le 20 décembre 2027 s'inscrit le 10 janvier 2028, alors les votes
+  restent jusqu'au 10 février compris, et s'effacent le 11.
 - **Tests** :
   - `@happy` : litige inscrit le 12 août 2027 : ils restent ; recours inscrit le 10 février 2028, qui cite ce
     litige, puis la seule décision sur la toiture : ils restent jusqu'à sa fin, plus un mois.
@@ -1064,9 +1073,9 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     gardés jusqu'au 10 février compris, effacés le 11 ; litige fini le 1er juillet 2027, remplacé le 20 par un
     litige qui la vise pour la première fois : il ne retient rien, effacés le 13 août ; ce litige fini le 10 janvier
     2028, recours du 1er février qui ne cite que lui, puis litige remplacé le 20 février sans viser l'assemblée :
-    gardés jusqu'au 20 mars compris ; le même recours cite aussi la décision : ils restent ; litige contre une autre
-    assemblée, avec un recours en cours qui ne cite que lui, remplacé le 1er août 2027 par un litige qui vise
-    celle-ci : ils restent ; deux litiges, un seul remplacé : ils restent.
+    gardés jusqu'au 20 mars compris ; le même recours cite aussi la décision : ils restent ; litige déjà fini contre
+    une autre assemblée, avec un recours en cours qui ne cite que lui, remplacé le 1er août 2027 par un litige qui
+    vise celle-ci : ils restent, encore là le 13 août ; deux litiges, un seul remplacé : ils restent.
   - `@security` : accès de Bruno fermé pendant que le remplacement attend le verrou : 401 `non_connecte`, les votes
     restent retenus et aucun mois ne commence ; remplacement et étape du jour ensemble, à deux connexions, dans les
     deux ordres : l'un attend l'autre, et l'étape n'efface jamais avant le nouveau jour. Défauts à remettre :
@@ -1099,12 +1108,12 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     « litige_termine » du contrat) : c'est refusé, et les votes s'effacent toujours le 11 février ; fin annulée le
     11 février, votes effacés ce jour-là, puis vote à corriger (cas 4, exemple « votes_effaces ») : c'est refusé, et
     rien ne revient.
-  - `@edge` : jugement du 10 janvier corrigé le 20, sur le même litige : gardés jusqu'au 10 février compris ; fin
-    annulée le 20 janvier, puis nouvelle fin le 1er février : gardés jusqu'au 1er mars compris ; jugement déposé le
-    11 février, après la fin du 10 janvier : rien ne revient ; jugement du 10 janvier corrigé le 20, car il citait
-    le mauvais litige, le bon étant en cours contre une autre assemblée : les votes du 12 mars sont de nouveau
-    retenus, et ceux de l'autre assemblée gardés jusqu'au 20 février compris ; les deux litiges visent la même
-    assemblée : celui de nouveau en cours la retient ; fin corrigée quand le terme ordinaire est plus tard : le
+  - `@edge` : jugement du 10 janvier corrigé le 20, sur le même litige : gardés jusqu'au 10 février compris ; fin du
+    10 janvier 2028 annulée le 20, puis nouvelle fin le 1er février : gardés jusqu'au 1er mars compris ; jugement
+    déposé le 11 février, après la fin du 10 janvier : rien ne revient ; jugement du 10 janvier corrigé le 20, car
+    il citait le mauvais litige, le bon étant en cours contre une autre assemblée : les votes du 12 mars sont de
+    nouveau retenus, et ceux de l'autre assemblée gardés jusqu'au 20 février compris ; les deux litiges visent la
+    même assemblée : celui de nouveau en cours la retient ; fin corrigée quand le terme ordinaire est plus tard : le
     terme ordinaire vaut.
   - `@security` : fin annulée et étape du jour ensemble, à deux connexions, dans les deux ordres : l'un attend
     l'autre, et les votes restent ou sont déjà effacés ; dix corrections de suite de la même fin : le dernier jour
@@ -1112,7 +1121,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     compter le jugement depuis la fin sans jugement ; compter la nouvelle fin depuis la fin annulée ; laisser fini
     le litige cité à tort ; compter le bon litige depuis le premier jugement ; faire revenir des votes effacés ;
     lire les fins avant le verrou.
-- **Preuves** : `fin_corrigee_ne_prolonge_pas`
+- **Preuves** : `fin_corrigee_ne_prolonge_pas`, `fin_annulee_puis_refaite`
 - **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61). À part de 4.28, déjà pleine.
   Une correction ne prolonge jamais la garde. Les lignes au journal sont en 4.31.
 
@@ -1186,7 +1195,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     laisser en tête sous un litige ; attendre la date d'un mois avant, déjà passée ; l'envoyer le jour de la fin
     alors qu'il reste plus d'un mois ; oublier un autre litige qui retient encore ; n'écouter que la fin, et pas le
     remplacement ; garder l'ancien jour ; tenir une correction pour une seconde fin.
-- **Preuves** : `pv_pas_transmis_a_une_seule_personne`, `pv_pas_transmis_n_ouvre_rien`
+- **Preuves** : `pv_pas_transmis_a_une_seule_personne`, `pv_pas_transmis_n_ouvre_rien`,
+  `annonce_dit_le_nouveau_jour`
 - **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61). Rien n'est bloqué.
 
 ### 4.30 : Relire mes votes dans mes données
@@ -1211,10 +1221,12 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     moment.
   - `@security` : le vote d'une autre personne du même lot n'y est jamais ; deux litiges possibles : la réponse dit
     « retenu par un litige », la même pour la partie adverse et pour un autre, sans jour, ni identifiant, ni numéro
-    de rôle ; après le PV transmis, aucune réponse, même à Bruno, ne porte cette phrase. Défauts à remettre :
-    filtrer sur le lot ; rendre un vote passé son terme, parce que l'étape du jour manque ; garder la phrase après
-    le PV transmis ; retirer toute la ligne de l'avertissement ; joindre le litige à la réponse.
-- **Preuves** : `mon_vote_est_le_mien`, `mes_votes_finissent_au_terme`, `litige_qui_retient_jamais_nomme`
+    de rôle ; après le PV transmis, « toutes mes données » ne rend plus la phrase de l'avertissement, même à Bruno,
+    et aucune autre réponse ne la porte. Défauts à remettre : filtrer sur le lot ; rendre un vote passé son terme,
+    parce que l'étape du jour manque ; garder la phrase après le PV transmis ; retirer toute la ligne de
+    l'avertissement ; joindre le litige à la réponse.
+- **Preuves** : `mon_vote_est_le_mien`, `mes_votes_finissent_au_terme`, `litige_qui_retient_jamais_nomme`,
+  `phrase_absente_apres_le_pv`
 - **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61).
 
 ### 4.31 : Garder l'effacement des votes après une restauration
@@ -1232,19 +1244,20 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     plus retenus », un test chacun.
   - `@negative` : ligne manquante au journal (cas 4) : la réouverture est refusée, et la marque reste.
   - `@edge` : PV transmis depuis la sauvegarde : la date de transmission suit le journal, même si le PV est à
-    transmettre de nouveau ; litige que la sauvegarde ne connaît pas : les votes sont gardés deux mois après la
-    réouverture, l'assemblée est dans la liste, et un litige inscrit de nouveau dans ce délai compte à la date de la
-    ligne ; plusieurs lignes « retenus » et « plus retenus » : la dernière vaut, même si la sauvegarde montre autre
-    chose ; litige du 1er août 2027, remplacé le 1er septembre sans viser l'assemblée, sauvegarde restaurée le 10
-    qui le montre en cours, remplacement refait le 12 : effacés le 2 octobre ; remplacé de nouveau le 20 septembre
-    par un litige qui la vise, restauré le 25 : gardés ; fin inscrite le 10 janvier 2028, litige remplacé le 20,
-    restauré le 25 : gardés jusqu'au 10 février compris ; un test chacun, sauvegarde d'avant ses lignes, le même
-    dernier jour qu'avant la panne : fin ou jugement corrigé, jugement déposé après une fin sans jugement, recours
-    dont le litige cité est remplacé et ne vise plus l'assemblée, nouvelle fin après une fin annulée, bon litige
-    d'un jugement corrigé ; un test chacun, gardés deux mois, puis selon le litige inscrit de nouveau : fin annulée,
-    recours dont le litige cité vise l'assemblée pour la première fois, litige cité à tort par un jugement corrigé ;
-    jugement tardif perdu avec la machine, puis refait : il compte à sa nouvelle inscription, le mois peut être plus
-    long, jamais plus court ; journal rejoué deux fois, même état.
+    transmettre de nouveau : sauvegarde du 1er août 2027, PV transmis le 5, restauration le 10, PV transmis de
+    nouveau le 20 : effacés le 13 ; litige que la sauvegarde ne connaît pas : les votes sont gardés deux mois après
+    la réouverture, l'assemblée est dans la liste, et un litige inscrit de nouveau dans ce délai compte à la date de
+    la ligne ; plusieurs lignes « retenus » et « plus retenus » : la dernière vaut, même si la sauvegarde montre
+    autre chose ; litige du 1er août 2027, remplacé le 1er septembre sans viser l'assemblée, sauvegarde restaurée le
+    10 qui le montre en cours, remplacement refait le 12 : effacés le 2 octobre ; remplacé de nouveau le 20
+    septembre par un litige qui la vise, restauré le 25 : gardés ; fin inscrite le 10 janvier 2028, litige remplacé
+    le 20, restauré le 25 : gardés jusqu'au 10 février compris ; un test chacun, sauvegarde d'avant ses lignes, le
+    même dernier jour qu'avant la panne : fin ou jugement corrigé, jugement déposé après une fin sans jugement,
+    recours dont le litige cité est remplacé et ne vise plus l'assemblée, nouvelle fin après une fin annulée, bon
+    litige d'un jugement corrigé ; un test chacun, gardés deux mois, puis selon le litige inscrit de nouveau : fin
+    annulée, recours dont le litige cité vise l'assemblée pour la première fois, litige cité à tort par un jugement
+    corrigé ; jugement tardif perdu avec la machine, puis refait : il compte à sa nouvelle inscription, le mois peut
+    être plus long, jamais plus court ; journal rejoué deux fois, même état.
   - `@security` : les votes gardés deux mois ne s'ouvrent à personne de plus ; une ligne porte l'assemblée et le
     moment, ni vote, ni nom, ni litige ; un geste écrit une ligne au plus par assemblée : jugement corrigé dont le
     mauvais et le bon litige visent la même assemblée, aucune ligne si le bon était en cours, une ligne « retenus »
