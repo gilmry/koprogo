@@ -1657,14 +1657,25 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
   - **Jugement et issue.** Un jugement termine le litige qu'il cite. La personne qui l'inscrit dit alors ce que devient la
     demande de départ après ce jugement : fondée, fondée en partie ou non fondée. C'est l'issue du litige. Avec le rôle
     de l'ACP, elle dit les parts (C14). (Décidé par délégation du PO)
+    - **Quatrième réponse** : « Ce jugement ne change rien à la demande de départ. » Elle sert à un pourvoi rejeté, à une
+      décision cassée ou à un recours irrecevable. Le litige est terminé, mais ce n'est pas une issue : la précédente
+      tient, s'il y en a une, et aucune part ne change. Qui inscrit le jugement n'a donc pas à connaître l'issue
+      d'avant. (Décidé par délégation du PO)
+      - **Sans issue d'avant**, parce qu'il n'y a pas de recours, ou que le litige d'avant n'est pas cité ou n'a pas
+        d'issue : le litige se lit « terminé, sans issue », et personne n'est dispensé pour ses
+        charges. (Décidé par délégation du PO)
+      - **Elle vaut un jugement pour le reste.** Elle remplace une fin sans jugement. Elle se corrige par un second
+        jugement, et une issue se corrige aussi par elle : les parts suivent alors l'issue qui tient (C19). Les votes
+        notés restent un mois après son inscription (G17). (Déduit de A2, C19 et G17)
     - **La demande de départ, jamais l'appel.** Une ligne sous le champ le dit : « Répondez pour la demande de départ,
       celle du premier procès, et non pour l'appel. » KoproGo ne déduit rien du mot « appel fondé » ou « non fondé ».
       (Décidé par délégation du PO)
     - **Demande rejetée sans être examinée**, irrecevable par exemple : elle se dit « non fondée ». (Décidé par
       délégation du PO, à confirmer par un juriste)
     - **S'il annule ou réforme une décision**, il la cite et le dit à part (A7). KoproGo ne déduit pas l'issue de cette
-      annulation, ni l'inverse : le juge peut annuler une décision et rejeter le reste de la demande. (Décidé par
-      délégation du PO)
+      annulation, ni l'inverse. (Décidé par délégation du PO)
+      - **Exemple.** Nadia demande d'annuler une décision et de lui verser une somme. Le juge annule la décision et
+        rejette le reste : la demande est « fondée en partie », et non « non fondée ». A2 garde sa part. (Déduit de 3.92 § 9)
     - **S'il ne cite que la décision**, il ne termine aucun litige. Un second jugement, qui cite aussi le litige, le
       remplace. (Décidé par délégation du PO)
     - **Jugement corrigé.** Un jugement mal inscrit, ou qui cite le mauvais litige ou la mauvaise décision, se remplace
@@ -1680,12 +1691,12 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       juriste)
     - **S'il n'est pas cité**, chaque litige garde son issue, pour ses seules charges. (Déduit de C14)
     - **Cassation.** La Cour ne juge pas la demande. Si elle casse, elle renvoie l'affaire, s'il y a lieu, à un autre
-      juge. (Loi, Code judiciaire, 1110) Pourvoi rejeté ou décision cassée, la personne qui inscrit l'arrêt redonne donc
-      l'issue qui valait avant lui, et aucune part ne change. Le nouveau procès s'inscrit comme un litige de plus, qui
-      cite celui-ci : son issue corrige alors les parts, une seule fois. (Décidé par délégation du PO, à confirmer par un
-      juriste)
-    - **Recours irrecevable** : de même, la personne redonne l'issue d'avant. (Décidé par délégation du PO, à confirmer
-      par un juriste)
+      juge. (Loi, Code judiciaire, 1110) Pourvoi rejeté ou décision cassée, la réponse est donc la quatrième, et aucune
+      part ne change. Après une cassation, le nouveau procès s'inscrit comme un litige de plus, qui cite celui-ci : la
+      suite des recours reste reliée, et son issue corrige alors les parts, une seule fois. (Décidé par délégation du PO, à
+      confirmer par un juriste)
+    - **Recours irrecevable** : la quatrième réponse aussi, et l'issue d'avant tient. (Décidé par délégation du PO, à
+      confirmer par un juriste)
   - **Litige mal cité.** Un litige inscrit avec une erreur, sur la partie adverse ou le rôle de l'ACP, se corrige selon
     A2 : un second le remplace, et les deux restent visibles, dans les limites de cette règle. Seul le second a un effet. La
     fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces jugements vaut pour lui. Ce que
@@ -2029,6 +2040,8 @@ porte 160,00 € avant tout jugement. Chaque ligne donne les parts à la fin.
 | Nadia | Nadia gagne | l'ACP fait appel et gagne | non fondée | 160,00 | 160,00 |
 | Nadia | Nadia perd | Nadia fait appel et perd | non fondée | 160,00 | 160,00 |
 | Nadia | Nadia perd | Nadia fait appel et gagne | fondée | 0,00 | 190,48 |
+| Nadia | Nadia gagne | pourvoi de l'ACP, rejeté | rien ne change : « fondée » tient | 0,00 | 190,48 |
+| L'ACP | l'ACP gagne | appel de Nadia, irrecevable | rien ne change : « fondée » tient | 160,00 | 160,00 |
 | L'une ou l'autre | fondée en partie | aucun | fondée en partie | 160,00 | 160,00 |
 
 L'opposition suit les mêmes lignes que l'appel. Après une cassation, les parts restent celles d'avant l'arrêt, jusqu'au
@@ -2760,6 +2773,11 @@ personne qui
     - **Aide.** La loi dispense « le copropriétaire » et fait payer « les autres copropriétaires » (3.92 § 9). Elle ne
       parle pas des cotitulaires. Cherché le 28/12/2026 : rien trouvé.
     - **Proposé** : tout le lot, parce que KoproGo compte par lot. Rien n'est tranché.
+67. Dans le même procès, la partie qui se défend fait aussi une demande en retour. Qui est dispensé des frais si chacun
+    gagne ou perd la sienne ? (C14, C15)
+    - **B.** La part de chacun en dépend.
+    - **Aide.** La loi parle de « la demande » (3.92 § 9), sans dire ce que devient une demande en retour.
+    - **Proposé** : la 0.1.0 ne suit que la demande de départ, et le dit ici. Rien de plus.
 
 ## 14. Questions de comptes
 
