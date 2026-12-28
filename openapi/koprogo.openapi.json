@@ -12532,6 +12532,16 @@
                     "issue": "non_fondee"
                   }
                 },
+                "l_acp_perd": {
+                  "summary": "L'ACP a fait la demande de départ, et perd entièrement",
+                  "value": {
+                    "litige": "0193f0a1-7c00-7000-8000-000000016001",
+                    "issue": "non_fondee",
+                    "le": "2027-11-22",
+                    "piece": "0193f0a1-7c00-7000-8000-000000016003",
+                    "texte": "La demande de l'ACP est rejetée."
+                  }
+                },
                 "remplacement": {
                   "summary": "Le premier dépôt citait un autre litige",
                   "value": {
@@ -12544,22 +12554,32 @@
                   }
                 },
                 "les_deux": {
-                  "summary": "Le juge annule la décision, et rejette le reste de la demande",
+                  "summary": "Le juge annule la décision et rejette le reste : la demande est fondée en partie",
                   "value": {
                     "litige": "0193f0a1-7c00-7000-8000-000000013005",
-                    "issue": "non_fondee",
+                    "issue": "partiellement_fondee",
                     "decision": "0193f0a1-7c00-7000-8000-000000000008",
                     "effet": "annule",
                     "le": "2027-11-22",
                     "piece": "0193f0a1-7c00-7000-8000-000000013008",
                     "texte": "La décision est annulée. Le reste de la demande est rejeté."
                   }
+                },
+                "sans_changement": {
+                  "summary": "Un appel irrecevable : rien ne change à la demande de départ",
+                  "value": {
+                    "litige": "0193f0a1-7c00-7000-8000-000000014004",
+                    "issue": "sans_changement",
+                    "le": "2028-03-06",
+                    "piece": "0193f0a1-7c00-7000-8000-000000014008",
+                    "texte": "L'appel est irrecevable."
+                  }
                 }
               }
             }
           }
         },
-        "description": "Le syndic, ou l'administratrice sans titre. Elle désigne la décision ou le litige sans le lire, avec « vise » ou « numero_de_role ». Une décision annulée ou réformée est annoncée à tous les copropriétaires, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). Un jugement dit à part l'issue du litige qu'il cite et l'effet sur la décision qu'il cite : l'une ne se déduit pas de l'autre. S'il ne cite que la décision, il ne termine aucun litige : un second, qui cite aussi le litige, le remplace. Une décision qui reprend son effet, par un jugement corrigé ou un recours, est annoncée à tous de la même façon. Un jugement sur un litige terminé sans jugement est accepté, et remplace cette fin. La réponse est la même dans les deux cas, et ne dit rien du litige. Un litige déjà jugé : 409 « etat_change », la même pour tous ; un appel est un autre litige, une erreur se corrige avec « remplace » (A2, C15). Si l'issue change la part de quelqu'un dans un exercice clos, une écriture corrective naît avec le jugement (C19). La réponse n'en dit rien."
+        "description": "Le syndic, ou l'administratrice sans titre. Elle désigne la décision ou le litige sans le lire, avec « vise » ou « numero_de_role ». Une décision annulée ou réformée est annoncée à tous les copropriétaires, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). Un jugement dit à part l'issue du litige qu'il cite et l'effet sur la décision qu'il cite : l'une ne se déduit pas de l'autre. L'issue dit ce que devient la demande de départ, et non l'appel ; « sans_changement » termine le litige sans lui donner d'issue. S'il ne cite que la décision, il ne termine aucun litige : un second, qui cite aussi le litige, le remplace. Une décision qui reprend son effet, par un jugement corrigé ou un recours, est annoncée à tous de la même façon. Un jugement sur un litige terminé sans jugement est accepté, et remplace cette fin. La réponse est la même dans les deux cas, et ne dit rien du litige. Un litige déjà jugé : 409 « etat_change », la même pour tous ; un appel est un autre litige, une erreur se corrige avec « remplace » (A2, C15). Si l'issue change la part de quelqu'un dans un exercice clos, une écriture corrective naît avec le jugement (C19). La réponse n'en dit rien."
       }
     },
     "/api/v1/acps/{acp}/litiges": {
@@ -12749,6 +12769,17 @@
                       "champ": "le"
                     }
                   },
+                  "role_different": {
+                    "summary": "Le rôle envoyé n'est pas celui du litige d'avant",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "role_different",
+                      "message": "Le rôle de l'ACP n'est pas celui du litige d'avant. Rien n'est inscrit.",
+                      "action": "Reprenez le même rôle. S'il est faux, corrigez d'abord le premier litige.",
+                      "regle": "C15",
+                      "champ": "role"
+                    }
+                  },
                   "charge_inconnue": {
                     "summary": "Une charge inconnue, ou d'une autre ACP",
                     "value": {
@@ -12907,6 +12938,23 @@
                     "piece": "0193f0a1-7c00-7000-8000-000000000077"
                   }
                 },
+                "l_acp_demande": {
+                  "summary": "L'ACP demande, contre une copropriétaire",
+                  "value": {
+                    "role": "demandeur",
+                    "numero_de_role": "27/2678/A",
+                    "partie_adverse": {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                      "nom": "Nadia Exemple"
+                    },
+                    "objet": "Réclamer des charges impayées",
+                    "montant_centimes": 120000,
+                    "piece": "0193f0a1-7c00-7000-8000-000000016002",
+                    "charges": [
+                      "0193f0a1-7c00-7000-8000-000000015001"
+                    ]
+                  }
+                },
                 "litige_corrige": {
                   "summary": "La partie adverse était un nom libre : c'est Nadia, copropriétaire",
                   "value": {
@@ -12926,9 +12974,8 @@
                   }
                 },
                 "recours": {
-                  "summary": "Un appel, qui cite le litige d'avant",
+                  "summary": "Un appel, qui cite le litige d'avant et en a le rôle",
                   "value": {
-                    "role": "defendeur",
                     "numero_de_role": "27/2901/A",
                     "partie_adverse": {
                       "personne": "0193f0a1-7c00-7000-8000-000000000002",
@@ -12988,7 +13035,7 @@
             }
           }
         },
-        "description": "Le syndic seul. Remplacer un litige est un geste sensible : il demande un code de moins de quinze minutes, aussi pour ajouter ou retirer une charge. Inscrire un litige, sa fin, ou corriger cette fin n'en demande pas (A5). Trois formes : un litige, la fin sans jugement d'un litige, l'annulation d'une telle fin. Une fin se corrige par une nouvelle fin, avec « remplace » (A2). L'identifiant rendu est celui de l'acte inscrit ; pour une annulation, celui de la fin annulée. La fin d'un litige ne s'annonce pas. Un litige mal inscrit se corrige par un second, avec « remplace ». Un appel, une opposition ou un pourvoi est un nouveau litige, qui peut citer celui d'avant. Un litige d'une autre ACP : 404, comme inconnu (C15). Un litige cite les charges déjà validées qui en sont les frais, avec « charges », à l'inscription ou en remplaçant un premier. Une charge n'a qu'un litige à la fois, sauf un recours qui cite le premier ; deux gestes au même moment : le second est refusé. Si le litige est déjà jugé, les parts se corrigent aussitôt : les comptes ouverts se recalculent, et un exercice clos reçoit une écriture corrective (C14, C19). La réponse n'en dit rien. Un syndic partie adverse, cité ou représentant d'une société citée, inscrit le litige sans charge, un recours sans charge et la fin sans jugement. Citer une charge ou remplacer ce litige lui est refusé, « syndic_partie_adverse », que le premier litige ou le second le cite. Les refus se jugent dans cet ordre : titre, droit de lire le litige, partie adverse, code récent, puis les charges. Aucune charge n'est lue avant (C15). Un litige qui attaque des décisions de l'assemblée les cite, avec « decisions_attaquees »."
+        "description": "Le syndic seul. Remplacer un litige est un geste sensible : il demande un code de moins de quinze minutes, aussi pour ajouter ou retirer une charge. Inscrire un litige, sa fin, ou corriger cette fin n'en demande pas (A5). Trois formes : un litige, la fin sans jugement d'un litige, l'annulation d'une telle fin. Une fin se corrige par une nouvelle fin, avec « remplace » (A2). L'identifiant rendu est celui de l'acte inscrit ; pour une annulation, celui de la fin annulée. La fin d'un litige ne s'annonce pas. Un litige mal inscrit se corrige par un second, avec « remplace ». Un appel, une opposition ou un pourvoi est un nouveau litige, qui peut citer celui d'avant : il en a alors le rôle, et un autre rôle envoyé est refusé. Un litige d'une autre ACP : 404, comme inconnu (C15). Un litige cite les charges déjà validées qui en sont les frais, avec « charges », à l'inscription ou en remplaçant un premier. Une charge n'a qu'un litige à la fois, sauf un recours qui cite le premier ; deux gestes au même moment : le second est refusé. Si le litige, ou un litige de la même suite de recours, est déjà jugé, les parts se corrigent aussitôt : les comptes ouverts se recalculent, et un exercice clos reçoit une écriture corrective (C14, C19). La réponse n'en dit rien. Un syndic partie adverse, cité ou représentant d'une société citée, inscrit le litige sans charge, un recours sans charge et la fin sans jugement. Citer une charge ou remplacer ce litige lui est refusé, « syndic_partie_adverse », que le premier litige ou le second le cite. Les refus se jugent dans cet ordre : titre, droit de lire chaque litige cité, partie adverse, code récent, le rôle, puis les charges. Aucune charge n'est lue avant (C15). Un litige qui attaque des décisions de l'assemblée les cite, avec « decisions_attaquees »."
       },
       "get": {
         "operationId": "get_acps_acp_litiges",
@@ -13019,7 +13066,6 @@
                           "objet": "Malfaçon en toiture",
                           "montant_centimes": 1500000,
                           "issue": "en_cours",
-                          "dispenses_des_frais": [],
                           "numero_de_role": "27/1234/A",
                           "partie_adverse": {
                             "nom": "Entreprise Exemple"
@@ -13056,7 +13102,6 @@
                               ]
                             }
                           ],
-                          "dispenses_des_frais": [],
                           "numero_de_role": "27/2345/A",
                           "partie_adverse": {
                             "personne": "0193f0a1-7c00-7000-8000-000000000002",
@@ -13099,7 +13144,6 @@
                               "etat": "en_vigueur"
                             }
                           ],
-                          "dispenses_des_frais": [],
                           "numero_de_role": "27/2345/A",
                           "partie_adverse": {
                             "personne": "0193f0a1-7c00-7000-8000-000000000002",
@@ -13200,7 +13244,6 @@
                               ]
                             }
                           ],
-                          "dispenses_des_frais": [],
                           "numero_de_role": "27/2345/A",
                           "partie_adverse": {
                             "personne": "0193f0a1-7c00-7000-8000-000000000002",
@@ -13227,7 +13270,6 @@
                           ],
                           "montant_centimes": 0,
                           "etat": "remplace",
-                          "dispenses_des_frais": [],
                           "numero_de_role": "27/2345/A",
                           "partie_adverse": {
                             "nom": "N. Exemple"
@@ -13249,7 +13291,6 @@
                           ],
                           "montant_centimes": 0,
                           "etat": "en_vigueur",
-                          "dispenses_des_frais": [],
                           "numero_de_role": "27/2345/A",
                           "partie_adverse": {
                             "personne": "0193f0a1-7c00-7000-8000-000000000002",
@@ -13285,7 +13326,6 @@
                           ],
                           "montant_centimes": 0,
                           "etat": "en_vigueur",
-                          "dispenses_des_frais": [],
                           "numero_de_role": "27/2345/A",
                           "partie_adverse": {
                             "personne": "0193f0a1-7c00-7000-8000-000000000002",
@@ -13323,7 +13363,6 @@
                           ],
                           "montant_centimes": 0,
                           "etat": "en_vigueur",
-                          "dispenses_des_frais": [],
                           "numero_de_role": "27/2901/A",
                           "partie_adverse": {
                             "personne": "0193f0a1-7c00-7000-8000-000000000002",
@@ -13334,6 +13373,120 @@
                           "pieces": [
                             "0193f0a1-7c00-7000-8000-000000014007"
                           ]
+                        }
+                      ]
+                    }
+                  },
+                  "recours_sans_changement": {
+                    "summary": "Autre cas : l'appel est irrecevable. Il se lit sans issue, et celle du litige d'avant tient",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000013006",
+                          "role": "defendeur",
+                          "objet": "Annuler la décision « Refaire la toiture »",
+                          "decisions_attaquees": [
+                            "0193f0a1-7c00-7000-8000-000000000008"
+                          ],
+                          "montant_centimes": 0,
+                          "etat": "en_vigueur",
+                          "numero_de_role": "27/2345/A",
+                          "partie_adverse": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                            "nom": "Nadia Exemple"
+                          },
+                          "issue": "non_fondee",
+                          "jugements": [
+                            {
+                              "identifiant": "0193f0a1-7c00-7000-8000-000000013004",
+                              "issue": "non_fondee",
+                              "le": "2027-11-22",
+                              "depose_le": "2027-12-01T10:00:00+01:00",
+                              "etat": "en_vigueur",
+                              "pieces": [
+                                "0193f0a1-7c00-7000-8000-000000013008"
+                              ]
+                            }
+                          ],
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000000077"
+                          ]
+                        },
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000014004",
+                          "role": "defendeur",
+                          "objet": "Appel : annuler la décision « Refaire la toiture »",
+                          "decisions_attaquees": [
+                            "0193f0a1-7c00-7000-8000-000000000008"
+                          ],
+                          "votes_retenus": [
+                            {
+                              "assemblee": "0193f0a1-7c00-7000-8000-000000000010",
+                              "dernier_jour": "2028-04-20"
+                            }
+                          ],
+                          "montant_centimes": 0,
+                          "etat": "en_vigueur",
+                          "numero_de_role": "27/2901/A",
+                          "partie_adverse": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                            "nom": "Nadia Exemple"
+                          },
+                          "issue": "termine_sans_issue",
+                          "jugements": [
+                            {
+                              "identifiant": "0193f0a1-7c00-7000-8000-000000014009",
+                              "issue": "sans_changement",
+                              "le": "2028-03-06",
+                              "depose_le": "2028-03-20T10:00:00+01:00",
+                              "etat": "en_vigueur",
+                              "pieces": [
+                                "0193f0a1-7c00-7000-8000-000000014008"
+                              ]
+                            }
+                          ],
+                          "litige_d_avant": "0193f0a1-7c00-7000-8000-000000013006",
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000014007"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "l_acp_perd": {
+                    "summary": "Autre cas : l'ACP a attaqué Nadia et perdu. Sur 1 000,00 € de frais, A2 porte 0,00 € et A1 190,48 €",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000016001",
+                          "role": "demandeur",
+                          "objet": "Réclamer des charges impayées",
+                          "montant_centimes": 120000,
+                          "issue": "non_fondee",
+                          "jugements": [
+                            {
+                              "identifiant": "0193f0a1-7c00-7000-8000-000000016004",
+                              "issue": "non_fondee",
+                              "le": "2027-11-22",
+                              "depose_le": "2027-12-01T10:00:00+01:00",
+                              "etat": "en_vigueur",
+                              "pieces": [
+                                "0193f0a1-7c00-7000-8000-000000016003"
+                              ]
+                            }
+                          ],
+                          "numero_de_role": "27/2678/A",
+                          "partie_adverse": {
+                            "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                            "nom": "Nadia Exemple"
+                          },
+                          "pieces": [
+                            "0193f0a1-7c00-7000-8000-000000016002"
+                          ],
+                          "charges": [
+                            "0193f0a1-7c00-7000-8000-000000015001"
+                          ],
+                          "etat": "en_vigueur"
                         }
                       ]
                     }
@@ -13357,7 +13510,6 @@
                           ],
                           "montant_centimes": 0,
                           "etat": "remplace",
-                          "dispenses_des_frais": [],
                           "numero_de_role": "27/2345/A",
                           "partie_adverse": {
                             "personne": "0193f0a1-7c00-7000-8000-000000000002",
@@ -13371,7 +13523,6 @@
                           "objet": "Contester un décompte",
                           "montant_centimes": 0,
                           "etat": "en_vigueur",
-                          "dispenses_des_frais": [],
                           "numero_de_role": "27/2345/A",
                           "partie_adverse": {
                             "personne": "0193f0a1-7c00-7000-8000-000000000002",
@@ -24944,7 +25095,6 @@
                       "objet": "Malfaçon en toiture",
                       "montant_centimes": 1500000,
                       "issue": "en_cours",
-                      "dispenses_des_frais": [],
                       "numero_de_role": "27/1234/A",
                       "etat": "en_vigueur"
                     }
@@ -25328,6 +25478,7 @@
             "quotites",
             "remplacant_different",
             "reprise_absente",
+            "role_different",
             "titre_deja_inscrit",
             "titulaires_differents",
             "vente_pas_confirmee",
@@ -28004,7 +28155,7 @@
               "autre"
             ],
             "example": "travaux_parties_communes",
-            "description": "« information » : un point qui ne se vote pas (G4). « quotites » : le changement voté pour lui-même, à l'unanimité. Si des travaux, une division, une réunion ou une disposition l'exigent, le point prend la nature de cette décision, et sa majorité suffit (3.88 § 3)."
+            "description": "« information » : un point qui ne se vote pas (G4). « quotites » : le changement voté pour lui-même, à l'unanimité. Si des travaux, une division, une réunion ou une disposition l'exigent, le point prend la nature de cette décision, et sa majorité suffit (3.88 § 3). « demolition_motivee » : l'écran montre une ligne sous le champ, sans avertissement. Rien n'est refusé (3.92 § 1er)."
           },
           "personne_concernee": {
             "allOf": [
@@ -28112,7 +28263,7 @@
               "autre"
             ],
             "example": "travaux_parties_communes",
-            "description": "« information » : un point qui ne se vote pas (G4)."
+            "description": "« information » : un point qui ne se vote pas (G4). « demolition_motivee » : l'écran montre une ligne sous le champ, sans avertissement. Rien n'est refusé (3.92 § 1er)."
           },
           "personne_concernee": {
             "allOf": [
@@ -28613,7 +28764,7 @@
               "autre"
             ],
             "example": "travaux_parties_communes",
-            "description": "Un avis. Le syndic fixe la nature du point. « information » : un point qui ne se vote pas (G4)."
+            "description": "Un avis. Le syndic fixe la nature du point. « information » : un point qui ne se vote pas (G4). « demolition_motivee » : l'écran montre une ligne sous le champ, sans avertissement. Rien n'est refusé (3.92 § 1er)."
           },
           "pieces": {
             "type": "array",
@@ -29637,15 +29788,6 @@
             "example": "0193f0a1-7c00-7000-8000-000000000015",
             "description": "Le litige que ce jugement termine : son « issue » change (C14). Accepté aussi s'il était terminé sans jugement : le jugement remplace cette fin, et les deux restent visibles. Sans lui, le jugement ne termine aucun litige (C15)."
           },
-          "dispenses_des_frais": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid",
-              "example": "0193f0a1-7c00-7000-8000-000000000002"
-            },
-            "maxItems": 200
-          },
           "effet": {
             "type": "string",
             "enum": [
@@ -29698,10 +29840,11 @@
             "enum": [
               "fondee",
               "partiellement_fondee",
-              "non_fondee"
+              "non_fondee",
+              "sans_changement"
             ],
             "example": "non_fondee",
-            "description": "Ce que le juge fait de la demande. Va avec « litige » ou « numero_de_role », et avec eux seuls. KoproGo ne la déduit jamais de « effet », ni l'inverse (C15)."
+            "description": "Ce que devient la demande de départ après ce jugement. Une ligne sous le champ : « Répondez pour la demande de départ, celle du premier procès, et non pour l'appel. » Rejetée sans être examinée : « non_fondee ». Acceptée pour une part seulement : « partiellement_fondee ». « sans_changement » : « Ce jugement ne change rien à la demande de départ. » Pour un pourvoi rejeté, une décision cassée ou un recours irrecevable. Le litige est terminé, mais ce n'est pas une issue : la précédente tient, s'il y en a une, et aucune part ne change. Elle vaut un jugement pour le reste. Qui l'inscrit n'a pas à connaître l'issue d'avant, et la réponse n'en dit rien. « issue » va avec « litige » ou « numero_de_role », et avec eux seuls. KoproGo ne la déduit jamais de « effet », ni l'inverse (C15)."
           }
         },
         "description": "Un jugement cite un litige, une décision, ou les deux. Il dit à part l'issue du litige et l'effet sur la décision (A7, C15).",
@@ -29789,7 +29932,6 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "role",
           "partie_adverse",
           "objet",
           "montant_centimes"
@@ -29801,7 +29943,8 @@
               "demandeur",
               "defendeur"
             ],
-            "example": "demandeur"
+            "example": "demandeur",
+            "description": "Le rôle de l'ACP dans la demande de départ, celle du premier procès : « demandeur », l'ACP demande ; « defendeur », elle se défend. L'écran demande : « Qui a fait la demande de départ ? L'ACP, ou l'autre partie ». Il ne change pas en recours, même si l'ACP fait appel. Avec l'issue, il dit qui est dispensé (C14, C15). Exigé sans « litige_d_avant ». Avec lui, il peut manquer : le recours en a le rôle. Envoyé, il est le même, sinon 422 « role_different ». Un rôle inscrit par erreur se corrige avec « remplace », sur le premier litige de la suite."
           },
           "partie_adverse": {
             "allOf": [
@@ -29861,13 +30004,13 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000015",
-            "description": "Le litige mal inscrit que celui-ci corrige, sur la partie adverse par exemple (A2). Les deux restent visibles, seul le second a un effet. La fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces jugements vaut pour lui. Il reprend toutes les charges liées au premier, sauf « charges_retirees ». Un litige déjà remplacé : 409 « etat_change »."
+            "description": "Le litige mal inscrit que celui-ci corrige, sur la partie adverse ou le rôle de l'ACP par exemple (A2). Les deux restent visibles, seul le second a un effet. La fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces jugements vaut pour lui. Il reprend toutes les charges liées au premier, sauf « charges_retirees ». Un litige déjà remplacé : 409 « etat_change »."
           },
           "litige_d_avant": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000015",
-            "description": "Facultatif : le litige que cet appel, cette opposition ou ce pourvoi poursuit. La dernière issue vaut alors pour les parts des deux (C14). Déjà remplacé : 409 « etat_change ». Le litige corrigé lui-même, ou un recours qui en vient : 422 « champ_invalide ». Une charge liée au premier peut l'être aussi à ce recours."
+            "description": "Facultatif : le litige que cet appel, cette opposition ou ce pourvoi poursuit. La dernière issue vaut alors pour toute la suite des recours, et les parts déjà faites se corrigent ; tant que ce recours n'a pas d'issue, la précédente tient (C14). Le recours a le rôle de ce litige, même s'il est corrigé ensuite : un autre rôle envoyé, 422 « role_different ». Inconnu, ou illisible sous ce titre : 404, la même réponse, avant toute comparaison. Déjà remplacé : 409 « etat_change ». Le litige corrigé lui-même, ou un recours qui en vient : 422 « champ_invalide ». Une charge liée au premier peut l'être aussi à ce recours. Sans ce champ, chaque litige garde son issue, pour ses seules charges."
           },
           "charges": {
             "type": "array",
@@ -29906,6 +30049,20 @@
                 "remplace"
               ]
             }
+          },
+          {
+            "if": {
+              "not": {
+                "required": [
+                  "litige_d_avant"
+                ]
+              }
+            },
+            "then": {
+              "required": [
+                "role"
+              ]
+            }
           }
         ]
       },
@@ -29917,7 +30074,6 @@
           "role",
           "objet",
           "montant_centimes",
-          "dispenses_des_frais",
           "etat"
         ],
         "properties": {
@@ -29928,7 +30084,12 @@
           },
           "role": {
             "type": "string",
-            "example": "demandeur"
+            "enum": [
+              "demandeur",
+              "defendeur"
+            ],
+            "example": "demandeur",
+            "description": "Le rôle de l'ACP dans la demande de départ : « demandeur », elle demande ; « defendeur », elle se défend. Un recours qui cite le litige d'avant en a toujours le rôle, même si ce litige est corrigé ensuite (C15)."
           },
           "objet": {
             "type": "string",
@@ -29966,12 +30127,13 @@
             "enum": [
               "en_cours",
               "termine_sans_jugement",
+              "termine_sans_issue",
               "fondee",
               "partiellement_fondee",
               "non_fondee"
             ],
             "example": "en_cours",
-            "description": "Celle de l'acte en vigueur : un jugement, ou une fin sans jugement. « en_cours » s'il n'y en a pas, donc aussi après une fin annulée. Si un recours cite ce litige, la dernière issue par jugement vaut pour les parts des deux ; tant qu'il n'y en a pas, celle-ci tient (C14, C15). Absente d'un litige remplacé."
+            "description": "Où en est la demande de départ, d'après l'acte en vigueur : un jugement, ou une fin sans jugement. « en_cours » s'il n'y en a pas, donc aussi après une fin annulée. « termine_sans_jugement » : désistement ou accord. « termine_sans_issue » : un jugement qui ne change rien à la demande de départ. Il se lit toujours ainsi, qu'il y ait ou non une issue d'avant, et ne dit rien d'un autre litige. Dans une suite de recours, l'issue qui tient est celle du dernier litige qui en a une : elle vaut pour les parts de tous. Ni une fin sans jugement, ni « termine_sans_issue » n'est une issue (C14, C15). Absente d'un litige remplacé."
           },
           "fins": {
             "type": "array",
@@ -29986,14 +30148,6 @@
               "$ref": "#/components/schemas/JugementDeLitige"
             },
             "description": "Les jugements déposés avec ce litige, du plus ancien au plus récent, remplacés compris (A2). Absent s'il n'y en a pas."
-          },
-          "dispenses_des_frais": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid",
-              "example": "0193f0a1-7c00-7000-8000-000000000002"
-            }
           },
           "numero_de_role": {
             "type": "string",
@@ -30059,7 +30213,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000013006",
-            "description": "Le litige que celui-ci poursuit : appel, opposition ou cassation. Absent s'il n'est pas cité."
+            "description": "Le litige que celui-ci poursuit : appel, opposition ou cassation. La dernière issue vaut pour toute la suite des recours (C14). Absent s'il n'est pas cité."
           }
         },
         "x-partie-adverse": [
@@ -30961,7 +31115,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000015",
-            "description": "Le litige dont ce sont les frais, que cette charge le cite ou qu'il la cite. Avant le jugement, chacun y participe. Selon l'issue, une personne dispensée n'en porte aucune part : seules les charges liées à un litige se corrigent (C14, C19). Si ce litige est corrigé, elle suit celui qui le remplace, sauf s'il la retire. Avec un recours : le plus récent. Absent pour la partie adverse, sous tous ses titres, et pour le comptable externe : rien ne dit qu'un lien existe ou a changé (T9, C15)."
+            "description": "Le litige dont ce sont les frais, que cette charge le cite ou qu'il la cite. Avant le jugement, chacun y participe. Ensuite, la partie adverse copropriétaire n'en porte aucune part dans deux cas : elle a fait la demande de départ, totalement fondée ; ou l'ACP l'a faite, totalement non fondée. Fondée en partie, elle participe. Les parts se calculent, aucune dispense ne se saisit ni ne se lit : seules les charges liées à un litige se corrigent (C14, C19). Si ce litige est corrigé, elle suit celui qui le remplace, sauf s'il la retire. Avec un recours : le plus récent. Absent pour la partie adverse, sous tous ses titres, et pour le comptable externe : rien ne dit qu'un lien existe ou a changé (T9, C15)."
           },
           "piece": {
             "type": "string",
@@ -37129,7 +37283,7 @@
       "EcritureCorrective": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Ce qu'une erreur découverte après une clôture change entre les personnes. L'exercice clos reste comme il est : l'écriture s'inscrit dans le plus ancien exercice ouvert, une par exercice clos touché. Le serveur la calcule seul, à la confirmation de l'acte qui corrige, ou à l'inscription du jugement, de celui qui le remplace, ou du litige qui lie ou retire une charge : aucun montant ne s'envoie. Ses lignes font zéro au centime. Seuls les soldes changent : ni la trésorerie, ni le roulement, ni la réserve. Elle ne se modifie ni ne se supprime. Fausse, une autre la corrige et la cite. Si rien ne change, il n'y en a pas (C19). Un copropriétaire n'y voit que ses lignes. L'administratrice ne la lit pas. Pour « issue_d_un_proces », la partie adverse et le comptable externe ne reçoivent ni l'origine, ni les charges liées.",
+        "description": "Ce qu'une erreur découverte après une clôture change entre les personnes. L'exercice clos reste comme il est : l'écriture s'inscrit dans le plus ancien exercice ouvert, une par exercice clos touché. Le serveur la calcule seul, à la confirmation de l'acte qui corrige, ou à l'inscription du jugement, de celui qui le remplace, ou du litige qui en corrige un autre, ou qui lie ou retire une charge : aucun montant ne s'envoie. Ses lignes font zéro au centime. Seuls les soldes changent : ni la trésorerie, ni le roulement, ni la réserve. Elle ne se modifie ni ne se supprime. Fausse, une autre la corrige et la cite. Si rien ne change, il n'y en a pas (C19). Un copropriétaire n'y voit que ses lignes. L'administratrice ne la lit pas. Pour « issue_d_un_proces », la partie adverse et le comptable externe ne reçoivent ni l'origine, ni les charges liées.",
         "required": [
           "exercice",
           "erreur",
@@ -37175,13 +37329,13 @@
               "issue_d_un_proces"
             ],
             "example": "vente_corrigee",
-            "description": "L'erreur d'origine. « issue_d_un_proces » : l'issue est connue ou corrigée après la clôture, ou une charge est liée à un litige déjà jugé, ou ne l'est plus. Seules bougent les parts des charges liées à ce litige (C14, C15)."
+            "description": "L'erreur d'origine. « issue_d_un_proces » : l'issue est connue ou corrigée après la clôture, ou une charge est liée à un litige déjà jugé, ou ne l'est plus, ou un litige déjà jugé est corrigé, sur le rôle de l'ACP ou la partie adverse. Seules bougent les parts des charges liées à ce litige (C14, C15)."
           },
           "origine": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000142",
-            "description": "L'acte qui a fait naître l'écriture : la vente, la correction, l'acte de base, le jugement, ou le litige qui lie ou retire une charge. Toujours présente, sauf, pour « issue_d_un_proces », chez la partie adverse et le comptable externe (C15)."
+            "description": "L'acte qui a fait naître l'écriture : la vente, la correction, l'acte de base, le jugement, ou le litige qui en corrige un autre, ou qui lie ou retire une charge. Toujours présente, sauf, pour « issue_d_un_proces », chez la partie adverse et le comptable externe (C15)."
           },
           "charges": {
             "type": "array",
@@ -38719,9 +38873,11 @@
             "enum": [
               "fondee",
               "partiellement_fondee",
-              "non_fondee"
+              "non_fondee",
+              "sans_changement"
             ],
-            "example": "non_fondee"
+            "example": "non_fondee",
+            "description": "Ce que ce jugement fait de la demande de départ. « sans_changement » : « Ce jugement ne change rien à la demande de départ. » (C15)"
           },
           "le": {
             "type": "string",

@@ -140,12 +140,19 @@ EXEMPLES_EXIGES = {
     },
     "GET /acps/{acp}/titres": {"200 fin_a_confirmer": None, "200 demission_a_confirmer": None},
     # C15 : l'issue et l'effet se disent à part, un litige se corrige, un recours cite le litige d'avant.
-    "POST /acps/{acp}/jugements": {"demande les_deux": None, "demande remplacement": None},
+    "POST /acps/{acp}/jugements": {
+        "demande les_deux": None,
+        "demande remplacement": None,
+        "demande l_acp_perd": None,
+        "demande sans_changement": None,
+    },
     "POST /acps/{acp}/litiges": {
+        "demande l_acp_demande": None,
         "demande litige_corrige": None,
         "demande recours": None,
         "demande charges_citees": None,
         "demande charge_retiree": None,
+        "422 role_different": "regle_non_respectee",
         "422 charge_inconnue": "regle_non_respectee",
         "422 charge_pas_validee": "regle_non_respectee",
         "422 charge_deja_liee": "regle_non_respectee",
@@ -157,7 +164,6 @@ EXEMPLES_EXIGES = {
     "POST /acps/{acp}/assemblees/{assemblee}/presences": {"422 votes_effaces": "regle_non_respectee"},
     "POST /acps/{acp}/assemblees/{assemblee}/points/{point}/vote": {"422 votes_effaces": "regle_non_respectee"},
     "POST /acps/{acp}/assemblees/{assemblee}/proces-verbal": {"422 votes_effaces": "regle_non_respectee"},
-    "GET /acps/{acp}/annonces": {"200 pv_pas_transmis": None},
     # C15 : le lien entre une charge et un litige, et une pièce privée, selon qui lit.
     "GET /acps/{acp}/charges": {
         "200 litige_lie": None,
@@ -165,8 +171,9 @@ EXEMPLES_EXIGES = {
         "200 comptable_externe": None,
     },
     "GET /acps/{acp}/ma-part": {"200 partie_adverse": None, "200 litige_lie": None},
-    "GET /acps/{acp}/litiges": {"200 litige_corrige": None, "200 recours": None},
+    "GET /acps/{acp}/litiges": {"200 litige_corrige": None, "200 recours": None, "200 l_acp_perd": None},
     "GET /acps/{acp}/annonces": {
+        "200 pv_pas_transmis": None,
         "200 conseil": None,
         "200 coproprietaire": None,
         "200 remboursement": None,
@@ -445,7 +452,7 @@ SENSIBLES_EN_PARTIE = {
 # C15 : la même phrase pour tous les gestes refusés au syndic partie adverse, et l'ordre des refus.
 PARTIE_ADVERSE = "Vous êtes partie adverse de ce litige. Un autre syndic en fonction peut faire ce geste."
 ORDRE_DES_REFUS = {
-    "POST /acps/{acp}/litiges": ("titre", "droit de lire", "partie adverse", "code récent", "charges"),
+    "POST /acps/{acp}/litiges": ("titre", "droit de lire", "partie adverse", "code récent", "le rôle", "charges"),
     "POST /acps/{acp}/charges": ("titre", "droit de lire", "partie adverse", "reste"),
 }
 # Un geste sur une fiche change le courriel ou l'adresse, et rien d'autre (A5).
@@ -487,8 +494,15 @@ AVEC_PIECE_RESERVEE = ("Charge", "Part", "Mouvement")
 REFUS_DE_PIECE = {"titre_insuffisant", "lecture_finie"}
 # Ce que la preuve montre d'une entrée, et rien d'autre (A1).
 ENTREES_DE_LA_PREUVE = {"EntreePreuve": {"rang", "le", "empreinte"}, "PremiereRupture": {"rang", "le"}}
-# C15 : ce que le juge fait de la demande, et ce qu'il fait d'une décision. L'un ne se déduit pas de l'autre.
+# C15 : ce que devient la demande de départ, et ce que le juge fait d'une décision. L'un ne se déduit pas de l'autre.
 ISSUES = {"fondee", "partiellement_fondee", "non_fondee"}
+# La quatrième réponse termine le litige sans lui donner d'issue : il se lit toujours « termine_sans_issue ».
+REPONSES = ISSUES | {"sans_changement"}
+ISSUES_PAR_SCHEMA = {
+    "JugementDemande": REPONSES,
+    "JugementDeLitige": REPONSES,
+    "Litige": ISSUES | {"en_cours", "termine_sans_jugement", "termine_sans_issue"},
+}
 EFFETS = {"annule", "reforme", "decide"}
 # Le seul endroit où l'administratrice lit une annonce, née de son geste (S4).
 A_POSTER = ("POST /personnes", "200")
@@ -940,8 +954,18 @@ def litiges_mal_dits(api):
         schema = schemas.get(nom, {"properties": {}})
         if autres := sorted(c for c in schema["properties"] if "piece" in c and c not in {*caches, *dites}):
             yield f"schéma {nom} : {', '.join(autres)} : une pièce hors de « x-partie-adverse » (C15)"
-    demande = schemas["JugementDemande"]["properties"]
-    if set(demande.get("issue", {}).get("enum", ())) != ISSUES or set(demande["effet"]["enum"]) != EFFETS:
+    for nom, attendues in ISSUES_PAR_SCHEMA.items():
+        if set(schemas[nom]["properties"].get("issue", {}).get("enum", ())) != attendues:
+            yield f"schéma {nom} : « issue » : {', '.join(sorted(attendues))} (C15)"
+    for nom in ("LitigeDemande", "Litige"):
+        role = schemas[nom]["properties"]["role"]
+        dit = "demande de départ" in role.get("description", "")
+        if not dit or set(role.get("enum", ())) != {"demandeur", "defendeur"}:
+            yield f"schéma {nom} : « role » : celui de l'ACP dans la demande de départ, l'un des deux (C15)"
+    for nom, schema in schemas.items():
+        if any(c.startswith("dispens") for c in schema.get("properties", {})):
+            yield f"schéma {nom} : la dispense se calcule, elle ne se saisit pas et ne se lit pas (C14)"
+    if set(schemas["JugementDemande"]["properties"]["effet"]["enum"]) != EFFETS:
         yield "schéma JugementDemande : l'issue du litige et l'effet sur la décision se disent à part (C15)"
     for ou, x in objets_des_exemples(api):
         if "montant_centimes" in x and x.get("etat") == "en_vigueur" and "issue" not in x:
@@ -954,6 +978,8 @@ def litiges_mal_dits(api):
         if len(gardes) > 1:
             yield f"{ou} : litige : deux actes en vigueur y mettent fin (C15)"
         attendue = gardes[0].get("issue", "termine_sans_jugement") if gardes else "en_cours"
+        if attendue == "sans_changement":
+            attendue = "termine_sans_issue"
         if x["issue"] != attendue:
             yield f"{ou} : litige : issue {x['issue']}, {attendue} attendue (C15)"
         for a in actes.values():
@@ -974,8 +1000,10 @@ def litiges_mal_dits(api):
     exemples = {n: e["value"]["elements"] for n, e in lecture.get("examples", {}).items()}
     if "partie_adverse" not in exemples:
         yield "GET /acps/{acp}/litiges : la lecture par la partie adverse n'est pas montrée (C15)"
+    if not any(x.get("issue") == "termine_sans_issue" for elements in exemples.values() for x in elements):
+        yield "GET /acps/{acp}/litiges : un litige terminé sans issue se montre (C15)"
     for nom, elements in exemples.items():
-        connus = {x["identifiant"] for x in elements}
+        connus = {x["identifiant"]: x for x in elements}
         for x in elements:
             if (x["etat"] == "remplace") != (x.get("remplace_par") in connus):
                 yield f"litiges, {nom} : le litige corrigé et celui qui le corrige se lisent tous les deux (A2)"
@@ -984,6 +1012,9 @@ def litiges_mal_dits(api):
                 yield f"litiges, {nom} : un litige corrigé n'a plus d'effet : {', '.join(en_trop)} (C15)"
             if x.get("litige_d_avant", x["identifiant"]) not in connus:
                 yield f"litiges, {nom} : le recours cite un litige qui se lit (C15)"
+            avant = connus.get(x.get("litige_d_avant"), x)
+            if x["role"] != connus.get(avant.get("remplace_par"), avant)["role"]:
+                yield f"litiges, {nom} : le recours garde le rôle du litige d'avant, même corrigé (C15)"
             for objet in (x, *x.get("fins", []), *x.get("jugements", [])):
                 dits = sorted({"avertissements", "charges", "mentions", "pieces"} & set(objet))
                 if nom == "partie_adverse" and dits:

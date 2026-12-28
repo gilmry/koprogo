@@ -2378,6 +2378,11 @@ class Conception(unittest.TestCase):
                     change()
                     self.vu(self.exemples(), attendu)
         self.setUp()
+        op = self.op("POST /acps/{acp}/litiges")
+        self.assertIn("code récent, le rôle, puis", op["description"])
+        op["description"] = op["description"].replace("code récent, le rôle, puis", "code récent, puis")
+        self.vu(self.exemples(), "l'ordre des refus : ")
+        self.setUp()
         autre = self.modele.replace("Vous êtes partie", "Vous êtes, partie")
         self.vu(list(v.partie_adverse_mal_refusee(self.api, autre)), "la phrase n'est plus celle du modèle")
 
@@ -2751,6 +2756,17 @@ class Conception(unittest.TestCase):
         recours = lambda x: "litige_d_avant" in x  # noqa: E731
         schemas = lambda: self.api["components"]["schemas"]  # noqa: E731
         lecture = lambda: self.api["paths"][route]["get"]["responses"]["200"]  # noqa: E731
+        issue = lambda nom: schemas()[nom]["properties"]["issue"]["enum"]  # noqa: E731
+        role = lambda nom: schemas()[nom]["properties"]["role"]  # noqa: E731
+        dispense = lambda nom: schemas()[nom]["properties"].update(dispenses={"type": "array"})  # noqa: E731
+
+        def corrige_d_avant(autre):
+            """Le litige d'avant est remplacé : le recours suit le rôle du second."""
+            elements = lecture()["content"]["application/json"]["examples"]["recours"]["value"]["elements"]
+            premier = next(x for x in elements if "litige_d_avant" not in x)
+            elements.append({**premier, "identifiant": "second", "role": autre})
+            premier.update(etat="remplace", remplace_par="second")
+
         for change, attendu in (
             (lambda: litige("conseil").update(issue="en_cours"), "issue en_cours, termine_sans_jugement attendue"),
             (lambda: acte("fins", "en_vigueur").update(etat="annule"), "l'acte annulé dit quand"),
@@ -2779,6 +2795,26 @@ class Conception(unittest.TestCase):
                 "l'issue du litige et l'effet sur la décision se disent à part",
             ),
             (lambda: schemas()["Litige"]["required"].append("pieces"), "son absence se verrait"),
+            (lambda: issue("JugementDemande").remove("sans_changement"), "schéma JugementDemande : « issue »"),
+            (lambda: issue("JugementDeLitige").remove("sans_changement"), "schéma JugementDeLitige : « issue »"),
+            (lambda: issue("Litige").remove("termine_sans_issue"), "schéma Litige : « issue »"),
+            (lambda: issue("Litige").append("sans_changement"), "schéma Litige : « issue »"),
+            (lambda: role("LitigeDemande").pop("description"), "schéma LitigeDemande : « role »"),
+            (lambda: role("Litige").pop("description"), "schéma Litige : « role »"),
+            (lambda: role("Litige").pop("enum"), "schéma Litige : « role »"),
+            (lambda: dispense("JugementDemande"), "schéma JugementDemande : la dispense se calcule"),
+            (lambda: dispense("Litige"), "schéma Litige : la dispense se calcule"),
+            (lambda: litige("recours", recours).update(role="demandeur"), "le recours garde le rôle"),
+            (lambda: corrige_d_avant("demandeur"), "le recours garde le rôle"),
+            (
+                lambda: litige("recours_sans_changement", recours).update(issue="non_fondee"),
+                "issue non_fondee, termine_sans_issue attendue",
+            ),
+            (
+                lambda: litige("recours_sans_changement", recours).update(issue="termine_sans_jugement"),
+                "issue termine_sans_jugement, termine_sans_issue attendue",
+            ),
+            (lambda: lecture()["content"]["application/json"]["examples"].pop("recours_sans_changement"), "se montre"),
             (
                 lambda: schemas()["FinDeLitige"]["properties"].update(nombre_de_pieces={"type": "integer"}),
                 "nombre_de_pieces : une pièce hors",
@@ -2907,6 +2943,9 @@ class Conception(unittest.TestCase):
             (litige, {**base, "charges": []}, False),
             (litige, {**base, "charges": [un, un]}, False),
             (litige, {**base, "charges_retirees": [un]}, False),
+            (litige, {**base, "litige_d_avant": un}, True),
+            (litige, {**{k: x for k, x in base.items() if k != "role"}, "litige_d_avant": un}, True),
+            (litige, {k: x for k, x in base.items() if k != "role"}, False),
             (litige, {**base, "charges_retirees": [un], "remplace": un}, True),
             (litige, {k: x for k, x in base.items() if k != "decisions_attaquees"}, True),
             (litige, {**base, "decisions_attaquees": [un, piece["piece"]]}, True),
