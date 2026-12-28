@@ -1032,18 +1032,25 @@ s'ajoute dans l'exercice ouvert (C19).
         son tour. Le terme ordinaire vaut s'il est plus tard. Ce mois est un choix, sans source.
       - **Litige corrigé.** Le second prend la place du premier, à la date du premier. S'il vise cette
         assemblée pour la première fois, il compte à sa propre date.
-      - **Litige corrigé qui ne vise plus cette assemblée.** Il compte, pour elle, comme fini le jour du remplacement :
-        les votes et la trace restent un mois après ce jour, ou jusqu'au terme ordinaire s'il est plus tard. Un nouveau
-        remplacement qui vise de nouveau l'assemblée pendant ce mois les retient encore. Remplacer un litige n'efface
-        donc jamais rien sur-le-champ.
+      - **Litige corrigé qui ne vise plus cette assemblée.** Encore en cours, il compte, pour elle, comme fini le jour du
+        remplacement : les votes et la trace restent un mois après ce jour, ou jusqu'au terme ordinaire s'il est plus
+        tard. Un nouveau remplacement qui vise de nouveau l'assemblée pendant ce mois les retient encore. Remplacer un
+        litige n'efface donc jamais rien sur-le-champ.
         - **Exemple.** PV transmis le 2 avril 2027, litige inscrit le 1er août, remplacé le 1er septembre par un litige
           qui ne vise plus l'assemblée : gardés jusqu'au 1er octobre 2027 compris, effacés le 2. Remplacé de nouveau le
           20 septembre par un litige qui la vise : ils restent. Le 2 octobre : trop tard, rien ne revient.
+      - **Litige déjà fini, puis corrigé.** Il garde la date d'inscription de sa fin, que le second vise encore
+        l'assemblée ou non. Le mois déjà ouvert court jusqu'au bout, et ne repart pas.
+        - **Exemple.** Fin inscrite le 10 janvier 2028, litige remplacé le 20 : gardés jusqu'au 10 février compris,
+          effacés le 11.
     - **Un mois avant les douze mois**, sans PV transmis, la personne qui tient la séance est prévenue : ici, le 12
       février 2028, par l'annonce « Procès-verbal pas transmis » ([§ 9](#ce-que-disent-les-annonces)). Rien n'est bloqué.
       Si un litige les retient, il n'y a rien à prévenir. Inscrit après l'annonce, ce litige la retire de la tête.
-      - **Litige fini plus de douze mois après l'assemblée**, sans PV transmis : l'annonce part aussitôt, avec le nouveau
-        jour. Fin inscrite le 1er mai 2028 : gardés jusqu'au 1er juin 2028 compris, l'annonce dit le 2 juin.
+      - **Litige qui cesse de retenir les votes**, sans PV transmis : sa fin est inscrite, ou il est corrigé et ne vise plus
+        l'assemblée, et aucun autre litige ne les retient. S'il reste ce jour-là un mois ou moins avant l'effacement,
+        l'annonce part aussitôt, avec le nouveau jour. S'il reste plus d'un mois, elle part un mois avant, comme ci-dessus.
+        - **Exemples.** Fin inscrite le 1er mars 2028 : gardés jusqu'au 1er avril compris, l'annonce part le 1er mars et
+          dit le 2 avril. Fin inscrite le 1er mai 2028 : gardés jusqu'au 1er juin 2028 compris, l'annonce dit le 2 juin.
       - **Qui la reçoit** : elle seule. Si elle n'a plus de titre ce jour-là, le syndic en fonction, à défaut
         l'administrateur. L'annonce ne dit aucun vote et n'ouvre aucune lecture.
     - **Qui lit d'ici là** : personne de plus. La personne qui tient la séance, jusqu'au PV transmis. Ensuite, chacun son
