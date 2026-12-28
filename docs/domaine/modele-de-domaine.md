@@ -548,8 +548,8 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
   - **Code de moins de quinze minutes** : exigé pour chaque geste sensible. La liste du PRD (FR-003)
     fait foi. L'inscription simple d'une personne n'en est pas un. En font aussi partie : constater une
     vente, un autre transfert ou une correction, dire un constat sans suite, clore un titre, valider un
-    acte de base, inscrire le mandataire d'un lot et demander l'effacement de ses données. (Décidé par
-    délégation du PO)
+    acte de base, inscrire le mandataire d'un lot, remplacer un litige (C15) et demander l'effacement de
+    ses données. (Décidé par délégation du PO)
   - **Tout courriel saisi par l'administrateur est « à confirmer » jusqu'à l'usage de son lien
     d'activation**, à l'inscription comme après. D'ici là, la fiche compte comme sans courriel : seuls
     le lien et son renvoi partent à cette adresse, le reste part sur papier (G2, S4). Un syndic
@@ -968,7 +968,8 @@ s'ajoute dans l'exercice ouvert (C19).
   relit les votes qu'elle a notés, jusqu'au PV transmis. Ensuite, le produit montre à tous ce
   que dit le PV, et rien de plus. (Décidé par délégation du PO) Chacun relit alors, en plus, le
   vote noté à son nom, et lui seul. Personne d'autre ne le lit, même en dépannage. (Décidé par
-  délégation du PO, à confirmer par un juriste)
+  délégation du PO, à confirmer par un juriste) Cette lecture finit quand les bulletins s'effacent
+  (G17). (Décidé par délégation du PO)
 - **G13.** Le PV est signé en fin de séance par le président, le secrétaire et les
   copropriétaires encore présents, puis transmis à tous sous trente jours.
   (Loi, 3.87 §§ 10 et 12)
@@ -996,8 +997,9 @@ s'ajoute dans l'exercice ouvert (C19).
     et les votes qui prennent ou perdent la mention. La personne qui tient la séance confirme ensuite. La présence
     se corrige à
     nouveau jusqu'au dépôt du PV signé. (Décidé par délégation du PO)
-  - **Si le quorum revient.** Les bulletins notés sont gardés dans tous les cas. Le quorum revenu, la mention
-    « sans quorum » disparaît, et la trace la garde. (Décidé par délégation du PO, à confirmer par un juriste)
+  - **Si le quorum revient.** Les bulletins notés sont gardés, avec ou sans quorum, jusqu'à leur fin, ci-dessous. Le
+    quorum revenu, la mention « sans quorum » disparaît, et la trace la garde. (Décidé par délégation du PO,
+    à confirmer par un juriste)
   - **Corriger une heure** d'arrivée ou de départ suit le même chemin, avec un motif. Chaque vote se recalcule
     avec ceux qui étaient là à ce moment. Le bulletin d'une personne qui n'y était pas ne compte plus. Une
     personne qui y était, sans bulletin noté, n'a pas voté : son bulletin peut encore se noter. (Décidé par
@@ -1005,6 +1007,40 @@ s'ajoute dans l'exercice ouvert (C19).
   - **Ce qui reste.** Une présence, une heure ou un vote corrigé garde l'ancienne valeur, avec le motif, le
     jour et l'auteur. Pour un vote, c'est l'ancien résultat. La personne qui tient la séance les relit
     jusqu'au PV transmis. Ensuite, chacun lit ce que dit le PV (G12). (Décidé par délégation du PO)
+  - **Fin des bulletins et de la trace de séance.** La trace de séance est ce qui nomme quelqu'un sans être au PV : heures
+    d'arrivée et de départ, valeur d'avant une correction, motif, auteur. (Décidé par délégation du PO, comme tout ce
+    point, à confirmer par l'ASBL et un juriste : questions 19 et 61)
+    - **Quand.** Les deux s'effacent cinq mois après l'assemblée. Si le PV est transmis plus tard, ils s'effacent à sa
+      transmission. Sans PV transmis, ils s'effacent au plus tard douze mois après l'assemblée.
+      Si le jour manque dans le mois d'arrivée, c'est le dernier jour de ce mois.
+    - **Pourquoi.** Une décision s'attaque pendant quatre mois. (Loi, 3.92 § 3) Le mois de plus et les douze mois sont
+      des choix, sans source. Un PV en retard peut encore se tirer des votes.
+    - **Exemples**, assemblée du 12 mars 2027 :
+
+      | PV | Bulletins et trace gardés | Effacés |
+      |---|---|---|
+      | Transmis le 2 avril 2027 | jusqu'au 12 août 2027 compris | le 13 août 2027 |
+      | Transmis le 8 octobre 2027 | jusqu'à la transmission | le 8 octobre 2027 |
+      | Jamais transmis | jusqu'au 12 mars 2028 compris | le 13 mars 2028 |
+
+    - **Litige.** Un litige inscrit avant l'effacement, et qui attaque une décision de cette assemblée (C15), les retient
+      jusqu'à sa fin, recours compris, même au-delà des douze mois. Un litige contre une autre assemblée, ou inscrit
+      après, est sans effet : rien ne revient.
+      - **Dernier jour.** PV transmis le 2 avril : inscrit le 12 août 2027, le litige les retient. Inscrit le 13, non.
+      - **Fin du litige.** Ils restent encore un mois après l'inscription du jugement ou de la fin sans jugement, le temps
+        d'inscrire un recours. Un recours inscrit pendant ce mois, qui cite ce litige ou la même décision, les retient à
+        son tour. Le terme ordinaire vaut s'il est plus tard. Ce mois est un choix, sans source.
+      - **Litige corrigé.** Le second prend la place du premier, à la date du premier. S'il ne vise plus cette assemblée,
+        il ne retient plus rien : si le terme est passé, l'effacement a lieu le jour même, et rien ne revient. S'il la
+        vise pour la première fois, il compte à sa propre date.
+    - **Un mois avant les douze mois**, sans PV transmis, la personne qui tient la séance est prévenue : ici, le 12
+      février 2028. C'est un avertissement, rien n'est bloqué. Si un litige les retient, il n'y a rien à prévenir.
+    - **Qui lit d'ici là** : personne de plus. La personne qui tient la séance, jusqu'au PV transmis. Ensuite, chacun son
+      seul vote (G12). Si le PV part après cinq mois sans litige, plus personne ne relit son vote dans KoproGo.
+    - **Ce qui reste** : le PV et le résultat de chaque vote. Sans bulletins, une erreur de séance ne se corrige plus, et
+      un PV ne se tire plus des votes (cas 4).
+    - **Hors de l'acte.** Ils n'entrent dans le contenu haché d'aucun acte : les effacer ne change aucun acte validé
+      (A1) et ne rompt aucune preuve. Effacés, ils ne reviennent pas, ni dans une lecture à une date passée (A4).
   - **PV déjà rédigé.** Une correction, avant la signature, périme le PV rédigé. Il se rédige de nouveau, puis se
     signe : une signature donnée sur l'ancien texte ne compte pas pour le nouveau. Le PV signé
     sur l'ancien texte est refusé au dépôt, jusqu'à la signature du bon texte (cas 4). (PO, 2026-12-27) Une fois le
@@ -1487,18 +1523,18 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     clos. (Décidé par délégation du PO, à confirmer par un comptable)
     - **Charge encodée après le litige** : elle le cite elle-même, à l'encodage. Une fois validée, sa citation ne change
       plus (A1).
-      - **Qui ne lit pas les litiges ne peut pas en citer un.** Le comptable externe encode donc sans citation (T4 bis,
-        T9). (Déduit de T9 et C15) Une fois la charge validée, le syndic la lie par le litige, comme ci-dessous. (Décidé
-        par délégation du PO)
+      - **Qui ne lit pas les litiges ne peut pas en citer un.** Le droit de les lire se juge sous le titre utilisé (T3).
+        En 0.1.0, ni le comptable externe, ni un délégué ne les lit : ils encodent donc sans citation (T4 bis, T9). Une
+        citation reçoit la réponse d'un litige inconnu. (Déduit de T3, T9 et C15) Seul un syndic cite un litige. Une
+        fois la charge validée, il la lie par le litige, comme ci-dessous. (Décidé par délégation du PO)
       - **Avant la validation**, aucun geste ne change un brouillon de charge. Le syndic peut l'annuler, puis encoder
         lui-même la charge avec sa citation. (Déduit de A2)
       - **Qui est partie adverse d'un litige ne le cite pas** en encodant, quel que soit son titre, délégation comprise.
-        Cela vaut pour le représentant d'une société citée, et pour les délégués d'un syndic partie adverse (T5). Refus
-        (cas 5). La charge s'encode sans citation ; un syndic en fonction qui n'est pas partie adverse la lie ensuite par
-        le litige. (Décidé par délégation du PO)
-        - **Phrase** : pour le syndic, celle de C15. Pour toute autre personne : « Vous ne pouvez pas citer ce litige. Un
-          syndic en fonction peut lier la charge ensuite. » Qui ne lit pas les litiges reçoit toujours la réponse d'un
-          litige inconnu, même partie adverse. (Décidé par délégation du PO)
+        Cela vaut pour le représentant d'une société citée, et pour les délégués d'un syndic partie adverse (T5). La
+        charge s'encode sans citation ; un syndic en fonction qui n'est pas partie adverse la lie ensuite par le litige.
+        (Décidé par délégation du PO)
+        - **Réponse.** Le syndic partie adverse est refusé (cas 5), avec la phrase de C15. Tous les autres reçoivent la
+          réponse d'un litige inconnu, partie adverse ou non. (Décidé par délégation du PO)
     - **Charge validée avant le litige, ou sans le citer** : c'est le litige qui la cite, à son inscription ou à son
       remplacement. Elle peut être payée ou non,
       dans un exercice ouvert ou clos. Ni la charge, ni son montant, ni son paiement ne changent (A1, A2).
@@ -1551,6 +1587,12 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces jugements vaut pour lui.
     Qui peut inscrire un litige peut le corriger, sauf le syndic qui en est partie adverse, ci-dessous. (Décidé par
     délégation du PO)
+    - **Code récent.** Remplacer un litige est un geste sensible : il demande un code du second facteur de moins de quinze
+      minutes (A5), aussi quand on ajoute ou retire une charge (C14). Inscrire un litige, sa fin ou un jugement ne demande
+      rien de plus. (Décidé par délégation du PO)
+  - **Décision attaquée.** Un litige qui attaque une décision de l'assemblée la cite, ou les cite s'il y en a plusieurs.
+    Ne pas la citer n'empêche rien : une ligne sous le champ dit que les votes de cette assemblée ne seront pas retenus
+    (G17). La citer n'annule rien : seul un jugement le fait (A7). (Déduit de G17)
   - **Qui est partie adverse.** La personne que le litige cite, et le représentant d'une société citée. Un cotitulaire ne
     l'est que s'il est cité. (Décidé par délégation du PO)
     - **La citer.** L'écran propose d'abord les participants connus de l'ACP. Un nom libre qui ressemble à l'un d'eux donne
@@ -1562,7 +1604,8 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       adverse de ce litige. Un autre syndic en fonction peut faire ce geste. » (Décidé par délégation du PO)
     - **Qui fait ces gestes** : un autre syndic en fonction, provisoire adjoint compris (M4), ou nommé par un juge, dans
       sa mission (M8, M15). (Décidé par délégation du PO)
-    - **Ses délégués** n'ont pas plus que lui : la citation à l'encodage leur est refusée aussi (C14). (Déduit de T5)
+    - **Ses délégués** n'ont pas plus que lui : ils ne citent aucun litige en encodant, et reçoivent la réponse d'un
+      litige inconnu (C14). (Déduit de T5)
     - **Litige corrigé.** Le refus vaut si le premier litige ou le second le cite. Pour informer l'ACP d'un procès qui le
       cite, il inscrit un nouveau litige, sans charge. Si un autre syndic corrige un litige et l'y cite, les liens déjà
       faits restent, et la règle vaut pour ses gestes suivants. (Décidé par délégation du PO)
@@ -2338,10 +2381,11 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
 18. Citer les copropriétaires par un identifiant suffit-il dans un acte ? (A5)
     - **C.** Il s'agit de nommer ou non une personne dans un acte gardé. La validité de l'acte est en B.
     - **Aide.** Rien trouvé. Le PV, lui, demande des noms (3.87 § 10).
-19. Peut-on garder et montrer à chacun le vote noté à son nom, après la transmission du PV ?
-    Combien de temps ? (G12, A5)
+19. Une fois le PV transmis, peut-on garder le vote noté au nom de chacun, et le montrer à cette seule personne ? Il
+    s'efface avec les bulletins, en général cinq mois après l'assemblée : cela convient-il ? (G12, G17, A5)
     - **C.** C'est une donnée personnelle, et une durée de garde.
-    - **Aide.** La loi ne demande que les votes contre et les abstentions (3.87 § 10). Durée : rien trouvé.
+    - **Aide.** La loi ne demande que les votes contre et les abstentions (3.87 § 10). Une décision s'attaque pendant
+      quatre mois (3.92 § 3). Durée de garde des bulletins : rien trouvé.
 20. Un copropriétaire qui doit plusieurs sommes peut-il choisir celle que son paiement
     éteint ? (C19)
     - **B.** La dette éteinte change ce que la personne doit encore.
@@ -2493,6 +2537,8 @@ La loi répond à qui convoque sans syndic (M7). Voici les autres questions, ave
       des données) ; ce cas précis : rien trouvé.
     - **Cas à trancher aussi** : un syndic déjà sortant décède avant la remise, ou la société est dissoute avant elle.
       Aucun geste ne l'inscrit : la remise reste attendue. Pour la société, l'effacement de qui la représentait aussi.
+      Proposé : ne plus attendre de remise d'un sortant décédé ou d'une société dissoute ; aucun geste ne le permet en
+      0.1.0.
 52. L'assemblée a voté un changement des quotités ou de la répartition des charges, et l'acte authentique manque
     encore. Sur quoi appeler les fonds : l'acte inscrit, ou la décision ? (B2)
     - **B.** Elle dit ce que chacun doit.
@@ -2541,13 +2587,18 @@ personne qui
     - **C.** C'est un devoir envers la personne.
     - **Aide.** Délai : un mois au plus (RGPD, article 14, § 3). Le moyen attend le PO (P-1), les textes et la remise du
       papier attendent l'ASBL (DPO-13).
-61. Combien de temps garder la fiche d'une personne qui n'a plus de titre, les annonces, la trace des lectures, et les
-    observations des occupants ? Les effacer d'office ? (A5, S4, B9, G21)
+61. Combien de temps garder la fiche d'une personne qui n'a plus de titre, les annonces et la trace des lectures ? Les
+    effacer d'office ? Et les fins déjà choisies, ci-dessous, conviennent-elles ? (A5, S4, B9, G12, G17, G21)
     - **C.** C'est une durée de garde.
-    - **Aide.** Aucune durée légale trouvée. La fiche des données personnelles propose cinq ans au plus. Elle
-      attend le PO (P-3) et l'ASBL (DPO-10). Pour les observations, l'effacement a lieu
-      quand le PV est transmis, ou au plus tard quatre mois après l'assemblée : décidé par délégation du PO (G21). Ces
-      deux moments conviennent-ils ? L'ASBL et un juriste répondent.
+    - **Aide.** Aucune durée légale trouvée. Pour les trois premières, la fiche des données personnelles propose cinq ans
+      au plus. Elle attend le PO (P-3) et l'ASBL (DPO-10).
+    - **Observations des occupants.** Elles s'effacent quand le PV est transmis, ou quatre mois au plus après l'assemblée,
+      même si un litige est ouvert. (Décidé par délégation du PO, G21)
+    - **Bulletins et trace de séance.** Ils s'effacent cinq mois après l'assemblée, ou quand le PV est transmis s'il l'est
+      plus tard, et douze mois au plus après l'assemblée. Un litige qui attaque une de ses décisions les retient jusqu'à
+      sa fin, plus un mois pour un recours. (Décidé par délégation du PO, G17) Quatre mois viennent de la loi (3.92
+      § 3) ; le reste est un choix, sans source.
+    - L'ASBL et un juriste répondent.
 62. Que deviennent les données d'une ACP qui quitte KoproGo, qui se dissout, ou si le service s'arrête ? (B10)
     - **C.** Rendre et effacer les données est un devoir de qui les traite pour l'ACP.
     - **Aide.** Rendre ou effacer, au choix de l'ACP, sauf garde légale (RGPD, article 28, § 3, g). Livres d'une ACP
