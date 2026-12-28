@@ -1890,6 +1890,14 @@ note = "Un rôle corrigé après la clôture n'écrirait rien pour la charge ré
 test_prevu = "role_corrige_ecrit_la_correction"
 
 [[mutant]]
+id = "M-R-C19-12"
+protege = "R-C19"
+attendu = "prévu"
+story = "6.39"
+note = "L'écriture corrective naîtrait dès l'inscription d'un jugement qui attend un accord. Tue : inscrit le 10 mars 2028, exercice 2027 clos le 15, accord le 24, aucune écriture le 23, une seule le 24, Bruno passe de 190,00 € à 0,00 €."
+test_prevu = "correction_au_jour_de_l_accord"
+
+[[mutant]]
 id = "M-R-C20-1"
 protege = "R-C20"
 attendu = "prévu"
@@ -2080,6 +2088,30 @@ attendu = "prévu"
 story = "3.16"
 note = "Un document garderait l'en-tête de celui produit juste avant. Tue : deux ACP dans la même file, chaque document porte le nom légal et le numéro de la sienne."
 test_prevu = "numero_sur_chaque_document"
+
+[[mutant]]
+id = "M-R-C12-1"
+protege = "R-C12"
+attendu = "prévu"
+story = "5.2"
+note = "Un devis unique sans motif serait refusé. Tue : un seul devis au-dessus du seuil, sans motif, inscrit après l'avertissement, et Nadia lit « motif non donné »."
+test_prevu = "devis_unique_sans_motif_inscrit"
+
+[[mutant]]
+id = "M-R-C12-2"
+protege = "R-C12"
+attendu = "prévu"
+story = "5.2"
+note = "Un devis unique sans motif s'inscrirait sans avertissement. Tue : premier envoi, 409 `avertissement_a_lire`, et rien n'est écrit."
+test_prevu = "devis_unique_sans_motif_inscrit"
+
+[[mutant]]
+id = "M-R-C12-3"
+protege = "R-C12"
+attendu = "prévu"
+story = "5.2"
+note = "Un motif ajouté après coup effacerait la mention « motif non donné ». Tue : motif envoyé sur le contrat inscrit, refusé, la mention reste ; seul un nouveau contrat le remplace."
+test_prevu = "mention_sans_motif_ne_s_efface_pas"
 
 
 # ---- Titres et mandats
@@ -2442,6 +2474,140 @@ note = "L'empreinte de l'avertissement ne compterait pas les autres titres de sy
 test_prevu = "acp_sans_syndic_dite"
 
 [[mutant]]
+id = "M-R-T10-26"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "La lettre s'ouvrirait à toute administratrice, même à qui a préparé la fin. Tue : Sofia a préparé la fin sans avoir déposé la lettre, 404 ; Rosa, qui peut confirmer, l'ouvre."
+cwe = ["CWE-863"]
+test_prevu = "lettre_lue_par_qui_confirme"
+
+[[mutant]]
+id = "M-R-T10-27"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "Seule la personne qui a préparé serait écartée de la lecture. Tue : une administratrice qui représente le syndic en place, puis une autre qui a tenu la séance, 404 chacune."
+cwe = ["CWE-863"]
+test_prevu = "lettre_lue_par_qui_confirme"
+
+[[mutant]]
+id = "M-R-T10-28"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "Pouvoir confirmer une fin ouvrirait tout le dossier. Tue : une autre pièce privée du dossier, 404 pour Rosa ; la lettre, ouverte."
+cwe = ["CWE-863"]
+test_prevu = "lettre_lue_par_qui_confirme"
+
+[[mutant]]
+id = "M-R-T10-29"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "Toute pièce citée par la fin préparée s'ouvrirait, sans regarder ce qu'elle est. Tue : lettre faite pour un litige, 404, et la fin préparée rend `piece_reservee`."
+cwe = ["CWE-863"]
+test_prevu = "lettre_lue_par_qui_confirme"
+
+[[mutant]]
+id = "M-R-T10-30"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "L'acte de décès resterait fermé à qui confirme : seule la lettre de démission s'ouvrirait. Tue : décès de Bruno, acte déposé par Sofia, Rosa l'ouvre."
+test_prevu = "lettre_lue_par_qui_confirme"
+
+[[mutant]]
+id = "M-R-T10-31"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "La lettre s'ouvrirait au conseil. Tue : fin préparée, Paul, du conseil, demande la lettre, refusé ; il lit « Cette pièce est privée. Votre titre ne l'ouvre pas. »."
+cwe = ["CWE-863"]
+test_prevu = "lettre_lue_par_qui_confirme"
+
+[[mutant]]
+id = "M-R-T10-32"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "La lettre resterait ouverte jusqu'au dernier jour du mandat. Tue : confirmée le 7 mai 2027 pour le 30 juin, Rosa la demande ce 7 mai, 404."
+cwe = ["CWE-863"]
+test_prevu = "lettre_fermee_a_la_confirmation"
+
+[[mutant]]
+id = "M-R-T10-33"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "La confirmation ne fermerait la lettre qu'à la personne qui l'a donnée. Tue : deux administratrices peuvent confirmer, l'une confirme, l'autre demande la lettre, 404."
+cwe = ["CWE-863"]
+test_prevu = "lettre_fermee_a_la_confirmation"
+
+[[mutant]]
+id = "M-R-T10-34"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "La lettre d'une fin remplacée resterait ouverte. Tue : autre préparation le 6 mai avec une autre lettre, la première 404 pour Rosa, la seconde ouverte."
+cwe = ["CWE-863"]
+test_prevu = "lettre_fermee_a_la_confirmation"
+
+[[mutant]]
+id = "M-R-T10-35"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "Une lettre fermée répondrait autrement qu'une pièce inconnue. Tue : lettre demandée après la confirmation, puis identifiant au hasard, 404 `introuvable`, mot pour mot."
+cwe = ["CWE-204"]
+test_prevu = "lettre_fermee_a_la_confirmation"
+
+[[mutant]]
+id = "M-R-T10-36"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "La lecture d'une lettre ne laisserait aucune trace. Tue : Rosa l'ouvre deux fois, deux lignes disent qui, quand, quelle pièce et pour quelle fin, et rien du contenu."
+cwe = ["CWE-778"]
+test_prevu = "lettre_tracee_avant_de_s_ouvrir"
+
+[[mutant]]
+id = "M-R-T10-37"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "La trace s'écrirait après l'envoi de la lettre. Tue : écriture de la trace en échec, la lettre ne s'ouvre pas."
+cwe = ["CWE-778"]
+test_prevu = "lettre_tracee_avant_de_s_ouvrir"
+
+[[mutant]]
+id = "M-R-T10-38"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "Le droit de lire la lettre se jugerait une seule fois. Tue : accès de Rosa fermé entre deux lectures, la seconde est refusée."
+cwe = ["CWE-863"]
+test_prevu = "lettre_tracee_avant_de_s_ouvrir"
+
+[[mutant]]
+id = "M-R-T10-39"
+protege = "R-T10"
+attendu = "prévu"
+story = "1.44"
+note = "La lettre s'ouvrirait au syndic suivant dès que son titre est préparé. Tue : Claire, syndic au 1er juillet 2027, la demande le 30 juin, refusée ; le 1er juillet, elle l'ouvre."
+cwe = ["CWE-863"]
+test_prevu = "lettre_au_syndic_suivant_des_son_titre"
+
+[[mutant]]
+id = "M-R-T10-40"
+protege = "R-T10"
+attendu = "prévu"
+story = "3.1"
+note = "Une lettre de démission ou un acte de décès se déposerait comme une pièce commune, ou avec des lecteurs choisis. Tue : les deux natures, les deux façons, quatre refus `champ_invalide`, et rien n'est gardé."
+cwe = ["CWE-863"]
+test_prevu = "nature_permise_par_le_titre"
+
+[[mutant]]
 id = "M-R-A5-4"
 protege = "R-A5"
 attendu = "prévu"
@@ -2516,6 +2682,91 @@ story = "6.2"
 note = "Le droit de tenir la séance viendrait du titre de syndic, et non de qui a convoqué. Tue : syndic nommé pendant la séance, Paul y note encore ; une note du syndic, 403 et rien d'écrit."
 cwe = ["CWE-863"]
 test_prevu = "syndic_nomme_pendant_la_seance"
+
+[[mutant]]
+id = "M-R-M21-5"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.46"
+note = "Déposer le PV à la place de qui a convoqué ouvrirait la séance au syndic. Tue : Claire demande les votes notés, les observations, puis la trace des corrections, avant et après son dépôt, refusée chaque fois."
+cwe = ["CWE-863"]
+test_prevu = "syndic_depose_le_pv_sans_lire_la_seance"
+
+[[mutant]]
+id = "M-R-M21-6"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.46"
+note = "Une déléguée du syndic pourrait déposer ce PV. Tue : Anne, déléguée de Claire, refusée `titre_insuffisant`, et rien n'est déposé ; Claire, acceptée."
+cwe = ["CWE-863"]
+test_prevu = "syndic_depose_le_pv_sans_lire_la_seance"
+
+[[mutant]]
+id = "M-R-M21-7"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.46"
+note = "Le refus dirait si le texte est corrigé, rédigé de nouveau ou jamais rédigé. Tue : les trois cas, trois fois « Ce PV signé ne porte pas un texte à déposer. Rien n'est déposé. », mot pour mot."
+cwe = ["CWE-204"]
+test_prevu = "pv_sans_texte_meme_reponse"
+
+[[mutant]]
+id = "M-R-M21-8"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.46"
+note = "L'avertissement viendrait avant le refus du texte. Tue : PV signé sur un texte corrigé depuis, premier envoi, « pv_sans_texte », et non `avertissement_a_lire`."
+test_prevu = "pv_sans_texte_meme_reponse"
+
+[[mutant]]
+id = "M-R-M21-9"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.46"
+note = "Le texte se jugerait avant de voir que le PV est déjà déposé. Tue : PV déposé par Paul, Claire envoie un PV sur un ancien texte, « pv_deja_depose », et non « pv_sans_texte »."
+test_prevu = "premier_depot_du_pv_compte"
+
+[[mutant]]
+id = "M-R-M21-10"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.46"
+note = "Le dépôt déjà fait se chercherait avant le verrou de l'ACP. Tue : Paul et Claire déposent ensemble, dans les deux ordres, un seul dépôt passe et une seule annonce part."
+cwe = ["CWE-362"]
+test_prevu = "premier_depot_du_pv_compte"
+
+[[mutant]]
+id = "M-R-M21-11"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.46"
+note = "Paul garderait ses droits sur la séance après le dépôt fait par le syndic. Tue : PV transmis par Claire, session de Paul encore ouverte, plus aucun nom et aucun geste."
+cwe = ["CWE-863"]
+test_prevu = "premier_depot_du_pv_compte"
+
+[[mutant]]
+id = "M-R-M21-12"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.46"
+note = "Le dépôt fait à la place de qui a convoqué s'écrirait dès le premier envoi. Tue : premier envoi, 409 `avertissement_a_lire`, rien d'écrit ; second envoi, le PV et la déclaration ensemble."
+test_prevu = "depot_a_la_place_trace_et_annonce"
+
+[[mutant]]
+id = "M-R-M21-13"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.46"
+note = "Au second envoi, l'empreinte suffirait, sans relire le texte. Tue : PV rédigé de nouveau entre les deux envois, refusé « pv_sans_texte »."
+test_prevu = "depot_a_la_place_trace_et_annonce"
+
+[[mutant]]
+id = "M-R-M21-14"
+protege = "R-M21"
+attendu = "prévu"
+story = "6.46"
+note = "L'annonce tairait que le syndic a déposé le PV. Tue : PV déposé par Claire, tous lisent « Le syndic l'a déposé à la place de la personne qui a convoqué. », sans le nom de Paul."
+test_prevu = "depot_a_la_place_trace_et_annonce"
 
 [[mutant]]
 id = "M-R-G21-1"
@@ -2941,6 +3192,30 @@ note = "Un litige terminé par « ne change rien » serait tenu pour encore en c
 test_prevu = "fin_corrigee_ne_prolonge_pas"
 
 [[mutant]]
+id = "M-R-G17-57"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.38"
+note = "Le mois de plus partirait de l'inscription d'un jugement qui attend, et non de l'accord. Tue : inscrit par Bruno le 10 janvier 2028, confirmé le 24, votes gardés jusqu'au 24 février compris, effacés le 25."
+test_prevu = "jugement_compte_au_jour_de_l_accord"
+
+[[mutant]]
+id = "M-R-G17-58"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.27"
+note = "La trace d'une correction serait gardée un jour de plus que les votes. Tue : assemblée du 12 mars 2027, PV transmis le 2 avril, trace gardée jusqu'au 12 août compris, plus rien le 13."
+test_prevu = "trace_de_seance_effacee_aussi"
+
+[[mutant]]
+id = "M-R-G17-59"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.28"
+note = "Un litige retiendrait les votes notés, mais pas la trace de leurs corrections. Tue : vote corrigé en séance, puis litige inscrit à temps, la trace reste avec les votes et s'efface le même jour."
+test_prevu = "litige_a_temps_retient_les_votes"
+
+[[mutant]]
 id = "M-R-G17-45"
 protege = "R-G17"
 attendu = "prévu"
@@ -3099,7 +3374,7 @@ id = "M-R-C15-9"
 protege = "R-C15"
 attendu = "prévu"
 story = "5.28"
-note = "Le syndic partie adverse ne pourrait plus rien inscrire sur ce litige. Tue : litige sans charge, puis jugement, acceptés."
+note = "Le syndic partie adverse ne pourrait plus rien inscrire sur ce litige. Tue : litige sans charge, puis jugement, acceptés, et ce jugement attend l'accord d'un administrateur."
 test_prevu = "syndic_partie_adverse_sans_charge"
 
 [[mutant]]
@@ -3258,6 +3533,179 @@ attendu = "prévu"
 story = "4.26"
 note = "La ligne sous le champ de l'issue manquerait, ou dirait autre chose. Tue : « Répondez pour la demande de départ, celle du premier procès, et non pour l'appel. », lue mot pour mot."
 test_prevu = "ligne_demande_de_depart_lue"
+
+[[mutant]]
+id = "M-R-C15-29"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.37"
+note = "Le jugement inscrit par un syndic partie adverse vaudrait dès l'inscription. Tue : « fondée » inscrit par Bruno le 10 mars 2028, la réponse est « a_confirmer » et le litige reste en cours."
+cwe = ["CWE-863"]
+test_prevu = "jugement_du_syndic_partie_attend"
+
+[[mutant]]
+id = "M-R-C15-30"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.37"
+note = "Seule la réponse « fondée » attendrait un accord. Tue : les quatre réponses inscrites par Bruno, un essai chacune, attendent toutes."
+test_prevu = "jugement_du_syndic_partie_attend"
+
+[[mutant]]
+id = "M-R-C15-31"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.37"
+note = "Un jugement qui ne cite que la décision n'attendrait aucun accord. Tue : jugement qui annule la toiture, sans citer le litige de Bruno qui l'attaque, elle est encore en vigueur le 23 mars."
+cwe = ["CWE-863"]
+test_prevu = "jugement_du_syndic_partie_attend"
+
+[[mutant]]
+id = "M-R-C15-32"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.37"
+note = "L'accord ne serait demandé que sous le titre de syndic. Tue : Bruno inscrit le jugement sous son autre titre d'administrateur, il attend aussi."
+cwe = ["CWE-863"]
+test_prevu = "jugement_du_syndic_partie_attend"
+
+[[mutant]]
+id = "M-R-C15-33"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.37"
+note = "La société citée ne serait pas rapprochée de la personne qui la représente. Tue : société partie adverse, son représentant inscrit le jugement, il attend."
+cwe = ["CWE-863"]
+test_prevu = "jugement_du_syndic_partie_attend"
+
+[[mutant]]
+id = "M-R-C15-34"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.37"
+note = "Tout jugement sur ce litige attendrait un accord, quelle que soit la personne qui l'inscrit. Tue : Sofia, qui n'est pas partie adverse, l'inscrit, il vaut tout de suite, et celui de Bruno n'est plus à confirmer."
+test_prevu = "jugement_du_syndic_partie_attend"
+
+[[mutant]]
+id = "M-R-C15-35"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.37"
+note = "Le jugement à corriger perdrait son effet dès l'inscription de l'autre. Tue : jugement corrigé par Bruno, le premier garde son effet tant que l'accord manque."
+test_prevu = "rien_ne_change_en_attente"
+
+[[mutant]]
+id = "M-R-C15-36"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.37"
+note = "Le litige rendrait à ses lecteurs l'issue ou la pièce du jugement qui attend. Tue : Lin lit qu'un jugement attend, sans l'issue, la pièce, l'effet, ni qui l'a inscrit."
+cwe = ["CWE-200"]
+test_prevu = "attente_dite_sans_l_issue"
+
+[[mutant]]
+id = "M-R-C15-37"
+protege = "R-C15"
+attendu = "prévu"
+story = "5.28"
+note = "Une part se corrigerait avant l'accord. Tue : charge de 1 000,00 €, « fondée » inscrit par Bruno, 190 quotités, il porte 190,00 € jusqu'à l'accord de Rosa, puis 0,00 €."
+test_prevu = "syndic_partie_adverse_sans_charge"
+
+[[mutant]]
+id = "M-R-C15-38"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.38"
+note = "Qui inscrit et qui donne l'accord se compareraient par leur titre. Tue : Bruno inscrit comme syndic, puis confirme comme administrateur, refusé « accord_d_un_autre_administrateur »."
+cwe = ["CWE-863"]
+test_prevu = "accord_par_une_autre_personne"
+
+[[mutant]]
+id = "M-R-C15-39"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.38"
+note = "Seule la personne qui a inscrit le jugement serait écartée, pas une autre partie adverse. Tue : administratrice citée par ce litige, qui n'a rien inscrit, refusée."
+cwe = ["CWE-863"]
+test_prevu = "accord_par_une_autre_personne"
+
+[[mutant]]
+id = "M-R-C15-40"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.38"
+note = "Le cotitulaire d'un lot de la personne citée pourrait donner l'accord. Tue : administratrice cotitulaire d'un lot de Bruno, refusée ; Rosa, sans lien, acceptée."
+cwe = ["CWE-863"]
+test_prevu = "accord_par_une_autre_personne"
+
+[[mutant]]
+id = "M-R-C15-41"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.38"
+note = "Le refus de l'accord dirait sa raison. Tue : qui a inscrit, partie adverse, puis cotitulaire, trois fois « Un autre administrateur doit donner cet accord. », mot pour mot."
+cwe = ["CWE-204"]
+test_prevu = "accord_par_une_autre_personne"
+
+[[mutant]]
+id = "M-R-C15-42"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.38"
+note = "L'accord croirait la demande qui dit que le jugement est lu. Tue : aucune lecture dans la trace, demande qui dit « lu », refusé « jugement_pas_lu »."
+test_prevu = "accord_refuse_sans_lecture_tracee"
+
+[[mutant]]
+id = "M-R-C15-43"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.38"
+note = "La trace de lecture se chercherait sans regarder qui a lu. Tue : une autre administratrice a ouvert la pièce, Rosa confirme sans l'avoir ouverte, refusée « jugement_pas_lu »."
+cwe = ["CWE-863"]
+test_prevu = "accord_refuse_sans_lecture_tracee"
+
+[[mutant]]
+id = "M-R-C15-44"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.38"
+note = "L'accord porterait sur un jugement inscrit de nouveau depuis la lecture. Tue : Bruno change la pièce, puis l'issue, un essai chacun, après la lecture de Rosa, rien ne se confirme et Rosa relit."
+test_prevu = "accord_relu_apres_un_changement"
+
+[[mutant]]
+id = "M-R-C15-45"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.38"
+note = "L'état du jugement se lirait avant le verrou de l'ACP. Tue : accord et nouvelle inscription ensemble, l'inscription d'abord, l'accord reçoit `etat_change` ; l'accord d'abord, il vaut."
+cwe = ["CWE-362"]
+test_prevu = "accord_relu_apres_un_changement"
+
+[[mutant]]
+id = "M-R-C15-46"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.38"
+note = "Donner l'accord ouvrirait tout le litige. Tue : Rosa lit ce jugement et sa pièce, et ni autre pièce, ni charge, ni montant, ni part, ni correspondance."
+cwe = ["CWE-863"]
+test_prevu = "accord_n_ouvre_que_ce_jugement"
+
+[[mutant]]
+id = "M-R-C15-47"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.38"
+note = "La pièce du jugement resterait ouverte après l'accord. Tue : Rosa confirme, puis demande la pièce, 404 comme une pièce inconnue."
+cwe = ["CWE-863"]
+test_prevu = "accord_n_ouvre_que_ce_jugement"
+
+[[mutant]]
+id = "M-R-C15-48"
+protege = "R-C15"
+attendu = "prévu"
+story = "4.38"
+note = "L'annonce donnerait le jour de l'accord comme jour du jugement. Tue : jugement du 1er mars 2028, accord le 24, la décision annulée s'annonce le 24 avec le 1er mars."
+test_prevu = "jugement_compte_au_jour_de_l_accord"
 
 [[mutant]]
 id = "M-R-A7-1"

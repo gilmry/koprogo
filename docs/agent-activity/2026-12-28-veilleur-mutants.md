@@ -71,6 +71,22 @@ Elle suit la relecture du Testing engineer ([pertinence des tests](../conception
 - Chaque test attendu est nommé dans les Preuves de sa story : vérifié par script pour les 412.
 - Les six neufs et les quatre notes récrites ne sont pas relus.
 
+## Sixième passe, base `634e188d`
+
+Elle suit les cinq décisions du PO du 2026-12-28.
+
+- 464 mutants, tous « prévu ». 52 neufs, aucun retiré, aucun identifiant changé.
+- 15 sous R-T10, 20 sous R-C15, 10 sous R-M21, 3 sous R-G17, 3 sous R-C12, 1 sous R-C19.
+- Note de M-R-C15-9 précisée : le jugement du syndic partie adverse est accepté, mais il attend un accord.
+- Aucun mutant de la 1.41 ou de la 6.2 ne défendait une ancienne règle : ils restent tels quels.
+- Pas de second mutant pour « le dépôt du PV préparerait un second titre » : M-R-T10-4 le porte déjà.
+- Rien pour la 1.43 : ses défauts sont ceux du gate, pas du produit.
+- Trois tests ont un nom qui ne dit pas tout ce qu'ils doivent voir : `nature_permise_par_le_titre` (3.1),
+  `syndic_partie_adverse_sans_charge` (5.28) et `syndic_depose_le_pv_sans_lire_la_seance` (6.46, pour la déléguée).
+- Sans mutant, faute d'une preuve nommée : la lettre fermée à une déléguée et à un dépannage (6.3), et un jugement cité par une fin de
+  mandat, fermé à qui confirme (1.41).
+- Contrôle du catalogue par script jetable : zéro erreur. Les 52 mutants neufs ne sont pas relus.
+
 ## Pas fait
 
 - Aucun mutant joué, aucune exigence couverte : il n'y a pas de code. Le gate `mutants` n'est pas écrit.
