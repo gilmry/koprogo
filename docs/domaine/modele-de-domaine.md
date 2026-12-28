@@ -1039,10 +1039,16 @@ s'ajoute dans l'exercice ouvert (C19).
         - **Exemple.** PV transmis le 2 avril 2027, litige inscrit le 1er août, remplacé le 1er septembre par un litige
           qui ne vise plus l'assemblée : gardés jusqu'au 1er octobre 2027 compris, effacés le 2. Remplacé de nouveau le
           20 septembre par un litige qui la vise : ils restent. Le 2 octobre : trop tard, rien ne revient.
-      - **Litige déjà fini, puis corrigé.** Il garde la date d'inscription de sa fin, que le second vise encore
-        l'assemblée ou non. Le mois déjà ouvert court jusqu'au bout, et ne repart pas.
+      - **Litige déjà fini, puis corrigé.** Pour une assemblée que le premier visait, il garde la date d'inscription de sa
+        fin, que le second la vise encore ou non. Le mois déjà ouvert court jusqu'au bout, et ne repart pas. Pour une
+        assemblée que le second vise pour la première fois, il ne retient rien : le terme ordinaire vaut.
         - **Exemple.** Fin inscrite le 10 janvier 2028, litige remplacé le 20 : gardés jusqu'au 10 février compris,
           effacés le 11.
+      - **Fin ou jugement corrigé** par un second, sur le même litige : le mois part de la première inscription. Une
+        correction ne prolonge jamais la garde. Une fin annulée est autre chose : le litige est de nouveau en cours.
+      - **Recours qui cite seulement ce litige**, quand ce litige est corrigé et ne vise plus l'assemblée : il suit le
+        litige cité. Encore en cours, le recours compte, pour elle, comme fini le jour de ce remplacement. S'il cite
+        aussi la décision, il retient par lui-même.
     - **Un mois avant les douze mois**, sans PV transmis, la personne qui tient la séance est prévenue : ici, le 12
       février 2028, par l'annonce « Procès-verbal pas transmis » ([§ 9](#ce-que-disent-les-annonces)). Rien n'est bloqué.
       Si un litige les retient, il n'y a rien à prévenir. Inscrit après l'annonce, ce litige la retire de la tête.
