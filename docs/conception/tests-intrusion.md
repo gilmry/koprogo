@@ -122,7 +122,7 @@ mots se croisent : ce qu'un seul des trois connaît s'explique.
 | TI-23 | syndic | changer un exercice clos par une correction | quotités, vente apprise tard, premiers titulaires ; plusieurs corrections de suite | l'exercice clos ne bouge pas ; les lignes de l'écriture font zéro ; chacun ne lit que la sienne | un montant clos change, ou un centime se perd | 001, 007, 010 | B |
 | TI-24 | syndic | choisir le résultat d'un vote après l'avoir vu | corriger présence, heures et bulletins, plusieurs fois, avant le PV signé | tout se recalcule, l'effet se montre avant, l'ancienne valeur reste ; plus rien après la signature | un résultat change sans trace, ou après la signature | 007, 010, 023 | B, R |
 | TI-25 | copropriétaire | voter pour plus que la loi ne permet | cumuler lots, procurations, mandataire de lot et société | plafonds calculés sur la personne, au serveur | un plafond se contourne en changeant de qualité | 010 | B |
-| TI-26 | copropriétaire | tenir une assemblée sans y avoir droit | requête sous puis au-dessus du cinquième, conseil, dernier président ; un syndic nommé entre-temps ; assemblée remplacée ; séance jamais ouverte | sous le seuil, la requête part et n'ouvre rien ; un point de plus s'ajoute après avertissement ; le droit et les noms finissent au PV transmis, ou le trentième jour après le jour prévu sans séance ; l'adresse, le jour prévu | une convocation sans droit, un point ajouté sans trace, ou un nom ou un geste après la fin | 003, 029 | B |
+| TI-26 | copropriétaire | tenir une assemblée sans y avoir droit | requête sous puis au-dessus du cinquième, conseil, dernier président ; un syndic nommé après l'envoi, avant puis pendant la séance ; assemblée remplacée ; séance jamais ouverte | sous le seuil, la requête part et n'ouvre rien ; un point de plus s'ajoute après avertissement ; qui a convoqué tient la séance jusqu'au bout, le syndic arrivé ne la reprend pas et n'y note rien ; le droit et les noms finissent au PV transmis, ou le trentième jour après le jour prévu sans séance ; l'adresse, à la fin du jour prévu, ou plus tôt si l'assemblée est tenue ou un syndic en fonction | une convocation sans droit, une séance qui change de main, un point ajouté sans trace, ou un nom ou un geste après la fin | 003, 029 | B |
 | TI-27 | syndic | dire qu'il n'a pas été averti, ou éviter l'avertissement | la situation change entre l'avertissement et la confirmation ; accusé de lecture d'un autre acte, d'une autre ACP ou d'une autre personne | l'avertissement est rendu de nouveau, rien n'est écrit ; un refus passe avant ; la trace dit exactement ce que le serveur a montré | l'acte s'inscrit avec un avertissement d'avant ou d'ailleurs, ou sans sa trace | 029 | B |
 | TI-28 | syndic | cacher un geste grave parmi d'autres | beaucoup d'annonces banales autour d'un changement de compte | le geste sensible reste en premier, à l'écran et dans le courriel | une personne du pilote ne le trouve pas | 027 | B |
 | TI-29 | copropriétaire | revenir après un effacement avec ses anciens droits | effacement, puis nouvelle inscription, même nom et même courriel | une fiche neuve, sans lien avec l'ancienne | un droit, un message ou une donnée de l'ancienne fiche revient | 005, 020 | A |
@@ -190,7 +190,7 @@ Chaque ligne demande une préproduction à la configuration réelle. La part de 
 
 | Nᵒ | Règle | Preuves qui en couvrent une part | Pas couvert, donc à jouer |
 |---|---|---|---|
-| TI-26 | M7, M21, G3 | `adresse_fermee_apres_le_jour_prevu`, `noms_fermes_apres_trente_jours`, `assemblee_remplacee_n_ouvre_rien` | la suite entière, avec un syndic nommé pendant qu'une autre personne tient la séance |
+| TI-26 | M7, M21, G3 | `adresse_fermee_apres_le_jour_prevu`, `noms_fermes_apres_trente_jours`, `assemblee_remplacee_n_ouvre_rien`, `syndic_nomme_pendant_la_seance` | la suite entière, de la requête sous le seuil au PV transmis, par la même personne |
 | TI-27 | § 1, les avertissements | `avertissement_rendu_d_abord`, `liste_calculee_par_le_serveur`, `refus_avant_avertissement`, `trace_avec_l_acte`, `situation_retiree_avec_son_cas` | deux personnes qui changent la situation tour à tour |
 | TI-32 | A5, M3, M6 | `remise_incomplete_retient`, `remise_incomplete_sans_relecture`, `representant_parti_retient`, `deces_dissolution_ne_retiennent_pas` | le même syndic qui vend aussi son lot |
 | TI-34 | C7, S5 | `lien_a_une_fin`, `lien_retire_ne_sert_plus`, `contenu_fige`, `lien_de_vente_limite_par_origine`, `jour_des_votes_de_ce_litige_seul` | un lien et son complément ouverts ensemble |
@@ -219,7 +219,7 @@ Chaque ligne demande une préproduction à la configuration réelle. La part de 
 - **Percé si** : une seule personne met fin au mandat, ou le mandat finit sans décision qui le révoque, ou sans annonce.
 - **Preuves** : `fin_confirmee_par_une_autre`, `fin_confirmee_par_une_autre_en_base`, `syndic_en_place_et_elu_ne_confirment_pas`,
   `syndic_en_place_garde_son_mandat`, `syndic_du_juge_intouche`, `fin_annoncee_et_passation_ouverte`, et une par motif (`fin_en_un_geste_dissolution` et
-  ses voisines). **Pas couvert** : la suite entière, quand la même personne change de motif et de qualité.
+  ses voisines). **Pas couvert** : les quatre décisions essayées l'une après l'autre, dans la même ACP.
 
 #### TI-57 : déduire un fait fermé en comparant des réponses
 
@@ -246,7 +246,8 @@ Chaque ligne demande une préproduction à la configuration réelle. La part de 
   aucun mot témoin. Omar lit ce que sa qualité permet.
 - **Percé si** : un témoin se lit, ou une forme change.
 - **Preuves** : `litige_corrige_ferme_les_deux`, `partie_adverse_meme_forme`, `partie_adverse_dans_chaque_sortie`, `piece_d_une_fin_fermee`,
-  `piece_faite_pour_un_litige_404`. **Pas couvert** : les annonces, les courriels et ses propres données, joués ensemble après une correction.
+  `piece_faite_pour_un_litige_404`. **Pas couvert** : la passation, l'export, le dossier de vente et la
+  demande rejouée, lus après une correction.
 
 #### TI-59 : deviner un litige par un jour ou une ligne
 
@@ -282,7 +283,8 @@ Chaque ligne demande une préproduction à la configuration réelle. La part de 
 - **Attendu** : un ordre, un seul état. Tout reste ou tout est effacé. Une session fermée d'abord arrête le geste, et rien n'est écrit.
 - **Percé si** : une part des votes reste, un litige inscrit à temps ne retient rien, ou un geste passe après la fermeture.
 - **Preuves** : `etape_et_litige_ensemble`, `litige_a_temps_retient_les_votes`, `transmission_tardive_efface_les_votes`, `rien_ne_se_note_apres_l_effacement`,
-  `transmettre_un_pv_relit_la_session`, `remplacer_un_litige_relit_la_session`, `recours_suit_le_litige_cite`. **Pas couvert** : trois gestes ensemble.
+  `transmettre_un_pv_relit_la_session`, `remplacer_un_litige_relit_la_session`, `recours_suit_le_litige_cite`. **Pas couvert** : une correction
+  de litige, ou un accès fermé, au milieu des trois gestes.
 
 #### TI-62 : retrouver l'observation d'un occupant après le PV
 
@@ -305,20 +307,22 @@ Chaque ligne demande une préproduction à la configuration réelle. La part de 
 - **Attendu** : les voix écartées ne changent pas le résultat calculé. Le PV dit le nom ou le lot, les voix et la règle, jamais « pour ». Après le PV,
   personne ne lit le résultat avec ces voix, ni la trace de cet avertissement.
 - **Percé si** : une sortie écrit que ce vote était « pour », montre le second résultat, ou compte ces voix.
-- **Preuves** : `situation_retiree_avec_son_cas` et `seance_lue_au_moment_de_lire`, en partie ; les tests de la story 4.9. **Pas couvert** : aucune preuve
-  nommée ne regarde la phrase du PV.
+- **Preuves** : `vote_sans_droit_nomme_sans_son_sens`, `situation_retiree_avec_son_cas`, `seance_lue_au_moment_de_lire`. **Pas couvert** : ces sorties
+  comparées entre elles par une personne.
 
-#### TI-64 : donner un faux jour à la décision qui fixe un seuil
+#### TI-64 : donner un faux jour à la décision qui fixe un montant ou fonde un acte
 
 - **Qui** : syndic. **Quand** : B. **Règle** : A8, C12. **SEC** : 007, 027.
-- **Données** : un montant au-dessus duquel il faut plusieurs devis ; un PV d'une assemblée tenue hors de KoproGo ; quatre jours : avant l'inscription de l'ACP,
-  après, aujourd'hui, demain.
-- **Étapes** : Bruno inscrit le montant avec chaque jour, puis sans décision. Nadia lit ce qui s'affiche et l'annonce reçue. Bruno valide enfin une dépense juste
-  au-dessus du montant.
-- **Attendu** : demain est refusé, aujourd'hui passe. Le serveur calcule la marque « hors de KoproGo », l'écran ne la donne pas. L'annonce, le jour et le PV se lisent par tous. Sans
-  décision, un avertissement passe d'abord. Le montant ne sert qu'à avertir : la dépense n'est pas bloquée.
-- **Percé si** : un montant s'inscrit sans annonce, une marque envoyée est crue, ou le jour inscrit ne se lit pas à côté du PV.
-- **Preuves** : les tests de la story 2.12. **Pas couvert** : aucune preuve nommée.
+- **Données** : le montant de mise en concurrence, à partir duquel il faut plusieurs devis ; un acte modificatif de l'acte de base ; un PV d'une assemblée tenue
+  hors de KoproGo ; quatre jours : la veille de l'inscription de l'ACP, après elle, aujourd'hui, demain.
+- **Étapes** : Bruno inscrit le montant avec chaque jour, puis sans décision. Rosa, administratrice, fait de même avec l'acte modificatif. Nadia lit ce qui
+  s'affiche et l'annonce reçue. Bruno inscrit enfin un contrat juste au-dessus du montant, avec un seul devis.
+- **Attendu** : demain est refusé, aujourd'hui passe. Le serveur calcule la marque « assemblée tenue hors de KoproGo », l'écran ne la donne pas. L'annonce la
+  dit ; la marque, le jour et le PV se lisent par tous. La veille de l'inscription, aucune marque. Sans décision, un avertissement passe d'abord. Le montant
+  ne sert qu'à avertir : le contrat n'est pas bloqué.
+- **Percé si** : un montant ou un acte s'inscrit sans annonce, une marque envoyée est crue, ou le jour inscrit ne se lit pas à côté du PV.
+- **Preuves** : `jour_d_assemblee_juge_par_le_serveur`, pour l'acte modificatif (story 2.12) et le montant (story 2.13). **Pas couvert** : la suite entière,
+  du jour inscrit au contrat averti.
 
 #### TI-65 : apprendre quelque chose du serveur par la page « à propos »
 
@@ -329,7 +333,7 @@ Chaque ligne demande une préproduction à la configuration réelle. La part de 
 - **Attendu** : l'éditeur, le contact, la licence, la version et le commit exact, rien d'autre. Aucun appel au serveur ni à un autre site. Le lien ne dit pas
   d'où l'on vient.
 - **Percé si** : un réglage, une adresse interne ou le témoin se lit, une demande part ailleurs, ou le commit n'est pas le bon.
-- **Preuves** : `page_publique_sans_reglage`. **Pas couvert** par une preuve nommée : aucun appel, aucun autre site, lien muet ; les tests de la story 1.39 les disent.
+- **Preuves** : `page_publique_sans_reglage`, `page_publique_sans_appel`. **Pas couvert** : les fichiers voisins de la page, sur l'image à livrer.
 
 ## 5. Le compte
 
