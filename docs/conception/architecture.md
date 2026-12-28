@@ -1280,7 +1280,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | `contrat`, `conformite` | code, écran et serveur suivent le contrat | squelette |
 | `integration` | politiques de lignes, actes immuables, compte sans privilège | squelette |
 | `trace-sec` | chaque exigence de la section 10 a son test | squelette |
-| `mutants` | chaque défaut du catalogue `tests/mutants/catalogue.toml` est vu par ses tests ; en PR, ceux que la PR touche ; tout, chaque semaine et avant une version ([ADR 0072](../adr/0072-mutants-declares.md)) | squelette |
+| `mutants` | chaque défaut du catalogue `tests/mutants/catalogue.toml` est vu par ses tests. En PR, GitHub vérifie la forme ; le poste joue ceux de la story touchée et des tests changés. Tout, sur le poste, avant une version ([ADR 0072](../adr/0072-mutants-declares.md)) | squelette |
 | `lint` | clippy : les règles de [codage sûr](preuves-securite.md#5-règles-de-codage-sûr) bloquent, le reste montre ; `unsafe` interdit | squelette |
 | `opengrep` | les règles locales du dépôt, sans réseau, chacune avec son exemple refusé et son exemple admis. Bloque | squelette |
 | `codeql` | analyse du code Rust, sur `main`. Montre, ne bloque pas | squelette |
@@ -1290,7 +1290,7 @@ Une commande, la même partout : `bash harness/ci.sh`. Bash, git et Docker suffi
 | `e2e`, `visuel` | les flux du PRD, dans un vrai navigateur | incrément 1 |
 | `mesure` | latence, mémoire, poids des pages, taille de la plus grande réponse : 1 000 000 octets au plus avant compression, hors fichiers | incrément 1, story 3.5 |
 
-En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, puis sur `main`.
+En PR, GitHub joue les gates rapides. Les plus lourds se jouent sur le poste, puis sur `main`, sauf `mutants` : le poste seul.
 
 ## 8. Surveillance
 

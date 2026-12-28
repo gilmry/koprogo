@@ -59,3 +59,12 @@
 - **Architecture, § 2, et matrice** : le syndic ne reprend pas la séance. Le service d'accès le vérifie sur la convocation (M21, FR-008).
 - **Contrat** : une phrase de « votes_retenus ». Les refus des routes de séance disaient déjà la règle. Toujours 80 points d'API.
 - **Pas fait** : modèle, PRD, stories, `securite.md` et maquette. Rien n'est poussé.
+
+## Mutants déclarés : limites, notes et rejeu
+
+- **Autorisé par** : la session principale. Base : `3b3895c3`. Choix décidés par délégation du PO.
+- **[ADR 0072](../adr/0072-mutants-declares.md)**, toujours proposé : cinq au plus sauf pour une règle `R-` ; « Tue : » dans toute note ; `test_prevu` seul admis ; le
+  catalogue fait foi pour la story ; en PR, la story touchée et les tests changés, sur le poste ; tout avant une version ; plus de passage par semaine.
+- **Architecture, § 7** : la ligne du gate `mutants` suit.
+- **Durées** : supposées, rien n'est mesuré.
+- **Pas fait** : stories, catalogue, plan de vulnérabilités. Le gate `conception` complet n'est pas lancé. Rien n'est poussé.

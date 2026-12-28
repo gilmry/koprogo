@@ -30,7 +30,7 @@ Un fichier, `tests/mutants/catalogue.toml`, au format de Foyer, avec un état de
 |---|---|---|---|
 | `id` | oui | oui | `M-…`, unique, jamais réutilisé |
 | `protege` | oui | oui | une seule exigence : `SEC-012`, `FR-035`, `ADR-0072`, ou `R-` et le nom d'une règle, tel que le modèle l'écrit : `R-C19`, `R-G7 bis` |
-| `note` | oui | oui | la règle que le défaut casse, en une phrase |
+| `note` | oui | oui | la règle que le défaut casse, puis « Tue : » et la valeur qui le tue |
 | `attendu` | `"prévu"` | `"tué"` par défaut, ou `"survivant"` | ce que le gate doit constater |
 | `story` | oui | si survivant | la story qui l'ancre, ou qui comblera le trou ; `"à placer"` si aucune ne la porte encore, à l'état prévu seulement |
 | `fichier`, `avant`, `apres` | non | oui | le défaut : `avant` se trouve une seule fois dans `fichier` |
@@ -44,22 +44,23 @@ id = "M-R-C19-1"
 protege = "R-C19"
 attendu = "prévu"
 story = "6.5"
-note = "Une écriture corrective dont la somme n'est pas nulle serait inscrite."
+note = "Une écriture corrective dont la somme n'est pas nulle serait inscrite. Tue : une somme de 1 centime, refusée ; 0, admise."
 test_prevu = "ecriture_corrective_somme_nulle"
 ```
 
 Cet exemple montre la forme. Il ne fait pas partie du catalogue.
 
-- **Cinq au plus par exigence**, comme chez Foyer.
+- **Cinq au plus par exigence `SEC` ou `FR`, et par ADR**, comme chez Foyer. Une règle `R-` du modèle n'a pas cette limite : elle a un mutant par défaut écrit.
+  (Décidé par délégation du PO, story 0.11)
 - **Dans un `id`, l'espace devient un tiret** : la règle G7 bis donne `protege = "R-G7 bis"` et `id = "M-R-G7-bis-1"`. Le gate lit la liste des règles
   dans le modèle : une règle inconnue est une erreur de forme.
-- **`test_prevu` remplace le commentaire** « # test : ». Le commentaire reste admis tant que le Veilleur mutants n'a pas repris le catalogue ; le gate écrit
-  devra lire le champ, et refuser un prévu qui ne l'a pas.
-- **La valeur qui tue s'écrit dans `note`**, pour tout mutant de borne ou d'arrondi. La note dit la règle, puis la valeur et le résultat juste. Par exemple :
+- **`test_prevu` est exigé** de tout « prévu ». Aucun commentaire n'en tient lieu.
+- **Toute note finit par « Tue : » et sa valeur**, quel que soit le mutant : la règle, puis la valeur qui le tue et le résultat juste. Par exemple :
   « Le quatorzième jour serait admis. Tue : 14 jours, refusé ; 15, admis. » Une valeur que le défaut traite comme la règle ne tue rien : elle se choisit là où les deux
   résultats diffèrent. Le test ancré joue cette valeur.
-  Le champ reste celui de Foyer, aucun ne s'ajoute. Le gate refuse un mutant de borne ou d'arrondi dont la note n'a pas « Tue : » ; il le reconnaît au mot
-  « borne » ou « arrondi » dans `test_prevu`. Les autres restent à la relecture : le gate ne devine pas qu'un nom parle d'une borne.
+  Le champ reste celui de Foyer, aucun ne s'ajoute. Le gate refuse une note sans « Tue : », ou sans valeur après. Il ne juge pas la valeur : c'est la relecture.
+- **Le catalogue fait foi** pour la story d'un mutant, par son champ `story`. Les stories ne recopient pas les identifiants. Si l'une en cite encore un, et
+  qu'elle dit autre chose, le catalogue l'emporte.
 - **« À placer » se voit.** Le gate compte ces mutants et les nomme à chaque passage, sans bloquer une PR. Il est rouge avant une étiquette de version, et dès que le
   mutant est ancré.
 - **Un mutant peut viser une migration SQL** : politique de lignes, déclencheur, droit d'un compte. Ses tests sont ceux d'`integration`, sur un PostgreSQL jetable.
@@ -87,7 +88,7 @@ Cet exemple montre la forme. Il ne fait pas partie du catalogue.
 
 ### 3. La commande
 
-`bash harness/mutants.sh`, comme les autres gates : bash, git et Docker. `MUTANTS_BASE=<commit>` restreint la sélection.
+`bash harness/mutants.sh`, comme les autres gates : bash, git et Docker. `MUTANTS_BASE=<commit>` restreint la sélection à ce que la PR touche (§ 4).
 
 1. Lire le catalogue et en vérifier la forme, puis les orphelins, **sans compiler**.
 2. Copier le dépôt hors de l'arbre de travail. Tout se joue sur la copie. Le dossier de compilation est un volume Docker, gardé d'un passage à l'autre.
@@ -113,19 +114,22 @@ Codes du gate, ceux de Foyer : 0 vert ; 1 verdict contraire à la déclaration ;
 
 ### 4. Quand il se joue, et ce qui bloque
 
-| Moment | Ce qui se joue | Ce qu'un rouge bloque |
-|---|---|---|
-| **Chaque PR** | la forme et les orphelins de tout le catalogue ; puis les mutants dont le fichier, un fichier de tests ou la ligne du catalogue a changé | la fusion |
-| **Chaque semaine**, sur `main` | tout le catalogue | la prochaine étiquette de version. Un responsable et une date sont notés sous deux jours ouvrés |
-| **Avant une étiquette de version** | tout le catalogue, sur le commit étiqueté | l'étiquette |
-| **Mise à jour de Rust, de `Cargo.lock` ou de l'image de PostgreSQL** | tout le catalogue | la fusion |
+| Moment | Où | Ce qui se joue | Ce qu'un rouge bloque |
+|---|---|---|---|
+| **Chaque PR** | GitHub | la forme et les orphelins de tout le catalogue, sans compiler | la fusion |
+| **Chaque PR qui touche une story** | le poste | les mutants de cette story ; et ceux d'une autre story, si un de leurs fichiers de tests ou leur ligne du catalogue a changé | la fusion : la PR porte le rapport, avec son commit, et qui relit le vérifie |
+| **Avant une étiquette de version** | le poste | tout le catalogue, sur le commit étiqueté | l'étiquette. Un responsable et une date sont notés sous deux jours ouvrés |
 
-- **Rien n'est sauté en silence.** Trente minutes au plus sur une PR. Au-delà, le gate est rouge et nomme les mutants non joués : on découpe la PR, ou on joue la
-  commande sur le poste et on joint le rapport, avec son commit.
-- **Ces trente minutes sont une hypothèse.** Aucune mesure n'existe sans code. La première story qui joue dix mutants mesure la durée et corrige ce chiffre ici.
-- **Un job à part**, à côté des gates rapides. Les machines standard de GitHub sont gratuites pour un dépôt public [6].
-- **Le passage de la semaine ne se croit pas sur parole.** GitHub ne lance un travail planifié que depuis la branche par défaut, peut le retarder, et l'arrête après
-  soixante jours sans activité dans un dépôt public [7]. L'étiquette exige donc un rapport complet sur son propre commit.
+- **Une story est touchée** quand la PR change une ligne d'un de ses mutants, ou ajoute sa ligne « Fait ».
+- **Pourquoi une exception à la story touchée** : un test affaibli ne se voit pas autrement. Le code n'a pas changé, tous les tests sont verts, et le mutant d'une autre
+  story survivrait jusqu'à la version. Un code changé, lui, garde ses tests, et un défaut qui ne s'y pose plus se voit sans compiler : orphelin.
+- **GitHub ne joue aucun mutant.** Les PR n'y ont que les gates rapides. Le catalogue compte 361 mutants. À trois minutes l'un, durée supposée et pas mesurée, tout
+  rejouer prend environ dix-huit heures. Un travail de GitHub s'arrête à six heures [6]. Le passage complet n'est donc pas planifié chaque semaine.
+- **Une mise à jour** de Rust, de `Cargo.lock` ou de l'image de PostgreSQL passe les gates ordinaires. Elle ne rejoue pas le catalogue : le passage d'avant la version le fait.
+- **Trente minutes au plus par passage sur une PR**, et rien n'est sauté en silence. Au-delà, le gate est rouge et nomme les mutants non joués. Relancé sur le même commit,
+  il reprend où il s'est arrêté. Il n'est vert que quand tous sont joués. À trois minutes l'un, un passage en joue dix : une story qui en porte plus demande deux passages.
+- **Le passage complet n'a pas cette limite.** Il reprend aussi après un arrêt, sur le même commit seulement. Un commit de plus le recommence : le code de la version est figé avant.
+- **Ces durées sont des hypothèses.** Aucune mesure n'existe sans code. La première story qui joue dix mutants mesure la durée et corrige ces chiffres ici.
 
 ### 5. Où vit le gate
 
@@ -143,7 +147,9 @@ d'une règle réelle, dont un sur une migration SQL. Le format reste celui de Fo
 | `avant` absent, puis présent deux fois | orphelin, 2 |
 | « prévu » dont la story est faite | 4 |
 | « prévu » sans `test_prevu` ; règle inconnue du modèle ; ligne « Fait » mal formée | 4 |
-| `test_prevu` qui contient « borne », note sans « Tue : » | 4 |
+| note sans « Tue : », puis « Tue : » sans valeur | 4 |
+| six mutants pour une règle `R-` ; six pour une exigence `SEC`, une exigence `FR` ou un ADR | 0 ; 4 |
+| passage arrêté puis relancé, sur le même commit, puis sur un autre | il reprend ; il recommence |
 | « à placer » dans une PR, puis avant une étiquette, puis sur un mutant ancré | 0 et nommé, puis 4, puis 4 |
 | faiblesse sans objet qu'un mutant cite, ou sans `finit_si` | 4 |
 | test affaibli dans une PR, code inchangé | le mutant est rejoué, 1 |
@@ -173,12 +179,13 @@ La veille de Foyer compare le catalogue à une liste de faiblesses (CWE). Certai
 | Option | Pour | Contre |
 |---|---|---|
 | cargo-mutants comme gate | rien à écrire ; sait se limiter à un diff [1] | ses défauts sont généraux : il ne dit pas quelle règle est tenue. Il reste un indicateur possible, jamais bloquant |
-| Tout le catalogue à chaque PR | le plus sûr | une compilation par mutant : la PR attendrait trop |
+| Tout le catalogue à chaque PR | le plus sûr | une compilation par mutant : environ dix-huit heures, supposées |
+| Tout le catalogue chaque semaine | un écart se voit entre deux versions | les mêmes dix-huit heures chaque semaine, plus qu'un travail de GitHub ne permet |
 | Seulement avant une version | le moins cher | un test affaibli se découvre des semaines plus tard |
 | Tous les mutants dans un seul programme, choisis au lancement | une seule compilation | du code de défaut dans le programme livré, ou deux programmes à garder égaux |
 | « Story faite » lue sur GitHub | rien à écrire | le gate dépend du réseau et d'un état hors du dépôt |
 | La valeur qui tue dans un champ à part | plus facile à lire par un outil | un écart de plus au format de Foyer, vide pour la plupart des mutants |
-| **Mutants touchés en PR, tout chaque semaine et avant une version (retenu)** | bloque là où le risque change | un test partagé modifié n'est vu qu'au passage complet |
+| **Mutants de la story touchée et des tests changés en PR, tout avant une version (retenu)** | bloque là où le risque change ; rien de lourd sur GitHub | l'effet d'une dépendance ou d'un code partagé n'est vu qu'avant la version ; le rapport d'une PR se vérifie par une personne |
 
 ## Conséquences
 
@@ -189,7 +196,7 @@ La veille de Foyer compare le catalogue à une liste de faiblesses (CWE). Certai
 
 ## Sources
 
-Lues le 2026-12-27.
+Lues le 2026-12-27, sauf la sixième, le 2026-12-28.
 
 1. cargo-mutants : [coût par mutant](https://github.com/sourcefrog/cargo-mutants/blob/main/book/src/shards.md) et
    [limite à un diff](https://github.com/sourcefrog/cargo-mutants/blob/main/book/src/pr-diff.md)
@@ -197,5 +204,4 @@ Lues le 2026-12-27.
 3. nextest : [codes de sortie](https://docs.rs/nextest-metadata/latest/nextest_metadata/enum.NextestExitCode.html)
 4. nextest : [choisir des tests](https://nexte.st/docs/filtersets/reference/)
 5. nextest : [lancer les tests](https://nexte.st/docs/running/)
-6. GitHub : [facturation d'Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
-7. GitHub : [travaux planifiés](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+6. GitHub : [limites d'Actions](https://docs.github.com/en/actions/reference/limits)
