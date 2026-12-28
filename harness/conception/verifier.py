@@ -3321,7 +3321,7 @@ def verifier_exemples(api, modele):
     return ecarts
 
 
-MONTANT = re.compile(r"(?<![\d,])-?\d{1,3}(?: \d{3})*,\d\d(?!\d)")
+MONTANT = re.compile(r"(?<![\dA-Z,])-?\d{1,3}(?: \d{3})*,\d\d(?!\d)")
 NOMBRE = r"\d{1,3}(?: \d{3})*(?:,\d+)?"
 TERME = rf"\(?-?{NOMBRE}\)?(?: €\)?)?(?: (?!et |ou )[a-zàéèêç']+)*"
 SOMME = rf"{TERME}(?: [×/+-] {TERME})*"

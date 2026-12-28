@@ -1678,6 +1678,10 @@ class Conception(unittest.TestCase):
             textes[ou] = re.sub(avant, apres, textes[ou], count=1)
         return v.verifier_montants(**textes)
 
+    def test_montant_apres_le_nom_d_un_lot(self):
+        """« B2 173,91 » dit un lot et sa part, et non 2 173,91."""
+        self.assertEqual(v.montants("A1, B1 et B2 173,91 €, C2 0,00 €, 2 173,91 € et -30,48 €"), [17391, 0, 217391, -3048])
+
     def test_montants_sans_defaut(self):
         self.assertEqual(self.montants(), [])
 
