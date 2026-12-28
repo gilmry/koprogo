@@ -1,7 +1,7 @@
 # Epics et stories de la 0.1.0
 
-- **Statut** : reprises une dix-septième fois le 2026-12-28, après trois règles sur les frais d'un procès.
-  Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `546e009d`. Cette reprise n'est pas
+- **Statut** : reprises une dix-huitième fois le 2026-12-28, après la relecture des essais sur les frais d'un procès.
+  Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `1ed3d6c1`. Cette reprise n'est pas
   encore relue par le [Validateur](../validation.md), dont le dernier avis porte sur un texte plus ancien. Le PO
   accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
@@ -88,6 +88,8 @@ leur epic : aucun autre numéro n'a bougé.
   autre taille ne change.
 - Dix-septième reprise, deux stories : 5.31 (pour qui vaut la dispense, et la charge sans autre payeur, à part de 5.26) et
   6.45 (lot vendu, à part de 6.13, 6.17, 6.19 et 6.39). Aucune autre taille ne change.
+- Dix-huitième reprise, aucune story neuve, aucune taille changée : des essais précisés en 4.26, 4.36, 5.30, 5.31 et 6.45,
+  et quatre preuves nommées en 4.11 et 4.26, après la [relecture des tests](../pertinence-des-tests.md).
 
 Quatre de ces stories portent un test commun et la liste des gestes ou des cas qu'il couvre : 1.29, 1.32, 1.35 et 3.9.
 Une story plus tardive y ajoute son geste, chez elle, en une ligne.
@@ -274,7 +276,7 @@ Numéros du [modèle](../../domaine/modele-de-domaine.md#13-questions-de-droit),
 | C | 62 | départ d'une ACP avec ses données | 6.40 |
 | C | 64 | rappel de la copie au syndic sortant | 6.37 |
 | B | 65 | syndic élu aussi au conseil ou comme commissaire | 1.6 |
-| B | 66 | frais d'un procès : un seul cotitulaire y est partie ; base de travail, tout le lot | 5.31 |
+| B | 66 | frais d'un procès : un seul cotitulaire y est partie ; base de travail, tout le lot | 5.31, 6.45 |
 | B | 67 | frais d'un procès : demande en retour | 5.26 |
 
 Sans ligne ici, à lire dans le modèle : 2, 9, 12, 13, 17, 22, 26 et 29 en B ; 11 et 18 en C.

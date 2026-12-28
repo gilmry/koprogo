@@ -141,3 +141,16 @@ Dans les [stories](../conception/stories/README.md) seulement. Vingt-sept storie
 - **Question 66** : tout le lot, base de travail, à confirmer par un juriste avant tout usage réel.
 - **Tailles** : 197 stories, 20 S, 111 M, 66 L, 159,25 jours, 191,1 avec la réserve. Incrément 2 inchangé.
 - Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+
+## Essais précisés après la relecture du Testing engineer
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `1ed3d6c1`
+- **Source** : [pertinence des tests](../conception/pertinence-des-tests.md), § 3.7, et FR-027.
+- **5.30** : quatrième réponse dans les deux rôles ; pourvoi de l'ACP qui ne change rien ; charge sans autre payeur, l'ACP
+  demande ; un appel qui change l'issue, pour les deux connexions.
+- **5.31** : société titulaire de C2, avec ses montants. **4.36** : un résultat par ordre.
+- **4.11, 4.26** : quatre preuves nommées. La 4.26 joue aussi la ligne sous le champ, et « fondée » sans décision citée.
+- **6.45** : jouissance le 15 juin ; clé qui ne vise que le lot vendu, à montrer au juriste et au comptable (question 66). Un
+  défaut de plus : garder les parts d'avant alors que l'acheteur reste pour payer.
+- **Tailles** : rien ne change, 197 stories, 159,25 jours. La 5.30 est très pleine : une coupe est proposée, pas faite.
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.

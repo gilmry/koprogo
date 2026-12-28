@@ -1020,24 +1020,28 @@ les deux fonds et les dettes.
     perd : de même ; Nadia gagne, le pourvoi de l'ACP est rejeté, « Ce jugement ne change rien à la demande de
     départ. », puis un troisième litige dit « non fondée » : A2 porte 0,00 €, puis 0,00 €, puis 160,00 € ; décision
     cassée : les parts ne changent pas avant le nouveau jugement, et une seule fois après ; appel irrecevable de
-    Nadia, puis de l'ACP : l'issue d'avant tient ; quatrième réponse sur un premier litige, ou sur un recours sans
-    issue d'avant : A2 et A1 portent 160,00 € chacun ; elle remplace une fin sans jugement : de même ; « fondée »,
-    puis corrigée par elle : A2 passe de 0,00 € à 160,00 €, et l'inverse : de 160,00 € à 0,00 € ; « non fondée »
-    inscrite par erreur sur l'appel irrecevable de l'ACP, puis corrigée par elle : « fondée » tient de nouveau, A2
-    0,00 € ; jugement corrigé, qui citait le mauvais litige : les parts faites pour lui sont défaites ; appel en
-    cours, ou fini par un désistement : l'issue d'avant tient ; appel qui ne cite pas le premier litige et a sa
-    propre charge de 1 000,00 €, avec la quatrième réponse : A2 porte 160,00 € de cette charge, et garde 0,00 € de
-    l'autre ; litige où l'ACP demande, inscrit par erreur « l'autre partie », puis jugé « non fondée » : A2 porte
-    160,00 €, et, une fois le rôle corrigé, 0,00 €, A1 190,48 € ; un recours qui le citait suit le rôle corrigé ;
-    deux charges liées, 200,00 € dont la clé ne vise que A2, et 1 000,00 € selon les quotités : Nadia gagne, puis
-    l'ACP gagne en appel, A2 porte 200,00 € de la première avant et après, et 0,00 €, puis 160,00 € de la seconde ;
-    rôle corrigé qui dispense Nadia : la première ne bouge pas, et la seconde passe à 0,00 €.
-  - `@security` : jugement du recours et validation de la charge ensemble, puis rôle corrigé et jugement ensemble, à
-    deux connexions, dans les deux ordres : les mêmes parts ; Sofia, qui inscrit le jugement, ne lit ni montant, ni
-    part, et la réponse ne dit pas qu'une part a changé. Défauts à remettre : prendre qui fait appel pour qui a
-    demandé ; compter la quatrième réponse comme une issue ; s'arrêter à deux litiges ; garder les parts d'avant
-    après une correction ; dispenser sans issue d'avant ; appliquer l'issue à un litige qui n'est pas cité ; lire la
-    suite des litiges avant le verrou de l'ACP ; recalculer la charge sans autre payeur.
+    Nadia, puis de l'ACP : l'issue d'avant tient ; l'ACP demande et perd, puis son pourvoi reçoit la quatrième
+    réponse : « non fondée » tient, A2 garde 0,00 € et A1 190,48 € ; quatrième réponse sur un premier litige, que
+    Nadia demande, puis que l'ACP demande, un test chacun, et de même sur un recours sans issue d'avant : à chaque
+    fois, A2 et A1 portent 160,00 € chacun ; elle remplace une fin sans jugement : de même ; « fondée », puis
+    corrigée par elle : A2 passe de 0,00 € à 160,00 €, et l'inverse : de 160,00 € à 0,00 € ; « non fondée » inscrite
+    par erreur sur l'appel irrecevable de l'ACP, puis corrigée par elle : « fondée » tient de nouveau, A2 0,00 € ;
+    jugement corrigé, qui citait le mauvais litige : les parts faites pour lui sont défaites ; appel en cours, ou
+    fini par un désistement : l'issue d'avant tient ; appel qui ne cite pas le premier litige et a sa propre charge
+    de 1 000,00 €, avec la quatrième réponse : A2 porte 160,00 € de cette charge, et garde 0,00 € de l'autre ;
+    litige où l'ACP demande, inscrit par erreur « l'autre partie », puis jugé « non fondée » : A2 porte 160,00 €,
+    et, une fois le rôle corrigé, 0,00 €, A1 190,48 € ; un recours qui le citait suit le rôle corrigé ; deux charges
+    liées, 200,00 € dont la clé ne vise que A2, et 1 000,00 € selon les quotités : Nadia gagne, puis l'ACP gagne en
+    appel, A2 porte 200,00 € de la première avant et après, et 0,00 €, puis 160,00 € de la seconde ; rôle corrigé
+    qui dispense Nadia : la première ne bouge pas, et la seconde passe à 0,00 € ; charge de 200,00 € dont la clé ne
+    vise que A2, l'ACP demande et gagne, puis Nadia fait appel et gagne : A2 porte 200,00 € avant et après.
+  - `@security` : Nadia avait gagné, puis le jugement d'appel, « non fondée », et la validation de la charge
+    ensemble, à deux connexions : A2 porte 160,00 € dans les deux ordres ; rôle corrigé et jugement ensemble, à deux
+    connexions, dans les deux ordres : les mêmes parts ; Sofia, qui inscrit le jugement, ne lit ni montant, ni part,
+    et la réponse ne dit pas qu'une part a changé. Défauts à remettre : prendre qui fait appel pour qui a demandé ;
+    compter la quatrième réponse comme une issue ; s'arrêter à deux litiges ; garder les parts d'avant après une
+    correction ; dispenser sans issue d'avant ; appliquer l'issue à un litige qui n'est pas cité ; lire la suite des
+    litiges avant le verrou de l'ACP ; recalculer la charge sans autre payeur.
 - **Preuves** : `parts_suivent_l_issue_qui_tient`, `parts_suivent_le_role_corrige`
 - **Note** : décidé par délégation du PO, à confirmer par un juriste. À part de 5.26, déjà pleine. Opposition :
   comme l'appel. Un exercice clos est en 6.44, un lot vendu en 6.45.
@@ -1061,13 +1065,13 @@ les deux fonds et les dettes.
   - `@negative` : jugement envoyé avec le lot à dispenser, puis charge envoyée avec la même chose (cas 4,
     `champ_invalide`) : à chaque fois, c'est refusé, ni jugement, ni brouillon ne naît, et aucune part ne change.
   - `@edge` : Marc, non cité, a C1 à lui seul : C1 paie ses 176,47 € ; partie adverse qui n'est pas copropriétaire,
-    un fournisseur, dans les deux rôles et pour chaque issue : A2 et A1 gardent 160,00 € ; société citée et
-    dispensée : ses lots portent 0,00 €, ceux de la personne qui la représente paient leur part ; ACP de deux lots,
-    600 quotités à Ève seule et 400 à Ève et Marc, Ève gagne : le jugement s'inscrit sans avertissement, et les lots
-    gardent 600,00 € et 400,00 € ; deux charges liées au litige de Nadia, 200,00 € dont la clé ne vise que A2, et
-    1 000,00 € selon les quotités, puis Nadia gagne : A2 garde 200,00 € de la première, et porte 0,00 € de la seconde,
-    dont A1 porte 190,48 € ; la charge dont la clé ne vise que A2, validée après le jugement : acceptée, et A2 la
-    porte.
+    un fournisseur, dans les deux rôles et pour chaque issue : A2 et A1 gardent 160,00 € ; société titulaire de C2,
+    représentée par la personne titulaire de C1, citée et gagnante : C2 porte 0,00 €, C1 176,47 € et A1 188,24 € ;
+    ACP de deux lots, 600 quotités à Ève seule et 400 à Ève et Marc, Ève gagne : le jugement s'inscrit sans
+    avertissement, et les lots gardent 600,00 € et 400,00 € ; deux charges liées au litige de Nadia, 200,00 € dont
+    la clé ne vise que A2, et 1 000,00 € selon les quotités, puis Nadia gagne : A2 garde 200,00 € de la première, et
+    porte 0,00 € de la seconde, dont A1 porte 190,48 € ; la charge dont la clé ne vise que A2, validée après le
+    jugement : acceptée, et A2 la porte.
   - `@security` : Ève citée et gagnante : Marc lit les mêmes champs et les mêmes pièces qu'avant, et n'est pas
     partie adverse ; charge qui garde ses parts, faute d'un autre payeur : la réponse au jugement et à la validation
     est la même que pour une autre charge, sans avertissement, ni texte, ni champ de plus. Défauts à remettre : ne

@@ -555,7 +555,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     que la décision est ailleurs ; annuler la décision citée ; annoncer hors de la transaction ; écrire dès le
     premier envoi ; croire une empreinte sans tout relire ; remplir le rôle à la place de la personne quand il
     manque.
-- **Preuves** : `decision_d_une_autre_acp_inconnue`
+- **Preuves** : `decision_d_une_autre_acp_inconnue`, `role_manquant_refuse`
 - **Note** : décidé par délégation du PO. Ce que la partie adverse ne lit pas est en 4.32, la fin du litige en 4.24
   et 4.26, sa correction, rôle compris, en 4.25, un recours en 4.36, les votes qu'il retient en 4.28, jusqu'à quand
   en 4.35, et ses frais en 5.3, 5.26, 5.27, 5.30, 6.39 et 6.44.
@@ -929,14 +929,17 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     remplacer (cas 4, `etat_change`) ; fin sans jugement après la quatrième réponse (cas 4, `etat_change`) ;
     jugement qui ne cite ni litige, ni décision, avec son jour, sa pièce et son texte seuls (cas 4,
     `champ_invalide`) : à chaque fois, c'est refusé, aucun litige ne change et rien n'est annoncé.
-  - `@edge` : issues « fondée » et « non fondée », un test chacune : elles sont gardées ; demande rejetée sans être
-    examinée : « non fondée » ; litige terminé, il reste lisible ; jugement qui ne cite que la décision : le litige
-    reste en cours, puis un second le remplace, cite aussi le litige, et le termine ; jugement qui cite le mauvais
-    litige, puis corrigé : ce litige est de nouveau en cours, et les deux jugements se lisent ; jugement sur un
-    litige « terminé sans jugement » : accepté, il remplace cette fin, et les deux se lisent ; quatrième réponse sur
-    un tel litige : de même, et il se lit « terminé, sans issue », non plus « terminé sans jugement » ; cette
-    réponse corrigée par « non fondée », puis « fondée » corrigée par cette réponse : l'état suit le second
-    jugement, et les deux se lisent ; jugement inscrit avec un code de seize minutes : accepté.
+  - `@edge` : issues « fondée » et « non fondée », un test chacune : elles sont gardées ; « fondée », dans un
+    jugement qui cite le litige, mais pas la décision attaquée : la décision reste en vigueur ; sous le champ, la
+    ligne se lit mot pour mot : « Répondez pour la demande de départ, celle du premier procès, et non pour
+    l'appel. » ; demande rejetée sans être examinée : « non fondée » ; litige terminé, il reste lisible ; jugement
+    qui ne cite que la décision : le litige reste en cours, puis un second le remplace, cite aussi le litige, et le
+    termine ; jugement qui cite le mauvais litige, puis corrigé : ce litige est de nouveau en cours, et les deux
+    jugements se lisent ; jugement sur un litige « terminé sans jugement » : accepté, il remplace cette fin, et les
+    deux se lisent ; quatrième réponse sur un tel litige : de même, et il se lit « terminé, sans issue », non plus
+    « terminé sans jugement » ; cette réponse corrigée par « non fondée », puis « fondée » corrigée par cette
+    réponse : l'état suit le second jugement, et les deux se lisent ; jugement inscrit avec un code de seize
+    minutes : accepté.
   - `@security` : une fin et un jugement ensemble : le jugement est en vigueur, dans les deux ordres ; Sofia
     remplace le jugement qu'elle a inscrit ; celui d'un autre, puis un identifiant inconnu : le même 404 ; la
     réponse faite à Sofia ne dit rien du litige, même s'il était terminé, et la quatrième réponse reçoit la même que
@@ -945,7 +948,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     jugement pour une issue ; oublier d'annoncer la décision rétablie ; lire l'état avant le verrou ; inscrire un
     jugement sans objet ; refuser la quatrième réponse après une fin sans jugement ; la lire comme cette fin ; ôter
     la ligne sous le champ.
-- **Preuves** : `fin_et_jugement_ensemble`, `jugement_sans_objet_refuse`
+- **Preuves** : `fin_et_jugement_ensemble`, `jugement_sans_objet_refuse`, `sans_changement_remplace_la_fin`,
+  `issue_jamais_deduite_de_l_annulation`, `ligne_demande_de_depart_lue`
 - **Note** : décidé par délégation du PO. Qu'une demande rejetée sans être examinée soit « non fondée » est à
   confirmer par un juriste. Un recours, et l'issue qui tient dans toute la suite, sont en 4.36. L'effet sur les
   parts est en 5.26, 5.30, 6.39 et 6.44. L'effet d'un jugement corrigé ou tardif sur les votes gardés est en 4.34,
@@ -1331,11 +1335,11 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     lecture, « terminé, sans issue » ; Sofia l'inscrit avec le seul numéro de rôle, sans que l'issue d'avant lui
     soit demandée ni rendue ; recours remplacé avec un code ancien et un autre rôle : `code_recent_requis`, puis,
     avec un code récent, « role_different » ; le même par le syndic partie adverse : « syndic_partie_adverse » ;
-    rôle du premier litige corrigé et recours inscrit ensemble, à deux connexions, dans les deux ordres : le recours
-    a le rôle corrigé, ou reçoit `etat_change`. Défauts à remettre : croire le rôle envoyé ; comparer le rôle avant
-    le droit de lire ; le comparer avant l'âge du code ; recopier le rôle sur le recours ; compter la quatrième
-    réponse comme une issue ; s'arrêter à deux litiges ; rendre l'issue d'avant sur le recours ; lire le litige
-    d'avant avant le verrou.
+    rôle du premier litige corrigé et recours inscrit ensemble, à deux connexions, un test par ordre ; correction
+    d'abord : le recours reçoit `etat_change`, et aucun recours ne naît ; recours d'abord : il est inscrit, puis il
+    a le rôle corrigé. Défauts à remettre : croire le rôle envoyé ; comparer le rôle avant le droit de lire ; le
+    comparer avant l'âge du code ; recopier le rôle sur le recours ; compter la quatrième réponse comme une issue ;
+    s'arrêter à deux litiges ; rendre l'issue d'avant sur le recours ; lire le litige d'avant avant le verrou.
 - **Preuves** : `recours_garde_le_role`, `issue_qui_tient_dans_la_suite`, `sans_changement_meme_lecture`,
   `refus_d_un_litige_dans_l_ordre` (part du rôle)
 - **Note** : décidé par délégation du PO. À part de 4.26, déjà pleine. Que la dernière issue vaille pour toute la

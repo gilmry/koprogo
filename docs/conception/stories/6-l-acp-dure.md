@@ -1561,19 +1561,24 @@ Incrément 4. Les moments où tout se perd d'habitude.
     de Nadia : Ida porte 0,00 € et Nadia 86,96 €.
   - `@negative` : personne à dispenser envoyée avec la confirmation de la vente (cas 4, `champ_invalide`) : c'est
     refusé, la vente n'est pas confirmée et aucune part ne change.
-  - `@edge` : charge extraordinaire de 1 000,00 € liée, décidée le 12 mars, avant le compromis, acte le 15 juin,
-    Nadia gagne : appelée le 1er juin, Nadia seule la porterait, A2 0,00 €, A1, B1 et B2 190,48 € chacun, C1 et
-    C2 178,57 €, G1 et G2 35,71 € ; appelée le 20 juin, Ida la porte, 160,00 €, et A1 160,00 € ; charge ordinaire du
-    Critère, 2027 clos, puis Nadia gagne : l'écriture rend 80,00 € à Nadia, et demande 6,96 € à Ida, 13,91 € à A1,
-    B1 et B2, 13,05 € à C1, 13,04 € à C2, 2,61 € à G1 et G2 ; procès déjà gagné et 2027 clos, puis vente apprise :
-    l'écriture demande 86,96 € à Ida, rend à chaque autre lot l'écart entre sa part d'avant, 190,48 € pour A1, B1 et
-    B2, 178,57 € pour C1 et C2, 35,71 € pour G1 et G2, et sa part du Critère, et ses lignes font zéro ; dans les
-    deux ordres, les mêmes parts à la fin.
+  - `@edge` : la charge du Critère, jouissance le 15 juin, Nadia gagne : Nadia porte 0,00 €, Ida 92,22 €, A1, B1 et
+    B2 172,91 € chacun, C1 162,11 €, C2 162,10 €, G1 et G2 32,42 € chacun, soit 1 000,00 € ; charge ordinaire de
+    200,00 € pour juin 2027, liée au même litige, dont la clé ne vise que A2, jouissance le 16 juin, Nadia gagne :
+    Nadia porte 0,00 € et Ida 200,00 € ; charge extraordinaire de 1 000,00 € liée, décidée le 12 mars, avant le
+    compromis, acte le 15 juin, Nadia gagne : appelée le 1er juin, Nadia seule la porterait, A2 0,00 €, A1, B1 et
+    B2 190,48 € chacun, C1 et C2 178,57 €, G1 et G2 35,71 € ; appelée le 20 juin, Ida la porte, 160,00 €, et
+    A1 160,00 € ; charge ordinaire du Critère, 2027 clos, puis Nadia gagne : l'écriture rend 80,00 € à Nadia, et
+    demande 6,96 € à Ida, 13,91 € à A1, B1 et B2, 13,05 € à C1, 13,04 € à C2, 2,61 € à G1 et G2 ; procès déjà gagné
+    et 2027 clos, puis vente apprise : l'écriture demande 86,96 € à Ida, rend à chaque autre lot l'écart entre sa
+    part d'avant, 190,48 € pour A1, B1 et B2, 178,57 € pour C1 et C2, 35,71 € pour G1 et G2, et sa part du Critère,
+    et ses lignes font zéro ; dans les deux ordres, les mêmes parts à la fin.
   - `@security` : Ida lit sa part et sa ligne, sans aucun montant de Nadia, et Nadia les siennes, sans aucun montant
     d'Ida ; jugement et confirmation de la vente ensemble, à deux connexions, dans les deux ordres : les mêmes
     parts ; l'écriture échoue au milieu : ni la vente, ni une ligne ne s'inscrivent. Défauts à remettre : lire la
     dispense sur le lot, sans regarder qui porte la charge ; dispenser le lot entier ; faire payer à l'acheteur la
-    part du vendeur ; arrondir les quotités avant la répartition ; n'écrire que pour le vendeur et l'acheteur.
+    part du vendeur ; arrondir les quotités avant la répartition ; n'écrire que pour le vendeur et l'acheteur ;
+    garder les parts d'avant alors que l'acheteur reste pour payer.
 - **Preuves** : `dispense_suit_la_personne_citee`
 - **Note** : décidé par délégation du PO, à confirmer par un juriste et par un comptable. À part de 6.13, 6.17, 6.19
-  et 6.39, déjà pleines. Sans dispense, le partage de FR-043 ne change pas.
+  et 6.39, déjà pleines. Sans dispense, le partage de FR-043 ne change pas. Charge dont la clé ne vise que le lot
+  vendu, où Ida paie tout : cas à montrer au juriste et au comptable avant tout usage réel (question 66).
