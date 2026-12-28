@@ -39,3 +39,30 @@ Dans les [stories](../conception/stories/README.md) seulement. Vingt-sept storie
 ## Pas fait
 
 - Aucun test n'est joué, aucun code n'existe. Aucune issue n'est créée. Rien n'est poussé.
+
+## Votes gardés pendant un litige, et preuves de sécurité nommées
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `355f4172`
+- **Règle corrigée** : corriger un litige n'efface jamais un vote sur-le-champ (4.25, 4.28 à 4.31).
+- **Trois stories neuves**, à part de 4.28 : 4.33 (litige remplacé), 4.34 (fin ou jugement qui change), 4.35 (dernier
+  jour lu sur le litige).
+- **Tailles** : 4.29 passe de S à M, 4.27 et 4.31 de M à L. Total : 192 stories, 20 S, 106 M, 66 L, 155,5 jours, 186,6
+  avec la réserve. L'incrément 1 ne change pas.
+- **Dossier de vente** (6.4) : ce jour n'y est pas.
+- **Preuves** : les 35 écrites le 28 décembre ont chacune leur story. Changent aussi pour elles : 0.13, 4.9, 4.11, 4.23,
+  4.24, 5.27.
+- **Huit défauts à remettre** du [product manager](2026-12-28-product-manager.md) : quatre en 4.33, quatre en 4.29.
+- **À confirmer** par l'ASBL seule : 4.23, 4.27 à 4.31, 4.33 à 4.35.
+- **Essai retiré, sa règle a disparu** (4.28) : « il ne vise plus l'assemblée : effacés le 1er septembre, dans la même
+  transaction ». En 4.33, les votes restent jusqu'au 1er octobre compris.
+
+### À reprendre par d'autres
+
+- **Architecte sécurité** : dans `preuves-securite.md` et `securite.md`, cinq preuves rangées sous 4.28 sont maintenant en
+  4.33, 4.34 et 4.35, et le nombre de stories est à refaire.
+- **UX** : les écrans de 4.33 à 4.35 dans la maquette. **Validateur** : relire.
+- Sans preuve qui les nomme, donc sans ligne « Preuves » : 1.30, 1.42, 6.40, 6.41, 6.42.
+
+### Pas fait
+
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.

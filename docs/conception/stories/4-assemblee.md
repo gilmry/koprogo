@@ -377,10 +377,10 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 
 ### 4.9 : Rédiger et transmettre le PV
 - **En tant que** syndic, **je veux** un PV tiré des votes, **afin qu'**il soit exact.
-- **Exigences** : FR-024, FR-004, FR-046, SEC-001, SEC-003, SEC-007, SEC-009, SEC-014, SEC-020, SEC-022, SEC-023,
-  SEC-029
+- **Exigences** : FR-024, FR-004, FR-046, SEC-001, SEC-003, SEC-005, SEC-007, SEC-009, SEC-014, SEC-020, SEC-022,
+  SEC-023, SEC-029
 - **Points d'API** : `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal`, `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature`
-- **Après** : 4.7, 4.14, 1.23, 1.35, 1.36, 1.38
+- **Après** : 4.7, 4.14, 1.23, 1.29, 1.35, 1.36, 1.38
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/assemblees/:id` : PV à relire, à imprimer, à signer, transmis et quel jour ; retard ; PV
   périmé par une correction, à rédiger de nouveau ; mon vote ; à remettre sur papier. `/titres` : titre à confirmer,
@@ -423,21 +423,25 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     page de séance restée ouverte ; signataire effacé entre la séance et la signature : il est cité, le PV passe et
     sa fiche ne change pas ; ni le PV, ni sa lecture, ni un document ne disent qu'un vote sans droit était « pour »,
     ni ne portent le résultat avec ces voix, ou un signe qu'il existe ; le PV transmis, personne ne le lit plus,
-    même en dépannage, à une date d'avant le PV, ou en rejouant une demande d'avant. Défauts à remettre : laisser
-    les bulletins ouverts après le PV ; rendre le `mon_vote` d'une autre personne ; ne regarder que le dépôt du PV ;
-    ne chercher le lien que par le titre cité ; ne pas relire l'état de l'assemblée ; refuser un signataire effacé ;
-    ne pas relire le PV sous les verrous ; verrouiller la nouvelle fiche après l'ACP ; lire l'état du PV avant le
+    même en dépannage, à une date d'avant le PV, ou en rejouant une demande d'avant. PV transmis et accès de qui
+    agit fermé, à deux connexions, dans les deux ordres : la fermeture d'abord, 401 `non_connecte` et le PV n'est
+    pas transmis, la transmission d'abord, elle vaut (règle commune : 1.29). Défauts à remettre : laisser les
+    bulletins ouverts après le PV ; rendre le `mon_vote` d'une autre personne ; ne regarder que le dépôt du PV ; ne
+    chercher le lien que par le titre cité ; ne pas relire l'état de l'assemblée ; refuser un signataire effacé ; ne
+    pas relire le PV sous les verrous ; verrouiller la nouvelle fiche après l'ACP ; lire l'état du PV avant le
     verrou, pour une correction, puis pour une rédaction ; signer sans comparer le document ; nommer un blanc parmi
     les abstentions ; composer le PV depuis la lecture de la séance ; juger le droit à la date demandée ; rendre le
-    premier corps au rejeu.
+    premier corps au rejeu ; se fier à la session lue avant le verrou.
 - **Preuves** : `bulletins_fermes_apres_le_pv`, `mon_vote_est_le_mien`, `document_echappe`, `blanc_nomme_personne`,
-  `deposer_le_pv_c_est_preparer`, `ancien_texte_refuse_au_depot`, `un_seul_titre_par_decision` ; mutants
-  M-SEC-023-1, M-SEC-023-3, M-SEC-022-2, M-R-G10-2, M-R-G17-3, M-R-T10-2, M-R-T10-4.
+  `deposer_le_pv_c_est_preparer`, `ancien_texte_refuse_au_depot`, `un_seul_titre_par_decision`,
+  `transmettre_un_pv_relit_la_session` ; mutants M-SEC-023-1, M-SEC-023-3, M-SEC-022-2, M-R-G10-2, M-R-G17-3,
+  M-R-T10-2, M-R-T10-4.
 - **Note** : relire son propre vote est gardé par le PO le 2026-12-26, et à confirmer par un juriste. Que le conseil
   voie à qui remettre le PV sur papier est gardé aussi. Signer prend les fiches de qui reçoit un titre, puis l'ACP.
   Une personne élue puis effacée est en 4.16. La sortie d'un PV non déposé est le treizième parcours, rejoué en 6.7.
   Un résultat proclamé autre que le calcul est en 4.20. La lecture de son vote finit avec les votes notés : 4.27 et
-  4.30. Un PV resté sans transmission s'annonce en 4.29.
+  4.30. Un PV resté sans transmission s'annonce en 4.29. Que rien ne s'efface quand la session est fermée se prouve
+  en 4.23 et 4.27.
 
 ### 4.20 : Noter ce que le président a proclamé
 - **En tant que** syndic, **je veux** que le PV dise le résultat proclamé et le résultat calculé, **afin que**
@@ -523,21 +527,24 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     assemblée ne seront pas retenus, et aucun avertissement ; nom libre proche de celui de Nadia : une ligne sous le
     champ, aucun avertissement ; litige inscrit avec un code de seize minutes : accepté ; pièce du litige effacée
     par la commande (1.21), le litige reste et dit que sa pièce est retirée.
-  - `@security` : une décision d'une autre ACP reçoit le refus d'une décision inconnue, mot pour mot ; un litige
-    d'une autre ACP : 404, comme un inconnu ; un litige inscrit ne se modifie pas, même en base ; action sans
+  - `@security` : une décision d'une autre ACP, seule ou avec une bonne, reçoit le refus d'une décision inconnue,
+    mot pour mot, et aucun litige ne naît ; une bonne seule : le litige est inscrit, et elle garde son effet ; un
+    litige d'une autre ACP : 404, comme un inconnu ; un litige inscrit ne se modifie pas, même en base ; action sans
     pièce : au premier envoi, 409 `avertissement_a_lire` (exemple « action_en_justice » du contrat) et rien n'est
     écrit ; au second, avec l'empreinte, l'action, « sans pièce », et sa trace s'écrivent ensemble ; la partie
     adverse change entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : dire
     que la décision est ailleurs ; annuler la décision citée ; annoncer hors de la transaction ; écrire dès le
     premier envoi ; croire une empreinte sans tout relire.
+- **Preuves** : `decision_d_une_autre_acp_inconnue`
 - **Note** : décidé par délégation du PO. Ce que la partie adverse ne lit pas est en 4.32, la fin du litige en 4.24
-  et 4.26, sa correction en 4.25, les votes qu'il retient en 4.28, et ses frais en 5.3, 5.26, 5.27 et 6.39.
+  et 4.26, sa correction en 4.25, les votes qu'il retient en 4.28, jusqu'à quand en 4.35, et ses frais en 5.3, 5.26,
+  5.27 et 6.39.
 
 ### 4.12 : Montrer que l'ACP décide
 - **En tant que** PO, **je veux** voir les flux 2 et 3 en entier, **afin de** juger l'incrément 2.
 - **Exigences** : FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-027, SEC-001, SEC-017
 - **Points d'API** : aucun
-- **Après** : 4.2, 4.3, 4.13, 4.16, 4.17, 4.18, 4.19, 4.20, 4.21, 4.23, 4.29, 4.30, 4.31, 4.32
+- **Après** : 4.2, 4.3, 4.13, 4.16, 4.17, 4.18, 4.19, 4.20, 4.21, 4.23, 4.29, 4.30, 4.31, 4.32, 4.35
 - **Couches** : écran, tests · **Taille** : M
 - **Écran** : ceux de l'epic 4, enchaînés, à 360 px de large, avec une connexion coupée puis reprise.
 - **Critère** : Quand Bruno tient l'assemblée des Tilleuls, alors Nadia lit la décision et son délai de recours.
@@ -776,7 +783,7 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 ### 4.23 : Effacer les observations à leur jour
 - **En tant qu'**occupant, **je veux** que mon observation s'efface une fois le PV transmis, **afin qu'**elle ne
   reste pas dans KoproGo.
-- **Exigences** : FR-021, FR-041, FR-044, SEC-007, SEC-009, SEC-015, SEC-023, SEC-024
+- **Exigences** : FR-021, FR-041, FR-044, SEC-005, SEC-007, SEC-009, SEC-015, SEC-023, SEC-024
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature`
 - **Après** : 4.9, 4.22, 0.13, 1.17
 - **Couches** : toutes · **Taille** : M
@@ -795,13 +802,15 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@security` : après l'effacement, la ligne n'existe plus en base, et ni Bruno, ni Sofia en dépannage, ni une
     lecture à une date passée ne rend le texte ; le journal a une ligne « PV transmis », avec l'assemblée et le
     moment, pour chaque assemblée, avec ou sans observation ; sauvegarde d'avant le PV restaurée : le texte est
-    effacé avant que le serveur se dise « prêt » ; journal rejoué deux fois, même état. Défauts à remettre : effacer
-    dans une transaction à part ; ne cacher qu'à la lecture ; ne compter que sur l'étape ; compter en heure
+    effacé avant que le serveur se dise « prêt » ; journal rejoué deux fois, même état. accès de qui transmet le PV
+    fermé pendant l'attente du verrou : 401 `non_connecte`, et le texte est toujours là. Défauts à remettre :
+    effacer dans une transaction à part ; ne cacher qu'à la lecture ; ne compter que sur l'étape ; compter en heure
     universelle ; retenir le texte pour un litige ; n'écrire la ligne que s'il y avait un texte ; rouvrir avant
-    l'étape du jour.
+    l'étape du jour ; se fier à la session lue avant le verrou.
 - **Preuves** : `observations_fermees_au_pv`, `observations_effacees_a_leur_jour`,
-  `observations_effacees_apres_restauration`, `pv_transmis_rejoue`
-- **Note** : décidé par délégation du PO, à confirmer par l'ASBL et un juriste (question 61).
+  `observations_effacees_apres_restauration`, `pv_transmis_rejoue`, `transmettre_un_pv_relit_la_session` (part des
+  observations)
+- **Note** : décidé par délégation du PO, à confirmer par l'ASBL (question 61).
 
 ### 4.24 : Terminer un litige sans jugement
 - **En tant que** syndic, **je veux** inscrire un désistement ou un accord, **afin que** le litige se lise terminé.
@@ -828,16 +837,20 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     sa trace s'écrivent ensemble ; le jour de la fin change entre les deux envois : l'avertissement revient (règle
     commune : 1.35). Défauts à remettre : supprimer l'ancienne fin ; lire l'état avant le verrou de l'ACP ; annoncer
     la fin ; changer une part ; écrire dès le premier envoi ; croire une empreinte sans tout relire.
-- **Note** : décidé par délégation du PO. Un jugement déposé ensuite remplace cette fin : 4.26.
+- **Preuves** : `fin_et_jugement_ensemble` (part des deux fins)
+- **Note** : décidé par délégation du PO. Un jugement déposé ensuite remplace cette fin : 4.26. La ligne
+  d'information avant d'inscrire une fin est en 4.35, l'effet d'une fin corrigée ou annulée sur les votes gardés en
+  4.34.
 
 ### 4.25 : Corriger un litige
 - **En tant que** syndic, **je veux** remplacer un litige mal inscrit, **afin que** chacun lise le bon.
-- **Exigences** : FR-027, FR-003, SEC-001, SEC-002, SEC-009, SEC-014, SEC-018
+- **Exigences** : FR-027, FR-003, SEC-001, SEC-002, SEC-005, SEC-009, SEC-014, SEC-018
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/litiges`
-- **Après** : 4.24, 4.32, 1.32
+- **Après** : 4.24, 4.32, 1.29, 1.32
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/acp/:id/dossier` : corriger, tout le litige à relire ; « remplacé par » et « remplace », les deux
-  lisibles ; code demandé ; refus au syndic partie adverse.
+  lisibles ; code demandé ; avant de corriger un litige en cours, une ligne : « Si ce litige prend fin ou ne vise
+  plus une assemblée, il ne retient ses votes notés qu'un mois de plus. » ; refus au syndic partie adverse.
 - **Critère** : Étant donné un litige inscrit avec la mauvaise partie adverse, quand Bruno le remplace avec un code
   récent, alors les deux se lisent et seul le second a un effet.
 - **Tests** :
@@ -849,17 +862,23 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     `etat_change`) : à chaque fois, c'est refusé et aucun litige ne change.
   - `@edge` : la liste des décisions attaquées se redonne en entier : une décision omise n'est plus attaquée ;
     Claire, syndic provisoire adjointe, remplace un litige qui cite Nadia, syndic : accepté ; Nadia, syndic,
-    remplace un litige contre Omar par un litige qui la cite : même refus.
+    remplace un litige contre Omar par un litige qui la cite : même refus ; litige en cours à corriger : la ligne
+    s'affiche, rien n'est à confirmer pour elle, aucun second accord n'est demandé et rien ne s'annonce ; litige
+    déjà fini à corriger : elle ne s'affiche pas.
   - `@security` : le refus vaut si le premier litige ou le second cite le syndic, ou la société que le syndic
-    représente ; les refus se jugent dans l'ordre : titre, droit de lire, partie adverse, code récent ; deux
-    remplacements ensemble : un seul passe, l'autre 409 `etat_change` ; session fermée pendant l'attente d'un
-    verrou : 401 `non_connecte`, et rien n'est écrit ; la partie adverse du premier ou du second ne reçoit aucun
-    champ réservé, sur l'un ni sur l'autre, à une date passée non plus. Défauts à remettre : modifier le premier ;
-    ne regarder que le litige que l'on lit ; demander le code avant de juger la personne ; lire l'état avant le
-    verrou ; juger le droit à la date demandée.
-- **Preuves** : `litige_corrige_ferme_les_deux`
+    représente ; les refus se jugent dans l'ordre : titre, droit de lire, partie adverse, code récent : le syndic
+    partie adverse, avec un code ancien, reçoit « syndic_partie_adverse », un autre syndic, avec le même code,
+    `code_recent_requis` ; deux remplacements ensemble : un seul passe, l'autre 409 `etat_change` ; remplacement et
+    accès de qui agit fermé, à deux connexions, dans les deux ordres : la fermeture d'abord, 401 `non_connecte`,
+    rien n'est écrit et le premier litige reste en vigueur, le remplacement d'abord, il vaut (règle commune :
+    1.29) ; la partie adverse du premier ou du second ne reçoit aucun champ réservé, sur l'un ni sur l'autre, à une
+    date passée non plus. Défauts à remettre : modifier le premier ; ne regarder que le litige que l'on lit ;
+    demander le code avant de juger la personne ; lire l'état avant le verrou ; juger le droit à la date demandée ;
+    se fier à la session lue avant le verrou ; faire de la ligne un avertissement à confirmer.
+- **Preuves** : `litige_corrige_ferme_les_deux`, `remplacer_un_litige_relit_la_session`,
+  `refus_d_un_litige_dans_l_ordre` (part du litige)
 - **Note** : décidé par délégation du PO. Les charges à lier ou à retirer sont en 5.27 et 5.28, l'effet sur les
-  votes gardés en 4.28.
+  votes gardés en 4.33, le dernier jour lu sur le litige en 4.35.
 
 ### 4.26 : Dire l'issue d'un litige
 - **En tant que** copropriétaire, **je veux** lire ce que le juge a décidé, **afin de** connaître la suite.
@@ -893,7 +912,8 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     décision rétablie ; lire l'état avant le verrou.
 - **Preuves** : `fin_et_jugement_ensemble`
 - **Note** : décidé par délégation du PO. Que la dernière issue vaille pour les deux litiges est à confirmer par un
-  juriste. L'effet sur les parts est en 5.3 et 6.39.
+  juriste. L'effet sur les parts est en 5.3 et 6.39. L'effet d'un jugement corrigé ou tardif sur les votes gardés
+  est en 4.34, la ligne d'information avant de l'inscrire en 4.35.
 
 ### 4.32 : Fermer un litige à la partie adverse
 - **En tant que** copropriétaire, **je veux** que la partie adverse ne lise pas ce que l'ACP prépare, **afin que**
@@ -933,10 +953,10 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 ### 4.27 : Effacer les votes notés à leur terme
 - **En tant que** copropriétaire, **je veux** que mon vote noté s'efface quand il ne sert plus, **afin que** KoproGo
   ne le garde pas toujours.
-- **Exigences** : FR-022, FR-023, FR-024, FR-041, FR-044, SEC-007, SEC-009, SEC-015, SEC-023
+- **Exigences** : FR-022, FR-023, FR-024, FR-041, FR-044, SEC-005, SEC-007, SEC-009, SEC-015, SEC-023
 - **Points d'API** : aucun nouveau, ceux de 4.6, 4.7 et 4.9
 - **Après** : 4.9, 4.14, 4.20, 0.13
-- **Couches** : toutes · **Taille** : M
+- **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/assemblees/:id` : résultat de chaque vote, toujours là ; votes effacés, et depuis quel
   jour ; corriger ou tirer un PV, refusé.
 - **Critère** : Étant donné l'assemblée du 12 mars 2027 et son PV transmis le 2 avril, quand le 13 août arrive,
@@ -951,25 +971,36 @@ Le module `assemblee` porte aussi les jugements et les litiges.
     c'est refusé, et ni le résultat, ni le PV ne changent.
   - `@edge` : assemblée du 30 septembre 2027, PV transmis en octobre : gardés jusqu'au 29 février 2028 compris,
     effacés le 1er mars ; PV à tirer le 12 mars 2028 : accepté ; PV rédigé avant l'effacement, déposé après :
-    accepté ; étape du jour manquée : la suivante rattrape, et rien ne se lit après le terme, même sans elle ; heure
-    de Bruxelles ; transmission en échec : rien n'est effacé et le PV n'est pas transmis.
+    accepté ; étape du jour manquée deux jours : la suivante efface tout ce qui est échu et rien d'autre, et rien ne
+    se lit après le terme, même sans elle ; heure de Bruxelles ; transmission en échec : rien n'est effacé et le PV
+    n'est pas transmis.
   - `@security` : la trace de séance s'efface avec les votes : heures d'arrivée et de départ, valeur d'avant une
     correction, motif, auteur ; la trace d'un avertissement reste avec son acte et ne nomme personne ; une lecture à
-    une date passée ne rend rien d'effacé ; la preuve de chaque acte reste intacte ; la base refuse d'effacer avant
-    le terme, et de supprimer une ligne autrement que par cette fonction, essayé avec le compte de l'application.
-    Défauts à remettre : compter en jours ; déborder sur le mois d'après ; effacer dans une seconde transaction ;
-    effacer hors du verrou de l'ACP ; garder un historique ; hacher les votes notés avec le PV ; n'écrire la règle
-    que dans le serveur ; attendre l'étape pour fermer la lecture ; effacer aussi le résultat.
-- **Note** : décidé par délégation du PO, à confirmer par l'ASBL et un juriste (questions 19 et 61) : [ADR
+    une date passée ne rend rien d'effacé ; la preuve de chaque acte reste intacte ; la fonction qui efface, appelée
+    le dernier jour avec le compte de l'application : la base refuse, et les lignes restent ; ce compte ne modifie,
+    ni ne supprime une ligne autrement, avant comme après le terme ; votes effacés, puis résultat changé avec le
+    compte propriétaire : preuve rompue, à cette entrée ; accès de qui transmet le PV fermé pendant l'attente du
+    verrou : 401 `non_connecte`, et les votes sont là. Défauts à remettre : compter en jours ; déborder sur le mois
+    d'après ; effacer dans une seconde transaction ; effacer hors du verrou de l'ACP ; garder un historique ; hacher
+    les votes notés avec le PV ; n'écrire la règle que dans le serveur ; attendre l'étape pour fermer la lecture ;
+    effacer aussi le résultat ; ne chercher que les termes de la veille ; n'effacer que les votes, sans la trace ;
+    donner la suppression à ce compte ; sortir le résultat du contenu haché ; oublier le PV à tirer ; se fier à la
+    session lue avant le verrou.
+- **Preuves** : `terme_des_votes_au_jour_pres`, `base_refuse_d_effacer_avant_le_terme`,
+  `votes_effaces_par_la_fonction_seule`, `votes_illisibles_des_le_terme`, `etape_manquee_rattrapee`,
+  `transmission_tardive_efface_les_votes`, `trace_de_seance_effacee_aussi`, `preuve_intacte_sans_les_votes`,
+  `resultat_reste_dans_la_preuve`, `rien_ne_se_note_apres_l_effacement`, `transmettre_un_pv_relit_la_session` (part
+  des votes notés)
+- **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61) : [ADR
   0066](../../adr/0066-actes-immuables-et-deux-dates.md), troisième amendement. Un litige qui les retient est en
-  4.28, la restauration en 4.31.
+  4.28, 4.33 et 4.34, la restauration en 4.31.
 
 ### 4.28 : Garder les votes pendant un litige
 - **En tant que** partie à un procès, **je veux** que les votes d'une décision attaquée restent, **afin que** le
   juge puisse les demander.
 - **Exigences** : FR-023, FR-024, FR-027, SEC-001, SEC-009, SEC-023
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/litiges` et `POST /acps/{acp}/jugements`
-- **Après** : 4.25, 4.26, 4.27
+- **Après** : 4.24, 4.26, 4.27
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/acp/:id/assemblees/:id` : votes gardés pour un litige, sans dire à la partie adverse plus qu'aux
   autres.
@@ -979,30 +1010,149 @@ Le module `assemblee` porte aussi les jugements et les litiges.
 - **Tests** :
   - `@happy` : litige inscrit le 12 août 2027 : ils restent ; recours inscrit le 10 février 2028, qui cite ce
     litige, puis la seule décision sur la toiture : ils restent jusqu'à sa fin, plus un mois.
-  - `@negative` : vote corrigé pendant que le litige les retient, PV signé déposé (cas 2, `etat_change`) :
-    c'est refusé et aucun vote ne change ; litige inscrit le 13 août, puis vote à corriger (cas 4, exemple
+  - `@negative` : vote corrigé pendant que le litige les retient, PV signé déposé (cas 2, `etat_change`) : c'est
+    refusé et aucun vote ne change ; litige inscrit le 13 août, puis vote à corriger (cas 4, exemple
     « votes_effaces » du contrat) : c'est refusé, et rien ne revient.
   - `@edge` : litige contre une autre assemblée, ou sans décision citée : effacés le 13 août ; recours inscrit le 11
     février : sans effet ; désistement inscrit le 1er juillet 2027 : le terme ordinaire vaut, effacés le 13 août ;
-    litige corrigé le 1er septembre, le second attaque encore la toiture : ils restent ; il ne vise plus
-    l'assemblée : effacés le 1er septembre, dans la même transaction ; il la vise pour la première fois le 10 août :
-    ils restent, le 1er septembre : rien ne revient ; PV jamais transmis, litige inscrit le 12 mars 2028 : ils
-    restent au-delà des douze mois ; fin annulée : le calcul se refait, et rien d'effacé ne revient.
-  - `@security` : votes retenus, PV transmis : Nadia ne lit que le sien, et ni Bruno, ni Sofia en dépannage n'en
-    lisent un autre ; un litige inscrit pendant l'étape du jour, à deux connexions, dans les deux ordres : l'un
+    deux litiges, un seul prend fin : ils restent ; PV jamais transmis, litige inscrit le 12 mars 2028 : ils restent
+    au-delà des douze mois.
+  - `@security` : votes retenus, PV transmis : Nadia ne lit que le sien, et ni Bruno, ni Sofia en dépannage, ni la
+    partie adverse n'en lisent un autre ; litige inscrit le 13 août, étape du jour pas encore passée : rien ne
+    redevient lisible ; un litige inscrit pendant l'étape du jour, à deux connexions, dans les deux ordres : l'un
     attend l'autre, et les votes restent ou sont déjà effacés. Défauts à remettre : oublier le litige ; retenir pour
-    toute action en cours ; compter le mois depuis le jour du jugement, et non de son inscription ; dater le second
-    litige du jour de la correction ; ouvrir les votes pendant le litige ; lire les litiges avant le verrou.
-- **Note** : décidé par délégation du PO, à confirmer par l'ASBL et un juriste. Le mois de plus est un choix, sans
-  source.
+    toute action en cours ; compter le mois depuis le jour du jugement, et non de son inscription ; oublier le terme
+    ordinaire quand il est plus tard ; ne regarder qu'un litige ; ouvrir les votes pendant le litige ; lire les
+    litiges avant le verrou.
+- **Preuves** : `litige_a_temps_retient_les_votes`, `litige_d_ailleurs_ne_retient_rien`,
+  `un_mois_apres_l_inscription`, `etape_et_litige_ensemble`, `votes_retenus_sans_lecteur_de_plus`
+- **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61). Le mois de plus est un choix,
+  sans source. Un litige remplacé est en 4.33, une fin ou un jugement qui change en 4.34, le dernier jour lu sur le
+  litige en 4.35.
+
+### 4.33 : Garder les votes quand un litige est remplacé
+- **En tant que** partie à un procès, **je veux** qu'une erreur corrigée dans un litige n'efface aucun vote, **afin
+  que** la preuve ne se perde pas.
+- **Exigences** : FR-023, FR-027, SEC-005, SEC-009, SEC-018, SEC-023
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/litiges`
+- **Après** : 4.25, 4.28
+- **Couches** : domain, application, adapter · **Taille** : M
+- **Écran** : aucun à elle : la ligne d'information est en 4.25, le dernier jour en 4.35.
+- **Critère** : Étant donné l'assemblée du 12 mars 2027, son PV transmis le 2 avril, et un litige contre la toiture
+  inscrit le 1er août, quand Bruno le remplace le 1er septembre par un litige qui ne vise plus l'assemblée, alors
+  rien n'est effacé ce jour-là, les votes restent jusqu'au 1er octobre compris, et s'effacent le 2.
+- **Tests** :
+  - `@happy` : litige en cours remplacé le 1er septembre, le second attaque encore la toiture : ils restent, à la
+    date du premier ; remplacé sans viser l'assemblée, puis remplacé de nouveau le 20 septembre par un litige qui la
+    vise : ils restent.
+  - `@negative` : remplacement envoyé par Nadia, copropriétaire (cas 1, `titre_insuffisant`), puis par Bruno avec un
+    code de seize minutes (cas 5, `code_recent_requis`) : à chaque fois, c'est refusé, le premier litige retient
+    encore, et aucun mois ne commence.
+  - `@edge` : second remplacement le 2 octobre : trop tard, rien ne revient ; litige du 1er juin, remplacé le 1er
+    juillet sans viser l'assemblée : le terme ordinaire vaut, effacés le 13 août ; litige en cours qui la vise pour
+    la première fois le 10 août : ils restent, le 1er septembre : rien ne revient ; litige déjà fini, sa fin
+    inscrite le 10 janvier 2028, remplacé le 20, que le second vise encore l'assemblée ou non, un test chacun :
+    gardés jusqu'au 10 février compris, effacés le 11 ; litige fini le 1er juillet 2027, remplacé le 20 par un
+    litige qui la vise pour la première fois : il ne retient rien, effacés le 13 août ; ce litige fini le 10 janvier
+    2028, recours du 1er février qui ne cite que lui, puis litige remplacé le 20 février sans viser l'assemblée :
+    gardés jusqu'au 20 mars compris ; le même recours cite aussi la décision : ils restent ; litige contre une autre
+    assemblée, avec un recours en cours qui ne cite que lui, remplacé le 1er août 2027 par un litige qui vise
+    celle-ci : ils restent ; deux litiges, un seul remplacé : ils restent.
+  - `@security` : accès de Bruno fermé pendant que le remplacement attend le verrou : 401 `non_connecte`, les votes
+    restent retenus et aucun mois ne commence ; remplacement et étape du jour ensemble, à deux connexions, dans les
+    deux ordres : l'un attend l'autre, et l'étape n'efface jamais avant le nouveau jour. Défauts à remettre :
+    effacer le jour du remplacement ; dater le second du jour de la correction ; faire repartir le mois d'un litige
+    déjà fini ; compter ce second comme en cours ; oublier le terme ordinaire quand il est plus tard ; ignorer un
+    second remplacement pendant le mois ; oublier un autre litige qui retient encore ; laisser le recours retenir ;
+    ne regarder que le litige cité ; ne pas relire les recours au remplacement ; se fier à la session lue avant le
+    verrou.
+- **Preuves** : `litige_remplace_garde_sa_date`, `recours_suit_le_litige_cite`,
+  `remplacer_un_litige_relit_la_session` (part des votes notés)
+- **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61). À part de 4.28, déjà pleine.
+  Seules l'étape du jour et la transmission du PV effacent : la table des cas est dans l'[architecture, §
+  9](../architecture.md#effacer-les-bulletins-et-la-trace-de-séance). Les lignes au journal sont en 4.31.
+
+### 4.34 : Garder les votes quand une fin ou un jugement change
+- **En tant que** partie à un procès, **je veux** que le dernier mois se compte juste quand une fin ou un jugement
+  change, **afin que** les votes ne s'effacent ni trop tôt, ni trop tard.
+- **Exigences** : FR-023, FR-026, FR-027, SEC-009, SEC-023
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/litiges` et `POST /acps/{acp}/jugements`
+- **Après** : 4.24, 4.26, 4.28
+- **Couches** : domain, application, adapter · **Taille** : M
+- **Écran** : aucun à elle : le dernier jour se lit en 4.35.
+- **Critère** : Étant donné l'assemblée du 12 mars 2027, son PV transmis le 2 avril, et la fin sans jugement d'un
+  litige contre la toiture inscrite le 10 janvier 2028, quand Bruno la corrige le 20 par une seconde fin, alors les
+  votes restent jusqu'au 10 février compris, et non jusqu'au 20.
+- **Tests** :
+  - `@happy` : fin annulée le 20 janvier : le litige est de nouveau en cours, et ils restent ; jugement déposé le 5
+    février, après la fin du 10 janvier : gardés jusqu'au 5 mars compris.
+  - `@negative` : seconde fin envoyée le 20 janvier sans remplacer la première (cas 4, `etat_change`, exemple
+    « litige_termine » du contrat) : c'est refusé, et les votes s'effacent toujours le 11 février ; fin annulée le
+    11 février, votes effacés ce jour-là, puis vote à corriger (cas 4, exemple « votes_effaces ») : c'est refusé, et
+    rien ne revient.
+  - `@edge` : jugement du 10 janvier corrigé le 20, sur le même litige : gardés jusqu'au 10 février compris ; fin
+    annulée le 20 janvier, puis nouvelle fin le 1er février : gardés jusqu'au 1er mars compris ; jugement déposé le
+    11 février, après la fin du 10 janvier : rien ne revient ; jugement du 10 janvier corrigé le 20, car il citait
+    le mauvais litige, le bon étant en cours contre une autre assemblée : les votes du 12 mars sont de nouveau
+    retenus, et ceux de l'autre assemblée gardés jusqu'au 20 février compris ; les deux litiges visent la même
+    assemblée : celui de nouveau en cours la retient ; fin corrigée quand le terme ordinaire est plus tard : le
+    terme ordinaire vaut.
+  - `@security` : fin annulée et étape du jour ensemble, à deux connexions, dans les deux ordres : l'un attend
+    l'autre, et les votes restent ou sont déjà effacés ; dix corrections de suite de la même fin : le dernier jour
+    ne bouge pas. Défauts à remettre : compter depuis la correction ; tenir une annulation pour une correction ;
+    compter le jugement depuis la fin sans jugement ; compter la nouvelle fin depuis la fin annulée ; laisser fini
+    le litige cité à tort ; compter le bon litige depuis le premier jugement ; faire revenir des votes effacés ;
+    lire les fins avant le verrou.
+- **Preuves** : `fin_corrigee_ne_prolonge_pas`
+- **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61). À part de 4.28, déjà pleine.
+  Une correction ne prolonge jamais la garde. Les lignes au journal sont en 4.31.
+
+### 4.35 : Lire jusqu'à quand un litige retient les votes
+- **En tant que** personne qui peut lire un litige, **je veux** savoir jusqu'à quand il retient les votes notés,
+  **afin de** les demander à temps pour un recours.
+- **Exigences** : FR-023, FR-027, FR-046, SEC-001, SEC-002, SEC-023
+- **Points d'API** : aucun nouveau, `GET /acps/{acp}/litiges`, `POST /acps/{acp}/litiges` et `POST
+  /acps/{acp}/jugements`
+- **Après** : 4.32, 4.33, 4.34
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/dossier` : sur un litige, pour chaque assemblée visée, « en cours » ou le dernier jour où il
+  retient les votes, toujours avec « Le terme ordinaire vaut s'il est plus tard. » ; avant d'inscrire une fin ou un
+  jugement, la ligne « Si ce litige prend fin ou ne vise plus une assemblée, il ne retient ses votes notés qu'un
+  mois de plus. »
+- **Critère** : Étant donné un litige qui attaque une décision du 12 mars 2027, quand sa fin est inscrite le 15
+  novembre 2027, alors il ne dit plus « en cours », mais le 15 décembre 2027, avec la phrase sur le terme ordinaire.
+- **Tests** :
+  - `@happy` : litige en cours : « en cours » pour l'assemblée du 12 mars 2027 ; litige qui vise deux assemblées :
+    une ligne pour chacune ; Bruno inscrit la fin d'un litige, puis un jugement sur un autre : la ligne s'affiche à
+    chaque fois, et rien n'est à confirmer pour elle.
+  - `@negative` : Karim, comptable externe, demande les litiges (cas 1) : c'est refusé, et ni le litige, ni ce jour
+    n'est rendu.
+  - `@edge` : litige fini le 15 novembre 2027, lu le 15 décembre : le jour se lit, le 16 : aucun jour ; fini le 1er
+    juillet 2027, PV transmis le 2 avril : le 1er août se lit, même si le terme ordinaire est le 12 ; litige
+    remplacé le 1er septembre, le second ne vise plus l'assemblée : le 1er octobre se lit sur le premier ; le second
+    la vise encore : « en cours » se lit sur lui seul ; recours en cours qui ne cite que ce litige : « en cours » se
+    lit sur le recours ; litige sans décision citée, ou votes déjà effacés : aucun jour.
+  - `@security` : litige fini, avec, puis sans un autre litige en cours contre la même assemblée : la même valeur,
+    et rien ne dit que l'autre retient ; Nadia, partie adverse, et Paul, au conseil, lisent ce même jour ; aucun
+    vote n'est dans la réponse ; Sofia, administratrice sans titre, inscrit un jugement en citant un numéro de rôle
+    en cours, puis fini, puis inconnu : avant l'envoi, la même ligne, mot pour mot, et l'écran ne demande pas l'état
+    du litige ; la ligne n'ajoute ni refus, ni avertissement à confirmer, ni second accord, ni annonce. Défauts à
+    remettre : rendre le plus tardif des deux jours ; rendre un jour passé ; rendre le terme ordinaire ; cacher ce
+    jour à la partie adverse ; le dire sur les deux litiges après un remplacement ; oublier la phrase ; ne montrer
+    la ligne à Sofia que pour un litige en cours.
+- **Preuves** : `jour_des_votes_de_ce_litige_seul`, `ligne_avant_jugement_sans_etat`
+- **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61). À part de 4.28, déjà pleine.
+  Aucun droit de plus : ce jour se lit par qui lit le litige. Le champ est `votes_retenus` du contrat ([ADR
+  0068](../../adr/0068-contrat-d-api-materialise.md), vingt-septième amendement). La ligne avant de corriger un
+  litige est en 4.25. Le dossier d'une vente ne donne pas ce jour : 6.4.
 
 ### 4.29 : Prévenir d'un PV pas transmis
 - **En tant que** personne qui tient la séance, **je veux** savoir que le PV n'est pas transmis, **afin de** le
   faire avant l'effacement des votes.
 - **Exigences** : FR-024, FR-046, SEC-001, SEC-003, SEC-023
 - **Points d'API** : aucun nouveau, `GET /acps/{acp}/annonces`
-- **Après** : 4.28, 3.3
-- **Couches** : application, adapter, écran · **Taille** : S
+- **Après** : 4.33, 4.34, 3.3
+- **Couches** : application, adapter, écran · **Taille** : M
 - **Écran** : `/acp/:id` : l'annonce en tête, avec le jour de l'assemblée et celui de l'effacement, jusqu'au PV
   transmis.
 - **Critère** : Étant donné l'assemblée du 12 mars 2027 sans PV transmis, quand le 12 février 2028 arrive, alors
@@ -1012,13 +1162,23 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@negative` : Nadia, puis Paul au conseil, ouvrent les annonces : l'annonce n'y est pas ; Claire, qui l'a reçue
     sans avoir tenu la séance, demande les votes notés (cas 1) : c'est refusé, et rien n'est rendu.
   - `@edge` : aucune annonce le 11 février ; une seule à partir du 12 ; aucune si le PV est transmis avant, ou si un
-    litige retient les votes ; litige inscrit après elle : elle quitte la tête ; ce litige finit le 1er mai 2028,
-    sans PV transmis : une annonce part, avec le nouveau jour ; Bruno sans titre ce jour-là : Claire, syndic en
-    fonction, la reçoit ; sans syndic, Sofia ; jour de l'effacement passé, elle quitte la tête.
-  - `@security` : l'annonce ne dit aucun vote et n'ouvre aucune lecture ; une seule personne la reçoit. Défauts à
-    remettre : l'envoyer à tous les copropriétaires ; l'envoyer à qui a tenu la séance, même sans titre ; ouvrir les
-    votes à qui la reçoit ; l'envoyer pendant un litige qui retient.
-- **Note** : décidé par délégation du PO, à confirmer par l'ASBL et un juriste. Rien n'est bloqué.
+    litige retient les votes ; litige contre la toiture inscrit le 20 février, après elle : elle quitte la tête ; sa
+    fin inscrite le 1er mars : l'annonce part ce jour-là et dit le 2 avril ; litige corrigé le 1er mars, qui ne vise
+    plus l'assemblée : de même ; recours qui cesse de les retenir ce jour-là, avec le litige qu'il cite : de même ;
+    fin du 1er mars, puis litige remplacé le 10 : aucune autre annonce, le même jour ; fin du 1er mars annulée le
+    10 : le litige est de nouveau en cours, et elle quitte la tête ; jugement déposé le 20 mars, après la fin sans
+    jugement du 1er : une annonce neuve dit le 21 avril, et l'ancienne n'est plus en tête ; fin inscrite le 1er mai
+    2028 : elle part ce jour-là et dit le 2 juin ; fin inscrite le 1er décembre 2027 : aucune ce jour-là, une le 12
+    février 2028, qui dit le 13 mars ; un autre litige les retient encore : aucune ; Bruno sans titre ce jour-là :
+    Claire, syndic en fonction, la reçoit ; sans syndic, Sofia ; jour de l'effacement passé, elle quitte la tête.
+  - `@security` : l'annonce ne dit que deux jours, aucun vote, ni aucun litige, et n'ouvre aucune lecture ; une
+    seule personne la reçoit. Défauts à remettre : l'envoyer à tous les copropriétaires ; l'envoyer à qui a tenu la
+    séance, même sans titre ; ouvrir les votes à qui la reçoit ; l'envoyer pendant un litige qui retient ; la
+    laisser en tête sous un litige ; attendre la date d'un mois avant, déjà passée ; l'envoyer le jour de la fin
+    alors qu'il reste plus d'un mois ; oublier un autre litige qui retient encore ; n'écouter que la fin, et pas le
+    remplacement ; garder l'ancien jour ; tenir une correction pour une seconde fin.
+- **Preuves** : `pv_pas_transmis_a_une_seule_personne`, `pv_pas_transmis_n_ouvre_rien`
+- **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61). Rien n'est bloqué.
 
 ### 4.30 : Relire mes votes dans mes données
 - **En tant que** copropriétaire, **je veux** lire mes votes notés et jusqu'à quand ils sont gardés, **afin
@@ -1037,22 +1197,24 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@negative` : demande sans session (cas 1, 401 `non_connecte`) : c'est refusé, et rien ne sort ; avant le PV
     transmis, la sorte ne rend aucun vote.
   - `@edge` : PV transmis le 8 octobre 2027, sans litige : aucun vote ne se relit ; un vote porte son dernier jour
-    ou le litige, jamais les deux ; avertissement « voix sans droit » lu par Bruno en tenant la séance : avant le PV
-    transmis, sa page dit la phrase, l'acte, le cas et le moment, après, l'acte, le cas et le moment.
-  - `@security` : le vote d'une autre personne du même lot n'y est jamais ; la réponse ne dit pas quel litige
-    retient ; après le PV transmis, aucune réponse, même à Bruno, ne porte cette phrase. Défauts à remettre :
+    ou « retenu par un litige », jamais les deux ; avertissement « voix sans droit » lu par Bruno en tenant la
+    séance : avant le PV transmis, sa page dit la phrase, l'acte, le cas et le moment, après, l'acte, le cas et le
+    moment.
+  - `@security` : le vote d'une autre personne du même lot n'y est jamais ; deux litiges possibles : la réponse dit
+    « retenu par un litige », la même pour la partie adverse et pour un autre, sans jour, ni identifiant, ni numéro
+    de rôle ; après le PV transmis, aucune réponse, même à Bruno, ne porte cette phrase. Défauts à remettre :
     filtrer sur le lot ; rendre un vote passé son terme, parce que l'étape du jour manque ; garder la phrase après
-    le PV transmis ; retirer toute la ligne de l'avertissement.
-- **Preuves** : `mon_vote_est_le_mien`
-- **Note** : décidé par délégation du PO, à confirmer par l'ASBL et un juriste.
+    le PV transmis ; retirer toute la ligne de l'avertissement ; joindre le litige à la réponse.
+- **Preuves** : `mon_vote_est_le_mien`, `mes_votes_finissent_au_terme`, `litige_qui_retient_jamais_nomme`
+- **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61).
 
 ### 4.31 : Garder l'effacement des votes après une restauration
 - **En tant que** personne qui tient le serveur, **je veux** que les votes effacés le restent, **afin de** rouvrir
   sans rien faire revenir.
 - **Exigences** : FR-023, FR-045, FR-050, SEC-007, SEC-015, SEC-023, SEC-024
 - **Points d'API** : aucun, une commande sur le serveur
-- **Après** : 4.23, 4.28, 1.17
-- **Couches** : application, adapter, commande · **Taille** : M
+- **Après** : 4.23, 4.33, 4.34, 1.17
+- **Couches** : application, adapter, commande · **Taille** : L
 - **Écran** : aucun, une commande sur le serveur.
 - **Critère** : Étant donné une sauvegarde du 1er août 2027 restaurée le 20, et des votes effacés le 13, quand
   l'exploitant rejoue le journal, alors ils sont effacés avant la réouverture.
@@ -1063,9 +1225,28 @@ Le module `assemblee` porte aussi les jugements et les litiges.
   - `@edge` : PV transmis depuis la sauvegarde : la date de transmission suit le journal, même si le PV est à
     transmettre de nouveau ; litige que la sauvegarde ne connaît pas : les votes sont gardés deux mois après la
     réouverture, l'assemblée est dans la liste, et un litige inscrit de nouveau dans ce délai compte à la date de la
-    ligne ; votes plus retenus : le mois de plus compte depuis cette ligne ; journal rejoué deux fois, même état.
+    ligne ; plusieurs lignes « retenus » et « plus retenus » : la dernière vaut, même si la sauvegarde montre autre
+    chose ; litige du 1er août 2027, remplacé le 1er septembre sans viser l'assemblée, sauvegarde restaurée le 10
+    qui le montre en cours, remplacement refait le 12 : effacés le 2 octobre ; remplacé de nouveau le 20 septembre
+    par un litige qui la vise, restauré le 25 : gardés ; fin inscrite le 10 janvier 2028, litige remplacé le 20,
+    restauré le 25 : gardés jusqu'au 10 février compris ; un test chacun, sauvegarde d'avant ses lignes, le même
+    dernier jour qu'avant la panne : fin ou jugement corrigé, jugement déposé après une fin sans jugement, recours
+    dont le litige cité est remplacé et ne vise plus l'assemblée, nouvelle fin après une fin annulée, bon litige
+    d'un jugement corrigé ; un test chacun, gardés deux mois, puis selon le litige inscrit de nouveau : fin annulée,
+    recours dont le litige cité vise l'assemblée pour la première fois, litige cité à tort par un jugement corrigé ;
+    jugement tardif perdu avec la machine, puis refait : il compte à sa nouvelle inscription, le mois peut être plus
+    long, jamais plus court ; journal rejoué deux fois, même état.
   - `@security` : les votes gardés deux mois ne s'ouvrent à personne de plus ; une ligne porte l'assemblée et le
-    moment, ni vote, ni nom, ni litige ; aucun vote effacé n'est lisible avant que le serveur se dise « prêt ».
-    Défauts à remettre : rouvrir avant l'étape du jour ; effacer quand même ce qu'un litige inconnu retient ;
-    compter la transmission depuis le nouveau dépôt ; écrire le numéro de rôle au journal.
-- **Note** : décidé par délégation du PO : [ADR 0071](../../adr/0071-livraison-a-sluis.md), onzième amendement.
+    moment, ni vote, ni nom, ni litige ; un geste écrit une ligne au plus par assemblée : jugement corrigé dont le
+    mauvais et le bon litige visent la même assemblée, aucune ligne si le bon était en cours, une ligne « retenus »
+    s'il était déjà fini ; aucune ligne pour une fin ou un jugement corrigé sur le même litige, pour un litige déjà
+    fini et remplacé, tant qu'un autre litige retient, ni après l'effacement ; geste en échec : aucune ligne ; aucun
+    vote effacé n'est lisible avant que le serveur se dise « prêt ». Défauts à remettre : rouvrir avant l'étape du
+    jour ; effacer quand même ce qu'un litige inconnu retient ; compter la transmission depuis le nouveau dépôt ;
+    écrire le numéro de rôle au journal ; croire la sauvegarde ; s'arrêter à la première ligne ; compter depuis le
+    geste refait ; écrire une ligne pour une fin corrigée ; oublier « retenus » ou « plus retenus » dans un autre
+    cas ; écrire une ligne par litige, « plus retenus » en dernier.
+- **Preuves** : `votes_effaces_apres_restauration`, `transmission_datee_par_le_journal`,
+  `votes_retenus_apres_restauration`, `journal_des_votes_sans_nom`
+- **Note** : décidé par délégation du PO, à confirmer par l'ASBL (questions 19 et 61) : [ADR
+  0071](../../adr/0071-livraison-a-sluis.md), onzième à quatorzième amendements.

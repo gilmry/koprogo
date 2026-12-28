@@ -343,7 +343,7 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
 ### 0.13 : Garder une clé d'envoi trente jours
 - **En tant que** personne qui envoie une demande, **je veux** la renvoyer après une coupure sans l'inscrire deux
   fois, **afin de** retrouver le même résultat.
-- **Exigences** : FR-005, ADR 0067, ADR 0068, SEC-015, SEC-021
+- **Exigences** : FR-005, ADR 0067, ADR 0068, SEC-015, SEC-021, SEC-025
 - **Points d'API** : aucun
 - **Après** : 0.3, 0.5, 0.6, 0.7
 - **Couches** : application, adapter · **Taille** : M
@@ -355,14 +355,17 @@ Rien de visible pour une copropriété, mais aucune autre story ne peut tourner 
     jour efface ensuite l'empreinte, le code et la clé reçue.
   - `@negative` : même clé, autre contenu (cas 4) : c'est refusé, « cle_deja_servie », et rien n'est écrit ; coffre
     qui ne répond pas : 503 `service_indisponible`, et aucun acte ne naît.
-  - `@edge` : au trente et unième jour, l'empreinte n'existe plus en base ; clé du coffre remplacée : une demande
-    d'avant se rejoue encore pendant trente jours, avec la version de clé qui l'a calculée, puis l'ancienne clé
-    part ; étape du jour manquée : la suivante rattrape.
+  - `@edge` : au trente et unième jour, ni l'empreinte, ni le code, ni la clé reçue n'existent plus en base ; clé du
+    coffre remplacée : une demande d'avant se rejoue encore pendant trente jours, avec la version de clé qui l'a
+    calculée, puis l'ancienne clé part ; étape du jour manquée : la suivante rattrape.
   - `@security` : l'empreinte est calculée par le coffre, jamais par le serveur ; ni le contenu, ni la clé reçue
-    n'est dans un journal ; le compte du serveur ne lit, n'exporte et ne supprime pas cette clé ; même demande dans
-    deux ACP : deux empreintes gardées, aucune égale à un SHA-256 simple, aucune rendue. Défauts à remettre : ne
-    jamais effacer l'empreinte ; retirer l'ancienne clé tout de suite ; comparer avec la clé du jour, sans lire la
-    version ; calculer l'empreinte sans clé.
-- **Preuves** : `empreinte_de_demande_avec_cle`, `cle_des_empreintes_remplacee`, `cle_des_empreintes_au_coffre`
+    n'est dans un journal ; avec le jeton du serveur, sur un vrai coffre jetable, lire, créer, exporter, remplacer
+    ou supprimer une clé, un test chacun : refusé par le coffre ; avec la clé des empreintes, signer, puis
+    envelopper : refusé par le coffre, et chaque clé fait son propre usage ; même demande dans deux ACP : deux
+    empreintes gardées, aucune égale à un SHA-256 simple, aucune rendue. Défauts à remettre : ne jamais effacer
+    l'empreinte ; retirer l'ancienne clé tout de suite ; comparer avec la clé du jour, sans lire la version ;
+    calculer l'empreinte sans clé ; élargir la politique du coffre ; une seule clé pour tout.
+- **Preuves** : `empreinte_de_demande_avec_cle`, `cle_des_empreintes_remplacee`, `cle_des_empreintes_au_coffre`,
+  `demande_oubliee_apres_trente_jours`, `cle_des_empreintes_a_un_seul_usage`
 - **Note** : décidé par délégation du PO : [ADR 0067](../../adr/0067-preuve-signee-par-kongruenz.md), quatrième
   amendement. À part de 0.3 et de 0.5, déjà pleines. Le corps rendu à un rejeu suit les droits du moment : 0.3.

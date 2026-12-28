@@ -131,7 +131,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **En tant que** syndic, **je veux** donner les six informations dans les délais, **afin que** la vente se passe bien.
 - **Exigences** : FR-043, FR-027, SEC-001, SEC-002, SEC-013, SEC-014, SEC-029
 - **Points d'API** : `POST /acps/{acp}/ventes`, `GET /acps/{acp}/ventes/{vente}`
-- **Après** : 5.11, 1.35, 4.32
+- **Après** : 5.11, 1.35, 4.32, 4.35
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/lots` : vente ouverte, six informations, chacune par un montant, une pièce ou une
   explication, qui l'a donnée et quand ; ce qui manque ; avertissement avant de donner un dossier incomplet ;
@@ -159,10 +159,13 @@ Incrément 4. Les moments où tout se perd d'habitude.
     et sa trace s'écrivent ensemble ; une autre information devenue manquante entre les deux envois :
     l'avertissement revient (règle commune : 1.35) ; dossier de A2 pendant un litige contre Nadia, puis contre une
     autre personne, avec et sans pièce : la même forme pour le notaire, Nadia et Ida, sans partie adverse, sans
-    pièce du litige, sans marque « sans pièce » et sans avertissement. Défauts à remettre : rendre à Sofia la vente
-    en cours avant l'acte ; relire le dossier à l'ouverture du lien ; ne contrôler que les charges ; rendre le
-    retard à tout copropriétaire ; écrire dès le premier envoi ; croire une empreinte sans tout relire ; nommer la
-    partie adverse ; montrer à une seule personne qu'une pièce manque au litige.
+    pièce du litige, sans marque « sans pièce » et sans avertissement ; litige qui retient des votes, en cours, puis
+    fini : le dossier ne donne ni « en cours » pour ces votes, ni leur dernier jour, à personne. Défauts à
+    remettre : rendre à Sofia la vente en cours avant l'acte ; relire le dossier à l'ouverture du lien ; ne
+    contrôler que les charges ; rendre le retard à tout copropriétaire ; écrire dès le premier envoi ; croire une
+    empreinte sans tout relire ; nommer la partie adverse ; montrer à une seule personne qu'une pièce manque au
+    litige ; servir le litige entier au dossier de vente.
+- **Preuves** : `jour_des_votes_de_ce_litige_seul` (part du dossier de vente)
 - **Note** : le module `dossier` conduit la vente. Il demande les montants à `comptes`. Compléter sans lien et dire
   le jour de la remise est décidé par délégation du PO, accepté comme base de travail. Le contenu du dossier est à
   confirmer par un juriste. Le lien déjà créé se prouve avec 6.5.

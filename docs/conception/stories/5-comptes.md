@@ -909,11 +909,13 @@ les deux fonds et les dettes.
   - `@security` : une charge d'une autre ACP reçoit la réponse d'une charge inconnue, mot pour mot ; deux litiges
     qui citent la même charge, à deux connexions : un seul passe, l'autre reçoit « charge_deja_liee », et rien de
     lui n'est écrit ; une bonne charge et une mauvaise dans le même envoi : aucun lien ne naît ; les refus se jugent
-    dans l'ordre : titre, droit de lire, partie adverse, code récent, charges ; un lien ne se modifie pas en base.
-    Défauts à remettre : accepter une partie des charges ; rendre une raison à part pour une autre ACP ; lire les
-    liens avant le verrou de l'ACP ; perdre les charges qui citaient le premier litige ; changer la charge ; lire
-    les charges avant l'âge du code.
-- **Preuves** : `charge_d_une_autre_acp_inconnue`, `charge_liee_une_seule_fois`
+    dans l'ordre : titre, droit de lire, partie adverse, code récent, charges : charge inconnue et code ancien, le
+    syndic partie adverse reçoit « syndic_partie_adverse », un autre syndic `code_recent_requis`, puis, avec un code
+    récent, « charge_inconnue » ; un lien ne se modifie pas en base. Défauts à remettre : accepter une partie des
+    charges ; rendre une raison à part pour une autre ACP ; lire les liens avant le verrou de l'ACP ; perdre les
+    charges qui citaient le premier litige ; changer la charge ; lire les charges avant l'âge du code.
+- **Preuves** : `charge_d_une_autre_acp_inconnue`, `charge_liee_une_seule_fois`, `refus_d_un_litige_dans_l_ordre`
+  (part des charges)
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Une charge d'un exercice clos se lie de
   même : l'écriture qui la suit est en 6.39.
 
