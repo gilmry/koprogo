@@ -1492,6 +1492,7 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
         par délégation du PO)
       - **Avant la validation**, aucun geste ne change un brouillon de charge. Le syndic peut l'annuler, puis encoder
         lui-même la charge avec sa citation. (Déduit de A2)
+      - **Syndic lui-même partie adverse** : ni lui, ni ses délégués ne citent ce litige en encodant (C15).
     - **Charge validée avant le litige, ou sans le citer** : c'est le litige qui la cite, à son inscription ou à son
       remplacement. Elle peut être payée ou non,
       dans un exercice ouvert ou clos. Ni la charge, ni son montant, ni son paiement ne changent (A1, A2).
@@ -1542,12 +1543,29 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
   - **Litige mal cité.** Un litige inscrit avec une erreur, sur la partie adverse par exemple, se corrige selon A2 : un
     second le remplace, et les deux restent visibles, dans les limites de cette règle. Seul le second a un effet. La
     fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces jugements vaut pour lui.
-    Qui peut inscrire un litige peut le corriger.
-    (Décidé par délégation du PO)
+    Qui peut inscrire un litige peut le corriger, sauf le syndic qui en est partie adverse, ci-dessous. (Décidé par
+    délégation du PO)
   - **Qui est partie adverse.** La personne que le litige cite, et le représentant d'une société citée. Un cotitulaire ne
     l'est que s'il est cité. (Décidé par délégation du PO)
     - **La citer.** L'écran propose d'abord les participants connus de l'ACP. Un nom libre qui ressemble à l'un d'eux donne
       une ligne sous le champ, sans avertissement à confirmer. (Décidé par délégation du PO)
+  - **Syndic lui-même partie adverse**, cité ou représentant d'une société citée. Il inscrit le litige, car l'ACP doit en
+    être informée sans délai, mais sans y citer de charge. Il ne remplace pas ce litige, n'y lie et n'en retire aucune
+    charge, et une charge qu'il encode ne le cite pas. (Décidé par délégation du PO)
+    - **Refus** (cas 5), jugé avant toute lecture des charges, avec la même phrase dans tous les cas : « Vous êtes partie
+      adverse de ce litige. Un autre syndic en fonction peut faire ce geste. » (Décidé par délégation du PO)
+    - **Qui fait ces gestes** : un autre syndic en fonction, provisoire adjoint compris (M4), ou nommé par un juge, dans
+      sa mission (M8, M15). (Décidé par délégation du PO)
+    - **Ses délégués** n'ont pas plus que lui : même refus. (Déduit de T5)
+    - **Litige corrigé.** Le refus vaut si le premier litige ou le second le cite. Pour informer l'ACP d'un procès qui le
+      cite, il inscrit un nouveau litige, sans charge. Si un autre syndic corrige un litige et l'y cite, les liens déjà
+      faits restent, et la règle vaut pour ses gestes suivants. (Décidé par délégation du PO)
+    - **Ce qui ne change pas** : le jugement s'inscrit comme avant (A7). Il peut inscrire un recours, sans y citer de
+      charge, et la fin sans jugement, qui ne change la part de personne. (Déduit de A7 et C15)
+    - **Limite de la 0.1.0.** S'il est le seul syndic en fonction, personne ne lie de charge à ce litige. L'assemblée peut
+      lui adjoindre un syndic provisoire (M4). Un syndic suivant peut aussi le faire plus tard : les parts se corrigent
+      alors (C14, C19). Sans syndic, personne n'inscrit de litige. Aucun autre titre ne reçoit ce droit. (Déduit de M4,
+      M7 et C15)
   - **Pièces d'un litige.** Une pièce faite pour un litige se dépose privée. Une pièce déjà commune, citée par un litige,
     reste lisible par tous : seul son lien avec le litige est caché à la partie adverse. (Décidé par délégation du PO)
   - **Charge d'un procès.** Une charge peut citer le litige dont elle est un frais, ou être citée par lui (C14). Dans les
