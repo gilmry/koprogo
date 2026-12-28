@@ -60,13 +60,15 @@ les deux fonds et les dettes.
     reste lisible.
   - `@negative` : contrat qui cite une décision d'une autre ACP, ou annulée (cas 4) ; contrat inscrit par Paul,
     membre du conseil (cas 1) ; contrat déjà remplacé, remplacé encore (cas 2) ; contrat qui finit avant de
-    commencer (cas 4, `champ_invalide`) : à chaque fois, c'est refusé et aucun contrat n'est inscrit.
+    commencer (cas 4, `champ_invalide`) ; décision d'une assemblée tenue demain (cas 4, `champ_invalide`, exemple
+    « jour_a_venir » du contrat) : à chaque fois, c'est refusé et aucun contrat n'est inscrit.
   - `@edge` : un seul devis au-dessus du seuil, sans motif ni cahier des charges : un seul avertissement dit les
     deux, puis Nadia lit « motif non donné » et « sans cahier des charges » ; un seul devis avec son motif et son
     cahier des charges, ou montant égal au seuil, aucun avertissement ; fin du contrat le jour de la fin du mandat,
     aucun, le lendemain, sans décision expresse, avertissement ; décision d'une assemblée tenue hors de KoproGo
     après l'inscription : avertissement, marque « assemblée tenue hors de KoproGo » et annonce à tous ; remplacement
-    sans motif, une ligne sous le champ et « motif non donné ».
+    sans motif, une ligne sous le champ et « motif non donné » ; décision d'une assemblée tenue aujourd'hui, hors de
+    KoproGo : acceptée après le même avertissement.
   - `@security` : la décision citée est de la même ACP, et non annulée ; une décision datée d'après l'inscription ne
     se montre jamais comme antérieure ; aucun contrat sur décision antérieure sans son annonce ; aucune route ne
     retire « sans accord de l'assemblée » ; contrat lié au syndic, sans accord, avec un seul devis sans motif : au
@@ -79,9 +81,9 @@ les deux fonds et les dettes.
 
 ### 5.3 : Encoder et répartir une charge
 - **En tant que** comptable, **je veux** encoder une facture, **afin que** chacun connaisse sa part.
-- **Exigences** : FR-031, FR-027, SEC-010, SEC-011
+- **Exigences** : FR-031, FR-027, FR-032, SEC-002, SEC-010, SEC-011
 - **Points d'API** : `POST /acps/{acp}/charges`, `GET /acps/{acp}/charges`
-- **Après** : 5.1, 5.2, 2.6
+- **Après** : 5.1, 5.2, 2.6, 4.26
 - **Couches** : toutes · **Taille** : L
 - **Écran** : `/acp/:id/comptes` : encoder une facture, aperçu des parts et de leur calcul ; IBAN jamais payé ;
   facture « sans pièce », et la pièce ajoutée ensuite.
@@ -99,20 +101,25 @@ les deux fonds et les dettes.
   - `@edge` : 0,01 €, tout va au lot A1, les autres à 0,00 € ; 100,07 €, le centime va à G1, 3,01 €, et A1 reste à
     16,01 € ; pièce ajoutée après coup, « sans pièce » disparaît ; restes égaux, l'ordre des lots de l'acte
     départage ; début d'exercice à changer après cette première charge, refusé (`regle_non_respectee`, exemple
-    « exercice_commence ») ; procès de 1 000,00 € gagné en entier par Nadia, A2 porte 0,00 €, A1, B1 et B2 190,48 €
-    chacun, C1 et C2 178,57 €, G1 et G2 35,71 € ; gagné en partie, A2 porte 160,00 €. Au hasard : la somme des parts
-    est toujours exacte.
+    « exercice_commence ») ; deux charges de 1 000,00 €, dont une seule est liée au litige, puis procès gagné en
+    entier par Nadia : de celle-ci, A2 porte 0,00 €, A1, B1 et B2 190,48 € chacun, C1 et C2 178,57 €, G1 et G2
+    35,71 €, et A2 garde ses 160,00 € de l'autre ; avant le jugement, ou gagné en partie, A2 porte 160,00 € de
+    chacune. Au hasard : la somme des parts est toujours exacte.
   - `@security` : une part envoyée par l'écran est refusée (cas 4), même celle d'un procès ; « Ascenseurs Dupond »
     au lieu de « Ascenseurs Dupont », avec un autre IBAN, est signalé comme jamais payé ; Nadia ne lit pas l'IBAN du
-    fournisseur ; une charge qui cite une pièce de remboursement reçoit le refus d'une pièce inconnue. Défauts à
-    remettre : ignorer le champ inconnu ; ne comparer l'IBAN que si le nom est déjà connu ; ne contrôler la nature
-    de la pièce que pour un remboursement.
+    fournisseur ; une charge qui cite une pièce de remboursement reçoit le refus d'une pièce inconnue ; Karim,
+    comptable externe, cite un litige : refusé (cas 4, `regle_non_respectee`, exemple « litige_inconnu » du
+    contrat), aucun brouillon ne naît, et la même facture sans citation est acceptée. Défauts à remettre : ignorer
+    le champ inconnu ; ne comparer l'IBAN que si le nom est déjà connu ; ne contrôler la nature de la pièce que pour
+    un remboursement ; dispenser la partie adverse de toute charge, liée ou non ; juger la personne, et non le titre
+    utilisé.
 - **Preuves** : `jamais_paye_est_signale`, `nouveau_fournisseur_signale_aussi`, `meme_entreprise_autre_compte`,
   `somme_des_parts_exacte` ; mutants M-SEC-011-2, M-SEC-011-3, M-SEC-011-4, M-R-C4-1.
 - **Note** : montants TVA comprise, à confirmer par un comptable. Qu'une charge soit ordinaire ou extraordinaire
-  selon son fondement est décidé par délégation du PO, à confirmer par un comptable. Une note de crédit s'encode en
-  5.20, une facture d'un exercice clos en 5.18. Une charge à cheval sur une vente se prouve en 6.17, et en 6.19 si
-  son exercice est clos. Encoder n'avertit pas : ce qui manque se lit à la validation, en 5.4 et en 5.24.
+  selon son fondement est décidé par délégation du PO, à confirmer par un comptable. Qui peut citer un litige est en
+  5.26, lier une charge déjà validée en 5.27. Une note de crédit s'encode en 5.20, une facture d'un exercice clos en
+  5.18. Une charge à cheval sur une vente se prouve en 6.17, et en 6.19 si son exercice est clos. Encoder n'avertit
+  pas : ce qui manque se lit à la validation, en 5.4 et en 5.24.
 
 ### 5.4 : Valider ou annuler une charge
 - **En tant que** syndic, **je veux** valider une charge, **afin qu'**aucune dépense ne parte sans titre.
@@ -148,7 +155,8 @@ les deux fonds et les dettes.
     envoi ; croire une empreinte sans tout relire.
 - **Note** : qu'une charge compte dès sa validation est décidé par délégation du PO, à confirmer par un comptable.
   Des travaux payés par un budget extraordinaire citent ce budget, pas la décision qui le vote. Une charge payée et
-  annulée, envoyées ensemble, sont en 5.5. Les autres situations du même avertissement sont en 5.24.
+  annulée, envoyées ensemble, sont en 5.5. La citation d'un litige, une fois la charge validée, est en 5.26. Les
+  autres situations du même avertissement sont en 5.24.
 
 ### 5.24 : Valider une facture à relire
 - **En tant que** syndic, **je veux** lire ce qui cloche dans une facture avant de la valider, **afin de** décider
@@ -266,7 +274,9 @@ les deux fonds et les dettes.
     du contrat) ; période qui déborde de l'exercice (cas 4) ; appel envoyé par Nadia (cas 1) : à chaque fois, c'est
     refusé et aucun appel ne part.
   - `@edge` : quatre trimestres font l'année au centime : avec un budget de 12 000,01 € et 600,00 € de réserve, les
-    quatre appels font ensemble 12 000,01 € de roulement et 600,00 € de réserve, ni plus ni moins ; décision votée
+    quatre appels font ensemble 12 000,01 € de roulement et 600,00 € de réserve, ni plus ni moins ; les trois
+    premiers appellent 3 000,00 €, le quatrième 3 000,01 €, et A1 y a 480,01 €, A2 480,00 €, chacun avec 24,00 € de
+    réserve en plus ; juillet à septembre appelé en dernier, c'est cet appel qui fait 3 000,01 € ; décision votée
     qui change les quotités, acte pas encore inscrit : l'avertissement se rend (`avertissement_a_lire`, exemple
     « appel_avant_l_acte » du contrat), puis l'appel part sur l'acte inscrit, avec sa trace ; C2 sans mandataire, un
     seul appel de 472,50 €, au nom d'Ève, première inscrite ; Marc désigné, le suivant est au nom de Marc ;
@@ -293,8 +303,8 @@ les deux fonds et les dettes.
   confirmer par un juriste. Le renvoi sur un nouveau compte est dans 5.13. À la confirmation d'une vente, un appel
   parti trop tard passe à l'acheteur, si son exercice est encore ouvert : cela se prouve en 6.11, et en 6.19 après
   une clôture. La désignation finie vient ici de données d'essai : sa fin se prouve en 6.30. L'ordre des titulaires
-  se rejoue après de vrais actes en 6.31. Un budget pas encore voté, et un lot sans titulaire, sont en 5.25. Quel
-  trimestre porte le centime de reste n'est écrit nulle part : l'Analyste le dit avant cette story.
+  se rejoue après de vrais actes en 6.31. Un budget pas encore voté, et un lot sans titulaire, sont en 5.25. Que le
+  dernier appel porte le reste du budget est décidé par délégation du PO, à confirmer par un comptable.
 
 ### 5.25 : Appeler sans attendre
 - **En tant que** syndic, **je veux** appeler les fonds même si un vote ou un titulaire manque, **afin que** l'ACP
@@ -421,7 +431,7 @@ les deux fonds et les dettes.
 ### 5.9 : Rendre les comptes
 - **En tant que** commissaire aux comptes, **je veux** un état simplifié complet, **afin de** contrôler avant
   l'assemblée.
-- **Exigences** : FR-035, FR-034, SEC-001, SEC-007, SEC-009, SEC-014, SEC-022, SEC-029
+- **Exigences** : FR-035, FR-034, FR-040, SEC-001, SEC-007, SEC-009, SEC-014, SEC-022, SEC-029
 - **Points d'API** : `POST /acps/{acp}/exercices/{exercice}/rapports`, `POST /acps/{acp}/exercices/{exercice}/cloture`
 - **Après** : 5.5, 5.8, 5.10, 5.12, 5.13, 5.14, 5.20, 5.21, 1.35
 - **Couches** : toutes · **Taille** : L
@@ -453,22 +463,24 @@ les deux fonds et les dettes.
   - `@security` : conseil et commissaire lisent tout et n'écrivent que leur rapport ; le syndic n'en dépose pas ;
     Marc lit l'écart de C2, pas celui de l'autre lot d'Ève ; un fournisseur nommé `=1+1` ne devient pas une formule
     dans le CSV ; l'export ne contient pas l'IBAN d'un copropriétaire remboursé ; Lin et Karim lisent d'un avoir
-    rendu sur un autre compte le montant, la date, le libellé, que sa pièce est réservée et que la demande a été
-    confirmée le 3 mai ; l'export ne contient ni IBAN, ni pièce de remboursement ; facture en brouillon : au premier
-    envoi, 409 `avertissement_a_lire` (exemple « cloture » du contrat) et rien n'est écrit ; au second, avec
-    l'empreinte, la clôture, les écarts et sa trace s'écrivent ensemble ; un second brouillon encodé entre les deux
-    envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : écrire les cellules sans les
-    neutraliser ; ouvrir le dépôt d'un rapport au syndic ; lire les charges ou la reprise avant de prendre le verrou
-    de l'ACP ; rendre l'écart de chaque lot à tout copropriétaire ; exporter toutes les pièces des comptes ; écrire
-    dès le premier envoi ; croire une empreinte sans tout relire ; oublier une ligne de l'état.
+    rendu sur un autre compte le montant, la date, le libellé, que la demande a été confirmée le 3 mai et, à la
+    place de sa pièce, « Cette pièce est privée. Votre titre ne l'ouvre pas. » ; de même des 529,00 € rendus à Ida
+    sur le compte d'où l'argent est venu ; l'export ne contient ni IBAN, ni pièce de remboursement ; facture en
+    brouillon : au premier envoi, 409 `avertissement_a_lire` (exemple « cloture » du contrat) et rien n'est écrit ;
+    au second, avec l'empreinte, la clôture, les écarts et sa trace s'écrivent ensemble ; un second brouillon encodé
+    entre les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : écrire les cellules
+    sans les neutraliser ; ouvrir le dépôt d'un rapport au syndic ; lire les charges ou la reprise avant de prendre
+    le verrou de l'ACP ; rendre l'écart de chaque lot à tout copropriétaire ; exporter toutes les pièces des
+    comptes ; écrire dès le premier envoi ; croire une empreinte sans tout relire ; oublier une ligne de l'état.
 - **Preuves** : `cellule_neutralisee`, `ecart_sur_les_charges_validees`, `exercices_clos_dans_l_ordre` ; mutants
   M-SEC-022-1, M-R-C19-1, M-R-C20-1.
 - **Note** : l'écart à la clôture, et clore avec un impayé, sont décidés par délégation du PO, à confirmer par un
   comptable. Les travaux terminés sont dans 5.15. La première clôture après une reprise, et la reprise qui ne change
-  plus ensuite, sont dans 5.17. Une note ou une facture d'un exercice clos est en 5.18. Contrôler un avoir rendu
-  sans ouvrir sa pièce est décidé par délégation du PO, à confirmer par un comptable. Une vente ou une correction
-  qui attend s'ajoute à la même liste : 6.18. L'écart du vendeur et de l'acheteur est dans 6.17, la clôture avec une
-  vente en attente dans 6.18.
+  plus ensuite, sont dans 5.17. Une note ou une facture d'un exercice clos est en 5.18. Le lien entre une charge et
+  un litige, caché dans les comptes et l'export, est en 5.29. Contrôler un avoir rendu sans ouvrir sa pièce est
+  décidé par délégation du PO, à confirmer par un comptable. Une vente ou une correction qui attend s'ajoute à la
+  même liste : 6.18. L'écart du vendeur et de l'acheteur est dans 6.17, la clôture avec une vente en attente dans
+  6.18.
 
 ### 5.10 : Repartir des soldes repris
 - **En tant que** copropriétaire, **je veux** voir mon solde de départ, **afin de** le contester s'il est faux.
@@ -494,7 +506,7 @@ les deux fonds et les dettes.
 - **En tant que** PO, **je veux** voir le flux 4 en entier, **afin de** juger l'incrément 3.
 - **Exigences** : FR-016, FR-030, FR-031, FR-032, FR-033, FR-034, FR-035, FR-036, SEC-001, SEC-017
 - **Points d'API** : aucun
-- **Après** : 5.15, 5.16, 5.17, 5.18, 5.19, 5.22, 5.23, 5.24, 5.25
+- **Après** : 5.15, 5.16, 5.17, 5.18, 5.19, 5.22, 5.23, 5.24, 5.25, 5.28, 5.29
 - **Couches** : écran, tests · **Taille** : M
 - **Écran** : ceux de l'epic 5, enchaînés, à 360 px de large.
 - **Critère** : Quand Anne encode et que Bruno valide et appelle, alors la part de Nadia tombe juste au centime.
@@ -531,10 +543,11 @@ les deux fonds et les dettes.
     KoproGo après l'inscription : après avertissement, il s'inscrit, marqué et annoncé à tous.
   - `@negative` : sans PV (cas 4) ; avec un point et une décision antérieure à la fois (cas 4) ; budget voté dans
     KoproGo remplacé de cette façon (cas 2, `regle_non_respectee`, exemple « vote_dans_koprogo » du contrat) ;
-    budget inscrit par Nadia (cas 1) : à chaque fois, c'est refusé, aucun budget n'est inscrit et personne n'est
-    prévenu.
+    budget inscrit par Nadia (cas 1) ; assemblée datée de demain (cas 4, `champ_invalide`, exemple « jour_a_venir »
+    du contrat) : à chaque fois, c'est refusé, aucun budget n'est inscrit et personne n'est prévenu.
   - `@edge` : PV de la veille de l'inscription, aucun avertissement ; remplacement sans motif, « motif non donné » ;
-    même PV pour les deux budgets, deux annonces ; le budget remplacé reste lisible et ne sert plus.
+    même PV pour les deux budgets, deux annonces ; le budget remplacé reste lisible et ne sert plus ; assemblée
+    tenue aujourd'hui, hors de KoproGo : acceptée après l'avertissement.
   - `@security` : une décision datée d'après l'inscription porte « assemblée tenue hors de KoproGo », jamais
     « décision antérieure », et n'ouvre ni délégation, ni pouvoir de valider, de payer ou d'appeler ; le PV est
     lisible de tous ; si l'annonce ne peut pas s'écrire, le budget n'est pas inscrit ; Karim, comptable externe, ne
@@ -608,23 +621,26 @@ les deux fonds et les dettes.
     l'annonce, et ni Nadia, ni Lin ne le sont ; l'annonce échoue, rien n'est remboursé ; `piece`, puis
     `demande_ecrite`, d'une autre nature que « remboursement » sont refusées (exemple
     « piece_d_une_autre_nature ») ; Paul ouvre sa pièce après le remboursement, pas avant, et jamais celle d'une
-    autre personne ; Paul, au titre du conseil, voit le mouvement et ne l'ouvre pas ; un `titulaire` jamais inscrit
-    sur ce lot et un inconnu reçoivent le même refus ; avec un code de plus de quinze minutes, aucun remboursement ;
-    Anne, qui encode, ne rembourse pas ; sans syndic, personne ; l'IBAN de Paul ne sort ni à l'écran d'un autre, ni
-    dans une erreur ; pour une personne effacée, l'IBAN est chiffré avec la clé de la pièce du remboursement, et
-    jamais rendu ; aucune clé ne naît pour sa fiche ; la pièce retirée ensuite (1.21), l'IBAN ne se lit plus ; par
-    virement, l'effacement d'abord, l'IBAN se déchiffre encore avec la clé de la pièce, le remboursement d'abord, il
-    est sous la clé de Paul et ne se lit plus après l'effacement ; montant plus grand que l'avoir : au premier
-    envoi, 409 `avertissement_a_lire` (exemple « avoir_depasse » du contrat) et rien n'est écrit ; au second, avec
-    l'empreinte, le remboursement, son annonce et sa trace s'écrivent ensemble ; un appel imputé sur l'avoir entre
-    les deux envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : n'annoncer que l'autre
-    compte ; annoncer hors de la transaction ; ne contrôler que `piece` ; rendre la date facultative ; ouvrir la
-    pièce à tout copropriétaire remboursé ; dire que la personne n'existe pas ; garder une session d'une heure pour
-    ce geste ; ouvrir le remboursement au pouvoir d'encoder ; refuser cet avoir comme un geste sur la fiche ;
-    recréer sa clé ; garder l'IBAN en clair ; le chiffrer avec la clé de l'ACP, ou de la demande écrite ; écrire
-    l'annonce à la personne effacée ; ne prendre que l'ACP ; lire l'état de la fiche avant son verrou ; écrire dès
-    le premier envoi ; croire une empreinte sans tout relire.
-- **Preuves** : `avoir_depasse_avertit_puis_dette` ; mutant M-FR-034-4.
+    autre personne ; Paul, au titre du conseil, voit le mouvement d'une autre personne et ne l'ouvre pas : Paul, Lin
+    et Karim lisent « Cette pièce est privée. Votre titre ne l'ouvre pas. », mot pour mot, et le lien direct leur
+    répond 404 `introuvable`, comme pour une pièce inconnue ; un `titulaire` jamais inscrit sur ce lot et un inconnu
+    reçoivent le même refus ; avec un code de plus de quinze minutes, aucun remboursement ; Anne, qui encode, ne
+    rembourse pas ; sans syndic, personne ; l'IBAN de Paul ne sort ni à l'écran d'un autre, ni dans une erreur ;
+    pour une personne effacée, l'IBAN est chiffré avec la clé de la pièce du remboursement, et jamais rendu ; aucune
+    clé ne naît pour sa fiche ; la pièce retirée ensuite (1.21), l'IBAN ne se lit plus ; par virement, l'effacement
+    d'abord, l'IBAN se déchiffre encore avec la clé de la pièce, le remboursement d'abord, il est sous la clé de
+    Paul et ne se lit plus après l'effacement ; montant plus grand que l'avoir : au premier envoi, 409
+    `avertissement_a_lire` (exemple « avoir_depasse » du contrat) et rien n'est écrit ; au second, avec l'empreinte,
+    le remboursement, son annonce et sa trace s'écrivent ensemble ; un appel imputé sur l'avoir entre les deux
+    envois : l'avertissement revient (règle commune : 1.35). Défauts à remettre : n'annoncer que l'autre compte ;
+    annoncer hors de la transaction ; ne contrôler que `piece` ; rendre la date facultative ; ouvrir la pièce à tout
+    copropriétaire remboursé ; dire que la personne n'existe pas ; garder une session d'une heure pour ce geste ;
+    ouvrir le remboursement au pouvoir d'encoder ; refuser cet avoir comme un geste sur la fiche ; recréer sa clé ;
+    garder l'IBAN en clair ; le chiffrer avec la clé de l'ACP, ou de la demande écrite ; écrire l'annonce à la
+    personne effacée ; ne prendre que l'ACP ; lire l'état de la fiche avant son verrou ; écrire dès le premier
+    envoi ; croire une empreinte sans tout relire ; dire pourquoi la pièce est privée ; répondre 403 au lien direct.
+- **Preuves** : `avoir_depasse_avertit_puis_dette`, `piece_privee_meme_texte` (part du remboursement) ; mutant
+  M-FR-034-4.
 - **Note** : rembourser un avoir, l'annonce et la confirmation d'un autre compte sont gardés par le PO le
   2026-12-26, et à confirmer par un comptable. Rembourser un avoir est un paiement inscrit : il prend la fiche de la
   personne remboursée, puis l'ACP. L'argent sans lot est en 5.21. Un syndic échu ne rembourse rien : cela se prouve
@@ -802,7 +818,6 @@ les deux fonds et les dettes.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Une ligne d'écriture corrective se paie de
   la même façon : 6.32.
 
-
 ### 5.23 : Choisir la dette que l'on paie
 - **En tant que** copropriétaire, **je veux** dire quelle dette je paie, **afin que** mon paiement aille où je l'ai
   décidé.
@@ -829,3 +844,138 @@ les deux fonds et les dettes.
     d'un autre titulaire ; lire la dette avant le verrou de l'ACP.
 - **Preuves** : `dette_choisie_suivie` ; mutant M-FR-034-3.
 - **Note** : décidé par délégation du PO, à confirmer par un comptable.
+
+### 5.26 : Citer un litige sur une charge
+- **En tant que** syndic, **je veux** dire qu'une facture est un frais d'un procès, **afin que** les parts suivent
+  le jugement.
+- **Exigences** : FR-027, FR-032, FR-006, SEC-002, SEC-009
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/charges`, sa validation et `POST /acps/{acp}/jugements`
+- **Après** : 5.4, 4.26
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/comptes` : à l'encodage, le litige dont la facture est un frais, proposé au seul syndic ;
+  refus, qui dit d'encoder sans litige. `/acp/:id/ma-part` : la part, avant et après le jugement.
+- **Critère** : Étant donné une facture d'avocat de 1 000,00 € encodée par Bruno, qui cite le litige, quand elle est
+  validée, alors A2 porte 160,00 € jusqu'au jugement.
+- **Tests** :
+  - `@happy` : Nadia gagne en entier dans le même exercice, encore ouvert : A2 porte 0,00 € et A1 190,48 €, sans
+    écriture corrective ; facture encodée par Anne, déléguée, sans citer de litige : acceptée.
+  - `@negative` : charge qui cite le litige encodée par Nadia, copropriétaire (cas 1, `titre_insuffisant`) ; encodée
+    par Karim, comptable externe, ou par Anne, déléguée de Bruno (cas 4, `regle_non_respectee`, exemple
+    « litige_inconnu » du contrat) ; citation ajoutée, changée ou retirée sur une charge validée (cas 2) : à chaque
+    fois, c'est refusé, aucun brouillon ne naît et aucune part ne change.
+  - `@edge` : charge de Karim sans citation, encore en brouillon : Bruno l'annule, puis encode la même en citant le
+    litige : un seul brouillon reste, et aucune dette n'est née ; jugement « non fondée » pour Nadia, ou fin sans
+    jugement : A2 garde ses 160,00 € ; jugement qui annule une décision et dit la demande « non fondée » : de même ;
+    jugement corrigé, qui citait le mauvais litige : les parts faites pour lui sont défaites ; appel qui cite le
+    premier litige : tant qu'il n'a pas d'issue, la première tient.
+  - `@security` : un vrai litige, un litige d'une autre ACP, puis un identifiant au hasard : trois réponses égales,
+    mot pour mot, un test chacun pour Karim, pour Karim partie adverse, pour Anne, et pour Nadia, déléguée de Bruno
+    et partie adverse, qui lit les litiges comme copropriétaire ; la même charge sans citation est acceptée ; Bruno,
+    syndic, cite un litige d'une autre ACP : la réponse d'un litige inconnu ; Sofia, qui inscrit le jugement, ne lit
+    aucun montant ; jugement et validation de la charge ensemble, dans les deux ordres : les mêmes parts. Défauts à
+    remettre : dire que le litige est réservé ; prendre les droits d'un autre titre de la même personne ; garder le
+    brouillon sans sa citation ; déduire l'issue de l'annulation d'une décision ; lire l'issue avant le verrou de
+    l'ACP.
+- **Preuves** : `litige_inconnu_sous_ce_titre`
+- **Note** : décidé par délégation du PO, à confirmer par un comptable. Que la partie qui gagne ne porte aucun frais
+  vient de la loi (3.92 § 9). Une charge déjà validée se lie en 5.27, le syndic partie adverse est en 5.28, un
+  exercice clos en 6.39.
+
+### 5.27 : Lier une charge validée à un litige
+- **En tant que** syndic, **je veux** lier à un litige une charge déjà validée, **afin que** sa part suive aussi le
+  jugement.
+- **Exigences** : FR-027, FR-032, FR-003, SEC-002, SEC-009, SEC-018
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/litiges`
+- **Après** : 5.26, 5.5, 5.20, 4.25
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/dossier` : charges du procès, à l'inscription du litige ou en le corrigeant ; ajouter,
+  retirer ; code demandé ; refus, avec sa raison et la charge.
+- **Critère** : Étant donné la facture de 1 000,00 € encodée par Karim et validée, quand Bruno remplace le litige et
+  l'y lie, puis que Nadia gagne en entier dans le même exercice, alors A2 porte 0,00 € et A1 190,48 €.
+- **Tests** :
+  - `@happy` : charge liée à l'inscription du litige, puis une autre à son remplacement ; charge payée, puis liée :
+    son montant, son paiement et sa date ne changent pas, et la dette reste à 0,00 €.
+  - `@negative` : charge en brouillon ou annulée (exemple « charge_pas_validee » du contrat) ; charge inconnue
+    (exemple « charge_inconnue ») ; charge liée à un autre litige (exemple « charge_deja_liee ») ; charge à retirer
+    que le premier litige ne liait pas (exemple « charge_pas_liee ») : cas 4, `regle_non_respectee` ; charge
+    ajoutée, puis retirée, avec un code de plus de quinze minutes (cas 5, `code_recent_requis`) : à chaque fois,
+    tout le geste est refusé, et ni le litige, ni un lien ne changent.
+  - `@edge` : litige remplacé sans rien retirer : le second garde les deux charges, celle qui citait le premier et
+    celle qu'il citait ; charge retirée : elle reste telle que validée et ne suit plus ce litige ; litige déjà
+    gagné, remplacé par un second qui ajoute une charge de l'exercice ouvert : ses parts se recalculent aussitôt ;
+    recours qui cite le premier litige et la même charge : accepté ; note de crédit de 84,00 € sur la charge liée,
+    après le procès gagné : 0,00 € pour A2, 16,00 € pour A1, B1 et B2, 15,00 € pour C1 et C2, 3,00 € pour G1 et G2 ;
+    litige inscrit avec une charge et un code de seize minutes : accepté.
+  - `@security` : une charge d'une autre ACP reçoit la réponse d'une charge inconnue, mot pour mot ; deux litiges
+    qui citent la même charge, à deux connexions : un seul passe, l'autre reçoit « charge_deja_liee », et rien de
+    lui n'est écrit ; une bonne charge et une mauvaise dans le même envoi : aucun lien ne naît ; les refus se jugent
+    dans l'ordre : titre, droit de lire, partie adverse, code récent, charges ; un lien ne se modifie pas en base.
+    Défauts à remettre : accepter une partie des charges ; rendre une raison à part pour une autre ACP ; lire les
+    liens avant le verrou de l'ACP ; perdre les charges qui citaient le premier litige ; changer la charge ; lire
+    les charges avant l'âge du code.
+- **Preuves** : `charge_d_une_autre_acp_inconnue`, `charge_liee_une_seule_fois`
+- **Note** : décidé par délégation du PO, à confirmer par un comptable. Une charge d'un exercice clos se lie de
+  même : l'écriture qui la suit est en 6.39.
+
+### 5.28 : Écarter des frais d'un procès le syndic qui y est partie
+- **En tant que** copropriétaire, **je veux** qu'un syndic ne touche pas aux frais de son propre procès, **afin
+  qu'**un autre syndic le fasse.
+- **Exigences** : FR-027, FR-032, FR-006, SEC-002, SEC-014
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/litiges` et `POST /acps/{acp}/charges`
+- **Après** : 5.27
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/dossier` et `/acp/:id/comptes` : le refus et sa phrase, avec qui peut faire ce geste ;
+  litige sans charge, accepté.
+- **Critère** : Étant donné Nadia, élue syndic et partie adverse, quand elle lie une charge à ce litige, alors c'est
+  refusé, et elle lit « Vous êtes partie adverse de ce litige. Un autre syndic en fonction peut faire ce geste. »
+- **Tests** :
+  - `@happy` : Nadia inscrit le litige sans charge : il est inscrit et les copropriétaires sont prévenus ; Claire,
+    syndic provisoire adjointe, le remplace et y lie la charge de 1 000,00 € : le lien naît ; de même pour un syndic
+    nommé par un juge, dans sa mission.
+  - `@negative` : Nadia, un test par geste : inscrire le litige avec une charge, le remplacer, y ajouter une charge,
+    en retirer une, encoder une charge qui le cite, inscrire un recours avec une charge : cas 5,
+    `titre_insuffisant`, exemple « syndic_partie_adverse » du contrat ; à chaque fois, c'est refusé, et ni un
+    litige, ni un lien, ni une charge ne changent.
+  - `@edge` : la même charge sans citation, encodée par Nadia : acceptée ; recours sans charge, puis son
+    désistement, puis un jugement, inscrits par Nadia : acceptés ; Claire corrige un litige et y cite Nadia : les
+    charges déjà liées le restent, puis Nadia en retire une, refusé ; Nadia, seul syndic, gagne en entier : la
+    charge pas liée laisse 160,00 € à A2 ; Claire, syndic suivante, la lie dans le même exercice : A2 porte 0,00 €.
+  - `@security` : charge validée, brouillon, charge déjà liée, charge inconnue : quatre réponses égales, mot pour
+    mot, car aucune charge n'est lue avant ; la règle vaut si le premier litige seul, puis le second seul, cite le
+    syndic ; de même pour le syndic qui représente une société citée ; une personne déléguée par Nadia cite ce
+    litige : « litige_inconnu » ; aucun autre titre ne reçoit ce geste : Paul et Sofia, refusés (cas 1). Défauts à
+    remettre : oublier un des six gestes ; lire les charges avant de juger la personne ; ne regarder que l'un des
+    deux litiges ; juger une déléguée sans son syndic ; refuser à tout syndic.
+- **Preuves** : `syndic_partie_adverse_sans_charge`, `syndic_partie_adverse_meme_refus`
+- **Note** : décidé par délégation du PO. En 0.1.0, sans autre syndic en fonction, personne ne lie de charge à ce
+  litige.
+
+### 5.29 : Cacher le lien entre une charge et un litige
+- **En tant que** copropriétaire, **je veux** que les frais d'un procès se lisent sans livrer la défense de l'ACP,
+  **afin que** chacun lise sa part.
+- **Exigences** : FR-027, FR-035, FR-040, SEC-001, SEC-002
+- **Points d'API** : aucun nouveau, `GET /acps/{acp}/charges`, `GET /acps/{acp}/ma-part`, `GET /acps/{acp}/litiges`
+  et `GET /acps/{acp}/pieces/{piece}`
+- **Après** : 5.9, 5.27
+- **Couches** : toutes · **Taille** : M
+- **Écran** : `/acp/:id/comptes` et `/acp/:id/ma-part` : la charge, son montant et ma part ; le litige, pour qui
+  peut le lire ; à la place d'une pièce fermée, « Cette pièce est privée. Votre titre ne l'ouvre pas. »
+- **Critère** : Étant donné une charge de 1 000,00 € liée au litige, quand Nadia, partie adverse, la lit, alors elle
+  lit 1 000,00 € et sa part de 160,00 €, puis 0,00 € une fois le procès gagné, sans aucun lien.
+- **Tests** :
+  - `@happy` : Omar, copropriétaire, lit le lien dans les deux sens ; Karim, comptable externe, ouvre la facture
+    d'un procès, et rien ne lui dit qu'un litige existe.
+  - `@negative` : Nadia, partie adverse, ouvre par son lien direct la facture faite pour ce litige (cas 1, 404
+    `introuvable`) ; Karim ouvre la lettre à l'avocat (même réponse) : à chaque fois, c'est refusé et rien n'est
+    rendu.
+  - `@edge` : trois charges à pièce privée, dont une seule pour un litige : Nadia, puis Omar, qui n'est pas partie
+    adverse, lisent trois fois « Cette pièce est privée. Votre titre ne l'ouvre pas. », mot pour mot ; Karim, partie
+    adverse à son tour : la facture lui est fermée, avec le même texte ; Nadia membre du conseil, puis syndic : rien
+    de plus ne s'ouvre.
+  - `@security` : aucune charge liée, une, trois, puis un lien retiré : la réponse a la même forme pour Nadia et
+    pour Karim, sur la charge, la part, la pièce, le litige et l'export, champs absents et non vides ; à une date
+    passée et pour une réponse rejouée, de même ; le texte et la trace ne disent pas pourquoi la pièce est privée.
+    Défauts à remettre : rendre une liste vide ou un nombre ; ne filtrer que le litige ; laisser à Karim le champ
+    `litige` ; un texte par raison ; oublier l'export.
+- **Preuves** : `lien_charge_litige_cache` (sauf l'écriture corrective), `piece_privee_meme_texte`
+- **Note** : décidé par délégation du PO. Le lien dans une écriture corrective est en 6.39.
