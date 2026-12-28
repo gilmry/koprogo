@@ -1597,6 +1597,12 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       pour autant : ses droits de lecture ne changent pas (C15), et les lots qu'il a sans elle paient leur part. (Décidé
       par délégation du PO, base de travail, à confirmer par un juriste avant tout usage réel :
       [§ 13](#13-questions-de-droit), question 66)
+    - **Aucun lot pour payer.** Si la dispense ne laisse aucun lot pour porter une charge liée, elle ne s'applique pas à
+      cette charge : ses parts sont celles d'avant le jugement. C'est le cas quand la personne citée est titulaire,
+      seule ou avec d'autres, de tous les lots de l'ACP, ou de tous ceux que vise la clé de la charge (C4). Cela se juge
+      charge par charge : les autres charges liées suivent la règle ordinaire. Rien n'est refusé ni averti, aucun texte
+      ne s'affiche, et aucune écriture corrective ne naît pour cette charge (C19). (Décidé par délégation du PO, à
+      confirmer par un juriste)
   - **Partie adverse qui n'est pas copropriétaire**, un fournisseur par exemple : l'issue ne change la part de personne.
     (Déduit de 3.92 § 9)
   - **Avant le jugement**, il participe comme les autres aux provisions pour ces frais. (Loi, 3.92 § 9) La part
@@ -2780,6 +2786,7 @@ personne qui
     - **B.** La part de chacun en dépend.
     - **Aide.** La loi dispense « le copropriétaire » et fait payer « les autres copropriétaires » (3.92 § 9). Elle ne
       parle pas des cotitulaires. Cherché le 28/12/2026 : rien trouvé.
+      À dire aussi : si la personne citée n'a qu'une petite part de plusieurs lots, sont-ils tous dispensés en entier ?
     - **Base de travail** : tout le lot, parce que KoproGo compte par lot (C14). (Décidé par délégation du PO) Un juriste
       le confirme avant tout usage réel.
 67. Dans le même procès, la partie qui se défend fait aussi une demande en retour. Qui est dispensé des frais si chacun

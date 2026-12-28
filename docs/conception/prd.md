@@ -2029,6 +2029,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
         n'est pas partie adverse pour autant : ses droits de lecture ne changent pas, et les lots qu'il a
         sans elle paient leur part. (Décidé par délégation du PO, base de travail, à confirmer par un juriste
         avant tout usage réel : question 66)
+      - **Aucun lot pour payer** : si la dispense ne laisse aucun lot pour porter une charge liée, elle ne
+        s'applique pas à cette charge, et ses parts sont celles d'avant le jugement. C'est le cas quand la
+        personne citée est titulaire, seule ou avec d'autres, de tous les lots de l'ACP, ou de tous ceux que
+        vise la clé de la charge. Les autres charges liées suivent la règle ordinaire. Rien n'est refusé ni
+        averti, aucun texte ne s'affiche, et aucune écriture corrective ne naît pour cette charge. (Décidé
+        par délégation du PO, à confirmer par un juriste)
     - **Partie adverse qui n'est pas copropriétaire**, un fournisseur par exemple : l'issue ne change la
       part de personne. (Déduit du modèle, C14)
     - **Demande en retour**, faite dans le même procès par la partie qui se défend : la 0.1.0 ne suit que la
@@ -2285,7 +2291,13 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     porte 0,00 €, A1, A2 et B1 188,24 € chacun, B2 188,23 €, C1 176,47 €, G1 et G2 35,29 € chacun, soit
     1 000,00 € en tout, et Marc lit les mêmes choses qu'avant ; la même, si Ève a aussi C1 à elle seule : C1
     et C2 portent 0,00 €, A1, A2, B1 et B2 228,57 € chacun, G1 et G2 42,86 € chacun ; si c'est Marc, non
-    cité, qui a C1 à lui seul : C1 paie ses 176,47 € ; société citée
+    cité, qui a C1 à lui seul : C1 paie ses 176,47 € ; ACP de deux lots, l'un de 600 quotités à Ève seule,
+    l'autre de 400 à Ève et Marc : Ève l'attaque et gagne entièrement, le jugement s'inscrit sans
+    avertissement, et les deux lots gardent 600,00 € et 400,00 € de la charge liée de 1 000,00 € ; deux
+    charges liées au litige de Nadia, l'une de 200,00 € dont la clé ne vise que A2, l'autre de 1 000,00 €
+    selon les quotités, puis Nadia gagne entièrement : A2 garde ses 200,00 € de la première, et porte 0,00 €
+    de la seconde, dont A1 porte 190,48 € ; les mêmes, exercice clos : une seule écriture, qui rend
+    160,00 € à A2 pour la seconde, et rien pour la première ; société citée
     et dispensée : les lots de la personne qui la représente paient leur part ; charge de 1 000,00 € liée au
     litige de Nadia, validée avant le jugement, et le procès gagné dans un exercice encore ouvert :
     A2 0,00 € et A1 190,48 €, sans écriture corrective ; deux charges de 1 000,00 €, dont une seule est liée
