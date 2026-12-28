@@ -1047,6 +1047,10 @@ s'ajoute dans l'exercice ouvert (C19).
           effacés le 11.
       - **Fin ou jugement corrigé** par un second, sur le même litige : le mois part de la première inscription. Une
         correction ne prolonge jamais la garde. Une fin annulée est autre chose : le litige est de nouveau en cours.
+        - **Nouvelle fin après une fin annulée** : le mois part de la nouvelle. Ce n'est pas une correction.
+        - **Jugement corrigé qui citait le mauvais litige** (C15) : le litige cité à tort est de nouveau en cours. Il
+          retient les votes, comme après une fin annulée, s'ils existent encore. Pour le bon litige, le mois part de
+          l'inscription du second jugement.
         - **Jugement déposé après une fin sans jugement** (C15) : c'est un acte nouveau, pas une correction. Le mois part de
           l'inscription du jugement, si les votes existent encore ce jour-là.
       - **Recours qui cite seulement ce litige**, quand ce litige est corrigé et ne vise plus l'assemblée : il suit le
@@ -1054,6 +1058,15 @@ s'ajoute dans l'exercice ouvert (C19).
         aussi la décision, il retient par lui-même.
         - **Litige cité corrigé, qui vise une assemblée pour la première fois** : le recours en cours la retient, à la date
           de ce remplacement, si les votes existent encore ce jour-là.
+      - **Le dernier jour se lit sur le litige**, par qui peut lire ce litige, et personne de plus : chacun sait ainsi
+        jusqu'à quand les votes peuvent servir à un recours. Pour chaque assemblée visée, le litige dit « en cours » ou,
+        après sa fin ou son remplacement, le dernier jour où il retient les votes. S'il ne les retient pas, aucun jour
+        ne s'affiche. Aucun vote n'est montré. Le dossier d'une vente ne donne pas ce jour (C7).
+        - **Ce litige seul.** Le jour ne dit jamais qu'un autre litige retient aussi les votes. La même phrase
+          l'accompagne toujours : « Le terme ordinaire vaut s'il est plus tard. »
+        - **Avant de corriger un litige en cours, ou d'inscrire sa fin**, jugement compris, une ligne à l'écran le dit :
+          « Si ce litige prend fin ou ne vise plus une assemblée, il ne retient ses votes notés qu'un mois de plus. »
+          C'est une information : ni refus, ni avertissement à confirmer, ni second accord, ni annonce.
     - **Un mois avant les douze mois**, sans PV transmis, la personne qui tient la séance est prévenue : ici, le 12
       février 2028, par l'annonce « Procès-verbal pas transmis » ([§ 9](#ce-que-disent-les-annonces)). Rien n'est bloqué.
       Si un litige les retient, il n'y a rien à prévenir. Inscrit après l'annonce, ce litige la retire de la tête.
@@ -1062,6 +1075,7 @@ s'ajoute dans l'exercice ouvert (C19).
         l'annonce part aussitôt, avec le nouveau jour. S'il reste plus d'un mois, elle part un mois avant, comme ci-dessus.
         - **Exemples.** Fin inscrite le 1er mars 2028 : gardés jusqu'au 1er avril compris, l'annonce part le 1er mars et
           dit le 2 avril. Fin inscrite le 1er mai 2028 : gardés jusqu'au 1er juin 2028 compris, l'annonce dit le 2 juin.
+        - **Jugement déposé après une fin sans jugement** : le jour change. Une annonce neuve remplace l'ancienne.
       - **Qui la reçoit** : elle seule. Si elle n'a plus de titre ce jour-là, le syndic en fonction, à défaut
         l'administrateur. L'annonce ne dit aucun vote et n'ouvre aucune lecture.
     - **Qui lit d'ici là** : personne de plus. La personne qui tient la séance, jusqu'au PV transmis. Ensuite, chacun son
