@@ -39,6 +39,15 @@ Elle remplace, plus haut, le total de 349 et le test de M-R-G9-4 et M-R-G9-5.
 - Contrôle du catalogue par script jetable : zéro erreur. Les gates `secrets` et `conception` ne sont pas lancés dans cette passe.
 - Les douze mutants neufs ne sont pas relus.
 
+## Troisième passe, base `9c4f34b8`
+
+- 362 mutants, tous « prévu ». Un neuf, M-ADR-0068-1 : un refus nommerait une autre règle que celle du contrat. Aucun autre ne le voyait.
+- Il attend `chaque_exemple_du_contrat_joue`, preuve de la 0.2, mais s'ancre en 1.36 : le test ne joue que les routes servies, et la 0.2 n'en
+  sert aucune qui rende cet exemple.
+- « Sauter un exemple » n'a pas de mutant : c'est un défaut du test, pas du code. Le compte d'exemples, dans ce test, le tient.
+- En-tête du catalogue : l'ADR 0072 dit maintenant la limite de cinq. Totaux du plan et de la pertinence des tests mis à jour.
+- `harness/secrets.sh` et `verifier.py` : code 0. L'autotest du gate `conception` n'est pas joué jusqu'au bout.
+
 ## Pas fait
 
 - Aucun mutant joué, aucune exigence couverte : il n'y a pas de code. Le gate `mutants` n'est pas écrit.

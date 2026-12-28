@@ -250,8 +250,8 @@ Les 22 mutants du 27 décembre meurent. T5 et M4 ont leur valeur en 1.9 et 1.6.
 
 ### 3.4 Les 143 mutants neufs
 
-*Repris le 28 décembre par le Veilleur mutants : les cinq notes ambiguës portent la valeur ci-dessous, et le catalogue compte 361 mutants.
-Les douze de cette reprise ne sont pas relus.*
+*Repris le 28 décembre par le Veilleur mutants : les cinq notes ambiguës portent la valeur ci-dessous, et le catalogue compte 362 mutants.
+Les douze de cette reprise, et M-ADR-0068-1 ajouté ensuite, ne sont pas relus.*
 
 | Résultat | Nombre |
 |---|---|

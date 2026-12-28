@@ -12,7 +12,7 @@
 # - `note` dit la règle cassée, puis « Tue : » et la valeur qui tue le mutant, avec le résultat juste.
 #   Une valeur que le défaut traite comme la règle ne tue rien.
 # - Au plus cinq mutants pour une exigence SEC ou FR, ou pour un ADR. Une règle du modèle (`R-`) peut en avoir plus :
-#   chaque défaut écrit dans une preuve a le sien. (Décidé par délégation du PO, story 0.11 ; à écrire dans l'ADR 0072)
+#   chaque défaut écrit dans une preuve a le sien. (Décidé par délégation du PO : ADR 0072, § 1, et story 0.11)
 # - Sans `cwe` : règle métier, ou faiblesse que Foyer ne suit pas encore pour ce kit.
 # - Le dépôt est public : une note dit la règle cassée, jamais une façon d'en abuser.
 
@@ -3136,3 +3136,14 @@ story = "3.2"
 note = "Une preuve rompue dirait le type de l'acte touché. Tue : la même réponse pour tous, un rang et une date."
 cwe = ["CWE-200"]
 test_prevu = "rupture_dite_de_la_meme_facon"
+
+
+# ---- Contrat d'API
+
+[[mutant]]
+id = "M-ADR-0068-1"
+protege = "ADR-0068"
+attendu = "prévu"
+story = "1.36"
+note = "Un refus nommerait une autre règle que celle du contrat, avec le même code et la même raison. Tue : titre voté par une assemblée du lendemain, `champ_invalide`, `jour_a_venir`, règle T10, et non A8."
+test_prevu = "chaque_exemple_du_contrat_joue"
