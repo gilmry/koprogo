@@ -272,17 +272,19 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
       - **Quoi.** La pièce que cite la fin préparée : une lettre de démission pour une démission, un acte de décès pour
         le décès de la personne syndic. Elle a été déposée comme telle, et cette sorte ne change plus après le dépôt.
         Aucune autre pièce ne s'ouvre ainsi, même citée par la fin préparée.
-      - **Toujours privée.** La lisent seulement : la personne qui l'a déposée ; la personne syndic, pour sa propre lettre ;
-        et, jusqu'à la confirmation, l'administrateur qui peut confirmer. Les deux premières, tant qu'un titre ou la
-        lecture de 90 jours leur ouvre l'ACP (T1, M3). Tous les autres, conseil et dépannage compris, lisent l'annonce
-        « Titre terminé », le nom et le dernier jour. À la place de la pièce, ils lisent le texte de pièce privée,
-        ci-dessous.
-        - **Pas encore tranché** : la lecture par le syndic suivant, qui voit toute l'histoire (M5), et par qui reçoit le
-          dossier (M6). Le PO tranche.
+      - **Toujours privée.** La lisent seulement : la personne qui l'a déposée ; la personne syndic, pour sa propre
+        lettre ; jusqu'à la confirmation, l'administrateur qui peut confirmer ; le syndic suivant ; et qui reçoit le
+        dossier selon M6. Les deux premières, tant qu'un titre ou la lecture de 90 jours leur ouvre l'ACP (T1, M3). Tous
+        les autres, conseil et dépannage compris, lisent l'annonce « Titre terminé », le nom et le dernier jour. À la
+        place de la pièce, ils lisent le texte de pièce privée, ci-dessous.
+        - **Le syndic suivant** la lit dès qu'il est en fonction, pas avant : il voit toute l'histoire. (PO, M5) Un
+          délégué ou un suppléant n'a que ce que les autres règles lui donnent.
+        - **Qui reçoit le dossier** selon M6 la reçoit avec lui : le dossier est complet. (Loi, 3.89 § 5, 7°)
         - **Après la confirmation**, la pièce reste au dossier, privée. Aucune durée de garde n'est écrite pour les pièces
           d'un titre (question 61).
       - **Depuis quand, jusqu'à quand.** De la préparation à la confirmation, même si le dernier jour du mandat vient
-        plus tard. La première confirmation ferme la lecture pour tous. Le droit se juge à chaque lecture.
+        plus tard. La première confirmation ferme cette lecture à tout administrateur qui
+        pouvait confirmer. Le droit se juge à chaque lecture.
       - **Il cesse aussitôt** aussi quand une préparation neuve remplace celle qui attend, quand le mandat finit
         autrement, terme compris, et pour qui n'est plus administrateur ou ne peut plus confirmer.
       - **Pièce remplacée.** Une fin préparée ne se retouche pas : l'autre pièce demande une préparation neuve.
@@ -298,6 +300,7 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
       - **Exemple.** Bruno démissionne pour le 30 juin 2027. Sofia prépare la fin le 5 mai, avec sa lettre. Rosa peut la
         lire dès ce jour. Le 6 mai, Sofia prépare de nouveau, avec une autre lettre : la première se ferme, la seconde
         s'ouvre. Rosa confirme le 7 mai et ne la lit plus, alors que Bruno reste syndic jusqu'au 30 juin compris.
+        Claire, syndic dès le 1er juillet, lit les deux lettres.
     - **Dernier jour.** C'est le jour de la confirmation, compté en entier, ou le jour dit par la pièce s'il vient plus
       tard. Si la pièce ne dit aucun jour, jugement et lettre compris, c'est celui de la confirmation. (Décidé par
       délégation du PO) Il ne dépasse jamais le terme du mandat. Rien n'est rétroactif : d'ici là, le titre et ses
