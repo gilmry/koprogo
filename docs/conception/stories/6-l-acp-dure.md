@@ -278,7 +278,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
   SEC-017, SEC-024
 - **Points d'API** : aucun
 - **Après** : 6.2, 6.5, 6.6, 6.8, 6.13, 6.14, 6.18, 6.24, 6.25, 6.26, 6.27, 6.28, 6.29, 6.33, 6.34, 6.35, 6.36,
-  6.37, 6.38, 6.30, 6.31, 6.39, 6.44, 6.40, 6.41, 6.43
+  6.37, 6.38, 6.30, 6.31, 6.39, 6.44, 6.45, 6.40, 6.41, 6.43
 - **Couches** : écran, tests · **Taille** : L
 - **Écran** : tous, avec les treize parcours, un compte par rôle, à 360 px de large.
 - **Critère** : Les Tilleuls changent de syndic sans perdre une donnée, et les sept flux passent.
@@ -776,9 +776,9 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Preuves** : `jour_de_jouissance_compris`, `partage_au_jour_de_la_jouissance`, `acheteur_a_le_reste` ; mutants
   M-R-C13-1, M-R-C13-2, M-R-C13-3.
 - **Note** : les exemples du contrat `vendeur_apres_cloture`, `acheteur_apres_cloture`,
-  `vendeur_vente_avant_cloture` et `acheteur_vente_avant_cloture` servent de données de test. Décidé par délégation
-  du PO. Le jour de la jouissance est à confirmer par un juriste, l'arrondi du partage et les deux écarts par un
-  comptable.
+  `vendeur_vente_avant_cloture` et `acheteur_vente_avant_cloture` servent de données de test. Les frais d'un procès,
+  quand le lot est vendu, sont en 6.45. Décidé par délégation du PO. Le jour de la jouissance est à confirmer par un
+  juriste, l'arrondi du partage et les deux écarts par un comptable.
 
 ### 6.20 : Corriger les premiers titulaires avant la reprise
 - **En tant que** copropriétaire, **je veux** que le bon titulaire soit inscrit depuis le début, **afin que** la
@@ -983,7 +983,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
   tableaux entiers restent dans le PRD. Décidé par délégation du PO, à confirmer par un juriste et par un comptable,
   sauf l'écriture corrective, décidée par le PO le 2026-12-27 et à confirmer par un comptable ; la charge à sa vraie
   date, par un comptable. L'écriture elle-même est construite en 6.32. Le cas 4 est en 6.14, les frais
-  extraordinaires en 6.13.
+  extraordinaires en 6.13. Une vente apprise après un procès gagné est en 6.45.
 
 ### 6.25 : Rendre une note tardive à qui avait payé
 - **En tant qu'**ancien ou nouveau copropriétaire, **je veux** qu'une note de crédit revienne à qui a porté la
@@ -1094,8 +1094,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
     du 20 juin pour des travaux du 12 mars, acte confirmé le 25, les 800,00 € passent de Nadia à Ida ; constat sans
     procuration le 16 juin, corrigé le 17 avec procuration, puis confirmé, les 800,00 € passent à Ida et Nadia n'en
     doit rien ; décès, travaux appelés la veille, ils restent à la succession, appelés le jour même, ils sont à
-    l'héritier ; travaux appelés avant la vente et facturés après : à 9 500,00 €, Nadia reçoit 80,00 €, à 10 500,00
-    €, Ida doit 80,00 €, et le roulement rendu reste de 480,00 € ; jugement du 20 décembre 2027 pour 500,00 €, sans
+    l'héritier ; travaux appelés avant la vente et facturés après : à 9 500,00 €, Nadia reçoit 80,00 €, à
+    10 500,00 €, Ida doit 80,00 €, et le roulement rendu reste de 480,00 € ; jugement du 20 décembre 2027 pour 500,00 €, sans
     appel : la clôture du 15 mars 2028 demande 80,00 € à Nadia ; accord contraire noté, aucun montant ne change ;
     cas 7 du tableau, vente confirmée après la clôture de 2027 : l'écriture corrective fait passer les 80,00 € de
     Nadia à Ida ; travaux de 800,00 € appelés en 2027 au nom de Nadia après l'acte, exercice clos, travaux pas
@@ -1107,7 +1107,8 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Preuves** : `appel_du_jour_de_l_acte`, `procuration_de_l_acheteur` ; mutants M-R-C13-4, M-R-C13-5.
 - **Note** : les données `vendeur_travaux` et `avec_procuration` du contrat servent de base. Le partage selon la
   décision et l'appel est décidé par délégation du PO, à confirmer par un juriste ; la part demandée à la clôture,
-  par un juriste et par un comptable. Les cas 7 à 9 se jouent à la clôture du 15 mars 2028.
+  par un juriste et par un comptable. Les frais d'un procès, quand le lot est vendu, sont en 6.45. Les cas 7 à 9 se
+  jouent à la clôture du 15 mars 2028.
 
 ### 6.14 : Corriger un acheteur ou des droits après la vente
 - **En tant que** syndic, **je veux** suivre un acte rectificatif, **afin que** le bon titulaire soit inscrit et
@@ -1357,7 +1358,7 @@ Incrément 4. Les moments où tout se perd d'habitude.
 - **Exigences** : FR-027, FR-035, FR-046, SEC-001, SEC-002, SEC-007, SEC-009
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/jugements`, `POST /acps/{acp}/litiges`, `GET
   /acps/{acp}/exercices/{exercice}` et `GET /acps/{acp}/ma-part`
-- **Après** : 6.32, 5.27, 5.28, 5.29, 4.28
+- **Après** : 6.32, 5.27, 5.28, 5.29, 5.31, 4.28
 - **Couches** : toutes · **Taille** : M
 - **Écran** : `/acp/:id/ma-part` : l'exercice corrigé, l'issue du procès, ma ligne et le compte où la payer.
   `/acp/:id/comptes` : l'écriture, sans aucune saisie.
@@ -1378,7 +1379,9 @@ Incrément 4. Les moments où tout se perd d'habitude.
     A2 ; litige déjà gagné, remplacé par un second qui ajoute une charge de 1 000,00 € de 2027 : l'écriture naît à
     ce moment, 160,00 € pour A2 ; ce second, remplacé par un troisième qui retire la charge : une autre écriture
     demande 160,00 € à A2, et la charge reste telle que validée ; Nadia, seule syndic, qui a attaqué l'ACP, gagne et
-    la charge n'est pas liée : A2 garde ses 160,00 €.
+    la charge n'est pas liée : A2 garde ses 160,00 € ; deux charges liées de 2027, 200,00 € dont la clé ne vise que
+    A2, et 1 000,00 € selon les quotités, puis Nadia gagne : une seule écriture, 160,00 € pour A2, et rien pour les
+    200,00 €.
   - `@security` : jugement, jugement corrigé et litige remplacé, un test chacun : l'écriture échoue au milieu, et ni
     l'acte, ni une ligne ne s'inscrivent ; jugement et clôture envoyés ensemble, dans les deux ordres : l'écriture
     suit l'état des exercices lu sous le verrou ; Nadia lit l'exercice 2027, l'issue du procès et sa ligne de
@@ -1386,11 +1389,11 @@ Incrément 4. Les moments où tout se perd d'habitude.
     jugement, ne lit aucun montant ; l'écriture ne se modifie, ni ne se supprime en base. Défauts à remettre :
     écrire hors de la transaction du jugement ; écrire dans l'exercice clos ; nommer la charge dans l'écriture ;
     arrondir sans que le total fasse zéro ; changer la première écriture au lieu d'en ajouter une ; lire l'issue
-    sans le rôle.
+    sans le rôle ; écrire pour la charge sans autre payeur.
 - **Preuves** : `lien_charge_litige_cache` (part de l'écriture corrective), `lien_tardif_ecrit_la_correction`
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. Le calcul commun des écritures est en 6.32.
   Une charge d'un exercice ouvert est en 5.3, 5.26 et 5.27. Un recours, un jugement corrigé et un rôle corrigé sont
-  en 6.44.
+  en 6.44. Un lot vendu est en 6.45.
 
 ### 6.40 : Écrire la procédure de départ d'une ACP
 - **En tant qu'**ACP, **je veux** savoir comment partir avec mes données, **afin de** rester libre de changer
@@ -1526,13 +1529,51 @@ Incrément 4. Les moments où tout se perd d'habitude.
     seconde écriture défait la première et la cite ; quatrième réponse, corrigée en « fondée » : l'écriture naît,
     160,00 € pour A2 ; jugement qui citait le mauvais litige, puis corrigé : de même, l'écriture faite pour lui est
     défaite et citée ; rôle du premier litige corrigé, alors qu'un recours jugé le cite : une seule écriture, à
-    somme nulle, et non une par litige.
+    somme nulle, et non une par litige ; deux charges liées de 2027, 200,00 € dont la clé ne vise que A2, et
+    1 000,00 € selon les quotités : le rôle corrigé rend 160,00 € à A2, puis l'ACP gagne en appel et une autre
+    écriture les lui redemande, et jamais rien pour les 200,00 € ; ACP dont tous les lots sont à la personne citée,
+    qui gagne : aucune écriture.
   - `@security` : rôle corrigé, puis jugement corrigé, un test chacun, l'écriture échoue au milieu : ni l'acte, ni
     une ligne ne s'inscrivent ; la réponse à l'acte est la même, qu'une écriture naisse ou non ; rôle corrigé et
     clôture envoyés ensemble, dans les deux ordres : l'écriture suit l'état des exercices lu sous le verrou. Défauts
     à remettre : recopier le rôle sur le recours ; garder les parts d'avant ; écrire une ligne par litige de la
     suite ; écrire pour un pourvoi rejeté ; changer la première écriture au lieu d'en ajouter une ; dire dans la
-    réponse qu'une écriture est née.
+    réponse qu'une écriture est née ; écrire une ligne à zéro pour la charge sans autre payeur ; ne rien écrire pour
+    la charge générale.
 - **Preuves** : `role_corrige_ecrit_la_correction`, `sans_changement_n_ecrit_rien`
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. À part de 6.39, déjà pleine. Le calcul
   commun des écritures est en 6.32.
+
+### 6.45 : Partager les frais d'un procès quand un lot se vend
+- **En tant qu'**ancien ou nouveau copropriétaire, **je veux** que la dispense suive la personne citée, **afin de**
+  ne payer que ma part des frais d'un procès.
+- **Exigences** : FR-027, FR-043, FR-035, FR-031, SEC-001, SEC-007, SEC-009
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/jugements`, `POST /acps/{acp}/lots/{lot}/detentions` et `GET
+  /acps/{acp}/ma-part`
+- **Après** : 5.26, 5.31, 6.13, 6.17, 6.19, 6.39
+- **Couches** : domain, application, adapter · **Taille** : M
+- **Écran** : aucun à elle : chaque part se lit dans `/acp/:id/ma-part`, comme en 6.17, et l'écriture comme en 6.39.
+- **Critère** : Étant donné une charge ordinaire de 1 000,00 € pour juin 2027, liée au litige de Nadia contre
+  l'ACP, et A2 vendu à Ida, jouissance le 16 juin, quand Nadia gagne, alors Nadia porte 0,00 €, Ida 86,96 €, A1, B1
+  et B2 173,91 € chacun, C1 163,05 €, C2 163,04 €, G1 et G2 32,61 € chacun, soit 1 000,00 €.
+- **Tests** :
+  - `@happy` : la même charge, Nadia perd : Nadia et Ida portent 80,00 € chacune ; Ida citée et gagnante, à la place
+    de Nadia : Ida porte 0,00 € et Nadia 86,96 €.
+  - `@negative` : personne à dispenser envoyée avec la confirmation de la vente (cas 4, `champ_invalide`) : c'est
+    refusé, la vente n'est pas confirmée et aucune part ne change.
+  - `@edge` : charge extraordinaire de 1 000,00 € liée, décidée le 12 mars, avant le compromis, acte le 15 juin,
+    Nadia gagne : appelée le 1er juin, Nadia seule la porterait, A2 0,00 €, A1, B1 et B2 190,48 € chacun, C1 et
+    C2 178,57 €, G1 et G2 35,71 € ; appelée le 20 juin, Ida la porte, 160,00 €, et A1 160,00 € ; charge ordinaire du
+    Critère, 2027 clos, puis Nadia gagne : l'écriture rend 80,00 € à Nadia, et demande 6,96 € à Ida, 13,91 € à A1,
+    B1 et B2, 13,05 € à C1, 13,04 € à C2, 2,61 € à G1 et G2 ; procès déjà gagné et 2027 clos, puis vente apprise :
+    l'écriture demande 86,96 € à Ida, rend à chaque autre lot l'écart entre sa part d'avant, 190,48 € pour A1, B1 et
+    B2, 178,57 € pour C1 et C2, 35,71 € pour G1 et G2, et sa part du Critère, et ses lignes font zéro ; dans les
+    deux ordres, les mêmes parts à la fin.
+  - `@security` : Ida lit sa part et sa ligne, sans aucun montant de Nadia, et Nadia les siennes, sans aucun montant
+    d'Ida ; jugement et confirmation de la vente ensemble, à deux connexions, dans les deux ordres : les mêmes
+    parts ; l'écriture échoue au milieu : ni la vente, ni une ligne ne s'inscrivent. Défauts à remettre : lire la
+    dispense sur le lot, sans regarder qui porte la charge ; dispenser le lot entier ; faire payer à l'acheteur la
+    part du vendeur ; arrondir les quotités avant la répartition ; n'écrire que pour le vendeur et l'acheteur.
+- **Preuves** : `dispense_suit_la_personne_citee`
+- **Note** : décidé par délégation du PO, à confirmer par un juriste et par un comptable. À part de 6.13, 6.17, 6.19
+  et 6.39, déjà pleines. Sans dispense, le partage de FR-043 ne change pas.

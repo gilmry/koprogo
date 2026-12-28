@@ -168,8 +168,8 @@ les deux fonds et les dettes.
 - **Couches** : domain, application, écran · **Taille** : M
 - **Écran** : `/acp/:id/comptes` : une seule liste de ce qui est à relire, la plus grave d'abord ; lien vers la
   dette de la reprise ; dépassement du budget, puis une simple ligne aux factures suivantes ; « sans pièce ».
-- **Critère** : Étant donné un budget de 12 000,00 €, quand Bruno valide la facture qui porte le total à 12 600,00
-  €, alors un avertissement dit 600,00 € de trop, et si Bruno continue, elle est validée avec sa trace.
+- **Critère** : Étant donné un budget de 12 000,00 €, quand Bruno valide la facture qui porte le total à
+  12 600,00 €, alors un avertissement dit 600,00 € de trop, et si Bruno continue, elle est validée avec sa trace.
 - **Tests** :
   - `@happy` : facture sans pièce, validée « sans pièce » ; contrat de Bruno, forfait et supplément « assemblée de
     plus » à 150,00 € : aucun avertissement ; prestation « suivi de chantier » à 90,00 €, absente du contrat :
@@ -874,10 +874,7 @@ les deux fonds et les dettes.
     litige : un seul brouillon reste, et aucune dette n'est née ; l'ACP demande et gagne, « fondée », puis Nadia
     demande et perd, « non fondée », puis « fondée en partie » dans chacun des deux rôles, quatre tests : A2 et A1
     portent 160,00 € chacun ; fin sans jugement : de même ; jugement qui annule une décision et rejette le reste,
-    « fondée en partie » : A2 garde ses 160,00 € ; partie adverse qui n'est pas copropriétaire, un fournisseur, dans
-    les deux rôles et pour chaque issue : A2 et A1 gardent 160,00 € ; copropriétaire de deux lots, cité et
-    dispensé : les deux portent 0,00 € ; société citée et dispensée : ses lots portent 0,00 €, ceux de la personne
-    qui la représente paient leur part.
+    « fondée en partie » : A2 garde ses 160,00 €.
   - `@security` : un vrai litige, un litige d'une autre ACP, puis un identifiant au hasard : trois réponses égales,
     mot pour mot, un test chacun pour Karim, pour Karim partie adverse, pour Anne, et pour Nadia, déléguée de Bruno
     et partie adverse, qui lit les litiges comme copropriétaire ; la même charge sans citation est acceptée ; Bruno,
@@ -885,15 +882,15 @@ les deux fonds et les dettes.
     aucun montant ; jugement et validation de la charge ensemble, dans les deux ordres : les mêmes parts. Défauts à
     remettre : dire que le litige est réservé ; prendre les droits d'un autre titre de la même personne ; garder le
     brouillon sans sa citation ; déduire l'issue de l'annulation d'une décision ; lire l'issue sans le rôle ;
-    dispenser qui se défend, quelle que soit l'issue ; ne dispenser qu'un lot de la personne ; dispenser la personne
-    qui représente la société ; lire l'issue avant le verrou de l'ACP.
+    dispenser qui se défend, quelle que soit l'issue ; lire l'issue avant le verrou de l'ACP.
 - **Preuves** : `litige_inconnu_sous_ce_titre`, `dispense_selon_le_role_et_l_issue`
 - **Note** : décidé par délégation du PO, à confirmer par un comptable. La dispense se calcule avec le rôle et
   l'issue : elle ne se saisit pas, et ne se lit nulle part. Un copropriétaire est dispensé s'il demande et que c'est
   « fondée », ou si l'ACP demande contre lui et que c'est « non fondée » (loi, 3.92 § 9). Une demande en retour,
-  dans le même procès, ne se suit pas en 0.1.0 (question 67). Un seul cotitulaire du lot partie au procès : tout le
-  lot ou sa part, la question 66 est ouverte, et aucun test ne la tranche ici. Un recours et une correction sont en
-  5.30. Une charge déjà validée se lie en 5.27, le syndic partie adverse est en 5.28, un exercice clos en 6.39.
+  dans le même procès, ne se suit pas en 0.1.0 (question 67). Pour qui vaut la dispense, cotitulaire compris
+  (question 66, base de travail), et une charge qu'elle laisserait sans payeur, sont en 5.31. Un lot vendu est en
+  6.45. Un recours et une correction sont en 5.30. Une charge déjà validée se lie en 5.27, le syndic partie adverse
+  est en 5.28, un exercice clos en 6.39.
 
 ### 5.27 : Lier une charge validée à un litige
 - **En tant que** syndic, **je veux** lier à un litige une charge déjà validée, **afin que** sa part suive aussi le
@@ -1007,7 +1004,7 @@ les deux fonds et les dettes.
 - **Exigences** : FR-027, FR-032, SEC-002, SEC-009, SEC-010
 - **Points d'API** : aucun nouveau, `POST /acps/{acp}/jugements`, `POST /acps/{acp}/litiges` et `GET
   /acps/{acp}/ma-part`
-- **Après** : 5.26, 5.27, 4.36
+- **Après** : 5.31, 5.27, 4.36
 - **Couches** : domain, application, adapter · **Taille** : M
 - **Écran** : aucun à elle : la part se lit dans `/acp/:id/ma-part`, comme en 5.26.
 - **Critère** : Étant donné une charge de 1 000,00 € liée au litige, dans un exercice ouvert, et Nadia qui a attaqué
@@ -1031,13 +1028,55 @@ les deux fonds et les dettes.
     cours, ou fini par un désistement : l'issue d'avant tient ; appel qui ne cite pas le premier litige et a sa
     propre charge de 1 000,00 €, avec la quatrième réponse : A2 porte 160,00 € de cette charge, et garde 0,00 € de
     l'autre ; litige où l'ACP demande, inscrit par erreur « l'autre partie », puis jugé « non fondée » : A2 porte
-    160,00 €, et, une fois le rôle corrigé, 0,00 €, A1 190,48 € ; un recours qui le citait suit le rôle corrigé.
+    160,00 €, et, une fois le rôle corrigé, 0,00 €, A1 190,48 € ; un recours qui le citait suit le rôle corrigé ;
+    deux charges liées, 200,00 € dont la clé ne vise que A2, et 1 000,00 € selon les quotités : Nadia gagne, puis
+    l'ACP gagne en appel, A2 porte 200,00 € de la première avant et après, et 0,00 €, puis 160,00 € de la seconde ;
+    rôle corrigé qui dispense Nadia : la première ne bouge pas, et la seconde passe à 0,00 €.
   - `@security` : jugement du recours et validation de la charge ensemble, puis rôle corrigé et jugement ensemble, à
     deux connexions, dans les deux ordres : les mêmes parts ; Sofia, qui inscrit le jugement, ne lit ni montant, ni
     part, et la réponse ne dit pas qu'une part a changé. Défauts à remettre : prendre qui fait appel pour qui a
     demandé ; compter la quatrième réponse comme une issue ; s'arrêter à deux litiges ; garder les parts d'avant
     après une correction ; dispenser sans issue d'avant ; appliquer l'issue à un litige qui n'est pas cité ; lire la
-    suite des litiges avant le verrou de l'ACP.
+    suite des litiges avant le verrou de l'ACP ; recalculer la charge sans autre payeur.
 - **Preuves** : `parts_suivent_l_issue_qui_tient`, `parts_suivent_le_role_corrige`
 - **Note** : décidé par délégation du PO, à confirmer par un juriste. À part de 5.26, déjà pleine. Opposition :
-  comme l'appel. Un exercice clos est en 6.44.
+  comme l'appel. Un exercice clos est en 6.44, un lot vendu en 6.45.
+
+### 5.31 : Dispenser la bonne personne des frais d'un procès
+- **En tant que** copropriétaire, **je veux** que la dispense vaille pour la personne qui gagne et pour elle seule,
+  **afin que** chaque autre lot paie sa part juste.
+- **Exigences** : FR-027, FR-031, FR-032, SEC-001, SEC-002, SEC-010
+- **Points d'API** : aucun nouveau, `POST /acps/{acp}/jugements`, la validation d'une charge et `GET
+  /acps/{acp}/ma-part`
+- **Après** : 5.26
+- **Couches** : domain, application, adapter · **Taille** : M
+- **Écran** : aucun à elle : la part se lit dans `/acp/:id/ma-part`, comme en 5.26. Aucun texte ne dit qu'une charge
+  garde ses parts.
+- **Critère** : Étant donné Ève et Marc, cotitulaires de C2, une charge liée de 1 000,00 €, et Ève qui a attaqué
+  l'ACP seule, quand sa demande est « fondée », alors C2 porte 0,00 €, A1, A2 et B1 188,24 € chacun, B2 188,23 €, C1
+  176,47 €, G1 et G2 35,29 € chacun.
+- **Tests** :
+  - `@happy` : copropriétaire de deux lots, cité et dispensé : les deux portent 0,00 € ; Ève a aussi C1 à elle
+    seule : C1 et C2 portent 0,00 €, A1, A2, B1 et B2 228,57 € chacun, G1 et G2 42,86 € chacun.
+  - `@negative` : jugement envoyé avec le lot à dispenser, puis charge envoyée avec la même chose (cas 4,
+    `champ_invalide`) : à chaque fois, c'est refusé, ni jugement, ni brouillon ne naît, et aucune part ne change.
+  - `@edge` : Marc, non cité, a C1 à lui seul : C1 paie ses 176,47 € ; partie adverse qui n'est pas copropriétaire,
+    un fournisseur, dans les deux rôles et pour chaque issue : A2 et A1 gardent 160,00 € ; société citée et
+    dispensée : ses lots portent 0,00 €, ceux de la personne qui la représente paient leur part ; ACP de deux lots,
+    600 quotités à Ève seule et 400 à Ève et Marc, Ève gagne : le jugement s'inscrit sans avertissement, et les lots
+    gardent 600,00 € et 400,00 € ; deux charges liées au litige de Nadia, 200,00 € dont la clé ne vise que A2, et
+    1 000,00 € selon les quotités, puis Nadia gagne : A2 garde 200,00 € de la première, et porte 0,00 € de la seconde,
+    dont A1 porte 190,48 € ; la charge dont la clé ne vise que A2, validée après le jugement : acceptée, et A2 la
+    porte.
+  - `@security` : Ève citée et gagnante : Marc lit les mêmes champs et les mêmes pièces qu'avant, et n'est pas
+    partie adverse ; charge qui garde ses parts, faute d'un autre payeur : la réponse au jugement et à la validation
+    est la même que pour une autre charge, sans avertissement, ni texte, ni champ de plus. Défauts à remettre : ne
+    dispenser qu'un lot de la personne ; ne dispenser que la part d'un cotitulaire ; dispenser un lot que l'autre
+    cotitulaire a sans elle ; tenir l'autre cotitulaire pour partie adverse ; dispenser la personne qui représente
+    la société ; dispenser pour un fournisseur ; diviser par zéro ; refuser le jugement ou la charge ; mettre toutes
+    les parts à zéro ; juger le cas pour tout le litige, et non charge par charge ; afficher un texte.
+- **Preuves** : `dispense_vaut_pour_tout_le_lot`, `charge_sans_autre_payeur_garde_ses_parts`
+- **Note** : décidé par délégation du PO. À part de 5.26, déjà pleine. Qu'un cotitulaire dispense tout le lot est
+  une base de travail, à confirmer par un juriste avant tout usage réel (question 66). Qu'une charge sans autre
+  payeur garde ses parts est à confirmer par un juriste. Un recours est en 5.30, un exercice clos en 6.39 et 6.44,
+  un lot vendu en 6.45.

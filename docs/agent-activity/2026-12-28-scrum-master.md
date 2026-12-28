@@ -129,3 +129,15 @@ Dans les [stories](../conception/stories/README.md) seulement. Vingt-sept storie
 - **Veilleur mutants** : les défauts neufs de 4.36, 5.26, 5.30, 6.39 et 6.44 n'ont pas de mutant. **Testing engineer** :
   relire les trois stories neuves et leurs huit noms de tests, qui sont des propositions.
 - **Architecte sécurité** : citations des trois stories dans `securite.md` et `preuves-securite.md`. **Validateur** : totaux.
+
+## Litiges : cotitulaire, charge sans autre payeur, lot vendu
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `546e009d`
+- **Source** : le modèle (C13, C14) et FR-027. Les montants viennent du PRD. Pour une vente apprise après un procès gagné,
+  il ne donne pas les lignes des autres lots : la 6.45 les dit comme un écart entre deux parts connues.
+- **Deux stories neuves**, M chacune : 5.31 (pour qui vaut la dispense, à part de 5.26) et 6.45 (lot vendu, à part de 6.13,
+  6.17, 6.19 et 6.39, déjà pleines).
+- **Changées** : 5.26, 5.30, 6.7, 6.13, 6.17, 6.19, 6.39, 6.44. Fournisseur, deux lots et société citée passent de 5.26 à 5.31.
+- **Question 66** : tout le lot, base de travail, à confirmer par un juriste avant tout usage réel.
+- **Tailles** : 197 stories, 20 S, 111 M, 66 L, 159,25 jours, 191,1 avec la réserve. Incrément 2 inchangé.
+- Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.

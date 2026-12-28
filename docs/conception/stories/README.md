@@ -1,7 +1,7 @@
 # Epics et stories de la 0.1.0
 
-- **Statut** : reprises une seizième fois le 2026-12-28, après la correction de l'issue d'un litige.
-  Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `3ea623b5`. Cette reprise n'est pas
+- **Statut** : reprises une dix-septième fois le 2026-12-28, après trois règles sur les frais d'un procès.
+  Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `546e009d`. Cette reprise n'est pas
   encore relue par le [Validateur](../validation.md), dont le dernier avis porte sur un texte plus ancien. Le PO
   accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),
@@ -16,11 +16,11 @@
 | [2. Statuts et lots](2-statuts-et-lots.md) | 1 | 13 | 3 | 3 | 7 |
 | [3. Dossier](3-dossier.md) | 1 | 18 | 4 | 6 | 8 |
 | [4. Assemblée](4-assemblee.md) | 2 | 36 | 4 | 24 | 8 |
-| [5. Comptes](5-comptes.md) | 3 | 30 | 1 | 24 | 5 |
-| [6. L'ACP dure](6-l-acp-dure.md) | 4 | 43 | 6 | 19 | 18 |
-| **Total** | | **195** | 20 | 109 | 66 |
+| [5. Comptes](5-comptes.md) | 3 | 31 | 1 | 25 | 5 |
+| [6. L'ACP dure](6-l-acp-dure.md) | 4 | 44 | 6 | 20 | 18 |
+| **Total** | | **197** | 20 | 111 | 66 |
 
-Cent trente-cinq stories se sont ajoutées aux 61 premières, et une, la 6.22, est retirée. Elles prennent un numéro libre à la fin de
+Cent trente-sept stories se sont ajoutées aux 61 premières, et une, la 6.22, est retirée. Elles prennent un numéro libre à la fin de
 leur epic : aucun autre numéro n'a bougé.
 
 - Première reprise, neuf découpes : 2.9, 4.13, 5.12, 5.13, 5.14, 6.8, 6.9, 6.10 et 6.11.
@@ -86,6 +86,8 @@ leur epic : aucun autre numéro n'a bougé.
   part de 5.26) et 6.44 (de même après une clôture, à part de 6.39). Un litige dit qui a fait la demande de départ, un
   jugement a quatre réponses, et la dispense des frais se calcule. La démolition motivée a sa ligne en 4.1 et 4.19. Aucune
   autre taille ne change.
+- Dix-septième reprise, deux stories : 5.31 (pour qui vaut la dispense, et la charge sans autre payeur, à part de 5.26) et
+  6.45 (lot vendu, à part de 6.13, 6.17, 6.19 et 6.39). Aucune autre taille ne change.
 
 Quatre de ces stories portent un test commun et la liste des gestes ou des cas qu'il couvre : 1.29, 1.32, 1.35 et 3.9.
 Une story plus tardive y ajoute son geste, chez elle, en une ligne.
@@ -99,8 +101,8 @@ Les numéros rangent les sujets, pas le travail. Voici un ordre où chaque story
 | Avant 1 | 0.1, 0.8, 0.11, 0.12, 0.2, 0.3, 0.4, 0.9, 0.5, 0.6, 0.7, 0.13, 0.10 |
 | 1. L'ACP existe | 1.12, 1.1, 1.2, 1.3, 1.37, 1.15, 1.4, 1.34, 1.39, 1.31, 1.30, 1.5, 3.1, 1.6, 1.35, 1.24, 1.33, 1.23, 1.40, 1.41, 1.36, 1.38, 1.8, 3.14, 1.7, 2.1, 2.2, 2.10, 2.4, 3.3, 3.17, 3.8, 1.28, 2.5, 2.7, 3.16, 3.2, 1.16, 1.20, 1.26, 1.27, 1.9, 1.10, 3.6, 1.13, 1.14, 1.42, 1.32, 1.19, 1.29, 2.3, 2.12, 2.11, 2.6, 2.13, 1.18, 1.11, 2.8, 2.9, 1.21, 1.22, 1.17, 1.25, 3.4, 3.15, 3.7, 3.13, 3.18, 3.9, 3.10, 3.11, 3.12, 3.5 |
 | 2. L'ACP décide | 4.1, 4.2, 4.15, 4.4, 4.19, 4.5, 4.22, 4.7, 4.6, 4.14, 4.8, 4.13, 4.9, 4.16, 4.23, 4.10, 4.20, 4.27, 4.17, 4.18, 4.21, 4.11, 4.24, 4.26, 4.32, 4.25, 4.36, 4.28, 4.33, 4.34, 4.35, 4.29, 4.30, 4.31, 4.3, 4.12 |
-| 3. L'ACP compte | 5.1, 5.12, 5.2, 5.3, 5.4, 5.26, 5.24, 5.20, 5.5, 5.27, 5.28, 5.30, 5.16, 5.6, 5.25, 5.7, 5.19, 5.8, 5.10, 5.21, 5.22, 5.13, 5.14, 5.9, 5.29, 5.15, 5.17, 5.18, 5.23, 5.11 |
-| 4. L'ACP dure | 6.1, 6.2, 6.29, 6.3, 6.8, 6.36, 6.34, 6.37, 6.43, 6.4, 6.9, 6.5, 6.35, 6.10, 6.27, 6.15, 6.12, 6.28, 6.23, 6.30, 6.16, 6.11, 6.17, 6.20, 6.21, 6.31, 6.24, 6.18, 6.32, 6.39, 6.44, 6.19, 6.25, 6.26, 6.38, 6.13, 6.33, 6.14, 6.6, 6.40, 6.41, 6.42, 6.7 |
+| 3. L'ACP compte | 5.1, 5.12, 5.2, 5.3, 5.4, 5.26, 5.31, 5.24, 5.20, 5.5, 5.27, 5.28, 5.30, 5.16, 5.6, 5.25, 5.7, 5.19, 5.8, 5.10, 5.21, 5.22, 5.13, 5.14, 5.9, 5.29, 5.15, 5.17, 5.18, 5.23, 5.11 |
+| 4. L'ACP dure | 6.1, 6.2, 6.29, 6.3, 6.8, 6.36, 6.34, 6.37, 6.43, 6.4, 6.9, 6.5, 6.35, 6.10, 6.27, 6.15, 6.12, 6.28, 6.23, 6.30, 6.16, 6.11, 6.17, 6.20, 6.21, 6.31, 6.24, 6.18, 6.32, 6.39, 6.44, 6.19, 6.25, 6.26, 6.38, 6.13, 6.45, 6.33, 6.14, 6.6, 6.40, 6.41, 6.42, 6.7 |
 
 L'annonce (3.3) vient avant les actes qui préviennent, et les comptes de l'ACP (2.6) avant le premier appel (5.6). La
 relecture de ce qu'un accès fermé a fait (1.18) vient après les actes qu'elle liste (1.9 et 2.6).
@@ -111,7 +113,8 @@ L'effacement (3.7) ne s'ouvre à personne avant 3.13, qui dit ce qui le retient.
 La fin d'un titre de syndic se prépare (1.40), puis se confirme (1.41), avant l'assemblée dont vient un titre (1.36). Le compte se relit
 d'abord à la connexion (1.30), puis quand un accès vient de changer (1.42). Les titres se relisent sous chaque verrou (1.32) dès
 l'étape 5, et un nom corrigé (1.22) vient après. Un litige se termine, se juge et se corrige (4.24 à 4.26 et 4.32), puis ses
-recours se suivent (4.36), avant que ses frais se lient (5.26 à 5.30). L'écriture d'un exercice clos suit (6.39, 6.44). Les votes
+recours se suivent (4.36), avant que ses frais se lient (5.26 à 5.31). L'écriture d'un exercice clos suit (6.39, 6.44),
+puis le lot vendu (6.45). Les votes
 gardés viennent après : un litige (4.28), son remplacement (4.33), sa fin qui change (4.34), puis le jour lu (4.35), l'annonce (4.29)
 et la restauration (4.31).
 Les gates de motifs interdits (0.8) et de mutants (0.11, puis 0.9) viennent tôt : ils servent à toutes les stories suivantes.
@@ -169,12 +172,12 @@ Toutes les démonstrations se font avec des données fictives.
 ## Estimation
 
 Ce n'est qu'une estimation : rien n'a encore été mesuré. Avec le gabarit de Foyer (S = 0,5 jour, M = 0,75 jour,
-L = 1 jour), les 195 stories font 157,75 jours, et 189,3 jours avec un cinquième de réserve. On corrigera après l'epic 0,
+L = 1 jour), les 197 stories font 159,25 jours, et 191,1 jours avec un cinquième de réserve. On corrigera après l'epic 0,
 avec les durées réelles.
 
 | Epic | 0 | 1 | 2 | 3 | 4 | 5 | 6 | Total |
 |---|---|---|---|---|---|---|---|---|
-| Jours, sans réserve | 11,25 | 34,5 | 10,75 | 14,5 | 28 | 23,5 | 35,25 | 157,75 |
+| Jours, sans réserve | 11,25 | 34,5 | 10,75 | 14,5 | 28 | 24,25 | 36 | 159,25 |
 
 - **L'incrément 0 reste tenable** : treize stories et 11,25 jours, 13,5 avec la réserve. Il en faisait sept et 6,5. La plus incertaine est 0.9.
 - **L'incrément 1 est trop gros pour un seul lot** : soixante-treize stories et 59,75 jours, 71,7 avec la réserve.
@@ -271,7 +274,8 @@ Numéros du [modèle](../../domaine/modele-de-domaine.md#13-questions-de-droit),
 | C | 62 | départ d'une ACP avec ses données | 6.40 |
 | C | 64 | rappel de la copie au syndic sortant | 6.37 |
 | B | 65 | syndic élu aussi au conseil ou comme commissaire | 1.6 |
-| B | 66, 67 | frais d'un procès : un seul cotitulaire y est partie ; demande en retour | 5.26 |
+| B | 66 | frais d'un procès : un seul cotitulaire y est partie ; base de travail, tout le lot | 5.31 |
+| B | 67 | frais d'un procès : demande en retour | 5.26 |
 
 Sans ligne ici, à lire dans le modèle : 2, 9, 12, 13, 17, 22, 26 et 29 en B ; 11 et 18 en C.
 
@@ -285,7 +289,7 @@ Numéros du [modèle](../../domaine/modele-de-domaine.md#14-questions-de-comptes
 | B | 7, 8, TVA sans question | début d'exercice, réserve minimum, TVA | 5.1, 5.16, 5.3 |
 | B | 8 | ordre des dettes, renvoi, argent sans lot, avoir | 5.5, 5.7, 5.8, 5.13, 5.14, 5.21, 5.23 |
 | B | 4, 8, 9 | écart de clôture, écart des travaux | 5.9, 5.15 |
-| B | 2, 8, 10 | partage de la vente, appel passé, erreur après la confirmation | 6.11, 6.12, 6.13, 6.14, 6.17, 6.33 |
+| B | 2, 8, 10 | partage de la vente, appel passé, erreur après la confirmation | 6.11, 6.12, 6.13, 6.14, 6.17, 6.33, 6.45 |
 | B | 11 | acte appris après une clôture, charge à sa vraie date | 6.19, 6.32 |
 | B | 11 | clôture avec une vente en attente ; reprise figée après une clôture ou une vente | 6.18, 2.9, 5.17, 6.16 |
 | B | 12 | premiers titulaires corrigés, sans toucher au roulement | 6.20, 6.21 |
