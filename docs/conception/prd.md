@@ -1729,6 +1729,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
         par l'ASBL)
         - **Fin annulée** : le litige est de nouveau en cours, et retient les votes s'ils existent encore.
           (Décidé par délégation du PO, à confirmer par l'ASBL)
+        - **Nouvelle fin après une fin annulée** : le mois part de la nouvelle. Ce n'est pas une correction.
+          (Décidé par délégation du PO, à confirmer par l'ASBL)
+        - **Jugement corrigé qui citait le mauvais litige** (FR-027) : le litige cité à tort est de nouveau
+          en cours. Il retient les votes, comme après une fin annulée, s'ils existent encore. Pour le bon
+          litige, le mois part de l'inscription du second jugement. (Décidé par délégation du PO, à
+          confirmer par l'ASBL)
         - **Jugement déposé après une fin sans jugement** (FR-027) : c'est un acte nouveau, pas une
           correction. Le mois part de l'inscription du jugement, si les votes existent encore ce jour-là.
           (Décidé par délégation du PO, à confirmer par l'ASBL)
@@ -1791,13 +1797,16 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     août par un litige qui la vise : ils restent ; remplacé le 1er septembre : rien ne revient ; litige fini
     le 1er juillet 2027, qui ne la visait pas, remplacé le 20 juillet par un litige qui la vise : effacés le
     13 août ; fin sans jugement inscrite le 10 janvier 2028, sur un litige contre la toiture, corrigée le
-    20 : gardés jusqu'au 10 février compris ; annulée le 20 : ils restent ; jugement déposé le 5 février :
-    gardés jusqu'au 5 mars compris ; déposé le 11 février : rien ne revient ; ce litige fini le 10 janvier,
-    recours du 1er février qui ne cite que lui, litige remplacé le 20 février sans viser l'assemblée :
-    gardés jusqu'au 20 mars compris ; ce recours cite aussi la décision : ils restent ; litige contre une
-    autre assemblée, avec un recours en cours qui ne cite que lui, remplacé le 1er août 2027 par un litige
-    qui vise celle-ci : ils restent ; PV jamais transmis, litige contre la toiture inscrit le 12 mars 2028 :
-    ils restent au-delà des douze mois.
+    20 : gardés jusqu'au 10 février compris ; annulée le 20 : ils restent, puis nouvelle fin le 1er
+    février : gardés jusqu'au 1er mars compris ; jugement du 10 janvier corrigé le 20, car il visait un
+    autre litige, en cours, contre une autre assemblée : les votes du 12 mars sont de nouveau retenus, et
+    ceux de l'autre assemblée gardés jusqu'au 20 février compris ; après la fin sans jugement du 10 janvier,
+    jugement déposé le 5 février : gardés jusqu'au 5 mars compris ; déposé le 11 février : rien ne revient ;
+    ce litige fini le 10 janvier, recours du 1er février qui ne cite que lui, litige remplacé le 20 février
+    sans viser l'assemblée : gardés jusqu'au 20 mars compris ; ce recours cite aussi la décision : ils
+    restent ; litige contre une autre assemblée, avec un recours en cours qui ne cite que lui, remplacé le
+    1er août 2027 par un litige qui vise celle-ci : ils restent ; PV jamais transmis, litige contre la
+    toiture inscrit le 12 mars 2028 : ils restent au-delà des douze mois.
   - `@security` : les voix de Bruno ne comptent jamais sur son contrat de syndic, même après avertissement ;
     un même lot ne vote pas deux fois ; un avertissement ne change jamais un calcul ; sa trace ne se modifie
     ni ne se supprime ; bulletin sans droit de Nadia, « pour » : aucune réponse faite à un autre
@@ -1862,8 +1871,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     l'effacement. (Décidé par délégation du PO, à confirmer par l'ASBL)
     - Si cette personne n'a plus de titre ce jour-là, c'est le syndic en fonction qui la reçoit, à défaut
       l'administratrice. L'annonce ne dit aucun vote et n'ouvre aucune lecture. Rien n'est bloqué. Si un
-      litige retient les votes, elle ne part pas. Inscrit après elle, ce litige la retire de la tête.
-      (Décidé par délégation du PO, à confirmer par l'ASBL)
+      litige retient les votes, elle ne part pas. Inscrit après elle, ce litige la retire de la tête. Un
+      litige de nouveau en cours (FR-023) la retire aussi. (Décidé par délégation du PO, à confirmer par
+      l'ASBL)
     - **Litige qui cesse de retenir les votes**, sans PV transmis : sa fin est inscrite, ou il est corrigé
       et ne vise plus l'assemblée, et aucun autre litige ne les retient. S'il reste ce jour-là un mois ou
       moins avant l'effacement, l'annonce part aussitôt, avec le nouveau jour. S'il reste plus d'un mois,
@@ -1906,11 +1916,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     PV est transmis avant, ou si un litige retient les votes ; litige contre la toiture inscrit le 20
     février 2028, après l'annonce : elle quitte la tête ; sa fin inscrite le 1er mars : l'annonce part ce
     jour-là et dit le 2 avril ; jugement déposé le 20 mars, après cette fin sans jugement : une annonce
-    neuve dit le 21 avril, et l'ancienne n'est plus en tête ; fin inscrite le 1er mai : elle part ce jour-là
-    et dit le 2 juin ; litige corrigé le 1er mars, qui ne vise plus l'assemblée : comme une fin du 1er
-    mars ; un autre litige les retient encore : aucune annonce ; fin inscrite le 1er décembre 2027 : aucune
-    annonce ce jour-là, une le 12 février 2028, qui dit le 13 mars ; Bruno n'a plus de titre ce jour-là :
-    Claire, syndic en fonction, la reçoit ; sans syndic, Sofia.
+    neuve dit le 21 avril, et l'ancienne n'est plus en tête ; fin du 1er mars annulée le 10 : le litige est
+    de nouveau en cours, et l'annonce quitte la tête ; fin inscrite le 1er mai : elle part ce jour-là et dit
+    le 2 juin ; litige corrigé le 1er mars, qui ne vise plus l'assemblée : comme une fin du 1er mars ; un
+    autre litige les retient encore : aucune annonce ; fin inscrite le 1er décembre 2027 : aucune annonce ce
+    jour-là, une le 12 février 2028, qui dit le 13 mars ; Bruno n'a plus de titre ce jour-là : Claire,
+    syndic en fonction, la reçoit ; sans syndic, Sofia.
   - `@security` : un PV validé ne se modifie pas, même par le syndic ; aucune signature ne passe d'un ancien
     texte au nouveau ; Nadia ne lit aucun vote nommé avant le PV transmis ; ni le PV, ni sa lecture par
     l'API ne disent qu'un vote sans droit était « pour », ni ne portent le résultat avec ces voix, ou un
@@ -2067,6 +2078,17 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     a plusieurs. C'est facultatif : sans elle, une ligne sous le champ dit que les votes de cette assemblée
     ne seront pas retenus (FR-023). La citer n'annule rien : seul un jugement le fait (FR-026). (Déduit du
     modèle, G17)
+  - **Dernier jour des votes gardés.** Il se lit sur le litige, par qui peut lire ce litige, partie adverse
+    comprise, et personne de plus. Pour chaque assemblée visée, le litige dit « en cours » ou, après sa fin
+    ou son remplacement, le dernier jour où il retient les votes (FR-023). S'il ne les retient pas, aucun
+    jour ne s'affiche. Aucun vote n'est montré. (Décidé par délégation du PO, à confirmer par l'ASBL)
+    - **Ce litige seul.** Le jour ne dit jamais qu'un autre litige retient aussi les votes. La même phrase
+      l'accompagne toujours : « Le terme ordinaire vaut s'il est plus tard. » (Décidé par délégation du PO,
+      à confirmer par l'ASBL)
+    - **Avant de corriger un litige en cours, ou d'inscrire sa fin**, jugement compris, une ligne à l'écran
+      le dit : « Si ce litige prend fin ou ne vise plus une assemblée, il ne retient ses votes notés qu'un
+      mois de plus. » C'est une information : ni refus, ni avertissement à confirmer, ni second accord, ni
+      annonce. (Décidé par délégation du PO, à confirmer par l'ASBL)
   - **Qui est partie adverse** : la personne que le litige cite, et le représentant d'une société citée. Un
     cotitulaire ne l'est que s'il est cité. (Décidé par délégation du PO)
     - L'écran propose d'abord les participants connus de l'ACP. Un nom libre qui ressemble à l'un d'eux
@@ -2122,7 +2144,9 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     exercice, A2 0,00 € et A1 190,48 € ; Nadia, élue syndic et partie adverse, inscrit le litige sans
     charge : il est inscrit et les copropriétaires sont prévenus ; Claire, syndic provisoire adjointe, le
     remplace et y lie la charge de 1 000,00 € : le lien naît ; litige qui cite deux décisions du 12 mars
-    2027 : les deux se lisent sur lui, et les deux restent en vigueur.
+    2027 : les deux se lisent sur lui, et les deux restent en vigueur ; ce litige dit « en cours » pour
+    l'assemblée du 12 mars 2027, puis, fini le 15 novembre, le 15 décembre 2027, avec « Le terme ordinaire
+    vaut s'il est plus tard. ».
   - `@negative` : Nadia inscrit elle-même le jugement, refusé et aucune part ne change (cas 1) ; montant des
     parts envoyé par l'écran, refusé (cas 4) ; jugement sans pièce, refusé (cas 4) ; désistement daté de
     demain, refusé (cas 4) ; seconde fin sans jugement, ou fin sans jugement après un jugement, refusée (cas
@@ -2175,7 +2199,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     acceptés, et aucune part ne change ; litige qui attaque la toiture sans la citer : inscrit, une ligne
     sous le champ, aucun avertissement, et les votes du 12 mars 2027 s'effacent à leur terme ; ce litige
     remplacé avant ce terme par un second qui la cite : ils restent ; Bruno, avec un code trop vieux pour
-    remplacer, inscrit un litige, sa fin, puis un jugement : acceptés.
+    remplacer, inscrit un litige, sa fin, puis un jugement : acceptés ; litige fini le 15 novembre 2027, lu
+    le 16 décembre : aucun jour ; fini le 1er juillet 2027, PV transmis le 2 avril : le 1er août se lit,
+    même si le terme ordinaire est le 12 ; litige remplacé le 1er septembre par un second qui ne vise plus
+    l'assemblée : le 1er octobre se lit sur le premier ; le second la vise encore : « en cours » se lit sur
+    lui seul ; Bruno corrige un litige en cours, inscrit la fin d'un autre, puis un jugement sur un
+    troisième : la ligne s'affiche à chaque fois, et rien n'est à confirmer pour elle.
   - `@security` : la correspondance avec l'avocat reste cachée à la partie adverse, même copropriétaire, et
     même membre du conseil ; la phrase est la même pour tous, et la réponse ne dit ni qu'une pièce manque,
     ni combien, ni quand, ni de quelle nature ; Nadia, partie adverse, lit la fin sans jugement et son jour,
@@ -2192,7 +2221,10 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     existe ; de même un litige qui cite une charge d'une autre ACP ; Nadia, syndic et partie adverse, lie
     une charge validée, un brouillon, une charge déjà liée, puis une charge inconnue : quatre fois la même
     réponse, mot pour mot ; de même pour le syndic qui représente une société citée ; litige qui cite une
-    décision d'une autre ACP : refusé comme une décision inconnue, mot pour mot.
+    décision d'une autre ACP : refusé comme une décision inconnue, mot pour mot ; litige fini, avec puis
+    sans un autre litige en cours contre la même assemblée : le même dernier jour, et rien ne dit que
+    l'autre retient les votes ; Nadia, partie adverse, et Paul, du conseil, lisent ce même jour, et aucun
+    vote ; Karim, comptable externe, ne lit ni le litige, ni ce jour.
 
 ### Module : Comptes
 
@@ -3090,7 +3122,8 @@ lots.
     syndic. » (Décidé par délégation du PO)
   - **Un litige dans le dossier de vente.** Le dossier ne montre ni la partie adverse, ni une pièce du
     litige, ni la marque « sans pièce », ni un avertissement, à personne : ni au notaire, ni au vendeur, ni
-    à l'acheteur. (FR-027) (Décidé par délégation du PO)
+    à l'acheteur. (FR-027) (Décidé par délégation du PO) Il ne donne pas non plus le dernier jour des votes
+    gardés. (Décidé par délégation du PO, à confirmer par l'ASBL)
   - Trente ouvertures d'un lien par quinze minutes et par origine, au plus. Ensuite, la réponse est « trop
     d'essais », la même pour un lien valable ou inconnu. Les autres origines n'en souffrent pas. (Décidé par
     délégation du PO) `[hypothèse à valider]`
@@ -3558,7 +3591,9 @@ lots.
     personne ; Lin ne voit pas le retard d'une vente ; passé la limite d'ouvertures, la réponse ne dit pas
     si le lien existe, et une autre origine ouvre encore le sien ; dossier de la vente de A2, avec un litige
     contre Nadia, puis un litige contre une autre personne, avec et sans pièce : il a la même forme, sans
-    partie adverse, ni pièce, ni marque, ni avertissement, pour le notaire, Nadia et Ida.
+    partie adverse, ni pièce, ni marque, ni avertissement, pour le notaire, Nadia et Ida ; litige en cours
+    ou fini, qui retient des votes : le dossier ne donne ni « en cours » pour ces votes, ni leur dernier
+    jour.
 
 #### FR-044 : Lire l'ACP à une date passée
 - **En tant que** membre du conseil, **je veux** voir l'ACP telle qu'elle était,

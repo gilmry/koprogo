@@ -53,3 +53,13 @@
 - **FR-027** : une première visée ne compte à sa propre date que si le litige est en cours.
 - **Essais** (`@edge` de FR-023 et FR-024) : ajoutés, avec les dates de l'ADR 0071, treizième amendement. Aucun n'est retiré ni affaibli.
 - Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
+
+## Votes gardés, le dernier jour se lit sur le litige
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `38b137c4`
+- **FR-023** : nouvelle fin après une fin annulée ; jugement corrigé qui citait le mauvais litige (G17).
+- **FR-024** : un litige de nouveau en cours retire l'annonce de la tête.
+- **FR-027** : le dernier jour se lit sur le litige, pour ce litige seul. Une ligne d'information avant de corriger un litige en cours ou d'inscrire sa fin.
+- **FR-043** : le dossier d'une vente ne donne pas ce jour. La règle est là, et non en FR-040, car c'est là que vit déjà « Un litige dans le dossier de vente ».
+- **Essais** : ajoutés en FR-023, FR-024, FR-027 et FR-043, avec les dates des ADR 0068 et 0071. Aucun n'est retiré ni affaibli.
+- Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
