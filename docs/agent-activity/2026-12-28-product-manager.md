@@ -71,3 +71,13 @@
 - **Essai** : ajouté en `@security`, cohérent avec la preuve `syndic_nomme_pendant_la_seance` et la story 6.2. Aucun n'est retiré ni affaibli.
 - **Autres exigences** : relues sur la séance, les votes et le PV. Aucune ne dit que le syndic tient toute séance, rien à corriger.
 - Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
+
+## Frais d'un procès : qui a demandé, et ce que devient la demande
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `bf2afd40`. Ferme R10 côté PRD.
+- **FR-027** : dispense selon la demande de départ et son issue (C14) ; rôle de l'ACP, repris en recours ; cassation ; recours et demande irrecevables ; rôle corrigé (C15). La dispense se calcule, elle ne se saisit pas et ne se lit pas.
+- **FR-035 et section 3** : l'écriture corrective naît aussi d'un litige qui en remplace un autre (C19).
+- **FR-020** : une ligne sous le champ pour la démolition motivée, et la limite de la 0.1.0.
+- **Question 66** : reportée du modèle, pas tranchée.
+- **Essais** : ajoutés en FR-020, FR-027 et FR-035, avec les montants du modèle. Les anciens disent maintenant qui demande. Aucun n'est retiré ni affaibli.
+- Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
