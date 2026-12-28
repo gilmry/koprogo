@@ -609,7 +609,7 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     mandataire prend effet, ou une fois la désignation finie (B3). Un titre ou une désignation dont le jour
     d'effet est à venir le retient comme s'il était en cours. Représenter une société (T8) dans un titre en
     cours ou à venir le retient comme un titre à son nom ; une fois ce titre fini, il
-    passe, sauf pour une société syndic, ci-dessous. (Décidé par délégation du PO, à confirmer par un juriste)
+    passe, sauf pour une société syndic, ci-dessous. (Décidé par délégation du PO, à confirmer par l'ASBL)
     - **Syndic sortant**, échu, révoqué ou démissionnaire : il n'a plus de titre en cours, mais l'effacement attend
       la remise du dossier (M3). Ni un nouveau syndic en fonction, ni la fin de sa lecture au 90e jour ne le
       libèrent. (PO, 2026-12-27, à confirmer par l'ASBL avant toute donnée réelle) Pour une société, cela vaut pour
@@ -625,7 +625,7 @@ syndic ne vote pas sur ce qui le concerne (G11, C11).
     - **Le refus** dit laquelle des trois raisons joue : un titre, y compris de représentant ; une désignation
       comme mandataire d'un lot ; un dossier à remettre. Pour la troisième, il dit aussi que l'effacement passera
       une fois la remise complète, avec une pièce ou une explication pour chaque élément. (Décidé par
-      délégation du PO, à confirmer par un juriste)
+      délégation du PO, à confirmer par l'ASBL)
   - **Ce qui reste après un effacement** : réussi, la réponse le dit, avec la raison. Le nom écrit dans un
     PV reste : le PV est un acte validé (A1), et la question est posée à l'ASBL (question 4). (Décidé par
     délégation du PO, à confirmer par l'ASBL avant toute donnée réelle)
@@ -968,7 +968,7 @@ s'ajoute dans l'exercice ouvert (C19).
   relit les votes qu'elle a notés, jusqu'au PV transmis. Ensuite, le produit montre à tous ce
   que dit le PV, et rien de plus. (Décidé par délégation du PO) Chacun relit alors, en plus, le
   vote noté à son nom, et lui seul. Personne d'autre ne le lit, même en dépannage. (Décidé par
-  délégation du PO, à confirmer par un juriste) Cette lecture finit quand les bulletins s'effacent
+  délégation du PO, à confirmer par l'ASBL) Cette lecture finit quand les bulletins s'effacent
   (G17). (Décidé par délégation du PO)
 - **G13.** Le PV est signé en fin de séance par le président, le secrétaire et les
   copropriétaires encore présents, puis transmis à tous sous trente jours.
@@ -1009,7 +1009,7 @@ s'ajoute dans l'exercice ouvert (C19).
     jusqu'au PV transmis. Ensuite, chacun lit ce que dit le PV (G12). (Décidé par délégation du PO)
   - **Fin des bulletins et de la trace de séance.** La trace de séance est ce qui nomme quelqu'un sans être au PV : heures
     d'arrivée et de départ, valeur d'avant une correction, motif, auteur. (Décidé par délégation du PO, comme tout ce
-    point, à confirmer par l'ASBL et un juriste : questions 19 et 61)
+    point, à confirmer par l'ASBL : questions 19 et 61)
     - **Quand.** Les deux s'effacent cinq mois après l'assemblée. Si le PV est transmis plus tard, ils s'effacent à sa
       transmission. Sans PV transmis, ils s'effacent au plus tard douze mois après l'assemblée.
       Si le jour manque dans le mois d'arrivée, c'est le dernier jour de ce mois.
@@ -1030,12 +1030,20 @@ s'ajoute dans l'exercice ouvert (C19).
       - **Fin du litige.** Ils restent encore un mois après l'inscription du jugement ou de la fin sans jugement, le temps
         d'inscrire un recours. Un recours inscrit pendant ce mois, qui cite ce litige ou la même décision, les retient à
         son tour. Le terme ordinaire vaut s'il est plus tard. Ce mois est un choix, sans source.
-      - **Litige corrigé.** Le second prend la place du premier, à la date du premier. S'il ne vise plus cette assemblée,
-        il ne retient plus rien : si le terme est passé, l'effacement a lieu le jour même, et rien ne revient. S'il la
-        vise pour la première fois, il compte à sa propre date.
+      - **Litige corrigé.** Le second prend la place du premier, à la date du premier. S'il vise cette
+        assemblée pour la première fois, il compte à sa propre date.
+      - **Litige corrigé qui ne vise plus cette assemblée.** Il compte, pour elle, comme fini le jour du remplacement :
+        les votes et la trace restent un mois après ce jour, ou jusqu'au terme ordinaire s'il est plus tard. Un nouveau
+        remplacement qui vise de nouveau l'assemblée pendant ce mois les retient encore. Remplacer un litige n'efface
+        donc jamais rien sur-le-champ.
+        - **Exemple.** PV transmis le 2 avril 2027, litige inscrit le 1er août, remplacé le 1er septembre par un litige
+          qui ne vise plus l'assemblée : gardés jusqu'au 1er octobre 2027 compris, effacés le 2. Remplacé de nouveau le
+          20 septembre par un litige qui la vise : ils restent. Le 2 octobre : trop tard, rien ne revient.
     - **Un mois avant les douze mois**, sans PV transmis, la personne qui tient la séance est prévenue : ici, le 12
       février 2028, par l'annonce « Procès-verbal pas transmis » ([§ 9](#ce-que-disent-les-annonces)). Rien n'est bloqué.
-      Si un litige les retient, il n'y a rien à prévenir.
+      Si un litige les retient, il n'y a rien à prévenir. Inscrit après l'annonce, ce litige la retire de la tête.
+      - **Litige fini plus de douze mois après l'assemblée**, sans PV transmis : l'annonce part aussitôt, avec le nouveau
+        jour. Fin inscrite le 1er mai 2028 : gardés jusqu'au 1er juin 2028 compris, l'annonce dit le 2 juin.
       - **Qui la reçoit** : elle seule. Si elle n'a plus de titre ce jour-là, le syndic en fonction, à défaut
         l'administrateur. L'annonce ne dit aucun vote et n'ouvre aucune lecture.
     - **Qui lit d'ici là** : personne de plus. La personne qui tient la séance, jusqu'au PV transmis. Ensuite, chacun son
@@ -1070,7 +1078,7 @@ s'ajoute dans l'exercice ouvert (C19).
     PO, à confirmer par l'ASBL)
   - **Combien de temps.** Le texte s'efface dès que le PV est transmis. Si le PV ne l'est jamais, il s'efface au plus tard
     quatre mois après l'assemblée. Un litige ne change rien à ces deux moments. (Décidé par délégation du PO, à confirmer
-    par l'ASBL et un juriste : question 61)
+    par l'ASBL : question 61)
   - **Pourquoi.** Après le PV, personne ne peut lire ce texte et aucune voie ne le donne à un juge : le garder ne servirait
     à rien.
   - **Effacé, il ne revient pas**, ni dans une lecture à une date passée (A4), ni si une autre pièce remplace le PV. Le
@@ -1587,9 +1595,9 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       Une fin sans jugement n'est pas une issue. (Décidé par délégation du PO, à confirmer par un juriste)
   - **Litige mal cité.** Un litige inscrit avec une erreur, sur la partie adverse par exemple, se corrige selon A2 : un
     second le remplace, et les deux restent visibles, dans les limites de cette règle. Seul le second a un effet. La
-    fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces jugements vaut pour lui.
-    Qui peut inscrire un litige peut le corriger, sauf le syndic qui en est partie adverse, ci-dessous. (Décidé par
-    délégation du PO)
+    fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces jugements vaut pour lui. Ce que
+    ce remplacement change aux votes gardés d'une assemblée est en G17. Qui peut inscrire un litige peut le corriger,
+    sauf le syndic qui en est partie adverse, ci-dessous. (Décidé par délégation du PO)
     - **Code récent.** Remplacer un litige est un geste sensible : il demande un code du second facteur de moins de quinze
       minutes (A5), aussi quand on ajoute ou retire une charge (C14). Inscrire un litige, sa fin ou un jugement ne demande
       rien de plus. (Décidé par délégation du PO)
@@ -2137,7 +2145,7 @@ chaque annonce est dans sa règle. Sans date dans la dernière colonne, l'annonc
 | Mandataire inscrit | « Ève Exemple est mandataire du lot C2 à partir du 10 janvier 2027. » | aucune |
 | Convocation | « L'assemblée se tient le 12 mars 2027 à 19 h, salle communale. » | le jour de l'assemblée |
 | Procès-verbal | « Le procès-verbal de l'assemblée du 12 mars 2027 est à lire. » | aucune |
-| Procès-verbal pas transmis, à la personne qui tient la séance | « Le procès-verbal de l'assemblée du 12 mars 2027 n'est pas transmis. Les votes notés s'effacent le 13 mars 2028. Après, ce procès-verbal ne pourra plus se tirer des votes. » | la transmission du PV, ou l'effacement |
+| Procès-verbal pas transmis, à la personne qui tient la séance | « Le procès-verbal de l'assemblée du 12 mars 2027 n'est pas transmis. Les votes notés s'effacent le 13 mars 2028. Après, ce procès-verbal ne pourra plus se tirer des votes. » | la transmission du PV, un litige qui retient les votes, ou l'effacement |
 | Décision annulée | « La décision « Refaire la toiture », prise le 12 mars 2027, a été annulée par un jugement du 1er septembre 2027. » Ou : réformée | aucune |
 | Décision qui reprend son effet | « La décision « Refaire la toiture », prise le 12 mars 2027, reprend son effet, selon un jugement du 2 mars 2028. » | aucune |
 | Action en justice | « Une action en justice est introduite par l'ACP. Objet : une malfaçon en toiture. » Ou : contre l'ACP. Ni montant, ni nom | aucune |
@@ -2270,8 +2278,9 @@ Liste fermée. Sept règles : (Décidé par délégation du PO)
    question 55) Une fois le PV transmis, « toutes mes données » de la personne qui a lu cet avertissement dit encore
    l'acte, le cas et le moment, sans la phrase. (Décidé par délégation du PO, à confirmer par l'ASBL) Les phrases de
    cette trace ne nomment personne : elle suit l'acte, et ne s'efface pas avec les bulletins (G17). (Décidé par
-   délégation du PO) Autre exception : la partie adverse d'un litige (C15). Pour la pièce privée d'une charge, la trace ne dit rien de plus que la réponse
-   commune à tous ceux dont le titre ne l'ouvre pas (C15). (Décidé par délégation du PO)
+   délégation du PO) Autre exception : la partie adverse d'un litige (C15). Pour la pièce privée d'une charge, la trace
+   ne dit rien de plus que la réponse commune à tous ceux dont le titre ne l'ouvre pas (C15). (Décidé par
+   délégation du PO)
 
 Un avertissement ne montre jamais plus que le titre n'ouvre (§ 1). Dans chaque ligne, le plus grave vient en premier.
 La table dit quand avertir, pas toujours ce qui se lit : pour les quotités corrigées, la phrase est celle de B2, sans
@@ -2603,7 +2612,9 @@ personne qui
       plus tard, et douze mois au plus après l'assemblée. Un litige qui attaque une de ses décisions les retient jusqu'à
       sa fin, plus un mois pour un recours. (Décidé par délégation du PO, G17) Quatre mois viennent de la loi (3.92
       § 3) ; le reste est un choix, sans source.
-    - L'ASBL et un juriste répondent.
+    - **Limite connue.** Un litige dont la fin n'est jamais inscrite retient les votes sans borne. Aucune règle n'est
+      écrite : l'ASBL tranche.
+    - L'ASBL répond.
 62. Que deviennent les données d'une ACP qui quitte KoproGo, qui se dissout, ou si le service s'arrête ? (B10)
     - **C.** Rendre et effacer les données est un devoir de qui les traite pour l'ACP.
     - **Aide.** Rendre ou effacer, au choix de l'ACP, sauf garde légale (RGPD, article 28, § 3, g). Livres d'une ACP
