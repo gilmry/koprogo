@@ -2614,6 +2614,129 @@ class Conception(unittest.TestCase):
                 change()
                 self.vu(self.exemples(), attendu)
 
+    def test_liens_et_pieces_mal_caches(self):
+        """C14, C15, T9 : le lien d'une charge et d'un litige, et une pièce privée, selon qui lit."""
+        charges, part, litiges = "GET /acps/{acp}/charges", "GET /acps/{acp}/ma-part", "POST /acps/{acp}/litiges"
+        schemas = lambda: self.api["components"]["schemas"]  # noqa: E731
+        lue = lambda qui: self.exemple(charges, "200", qui)["elements"][0]  # noqa: E731
+        ecriture = lambda qui: self.exemple(part, "200", qui)["ecritures_correctives"][0]  # noqa: E731
+        citee = lambda: self.exemple(litiges, "demande", "charge_retiree")  # noqa: E731
+        vente = lambda: self.lu("erreur", lambda x: x["erreur"] == "vente_corrigee")  # noqa: E731
+        litige, uuid = "0193f0a1-7c00-7000-8000-000000014003", {"type": "string", "format": "uuid"}
+
+        def refus_direct():
+            reponse = self.op("GET /acps/{acp}/pieces/{piece}")["responses"]["403"]
+            exemples = reponse["content"]["application/json"]["examples"]
+            exemples["x"] = {"value": dict(exemples["lecture_finie"]["value"], raison="iban_reserve")}
+
+        def marque(nom, **champs):
+            schemas()[nom]["properties"]["piece_reservee"].update(champs)
+
+        for change, attendu in (
+            (lambda: lue("partie_adverse").update(litige=litige), "partie_adverse : le lien avec un litige se lit"),
+            (lambda: lue("comptable_externe").update(litige=litige), "comptable_externe : le lien avec un litige"),
+            (lambda: lue("partie_adverse").update(centimes=1), "partie_adverse : le montant et l'état restent"),
+            (lambda: lue("comptable_externe").update(identifiant="autre"), "les mêmes charges que « litige_lie »"),
+            (lambda: lue("litige_lie").pop("litige"), "n'est montré à personne"),
+            (lambda: lue("partie_adverse").update(piece="x"), "la pièce, ou qu'elle est privée, jamais les deux"),
+            (lambda: ecriture("partie_adverse").update(origine=litige, charges=[]), "sans son origine ni la charge"),
+            (lambda: ecriture("partie_adverse").update(origine=litige), "l'origine et les charges, ou aucune"),
+            (lambda: ecriture("litige_lie").pop("charges"), "avec son origine et la charge liée"),
+            (lambda: vente().pop("origine"), "écriture corrective : son origine"),
+            (lambda: vente().update(charges=[]), "jamais de charge liée hors d'un procès"),
+            (lambda: citee().pop("remplace"), "une charge se retire en remplaçant le litige"),
+            (refus_direct, "iban_reserve : une pièce privée répond comme une inconnue"),
+            (lambda: marque("Charge", description="La pièce de votre litige."), "schéma Charge : « piece_reservee »"),
+            (lambda: marque("Part", const=False), "schéma Part : « piece_reservee »"),
+            (lambda: schemas()["Mouvement"]["required"].append("piece_reservee"), "une pièce ou sa marque exigée"),
+            (lambda: schemas()["Charge"].pop("x-partie-adverse"), "schéma Charge : « x-partie-adverse »"),
+            (lambda: schemas()["Charge"].pop("x-comptable-externe"), "schéma Charge : « x-comptable-externe »"),
+            (lambda: schemas()["Piece"].pop("x-comptable-externe"), "schéma Piece : « x-comptable-externe »"),
+            (lambda: schemas()["EcritureCorrective"].pop("x-partie-adverse"), "EcritureCorrective : « x-partie-adv"),
+            (lambda: schemas()["EcritureCorrective"]["required"].append("origine"), "son absence se verrait"),
+            (lambda: schemas()["Litige"]["properties"].pop("charges"), "nomme charges, qui n'y est pas"),
+            (lambda: schemas()["Charge"]["properties"].update(pieces_du_litige=uuid), "pieces_du_litige : une pièce hors"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+        autre = v.liens_et_pieces_mal_caches(self.api, self.modele.replace("Cette pièce est privée.", "Refusé."))
+        self.vu(list(autre), "le texte n'est plus celui du modèle")
+
+    def test_parts_d_une_charge_montree(self):
+        """Une charge montrée entière : chaque part se refait, et leur somme est son montant."""
+        lue = lambda: self.exemple("GET /acps/{acp}/charges", "200", "litige_lie")["elements"][0]  # noqa: E731
+        for change, attendu in (
+            (lambda: lue().update(centimes=100001), "charge : montant de"),
+            (lambda: lue()["parts"][1].update(centimes=1), "charge : part de A2"),
+            (lambda: lue()["parts"].pop(), "charge : somme des parts de"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
+    def test_fins_de_mandat_mal_dites(self):
+        """T10, M3 : une fin à deux, ce que lit qui confirme, et la passation après un décès."""
+        cloture, titres = "POST /acps/{acp}/titres/{titre}/cloture", "GET /acps/{acp}/titres"
+        schemas = lambda: self.api["components"]["schemas"]  # noqa: E731
+        demande = lambda nom: self.exemple(cloture, "demande", nom)  # noqa: E731
+        lue = lambda nom: self.exemple(titres, "200", nom)["elements"][0]["fin_a_confirmer"]  # noqa: E731
+        deces = lambda: self.exemple("GET /acps/{acp}/passations/{passation}", "200", "deces")  # noqa: E731
+        ouverte = lambda: self.exemple("GET /acps/{acp}/passations/{passation}", "200", "ouverte")  # noqa: E731
+        for change, attendu in (
+            (lambda: schemas()["Titre"]["properties"]["motif_de_fin"]["enum"].remove("dissolution"), "les mêmes motifs"),
+            (lambda: schemas()["FinAConfirmer"]["required"].remove("motif"), "se lisent toujours"),
+            (lambda: schemas()["FinAConfirmer"]["required"].remove("nature_de_la_piece"), "se lisent toujours"),
+            (lambda: schemas()["Cloture"]["required"].append("effet"), "la pièce peut ne dire aucun jour"),
+            (lambda: lue("demission_a_confirmer").update(piece="x"), "seul un PV signé s'ouvre à qui confirme"),
+            (lambda: lue("fin_a_confirmer").pop("piece"), "seul un PV signé s'ouvre à qui confirme"),
+            (lambda: lue("fin_a_confirmer").update(motif="demission"), "une mention de vote, sans vote"),
+            (lambda: demande("confirmer").update(piece="x"), "confirmer une fin ne renvoie pas la pièce"),
+            (lambda: demande("deces").update(motif="erreur_de_saisie"), "une erreur de saisie ne dit aucun jour"),
+            (lambda: demande("preparer").pop("preparer"), "ne se clôt pas en un geste"),
+            (lambda: deces().update(echeance="2027-04-30"), "sans remise attendue : ni échéance"),
+            (lambda: deces().update(en_retard=True), "sans remise attendue : ni échéance"),
+            (lambda: deces().update(sortant={"nom": "Bruno Exemple"}), "sans remise attendue : ni échéance"),
+            (lambda: deces().pop("remise_attendue"), "la personne sortante et sa date limite"),
+            (lambda: ouverte().pop("echeance"), "la personne sortante et sa date limite"),
+            (lambda: deces().update(manquants=[]), "nomme les éléments vides"),
+        ):
+            with self.subTest(attendu):
+                self.setUp()
+                change()
+                self.vu(self.exemples(), attendu)
+
+    def test_demandes_de_fin_et_de_litige(self):
+        """T10, C14 : ce que les schémas refusent d'eux-mêmes."""
+        cloture, litige = (
+            v.Draft202012Validator({"$ref": f"#/components/schemas/{nom}", "components": self.api["components"]})
+            for nom in ("Cloture", "LitigeDemande")
+        )
+        un, piece = "0193f0a1-7c00-7000-8000-000000015001", {"piece": "0193f0a1-7c00-7000-8000-000000000020"}
+        base = self.exemple("POST /acps/{acp}/litiges", "demande", "contre_l_acp")
+        for schema, demande, bon in (
+            (cloture, {"motif": "demission", "preparer": True, **piece}, True),
+            (cloture, {"motif": "erreur_de_saisie", "preparer": True, **piece}, True),
+            (cloture, {"motif": "demission", "a_confirmer": un}, True),
+            (cloture, {"motif": "fin_de_fonction", "effet": "2027-03-31"}, True),
+            (cloture, {"motif": "demission", "preparer": True}, False),
+            (cloture, {"motif": "erreur_de_saisie", "preparer": True, "effet": "2027-03-31", **piece}, False),
+            (cloture, {"motif": "demission", "a_confirmer": un, "preparer": True}, False),
+            (cloture, {"motif": "demission", "a_confirmer": un, "effet": "2027-03-31"}, False),
+            (cloture, {"motif": "demission", "a_confirmer": un, **piece}, False),
+            (cloture, {"motif": "fin_de_fonction", **piece}, False),
+            (cloture, {"motif": "dissolution", "effet": "2027-03-31", **piece}, False),
+            (litige, {**base, "charges": [un]}, True),
+            (litige, {**base, "charges": []}, False),
+            (litige, {**base, "charges": [un, un]}, False),
+            (litige, {**base, "charges_retirees": [un]}, False),
+            (litige, {**base, "charges_retirees": [un], "remplace": un}, True),
+        ):
+            with self.subTest(demande=demande):
+                self.assertEqual(schema.is_valid(demande), bon)
+
     def test_comptes_mal_montres(self):
         lu = self.lu
         for change, attendu in (

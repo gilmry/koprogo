@@ -1757,7 +1757,7 @@
           "Titres et accès"
         ],
         "summary": "Demander l'effacement de ma fiche",
-        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien. « Réussi » se répond une fois l'effacement sûr de survivre à une panne. Si cette attente échoue : 503, avec sa propre phrase. Un titre en cours ou à venir le retient, une fonction de représentant aussi, comme une désignation de mandataire d'un lot, même sans en être titulaire (A5, B3). Un mandat de syndic fini n'est plus un titre en cours, qu'il soit échu, révoqué ou terminé par une démission. Mais l'effacement attend alors la remise complète du dossier de l'ACP par le syndic sortant : une pièce ou une explication pour chaque élément, même si le suivant est en fonction : raison « dossier_a_remettre ». Pour une société, cela vaut pour la personne qui la représentait. Cette raison existe tant que la remise du sortant n'est pas complète, donc tant que « /remise » lui est ouverte, et jamais autrement. Une fois la remise complète, l'effacement passe (A5, M6). Le motif reste exigé, en attente de la réponse du PO (P-6). Chaque refus dit la raison, l'événement qui y met fin, quoi faire, et les deux recours : l'Autorité de protection des données, et le juge.",
+        "description": "Geste sensible : la session doit avoir moins de quinze minutes, ouverte avec un code, ou avec le mot de passe seul pour qui n'a pas de second facteur. Réussi, l'effacement ferme aussitôt toutes les sessions de la personne ; ses liens, ses codes et son second facteur ne servent plus, et cette réponse est la dernière rendue. Refusé, il ne ferme rien. « Réussi » se répond une fois l'effacement sûr de survivre à une panne. Si cette attente échoue : 503, avec sa propre phrase. Un titre en cours ou à venir le retient, une fonction de représentant aussi, comme une désignation de mandataire d'un lot, même sans en être titulaire (A5, B3). Un mandat de syndic fini n'est plus un titre en cours, qu'il soit échu, révoqué ou terminé par une démission. Mais l'effacement attend alors la remise complète du dossier de l'ACP par le syndic sortant : une pièce ou une explication pour chaque élément, même si le suivant est en fonction : raison « dossier_a_remettre ». Pour une société, cela vaut pour la personne qui la représentait, même si la société reste syndic avec une autre. Un titre fini par un décès ou une dissolution n'attend aucune remise, y compris pour qui représentait la société dissoute : cette raison ne joue pas, les deux autres gardent leur effet. Cette raison existe tant que la remise du sortant n'est pas complète, donc tant que « /remise » lui est ouverte, et jamais autrement. Une fois la remise complète, l'effacement passe (A5, M6). Le motif reste exigé, en attente de la réponse du PO (P-6). Chaque refus dit la raison, l'événement qui y met fin, quoi faire, et les deux recours : l'Autorité de protection des données, et le juge.",
         "x-exigences": [
           "FR-045"
         ],
@@ -3444,7 +3444,9 @@
                           "preuves_manquantes": [],
                           "fin_a_confirmer": {
                             "identifiant": "0193f0a1-7c00-7000-8000-000000014001",
+                            "motif": "revocation",
                             "effet": "2027-03-12",
+                            "nature_de_la_piece": "proces_verbal",
                             "piece": "0193f0a1-7c00-7000-8000-000000000025",
                             "prepare_le": "2027-03-16T10:00:00+01:00",
                             "prepare_par_moi": false,
@@ -3464,6 +3466,46 @@
                                   "situation": "fin_du_mandat_en_place",
                                   "phrase": "Elle met fin au mandat du syndic en place, et peut être contestée."
                                 },
+                                {
+                                  "situation": "sans_syndic_ensuite",
+                                  "phrase": "L'ACP sera sans syndic, et aucun paiement ne partira."
+                                }
+                              ],
+                              "lu_le": "2027-03-16T10:00:00+01:00"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "demission_a_confirmer": {
+                    "summary": "Autre cas : Bruno démissionne. Rosa lit le motif, le jour dit et la sorte de pièce",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000038",
+                          "acp": "0193f0a1-7c00-7000-8000-000000000001",
+                          "personne": "0193f0a1-7c00-7000-8000-000000000031",
+                          "nom": "Bruno Exemple",
+                          "nature": "syndic",
+                          "etat": "en_cours",
+                          "debut": "2025-04-01",
+                          "fin": "2028-03-31",
+                          "remuneration": "gratuit",
+                          "piece": "0193f0a1-7c00-7000-8000-000000000082",
+                          "preuves_manquantes": [],
+                          "fin_a_confirmer": {
+                            "identifiant": "0193f0a1-7c00-7000-8000-000000015007",
+                            "motif": "demission",
+                            "effet": "2027-04-30",
+                            "nature_de_la_piece": "autre",
+                            "prepare_le": "2027-03-16T10:00:00+01:00",
+                            "prepare_par_moi": false
+                          },
+                          "avertissements": [
+                            {
+                              "cas": "fin_de_mandat",
+                              "situations": [
                                 {
                                   "situation": "sans_syndic_ensuite",
                                   "phrase": "L'ACP sera sans syndic, et aucun paiement ne partira."
@@ -3690,7 +3732,7 @@
                     }
                   },
                   "titre_par_une_seule_personne": {
-                    "summary": "Une révocation sans quorum, inscrite sans préparation",
+                    "summary": "La fin d'un titre de syndic, inscrite sans préparation, quel que soit le motif",
                     "value": {
                       "code": "titre_insuffisant",
                       "raison": "titre_par_une_seule_personne",
@@ -3876,16 +3918,8 @@
                 "$ref": "#/components/schemas/Cloture"
               },
               "examples": {
-                "revocation": {
-                  "summary": "Une révocation votée avec le quorum",
-                  "value": {
-                    "motif": "revocation",
-                    "effet": "2027-03-31",
-                    "piece": "0193f0a1-7c00-7000-8000-000000000025"
-                  }
-                },
                 "preparer": {
-                  "summary": "Autre cas : une séance sans quorum a révoqué Bruno. Sofia prépare la fin de son mandat",
+                  "summary": "Une séance sans quorum a révoqué Bruno. Sofia prépare la fin de son mandat",
                   "value": {
                     "motif": "revocation",
                     "effet": "2027-03-12",
@@ -3898,17 +3932,43 @@
                   "summary": "Rosa a lu l'avertissement, et confirme ce que Sofia a préparé",
                   "value": {
                     "motif": "revocation",
-                    "effet": "2027-03-12",
-                    "piece": "0193f0a1-7c00-7000-8000-000000000025",
                     "a_confirmer": "0193f0a1-7c00-7000-8000-000000014001",
                     "avertissement_lu": "5b1d3c7e90a2f4466c8d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d"
+                  }
+                },
+                "demission": {
+                  "summary": "Autre cas : Bruno démissionne, sa lettre dit le 30 avril. Sofia prépare la fin",
+                  "value": {
+                    "motif": "demission",
+                    "effet": "2027-04-30",
+                    "piece": "0193f0a1-7c00-7000-8000-000000015003",
+                    "preparer": true,
+                    "avertissement_lu": "8c1f0a2b3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8"
+                  }
+                },
+                "deces": {
+                  "summary": "Autre cas : Bruno est décédé. Sofia prépare la fin, avec l'acte de décès",
+                  "value": {
+                    "motif": "deces",
+                    "effet": "2027-03-10",
+                    "piece": "0193f0a1-7c00-7000-8000-000000015003",
+                    "preparer": true,
+                    "avertissement_lu": "8c1f0a2b3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8"
+                  }
+                },
+                "autre_titre": {
+                  "summary": "Autre cas : un membre du conseil quitte sa fonction. Un seul geste",
+                  "value": {
+                    "motif": "fin_de_fonction",
+                    "effet": "2027-03-31",
+                    "piece": "0193f0a1-7c00-7000-8000-000000015003"
                   }
                 }
               }
             }
           }
         },
-        "description": "Le syndic ne retire que ses propres délégations. Clore un titre, comme retirer une délégation, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Un syndic en place, révoqué par une décision « sans quorum » ou « adoptée selon le PV », perd son mandat en deux gestes : une administratrice le prépare avec « preparer », une autre le confirme avec « a_confirmer ». Chacune lit l'avertissement. Le PV signé est déposé d'abord. Le serveur cherche lui-même la décision dans l'ACP : il faut un point qui révoque ce syndic, en élire un autre ne suffit pas. Ne confirment jamais : qui a préparé, tenu la séance, déposé le PV ou la requête ; le syndic en place, la personne élue à sa place, et le représentant de chacun. Un syndic nommé par un juge n'est jamais touché (M8). Le jour de la confirmation est le dernier jour du mandat et compte en entier, ou le jour voté s'il vient plus tard. D'ici là, le syndic garde tous ses pouvoirs. Le titre de la personne élue se confirme à part, et commence au plus tôt le lendemain. Mandat fini autrement entre-temps : « etat_change », il n'y a plus rien à confirmer. Ensuite, la passation s'ouvre et l'annonce « titre_clos » part à tous et au syndic (T10, M3, M4)."
+        "description": "Le syndic ne retire que ses propres délégations. Clore un titre, comme retirer une délégation, est un geste sensible : il demande un code de moins de quinze minutes, sinon « code_recent_requis » (A5). Un titre de syndic finit avant son dernier jour en deux gestes, quel que soit le motif : une administratrice le prépare avec « preparer », une autre le confirme avec « a_confirmer ». En un geste : « titre_par_une_seule_personne ». Un mandat arrivé à son terme n'a rien à inscrire. Tout autre titre se clôt en un geste. Si aucun autre titre de syndic n'est prêt, un avertissement le dit avant chacun des deux gestes. Une décision « sans quorum » ou « adoptée selon le PV » y ajoute ses phrases. Révocation par l'assemblée : le PV signé est déposé d'abord, et le serveur cherche lui-même la décision dans l'ACP. Il faut un point qui révoque ce syndic, en élire un autre ne suffit pas. Un syndic nommé par un juge n'est jamais révoqué par l'assemblée (M8). Révocation par un juge : une personne inscrit le jugement (A7), la fin du titre se fait ici, à deux. Ne confirment jamais : qui a préparé, tenu la séance, déposé le PV ou la requête ; le syndic en place, la personne élue à sa place, et le représentant de chacun. S'il est administrateur, le syndic en place peut préparer sa propre fin. Le dernier jour est celui de la confirmation, compté en entier, ou le jour dit par la pièce s'il vient plus tard, jamais après le terme. D'ici là, le titre et ses délégations gardent leurs pouvoirs, après un décès aussi. Un titre pas encore commencé, dont la fin est confirmée avant son premier jour, ne commence pas. Le titre de la personne élue se confirme à part, et commence au plus tôt le lendemain. Mandat fini autrement entre-temps : « etat_change », il n'y a plus rien à confirmer. Ensuite, la passation s'ouvre et l'annonce « titre_clos » part à tous et au syndic. Après un décès ou une dissolution, personne n'a de remise à déclarer (T10, M3, M4)."
       }
     },
     "/api/v1/acps/{acp}/preuves-du-syndic": {
@@ -12595,6 +12655,50 @@
                       "regle": "C15",
                       "champ": "le"
                     }
+                  },
+                  "charge_inconnue": {
+                    "summary": "Une charge inconnue, ou d'une autre ACP",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "charge_inconnue",
+                      "message": "Cette facture n'est pas dans cette ACP. Rien n'est inscrit.",
+                      "action": "Choisissez-la dans la liste.",
+                      "regle": "C14",
+                      "champ": "charges"
+                    }
+                  },
+                  "charge_pas_validee": {
+                    "summary": "Un brouillon, ou une charge annulée",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "charge_pas_validee",
+                      "message": "Cette facture n'est pas validée. Rien n'est inscrit.",
+                      "action": "Validez-la d'abord, ou retirez-la de la liste.",
+                      "regle": "C14",
+                      "champ": "charges"
+                    }
+                  },
+                  "charge_deja_liee": {
+                    "summary": "La charge est déjà liée à un autre litige",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "charge_deja_liee",
+                      "message": "Cette facture est déjà liée à un autre litige. Rien n'est inscrit.",
+                      "action": "Retirez-la d'abord de l'autre litige.",
+                      "regle": "C14",
+                      "champ": "charges"
+                    }
+                  },
+                  "charge_pas_liee": {
+                    "summary": "Une charge à retirer, que le premier litige ne lie pas",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "charge_pas_liee",
+                      "message": "Cette facture n'est pas liée au litige que vous corrigez. Rien n'est inscrit.",
+                      "action": "Relisez les factures de ce litige.",
+                      "regle": "C14",
+                      "champ": "charges_retirees"
+                    }
                   }
                 }
               }
@@ -12725,12 +12829,47 @@
                     "piece": "0193f0a1-7c00-7000-8000-000000000077",
                     "litige_d_avant": "0193f0a1-7c00-7000-8000-000000013006"
                   }
+                },
+                "charges_citees": {
+                  "summary": "Des honoraires de 1 000,00 € étaient payés avant le litige. Il les cite",
+                  "value": {
+                    "role": "defendeur",
+                    "numero_de_role": "27/2345/A",
+                    "partie_adverse": {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                      "nom": "Nadia Exemple"
+                    },
+                    "objet": "Annuler la décision « Refaire la toiture »",
+                    "montant_centimes": 0,
+                    "piece": "0193f0a1-7c00-7000-8000-000000000077",
+                    "charges": [
+                      "0193f0a1-7c00-7000-8000-000000015001"
+                    ]
+                  }
+                },
+                "charge_retiree": {
+                  "summary": "Cette charge n'était pas un frais du procès : le litige se remplace sans elle",
+                  "value": {
+                    "role": "defendeur",
+                    "numero_de_role": "27/2345/A",
+                    "partie_adverse": {
+                      "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                      "nom": "Nadia Exemple"
+                    },
+                    "objet": "Annuler la décision « Refaire la toiture »",
+                    "montant_centimes": 0,
+                    "piece": "0193f0a1-7c00-7000-8000-000000000077",
+                    "remplace": "0193f0a1-7c00-7000-8000-000000014003",
+                    "charges_retirees": [
+                      "0193f0a1-7c00-7000-8000-000000015001"
+                    ]
+                  }
                 }
               }
             }
           }
         },
-        "description": "Le syndic seul. Trois formes : un litige, la fin sans jugement d'un litige, l'annulation d'une telle fin. Une fin se corrige par une nouvelle fin, avec « remplace » (A2). L'identifiant rendu est celui de l'acte inscrit ; pour une annulation, celui de la fin annulée. La fin d'un litige ne s'annonce pas. Un litige mal inscrit se corrige par un second, avec « remplace ». Un appel, une opposition ou un pourvoi est un nouveau litige, qui peut citer celui d'avant. Un litige d'une autre ACP : 404, comme inconnu (C15)."
+        "description": "Le syndic seul. Trois formes : un litige, la fin sans jugement d'un litige, l'annulation d'une telle fin. Une fin se corrige par une nouvelle fin, avec « remplace » (A2). L'identifiant rendu est celui de l'acte inscrit ; pour une annulation, celui de la fin annulée. La fin d'un litige ne s'annonce pas. Un litige mal inscrit se corrige par un second, avec « remplace ». Un appel, une opposition ou un pourvoi est un nouveau litige, qui peut citer celui d'avant. Un litige d'une autre ACP : 404, comme inconnu (C15). Un litige cite les charges déjà validées qui en sont les frais, avec « charges », à l'inscription ou en remplaçant un premier. Une charge n'a qu'un litige à la fois, sauf un recours qui cite le premier ; deux gestes au même moment : le second est refusé. Si le litige est déjà jugé, les parts se corrigent aussitôt : les comptes ouverts se recalculent, et un exercice clos reçoit une écriture corrective (C14, C19). La réponse n'en dit rien."
       },
       "get": {
         "operationId": "get_acps_acp_litiges",
@@ -12961,6 +13100,9 @@
                           "issue": "en_cours",
                           "pieces": [
                             "0193f0a1-7c00-7000-8000-000000000077"
+                          ],
+                          "charges": [
+                            "0193f0a1-7c00-7000-8000-000000015001"
                           ]
                         }
                       ]
@@ -13101,7 +13243,7 @@
             "$ref": "#/components/parameters/Limite"
           }
         ],
-        "description": "La partie adverse d'un litige ne reçoit ni pièce, ni marque « sans pièce », ni trace d'avertissement, sur le litige, sa fin ou son jugement. Cela vaut à toute date de lecture, et sous tous ses titres : le droit se juge au moment de la lecture. Sa réponse a la même forme, que ces éléments existent ou non (C15)."
+        "description": "La partie adverse d'un litige ne reçoit ni pièce, ni charge liée, ni marque « sans pièce », ni trace d'avertissement, sur le litige, sa fin ou son jugement. Cela vaut à toute date de lecture, et sous tous ses titres : le droit se juge au moment de la lecture. Sa réponse a la même forme, que ces éléments existent ou non (C15)."
       }
     },
     "/api/v1/acps/{acp}/budgets": {
@@ -14260,6 +14402,17 @@
                       "regle": "C19",
                       "champ": "centimes"
                     }
+                  },
+                  "litige_inconnu": {
+                    "summary": "Un litige inconnu, d'une autre ACP, ou que ce titre ne lit pas",
+                    "value": {
+                      "code": "regle_non_respectee",
+                      "raison": "litige_inconnu",
+                      "message": "Ce litige n'est pas dans cette ACP.",
+                      "action": "Encodez la facture sans litige : le syndic peut la lier ensuite.",
+                      "regle": "C14",
+                      "champ": "litige"
+                    }
                   }
                 }
               }
@@ -14363,152 +14516,457 @@
                 "schema": {
                   "$ref": "#/components/schemas/PageCharge"
                 },
-                "example": {
-                  "elements": [
-                    {
-                      "identifiant": "0193f0a1-7c00-7000-8000-000000000018",
-                      "etat": "brouillon",
-                      "libelle": "Facture de nettoyage",
-                      "centimes": 10001,
-                      "fonds": "roulement",
-                      "date": "2027-02-01",
-                      "exercice": 2027,
-                      "periode_debut": "2027-01-01",
-                      "periode_fin": "2027-01-31",
-                      "fournisseur": {
-                        "nom": "Nettoyage Exemple",
-                        "numero_entreprise": "0123.456.749"
-                      },
-                      "iban": "BE68539007547034",
-                      "cle": "quotites",
-                      "fondement": {
-                        "nature": "budget",
-                        "reference": "0193f0a1-7c00-7000-8000-000000000016"
-                      },
-                      "nature": "ordinaire",
-                      "contrat": "0193f0a1-7c00-7000-8000-000000000017",
-                      "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                      "iban_change": false,
-                      "concerne_le_syndic": false,
-                      "parts": [
+                "examples": {
+                  "brouillon": {
+                    "summary": "Une facture à valider",
+                    "value": {
+                      "elements": [
                         {
-                          "lot": "A1",
-                          "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000000018",
+                          "etat": "brouillon",
                           "libelle": "Facture de nettoyage",
+                          "centimes": 10001,
+                          "fonds": "roulement",
                           "date": "2027-02-01",
+                          "exercice": 2027,
                           "periode_debut": "2027-01-01",
                           "periode_fin": "2027-01-31",
+                          "fournisseur": {
+                            "nom": "Nettoyage Exemple",
+                            "numero_entreprise": "0123.456.749"
+                          },
+                          "iban": "BE68539007547034",
                           "cle": "quotites",
-                          "centimes": 1601,
-                          "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, plus un centime d'arrondi, soit 16,01 €",
+                          "fondement": {
+                            "nature": "budget",
+                            "reference": "0193f0a1-7c00-7000-8000-000000000016"
+                          },
+                          "nature": "ordinaire",
+                          "contrat": "0193f0a1-7c00-7000-8000-000000000017",
                           "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement",
-                          "nature": "ordinaire"
-                        },
-                        {
-                          "lot": "A2",
-                          "charge": "0193f0a1-7c00-7000-8000-000000000018",
-                          "libelle": "Facture de nettoyage",
-                          "date": "2027-02-01",
-                          "periode_debut": "2027-01-01",
-                          "periode_fin": "2027-01-31",
-                          "cle": "quotites",
-                          "centimes": 1600,
-                          "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
-                          "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement",
-                          "nature": "ordinaire"
-                        },
-                        {
-                          "lot": "B1",
-                          "charge": "0193f0a1-7c00-7000-8000-000000000018",
-                          "libelle": "Facture de nettoyage",
-                          "date": "2027-02-01",
-                          "periode_debut": "2027-01-01",
-                          "periode_fin": "2027-01-31",
-                          "cle": "quotites",
-                          "centimes": 1600,
-                          "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
-                          "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement",
-                          "nature": "ordinaire"
-                        },
-                        {
-                          "lot": "B2",
-                          "charge": "0193f0a1-7c00-7000-8000-000000000018",
-                          "libelle": "Facture de nettoyage",
-                          "date": "2027-02-01",
-                          "periode_debut": "2027-01-01",
-                          "periode_fin": "2027-01-31",
-                          "cle": "quotites",
-                          "centimes": 1600,
-                          "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
-                          "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement",
-                          "nature": "ordinaire"
-                        },
-                        {
-                          "lot": "C1",
-                          "charge": "0193f0a1-7c00-7000-8000-000000000018",
-                          "libelle": "Facture de nettoyage",
-                          "date": "2027-02-01",
-                          "periode_debut": "2027-01-01",
-                          "periode_fin": "2027-01-31",
-                          "cle": "quotites",
-                          "centimes": 1500,
-                          "calcul": "100,01 € × 150 / 1 000 = 15,0015 €, soit 15,00 €",
-                          "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement",
-                          "nature": "ordinaire"
-                        },
-                        {
-                          "lot": "C2",
-                          "charge": "0193f0a1-7c00-7000-8000-000000000018",
-                          "libelle": "Facture de nettoyage",
-                          "date": "2027-02-01",
-                          "periode_debut": "2027-01-01",
-                          "periode_fin": "2027-01-31",
-                          "cle": "quotites",
-                          "centimes": 1500,
-                          "calcul": "100,01 € × 150 / 1 000 = 15,0015 €, soit 15,00 €",
-                          "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement",
-                          "nature": "ordinaire"
-                        },
-                        {
-                          "lot": "G1",
-                          "charge": "0193f0a1-7c00-7000-8000-000000000018",
-                          "libelle": "Facture de nettoyage",
-                          "date": "2027-02-01",
-                          "periode_debut": "2027-01-01",
-                          "periode_fin": "2027-01-31",
-                          "cle": "quotites",
-                          "centimes": 300,
-                          "calcul": "100,01 € × 30 / 1 000 = 3,0003 €, soit 3,00 €",
-                          "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement",
-                          "nature": "ordinaire"
-                        },
-                        {
-                          "lot": "G2",
-                          "charge": "0193f0a1-7c00-7000-8000-000000000018",
-                          "libelle": "Facture de nettoyage",
-                          "date": "2027-02-01",
-                          "periode_debut": "2027-01-01",
-                          "periode_fin": "2027-01-31",
-                          "cle": "quotites",
-                          "centimes": 300,
-                          "calcul": "100,01 € × 30 / 1 000 = 3,0003 €, soit 3,00 €",
-                          "piece": "0193f0a1-7c00-7000-8000-000000000058",
-                          "fonds": "roulement",
-                          "nature": "ordinaire"
+                          "iban_change": false,
+                          "concerne_le_syndic": false,
+                          "parts": [
+                            {
+                              "lot": "A1",
+                              "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                              "libelle": "Facture de nettoyage",
+                              "date": "2027-02-01",
+                              "periode_debut": "2027-01-01",
+                              "periode_fin": "2027-01-31",
+                              "cle": "quotites",
+                              "centimes": 1601,
+                              "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, plus un centime d'arrondi, soit 16,01 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000000058",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "A2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                              "libelle": "Facture de nettoyage",
+                              "date": "2027-02-01",
+                              "periode_debut": "2027-01-01",
+                              "periode_fin": "2027-01-31",
+                              "cle": "quotites",
+                              "centimes": 1600,
+                              "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000000058",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "B1",
+                              "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                              "libelle": "Facture de nettoyage",
+                              "date": "2027-02-01",
+                              "periode_debut": "2027-01-01",
+                              "periode_fin": "2027-01-31",
+                              "cle": "quotites",
+                              "centimes": 1600,
+                              "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000000058",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "B2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                              "libelle": "Facture de nettoyage",
+                              "date": "2027-02-01",
+                              "periode_debut": "2027-01-01",
+                              "periode_fin": "2027-01-31",
+                              "cle": "quotites",
+                              "centimes": 1600,
+                              "calcul": "100,01 € × 160 / 1 000 = 16,0016 €, soit 16,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000000058",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "C1",
+                              "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                              "libelle": "Facture de nettoyage",
+                              "date": "2027-02-01",
+                              "periode_debut": "2027-01-01",
+                              "periode_fin": "2027-01-31",
+                              "cle": "quotites",
+                              "centimes": 1500,
+                              "calcul": "100,01 € × 150 / 1 000 = 15,0015 €, soit 15,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000000058",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "C2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                              "libelle": "Facture de nettoyage",
+                              "date": "2027-02-01",
+                              "periode_debut": "2027-01-01",
+                              "periode_fin": "2027-01-31",
+                              "cle": "quotites",
+                              "centimes": 1500,
+                              "calcul": "100,01 € × 150 / 1 000 = 15,0015 €, soit 15,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000000058",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "G1",
+                              "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                              "libelle": "Facture de nettoyage",
+                              "date": "2027-02-01",
+                              "periode_debut": "2027-01-01",
+                              "periode_fin": "2027-01-31",
+                              "cle": "quotites",
+                              "centimes": 300,
+                              "calcul": "100,01 € × 30 / 1 000 = 3,0003 €, soit 3,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000000058",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "G2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000000018",
+                              "libelle": "Facture de nettoyage",
+                              "date": "2027-02-01",
+                              "periode_debut": "2027-01-01",
+                              "periode_fin": "2027-01-31",
+                              "cle": "quotites",
+                              "centimes": 300,
+                              "calcul": "100,01 € × 30 / 1 000 = 3,0003 €, soit 3,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000000058",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            }
+                          ],
+                          "par_moi": true,
+                          "iban_nouveau": true
                         }
                       ],
-                      "par_moi": true,
-                      "iban_nouveau": true
+                      "suivant": "curseur-opaque"
                     }
-                  ],
-                  "suivant": "curseur-opaque"
+                  },
+                  "litige_lie": {
+                    "summary": "Autre cas : des honoraires liés à un litige, lus par Paul, du conseil",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000015001",
+                          "etat": "payee",
+                          "libelle": "Honoraires",
+                          "centimes": 100000,
+                          "fonds": "roulement",
+                          "date": "2027-05-03",
+                          "exercice": 2027,
+                          "fournisseur": {
+                            "nom": "Cabinet Exemple"
+                          },
+                          "litige": "0193f0a1-7c00-7000-8000-000000014003",
+                          "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                          "iban": "BE68539007547034",
+                          "cle": "quotites",
+                          "fondement": {
+                            "nature": "budget",
+                            "reference": "0193f0a1-7c00-7000-8000-000000000016"
+                          },
+                          "nature": "ordinaire",
+                          "iban_change": false,
+                          "concerne_le_syndic": false,
+                          "parts": [
+                            {
+                              "lot": "A1",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 16000,
+                              "calcul": "1 000,00 € × 160 / 1 000 = 160,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "A2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 16000,
+                              "calcul": "1 000,00 € × 160 / 1 000 = 160,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "B1",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 16000,
+                              "calcul": "1 000,00 € × 160 / 1 000 = 160,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "B2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 16000,
+                              "calcul": "1 000,00 € × 160 / 1 000 = 160,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "C1",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 15000,
+                              "calcul": "1 000,00 € × 150 / 1 000 = 150,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "C2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 15000,
+                              "calcul": "1 000,00 € × 150 / 1 000 = 150,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "G1",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 3000,
+                              "calcul": "1 000,00 € × 30 / 1 000 = 30,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "G2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 3000,
+                              "calcul": "1 000,00 € × 30 / 1 000 = 30,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            }
+                          ],
+                          "par_moi": false
+                        }
+                      ]
+                    }
+                  },
+                  "partie_adverse": {
+                    "summary": "La même charge, lue par Nadia, partie adverse : son montant, sa part, et rien du lien",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000015001",
+                          "etat": "payee",
+                          "libelle": "Honoraires",
+                          "centimes": 100000,
+                          "fonds": "roulement",
+                          "date": "2027-05-03",
+                          "exercice": 2027,
+                          "fournisseur": {
+                            "nom": "Cabinet Exemple"
+                          },
+                          "piece_reservee": true,
+                          "cle": "quotites",
+                          "fondement": {
+                            "nature": "budget",
+                            "reference": "0193f0a1-7c00-7000-8000-000000000016"
+                          },
+                          "nature": "ordinaire",
+                          "iban_change": false,
+                          "concerne_le_syndic": false,
+                          "parts": [
+                            {
+                              "lot": "A2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 16000,
+                              "calcul": "1 000,00 € × 160 / 1 000 = 160,00 €",
+                              "piece_reservee": true,
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            }
+                          ],
+                          "par_moi": false
+                        }
+                      ]
+                    }
+                  },
+                  "comptable_externe": {
+                    "summary": "La même charge, lue par le comptable externe : il ouvre la facture, sans lire le lien",
+                    "value": {
+                      "elements": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000015001",
+                          "etat": "payee",
+                          "libelle": "Honoraires",
+                          "centimes": 100000,
+                          "fonds": "roulement",
+                          "date": "2027-05-03",
+                          "exercice": 2027,
+                          "fournisseur": {
+                            "nom": "Cabinet Exemple"
+                          },
+                          "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                          "iban": "BE68539007547034",
+                          "cle": "quotites",
+                          "fondement": {
+                            "nature": "budget",
+                            "reference": "0193f0a1-7c00-7000-8000-000000000016"
+                          },
+                          "nature": "ordinaire",
+                          "iban_change": false,
+                          "concerne_le_syndic": false,
+                          "parts": [
+                            {
+                              "lot": "A1",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 16000,
+                              "calcul": "1 000,00 € × 160 / 1 000 = 160,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "A2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 16000,
+                              "calcul": "1 000,00 € × 160 / 1 000 = 160,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "B1",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 16000,
+                              "calcul": "1 000,00 € × 160 / 1 000 = 160,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "B2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 16000,
+                              "calcul": "1 000,00 € × 160 / 1 000 = 160,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "C1",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 15000,
+                              "calcul": "1 000,00 € × 150 / 1 000 = 150,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "C2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 15000,
+                              "calcul": "1 000,00 € × 150 / 1 000 = 150,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "G1",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 3000,
+                              "calcul": "1 000,00 € × 30 / 1 000 = 30,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            },
+                            {
+                              "lot": "G2",
+                              "charge": "0193f0a1-7c00-7000-8000-000000015001",
+                              "libelle": "Honoraires",
+                              "date": "2027-05-03",
+                              "cle": "quotites",
+                              "centimes": 3000,
+                              "calcul": "1 000,00 € × 30 / 1 000 = 30,00 €",
+                              "piece": "0193f0a1-7c00-7000-8000-000000015002",
+                              "fonds": "roulement",
+                              "nature": "ordinaire"
+                            }
+                          ],
+                          "par_moi": false
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -14589,7 +15047,8 @@
           {
             "$ref": "#/components/parameters/Limite"
           }
-        ]
+        ],
+        "description": "Le lien entre une charge et un litige est caché à la partie adverse, sous tous ses titres, et au comptable externe : ni le lien, ni son changement, ni le nombre de charges liées (T9, C15). Le montant et la part se lisent toujours. Une pièce privée que le titre n'ouvre pas se dit de la même façon pour tous, avec « piece_reservee »."
       }
     },
     "/api/v1/acps/{acp}/charges/{charge}/validation": {
@@ -16242,7 +16701,7 @@
           "Comptes"
         ],
         "summary": "Comprendre ce que je dois",
-        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte pour les charges, avec ses propres paiements et remboursements reçus ensuite. Les pièces citées ne s'ouvrent plus (C8). L'acheteur y voit le roulement appelé à l'entrée. Après une vente, vendeur et acheteur lisent chacun les dates et les procurations retenues pour leur calcul, jamais ce que l'autre doit ou a payé (C8, C13). Si la vente est confirmée après une clôture, les deux lisent aussi les exercices déjà clos, et chacun ses seules lignes d'écriture corrective (C8, C19). La personne remplacée par une correction des premiers titulaires, sans autre titre dans l'ACP, n'y a plus accès : ses paiements et son avoir sont dans « /moi/donnees » (C8).",
+        "description": "L'ancien copropriétaire le lit aussi, avec son titre clos : son seul décompte, arrêté au jour de l'acte pour les charges, avec ses propres paiements et remboursements reçus ensuite. Les pièces citées ne s'ouvrent plus (C8). L'acheteur y voit le roulement appelé à l'entrée. Après une vente, vendeur et acheteur lisent chacun les dates et les procurations retenues pour leur calcul, jamais ce que l'autre doit ou a payé (C8, C13). Si la vente est confirmée après une clôture, les deux lisent aussi les exercices déjà clos, et chacun ses seules lignes d'écriture corrective (C8, C19). La personne remplacée par une correction des premiers titulaires, sans autre titre dans l'ACP, n'y a plus accès : ses paiements et son avoir sont dans « /moi/donnees » (C8). Après un procès, la partie adverse lit ses lignes d'écriture corrective, sans leur origine ni les charges liées (C15).",
         "x-exigences": [
           "FR-016",
           "FR-031",
@@ -17384,6 +17843,92 @@
                           "piece": "0193f0a1-7c00-7000-8000-000000000058",
                           "fonds": "roulement",
                           "nature": "ordinaire"
+                        }
+                      ]
+                    }
+                  },
+                  "partie_adverse": {
+                    "summary": "Autre cas : le juge a donné raison à Nadia après la clôture de 2027. 160,00 € lui sont rendus",
+                    "value": {
+                      "lots": [
+                        "A2"
+                      ],
+                      "depart_centimes": -2500,
+                      "depart_le": "2027-01-01",
+                      "depart_pieces": [
+                        "0193f0a1-7c00-7000-8000-000000000083"
+                      ],
+                      "solde_centimes": 13500,
+                      "appels": [],
+                      "paiements": [],
+                      "parts": [],
+                      "ecritures_correctives": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000015004",
+                          "le": "2028-05-04T10:00:00+02:00",
+                          "exercice": 2027,
+                          "inscrite_dans": 2028,
+                          "erreur": "issue_d_un_proces",
+                          "lignes": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000002",
+                              "lot": "A2",
+                              "centimes": 16000,
+                              "calcul": "160,00 € - 0,00 € = 160,00 €"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "litige_lie": {
+                    "summary": "Autre cas : le même jugement, chez Paul. Sa ligne cite le jugement et la charge",
+                    "value": {
+                      "lots": [
+                        "B1"
+                      ],
+                      "depart_centimes": 0,
+                      "depart_le": "2027-01-01",
+                      "depart_pieces": [
+                        "0193f0a1-7c00-7000-8000-000000000083"
+                      ],
+                      "sommes_sans_appel": [
+                        {
+                          "dette": "ecriture_corrective",
+                          "lot": "B1",
+                          "exercice": 2027,
+                          "ecriture": "0193f0a1-7c00-7000-8000-000000015004",
+                          "centimes": 3048,
+                          "reste_centimes": 3048,
+                          "iban": "BE71096123456769",
+                          "communication": "+++000/0004/03154+++",
+                          "compte_inscrit_le": "2027-01-05",
+                          "beneficiaire": "Association des copropriétaires, rue des Tilleuls 1, 1000 Bruxelles"
+                        }
+                      ],
+                      "solde_centimes": -3048,
+                      "appels": [],
+                      "paiements": [],
+                      "parts": [],
+                      "ecritures_correctives": [
+                        {
+                          "identifiant": "0193f0a1-7c00-7000-8000-000000015004",
+                          "le": "2028-05-04T10:00:00+02:00",
+                          "exercice": 2027,
+                          "inscrite_dans": 2028,
+                          "erreur": "issue_d_un_proces",
+                          "origine": "0193f0a1-7c00-7000-8000-000000013004",
+                          "charges": [
+                            "0193f0a1-7c00-7000-8000-000000015001"
+                          ],
+                          "lignes": [
+                            {
+                              "personne": "0193f0a1-7c00-7000-8000-000000000032",
+                              "lot": "B1",
+                              "centimes": -3048,
+                              "calcul": "160,00 € - 190,48 € = -30,48 €"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -18902,7 +19447,7 @@
             "$ref": "#/components/parameters/Limite"
           }
         ],
-        "description": "Entre la fin d'un exercice et sa clôture, deux exercices sont ouverts : l'adresse dit lequel on lit (C20). « apres » et « limite » ne portent que sur « mouvements » : les totaux et les soldes sont toujours ceux de l'année entière. L'export, lui, est entier."
+        "description": "Entre la fin d'un exercice et sa clôture, deux exercices sont ouverts : l'adresse dit lequel on lit (C20). « apres » et « limite » ne portent que sur « mouvements » : les totaux et les soldes sont toujours ceux de l'année entière. L'export, lui, est entier, sans rien montrer de plus que cette lecture : ni lien avec un litige, ni pièce privée, à qui ils sont cachés (C15)."
       }
     },
     "/api/v1/acps/{acp}/exercices/{exercice}/rapports": {
@@ -19827,23 +20372,13 @@
                 },
                 "examples": {
                   "titre_insuffisant": {
-                    "summary": "Le titre ne permet pas cette lecture",
+                    "summary": "Un titre qui n'ouvre aucune pièce",
                     "value": {
                       "code": "titre_insuffisant",
                       "raison": "titre_insuffisant",
                       "message": "Votre titre ne permet pas de lire les pièces de gestion.",
                       "action": "Demandez au syndic ce qu'il vous faut.",
                       "regle": "T9"
-                    }
-                  },
-                  "iban_reserve": {
-                    "summary": "Le commissaire ouvre la pièce d'un avoir rendu, quel que soit le compte",
-                    "value": {
-                      "code": "titre_insuffisant",
-                      "raison": "iban_reserve",
-                      "message": "Cette pièce est réservée au syndic et à la personne remboursée. Vous lisez le montant et la date du remboursement.",
-                      "action": "Demandez au syndic ce qu'il vous manque pour contrôler.",
-                      "regle": "C19"
                     }
                   },
                   "lecture_finie": {
@@ -19926,7 +20461,7 @@
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ],
-        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5). La personne appelée à valider un acte de base lit aussi sa pièce : celle qu'une administratrice a déposée à cette fin, si elle n'a ni envoyé ni corrigé ce brouillon, et tant que l'acte attend encore sa validation. Chaque lecture laisse une trace (S1, B2). Une pièce de nature « remboursement » s'ouvre pour qui peut rembourser un avoir et, une fois l'avoir rendu, pour la personne remboursée, tant qu'elle a un titre. Tout autre lecteur des comptes, conseil, commissaire et comptable externe compris, reçoit « iban_reserve », quel que soit le compte. Pour toute autre personne : 404, comme une pièce inconnue (C19, T9). Avant de rendre le fichier, le serveur compare son empreinte à celle gardée au dépôt : différente, il n'en rend rien (A1). Un syndic sortant ouvre les pièces de sa passation jusqu'au quatre-vingt-dixième jour, et aucune ensuite, même par un lien direct (M3). Une pièce faite pour un litige, demandée par sa partie adverse : 404, comme une pièce inconnue. Une pièce déjà commune s'ouvre pour tous (C15)."
+        "description": "L'administratrice lit les pièces qu'elle a déposées et la seule pièce à confirmer : PV signé ou acte de vente (S1). Le contenu d'une pièce retirée ne s'ouvre plus, pour personne : 404 (A1, S5). La personne appelée à valider un acte de base lit aussi sa pièce : celle qu'une administratrice a déposée à cette fin, si elle n'a ni envoyé ni corrigé ce brouillon, et tant que l'acte attend encore sa validation. Chaque lecture laisse une trace (S1, B2). Une pièce de nature « remboursement » s'ouvre pour qui peut rembourser un avoir et, une fois l'avoir rendu, pour la personne remboursée, tant qu'elle a un titre. Toute pièce privée que le titre n'ouvre pas : 404, comme une pièce inconnue, sans dire pourquoi, au conseil, au commissaire et au comptable externe aussi (C15, C19, T9). Un titre qui n'ouvre aucune pièce : 403, avant de chercher la pièce. Avant de rendre le fichier, le serveur compare son empreinte à celle gardée au dépôt : différente, il n'en rend rien (A1). Un syndic sortant ouvre les pièces de sa passation jusqu'au quatre-vingt-dixième jour, et aucune ensuite, même par un lien direct (M3). De même pour une pièce faite pour un litige, demandée par sa partie adverse. Le comptable externe ouvre la facture d'un procès, sauf s'il est cette partie adverse, jamais la correspondance avec l'avocat (T9). Une pièce déjà commune s'ouvre pour tous (C15)."
       }
     },
     "/api/v1/acps/{acp}/preuve": {
@@ -21236,6 +21771,133 @@
                         }
                       ]
                     }
+                  },
+                  "deces": {
+                    "summary": "Autre cas : Bruno est décédé. Claire, nouvelle syndic, lit ce qui se trouve au dossier",
+                    "value": {
+                      "identifiant": "0193f0a1-7c00-7000-8000-000000000028",
+                      "remise_attendue": false,
+                      "destinataire": {
+                        "personne": "0193f0a1-7c00-7000-8000-000000000034",
+                        "nom": "Claire Exemple"
+                      },
+                      "en_retard": false,
+                      "etat": "ouverte",
+                      "elements": [
+                        {
+                          "element": "statuts",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000072",
+                              "nom": "acte-de-base.pdf",
+                              "nature": "statuts"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "reglement_ordre_interieur",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000057",
+                              "nom": "reglement-interieur.pdf",
+                              "nature": "reglement_ordre_interieur"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "proces_verbaux",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000025",
+                              "nom": "pv-2027-03-12.pdf",
+                              "nature": "proces_verbal"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "registre_des_decisions",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000086",
+                              "nom": "registre-des-decisions.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "comptes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "releves_bancaires",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000083",
+                              "nom": "releves-bancaires-2027.pdf",
+                              "nature": "releve_bancaire"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "contrats",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000073",
+                              "nom": "contrat-nettoyage.pdf",
+                              "nature": "contrat"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "assurances",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000088",
+                              "nom": "assurance-immeuble.pdf",
+                              "nature": "assurance"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "sinistres",
+                          "pieces": []
+                        },
+                        {
+                          "element": "litiges",
+                          "pieces": []
+                        },
+                        {
+                          "element": "participants",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000089",
+                              "nom": "liste-des-participants.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        },
+                        {
+                          "element": "affectation_des_sommes",
+                          "pieces": [
+                            {
+                              "piece": "0193f0a1-7c00-7000-8000-000000000087",
+                              "nom": "comptes-2027.pdf",
+                              "nature": "autre"
+                            }
+                          ]
+                        }
+                      ],
+                      "manquants": [
+                        "sinistres",
+                        "litiges"
+                      ]
+                    }
                   }
                 }
               }
@@ -21323,7 +21985,7 @@
             "$ref": "#/components/parameters/TitreIdFacultatif"
           }
         ],
-        "description": "L'identifiant se lit dans « /acps/{acp} » pour l'ACP, dans « /moi » pour le syndic sortant. Le syndic sortant lit la passation entière jusqu'au quatre-vingt-dixième jour après son dernier jour, puis seulement la sorte de ce qui manque et la date limite. Un successeur n'y change rien. La remise déclarée ferme la lecture du dossier. Incomplète, elle laisse lire la sorte de ce qui manque encore, jusqu'à la remise complète. Ensuite, il ne lit plus rien à ce titre (T3, M3, M6)."
+        "description": "L'identifiant se lit dans « /acps/{acp} » pour l'ACP, dans « /moi » pour le syndic sortant. Le syndic sortant lit la passation entière jusqu'au quatre-vingt-dixième jour après son dernier jour, puis seulement la sorte de ce qui manque et la date limite. Un successeur n'y change rien. La remise déclarée ferme la lecture du dossier. Incomplète, elle laisse lire la sorte de ce qui manque encore, jusqu'à la remise complète. Ensuite, il ne lit plus rien à ce titre (T3, M3, M6). Le départ du représentant d'une société ouvre une passation pour lui. Après un décès ou une dissolution, la passation s'ouvre aussi : seul qui reçoit le dossier la lit, et aucune remise n'est attendue."
       }
     },
     "/api/v1/acps/{acp}/passations/{passation}/remise": {
@@ -21898,7 +22560,7 @@
             }
           }
         },
-        "description": "Si un élément n'a ni pièce ni explication, un avertissement les nomme d'abord. La personne complète, ou déclare quand même : la remise garde la liste de ce qui manque, dans « manquants » (M6). La remise reste ouverte au syndic sortant jusqu'à ce qu'elle soit complète, même après trente jours et même si le suivant est en fonction, que son mandat soit échu, révoqué ou terminé par une démission (M3). Un élément sans pièce se remet avec une explication : la remise est donc toujours possible. Une personne sortante ne dépose aucune pièce : « pieces » ne cite que des pièces déjà dans l'ACP et qu'elle peut lire. Toute autre reçoit le refus d'une pièce inconnue. À partir du quatre-vingt-onzième jour, elle n'en lit plus aucune : elle explique, puis déclare. Une remise incomplète se complète par cette même route : la lecture du dossier est fermée, il explique ce qui manque encore, et la remise garde le jour de sa déclaration. Une explication donnée ne se remplace pas : un élément qui ne manque plus est refusé, « etat_change », et rien n'est inscrit. Ni l'avertissement ni cet ajout ne rouvrent la lecture. Reconduite, elle n'a plus rien à déclarer, « passation_fermee » (M3, M6)."
+        "description": "Si un élément n'a ni pièce ni explication, un avertissement les nomme d'abord. La personne complète, ou déclare quand même : la remise garde la liste de ce qui manque, dans « manquants » (M6). La remise reste ouverte au syndic sortant jusqu'à ce qu'elle soit complète, même après trente jours et même si le suivant est en fonction, que son mandat soit échu, révoqué ou terminé par une démission (M3). Un élément sans pièce se remet avec une explication : la remise est donc toujours possible. Une personne sortante ne dépose aucune pièce : « pieces » ne cite que des pièces déjà dans l'ACP et qu'elle peut lire. Toute autre reçoit le refus d'une pièce inconnue. À partir du quatre-vingt-onzième jour, elle n'en lit plus aucune : elle explique, puis déclare. Une remise incomplète se complète par cette même route : la lecture du dossier est fermée, il explique ce qui manque encore, et la remise garde le jour de sa déclaration. Une explication donnée ne se remplace pas : un élément qui ne manque plus est refusé, « etat_change », et rien n'est inscrit. Ni l'avertissement ni cet ajout ne rouvrent la lecture. Reconduite, elle n'a plus rien à déclarer, « passation_fermee » (M3, M6). Après un décès ou une dissolution, personne n'a de remise à déclarer (M3)."
       }
     },
     "/api/v1/acps/{acp}/ventes": {
@@ -24356,7 +25018,6 @@
             "compte_ouvert",
             "dossier_a_remettre",
             "fiche_effacee",
-            "iban_reserve",
             "mandataire_de_lot",
             "remboursement_prive",
             "titre_en_cours"
@@ -24373,6 +25034,10 @@
             "avant_la_reprise",
             "champ",
             "champ_invalide",
+            "charge_deja_liee",
+            "charge_inconnue",
+            "charge_pas_liee",
+            "charge_pas_validee",
             "cle_deja_servie",
             "cle_vide",
             "constat_absent",
@@ -24394,6 +25059,7 @@
             "homonymes",
             "jamais_inscrite",
             "jour_a_venir",
+            "litige_inconnu",
             "litige_termine",
             "lot_deja_detenu",
             "lot_ne_d_une_correction",
@@ -24498,7 +25164,7 @@
               "a_confirmer"
             ],
             "example": "valide",
-            "description": "« a_confirmer » : une fin de mandat préparée. Rien n'est clos tant qu'une autre administratrice n'a pas confirmé (T10)."
+            "description": "« a_confirmer » : la fin d'un titre de syndic, préparée. Rien n'est clos tant qu'une autre administratrice n'a pas confirmé (T10)."
           },
           "valide_le": {
             "type": "string",
@@ -24689,7 +25355,8 @@
           "fin": {
             "type": "string",
             "example": "2028-03-31",
-            "format": "date"
+            "format": "date",
+            "description": "Le dernier jour du titre, compté en entier. Absent d'un titre clos avant son premier jour : il n'a pas commencé (T10)."
           },
           "fin_votee": {
             "type": "string",
@@ -24789,11 +25456,18 @@
               "revocation",
               "demission",
               "deces",
+              "dissolution",
               "fin_de_fonction",
               "erreur_de_saisie"
             ],
             "example": "fin_de_fonction",
             "description": "Pourquoi un titre a été clos. Montré à la personne, au syndic, au conseil et à l'administratrice. Absent pour tout autre lecteur, et tant que le titre n'est pas clos."
+          },
+          "jour_dit": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-03-12",
+            "description": "Pour un titre de syndic clos avant son terme : le jour dit par la pièce, gardé à côté de « fin », le dernier jour du titre. Lu par qui lit « motif_de_fin ». Absent si la pièce ne dit aucun jour (T10)."
           },
           "a_inscrire": {
             "type": "array",
@@ -24806,7 +25480,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000028",
-            "description": "La passation que ce syndic doit remettre. Son titre clos reste visible dans « /moi » tant que la remise n'est pas complète, sans limite de temps. Absente une fois la remise complète, ou si la même personne reprend un titre de syndic de l'ACP (M3, M6)."
+            "description": "La passation que ce syndic doit remettre. Son titre clos reste visible dans « /moi » tant que la remise n'est pas complète, sans limite de temps. Pour une société, c'est la personne qui la représentait qui remet, même si la société reste syndic. Absente une fois la remise complète, si aucune remise n'est attendue après un décès ou une dissolution, ou si la même personne reprend un titre de syndic de l'ACP (M3, M6)."
           },
           "preuves_manquantes": {
             "type": "array",
@@ -25870,8 +26544,7 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "motif",
-          "effet"
+          "motif"
         ],
         "properties": {
           "motif": {
@@ -25880,35 +26553,36 @@
               "revocation",
               "demission",
               "deces",
+              "dissolution",
               "fin_de_fonction",
               "erreur_de_saisie"
             ],
-            "example": "revocation",
-            "description": "« erreur_de_saisie » : le titre était mal inscrit. Le bon s'inscrit ensuite, les actes faits sous l'ancien restent, et aucune passation ne s'ouvre (A1, T10)."
+            "example": "demission",
+            "description": "« dissolution » : celle de la société syndic. « fin_de_fonction » : pour une société syndic, son représentant quitte cette fonction ; son titre se clôt, même si la société reste syndic avec une autre personne (T8, M3). « erreur_de_saisie » : le titre était mal inscrit. Le bon s'inscrit ensuite, les actes faits sous l'ancien restent, et aucune passation ne s'ouvre (A1, T10)."
           },
           "effet": {
             "type": "string",
             "example": "2027-03-31",
             "format": "date",
-            "description": "Le jour voté, ou le dernier jour du titre. Fin de mandat préparée : le mandat finit le jour de la confirmation, compté en entier, ou ce jour-ci s'il vient plus tard. Rien n'est rétroactif (T10)."
+            "description": "Fin d'un titre de syndic : le jour dit par la pièce, gardé à côté du dernier jour. Le jour voté, celui que fixe le jugement, celui où la démission prend effet, celui du décès ou de la dissolution. Facultatif : absent si la pièce ne dit aucun jour, et toujours pour « erreur_de_saisie ». Tout autre titre : son dernier jour, exigé (T10)."
           },
           "piece": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000020",
-            "description": "Exigée, sauf quand le syndic retire sa propre délégation. Pour « erreur_de_saisie » : ce qui montre la bonne saisie. Fin de mandat préparée : le PV signé."
+            "description": "Exigée, sauf quand le syndic retire sa propre délégation. Pour « erreur_de_saisie » : ce qui montre la bonne saisie. Pour une révocation par l'assemblée : le PV signé. Jamais avec « a_confirmer » : qui confirme ne la renvoie pas."
           },
           "preparer": {
             "type": "boolean",
             "const": true,
             "example": true,
-            "description": "Prépare la fin du mandat d'un syndic, révoqué par une décision « sans quorum » ou « adoptée selon le PV », une fois le PV signé déposé. Le mandat continue tant qu'une autre administratrice n'a pas confirmé, avec « a_confirmer » (T10). Sans ce champ, une telle révocation est refusée, « titre_par_une_seule_personne ». Refusé, « sans_decision », si aucune décision de cette sorte ne révoque ce syndic. Une nouvelle préparation remplace celle qui attend."
+            "description": "Prépare la fin d'un titre de syndic avant son dernier jour, quel que soit le motif. Le mandat continue tant qu'une autre administratrice n'a pas confirmé, avec « a_confirmer » (T10). Sans ce champ, la fin d'un titre de syndic est refusée, « titre_par_une_seule_personne ». Une révocation par l'assemblée est refusée, « sans_decision », si aucune décision ne révoque ce syndic. Une fin préparée ne se retouche pas : une nouvelle préparation remplace celle qui attend."
           },
           "a_confirmer": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000014001",
-            "description": "La fin de mandat préparée que cette demande confirme. Motif, jour et pièce sont les siens : s'ils ont changé, « etat_change »."
+            "description": "La fin préparée que cette demande confirme, avec son motif. Le jour et la pièce sont les siens et ne se renvoient pas. Remplacée entre-temps : « etat_change »."
           },
           "avertissement_lu": {
             "allOf": [
@@ -25919,13 +26593,99 @@
             "description": "L'« empreinte » de l'avertissement que la personne vient de lire. À renvoyer pour continuer après « avertissement_a_lire ». Le serveur la recalcule au moment d'inscrire : si un fait montré ou la demande a changé, rien n'est inscrit et l'avertissement revient. Elle ne passe aucun refus. Ignorée s'il n'y a rien à lire."
           }
         },
-        "description": "Clore un titre, préparer la fin du mandat d'un syndic en place, ou la confirmer (T10).",
-        "not": {
-          "required": [
-            "a_confirmer",
-            "preparer"
-          ]
-        }
+        "description": "Clore un titre, préparer la fin d'un titre de syndic, ou la confirmer (T10). Sans « preparer » ni « a_confirmer », le titre se clôt en un geste : « effet » et la pièce se donnent. Un titre de syndic ne se clôt jamais ainsi.",
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "a_confirmer"
+              ]
+            },
+            "then": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "preparer"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "piece"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "effet"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "preparer"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "a_confirmer"
+                    ]
+                  }
+                ]
+              }
+            },
+            "then": {
+              "required": [
+                "effet"
+              ],
+              "properties": {
+                "motif": {
+                  "not": {
+                    "const": "dissolution"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "preparer"
+              ]
+            },
+            "then": {
+              "required": [
+                "piece"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "preparer",
+                "motif"
+              ],
+              "properties": {
+                "motif": {
+                  "const": "erreur_de_saisie"
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "effet"
+                ]
+              }
+            }
+          }
+        ]
       },
       "DelegationDemande": {
         "type": "object",
@@ -28829,15 +29589,53 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000015",
-            "description": "Le litige mal inscrit que celui-ci corrige, sur la partie adverse par exemple (A2). Les deux restent visibles, seul le second a un effet. La fin, les jugements, les pièces et les frais du premier se lisent avec lui. Un litige déjà remplacé : 409 « etat_change »."
+            "description": "Le litige mal inscrit que celui-ci corrige, sur la partie adverse par exemple (A2). Les deux restent visibles, seul le second a un effet. La fin, les jugements et les pièces du premier se lisent avec lui, et l'issue de ces jugements vaut pour lui. Il reprend toutes les charges liées au premier, sauf « charges_retirees ». Un litige déjà remplacé : 409 « etat_change »."
           },
           "litige_d_avant": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000015",
-            "description": "Facultatif : le litige que cet appel, cette opposition ou ce pourvoi poursuit. La dernière issue vaut alors pour les parts des deux (C14). Déjà remplacé : 409 « etat_change ». Le litige corrigé lui-même, ou un recours qui en vient : 422 « champ_invalide »."
+            "description": "Facultatif : le litige que cet appel, cette opposition ou ce pourvoi poursuit. La dernière issue vaut alors pour les parts des deux (C14). Déjà remplacé : 409 « etat_change ». Le litige corrigé lui-même, ou un recours qui en vient : 422 « champ_invalide ». Une charge liée au premier peut l'être aussi à ce recours."
+          },
+          "charges": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 200,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-000000015001"
+            },
+            "description": "Les charges déjà validées qui sont des frais de ce litige, payées ou non, dans un exercice ouvert ou clos. Elles ne changent pas : seules leurs parts suivent l'issue. Une note de crédit suit la charge qu'elle corrige, sans se citer. Un brouillon, une charge annulée, inconnue ou déjà liée à un autre litige : refus, et rien ne s'inscrit (C14)."
+          },
+          "charges_retirees": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 200,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-000000015001"
+            },
+            "description": "Avec « remplace » : les charges du premier litige que le second ne reprend pas. Elles restent telles qu'elles ont été validées, et ne suivent plus ce litige (C14)."
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "charges_retirees"
+              ]
+            },
+            "then": {
+              "required": [
+                "remplace"
+              ]
+            }
+          }
+        ]
       },
       "Litige": {
         "type": "object",
@@ -28926,6 +29724,15 @@
             },
             "description": "Celles de l'action, et la correspondance avec l'avocat. Absent pour la partie adverse, sous tous ses titres : la réponse a alors la même forme, qu'une pièce existe ou non, et rien ne le dit (C15)."
           },
+          "charges": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-000000015001"
+            },
+            "description": "Les charges qui en sont les frais, qu'elles le citent ou qu'il les cite (C14). Absent s'il n'y en a pas, et d'un litige remplacé. Absent pour la partie adverse, sous tous ses titres : ni liste, ni nombre, ni changement (C15)."
+          },
           "avertissements": {
             "type": "array",
             "items": {
@@ -28947,7 +29754,7 @@
               "remplace"
             ],
             "example": "en_vigueur",
-            "description": "« remplace » : mal inscrit, un autre le corrige (A2). Il n'a plus d'effet : son issue, sa fin, ses jugements et ses pièces se lisent avec celui qui le remplace, et sont absents ici (C15)."
+            "description": "« remplace » : mal inscrit, un autre le corrige (A2). Il n'a plus d'effet : son issue, sa fin, ses jugements, ses pièces et ses charges se lisent avec celui qui le remplace, et sont absents ici (C15)."
           },
           "remplace_par": {
             "type": "string",
@@ -28964,6 +29771,7 @@
         },
         "x-partie-adverse": [
           "avertissements",
+          "charges",
           "mentions",
           "pieces"
         ],
@@ -29607,7 +30415,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000015",
-            "description": "Le litige dont ce sont les frais. Avant le jugement, chacun y participe. Selon l'issue, une personne dispensée n'en porte aucune part : seules les charges qui citent un litige se corrigent (C14, C19). Si ce litige est corrigé, elle suit celui qui le remplace."
+            "description": "Le litige dont ce sont les frais. Il se cite à l'encodage et ne change plus après la validation ; une charge déjà validée se lie par le litige, avec « charges ». Qui ne lit pas les litiges et en cite un reçoit la réponse d'un litige inconnu, « litige_inconnu » (C14, T9)."
           },
           "piece": {
             "type": "string",
@@ -29686,6 +30494,12 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000058"
           },
+          "piece_reservee": {
+            "type": "boolean",
+            "const": true,
+            "example": true,
+            "description": "Vrai si une pièce existe et que ce titre ne l'ouvre pas, quelle que soit la raison. L'écran dit alors, là où la pièce se lit : « Cette pièce est privée. Votre titre ne l'ouvre pas. » Absent sinon. Jamais avec « piece ». (C15)."
+          },
           "fonds": {
             "type": "string",
             "enum": [
@@ -29708,7 +30522,7 @@
       "Charge": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Un copropriétaire n'y voit ni l'IBAN, ni la part d'un autre.",
+        "description": "Un copropriétaire n'y voit ni l'IBAN, ni la part d'un autre. « x-partie-adverse » et « x-comptable-externe » nomment ce que ces lecteurs ne reçoivent jamais.",
         "required": [
           "identifiant",
           "etat",
@@ -29815,12 +30629,19 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000015",
-            "description": "Le litige dont ce sont les frais. Avant le jugement, chacun y participe. Selon l'issue, une personne dispensée n'en porte aucune part : seules les charges qui citent un litige se corrigent (C14, C19). Si ce litige est corrigé, elle suit celui qui le remplace."
+            "description": "Le litige dont ce sont les frais, que cette charge le cite ou qu'il la cite. Avant le jugement, chacun y participe. Selon l'issue, une personne dispensée n'en porte aucune part : seules les charges liées à un litige se corrigent (C14, C19). Si ce litige est corrigé, elle suit celui qui le remplace, sauf s'il la retire. Avec un recours : le plus récent. Absent pour la partie adverse, sous tous ses titres, et pour le comptable externe : rien ne dit qu'un lien existe ou a changé (T9, C15)."
           },
           "piece": {
             "type": "string",
             "format": "uuid",
-            "example": "0193f0a1-7c00-7000-8000-000000000058"
+            "example": "0193f0a1-7c00-7000-8000-000000000058",
+            "description": "Présente si ce titre l'ouvre. Sinon « piece_reservee ». Le comptable externe ouvre la facture d'un procès, sauf s'il en est la partie adverse (T9, C15)."
+          },
+          "piece_reservee": {
+            "type": "boolean",
+            "const": true,
+            "example": true,
+            "description": "Vrai si une pièce existe et que ce titre ne l'ouvre pas, quelle que soit la raison. L'écran dit alors, là où la pièce se lit : « Cette pièce est privée. Votre titre ne l'ouvre pas. » Absent sinon. Jamais avec « piece ». (C15)."
           },
           "iban_change": {
             "type": "boolean",
@@ -29867,7 +30688,13 @@
             },
             "description": "Ce que cet acte porte : « sans pièce », « sans fondement », « motif non donné ». Lu par qui lit l'acte. Absent s'il n'y a rien à dire."
           }
-        }
+        },
+        "x-partie-adverse": [
+          "litige"
+        ],
+        "x-comptable-externe": [
+          "litige"
+        ]
       },
       "Motif": {
         "type": "object",
@@ -30347,7 +31174,9 @@
           },
           "piece_reservee": {
             "type": "boolean",
-            "description": "Vrai si une pièce existe et que le lecteur ne peut pas l'ouvrir. Absent sinon. Jamais avec « piece » (C19)."
+            "const": true,
+            "example": true,
+            "description": "Vrai si une pièce existe et que ce titre ne l'ouvre pas, quelle que soit la raison. L'écran dit alors, là où la pièce se lit : « Cette pièce est privée. Votre titre ne l'ouvre pas. » Absent sinon. Jamais avec « piece ». (C15, C19)."
           },
           "doublon_de": {
             "type": "string",
@@ -31121,7 +31950,7 @@
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000015",
-            "description": "Le litige que cette pièce concerne. Absent pour la partie adverse, sous tous ses titres, et dans le dossier de vente pour tous : une pièce déjà commune s'y lit sans ce lien (C15)."
+            "description": "Le litige que cette pièce concerne. Absent pour la partie adverse, sous tous ses titres, pour le comptable externe, et dans le dossier de vente pour tous : une pièce déjà commune s'y lit sans ce lien (C15)."
           },
           "lisible_par": {
             "type": "array",
@@ -31138,6 +31967,9 @@
           }
         },
         "x-partie-adverse": [
+          "litige"
+        ],
+        "x-comptable-externe": [
           "litige"
         ]
       },
@@ -31202,8 +32034,6 @@
         "additionalProperties": false,
         "required": [
           "identifiant",
-          "sortant",
-          "echeance",
           "etat",
           "elements",
           "manquants",
@@ -31215,8 +32045,19 @@
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000028"
           },
+          "remise_attendue": {
+            "type": "boolean",
+            "const": false,
+            "example": false,
+            "description": "Présent et faux après un décès ou une dissolution : personne n'a de remise à déclarer. « sortant », « echeance », « lecture_jusqu_au » et « remise_le » sont alors absents, et rien n'est jamais en retard. Qui reçoit le dossier lit ce qui s'y trouve. Aucun geste ne note ce qui manque : une pièce retrouvée se dépose comme toute pièce. Absent sinon (M3)."
+          },
           "sortant": {
-            "$ref": "#/components/schemas/PersonneCitee"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PersonneCitee"
+              }
+            ],
+            "description": "La personne qui remet. Pour une société syndic : celle qui la représentait, même si la société reste syndic avec une autre personne (T8, M3)."
           },
           "destinataire": {
             "allOf": [
@@ -31302,7 +32143,56 @@
             "description": "Les avertissements lus avant cet acte, du plus ancien au plus récent. Absent s'il n'y en a pas."
           }
         },
-        "description": "La passation entière. Le syndic sortant la lit jusqu'au quatre-vingt-dixième jour après son dernier jour, à l'heure de Bruxelles, et plus dès que la remise est déclarée, même incomplète. Ensuite, et jusqu'à la remise complète, il ne reçoit que « PassationApresLecture » (M3, M6)."
+        "description": "La passation entière. Le syndic sortant la lit jusqu'au quatre-vingt-dixième jour après son dernier jour, à l'heure de Bruxelles, et plus dès que la remise est déclarée, même incomplète. Ensuite, et jusqu'à la remise complète, il ne reçoit que « PassationApresLecture » (M3, M6). Après un décès ou une dissolution, elle s'ouvre sans personne sortante.",
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "remise_attendue"
+              ]
+            },
+            "then": {
+              "properties": {
+                "en_retard": {
+                  "const": false
+                },
+                "etat": {
+                  "const": "ouverte"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "sortant"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "echeance"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "lecture_jusqu_au"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "remise_le"
+                    ]
+                  }
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "sortant",
+                "echeance"
+              ]
+            }
+          }
+        ]
       },
       "PassationApresLecture": {
         "type": "object",
@@ -32032,7 +32922,7 @@
             "items": {
               "$ref": "#/components/schemas/Litige"
             },
-            "description": "Sans « partie_adverse », « pieces », « mentions » ni « avertissements », fins et jugements compris, pour tous : notaire, vendeur, acheteur (C7, C15)."
+            "description": "Sans « partie_adverse », « pieces », « charges », « mentions » ni « avertissements », fins et jugements compris, pour tous : notaire, vendeur, acheteur (C7, C15)."
           },
           "documents": {
             "type": "array",
@@ -32102,7 +32992,7 @@
               "decision_retablie"
             ],
             "example": "titre_clos",
-            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo, ou d'une assemblée tenue hors de KoproGo (A8). Le texte dit le jour de l'assemblée. « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit (A5). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. Exception : le retrait d'une pièce faite pour un litige n'est pas annoncé à sa partie adverse, et rien ne le dit ; celui d'une pièce commune l'est à tous (S5, C15). « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « litige » : à tous les copropriétaires, à l'inscription de l'action. Le texte ne dit jamais si une pièce existe. La fin sans jugement ne s'annonce pas (C15). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « avoir_rendu » : à la seule personne à qui un avoir est rendu, à chaque fois, même sans lot. Le texte dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en espèces. Ni montant, ni IBAN (C19). « mandat_bientot_echu » : nonante jours avant la fin du mandat de syndic, ou à l'inscription d'un mandat plus court, en tête jusqu'au dernier jour. Jamais si le suivant est déjà inscrit (M2). « mandat_echu » : le lendemain de la fin, s'il n'y a pas de suivant, en tête jusqu'à ce qu'un syndic soit en fonction (M2). Leur courriel ne nomme personne. « comptes_corriges » : une écriture corrective, à chaque personne qui y a une ligne, et à elle seule, même sans lot (C19). « fin_de_mandat_a_confirmer » : à tous les copropriétaires, après deux jours d'attente, en tête jusqu'à la confirmation ou la fin du mandat (T10). « decision_retablie » : à tous les copropriétaires, quand une décision annulée ou réformée reprend son effet, par un jugement corrigé ou un recours. Jamais en tête (A7, C15)."
+            "description": "« titre_a_confirmer » : après deux jours d'attente. « consultation_du_conseil » : au syndic seul. « decision_anterieure » : à tous les copropriétaires, à chaque inscription d'un acte fondé sur une décision d'avant KoproGo, ou d'une assemblée tenue hors de KoproGo (A8). Le texte dit le jour de l'assemblée. « compte_de_l_acp » : à tous, dès l'inscription d'un compte, le premier compris (C1). Dans un courriel groupé, « second_facteur_retire » et « acces_ferme » viennent en premier, puis les autres gestes sensibles, chacun nommé. « convocation », « proces_verbal » et « appel » : sans second courriel. « appel » : un appel renvoyé dit que l'ACP a changé de compte. « second_facteur_retire » : la commande du serveur a retiré le second facteur d'une personne qui agit pour l'ACP. Le texte dit qui et quand, jamais pourquoi (ADR 0069). Le courriel ne nomme personne : il dit qu'une personne qui agit pour l'ACP est concernée, et renvoie à l'annonce. « acces_ferme » : la commande du serveur a fermé l'accès d'une personne. Annoncée à l'ACP dans les mêmes cas et avec les mêmes règles que « second_facteur_retire », et à la personne, sur papier. L'exploitant poste lui-même l'avis à la personne, à l'adresse vérifiée ; elle n'est donc pas dans « a_poster ». Si son titre n'exige pas de second facteur, l'annonce ne va qu'à elle (S5). « courriel_modifie » : l'administratrice a ajouté, remplacé ou retiré le courriel d'une fiche. À la personne seule, sur papier. Pour un syndic dont le compte n'est pas ouvert, ou le représentant d'une société syndic, le geste, fait aussi par la commande du serveur, est annoncé à tous les copropriétaires de chaque ACP où son titre est inscrit (A5). « adresse_modifiee » : l'administratrice a corrigé l'adresse d'une fiche. À la personne seule, sur papier. L'administratrice la poste elle-même : le syndic et le conseil voient seulement qu'une adresse a changé, sans « a_poster ». Une annonce sur une seule fiche n'est montrée qu'à cette personne, au syndic et au conseil. Elle ne montre ni le courriel, ni une adresse, ni le motif (S4). « piece_retiree » : la commande du serveur a effacé le contenu d'une pièce. Aux ACP concernées, avec la pièce et le jour, jamais le motif. Exception : le retrait d'une pièce faite pour un litige n'est pas annoncé à sa partie adverse, et rien ne le dit ; celui d'une pièce commune l'est à tous (S5, C15). « nom_corrige » : la commande a corrigé l'orthographe d'un nom. À la personne et à ses ACP, sans l'ancien nom (S5). « titulaires_corriges » : à la personne remplacée et à la bonne personne seules, à la confirmation (C8). « titulaires_inscrits » : à tous les copropriétaires, avec le lot et le jour, sans nommer personne. L'administratrice a inscrit les titulaires d'un lot né d'une correction, avant le premier titre de syndic, ou des titulaires oubliés, après lui (B2, C8). « mandataire_inscrit » : à chaque titulaire du lot, à chaque inscription, avec le lot, la personne et le jour. Le courriel ne nomme personne (B3). « decision_annulee » : à tous les copropriétaires, pour une décision annulée ou réformée par un jugement, avec la décision et le jour du jugement, sans ouvrir la pièce à qui ne peut pas la lire (A7). « litige » : à tous les copropriétaires, à l'inscription de l'action. Le texte ne dit jamais si une pièce existe. La fin sans jugement ne s'annonce pas (C15). « paiement_contre_passe » : au copropriétaire au nom de qui le paiement était inscrit, même sans lot. Le courriel ne dit pas le montant (C16). « inscription_corrigee », « acte_de_base_corrige » et « budget_corrige » : à tous les copropriétaires (A2, B2, A8). « avoir_rendu » : à la seule personne à qui un avoir est rendu, à chaque fois, même sans lot. Le texte dit si c'est sur le compte d'où l'argent est venu, sur un autre compte ou en espèces. Ni montant, ni IBAN (C19). « mandat_bientot_echu » : nonante jours avant la fin du mandat de syndic, ou à l'inscription d'un mandat plus court, en tête jusqu'au dernier jour. Jamais si le suivant est déjà inscrit (M2). « mandat_echu » : le lendemain de la fin, s'il n'y a pas de suivant, en tête jusqu'à ce qu'un syndic soit en fonction (M2). Leur courriel ne nomme personne. « comptes_corriges » : une écriture corrective, à chaque personne qui y a une ligne, et à elle seule, même sans lot. Pour un procès, le texte ne dit jamais qu'une charge est liée à un litige, ni qu'elle l'était (C15, C19). « fin_de_mandat_a_confirmer » : à tous les copropriétaires, après deux jours d'attente, en tête jusqu'à la confirmation ou la fin du mandat (T10). « decision_retablie » : à tous les copropriétaires, quand une décision annulée ou réformée reprend son effet, par un jugement corrigé ou un recours. Jamais en tête (A7, C15)."
           },
           "texte": {
             "type": "string",
@@ -35898,18 +36788,18 @@
           },
           "calcul": {
             "type": "string",
-            "example": "964,38 € - 887,23 € = 77,15 €"
+            "example": "964,38 € - 887,23 € = 77,15 €",
+            "description": "La part de l'exercice entier, avant et après. Jamais la part d'une seule charge."
           }
         }
       },
       "EcritureCorrective": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Ce qu'une erreur découverte après une clôture change entre les personnes. L'exercice clos reste comme il est : l'écriture s'inscrit dans le plus ancien exercice ouvert, une par exercice clos touché. Le serveur la calcule seul, à la confirmation de l'acte qui corrige, ou à l'inscription du jugement ou de celui qui le remplace : aucun montant ne s'envoie. Ses lignes font zéro au centime. Seuls les soldes changent : ni la trésorerie, ni le roulement, ni la réserve. Elle ne se modifie ni ne se supprime. Fausse, une autre la corrige et la cite. Si rien ne change, il n'y en a pas (C19). Un copropriétaire n'y voit que ses lignes. L'administratrice ne la lit pas.",
+        "description": "Ce qu'une erreur découverte après une clôture change entre les personnes. L'exercice clos reste comme il est : l'écriture s'inscrit dans le plus ancien exercice ouvert, une par exercice clos touché. Le serveur la calcule seul, à la confirmation de l'acte qui corrige, ou à l'inscription du jugement, de celui qui le remplace, ou du litige qui lie ou retire une charge : aucun montant ne s'envoie. Ses lignes font zéro au centime. Seuls les soldes changent : ni la trésorerie, ni le roulement, ni la réserve. Elle ne se modifie ni ne se supprime. Fausse, une autre la corrige et la cite. Si rien ne change, il n'y en a pas (C19). Un copropriétaire n'y voit que ses lignes. L'administratrice ne la lit pas. Pour « issue_d_un_proces », la partie adverse et le comptable externe ne reçoivent ni l'origine, ni les charges liées.",
         "required": [
           "exercice",
           "erreur",
-          "origine",
           "lignes"
         ],
         "properties": {
@@ -35952,13 +36842,23 @@
               "issue_d_un_proces"
             ],
             "example": "vente_corrigee",
-            "description": "L'erreur d'origine. « issue_d_un_proces » : l'issue est connue, ou corrigée, après la clôture ; seules bougent les parts des charges qui citent ce litige (C14, C15)."
+            "description": "L'erreur d'origine. « issue_d_un_proces » : l'issue est connue ou corrigée après la clôture, ou une charge est liée à un litige déjà jugé, ou ne l'est plus. Seules bougent les parts des charges liées à ce litige (C14, C15)."
           },
           "origine": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000142",
-            "description": "L'acte qui a fait naître l'écriture : la vente, la correction, l'acte de base ou le jugement."
+            "description": "L'acte qui a fait naître l'écriture : la vente, la correction, l'acte de base, le jugement, ou le litige qui lie ou retire une charge. Toujours présente, sauf, pour « issue_d_un_proces », chez la partie adverse et le comptable externe (C15)."
+          },
+          "charges": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0193f0a1-7c00-7000-8000-000000015001"
+            },
+            "description": "Pour « issue_d_un_proces » : les charges dont les parts bougent. Absent pour toute autre erreur, et chez la partie adverse et le comptable externe : rien ne dit alors qu'une charge est liée (C15)."
           },
           "corrige": {
             "type": "string",
@@ -35973,7 +36873,15 @@
             },
             "description": "Pour qui tient ou contrôle les comptes : toutes. Pour un copropriétaire : les siennes."
           }
-        }
+        },
+        "x-partie-adverse": [
+          "charges",
+          "origine"
+        ],
+        "x-comptable-externe": [
+          "charges",
+          "origine"
+        ]
       },
       "DatesCorrigees": {
         "type": "object",
@@ -37523,14 +38431,13 @@
       "FinAConfirmer": {
         "type": "object",
         "additionalProperties": false,
-        "description": "La fin d'un mandat de syndic, préparée par une administratrice, qui attend qu'une autre la confirme. D'ici là, le syndic garde tous ses pouvoirs (T10).",
+        "description": "La fin d'un titre de syndic, préparée par une administratrice, qui attend qu'une autre la confirme. Elle lit le motif, le jour dit et la sorte de pièce. D'ici là, le syndic garde tous ses pouvoirs (T10).",
         "required": [
           "identifiant",
-          "effet",
-          "piece",
+          "motif",
+          "nature_de_la_piece",
           "prepare_le",
-          "prepare_par_moi",
-          "mentions"
+          "prepare_par_moi"
         ],
         "properties": {
           "identifiant": {
@@ -37539,17 +38446,61 @@
             "example": "0193f0a1-7c00-7000-8000-000000014001",
             "description": "À renvoyer dans « a_confirmer »."
           },
+          "motif": {
+            "type": "string",
+            "enum": [
+              "revocation",
+              "demission",
+              "deces",
+              "dissolution",
+              "fin_de_fonction",
+              "erreur_de_saisie"
+            ],
+            "example": "revocation",
+            "description": "Pourquoi le titre finirait."
+          },
           "effet": {
             "type": "string",
             "format": "date",
             "example": "2027-03-12",
-            "description": "Le jour voté. Le mandat finit le jour de la confirmation, ou ce jour-ci s'il vient plus tard."
+            "description": "Le jour dit par la pièce. Absent si elle n'en dit aucun. Le dernier jour est celui de la confirmation, ou ce jour-ci s'il vient plus tard, jamais après le terme du mandat."
+          },
+          "nature_de_la_piece": {
+            "type": "string",
+            "enum": [
+              "statuts",
+              "reglement_ordre_interieur",
+              "proces_verbal",
+              "facture",
+              "devis",
+              "cahier_des_charges",
+              "contrat",
+              "jugement",
+              "assurance",
+              "declaration_bce",
+              "agreation",
+              "plan",
+              "dossier_intervention_ulterieure",
+              "sinistre",
+              "accord_courriel",
+              "procuration",
+              "requete",
+              "rapport_de_controle",
+              "correspondance_avocat",
+              "acte_de_vente",
+              "releve_bancaire",
+              "remboursement",
+              "traduction",
+              "autre"
+            ],
+            "example": "proces_verbal",
+            "description": "La sorte de la pièce déposée. Toujours lue, même quand la pièce ne s'ouvre pas (T10)."
           },
           "piece": {
             "type": "string",
             "format": "uuid",
             "example": "0193f0a1-7c00-7000-8000-000000000025",
-            "description": "Le PV signé qui révoque ce syndic. L'administratrice le lit, et lui seul (S1)."
+            "description": "Le PV signé qui révoque ce syndic : l'administratrice le lit, et lui seul (S1). Absente pour toute autre sorte de pièce."
           },
           "prepare_le": {
             "type": "string",
@@ -37567,7 +38518,7 @@
             "items": {
               "$ref": "#/components/schemas/Mention"
             },
-            "description": "« sans quorum », « adopté selon le PV », ou les deux."
+            "description": "« sans quorum », « adopté selon le PV », ou les deux. Absent s'il n'y a rien à dire."
           }
         }
       }

@@ -117,7 +117,6 @@ EXEMPLES_EXIGES = {
         "422 dette_d_un_autre_lot": "regle_non_respectee",
     },
     "GET /acps/{acp}/pieces/{piece}": {
-        "403 iban_reserve": "titre_insuffisant",
         "403 lecture_finie": "titre_insuffisant",
     },
     "GET /acps/{acp}/pieces": {"200 vide": None, "200 remboursement": None},
@@ -125,7 +124,10 @@ EXEMPLES_EXIGES = {
     # T10 : la fin du mandat en place, préparée puis confirmée.
     "POST /acps/{acp}/titres/{titre}/cloture": {
         "demande preparer": None,
+        "demande demission": None,
+        "demande deces": None,
         "demande confirmer": None,
+        "demande autre_titre": None,
         "200 a_confirmer": None,
         "403 titre_prepare_par_la_meme_personne": "titre_insuffisant",
         "403 titre_pour_soi": "titre_insuffisant",
@@ -136,10 +138,26 @@ EXEMPLES_EXIGES = {
         "422 pv_signe_absent": "regle_non_respectee",
         "422 refuse_selon_le_pv": "regle_non_respectee",
     },
-    "GET /acps/{acp}/titres": {"200 fin_a_confirmer": None},
+    "GET /acps/{acp}/titres": {"200 fin_a_confirmer": None, "200 demission_a_confirmer": None},
     # C15 : l'issue et l'effet se disent à part, un litige se corrige, un recours cite le litige d'avant.
     "POST /acps/{acp}/jugements": {"demande les_deux": None, "demande remplacement": None},
-    "POST /acps/{acp}/litiges": {"demande litige_corrige": None, "demande recours": None},
+    "POST /acps/{acp}/litiges": {
+        "demande litige_corrige": None,
+        "demande recours": None,
+        "demande charges_citees": None,
+        "demande charge_retiree": None,
+        "422 charge_inconnue": "regle_non_respectee",
+        "422 charge_pas_validee": "regle_non_respectee",
+        "422 charge_deja_liee": "regle_non_respectee",
+        "422 charge_pas_liee": "regle_non_respectee",
+    },
+    # C15 : le lien entre une charge et un litige, et une pièce privée, selon qui lit.
+    "GET /acps/{acp}/charges": {
+        "200 litige_lie": None,
+        "200 partie_adverse": None,
+        "200 comptable_externe": None,
+    },
+    "GET /acps/{acp}/ma-part": {"200 partie_adverse": None, "200 litige_lie": None},
     "GET /acps/{acp}/litiges": {"200 litige_corrige": None, "200 recours": None},
     "GET /acps/{acp}/annonces": {
         "200 conseil": None,
@@ -156,6 +174,7 @@ EXEMPLES_EXIGES = {
         "200 apres_la_lecture": None,
         "200 apres_la_lecture_rien_ne_manque": None,
         "200 fermee": None,
+        "200 deces": None,
     },
     "POST /acps/{acp}/passations/{passation}/remise": {
         "200 apres_la_lecture": None,
@@ -297,6 +316,7 @@ EXEMPLES_EXIGES = {
     "POST /acps/{acp}/charges": {
         "422 note_sans_charge": "champ_invalide",
         "422 note_trop_grande": "regle_non_respectee",
+        "422 litige_inconnu": "regle_non_respectee",
     },
     "POST /acps/{acp}/appels": {
         "422 mois_deja_appeles": "regle_non_respectee",
@@ -425,12 +445,25 @@ SANS_BLOQUER = {
 ENVOIS = {"408": "DemandeTropLente", "413": "DemandeTropLourde", "415": "FormatRefuse"}
 # C15 : ce que la partie adverse ne reçoit jamais, sous aucun titre, et sans que rien le dise.
 CACHES_A_LA_PARTIE_ADVERSE = {
-    "Litige": ["avertissements", "mentions", "pieces"],
+    "Litige": ["avertissements", "charges", "mentions", "pieces"],
     "FinDeLitige": ["avertissements", "mentions", "pieces"],
     "JugementDeLitige": ["pieces"],
     # Une pièce déjà commune reste lisible : seul son lien avec le litige se cache.
     "Piece": ["litige"],
+    "Charge": ["litige"],
+    "EcritureCorrective": ["charges", "origine"],
 }
+# T9, C15 : le comptable externe ne lit ni un litige, ni son lien avec une charge ou une pièce.
+CACHES_AU_COMPTABLE_EXTERNE = {
+    "Piece": ["litige"],
+    "Charge": ["litige"],
+    "EcritureCorrective": ["charges", "origine"],
+}
+# C15 : là où l'acte se lit, une pièce privée se dit toujours ainsi, sans sa raison.
+PIECE_PRIVEE = "Cette pièce est privée. Votre titre ne l'ouvre pas."
+AVEC_PIECE_RESERVEE = ("Charge", "Part", "Mouvement")
+# Les seuls refus propres au lien direct vers une pièce : un titre qui n'ouvre aucune pièce, une lecture finie.
+REFUS_DE_PIECE = {"titre_insuffisant", "lecture_finie"}
 # Ce que la preuve montre d'une entrée, et rien d'autre (A1).
 ENTREES_DE_LA_PREUVE = {"EntreePreuve": {"rang", "le", "empreinte"}, "PremiereRupture": {"rang", "le"}}
 # C15 : ce que le juge fait de la demande, et ce qu'il fait d'une décision. L'un ne se déduit pas de l'autre.
@@ -867,13 +900,24 @@ def seance_mal_gardee(api):
 def litiges_mal_dits(api):
     """C15, A2 : la fin d'un litige se lit avec lui, et la partie adverse ne lit rien d'une pièce."""
     schemas = api["components"]["schemas"]
+    lecteurs = (
+        ("x-partie-adverse", CACHES_A_LA_PARTIE_ADVERSE),
+        ("x-comptable-externe", CACHES_AU_COMPTABLE_EXTERNE),
+    )
+    for marque, table in lecteurs:
+        for nom, caches in table.items():
+            schema = schemas.get(nom, {"properties": {}})
+            if schema.get(marque) != caches:
+                yield f"schéma {nom} : « {marque} » nomme {', '.join(caches)} (C15)"
+            if absents := sorted(set(caches) - set(schema["properties"])):
+                yield f"schéma {nom} : « {marque} » nomme {', '.join(absents)}, qui n'y est pas (C15)"
+            if exiges := sorted(set(caches) & set(schema.get("required", []))):
+                yield f"schéma {nom} : {', '.join(exiges)} exigé, son absence se verrait (C15)"
     for nom, caches in CACHES_A_LA_PARTIE_ADVERSE.items():
+        # Une charge se lit par tous : sa pièce, si elle est privée, se dit par « piece_reservee ».
+        dites = {"piece", "piece_reservee"} if nom in AVEC_PIECE_RESERVEE else set()
         schema = schemas.get(nom, {"properties": {}})
-        if schema.get("x-partie-adverse") != caches:
-            yield f"schéma {nom} : « x-partie-adverse » nomme {', '.join(caches)} (C15)"
-        if exiges := sorted(set(caches) & set(schema.get("required", []))):
-            yield f"schéma {nom} : {', '.join(exiges)} exigé, son absence se verrait (C15)"
-        if autres := sorted(c for c in schema["properties"] if "piece" in c and c not in caches):
+        if autres := sorted(c for c in schema["properties"] if "piece" in c and c not in {*caches, *dites}):
             yield f"schéma {nom} : {', '.join(autres)} : une pièce hors de « x-partie-adverse » (C15)"
     demande = schemas["JugementDemande"]["properties"]
     if set(demande.get("issue", {}).get("enum", ())) != ISSUES or set(demande["effet"]["enum"]) != EFFETS:
@@ -914,18 +958,101 @@ def litiges_mal_dits(api):
         for x in elements:
             if (x["etat"] == "remplace") != (x.get("remplace_par") in connus):
                 yield f"litiges, {nom} : le litige corrigé et celui qui le corrige se lisent tous les deux (A2)"
-            en_trop = sorted({"issue", "fins", "jugements", "pieces"} & set(x))
+            en_trop = sorted({"issue", "fins", "jugements", "pieces", "charges"} & set(x))
             if x["etat"] == "remplace" and en_trop:
                 yield f"litiges, {nom} : un litige corrigé n'a plus d'effet : {', '.join(en_trop)} (C15)"
             if x.get("litige_d_avant", x["identifiant"]) not in connus:
                 yield f"litiges, {nom} : le recours cite un litige qui se lit (C15)"
             for objet in (x, *x.get("fins", []), *x.get("jugements", [])):
-                dits = sorted({"avertissements", "mentions", "pieces"} & set(objet))
+                dits = sorted({"avertissements", "charges", "mentions", "pieces"} & set(objet))
                 if nom == "partie_adverse" and dits:
                     yield f"litige lu par la partie adverse : {', '.join(dits)} (C15)"
             for fin in x.get("fins", ()) if nom != "partie_adverse" else ():
                 if bool(fin.get("pieces")) == ("sans_piece" in fin.get("mentions", ())):
                     yield "litige : une fin a sa pièce, ou la marque « sans pièce » (A3)"
+
+
+def liens_et_pieces_mal_caches(api, modele):
+    """C14, C15 : une charge et son litige, une pièce privée. Ce qui se cache ne se devine pas."""
+    schemas = api["components"]["schemas"]
+    if PIECE_PRIVEE not in " ".join(modele.split()):
+        yield "pièce privée : le texte n'est plus celui du modèle (C15)"
+    for nom in AVEC_PIECE_RESERVEE:
+        champ = schemas[nom]["properties"].get("piece_reservee", {})
+        if champ.get("const") is not True or f"« {PIECE_PRIVEE} »" not in champ.get("description", ""):
+            yield f"schéma {nom} : « piece_reservee », toujours vrai, avec le texte de C15"
+        if {"piece", "piece_reservee"} & set(schemas[nom].get("required", [])):
+            yield f"schéma {nom} : une pièce ou sa marque exigée (C15)"
+    ops = {court(ou): op for ou, op in operations(api)}
+    refus = ops["GET /acps/{acp}/pieces/{piece}"]["responses"]["403"]["content"]["application/json"]
+    if autres := sorted({x.get("raison") for x in valeurs(refus)} - REFUS_DE_PIECE):
+        yield f"lien direct vers une pièce : {', '.join(map(str, autres))} : une pièce privée répond comme une inconnue"
+    for ou, x in objets_des_exemples(api):
+        if {"piece", "piece_reservee"} <= set(x):
+            yield f"{ou} : la pièce, ou qu'elle est privée, jamais les deux (C15)"
+        if x.get("erreur") == "issue_d_un_proces":
+            if ("origine" in x) != ("charges" in x):
+                yield f"{ou} : écriture corrective d'un procès : l'origine et les charges, ou aucune des deux (C15)"
+        elif "erreur" in x and ("origine" not in x or "charges" in x):
+            yield f"{ou} : écriture corrective : son origine, et jamais de charge liée hors d'un procès (C19)"
+
+    def lus(route):
+        reponse = ops[route]["responses"]["200"]["content"]["application/json"]
+        return {n: e["value"] for n, e in reponse.get("examples", {}).items()}
+
+    # Le même acte, lu par qui voit le lien puis par qui ne le voit pas : tout le reste est pareil.
+    charges = {n: x["elements"] for n, x in lus("GET /acps/{acp}/charges").items()}
+    entier = {x["identifiant"]: x for x in charges.get("litige_lie", ())}
+    if not any("litige" in x for x in entier.values()):
+        yield "charges : le lien avec un litige n'est montré à personne (C15)"
+    for lecteur in ("partie_adverse", "comptable_externe"):
+        vues = {x["identifiant"]: x for x in charges.get(lecteur, ())}
+        if set(vues) != set(entier):
+            yield f"charges, {lecteur} : les mêmes charges que « litige_lie » (C15)"
+        if any("litige" in x for x in vues.values()):
+            yield f"charges, {lecteur} : le lien avec un litige se lit (C15)"
+        for i in set(vues) & set(entier):
+            if any(vues[i].get(c) != entier[i].get(c) for c in ("etat", "libelle", "centimes", "date", "exercice")):
+                yield f"charges, {lecteur} : le montant et l'état restent les mêmes (C15)"
+    parts = lus("GET /acps/{acp}/ma-part")
+    vue, montree = (
+        [e for e in parts.get(n, {}).get("ecritures_correctives", ()) if e["erreur"] == "issue_d_un_proces"]
+        for n in ("partie_adverse", "litige_lie")
+    )
+    if not vue or any({"charges", "origine"} & set(e) for e in vue):
+        yield "ma part, partie_adverse : une écriture corrective, sans son origine ni la charge liée (C15)"
+    if not montree or any({"charges", "origine"} - set(e) for e in montree):
+        yield "ma part, litige_lie : une écriture corrective, avec son origine et la charge liée (C15)"
+    for x in valeurs(ops["POST /acps/{acp}/litiges"]["requestBody"]["content"]["application/json"]):
+        if "charges_retirees" in x and "remplace" not in x:
+            yield "litige : une charge se retire en remplaçant le litige, jamais autrement (C14)"
+
+
+def fins_de_mandat_mal_dites(api):
+    """T10 : la fin d'un titre de syndic à deux, et ce que lit qui la confirme."""
+    schemas = api["components"]["schemas"]
+    motifs = [
+        schemas[nom]["properties"].get(champ, {}).get("enum")
+        for nom, champ in (("Cloture", "motif"), ("FinAConfirmer", "motif"), ("Titre", "motif_de_fin"))
+    ]
+    if any(m != motifs[0] for m in motifs) or "dissolution" not in motifs[0]:
+        yield "fin d'un titre : les mêmes motifs partout, dissolution comprise (T10)"
+    if {"motif", "nature_de_la_piece"} - set(schemas["FinAConfirmer"]["required"]):
+        yield "schéma FinAConfirmer : le motif et la sorte de pièce se lisent toujours (T10)"
+    if "effet" in schemas["FinAConfirmer"]["required"] or "effet" in schemas["Cloture"].get("required", ()):
+        yield "fin de mandat : la pièce peut ne dire aucun jour (T10)"
+    for ou, x in objets_des_exemples(api):
+        if "nature_de_la_piece" in x and ("piece" in x) != (x["nature_de_la_piece"] == "proces_verbal"):
+            yield f"{ou} : fin à confirmer : seul un PV signé s'ouvre à qui confirme (S1, T10)"
+        fin = x.get("fin_a_confirmer")
+        if fin and "sans_quorum" in fin.get("mentions", ()) and fin.get("motif") != "revocation":
+            yield f"{ou} : fin à confirmer : une mention de vote, sans vote (T10)"
+        if "motif" in x and "a_confirmer" in x and "piece" in x:
+            yield f"{ou} : confirmer une fin ne renvoie pas la pièce (S1, T10)"
+        if x.get("motif") == "erreur_de_saisie" and "preparer" in x and "effet" in x:
+            yield f"{ou} : une erreur de saisie ne dit aucun jour (T10)"
+        if x.get("motif") in {"revocation", "dissolution"} and not {"a_confirmer", "preparer", "identifiant"} & set(x):
+            yield f"{ou} : un mandat de syndic ne se clôt pas en un geste (T10)"
 
 
 def mes_donnees_mal_dites(api):
@@ -1043,8 +1170,15 @@ def dossiers_mal_montres(api):
                 yield f"{ou} : passation après la lecture : une remise après l'échéance, ou d'abord incomplète"
             if remise and "remise_le" in x and x["en_retard"] != (x["remise_le"][:10] > x["echeance"]):
                 yield f"{ou} : passation après la lecture : le retard se lit encore après la remise"
-        if "sortant" in x and "manquants" in x and "elements" in x:
-            if "lecture_jusqu_au" in x:
+        if x.get("remise_attendue") is False:
+            # Décès ou dissolution : personne ne remet, rien n'est en retard, le dossier se lit quand même (M3).
+            en_trop = sorted({"echeance", "lecture_jusqu_au", "remise_le", "sortant"} & set(x))
+            if en_trop or x["en_retard"] or x["etat"] != "ouverte":
+                yield f"{ou} : passation sans remise attendue : ni échéance, ni retard, ni personne sortante (M3)"
+        elif "elements" in x and "en_retard" in x and "manquants" in x and {"echeance", "sortant"} - set(x):
+            yield f"{ou} : passation : la personne sortante et sa date limite (M6)"
+        if "en_retard" in x and "manquants" in x and "elements" in x:
+            if {"lecture_jusqu_au", "echeance"} <= set(x):
                 # Trente jours pour remettre, quatre-vingt-dix pour lire : soixante de plus.
                 fin = date.fromisoformat(x["echeance"]) + timedelta(days=60)
                 if x["etat"] != "ouverte" or x["lecture_jusqu_au"] != fin.isoformat():
@@ -2301,6 +2435,13 @@ def verifier_exemples(api, modele):
             ecarts.append(sans)
             return
         entiere = int(part(total, lot))
+        if montre.get("identifiant") == p["charge"]:
+            # La charge elle-même : son montant est la base, et toutes ses parts en font la somme.
+            egal(f"charge : montant de {p['charge']}", total, montre["centimes"], ou)
+            egal(f"charge : part de {lot}", p["centimes"], entiere, ou)
+            if len(montre["parts"]) > 1:
+                egal(f"charge : somme des parts de {p['charge']}", sum(z["centimes"] for z in montre["parts"]), total, ou)
+            return
         if p["nature"] == "extraordinaire":
             # C13 : jamais au jour près. Elle est à qui porte l'appel, et tout entière.
             appels = [z for z in montre["appels"] if z["lot"] == lot and z["nature"] == p["nature"]]
@@ -2963,6 +3104,7 @@ def verifier_exemples(api, modele):
     ecarts += [*assemblees_remplacees_mal_montrees(api), *decisions_d_ailleurs_mal_dites(api)]
     ecarts += [*dossiers_mal_montres(api), *remboursements_mal_montres(api)]
     ecarts += [*seance_mal_gardee(api), *mes_donnees_mal_dites(api), *litiges_mal_dits(api)]
+    ecarts += [*liens_et_pieces_mal_caches(api, modele), *fins_de_mandat_mal_dites(api)]
     ecarts += [*remises_mal_montrees(api), *gestes_hors_mandat(api)]
     rendues = ops["POST /personnes"]["responses"]["200"]["content"]["application/json"]["examples"]
     if "annonce_a_poster" not in rendues.get("adresse_corrigee", {}).get("value", {}):
