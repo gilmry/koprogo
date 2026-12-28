@@ -1,7 +1,7 @@
 # Epics et stories de la 0.1.0
 
 - **Statut** : reprises une quatorzième fois le 2026-12-28, pour les preuves demandées par les essais d'intrusion.
-  Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `67adc32c`. Cette reprise n'est pas
+  Elles suivent les entrées ci-dessous et le modèle, dans leur texte du commit `6415fa37`. Cette reprise n'est pas
   encore relue par le [Validateur](../validation.md), dont le dernier avis porte sur un texte plus ancien. Le PO
   accepte les choix faits par délégation comme base de travail. Il n'a pas accordé le passage au code.
 - **Entrées** : [PRD](../prd.md), [architecture](../architecture.md),

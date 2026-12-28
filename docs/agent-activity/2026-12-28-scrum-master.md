@@ -77,3 +77,5 @@ Dans les [stories](../conception/stories/README.md) seulement. Vingt-sept storie
 - **Tailles** relues, aucune ne change : 192 stories, 155,5 jours, 186,6 avec la réserve. 4.9 et 6.2 sont des L bien
   pleines : une règle de plus demandera de les couper.
 - Aucun essai retiré. Aucun test n'est joué, aucun code n'existe. Rien n'est poussé.
+- **Retouche de 6.2**, base `6415fa37` : le syndic entré en fonction après l'envoi et avant l'ouverture. Paul ouvre et tient
+  la séance ; chaque geste de ce syndic dans la séance est refusé. La 6.2 reste L : même règle, aucun total ne change.
