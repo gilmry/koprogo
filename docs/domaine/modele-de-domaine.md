@@ -1532,6 +1532,9 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     16,01 € partagés par moitié font 8,01 € au vendeur et 8,00 € à l'acheteur. Une note de crédit se partage de
     même, avec le signe inversé (C4). (Décidé par délégation du PO, à confirmer par un comptable) Une note de
     crédit garde la date ou la période de la charge qu'elle corrige, jamais la sienne (C19). (Décidé par délégation du PO, à confirmer par un comptable)
+  - **Vendeur ou acheteur dispensé des frais d'un procès** : la dispense suit la personne, pas le lot. Le calcul est en
+    C14. Sans dispense, rien ne change ici. (Décidé par délégation du PO, à confirmer par un juriste et par un
+    comptable)
   - **Extraordinaire, décidée avant le compromis.** Appelée avant le jour de l'acte, elle reste au
     vendeur. Appelée ce jour-là ou après, elle est à l'acheteur. (Loi, 3.94 § 2, 1° à 4° ; le premier
     cas s'en déduit. « Avant le compromis » : décidé par délégation du PO. Le jour même :
@@ -1602,7 +1605,22 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
       seule ou avec d'autres, de tous les lots de l'ACP, ou de tous ceux que vise la clé de la charge (C4). Cela se juge
       charge par charge : les autres charges liées suivent la règle ordinaire. Rien n'est refusé ni averti, aucun texte
       ne s'affiche, et aucune écriture corrective ne naît pour cette charge (C19). (Décidé par délégation du PO, à
-      confirmer par un juriste)
+      confirmer par un juriste) Pour un lot vendu, cela se juge avec ceux qui portent la charge selon C13. (Décidé par
+      délégation du PO, à confirmer par un juriste et par un comptable)
+    - **Lot vendu.** La dispense suit la personne citée, pas le lot. Elle vaut pour ce que cette personne porterait selon
+      C13. L'acheteur non cité paie sa part. Un lot acheté par la personne citée est dispensé pour ce qu'elle en
+      porterait. (Décidé par délégation du PO, à confirmer par un juriste et par un comptable)
+      - **Charge portée par un seul des deux** : le lot est dispensé si c'est la personne citée, et paie sinon.
+      - **Charge partagée au jour près** : les quotités du lot, ou sa part de clé, se partagent d'abord selon les jours
+        de chacun. Celles de la personne dispensée ne comptent plus. La charge se répartit entre toutes les autres, sans
+        arrondir avant la fin, au plus grand reste (C4). (Décidé par délégation du PO, à confirmer par un juriste et par
+        un comptable)
+      - **Exemple.** Charge ordinaire liée de 1 000,00 € pour juin 2027. Nadia, citée, vend A2 à Ida, jouissance le 16
+        juin, puis gagne entièrement. Quinze jours chacune : 80 quotités pour Nadia, 80 pour Ida. Il en reste 920. Nadia
+        porte 0,00 €, Ida 86,96 €, A1, B1 et B2 173,91 € chacun, C1 163,05 €, C2 163,04 €, G1 et G2 32,61 € chacun, soit
+        1 000,00 €.
+      - **Exercice clos** : l'écriture corrective suit ce calcul, par personne et par lot. Une vente apprise après la
+        clôture le refait aussi : tous les lots qui portent cette charge peuvent alors avoir une ligne. (Déduit de C19)
   - **Partie adverse qui n'est pas copropriétaire**, un fournisseur par exemple : l'issue ne change la part de personne.
     (Déduit de 3.92 § 9)
   - **Avant le jugement**, il participe comme les autres aux provisions pour ces frais. (Loi, 3.92 § 9) La part

@@ -2034,7 +2034,16 @@ Dans les lignes de vote, les autres présents s'abstiennent.
         personne citée est titulaire, seule ou avec d'autres, de tous les lots de l'ACP, ou de tous ceux que
         vise la clé de la charge. Les autres charges liées suivent la règle ordinaire. Rien n'est refusé ni
         averti, aucun texte ne s'affiche, et aucune écriture corrective ne naît pour cette charge. (Décidé
-        par délégation du PO, à confirmer par un juriste)
+        par délégation du PO, à confirmer par un juriste) Pour un lot vendu, cela se juge avec ceux qui
+        portent la charge selon FR-043. (Décidé par délégation du PO, à confirmer par un juriste et par un
+        comptable)
+      - **Lot vendu** : la dispense suit la personne citée, pas le lot. Elle vaut pour ce que cette personne
+        porterait selon FR-043. L'acheteur non cité paie sa part. Un lot acheté par la personne citée est
+        dispensé pour ce qu'elle en porterait. Pour une charge partagée au jour près, les quotités du lot,
+        ou sa part de clé, se partagent d'abord selon les jours de chacun. Celles de la personne dispensée
+        ne comptent plus, et la charge se répartit entre toutes les autres, au plus grand reste. Sans
+        dispense, le partage de FR-043 ne change pas. (Décidé par délégation du PO, à confirmer par un
+        juriste et par un comptable)
     - **Partie adverse qui n'est pas copropriétaire**, un fournisseur par exemple : l'issue ne change la
       part de personne. (Déduit du modèle, C14)
     - **Demande en retour**, faite dans le même procès par la partie qui se défend : la 0.1.0 ne suit que la
@@ -2297,7 +2306,15 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     charges liées au litige de Nadia, l'une de 200,00 € dont la clé ne vise que A2, l'autre de 1 000,00 €
     selon les quotités, puis Nadia gagne entièrement : A2 garde ses 200,00 € de la première, et porte 0,00 €
     de la seconde, dont A1 porte 190,48 € ; les mêmes, exercice clos : une seule écriture, qui rend
-    160,00 € à A2 pour la seconde, et rien pour la première ; société citée
+    160,00 € à A2 pour la seconde, et rien pour la première ; charge ordinaire de 1 000,00 € pour juin 2027,
+    liée au litige de Nadia, qui vend A2 à Ida, jouissance le 16 juin, puis gagne entièrement : Nadia porte
+    0,00 €, Ida 86,96 €, A1, B1 et B2 173,91 € chacun, C1 163,05 €, C2 163,04 €, G1 et G2 32,61 € chacun,
+    soit 1 000,00 € en tout ; la même, gagnée après la clôture : l'écriture rend 80,00 € à Nadia, et demande
+    6,96 € à Ida, 13,91 € à A1, B1 et B2, 13,05 € à C1, 13,04 € à C2, 2,61 € à G1 et G2 ; charge
+    extraordinaire de 1 000,00 € liée au même litige, décidée le 12 mars, avant le compromis, acte le 15 juin
+    2027 : appelée le 1er juin, Nadia seule la porterait, A2 0,00 €, A1, B1 et B2 190,48 € chacun, C1 et C2
+    178,57 €, G1 et G2 35,71 €, soit 1 000,00 € ; appelée le 20 juin, Ida seule la porte, A2 160,00 €, A1, B1
+    et B2 160,00 € chacun, C1 et C2 150,00 €, G1 et G2 30,00 €, soit 1 000,00 € ; société citée
     et dispensée : les lots de la personne qui la représente paient leur part ; charge de 1 000,00 € liée au
     litige de Nadia, validée avant le jugement, et le procès gagné dans un exercice encore ouvert :
     A2 0,00 € et A1 190,48 €, sans écriture corrective ; deux charges de 1 000,00 €, dont une seule est liée
