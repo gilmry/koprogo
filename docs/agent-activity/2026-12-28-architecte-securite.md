@@ -41,3 +41,15 @@
 - **`preuves-securite.md`** : neuves, `jour_des_votes_de_ce_litige_seul` et `ligne_avant_jugement_sans_etat` (4.28). Complétées, `fin_corrigee_ne_prolonge_pas` (4.28) et
   `votes_retenus_apres_restauration` (4.31).
 - **Pas fait** : stories, catalogue et maquette. Rien n'est poussé, rien n'est éprouvé : aucun code n'existe.
+
+## Stories recomptées, preuves demandées par les essais d'intrusion
+
+- **Autorisé par** : la session principale. Base : `83390110`. D'après les 192 stories et les 65 essais d'intrusion. Décidé par délégation du PO.
+- **`securite.md`** : table des stories refaite par script sur les 192, plus rien « à ajouter » (SEC-005, SEC-025). Essais : 65, dont 38, 27 et 26. Deux lignes de plus pour la
+  séance, un exemple corrigé d'après M21. Aucune exigence neuve : 30.
+- **`preuves-securite.md`** : 231 preuves. Quatre neuves : `syndic_nomme_pendant_la_seance` (6.2), `vote_sans_droit_nomme_sans_son_sens` (4.9),
+  `jour_d_assemblee_juge_par_le_serveur` (2.12, 2.13), `page_publique_sans_appel` (1.39). Trois complétées : `fin_confirmee_par_une_autre` (1.41),
+  `litige_corrige_ferme_les_deux` (4.25), `etape_et_litige_ensemble` (4.28). Six changent de story : vers 4.33, 4.34 et 4.35. Aucune retirée, aucune affaiblie.
+- **`plan-vulnerabilites.md`** : les nombres des essais.
+- **Reste à d'autres** : inscrire les quatre noms neufs dans les stories (Scrum Master), puis au catalogue (Veilleur mutants).
+- **Pas fait** : modèle, contrat, stories, catalogue et maquette. Rien n'est poussé, rien n'est éprouvé : aucun code n'existe.

@@ -12,7 +12,7 @@
 - **Réserves** : elles suivent le [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand), décidé par le PO le
   2026-12-27, qui dit qui répond et avant quel moment. Les numéros cités ici sont ceux des questions du modèle, § 13. Aucune n'a encore
   de réponse. **Le passage au code n'est pas accordé** : il demande un accord séparé.
-- **Comptes à jour** : quinze gestes sensibles, 30 exigences, citations relevées dans les 189 stories
+- **Comptes à jour** : quinze gestes sensibles, 30 exigences, citations relevées dans les 192 stories
   ([§ 5](#de-la-menace-à-la-story)). Les lignes qui suivent sont l'historique : chacune dit l'état de son jour.
 - **Corrigé le 2026-12-24 par l'Architecte** : les faits que le modèle, le PRD et le contrat ont changés depuis (§ 5, 6
   et 7). Aucune exigence n'est affaiblie.
@@ -50,8 +50,9 @@
   exigence affaiblie.
 - **Complété le 2026-12-27 par AppSec** : la preuve de chaque exigence, son niveau de test et la ligne de code à casser sont dans
   [preuves-securite.md](preuves-securite.md). Les défauts de la table du § 5 y sont relus, et les faibles remplacés. Aucune exigence ne change.
-- **Complété le 2026-12-27 par le Pentester** : les scénarios d'abus du § 5 deviennent 55 essais, avec leur moment et leurs règles, dans
-  [tests-intrusion.md](tests-intrusion.md). Aucune exigence ne change.
+- **Complété le 2026-12-27 par le Pentester** : les scénarios d'abus du § 5 deviennent des essais, avec leur moment et leurs règles, dans
+  [tests-intrusion.md](tests-intrusion.md). Depuis le 2026-12-28 : 65 essais, 38 avant toute donnée réelle, 27 avant la release, 26 rejoués à chaque release. Aucune
+  exigence ne change.
 - **Repris le 2026-12-27 par l'architecte sécurité (passe groupée)** : appareil reconnu, demandes sans session, parts et réserves du quota et du débit,
   jour et convocateur d'une assemblée montrés avant de confirmer, homonymes montrés avant d'inscrire, lecture du dossier fermée après
   quatre-vingt-dix jours ; SEC-006 et SEC-014 rendues mesurables. Aucune exigence neuve, aucune affaiblie.
@@ -70,6 +71,8 @@
 - **Repris le 2026-12-28 par l'architecte sécurité, d'après le modèle (G17) et l'ADR 0071** : remplacer un litige n'efface plus rien ; fin corrigée, annulée, jugement
   tardif, recours qui cite un litige corrigé. Puis jugement qui citait le mauvais litige, nouvelle fin, et dernier jour lu sur le litige. Aucune exigence neuve, aucune
   affaiblie : 30.
+- **Aligné le 2026-12-28 par l'architecte sécurité** sur les stories et les essais d'intrusion : table des stories refaite sur les 192, plus rien « à ajouter ». Qui tient une
+  séance convoquée sans syndic, et ce que le PV dit d'un vote sans droit, ont leur ligne au § 5. Aucune exigence neuve, aucune affaiblie : 30.
 - **Entrées** : [modèle](../domaine/modele-de-domaine.md), [PRD](prd.md), [matrice des rôles](matrice-des-roles.md),
   [architecture](architecture.md), [contrat d'API](../../openapi/koprogo.openapi.json).
 - **La liste des exigences** vit à un seul endroit : la table du
@@ -1092,7 +1095,9 @@ personne qui tient la séance **au moment de la lecture** les lit, jusqu'au PV t
 
 | Ce que le test montre | Défaut à remettre |
 |---|---|
-| Paul tient la séance : il lit les quatre éléments. Claire la reprend : elle les lit, et Paul ne les lit plus, même avec sa session ouverte | garder le droit de qui a ouvert la séance |
+| Bruno, syndic, tient la séance : il lit les quatre éléments. Claire, syndic en fonction à sa suite, la reprend : elle les lit, et Bruno ne les lit plus, même avec sa session ouverte | garder le droit de qui a ouvert la séance |
+| Paul a convoqué sans syndic : il tient cette séance, et lui seul, jusqu'au PV transmis (M21). Un syndic entre en fonction entre-temps : Paul ne convoque plus aucune autre assemblée | tirer ce droit du titre de syndic, au lieu de qui a convoqué |
+| Le PV nomme à part un vote sans droit : le nom ou le lot, les voix écartées, la règle. Jamais qu'il était « pour » (G11) | composer la phrase avec le choix noté |
 | PV transmis : plus personne ne les lit, ni qui a tenu la séance, ni une administratrice en dépannage, un test chacun | ne fermer que les bulletins ; ouvrir au dépannage |
 | Les mêmes éléments, cherchés dans chaque sortie : lecture, lecture à une date passée, réponse rejouée, dossier remis, export. Une seule fonction les compose | filtrer dans une route, et oublier l'export |
 | Après le PV, lecture à une date d'avant le PV : absents. Le droit se juge au moment où l'on lit, pas à la date demandée | juger le droit à la date demandée |
@@ -1532,15 +1537,15 @@ première table de ce paragraphe, et dans les précisions.
 
 | Exigence | Menace, en bref | Stories qui la citent | À ajouter |
 |---|---|---|---|
-| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.6, 1.8, 1.16, 1.20, 1.33, 2.5, 2.10, 3.2, 3.3, 3.5, 3.6, 3.8, 3.13, 3.15, 3.18, 4.5, 4.9, 4.11, 4.12, 4.15, 4.22, 4.25, 4.26, 4.28, 4.29, 4.30, 4.32, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.14, 5.17, 5.19, 5.22, 5.23, 5.25, 5.29, 6.3, 6.4, 6.6, 6.7, 6.8, 6.11, 6.13, 6.14, 6.17, 6.18, 6.19, 6.21, 6.25, 6.26, 6.27, 6.29, 6.32, 6.37, 6.39, 6.43 | rien |
-| SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 2.5, 3.13, 4.3, 4.5, 4.7, 4.11, 4.24, 4.25, 4.32, 5.2, 5.3, 5.15, 5.20, 5.26, 5.27, 5.28, 5.29, 6.4, 6.6, 6.10, 6.16, 6.39 | rien |
+| SEC-001 | lire une autre ACP, ou l'autre titulaire | 0.3, 1.6, 1.8, 1.16, 1.20, 1.33, 2.5, 2.10, 3.2, 3.3, 3.5, 3.6, 3.8, 3.13, 3.15, 3.18, 4.5, 4.9, 4.11, 4.12, 4.15, 4.22, 4.25, 4.26, 4.28, 4.29, 4.30, 4.32, 4.35, 5.1, 5.6, 5.7, 5.8, 5.9, 5.11, 5.14, 5.17, 5.19, 5.22, 5.23, 5.25, 5.29, 6.3, 6.4, 6.6, 6.7, 6.8, 6.11, 6.13, 6.14, 6.17, 6.18, 6.19, 6.21, 6.25, 6.26, 6.27, 6.29, 6.32, 6.37, 6.39, 6.43 | rien |
+| SEC-002 | citer l'objet ou la personne d'une autre ACP | 0.3, 1.8, 2.4, 2.5, 3.13, 4.3, 4.5, 4.7, 4.11, 4.24, 4.25, 4.32, 4.35, 5.2, 5.3, 5.15, 5.20, 5.26, 5.27, 5.28, 5.29, 6.4, 6.6, 6.10, 6.16, 6.39 | rien |
 | SEC-003 | agir avec un titre fini ou insuffisant | 0.3, 1.6, 1.8, 1.9, 1.11, 1.24, 1.36, 1.38, 1.40, 1.41, 2.5, 2.8, 3.9, 4.2, 4.3, 4.5, 4.7, 4.9, 4.17, 4.18, 4.19, 4.22, 4.29, 5.1, 5.4, 5.5, 5.6, 5.14, 5.21, 5.24, 6.1, 6.2, 6.3, 6.6, 6.8, 6.10, 6.11, 6.12, 6.20, 6.21, 6.29, 6.30, 6.33, 6.34, 6.36, 6.37, 6.43 | rien |
 | SEC-004 | prendre un compte par essais | 1.1, 1.2, 1.4, 1.30, 1.34, 1.42 | rien |
-| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.18, 1.23, 1.24, 1.29, 1.30, 1.34, 1.42, 2.4, 2.6, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 3.15, 4.15, 6.1, 6.3, 6.5, 6.10, 6.12, 6.15, 6.33 | 4.9, 4.25 |
+| SEC-005 | garder une session volée | 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.10, 1.13, 1.14, 1.16, 1.17, 1.18, 1.23, 1.24, 1.29, 1.30, 1.34, 1.42, 2.4, 2.6, 3.4, 3.7, 3.9, 3.10, 3.11, 3.12, 3.15, 4.9, 4.15, 4.23, 4.25, 4.27, 4.33, 6.1, 6.3, 6.5, 6.10, 6.12, 6.15, 6.33 | rien |
 | SEC-006 | savoir qui a un compte | 1.1, 1.3, 1.4, 1.6, 1.9, 1.16, 1.30, 1.31, 1.42, 3.4, 3.10 | rien |
 | SEC-007 | retoucher ou supprimer un acte | 0.4, 0.5, 0.6, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.25, 1.27, 1.35, 1.37, 2.2, 2.3, 2.9, 2.10, 2.11, 2.12, 3.2, 3.7, 3.12, 3.14, 4.6, 4.9, 4.14, 4.15, 4.22, 4.23, 4.27, 4.31, 5.4, 5.7, 5.9, 5.10, 5.12, 5.17, 5.18, 5.19, 5.20, 5.21, 5.23, 6.7, 6.8, 6.14, 6.15, 6.19, 6.20, 6.21, 6.25, 6.26, 6.28, 6.29, 6.31, 6.32, 6.33, 6.34, 6.36, 6.39, 6.43 | rien |
 | SEC-008 | couper la fin de la chaîne | 0.7, 3.2 | rien |
-| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.18, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 1.29, 1.32, 1.33, 1.35, 1.36, 1.37, 1.38, 1.40, 1.41, 2.2, 2.3, 2.4, 2.5, 2.6, 2.10, 2.11, 2.12, 2.13, 3.7, 3.10, 3.13, 3.14, 3.17, 3.18, 4.4, 4.6, 4.9, 4.11, 4.16, 4.17, 4.19, 4.20, 4.21, 4.22, 4.23, 4.24, 4.25, 4.26, 4.27, 4.28, 4.32, 5.4, 5.5, 5.9, 5.14, 5.17, 5.18, 5.19, 5.20, 5.23, 5.25, 5.26, 5.27, 6.1, 6.3, 6.5, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30, 6.32, 6.33, 6.38, 6.39, 6.43 | rien |
+| SEC-009 | valider un acte sans preuve, ou à moitié | 0.5, 1.6, 1.13, 1.14, 1.18, 1.21, 1.22, 1.23, 1.24, 1.26, 1.28, 1.29, 1.32, 1.33, 1.35, 1.36, 1.37, 1.38, 1.40, 1.41, 2.2, 2.3, 2.4, 2.5, 2.6, 2.10, 2.11, 2.12, 2.13, 3.7, 3.10, 3.13, 3.14, 3.17, 3.18, 4.4, 4.6, 4.9, 4.11, 4.16, 4.17, 4.19, 4.20, 4.21, 4.22, 4.23, 4.24, 4.25, 4.26, 4.27, 4.28, 4.32, 4.33, 4.34, 5.4, 5.5, 5.9, 5.14, 5.17, 5.18, 5.19, 5.20, 5.23, 5.25, 5.26, 5.27, 6.1, 6.3, 6.5, 6.12, 6.13, 6.15, 6.16, 6.18, 6.19, 6.20, 6.21, 6.23, 6.24, 6.30, 6.32, 6.33, 6.38, 6.39, 6.43 | rien |
 | SEC-010 | envoyer une majorité ou une part calculée ailleurs | 0.2, 1.35, 2.1, 2.5, 4.1, 4.5, 4.7, 4.8, 4.13, 4.20, 5.3, 5.15, 5.16 | rien |
 | SEC-011 | changer l'IBAN d'un fournisseur | 5.3, 5.5, 5.14, 5.24 | rien |
 | SEC-012 | déposer un fichier piégé | 1.5, 3.1, 3.6 | rien |
@@ -1549,14 +1554,14 @@ première table de ce paragraphe, et dans les précisions.
 | SEC-015 | trouver un nom ou un jeton dans un journal | 0.6, 0.13, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.20, 1.21, 1.22, 1.25, 1.27, 1.31, 1.37, 1.39, 2.7, 2.9, 3.2, 3.3, 3.4, 3.6, 3.7, 3.8, 3.15, 3.17, 4.4, 4.5, 4.22, 4.23, 4.27, 4.30, 4.31, 5.10, 5.14, 5.21, 6.2, 6.5, 6.7, 6.28, 6.29 | rien |
 | SEC-016 | faire agir une personne à son insu | 0.2, 1.1, 1.34, 6.40 | rien |
 | SEC-017 | épuiser le serveur | 0.2, 0.7, 1.4, 1.8, 1.12, 1.31, 3.1, 3.5, 3.14, 3.15, 4.12, 5.11, 6.5, 6.7, 6.40, 6.41 | rien |
-| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.24, 1.27, 1.28, 1.30, 1.38, 1.40, 1.41, 1.42, 2.2, 2.4, 2.5, 2.6, 3.4, 3.7, 3.10, 4.4, 4.17, 4.21, 4.25, 5.6, 5.14, 5.27, 6.2, 6.5, 6.10, 6.12, 6.14, 6.15, 6.20, 6.21, 6.24, 6.33 | rien |
+| SEC-018 | contourner ou faire tomber le second facteur | 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10, 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.24, 1.27, 1.28, 1.30, 1.38, 1.40, 1.41, 1.42, 2.2, 2.4, 2.5, 2.6, 3.4, 3.7, 3.10, 4.4, 4.17, 4.21, 4.25, 4.33, 5.6, 5.14, 5.27, 6.2, 6.5, 6.10, 6.12, 6.14, 6.15, 6.20, 6.21, 6.24, 6.33 | rien |
 | SEC-019 | changer le compte de l'ACP | 2.6, 5.6, 5.13, 5.22 | rien |
 | SEC-020 | prendre l'identité d'une personne par ses coordonnées, ou les lire | 0.3, 1.3, 1.6, 1.9, 1.13, 1.14, 1.15, 1.16, 1.20, 1.22, 1.23, 1.26, 1.27, 1.33, 1.37, 2.4, 2.5, 3.4, 3.7, 3.8, 3.9, 3.11, 3.15, 4.3, 4.9, 4.16, 4.19, 5.14, 5.19, 6.2, 6.10, 6.12, 6.15, 6.16, 6.20, 6.23, 6.24, 6.28, 6.29, 6.33 | rien |
 | SEC-021 | rejouer la demande d'un autre | 0.3, 0.13, 1.35, 1.38, 4.22, 4.32, 6.6, 6.8, 6.35 | rien |
 | SEC-022 | faire exécuter un texte | 0.2, 1.3, 3.3, 3.16, 4.1, 4.9, 5.9, 6.8, 6.41, 6.42 | rien |
-| SEC-023 | falsifier un vote, ou lire celui d'un voisin | 1.10, 4.5, 4.7, 4.9, 4.14, 4.22, 4.23, 4.27, 4.28, 4.29, 4.30, 4.31, 6.6 | rien |
+| SEC-023 | falsifier un vote, ou lire celui d'un voisin | 1.10, 4.5, 4.7, 4.9, 4.14, 4.22, 4.23, 4.27, 4.28, 4.29, 4.30, 4.31, 4.33, 4.34, 4.35, 6.6 | rien |
 | SEC-024 | faire revenir ce qui était effacé | 0.6, 1.17, 1.25, 3.7, 3.9, 3.11, 3.12, 4.23, 4.31, 4.32, 6.7, 6.34, 6.40 | rien |
-| SEC-025 | obtenir un secret ou une clé | 0.5, 0.6, 0.7, 0.10, 1.39 | 0.13 |
+| SEC-025 | obtenir un secret ou une clé | 0.5, 0.6, 0.7, 0.10, 0.13, 1.39 | rien |
 | SEC-026 | entrer par une dépendance | 0.1, 0.7, 0.8, 0.9, 0.11, 0.12, 1.39 | rien |
 | SEC-027 | taire ou noyer une annonce grave | 1.13, 1.14, 1.15, 1.16, 1.19, 1.20, 1.21, 1.22, 1.26, 1.28, 1.32, 2.3, 2.5, 2.6, 2.11, 2.12, 2.13, 3.3, 3.8, 3.17, 4.10, 4.17, 5.12, 5.14, 5.19, 6.20 | rien |
 | SEC-028 | ouvrir un flux non prévu | 0.7 | rien |
@@ -1572,12 +1577,14 @@ voisins vérifiés en 0.10. Une story citée n'est pas une preuve : aucun test n
 
 **Les quatre sujets qui manquaient ont leurs stories** : la fin d'un titre de syndic en 1.40, 1.41 et 4.21, avec sa part « annonce » en 3.17, sa passation en 6.43 et l'effacement
 retenu en 3.18 ; les observations en 4.22 et 4.23 ; la fin, la correction, l'issue et la partie adverse d'un litige en 4.24, 4.25, 4.26 et 4.32 ; les charges d'un procès en 5.26 à 5.29
-et 6.39. La fin des votes notés est en 4.27, le litige qui les retient en 4.28, l'annonce en 4.29, « toutes mes données » en 4.30, la restauration en 4.31. La vérification sans
+et 6.39. La fin des votes notés est en 4.27, le litige qui les retient en 4.28, son remplacement en 4.33, sa fin ou son
+jugement qui change en 4.34, le dernier jour lu sur le litige en 4.35, l'annonce en 4.29, « toutes mes données » en 4.30, la restauration en 4.31. La vérification sans
 rendre le contenu se joue en 0.5 et 3.2, l'empreinte d'une demande et ses trente jours en 0.13, le rejeu en 1.17, l'annonce d'une pièce de litige retirée en 1.21.
 
-« À ajouter » vise trois points : remplacer un litige (4.25), puis transmettre un PV (4.9), relisent la session sous le verrou, et la clé des empreintes a un seul usage (0.13).
+Plus rien n'est « à ajouter ». Les trois points d'avant sont dans leur story : remplacer un litige (4.25) et transmettre un PV (4.9) relisent la session sous le verrou, et la clé des
+empreintes a un seul usage (0.13).
 
-Citations relevées dans les 189 stories le 2026-12-28, sur la ligne « Exigences » de chacune. La fin d'une désignation de
+Citations relevées dans les 192 stories le 2026-12-28, sur la ligne « Exigences » de chacune. La fin d'une désignation de
 mandataire est la story 6.30. La session de qui agit est la story 1.29, le compte relu à la connexion la 1.30 et la 1.42, la demande de mot de passe
 gardée la 1.31, les titres relus sous chaque verrou la 1.32. Une fiche effacée est refusée en 3.9, l'effacement envoyé avec un autre geste
 est en 3.10, son retour après une restauration en 3.11, sa réponse en 3.12, ce qui le retient en 3.13. Un PV qui nomme une personne effacée
@@ -1652,14 +1659,14 @@ n'existe.
 | SEC-020 | confirmation par l'ancienne route d'activation, et courriel à l'ancienne adresse | fait : contrat, architecture § 4. Le lien seul confirme : ni mot de passe, ni session ouverte |
 | SEC-018, SEC-020, courriel d'une fiche | à confirmer jusqu'au lien, code récent, motif demandé et non exigé, annonce `courriel_modifie`, effacement à quatre-vingt-dix jours | fait : modèle A5, PRD, contrat (`POST /personnes`), architecture § 4, ADR 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |
 | SEC-018, SEC-020, accès fermé | commande du serveur, annonce `acces_ferme`, aucune route ; liste à relire dans toutes les ACP, titre clos ou non | fait : PRD, contrat (nature de l'annonce), architecture § 9 bis, ADR 0065 et 0069. Textes fixés au [§ 5](#5-ce-que-chaque-test-doit-voir) |
-| SEC-023, SEC-029, lecture en tenant la séance | aucun droit neuf ; une lecture qui finit au PV transmis, composée par une seule fonction | fait : modèle G11 et § 13, PRD, contrat (`x-tenue-de-seance`), architecture § 4. Citation à ajouter aux stories. Pas éprouvé |
+| SEC-023, SEC-029, lecture en tenant la séance | aucun droit neuf ; une lecture qui finit au PV transmis, composée par une seule fonction | fait : modèle G11 et § 13, PRD, contrat (`x-tenue-de-seance`), architecture § 4, stories 4.5, 4.7, 4.9 et 4.22. Pas éprouvé |
 | SEC-015, SEC-023, SEC-024, observations des occupants | table à part ; effacement avec le PV transmis, ou à l'étape de chaque jour ; une sorte de ligne de plus au journal hors de la machine | fait : modèle G21, FR-021, contrat, architecture § 9, ADR 0071, stories 4.22 et 4.23. Moments à confirmer (question 61), garde des sauvegardes à convenir avec Sluis. Pas éprouvé |
 | SEC-007, SEC-021, preuve et empreinte d'une demande | un sel par acte, vérification au serveur ; une clé du coffre pour l'empreinte d'une demande, avec sa version ; une opération de plus demandée au coffre | fait : modèle A1, contrat, architecture, ADR 0067. L'ADR attend la signature du PO. Pas éprouvé |
 | SEC-001, SEC-014, litige et partie adverse | champs absents pour elle ; litige corrigé jugé sur les deux ; fin sans jugement par le syndic seul ; aucun droit de plus | fait : modèle C15, FR-027, contrat (`x-partie-adverse`), architecture § 4, ADR 0068, stories 4.24, 4.25, 4.26 et 4.32. Pas éprouvé |
 | SEC-001, SEC-002, charges d'un procès | lien caché dans les deux sens à la partie adverse et au comptable externe ; « litige_inconnu » sous tout titre qui ne lit pas les litiges | fait : modèle C14 et T9, FR-027 et FR-032, contrat (`x-comptable-externe`), architecture § 4, ADR 0065 et 0068, stories 5.26 à 5.29 et 6.39. Pas éprouvé |
 | SEC-014, syndic partie adverse | gestes sur les charges et correction du litige laissés à un autre syndic en fonction, délégués compris | fait : modèle C15, FR-027, contrat (« syndic_partie_adverse », 403 `titre_insuffisant`, sur les litiges et les charges), ADR 0068, stories 4.25 et 5.28. Pas éprouvé |
-| SEC-018, litige corrigé | remplacer un litige est le quinzième geste sensible, car il change qui le lit, peut déplacer des charges, et fait courir le dernier mois des votes gardés. Il n'efface rien. L'inscrire, sa fin ou un jugement n'en est pas un | décidé par délégation du PO. Fait : modèle A5 et C15, FR-003, FR-027, contrat, matrice, gate, ADR 0068, stories 4.25 et 5.27. Pas éprouvé |
-| SEC-007, SEC-009, SEC-015, SEC-023, SEC-024, votes notés et trace de séance | deux tables à part, hors de tout contenu haché ; un terme, calculé par une seule fonction et tenu aussi par la base ; un litige les retient, et le corriger n'efface rien ; aucun lecteur de plus ; trois sortes de lignes de plus au journal | décidé par délégation du PO. Fait : modèle G17, FR-023, FR-024 et FR-045, contrat, matrice, architecture § 9, ADR 0066, 0067 et 0071, stories 4.27 à 4.31. Durées à confirmer (questions 19 et 61). Pas éprouvé |
+| SEC-018, litige corrigé | remplacer un litige est le quinzième geste sensible, car il change qui le lit, peut déplacer des charges, et fait courir le dernier mois des votes gardés. Il n'efface rien. L'inscrire, sa fin ou un jugement n'en est pas un | décidé par délégation du PO. Fait : modèle A5 et C15, FR-003, FR-027, contrat, matrice, gate, ADR 0068, stories 4.25, 4.33 et 5.27. Pas éprouvé |
+| SEC-007, SEC-009, SEC-015, SEC-023, SEC-024, votes notés et trace de séance | deux tables à part, hors de tout contenu haché ; un terme, calculé par une seule fonction et tenu aussi par la base ; un litige les retient, et le corriger n'efface rien ; aucun lecteur de plus ; trois sortes de lignes de plus au journal | décidé par délégation du PO. Fait : modèle G17, FR-023, FR-024 et FR-045, contrat, matrice, architecture § 9, ADR 0066, 0067 et 0071, stories 4.27 à 4.31 et 4.33 à 4.35. Durées à confirmer (questions 19 et 61). Pas éprouvé |
 | SEC-015, SEC-021, SEC-025, clé d'envoi et politique du coffre | rejeu pendant trente jours, puis plus rien n'est gardé ; une clé du coffre par usage, que le serveur ne crée, ne remplace ni ne supprime | décidé par délégation du PO. Fait : FR-005, contrat, architecture § 9, ADR 0067, story 0.13. Politique à poser par Sluis, à convenir. Pas éprouvé |
 | SEC-002, décision attaquée | un litige cite les décisions qu'il attaque ; celle d'une autre ACP reçoit la réponse d'une décision inconnue | décidé par délégation du PO. Fait : FR-027, contrat, architecture § 4, ADR 0068, stories 4.11 et 4.25. Pas éprouvé |
 | SEC-022, 025, 026 | rien | sans objet |
