@@ -7,11 +7,12 @@
 #
 # - `test_prevu` nomme le test qui doit le tuer. Pour SEC, il est décrit dans docs/conception/preuves-securite.md.
 #   Pour les autres règles, tous les noms sont proposés. À l'ancrage, le nom passe dans le champ `tests`.
-# - `story` est la story qui l'ancrera. Aucun mutant n'est « à placer ».
+# - `story` est la story qui l'ancrera. Aucun mutant n'est « à placer ». Ce catalogue fait foi : les stories ne recopient
+#   plus les identifiants neufs.
 # - `note` dit la règle cassée, puis « Tue : » et la valeur qui tue le mutant, avec le résultat juste.
 #   Une valeur que le défaut traite comme la règle ne tue rien.
 # - Au plus cinq mutants pour une exigence SEC ou FR, ou pour un ADR. Une règle du modèle (`R-`) peut en avoir plus :
-#   chaque défaut écrit dans une preuve a le sien. (Décidé par délégation du PO ; à écrire dans l'ADR 0072)
+#   chaque défaut écrit dans une preuve a le sien. (Décidé par délégation du PO, story 0.11 ; à écrire dans l'ADR 0072)
 # - Sans `cwe` : règle métier, ou faiblesse que Foyer ne suit pas encore pour ce kit.
 # - Le dépôt est public : une note dit la règle cassée, jamais une façon d'en abuser.
 
@@ -1407,6 +1408,15 @@ note = "Le litige qui retient mon vote serait joint à la réponse. Tue : la ré
 cwe = ["CWE-200"]
 test_prevu = "litige_qui_retient_jamais_nomme"
 
+[[mutant]]
+id = "M-FR-045-4"
+protege = "FR-045"
+attendu = "prévu"
+story = "4.30"
+note = "La phrase d'un avertissement lu en séance resterait dans mes données après le PV. Tue : PV transmis, « toutes mes données » donne l'acte, le cas et le moment, sans la phrase."
+cwe = ["CWE-200"]
+test_prevu = "phrase_absente_apres_le_pv"
+
 
 # ---- Votes
 
@@ -1608,15 +1618,47 @@ protege = "R-G9"
 attendu = "prévu"
 story = "4.7"
 note = "Les quatre cinquièmes seraient remplacés par trois quarts. Tue : 790 pour, 200 contre, refusé, car il en faut 792."
-test_prevu = "deux_tiers_sans_arrondi"
+test_prevu = "quatre_cinquiemes_pas_trois_quarts"
 
 [[mutant]]
 id = "M-R-G9-5"
 protege = "R-G9"
 attendu = "prévu"
-story = "4.7"
+story = "4.1"
 note = "Des travaux aux parties communes seraient rangés parmi les décisions à la majorité absolue. Tue : 439 pour, 220 contre, refusé."
-test_prevu = "deux_tiers_sans_arrondi"
+test_prevu = "nature_donne_sa_majorite"
+
+[[mutant]]
+id = "M-R-G0-1"
+protege = "R-G0"
+attendu = "prévu"
+story = "4.1"
+note = "L'échéance de l'assemblée ordinaire serait en retard dès le dernier jour de sa période. Tue : période du 1er au 15 mars 2027, à tenir le 15, en retard le 16."
+test_prevu = "echeance_de_l_assemblee_ordinaire"
+
+[[mutant]]
+id = "M-R-G0-2"
+protege = "R-G0"
+attendu = "prévu"
+story = "4.1"
+note = "L'échéance de l'assemblée ordinaire se montrerait un jour trop tôt. Tue : période du 1er au 15 mars 2027, rien le 30 novembre 2026, lue le 1er décembre."
+test_prevu = "echeance_de_l_assemblee_ordinaire"
+
+[[mutant]]
+id = "M-R-G3-1"
+protege = "R-G3"
+attendu = "prévu"
+story = "4.3"
+note = "Un cinquième tout juste serait tenu pour trop peu. Tue : 200 quotités sur 1 000, aucun avertissement ; 199, l'avertissement."
+test_prevu = "un_cinquieme_exactement_suffit"
+
+[[mutant]]
+id = "M-R-G15-1"
+protege = "R-G15"
+attendu = "prévu"
+story = "4.10"
+note = "Les quatre mois du recours seraient comptés comme cent vingt jours. Tue : assemblée du 12 mars 2027, le délai finit le 12 juillet, et non le 10."
+test_prevu = "recours_en_mois_pas_en_jours"
 
 [[mutant]]
 id = "M-R-G9-6"
@@ -1695,6 +1737,14 @@ cwe = ["CWE-863"]
 test_prevu = "auteur_d_une_version_remplacee"
 
 [[mutant]]
+id = "M-R-C8-4"
+protege = "R-C8"
+attendu = "prévu"
+story = "5.17"
+note = "L'écart d'avant la reprise serait rendu à chaque clôture. Tue : A2 reçoit 144,00 € pour 2027, puis 0,00 € pour 2028 quand l'écart de 2028 est nul, et non 64,00 €."
+test_prevu = "ecart_d_avant_la_reprise_rendu_une_fois"
+
+[[mutant]]
 id = "M-R-C13-1"
 protege = "R-C13"
 attendu = "prévu"
@@ -1749,6 +1799,22 @@ attendu = "prévu"
 story = "5.20"
 note = "Chaque note de crédit serait comparée seule à la charge, sans les notes déjà inscrites. Tue : deux notes qui dépassent ensemble une charge de 100,01 €, la seconde est refusée."
 test_prevu = "notes_jamais_au_dela_de_la_charge"
+
+[[mutant]]
+id = "M-R-A3-2"
+protege = "R-A3"
+attendu = "prévu"
+story = "5.20"
+note = "Une note de crédit sans pièce se validerait au premier envoi, sans avertissement. Tue : note de -50,00 € sans pièce, 409 `avertissement_a_lire`, et rien n'est écrit."
+test_prevu = "note_sans_piece_avertit"
+
+[[mutant]]
+id = "M-R-A3-3"
+protege = "R-A3"
+attendu = "prévu"
+story = "5.20"
+note = "Une note de crédit sans pièce resterait refusée après l'avertissement. Tue : note de -50,00 €, second envoi avec l'empreinte, validée et marquée « sans pièce »."
+test_prevu = "note_sans_piece_avertit"
 
 [[mutant]]
 id = "M-R-C19-3"
@@ -1901,6 +1967,14 @@ attendu = "prévu"
 story = "5.25"
 note = "La part d'un lot sans titulaire serait comptée comme due. Tue : 472,50 € « à appeler », dans aucun solde."
 test_prevu = "part_a_appeler_hors_des_soldes"
+
+[[mutant]]
+id = "M-R-C3-4"
+protege = "R-C3"
+attendu = "prévu"
+story = "5.6"
+note = "Le dernier appel d'un budget ne prendrait pas les centimes qui restent. Tue : budget de 12 000,01 €, trois appels de 3 000,00 €, puis un de 3 000,01 €."
+test_prevu = "quatre_trimestres_font_l_annee"
 
 [[mutant]]
 id = "M-R-C10-1"
@@ -2554,7 +2628,7 @@ id = "M-R-G17-19"
 protege = "R-G17"
 attendu = "prévu"
 story = "4.28"
-note = "Le mois partirait du jour du jugement, et non de son inscription. Tue : jugement inscrit le 10 janvier 2028, gardés jusqu'au 10 février compris."
+note = "Le mois partirait du jour du jugement, et non de son inscription. Tue : jugement rendu le 20 décembre 2027, inscrit le 10 janvier 2028, gardés jusqu'au 10 février compris, et non jusqu'au 20 janvier."
 test_prevu = "un_mois_apres_l_inscription"
 
 [[mutant]]
@@ -2635,7 +2709,7 @@ id = "M-R-G17-29"
 protege = "R-G17"
 attendu = "prévu"
 story = "4.33"
-note = "Le remplacement d'un litige ne relirait pas les recours qui le citent. Tue : litige remplacé le 1er août 2027 et qui vise l'assemblée, recours en cours, votes retenus dès ce jour."
+note = "Le remplacement d'un litige ne relirait pas les recours qui le citent. Tue : litige déjà fini, recours en cours qui ne cite que lui, remplacé le 1er août 2027 par un litige qui vise l'assemblée, votes encore gardés le 13 août."
 test_prevu = "recours_suit_le_litige_cite"
 
 [[mutant]]
@@ -2668,7 +2742,7 @@ protege = "R-G17"
 attendu = "prévu"
 story = "4.34"
 note = "Une nouvelle fin compterait depuis la fin annulée. Tue : fin annulée le 20 janvier 2028, nouvelle fin le 1er février, gardés jusqu'au 1er mars."
-test_prevu = "fin_corrigee_ne_prolonge_pas"
+test_prevu = "fin_annulee_puis_refaite"
 
 [[mutant]]
 id = "M-R-G17-34"
@@ -2762,6 +2836,14 @@ cwe = ["CWE-863"]
 test_prevu = "pv_pas_transmis_n_ouvre_rien"
 
 [[mutant]]
+id = "M-R-G17-55"
+protege = "R-G17"
+attendu = "prévu"
+story = "4.29"
+note = "L'annonce « PV pas transmis » garderait l'ancien jour après un jugement tardif. Tue : fin du 1er mars 2028, jugement déposé le 20, l'annonce dit le 21 avril, et non le 2."
+test_prevu = "annonce_dit_le_nouveau_jour"
+
+[[mutant]]
 id = "M-R-G17-45"
 protege = "R-G17"
 attendu = "prévu"
@@ -2774,7 +2856,7 @@ id = "M-R-G17-46"
 protege = "R-G17"
 attendu = "prévu"
 story = "4.31"
-note = "Un PV transmis de nouveau après une restauration compterait depuis ce nouveau dépôt. Tue : transmis, restauré, puis transmis de nouveau, le terme suit la première date."
+note = "Un PV transmis de nouveau après une restauration compterait depuis ce nouveau dépôt. Tue : sauvegarde du 1er août 2027, PV transmis le 5, restauration le 10, PV transmis de nouveau le 20, votes effacés le 13, et non le 20."
 test_prevu = "transmission_datee_par_le_journal"
 
 [[mutant]]
@@ -2950,6 +3032,14 @@ note = "Le code récent serait demandé avant de juger la personne. Tue : syndic
 test_prevu = "refus_d_un_litige_dans_l_ordre"
 
 [[mutant]]
+id = "M-R-A7-1"
+protege = "R-A7"
+attendu = "prévu"
+story = "4.26"
+note = "Un jugement qui ne cite ni litige, ni décision s'inscrirait, sans effet. Tue : jour, pièce et texte seuls, refusé `champ_invalide`, et rien n'est annoncé."
+test_prevu = "jugement_sans_objet_refuse"
+
+[[mutant]]
 id = "M-R-C14-1"
 protege = "R-C14"
 attendu = "prévu"
@@ -2970,10 +3060,18 @@ test_prevu = "charge_liee_une_seule_fois"
 id = "M-R-C14-3"
 protege = "R-C14"
 attendu = "prévu"
-story = "5.29"
-note = "L'écriture corrective montrerait encore le lien entre une charge et un litige. Tue : partie adverse, puis comptable externe, la même forme avec zéro, une ou trois charges liées."
+story = "6.39"
+note = "L'écriture corrective montrerait encore le lien entre une charge et un litige. Tue : 2027 clos, procès gagné, la partie adverse lit 160,00 €, l'exercice et l'issue, sans la charge ; pour le comptable externe, le champ est absent."
 cwe = ["CWE-200"]
 test_prevu = "lien_charge_litige_cache"
+
+[[mutant]]
+id = "M-R-C14-4"
+protege = "R-C14"
+attendu = "prévu"
+story = "6.39"
+note = "Lier une charge d'un exercice clos à un litige déjà gagné n'écrirait aucune correction. Tue : charge de 1 000,00 € de 2027 liée en 2028, 160,00 € rendus à A2."
+test_prevu = "lien_tardif_ecrit_la_correction"
 
 [[mutant]]
 id = "M-R-T9-1"
@@ -3010,7 +3108,7 @@ id = "M-R-A1-1"
 protege = "R-A1"
 attendu = "prévu"
 story = "0.5"
-note = "Le sel de la preuve serait tiré une fois par ACP, et non pour chaque acte. Tue : deux actes identiques, deux empreintes différentes."
+note = "Le sel de la preuve serait tiré une fois par ACP, et non pour chaque acte. Tue : deux actes identiques dans la même ACP, l'empreinte de leur contenu diffère, sans regarder celle de l'entrée."
 test_prevu = "sel_propre_a_chaque_acte"
 
 [[mutant]]

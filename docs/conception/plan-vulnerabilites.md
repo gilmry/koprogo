@@ -72,7 +72,7 @@ correctif ; avec Sluis, qui peut isoler ou arrêter le service si aucune des deu
 | Produit qui tourne : analyse dynamique | OWASP ZAP, depuis le contrat et les parcours. Il n'attaque que la cible jetable. À trier | chaque semaine, et avant une version | à convenir : pas encore dans `kit-actix` |
 | Produit qui tourne : essais d'une personne | les [65 scénarios](tests-intrusion.md#4-les-scénarios), sur une préproduction isolée à données fictives | 38 avant toute donnée réelle dans l'écran visé, 27 avant la release, 26 rejoués à chaque release | écrits, aucun joué |
 | Produit qui tourne : part de Sluis | flux, certificats, journaux, alertes, restauration (TI-46 à TI-55) | huit avant toute donnée réelle, deux avant la release, dont quatre rejoués à chaque release | à convenir avec Sluis |
-| Faiblesses connues (CWE) reliées aux exigences | [catalogue des mutants](../../tests/mutants/catalogue.toml), lu par `veille.py` de Foyer : CWE 4.21, CAPEC 3.9 [20] (§ 8) | à chaque mutant neuf, et avant une version | écrit : 206 mutants prévus, **aucun joué** |
+| Faiblesses connues (CWE) reliées aux exigences | [catalogue des mutants](../../tests/mutants/catalogue.toml), lu par `veille.py` de Foyer : CWE 4.21, CAPEC 3.9 [20] (§ 8) | à chaque mutant neuf, et avant une version | écrit : 361 mutants prévus, **aucun joué** |
 | Signalement d'une personne | [SECURITY.md](../../SECURITY.md) | à réception | **déjà** |
 
 - **Une analyse par semaine, même sans commit.** Une faille publiée ne prévient pas le dépôt.
@@ -273,26 +273,32 @@ et les personnes invitées, lisent un avis en brouillon [15]. Chaque avis porte 
 
 ## 8. Mutants et faiblesses connues
 
-*Rempli par le Veilleur mutants, relu par l'architecte sécurité, puis complété de six mutants qui restent à relire. Tous les chiffres sont du 2026-12-27.*
+*Rempli par le Veilleur mutants. L'architecte sécurité a relu les 206 premiers, sauf six. Le Testing engineer a relu les 143 suivants
+([pertinence des tests, § 3.4](pertinence-des-tests.md)). Les douze derniers restent à relire. Tous les chiffres sont du 2026-12-28.*
 
-**Aucune exigence n'est couverte aujourd'hui.** Il n'y a pas de code : les 206 mutants du [catalogue](../../tests/mutants/catalogue.toml) sont « prévu ». Un mutant
+**Aucune exigence n'est couverte aujourd'hui.** Il n'y a pas de code : les 361 mutants du [catalogue](../../tests/mutants/catalogue.toml) sont « prévu ». Un mutant
 prévu, non joué ou survivant ne couvre rien ([ADR 0072](../adr/0072-mutants-declares.md)).
 
 ### Ce que le catalogue prévoit
 
 | Thème | Avant 1 | Incrément 1 | 2 | 3 | 4 | Total |
 |---|---|---|---|---|---|---|
-| Sécurité (SEC) | 40 | 61 | 6 | 6 | 10 | 123 |
-| Sécurité, portée par une exigence du produit | 1 | 8 | 0 | 1 | 1 | 11 |
-| Votes | 0 | 0 | 24 | 0 | 0 | 24 |
-| Argent | 0 | 0 | 0 | 15 | 11 | 26 |
-| Titres, mandats, lots | 0 | 12 | 2 | 0 | 8 | 22 |
-| **Total** | **41** | **81** | **32** | **22** | **30** | **206** |
+| Sécurité (SEC) | 41 | 62 | 9 | 6 | 10 | 128 |
+| Sécurité, portée par une exigence du produit | 6 | 11 | 6 | 1 | 1 | 25 |
+| Votes | 0 | 0 | 32 | 0 | 0 | 32 |
+| Argent | 0 | 2 | 0 | 25 | 12 | 39 |
+| Titres et mandats | 0 | 30 | 8 | 0 | 10 | 48 |
+| Séance, observations et assemblée hors de KoproGo | 0 | 4 | 6 | 0 | 3 | 13 |
+| Votes notés et trace de séance : leur fin | 0 | 0 | 52 | 0 | 0 | 52 |
+| Litiges, partie adverse et pièces privées | 0 | 0 | 10 | 8 | 2 | 20 |
+| Preuve d'un acte | 2 | 2 | 0 | 0 | 0 | 4 |
+| **Total** | **49** | **111** | **123** | **40** | **38** | **361** |
 
 - Comptés par un script jetable, hors du dépôt, sur le numéro d'epic de chaque story. `grep -c '^\[\[mutant\]\]' tests/mutants/catalogue.toml` redonne le total.
 - **Chaque mutant a sa story** : `grep -c '^story = "à placer"' tests/mutants/catalogue.toml` rend 0. Un mutant sans story ne se jouerait jamais.
 - **Durée du rejeu : à mesurer.** Rien n'a été compilé. Le total est le nombre de mutants multiplié par la durée d'un seul, puisqu'ils passent l'un
-  après l'autre. À titre de calcul, trois minutes chacun feraient un peu plus de dix heures. La story 0.3 en porte 15 : tenir les trente minutes d'une PR y demande deux minutes chacun.
+  après l'autre. À titre de calcul, trois minutes chacun feraient un peu plus de dix-huit heures. La story 0.3 en porte 16 : tenir
+  les trente minutes d'une PR y demande moins de deux minutes chacun.
 
 ### Exigence, faiblesse, attaque, mutant
 
@@ -314,21 +320,21 @@ prévu, non joué ou survivant ne couvre rien ([ADR 0072](../adr/0072-mutants-de
 | SEC-012 | 22, 79, 434, 862 | 126 | `M-SEC-012-1` à `-4` | 0 sur 4 |
 | SEC-013 | 200, 312, 532, 598, 863 | 37 | `M-SEC-013-1` à `-5` | 0 sur 5 |
 | SEC-014 | 362, 863 | 29 | `M-SEC-014-1` à `-5` | 0 sur 5 |
-| SEC-015 | 117, 209, 532 | 93 | `M-SEC-015-1` à `-4` | 0 sur 4 |
+| SEC-015 | 117, 200, 209, 532 | 93 | `M-SEC-015-1` à `-5` | 0 sur 5 |
 | SEC-016 | 352, 614, 1004, 1021, 1275 | 62, 102, 103 | `M-SEC-016-1` à `-5` | 0 sur 5 |
 | SEC-017 | 20, 362, 770, 799 | 29, 125 | `M-SEC-017-1` à `-4`, `-6` | 0 sur 5 |
 | SEC-018 | 306, 308, 640, 1463 | 50 | `M-SEC-018-1` à `-5` | 0 sur 5 |
 | SEC-019 | 778 | aucune | `M-SEC-019-1` à `-4` | 0 sur 4 |
 | SEC-020 | 200, 345, 863 | aucune | `M-SEC-020-1` à `-5` | 0 sur 5 |
-| SEC-021 | 362, 639, 863 | 29 | `M-SEC-021-1` à `-4` | 0 sur 4 |
+| SEC-021 | 362, 639, 863 | 29 | `M-SEC-021-1` à `-5` | 0 sur 5 |
 | SEC-022 | 79, 155, 693, 1236 | 592 | `M-SEC-022-1` à `-5` | 0 sur 5 |
-| SEC-023 | 639, 778, 863 | aucune | `M-SEC-023-1` à `-4` | 0 sur 4 |
-| SEC-024 | 863, 1464 | aucune | `M-SEC-024-1` à `-4` | 0 sur 4 |
+| SEC-023 | 639, 778, 863 | aucune | `M-SEC-023-1` à `-5` | 0 sur 5 |
+| SEC-024 | 863, 1464 | aucune | `M-SEC-024-1` à `-5` | 0 sur 5 |
 | SEC-025 | 489, 1188 | aucune | `M-SEC-025-1` à `-3` | 0 sur 3 |
 | SEC-026 | sans objet | sans objet | aucun : c'est un gate, pas une règle du code (ADR 0072) | sans objet |
 | SEC-027 | 200, 778, 863 | aucune | `M-SEC-027-1` à `-4` | 0 sur 4 |
 | SEC-028 | 200, 345, 918 | 664 | `M-SEC-028-1` à `-3` | 0 sur 3 |
-| SEC-029 | 345, 778 | aucune | `M-SEC-029-1` à `-4` | 0 sur 4 |
+| SEC-029 | 200, 345, 778 | aucune | `M-SEC-029-1` à `-5` | 0 sur 5 |
 | SEC-030 | aucune | aucune | `M-SEC-030-1` à `-4` | 0 sur 4 |
 
 Une exigence de sécurité qui a déjà ses cinq mutants fait porter le reste par l'exigence du produit qu'elle protège :
@@ -337,12 +343,19 @@ Une exigence de sécurité qui a déjà ses cinq mutants fait porter le reste pa
 |---|---|---|---|---|---|
 | FR-002 | SEC-017 | 770, 799 | 125 | `M-FR-002-1` | 0 sur 1 |
 | FR-003 | SEC-004 | 308, 521, 565, 645, 916 | 2, 16, 39, 55 | `M-FR-003-1` à `-5` | 0 sur 5 |
-| FR-005 | SEC-001 | 525 | 37 | `M-FR-005-1` | 0 sur 1 |
+| FR-005 | SEC-001, SEC-015, SEC-021 | 328, 525 | 37 | `M-FR-005-1` à `-5` | 0 sur 5 |
+| FR-024 | SEC-005 | 1464 | aucune | `M-FR-024-1` | 0 sur 1 |
+| FR-027 | SEC-002 | 204 | aucune | `M-FR-027-1` à `-2` | 0 sur 2 |
 | FR-035 | SEC-017 | 770 | aucune | `M-FR-035-1` | 0 sur 1 |
 | FR-040 | SEC-017 | 770 | 130 | `M-FR-040-1` à `-2` | 0 sur 2 |
 | FR-043 | SEC-017 | 770, 799 | 125 | `M-FR-043-1` | 0 sur 1 |
+| FR-045 | SEC-001, SEC-023 | 200, 639 | aucune | `M-FR-045-1` à `-4` | 0 sur 4 |
+| ADR 0064 | SEC-015 | 200 | aucune | `M-ADR-0064-1` à `-2` | 0 sur 2 |
+| ADR 0067 | SEC-025 | aucune | aucune | `M-ADR-0067-1` | 0 sur 1 |
 
-Les votes, l'argent et une partie des titres n'ont pas de CWE : ce sont des règles métier. Chacun de ces mutants nomme sa règle du
+La limite de cinq vaut pour une exigence SEC ou FR et pour un ADR, pas pour une règle `R-` du modèle.
+
+La plupart des mutants des votes, de l'argent et des titres n'ont pas de CWE : ce sont des règles métier. Chacun de ces mutants nomme sa règle du
 [modèle](../domaine/modele-de-domaine.md) ou son exigence du [PRD](prd.md).
 
 ### Faiblesses connues
@@ -361,11 +374,11 @@ au moins un mutant prévu. Les 9 autres :
 | 1007 | sans objet : rien ne se reconnaît à la seule forme d'un nom. Un fournisseur se compare par son numéro et son compte (SEC-011), une personne par sa fiche, et KoproGo n'affiche aucune adresse web saisie par une personne comme un lien |
 
 Les douze autres faiblesses à arbitrer ont une exigence qui les porte : 614, 1004 et 1021 (SEC-016), 117 (SEC-015), 155 (SEC-022), 158 (SEC-010),
-328 (SEC-007), 525 (SEC-001, par FR-005), 521, 565, 645 et 916 (SEC-004, par FR-003).
+328 (SEC-007, et FR-005), 525 (SEC-001, par FR-005), 521, 565, 645 et 916 (SEC-004, par FR-003).
 
 - **L'outil ne lit pas « prévu »**. Il range ces mutants avec les « non joués » et compte toute faiblesse sans mutant tué comme orpheline. Les 46 et les 9 sont donc
   comptés à part.
-- **26 mutants SEC n'ont pas de CWE.** Pour certains, la faiblesse existe chez MITRE, mais l'index de Foyer ne la suit pas : 93, 294, 295, 319, 833.
+- **27 mutants SEC n'ont pas de CWE.** Pour certains, la faiblesse existe chez MITRE, mais l'index de Foyer ne la suit pas : 93, 294, 295, 319, 833.
 
 ## Sources
 

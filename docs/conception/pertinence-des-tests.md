@@ -6,10 +6,10 @@ Proposé, décidé par délégation du PO. Aucun code produit n'existe : on juge
 ## 1. Verdict : CONCERNS, plus rien de bloquant
 
 Les sept trous bloquants et les dix trous importants du 27 décembre sont fermés dans les textes. Tous les calculs refaits
-sont justes. Il reste trois cas de story à préciser, un test à écrire, cinq notes de mutants à corriger et deux noms de test
-à changer. Aucun ne remet une règle en cause.
+sont justes. Il restait trois cas de story à préciser, un test à écrire, cinq notes de mutants à corriger et deux noms de test
+à changer. Aucun ne remettait une règle en cause. Côté mutants, c'est fait le même jour (§ 7).
 
-- **Aujourd'hui** : les 143 mutants neufs, un par un, sur 349. Les huit règles récrites, T9, T10, M3, A5, G17, C14, C15 et M21.
+- **Aujourd'hui** : les 143 mutants neufs, un par un, sur les 349 d'alors. Les huit règles récrites, T9, T10, M3, A5, G17, C14, C15 et M21.
   Les tests de 61 stories sur 192.
 - **Le 27 décembre** : tous les tests d'alors, 156 lignes de test du PRD, 206 notes de mutants, dont 72 jugées à fond.
 - **Repères** : `4:308` veut dire ligne 308 du fichier de l'epic 4, dans [stories](stories/README.md). La colonne « modele » donne
@@ -250,6 +250,9 @@ Les 22 mutants du 27 décembre meurent. T5 et M4 ont leur valeur en 1.9 et 1.6.
 
 ### 3.4 Les 143 mutants neufs
 
+*Repris le 28 décembre par le Veilleur mutants : les cinq notes ambiguës portent la valeur ci-dessous, et le catalogue compte 361 mutants.
+Les douze de cette reprise ne sont pas relus.*
+
 | Résultat | Nombre |
 |---|---|
 | Meurt avec la valeur écrite | 138 |
@@ -266,7 +269,8 @@ Les dates et les montants des notes sont refaits. Aucune erreur. Les cinq ambigu
 | M-R-A1-1 (0.5) | Dans deux ACP, les empreintes diffèrent même avec un sel par ACP. Et deux entrées de la chaîne diffèrent toujours | Deux actes identiques **dans la même ACP** : comparer l'empreinte du contenu, pas celle de l'entrée |
 | M-R-C14-3 (5.29) | Le défaut est dans l'écriture corrective, la valeur ne la cite pas | 2027 clos, procès gagné : la partie adverse lit 160,00 €, l'exercice et l'issue, sans la charge ; le comptable externe, champ absent. Ce cas est en 6.39 (6:1383) |
 
-Deux noms de test ne vont pas : M-R-G9-4 et M-R-G9-5 attendent « deux_tiers_sans_arrondi », qui dit autre chose. Noms au § 3.5.
+Deux noms de test n'allaient pas : M-R-G9-4 et M-R-G9-5 attendaient « deux_tiers_sans_arrondi », qui dit autre chose. Ils attendent
+maintenant les deux premiers noms du § 3.5.
 
 ### 3.5 Tests sans nom
 
@@ -370,11 +374,12 @@ Une borne reste une borne : au quatorzième jour l'avertissement se montre, au q
 6. **0.5** @security : « deux actes identiques **dans la même ACP** : l'empreinte de leur contenu diffère ».
 7. **Preuves** : inscrire les treize noms du § 3.5, chacun dans sa story.
 
-### À corriger par le Veilleur mutants
+### À corriger par le Veilleur mutants : fait le 28 décembre
 
 1. Notes de M-R-G17-19, M-R-G17-29, M-R-G17-46, M-R-A1-1 et M-R-C14-3 : la valeur du § 3.4. M-R-C14-3 passe en 6.39.
 2. `test_prevu` de M-R-G9-4 et de M-R-G9-5 : les deux premiers noms du § 3.5. M-R-G9-5 passe en 4.1.
-3. Une fois les noms inscrits : un mutant pour chacun des onze autres cas du § 3.5, avec sa colonne « Faux ».
+3. Un mutant pour chacun des onze autres cas du § 3.5, avec sa colonne « Faux ». Douze sont neufs : l'échéance et la note sans pièce en
+   ont deux, un par défaut. La fin annulée puis refaite avait déjà le sien, M-R-G17-33 : il attend maintenant ce test.
 
 ## 8. Pas lu, ou lu en partie
 

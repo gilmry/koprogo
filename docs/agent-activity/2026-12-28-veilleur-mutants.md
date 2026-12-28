@@ -25,6 +25,20 @@
 - La page « à propos » sans appel dehors est rangée sous l'ADR 0064, qui la décide : FR-003 et SEC-015 ont déjà leurs cinq mutants.
 - Quatre cinquièmes et nature de décision attendent `deux_tiers_sans_arrondi`, faute d'un test à leur nom en 4.7.
 
+## Seconde passe, base `659fb5a7`
+
+Elle remplace, plus haut, le total de 349 et le test de M-R-G9-4 et M-R-G9-5.
+
+- 361 mutants, tous « prévu ». Douze neufs, aucun retiré, aucun identifiant changé.
+- Cinq notes récrites avec la valeur du Testing engineer : M-R-G17-19, M-R-G17-29, M-R-G17-46, M-R-A1-1 et M-R-C14-3, qui passe en 6.39.
+- M-R-G9-4 attend `quatre_cinquiemes_pas_trois_quarts`, M-R-G9-5 `nature_donne_sa_majorite`, en 4.1.
+- Les onze autres tests nommés ont leur mutant. `fin_annulee_puis_refaite` reprend M-R-G17-33, qui portait déjà ce défaut.
+  `echeance_de_l_assemblee_ordinaire` et `note_sans_piece_avertit` en ont deux.
+- En-tête du catalogue : la limite de cinq et qui fait foi pour la story d'un mutant.
+- [Plan de vulnérabilités](../conception/plan-vulnerabilites.md), § 8 : tables refaites depuis le catalogue.
+- Contrôle du catalogue par script jetable : zéro erreur. Les gates `secrets` et `conception` ne sont pas lancés dans cette passe.
+- Les douze mutants neufs ne sont pas relus.
+
 ## Pas fait
 
 - Aucun mutant joué, aucune exigence couverte : il n'y a pas de code. Le gate `mutants` n'est pas écrit.
