@@ -3,7 +3,8 @@
 - **Statut** : signé par @gilmry le 2026-12-24, puis précisé le même jour par quatorze décisions du PO (D1 à
   D14, dans [validation.md](../conception/validation.md)) et par trois droits (T10, G3, S1). Le 2026-12-26,
   @gilmry a relu huit points : voir « Décidé par le PO le 2026-12-26 », ci-dessous. Le 2026-12-27, il a
-  décidé qui relit quoi, et quand : voir le [tri en trois groupes](#qui-répond-et-quand). Aucun
+  décidé qui relit quoi, et quand : voir le [tri en trois groupes](#qui-répond-et-quand). Le 2026-12-28, il a pris
+  trois décisions : voir « Décidé par le PO le 2026-12-28 », ci-dessous. Aucun
   professionnel et aucun juriste n'a encore relu ces règles.
 - **Date** : 2026-12-24
 - **Objet** : le jumeau numérique d'une association de copropriétaires belge.
@@ -68,6 +69,15 @@ Partout dans ce modèle, « à confirmer par un juriste » ou « par un comptabl
   réelle.
 - Une erreur découverte après une clôture ne rouvre pas l'exercice : une écriture corrective s'ajoute dans
   l'exercice ouvert (C19).
+
+**Décidé par le PO le 2026-12-28** :
+
+- La trace des corrections faites en assemblée s'efface en même temps que les votes. Cela précise D11, « la trace
+  reste » (G17). L'ASBL confirme les durées avant toute donnée réelle (question 61).
+- Le second administrateur lit la lettre de démission ou l'acte de décès jusqu'à sa confirmation de la fin du mandat
+  d'un syndic. C'est un droit nouveau, pour ces deux pièces seulement (T10, S1).
+- Un devis unique sans motif s'inscrit après un avertissement, avec la mention « motif non donné », lisible par tous.
+  Cela remplace le « motif obligatoire » de D14 (C12).
 
 ## 1. L'idée
 
@@ -249,7 +259,32 @@ KoproGo est un outil d'aide à la conformité. Il ne garantit pas la conformité
       second administrateur et le syndic en place, après une décision « sans quorum » ou « adoptée selon le PV » ; le
       reste est décidé par délégation du PO)
     - **Ce que lit qui confirme** : le motif, le jour dit et la sorte de pièce. Le PV signé se lit selon S1. (Décidé par
-      délégation du PO)
+      délégation du PO) La lettre de démission et l'acte de décès se lisent aussi, comme suit.
+    - **Lettre de démission, acte de décès.** Le second administrateur lit cette pièce, et elle seule, jusqu'à sa
+      confirmation. (PO, 2026-12-28) Les précisions ci-dessous sont décidées par délégation du PO.
+      - **Qui.** Tout administrateur qui peut confirmer cette fin, selon « Qui ne confirme pas », ci-dessus. S'ils sont
+        plusieurs, chacun la lit. Pour la personne qui a préparé, et pour toute autre qui ne peut pas confirmer, rien ne
+        s'ouvre : elle garde ce que ses titres lui donnent déjà.
+      - **Quoi.** La pièce que cite la fin préparée : une lettre de démission pour une démission, un acte de décès pour
+        le décès de la personne syndic. Elle a été déposée comme telle, et cette sorte ne change plus après le dépôt.
+        Aucune autre pièce ne s'ouvre ainsi, même citée par la fin préparée.
+      - **Depuis quand, jusqu'à quand.** De la préparation à la confirmation, même si le dernier jour du mandat vient
+        plus tard. La première confirmation ferme la lecture pour tous. Le droit se juge à chaque lecture.
+      - **Il cesse aussitôt** aussi quand une préparation neuve remplace celle qui attend, quand le mandat finit
+        autrement, terme compris, et pour qui n'est plus administrateur ou ne peut plus confirmer.
+      - **Pièce remplacée.** Une fin préparée ne se retouche pas : l'autre pièce demande une préparation neuve.
+        L'ancienne se ferme, la nouvelle s'ouvre à qui peut confirmer la nouvelle.
+      - **Pièce absente.** Sans pièce, aucune fin ne se prépare pour ces deux motifs : il n'y a rien à lire. Pièce
+        retirée entre-temps (S5) : son contenu ne s'ouvre plus, pour personne.
+      - **Pièce faite pour un litige.** Elle reste privée (C15) : ce droit ne l'ouvre pas. Là où la fin préparée se lit,
+        l'écran dit : « Cette pièce est privée. Votre titre ne l'ouvre pas. » Le même texte vaut pour toute pièce de
+        cette fin que le titre n'ouvre pas, et le lien direct répond comme pour une pièce inconnue.
+      - **Lire n'est pas obligatoire.** Sans l'avoir ouverte, ou si elle ne s'ouvre pas, il peut confirmer, ou renoncer.
+      - **Trace.** Chaque lecture en laisse une, comme pour la pièce d'un acte de base (S1) : qui, quand, quelle pièce,
+        pour quelle fin. Elle ne dit rien du contenu. Si elle ne s'écrit pas, la pièce ne s'ouvre pas.
+      - **Exemple.** Bruno démissionne pour le 30 juin 2027. Sofia prépare la fin le 5 mai, avec sa lettre. Rosa peut la
+        lire dès ce jour. Le 6 mai, Sofia prépare de nouveau, avec une autre lettre : la première se ferme, la seconde
+        s'ouvre. Rosa confirme le 7 mai et ne la lit plus, alors que Bruno reste syndic jusqu'au 30 juin compris.
     - **Dernier jour.** C'est le jour de la confirmation, compté en entier, ou le jour dit par la pièce s'il vient plus
       tard. Si la pièce ne dit aucun jour, jugement et lettre compris, c'est celui de la confirmation. (Décidé par
       délégation du PO) Il ne dépasse jamais le terme du mandat. Rien n'est rétroactif : d'ici là, le titre et ses
@@ -994,7 +1029,8 @@ s'ajoute dans l'exercice ouvert (C19).
 - **G17.** Le quorum se constate une fois, à l'ouverture. La majorité se calcule avec
   ceux qui sont là **au moment du vote**. Un départ change donc la seconde, jamais le
   premier. (Loi, 3.87 §§ 5 et 8) L'arrivée d'un retardataire se note comme un départ. Une
-  erreur de séance se corrige avant le PV signé, et la trace reste. Si la présence à
+  erreur de séance se corrige avant le PV signé, et la trace reste (D11), jusqu'à l'effacement des votes : elle
+  s'efface en même temps qu'eux. (PO, 2026-12-28) Si la présence à
   l'ouverture était fausse, le quorum est recalculé. Sans quorum, les votes ne tombent plus : ils gardent leur
   résultat, marqué « sans quorum », comme en G5. (PO, 2026-12-27, pour la séance sans quorum ; l'effet sur les votes
   est décidé par délégation du PO)
@@ -1013,8 +1049,9 @@ s'ajoute dans l'exercice ouvert (C19).
     jour et l'auteur. Pour un vote, c'est l'ancien résultat. La personne qui tient la séance les relit
     jusqu'au PV transmis. Ensuite, chacun lit ce que dit le PV (G12). (Décidé par délégation du PO)
   - **Fin des bulletins et de la trace de séance.** La trace de séance est ce qui nomme quelqu'un sans être au PV : heures
-    d'arrivée et de départ, valeur d'avant une correction, motif, auteur. (Décidé par délégation du PO, comme tout ce
-    point, à confirmer par l'ASBL : questions 19 et 61)
+    d'arrivée et de départ, valeur d'avant une correction, motif, auteur. La trace des corrections s'efface en même
+    temps que les votes. (PO, 2026-12-28, à confirmer par l'ASBL avant toute donnée réelle) Le reste de ce point, durées
+    comprises, est décidé par délégation du PO, à confirmer par l'ASBL : questions 19 et 61.
     - **Quand.** Les deux s'effacent cinq mois après l'assemblée. Si le PV est transmis plus tard, ils s'effacent à sa
       transmission. Sans PV transmis, ils s'effacent au plus tard douze mois après l'assemblée.
       Si le jour manque dans le mois d'arrivée, c'est le dernier jour de ce mois.
@@ -1506,11 +1543,9 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
     même somme compte alors deux fois, jusqu'à son annulation. (Décidé par délégation du PO)
 - **C12.** Au-dessus du montant fixé par l'assemblée, plusieurs devis sont présentés,
   sur un même cahier des charges. (Loi, 3.88 § 1er, 1° c ; 3.89 § 5, 11°) Le montant cite
-  la décision qui le fixe. Un seul devis est accepté, avec un motif visible de
-  tous les copropriétaires. (PO, D14)
-  - **Motif absent : règle adoucie, à confirmer par le PO.** Le PO avait décidé un « motif obligatoire » (D14). Depuis
-    les cinq cas du § 1, un devis unique sans motif s'inscrit après un avertissement, et tous lisent « motif non
-    donné ». Ce changement est décidé par délégation du PO. S'il ne le confirme pas, le motif redevient obligatoire.
+  la décision qui le fixe. Un seul devis est accepté. Son motif est visible de tous les copropriétaires. (PO, D14)
+  - **Motif absent.** Un devis unique sans motif s'inscrit après un avertissement, et tous lisent « motif non donné ».
+    (PO, 2026-12-28) Cette règle remplace le « motif obligatoire » de D14.
   - **Sans cahier des charges** : le contrat s'inscrit après un avertissement, et tous lisent « sans cahier des
     charges ». (Décidé par délégation du PO)
   - **Montant sans décision citée** : il s'inscrit après un avertissement, marqué « décision à préciser », et tous lisent
@@ -2150,6 +2185,8 @@ précédente, un budget ordinaire de 12 000,00 € donne un repère de 600,00 �
     fois, elle a été déposée par un administrateur pour fonder un acte de base (B2), il n'a ni envoyé ni
     corrigé ce brouillon, et l'acte attend encore sa validation. Chaque lecture laisse une trace. La pièce
     du jugement ou de la décision qui fonde l'acte ne s'ouvre pas ainsi. (Gardé par le PO le 2026-12-26)
+  - **Lettre de démission ou acte de décès d'un syndic** : l'administrateur qui peut confirmer la fin du mandat lit cette
+    pièce, et elle seule, jusqu'à sa confirmation. (PO, 2026-12-28) Le détail est dans T10.
 - **S2.** Pour dépanner, il ouvre un accès motivé, limité dans le temps, visible de
   l'ACP et en lecture seule. (PO) Une ACP n'en a qu'un ouvert à la fois. (Décidé par
   délégation du PO)
@@ -2770,8 +2807,9 @@ personne qui
       même si un litige est ouvert. (Décidé par délégation du PO, G21)
     - **Bulletins et trace de séance.** Ils s'effacent cinq mois après l'assemblée, ou quand le PV est transmis s'il l'est
       plus tard, et douze mois au plus après l'assemblée. Un litige qui attaque une de ses décisions les retient jusqu'à
-      sa fin, plus un mois pour un recours. (Décidé par délégation du PO, G17) Quatre mois viennent de la loi (3.92
-      § 3) ; le reste est un choix, sans source.
+      sa fin, plus un mois pour un recours. (Décidé par délégation du PO, G17) La trace des corrections s'efface en même
+      temps que les votes. (PO, 2026-12-28) Quatre mois viennent de la loi (3.92 § 3) ; les autres durées sont un choix,
+      sans source.
     - **Limite connue.** Un litige dont la fin n'est jamais inscrite retient les votes sans borne. Aucune règle n'est
       écrite : l'ASBL tranche.
     - L'ASBL répond.
@@ -2805,6 +2843,10 @@ personne qui
     - **Aide.** La loi dispense « le copropriétaire » et fait payer « les autres copropriétaires » (3.92 § 9). Elle ne
       parle pas des cotitulaires. Cherché le 28/12/2026 : rien trouvé.
       À dire aussi : si la personne citée n'a qu'une petite part de plusieurs lots, sont-ils tous dispensés en entier ?
+    - **Lot vendu, seul visé par la clé.** Une charge ordinaire de 200,00 € pour juin 2027 est liée au litige de Nadia.
+      Sa clé ne vise que A2, vendu à Ida, jouissance le 16 juin. Nadia gagne et porte 0,00 €. Ida, qui n'est pas citée,
+      porte seule les 200,00 €, au lieu de 100,00 € sans dispense (C13, C14). Est-ce juste ? À montrer au juriste et au
+      comptable avant tout usage réel.
     - **Base de travail** : tout le lot, parce que KoproGo compte par lot (C14). (Décidé par délégation du PO) Un juriste
       le confirme avant tout usage réel.
 67. Dans le même procès, la partie qui se défend fait aussi une demande en retour. Qui est dispensé des frais si chacun
