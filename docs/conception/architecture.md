@@ -534,9 +534,11 @@ contre-passation d'un encaissement, le paiement d'une charge ou d'une dette de l
   Fermée : 401 `non_connecte`, rien n'est écrit. En plus du lien de vente, de l'accord et du dépannage : inscrire ou confirmer un titre, les titulaires d'un lot ou un
   transfert, préparer une délégation, et `POST /personnes`. La commande du serveur n'a pas de session.
 - **Clore un titre, préparer ou confirmer la fin d'un mandat suivent la même règle**, délégation retirée comprise : la clôture peut rendre un accès à quelqu'un d'autre. Ainsi pour qui présidait la dernière assemblée, quand il n'y a plus de syndic (M6). La fiche de ces personnes n'est pas prise.
-- **Un geste sans retour suit la même règle.** Est sans retour ce qui détruit une clé ou une donnée. Par une session, il y en a six : remplacer un litige, qui peut effacer des votes notés ; transmettre un PV, qui efface les observations ; l'effacement de sa
-  fiche ; remplacer ou retirer un courriel ; tout constat, le premier, « sans suite » et correction compris, car celui qui en remplace un autre efface les
+- **Un geste sans retour suit la même règle.** Est sans retour ce qui détruit une clé ou une donnée. Par une session, il y en a cinq : transmettre un PV, qui efface les
+  observations et, après cinq mois, les votes notés que rien ne retient ; l'effacement de sa fiche ; remplacer ou retirer un courriel ; tout constat, le premier, « sans suite » et correction compris, car celui qui en remplace un autre efface les
   coordonnées en attente ; la confirmation, qui les efface aussi. Retirer une pièce ne se fait que par la commande du serveur.
+- **Remplacer un litige suit la même règle**, sans être un geste sans retour : il n'efface rien (G17). C'est un geste sensible (A5) : la session, et son code récent,
+  se relisent sous les verrous. Il change aussi qui lit les pièces du litige (C15), et fait courir le dernier mois des votes gardés.
 - **Un geste que la fermeture d'un accès liste à l'exploitant suit la même règle** (S5, FR-050) : préparer une délégation, inscrire ou changer un compte de
   l'ACP. Passé avant la fermeture, il est dans la liste. Passé après, il est refusé, 401 `non_connecte`.
 - **Les autres gestes ne relisent pas la session**, et c'est voulu : ils n'ouvrent aucun accès, ou seulement une lecture bornée, ou à qui a déjà un titre, et
@@ -585,7 +587,7 @@ route. La commande du serveur et le travail de fond n'ont pas de route : leurs v
 | `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/assemblees/{assemblee}/proces-verbal/signature` | qui agit, chaque personne à qui le PV donne un titre, et le représentant d'une société | la sienne | oui, transmettre le PV efface les observations, et les votes notés après cinq mois (G17, G21) |
 | `POST /acps/{acp}/jugements` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
-| `POST /acps/{acp}/litiges` | pour un remplacement : qui agit. Sinon aucune | la sienne | oui, pour un remplacement : il peut effacer des votes notés (G17). Sinon non : n'ouvre aucun accès, ne détruit rien |
+| `POST /acps/{acp}/litiges` | pour un remplacement : qui agit. Sinon aucune | la sienne | oui, pour un remplacement : geste sensible, qui change qui lit les pièces (A5, C15). Sinon non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/budgets` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/contrats` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
 | `POST /acps/{acp}/contrats/{contrat}/evaluations` | aucune | la sienne | non : n'ouvre aucun accès, ne détruit rien |
@@ -891,7 +893,7 @@ décidé par délégation)
 - **Sans confirmation**, le mandat continue. Après deux jours, le travail de fond écrit « fin_de_mandat_a_confirmer », une seule fois par préparation.
 - **La passation s'ouvre dans la même transaction**, avec le dernier jour. Aucune pour une erreur de saisie.
 
-**Lier des charges à un litige** (C14, C15, FR-026) : `charges` et `charges_retirees`, à l'inscription du litige ou à son remplacement. (Décidé par délégation du PO)
+**Lier des charges à un litige** (C14, C15, FR-027, FR-032) : `charges` et `charges_retirees`, à l'inscription du litige ou à son remplacement. (Décidé par délégation du PO)
 
 - **Sous le verrou de l'ACP**, le geste relit chaque charge et ses liens. La base porte la même règle : une charge n'a qu'un lien en vigueur par suite de recours.
 - **Deux gestes simultanés sur une même charge** : le premier la lie, le second est refusé, 422 « charge_deja_liee », et rien de lui n'est écrit.
@@ -1561,7 +1563,7 @@ Durées en groupe C (modèle, § 13, question 36). Une ligne se lit encore le jo
 
 ### Effacer les observations des occupants
 
-G21, FR-021. (Décidé par délégation du PO, à confirmer par l'ASBL et un juriste : question 61)
+G21, FR-021. (Décidé par délégation du PO, à confirmer par l'ASBL : question 61)
 
 - **PV transmis** : le texte s'efface dans la transaction qui transmet le PV. PV transmis le 2 avril 2027 : effacé le 2 avril.
 - **PV jamais transmis** : quatre mois au plus après l'assemblée. Assemblée du 12 mars 2027 : lisible le 12 juillet, effacé le 13, à l'heure de Bruxelles.
@@ -1573,7 +1575,7 @@ G21, FR-021. (Décidé par délégation du PO, à confirmer par l'ASBL et un jur
 
 ### Effacer les bulletins et la trace de séance
 
-G17, FR-023, FR-024. (Décidé par délégation du PO, à confirmer par l'ASBL et un juriste : questions 19 et 61)
+G17, FR-023, FR-024. (Décidé par délégation du PO, à confirmer par l'ASBL : questions 19 et 61)
 
 - **Où ils vivent** : deux tables à part, `votes_notes` et `trace_de_seance`. Ils n'entrent dans aucun contenu haché
   ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#quatrième-amendement-du-2026-12-28)). Leur table est en ajout seul jusqu'à leur fin.
@@ -1590,20 +1592,28 @@ G17, FR-023, FR-024. (Décidé par délégation du PO, à confirmer par l'ASBL e
 | Un litige inscrit à temps attaque une décision de l'assemblée | tant qu'il est en cours, même au-delà des douze mois |
 | Ce litige a pris fin, par un jugement ou sans | un mois après l'inscription de cette fin, ou le terme ordinaire s'il est plus tard |
 | Un recours inscrit pendant ce mois cite ce litige ou la même décision | il retient à son tour, avec la même règle |
-| Ce litige est remplacé | le second compte à la date du premier s'il vise encore l'assemblée. Sinon, il ne retient plus rien ; terme passé : effacement dans la transaction |
+| Ce litige, en cours, est remplacé, et le second vise encore l'assemblée | le second compte à la date du premier |
+| Ce litige, en cours, est remplacé, et le second ne la vise plus | un mois après le remplacement, ou le terme ordinaire s'il est plus tard. Remplacé le 1er septembre 2027 : le 1er octobre |
+| Un nouveau remplacement la vise de nouveau pendant ce mois | il les retient encore. Après ce mois, rien ne revient |
+| Ce litige, déjà fini, est remplacé, qu'il vise encore l'assemblée ou non | la date d'inscription de sa fin reste : le mois ouvert ne change pas. Fin inscrite le 10 janvier 2028, remplacé le 20 : le 10 février |
 | Le second vise l'assemblée pour la première fois | il compte à sa propre date |
 | Une fin est annulée ou corrigée, un jugement corrigé | le calcul se refait. Rien d'effacé ne revient |
 
+- **Remplacer un litige n'efface jamais rien sur-le-champ.** Seules l'étape du jour et la transmission du PV effacent.
 - **L'étape du jour**, celle que Sluis lance, prend le verrou de l'ACP, relit le PV et les litiges, puis efface. Un litige inscrit au même moment passe avant ou après,
   jamais entre les deux. Une étape manquée se rattrape le lendemain.
 - **La base tient la même règle** : elle n'efface que par une fonction, qui refait le calcul et refuse avant le terme. Personne d'autre n'y supprime une ligne.
 - **Après** : ni présence, ni heure, ni vote ne se note ou ne se corrige, et aucun PV ne se tire des votes : 422 « votes_effaces ». Un PV déjà rédigé se dépose encore.
-- **Avant les douze mois** : un mois avant l'effacement, sans PV transmis, le travail de fond écrit « pv_pas_transmis », une fois. À une seule personne : celle qui
+- **Avant les douze mois** : un mois avant l'effacement, sans PV transmis, le travail de fond écrit « pv_pas_transmis », une fois par jour d'effacement. À une seule personne : celle qui
   tient la séance ; sans titre ce jour-là, le syndic en fonction ; à défaut, l'administratrice.
-  - Un litige qui retient les votes : aucune annonce. Inscrit après elle, il la retire de la tête. Quand il prend fin sans PV transmis et les douze mois passés, elle
-    part aussitôt, avec le nouveau jour.
+  - Un litige qui retient les votes : aucune annonce. Inscrit après elle, il la retire de la tête.
+  - Un litige cesse de les retenir, par sa fin ou par un remplacement qui ne vise plus l'assemblée, et aucun autre ne les retient : le dernier jour se recalcule. Un
+    mois ou moins : l'annonce part aussitôt, avec le nouveau jour. Plus d'un mois : elle part un mois avant. Corriger un litige déjà fini n'en écrit pas d'autre.
+    Fin inscrite le 1er mars 2028 : elle part ce jour-là et dit le 2 avril.
 - **La trace d'un avertissement** ne nomme personne : elle suit l'acte et ne s'efface pas ici (§ 13, règle 7 du modèle).
 - **Au journal des gestes**, l'assemblée et le moment, rien d'autre : « PV transmis », « votes notés effacés », « votes notés retenus », « votes notés plus retenus ».
+  - « Retenus » s'écrit quand un premier litige en cours les retient, ou les retient de nouveau. « Plus retenus » s'écrit quand le dernier cesse, par sa fin ou par son
+    remplacement. Remplacer un litige déjà fini n'écrit aucune des deux : le mois repartirait. Un second litige, tant qu'un premier retient, non plus.
 
 ### Après une restauration
 
@@ -1625,8 +1635,8 @@ Une sauvegarde rend l'état du jour où elle a été faite. Le journal, gardé h
 | second facteur retiré par la commande | refait |
 | PV transmis | les observations de cette assemblée s'effacent de nouveau. L'étape du jour passe aussi, pour les quatre mois, avant que la marque soit retirée. Pour les votes notés, cette ligne fixe la date de transmission, même si le PV est à transmettre de nouveau |
 | votes notés effacés | effacés de nouveau, avec la trace de séance |
-| votes notés retenus, sans ligne « plus retenus » ensuite | gardés deux mois après la réouverture, sans être montrés à personne de plus. L'assemblée est dans la liste, pour le syndic. Un litige inscrit de nouveau dans ce délai compte à la date de la ligne |
-| votes notés plus retenus | le mois de plus compte depuis cette ligne |
+| votes notés retenus, si c'est la dernière des deux lignes | gardés deux mois après la réouverture, sans être montrés à personne de plus. L'assemblée est dans la liste, pour le syndic. Un litige inscrit de nouveau dans ce délai compte à la date de la ligne |
+| votes notés plus retenus, si c'est la dernière des deux lignes | le mois de plus compte depuis cette ligne, même si la sauvegarde montre encore le litige en cours. Sa fin ou son remplacement inscrit de nouveau garde cette date. Un litige ou un recours neuf, inscrit à temps, les retient |
 | administratrice ajoutée, son adresse corrigée, pièce retirée, nom corrigé | dans la liste de l'exploitant |
 | geste sur une fiche | dans la liste, pour l'administratrice |
 | lecture de la pièce d'un acte de base à valider | rien à refaire : la ligne reste |
@@ -1824,8 +1834,8 @@ des questions du modèle : « droit » pour le § 13, « comptes » pour le § 1
 | P-5 : comment traiter une demande de limitation. Manque : la procédure, écrite | PO, puis l'ASBL | toute donnée réelle |
 | P-6 : le motif reste-t-il exigé pour demander un effacement ? Manque : la réponse. Il est exigé d'ici là | PO, puis l'ASBL | toute donnée réelle |
 | Les autres durées non fixées de `GET /moi/donnees`, la base de chaque sorte, la durée des observations des occupants | l'ASBL | toute donnée réelle |
-| Bulletins et trace de séance : cinq mois, douze sans PV transmis, un mois après un litige. Ces durées conviennent-elles ? (G17, questions 19 et 61) Décidé d'ici là par délégation du PO | l'ASBL et un juriste | toute donnée réelle |
-| Observations des occupants : effacées au PV transmis, au plus tard quatre mois après l'assemblée. Ces deux moments conviennent-ils ? (G21, question 61) Décidé d'ici là par délégation du PO | l'ASBL et un juriste | toute donnée réelle |
+| Bulletins et trace de séance : cinq mois, douze sans PV transmis, un mois après un litige. Ces durées conviennent-elles ? (G17, questions 19 et 61) Décidé d'ici là par délégation du PO | l'ASBL | toute donnée réelle |
+| Observations des occupants : effacées au PV transmis, au plus tard quatre mois après l'assemblée. Ces deux moments conviennent-ils ? (G21, question 61) Décidé d'ici là par délégation du PO | l'ASBL | toute donnée réelle |
 | Mentions légales de la page « à propos » | l'ASBL | toute donnée réelle |
 | Délais d'une demande lente, parts, réserves, débit, seuils de l'appareil reconnu, réglage d'Argon2id au-dessus du minimum | mesure | la première recette |
 | Bibliothèques des documents : Typst et rust_xlsxwriter, à essayer | l'essai dans la story qui fait le premier document | cette story |

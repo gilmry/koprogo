@@ -5,7 +5,8 @@
   2026-12-26 comme base de travail. Les avis attendus suivent le
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le huitième dit ce que le PO a retiré. Le neuvième, du même jour, est décidé par délégation.
-  Le dixième aussi, le 2026-12-27, et le onzième, le 2026-12-28
+  Le dixième aussi, le 2026-12-27, et les onzième et douzième, le 2026-12-28.
+  Le douzième corrige le onzième : remplacer un litige n'efface rien
 - **Date**: 2026-12-24
 - **Irréversible** : le lien entre branches et environnements, une fois un environnement réel ouvert
 - **Track**: Infrastructure
@@ -210,7 +211,7 @@ de la machine, dans un délai convenu et mesuré.** Rien n'est encore convenu, n
 
 ## Dixième amendement du 2026-12-27
 
-Décidé **par délégation du PO**. L'ASBL et un juriste confirment les durées (question 61). Il ajoute l'effacement des observations des occupants (G21, FR-021).
+Décidé **par délégation du PO**. L'ASBL confirme les durées (question 61). Il ajoute l'effacement des observations des occupants (G21, FR-021).
 
 1. **Le texte s'efface avec la transmission du PV**, dans la même transaction. Sans PV transmis, l'étape que Sluis lance chaque jour l'efface quatre mois après
    l'assemblée ([architecture, § 9](../conception/architecture.md#effacer-les-observations-des-occupants)). Un litige n'y change rien.
@@ -236,7 +237,7 @@ Décidé **par délégation du PO**. L'ASBL et un juriste confirment les durées
 
 ## Onzième amendement du 2026-12-28
 
-Décidé **par délégation du PO**. L'ASBL et un juriste confirment les durées (questions 19 et 61). Il ajoute l'effacement des bulletins et de la trace de séance (G17).
+Décidé **par délégation du PO**. L'ASBL confirme les durées (questions 19 et 61). Il ajoute l'effacement des bulletins et de la trace de séance (G17).
 
 1. **L'étape que Sluis lance chaque jour** les efface à leur terme, ACP par ACP, sous le verrou de l'ACP
    ([architecture, § 9](../conception/architecture.md#effacer-les-bulletins-et-la-trace-de-séance)). Deux gestes les effacent aussi, dans leur transaction : la
@@ -264,3 +265,23 @@ Décidé **par délégation du PO**. L'ASBL et un juriste confirment les durées
 | Sauvegarde d'avant un litige, restaurée après le terme | gardés deux mois ; litige inscrit de nouveau : retient | effacer à la première étape |
 | Le même journal rejoué deux fois | le même état | échouer sur une ligne déjà passée |
 | Étape manquée deux jours | rien ne se lit après le terme ; effacés au passage suivant | ne traiter que le jour même |
+
+## Douzième amendement du 2026-12-28
+
+Décidé **par délégation du PO**, à confirmer par l'ASBL (questions 19 et 61). Il corrige le onzième, points 1 à 3, et sa ligne de test « Litige remplacé, terme passé ».
+
+1. **Remplacer un litige n'efface rien.** Un seul geste efface encore les votes notés dans sa transaction : la transmission tardive du PV. Le reste attend l'étape du jour.
+2. **Litige en cours, remplacé, qui ne vise plus l'assemblée** : il compte, pour elle, comme fini ce jour-là. « Votes notés plus retenus » s'écrit, comme pour une fin.
+3. **Litige déjà fini, puis remplacé** : aucune ligne ne s'écrit. La date de sa fin reste.
+4. **Après une restauration**, la dernière des deux lignes « retenus » et « plus retenus » vaut, même contre l'état du litige dans la sauvegarde. Un acte refait garde
+   la date de sa ligne.
+
+**Tests à écrire** avec l'incrément. Assemblée du 12 mars 2027, PV transmis le 2 avril. Sauvegarde d'avant les lignes du journal.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Litige du 1er août, remplacé le 1er septembre, ne vise plus l'assemblée | rien d'effacé ce jour-là ; gardés jusqu'au 1er octobre compris, effacés le 2 | effacer dans la transaction |
+| Le même, restauré le 10 septembre, litige encore en cours dans la sauvegarde ; remplacement refait le 12 | effacés le 2 octobre | croire la sauvegarde ; compter depuis le 12 |
+| Remplacé de nouveau le 20 septembre, vise l'assemblée ; restauré le 25 | gardés ; la dernière ligne est « retenus » | s'arrêter à la première ligne « plus retenus » |
+| Fin inscrite le 10 janvier 2028, litige remplacé le 20 ; restauré le 25 | gardés jusqu'au 10 février compris, effacés le 11 | écrire une ligne au remplacement |
+| Deux litiges, un seul remplacé | gardés, aucune ligne | écrire une ligne par litige |

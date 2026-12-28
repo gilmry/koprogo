@@ -24,3 +24,12 @@
 - **Gate** : trois contrôles neufs, `partie_adverse_mal_refusee`, `decisions_attaquees_mal_dites` et `fin_des_votes_mal_dite` ; `verifier_gestes_sensibles` dit aussi ce qui
   ne demande pas de code. Éprouvés par des défauts remis.
 - **Pas fait** : modèle, PRD, stories, preuves de sécurité et maquette. Rien n'est poussé.
+
+## Litige corrigé : les votes restent un mois
+
+- **Autorisé par** : la session principale. Base : `473e3a3e`. Choix décidés par délégation du PO.
+- **Architecture** : remplacer un litige n'efface plus rien ; il quitte la liste des gestes sans retour, et sa session se relit toujours. Annonce du PV, lignes du journal et
+  restauration accordées.
+- **ADR et contrat** : [0068](../adr/0068-contrat-d-api-materialise.md#vingt-sixième-amendement-du-2026-12-28) et
+  [0071](../adr/0071-livraison-a-sluis.md#douzième-amendement-du-2026-12-28), par un amendement chacun. Deux descriptions du contrat. Toujours 80 points d'API.
+- **Pas fait** : modèle, PRD, stories, `securite.md`, preuves et maquette. Rien n'est poussé.

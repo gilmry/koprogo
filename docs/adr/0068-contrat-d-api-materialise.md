@@ -7,7 +7,7 @@
   [tri en trois groupes](../domaine/modele-de-domaine.md#qui-répond-et-quand) du 2026-12-27. Le passage au code n'est pas accordé.
   Le quatorzième dit ce que le PO a retiré. Du quinzième au vingt-troisième, du 2026-12-27, ils sont décidés
   par délégation ; le dix-septième suit deux décisions du PO, et le vingt-troisième une.
-  Les vingt-quatrième et vingt-cinquième, du 2026-12-28, sont décidés par délégation
+  Du vingt-quatrième au vingt-sixième, du 2026-12-28, ils sont décidés par délégation
 - **Date**: 2026-12-24
 - **Irréversible** : une rupture de `/api/v1`, dès qu'un tiers s'en sert
 - **Track**: Software
@@ -737,3 +737,23 @@ Décidé **par délégation du PO**, d'après le modèle (A5, C14, C15, G12, G17
 | La personne qui tient la séance n'a plus de titre ce jour-là ; et aucun syndic | le syndic en fonction ; l'administratrice | n'envoyer à personne |
 | Litige fini le 1er mai 2028, PV jamais transmis | une annonce, avec le nouveau jour | la calculer une fois pour toutes |
 | `GET /moi/donnees` avant le PV transmis, le 12 août 2027, le 13, puis avec un litige en cours | rien ; mon vote et sa fin ; rien ; mon vote, retenu | rendre le vote d'une autre personne ; garder la ligne vide |
+
+## Vingt-sixième amendement du 2026-12-28
+
+Décidé **par délégation du PO**, à confirmer par l'ASBL (questions 19 et 61). Il précise le vingt-cinquième, points 4 et 6, d'après le modèle (G17). Aucun champ, aucune
+route, aucun droit de plus : seules des descriptions changent.
+
+1. **`decisions_attaquees` avec `remplace`** : l'assemblée que la nouvelle liste ne vise plus garde ses votes un mois après le remplacement, ou jusqu'au terme ordinaire
+   s'il est plus tard. Litige déjà fini : la date de sa fin reste.
+2. **« pv_pas_transmis »** quitte la tête dès qu'un litige retient les votes. Quand plus aucun ne les retient et qu'il reste un mois ou moins, elle part aussitôt, avec
+   le nouveau jour.
+
+**Tests à écrire** avec l'incrément. Assemblée du 12 mars 2027, PV jamais transmis.
+
+| Cas | Attendu | Défaut à remettre |
+|---|---|---|
+| Annonce du 12 février 2028, puis litige inscrit le 20 | elle quitte la tête | la garder jusqu'à sa date |
+| Fin inscrite le 1er mars ; ou litige remplacé ce jour-là, qui ne vise plus l'assemblée | une annonce le 1er mars, qui dit le 2 avril | n'écouter que la fin ; garder l'ancien jour |
+| Un autre litige les retient encore | aucune | regarder un seul litige |
+| Fin inscrite le 1er décembre 2027 | aucune ce jour-là ; une le 12 février 2028, qui dit le 13 mars | prévenir à chaque fin |
+| Fin inscrite le 1er mars 2028, litige remplacé le 10 | aucune autre annonce, le même jour | tenir la correction pour une seconde fin |

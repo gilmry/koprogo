@@ -79,7 +79,7 @@ Décidé **par délégation du PO**. La décision signée ne change pas : un act
 
 ## Troisième amendement du 2026-12-28
 
-Décidé **par délégation du PO**, à confirmer par l'ASBL et un juriste (questions 19 et 61). Il précise le point 2 de la décision signée, qui range les votes parmi les
+Décidé **par délégation du PO**, à confirmer par l'ASBL (questions 19 et 61). Il précise le point 2 de la décision signée, qui range les votes parmi les
 lignes filles d'un acte.
 
 1. **Le résultat d'un vote est dans l'acte** : voix pour, contre, abstentions, base, voix requises, résultat. Il ne se modifie ni ne se supprime.
