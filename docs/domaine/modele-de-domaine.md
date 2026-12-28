@@ -1034,7 +1034,10 @@ s'ajoute dans l'exercice ouvert (C19).
         il ne retient plus rien : si le terme est passé, l'effacement a lieu le jour même, et rien ne revient. S'il la
         vise pour la première fois, il compte à sa propre date.
     - **Un mois avant les douze mois**, sans PV transmis, la personne qui tient la séance est prévenue : ici, le 12
-      février 2028. C'est un avertissement, rien n'est bloqué. Si un litige les retient, il n'y a rien à prévenir.
+      février 2028, par l'annonce « Procès-verbal pas transmis » ([§ 9](#ce-que-disent-les-annonces)). Rien n'est bloqué.
+      Si un litige les retient, il n'y a rien à prévenir.
+      - **Qui la reçoit** : elle seule. Si elle n'a plus de titre ce jour-là, le syndic en fonction, à défaut
+        l'administrateur. L'annonce ne dit aucun vote et n'ouvre aucune lecture.
     - **Qui lit d'ici là** : personne de plus. La personne qui tient la séance, jusqu'au PV transmis. Ensuite, chacun son
       seul vote (G12). Si le PV part après cinq mois sans litige, plus personne ne relit son vote dans KoproGo.
     - **Ce qui reste** : le PV et le résultat de chaque vote. Sans bulletins, une erreur de séance ne se corrige plus, et
@@ -2134,6 +2137,7 @@ chaque annonce est dans sa règle. Sans date dans la dernière colonne, l'annonc
 | Mandataire inscrit | « Ève Exemple est mandataire du lot C2 à partir du 10 janvier 2027. » | aucune |
 | Convocation | « L'assemblée se tient le 12 mars 2027 à 19 h, salle communale. » | le jour de l'assemblée |
 | Procès-verbal | « Le procès-verbal de l'assemblée du 12 mars 2027 est à lire. » | aucune |
+| Procès-verbal pas transmis, à la personne qui tient la séance | « Le procès-verbal de l'assemblée du 12 mars 2027 n'est pas transmis. Les votes notés s'effacent le 13 mars 2028. Après, ce procès-verbal ne pourra plus se tirer des votes. » | la transmission du PV, ou l'effacement |
 | Décision annulée | « La décision « Refaire la toiture », prise le 12 mars 2027, a été annulée par un jugement du 1er septembre 2027. » Ou : réformée | aucune |
 | Décision qui reprend son effet | « La décision « Refaire la toiture », prise le 12 mars 2027, reprend son effet, selon un jugement du 2 mars 2028. » | aucune |
 | Action en justice | « Une action en justice est introduite par l'ACP. Objet : une malfaçon en toiture. » Ou : contre l'ACP. Ni montant, ni nom | aucune |
@@ -2264,8 +2268,9 @@ Liste fermée. Sept règles : (Décidé par délégation du PO)
    en trop ou du plafonnement : la seule personne qui tient la séance la lit, jusqu'au PV transmis. Ensuite, personne,
    même en dépannage. Rien ne dit aux autres qu'elle existe. (Décidé par délégation du PO, à confirmer par un juriste :
    question 55) Une fois le PV transmis, « toutes mes données » de la personne qui a lu cet avertissement dit encore
-   l'acte, le cas et le moment, sans la phrase. (Décidé par délégation du PO, à confirmer par l'ASBL) Autre exception :
-   la partie adverse d'un litige (C15). Pour la pièce privée d'une charge, la trace ne dit rien de plus que la réponse
+   l'acte, le cas et le moment, sans la phrase. (Décidé par délégation du PO, à confirmer par l'ASBL) Les phrases de
+   cette trace ne nomment personne : elle suit l'acte, et ne s'efface pas avec les bulletins (G17). (Décidé par
+   délégation du PO) Autre exception : la partie adverse d'un litige (C15). Pour la pièce privée d'une charge, la trace ne dit rien de plus que la réponse
    commune à tous ceux dont le titre ne l'ouvre pas (C15). (Décidé par délégation du PO)
 
 Un avertissement ne montre jamais plus que le titre n'ouvre (§ 1). Dans chaque ligne, le plus grave vient en premier.
