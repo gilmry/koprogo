@@ -1,6 +1,6 @@
 # Protection des données de KoproGo 0.1.0
 
-**État** : projet du DPO, le 2026-12-27, accordé le 2026-12-28 au modèle du commit `2ec26918`, avec les cinq décisions du PO de ce jour. Tout autre choix écrit ici est **décidé par délégation du PO, à valider par un délégué
+**État** : projet du DPO, le 2026-12-27, accordé le 2026-12-28 au modèle du commit `d99e6c35`, avec les cinq décisions du PO de ce jour. Tout autre choix écrit ici est **décidé par délégation du PO, à valider par un délégué
 qualifié**. Ce texte n'est pas un avis juridique. Aucun code n'existe : les mesures citées sont prévues, aucune n'est prouvée.
 
 **Règle** : tant que l'ASBL n'a pas répondu aux questions du [§ 9](#9-questions-à-lasbl) et du groupe C du
@@ -60,7 +60,7 @@ déjà rempli, et tient le sien.
   le lot, les voix écartées et la règle, mais pas le sens du vote s'il est « pour ». Le contrat promet de ne jamais le montrer. À valider avec la question 55 du modèle.
 - **Un titre « selon le PV »** (T10). La mention touche la personne élue. Elle est exacte et utile à tous. Si un juge annule la décision, elle doit le dire
   (article 5, § 1, d) [1].
-- **La trace d'un avertissement** (TR-15). Ses phrases ne citent aucun nom, [sauf une](#le-pv-déposé-à-la-place-dune-autre-personne), et l'identifiant n'est pas dans la preuve
+- **La trace d'un avertissement** (TR-15). Ses phrases ne citent aucun nom, et l'identifiant n'est pas dans la preuve
   ([ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#second-amendement-du-2026-12-27)). C'est une donnée de cette personne. Elle la lit donc dans « Mes données » : les phrases, l'acte et le
   moment (article 15) [1]. **Deux limites écrites.** Pour un vote sans droit, une fois le PV transmis : l'acte, le cas et le moment, sans la phrase. Pour la partie adverse d'un litige : rien ne dit
   qu'un avertissement existe. Une limite au droit d'accès doit se justifier par les droits d'autrui (article 15, § 4) [1] : les deux sont **à confirmer par l'ASBL**. La trace ne sert ni à noter, ni à
@@ -181,8 +181,8 @@ Quand qui a convoqué sans syndic ne peut plus déposer le PV signé, le syndic 
 - **Ce qu'il déclare.** Que cette personne ne peut plus déposer le PV. Ni raison, ni preuve. C'est voulu : la raison pourrait être une maladie. **À garder ainsi**, et ne jamais l'ajouter dans un texte libre.
 - **Ce que tous lisent.** « Le syndic l'a déposé à la place de la personne qui a convoqué. » L'annonce ne la nomme pas. Cette personne la reçoit tant que son compte est ouvert, même sans titre : elle peut donc réagir.
 - **Ce qui reste.** La déclaration, dans la trace de l'avertissement (TR-15). Elle ne se modifie ni ne se supprime.
-- **Un nom dans cette trace.** La phrase montrée nomme la personne : « Vous déclarez que Paul Exemple ne peut plus déposer ce PV ». Elle se garde avec l'acte, et qui lit le PV la lit. Or l'[ADR 0067](../adr/0067-preuve-signee-par-kongruenz.md#second-amendement-du-2026-12-27)
-  met ces phrases dans la preuve, qui ne s'efface pas, parce qu'elles ne citent jamais un nom. Les deux textes se contredisent. **Recommandé** : garder « la personne qui a convoqué » dans la trace, comme dans l'annonce (article 5, § 1, c) [1]. À reprendre : [§ 8](#8-ce-que-chaque-rôle-reprend).
+- **Aucun nom dans cette trace.** La phrase montrée et gardée dit : « Vous déclarez que la personne qui a convoqué ne peut plus déposer ce PV, et vous le déposez à sa place. » (décidé par délégation du PO). La preuve la contient, et ne s'efface pas : ne nommer personne
+  est donc une vraie mesure (article 5, § 1, c) [1]. Qui lit la convocation sait qui a convoqué : la déclaration reste une donnée personnelle (article 4, 1°) [1].
 - **Effets.** Ceux de tout PV transmis : les observations s'effacent, et les votes à leur terme.
 
 ### Observations des occupants
@@ -484,7 +484,7 @@ contact, celui de l'ASBL, qui transmet.
 
 | Droit | Déjà prévu | Ce qui manque |
 |---|---|---|
-| Accès (article 15) | FR-045, stories 3.4 et 3.15 : nom, coordonnées, titres, qui a lu mon adresse ; pour treize sortes de données, l'usage, les lecteurs, la durée, la base et la source ; mes avertissements, un par un ; mes votes notés, un par un, une fois le PV transmis et tant qu'ils existent (story 4.30) ; six droits, dont la plainte et le juge | les paiements et les annonces ne sont pas rendus un par un sur cette page ; la base est « proposée » tant que l'ASBL ne l'a pas validée ; trois durées y sont dites « pas encore fixées » : annonces, consultations, sauvegardes ; rien n'y dit l'empreinte d'une demande, ni qu'une administratrice a lu une pièce à confirmer ; la durée des pièces y est « Comme l'acte qu'elles prouvent », alors qu'aucune n'est écrite pour celles d'un titre ; sans compte, la réponse se fait à la main |
+| Accès (article 15) | FR-045, stories 3.4 et 3.15 : nom, coordonnées, titres, qui a lu mon adresse ; pour treize sortes de données, l'usage, les lecteurs, la durée, la base et la source ; mes avertissements, un par un ; mes votes notés, un par un, une fois le PV transmis et tant qu'ils existent (story 4.30) ; six droits, dont la plainte et le juge | les paiements et les annonces ne sont pas rendus un par un sur cette page ; la base est « proposée » tant que l'ASBL ne l'a pas validée ; trois durées y sont dites « pas encore fixées » : annonces, consultations, sauvegardes, et de même pour les pièces d'un titre ; rien n'y dit l'empreinte d'une demande, ni qu'une administratrice a lu une pièce à confirmer ; sans compte, la réponse se fait à la main |
 | Rectification (article 16) | stories 3.4, 1.16, 1.20, 1.22 : coordonnées par soi, ou par l'administratrice avant le compte ; nom par la commande | une erreur dans un PV ou une pièce : une mention à côté, pas une retouche. Le dire dans la réponse |
 | Effacement (article 17) | stories 3.7, 3.9 à 3.13, 6.34 ; une pièce : 1.21. Le refus dit la raison, l'événement qui y met fin et les deux recours. Sans compte : par écrit, au syndic ou au contact | un motif est encore exigé de la personne (P-6) ; le refus ne cite pas l'exception de l'article 17 qui le fonde |
 | Limitation (article 18) | l'écran dit à qui écrire | une procédure écrite avant toute donnée réelle ; un geste ensuite (P-5) |
@@ -504,7 +504,7 @@ contact, celui de l'ASBL, qui transmet.
 | Observation d'un occupant qui nomme quelqu'un | elle s'efface seule : PV transmis, ou quatre mois au plus après l'assemblée | avant : elle doit être lue à l'assemblée (3.89 § 5, 6°). Après : il n'en reste rien, sauf dans les sauvegardes jusqu'à leur fin |
 | Bulletin et trace de séance | ils s'effacent seuls, [cinq mois après l'assemblée en règle générale](#bulletins-et-trace-de-séance), plus tard si le PV est en retard ou si un litige les retient | avant : établir le PV, puis prouver le résultat d'un vote (article 17, § 3, b et e). Après : il n'en reste rien, sauf dans les sauvegardes jusqu'à leur fin |
 | Lettre de démission, acte de décès | pas de fin écrite. Le contenu d'une pièce peut se retirer par la commande du serveur, au cas par cas | prouver la fin d'un mandat : article 17, § 3, e, tant qu'une contestation reste possible. Ce qui n'y sert pas, comme la santé, se retire. Pour une durée : [DPO-10](#9-questions-à-lasbl) |
-| Nom dans la déclaration d'un [PV déposé à la place](#le-pv-déposé-à-la-place-dune-autre-personne) d'une autre personne | non, tel que c'est écrit : la trace ne se modifie pas | difficile à défendre pour un nom inutile. D'où la recommandation de ne pas l'y mettre |
+| Déclaration d'un [PV déposé à la place](#le-pv-déposé-à-la-place-dune-autre-personne) d'une autre personne | non : la trace ne se modifie pas. Elle ne nomme personne | prouver comment ce PV a été déposé : article 17, § 3, e |
 | Fiche du représentant parti d'une société syndic | non, avant la remise complète, même si la société reste syndic | voir [« Le syndic sortant »](#le-syndic-sortant) |
 | Fiche après un décès, une dissolution ou une erreur de saisie | la remise ne la retient pas. Un autre titre, ou une désignation de mandataire, la retient encore | aucune remise n'est attendue. Pour une personne décédée : [§ 1](#fin-dun-titre-de-syndic) |
 | Nom de la partie adverse d'un litige | non, pendant le litige | se défendre en justice : article 17, § 3, e. Ensuite : § 6 |
@@ -534,7 +534,7 @@ La loi demande une durée, ou au moins un critère (articles 5, § 1, e, et 13, 
 | Pièces d'un titre, lettre de démission et acte de décès compris | **aucune écrite** (T10). Proposé : dix ans au plus après la fin du titre, ou la fin d'un litige sur elle si elle vient plus tard | dix ans : prescription des actions personnelles (ancien Code civil, article 2262bis, § 1er) [19]. L'Autorité a jugé dix ans proportionnés pour prouver pendant ce délai, dans un autre domaine, et demande de dire quand il commence [20] | que ce délai soit celui d'une action contre un syndic : **non vérifié**. L'ASBL tranche (question 61, DPO-10) |
 | Pièce d'un jugement, en attente ou non | le contrat dit : jusqu'à la fin du litige, puis comme les pièces. Aucun chiffre | aucune | l'ASBL tranche, avec la durée d'un litige |
 | Trace d'une lecture par une administratrice, avant une confirmation ou un accord | écrit : cinq ans, avec le journal des gestes | aucune | décidé par délégation du PO, à confirmer par l'ASBL (question 36) |
-| Déclaration du syndic qui dépose un PV à la place d'une autre personne | écrit : comme l'acte, donc comme le PV | aucune | décidé par délégation du PO. Trop long pour un nom : [§ 1](#le-pv-déposé-à-la-place-dune-autre-personne) |
+| Déclaration du syndic qui dépose un PV à la place d'une autre personne | écrit : comme l'acte, donc comme le PV | aucune | décidé par délégation du PO, à confirmer par l'ASBL (DPO-10). Elle [ne nomme personne](#le-pv-déposé-à-la-place-dune-autre-personne) |
 | Observation d'un occupant | écrit : effacée quand le PV est transmis, sinon quatre mois au plus après l'assemblée. Un litige n'y change rien | par analogie avec 3.92 § 3 [2] | délégation du PO (G21), à confirmer par l'ASBL |
 | Noms et adresses lus pour convoquer sans syndic | écrit : voir [§ 1](#convoquer-sans-syndic) | trente jours, par analogie avec 3.87 § 12 [2] | délégation du PO, sauf la lecture de l'adresse, gardée par le PO |
 | Trace d'un avertissement | écrit : comme l'acte | aucune | la durée de l'acte suffit : elle n'a de sens qu'avec lui |
@@ -652,14 +652,14 @@ Détruire les clés d'une ACP efface d'un coup ses pièces, ses fournisseurs et 
 
 ## 8. Ce que chaque rôle reprend
 
-**Déjà repris**, lu dans les textes au commit `2ec26918`, rien n'est codé : les cinq décisions du PO du 2026-12-28 (stories 1.44, 4.27, 4.37, 4.38 et 6.46) ; le devoir d'informer (S4) ; usages, lecteurs, durées, base, source et droits dans `GET /moi/donnees` ; ses propres avertissements ; les recours dans chaque refus d'effacer ; la voie
+**Déjà repris**, lu dans les textes au commit `d99e6c35`, rien n'est codé : les cinq décisions du PO du 2026-12-28 (stories 1.44, 4.27, 4.37, 4.38 et 6.46) ; le devoir d'informer (S4) ; usages, lecteurs, durées, base, source et droits dans `GET /moi/donnees` ; ses propres avertissements ; les recours dans chaque refus d'effacer ; la voie
 écrite sans compte ; l'avis au dépôt d'une pièce ; la phrase de la convocation sur papier (FR-008) ; les observations, leurs lecteurs, leur fin et le conseil sous le champ (G21, FR-021) ; la fin des bulletins et de la trace de séance (G17, FR-023, FR-024, stories 4.27 à 4.31 et 4.33 à 4.35), hors du contenu haché, refaite après une restauration ; ses propres votes notés ; les lecteurs des sortes « assemblees » et « litiges » ; la preuve sans type ni nom ; l'empreinte d'une demande, trente jours ; tout dans l'Union
 et l'alerte en vingt-quatre heures, à convenir avec Sluis ; la question du nom dans un PV, posée à l'ASBL (A5).
 
 | Rôle | Reste à reprendre |
 |---|---|
 | Analyste | la fiche d'une personne décédée, une fois P-3 répondue |
-| Architecte | dire dans « Mes données » les trente jours de l'empreinte d'une demande ; au contrat, dire « Pas encore fixée » pour les pièces d'un titre ; accorder la phrase « pv_a_la_place », qui nomme une personne, avec l'ADR 0067, le modèle (§ 13, règle 7) et le contrat, qui disent qu'une phrase ne cite jamais un nom |
+| Architecte | dire dans « Mes données » les trente jours de l'empreinte d'une demande |
 | Scrum Master | une story d'information quand le PO aura répondu à P-1 ; la procédure de départ d'une ACP et celle de limitation, comme conditions de la première donnée réelle |
 | UX | la page « Vos données dans KoproGo » et sa version à imprimer ; les textes de l'avis au dépôt, avec la lettre de démission, l'acte de décès, le jugement et la facture d'avocat : quoi masquer, et qui les lira, administratrice comprise ; le rappel de la copie du syndic agréé |
 
@@ -691,7 +691,7 @@ Elles s'ajoutent à celles du [modèle, § 13](../domaine/modele-de-domaine.md#1
 | DPO-7 | Vingt-quatre heures pour chaque maillon de l'alerte ? | oui, et un essai |
 | DPO-8 | Tout reste-t-il dans l'Union, accès de l'exploitant et sauvegardes compris ? | l'exiger de Sluis par écrit |
 | DPO-9 | Combien de temps garder données et clés sauvegardées, et le journal qui sert à refaire les effacements ? | quatre-vingt-dix et trente jours au plus, dans l'Union. Le journal : au moins autant que la plus ancienne sauvegarde. À convenir avec Sluis |
-| DPO-10 | Combien de temps garder la fiche d'une personne sans titre, les annonces, la trace des lectures et l'identifiant de qui a confirmé un avertissement ? Et les pièces d'un titre, lettre de démission et acte de décès compris, et la déclaration de qui dépose un PV à la place d'une autre personne ? Les fins déjà écrites conviennent-elles, pour les observations, les bulletins et la trace de séance ? Et quelle borne pour un litige dont la fin n'est jamais inscrite ? | cinq ans au plus pour les trois premières, à raccourcir si rien ne le justifie. L'identifiant : comme l'acte. Pièces d'un titre : dix ans au plus après sa fin, à raccourcir si rien ne le justifie, surtout pour un acte de décès. La déclaration : comme l'acte, mais sans nom. Observations : PV transmis, sinon quatre mois. Bulletins et trace de séance : [G17](#bulletins-et-trace-de-séance). Litige jamais clos : aucune règle écrite, à trancher |
+| DPO-10 | Combien de temps garder la fiche d'une personne sans titre, les annonces, la trace des lectures et l'identifiant de qui a confirmé un avertissement ? Et les pièces d'un titre, lettre de démission et acte de décès compris, et la déclaration de qui dépose un PV à la place d'une autre personne ? Les fins déjà écrites conviennent-elles, pour les observations, les bulletins et la trace de séance ? Et quelle borne pour un litige dont la fin n'est jamais inscrite ? | cinq ans au plus pour les trois premières, à raccourcir si rien ne le justifie. L'identifiant : comme l'acte. Pièces d'un titre : dix ans au plus après sa fin, à raccourcir si rien ne le justifie, surtout pour un acte de décès. La déclaration : comme l'acte, car elle ne nomme personne. Observations : PV transmis, sinon quatre mois. Bulletins et trace de séance : [G17](#bulletins-et-trace-de-séance). Litige jamais clos : aucune règle écrite, à trancher |
 | DPO-11 | Le repère de sept ans vaut-il pour les comptes d'une ACP de moins de vingt lots ? | oui, par prudence, à confirmer |
 | DPO-12 | Que deviennent les données si une ACP part, ou si le service s'arrête ? | une procédure écrite de l'exploitant avant toute donnée réelle : rendre, effacer, attester ; un préavis si le service s'arrête. L'export dans le produit vient après la 0.1.0 |
 | DPO-13 | Qui remet la feuille papier, et qui répond aux demandes sans compte ? | le syndic remet, l'ASBL répond et transmet |
