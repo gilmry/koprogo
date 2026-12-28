@@ -11,3 +11,18 @@
 - **FR-045** : le représentant parti d'une société syndic attend la remise complète. Après une erreur de saisie, aucune remise n'est attendue (A5, M3).
 - **pertinence-des-tests.md** : inchangé, C14 reste un trou tant que les stories ne suivent pas.
 - Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
+
+## Fin des bulletins, code pour corriger un litige, décision attaquée
+
+- **Autorisé par** : la session principale, par délégation du PO. Base : `7978a799`
+- **FR-003, FR-027** : remplacer un litige demande un code récent. Inscrire un litige, sa fin ou un jugement n'en demande pas (A5, C15).
+- **FR-022, FR-023** : les bulletins et la trace de séance ont une fin, avec l'effet d'un litige, de sa fin, d'un recours et d'une correction (G17).
+- **FR-024** : la relecture de son propre vote a une fin. Annonce « Procès-verbal pas transmis ». Après l'effacement, un PV ne se tire plus des votes.
+- **FR-027** : un litige cite la décision qu'il attaque, ou plusieurs. C'est facultatif.
+- **FR-032** : seul un syndic cite un litige. Toute autre personne reçoit la réponse d'un litige inconnu, partie adverse ou non.
+  L'essai de l'ancienne phrase reste, et attend cette réponse.
+- **FR-045** : « toutes mes données » dit la durée des votes notés, puis ne les rend plus.
+- **FR-024, FR-045, FR-046, FR-050** : « à confirmer par l'ASBL » là où le tri des questions le range dans le groupe C.
+- **Section 12** : questions 19, 51 et 61.
+- **Gate `conception`** : rouge sur le contrôle `sensibles`, tant que le contrôle et le contrat ne portent pas le code récent du remplacement d'un litige.
+- Modèle, contrat, matrice et stories ne changent pas. Rien n'est poussé.
