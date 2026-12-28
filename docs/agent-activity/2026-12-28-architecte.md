@@ -78,3 +78,11 @@
 - **Architecture et ADR** : [0068](../adr/0068-contrat-d-api-materialise.md#vingt-huitième-amendement-du-2026-12-28), vingt-huitième amendement ; une note datée dans les ADR 0065
   et 0071.
 - **Pas fait** : modèle, PRD, stories, catalogue de mutants, `securite.md` et maquette. La suite complète du gate n'est pas lancée. Rien n'est poussé.
+
+## Mutants d'écran, et comptes à jour
+
+- **Autorisé par** : la session principale. Base : `6ed1d3d4`. Choix décidé par délégation du PO.
+- **[ADR 0072](../adr/0072-mutants-declares.md)**, toujours proposé : un mutant d'écran se joue par Playwright, dans le même gate. Quatre mutants sont concernés, aucun
+  n'est dispensé. Les comptes suivent : 412 mutants, environ vingt heures et demie, durée supposée.
+- **[ADR 0068](../adr/0068-contrat-d-api-materialise.md)** : le vingt-huitième amendement renvoie aux stories 5.30, 5.31 et 6.45 pour les autres cas de parts.
+- **Pas fait** : stories, catalogue, relecture des tests. La suite complète du gate n'est pas lancée. Rien n'est poussé.

@@ -820,3 +820,5 @@ garde sa part. « Première issue, puis recours » : la dernière issue vaut pou
 | Recours sans rôle ; même rôle ; autre rôle | inscrit avec le rôle d'avant, deux fois ; 422 « role_different », rien d'écrit | croire la demande |
 | Litige d'avant inconnu, puis d'une autre ACP, avec un rôle juste, puis faux | quatre fois le même 404 | comparer le rôle avant le droit de lire |
 | Rôle du premier litige corrigé, un recours le cite, un exercice est clos | le recours a le nouveau rôle ; une écriture corrective à somme nulle | recopier le rôle sur le recours |
+
+Les autres cas de parts sont dans les stories 5.30, 5.31 et 6.45, qui font foi : quatrième réponse sur un premier litige, charge à la clé d'un seul lot, lot vendu.
