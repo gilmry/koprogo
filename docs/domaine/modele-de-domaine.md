@@ -1591,8 +1591,12 @@ absolue. **Déduit** : la loi ne nomme pas la décision ; la même règle s'appl
   - **La dispense se calcule, elle ne se saisit pas.** Personne n'envoie de nom de personne dispensée. Aucune liste ne se
     lit non plus : la part de chacun le montre déjà. (Décidé par délégation du PO)
   - **Pour qui.** Le copropriétaire que le litige cite, pour tous ses lots. (Déduit de 3.92 § 9) Une société citée est
-    dispensée, pas la personne qui la représente. (Décidé par délégation du PO) Un seul cotitulaire cité : voir
-    [§ 13](#13-questions-de-droit), question 66.
+    dispensée, pas la personne qui la représente. (Décidé par délégation du PO)
+    - **Un seul cotitulaire cité, et dispensé** : tout le lot l'est, parce que KoproGo compte par lot. Cela vaut pour
+      chaque lot de la personne citée, seule ou avec d'autres. L'autre cotitulaire, non cité, n'est pas partie adverse
+      pour autant : ses droits de lecture ne changent pas (C15), et les lots qu'il a sans elle paient leur part. (Décidé
+      par délégation du PO, base de travail, à confirmer par un juriste avant tout usage réel :
+      [§ 13](#13-questions-de-droit), question 66)
   - **Partie adverse qui n'est pas copropriétaire**, un fournisseur par exemple : l'issue ne change la part de personne.
     (Déduit de 3.92 § 9)
   - **Avant le jugement**, il participe comme les autres aux provisions pour ces frais. (Loi, 3.92 § 9) La part
@@ -2776,7 +2780,8 @@ personne qui
     - **B.** La part de chacun en dépend.
     - **Aide.** La loi dispense « le copropriétaire » et fait payer « les autres copropriétaires » (3.92 § 9). Elle ne
       parle pas des cotitulaires. Cherché le 28/12/2026 : rien trouvé.
-    - **Proposé** : tout le lot, parce que KoproGo compte par lot. Rien n'est tranché.
+    - **Base de travail** : tout le lot, parce que KoproGo compte par lot (C14). (Décidé par délégation du PO) Un juriste
+      le confirme avant tout usage réel.
 67. Dans le même procès, la partie qui se défend fait aussi une demande en retour. Qui est dispensé des frais si chacun
     gagne ou perd la sienne ? (C14, C15)
     - **B.** La part de chacun en dépend.

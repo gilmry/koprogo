@@ -2023,8 +2023,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     - **Elle se défend**, et la demande de l'ACP contre elle est totalement non fondée.
     - **Fondée en partie** : elle participe comme les autres, qu'elle demande ou se défende. (Loi, 3.92 § 9)
     - **Pour qui** : le copropriétaire que le litige cite, pour tous ses lots. (Déduit du modèle, C14) Une
-      société citée est dispensée, pas la personne qui la représente. (Décidé par délégation du PO) Un seul
-      cotitulaire cité : question 66, ouverte.
+      société citée est dispensée, pas la personne qui la représente. (Décidé par délégation du PO)
+      - **Un seul cotitulaire cité, et dispensé** : tout le lot l'est, parce que KoproGo compte par lot. Cela
+        vaut pour chaque lot de la personne citée, seule ou avec d'autres. L'autre cotitulaire, non cité,
+        n'est pas partie adverse pour autant : ses droits de lecture ne changent pas, et les lots qu'il a
+        sans elle paient leur part. (Décidé par délégation du PO, base de travail, à confirmer par un juriste
+        avant tout usage réel : question 66)
     - **Partie adverse qui n'est pas copropriétaire**, un fournisseur par exemple : l'issue ne change la
       part de personne. (Déduit du modèle, C14)
     - **Demande en retour**, faite dans le même procès par la partie qui se défend : la 0.1.0 ne suit que la
@@ -2276,7 +2280,12 @@ Dans les lignes de vote, les autres présents s'abstiennent.
     erreur « l'autre partie », puis jugé « non fondée » : A2 porte 160,00 € ; rôle corrigé dans le même
     exercice : A2 0,00 € et A1 190,48 €, et les deux litiges se lisent ; rôle corrigé après la clôture :
     l'écriture rend 160,00 € à A2 et demande 30,48 € à A1 ; un recours qui citait ce litige prend le rôle
-    corrigé ; copropriétaire de deux lots, cité et dispensé : ses deux lots portent 0,00 € ; société citée
+    corrigé ; copropriétaire de deux lots, cité et dispensé : ses deux lots portent 0,00 € ; Ève et Marc sont
+    cotitulaires de C2, Ève seule attaque l'ACP et gagne entièrement : de la charge liée de 1 000,00 €, C2
+    porte 0,00 €, A1, A2 et B1 188,24 € chacun, B2 188,23 €, C1 176,47 €, G1 et G2 35,29 € chacun, soit
+    1 000,00 € en tout, et Marc lit les mêmes choses qu'avant ; la même, si Ève a aussi C1 à elle seule : C1
+    et C2 portent 0,00 €, A1, A2, B1 et B2 228,57 € chacun, G1 et G2 42,86 € chacun ; si c'est Marc, non
+    cité, qui a C1 à lui seul : C1 paie ses 176,47 € ; société citée
     et dispensée : les lots de la personne qui la représente paient leur part ; charge de 1 000,00 € liée au
     litige de Nadia, validée avant le jugement, et le procès gagné dans un exercice encore ouvert :
     A2 0,00 € et A1 190,48 €, sans écriture corrective ; deux charges de 1 000,00 €, dont une seule est liée
@@ -4479,7 +4488,8 @@ dans le modèle, sans relecture d'un professionnel. Les autres restent ouvertes.
   Avertir.
 - **Question 65** : la personne qui est syndic, élue au conseil ou comme commissaire (FR-004, T7). Avertir.
 - **Question 66** : un seul cotitulaire d'un lot est partie au procès contre l'ACP, et gagne : tout le lot
-  est-il dispensé des frais, ou sa part seulement ? (FR-027, C14) Rien n'est tranché.
+  est-il dispensé des frais, ou sa part seulement ? (FR-027, C14) Base de travail : tout le lot. À confirmer
+  avant tout usage réel.
 - **Question 67** : dans le même procès, la partie qui se défend fait aussi une demande en retour : qui est
   dispensé des frais, si chacun gagne ou perd la sienne ? (FR-027, C14, C15) Proposé : la 0.1.0 ne suit que
   la demande de départ.
